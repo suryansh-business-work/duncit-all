@@ -47694,6 +47694,8 @@ export type Query = {
   simulatorAccounts: Array<SimulatorAccount>;
   /** Server-side table page over the accounts you may see. */
   simulatorAccountsTable: SimulatorAccountPage;
+  /** A link that lets a person save the sign-in details of an account for this application, in the Tech portal. Use it when simulator_accounts has none that fits; afterwards sign in by the new account's id. */
+  simulatorAddAccountLink: SimulatorAddAccountLink;
   /** The applications you may open, in one environment or all. */
   simulatorApplications: Array<SimulatorApplication>;
   /** Server-side table page over every registered application. */
@@ -53183,6 +53185,12 @@ export type QuerySimulatorAccountsTableArgs = {
 };
 
 
+export type QuerySimulatorAddAccountLinkArgs = {
+  application_key: Scalars['String']['input'];
+  environment: SimulatorEnvironment;
+};
+
+
 export type QuerySimulatorApplicationsArgs = {
   environment?: InputMaybe<SimulatorEnvironment>;
 };
@@ -58204,7 +58212,7 @@ export type SimulatorAccount = {
   authorized_roles: Array<Scalars['String']['output']>;
   authorized_user_ids: Array<Scalars['ID']['output']>;
   environment: SimulatorEnvironment;
-  /** The roles the application must report after sign-in. */
+  /** The roles an older account requires the application to report after sign-in; empty means whatever the application reports. */
   expected_roles: Array<Scalars['String']['output']>;
   expired: Scalars['Boolean']['output'];
   expires_at?: Maybe<Scalars['String']['output']>;
@@ -58222,7 +58230,7 @@ export type SimulatorAccount = {
   owner_name: Scalars['String']['output'];
   revoke_reason: Scalars['String']['output'];
   revoked_at?: Maybe<Scalars['String']['output']>;
-  /** What the account is for, as its owner describes it. */
+  /** What the account is for, as an older console described it; empty on newer accounts. */
   role_label: Scalars['String']['output'];
   rotate_every_days: Scalars['Int']['output'];
   rotated_at: Scalars['String']['output'];
@@ -58246,6 +58254,7 @@ export type SimulatorAccountInput = {
   application_key: Scalars['String']['input'];
   auth_type: SimulatorAuthType;
   environment: SimulatorEnvironment;
+  /** @deprecated No longer asked: roles are read from the application after sign-in. An update without it keeps the stored value. */
   expected_roles?: InputMaybe<Array<Scalars['String']['input']>>;
   expires_at?: InputMaybe<Scalars['String']['input']>;
   /** The email address, or the phone number's digits. */
@@ -58254,7 +58263,8 @@ export type SimulatorAccountInput = {
   notes?: InputMaybe<Scalars['String']['input']>;
   password?: InputMaybe<Scalars['String']['input']>;
   phone_extension?: InputMaybe<Scalars['String']['input']>;
-  role_label: Scalars['String']['input'];
+  /** @deprecated No longer asked: roles are read from the application after sign-in. An update without it keeps the stored value. */
+  role_label?: InputMaybe<Scalars['String']['input']>;
   rotate_every_days?: InputMaybe<Scalars['Int']['input']>;
 };
 
@@ -58265,12 +58275,14 @@ export type SimulatorAccountMetadataInput = {
   application_key: Scalars['String']['input'];
   auth_type: SimulatorAuthType;
   environment: SimulatorEnvironment;
+  /** @deprecated No longer asked: roles are read from the application after sign-in. An update without it keeps the stored value. */
   expected_roles?: InputMaybe<Array<Scalars['String']['input']>>;
   expires_at?: InputMaybe<Scalars['String']['input']>;
   label: Scalars['String']['input'];
   notes?: InputMaybe<Scalars['String']['input']>;
   phone_extension?: InputMaybe<Scalars['String']['input']>;
-  role_label: Scalars['String']['input'];
+  /** @deprecated No longer asked: roles are read from the application after sign-in. An update without it keeps the stored value. */
+  role_label?: InputMaybe<Scalars['String']['input']>;
   rotate_every_days?: InputMaybe<Scalars['Int']['input']>;
 };
 
@@ -58289,6 +58301,18 @@ export type SimulatorAccountRevokeInput = {
 export type SimulatorAccountRotateInput = {
   identifier?: InputMaybe<Scalars['String']['input']>;
   password?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Where a person saves an account that is not in the vault yet. Hand the url to the user; never ask for, take or send a password yourself. */
+export type SimulatorAddAccountLink = {
+  __typename?: 'SimulatorAddAccountLink';
+  /** One application's key, or ALL. */
+  application_key: Scalars['String']['output'];
+  environment: SimulatorEnvironment;
+  /** What the person does there, in order. */
+  steps: Array<Scalars['String']['output']>;
+  /** The Tech portal's Add account form, with the application and environment already chosen. */
+  url: Scalars['String']['output'];
 };
 
 export type SimulatorApplication = {

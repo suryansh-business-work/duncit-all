@@ -45,7 +45,6 @@ describe('adding an account', () => {
   };
   const fill = (dialog: HTMLElement) => {
     type(within(dialog).getByLabelText(/^Label/), 'Demo venue');
-    type(within(dialog).getByLabelText(/^Purpose/), 'Venue owner');
   };
 
   it('sends the details once, for the application that was picked', async () => {
@@ -69,8 +68,6 @@ describe('adding an account', () => {
       label: 'Demo venue',
       application_key: 'mweb',
       environment: 'STAGING',
-      role_label: 'Venue owner',
-      expected_roles: [],
       auth_type: 'EMAIL_PASSWORD',
       phone_extension: '',
       allowed_operations: ['MANUAL', 'AUTOMATION', 'RECORDING'],
@@ -93,6 +90,43 @@ describe('adding an account', () => {
     submit(dialog);
     await waitFor(() => expect(mutation(CREATE)).toHaveBeenCalled());
     expect(mutation(CREATE).mock.calls[0][0].variables.input).toMatchObject({ application_key: 'ALL', environment: 'STAGING' });
+  });
+
+  it.each(['1234567', '12345678', ' p@ss w0rd! '])('keeps the password %j exactly as typed, with no password policy', async (password) => {
+    const dialog = await start();
+    fill(dialog);
+    await choose(/^Application/, 'Duncit (Staging)');
+    type(within(dialog).getByLabelText(/^Email address/), 'venue@duncit.com');
+    type(within(dialog).getByLabelText(/^Password/), password);
+    submit(dialog);
+    await waitFor(() => expect(mutation(CREATE)).toHaveBeenCalled());
+    expect(mutation(CREATE).mock.calls[0][0].variables.input.password).toBe(password);
+  });
+
+  it('opens from the link an assistant hands over, with its application chosen', async () => {
+    ops.mut[CREATE] = vi.fn().mockResolvedValue({ data: { createSimulatorAccount: account() } });
+    renderWithProviders(<VaultPage />, { initialEntries: ['/app-web-simulator/vault?add=1&application=crm&environment=PRODUCTION'] });
+    const dialog = await dialogNamed('Add an account');
+    fill(dialog);
+    type(within(dialog).getByLabelText(/^Email address/), 'crm@duncit.com');
+    type(within(dialog).getByLabelText(/^Password/), '1234567');
+    submit(dialog);
+    await waitFor(() => expect(mutation(CREATE)).toHaveBeenCalled());
+    expect(mutation(CREATE).mock.calls[0][0].variables.input).toMatchObject({ application_key: 'crm', environment: 'PRODUCTION', password: '1234567' });
+    await gone('Add an account');
+  });
+
+  it('ignores the link for somebody who may not add accounts', async () => {
+    holds('simulator.credentials.view_metadata');
+    renderWithProviders(<VaultPage />, { initialEntries: ['/app-web-simulator/vault?add=1&application=mweb&environment=STAGING'] });
+    await screen.findByTestId('tech-simulator-vault-row-acc-1');
+    expect(screen.queryByRole('dialog', { name: 'Add an account' })).not.toBeInTheDocument();
+  });
+
+  it('asks for no role: the application reports it after sign-in', async () => {
+    const dialog = await start();
+    expect(within(dialog).queryByLabelText(/^Purpose/)).not.toBeInTheDocument();
+    expect(within(dialog).queryByLabelText(/^Roles after sign-in/)).not.toBeInTheDocument();
   });
 
   it('offers a shared account the methods some application of its environment has', async () => {
@@ -218,6 +252,9 @@ describe('changing an account', () => {
     const { variables } = ops.mut[UPDATE].mock.calls[0][0];
     expect(variables).toMatchObject({ id: 'acc-1', input: { label: 'Demo host 2', application_key: 'mweb', environment: 'STAGING' } });
     expect(variables.input).not.toHaveProperty('password');
+    // Left out, so the server keeps what an older form saved for this account.
+    expect(variables.input).not.toHaveProperty('role_label');
+    expect(variables.input).not.toHaveProperty('expected_roles');
     expect(await dialogNamed('Demo host 2')).toBeInTheDocument();
     await gone('Edit account');
   });

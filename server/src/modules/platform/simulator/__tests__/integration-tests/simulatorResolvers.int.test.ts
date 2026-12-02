@@ -80,6 +80,7 @@ const GATES: Record<string, SimulatorPermission> = {
   simulatorAccounts: 'simulator.credentials.view_metadata',
   simulatorAccount: 'simulator.credentials.view_metadata',
   simulatorAccountsTable: 'simulator.credentials.view_metadata',
+  simulatorAddAccountLink: 'simulator.credentials.view_metadata',
   simulatorVaultStatus: 'simulator.credentials.rotate',
   createSimulatorSession: 'simulator.launch',
   authenticateSimulatorSession: 'simulator.credentials.use',

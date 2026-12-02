@@ -577,7 +577,7 @@ Real browsers on real Duncit applications. Category `simulator`; its tool names 
 
 | Work | Tools |
 |---|---|
-| Find | `simulator_my_access`, `simulator_applications`, `simulator_environments`, `simulator_devices`, `simulator_accounts` |
+| Find | `simulator_my_access`, `simulator_applications`, `simulator_environments`, `simulator_devices`, `simulator_accounts`, `simulator_add_account_link` (a Tech portal link where a person saves an account the vault lacks) |
 | Session | `simulator_create_session`, `simulator_authenticate_session`, `simulator_human_takeover`, `simulator_resume_automation`, `simulator_close_session` |
 | Look and act | `simulator_snapshot`, `simulator_screenshot` (curated, an image), `simulator_run_steps` (navigate, click, fill, select, press, scroll, swipe, wait, rotate, upload, assert; up to 40 steps a call) |
 | Scenarios | `simulator_validate_scenario`, `simulator_create_scenario`, `simulator_execute_scenario`, `simulator_execution`, `simulator_cancel_execution` |
@@ -586,7 +586,7 @@ Real browsers on real Duncit applications. Category `simulator`; its tool names 
 | Publish | `simulator_create_publication`, `simulator_publish_readiness`, `simulator_submit_publication`, `simulator_publish_video` (only after a person approved it) |
 | Audit | `simulator_logs_table`, `simulator_session_timeline`, `simulator_verify_logs` |
 
-Accounts are used by id: the vault's writes are filed under no category, no tool takes a password or a code, and a step cannot type into such a field. Approvals, privacy reviews, access and the emergency stop are a person's (`denylist.ts`). An AI never holds the permissions in `HUMAN_ONLY_PERMISSIONS`.
+Accounts are used by id: the vault's writes are filed under no category, no tool takes a password or a code (a missing account is saved by a person through the link `simulator_add_account_link` gives), and a step cannot type into such a field. Approvals, privacy reviews, access and the emergency stop are a person's (`denylist.ts`). An AI never holds the permissions in `HUMAN_ONLY_PERMISSIONS`.
 
 ### Video Generation (`/marketing/mcp`; derived from GraphQL)
 

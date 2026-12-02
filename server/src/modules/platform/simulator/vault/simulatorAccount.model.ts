@@ -56,7 +56,7 @@ const simulatorAccountSchema = new Schema<ISimulatorAccount>(
     label: { type: String, required: true, trim: true },
     application_key: { type: String, required: true },
     environment: { type: String, enum: SIMULATOR_ENVIRONMENTS, required: true },
-    role_label: { type: String, required: true, trim: true },
+    role_label: { type: String, default: '', trim: true },
     expected_roles: { type: [String], default: [] },
     auth_type: { type: String, enum: SIMULATOR_AUTH_TYPES, required: true },
     identifier_hint: text,

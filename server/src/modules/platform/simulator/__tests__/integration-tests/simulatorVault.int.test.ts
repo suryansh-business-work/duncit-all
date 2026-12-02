@@ -11,6 +11,7 @@ import { SimulatorDeviceModel } from '../../registry/simulatorDevice.model';
 import { simulatorSessionService } from '../../sessions/simulatorSession.service';
 import { clearSimulatorSettings } from '../../settings/simulatorSettings.store';
 import { noteSignIn, openAccountForSignIn, usableAccount } from '../../vault/simulatorAccount.access';
+import { credentialEntryOf } from '../../vault/simulatorAccount.entry';
 import { SimulatorAccountModel, type AccountOperation } from '../../vault/simulatorAccount.model';
 import { simulatorAccountService } from '../../vault/simulatorAccount.service';
 import { conflict } from '../../simulator.errors';
@@ -178,6 +179,17 @@ describe('creating an account', () => {
     await expect(create({ label: 'Assisted', auth_type: 'HUMAN_ASSISTED', identifier: '', password: '' })).resolves.toMatchObject({ auth_type: 'HUMAN_ASSISTED' });
   });
 
+  it.each(['1234567', '12345678', ' p@ss w0rd!<>$ ', 'x'])('keeps the password %j exactly as typed: the vault has no password policy', async (password) => {
+    const { id } = await create({ password });
+    expect(openVaultValue((await secretOf(id)).password, id, 'password')).toBe(password);
+  });
+
+  it('needs no role: what the application reports after sign-in is the role', async () => {
+    const { role_label: _label, expected_roles: _roles, ...noRole } = input();
+    const saved = await simulatorAccountService.create(noRole, admin);
+    expect(saved).toMatchObject({ role_label: '', expected_roles: [] });
+  });
+
   it('passes on a failure that is not about the label', async () => {
     jest.spyOn(SimulatorAccountModel, 'create').mockRejectedValue(new Error('down') as never);
     await expect(create()).rejects.toThrow('down');
@@ -191,6 +203,12 @@ describe('changing an account', () => {
     await expect(simulatorAccountService.update(id, metadata({ label: 'Renamed', ai_allowed: true, password: 'sneaky' }), admin)).resolves.toMatchObject({ label: 'Renamed', ai_allowed: true, expires_at: null });
     expect(await secretOf(id)).toEqual(before);
     expect(await eventsOf({ type: 'UPDATED' })).toMatchObject([{ account_id: id, actor_id: admin.id }]);
+  });
+
+  it('keeps the role an older form saved when a newer one leaves it out', async () => {
+    const { id } = await create();
+    const { role_label: _label, expected_roles: _roles, ...noRole } = metadata({ label: 'Renamed' });
+    await expect(simulatorAccountService.update(id, noRole, admin)).resolves.toMatchObject({ label: 'Renamed', role_label: 'Host', expected_roles: ['HOST'] });
   });
 
   it.each([
@@ -590,5 +608,28 @@ describe('trying an account', () => {
   it('is for who may see the account', async () => {
     const { id } = await create();
     await expect(testAccountSignIn(id, user({ roles: ['SUPPORT_USER'] }))).rejects.toEqual(refusal('NOT_FOUND'));
+  });
+});
+
+describe('an account that is not saved yet', () => {
+  it('is saved by a person through a Tech portal link that already names its application', async () => {
+    const entry = await credentialEntryOf(' Partners ', 'STAGING');
+    expect(entry).toMatchObject({ application_key: 'partners', environment: 'STAGING' });
+    const url = new URL(entry.url);
+    expect(url.pathname).toBe('/app-web-simulator/vault');
+    expect(Object.fromEntries(url.searchParams)).toEqual({ add: '1', application: 'partners', environment: 'STAGING' });
+    expect(entry.steps.join(' ')).toContain('never sees the password');
+  });
+
+  it('can be shared by every application of an environment', async () => {
+    await expect(credentialEntryOf('all', 'STAGING')).resolves.toMatchObject({ application_key: 'ALL' });
+  });
+
+  it.each([
+    ['an application nobody registered', 'nope', 'STAGING'],
+    ['an environment it is not registered in', 'partners', 'PRODUCTION'],
+    ['every application of an empty environment', 'ALL', 'PRODUCTION'],
+  ] as const)('is refused for %s', async (_what, key, environment) => {
+    await expect(credentialEntryOf(key, environment)).rejects.toEqual(refusal('BAD_USER_INPUT', { field: 'application_key' }));
   });
 });

@@ -24,10 +24,11 @@ export default function AccountFacts({ account }: Readonly<{ account: AccountRow
             { label: t('shell.common.status'), value: <StatusChip status={state} colorMap={ACCOUNT_STATUS_COLOR} label={labelOf(ACCOUNT_STATUS_KEY, state, t)} /> },
             { label: t('simulatorAdmin.common.environment'), value: <EnvironmentChip environment={account.environment} /> },
             { label: t('simulatorAdmin.common.application'), value: applicationLabel(account.application_key, t) },
-            { label: t('simulatorAdmin.vault.purpose'), value: account.role_label },
             { label: t('simulatorAdmin.vault.method'), value: labelOf(AUTH_TYPE_KEY, account.auth_type, t) },
             { label: t('simulatorAdmin.vault.identifier'), value: account.identifier_hint, mono: true },
-            { label: t('simulatorAdmin.vault.expectedRoles'), value: account.expected_roles.map(nameOf).join(', '), wide: true },
+            // An older account may still say what it was for and which roles it requires; newer ones leave both empty.
+            ...(account.role_label ? [{ label: t('simulatorAdmin.vault.purpose'), value: account.role_label }] : []),
+            ...(account.expected_roles.length > 0 ? [{ label: t('simulatorAdmin.vault.expectedRoles'), value: account.expected_roles.map(nameOf).join(', '), wide: true }] : []),
             { label: t('simulatorAdmin.common.notes'), value: account.notes, wide: true },
             { label: t('simulatorAdmin.vault.revokedAt'), value: timeOf(account.revoked_at) },
             { label: t('simulatorAdmin.vault.reason'), value: account.revoke_reason },

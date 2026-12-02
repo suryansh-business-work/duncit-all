@@ -26,7 +26,6 @@ export function buildAccountColumns(t: Translate): DuncitColumn<AccountRow>[] {
     { field: 'label', headerName: t('simulatorAdmin.vault.account'), flex: 1, minWidth: 220, type: 'text', cellRenderer: renderAccount },
     { field: 'application_key', headerName: t('simulatorAdmin.common.application'), width: 160, type: 'text', valueGetter: (row) => applicationLabel(row.application_key, t) },
     { field: 'environment', headerName: t('simulatorAdmin.common.environment'), width: 140, type: 'enum', options: optionsOf(ENVIRONMENT_KEY, t), cellRenderer: renderEnvironment },
-    { field: 'role_label', headerName: t('simulatorAdmin.vault.purpose'), width: 180, type: 'text' },
     {
       field: 'auth_type',
       headerName: t('simulatorAdmin.vault.method'),

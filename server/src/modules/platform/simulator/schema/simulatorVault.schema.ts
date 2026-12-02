@@ -11,9 +11,9 @@ export const simulatorAccountTypeDefs = /* GraphQL */ `
     "One application's key, or ALL: every application of the account's environment."
     application_key: String!
     environment: SimulatorEnvironment!
-    "What the account is for, as its owner describes it."
+    "What the account is for, as an older console described it; empty on newer accounts."
     role_label: String!
-    "The roles the application must report after sign-in."
+    "The roles an older account requires the application to report after sign-in; empty means whatever the application reports."
     expected_roles: [String!]!
     auth_type: SimulatorAuthType!
     "The identifier with its middle hidden."
@@ -51,7 +51,20 @@ export const simulatorAccountTypeDefs = /* GraphQL */ `
     page_size: Int!
   }
 
+  "Where a person saves an account that is not in the vault yet. Hand the url to the user; never ask for, take or send a password yourself."
+  type SimulatorAddAccountLink {
+    "The Tech portal's Add account form, with the application and environment already chosen."
+    url: String!
+    "One application's key, or ALL."
+    application_key: String!
+    environment: SimulatorEnvironment!
+    "What the person does there, in order."
+    steps: [String!]!
+  }
+
   extend type Query {
+    "A link that lets a person save the sign-in details of an account for this application, in the Tech portal. Use it when simulator_accounts has none that fits; afterwards sign in by the new account's id."
+    simulatorAddAccountLink(application_key: String!, environment: SimulatorEnvironment!): SimulatorAddAccountLink!
     "The accounts you may sign in with, for one application in one environment."
     simulatorAccounts(application_key: String!, environment: SimulatorEnvironment!): [SimulatorAccount!]!
     "One account's metadata."
@@ -76,8 +89,8 @@ export const simulatorVaultTypeDefs = /* GraphQL */ `
     "One application's key, or ALL: every application of the account's environment."
     application_key: String!
     environment: SimulatorEnvironment!
-    role_label: String!
-    expected_roles: [String!]
+    role_label: String @deprecated(reason: "No longer asked: roles are read from the application after sign-in. An update without it keeps the stored value.")
+    expected_roles: [String!] @deprecated(reason: "No longer asked: roles are read from the application after sign-in. An update without it keeps the stored value.")
     auth_type: SimulatorAuthType!
     phone_extension: String
     allowed_operations: [String!]!
@@ -95,8 +108,8 @@ export const simulatorVaultTypeDefs = /* GraphQL */ `
     "One application's key, or ALL: every application of the account's environment."
     application_key: String!
     environment: SimulatorEnvironment!
-    role_label: String!
-    expected_roles: [String!]
+    role_label: String @deprecated(reason: "No longer asked: roles are read from the application after sign-in. An update without it keeps the stored value.")
+    expected_roles: [String!] @deprecated(reason: "No longer asked: roles are read from the application after sign-in. An update without it keeps the stored value.")
     auth_type: SimulatorAuthType!
     phone_extension: String
     allowed_operations: [String!]!

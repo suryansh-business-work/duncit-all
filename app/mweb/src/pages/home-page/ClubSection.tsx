@@ -29,7 +29,7 @@ export default function ClubSection({ club, clubPods, hostNameOf, categoryLabelO
   const { t } = useTranslation();
   const sectionTestId = `club-section-${club.club_id}`;
   return (
-    <Stack data-testid={sectionTestId} spacing={1.5} sx={{ minWidth: 0 }}>
+    <Stack data-testid={sectionTestId} spacing={1} sx={{ minWidth: 0 }}>
       <Stack spacing={0.5} sx={{ minWidth: 0 }}>
         <SectionHeader
           testId={`${sectionTestId}-header`}
@@ -59,6 +59,7 @@ export default function ClubSection({ club, clubPods, hostNameOf, categoryLabelO
               saving={savingOf?.(p.id)}
               onToggleSave={onToggleSave ? () => onToggleSave(p.id) : undefined}
               showPlace={false}
+              layout="row"
               onOpen={() => openPod(navigate, p)}
             />
           ))}

@@ -4242,6 +4242,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       searchPods: 'Search pods',
       userDataNotLoaded: 'User data not loaded',
       goToHomeAndRefresh: 'Go to home and refresh',
+      // The brand's spoken name when Branding has no app name yet.
+      brandFallback: 'Duncit',
     },
     badges: {
       badgeDetails: 'Badge details',

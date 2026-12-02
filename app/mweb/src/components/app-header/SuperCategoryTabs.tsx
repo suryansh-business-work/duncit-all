@@ -26,7 +26,7 @@ const TRACK_SX = {
   display: 'flex',
   gap: 0.5,
   p: 0.5,
-  height: 44,
+  height: 52,
   boxSizing: 'border-box',
   borderRadius: 999,
   bgcolor: 'background.paper',
@@ -54,7 +54,7 @@ export default function SuperCategoryTabs({ loading, superCats, value, onChange 
   if (loading && superCats.length === 0) {
     return (
       <Box data-testid="super-cat-tabs" sx={WRAP_SX}>
-        <Skeleton data-testid="super-cat-tabs-skeleton" variant="rounded" height={44} sx={{ borderRadius: 999 }} />
+        <Skeleton data-testid="super-cat-tabs-skeleton" variant="rounded" height={52} sx={{ borderRadius: 999 }} />
       </Box>
     );
   }
@@ -78,7 +78,7 @@ export default function SuperCategoryTabs({ loading, superCats, value, onChange 
                 minWidth: 0,
                 height: '100%',
                 minHeight: 0,
-                gap: 0.75,
+                gap: 1.25,
                 px: 1.5,
                 borderRadius: 999,
                 color: selected ? 'primary.contrastText' : 'text.primary',
@@ -86,8 +86,8 @@ export default function SuperCategoryTabs({ loading, superCats, value, onChange 
                 transition: 'background-color 180ms ease, color 180ms ease',
               }}
             >
-              {renderSuperCategoryMark(c.icon, 16)}
-              <Typography noWrap sx={{ fontSize: 13, fontWeight: 600, lineHeight: 1.2 }}>
+              {renderSuperCategoryMark(c.icon, 22)}
+              <Typography noWrap sx={{ fontSize: 15, fontWeight: 600, lineHeight: 1.2 }}>
                 {c.name}
               </Typography>
             </ButtonBase>

@@ -11,6 +11,9 @@ import { formatDateTime } from '../../utils/dateFormat';
  * 27). The height is fixed so a rail's cards line up whatever their text. */
 const CARD_WIDTH = 268;
 const CARD_HEIGHT = 240;
+/** The row layout (a club's "Upcoming at" card): one wide card a screen across, the image on the left. */
+const ROW_WIDTH = 'min(340px, calc(100vw - 48px))';
+const ROW_HEIGHT = 136;
 
 /**
  * The event card: a white card with the pod's image on top (the date pill and
@@ -27,6 +30,7 @@ export default function PodCard({
   saving,
   onToggleSave,
   showPlace = true,
+  layout = 'stacked',
 }: Readonly<{
   pod: any;
   onOpen: () => void;
@@ -39,6 +43,8 @@ export default function PodCard({
   saving?: boolean;
   onToggleSave?: () => void;
   showPlace?: boolean;
+  /** `row`: the image on the left and the text beside it (the design standard's club card). */
+  layout?: 'stacked' | 'row';
 }>) {
   const isFree = pod.pod_type === 'FREE';
   const { format } = usePricing();
@@ -64,6 +70,7 @@ export default function PodCard({
   const priceText = isFree ? t('mweb.slots.free') : format(pod.pod_amount);
   // One spoken name for the whole card, title first (2.5.3).
   const cardLabel = [pod.pod_title, dateText, priceText, spotsText].join(', ');
+  const row = layout === 'row';
 
   // The save button is a SIBLING of the card button, laid over the image
   // corner: a button nested inside role=button is unreachable (4.1.2).
@@ -94,19 +101,20 @@ export default function PodCard({
           // profile's Joined Pods on a small phone) shrinks it instead of
           // pushing it past the screen edge. A rail's wrapper never shrinks
           // (flex 0 0 auto), so rail cards keep the full width.
-          width: CARD_WIDTH,
+          width: row ? ROW_WIDTH : CARD_WIDTH,
           maxWidth: '100%',
-          height: CARD_HEIGHT,
+          height: row ? ROW_HEIGHT : CARD_HEIGHT,
           p: 1,
+          gap: row ? 1.5 : 0,
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: row ? 'row' : 'column',
           cursor: 'pointer',
         }}
       >
         <Box
           sx={{
             position: 'relative',
-            flex: 1,
+            flex: row ? '0 0 42%' : 1,
             minHeight: 0,
             borderRadius: '18px',
             overflow: 'hidden',
@@ -117,6 +125,7 @@ export default function PodCard({
           <PodDatePill text={dateText} />
           {categoryLabel && <PodCategoryPill label={categoryLabel} />}
         </Box>
+        <Box sx={row ? { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' } : { display: 'contents' }}>
         <PodCardInfo
           title={pod.pod_title}
           price={priceText}
@@ -127,6 +136,7 @@ export default function PodCard({
           locality={pod.locality}
           testIdPrefix={`pod-card-${pod.pod_id}`}
         />
+        </Box>
       </Card>
       {onToggleSave && (
         <PodSaveButton

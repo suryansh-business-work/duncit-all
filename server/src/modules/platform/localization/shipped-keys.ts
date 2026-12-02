@@ -28363,6 +28363,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "mweb.addressBook.addressBook": "Address Book",
   "mweb.ads.learnMore": "Learn more",
   "mweb.ads.sponsored": "Sponsored",
+  "mweb.appHeader.brandFallback": "Duncit",
   "mweb.appHeader.changeCityOrZone": "Change city or zone",
   "mweb.appHeader.goToHomeAndRefresh": "Go to home and refresh",
   "mweb.appHeader.notifications": "Notifications",

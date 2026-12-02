@@ -37,8 +37,8 @@ interface HomeVibeChipsProps {
 
 const NO_LINE_ICONS: CategoryLineIcons = { of: () => undefined };
 
-/** The glyph size inside a chip's 24px icon circle. */
-const MARK_SIZE = 16;
+/** A tile's icon: the design standard's 26px line icon. */
+const MARK_SIZE = 26;
 /** A sub-category pill's icon circle — smaller, to sit inside the 32px pill. */
 const SUB_CIRCLE = 20;
 const SUB_MARK_SIZE = 14;

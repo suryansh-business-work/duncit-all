@@ -15,6 +15,8 @@ vi.mock('../useHomeData', () => ({ useHomeData: (args: unknown) => h.home(args) 
 vi.mock('../../../hooks/useSavedPodHearts', () => ({ useSavedPodHearts: () => h.saved }));
 // The category line icons are their own query; useCategoryLineIcons has its own tests.
 vi.mock('../../../hooks/useCategoryLineIcons', () => ({ useCategoryLineIcons: () => ({ of: () => undefined }) }));
+// The host card's picture is its own query too; useHostCtaImage has its own tests.
+vi.mock('../useHostCtaImage', () => ({ useHostCtaImage: () => 'https://ik.imagekit.io/d/host.png' }));
 vi.mock('../HomeSkeleton', () => ({ default: () => <div>skeleton</div> }));
 vi.mock('../HomeStatusRail', () => ({
   default: (p: Record<string, any>) => {

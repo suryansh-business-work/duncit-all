@@ -40,6 +40,8 @@ vi.mock('../ClubRecommendationRow', () => ({ default: () => <div>club-recommenda
 vi.mock('../SomethingForYouRail', () => ({ default: () => <div>something-for-you</div> }));
 // The category line icons are their own query; useCategoryLineIcons has its own tests.
 vi.mock('../../../hooks/useCategoryLineIcons', () => ({ useCategoryLineIcons: () => ({ of: () => undefined }) }));
+// The host card's picture is its own query too; useHostCtaImage has its own tests.
+vi.mock('../useHostCtaImage', () => ({ useHostCtaImage: () => 'https://ik.imagekit.io/d/host.png' }));
 vi.mock('../../../hooks/useSavedPodHearts', () => ({
   useSavedPodHearts: () => ({ signedIn: false, isSaved: vi.fn(), isSaving: vi.fn(), toggle: vi.fn() }),
 }));
@@ -86,6 +88,7 @@ const baseReturn = () => ({
   ongoingPods: [{ id: 'og1' }],
   previousPods: [{ id: 'pp1' }],
   hostNameOf: () => 'Host',
+  locations: [{ id: 'loc1', location_name: 'Lucknow' }],
 });
 
 function renderPage() {
@@ -132,6 +135,9 @@ describe('HomePage', () => {
     // content present => search + filter enabled
     expect(screen.getByText('search:on')).toBeInTheDocument();
     expect(screen.getByText('filter-menu:on')).toBeInTheDocument();
+    // The Discover card names the area and city the map opens on; the host card shows its picture.
+    expect(screen.getByTestId('discover-nearby-card-place')).toHaveTextContent('zoneA, Lucknow');
+    expect(screen.getByTestId('host-cta-banner-image')).toHaveAttribute('src', 'https://ik.imagekit.io/d/host.png');
   });
 
   it('tells the rails they are filtered once a vibe is picked', () => {
@@ -186,6 +192,13 @@ describe('HomePage', () => {
     navigateMock.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
     expect(navigateMock).toHaveBeenCalledWith('/create-pod');
+  });
+
+  it('opens Earn from the earn card', () => {
+    useHomeDataMock.mockReturnValue(baseReturn());
+    renderPage();
+    fireEvent.click(screen.getByTestId('home-earn-card'));
+    expect(navigateMock).toHaveBeenCalledWith('/earn');
   });
 
   it('resets an out-of-range selected category during render', () => {

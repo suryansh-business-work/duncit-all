@@ -12,7 +12,7 @@ vi.mock('react-router', async () => {
   return { ...actual, useNavigate: () => navigateMock };
 });
 
-function renderBrand(props: { logoUrl?: string | null; appName?: string | null } = {}) {
+function renderBrand(props: { logoUrl?: string | null; appName?: string | null; tagline?: string | null } = {}) {
   return render(
     <MemoryRouter>
       <HeaderBrand {...props} />
@@ -29,27 +29,30 @@ afterEach(() => {
 });
 
 describe('HeaderBrand', () => {
-  it('renders the logo image when logoUrl is provided', () => {
-    renderBrand({ logoUrl: 'http://x/logo.png', appName: 'Acme' });
-    const img = screen.getByAltText('Acme') as HTMLImageElement;
-    expect(img).toBeInTheDocument();
-    expect(img.getAttribute('src')).toBe('http://x/logo.png');
+  it('draws the wordmark named for a screen reader, with the tagline under it', () => {
+    renderBrand({ appName: 'Acme', tagline: '  It All Starts Here!  ' });
+    expect(screen.getByRole('img', { name: 'Acme' })).toBe(screen.getByTestId('header-brand-wordmark'));
+    expect(screen.getByTestId('header-brand-tagline')).toHaveTextContent(/^It All Starts Here!$/);
   });
 
-  it('falls back to the Duncit alt text for a logo without an appName', () => {
-    renderBrand({ logoUrl: 'http://x/logo.png' });
-    expect(screen.getByAltText('Duncit')).toBeInTheDocument();
+  it("shows the admin's logo when Branding sets one, named for a screen reader, instead of the wordmark", () => {
+    renderBrand({ logoUrl: ' https://ik.imagekit.io/d/wordmark.png ', appName: 'Acme' });
+    const logo = screen.getByRole('img', { name: 'Acme' });
+    expect(logo).toBe(screen.getByTestId('header-brand-logo'));
+    expect(logo).toHaveAttribute('src', 'https://ik.imagekit.io/d/wordmark.png');
+    expect(screen.queryByTestId('header-brand-wordmark')).toBeNull();
   });
 
-  it('renders the initial monogram when no logoUrl is provided', () => {
-    renderBrand({ appName: 'Zenith' });
-    expect(screen.getByText('Z')).toBeInTheDocument();
-    expect(screen.getByLabelText('Zenith')).toBeInTheDocument();
+  it('keeps the bundled wordmark when the admin logo is blank', () => {
+    renderBrand({ logoUrl: '   ', appName: 'Acme' });
+    expect(screen.getByTestId('header-brand-wordmark')).toBeInTheDocument();
+    expect(screen.queryByTestId('header-brand-logo')).toBeNull();
   });
 
-  it('renders the default Duncit monogram initial when nothing is provided', () => {
-    renderBrand();
-    expect(screen.getByText('D')).toBeInTheDocument();
+  it('names the wordmark Duncit and shows no tagline line when neither is set', () => {
+    renderBrand({ appName: '  ', tagline: '   ' });
+    expect(screen.getByRole('img', { name: 'Duncit' })).toBeInTheDocument();
+    expect(screen.queryByTestId('header-brand-tagline')).toBeNull();
   });
 
   it('navigates home and scrolls to top on click', () => {

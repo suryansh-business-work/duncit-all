@@ -235,8 +235,8 @@ describe('HomeNearbySection', () => {
   });
 
   it('opens Discover pods near you from its card', () => {
-    wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} />);
-    fireEvent.click(screen.getByTestId('discover-nearby-card'));
+    wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} placeLabel="Gomti Nagar, Lucknow" />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('discoverNearby.seeOnMap') }));
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/discover-nearby$/);
   });
 

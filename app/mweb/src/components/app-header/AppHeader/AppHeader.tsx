@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { useUserData } from '@duncit/user-context';
 import { AppBar, Toolbar } from '@mui/material';
 import HeaderGreeting from '../HeaderGreeting';
+import HeaderHomeHero from '../HeaderHomeHero';
 import HeaderLeading from '../HeaderLeading';
 import HeaderQuickActions from '../HeaderQuickActions';
 import HeaderToast from '../HeaderToast';
@@ -66,6 +67,8 @@ export default function AppHeader({
   // launches, and its waitlist hero speaks for Home — no greeting either.
   const comingSoon = useComingSoonPage(selectedLocationId);
   const showGreeting = minimal || (isUserStudio && onHome && !comingSoon);
+  // Home (USER studio, a launched city) gets the photo header; the survey keeps its greeting.
+  const homeHero = showGreeting && !minimal;
   // The shared <UserProvider> auto-mounts a global "User data not loaded"
   // dialog when the `me` query fails, so we no longer render a local one
   // here. Keeping `me`/`loading` for the rest of the header's logic.
@@ -101,6 +104,7 @@ export default function AppHeader({
     (t: { title?: string; body?: string } | null) => setToast(t),
     [],
   );
+  const actions = { locationId: selectedLocationId, zoneName: selectedZoneName, onToast: handleNotifToast, me, onOpenMenu: openMenu };
 
   // The page ground, opaque: the content scrolls in its own container below
   // the bar, so a blur here had nothing to blur.
@@ -112,6 +116,25 @@ export default function AppHeader({
       elevation={0}
       sx={{ bgcolor: 'background.default', backgroundImage: 'none', border: 0 }}
     >
+      {!minimal && (
+        <LocationDialog {...loc.dialog} locations={locations} activeLocationIds={staticData?.activePodLocationIds ?? []} />
+      )}
+      {homeHero ? (
+        <HeaderHomeHero
+          logoUrl={branding?.mweb_logo_url}
+          appName={branding?.app_name}
+          tagline={branding?.home_header_tagline}
+          photoUrl={loc.selectedLocation?.location_image}
+          location={{
+            selectedLocationName: loc.selectedLocation?.location_name,
+            selectedZoneName,
+            loading: !placeReady,
+            hasData: placeReady,
+            onOpen: loc.openLocationPicker,
+          }}
+          actions={actions}
+        />
+      ) : (
       <Toolbar variant="dense" disableGutters sx={toolbarSx(showGreeting)}>
         <HeaderLeading
           minimal={minimal}
@@ -134,34 +157,22 @@ export default function AppHeader({
           <SurveyHeaderActions onLogout={logout} />
         ) : (
           <>
-            {/* Studio modes (Host/Venue/ecomm) get a focused header: their search
-             * searches the Studio. The location picker is NOT one of the things they lose. */}
-            <LocationDialog
-              {...loc.dialog}
-              locations={locations}
-              activeLocationIds={staticData?.activePodLocationIds ?? []}
-            />
-
             {/* Round actions: Search · Alerts · avatar with online dot. The
              * cart is a bottom-bar destination, not a header action. */}
             <HeaderQuickActions
               showSearch={isUserStudio}
               studioSearchPath={effectiveStudio === 'USER' ? null : STUDIO_OPTIONS_ENTRY[effectiveStudio].path}
-              locationId={selectedLocationId}
-              zoneName={selectedZoneName}
-              onToast={handleNotifToast}
-              me={me}
-              onOpenMenu={openMenu}
+              {...actions}
             />
           </>
         )}
       </Toolbar>
+      )}
 
-      {showGreeting && (
+      {showGreeting && !homeHero && (
         <HeaderGreeting
           tagline={branding?.home_header_tagline}
           firstName={me?.first_name}
-          onOpenLocation={minimal ? undefined : loc.openLocationPicker}
         />
       )}
 

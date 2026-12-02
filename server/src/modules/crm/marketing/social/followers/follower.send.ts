@@ -73,7 +73,7 @@ export const sentToday = (accountId: string, now = Date.now()): Promise<number> 
     way: { $ne: 'BY_HAND' },
     status: { $in: ['SENDING', 'SENT'] },
     started_at: { $gt: new Date(now - DAY_MS) },
-  });
+  }).exec();
 
 /** The chat a message goes into, and whether it was made for it. On X a follower may be written to first. */
 async function chatFor(follower: SocialFollowerDoc, reach: FollowerReachability): Promise<{ id: string; made: boolean }> {

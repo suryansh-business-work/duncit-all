@@ -1,7 +1,10 @@
+import { YStack } from 'tamagui';
+
 import { FoodDeskFrame } from '@/components/venue-food-desk/FoodDeskFrame';
 import { VenueFoodCouponsBody } from '@/components/venue-food-desk/VenueFoodCouponsBody';
 import { VenueFoodDashboardBody } from '@/components/venue-food-desk/VenueFoodDashboardBody';
 import { VenueFoodOrdersBody } from '@/components/venue-food-desk/VenueFoodOrdersBody';
+import { VenueKitchenScreensCard } from '@/components/venue-food-desk/VenueKitchenScreensCard';
 import { VenueFoodMenuBody } from '@/components/venue-food-desk/menu/VenueFoodMenuBody';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -43,7 +46,12 @@ export function VenueFoodOrdersScreen() {
       testID="venue-food-orders-screen"
       noFoodMessage={t('venueFoodOwner.orders.noFood')}
     >
-      {(venueId) => <VenueFoodOrdersBody venueId={venueId} />}
+      {(venueId) => (
+        <YStack gap={20}>
+          <VenueFoodOrdersBody venueId={venueId} />
+          <VenueKitchenScreensCard venueId={venueId} />
+        </YStack>
+      )}
     </FoodDeskFrame>
   );
 }

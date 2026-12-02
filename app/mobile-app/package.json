@@ -1,6 +1,6 @@
 {
   "name": "duncit-mobile",
-  "version": "1.87.1268",
+  "version": "1.87.1269",
   "private": true,
   "main": "index.js",
   "packageManager": "npm@12.2.0",
@@ -81,6 +81,7 @@
     "expo-asset": "~57.0.18",
     "expo-audio": "~57.0.4",
     "expo-auth-session": "~57.0.13",
+    "expo-battery": "~57.0.3",
     "expo-build-properties": "~57.0.22",
     "expo-camera": "~57.0.6",
     "expo-clipboard": "~57.0.2",
@@ -117,6 +118,7 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-svg": "15.15.4",
+    "react-native-view-shot": "5.1.0",
     "react-native-web": "~0.21.0",
     "react-native-webview": "13.16.1",
     "react-native-worklets": "0.10.1",

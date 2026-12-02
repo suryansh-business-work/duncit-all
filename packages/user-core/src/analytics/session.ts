@@ -9,6 +9,8 @@ import { SESSION_TIMEOUT_MS } from './taxonomy';
 export interface SessionClock {
   /** Records activity at `at` (epoch ms); answers the session it belongs to and whether it just began. */
   touch(at: number): { id: string; started: boolean };
+  /** The current session, without counting as activity; null before the first. */
+  peek(): string | null;
 }
 
 export function createSessionClock({
@@ -27,5 +29,6 @@ export function createSessionClock({
       last = Math.max(last, at);
       return { id, started: false };
     },
+    peek: () => id,
   };
 }

@@ -7,74 +7,55 @@ jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 jest.mock('@modules/crm/communicationLog/communicationLog.service', () => ({
   communicationLogService: { get: jest.fn(), activeCallFor: jest.fn() },
 }));
-jest.mock('./../../call.config', () => ({
-  callMediaSettings: jest.fn(),
-  missingTwilioFields: jest.fn(),
-  resolveAgentNumber: jest.fn(),
-}));
+jest.mock('./../../call.setup', () => ({ crmCallSetup: jest.fn(), crmAiCallOptions: jest.fn() }));
 jest.mock('./../../call.conference', () => ({
   CALL_ACTIONS: ['MUTE', 'UNMUTE', 'HOLD', 'RESUME', 'END'],
   controlCall: jest.fn(),
 }));
 
 import { makeContext } from '@test/harness';
-import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
-import { callMediaSettings, missingTwilioFields, resolveAgentNumber } from '../../call.config';
+import { crmAiCallOptions, crmCallSetup } from '../../call.setup';
 import { controlCall } from '../../call.conference';
 import { crmCallResolvers } from '../../call.resolver';
 
-const env = getRuntimeEnvValue as jest.Mock;
 const store = communicationLogService as unknown as Record<string, jest.Mock>;
-const missing = missingTwilioFields as jest.Mock;
-const agent = resolveAgentNumber as jest.Mock;
-const media = callMediaSettings as jest.Mock;
+const setup = crmCallSetup as jest.Mock;
+const aiOptions = crmAiCallOptions as jest.Mock;
 const control = controlCall as jest.Mock;
 
 const { Query, Mutation } = crmCallResolvers;
 const crm = (id = 'agent1') => makeContext({ id, roles: ['CRM_MANAGER'] });
 
 beforeEach(() => {
-  env.mockResolvedValue(' +15550001111 ');
-  missing.mockResolvedValue([]);
-  agent.mockResolvedValue({ number: '+919800000000', source: 'PROFILE' });
-  media.mockResolvedValue({ record: true, liveTranscription: false, language: 'en-IN', notice: 'n' });
+  setup.mockResolvedValue({ configured: true, provider: 'VOBIZ' });
+  aiOptions.mockResolvedValue({ realtime_available: true });
   store.get.mockResolvedValue({ id: 'log1', type: 'CALL', created_by: 'agent1' });
   control.mockResolvedValue({ ok: true });
 });
 
 describe('crmCallSetup', () => {
-  it('reports a ready setup with both numbers and the media switches', async () => {
-    await expect(Query.crmCallSetup({}, {}, crm())).resolves.toEqual({
-      configured: true,
-      missing: [],
-      from_number: '+15550001111',
-      agent_number: '+919800000000',
-      agent_source: 'PROFILE',
-      recording_enabled: true,
-      live_transcription: false,
-      can_configure: false,
-    });
-    expect(agent).toHaveBeenCalledWith('agent1');
+  it('reads the setup for the signed-in agent, who may not configure carriers', async () => {
+    await expect(Query.crmCallSetup({}, {}, crm())).resolves.toEqual({ configured: true, provider: 'VOBIZ' });
+    expect(setup).toHaveBeenCalledWith('agent1', false);
   });
 
-  it('names what is missing, with no numbers to show', async () => {
-    missing.mockResolvedValue(['phone_number']);
-    env.mockResolvedValue('');
-    agent.mockResolvedValue(null);
-
-    const setup = await Query.crmCallSetup({}, {}, crm());
-
-    expect(setup).toEqual(expect.objectContaining({ configured: false, missing: ['phone_number'], from_number: null, agent_number: null, agent_source: null }));
-  });
-
-  it('lets a super admin or tech manager configure Twilio', async () => {
-    const admin = await Query.crmCallSetup({}, {}, makeContext({ roles: ['SUPER_ADMIN'] }));
-    expect(admin.can_configure).toBe(true);
+  it('lets a super admin or tech manager configure Twilio and Vobiz', async () => {
+    await Query.crmCallSetup({}, {}, makeContext({ id: 'boss', roles: ['SUPER_ADMIN'] }));
+    expect(setup).toHaveBeenLastCalledWith('boss', true);
+    await Query.crmCallSetup({}, {}, makeContext({ id: 'tech', roles: ['TECH_MANAGER', 'CRM_MANAGER'] }));
+    expect(setup).toHaveBeenLastCalledWith('tech', true);
   });
 
   it('is closed to anyone outside CRM', async () => {
     await expect(Query.crmCallSetup({}, {}, makeContext({ roles: ['USER'] }))).rejects.toThrow(/access denied/i);
+  });
+});
+
+describe('crmAiCallOptions', () => {
+  it('gives CRM agents the real-time AI options and refuses everyone else', async () => {
+    await expect(Query.crmAiCallOptions({}, {}, crm())).resolves.toEqual({ realtime_available: true });
+    await expect(Query.crmAiCallOptions({}, {}, makeContext({ roles: ['USER'] }))).rejects.toThrow(/access denied/i);
   });
 });
 

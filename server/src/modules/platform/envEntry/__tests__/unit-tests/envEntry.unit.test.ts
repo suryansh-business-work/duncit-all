@@ -28,12 +28,11 @@ describe('envEntry unit', () => {
   });
 
   it('SDL exposes a per-category interactive test mutation for the categories that have one', () => {
-    for (const mutation of ['testEnvEmail', 'testEnvImagekitUpload', 'testEnvPexels', 'testEnvTwilioCall', 'testEnvOpenai', 'testEnvGemini']) {
+    for (const mutation of ['testEnvEmail', 'testEnvImagekitUpload', 'testEnvPexels', 'testEnvTwilioCall', 'testEnvVobizCall', 'testEnvOpenai', 'testEnvGemini']) {
       expect(sdl).toContain(mutation);
     }
-    // Vobiz was removed — its category, test mutation and field map are gone.
-    expect(sdl).not.toContain('VOBIZ');
-    expect(sdl).not.toContain('testEnvVobizCall');
+    // Vobiz is back as the second calling carrier (CRM calls, real-time AI calls, credits).
+    expect(sdl).toContain('VOBIZ');
     // The removed provider enum must be gone.
     expect(sdl).not.toContain('AiTestProvider');
   });

@@ -6225,6 +6225,11 @@ export type BusyWindow = {
   start: Scalars['String']['output'];
 };
 
+/** A calling carrier set up in the Tech portal. */
+export type CallProvider =
+  | 'TWILIO'
+  | 'VOBIZ';
+
 /** A campaign of any channel, as the tables list it. */
 export type Campaign = {
   __typename?: 'Campaign';
@@ -11063,11 +11068,22 @@ export type CommsTranscriptSegment = {
 
 export type CommunicationLog = {
   __typename?: 'CommunicationLog';
+  /** REALTIME for a streamed AI call (Vobiz); null for the turn-by-turn one. */
+  ai_engine?: Maybe<Scalars['String']['output']>;
+  /** The AI model the call's agent spoke with; empty = the default model. */
+  ai_model?: Maybe<Scalars['String']['output']>;
   /** ISO-8601 time the lead picked up. */
   answered_at?: Maybe<Scalars['String']['output']>;
+  /** Billable talk seconds the carrier counted. */
+  billed_seconds?: Maybe<Scalars['Int']['output']>;
   body?: Maybe<Scalars['String']['output']>;
+  /** TWILIO or VOBIZ: the carrier that placed a portal or AI call; null for emails and calls made on a phone's own SIM. */
+  call_provider?: Maybe<Scalars['String']['output']>;
   contact_name?: Maybe<Scalars['String']['output']>;
   contact_value: Scalars['String']['output'];
+  /** What the carrier billed for the call, once its call record was read. */
+  cost_amount?: Maybe<Scalars['Float']['output']>;
+  cost_currency?: Maybe<Scalars['String']['output']>;
   created_at?: Maybe<Scalars['String']['output']>;
   created_by?: Maybe<Scalars['String']['output']>;
   direction: Scalars['String']['output'];
@@ -11078,6 +11094,8 @@ export type CommunicationLog = {
   external_id?: Maybe<Scalars['String']['output']>;
   /** The Twilio caller-ID number the call was placed from. */
   from_number?: Maybe<Scalars['String']['output']>;
+  /** Why the call ended, in the carrier's words (e.g. NORMAL_CLEARING). */
+  hangup_cause?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   /** PORTAL or AI for calls. */
   mode?: Maybe<Scalars['String']['output']>;
@@ -13152,10 +13170,22 @@ export type CrmActivity = {
   updated_by?: Maybe<Scalars['String']['output']>;
 };
 
+/** What a real-time AI call can be set to: the voices of the configured Sarvam voice model. */
+export type CrmAiCallOptions = {
+  __typename?: 'CrmAiCallOptions';
+  default_voice: Scalars['String']['output'];
+  /** Real-time AI calls are available (Vobiz and Servam AI are both set up). */
+  realtime_available: Scalars['Boolean']['output'];
+  stt_model: Scalars['String']['output'];
+  tts_model: Scalars['String']['output'];
+  /** Voices the model offers; empty when its list is not known (the default voice is used). */
+  voices: Array<Scalars['String']['output']>;
+};
+
 /** Result of placing a CRM call (AI or portal/agent-bridge). */
 export type CrmAiCallResult = {
   __typename?: 'CrmAiCallResult';
-  /** Why the call was not placed (e.g. TWILIO_NOT_CONFIGURED), for the portal to act on. */
+  /** Why the call was not placed (e.g. TWILIO_NOT_CONFIGURED, VOBIZ_NOT_CONFIGURED), for the portal to act on. */
   code?: Maybe<Scalars['String']['output']>;
   external_id?: Maybe<Scalars['String']['output']>;
   log_id?: Maybe<Scalars['ID']['output']>;
@@ -13168,6 +13198,18 @@ export type CrmAiEntity =
   | 'ECOMM_LEAD'
   | 'HOST_LEAD'
   | 'VENUE_LEAD';
+
+/** The real-time AI agent's average latency over a period, in milliseconds. */
+export type CrmAiLatencyStats = {
+  __typename?: 'CrmAiLatencyStats';
+  avg_llm_first_token_ms?: Maybe<Scalars['Float']['output']>;
+  avg_stt_ms?: Maybe<Scalars['Float']['output']>;
+  avg_total_ms?: Maybe<Scalars['Float']['output']>;
+  avg_tts_first_audio_ms?: Maybe<Scalars['Float']['output']>;
+  /** 95th percentile of the lead stopping to the agent's first sound. */
+  p95_total_ms?: Maybe<Scalars['Float']['output']>;
+  turns: Scalars['Int']['output'];
+};
 
 /** Where each environment's Duncit CRM APK is announced on Slack. */
 export type CrmAppBuildSettings = {
@@ -13393,6 +13435,48 @@ export type CrmCallControlResult = {
   status?: Maybe<Scalars['String']['output']>;
 };
 
+/** One thing that happened on a CRM call: a webhook, a status, an AI turn with its latency, a recording, the cost, an error. */
+export type CrmCallEvent = {
+  __typename?: 'CrmCallEvent';
+  created_at?: Maybe<Scalars['String']['output']>;
+  /** Extra facts as JSON ('' when none). Never a credential. */
+  data: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** PLACED, STATUS, WEBHOOK, STREAM, AI_TURN, RECORDING, COST, CONTROL or ERROR. */
+  kind: Scalars['String']['output'];
+  /** INFO, WARN or ERROR. */
+  level: Scalars['String']['output'];
+  /** AI turns: the words reaching the model to its first word back. */
+  llm_first_token_ms?: Maybe<Scalars['Float']['output']>;
+  log_id: Scalars['ID']['output'];
+  message: Scalars['String']['output'];
+  /** PORTAL or AI. */
+  mode: Scalars['String']['output'];
+  provider: CallProvider;
+  /** AI turns: the lead stopping to their words being transcribed. */
+  stt_ms?: Maybe<Scalars['Float']['output']>;
+  /** AI turns: the lead stopping to the agent's first sound. */
+  total_ms?: Maybe<Scalars['Float']['output']>;
+  /** AI turns: the model's first word to the first sound of the voice. */
+  tts_first_audio_ms?: Maybe<Scalars['Float']['output']>;
+};
+
+export type CrmCallEventTablePage = {
+  __typename?: 'CrmCallEventTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CrmCallEvent>;
+  total: Scalars['Int']['output'];
+};
+
+export type CrmCallLogTablePage = {
+  __typename?: 'CrmCallLogTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CommunicationLog>;
+  total: Scalars['Int']['output'];
+};
+
 /**
  * A reusable Static Content block for AI Calls. The agent picks one when placing
  * an "AI Call" and the Servam AI speaks in this context.
@@ -13424,23 +13508,72 @@ export type CrmCallPromptTablePage = {
   total: Scalars['Int']['output'];
 };
 
-/** Whether CRM calls can be placed right now, and from which numbers. */
-export type CrmCallSetup = {
-  __typename?: 'CrmCallSetup';
-  /** The agent phone Twilio rings for a portal call, or null when there is none. */
-  agent_number?: Maybe<Scalars['String']['output']>;
-  /** CONFIG (TWILIO entry) or PROFILE (the agent's own profile phone). */
-  agent_source?: Maybe<Scalars['String']['output']>;
-  /** The signed-in user may change the TWILIO entry in the Tech portal. */
-  can_configure: Scalars['Boolean']['output'];
-  /** All three required TWILIO keys (account SID, auth token, phone number) are set. */
+/** One calling carrier: whether it can place calls, and how its calls behave. */
+export type CrmCallProviderSetup = {
+  __typename?: 'CrmCallProviderSetup';
+  /** Every required key of its Tech portal entry is set. */
   configured: Scalars['Boolean']['output'];
-  /** The caller-ID (Call From) number, or null when none is configured. */
+  /** Its caller-ID (Call From) number, or null when none is configured. */
   from_number?: Maybe<Scalars['String']['output']>;
   live_transcription: Scalars['Boolean']['output'];
-  /** Required TWILIO fields that are still empty, by their Tech portal field name. */
+  /** Required fields still empty, by their Tech portal field name. */
   missing: Array<Scalars['String']['output']>;
+  provider: CallProvider;
+  /** Its AI calls talk in real time (streaming); otherwise they go turn by turn. */
+  realtime_ai: Scalars['Boolean']['output'];
   recording_enabled: Scalars['Boolean']['output'];
+  /** Mute and hold work on its portal calls (Twilio's conference bridge; Vobiz bridges directly). */
+  supports_hold: Scalars['Boolean']['output'];
+};
+
+/** One carrier's calls over a period. */
+export type CrmCallProviderStats = {
+  __typename?: 'CrmCallProviderStats';
+  ai_calls: Scalars['Int']['output'];
+  answered: Scalars['Int']['output'];
+  /** Average cost of an answered, costed call. */
+  avg_cost_per_call?: Maybe<Scalars['Float']['output']>;
+  calls: Scalars['Int']['output'];
+  /** Sum of the billed cost of the calls whose cost has been read. */
+  cost: Scalars['Float']['output'];
+  /** Calls whose cost has been read. */
+  costed_calls: Scalars['Int']['output'];
+  /** The currency of that cost ('' when none was read). */
+  currency: Scalars['String']['output'];
+  failed: Scalars['Int']['output'];
+  provider: CallProvider;
+  talk_seconds: Scalars['Int']['output'];
+};
+
+/** Whether CRM calls can be placed right now, and from which numbers. The top-level fields describe the DEFAULT carrier (provider). */
+export type CrmCallSetup = {
+  __typename?: 'CrmCallSetup';
+  /** The agent phone rung for a portal call, or null when there is none. */
+  agent_number?: Maybe<Scalars['String']['output']>;
+  /** CONFIG (the carrier's entry) or PROFILE (the agent's own profile phone). */
+  agent_source?: Maybe<Scalars['String']['output']>;
+  /** The signed-in user may change the carrier entries in the Tech portal. */
+  can_configure: Scalars['Boolean']['output'];
+  /** The default carrier's required keys are all set. */
+  configured: Scalars['Boolean']['output'];
+  /** The default carrier's caller-ID (Call From) number, or null when none is configured. */
+  from_number?: Maybe<Scalars['String']['output']>;
+  live_transcription: Scalars['Boolean']['output'];
+  /** The default carrier's required fields that are still empty, by their Tech portal field name (Twilio's when neither is set up). */
+  missing: Array<Scalars['String']['output']>;
+  /** The carrier a call goes through when none is picked; null when neither is configured. */
+  provider?: Maybe<CallProvider>;
+  /** Every carrier, configured or not, so the caller can pick one. */
+  providers: Array<CrmCallProviderSetup>;
+  recording_enabled: Scalars['Boolean']['output'];
+};
+
+export type CrmCallStats = {
+  __typename?: 'CrmCallStats';
+  ai_latency: CrmAiLatencyStats;
+  from: Scalars['String']['output'];
+  providers: Array<CrmCallProviderStats>;
+  to: Scalars['String']['output'];
 };
 
 export type CrmChatMessageInput = {
@@ -17407,6 +17540,7 @@ export type EnvCategory =
   | 'TRUECALLER'
   | 'TURN'
   | 'TWILIO'
+  | 'VOBIZ'
   | 'WHISPER';
 
 export type EnvCategoryCounts = {
@@ -17627,7 +17761,7 @@ export type EnvTestLogEntry = {
   entry_id: Scalars['ID']['output'];
   entry_name: Scalars['String']['output'];
   id: Scalars['ID']['output'];
-  /** Which test ran: QUICK, CONNECTION, EMAIL, IMAGEKIT_UPLOAD, PEXELS, TWILIO_CALL, OPENAI, GEMINI, MSG91_SEND. */
+  /** Which test ran: QUICK, CONNECTION, EMAIL, IMAGEKIT_UPLOAD, PEXELS, TWILIO_CALL, VOBIZ_CALL, OPENAI, GEMINI, MSG91_SEND. */
   kind: Scalars['String']['output'];
   message: Scalars['String']['output'];
   ok: Scalars['Boolean']['output'];
@@ -27744,7 +27878,7 @@ export type Mutation = {
   recommendNextReel: ReelRecommendations;
   /** Work a draft out again from the records, keeping its adjustments and holds. */
   recomputeHrPayrollRun: HrPayrollRun;
-  /** Re-sync a non-terminal call's status from Twilio (fallback when the async callback is missed). */
+  /** Re-sync a non-terminal call's status from its carrier (fallback when the async callback is missed). */
   reconcileCrmCall: CrmAiCallResult;
   /** Re-read AiSensy and cache each template's category, which sets the rate. */
   reconcileWhatsappScenarios: WaScenarioBoard;
@@ -27800,6 +27934,8 @@ export type Mutation = {
   redeemPodReferral: PodMember;
   /** Look up everybody in a saved list again, now. Changes no account and no lead. */
   refreshAudienceContacts: AudienceContactMap;
+  /** Read a Vobiz call's cost again from its call record (it is read automatically after each call). Returns the updated log. */
+  refreshCrmCallCost?: Maybe<CommunicationLog>;
   /** Pull the latest courier tracking for an order now. */
   refreshGiftCardOrderTracking: GiftCardAdminOrder;
   /** Ops: pull the latest tracking from ShipRocket. */
@@ -28912,13 +29048,13 @@ export type Mutation = {
   startChunkedUpload: UploadSession;
   /** Marketing managers: search the internet for competitors of a business. Uses search credits and AI. */
   startCompetitorSearch: CompetitorSearch;
-  /** Place an outbound AI call (Servam-driven) using a Static Content prompt and Servam voice. */
+  /** Place an outbound AI call using a Static Content prompt and a Servam voice. Through Vobiz the agent talks in real time (streaming speech-to-text, model and voice); through Twilio it is turn by turn. */
   startCrmAiCall: CrmAiCallResult;
   /** Start a background discovery of new public leads (Instagram and Google Maps through Serper). Candidates go to the review queue, never straight into the CRM. */
   startCrmLeadDiscovery: CrmLeadDiscoveryJob;
   /** Start a draft from an existing version (edit the current one, or restore an older one). */
   startCrmLeadQualityDraftFromVersion: CrmLeadQualityConfig;
-  /** Place a portal call: Twilio dials the lead, then rings the agent leg (agent_number, else the user's profile phone) into the same conference. */
+  /** Place a portal call: the carrier dials the lead, then rings the agent leg (agent_number, else the configured agent number or the user's profile phone) and bridges them. */
   startCrmPortalCall: CrmAiCallResult;
   /**
    * Start a production -> staging clone and return the job immediately. The copy
@@ -29278,6 +29414,8 @@ export type Mutation = {
   testEnvOpenai: EnvTestRichResult;
   testEnvPexels: EnvTestRichResult;
   testEnvTwilioCall: EnvTestRichResult;
+  /** Place a real Vobiz test call from this entry's caller ID to the number given. */
+  testEnvVobizCall: EnvTestRichResult;
   /** Ask the store whether this application's credentials reach this application's record, and keep the answer. Releases nothing. Tech/Super admin only. */
   testMobileConnection: MobileConnectionResult;
   /** Opens a browser, signs in, and closes it again. */
@@ -34361,6 +34499,11 @@ export type MutationRefreshAudienceContactsArgs = {
 };
 
 
+export type MutationRefreshCrmCallCostArgs = {
+  log_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRefreshGiftCardOrderTrackingArgs = {
   id: Scalars['ID']['input'];
 };
@@ -36880,12 +37023,15 @@ export type MutationStartCompetitorSearchArgs = {
 
 
 export type MutationStartCrmAiCallArgs = {
+  ai_model?: InputMaybe<Scalars['String']['input']>;
   contact_name?: InputMaybe<Scalars['String']['input']>;
   contact_number: Scalars['String']['input'];
   entity?: InputMaybe<CrmAiEntity>;
   entity_type?: InputMaybe<CommsLogEntity>;
   id: Scalars['ID']['input'];
+  language?: InputMaybe<Scalars['String']['input']>;
   prompt_id: Scalars['ID']['input'];
+  provider?: InputMaybe<CallProvider>;
   voice?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -36908,6 +37054,7 @@ export type MutationStartCrmPortalCallArgs = {
   entity?: InputMaybe<CrmAiEntity>;
   entity_type?: InputMaybe<CommsLogEntity>;
   id: Scalars['ID']['input'];
+  provider?: InputMaybe<CallProvider>;
 };
 
 
@@ -37784,6 +37931,12 @@ export type MutationTestEnvPexelsArgs = {
 
 
 export type MutationTestEnvTwilioCallArgs = {
+  id: Scalars['ID']['input'];
+  to: Scalars['String']['input'];
+};
+
+
+export type MutationTestEnvVobizCallArgs = {
   id: Scalars['ID']['input'];
   to: Scalars['String']['input'];
 };
@@ -48147,6 +48300,8 @@ export type Query = {
   creatorLead?: Maybe<CreatorLead>;
   /** With near, only the leads within the radius, nearest first unless another sort is picked. */
   creatorLeadsTable: CreatorLeadTablePage;
+  /** Voices and models for a real-time AI call. */
+  crmAiCallOptions: CrmAiCallOptions;
   /** Which Slack channels Duncit CRM builds announce to, with the channels the bot can see. CRM staff only. */
   crmAppBuildSettings: CrmAppBuildSettings;
   /** The newest downloadable Duncit CRM Android and iOS builds per environment, for the CRM portal's Download app page. CRM staff only. */
@@ -48165,12 +48320,20 @@ export type Query = {
   crmAudiencePreview: CrmAudienceCounts;
   /** The leads a definition would hold, before it is saved. */
   crmAudiencePreviewTable: CrmAudienceLeadPage;
+  /** One call's timeline, oldest first. */
+  crmCallEvents: Array<CrmCallEvent>;
+  /** Every call's events, server-paged (filter by provider, kind, level, mode or log_id). */
+  crmCallEventsTable: CrmCallEventTablePage;
   /** The configured Twilio caller-ID (From) number, shown on call dialogs. */
   crmCallFromNumber?: Maybe<Scalars['String']['output']>;
+  /** Every CRM call, server-paged: carrier, status, cost, recording, transcript. provider narrows it to one carrier. */
+  crmCallLogsTable: CrmCallLogTablePage;
   crmCallPrompt?: Maybe<CrmCallPrompt>;
   crmCallPrompts: Array<CrmCallPrompt>;
   crmCallPromptsTable: CrmCallPromptTablePage;
   crmCallSetup: CrmCallSetup;
+  /** Calls, answers, talk time and cost per carrier, and the AI agent's latency, over the last `days` (default 30, at most 366). */
+  crmCallStats: CrmCallStats;
   crmDynamicFields: Array<CrmDynamicField>;
   /** The two AI Library prompts behind the CRM email writer (SYSTEM, then USER). */
   crmEmailAiPrompts: Array<AiPrompt>;
@@ -50612,6 +50775,10 @@ export type Query = {
   videoGenSetup: VideoGenSetup;
   /** The shared versions of a video, with how each is watched. */
   videoGenShares: Array<VideoGenShare>;
+  /** The Vobiz account's balance and price tier, read live from Vobiz. */
+  vobizAccount: VobizAccount;
+  /** Vobiz's own call records with their cost. Dates are YYYY-MM-DD and need both ends. */
+  vobizCallRecords: VobizCallRecordPage;
   /** Every linked WhatsApp account, the first one first; refresh asks the gateway about each before answering. */
   waAccounts: Array<WaConnection>;
   /** Latest AI tagging job. */
@@ -52280,6 +52447,22 @@ export type QueryCrmAudiencePreviewTableArgs = {
 };
 
 
+export type QueryCrmCallEventsArgs = {
+  log_id: Scalars['ID']['input'];
+};
+
+
+export type QueryCrmCallEventsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCrmCallLogsTableArgs = {
+  provider?: InputMaybe<CallProvider>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryCrmCallPromptArgs = {
   id: Scalars['ID']['input'];
 };
@@ -52292,6 +52475,11 @@ export type QueryCrmCallPromptsArgs = {
 
 export type QueryCrmCallPromptsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCrmCallStatsArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -57211,6 +57399,14 @@ export type QueryVideoGenProjectArgs = {
 
 export type QueryVideoGenSharesArgs = {
   project_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVobizCallRecordsArgs = {
+  end_date?: InputMaybe<Scalars['String']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  per_page?: InputMaybe<Scalars['Int']['input']>;
+  start_date?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -75913,6 +76109,72 @@ export type VideoGenVisibility =
   | 'PRIVATE'
   /** Anyone with the link can watch. */
   | 'PUBLIC';
+
+/** The Vobiz account as Vobiz reports it right now. */
+export type VobizAccount = {
+  __typename?: 'VobizAccount';
+  /** Balance minus reservations: what calls can still spend. */
+  available_balance?: Maybe<Scalars['Float']['output']>;
+  balance?: Maybe<Scalars['Float']['output']>;
+  billing_increment_seconds?: Maybe<Scalars['Int']['output']>;
+  configured: Scalars['Boolean']['output'];
+  credit_limit?: Maybe<Scalars['Float']['output']>;
+  currency: Scalars['String']['output'];
+  /** Why the account could not be read; '' when it was. */
+  error: Scalars['String']['output'];
+  /** The available balance is at or under the account's low-balance threshold. */
+  low_balance: Scalars['Boolean']['output'];
+  low_balance_threshold?: Maybe<Scalars['Float']['output']>;
+  minimum_duration_seconds?: Maybe<Scalars['Int']['output']>;
+  /** Required VOBIZ fields still empty, by their Tech portal field name. */
+  missing: Array<Scalars['String']['output']>;
+  postpaid: Scalars['Boolean']['output'];
+  promotional_balance?: Maybe<Scalars['Float']['output']>;
+  /** Per-minute rate of the account's price tier. */
+  rate_per_minute?: Maybe<Scalars['Float']['output']>;
+  reserved?: Maybe<Scalars['Float']['output']>;
+};
+
+/** One call record (CDR) as Vobiz keeps it. */
+export type VobizCallRecord = {
+  __typename?: 'VobizCallRecord';
+  answered_at?: Maybe<Scalars['String']['output']>;
+  billsec: Scalars['Int']['output'];
+  currency: Scalars['String']['output'];
+  direction: Scalars['String']['output'];
+  duration: Scalars['Int']['output'];
+  ended_at?: Maybe<Scalars['String']['output']>;
+  from: Scalars['String']['output'];
+  hangup_cause: Scalars['String']['output'];
+  hangup_source: Scalars['String']['output'];
+  /** The CRM call log this record belongs to, when it is one of ours. */
+  log_id?: Maybe<Scalars['ID']['output']>;
+  started_at?: Maybe<Scalars['String']['output']>;
+  streaming_cost?: Maybe<Scalars['Float']['output']>;
+  to: Scalars['String']['output'];
+  total_cost?: Maybe<Scalars['Float']['output']>;
+  uuid: Scalars['String']['output'];
+};
+
+export type VobizCallRecordPage = {
+  __typename?: 'VobizCallRecordPage';
+  /** Why the records could not be read; '' when they were. */
+  error: Scalars['String']['output'];
+  page: Scalars['Int']['output'];
+  per_page: Scalars['Int']['output'];
+  rows: Array<VobizCallRecord>;
+  summary: VobizCallRecordSummary;
+  total: Scalars['Int']['output'];
+};
+
+export type VobizCallRecordSummary = {
+  __typename?: 'VobizCallRecordSummary';
+  answered_calls: Scalars['Int']['output'];
+  billable_seconds: Scalars['Int']['output'];
+  duration_seconds: Scalars['Int']['output'];
+  total_calls: Scalars['Int']['output'];
+  total_cost: Scalars['Float']['output'];
+};
 
 export type WaAddContactsInput = {
   /** A MANUAL list from waLeadLists to put them in. */

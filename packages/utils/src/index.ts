@@ -2876,6 +2876,25 @@ export {
   type CrmCallStatus,
   type CrmCallStatusView,
 } from './crm-call';
+// Which carrier (Twilio or Vobiz) a CRM call goes through — CRM portal + Duncit CRM app.
+export {
+  CRM_CALL_PROVIDERS,
+  CRM_CALL_PROVIDER_FIELD_KEYS,
+  CRM_CALL_PROVIDER_LABEL_KEYS,
+  crmConfiguredProviders,
+  crmFormatCallCost,
+  crmNotConfiguredProvider,
+  crmPickCallProvider,
+  crmProviderRealtimeAi,
+  crmProviderSetup,
+  crmProviderSupportsHold,
+  crmProviderTechSection,
+  crmRealtimeVoiceName,
+  isCrmCallProvider,
+  type CrmCallProvider,
+  type CrmCallProviderSetupLike,
+  type CrmCallSetupLike,
+} from './crm-call-provider';
 // CRM managed lists (Amenities, Event Suitability) — CRM portal + Duncit CRM app.
 export {
   crmFilterManagedOptions,

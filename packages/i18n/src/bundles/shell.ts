@@ -959,6 +959,12 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       calculators: 'Calculators',
       calendar: 'Calendar',
       callbackRequests: 'Callback Requests',
+      // Communications › Calls: every CRM call through Twilio or Vobiz.
+      calls: 'Calls',
+      callLogs: 'All Calls',
+      callEvents: 'Event Log',
+      callSettings: 'Carrier Settings',
+      vobizAccount: 'Vobiz Account',
       campaigns: 'Campaigns',
       // Marketing › Campaigns: one entry per channel, then how they run.
       campaignSettings: 'Campaign Settings',

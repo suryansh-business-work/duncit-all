@@ -24,7 +24,9 @@ export function useCategoryLineIcons(): CategoryLineIcons {
 
   return useMemo(() => {
     const byId = new Map(
-      (data?.categories ?? []).flatMap((c) => (c.line_icon_url ? [[c.id, c.line_icon_url] as const] : [])),
+      (data?.categories ?? []).flatMap((c) =>
+        c.line_icon_url ? [[c.id, c.line_icon_url] as const] : [],
+      ),
     );
     return {
       of: (id: string) => byId.get(id),

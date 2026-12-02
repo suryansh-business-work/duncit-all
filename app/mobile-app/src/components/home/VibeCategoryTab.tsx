@@ -90,7 +90,14 @@ export function VibeChipMark({
       justifyContent="center"
       backgroundColor={selected ? '$surface' : '$soft'}
     >
-      <ChipIcon testID={testID} icon={icon} lineIcon={lineIcon} fallback={fallback} tint={color} circle={size} />
+      <ChipIcon
+        testID={testID}
+        icon={icon}
+        lineIcon={lineIcon}
+        fallback={fallback}
+        tint={color}
+        circle={size}
+      />
     </YStack>
   );
 }
@@ -137,7 +144,13 @@ export function VibeCategoryTab({
       backgroundColor={selected ? '$primary' : '$surface'}
       pressStyle={PRESS_STYLE.control}
     >
-      <VibeChipMark testID={testID} icon={icon} lineIcon={lineIcon} fallback={fallback} selected={selected} />
+      <VibeChipMark
+        testID={testID}
+        icon={icon}
+        lineIcon={lineIcon}
+        fallback={fallback}
+        selected={selected}
+      />
       <Text
         fontSize={13}
         fontWeight="600"

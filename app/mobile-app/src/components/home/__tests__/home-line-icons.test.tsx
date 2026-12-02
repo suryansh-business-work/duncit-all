@@ -2,6 +2,7 @@ import { renderHook, screen, waitFor } from '@testing-library/react-native';
 
 import { HomeVibeChips } from '@/components/home/HomeVibeChips';
 import { useCategoryLineIcons } from '@/hooks/useCategoryLineIcons';
+import type { VibeCategory } from '@/hooks/useHomeFeed';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useCategoryLineIconsStore } from '@/stores/category-line-icons.store';
@@ -12,8 +13,14 @@ const mockRequest = jest.mocked(graphqlRequest);
 
 const URL_YOGA = 'https://ik.imagekit.io/d/categories/line-icons/yoga.png';
 
-const categories = [
-  { id: 'well', name: 'Wellness', icon: 'https://ik.imagekit.io/d/old.png', iconLayout: null, subs: [{ id: 'yoga', name: 'Yoga', icon: undefined }] },
+const categories: VibeCategory[] = [
+  {
+    id: 'well',
+    name: 'Wellness',
+    icon: 'https://ik.imagekit.io/d/old.png',
+    iconLayout: null,
+    subs: [{ id: 'yoga', name: 'Yoga', icon: undefined }],
+  },
   { id: 'games', name: 'Games', icon: undefined, iconLayout: null, subs: [] },
 ];
 const lineIcons = {
@@ -36,7 +43,12 @@ describe('HomeVibeChips line icons', () => {
     renderWithProviders(
       <>
         <Probe />
-        <HomeVibeChips categories={categories as never} selectedId="well" onSelect={jest.fn()} lineIcons={lineIcons} />
+        <HomeVibeChips
+          categories={categories}
+          selectedId="well"
+          onSelect={jest.fn()}
+          lineIcons={lineIcons}
+        />
       </>,
     );
     expect(screen.getByTestId('vibe-chip-all-line-icon').props.tintColor).toBe(ink);
@@ -47,7 +59,9 @@ describe('HomeVibeChips line icons', () => {
   });
 
   it('draws the pictures when no line icons are given', () => {
-    renderWithProviders(<HomeVibeChips categories={categories as never} selectedId="" onSelect={jest.fn()} />);
+    renderWithProviders(
+      <HomeVibeChips categories={categories} selectedId="" onSelect={jest.fn()} />,
+    );
     expect(screen.getByTestId('vibe-chip-well-image')).toBeOnTheScreen();
     expect(screen.queryByTestId('vibe-chip-all-line-icon')).toBeNull();
   });

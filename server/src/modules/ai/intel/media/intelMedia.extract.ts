@@ -1,3 +1,4 @@
+import { PDFParse } from 'pdf-parse';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { openaiChat } from '@services/openai/openai.client';
 
@@ -26,31 +27,14 @@ export interface ExtractOptions {
 const TEXT_TYPES = /^text\/(plain|markdown|csv|x-markdown)$/;
 const IMAGE_TYPES = /^image\/(png|jpe?g|webp)$/;
 
-interface PdfPage {
-  getTextContent: (opts: { normalizeWhitespace: boolean }) => Promise<{ items: Array<{ str: string; transform: number[] }> }>;
-}
-type PdfParse = (data: Buffer, opts: { pagerender: (page: PdfPage) => Promise<string> }) => Promise<{ numpages: number }>;
-
 async function pdfPages(buffer: Buffer): Promise<Array<{ page: number; text: string }>> {
-  // The library entry, not the package root: the root runs a debug harness when required directly.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const parse = require('pdf-parse/lib/pdf-parse.js') as PdfParse;
-  const pages: Array<{ page: number; text: string }> = [];
-  await parse(buffer, {
-    pagerender: async (page) => {
-      const content = await page.getTextContent({ normalizeWhitespace: true });
-      let lastY: number | null = null;
-      let text = '';
-      for (const item of content.items) {
-        const y = item.transform[5] ?? 0;
-        text += lastY === null || y === lastY ? item.str : `\n${item.str}`;
-        lastY = y;
-      }
-      pages.push({ page: pages.length + 1, text });
-      return text;
-    },
-  });
-  return pages;
+  const parser = new PDFParse({ data: buffer });
+  try {
+    const result = await parser.getText();
+    return result.pages.map((p) => ({ page: p.num, text: p.text }));
+  } finally {
+    await parser.destroy();
+  }
 }
 
 async function ocrImage(buffer: Buffer, mime: string, opts: ExtractOptions): Promise<string> {

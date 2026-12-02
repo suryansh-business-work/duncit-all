@@ -2839,9 +2839,9 @@ jobs:
           SOCIAL_TOKEN_KEY=${SOCIAL_TOKEN_KEY}
           OPENWA_API_MASTER_KEY=${OPENWA_API_MASTER_KEY}
           APP_VERSION=${APP_VERSION}
+          RELEASE_SHA=${{ github.sha }}
           MWEB_BASE_URL=${{ env.MWEB_URL }}
           PUBLIC_SITE_URL=${{ env.MAIN_SITE_URL }}
-          RELEASE_SHA=${{ github.sha }}
           EARNWITH_URL=${{ env.EARNWITH_URL }}
           ADS_SITE_URL=${{ env.ADS_SITE_URL }}
           PARTNERS_SITE_URL=${{ env.PARTNERS_SITE_URL }}
@@ -3007,10 +3007,10 @@ jobs:
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/lite.env
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 deploy/redeploy.sh \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/redeploy.sh
-          with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 scripts/configure-nginx-tls.sh \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/configure-nginx-tls.sh
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 deploy/rollback.sh \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/rollback.sh
+          with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 scripts/configure-nginx-tls.sh \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/configure-nginx-tls.sh
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 deploy/nginx/${{ env.NGINX_SITE }} \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/nginx/${{ env.NGINX_SITE }}
           with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
@@ -3058,8 +3058,6 @@ jobs:
             "staging.duncit.com staging.server.duncit.com staging.admin.duncit.com staging.mweb.duncit.com staging.partners.duncit.com staging.partners-app.duncit.com staging.ads.duncit.com staging.ads-portal.duncit.com staging.crm.duncit.com staging.finance.duncit.com staging.tech.duncit.com staging.support.duncit.com staging.website.duncit.com staging.legal.duncit.com staging.ai.duncit.com staging.products.duncit.com staging.marketing.duncit.com staging.onboarding.duncit.com staging.hr.duncit.com staging.employee.duncit.com staging.status.duncit.com staging.native.duncit.com staging.open-wa-server.duncit.com staging.earnwith.duncit.com staging.challenge.duncit.com staging.developers.duncit.com staging.regional-club-admin.duncit.com staging.redis.duncit.com staging.venues.duncit.com staging.clubs.duncit.com staging.club-admins.duncit.com staging.hosts.duncit.com staging.pods.duncit.com staging.communications.duncit.com staging.logs.duncit.com staging.analytics.duncit.com staging.localization.duncit.com staging.ecomm.duncit.com staging.ecomm-portal.duncit.com staging.lite.duncit.com staging.lite-portal.duncit.com staging.targets.duncit.com staging.gig-jobs.duncit.com staging.mcp.duncit.com staging.loyalty.duncit.com staging.tests.duncit.com staging.intel.duncit.com staging.uploads.duncit.com staging.workflows.duncit.com staging.agents.duncit.com staging.engagement.duncit.com staging.www.duncit.com staging.sonarqube.duncit.com staging.signoz.duncit.com"
           REMOTE
 
-      - name: Remote redeploy (only changed services)
-        uses: nick-fields/retry@v4
       # Runtime Health deployment ledger (Tech portal › Runtime Health). The
       # token is derived from the JWT secret the server already holds, the way
       # SIMULATOR_SECRET is, so no new secret exists. Reporting is best effort:
@@ -3077,8 +3075,10 @@ jobs:
           SERVICES_LIST: ${{ steps.which.outputs.list }}
         run: node scripts/report-deployment.mjs --status STARTED --services "$SERVICES_LIST"
 
-        with:
+      - name: Remote redeploy (only changed services)
         id: redeploy
+        uses: nick-fields/retry@v4
+        with:
           timeout_minutes: 12
           max_attempts: 5
           retry_wait_seconds: 15
@@ -3091,13 +3091,13 @@ jobs:
                STACK_DIR='${{ env.STACK_DIR }}' \
                CONTAINER_PREFIX='${{ env.CONTAINER_PREFIX }}' \
                PORT_OFFSET='${{ env.PORT_OFFSET }}' \
+               DEPLOY_RUN_ID='${{ github.run_id }}-${{ github.run_attempt }}' \
                ${{ env.STACK_DIR }}/redeploy.sh"
 
-               DEPLOY_RUN_ID='${{ github.run_id }}-${{ github.run_attempt }}' \
       - name: Wait for health (loop until all up)
+        id: health
         uses: nick-fields/retry@v4
         with:
-        id: health
           timeout_minutes: 8
           max_attempts: 24
           retry_wait_seconds: 15
@@ -3135,8 +3135,6 @@ jobs:
               done
               '
 
-      # Only after the health gate passed: these services are live with the
-      # inputs `changes` hashed, so the next run need not rebuild them. A red
       # Post-deploy runtime validation against the REAL deployed environment:
       # every console and website from the server's /status/services catalogue
       # is loaded in Chromium; an uncaught exception, a console.error, a broken
@@ -3201,6 +3199,8 @@ jobs:
           if [ "$ROLLBACK_OUTCOME" = "success" ]; then STATUS=ROLLED_BACK; fi
           node scripts/report-deployment.mjs --status "$STATUS" --services "$SERVICES_LIST" --smoke /tmp/smoke.json
 
+      # Only after the health gate passed: these services are live with the
+      # inputs `changes` hashed, so the next run need not rebuild them. A red
       # step above skips this, and those services are rebuilt next time.
       - name: Restore deploy ledger
         uses: actions/cache/restore@v5

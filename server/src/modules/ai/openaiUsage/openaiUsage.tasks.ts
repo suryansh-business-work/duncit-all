@@ -367,6 +367,12 @@ export const OPENAI_TASKS = {
     description: 'The written summary at the top of scheduled analytics report mails.',
     when_off: 'Report mails are still sent, without the AI summary.',
   },
+  'platform.clickstream_root_cause': {
+    label: 'Clickstream root cause reading',
+    module: 'Platform',
+    description: 'Writes likely explanations and next checks for a failure from its clickstream statistics (Analytics › Clickstream & Behaviour).',
+    when_off: 'The root cause analysis still shows its statistics, without the AI reading.',
+  },
   'localization.auto_translate': {
     label: 'Locale auto-translation',
     module: 'Platform',

@@ -19,6 +19,11 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // A website's own two calls. An agent sees no page and is nobody's visitor, so
   // its figures and its leads would be made up.
   ['recordWebsiteExperienceEvents', 'reported by a website as a visitor sees a campaign or an occasion'],
+  // The apps' own analytics calls. An agent is nobody's app and taps nothing: its events would be made up.
+  ['recordAppEvents', 'reported by the apps as a person uses them'],
+  ['recordAppEvent', 'reported by the apps as a person uses them'],
+  ['recordActivePing', 'reported by the apps as a person uses them'],
+  ['clickstreamClientConfig', 'what an app collects, asked by the app itself; clickstream_get_effective_config is the preview'],
   ['submitWebsiteCampaignLead', 'sent by a visitor who fills in a form on a website'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],

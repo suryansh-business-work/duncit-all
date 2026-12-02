@@ -15,6 +15,7 @@ import {
   str,
   trim,
 } from '@utils/zod-fields';
+import { MICRO_FIELDS } from './clickstream/ingest/clickstreamMicro';
 
 const isLinkOrEmpty = (value: string) => {
   if (!value) return true;
@@ -62,7 +63,7 @@ export const MAX_EVENTS_PER_BATCH = 50;
 
 /** snake_case, starting with a letter: `screen_view`, `element_click`, `search_performed`. */
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,63}$/;
-const PLATFORMS = ['ios', 'android', 'web', 'mweb'] as const;
+const PLATFORMS = ['ios', 'android', 'web', 'mweb', 'crm_android', 'crm_ios'] as const;
 
 /** One event of a `recordAppEvents` batch — the taxonomy fields every surface sends. */
 const productEventSchema = shape({
@@ -90,6 +91,8 @@ const productEventSchema = shape({
   super_category_slug: nullableText(120),
   pod_id: nullableText(40),
   properties_json: trimmedUpTo(2000),
+  // Micro-level fields (Clickstream & Behaviour): all optional, so an old build is stored as before.
+  ...MICRO_FIELDS,
 });
 
 export const recordAppEventsSchema = arr(

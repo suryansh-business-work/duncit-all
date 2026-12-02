@@ -3,6 +3,8 @@ import { AppEventModel, type AppEventPlatform, type AppEventType } from './appEv
 import { rollUpSessions } from './appSession.rollup';
 import { redactText, safeProperties } from './analytics.privacy';
 import type { ProductEventDTO } from './analytics.validator';
+import { dataClassOf } from './clickstream/clickstream.registry';
+import { microDocument } from './clickstream/ingest/clickstreamMicro';
 
 /**
  * Stores a batch of product-analytics events from mWeb or the native app.
@@ -31,6 +33,8 @@ export interface IngestArgs {
   user_id: string | null;
   device_id: string | null;
   now?: Date;
+  /** The Network Metadata switch: network fields are stored only while it is on. */
+  network?: boolean;
 }
 
 /** When the event happened, by the device's clock within reason; null when it is too old to store. */
@@ -47,7 +51,13 @@ const objectIdOrNull = (id: string | null | undefined) =>
   id && Types.ObjectId.isValid(id) ? new Types.ObjectId(id) : null;
 
 /** The stored document for one event — redacted, clamped and stamped with the caller's identity. */
-export function eventDocument(event: ProductEventDTO, identity: { device_id: string; user_id: Types.ObjectId | null }, at: Date) {
+export function eventDocument(
+  event: ProductEventDTO,
+  identity: { device_id: string; user_id: Types.ObjectId | null },
+  at: Date,
+  options: { network: boolean } = { network: false }
+) {
+  const micro = microDocument(event, options);
   return {
     user_id: identity.user_id,
     device_id: identity.device_id,
@@ -73,6 +83,8 @@ export function eventDocument(event: ProductEventDTO, identity: { device_id: str
     super_category_slug: event.super_category_slug ? event.super_category_slug.toLowerCase() : null,
     pod_id: objectIdOrNull(event.pod_id),
     metadata: safeProperties(event.properties_json),
+    ...(micro ? { micro } : {}),
+    data_class: dataClassOf(event.event_name),
     occurred_at: at,
   };
 }
@@ -84,7 +96,7 @@ function documentsOf(args: IngestArgs, identity: { device_id: string; user_id: T
   const now = args.now ?? new Date();
   return args.events.flatMap((event) => {
     const at = eventTime(event.occurred_at, now);
-    return at ? [eventDocument(event, identity, at)] : [];
+    return at ? [eventDocument(event, identity, at, { network: args.network === true })] : [];
   });
 }
 

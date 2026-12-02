@@ -118,6 +118,64 @@ export const analyticsTypeDefs = /* GraphQL */ `
     pod_id: ID
     "A flat JSON object of extra properties; sensitive names are dropped and text is redacted."
     properties_json: String
+    "Clickstream micro fields, all optional (clickstream/ingest/clickstreamMicro.ts). The event schema version."
+    schema_version: Int
+    "Order of the event within its session, from 0."
+    sequence: Int
+    "The Clickstream configuration version the app collected under."
+    config_version: Int
+    correlation_id: String
+    trace_id: String
+    build_number: String
+    device_model: String
+    browser: String
+    screen_w: Int
+    screen_h: Int
+    viewport_w: Int
+    viewport_h: Int
+    pixel_ratio: Float
+    "portrait or landscape."
+    orientation: String
+    "Which layout of the screen this was, so incompatible layouts never share a heatmap."
+    layout_version: String
+    parent_component_id: String
+    component_position: Int
+    "The component's box, normalized 0 to 1 against the viewport."
+    component_x: Float
+    component_y: Float
+    component_w: Float
+    component_h: Float
+    "Where the touch landed: x from 0 to 1 across the viewport; y in viewport heights from the top of the page or screen content (0 to 10)."
+    x: Float
+    y: Float
+    scroll_container: String
+    scroll_y: Int
+    "Percent of the scrollable height seen, 0 to 100."
+    scroll_depth: Float
+    max_scroll_depth: Float
+    "Pixels per second."
+    scroll_velocity: Float
+    "up, down, left or right."
+    scroll_direction: String
+    "Percent of the component in view, 0 to 100."
+    visibility_pct: Float
+    entity_type: String
+    entity_id: String
+    list_position: Int
+    campaign_id: String
+    utm_source: String
+    utm_medium: String
+    utm_campaign: String
+    nav_source: String
+    "Active feature flags or experiments, comma separated."
+    flag_context: String
+    "success, failure, cancelled or pending."
+    action_status: String
+    error_code: String
+    "Redacted on the server; never a value a person typed."
+    error_message: String
+    "wifi, cellular, ethernet, offline or unknown. Kept only while Network Metadata is on."
+    network_type: String
   }
 
   type SuperCategoryCount {

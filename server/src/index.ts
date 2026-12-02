@@ -36,6 +36,7 @@ import { startCompetitorScheduler } from '@modules/crm/marketing/competitors/com
 import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo.planner';
 import { startShortLinkRetentionScheduler } from '@modules/crm/marketing/shortLink.retention';
 import { startAnalyticsRetentionScheduler } from '@modules/platform/analytics/analytics.retention';
+import { startClickstreamScheduler } from '@modules/platform/analytics/clickstream/scheduler/clickstreamScheduler.service';
 import { startContactInviteRetentionScheduler } from '@modules/access/contacts/contacts.retention';
 import { startUploadSessionSweeper } from '@modules/platform/uploadedFile/uploadSession.service';
 import { startPaymentReconciler } from '@modules/finance/payment/payment.reconciler';
@@ -133,6 +134,7 @@ import { startWorkflows } from '@modules/ai/workflow/engine/dispatch';
 import { startSpeechWorker } from '@modules/ai/speech/job/speech.worker';
 import { startSimulator } from '@modules/platform/simulator/simulator.scheduler';
 import { buildSimulatorRouter } from '@modules/platform/simulator/simulator.router';
+import { buildClickstreamRouter } from '@modules/platform/analytics/clickstream/replay/clickstreamReplay.router';
 import { seedSimulatorRegistry } from '@modules/platform/simulator/registry/simulatorRegistry.seed';
 import { seedReviewWorkspace } from '@modules/crm/crmApp/reviewWorkspace.seed';
 import { attachSimulatorHandlers } from '@modules/platform/simulator/sessions/simulator.socket';
@@ -843,6 +845,8 @@ async function bootstrap() {
   // clickstream and daily pings for 13 months, non-members' numbers for 90 days.
   startAnalyticsRetentionScheduler();
   startContactInviteRetentionScheduler();
+  // Clickstream & Behaviour: retention, aggregation and resource jobs, each on its own schedule (Analytics › Scheduler & Audit).
+  startClickstreamScheduler();
 
   // Uploads: close links and chunked uploads nobody finished, and remove their parts.
   startUploadSessionSweeper();
@@ -1143,6 +1147,9 @@ async function bootstrap() {
 
   // Tech portal App Web Simulator: private recordings and videos, by signed link.
   app.use('/simulator', buildSimulatorRouter());
+
+  // Clickstream session-replay chunks and screen-recording frames from the apps (consent + switches checked per upload).
+  app.use('/clickstream', buildClickstreamRouter());
 
   // Marketing portal Video Generation: the GPU bridge's calls (its own secret),
   // and a shared video's file for its watch page (a signed link).

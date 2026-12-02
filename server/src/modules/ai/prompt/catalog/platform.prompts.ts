@@ -38,6 +38,12 @@ const ANALYTICS_SUMMARY_SITE = {
   trigger: 'An analytics report is sent to a subscriber with "AI summary" switched on',
 } as const;
 
+const CLICKSTREAM_ROOT_CAUSE_SITE = {
+  file: 'server/src/modules/platform/analytics/clickstream/intelligence/clickstreamRootCause.ts',
+  surface: 'Analytics · Clickstream & Behaviour > Funnels & Intelligence',
+  trigger: 'Someone runs a root cause analysis while the AI Root Cause switch is on',
+} as const;
+
 const CHANGELOG_SITE = {
   file: 'server/src/modules/platform/appRelease/appRelease.changelog.ts',
   surface: 'Tech · Mobile Applications',
@@ -321,6 +327,46 @@ export const PLATFORM_PROMPTS = [
     ],
     usage: [ANALYTICS_SUMMARY_SITE],
     content: 'Summarise this analytics report:\n{{report_data}}',
+  },
+  {
+    key: 'clickstream.root_cause',
+    name: 'Clickstream root cause reading',
+    description: 'Reads the statistics behind a failure (over-represented platforms, versions, screens, networks, and the steps just before it) and writes likely explanations and what to check next.',
+    category: PLATFORM,
+    role: 'SYSTEM',
+    tasks: ['platform.clickstream_root_cause'],
+    target_model: '',
+    variables: [],
+    usage: [CLICKSTREAM_ROOT_CAUSE_SITE],
+    content: [
+      'You help Duncit engineers investigate a failure seen in app analytics. Duncit runs a member app (Android, iOS, mobile web) and a CRM app for staff.',
+      'The data is JSON: the period, the failure being investigated, how many times it happened, "factors" (a dimension such as platform, app_version, screen or network whose value is over-represented among failures, with failure_share, baseline_share and lift) and "preceding_steps" (the most common last three steps before a failure).',
+      'Everything in the data is correlation. Never say a factor caused the failure; say "likely" or "associated with". Only use numbers present in the data.',
+      '1. summary: two sentences on what the data shows.',
+      '2. hypotheses: up to 4 likely explanations, most likely first, each naming the factor or steps it rests on.',
+      '3. next_steps: up to 4 concrete checks an engineer can make to confirm or rule each one out.',
+      'Plain words, short sentences, no markdown.',
+      'Return STRICT JSON only, exactly this shape: { "summary": string, "hypotheses": [string], "next_steps": [string] }',
+    ].join('\n'),
+  },
+  {
+    key: 'clickstream.root_cause.user',
+    name: 'Clickstream root cause reading — the facts',
+    description: 'Hands over the failure statistics being read, as one JSON object.',
+    category: PLATFORM,
+    role: 'USER',
+    tasks: ['platform.clickstream_root_cause'],
+    target_model: '',
+    variables: [
+      required(
+        'facts',
+        'Failure statistics',
+        'The period, the failure, its count, the over-represented factors and the common preceding steps.',
+        '{"failures":42,"factors":[{"dimension":"app_version","value":"1.86.0","failure_share":0.8,"baseline_share":0.2,"lift":4}],"preceding_steps":[{"trail":"screen_view@Checkout > element_click@Checkout#pay","count":30}]}',
+      ),
+    ],
+    usage: [CLICKSTREAM_ROOT_CAUSE_SITE],
+    content: 'Read these failure statistics:\n{{facts}}',
   },
   {
     key: 'askbot.navigation',

@@ -48,6 +48,12 @@ export const MCP_CATEGORIES = [
   { key: 'communications', label: 'Communications', description: 'Email templates and logs, mail automation, WhatsApp templates and campaigns, SMS and Slack.' },
   { key: 'marketing', label: 'Marketing', description: 'Marketing, short links, social publishing, Reel Studio and Instagram lead search and outreach.' },
   { key: 'analytics', label: 'Analytics', description: 'Product and entity analytics, App Insights (Google Play and App Store statistics), analytics mails, alerts and Google Analytics.' },
+  {
+    key: 'clickstream',
+    label: 'Clickstream & Behaviour',
+    description:
+      'What people do in the Duncit apps, mWeb and the CRM app: overview, events, user activity (audited, with a reason), journeys, interests, ignored content, component and screen performance, funnels, drop-off, frustration, heatmaps, sessions and replays, simulator reconstruction, behaviour insights, storage, bulk deletion (dry run first), retention, scheduled jobs, audit logs and the runtime switches, including the emergency kill switch.',
+  },
   { key: 'targets', label: 'Targets', description: 'The Growth Calculator (preview, save, edit, duplicate and delete growth and revenue target calculations) and monthly employee targets: assign goals, track and review submissions, and the month-end reminder settings, plus the dashboard summary (the current month targets by status, the review queue and the newest growth plan).' },
   { key: 'logs', label: 'Logs & monitoring', description: 'Telemetry, status reports and the GraphQL monitor.' },
   { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the two mobile applications (Duncit and Duncit CRM): builds, testing, releases, store listings, signing and private distribution.' },
@@ -164,6 +170,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   venueTypeDefs: 'venues',
   venueFoodTypeDefs: 'venues',
+  // A venue's staff screen logins and the screens' own calls: setting a password and
+  // signing a screen in are a person's, and a board is read by a screen, not an agent.
+  venueKitchenTypeDefs: null,
   venueSlotTypeDefs: 'venues',
   venuePricingTypeDefs: 'venues',
   venueOfferTypeDefs: 'venues',
@@ -385,6 +394,11 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   videoGenTypeDefs: 'marketing',
 
   analyticsTypeDefs: 'analytics',
+  clickstreamConfigTypeDefs: 'clickstream',
+  clickstreamAnalyticsTypeDefs: 'clickstream',
+  clickstreamHeatmapTypeDefs: 'clickstream',
+  clickstreamSessionTypeDefs: 'clickstream',
+  clickstreamDataTypeDefs: 'clickstream',
   entityAnalyticsTypeDefs: 'analytics',
   productAnalyticsTypeDefs: 'analytics',
   analyticsMailTypeDefs: 'analytics',

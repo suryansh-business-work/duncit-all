@@ -10,6 +10,12 @@
  * index, and swapping it for a TTL one is an index rebuild over the whole
  * collection on every server that boots this code.
  *
+ * The windows for events and sessions are Clickstream's Basic Events and
+ * Session Metadata retention (Analytics › Clickstream & Behaviour › Data
+ * Retention, 395 days by default). This sweep is the safety net that always
+ * holds them, even while the clickstream's own cleanup jobs are switched off;
+ * the shorter windows of the newer data types are those jobs' work.
+ *
  * No-ops under NODE_ENV=test.
  */
 import { logs } from '@observability/log';
@@ -17,6 +23,7 @@ import { startClusterJob } from '@utils/clusterJob';
 import { ActiveUserPingModel } from './activeUser.model';
 import { AppEventModel } from './appEvent.model';
 import { AppSessionModel } from './appSession.model';
+import { getConfigState } from './clickstream/config/clickstreamConfig.store';
 
 export const ANALYTICS_RETENTION_DAYS = 395;
 
@@ -27,11 +34,15 @@ const FIRST_DELAY_MS = 15 * 60_000;
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
 
 export async function purgeExpiredAnalytics(now: Date = new Date()): Promise<number> {
-  const cutoff = new Date(now.getTime() - ANALYTICS_RETENTION_DAYS * DAY_MS);
+  const { retention } = await getConfigState();
+  // The longest window any kind of event is kept: this sweep never deletes an event earlier than its own policy says.
+  const eventDays = Math.max(retention.basic_events ?? ANALYTICS_RETENTION_DAYS, retention.raw_clickstream ?? 0, retention.performance_logs ?? 0, retention.error_sessions ?? 0);
+  const cutoff = new Date(now.getTime() - eventDays * DAY_MS);
+  const sessionCutoff = new Date(now.getTime() - (retention.session_metadata ?? ANALYTICS_RETENTION_DAYS) * DAY_MS);
   const [events, sessions, pings] = await Promise.all([
     AppEventModel.deleteMany({ occurred_at: { $lt: cutoff } }),
     // A session goes with its last event.
-    AppSessionModel.deleteMany({ ended_at: { $lt: cutoff } }),
+    AppSessionModel.deleteMany({ ended_at: { $lt: sessionCutoff } }),
     // Pings are keyed by a YYYY-MM-DD string, which sorts like the date it is.
     ActiveUserPingModel.deleteMany({ date_ymd: { $lt: ymd(cutoff) } }),
   ]);

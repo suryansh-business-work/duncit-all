@@ -26,6 +26,9 @@ export interface IAppSession extends Document {
   events: number;
   screen_views: number;
   clicks: number;
+  /** Error and frustration events in the session (Clickstream); 0 on sessions from before they were counted. */
+  error_count: number;
+  frustration_count: number;
   entry_screen: string;
   entry_at: Date | null;
   exit_screen: string;
@@ -51,6 +54,8 @@ const appSessionSchema = new Schema<IAppSession>(
     events: { type: Number, default: 0, min: 0 },
     screen_views: { type: Number, default: 0, min: 0 },
     clicks: { type: Number, default: 0, min: 0 },
+    error_count: { type: Number, default: 0, min: 0 },
+    frustration_count: { type: Number, default: 0, min: 0 },
     entry_screen: text,
     entry_at: { type: Date, default: null },
     exit_screen: text,

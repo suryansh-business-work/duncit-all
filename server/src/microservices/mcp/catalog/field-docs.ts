@@ -1,5 +1,6 @@
 import { AI_LIMIT_DOCS } from './docs/ai-limits.docs';
 import { AUDIENCE_CONTACT_DOCS } from './docs/audience-contacts.docs';
+import { CLICKSTREAM_DOCS } from './docs/clickstream.docs';
 import { CAMPAIGN_APP_DOCS } from './docs/campaigns-app.docs';
 import { CAMPAIGN_SOCIAL_DOCS } from './docs/campaigns-social.docs';
 import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
@@ -75,6 +76,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...SOCIAL_POST_INSIGHTS_DOCS,
     ...UPLOAD_PART_DOCS,
     ...WORKFLOW_DOCS,
+    ...CLICKSTREAM_DOCS,
     ...VIDEO_GEN_DOCS,
     ...WEBSITE_EXPERIENCE_DOCS,
   })

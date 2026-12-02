@@ -49,7 +49,7 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   { key: 'onboarding', label: 'Onboarding', portal: 'onboarding', categories: ['onboarding', 'hosts'] },
   { key: 'communications', label: 'Communications', portal: 'communications', categories: ['communications'] },
   { key: 'marketing', label: 'Marketing', portal: 'marketing', categories: ['marketing'] },
-  { key: 'analytics', label: 'Analytics', portal: 'analytics', categories: ['analytics'] },
+  { key: 'analytics', label: 'Analytics', portal: 'analytics', categories: ['analytics', 'clickstream'] },
   { key: 'targets', label: 'Targets', portal: 'targets', categories: ['targets'] },
   { key: 'logs', label: 'Logs', portal: 'logs', categories: ['logs'] },
   // A SIMULATOR_USER opens the Tech console for the simulator alone, so the Tech connector asks for the Tech seat itself.

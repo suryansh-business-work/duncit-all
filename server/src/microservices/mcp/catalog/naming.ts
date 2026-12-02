@@ -28,7 +28,7 @@ export const categoryPrefix = (category: string): string => category.replace(/-/
  * `simulator_start_recording`, not `simulator_start_simulator_recording`.
  * Only for a category that is new: a tool's name never changes once a client knows it.
  */
-const SELF_NAMED: ReadonlySet<string> = new Set(['simulator']);
+const SELF_NAMED: ReadonlySet<string> = new Set(['simulator', 'clickstream']);
 
 export function toolNameFor(category: string, fieldName: string): string {
   const words = wordsOf(fieldName);

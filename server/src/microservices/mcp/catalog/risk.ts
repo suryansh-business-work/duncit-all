@@ -78,6 +78,20 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // Clickstream & Behaviour: what every app collects, who may watch, how long data is kept,
+  // and jobs that delete data on a schedule. High-risk configuration (spec section 17).
+  'updateClickstreamConfig',
+  'toggleClickstreamFeature',
+  'manageClickstreamSampling',
+  'manageClickstreamExclusions',
+  'saveClickstreamRule',
+  'importClickstreamConfig',
+  'updateClickstreamRetention',
+  'manageClickstreamStorageLimits',
+  'manageClickstreamScheduler',
+  'runClickstreamJob',
+  'saveClickstreamAccess',
+  'compareClickstreamSession',
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
   // What every recording is read with, where recordings may be sent, and how long words are kept.

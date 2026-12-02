@@ -79,6 +79,8 @@ export const analyticsResolvers = {
         events,
         user_id: ctx.user?.id ?? null,
         device_id: ctx.device_id ?? null,
+        roles: ctx.user?.roles ?? [],
+        bytes: Buffer.byteLength(JSON.stringify(args.events ?? [])),
       });
     },
     deleteUserActivityDay: (

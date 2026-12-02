@@ -167,6 +167,45 @@ describe('CallDock', () => {
     expect(callsTo(docs.CrmAppControlCallDocument)[1]?.[1]).toMatchObject({ action: 'UNMUTE' });
   });
 
+  it('offers Mute only where the call’s carrier can hold, once it knows', async () => {
+    const carrier = (provider: string, supports_hold: boolean) => ({
+      provider,
+      configured: true,
+      missing: [],
+      from_number: null,
+      recording_enabled: true,
+      live_transcription: true,
+      supports_hold,
+      realtime_ai: false,
+    });
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppCallSetupDocument,
+          () => ({
+            crmCallSetup: {
+              configured: true,
+              missing: [],
+              recording_enabled: true,
+              live_transcription: true,
+              can_configure: false,
+              provider: 'TWILIO',
+              providers: [carrier('TWILIO', true), carrier('VOBIZ', false)],
+            },
+          }),
+        ],
+      ]),
+    );
+    dock();
+    live({ provider: 'VOBIZ' });
+    await waitFor(() => expect(callsTo(docs.CrmAppCallSetupDocument)).toHaveLength(1));
+    expect(screen.queryByTestId('call-bar-mute')).toBeNull();
+    expect(screen.getByTestId('call-bar-end')).toBeEnabled();
+
+    live({ provider: 'TWILIO' });
+    expect(await screen.findByTestId('call-bar-mute')).toBeEnabled();
+  });
+
   it('ends the call, then says it is over with its final duration until it is closed', async () => {
     dock();
     live({ answeredAt: new Date(Date.now() - 65_000).toISOString() });

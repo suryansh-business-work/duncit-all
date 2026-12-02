@@ -82,6 +82,27 @@ describe('CallControls', () => {
     expect(onControl.mock.calls.slice(2)).toEqual([['UNMUTE'], ['RESUME']]);
   });
 
+  it('offers only End on a carrier without hold, and says why', () => {
+    const onControl = jest.fn();
+    renderWithTheme(
+      <CallControls
+        muted={false}
+        onHold={false}
+        connected
+        busy={null}
+        onControl={onControl}
+        holdAvailable={false}
+      />,
+    );
+    expect(screen.queryByTestId('call-mute')).toBeNull();
+    expect(screen.queryByTestId('call-hold')).toBeNull();
+    expect(screen.getByTestId('call-controls-hint')).toHaveTextContent(
+      'Mute and hold are not available on Vobiz calls.',
+    );
+    fireEvent.press(screen.getByTestId('call-end'));
+    expect(onControl).toHaveBeenCalledWith('END');
+  });
+
   it('locks every control while one is in flight, and says it is ending', () => {
     renderWithTheme(
       <CallControls muted={false} onHold={false} connected busy="END" onControl={jest.fn()} />,

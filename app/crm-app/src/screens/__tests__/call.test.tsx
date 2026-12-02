@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 import { formatTime } from '@duncit/datetime';
 
@@ -107,6 +107,8 @@ describe('CallScreen', () => {
       id: 'v1',
       contact_number: '9811000001',
       contact_name: 'Rohit',
+      // A server older than carriers names no default: the call goes through whatever it uses.
+      provider: null,
     });
     expect(await screen.findByText('Connecting…')).toBeOnTheScreen();
     expect(screen.getByText('+15550100')).toBeOnTheScreen();
@@ -235,7 +237,7 @@ describe('CallScreen', () => {
     );
     dial.mockResolvedValue('dialer');
     renderWithTheme(<CallScreen />);
-    expect(await screen.findByText('Twilio is not configured')).toBeOnTheScreen();
+    expect(await screen.findByText('Twilio is not set up')).toBeOnTheScreen();
     expect(screen.getByText('Missing: Auth Token')).toBeOnTheScreen();
     expect(screen.getByTestId('call-start')).toBeDisabled();
     // Configure Twilio opens the settings inside the app, not the Tech portal.
@@ -291,7 +293,127 @@ describe('CallScreen', () => {
   });
 });
 
+const carrier = (provider: 'TWILIO' | 'VOBIZ', over: Record<string, unknown> = {}) => ({
+  provider,
+  configured: true,
+  missing: [],
+  from_number: provider === 'TWILIO' ? '+15550100' : '+918071234567',
+  recording_enabled: true,
+  live_transcription: provider === 'TWILIO',
+  supports_hold: provider === 'TWILIO',
+  realtime_ai: provider === 'VOBIZ',
+  ...over,
+});
+const BOTH = { ...SETUP, provider: 'TWILIO', providers: [carrier('TWILIO'), carrier('VOBIZ')] };
+const serveSetup = (crmCallSetup: object) =>
+  serve(new Map<unknown, Handler>([[docs.CrmAppCallSetupDocument, () => ({ crmCallSetup })]]));
+
+describe('CallScreen carriers (Twilio and Vobiz)', () => {
+  it('offers the carriers when both are set up, and calls through the picked one from its number', async () => {
+    serveSetup(BOTH);
+    renderWithTheme(<CallScreen />);
+    const vobiz = await screen.findByTestId('call-provider-VOBIZ');
+    // The default carrier is picked first, with its own caller ID.
+    expect(screen.getByTestId('call-provider-TWILIO')).toBeChecked();
+    expect(screen.getByText('+15550100')).toBeOnTheScreen();
+    fireEvent.press(vobiz);
+    expect(screen.getByText('+918071234567')).toBeOnTheScreen();
+    // Vobiz records but does not transcribe live here.
+    expect(screen.queryByText('Live transcript')).toBeNull();
+    const start = screen.getByTestId('call-start');
+    await waitFor(() => expect(start).not.toBeDisabled());
+    await act(async () => fireEvent.press(start));
+    expect(callsTo(docs.CrmAppStartCallDocument)[0]?.[1]).toMatchObject({ provider: 'VOBIZ' });
+
+    // Vobiz bridges directly: only End is offered, and it says why.
+    expect(await screen.findByText('Connecting…')).toBeOnTheScreen();
+    expect(screen.queryByTestId('call-mute')).toBeNull();
+    expect(screen.queryByTestId('call-hold')).toBeNull();
+    expect(screen.getByTestId('call-controls-hint')).toHaveTextContent(
+      'Mute and hold are not available on Vobiz calls.',
+    );
+    expect(screen.getByTestId('call-end')).toBeOnTheScreen();
+  });
+
+  it('names the one carrier instead of a choice, and calls through it', async () => {
+    serveSetup({
+      ...BOTH,
+      providers: [carrier('TWILIO'), carrier('VOBIZ', { configured: false, missing: ['auth_id'] })],
+    });
+    await startCall();
+    expect(screen.queryByTestId('call-provider-VOBIZ')).toBeNull();
+    expect(callsTo(docs.CrmAppStartCallDocument)[0]?.[1]).toMatchObject({ provider: 'TWILIO' });
+    // Twilio holds: Mute and Hold are offered.
+    expect(await screen.findByTestId('call-mute')).toBeOnTheScreen();
+  });
+
+  it('shows the Vobiz notice, with its own fields, and opens the Vobiz settings', async () => {
+    serveSetup({
+      ...SETUP,
+      configured: false,
+      missing: ['auth_id'],
+      can_configure: true,
+      provider: 'VOBIZ',
+      providers: [
+        carrier('TWILIO', { configured: false, missing: ['account_sid'] }),
+        carrier('VOBIZ', { configured: false, missing: ['auth_id'] }),
+      ],
+    });
+    renderWithTheme(<CallScreen />);
+    expect(await screen.findByText('Vobiz is not set up')).toBeOnTheScreen();
+    expect(screen.getByText('Missing: Auth ID')).toBeOnTheScreen();
+    expect(screen.getByTestId('call-start')).toBeDisabled();
+    fireEvent.press(screen.getByTestId('carrier-configure-VOBIZ'));
+    expect(mockNav.navigate).toHaveBeenCalledWith('TwilioSetup', { provider: 'VOBIZ' });
+  });
+
+  it('names the carrier the server refused, even when another was picked', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [docs.CrmAppCallSetupDocument, () => ({ crmCallSetup: { ...BOTH, can_configure: true } })],
+        [
+          docs.CrmAppStartCallDocument,
+          () => ({
+            startCrmPortalCall: {
+              ok: false,
+              message: 'Vobiz is not configured.',
+              code: 'VOBIZ_NOT_CONFIGURED',
+              log_id: null,
+            },
+          }),
+        ],
+      ]),
+    );
+    renderWithTheme(<CallScreen />);
+    fireEvent.press(await screen.findByTestId('call-provider-VOBIZ'));
+    const start = screen.getByTestId('call-start');
+    await waitFor(() => expect(start).not.toBeDisabled());
+    await act(async () => fireEvent.press(start));
+    expect(await screen.findByTestId('carrier-setup-notice-VOBIZ')).toBeOnTheScreen();
+    expect(screen.queryByTestId('call-error')).toBeNull();
+  });
+});
+
 describe('CallLineCard', () => {
+  it('shows each carrier with its own state, number and settings', async () => {
+    serveSetup({
+      ...BOTH,
+      can_configure: true,
+      providers: [carrier('TWILIO'), carrier('VOBIZ', { configured: false, missing: ['auth_id'] })],
+    });
+    renderWithTheme(<CallLineCard />);
+    const twilio = within(await screen.findByTestId('call-line-TWILIO'));
+    const vobiz = within(screen.getByTestId('call-line-VOBIZ'));
+    expect(twilio.getByText('+15550100')).toBeOnTheScreen();
+    expect(twilio.getByText('Used by default')).toBeOnTheScreen();
+    expect(vobiz.queryByText('Used by default')).toBeNull();
+    expect(vobiz.getByText('Missing: Auth ID')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('settings-twilio'));
+    expect(mockNav.navigate).toHaveBeenLastCalledWith('TwilioSetup');
+    fireEvent.press(screen.getByTestId('settings-carrier-VOBIZ'));
+    expect(mockNav.navigate).toHaveBeenLastCalledWith('TwilioSetup', { provider: 'VOBIZ' });
+  });
+
   it('shows the call line’s numbers and that calls are recorded and transcribed', async () => {
     renderWithTheme(<CallLineCard />);
     expect(await screen.findByText('+15550100')).toBeOnTheScreen();

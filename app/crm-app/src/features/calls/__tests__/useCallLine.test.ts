@@ -192,6 +192,28 @@ describe('useCallLine', () => {
   });
 });
 
+describe('the carrier a call goes through', () => {
+  it('places the call through the picked carrier, and Call again keeps it', async () => {
+    serve();
+    const hook = mount();
+    await act(async () => hook.result.current.start('VOBIZ'));
+    expect(callsTo(docs.CrmAppStartCallDocument)[0]?.[1]).toMatchObject({ provider: 'VOBIZ' });
+    expect(hook.result.current.provider).toBe('VOBIZ');
+    act(() => useCallStore.setState({ status: 'COMPLETED' }));
+    await act(async () => hook.result.current.start());
+    expect(callsTo(docs.CrmAppStartCallDocument)[1]?.[1]).toMatchObject({ provider: 'VOBIZ' });
+  });
+
+  it('leaves the carrier to the server when none is picked, and forgets it for a fresh call', async () => {
+    serve();
+    const hook = mount();
+    await act(async () => hook.result.current.start(null));
+    expect(callsTo(docs.CrmAppStartCallDocument)[0]?.[1]).toMatchObject({ provider: null });
+    act(() => useCallStore.getState().dismiss());
+    expect(useCallStore.getState().provider).toBeNull();
+  });
+});
+
 describe('a call that outlives its screen', () => {
   it('keeps going, and is still followed, after the screen is left', async () => {
     const hook = await placed();

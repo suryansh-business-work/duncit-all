@@ -8,8 +8,10 @@ import { TwilioSetupScreen } from '../settings/TwilioSetupScreen';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/services/graphql.client', () => ({ gqlRequest: jest.fn() }));
+let mockParams: { provider?: string } | undefined;
+jest.mock('@react-navigation/native', () => ({ useRoute: () => ({ params: mockParams }) }));
 
-/** Settings › Twilio: unlock with the emailed code, then edit, save and test the TWILIO entry. */
+/** Settings › Twilio / Vobiz: unlock with the emailed code, then edit, save and test the carrier's entry. */
 
 const request = gqlRequest as jest.Mock;
 const WAIT = { timeout: 3000 };
@@ -43,7 +45,10 @@ const status = (unlocked: boolean) => ({
   envAccessStatus: { unlocked, expires_at: null, sent_to: 'r***@duncit.com' },
 });
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockParams = undefined;
+});
 
 describe('TwilioSetupScreen', () => {
   it('asks for the root admin’s code first, then opens the settings once it is right', async () => {
@@ -70,13 +75,14 @@ describe('TwilioSetupScreen', () => {
             return status(true);
           },
         ],
-        [docs.CrmAppTwilioEntriesDocument, () => ({ envEntries: [ENTRY] })],
+        [docs.CrmAppCarrierEntriesDocument, () => ({ envEntries: [ENTRY] })],
       ]),
     );
     renderWithTheme(<TwilioSetupScreen />);
     expect(await screen.findByTestId('twilio-unlock', {}, WAIT)).toBeOnTheScreen();
     // No entry is read while locked.
-    expect(calls(docs.CrmAppTwilioEntriesDocument)).toHaveLength(0);
+    expect(calls(docs.CrmAppCarrierEntriesDocument)).toHaveLength(0);
+    expect(screen.getByText(/Twilio keys are protected/)).toBeOnTheScreen();
     expect(screen.queryByTestId('env-access-code')).toBeNull();
 
     await act(async () => fireEvent.press(screen.getByTestId('env-access-send')));
@@ -107,10 +113,10 @@ describe('TwilioSetupScreen', () => {
     serve(
       new Map<unknown, Handler>([
         [docs.CrmAppEnvAccessStatusDocument, () => status(true)],
-        [docs.CrmAppTwilioEntriesDocument, () => ({ envEntries: [ENTRY] })],
-        [docs.CrmAppUpdateTwilioEntryDocument, () => ({ updateEnvEntry: { id: 'e1' } })],
+        [docs.CrmAppCarrierEntriesDocument, () => ({ envEntries: [ENTRY] })],
+        [docs.CrmAppUpdateCarrierEntryDocument, () => ({ updateEnvEntry: { id: 'e1' } })],
         [
-          docs.CrmAppTestTwilioEntryDocument,
+          docs.CrmAppTestCarrierEntryDocument,
           () => ({ testEnvEntry: { ok: false, message: 'Twilio says the token is wrong' } }),
         ],
       ]),
@@ -118,6 +124,8 @@ describe('TwilioSetupScreen', () => {
     renderWithTheme(<TwilioSetupScreen />);
     const sid = await screen.findByTestId('twilio-account-sid', {}, WAIT);
     expect(sid.props.value).toBe('AC123');
+    // Opened without a carrier (older links), it reads the TWILIO entry.
+    expect(calls(docs.CrmAppCarrierEntriesDocument)[0]?.[1]).toEqual({ category: 'TWILIO' });
     // The stored token is never shown.
     expect(screen.getByTestId('twilio-auth-token').props.value).toBe('');
     expect(screen.getByText('A token is saved. Leave this blank to keep it.')).toBeOnTheScreen();
@@ -128,11 +136,11 @@ describe('TwilioSetupScreen', () => {
     expect(
       screen.getByText('Enter the number as + and country code, e.g. +14155552671.'),
     ).toBeOnTheScreen();
-    expect(calls(docs.CrmAppUpdateTwilioEntryDocument)).toHaveLength(0);
+    expect(calls(docs.CrmAppUpdateCarrierEntryDocument)).toHaveLength(0);
 
     fireEvent.changeText(screen.getByTestId('twilio-agent-number'), '+919811000001');
     await act(async () => fireEvent.press(screen.getByTestId('twilio-save')));
-    expect(calls(docs.CrmAppUpdateTwilioEntryDocument)[0]?.[1]).toEqual({
+    expect(calls(docs.CrmAppUpdateCarrierEntryDocument)[0]?.[1]).toEqual({
       id: 'e1',
       input: {
         config: [
@@ -145,7 +153,7 @@ describe('TwilioSetupScreen', () => {
     expect(await screen.findByTestId('twilio-result')).toHaveTextContent('Twilio settings saved.');
 
     await act(async () => fireEvent.press(screen.getByTestId('twilio-test')));
-    expect(calls(docs.CrmAppTestTwilioEntryDocument)[0]?.[1]).toEqual({ id: 'e1' });
+    expect(calls(docs.CrmAppTestCarrierEntryDocument)[0]?.[1]).toEqual({ id: 'e1' });
     expect(screen.getByTestId('twilio-result')).toHaveTextContent('Twilio says the token is wrong');
   });
 
@@ -155,11 +163,11 @@ describe('TwilioSetupScreen', () => {
       new Map<unknown, Handler>([
         [docs.CrmAppEnvAccessStatusDocument, () => status(true)],
         [
-          docs.CrmAppTwilioEntriesDocument,
+          docs.CrmAppCarrierEntriesDocument,
           () => ({ envEntries: created ? [{ ...ENTRY, id: 'new1' }] : [] }),
         ],
         [
-          docs.CrmAppCreateTwilioEntryDocument,
+          docs.CrmAppCreateCarrierEntryDocument,
           () => {
             created = true;
             return { createEnvEntry: { id: 'new1' } };
@@ -175,11 +183,11 @@ describe('TwilioSetupScreen', () => {
     fireEvent.changeText(screen.getByTestId('twilio-phone-number'), '+14155552671');
     await act(async () => fireEvent.press(screen.getByTestId('twilio-save')));
     expect(screen.getAllByText('This is required.').length).toBeGreaterThan(0);
-    expect(calls(docs.CrmAppCreateTwilioEntryDocument)).toHaveLength(0);
+    expect(calls(docs.CrmAppCreateCarrierEntryDocument)).toHaveLength(0);
 
     fireEvent.changeText(screen.getByTestId('twilio-auth-token'), 'tok');
     await act(async () => fireEvent.press(screen.getByTestId('twilio-save')));
-    expect(calls(docs.CrmAppCreateTwilioEntryDocument)[0]?.[1]).toEqual({
+    expect(calls(docs.CrmAppCreateCarrierEntryDocument)[0]?.[1]).toEqual({
       input: {
         name: 'Twilio',
         category: 'TWILIO',
@@ -210,5 +218,69 @@ describe('TwilioSetupScreen', () => {
     renderWithTheme(<TwilioSetupScreen />);
     expect(await screen.findByText('Access Denied', {}, WAIT)).toBeOnTheScreen();
     expect(screen.getByTestId('state-retry')).toBeOnTheScreen();
+  });
+});
+
+describe('TwilioSetupScreen for Vobiz', () => {
+  beforeEach(() => {
+    mockParams = { provider: 'VOBIZ' };
+  });
+
+  it('says the Vobiz keys are protected while locked', async () => {
+    serve(new Map<unknown, Handler>([[docs.CrmAppEnvAccessStatusDocument, () => status(false)]]));
+    renderWithTheme(<TwilioSetupScreen />);
+    expect(await screen.findByText(/Vobiz keys are protected/, {}, WAIT)).toBeOnTheScreen();
+    expect(calls(docs.CrmAppCarrierEntriesDocument)).toHaveLength(0);
+  });
+
+  it('reads the VOBIZ entry, checks its fields like the registry, and creates it under auth_id', async () => {
+    let created = false;
+    serve(
+      new Map<unknown, Handler>([
+        [docs.CrmAppEnvAccessStatusDocument, () => status(true)],
+        [docs.CrmAppCarrierEntriesDocument, () => ({ envEntries: created ? [ENTRY] : [] })],
+        [
+          docs.CrmAppCreateCarrierEntryDocument,
+          () => {
+            created = true;
+            return { createEnvEntry: { id: 'v1' } };
+          },
+        ],
+      ]),
+    );
+    renderWithTheme(<TwilioSetupScreen />);
+    await screen.findByTestId('twilio-account-sid', {}, WAIT);
+    expect(calls(docs.CrmAppCarrierEntriesDocument)[0]?.[1]).toEqual({ category: 'VOBIZ' });
+    expect(screen.getByText('Auth ID')).toBeOnTheScreen();
+    expect(screen.getByText('Starts with MA_, from the Vobiz console.')).toBeOnTheScreen();
+
+    // Auth ID and token are required, the caller ID must be + and country code.
+    fireEvent.changeText(screen.getByTestId('twilio-phone-number'), '8071234567');
+    await act(async () => fireEvent.press(screen.getByTestId('twilio-save')));
+    expect(screen.getAllByText('This is required.')).toHaveLength(2);
+    expect(
+      screen.getByText('Enter the number as + and country code, e.g. +14155552671.'),
+    ).toBeOnTheScreen();
+    expect(calls(docs.CrmAppCreateCarrierEntryDocument)).toHaveLength(0);
+
+    fireEvent.changeText(screen.getByTestId('twilio-account-sid'), 'MA_42');
+    fireEvent.changeText(screen.getByTestId('twilio-auth-token'), 'tok');
+    fireEvent.changeText(screen.getByTestId('twilio-phone-number'), '+918071234567');
+    await act(async () => fireEvent.press(screen.getByTestId('twilio-save')));
+    expect(calls(docs.CrmAppCreateCarrierEntryDocument)[0]?.[1]).toEqual({
+      input: {
+        name: 'Vobiz',
+        category: 'VOBIZ',
+        is_default: true,
+        is_active: true,
+        config: [
+          { key: 'auth_id', value: 'MA_42' },
+          { key: 'auth_token', value: 'tok' },
+          { key: 'phone_number', value: '+918071234567' },
+          { key: 'agent_phone_number', value: '' },
+        ],
+      },
+    });
+    expect(await screen.findByTestId('twilio-result')).toHaveTextContent('Vobiz settings saved.');
   });
 });

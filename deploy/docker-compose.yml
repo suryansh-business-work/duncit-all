@@ -404,6 +404,13 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:2052:8080"
+  # The Engagement console (engagement.duncit.com).
+  engagement:
+    image: ${DOCKERHUB_USERNAME}/duncit-engagement:${IMAGE_TAG:-latest}
+    container_name: duncit-engagement
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2053:8080"
 
   # The Targets console (targets.duncit.com).
   targets:

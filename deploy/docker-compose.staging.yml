@@ -407,6 +407,12 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:2152:8080"
+  engagement:
+    image: ${DOCKERHUB_USERNAME}/duncit-engagement:${IMAGE_TAG:-staging}
+    container_name: duncit-staging-engagement
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2153:8080"
 
   targets:
     image: ${DOCKERHUB_USERNAME}/duncit-targets:${IMAGE_TAG:-staging}

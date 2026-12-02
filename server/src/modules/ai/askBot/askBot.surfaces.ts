@@ -313,6 +313,15 @@ export const SURFACES: readonly Surface[] = [
       'The console for Duncit bots and automations. It is new: sign in, a welcome dashboard and your profile, with no bot screens yet.',
   },
   {
+    key: 'engagement',
+    name: 'Engagement',
+    kind: 'PORTAL',
+    host: 'engagement.duncit.com',
+    dev_port: 2053,
+    summary:
+      'The console for Duncit engagement. It is new: sign in, a welcome dashboard and your profile, with no engagement screens yet.',
+  },
+  {
     key: 'workflows',
     name: 'Workflows',
     kind: 'PORTAL',

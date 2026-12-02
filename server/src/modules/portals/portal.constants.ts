@@ -55,6 +55,7 @@ export const PORTAL_ROLE_REQUIREMENTS: Record<string, readonly string[]> = {
   uploads: ['UPLOADS_MANAGER', 'TECH_MANAGER'],
   workflows: ['WORKFLOWS_MANAGER'],
   agents: ['AGENTS_MANAGER'],
+  engagement: ['ENGAGEMENT_MANAGER'],
 };
 
 // Consumer + partner surfaces are never portal-gated at login.

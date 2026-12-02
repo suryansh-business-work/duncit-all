@@ -63,6 +63,8 @@ export const ROLES = [
   'WORKFLOWS_MANAGER',
   // The Agents console (agents.duncit.com).
   'AGENTS_MANAGER',
+  // The Engagement console (engagement.duncit.com).
+  'ENGAGEMENT_MANAGER',
 ] as const;
 
 export type UserRole = (typeof ROLES)[number];
@@ -150,6 +152,7 @@ export const ROLE_CATALOG: RoleDefinition[] = [
   { key: 'UPLOADS_MANAGER', name: 'Uploads Manager', description: 'Uploads console — uploads.duncit.com: every uploaded file (ImageKit and the VPS store) with who, when and from where, deleting and AI re-scans, the dashboard, Upload Settings and the Media Organizer.' },
   { key: 'WORKFLOWS_MANAGER', name: 'Workflows Manager', description: 'Workflows console (workflows.duncit.com): build, run and schedule workflows, answer their approvals and review AI decisions.' },
   { key: 'AGENTS_MANAGER', name: 'Agents Manager', description: 'Agents console (agents.duncit.com): Duncit bots and automations — club WhatsApp rules, their runs and their health.' },
+  { key: 'ENGAGEMENT_MANAGER', name: 'Engagement Manager', description: 'Engagement console (engagement.duncit.com): Duncit engagement. It is new: sign in, a welcome dashboard and your profile.' },
 ];
 
 // The portal login gate (PORTAL_ROLE_REQUIREMENTS / PORTAL_GATE_EXEMPT_KEYS /

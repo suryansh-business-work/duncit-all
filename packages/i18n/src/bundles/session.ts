@@ -87,6 +87,7 @@ export const SESSION_BUNDLE: NestedCatalogue = {
         uploads: 'Every file uploaded on Duncit — ImageKit and the VPS store — with its AI audit and history.',
         workflows: 'Duncit workflows, in one place.',
         agents: 'Duncit bots and automations, in one place.',
+        engagement: 'Duncit engagement, in one place.',
         support: 'Tickets, live chat and customer support.',
         tech: 'Environment, feature flags and platform config.',
         websiteApp: 'Site content, careers, newsroom and blog.',

@@ -19,11 +19,16 @@ import { ClubWaSettingsModel, type IClubWaSettings } from './clubWa.model';
 
 const badInput = (message: string, field: string) => new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT', field } });
 
+/** SUPER_ADMIN and CITY_ADMIN: they may map any group a Duncit number is in. A club admin may not see those groups. */
+export const isClubWriter = (actor: Pick<AuthUser, 'roles'>): boolean => actor.roles.some((role) => CLUB_WRITE_ROLES.includes(role));
+
 export async function assertClubWaAccess(actor: AuthUser, clubId: string): Promise<Types.ObjectId> {
   if (!Types.ObjectId.isValid(clubId)) throw badInput('Pick a club.', 'club_id');
-  if (!actor.roles.some((role) => CLUB_WRITE_ROLES.includes(role))) await clubAdminService.assertClubAdmin(actor, clubId);
+  if (!isClubWriter(actor)) await clubAdminService.assertClubAdmin(actor, clubId);
   return new Types.ObjectId(clubId);
 }
+
+const forbidden = (message: string) => new GraphQLError(message, { extensions: { code: 'FORBIDDEN', field: 'destinations' } });
 
 const destinationInput = z.object({
   account_key: z.string().trim().min(1).max(60),
@@ -84,11 +89,15 @@ export const clubWaSettings = {
     if (input.enabled && input.group_provider === 'AISENSY' && input.destinations.length > 0) {
       throw badInput('AiSensy cannot post into WhatsApp groups. Use OpenWA for groups.', 'group_provider');
     }
+    const current = await ClubWaSettingsModel.findOne({ club_id: clubId });
+    // A club admin tunes the groups a club writer mapped; adding one would mean seeing Duncit's numbers' groups.
+    const mapped = new Set((current?.destinations ?? []).map((destination) => `${destination.account_key}|${destination.group_jid}`));
     const jids = new Set<string>();
     const destinations = [];
     for (const destination of input.destinations) {
       const key = `${destination.account_key}|${destination.group_jid}`;
       if (jids.has(key)) throw badInput('That group is listed twice.', 'destinations');
+      if (!isClubWriter(actor) && !mapped.has(key)) throw forbidden('Only a Duncit city admin can add a WhatsApp group to a club.');
       jids.add(key);
       destinations.push({ ...destination, ...(await resolveGroup(destination.account_key, destination.group_jid)) });
     }
@@ -98,7 +107,6 @@ export const clubWaSettings = {
       destination.primary = destination.primary && !primarySeen;
       primarySeen ||= destination.primary;
     }
-    const current = await ClubWaSettingsModel.findOne({ club_id: clubId });
     const set = { ...input, destinations, triggers: triggersOf(current, input), updated_by_id: actor.id };
     const doc = await ClubWaSettingsModel.findOneAndUpdate({ club_id: clubId }, { $set: set, $setOnInsert: { club_id: clubId } }, { new: true, upsert: true }).lean<SettingsRow>();
     return toSettingsPub(clubId, doc);

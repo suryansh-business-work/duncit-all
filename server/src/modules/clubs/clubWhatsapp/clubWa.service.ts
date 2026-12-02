@@ -76,8 +76,9 @@ async function podOfClub(clubId: Types.ObjectId, podId: string): Promise<Types.O
 }
 
 export const clubWaService = {
-  /** Groups each connected account can post in, to pick from. */
-  async groupChoices() {
+  /** Groups each connected account can post in, to pick from. `onlyFor` keeps a club admin to their club's own groups. */
+  async groupChoices(onlyFor: Types.ObjectId | null = null) {
+    const allowed = onlyFor ? new Set(((await ClubWaSettingsModel.findOne({ club_id: onlyFor }).select('destinations').lean())?.destinations ?? []).map((entry) => `${entry.account_key}|${entry.group_jid}`)) : null;
     const accounts = await WaConnectionModel.find({ status: 'CONNECTED', phone: { $ne: null } }).select('key phone').lean<{ key: string; phone: string }[]>();
     const rows = await Promise.all(
       accounts.map(async (account) => {
@@ -98,7 +99,7 @@ export const clubWaService = {
         });
       })
     );
-    return rows.flat();
+    return rows.flat().filter((choice) => !allowed || allowed.has(`${choice.account_key}|${choice.group_jid}`));
   },
 
   async preview(clubId: Types.ObjectId, podId?: string | null) {

@@ -2,7 +2,7 @@ import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole } from '@middleware/rbac';
 import { auditActorName } from '@utils/audit-actor';
 import type { TableQueryInput } from '@utils/table-query';
-import { assertClubWaAccess, clubWaSettings } from './clubWa.settings';
+import { assertClubWaAccess, clubWaSettings, isClubWriter } from './clubWa.settings';
 import { clubWaService } from './clubWa.service';
 
 type Parent = unknown;
@@ -20,8 +20,8 @@ export const clubWhatsappResolvers = {
   Query: {
     clubWhatsappSettings: async (_p: Parent, args: ByClub, ctx: GraphQLContext) => clubWaSettings.get((await access(ctx, args.club_id)).club),
     clubWhatsappGroupChoices: async (_p: Parent, args: ByClub, ctx: GraphQLContext) => {
-      await access(ctx, args.club_id);
-      return clubWaService.groupChoices();
+      const { actor, club } = await access(ctx, args.club_id);
+      return clubWaService.groupChoices(isClubWriter(actor) ? null : club);
     },
     clubWhatsappPreview: async (_p: Parent, args: ByClub & { pod_id?: string | null }, ctx: GraphQLContext) => clubWaService.preview((await access(ctx, args.club_id)).club, args.pod_id),
     clubWhatsappCommunications: async (_p: Parent, args: ByClub & { query?: TableQueryInput | null }, ctx: GraphQLContext) =>

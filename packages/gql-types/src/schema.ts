@@ -46027,7 +46027,7 @@ export type Query = {
   clubWhatsappCommunications: WhatsappCommunicationPage;
   /** The platform-wide stop for every club's automation. */
   clubWhatsappGlobalStop: ClubWhatsappGlobalStop;
-  /** Groups each connected account is in, to map a club to. Names are for people; the JID is what is saved. */
+  /** Groups each connected account is in, to map a club to. A club admin sees only the groups already mapped to their club; adding one is a club writer's. Names are for people; the JID is what is saved. */
   clubWhatsappGroupChoices: Array<ClubWhatsappGroupChoice>;
   /** The announcement and welcome as they would be posted now, with real data (the next pod when none is named). */
   clubWhatsappPreview: ClubWhatsappPreview;

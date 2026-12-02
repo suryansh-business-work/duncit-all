@@ -159,13 +159,21 @@ describe('by hand', () => {
     await expect(clubWhatsappResolvers.Query.clubWhatsappGlobalStop({}, {}, ctxOf(admin))).resolves.toMatchObject({ paused: true });
   });
 
-  it('saves and reads through the API as a club admin', async () => {
+  it('lets a club admin tune the groups a club writer mapped, never see or add another', async () => {
     const clubAdmin = new Types.ObjectId();
     const clubId = String(await club({ admin_user_ids: [clubAdmin] }));
     const ctx = ctxOf({ id: String(clubAdmin), roles: ['USER'] });
-    await clubWhatsappResolvers.Mutation.saveClubWhatsappSettings({}, { club_id: clubId, input: { enabled: true, destinations: [destination()] } }, ctx);
-    await expect(clubWhatsappResolvers.Query.clubWhatsappSettings({}, { club_id: clubId }, ctx)).resolves.toMatchObject({ enabled: true, updated_at: expect.any(String) });
-    await expect(clubWhatsappResolvers.Query.clubWhatsappGroupChoices({}, { club_id: clubId }, ctx)).resolves.toHaveLength(1);
+    await group({ group_jid: '120363000000000005@g.us', name: 'Another club’s group' });
+
+    await expect(clubWhatsappResolvers.Query.clubWhatsappGroupChoices({}, { club_id: clubId }, ctx)).resolves.toEqual([]);
+    await expect(clubWhatsappResolvers.Mutation.saveClubWhatsappSettings({}, { club_id: clubId, input: { enabled: true, destinations: [destination()] } }, ctx)).rejects.toEqual(refusal('FORBIDDEN', 'destinations'));
+
+    await clubWhatsappResolvers.Mutation.saveClubWhatsappSettings({}, { club_id: clubId, input: { enabled: false, destinations: [destination()] } }, ctxOf(admin));
+    await clubWhatsappResolvers.Mutation.saveClubWhatsappSettings({}, { club_id: clubId, input: { enabled: true, destinations: [destination({ batch_minutes: 15 })] } }, ctx);
+    await expect(clubWhatsappResolvers.Query.clubWhatsappSettings({}, { club_id: clubId }, ctx)).resolves.toMatchObject({ enabled: true, destinations: [{ batch_minutes: 15 }], updated_at: expect.any(String) });
+    const choices = await clubWhatsappResolvers.Query.clubWhatsappGroupChoices({}, { club_id: clubId }, ctx);
+    expect(choices.map((choice) => choice.group_jid)).toEqual([GROUP_JID]);
+    await expect(clubWhatsappResolvers.Mutation.saveClubWhatsappSettings({}, { club_id: clubId, input: { enabled: true, destinations: [destination(), destination({ group_jid: '120363000000000005@g.us' })] } }, ctx)).rejects.toEqual(refusal('FORBIDDEN', 'destinations'));
     await expect(clubWhatsappResolvers.Query.clubWhatsappPreview({}, { club_id: clubId }, ctx)).resolves.toMatchObject({ announcement: null });
     await expect(clubWhatsappResolvers.Query.clubWhatsappCommunications({}, { club_id: clubId }, ctx)).resolves.toMatchObject({ total: 0 });
     await expect(clubWhatsappResolvers.Query.clubWhatsappAutomationStatus({}, { club_id: clubId }, ctx)).resolves.toMatchObject({ pending: 0 });

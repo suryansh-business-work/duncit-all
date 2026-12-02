@@ -188,7 +188,7 @@ export const clubWhatsappTypeDefs = /* GraphQL */ `
   extend type Query {
     "A club's WhatsApp automation. Club admins of that club and club writers only."
     clubWhatsappSettings(club_id: ID!): ClubWhatsappSettings!
-    "Groups each connected account is in, to map a club to. Names are for people; the JID is what is saved."
+    "Groups each connected account is in, to map a club to. A club admin sees only the groups already mapped to their club; adding one is a club writer's. Names are for people; the JID is what is saved."
     clubWhatsappGroupChoices(club_id: ID!): [ClubWhatsappGroupChoice!]!
     "The announcement and welcome as they would be posted now, with real data (the next pod when none is named)."
     clubWhatsappPreview(club_id: ID!, pod_id: ID): ClubWhatsappPreview!

@@ -23,6 +23,7 @@ export function DiscoverNearbyCard({ onPress }: Readonly<{ onPress: () => void }
       onPress={onPress}
       alignItems="center"
       gap={12}
+      marginHorizontal={16}
       paddingHorizontal={12}
       paddingVertical={10}
       borderRadius={16}

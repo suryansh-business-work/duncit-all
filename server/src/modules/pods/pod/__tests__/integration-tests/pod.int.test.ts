@@ -518,6 +518,39 @@ describe('pod comment reactions (explore item 4)', () => {
 
     await expect(podService.tableMine('not-an-object-id')).rejects.toThrow(/authentication required/i);
   });
+
+  it('splits a host’s pods into the Studio pages, each with its own server total', async () => {
+    const host = new Types.ObjectId();
+    const day = 86_400_000;
+    const mk = (title: string, over: Record<string, unknown>) =>
+      PodModel.create(makePod({ pod_title: title, pod_hosts_id: [host], ...over }));
+    await mk('Upcoming', {});
+    await mk('Live', { pod_date_time: new Date(Date.now() - 3_600_000) });
+    await mk('Past unsettled', { pod_date_time: new Date(Date.now() - 3 * day) });
+    await mk('Past settled', { pod_date_time: new Date(Date.now() - 4 * day), completed_at: new Date() });
+    await mk('Waiting', { venue_approval_status: 'PENDING', is_active: false });
+    await mk('Turned down', { venue_approval_status: 'DECLINED', is_active: false });
+    await mk('Saved draft', { is_active: false });
+    await mk('Cancelled', { deleted_at: new Date() });
+    const titles = async (narrow: Parameters<typeof podService.tableMine>[2]) => {
+      const page = await podService.tableMine(String(host), { page_size: 50 }, narrow);
+      return { total: page.total, titles: page.rows.map((row) => row!.pod_title).sort() };
+    };
+
+    expect(await titles({ statuses: ['ACTIVE'], lifecycle: 'UPCOMING' })).toEqual({ total: 1, titles: ['Upcoming'] });
+    expect(await titles({ statuses: ['ACTIVE'], lifecycle: 'ONGOING' })).toEqual({ total: 1, titles: ['Live'] });
+    expect(await titles({ statuses: ['ACTIVE', 'COMPLETED'], lifecycle: 'COMPLETED' })).toEqual({
+      total: 2,
+      titles: ['Past settled', 'Past unsettled'],
+    });
+    expect(await titles({ statuses: ['AWAITING_VENUE'] })).toEqual({ total: 1, titles: ['Waiting'] });
+    expect(await titles({ statuses: ['VENUE_REJECTED'] })).toEqual({ total: 1, titles: ['Turned down'] });
+    expect(await titles({ statuses: ['DRAFT'] })).toEqual({ total: 1, titles: ['Saved draft'] });
+    // Cancelled pods are read only when asked for.
+    expect(await titles({ statuses: ['CANCELLED'] })).toEqual({ total: 1, titles: ['Cancelled'] });
+    // Without a narrow, every live pod comes back — what older apps get.
+    expect((await titles(undefined)).total).toBe(7);
+  });
 });
 
 describe('PodProductRequest.free_delivery_above (pod-shop free-delivery badge)', () => {

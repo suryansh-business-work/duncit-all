@@ -264,6 +264,8 @@ export const podTypeDefs = /* GraphQL */ `
     is_deleted: Boolean!
     deleted_at: String
     venue_approval_status: PodVenueApproval!
+    "What the venue said when it turned this pod down. Only the pod's hosts and staff read it; everyone else, and every pod that was not declined, reads null."
+    venue_decline_reason: String
     "The Auto Pod offer this pod materialized from — null for ordinary pods."
     auto_pod_id: ID
     """
@@ -705,8 +707,15 @@ export const podTypeDefs = /* GraphQL */ `
       lifecycle: PodLifecycle
     ): PodTablePage!
     myHostPods(from: String, to: String): [Pod!]!
-    "Table page over the caller's own hosted pods (myHostPods rows)."
-    myHostPodsTable(query: TableQueryInput): PodTablePage!
+      @deprecated(reason: "Returns at most 200 pods and no total. Use myHostPodsTable with statuses / lifecycle; kept for older app versions.")
+    """
+    Table page over the caller's own hosted pods, with a server total.
+    statuses (any of) and lifecycle narrow it to one Studio page: Your Pods
+    (ACTIVE, or ACTIVE + COMPLETED for Past, by lifecycle), Requested Pods
+    (AWAITING_VENUE / VENUE_REJECTED) and saved Draft Pods (DRAFT). Both are
+    optional and additive; with neither every hosted pod comes back, as before.
+    """
+    myHostPodsTable(query: TableQueryInput, statuses: [PodRowStatus!], lifecycle: PodLifecycle): PodTablePage!
     """
     One pod. Past its end it takes no booking and the apps sell nothing on it:
     seats_taken is then how many joined, never how many attended, and

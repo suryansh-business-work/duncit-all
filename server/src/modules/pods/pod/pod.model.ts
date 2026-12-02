@@ -247,6 +247,8 @@ export interface IPod extends Document {
    * on its own. Written by the club's hide/show and by the save hook below. */
   hidden_by_club: boolean;
   venue_approval_status: PodVenueApproval;
+  /** The venue's words when it turned the pod down (Requested Pods › Rejected); cleared once the host sends it again. */
+  venue_decline_reason?: string | null;
   /** The Auto Pod offer this pod materialized from (null for ordinary pods). */
   source_auto_pod_id?: Types.ObjectId | null;
   /** Retired recurring pods, kept on the rows so a rollback can rebuild them:
@@ -412,6 +414,7 @@ const podSchema = new Schema<IPod>(
       enum: ['NONE', 'PENDING', 'APPROVED', 'DECLINED'],
       default: 'NONE',
     },
+    venue_decline_reason: { type: String, default: null, trim: true, maxlength: 1000 },
     source_auto_pod_id: { type: Schema.Types.ObjectId, ref: 'AutoPod', default: null, index: true },
     series_id: { type: Schema.Types.ObjectId, ref: 'PodSeries', default: null, index: true },
     series_role: { type: String, enum: ['PARENT', 'DATE'], default: null },

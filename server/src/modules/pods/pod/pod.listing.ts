@@ -261,16 +261,37 @@ export const podListingMethods = {
   /** Host-scoped table page for myHostPodsTable. The baseFilter pins
    * pod_hosts_id to the caller ($and-merged by runTableQuery), so client
    * filters can never widen the scope to another host's pods. Like
-   * listMyHostPods, the host still sees their own PENDING-approval pods. */
-  async tableMine(userId: string, input?: TableQueryInput | null) {
+   * listMyHostPods, the host still sees their own PENDING-approval pods.
+   *
+   * `narrow` splits the host's pods into the Studio's pages, each with its own
+   * server total: Your Pods (ACTIVE / COMPLETED by lifecycle), Requested Pods
+   * (AWAITING_VENUE, VENUE_REJECTED) and saved Draft Pods (DRAFT). `statuses`
+   * is any-of; `lifecycle` must hold as well. Both are optional, so a client
+   * that sends neither gets every pod as before. CANCELLED among the statuses
+   * opts into soft-deleted rows. */
+  async tableMine(
+    userId: string,
+    input?: TableQueryInput | null,
+    narrow?: { statuses?: readonly PodRowStatus[] | null; lifecycle?: PodLifecycle | null }
+  ) {
     if (!Types.ObjectId.isValid(userId)) {
       throw new GraphQLError('Authentication required', { extensions: { code: 'UNAUTHENTICATED' } });
     }
+    const baseFilter: Record<string, unknown> = { pod_hosts_id: new Types.ObjectId(userId) };
+    const statuses = [...new Set(narrow?.statuses ?? [])];
+    // Each status and the lifecycle carry their own `deleted_at` / `$or`, so they
+    // meet under `$and` rather than one overwriting the other's keys.
+    const parts: Record<string, unknown>[] = [];
+    if (statuses.length) parts.push({ $or: statuses.map((status) => podRowStatusFilter(status)) });
+    if (narrow?.lifecycle) parts.push(podLifecycleFilter(narrow.lifecycle, new Date()));
+    if (parts.length) baseFilter.$and = parts;
+    const includeDeleted = statuses.includes('CANCELLED') || narrow?.lifecycle === 'CANCELLED';
     const { docs, total, page, page_size } = await runTableQuery<any>(
       PodModel,
-      { pod_hosts_id: new Types.ObjectId(userId) },
+      baseFilter,
       coerceLegacyPodTypeFilters(input),
-      POD_TABLE_CONFIG
+      POD_TABLE_CONFIG,
+      includeDeleted ? { includeDeleted: true } : undefined
     );
     const slugMap = await loadClubSlugMap(docs);
     return { rows: docs.map((d) => toPub(d, slugMap)), total, page, page_size };

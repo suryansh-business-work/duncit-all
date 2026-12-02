@@ -2,6 +2,7 @@ import { Types } from 'mongoose';
 import { podService, mapPodToPublic, loadPodClubSlugMap } from './pod.service';
 import { podCancellationRisk } from './pod.cancellationRisk';
 import type { PodLifecycle } from './pod.lifecycle';
+import type { PodRowStatus } from './pod.rowStatus';
 import { podDashboardService } from './pod.dashboard';
 import { podFreeArrangementsService } from './pod.freeArrangements';
 import type { TableQueryInput } from '@utils/table-query';
@@ -101,6 +102,18 @@ export const podResolvers = {
       // Same batched read `Pod.club` uses, so a page of rows costs one lookup.
       const club = await loadClub(ctx, String(parent.club_id));
       return club?.hidden_reason || null;
+    },
+    // The venue's note to the host: the pod type is served to every audience,
+    // so only the pod's own hosts (and staff) read it, and only while declined.
+    venue_decline_reason: (
+      parent: { venue_decline_reason?: string | null; venue_approval_status?: string | null; pod_hosts_id?: unknown[] },
+      _a: unknown,
+      ctx: GraphQLContext
+    ): string | null => {
+      if (parent.venue_approval_status !== 'DECLINED' || !parent.venue_decline_reason) return null;
+      const userId = ctx.user?.id;
+      const isHost = !!userId && (parent.pod_hosts_id ?? []).some((id) => String(id) === userId);
+      return isHost || isAdminCtx(ctx) ? parent.venue_decline_reason : null;
     },
     reel_has_audio: (parent: any): Promise<boolean | null> => reelHasAudio(parent),
     /**
@@ -297,9 +310,13 @@ export const podResolvers = {
       await primePodRelations(ctx, rows);
       return rows;
     },
-    myHostPodsTable: async (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
+    myHostPodsTable: async (
+      _p: unknown,
+      args: { query?: any; statuses?: PodRowStatus[] | null; lifecycle?: PodLifecycle | null },
+      ctx: GraphQLContext
+    ) => {
       const user = requireAuth(ctx);
-      const page = await podService.tableMine(user.id, args.query);
+      const page = await podService.tableMine(user.id, args.query, { statuses: args.statuses, lifecycle: args.lifecycle });
       throwIfClientGone(ctx);
       await primePodRelations(ctx, page.rows);
       return page;

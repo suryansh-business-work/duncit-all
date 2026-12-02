@@ -918,7 +918,9 @@ export async function applyDecline(slot: IVenueSlot, reason: string, actor: Decl
   const before = beforePod ? snapshotPod(beforePod) : null;
   const pod = await PodModel.findByIdAndUpdate(
     podId,
-    { $set: { venue_approval_status: 'DECLINED', is_active: false, venue_slot_id: null } },
+    // The reason rides on the pod too: the slot that held it may be deleted just
+    // above, and the host's Rejected list must still say why.
+    { $set: { venue_approval_status: 'DECLINED', is_active: false, venue_slot_id: null, venue_decline_reason: note || null } },
     { new: true }
   );
   if (!pod) return;

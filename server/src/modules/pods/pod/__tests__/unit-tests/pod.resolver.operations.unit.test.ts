@@ -115,7 +115,14 @@ describe('admin-only pod operations', () => {
 describe('signed-in pod operations', () => {
   const authOps: [string, 'Q' | 'M', unknown, jest.Mock, unknown[]][] = [
     ['myHostPods', 'Q', { from: 'a', to: 'b' }, podService.listMyHostPods, ['u1', { from: 'a', to: 'b' }]],
-    ['myHostPodsTable', 'Q', { query: { page: 1 } }, podService.tableMine, ['u1', { page: 1 }]],
+    ['myHostPodsTable', 'Q', { query: { page: 1 } }, podService.tableMine, ['u1', { page: 1 }, { statuses: undefined, lifecycle: undefined }]],
+    [
+      'myHostPodsTable',
+      'Q',
+      { query: { page: 1 }, statuses: ['ACTIVE', 'COMPLETED'], lifecycle: 'COMPLETED' },
+      podService.tableMine,
+      ['u1', { page: 1 }, { statuses: ['ACTIVE', 'COMPLETED'], lifecycle: 'COMPLETED' }],
+    ],
     ['coHostCandidates', 'Q', { sub_category_id: 's' }, coHost.candidates, ['u1', { sub_category_id: 's' }]],
     ['hostPodDeleteImpact', 'Q', { pod_doc_id: 'p' }, podService.hostDeleteImpact, ['p', 'u1']],
     ['createPartnerPod', 'M', { input: { x: 1 } }, podService.createForPartner, ['u1', { x: 1 }]],

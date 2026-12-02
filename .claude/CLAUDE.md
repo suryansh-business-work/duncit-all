@@ -102,7 +102,9 @@ Ensure complete backward compatibility across mWeb, Native Android, and iOS appl
 83. After every code push to staging, monitor the PR and GitHub Actions status every 10 minutes until all checks are green. If any check fails, immediately investigate the root cause, apply the necessary fix to the same branch, push the changes, and rerun only the specific failed job or check without restarting workflows or jobs that have already passed, wherever GitHub Actions supports selective reruns. Continue monitoring and resolving failures until all required PR checks pass, the staging pipeline is successful, and the code is ready for merging. Never ignore failed checks, bypass CI requirements, or merge code while any required check is failing.
 84. Whenever any portal feature, API, workflow, schema, permission, configuration, or business logic is added, modified, or removed, automatically identify, synchronize, and update all related MCP servers, MCP tools, tool definitions, handlers, input/output schemas, integrations, documentation, and dependencies to ensure complete consistency between the portal and its MCP ecosystem. Every relevant MCP tool must always reflect the latest portal functionality without missing, outdated, or broken capabilities. Treat MCP synchronization as a mandatory part of every portal change, validate backward compatibility, run relevant tests, and ensure all affected MCP tools are fully updated and verified before considering the task complete.
 85. **Env Registry Audit (before EVERY push):** `server/src/modules/platform/envEntry/env-registry.json` is the single source of truth for every environment value — the Tech portal's categories, fields, labels, hints, descriptions (why each value is used), validation and `usedIn` files load from it, and its `githubSecrets` section lists the only GitHub Actions secrets allowed to stay (each with `whyNotTechPortal`). Before every push run `node scripts/audit-env-registry.mjs`. If it reports drift, run `node scripts/audit-env-registry.mjs --write`, review the diff, write a real `description` + `validation` for any new field or secret, and commit the JSON with the change. Never add a value as a GitHub secret or a `VITE_*`/`--build-arg` when the server can resolve it from the Tech portal at runtime (`getRuntimeEnvValue` / `publicClientConfig`); add it to the registry instead. The husky pre-push hook runs the audit too, and CI runs it in Shared Gates.
-86. **AI Cost Report (after EVERY push):** Right after a push to a PR branch run `node scripts/ai-cost-report.mjs`. It posts one comment on the PR's Conversation tab with, per commit of that push, the LLM, the editor, input and output tokens (cache read/write shown) and the estimated cost, measured from the Claude Code session transcripts. It skips commits an earlier comment already covered, so re-running is safe; use `--dry-run` to preview. Rates live in `scripts/lib/ai-pricing.json`: when a new model shows up as "unpriced", add its rate card there (and its test in `scripts/lib/ai-cost.test.mjs`), never guess a price.
+86. **AI Cost Report (after EVERY push):** Right after a push to a PR branch run `node scripts/ai-cost-report.mjs`. It keeps ONE comment on the PR's Conversation tab for the whole PR: a single line with total input tokens, output tokens and the models used, then a small table with each model's input, output and cost plus a total row, measured from the Claude Code session transcripts. Each run adds only the commits after the one the comment already covers and edits that comment in place (older AI-cost comments are removed), so re-running is safe; use `--dry-run` to preview. Rates live in `scripts/lib/ai-pricing.json`: when a new model shows up as "unpriced", add its rate card there (and its test in `scripts/lib/ai-cost.test.mjs`), never guess a price.
+87. **100% Coverage on New & Changed Code:** Every new feature or change must ship with 100% test coverage of the code it adds or modifies (new-code / diff coverage: lines, branches, functions and statements) across server, packages, mWeb, Portals, Native and CRM apps. The overall project coverage floor (85%+) still applies on top of this. Reach 100% with real, meaningful tests as per the testing rules above — never with dummy, snapshot-only or assertion-free tests, and never by excluding files, adding `istanbul ignore` / coverage-ignore comments, or changing coverage config to hide uncovered code. Check the new-code coverage in SonarQube / the coverage report before considering the task complete; if any changed line or branch is uncovered, add the missing tests and push again.
+88. **Keep Packages Up to Date:** Keep every dependency current — both newly added packages and the existing ones in every `package.json` (root, `server`, `packages/*`, `portals/*`, `app/*`). When adding a package, use its latest stable version. Periodically (and whenever touching a workspace) check for outdated packages (`pnpm outdated -r`) and update them. Rules: read the changelog/release notes before every upgrade; patch and minor updates can be batched, but each major upgrade goes in its own commit with the required code migrations; for Expo / React Native apps use `npx expo install` (or `expo install --fix`) so native packages stay compatible with the current Expo SDK; keep shared versions aligned across workspaces; commit the updated `pnpm-lock.yaml` with the `package.json` changes; fix any deprecation warnings the update surfaces. An update is complete only when typecheck, lint, all tests, builds and the CI/CD + SonarQube gates are green — never leave the repo on a half-applied upgrade, and never upgrade in a way that breaks backward compatibility for older app versions.
 
 ## Project Specific
 1. E-commerce (https://ecomm.duncit.com) and Partner Brand (https://partners-app.duncit.com/ecomm-brand) are separate things. Please keep this in mind and do not mix them up.
@@ -135,3 +137,32 @@ Ensure complete backward compatibility across mWeb, Native Android, and iOS appl
 - Report modified MCPs, vulnerabilities fixed, test results, and unresolved issues.
 
 **Non-negotiable:** No MCP operation may execute unless validation, authentication, authorization, scope checks, and required business approvals succeed server-side.
+
+CRM Web Portal and CRM Mobile App must have 100% point-to-point feature parity. The only difference should be the UI/UX: CRM Web must be desktop-friendly, while CRM Mobile App must be mobile-friendly, with the same theme and brand identity.
+
+## Mandatory Local Validation Before Every Push
+
+Never push code without thoroughly validating it in the local environment. Successful compilation or build alone does not guarantee runtime stability.
+
+Before every Git push, you MUST:
+
+- Run all affected frontend and backend applications locally.
+- Verify all affected pages, screens, components, routes, APIs, and user flows.
+- Ensure zero runtime errors, uncaught exceptions, and unhandled promise rejections.
+- Ensure zero application-related browser console errors and backend runtime errors.
+- Verify API responses, database operations, integrations, and dependencies.
+- Check for undefined/null reference errors, hydration errors, rendering failures, and application crashes.
+- Run linting, type checking, unit tests, integration tests, E2E tests, and production builds.
+- Validate runtime behaviour using the production build locally, not just the development server.
+- Test loading, empty, error, and edge-case scenarios.
+- Fix all identified issues and repeat validation until everything passes.
+
+### Strict Push Gate
+
+- Do not push if any validation fails.
+- Do not suppress, ignore, bypass, or hide errors to pass validation.
+- Do not rely on GitHub Actions or deployment environments to discover issues that can be detected locally.
+- Push only after all mandatory local validations have successfully passed.
+- If any required validation cannot be performed, consider the push blocked.
+
+This instruction applies to every code change, regardless of its size or complexity. No exceptions.

@@ -941,6 +941,22 @@ export const WA_EVENTS: readonly WaEvent[] = [
     params: ['Recipient name', 'Amount', 'Refund for', 'Working days'],
   },
   {
+    key: 'USER_CLUB_WELCOME',
+    campaign: 'club_welcome_user',
+    audience: 'USER',
+    category: 'notification',
+    fires: 'A member follows a club for the first time (club WhatsApp automation)',
+    params: ['Recipient name', 'Club name', 'Club link'],
+  },
+  {
+    key: 'USER_BACKOUT_CONFIRMED',
+    campaign: 'backout_confirmed_user',
+    audience: 'USER',
+    category: 'transactional',
+    fires: 'A member cancels a free spot or backs out of a paid pod, whole booking or some seats (club WhatsApp automation)',
+    params: ['Recipient name', 'Pod title', 'Date', 'Pod link'],
+  },
+  {
     key: 'USER_CONTACT_CHANGED',
     campaign: 'contact_changed_user',
     audience: 'USER',

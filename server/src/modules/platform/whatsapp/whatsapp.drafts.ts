@@ -553,6 +553,28 @@ export const WA_TEMPLATE_DRAFTS: Readonly<Record<string, WaTemplateDraft>> = {
       'Hi Aarav, your refund of Rs 450.00 for Sunday Badminton Doubles has been processed. ' +
       'It usually reaches your original payment method within 5-7 working days. Team Duncit',
   },
+  USER_CLUB_WELCOME: {
+    // MARKETING: a welcome after a follow invites them to come back for pods; Meta treats that as promotional.
+    category: 'MARKETING',
+    language: 'English',
+    body:
+      'Hi {{1}}, welcome to {{2}} on Duncit! You will hear about new pods, changes and meetups here. ' +
+      'See what is coming up and book your spot: {{3}} Team Duncit',
+    sample:
+      'Hi Aarav, welcome to Lucknow Sketchers on Duncit! You will hear about new pods, changes and meetups here. ' +
+      'See what is coming up and book your spot: https://mweb.duncit.com/club/lucknow-sketchers Team Duncit',
+  },
+  USER_BACKOUT_CONFIRMED: {
+    // UTILITY: it confirms a change the person just made to their own booking.
+    category: 'UTILITY',
+    language: 'English',
+    body:
+      'Hi {{1}}, your spot at {{2}} on {{3}} has been released as you asked. ' +
+      'If a refund is due, we will message you once it is processed. Pod details: {{4}} Team Duncit',
+    sample:
+      'Hi Aarav, your spot at Sunday Sketch Walk on 25 Aug 2026 has been released as you asked. ' +
+      'If a refund is due, we will message you once it is processed. Pod details: https://mweb.duncit.com/club/lucknow-sketchers/pod/sunday-sketch-walk Team Duncit',
+  },
   USER_CONTACT_CHANGED: {
     category: 'UTILITY',
     language: 'English',

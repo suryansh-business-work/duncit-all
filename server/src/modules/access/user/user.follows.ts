@@ -55,6 +55,10 @@ export const userFollowMethods = {
       import('@modules/clubs/clubWhatsapp/clubWa.events')
         .then(({ recordClubWaEvent }) => recordClubWaEvent({ trigger: 'MEMBER_JOINED', key: `club-follow:${String(follow._id)}`, club_id: club._id, user_id }))
         .catch((error) => logs.server.warn('userFollows', 'clubWhatsapp', { error }));
+      // And the person gets the club's welcome on WhatsApp (an AiSensy template, once per follow row).
+      import('@modules/clubs/clubWhatsapp/clubWa.individual')
+        .then(({ sendClubWelcome }) => sendClubWelcome(user_id, club._id, `club-follow:${String(follow._id)}`))
+        .catch((error) => logs.server.warn('userFollows', 'clubWelcome', { error }));
     } catch (e: any) {
       if (e?.code !== 11000) throw e;
     }

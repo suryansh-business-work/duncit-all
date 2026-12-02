@@ -326,6 +326,15 @@ export function tellClubWhatsapp(trigger: ClubWaTrigger, key: string, podId: unk
     .catch((error) => logs.server.warn('podMember', 'clubWhatsapp', { error }));
 }
 
+/** A spot given up (free cancel or backout): the club's group hears of it, and the person gets a
+ * WhatsApp note that it is released, both keyed on the same happening. */
+function tellSpotReleased(key: string, podId: unknown, userId: string): void {
+  tellClubWhatsapp('ATTENDEE_BACKOUT', key, podId, userId);
+  import('@modules/clubs/clubWhatsapp/clubWa.individual')
+    .then(({ sendBackoutConfirmed }) => sendBackoutConfirmed(userId, String(podId), key))
+    .catch((error) => logs.server.warn('podMember', 'backoutConfirmed', { error }));
+}
+
 /** One membership's join event: the row plus when it (re)joined, so a rejoin
  * after a backout is a new event and a replayed request is not. */
 const joinEventKey = (doc: { _id: unknown; joined_at?: Date | null }) =>
@@ -1017,7 +1026,7 @@ export const podMemberService = {
     const pod = await loadFreePodForCancel(podDocId);
     const maxCancels = await settingsService.getMaxFreeSpotCancellations();
     const cancelled = await cancelFreeSpot(pod._id as Types.ObjectId, userId, maxCancels);
-    tellClubWhatsapp('ATTENDEE_BACKOUT', `free-cancel:${String(cancelled._id)}:${cancelled.updated_at?.getTime() ?? 0}`, pod._id, userId);
+    tellSpotReleased(`free-cancel:${String(cancelled._id)}:${cancelled.updated_at?.getTime() ?? 0}`, pod._id, userId);
     return toPub(cancelled);
   },
 
@@ -1325,7 +1334,7 @@ export const podMemberService = {
     }
 
     // Keyed on the backout request (or the smaller party), so a replayed call is one happening.
-    tellClubWhatsapp('ATTENDEE_BACKOUT', `backout:${String(membership._id)}:${membership.seats}:${String(membership.active_backout_id ?? '')}`, pod._id, userId);
+    tellSpotReleased(`backout:${String(membership._id)}:${membership.seats}:${String(membership.active_backout_id ?? '')}`, pod._id, userId);
     return toPub(membership);
   },
 

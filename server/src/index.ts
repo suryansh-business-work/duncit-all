@@ -81,6 +81,7 @@ import { startAutomationScheduler } from '@modules/ai/automation/automation.sche
 import { startOutreachScheduler } from '@modules/crm/marketing/outreach/outreach.runner';
 import { startAudienceListScheduler } from '@modules/crm/marketing/audienceList.scheduler';
 import { startWaLeadSchedulers } from '@modules/crm/whatsapp/whatsapp.broadcast';
+import { startClubWaDispatcher } from '@modules/clubs/clubWhatsapp/clubWa.scheduler';
 import { buildReelRouter } from '@modules/ai/reel/reel.router';
 import { buildVideoGenRouter } from '@modules/ai/videoGen/watch.router';
 import { seedVideoProfiles } from '@modules/ai/videoGen/profile.seed';
@@ -811,6 +812,7 @@ async function bootstrap() {
   // CRM WhatsApp: send running bulk messages one at a time within their limits,
   // watch the linked number and read its new messages every minute.
   startWaLeadSchedulers();
+  startClubWaDispatcher();
 
   // Social Accounts (Marketing): re-read each connected Page, channel and
   // profile every few hours — posts, numbers, new comments — and send the new

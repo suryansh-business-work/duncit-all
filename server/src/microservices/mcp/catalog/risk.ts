@@ -166,6 +166,11 @@ const CONFIRM_FIELDS = new Set([
   'sendMarketingCampaign',
   'sendWaCampaign',
   'sendAisensyCampaign',
+  // A club group hears these; the global stop silences every club at once.
+  'saveClubWhatsappSettings',
+  'sendClubWhatsappTest',
+  'announcePodOnWhatsapp',
+  'setClubWhatsappGlobalStop',
   'saveEmailCampaign',
   'saveWhatsappCampaign',
   'saveAppCampaign',

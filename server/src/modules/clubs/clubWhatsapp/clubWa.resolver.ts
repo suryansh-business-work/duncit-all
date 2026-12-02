@@ -1,0 +1,52 @@
+import type { GraphQLContext } from '@context';
+import { requireAuth, requireRole } from '@middleware/rbac';
+import { auditActorName } from '@utils/audit-actor';
+import type { TableQueryInput } from '@utils/table-query';
+import { assertClubWaAccess, clubWaSettings } from './clubWa.settings';
+import { clubWaService } from './clubWa.service';
+
+type Parent = unknown;
+interface ByClub {
+  club_id: string;
+}
+
+/** Every field checks, on the server, that the caller may manage this club; the global stop is SUPER_ADMIN's. */
+const access = (ctx: GraphQLContext, clubId: string) => {
+  const actor = requireAuth(ctx);
+  return assertClubWaAccess(actor, clubId).then((club) => ({ actor, club }));
+};
+
+export const clubWhatsappResolvers = {
+  Query: {
+    clubWhatsappSettings: async (_p: Parent, args: ByClub, ctx: GraphQLContext) => clubWaSettings.get((await access(ctx, args.club_id)).club),
+    clubWhatsappGroupChoices: async (_p: Parent, args: ByClub, ctx: GraphQLContext) => {
+      await access(ctx, args.club_id);
+      return clubWaService.groupChoices();
+    },
+    clubWhatsappPreview: async (_p: Parent, args: ByClub & { pod_id?: string | null }, ctx: GraphQLContext) => clubWaService.preview((await access(ctx, args.club_id)).club, args.pod_id),
+    clubWhatsappCommunications: async (_p: Parent, args: ByClub & { query?: TableQueryInput | null }, ctx: GraphQLContext) =>
+      clubWaService.communications((await access(ctx, args.club_id)).club, args.query),
+    clubWhatsappAutomationStatus: async (_p: Parent, args: ByClub, ctx: GraphQLContext) => clubWaService.automationStatus((await access(ctx, args.club_id)).club),
+    clubWhatsappGlobalStop: async (_p: Parent, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, ['SUPER_ADMIN']);
+      return clubWaService.globalStop();
+    },
+  },
+  Mutation: {
+    saveClubWhatsappSettings: async (_p: Parent, args: ByClub & { input: unknown }, ctx: GraphQLContext) => {
+      const { actor, club } = await access(ctx, args.club_id);
+      return clubWaSettings.save(club, args.input, actor);
+    },
+    sendClubWhatsappTest: async (_p: Parent, args: ByClub & { destination_id?: string | null }, ctx: GraphQLContext) => {
+      const { actor, club } = await access(ctx, args.club_id);
+      return clubWaService.sendTest(club, args.destination_id, actor, await auditActorName(actor.id));
+    },
+    announcePodOnWhatsapp: async (_p: Parent, args: ByClub & { pod_id: string; destination_id?: string | null }, ctx: GraphQLContext) => {
+      const { actor, club } = await access(ctx, args.club_id);
+      return clubWaService.announcePod(club, args.pod_id, args.destination_id, actor, await auditActorName(actor.id));
+    },
+    retryClubWhatsappEvent: async (_p: Parent, args: ByClub & { event_id: string }, ctx: GraphQLContext) => clubWaService.retryEvent((await access(ctx, args.club_id)).club, args.event_id),
+    setClubWhatsappGlobalStop: async (_p: Parent, args: { paused: boolean; reason?: string | null }, ctx: GraphQLContext) =>
+      clubWaService.setGlobalStop(args.paused, args.reason ?? '', requireRole(ctx, ['SUPER_ADMIN'])),
+  },
+};

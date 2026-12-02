@@ -61,6 +61,10 @@ async function announcePodFilled(pod: any, gained: number): Promise<void> {
   if (capacity <= 0 || gained <= 0) return;
   const taken = podSeatsTaken(pod);
   if (taken < capacity || taken - gained >= capacity) return;
+  // Only the claim that took the last spot gets here, so the group hears it once.
+  await import('@modules/clubs/clubWhatsapp/clubWa.events')
+    .then(({ recordClubWaEvent }) => recordClubWaEvent({ trigger: 'POD_SOLD_OUT', key: `pod:${String(pod._id)}`, pod_id: pod._id, club_id: pod.club_id }))
+    .catch((error) => logs.server.warn('pod.seats', 'clubWhatsapp', { error }));
 
   const [{ mwebUrl }, club] = await Promise.all([
     getUrlConfigs(),

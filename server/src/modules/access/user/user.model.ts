@@ -222,6 +222,9 @@ const metadataSchema = new Schema(
     // Profile privacy (Instagram-style). PRIVATE hides posts/stories/details
     // from non-followers; name + avatar always remain visible.
     profile_visibility: { type: String, enum: ['PUBLIC', 'PRIVATE'], default: 'PUBLIC' },
+    // How the member is named in a club's WhatsApp attendee list. First name
+    // until they choose (user decision, 2026-12-02); ANONYMOUS counts them only.
+    attendee_name_display: { type: String, enum: ['FIRST_NAME', 'FULL_NAME', 'ANONYMOUS'], default: 'FIRST_NAME' },
   },
   { _id: false }
 );

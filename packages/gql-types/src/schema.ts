@@ -4402,6 +4402,12 @@ export type AttendanceMarkMethod =
   /** They opened a virtual pod's meeting link as a joined member, inside the pod window — the online equivalent of the door scan. */
   | 'VIRTUAL_JOIN';
 
+/** How a member is named in a club's WhatsApp attendee list. FIRST_NAME until they choose; ANONYMOUS counts them without a name. */
+export type AttendeeNameDisplay =
+  | 'ANONYMOUS'
+  | 'FIRST_NAME'
+  | 'FULL_NAME';
+
 /**
  * What the contact mapping found for a saved audience: people who lacked an
  * email address, a WhatsApp number, an Instagram or an account, and have one in
@@ -8061,6 +8067,149 @@ export type ClubTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<Club>;
   total: Scalars['Int']['output'];
+};
+
+export type ClubWhatsappAutomationStatus = {
+  __typename?: 'ClubWhatsappAutomationStatus';
+  destinations: Array<ClubWhatsappDestinationStatus>;
+  failed: Array<ClubWhatsappFailedEvent>;
+  global_paused: Scalars['Boolean']['output'];
+  /** Happenings waiting for their batching window. */
+  pending: Scalars['Int']['output'];
+  /** Happenings held back because the group already had the same message. */
+  suppressed: Scalars['Int']['output'];
+};
+
+/** A WhatsApp group the club posts to, named by its JID and the account that reaches it. */
+export type ClubWhatsappDestination = {
+  __typename?: 'ClubWhatsappDestination';
+  account_key: Scalars['String']['output'];
+  account_phone: Scalars['String']['output'];
+  /** Minutes events are gathered before one message: 1, 5, 10, 15 or 30. */
+  batch_minutes: Scalars['Int']['output'];
+  /** Parent community JID; empty for a standalone group. */
+  community_jid: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  group_jid: Scalars['String']['output'];
+  /** Display name only: a group is never identified by it. */
+  group_name: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** Least minutes between two automated messages to this group. */
+  min_interval_minutes: Scalars['Int']['output'];
+  primary: Scalars['Boolean']['output'];
+  session_id: Scalars['String']['output'];
+};
+
+export type ClubWhatsappDestinationInput = {
+  account_key: Scalars['String']['input'];
+  batch_minutes?: InputMaybe<Scalars['Int']['input']>;
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  group_jid: Scalars['String']['input'];
+  min_interval_minutes?: InputMaybe<Scalars['Int']['input']>;
+  primary?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type ClubWhatsappDestinationStatus = {
+  __typename?: 'ClubWhatsappDestinationStatus';
+  /** ACCOUNT_DISCONNECTED or ACCOUNT_REMOVED; null when the account can post. */
+  account_problem?: Maybe<Scalars['String']['output']>;
+  destination_id: Scalars['ID']['output'];
+  group_name: Scalars['String']['output'];
+  last_error: Scalars['String']['output'];
+  last_sent_at?: Maybe<Scalars['String']['output']>;
+  /** When the minimum interval lets this group speak again; null when it may now. */
+  next_eligible_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type ClubWhatsappFailedEvent = {
+  __typename?: 'ClubWhatsappFailedEvent';
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  reason: Scalars['String']['output'];
+  trigger: ClubWhatsappTrigger;
+};
+
+export type ClubWhatsappGlobalStop = {
+  __typename?: 'ClubWhatsappGlobalStop';
+  paused: Scalars['Boolean']['output'];
+  reason: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** A group a connected account is in. */
+export type ClubWhatsappGroupChoice = {
+  __typename?: 'ClubWhatsappGroupChoice';
+  account_key: Scalars['String']['output'];
+  account_phone: Scalars['String']['output'];
+  /** False when only admins may post and the account is not one. */
+  can_post: Scalars['Boolean']['output'];
+  community_jid: Scalars['String']['output'];
+  community_name: Scalars['String']['output'];
+  group_jid: Scalars['String']['output'];
+  is_admin: Scalars['Boolean']['output'];
+  members_count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type ClubWhatsappPreview = {
+  __typename?: 'ClubWhatsappPreview';
+  /** Null when the club has no upcoming pod to show. */
+  announcement?: Maybe<Scalars['String']['output']>;
+  banner_url: Scalars['String']['output'];
+  pod_id?: Maybe<Scalars['ID']['output']>;
+  welcome: Scalars['String']['output'];
+};
+
+export type ClubWhatsappSettings = {
+  __typename?: 'ClubWhatsappSettings';
+  /** Uses {{club_name}}, {{pod_name}}, {{pod_date}}, {{start_time}}, {{end_time}}, {{total_spots}}, {{price_or_free}}, {{pod_url}}, {{venue_name}}, {{google_maps_url}}, {{host_lines}}, {{numbered_confirmed_attendee_list}}, {{confirmed_spots}}, {{remaining_spots}}. */
+  announcement_template: Scalars['String']['output'];
+  club_id: Scalars['ID']['output'];
+  destinations: Array<ClubWhatsappDestination>;
+  enabled: Scalars['Boolean']['output'];
+  group_provider: WhatsappProvider;
+  individual_provider: WhatsappProvider;
+  /** The club's own emergency stop: events wait, nothing is sent. */
+  paused: Scalars['Boolean']['output'];
+  triggers: Array<ClubWhatsappTriggerSetting>;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  /** Uses {{club_name}} and {{member_names}}. */
+  welcome_template: Scalars['String']['output'];
+};
+
+export type ClubWhatsappSettingsInput = {
+  announcement_template?: InputMaybe<Scalars['String']['input']>;
+  destinations?: InputMaybe<Array<ClubWhatsappDestinationInput>>;
+  enabled: Scalars['Boolean']['input'];
+  group_provider?: InputMaybe<WhatsappProvider>;
+  individual_provider?: InputMaybe<WhatsappProvider>;
+  paused?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Only the triggers listed change; on a first save the rest keep their defaults (joining triggers on, others off). */
+  triggers?: InputMaybe<Array<ClubWhatsappTriggerInput>>;
+  welcome_template?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ClubWhatsappTrigger =
+  | 'ATTENDEE_BACKOUT'
+  | 'FREE_BOOKING_CONFIRMED'
+  | 'MEMBER_JOINED'
+  | 'PAID_BOOKING_CONFIRMED'
+  | 'POD_CANCELLED'
+  | 'POD_PUBLISHED'
+  | 'POD_REMINDER'
+  | 'POD_RESCHEDULED'
+  | 'POD_SOLD_OUT'
+  | 'REFUND_PROCESSED';
+
+export type ClubWhatsappTriggerInput = {
+  enabled: Scalars['Boolean']['input'];
+  trigger: ClubWhatsappTrigger;
+};
+
+export type ClubWhatsappTriggerSetting = {
+  __typename?: 'ClubWhatsappTriggerSetting';
+  enabled: Scalars['Boolean']['output'];
+  trigger: ClubWhatsappTrigger;
 };
 
 export type CmsCodeLanguage =
@@ -24370,6 +24519,8 @@ export type Mutation = {
   analyzeSocialComments: SocialAnalysisResult;
   /** Ask the AI why this post did as it did; the answer is kept on the post. */
   analyzeSocialPost: SocialPostDetail;
+  /** Post a pod's announcement with its current confirmed list now. The same text twice in a row is refused. */
+  announcePodOnWhatsapp?: Maybe<WhatsappCommunication>;
   /** Competitor: answer the open question. The first answer stands. */
   answerPodChallengeQuiz: PodChallenge;
   /** Authorise one build-artifact upload through the server. Tech/Super admin only. */
@@ -26474,6 +26625,8 @@ export type Mutation = {
   resumeWorkflowRun: WorkflowRun;
   /** Try the people a finished campaign failed to reach again. Nobody is written to twice. */
   retryCampaign: Campaign;
+  /** Put a failed happening back in line for the next window. */
+  retryClubWhatsappEvent: Scalars['Boolean']['output'];
   /** Run a finished, failed or cancelled discovery again with the same request. */
   retryCrmLeadDiscovery: CrmLeadDiscoveryJob;
   /** Finance: get one salary's payout moving again — a new attempt if it failed, a resend or status check if it is in flight. */
@@ -26616,6 +26769,8 @@ export type Mutation = {
   saveBrandPickupLocation: BrandPickupLocation;
   /** Save the caller's own chat theme, for every chat and device. It changes nobody else's. */
   saveChatTheme: ChatTheme;
+  /** Save a club's WhatsApp automation. Each group is checked: the account must be in it and allowed to post. */
+  saveClubWhatsappSettings: ClubWhatsappSettings;
   saveCmsFragmentDraft: CmsFragment;
   saveCmsPageDraft: CmsPage;
   /** Marketing managers: add a business, or change one by id. */
@@ -26748,6 +26903,8 @@ export type Mutation = {
   sendAppReleaseEmail: AppReleaseEmailResult;
   sendAskDuncitMessage: AskDuncitSendResult;
   sendClubMessage: PodMessage;
+  /** Post a message marked [Test] into one of the club's groups (the primary one when none is named). */
+  sendClubWhatsappTest?: Maybe<WhatsappCommunication>;
   /** Write to the reporter or to the content's owner about this report. */
   sendContentReportMail: ContentReport;
   sendCrmTestEmail: CrmEmailTestResult;
@@ -26850,6 +27007,8 @@ export type Mutation = {
    * who does not host that club.
    */
   setClubHostEngagement: ClubHostEngagementResult;
+  /** Stop or restart every club's automation. Events wait while it is stopped. SUPER_ADMIN only. */
+  setClubWhatsappGlobalStop: ClubWhatsappGlobalStop;
   /** Adds or repoints an A record for one of the website's own hostnames (Tech managers). */
   setCmsSiteARecord: Scalars['Boolean']['output'];
   /** Loyalty: publish (ACTIVE, which emails and messages every member), pause, resume or end a campaign. Pods already created with it keep it. */
@@ -26912,6 +27071,8 @@ export type Mutation = {
   setMailPreferenceByToken: MailPreference;
   /** Move the lead to a stage. LOST needs a note; any note given is kept on the lead. */
   setMarketingLeadStage: MarketingLead;
+  /** Choose how the signed-in member is named in club WhatsApp attendee lists. */
+  setMyAttendeeNameDisplay: AttendeeNameDisplay;
   /** Partner: enable or disable an own-brand pickup address. Disabling is refused while products ship from it or while it is the primary one. */
   setMyBrandPickupLocationActive: BrandPickupLocation;
   /** Partner: temporarily deactivate/reactivate an OWN brand — same reversible hide as setEcommBrandActive; placed orders are unaffected. */
@@ -28487,6 +28648,13 @@ export type MutationAnalyzeConversationArgs = {
 
 export type MutationAnalyzeSocialPostArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationAnnouncePodOnWhatsappArgs = {
+  club_id: Scalars['ID']['input'];
+  destination_id?: InputMaybe<Scalars['ID']['input']>;
+  pod_id: Scalars['ID']['input'];
 };
 
 
@@ -33262,6 +33430,12 @@ export type MutationRetryCampaignArgs = {
 };
 
 
+export type MutationRetryClubWhatsappEventArgs = {
+  club_id: Scalars['ID']['input'];
+  event_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRetryCrmLeadDiscoveryArgs = {
   id: Scalars['ID']['input'];
 };
@@ -33601,6 +33775,12 @@ export type MutationSaveChatThemeArgs = {
 };
 
 
+export type MutationSaveClubWhatsappSettingsArgs = {
+  club_id: Scalars['ID']['input'];
+  input: ClubWhatsappSettingsInput;
+};
+
+
 export type MutationSaveCmsFragmentDraftArgs = {
   fragment_id: Scalars['ID']['input'];
   input: CmsDraftInput;
@@ -33924,6 +34104,12 @@ export type MutationSendClubMessageArgs = {
 };
 
 
+export type MutationSendClubWhatsappTestArgs = {
+  club_id: Scalars['ID']['input'];
+  destination_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type MutationSendContentReportMailArgs = {
   id: Scalars['ID']['input'];
   input: ContentReportMailInput;
@@ -34195,6 +34381,12 @@ export type MutationSetClubHostEngagementArgs = {
 };
 
 
+export type MutationSetClubWhatsappGlobalStopArgs = {
+  paused: Scalars['Boolean']['input'];
+  reason?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationSetCmsSiteARecordArgs = {
   input: CmsSiteARecordInput;
   site_id: Scalars['ID']['input'];
@@ -34355,6 +34547,11 @@ export type MutationSetMarketingLeadStageArgs = {
   id: Scalars['ID']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
   stage: MarketingLeadStage;
+};
+
+
+export type MutationSetMyAttendeeNameDisplayArgs = {
+  display: AttendeeNameDisplay;
 };
 
 
@@ -45824,6 +46021,18 @@ export type Query = {
   clubSlotRequestsTable: ClubSlotRequestTablePage;
   /** Active (non-expired) stories attached to a club, newest first (Bug 6). */
   clubStories: Array<Post>;
+  /** Pending and held-back happenings, failures, and when each group may speak next. */
+  clubWhatsappAutomationStatus: ClubWhatsappAutomationStatus;
+  /** The club's WhatsApp messages, newest first. */
+  clubWhatsappCommunications: WhatsappCommunicationPage;
+  /** The platform-wide stop for every club's automation. */
+  clubWhatsappGlobalStop: ClubWhatsappGlobalStop;
+  /** Groups each connected account is in, to map a club to. Names are for people; the JID is what is saved. */
+  clubWhatsappGroupChoices: Array<ClubWhatsappGroupChoice>;
+  /** The announcement and welcome as they would be posted now, with real data (the next pod when none is named). */
+  clubWhatsappPreview: ClubWhatsappPreview;
+  /** A club's WhatsApp automation. Club admins of that club and club writers only. */
+  clubWhatsappSettings: ClubWhatsappSettings;
   clubs: Array<Club>;
   clubsTable: ClubTablePage;
   /** A component on its own, in its site's styles: the draft, or (with version) that published version. Editors only. */
@@ -46763,6 +46972,8 @@ export type Query = {
   myAiUsage: MyAiUsage;
   myApiKeys: Array<ApiKey>;
   myApiKeysTable: ApiKeyTablePage;
+  /** How the signed-in member is named in club WhatsApp attendee lists. */
+  myAttendeeNameDisplay: AttendeeNameDisplay;
   /** Per-role counts of Auto Pods waiting on the caller — drives role-switch landing. */
   myAutoPodActionCounts: AutoPodActionCounts;
   /** The caller's own jobs that are running or not yet dismissed, newest first. */
@@ -49502,6 +49713,33 @@ export type QueryClubSlotRequestsTableArgs = {
 
 
 export type QueryClubStoriesArgs = {
+  club_id: Scalars['ID']['input'];
+};
+
+
+export type QueryClubWhatsappAutomationStatusArgs = {
+  club_id: Scalars['ID']['input'];
+};
+
+
+export type QueryClubWhatsappCommunicationsArgs = {
+  club_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryClubWhatsappGroupChoicesArgs = {
+  club_id: Scalars['ID']['input'];
+};
+
+
+export type QueryClubWhatsappPreviewArgs = {
+  club_id: Scalars['ID']['input'];
+  pod_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryClubWhatsappSettingsArgs = {
   club_id: Scalars['ID']['input'];
 };
 
@@ -76000,6 +76238,48 @@ export type WhatsappCampaignInput = {
   wa_campaign_name?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** One WhatsApp message (or a decision not to send one), from the single communication log. */
+export type WhatsappCommunication = {
+  __typename?: 'WhatsappCommunication';
+  account_phone: Scalars['String']['output'];
+  actual_cost?: Maybe<Scalars['Float']['output']>;
+  campaign_name: Scalars['String']['output'];
+  club_id?: Maybe<Scalars['ID']['output']>;
+  created_at: Scalars['String']['output'];
+  destination: Scalars['String']['output'];
+  destination_name: Scalars['String']['output'];
+  error: Scalars['String']['output'];
+  estimated_cost?: Maybe<Scalars['Float']['output']>;
+  /** How many happenings this one message answered. */
+  event_count: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  initiated_by_name: Scalars['String']['output'];
+  media_url: Scalars['String']['output'];
+  pod_id?: Maybe<Scalars['ID']['output']>;
+  provider: WhatsappProvider;
+  provider_message_id: Scalars['String']['output'];
+  /** INDIVIDUAL or GROUP. */
+  recipient_kind: Scalars['String']['output'];
+  retries: Scalars['Int']['output'];
+  sent_at?: Maybe<Scalars['String']['output']>;
+  /** MANUAL, AUTOMATION, BOT or MCP. */
+  source: Scalars['String']['output'];
+  /** QUEUED, BATCHED, SUPPRESSED, SENDING, SENT, DELIVERED, READ, FAILED or SKIPPED. A group message is never shown as delivered to a person. */
+  status: Scalars['String']['output'];
+  template_name: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  trigger: Scalars['String']['output'];
+  user_id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type WhatsappCommunicationPage = {
+  __typename?: 'WhatsappCommunicationPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WhatsappCommunication>;
+  total: Scalars['Int']['output'];
+};
+
 /** What a WhatsApp campaign is about to cost, against the wallet. */
 export type WhatsappEstimate = {
   __typename?: 'WhatsappEstimate';
@@ -76030,6 +76310,11 @@ export type WhatsappObservedRate = {
   per_message: Scalars['Float']['output'];
   spent: Scalars['Float']['output'];
 };
+
+/** OPENWA posts into groups from a linked number. AISENSY sends approved templates to one person and cannot post into groups. */
+export type WhatsappProvider =
+  | 'AISENSY'
+  | 'OPENWA';
 
 /** What each kind of WhatsApp message costs, and how that was learned. */
 export type WhatsappRates = {

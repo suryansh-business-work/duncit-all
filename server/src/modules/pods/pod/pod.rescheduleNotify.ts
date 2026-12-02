@@ -49,6 +49,12 @@ export function podWhenWhereChanged(before: PodWhenWhere, after: PodWhenWhere): 
  * and a retried save tells them once. Never throws: the move is already saved.
  */
 export async function notifyPodRescheduled(pod: MovedPod, opts: { inApp?: boolean } = {}): Promise<void> {
+  // The club's WhatsApp group hears of the move with the same key: once per new slot.
+  await import('@modules/clubs/clubWhatsapp/clubWa.events')
+    .then(({ recordClubWaEvent }) =>
+      recordClubWaEvent({ trigger: 'POD_RESCHEDULED', key: `${pod._id.toString()}:${new Date(pod.pod_date_time).getTime()}:${pod.venue_id?.toString() ?? ''}`, pod_id: pod._id })
+    )
+    .catch((error) => logs.server.warn('pod.rescheduleNotify', 'clubWhatsapp', { error }));
   try {
     const attendees: string[] = (pod.pod_attendees ?? [])
       .map(String)

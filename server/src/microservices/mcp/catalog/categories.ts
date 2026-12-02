@@ -155,6 +155,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   clubTypeDefs: 'clubs',
   regionTypeDefs: 'clubs',
   clubAdminTypeDefs: 'clubs',
+  // Club WhatsApp automation; its sends ask for a yes (risk.ts CONFIRM_FIELDS).
+  clubWhatsappTypeDefs: 'clubs',
   clubHostsTypeDefs: 'clubs',
   clubAdminProfileTypeDefs: 'clubs',
   clubSlotRequestTypeDefs: 'clubs',

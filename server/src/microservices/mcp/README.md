@@ -588,6 +588,19 @@ Real browsers on real Duncit applications. Category `simulator`; its tool names 
 
 Accounts are used by id: the vault's writes are filed under no category, no tool takes a password or a code (a missing account is saved by a person through the link `simulator_add_account_link` gives), and a step cannot type into such a field. Approvals, privacy reviews, access and the emergency stop are a person's (`denylist.ts`). An AI never holds the permissions in `HUMAN_ONLY_PERMISSIONS`.
 
+### Club WhatsApp automation (`clubs` category; derived from GraphQL)
+
+Event-driven: a club's WhatsApp groups hear of a happening (a member joined, a booking confirmed after payment, a backout, a cancellation…) after a batching window, never more often than the group's minimum interval, and never the same list twice. Groups are named by JID and the linked account; OpenWA posts to groups, AiSensy cannot (a club set to AiSensy for groups is refused, never switched). Every tool checks on the server that the caller is a club writer (SUPER_ADMIN, CITY_ADMIN) or an admin of that club.
+
+| Work | Tools |
+|---|---|
+| Read | `clubs_club_whatsapp_settings`, `clubs_club_whatsapp_group_choices`, `clubs_club_whatsapp_preview` (real next pod and confirmed list), `clubs_club_whatsapp_automation_status` (pending, held-back repeats, failures, next eligible time per group), `clubs_club_whatsapp_communications` (the club's slice of the one WhatsApp communication log) |
+| Change (confirmed) | `clubs_save_club_whatsapp_settings`, `clubs_send_club_whatsapp_test` (posts a message marked [Test]), `clubs_announce_pod_on_whatsapp` (refuses the same text twice in a row) |
+| Recover | `clubs_retry_club_whatsapp_event` (a FAILED happening back in line) |
+| Stop (SUPER_ADMIN, confirmed) | `clubs_club_whatsapp_global_stop`, `clubs_set_club_whatsapp_global_stop` (events wait while stopped) |
+
+Attendee names follow each member's choice (`myAttendeeNameDisplay`): first name unless they chose full name or anonymous. No phone, email or payment detail is ever put into a group.
+
 ### Video Generation (`/marketing/mcp`; derived from GraphQL)
 
 Clips are rendered by ComfyUI on the person's own computer, through the Duncit GPU bridge they paired. No tool renders in the cloud, and none can start that computer.

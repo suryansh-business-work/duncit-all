@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -39,7 +39,8 @@ import { useThemeStore } from '@/stores/theme.store';
 import { useStudioModeStore } from '@/stores/studio-mode.store';
 import { useCartStore } from '@/stores/cart.store';
 import { useConsentStore } from '@/stores/consent.store';
-import config, { LOCAL_PALETTES, createBrandConfig } from './tamagui.config';
+import { LOCAL_PALETTES } from './tamagui.config';
+import { useBrandTamaguiConfig } from '@/hooks/useBrandTamaguiConfig';
 import { configureLogs, httpTransport, detectEnvironment } from '@duncit/logs';
 import { config as appConfig } from '@/constants/config';
 
@@ -105,10 +106,7 @@ export default function App() {
   // Marketing → Occasions: the live festive look's colours over those (same
   // reference without a look) and the mode it may pin (Halloween is a night).
   const { look, palettes, mode, navTheme } = useOccasionAppearance(brandPalettes, scheme);
-  const tamaguiConfig = useMemo(() => {
-    const isBundled = !brandFont && palettes === LOCAL_PALETTES;
-    return isBundled ? config : createBrandConfig(brandFont, palettes);
-  }, [brandFont, palettes]);
+  const tamaguiConfig = useBrandTamaguiConfig(brandFont, palettes);
   // The look's greeting waits for the boot splash to lift, so nobody misses it.
   const [splashDone, setSplashDone] = useState(false);
   const onSplashDone = useCallback(() => setSplashDone(true), []);

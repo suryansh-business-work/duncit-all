@@ -1,0 +1,57 @@
+name: Promotion gate
+
+# Production may only take what is proven to run on staging. Two halves:
+#   1. staging's latest Runtime Health deployment must be HEALTHY with a
+#      passing runtime smoke (scripts/promotion-gate.mjs);
+#   2. a strict runtime smoke against staging NOW: every console and website,
+#      every page critical, and the API must be ready.
+# A build that compiles or a test suite at 100% coverage proves neither.
+#
+# Runs on every PR into main (so the PR shows it before anyone merges), and is
+# called by deploy.yml as the first job of a production deploy, so a merge
+# that skipped the PR check still cannot reach production.
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promotion-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Staging runtime is healthy
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      STAGING_SERVER_URL: https://staging.server.duncit.com
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Derive staging deploy report token
+        env:
+          JWT_SECRET: ${{ secrets.STAGING_JWT_SECRET }}
+        run: |
+          if [ -z "${JWT_SECRET}" ]; then echo "::error::STAGING_JWT_SECRET is not available to this run"; exit 1; fi
+          TOKEN="$(printf '%s' 'duncit-deploy-report-v1' | openssl dgst -sha256 -hmac "${JWT_SECRET}" -r | cut -d' ' -f1)"
+          echo "::add-mask::${TOKEN}"
+          echo "DEPLOY_REPORT_TOKEN=${TOKEN}" >> "$GITHUB_ENV"
+
+      - name: Staging's latest deployment is healthy
+        run: node scripts/promotion-gate.mjs
+
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null
+          npm i --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+
+      - name: Strict runtime smoke against staging
+        env:
+          PLAYWRIGHT_DIR: /tmp/pw
+        run: node scripts/runtime-smoke.mjs --server "$STAGING_SERVER_URL" --strict --out /tmp/smoke.json

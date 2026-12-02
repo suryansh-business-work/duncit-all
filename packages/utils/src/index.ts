@@ -1971,6 +1971,7 @@ export {
 } from './brand-wizard';
 export {
   BOUNDARY_LOG_COMPONENT,
+  GLOBAL_ERROR_COMPONENT,
   buildCrashReport,
   buildCrashReportMessage,
   crashLogData,

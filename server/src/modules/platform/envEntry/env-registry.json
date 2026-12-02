@@ -3317,7 +3317,8 @@
         "type": "text"
       },
       "usedIn": [
-        ".github/workflows/deploy.yml"
+        ".github/workflows/deploy.yml",
+        ".github/workflows/promotion-gate.yml"
       ]
     },
     "SOCIAL_TOKEN_KEY": {

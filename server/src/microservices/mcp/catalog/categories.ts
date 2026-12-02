@@ -418,6 +418,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   simulatorAccountTypeDefs: 'simulator',
   // The account vault's writes take a password: a person makes them in the Tech console.
   simulatorVaultTypeDefs: null,
+  // Tech > Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
+  runtimeHealthTypeDefs: 'tech',
   packageUpdatesTypeDefs: 'tech',
   dataCloneTypeDefs: 'tech',
   dbBackupTypeDefs: 'tech',

@@ -93,6 +93,37 @@ disk_report() {
   du -sh /opt/duncit*/app-builds /opt/duncit-mongo /var/lib/docker/containers 2>/dev/null || true
 }
 
+# Rollback bookkeeping (see deploy/rollback.sh): one line per service in
+# $ROLLBACK_DIR/<service> = "<image ref the container ran> <rollback tag> <deploy run id>".
+# The tag carries the stack's prefix because both stacks share one Docker host.
+ROLLBACK_DIR="$STACK_DIR/.rollback"
+ROLLBACK_TAG="rollback-${CONTAINER_PREFIX%-}"
+mkdir -p "$ROLLBACK_DIR"
+RUN_ID="${DEPLOY_RUN_ID:-manual-$$}"
+save_for_rollback() {
+  local service="$1" container="$2" image_id image_ref repo
+  # The deploy step is retried; on a retry this container may already run the
+  # NEW image. A record this same run wrote is the real previous one — keep it.
+  if [ -f "$ROLLBACK_DIR/$service" ] && [ "$(cut -d' ' -f3 "$ROLLBACK_DIR/$service")" = "$RUN_ID" ]; then
+    echo ">>> $service: rollback image already kept by this run"
+    return 0
+  fi
+  rm -f "$ROLLBACK_DIR/$service"
+  image_id="$(docker inspect --format '{{.Image}}' "$container" 2>/dev/null || true)"
+  image_ref="$(docker inspect --format '{{.Config.Image}}' "$container" 2>/dev/null || true)"
+  if [ -z "$image_id" ] || [ -z "$image_ref" ]; then
+    echo ">>> $service: no running container, nothing to keep for rollback"
+    return 0
+  fi
+  repo="${image_ref%:*}"
+  if docker tag "$image_id" "$repo:$ROLLBACK_TAG"; then
+    echo "$image_ref $repo:$ROLLBACK_TAG $RUN_ID" > "$ROLLBACK_DIR/$service"
+    echo ">>> $service: kept $image_ref as $repo:$ROLLBACK_TAG for rollback"
+  else
+    echo "::warning::$service: could not keep its image for rollback"
+  fi
+}
+
 # Both stacks pull a MOVING tag (:latest / :staging); every image is also kept
 # in the registry under its commit tag, so an untagged image here is never the
 # only copy. A failed or partial deploy leaves such images behind; drop them
@@ -116,6 +147,13 @@ for s in "${to_restart[@]}"; do
   cname="${CONTAINER_PREFIX}${s}"
   port="${PORT_OF[$s]:-}"
   if [ -n "$port" ]; then port=$((port + PORT_OFFSET)); fi
+
+  # Keep the image this container runs under a rollback tag before replacing
+  # it, so deploy/rollback.sh can bring it back if the post-deploy runtime
+  # checks fail. Tagged, it survives the prunes below; rollback.sh drops the
+  # tag once the deploy is judged healthy, so only one spare image per
+  # restarted service exists, and only for the length of the checks.
+  save_for_rollback "$s" "$cname"
 
   if docker ps -a --format '{{.Names}}' | grep -qx "$cname"; then
     echo ">>> Removing existing $cname"

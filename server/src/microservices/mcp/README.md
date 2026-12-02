@@ -750,6 +750,8 @@ which tool gives the value).
 | `tech_mobile_release_history`, `tech_test_flight`, `tech_store_releases`, `tech_mobile_app_audit_table` | What was sent, what the stores say, and who did what | No, reads |
 | `tech_mobile_ownership_report`, `tech_apply_mobile_ownership` | The dry run of which old builds are provably Duncit's, and recording exactly those | `mcp_confirm` on apply |
 
+| `tech_runtime_health` (hand-written, `tools/tech/runtime-health.tools.ts`) | Tech › Runtime Health in one call: errors and crashes over the last hours, apps ranked by crashes, the pages and GraphQL operations failing most, and the latest deploys with their smoke result | No, reads |
+| `tech_runtime_error_details` (hand-written, `tools/tech/runtime-health.tools.ts`) | The latest 20 errors one app logged on one page: message, stack head, release and path. Never who hit them | No, reads |
 Never tools: `iosSigningBundle`, `crmIosSigningBundle`, `downloadIosSigningFile`, `issueAppBuildCiToken` (credentials);
 `reportAppBuild`, `appBuildUploadAuth` (CI only: an agent could otherwise pass any file off as a checked build);
 `confirmMobileDistribution` (a person's own word that the store's console shows Duncit CRM as private).

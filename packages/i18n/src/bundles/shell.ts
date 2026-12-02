@@ -1302,6 +1302,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       sosAlerts: 'SOS Alerts',
       startupDashboard: 'Startup Dashboard',
       statusReports: 'Status Reports',
+      runtimeHealth: 'Runtime Health',
       storeListing: 'Store Listing',
       releases: 'Releases',
       stressTesting: 'Stress Testing',

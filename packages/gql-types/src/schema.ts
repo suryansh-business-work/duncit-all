@@ -50453,6 +50453,10 @@ export type Query = {
   storeWishlist: Array<StoreProductCard>;
   storeWishlistIds: Array<Scalars['ID']['output']>;
   /** Active (non-expired) stories, newest first. Optionally scoped to one author. */
+  /** Tech > Runtime Health: errors, crashes, failing pages and API calls, and deploys over the last hours (default 24, 1 to 720). */
+  runtimeHealthOverview: RuntimeHealthOverview;
+  /** The latest 20 errors one app logged on one page in the last hours (default 24). */
+  runtimeHealthRouteErrors: Array<RuntimeHealthErrorSample>;
   stories: Array<Post>;
   /** Owner-only list of who viewed a story, newest first (Bug 4). */
   storyViewers: Array<StoryView>;
@@ -56343,6 +56347,18 @@ export type QuerySocialQualityReportArgs = {
 export type QuerySocialScheduledPostArgs = {
   id: Scalars['ID']['input'];
 };
+export type QueryRuntimeHealthOverviewArgs = {
+  hours?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryRuntimeHealthRouteErrorsArgs = {
+  hours?: InputMaybe<Scalars['Int']['input']>;
+  page: Scalars['String']['input'];
+  source: Scalars['String']['input'];
+};
+
+
 
 
 export type QuerySocialScheduledPostsArgs = {
@@ -60569,6 +60585,102 @@ export type ShipRocketInfo = {
   etd: Scalars['String']['output'];
   invoice_url: Scalars['String']['output'];
   label_url: Scalars['String']['output'];
+/** One deploy-workflow run in this environment. */
+export type RuntimeDeployment = {
+  __typename?: 'RuntimeDeployment';
+  environment: Scalars['String']['output'];
+  finishedAt?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  /** The git sha that was deployed. */
+  release: Scalars['String']['output'];
+  rolledBack: Scalars['Boolean']['output'];
+  runUrl?: Maybe<Scalars['String']['output']>;
+  services: Array<Scalars['String']['output']>;
+  smokePassed?: Maybe<Scalars['Boolean']['output']>;
+  smokeSummary?: Maybe<Scalars['String']['output']>;
+  startedAt: Scalars['String']['output'];
+  /** STARTED | HEALTHY | FAILED | ROLLED_BACK */
+  status: Scalars['String']['output'];
+};
+
+/** A GraphQL operation that answered with errors (GraphQL Monitor rollups). */
+export type RuntimeHealthApiFailure = {
+  __typename?: 'RuntimeHealthApiFailure';
+  /** errors / requests, from 0 to 1. */
+  errorRate: Scalars['Float']['output'];
+  /** Requests that answered with at least one error. */
+  errors: Scalars['Int']['output'];
+  operation: Scalars['String']['output'];
+  requests: Scalars['Int']['output'];
+};
+
+/** One app or portal's errors in the window (TelemetryLog, grouped by source). */
+export type RuntimeHealthApp = {
+  __typename?: 'RuntimeHealthApp';
+  /** Errors that took a page or the whole surface down: a boundary that caught, or a fatal global error. */
+  crashes: Scalars['Int']['output'];
+  errors: Scalars['Int']['output'];
+  lastSeenAt?: Maybe<Scalars['String']['output']>;
+  /** The newest app version this surface reported in the window. */
+  latestRelease?: Maybe<Scalars['String']['output']>;
+  /** The surface key, e.g. mWeb, mobileApp:ios, portal:crm, server. */
+  source: Scalars['String']['output'];
+  warnings: Scalars['Int']['output'];
+};
+
+/** One logged error on a page — what failed and where, never who. */
+export type RuntimeHealthErrorSample = {
+  __typename?: 'RuntimeHealthErrorSample';
+  createdAt: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  message: Scalars['String']['output'];
+  name?: Maybe<Scalars['String']['output']>;
+  release?: Maybe<Scalars['String']['output']>;
+  /** The first lines of the stack. */
+  stack?: Maybe<Scalars['String']['output']>;
+  /** The path the error happened on (no query string). */
+  url?: Maybe<Scalars['String']['output']>;
+};
+
+export type RuntimeHealthOverview = {
+  __typename?: 'RuntimeHealthOverview';
+  /** The 20 GraphQL operations with the most failed requests. */
+  apiFailures: Array<RuntimeHealthApiFailure>;
+  apps: Array<RuntimeHealthApp>;
+  /** The 20 latest deploys here. */
+  deployments: Array<RuntimeDeployment>;
+  /** This server's environment: localhost, staging or production. */
+  environment: Scalars['String']['output'];
+  /** The 20 pages with the most errors. */
+  failedRoutes: Array<RuntimeHealthRoute>;
+  generatedAt: Scalars['String']['output'];
+  /** The window, in hours (1 to 720). */
+  hours: Scalars['Int']['output'];
+  /** The release this server is running (its git sha), or unknown. */
+  release: Scalars['String']['output'];
+  totalCrashes: Scalars['Int']['output'];
+  totalErrors: Scalars['Int']['output'];
+  trend: Array<RuntimeHealthTrendPoint>;
+};
+
+/** One page of one app, ranked by how many errors it logged. */
+export type RuntimeHealthRoute = {
+  __typename?: 'RuntimeHealthRoute';
+  errors: Scalars['Int']['output'];
+  lastMessage?: Maybe<Scalars['String']['output']>;
+  lastSeenAt?: Maybe<Scalars['String']['output']>;
+  page: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+};
+
+export type RuntimeHealthTrendPoint = {
+  __typename?: 'RuntimeHealthTrendPoint';
+  /** The bucket's start: an ISO hour (2026-12-02T10:00:00.000Z) up to 48 hours, a date (2026-12-02) past that. */
+  bucket: Scalars['String']['output'];
+  crashes: Scalars['Int']['output'];
+  errors: Scalars['Int']['output'];
+};
+
   last_synced_at?: Maybe<Scalars['String']['output']>;
   manifest_url: Scalars['String']['output'];
   order_id: Scalars['String']['output'];

@@ -20,6 +20,15 @@ describe('buildHealth', () => {
     expect(new Date(h.timestamp).toString()).not.toBe('Invalid Date');
   });
 
+  it('names the release the container was built from, and unknown without one', () => {
+    const before = process.env.RELEASE_SHA;
+    process.env.RELEASE_SHA = 'f3aac70ec';
+    expect(buildHealth().release).toBe('f3aac70ec');
+    delete process.env.RELEASE_SHA;
+    expect(buildHealth().release).toBe('unknown');
+    if (before !== undefined) process.env.RELEASE_SHA = before;
+  });
+
   it('reports degraded when the database is disconnected', () => {
     setReadyState(0);
     const h = buildHealth();

@@ -158,10 +158,26 @@ jobs:
   #         done
 
   # -----------------------------------------------------------
+  # PROMOTION GATE — production only. Production takes nothing that is not
+  # proven to run on staging: staging's latest deployment must be HEALTHY and a
+  # strict runtime smoke against staging must pass (promotion-gate.yml). Skipped
+  # on staging, which is what produces that proof. `changes` waits on it, and
+  # every build waits on `changes`, so a red gate ships nothing.
+  # -----------------------------------------------------------
+  promotion-gate:
+    if: github.ref_name != 'staging'
+    uses: ./.github/workflows/promotion-gate.yml
+    secrets: inherit
+
+  # -----------------------------------------------------------
   # Decide which services need to be (re)built based on changed paths.
   # On manual dispatch the input wins.
   # -----------------------------------------------------------
   changes:
+    needs: promotion-gate
+    # Runs when the gate passed, or was skipped because this is staging. A
+    # failed or cancelled gate stops the release here.
+    if: ${{ !cancelled() && (needs.promotion-gate.result == 'success' || needs.promotion-gate.result == 'skipped') }}
     # EVERY build job needs `changes`, and `deploy` needs every build job — so
     # this single edge puts the whole workflow behind the e2e gate. A red e2e
     # skips `changes`, which skips all 26 builds, which skips the deploy. There
@@ -2823,6 +2839,7 @@ jobs:
           APP_VERSION=${APP_VERSION}
           MWEB_BASE_URL=${{ env.MWEB_URL }}
           PUBLIC_SITE_URL=${{ env.MAIN_SITE_URL }}
+          RELEASE_SHA=${{ github.sha }}
           EARNWITH_URL=${{ env.EARNWITH_URL }}
           ADS_SITE_URL=${{ env.ADS_SITE_URL }}
           PARTNERS_SITE_URL=${{ env.PARTNERS_SITE_URL }}
@@ -2990,11 +3007,13 @@ jobs:
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/redeploy.sh
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 scripts/configure-nginx-tls.sh \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/configure-nginx-tls.sh
+          with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 deploy/rollback.sh \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/rollback.sh
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 deploy/nginx/${{ env.NGINX_SITE }} \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/nginx/${{ env.NGINX_SITE }}
           with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "chmod 600 ${{ env.STACK_DIR }}/server.env ${{ env.STACK_DIR }}/open-wa.env ${{ env.STACK_DIR }}/lite.env ${{ env.STACK_DIR }}/simulator.env; chmod +x ${{ env.STACK_DIR }}/redeploy.sh ${{ env.STACK_DIR }}/configure-nginx-tls.sh; chmod 755 ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media; chmod 700 ${{ env.STACK_DIR }}/vps-private"
+            "chmod 600 ${{ env.STACK_DIR }}/server.env ${{ env.STACK_DIR }}/open-wa.env ${{ env.STACK_DIR }}/lite.env ${{ env.STACK_DIR }}/simulator.env; chmod +x ${{ env.STACK_DIR }}/redeploy.sh ${{ env.STACK_DIR }}/rollback.sh ${{ env.STACK_DIR }}/configure-nginx-tls.sh; chmod 755 ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media; chmod 700 ${{ env.STACK_DIR }}/vps-private"
 
       # Both environments install their vhost through scripts/configure-nginx-tls.sh.
       # Production and staging deploy to the SAME host from separate concurrency
@@ -3039,7 +3058,25 @@ jobs:
 
       - name: Remote redeploy (only changed services)
         uses: nick-fields/retry@v4
+      # Runtime Health deployment ledger (Tech portal › Runtime Health). The
+      # token is derived from the JWT secret the server already holds, the way
+      # SIMULATOR_SECRET is, so no new secret exists. Reporting is best effort:
+      # a ledger that cannot be written must never block or fail a deploy.
+      - name: Derive deploy report token
+        env:
+          JWT_SECRET: ${{ github.ref_name == 'staging' && secrets.STAGING_JWT_SECRET || secrets.JWT_SECRET }}
+        run: |
+          TOKEN="$(printf '%s' 'duncit-deploy-report-v1' | openssl dgst -sha256 -hmac "${JWT_SECRET}" -r | cut -d' ' -f1)"
+          echo "::add-mask::${TOKEN}"
+          echo "DEPLOY_REPORT_TOKEN=${TOKEN}" >> "$GITHUB_ENV"
+
+      - name: Report deployment started
+        env:
+          SERVICES_LIST: ${{ steps.which.outputs.list }}
+        run: node scripts/report-deployment.mjs --status STARTED --services "$SERVICES_LIST"
+
         with:
+        id: redeploy
           timeout_minutes: 12
           max_attempts: 5
           retry_wait_seconds: 15
@@ -3054,9 +3091,11 @@ jobs:
                PORT_OFFSET='${{ env.PORT_OFFSET }}' \
                ${{ env.STACK_DIR }}/redeploy.sh"
 
+               DEPLOY_RUN_ID='${{ github.run_id }}-${{ github.run_attempt }}' \
       - name: Wait for health (loop until all up)
         uses: nick-fields/retry@v4
         with:
+        id: health
           timeout_minutes: 8
           max_attempts: 24
           retry_wait_seconds: 15
@@ -3096,6 +3135,70 @@ jobs:
 
       # Only after the health gate passed: these services are live with the
       # inputs `changes` hashed, so the next run need not rebuild them. A red
+      # Post-deploy runtime validation against the REAL deployed environment:
+      # every console and website from the server's /status/services catalogue
+      # is loaded in Chromium; an uncaught exception, a console.error, a broken
+      # own asset, an API 5xx or a blank page fails it, as does an API that is
+      # not ready or runs another release. Pages this deploy restarted are
+      # critical (every page when the API restarted); the rest are reported.
+      # Anonymous and click-free, so it is safe on production — see the script.
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null
+          npm i --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+
+      - name: Runtime smoke test
+        id: smoke
+        env:
+          PLAYWRIGHT_DIR: /tmp/pw
+          SERVICES_LIST: ${{ steps.which.outputs.list }}
+          SERVER_RESTARTED: ${{ needs.build-server.result == 'success' }}
+        run: |
+          RELEASE_ARG=""
+          if [ "$SERVER_RESTARTED" = "true" ]; then RELEASE_ARG="--release ${{ github.sha }}"; fi
+          node scripts/runtime-smoke.mjs --server "${{ env.SERVER_URL }}" \
+            --restarted "$SERVICES_LIST" $RELEASE_ARG --out /tmp/smoke.json
+
+      # Automatic rollback: any failure after the containers were replaced
+      # (health wait or runtime smoke) puts every restarted service back on the
+      # image it ran before. Images only — see deploy/rollback.sh for why the
+      # database needs no rollback and what that demands of schema changes.
+      - name: Roll back failed deploy
+        id: rollback
+        if: failure() && steps.redeploy.outcome != 'skipped'
+        run: |
+          ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "ACTION=rollback \
+             SERVICES='${{ steps.which.outputs.list }}' \
+             STACK_DIR='${{ env.STACK_DIR }}' \
+             CONTAINER_PREFIX='${{ env.CONTAINER_PREFIX }}' \
+             DEPLOY_RUN_ID='${{ github.run_id }}-${{ github.run_attempt }}' \
+             ${{ env.STACK_DIR }}/rollback.sh"
+
+      - name: Release rollback images
+        if: success()
+        run: |
+          ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "ACTION=release SERVICES='${{ steps.which.outputs.list }}' STACK_DIR='${{ env.STACK_DIR }}' ${{ env.STACK_DIR }}/rollback.sh"
+
+      - name: Report deployment result
+        if: always() && steps.redeploy.outcome != 'skipped'
+        env:
+          SERVICES_LIST: ${{ steps.which.outputs.list }}
+          JOB_STATUS: ${{ job.status }}
+          ROLLBACK_OUTCOME: ${{ steps.rollback.outcome }}
+        run: |
+          # A run cancelled by a newer push is not a failed deploy; the newer
+          # run writes its own row.
+          if [ "$JOB_STATUS" = "cancelled" ]; then echo "Deploy cancelled; no result recorded."; exit 0; fi
+          STATUS=HEALTHY
+          if [ "$JOB_STATUS" != "success" ]; then STATUS=FAILED; fi
+          if [ "$ROLLBACK_OUTCOME" = "success" ]; then STATUS=ROLLED_BACK; fi
+          node scripts/report-deployment.mjs --status "$STATUS" --services "$SERVICES_LIST" --smoke /tmp/smoke.json
+
       # step above skips this, and those services are rebuilt next time.
       - name: Restore deploy ledger
         uses: actions/cache/restore@v5

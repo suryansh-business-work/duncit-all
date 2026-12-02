@@ -94,6 +94,10 @@ import { graphqlErrorLevel } from './observability/graphqlErrorLevel';
 import { buildHealth } from './observability/health';
 import { LANDING_HTML } from './observability/landing';
 import http from 'node:http';
+import { readinessHandler } from './observability/readiness';
+import { registerProcessHandlers } from './observability/processHandlers';
+import { restErrorHandler } from './observability/errorMiddleware';
+import { buildRuntimeHealthRouter } from '@modules/platform/runtimeHealth/runtimeHealth.router';
 import cors from 'cors';
 import express from 'express';
 import { ApolloServer } from '@apollo/server';
@@ -183,6 +187,8 @@ async function safeSeed(name: string, fn: () => Promise<void>) {
 async function bootstrap() {
   await connectDB();
   // Redis response cache (gated on REDIS_URL — a no-op without it, so local
+  // First, so a stray rejection or throw during boot is logged like any other.
+  registerProcessHandlers();
   // dev and tests run cache-less). `?noRedis=true` on any portal/mWeb URL
   // bypasses it per request via the x-no-redis header.
   initRedis();
@@ -1233,6 +1239,13 @@ async function bootstrap() {
   // signature, because a browser cannot make one and the signed-from-the-browser
   // scheme fails outright when the two keys are not a pair.
   app.use('/upload', buildUploadRouter());
+  // Readiness for the deploy workflow: real pings with short timeouts, 503
+  // while Mongo or the queue's Redis is down. See observability/readiness.ts.
+  app.get('/health/ready', readinessHandler);
+
+  // The deploy workflow's reports into the deployment ledger (Tech > Runtime
+  // Health), behind a token derived from JWT_SECRET. See runtimeHealth.router.ts.
+  app.use('/runtime-health', buildRuntimeHealthRouter());
 
   // Database backup archives. Unlike /app-builds there is no nginx location for
   // these — an archive is the whole database in one file, so the only way out
@@ -1273,6 +1286,10 @@ async function bootstrap() {
   attachStaffChatHandlers();
   attachSimulatorHandlers();
   attachBouncerHandlers();
+  // Last: a REST route that throws gets a logged, generic JSON answer instead
+  // of Express's HTML stack page. Every route must be mounted above this.
+  app.use(restErrorHandler);
+
   attachSupportChatHandlers();
   attachVenueChatHandlers();
   attachCallHandlers();

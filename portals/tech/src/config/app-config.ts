@@ -69,6 +69,9 @@ export const appConfig = {
       label: 'Infrastructure', labelKey: 'techMobile.navInfrastructure',
       icon: 'dns',
       children: [
+        // First: before anyone opens a terminal, the question is what is
+        // breaking at runtime right now, and since which deploy.
+        { label: 'Runtime Health', labelKey: 'shell.nav.runtimeHealth', to: '/runtime-health', icon: 'insights' },
         {
           label: 'Server', labelKey: 'shell.nav.server',
           icon: 'dns',

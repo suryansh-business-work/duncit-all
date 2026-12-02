@@ -36,6 +36,7 @@ import VerificationRequestsPage from './pages/security/verification-requests';
 import GoogleAnalyticsMovedPage from './pages/moved/GoogleAnalyticsMovedPage';
 import Msg91MovedPage from './pages/moved/Msg91MovedPage';
 import StatusReportsPage from './pages/status-reports-page';
+import RuntimeHealthPage from './pages/runtime-health';
 import SpeechOverviewPage from './pages/speech/OverviewPage';
 import SpeechStudioPage from './pages/speech/studio';
 import SpeechLivePage from './pages/speech/live';
@@ -128,6 +129,7 @@ export default function App() {
         <Route path="/speech/monitoring" element={authed(<SpeechMonitoringPage />)} />
         <Route path="/speech/settings" element={authed(<SpeechSettingsPage />)} />
         <Route path="/status-reports" element={authed(<StatusReportsPage />)} />
+        <Route path="/runtime-health" element={authed(<RuntimeHealthPage />)} />
         <Route path="/account-deletions" element={authed(<AccountDeletionsPage />)} />
         {/* Mobile Applications: the two apps, each a workspace of its own — builds,
             testing, releases, store listing and settings, per platform. */}

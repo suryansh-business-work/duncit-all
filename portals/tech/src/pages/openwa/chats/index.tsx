@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { skipToken, useQuery } from '@apollo/client/react';
 import { Alert, Card, CardContent, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
+import { fireAndForget, logs } from '@duncit/logs';
 import { PageHeader, QueryGuard } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import EvidenceBanner from '../components/EvidenceBanner';
@@ -50,8 +51,11 @@ export default function OpenWaChatsPage() {
   const read = (values: ChatHistoryValues) => {
     const next = toHistoryInput(values);
     // The same question again is a fresh read, not the answer already on screen.
-    if (input && JSON.stringify(next) === JSON.stringify(input)) void run('read', () => history.refetch(), '');
-    else setInput(next);
+    if (input && JSON.stringify(next) === JSON.stringify(input)) {
+      fireAndForget(run('read', () => history.refetch(), ''), logs.portal.tech, 'OpenWaChats', 'reread');
+    } else {
+      setInput(next);
+    }
   };
   const answer = input ? history.data?.openwaChatHistory : undefined;
   return (

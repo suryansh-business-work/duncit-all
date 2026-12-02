@@ -4,6 +4,7 @@ import { useQuery } from '@apollo/client/react';
 import { Card, CardContent, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
+import { fireAndForget, logs } from '@duncit/logs';
 import { PageHeader, QueryGuard } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { OPENWA_COVERAGE } from '../queries';
@@ -37,7 +38,9 @@ export default function OpenWaCoveragePage() {
         {coverage ? (
           <Stack spacing={2.5}>
             <CoverageTotals coverage={coverage} />
-            <LiveChecksCard onDone={() => void run('reload', () => refetch(), '')} />
+            <LiveChecksCard
+              onDone={() => fireAndForget(run('reload', () => refetch(), ''), logs.portal.tech, 'OpenWaCoverage', 'reload')}
+            />
             <CoverageFilterForm areas={coverage.by_area.map((bucket) => bucket.key)} onApply={apply} />
             <Card variant="outlined">
               <CardContent>

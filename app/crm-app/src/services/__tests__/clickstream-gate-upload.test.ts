@@ -31,12 +31,15 @@ let request = jest.fn();
 
 /** The gate module, loaded fresh with the platform and NetInfo a spec sets up (and its own GraphQL mock). */
 function loadGate(netinfo?: () => unknown): Gate {
+  const os = Platform.OS;
   let gate: Gate | undefined;
   if (netinfo) {
     jest.resetModules();
     jest.doMock('@react-native-community/netinfo', netinfo);
   }
   jest.isolateModules(() => {
+    // The isolated registry has its own react-native: the platform the spec set goes onto that one.
+    Object.defineProperty(jest.requireActual<typeof import('react-native')>('react-native').Platform, 'OS', { value: os, configurable: true });
     gate = jest.requireActual<Gate>('../clickstream/gate');
     request = jest.requireMock<{ gqlRequest: jest.Mock }>('@/services/graphql.client').gqlRequest;
   });

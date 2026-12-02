@@ -16,13 +16,7 @@ import { clickstreamConfig } from '@/test-clickstream-fixture';
 jest.unmock('@/services/product-analytics');
 
 const mockRoute = { name: '' };
-const mockCapture = {
-  exposure: { register: jest.fn(), unregister: jest.fn(), schedule: jest.fn() },
-  touch: jest.fn(),
-  sync: jest.fn(),
-  leaveScreen: jest.fn(),
-  background: jest.fn(),
-};
+type MockCapture = Record<'touch' | 'sync' | 'leaveScreen' | 'background', jest.Mock> & { exposure: Record<'register' | 'unregister' | 'schedule', jest.Mock> };
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/navigation/navigationRef', () => ({
@@ -36,9 +30,18 @@ jest.mock('@/services/clickstream/queueStorage', () => ({
   createFileQueueStorage: () => ({ load: async () => [], save: async () => undefined }),
   clearStoredQueue: jest.fn(async () => undefined),
 }));
-jest.mock('@/services/clickstream/sessionCapture', () => ({
-  createSessionCapture: () => mockCapture,
-}));
+// Built inside the factory: the auth store import above loads product-analytics before this file's own consts exist.
+jest.mock('@/services/clickstream/sessionCapture', () => {
+  const capture = {
+    exposure: { register: jest.fn(), unregister: jest.fn(), schedule: jest.fn() },
+    touch: jest.fn(),
+    sync: jest.fn(),
+    leaveScreen: jest.fn(),
+    background: jest.fn(),
+  };
+  return { createSessionCapture: () => capture, mockCapture: capture };
+});
+const { mockCapture } = jest.requireMock<{ mockCapture: MockCapture }>('@/services/clickstream/sessionCapture');
 jest.mock('@/services/clickstream/navigation', () => ({
   ...jest.requireActual('@/services/clickstream/navigation'),
   watchNavigationInput: () => () => undefined,

@@ -68,14 +68,13 @@ export default function WireframeStage({ frames, at, onInspect }: Readonly<Props
       <Typography variant="caption" color="text.secondary" data-testid="clickstream-wireframe-screen">
         {frame?.screen || t('analytics.clickstream.replay.noFrame')}
       </Typography>
-      <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, width: 'fit-content', maxWidth: '100%', bgcolor: 'background.paper' }}>
+      <Box role="img" aria-label={t('analytics.clickstream.replay.wireframeLabel')} sx={{ border: 1, borderColor: 'divider', borderRadius: 1, width: 'fit-content', maxWidth: '100%', bgcolor: 'background.paper' }}>
+        {/* Pointer shortcut to the inspector; the event list beside it gives the same by keyboard. */}
         <canvas
           ref={ref}
           width={WIDTH}
           height={height}
           onClick={inspect}
-          role="img"
-          aria-label={t('analytics.clickstream.replay.wireframeLabel')}
           data-testid="clickstream-wireframe"
           style={{ display: 'block', maxWidth: '100%', cursor: 'crosshair' }}
         />

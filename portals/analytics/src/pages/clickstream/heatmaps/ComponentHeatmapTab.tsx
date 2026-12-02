@@ -54,8 +54,8 @@ function BoxesCanvas({ boxes, metric, label }: Readonly<{ boxes: readonly Clicks
   }, [placed, theme]);
   if (placed.boxes.length === 0) return null;
   return (
-    <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, width: 'fit-content', maxWidth: '100%' }}>
-      <canvas ref={ref} width={WIDTH} height={placed.height} role="img" aria-label={label} data-testid="clickstream-component-canvas" style={{ display: 'block', maxWidth: '100%' }} />
+    <Box role="img" aria-label={label} sx={{ border: 1, borderColor: 'divider', borderRadius: 1, width: 'fit-content', maxWidth: '100%' }}>
+      <canvas ref={ref} width={WIDTH} height={placed.height} data-testid="clickstream-component-canvas" style={{ display: 'block', maxWidth: '100%' }} />
     </Box>
   );
 }

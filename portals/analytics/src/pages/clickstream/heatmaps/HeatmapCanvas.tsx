@@ -56,8 +56,8 @@ export default function HeatmapCanvas({ grid, cells, intensity, background, diff
     });
   }, [canvasRef, grid, cells, intensity, image, background, diff, height, theme]);
   return (
-    <Box sx={{ maxWidth: '100%', overflowX: 'auto', border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'background.default', width: 'fit-content' }}>
-      <canvas ref={canvasRef} width={WIDTH} height={height} role="img" aria-label={ariaLabel} data-testid={testId} style={{ display: 'block', maxWidth: '100%' }} />
+    <Box role="img" aria-label={ariaLabel} sx={{ maxWidth: '100%', overflowX: 'auto', border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'background.default', width: 'fit-content' }}>
+      <canvas ref={canvasRef} width={WIDTH} height={height} data-testid={testId} style={{ display: 'block', maxWidth: '100%' }} />
     </Box>
   );
 }

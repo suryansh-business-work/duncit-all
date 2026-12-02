@@ -40,7 +40,6 @@ export default function ReasonForm({ description, confirmLabel, busy, onCancel, 
             required
             multiline
             minRows={2}
-            autoFocus
             slotProps={{ htmlInput: { 'data-testid': 'clickstream-reason-input', maxLength: MAX_REASON } }}
           />
         </Stack>

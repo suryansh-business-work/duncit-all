@@ -3257,3 +3257,11 @@ export {
   crmDiscoveryErrorKey,
   crmLabelOf,
 } from './crm-lead-research';
+
+export {
+  ATTENDEE_NAME_DISPLAYS,
+  ATTENDEE_NAME_LABEL_KEY,
+  DEFAULT_ATTENDEE_NAME_DISPLAY,
+  attendeeNameDisplayOf,
+  type AttendeeNameDisplayChoice,
+} from './attendee-name';

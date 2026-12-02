@@ -61,6 +61,9 @@ vi.mock('../account-page/PrivacyToggleCard', () => ({
   ),
 }));
 
+// Its own suite covers it (account-page/__tests__/AttendeeNameCard.test.tsx).
+vi.mock('../account-page/AttendeeNameCard', () => ({ default: () => <div>stub-attendee-name</div> }));
+
 vi.mock('../account-page/SecuritySection', () => ({
   default: () => <div>stub-security</div>,
 }));

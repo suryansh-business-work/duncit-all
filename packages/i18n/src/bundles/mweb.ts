@@ -482,6 +482,15 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       somethingWentWrong: 'Something went wrong.',
       thisPermanentlyDeletesYourAccountAnd: 'This permanently deletes your account and data. This action cannot be undone.',
       togglePrivateAccount: 'Toggle private account',
+      // How you are named in a club's WhatsApp attendee list (mWeb and native, one set of keys).
+      attendeeName: {
+        title: 'Your name in club WhatsApp groups',
+        hint: 'When a club posts who is coming to a pod, this is how you appear. Your number is never shown.',
+        FIRST_NAME: 'First name only',
+        FULL_NAME: 'Full name',
+        ANONYMOUS: 'Don’t show my name (counted as Guest)',
+        saveFailed: 'Your choice could not be saved. Try again.',
+      },
       /*
         Account deletion. mWeb and native render the same flow (rule 27) over
         the same two mutations, so the copy is one set of keys.

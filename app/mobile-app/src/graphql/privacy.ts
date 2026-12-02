@@ -30,3 +30,16 @@ export const MyDataExportDocument = gql(`
     myDataExport
   }
 `);
+
+/** How the member is named in club WhatsApp attendee lists — twin of mWeb's AttendeeNameCard queries. */
+export const MyAttendeeNameDisplayDocument = gql(`
+  query MobileMyAttendeeNameDisplay {
+    myAttendeeNameDisplay
+  }
+`);
+
+export const SetMyAttendeeNameDisplayDocument = gql(`
+  mutation MobileSetMyAttendeeNameDisplay($display: AttendeeNameDisplay!) {
+    setMyAttendeeNameDisplay(display: $display)
+  }
+`);

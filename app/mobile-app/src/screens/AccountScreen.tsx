@@ -13,6 +13,7 @@ import {
   LanguageSection,
   PrivacyDataEntryCard,
   PrivacyToggleCard,
+  AttendeeNameCard,
   SecuritySection,
 } from '@/components/account';
 import { CommPreferenceEntryCard } from '@/components/comm-preference';
@@ -104,6 +105,7 @@ export function AccountScreen() {
           isPrivate={me.profile_visibility === ProfileVisibility.Private}
           onChange={updateVisibility}
         />
+        <AttendeeNameCard />
 
         <LanguageSection />
         {/* One row, not three cards: the channels and every switch on them

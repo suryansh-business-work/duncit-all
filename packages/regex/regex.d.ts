@@ -236,6 +236,10 @@ export function isPlayOrganizationId(value: string): boolean;
 export const APPLE_ORGANIZATION_ID: RegExp;
 /** APPLE_ORGANIZATION_ID shape check. Trim before calling it. */
 export function isAppleOrganizationId(value: string): boolean;
+/** A WhatsApp chat: a full number with country code (optional `+`) or a JID — `@c.us` / `@s.whatsapp.net`, `@g.us`, `@lid`, `@newsletter`, `@broadcast`. Case-insensitive, linear. */
+export const WHATSAPP_CHAT_ID: RegExp;
+/** WHATSAPP_CHAT_ID shape check. Trim before calling it. */
+export function isWhatsappChatId(value: string): boolean;
 /** Something left in a message to fill in: `[event date]`, `{name}`, `<link>`, `____` or `XXXX`. Unanchored. */
 export const PLACEHOLDER: RegExp;
 /** Whether a message still has something to fill in. */

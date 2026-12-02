@@ -225,6 +225,8 @@ const LEAVE_CODE = /^[A-Z][A-Z0-9_]{0,11}$/;
 const MONTH_KEY = /^\d{4}-(?:0[1-9]|1[0-2])$/;
 const PLAY_ORGANIZATION_ID = /^[A-Z][A-Za-z0-9]{5,19}$/;
 const APPLE_ORGANIZATION_ID = /^[A-Za-z0-9]{4,20}$/;
+/** A WhatsApp chat: a full number with country code or a person/group/privacy/channel/broadcast JID. See regex.mjs. */
+const WHATSAPP_CHAT_ID = /^(?:\+?[1-9]\d{7,14}|[0-9a-z][\w.:-]{0,63}@(?:c\.us|s\.whatsapp\.net|g\.us|lid|newsletter|broadcast))$/i;
 const BLANK_IN_BRACKETS = /\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
 const BLANK_IN_BRACES = /\{{1,2}[^{}\n]{1,60}\}{1,2}/;
 const BLANK_IN_ANGLES = /<[A-Za-z][^<>\n]{0,59}>/;
@@ -286,6 +288,7 @@ module.exports = {
   MONTH_KEY,
   PLAY_ORGANIZATION_ID,
   APPLE_ORGANIZATION_ID,
+  WHATSAPP_CHAT_ID,
   PLACEHOLDER,
   toDigits,
   isPhoneNumber: (v) => PHONE_NUMBER.test(v),
@@ -333,6 +336,7 @@ module.exports = {
   isMonthKey: (v) => MONTH_KEY.test(v),
   isPlayOrganizationId: (v) => PLAY_ORGANIZATION_ID.test(v),
   isAppleOrganizationId: (v) => APPLE_ORGANIZATION_ID.test(v),
+  isWhatsappChatId: (v) => WHATSAPP_CHAT_ID.test(v),
   hasPlaceholder: (v) => PLACEHOLDER.test(v),
   isHostname: (v) => {
     const name = String(v ?? '').replace(/\.$/, '');

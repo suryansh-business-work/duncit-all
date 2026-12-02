@@ -33,12 +33,12 @@ describe('the sidebar', () => {
     expect(appConfig.nav.map((item) => [item.label, 'children' in item ? item.children.map((child) => child.label) : []]).slice(0, 6)).toEqual([
       ['Environment Variables', []],
       ['Platform Controls', ['Maintenance', 'Feature Flags', 'Rate Limiting', 'Table API']],
-      ['Infrastructure', ['Server', 'Database', 'Domain']],
+      ['Infrastructure', ['Runtime Health', 'Server', 'Database', 'Domain']],
       ['Security', ['Authentication', 'SSL', 'Cloudflare', 'Login verifications', 'Verification requests']],
       ['User Requests', ['Status Reports', 'Account Deletions']],
       ['Packages', ['Package Documentation', 'Package Updates']],
     ]);
-    expect(appConfig.nav.slice(6).map((item) => item.label)).toEqual(['Mobile Applications', 'App Web Simulator', 'Speech Intelligence']);
+    expect(appConfig.nav.slice(6).map((item) => item.label)).toEqual(['Mobile Applications', 'App Web Simulator', 'Speech Intelligence', 'OpenWA']);
     const paths = JSON.stringify(appConfig.nav).match(/"to":"[^"]+"/g) ?? [];
     expect(new Set(paths).size).toBe(paths.length);
   });
@@ -68,6 +68,28 @@ describe('the sidebar', () => {
       ['Duncit', '/mobile-apps/duncit', 'Public application'],
       ['Duncit CRM', '/mobile-apps/duncit-crm', 'Organization only'],
     ]);
+  });
+});
+
+describe('the OpenWA group in the sidebar', () => {
+  it('lists the eight gateway pages, each named by its shipped openwa.* key', async () => {
+    const { OPENWA_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
+    const { appConfig } = await import('../../src/config/app-config');
+    const shipped = flattenCatalogue(OPENWA_BUNDLE);
+    const openwa = appConfig.nav.find((item) => item.labelKey === 'openwa.nav.title');
+    const children = openwa && 'children' in openwa ? openwa.children : [];
+    expect(shipped['openwa.nav.title']).toBe(openwa?.label);
+    expect(children.map((child) => child.to)).toEqual([
+      '/openwa',
+      '/openwa/chats',
+      '/openwa/events',
+      '/openwa/coverage',
+      '/openwa/run',
+      '/openwa/analytics',
+      '/openwa/audit',
+      '/openwa/settings',
+    ]);
+    expect(children.map((child) => shipped[child.labelKey])).toEqual(children.map((child) => child.label));
   });
 });
 

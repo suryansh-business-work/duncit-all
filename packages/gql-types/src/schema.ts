@@ -27735,6 +27735,10 @@ export type Mutation = {
   notifyPolicyAcceptedUsers: Scalars['Int']['output'];
   /** Admin: offer the place to one matching partner. Nothing on the pod moves yet. */
   offerPodChange: PodChangeRequest;
+  /** Register Duncit's webhook on every linked account, or set its events and secret again. */
+  openwaEnsureWebhooks: Array<OpenWaWebhookState>;
+  /** Run one WRITE or DESTRUCTIVE capability from the registry; reason is kept in the audit log. */
+  openwaWrite: OpenWaEvidence;
   /** The kill switch: no workflow starts and every run stops at its next step. */
   pauseAllWorkflows: WorkflowSettings;
   /** Stop a campaign that is going out; it can be resumed. */
@@ -28532,6 +28536,8 @@ export type Mutation = {
   runDbBackup: DbBackup;
   /** Run one agent now, as the signed-in person. Answers with the marketing run's id; the work goes on in the background. */
   runMarketingAgent: Scalars['ID']['output'];
+  /** Run every safe read against the live gateway and keep each result as that capability's last test. */
+  runOpenwaLiveChecks: Array<OpenWaLiveCheckResult>;
   /** Runs up to 40 steps in order and stops at the first that fails. Never types passwords, codes or cards. */
   runSimulatorSteps: SimulatorStepsOutcome;
   /** Starts a workflow. Steps that change data follow its approval rules. */
@@ -29685,6 +29691,7 @@ export type Mutation = {
   updateOnboardingIntro: OnboardingIntro;
   /** When a model counts as high cost, and how early a shutdown is warned about. */
   updateOpenAiModelLimits: OpenAiModelCatalog;
+  updateOpenwaSettings: OpenWaSettings;
   updatePod: Pod;
   /** Change a template banner's choices and draw it again from the pod as it is now. */
   updatePodBanner: PodBanner;
@@ -29992,7 +29999,7 @@ export type Mutation = {
   waStartExtraction: WaExtraction;
   /** Read a group's members again from WhatsApp; returns how many it has. */
   waSyncGroupMembers: Scalars['Int']['output'];
-  /** Read a person's chat from WhatsApp into the CRM; returns how many messages were new. */
+  /** Read a person's chat (by number), or a group's (by its …@g.us id), from WhatsApp into the CRM; returns how many messages were new. */
   waSyncMessages: Scalars['Int']['output'];
   /** Edit one lead: its name, phone, place, tags, stage, notes, lists or do-not-campaign flag. Only the fields given change. */
   waUpdateUserLead?: Maybe<WaUserLead>;
@@ -34051,6 +34058,13 @@ export type MutationOfferPodChangeArgs = {
 };
 
 
+export type MutationOpenwaWriteArgs = {
+  capability: Scalars['String']['input'];
+  input_json?: InputMaybe<Scalars['String']['input']>;
+  reason: Scalars['String']['input'];
+};
+
+
 export type MutationPauseCampaignArgs = {
   channel: CampaignChannel;
   id: Scalars['ID']['input'];
@@ -35685,6 +35699,11 @@ export type MutationRunCompetitorAnalysisArgs = {
 
 export type MutationRunMarketingAgentArgs = {
   key: MarketingAgentKey;
+};
+
+
+export type MutationRunOpenwaLiveChecksArgs = {
+  account_id?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -38891,6 +38910,11 @@ export type MutationUpdateOpenAiModelLimitsArgs = {
 };
 
 
+export type MutationUpdateOpenwaSettingsArgs = {
+  input: OpenWaSettingsInput;
+};
+
+
 export type MutationUpdatePodArgs = {
   input: UpdatePodInput;
   pod_doc_id: Scalars['ID']['input'];
@@ -40989,6 +41013,387 @@ export type OpenAiUsageLogTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<OpenAiUsageLog>;
   total: Scalars['Int']['output'];
+};
+
+export type OpenWaAccount = {
+  __typename?: 'OpenWaAccount';
+  blocked: Scalars['Boolean']['output'];
+  id: Scalars['String']['output'];
+  is_primary: Scalars['Boolean']['output'];
+  name?: Maybe<Scalars['String']['output']>;
+  phone?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+};
+
+export type OpenWaAnalytics = {
+  __typename?: 'OpenWaAnalytics';
+  by_via: Array<OpenWaCount>;
+  calls: Scalars['Int']['output'];
+  calls_by_day: Array<OpenWaDayCalls>;
+  days: Scalars['Int']['output'];
+  events: Scalars['Int']['output'];
+  events_by_type: Array<OpenWaCount>;
+  refusals_by_code: Array<OpenWaCount>;
+  sends_by_account: Array<OpenWaCount>;
+  since: Scalars['String']['output'];
+  timezone: Scalars['String']['output'];
+  top_capabilities: Array<OpenWaCount>;
+};
+
+export type OpenWaAuditFilter = {
+  access?: InputMaybe<Scalars['String']['input']>;
+  account_id?: InputMaybe<Scalars['String']['input']>;
+  chat_id?: InputMaybe<Scalars['String']['input']>;
+  op?: InputMaybe<Scalars['String']['input']>;
+  outcome?: InputMaybe<Scalars['String']['input']>;
+  since?: InputMaybe<Scalars['String']['input']>;
+  until?: InputMaybe<Scalars['String']['input']>;
+  user_id?: InputMaybe<Scalars['String']['input']>;
+  via?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type OpenWaAuditPage = {
+  __typename?: 'OpenWaAuditPage';
+  items: Array<OpenWaAuditRow>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type OpenWaAuditRow = {
+  __typename?: 'OpenWaAuditRow';
+  access: Scalars['String']['output'];
+  account_id?: Maybe<Scalars['String']['output']>;
+  at: Scalars['String']['output'];
+  chat_id?: Maybe<Scalars['String']['output']>;
+  code?: Maybe<Scalars['String']['output']>;
+  duration_ms: Scalars['Int']['output'];
+  http_status?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  input_summary: Scalars['String']['output'];
+  op: Scalars['String']['output'];
+  outcome: Scalars['String']['output'];
+  reason: Scalars['String']['output'];
+  tool?: Maybe<Scalars['String']['output']>;
+  user_id?: Maybe<Scalars['String']['output']>;
+  user_name: Scalars['String']['output'];
+  verification?: Maybe<Scalars['String']['output']>;
+  via: Scalars['String']['output'];
+};
+
+export type OpenWaCapability = {
+  __typename?: 'OpenWaCapability';
+  access: Scalars['String']['output'];
+  area: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  engine_supported?: Maybe<Scalars['Boolean']['output']>;
+  engines: Scalars['String']['output'];
+  /** What still needs doing about it; null when nothing. */
+  gap?: Maybe<Scalars['String']['output']>;
+  /** JSON Schema of the tool's input (account_id instead of the session); null when Duncit does not run it. */
+  input_schema_json?: Maybe<Scalars['String']['output']>;
+  method: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  op: Scalars['String']['output'];
+  outward: Scalars['Boolean']['output'];
+  path: Scalars['String']['output'];
+  reason?: Maybe<Scalars['String']['output']>;
+  /** IMPLEMENTED, EXISTING, EXCLUDED or UNASSESSED. */
+  status: Scalars['String']['output'];
+  test?: Maybe<OpenWaLiveTest>;
+  tool?: Maybe<Scalars['String']['output']>;
+};
+
+export type OpenWaChatHistory = {
+  __typename?: 'OpenWaChatHistory';
+  cache_newest_at?: Maybe<Scalars['String']['output']>;
+  chat?: Maybe<OpenWaChatInfo>;
+  evidence: OpenWaEvidence;
+  live_read_at?: Maybe<Scalars['String']['output']>;
+  messages: Array<OpenWaHistoryMessage>;
+};
+
+export type OpenWaChatInfo = {
+  __typename?: 'OpenWaChatInfo';
+  community_jid?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  is_community: Scalars['Boolean']['output'];
+  jid: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  name?: Maybe<Scalars['String']['output']>;
+  participants_count?: Maybe<Scalars['Int']['output']>;
+};
+
+export type OpenWaCount = {
+  __typename?: 'OpenWaCount';
+  count: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+};
+
+export type OpenWaCoverage = {
+  __typename?: 'OpenWaCoverage';
+  assessed_version: Scalars['String']['output'];
+  by_access: Array<OpenWaCount>;
+  by_area: Array<OpenWaCount>;
+  by_reason: Array<OpenWaCount>;
+  by_status: Array<OpenWaCount>;
+  engine?: Maybe<Scalars['String']['output']>;
+  gaps: Scalars['Int']['output'];
+  returned: Scalars['Int']['output'];
+  rows: Array<OpenWaCapability>;
+  tested: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+  verified: Scalars['Int']['output'];
+};
+
+export type OpenWaCoverageFilter = {
+  access?: InputMaybe<Scalars['String']['input']>;
+  area?: InputMaybe<Scalars['String']['input']>;
+  gaps_only?: InputMaybe<Scalars['Boolean']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type OpenWaDayCalls = {
+  __typename?: 'OpenWaDayCalls';
+  day: Scalars['String']['output'];
+  failed: Scalars['Int']['output'];
+  ok: Scalars['Int']['output'];
+  refused: Scalars['Int']['output'];
+};
+
+export type OpenWaDiagnosticCheck = {
+  __typename?: 'OpenWaDiagnosticCheck';
+  key: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  /** OK, WARN or FAIL. */
+  state: Scalars['String']['output'];
+};
+
+export type OpenWaDiagnostics = {
+  __typename?: 'OpenWaDiagnostics';
+  accounts: Array<OpenWaAccount>;
+  assessed_version: Scalars['String']['output'];
+  checked_at: Scalars['String']['output'];
+  checks: Array<OpenWaDiagnosticCheck>;
+  delivery_failures?: Maybe<Scalars['Int']['output']>;
+  engine?: Maybe<Scalars['String']['output']>;
+  events_last_24h: Scalars['Int']['output'];
+  gateway_version?: Maybe<Scalars['String']['output']>;
+  last_event_at?: Maybe<Scalars['String']['output']>;
+  reachable: Scalars['Boolean']['output'];
+  unassessed: Scalars['Int']['output'];
+  version_drift: Scalars['Boolean']['output'];
+  webhooks: Array<OpenWaWebhookState>;
+};
+
+export type OpenWaEvent = {
+  __typename?: 'OpenWaEvent';
+  account_id?: Maybe<Scalars['String']['output']>;
+  chat_id?: Maybe<Scalars['String']['output']>;
+  data_json: Scalars['String']['output'];
+  deliveries: Scalars['Int']['output'];
+  event: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  idempotency_key: Scalars['String']['output'];
+  message_id?: Maybe<Scalars['String']['output']>;
+  occurred_at: Scalars['String']['output'];
+  received_at: Scalars['String']['output'];
+};
+
+export type OpenWaEventFilter = {
+  account_id?: InputMaybe<Scalars['String']['input']>;
+  chat_id?: InputMaybe<Scalars['String']['input']>;
+  /** An event name (message.reaction) or a family (message.*). */
+  event?: InputMaybe<Scalars['String']['input']>;
+  message_id?: InputMaybe<Scalars['String']['input']>;
+  since?: InputMaybe<Scalars['String']['input']>;
+  until?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type OpenWaEventPage = {
+  __typename?: 'OpenWaEventPage';
+  items: Array<OpenWaEvent>;
+  last_received_at?: Maybe<Scalars['String']['output']>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type OpenWaEvidence = {
+  __typename?: 'OpenWaEvidence';
+  capability?: Maybe<OpenWaEvidenceCapability>;
+  /** The gateway's answer as JSON text, credentials and inline media taken out. */
+  data_json?: Maybe<Scalars['String']['output']>;
+  error?: Maybe<OpenWaEvidenceError>;
+  evidence_ids: Array<Scalars['String']['output']>;
+  live: Scalars['Boolean']['output'];
+  page?: Maybe<OpenWaEvidencePage>;
+  reasons: Array<Scalars['String']['output']>;
+  scope: OpenWaEvidenceScope;
+  /** OPENWA_LIVE, OPENWA_STORE, DUNCIT_CACHE, DUNCIT_REGISTRY or DUNCIT_EVENTS. */
+  source: Scalars['String']['output'];
+  /** OK or ERROR. */
+  status: Scalars['String']['output'];
+  synced_at: Scalars['String']['output'];
+  timezone: Scalars['String']['output'];
+  verification: OpenWaVerification;
+};
+
+export type OpenWaEvidenceCapability = {
+  __typename?: 'OpenWaEvidenceCapability';
+  access: Scalars['String']['output'];
+  engine?: Maybe<Scalars['String']['output']>;
+  engines: Scalars['String']['output'];
+  op: Scalars['String']['output'];
+  supported?: Maybe<Scalars['Boolean']['output']>;
+  tool?: Maybe<Scalars['String']['output']>;
+};
+
+export type OpenWaEvidenceError = {
+  __typename?: 'OpenWaEvidenceError';
+  code: Scalars['String']['output'];
+  http_status?: Maybe<Scalars['Int']['output']>;
+  message: Scalars['String']['output'];
+};
+
+export type OpenWaEvidencePage = {
+  __typename?: 'OpenWaEvidencePage';
+  complete: Scalars['Boolean']['output'];
+  has_more?: Maybe<Scalars['Boolean']['output']>;
+  limit?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  returned: Scalars['Int']['output'];
+};
+
+export type OpenWaEvidenceScope = {
+  __typename?: 'OpenWaEvidenceScope';
+  account_id?: Maybe<Scalars['String']['output']>;
+  account_phone?: Maybe<Scalars['String']['output']>;
+  chat_id?: Maybe<Scalars['String']['output']>;
+  /** PERSON, LID, GROUP, CHANNEL, STATUS or BROADCAST. */
+  chat_kind?: Maybe<Scalars['String']['output']>;
+};
+
+export type OpenWaHistoryInput = {
+  /** A linked account's id (openwaAccounts); the first connected one when left out. */
+  account_id?: InputMaybe<Scalars['String']['input']>;
+  /** A phone number, a JID (…@c.us, …@lid), a group (…@g.us) or a channel (…@newsletter). */
+  chat_id: Scalars['String']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  mode?: InputMaybe<OpenWaHistoryMode>;
+  since?: InputMaybe<Scalars['String']['input']>;
+  until?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type OpenWaHistoryMessage = {
+  __typename?: 'OpenWaHistoryMessage';
+  chat_id: Scalars['String']['output'];
+  delivery_status?: Maybe<Scalars['String']['output']>;
+  /** IN or OUT. */
+  direction: Scalars['String']['output'];
+  forwarded: Scalars['Boolean']['output'];
+  has_media: Scalars['Boolean']['output'];
+  id: Scalars['String']['output'];
+  media_file_name?: Maybe<Scalars['String']['output']>;
+  media_mime_type?: Maybe<Scalars['String']['output']>;
+  media_size_bytes?: Maybe<Scalars['Float']['output']>;
+  mentions: Array<Scalars['String']['output']>;
+  quoted_id?: Maybe<Scalars['String']['output']>;
+  quoted_text?: Maybe<Scalars['String']['output']>;
+  reactions: Array<OpenWaReaction>;
+  sender_id?: Maybe<Scalars['String']['output']>;
+  sender_name?: Maybe<Scalars['String']['output']>;
+  sender_phone?: Maybe<Scalars['String']['output']>;
+  text: Scalars['String']['output'];
+  timestamp?: Maybe<Scalars['String']['output']>;
+  type: Scalars['String']['output'];
+};
+
+export type OpenWaHistoryMode =
+  | 'AUTO'
+  | 'CACHED'
+  | 'LIVE';
+
+export type OpenWaLiveCheckResult = {
+  __typename?: 'OpenWaLiveCheckResult';
+  http_status?: Maybe<Scalars['Int']['output']>;
+  message: Scalars['String']['output'];
+  op: Scalars['String']['output'];
+  tool?: Maybe<Scalars['String']['output']>;
+  verification: Scalars['String']['output'];
+};
+
+export type OpenWaLiveTest = {
+  __typename?: 'OpenWaLiveTest';
+  checked_at: Scalars['String']['output'];
+  http_status?: Maybe<Scalars['Int']['output']>;
+  message: Scalars['String']['output'];
+  verification: Scalars['String']['output'];
+};
+
+export type OpenWaReaction = {
+  __typename?: 'OpenWaReaction';
+  emoji: Scalars['String']['output'];
+  sender_id: Scalars['String']['output'];
+};
+
+export type OpenWaSettings = {
+  __typename?: 'OpenWaSettings';
+  allowed_write_chats: Array<Scalars['String']['output']>;
+  assignable_roles: Array<Scalars['String']['output']>;
+  audit_retention_days: Scalars['Int']['output'];
+  blocked_accounts: Array<Scalars['String']['output']>;
+  blocked_chats: Array<Scalars['String']['output']>;
+  destructive_roles: Array<Scalars['String']['output']>;
+  disabled_capabilities: Array<Scalars['String']['output']>;
+  event_retention_days: Scalars['Int']['output'];
+  events_enabled: Scalars['Boolean']['output'];
+  group_writes_need_allowlist: Scalars['Boolean']['output'];
+  read_roles: Array<Scalars['String']['output']>;
+  sends_per_day_per_account: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  updated_by?: Maybe<Scalars['String']['output']>;
+  /** Whether OPENWA_WEBHOOK_URL is set on this server (the address itself stays on the server). */
+  webhook_url_set: Scalars['Boolean']['output'];
+  write_roles: Array<Scalars['String']['output']>;
+  writes_per_hour: Scalars['Int']['output'];
+  writes_per_minute: Scalars['Int']['output'];
+};
+
+export type OpenWaSettingsInput = {
+  allowed_write_chats?: InputMaybe<Array<Scalars['String']['input']>>;
+  audit_retention_days?: InputMaybe<Scalars['Int']['input']>;
+  blocked_accounts?: InputMaybe<Array<Scalars['String']['input']>>;
+  blocked_chats?: InputMaybe<Array<Scalars['String']['input']>>;
+  destructive_roles?: InputMaybe<Array<Scalars['String']['input']>>;
+  disabled_capabilities?: InputMaybe<Array<Scalars['String']['input']>>;
+  event_retention_days?: InputMaybe<Scalars['Int']['input']>;
+  events_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  group_writes_need_allowlist?: InputMaybe<Scalars['Boolean']['input']>;
+  read_roles?: InputMaybe<Array<Scalars['String']['input']>>;
+  sends_per_day_per_account?: InputMaybe<Scalars['Int']['input']>;
+  write_roles?: InputMaybe<Array<Scalars['String']['input']>>;
+  writes_per_hour?: InputMaybe<Scalars['Int']['input']>;
+  writes_per_minute?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type OpenWaVerification =
+  | 'NO_DATA'
+  | 'PARTIALLY_VERIFIED'
+  | 'UNSUPPORTED'
+  | 'UNVERIFIED'
+  | 'VERIFIED';
+
+export type OpenWaWebhookState = {
+  __typename?: 'OpenWaWebhookState';
+  account_id: Scalars['String']['output'];
+  active?: Maybe<Scalars['Boolean']['output']>;
+  last_triggered_at?: Maybe<Scalars['String']['output']>;
+  message?: Maybe<Scalars['String']['output']>;
+  /** CREATED, UPDATED, REGISTERED, FAILED or NOT_CONFIGURED. */
+  status: Scalars['String']['output'];
+  webhook_id?: Maybe<Scalars['String']['output']>;
 };
 
 /** Which shop sold an order. */
@@ -49486,6 +49891,19 @@ export type Query = {
   openAiUsageLog?: Maybe<OpenAiUsageLog>;
   /** Pass task to read one AI feature's calls only (the AI Features logs page). */
   openAiUsageLogsTable: OpenAiUsageLogTablePage;
+  openwaAccounts: Array<OpenWaAccount>;
+  openwaAnalytics: OpenWaAnalytics;
+  openwaAuditLog: OpenWaAuditPage;
+  /** Messages of any chat (person, privacy id, group, channel) with sender, quotes, mentions, reactions, media and delivery status. */
+  openwaChatHistory: OpenWaChatHistory;
+  openwaCoverage: OpenWaCoverage;
+  openwaDiagnostics: OpenWaDiagnostics;
+  openwaEvents: OpenWaEventPage;
+  /** The same for a group (…@g.us) only, with the group's name, community and size. */
+  openwaGroupChatHistory: OpenWaChatHistory;
+  /** Run one READ capability from the registry (openwaCoverage lists them). input_json: the tool's arguments as a JSON object. */
+  openwaRead: OpenWaEvidence;
+  openwaSettings: OpenWaSettings;
   /** How many leads an enroll with this filter would take into the sequence now. */
   outreachEnrollCount: Scalars['Int']['output'];
   /** Enrollments, newest first; filter by sequence_id, lead_id or status; search the lead's name or company. */
@@ -50850,7 +51268,7 @@ export type Query = {
   waLogs: WaLogPage;
   /** The file of a received message, when the gateway still holds it. */
   waMessageMedia?: Maybe<WaMessageMedia>;
-  /** A person's messages with the linked account, newest first; scope DIRECT (default), GROUPS or ALL. */
+  /** A person's messages with the linked account, newest first; scope DIRECT (default), GROUPS or ALL. Pass a group's id (…@g.us) as phone for that whole group's stored messages, every sender (scope is then ignored); openwa_chat_history reads any chat live. */
   waMessages: WaLeadMessagePage;
   /** Who a bulk send would reach, who is left out and why, and how long it takes at the current limits. */
   waPreviewBroadcast: WaBroadcastPreview;
@@ -54789,6 +55207,47 @@ export type QueryOpenAiUsageLogArgs = {
 export type QueryOpenAiUsageLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   task?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryOpenwaAnalyticsArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryOpenwaAuditLogArgs = {
+  filter?: InputMaybe<OpenWaAuditFilter>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryOpenwaChatHistoryArgs = {
+  input: OpenWaHistoryInput;
+};
+
+
+export type QueryOpenwaCoverageArgs = {
+  filter?: InputMaybe<OpenWaCoverageFilter>;
+};
+
+
+export type QueryOpenwaEventsArgs = {
+  filter?: InputMaybe<OpenWaEventFilter>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryOpenwaGroupChatHistoryArgs = {
+  input: OpenWaHistoryInput;
+};
+
+
+export type QueryOpenwaReadArgs = {
+  capability: Scalars['String']['input'];
+  input_json?: InputMaybe<Scalars['String']['input']>;
+  reason?: InputMaybe<Scalars['String']['input']>;
 };
 
 

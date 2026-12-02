@@ -534,6 +534,18 @@ export {
 } from './dynamic-field';
 // CRM › Tools › WhatsApp Lead Generator: linking an account with its phone number (CRM portal + Duncit CRM app).
 export { makeWaPairingSchema, type WaPairingValues } from './wa-pairing';
+// Tech › OpenWA: the gateway's settings and the chat a history read names (the server's own limits).
+export {
+  makeOpenWaChatIdRule,
+  makeOpenWaSettingsSchema,
+  OPENWA_HISTORY_LIMITS,
+  OPENWA_SETTINGS_LIMITS,
+  openWaLinesOf,
+  toOpenWaSettingsInput,
+  toOpenWaSettingsValues,
+  type OpenWaSettingsSource,
+  type OpenWaSettingsValues,
+} from './openwa';
 // WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
 export {
   makeWaAddLeadsSchema,

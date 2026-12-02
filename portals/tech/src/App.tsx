@@ -45,6 +45,14 @@ import SpeechJobsPage from './pages/speech/JobsPage';
 import SpeechIntegrationsPage from './pages/speech/IntegrationsPage';
 import SpeechMonitoringPage from './pages/speech/MonitoringPage';
 import SpeechSettingsPage from './pages/speech/speech-settings';
+import OpenWaDashboardPage from './pages/openwa/dashboard';
+import OpenWaChatsPage from './pages/openwa/chats';
+import OpenWaEventsPage from './pages/openwa/events';
+import OpenWaCoveragePage from './pages/openwa/capability-coverage';
+import OpenWaRunPage from './pages/openwa/run';
+import OpenWaAnalyticsPage from './pages/openwa/analytics';
+import OpenWaAuditPage from './pages/openwa/audit';
+import OpenWaSettingsPage from './pages/openwa/settings';
 import { simulatorRoutes } from './pages/app-web-simulator/routes';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
@@ -128,6 +136,15 @@ export default function App() {
         <Route path="/speech/integrations" element={authed(<SpeechIntegrationsPage />)} />
         <Route path="/speech/monitoring" element={authed(<SpeechMonitoringPage />)} />
         <Route path="/speech/settings" element={authed(<SpeechSettingsPage />)} />
+        {/* OpenWA: the WhatsApp gateway — health, chats, events, coverage, analytics, audit and settings. */}
+        <Route path="/openwa" element={authed(<OpenWaDashboardPage />)} />
+        <Route path="/openwa/chats" element={authed(<OpenWaChatsPage />)} />
+        <Route path="/openwa/events" element={authed(<OpenWaEventsPage />)} />
+        <Route path="/openwa/coverage" element={authed(<OpenWaCoveragePage />)} />
+        <Route path="/openwa/run" element={authed(<OpenWaRunPage />)} />
+        <Route path="/openwa/analytics" element={authed(<OpenWaAnalyticsPage />)} />
+        <Route path="/openwa/audit" element={authed(<OpenWaAuditPage />)} />
+        <Route path="/openwa/settings" element={authed(<OpenWaSettingsPage />)} />
         <Route path="/status-reports" element={authed(<StatusReportsPage />)} />
         <Route path="/runtime-health" element={authed(<RuntimeHealthPage />)} />
         <Route path="/account-deletions" element={authed(<AccountDeletionsPage />)} />

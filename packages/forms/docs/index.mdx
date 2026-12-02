@@ -1423,6 +1423,17 @@ CRM › Tools › WhatsApp Lead Generator, in the portal and the app: `makeWaPai
 of the phone to link, with its country code, and gives back its digits. Spaces, dashes, brackets and the
 leading + are optional.
 
+### The WhatsApp gateway — `openwa`
+
+Tech › OpenWA › Settings and Chats & history: `makeOpenWaSettingsSchema(t)` takes the role lists, the
+switched-off capabilities, blocked accounts and chats and the group-write allowlist (one entry a line,
+at most 500, every chat checked with `isWhatsappChatId`), the pace limits and retention days within
+`OPENWA_SETTINGS_LIMITS` (the server's `SETTINGS_LIMITS`), and refuses more writes a minute than an hour.
+`toOpenWaSettingsValues(settings)` opens the form on the stored settings; `toOpenWaSettingsInput(values,
+withRoles)` is what a save sends, leaving the role lists out unless the person is a Super Admin.
+`makeOpenWaChatIdRule(t)` is the chat a history read names, and `OPENWA_HISTORY_LIMITS` how many
+messages it may ask for. `openWaLinesOf(text)` splits a box into its entries.
+
 ### WhatsApp leads — `wa-leads`
 
 CRM › WhatsApp in the portal and the app. `makeWaMessageSchema(t)` (text, or one file with a caption),

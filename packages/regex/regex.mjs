@@ -471,6 +471,19 @@ export const APPLE_ORGANIZATION_ID = /^[A-Za-z0-9]{4,20}$/;
 /** APPLE_ORGANIZATION_ID shape check. Trim before calling it. */
 export const isAppleOrganizationId = (v) => APPLE_ORGANIZATION_ID.test(v);
 
+/**
+ * A WhatsApp chat as the OpenWA gateway names it: a full number with country
+ * code (`919812345678`, `+919812345678`) or a JID — `<number>@c.us` /
+ * `@s.whatsapp.net` for a person, `<id>@g.us` for a group or community,
+ * `<id>@lid` for a privacy id, `<id>@newsletter` for a channel, `@broadcast`
+ * (and `status@broadcast`). The id part never holds `@`, so it cannot overlap
+ * the suffix — linear. The server still parses the value and has the last word.
+ */
+export const WHATSAPP_CHAT_ID = /^(?:\+?[1-9]\d{7,14}|[0-9a-z][\w.:-]{0,63}@(?:c\.us|s\.whatsapp\.net|g\.us|lid|newsletter|broadcast))$/i;
+
+/** WHATSAPP_CHAT_ID shape check. Trim before calling it. */
+export const isWhatsappChatId = (v) => WHATSAPP_CHAT_ID.test(v);
+
 const BLANK_IN_BRACKETS = /\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
 const BLANK_IN_BRACES = /\{{1,2}[^{}\n]{1,60}\}{1,2}/;
 const BLANK_IN_ANGLES = /<[A-Za-z][^<>\n]{0,59}>/;

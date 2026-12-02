@@ -51,7 +51,7 @@ export default function RouteErrorsDialog({ route, hours, onClose }: Readonly<Pr
           </Stack>
         )}
         {error && (
-          <Alert severity="error" action={<Button onClick={() => void refetch()}>{t('tech.runtimeHealth.retry')}</Button>}>
+          <Alert severity="error" action={<Button onClick={() => refetch()}>{t('tech.runtimeHealth.retry')}</Button>}>
             {t('tech.runtimeHealth.routeErrorsFailed')}
           </Alert>
         )}

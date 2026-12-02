@@ -48,14 +48,14 @@ export default function RuntimeHealthPage() {
               <ToggleButton key={w.hours} value={w.hours}>{t(w.key)}</ToggleButton>
             ))}
           </ToggleButtonGroup>
-          <Button size="small" startIcon={<RefreshIcon />} onClick={() => void refetch()} disabled={loading}>
+          <Button size="small" startIcon={<RefreshIcon />} onClick={() => refetch()} disabled={loading}>
             {t('tech.runtimeHealth.refresh')}
           </Button>
         </Stack>
       </Stack>
 
       {error && (
-        <Alert severity="error" action={<Button onClick={() => void refetch()}>{t('tech.runtimeHealth.retry')}</Button>}>
+        <Alert severity="error" action={<Button onClick={() => refetch()}>{t('tech.runtimeHealth.retry')}</Button>}>
           {t('tech.runtimeHealth.loadFailed')}
         </Alert>
       )}

@@ -94,6 +94,16 @@ function costComments(number) {
 
 const ghJson = (method, endpoint, body) => run('gh', ['api', '-X', method, endpoint, '--input', '-'], JSON.stringify({ body }));
 
+/** Removes an old AI-cost comment; one already gone (the list endpoint lags behind deletes) is the goal, not an error. */
+function deleteComment(id) {
+  try {
+    run('gh', ['api', '-X', 'DELETE', `repos/{owner}/{repo}/issues/comments/${id}`]);
+  } catch (error) {
+    if (!String(error.stderr).includes('HTTP 404')) throw error;
+    console.log(`Old AI-cost comment ${id} was already deleted.`);
+  }
+}
+
 function prCommits(base, head) {
   const log = run('git', ['log', '--reverse', `--format=%H${SEP}%ct`, `${base}..${head}`]);
   return log
@@ -138,7 +148,7 @@ function main() {
   if (current) ghJson('PATCH', `repos/{owner}/{repo}/issues/comments/${current.id}`, body);
   else ghJson('POST', `repos/{owner}/{repo}/issues/${pr.number}/comments`, body);
   // Older AI-cost comments (the per-commit ones, or a duplicate) go, so the PR keeps exactly one.
-  for (const comment of stale) run('gh', ['api', '-X', 'DELETE', `repos/{owner}/{repo}/issues/comments/${comment.id}`]);
+  for (const comment of stale) deleteComment(comment.id);
   console.log(`${current ? 'Updated' : 'Posted'} the AI-cost comment on PR #${pr.number} (${pending.length} new commit${pending.length === 1 ? '' : 's'}, ${stale.length} old comment${stale.length === 1 ? '' : 's'} removed).`);
 }
 

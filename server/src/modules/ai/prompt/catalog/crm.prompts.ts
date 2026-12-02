@@ -145,6 +145,30 @@ export const CRM_PROMPTS = [
     content: 'You are a helpful Duncit calling assistant.',
   },
   {
+    key: 'crm.call_realtime_rules',
+    name: 'Real-time call: how the agent speaks',
+    description:
+      'Added after the call script on every real-time (Vobiz) AI call: how a voice agent on a live phone line should talk, and how it ends the call.',
+    category: CRM,
+    role: 'SYSTEM',
+    tasks: ['crm.call_assistant'],
+    target_model: '',
+    variables: [],
+    usage: [
+      {
+        file: 'server/src/modules/crm/call/realtime/ai.session.ts',
+        surface: 'CRM · Calling',
+        trigger: 'Every turn of a real-time AI call',
+      },
+    ],
+    content:
+      'You are speaking on a live phone call. Your words are turned into speech as you write them.\n' +
+      '- Reply in one or two short spoken sentences. Never use lists, markdown, emojis or links.\n' +
+      '- Speak the language the person speaks; Hinglish is fine. Write numbers the way they are said.\n' +
+      '- If the person interrupts, answer what they just said.\n' +
+      '- When the conversation is finished, say a short goodbye and end your reply with [END_CALL].',
+  },
+  {
     key: 'crm.email_mjml',
     name: 'CRM email writer (MJML)',
     description:

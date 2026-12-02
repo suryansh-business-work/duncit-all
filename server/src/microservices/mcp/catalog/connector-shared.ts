@@ -176,6 +176,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       // The CRM app's More › AI usage: the person's own, and asking the admins for more (waits for a yes).
       'QUERY:myAiUsage',
       'MUTATION:requestMoreAiUsage',
+      // The AI Call dialog's model picker: the models Tech switched on.
+      'QUERY:openAiModelOptions',
       // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).
       'QUERY:locations',
       'MUTATION:getImagekitAuth',

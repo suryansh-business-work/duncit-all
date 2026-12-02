@@ -129,7 +129,18 @@ describe('createScrollTracker', () => {
     const events: ScrollEvent[] = [];
     const tracker = createScrollTracker({ container: 'page', emit: (event) => events.push(event) });
     tracker.position(400, 800, 3_200);
-    vi.advanceTimersByTime(300);
+    vi.advanceTimersByTime(200);
+    // Still moving inside the idle window: the pending end is replaced, so it stays one scroll.
+    tracker.position(800, 800, 3_200);
+    vi.advanceTimersByTime(200);
+    expect(events.map((event) => event.name)).toEqual(['scroll_started']);
+    vi.advanceTimersByTime(100);
     expect(events.map((event) => event.name)).toEqual(['scroll_started', 'scroll_ended']);
+    expect(events[1].scroll_y).toBe(800);
+    // stop() cancels an end that is still pending.
+    tracker.position(1_200, 800, 3_200);
+    tracker.stop();
+    vi.advanceTimersByTime(1_000);
+    expect(events.map((event) => event.name)).toEqual(['scroll_started', 'scroll_ended', 'scroll_started']);
   });
 });

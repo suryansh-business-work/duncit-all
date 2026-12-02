@@ -11,6 +11,7 @@ import { SelectedVenueBar } from '@/components/studio-options/SelectedVenueBar';
 import { useFoodDeskVenues } from '@/hooks/useFoodDesk';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { FOOD_SETTINGS_PATH } from './FoodDeskBits';
 
 interface Props {
   title: string;
@@ -59,13 +60,7 @@ export function FoodDeskFrame({ title, testID, noFoodMessage, children }: Readon
                 testID={`${testID}-edit-venue`}
                 label={t('venueFoodOwner.common.editVenue')}
                 variant="ghost"
-                onPress={() =>
-                  fireAndForget(
-                    Linking.openURL(
-                      partnerPortalUrl(`/register-venue/${venue.id}?selectedtab=food`),
-                    ),
-                  )
-                }
+                onPress={() => fireAndForget(Linking.openURL(partnerPortalUrl(FOOD_SETTINGS_PATH)))}
               />
             </SurfaceCard>
           ) : null}

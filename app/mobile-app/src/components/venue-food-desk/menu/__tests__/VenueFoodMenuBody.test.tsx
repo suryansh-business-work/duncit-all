@@ -120,9 +120,7 @@ describe('VenueFoodMenuBody', () => {
     expect(screen.queryByTestId('food-menu-form-stub')).toBeNull();
 
     fireEvent.press(screen.getByTestId('food-menu-edit-venue'));
-    expect(openURL).toHaveBeenCalledWith(
-      expect.stringMatching(/\/register-venue\/v1\?selectedtab=food$/),
-    );
+    expect(openURL).toHaveBeenCalledWith(expect.stringMatching(/\/venues\/food-settings$/));
   });
 
   it("opens an approved venue's menu form and hands it the save callback", () => {

@@ -65,7 +65,7 @@ export function CreatePodScreen() {
     publish,
   } = useCreatePod(
     draftId,
-    route.params?.partnerRequestId,
+    route.params?.partnerRequestId ?? route.params?.partner_request_id,
     route.params?.hostAgainPodId,
     route.params?.pickVenueId,
   );

@@ -1055,7 +1055,7 @@ export const settingsService = {
       appLinksSha256,
       remotionLicenseKey,
       crmDemoServerUrl,
-      { serverUrl },
+      { serverUrl, partnersUrl },
     ] = await Promise.all([
       getRuntimeEnvValue("GOOGLE_CLIENT_ID"),
       getRuntimeEnvValue("GOOGLE_ANDROID_CLIENT_ID"),
@@ -1095,6 +1095,8 @@ export const settingsService = {
       // Public by design: Remotion takes the licence key in client code.
       remotion_license_key: remotionLicenseKey.trim(),
       crm_demo_server_url: trimTrailingSlash(crmDemoServerUrl.trim()),
+      // Public by nature: every "open in the Partner app" link the apps draw.
+      partners_url: trimTrailingSlash(partnersUrl),
     };
   },
 

@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
 import { logs } from '@observability/log';
 import { getUrlConfigs } from '@config/url-configs';
+import { trimTrailingSlash } from '@utils/url';
 import { UserModel } from '@modules/access/user/user.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
@@ -204,10 +205,13 @@ export async function notifyAdmins(title: string, body: string) {
       .lean();
     const ids = (admins as any[]).map((a) => String(a._id));
     if (ids.length === 0) return;
+    // Absolute: the queue lives on the Pods console, and the bell that shows
+    // this row is mWeb's or the app's, where a bare path opens nothing.
+    const { podsUrl } = await getUrlConfigs();
     await notificationService.create({
       title,
       body,
-      link_url: '/pods/change-requests',
+      link_url: `${trimTrailingSlash(podsUrl)}/pods/change-requests`,
       scope: 'USER',
       target_user_ids: ids,
     });

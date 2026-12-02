@@ -26,7 +26,7 @@ export type EarnJourneyCta =
        * falsy, so TS would keep both members alive and force a dead guard. */
       target: 'internal';
       label: string;
-      /** Path inside mWeb (`/host/manage`). */
+      /** Path inside mWeb (`/host/pods`). */
       internalTo: string;
       /** Native stack screen for the same destination as `internalTo`. */
       internalRoute: string;

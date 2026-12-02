@@ -6,7 +6,7 @@ export {
   earnBoxState,
   meetingNotice,
 } from './state';
-export { EARN_JOURNEYS, EARN_KINDS, PARTNER_PORTAL_URL, partnerPortalUrl } from './journeys';
+export { EARN_JOURNEYS, EARN_KINDS, PARTNER_PORTAL_URL, partnerPortalUrl, setPartnerPortalOrigin } from './journeys';
 export {
   SOCIAL_HANDLE_KEYS,
   socialHandleLinks,

@@ -432,6 +432,12 @@ describe('settingsService integration', () => {
     expect((await settingsService.getPublicClientConfig()).crm_demo_server_url).toBe('https://review.server.duncit.com');
   });
 
+  it('names this environment’s Partner app origin without a trailing slash', async () => {
+    const cfg = await settingsService.getPublicClientConfig();
+    expect(cfg.partners_url).toMatch(/^https?:\/\/[^/]+$/);
+    expect(cfg.partners_url.endsWith('/')).toBe(false);
+  });
+
   it('exposes the App Links fingerprints and the Remotion licence, trimmed, and blanks when unset', async () => {
     const empty = await settingsService.getPublicClientConfig();
     expect(empty.android_app_links_sha256).toBe('');

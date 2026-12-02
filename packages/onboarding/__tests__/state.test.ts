@@ -9,6 +9,7 @@ import {
   earnBoxState,
   meetingNotice,
   partnerPortalUrl,
+  setPartnerPortalOrigin,
   type EarnJourney,
   type EarnMeeting,
 } from '../src';
@@ -53,6 +54,19 @@ describe('EARN_JOURNEYS', () => {
 
   it('builds an absolute partner-portal URL', () => {
     expect(partnerPortalUrl('/ecomm-brand')).toBe(`${PARTNER_PORTAL_URL}/ecomm-brand`);
+  });
+
+  it('uses the environment origin an app hands in, without a trailing slash', () => {
+    setPartnerPortalOrigin('https://staging-partners.example.com/');
+    expect(partnerPortalUrl('/venues/fees')).toBe('https://staging-partners.example.com/venues/fees');
+    setPartnerPortalOrigin(PARTNER_PORTAL_URL);
+  });
+
+  it('keeps the current origin when the value is blank or not an http origin', () => {
+    for (const bad of ['', '   ', null, undefined, 'partners.example.com', 'javascript:alert(1)', 'https://a.com/path']) {
+      setPartnerPortalOrigin(bad);
+      expect(partnerPortalUrl('/x')).toBe(`${PARTNER_PORTAL_URL}/x`);
+    }
   });
 });
 

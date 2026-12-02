@@ -1,4 +1,4 @@
-import { Linking } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { ForceUpdateGate } from '@/components/ForceUpdateGate';
@@ -75,6 +75,30 @@ describe('ForceUpdateGate', () => {
     renderWithProviders(<ForceUpdateGate />);
     expect(screen.getByTestId('force-update-title')).toBeOnTheScreen();
     expect(screen.getByTestId('force-update-gate')).toBeOnTheScreen();
+  });
+
+  it('sends an iPhone to the App Store link, not the Play Store', () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
+    const os = Platform.OS;
+    Object.defineProperty(Platform, 'OS', { value: 'ios', configurable: true });
+    try {
+      useAppVersionStore.setState({
+        data: {
+          appVersionInfo: {
+            latest_version: '2.0.0',
+            min_supported_version: '2.0.0',
+            android_store_url: 'https://play.google.com/store/apps/details?id=com.duncit.mobile',
+            ios_store_url: 'https://apps.apple.com/app/id000000000',
+          },
+        },
+      });
+      setForceUpdateFlag(true);
+      renderWithProviders(<ForceUpdateGate />);
+      fireEvent.press(screen.getByTestId('force-update-cta'));
+      expect(openURL).toHaveBeenCalledWith('https://apps.apple.com/app/id000000000');
+    } finally {
+      Object.defineProperty(Platform, 'OS', { value: os, configurable: true });
+    }
   });
 
   it('falls back to the Play Store URL when the server sends a blank one', () => {

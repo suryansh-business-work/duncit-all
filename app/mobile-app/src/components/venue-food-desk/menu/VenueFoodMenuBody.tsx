@@ -8,6 +8,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { useFoodMenu } from '@/hooks/useFoodMenu';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { FOOD_SETTINGS_PATH } from '../FoodDeskBits';
 import { FoodMenuForm } from './FoodMenuForm';
 
 /**
@@ -53,11 +54,7 @@ export function VenueFoodMenuBody({ venueId }: Readonly<{ venueId: string }>) {
           testID="food-menu-edit-venue"
           label={t('venueFoodOwner.common.editVenue')}
           variant="ghost"
-          onPress={() =>
-            fireAndForget(
-              Linking.openURL(partnerPortalUrl(`/register-venue/${venue.id}?selectedtab=food`)),
-            )
-          }
+          onPress={() => fireAndForget(Linking.openURL(partnerPortalUrl(FOOD_SETTINGS_PATH)))}
         />
       </SurfaceCard>
     );

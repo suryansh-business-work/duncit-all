@@ -23,6 +23,7 @@ const developmentUrls = {
   liteUrl: 'http://localhost:2040',
   intelUrl: 'http://localhost:2049',
   uploadsUrl: 'http://localhost:2050',
+  podsUrl: 'http://localhost:2034',
   supportEmail: 'support@duncit.local',
   fromEmail: 'Duncit <noreply@duncit.local>',
 };
@@ -48,6 +49,7 @@ const productionUrls = {
   liteUrl: 'https://lite.duncit.com',
   intelUrl: 'https://intel.duncit.com',
   uploadsUrl: 'https://uploads.duncit.com',
+  podsUrl: 'https://pods.duncit.com',
   supportEmail: 'support@duncit.com',
   fromEmail: 'Duncit <noreply@duncit.com>',
 };
@@ -110,6 +112,8 @@ export async function getUrlConfigs() {
     // The Uploads console (uploads.duncit.com) — where a link to an uploaded
     // file's history points.
     uploadsUrl: await configValue('UPLOADS_URL', defaults.uploadsUrl),
+    // The Pods console (pods.duncit.com) — where the change-request queue lives.
+    podsUrl: await configValue('PODS_URL', defaults.podsUrl),
     supportEmail: await configValue('SUPPORT_EMAIL', defaults.supportEmail),
     mail: {
       host: await getRuntimeEnvValue('SMTP_HOST'),

@@ -65,8 +65,10 @@ export function ForceUpdateGate() {
   // Shown, not compared: the newest release is what the user is being sent to get.
   const latest = info?.latest_version ?? '';
   // Computed unconditionally (before the guard) so the CTA URL is always defined
-  // and the empty-server-value fallback stays reachable/tested.
-  const storeUrl = info?.android_store_url || FALLBACK_STORE_URL;
+  // and the empty-server-value fallback stays reachable/tested. Each platform
+  // gets its own store (Admin → Branding), the same pick the soft nudge makes.
+  const platformStoreUrl = Platform.OS === 'ios' ? info?.ios_store_url : info?.android_store_url;
+  const storeUrl = platformStoreUrl || FALLBACK_STORE_URL;
 
   // The gate is a native app-store update prompt — the web build has no store
   // binary to update to, so it never blocks web. This also keeps localhost/web

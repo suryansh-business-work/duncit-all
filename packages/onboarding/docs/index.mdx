@@ -16,6 +16,7 @@ exports:
   - 'meetingNotice'
   - 'partnerPortalUrl'
   - 'PARTNER_PORTAL_URL'
+  - 'setPartnerPortalOrigin'
   - 'IN_PROCESS_LABEL'
   - 'ALREADY_ENABLED_LABEL'
   - 'MEETING_SCHEDULED_LABEL'
@@ -72,6 +73,18 @@ just that kind instead.
 `iconKey` is a string, never an icon element — MUI, `@expo/vector-icons` and the
 shell's `AppIcon` are three different icon sets, so each surface maps the key
 itself.
+
+## The partner portal origin
+
+`partnerPortalUrl(path)` builds the absolute link for a page that lives only on
+the partner portal. It starts on production (`PARTNER_PORTAL_URL`). Each app
+calls `setPartnerPortalOrigin(publicClientConfig.partners_url)` once the server
+answers, so staging links stay on staging. A blank or non-http value is ignored.
+
+```js
+setPartnerPortalOrigin('https://staging-partners.example.com/');
+partnerPortalUrl('/venues/fees'); // 'https://staging-partners.example.com/venues/fees'
+```
 
 ## The state machine
 

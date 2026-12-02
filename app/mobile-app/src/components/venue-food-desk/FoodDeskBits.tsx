@@ -4,6 +4,9 @@ import type { FoodChipColor } from '@duncit/utils';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useTranslation } from '@/hooks/useTranslation';
 
+/** The Partner console's Food Settings page: the offers-food switch, licences and QR ordering. */
+export const FOOD_SETTINGS_PATH = '/venues/food-settings';
+
 /** The shared chip palette as theme tokens — the colour and its soft fill, legible in both themes. */
 const CHIP_TOKENS: Readonly<Record<FoodChipColor, { color: string; fill: string }>> = {
   default: { color: '$muted', fill: '$soft' },

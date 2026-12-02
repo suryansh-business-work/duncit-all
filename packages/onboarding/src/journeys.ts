@@ -1,7 +1,23 @@
 import type { EarnJourney } from './types';
 
-/** The partner portal origin — where an approved partner's next step lives. */
+/**
+ * The production partner portal origin — the fallback until an app hands in its
+ * own environment's origin with `setPartnerPortalOrigin`.
+ */
 export const PARTNER_PORTAL_URL = 'https://partners-app.duncit.com';
+
+let partnerPortalOrigin = PARTNER_PORTAL_URL;
+
+/**
+ * Points every `partnerPortalUrl` at this environment's partner portal. Each app
+ * calls it once the server's `publicClientConfig.partners_url` arrives, so a
+ * staging build never sends a partner to production. A blank or non-http value
+ * is ignored and the current origin stays.
+ */
+export function setPartnerPortalOrigin(origin: string | null | undefined): void {
+  const trimmed = (origin ?? '').trim().replace(/\/+$/, '');
+  if (/^https?:\/\/[^/\s]+$/i.test(trimmed)) partnerPortalOrigin = trimmed;
+}
 
 /**
  * The Earn With Duncit journeys, in display order. One definition for
@@ -21,7 +37,7 @@ export const EARN_JOURNEYS: readonly EarnJourney[] = [
     cta: {
       target: 'internal',
       label: 'Ready to host more experiences?',
-      internalTo: '/host/manage',
+      internalTo: '/host/pods',
       internalRoute: 'HostManage',
     },
   },
@@ -72,7 +88,7 @@ export const EARN_JOURNEYS: readonly EarnJourney[] = [
 
 /** Absolute URL for a journey CTA that lives on the partner portal. */
 export function partnerPortalUrl(path: string): string {
-  return `${PARTNER_PORTAL_URL}${path}`;
+  return `${partnerPortalOrigin}${path}`;
 }
 
 /**

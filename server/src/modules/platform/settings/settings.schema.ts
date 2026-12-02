@@ -185,6 +185,8 @@ export const settingsTypeDefs = gql`
     remotion_license_key: String!
     "The server behind the Duncit CRM app's demo workspace (sample data only, for app store reviewers); blank when there is none, and the app then offers no demo workspace."
     crm_demo_server_url: String!
+    "This environment's Partner app origin (partners-app.duncit.com on production), no trailing slash. mWeb and the native app open Partner-only pages here, so staging never sends a partner to production."
+    partners_url: String!
   }
 
   input UpdateAppSettingsInput {

@@ -187,6 +187,13 @@ describe('CreatePodScreen', () => {
       expect(mockSetParams).toHaveBeenCalledWith({ draftId: minted });
     });
 
+    it('prefills from a Pod Request named the way the Partner app’s mWeb link names it', () => {
+      mockRoute.params = { draftId: DRAFT_ID, partner_request_id: 'req-9' };
+      mockedUse.mockReturnValue(api());
+      renderWithProviders(<CreatePodScreen />);
+      expect(mockedUse).toHaveBeenCalledWith(DRAFT_ID, 'req-9', undefined, undefined);
+    });
+
     it('replaces a route id that is not a draft id', () => {
       mockRoute.params = { draftId: 'd1' };
       mockedUse.mockReturnValue(api());

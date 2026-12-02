@@ -3,10 +3,9 @@ import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
 import MonitorHeartIcon from '@mui/icons-material/MonitorHeart';
 import ReplayIcon from '@mui/icons-material/Replay';
 import { DuncitButton } from '@duncit/buttons';
-import { formatDateTime } from '@duncit/app-settings';
-import { useTranslation } from '@duncit/shell';
+import { formatDateTime, useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
-import SectionCard from '../../venues/detail/SectionCard';
+import { SectionCard } from '@duncit/ui';
 import { CLUB_WHATSAPP_STATUS, RETRY_CLUB_WHATSAPP_EVENT } from './queries';
 import { TRIGGER_LABEL } from './settings/TriggersField';
 

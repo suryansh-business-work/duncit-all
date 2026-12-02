@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { GraphQLError } from 'graphql';
-import { renderWithProviders } from '../../../../__tests__/testkit';
-import ClubWhatsappPanel from '../ClubWhatsappPanel';
+import { renderWithProviders } from '../testkit';
+import ClubWhatsappPanel from '../../src/club/ClubWhatsappPanel';
 import {
   CLUB_WHATSAPP_GROUP_CHOICES,
   CLUB_WHATSAPP_PREVIEW,
@@ -13,10 +13,10 @@ import {
   SAVE_CLUB_WHATSAPP_SETTINGS,
   SEND_CLUB_WHATSAPP_TEST,
   type WhatsappSettings,
-} from '../queries';
+} from '../../src/club/queries';
 
 // The log is a server-paged table with its own test; here it only has to be there.
-vi.mock('../CommunicationsTable', () => ({ default: () => <div data-testid="club-wa-log" /> }));
+vi.mock('../../src/club/CommunicationsTable', () => ({ default: () => <div data-testid="club-wa-log" /> }));
 
 const clubId = 'c1';
 const vars = { clubId };
@@ -144,6 +144,55 @@ describe('ClubWhatsappPanel', () => {
     expect(screen.queryByTestId('club-wa-destination-1')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('club-wa-settings-save'));
     expect(await screen.findByText('Only admins can post in this group.')).toBeInTheDocument();
+  });
+
+  it('says why the settings cannot be read, and draws no form', async () => {
+    render([
+      { request: { query: CLUB_WHATSAPP_SETTINGS, variables: vars }, result: { errors: [new GraphQLError('Not your club.')] } },
+      { request: { query: CLUB_WHATSAPP_GROUP_CHOICES, variables: vars }, result: { errors: [new GraphQLError('Not your club.')] } },
+      { request: { query: CLUB_WHATSAPP_PREVIEW, variables: vars }, result: { errors: [new GraphQLError('Preview refused.')] } },
+      { request: { query: CLUB_WHATSAPP_STATUS, variables: vars }, result: { errors: [new GraphQLError('Status refused.')] } },
+    ]);
+    expect(await screen.findByText('Not your club.')).toBeInTheDocument();
+    expect(await screen.findByText('Preview refused.')).toBeInTheDocument();
+    expect(await screen.findByText('Status refused.')).toBeInTheDocument();
+    expect(screen.queryByTestId('club-wa-settings-form')).not.toBeInTheDocument();
+    // No preview came, so it neither claims there is no pod nor offers one.
+    expect(screen.queryByText('This club has no upcoming pod to preview.')).not.toBeInTheDocument();
+  });
+
+  it('opens a club that never saved, shows the pod banner, and names a problem code it does not know as it came', async () => {
+    render([
+      settingsMock(settings({ updated_at: null })),
+      choicesMock(),
+      { ...previewMock(), result: { data: { clubWhatsappPreview: { pod_id: 'p1', announcement: 'Sunday walk', banner_url: 'https://ik.imagekit.io/duncit/p.jpg', welcome: 'Welcome Asha' } } } },
+      statusMock({ destinations: [{ destination_id: 'd1', group_name: 'Sketchers', account_problem: 'SOMETHING_NEW', last_sent_at: null, next_eligible_at: null, last_error: '' }] }),
+    ]);
+    expect(await screen.findByTestId('club-wa-settings-form')).toBeInTheDocument();
+    expect(await screen.findByText('SOMETHING_NEW')).toBeInTheDocument();
+    expect(document.querySelector('img[src="https://ik.imagekit.io/duncit/p.jpg"]')).not.toBeNull();
+  });
+
+  it('says the test failed when the server answers with nothing', async () => {
+    render([settingsMock(), choicesMock(), previewMock(), statusMock(), { request: { query: SEND_CLUB_WHATSAPP_TEST, variables: vars }, result: { data: { sendClubWhatsappTest: null } } }]);
+    const button = await screen.findByTestId('club-wa-send-test');
+    await waitFor(() => expect(button).toBeEnabled());
+    fireEvent.click(button);
+    expect(await screen.findByText(/^The test could not be sent:/)).toBeInTheDocument();
+  });
+
+  it('saves two groups with only the one marked primary as primary', async () => {
+    const second = { id: 'd2', account_key: 'default', account_phone: '919800000001', group_jid: '1204@g.us', community_jid: '', group_name: 'Second', primary: false, enabled: true, batch_minutes: 5, min_interval_minutes: 10 };
+    const both = settings();
+    const save = vi.fn(() => ({ data: { saveClubWhatsappSettings: both } }));
+    const destinations = [
+      { account_key: 'default', group_jid: '1203@g.us', primary: true, enabled: true, batch_minutes: 5, min_interval_minutes: 10 },
+      { account_key: 'default', group_jid: '1204@g.us', primary: false, enabled: true, batch_minutes: 5, min_interval_minutes: 10 },
+    ];
+    const input = { enabled: true, paused: false, group_provider: 'OPENWA', destinations, triggers, announcement_template: '🎨 {{club_name}}', welcome_template: 'Welcome {{member_names}}' };
+    render([settingsMock({ ...both, destinations: [...both.destinations, second] }), choicesMock(), previewMock(), statusMock(), { request: { query: SAVE_CLUB_WHATSAPP_SETTINGS, variables: { clubId, input } }, result: save }]);
+    fireEvent.click(await screen.findByTestId('club-wa-settings-save'));
+    await waitFor(() => expect(save).toHaveBeenCalled());
   });
 
   it('asks for exactly one primary when a club has two groups', async () => {

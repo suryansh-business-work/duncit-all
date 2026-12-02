@@ -1,5 +1,6 @@
 import {
   flattenCatalogue,
+  DIRECTORY_BUNDLE,
   FULFILMENT_BUNDLE,
   MWEB_BUNDLE,
   PACKAGING_BUNDLE,
@@ -50,6 +51,12 @@ export const PARTNERS_FALLBACK = {
   // Order status / method words (@duncit/utils statusLabel) — shared with mWeb and the Products portal.
   ...flattenCatalogue(FULFILMENT_BUNDLE),
   ...sharedMwebCopy,
+  // A club's WhatsApp panel (@duncit/whatsapp-groups) speaks the Clubs console's own words.
+  ...Object.fromEntries(
+    Object.entries(flattenCatalogue(DIRECTORY_BUNDLE)).filter(
+      ([key]) => key.startsWith('directory.clubs.whatsapp.') || key === 'directory.clubs.tabWhatsapp',
+    ),
+  ),
 };
 
 export const useTranslation = () => useSharedTranslation(PARTNERS_FALLBACK);

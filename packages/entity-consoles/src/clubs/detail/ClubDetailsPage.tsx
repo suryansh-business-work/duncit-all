@@ -10,7 +10,7 @@ import { CLUB_DETAIL } from './queries';
 import ClubOverviewTab from './ClubOverviewTab';
 import ClubHostsTab from './ClubHostsTab';
 import ClubPodsTab from './ClubPodsTab';
-import ClubWhatsappPanel from '../whatsapp/ClubWhatsappPanel';
+import { ClubWhatsappPanel } from '@duncit/whatsapp-groups';
 import ChangeLogsSection from '../../shared/change-logs';
 import type { ClubDetail } from './types';
 import { useTranslation } from '@duncit/shell';

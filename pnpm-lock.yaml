@@ -2133,6 +2133,9 @@ importers:
       '@duncit/venue-food':
         specifier: workspace:*
         version: link:../venue-food
+      '@duncit/whatsapp-groups':
+        specifier: workspace:*
+        version: link:../whatsapp-groups
       '@hookform/resolvers':
         specifier: ^5.9.1
         version: 5.9.1(@sinclair/typebox@0.34.52)(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.89.0(@types/react@19.3.0)(react@19.2.8))(yup@1.7.1)(zod@4.6.5)
@@ -7620,6 +7623,9 @@ importers:
       '@duncit/verification':
         specifier: workspace:*
         version: link:../../packages/verification
+      '@duncit/whatsapp-groups':
+        specifier: workspace:*
+        version: link:../../packages/whatsapp-groups
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.0)(react@19.2.8)(supports-color@8.1.1)

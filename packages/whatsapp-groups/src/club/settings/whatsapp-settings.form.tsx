@@ -6,7 +6,8 @@ import AddIcon from '@mui/icons-material/Add';
 import SaveIcon from '@mui/icons-material/Save';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfSwitch, RhfTextField } from '@duncit/forms';
-import { useTranslation } from '@duncit/shell';
+import { useTranslation } from '@duncit/app-settings';
+import { parseApiError } from '@duncit/utils';
 import type { GroupChoice } from '../queries';
 import DestinationRow from './DestinationRow';
 import TriggersField from './TriggersField';
@@ -38,7 +39,7 @@ export default function WhatsappSettingsForm({ initial, choices, busy, onSave }:
     try {
       await onSave(toSettingsInput(values));
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : String(failure));
+      setError(parseApiError(failure));
     }
   });
 

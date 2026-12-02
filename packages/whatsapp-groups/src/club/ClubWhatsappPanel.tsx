@@ -2,10 +2,9 @@ import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { QueryGuard } from '@duncit/ui';
-import { useTranslation } from '@duncit/shell';
+import { QueryGuard, SectionCard } from '@duncit/ui';
+import { useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
-import SectionCard from '../../venues/detail/SectionCard';
 import CommunicationsTable from './CommunicationsTable';
 import PreviewCard from './PreviewCard';
 import StatusCard from './StatusCard';
@@ -25,6 +24,8 @@ export default function ClubWhatsappPanel({ clubId }: Readonly<{ clubId: string 
   const [saved, setSaved] = useState(false);
   const settings = settingsQuery.data?.clubWhatsappSettings;
   const initial = useMemo(() => (settings ? toSettingsForm(settings) : null), [settings]);
+  // A new save remounts the form on what the server kept.
+  const formKey = settings?.updated_at ?? 'new';
 
   const onSave = async (input: WhatsappSettingsInput) => {
     setSaved(false);
@@ -40,7 +41,7 @@ export default function ClubWhatsappPanel({ clubId }: Readonly<{ clubId: string 
         </Typography>
         <QueryGuard loading={!settings && settingsQuery.loading} error={settings ? undefined : settingsQuery.error} errorText={settingsQuery.error && parseApiError(settingsQuery.error)}>
           {initial && (
-            <WhatsappSettingsForm key={settings?.updated_at ?? 'new'} initial={initial} choices={choicesQuery.data?.clubWhatsappGroupChoices ?? []} busy={saving} onSave={onSave} />
+            <WhatsappSettingsForm key={formKey} initial={initial} choices={choicesQuery.data?.clubWhatsappGroupChoices ?? []} busy={saving} onSave={onSave} />
           )}
         </QueryGuard>
         {saved && (

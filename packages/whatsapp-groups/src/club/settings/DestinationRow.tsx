@@ -4,7 +4,7 @@ import { Stack } from '@mui/material';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import { DuncitIconButton } from '@duncit/buttons';
 import { RhfSelect, RhfSwitch, RhfTextField } from '@duncit/forms';
-import { useTranslation } from '@duncit/shell';
+import { useTranslation } from '@duncit/app-settings';
 import type { GroupChoice } from '../queries';
 import { BATCH_WINDOWS, INTERVAL_BOUNDS, groupKey, type SettingsForm, type SettingsFormInput } from './whatsapp-settings.types';
 

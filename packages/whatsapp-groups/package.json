@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Run WhatsApp groups from a linked Duncit number (OpenWA): list, create, post, people and admins, name, description, picture, invite link, recent messages. MUI; used by the Communications and CRM portals.",
+  "description": "Run WhatsApp groups from a linked Duncit number (OpenWA): list, create, post, people and admins, name, description, picture, invite link, recent messages. Also one club's WhatsApp automation panel. MUI; used by the Communications, CRM, Clubs and partners portals.",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {

@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { useApolloClient } from '@apollo/client/react';
-import { formatDateTime } from '@duncit/app-settings';
-import { useTranslation } from '@duncit/shell';
+import { formatDateTime, useTranslation } from '@duncit/app-settings';
 import { DuncitTable, useApolloTableFetch, type DuncitColumn, type Translate } from '@duncit/table';
 import { CLUB_WHATSAPP_COMMUNICATIONS, type CommunicationRow } from './queries';
 

@@ -14,7 +14,7 @@ export default defineConfig({
       reportsDirectory: './coverage',
       include: ['src/**'],
       // Re-export barrels and the gql document module carry no logic.
-      exclude: ['src/index.ts', 'src/queries.ts', 'src/**/index.{ts,tsx}', 'src/**/*.cy.{ts,tsx}'],
+      exclude: ['src/index.ts', 'src/queries.ts', 'src/club/queries.ts', 'src/**/index.{ts,tsx}', 'src/**/*.cy.{ts,tsx}'],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
     },
   },

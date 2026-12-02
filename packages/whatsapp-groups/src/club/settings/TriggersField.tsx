@@ -1,7 +1,7 @@
 import type { Control } from 'react-hook-form';
 import { Box, Typography } from '@mui/material';
 import { RhfSwitch } from '@duncit/forms';
-import { useTranslation } from '@duncit/shell';
+import { useTranslation } from '@duncit/app-settings';
 import type { ClubWhatsappTrigger } from '../queries';
 import type { SettingsForm, SettingsFormInput } from './whatsapp-settings.types';
 

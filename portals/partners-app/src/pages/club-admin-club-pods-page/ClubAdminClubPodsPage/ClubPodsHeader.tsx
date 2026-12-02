@@ -1,6 +1,7 @@
 import { Link as RouterLink } from 'react-router';
 import { Stack, Typography } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 
@@ -9,7 +10,7 @@ interface Props {
   clubName?: string;
 }
 
-/** Page heading with the club's name and its Edit Club button. */
+/** Page heading with the club's name, its WhatsApp settings and its Edit Club button. */
 export function ClubPodsHeader({ clubId, clubName }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
@@ -34,15 +35,26 @@ export function ClubPodsHeader({ clubId, clubName }: Readonly<Props>) {
           color: "text.secondary"
         }}>{t('clubAdmin.pods.createEditDelete')}</Typography>
       </Stack>
-      <DuncitButton
-        variant="outlined"
-        startIcon={<EditIcon />}
-        component={RouterLink}
-        to={`/club-admin/clubs/${clubId}/edit`}
-        data-testid="club-pods-edit-club"
-      >
-        {t('clubAdmin.clubs.editClub')}
-      </DuncitButton>
+      <Stack direction="row" spacing={1}>
+        <DuncitButton
+          variant="outlined"
+          startIcon={<WhatsAppIcon />}
+          component={RouterLink}
+          to={`/club-admin/clubs/${clubId}/whatsapp`}
+          data-testid="club-pods-whatsapp"
+        >
+          {t('directory.clubs.tabWhatsapp')}
+        </DuncitButton>
+        <DuncitButton
+          variant="outlined"
+          startIcon={<EditIcon />}
+          component={RouterLink}
+          to={`/club-admin/clubs/${clubId}/edit`}
+          data-testid="club-pods-edit-club"
+        >
+          {t('clubAdmin.clubs.editClub')}
+        </DuncitButton>
+      </Stack>
     </Stack>
   );
 }

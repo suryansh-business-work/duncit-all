@@ -35,6 +35,7 @@ import ClubAdminPodDetailsPage from './pages/club-admin-pod-details-page/ClubAdm
 import ClubAdminPodAttendancePage from './pages/club-admin-pod-attendance-page';
 import ClubAdminPodEditorPage from './pages/club-admin-pod-editor-page';
 import ClubAdminAutoPodEditorPage from './pages/club-admin-auto-pod-editor-page';
+import ClubAdminWhatsappPage from './pages/club-admin-whatsapp-page/ClubAdminWhatsappPage';
 import VerificationPage from './pages/verification-page/VerificationPage';
 import EarnPage from './pages/earn-page/EarnPage';
 import { GigDetailPage, GigEditorPage, GigsPage, MyGigsPage } from './pages/gigs-page';
@@ -171,6 +172,7 @@ export default function App() {
       <Route path="/club-admin/monitoring" element={authed(<ClubsHub />)} />
       <Route path="/club-admin/auto-pods" element={authed(<ClubsHub />)} />
       <Route path="/club-admin/clubs/:clubId/edit" element={authed(<ClubAdminEditClubPage />)} />
+      <Route path="/club-admin/clubs/:clubId/whatsapp" element={authed(<ClubAdminWhatsappPage />)} />
       {clubHostRoutes(authed)}
       {/* Static before dynamic so /pods/new is never read as a pod id —
           React Router ranks it first either way, and the order says so. */}

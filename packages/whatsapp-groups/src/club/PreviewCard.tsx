@@ -4,9 +4,9 @@ import { Alert, Box, Stack, Typography } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { DuncitButton } from '@duncit/buttons';
-import { useTranslation } from '@duncit/shell';
+import { useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
-import SectionCard from '../../venues/detail/SectionCard';
+import { SectionCard } from '@duncit/ui';
 import { CLUB_WHATSAPP_PREVIEW, SEND_CLUB_WHATSAPP_TEST } from './queries';
 
 interface Props {

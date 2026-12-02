@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
-import { renderWithProviders } from '../../../../__tests__/testkit';
-import CommunicationsTable from '../CommunicationsTable';
-import { CLUB_WHATSAPP_COMMUNICATIONS, type CommunicationRow } from '../queries';
+import { renderWithProviders } from '../testkit';
+import CommunicationsTable from '../../src/club/CommunicationsTable';
+import { CLUB_WHATSAPP_COMMUNICATIONS, type CommunicationRow } from '../../src/club/queries';
 
-const seen = vi.hoisted(() => ({ fetchArgs: [] as unknown[], columns: [] as { field: string; valueGetter?: (row: unknown) => unknown }[] }));
+const seen = vi.hoisted(() => ({ fetchArgs: [] as unknown[], columns: [] as { field: string; valueGetter?: (row: unknown) => unknown }[], getRowId: null as ((row: { id: string }) => string) | null }));
 
 vi.mock('@duncit/table', async (original) => ({
   ...(await original<typeof import('@duncit/table')>()),
@@ -12,8 +12,9 @@ vi.mock('@duncit/table', async (original) => ({
     seen.fetchArgs = args;
     return vi.fn();
   },
-  DuncitTable: (props: { columns: typeof seen.columns; ariaLabel: string; emptyText: string }) => {
+  DuncitTable: (props: { columns: typeof seen.columns; ariaLabel: string; emptyText: string; getRowId: (row: { id: string }) => string }) => {
     seen.columns = props.columns;
+    seen.getRowId = props.getRowId;
     return <div data-testid="table">{`${props.ariaLabel}|${props.emptyText}`}</div>;
   },
 }));
@@ -48,5 +49,6 @@ describe('CommunicationsTable', () => {
     expect(value('status', row())).toBe('SENT');
     expect(value('status', row({ status: 'SUPPRESSED', error: 'DUPLICATE' }))).toBe('SUPPRESSED · DUPLICATE');
     expect(String(value('created_at', row()))).toMatch(/2026/);
+    expect(seen.getRowId?.(row())).toBe('m1');
   });
 });

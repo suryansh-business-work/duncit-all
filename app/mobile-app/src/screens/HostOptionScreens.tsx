@@ -16,13 +16,14 @@ function HostOptionFrame({
   title,
   testID,
   children,
-}: Readonly<{ title: string; testID: string; children: ReactNode }>) {
+  info,
+}: Readonly<{ title: string; testID: string; children: ReactNode; info?: string }>) {
   const { t } = useTranslation();
   const { data, isLoading } = useMe();
   const me = data?.me;
   const isHost = me?.roles?.includes('HOST') ?? false;
   return (
-    <StackScreen title={title} testID={testID}>
+    <StackScreen title={title} testID={testID} info={info}>
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
@@ -47,7 +48,11 @@ function HostShareList() {
 export function HostShareScreen() {
   const { t } = useTranslation();
   return (
-    <HostOptionFrame title={t('mweb.studioOptions.hostShare')} testID="host-share-screen">
+    <HostOptionFrame
+      title={t('mweb.studioOptions.hostShare')}
+      testID="host-share-screen"
+      info={t('studioMenu.info.hostShare')}
+    >
       <HostShareList />
     </HostOptionFrame>
   );

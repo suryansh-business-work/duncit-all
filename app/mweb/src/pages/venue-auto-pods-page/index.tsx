@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import {
   AutoPodEarningsButton,
@@ -16,6 +16,8 @@ import {
 } from '@duncit/auto-pods';
 import type { AutoPodRow } from '@duncit/utils';
 import AutoPodLocationBar from '../../components/auto-pods/AutoPodLocationBar';
+import StudioPageHeader from '../../components/StudioPageHeader';
+import { useTranslation } from '../../i18n/useTranslation';
 import { useAutoPodCityLabel } from '../../hooks/useAutoPodCityLabel';
 import { useAutoPodQueue } from '../../hooks/useAutoPodQueue';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
@@ -39,6 +41,7 @@ interface Props {
  * Native twin: `VenueAutoPodsScreen`.
  */
 export default function VenueAutoPodsPage({ locationId }: Readonly<Props>) {
+  const { t } = useTranslation();
   // The picker's own list (same query, answered from the cache), narrowed the
   // way the picker narrows it, so the queue opens on the venue the Venue
   // Options page selected instead of the picker's first-row default.
@@ -55,9 +58,7 @@ export default function VenueAutoPodsPage({ locationId }: Readonly<Props>) {
 
   return (
     <Stack data-testid="venue-auto-pods-page" spacing={2.5} sx={{ p: 2, pb: 4 }}>
-      <Typography variant="h5" component="h1" sx={{ fontSize: '1.25rem', fontWeight: 600 }}>
-        {queue.labels.venueTitle}
-      </Typography>
+      <StudioPageHeader title={queue.labels.venueTitle} info={t('studioMenu.info.venueAutoPods')} />
 
       <AutoPodVenuePicker value={venue} onChange={(next) => next && selectVenue(next.id)} labels={queue.labels} />
       <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />

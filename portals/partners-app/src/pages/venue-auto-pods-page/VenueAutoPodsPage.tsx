@@ -16,6 +16,7 @@ import { EMPTY_LOCATION, type AdminLocationValue } from '@duncit/location';
 import type { AutoPodRow } from '@duncit/utils';
 import AutoPodFilters from '../../components/auto-pods/AutoPodFilters';
 import AutoPodMineAction from '../../components/auto-pods/AutoPodMineAction';
+import { useTranslation } from '@duncit/shell';
 import AutoPodsPageHeader from '../../components/auto-pods/AutoPodsPageHeader';
 import useAutoPodsQueue from '../../components/auto-pods/useAutoPodsQueue';
 
@@ -31,6 +32,7 @@ import useAutoPodsQueue from '../../components/auto-pods/useAutoPodsQueue';
  * longer take it. First venue to accept wins.
  */
 export default function VenueAutoPodsPage() {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<AutoPodRow | null>(null);
   const [venue, setVenue] = useState<AutoPodVenueOption | null>(null);
   const [location, setLocation] = useState<AdminLocationValue>(EMPTY_LOCATION);
@@ -53,7 +55,7 @@ export default function VenueAutoPodsPage() {
 
   return (
     <Stack spacing={2} sx={{ width: '100%', pb: 4 }}>
-      <AutoPodsPageHeader title={queue.labels.venueTitle} />
+      <AutoPodsPageHeader title={queue.labels.venueTitle} info={t('studioMenu.info.venueAutoPods')} />
       <AutoPodVenuePicker value={venue} onChange={setVenue} labels={queue.labels} />
       <AutoPodFilters location={location} onLocationChange={setLocation} labels={queue.labels} />
       <AutoPodQueue

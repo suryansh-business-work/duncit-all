@@ -23,6 +23,8 @@ interface Props {
   /** The option's catalogue keys (`mweb.studioOptions.*`) — its page title and hint. */
   titleKey: string;
   hintKey: string;
+  /** The page's ⓘ text (`studioMenu.info.*`), for a term a partner may not know. */
+  infoKey?: string;
   testId: string;
   /** The page body for the selected venue; `refetch` re-reads the venue list (its settings). */
   children: (venue: SetupVenue, refetch: () => Promise<unknown>) => ReactNode;
@@ -33,7 +35,7 @@ interface Props {
  * the selected venue — for a venue at ANY status, so a draft or a venue under
  * review can be set up before it is approved.
  */
-export default function VenueSetupPage({ titleKey, hintKey, testId, children }: Readonly<Props>) {
+export default function VenueSetupPage({ titleKey, hintKey, infoKey, testId, children }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data, loading, error, refetch } = useQuery<{ myVenues: SetupVenue[] }>(MY_VENUES, {
     fetchPolicy: 'cache-and-network',
@@ -42,7 +44,7 @@ export default function VenueSetupPage({ titleKey, hintKey, testId, children }: 
 
   return (
     <Stack spacing={2.5} sx={{ width: '100%' }} data-testid={testId}>
-      <StudioPageHeader title={t(titleKey)} hint={t(hintKey)} />
+      <StudioPageHeader title={t(titleKey)} hint={t(hintKey)} info={infoKey ? t(infoKey) : undefined} />
       <VenueStudioBody venues={data?.myVenues} loading={loading} errorAlert={errorAlert}>
         {(venue) => children(venue, refetch)}
       </VenueStudioBody>

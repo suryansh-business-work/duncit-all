@@ -5,6 +5,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { AppBackground } from '@/components/AppBackground';
 import { AppHeader } from '@/components/AppHeader';
+import { InfoTip } from '@/components/InfoTip';
 import { useGoBack } from '@/hooks/useGoBack';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -19,6 +20,8 @@ interface StackScreenProps {
   /** Render the full app header (logo · bell · avatar) above the back bar —
    * used by the studio dashboards so the header shows in every role (B4-3). */
   header?: boolean;
+  /** What the screen is for, behind an ⓘ beside the title (`studioMenu.info.*`). */
+  info?: string;
 }
 
 /** Shared scaffold for pushed (stack) screens: the app ground + a back-bar with
@@ -31,6 +34,7 @@ export function StackScreen({
   children,
   right,
   header = false,
+  info,
 }: Readonly<StackScreenProps>) {
   const goBack = useGoBack();
   const { color: ink } = useThemeColors();
@@ -73,7 +77,8 @@ export function StackScreen({
           <Text
             testID={`${testID}-title`}
             role="heading"
-            flex={1}
+            flex={info ? undefined : 1}
+            flexShrink={1}
             fontSize={17}
             fontWeight="600"
             color="$color"
@@ -82,6 +87,11 @@ export function StackScreen({
           >
             {title}
           </Text>
+          {info ? (
+            <XStack flex={1}>
+              <InfoTip title={title} text={info} testID={`${testID}-info`} />
+            </XStack>
+          ) : null}
           {right}
         </XStack>
         <KeyboardScreen>{children}</KeyboardScreen>

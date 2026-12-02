@@ -14,6 +14,7 @@ import {
 } from '@/components/auto-pods';
 import { useAutoPodScreen } from '@/hooks/useAutoPodScreen';
 import { useLocations } from '@/hooks/useLocations';
+import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -29,6 +30,7 @@ import type { RootStackParamList } from '@/navigation/types';
  * The mWeb twin is `/clubs/auto-pods` (rule 27).
  */
 export function ClubAutoPodsScreen() {
+  const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { selectedId } = useLocations();
   const { labels, formatWhen, formatMoney, rows, isLoading, hasError, refetch } = useAutoPodScreen(
@@ -90,7 +92,11 @@ export function ClubAutoPodsScreen() {
     ) : null;
 
   return (
-    <StackScreen title={labels.clubTitle} testID="club-auto-pods-screen">
+    <StackScreen
+      title={labels.clubTitle}
+      testID="club-auto-pods-screen"
+      info={t('studioMenu.info.clubAutoPods')}
+    >
       <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <YStack gap={20}>
           <AutoPodLocationRow labels={labels} />

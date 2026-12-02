@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import {
   AutoPodCategoryFilter,
@@ -13,6 +13,8 @@ import {
 } from '@duncit/auto-pods';
 import type { AutoPodRow } from '@duncit/utils';
 import AutoPodLocationBar from '../../components/auto-pods/AutoPodLocationBar';
+import StudioPageHeader from '../../components/StudioPageHeader';
+import { useTranslation } from '../../i18n/useTranslation';
 import { useAutoPodCityLabel } from '../../hooks/useAutoPodCityLabel';
 import { useAutoPodQueue } from '../../hooks/useAutoPodQueue';
 
@@ -33,6 +35,7 @@ interface Props {
  * outside them anyway.
  */
 export default function HostAutoPodsPage({ locationId }: Readonly<Props>) {
+  const { t } = useTranslation();
   const [subCategoryId, setSubCategoryId] = useState('');
   const queue = useAutoPodQueue(HOST_AUTO_PODS, 'hostAutoPods', {
     location_id: locationId || null,
@@ -44,14 +47,7 @@ export default function HostAutoPodsPage({ locationId }: Readonly<Props>) {
 
   return (
     <Stack data-testid="host-auto-pods-screen" spacing={2} sx={{ p: 2, pb: 4 }}>
-      <Typography
-        data-testid="host-auto-pods-title"
-        variant="h6"
-        component="h1"
-        sx={{ fontSize: '1.25rem', fontWeight: 600 }}
-      >
-        {queue.labels.hostTitle}
-      </Typography>
+      <StudioPageHeader title={queue.labels.hostTitle} info={t('studioMenu.info.hostAutoPods')} />
 
       <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />
       <AutoPodCategoryFilter

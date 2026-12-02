@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router';
-import { Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import {
   AutoPodQueue,
@@ -10,6 +10,8 @@ import {
 } from '@duncit/auto-pods';
 import type { AutoPodLabels, AutoPodRow } from '@duncit/utils';
 import AutoPodLocationBar from '../../components/auto-pods/AutoPodLocationBar';
+import StudioPageHeader from '../../components/StudioPageHeader';
+import { useTranslation } from '../../i18n/useTranslation';
 import { useAutoPodCityLabel } from '../../hooks/useAutoPodCityLabel';
 import { useAutoPodQueue } from '../../hooks/useAutoPodQueue';
 
@@ -65,6 +67,7 @@ function ClubMineActions({ row, labels, onWithdrawn }: Readonly<MineActionsProps
  * offered and the server is the one that refuses a mismatched category.
  */
 export default function ClubAutoPodsPage({ locationId }: Readonly<Props>) {
+  const { t } = useTranslation();
   const queue = useAutoPodQueue(CLUB_ADMIN_AUTO_PODS, 'clubAdminAutoPods', {
     location_id: locationId || null,
   });
@@ -73,9 +76,7 @@ export default function ClubAutoPodsPage({ locationId }: Readonly<Props>) {
 
   return (
     <Stack data-testid="club-auto-pods-page" spacing={2.5} sx={{ p: 2, pb: 4 }}>
-      <Typography data-testid="club-auto-pods-page-title" variant="h5" component="h1" sx={{ fontSize: '1.25rem', fontWeight: 600 }}>
-        {queue.labels.clubTitle}
-      </Typography>
+      <StudioPageHeader title={queue.labels.clubTitle} info={t('studioMenu.info.clubAutoPods')} />
 
       <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />
 

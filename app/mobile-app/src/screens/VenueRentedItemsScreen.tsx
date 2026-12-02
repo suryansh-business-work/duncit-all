@@ -12,7 +12,11 @@ import { useTranslation } from '@/hooks/useTranslation';
 export function VenueRentedItemsScreen() {
   const { t } = useTranslation();
   return (
-    <FoodDeskFrame title={t('mweb.studioOptions.rentedItems')} testID="venue-rented-items-screen">
+    <FoodDeskFrame
+      title={t('mweb.studioOptions.rentedItems')}
+      testID="venue-rented-items-screen"
+      info={t('studioMenu.info.rentedItems')}
+    >
       {(venueId) => <VenueRentalsBody venueId={venueId} />}
     </FoodDeskFrame>
   );

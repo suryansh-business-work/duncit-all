@@ -11,6 +11,7 @@ import { EMPTY_LOCATION, type AdminLocationValue } from '@duncit/location';
 import type { AutoPodRow } from '@duncit/utils';
 import AutoPodFilters from '../../components/auto-pods/AutoPodFilters';
 import AutoPodMineAction from '../../components/auto-pods/AutoPodMineAction';
+import { useTranslation } from '@duncit/shell';
 import AutoPodsPageHeader from '../../components/auto-pods/AutoPodsPageHeader';
 import useAutoPodsQueue from '../../components/auto-pods/useAutoPodsQueue';
 
@@ -27,6 +28,7 @@ function clubPodHref(row: AutoPodRow): string | null {
  * can take it. First club wins.
  */
 export default function ClubAdminAutoPodsPage() {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<AutoPodRow | null>(null);
   const [location, setLocation] = useState<AdminLocationValue>(EMPTY_LOCATION);
   const queue = useAutoPodsQueue(CLUB_ADMIN_AUTO_PODS, 'clubAdminAutoPods', {
@@ -41,7 +43,7 @@ export default function ClubAdminAutoPodsPage() {
 
   return (
     <Stack spacing={2} sx={{ width: '100%', pb: 4 }}>
-      <AutoPodsPageHeader title={queue.labels.clubTitle} />
+      <AutoPodsPageHeader title={queue.labels.clubTitle} info={t('studioMenu.info.clubAutoPods')} />
       <AutoPodFilters location={location} onLocationChange={setLocation} labels={queue.labels} />
       <AutoPodQueue
         role="club"

@@ -23,6 +23,8 @@ interface Props {
   noFoodMessage?: string;
   /** The screen's tool for the selected food-serving venue. */
   children: (venueId: string) => ReactNode;
+  /** What the screen is for, behind an ⓘ beside the title. */
+  info?: string;
 }
 
 /**
@@ -32,14 +34,14 @@ interface Props {
  * the way to Food Settings, where food is switched on. The native twin of the
  * pages @duncit/venue-food draws on the web.
  */
-export function FoodDeskFrame({ title, testID, noFoodMessage, children }: Readonly<Props>) {
+export function FoodDeskFrame({ title, testID, noFoodMessage, children, info }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { venues, venue, selectVenue, isLoading, error } = useFoodDeskVenues();
   const shown = venue && (venue.offers_food || noFoodMessage === undefined) ? venue : null;
 
   return (
-    <StackScreen title={title} testID={testID}>
+    <StackScreen title={title} testID={testID} info={info}>
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ padding: 16, paddingBottom: 48 }}

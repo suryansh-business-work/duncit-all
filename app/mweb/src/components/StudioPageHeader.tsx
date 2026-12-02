@@ -3,6 +3,7 @@ import { useInRouterContext, useNavigate } from 'react-router';
 import { Box, Stack, Typography } from '@mui/material';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import { DuncitRoundButton } from '@duncit/buttons';
+import { HelpTip } from '@duncit/ui';
 import { STUDIO_OPTIONS_ENTRY } from '@duncit/utils';
 import { useStudioMode } from '../StudioModeContext';
 import { useTranslation } from '../i18n/useTranslation';
@@ -16,6 +17,8 @@ interface Props {
   action?: ReactNode;
   /** Every Studio inner page has a back button (on by default). */
   back?: boolean;
+  /** What the page is for, behind an ⓘ beside the title (`studioMenu.info.*`). */
+  info?: string;
 }
 
 /** The round back button: one step back, or the studio's All options page when
@@ -45,7 +48,8 @@ function StudioBackButton() {
  * this one strip, so they cannot drift (rule 40); native draws the same back
  * bar with StackScreen.
  */
-export default function StudioPageHeader({ icon, title, action, back = true }: Readonly<Props>) {
+export default function StudioPageHeader({ icon, title, action, back = true, info }: Readonly<Props>) {
+  const { t } = useTranslation();
   const inRouter = useInRouterContext();
   const showBack = back && inRouter;
   return (
@@ -74,10 +78,15 @@ export default function StudioPageHeader({ icon, title, action, back = true }: R
         variant="h5"
         component="h1"
         noWrap
-        sx={{ flex: 1, minWidth: 0, fontSize: '1.25rem', fontWeight: 600, lineHeight: 1.2 }}
+        sx={{ flex: info ? '0 1 auto' : 1, minWidth: 0, fontSize: '1.25rem', fontWeight: 600, lineHeight: 1.2 }}
       >
         {title}
       </Typography>
+      {info ? (
+        <Box data-testid="studio-page-header-info" sx={{ flex: 1, minWidth: 0 }}>
+          <HelpTip title={info} label={t('studioMenu.infoButton', { vars: { label: title } })} />
+        </Box>
+      ) : null}
       {action}
     </Stack>
   );

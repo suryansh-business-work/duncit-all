@@ -29,7 +29,11 @@ export default function VenueRentedItemsPage() {
 
   return (
     <Stack spacing={2.5} sx={{ width: '100%' }} data-testid="venue-rented-items-page">
-      <StudioPageHeader title={t('venueRentals.items.pageTitle')} hint={t('venueRentals.items.pageHint')} />
+      <StudioPageHeader
+        title={t('venueRentals.items.pageTitle')}
+        hint={t('venueRentals.items.pageHint')}
+        info={t('studioMenu.info.rentedItems')}
+      />
       <VenueStudioBody venues={data?.myVenues} loading={loading} errorAlert={errorAlert}>
         {(venue) => (
           <Fragment key={venue.id}>

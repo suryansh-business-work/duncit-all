@@ -17,6 +17,7 @@ import { useAutoPodEarnings } from '@/hooks/useAutoPodEarnings';
 import { useAutoPodScreen } from '@/hooks/useAutoPodScreen';
 import type { AutoPodVenueOption } from '@/hooks/useAutoPodVenues';
 import { useLocations } from '@/hooks/useLocations';
+import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /**
@@ -35,6 +36,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
  * `@duncit/utils`' auto-pod helpers.
  */
 export function VenueAutoPodsScreen() {
+  const { t } = useTranslation();
   const { selectedId } = useLocations();
   const [venue, setVenue] = useState<AutoPodVenueOption | null>(null);
   const { labels, formatWhen, formatMoney, rows, isLoading, hasError, refetch } = useAutoPodScreen(
@@ -69,7 +71,11 @@ export function VenueAutoPodsScreen() {
     ) : null;
 
   return (
-    <StackScreen title={labels.venueTitle} testID="venue-auto-pods-screen">
+    <StackScreen
+      title={labels.venueTitle}
+      testID="venue-auto-pods-screen"
+      info={t('studioMenu.info.venueAutoPods')}
+    >
       <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <YStack gap={20}>
           <AutoPodVenueRow value={venue} onChange={setVenue} labels={labels} />

@@ -23,6 +23,8 @@ interface Props {
   noVenuesMessage: string;
   /** What the page shows for the selected venue. */
   children: ReactNode;
+  /** What the page is for, behind an ⓘ beside the title. */
+  info?: string;
 }
 
 /**
@@ -42,6 +44,7 @@ export default function VenuePageFrame({
   error,
   noVenuesMessage,
   children,
+  info,
 }: Readonly<Props>) {
   let body: ReactNode;
   if (loading) {
@@ -56,7 +59,7 @@ export default function VenuePageFrame({
 
   return (
     <Stack data-testid="venue-page-frame" spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
-      <StudioPageHeader icon={icon} title={title} />
+      <StudioPageHeader icon={icon} title={title} info={info} />
       <VenueSwitcher venues={venues} venueId={venue?.id ?? null} onChange={onSelect} />
       {body}
     </Stack>

@@ -170,6 +170,8 @@ const CONFIRM_FIELDS = new Set([
   'saveClubWhatsappSettings',
   'sendClubWhatsappTest',
   'announcePodOnWhatsapp',
+  // Writes to every follower of a club at once.
+  'messageClubWhatsappFollowers',
   'setClubWhatsappGlobalStop',
   // A WhatsApp group changes on the spot for everyone in it.
   'waCreateGroup',

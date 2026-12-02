@@ -1,5 +1,5 @@
 import { Schema, Types, model, type Document } from 'mongoose';
-import { CLUB_WA_PROVIDERS, CLUB_WA_TRIGGERS, DEFAULT_BATCH_MINUTES, DEFAULT_MIN_INTERVAL_MINUTES, EVENT_STATUSES, type ClubWaEventStatus, type ClubWaProvider, type ClubWaTrigger } from './clubWa.constants';
+import { CLUB_WA_PROVIDERS, CLUB_WA_TRIGGERS, DEFAULT_BATCH_MINUTES, DEFAULT_FOLLOWER_UPDATE_EVERY, FOLLOWER_UPDATE_MODES, type FollowerUpdateMode, DEFAULT_MIN_INTERVAL_MINUTES, EVENT_STATUSES, type ClubWaEventStatus, type ClubWaProvider, type ClubWaTrigger } from './clubWa.constants';
 
 /**
  * One club's WhatsApp automation. A group is always named by its JID and the
@@ -33,6 +33,11 @@ export interface IClubWaSettings extends Document {
   triggers: Record<ClubWaTrigger, boolean>;
   announcement_template: string;
   welcome_template: string;
+  /** Followers hear of bookings: OFF, at every join, or every `follower_update_every` joins. */
+  follower_update_mode: FollowerUpdateMode;
+  follower_update_every: number;
+  /** When the club last wrote to every follower (USER_CLUB_MESSAGE); once a day. */
+  last_follower_message_at: Date | null;
   updated_by_id: string;
   created_at: Date;
   updated_at: Date;
@@ -64,6 +69,9 @@ const clubWaSettingsSchema = new Schema<IClubWaSettings>(
     triggers: triggerFields,
     announcement_template: { type: String, default: '' },
     welcome_template: { type: String, default: '' },
+    follower_update_mode: { type: String, enum: FOLLOWER_UPDATE_MODES, default: 'OFF' },
+    follower_update_every: { type: Number, default: DEFAULT_FOLLOWER_UPDATE_EVERY },
+    last_follower_message_at: { type: Date, default: null },
     updated_by_id: { type: String, default: '' },
   },
   { collection: 'club_wa_settings', timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }

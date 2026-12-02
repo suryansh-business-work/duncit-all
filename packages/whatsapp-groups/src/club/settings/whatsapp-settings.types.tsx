@@ -14,12 +14,15 @@ export const BATCH_WINDOWS = [1, 5, 10, 15, 30] as const;
 export const INTERVAL_BOUNDS = { min: 1, max: 1440 } as const;
 export const TEMPLATE_MAX = 3000;
 export const WELCOME_MAX = 1000;
+export const FOLLOWER_MODES = ['OFF', 'EVERY_JOIN', 'EVERY_N_JOINS'] as const;
+export const FOLLOWER_EVERY_BOUNDS = { min: 2, max: 100 } as const;
 
 export interface SettingsMessages {
   pickGroup: string;
   interval: string;
   tooLong: (max: number) => string;
   onePrimary: string;
+  every: string;
 }
 
 const destination = (m: SettingsMessages) =>
@@ -41,6 +44,8 @@ export const settingsSchema = (m: SettingsMessages) =>
       triggers: z.array(z.object({ trigger: z.enum(TRIGGERS), enabled: z.boolean() })),
       announcement_template: z.string().max(TEMPLATE_MAX, m.tooLong(TEMPLATE_MAX)),
       welcome_template: z.string().max(WELCOME_MAX, m.tooLong(WELCOME_MAX)),
+      follower_update_mode: z.enum(FOLLOWER_MODES),
+      follower_update_every: z.coerce.number().int(m.every).min(FOLLOWER_EVERY_BOUNDS.min, m.every).max(FOLLOWER_EVERY_BOUNDS.max, m.every),
     })
     .superRefine((form, ctx) => {
       if (form.destinations.length > 1 && form.destinations.filter((entry) => entry.primary).length !== 1) {
@@ -69,6 +74,8 @@ export const toSettingsForm = (settings: WhatsappSettings): SettingsForm => ({
   triggers: settings.triggers.map(({ trigger, enabled }) => ({ trigger, enabled })),
   announcement_template: settings.announcement_template,
   welcome_template: settings.welcome_template,
+  follower_update_mode: settings.follower_update_mode,
+  follower_update_every: settings.follower_update_every,
 });
 
 export const toSettingsInput = (form: SettingsForm): WhatsappSettingsInput => ({
@@ -79,4 +86,6 @@ export const toSettingsInput = (form: SettingsForm): WhatsappSettingsInput => ({
   triggers: form.triggers,
   announcement_template: form.announcement_template,
   welcome_template: form.welcome_template,
+  follower_update_mode: form.follower_update_mode,
+  follower_update_every: form.follower_update_every,
 });

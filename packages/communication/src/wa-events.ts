@@ -974,6 +974,22 @@ export const WA_EVENTS: readonly WaEvent[] = [
     params: ['Recipient name', 'Pod title', 'Date', 'Pod link'],
   },
   {
+    key: 'USER_CLUB_POD_UPDATE',
+    campaign: 'club_pod_update_user',
+    audience: 'USER',
+    category: 'marketing',
+    fires: 'Someone books a club pod, at every booking or every Nth as the club chose (off by default); to followers not in the pod',
+    params: ['Recipient name', 'Club name', 'Pod title', 'Date', 'Spots left', 'Pod link'],
+  },
+  {
+    key: 'USER_CLUB_MESSAGE',
+    campaign: 'club_message_user',
+    audience: 'USER',
+    category: 'notification',
+    fires: 'Sent by hand: a person picks it for a one-off message to members of a club (a WhatsApp campaign)',
+    params: ['Recipient name', 'Club name', 'Update', 'Link'],
+  },
+  {
     key: 'USER_CONTACT_CHANGED',
     campaign: 'contact_changed_user',
     audience: 'USER',

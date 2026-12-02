@@ -1195,6 +1195,10 @@ export const paymentFinalizer = {
           recordClubWaEvent({ trigger: 'PAID_BOOKING_CONFIRMED', key: `payment:${String(payment._id)}`, pod_id: payment.pod_id, user_id: payment.user_id })
         )
         .catch((error) => logs.server.warn('payment.finalize', 'clubWhatsapp', { error }));
+      // And the club's followers, when the club chose to tell them of bookings. Fire-and-forget.
+      import('@modules/clubs/clubWhatsapp/clubWa.followers')
+        .then(({ tellFollowersOfBooking }) => tellFollowersOfBooking(String(payment.pod_id)))
+        .catch((error) => logs.server.warn('payment.finalize', 'clubFollowers', { error }));
     }
 
     // The run is over, so the lease goes back: a step that failed should be

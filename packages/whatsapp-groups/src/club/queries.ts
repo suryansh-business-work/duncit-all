@@ -37,6 +37,9 @@ export interface WhatsappSettings {
   triggers: { trigger: ClubWhatsappTrigger; enabled: boolean }[];
   announcement_template: string;
   welcome_template: string;
+  follower_update_mode: 'OFF' | 'EVERY_JOIN' | 'EVERY_N_JOINS';
+  follower_update_every: number;
+  last_follower_message_at: string | null;
   updated_at: string | null;
 }
 
@@ -48,6 +51,8 @@ export interface WhatsappSettingsInput {
   triggers: { trigger: ClubWhatsappTrigger; enabled: boolean }[];
   announcement_template: string;
   welcome_template: string;
+  follower_update_mode: 'OFF' | 'EVERY_JOIN' | 'EVERY_N_JOINS';
+  follower_update_every: number;
 }
 
 export interface GroupChoice {
@@ -115,6 +120,9 @@ const SETTINGS_FIELDS = gql`
     }
     announcement_template
     welcome_template
+    follower_update_mode
+    follower_update_every
+    last_follower_message_at
     updated_at
   }
 `;
@@ -224,3 +232,17 @@ export const CLUB_WHATSAPP_COMMUNICATIONS = gql`
   }
 `;
 
+
+export interface FollowerMessageResult {
+  followers: number;
+  next_allowed_at: string;
+}
+
+export const MESSAGE_CLUB_WHATSAPP_FOLLOWERS: TypedDocumentNode<{ messageClubWhatsappFollowers: FollowerMessageResult }, ByClub & { input: { update: string; link?: string } }> = gql`
+  mutation MessageClubWhatsappFollowers($clubId: ID!, $input: ClubWhatsappFollowerMessageInput!) {
+    messageClubWhatsappFollowers(club_id: $clubId, input: $input) {
+      followers
+      next_allowed_at
+    }
+  }
+`;

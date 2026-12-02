@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
+import CampaignIcon from '@mui/icons-material/Campaign';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { QueryGuard, SectionCard } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
@@ -8,6 +9,7 @@ import { parseApiError } from '@duncit/utils';
 import CommunicationsTable from './CommunicationsTable';
 import PreviewCard from './PreviewCard';
 import StatusCard from './StatusCard';
+import { FollowerMessageCard } from './follower-message';
 import { CLUB_WHATSAPP_GROUP_CHOICES, CLUB_WHATSAPP_PREVIEW, CLUB_WHATSAPP_SETTINGS, SAVE_CLUB_WHATSAPP_SETTINGS, type WhatsappSettingsInput } from './queries';
 import { WhatsappSettingsForm, toSettingsForm } from './settings';
 
@@ -52,6 +54,11 @@ export default function ClubWhatsappPanel({ clubId }: Readonly<{ clubId: string 
       </SectionCard>
       <PreviewCard clubId={clubId} canTest={(settings?.destinations.length ?? 0) > 0} />
       <StatusCard clubId={clubId} />
+      {settings && (
+        <SectionCard icon={<CampaignIcon color="primary" />} title={t('directory.clubs.whatsapp.message.title')}>
+          <FollowerMessageCard clubId={clubId} lastSentAt={settings.last_follower_message_at} />
+        </SectionCard>
+      )}
       <SectionCard icon={<WhatsAppIcon color="primary" />} title={t('directory.clubs.whatsapp.logTitle')}>
         <CommunicationsTable clubId={clubId} />
       </SectionCard>

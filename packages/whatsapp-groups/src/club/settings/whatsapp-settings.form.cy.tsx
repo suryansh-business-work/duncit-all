@@ -10,6 +10,7 @@ const messages = {
   interval: t('directory.clubs.whatsapp.rules.interval'),
   tooLong: (max: number) => t('directory.clubs.whatsapp.rules.tooLong', { vars: { max } }),
   onePrimary: t('directory.clubs.whatsapp.rules.onePrimary'),
+  every: t('directory.clubs.whatsapp.rules.every'),
 };
 const schema = settingsSchema(messages);
 
@@ -26,6 +27,9 @@ const stored: WhatsappSettings = {
   ],
   announcement_template: 'A',
   welcome_template: 'W',
+  follower_update_mode: 'OFF',
+  follower_update_every: 5,
+  last_follower_message_at: null,
   updated_at: null,
 };
 
@@ -47,7 +51,15 @@ describe('the settings form', () => {
       triggers: stored.triggers,
       announcement_template: 'A',
       welcome_template: 'W',
+      follower_update_mode: 'OFF',
+      follower_update_every: 5,
     });
+  });
+
+  it('takes every 2 to 100 bookings for followers, and refuses anything else', () => {
+    expect(issues({ ...form(), follower_update_mode: 'EVERY_N_JOINS', follower_update_every: '3' })).toEqual([]);
+    expect(issues({ ...form(), follower_update_every: 1 })).toEqual(['Use 2 to 100 bookings.']);
+    expect(issues({ ...form(), follower_update_every: 101 })).toEqual(['Use 2 to 100 bookings.']);
   });
 
   it('makes a lone group primary', () => {

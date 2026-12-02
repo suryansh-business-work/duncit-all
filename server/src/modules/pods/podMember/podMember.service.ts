@@ -284,6 +284,7 @@ async function afterFreeJoin(doc: IPodMember, userId: string, podId: string) {
   awardJoinPoints(userId, podId);
   welcomeToChat(userId, podId, joinEventKey(doc));
   tellClubWhatsapp('FREE_BOOKING_CONFIRMED', joinEventKey(doc), podId, userId);
+  tellClubFollowers(podId);
   try {
     const { ticketService } = await import('@modules/pods/ticket/ticket.service');
     await ticketService.ensureForMembership(String(doc._id));
@@ -324,6 +325,13 @@ export function tellClubWhatsapp(trigger: ClubWaTrigger, key: string, podId: unk
   import('@modules/clubs/clubWhatsapp/clubWa.events')
     .then(({ recordClubWaEvent }) => recordClubWaEvent({ trigger, key, pod_id: String(podId), user_id: userId }))
     .catch((error) => logs.server.warn('podMember', 'clubWhatsapp', { error }));
+}
+
+/** The club's followers may hear of a booking (the club's follower-update setting decides). */
+function tellClubFollowers(podId: unknown): void {
+  import('@modules/clubs/clubWhatsapp/clubWa.followers')
+    .then(({ tellFollowersOfBooking }) => tellFollowersOfBooking(String(podId)))
+    .catch((error) => logs.server.warn('podMember', 'clubFollowers', { error }));
 }
 
 /** A spot given up (free cancel or backout): the club's group hears of it, and the person gets a

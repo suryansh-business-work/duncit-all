@@ -9011,6 +9011,20 @@ export type CommChannel =
   | 'SMS'
   | 'WHATSAPP';
 
+export type ClubWhatsappFollowerMessageInput = {
+  /** An https link; the club's page when left out. */
+  link?: InputMaybe<Scalars['String']['input']>;
+  /** The club's update, 10 to 500 characters, one line (line breaks become spaces). */
+  update: Scalars['String']['input'];
+};
+
+export type ClubWhatsappFollowerMessageResult = {
+  __typename?: 'ClubWhatsappFollowerMessageResult';
+  /** Followers it goes to (each still needs their consent and the approved template). */
+  followers: Scalars['Int']['output'];
+  next_allowed_at: Scalars['String']['output'];
+};
+
 /**
  * One channel on the Communication Preferences section of Profile Settings.
  *
@@ -9090,8 +9104,14 @@ export type CommissionOffer = {
 /** At least one of these must name somebody. */
 export type CommissionOfferAddMembersInput = {
   /** Marketing's saved audience lists. */
+  /** With EVERY_N_JOINS: every how many bookings (2 to 100). */
+  follower_update_every: Scalars['Int']['output'];
+  /** When followers hear on WhatsApp that someone booked one of the club's pods: OFF, EVERY_JOIN or EVERY_N_JOINS. Sent on an approved AiSensy template, never to someone already in the pod. */
+  follower_update_mode: Scalars['String']['output'];
   audience_list_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   groups?: InputMaybe<Array<CommissionOfferGroup>>;
+  /** When the club last wrote to every follower; it may again 24 hours later. */
+  last_follower_message_at?: Maybe<Scalars['String']['output']>;
   host_user_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   venue_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
 };
@@ -9104,6 +9124,10 @@ export type CommissionOfferAddPreview = {
   /** Approved hosts and venues the request names. */
   matched: Scalars['Int']['output'];
   /** Whether the new ones would be emailed and messaged at once. */
+  /** 2 to 100. Left out, it stays as it was. */
+  follower_update_every?: InputMaybe<Scalars['Int']['input']>;
+  /** OFF, EVERY_JOIN or EVERY_N_JOINS. Left out, it stays as it was. */
+  follower_update_mode?: InputMaybe<Scalars['String']['input']>;
   messaged_now: Scalars['Boolean']['output'];
   new_hosts: Scalars['Int']['output'];
   new_venues: Scalars['Int']['output'];
@@ -26866,6 +26890,8 @@ export type Mutation = {
   saveOutreachSequence: OutreachSequence;
   /** Partner: add (omit id) or update a saved connection and check it against the vendor right away. */
   savePartnerIntegration: PartnerIntegration;
+  /** Write one update to every follower of the club on AiSensy's approved USER_CLUB_MESSAGE template. Once a day per club. The club's admins and club writers only. */
+  messageClubWhatsappFollowers: ClubWhatsappFollowerMessageResult;
   /**
    * Autosaves the Create Pod form. Without draft_id a new draft is created.
    * With one — the id Create Pod mints on the device and keeps in its URL —
@@ -33071,6 +33097,12 @@ export type MutationReportTutorialArgs = {
 export type MutationReportUnitTestCasesArgs = {
   input: ReportUnitTestCasesInput;
 };
+
+export type MutationMessageClubWhatsappFollowersArgs = {
+  club_id: Scalars['ID']['input'];
+  input: ClubWhatsappFollowerMessageInput;
+};
+
 
 
 export type MutationReportUnitTestFilesArgs = {

@@ -10,6 +10,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
 import type { GroupChoice } from '../queries';
 import DestinationRow from './DestinationRow';
+import FollowerUpdatesField from './FollowerUpdatesField';
 import TriggersField from './TriggersField';
 import { BLANK_DESTINATION, settingsSchema, toSettingsInput, type SettingsForm, type SettingsFormInput } from './whatsapp-settings.types';
 import type { WhatsappSettingsFormProps } from './index';
@@ -27,6 +28,7 @@ export default function WhatsappSettingsForm({ initial, choices, busy, onSave }:
         interval: t('directory.clubs.whatsapp.rules.interval'),
         tooLong: (max) => t('directory.clubs.whatsapp.rules.tooLong', { vars: { max } }),
         onePrimary: t('directory.clubs.whatsapp.rules.onePrimary'),
+        every: t('directory.clubs.whatsapp.rules.every'),
       }),
     [t],
   );
@@ -76,6 +78,7 @@ export default function WhatsappSettingsForm({ initial, choices, busy, onSave }:
           </DuncitButton>
         </Box>
         <TriggersField control={control} triggers={triggers} />
+        <FollowerUpdatesField control={control} />
         <Box>
           <Typography variant="subtitle2" component="h3" sx={{ mb: 1 }}>
             {t('directory.clubs.whatsapp.templatesTitle')}

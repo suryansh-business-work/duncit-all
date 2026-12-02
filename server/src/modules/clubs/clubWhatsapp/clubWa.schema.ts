@@ -60,7 +60,26 @@ export const clubWhatsappTypeDefs = /* GraphQL */ `
     announcement_template: String!
     "Uses {{club_name}} and {{member_names}}."
     welcome_template: String!
+    "When followers hear on WhatsApp that someone booked one of the club's pods: OFF, EVERY_JOIN or EVERY_N_JOINS. Sent on an approved AiSensy template, never to someone already in the pod."
+    follower_update_mode: String!
+    "With EVERY_N_JOINS: every how many bookings (2 to 100)."
+    follower_update_every: Int!
+    "When the club last wrote to every follower; it may again 24 hours later."
+    last_follower_message_at: String
     updated_at: String
+  }
+
+  input ClubWhatsappFollowerMessageInput {
+    "The club's update, 10 to 500 characters, one line (line breaks become spaces)."
+    update: String!
+    "An https link; the club's page when left out."
+    link: String
+  }
+
+  type ClubWhatsappFollowerMessageResult {
+    "Followers it goes to (each still needs their consent and the approved template)."
+    followers: Int!
+    next_allowed_at: String!
   }
 
   input ClubWhatsappDestinationInput {
@@ -87,6 +106,10 @@ export const clubWhatsappTypeDefs = /* GraphQL */ `
     triggers: [ClubWhatsappTriggerInput!]
     announcement_template: String
     welcome_template: String
+    "OFF, EVERY_JOIN or EVERY_N_JOINS. Left out, it stays as it was."
+    follower_update_mode: String
+    "2 to 100. Left out, it stays as it was."
+    follower_update_every: Int
   }
 
   "A group a connected account is in."
@@ -248,6 +271,8 @@ export const clubWhatsappTypeDefs = /* GraphQL */ `
     sendClubWhatsappTest(club_id: ID!, destination_id: ID): WhatsappCommunication
     "Post a pod's announcement with its current confirmed list now. The same text twice in a row is refused."
     announcePodOnWhatsapp(club_id: ID!, pod_id: ID!, destination_id: ID): WhatsappCommunication
+    "Write one update to every follower of the club on AiSensy's approved USER_CLUB_MESSAGE template. Once a day per club. The club's admins and club writers only."
+    messageClubWhatsappFollowers(club_id: ID!, input: ClubWhatsappFollowerMessageInput!): ClubWhatsappFollowerMessageResult!
     "Put a failed happening back in line for the next window."
     retryClubWhatsappEvent(club_id: ID!, event_id: ID!): Boolean!
     "Stop or restart every club's automation. Events wait while it is stopped. SUPER_ADMIN only."

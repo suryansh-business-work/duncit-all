@@ -58,6 +58,16 @@ export const MIN_INTERVAL_BOUNDS = { min: 1, max: 1440 } as const;
 
 export const MAX_DESTINATIONS = 10;
 
+/**
+ * When a club's followers hear on WhatsApp that someone booked a pod: never (the default), at
+ * every booking, or at every Nth. Each goes out on AiSensy's approved USER_CLUB_POD_UPDATE template,
+ * once per person per count, never to someone already in the pod.
+ */
+export const FOLLOWER_UPDATE_MODES = ['OFF', 'EVERY_JOIN', 'EVERY_N_JOINS'] as const;
+export type FollowerUpdateMode = (typeof FOLLOWER_UPDATE_MODES)[number];
+export const DEFAULT_FOLLOWER_UPDATE_EVERY = 5;
+export const FOLLOWER_UPDATE_EVERY_BOUNDS = { min: 2, max: 100 } as const;
+
 export const ATTENDEE_NAME_DISPLAYS = ['FIRST_NAME', 'FULL_NAME', 'ANONYMOUS'] as const;
 export type AttendeeNameDisplay = (typeof ATTENDEE_NAME_DISPLAYS)[number];
 /** What a member who never chose is shown as (user decision, 2026-12-02). */

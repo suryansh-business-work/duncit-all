@@ -7,7 +7,7 @@ import { clubAdminService } from '@modules/clubs/clubAdmin/clubAdmin.service';
 import { CLUB_WRITE_ROLES } from '@modules/clubs/club/club.roles';
 import { WaConnectionModel, WaGroupModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { DEFAULT_ANNOUNCEMENT_TEMPLATE, DEFAULT_WELCOME_TEMPLATE } from './clubWa.announce';
-import { BATCH_WINDOWS, CLUB_WA_PROVIDERS, CLUB_WA_TRIGGERS, DEFAULT_BATCH_MINUTES, DEFAULT_MIN_INTERVAL_MINUTES, DEFAULT_TRIGGERS, MAX_DESTINATIONS, MIN_INTERVAL_BOUNDS, type ClubWaTrigger } from './clubWa.constants';
+import { BATCH_WINDOWS, CLUB_WA_PROVIDERS, CLUB_WA_TRIGGERS, DEFAULT_BATCH_MINUTES, DEFAULT_MIN_INTERVAL_MINUTES, DEFAULT_FOLLOWER_UPDATE_EVERY, DEFAULT_TRIGGERS, FOLLOWER_UPDATE_EVERY_BOUNDS, FOLLOWER_UPDATE_MODES, MAX_DESTINATIONS, MIN_INTERVAL_BOUNDS, type ClubWaTrigger } from './clubWa.constants';
 import { ClubWaSettingsModel, type IClubWaSettings } from './clubWa.model';
 
 /**
@@ -48,6 +48,9 @@ const settingsInput = z.object({
   triggers: z.array(z.object({ trigger: z.enum(CLUB_WA_TRIGGERS), enabled: z.boolean() })).max(CLUB_WA_TRIGGERS.length).optional(),
   announcement_template: z.string().max(3000).default(''),
   welcome_template: z.string().max(1000).default(''),
+  // Optional so an older client that does not know them never resets them.
+  follower_update_mode: z.enum(FOLLOWER_UPDATE_MODES).optional(),
+  follower_update_every: z.number().int().min(FOLLOWER_UPDATE_EVERY_BOUNDS.min, 'Use 2 to 100 bookings').max(FOLLOWER_UPDATE_EVERY_BOUNDS.max, 'Use 2 to 100 bookings').optional(),
 });
 
 export type ClubWaSettingsInput = z.input<typeof settingsInput>;
@@ -107,7 +110,16 @@ export const clubWaSettings = {
       destination.primary = destination.primary && !primarySeen;
       primarySeen ||= destination.primary;
     }
-    const set = { ...input, destinations, triggers: triggersOf(current, input), updated_by_id: actor.id };
+    const { follower_update_mode, follower_update_every, ...rest } = input;
+    const set = {
+      ...rest,
+      // Left out by the client (an older build), these stay as they were.
+      ...(follower_update_mode ? { follower_update_mode } : {}),
+      ...(follower_update_every ? { follower_update_every } : {}),
+      destinations,
+      triggers: triggersOf(current, input),
+      updated_by_id: actor.id,
+    };
     const doc = await ClubWaSettingsModel.findOneAndUpdate({ club_id: clubId }, { $set: set, $setOnInsert: { club_id: clubId } }, { new: true, upsert: true }).lean<SettingsRow>();
     return toSettingsPub(clubId, doc);
   },
@@ -139,6 +151,9 @@ export function toSettingsPub(clubId: Types.ObjectId, doc: SettingsRow | null) {
     triggers: CLUB_WA_TRIGGERS.map((trigger) => ({ trigger, enabled: doc ? Boolean(doc.triggers?.[trigger]) : DEFAULT_TRIGGERS[trigger] })),
     announcement_template: doc?.announcement_template || DEFAULT_ANNOUNCEMENT_TEMPLATE,
     welcome_template: doc?.welcome_template || DEFAULT_WELCOME_TEMPLATE,
+    follower_update_mode: doc?.follower_update_mode ?? 'OFF',
+    follower_update_every: doc?.follower_update_every ?? DEFAULT_FOLLOWER_UPDATE_EVERY,
+    last_follower_message_at: doc?.last_follower_message_at ? new Date(doc.last_follower_message_at).toISOString() : null,
     updated_at: doc?.updated_at ? new Date(doc.updated_at).toISOString() : null,
   };
 }

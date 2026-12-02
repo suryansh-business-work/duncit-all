@@ -2,10 +2,24 @@ import { gql } from '@/generated/graphql';
 
 /**
  * The CRM call line — the CRM portal's call window operations: whether a call
- * can be placed and from which numbers, placing it (Twilio rings the agent's
- * phone and joins the lead in, recorded and transcribed), mute / hold / end,
- * the live call with its transcript so far, and a status re-sync from Twilio.
+ * can be placed, through which carrier (Twilio or Vobiz) and from which
+ * numbers, placing it (the carrier rings the agent's phone and joins the lead
+ * in, recorded and transcribed), mute / hold / end, the live call with its
+ * transcript so far, and a status re-sync from the carrier.
  */
+export const CrmAppCallProviderFields = gql(`
+  fragment CrmAppCallProvider on CrmCallProviderSetup {
+    provider
+    configured
+    missing
+    from_number
+    recording_enabled
+    live_transcription
+    supports_hold
+    realtime_ai
+  }
+`);
+
 export const CrmAppCallSetupDocument = gql(`
   query CrmAppCallSetup {
     crmCallSetup {
@@ -17,6 +31,8 @@ export const CrmAppCallSetupDocument = gql(`
       recording_enabled
       live_transcription
       can_configure
+      provider
+      providers { ...CrmAppCallProvider }
     }
   }
 `);
@@ -27,12 +43,14 @@ export const CrmAppStartCallDocument = gql(`
     $id: ID!
     $contact_number: String!
     $contact_name: String
+    $provider: CallProvider
   ) {
     startCrmPortalCall(
       entity_type: $entity_type
       id: $id
       contact_number: $contact_number
       contact_name: $contact_name
+      provider: $provider
     ) {
       ok
       message
@@ -42,12 +60,27 @@ export const CrmAppStartCallDocument = gql(`
   }
 `);
 
-/** The AI Call sheet: the active Static Content to speak from, the number it calls from, and the call line's setup. */
+/**
+ * The AI Call sheet: the active Static Content to speak from, the number it
+ * calls from, the carriers it can call through, and the real-time voices.
+ */
 export const CrmAppAiCallSetupDocument = gql(`
   query CrmAppAiCallSetup {
     crmCallPrompts(filter: { is_active: true }) { id name language }
     crmCallFromNumber
-    crmCallSetup { missing can_configure }
+    crmCallSetup { configured missing can_configure provider providers { ...CrmAppCallProvider } }
+    crmAiCallOptions { realtime_available stt_model tts_model voices default_voice }
+  }
+`);
+
+/**
+ * The chat models switched on in the Tech portal (the portal's ModelSelect).
+ * Its own query: the server lets only AI and Tech managers read it, and the
+ * sheet works without it (the default model).
+ */
+export const CrmAppAiModelOptionsDocument = gql(`
+  query CrmAppAiModelOptions {
+    openAiModelOptions(kind: CHAT) { default_model options { id } }
   }
 `);
 
@@ -59,6 +92,8 @@ export const CrmAppStartAiCallDocument = gql(`
     $prompt_id: ID!
     $voice: String
     $contact_name: String
+    $provider: CallProvider
+    $ai_model: String
   ) {
     startCrmAiCall(
       entity_type: $entity_type
@@ -67,6 +102,8 @@ export const CrmAppStartAiCallDocument = gql(`
       prompt_id: $prompt_id
       voice: $voice
       contact_name: $contact_name
+      provider: $provider
+      ai_model: $ai_model
     ) {
       ok
       message
@@ -100,6 +137,7 @@ export const CrmAppActiveCallDocument = gql(`
       answered_at
       muted
       on_hold
+      call_provider
       transcript_segments { seq speaker text at }
     }
   }

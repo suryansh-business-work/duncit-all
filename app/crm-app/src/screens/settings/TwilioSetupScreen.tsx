@@ -1,26 +1,32 @@
 import { useState } from 'react';
+import { useRoute, type RouteProp } from '@react-navigation/native';
 
 import { FormLayout } from '@/components/mobile/FormLayout';
 import { StateView } from '@/components/StateView';
-import { hasSavedToken, twilioFormValues } from '@/features/twilio/twilioConfig';
+import { CARRIER_COPY, carrierFormValues, hasSavedToken } from '@/features/twilio/twilioConfig';
 import { useTwilioSetup } from '@/features/twilio/useTwilioSetup';
 import { EnvAccessForm } from '@/forms/env-access';
 import { TwilioConfigForm, type TwilioConfigValues } from '@/forms/twilio-config';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { AppStackParamList } from '@/navigation/types';
 import { haptics } from '@/services/haptics';
 import { errorMessage } from '@/utils/errors';
 
 type Result = { message: string; ok: boolean } | null;
 
 /**
- * Settings › Twilio: the CRM call line's account, token and numbers, edited
- * in the app with the Tech portal's own protection — only a SUPER_ADMIN or
- * TECH_MANAGER gets in (the server refuses anyone else), after unlocking this
- * session with the code emailed to the root admin. Save, then test it.
+ * Settings › Twilio or Vobiz: one call-line carrier's account, token and
+ * numbers, edited in the app with the Tech portal's own protection — only a
+ * SUPER_ADMIN or TECH_MANAGER gets in (the server refuses anyone else), after
+ * unlocking this session with the code emailed to the root admin. Save, then
+ * test it. Opened without a carrier (older links), it edits Twilio.
  */
 export function TwilioSetupScreen() {
   const { t } = useTranslation();
-  const setup = useTwilioSetup(t);
+  const route = useRoute<RouteProp<AppStackParamList, 'TwilioSetup'>>();
+  const provider = route.params?.provider ?? 'TWILIO';
+  const copy = CARRIER_COPY[provider];
+  const setup = useTwilioSetup(t, provider);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result>(null);
   const [testing, setTesting] = useState(false);
@@ -59,6 +65,7 @@ export function TwilioSetupScreen() {
           onSendCode={sendCode}
           onSubmit={unlock}
           error={error}
+          bodyKey={copy.unlockBody}
         />
       </FormLayout>
     );
@@ -74,7 +81,7 @@ export function TwilioSetupScreen() {
     try {
       setSavedId(await setup.save(values));
       haptics.success();
-      setResult({ message: t('crmApp.twilio.saved'), ok: true });
+      setResult({ message: t(copy.saved), ok: true });
     } catch (err) {
       haptics.error();
       setResult({ message: failed(err), ok: false });
@@ -94,8 +101,9 @@ export function TwilioSetupScreen() {
   };
   return (
     <TwilioConfigForm
-      key={setup.entry?.id ?? 'new'}
-      initial={twilioFormValues(setup.entry)}
+      key={`${provider}-${setup.entry?.id ?? 'new'}`}
+      provider={provider}
+      initial={carrierFormValues(provider, setup.entry)}
       tokenSaved={hasSavedToken(setup.entry)}
       onSave={save}
       onTest={entryId ? test : undefined}

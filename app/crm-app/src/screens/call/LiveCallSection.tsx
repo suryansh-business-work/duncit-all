@@ -1,12 +1,12 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Separator, Text, YStack, useTheme } from 'tamagui';
-import { crmCallStatusView, crmFormatDuration } from '@duncit/utils';
+import { crmCallStatusView, crmFormatDuration, crmProviderSupportsHold } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SURFACE } from '@/components/surface';
 import { ToneChip } from '@/components/ToneChip';
-import type { CallSetup, ControlAction } from '@/features/calls/callLine';
+import { carrierView, type CallSetup, type ControlAction } from '@/features/calls/callLine';
 import type { CallLine } from '@/features/calls/useCallLine';
 import { useCallClock } from '@/features/calls/useCallClock';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -31,8 +31,10 @@ export function LiveCallSection({
   const theme = useTheme();
   const seconds = useCallClock(call.answeredAt, call.live, call.endedAt);
   const view = crmCallStatusView(call.status, call.onHold);
-  // Twilio records from the moment the contact is joined in, until the call ends.
-  const recording = call.live && call.status === 'IN_PROGRESS' && !!setup?.recording_enabled;
+  // The carrier the call went through: its numbers, recording and controls.
+  const carrier = carrierView(setup, call.provider ?? setup?.provider ?? null);
+  // The carrier records from the moment the contact is joined in, until the call ends.
+  const recording = call.live && call.status === 'IN_PROGRESS' && !!carrier?.recording_enabled;
   const control = (action: ControlAction) =>
     fireAndForget(call.control(action), logs.crmApp, SCOPE, action);
 
@@ -46,7 +48,7 @@ export function LiveCallSection({
       ) : null}
       <YStack {...SURFACE} alignItems="center" gap="$2" testID="call-stage">
         <Text color="$muted" fontSize="$2">
-          {setup?.from_number ?? ''}
+          {carrier?.from_number ?? ''}
         </Text>
         <MaterialIcons
           name="south"
@@ -70,6 +72,7 @@ export function LiveCallSection({
           connected={call.status === 'IN_PROGRESS'}
           busy={call.busy}
           onControl={control}
+          holdAvailable={crmProviderSupportsHold(setup, carrier?.provider)}
         />
       ) : (
         <YStack gap="$2">
@@ -85,7 +88,7 @@ export function LiveCallSection({
         </YStack>
       )}
       <Separator borderColor="$borderColor" />
-      <CallTranscript segments={call.segments} enabled={setup?.live_transcription ?? true} />
+      <CallTranscript segments={call.segments} enabled={carrier?.live_transcription ?? true} />
     </YStack>
   );
 }

@@ -1,10 +1,11 @@
 import { gql } from '@/generated/graphql';
 
 /**
- * The CRM call line's Twilio settings, edited from the app with the Tech
- * portal's own operations: the same TWILIO environment entry, the same
- * server-side checks (SUPER_ADMIN / TECH_MANAGER, and this session unlocked
- * with the root admin's emailed code), the same registry validation.
+ * The CRM call line's carrier settings (Twilio and Vobiz), edited from the app
+ * with the Tech portal's own operations: the same TWILIO / VOBIZ environment
+ * entry, the same server-side checks (SUPER_ADMIN / TECH_MANAGER, and this
+ * session unlocked with the root admin's emailed code), the same registry
+ * validation.
  */
 
 export const CrmAppEnvAccessStatusDocument = gql(`
@@ -25,9 +26,9 @@ export const CrmAppVerifyEnvAccessCodeDocument = gql(`
   }
 `);
 
-export const CrmAppTwilioEntriesDocument = gql(`
-  query CrmAppTwilioEntries {
-    envEntries(filter: { category: TWILIO }) {
+export const CrmAppCarrierEntriesDocument = gql(`
+  query CrmAppCarrierEntries($category: EnvCategory!) {
+    envEntries(filter: { category: $category }) {
       id
       name
       is_default
@@ -39,20 +40,20 @@ export const CrmAppTwilioEntriesDocument = gql(`
   }
 `);
 
-export const CrmAppCreateTwilioEntryDocument = gql(`
-  mutation CrmAppCreateTwilioEntry($input: CreateEnvEntryInput!) {
+export const CrmAppCreateCarrierEntryDocument = gql(`
+  mutation CrmAppCreateCarrierEntry($input: CreateEnvEntryInput!) {
     createEnvEntry(input: $input) { id }
   }
 `);
 
-export const CrmAppUpdateTwilioEntryDocument = gql(`
-  mutation CrmAppUpdateTwilioEntry($id: ID!, $input: UpdateEnvEntryInput!) {
+export const CrmAppUpdateCarrierEntryDocument = gql(`
+  mutation CrmAppUpdateCarrierEntry($id: ID!, $input: UpdateEnvEntryInput!) {
     updateEnvEntry(id: $id, input: $input) { id }
   }
 `);
 
-export const CrmAppTestTwilioEntryDocument = gql(`
-  mutation CrmAppTestTwilioEntry($id: ID!) {
+export const CrmAppTestCarrierEntryDocument = gql(`
+  mutation CrmAppTestCarrierEntry($id: ID!) {
     testEnvEntry(id: $id) { ok message }
   }
 `);

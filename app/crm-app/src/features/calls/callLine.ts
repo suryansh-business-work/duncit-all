@@ -2,6 +2,9 @@ import {
   crmIsTerminalCallStatus,
   crmMergeSegment,
   crmToCallStatus,
+  isCrmCallProvider,
+  type CrmCallProvider,
+  type CrmCallProviderSetupLike,
   type CrmCallStatus,
 } from '@duncit/utils';
 
@@ -17,16 +20,59 @@ export interface CallLead {
   contactName?: string;
 }
 
-/** Whether a call-line call can be placed, and from which numbers (crmCallSetup). */
+/** One carrier as `crmCallSetup.providers` describes it, with what its calls record. */
+export interface CallProviderSetup extends CrmCallProviderSetupLike {
+  recording_enabled: boolean;
+  live_transcription: boolean;
+}
+
+/**
+ * Whether a call-line call can be placed, and from which numbers (crmCallSetup).
+ * The top-level fields describe the default carrier (`provider`); `providers`
+ * lists every carrier, so one can be picked. Older servers send neither.
+ */
 export interface CallSetup {
   configured: boolean;
-  missing: string[];
+  missing: readonly string[];
   from_number?: string | null;
   agent_number?: string | null;
   recording_enabled: boolean;
   live_transcription: boolean;
   can_configure: boolean;
+  provider?: CrmCallProvider | null;
+  providers?: readonly CallProviderSetup[] | null;
 }
+
+/** What one carrier's call would be like: the picked carrier's own setup, else the default's (top-level). */
+export interface CarrierView {
+  provider: CrmCallProvider | null;
+  configured: boolean;
+  missing: readonly string[];
+  from_number: string | null;
+  recording_enabled: boolean;
+  live_transcription: boolean;
+}
+
+export function carrierView(
+  setup: CallSetup | null,
+  provider: CrmCallProvider | null,
+): CarrierView | null {
+  if (!setup) return null;
+  const own = setup.providers?.find((p) => p.provider === provider);
+  const from = own ?? setup;
+  return {
+    provider: own?.provider ?? provider ?? setup.provider ?? null,
+    configured: from.configured,
+    missing: from.missing,
+    from_number: from.from_number ?? null,
+    recording_enabled: from.recording_enabled,
+    live_transcription: from.live_transcription,
+  };
+}
+
+/** The carrier a log or live call names, or null when it names none this app knows. */
+export const callProviderOf = (value: string | null | undefined): CrmCallProvider | null =>
+  isCrmCallProvider(value) ? value : null;
 
 export type ControlAction = 'MUTE' | 'UNMUTE' | 'HOLD' | 'RESUME' | 'END';
 
@@ -52,9 +98,12 @@ export interface CallState {
   errorCode: string | null;
   /** The last status check failed; the next one is still coming. */
   connectionLost: boolean;
+  /** The carrier the call was placed through; null = the server's default (or an older server). */
+  provider: CrmCallProvider | null;
 }
 
 export const IDLE_CALL: CallState = {
+  provider: null,
   logId: null,
   status: null,
   answeredAt: null,
@@ -86,6 +135,8 @@ export interface ActiveCall {
   answered_at?: string | null;
   muted: boolean;
   on_hold: boolean;
+  /** TWILIO or VOBIZ; absent from servers older than carriers. */
+  call_provider?: string | null;
   transcript_segments: TranscriptLine[];
 }
 
@@ -105,6 +156,7 @@ export function leadOfCall(active: ActiveCall): CallLead | null {
 export function restoredCall(active: ActiveCall): CallState {
   return {
     ...IDLE_CALL,
+    provider: callProviderOf(active.call_provider),
     logId: active.id,
     status: crmToCallStatus(active.status) ?? 'INITIATED',
     answeredAt: active.answered_at ?? null,

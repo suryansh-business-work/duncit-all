@@ -17,13 +17,22 @@ interface Props {
   onSendCode: () => Promise<void>;
   onSubmit: (values: EnvAccessValues) => Promise<void>;
   error?: string | null;
+  /** Why the settings are locked, in the words of the carrier being edited. */
+  bodyKey?: string;
 }
 
 /**
  * Unlocking the protected settings for this session: email the code to the
  * root admin, then type it — the Tech portal's access gate, step for step.
  */
-export function EnvAccessForm({ sentTo, codeSent, onSendCode, onSubmit, error }: Readonly<Props>) {
+export function EnvAccessForm({
+  sentTo,
+  codeSent,
+  onSendCode,
+  onSubmit,
+  error,
+  bodyKey = 'crmApp.twilio.unlockBody',
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const resolver = useMemo(() => formResolver<EnvAccessValues>(makeEnvAccessSchema(t)), [t]);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -34,7 +43,7 @@ export function EnvAccessForm({ sentTo, codeSent, onSendCode, onSubmit, error }:
   });
   return (
     <YStack gap="$3">
-      <Text color="$muted">{t('crmApp.twilio.unlockBody', { vars: { sentTo } })}</Text>
+      <Text color="$muted">{t(bodyKey, { vars: { sentTo } })}</Text>
       {codeSent ? (
         <>
           <Text testID="env-access-sent">{t('crmApp.twilio.codeSent', { vars: { sentTo } })}</Text>

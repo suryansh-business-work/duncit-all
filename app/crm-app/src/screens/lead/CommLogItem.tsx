@@ -2,11 +2,12 @@ import { useState, type ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
-import { crmCommsStatusTone } from '@duncit/utils';
+import { CRM_CALL_PROVIDER_LABEL_KEYS, crmCommsStatusTone } from '@duncit/utils';
 
 import { SURFACE } from '@/components/surface';
 import { ToneChip } from '@/components/ToneChip';
 import { CrmAppLeadCommsDocument } from '@/graphql/leadTabsB';
+import { callProviderOf } from '@/features/calls/callLine';
 import { displayDateTime } from '@/features/reminders/reminderTime';
 import { formatCallDuration } from '@/features/calls/duration';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -34,6 +35,7 @@ export function CommLogItem({ log, onChanged, emailStatus }: Readonly<Props>) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const isCall = log.type === 'CALL';
+  const carrier = callProviderOf(log.call_provider);
   let title = log.subject || t('crm.comms.noSubject');
   if (isCall)
     title =
@@ -68,6 +70,16 @@ export function CommLogItem({ log, onChanged, emailStatus }: Readonly<Props>) {
               tone={crmCommsStatusTone(log.status)}
             />
             {log.provider_name ? <ToneChip label={log.provider_name} tone="default" /> : null}
+            {carrier ? (
+              <ToneChip
+                label={t(CRM_CALL_PROVIDER_LABEL_KEYS[carrier])}
+                tone="default"
+                testID={`comm-carrier-${log.id}`}
+              />
+            ) : null}
+            {log.ai_engine === 'REALTIME' ? (
+              <ToneChip label={t('crm.aiCall.realtimeBadge')} tone="info" />
+            ) : null}
             {emailStatus}
           </XStack>
           <Text color="$muted" fontSize="$2">

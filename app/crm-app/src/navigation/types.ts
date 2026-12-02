@@ -1,4 +1,5 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { CrmCallProvider } from '@duncit/utils';
 
 import type { ManagedOptionGroup } from '@/features/data/useManagedOptions';
 import type { EmailSettingsTab } from '@/screens/email-templates/routes';
@@ -43,8 +44,11 @@ export type AppStackParamList = {
   Agent: undefined;
   AskBots: undefined;
   AskBot: { bot: string };
-  /** The CRM call line's Twilio settings (SUPER_ADMIN / TECH_MANAGER, after the emailed-code unlock). */
-  TwilioSetup: undefined;
+  /**
+   * The CRM call line's carrier settings (SUPER_ADMIN / TECH_MANAGER, after the
+   * emailed-code unlock): Twilio without a provider (older links), else the one named.
+   */
+  TwilioSetup: { provider?: CrmCallProvider } | undefined;
   /** The portal's Dashboard: KPIs and charts for venue and host leads. */
   Dashboard: undefined;
   /** CRM › User Leads › WhatsApp Leads (leads, lists, bulk sends), one lead, and adding one or changing its number. */

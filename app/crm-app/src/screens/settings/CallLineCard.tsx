@@ -1,75 +1,64 @@
-import { useNavigation, type NavigationProp } from '@react-navigation/native';
-import { Text, XStack, YStack } from 'tamagui';
+import { Separator, Text, YStack } from 'tamagui';
 
 import { Card } from '@/components/Card';
 import { StateView } from '@/components/StateView';
-import { ToneChip } from '@/components/ToneChip';
+import type { CallProviderSetup, CallSetup } from '@/features/calls/callLine';
 import { CrmAppCallSetupDocument } from '@/graphql/call';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
-import { ListRow } from '@/components/mobile/ListRow';
 import { useTranslation } from '@/hooks/useTranslation';
-import type { AppStackParamList } from '@/navigation/types';
-import { TwilioSetupNotice } from '@/screens/call/TwilioSetupNotice';
+import { CarrierLine, Row } from './CarrierLine';
 
-function Row({ label, value }: Readonly<{ label: string; value: string }>) {
-  return (
-    <XStack justifyContent="space-between" gap="$3">
-      <Text color="$muted">{label}</Text>
-      <Text fontWeight="600" flexShrink={1} textAlign="right">
-        {value}
-      </Text>
-    </XStack>
-  );
+/** Every carrier; a server older than carriers describes only Twilio, at the top level. */
+function carriersOf(setup: CallSetup): readonly CallProviderSetup[] {
+  if (setup.providers?.length) return setup.providers;
+  return [
+    {
+      provider: setup.provider ?? 'TWILIO',
+      configured: setup.configured,
+      missing: setup.missing,
+      from_number: setup.from_number,
+      recording_enabled: setup.recording_enabled,
+      live_transcription: setup.live_transcription,
+    },
+  ];
 }
 
 /**
- * Recorded calls: the CRM call line (Twilio rings this phone and joins the
- * contact in), whether it is set up, its numbers, and whether calls on it are
- * recorded and transcribed — the same setup the portal's call window reads.
+ * Recorded calls: the CRM call line (the carrier rings this phone and joins
+ * the contact in), each carrier — Twilio and Vobiz — with whether it is set
+ * up, its number, whether its calls are recorded and transcribed and its own
+ * settings, and the phone rung for you — the setup the portal's call window reads.
  */
 export function CallLineCard() {
   const { t } = useTranslation();
-  const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const { data, loading, error, refetch } = useGqlQuery(
     CrmAppCallSetupDocument,
     {},
     { fallbackError: t('crmApp.common.loadFailed') },
   );
   const setup = data?.crmCallSetup;
+  const carriers = setup ? carriersOf(setup) : [];
   return (
     <Card title={t('crmApp.settings.callLine')} testID="settings-call-line">
       <Text color="$muted" fontSize="$2">
         {t('crmApp.settings.callLineHint')}
       </Text>
       {setup ? (
-        <YStack gap="$2">
-          {setup.configured ? null : (
-            <TwilioSetupNotice missing={setup.missing} canConfigure={setup.can_configure} />
-          )}
-          <Row
-            label={t('crm.call.fromLabel')}
-            value={setup.from_number || t('crm.call.noNumberConfigured')}
-          />
+        <YStack gap="$3">
+          {carriers.map((carrier, index) => (
+            <YStack key={carrier.provider} gap="$3">
+              {index > 0 ? <Separator borderColor="$borderColor" /> : null}
+              <CarrierLine
+                carrier={carrier}
+                isDefault={carriers.length > 1 && carrier.provider === setup.provider}
+                canConfigure={setup.can_configure}
+              />
+            </YStack>
+          ))}
           <Row
             label={t('crm.call.agentLabel')}
             value={setup.agent_number || t('crmApp.common.dash')}
           />
-          <XStack gap="$2" flexWrap="wrap">
-            {setup.recording_enabled ? (
-              <ToneChip label={t('crm.call.recordingOn')} tone="error" />
-            ) : null}
-            {setup.live_transcription ? (
-              <ToneChip label={t('crm.call.transcriptionOn')} tone="info" />
-            ) : null}
-          </XStack>
-          {setup.can_configure ? (
-            <ListRow
-              icon="settings-phone"
-              title={t('crmApp.twilio.editSettings')}
-              onPress={() => navigation.navigate('TwilioSetup')}
-              testID="settings-twilio"
-            />
-          ) : null}
         </YStack>
       ) : (
         <StateView loading={loading} error={error} onRetry={refetch} inline />

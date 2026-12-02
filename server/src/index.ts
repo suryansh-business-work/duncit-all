@@ -155,6 +155,8 @@ import { attachBouncerHandlers } from '@modules/support/bouncer/bouncer.socket';
 import { attachChallengeHandlers } from '@modules/engagement/challenge/runtime/challenge.socket';
 import { attachCallHandlers } from '@modules/crm/call/call.socket';
 import { buildCallWebhookRouter } from '@modules/crm/call/call.webhook';
+import { buildVobizWebhookRouter } from '@modules/crm/call/vobiz/vobiz.webhook';
+import { attachCallStreamServer } from '@modules/crm/call/realtime/realtime.server';
 import { buildShiprocketWebhookRouter } from '@modules/commerce/shiprocket/shiprocket.webhook';
 import { buildPayoutWebhookRouter } from '@modules/finance/payout/payout.webhook';
 import { buildVenueApiRouter } from '@modules/venues/publicApi/venueApi.router';
@@ -1121,6 +1123,9 @@ async function bootstrap() {
   // CRM softphone + AI call Twilio webhooks (parses its own urlencoded bodies).
   app.use('/twilio', buildCallWebhookRouter());
 
+  // CRM calls through Vobiz: answer/status/recording webhooks, each signed by Vobiz.
+  app.use('/vobiz', buildVobizWebhookRouter());
+
   // Razorpay webhook at /webhooks/razorpay. FIRST on /webhooks: it verifies an
   // HMAC over the raw body, which a JSON parser mounted earlier would consume.
   app.use('/webhooks', buildRazorpayWebhookRouter());
@@ -1271,6 +1276,8 @@ async function bootstrap() {
   attachSupportChatHandlers();
   attachVenueChatHandlers();
   attachCallHandlers();
+  // Vobiz call audio (real-time AI calls, live transcription) on its own WebSocket path.
+  attachCallStreamServer(httpServer);
   attachChallengeHandlers();
 
   const port = Number(process.env.PORT || 2001);

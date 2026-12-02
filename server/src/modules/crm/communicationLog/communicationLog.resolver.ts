@@ -5,10 +5,23 @@ import { requireRole } from '@middleware/rbac';
 import { GraphQLError } from 'graphql';
 import { summarizeCall } from '@modules/crm/call/call.summary';
 import '@modules/crm/call/call.speech';
+import { vpsPrivateNameFromFileId, signedVpsPrivateUrl } from '@modules/platform/upload/vpsMediaStore';
 
 const CRM_READ = ['SUPER_ADMIN', 'CRM_MANAGER', 'CITY_ADMIN', 'ZONAL_ADMIN', 'SUPPORT_USER'];
 
 export const communicationLogResolvers = {
+  CommunicationLog: {
+    /**
+     * A recording in our private store (Vobiz calls) answers 404 without a
+     * token, so each read hands out a link good for a few minutes; every other
+     * recording address is returned as stored.
+     */
+    recording_url: async (log: { recording_url?: string | null; recording_file_id?: string | null }) => {
+      const name = vpsPrivateNameFromFileId(log.recording_file_id);
+      if (!name) return log.recording_url ?? null;
+      return (await signedVpsPrivateUrl(name)).url;
+    },
+  },
   Query: {
     communicationLogs: async (
       _p: unknown,

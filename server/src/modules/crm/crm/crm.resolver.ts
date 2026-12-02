@@ -260,7 +260,14 @@ export const crmResolvers = {
     },
     startCrmAiCall: async (
       _p: unknown,
-      args: CallLeadArgs & { prompt_id: string; voice?: string | null; contact_name?: string | null },
+      args: CallLeadArgs & {
+        prompt_id: string;
+        voice?: string | null;
+        contact_name?: string | null;
+        provider?: string | null;
+        ai_model?: string | null;
+        language?: string | null;
+      },
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, RW);
@@ -272,12 +279,15 @@ export const crmResolvers = {
         voice: args.voice ?? null,
         contact_name: args.contact_name ?? null,
         user_id: user.id,
+        provider: args.provider ?? null,
+        ai_model: args.ai_model ?? null,
+        language: args.language ?? null,
       });
       return callResult(result);
     },
     startCrmPortalCall: async (
       _p: unknown,
-      args: CallLeadArgs & { agent_number?: string | null; contact_name?: string | null },
+      args: CallLeadArgs & { agent_number?: string | null; contact_name?: string | null; provider?: string | null },
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, RW);
@@ -288,6 +298,7 @@ export const crmResolvers = {
         agent_number: args.agent_number ?? null,
         contact_name: args.contact_name ?? null,
         user_id: user.id,
+        provider: args.provider ?? null,
       });
       return callResult(result);
     },

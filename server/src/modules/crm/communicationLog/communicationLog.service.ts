@@ -18,6 +18,24 @@ const iso = (v: unknown): string | null => {
 
 type Meta = Record<string, unknown>;
 const metaText = (meta: Meta, key: string) => (typeof meta[key] === 'string' ? meta[key] : null);
+const metaNumber = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+
+/** The carrier of a placed call: Vobiz when the log says so; every older portal/AI call is Twilio. */
+function callProviderOf(type: string, meta: Meta): string | null {
+  if (type !== 'CALL' || meta.mode === 'DEVICE') return null;
+  return meta.provider === 'VOBIZ' ? 'VOBIZ' : 'TWILIO';
+}
+
+/** The cost Vobiz billed, once its call record was read (vobiz.lifecycle.ts). */
+function costOf(meta: Meta) {
+  const cost = (meta.cost && typeof meta.cost === 'object' ? meta.cost : {}) as Meta;
+  return {
+    cost_amount: metaNumber(cost.amount),
+    cost_currency: metaText(cost, 'currency'),
+    billed_seconds: metaNumber(cost.billed_seconds),
+    hangup_cause: metaText(cost, 'hangup_cause') ?? metaText(meta, 'hangup_cause'),
+  };
+}
 
 interface StoredSegment {
   seq: number;
@@ -80,7 +98,8 @@ type LogRow = CommunicationLogDoc & { created_at?: Date | null; updated_at?: Dat
 
 const pub = (doc: { toObject(): unknown } | null) => (doc ? pubDoc(doc) : null);
 
-function pubDoc(doc: { toObject(): unknown }) {
+/** A log as the API returns it (also the Communications portal's call table rows). */
+export function pubDoc(doc: { toObject(): unknown }) {
   const o = doc.toObject() as LogRow;
   const meta: Meta = o.metadata ?? {};
   return {
@@ -107,6 +126,12 @@ function pubDoc(doc: { toObject(): unknown }) {
     from_number: metaText(meta, 'from_number'),
     answered_at: metaText(meta, 'answered_at'),
     mode: metaText(meta, 'mode'),
+    call_provider: callProviderOf(String(o.type ?? ''), meta),
+    ai_engine: metaText(meta, 'engine'),
+    ai_model: metaText(meta, 'ai_model'),
+    ...costOf(meta),
+    // Not in the schema: the resolver signs a private recording from it.
+    recording_file_id: metaText(meta, 'recording_file_id'),
     muted: meta.muted === true,
     on_hold: meta.on_hold === true,
     created_by: o.created_by ?? null,
@@ -374,6 +399,7 @@ export const communicationLogService = {
     const refused = await requestCallTranscript({
       log_id: String(doc._id),
       recording_url: doc.recording_url,
+      recording_file_id: metaText((doc.metadata as Meta | null) ?? {}, 'recording_file_id'),
       mode: metaText((doc.metadata as Meta | null) ?? {}, 'mode'),
       requested_by: doc.created_by ?? '',
       force: true,

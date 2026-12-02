@@ -10,9 +10,10 @@ export const escapeXml = (value: string) =>
     .replaceAll("'", '&apos;');
 
 /**
- * Map a Twilio call/dial status to our CommunicationLog status enum.
+ * Map a carrier call/dial status to our CommunicationLog status enum.
  * Twilio call: queued | ringing | in-progress | completed | busy | no-answer | failed | canceled
  * Dial result: completed | answered | busy | no-answer | failed | canceled
+ * Vobiz adds: cancel (like canceled) | timeout (rang out, like no-answer)
  */
 export function mapTwilioStatus(raw: string): string {
   switch ((raw || '').toLowerCase()) {
@@ -26,9 +27,11 @@ export function mapTwilioStatus(raw: string): string {
     case 'busy':
       return 'BUSY';
     case 'no-answer':
+    case 'timeout':
       return 'NO_ANSWER';
     case 'failed':
     case 'canceled':
+    case 'cancel':
       return 'FAILED';
     case 'queued':
     case 'initiated':

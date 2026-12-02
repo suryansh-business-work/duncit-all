@@ -305,6 +305,10 @@ export const envEntryResolvers = {
       await requireTech(ctx);
       return envEntryTests.twilioCall(args.id, args.to, ctx.user?.id);
     },
+    testEnvVobizCall: async (_p: unknown, args: { id: string; to: string }, ctx: GraphQLContext) => {
+      await requireTech(ctx);
+      return envEntryTests.vobizCall(args.id, args.to, ctx.user?.id);
+    },
     testEnvOpenai: async (_p: unknown, args: { id: string; prompt: string }, ctx: GraphQLContext) => {
       await requireTech(ctx);
       return envEntryTests.openai(args.id, args.prompt, ctx.user?.id);

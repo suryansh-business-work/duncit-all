@@ -8,7 +8,7 @@ import { pipeline } from 'node:stream/promises';
 import { MediaFileModel } from '@modules/platform/uploadedFile/uploadedFile.model';
 import { sha256OfFile } from '@modules/platform/uploadedFile/uploadedFile.store';
 import { signedPrivateUrl } from '@modules/platform/upload/privateMedia';
-import { vpsPathFromFileId, vpsPathFromUrl } from '@modules/platform/upload/vpsMediaStore';
+import { vpsPathFromFileId, vpsPathFromUrl, vpsPrivateNameFromFileId, vpsPrivatePath } from '@modules/platform/upload/vpsMediaStore';
 import { mimeFromFileName } from '@modules/platform/upload/mediaKind';
 import { isTrustedMediaUrl } from '@utils/url';
 import { isObjectIdOrHexString } from 'mongoose';
@@ -107,9 +107,18 @@ const loadUpload: MediaLoader = async (value, destPath, maxBytes) => {
   return { ...described, sizeBytes: bytes };
 };
 
+/** A file in this server's private store, by its `vps-private:` id (a carrier recording we copied in). */
+const loadPrivateFile: MediaLoader = async (value, destPath, maxBytes) => {
+  const name = vpsPrivateNameFromFileId(value);
+  const local = name ? vpsPrivatePath(name) : null;
+  if (!name || !local) throw gone('That recording is not in the private store.');
+  return { fileName: name, mimeType: mimeFromFileName(name), sizeBytes: await copyLocal(local, destPath, maxBytes) };
+};
+
 const loaders = new Map<MediaRefKind, MediaLoader>([
   ['MEDIA_URL', loadTrustedUrl],
   ['UPLOAD', loadUpload],
+  ['PRIVATE_FILE', loadPrivateFile],
 ]);
 
 /** Add a loader for a kind a module stores itself (Intel files, Drive clips, Twilio recordings). */

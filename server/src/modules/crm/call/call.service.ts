@@ -3,38 +3,21 @@ import type { CommsLogEntity } from '@modules/crm/communicationLog/communication
 import { callPromptService } from '@modules/crm/callPrompt/callPrompt.service';
 import { servamService } from '@services/servam/servam.service';
 import { openaiService, type OpenAiChatTurn } from '@services/openai/openai.service';
-import { emitCallStatus } from './call.socket';
 import { audioCache } from './audioCache';
 import { toE164, defaultDialCode, isValidPhone } from './phone';
-import { buildAiPlayGatherTwiml, buildSayHangupTwiml, mapTwilioStatus, isTerminalStatus } from './call.twiml';
+import { buildAiPlayGatherTwiml, buildSayHangupTwiml, isTerminalStatus } from './call.twiml';
 import { resolveAgentNumber, twilioApi, twilioCreds, type TwilioCreds } from './call.config';
+import { errorMessage, invalidContact, refused } from './call.result';
+import { applyCallStatus } from './call.status';
+import { providerOfLog, resolveCallProvider } from './call.provider';
+import { startVobizAiCall, startVobizPortalCall } from './vobiz/vobiz.calls';
+import { reconcileVobiz } from './vobiz/vobiz.lifecycle';
 
-/**
- * Why a call was not placed, for the portal to act on (for example, a
- * "Configure Twilio" link for TWILIO_NOT_CONFIGURED). The message stays the
- * human-readable reason for older clients that only read it.
- */
-export type CallErrorCode =
-  | 'TWILIO_NOT_CONFIGURED'
-  | 'NO_AGENT_NUMBER'
-  | 'INVALID_AGENT_NUMBER'
-  | 'INVALID_CONTACT_NUMBER'
-  | 'PROMPT_MISSING'
-  | 'TWILIO_REJECTED';
+export type { CallErrorCode } from './call.result';
 
 const NOT_CONFIGURED = 'Twilio is not configured. Set the TWILIO account SID, auth token and phone number in the Tech portal.';
 
-const refused = (code: CallErrorCode, message: string) => ({ ok: false, message, log: null, code });
-
-const invalidContact = (to: string) =>
-  refused(
-    'INVALID_CONTACT_NUMBER',
-    `The customer number (${to || 'empty'}) is not a valid phone number. Fix the lead's contact mobile and try again.`
-  );
-
 const twilioMessage = (json: Record<string, unknown>) => (typeof json.message === 'string' ? json.message : '');
-
-const errorMessage = (err: unknown) => (err instanceof Error ? err.message : '');
 
 function statusCallbackEvents(body: URLSearchParams) {
   for (const e of ['initiated', 'ringing', 'answered', 'completed']) body.append('StatusCallbackEvent', e);
@@ -62,7 +45,11 @@ async function dial(creds: TwilioCreds, body: URLSearchParams, logId: string, pl
 const GOODBYE = /\b(bye|goodbye|thank you|thanks|alvida|dhanyavaad|theek hai bye)\b/i;
 
 export const callService = {
-  /** Place an outbound AI call: Twilio dials the customer; /voice/ai drives the Servam chat + voice. */
+  /**
+   * Place an outbound AI call. Through Vobiz it is the real-time agent (a
+   * bidirectional audio stream: streaming STT, model and voice); through
+   * Twilio, /voice/ai drives the turn-by-turn Servam chat + voice.
+   */
   async startAiCall(input: {
     entity_type: CommsLogEntity;
     entity_id: string;
@@ -71,7 +58,11 @@ export const callService = {
     voice?: string | null;
     contact_name?: string | null;
     user_id: string;
+    provider?: string | null;
+    ai_model?: string | null;
+    language?: string | null;
   }) {
+    if ((await resolveCallProvider(input.provider)) === 'VOBIZ') return startVobizAiCall(input);
     const prompt = await callPromptService.resolveContext(input.prompt_id);
     if (!prompt) return refused('PROMPT_MISSING', 'Selected AI prompt is missing or inactive.');
 
@@ -94,6 +85,7 @@ export const callService = {
         mode: 'AI',
         prompt_id: prompt.id,
         voice: input.voice ?? '',
+        ai_model: input.ai_model ?? '',
         user_id: input.user_id,
         from_number: creds.fromNumber,
         ai_history: [],
@@ -125,7 +117,9 @@ export const callService = {
     agent_number?: string | null;
     contact_name?: string | null;
     user_id: string;
+    provider?: string | null;
   }) {
+    if ((await resolveCallProvider(input.provider)) === 'VOBIZ') return startVobizPortalCall(input);
     const creds = await twilioCreds();
     if (!creds) return refused('TWILIO_NOT_CONFIGURED', NOT_CONFIGURED);
     // Predefined Twilio-config agent number (or the agent's profile phone).
@@ -179,6 +173,7 @@ export const callService = {
   async reconcile(logId: string) {
     const log = await communicationLogService.get(logId);
     if (log?.type !== 'CALL') return { ok: false, message: 'Not a call', status: null };
+    if (providerOfLog(await communicationLogService.getMetadata(logId)) === 'VOBIZ') return reconcileVobiz(logId);
     if (isTerminalStatus(log.status)) return { ok: true, message: 'Already ended', status: log.status, terminal: true };
     const sid = log.external_id;
     if (!sid) return { ok: false, message: 'No call id yet', status: log.status };
@@ -220,7 +215,7 @@ export const callService = {
 
     if (input.speech?.trim()) history.push({ role: 'user', content: input.speech.trim() });
     // Brain = OpenAI agent; voice = Servam TTS; carrier = Twilio.
-    const chat = await openaiService.chat({ systemContext: prompt.context, history });
+    const chat = await openaiService.chat({ systemContext: prompt.context, history, model: (meta.ai_model as string | undefined) || undefined });
     // Switched off mid-call: end politely instead of looping "please repeat" for 24 turns.
     if (chat.disabled) return buildSayHangupTwiml('Sorry, our assistant is unavailable right now. We will call you back. Goodbye.');
     const reply = chat.ok && chat.reply ? chat.reply : 'I am sorry, could you please repeat that?';
@@ -233,42 +228,6 @@ export const callService = {
     return buildAiPlayGatherTwiml({ audioUrl, actionUrl, language: prompt.language, hangup });
   },
 
-  /** Apply a Twilio status/dial callback to the log and push it to the agent live. */
-  async applyStatus(input: {
-    log_id: string;
-    user_id: string;
-    twilio_status: string;
-    duration_seconds?: number;
-    recording_url?: string | null;
-    error_message?: string | null;
-    mode?: 'PORTAL' | 'AI';
-  }) {
-    const status = mapTwilioStatus(input.twilio_status);
-    const patch: Parameters<typeof communicationLogService.update>[1] = { status };
-    if (input.duration_seconds != null) patch.duration_seconds = input.duration_seconds;
-    if (input.recording_url) patch.recording_url = input.recording_url;
-    if (input.error_message) patch.error_message = input.error_message;
-    // The first time the lead picks up starts the call clock the portal shows,
-    // including after a reload; later polls of the same status leave it alone.
-    if (status === 'IN_PROGRESS') {
-      const meta = await communicationLogService.getMetadata(input.log_id);
-      if (meta && !meta.answered_at) patch.metadata = { answered_at: new Date().toISOString() };
-    }
-    const updated = await communicationLogService.update(input.log_id, patch);
-    emitCallStatus(input.user_id, {
-      log_id: input.log_id,
-      external_id: updated?.external_id ?? null,
-      entity_type: updated?.entity_type ?? null,
-      entity_id: updated?.entity_id ?? null,
-      status,
-      direction: updated?.direction ?? 'OUTBOUND',
-      duration_seconds: updated?.duration_seconds ?? 0,
-      contact_value: updated?.contact_value ?? null,
-      recording_url: updated?.recording_url ?? null,
-      error_message: updated?.error_message ?? null,
-      answered_at: updated?.answered_at ?? null,
-      mode: input.mode,
-    });
-    return { status, terminal: isTerminalStatus(status), log: updated };
-  },
+  /** Apply a carrier status callback to the log and push it to the agent live (see call.status.ts). */
+  applyStatus: applyCallStatus,
 };

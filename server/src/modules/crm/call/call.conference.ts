@@ -3,6 +3,8 @@ import { logs } from '@observability/log';
 import { emitCallStatus } from './call.socket';
 import { conferenceName, isTerminalStatus } from './call.twiml';
 import { twilioApi, twilioCreds, type TwilioCreds } from './call.config';
+import { providerOfLog } from './call.provider';
+import { endVobizCall } from './vobiz/vobiz.lifecycle';
 
 export const CALL_ACTIONS = ['MUTE', 'UNMUTE', 'HOLD', 'RESUME', 'END'] as const;
 export type CallAction = (typeof CALL_ACTIONS)[number];
@@ -99,6 +101,12 @@ export async function controlCall(logId: string, action: CallAction): Promise<Ca
   const base = { log_id: logId, status: log?.status ?? null, muted: meta.muted === true, on_hold: meta.on_hold === true };
   if (log?.type !== 'CALL') return { ...base, ok: false, message: 'Not a call' };
   if (isTerminalStatus(log.status)) return { ...base, ok: false, message: 'The call has already ended.' };
+  // A Vobiz portal call is a direct bridge, not a conference: it can be ended, not muted or held.
+  if (providerOfLog(meta) === 'VOBIZ') {
+    if (action !== 'END') return { ...base, ok: false, message: 'Mute and hold are not available on Vobiz calls.' };
+    const ok = await endVobizCall(logId);
+    return { ...base, ok, message: ok ? 'Ending the call' : 'Vobiz could not end the call. Try again.' };
+  }
   const creds = await twilioCreds();
   if (!creds) return { ...base, ok: false, message: 'Twilio is not configured.' };
 

@@ -92,6 +92,19 @@ export const communicationLogTypeDefs = gql`
     answered_at: String
     "PORTAL or AI for calls."
     mode: String
+    "TWILIO or VOBIZ: the carrier that placed a portal or AI call; null for emails and calls made on a phone's own SIM."
+    call_provider: String
+    "REALTIME for a streamed AI call (Vobiz); null for the turn-by-turn one."
+    ai_engine: String
+    "The AI model the call's agent spoke with; empty = the default model."
+    ai_model: String
+    "What the carrier billed for the call, once its call record was read."
+    cost_amount: Float
+    cost_currency: String
+    "Billable talk seconds the carrier counted."
+    billed_seconds: Int
+    "Why the call ended, in the carrier's words (e.g. NORMAL_CLEARING)."
+    hangup_cause: String
     muted: Boolean!
     on_hold: Boolean!
     created_by: String

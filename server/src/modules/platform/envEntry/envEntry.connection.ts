@@ -32,6 +32,7 @@ import {
 } from '@modules/platform/cloudflare/cloudflare.gateway';
 import { probeSocialApp } from '@modules/crm/marketing/social/social.probe';
 import { googleOAuthConnection } from './googleOAuth.probe';
+import { vobizConnection } from '@modules/crm/call/vobiz/vobiz.probe';
 import {
   resolveShiprocketBase,
   resolveShiprocketLogin,
@@ -972,6 +973,7 @@ const CONNECTION_CHECKS = {
   SERPER: serperConnection,
   ANTHROPIC: anthropicConnection,
   WHISPER: whisperConnection,
+  VOBIZ: vobizConnection,
 } as const;
 
 export type ConnectionTestable = keyof typeof CONNECTION_CHECKS;

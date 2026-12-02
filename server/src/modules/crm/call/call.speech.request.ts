@@ -18,11 +18,17 @@ export function isTwilioRecording(url: string): boolean {
   }
 }
 
-const refOf = (url: string): SpeechMediaRef => ({ kind: isTwilioRecording(url) ? 'TWILIO' : 'MEDIA_URL', value: url });
+const refOf = (url: string, privateFileId?: string | null): SpeechMediaRef => {
+  // A recording copied into our private store (Vobiz) is read straight off disk.
+  if (privateFileId) return { kind: 'PRIVATE_FILE', value: privateFileId };
+  return { kind: isTwilioRecording(url) ? 'TWILIO' : 'MEDIA_URL', value: url };
+};
 
 export interface CallTranscriptRequest {
   log_id: string;
   recording_url: string;
+  /** `vps-private:<name>` when the recording is in our private store. */
+  recording_file_id?: string | null;
   mode: string | null;
   requested_by: string;
   file_name?: string | null;
@@ -36,7 +42,7 @@ export async function requestCallTranscript(request: CallTranscriptRequest): Pro
     await enqueueTranscription({
       integration: request.mode === DEVICE_MODE ? CRM_DEVICE_CALL : CRM_CALL_RECORDING,
       source_id: request.log_id,
-      media: refOf(request.recording_url),
+      media: refOf(request.recording_url, request.recording_file_id),
       requested_by: request.requested_by,
       file_name: request.file_name ?? undefined,
       mime_type: request.content_type ?? undefined,

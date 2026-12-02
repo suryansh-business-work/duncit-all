@@ -59,6 +59,7 @@ const SDL_CATEGORIES = [
   'APPLE_WALLET',
   'GOOGLE_WALLET',
   'GOOGLE_ANALYTICS',
+  'VOBIZ',
 ];
 
 if (SDL_CATEGORIES.join(',') !== ENV_CATEGORIES.join(',')) {
@@ -112,6 +113,7 @@ export const envEntryTypeDefs = gql`
     APPLE_WALLET
     GOOGLE_WALLET
     GOOGLE_ANALYTICS
+    VOBIZ
   }
 
   type EnvConfigPair {
@@ -387,7 +389,7 @@ export const envEntryTypeDefs = gql`
     entry_id: ID!
     entry_name: String!
     category: EnvCategory!
-    "Which test ran: QUICK, CONNECTION, EMAIL, IMAGEKIT_UPLOAD, PEXELS, TWILIO_CALL, OPENAI, GEMINI, MSG91_SEND."
+    "Which test ran: QUICK, CONNECTION, EMAIL, IMAGEKIT_UPLOAD, PEXELS, TWILIO_CALL, VOBIZ_CALL, OPENAI, GEMINI, MSG91_SEND."
     kind: String!
     ok: Boolean!
     message: String!
@@ -484,6 +486,8 @@ export const envEntryTypeDefs = gql`
     testEnvImagekitUpload(id: ID!, fileBase64: String!, fileName: String!): EnvTestRichResult!
     testEnvPexels(id: ID!, query: String!): EnvTestRichResult!
     testEnvTwilioCall(id: ID!, to: String!): EnvTestRichResult!
+    "Place a real Vobiz test call from this entry's caller ID to the number given."
+    testEnvVobizCall(id: ID!, to: String!): EnvTestRichResult!
     testEnvOpenai(id: ID!, prompt: String!): EnvTestRichResult!
     testEnvGemini(id: ID!, prompt: String!): EnvTestRichResult!
     """

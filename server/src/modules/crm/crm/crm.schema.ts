@@ -602,6 +602,12 @@ export const crmTypeDefs = gql`
     ECOMM_LEAD
   }
 
+  "A calling carrier set up in the Tech portal."
+  enum CallProvider {
+    TWILIO
+    VOBIZ
+  }
+
   "Result of placing a CRM call (AI or portal/agent-bridge)."
   type CrmAiCallResult {
     ok: Boolean!
@@ -609,7 +615,7 @@ export const crmTypeDefs = gql`
     log_id: ID
     external_id: String
     status: String
-    "Why the call was not placed (e.g. TWILIO_NOT_CONFIGURED), for the portal to act on."
+    "Why the call was not placed (e.g. TWILIO_NOT_CONFIGURED, VOBIZ_NOT_CONFIGURED), for the portal to act on."
     code: String
   }
 
@@ -744,7 +750,7 @@ export const crmTypeDefs = gql`
       attachments: [CrmEmailAssetInput!]
     ): LeadContactActionResult!
     callEcommLeadContact(id: ID!, contact_number: String!, provider_id: ID): LeadContactActionResult!
-    "Place an outbound AI call (Servam-driven) using a Static Content prompt and Servam voice."
+    "Place an outbound AI call using a Static Content prompt and a Servam voice. Through Vobiz the agent talks in real time (streaming speech-to-text, model and voice); through Twilio it is turn by turn."
     startCrmAiCall(
       "Older clients: venue, host or ecomm. Send entity_type instead, which covers every lead kind."
       entity: CrmAiEntity
@@ -755,8 +761,14 @@ export const crmTypeDefs = gql`
       prompt_id: ID!
       voice: String
       contact_name: String
+      "TWILIO or VOBIZ; the default carrier (crmCallSetup.provider) when omitted."
+      provider: CallProvider
+      "The AI model the agent speaks with; the default chat model when omitted or empty."
+      ai_model: String
+      "BCP-47 language the agent listens and speaks in; the script's own language when omitted."
+      language: String
     ): CrmAiCallResult!
-    "Place a portal call: Twilio dials the lead, then rings the agent leg (agent_number, else the user's profile phone) into the same conference."
+    "Place a portal call: the carrier dials the lead, then rings the agent leg (agent_number, else the configured agent number or the user's profile phone) and bridges them."
     startCrmPortalCall(
       "Older clients: venue, host or ecomm. Send entity_type instead, which covers every lead kind."
       entity: CrmAiEntity
@@ -766,8 +778,10 @@ export const crmTypeDefs = gql`
       contact_number: String!
       agent_number: String
       contact_name: String
+      "TWILIO or VOBIZ; the default carrier (crmCallSetup.provider) when omitted."
+      provider: CallProvider
     ): CrmAiCallResult!
-    "Re-sync a non-terminal call's status from Twilio (fallback when the async callback is missed)."
+    "Re-sync a non-terminal call's status from its carrier (fallback when the async callback is missed)."
     reconcileCrmCall(log_id: ID!): CrmAiCallResult!
     aiParseCrmLead(entity: CrmAiEntity!, text: String!): String!
     "Extract multiple leads from text — returns JSON { records: [...] }."

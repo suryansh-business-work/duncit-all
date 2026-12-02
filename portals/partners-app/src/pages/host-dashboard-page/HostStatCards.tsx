@@ -1,5 +1,5 @@
 import { Grid } from '@mui/material';
-import { StatCard } from '@duncit/ui';
+import { SeeMoreFold, StatCard } from '@duncit/ui';
 import { formatMoney } from '@duncit/utils';
 import type { HostEarningsSummary, HostStatusCounts } from './queries';
 import { useTranslation } from '@duncit/shell';
@@ -13,6 +13,9 @@ interface CardDef {
   value: string;
 }
 
+/** The four the dashboard leads with: earnings, this month, pending payout, upcoming pods. */
+const KEY_CARDS: ReadonlySet<string> = new Set(['lifetime', 'this_month', 'pending', 'upcoming']);
+
 interface Props {
   earnings: HostEarningsSummary;
   counts: HostStatusCounts;
@@ -24,7 +27,8 @@ interface Props {
  *
  * The money tiles come from the host earnings summary and the pod tiles from
  * hostInsights, which is the same pair the native screen reads — a host who
- * checks both surfaces must not find two different answers.
+ * checks both surfaces must not find two different answers. Four lead; total
+ * and completed pods open under "See more", like the venue dashboard.
  */
 export default function HostStatCards({ earnings, counts, loading }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -66,17 +70,10 @@ export default function HostStatCards({ earnings, counts, loading }: Readonly<Pr
     },
   ];
 
-  return (
+  const grid = (shown: CardDef[]) => (
     <Grid container spacing={2}>
-      {cards.map((card) => (
-        <Grid
-          key={card.key}
-          size={{
-            xs: 12,
-            sm: 6,
-            md: 4,
-            lg: 2
-          }}>
+      {shown.map((card) => (
+        <Grid key={card.key} size={{ xs: 12, sm: 6, md: 3 }}>
           <StatCard
             testId={`host-stat-${card.key}`}
             label={card.label}
@@ -93,5 +90,16 @@ export default function HostStatCards({ earnings, counts, loading }: Readonly<Pr
         </Grid>
       ))}
     </Grid>
+  );
+
+  return (
+    <SeeMoreFold
+      more={grid(cards.filter((card) => !KEY_CARDS.has(card.key)))}
+      moreLabel={t('studioMenu.seeMore')}
+      lessLabel={t('studioMenu.seeLess')}
+      testId="host-stat-more-toggle"
+    >
+      {grid(cards.filter((card) => KEY_CARDS.has(card.key)))}
+    </SeeMoreFold>
   );
 }

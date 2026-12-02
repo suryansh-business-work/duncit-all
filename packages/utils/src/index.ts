@@ -1522,9 +1522,11 @@ export {
 } from './studio-search';
 export {
   emptyVenueOwnerStats,
+  splitVenueOwnerStatTiles,
   venueOwnerStatTiles,
   type VenueOwnerStatKey,
   type VenueOwnerStatKind,
+  type VenueOwnerStatSplit,
   type VenueOwnerStatTile,
   type VenueOwnerStats,
 } from './venue-dashboard';
@@ -1569,6 +1571,7 @@ export {
 export {
   DEFAULT_CLUB_ADMIN_RANGE,
   clubAdminKpiGroups,
+  splitClubAdminKpiGroups,
   clubAdminKpiValue,
   clubAdminRangeFrom,
   clubAdminRanges,
@@ -1584,6 +1587,7 @@ export {
   type ClubAdminKpiCard,
   type ClubAdminKpiCardKey,
   type ClubAdminKpiGroup,
+  type ClubAdminKpiGroupSplit,
   type ClubAdminKpiGroupKey,
   type ClubAdminKpiKind,
   type ClubAdminKpis,

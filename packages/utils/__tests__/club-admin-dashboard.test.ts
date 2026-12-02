@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_CLUB_ADMIN_RANGE,
   clubAdminKpiGroups,
+  splitClubAdminKpiGroups,
   clubAdminKpiValue,
   clubAdminRangeFrom,
   clubAdminRanges,
@@ -34,6 +35,20 @@ const KPIS: ClubAdminKpis = {
   total_revenue: 186_500,
   currency_symbol: '₹',
 };
+
+describe('splitClubAdminKpiGroups', () => {
+  it('leads with the four Overview cards and folds the other three groups, in order', () => {
+    const { key, more } = splitClubAdminKpiGroups(KPIS);
+    expect(key.map((group) => group.key)).toEqual(['overview']);
+    expect(key[0].cards.map((card) => card.key)).toEqual(['assigned_clubs', 'total_pods', 'upcoming_pods', 'completed_pods']);
+    expect(more.map((group) => group.key)).toEqual(['engagement', 'community', 'revenue']);
+  });
+
+  it('carries every card and its figure over unchanged', () => {
+    const { key, more } = splitClubAdminKpiGroups(KPIS);
+    expect([...key, ...more]).toEqual(clubAdminKpiGroups(KPIS));
+  });
+});
 
 describe('clubAdminKpiGroups', () => {
   it('draws four groups of fourteen cards in the console order', () => {

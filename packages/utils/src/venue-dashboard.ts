@@ -67,3 +67,26 @@ const TILES: ReadonlyArray<Pick<VenueOwnerStatTile, 'key' | 'kind'>> = [
 export function venueOwnerStatTiles(stats: VenueOwnerStats): VenueOwnerStatTile[] {
   return TILES.map(({ key, kind }) => ({ key, kind, value: stats[key] }));
 }
+
+/** The four figures a dashboard leads with: earnings, upcoming bookings, requests waiting on the owner. */
+const KEY_TILES: ReadonlySet<VenueOwnerStatKey> = new Set<VenueOwnerStatKey>([
+  'potential_earning',
+  'booked_earning',
+  'upcoming_slots',
+  'pending_requests',
+]);
+
+/** The tiles split for a dashboard: `key` always shows, `more` opens under "See more". */
+export interface VenueOwnerStatSplit {
+  key: VenueOwnerStatTile[];
+  more: VenueOwnerStatTile[];
+}
+
+/** `venueOwnerStatTiles`, split into the four key tiles and the rest, each half in tile order. */
+export function splitVenueOwnerStatTiles(stats: VenueOwnerStats): VenueOwnerStatSplit {
+  const tiles = venueOwnerStatTiles(stats);
+  return {
+    key: tiles.filter((tile) => KEY_TILES.has(tile.key)),
+    more: tiles.filter((tile) => !KEY_TILES.has(tile.key)),
+  };
+}

@@ -176,6 +176,24 @@ export function clubAdminKpiGroups(kpis: ClubAdminKpis): ClubAdminKpiGroup[] {
   }));
 }
 
+/** The groups split for a dashboard: Overview always shows, the other three open under "See more". */
+export interface ClubAdminKpiGroupSplit {
+  key: ClubAdminKpiGroup[];
+  more: ClubAdminKpiGroup[];
+}
+
+/** The group a club dashboard leads with — its four headline cards. */
+const KEY_GROUP: ClubAdminKpiGroupKey = 'overview';
+
+/** `clubAdminKpiGroups`, split into the Overview group and the rest, each in console order. */
+export function splitClubAdminKpiGroups(kpis: ClubAdminKpis): ClubAdminKpiGroupSplit {
+  const groups = clubAdminKpiGroups(kpis);
+  return {
+    key: groups.filter((group) => group.key === KEY_GROUP),
+    more: groups.filter((group) => group.key !== KEY_GROUP),
+  };
+}
+
 const COUNT_FORMAT = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 
 /** A whole number with en-IN grouping: 125000 → "1,25,000". */

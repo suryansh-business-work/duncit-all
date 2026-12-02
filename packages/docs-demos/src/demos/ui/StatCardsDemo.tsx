@@ -2,7 +2,7 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import PaymentsIcon from '@mui/icons-material/Payments';
 import StorageIcon from '@mui/icons-material/Storage';
 import { Stack } from '@mui/material';
-import { StatCard } from '@duncit/ui';
+import { SeeMoreFold, StatCard } from '@duncit/ui';
 import { formatMoney } from '@duncit/utils';
 
 export interface TilesMock {
@@ -10,6 +10,28 @@ export interface TilesMock {
   disk_total_gb: number;
   pods_completed: number;
   host_payouts: number;
+}
+
+export interface FoldMock {
+  key_tiles: { label: string; value: string }[];
+  more_tiles: { label: string; value: string }[];
+}
+
+const tileRow = (tiles: FoldMock['key_tiles']) => (
+  <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 2 }}>
+    {tiles.map((tile) => (
+      <StatCard key={tile.label} label={tile.label} value={tile.value} sx={{ flex: '1 1 160px' }} />
+    ))}
+  </Stack>
+);
+
+/** Four key tiles, the rest under "See more" — what the `see-more-fold` demo renders. */
+export function SeeMoreFoldDemo({ mock }: Readonly<{ mock: FoldMock }>) {
+  return (
+    <SeeMoreFold more={tileRow(mock.more_tiles)} moreLabel="See more" lessLabel="See less" testId="demo-see-more">
+      {tileRow(mock.key_tiles)}
+    </SeeMoreFold>
+  );
 }
 
 /** One tile per layout — what the `stat-cards` demo renders. */

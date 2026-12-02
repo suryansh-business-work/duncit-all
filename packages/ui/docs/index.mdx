@@ -35,6 +35,7 @@ exports:
   - 'VenueBillSummary'
   - 'VenueBillSummaryProps'
   - 'StatCard'
+  - 'SeeMoreFold'
   - 'usageColor'
   - 'StatusChip'
   - 'STATUS_CHIP_COLORS'
@@ -321,6 +322,21 @@ render(<LanguageSelect showSingle value="en" options={[{ code: 'en', label: 'Eng
 | `onClick` | `() => void` | no | — | Wraps the body in a clickable `CardActionArea`. |
 | `cardVariant` | `'outlined' \| 'elevation'` | no | `'outlined'` | MUI `Card` variant. |
 | `sx` / `contentSx` / `headerSx` / `labelSx` / `valueSx` / `hintSx` | `SxProps<Theme>` | no | — | Slot-level style overrides, merged via `mergeSx`. |
+
+### `SeeMoreFold`
+
+A dashboard's four key tiles, with the rest folded under a "See more" toggle. The fold stays
+mounted while closed (MUI `Collapse`), and the toggle carries `aria-expanded` and
+`aria-controls`. Used by the venue, host and club dashboards in Partners and mWeb; the
+native app draws the same fold in Tamagui.
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `children` | `ReactNode` | yes | — | What always shows. |
+| `more` | `ReactNode` | yes | — | What opens under the toggle. |
+| `moreLabel` / `lessLabel` | `string` | yes | — | The toggle's words, from the caller's bundle (`studioMenu.seeMore` / `seeLess`). |
+| `testId` | `string` | yes | — | The toggle's `data-testid`. |
+| `spacing` | `number` | no | `1.5` | MUI spacing between the parts. |
 
 ### `StatusChip`
 

@@ -17,7 +17,7 @@ import {
 import { formatMoney } from '@duncit/utils';
 import { defineDemo, defineDemos } from '../types';
 // Each rendered demo's component and mock shape live beside this file.
-import { StatCardsDemo, type TilesMock } from './ui/StatCardsDemo';
+import { SeeMoreFoldDemo, StatCardsDemo, type FoldMock, type TilesMock } from './ui/StatCardsDemo';
 import { RowsAndChipsDemo, type RowsMock } from './ui/RowsAndChipsDemo';
 import { SpotsDemo, type SpotsMock } from './ui/SpotsDemo';
 import { cartControlDemo } from './ui/CartControlDemo';
@@ -65,6 +65,25 @@ export default defineDemos('ui', [
     note: 'One tile per layout, with the numbers a real dashboard shows. Edit the mock to see the percent ring move.',
     mock: { disk_used_gb: 205, disk_total_gb: 250, pods_completed: 1284, host_payouts: 482150 },
     render: (mock) => <StatCardsDemo mock={mock} />,
+  }),
+
+  defineDemo<FoldMock>({
+    id: 'see-more-fold',
+    title: 'SeeMoreFold — four key tiles, the rest under "See more"',
+    note: 'The venue, host and club dashboards lead with four figures and fold the rest. Move a tile from more_tiles to key_tiles to see it leave the fold; the toggle says whether it is open to a screen reader too.',
+    mock: {
+      key_tiles: [
+        { label: 'Potential earning', value: '₹86,500' },
+        { label: 'Booked earning', value: '₹31,200' },
+        { label: 'Upcoming slots', value: '18' },
+        { label: 'Pending requests', value: '3' },
+      ],
+      more_tiles: [
+        { label: 'Booked slots', value: '7' },
+        { label: 'Total capacity', value: '140' },
+      ],
+    },
+    render: (mock) => <SeeMoreFoldDemo mock={mock} />,
   }),
 
   defineDemo<RowsMock>({

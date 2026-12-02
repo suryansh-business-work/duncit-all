@@ -5,8 +5,8 @@
  * back headers, query guard trio and the debounced-value hook that every
  * portal used to hand-roll.
  */
-export { StatCard, usageColor } from './stat-card';
-export type { StatCardBarColor, StatCardIconBox, StatCardLayout, StatCardProps } from './stat-card';
+export { SeeMoreFold, StatCard, usageColor } from './stat-card';
+export type { SeeMoreFoldProps, StatCardBarColor, StatCardIconBox, StatCardLayout, StatCardProps } from './stat-card';
 export { STATUS_CHIP_COLORS, StatusChip } from './StatusChip';
 export type { StatusChipColor, StatusChipProps, StatusColorMap } from './StatusChip';
 export { ChipList } from './ChipList';

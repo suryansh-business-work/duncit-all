@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { Stack } from '@mui/material';
-import { StatCard } from '@duncit/ui';
+import { SeeMoreFold, StatCard } from '@duncit/ui';
 import {
   clubAdminGroupHeadings,
-  clubAdminKpiGroups,
   clubAdminKpiLabels,
   clubAdminKpiValue,
+  splitClubAdminKpiGroups,
+  type ClubAdminKpiGroup,
   type ClubAdminKpis,
 } from '@duncit/utils';
 import SectionHeader from '../../components/SectionHeader';
@@ -22,7 +23,8 @@ const VALUE_SIZE = { lg: '1.5rem', md: '1.25rem' } as const;
 
 /**
  * The four titled groups of figures, two tiles to a row: a muted label over a
- * big number. Which figures, in what order and how each is written are
+ * big number. Overview leads; the other three open under "See more". Which
+ * figures, in what order, which lead and how each is written are
  * `@duncit/utils`' answer, so the Partners console and the native app draw the
  * same dashboard (rule 27).
  */
@@ -30,10 +32,11 @@ export default function DashboardKpiGroups({ kpis, loading }: Readonly<Props>) {
   const { t } = useTranslation();
   const labels = useMemo(() => clubAdminKpiLabels(t), [t]);
   const headings = useMemo(() => clubAdminGroupHeadings(t), [t]);
+  const { key, more } = splitClubAdminKpiGroups(kpis);
 
-  return (
-    <Stack data-testid="dashboard-kpi-groups" spacing={3}>
-      {clubAdminKpiGroups(kpis).map((group) => (
+  const blocks = (groups: ClubAdminKpiGroup[]) => (
+    <Stack spacing={3}>
+      {groups.map((group) => (
         <Stack key={group.key} data-testid={`dashboard-kpi-group-${group.key}`} spacing={1.5}>
           <SectionHeader testId={`dashboard-kpi-group-${group.key}-header`} title={headings[group.key]} />
           <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
@@ -58,6 +61,20 @@ export default function DashboardKpiGroups({ kpis, loading }: Readonly<Props>) {
           </Stack>
         </Stack>
       ))}
+    </Stack>
+  );
+
+  return (
+    <Stack data-testid="dashboard-kpi-groups">
+      <SeeMoreFold
+        spacing={3}
+        more={blocks(more)}
+        moreLabel={t('studioMenu.seeMore')}
+        lessLabel={t('studioMenu.seeLess')}
+        testId="dashboard-kpi-more"
+      >
+        {blocks(key)}
+      </SeeMoreFold>
     </Stack>
   );
 }

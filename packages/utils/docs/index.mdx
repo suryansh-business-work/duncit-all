@@ -519,6 +519,7 @@ exports:
   - 'tabCounts'
   - 'TAB_ORDER'
   - 'venueOwnerStatTiles'
+  - 'splitVenueOwnerStatTiles'
   - 'emptyVenueOwnerStats'
   - 'venueImages'
   - 'mwebAutoPodLabels'
@@ -694,6 +695,7 @@ exports:
   - 'POD_AUDIT_SOURCE_ORDER'
   - 'POD_AUDIT_RISK_ORDER'
   - 'clubAdminKpiGroups'
+  - 'splitClubAdminKpiGroups'
   - 'clubAdminKpiValue'
   - 'clubAdminRanges'
   - 'clubAdminRangeFrom'
@@ -2282,6 +2284,11 @@ venueOwnerStatTiles({ ...emptyVenueOwnerStats, potential_earning: 86_500, booked
 // ]
 ```
 
+A dashboard leads with four of them — potential and booked earnings, upcoming slots and
+pending requests — and keeps booked slots and total capacity under "See more".
+`splitVenueOwnerStatTiles(stats)` answers `{ key, more }`, each half in tile order, so the
+three surfaces fold the same two tiles away.
+
 ### Club Admin — `pod-row-status`, `pod-audit`, `club-admin-dashboard` + `club-admin-copy`
 
 A club admin's dashboard, the status chip on their pod rows and the AI-monitored audit
@@ -2306,6 +2313,7 @@ Nothing here touches React or a date library.
 | `podAudit*Options` | `(t) => StatusOption[]` | The three filter selects, in `POD_AUDIT_*_ORDER` — risk lists the verdicts before `PENDING`. |
 | `POD_AUDIT_ACTION_COLORS` / `POD_AUDIT_RISK_COLORS` | | Tones for the action and risk chips. |
 | `clubAdminKpiGroups` | `(kpis) => ClubAdminKpiGroup[]` | Four groups, fourteen cards, in the console's order, each marked `count` / `money` / `percent` / `rating`; the rating card carries `count` (how many ratings). |
+| `splitClubAdminKpiGroups` | `(kpis) => { key, more }` | The same groups split for a dashboard: Overview's four cards always show, Engagement, Community and Revenue open under "See more" — on all three surfaces. |
 | `clubAdminKpiValue` | `(card, symbol) => string` | The figure written the console's way: `1,284`, `₹1,86,500`, `75%`, `4.4 (97)`. |
 | `formatCount` / `formatPercent` / `formatRating` | | The three formatters behind it; money is `formatMoney`. |
 | `clubAdminRanges` / `clubAdminRangeFrom` | `[{ value, from(now) }]` / `(range, now?) => string \| null` | The range select's rows and the `from` boundary `clubAdminDashboard` takes for each — `30d`, `month`, `12m` as ISO, `all` as null. |

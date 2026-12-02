@@ -18,6 +18,7 @@ import {
   venueCancelSuccessMessage,
   tabCounts,
   venueOwnerStatTiles,
+  splitVenueOwnerStatTiles,
   formatMoney,
 } from '@duncit/utils';
 import { defineDemo, type PackageDemo } from '../../types';
@@ -115,7 +116,7 @@ export const venuesDemos: PackageDemo[] = [
     id: 'venue-dashboard',
     title: 'The six tiles on a venue owner’s dashboard',
     note:
-      'The tiles come back in the order every surface draws them, each marked money or count so INR formatting is never guessed per app. Change total_venues and nothing moves: the venue counts are the scope of the figures, not a figure, and are never tiled.',
+      'The tiles come back in the order every surface draws them, each marked money or count so INR formatting is never guessed per app. Change total_venues and nothing moves: the venue counts are the scope of the figures, not a figure, and are never tiled. Every surface leads with the four key tiles and folds the other two under "See more".',
     mock: {
       stats: {
         total_venues: 2,
@@ -133,6 +134,8 @@ export const venuesDemos: PackageDemo[] = [
       'Money tiles, formatted': venueOwnerStatTiles(mock.stats)
         .filter((tile) => tile.kind === 'money')
         .map((tile) => `${tile.key}: ${formatMoney(tile.value)}`),
+      'Always shown': splitVenueOwnerStatTiles(mock.stats).key.map((tile) => tile.key),
+      'Under "See more"': splitVenueOwnerStatTiles(mock.stats).more.map((tile) => tile.key),
     }),
   }),
 ];

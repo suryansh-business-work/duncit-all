@@ -127,9 +127,26 @@ export interface WaClient {
   messageMedia(id: string, chatId: string, messageId: string): Promise<{ mime_type: string; base64: string }>;
   sendText(id: string, chatId: string, text: string): Promise<GatewaySent | null>;
   sendMedia(id: string, kind: 'image' | 'video' | 'audio' | 'document', input: GatewayMediaInput): Promise<GatewaySent | null>;
+  /** Group administration. Participants are WhatsApp ids (`<digits>@c.us`); each call acts on WhatsApp itself. */
+  createGroup(id: string, name: string, participants: string[]): Promise<GatewayGroupDetail | null>;
+  addParticipants(id: string, groupId: string, participants: string[]): Promise<unknown>;
+  removeParticipants(id: string, groupId: string, participants: string[]): Promise<unknown>;
+  promoteParticipants(id: string, groupId: string, participants: string[]): Promise<unknown>;
+  demoteParticipants(id: string, groupId: string, participants: string[]): Promise<unknown>;
+  setGroupSubject(id: string, groupId: string, subject: string): Promise<unknown>;
+  setGroupDescription(id: string, groupId: string, description: string): Promise<unknown>;
+  setGroupPicture(id: string, groupId: string, url: string): Promise<unknown>;
+  groupInviteLink(id: string, groupId: string): Promise<GatewayInvite | null>;
+  revokeGroupInvite(id: string, groupId: string): Promise<GatewayInvite | null>;
 }
 
-type Method = 'GET' | 'POST' | 'DELETE';
+/** What the gateway answers for a group's invite. */
+export interface GatewayInvite {
+  inviteCode?: string;
+  inviteLink?: string;
+}
+
+type Method = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
 /** The gateway pages group/contact lists at 1000 rows; keep reading until a short page. */
 const LIST_PAGE_SIZE = 1000;
@@ -312,6 +329,16 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
     messageMedia: (id, chatId, messageId) => reqMedia(`/sessions/${id}/messages/${chat(chatId)}/${chat(messageId)}/media`),
     sendText: (id, chatId, text) => req<GatewaySent>('POST', `/sessions/${id}/messages/send-text`, { chatId, text }),
     sendMedia: (id, kind, input) => req<GatewaySent>('POST', `/sessions/${id}/messages/send-${kind}`, input),
+    createGroup: (id, name, participants) => req<GatewayGroupDetail>('POST', `/sessions/${id}/groups`, { name, participants }),
+    addParticipants: (id, groupId, participants) => req('POST', `/sessions/${id}/groups/${chat(groupId)}/participants`, { participants }),
+    removeParticipants: (id, groupId, participants) => req('DELETE', `/sessions/${id}/groups/${chat(groupId)}/participants`, { participants }),
+    promoteParticipants: (id, groupId, participants) => req('POST', `/sessions/${id}/groups/${chat(groupId)}/participants/promote`, { participants }),
+    demoteParticipants: (id, groupId, participants) => req('POST', `/sessions/${id}/groups/${chat(groupId)}/participants/demote`, { participants }),
+    setGroupSubject: (id, groupId, subject) => req('PUT', `/sessions/${id}/groups/${chat(groupId)}/subject`, { subject }),
+    setGroupDescription: (id, groupId, description) => req('PUT', `/sessions/${id}/groups/${chat(groupId)}/description`, { description }),
+    setGroupPicture: (id, groupId, url) => req('PUT', `/sessions/${id}/groups/${chat(groupId)}/picture`, { url }),
+    groupInviteLink: (id, groupId) => req<GatewayInvite>('GET', `/sessions/${id}/groups/${chat(groupId)}/invite-code`),
+    revokeGroupInvite: (id, groupId) => req<GatewayInvite>('POST', `/sessions/${id}/groups/${chat(groupId)}/invite-code/revoke`),
   };
 }
 

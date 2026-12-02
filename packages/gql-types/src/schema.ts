@@ -28106,6 +28106,8 @@ export type Mutation = {
   waAddAccount: WaConnection;
   /** Turn the picked extracted contacts into leads. Numbers already in the leads are updated, never duplicated. */
   waAddContactsToLeads: WaAddLeadsResult;
+  /** Add people to a group. */
+  waAddGroupMembers: Scalars['Boolean']['output'];
   /** Turn a sentence into a lead filter. */
   waAiFilter: WaAiFilter;
   /** AI's reading of one lead's messages: what they want and what to do next. */
@@ -28130,6 +28132,8 @@ export type Mutation = {
   waConnect: WaConnection;
   /** Prepare a bulk send to the selected leads; start: true begins sending within the limits. */
   waCreateBroadcast: WaBroadcast;
+  /** Create a WhatsApp group from a linked number with these people in it. */
+  waCreateGroup: WaCreatedGroup;
   /** Manually create (or upsert) a single user lead. */
   waCreateUserLead: WaUserLead;
   /** Delete a lead list; its leads stay. */
@@ -28144,6 +28148,8 @@ export type Mutation = {
   waDeleteUserLead: Scalars['Boolean']['output'];
   /** Bulk-delete user leads by id; returns the number removed. */
   waDeleteUserLeads: Scalars['Int']['output'];
+  /** Take admin away from members. */
+  waDemoteGroupAdmins: Scalars['Boolean']['output'];
   /** Stop an account's session; nothing is sent or read with it until it is connected again. The number stays linked. */
   waDisconnect: WaConnection;
   /** Explain a gateway log in plain words, with the steps to fix it. */
@@ -28162,8 +28168,18 @@ export type Mutation = {
   waPairingCode: Scalars['String']['output'];
   /** Pause every running bulk send; returns how many were paused. */
   waPauseAllBroadcasts: Scalars['Int']['output'];
+  /** Post into a group from a linked number. Recorded in the WhatsApp communication log. */
+  waPostToGroup?: Maybe<WhatsappCommunication>;
+  /** Make members group admins. */
+  waPromoteGroupAdmins: Scalars['Boolean']['output'];
   /** Synchronous pull of latest communities/groups/contacts into the cache. */
   waRefresh: WaSyncResult;
+  /** Take people out of a group. */
+  waRemoveGroupMembers: Scalars['Boolean']['output'];
+  /** Rename a group. */
+  waRenameGroup: Scalars['Boolean']['output'];
+  /** Reset a group's invite link: the old one stops working. Answers the new link. */
+  waResetGroupInviteLink: Scalars['String']['output'];
   /** Mark gateway logs as handled; returns how many were open. */
   waResolveGatewayLogs: Scalars['Int']['output'];
   /** Ask WhatsApp for the numbers of contacts that hide them; returns how many were found. */
@@ -28181,6 +28197,10 @@ export type Mutation = {
   waSendMessage: WaLeadMessage;
   /** Start, pause, resume or cancel a bulk send. START and RESUME send real messages. */
   waSetBroadcastStatus: WaBroadcast;
+  /** Change a group's description. */
+  waSetGroupDescription: Scalars['Boolean']['output'];
+  /** Change a group's picture. */
+  waSetGroupPicture: Scalars['Boolean']['output'];
   /** Tag groups or leads with AI in the background; poll waAiJob. */
   waStartAiTagging: WaAiJob;
   /** Start a non-blocking background extraction; poll waExtraction for progress. No lead is created by it. */
@@ -37571,6 +37591,11 @@ export type MutationWaAddContactsToLeadsArgs = {
 };
 
 
+export type MutationWaAddGroupMembersArgs = {
+  input: WaGroupMembersInput;
+};
+
+
 export type MutationWaAiFilterArgs = {
   prompt: Scalars['String']['input'];
 };
@@ -37612,6 +37637,11 @@ export type MutationWaCreateBroadcastArgs = {
 };
 
 
+export type MutationWaCreateGroupArgs = {
+  input: WaCreateGroupInput;
+};
+
+
 export type MutationWaCreateUserLeadArgs = {
   input: WaCreateUserLeadInput;
 };
@@ -37635,6 +37665,11 @@ export type MutationWaDeleteUserLeadArgs = {
 
 export type MutationWaDeleteUserLeadsArgs = {
   ids: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationWaDemoteGroupAdminsArgs = {
+  input: WaGroupMembersInput;
 };
 
 
@@ -37670,6 +37705,31 @@ export type MutationWaPairingCodeArgs = {
 };
 
 
+export type MutationWaPostToGroupArgs = {
+  input: WaGroupPostInput;
+};
+
+
+export type MutationWaPromoteGroupAdminsArgs = {
+  input: WaGroupMembersInput;
+};
+
+
+export type MutationWaRemoveGroupMembersArgs = {
+  input: WaGroupMembersInput;
+};
+
+
+export type MutationWaRenameGroupArgs = {
+  input: WaGroupTextInput;
+};
+
+
+export type MutationWaResetGroupInviteLinkArgs = {
+  input: WaGroupRefInput;
+};
+
+
 export type MutationWaResolveGatewayLogsArgs = {
   ids: Array<Scalars['ID']['input']>;
   note?: InputMaybe<Scalars['String']['input']>;
@@ -37700,6 +37760,16 @@ export type MutationWaSendMessageArgs = {
 export type MutationWaSetBroadcastStatusArgs = {
   action: Scalars['String']['input'];
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationWaSetGroupDescriptionArgs = {
+  input: WaGroupTextInput;
+};
+
+
+export type MutationWaSetGroupPictureArgs = {
+  input: WaGroupPictureInput;
 };
 
 
@@ -48597,6 +48667,10 @@ export type Query = {
   waExtraction?: Maybe<WaExtraction>;
   /** What went wrong on the gateway, the session and the sends, with what to do about each; the is_open filter picks those not handled yet. */
   waGatewayLogs: WaGatewayLogPage;
+  /** The latest messages of a group (at most 100), read from the linked account. */
+  waGroupHistory: Array<WaGroupMessage>;
+  /** The group's current invite link. Anyone with it can join, so share it with care. */
+  waGroupInviteLink: Scalars['String']['output'];
   /** Live-fetch a group's members. Nothing becomes a lead until it is picked (waAddContactsToLeads). */
   waGroupMembers: Array<WaMember>;
   /** Cached groups (paginated, searchable, filterable by community). */
@@ -54897,6 +54971,17 @@ export type QueryWaExportUserLeadsArgs = {
 
 export type QueryWaGatewayLogsArgs = {
   input?: InputMaybe<WaPageInput>;
+};
+
+
+export type QueryWaGroupHistoryArgs = {
+  input: WaGroupRefInput;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryWaGroupInviteLinkArgs = {
+  input: WaGroupRefInput;
 };
 
 
@@ -73724,10 +73809,24 @@ export type WaContactPage = {
   total: Scalars['Int']['output'];
 };
 
+export type WaCreateGroupInput = {
+  /** WaConnection key of the linked number that creates and owns it. */
+  account_key: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  /** Numbers with country code, digits only. */
+  phones: Array<Scalars['String']['input']>;
+};
+
 export type WaCreateUserLeadInput = {
   name?: InputMaybe<Scalars['String']['input']>;
   phone: Scalars['String']['input'];
   source_account?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WaCreatedGroup = {
+  __typename?: 'WaCreatedGroup';
+  group_jid: Scalars['String']['output'];
+  name: Scalars['String']['output'];
 };
 
 /** What WhatsApp cost and reached over a window. Every figure uses the rate each send froze. */
@@ -73909,12 +74008,57 @@ export type WaGroup = {
   visible_members: Scalars['Int']['output'];
 };
 
+export type WaGroupMembersInput = {
+  account_key: Scalars['String']['input'];
+  group_jid: Scalars['String']['input'];
+  phones: Array<Scalars['String']['input']>;
+};
+
+/** One message of a group as the linked account sees it. */
+export type WaGroupMessage = {
+  __typename?: 'WaGroupMessage';
+  author: Scalars['String']['output'];
+  author_name: Scalars['String']['output'];
+  from_me: Scalars['Boolean']['output'];
+  has_media: Scalars['Boolean']['output'];
+  id: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  sent_at?: Maybe<Scalars['String']['output']>;
+  text: Scalars['String']['output'];
+};
+
 export type WaGroupPage = {
   __typename?: 'WaGroupPage';
   items: Array<WaGroup>;
   page: Scalars['Int']['output'];
   page_size: Scalars['Int']['output'];
   total: Scalars['Int']['output'];
+};
+
+export type WaGroupPictureInput = {
+  account_key: Scalars['String']['input'];
+  group_jid: Scalars['String']['input'];
+  /** An https image address. */
+  url: Scalars['String']['input'];
+};
+
+export type WaGroupPostInput = {
+  account_key: Scalars['String']['input'];
+  group_jid: Scalars['String']['input'];
+  /** An https picture shown above the words. */
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type WaGroupRefInput = {
+  account_key: Scalars['String']['input'];
+  group_jid: Scalars['String']['input'];
+};
+
+export type WaGroupTextInput = {
+  account_key: Scalars['String']['input'];
+  group_jid: Scalars['String']['input'];
+  text: Scalars['String']['input'];
 };
 
 export type WaImportResult = {

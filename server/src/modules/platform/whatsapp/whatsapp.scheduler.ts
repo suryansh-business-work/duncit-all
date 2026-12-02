@@ -259,12 +259,32 @@ async function remindAttendees(
     .select('pod_id pod_title pod_date_time pod_attendees extra_seats pod_hosts_id club_id pod_images_and_videos')
     .lean<SweptPod[]>();
   if (pods.length === 0) return;
+  await tellClubGroupsOfReminders(pods);
   const slugById = await loadPodClubSlugMap(pods);
   const users = await waUsers(
     pods.flatMap((pod) => [...pod.pod_attendees, ...pod.pod_hosts_id])
   );
   await sweepSend(
     pods.flatMap((pod) => podReminders(pod, users, slugById, mwebUrl))
+  );
+}
+
+/**
+ * The pod's club WhatsApp group may be reminded too (POD_REMINDER, off until a
+ * club switches it on). Once per pod and start time, and never for a pod only
+ * its hosts are in: nobody is told about a pod nobody joined.
+ */
+export async function tellClubGroupsOfReminders(pods: readonly Pick<SweptPod, '_id' | 'club_id' | 'pod_date_time' | 'pod_attendees' | 'pod_hosts_id'>[]): Promise<void> {
+  const joined = pods.filter((pod) => {
+    const hosts = new Set(pod.pod_hosts_id.map(String));
+    return pod.club_id && pod.pod_attendees.some((id) => !hosts.has(String(id)));
+  });
+  if (joined.length === 0) return;
+  const { recordClubWaEvent } = await import('@modules/clubs/clubWhatsapp/clubWa.events');
+  await Promise.all(
+    joined.map((pod) =>
+      recordClubWaEvent({ trigger: 'POD_REMINDER', key: `${String(pod._id)}:${new Date(pod.pod_date_time).getTime()}`, pod_id: pod._id, club_id: pod.club_id ? String(pod.club_id) : null })
+    )
   );
 }
 

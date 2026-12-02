@@ -599,7 +599,19 @@ Event-driven: a club's WhatsApp groups hear of a happening (a member joined, a b
 | Recover | `clubs_retry_club_whatsapp_event` (a FAILED happening back in line) |
 | Stop (SUPER_ADMIN, confirmed) | `clubs_club_whatsapp_global_stop`, `clubs_set_club_whatsapp_global_stop` (events wait while stopped) |
 
-Attendee names follow each member's choice (`myAttendeeNameDisplay`): first name unless they chose full name or anonymous. No phone, email or payment detail is ever put into a group.
+Attendee names follow each member's choice (`myAttendeeNameDisplay`): first name unless they chose full name or anonymous. No phone, email or payment detail is ever put into a group. Pod reminders (`POD_REMINDER`, off by default) are queued by the reminder sweep only for pods someone besides the hosts joined.
+
+### CRM WhatsApp groups (`crm` category; derived from GraphQL)
+
+Run a group from a linked Duncit number (OpenWA). CRM writers only (SUPER_ADMIN, CRM_MANAGER); every change needs `mcp_confirm: true`, happens on WhatsApp at once and is written to the gateway log with who asked. Numbers are checked before anything reaches WhatsApp; a disconnected account is refused with where to reconnect it.
+
+| Work | Tools |
+|---|---|
+| Read | `crm_wa_group_history` (latest 100 messages as the account sees them), `crm_wa_group_invite_link` (anyone with it can join) |
+| Change (confirmed) | `crm_wa_create_group`, `crm_wa_add_group_members`, `crm_wa_remove_group_members`, `crm_wa_promote_group_admins`, `crm_wa_demote_group_admins`, `crm_wa_rename_group`, `crm_wa_set_group_description`, `crm_wa_set_group_picture`, `crm_wa_reset_group_invite_link` |
+| Post (confirmed) | `crm_wa_post_to_group` (text or an https picture; recorded in the WhatsApp communication log as a GROUP message, MCP calls as source MCP) |
+
+Communities cannot be created: the gateway has no endpoint for it (a group only reports its parent community).
 
 ### Video Generation (`/marketing/mcp`; derived from GraphQL)
 

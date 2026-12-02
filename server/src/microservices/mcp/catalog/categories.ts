@@ -310,6 +310,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   leadAiTypeDefs: 'crm',
   waLeadsTypeDefs: 'crm',
   waLeadOpsTypeDefs: 'crm',
+  // Running WhatsApp groups from a linked number; every change asks for a yes (risk.ts).
+  waGroupsTypeDefs: 'crm',
   prospectLeadTypeDefs: 'crm',
   leadQualityTypeDefs: 'crm',
   crmAppSettingsTypeDefs: 'crm',

@@ -1,0 +1,232 @@
+import { GraphQLError } from 'graphql';
+import { z } from 'zod';
+import { validate } from '@utils/validate';
+import { WaCommunicationModel, type WaCommSource } from '@modules/platform/whatsapp/waCommunication.model';
+import { gatewayClient } from './whatsapp.gateway';
+import { waLogs } from './whatsapp.logs';
+import { WaConnectionModel, WaGroupModel } from './whatsapp.model';
+import { normalizePhone } from './whatsapp.phone';
+import { errorMessage } from './whatsapp.service';
+
+/**
+ * Running a WhatsApp group from a linked Duncit number: create it, add or
+ * remove people, make or unmake admins, rename it, describe it, set its
+ * picture, share or reset its invite link, and post into it.
+ *
+ * Every action happens on WhatsApp at once and is written to the gateway log
+ * with who asked. A group is always named by its JID. Posts go into the one
+ * WhatsApp communication log as GROUP messages: a group has no per-person
+ * receipt we can trust, so nothing here claims a person read it.
+ */
+
+export interface GroupActor {
+  id: string;
+  name: string;
+  source: WaCommSource;
+}
+
+const badInput = (message: string, field: string) => new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT', field } });
+
+const GROUP_JID = /^[\w.-]+@g\.us$/;
+const MAX_PEOPLE = 256;
+
+const account = z.string().trim().min(1).max(60);
+const groupJid = z.string().trim().regex(GROUP_JID, 'Pick a WhatsApp group');
+const phones = z.array(z.string()).min(1, 'Add at least one number').max(MAX_PEOPLE);
+
+const createInput = z.object({ account_key: account, name: z.string().trim().min(1).max(100), phones });
+const membersInput = z.object({ account_key: account, group_jid: groupJid, phones });
+const textInput = (max: number) => z.object({ account_key: account, group_jid: groupJid, text: z.string().trim().min(1).max(max) });
+const pictureInput = z.object({ account_key: account, group_jid: groupJid, url: z.url().refine((value) => /^https:\/\//.test(value), 'Use an https address') });
+const groupInput = z.object({ account_key: account, group_jid: groupJid });
+const postInput = z.object({ account_key: account, group_jid: groupJid, text: z.string().trim().max(4000).default(''), image_url: z.string().trim().default('') }).refine((post) => post.text || post.image_url, { message: 'Write a message or add a picture', path: ['text'] });
+
+/** WhatsApp ids for the numbers typed, each checked. */
+function participantsOf(raw: readonly string[]): string[] {
+  return [
+    ...new Set(
+      raw.map((value) => {
+        const { valid, phone } = normalizePhone(value);
+        if (!valid) throw badInput(`${value} is not a valid number (8–15 digits, with country code).`, 'phones');
+        return `${phone}@c.us`;
+      })
+    ),
+  ];
+}
+
+/** The linked account, connected; refused otherwise with where to fix it. */
+async function connected(accountKey: string): Promise<{ key: string; phone: string; session_id: string }> {
+  const row = await WaConnectionModel.findOne({ key: accountKey }).select('key phone session_id status').lean<{ key: string; phone?: string | null; session_id: string; status: string }>();
+  if (!row?.phone) throw badInput('That WhatsApp account is not linked. Link it in CRM › WhatsApp › Accounts.', 'account_key');
+  if (row.status !== 'CONNECTED') throw badInput('That WhatsApp account is not connected. Reconnect it in CRM › WhatsApp › Accounts.', 'account_key');
+  return { key: row.key, phone: row.phone, session_id: row.session_id };
+}
+
+/** Runs one action on WhatsApp, logs it, and turns a gateway failure into a readable refusal. */
+async function act<T>(code: string, message: string, accountKey: string, by: GroupActor, work: () => Promise<T>): Promise<T> {
+  try {
+    const result = await work();
+    await waLogs.event(code, message, accountKey, by);
+    return result;
+  } catch (error) {
+    await waLogs.error('gateway', error, message, undefined, accountKey);
+    throw new GraphQLError(`WhatsApp refused: ${errorMessage(error)}`, { extensions: { code: 'BAD_GATEWAY' } });
+  }
+}
+
+const jidOf = (created: unknown): string => {
+  const value = (created as { id?: unknown; gid?: unknown; groupId?: unknown } | null) ?? {};
+  const raw = [value.id, value.gid, value.groupId].find((entry) => typeof entry === 'string' || (typeof entry === 'object' && entry !== null));
+  if (typeof raw === 'string') return raw;
+  return String((raw as { _serialized?: unknown } | undefined)?._serialized ?? '');
+};
+
+export const waGroups = {
+  async create(raw: unknown, by: GroupActor) {
+    const input = await validate(createInput, raw);
+    const sender = await connected(input.account_key);
+    const participants = participantsOf(input.phones);
+    const client = await gatewayClient();
+    const created = await act('GROUP_CREATED', `Group "${input.name}" was created.`, sender.key, by, () => client.createGroup(sender.session_id, input.name, participants));
+    const group_jid = jidOf(created);
+    if (GROUP_JID.test(group_jid)) {
+      await WaGroupModel.updateOne(
+        { connection_key: 'default', group_jid },
+        { $set: { name: input.name, members_count: participants.length + 1, is_admin: true, accounts: [{ phone: sender.phone, is_admin: true }] }, $setOnInsert: { connection_key: 'default', group_jid } },
+        { upsert: true }
+      );
+    }
+    return { group_jid, name: input.name };
+  },
+
+  async addMembers(raw: unknown, by: GroupActor) {
+    const input = await validate(membersInput, raw);
+    const participants = participantsOf(input.phones);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    await act('GROUP_MEMBERS_ADDED', `${input.phones.length} people were added to a group.`, sender.key, by, () => client.addParticipants(sender.session_id, input.group_jid, participants));
+    return true;
+  },
+
+  async removeMembers(raw: unknown, by: GroupActor) {
+    const input = await validate(membersInput, raw);
+    const participants = participantsOf(input.phones);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    await act('GROUP_MEMBERS_REMOVED', `${input.phones.length} people were removed from a group.`, sender.key, by, () => client.removeParticipants(sender.session_id, input.group_jid, participants));
+    return true;
+  },
+
+  async promoteAdmins(raw: unknown, by: GroupActor) {
+    const input = await validate(membersInput, raw);
+    const participants = participantsOf(input.phones);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    await act('GROUP_ADMINS_PROMOTED', `${input.phones.length} people were made group admins.`, sender.key, by, () => client.promoteParticipants(sender.session_id, input.group_jid, participants));
+    return true;
+  },
+
+  async demoteAdmins(raw: unknown, by: GroupActor) {
+    const input = await validate(membersInput, raw);
+    const participants = participantsOf(input.phones);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    await act('GROUP_ADMINS_DEMOTED', `${input.phones.length} people are no longer group admins.`, sender.key, by, () => client.demoteParticipants(sender.session_id, input.group_jid, participants));
+    return true;
+  },
+
+  async rename(raw: unknown, by: GroupActor) {
+    const input = await validate(textInput(100), raw);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    await act('GROUP_RENAMED', `A group was renamed to "${input.text}".`, sender.key, by, () => client.setGroupSubject(sender.session_id, input.group_jid, input.text));
+    await WaGroupModel.updateOne({ group_jid: input.group_jid }, { $set: { name: input.text } });
+    return true;
+  },
+
+  async describe(raw: unknown, by: GroupActor) {
+    const input = await validate(textInput(2048), raw);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    await act('GROUP_DESCRIBED', 'A group description was changed.', sender.key, by, () => client.setGroupDescription(sender.session_id, input.group_jid, input.text));
+    await WaGroupModel.updateOne({ group_jid: input.group_jid }, { $set: { description: input.text } });
+    return true;
+  },
+
+  async setPicture(raw: unknown, by: GroupActor) {
+    const input = await validate(pictureInput, raw);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    await act('GROUP_PICTURE_SET', 'A group picture was changed.', sender.key, by, () => client.setGroupPicture(sender.session_id, input.group_jid, input.url));
+    return true;
+  },
+
+  async inviteLink(raw: unknown, by: GroupActor) {
+    const input = await validate(groupInput, raw);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    const invite = await act('GROUP_INVITE_READ', 'A group invite link was read.', sender.key, by, () => client.groupInviteLink(sender.session_id, input.group_jid));
+    return invite?.inviteLink ?? (invite?.inviteCode ? `https://chat.whatsapp.com/${invite.inviteCode}` : '');
+  },
+
+  async resetInviteLink(raw: unknown, by: GroupActor) {
+    const input = await validate(groupInput, raw);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    await act('GROUP_INVITE_RESET', 'A group invite link was reset; the old one no longer works.', sender.key, by, () => client.revokeGroupInvite(sender.session_id, input.group_jid));
+    return waGroups.inviteLink(raw, by);
+  },
+
+  /** A post written by a person (or an AI with their yes) into one group, recorded in the communication log. */
+  async post(raw: unknown, by: GroupActor) {
+    const input = await validate(postInput, raw);
+    const sender = await connected(input.account_key);
+    const group = await WaGroupModel.findOne({ group_jid: input.group_jid }).select('name').lean<{ name?: string }>();
+    const row = await WaCommunicationModel.create({
+      provider: 'OPENWA',
+      account_key: sender.key,
+      account_phone: sender.phone,
+      recipient_kind: 'GROUP',
+      destination: input.group_jid,
+      destination_name: group?.name ?? '',
+      text: input.text,
+      media_url: input.image_url,
+      source: by.source,
+      trigger: 'CRM_GROUP_POST',
+      initiated_by_id: by.id,
+      initiated_by_name: by.name,
+      status: 'SENDING',
+      attempts: [{ at: new Date(), status: 'SENDING', error: '' }],
+    });
+    const client = await gatewayClient();
+    try {
+      const sent = input.image_url
+        ? await client.sendMedia(sender.session_id, 'image', { chatId: input.group_jid, url: input.image_url, caption: input.text })
+        : await client.sendText(sender.session_id, input.group_jid, input.text);
+      await WaCommunicationModel.updateOne({ _id: row._id }, { $set: { status: 'SENT', sent_at: new Date(), provider_message_id: sent?.messageId ?? sent?.id ?? '' }, $push: { attempts: { at: new Date(), status: 'SENT', error: '' } } });
+    } catch (error) {
+      const reason = errorMessage(error).slice(0, 500);
+      await WaCommunicationModel.updateOne({ _id: row._id }, { $set: { status: 'FAILED', error: reason }, $push: { attempts: { at: new Date(), status: 'FAILED', error: reason } } });
+      await waLogs.error('send', error, 'A group message could not be sent.', undefined, sender.key);
+    }
+    return WaCommunicationModel.findById(row._id);
+  },
+
+  /** What was said in a group lately, as the linked account sees it. */
+  async history(raw: unknown, limit: number) {
+    const input = await validate(groupInput, raw);
+    const sender = await connected(input.account_key);
+    const client = await gatewayClient();
+    const rows = await client.history(sender.session_id, input.group_jid, Math.min(Math.max(limit, 1), 100));
+    return rows.map((message) => ({
+      id: message.id ?? '',
+      from_me: message.fromMe === true,
+      author: message.fromMe ? sender.phone : (message.senderPhone ?? message.contact?.number ?? ''),
+      author_name: message.contact?.pushName ?? message.contact?.name ?? '',
+      text: message.body ?? '',
+      kind: message.type ?? 'chat',
+      has_media: Boolean(message.media),
+      sent_at: message.timestamp ? new Date(message.timestamp * 1000).toISOString() : null,
+    }));
+  },
+};

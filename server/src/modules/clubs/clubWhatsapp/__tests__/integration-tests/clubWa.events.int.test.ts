@@ -8,6 +8,7 @@ import { logs } from '@observability/log';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { loadCancelledPod, loadPodAnnouncement } from '../../clubWa.data';
 import { recordClubWaEvent } from '../../clubWa.events';
+import { tellClubGroupsOfReminders } from '@modules/platform/whatsapp/whatsapp.scheduler';
 import { ClubWaEventModel, ClubWaSettingsModel } from '../../clubWa.model';
 import { automatedClub, booking, club, pod, user, venue } from '../support/clubWaFixtures';
 
@@ -123,5 +124,22 @@ describe('loadCancelledPod', () => {
   it('has nothing for a pod without a club or whose club is gone', async () => {
     await expect(loadCancelledPod(await pod(await club(), { club_id: null }))).resolves.toBeNull();
     await expect(loadCancelledPod(await pod(new Types.ObjectId()))).resolves.toBeNull();
+  });
+});
+
+describe('tellClubGroupsOfReminders', () => {
+  it('reminds a club group once per pod and start time, and only about pods someone joined', async () => {
+    const { clubId } = await automatedClub();
+    await ClubWaSettingsModel.updateOne({ club_id: clubId }, { $set: { 'triggers.POD_REMINDER': true } });
+    const host = new Types.ObjectId();
+    const start = new Date('2026-12-07T04:30:00.000Z');
+    const joined = { _id: new Types.ObjectId(), club_id: clubId, pod_date_time: start, pod_hosts_id: [host], pod_attendees: [host, new Types.ObjectId()] };
+    const hostsOnly = { _id: new Types.ObjectId(), club_id: clubId, pod_date_time: start, pod_hosts_id: [host], pod_attendees: [host] };
+    const noClub = { ...joined, _id: new Types.ObjectId(), club_id: null };
+    await tellClubGroupsOfReminders([joined, hostsOnly, noClub]);
+    await tellClubGroupsOfReminders([joined]);
+    expect(await ClubWaEventModel.find().select('event_key trigger').lean()).toMatchObject([{ trigger: 'POD_REMINDER', event_key: `POD_REMINDER:${String(joined._id)}:${start.getTime()}` }]);
+    await tellClubGroupsOfReminders([hostsOnly]);
+    expect(await ClubWaEventModel.countDocuments()).toBe(1);
   });
 });

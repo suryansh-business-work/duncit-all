@@ -82,7 +82,8 @@ function publicUrlOrThrow(url: string): string {
   }
   return mediaUrl;
 }
-import { WaMessageLogModel } from './waMessageLog.model';
+import { WaMessageLogModel, type IWaMessageLog } from './waMessageLog.model';
+import { toLogRow } from './whatsapp.userLog';
 
 /**
  * What the Admin console reads: every scenario Duncit can send, checked against
@@ -514,27 +515,7 @@ export const whatsappAdminService = {
    */
   async logById(id: string) {
     if (!Types.ObjectId.isValid(id)) return null;
-    const doc = await WaMessageLogModel.findById(id).lean();
-    if (!doc) return null;
-    return {
-      id: String(doc._id),
-      event_key: doc.event_key,
-      campaign: doc.campaign,
-      category: doc.category,
-      audience: doc.audience,
-      entity_id: doc.entity_id ?? '',
-      recipient_user_id: doc.recipient_user_id ? String(doc.recipient_user_id) : null,
-      destination: doc.destination ?? '',
-      status: doc.status,
-      reason: doc.reason ?? '',
-      params: doc.params ?? [],
-      media_url: doc.media_url ?? '',
-      media_filename: doc.media_filename ?? '',
-      submitted_message_id: doc.submitted_message_id ?? '',
-      template_category: doc.template_category ?? '',
-      msg_rate: doc.msg_rate ?? 0,
-      duration_ms: doc.duration_ms ?? 0,
-      created_at: doc.created_at.toISOString(),
-    };
+    const doc = await WaMessageLogModel.findById(id).lean<IWaMessageLog>();
+    return doc ? toLogRow(doc) : null;
   },
 };

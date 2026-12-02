@@ -403,6 +403,10 @@ describe('UserDetailsPage — tab switching', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Campaigns' }));
     await waitFor(() => expect(screen.getByText('No campaigns yet')).toBeInTheDocument());
 
+    fireEvent.click(screen.getByRole('tab', { name: 'WhatsApp' }));
+    await waitFor(() => expect(tableFetchCalls.resultKey).toBe('userWhatsappMessageLogs'));
+    expect(tableFetchCalls.extraVariables).toEqual({ user_id: USER_ID });
+
     // This tab lists the account's own changes, so its fetch carries the USER scope.
     fireEvent.click(screen.getByRole('tab', { name: 'User Change Logs' }));
     await waitFor(() => expect(tableFetchCalls.extraVariables).toEqual({ user_id: USER_ID, scope: 'USER' }));

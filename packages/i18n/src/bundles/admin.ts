@@ -120,6 +120,18 @@ export const ADMIN_BUNDLE: NestedCatalogue = {
       callEmailLogs: 'Call & Email Logs',
       paymentRefundLogs: 'Payment & Refund Logs',
       shopOrders: 'Shop Orders',
+      whatsapp: 'WhatsApp',
+    },
+
+    // User details → WhatsApp: every template message sent, skipped or failed for this person.
+    whatsappLog: {
+      when: 'When',
+      message: 'Message',
+      campaign: 'Campaign',
+      number: 'Number',
+      status: 'Status',
+      reason: 'Why',
+      empty: 'No WhatsApp message for this person yet.',
     },
 
     // User details → Shop Orders: the member's Pod Shop orders.

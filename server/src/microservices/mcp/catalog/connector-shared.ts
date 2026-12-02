@@ -42,6 +42,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:userProductOrdersTable',
       'QUERY:userRefundsTable',
       'QUERY:userSurveyResponses',
+      'QUERY:userWhatsappMessageLogs',
       'MUTATION:aiFillLocationAreas',
       'MUTATION:createSomethingForYouItem',
       'MUTATION:deleteSomethingForYouItem',

@@ -24,6 +24,7 @@ import UserHealthSection from './UserHealthSection';
 import UserVerificationsSection from './UserVerificationsSection';
 import UserSurveysSection from './UserSurveysSection';
 import UserCampaignsSection from './UserCampaignsSection';
+import UserWhatsappSection from './UserWhatsappSection';
 import UserChangeLogsSection from './UserChangeLogsSection';
 import UserFinanceSection from './UserFinanceSection';
 import UserShopOrders from './UserShopOrders';
@@ -122,6 +123,7 @@ export default function UserDetailsPage() {
             content: <ContactActionsSection userId={userId} refreshToken={contactRefresh} />,
           },
           { value: 'campaigns', label: t('admin.tabs.campaigns'), content: <UserCampaignsSection userId={userId} /> },
+          { value: 'whatsapp', label: t('admin.tabs.whatsapp'), content: <UserWhatsappSection userId={userId} /> },
           {
             value: 'payment-refund-logs',
             label: t('admin.tabs.paymentRefundLogs'),

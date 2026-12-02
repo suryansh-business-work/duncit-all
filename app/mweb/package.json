@@ -1,6 +1,6 @@
 {
   "name": "mweb-app",
-  "version": "1.87.1347",
+  "version": "1.87.1348",
   "private": true,
   "scripts": {
     "deps:check": "node ../../scripts/deps.mjs check",
@@ -91,7 +91,7 @@
     "react-router": "^8.5.3",
     "react-slick": "^0.31.0",
     "rrweb": "2.3.1",
-    "slick-carousel": "^1.8.1",
+    "slick-carousel": "^2.0.0",
     "socket.io-client": "^4.8.4",
     "zod": "^4.6.7"
   },

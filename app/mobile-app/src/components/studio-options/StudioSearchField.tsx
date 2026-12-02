@@ -35,6 +35,7 @@ export function StudioSearchField({
         value={value}
         onChangeText={onChange}
         placeholder={t('studioMenu.search.placeholder')}
+        placeholderTextColor="$muted"
         aria-label={t('studioMenu.search.label')}
         autoCapitalize="none"
         returnKeyType="search"

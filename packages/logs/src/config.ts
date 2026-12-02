@@ -55,6 +55,8 @@ export const PORTALS = [
   'uploads',
   // Workflows: a shell-only console, awaiting its first screens.
   'workflows',
+  // Agents: a shell-only console, awaiting its first screens.
+  'agents',
 ] as const;
 export type PortalKey = (typeof PORTALS)[number];
 

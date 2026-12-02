@@ -401,6 +401,12 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:2151:8080"
+  agents:
+    image: ${DOCKERHUB_USERNAME}/duncit-agents:${IMAGE_TAG:-staging}
+    container_name: duncit-staging-agents
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2152:8080"
 
   targets:
     image: ${DOCKERHUB_USERNAME}/duncit-targets:${IMAGE_TAG:-staging}

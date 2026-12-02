@@ -60,6 +60,7 @@ const PORTAL_ROLES: Record<string, string[]> = {
   intel: ['INTEL_MANAGER', 'INTEL_USER'],
   uploads: ['UPLOADS_MANAGER', 'TECH_MANAGER'],
   workflows: ['WORKFLOWS_MANAGER'],
+  agents: ['AGENTS_MANAGER'],
   partners: [],
   mweb: [],
 };

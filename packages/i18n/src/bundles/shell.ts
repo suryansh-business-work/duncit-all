@@ -640,6 +640,11 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         promoTitle: 'Every workflow, one console',
         promoText: 'Build a job once, let it run on time, approve what matters and teach it what to do better.',
       },
+      agents: {
+        tagline: 'Duncit bots and automations, in one place.',
+        promoTitle: 'Every bot, one console',
+        promoText: 'The home of Duncit’s bots: club WhatsApp rules, their runs and their health.',
+      },
       intel: {
         tagline: 'Internal Business Intelligence — your company’s knowledge, connected in one place.',
         promoTitle: 'Ask anything about Duncit',
@@ -2628,6 +2633,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         intel: 'Duncit Intel',
         uploads: 'Uploads',
         workflows: 'Workflows',
+        agents: 'Agents',
       },
       header: {
         back: 'Back to coworkers',

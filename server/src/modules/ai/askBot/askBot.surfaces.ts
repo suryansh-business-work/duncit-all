@@ -304,6 +304,15 @@ export const SURFACES: readonly Surface[] = [
       'The console for every file uploaded anywhere on Duncit — images, videos, documents, reel exports and app builds: a dashboard of storage by store, kind, surface and uploader with disk usage and AI scan results; a searchable file table and folder browser with each file\'s full history (who uploaded or deleted it, when and from where); uploads, including a signed upload link for scripts and import from a URL; the upload settings; and the Media Organizer. Files over ImageKit\'s 20 MB limit are kept on Duncit\'s own server.',
   },
   {
+    key: 'agents',
+    name: 'Agents',
+    kind: 'PORTAL',
+    host: 'agents.duncit.com',
+    dev_port: 2052,
+    summary:
+      'The console for Duncit bots and automations. It is new: sign in, a welcome dashboard and your profile, with no bot screens yet.',
+  },
+  {
     key: 'workflows',
     name: 'Workflows',
     kind: 'PORTAL',

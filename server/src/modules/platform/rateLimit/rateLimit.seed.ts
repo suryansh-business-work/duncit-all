@@ -58,6 +58,7 @@ const SEED_SYSTEMS: SeedSystem[] = [
   { surface: 'PORTAL', app: 'intel', label: 'Duncit Intel' },
   { surface: 'PORTAL', app: 'uploads', label: 'Uploads Portal' },
   { surface: 'PORTAL', app: 'workflows', label: 'Workflows Portal' },
+  { surface: 'PORTAL', app: 'agents', label: 'Agents Portal' },
   { surface: 'PORTAL', app: 'tech', label: 'Tech Portal' },
   { surface: 'PORTAL', app: 'website-app', label: 'Website Portal' },
   { surface: 'MWEB', app: 'mweb', label: 'mWeb' },

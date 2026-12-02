@@ -34,6 +34,7 @@ COPY portals/tests/package.json ./portals/tests/
 COPY portals/intel/package.json ./portals/intel/
 COPY portals/uploads/package.json ./portals/uploads/
 COPY portals/workflows/package.json ./portals/workflows/
+COPY portals/agents/package.json ./portals/agents/
 COPY portals/ecomm-portal/package.json ./portals/ecomm-portal/
 COPY website/ecomm-store/package.json ./website/ecomm-store/
 COPY portals/ai/package.json ./portals/ai/

@@ -397,6 +397,13 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:2051:8080"
+  # The Agents console (agents.duncit.com).
+  agents:
+    image: ${DOCKERHUB_USERNAME}/duncit-agents:${IMAGE_TAG:-latest}
+    container_name: duncit-agents
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2052:8080"
 
   # The Targets console (targets.duncit.com).
   targets:

@@ -10,6 +10,8 @@
  */
 export { default as VenueFoodDashboard, type VenueFoodDashboardProps } from './dashboard/VenueFoodDashboard';
 export { default as VenueFoodOrders } from './orders/VenueFoodOrders';
+// Food Orders › Order screens: a link and a login per staff role (Owner, Manager, Chef, Kitchen).
+export { default as VenueKitchenScreens, type VenueKitchenScreensProps } from './kitchen/VenueKitchenScreens';
 export { default as VenueFoodCoupons } from './coupons/VenueFoodCoupons';
 export type { VenueFoodTableProps } from './types';
 export { default as VenueFoodMenu, type VenueFoodMenuProps } from './menu/VenueFoodMenu';

@@ -26,6 +26,11 @@ import {
   type VenueFoodOrderStatus,
   FOOD_CURRENCY_QUERY,
   VENUE_TABLE_STICKERS_QUERY,
+  REMOVE_VENUE_KITCHEN_LOGIN_MUTATION,
+  SET_VENUE_KITCHEN_LOGIN_MUTATION,
+  VENUE_KITCHEN_LOGINS_QUERY,
+  type VenueKitchenLogin,
+  type VenueKitchenRole,
 } from '@duncit/utils';
 import type { FoodCouponInput } from '@duncit/forms/schemas';
 
@@ -103,3 +108,19 @@ export const VENUE_TABLE_STICKERS: TypedDocumentNode<
   { myVenueTableStickersPdfBase64: string },
   { venueId: string; headline: string; tableHeading: string }
 > = gql(VENUE_TABLE_STICKERS_QUERY);
+
+/** The venue's four staff screen logins (Food Orders › Order screens). */
+export const VENUE_KITCHEN_LOGINS: TypedDocumentNode<
+  { venueKitchenLogins: VenueKitchenLogin[] },
+  { venue_id: string }
+> = gql(VENUE_KITCHEN_LOGINS_QUERY);
+
+export const SET_VENUE_KITCHEN_LOGIN: TypedDocumentNode<
+  { setVenueKitchenLogin: VenueKitchenLogin },
+  { input: { venue_id: string; role: VenueKitchenRole; email: string; password: string } }
+> = gql(SET_VENUE_KITCHEN_LOGIN_MUTATION);
+
+export const REMOVE_VENUE_KITCHEN_LOGIN: TypedDocumentNode<
+  { removeVenueKitchenLogin: VenueKitchenLogin },
+  { venue_id: string; role: VenueKitchenRole }
+> = gql(REMOVE_VENUE_KITCHEN_LOGIN_MUTATION);

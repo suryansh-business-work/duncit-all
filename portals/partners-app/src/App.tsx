@@ -45,6 +45,7 @@ import VenuePublishPage from './pages/publish-page/VenuePublishPage';
 import VenueFoodDashboardPage from './pages/venue-food-dashboard-page/VenueFoodDashboardPage';
 import VenueFoodMenuPage from './pages/venue-food-menu-page/VenueFoodMenuPage';
 import VenueFoodOrdersPage from './pages/venue-food-orders-page/VenueFoodOrdersPage';
+import KitchenScreenPage from './pages/kitchen-screen-page/KitchenScreenPage';
 import VenueFoodCouponsPage from './pages/venue-food-coupons-page/VenueFoodCouponsPage';
 import VenueRentedItemsPage from './pages/venue-rented-items-page/VenueRentedItemsPage';
 import { venueSetupRoutes } from './pages/venue-setup/venueSetupRoutes';
@@ -82,6 +83,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      {/* A venue's staff order screen (the kitchen TV link): its own e-mail and password
+          sign-in, no Duncit session and no console chrome. */}
+      <Route path="/kitchen/:venueId/:role" element={<KitchenScreenPage />} />
       <Route path="/profile" element={authed(<ProfilePage />)} />
       <Route path="/" element={authed(<PartnerLanding />)} />
       {/* Each studio sidebar group is one page with tabs (pages/studio-hubs);

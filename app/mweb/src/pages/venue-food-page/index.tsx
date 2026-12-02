@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Alert } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
@@ -12,6 +12,7 @@ import {
   VenueFoodDashboard,
   VenueFoodMenu,
   VenueFoodOrders,
+  VenueKitchenScreens,
   type FoodAccountMode,
 } from '@duncit/venue-food';
 import { STUDIO_OPTION_ICON } from '../../components/app-header/profile-drawer/studioOptionIcons';
@@ -77,7 +78,13 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
   },
   'food-orders': {
     noFoodKey: 'venueFoodOwner.orders.noFood',
-    render: (venueId) => <VenueFoodOrders venueId={venueId} surface={SURFACE} />,
+    // The staff screens live on the Partner console — mWeb hands out their links there.
+    render: (venueId) => (
+      <Stack spacing={2.5}>
+        <VenueFoodOrders venueId={venueId} surface={SURFACE} />
+        <VenueKitchenScreens venueId={venueId} screenUrl={partnerPortalUrl} />
+      </Stack>
+    ),
   },
   'food-coupons': {
     noFoodKey: 'venueFoodOwner.coupons.noFood',

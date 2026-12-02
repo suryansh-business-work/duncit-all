@@ -5,6 +5,7 @@ import {
   MWEB_BUNDLE,
   PACKAGING_BUNDLE,
   PARTNERS_BUNDLE,
+  VENUE_FOOD_OWNER_BUNDLE,
   useTranslation as useSharedTranslation,
 } from '@duncit/app-settings';
 
@@ -25,6 +26,8 @@ const SHARED_MWEB_PREFIXES = [
   'mweb.brandWarehouses.state',
   // The venue ↔ host chat's shared words (button, empty, refusal, failures) — one wording on every surface.
   'mweb.venueChat.',
+  // The password policy's messages (@duncit/forms passwordPairFields) — the staff screen login form.
+  'mweb.auth.validation.',
 ];
 
 const sharedMwebCopy = Object.fromEntries(
@@ -50,6 +53,9 @@ export const PARTNERS_FALLBACK = {
   ...flattenCatalogue(PACKAGING_BUNDLE),
   // Order status / method words (@duncit/utils statusLabel) — shared with mWeb and the Products portal.
   ...flattenCatalogue(FULFILMENT_BUNDLE),
+  // The food desk (@duncit/venue-food) and the venue staff screens (/kitchen): a kitchen TV
+  // that cannot reach the localization API must still read its board in words, not keys.
+  ...flattenCatalogue(VENUE_FOOD_OWNER_BUNDLE),
   ...sharedMwebCopy,
   // A club's WhatsApp panel (@duncit/whatsapp-groups) speaks the Clubs console's own words.
   ...Object.fromEntries(

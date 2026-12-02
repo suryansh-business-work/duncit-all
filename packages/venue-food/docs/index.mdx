@@ -69,6 +69,15 @@ lives below it:
   `useConsoleAccess().canGovern`, because refunding is a governor or owner power, not an editor one.
 - **`VenueFoodCoupons`** — the venue's coupons on `@duncit/table`: create and edit (RHF + Zod),
   switch on and off (optimistic, put back on a refusal), delete after a confirm.
+- **`VenueKitchenScreens`** — Food Orders › Order screens: one link per staff role (Owner, Manager,
+  Chef, Kitchen) to copy or open, and the e-mail and password each role signs in with (set, change,
+  remove after a confirm; RHF + `makeKitchenLoginSchema`). `screenUrl(path)` turns a screen path
+  (`venueKitchenPath`) into an absolute link: the Partners console passes its own origin, mWeb
+  `partnerPortalUrl`. The screen itself is the Partners console's public `/kitchen/:venueId/:role`
+  route — a food-themed sign-in, then a full-screen board that polls every 10 s, keeps the TV awake
+  and counts waits on the server's clock. What each role sees and may do is
+  `VENUE_KITCHEN_POWERS` (`@duncit/utils` venue-kitchen), enforced again on the server; no screen
+  cancels or refunds. Saving or removing a login signs out every screen of that role.
 
 ### The food fields, for a bigger venue form
 
@@ -166,9 +175,10 @@ import { logs } from '@duncit/logs';
 
 | Surface | Where | Venue selection |
 | --- | --- | --- |
-| Partners console | `/venues/food-dashboard`, `/venues/food-menu`, `/venues/food-orders`, `/venues/food-coupons`; the venue form's Food section (`VenueFoodFields`) | `VenueStudioBody` (remembered pick) |
+| Partners console | `/venues/food-dashboard`, `/venues/food-menu`, `/venues/food-orders` (with `VenueKitchenScreens` under the board), `/venues/food-coupons`; the venue form's Food section (`VenueFoodFields`) | `VenueStudioBody` (remembered pick) |
 | Venues console | the venue record's Food Menu tab (every venue, `mode="admin"`) and Food dashboard / Food orders / Food coupons tabs (URL `selectedtab`, only when the venue serves food); the venue editor's Food Menu section (`VenueFoodFields`) | the record being viewed |
-| mWeb | `/venues/food-dashboard`, `/venues/food-menu`, `/venues/food-orders`, `/venues/food-coupons` | `VenuePageFrame` + `useSelectedVenue` |
+| mWeb | `/venues/food-dashboard`, `/venues/food-menu`, `/venues/food-orders` (with `VenueKitchenScreens`), `/venues/food-coupons` | `VenuePageFrame` + `useSelectedVenue` |
+| Native app | the Tamagui twin `VenueKitchenScreensCard` under the Food Orders board (`services/venue-kitchen.ts`) | `FoodDeskFrame` |
 
 ## Copy
 
@@ -178,8 +188,10 @@ spread into the shell, mWeb and native fallbacks. The GST field labels are `shel
 
 ## Tests
 
-The package has no suite of its own (like `@duncit/public-page`): its logic is tested where it
-lives — `packages/utils/__tests__/venue-food-owner.test.ts`, `venue-food-menu.test.ts` and
-`packages/forms/__tests__/schemas.food-*.test.ts` (all 100% gated) — and the components are
-exercised by the Partners console's venue form and coupon page suites and the Venues console
-editor's section suite (`packages/entity-consoles/.../sections.food-to-leaves.test.tsx`).
+`pnpm --filter @duncit/venue-food test` runs the package's own suite (vitest + jsdom,
+`__tests__/`), starting with `VenueKitchenScreens.test.tsx`. Most of the logic is tested where it
+lives — `packages/utils/__tests__/venue-food-owner.test.ts`, `venue-kitchen.test.ts`,
+`venue-food-menu.test.ts` and `packages/forms/__tests__/schemas.food-*.test.ts` /
+`schemas.kitchen-login.test.ts` — and the older components are exercised by the Partners console's
+venue form and coupon page suites and the Venues console editor's section suite
+(`packages/entity-consoles/.../sections.food-to-leaves.test.tsx`).

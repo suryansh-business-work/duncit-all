@@ -63,6 +63,8 @@ import { clearToken, setToken } from '../lib/session';
 
 const ROUTES = [
   '/login',
+  '/kitchen/smoke-id/chef',
+  '/kitchen/smoke-id/waiter',
   '/profile',
   '/',
   '/faqs',

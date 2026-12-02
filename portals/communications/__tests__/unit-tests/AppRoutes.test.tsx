@@ -33,6 +33,11 @@ vi.mock('../../src/pages/slack/SlackSettingsPage', () => ({ default: stub('slack
 vi.mock('../../src/pages/msg91-otp/logs', () => ({ default: stub('msg91-logs') }));
 vi.mock('../../src/pages/msg91-otp/analytics', () => ({ default: stub('msg91-analytics') }));
 vi.mock('../../src/pages/msg91-otp/settings', () => ({ default: stub('msg91-settings') }));
+vi.mock('../../src/pages/calls/dashboard', () => ({ default: stub('calls-dashboard') }));
+vi.mock('../../src/pages/calls/logs', () => ({ default: stub('calls-logs') }));
+vi.mock('../../src/pages/calls/vobiz', () => ({ default: stub('calls-vobiz') }));
+vi.mock('../../src/pages/calls/events', () => ({ default: stub('calls-events') }));
+vi.mock('../../src/pages/calls/settings', () => ({ default: stub('calls-settings') }));
 
 import App from '../../src/App';
 
@@ -59,6 +64,11 @@ describe('App routes', () => {
     ['/msg91-otp/logs', 'page:msg91-logs'],
     ['/msg91-otp/analytics', 'page:msg91-analytics'],
     ['/msg91-otp/settings', 'page:msg91-settings'],
+    ['/calls', 'page:calls-dashboard'],
+    ['/calls/logs', 'page:calls-logs'],
+    ['/calls/vobiz', 'page:calls-vobiz'],
+    ['/calls/events', 'page:calls-events'],
+    ['/calls/settings', 'page:calls-settings'],
   ])('mounts %s', (path, text) => {
     at(path);
     expect(screen.getByText(text)).toBeInTheDocument();

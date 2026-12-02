@@ -172,7 +172,6 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   venueFoodTypeDefs: 'venues',
   // A venue's staff screen logins and the screens' own calls: setting a password and
   // signing a screen in are a person's, and a board is read by a screen, not an agent.
-  venueKitchenTypeDefs: null,
   venueSlotTypeDefs: 'venues',
   venuePricingTypeDefs: 'venues',
   venueOfferTypeDefs: 'venues',

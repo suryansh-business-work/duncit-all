@@ -2375,7 +2375,7 @@ jobs:
           max_attempts: 3
           retry_wait_seconds: 20
           command: |
-            docker buildx build               --file portals/agents/Dockerfile               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-agents:${{ env.IMAGE_TAG }}               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-agents:${{ env.SHA_TAG }}               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }}               --build-arg VITE_REQUIRED_ROLES=WORKFLOWS_MANAGER               --cache-from type=gha,scope=duncit-agents${{ env.SCOPE_SUFFIX }}               --cache-to   type=gha,scope=duncit-agents${{ env.SCOPE_SUFFIX }},mode=max               --push .
+            docker buildx build               --file portals/agents/Dockerfile               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-agents:${{ env.IMAGE_TAG }}               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-agents:${{ env.SHA_TAG }}               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }}               --build-arg VITE_REQUIRED_ROLES=AGENTS_MANAGER               --cache-from type=gha,scope=duncit-agents${{ env.SCOPE_SUFFIX }}               --cache-to   type=gha,scope=duncit-agents${{ env.SCOPE_SUFFIX }},mode=max               --push .
   build-engagement:
     needs: changes
     if: needs.changes.outputs.engagement == 'true' || github.event_name == 'workflow_dispatch'

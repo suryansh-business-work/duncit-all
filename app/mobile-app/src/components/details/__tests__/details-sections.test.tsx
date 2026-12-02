@@ -491,6 +491,8 @@ describe('PodClubCard', () => {
           club_name: 'Jazz Club',
           club_description: 'Live jazz every weekend',
           club_feature_images_and_videos: [{ url: 'http://x/logo.jpg' }],
+          category_id: null,
+          super_category_id: null,
           club_admins: [],
         }}
         onOpenClub={onOpenClub}
@@ -510,6 +512,8 @@ describe('PodClubCard', () => {
           club_name: 'beats',
           club_description: null,
           club_feature_images_and_videos: [],
+          category_id: null,
+          super_category_id: null,
           club_admins: [],
         }}
         onOpenClub={jest.fn()}
@@ -527,6 +531,8 @@ describe('PodClubCard', () => {
           club_name: 'Vibe',
           club_description: null,
           club_feature_images_and_videos: [{ url: '' }],
+          category_id: null,
+          super_category_id: null,
           club_admins: [],
         }}
         onOpenClub={jest.fn()}
@@ -543,6 +549,8 @@ describe('PodClubCard', () => {
           club_name: '',
           club_description: null,
           club_feature_images_and_videos: [],
+          category_id: null,
+          super_category_id: null,
           club_admins: [],
         }}
         onOpenClub={jest.fn()}

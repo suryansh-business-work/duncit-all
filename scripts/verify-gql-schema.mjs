@@ -25,7 +25,9 @@ const require = createRequire(import.meta.url);
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { buildASTSchema, concatAST, parse, print, validate, Kind } = require(
   require.resolve('graphql', {
-    paths: [path.join(repoRoot, 'server'), path.join(repoRoot, 'app', 'mweb'), repoRoot],
+    // The caller's folder last: a native app's CI installs only its own
+    // node_modules, and its codegen runs `--emit` from there.
+    paths: [path.join(repoRoot, 'server'), path.join(repoRoot, 'app', 'mweb'), repoRoot, process.cwd()],
   }),
 );
 

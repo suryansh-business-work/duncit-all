@@ -21,9 +21,11 @@ const CARD_HEIGHT = 240;
 /** The width every Home rail gives its cards — mWeb's PodCard is fixed at it. */
 export const POD_CARD_RAIL_WIDTH = 268;
 
-/** Only the home feed selects attendance (it feeds Previous Pods); saved,
- * profile and search pods reach the card without it. */
-type PodCardPod = Omit<HomePod, 'attendance'> & Partial<Pick<HomePod, 'attendance'>>;
+/** Only the home feed selects attendance (it feeds Previous Pods), and saved,
+ * profile and search pods reach the card without it. Those queries skip the
+ * locality, end time and location too: the card works without them. */
+type PodCardOptional = 'attendance' | 'locality' | 'pod_end_date_time' | 'location_id';
+type PodCardPod = Omit<HomePod, PodCardOptional> & Partial<Pick<HomePod, PodCardOptional>>;
 
 interface PodCardProps {
   pod: PodCardPod;

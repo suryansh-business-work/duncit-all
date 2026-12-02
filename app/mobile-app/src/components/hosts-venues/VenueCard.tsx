@@ -10,13 +10,16 @@ import { VenueCardMedia } from './VenueCardMedia';
 import { VenueCardTerms } from './VenueCardTerms';
 import { VenueFitsBadge } from './VenueFits';
 
+/** The Venues tab lists venues from a query that does not select the location id. */
+type CardVenue = Omit<PublicVenue, 'location_id'>;
+
 /** Compact venue label "City · State" from the optional location fields. */
-export function venueLocation(venue: PublicVenue): string {
+export function venueLocation(venue: CardVenue): string {
   return [venue.locality, venue.city, venue.state].filter(Boolean).join(' · ');
 }
 
 export interface VenueCardProps {
-  venue: PublicVenue;
+  venue: CardVenue;
   onOpen: () => void;
   /** A host's view: the venue's minimums under its name. */
   terms?: VenueHostTerms;

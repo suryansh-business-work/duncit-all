@@ -34,6 +34,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:socialChatHistoryThread',
       'QUERY:somethingForYouItems',
       'QUERY:userActivityYear',
+      'QUERY:userAppTime',
       'QUERY:userCampaignEvents',
       'QUERY:userCampaignSummary',
       'QUERY:userCampaigns',

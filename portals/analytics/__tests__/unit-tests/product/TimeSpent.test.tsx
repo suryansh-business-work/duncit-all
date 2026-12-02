@@ -128,7 +128,7 @@ describe('Time Spent page', () => {
 
   it('says why the summary could not be read', async () => {
     await renderPage([summaryMock({ errors: [new GraphQLError('Access Denied')] }), tableMock([])]);
-    await waitUntil(() => expect(document.querySelector('[role="alert"]')?.textContent).toContain('Access Denied'));
+    await waitUntil(() => expect(queryTestId('product-time-spent-error')?.textContent).toContain('Access Denied'));
     expect(queryTestId('product-time-spent-summary')).toBeNull();
   });
 });

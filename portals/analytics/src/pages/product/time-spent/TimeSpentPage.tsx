@@ -38,7 +38,11 @@ export default function TimeSpentPage() {
   );
   return (
     <ProductPage copy={PAGE_COPY.timeSpent} actions={<ProductFilterBar value={period} onChange={setPeriod} />} testId="product-time-spent">
-      {error && <Alert severity="error">{parseApiError(error)}</Alert>}
+      {error && (
+        <Alert severity="error" data-testid="product-time-spent-error">
+          {parseApiError(error)}
+        </Alert>
+      )}
       {loading && !summary && <Loader variant="page" />}
       {summary && <TimeSpentSummary data={summary} />}
       <Typography variant="subtitle1" component="h2">

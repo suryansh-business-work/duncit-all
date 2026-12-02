@@ -24,6 +24,11 @@ type MockCapture = Record<'touch' | 'sync' | 'leaveScreen' | 'background', jest.
 };
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
+// The package's own mock: the real NetInfo would keep probing reachability after the suite ends.
+jest.mock('@react-native-community/netinfo', () => ({
+  __esModule: true,
+  default: jest.requireActual('@react-native-community/netinfo/jest/netinfo-mock.js'),
+}));
 jest.mock('@/navigation/navigationRef', () => ({
   navigationRef: {
     isReady: () => true,

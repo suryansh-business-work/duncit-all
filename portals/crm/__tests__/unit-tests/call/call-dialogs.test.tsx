@@ -24,6 +24,8 @@ vi.mock('socket.io-client', async () => {
 
 // No canvas or microphone under jsdom; the wave's own suite covers it.
 vi.mock('@wavesurfer/react', () => ({ useWavesurfer: () => ({ wavesurfer: null }) }));
+// The shared model picker has its own suite; here it only has to stay out of the way.
+vi.mock('@duncit/shell', async (original) => ({ ...(await original<object>()), ModelSelect: () => null }));
 
 const lead: AiCallLead = {
   to: '9812345678',
@@ -31,6 +33,28 @@ const lead: AiCallLead = {
   entityId: 'venue-1',
   displayName: 'Grand Hall',
   contactName: 'Meera Shah',
+};
+
+/** A server from before carriers: no default and no list, so the dialog offers no carrier choice. */
+const legacySetupMock: MockedResponse = {
+  request: { query: CRM_CALL_SETUP },
+  result: {
+    data: {
+      crmCallSetup: {
+        configured: true,
+        missing: [],
+        from_number: '+14155550100',
+        agent_number: null,
+        agent_source: null,
+        recording_enabled: true,
+        live_transcription: true,
+        can_configure: false,
+        provider: null,
+        providers: [],
+      },
+    },
+  },
+  maxUsageCount: 5,
 };
 
 const fromNumberMock = (value: string | null): MockedResponse => ({
@@ -89,7 +113,7 @@ describe('AiCallDialog', () => {
 
   const renderAi = (mocks: MockedResponse[], callLead: AiCallLead = lead) => {
     const onClose = vi.fn();
-    renderWithApollo(<AiCallDialog open lead={callLead} onClose={onClose} />, mocks);
+    renderWithApollo(<AiCallDialog open lead={callLead} onClose={onClose} />, [legacySetupMock, ...mocks]);
     return { onClose };
   };
 
@@ -198,6 +222,7 @@ describe('AiCallDialog — fallbacks', () => {
 
   it('explains a refusal with no reason, and an empty answer, the same way', async () => {
     renderWithApollo(<AiCallDialog open lead={lead} onClose={vi.fn()} />, [
+      legacySetupMock,
       promptsMock,
       fromNumberMock(null),
       aiMock(callResult({ ok: false, message: null, log_id: null })),
@@ -232,6 +257,8 @@ describe('AiCallDialog — fallbacks', () => {
               recording_enabled: true,
               live_transcription: true,
               can_configure: true,
+              provider: null,
+              providers: [],
             },
           },
         },
@@ -248,7 +275,7 @@ describe('AiCallDialog — fallbacks', () => {
   });
 
   it('places nothing while there is no lead to call', async () => {
-    renderWithApollo(<AiCallDialog open lead={null} onClose={vi.fn()} />, [promptsMock, fromNumberMock(null)]);
+    renderWithApollo(<AiCallDialog open lead={null} onClose={vi.fn()} />, [legacySetupMock, promptsMock, fromNumberMock(null)]);
     expect(screen.getByText('AI Call ·')).toBeInTheDocument();
     await pickPrompt();
 
@@ -265,7 +292,7 @@ describe('AiCallDialog — fallbacks', () => {
   });
 
   it('keeps the live call on screen when the lead is cleared and a status-less update arrives', async () => {
-    const mocks = [promptsMock, fromNumberMock(null), aiMock(callResult({ log_id: 'log-ai' }))];
+    const mocks = [legacySetupMock, promptsMock, fromNumberMock(null), aiMock(callResult({ log_id: 'log-ai' }))];
     const tree = (callLead: AiCallLead | null) => (
       <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
         <AiCallDialog open lead={callLead} onClose={vi.fn()} />

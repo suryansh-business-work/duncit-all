@@ -128,6 +128,18 @@ describe('LogRow call', () => {
     expect(screen.getByText('Call to +919800000000')).toBeInTheDocument();
   });
 
+  it('names the carrier that placed the call instead of the provider record', () => {
+    render(<LogRow log={call({ call_provider: 'VOBIZ', provider_name: 'vobiz-main' })} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
+    expect(screen.getByTestId('log-call-provider')).toHaveTextContent('Vobiz');
+    expect(screen.queryByText('vobiz-main')).not.toBeInTheDocument();
+  });
+
+  it('keeps the provider record for an unknown carrier', () => {
+    render(<LogRow log={call({ call_provider: 'PLIVO' })} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
+    expect(screen.queryByTestId('log-call-provider')).not.toBeInTheDocument();
+    expect(screen.getByText('Twilio')).toBeInTheDocument();
+  });
+
   it('says there is no recording yet and offers no transcript button', () => {
     render(<LogRow log={call()} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
     expect(screen.getByText('No recording yet')).toBeInTheDocument();

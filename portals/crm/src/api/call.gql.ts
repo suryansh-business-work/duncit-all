@@ -1,5 +1,13 @@
 import { gql } from '@apollo/client';
-import type { CommsTranscriptSegment, CommunicationLog, CrmCallControlResult, CrmCallSetup } from '@duncit/gql-types';
+import type {
+  CallProvider,
+  CommsTranscriptSegment,
+  CommunicationLog,
+  CrmAiCallOptions,
+  CrmCallControlResult,
+  CrmCallProviderSetup,
+  CrmCallSetup,
+} from '@duncit/gql-types';
 
 const CALL_PROMPT_FIELDS = `id name description context language is_active created_by created_at updated_at`;
 
@@ -57,6 +65,8 @@ export const START_CRM_AI_CALL = gql`
     $prompt_id: ID!
     $voice: String
     $contact_name: String
+    $provider: CallProvider
+    $ai_model: String
   ) {
     startCrmAiCall(
       entity_type: $entity_type
@@ -65,6 +75,8 @@ export const START_CRM_AI_CALL = gql`
       prompt_id: $prompt_id
       voice: $voice
       contact_name: $contact_name
+      provider: $provider
+      ai_model: $ai_model
     ) {
       ok
       message
@@ -76,8 +88,22 @@ export const START_CRM_AI_CALL = gql`
 `;
 
 export const START_CRM_PORTAL_CALL = gql`
-  mutation StartCrmPortalCall($entity_type: CommsLogEntity!, $id: ID!, $contact_number: String!, $agent_number: String, $contact_name: String) {
-    startCrmPortalCall(entity_type: $entity_type, id: $id, contact_number: $contact_number, agent_number: $agent_number, contact_name: $contact_name) {
+  mutation StartCrmPortalCall(
+    $entity_type: CommsLogEntity!
+    $id: ID!
+    $contact_number: String!
+    $agent_number: String
+    $contact_name: String
+    $provider: CallProvider
+  ) {
+    startCrmPortalCall(
+      entity_type: $entity_type
+      id: $id
+      contact_number: $contact_number
+      agent_number: $agent_number
+      contact_name: $contact_name
+      provider: $provider
+    ) {
       ok
       message
       code
@@ -99,7 +125,16 @@ export const CRM_CALL_SETUP = gql`
       recording_enabled
       live_transcription
       can_configure
+      provider
+      providers { provider configured missing from_number recording_enabled live_transcription supports_hold realtime_ai }
     }
+  }
+`;
+
+/** What a real-time (Vobiz) AI call can be set to: the voices of the configured voice model. */
+export const CRM_AI_CALL_OPTIONS = gql`
+  query CrmAiCallOptions {
+    crmAiCallOptions { realtime_available stt_model tts_model voices default_voice }
   }
 `;
 
@@ -127,6 +162,7 @@ const LIVE_CALL_FIELDS = `
   answered_at
   muted
   on_hold
+  call_provider
   transcript_segments { seq speaker text confidence at }
 `;
 
@@ -137,16 +173,28 @@ export const MY_ACTIVE_CRM_CALL = gql`
   }
 `;
 
+export type CallProviderSetup = Pick<
+  CrmCallProviderSetup,
+  'provider' | 'configured' | 'missing' | 'from_number' | 'recording_enabled' | 'live_transcription' | 'supports_hold' | 'realtime_ai'
+>;
+
 export type CallSetup = Pick<
   CrmCallSetup,
   'configured' | 'missing' | 'from_number' | 'agent_number' | 'agent_source' | 'recording_enabled' | 'live_transcription' | 'can_configure'
->;
+> & {
+  /** The default carrier; null when none is configured. */
+  provider?: CallProvider | null;
+  /** Every carrier, configured or not. */
+  providers?: CallProviderSetup[] | null;
+};
+
+export type AiCallOptions = Pick<CrmAiCallOptions, 'realtime_available' | 'stt_model' | 'tts_model' | 'voices' | 'default_voice'>;
 
 export type TranscriptSegment = Pick<CommsTranscriptSegment, 'seq' | 'speaker' | 'text' | 'confidence' | 'at'>;
 
 export type LiveCallLog = Pick<
   CommunicationLog,
-  'id' | 'entity_type' | 'entity_id' | 'contact_name' | 'contact_value' | 'from_number' | 'status' | 'answered_at' | 'muted' | 'on_hold'
+  'id' | 'entity_type' | 'entity_id' | 'contact_name' | 'contact_value' | 'from_number' | 'status' | 'answered_at' | 'muted' | 'on_hold' | 'call_provider'
 > & { transcript_segments: TranscriptSegment[] };
 
 export type CallControlResult = Pick<CrmCallControlResult, 'ok' | 'message' | 'log_id' | 'status' | 'muted' | 'on_hold'>;
@@ -177,7 +225,7 @@ export interface CrmCallPrompt {
 export interface CrmAiCallResult {
   ok: boolean;
   message: string;
-  /** Why the call was not placed, e.g. TWILIO_NOT_CONFIGURED. */
+  /** Why the call was not placed, e.g. TWILIO_NOT_CONFIGURED or VOBIZ_NOT_CONFIGURED. */
   code?: string | null;
   log_id: string | null;
   external_id: string | null;

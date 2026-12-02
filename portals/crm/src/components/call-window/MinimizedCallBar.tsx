@@ -4,6 +4,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 import { callStatusView } from '../call/callStatusView';
 import CallControls from './CallControls';
 import { formatDuration, useCallClock } from './useCallClock';
+import { useHoldSupported } from './useHoldSupported';
 import type { CallSession } from './useCallSession';
 
 /** What a minimized call window keeps on show: status, duration, Mute and End. */
@@ -11,6 +12,7 @@ export default function MinimizedCallBar({ session }: Readonly<{ session: CallSe
   const { t } = useTranslation();
   const seconds = useCallClock(session.answeredAt, session.live);
   const view = callStatusView(session.status, session.onHold);
+  const holdSupported = useHoldSupported(session.provider);
 
   return (
     <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }} data-testid="call-window-minimized">
@@ -25,6 +27,7 @@ export default function MinimizedCallBar({ session }: Readonly<{ session: CallSe
           onHold={session.onHold}
           connected={session.status === 'IN_PROGRESS'}
           busy={session.busy}
+          holdSupported={holdSupported}
           onControl={(action) => fireAndForget(session.control(action), logs.portal.crm, 'MinimizedCallBar', action)}
         />
       )}

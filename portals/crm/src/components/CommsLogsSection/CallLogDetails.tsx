@@ -1,12 +1,12 @@
-import { Box, Chip, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Chip, Stack, Typography } from '@mui/material';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
+import { DuncitButton } from '@duncit/buttons';
 import { formatTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
-import { crmCallHasTranscript, crmTranscriptLabelKey } from '@duncit/utils';
+import { crmCallHasTranscript, crmFormatCallCost, crmTranscriptLabelKey } from '@duncit/utils';
 import { TranscriptWave } from './statusVisuals';
 import CallSummaryCard from './CallSummaryCard';
+import CallRecordingPlayer from './CallRecordingPlayer';
 import type { CommunicationLogItem } from '../../api/comms.gql';
 
 
@@ -18,7 +18,23 @@ interface Props {
   summarizing?: boolean;
 }
 
-/** One call's transcript (by speaker when it was transcribed live), AI summary and recording. */
+/** What the carrier billed (or that it has not said yet), the billed seconds and why the call ended. */
+function CallCostLine({ log }: Readonly<{ log: CommunicationLogItem }>) {
+  const { t } = useTranslation();
+  // Only calls placed through a carrier have a bill; SIM calls and emails do not.
+  if (!log.call_provider) return null;
+  const cost = crmFormatCallCost(log.cost_amount, log.cost_currency);
+  const parts = [cost ? `${t('crm.call.costLabel')}: ${cost}` : t('crm.call.costPending')];
+  if (log.billed_seconds != null) parts.push(t('crm.call.billedSeconds', { vars: { seconds: String(log.billed_seconds) } }));
+  if (log.hangup_cause) parts.push(t('crm.call.hangupCause', { vars: { cause: log.hangup_cause } }));
+  return (
+    <Typography variant="caption" sx={{ color: 'text.secondary' }} data-testid="call-cost">
+      {parts.join(' · ')}
+    </Typography>
+  );
+}
+
+/** One call's transcript (by speaker when it was transcribed live), AI summary, cost and recording. */
 export default function CallLogDetails({ log, onRequestTranscript, onSummarize, refreshing, summarizing }: Readonly<Props>) {
   const { t } = useTranslation();
   const segments = log.transcript_segments ?? [];
@@ -49,6 +65,7 @@ export default function CallLogDetails({ log, onRequestTranscript, onSummarize, 
           {t('crm.call.fromNumber', { vars: { number: log.from_number } })}
         </Typography>
       )}
+      <CallCostLine log={log} />
       <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
         {hasTranscript ? (
           <Box sx={{ width: '100%' }}>
@@ -70,13 +87,7 @@ export default function CallLogDetails({ log, onRequestTranscript, onSummarize, 
             )}
           </Stack>
         )}
-        {log.recording_url && (
-          <Tooltip title={t('crm.components.openRecording')}>
-            <DuncitIconButton size="small" component="a" href={log.recording_url} target="_blank" rel="noreferrer" aria-label={t('crm.components.openRecording')}>
-              <OpenInNewIcon fontSize="small" />
-            </DuncitIconButton>
-          </Tooltip>
-        )}
+        {log.recording_url && <CallRecordingPlayer url={log.recording_url} />}
       </Stack>
       <CallSummaryCard summary={log.summary} canSummarize={hasTranscript} busy={!!summarizing} onSummarize={() => onSummarize(log.id)} />
     </Stack>

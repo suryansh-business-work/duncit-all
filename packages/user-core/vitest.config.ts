@@ -12,7 +12,8 @@ export default defineConfig({
       // read the silence as 0%.
       reportOnFailure: true,
       // lcov is what SonarQube reads (sonar.javascript.lcov.reportPaths).
-      reporter: ['text-summary', 'lcov'],
+      // text with skipFull names the files below 100% in the CI log, so a gap can be found without a local run.
+      reporter: ['text-summary', 'lcov', ['text', { skipFull: true }]],
       reportsDirectory: './coverage',
       include: ['src/**/*.ts'],
       // Pure re-export barrel and type-only module, no logic to cover —

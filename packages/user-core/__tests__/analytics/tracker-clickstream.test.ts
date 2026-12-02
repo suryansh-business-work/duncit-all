@@ -66,14 +66,18 @@ describe('createProductTracker with the clickstream gate', () => {
 
   it('takes the batch size and flush interval from the config', async () => {
     const { tracker, batches } = setup();
+    // session_started + 4 events fill the config's batch of 5, which leaves at once.
     for (let index = 0; index < 4; index += 1) tracker.track('scroll_started');
-    await Promise.resolve();
     expect(batches).toHaveLength(1);
     expect(batches[0]).toHaveLength(5);
+    await tracker.flush();
+    // A lone event waits for the config's 3 s flush interval, not the 10 s default.
     tracker.track('scroll_started');
-    vi.advanceTimersByTime(3_000);
-    await Promise.resolve();
+    await vi.advanceTimersByTimeAsync(2_999);
+    expect(batches).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(1);
     expect(batches).toHaveLength(2);
+    expect(batches[1]).toHaveLength(1);
   });
 
   it('carries a duration the event closes, never negative', async () => {
@@ -87,6 +91,7 @@ describe('createProductTracker with the clickstream gate', () => {
 
   it('works without a device reader, and reports the screen on top', async () => {
     const { tracker, sent } = setup({ device: undefined });
+    expect(tracker.sessionId()).toBe('');
     tracker.screen('Leads');
     await tracker.flush();
     expect(tracker.currentScreen()).toBe('Leads');
@@ -143,9 +148,14 @@ describe('createProductTracker — edges', () => {
     });
     const tracker = createProductTracker({ platform: 'android', appVersion: '1', send, allowed: () => true });
     for (let index = 0; index < 205; index += 1) tracker.track('search_performed', { properties: { n: index } });
+    // The first send fails while the rest are still being queued; on its way back the
+    // queue is over its 200 cap and the five oldest give way. The retry starts after them.
     await tracker.flush();
+    await tracker.flush();
+    expect(calls).toHaveLength(2);
+    expect(JSON.parse(calls[0][0].properties_json).n).toBe(0);
     const last = calls.at(-1) ?? [];
-    expect(JSON.parse(last[0].properties_json).n).toBeGreaterThan(4);
+    expect(JSON.parse(last[0].properties_json).n).toBe(5);
   });
 });
 

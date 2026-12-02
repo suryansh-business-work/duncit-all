@@ -203,14 +203,20 @@ export function startProductAnalytics(): () => void {
   const unsubscribeConsent = useAnalyticsConsentStore.subscribe((state, previous) => {
     const on = analyticsOn(state);
     if (on === analyticsOn(previous)) return;
-    if (!on) fireAndForget(clearStoredQueue(), logs.crmApp, 'crm-app/product-analytics', 'clearQueue');
+    if (!on)
+      fireAndForget(clearStoredQueue(), logs.crmApp, 'crm-app/product-analytics', 'clearQueue');
     capture.sync();
   });
   const subscription = AppState.addEventListener('change', (state) => {
     if (state === 'active') {
       active.foreground();
       // Back in front: pick up a switch changed meanwhile (an emergency stop applies at once).
-      fireAndForget(refreshClickstreamConfig().then(capture.sync), logs.crmApp, 'crm-app/product-analytics', 'config');
+      fireAndForget(
+        refreshClickstreamConfig().then(capture.sync),
+        logs.crmApp,
+        'crm-app/product-analytics',
+        'config',
+      );
     } else if (state === 'background') {
       capture.background();
       active.background();

@@ -160,7 +160,10 @@ export function createScreenRecorder(deps: RecorderDeps) {
         busy: false,
       };
       current = session;
-      session.timer = every(() => fireAndForget(tick(session), logs.crmApp, 'crm-app/clickstream', 'recordingTick'), Math.round(1000 / fps));
+      session.timer = every(
+        () => fireAndForget(tick(session), logs.crmApp, 'crm-app/clickstream', 'recordingTick'),
+        Math.round(1000 / fps),
+      );
     },
     stop,
     recordingScreen: (): string | null => current?.screen ?? null,

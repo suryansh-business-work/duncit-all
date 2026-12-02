@@ -49,8 +49,9 @@ describe('createProductTracker', () => {
     expect(sent()).toEqual([
       expect.objectContaining({
         event_name: 'app_open',
-        client_event_id: 'id1',
-        session_id: 'id2',
+        // The session is opened before the event is numbered, so it takes the first id.
+        client_event_id: 'id2',
+        session_id: 'id1',
         occurred_at: '2026-10-31T10:00:00.000Z',
         platform: 'android',
         app_version: '1.87.201',

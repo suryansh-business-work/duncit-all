@@ -39,7 +39,11 @@ function loadGate(netinfo?: () => unknown): Gate {
   }
   jest.isolateModules(() => {
     // The isolated registry has its own react-native: the platform the spec set goes onto that one.
-    Object.defineProperty(jest.requireActual<typeof import('react-native')>('react-native').Platform, 'OS', { value: os, configurable: true });
+    Object.defineProperty(
+      jest.requireActual<typeof import('react-native')>('react-native').Platform,
+      'OS',
+      { value: os, configurable: true },
+    );
     gate = jest.requireActual<Gate>('../clickstream/gate');
     request = jest.requireMock<{ gqlRequest: jest.Mock }>('@/services/graphql.client').gqlRequest;
   });

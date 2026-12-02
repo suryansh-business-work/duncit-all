@@ -1,3 +1,4 @@
+import { fnv1a } from '../../../../utils/fnv1a';
 import type { SparseVector } from './qdrant.client';
 
 /**
@@ -13,14 +14,7 @@ import type { SparseVector } from './qdrant.client';
 const TOKEN = /[\p{L}\p{N}_]+/gu;
 const STOP = new Set(['the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'is', 'it', 'for', 'on', 'with', 'as', 'at', 'by', 'be', 'this', 'that', 'are', 'was', 'from']);
 
-export function fnv1a(token: string): number {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < token.length; i += 1) {
-    hash ^= token.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193) >>> 0;
-  }
-  return hash >>> 0;
-}
+export { fnv1a };
 
 /** Parts of an identifier: camelCase humps and snake/kebab segments. */
 function parts(word: string): string[] {

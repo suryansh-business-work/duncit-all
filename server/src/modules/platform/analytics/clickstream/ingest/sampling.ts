@@ -4,23 +4,14 @@
  * 2^32, is below the rate. Deterministic, so a session is either fully in or
  * fully out, and the server can drop what an old build should not have sent.
  *
- * The same function lives in `@duncit/user-core` (analytics/clickstream/sampling.ts);
- * server/src imports no `@duncit/*` package — keep the two in step (a unit test
- * checks both give the same answers).
+ * The device's copy is in `@duncit/user-core` (analytics/clickstream/sampling.ts);
+ * server/src imports no `@duncit/*` package, so a unit test checks both agree.
  */
+import { fnv1a } from '../../../../../utils/fnv1a';
 
-const FNV_OFFSET = 0x811c9dc5;
-const FNV_PRIME = 0x01000193;
+export { fnv1a };
+
 const TWO_TO_32 = 0x1_0000_0000;
-
-export function fnv1a(text: string): number {
-  let hash = FNV_OFFSET;
-  for (let index = 0; index < text.length; index += 1) {
-    hash ^= text.charCodeAt(index);
-    hash = Math.imul(hash, FNV_PRIME) >>> 0;
-  }
-  return hash >>> 0;
-}
 
 export function inSample(id: string, rate: number): boolean {
   if (rate >= 1) return true;

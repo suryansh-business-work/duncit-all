@@ -2103,6 +2103,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
     path: "packages/utils/package.json",
     private: true,
     dependencies: [
+      { name: "@duncit/i18n", range: "workspace:*", kind: "devDependencies" },
       { name: "@vitest/coverage-v8", range: "^4.1.11", kind: "devDependencies" },
       { name: "jsdom", range: "^30.1.1", kind: "devDependencies" },
       { name: "typescript", range: "^7.0.2", kind: "devDependencies" },

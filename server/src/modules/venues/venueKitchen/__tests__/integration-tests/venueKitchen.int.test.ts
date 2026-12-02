@@ -269,6 +269,17 @@ describe('what each role’s board shows', () => {
     // Three paid today, one served; the cancelled one's money went back, so it is not a sale.
     expect(owner.today).toEqual({ orders: 3, served: 1, revenue: 960, currency_symbol: expect.any(String) });
   });
+
+  it('tells each screen which steps it may take, so it draws only those buttons', async () => {
+    const venue = await makeVenue();
+    const movesFor = async (role: VenueKitchenRole) =>
+      (await Query.venueKitchenBoard({}, { session: await screenFor(venue, role) })).moves_to;
+    expect(await movesFor('CHEF')).toEqual(['ACCEPTED', 'PREPARING', 'READY']);
+    expect(await movesFor('KITCHEN')).toEqual([]);
+    for (const role of ['MANAGER', 'OWNER'] as const) {
+      expect(await movesFor(role)).toEqual(['ACCEPTED', 'PREPARING', 'READY', 'SERVED']);
+    }
+  });
 });
 
 describe('what each role may do to an order', () => {

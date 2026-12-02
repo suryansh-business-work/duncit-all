@@ -17,7 +17,6 @@ import {
   type KitchenUrgency,
   type VenueFoodOrderStatus,
   type VenueKitchenOrder,
-  type VenueKitchenRole,
 } from '@duncit/utils';
 
 /** The palette each wait is painted with — green, then amber, then red as the order waits. */
@@ -29,7 +28,8 @@ const URGENCY_COLOR: Readonly<Record<KitchenUrgency, 'success' | 'warning' | 'er
 
 interface Props {
   order: VenueKitchenOrder;
-  role: VenueKitchenRole;
+  /** The steps this screen may take an order to — the board's moves_to, decided by the server. */
+  movesTo: readonly VenueFoodOrderStatus[];
   /** The server's time now, so the wait reads right on a TV whose clock is out. */
   nowMs: number;
   busy: boolean;
@@ -41,11 +41,11 @@ interface Props {
  * wait first and largest, then each dish with its quantity, then the guest's
  * note. Money and the phone number show only when the role was sent them.
  */
-export default function KitchenOrderCard({ order, role, nowMs, busy, onMove }: Readonly<Props>) {
+export default function KitchenOrderCard({ order, movesTo, nowMs, busy, onMove }: Readonly<Props>) {
   const { t } = useTranslation();
   const minutes = kitchenWaitMinutes(order, nowMs);
   const color = URGENCY_COLOR[kitchenUrgency(minutes)];
-  const next = kitchenNextStep(role, order);
+  const next = kitchenNextStep(movesTo, order);
   const total = kitchenMoney(order.total, order.currency_symbol);
 
   return (

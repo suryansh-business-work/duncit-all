@@ -12,7 +12,6 @@ import {
   kitchenUrgency,
   parseFoodTables,
   toFoodMenuSaveInput,
-  VENUE_KITCHEN_POWERS,
   venueKitchenPath,
   type FoodMenuFormValues,
   type FoodMenuMode,
@@ -99,6 +98,8 @@ interface FlowMock {
 interface ScreenMock {
   venueId: string;
   role: VenueKitchenRole;
+  /** What the server's board sends this role's screen as moves_to (a chef's, here). */
+  movesTo: VenueFoodOrderStatus[];
   status: VenueFoodOrderStatus;
   minutesWaiting: number;
 }
@@ -181,17 +182,17 @@ export default defineDemos('venue-food', [
     id: 'staff-screens',
     title: 'What each staff order screen shows and may do',
     note:
-      'Food Orders › Order screens hands out one link per role. Change the role (OWNER, MANAGER, CHEF, KITCHEN) or an order’s status and watch the step its screen offers; minutes paid ago turn a card amber at 10 and red at 20. No screen cancels or refunds — the server applies the same table.',
+      'Food Orders › Order screens hands out one link per role. The server decides each role’s steps and sends them as moves_to (owner and manager: up to SERVED; chef: up to READY; kitchen: none). Change moves_to or the order’s status and watch the step its screen offers; minutes paid ago turn a card amber at 10 and red at 20. No screen cancels or refunds.',
     mock: {
       venueId: '64b7f0c2a1e4c9d3f0a1b2c3',
       role: 'CHEF',
+      movesTo: ['ACCEPTED', 'PREPARING', 'READY'],
       status: 'PREPARING',
       minutesWaiting: 12,
     },
     compute: (mock) => ({
       'Screen link (Partners console path)': venueKitchenPath(mock.venueId, mock.role),
-      'What the role sees and may do': VENUE_KITCHEN_POWERS[mock.role],
-      'Step its screen offers': kitchenNextStep(mock.role, { status: mock.status }),
+      'Step its screen offers': kitchenNextStep(mock.movesTo, { status: mock.status }),
       'Card colour': kitchenUrgency(mock.minutesWaiting),
     }),
   }),

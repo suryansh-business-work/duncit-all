@@ -21,7 +21,6 @@ import {
   SIGN_IN_VENUE_KITCHEN_MUTATION,
   VENUE_KITCHEN_BOARD_QUERY,
   VENUE_KITCHEN_LOGINS_QUERY,
-  VENUE_KITCHEN_POWERS,
   VENUE_KITCHEN_ROLES,
   VENUE_KITCHEN_SCREEN_QUERY,
   venueKitchenPath,
@@ -55,34 +54,30 @@ const order = (over: Partial<VenueKitchenOrder> = {}): VenueKitchenOrder => ({
 const MINUTE = 60_000;
 const PAID_AT = Date.parse('2026-12-02T10:00:00.000Z');
 
-describe('who may do what on a screen', () => {
+// What the server sends a chef's screen and a manager's (venueKitchen.constants.ts decides).
+const CHEF_MOVES = ['ACCEPTED', 'PREPARING', 'READY'] as const;
+const MANAGER_MOVES = ['ACCEPTED', 'PREPARING', 'READY', 'SERVED'] as const;
+
+describe('the step a screen offers', () => {
   it('lists the four roles in the order the owner card shows them', () => {
     expect(VENUE_KITCHEN_ROLES).toEqual(['OWNER', 'MANAGER', 'CHEF', 'KITCHEN']);
   });
 
-  it('keeps money and phone numbers to the owner and the manager', () => {
-    expect(VENUE_KITCHEN_ROLES.filter((role) => VENUE_KITCHEN_POWERS[role].seesMoney)).toEqual(['OWNER', 'MANAGER']);
-    expect(VENUE_KITCHEN_ROLES.filter((role) => VENUE_KITCHEN_POWERS[role].seesPhone)).toEqual(['OWNER', 'MANAGER']);
-    expect(VENUE_KITCHEN_ROLES.filter((role) => VENUE_KITCHEN_POWERS[role].seesToday)).toEqual(['OWNER']);
-  });
-
-  it('lets no role cancel: CANCELLED is never a step a screen takes', () => {
-    for (const role of VENUE_KITCHEN_ROLES) expect(VENUE_KITCHEN_POWERS[role].movesTo).not.toContain('CANCELLED');
-  });
-
-  it('offers the chef every step up to ready, and the kitchen TV none', () => {
-    expect(kitchenNextStep('CHEF', { status: 'PLACED' })).toBe('ACCEPTED');
-    expect(kitchenNextStep('CHEF', { status: 'PREPARING' })).toBe('READY');
+  it('offers the next step on the path when the board allows it — a chef up to ready', () => {
+    expect(kitchenNextStep(CHEF_MOVES, { status: 'PLACED' })).toBe('ACCEPTED');
+    expect(kitchenNextStep(CHEF_MOVES, { status: 'PREPARING' })).toBe('READY');
     // Handing food over is front of house: the chef's screen stops at ready.
-    expect(kitchenNextStep('CHEF', { status: 'READY' })).toBeNull();
-    for (const status of KITCHEN_BOARD_STATUSES) expect(kitchenNextStep('KITCHEN', { status })).toBeNull();
+    expect(kitchenNextStep(CHEF_MOVES, { status: 'READY' })).toBeNull();
   });
 
-  it('offers the manager and the owner the serve step too, and nothing past the end of the path', () => {
-    expect(kitchenNextStep('MANAGER', { status: 'READY' })).toBe('SERVED');
-    expect(kitchenNextStep('OWNER', { status: 'READY' })).toBe('SERVED');
-    expect(kitchenNextStep('OWNER', { status: 'SERVED' })).toBeNull();
-    expect(kitchenNextStep('OWNER', { status: 'CANCELLED' })).toBeNull();
+  it('offers nothing on a display-only screen', () => {
+    for (const status of KITCHEN_BOARD_STATUSES) expect(kitchenNextStep([], { status })).toBeNull();
+  });
+
+  it('offers serving to a screen allowed it, and nothing past the end of the path or off it', () => {
+    expect(kitchenNextStep(MANAGER_MOVES, { status: 'READY' })).toBe('SERVED');
+    expect(kitchenNextStep(MANAGER_MOVES, { status: 'SERVED' })).toBeNull();
+    expect(kitchenNextStep(MANAGER_MOVES, { status: 'CANCELLED' })).toBeNull();
   });
 });
 
@@ -125,6 +120,12 @@ describe('the board', () => {
 
   it('never shows a negative wait when the device clock is behind', () => {
     expect(kitchenWaitMinutes(order(), PAID_AT - 3 * MINUTE)).toBe(0);
+  });
+
+  it('shows no wait, and sorts first, an order whose time cannot be read', () => {
+    const unreadable = order({ id: 'unreadable', paid_at: null, created_at: 'not a date' });
+    expect(kitchenWaitMinutes(unreadable, PAID_AT)).toBe(0);
+    expect(kitchenBoardColumns([order(), unreadable])[0].orders.map((row) => row.id)).toEqual(['unreadable', 'o1']);
   });
 
   it('turns a card amber, then red, at the two thresholds', () => {
@@ -216,5 +217,7 @@ describe('the screen documents', () => {
       expect(doc).toContain('customer_phone');
       expect(doc).toContain('paid_at');
     }
+    // The board says which steps its screen may take: the role table lives on the server alone.
+    expect(VENUE_KITCHEN_BOARD_QUERY).toContain('moves_to');
   });
 });

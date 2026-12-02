@@ -19,7 +19,7 @@ function KitchenScreen({ venueId, role }: Readonly<{ venueId: string; role: Venu
   }, [clear]);
 
   if (session) {
-    return <KitchenBoard session={session} role={role} onSessionEnded={onSessionEnded} onSignOut={clear} />;
+    return <KitchenBoard session={session} onSessionEnded={onSessionEnded} onSignOut={clear} />;
   }
   return (
     <KitchenSignIn

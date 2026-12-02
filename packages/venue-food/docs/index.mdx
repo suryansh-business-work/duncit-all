@@ -75,9 +75,10 @@ lives below it:
   (`venueKitchenPath`) into an absolute link: the Partners console passes its own origin, mWeb
   `partnerPortalUrl`. The screen itself is the Partners console's public `/kitchen/:venueId/:role`
   route — a food-themed sign-in, then a full-screen board that polls every 10 s, keeps the TV awake
-  and counts waits on the server's clock. What each role sees and may do is
-  `VENUE_KITCHEN_POWERS` (`@duncit/utils` venue-kitchen), enforced again on the server; no screen
-  cancels or refunds. Saving or removing a login signs out every screen of that role.
+  and counts waits on the server's clock. What each role sees and may do is the server's alone
+  (`venueKitchen.constants.ts`): hidden fields come back null and the board's `moves_to` says which
+  steps the screen may offer; no screen cancels or refunds. Saving or removing a login signs out
+  every screen of that role.
 
 ### The food fields, for a bigger venue form
 

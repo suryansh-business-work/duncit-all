@@ -98,6 +98,8 @@ async function boardFor(screen: KitchenScreen) {
     role: screen.role,
     server_time: new Date().toISOString(),
     orders: orders.map((order) => toKitchenOrderPub(order, powers)),
+    // The screen's buttons follow this, so the role table lives here alone.
+    moves_to: powers.movesTo,
     today,
   };
 }

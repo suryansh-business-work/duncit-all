@@ -80,6 +80,8 @@ export const venueKitchenTypeDefs = /* GraphQL */ `
     server_time: String!
     "Oldest first; at most 100."
     orders: [VenueKitchenOrder!]!
+    "The steps this screen's role may move an order to; empty for a display-only screen. The screen draws a button only for these."
+    moves_to: [VenueFoodOrderStatus!]!
     "Null unless the role sees today's numbers."
     today: VenueKitchenToday
   }

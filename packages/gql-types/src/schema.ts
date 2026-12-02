@@ -74335,6 +74335,8 @@ export type VenueKitSubmitResult = {
 
 export type VenueKitchenBoard = {
   __typename?: 'VenueKitchenBoard';
+  /** The steps this screen's role may move an order to; empty for a display-only screen. The screen draws a button only for these. */
+  moves_to: Array<VenueFoodOrderStatus>;
   /** Oldest first; at most 100. */
   orders: Array<VenueKitchenOrder>;
   role: VenueKitchenRole;

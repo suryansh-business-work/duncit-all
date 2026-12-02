@@ -5010,15 +5010,17 @@ opened with the e-mail and password the owner set for it, then a full-screen liv
 Partners console (`/kitchen/:venueId/:role`). One contract for that screen, the owner's card in
 `@duncit/venue-food` (Partners console + mWeb) and the native `VenueKitchenScreensCard`.
 
-- **Who may do what**: `VENUE_KITCHEN_POWERS[role]` — `seesMoney` / `seesPhone` (owner and
-  manager), `seesToday` (owner), `movesTo` (chef: accept → ready; manager and owner: up to served;
-  kitchen TV: nothing). No role cancels. The server keeps the same table and is the authority.
+- **Who may do what** lives on the server alone (`venueKitchen.constants.ts`): money and phone
+  numbers come back null for the chef and the kitchen TV, `today` only for the owner, and the
+  board sends `moves_to` — the steps the role may take (chef: accept → ready; manager and owner: up
+  to served; kitchen TV: none). No role cancels. The client keeps no copy of the table.
 - **Links**: `venueKitchenPath(venueId, role)`, `venueKitchenRoleFromParam(param)`,
   `venueKitchenSessionKey(venueId, role)` (where a signed-in screen keeps its session).
 - **Board**: `kitchenBoardColumns(orders)` (New, Accepted, Cooking, Ready — oldest first),
   `kitchenWaitMinutes(order, nowMs)`, `kitchenUrgency(minutes)` (amber at
   `KITCHEN_LATE_AFTER_MINUTES`, red at `KITCHEN_URGENT_AFTER_MINUTES`), `kitchenClockSkew`
-  (count on the server's clock), `kitchenNextStep(role, order)`, `isKitchenSessionEnded(error)`.
+  (count on the server's clock), `kitchenNextStep(board.moves_to, order)`,
+  `isKitchenSessionEnded(error)`. An order whose time cannot be read waits 0 minutes and sorts first.
 - **Words**: `venueKitchenRoleLabel`, `venueKitchenRoleHint`, `kitchenColumnLabel`,
   `kitchenWaitLabel`, `kitchenTableLabel`, `kitchenMoney`, `kitchenLastSignInText`.
 - **Documents**: `VENUE_KITCHEN_LOGINS_QUERY`, `SET_VENUE_KITCHEN_LOGIN_MUTATION`,
@@ -5030,7 +5032,8 @@ Partners console (`/kitchen/:venueId/:role`). One contract for that screen, the 
 import { kitchenNextStep, venueKitchenPath } from '@duncit/utils';
 
 venueKitchenPath(venue.id, 'CHEF'); // '/kitchen/<id>/chef'
-kitchenNextStep('CHEF', { status: 'READY' }); // null — serving is front of house
+// A chef's board sends moves_to ['ACCEPTED', 'PREPARING', 'READY'].
+kitchenNextStep(board.moves_to, { status: 'READY' }); // null — serving is front of house
 ```
 
 ## The product cart control — `cart-control`

@@ -1,7 +1,7 @@
 import { Alert, Badge, Box, CircularProgress, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
-import { kitchenBoardColumns, kitchenColumnLabel, type VenueKitchenRole } from '@duncit/utils';
+import { kitchenBoardColumns, kitchenColumnLabel } from '@duncit/utils';
 import KitchenBoardHeader from './KitchenBoardHeader';
 import KitchenOrderCard from './KitchenOrderCard';
 import { useKitchenBoard } from './useKitchenBoard';
@@ -9,7 +9,6 @@ import { useWakeLock } from './useScreenControls';
 
 interface Props {
   session: string;
-  role: VenueKitchenRole;
   /** The owner ended this sign-in (new password, login removed) or it expired. */
   onSessionEnded: () => void;
   onSignOut: () => void;
@@ -18,9 +17,9 @@ interface Props {
 /**
  * The signed-in screen: every paid order still with the kitchen in four
  * columns — new, accepted, cooking, ready — each oldest first, with the step
- * the role may take on each card. Keeps the TV awake while it is open.
+ * the server says this screen may take on each card. Keeps the TV awake while it is open.
  */
-export default function KitchenBoard({ session, role, onSessionEnded, onSignOut }: Readonly<Props>) {
+export default function KitchenBoard({ session, onSessionEnded, onSignOut }: Readonly<Props>) {
   const { t } = useTranslation();
   const live = useKitchenBoard(session, onSessionEnded);
   useWakeLock();
@@ -50,6 +49,7 @@ export default function KitchenBoard({ session, role, onSessionEnded, onSignOut 
   }
 
   const columns = kitchenBoardColumns(live.board.orders);
+  const movesTo = live.board.moves_to;
   return (
     <Stack spacing={3} data-testid="kitchen-board">
       <KitchenBoardHeader board={live.board} offline={live.offline} onSignOut={onSignOut} />
@@ -79,7 +79,7 @@ export default function KitchenBoard({ session, role, onSessionEnded, onSignOut 
                   <KitchenOrderCard
                     key={order.id}
                     order={order}
-                    role={role}
+                    movesTo={movesTo}
                     nowMs={live.nowMs}
                     busy={live.movingId === order.id}
                     onMove={live.move}

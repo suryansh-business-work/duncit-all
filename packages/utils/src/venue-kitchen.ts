@@ -10,9 +10,9 @@
  * Framework-free: documents travel as plain strings and every label is a
  * translation KEY.
  *
- * WHO MAY DO WHAT is decided by the server (venueKitchen.constants.ts carries
- * the same table); the copy here only decides what the screen offers, so a
- * button the server would refuse is never drawn.
+ * WHO MAY DO WHAT lives on the server alone (venueKitchen.constants.ts): a
+ * field a role may not see comes back null, and the board sends `moves_to`, the
+ * steps the role may take, so a button the server would refuse is never drawn.
  */
 
 import { formatMoney } from './format-money';
@@ -24,31 +24,6 @@ export type VenueKitchenRole = 'OWNER' | 'MANAGER' | 'CHEF' | 'KITCHEN';
 
 /** Every role, in the order the owner's card lists them. */
 export const VENUE_KITCHEN_ROLES: readonly VenueKitchenRole[] = ['OWNER', 'MANAGER', 'CHEF', 'KITCHEN'];
-
-/** What a role's screen shows and which steps it may take an order to. */
-export interface VenueKitchenPowers {
-  /** Line prices and order totals. */
-  seesMoney: boolean;
-  /** The guest's mobile number. */
-  seesPhone: boolean;
-  /** Today's orders and sales above the board. */
-  seesToday: boolean;
-  /** The statuses this role may move a paid order TO. Empty for a display-only screen. */
-  movesTo: readonly VenueFoodOrderStatus[];
-}
-
-const ALL_STEPS: readonly VenueFoodOrderStatus[] = ['ACCEPTED', 'PREPARING', 'READY', 'SERVED'];
-
-/**
- * Nobody cancels or refunds from a screen: a refund sends a guest's money back
- * and stays with the owner's own signed-in account in Venue Studio.
- */
-export const VENUE_KITCHEN_POWERS: Readonly<Record<VenueKitchenRole, VenueKitchenPowers>> = {
-  OWNER: { seesMoney: true, seesPhone: true, seesToday: true, movesTo: ALL_STEPS },
-  MANAGER: { seesMoney: true, seesPhone: true, seesToday: false, movesTo: ALL_STEPS },
-  CHEF: { seesMoney: false, seesPhone: false, seesToday: false, movesTo: ['ACCEPTED', 'PREPARING', 'READY'] },
-  KITCHEN: { seesMoney: false, seesPhone: false, seesToday: false, movesTo: [] },
-};
 
 /** The board's columns: every paid order still with the kitchen. SERVED and CANCELLED leave the board. */
 export const KITCHEN_BOARD_STATUSES: readonly VenueFoodOrderStatus[] = FOOD_ORDER_FLOW.filter(
@@ -150,6 +125,8 @@ export interface VenueKitchenBoard {
   /** The server's clock, so a TV whose own clock drifts still counts waits right. */
   server_time: string;
   orders: VenueKitchenOrder[];
+  /** The steps this screen's role may take an order to; empty for a display-only screen. */
+  moves_to: VenueFoodOrderStatus[];
   /** Null unless the role sees today's numbers. */
   today?: VenueKitchenToday | null;
 }
@@ -216,6 +193,7 @@ export const VENUE_KITCHEN_BOARD_QUERY = /* GraphQL */ `
       role
       server_time
       orders { ${ORDER_FIELDS} }
+      moves_to
       today { orders served revenue currency_symbol }
     }
   }
@@ -237,21 +215,27 @@ export interface KitchenBoardColumn {
   orders: VenueKitchenOrder[];
 }
 
+/** When the order started waiting, in ms — NaN when neither of its times can be read. */
 const waitStart = (order: Pick<VenueKitchenOrder, 'paid_at' | 'created_at'>): number =>
-  Date.parse(order.paid_at || order.created_at) || 0;
+  Date.parse(order.paid_at || order.created_at);
 
-/** The board's orders split into its columns, every column present even when empty. */
+/** The board's orders split into its columns, every column present even when empty. An unreadable time sorts first. */
 export function kitchenBoardColumns(orders: readonly VenueKitchenOrder[]): KitchenBoardColumn[] {
-  const sorted = [...orders].sort((a, b) => waitStart(a) - waitStart(b));
+  const sorted = [...orders].sort((a, b) => (waitStart(a) || 0) - (waitStart(b) || 0));
   return KITCHEN_BOARD_STATUSES.map((status) => ({
     status,
     orders: sorted.filter((order) => order.status === status),
   }));
 }
 
-/** Whole minutes since the order was paid, measured on `nowMs` (the server's clock where known). Never negative. */
+/**
+ * Whole minutes since the order was paid, measured on `nowMs` (the server's
+ * clock where known). Never negative, and 0 for an order whose time cannot be
+ * read — a wrong red card is worse than none.
+ */
 export function kitchenWaitMinutes(order: Pick<VenueKitchenOrder, 'paid_at' | 'created_at'>, nowMs: number): number {
-  return Math.max(0, Math.floor((nowMs - waitStart(order)) / 60_000));
+  const start = waitStart(order);
+  return Number.isNaN(start) ? 0 : Math.max(0, Math.floor((nowMs - start) / 60_000));
 }
 
 export type KitchenUrgency = 'fresh' | 'late' | 'urgent';
@@ -269,14 +253,14 @@ export function kitchenUrgency(minutes: number): KitchenUrgency {
 export const kitchenClockSkew = (serverTime: string, deviceNowMs: number): number =>
   (Date.parse(serverTime) || deviceNowMs) - deviceNowMs;
 
-/** The one step this role's screen offers for an order, or null (display-only, or a step it may not take). */
+/** The one step a screen offers for an order — the next on the kitchen's path, if the board's `moves_to` allows it — or null. */
 export function kitchenNextStep(
-  role: VenueKitchenRole,
+  movesTo: readonly VenueFoodOrderStatus[],
   order: Pick<VenueKitchenOrder, 'status'>,
 ): VenueFoodOrderStatus | null {
   const index = FOOD_ORDER_FLOW.indexOf(order.status);
   const next = index >= 0 ? FOOD_ORDER_FLOW[index + 1] : undefined;
-  return next && VENUE_KITCHEN_POWERS[role].movesTo.includes(next) ? next : null;
+  return next && movesTo.includes(next) ? next : null;
 }
 
 /** True when a board call failed because the screen's sign-in has ended. */

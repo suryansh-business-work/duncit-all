@@ -45,6 +45,14 @@ export const order = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
+/** The steps the server lets each role's screen take (venueKitchen.constants.ts), as the board sends them. */
+const MOVES_TO: Readonly<Record<VenueKitchenRole, string[]>> = {
+  OWNER: ['ACCEPTED', 'PREPARING', 'READY', 'SERVED'],
+  MANAGER: ['ACCEPTED', 'PREPARING', 'READY', 'SERVED'],
+  CHEF: ['ACCEPTED', 'PREPARING', 'READY'],
+  KITCHEN: [],
+};
+
 export const boardAnswer = (session: string, role: VenueKitchenRole, over: Record<string, unknown> = {}): MockedResponse => ({
   request: { query: VENUE_KITCHEN_BOARD, variables: { session } },
   result: {
@@ -55,6 +63,7 @@ export const boardAnswer = (session: string, role: VenueKitchenRole, over: Recor
         role,
         server_time: NOW,
         orders: [order()],
+        moves_to: MOVES_TO[role],
         today: null,
         ...over,
       },

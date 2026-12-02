@@ -4,10 +4,9 @@ import type { FoodOrderStatus } from '@modules/venues/venueFood/venueFoodOrder.m
  * A venue's staff order screens: one login per role, set by the owner, each
  * opening a full-screen live board of the venue's paid orders.
  *
- * This table is the authority on what each role's screen may see and do. The
- * clients carry the same one (@duncit/utils venue-kitchen.ts) only to decide
- * which buttons to draw — server/src imports no @duncit/* package, so the two
- * are kept in step by hand.
+ * This table is the only copy of what each role's screen may see and do: the
+ * fields a role may not see come back null, and the board sends `moves_to` so
+ * the screen draws a button only for a step this table allows.
  */
 
 export const VENUE_KITCHEN_ROLES = ['OWNER', 'MANAGER', 'CHEF', 'KITCHEN'] as const;

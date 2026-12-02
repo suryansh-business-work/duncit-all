@@ -257,7 +257,8 @@ describe('a clip of frames for the portal', () => {
     await until('failed', () => duncit.failed.length === 1);
     expect(duncit.failed[0]?.body).toMatchObject({ code: 'SAVE_FAILED' });
     expect(String(duncit.failed[0]?.body.message)).toContain('Unknown encoder libx264');
-    expect(existsSync(path.join(dir, 'journal.json'))).toBe(false);
+    // The journal is cleared once the server has the failure, a moment after the fake records it.
+    await until('journal cleared', () => !existsSync(path.join(dir, 'journal.json')));
   });
 
   it('fails when a frame is gone from ComfyUI, without an encoder being asked', async () => {

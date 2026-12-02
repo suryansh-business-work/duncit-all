@@ -411,6 +411,13 @@ export {
   makeConsoleLoginSchema,
   type ConsoleLoginValues,
 } from './console-login';
+// A venue staff screen's login, set by the owner (Partners console, mWeb, native).
+export {
+  KITCHEN_LOGIN_EMAIL_MAX,
+  kitchenLoginDefaults,
+  makeKitchenLoginSchema,
+  type KitchenLoginValues,
+} from './kitchen-login';
 // A WhatsApp user lead added or edited by hand (CRM portal + Duncit CRM app).
 export {
   makeUserLeadSchema,

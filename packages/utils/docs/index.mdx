@@ -5003,6 +5003,36 @@ const values = foodMenuToValues(venue);
 const input = toFoodMenuSaveInput(values, { sendAccount: false, mode: 'admin', savedGstin: venue.gstin ?? '' });
 ```
 
+## A venue's staff order screens — `venue-kitchen`
+
+Food Orders › Order screens hands out one link per role — Owner, Manager, Chef, Kitchen — each
+opened with the e-mail and password the owner set for it, then a full-screen live board on the
+Partners console (`/kitchen/:venueId/:role`). One contract for that screen, the owner's card in
+`@duncit/venue-food` (Partners console + mWeb) and the native `VenueKitchenScreensCard`.
+
+- **Who may do what**: `VENUE_KITCHEN_POWERS[role]` — `seesMoney` / `seesPhone` (owner and
+  manager), `seesToday` (owner), `movesTo` (chef: accept → ready; manager and owner: up to served;
+  kitchen TV: nothing). No role cancels. The server keeps the same table and is the authority.
+- **Links**: `venueKitchenPath(venueId, role)`, `venueKitchenRoleFromParam(param)`,
+  `venueKitchenSessionKey(venueId, role)` (where a signed-in screen keeps its session).
+- **Board**: `kitchenBoardColumns(orders)` (New, Accepted, Cooking, Ready — oldest first),
+  `kitchenWaitMinutes(order, nowMs)`, `kitchenUrgency(minutes)` (amber at
+  `KITCHEN_LATE_AFTER_MINUTES`, red at `KITCHEN_URGENT_AFTER_MINUTES`), `kitchenClockSkew`
+  (count on the server's clock), `kitchenNextStep(role, order)`, `isKitchenSessionEnded(error)`.
+- **Words**: `venueKitchenRoleLabel`, `venueKitchenRoleHint`, `kitchenColumnLabel`,
+  `kitchenWaitLabel`, `kitchenTableLabel`, `kitchenMoney`, `kitchenLastSignInText`.
+- **Documents**: `VENUE_KITCHEN_LOGINS_QUERY`, `SET_VENUE_KITCHEN_LOGIN_MUTATION`,
+  `REMOVE_VENUE_KITCHEN_LOGIN_MUTATION` (owner); `VENUE_KITCHEN_SCREEN_QUERY`,
+  `SIGN_IN_VENUE_KITCHEN_MUTATION`, `VENUE_KITCHEN_BOARD_QUERY`, `MOVE_VENUE_KITCHEN_ORDER_MUTATION`
+  (the screen; the last two take the screen's `session`).
+
+```ts
+import { kitchenNextStep, venueKitchenPath } from '@duncit/utils';
+
+venueKitchenPath(venue.id, 'CHEF'); // '/kitchen/<id>/chef'
+kitchenNextStep('CHEF', { status: 'READY' }); // null — serving is front of house
+```
+
 ## The product cart control — `cart-control`
 
 Every product card answers one question the same way: what does this product's cart button look

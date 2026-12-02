@@ -1455,3 +1455,20 @@ import { consoleLoginDefaults, makeConsoleLoginSchema } from '@duncit/forms/sche
 makeConsoleLoginSchema(t).safeParse({ email: ' asha@duncit.com ', password: '1' });
 // { success: true, data: { email: 'asha@duncit.com', password: '1' } }
 ```
+
+### A venue staff screen's login — `makeKitchenLoginSchema`
+
+What a venue owner types in Venue Studio › Food Orders › Order screens to give one role (Owner,
+Manager, Chef, Kitchen) its screen login: an address of the shape the API accepts (`@duncit/regex`
+`EMAIL`, at most `KITCHEN_LOGIN_EMAIL_MAX` = 254 characters, `venueFoodOwner.kitchen.email*`
+messages) and the member password policy typed twice (`passwordPairFields`, now exported: 8–100
+characters, the mismatch reported under the confirm box). The Partners console and mWeb bind it in
+`@duncit/venue-food`'s `KitchenLoginForm`, the native app in `KitchenLoginSheet`; the server checks
+the same length and shape. Signing in on the screen itself is `makeConsoleLoginSchema`.
+
+```ts
+import { kitchenLoginDefaults, makeKitchenLoginSchema } from '@duncit/forms/schemas';
+
+makeKitchenLoginSchema(t).safeParse({ email: ' tv@cafe.in ', new_password: 'tandoor-42', confirm_password: 'tandoor-42' });
+// { success: true, data: { email: 'tv@cafe.in', new_password: 'tandoor-42', confirm_password: 'tandoor-42' } }
+```

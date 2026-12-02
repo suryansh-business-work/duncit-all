@@ -17,7 +17,9 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
 const mockReplace = jest.fn();
+let mockRouteParams: { search?: string } | undefined;
 jest.mock('@react-navigation/native', () => ({
+  useRoute: () => ({ params: mockRouteParams }),
   useNavigation: () => ({
     canGoBack: () => true,
     navigate: mockNavigate,
@@ -68,6 +70,7 @@ const flagsOff = (...off: string[]) =>
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockRouteParams = undefined;
   mockedFlag.mockReturnValue(true);
   mockedVenues.mockReturnValue(venuesState());
   useStudioModeStore.setState({ mode: 'USER' });
@@ -300,6 +303,19 @@ describe('Studio menu groups, search and info', () => {
     expect(screen.getByTestId('studio-info-sheet')).toHaveTextContent(
       /Pods you started but did not publish/,
     );
+  });
+
+  it('puts the focus in the search box when the header search icon opened it', () => {
+    signedIn(['HOST']);
+    mockRouteParams = { search: '1' };
+    renderWithProviders(<HostOptionsScreen />);
+    expect(screen.getByTestId('studio-search')).toHaveProp('autoFocus', true);
+  });
+
+  it('leaves the focus alone when the Studio is opened any other way', () => {
+    signedIn(['HOST']);
+    renderWithProviders(<HostOptionsScreen />);
+    expect(screen.getByTestId('studio-search')).toHaveProp('autoFocus', false);
   });
 
   it('searches every studio held by synonym, naming each result’s studio, and switches studio to open it', () => {

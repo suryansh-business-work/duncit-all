@@ -7,8 +7,10 @@ import { initials, normalizeMe } from '@duncit/user-core';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
-  /** Search hides outside the USER studio (focused partner headers). */
+  /** Pod and club search: the USER studio only. */
   showSearch: boolean;
+  /** In a partner studio: its Options path, so the search button searches the Studio. */
+  studioSearchPath?: string | null;
   locationId: string;
   zoneName: string;
   onToast: (t: { title?: string; body?: string } | null) => void;
@@ -36,6 +38,7 @@ interface Props {
  */
 export default function HeaderQuickActions({
   showSearch,
+  studioSearchPath,
   locationId,
   zoneName,
   onToast,
@@ -45,7 +48,13 @@ export default function HeaderQuickActions({
   const { t } = useTranslation();
   return (
     <>
-      {showSearch && <HeaderSearchButton locationId={locationId} zoneName={zoneName} />}
+      {showSearch || studioSearchPath ? (
+        <HeaderSearchButton
+          locationId={locationId}
+          zoneName={zoneName}
+          studioPath={showSearch ? null : studioSearchPath}
+        />
+      ) : null}
       <Box data-tour="home-notifications" component="span" sx={{ display: 'inline-flex' }}>
         <HeaderNotificationsBell onToast={onToast} />
       </Box>

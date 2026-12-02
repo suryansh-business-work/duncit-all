@@ -43,11 +43,12 @@ function renderPage(
   roles: string[],
   verified = true,
   mocks: ComponentProps<typeof MockedProvider>['mocks'] = [venuesMock],
+  entry = '/options',
 ) {
   userInfo.mockReturnValue({ me: { roles, is_email_verified: verified }, loading: false });
   return render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
-      <MemoryRouter initialEntries={['/options']}>
+      <MemoryRouter initialEntries={[entry]}>
         <ConfirmProvider>
           <Routes>
             <Route path="/options" element={<StudioOptionsPage mode={mode} />} />
@@ -161,6 +162,16 @@ describe('StudioOptionsPage', () => {
     expect(within(sheet).getByText(/Pods you started but did not publish/)).toBeInTheDocument();
     fireEvent.click(within(sheet).getByTestId('studio-info-close'));
     await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('puts the focus in the search box when the header search icon opened it', () => {
+    renderPage('HOST', ['HOST'], true, [venuesMock], '/options?search=1');
+    expect(screen.getByTestId('studio-search')).toHaveFocus();
+  });
+
+  it('leaves the focus alone when the Studio is opened any other way', () => {
+    renderPage('HOST', ['HOST']);
+    expect(screen.getByTestId('studio-search')).not.toHaveFocus();
   });
 
   it('searches every studio held by title and synonym, naming each result’s studio', () => {

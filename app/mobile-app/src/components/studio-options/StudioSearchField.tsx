@@ -8,7 +8,13 @@ import { useTranslation } from '@/hooks/useTranslation';
 export function StudioSearchField({
   value,
   onChange,
-}: Readonly<{ value: string; onChange: (value: string) => void }>) {
+  autoFocus = false,
+}: Readonly<{
+  value: string;
+  onChange: (value: string) => void;
+  /** Opened from the header's search icon: the box takes the focus. */
+  autoFocus?: boolean;
+}>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   return (
@@ -32,6 +38,7 @@ export function StudioSearchField({
         aria-label={t('studioMenu.search.label')}
         autoCapitalize="none"
         returnKeyType="search"
+        autoFocus={autoFocus}
       />
       {value ? (
         <XStack

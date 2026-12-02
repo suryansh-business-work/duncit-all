@@ -52,7 +52,11 @@ vi.mock('../HeaderNotificationsBell', () => ({
 }));
 
 vi.mock('../HeaderSearchButton', () => ({
-  default: (props: any) => <div data-testid="search">{props.locationId}|{props.zoneName}</div>,
+  default: (props: any) => (
+    <div data-testid="search">
+      {props.locationId}|{props.zoneName}|{props.studioPath ?? 'pods'}
+    </div>
+  ),
 }));
 
 vi.mock('../HeaderToast', () => ({
@@ -216,7 +220,7 @@ describe('AppHeader', () => {
     expect(await screen.findByTestId('header-location')).toHaveTextContent('Delhi · North');
     // The header's search button shows on every USER-studio page, Home included,
     // and searches the selected city and zone.
-    expect(screen.getByTestId('search')).toHaveTextContent('loc-1|North');
+    expect(screen.getByTestId('search')).toHaveTextContent('loc-1|North|pods');
     expect(screen.getByTestId('tabs')).toHaveTextContent('tabs:all');
     // is_email_verified === false -> alert shown
     expect(await screen.findByText('Verify your email')).toBeInTheDocument();
@@ -320,9 +324,9 @@ describe('AppHeader', () => {
     studioModeValue = 'HOST';
     renderHeader();
     const chip = await screen.findByText('Host Studio');
-    // greeting not rendered in studio mode; search hidden
+    // greeting not rendered in studio mode; the search searches the Host Studio
     expect(screen.queryByTestId('greeting')).toBeNull();
-    expect(screen.queryByTestId('search')).toBeNull();
+    expect(screen.getByTestId('search').textContent?.endsWith('|/host/options')).toBe(true);
     fireEvent.click(chip);
     expect(mockNavigate).toHaveBeenCalledWith('/host/options');
     // Roles are switched on the Studio page or from the menu, not from the header.

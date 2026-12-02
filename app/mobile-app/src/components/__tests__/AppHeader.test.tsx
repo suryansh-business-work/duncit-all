@@ -137,12 +137,35 @@ describe('AppHeader', () => {
   it('hides the search icon in minimal mode', () => {
     renderWithProviders(<AppHeader minimal />);
     expect(screen.queryByTestId('header-search')).toBeNull();
+    expect(screen.queryByTestId('header-studio-search')).toBeNull();
   });
 
-  it('hides search but keeps the location switcher in a studio mode', () => {
+  it('keeps pod search, not Studio search, in User mode', () => {
+    renderWithProviders(<AppHeader />);
+    expect(screen.getByTestId('header-search')).toBeOnTheScreen();
+    expect(screen.queryByTestId('header-studio-search')).toBeNull();
+  });
+
+  it("searches the Studio in a studio mode: that studio's Options with its search focused", () => {
+    useStudioModeStore.setState({ mode: 'HOST' });
+    renderWithProviders(<AppHeader />);
+    const search = screen.getByTestId('header-studio-search');
+    expect(search).toHaveProp('aria-label', 'Search every studio’s options');
+    fireEvent.press(search);
+    expect(mockNavigate).toHaveBeenCalledWith('HostOptions', { search: '1' });
+  });
+
+  it('offers no Studio search on the minimal survey header, whatever studio is remembered', () => {
+    useStudioModeStore.setState({ mode: 'HOST' });
+    renderWithProviders(<AppHeader minimal />);
+    expect(screen.queryByTestId('header-studio-search')).toBeNull();
+  });
+
+  it('swaps pod search for Studio search but keeps the location switcher in a studio mode', () => {
     useStudioModeStore.setState({ mode: 'HOST' });
     renderWithProviders(<AppHeader />);
     expect(screen.queryByTestId('header-search')).toBeNull();
+    expect(screen.getByTestId('header-studio-search')).toBeOnTheScreen();
     expect(screen.getByTestId('header-studio-badge')).toBeOnTheScreen();
     expect(screen.getByTestId('header-location')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('header-location'));

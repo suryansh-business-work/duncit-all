@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Navigate, useNavigate } from 'react-router';
+import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Box, Skeleton, Stack, Typography } from '@mui/material';
 import AppsIcon from '@mui/icons-material/Apps';
@@ -58,6 +58,8 @@ function VenueOptionsPicker() {
 export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStudioMode }>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  // `?search=1`: opened from the header's search icon, so the search box takes the focus.
+  const [params] = useSearchParams();
   const { me, loading } = useUserInfo();
   const autoPods = useFeatureFlag('auto_pods');
   const products = useFeatureFlag(PRODUCT_VISIBILITY_FLAG);
@@ -119,7 +121,7 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
       <StudioRoleSwitcher modes={held} value={mode} onChange={switchRole} />
       {!locked && !loading && (
         <Box sx={{ px: 2 }}>
-          <StudioSearchField value={menu.query} onChange={menu.setQuery} />
+          <StudioSearchField value={menu.query} onChange={menu.setQuery} focusOnOpen={params.get('search') === '1'} />
         </Box>
       )}
       {mode === 'VENUE' && !locked && !menu.searching && <VenueOptionsPicker />}

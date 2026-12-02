@@ -8,6 +8,9 @@ import type { GiftCardSelection } from '@/utils/gift-cards';
 /** A sign-in method chosen on the Login options — its own stack entry (/login/with-otp). */
 export type LoginMethod = 'OTP' | 'PASSWORD';
 
+/** A studio Options screen's params: `search: '1'` opens it with the Studio search focused. */
+export type StudioOptionsParams = { search?: string } | undefined;
+
 /** The single React Navigation stack. Auth/Survey/App screens are gated by the
  * auth store, but they share one param list for typed navigation everywhere. */
 export type RootStackParamList = {
@@ -152,11 +155,13 @@ export type RootStackParamList = {
   /** /clubs/:clubId/edit — the club's own page. */
   ClubEdit: { clubId: string };
   ProductsManage: undefined;
-  /** The studios' Options pages — the one highlighted sidebar entry per studio. */
-  VenueOptions: undefined;
-  HostOptions: undefined;
-  ClubOptions: undefined;
-  BrandOptions: undefined;
+  /** The studios' Options pages — the one highlighted sidebar entry per studio.
+   * `search: '1'` (mWeb's `?search=1`) opens with the Studio search focused:
+   * the header's search icon in a partner studio. */
+  VenueOptions: StudioOptionsParams;
+  HostOptions: StudioOptionsParams;
+  ClubOptions: StudioOptionsParams;
+  BrandOptions: StudioOptionsParams;
   /** Venue Options → Your Venues, Publish Your Venue, Pods at Your Venue. */
   VenueList: undefined;
   VenuePublish: undefined;

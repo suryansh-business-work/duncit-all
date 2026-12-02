@@ -73,6 +73,18 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
   const openStudio = () => {
     if (effectiveStudio !== 'USER') navigation.navigate(STUDIO_ROUTE[effectiveStudio]);
   };
+  // In a partner studio the search icon searches the Studio — every studio's
+  // options, opened focused — as the Partner console's top-bar search does.
+  const studioSearchButton =
+    minimal || effectiveStudio === 'USER' ? null : (
+      <HeaderRoundButton
+        testID="header-studio-search"
+        label={t('studioMenu.search.label')}
+        onPress={() => navigation.navigate(STUDIO_ROUTE[effectiveStudio], { search: '1' })}
+      >
+        <MaterialIcons name="search" size={22} color={ink} />
+      </HeaderRoundButton>
+    );
 
   return (
     <YStack
@@ -89,7 +101,7 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
           onOpenStudio={openStudio}
           onOpenLocation={openLocation}
         />
-        {/* Round actions: Search · Alerts · avatar with online dot. Studio modes keep their focused header (no search). The cart
+        {/* Round actions: Search · Alerts · avatar with online dot. A studio's search searches the Studio. The cart
          * is a bottom-bar destination now, not a header action. */}
         <XStack alignItems="center" gap={8}>
           {showSearch && home ? searchButton : null}
@@ -98,6 +110,7 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
               {searchButton}
             </TourAnchor>
           ) : null}
+          {studioSearchButton}
           {minimal ? null : (
             <TourAnchor tour="home" anchor="home-notifications">
               <NotificationsBell />

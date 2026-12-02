@@ -134,8 +134,8 @@ export default function AppHeader({
           <SurveyHeaderActions onLogout={logout} />
         ) : (
           <>
-            {/* Studio modes (Host/Venue/ecomm) get a focused header — no search.
-             * The location picker is NOT one of the things they lose. */}
+            {/* Studio modes (Host/Venue/ecomm) get a focused header: their search
+             * searches the Studio. The location picker is NOT one of the things they lose. */}
             <LocationDialog
               {...loc.dialog}
               locations={locations}
@@ -146,6 +146,7 @@ export default function AppHeader({
              * cart is a bottom-bar destination, not a header action. */}
             <HeaderQuickActions
               showSearch={isUserStudio}
+              studioSearchPath={effectiveStudio === 'USER' ? null : STUDIO_OPTIONS_ENTRY[effectiveStudio].path}
               locationId={selectedLocationId}
               zoneName={selectedZoneName}
               onToast={handleNotifToast}

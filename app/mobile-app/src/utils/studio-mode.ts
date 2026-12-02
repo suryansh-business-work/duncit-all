@@ -56,10 +56,13 @@ export const STUDIO_ROUTE = {
   CLUB: 'ClubOptions',
 } as const;
 
+/** A studio's Options screen. */
+export type StudioOptionsRoute = (typeof STUDIO_ROUTE)[keyof typeof STUDIO_ROUTE];
+
 /** Any screen a role switch can land on. */
 export type StudioSwitchRoute =
   | (typeof STUDIO_HOME_ROUTE)['USER']
-  | (typeof STUDIO_ROUTE)[keyof typeof STUDIO_ROUTE]
+  | StudioOptionsRoute
   | (typeof AUTO_POD_ROUTE)[keyof typeof AUTO_POD_ROUTE];
 
 /**

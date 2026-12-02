@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, YStack } from 'tamagui';
 import {
@@ -25,7 +25,7 @@ import { PRODUCT_VISIBILITY_FLAG } from '@/hooks/useProductVisibility';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { useStudioModeStore } from '@/stores/studio-mode.store';
-import { STUDIO_ROUTE, type StudioSwitchRoute } from '@/utils/studio-mode';
+import { STUDIO_ROUTE, type StudioOptionsRoute, type StudioSwitchRoute } from '@/utils/studio-mode';
 
 /** Venue Options opens with the venue every option below will be about. */
 function VenueOptionsPicker() {
@@ -58,6 +58,9 @@ function StudioOptionsScreen({
   // Every Studio route is a param-less screen; RN v7's distributive `replace`
   // needs the narrower signature spelled out (as `navigate` does elsewhere).
   const replace: (screen: StudioSwitchRoute) => void = navigation.replace;
+  // `search: '1'`: opened from the header's search icon, so the search box takes the focus.
+  const focusSearch =
+    useRoute<RouteProp<RootStackParamList, StudioOptionsRoute>>().params?.search === '1';
   const { data, isLoading } = useMe();
   const autoPods = useFeatureFlag('auto_pods');
   const products = useFeatureFlag(PRODUCT_VISIBILITY_FLAG);
@@ -93,7 +96,13 @@ function StudioOptionsScreen({
       >
         <YStack gap={16}>
           <StudioRoleSwitcher modes={held} value={mode} onChange={switchRole} />
-          {locked ? null : <StudioSearchField value={menu.query} onChange={menu.setQuery} />}
+          {locked ? null : (
+            <StudioSearchField
+              value={menu.query}
+              onChange={menu.setQuery}
+              autoFocus={focusSearch}
+            />
+          )}
           {mode === 'VENUE' && !locked && !menu.searching ? <VenueOptionsPicker /> : null}
           {isLoading && items.length === 0 ? (
             <Spinner role="progressbar" aria-label={t('mweb.a11y.loading')} color="$primary" />

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   MARKER,
+  addModels,
   attribute,
   buildWindows,
   collectMessages,
@@ -13,7 +14,7 @@ import {
   findRates,
   loadPricing,
   normalizeUsage,
-  parseReported,
+  parseState,
   renderComment,
 } from './ai-cost.mjs';
 
@@ -210,50 +211,80 @@ describe('buildWindows + attribute', () => {
   });
 });
 
-describe('parseReported + renderComment', () => {
-  const totalsFor = (costUsd, over = {}) => ({
-    messages: 2,
-    input: 10,
-    output: 4,
-    cacheRead: 100,
-    cacheWrite: 50,
-    costUsd,
-    models: new Map([['claude-sonnet-5-5', costUsd]]),
-    editors: new Map([['VS Code extension', new Set(['2.1.330'])]]),
-    unpriced: new Set(),
-    ...over,
+
+describe('per-model totals', () => {
+  const record = (model, tokens) => ({
+    id: model,
+    ts: Date.parse('2026-11-23T09:30:00Z'),
+    model,
+    tokens: { input: 0, output: 0, cacheRead: 0, cacheWrite5m: 0, cacheWrite1h: 0, fast: false, ...tokens },
+  });
+  const windows = buildWindows([{ sha: 'aaa', committedMs: Date.parse('2026-11-23T10:00:00Z') }], Date.parse('2026-11-23T09:00:00Z'));
+
+  it('counts input per model as fresh + cache read + cache write, with its output and cost', () => {
+    const tokens = { input: 1000, output: 500, cacheRead: 10000, cacheWrite1h: 2000 };
+    const usage = attribute([record('claude-sonnet-5-5', tokens)], windows, pricing).get('aaa').models.get('claude-sonnet-5-5');
+    assert.equal(usage.input, 13000);
+    assert.equal(usage.output, 500);
+    assert.ok(Math.abs(usage.usd - 0.016) < 1e-12);
+    assert.equal(usage.unpriced, false);
   });
 
-  it('round-trips the commits a comment covered, so a second run skips them', () => {
-    const body = renderComment({ rows: [{ sha: 'abc1234567', subject: 'feat: x', totals: totalsFor(1.5) }], priorUsd: 0, pricing });
-    assert.ok(body.includes(`<!-- ${MARKER} `));
-    assert.deepEqual([...parseReported([body, 'unrelated comment'])], [['abc1234567', 1.5]]);
+  it('marks an unpriced model on its own row', () => {
+    const usage = attribute([record('claude-unknown-9', { output: 5 })], windows, pricing).get('aaa').models.get('claude-unknown-9');
+    assert.deepEqual(usage, { input: 0, output: 5, usd: 0, unpriced: true });
   });
 
-  it('ignores a marker whose JSON was edited by hand', () => {
-    assert.equal(parseReported([`<!-- ${MARKER} {not json} -->`]).size, 0);
+  it('addModels sums a Map into a plain object and keeps the unpriced flag', () => {
+    const into = { m: { input: 1, output: 2, usd: 0.5, unpriced: false } };
+    addModels(into, new Map([['m', { input: 10, output: 20, usd: 1, unpriced: true }], ['n', { input: 'x', output: 3 }]]));
+    assert.deepEqual(into, { m: { input: 11, output: 22, usd: 1.5, unpriced: true }, n: { input: 0, output: 3, usd: 0, unpriced: false } });
+  });
+});
+
+describe('parseState + renderComment', () => {
+  const models = {
+    'claude-sonnet-5-5': { input: 1000, output: 100, usd: 0.25, unpriced: false },
+    'claude-sonnet-5-5-20261101': { input: 500, output: 50, usd: 0.5, unpriced: false },
+    'claude-opus-5-5': { input: 2000, output: 300, usd: 3, unpriced: false },
+  };
+  const body = renderComment({ models, lastSha: 'abc1234567890', pricing });
+
+  it('round-trips the last commit and the per-model usage, so the next run only adds new commits', () => {
+    assert.ok(body.startsWith(`<!-- ${MARKER} `));
+    assert.deepEqual(parseState(body), { lastSha: 'abc1234567890', models });
   });
 
-  it('shows total input as fresh + cache read + cache write, plus the LLM and the editor', () => {
-    const body = renderComment({ rows: [{ sha: 'abc1234567', subject: 'feat: x', totals: totalsFor(0.25) }], priorUsd: 1, pricing });
-    assert.ok(body.includes('| 160 | 100 | 50 | 4 | $0.250 |'));
-    assert.ok(body.includes('Claude Sonnet 5.5'));
-    assert.ok(body.includes('VS Code extension (Claude Code 2.1.330)'));
-    assert.ok(body.includes('**PR total so far:** $1.25'));
+  it('opens with one line of total input, output and every model used', () => {
+    assert.ok(body.includes('**Input tokens:** 3,500 · **Output tokens:** 450 · **Models:** Claude Opus 5.5, Claude Sonnet 5.5'));
   });
 
-  it('shows a dash for a commit with no recorded usage and escapes pipes in the subject', () => {
-    const empty = totalsFor(0, { messages: 0, models: new Map(), editors: new Map() });
-    const body = renderComment({ rows: [{ sha: 'abc1234567', subject: 'a | b', totals: empty }], priorUsd: 0, pricing });
-    assert.ok(body.includes(String.raw`a \| b`));
-    assert.ok(body.includes('| — | — | — | — | — | — |'));
+  it('has one row per model (dated snapshots merged), costliest first, and a total row', () => {
+    const rows = body.split('\n').filter((line) => line.startsWith('| ') && !line.startsWith('| Model'));
+    assert.deepEqual(rows, [
+      '| Claude Opus 5.5 | 2,000 | 300 | $3.00 |',
+      '| Claude Sonnet 5.5 | 1,500 | 150 | $0.750 |',
+      '| **Total** | **3,500** | **450** | **$3.75** |',
+    ]);
   });
 
-  it('names an unpriced model and notes skipped older commits', () => {
-    const odd = totalsFor(0, { unpriced: new Set(['claude-unknown-9']) });
-    const body = renderComment({ rows: [{ sha: 'abc1234567', subject: 's', totals: odd }], priorUsd: 0, pricing, skippedOlder: 3 });
-    assert.ok(body.includes('No rate card for claude-unknown-9'));
-    assert.ok(body.includes('3 older unreported commits not shown.'));
-    assert.ok(body.includes('+ unpriced'));
+  it('names an unpriced model and flags its cost and the total', () => {
+    const odd = renderComment({ models: { 'claude-unknown-9': { input: 1, output: 1, usd: 0, unpriced: true } }, lastSha: 'abc', pricing });
+    assert.ok(odd.includes('| claude-unknown-9 | 1 | 1 | $0.000 + unpriced |'));
+    assert.ok(odd.includes('No rate card for claude-unknown-9'));
+  });
+
+  it('shows a dash for the models when nothing was recorded', () => {
+    const empty = renderComment({ models: {}, lastSha: 'abc', pricing });
+    assert.ok(empty.includes('**Models:** —'));
+    assert.ok(empty.includes('| **Total** | **0** | **0** | **$0.000** |'));
+  });
+
+  it('returns null for no marker, the old per-commit marker, a hand-edited marker or one without lastSha', () => {
+    assert.equal(parseState('unrelated comment'), null);
+    assert.equal(parseState('<!-- duncit-ai-cost:v1 {"commits":{"abc":1}} -->'), null);
+    assert.equal(parseState(`<!-- ${MARKER} {not json} -->`), null);
+    assert.equal(parseState(`<!-- ${MARKER} {"models":{}} -->`), null);
+    assert.equal(parseState(undefined), null);
   });
 });

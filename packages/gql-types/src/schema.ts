@@ -27560,6 +27560,8 @@ export type Mutation = {
   moveManualCase: ManualTestCard;
   /** Take up to 100 waiting posts back: drafts again, with no date and their approval closed. */
   moveSocialPostsToDrafts: SocialBulkResult;
+  /** A signed-in screen: move one of its venue's paid orders a step forward, if its role may. */
+  moveVenueKitchenOrder: VenueKitchenOrder;
   /** Mutes a chat you can open. Muting again replaces the length. */
   muteChat: ChatMuteState;
   /** Buyer: the seller's tax invoice (PDF) for one of their own pod-shop orders, once its shipment is booked. */
@@ -27879,6 +27881,8 @@ export type Mutation = {
   /** Back to the defaults (a role), or to nothing of their own (a person). */
   removeSimulatorAccess: Scalars['Boolean']['output'];
   removeUserRole: User;
+  /** Venue owner / venues console: remove one role's screen login. Every screen of that role signs out. */
+  removeVenueKitchenLogin: VenueKitchenLogin;
   /** Remove a paired computer. Its bridge stops working at once and its waiting clips are cancelled. */
   removeVideoGenDevice: Scalars['Boolean']['output'];
   /** Delete a downloaded model that is not the active one. */
@@ -28802,6 +28806,8 @@ export type Mutation = {
   setVenueHostRequestLimit: Venue;
   /** Venues console: move an interested venue along (contacted, converted…) with an optional note. */
   setVenueKitInterestStatus: VenueKitInterest;
+  /** Venue owner / venues console: set or change one role's screen login. Every screen of that role signs out. */
+  setVenueKitchenLogin: VenueKitchenLogin;
   /**
    * The venue's venue-offer pricing switches — whether a price offered for it
    * already includes its GST and Duncit's commission. Each field sent is
@@ -28851,6 +28857,8 @@ export type Mutation = {
    * and moves a DRAFT to ACTIVE — a signed contract is in force.
    */
   signContract: Contract;
+  /** Public: sign a screen in with the role's e-mail and password. Rate-limited. */
+  signInVenueKitchen: VenueKitchenSession;
   /** Sign as the acting user. Locks the contract once nobody is left to sign. */
   signLegalDocument: LegalDocument;
   /**
@@ -33844,6 +33852,13 @@ export type MutationMoveSocialPostsToDraftsArgs = {
 };
 
 
+export type MutationMoveVenueKitchenOrderArgs = {
+  order_id: Scalars['ID']['input'];
+  session: Scalars['String']['input'];
+  status: VenueFoodOrderStatus;
+};
+
+
 export type MutationMuteChatArgs = {
   duration: ChatMuteDuration;
   id: Scalars['ID']['input'];
@@ -34595,6 +34610,12 @@ export type MutationRemoveSimulatorAccessArgs = {
 export type MutationRemoveUserRoleArgs = {
   role_key: Scalars['String']['input'];
   user_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRemoveVenueKitchenLoginArgs = {
+  role: VenueKitchenRole;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -36645,6 +36666,11 @@ export type MutationSetVenueKitInterestStatusArgs = {
 };
 
 
+export type MutationSetVenueKitchenLoginArgs = {
+  input: SetVenueKitchenLoginInput;
+};
+
+
 export type MutationSetVenuePricingInclusionArgs = {
   input: VenuePricingInclusionInput;
   venue_doc_id: Scalars['ID']['input'];
@@ -36761,6 +36787,11 @@ export type MutationSignBrandConsentArgs = {
 export type MutationSignContractArgs = {
   id: Scalars['ID']['input'];
   input: SignContractInput;
+};
+
+
+export type MutationSignInVenueKitchenArgs = {
+  input: SignInVenueKitchenInput;
 };
 
 
@@ -50428,6 +50459,12 @@ export type Query = {
   venueKitInterestsTable: VenueKitInterestTablePage;
   /** Public. The Venue Kit plan the website and the Venues console show. */
   venueKitOffer: VenueKitOffer;
+  /** A signed-in screen: its venue's paid orders still with the kitchen. KITCHEN_SESSION_ENDED once it is signed out. */
+  venueKitchenBoard: VenueKitchenBoard;
+  /** Venue owner / venues console: the four screen logins of one venue. */
+  venueKitchenLogins: Array<VenueKitchenLogin>;
+  /** Public: the venue and role a screen link names, for its sign-in. Null for a venue that does not exist. */
+  venueKitchenScreen?: Maybe<VenueKitchenScreen>;
   venueLead?: Maybe<VenueLead>;
   venueLeads: Array<VenueLead>;
   /** With near, only the leads within the radius, nearest first unless another sort is picked. */
@@ -56920,6 +56957,22 @@ export type QueryVenueKitInterestsTableArgs = {
 };
 
 
+export type QueryVenueKitchenBoardArgs = {
+  session: Scalars['String']['input'];
+};
+
+
+export type QueryVenueKitchenLoginsArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueKitchenScreenArgs = {
+  role: VenueKitchenRole;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenueLeadArgs = {
   id: Scalars['ID']['input'];
 };
@@ -60123,6 +60176,15 @@ export type ServerPulseSurface = {
   users: Scalars['Int']['output'];
 };
 
+export type SetVenueKitchenLoginInput = {
+  /** Up to 254 characters. Stored lower case. */
+  email: Scalars['String']['input'];
+  /** 8 to 100 characters. */
+  password: Scalars['String']['input'];
+  role: VenueKitchenRole;
+  venue_id: Scalars['ID']['input'];
+};
+
 /** The link a share should hand out. */
 export type ShareLink = {
   __typename?: 'ShareLink';
@@ -60655,6 +60717,13 @@ export type SignContractInput = {
   /** Data URL or hosted image. Must be under 5 MB. */
   signature_image: Scalars['String']['input'];
   signature_method: SignatureMethod;
+};
+
+export type SignInVenueKitchenInput = {
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+  role: VenueKitchenRole;
+  venue_id: Scalars['ID']['input'];
 };
 
 export type SignLegalDocumentInput = {
@@ -74262,6 +74331,97 @@ export type VenueKitSubmitResult = {
   already_registered: Scalars['Boolean']['output'];
   interest: VenueKitInterest;
   ok: Scalars['Boolean']['output'];
+};
+
+export type VenueKitchenBoard = {
+  __typename?: 'VenueKitchenBoard';
+  /** Oldest first; at most 100. */
+  orders: Array<VenueKitchenOrder>;
+  role: VenueKitchenRole;
+  /** The server's clock, so a screen counts waits right even when its own clock drifts. */
+  server_time: Scalars['String']['output'];
+  /** Null unless the role sees today's numbers. */
+  today?: Maybe<VenueKitchenToday>;
+  venue_name: Scalars['String']['output'];
+};
+
+/** One role's screen login of a venue. The password is never sent back. */
+export type VenueKitchenLogin = {
+  __typename?: 'VenueKitchenLogin';
+  configured: Scalars['Boolean']['output'];
+  /** Empty until the owner sets this role's login. */
+  email: Scalars['String']['output'];
+  last_sign_in_at?: Maybe<Scalars['String']['output']>;
+  role: VenueKitchenRole;
+};
+
+/** A paid order still with the kitchen, as one role's screen sees it. */
+export type VenueKitchenOrder = {
+  __typename?: 'VenueKitchenOrder';
+  created_at: Scalars['String']['output'];
+  currency_symbol: Scalars['String']['output'];
+  customer_name: Scalars['String']['output'];
+  /** Null for a role that does not see phone numbers. */
+  customer_phone?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  items: Array<VenueKitchenOrderLine>;
+  note: Scalars['String']['output'];
+  order_no: Scalars['String']['output'];
+  /** When the money arrived — what the wait is counted from. */
+  paid_at?: Maybe<Scalars['String']['output']>;
+  status: VenueFoodOrderStatus;
+  table_label: Scalars['String']['output'];
+  /** Rupees; null for a role that does not see money. */
+  total?: Maybe<Scalars['Float']['output']>;
+};
+
+export type VenueKitchenOrderLine = {
+  __typename?: 'VenueKitchenOrderLine';
+  diet: VenueFoodDiet;
+  /** Rupees; null for a role that does not see money. */
+  line_total?: Maybe<Scalars['Float']['output']>;
+  name: Scalars['String']['output'];
+  quantity: Scalars['Int']['output'];
+};
+
+/** A venue's staff order screen. Each has its own link, its own sign-in and its own powers. */
+export type VenueKitchenRole =
+  /** Dishes only; accepts, starts and readies orders. */
+  | 'CHEF'
+  /** Dishes only, display only — for the kitchen TV. */
+  | 'KITCHEN'
+  /** Every order with money and phone numbers, every step up to served. */
+  | 'MANAGER'
+  /** Every order with money and phone numbers, every step, and today's sales. */
+  | 'OWNER';
+
+/** What a screen link's sign-in shows before anybody signs in. */
+export type VenueKitchenScreen = {
+  __typename?: 'VenueKitchenScreen';
+  /** False until the owner sets this role's login. */
+  ready: Scalars['Boolean']['output'];
+  role: VenueKitchenRole;
+  venue_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+/** A signed-in screen. Keep the session on the device; the board's calls take it. */
+export type VenueKitchenSession = {
+  __typename?: 'VenueKitchenSession';
+  expires_at: Scalars['String']['output'];
+  role: VenueKitchenRole;
+  session: Scalars['String']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+/** Today's paid orders in the admin's time zone. Revenue leaves out cancelled orders. */
+export type VenueKitchenToday = {
+  __typename?: 'VenueKitchenToday';
+  currency_symbol: Scalars['String']['output'];
+  orders: Scalars['Int']['output'];
+  /** Rupees. */
+  revenue: Scalars['Float']['output'];
+  served: Scalars['Int']['output'];
 };
 
 export type VenueLead = {

@@ -82,6 +82,12 @@ const VENUE_FIELDS: readonly DiffField[] = [
   { path: 'food_licences.liquor_licence_number', label: 'Liquor Licence Number' },
   { path: 'food_licences.liquor_document_url', label: 'Liquor Licence Document' },
   { path: 'food_tables', label: 'Food Tables', ordered: true },
+  // The staff order screens' logins live in their own collection; venueKitchen.service
+  // records each change here as "<email> (password set <when>)" — never the password.
+  { path: 'kitchen_screens.OWNER', label: 'Owner Screen Login' },
+  { path: 'kitchen_screens.MANAGER', label: 'Manager Screen Login' },
+  { path: 'kitchen_screens.CHEF', label: 'Chef Screen Login' },
+  { path: 'kitchen_screens.KITCHEN', label: 'Kitchen Screen Login' },
   { path: 'offers_rentals', label: 'Offers Rented Items' },
   { path: 'rental_items', label: 'Rented Items', ordered: true },
   { path: 'rental_terms_html', label: 'Rental Terms' },

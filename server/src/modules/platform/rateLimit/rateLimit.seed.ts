@@ -227,6 +227,24 @@ const SEED_RULES = [
   },
   {
     // Its own rule for the same reason as the venue food ones above.
+    name: 'Venue staff screen sign-in',
+    description:
+      'A venue staff screen (the kitchen TV link) signs in with an e-mail and a password the owner set — no Duncit account and no captcha — which makes it the place a script would guess passwords. A kitchen signs its screens in a few times a day, and the whole staff often shares the Wi-Fi of the venue.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operations: ['signInVenueKitchen'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 10,
+    window_seconds: 300,
+    block_seconds: 900,
+    message: 'Too many sign-in attempts. Please wait a few minutes before trying again.',
+  },
+  {
+    // Its own rule for the same reason as the venue food ones above.
     name: 'Event requests',
     description:
       'Asking a host or venue for an event messages its owner in the app. One open request per member per host or venue is already enforced by the database; this caps how many different hosts and venues one account can ask in an hour. Enforcing from day one — a real member asks a handful.',

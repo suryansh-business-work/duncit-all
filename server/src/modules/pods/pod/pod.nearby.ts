@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { PodModel } from './pod.model';
 import { podLifecycleFilter } from './pod.lifecycle';
 import { loadClubSlugMap, toPub } from './pod.shared';
+import type { primePodRelations } from './pod.loaders';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { distanceKm } from '@modules/platform/location/location.geo';
 import { POD_VISIBLE_FILTER } from '@utils/hidden';
@@ -69,6 +70,15 @@ async function venuesWithin(lat: number, lng: number, radius: number): Promise<M
   return near;
 }
 
+/** The rows the page's relations are primed from — the shape primePodRelations reads. */
+type PrimeRows = Parameters<typeof primePodRelations>[1];
+
+/** What the nearby read keeps of each pod: its venue (to pair it with the pin) and start (to order it). */
+interface NearbyPodDoc {
+  venue_id?: string | null;
+  pod_date_time: Date;
+}
+
 export interface NearbyPod {
   pod: ReturnType<typeof toPub>;
   distance_km: number;
@@ -82,7 +92,7 @@ export interface NearbyPod {
  */
 export async function findNearbyPods(
   input: NearbyPodsInput,
-  opts?: { prime?: (docs: readonly unknown[]) => Promise<unknown> },
+  opts?: { prime?: (docs: PrimeRows) => Promise<unknown> },
 ): Promise<NearbyPod[]> {
   assertNearbyInput(input);
   if (input.limit === 0) return [];
@@ -96,7 +106,7 @@ export async function findNearbyPods(
     venue_approval_status: { $ne: 'PENDING' },
     ...POD_VISIBLE_FILTER,
     $or: [podLifecycleFilter('UPCOMING', now), podLifecycleFilter('ONGOING', now)],
-  }).lean<{ venue_id: unknown; pod_date_time: Date }[]>();
+  }).lean<NearbyPodDoc[]>();
 
   // The pods of each venue, so every pod is paired with the venue that matched it.
   const byVenue = new Map<string, typeof docs>();

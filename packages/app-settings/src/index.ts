@@ -47,6 +47,7 @@ export {
   formatDate,
   formatDateTime,
   formatDay,
+  formatElapsedMs,
   formatTime,
   isPickerSafeFormat,
   keyboardPattern,

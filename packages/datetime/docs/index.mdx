@@ -35,6 +35,7 @@ exports:
   - 'isEligibleDob'
   - 'latestEligibleDob'
   - 'formatDurationBetween'
+  - 'formatElapsedMs'
 ---
 
 ## Why this exists
@@ -460,4 +461,15 @@ missing, invalid or non-positive range is `null` so the caller simply hides the 
 formatDurationBetween(new Date('2026-06-07T12:00Z'), new Date('2026-06-09T15:00Z')); // '2d 3h'
 formatDurationBetween(new Date('2026-06-07T12:00Z'), new Date('2026-06-07T12:45Z')); // '45m'
 formatDurationBetween(start, start); // null
+```
+
+`formatElapsedMs` writes a length given in milliseconds — time spent in the Duncit app on the Admin
+user Activity tab and Analytics > Product > Time Spent. Under a minute it is whole seconds; from a
+minute up it rounds to whole minutes with the same parts as above. Nothing, a negative or a
+non-finite value reads `'0m'`, so a member with no time still shows a value rather than a blank.
+
+```ts
+formatElapsedMs(40_000); // '40s'
+formatElapsedMs(85 * 60_000); // '1h 25m'
+formatElapsedMs(0); // '0m'
 ```

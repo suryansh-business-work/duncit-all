@@ -39,7 +39,7 @@ export type StepProblems = Record<BrandWizardStepKey, string[]>;
 
 /** A field's validation message, when the form holds one for it. */
 const messageOf = (errors: FieldErrors<BrandFormValues>, field: Path<BrandFormValues>): string | null => {
-  const message: unknown = get(errors, field)?.message;
+  const message = get<FieldErrors<BrandFormValues>, { message?: unknown } | undefined>(errors, field)?.message;
   return typeof message === 'string' && message !== '' ? message : null;
 };
 

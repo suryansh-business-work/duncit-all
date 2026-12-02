@@ -54,18 +54,16 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   ],
   "venuePricing.fees.subtitle": ["Added to the price. The deposit is collected at the venue and refunded."],
   "venuePricing.fees.depositHint": ["Paid at the venue, not part of the price."],
-  "availability.offers.minBusiness.intro": [
-    "The least one booking must bring you. Hosts see it on Create Pod, and an offer below the amount for the way they pay cannot be sent.",
-  ],
   "mweb.studioOptions.venueFeesHint": ["Minimum spend, cleaning and pet fees, deposit and GST"],
   "mweb.studioOptions.venueSettingsHint": ["Cancellation policy and booking rules"],
   // The Brand studio is called Brand, as in its Studio tab, not ecomm.
   "mweb.studioMode.ecomm": ["ecomm"],
   // Your Pods split into Your Pods, Requested Pods and Draft Pods.
   "mweb.studioOptions.yourPodsHint": ["Requested, live, past and draft pods"],
-  // A venue's business amount became the least an offer may be, not a guide.
+  // A venue's business amount became the least an offer may be, not a guide; then its copy became one line per field.
   "availability.offers.minBusiness.intro": [
     "Roughly what one booking should bring you. Hosts see it once they pick your venue — it is a guide for their offer, not a rule.",
+    "The least one booking must bring you. Hosts see it on Create Pod, and an offer below the amount for the way they pay cannot be sent.",
   ],
   "availability.offers.minBusiness.createPodTitle": ["This venue usually expects"],
   "availability.offers.minBusiness.createPodHint": [

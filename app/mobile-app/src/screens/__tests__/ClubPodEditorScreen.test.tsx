@@ -38,13 +38,6 @@ jest.mock('@/components/StackScreen', () => ({
     );
   },
 }));
-jest.mock('@/components/PullToRefresh', () => ({
-  RefreshScrollView: ({ children }: { children: unknown }) => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { View } = require('react-native');
-    return <View testID="scroll">{children}</View>;
-  },
-}));
 const mockStepper = jest.fn();
 jest.mock('@/components/create-pod', () => ({
   CreatePodStepper: (props: Record<string, unknown>) => {

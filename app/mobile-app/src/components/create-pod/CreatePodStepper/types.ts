@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { DraftAutosaveHandle } from '@duncit/utils';
 import type { buildCreatePodInput, buildModerationInput, serializeDraft } from '../create-pod.form';
 import type {
@@ -52,4 +53,6 @@ export interface CreatePodStepperProps {
    * distinction.
    */
   clubAdmin?: ClubAdminStepperMode;
+  /** Above the steps, scrolling with them while the action row stays pinned. */
+  header?: ReactNode;
 }

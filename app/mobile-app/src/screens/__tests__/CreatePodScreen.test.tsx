@@ -65,15 +65,20 @@ jest.mock('@/components/create-pod', () => {
     CreatePodStepper: ({
       onPublish,
       onAutosave,
+      header,
     }: {
       onPublish: (id: string, input: unknown) => Promise<void>;
       onAutosave: (handle: DraftAutosaveHandle) => void;
+      header?: unknown;
     }) => {
       mockStepper.onAutosave = onAutosave;
       return (
-        <Pressable testID="mock-publish" onPress={() => void onPublish('draft-1', {})}>
-          <Text>publish</Text>
-        </Pressable>
+        <>
+          {header}
+          <Pressable testID="mock-publish" onPress={() => void onPublish('draft-1', {})}>
+            <Text>publish</Text>
+          </Pressable>
+        </>
       );
     },
   };
@@ -122,6 +127,12 @@ describe('CreatePodScreen', () => {
     expect(screen.getByTestId('create-pod-not-host')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('create-pod-become-host'));
     expect(mockNavigate).toHaveBeenCalledWith('BecomeHost');
+  });
+
+  it('hands the stepper the commission banner to scroll above the steps', () => {
+    mockedUse.mockReturnValue(api());
+    renderWithProviders(<CreatePodScreen />);
+    expect(screen.getByTestId('offer-banner-HOST')).toBeOnTheScreen();
   });
 
   it('offers no header city switch — the pod sets its own city in step 1', () => {

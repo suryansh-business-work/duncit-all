@@ -1,6 +1,6 @@
 {
   "name": "duncit-mobile",
-  "version": "1.87.1345",
+  "version": "1.87.1346",
   "private": true,
   "main": "index.js",
   "packageManager": "npm@12.2.0",

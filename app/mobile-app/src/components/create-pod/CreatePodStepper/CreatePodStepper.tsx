@@ -10,6 +10,7 @@ import { DetailsStep } from '../steps/DetailsStep';
 import { AiMonitorOverlay } from '../AiMonitorOverlay';
 import { AssignHostsField } from '../AssignHostsField';
 import { StepperActions } from '../StepperActions';
+import { StepperLayout } from '../StepperLayout';
 import { StepHeader } from '../StepHeader';
 import { ModerationBlockedDialog } from '../ModerationBlockedDialog';
 import { PodMinAdvanceContext } from '../PodMinAdvance';
@@ -43,6 +44,7 @@ export function CreatePodStepper({
   onPublish,
   clubAdmin,
   onAutosave,
+  header,
 }: Readonly<CreatePodStepperProps>) {
   const state = useCreatePodForm({
     initialValues,
@@ -147,52 +149,48 @@ export function CreatePodStepper({
     />,
   ];
 
+  const footer = (
+    <StepperActions
+      showBack={step > 0}
+      backLabel={t('mweb.createPod.back')}
+      onBack={state.back}
+      isLast={isLast}
+      submitLabel={submitLabel}
+      nextLabel={nextLabel}
+      busy={busy}
+      submitDisabled={isLast && pricing.blocked}
+      onSubmit={submit}
+      onNext={state.next}
+      draftLabel={clubAdmin?.draftLabel}
+      onSaveDraft={clubAdmin ? saveDraft : undefined}
+    />
+  );
+
   return (
-    <YStack gap={16} padding={16} paddingBottom={0}>
-      {/* ONE page at a time, so every tour step lives on the page the host lands
+    <StepperLayout header={header} footer={footer}>
+      <YStack gap={16} padding={16}>
+        {/* ONE page at a time, so every tour step lives on the page the host lands
           on — the header's step pills let the walkthrough explain the journey. */}
-      <TourAnchor tour="create-pod" anchor="create-pod-steps">
-        <StepHeader step={step} podMode={podMode} sendsOffer={sendsOffer} />
-      </TourAnchor>
-      <PodMinAdvanceContext.Provider value={state.minAdvance}>
-        {steps[step]}
-      </PodMinAdvanceContext.Provider>
-      {error ? (
-        <Text role="alert" testID="create-pod-error" fontSize={12.5} color="$danger">
-          {error}
-        </Text>
-      ) : null}
-      <YStack
-        marginHorizontal={-16}
-        padding={16}
-        paddingBottom={48}
-        backgroundColor="$surface"
-        borderTopWidth={1}
-        borderTopColor="$borderColor"
-      >
-        <StepperActions
-          showBack={step > 0}
-          backLabel={t('mweb.createPod.back')}
-          onBack={state.back}
-          isLast={isLast}
-          submitLabel={submitLabel}
-          nextLabel={nextLabel}
-          busy={busy}
-          submitDisabled={isLast && pricing.blocked}
-          onSubmit={submit}
-          onNext={state.next}
-          draftLabel={clubAdmin?.draftLabel}
-          onSaveDraft={clubAdmin ? saveDraft : undefined}
+        <TourAnchor tour="create-pod" anchor="create-pod-steps">
+          <StepHeader step={step} podMode={podMode} sendsOffer={sendsOffer} />
+        </TourAnchor>
+        <PodMinAdvanceContext.Provider value={state.minAdvance}>
+          {steps[step]}
+        </PodMinAdvanceContext.Provider>
+        {error ? (
+          <Text role="alert" testID="create-pod-error" fontSize={12.5} color="$danger">
+            {error}
+          </Text>
+        ) : null}
+        {/* The wait between pressing Create Pod and an answer IS the AI reading
+          the pod, so it is named rather than left as a nameless spinner. */}
+        <AiMonitorOverlay open={busy} />
+        <ModerationBlockedDialog
+          violations={blocked}
+          onJump={jumpToStep}
+          onClose={() => state.setBlocked([])}
         />
       </YStack>
-      {/* The wait between pressing Create Pod and an answer IS the AI reading
-          the pod, so it is named rather than left as a nameless spinner. */}
-      <AiMonitorOverlay open={busy} />
-      <ModerationBlockedDialog
-        violations={blocked}
-        onJump={jumpToStep}
-        onClose={() => state.setBlocked([])}
-      />
-    </YStack>
+    </StepperLayout>
   );
 }

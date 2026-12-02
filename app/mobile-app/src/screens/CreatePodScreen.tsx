@@ -22,7 +22,6 @@ import { useHomeStore } from '@/stores/home.store';
 import type { RootStackParamList } from '@/navigation/types';
 import { challengeRequired } from '@/services/challenge-setup';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /** Host-only Create Pod screen — reached from the Home "+" button, by resuming
  * a draft from Host Management, or by "Host again" on one of the host's pods.
@@ -130,54 +129,54 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {ready && isHost && hostAgain !== 'failed' ? (
-        <RefreshScrollView showsVerticalScrollIndicator={false}>
-          <Reveal>
-            <CommissionOfferBanner kind="HOST" inset />
-            {copied ? (
-              <YStack paddingHorizontal={16} paddingTop={12}>
-                <HostAgainNotice
-                  sourceTitle={copied.source_title}
-                  notices={copied.notices}
-                  otherCityName={otherCity ? clubCityName(otherCity) : null}
-                />
-              </YStack>
-            ) : null}
-            <CreatePodStepper
-              initialValues={initialValues}
-              initialStep={initialStep}
-              initialDraftId={initialDraftId}
-              clubs={clubs}
-              locations={locations}
-              venues={venues}
-              products={products}
-              subCategories={subCategories}
-              categoryIcons={categoryIcons}
-              hostCategories={hostCategories}
-              viewerUserId={viewerUserId}
-              pinnedVenueId={pinnedVenueId}
-              pickedVenueId={pickedVenueId}
-              finance={finance}
-              onSaveDraft={saveDraft}
-              onAutosave={setAutosave}
-              onModerate={moderate}
-              onPublish={async (id, input) => {
-                const created = await publish(id, input);
-                fireAndForget(useHomeStore.getState().fetch(true));
-                // Venue bookings are instant, so a new pod comes back APPROVED
-                // and lands where a live pod lands. PENDING is kept only for
-                // older pods still waiting on a venue (mWeb twin).
-                if (created.venue_approval_status === PodVenueApproval.Pending) {
-                  navigation.replace('PodPending', { podId: created.id });
-                } else if (await challengeRequired(created.id)) {
-                  // The pod's category requires a challenge: take the host to set it up.
-                  navigation.replace('HostPodChallenges', { podId: created.id });
-                } else {
-                  navigation.replace('HostManage');
-                }
-              }}
-            />
-          </Reveal>
-        </RefreshScrollView>
+        <CreatePodStepper
+          header={
+            <Reveal>
+              <CommissionOfferBanner kind="HOST" inset />
+              {copied ? (
+                <YStack paddingHorizontal={16} paddingTop={12}>
+                  <HostAgainNotice
+                    sourceTitle={copied.source_title}
+                    notices={copied.notices}
+                    otherCityName={otherCity ? clubCityName(otherCity) : null}
+                  />
+                </YStack>
+              ) : null}
+            </Reveal>
+          }
+          initialValues={initialValues}
+          initialStep={initialStep}
+          initialDraftId={initialDraftId}
+          clubs={clubs}
+          locations={locations}
+          venues={venues}
+          products={products}
+          subCategories={subCategories}
+          categoryIcons={categoryIcons}
+          hostCategories={hostCategories}
+          viewerUserId={viewerUserId}
+          pinnedVenueId={pinnedVenueId}
+          pickedVenueId={pickedVenueId}
+          finance={finance}
+          onSaveDraft={saveDraft}
+          onAutosave={setAutosave}
+          onModerate={moderate}
+          onPublish={async (id, input) => {
+            const created = await publish(id, input);
+            fireAndForget(useHomeStore.getState().fetch(true));
+            // Venue bookings are instant, so a new pod comes back APPROVED
+            // and lands where a live pod lands. PENDING is kept only for
+            // older pods still waiting on a venue (mWeb twin).
+            if (created.venue_approval_status === PodVenueApproval.Pending) {
+              navigation.replace('PodPending', { podId: created.id });
+            } else if (await challengeRequired(created.id)) {
+              // The pod's category requires a challenge: take the host to set it up.
+              navigation.replace('HostPodChallenges', { podId: created.id });
+            } else {
+              navigation.replace('HostManage');
+            }
+          }}
+        />
       ) : null}
       <ConfirmDialog
         open={leaveGuard.prompt}

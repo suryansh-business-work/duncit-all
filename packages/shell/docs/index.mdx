@@ -510,6 +510,7 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | `config` | `AppShellPortalConfig` | yes | — | `{ name, fullName?, footerCaption? }` — three fields only; pass your `appConfig` directly. |
 | `nav` | `AppNavItem[]` | yes | — | Sidebar tree. |
 | `searchItems` | `SearchItem[]` | no | derived from `nav` | Header search entries. |
+| `rankSearch` | `(items: SearchItem[], query: string) => SearchItem[]` | no | substring match | Orders and filters the header search's entries for a query (an empty query may return recent pages). The Partner app passes the shared Studio search (`@duncit/utils` `searchStudio`) so it ranks exactly like mWeb and native. |
 | `user` | `ShellUser` | no | `undefined` | Signed-in user for the header and sidebar card. |
 | `onLogout` | `() => void` | yes | — | Logout handler. |
 | `profileTo` | `string` | no | `undefined` | Profile route; omit to hide the Profile menu item. |

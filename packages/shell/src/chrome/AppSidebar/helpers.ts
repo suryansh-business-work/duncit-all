@@ -72,12 +72,16 @@ export function splitPinned(items: AppNavItem[]): { main: AppNavItem[]; pinned: 
   };
 }
 
-/** Filter nav by query: keep a group if its label matches (whole subtree) or any descendant matches. */
+/** Whether an item's label, or one of its extra search words, contains the query. */
+const navItemMatches = (item: AppNavItem, ql: string) =>
+  item.label.toLowerCase().includes(ql) || (item.keywords ?? []).some((word) => word.toLowerCase().includes(ql));
+
+/** Filter nav by query: keep a group if its label (or a search word) matches — whole subtree — or any descendant matches. */
 export function filterNav(items: AppNavItem[], q: string): AppNavItem[] {
   if (!q) return items;
   const ql = q.toLowerCase();
   return items.flatMap((item) => {
-    if (item.label.toLowerCase().includes(ql)) return [item];
+    if (navItemMatches(item, ql)) return [item];
     const kids = filterNav(item.children ?? [], ql);
     return kids.length ? [{ ...item, children: kids }] : [];
   });

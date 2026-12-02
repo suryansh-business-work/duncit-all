@@ -364,6 +364,9 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       useTheSamePodSetupFlow: 'Use the same pod setup flow as the admin panel.',
       yourApprovedHostProfileIsAdded: 'Your approved host profile is added as the pod host automatically.',
       yourHostApplicationMustBeApproved: 'Your host application must be approved before you can create pods.',
+      // Toasts after the New pod dialog saves.
+      podDraftSaved: 'Pod draft saved.',
+      podCreated: 'Pod created.',
     },
 
     policiesPage: {

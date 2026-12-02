@@ -26,6 +26,13 @@ export interface AppNavItem {
   caption?: string;
   /** Translation key for `caption`, same arrangement as `labelKey`. */
   captionKey?: string;
+  /**
+   * Extra words the sidebar's "Search menu…" and the header search also match
+   * (payout → Withdrawal). Never shown.
+   */
+  keywords?: string[];
+  /** Translation key for `keywords`: comma-separated words, resolved by `localizeNav`. */
+  keywordsKey?: string;
   /** Highlighted "featured" card treatment for a leaf (e.g. Partners' "Earn with Duncit"). */
   featured?: boolean;
   /**

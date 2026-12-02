@@ -27,6 +27,7 @@ export function AppShell({
   config,
   nav,
   searchItems,
+  rankSearch,
   user,
   onLogout,
   profileTo,
@@ -131,6 +132,7 @@ export function AppShell({
                   name={config.name}
                   nav={localizedNav}
                   searchItems={localizedSearch}
+                  rankSearch={rankSearch}
                   user={user}
                   profileTo={profileTo}
                   onLogout={onLogout}

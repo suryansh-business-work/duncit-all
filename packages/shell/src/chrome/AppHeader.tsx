@@ -15,7 +15,7 @@ import { STAFF_CHAT_ROLES } from '../staff-chat/roles';
 import { AppsDrawer } from './AppsDrawer';
 import type { ShellTool } from './AppsDrawer/tools';
 import { HeaderAppearance } from './HeaderAppearance';
-import { HeaderSearch } from './HeaderSearch';
+import { HeaderSearch, type SearchRanker } from './HeaderSearch';
 import { UserMenu } from './UserMenu';
 import type { ShellUser } from './user-display';
 
@@ -26,6 +26,8 @@ export interface AppHeaderProps {
   name: string;
   nav: AppNavItem[];
   searchItems?: SearchItem[];
+  /** Ranks the header search's results (see HeaderSearch `rank`). */
+  rankSearch?: SearchRanker;
   user?: ShellUser;
   profileTo?: string;
   onLogout: () => void;
@@ -54,6 +56,7 @@ export function AppHeader({
   profileTo,
   onLogout,
   onOpenMobileNav,
+  rankSearch,
   tools,
   chatOpen = false,
   onToggleChat,
@@ -81,6 +84,7 @@ export function AppHeader({
               <HeaderSearch
                 items={searchItems}
                 nav={nav}
+                rank={rankSearch}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves into the search overlay the user just opened (WCAG 2.4.3)
                 autoFocus
                 disableSlashShortcut
@@ -106,7 +110,7 @@ export function AppHeader({
               </Typography>
             </Box>
             <Box sx={{ flex: 1, minWidth: 0, display: { xs: 'none', sm: 'flex' }, justifyContent: 'center' }}>
-              <HeaderSearch items={searchItems} nav={nav} />
+              <HeaderSearch items={searchItems} nav={nav} rank={rankSearch} />
             </Box>
             <Box sx={{ flex: 1, display: { xs: 'block', sm: 'none' } }} />
             <DuncitIconButton

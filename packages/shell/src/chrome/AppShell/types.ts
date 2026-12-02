@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { AppNavItem, SearchItem } from '../../types';
 import type { ShellTool } from '../AppsDrawer/tools';
+import type { SearchRanker } from '../HeaderSearch';
 import type { ShellUser } from '../user-display';
 
 /** The slice of a portal's `appConfig` the chrome needs — pass appConfig directly. */
@@ -17,6 +18,8 @@ export interface AppShellProps {
   nav: AppNavItem[];
   /** Header-wide search entries; derived from `nav` when omitted. */
   searchItems?: SearchItem[];
+  /** Ranks the header search's results in place of the substring match (see HeaderSearch `rank`). */
+  rankSearch?: SearchRanker;
   user?: ShellUser;
   onLogout: () => void;
   /** Route of the profile page; omit to hide the Profile menu item. */

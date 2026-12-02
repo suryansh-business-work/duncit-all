@@ -46,6 +46,10 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "venuePricing.fees.title": ["Fees and minimum spend"],
   "mweb.studioOptions.venueFeesHint": ["Minimum spend, cleaning and pet fees, deposit and GST"],
   "mweb.studioOptions.venueSettingsHint": ["Cancellation policy and booking rules"],
+  // The Brand studio is called Brand, as in its Studio tab, not ecomm.
+  "mweb.studioMode.ecomm": ["ecomm"],
+  // Your Pods split into Your Pods, Requested Pods and Draft Pods.
+  "mweb.studioOptions.yourPodsHint": ["Requested, live, past and draft pods"],
   // A venue's business amount became the least an offer may be, not a guide.
   "availability.offers.minBusiness.intro": [
     "Roughly what one booking should bring you. Hosts see it once they pick your venue — it is a guide for their offer, not a rule.",

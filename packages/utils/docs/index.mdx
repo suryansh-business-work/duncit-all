@@ -307,6 +307,24 @@ exports:
   - 'studioOptionsFor'
   - 'studioOptionGroups'
   - 'StudioOptionGroups'
+  - 'STUDIO_GROUP_ORDER'
+  - 'STUDIO_SHARED_SECTIONS'
+  - 'studioMenuSections'
+  - 'studioGroupLabelKey'
+  - 'findStudioOption'
+  - 'holdsStudio'
+  - 'StudioGroupKey'
+  - 'StudioSharedGroupKey'
+  - 'StudioMenuSection'
+  - 'StudioBadgeSource'
+  - 'studioSearchEntries'
+  - 'searchStudio'
+  - 'normalizeStudioQuery'
+  - 'pushRecentStudioId'
+  - 'recentStudioEntries'
+  - 'studioSearchId'
+  - 'StudioSearchEntry'
+  - 'StudioTranslate'
   - 'StudioOptionItem'
   - 'StudioOptionIcon'
   - 'StudioOptionsEntry'
@@ -894,18 +912,21 @@ commissionOffersFor(offers, 'HOST').map((offer) => describeCommissionOffer(offer
 appliedCommissionOfferNote(projection, t, money); // null when no offer is on the pod
 ```
 
-The partner studio OPTIONS — one catalogue mWeb, the native app and the Partner console all render. Switching into a studio puts ONE highlighted entry in the sidebar (`studioOptionsEntryFor`); it opens the studio's Options page, which lists `studioOptionsFor(mode, roles, { autoPods })` — each option with a title, a hint, an icon, and its mWeb `path`, native `route` and Partner console `portal` path (an app with no screen for an option opens the console).
+Duncit Studio's menu — one catalogue (`studio-catalogue.ts`) that the Partner console sidebar, its All options page, the mWeb Studio and the native Studio all render. Every option has a title and one-line hint (`mweb.studioOptions.*`), an ⓘ text (`infoKey`, `studioMenu.info.*`), search words (`termsKey`, `studioMenu.terms.*`), an icon by meaning, a `group`, and its mWeb `path`, native `route` and Partner console `portal` path. An option an app has no screen for yet opens the Partner console there.
 
-The catalogue is ONE flat list, so every Options page lists it in order. An option may name the sub-menu it belongs to with the optional `group` field (today only `'food'`: the venue's food Dashboard, Menu, Food Orders, Food Coupons and Food Settings). `studioOptionGroups(options)` splits any list of options into `{ main, food }`, each in catalogue order — the Partner console sidebar sorts `main` into its own categories and draws `food` as the "Food" group. An option without `group` is in `main`.
+Groups are the same on every surface, in `STUDIO_GROUP_ORDER`: Venue → top row (Dashboard, Calendar), Venues, Pods, Requests, Food, Finance; Host → Pods, Requests, Profile, Finance; Brand → Brands, Orders, Finance; Club Admin → Clubs, Requests, Finance. `studioMenuSections(mode, options)` returns them as `{ key, labelKey, items }` (the top row has no heading; empty groups are left out). `STUDIO_SHARED_SECTIONS` holds Help, Gig Jobs and Earn — the groups every studio ends with.
 
-`appOnly` marks an app screen the Partner console has no page for (left out with `console: true`); `consoleOnly` marks a Partner console page the apps have no screen for (left out everywhere else) — the venue's Calendar, Type, Capacity & Hours, Amenities & Security, Leaves & Holidays, Fees & Minimum Spend, Price Rules and Food Settings.
+`studioOptionsFor(mode, roles, { autoPods, console })` filters Auto Pods by its flag; with `console: true` it also leaves out `appOnly` screens the console has no page for yet. `badge` names the count behind an option's red badge (`venueRequests`, `autoPods`).
+
+Studio search (`studio-search.ts`): `studioSearchEntries(modes, roles, { autoPods, current })` indexes every studio the person holds (the open one first, a shared page once) plus Help, Gig Jobs and Earn; `searchStudio(entries, query, t)` ranks title matches above search words above hints, ties in index order — so every surface lists the same results in the same order. `pushRecentStudioId` / `recentStudioEntries` keep the recent list shown while the query is empty.
 
 ```ts
-import { studioOptionsFor, venuePodPhase } from '@duncit/utils';
+import { searchStudio, studioMenuSections, studioOptionsFor, studioSearchEntries, venuePodPhase } from '@duncit/utils';
 
-studioOptionsFor('VENUE', roles, { autoPods }); // [] in User mode or once the role is revoked
-studioOptionGroups(studioOptionsFor('VENUE', roles, { autoPods }));
-// { main: [dashboard, venues, …], food: [food-dashboard, food-menu, food-orders, food-coupons, food-settings] }
+studioMenuSections('VENUE', studioOptionsFor('VENUE', roles, { autoPods }));
+// [{ key: 'top', labelKey: null, items: [dashboard, calendar] }, { key: 'venues', … }, …, { key: 'finance', … }]
+searchStudio(studioSearchEntries(['VENUE', 'HOST'], roles, { autoPods, current: 'VENUE' }), 'payout', t);
+// [{ mode: 'VENUE', item: withdrawal }, …]
 venuePodPhase('ONGOING'); // 'CURRENT' — the Upcoming / Current / Past tabs of Pods at your venue
 ```
 
@@ -2356,6 +2377,7 @@ re-exports it under its old names.
 | `dashboard-layout` | A saved dashboard arrangement: `normaliseDashboardSlot` (inside the twelve columns), `compareDashboardSlots` (reading order), `resolveDashboardLayout` (saved slots, then the defaults) and `swapDashboardSlots` (one place earlier or later). Used by `@duncit/dashboard` and the CRM app’s Dashboard; `crmDashboardDefaults` / `CRM_DASHBOARD_LAYOUT` / `CRM_DASHBOARD_ID` (`crm-dashboard`) are the CRM one’s widgets. |
 | `crm-lead-research` | CRM › Lead Research: the origin, approval outcome, source and discovery status keys and tones, `CRM_DISCOVERY_STATS` (every count a discovery keeps), `CRM_DECISION_NOTE_MAX`, `crmLabelOf` (a value’s copy, or the raw value this build does not know), `crmDiscoveryErrorKey`, `crmCandidatePoints`, `crmCandidateItemNames`, `crmCandidateContacts` (first phone and email, how many more) and `crmCandidateInstagram` (a handle alone still opens the profile). |
 | `crm-call` | The CRM call line (Twilio rings the agent, joins the lead, records): `CRM_CALL_STATUSES`, `crmToCallStatus`, `crmIsTerminalCallStatus`, `crmCallStatusView` (label key + tone, "On hold" for a held call), `crmMergeSegment` / `crmFilterSegments` (the live transcript; same array back when nothing changes), `crmFormatDuration`, `crmElapsedSeconds`, `crmCanStartCall`. AI Call: `CRM_AI_CALL_VOICES` (the Sarvam speakers an AI Call can use, the Tech portal’s default first), `crmAiCallVoiceLabel` ("Anushka (female)") and `crmCallNumber` ("+91 98…", a dash without a number). |
+| `crm-call-provider` | Which carrier a CRM call goes through (Twilio or Vobiz): `CRM_CALL_PROVIDERS`, `crmPickCallProvider` (the picked carrier when it is set up, else the server default), `crmConfiguredProviders`, `crmProviderSetup`, `crmProviderSupportsHold` (mute/hold: Twilio only), `crmProviderRealtimeAi` (streamed AI calls: Vobiz), `crmNotConfiguredProvider` (which carrier a *_NOT_CONFIGURED code names), `CRM_CALL_PROVIDER_FIELD_KEYS` / `CRM_CALL_PROVIDER_LABEL_KEYS` / `crmProviderTechSection` (the configure notice and its Tech portal link), `crmFormatCallCost` ("₹1.25", empty until the carrier reports it) and `crmRealtimeVoiceName`. |
 | `login-activity` | Profile › Login activity in every console and the Duncit CRM app, in words: `loginMethodOptions` / `loginMethodLabel`, `loginDeviceLabel` ("Chrome on Windows · Computer"), `loginPlaceLabel`, `loginSurfaceLabel` and `lastSignInVia` ("with password"). Whatever is not known reads "Unknown". |
 | `portal-roles` | A staff account's roles: `roleLabel`, `roleTitle`, `roleSummary` (the first role and how many more) and `portalsByRole` (the consoles each role opens, from the server's own `required_roles`). The header's role info, Profile › Access roles and the Duncit CRM app. |
 

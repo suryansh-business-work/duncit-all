@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { Dimensions, Node, NodeChange, XYPosition } from '@xyflow/react';
+import type { Dimensions, Node, NodeChangeset, XYPosition } from '@xyflow/react';
 import { SEAT_HEIGHT, SEAT_WIDTH, canReparent } from './layout';
 import type { SeatData } from './SeatCard';
 import type { TeamNode } from './types';
@@ -56,8 +56,8 @@ export function useSeatDrag(laidOut: Seat[], tree: readonly TeamNode[], onRepare
     });
   }, [sized, drag]);
 
-  const onNodesChange = (changes: NodeChange<Seat>[]) => {
-    const measured = changes.flatMap((change) =>
+  const onNodesChange = (changes: NodeChangeset<Seat>) => {
+    const measured = changes.toArray().flatMap((change) =>
       change.type === 'dimensions' && change.dimensions ? [[change.id, change.dimensions] as const] : [],
     );
     if (measured.length > 0) setSizes((prev) => new Map([...prev, ...measured]));

@@ -82,7 +82,6 @@ function SeatCanvasInner({ nodes, currency, selectedId, onSelect, onAddChild, on
       nodesConnectable={editable}
       selectNodesOnDrag={false}
       nodeDragThreshold={CLICK_SLOP}
-      nodeClickDistance={CLICK_SLOP}
       onNodesChange={drag.onNodesChange}
       onNodeDrag={drag.onNodeDrag}
       onNodeDragStop={drag.onNodeDragStop}

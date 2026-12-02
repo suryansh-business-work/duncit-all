@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { EdgeChangeset, NodeChangeset } from '@xyflow/react';
 import { canvas } from '../../mocks/canvas';
 import { catalog, improvement, input, insights, page, stats, tool, workflow, workflowRow, step } from '../../mocks/fixtures';
 import { renderPage, type Answers } from '../../testkit';
@@ -70,7 +71,7 @@ describe('the builder', () => {
 
   it('keeps the start, and takes a removed step’s arrows with it', async () => {
     await open();
-    act(() => canvas.props!.edit!.onNodesChange([{ id: 'start', type: 'remove' }]));
+    act(() => canvas.props!.edit!.onNodesChange(new NodeChangeset([{ id: 'start', type: 'remove' }])));
     expect(screen.getByTestId('node-start')).toBeInTheDocument();
     select('pick');
     fireEvent.click(await screen.findByRole('button', { name: 'Delete step' }));
@@ -83,9 +84,9 @@ describe('the builder', () => {
     act(() => canvas.props!.edit!.onDropKind('delay', { x: 10, y: 20 }));
     expect(canvas.props!.nodes.find((node) => node.id === 'delay')!.position).toEqual({ x: 10, y: 20 });
     act(() => canvas.props!.edit!.onDropKind('from-the-future', { x: 0, y: 0 }));
-    act(() => canvas.props!.edit!.onNodesChange([{ id: 'delay', type: 'position', position: { x: 50, y: 60 } }]));
+    act(() => canvas.props!.edit!.onNodesChange(new NodeChangeset([{ id: 'delay', type: 'position', position: { x: 50, y: 60 } }])));
     expect(canvas.props!.nodes.find((node) => node.id === 'delay')!.position).toEqual({ x: 50, y: 60 });
-    act(() => canvas.props!.edit!.onEdgesChange([{ id: 'pick:go:save', type: 'remove' }]));
+    act(() => canvas.props!.edit!.onEdgesChange(new EdgeChangeset([{ id: 'pick:go:save', type: 'remove' }])));
     expect(screen.getByTestId('edges')).toHaveTextContent('start:next:plan plan:next:pick');
   });
 

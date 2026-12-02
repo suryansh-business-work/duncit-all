@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { applyEdgeChanges, applyNodeChanges, type Connection, type Edge, type EdgeChange, type NodeChange } from '@xyflow/react';
+import { NodeChangeset, type Connection, type Edge, type EdgeChangeset } from '@xyflow/react';
 import { defaultConfig, exitsFor, freeId, toCanvasEdge, toCanvasNode, type CanvasNode, type StepConfig } from '../../canvas/graph';
 import type { InputField, NodeKind, NodeStats, Workflow } from '../../lib/types';
 
@@ -34,16 +34,16 @@ export function useDrawing(kinds: ReadonlyMap<string, NodeKind>) {
     setNodes((current) => current.map((node) => ({ ...node, data: { ...node.data, stats: byId.get(node.id) ?? null } })));
   }, []);
 
-  const onNodesChange = useCallback((changes: NodeChange<CanvasNode>[]) => {
+  const onNodesChange = useCallback((changes: NodeChangeset<CanvasNode>) => {
     // Start stays: every run begins there.
-    const kept = changes.filter((change) => change.type !== 'remove' || change.id !== 'start');
-    setNodes((current) => applyNodeChanges(kept, current));
-    if (kept.some((change) => change.type === 'position' || change.type === 'remove')) setDirty(true);
+    const kept = new NodeChangeset<CanvasNode>(changes.toArray().filter((change) => change.type !== 'remove' || change.id !== 'start'));
+    setNodes((current) => kept.applyTo(current));
+    if (kept.getByType('position').length || kept.getByType('remove').length) setDirty(true);
   }, []);
 
-  const onEdgesChange = useCallback((changes: EdgeChange[]) => {
-    setEdges((current) => applyEdgeChanges(changes, current));
-    if (changes.some((change) => change.type === 'remove')) setDirty(true);
+  const onEdgesChange = useCallback((changes: EdgeChangeset<Edge>) => {
+    setEdges((current) => changes.applyTo(current));
+    if (changes.getByType('remove').length) setDirty(true);
   }, []);
 
   const connect = useCallback((source: string, handle: string, target: string) => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { act, fireEvent, renderHook, screen, waitFor } from '@testing-library/react';
+import { EdgeChangeset, NodeChangeset } from '@xyflow/react';
 import { Route } from 'react-router';
 import { vi } from 'vitest';
 import AutomationBuilderPage from '../../src/pages/automation/builder';
@@ -83,13 +84,13 @@ describe('useFlowGraph', () => {
 
   it('disconnects one exit, and flags only moves and removals as edits', () => {
     const hook = loaded();
-    act(() => hook.result.current.onNodesChange([{ id: 'd1', type: 'select', selected: true }]));
-    act(() => hook.result.current.onEdgesChange([{ id: 'e1', type: 'select', selected: true }]));
+    act(() => hook.result.current.onNodesChange(new NodeChangeset([{ id: 'd1', type: 'select', selected: true }])));
+    act(() => hook.result.current.onEdgesChange(new EdgeChangeset([{ id: 'e1', type: 'select', selected: true }])));
     expect(hook.result.current.dirty).toBe(false);
-    act(() => hook.result.current.onNodesChange([{ id: 'd1', type: 'position', position: { x: 5, y: 6 } }]));
+    act(() => hook.result.current.onNodesChange(new NodeChangeset([{ id: 'd1', type: 'position', position: { x: 5, y: 6 } }])));
     expect(hook.result.current.dirty).toBe(true);
     act(() => hook.result.current.markSaved());
-    act(() => hook.result.current.onEdgesChange([{ id: 'e1', type: 'remove' }]));
+    act(() => hook.result.current.onEdgesChange(new EdgeChangeset([{ id: 'e1', type: 'remove' }])));
     expect(hook.result.current.dirty).toBe(true);
     expect(hook.result.current.edges.find((e) => e.id === 'e1')).toBeUndefined();
     act(() => hook.result.current.disconnect('c1', 'yes'));
@@ -149,7 +150,7 @@ describe('useFlowGraph — arrows React Flow drew without an exit name', () => {
   const withBareArrow = () => {
     const hook = renderHook(() => useFlowGraph('WHATSAPP'));
     act(() => hook.result.current.load(BRANCHING));
-    act(() => hook.result.current.onEdgesChange([{ type: 'add', item: { id: 'bare', source: 'd1', target: 'k1' } }]));
+    act(() => hook.result.current.onEdgesChange(new EdgeChangeset([{ type: 'add', item: { id: 'bare', source: 'd1', target: 'k1' } }])));
     return hook;
   };
 

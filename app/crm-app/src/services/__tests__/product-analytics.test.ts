@@ -1,4 +1,4 @@
-import { AppState, type AppStateStatus, type GestureResponderEvent } from 'react-native';
+import { AppState, Platform, type AppStateStatus, type GestureResponderEvent } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import type { ProductEventPayload } from '@duncit/user-core';
 
@@ -15,8 +15,13 @@ import { clickstreamConfig } from '@/test-clickstream-fixture';
 // jest.setup mocks this module for every other suite; this one tests it.
 jest.unmock('@/services/product-analytics');
 
+// The platform the module read when it loaded (the test environment's OS): crm_ios or crm_android.
+const CRM_PLATFORM = Platform.OS === 'ios' ? 'crm_ios' : 'crm_android';
+
 const mockRoute = { name: '' };
-type MockCapture = Record<'touch' | 'sync' | 'leaveScreen' | 'background', jest.Mock> & { exposure: Record<'register' | 'unregister' | 'schedule', jest.Mock> };
+type MockCapture = Record<'touch' | 'sync' | 'leaveScreen' | 'background', jest.Mock> & {
+  exposure: Record<'register' | 'unregister' | 'schedule', jest.Mock>;
+};
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 jest.mock('@/navigation/navigationRef', () => ({
@@ -41,7 +46,9 @@ jest.mock('@/services/clickstream/sessionCapture', () => {
   };
   return { createSessionCapture: () => capture, mockCapture: capture };
 });
-const { mockCapture } = jest.requireMock<{ mockCapture: MockCapture }>('@/services/clickstream/sessionCapture');
+const { mockCapture } = jest.requireMock<{ mockCapture: MockCapture }>(
+  '@/services/clickstream/sessionCapture',
+);
 jest.mock('@/services/clickstream/navigation', () => ({
   ...jest.requireActual('@/services/clickstream/navigation'),
   watchNavigationInput: () => () => undefined,
@@ -90,9 +97,9 @@ beforeAll(async () => {
 afterAll(() => stop());
 
 describe('usage analytics in the CRM app', () => {
-  it('loads the runtime config for crm_android and follows the signed-in person', () => {
+  it('loads the runtime config for this CRM platform and follows the signed-in person', () => {
     expect(request).toHaveBeenCalledWith(CrmAppClickstreamClientConfigDocument, {
-      platform: 'crm_android',
+      platform: CRM_PLATFORM,
       app_version: expect.any(String),
     });
     expect(useAnalyticsConsentStore.getState().userId).toBe('staff-1');
@@ -129,7 +136,7 @@ describe('usage analytics in the CRM app', () => {
     await flush();
     const events = sentEvents();
     expect(events.find((event) => event.event_name === 'screen_view')).toMatchObject({
-      platform: 'crm_android',
+      platform: CRM_PLATFORM,
       screen_name: 'LeadDetail',
     });
     expect(events.find((event) => event.event_name === 'element_click')).toMatchObject({

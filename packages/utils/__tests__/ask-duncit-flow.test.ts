@@ -4,7 +4,7 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import { emptyThread, type AskDuncitMessageView, type AskDuncitThreadState } from '../src/ask-duncit';
-import { appendHeard, loadOlderAskDuncit, openAskDuncitThread, toggleAskDuncitMic, type AskDuncitPage } from '../src/ask-duncit-flow';
+import { endAskDuncitDictation, loadOlderAskDuncit, openAskDuncitThread, startAskDuncitDictation, type AskDuncitPage } from '../src/ask-duncit-flow';
 
 const msg = (id: string): AskDuncitMessageView => ({
   id,
@@ -132,23 +132,17 @@ describe('loadOlderAskDuncit', () => {
 });
 
 describe('the mic button', () => {
-  it('starts recording, and reports why the microphone was refused', async () => {
-    const onHeard = vi.fn();
-    expect(await toggleAskDuncitMic(false, { start: async () => null, stop: vi.fn() }, onHeard)).toBeNull();
-    expect(await toggleAskDuncitMic(false, { start: async () => 'PERMISSION', stop: vi.fn() }, onHeard)).toBe('askDuncit.voice.error.PERMISSION');
-    expect(onHeard).not.toHaveBeenCalled();
+  it('starts listening, and reports why the microphone was refused', async () => {
+    expect(await startAskDuncitDictation(async () => null)).toBeNull();
+    expect(await startAskDuncitDictation(async () => 'PERMISSION')).toBe('askDuncit.voice.error.PERMISSION');
   });
 
-  it('stops and hands over what was heard, or reports that nothing was', async () => {
-    const onHeard = vi.fn();
-    expect(await toggleAskDuncitMic(true, { start: vi.fn(), stop: async () => 'kal ke pods' }, onHeard)).toBeNull();
-    expect(onHeard).toHaveBeenCalledWith('kal ke pods');
-    expect(await toggleAskDuncitMic(true, { start: vi.fn(), stop: async () => null }, onHeard)).toBe('askDuncit.voice.error.FAILED');
-    expect(onHeard).toHaveBeenCalledTimes(1);
-  });
-
-  it('puts dictated text after what is already typed', () => {
-    expect(appendHeard('', 'hello')).toBe('hello');
-    expect(appendHeard('Show my', 'pods')).toBe('Show my pods');
+  it('puts what was heard in the box, or reports that nothing was or that reading failed', async () => {
+    const box = { typed: 'kal ke', setText: vi.fn(), send: vi.fn() };
+    expect(await endAskDuncitDictation('KEEP', { stop: async () => 'pods', cancel: vi.fn() }, box)).toBeNull();
+    expect(box.setText).toHaveBeenCalledWith('kal ke pods');
+    expect(await endAskDuncitDictation('SEND', { stop: async () => null, cancel: vi.fn() }, box)).toBe('askDuncit.voice.error.FAILED');
+    expect(await endAskDuncitDictation('SEND', { stop: async () => Promise.reject(new Error('503')), cancel: vi.fn() }, box)).toBe('askDuncit.voice.error.FAILED');
+    expect(box.send).not.toHaveBeenCalled();
   });
 });

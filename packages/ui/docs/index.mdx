@@ -1126,6 +1126,35 @@ come from a Localization key with a fallback bundle entry first (rule 38); the d
 variant branch has to be exercised — a new `StatCardLayout` value ships with the test that
 renders it.
 
+## `useDictation` + `DictationBar` — speak a message, like every chat app
+
+While the microphone listens, the message box becomes a recording bar: Cancel, a live wave, Stop and edit,
+and Stop and send. The words are read once, on stop, by whatever `transcribe` the screen passes (Intel posts
+to `/intel/transcribe`, Ask Duncit to `/ask-duncit/transcribe`, both self-hosted Whisper), so the server
+never reads a clip twice.
+
+```tsx
+const dictation = useDictation(transcribeAudio); // (audio: Blob) => Promise<string | null>
+const refused = await dictation.start();          // 'UNSUPPORTED' | 'PERMISSION' | null
+
+{dictation.phase !== 'IDLE' && (
+  <DictationBar
+    levels={dictation.levels}
+    reading={dictation.phase === 'READING'}
+    labels={{ cancel, done, send, listening, reading }} // localized by the screen
+    onEnd={(end) => endDictation(end, dictation, { typed, setText, send })}
+  />
+)}
+```
+
+- `useDictation` measures the microphone through a Web Audio analyser every `DICTATION_TICK_MS` and keeps
+  `DICTATION_BARS` levels (see `dictation` in `@duncit/utils`). `stop()` resolves to the words (or null),
+  and throws when `transcribe` throws, so the screen says why. `cancel()` throws the clip away. The
+  microphone is released on unmount.
+- `DictationBar` announces "listening" / "reading" to screen readers; while reading, a spinner replaces
+  the wave and the buttons wait. It holds no copy of its own: pass the labels.
+- Native twin: `AskDictationBar` + `useAskDuncitVoice` in the member app (Tamagui, expo-audio metering).
+
 ## `DuncitErrorBoundary` — no page or screen ends on a blank screen
 
 Every web surface protects itself with this one boundary, at two levels. The **root** boundary

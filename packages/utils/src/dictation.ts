@@ -1,0 +1,100 @@
+/**
+ * Dictation into a chat box, as every chat app shows it: while somebody speaks
+ * the box becomes a bar with a live wave, and when they finish the words are
+ * read on the server and either put in the box or sent straight away.
+ *
+ * Framework free: the portals, mWeb and the native app draw the same wave from
+ * the same numbers and finish the same way. Only how the sound is measured
+ * (a Web Audio analyser, or the recorder's metering on a phone) differs.
+ */
+
+/** How many bars the wave shows: about four seconds at one bar per tick. */
+export const DICTATION_BARS = 48;
+/** How often a new bar enters, in milliseconds. */
+export const DICTATION_TICK_MS = 80;
+
+/** How a dictation ends: thrown away, put in the box to edit, or sent at once. */
+export type DictationEnd = 'CANCEL' | 'KEEP' | 'SEND';
+
+/** Not listening, listening, or reading the words of what was said. */
+export type DictationPhase = 'IDLE' | 'LISTENING' | 'READING';
+
+/** The wave before anything is said: a flat line. */
+export const silentLevels = (bars: number = DICTATION_BARS): number[] => new Array<number>(bars).fill(0);
+
+const unit = (value: number): number => (Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0);
+
+/** The newest loudness enters on the right and the oldest leaves on the left. */
+export function pushLevel(levels: readonly number[], level: number, bars: number = DICTATION_BARS): number[] {
+  return [...levels, unit(level)].slice(-bars);
+}
+
+/** Speech sits low on a plain scale, so it is lifted to fill the bar. */
+const LIFT = 4;
+
+/**
+ * Loudness from 0 to 1 of one Web Audio frame (`getByteTimeDomainData`, where
+ * silence is 128).
+ */
+export function levelFromWave(frame: ArrayLike<number>): number {
+  if (frame.length === 0) return 0;
+  const power = Array.from(frame, (byte) => ((byte - 128) / 128) ** 2).reduce((sum, square) => sum + square, 0);
+  return unit(Math.sqrt(power / frame.length) * LIFT);
+}
+
+/** Quieter than this many decibels below the loudest is drawn as silence. */
+const FLOOR_DB = -50;
+
+/** Loudness from 0 to 1 of a recorder's metering in dBFS (0 is the loudest), as expo-audio reports it. */
+export function levelFromDecibels(decibels: number | undefined): number {
+  if (decibels === undefined) return 0;
+  return unit((decibels - FLOOR_DB) / -FLOOR_DB);
+}
+
+export interface DictationVoice {
+  /** Stop and read what was said: the words, or null when nothing was heard. */
+  stop: () => Promise<string | null>;
+  /** Stop and throw the sound away. */
+  cancel: () => Promise<void> | void;
+}
+
+/** What a chat box needs from a platform's recorder (useDictation on the web, useAskDuncitVoice on a phone). */
+export interface DictationControls extends DictationVoice {
+  phase: DictationPhase;
+  /** Loudness from 0 to 1, oldest first: the live wave. */
+  levels: readonly number[];
+  /** Start listening: resolves to why it could not, or null. */
+  start: () => Promise<string | null>;
+}
+
+export interface DictationBox {
+  /** What is typed in the box already: what was said goes after it. */
+  typed: string;
+  setText: (text: string) => void;
+  send: (text: string) => void;
+}
+
+/** Dictated text goes after what is already typed. */
+export const appendHeard = (typed: string, heard: string): string => (typed ? `${typed} ${heard}` : heard);
+
+/**
+ * Finish a dictation. Resolves to false when something should have been read
+ * and nothing was heard, so the box can say so; a failure to read is thrown.
+ */
+export async function endDictation(end: DictationEnd, voice: DictationVoice, box: DictationBox): Promise<boolean> {
+  if (end === 'CANCEL') {
+    await voice.cancel();
+    return true;
+  }
+  const heard = await voice.stop();
+  if (!heard) return false;
+  const text = appendHeard(box.typed, heard);
+  if (end === 'SEND') {
+    // Emptied first: a box that cannot send right now puts the words back.
+    box.setText('');
+    box.send(text);
+  } else {
+    box.setText(text);
+  }
+  return true;
+}

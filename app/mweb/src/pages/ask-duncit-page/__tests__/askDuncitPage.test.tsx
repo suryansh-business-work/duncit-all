@@ -66,7 +66,7 @@ function show(over: Record<string, unknown> = {}, messages: Message[] = [], stre
     handingOver: false,
     ...over,
   };
-  hook.voice = { speak: calls.speak, speakingId: null, recording: false, transcribing: false, start: vi.fn(), stop: vi.fn() };
+  hook.voice = { speak: calls.speak, speakingId: null, dictation: { phase: 'IDLE', levels: [], start: vi.fn(), stop: vi.fn(), cancel: vi.fn() } };
   return render(
     <MemoryRouter>
       <AskDuncitPage />

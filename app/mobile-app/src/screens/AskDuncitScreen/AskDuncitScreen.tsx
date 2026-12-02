@@ -158,12 +158,9 @@ export function AskDuncitScreen() {
                 maxAttachments={features.uploads ? bootstrap.limits.max_attachments : 0}
                 voiceEnabled={features.voice}
                 voiceOff={voiceOff}
-                recording={voice.recording}
-                transcribing={voice.transcribing}
+                dictation={voice.dictation}
                 onSend={send}
                 onStop={ai.stop}
-                onRecordStart={voice.start}
-                onRecordStop={voice.stop}
               />
             </>
           ) : (

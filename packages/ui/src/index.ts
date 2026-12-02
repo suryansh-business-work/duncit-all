@@ -114,3 +114,5 @@ export type {
   PortalTourProps,
   PortalTourStep,
 } from './guide';
+export { DictationBar, useDictation } from './dictation';
+export type { DictationBarLabels, DictationBarProps, DictationRefusal } from './dictation';

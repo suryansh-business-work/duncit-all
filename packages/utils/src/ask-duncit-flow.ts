@@ -1,6 +1,6 @@
 /**
  * The Ask Duncit steps both apps run the same way around the thread reducers:
- * opening a conversation, loading the page above, and the mic button. Plain
+ * opening a conversation, loading the page above, and dictation. Plain
  * functions over setters, so mWeb's and the native app's hooks only wire them
  * to their own GraphQL client and logger.
  */
@@ -13,6 +13,7 @@ import {
   type AskDuncitThreadState,
 } from './ask-duncit';
 import { VOICE_ERROR_KEYS } from './ask-duncit-copy';
+import { endDictation, type DictationBox, type DictationEnd, type DictationVoice } from './dictation';
 
 export interface AskDuncitPage {
   items: AskDuncitMessageView[];
@@ -83,24 +84,20 @@ export async function loadOlderAskDuncit(
   }
 }
 
-/** Dictated text goes after what is already typed. */
-export const appendHeard = (typed: string, heard: string): string => (typed ? `${typed} ${heard}` : heard);
+/** The mic: start listening. Resolves to the copy key of why it could not, or null. */
+export async function startAskDuncitDictation(start: () => Promise<string | null>): Promise<string | null> {
+  const refused = await start();
+  return refused ? voiceErrorKey(refused) : null;
+}
 
 /**
- * The mic button: start recording, or stop and hand over what was heard.
- * Returns the copy key of the error to show, or null.
+ * The recording bar's three buttons: throw it away, put what was said in the
+ * box, or send it at once. Resolves to the copy key of the error to show, or null.
  */
-export async function toggleAskDuncitMic(
-  recording: boolean,
-  voice: { start: () => Promise<string | null>; stop: () => Promise<string | null> },
-  onHeard: (text: string) => void,
-): Promise<string | null> {
-  if (!recording) {
-    const refused = await voice.start();
-    return refused ? voiceErrorKey(refused) : null;
+export async function endAskDuncitDictation(end: DictationEnd, voice: DictationVoice, box: DictationBox): Promise<string | null> {
+  try {
+    return (await endDictation(end, voice, box)) ? null : VOICE_ERROR_KEYS.FAILED;
+  } catch {
+    return VOICE_ERROR_KEYS.FAILED;
   }
-  const heard = await voice.stop();
-  if (!heard) return VOICE_ERROR_KEYS.FAILED;
-  onHeard(heard);
-  return null;
 }

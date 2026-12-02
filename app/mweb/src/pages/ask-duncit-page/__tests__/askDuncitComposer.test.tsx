@@ -8,18 +8,16 @@ import { fallbackT } from '../../../i18n/fallback';
 vi.mock('../../../utils/imagekit', () => ({ useImagekitUpload: () => ({ upload: vi.fn().mockResolvedValue('https://ik/x.pdf'), uploading: false }) }));
 vi.mock('../../../utils/uploadLimits', () => ({ useAttachmentGate: () => (file: File) => (file.size > 10 ? 'Too big' : null) }));
 
+const dictation = (phase: 'IDLE' | 'LISTENING' | 'READING' = 'IDLE') => ({ phase, levels: [0, 0.5], start: vi.fn().mockResolvedValue(null), stop: vi.fn().mockResolvedValue('spoken words'), cancel: vi.fn() });
 const props = () => ({
   streaming: false,
   sending: false,
   maxChars: 20,
   maxAttachments: 2,
   voiceEnabled: true,
-  recording: false,
-  transcribing: false,
+  dictation: dictation(),
   onSend: vi.fn(),
   onStop: vi.fn(),
-  onRecordStart: vi.fn().mockResolvedValue(null),
-  onRecordStop: vi.fn().mockResolvedValue('spoken words'),
 });
 const input = () => screen.getByTestId('ask-duncit-input');
 const type = (value: string) => fireEvent.change(input(), { target: { value } });
@@ -82,38 +80,75 @@ describe('Composer', () => {
     expect(p.onSend).not.toHaveBeenCalled();
   });
 
-  it('adds what was dictated after what is typed', async () => {
+  it('starts listening from the mic, and says when it could not', async () => {
     const p = props();
-    render(<Composer {...p} recording />);
+    const { rerender } = render(<Composer {...p} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.start') }));
+    await waitFor(() => expect(p.dictation.start).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole('alert')).toBeNull();
+    const refused = { ...p, dictation: { ...dictation(), start: vi.fn().mockResolvedValue('PERMISSION') } };
+    rerender(<Composer {...refused} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.start') }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(fallbackT('askDuncit.voice.error.PERMISSION'));
+  });
+
+  it('becomes a live wave while somebody speaks, and done puts the words after what is typed', async () => {
+    const p = props();
+    const { rerender } = render(<Composer {...p} />);
     type('find');
-    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.stop') }));
+    const speaking = { ...p, dictation: dictation('LISTENING') };
+    rerender(<Composer {...speaking} />);
+    expect(screen.getByTestId('dictation-wave')).toBeInTheDocument();
+    expect(input()).not.toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.done') }));
     await waitFor(() => expect(input()).toHaveValue('find spoken words'));
+    expect(p.onSend).not.toHaveBeenCalled();
+  });
+
+  it('sends what was said at once, with what is typed', async () => {
+    const p = { ...props(), dictation: dictation('LISTENING') };
+    render(<Composer {...p} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.sendNow') }));
+    await waitFor(() => expect(p.onSend).toHaveBeenCalledWith('spoken words', []));
+    expect(input()).toHaveValue('');
+  });
+
+  it('keeps what was said in the box while an answer is still coming, or when too long', async () => {
+    const p = { ...props(), dictation: dictation('LISTENING') };
+    const { rerender } = render(<Composer {...p} streaming />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.sendNow') }));
+    await waitFor(() => expect(input()).toHaveValue('spoken words'));
+    const long = { ...p, dictation: { ...dictation('LISTENING'), stop: vi.fn().mockResolvedValue('x'.repeat(21)) } };
+    rerender(<Composer {...long} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.sendNow') }));
+    // What was already in the box comes first.
+    await waitFor(() => expect(input()).toHaveValue(`spoken words ${'x'.repeat(21)}`));
+    expect(p.onSend).not.toHaveBeenCalled();
+  });
+
+  it('throws the sound away on cancel, and says when nothing could be read', async () => {
+    const p = { ...props(), dictation: { ...dictation('LISTENING'), stop: vi.fn().mockResolvedValue(null) } };
+    render(<Composer {...p} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.cancel') }));
+    await waitFor(() => expect(p.dictation.cancel).toHaveBeenCalledTimes(1));
+    expect(p.dictation.stop).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.done') }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(fallbackT('askDuncit.voice.error.FAILED'));
   });
 
   it('shows the mic as off and says why when AI is switched off for the person', () => {
     const heard = vi.fn();
     const stop = listenForAiLimit(heard);
     const p = props();
-    const { rerender } = render(<Composer {...p} voiceOff />);
+    render(<Composer {...p} voiceOff />);
     const mic = screen.getByRole('button', { name: fallbackT('askDuncit.voice.start') });
     // Looks off, and can still be reached and pressed.
     expect(mic).toHaveAttribute('aria-disabled', 'true');
     expect(mic).toBeEnabled();
     fireEvent.click(mic);
     expect(heard).toHaveBeenCalledWith(expect.objectContaining({ reason: 'BLOCKED', scope: 'USER' }));
-    expect(p.onRecordStart).not.toHaveBeenCalled();
-    // A recording already running can still be stopped.
-    rerender(<Composer {...p} voiceOff recording />);
-    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.stop') }));
-    expect(p.onRecordStop).toHaveBeenCalledTimes(1);
+    expect(p.dictation.start).not.toHaveBeenCalled();
     stop();
-  });
-
-  it('says when the mic could not start', async () => {
-    const p = { ...props(), onRecordStart: vi.fn().mockResolvedValue('PERMISSION') };
-    render(<Composer {...p} />);
-    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.start') }));
-    expect(await screen.findByRole('alert')).toHaveTextContent(fallbackT('askDuncit.voice.error.PERMISSION'));
   });
 
   it('sends a file on its own, and refuses one that is too big', async () => {

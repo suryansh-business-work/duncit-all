@@ -2660,10 +2660,25 @@ export {
   type MdSpan,
 } from './ask-duncit-markdown';
 export {
+  DICTATION_BARS,
+  DICTATION_TICK_MS,
+  silentLevels,
+  pushLevel,
+  levelFromWave,
+  levelFromDecibels,
+  appendHeard,
+  endDictation,
+  type DictationEnd,
+  type DictationPhase,
+  type DictationControls,
+  type DictationVoice,
+  type DictationBox,
+} from './dictation';
+export {
   openAskDuncitThread,
   loadOlderAskDuncit,
-  toggleAskDuncitMic,
-  appendHeard,
+  startAskDuncitDictation,
+  endAskDuncitDictation,
   type AskDuncitPage,
   type AskDuncitFetchPage,
   type AskDuncitThreadSetters,
@@ -2676,6 +2691,7 @@ export {
   TOOL_STATUS_KEYS,
   HANDOVER_TEAM_KEYS,
   VOICE_ERROR_KEYS,
+  DICTATION_KEYS,
   SERVER_COPY_KEYS,
 } from './ask-duncit-copy';
 export {

@@ -87,6 +87,10 @@ export const ASK_DUNCIT_BUNDLE: NestedCatalogue = {
       start: 'Speak your message',
       stop: 'Stop recording',
       listening: 'Listening…',
+      cancel: 'Cancel',
+      done: 'Stop and edit',
+      sendNow: 'Stop and send',
+      reading: 'Turning your voice into text…',
       readAloud: 'Read aloud',
       stopReading: 'Stop reading',
       error: {

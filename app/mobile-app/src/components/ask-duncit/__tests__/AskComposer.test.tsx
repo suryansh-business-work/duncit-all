@@ -1,4 +1,6 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { useState } from 'react';
+import { act, fireEvent, screen } from '@testing-library/react-native';
+import type { DictationPhase } from '@duncit/utils';
 
 import { AskComposer } from '@/components/ask-duncit/AskComposer';
 import { AskHeader } from '@/components/ask-duncit/AskHeader';
@@ -19,21 +21,45 @@ const attachments = (items: unknown[] = []) => ({
   clear: jest.fn(),
 });
 
+const dictation = (phase: DictationPhase = 'IDLE') => ({
+  phase,
+  levels: [0, 0.5],
+  start: jest.fn().mockResolvedValue(null),
+  stop: jest.fn().mockResolvedValue('spoken words'),
+  cancel: jest.fn(),
+});
 const props = () => ({
   streaming: false,
   sending: false,
   maxChars: 20,
   maxAttachments: 2,
   voiceEnabled: true,
-  recording: false,
-  transcribing: false,
+  dictation: dictation(),
   onSend: jest.fn(),
   onStop: jest.fn(),
-  onRecordStart: jest.fn().mockResolvedValue(null),
-  onRecordStop: jest.fn().mockResolvedValue('spoken words'),
 });
 const input = () => screen.getByTestId('ask-duncit-input');
 const type = (value: string) => fireEvent.changeText(input(), value);
+
+/** The composer with a recorder that listens when told and, like the real one, stops listening once it has read the words. */
+function speaking({
+  streaming = false,
+  words = 'spoken words',
+}: { streaming?: boolean; words?: string } = {}) {
+  const p = props();
+  let listen = () => undefined as void;
+  function Harness() {
+    const [phase, setPhase] = useState<DictationPhase>('IDLE');
+    listen = () => setPhase('LISTENING');
+    const stop = async () => {
+      setPhase('IDLE');
+      return words;
+    };
+    return <AskComposer {...p} streaming={streaming} dictation={{ ...p.dictation, phase, stop }} />;
+  }
+  renderWithProviders(<Harness />);
+  return { p, listen: () => listen() };
+}
 
 beforeEach(() =>
   jest
@@ -50,7 +76,7 @@ describe('AskComposer', () => {
     expect(mic.props['aria-disabled'] ?? mic.props.accessibilityState?.disabled).toBe(true);
     fireEvent.press(mic);
     expect(useAiLimitStore.getState().notice).toMatchObject({ reason: 'BLOCKED', scope: 'USER' });
-    expect(p.onRecordStart).not.toHaveBeenCalled();
+    expect(p.dictation.start).not.toHaveBeenCalled();
     useAiLimitStore.setState({ notice: null });
   });
 
@@ -108,19 +134,123 @@ describe('AskComposer', () => {
     expect(p.onStop).toHaveBeenCalledTimes(1);
   });
 
-  it('adds what was dictated after what is typed, and says when the mic could not start', async () => {
+  it('starts listening from the mic, and says when it could not', async () => {
     const p = props();
-    const view = renderWithProviders(<AskComposer {...p} recording />);
-    type('find');
-    await act(async () => fireEvent.press(screen.getByLabelText('Stop recording')));
-    await waitFor(() => expect(input().props.value).toBe('find spoken words'));
+    const view = renderWithProviders(<AskComposer {...p} />);
+    await act(async () => fireEvent.press(screen.getByLabelText('Speak your message')));
+    expect(p.dictation.start).toHaveBeenCalledTimes(1);
     view.unmount();
 
-    renderWithProviders(
-      <AskComposer {...props()} onRecordStart={jest.fn().mockResolvedValue('PERMISSION')} />,
-    );
+    const refused = {
+      ...props(),
+      dictation: { ...dictation(), start: jest.fn().mockResolvedValue('PERMISSION') },
+    };
+    renderWithProviders(<AskComposer {...refused} />);
     await act(async () => fireEvent.press(screen.getByLabelText('Speak your message')));
     expect(await screen.findByText('Allow microphone access to speak your message.')).toBeTruthy();
+  });
+
+  it('becomes a live wave while somebody speaks, and done puts the words after what is typed', async () => {
+    const { p, listen } = speaking();
+    type('find');
+    act(() => listen());
+    expect(screen.getByTestId('ask-duncit-wave', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.queryByTestId('ask-duncit-input')).toBeNull();
+    expect(screen.getByText('Listening…', { includeHiddenElements: true })).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByLabelText('Stop and edit')));
+    expect(input().props.value).toBe('find spoken words');
+    expect(p.onSend).not.toHaveBeenCalled();
+  });
+
+  it('sends what was said at once, and empties the box', async () => {
+    const { p, listen } = speaking();
+    act(() => listen());
+    await act(async () => fireEvent.press(screen.getByLabelText('Stop and send')));
+    expect(p.onSend).toHaveBeenCalledWith('spoken words', []);
+    expect(input().props.value).toBe('');
+  });
+
+  it('keeps what was said in the box while an answer is still coming', async () => {
+    const { p, listen } = speaking({ streaming: true });
+    act(() => listen());
+    await act(async () => fireEvent.press(screen.getByLabelText('Stop and send')));
+    expect(input().props.value).toBe('spoken words');
+    expect(p.onSend).not.toHaveBeenCalled();
+  });
+
+  it('keeps what was said in the box when it is too long to send', async () => {
+    const { p, listen } = speaking({ words: 'x'.repeat(21) });
+    act(() => listen());
+    await act(async () => fireEvent.press(screen.getByLabelText('Stop and send')));
+    expect(input().props.value).toBe('x'.repeat(21));
+    expect(p.onSend).not.toHaveBeenCalled();
+  });
+
+  it('throws the sound away on cancel, waits while reading, and says when nothing could be read', async () => {
+    const p = {
+      ...props(),
+      dictation: { ...dictation('LISTENING'), stop: jest.fn().mockResolvedValue(null) },
+    };
+    const view = renderWithProviders(<AskComposer {...p} />);
+    await act(async () => fireEvent.press(screen.getByLabelText('Cancel')));
+    expect(p.dictation.cancel).toHaveBeenCalledTimes(1);
+    expect(p.dictation.stop).not.toHaveBeenCalled();
+    await act(async () => fireEvent.press(screen.getByLabelText('Stop and edit')));
+    expect(
+      await screen.findByText('Sorry, I could not catch that. Try again or type it.'),
+    ).toBeTruthy();
+    view.unmount();
+
+    const reading = { ...props(), dictation: dictation('READING') };
+    renderWithProviders(<AskComposer {...reading} />);
+    expect(
+      screen.getByText('Turning your voice into text…', { includeHiddenElements: true }),
+    ).toBeTruthy();
+    expect(screen.queryByTestId('ask-duncit-wave', { includeHiddenElements: true })).toBeNull();
+    for (const label of ['Cancel', 'Stop and edit', 'Stop and send']) {
+      expect(screen.getByLabelText(label).props['aria-disabled']).toBe(true);
+    }
+  });
+
+  it('picks a file from the attach button, marks the bar while typing, and lets an error be tapped away', async () => {
+    const files = attachments();
+    jest
+      .mocked(useAskAttachments)
+      .mockReturnValue(files as unknown as ReturnType<typeof useAskAttachments>);
+    const refused = {
+      ...props(),
+      dictation: { ...dictation(), start: jest.fn().mockResolvedValue('PERMISSION') },
+    };
+    renderWithProviders(<AskComposer {...refused} />);
+    fireEvent.press(screen.getByLabelText('Attach a file'));
+    expect(files.pick).toHaveBeenCalledTimes(1);
+    const bar = () => screen.getByTestId('ask-duncit-bar');
+    const resting = bar().props.style;
+    fireEvent(input(), 'focus');
+    expect(bar().props.style).not.toEqual(resting);
+    fireEvent(input(), 'blur');
+    expect(bar().props.style).toEqual(resting);
+    await act(async () => fireEvent.press(screen.getByLabelText('Speak your message')));
+    const error = await screen.findByText('Allow microphone access to speak your message.');
+    fireEvent.press(error);
+    expect(screen.queryByText('Allow microphone access to speak your message.')).toBeNull();
+  });
+
+  it('stays usable when the file picker or the microphone breaks', async () => {
+    const files = { ...attachments(), pick: jest.fn().mockRejectedValue(new Error('picker gone')) };
+    jest
+      .mocked(useAskAttachments)
+      .mockReturnValue(files as unknown as ReturnType<typeof useAskAttachments>);
+    const broken = {
+      ...props(),
+      dictation: { ...dictation(), start: jest.fn().mockRejectedValue(new Error('no mic')) },
+    };
+    renderWithProviders(<AskComposer {...broken} />);
+    await act(async () => fireEvent.press(screen.getByLabelText('Attach a file')));
+    await act(async () => fireEvent.press(screen.getByLabelText('Speak your message')));
+    expect(broken.dictation.start).toHaveBeenCalledTimes(1);
+    type('still here');
+    expect(input().props.value).toBe('still here');
   });
 
   it('sends a file on its own, and lets it be taken off again', () => {

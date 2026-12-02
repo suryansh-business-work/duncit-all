@@ -6,6 +6,14 @@ import { listenForAiLimit } from '@duncit/utils';
 /** Ask Duncit's stream and voice pass no Apollo link, so each raises the AI limit dialog itself. */
 const socket = vi.hoisted(() => ({ handlers: new Map<string, (event: unknown) => void>(), on: vi.fn(), disconnect: vi.fn() }));
 vi.mock('socket.io-client', () => ({ io: () => socket }));
+/** The recorder is the shared one: what this app adds is how the words are read. */
+const recorder = vi.hoisted(() => ({ transcribe: null as null | ((audio: Blob) => Promise<string | null>) }));
+vi.mock('@duncit/ui', () => ({
+  useDictation: (transcribe: (audio: Blob) => Promise<string | null>) => {
+    recorder.transcribe = transcribe;
+    return { phase: 'IDLE', levels: [] };
+  },
+}));
 
 import { useAskDuncitSocket } from '../useAskDuncitSocket';
 import { useVoice } from '../useVoice';
@@ -32,6 +40,41 @@ describe('a streamed answer', () => {
     act(() => fail?.({ message_id: 'm2', code: 'LIMIT_REACHED' }));
     expect(heard).toHaveBeenCalledTimes(1);
     expect(onError.mock.calls.map(([event]) => event.message_id)).toEqual(['m1', 'm2']);
+    stop();
+  });
+});
+
+describe('reading what was said', () => {
+  const read = async (response: Partial<Response> | Error) => {
+    const fetched = vi.spyOn(globalThis, 'fetch');
+    if (response instanceof Error) fetched.mockRejectedValue(response);
+    else fetched.mockResolvedValue(response as Response);
+    renderHook(() => useVoice('HOST'));
+    const words = await recorder.transcribe?.(new Blob(['voice'], { type: 'audio/webm;codecs=opus' }));
+    return { words, fetched };
+  };
+
+  it('sends the recording as this app, for the role, and hands back the words', async () => {
+    const { words, fetched } = await read({ ok: true, json: async () => ({ text: '  kal ke pods ' }) });
+    expect(words).toBe('kal ke pods');
+    const [url, init] = fetched.mock.calls[0];
+    expect(String(url)).toContain('/ask-duncit/transcribe?role=HOST');
+    expect(init?.headers).toMatchObject({ 'Content-Type': 'audio/webm', 'x-duncit-surface': 'MWEB', Authorization: 'Bearer jwt' });
+    fetched.mockRestore();
+  });
+
+  it('is nothing when no words came back, when a limit refused it (with the dialog), or when offline', async () => {
+    const stop = listenForAiLimit(heard);
+    const empty = await read({ ok: true, json: async () => ({}) });
+    expect(empty.words).toBeNull();
+    empty.fetched.mockRestore();
+    const limited = await read({ ok: false, status: 403, json: async () => ({ error: 'LIMIT_REACHED' }) });
+    expect(limited.words).toBeNull();
+    expect(heard).toHaveBeenCalledTimes(1);
+    limited.fetched.mockRestore();
+    const offline = await read(new TypeError('Failed to fetch'));
+    expect(offline.words).toBeNull();
+    offline.fetched.mockRestore();
     stop();
   });
 });

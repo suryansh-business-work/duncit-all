@@ -12,8 +12,9 @@ export default defineConfig({
     globals: false,
     setupFiles: ['./__tests__/unit-tests/setup.ts'],
     // Specs live under __tests__/unit-tests; mocks under __tests__/mocks and
-    // the render helper is __tests__/dom.
-    include: ['__tests__/unit-tests/**/*.{test,spec}.{ts,tsx}'],
+    // the render helper is __tests__/dom. Form validation specs sit beside
+    // their form (the .form.cy.tsx contract), as in the AI and Admin consoles.
+    include: ['__tests__/unit-tests/**/*.{test,spec}.{ts,tsx}', 'src/**/*.form.cy.{ts,tsx}'],
     exclude: ['node_modules/**', 'dist/**', '__tests__/e2e/**'],
     coverage: {
       provider: 'v8',
@@ -29,6 +30,8 @@ export default defineConfig({
         'src/**/*.d.ts',
         // React root bootstrap — mountPortal render side-effect, no unit logic.
         'src/main.tsx',
+        // Form validation specs beside their form are tests, not source.
+        'src/**/*.cy.{ts,tsx}',
       ],
     },
   },

@@ -17535,7 +17535,6 @@ export type EnvCategory =
   | 'SERPER'
   | 'SERVAM'
   | 'SHIPROCKET'
-  | 'SIGNOZ'
   | 'SLACK'
   | 'SOCIAL_FACEBOOK'
   | 'SOCIAL_INSTAGRAM'
@@ -40077,28 +40076,6 @@ export type NearbyPartnerSearchInput = {
   zone_name?: InputMaybe<Scalars['String']['input']>;
 };
 
-/** A live pod (upcoming or on now) at a venue inside the radius, with where its pin goes. */
-export type NearbyPod = {
-  __typename?: 'NearbyPod';
-  /** Straight-line distance from the point to the venue, in km (2 decimals). */
-  distance_km: Scalars['Float']['output'];
-  /** The venue's pin. */
-  lat: Scalars['Float']['output'];
-  lng: Scalars['Float']['output'];
-  pod: Pod;
-};
-
-/** Discover pods near you: a point, a radius and how many pods to show. */
-export type NearbyPodsInput = {
-  /** The member's position (device location, or the chosen area's centre). */
-  lat: Scalars['Float']['input'];
-  /** 0-100 pods, nearest first; 0 shows none. */
-  limit: Scalars['Int']['input'];
-  lng: Scalars['Float']['input'];
-  /** 1-25 km. */
-  radius_km: Scalars['Float']['input'];
-};
-
 export type NearbyVenue = {
   __typename?: 'NearbyVenue';
   capacity: Scalars['Int']['output'];
@@ -49884,8 +49861,6 @@ export type Query = {
   myWithdrawals: Array<WalletWithdrawal>;
   /** Venue owner: approved hosts near the selected location, for one of their venues. */
   nearbyHostsForVenue: Array<NearbyHost>;
-  /** Discover pods near you: live pods at venues within radius_km of a point, nearest first, at most limit. */
-  nearbyPods: Array<NearbyPod>;
   /** Active host: approved venues near the selected location. */
   nearbyVenuesForHost: Array<NearbyVenue>;
   newsletterSubscribers: Array<NewsletterSubscriber>;
@@ -55165,11 +55140,6 @@ export type QueryMyWalletStatementFileArgs = {
 export type QueryNearbyHostsForVenueArgs = {
   search: NearbyPartnerSearchInput;
   venue_id: Scalars['ID']['input'];
-};
-
-
-export type QueryNearbyPodsArgs = {
-  input: NearbyPodsInput;
 };
 
 

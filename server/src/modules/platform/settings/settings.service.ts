@@ -18,6 +18,7 @@ import { DEFAULT_REOPEN_ZONE } from "@modules/support/reopenWindow";
 import { setAppTimeSettings } from "@utils/app-time";
 import { DEFAULT_MIN_ACCOUNT_AGE_YEARS, MAX_ACCOUNT_AGE_YEARS } from "@utils/age";
 import { invalidateFeatureFlagCache, PHONE_OTP_FLAG } from "./featureFlag.gate";
+import { STUDIO_APP_FLAGS } from "./studioAppFlags";
 import {
   DEFAULT_THEME_TOKEN_SOURCE,
   normalizeThemeTokens,
@@ -710,6 +711,7 @@ const DEFAULT_FLAGS: {
       "Prove the mobile number with an SMS code (sent through MSG91) when someone adds or changes it in the mobile app and mobile web. Off, the number is saved as typed and stored unverified. The WhatsApp number is not affected.",
     enabled: false,
   },
+  ...STUDIO_APP_FLAGS,
 ];
 
 type AppSettingsUpdateInput = {

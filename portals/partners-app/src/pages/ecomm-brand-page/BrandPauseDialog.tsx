@@ -18,15 +18,13 @@ export default function BrandPauseDialog({ target, onClose, onDone }: Readonly<P
   const { t } = useTranslation();
   const [setBrandActive, activeState] = useMutation<any>(SET_MY_BRAND_ACTIVE);
   const activating = target ? target.is_active === false : false;
-  const body = activating
-    ? 'and its products will be visible in the shop again.'
-    : 'and all of its products will be hidden from the shop until you reactivate it. Orders already placed are not affected.';
+  const name = target?.brand_name || t('partners.ecommBrandPage.thisBrand');
 
   const confirm = async () => {
     if (!target) return;
     try {
       await setBrandActive({ variables: { brand_doc_id: target.id, active: activating } });
-      onDone('Brand visibility updated.');
+      onDone(t('partners.ecommBrandPage.visibilityUpdated'));
     } catch (toggleError) {
       onDone(parseApiError(toggleError));
     }
@@ -35,10 +33,10 @@ export default function BrandPauseDialog({ target, onClose, onDone }: Readonly<P
 
   return (
     <Dialog open={Boolean(target)} onClose={onClose} fullWidth maxWidth="xs">
-      <DialogTitle>{activating ? 'Reactivate brand' : 'Temporarily deactivate brand'}</DialogTitle>
+      <DialogTitle>{t(activating ? 'partners.ecommBrandPage.reactivateTitle' : 'partners.ecommBrandPage.pauseTitle')}</DialogTitle>
       <DialogContent>
         <Typography>
-          {target?.brand_name || 'This brand'} {body}
+          {t(activating ? 'partners.ecommBrandPage.reactivateBody' : 'partners.ecommBrandPage.pauseBody', { vars: { name } })}
         </Typography>
       </DialogContent>
       <DialogActions>
@@ -49,7 +47,7 @@ export default function BrandPauseDialog({ target, onClose, onDone }: Readonly<P
           disabled={activeState.loading}
           onClick={confirm}
         >
-          {activating ? 'Reactivate' : 'Deactivate'}
+          {t(activating ? 'partners.ecommBrandPage.reactivateAction' : 'partners.ecommBrandPage.pauseAction')}
         </DuncitButton>
       </DialogActions>
     </Dialog>

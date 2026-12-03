@@ -108,19 +108,6 @@ describe('CityPhotoHeader', () => {
     expect(screen.getByText('Brand')).toBeOnTheScreen();
   });
 
-  it('runs the photo up under the status bar while the content stays below it', () => {
-    // test-utils gives a 47px top inset (an iPhone notch).
-    renderWithProviders(
-      <CityPhotoHeader testID="hero" photo="https://ik.imagekit.io/d/lucknow.jpg">
-        <Text>Brand</Text>
-      </CityPhotoHeader>,
-    );
-    expect(screen.getByTestId('hero-photo', { includeHiddenElements: true })).toHaveStyle({
-      top: -47,
-      height: UI_SIZE.heroPhotoHeight + 47,
-    });
-  });
-
   it('is the plain ground with no photo', () => {
     renderWithProviders(
       <CityPhotoHeader testID="hero" photo={null}>

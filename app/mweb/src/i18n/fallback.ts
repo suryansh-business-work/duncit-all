@@ -32,7 +32,7 @@ import {
   type NestedCatalogue,
   type Translator,
 } from '@duncit/app-settings';
-import { VENUE_PRICING_BUNDLE, VENUE_RENTALS_BUNDLE } from '@duncit/i18n';
+import { NATIVE_BRAND_STUDIO_SLICE, NATIVE_STUDIO_SETUP_SLICE, VENUE_PRICING_BUNDLE, VENUE_RENTALS_BUNDLE } from '@duncit/i18n';
 
 /**
  * mWeb's LOCAL FALLBACK bundle (CLAUDE.md rule 38).
@@ -102,8 +102,17 @@ export const MWEB_FALLBACK: NestedCatalogue = {
   ...STUDIO_MENU_BUNDLE,
 };
 
-/** Flat, runtime-ready form of the bundle above. */
-export const MWEB_FALLBACK_FLAT = flattenCatalogue(MWEB_FALLBACK);
+/**
+ * Flat, runtime-ready form of the bundle above, with the Partner app words of
+ * the Venue, Host and Brand Studio pages mWeb draws itself (the same slices the
+ * native app reads). They share the `partners` and `shell` namespaces, so they
+ * are merged key by key rather than spread into the nested bundle.
+ */
+export const MWEB_FALLBACK_FLAT = {
+  ...flattenCatalogue(MWEB_FALLBACK),
+  ...flattenCatalogue(NATIVE_STUDIO_SETUP_SLICE),
+  ...flattenCatalogue(NATIVE_BRAND_STUDIO_SLICE),
+};
 
 /** The `t` a component receives from `useTranslation`. */
 export type Translate = Translator['t'];

@@ -38,23 +38,23 @@ const WITHDRAWAL = option({
 export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly StudioOptionItem[]>> = {
   VENUE: [
     option({ key: 'dashboard', label: 'dashboard', hint: 'venueDashboardHint', copy: 'venueDashboard', icon: 'dashboard', group: 'top', path: '/venues/dashboard', route: 'VenueManage', portal: '/venues/dashboard' }),
-    option({ key: 'calendar', label: 'venueCalendar', hint: 'venueCalendarHint', copy: 'venueCalendar', icon: 'calendar', group: 'top', portal: '/venues/calendar', consoleOnly: true }),
+    option({ key: 'calendar', label: 'venueCalendar', hint: 'venueCalendarHint', copy: 'venueCalendar', icon: 'calendar', group: 'top', path: '/venues/calendar', route: 'VenueCalendar', portal: '/venues/calendar', appFlag: 'app_studio_venue_calendar' }),
     // Venues — how each venue is set up.
     option({ key: 'venues', label: 'yourVenues', hint: 'yourVenuesHint', copy: 'yourVenues', icon: 'venue', group: 'venues', path: '/venues/list', route: 'VenueList', portal: '/register-venue' }),
-    option({ key: 'type-capacity', label: 'typeCapacity', hint: 'typeCapacityHint', copy: 'typeCapacity', icon: 'venue', group: 'venues', portal: '/venues/type-capacity', consoleOnly: true }),
-    option({ key: 'amenities', label: 'amenities', hint: 'amenitiesHint', copy: 'amenities', icon: 'settings', group: 'venues', portal: '/venues/amenities', consoleOnly: true }),
-    option({ key: 'leaves', label: 'leaves', hint: 'leavesHint', copy: 'leaves', icon: 'calendar', group: 'venues', portal: '/venues/leaves', consoleOnly: true }),
+    option({ key: 'type-capacity', label: 'typeCapacity', hint: 'typeCapacityHint', copy: 'typeCapacity', icon: 'venue', group: 'venues', path: '/venues/type-capacity', route: 'VenueTypeCapacity', portal: '/venues/type-capacity', appFlag: 'app_studio_venue_type_capacity' }),
+    option({ key: 'amenities', label: 'amenities', hint: 'amenitiesHint', copy: 'amenities', icon: 'settings', group: 'venues', path: '/venues/amenities', route: 'VenueAmenities', portal: '/venues/amenities', appFlag: 'app_studio_venue_amenities' }),
+    option({ key: 'leaves', label: 'leaves', hint: 'leavesHint', copy: 'leaves', icon: 'calendar', group: 'venues', path: '/venues/leaves', route: 'VenueLeaves', portal: '/venues/leaves', appFlag: 'app_studio_venue_leaves' }),
     option({ key: 'fees', label: 'venueFees', hint: 'venueFeesHint', copy: 'venueFees', icon: 'earnings', group: 'venues', path: '/venues/fees', route: 'VenueFees', portal: '/venues/fees' }),
-    option({ key: 'price-rules', label: 'priceRules', hint: 'priceRulesHint', copy: 'priceRules', icon: 'availability', group: 'venues', portal: '/venues/price-rules', consoleOnly: true }),
+    option({ key: 'price-rules', label: 'priceRules', hint: 'priceRulesHint', copy: 'priceRules', icon: 'availability', group: 'venues', path: '/venues/price-rules', route: 'VenuePriceRules', portal: '/venues/price-rules', appFlag: 'app_studio_venue_price_rules' }),
     option({ key: 'settings', label: 'venueSettings', hint: 'venueSettingsHint', copy: 'venueSettings', icon: 'settings', group: 'venues', path: '/venues/settings', route: 'VenueSettings', portal: '/venues/settings' }),
     option({ key: 'publish', label: 'publishVenue', hint: 'publishVenueHint', copy: 'publishVenue', icon: 'publish', group: 'venues', path: '/venues/publish', route: 'VenuePublish', portal: '/venues/publish' }),
-    option({ key: 'banner-kit', label: 'bannerKit', hint: 'venueBannerKitHint', copy: 'venueBannerKit', icon: 'publish', group: 'venues', portal: '/venues/banner-kit', consoleOnly: true }),
+    option({ key: 'banner-kit', label: 'bannerKit', hint: 'venueBannerKitHint', copy: 'venueBannerKit', icon: 'publish', group: 'venues', path: '/venues/banner-kit', route: 'VenueBannerKit', portal: '/venues/banner-kit', appFlag: 'app_studio_venue_banner_kit' }),
     VERIFICATION('venues'),
     // Pods — what runs at the venue.
     option({ key: 'pods', label: 'venuePods', hint: 'venuePodsHint', copy: 'venuePods', icon: 'pods', group: 'pods', path: '/venues/pods', route: 'VenuePods', portal: '/venues/pods' }),
     option({ key: 'chat', label: 'venueChat', hint: 'venueChatHint', copy: 'venueChat', icon: 'chat', group: 'pods', path: '/venues/chats', route: 'VenueChats', portal: '/venues/chats' }),
     option({ key: 'rented-items', label: 'rentedItems', hint: 'rentedItemsHint', copy: 'rentedItems', icon: 'orders', group: 'pods', path: '/venues/rented-items', route: 'VenueRentedItems', portal: '/venues/rented-items' }),
-    option({ key: 'banners', label: 'banners', hint: 'bannersHint', copy: 'venueBanners', icon: 'publish', group: 'pods', portal: '/venues/banners', consoleOnly: true }),
+    option({ key: 'banners', label: 'banners', hint: 'bannersHint', copy: 'venueBanners', icon: 'publish', group: 'pods', path: '/venues/banners', route: 'VenueBanners', portal: '/venues/banners', appFlag: 'app_studio_venue_banners' }),
     // Requests — what waits on the owner.
     option({ key: 'slot-requests', label: 'workshopEventRequests', hint: 'workshopEventRequestsHint', copy: 'workshopEventRequests', icon: 'requests', group: 'requests', path: '/venues/event-requests', route: 'VenueEventRequests', portal: '/venues/requests', badge: 'venueRequests' }),
     option({ key: 'pod-requests', label: 'podRequestsFromHosts', hint: 'podRequestsFromHostsHint', copy: 'podRequestsFromHosts', icon: 'requests', group: 'requests', path: '/venues/pod-requests', route: 'VenuePodRequests', portal: '/venues/pod-requests' }),
@@ -81,13 +81,13 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
     option({ key: 'auto-pods', label: 'autoPods', hint: 'hostAutoPodsHint', copy: 'hostAutoPods', icon: 'autopods', group: 'pods', path: '/host/auto-pods', route: 'HostAutoPods', portal: '/host/auto-pods', autoPods: true, badge: 'autoPods' }),
     // Requests.
     option({ key: 'pod-requests', label: 'podRequestsFromVenues', hint: 'podRequestsFromVenuesHint', copy: 'podRequestsFromVenues', icon: 'requests', group: 'requests', path: '/host/pod-requests', route: 'HostPodRequests', portal: '/host/pod-requests' }),
-    option({ key: 'event-requests', label: 'eventRequests', hint: 'hostEventRequestsHint', copy: 'hostEventRequests', icon: 'requests', group: 'requests', portal: '/host/event-requests' }),
+    option({ key: 'event-requests', label: 'eventRequests', hint: 'hostEventRequestsHint', copy: 'hostEventRequests', icon: 'requests', group: 'requests', path: '/host/event-requests', route: 'HostEventRequests', portal: '/host/event-requests', appFlag: 'app_studio_host_event_requests' }),
     option({ key: 'change-requests', label: 'changeRequests', hint: 'changeRequestsHint', copy: 'changeRequests', icon: 'change', group: 'requests', path: '/host/change-requests', route: 'HostChangeRequests', portal: '/host/change-requests' }),
     option({ key: 'nearby', label: 'nearbyVenues', hint: 'nearbyVenuesHint', copy: 'nearbyVenues', icon: 'nearby', group: 'requests', path: '/host/nearby-venues', route: 'NearbyVenues', portal: '/host/nearby-venues' }),
     // Profile — how the host shows up.
     option({ key: 'publish', label: 'publishHost', hint: 'publishHostHint', copy: 'publishHost', icon: 'publish', group: 'profile', path: '/host/publish', route: 'HostPublish', portal: '/host/publish' }),
-    option({ key: 'banner-kit', label: 'bannerKit', hint: 'hostBannerKitHint', copy: 'hostBannerKit', icon: 'publish', group: 'profile', portal: '/host/banner-kit', consoleOnly: true }),
-    option({ key: 'banners', label: 'banners', hint: 'bannersHint', copy: 'hostBanners', icon: 'publish', group: 'profile', portal: '/host/banners', consoleOnly: true }),
+    option({ key: 'banner-kit', label: 'bannerKit', hint: 'hostBannerKitHint', copy: 'hostBannerKit', icon: 'publish', group: 'profile', path: '/host/banner-kit', route: 'HostBannerKit', portal: '/host/banner-kit', appFlag: 'app_studio_host_banner_kit' }),
+    option({ key: 'banners', label: 'banners', hint: 'bannersHint', copy: 'hostBanners', icon: 'publish', group: 'profile', path: '/host/banners', route: 'HostBanners', portal: '/host/banners', appFlag: 'app_studio_host_banners' }),
     option({ key: 'categories', label: 'hostCategories', hint: 'hostCategoriesHint', copy: 'hostCategories', icon: 'categories', group: 'profile', path: '/host/categories', route: 'HostCategories', portal: '/host/categories' }),
     VERIFICATION('profile'),
     // Finance.
@@ -97,14 +97,14 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
   ECOMM: [
     option({ key: 'dashboard', label: 'dashboard', hint: 'brandDashboardHint', copy: 'brandDashboard', icon: 'dashboard', group: 'top', path: '/products/manage', route: 'ProductsManage', portal: '/ecomm/dashboard' }),
     // Brands — the catalogue and its accounts.
-    option({ key: 'brands', label: 'yourBrands', hint: 'yourBrandsHint', copy: 'yourBrands', icon: 'brands', group: 'brands', portal: '/ecomm-brand' }),
-    option({ key: 'integrations', label: 'integrations', hint: 'integrationsHint', copy: 'integrations', icon: 'integrations', group: 'brands', portal: '/ecomm-brand/integrations' }),
+    option({ key: 'brands', label: 'yourBrands', hint: 'yourBrandsHint', copy: 'yourBrands', icon: 'brands', group: 'brands', path: '/products/brands', route: 'BrandList', portal: '/ecomm-brand', appFlag: 'app_studio_brand_brands' }),
+    option({ key: 'integrations', label: 'integrations', hint: 'integrationsHint', copy: 'integrations', icon: 'integrations', group: 'brands', path: '/products/integrations', route: 'BrandIntegrations', portal: '/ecomm-brand/integrations', appFlag: 'app_studio_brand_integrations' }),
     option({ key: 'warehouses', label: 'brandWarehouses', hint: 'brandWarehousesHint', copy: 'brandWarehouses', icon: 'warehouses', group: 'brands', path: '/products/warehouses', route: 'BrandWarehouses', portal: '/ecomm-brand/warehouses' }),
     VERIFICATION('brands'),
     // Orders.
     option({ key: 'orders', label: 'brandOrders', hint: 'brandOrdersHint', copy: 'brandOrders', icon: 'orders', group: 'orders', path: '/products/orders', route: 'BrandOrders', portal: '/ecomm-brand/orders' }),
-    option({ key: 'returns', label: 'productReturns', hint: 'productReturnsHint', copy: 'productReturns', icon: 'returns', group: 'orders', portal: '/ecomm-brand/returns' }),
-    option({ key: 'deletion-refunds', label: 'deletionRefunds', hint: 'deletionRefundsHint', copy: 'deletionRefunds', icon: 'refunds', group: 'orders', portal: '/ecomm-brand/deletion-refunds' }),
+    option({ key: 'returns', label: 'productReturns', hint: 'productReturnsHint', copy: 'productReturns', icon: 'returns', group: 'orders', path: '/products/returns', route: 'BrandReturns', portal: '/ecomm-brand/returns', appFlag: 'app_studio_brand_returns' }),
+    option({ key: 'deletion-refunds', label: 'deletionRefunds', hint: 'deletionRefundsHint', copy: 'deletionRefunds', icon: 'refunds', group: 'orders', path: '/products/deletion-refunds', route: 'BrandDeletionRefunds', portal: '/ecomm-brand/deletion-refunds', appFlag: 'app_studio_brand_deletion_refunds' }),
     WITHDRAWAL,
   ],
   CLUB: [

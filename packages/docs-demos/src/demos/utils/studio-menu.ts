@@ -15,6 +15,8 @@ interface StudioMenuMock {
   /** What the person typed into the Studio search. */
   query: string;
   autoPods: boolean;
+  /** App flags switched off in Admin, e.g. app_studio_venue_banners — hidden in the apps only. */
+  appFlagsOff: string[];
 }
 
 const COPY: Record<string, string> = { ...flattenCatalogue(MWEB_BUNDLE), ...flattenCatalogue(STUDIO_MENU_BUNDLE) };
@@ -26,11 +28,12 @@ export const studioMenuDemos: PackageDemo[] = [
     id: 'studio-menu',
     title: 'studio-options + studio-search — one grouped Studio menu and one search for every surface',
     note:
-      'Change studio and the groups change (Venue: Venues, Pods, Requests, Food, Finance). Type payout, dishes, holiday, poster, gig or draft and the synonyms find their pages, the open studio first. The Partner sidebar, its All options page and both apps draw exactly these sections and list exactly these results.',
-    mock: { studio: 'VENUE', query: 'payout', autoPods: true },
-    compute: ({ studio, query, autoPods }) => {
-      const options = studioOptionsFor(studio, ROLES, { autoPods });
-      const entries = studioSearchEntries(['VENUE', 'HOST', 'ECOMM', 'CLUB'], ROLES, { autoPods, current: studio });
+      'Change studio and the groups change (Venue: Venues, Pods, Requests, Food, Finance). Type payout, dishes, holiday, poster, gig or draft and the synonyms find their pages, the open studio first. Put an app flag in appFlagsOff (e.g. app_studio_venue_banners) and the apps drop that option and its search result; the Partner console never passes flags. The Partner sidebar, its All options page and both apps draw exactly these sections and list exactly these results.',
+    mock: { studio: 'VENUE', query: 'payout', autoPods: true, appFlagsOff: [] },
+    compute: ({ studio, query, autoPods, appFlagsOff }) => {
+      const appFlags = appFlagsOff.map((key) => ({ key, enabled: false }));
+      const options = studioOptionsFor(studio, ROLES, { autoPods, appFlags });
+      const entries = studioSearchEntries(['VENUE', 'HOST', 'ECOMM', 'CLUB'], ROLES, { autoPods, appFlags, current: studio });
       return {
         sections: studioMenuSections(studio, options).map((section) => ({
           group: section.labelKey ? t(section.labelKey) : '(top row)',

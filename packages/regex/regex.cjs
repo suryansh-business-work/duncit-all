@@ -81,6 +81,18 @@ const IFSC = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 const UPI_ID = /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{2,64}$/;
 /** Bank account number: 6–18 digits (covers every Indian bank's format). */
 const BANK_ACCOUNT_NUMBER = /^\d{6,18}$/;
+/** A secure absolute link — what a vendor API address must be (ShipRocket's sandbox URL). */
+const HTTPS_URL = /^https:\/\/\S+$/i;
+/** A four-digit calendar year, as a brand types the year it was established. */
+const YEAR_4 = /^\d{4}$/;
+/**
+ * A brand's payout UPI id as the Partner brand wizard has always accepted it: a
+ * handle, `@`, then the bank's suffix. Looser than UPI_ID on purpose, so no
+ * saved brand starts failing. Linear — no nested quantifiers.
+ */
+const BRAND_UPI_ID = /^[\w.-]+@[\w-]+$/;
+/** A GST HSN code: 4 to 8 digits (pet food 2309, toys 9503) — what a product listing carries. */
+const HSN_CODE = /^\d{4,8}$/;
 
 /**
  * GSTIN — 15 characters: 2 state digits, the 10-character PAN (5 letters,
@@ -251,6 +263,10 @@ module.exports = {
   IFSC,
   UPI_ID,
   BANK_ACCOUNT_NUMBER,
+  HTTPS_URL,
+  YEAR_4,
+  BRAND_UPI_ID,
+  HSN_CODE,
   GSTIN,
   PAN,
   UAN,

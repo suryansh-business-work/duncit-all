@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { YStack } from 'tamagui';
 import { withAlpha } from '@duncit/buttons-native';
 
@@ -20,13 +19,11 @@ interface Props {
  * The standard's header shell over a city photo: the photo fills the top
  * right and melts into the page ground — down and to the left — so the brand,
  * tagline and pills always sit on (nearly) the plain ground: AA contrast in
- * every theme and mode, whatever the photo. The screen keeps its content below
- * the status bar; the photo alone reaches up under it, edge to edge. mWeb twin: the Home `.hero` /
+ * every theme and mode, whatever the photo. mWeb twin: the Home `.hero` /
  * `.city` layer.
  */
 export function CityPhotoHeader({ photo, testID, children }: Readonly<Props>) {
   const { background } = useThemeColors();
-  const { top: statusBar } = useSafeAreaInsets();
   const fill = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
   return (
     <YStack
@@ -41,10 +38,10 @@ export function CityPhotoHeader({ photo, testID, children }: Readonly<Props>) {
           testID={testID ? `${testID}-photo` : undefined}
           aria-hidden
           position="absolute"
-          top={-statusBar}
+          top={0}
           right={0}
           width="70%"
-          height={UI_SIZE.heroPhotoHeight + statusBar}
+          height={UI_SIZE.heroPhotoHeight}
           overflow="hidden"
         >
           <Image source={{ uri: photo }} contentFit="cover" accessible={false} style={fill} />

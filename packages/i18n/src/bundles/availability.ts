@@ -313,6 +313,7 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       ruleTo: 'To',
       addWeekdayRule: 'Add weekday rule',
       addRangeRule: 'Add date range rule',
+      addOverrideRule: 'Add date override',
       removeRule: 'Remove rule',
       noRules: 'No price rules yet.',
       save: 'Save pricing',

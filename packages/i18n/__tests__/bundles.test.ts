@@ -95,6 +95,37 @@ describe('SHELL_FOOD_TAX_SLICE', () => {
   });
 });
 
+describe('NATIVE_STUDIO_SETUP_SLICE', () => {
+  const PREFIXES = [
+    'venuePricing.',
+    'shell.foodTax.',
+    'shell.bannerKit.',
+    'shell.podBanners.',
+    'shell.common.',
+    'partners.venueSetup.',
+    'partners.registerVenuePage.',
+    'partners.common.',
+  ];
+
+  it('is exactly the Partner app words of the Studio pages the app draws, unchanged', () => {
+    const slice = flattenCatalogue(bundles.NATIVE_STUDIO_SETUP_SLICE);
+    const all = {
+      ...flattenCatalogue(bundles.VENUE_PRICING_BUNDLE),
+      ...flattenCatalogue(SHELL_BUNDLE),
+      ...flattenCatalogue(bundles.PARTNERS_BUNDLE),
+    };
+    const expected = Object.keys(all).filter((key) => PREFIXES.some((prefix) => key.startsWith(prefix)));
+    expect(Object.keys(slice).sort()).toEqual(expected.sort());
+    for (const key of expected) expect(slice[key]).toBe(all[key]);
+  });
+
+  it('keeps the food-tax branch, so it can be spread after SHELL_FOOD_TAX_SLICE', () => {
+    const slice = flattenCatalogue(bundles.NATIVE_STUDIO_SETUP_SLICE);
+    for (const key of Object.keys(flattenCatalogue(bundles.SHELL_FOOD_TAX_SLICE))) expect(slice[key]).toBeDefined();
+    expect(Object.keys(slice).some((key) => key.startsWith('shell.bannerKit.'))).toBe(true);
+  });
+});
+
 describe('ANALYTICS_CONSOLE_CATALOGUE', () => {
   it('is the console’s own words, the Clickstream pages’ words and the website tags’ words from Tech, under their own keys', () => {
     const shipped = flattenCatalogue(bundles.ANALYTICS_CONSOLE_CATALOGUE);

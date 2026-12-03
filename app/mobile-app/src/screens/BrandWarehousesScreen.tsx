@@ -1,114 +1,46 @@
-import { Linking, ScrollView } from 'react-native';
+import { useState } from 'react';
+import { ScrollView } from 'react-native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Spinner, Text, XStack, YStack } from 'tamagui';
-import { partnerPortalUrl } from '@duncit/onboarding';
+import { Text, XStack, YStack } from 'tamagui';
 
 import { ChoiceChip } from '@/components/brand-orders/ChoiceChip';
-import { WarehouseRow } from '@/components/brand-orders/WarehouseRow';
+import { DeskNotice } from '@/components/brand-studio/DeskNotice';
+import { PickupRemovalDialog } from '@/components/brand-warehouses/PickupRemovalDialog';
+import { SyncOutcomeNote } from '@/components/brand-warehouses/SyncOutcomeNote';
+import { WarehouseDeskBody } from '@/components/brand-warehouses/WarehouseDeskBody';
+import { WarehouseFormSheet } from '@/components/brand-warehouses/WarehouseFormSheet';
 import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
-import { useBrandWarehouses, type BrandPickupSync } from '@/hooks/useBrandWarehouses';
+import { useBrandWarehouses, type BrandWarehouse } from '@/hooks/useBrandWarehouses';
+import { usePickupActions } from '@/hooks/usePickupActions';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
-/** The Partner console's warehouse desk, where warehouses are added and edited. */
-const MANAGE_PATH = '/ecomm-brand/warehouses';
-
-interface SyncOutcomeProps {
-  syncError: string | null;
-  result: BrandPickupSync | null;
-}
-
-/** What the last ShipRocket sync said: the request failing, ShipRocket refusing, or done. */
-function SyncOutcomeNote({ syncError, result }: Readonly<SyncOutcomeProps>) {
-  const { t } = useTranslation();
-  if (syncError) {
-    return (
-      <Text role="alert" fontSize={13} color="$danger" testID="brand-warehouses-sync-error">
-        {syncError}
-      </Text>
-    );
-  }
-  if (result?.shiprocket_error) {
-    return (
-      <Text role="alert" fontSize={13} color="$danger" testID="brand-warehouses-sync-error">
-        {t('mweb.brandWarehouses.syncFailed', { vars: { error: result.shiprocket_error } })}
-      </Text>
-    );
-  }
-  if (!result) return null;
-  return (
-    <Text role="status" fontSize={13} color="$success" testID="brand-warehouses-synced">
-      {t('mweb.brandWarehouses.synced')}
-      {result.adopted > 0
-        ? ` ${t('mweb.brandWarehouses.adopted', { count: result.adopted, vars: { count: result.adopted } })}`
-        : ''}
-    </Text>
-  );
-}
+/** The pickup address in the sheet: an existing one, or `new`. */
+type Editing = BrandWarehouse | 'new' | null;
 
 /**
- * Brand Studio → ShipRocket Warehouses (/products/warehouses): a brand's pickup
- * addresses with their review and ShipRocket standing, and a sync that checks
- * them against ShipRocket. Adding and editing stay in the Partner app.
- * mWeb twin: pages/brand-warehouses-page.
+ * Brand Studio → Pickup Addresses (/products/warehouses): a brand's pickup
+ * addresses with their review and ShipRocket standing, added, edited, made
+ * primary, switched on or off and deleted here, and a sync that checks them
+ * against ShipRocket. With a `brandId` it is that brand's settings, as the
+ * Partner app's brand Settings page; otherwise the partner picks the brand.
  */
 export function BrandWarehousesScreen() {
   const { t } = useTranslation();
-  const { color, onPrimary } = useThemeColors();
-  const desk = useBrandWarehouses();
-
-  let body;
-  if (desk.isLoading && desk.warehouses.length === 0) {
-    body = (
-      <Spinner
-        role="progressbar"
-        aria-label={t('mweb.a11y.loading')}
-        color="$primary"
-        testID="brand-warehouses-loading"
-      />
-    );
-  } else if (desk.error && desk.warehouses.length === 0) {
-    body = (
-      <YStack gap={12} alignItems="flex-start" testID="brand-warehouses-error">
-        <Text role="alert" fontSize={13} color="$danger">
-          {desk.error}
-        </Text>
-        <DuncitButton
-          label={t('mweb.brandWarehouses.retry')}
-          variant="outline"
-          size="sm"
-          testID="brand-warehouses-retry"
-          onPress={desk.retry}
-        />
-      </YStack>
-    );
-  } else if (!desk.brandId) {
-    body = (
-      <Text role="status" fontSize={14} color="$muted" testID="brand-warehouses-no-brands">
-        {t('mweb.brandWarehouses.noBrands')}
-      </Text>
-    );
-  } else if (desk.warehouses.length === 0) {
-    body = (
-      <Text role="status" fontSize={14} color="$muted" testID="brand-warehouses-empty">
-        {t('mweb.brandWarehouses.empty')}
-      </Text>
-    );
-  } else {
-    body = (
-      <SurfaceCard testID="brand-warehouses-list" padding={0} paddingVertical={4} overflow="hidden">
-        {desk.warehouses.map((w, index) => (
-          <YStack key={w.id} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-            <WarehouseRow warehouse={w} />
-          </YStack>
-        ))}
-      </SurfaceCard>
-    );
-  }
+  const { onPrimary } = useThemeColors();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const routeBrandId = useRoute<RouteProp<RootStackParamList, 'BrandWarehouses'>>().params?.brandId;
+  const desk = useBrandWarehouses(routeBrandId);
+  const actions = usePickupActions(desk.brandId, desk.reload);
+  const [editing, setEditing] = useState<Editing>(null);
+  const editingWarehouse = editing === 'new' ? null : editing;
+  const { removal } = actions;
 
   return (
     <StackScreen title={t('mweb.studioOptions.brandWarehouses')} testID="brand-warehouses-screen">
@@ -117,7 +49,7 @@ export function BrandWarehousesScreen() {
         contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
       >
         <YStack gap={16}>
-          {desk.brands.length > 1 ? (
+          {!routeBrandId && desk.brands.length > 1 ? (
             <YStack gap={8}>
               <Text fontSize={12} fontWeight="600" color="$muted">
                 {t('mweb.brandWarehouses.brand')}
@@ -137,35 +69,68 @@ export function BrandWarehousesScreen() {
               </ScrollView>
             </YStack>
           ) : null}
+          <Text fontSize={13} color="$muted" testID="brand-warehouses-review-notice">
+            {t('partners.warehouses.reviewNotice')}
+          </Text>
           {desk.brandId ? (
             <XStack gap={8} flexWrap="wrap">
+              <DuncitButton
+                label={t('partners.warehouses.add')}
+                size="sm"
+                disabled={actions.busy}
+                icon={<MaterialIcons name="add" size={16} color={onPrimary} />}
+                testID="brand-warehouses-add"
+                onPress={() => setEditing('new')}
+              />
               <DuncitButton
                 label={t(
                   desk.syncing ? 'mweb.brandWarehouses.syncing' : 'mweb.brandWarehouses.sync',
                 )}
-                size="sm"
-                loading={desk.syncing}
-                icon={<MaterialIcons name="sync" size={16} color={onPrimary} />}
-                testID="brand-warehouses-sync"
-                onPress={() => fireAndForget(desk.sync())}
-              />
-              <DuncitButton
-                label={t('mweb.brandWarehouses.manage')}
                 variant="outline"
                 size="sm"
-                icon={<MaterialIcons name="open-in-new" size={16} color={color} />}
-                testID="brand-warehouses-manage"
-                onPress={() => fireAndForget(Linking.openURL(partnerPortalUrl(MANAGE_PATH)))}
+                loading={desk.syncing}
+                testID="brand-warehouses-sync"
+                onPress={() => fireAndForget(desk.sync())}
               />
             </XStack>
           ) : null}
           <SyncOutcomeNote syncError={desk.syncError} result={desk.outcome} />
-          {body}
-          <Text fontSize={12} color="$muted">
-            {t('mweb.brandWarehouses.manageHint')}
-          </Text>
+          <DeskNotice notice={actions.notice} testID="brand-warehouses-notice" />
+          <WarehouseDeskBody
+            isLoading={desk.isLoading}
+            error={desk.error}
+            brandId={desk.brandId}
+            warehouses={desk.warehouses}
+            busy={actions.busy}
+            onRetry={desk.retry}
+            onEdit={setEditing}
+            onDelete={actions.askDelete}
+            onSetDefault={(w) => fireAndForget(actions.makeDefault(w))}
+            onToggleActive={(w, active) => fireAndForget(actions.toggleActive(w, active))}
+          />
         </YStack>
       </RefreshScrollView>
+      {editing ? (
+        <WarehouseFormSheet
+          warehouse={editingWarehouse}
+          busy={actions.busy}
+          onSave={(values) => actions.save(editingWarehouse?.id ?? null, values)}
+          onClose={() => setEditing(null)}
+        />
+      ) : null}
+      {removal ? (
+        <PickupRemovalDialog
+          brandId={desk.brandId}
+          target={removal}
+          busy={actions.busy}
+          onCancel={actions.cancelRemoval}
+          onConfirm={() => fireAndForget(actions.confirmRemoval(removal))}
+          onOpenProduct={(productId) => {
+            actions.cancelRemoval();
+            navigation.navigate('BrandProductDetail', { brandId: desk.brandId, productId });
+          }}
+        />
+      ) : null}
     </StackScreen>
   );
 }

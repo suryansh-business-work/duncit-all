@@ -16,7 +16,7 @@ import { StudioEmailGateNotice } from '@/components/studio-options/StudioEmailGa
 import { StudioOptionsList } from '@/components/studio-options/StudioOptionsList';
 import { StudioRoleSwitcher } from '@/components/studio-options/StudioRoleSwitcher';
 import { StudioSearchField } from '@/components/studio-options/StudioSearchField';
-import { useFeatureFlag } from '@/hooks/useFeatureFlag';
+import { useFeatureFlag, usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useMe } from '@/hooks/useMe';
 import { useMyVenues } from '@/hooks/useMyVenues';
 import { useStudioEmailGate } from '@/hooks/useStudioEmailGate';
@@ -67,7 +67,8 @@ function StudioOptionsScreen({
   const setStudioMode = useStudioModeStore((s) => s.setMode);
   const meRoles = data?.me?.roles;
   const roles = useMemo(() => meRoles ?? [], [meRoles]);
-  const items = studioOptionsFor(mode, roles, { autoPods });
+  const appFlags = usePublicFeatureFlags();
+  const items = studioOptionsFor(mode, roles, { autoPods, appFlags });
   // The roles the switcher offers — the same list the role switch offers.
   const held = useMemo(() => heldStudioModes(roles, { products }), [roles, products]);
   const menu = useStudioMenu(mode, roles, held, autoPods);

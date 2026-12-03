@@ -1,10 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { VENUE_PRICING, VENUE_SLOTS } from '@duncit/availability-calendar';
+import { VENUE_PRICING, VENUE_SLOTS, VenueCalendar } from '@duncit/availability-calendar';
 import { formatDay } from '@duncit/app-settings';
 import CalendarPage from './CalendarPage';
 import LeavesPage from './LeavesPage';
-import VenueCalendar from './calendar/VenueCalendar';
 import { MY_VENUES } from '../register-venue-page/queries';
 import { shapeOf } from '../../__tests__/doc-shape';
 import { renderWithProviders } from '../../__tests__/render';

@@ -85,6 +85,11 @@ export interface StudioOptionItem {
   /** A Partner console page the apps have no screen for yet — the apps open it
    * in the Partner app. */
   consoleOnly?: boolean;
+  /**
+   * The Admin feature flag that shows this option in the apps (mWeb + native).
+   * Off, the apps hide it; the Partner console always lists it.
+   */
+  appFlag?: string;
 }
 
 /** One group of a studio's menu, its options in catalogue order. */

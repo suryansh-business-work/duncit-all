@@ -29,7 +29,7 @@ export const studioSearchId = (entry: StudioSearchEntry): string =>
 export function studioSearchEntries(
   modes: readonly PartnerStudioMode[],
   roles: readonly string[],
-  options: { autoPods: boolean; current?: PartnerStudioMode | null },
+  options: Parameters<typeof studioOptionsFor>[2] & { current?: PartnerStudioMode | null },
 ): StudioSearchEntry[] {
   const ordered = options.current && modes.includes(options.current)
     ? [options.current, ...modes.filter((mode) => mode !== options.current)]

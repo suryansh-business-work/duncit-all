@@ -31,7 +31,6 @@ import { navigationRef } from '@/navigation/navigationRef';
 import { useUserInfoSession } from '@/hooks/useUserInfoSession';
 import { useOccasionAppearance } from '@/hooks/useOccasionAppearance';
 import { useAppearancePalettes } from '@/hooks/useAppearancePalettes';
-import { useAppBranding } from '@/hooks/useBrandingAppearance';
 import { loadWebFonts } from '@/services/web-fonts';
 import { useAuthStore } from '@/stores/auth.store';
 import { useAppVersionStore } from '@/stores/app-version.store';
@@ -102,7 +101,7 @@ export default function App() {
   const brandFont = useBrandFont();
   // Sidebar → Appearance's colour theme, then Branding → Theme tokens over it
   // (the bundled palettes, same reference, until either changes anything).
-  const branding = useAppBranding(brandingData?.branding);
+  const branding = brandingData?.branding;
   const brandPalettes = useAppearancePalettes(LOCAL_PALETTES, branding);
   // Marketing → Occasions: the live festive look's colours over those (same
   // reference without a look) and the mode it may pin (Halloween is a night).

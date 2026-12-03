@@ -26,6 +26,7 @@ import {
   VENUE_SETTINGS_BUNDLE,
   VENUE_FOOD_OWNER_BUNDLE,
   SHELL_FOOD_TAX_SLICE,
+  NATIVE_STUDIO_SETUP_SLICE,
   POD_REQUESTS_BUNDLE,
   CLUB_ADMIN_BUNDLE,
   CLUB_FORM_BUNDLE,
@@ -33,6 +34,7 @@ import {
   VENUE_RENTALS_BUNDLE,
   GIG_JOBS_BUNDLE,
   STUDIO_MENU_BUNDLE,
+  NATIVE_BRAND_STUDIO_SLICE,
   type NestedCatalogue,
   type Translator,
 } from '@duncit/i18n';
@@ -95,6 +97,9 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...VENUE_FOOD_OWNER_BUNDLE,
   // shell.foodTax.*: the GST words and rules the food menu editor shares with the consoles.
   ...SHELL_FOOD_TAX_SLICE,
+  // The Venue / Host Options pages drawn in the app (Banner Kit, Banners, venue
+  // setup, Price Rules) — the Partner app's own keys. Its `shell` keeps foodTax.
+  ...NATIVE_STUDIO_SETUP_SLICE,
   // podRequests.*: venue <-> host Pod Requests (search, lists, detail, limits).
   ...POD_REQUESTS_BUNDLE,
   ...CLUB_ADMIN_BUNDLE,
@@ -110,8 +115,15 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...STUDIO_MENU_BUNDLE,
 };
 
-/** Flat, runtime-ready form of the bundle above. */
-export const NATIVE_FALLBACK_FLAT = flattenCatalogue(NATIVE_FALLBACK);
+/**
+ * Flat, runtime-ready form of the bundle above. The Brand Studio's `partners.*`
+ * and `shell.common` keys (the Partner app's own words) merge in flat, so they
+ * never replace another slice's branch of the same namespace.
+ */
+export const NATIVE_FALLBACK_FLAT = {
+  ...flattenCatalogue(NATIVE_FALLBACK),
+  ...flattenCatalogue(NATIVE_BRAND_STUDIO_SLICE),
+};
 
 /** The `t` a component receives from `useTranslation`. */
 export type Translate = Translator['t'];

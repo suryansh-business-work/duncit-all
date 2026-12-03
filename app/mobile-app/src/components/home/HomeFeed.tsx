@@ -12,7 +12,6 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 import { useBranding } from '@/hooks/useBranding';
-import { useBrandingAppearance } from '@/hooks/useBrandingAppearance';
 import { useCategoryLineIcons } from '@/hooks/useCategoryLineIcons';
 import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 import { useDetailNav } from '@/hooks/useDetailNav';
@@ -48,7 +47,6 @@ export function HomeFeed() {
   const [filters, setFilters] = useState<HomeFilters>(DEFAULT_HOME_FILTERS);
   const [filterOpen, setFilterOpen] = useState(false);
   const { data: brandingData } = useBranding();
-  const appearance = useBrandingAppearance();
   const lineIcons = useCategoryLineIcons();
   const showAllVibes = brandingData?.branding.home_show_all_vibe_categories ?? false;
   const {
@@ -127,7 +125,7 @@ export function HomeFeed() {
             </Reveal>
             <HomePromoCards
               isHost={isHost}
-              hostImageUrl={appearance?.home_host_cta_image_url}
+              hostImageUrl={brandingData?.branding.home_host_cta_image_url}
               onCreatePod={() => navigation.navigate('CreatePod')}
               onBecomeHost={() => navigation.navigate('Earn')}
             />

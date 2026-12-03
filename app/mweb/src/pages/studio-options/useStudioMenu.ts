@@ -17,6 +17,7 @@ import {
 } from '@duncit/utils';
 import { useStudioMode } from '../../StudioModeContext';
 import { useAutoPodCounts } from '../../hooks/useAutoPodCounts';
+import { usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
 import { openPartnerPortal } from './openPartnerPortal';
 
@@ -59,9 +60,14 @@ export function useStudioMenu(mode: PartnerStudioMode, roles: readonly string[],
   const { setMode } = useStudioMode();
   const [query, setQuery] = useState('');
   const [recent, setRecent] = useState(readRecent);
-  const items = useMemo(() => studioOptionsFor(mode, roles, { autoPods }), [mode, roles, autoPods]);
+  // An option whose Admin app flag is off is hidden here and in the search.
+  const appFlags = usePublicFeatureFlags();
+  const items = useMemo(() => studioOptionsFor(mode, roles, { autoPods, appFlags }), [mode, roles, autoPods, appFlags]);
   const sections = useMemo(() => studioMenuSections(mode, items), [mode, items]);
-  const entries = useMemo(() => studioSearchEntries(held, roles, { autoPods, current: mode }), [held, roles, autoPods, mode]);
+  const entries = useMemo(
+    () => studioSearchEntries(held, roles, { autoPods, appFlags, current: mode }),
+    [held, roles, autoPods, appFlags, mode],
+  );
   const results = useMemo(
     () => (query.trim() ? searchStudio(entries, query, t) : recentStudioEntries(entries, recent)),
     [entries, query, recent, t],

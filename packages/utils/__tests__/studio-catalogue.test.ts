@@ -217,6 +217,51 @@ describe('studioOptionsFor', () => {
     expect(portal('categories')).toBe('/host/categories');
   });
 
+  it('gives every former Partner-only page an app screen and its own app flag', () => {
+    const flagged = MODES.flatMap((mode) => STUDIO_OPTION_LIST[mode].filter((option) => option.appFlag));
+    expect(flagged.map((option) => option.portal).sort()).toEqual(
+      [
+        '/ecomm-brand', '/ecomm-brand/deletion-refunds', '/ecomm-brand/integrations', '/ecomm-brand/returns',
+        '/host/banner-kit', '/host/banners', '/host/event-requests',
+        '/venues/amenities', '/venues/banner-kit', '/venues/banners', '/venues/calendar', '/venues/leaves',
+        '/venues/price-rules', '/venues/type-capacity',
+      ],
+    );
+    for (const option of flagged) {
+      expect(option.path).toMatch(/^\//);
+      expect(option.route).toBeTruthy();
+      expect(option.consoleOnly).toBeFalsy();
+    }
+    expect(new Set(flagged.map((option) => option.appFlag)).size).toBe(flagged.length);
+    expect(MODES.flatMap((mode) => STUDIO_OPTION_LIST[mode]).every((option) => option.path || option.route)).toBe(true);
+  });
+
+  it('hides an option in the apps only when its app flag is switched off', () => {
+    const keys = (flags: Record<string, boolean | null>) =>
+      studioOptionsFor('HOST', ['HOST'], {
+        autoPods: true,
+        appFlags: Object.entries(flags).map(([key, enabled]) => ({ key, enabled })),
+      }).map((option) => option.key);
+    expect(keys({ app_studio_host_banners: false })).not.toContain('banners');
+    expect(keys({ app_studio_host_banners: false })).toContain('banner-kit');
+    expect(keys({ app_studio_host_banners: true })).toContain('banners');
+    // A server that has no row for the flag, or no switch position, keeps the option.
+    expect(keys({})).toEqual(STUDIO_OPTION_LIST.HOST.map((option) => option.key));
+    expect(keys({ app_studio_host_banners: null })).toContain('banners');
+    // An option with no app flag ignores the list.
+    expect(keys({ app_studio_host_event_requests: false, unrelated: false })).toContain('create');
+    expect(keys({ app_studio_host_event_requests: false })).not.toContain('event-requests');
+  });
+
+  it('keeps Auto Pods hidden with its flag off even when every app flag is on', () => {
+    const keys = studioOptionsFor('VENUE', ['VENUE_OWNER'], {
+      autoPods: false,
+      appFlags: [{ key: 'app_studio_venue_calendar', enabled: true }],
+    }).map((option) => option.key);
+    expect(keys).not.toContain('auto-pods');
+    expect(keys).toContain('calendar');
+  });
+
   it('is empty in User mode and for a studio the user does not hold', () => {
     expect(studioOptionsFor('USER', EVERY_ROLE, { autoPods: true })).toEqual([]);
     expect(studioOptionsFor('ECOMM', ['HOST'], { autoPods: true })).toEqual([]);

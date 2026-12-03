@@ -750,6 +750,8 @@ which tool gives the value).
 | Tools | For | Needs a person |
 |---|---|---|
 | `tech_mobile_release_readiness` (hand-written, `tools/tech/mobile-release.tool.ts`) | One call: the newest production build of each application and platform, put through the release check for every place it could go. What can go out, and what stops the rest | No, reads |
+| `tech_runtime_health` (hand-written, `tools/tech/runtime-health.tools.ts`) | Tech › Runtime Health in one call: errors and crashes over the last hours, apps ranked by crashes, the pages and GraphQL operations failing most, and the latest deploys with their smoke result | No, reads |
+| `tech_runtime_error_details` (hand-written, `tools/tech/runtime-health.tools.ts`) | The latest 20 errors one app logged on one page: message, stack head, release and path. Never who hit them | No, reads |
 | `tech_mobile_apps`, `tech_mobile_app`, `tech_mobile_app_config`, `tech_mobile_distribution` | What each application is, what it depends on (names only, never values) and its private setup | No, reads |
 | `tech_release_preflight`, `tech_latest_release_preflight` | What a release would send and every check on it. Call one before any push and show it to the person | No, reads |
 | `tech_push_app_build_to_play_store`, `tech_push_app_build_to_app_store`, `tech_submit_latest_build_to_store` | Releases. Production needs `confirm` exactly as the preflight gave it; the same `idempotency_key` is the same release | `mcp_confirm` |
@@ -761,8 +763,6 @@ which tool gives the value).
 | `tech_mobile_release_history`, `tech_test_flight`, `tech_store_releases`, `tech_mobile_app_audit_table` | What was sent, what the stores say, and who did what | No, reads |
 | `tech_mobile_ownership_report`, `tech_apply_mobile_ownership` | The dry run of which old builds are provably Duncit's, and recording exactly those | `mcp_confirm` on apply |
 
-| `tech_runtime_health` (hand-written, `tools/tech/runtime-health.tools.ts`) | Tech › Runtime Health in one call: errors and crashes over the last hours, apps ranked by crashes, the pages and GraphQL operations failing most, and the latest deploys with their smoke result | No, reads |
-| `tech_runtime_error_details` (hand-written, `tools/tech/runtime-health.tools.ts`) | The latest 20 errors one app logged on one page: message, stack head, release and path. Never who hit them | No, reads |
 Never tools: `iosSigningBundle`, `crmIosSigningBundle`, `downloadIosSigningFile`, `issueAppBuildCiToken` (credentials);
 `reportAppBuild`, `appBuildUploadAuth` (CI only: an agent could otherwise pass any file off as a checked build);
 `confirmMobileDistribution` (a person's own word that the store's console shows Duncit CRM as private).

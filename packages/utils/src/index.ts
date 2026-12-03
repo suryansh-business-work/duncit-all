@@ -3408,3 +3408,19 @@ export {
   attendeeNameDisplayOf,
   type AttendeeNameDisplayChoice,
 } from './attendee-name';
+export {
+  BRAND_ANALYTICS_WINDOWS,
+  DEFAULT_BRAND_ANALYTICS_WINDOW,
+  actionOptions as brandLogActionOptions,
+  actorOptions as brandLogActorOptions,
+  labelOf as brandLogLabelOf,
+  sourceOptions as brandLogSourceOptions,
+  trendBarPercents,
+  trendPeak,
+  type BrandAnalyticsPoint,
+  type BrandAnalyticsWindow,
+  type BrandChangeAction,
+  type BrandChangeActorType,
+  type BrandChangeSource,
+  type BrandLogOption,
+} from './brand-console';

@@ -76,11 +76,11 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   getSocialVideoFramesTool,
   // Tech › Mobile Applications: what can be released now, and what stops the rest (read-only).
   mobileReleaseReadinessTool,
-  // Tech › App Web Simulator: what an open session shows, as a picture.
-  simulatorScreenshotTool,
   // Tech › Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
   runtimeHealthTool,
   runtimeErrorDetailsTool,
+  // Tech › App Web Simulator: what an open session shows, as a picture.
+  simulatorScreenshotTool,
   // Uploads: one file from this chat, a link or base64, into the store the person chose.
   uploadFileTool,
   // Tech › OpenWA: the capability registry, coverage, gaps and what is not offered (read-only)…

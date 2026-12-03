@@ -1,4 +1,4 @@
-import VenueCalendar from './calendar/VenueCalendar';
+import { VenueCalendar } from '@duncit/availability-calendar';
 import VenueSetupPage from './VenueSetupPage';
 
 /** Venue Options > Calendar: the venue's bookings, blocked dates and holidays by month. */

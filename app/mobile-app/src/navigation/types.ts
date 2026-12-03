@@ -182,10 +182,36 @@ export type RootStackParamList = {
   HostPublish: undefined;
   HostShare: undefined;
   HostCategories: undefined;
+  /** Host Options → Event Requests, Banner Kit and Banners (each behind its app flag). */
+  HostEventRequests: undefined;
+  HostBannerKit: undefined;
+  HostBanners: undefined;
+  /** Venue Options → the venue setup pages, Banner Kit and Banners (each behind its app flag). */
+  VenueCalendar: undefined;
+  VenueTypeCapacity: undefined;
+  VenueAmenities: undefined;
+  VenueLeaves: undefined;
+  VenuePriceRules: undefined;
+  VenueBannerKit: undefined;
+  VenueBanners: undefined;
   /** Brand Options → Brand Orders, one order, and ShipRocket Warehouses. */
   BrandOrders: undefined;
   BrandOrderDetail: { id: string };
-  BrandWarehouses: undefined;
+  /** One brand's pickup addresses when `brandId` is given (the Partner app's brand settings); every brand's otherwise. */
+  BrandWarehouses: { brandId?: string } | undefined;
+  /** Brand Options → Your Brands (and one brand), Integrations, Product Returns, Deletion Refunds. */
+  BrandList: undefined;
+  BrandDetails: { id: string };
+  BrandIntegrations: undefined;
+  BrandReturns: undefined;
+  BrandDeletionRefunds: undefined;
+  /** The brand wizard: a new brand without `id`; `step` opens one step (e.g. `integration`). */
+  BrandWizard: { id?: string; step?: string } | undefined;
+  /** One brand's products: the list, one product, its settings, and the listing editor (new without `productId`). */
+  BrandProducts: { brandId: string };
+  BrandProductDetail: { brandId: string; productId: string };
+  BrandProductSettings: { brandId: string; productId: string };
+  BrandProductEditor: { brandId: string; productId?: string };
   Support: undefined;
   Sos: undefined;
   Callback: undefined;
@@ -347,6 +373,11 @@ export type MenuStackRoute = Exclude<
   | 'ClubPodDetails'
   | 'ClubEdit'
   | 'BrandOrderDetail'
+  | 'BrandDetails'
+  | 'BrandProducts'
+  | 'BrandProductDetail'
+  | 'BrandProductSettings'
+  | 'BrandProductEditor'
   | 'OrderDetail'
   | 'GigJobDetail'
   | 'GigJobForm'

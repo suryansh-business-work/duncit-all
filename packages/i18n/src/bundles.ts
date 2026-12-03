@@ -263,6 +263,33 @@ export const SHELL_FOOD_TAX_SLICE: NestedCatalogue = {
   shell: { foodTax: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'foodTax') },
 };
 
+const shellBranch = (key: string) => catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), key);
+const partnersBranch = (key: string) => catalogueBranch(catalogueBranch(PARTNERS_BUNDLE, 'partners'), key);
+
+/**
+ * The words of the Venue and Host Options pages the native app now draws
+ * itself — Banner Kit and Banners (`shell.bannerKit`, `shell.podBanners`), the
+ * venue setup pages (`partners.venueSetup`, `partners.registerVenuePage`) and
+ * Price Rules / the calendar's date switches (`venuePricing`) — the same keys
+ * the Partner app renders, so the app reads its sentences offline too. Its
+ * `shell` carries `foodTax` as well, so spreading it after
+ * SHELL_FOOD_TAX_SLICE keeps that branch.
+ */
+export const NATIVE_STUDIO_SETUP_SLICE: NestedCatalogue = {
+  ...VENUE_PRICING_BUNDLE,
+  shell: {
+    ...catalogueBranch(SHELL_FOOD_TAX_SLICE, 'shell'),
+    bannerKit: shellBranch('bannerKit'),
+    podBanners: shellBranch('podBanners'),
+    common: shellBranch('common'),
+  },
+  partners: {
+    venueSetup: partnersBranch('venueSetup'),
+    registerVenuePage: partnersBranch('registerVenuePage'),
+    common: partnersBranch('common'),
+  },
+};
+
 const financeBranch = (key: string) => catalogueBranch(catalogueBranch(FINANCE_BUNDLE, 'finance'), key);
 
 /**
@@ -285,6 +312,37 @@ export const LOYALTY_CONSOLE_CATALOGUE: NestedCatalogue = {
     address: {
       validation: catalogueBranch(catalogueBranch(catalogueBranch(MWEB_BUNDLE, 'mweb'), 'address'), 'validation'),
     },
+  },
+};
+
+const brandStudioBranch = (key: string) => catalogueBranch(catalogueBranch(PARTNERS_BUNDLE, 'partners'), key);
+
+/**
+ * The words of the Brand Studio pages the native app draws itself — Your
+ * Brands (list, details, pausing, deleting and deletion requests), the brand
+ * wizard and Integrations, Product Returns, Deletion Refunds, pickup addresses
+ * and the brand Analytics and Logs tabs — the same
+ * `partners.*`, `shell.common` and `shell.brandConsole` keys the Partner app renders, so the app
+ * reads its sentences offline too. Flatten it and merge it over a surface's
+ * fallback (it shares the `partners` and `shell` namespaces with other slices).
+ */
+export const NATIVE_BRAND_STUDIO_SLICE: NestedCatalogue = {
+  partners: {
+    common: brandStudioBranch('common'),
+    ecommBrandPage: brandStudioBranch('ecommBrandPage'),
+    brandDetails: brandStudioBranch('brandDetails'),
+    brandWizard: brandStudioBranch('brandWizard'),
+    brandPicker: brandStudioBranch('brandPicker'),
+    integrations: brandStudioBranch('integrations'),
+    deletionRequest: brandStudioBranch('deletionRequest'),
+    deletionRefunds: brandStudioBranch('deletionRefunds'),
+    returns: brandStudioBranch('returns'),
+    orders: brandStudioBranch('orders'),
+    warehouses: brandStudioBranch('warehouses'),
+  },
+  shell: {
+    common: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'common'),
+    brandConsole: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'brandConsole'),
   },
 };
 

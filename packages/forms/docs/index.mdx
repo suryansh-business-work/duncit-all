@@ -958,6 +958,66 @@ It also refuses more units than `max`, an empty reason, and comments over `RETUR
 (2000, the server's limit). Defaults and the mutation input come from `returnFormDefaults` /
 `toReturnInput` in `@duncit/utils`.
 
+### A brand partner's Brand Studio — `brand`, `brand-integration`, `brand-integration-guide`, `return-decision`, `catalog-deletion`
+
+Moved out of the Partner app (`ecomm-brand-page`) so the native Brand Studio validates exactly the
+same way. These are Partner Brand rules; the ecomm.duncit.com store keeps its own.
+
+- `makeBrandSchema(t)` — the brand wizard. A blank draft passes; a value that is there must be well
+  formed (`PUBLIC_URL_PATTERN` links, `EMAIL`, a ten-digit mobile, `GSTIN`, `PAN`, `YEAR_4`, a
+  ten-character street line, `PINCODE`, `IFSC`, `BRAND_UPI_ID`). `toBrandFormValues(brand, email)` /
+  `toBrandSaveInput(values)` go to and from the server; `brandSchema` is the lenient draft shape.
+- `makeIntegrationSchema(t, provider, hasSecret, hasSandboxSecret?)` and `makeConnectionSchema(...)` —
+  ShipRocket and Razorpay credentials. A secret already on file may stay blank and is then left out of
+  `toShiprocketInput` / `toRazorpayInput` / `toConnectionInput`, so the server keeps it. ShipRocket in
+  sandbox mode checks the sandbox user and an `HTTPS_URL` address instead of the production
+  user. `integrationDefaults` / `connectionToValues` only ever fill the public half.
+- `integrationGuide(t, provider)`, `INTEGRATION_LINKS` and `courierWebhookUrl(apiOrigin)` — the
+  step-by-step connect guide and the vendor links.
+- `makeReturnDecisionSchema(t, decision)` — a rejection needs a reason, an approval note is optional,
+  both at most `DECISION_NOTE_MAX` (2000). `returnDecisionNote` gives the mutation's note (typed
+  `string` for a rejection).
+- `makeDeletionRequestSchema(t, earliest, latest)` — deleting a LIVE brand: a mode from
+  `DELETION_MODES`, a yyyy-MM-dd day inside the server's window and a reason of at most
+  `DELETION_REASON_MAX` (1000). `deletionDefaults(window)` and `toDeletionRequestInput(target, values)`.
+
+```ts
+import { makeDeletionRequestSchema } from '@duncit/forms/schemas';
+
+makeDeletionRequestSchema(t, '2026-12-10', '2027-01-10').safeParse({ mode: 'WAIT_FOR_ORDERS', scheduled_for: '2027-02-01', reason: '' });
+// partners.deletionRequest.dateOutOfWindow
+```
+
+### A brand partner's product listings — `product-listing`, `product-listing-schema`
+
+The Partner app's Add Product wizard and the native Brand Studio's product editor share these.
+
+- `productToValues(product)` turns a saved listing (or nothing) into the form's values. A legacy
+  listing's flat fields become one variant, and a blank parcel dimension starts from the first variant.
+  `toSubmitInput(values, brandId)` builds the `ProductListingInput`: blank free-delivery and shelf
+  life go as `null`, and stock is the SUM of the variants.
+- `generateVariants(options, existing)` makes every combination of the options and keeps what was
+  typed for a combination that still exists. `emptyVariant`, `emptyListingValues`,
+  `EMPTY_LISTING_CATEGORY`, `GST_RATE_OPTIONS` and `DEFAULT_GST_RATE` are the starting values, and
+  `PRODUCT_LISTING_STEP_FIELDS` lists the fields each wizard step's Next checks.
+- `buildProductModerationInput(values)` and `productViolationTarget(field)` handle the content check
+  and send each finding to its step (Product = 1, Variants = 2).
+- `makeProductListingSchema(t)` is `productListingSchema` plus `listingRules(t)`. A ShipRocket listing
+  needs its parcel (inside `PACKAGING_LIMITS`) and an `HSN_CODE` (4–8 digits). A variant's own parcel
+  is optional but must stay in bounds, and MRP may not sit below the price.
+- `makeProductSettingsSchema(t)` covers one product's low-stock alert and its return window, which runs
+  from 0 to `RETURN_WINDOW_MAX_DAYS` (30). `isLowStock(product)` is true when available stock is at or
+  below the alert, and only if the product turned alerts on.
+
+```ts
+import { makeProductListingSchema, productToValues, toSubmitInput } from '@duncit/forms/schemas';
+
+const values = productToValues(savedListing);
+makeProductListingSchema(t).safeParse({ ...values, hsn_code: '95A3' });
+// hsn_code: partners.listProductsPage.hsnFormat
+toSubmitInput(values, brandId); // ProductListingInput
+```
+
 ### A venue food order
 
 `makeFoodCheckoutSchema(t)` is who a food order is for — the "Your details" block of the cart

@@ -419,14 +419,14 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   graphqlMonitorTypeDefs: 'logs',
 
   techTypeDefs: 'tech',
+  // Tech > Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
+  runtimeHealthTypeDefs: 'tech',
   whisperTypeDefs: 'tech',
   simulatorTypeDefs: 'simulator',
   simulatorStudioTypeDefs: 'simulator',
   simulatorAccountTypeDefs: 'simulator',
   // The account vault's writes take a password: a person makes them in the Tech console.
   simulatorVaultTypeDefs: null,
-  // Tech > Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
-  runtimeHealthTypeDefs: 'tech',
   // Tech › OpenWA. openwaRead/openwaWrite are served by the per-capability openwa_* tools (denylist.ts).
   openwaTypeDefs: 'openwa',
   packageUpdatesTypeDefs: 'tech',

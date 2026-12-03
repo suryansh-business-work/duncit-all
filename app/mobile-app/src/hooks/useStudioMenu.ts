@@ -19,6 +19,7 @@ import {
 
 import { studioOptionTarget } from '@/components/studio-options/studioOptionTarget';
 import { VenueRequestsWaitingDocument } from '@/graphql/studio-menu';
+import { usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { MenuStackRoute, RootStackParamList } from '@/navigation/types';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -51,11 +52,16 @@ export function useStudioMenu(
   const [query, setQuery] = useState('');
   const [recent, setRecent] = useState<string[]>([]);
   const [venueWaiting, setVenueWaiting] = useState(0);
-  const items = useMemo(() => studioOptionsFor(mode, roles, { autoPods }), [mode, roles, autoPods]);
+  // An option whose Admin app flag is off is hidden here and in the search.
+  const appFlags = usePublicFeatureFlags();
+  const items = useMemo(
+    () => studioOptionsFor(mode, roles, { autoPods, appFlags }),
+    [mode, roles, autoPods, appFlags],
+  );
   const sections = useMemo(() => studioMenuSections(mode, items), [mode, items]);
   const entries = useMemo(
-    () => studioSearchEntries(held, roles, { autoPods, current: mode }),
-    [held, roles, autoPods, mode],
+    () => studioSearchEntries(held, roles, { autoPods, appFlags, current: mode }),
+    [held, roles, autoPods, appFlags, mode],
   );
   const results = useMemo(
     () => (query.trim() ? searchStudio(entries, query, t) : recentStudioEntries(entries, recent)),

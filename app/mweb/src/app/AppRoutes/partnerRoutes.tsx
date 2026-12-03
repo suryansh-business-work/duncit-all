@@ -1,6 +1,8 @@
 import { Route } from 'react-router';
-import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueChatsPage, VenueEarningsPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
+import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueCalendarPage, VenueChatsPage, VenueEarningsPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePriceRulesPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
 import { MovedRoute, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
+import { partnerAppStudioRoutes } from './partnerAppStudioRoutes';
+import { withStudioPage } from './StudioPageGate';
 
 /** Earn, venue, club and Auto Pod routes. */
 export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'locationId'>>) {
@@ -65,6 +67,10 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
         <Route path="/venues/availability" element={<MovedRoute to="/venues/pricing" />} />
         <Route path="/venues/settings" element={withAuth(<VenueSettingsPage />)} />
         <Route path="/venues/fees" element={withAuth(<VenueFeesPage />)} />
+        {/* Venue Options pages that used to open the Partner app: each needs the venue role and its Admin flag. */}
+        <Route path="/venues/calendar" element={withStudioPage('VENUE', 'app_studio_venue_calendar', <VenueCalendarPage />)} />
+        <Route path="/venues/price-rules" element={withStudioPage('VENUE', 'app_studio_venue_price_rules', <VenuePriceRulesPage />)} />
+        {partnerAppStudioRoutes()}
         {/* Club Studio. `/clubs/manage` and NOT `/club/manage`, which would sit
             under the `/club/:clubSlug` pattern and shadow a real club slug. */}
         <Route path="/clubs/manage" element={withAuth(<ClubStudioPage />)} />

@@ -13,7 +13,7 @@ import {
 } from '@duncit/utils';
 import { useStudioMode } from '../../StudioModeContext';
 import StudioPageHeader from '../../components/StudioPageHeader';
-import { useFeatureFlag } from '../../hooks/useFeatureFlag';
+import { useFeatureFlag, usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
 import { useStudioEmailGate } from '../../hooks/useStudioEmailGate';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -68,7 +68,8 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
   const entry = STUDIO_OPTIONS_ENTRY[mode];
   const userRoles = me?.roles;
   const roles = useMemo<string[]>(() => userRoles ?? [], [userRoles]);
-  const items = studioOptionsFor(mode, roles, { autoPods });
+  const appFlags = usePublicFeatureFlags();
+  const items = studioOptionsFor(mode, roles, { autoPods, appFlags });
   // The roles the switcher offers — the same list the role switch offers.
   const held = useMemo(() => heldStudioModes(roles, { products }), [roles, products]);
   const menu = useStudioMenu(mode, roles, held, autoPods);

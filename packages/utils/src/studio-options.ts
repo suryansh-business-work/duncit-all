@@ -153,14 +153,23 @@ export function studioOptionsEntryFor(
  * off — the same list on the Partner console and the apps (an option an app
  * has no screen for opens the Partner console). `[]` when the user does not
  * hold the studio.
+ *
+ * The apps also pass `appFlags` (the server's public feature flags): an option
+ * whose `appFlag` is listed there switched off is left out. A flag the server
+ * does not list counts as on, so a server without the row keeps the option.
+ * The Partner console passes none and always lists every option.
  */
 export function studioOptionsFor(
   mode: StudioMode,
   roles: readonly string[],
-  options: { autoPods: boolean },
+  options: { autoPods: boolean; appFlags?: readonly { key: string; enabled?: boolean | null }[] },
 ): StudioOptionItem[] {
   if (!holdsStudio(mode, roles)) return [];
-  return STUDIO_OPTION_LIST[mode].filter((option) => options.autoPods || !option.autoPods);
+  const { autoPods, appFlags = [] } = options;
+  const off = new Set(appFlags.filter((flag) => flag.enabled === false).map((flag) => flag.key));
+  return STUDIO_OPTION_LIST[mode].filter(
+    (option) => (autoPods || !option.autoPods) && !(option.appFlag && off.has(option.appFlag)),
+  );
 }
 
 /**

@@ -23,13 +23,14 @@ export type BrandPickupSync = ResultOf<
 /**
  * The partner's brands, the picked one (the first until another is picked) and
  * its warehouses, plus the ShipRocket sync — whose answer replaces the list, so
- * pickups it took in from ShipRocket show at once. RN twin of mWeb's
+ * pickups it took in from ShipRocket show at once. `initialBrandId` opens one
+ * brand (its details page's pickup addresses). RN twin of mWeb's
  * useBrandWarehouses.
  */
-export function useBrandWarehouses() {
+export function useBrandWarehouses(initialBrandId = '') {
   const { t } = useTranslation();
   const [brands, setBrands] = useState<BrandOption[]>([]);
-  const [picked, setPicked] = useState('');
+  const [picked, setPicked] = useState(initialBrandId);
   const [warehouses, setWarehouses] = useState<BrandWarehouse[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
@@ -67,6 +68,8 @@ export function useBrandWarehouses() {
       setOutcome(null);
       setSyncError(null);
     },
+    /** Reads the list again after a change; a failure lands in `error`. */
+    reload: () => list.refetch(),
     retry: () => {
       // A failed reload lands in `error` through onError; this only hands the promise off.
       fireAndForget(brandId ? list.refetch() : brandsQuery.refetch());

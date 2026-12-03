@@ -33,10 +33,12 @@ describe('studioOptionTarget', () => {
   });
 
   it('opens an option the app has no screen for in the Partner console', () => {
-    const brands = STUDIO_OPTION_LIST.ECOMM.find((item) => item.key === 'brands');
-    expect(brands && studioOptionTarget(brands)).toEqual({
+    // Every catalogue option has an app screen now; an option without a route
+    // (e.g. a newer Partner page an older app build does not know) still opens
+    // the Partner console.
+    expect(studioOptionTarget({ portal: '/ecomm-brand/new-page' })).toEqual({
       kind: 'portal',
-      url: partnerPortalUrl('/ecomm-brand'),
+      url: partnerPortalUrl('/ecomm-brand/new-page'),
     });
   });
 

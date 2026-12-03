@@ -41,6 +41,10 @@ import {
   PINCODE_LOOSE,
   toDigits,
   UPI_ID,
+  HTTPS_URL,
+  YEAR_4,
+  BRAND_UPI_ID,
+  HSN_CODE,
   URL_SLUG,
   isUrlSlug,
   HEX_COLOR,
@@ -281,6 +285,55 @@ describe('UPI_ID', () => {
     expect(UPI_ID.test('john@1bank')).toBe(false);
     expect(UPI_ID.test('j@okhdfcbank')).toBe(false);
     expect(UPI_ID.test('john@ok')).toBe(false);
+  });
+});
+
+describe('HSN_CODE', () => {
+  it('accepts 4 to 8 digits', () => {
+    expect(HSN_CODE.test('2309')).toBe(true);
+    expect(HSN_CODE.test('95030010')).toBe(true);
+  });
+
+  it('rejects too few or too many digits and any non-digit', () => {
+    expect(HSN_CODE.test('230')).toBe(false);
+    expect(HSN_CODE.test('123456789')).toBe(false);
+    expect(HSN_CODE.test('23O9')).toBe(false);
+    expect(HSN_CODE.test(' 2309')).toBe(false);
+  });
+});
+
+describe('BRAND_UPI_ID', () => {
+  it('accepts what the brand wizard has always taken, single-letter handles and numeric suffixes too', () => {
+    expect(BRAND_UPI_ID.test('paws.store@okhdfc')).toBe(true);
+    expect(BRAND_UPI_ID.test('j@ok')).toBe(true);
+    expect(BRAND_UPI_ID.test('shop_1-2@1bank')).toBe(true);
+  });
+
+  it('rejects a missing side, a second @ and a dotted suffix', () => {
+    expect(BRAND_UPI_ID.test('paws-store')).toBe(false);
+    expect(BRAND_UPI_ID.test('@okhdfc')).toBe(false);
+    expect(BRAND_UPI_ID.test('paws@')).toBe(false);
+    expect(BRAND_UPI_ID.test('a@b@c')).toBe(false);
+    expect(BRAND_UPI_ID.test('paws@ok.axis')).toBe(false);
+  });
+});
+
+describe('HTTPS_URL', () => {
+  it('accepts a secure link in any case, and nothing else', () => {
+    expect(HTTPS_URL.test('https://api-sandbox.shiprocket.in')).toBe(true);
+    expect(HTTPS_URL.test('HTTPS://Example.com/path')).toBe(true);
+    expect(HTTPS_URL.test('http://example.com')).toBe(false);
+    expect(HTTPS_URL.test('https://')).toBe(false);
+    expect(HTTPS_URL.test('https://exa mple.com')).toBe(false);
+  });
+});
+
+describe('YEAR_4', () => {
+  it('takes exactly four digits', () => {
+    expect(YEAR_4.test('2019')).toBe(true);
+    expect(YEAR_4.test('19')).toBe(false);
+    expect(YEAR_4.test('20190')).toBe(false);
+    expect(YEAR_4.test('20a9')).toBe(false);
   });
 });
 

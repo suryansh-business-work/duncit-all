@@ -106,6 +106,12 @@ jobs:
       - name: Sharded test results add up
         run: node --test scripts/lib/unit-results.test.mjs
 
+      # The post-deploy runtime checks in deploy.yml: what the smoke test calls a
+      # failure, the ledger row it writes, and deploy/rollback.sh run for real
+      # against a fake docker. A rule changed here changes what rolls back a deploy.
+      - name: Runtime smoke, deployment ledger and rollback rules
+        run: node --test scripts/lib/runtime-smoke.test.mjs scripts/lib/deployment-report.test.mjs scripts/lib/rollback.test.mjs
+
       # One SigNoz dashboard per app and per portal, generated from the APPS and
       # PORTALS lists in @duncit/logs. A portal added there without regenerating
       # would log into SigNoz with no dashboard of its own.
@@ -113,12 +119,6 @@ jobs:
         run: |
           node --test scripts/lib/signoz-dashboards.test.mjs
           node scripts/generate-signoz-dashboards.mjs --check
-
-      # The post-deploy runtime checks in deploy.yml: what the smoke test calls a
-      # failure, the ledger row it writes, and deploy/rollback.sh run for real
-      # against a fake docker. A rule changed here changes what rolls back a deploy.
-      - name: Runtime smoke, deployment ledger and rollback rules
-        run: node --test scripts/lib/runtime-smoke.test.mjs scripts/lib/deployment-report.test.mjs scripts/lib/rollback.test.mjs
 
       # Same direction for the CRM: the Lead Quality Score settings form totals
       # and validates with a GENERATED copy of the server's rules. A stale copy

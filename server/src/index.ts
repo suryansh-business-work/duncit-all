@@ -94,12 +94,12 @@ import { buildAppleRelayRouter } from '@modules/access/auth/apple.relay';
 import { buildTruecallerCallbackRouter } from '@modules/access/auth-truecaller/truecaller.web';
 import { graphqlErrorLevel } from './observability/graphqlErrorLevel';
 import { buildHealth } from './observability/health';
-import { LANDING_HTML } from './observability/landing';
-import http from 'node:http';
 import { readinessHandler } from './observability/readiness';
 import { registerProcessHandlers } from './observability/processHandlers';
 import { restErrorHandler } from './observability/errorMiddleware';
 import { buildRuntimeHealthRouter } from '@modules/platform/runtimeHealth/runtimeHealth.router';
+import { LANDING_HTML } from './observability/landing';
+import http from 'node:http';
 import cors from 'cors';
 import express from 'express';
 import { ApolloServer } from '@apollo/server';
@@ -187,10 +187,10 @@ async function safeSeed(name: string, fn: () => Promise<void>) {
 }
 
 async function bootstrap() {
-  await connectDB();
-  // Redis response cache (gated on REDIS_URL — a no-op without it, so local
   // First, so a stray rejection or throw during boot is logged like any other.
   registerProcessHandlers();
+  await connectDB();
+  // Redis response cache (gated on REDIS_URL — a no-op without it, so local
   // dev and tests run cache-less). `?noRedis=true` on any portal/mWeb URL
   // bypasses it per request via the x-no-redis header.
   initRedis();
@@ -358,8 +358,6 @@ async function bootstrap() {
     const filled = await backfillCategoryLineIcons();
     if (filled > 0) logs.server.info('bootstrap', 'categoryLineIcons', { filled });
   });
-  await safeSeed('videoGenProfiles', () => seedVideoProfiles());
-  await safeSeed('vapid', () => notificationService.ensureVapid());
   await safeSeed('videoGenProfiles', () => seedVideoProfiles());
   await safeSeed('vapid', () => notificationService.ensureVapid());
   await safeSeed('policy', () => policyService.seedDefaults());
@@ -1249,13 +1247,6 @@ async function bootstrap() {
   // Rich health report (status, version, uptime, memory, DB check). Always 200
   // while the process is up; powers the Docker healthcheck + the status page.
   app.get('/health', (_req, res) => res.json(buildHealth()));
-
-  // Status-page probe: real HTTP status + TLS cert for the status.duncit.com
-  // "Details" dialog (the static page can't read either client-side).
-  // Browser uploads land here and go on to ImageKit on the private key — no
-  // signature, because a browser cannot make one and the signed-from-the-browser
-  // scheme fails outright when the two keys are not a pair.
-  app.use('/upload', buildUploadRouter());
   // Readiness for the deploy workflow: real pings with short timeouts, 503
   // while Mongo or the queue's Redis is down. See observability/readiness.ts.
   app.get('/health/ready', readinessHandler);
@@ -1263,6 +1254,13 @@ async function bootstrap() {
   // The deploy workflow's reports into the deployment ledger (Tech > Runtime
   // Health), behind a token derived from JWT_SECRET. See runtimeHealth.router.ts.
   app.use('/runtime-health', buildRuntimeHealthRouter());
+
+  // Status-page probe: real HTTP status + TLS cert for the status.duncit.com
+  // "Details" dialog (the static page can't read either client-side).
+  // Browser uploads land here and go on to ImageKit on the private key — no
+  // signature, because a browser cannot make one and the signed-from-the-browser
+  // scheme fails outright when the two keys are not a pair.
+  app.use('/upload', buildUploadRouter());
 
   // Database backup archives. Unlike /app-builds there is no nginx location for
   // these — an archive is the whole database in one file, so the only way out
@@ -1296,6 +1294,10 @@ async function bootstrap() {
   // same decode as the GraphQL context). See notification.stream.ts.
   app.get('/notifications/stream', notificationStreamHandler);
 
+  // Last: a REST route that throws gets a logged, generic JSON answer instead
+  // of Express's HTML stack page. Every route must be mounted above this.
+  app.use(restErrorHandler);
+
   // Real-time: socket.io shares the http server with Apollo. One io instance,
   // each feature attaches its own handlers + rooms.
   initSocketServer(httpServer);
@@ -1303,10 +1305,6 @@ async function bootstrap() {
   attachStaffChatHandlers();
   attachSimulatorHandlers();
   attachBouncerHandlers();
-  // Last: a REST route that throws gets a logged, generic JSON answer instead
-  // of Express's HTML stack page. Every route must be mounted above this.
-  app.use(restErrorHandler);
-
   attachSupportChatHandlers();
   attachVenueChatHandlers();
   attachCallHandlers();

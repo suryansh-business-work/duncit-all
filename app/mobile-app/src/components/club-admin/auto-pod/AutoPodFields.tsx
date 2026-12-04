@@ -12,7 +12,11 @@ import { PodProductsField } from '@/components/create-pod/product-picker';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AutoPodFormValues } from './autoPod.form';
 
-const POD_BASICS = { title: 'pod_title', description: 'pod_description', media: 'media_text' } as const;
+const POD_BASICS = {
+  title: 'pod_title',
+  description: 'pod_description',
+  media: 'media_text',
+} as const;
 
 interface Props {
   form: UseFormReturn<AutoPodFormValues>;
@@ -58,7 +62,12 @@ export function AutoPodFields({ form, products, categoryName }: Readonly<Props>)
           )}
         />
       </SurfaceCard>
-      <PodBasicsCards control={control} names={POD_BASICS} folder="/auto-pods" subCategoryName={categoryName} />
+      <PodBasicsCards
+        control={control}
+        names={POD_BASICS}
+        folder="/auto-pods"
+        subCategoryName={categoryName}
+      />
       <SurfaceCard gap={16}>
         <Controller
           control={control}

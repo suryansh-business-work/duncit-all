@@ -20,7 +20,12 @@ interface Props<T extends FieldValues> {
  * The title and description card, then the cover media card: what a pod is
  * called and looks like, the same in Create Pod and the club's Auto Pod editor.
  */
-export function PodBasicsCards<T extends FieldValues>({ control, names, folder, subCategoryName }: Readonly<Props<T>>) {
+export function PodBasicsCards<T extends FieldValues>({
+  control,
+  names,
+  folder,
+  subCategoryName,
+}: Readonly<Props<T>>) {
   const { t } = useTranslation();
   return (
     <>

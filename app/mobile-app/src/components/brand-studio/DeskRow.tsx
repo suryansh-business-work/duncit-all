@@ -23,7 +23,15 @@ interface Props {
  * One row of a Studio desk list (orders, returns, deletion refunds): title and
  * status chip, the row's lines, then the chevron. Pressing it opens the row.
  */
-export function DeskRow({ testID, label, onOpen, title, chip, children, trailing }: Readonly<Props>) {
+export function DeskRow({
+  testID,
+  label,
+  onOpen,
+  title,
+  chip,
+  children,
+  trailing,
+}: Readonly<Props>) {
   const { muted } = useThemeColors();
   return (
     <XStack

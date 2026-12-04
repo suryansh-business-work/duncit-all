@@ -37,12 +37,7 @@ export function DeletionRefundRow({ row, onOpen }: Readonly<{ row: Row; onOpen: 
         <Fact key={fact.label} label={fact.label} value={fact.value} />
       ))}
       {row.refund.error ? (
-        <Text
-          role="alert"
-          fontSize={13}
-          color="$danger"
-          testID={`deletion-refund-error-${row.id}`}
-        >
+        <Text role="alert" fontSize={13} color="$danger" testID={`deletion-refund-error-${row.id}`}>
           {t('partners.deletionRefunds.colProblem')}: {row.refund.error}
         </Text>
       ) : null}

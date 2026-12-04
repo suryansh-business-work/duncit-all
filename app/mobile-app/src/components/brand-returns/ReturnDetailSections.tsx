@@ -73,7 +73,10 @@ export function ReturnDetailSections({ row }: Readonly<{ row: BrandReturn }>) {
         <Fact label={t('partners.returns.decisionNote')} value={row.decision_note} />
       </DetailSection>
       <DetailSection title={t('partners.returns.pickupHeading')}>
-        <Fact label={t('shell.common.status')} value={t(brandReturnPickupStateKey(pickup.status))} />
+        <Fact
+          label={t('shell.common.status')}
+          value={t(brandReturnPickupStateKey(pickup.status))}
+        />
         <Fact label={t('partners.returns.awb')} value={pickup.awb} />
         <Fact label={t('partners.returns.courier')} value={pickup.courier_name} />
         <Fact label={t('partners.returns.tracking')} value={pickup.tracking_status} />
@@ -85,7 +88,10 @@ export function ReturnDetailSections({ row }: Readonly<{ row: BrandReturn }>) {
         ) : null}
       </DetailSection>
       <DetailSection title={t('partners.returns.refundHeading')}>
-        <Fact label={t('shell.common.status')} value={t(brandReturnRefundStateKey(refund.status))} />
+        <Fact
+          label={t('shell.common.status')}
+          value={t(brandReturnRefundStateKey(refund.status))}
+        />
         {refund.status === 'NONE' ? null : (
           <Fact
             label={t('partners.returns.refundAmount')}

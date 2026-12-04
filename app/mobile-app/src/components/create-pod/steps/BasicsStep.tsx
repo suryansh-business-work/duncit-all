@@ -19,7 +19,11 @@ import { ReelUploadField } from '../ReelUploadField';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CreatePodForm, CreatePodHostCategory } from '../create-pod.types';
 
-const POD_BASICS = { title: 'pod_title', description: 'pod_description', media: 'media_text' } as const;
+const POD_BASICS = {
+  title: 'pod_title',
+  description: 'pod_description',
+  media: 'media_text',
+} as const;
 
 interface Props {
   form: CreatePodForm;

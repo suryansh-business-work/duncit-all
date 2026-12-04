@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { PodBasicsCards } from '@/components/create-pod/PodBasicsCards';
 import { renderWithProviders } from '@/utils/test-utils';
 
-const uploads: Array<Record<string, unknown>> = [];
+const uploads: Record<string, unknown>[] = [];
 
 // The picker has its own spec; this one records what the cards hand it.
 jest.mock('@/components/create-pod/MediaUploadField', () => ({
@@ -21,7 +21,9 @@ interface Values {
 }
 
 function Harness({ covers }: Readonly<{ covers?: string }>) {
-  const { control } = useForm<Values>({ defaultValues: { title: 'Sunrise run', about: 'Easy 5k', covers } });
+  const { control } = useForm<Values>({
+    defaultValues: { title: 'Sunrise run', about: 'Easy 5k', covers },
+  });
   return (
     <PodBasicsCards
       control={control}

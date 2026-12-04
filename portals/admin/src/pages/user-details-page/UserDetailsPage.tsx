@@ -12,6 +12,7 @@ import ProfileForm from './ProfileForm';
 import UserBadgesSection from './UserBadgesSection';
 import UserActivitySection from './UserActivitySection';
 import UserLastActivityCard from './UserLastActivityCard';
+import UserAppTimeSection from './UserAppTimeSection';
 import ContactActionDialog from './ContactActionDialog';
 import ContactActionsSection from './ContactActionsSection';
 import UserInterestsSection from './UserInterestsSection';
@@ -24,6 +25,7 @@ import UserHealthSection from './UserHealthSection';
 import UserVerificationsSection from './UserVerificationsSection';
 import UserSurveysSection from './UserSurveysSection';
 import UserCampaignsSection from './UserCampaignsSection';
+import UserWhatsappSection from './UserWhatsappSection';
 import UserChangeLogsSection from './UserChangeLogsSection';
 import UserFinanceSection from './UserFinanceSection';
 import UserShopOrders from './UserShopOrders';
@@ -112,6 +114,7 @@ export default function UserDetailsPage() {
             content: (
               <Stack spacing={2}>
                 <UserLastActivityCard lastActivityAt={s.user.last_activity_at} platforms={s.user.platforms_used} />
+                <UserAppTimeSection userId={userId} />
                 <UserActivitySection userId={userId} />
               </Stack>
             ),
@@ -122,6 +125,7 @@ export default function UserDetailsPage() {
             content: <ContactActionsSection userId={userId} refreshToken={contactRefresh} />,
           },
           { value: 'campaigns', label: t('admin.tabs.campaigns'), content: <UserCampaignsSection userId={userId} /> },
+          { value: 'whatsapp', label: t('admin.tabs.whatsapp'), content: <UserWhatsappSection userId={userId} /> },
           {
             value: 'payment-refund-logs',
             label: t('admin.tabs.paymentRefundLogs'),

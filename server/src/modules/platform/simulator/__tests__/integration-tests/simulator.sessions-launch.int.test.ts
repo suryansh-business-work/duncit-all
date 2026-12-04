@@ -1,10 +1,13 @@
 import { logs } from '@observability/log';
+import { BrandingModel } from '@modules/platform/settings/settings.model';
+import { SimulatorApplicationModel } from '../../registry/simulatorApplication.model';
 import { SimulatorSessionModel } from '../../sessions/simulatorSession.model';
 import { simulatorSessionService } from '../../sessions/simulatorSession.service';
 import { liveSessions, sessionsTable } from '../../sessions/simulatorSession.store';
 import { clearSimulatorSettings } from '../../settings/simulatorSettings.store';
 import { WorkerRefusal, workerJson } from '../../worker/simulatorWorker.client';
 import { account, actor, admin, application, asAi, calls, device, events, info, newId, refusal, session, settings, workerAnswers } from '../support/simulator.studio-support';
+import { productionApplication, stagingApplication } from '../support/coreFixtures';
 
 jest.mock('../../worker/simulatorWorker.client', () => ({
   ...jest.requireActual('../../worker/simulatorWorker.client'),
@@ -15,6 +18,9 @@ const worker = workerJson as jest.Mock;
 const person = actor();
 
 const OPENED = { 'POST /sessions': info(), 'DELETE /sessions/:id': { closed: true } };
+
+// A launch reads the Branding row for the links a session may follow; its first build is not what the tests time.
+beforeAll(() => Promise.all([BrandingModel.init(), SimulatorApplicationModel.init()]), 60_000);
 
 beforeEach(() => {
   clearSimulatorSettings();
@@ -44,6 +50,7 @@ describe('launch', () => {
       network: 'FAST_4G',
       policy: {
         navigation_hosts: ['mstaging.duncit.com'],
+        link_hosts: ['duncit.com'],
         resource_hosts: ['ik.imagekit.io', 'maps.example.com', 'fonts.gstatic.com'],
         graphql_url: 'https://mstaging.duncit.com/graphql',
         read_only: false,
@@ -53,6 +60,26 @@ describe('launch', () => {
     });
     const [line] = await events({ session_id: opened.id });
     expect(line).toMatchObject({ category: 'SESSION', type: 'LAUNCH', result: 'OK', actor_id: person.id, correlation_id: opened.correlation_id });
+  });
+
+  it('takes from the shared resource hosts only those its own environment may reach', async () => {
+    await settings({ production: { enabled: true }, resource_hosts: ['cdn.example.com', 'api.duncit.com', 'staging.server.duncit.com'] });
+    const hostsOf = (index: number) => (calls(worker, 'POST', /^\/sessions$/)[index].body.policy as { resource_hosts: string[] }).resource_hosts;
+    await launch();
+    expect(hostsOf(0)).toEqual(['ik.imagekit.io', 'maps.example.com', 'cdn.example.com', 'staging.server.duncit.com']);
+    await launch({ confirm_production: true }, actor(), await application({ environment: 'PRODUCTION', base_url: 'https://m.duncit.com' }));
+    expect(hostsOf(1)).toEqual(['ik.imagekit.io', 'maps.example.com', 'cdn.example.com', 'api.duncit.com']);
+  });
+
+  it('may follow the Terms and Privacy links and the website of its environment, only over https and never its own host twice', async () => {
+    await BrandingModel.create({ singleton_key: 'branding', terms_url: 'https://legal.duncit.com/terms', privacy_url: 'http://plain.example.com/privacy' });
+    await SimulatorApplicationModel.create([
+      stagingApplication({ key: 'website', kind: 'WEBSITE', base_url: 'https://staging.duncit.com', navigation_hosts: ['staging.duncit.com'] }),
+      productionApplication({ key: 'website', kind: 'WEBSITE', base_url: 'https://duncit.com', navigation_hosts: ['duncit.com'] }),
+    ]);
+    await launch();
+    const [{ body }] = calls(worker, 'POST', /^\/sessions$/);
+    expect((body.policy as { link_hosts: string[] }).link_hosts).toEqual(['legal.duncit.com', 'staging.duncit.com']);
   });
 
   it('turns a tall device when asked, and leaves a wide one as it is', async () => {
@@ -156,6 +183,27 @@ describe('launch limits', () => {
     await launch();
     await launch();
     expect(await refusal(launch())).toMatchObject({ reason: 'USER_LIMIT' });
+  });
+
+  it('hold when the same person launches twice at once', async () => {
+    const app = await application();
+    const screen = await device();
+    const both = await Promise.allSettled([launch({ device_id: String(screen._id) }, person, app), launch({ device_id: String(screen._id) }, person, app)]);
+    expect(both.map((result) => result.status).sort()).toEqual(['fulfilled', 'rejected']);
+    const lost = both.find((result) => result.status === 'rejected') as PromiseRejectedResult;
+    expect(await refusal(Promise.reject(lost.reason))).toMatchObject({ code: 'CONFLICT', reason: 'USER_LIMIT' });
+    expect(await SimulatorSessionModel.countDocuments({ owner_id: person.id })).toBe(1);
+    expect(calls(worker, 'POST', /^\/sessions$/)).toHaveLength(1);
+  });
+
+  it('hold the total when different people launch at once', async () => {
+    await settings({ limits: { max_sessions: 1 } });
+    const app = await application();
+    const screen = await device();
+    const both = await Promise.allSettled([launch({ device_id: String(screen._id) }, actor(), app), launch({ device_id: String(screen._id) }, actor(), app)]);
+    const lost = both.find((result) => result.status === 'rejected') as PromiseRejectedResult;
+    expect(await refusal(Promise.reject(lost.reason))).toMatchObject({ reason: 'AT_CAPACITY' });
+    expect(await SimulatorSessionModel.countDocuments()).toBe(1);
   });
 });
 

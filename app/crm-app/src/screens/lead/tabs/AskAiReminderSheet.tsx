@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { CUSTOM_DUE, ReminderForm, reminderDueDate, type ReminderValues } from '@/forms/reminder';
 import { CrmAppCreateReminderDocument } from '@/graphql/reminders';
+import { trackFollowupScheduled } from '@/features/analytics/crmEvents';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
@@ -41,6 +42,7 @@ export function AskAiReminderSheet({ kind, id, draft, onClose, onSaved }: Readon
           notes: values.notes || null,
         },
       });
+      trackFollowupScheduled(kind, id, 'ask_ai');
       onSaved();
     } catch (err) {
       setError(errorMessage(err, t('crmApp.common.saveFailed')));

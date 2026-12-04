@@ -282,6 +282,28 @@ async function managedOrder(userId: string, isAdmin: boolean, orderId: string) {
   return order;
 }
 
+/**
+ * Move a paid order forward along the kitchen's path, once the caller's right
+ * to it is settled — the owner's board (`setStatus`) and a staff screen
+ * (venueKitchen.board) both move orders through this one write. It is guarded
+ * by the status the order was read at, and the guest hears of it once.
+ */
+export async function advanceFoodOrder(order: IVenueFoodOrder, status: string): Promise<IVenueFoodOrder> {
+  const next = FLOW.indexOf(status as FoodOrderStatus);
+  if (!FOOD_ORDER_STATUSES.includes(status as FoodOrderStatus) || next < 0) badInput('Choose a valid order status');
+  if (order.payment_status !== 'PAID') fail('BAD_REQUEST', 'Only a paid order can be moved');
+  if (next <= FLOW.indexOf(order.status)) fail('BAD_REQUEST', 'An order can only move forward');
+  const moved = await VenueFoodOrderModel.findOneAndUpdate(
+    { _id: order._id, status: order.status, payment_status: 'PAID' },
+    { $set: { status, ...(status === 'SERVED' ? { served_at: new Date() } : {}) } },
+    { new: true }
+  );
+  if (!moved) return fail('CONFLICT', 'This order was just updated — refresh and try again');
+  // That write matched once, so the guest is told once. Best effort — it never fails the move.
+  await whatsappFoodOrderStatus(moved);
+  return moved;
+}
+
 export const venueFoodOrderService = {
   /**
    * Place an order and open its payment. Safe to repeat: the same
@@ -426,19 +448,7 @@ export const venueFoodOrderService = {
   /** Move a paid order forward along the kitchen's path. The write is guarded by the status it was read at. */
   async setStatus(userId: string, isAdmin: boolean, orderId: string, status: string) {
     const order = await managedOrder(userId, isAdmin, orderId);
-    const next = FLOW.indexOf(status as FoodOrderStatus);
-    if (!FOOD_ORDER_STATUSES.includes(status as FoodOrderStatus) || next < 0) badInput('Choose a valid order status');
-    if (order.payment_status !== 'PAID') fail('BAD_REQUEST', 'Only a paid order can be moved');
-    if (next <= FLOW.indexOf(order.status)) fail('BAD_REQUEST', 'An order can only move forward');
-    const moved = await VenueFoodOrderModel.findOneAndUpdate(
-      { _id: order._id, status: order.status, payment_status: 'PAID' },
-      { $set: { status, ...(status === 'SERVED' ? { served_at: new Date() } : {}) } },
-      { new: true }
-    );
-    if (!moved) return fail('CONFLICT', 'This order was just updated — refresh and try again');
-    // That write matched once, so the guest is told once. Best effort — it never fails the move.
-    await whatsappFoodOrderStatus(moved);
-    return toFoodOrderPub(moved);
+    return toFoodOrderPub(await advanceFoodOrder(order, status));
   },
 
   /**

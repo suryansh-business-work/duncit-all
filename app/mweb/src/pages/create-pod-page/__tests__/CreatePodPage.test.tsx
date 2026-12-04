@@ -231,7 +231,7 @@ describe('CreatePodPage', () => {
     const flush = vi.fn().mockResolvedValue(true);
     reportAutosave({ status: 'saved', unsaved: true, flush });
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/host/manage'));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/host/pods'));
     expect(flush).toHaveBeenCalledTimes(1);
     expect(screen.queryByText('Leave without saving?')).not.toBeInTheDocument();
   });
@@ -249,6 +249,6 @@ describe('CreatePodPage', () => {
     // The page is hidden from assistive tech until the dialog has closed.
     fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Leave anyway' }));
-    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/host/manage'));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/host/pods'));
   });
 });

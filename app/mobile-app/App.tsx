@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { TamaguiProvider, Theme, YStack } from 'tamagui';
+import { TamaguiProvider, Theme } from 'tamagui';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ClickstreamRoot } from '@/components/clickstream';
 import { useBranding } from '@/hooks/useBranding';
 import { useBrandFont } from '@/hooks/useBrandFont';
 import { setWebFavicon } from '@/services/web-favicon';
@@ -29,6 +30,8 @@ import { onRouteChange } from '@/navigation/onRouteChange';
 import { navigationRef } from '@/navigation/navigationRef';
 import { useUserInfoSession } from '@/hooks/useUserInfoSession';
 import { useOccasionAppearance } from '@/hooks/useOccasionAppearance';
+import { useAppearancePalettes } from '@/hooks/useAppearancePalettes';
+import { useAppBranding } from '@/hooks/useBrandingAppearance';
 import { loadWebFonts } from '@/services/web-fonts';
 import { useAuthStore } from '@/stores/auth.store';
 import { useAppVersionStore } from '@/stores/app-version.store';
@@ -37,9 +40,9 @@ import { useThemeStore } from '@/stores/theme.store';
 import { useStudioModeStore } from '@/stores/studio-mode.store';
 import { useCartStore } from '@/stores/cart.store';
 import { useConsentStore } from '@/stores/consent.store';
-import config, { LOCAL_PALETTES, createBrandConfig } from './tamagui.config';
+import { LOCAL_PALETTES } from './tamagui.config';
+import { useBrandTamaguiConfig } from '@/hooks/useBrandTamaguiConfig';
 import { configureLogs, httpTransport, detectEnvironment } from '@duncit/logs';
-import { resolveThemeTokens } from '@duncit/utils';
 import { config as appConfig } from '@/constants/config';
 
 // Inject the brand web font (Quicksand) on web; no-op on native. Runs once at
@@ -97,17 +100,14 @@ export default function App() {
   // Admin-picked Google Font (Branding → Fonts → Mobile App): once loaded, the
   // Tamagui config is rebuilt around it so every Text/heading re-themes.
   const brandFont = useBrandFont();
-  // Branding → Theme tokens: the bundled palettes (same reference) unless the
-  // admin switched the source to Server. Native twin of mWeb's useThemeTokens.
-  const branding = brandingData?.branding;
-  const brandPalettes = useMemo(() => resolveThemeTokens(LOCAL_PALETTES, branding), [branding]);
+  // Sidebar → Appearance's colour theme, then Branding → Theme tokens over it
+  // (the bundled palettes, same reference, until either changes anything).
+  const branding = useAppBranding(brandingData?.branding);
+  const brandPalettes = useAppearancePalettes(LOCAL_PALETTES, branding);
   // Marketing → Occasions: the live festive look's colours over those (same
   // reference without a look) and the mode it may pin (Halloween is a night).
   const { look, palettes, mode, navTheme } = useOccasionAppearance(brandPalettes, scheme);
-  const tamaguiConfig = useMemo(() => {
-    const isBundled = !brandFont && palettes === LOCAL_PALETTES;
-    return isBundled ? config : createBrandConfig(brandFont, palettes);
-  }, [brandFont, palettes]);
+  const tamaguiConfig = useBrandTamaguiConfig(brandFont, palettes);
   // The look's greeting waits for the boot splash to lift, so nobody misses it.
   const [splashDone, setSplashDone] = useState(false);
   const onSplashDone = useCallback(() => setSplashDone(true), []);
@@ -141,12 +141,10 @@ export default function App() {
     loadAppVersion,
   ]);
 
-  // Short-link attribution: capture the URL the app was opened with (an App
-  // Link from a duncit.com short link carries dl/dlc markers) and every URL
-  // received while running. The subscription outlives renders; unsubscribed on
-  // teardown.
+  // Short-link attribution: the URL the app was opened with (a duncit.com short link's
+  // App Link carries dl/dlc markers) and every URL received while running; unsubscribed on teardown.
   useEffect(() => initShortLinkAttribution(), []);
-  // Product analytics: app_open, background / foreground, and every screen below.
+  // Product analytics + clickstream: app_open, lifecycle, screens, touches (ClickstreamRoot).
   useEffect(() => startProductAnalytics(), []);
 
   if (!ready) return null;
@@ -158,7 +156,7 @@ export default function App() {
           <SafeAreaProvider>
             <ErrorBoundary scope="root">
               <OfflineBanner />
-              <YStack flex={1}>
+              <ClickstreamRoot>
                 <NavigationContainer
                   ref={navigationRef}
                   theme={navTheme}
@@ -191,7 +189,7 @@ export default function App() {
                 {/* Global, like the two above: the back button is pressed from
                     every screen, so the guard cannot live inside one. */}
                 <ExitConfirmGate />
-              </YStack>
+              </ClickstreamRoot>
             </ErrorBoundary>
           </SafeAreaProvider>
         </Theme>

@@ -28,6 +28,7 @@ module.exports = {
     '!src/**/*.d.ts',
     '!src/**/index.{ts,tsx}',
     '!src/test-utils.tsx',
+    '!src/test-clickstream-fixture.ts',
     // Codegen output — validated by the compiler, not hand-written.
     '!src/generated/**',
     // Navigation wiring only — exercised at runtime and typechecked.

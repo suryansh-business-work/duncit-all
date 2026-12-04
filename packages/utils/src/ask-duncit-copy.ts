@@ -70,6 +70,15 @@ export const HANDOVER_TEAM_KEYS = {
   OPERATIONS: 'askDuncit.handover.team.OPERATIONS',
 } as const satisfies Readonly<Record<string, string>>;
 
+/** The recording bar's words, the same on both apps. */
+export const DICTATION_KEYS = {
+  cancel: 'askDuncit.voice.cancel',
+  done: 'askDuncit.voice.done',
+  send: 'askDuncit.voice.sendNow',
+  listening: 'askDuncit.voice.listening',
+  reading: 'askDuncit.voice.reading',
+} as const satisfies Readonly<Record<string, string>>;
+
 export const VOICE_ERROR_KEYS = {
   PERMISSION: 'askDuncit.voice.error.PERMISSION',
   UNSUPPORTED: 'askDuncit.voice.error.UNSUPPORTED',

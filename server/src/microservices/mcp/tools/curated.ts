@@ -27,8 +27,11 @@ import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, p
 import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketing/social-media.tools';
 import { getSocialVideoFramesTool } from './marketing/social-frames.tool';
 import { mobileReleaseReadinessTool } from './tech/mobile-release.tool';
+import { runtimeErrorDetailsTool, runtimeHealthTool } from './tech/runtime-health.tools';
 import { simulatorScreenshotTool } from './simulator/screenshot.tool';
 import { uploadFileTool } from './uploads/upload-file.tool';
+import { OPENWA_CAPABILITY_TOOLS } from './openwa/capability.tools';
+import { OPENWA_REGISTRY_TOOLS } from './openwa/registry.tools';
 import type { CuratedTool } from './tool.types';
 
 /** Every hand-written tool. The rest of the catalog is derived from the API (catalog/build.ts). */
@@ -73,8 +76,15 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   getSocialVideoFramesTool,
   // Tech › Mobile Applications: what can be released now, and what stops the rest (read-only).
   mobileReleaseReadinessTool,
+  // Tech › Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
+  runtimeHealthTool,
+  runtimeErrorDetailsTool,
   // Tech › App Web Simulator: what an open session shows, as a picture.
   simulatorScreenshotTool,
   // Uploads: one file from this chat, a link or base64, into the store the person chose.
   uploadFileTool,
+  // Tech › OpenWA: the capability registry, coverage, gaps and what is not offered (read-only)…
+  ...OPENWA_REGISTRY_TOOLS,
+  // …and one tool per gateway capability Duncit runs, generated from the registry.
+  ...OPENWA_CAPABILITY_TOOLS,
 ];

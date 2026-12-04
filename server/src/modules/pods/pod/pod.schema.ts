@@ -264,6 +264,8 @@ export const podTypeDefs = /* GraphQL */ `
     is_deleted: Boolean!
     deleted_at: String
     venue_approval_status: PodVenueApproval!
+    "What the venue said when it turned this pod down. Only the pod's hosts and staff read it; everyone else, and every pod that was not declined, reads null."
+    venue_decline_reason: String
     "The Auto Pod offer this pod materialized from — null for ordinary pods."
     auto_pod_id: ID
     """
@@ -381,6 +383,27 @@ export const podTypeDefs = /* GraphQL */ `
     total: Int!
     page: Int!
     page_size: Int!
+  }
+
+  "Discover pods near you: a point, a radius and how many pods to show."
+  input NearbyPodsInput {
+    "The member's position (device location, or the chosen area's centre)."
+    lat: Float!
+    lng: Float!
+    "1-25 km."
+    radius_km: Float!
+    "0-100 pods, nearest first; 0 shows none."
+    limit: Int!
+  }
+
+  "A live pod (upcoming or on now) at a venue inside the radius, with where its pin goes."
+  type NearbyPod {
+    pod: Pod!
+    "Straight-line distance from the point to the venue, in km (2 decimals)."
+    distance_km: Float!
+    "The venue's pin."
+    lat: Float!
+    lng: Float!
   }
 
   input PodFilterInput {
@@ -688,6 +711,8 @@ export const podTypeDefs = /* GraphQL */ `
     "The live cancellation-risk picture for one pod — the admin detail page's risk section."
     podCancellationRisk(pod_doc_id: ID!): PodCancellationRisk!
     pods(filter: PodFilterInput): [Pod!]!
+    "Discover pods near you: live pods at venues within radius_km of a point, nearest first, at most limit."
+    nearbyPods(input: NearbyPodsInput!): [NearbyPod!]!
     """
     The live pods a user has JOINED, newest first — what a profile's Joined
     Pods tab lists. Follows the posts/stories rule for a PRIVATE account: empty
@@ -705,8 +730,15 @@ export const podTypeDefs = /* GraphQL */ `
       lifecycle: PodLifecycle
     ): PodTablePage!
     myHostPods(from: String, to: String): [Pod!]!
-    "Table page over the caller's own hosted pods (myHostPods rows)."
-    myHostPodsTable(query: TableQueryInput): PodTablePage!
+      @deprecated(reason: "Returns at most 200 pods and no total. Use myHostPodsTable with statuses / lifecycle; kept for older app versions.")
+    """
+    Table page over the caller's own hosted pods, with a server total.
+    statuses (any of) and lifecycle narrow it to one Studio page: Your Pods
+    (ACTIVE, or ACTIVE + COMPLETED for Past, by lifecycle), Requested Pods
+    (AWAITING_VENUE / VENUE_REJECTED) and saved Draft Pods (DRAFT). Both are
+    optional and additive; with neither every hosted pod comes back, as before.
+    """
+    myHostPodsTable(query: TableQueryInput, statuses: [PodRowStatus!], lifecycle: PodLifecycle): PodTablePage!
     """
     One pod. Past its end it takes no booking and the apps sell nothing on it:
     seats_taken is then how many joined, never how many attended, and

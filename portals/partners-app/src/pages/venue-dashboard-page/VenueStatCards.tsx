@@ -1,8 +1,8 @@
 import { Grid } from '@mui/material';
-import { StatCard } from '@duncit/ui';
+import { SeeMoreFold, StatCard } from '@duncit/ui';
 import {
   formatMoney,
-  venueOwnerStatTiles,
+  splitVenueOwnerStatTiles,
   type VenueOwnerStatKey,
   type VenueOwnerStatTile,
   type VenueOwnerStats,
@@ -36,20 +36,15 @@ interface Props {
   loading: boolean;
 }
 
+/** The four key tiles always show; booked slots and total capacity open under "See more". */
 export default function VenueStatCards({ stats, loading }: Readonly<Props>) {
   const { t } = useTranslation();
   const copy = tileCopy(t);
-  return (
+  const { key, more } = splitVenueOwnerStatTiles(stats);
+  const cards = (tiles: VenueOwnerStatTile[]) => (
     <Grid container spacing={2}>
-      {venueOwnerStatTiles(stats).map((tile) => (
-        <Grid
-          key={tile.key}
-          size={{
-            xs: 12,
-            sm: 6,
-            md: 4,
-            lg: 2
-          }}>
+      {tiles.map((tile) => (
+        <Grid key={tile.key} size={{ xs: 12, sm: 6, md: 3 }}>
           <StatCard
             testId={`venue-stat-${tile.key}`}
             label={copy[tile.key].label}
@@ -66,5 +61,15 @@ export default function VenueStatCards({ stats, loading }: Readonly<Props>) {
         </Grid>
       ))}
     </Grid>
+  );
+  return (
+    <SeeMoreFold
+      more={cards(more)}
+      moreLabel={t('studioMenu.seeMore')}
+      lessLabel={t('studioMenu.seeLess')}
+      testId="venue-stat-more-toggle"
+    >
+      {cards(key)}
+    </SeeMoreFold>
   );
 }

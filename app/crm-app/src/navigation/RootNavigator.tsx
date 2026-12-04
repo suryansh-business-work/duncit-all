@@ -86,7 +86,12 @@ export function RootNavigator() {
         <Stack.Screen
           name="TwilioSetup"
           component={TwilioSetupScreen}
-          options={{ title: t('crmApp.twilio.title') }}
+          options={({ route }) => ({
+            title:
+              route.params?.provider === 'VOBIZ'
+                ? t('crmApp.vobiz.title')
+                : t('crmApp.twilio.title'),
+          })}
         />
         <Stack.Screen
           name="Dashboard"

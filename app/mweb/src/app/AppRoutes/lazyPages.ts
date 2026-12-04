@@ -26,7 +26,11 @@ export const HostPodChallengesPage = lazy(() => import('../../pages/host-pod-cha
 export const ClubDetailsPage = lazy(() => import('../../pages/ClubDetailsPage'));
 export const HostsVenuesPage = lazy(() => import('../../pages/HostsVenuesPage'));
 export const SurveyGatePage = lazy(() => import('../../pages/survey-gate'));
-export const HostManagePage = lazy(() => import('../../pages/HostManagePage'));
+// Your Pods, Requested Pods and Draft Pods — Host Studio's three pod pages (/host/manage moved to /host/pods).
+export const HostYourPodsPage = lazy(() => import('../../pages/host-pods-pages/HostYourPodsPage'));
+export const HostRequestedPodsPage = lazy(() => import('../../pages/host-pods-pages/HostRequestedPodsPage'));
+export const HostDraftPodsPage = lazy(() => import('../../pages/host-pods-pages/HostDraftPodsPage'));
+export const PoliciesListPage = lazy(() => import('../../pages/policies-list-page'));
 export const NearbyVenuesPage = lazy(() => import('../../pages/nearby-partners-page/NearbyVenuesPage'));
 export const PodRequestsPage = lazy(() => import('../../pages/pod-requests/PodRequestsPage'));
 export const PodRequestDetailPage = lazy(() => import('../../pages/pod-request-detail-page'));
@@ -44,6 +48,9 @@ export const ChangeRequestsPage = lazy(() => import('../../pages/change-requests
 export const VenueAvailabilityPage = lazy(() => import('../../pages/venue-availability-page'));
 export const VenueSettingsPage = lazy(() => import('../../pages/venue-settings-page'));
 export const VenueFeesPage = lazy(() => import('../../pages/venue-fees-page'));
+// Venue Options > Calendar and Price Rules — the Partner app's venue setup pages, on the phone.
+export const VenueCalendarPage = lazy(() => import('../../pages/venue-calendar-page'));
+export const VenuePriceRulesPage = lazy(() => import('../../pages/venue-price-rules-page'));
 export const VenueDetailsPage = lazy(() => import('../../pages/VenueDetailsPage'));
 export const VenueFoodOrderPage = lazy(() => import('../../pages/venue-food-order-page'));
 export const VenueFoodItemPage = lazy(() => import('../../pages/venue-food-item-page'));
@@ -113,6 +120,7 @@ export const ExplorePage = lazy(() => import('../../pages/ExplorePage'));
 export const SearchPage = lazy(() => import('../../pages/search-page'));
 export const PreviousPodsPage = lazy(() => import('../../pages/PreviousPodsPage'));
 export const HappeningNearbyPage = lazy(() => import('../../pages/HappeningNearbyPage'));
+export const DiscoverNearbyPage = lazy(() => import('../../pages/discover-nearby'));
 export const CityLaunchPage = lazy(() => import('../../pages/city-launch-page'));
 export const CreatePodPage = lazy(() => import('../../pages/create-pod-page'));
 export const PodPendingPage = lazy(() => import('../../pages/pod-pending-page'));
@@ -136,6 +144,9 @@ export const ClubPodEditorPage = lazy(() => import('../../pages/club-pod-editor-
 export const ClubPodDetailsPage = lazy(() => import('../../pages/club-pod-details-page'));
 export const ClubAutoPodEditorPage = lazy(() => import('../../pages/club-auto-pod-editor-page'));
 export const ClubEditPage = lazy(() => import('../../pages/club-edit-page'));
+export const ClubWhatsappPage = lazy(() => import('../../pages/club-whatsapp-page'));
+export const ClubHostsPage = lazy(() => import('../../pages/club-hosts-page'));
+export const ClubHostDetailPage = lazy(() => import('../../pages/club-host-detail-page'));
 export const ChatsPage = lazy(() => import('../../pages/ChatsPage'));
 export const ChatRoomPage = lazy(() => import('../../pages/ChatRoomPage'));
 // The private thread between a pod's hosts and its venue (also the push link).

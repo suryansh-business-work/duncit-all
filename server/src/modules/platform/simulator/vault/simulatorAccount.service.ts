@@ -47,14 +47,17 @@ export const ACCOUNT_TABLE: TableEntityConfig = {
 };
 
 const userIds = z.array(z.string().regex(OBJECT_ID, 'Pick people from the list')).max(100).default([]);
-const roles = z.array(z.enum(ROLES as readonly [string, ...string[]])).max(40).default([]);
+const roleList = z.array(z.enum(ROLES as readonly [string, ...string[]])).max(40);
+const roles = roleList.default([]);
 
 const metadata = z.object({
   label: z.string().trim().min(3).max(80),
   application_key: z.string().trim().min(2).max(40),
   environment: z.enum(SIMULATOR_ENVIRONMENTS),
-  role_label: z.string().trim().min(2).max(60),
-  expected_roles: roles,
+  /** Deprecated: the console no longer asks. Older clients still send it; an update without it keeps the stored one. */
+  role_label: z.string().trim().max(60).optional(),
+  /** Deprecated: the roles are read from the application after sign-in. Kept for older clients, like role_label. */
+  expected_roles: roleList.optional(),
   auth_type: z.enum(SIMULATOR_AUTH_TYPES),
   phone_extension: z.string().trim().regex(/^(?:\+?\d{1,4})?$/, 'Use a country code such as 91').default(''),
   allowed_operations: z.array(z.enum(ACCOUNT_OPERATIONS)).min(1),
@@ -64,6 +67,10 @@ const metadata = z.object({
   notes: z.string().trim().max(500).default(''),
 });
 
+/**
+ * The vault keeps passwords that already exist, so it applies no password policy:
+ * any non-empty value is kept exactly as typed, never trimmed or shortened.
+ */
 const signInDetails = z.object({
   identifier: z.string().trim().max(200).default(''),
   password: z.string().max(200).default(''),
@@ -163,6 +170,8 @@ export const simulatorAccountService = {
     const doc = await write(() =>
       SimulatorAccountModel.create({
         ...input,
+        role_label: input.role_label ?? '',
+        expected_roles: input.expected_roles ?? [],
         ...dates(input),
         _id,
         identifier_hint: hintOf(identifier),
@@ -184,8 +193,15 @@ export const simulatorAccountService = {
     if (moved) throw badInput('An account keeps its application, environment and sign-in method. Create another one instead.', 'application_key');
     // A form that does not show the country code must not wipe it.
     const phone_extension = input.phone_extension || current.phone_extension;
+    // Nor may a form without the old role fields wipe what an older one saved.
+    const role_label = input.role_label ?? current.role_label;
+    const expected_roles = input.expected_roles ?? current.expected_roles;
     const doc = await write(() =>
-      SimulatorAccountModel.findByIdAndUpdate(current._id, { $set: { ...input, ...dates(input), phone_extension, updated_by_id: actor.id } }, { new: true })
+      SimulatorAccountModel.findByIdAndUpdate(
+        current._id,
+        { $set: { ...input, ...dates(input), phone_extension, role_label, expected_roles, updated_by_id: actor.id } },
+        { new: true }
+      )
     );
     await log('UPDATED', doc, actor);
     return toAccountPub(doc);

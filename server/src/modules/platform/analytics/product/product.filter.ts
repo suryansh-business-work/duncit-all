@@ -19,7 +19,7 @@ export interface ProductScope {
   appVersion: string | null;
 }
 
-const PLATFORMS = new Set(['ios', 'android', 'web', 'mweb']);
+const PLATFORMS = new Set(['ios', 'android', 'web', 'mweb', 'crm_android', 'crm_ios']);
 
 /** The period and the narrowing a read was asked for; an unknown platform narrows nothing. */
 export function productScope(input: ProductFilterInput | null | undefined, now = new Date()): ProductScope {

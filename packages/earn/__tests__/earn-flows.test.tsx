@@ -175,7 +175,7 @@ describe('EarnJourneyList with the schema answering', () => {
     await settle();
 
     fireEvent.click(screen.getByRole('button', { name: 'Ready to host more experiences?' }));
-    expect(runCta).toHaveBeenCalledWith(expect.objectContaining({ target: 'internal', internalTo: '/host/manage' }));
+    expect(runCta).toHaveBeenCalledWith(expect.objectContaining({ target: 'internal', internalTo: '/host/pods' }));
 
     // Venue + club keep their one reschedule; ecomm has spent it.
     expect(screen.getAllByText('Cancel meeting')).toHaveLength(3);

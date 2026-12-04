@@ -1,0 +1,56 @@
+import { Controller, useWatch, type Control } from 'react-hook-form';
+import { YStack } from 'tamagui';
+import type { FoodMenuConfig, FoodMenuFormValues, FoodMenuVenue } from '@duncit/utils';
+
+import { ToggleRow } from '@/components/ToggleRow';
+import { useTranslation } from '@/hooks/useTranslation';
+import { FoodMenuLicences } from './FoodMenuLicences';
+import { FoodMenuOrdering } from './FoodMenuOrdering';
+import { FoodMenuTables } from './FoodMenuTables';
+
+interface Props {
+  control: Control<FoodMenuFormValues>;
+  config: FoodMenuConfig;
+  venue: FoodMenuVenue;
+}
+
+/**
+ * Food Settings: whether the venue serves food, then (while it does) its
+ * licences, QR ordering with its GST and the invoice GST number, and its
+ * tables. The dishes are on the Food Menu.
+ */
+export function FoodSettingsFields({ control, config, venue }: Readonly<Props>) {
+  const { t } = useTranslation();
+  const offersFood = useWatch({ control, name: 'offers_food' });
+
+  return (
+    <YStack gap={16}>
+      <Controller
+        control={control}
+        name="offers_food"
+        render={({ field }) => (
+          <ToggleRow
+            testID="food-menu-offers-food"
+            label={t('venueFoodOwner.menu.offersFood')}
+            hint={t('venueFoodOwner.menu.offersFoodHint')}
+            value={field.value}
+            onChange={field.onChange}
+          />
+        )}
+      />
+      {offersFood ? (
+        <YStack gap={12}>
+          <FoodMenuLicences control={control} />
+          <FoodMenuOrdering control={control} config={config} savedGstin={venue.gstin ?? ''} />
+          <FoodMenuTables
+            control={control}
+            limit={config.food_table_limit}
+            venueId={venue.id}
+            venueName={venue.venue_name}
+            hasSavedTables={(venue.food_tables ?? []).length > 0}
+          />
+        </YStack>
+      ) : null}
+    </YStack>
+  );
+}

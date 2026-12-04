@@ -6,7 +6,7 @@ import type { CommunicationLogItem } from '../../api/comms.gql';
 import { EmailStatusBadge } from '../email-status';
 import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
-import { crmCommsStatusTone } from '@duncit/utils';
+import { CRM_CALL_PROVIDER_LABEL_KEYS, crmCommsStatusTone, isCrmCallProvider } from '@duncit/utils';
 
 const fmt = (value?: string | null) => {
   if (!value) return '—';
@@ -26,6 +26,8 @@ interface Props {
 
 export default function LogRow({ log, onRequestTranscript, onSummarize, refreshing, summarizing }: Readonly<Props>) {
   const { t } = useTranslation();
+  // The carrier that placed a portal or AI call names it better than the provider record.
+  const carrier = isCrmCallProvider(log.call_provider) ? log.call_provider : null;
   return (
     <Stack
       direction="row"
@@ -59,7 +61,11 @@ export default function LogRow({ log, onRequestTranscript, onSummarize, refreshi
             {log.type === 'EMAIL' ? log.subject || t('crm.comms.noSubject') : t('crm.comms.callTo', { vars: { number: log.contact_value } })}
           </Typography>
           <Chip size="small" label={log.status} color={crmCommsStatusTone(log.status)} />
-          {log.provider_name && <Chip size="small" variant="outlined" label={log.provider_name} />}
+          {carrier ? (
+            <Chip size="small" variant="outlined" color="info" label={t(CRM_CALL_PROVIDER_LABEL_KEYS[carrier])} data-testid="log-call-provider" />
+          ) : (
+            log.provider_name && <Chip size="small" variant="outlined" label={log.provider_name} />
+          )}
         </Stack>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
           <Typography variant="caption" noWrap sx={{

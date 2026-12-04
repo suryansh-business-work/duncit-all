@@ -12,10 +12,23 @@ interface Props {
   connected: boolean;
   busy: ControlAction | null;
   onControl: (action: ControlAction) => void;
+  /** The carrier can mute and hold (Twilio's conference); Vobiz bridges directly, so only End is offered. */
+  holdAvailable?: boolean;
 }
 
-/** Mute / Hold / End call — the portal's controls. One in flight disables them all, so a double tap never sends two. */
-export function CallControls({ muted, onHold, connected, busy, onControl }: Readonly<Props>) {
+/**
+ * Mute / Hold / End call — the portal's controls. One in flight disables them
+ * all, so a double tap never sends two. On a carrier without hold, only End
+ * is offered, and it says why.
+ */
+export function CallControls({
+  muted,
+  onHold,
+  connected,
+  busy,
+  onControl,
+  holdAvailable = true,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const locked = busy !== null;
@@ -25,43 +38,49 @@ export function CallControls({ muted, onHold, connected, busy, onControl }: Read
     <MaterialIcons name={name} size={20} color={color} />
   );
 
+  let hint: string | null = null;
+  if (!holdAvailable) hint = t('crm.call.holdUnavailable');
+  else if (!connected) hint = t('crm.call.controlsHint');
+
   return (
     <YStack gap="$2">
-      <XStack gap="$2">
-        <YStack flex={1}>
-          <DuncitButton
-            label={muteLabel}
-            onPress={() => onControl(muted ? 'UNMUTE' : 'MUTE')}
-            disabled={!connected || locked}
-            variant={muted ? 'solid' : 'outline'}
-            icon={icon(
-              muted ? 'mic-off' : 'mic',
-              muted ? theme.onPrimary?.val : theme.accentText?.val,
-            )}
-            fullWidth
-            testID="call-mute"
-          />
-        </YStack>
-        <YStack flex={1}>
-          <DuncitButton
-            label={holdLabel}
-            onPress={() => onControl(onHold ? 'RESUME' : 'HOLD')}
-            disabled={!connected || locked}
-            variant={onHold ? 'solid' : 'outline'}
-            icon={icon(
-              onHold ? 'play-arrow' : 'pause',
-              onHold ? theme.onPrimary?.val : theme.accentText?.val,
-            )}
-            fullWidth
-            testID="call-hold"
-          />
-        </YStack>
-      </XStack>
-      {connected ? null : (
-        <Text color="$muted" fontSize="$2" textAlign="center">
-          {t('crm.call.controlsHint')}
+      {holdAvailable ? (
+        <XStack gap="$2">
+          <YStack flex={1}>
+            <DuncitButton
+              label={muteLabel}
+              onPress={() => onControl(muted ? 'UNMUTE' : 'MUTE')}
+              disabled={!connected || locked}
+              variant={muted ? 'solid' : 'outline'}
+              icon={icon(
+                muted ? 'mic-off' : 'mic',
+                muted ? theme.onPrimary?.val : theme.accentText?.val,
+              )}
+              fullWidth
+              testID="call-mute"
+            />
+          </YStack>
+          <YStack flex={1}>
+            <DuncitButton
+              label={holdLabel}
+              onPress={() => onControl(onHold ? 'RESUME' : 'HOLD')}
+              disabled={!connected || locked}
+              variant={onHold ? 'solid' : 'outline'}
+              icon={icon(
+                onHold ? 'play-arrow' : 'pause',
+                onHold ? theme.onPrimary?.val : theme.accentText?.val,
+              )}
+              fullWidth
+              testID="call-hold"
+            />
+          </YStack>
+        </XStack>
+      ) : null}
+      {hint ? (
+        <Text color="$muted" fontSize="$2" textAlign="center" testID="call-controls-hint">
+          {hint}
         </Text>
-      )}
+      ) : null}
       <DuncitButton
         label={busy === 'END' ? t('crm.call.ending') : t('crm.call.endCall')}
         onPress={() => onControl('END')}

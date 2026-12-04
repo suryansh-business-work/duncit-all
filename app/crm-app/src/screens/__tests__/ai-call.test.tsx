@@ -22,13 +22,42 @@ const LEAD: CallLead = {
   leadName: 'Riya',
   contactName: 'Riya S',
 };
+const carrier = (provider: 'TWILIO' | 'VOBIZ', over: Record<string, unknown> = {}) => ({
+  provider,
+  configured: true,
+  missing: [],
+  from_number: provider === 'TWILIO' ? '+15550100' : '+918071234567',
+  recording_enabled: true,
+  live_transcription: true,
+  supports_hold: provider === 'TWILIO',
+  realtime_ai: provider === 'VOBIZ',
+  ...over,
+});
 const SETUP = {
   crmCallPrompts: [
     { id: 'p1', name: 'Creator pitch', language: 'hi-IN' },
     { id: 'p2', name: 'Follow-up', language: 'auto' },
   ],
   crmCallFromNumber: '+15550100',
-  crmCallSetup: { missing: ['auth_token'], can_configure: true },
+  crmCallSetup: {
+    configured: true,
+    missing: [],
+    can_configure: true,
+    provider: 'TWILIO',
+    providers: [carrier('TWILIO'), carrier('VOBIZ', { configured: false, missing: ['auth_id'] })],
+  },
+  crmAiCallOptions: {
+    realtime_available: true,
+    stt_model: 'saarika:v2.5',
+    tts_model: 'bulbul:v2',
+    voices: ['anushka', 'meera'],
+    default_voice: 'anushka',
+  },
+};
+/** Both carriers can call; Vobiz talks in real time. */
+const BOTH = {
+  ...SETUP,
+  crmCallSetup: { ...SETUP.crmCallSetup, providers: [carrier('TWILIO'), carrier('VOBIZ')] },
 };
 type Handler = (vars: Record<string, unknown>) => unknown;
 const serve = (overrides: Map<unknown, Handler> = new Map()) =>
@@ -36,6 +65,8 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
     const handler = overrides.get(doc);
     if (handler) return handler(vars);
     if (doc === docs.CrmAppAiCallSetupDocument) return SETUP;
+    // A CRM agent may not read the model list: the picker stays hidden.
+    if (doc === docs.CrmAppAiModelOptionsDocument) throw new Error('Access Denied');
     if (doc === docs.CrmAppStartAiCallDocument)
       return { startCrmAiCall: { ok: true, message: '', code: null, log_id: 'log1' } };
     if (doc === docs.CrmAppReconcileCallDocument)
@@ -101,6 +132,8 @@ describe('AiCallSheet', () => {
       prompt_id: 'p2',
       voice: 'karun',
       contact_name: 'Riya S',
+      provider: 'TWILIO',
+      ai_model: null,
     });
     const stage = within(screen.getByTestId('ai-call-stage'));
     expect(stage.getByText('+15550100')).toBeOnTheScreen();
@@ -134,11 +167,12 @@ describe('AiCallSheet', () => {
     expect(callsTo(docs.CrmAppReconcileCallDocument)).toHaveLength(checks);
   });
 
-  it('leaves the voice and the contact’s name to the server when there are none', async () => {
+  it('leaves the voice, the model and the contact’s name to the server when there are none', async () => {
     open({ ...LEAD, contactName: undefined });
     await pickAndStart();
     expect(callsTo(docs.CrmAppStartAiCallDocument)[0]?.[1]).toMatchObject({
       voice: null,
+      ai_model: null,
       contact_name: null,
     });
   });
@@ -164,17 +198,125 @@ describe('AiCallSheet', () => {
   });
 
   it('shows what Twilio is missing instead of an error when the call line is not set up', async () => {
-    refuse({
-      message: 'Twilio is not configured.',
-      code: 'TWILIO_NOT_CONFIGURED',
-      log_id: null,
-    });
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppAiCallSetupDocument,
+          () => ({
+            ...SETUP,
+            crmCallSetup: {
+              ...SETUP.crmCallSetup,
+              providers: [carrier('TWILIO', { missing: ['auth_token'] })],
+            },
+          }),
+        ],
+        [
+          docs.CrmAppStartAiCallDocument,
+          () => ({
+            startCrmAiCall: {
+              ok: false,
+              message: 'Twilio is not configured.',
+              code: 'TWILIO_NOT_CONFIGURED',
+              log_id: null,
+            },
+          }),
+        ],
+      ]),
+    );
     open();
     await pickAndStart();
     expect(screen.getByTestId('twilio-setup-notice')).toHaveTextContent(/Auth Token/);
     expect(screen.queryByTestId('ai-call-error')).toBeNull();
     fireEvent.press(screen.getByTestId('twilio-configure'));
     expect(mockNav.navigate).toHaveBeenCalledWith('TwilioSetup');
+  });
+
+  it('shows the Vobiz notice, with its own fields, when Vobiz refused the call', async () => {
+    refuse({ message: 'Vobiz is not configured.', code: 'VOBIZ_NOT_CONFIGURED', log_id: null });
+    open();
+    await pickAndStart();
+    expect(screen.getByTestId('carrier-setup-notice-VOBIZ')).toHaveTextContent(/Auth ID/);
+    fireEvent.press(screen.getByTestId('carrier-configure-VOBIZ'));
+    expect(mockNav.navigate).toHaveBeenCalledWith('TwilioSetup', { provider: 'VOBIZ' });
+  });
+
+  it('names the one carrier that can call, turn by turn, with the Servam voices', async () => {
+    open();
+    expect(await screen.findByTestId('ai-call-provider')).toHaveTextContent(/Twilio/);
+    expect(screen.queryByTestId('ai-call-provider-VOBIZ')).toBeNull();
+    expect(screen.getByText('Twilio AI calls answer one turn at a time.')).toBeOnTheScreen();
+    expect(screen.queryByTestId('ai-call-realtime')).toBeNull();
+    // Without the right to read the models, the call runs on the default one.
+    expect(screen.queryByTestId('ai-call-model')).toBeNull();
+  });
+
+  it('calls through Vobiz in real time, in the voices of the real-time model', async () => {
+    serve(new Map<unknown, Handler>([[docs.CrmAppAiCallSetupDocument, () => BOTH]]));
+    open();
+    fireEvent.press(await screen.findByTestId('ai-call-prompt-p1'));
+    fireEvent.press(screen.getByTestId('ai-call-voice-karun'));
+    fireEvent.press(screen.getByTestId('ai-call-provider-VOBIZ'));
+    expect(screen.getByTestId('ai-call-realtime')).toHaveTextContent('Real-time');
+    expect(screen.getByText(/listens and answers as the lead speaks/)).toBeOnTheScreen();
+    // The Servam list gives way to the real-time voices, and the voice picked before is cleared.
+    expect(screen.queryByTestId('ai-call-voice-karun')).toBeNull();
+    expect(screen.getByTestId('ai-call-voice-')).toHaveTextContent('Default (Anushka)');
+    expect(screen.getByTestId('ai-call-voice-')).toBeChecked();
+    fireEvent.press(screen.getByTestId('ai-call-voice-meera'));
+    await start();
+    expect(callsTo(docs.CrmAppStartAiCallDocument)[0]?.[1]).toMatchObject({
+      provider: 'VOBIZ',
+      voice: 'meera',
+      ai_model: null,
+    });
+    const stage = within(screen.getByTestId('ai-call-stage'));
+    expect(stage.getByText('+918071234567')).toBeOnTheScreen();
+    expect(stage.getByText('Real-time')).toBeOnTheScreen();
+  });
+
+  it('leaves the carrier to a server that names none', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppAiCallSetupDocument,
+          () => ({
+            ...SETUP,
+            crmCallSetup: { ...SETUP.crmCallSetup, provider: null, providers: [] },
+          }),
+        ],
+      ]),
+    );
+    open();
+    await pickAndStart();
+    expect(screen.queryByTestId('ai-call-provider')).toBeNull();
+    expect(callsTo(docs.CrmAppStartAiCallDocument)[0]?.[1]).toMatchObject({ provider: null });
+    // The stage falls back to the number the server calls from.
+    expect(within(screen.getByTestId('ai-call-stage')).getByText('+15550100')).toBeOnTheScreen();
+  });
+
+  it('lets an AI manager pick the model the agent thinks with', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppAiModelOptionsDocument,
+          () => ({
+            openAiModelOptions: {
+              default_model: 'gpt-6-mini',
+              options: [{ id: 'gpt-6-mini' }, { id: 'gpt-6-luna' }],
+            },
+          }),
+        ],
+      ]),
+    );
+    open();
+    const luna = await screen.findByTestId('ai-call-model-gpt-6-luna');
+    expect(screen.getByTestId('ai-call-model-none')).toHaveTextContent('Default (gpt-6-mini)');
+    fireEvent.press(screen.getByTestId('ai-call-prompt-p1'));
+    fireEvent.press(luna);
+    await start();
+    expect(callsTo(docs.CrmAppStartAiCallDocument)[0]?.[1]).toMatchObject({
+      ai_model: 'gpt-6-luna',
+    });
   });
 
   it('cannot call without any active Static Content, and closes', async () => {

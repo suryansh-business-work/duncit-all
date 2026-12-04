@@ -7,10 +7,11 @@ import type { CodegenConfig } from '@graphql-codegen/cli';
  */
 const config: CodegenConfig = {
   overwrite: true,
-  schema: [
-    '../../server/src/modules/**/*.schema.ts',
-    '../../server/src/microservices/**/*.schema.ts',
-  ],
+  // The server's schema as plain SDL, resolved by
+  // `scripts/verify-gql-schema.mjs --emit` (the `codegen` script runs it
+  // first): the type definitions interpolate shared field blocks, which the
+  // codegen file loader cannot read as text.
+  schema: '.codegen/server-schema.graphql',
   ignoreNoDocuments: true,
   generates: {
     './src/generated/graphql/': {

@@ -36,3 +36,8 @@ export {
   shellEarnMeetingLabels,
 } from './labels';
 export type { EarnMeetingLabels, EarnTranslate } from './labels';
+
+// The Host apply flow (category → that category's survey → Host Request) and
+// the survey building blocks mWeb's /survey/:kind gate shares with it — one MUI
+// implementation for mWeb's and the Partners portal's /host/apply.
+export * from './host-apply';

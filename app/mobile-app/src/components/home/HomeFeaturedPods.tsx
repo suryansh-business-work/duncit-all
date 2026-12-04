@@ -3,6 +3,8 @@ import type { HomePod } from '@/hooks/useHomeFeed';
 import { POD_CARD_RAIL_WIDTH, PodCard } from '@/components/home/PodCard';
 import { SeeAllCard } from '@/components/home/SeeAllCard';
 import { ScrollRail } from '@/components/ScrollRail';
+import { TrackedView, podExposure } from '@/components/clickstream';
+import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 
 interface HomeFeaturedPodsProps {
   pods: HomePod[];
@@ -17,11 +19,6 @@ interface HomeFeaturedPodsProps {
   onSeeAll: (startIndex?: number) => void;
   /** The category pill over each card's image (mock: "Sports"). */
   categoryLabelOf?: (pod: HomePod) => string | null;
-  /** Save state + toggle; omit to hide the save buttons (signed-out). */
-  savedOf?: (podDocId: string) => boolean;
-  /** True while THAT pod's toggle is in flight — its icon becomes a spinner. */
-  savingOf?: (podDocId: string) => boolean;
-  onToggleSave?: (podDocId: string) => void;
 }
 
 /** Horizontal strip of the soonest pods — RN port of mWeb's HomeFeaturedPods. */
@@ -32,26 +29,28 @@ export function HomeFeaturedPods({
   onOpenPod,
   onSeeAll,
   categoryLabelOf,
-  savedOf,
-  savingOf,
-  onToggleSave,
 }: Readonly<HomeFeaturedPodsProps>) {
+  const onRailScroll = useClickstreamScroll('home-featured-pods', true);
   if (pods.length === 0) return null;
 
   return (
-    <ScrollRail testID="home-featured-pods-scroll" gap={12} paddingHorizontal={16}>
+    <ScrollRail
+      testID="home-featured-pods-scroll"
+      gap={12}
+      paddingHorizontal={16}
+      onScrolled={onRailScroll}
+    >
       {pods.map((pod, index) => (
         <Reveal key={pod.id} index={index} scale>
-          <PodCard
-            pod={pod}
-            width={POD_CARD_RAIL_WIDTH}
-            showPlace={false}
-            onPress={() => onOpenPod(pod)}
-            categoryLabel={categoryLabelOf?.(pod)}
-            saved={savedOf?.(pod.id) ?? false}
-            saving={savingOf?.(pod.id) ?? false}
-            onToggleSave={onToggleSave ? () => onToggleSave(pod.id) : undefined}
-          />
+          <TrackedView {...podExposure('home-nearby', pod.id, index)}>
+            <PodCard
+              pod={pod}
+              width={POD_CARD_RAIL_WIDTH}
+              showPlace={false}
+              onPress={() => onOpenPod(pod)}
+              categoryLabel={categoryLabelOf?.(pod)}
+            />
+          </TrackedView>
         </Reveal>
       ))}
       {totalCount > pods.length ? (

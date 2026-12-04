@@ -1,4 +1,6 @@
 import { Linking } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
 import { partnerPortalUrl } from '@duncit/onboarding';
 import { isFoodMenuEditable } from '@duncit/utils';
@@ -7,16 +9,23 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useFoodMenu } from '@/hooks/useFoodMenu';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { FoodMenuForm } from './FoodMenuForm';
+import { FOOD_SETTINGS_PATH } from '../FoodDeskBits';
+import { FoodMenuForm, type FoodScreenPart } from './FoodMenuForm';
 
 /**
- * The selected venue's food menu: read with the menu's caps, then the form.
- * A venue still on its way to approval edits its menu in the venue form, a
- * Partner console page, which this links to.
+ * The selected venue's Food Menu or Food Settings: read with the menu's caps,
+ * then that half of the form. A venue still on its way to approval edits its
+ * food in the venue form, a Partner console page, which this links to; a venue
+ * that serves no food has no menu yet, and is pointed at Food Settings.
  */
-export function VenueFoodMenuBody({ venueId }: Readonly<{ venueId: string }>) {
+export function VenueFoodMenuBody({
+  venueId,
+  part,
+}: Readonly<{ venueId: string; part: FoodScreenPart }>) {
   const { t } = useTranslation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { venue, config, error, isLoading, refetch, replaceVenue } = useFoodMenu(venueId);
 
   if (isLoading && !venue) {
@@ -53,11 +62,23 @@ export function VenueFoodMenuBody({ venueId }: Readonly<{ venueId: string }>) {
           testID="food-menu-edit-venue"
           label={t('venueFoodOwner.common.editVenue')}
           variant="ghost"
-          onPress={() =>
-            fireAndForget(
-              Linking.openURL(partnerPortalUrl(`/register-venue/${venue.id}?selectedtab=food`)),
-            )
-          }
+          onPress={() => fireAndForget(Linking.openURL(partnerPortalUrl(FOOD_SETTINGS_PATH)))}
+        />
+      </SurfaceCard>
+    );
+  }
+
+  if (part === 'menu' && !venue.offers_food) {
+    return (
+      <SurfaceCard gap={12} testID="food-menu-food-off">
+        <Text role="status" fontSize={14} color="$muted">
+          {t('venueFoodOwner.menu.foodOff')}
+        </Text>
+        <DuncitButton
+          testID="food-menu-open-settings"
+          label={t('venueFoodOwner.menu.openFoodSettings')}
+          variant="ghost"
+          onPress={() => navigation.navigate('VenueFoodSettings')}
         />
       </SurfaceCard>
     );
@@ -65,7 +86,13 @@ export function VenueFoodMenuBody({ venueId }: Readonly<{ venueId: string }>) {
 
   return (
     <YStack>
-      <FoodMenuForm key={venue.id} venue={venue} config={config} onSaved={replaceVenue} />
+      <FoodMenuForm
+        key={venue.id}
+        venue={venue}
+        config={config}
+        part={part}
+        onSaved={replaceVenue}
+      />
     </YStack>
   );
 }

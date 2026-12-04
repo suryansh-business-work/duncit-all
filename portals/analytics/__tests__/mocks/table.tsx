@@ -13,6 +13,11 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
  */
 export { clientTableFetch } from '../../../../packages/table/src/clientFetch';
 export { actionsColumn } from '../../../../packages/table/src/cells/actionsColumn';
+// Column builders and the Apollo bridge are the REAL ones too: plain functions with no grid behind them.
+export { EM_DASH } from '../../../../packages/table/src/cells/shared';
+export { dateColumn } from '../../../../packages/table/src/cells/dateColumn';
+export { rowMenuColumn } from '../../../../packages/table/src/cells/rowMenuColumn';
+export { makeApolloTableFetch, useApolloTableFetch } from '../../../../packages/table/src/apolloFetch';
 
 interface MockColumn {
   field: string;

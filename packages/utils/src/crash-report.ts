@@ -9,6 +9,14 @@
 /** Marker every boundary log carries, and the Tech portal filters on. */
 export const BOUNDARY_LOG_COMPONENT = 'errorBoundary';
 
+/**
+ * Marker on errors no boundary caught: a window `error` / `unhandledrejection`
+ * on the web, React Native's global handler or a stray promise rejection on a
+ * phone. The Runtime Health dashboard counts these with the boundary rows; a
+ * row whose `data.fatal` is true is a crash.
+ */
+export const GLOBAL_ERROR_COMPONENT = 'globalError';
+
 /** A crash the boundary caught, or the person pressing Report an Issue on it. */
 export type BoundaryEvent = 'CAUGHT' | 'REPORTED';
 

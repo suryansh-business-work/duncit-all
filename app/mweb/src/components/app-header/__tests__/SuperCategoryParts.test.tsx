@@ -40,6 +40,12 @@ describe('SuperCategoryTabs', () => {
     expect(screen.getByTestId('super-cat-tabs-skeleton')).toBeInTheDocument();
   });
 
+  it('draws the compact 44px switch', () => {
+    tabs('/');
+    const track = screen.getByTestId('super-cat-you').parentElement;
+    expect(track).toHaveStyle({ height: '44px' });
+  });
+
   it('renders nothing for no categories once loaded', () => {
     tabs('/', { superCats: [] });
     expect(screen.queryByTestId('super-cat-tabs')).not.toBeInTheDocument();
@@ -52,6 +58,12 @@ describe('SuperCategoryTabs', () => {
     expect(screen.getByTestId('super-cat-pet').querySelector('img')).toHaveAttribute('src', 'https://img/pet.png');
     fireEvent.click(screen.getByTestId('super-cat-pet'));
     expect(onChange).toHaveBeenCalledWith('pet');
+  });
+
+  it('draws people for a category with no icon, and a paw for a pet one, as native does', () => {
+    tabs('/', { superCats: [CATS[0], { ...CATS[1], slug: 'for-your-pet', icon: '' }] });
+    expect(screen.getByTestId('super-cat-you').querySelector('[data-testid="GroupsRoundedIcon"]')).not.toBeNull();
+    expect(screen.getByTestId('super-cat-for-your-pet').querySelector('[data-testid="PetsRoundedIcon"]')).not.toBeNull();
   });
 });
 

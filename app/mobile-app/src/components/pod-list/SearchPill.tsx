@@ -52,7 +52,9 @@ export function SearchPill({
         aria-label={ariaLabel}
         flex={1}
         unstyled
+        // Tamagui's native Input reads `autoFocusNative` and drops the web-only `autoFocus`.
         autoFocus={autoFocus}
+        autoFocusNative={autoFocus}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}

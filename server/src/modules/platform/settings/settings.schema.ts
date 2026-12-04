@@ -185,6 +185,8 @@ export const settingsTypeDefs = gql`
     remotion_license_key: String!
     "The server behind the Duncit CRM app's demo workspace (sample data only, for app store reviewers); blank when there is none, and the app then offers no demo workspace."
     crm_demo_server_url: String!
+    "This environment's Partner app origin (partners-app.duncit.com on production), no trailing slash. mWeb and the native app open Partner-only pages here, so staging never sends a partner to production."
+    partners_url: String!
   }
 
   input UpdateAppSettingsInput {
@@ -285,6 +287,14 @@ export const settingsTypeDefs = gql`
     is_system: Boolean!
     created_at: String
     updated_at: String
+  }
+
+  "A partner studio whose Studio options each have a feature flag (Brand Studio is ECOMM)."
+  enum StudioFlagStudio {
+    VENUE
+    HOST
+    ECOMM
+    CLUB
   }
 
   type PublicFeatureFlag {
@@ -397,6 +407,13 @@ export const settingsTypeDefs = gql`
     SERVER
   }
 
+  "The mode members see before they choose one: fixed light, fixed dark, or follow the device."
+  enum ColorModeDefault {
+    LIGHT
+    DARK
+    SYSTEM
+  }
+
   """
   One colour mode of the app theme, key for key the same as @duncit/auth-tokens'
   ModeColors. Values are CSS colour strings (#hex or rgb/rgba); blank keeps the
@@ -490,6 +507,10 @@ export const settingsTypeDefs = gql`
     "Privacy Policy page the sign-in / sign-up screens link to (never blank)."
     privacy_url: String!
     home_all_vibe_icon_url: String!
+    "The All tab's icon in dark mode and while the tab is selected; blank = use home_all_vibe_icon_url (the light-mode one)."
+    home_all_vibe_icon_dark_url: String!
+    "The All tab's one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use home_all_vibe_icon_url."
+    home_all_vibe_line_icon_url: String! @deprecated(reason: "Use home_all_vibe_icon_url (light mode) and home_all_vibe_icon_dark_url (dark mode).")
     "Icon placement + size for the home All tab (null means the default TOP 40x40 look)."
     home_all_vibe_icon_layout: CategoryIconLayout
     "When true, the home vibe tabber shows every category (even ones with no pods); false shows only categories that have pods."
@@ -512,6 +533,16 @@ export const settingsTypeDefs = gql`
     theme_tokens_light: ThemeModeTokens!
     "Dark-mode colour tokens; a blank token keeps the app's bundled value."
     theme_tokens_dark: ThemeModeTokens!
+    "The colour theme members see before choosing in Sidebar → Appearance (violet, duncitRed, coral, saffron, emerald, teal, ocean, indigo, berry)."
+    default_color_theme: String!
+    "The mode members see before choosing in Sidebar → Appearance."
+    default_color_mode: ColorModeDefault!
+    "The colour themes the picker offers, in catalogue order; empty offers every theme. The default theme is always offered."
+    enabled_color_themes: [String!]!
+    "Picture on the home 'Host your own pod' card (mWeb + member app); blank shows the card without one."
+    home_host_cta_image_url: String!
+    "Map picture behind the home 'Discover pods near you' card (mWeb + member app); blank shows the plain card."
+    home_discover_card_image_url: String!
     "Global Pod Shop top slider — admin-managed image/video media (products portal)."
     pod_shop_slider: [PodShopSliderMedia!]!
     "Festive icon windows; the app clock picks which one is active."
@@ -566,6 +597,8 @@ export const settingsTypeDefs = gql`
     terms_url: String
     privacy_url: String
     home_all_vibe_icon_url: String
+    home_all_vibe_icon_dark_url: String
+    home_all_vibe_line_icon_url: String
     home_all_vibe_icon_layout: CategoryIconLayoutInput
     home_show_all_vibe_categories: Boolean
     home_vibe_heading: String
@@ -576,6 +609,14 @@ export const settingsTypeDefs = gql`
     theme_token_source: ThemeTokenSource
     theme_tokens_light: ThemeModeTokensInput
     theme_tokens_dark: ThemeModeTokensInput
+    "A theme id from the catalogue; blank resets to violet."
+    default_color_theme: String
+    "Null resets to DARK."
+    default_color_mode: ColorModeDefault
+    "Theme ids to offer; an empty list offers every theme. An unknown id is refused."
+    enabled_color_themes: [String!]
+    home_host_cta_image_url: String
+    home_discover_card_image_url: String
   }
 
   extend type Query {
@@ -586,6 +627,12 @@ export const settingsTypeDefs = gql`
     featureFlagsTable(query: TableQueryInput): FeatureFlagTablePage!
     featureFlag(key: String!): FeatureFlag
     publicFeatureFlags: [PublicFeatureFlag!]!
+    """
+    One studio's option flags in Studio menu order: each shows or hides that
+    option in the Partner app, mobile web and the mobile app. Read from the
+    studio's staff console (Venues, Hosts, Club Admins, Products) and Tech.
+    """
+    studioOptionFlags(studio: StudioFlagStudio!): [FeatureFlag!]!
     branding: Branding!
     appVersionInfo: AppVersionInfo!
   }
@@ -599,6 +646,12 @@ export const settingsTypeDefs = gql`
     ): FeatureFlag!
     setFeatureFlag(flag_id: ID!, enabled: Boolean!): FeatureFlag!
     deleteFeatureFlag(flag_id: ID!): Boolean!
+    """
+    Show (enabled true) or hide (false) one Studio option in the Partner app,
+    mobile web and the mobile app. The key must be one of this studio's option
+    flags (studioOptionFlags); any other key is refused.
+    """
+    setStudioOptionFlag(studio: StudioFlagStudio!, key: String!, enabled: Boolean!): FeatureFlag!
 
     """
     Restore flags from an exported JSON file, matching on key: a key this

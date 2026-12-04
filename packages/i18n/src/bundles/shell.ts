@@ -55,6 +55,29 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       },
     },
     /**
+     * Studio Options (@duncit/shell StudioOptionFlagsPage): the Venues, Hosts,
+     * Club Admins and Products consoles show or hide each option of their
+     * studio in the Partner app, mobile web and the mobile app.
+     */
+    studioFlags: {
+      title: 'Studio Options',
+      subtitleVenue: 'Show or hide each Venue Studio option for every venue owner, in the Partner app, mobile web and the mobile app.',
+      subtitleHost: 'Show or hide each Host Studio option for every host, in the Partner app, mobile web and the mobile app.',
+      subtitleBrand: 'Show or hide each Brand Studio option for every brand partner, in the Partner app, mobile web and the mobile app.',
+      subtitleClub: 'Show or hide each Club Admin Studio option for every club admin, in the Partner app, mobile web and the mobile app.',
+      flagKey: 'Feature flag: {key}',
+      hidden: 'Hidden',
+      notCreated: 'Not created on this server yet',
+      switchLabel: 'Show {option}',
+      hideTitle: 'Hide {option}?',
+      hideMessage: 'Partners will no longer see {option} in the Partner app, mobile web or the mobile app until you show it again.',
+      hide: 'Hide',
+      nowHidden: '{option} is hidden.',
+      nowShown: '{option} is shown.',
+      saveFailed: '{option} could not be saved. Try again.',
+      loadFailed: 'The Studio options could not be loaded.',
+    },
+    /**
      * A venue's or a host's banner kit (@duncit/shell BannerKitPanel) — what
      * their pod banners are made from — wherever it is edited: the Partners
      * console, the Venues and Hosts consoles and Onboarding.
@@ -640,6 +663,16 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         promoTitle: 'Every workflow, one console',
         promoText: 'Build a job once, let it run on time, approve what matters and teach it what to do better.',
       },
+      agents: {
+        tagline: 'Duncit bots and automations, in one place.',
+        promoTitle: 'Every bot, one console',
+        promoText: 'The home of Duncit’s bots: club WhatsApp rules, their runs and their health.',
+      },
+      engagement: {
+        tagline: 'Duncit engagement, in one place.',
+        promoTitle: 'All engagement, one console',
+        promoText: 'The home of Duncit engagement. Its first screens are on the way.',
+      },
       intel: {
         tagline: 'Internal Business Intelligence — your company’s knowledge, connected in one place.',
         promoTitle: 'Ask anything about Duncit',
@@ -688,6 +721,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       apps: 'Apps',
       openApps: 'open apps',
       toggleColorMode: 'toggle color mode',
+      appearance: 'Appearance',
       goHome: 'Go to home',
       searchMenu: 'Search menu…',
       collapseNav: 'Minimise the menu',
@@ -903,6 +937,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       productFunnels: 'Funnels',
       productRetention: 'Retention',
       productSessions: 'Sessions',
+      productTimeSpent: 'Time Spent',
       productUsers: 'User Analytics',
       productEvents: 'Events Explorer',
       analyticsMails: 'Analytics Mails',
@@ -947,6 +982,12 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       calculators: 'Calculators',
       calendar: 'Calendar',
       callbackRequests: 'Callback Requests',
+      // Communications › Calls: every CRM call through Twilio or Vobiz.
+      calls: 'Calls',
+      callLogs: 'All Calls',
+      callEvents: 'Event Log',
+      callSettings: 'Carrier Settings',
+      vobizAccount: 'Vobiz Account',
       campaigns: 'Campaigns',
       // Marketing › Campaigns: one entry per channel, then how they run.
       campaignSettings: 'Campaign Settings',
@@ -1003,6 +1044,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       clubSlotRequests: 'Requests for Club Admins',
       clubSettings: 'Club Settings',
       eventRequests: 'Event Requests',
+      // Venues, Hosts, Club Admins and Products: show or hide each Studio option.
+      studioOptions: 'Studio Options',
       venueKit: 'Venue Kit',
       solutions: 'Solutions',
       coinSettings: 'Coin Settings',
@@ -1284,6 +1327,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       sosAlerts: 'SOS Alerts',
       startupDashboard: 'Startup Dashboard',
       statusReports: 'Status Reports',
+      runtimeHealth: 'Runtime Health',
       storeListing: 'Store Listing',
       releases: 'Releases',
       stressTesting: 'Stress Testing',
@@ -1335,6 +1379,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       workflowSettings: 'Workflows Setting',
       workflows: 'Workflows',
       whatsappLeadGenerator: 'WhatsApp Lead Generator',
+      whatsappGroups: 'WhatsApp Groups',
       emailVerifier: 'Email Verifier',
       leadResearch: 'Lead Research',
       leadQualityAnalytics: 'Quality Analytics',
@@ -2627,6 +2672,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         intel: 'Duncit Intel',
         uploads: 'Uploads',
         workflows: 'Workflows',
+        agents: 'Agents',
+        engagement: 'Engagement',
       },
       header: {
         back: 'Back to coworkers',

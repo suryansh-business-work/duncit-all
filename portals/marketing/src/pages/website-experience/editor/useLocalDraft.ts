@@ -46,9 +46,11 @@ export function useLocalDraft<V>({ id, version, values, dirty }: Readonly<Args<V
   const json = dirty ? JSON.stringify(values) : '';
   const settled = useDebouncedValue(json, AUTOSAVE_MS);
 
+  // `settled` lags a second behind: right after a save the work is clean and the
+  // version moves on, so the old text must not be written back under the new version.
   useEffect(() => {
-    if (settled) write(id, { version, saved_at: new Date().toISOString(), values: parseJson<unknown>(settled, null) });
-  }, [id, settled, version]);
+    if (settled && dirty) write(id, { version, saved_at: new Date().toISOString(), values: parseJson<unknown>(settled, null) });
+  }, [id, settled, version, dirty]);
 
   const forget = useCallback(() => {
     write(id, null);

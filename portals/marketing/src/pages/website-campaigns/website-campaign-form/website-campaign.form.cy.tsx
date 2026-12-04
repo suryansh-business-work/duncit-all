@@ -49,10 +49,10 @@ describe('a campaign', () => {
   });
 
   it('needs something its goal can measure', () => {
-    expect(wrong(values({ goal: 'LEAD' }))).toEqual(['goal: The goal is a lead, and nothing in this campaign has a form.']);
+    expect(wrong(values({ goal: 'LEAD' }))).toEqual(['goal: A lead is counted when a form is sent: add a Lead form in the Content step, or pick another goal.']);
     expect(wrong(values({ goal: 'LEAD' }), false)).toEqual([]);
     const noButton = { ...bar(), values: { ...bar().values, cta_label: '', cta_url: '' } };
-    expect(wrong(values({ components: [noButton] }))).toEqual(['goal: The goal is a press on a button, and nothing in this campaign has one.']);
+    expect(wrong(values({ components: [noButton] }))).toEqual(['goal: A press is counted only on a button: give a component Button text and a Button link in the Content step, or pick another goal.']);
     // A link that is hidden is none.
     expect(wrong(values({ components: [{ ...noButton, values: { ...noButton.values, cta_url: '/pods' } }] }))).toHaveLength(1);
     const form = newComponent(defOf('LEAD_FORM'), [MAIN_SITE]);

@@ -1,14 +1,19 @@
 /** Getting a recording onto disk: only from where Duncit keeps it, never more than the limit, nothing left behind. */
 jest.mock('@modules/platform/uploadedFile/uploadedFile.model', () => ({ MediaFileModel: { findOne: jest.fn() } }));
 jest.mock('@modules/platform/upload/privateMedia', () => ({ signedPrivateUrl: jest.fn() }));
-jest.mock('@modules/platform/upload/vpsMediaStore', () => ({ vpsPathFromFileId: jest.fn(), vpsPathFromUrl: jest.fn() }));
+jest.mock('@modules/platform/upload/vpsMediaStore', () => ({
+  vpsPathFromFileId: jest.fn(),
+  vpsPathFromUrl: jest.fn(),
+  vpsPrivateNameFromFileId: jest.fn(),
+  vpsPrivatePath: jest.fn(),
+}));
 
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { MediaFileModel } from '@modules/platform/uploadedFile/uploadedFile.model';
 import { signedPrivateUrl } from '@modules/platform/upload/privateMedia';
-import { vpsPathFromFileId, vpsPathFromUrl } from '@modules/platform/upload/vpsMediaStore';
+import { vpsPathFromFileId, vpsPathFromUrl, vpsPrivateNameFromFileId, vpsPrivatePath } from '@modules/platform/upload/vpsMediaStore';
 import { fetchLimited, newSpoolPath, registerMediaLoader, spoolMedia, sweepSpool } from '../../media/speech.media';
 import { SpeechFailure } from '../../speech.types';
 
@@ -176,6 +181,25 @@ describe('an upload', () => {
     uploadIs(doc({ url: 'https://example.com/a.mp3' }));
     await expect(spool()).rejects.toMatchObject({ message: expect.stringContaining('not read from') });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('a recording in the private store', () => {
+  const spool = (value: string) => spoolMedia({ kind: 'PRIVATE_FILE', value }, MB);
+
+  it('is copied straight off disk by its private id, named and typed from its file', async () => {
+    const kept = path.join(dir, 'crm-call-1.mp3');
+    await fs.writeFile(kept, 'audio');
+    (vpsPrivateNameFromFileId as jest.Mock).mockReturnValue('crm-call-1.mp3');
+    (vpsPrivatePath as jest.Mock).mockReturnValue(kept);
+    expect(await spool('vps-private:crm-call-1.mp3')).toMatchObject({ fileName: 'crm-call-1.mp3', mimeType: 'audio/mpeg', sizeBytes: 5 });
+    expect(vpsPrivateNameFromFileId).toHaveBeenCalledWith('vps-private:crm-call-1.mp3');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('refuses an id that is not in the private store', async () => {
+    (vpsPrivateNameFromFileId as jest.Mock).mockReturnValue(null);
+    await expect(spool('vps:public.mp3')).rejects.toMatchObject({ code: 'MEDIA_UNAVAILABLE', message: 'That recording is not in the private store.' });
   });
 });
 

@@ -5,8 +5,10 @@
  * back headers, query guard trio and the debounced-value hook that every
  * portal used to hand-roll.
  */
-export { StatCard, usageColor } from './stat-card';
-export type { StatCardBarColor, StatCardIconBox, StatCardLayout, StatCardProps } from './stat-card';
+export { SeeMoreFold, StatCard, usageColor } from './stat-card';
+export { PayoutBreakdownRow } from './payout-row';
+export type { PayoutBreakdownRowProps, PayoutRowLine } from './payout-row';
+export type { SeeMoreFoldProps, StatCardBarColor, StatCardIconBox, StatCardLayout, StatCardProps } from './stat-card';
 export { STATUS_CHIP_COLORS, StatusChip } from './StatusChip';
 export type { StatusChipColor, StatusChipProps, StatusColorMap } from './StatusChip';
 export { ChipList } from './ChipList';
@@ -72,6 +74,13 @@ export { VenueBillSummary } from './finance-waterfall';
 export type { VenueBillSummaryProps } from './finance-waterfall';
 export type { PodFinanceWaterfall, WaterfallLine, WaterfallTranslate } from './finance-waterfall';
 export { fallbackT } from './i18n/useTranslation';
+export { ColorModeChoice, ColorThemeSwatches } from './appearance';
+export type {
+  ColorModeChoiceProps,
+  ColorModeChoiceValue,
+  ColorThemeSwatch,
+  ColorThemeSwatchesProps,
+} from './appearance';
 export { SpotsStepper, buildSpotsLabels, mwebSpotsLabels, shellSpotsLabels } from './spots';
 export type { SpotsStepperLabels, SpotsStepperProps, SpotsTranslate } from './spots';
 export { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from './cart-control';
@@ -114,3 +123,5 @@ export type {
   PortalTourProps,
   PortalTourStep,
 } from './guide';
+export { DictationBar, useDictation } from './dictation';
+export type { DictationBarLabels, DictationBarProps, DictationRefusal } from './dictation';

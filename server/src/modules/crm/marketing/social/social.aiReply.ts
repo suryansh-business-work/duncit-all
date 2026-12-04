@@ -276,4 +276,4 @@ export const aiRepliesToday = (conversationId: string): Promise<number> =>
     kind: 'AI_CHAT',
     status: { $in: CAPPED_STATUSES },
     created_at: { $gte: new Date(Date.now() - DAY_MS) },
-  });
+  }).exec();

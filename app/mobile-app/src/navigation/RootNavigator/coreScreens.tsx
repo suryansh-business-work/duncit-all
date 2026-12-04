@@ -12,11 +12,15 @@ import { ChatWithUsScreen } from '@/screens/ChatWithUsScreen';
 import { ClubAdminDashboardScreen } from '@/screens/ClubAdminDashboardScreen';
 import { ClubAutoPodsScreen } from '@/screens/ClubAutoPodsScreen';
 import { ClubEditScreen } from '@/screens/ClubEditScreen';
+import { ClubHostDetailScreen } from '@/screens/ClubHostDetailScreen';
+import { ClubHostsScreen } from '@/screens/ClubHostsScreen';
 import { ClubManageScreen } from '@/screens/ClubManageScreen';
 import { ClubPodDetailsScreen } from '@/screens/ClubPodDetailsScreen';
 import { ClubPodEditorScreen } from '@/screens/ClubPodEditorScreen';
+import { ClubAutoPodEditorScreen } from '@/screens/ClubAutoPodEditorScreen';
 import { ClubPodMonitoringScreen } from '@/screens/ClubPodMonitoringScreen';
 import { ClubPodsScreen } from '@/screens/ClubPodsScreen';
+import { ClubWhatsappScreen } from '@/screens/ClubWhatsappScreen';
 import { CommPreferenceScreen } from '@/screens/CommPreferenceScreen';
 import { ContactsScreen } from '@/screens/ContactsScreen';
 import { CreatePodScreen } from '@/screens/CreatePodScreen';
@@ -85,6 +89,7 @@ import {
   VenueFoodDashboardScreen,
   VenueFoodMenuScreen,
   VenueFoodOrdersScreen,
+  VenueFoodSettingsScreen,
 } from '@/screens/VenueFoodDeskScreens';
 import { withProductGate } from '@/navigation/withProductGate';
 import { Stack } from './stack';
@@ -160,8 +165,12 @@ export function renderCoreScreens() {
       <Stack.Screen name="ClubPods" component={ClubPodsScreen} />
       <Stack.Screen name="ClubPodEditor" component={ClubPodEditorScreen} />
       <Stack.Screen name="ClubPodEdit" component={ClubPodEditorScreen} />
+      <Stack.Screen name="ClubAutoPodEditor" component={ClubAutoPodEditorScreen} />
       <Stack.Screen name="ClubPodDetails" component={ClubPodDetailsScreen} />
       <Stack.Screen name="ClubEdit" component={ClubEditScreen} />
+      <Stack.Screen name="ClubWhatsapp" component={ClubWhatsappScreen} />
+      <Stack.Screen name="ClubHosts" component={ClubHostsScreen} />
+      <Stack.Screen name="ClubHostDetail" component={ClubHostDetailScreen} />
       <Stack.Screen name="ProductsManage" component={GatedProductsManageScreen} />
       <Stack.Screen name="VenueOptions" component={VenueOptionsScreen} />
       <Stack.Screen name="HostOptions" component={HostOptionsScreen} />
@@ -176,6 +185,7 @@ export function renderCoreScreens() {
       <Stack.Screen name="VenueChats" component={VenueChatsScreen} />
       <Stack.Screen name="VenueFoodDashboard" component={VenueFoodDashboardScreen} />
       <Stack.Screen name="VenueFoodMenu" component={VenueFoodMenuScreen} />
+      <Stack.Screen name="VenueFoodSettings" component={VenueFoodSettingsScreen} />
       <Stack.Screen name="VenueFoodOrders" component={VenueFoodOrdersScreen} />
       <Stack.Screen name="VenueFoodCoupons" component={VenueFoodCouponsScreen} />
       <Stack.Screen name="VenueRentedItems" component={VenueRentedItemsScreen} />

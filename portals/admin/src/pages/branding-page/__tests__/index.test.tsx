@@ -57,6 +57,7 @@ const branding = {
   privacy_url: '',
   app_min_supported_version: '1.50.0',
   home_all_vibe_icon_url: '',
+  home_all_vibe_icon_dark_url: '',
   home_all_vibe_icon_layout: null,
   home_show_all_vibe_categories: true,
   home_vibe_heading: 'Pick your vibe',

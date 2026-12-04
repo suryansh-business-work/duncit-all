@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { setPartnerPortalOrigin } from '@duncit/onboarding';
 
 import { config } from '@/constants/config';
 import { PublicClientConfigDocument } from '@/graphql/config';
@@ -52,6 +53,7 @@ export const useConfigStore = create<ConfigState>((set) => ({
         appleServicesId: c.apple_services_id?.trim() || prev.appleServicesId,
         appleRelayUrl: c.apple_relay_url?.trim() || prev.appleRelayUrl,
       }));
+      setPartnerPortalOrigin(c.partners_url);
     } catch {
       // Server unreachable — keep the env fallback.
     }

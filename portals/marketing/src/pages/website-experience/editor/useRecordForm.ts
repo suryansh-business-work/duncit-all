@@ -29,6 +29,8 @@ export interface RecordForm<V extends ExperienceFormValues> {
 const LISTS: ReadonlySet<string> = new Set(['components', 'variants']);
 const rootOf = (list: string): string => `${list}.root`;
 const errorPath = (path: string): string => (LISTS.has(path) ? rootOf(path) : path);
+/** What is judged on a list as a whole besides its root: a campaign's goal is met, or not, by its components. */
+const JUDGED_ON: Readonly<Record<string, readonly string[]>> = { components: ['goal'] };
 
 /** The editor's form, held to the registry: everything visitors need, unless a draft is being kept. */
 export function useRecordForm<V extends ExperienceFormValues>({ registry, initial, schema }: Readonly<Args<V>>): RecordForm<V> {
@@ -43,8 +45,11 @@ export function useRecordForm<V extends ExperienceFormValues>({ registry, initia
       subscribe({
         formState: { values: true },
         callback: ({ name = '' }) => {
-          const root = rootOf(name.split('.')[0]) as FieldPath<V>;
-          if (getFieldState(root).error) clearErrors(root);
+          const list = name.split('.')[0];
+          const stale = [rootOf(list), ...(JUDGED_ON[list] ?? [])] as FieldPath<V>[];
+          stale.forEach((path) => {
+            if (getFieldState(path).error) clearErrors(path);
+          });
         },
       }),
     [clearErrors, getFieldState, subscribe],

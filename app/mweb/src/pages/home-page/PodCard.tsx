@@ -3,42 +3,44 @@ import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
 import PodCardMedia from './PodCardMedia';
 import PodCardInfo from './PodCardInfo';
-import { PodCategoryPill, PodDatePill, PodSaveButton } from './PodCardOverlays';
+import PodCardRowInfo from './PodCardRowInfo';
+import { PodCategoryPill, PodDatePill } from './PodCardOverlays';
 import { podPhase, podSeatsTaken } from '@duncit/utils';
 import { formatDateTime } from '../../utils/dateFormat';
+import { UI } from '../../components/ui-standard';
 
 /** Every pod card's footprint — the same numbers native's PodCard draws (rule
  * 27). The height is fixed so a rail's cards line up whatever their text. */
 const CARD_WIDTH = 268;
 const CARD_HEIGHT = 240;
+/** The row layout (a club's "Upcoming at" card): one wide card a screen across, the image on the left. */
+const ROW_WIDTH = 'min(340px, calc(100vw - 48px))';
+const ROW_HEIGHT = 136;
 
 /**
- * The event card: a white card with the pod's image on top (the date pill and
- * the save button over it, the category at its foot), then who is coming, the
- * title with the price beside it, and the host/place line. The whole card
- * opens the pod.
+ * The event card. Stacked (the rails): the pod's photo on top with the full
+ * date at its top-left and the category at its foot, then who is coming, the
+ * title with the price beside it, and the host/place line. Row (a club's
+ * "Upcoming at" card): the photo on the left carrying only the category, and
+ * beside it the title, the full date, the host and the price. Saving a pod is
+ * on its details page, not on a list card. The whole card opens the pod.
  */
 export default function PodCard({
   pod,
   onOpen,
   hostName,
   categoryLabel,
-  saved,
-  saving,
-  onToggleSave,
   showPlace = true,
+  layout = 'stacked',
 }: Readonly<{
   pod: any;
   onOpen: () => void;
   hostName?: string | null;
   /** The pod's club's category name — the pill over the image. */
   categoryLabel?: string | null;
-  /** Save state; omit both to hide the button (e.g. signed-out rails). */
-  saved?: boolean;
-  /** The toggle is in flight for THIS pod — the icon becomes a spinner. */
-  saving?: boolean;
-  onToggleSave?: () => void;
   showPlace?: boolean;
+  /** `row`: the image on the left and the text beside it (the design standard's club card). */
+  layout?: 'stacked' | 'row';
 }>) {
   const isFree = pod.pod_type === 'FREE';
   const { format } = usePricing();
@@ -64,9 +66,10 @@ export default function PodCard({
   const priceText = isFree ? t('mweb.slots.free') : format(pod.pod_amount);
   // One spoken name for the whole card, title first (2.5.3).
   const cardLabel = [pod.pod_title, dateText, priceText, spotsText].join(', ');
+  const row = layout === 'row';
+  const subText = [hostText, placeText].filter(Boolean).join(' · ');
+  const testIdPrefix = `pod-card-${pod.pod_id}`;
 
-  // The save button is a SIBLING of the card button, laid over the image
-  // corner: a button nested inside role=button is unreachable (4.1.2).
   return (
     <Box
       sx={{
@@ -78,7 +81,7 @@ export default function PodCard({
       }}
     >
       <Card
-        data-testid={`pod-card-${pod.pod_id}`}
+        data-testid={testIdPrefix}
         onClick={onOpen}
         role="button"
         tabIndex={0}
@@ -94,19 +97,21 @@ export default function PodCard({
           // profile's Joined Pods on a small phone) shrinks it instead of
           // pushing it past the screen edge. A rail's wrapper never shrinks
           // (flex 0 0 auto), so rail cards keep the full width.
-          width: CARD_WIDTH,
+          width: row ? ROW_WIDTH : CARD_WIDTH,
           maxWidth: '100%',
-          height: CARD_HEIGHT,
+          height: row ? ROW_HEIGHT : CARD_HEIGHT,
           p: 1,
+          gap: row ? UI.innerGap : 0,
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: row ? 'row' : 'column',
           cursor: 'pointer',
         }}
       >
         <Box
+          data-testid={`${testIdPrefix}-photo`}
           sx={{
             position: 'relative',
-            flex: 1,
+            flex: row ? '0 0 42%' : 1,
             minHeight: 0,
             borderRadius: '18px',
             overflow: 'hidden',
@@ -114,29 +119,34 @@ export default function PodCard({
           }}
         >
           <PodCardMedia media={pod.pod_images_and_videos?.[0]} title={pod.pod_title} />
-          <PodDatePill text={dateText} />
+          {/* A row card's date is a line of its own beside the photo, so the photo carries only the category. */}
+          {!row && <PodDatePill text={dateText} />}
           {categoryLabel && <PodCategoryPill label={categoryLabel} />}
         </Box>
-        <PodCardInfo
-          title={pod.pod_title}
-          price={priceText}
-          joiningText={joiningText}
-          spotsText={spotsText}
-          expired={expired}
-          subText={[hostText, placeText].filter(Boolean).join(' · ')}
-          locality={pod.locality}
-          testIdPrefix={`pod-card-${pod.pod_id}`}
-        />
+        {row ? (
+          <PodCardRowInfo
+            title={pod.pod_title}
+            price={priceText}
+            dateText={dateText}
+            joiningText={joiningText}
+            spotsText={spotsText}
+            expired={expired}
+            subText={subText}
+            testIdPrefix={testIdPrefix}
+          />
+        ) : (
+          <PodCardInfo
+            title={pod.pod_title}
+            price={priceText}
+            joiningText={joiningText}
+            spotsText={spotsText}
+            expired={expired}
+            subText={subText}
+            locality={pod.locality}
+            testIdPrefix={testIdPrefix}
+          />
+        )}
       </Card>
-      {onToggleSave && (
-        <PodSaveButton
-          podId={pod.pod_id}
-          saved={saved}
-          saving={saving}
-          label={saved ? t('mweb.home.savedPod') : t('mweb.home.savePod')}
-          onToggle={onToggleSave}
-        />
-      )}
     </Box>
   );
 }

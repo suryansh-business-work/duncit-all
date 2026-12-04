@@ -4,11 +4,15 @@ import cjsTokens from '../tokens.cjs';
 import esmTokens, {
   auth,
   brand,
+  colorThemeDefaults,
+  colorThemes,
   dark,
   light,
   neutral,
+  layout,
   radii,
   semantic,
+  spacing,
   surface,
   typography,
 } from '../tokens.mjs';
@@ -25,27 +29,40 @@ describe('@duncit/auth-tokens ESM view (tokens.mjs)', () => {
     expect(surface).toBe(raw.surface);
     expect(light).toBe(raw.light);
     expect(dark).toBe(raw.dark);
+    expect(colorThemes).toBe(raw.colorThemes);
+    expect(colorThemeDefaults).toBe(raw.colorThemeDefaults);
     expect(auth).toBe(raw.auth);
     expect(radii).toBe(raw.radii);
     expect(typography).toBe(raw.typography);
+    expect(spacing).toBe(raw.spacing);
+    expect(layout).toBe(raw.layout);
+  });
+
+  it('holds the Studio layout rules: an 8pt grid, 56 menu rows, 36 chips 8 apart, a 12 font floor', () => {
+    expect([spacing.xs, spacing.sm, spacing.md, spacing.lg, spacing.xl, spacing.xxl]).toEqual([4, 8, 12, 16, 24, 32]);
+    expect(spacing).toMatchObject({ screen: 16, card: 16, cardGap: 12, sectionGap: 24, labelField: 8, fieldField: 16 });
+    expect(layout).toEqual({ menuRowMinHeight: 56, touchTargetIos: 44, touchTargetAndroid: 48, chipHeight: 36, chipGap: 8 });
+    expect(typography.size).toEqual({ title: 20, sectionHeader: 13, body: 15, hint: 13, min: 12 });
+    // No size drops under the floor.
+    expect(Math.min(...Object.values(typography.size))).toBe(typography.size.min);
   });
 
   it('exposes concrete token values (spot-check across scales and modes)', () => {
     expect(brand[500]).toBe('#ff5757');
     expect(light.onPrimary).toBe('#ffffff');
-    expect(dark.bg).toBe('#0e1012');
+    expect(dark.bg).toBe('#141118');
     expect(radii.pill).toBe(999);
     expect(auth.avatars).toHaveLength(3);
     expect(typography.weight.bold).toBe(700);
   });
 
-  it('splits the CTA fill, the red text colour and the decorative brand red (WCAG AA)', () => {
-    expect(light.primary).toBe('#d92d2d');
-    expect(light.primaryHover).toBe('#c62226');
-    expect(light.primaryActive).toBe('#b42323');
-    expect(light.accent).toBe('#c62226');
-    expect(dark.accent).toBe('#ff4d4f');
-    expect(dark.onAccent).toBe('#0e1012');
+  it('splits the CTA fill, the theme text colour and the decorative brand red (WCAG AA)', () => {
+    expect(light.primary).toBe('#693bba');
+    expect(light.primaryHover).toBe('#5e35a7');
+    expect(light.primaryActive).toBe('#532f93');
+    expect(light.accent).toBe('#5527a5');
+    expect(dark.accent).toBe('#a981ef');
+    expect(dark.onAccent).toBe('#141118');
     expect(light.brand).toBe('#f82c2e');
     expect(dark.brand).toBe('#f82c2e');
   });
@@ -55,7 +72,7 @@ describe('@duncit/auth-tokens ESM view (tokens.mjs)', () => {
     expect(light.error).toBe('#c62828');
     expect(dark.error).toBe('#f87171');
     expect(light.onSemantic).toBe('#ffffff');
-    expect(dark.onSemantic).toBe('#0e1012');
+    expect(dark.onSemantic).toBe('#141118');
   });
 
   it('gives both modes the same keys, so a theme can swap the object', () => {
@@ -103,6 +120,52 @@ describe('the login landing fit and hero scrim (auth.fit, auth.hero.scrim)', () 
     expect(clear?.[4]).toBe('0');
     expect(ground?.[4]).toBe('0.9');
     expect(clear?.slice(1, 4)).toEqual(ground?.slice(1, 4));
+  });
+});
+
+describe('the colour themes (colorThemes, colorThemeDefaults)', () => {
+  const ids = Object.keys(colorThemes) as (keyof typeof colorThemes)[];
+
+  it('offers nine themes, Violet first, and no rose', () => {
+    expect(ids).toEqual(['violet', 'duncitRed', 'coral', 'saffron', 'emerald', 'teal', 'ocean', 'indigo', 'berry']);
+    expect(ids).not.toContain('rose');
+  });
+
+  it('opens on Violet in dark mode, and the base palettes ARE that default', () => {
+    expect(colorThemeDefaults).toEqual({ theme: 'violet', mode: 'dark' });
+    expect(light).toEqual(colorThemes.violet.light);
+    expect(dark).toEqual(colorThemes.violet.dark);
+  });
+
+  it('gives every theme and mode the base palette keys, so a theme swaps in without a missing colour', () => {
+    const keys = Object.keys(light).sort((a, b) => a.localeCompare(b));
+    for (const id of ids) {
+      for (const mode of ['light', 'dark'] as const) {
+        const palette = colorThemes[id][mode];
+        expect(Object.keys(palette).sort((a, b) => a.localeCompare(b))).toEqual(keys);
+        for (const value of Object.values(palette)) {
+          expect(value).toMatch(/^(#[\da-f]{6}|rgba\([\d., ]+\))$/i);
+        }
+      }
+    }
+  });
+
+  it('keeps the brand red and white CTA text in every theme', () => {
+    for (const theme of Object.values(colorThemes)) {
+      expect(theme.light.brand).toBe('#f82c2e');
+      expect(theme.dark.brand).toBe('#f82c2e');
+      expect(theme.light.onPrimary).toBe('#ffffff');
+      expect(theme.dark.onPrimary).toBe('#ffffff');
+    }
+  });
+
+  it("hands console-styled apps the light palette's CTA steps as the accent", () => {
+    for (const theme of Object.values(colorThemes)) {
+      expect(theme.accent.main).toBe(theme.light.primary);
+      expect(theme.accent.hover).toBe(theme.light.primaryHover);
+      expect(theme.accent.active).toBe(theme.light.primaryActive);
+      expect(theme.accent.light).toMatch(/^#[\da-f]{6}$/i);
+    }
   });
 });
 

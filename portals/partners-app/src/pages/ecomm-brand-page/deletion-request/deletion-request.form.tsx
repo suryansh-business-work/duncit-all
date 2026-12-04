@@ -5,6 +5,7 @@ import { parseISO } from 'date-fns';
 import { Alert, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
+import { deletionDateHint } from '@duncit/forms/schemas';
 import { formatDate } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
 import DateField from '../../../components/DateField';
@@ -47,9 +48,7 @@ export default function DeletionRequestForm({ earliest, latest, defaultValues, b
     defaultValues,
     mode: 'onBlur',
   });
-  const windowHint = t('partners.deletionRequest.dateHint', {
-    vars: { earliest: formatDate(earliest), latest: formatDate(latest) },
-  });
+  const windowHint = deletionDateHint(t, { earliest, latest }, formatDate);
 
   return (
     <Stack spacing={2.25} component="form" onSubmit={handleSubmit(onSubmit)} noValidate data-testid="deletion-request-form">

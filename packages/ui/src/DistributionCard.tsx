@@ -12,10 +12,12 @@ export interface DistributionCardProps {
   buckets: readonly DistributionBucket[];
   /** What an empty range says. */
   emptyText?: string;
+  /** How a bar's value is written — a duration, money; the plain number when absent. */
+  formatValue?: (count: number) => string;
 }
 
 /** Simple horizontal-bar distribution (dependency-free) for a set of {key,count}. */
-export function DistributionCard({ title, buckets, emptyText }: Readonly<DistributionCardProps>) {
+export function DistributionCard({ title, buckets, emptyText, formatValue }: Readonly<DistributionCardProps>) {
   const { t } = useTranslation();
   const max = buckets.reduce((m, b) => Math.max(m, b.count), 0) || 1;
   return (
@@ -37,7 +39,7 @@ export function DistributionCard({ title, buckets, emptyText }: Readonly<Distrib
                     {b.key}
                   </Typography>
                   <Typography variant="caption" sx={{ fontWeight: 700 }}>
-                    {b.count}
+                    {formatValue ? formatValue(b.count) : b.count}
                   </Typography>
                 </Stack>
                 <Box sx={{ height: 6, borderRadius: 3, bgcolor: 'action.hover', overflow: 'hidden' }}>

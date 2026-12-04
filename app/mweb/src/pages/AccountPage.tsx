@@ -17,6 +17,7 @@ import AccountProfileHeader from './account-page/AccountProfileHeader';
 import EditAccountDialog from './account-page/EditAccountDialog';
 import { toDobInput } from './account-page/account-edit';
 import PrivacyToggleCard from './account-page/PrivacyToggleCard';
+import AttendeeNameCard from './account-page/AttendeeNameCard';
 import SecuritySection from './account-page/SecuritySection';
 import ConnectedAccountsSection from './account-page/ConnectedAccountsSection';
 import LanguageSection from './account-page/LanguageSection';
@@ -82,6 +83,7 @@ export default function AccountPage() {
       {health && <AccountHealthSummary health={health} onOpen={() => navigate('/account/health')} />}
 
       <PrivacyToggleCard visibility={me.profile_visibility} onChanged={() => refetch()} />
+      <AttendeeNameCard />
 
       <LanguageSection />
       {/* One row, not three cards: the channels and every switch on them

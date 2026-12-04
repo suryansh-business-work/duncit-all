@@ -3,6 +3,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 
 import { AuthAlert } from '@/screens/auth/AuthAlert';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { trackTaskCompleted } from '@/features/analytics/crmEvents';
 import type { CalendarEvent } from '@/features/reminders/calendarView';
 import { CUSTOM_DUE, ReminderForm, reminderDueDate, type ReminderValues } from '@/forms/reminder';
 import { CrmAppToggleReminderDocument } from '@/graphql/reminders';
@@ -93,7 +94,11 @@ export function RemindersEventSheet({ event, onClose, onChanged, onOpenLead }: R
           }}
           onToggle={() =>
             fireAndForget(
-              change((id) => gqlRequest(CrmAppToggleReminderDocument, { id })),
+              change(async (id) => {
+                await gqlRequest(CrmAppToggleReminderDocument, { id });
+                if (reminder && reminder.status !== 'DONE')
+                  trackTaskCompleted(reminder.entity_type, reminder.lead_id ?? null);
+              }),
               logs.crmApp,
               SCOPE,
               'toggle',

@@ -13,9 +13,6 @@ interface Props {
   onOpenPod: (pod: HomePod) => void;
   onOpenClub: (club: HomeClub) => void;
   categoryLabelOf?: (pod: HomePod) => string | null;
-  savedOf?: (podDocId: string) => boolean;
-  savingOf?: (podDocId: string) => boolean;
-  onToggleSave?: (podDocId: string) => void;
 }
 
 /** Home's per-club rails, 24px apart, or the empty state when the feed has

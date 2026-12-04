@@ -12,6 +12,7 @@ export const PublicClientConfigDocument = gql(`
       apple_bundle_id
       apple_services_id
       apple_relay_url
+      partners_url
     }
   }
 `);

@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import AdminClubRowCard from '../AdminClubRow';
+import type { AdminClubRow } from '../queries';
+import { fallbackT } from '../../../i18n/fallback';
+
+const club: AdminClubRow = {
+  id: 'c1',
+  club_name: 'Run Club',
+  slug: 'run-club',
+  cover_image_url: null,
+  category: 'Fitness',
+  locality: 'Gomti Nagar',
+  is_verified: false,
+  followers_count: 12,
+  total_pods: 4,
+  upcoming_pods: 1,
+  matched_venues_count: 2,
+};
+
+/** One club in Club Studio › Your Clubs: its figures and the doors the Partners console's clubs table offers. */
+describe('AdminClubRowCard', () => {
+  it('opens the club’s pods, its hosts and its edit page', () => {
+    render(
+      <MemoryRouter>
+        <AdminClubRowCard club={club} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('admin-club-row-c1-pods')).toHaveAttribute('href', '/clubs/c1/pods');
+    const hosts = screen.getByTestId('admin-club-row-c1-hosts');
+    expect(hosts).toHaveAttribute('href', '/clubs/c1/hosts');
+    expect(hosts).toHaveTextContent(fallbackT('clubAdmin.hosts.hostsAction'));
+    expect(screen.getByTestId('admin-club-row-c1-edit')).toHaveAttribute('href', '/clubs/c1/edit');
+    expect(screen.getByText('Fitness · Gomti Nagar')).toBeInTheDocument();
+  });
+});

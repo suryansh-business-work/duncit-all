@@ -80,6 +80,18 @@ export const IFSC = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 export const UPI_ID = /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{2,64}$/;
 /** Bank account number: 6–18 digits (covers every Indian bank's format). */
 export const BANK_ACCOUNT_NUMBER = /^\d{6,18}$/;
+/** A secure absolute link — what a vendor API address must be (ShipRocket's sandbox URL). */
+export const HTTPS_URL = /^https:\/\/\S+$/i;
+/** A four-digit calendar year, as a brand types the year it was established. */
+export const YEAR_4 = /^\d{4}$/;
+/**
+ * A brand's payout UPI id as the Partner brand wizard has always accepted it: a
+ * handle, `@`, then the bank's suffix. Looser than UPI_ID on purpose, so no
+ * saved brand starts failing. Linear — no nested quantifiers.
+ */
+export const BRAND_UPI_ID = /^[\w.-]+@[\w-]+$/;
+/** A GST HSN code: 4 to 8 digits (pet food 2309, toys 9503) — what a product listing carries. */
+export const HSN_CODE = /^\d{4,8}$/;
 
 /**
  * GSTIN — 15 characters: 2 state digits, the 10-character PAN (5 letters,
@@ -470,6 +482,19 @@ export const APPLE_ORGANIZATION_ID = /^[A-Za-z0-9]{4,20}$/;
 
 /** APPLE_ORGANIZATION_ID shape check. Trim before calling it. */
 export const isAppleOrganizationId = (v) => APPLE_ORGANIZATION_ID.test(v);
+
+/**
+ * A WhatsApp chat as the OpenWA gateway names it: a full number with country
+ * code (`919812345678`, `+919812345678`) or a JID — `<number>@c.us` /
+ * `@s.whatsapp.net` for a person, `<id>@g.us` for a group or community,
+ * `<id>@lid` for a privacy id, `<id>@newsletter` for a channel, `@broadcast`
+ * (and `status@broadcast`). The id part never holds `@`, so it cannot overlap
+ * the suffix — linear. The server still parses the value and has the last word.
+ */
+export const WHATSAPP_CHAT_ID = /^(?:\+?[1-9]\d{7,14}|[0-9a-z][\w.:-]{0,63}@(?:c\.us|s\.whatsapp\.net|g\.us|lid|newsletter|broadcast))$/i;
+
+/** WHATSAPP_CHAT_ID shape check. Trim before calling it. */
+export const isWhatsappChatId = (v) => WHATSAPP_CHAT_ID.test(v);
 
 const BLANK_IN_BRACKETS = /\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
 const BLANK_IN_BRACES = /\{{1,2}[^{}\n]{1,60}\}{1,2}/;

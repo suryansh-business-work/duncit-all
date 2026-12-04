@@ -154,6 +154,18 @@ describe('HomeFeed', () => {
     expect(mockNavigate).toHaveBeenCalledWith('CreatePod');
   });
 
+  it('puts the host card under the category tiles: Create Pod for a host, Earn for everyone else', () => {
+    mockRoles = ['HOST'];
+    const { unmount } = renderWithProviders(<HomeFeed />);
+    fireEvent.press(screen.getByTestId('host-cta-button'));
+    expect(mockNavigate).toHaveBeenCalledWith('CreatePod');
+    unmount();
+    mockRoles = [];
+    renderWithProviders(<HomeFeed />);
+    fireEvent.press(screen.getByTestId('host-cta-button'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('Earn');
+  });
+
   it('hides the create-pod FAB for non-hosts', () => {
     renderWithProviders(<HomeFeed />);
     expect(screen.queryByTestId('home-create-pod-fab')).toBeNull();

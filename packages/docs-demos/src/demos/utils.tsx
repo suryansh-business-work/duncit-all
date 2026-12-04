@@ -32,6 +32,7 @@ import { venueKitDemos } from './utils/venue-kit';
 import { screenScrollDemos } from './utils/screen-scroll';
 import { hrPayDemos } from './utils/hr-pay';
 import { aiLimitsDemos } from './utils/ai-limits';
+import { studioMenuDemos } from './utils/studio-menu';
 import { defineDemos } from '../types';
 
 export default defineDemos('utils', [
@@ -64,4 +65,5 @@ export default defineDemos('utils', [
   ...screenScrollDemos,
   ...hrPayDemos,
   ...aiLimitsDemos,
+  ...studioMenuDemos,
 ]);

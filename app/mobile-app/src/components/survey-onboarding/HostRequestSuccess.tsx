@@ -40,12 +40,10 @@ export function HostRequestSuccess() {
             <MaterialIcons name="check-circle" size={36} color={accent} />
           </YStack>
           <Text role="heading" textAlign="center" fontSize={24} fontWeight="600" color="$color">
-            Your Request Has Been Submitted
+            {t('mweb.hostApply.requestSubmittedTitle')}
           </Text>
           <Text textAlign="center" fontSize={14} color="$muted">
-            Thank you for expanding your hosting journey with Duncit. Our onboarding team will
-            review your request for the new category and get in touch with you shortly. You{'’'}ll
-            receive updates through Notifications and Email.
+            {t('mweb.hostApply.requestSubmittedBody')}
           </Text>
           <XStack
             testID="host-request-done"
@@ -62,7 +60,7 @@ export function HostRequestSuccess() {
             pressStyle={PRESS_STYLE.solid}
           >
             <Text fontSize={16} fontWeight="600" color="$onPrimary">
-              Okay
+              {t('mweb.surveyOnboarding.okay')}
             </Text>
           </XStack>
         </YStack>

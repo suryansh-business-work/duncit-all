@@ -33,6 +33,7 @@ describe('startCrmPortalCall', () => {
       agent_number: null,
       contact_name: null,
       user_id: 'agent1',
+      provider: null,
     });
     expect(result).toEqual({ ok: true, message: 'Calling', code: null, log_id: 'log1', external_id: 'CA1' });
   });
@@ -40,6 +41,11 @@ describe('startCrmPortalCall', () => {
   it('still accepts the older entity argument', async () => {
     await Mutation.startCrmPortalCall({}, { entity: 'VENUE_LEAD', id: 'v1', contact_number: '98000', agent_number: '9', contact_name: 'Meera' }, ctx());
     expect(calls.startPortalCall).toHaveBeenCalledWith(expect.objectContaining({ entity_type: 'VENUE_LEAD', agent_number: '9', contact_name: 'Meera' }));
+  });
+
+  it('passes the carrier the agent picked', async () => {
+    await Mutation.startCrmPortalCall({}, { entity_type: 'HOST_LEAD', id: 'h1', contact_number: '1', provider: 'VOBIZ' }, ctx());
+    expect(calls.startPortalCall).toHaveBeenCalledWith(expect.objectContaining({ provider: 'VOBIZ' }));
   });
 
   it('lets entity_type win when both are sent', async () => {
@@ -85,7 +91,15 @@ describe('startCrmAiCall', () => {
       voice: 'anushka',
       contact_name: null,
       user_id: 'agent1',
+      provider: null,
+      ai_model: null,
+      language: null,
     });
+  });
+
+  it('passes the carrier, model and language picked for a real-time AI call', async () => {
+    await Mutation.startCrmAiCall({}, { entity_type: 'VENUE_LEAD', id: 'v1', contact_number: '1', prompt_id: 'p1', provider: 'VOBIZ', ai_model: 'gpt-x', language: 'hi-IN' }, ctx());
+    expect(calls.startAiCall).toHaveBeenCalledWith(expect.objectContaining({ provider: 'VOBIZ', ai_model: 'gpt-x', language: 'hi-IN' }));
   });
 
   it('still accepts the older entity argument', async () => {

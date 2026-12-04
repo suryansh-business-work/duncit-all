@@ -8,15 +8,18 @@ import { activeSection } from '../config/partner-sections';
 import { clearToken } from '../lib/session';
 import StudioSwitcher from './studio/StudioSwitcher';
 import { useActiveStudio } from './studio/useActiveStudio';
+import { AUTO_PODS_OPTION_KEY, useAutoPodsWaiting } from './studio/useAutoPodsWaiting';
+import { useStudioFlags } from './studio/useStudioFlags';
+import { useStudioSearch } from './studio/useStudioSearch';
 import { REQUESTS_OPTION_KEY, useVenueRequestsWaiting } from './studio/useVenueRequestsWaiting';
 
 /**
  * Thin adapter over the shared @duncit/shell chrome: wires this portal's
  * user-context + session into the one common header/sidebar/breadcrumbs.
  * Partners is a portal-gate-exempt surface (any authenticated user may sign in);
- * access is per area instead — buildNav() shows the Options entry of the ONE studio the user is in
+ * access is per area instead — buildNav() shows the grouped menu of the ONE studio the user is in
  * (the switcher picks among those they hold), and SectionGate keeps each
- * studio's routes to its role.
+ * studio's routes to its role. The header search covers every studio they hold.
  */
 export default function AppShell({ children }: Readonly<{ children: ReactNode }>) {
   const navigate = useNavigate();
@@ -28,8 +31,13 @@ export default function AppShell({ children }: Readonly<{ children: ReactNode }>
   const activeRole = useActiveStudio();
   const roles = user?.roles;
   // Workshop & Event Requests' red count, while the venue studio is the one open.
-  const inVenueStudio = activeSection(roles, products, activeRole)?.role === 'VENUE_OWNER';
-  const waiting = useVenueRequestsWaiting(inVenueStudio);
+  const section = activeSection(roles, products, activeRole);
+  const waiting = useVenueRequestsWaiting(section?.role === 'VENUE_OWNER');
+  // Auto Pods' red count, in whichever Host, Venue or Club Admin studio is open.
+  const autoPodsWaiting = useAutoPodsWaiting(section?.mode, autoPods);
+  // A Studio option switched off in its staff console leaves the sidebar and the search.
+  const flags = useStudioFlags();
+  const { searchItems, rankSearch } = useStudioSearch(roles, products, autoPods, section?.mode ?? null, flags);
 
   const logout = () => {
     clearToken();
@@ -40,7 +48,15 @@ export default function AppShell({ children }: Readonly<{ children: ReactNode }>
   return (
     <ShellAppShell
       config={appConfig}
-      nav={buildNav(roles, { products, activeRole, autoPods, badges: { [REQUESTS_OPTION_KEY]: waiting } })}
+      nav={buildNav(roles, {
+        products,
+        activeRole,
+        autoPods,
+        badges: { [REQUESTS_OPTION_KEY]: waiting, [AUTO_PODS_OPTION_KEY]: autoPodsWaiting },
+        flags,
+      })}
+      searchItems={searchItems}
+      rankSearch={rankSearch}
       sidebarHeader={<StudioSwitcher roles={roles} products={products} active={activeRole} />}
       user={user ?? undefined}
       loading={loading}

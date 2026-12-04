@@ -14,6 +14,8 @@ export const categoryFormSchema = z.object({
     error: (issue) => (issue.input == null ? 'Icon mode is required' : 'Select a valid icon mode'),
   }),
   icon: z.string().trim().max(1000).default(''),
+  // The icon drawn in dark mode and on a selected tile; blank = `icon` everywhere.
+  icon_dark: z.string().trim().max(1000).default(''),
   description: z.string().trim().max(2000).default(''),
   mediaText: z.string().trim().max(4000).default(''),
   sort_order: wholeNumber('Sort order must be a whole number')

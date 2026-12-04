@@ -17,7 +17,6 @@ function renderSections(props: Partial<SidebarSectionsProps> = {}) {
   const handlers = {
     onNavigate: jest.fn(),
     onSwitch: jest.fn(),
-    onToggleTheme: jest.fn(),
     onSelectPolicy: jest.fn(),
   };
   renderWithProviders(
@@ -25,7 +24,6 @@ function renderSections(props: Partial<SidebarSectionsProps> = {}) {
       flags={{}}
       canSwitch={false}
       modeLabel="User"
-      dark={false}
       policies={[{ id: '1', slug: 'terms', title: 'Terms' }]}
       policiesLoading={false}
       {...handlers}
@@ -85,7 +83,7 @@ describe('SidebarSections', () => {
       'Pod Shop, Cart, Food, My Product Order History, Address Book, My Rented Items',
     );
     expect(subtitle('account')).toHaveTextContent(
-      'Manage Account, Saved Items, Contacts, Verification, AI usage, Tour Guide, Pod Plans, Dark mode',
+      'Manage Account, Saved Items, Contacts, Verification, AI usage, Tour Guide, Pod Plans',
     );
 
     fireEvent.press(toggle('explore'));
@@ -114,18 +112,17 @@ describe('SidebarSections', () => {
     expect(onNavigate).toHaveBeenLastCalledWith('AiUsage');
   });
 
-  it('keeps Switch role and Dark mode in Account', () => {
-    const { onSwitch, onToggleTheme } = renderSections({
+  it('keeps Switch role in Account, and leaves the mode to Appearance', () => {
+    const { onSwitch } = renderSections({
       canSwitch: true,
       modeLabel: 'Host Studio',
     });
-    expect(subtitle('account')).toHaveTextContent(/Switch role, Dark mode$/);
+    expect(subtitle('account')).toHaveTextContent(/Switch role$/);
     fireEvent.press(toggle('account'));
     expect(screen.getByText('Host Studio')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('sidebar-switch-role'));
     expect(onSwitch).toHaveBeenCalledTimes(1);
-    fireEvent(screen.getByTestId('sidebar-theme-switch'), 'valueChange', true);
-    expect(onToggleTheme).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('sidebar-theme-switch')).toBeNull();
   });
 
   it('lists the policies under Support & Legal, and leaves them out when there are none', () => {

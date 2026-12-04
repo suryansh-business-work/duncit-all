@@ -18,8 +18,9 @@ interface Props {
   testID: string;
   /** Opens the pod's detail. */
   onOpen: () => void;
-  /** Opens the actions sheet — every per-pod action lives behind it. */
-  onActions: () => void;
+  /** Opens the actions sheet — every per-pod action lives behind it. Left out,
+   * the row is read-only (a host's pods on their Club Admin page). */
+  onActions?: () => void;
 }
 
 /** One pod of the club, as a row of the pods card: title, when, the shared
@@ -77,22 +78,24 @@ export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Pr
             </Text>
           ) : null}
         </YStack>
-        <XStack
-          testID={`${testID}-actions`}
-          tabIndex={0}
-          role="button"
-          aria-label={t('mweb.hostManage.podActions')}
-          onPress={onActions}
-          width={40}
-          height={40}
-          alignItems="center"
-          justifyContent="center"
-          borderRadius={20}
-          backgroundColor="$soft"
-          pressStyle={PRESS_STYLE.control}
-        >
-          <MaterialIcons name="more-vert" size={20} color={ink} />
-        </XStack>
+        {onActions ? (
+          <XStack
+            testID={`${testID}-actions`}
+            tabIndex={0}
+            role="button"
+            aria-label={t('mweb.hostManage.podActions')}
+            onPress={onActions}
+            width={40}
+            height={40}
+            alignItems="center"
+            justifyContent="center"
+            borderRadius={20}
+            backgroundColor="$soft"
+            pressStyle={PRESS_STYLE.control}
+          >
+            <MaterialIcons name="more-vert" size={20} color={ink} />
+          </XStack>
+        ) : null}
       </XStack>
       <XStack gap={10}>
         <MetricCell

@@ -175,6 +175,7 @@ export { makePodShopReturnSchema, type PodShopReturnFormValues } from './pod-sho
 export { foodCheckoutDefaults, makeFoodCheckoutSchema, type FoodCheckoutValues } from './food-checkout';
 export { makeYoutubeLinkSchema, youtubeLinkDefaults, type YoutubeLinkValues } from './video-link';
 export { foodFeedbackDefaults, makeFoodFeedbackSchema, type FoodFeedbackValues } from './food-feedback';
+export { makeNearbyFilterSchema, nearbyFilterDefaults, type NearbyFilterValues } from './nearby-filter';
 export {
   FOOD_CANCEL_REASON_MAX,
   FOOD_CANCEL_REASON_MIN,
@@ -347,6 +348,7 @@ export {
 
 export {
   BANNER_KIT_LIMITS,
+  bannerKitPhotoEntries,
   isBrandColorEntry,
   isInstagramHandleEntry,
   makeBannerKitSchema,
@@ -411,6 +413,13 @@ export {
   makeConsoleLoginSchema,
   type ConsoleLoginValues,
 } from './console-login';
+// A venue staff screen's login, set by the owner (Partners console, mWeb, native).
+export {
+  KITCHEN_LOGIN_EMAIL_MAX,
+  kitchenLoginDefaults,
+  makeKitchenLoginSchema,
+  type KitchenLoginValues,
+} from './kitchen-login';
 // A WhatsApp user lead added or edited by hand (CRM portal + Duncit CRM app).
 export {
   makeUserLeadSchema,
@@ -527,6 +536,62 @@ export {
 } from './dynamic-field';
 // CRM › Tools › WhatsApp Lead Generator: linking an account with its phone number (CRM portal + Duncit CRM app).
 export { makeWaPairingSchema, type WaPairingValues } from './wa-pairing';
+// Club Admin › Hosts › one host: the engagement status and note (Partners console, mWeb + native app).
+export {
+  engagementOptions,
+  HOST_ENGAGEMENT_NOTE_MAX,
+  hostEngagementValuesOf,
+  makeHostEngagementSchema,
+  toSetClubHostEngagementVariables,
+  type HostEngagementStatusOption,
+  type HostEngagementValues,
+} from './host-engagement';
+// Tech › OpenWA: the gateway's settings and the chat a history read names (the server's own limits).
+export {
+  makeOpenWaChatIdRule,
+  makeOpenWaSettingsSchema,
+  OPENWA_HISTORY_LIMITS,
+  OPENWA_SETTINGS_LIMITS,
+  openWaLinesOf,
+  toOpenWaSettingsInput,
+  toOpenWaSettingsValues,
+  type OpenWaSettingsSource,
+  type OpenWaSettingsValues,
+} from './openwa';
+// A club's WhatsApp automation: its settings and the update to followers (MUI club panel + the native Club WhatsApp screen).
+export {
+  CLUB_WA_BATCH_WINDOWS,
+  CLUB_WA_BLANK_DESTINATION,
+  CLUB_WA_FOLLOWER_EVERY_BOUNDS,
+  CLUB_WA_FOLLOWER_MODES,
+  CLUB_WA_INTERVAL_BOUNDS,
+  CLUB_WA_MAX_GROUPS,
+  CLUB_WA_TEMPLATE_MAX,
+  CLUB_WA_TRIGGERS,
+  CLUB_WA_UPDATE_MAX,
+  CLUB_WA_UPDATE_MIN,
+  CLUB_WA_WELCOME_MAX,
+  clubWaFollowerMessageDefaults,
+  clubWaFollowerMessages,
+  clubWaGroupKey,
+  clubWaSettingsMessages,
+  makeClubWaFollowerMessageSchema,
+  makeClubWaSettingsSchema,
+  toClubWaFollowerMessageInput,
+  toClubWaSettingsForm,
+  toClubWaSettingsInput,
+  type ClubWaDestination,
+  type ClubWaDestinationValues,
+  type ClubWaFollowerMessages,
+  type ClubWaFollowerMessageValues,
+  type ClubWaFollowerMode,
+  type ClubWaSettingsFormInput,
+  type ClubWaSettingsInput,
+  type ClubWaSettingsMessages,
+  type ClubWaSettingsSource,
+  type ClubWaSettingsValues,
+  type ClubWaTrigger,
+} from './club-whatsapp';
 // WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
 export {
   makeWaAddLeadsSchema,
@@ -651,3 +716,139 @@ export {
 } from './hr-payroll';
 // "Select rows From to To" of a table's view (portals + Duncit CRM app).
 export { makeRowRangeSchema, rowRangeDefaults, toRowRange, type RowRangeValues } from './row-range';
+// Running a WhatsApp group: the web panel (@duncit/whatsapp-groups) and the Duncit CRM app.
+export {
+  isHttpsAddress,
+  makeWaGroupCreateSchema,
+  makeWaGroupPhonesSchema,
+  makeWaGroupPostSchema,
+  makeWaGroupSingleSchema,
+  waGroupPhonesOf,
+  type WaGroupCreateValues,
+  type WaGroupFormMessages,
+  type WaGroupPostValues,
+  type WaGroupSingleKind,
+  type WaGroupSingleValues,
+} from './wa-group';
+// Partner e-commerce brands: the onboarding wizard, Razorpay/ShipRocket connections, buyer
+// returns and deletion requests — the Partner app and the native Brand Studio share these.
+export {
+  blankBrand,
+  makeBrandSchema,
+  toBrandFormValues,
+  toBrandSaveInput,
+  type BrandFormValues,
+  type BrandSource,
+} from './brand';
+export {
+  CONNECTION_LABEL_MAX,
+  PRODUCTION_USER_FIELDS,
+  connectionToValues,
+  integrationDefaults,
+  integrationFields,
+  integrationIntro,
+  integrationTitle,
+  makeConnectionSchema,
+  makeIntegrationSchema,
+  sandboxFields,
+  toConnectionInput,
+  toRazorpayInput,
+  toShiprocketInput,
+  type ConnectionFormValues,
+  type IntegrationFieldDef,
+  type IntegrationFormValues,
+  type IntegrationProvider,
+  type IntegrationStatusSource,
+} from './brand-integration';
+export {
+  INTEGRATION_LINKS,
+  courierWebhookUrl,
+  integrationGuide,
+  type IntegrationGuideLink,
+  type IntegrationGuideSteps,
+} from './brand-integration-guide';
+export {
+  DECISION_NOTE_MAX,
+  makeReturnDecisionSchema,
+  returnDecisionDefaults,
+  returnDecisionNote,
+  type ReturnDecision,
+  type ReturnDecisionValues,
+} from './return-decision';
+export {
+  DELETION_MODES,
+  DELETION_REASON_MAX,
+  deletionDateHint,
+  deletionDefaults,
+  makeDeletionRequestSchema,
+  toDeletionRequestInput,
+  type DeletionMode,
+  type DeletionRequestValues,
+} from './catalog-deletion';
+export {
+  EMPTY_LISTING_CATEGORY,
+  GST_RATE_OPTIONS,
+  DEFAULT_GST_RATE,
+  emptyVariant,
+  emptyListingValues,
+  PRODUCT_LISTING_STEP_FIELDS,
+  generateVariants,
+  productToValues,
+  toSubmitInput,
+  buildProductModerationInput,
+  productViolationTarget,
+  isLowStock,
+  type ListingCategoryRow,
+  type VariantOptionValue,
+  type ProductOptionValues,
+  type ProductVariantValues,
+  type ProductListingValues,
+  type ProductListingDeliveryTarget,
+  type ListingVariantSource,
+  type ListingCategorySource,
+  type ProductListingSource,
+} from './product-listing';
+export {
+  productListingSchema,
+  listingRules,
+  makeProductListingSchema,
+  RETURN_WINDOW_MAX_DAYS,
+  makeProductSettingsSchema,
+  type ListingRuleValues,
+  type ProductSettingsValues,
+} from './product-listing-schema';
+export {
+  CAPACITY_LABEL_MAX,
+  CAPACITY_MAX,
+  NO_OWN_OPTION_CAP,
+  addOwnEntry,
+  capacityTotal,
+  makeOpeningHoursSchema,
+  makeOwnEntrySchema,
+  makeVenueTypeCapacitySchema,
+  matchesSearch,
+  openingHoursValues,
+  optionKey,
+  ownEntriesOf,
+  ownOptionLimitsOf,
+  ownOptionListView,
+  toOpeningHoursInput,
+  toVenueTypeCapacityInput,
+  toggleOption,
+  venueTypeCapacityValues,
+  type CapacityItemValues,
+  type OpeningHoursSource,
+  type OpeningHoursValues,
+  type OwnEntryValues,
+  type OwnOptionLimits,
+  type OwnOptionListView,
+  type VenueTypeCapacityValues,
+} from './venue-setup';
+export {
+  emptyWarehouseValues,
+  toSaveWarehouseVariables,
+  warehouseSchema,
+  warehouseToValues,
+  type WarehouseFormValues,
+  type WarehouseSource,
+} from './warehouse';

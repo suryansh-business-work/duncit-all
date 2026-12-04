@@ -117,6 +117,9 @@ export const TEST_ENV_PEXELS = gql`
 export const TEST_ENV_TWILIO = gql`
   mutation TestEnvTwilio($id: ID!, $to: String!) { testEnvTwilioCall(id: $id, to: $to) ${RICH} }
 `;
+export const TEST_ENV_VOBIZ = gql`
+  mutation TestEnvVobiz($id: ID!, $to: String!) { testEnvVobizCall(id: $id, to: $to) ${RICH} }
+`;
 export const TEST_ENV_OPENAI = gql`
   mutation TestEnvOpenai($id: ID!, $prompt: String!) { testEnvOpenai(id: $id, prompt: $prompt) ${RICH} }
 `;

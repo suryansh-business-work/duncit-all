@@ -273,6 +273,9 @@ export function serverSchema(): GraphQLSchema | null {
 
 const ISO = '2026-08-30T12:30:00.000Z';
 
+/** Flags that mean work is still under way. */
+const IN_PROGRESS = ['syncing', 'comparing'];
+
 let idCounter = 0;
 
 /** A dull, deterministic value for a leaf, chosen from the field's name. */
@@ -287,6 +290,10 @@ function scalarValue(typeName: string, fieldName: string): unknown {
   }
   if (typeName === 'Int') return 3;
   if (typeName === 'Float') return 100.5;
+  // A screen told work is still running (a sync, a comparison) polls until it ends, and a mock
+  // never ends it: once a page outlasts its poll interval on a slow runner, every poll
+  // re-renders it and the test never settles. Rows arrive at rest; polling has its own tests.
+  if (typeName === 'Boolean' && IN_PROGRESS.some((flag) => name.includes(flag))) return false;
   if (typeName === 'Boolean') return !name.includes('deleted') && !name.includes('disabled');
   if (typeName !== 'String') return null; // custom scalars (JSON, Upload…)
   if (name.endsWith('_at') || name.includes('date') || name.includes('time')) return ISO;

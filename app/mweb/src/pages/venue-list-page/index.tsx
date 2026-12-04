@@ -53,7 +53,7 @@ export default function VenueListPage() {
                 selected={venue.id === venueId}
                 onClick={() => {
                   selectVenue(venue.id);
-                  navigate('/venues/manage');
+                  navigate('/venues/dashboard');
                 }}
                 sx={{ py: 1.5, gap: 1.5, minWidth: 0 }}
               >

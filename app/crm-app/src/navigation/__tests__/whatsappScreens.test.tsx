@@ -10,7 +10,7 @@ jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 interface ScreenProps {
   name: string;
   component: unknown;
-  getId?: (args: { params: { id: string } }) => string;
+  getId?: (args: { params: Record<string, unknown> }) => string;
   options: { title: string };
 }
 
@@ -29,6 +29,9 @@ describe('whatsappScreens', () => {
       'WaContact',
       'WaSafety',
       'WaLogs',
+      'WaGroups',
+      'WaGroup',
+      'WaGroupCreate',
       'UserLeads',
       'UserLeadDetail',
       'UserLeadEditor',
@@ -39,7 +42,7 @@ describe('whatsappScreens', () => {
   });
 
   it('opens a new page per person, lead and bulk send, so none is reused', () => {
-    const withId = screens().filter((screen) => screen.getId);
+    const withId = screens().filter((screen) => screen.getId && screen.name !== 'WaGroup');
     expect(withId.map((screen) => screen.name)).toEqual([
       'WaContact',
       'UserLeadDetail',
@@ -48,10 +51,19 @@ describe('whatsappScreens', () => {
     for (const screen of withId) expect(screen.getId?.({ params: { id: 'x1' } })).toBe('x1');
   });
 
+  it('opens a new page per group of each linked number', () => {
+    const group = screens().find((screen) => screen.name === 'WaGroup');
+    expect(group?.getId?.({ params: { accountKey: 'b2', group: { group_jid: 'g@g.us' } } })).toBe(
+      'b2:g@g.us',
+    );
+  });
+
   it('says the same titles as the portal', () => {
     const title = (name: string) => screens().find((s) => s.name === name)?.options.title;
     expect(title('WaSafety')).toBe('Sending limits');
     expect(title('WaLogs')).toBe('Gateway logs');
     expect(title('WaBroadcast')).toBe('Bulk send');
+    expect(title('WaGroups')).toBe('WhatsApp Groups');
+    expect(title('WaGroupCreate')).toBe('New group');
   });
 });

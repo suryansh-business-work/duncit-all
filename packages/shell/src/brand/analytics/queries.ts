@@ -1,4 +1,5 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
+import type { BrandAnalyticsPoint, BrandAnalyticsWindow } from '@duncit/utils';
 
 /** A brand's sales over a window. Cancelled, failed and RTO orders are excluded server-side. */
 export const BRAND_ANALYTICS: TypedDocumentNode<BrandAnalyticsData, BrandAnalyticsVars> = gql`
@@ -31,18 +32,15 @@ export const BRAND_ANALYTICS: TypedDocumentNode<BrandAnalyticsData, BrandAnalyti
   }
 `;
 
-/** The windows the selector offers, in days. */
-export const BRAND_ANALYTICS_WINDOWS = [7, 30, 90] as const;
-export type BrandAnalyticsWindow = (typeof BRAND_ANALYTICS_WINDOWS)[number];
-export const DEFAULT_BRAND_ANALYTICS_WINDOW: BrandAnalyticsWindow = 30;
-
-export interface BrandAnalyticsPoint {
-  /** A 'yyyy-MM-dd' calendar day; every day of the window, oldest first, zero-filled. */
-  date: string;
-  orders: number;
-  gross_revenue: number;
-}
-
+// The windows and the trend maths are shared with the native Brand Studio.
+export {
+  BRAND_ANALYTICS_WINDOWS,
+  DEFAULT_BRAND_ANALYTICS_WINDOW,
+  trendBarPercents,
+  trendPeak,
+  type BrandAnalyticsPoint,
+  type BrandAnalyticsWindow,
+} from '@duncit/utils';
 export interface BrandTopProduct {
   product_id: string;
   name: string;
@@ -75,14 +73,4 @@ export interface BrandAnalyticsData {
 export interface BrandAnalyticsVars {
   brand_doc_id: string;
   days: BrandAnalyticsWindow;
-}
-
-/** The most orders any single day of the window took; 0 when nothing sold. */
-export const trendPeak = (trend: readonly BrandAnalyticsPoint[]): number =>
-  Math.max(0, ...trend.map((point) => point.orders));
-
-/** Each day's bar as a whole percentage of the busiest day; all zeros when nothing sold. */
-export function trendBarPercents(trend: readonly BrandAnalyticsPoint[]): number[] {
-  const peak = trendPeak(trend);
-  return trend.map((point) => (peak === 0 ? 0 : Math.round((point.orders / peak) * 100)));
 }

@@ -16,6 +16,7 @@ import {
   msg91VerifyOtp,
 } from '@modules/platform/msg91/msg91.gateway';
 import { logs } from '@observability/log';
+import { vobizTestCall } from '@modules/crm/call/vobiz/vobiz.probe';
 
 jest.mock('nodemailer', () => ({ __esModule: true, default: { createTransport: jest.fn() } }));
 jest.mock('../../envEntry.model', () => ({ EnvEntryModel: { findById: jest.fn(), updateOne: jest.fn() } }));
@@ -38,6 +39,7 @@ jest.mock('@modules/platform/msg91/msg91.gateway', () => ({
   msg91VerifyOtp: jest.fn(),
 }));
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn() } } }));
+jest.mock('@modules/crm/call/vobiz/vobiz.probe', () => ({ vobizTestCall: jest.fn() }));
 
 const ATTEMPTS = { used: 1, max: 5, window_hours: 24 };
 const entry = (category: string, config: Record<string, unknown> | undefined) =>
@@ -384,6 +386,33 @@ describe('twilioCall', () => {
     await expect(envEntryTests.twilioCall('e1', '+1')).resolves.toMatchObject({ message: 'offline' });
     fetchMock.mockRejectedValueOnce({});
     await expect(envEntryTests.twilioCall('e1', '+1')).resolves.toMatchObject({ message: 'Twilio call failed' });
+  });
+});
+
+describe('vobizCall', () => {
+  const mockCall = vobizTestCall as jest.Mock;
+
+  it("tests the entry's OWN values, stamps it on success and logs the test as VOBIZ_CALL", async () => {
+    entry('VOBIZ', { auth_id: 'MA_1', auth_token: 'tok', phone_number: '+918000000000' });
+    mockCall.mockResolvedValue({ ok: true, message: 'Call placed to +919800000000', data: 'uuid-1' });
+    const res = await envEntryTests.vobizCall('e1', '+919800000000', 'u1');
+    expect(res).toMatchObject({ ok: true, data: 'uuid-1' });
+    const read = mockCall.mock.calls[0][0] as (key: string) => string;
+    expect([read('auth_id'), read('auth_token'), read('phone_number'), read('missing')]).toEqual(['MA_1', 'tok', '+918000000000', '']);
+    expect(mockCall.mock.calls[0][1]).toBe('+919800000000');
+    expect(touched()).toHaveLength(1);
+    expect(recordTest).toHaveBeenCalledWith(expect.objectContaining({ kind: 'VOBIZ_CALL', ok: true }));
+  });
+
+  it('does not stamp a refused call, and turns a thrown error into a result', async () => {
+    entry('VOBIZ', { auth_id: 'MA_1' });
+    mockCall.mockResolvedValueOnce({ ok: false, message: 'Auth ID, Auth Token and phone number are required' });
+    await expect(envEntryTests.vobizCall('e1', '+91')).resolves.toMatchObject({ ok: false });
+    expect(touched()).toHaveLength(0);
+    mockCall.mockRejectedValueOnce(new Error('offline'));
+    await expect(envEntryTests.vobizCall('e1', '+91')).resolves.toMatchObject({ ok: false, message: 'offline' });
+    mockCall.mockRejectedValueOnce('boom');
+    await expect(envEntryTests.vobizCall('e1', '+91')).resolves.toMatchObject({ ok: false, message: 'Vobiz call failed' });
   });
 });
 

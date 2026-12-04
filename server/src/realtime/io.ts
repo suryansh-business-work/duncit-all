@@ -89,6 +89,11 @@ export function userRoom(userId: string): string {
   return `user:${userId}`;
 }
 
+/** Whether initSocketServer has run — for GET /health/ready. */
+export function socketServerReady(): boolean {
+  return io !== null;
+}
+
 export function getIo(): Server {
   if (!io) throw new Error('Socket server not initialised');
   return io;

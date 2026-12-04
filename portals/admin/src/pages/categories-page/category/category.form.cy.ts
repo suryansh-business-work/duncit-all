@@ -29,6 +29,17 @@ describe('categoryFormSchema', () => {
   it('accepts a fully valid category', () => {
     expect(categoryFormSchema.safeParse(base).success).toBe(true);
   });
+  it('keeps a dark-mode icon trimmed, and blank when none is given', () => {
+    expect(categoryFormSchema.parse(base).icon_dark).toBe('');
+    expect(categoryFormSchema.parse({ ...base, icon_dark: ' https://ik.imagekit.io/x/yoga-dark.png ' }).icon_dark).toBe(
+      'https://ik.imagekit.io/x/yoga-dark.png',
+    );
+  });
+  it('rejects a dark-mode icon longer than 1000 characters', () => {
+    const result = categoryFormSchema.safeParse({ ...base, icon_dark: `https://x.io/${'a'.repeat(1000)}` });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.path).toEqual(['icon_dark']);
+  });
 });
 
 describe('parseCategoryMedia', () => {

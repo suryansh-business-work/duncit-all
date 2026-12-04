@@ -13,6 +13,7 @@ import {
 } from '@duncit/utils';
 
 import { appVersion, submitFeedback } from '@/services/feedback';
+import { reportRenderError } from '@/services/product-analytics';
 import { getToken } from '@/services/session';
 import { ErrorPanel } from './ErrorPanel';
 
@@ -60,6 +61,8 @@ export class ErrorBoundary extends Component<Props, State> {
       error: crashLogError(report),
       ...crashLogData(report, 'CAUGHT'),
     });
+    // One screen failed (not the whole app): a usage-analytics render_error, by its error's name only.
+    if (report.scope === 'page') reportRenderError(error);
     this.setState({ report });
   }
 

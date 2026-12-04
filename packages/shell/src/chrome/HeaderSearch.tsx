@@ -15,7 +15,7 @@ export function deriveSearchItems(nav: AppNavItem[], section?: string): SearchIt
   return nav.flatMap((item) => {
     const children = item.children?.length ? deriveSearchItems(item.children, item.label) : [];
     if (!item.to) return children;
-    return [{ label: item.label, to: item.to, section }, ...children];
+    return [{ label: item.label, to: item.to, section, ...(item.keywords ? { keywords: item.keywords } : {}) }, ...children];
   });
 }
 
@@ -33,7 +33,17 @@ export interface HeaderSearchProps {
   disableSlashShortcut?: boolean;
   /** Called after navigating to a picked result (e.g. close the mobile overlay). */
   onNavigated?: () => void;
+  /**
+   * Orders and filters the entries for what was typed, in place of the default
+   * substring match — a portal whose search must rank exactly like its apps
+   * (the Partner app's Studio search) passes its own. An empty query may return
+   * entries too (recent pages).
+   */
+  rank?: SearchRanker;
 }
+
+/** `HeaderSearchProps.rank`: the entries to list, best first, for a query. */
+export type SearchRanker = (items: SearchItem[], query: string) => SearchItem[];
 
 /** Config-driven global search rendered in the AppBar: pick a result to navigate. */
 export function HeaderSearch({
@@ -43,6 +53,7 @@ export function HeaderSearch({
   autoFocus,
   disableSlashShortcut,
   onNavigated,
+  rank,
 }: Readonly<HeaderSearchProps>) {
   const { t } = useTranslation();
   const label = placeholder ?? t('shell.chrome.search');
@@ -70,7 +81,7 @@ export function HeaderSearch({
       options={options}
       value={null}
       inputValue={inputValue}
-      filterOptions={filterOptions}
+      filterOptions={rank ? (all, state) => rank(all, state.inputValue) : filterOptions}
       getOptionLabel={(option) => option.label}
       onInputChange={(_, nextValue) => setInputValue(nextValue)}
       onChange={(_, option) => {

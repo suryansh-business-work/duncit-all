@@ -7,8 +7,8 @@ import type { OpenAiModelKind } from './openaiModels.types';
 
 // The people who own the OpenAI key decide which models it may be spent on.
 const MODELS_MANAGE = ['SUPER_ADMIN', 'TECH_MANAGER'];
-// Everyone whose console has a model picker. Prices only; no key, no secret.
-const MODELS_PICK = [...MODELS_MANAGE, 'AI_MANAGER', INTEL_MANAGER];
+// Everyone whose console has a model picker (CRM: the AI Call dialog). Prices only; no key, no secret.
+const MODELS_PICK = [...MODELS_MANAGE, 'AI_MANAGER', INTEL_MANAGER, 'CRM_MANAGER'];
 
 export const openAiModelResolvers = {
   Query: {

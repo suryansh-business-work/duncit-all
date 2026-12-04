@@ -35,13 +35,29 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-const mount = (answers: Record<string, ScriptedAnswer> = {}, route = '/host/pods', sent: SentOperation[] = []) =>
-  renderWithProviders(<HostPodsPage />, {
+const COUNTS = {
+  upcoming: { __typename: 'PodTablePage', total: 4 },
+  live: { __typename: 'PodTablePage', total: 1 },
+  past: { __typename: 'PodTablePage', total: 9 },
+  waiting: { __typename: 'PodTablePage', total: 2 },
+  rejected: { __typename: 'PodTablePage', total: 1 },
+  saved: { __typename: 'PodTablePage', total: 0 },
+};
+
+const mount = (
+  answers: Record<string, ScriptedAnswer> = {},
+  route = '/host/pods',
+  sent: SentOperation[] = [],
+  page: 'pods' | 'requested' | 'drafts' = 'pods',
+) =>
+  renderWithProviders(<HostPodsPage page={page} />, {
     route,
     link: scriptedLink(
       {
         PartnerPodLookups: partnerLookups('APPROVED'),
         PartnerMyHostPodsTable: podTablePage('myHostPodsTable', [partnerPodRow()]),
+        PartnerHostPodCounts: COUNTS,
+        PartnerPodDrafts: { myPodDrafts: [], publicAppSettings: { __typename: 'PublicAppSettings', draft_retention_days: 3 } },
         ...answers,
       },
       sent,
@@ -55,6 +71,64 @@ const newPodButton = async () => {
   await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false));
   return button;
 };
+
+describe('HostPodsPage — the three pod pages', () => {
+  it('opens Your Pods on Upcoming, asking the server for published upcoming pods, with every tab counted', async () => {
+    const sent: SentOperation[] = [];
+    mount({}, '/host/pods', sent);
+    expect(await screen.findByRole('tab', { name: 'Upcoming (4)' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Live now (1)' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Past (9)' })).toBeTruthy();
+    await waitFor(() => expect(sent.some((op) => op.name === 'PartnerMyHostPodsTable')).toBe(true));
+    expect(sent.find((op) => op.name === 'PartnerMyHostPodsTable')?.variables).toMatchObject({ statuses: ['ACTIVE'], lifecycle: 'UPCOMING' });
+  });
+
+  it('asks for finished pods, settled or not, on the Past tab', async () => {
+    const sent: SentOperation[] = [];
+    mount({}, '/host/pods?selectedtab=past', sent);
+    await waitFor(() =>
+      expect(sent.filter((op) => op.name === 'PartnerMyHostPodsTable').at(-1)?.variables).toMatchObject({
+        statuses: ['ACTIVE', 'COMPLETED'],
+        lifecycle: 'COMPLETED',
+      }),
+    );
+  });
+
+  it('lists pods a venue turned down on Requested Pods, with the venue’s reason', async () => {
+    const sent: SentOperation[] = [];
+    mount(
+      {
+        PartnerMyHostPodsTable: podTablePage('myHostPodsTable', [
+          partnerPodRow({ venue_approval_status: 'DECLINED', venue_decline_reason: 'Closed for Diwali', is_active: false }),
+        ]),
+      },
+      '/host/requested-pods?selectedtab=rejected',
+      sent,
+      'requested',
+    );
+    expect(await screen.findByRole('heading', { name: 'Requested Pods' })).toBeTruthy();
+    expect(await screen.findByText('Venue said: Closed for Diwali')).toBeTruthy();
+    expect(sent.filter((op) => op.name === 'PartnerMyHostPodsTable').at(-1)?.variables).toMatchObject({ statuses: ['VENUE_REJECTED'] });
+  });
+
+  it('lists saved drafts and the autosaved ones on Draft Pods, with the draft rule', async () => {
+    mount(
+      {
+        PartnerPodDrafts: {
+          myPodDrafts: [{ __typename: 'PodDraft', id: 'draft-1', pod_title: 'Pottery night', expires_at: new Date(Date.now() + 5 * 3_600_000).toISOString() }],
+          publicAppSettings: { __typename: 'PublicAppSettings', draft_retention_days: 3 },
+        },
+      },
+      '/host/draft-pods',
+      [],
+      'drafts',
+    );
+    expect(await screen.findByText('Pottery night')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Continue' }).getAttribute('href')).toMatch(/\/create-pod\/draft-1$/);
+    // One page has one tab — no strip.
+    expect(screen.queryByRole('tablist')).toBeNull();
+  });
+});
 
 describe('HostPodsPage', () => {
   it('lists the host’s pods with the club and venue names', async () => {

@@ -14,6 +14,7 @@ export const editFormFor = (item: CatItem): FormState => ({
   name: item.name,
   icon: item.icon ?? '',
   iconMode: isImageIconValue(item.icon) ? 'IMAGE' : 'ICON',
+  icon_dark: item.icon_dark ?? '',
   description: item.description ?? '',
   mediaText: item.media.map((m) => m.url).join('\n'),
   sort_order: item.sort_order,

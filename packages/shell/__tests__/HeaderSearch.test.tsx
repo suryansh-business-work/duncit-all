@@ -24,6 +24,34 @@ describe('deriveSearchItems', () => {
   });
 });
 
+describe('deriveSearchItems keywords', () => {
+  it('carries an item’s search words into its entry', () => {
+    expect(deriveSearchItems([{ label: 'Withdrawal', to: '/wallet', keywords: ['payout'] }])).toEqual([
+      { label: 'Withdrawal', to: '/wallet', section: undefined, keywords: ['payout'] },
+    ]);
+  });
+});
+
+describe('HeaderSearch rank', () => {
+  beforeEach(() => navigate.mockClear());
+
+  it('lists what the ranker returns for the typed query, in its order', async () => {
+    const user = userEvent.setup();
+    const rank = vi.fn((items: { label: string; to: string }[], query: string) =>
+      query ? [...items].reverse().filter((item) => item.to !== '/') : [],
+    );
+    render(<HeaderSearch nav={nav} rank={rank} />);
+    const input = screen.getByPlaceholderText('Search');
+    await user.click(input);
+    await user.type(input, 'x');
+    const options = await screen.findAllByRole('option');
+    expect(options.map((option) => option.textContent)).toEqual(['DealsGroupOnly · /deals', 'LeadsSales · /leads']);
+    expect(rank).toHaveBeenLastCalledWith(expect.any(Array), 'x');
+    await user.click(options[0]);
+    expect(navigate).toHaveBeenCalledWith('/deals');
+  });
+});
+
 describe('HeaderSearch component', () => {
   beforeEach(() => navigate.mockClear());
 

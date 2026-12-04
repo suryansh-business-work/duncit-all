@@ -3,12 +3,15 @@ import { ClientError, GraphQLClient, type Variables } from 'graphql-request';
 import type { DocumentNode } from 'graphql';
 import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
 import { APP_HEADER, SURFACE_HEADER, nativePlatformHeaders } from '@duncit/user-core';
-import { aiLimitInError } from '@duncit/utils';
+import { CONSENT_HEADER, aiLimitInError, consentHeaderValue } from '@duncit/utils';
 
 import { config } from '@/constants/config';
 import { ApiError } from '@/utils/errors';
+import { startOperationTiming } from '@/services/clickstream/apiTiming';
+import { getDuid } from '@/services/device-id';
 import { getToken } from '@/services/session';
 import { useAiLimitStore } from '@/stores/aiLimit.store';
+import { analyticsOn, useAnalyticsConsentStore } from '@/stores/analyticsConsent.store';
 import { activeApiUrl } from '@/stores/workspace.store';
 
 /**
@@ -89,11 +92,50 @@ export async function gqlRequest<TResult, TVars extends object = Record<string, 
   variables?: TVars,
   options: { auth?: boolean; token?: string; timeoutMs?: number } = {},
 ): Promise<TResult> {
-  // Read once, before the token: a retry must not carry this session to another server.
-  const apiUrl = await activeApiUrl();
+  // How long the call took, for the clickstream's performance events (its name and timing only).
+  const done = startOperationTiming(document);
+  try {
+    const result = await send(document, variables, options);
+    done(false, false);
+    return result;
+  } catch (error) {
+    // No HTTP status: the request never got an answer (offline, DNS, timeout).
+    done(true, error instanceof ApiError && error.status === undefined);
+    throw error;
+  }
+}
+
+/** Usage analytics on this phone, as the `x-consent` header (the CRM app asks for no marketing consent). */
+function consentHeader(): string {
+  const on = analyticsOn(useAnalyticsConsentStore.getState());
+  return consentHeaderValue(on ? { analytics: true, marketing: false, decided_at: '' } : null);
+}
+
+/**
+ * What every call carries: the client, the token, the device id and the
+ * analytics consent the server checks again before storing any usage data.
+ * Exported for the clickstream's REST uploads, which must arrive the same way.
+ */
+export async function clientHeaders(
+  options: { auth?: boolean; token?: string } = {},
+): Promise<Record<string, string>> {
   const headers: Record<string, string> = { ...CLIENT_HEADERS };
   const token = options.token ?? (options.auth === false ? null : await getToken());
   if (token) headers.Authorization = `Bearer ${token}`;
+  const duid = await getDuid();
+  if (duid) headers['x-duid'] = duid;
+  headers[CONSENT_HEADER] = consentHeader();
+  return headers;
+}
+
+async function send<TResult, TVars extends object>(
+  document: TypedDocumentNode<TResult, TVars>,
+  variables: TVars | undefined,
+  options: { auth?: boolean; token?: string; timeoutMs?: number },
+): Promise<TResult> {
+  // Read once, before the token: a retry must not carry this session to another server.
+  const apiUrl = await activeApiUrl();
+  const headers = await clientHeaders(options);
   const tries = isQuery(document) ? MAX_ATTEMPTS : 1;
   return withRetries(
     () =>

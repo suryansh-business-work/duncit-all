@@ -9,7 +9,7 @@ export default function VenueStudioHeader() {
   return (
     <StudioPageHeader
       icon={<StorefrontRoundedIcon fontSize="small" />}
-      title={t('mweb.venueManage.venueStudio')}
+      title={t('mweb.studioOptions.dashboard')}
     />
   );
 }

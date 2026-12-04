@@ -21,6 +21,19 @@ interface IconLayoutInput {
 const ICON_POSITION_SET = new Set<CategoryIconPosition>(CATEGORY_ICON_POSITIONS);
 const MAX_ICON_SIZE = 200;
 
+/**
+ * A line icon is an image URL the apps fetch and tint: https only (or blank to
+ * clear it), so a typo or a script never reaches a member's screen.
+ */
+export const normalizeLineIconUrl = (value?: string | null): string => {
+  const url = (value ?? '').trim();
+  if (!url) return '';
+  if (!URL.canParse(url) || new URL(url).protocol !== 'https:') {
+    throw new GraphQLError('Line icon must be an https:// image URL', { extensions: { code: 'BAD_USER_INPUT' } });
+  }
+  return url;
+};
+
 /** Normalises an icon-layout input into a stored layout (position defaults to
  * TOP; width/height are clamped to 1–200). Returns undefined to clear it. */
 const toIconLayout = (input?: IconLayoutInput | null): ICategoryIconLayout | undefined => {
@@ -63,6 +76,8 @@ const toPub = (d: any) => {
     name: d.name,
     slug: d.slug,
     icon: d.icon ?? '',
+    icon_dark: d.icon_dark ?? '',
+    line_icon_url: d.line_icon_url ?? '',
     description: d.description ?? '',
     media: (d.media ?? []).map((m: any) => ({ url: m.url, type: m.type ?? 'IMAGE' })),
     level: d.level,
@@ -205,6 +220,8 @@ export const categoryService = {
     level: CategoryLevel;
     parent_id?: string | null;
     icon?: string;
+    icon_dark?: string;
+    line_icon_url?: string;
     description?: string;
     media?: { url: string; type?: 'IMAGE' | 'VIDEO' }[];
     sort_order?: number;
@@ -237,6 +254,8 @@ export const categoryService = {
       level: input.level,
       parent_id: input.parent_id ?? null,
       icon: input.icon ?? '',
+      icon_dark: (input.icon_dark ?? '').trim(),
+      line_icon_url: normalizeLineIconUrl(input.line_icon_url),
       description: input.description ?? '',
       media: input.media ?? [],
       sort_order: input.sort_order ?? 0,
@@ -256,6 +275,8 @@ export const categoryService = {
     input: {
       name?: string;
       icon?: string;
+      icon_dark?: string;
+      line_icon_url?: string;
       description?: string;
       media?: { url: string; type?: 'IMAGE' | 'VIDEO' }[];
       sort_order?: number;
@@ -279,6 +300,8 @@ export const categoryService = {
       doc.slug = slugify(input.name);
     }
     if (input.icon !== undefined) doc.icon = input.icon;
+    if (input.icon_dark !== undefined) doc.icon_dark = input.icon_dark.trim();
+    if (input.line_icon_url !== undefined) doc.line_icon_url = normalizeLineIconUrl(input.line_icon_url);
     if (input.description !== undefined) doc.description = input.description;
     if (input.media !== undefined) doc.media = input.media as any;
     if (input.sort_order !== undefined) doc.sort_order = input.sort_order;

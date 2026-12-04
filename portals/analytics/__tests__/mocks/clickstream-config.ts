@@ -1,0 +1,113 @@
+import type { MockedResponse } from '@apollo/client/testing';
+import { CLICKSTREAM_CONFIG } from '../../src/pages/clickstream/configuration/queries';
+
+const sw = (key: string, group: string, enabled: boolean, sensitive = false) => ({
+  __typename: 'ClickstreamSwitch',
+  key,
+  group,
+  enabled,
+  default_enabled: enabled,
+  sensitive,
+  collection: group !== 'OPERATIONS',
+  source: 'global',
+});
+
+/** A whole Clickstream configuration as the server answers it, every field present. */
+export function clickstreamConfig(over: Record<string, unknown> = {}) {
+  return {
+    __typename: 'ClickstreamConfig',
+    environment: 'staging',
+    version: 7,
+    killed: false,
+    kill_reason: '',
+    kill_at: null,
+    throttle: 'NONE',
+    throttle_reason: '',
+    switches: [sw('heatmaps', 'COLLECTION', true), sw('session_replay', 'SESSION', false, true), sw('android', 'PLATFORM', true)],
+    limits: {
+      __typename: 'ClickstreamLimits',
+      batch_size: 20,
+      flush_interval_ms: 15000,
+      max_queue: 500,
+      max_events_per_session: 5000,
+      max_events_per_user_day: 20000,
+      max_payload_bytes: 64000,
+      sample_rate: 1,
+      replay_sample_rate: 0.1,
+      config_refresh_seconds: 300,
+      config_ttl_seconds: 3600,
+      slow_api_ms: 2000,
+    },
+    recording: {
+      __typename: 'ClickstreamRecordingRules',
+      fps: 2,
+      resolution_scale: 0.5,
+      max_duration_seconds: 60,
+      max_bytes: 5_000_000,
+      max_per_user_day: 3,
+      max_per_day: 200,
+      upload_max_bytes: 1_000_000,
+      wifi_only: true,
+      min_battery_pct: 20,
+      error_triggered: false,
+    },
+    quotas: {
+      __typename: 'ClickstreamQuotas',
+      max_storage_mb: 50000,
+      max_daily_events: 5_000_000,
+      max_replay_mb: 10000,
+      max_recording_mb: 5000,
+      max_queue: 100000,
+      max_cpu_pct: 70,
+      max_memory_pct: 80,
+      max_bandwidth_mb_day: 2000,
+      warning_pct: 80,
+      critical_pct: 95,
+    },
+    privacy: { __typename: 'ClickstreamPrivacy', excluded_screens: ['Login', 'Checkout'], excluded_components: [] },
+    retention: [{ __typename: 'ClickstreamRetentionEntry', data_type: 'raw_clickstream', days: 30, default_days: 30 }],
+    rules: [
+      {
+        __typename: 'ClickstreamRule',
+        id: 'r1',
+        scope: 'PLATFORM',
+        match: 'ios',
+        match_label: '',
+        platform: '',
+        features: [{ __typename: 'ClickstreamFeatureValue', key: 'heatmaps', enabled: false }],
+        sample_rate: null,
+        enabled: true,
+        starts_at: null,
+        expires_at: null,
+        live: true,
+        reason: 'iOS pilot',
+        updated_at: '2026-12-01T10:00:00.000Z',
+      },
+      {
+        __typename: 'ClickstreamRule',
+        id: 'r2',
+        scope: 'SCREEN',
+        match: 'PodDetails',
+        match_label: '',
+        platform: '',
+        features: [{ __typename: 'ClickstreamFeatureValue', key: 'screen_recording', enabled: true }],
+        sample_rate: null,
+        enabled: true,
+        starts_at: null,
+        expires_at: null,
+        live: true,
+        reason: 'recording pilot',
+        updated_at: '2026-12-01T10:00:00.000Z',
+      },
+    ],
+    updated_at: '2026-12-01T10:00:00.000Z',
+    ...over,
+  };
+}
+
+/** The configuration read, answered as often as it is asked. */
+export const configMock = (over: Record<string, unknown> = {}): MockedResponse => ({
+  request: { query: CLICKSTREAM_CONFIG },
+  maxUsageCount: Number.POSITIVE_INFINITY,
+  result: { data: { getClickstreamConfig: clickstreamConfig(over) } },
+});

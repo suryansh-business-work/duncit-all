@@ -1,15 +1,16 @@
+import { useState } from 'react';
 import { XStack, YStack } from 'tamagui';
 import {
   clubAdminGroupHeadings,
-  clubAdminKpiGroups,
   clubAdminKpiLabels,
   clubAdminKpiValue,
+  splitClubAdminKpiGroups,
   type ClubAdminKpiCard,
   type ClubAdminKpis,
 } from '@duncit/utils';
 
 import { SectionHeader } from '@/components/SectionHeader';
-import { StatTile } from '@/components/studio';
+import { SeeMoreToggle, StatTile } from '@/components/studio';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** Two tiles a row, so each figure has room for its en-IN grouping. */
@@ -22,19 +23,23 @@ function pairs(cards: ClubAdminKpiCard[]): ClubAdminKpiCard[][] {
 }
 
 /**
- * The four titled KPI groups — which figures become tiles, in what order and
- * how each is written all come from @duncit/utils, so the Partners console,
- * mWeb and this screen read the same dashboard (rule 27). A short count reads
+ * The four titled KPI groups — Overview leads, the other three open under
+ * "See more". Which figures become tiles, in what order, which lead and how
+ * each is written all come from @duncit/utils, so the Partners console, mWeb
+ * and this screen read the same dashboard (rule 27). A short count reads
  * big; money, a rate or a rating keeps the size that never truncates.
  */
 export function KpiGroupsSection({ kpis }: Readonly<{ kpis: ClubAdminKpis }>) {
   const { t } = useTranslation();
   const headings = clubAdminGroupHeadings(t);
   const labels = clubAdminKpiLabels(t);
+  const [open, setOpen] = useState(false);
+  const { key, more } = splitClubAdminKpiGroups(kpis);
+  const groups = open ? [...key, ...more] : key;
 
   return (
     <YStack gap={24} testID="club-dashboard-kpis">
-      {clubAdminKpiGroups(kpis).map((group) => (
+      {groups.map((group) => (
         <YStack key={group.key} gap={12} testID={`club-dashboard-group-${group.key}`}>
           <SectionHeader title={headings[group.key]} />
           {pairs(group.cards).map((row) => (
@@ -51,6 +56,11 @@ export function KpiGroupsSection({ kpis }: Readonly<{ kpis: ClubAdminKpis }>) {
           ))}
         </YStack>
       ))}
+      <SeeMoreToggle
+        open={open}
+        onToggle={() => setOpen((shown) => !shown)}
+        testID="club-dashboard-kpis-more"
+      />
     </YStack>
   );
 }

@@ -285,6 +285,28 @@ describe('VenueOwnerStatsStrip and VenueStatTiles', () => {
     expect(strip).toHaveTextContent(fallbackT('mweb.venueManagePage.pendingRequests'));
   });
 
+  it('keeps booked slots and capacity under "See more", and opens and folds them on a tap', async () => {
+    render(<VenueOwnerStatsStrip stats={{ potential_earning: 12000, booked_earning: 4500, upcoming_slots: 7, booked_slots: 3, pending_requests: 2, total_capacity: 40 } as never} />);
+    const toggle = screen.getByTestId('venue-slot-earnings-more');
+    const fold = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+    expect(toggle).toHaveTextContent('See more');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(fold).toHaveClass('MuiCollapse-hidden');
+    expect(fold).toContainElement(screen.getByTestId('venue-slot-earnings-booked_slots'));
+    expect(fold).toContainElement(screen.getByTestId('venue-slot-earnings-total_capacity'));
+    expect(fold).not.toContainElement(screen.getByTestId('venue-slot-earnings-pending_requests'));
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveTextContent('See less');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await waitFor(() => expect(fold).not.toHaveClass('MuiCollapse-hidden'));
+    expect(screen.getByTestId('venue-slot-earnings-booked_slots')).toHaveTextContent('3');
+    expect(screen.getByTestId('venue-slot-earnings-total_capacity')).toHaveTextContent('40');
+
+    fireEvent.click(toggle);
+    await waitFor(() => expect(fold).toHaveClass('MuiCollapse-hidden'));
+  });
+
   it('shows listed, capacity and status, with a dash for no capacity', () => {
     const { unmount } = render(<VenueStatTiles listed={3} capacity={40} status="APPROVED" />);
     expect(screen.getByTestId('venue-stat-tiles')).toHaveTextContent('3');
@@ -330,7 +352,7 @@ describe('VenuePageFrame, NoVenuesAlert and the header', () => {
     inRouter(<NoVenuesAlert message="Add your first venue" />);
     expect(screen.getByTestId('no-venues-alert')).toHaveTextContent('Add your first venue');
     render(<VenueStudioHeader />);
-    expect(screen.getByTestId('header')).toHaveTextContent(fallbackT('mweb.venueManage.venueStudio'));
+    expect(screen.getByTestId('header')).toHaveTextContent(fallbackT('mweb.studioOptions.dashboard'));
   });
 
   it('falls back to the first venue in the switcher when the chosen one is gone', () => {

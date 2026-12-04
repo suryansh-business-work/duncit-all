@@ -31,7 +31,7 @@ docker compose up -d --no-deps reacher || true
 # Duncit Intel's vector index (Qdrant). Its own line for the same reason.
 docker compose up -d --no-deps qdrant || true
 
-ALL_SERVICES=(server admin mweb website partners-website partners-app ads-portal ads-website native crm open-wa whisper finance tech support website-app legal ai products marketing onboarding hr employee status earnwith challenge developers regional-club-admin venues clubs club-admins hosts pods communications logs analytics ecomm-portal ecomm-store lite localization cms-site targets gig-jobs mcp loyalty tests intel uploads workflows simulator)
+ALL_SERVICES=(server admin mweb website partners-website partners-app ads-portal ads-website native crm open-wa whisper finance tech support website-app legal ai products marketing onboarding hr employee status earnwith challenge developers regional-club-admin venues clubs club-admins hosts pods communications logs analytics ecomm-portal ecomm-store lite localization cms-site targets gig-jobs mcp loyalty tests intel uploads workflows agents engagement simulator)
 declare -A PORT_OF=(
   [server]=2001 [admin]=2002 [mweb]=2003 [website]=2000
   [partners-website]=2004 [partners-app]=2005 [ads-portal]=2006 [ads-website]=2020 [native]=2022
@@ -44,7 +44,7 @@ declare -A PORT_OF=(
   [communications]=2035 [logs]=2036 [analytics]=2037
   [ecomm-portal]=2038 [ecomm-store]=2039
   [lite]=2040 [localization]=2042 [cms-site]=2043
-  [targets]=2044 [gig-jobs]=2045 [mcp]=2046 [loyalty]=2047 [tests]=2048 [intel]=2049 [uploads]=2050 [workflows]=2051
+  [targets]=2044 [gig-jobs]=2045 [mcp]=2046 [loyalty]=2047 [tests]=2048 [intel]=2049 [uploads]=2050 [workflows]=2051 [agents]=2052 [engagement]=2053
 )
 
 requested_raw="${SERVICES:-}"
@@ -93,6 +93,37 @@ disk_report() {
   du -sh /opt/duncit*/app-builds /opt/duncit-mongo /var/lib/docker/containers 2>/dev/null || true
 }
 
+# Rollback bookkeeping (see deploy/rollback.sh): one line per service in
+# $ROLLBACK_DIR/<service> = "<image ref the container ran> <rollback tag> <deploy run id>".
+# The tag carries the stack's prefix because both stacks share one Docker host.
+ROLLBACK_DIR="$STACK_DIR/.rollback"
+ROLLBACK_TAG="rollback-${CONTAINER_PREFIX%-}"
+mkdir -p "$ROLLBACK_DIR"
+RUN_ID="${DEPLOY_RUN_ID:-manual-$$}"
+save_for_rollback() {
+  local service="$1" container="$2" image_id image_ref repo
+  # The deploy step is retried; on a retry this container may already run the
+  # NEW image. A record this same run wrote is the real previous one — keep it.
+  if [ -f "$ROLLBACK_DIR/$service" ] && [ "$(cut -d' ' -f3 "$ROLLBACK_DIR/$service")" = "$RUN_ID" ]; then
+    echo ">>> $service: rollback image already kept by this run"
+    return 0
+  fi
+  rm -f "$ROLLBACK_DIR/$service"
+  image_id="$(docker inspect --format '{{.Image}}' "$container" 2>/dev/null || true)"
+  image_ref="$(docker inspect --format '{{.Config.Image}}' "$container" 2>/dev/null || true)"
+  if [ -z "$image_id" ] || [ -z "$image_ref" ]; then
+    echo ">>> $service: no running container, nothing to keep for rollback"
+    return 0
+  fi
+  repo="${image_ref%:*}"
+  if docker tag "$image_id" "$repo:$ROLLBACK_TAG"; then
+    echo "$image_ref $repo:$ROLLBACK_TAG $RUN_ID" > "$ROLLBACK_DIR/$service"
+    echo ">>> $service: kept $image_ref as $repo:$ROLLBACK_TAG for rollback"
+  else
+    echo "::warning::$service: could not keep its image for rollback"
+  fi
+}
+
 # Both stacks pull a MOVING tag (:latest / :staging); every image is also kept
 # in the registry under its commit tag, so an untagged image here is never the
 # only copy. A failed or partial deploy leaves such images behind; drop them
@@ -116,6 +147,13 @@ for s in "${to_restart[@]}"; do
   cname="${CONTAINER_PREFIX}${s}"
   port="${PORT_OF[$s]:-}"
   if [ -n "$port" ]; then port=$((port + PORT_OFFSET)); fi
+
+  # Keep the image this container runs under a rollback tag before replacing
+  # it, so deploy/rollback.sh can bring it back if the post-deploy runtime
+  # checks fail. Tagged, it survives the prunes below; rollback.sh drops the
+  # tag once the deploy is judged healthy, so only one spare image per
+  # restarted service exists, and only for the length of the checks.
+  save_for_rollback "$s" "$cname"
 
   if docker ps -a --format '{{.Names}}' | grep -qx "$cname"; then
     echo ">>> Removing existing $cname"

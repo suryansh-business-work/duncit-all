@@ -64,7 +64,7 @@ export function ContactCallForm({ to, error, onSubmit, onCallLine }: Readonly<Pr
       />
       <Separator borderColor="$borderColor" />
       <Text color="$muted" fontSize="$2">
-        {t('crm.call.intro')}
+        {t('crm.call.introCarrier')}
       </Text>
       <DuncitButton
         label={t('crmApp.call.recordedCall')}

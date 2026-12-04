@@ -1,6 +1,6 @@
 import { GraphQLError } from 'graphql';
 import type { Types } from 'mongoose';
-import { WaUserLeadModel, type WaUserLeadDoc } from './whatsapp.model';
+import { WaGroupModel, WaUserLeadModel, type WaUserLeadDoc } from './whatsapp.model';
 import {
   WA_SEND_KINDS,
   WaLeadMessageModel,
@@ -14,7 +14,9 @@ import type { WaConnectionRow } from './whatsapp.service';
 import { normalizePhone } from './whatsapp.phone';
 import { classifyGatewayError, errorText, waLogs } from './whatsapp.logs';
 import { NOT_CONNECTED_HELP, plainProblemOrNull } from './whatsapp.problems';
-import { chatIdOf, syncPersonMessages } from './whatsapp.ingest';
+import { chatIdOf, recordGroupMessages, syncPersonMessages } from './whatsapp.ingest';
+import { parseChatId } from './whatsapp.chat-id';
+import { inSequence } from '@utils/in-sequence';
 import { getSafety, sendUsage, waSafety } from './whatsapp.safety';
 
 /** Sending and reading messages on the linked WhatsApp numbers. */
@@ -256,11 +258,12 @@ export const waMessages = {
     return toMessage(result.message);
   },
 
+  /** A person's messages by their number, or a whole group's by its `@g.us` id (every sender; `scope` is ignored). */
   async list(rawPhone: string, scope?: string | null, page?: number | null, pageSize?: number | null) {
-    const phone = requirePhone(rawPhone);
     const size = Math.min(PAGE_MAX, Math.max(1, Math.trunc(pageSize ?? 50)));
     const at = Math.max(1, Math.trunc(page ?? 1));
-    const filter = { connection_key: KEY, phone, ...scopeFilter(scope) };
+    const group = groupOf(rawPhone);
+    const filter = group ? { connection_key: KEY, group_jid: group } : { connection_key: KEY, phone: requirePhone(rawPhone), ...scopeFilter(scope) };
     const [items, total] = await Promise.all([
       WaLeadMessageModel.find(filter).sort({ sent_at: -1, _id: -1 }).skip((at - 1) * size).limit(size).lean<WaLeadMessageDoc[]>(),
       WaLeadMessageModel.countDocuments(filter),
@@ -269,6 +272,8 @@ export const waMessages = {
   },
 
   async sync(rawPhone: string): Promise<number> {
+    const group = groupOf(rawPhone);
+    if (group) return syncGroup(group);
     const phone = requirePhone(rawPhone);
     try {
       const connected = await connectedAccounts();
@@ -308,6 +313,38 @@ export const waMessages = {
     return WaUserLeadModel.findById(id).lean<WaUserLeadDoc>();
   },
 };
+
+/** The group a `phone` argument names by its JID; null for a number. */
+function groupOf(raw: string | null | undefined): string | null {
+  const chat = parseChatId(raw);
+  return chat?.kind === 'GROUP' ? chat.jid : null;
+}
+
+const GROUP_HISTORY = 100;
+
+/** Read a group's latest messages into the CRM from the accounts in it (else every connected one). */
+async function syncGroup(jid: string): Promise<number> {
+  const group = await WaGroupModel.findOne({ connection_key: KEY, group_jid: jid }).select('name accounts').lean();
+  const members = new Set((group?.accounts ?? []).map((a) => a.phone).filter((p): p is string => !!p));
+  const connected = await connectedAccounts();
+  const readers = connected.filter((conn) => conn.phone && members.has(conn.phone));
+  const accounts = readers.length > 0 ? readers : connected;
+  if (accounts.length === 0) throw badInput(NOT_CONNECTED_HELP);
+  const client = await gatewayClient();
+  const failures: unknown[] = [];
+  const counts = await inSequence(accounts, async (conn) => {
+    try {
+      const rows = await client.history(conn.session_id, jid, GROUP_HISTORY);
+      return await recordGroupMessages(rows, { jid, name: group?.name ?? '' }, conn.phone ?? null);
+    } catch (error) {
+      failures.push(error);
+      await waLogs.error('messages', error, 'Reading a group chat from WhatsApp failed.', undefined, conn.key);
+      return 0;
+    }
+  });
+  if (failures.length === accounts.length) throw new GraphQLError(errorText(failures[0]) || 'The group chat could not be read.');
+  return counts.reduce((sum, count) => sum + count, 0);
+}
 
 /** True when the number is on WhatsApp; the answer is kept on the lead. */
 export async function checkAndSave(phone: string, account?: WaConnectionRow): Promise<boolean> {

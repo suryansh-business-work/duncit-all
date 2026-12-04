@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   emptyVenueOwnerStats,
+  splitVenueOwnerStatTiles,
   venueOwnerStatTiles,
   type VenueOwnerStats,
 } from '../src/venue-dashboard';
@@ -33,6 +34,29 @@ describe('venueOwnerStatTiles', () => {
     const keys = venueOwnerStatTiles(STATS).map((tile) => tile.key);
     expect(keys).not.toContain('total_venues');
     expect(keys).not.toContain('approved_venues');
+  });
+});
+
+describe('splitVenueOwnerStatTiles', () => {
+  it('leads with earnings, upcoming slots and requests, and folds the rest under "See more"', () => {
+    const { key, more } = splitVenueOwnerStatTiles(STATS);
+    expect(key.map((tile) => [tile.key, tile.value])).toEqual([
+      ['potential_earning', 86_500],
+      ['booked_earning', 31_200],
+      ['upcoming_slots', 18],
+      ['pending_requests', 3],
+    ]);
+    expect(more.map((tile) => [tile.key, tile.value])).toEqual([
+      ['booked_slots', 7],
+      ['total_capacity', 140],
+    ]);
+  });
+
+  it('loses no tile and repeats none', () => {
+    const { key, more } = splitVenueOwnerStatTiles(STATS);
+    expect([...key, ...more].map((tile) => tile.key).sort()).toEqual(
+      venueOwnerStatTiles(STATS).map((tile) => tile.key).sort(),
+    );
   });
 });
 

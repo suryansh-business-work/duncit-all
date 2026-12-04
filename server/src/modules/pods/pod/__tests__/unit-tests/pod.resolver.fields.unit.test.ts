@@ -55,6 +55,18 @@ describe('Pod simple fields', () => {
     expect(Pod.hidden_reason({ hidden_reason: 'spam' }, {}, anon())).toBeNull();
   });
 
+  it('shows the venue decline reason to the pod’s hosts and staff only, and only while declined', () => {
+    const declined = { venue_approval_status: 'DECLINED', venue_decline_reason: 'Closed that day', pod_hosts_id: ['h1', new Types.ObjectId()] };
+    expect(Pod.venue_decline_reason(declined, {}, user('h1'))).toBe('Closed that day');
+    expect(Pod.venue_decline_reason(declined, {}, admin())).toBe('Closed that day');
+    expect(Pod.venue_decline_reason(declined, {}, user('member'))).toBeNull();
+    expect(Pod.venue_decline_reason(declined, {}, anon())).toBeNull();
+    // A pod sent again (no longer declined), or a refusal with no words, says nothing.
+    expect(Pod.venue_decline_reason({ ...declined, venue_approval_status: 'PENDING' }, {}, user('h1'))).toBeNull();
+    expect(Pod.venue_decline_reason({ ...declined, venue_decline_reason: '' }, {}, user('h1'))).toBeNull();
+    expect(Pod.venue_decline_reason({ venue_approval_status: 'DECLINED', venue_decline_reason: 'x' }, {}, user('h1'))).toBeNull();
+  });
+
   it('club_hidden_reason needs a club-hidden pod, a club id and a staff reader', async () => {
     loadClub.mockResolvedValue({ hidden_reason: 'club closed' });
     const parent = { hidden_by_club: true, club_id: 'c1' };

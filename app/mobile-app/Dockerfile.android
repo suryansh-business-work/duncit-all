@@ -68,6 +68,8 @@ RUN --mount=type=cache,target=/root/.npm \
 COPY server/src/modules /repo/server/src/modules
 # Chat schemas (rooms, staff, support) live in the chat service folder.
 COPY server/src/microservices /repo/server/src/microservices
+# `npm run codegen` first turns those type definitions into plain SDL with this script.
+COPY scripts/verify-gql-schema.mjs /repo/scripts/verify-gql-schema.mjs
 
 # App source last (edited most often) → an app edit only re-runs codegen, not the
 # install. `.dockerignore` keeps node_modules/android build state out, so this

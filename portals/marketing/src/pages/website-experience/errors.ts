@@ -36,6 +36,8 @@ const TOP_STEP: Readonly<Record<string, StepKey>> = {
   pages: 'placement',
   exclude_pages: 'placement',
   variants: 'content',
+  // A campaign's goal is met by what its content holds, so that is where it is put right.
+  goal: 'content',
   starts_at: 'schedule',
   ends_at: 'schedule',
   timezone: 'schedule',

@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { colorThemeDefaults } from '@duncit/auth-tokens';
 import {
   emptyThemeTokens,
   type ThemeTokenSourceValue,
@@ -59,6 +60,7 @@ export const BRANDING_FIELDS = `
   privacy_url
   app_min_supported_version
   home_all_vibe_icon_url
+  home_all_vibe_icon_dark_url
   home_all_vibe_icon_layout {
     position
     width
@@ -78,6 +80,11 @@ export const BRANDING_FIELDS = `
   theme_tokens_dark {
     ${THEME_TOKEN_FIELDS}
   }
+  default_color_theme
+  default_color_mode
+  enabled_color_themes
+  home_host_cta_image_url
+  home_discover_card_image_url
   updated_at
 `;
 
@@ -148,6 +155,12 @@ export interface BrandingFormState {
   theme_token_source: ThemeTokenSourceValue;
   theme_tokens_light: ThemeTokenValues;
   theme_tokens_dark: ThemeTokenValues;
+  default_color_theme: string;
+  default_color_mode: 'LIGHT' | 'DARK' | 'SYSTEM';
+  /** Empty = every theme offered. */
+  enabled_color_themes: string[];
+  home_host_cta_image_url: string;
+  home_discover_card_image_url: string;
 }
 
 export type PlatformPrefix = 'mweb' | 'mobile' | 'portals';
@@ -191,6 +204,11 @@ export const emptyBrandingForm: BrandingFormState = {
   theme_token_source: 'LOCAL',
   theme_tokens_light: emptyThemeTokens(),
   theme_tokens_dark: emptyThemeTokens(),
+  default_color_theme: colorThemeDefaults.theme,
+  default_color_mode: 'DARK',
+  enabled_color_themes: [],
+  home_host_cta_image_url: '',
+  home_discover_card_image_url: '',
 };
 
 /**

@@ -10,7 +10,7 @@
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { createRoutesFromElements, matchRoutes, Navigate } from 'react-router';
 import { describe, expect, it } from 'vitest';
-import { STUDIO_OPTIONS_ENTRY, STUDIO_OPTION_LIST, type PartnerStudioMode } from '@duncit/utils';
+import { STUDIO_OPTIONS_ENTRY, STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS, type PartnerStudioMode } from '@duncit/utils';
 import App from '../App';
 import { sectionRoleFor } from '../config/partner-sections';
 import { EventRequestsPage } from '@duncit/shell';
@@ -52,6 +52,17 @@ describe('studio options routes', () => {
       expect(pattern, `${mode} → ${option.key} (${option.portal})`).not.toBe('*');
       expect(pattern).not.toBeNull();
     }
+  });
+
+  it('opens Help, Gig Jobs and Earn, which end every studio', () => {
+    for (const item of STUDIO_SHARED_SECTIONS.flatMap((section) => section.items)) {
+      expect(patternFor(item.portal), item.key).not.toBe('*');
+    }
+  });
+
+  it('opens Requested Pods and Draft Pods, the pages Your Pods split into', () => {
+    expect(patternFor('/host/requested-pods')).toBe('/host/requested-pods');
+    expect(patternFor('/host/draft-pods')).toBe('/host/draft-pods');
   });
 
   it('opens each venue setup page on its own route, kept to the venue studio', () => {

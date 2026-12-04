@@ -5,6 +5,8 @@ import { useStatusStore, type StatusFeed } from '@/stores/status.store';
 import { useRefreshRegistration } from '@/components/PullToRefresh';
 
 export type StatusPost = StatusFeed['stories'][number];
+/** What a slide is built from: My Status asks for neither the club nor the author. */
+type SlidePost = Omit<StatusPost, 'club_id' | 'author'>;
 
 export interface StatusSlide {
   id: string;
@@ -46,7 +48,7 @@ export interface StatusGroup {
 const oldestFirst = (a: { created_at: string }, b: { created_at: string }) =>
   new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
 
-const toSlide = (post: StatusPost): StatusSlide => ({
+const toSlide = (post: SlidePost): StatusSlide => ({
   id: post.id,
   imageUrl: post.image_url,
   mediaType: post.media_type ?? 'IMAGE',
@@ -59,11 +61,11 @@ const toSlide = (post: StatusPost): StatusSlide => ({
 });
 
 /** Build one group per author, keeping every story as a chronological slide. */
-function groupByAuthor(
-  posts: StatusPost[],
-  meta?: (post: StatusPost) => { name: string; photo?: string | null },
+function groupByAuthor<P extends SlidePost>(
+  posts: P[],
+  meta?: (post: P) => { name: string; photo?: string | null },
 ): StatusGroup[] {
-  const byAuthor = new Map<string, StatusPost[]>();
+  const byAuthor = new Map<string, P[]>();
   posts.forEach((post) => {
     const list = byAuthor.get(post.author_id) ?? [];
     list.push(post);

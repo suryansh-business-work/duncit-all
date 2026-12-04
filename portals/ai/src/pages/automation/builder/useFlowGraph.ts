@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { applyEdgeChanges, applyNodeChanges, type Connection, type Edge, type EdgeChange, type NodeChange } from '@xyflow/react';
+import type { Connection, Edge, EdgeChangeset, NodeChangeset } from '@xyflow/react';
 import { NODE_KINDS, type NodeKind } from '../node-kinds';
 import { exitsOf, newId, nextPosition, toCanvasEdges, toCanvasNodes, type CanvasNode } from '../graph-io';
 import type { AutomationChannel, AutomationFlow, FlowIssue, NodeData } from '../types';
@@ -41,14 +41,14 @@ export function useFlowGraph(channel: AutomationChannel) {
     [applyIssues]
   );
 
-  const onNodesChange = useCallback((changes: NodeChange<CanvasNode>[]) => {
-    setNodes((current) => applyNodeChanges(changes, current));
-    if (changes.some((change) => change.type === 'position' || change.type === 'remove')) setDirty(true);
+  const onNodesChange = useCallback((changes: NodeChangeset<CanvasNode>) => {
+    setNodes((current) => changes.applyTo(current));
+    if (changes.getByType('position').length || changes.getByType('remove').length) setDirty(true);
   }, []);
 
-  const onEdgesChange = useCallback((changes: EdgeChange[]) => {
-    setEdges((current) => applyEdgeChanges(changes, current));
-    if (changes.some((change) => change.type === 'remove')) setDirty(true);
+  const onEdgesChange = useCallback((changes: EdgeChangeset<Edge>) => {
+    setEdges((current) => changes.applyTo(current));
+    if (changes.getByType('remove').length) setDirty(true);
   }, []);
 
   const connect = useCallback((source: string, sourceHandle: string, target: string) => {

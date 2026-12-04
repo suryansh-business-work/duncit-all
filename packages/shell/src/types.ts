@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ApolloClient } from '@apollo/client';
-import type { AccentColors, ComponentExtend } from '@duncit/theme';
+import type { AccentColors, ComponentExtend, PortalColorThemes } from '@duncit/theme';
 import type { UserProviderProps } from '@duncit/user-context';
 import type { FlatCatalogue } from '@duncit/i18n';
 
@@ -26,6 +26,13 @@ export interface AppNavItem {
   caption?: string;
   /** Translation key for `caption`, same arrangement as `labelKey`. */
   captionKey?: string;
+  /**
+   * Extra words the sidebar's "Search menu…" and the header search also match
+   * (payout → Withdrawal). Never shown.
+   */
+  keywords?: string[];
+  /** Translation key for `keywords`: comma-separated words, resolved by `localizeNav`. */
+  keywordsKey?: string;
   /** Highlighted "featured" card treatment for a leaf (e.g. Partners' "Earn with Duncit"). */
   featured?: boolean;
   /**
@@ -124,6 +131,8 @@ export interface PortalBootConfig {
   colorModeKey: string;
   /** Brand accent passed to the shared theme; omit to use the Duncit default. */
   accent?: AccentColors;
+  /** Colour themes people can pick in the header's Appearance menu (the CRM portal); overrides `accent`. */
+  colorThemes?: PortalColorThemes;
   /** Human console title, e.g. `Duncit CRM` — the chrome's header brand link. */
   fullName?: string;
   /** Sidebar navigation tree rendered by the shared chrome. */

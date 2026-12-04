@@ -14,6 +14,8 @@ import { actor } from './whatsapp.ops.resolver';
 import { plainProblemOrNull, withPlainProblems } from './whatsapp.problems';
 
 const RW = [...CRM_RW];
+/** Who may look at the linked numbers and their groups: CRM, and Communications, whose WhatsApp page runs the same groups. Linking a number stays CRM's. */
+const READ = [...CRM_RW, 'COMMUNICATIONS_MANAGER'];
 /** What older CRM builds get in place of a key they never showed. */
 const MASKED_KEY = '********';
 
@@ -71,11 +73,11 @@ export const waLeadsResolvers = {
   WaContact: { duncit_user: matchedUser },
   Query: withPlainProblems({
     waAccounts: async (_p: unknown, args: { refresh?: boolean | null }, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, READ);
       return (await waAccounts.list({ refresh: args.refresh === true })).map(toConnection);
     },
     waConnection: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, READ);
       return toConnection(await whatsappService.getConnection(args.account_id));
     },
     waStatus: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
@@ -95,7 +97,7 @@ export const waLeadsResolvers = {
       return toPage(await whatsappData.listCommunities(args.input ?? {}), toCommunity);
     },
     waGroups: async (_p: unknown, args: { input?: WaQuery }, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, READ);
       return toPage(await whatsappData.listGroups(args.input ?? {}), toGroup);
     },
     waContacts: async (_p: unknown, args: { input?: WaQuery }, ctx: GraphQLContext) => {

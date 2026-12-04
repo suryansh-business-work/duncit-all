@@ -352,6 +352,10 @@ export async function refundAndNotifyCancellation(
   }
 
   await whatsappPodCancellation(doc, initiatedBy, audience, refundedByUser);
+  // The club's WhatsApp group hears it once per pod, whoever cancelled it.
+  await import('@modules/clubs/clubWhatsapp/clubWa.events')
+    .then(({ recordClubWaEvent }) => recordClubWaEvent({ trigger: 'POD_CANCELLED', key: `pod:${String(doc._id)}`, pod_id: doc._id, club_id: doc.club_id }))
+    .catch((error) => logs.server.warn('pod.cancelRefund', 'clubWhatsapp', { error }));
   await notifyPartnersOfCancellation(doc, initiatedBy, actorUserId);
 
   return paymentRefunds.size;

@@ -69,6 +69,9 @@ export const appConfig = {
       label: 'Infrastructure', labelKey: 'techMobile.navInfrastructure',
       icon: 'dns',
       children: [
+        // First: before anyone opens a terminal, the question is what is
+        // breaking at runtime right now, and since which deploy.
+        { label: 'Runtime Health', labelKey: 'shell.nav.runtimeHealth', to: '/runtime-health', icon: 'insights' },
         {
           label: 'Server', labelKey: 'shell.nav.server',
           icon: 'dns',
@@ -195,6 +198,21 @@ export const appConfig = {
         { label: 'Provider Integrations', labelKey: 'speech.nav.integrations', to: '/speech/integrations', icon: 'hub' },
         { label: 'Monitoring', labelKey: 'speech.nav.monitoring', to: '/speech/monitoring', icon: 'timeline' },
         { label: 'Settings', labelKey: 'speech.nav.settings', to: '/speech/settings', icon: 'tune' },
+      ],
+    },
+    {
+      // The self-hosted WhatsApp gateway every CRM and MCP WhatsApp tool goes through.
+      label: 'OpenWA', labelKey: 'openwa.nav.title',
+      icon: 'whatsapp',
+      children: [
+        { label: 'Dashboard', labelKey: 'openwa.nav.dashboard', to: '/openwa', icon: 'dashboard' },
+        { label: 'Chats & history', labelKey: 'openwa.nav.chats', to: '/openwa/chats', icon: 'chat' },
+        { label: 'Events', labelKey: 'openwa.nav.events', to: '/openwa/events', icon: 'timeline' },
+        { label: 'Coverage', labelKey: 'openwa.nav.coverage', to: '/openwa/coverage', icon: 'rule' },
+        { label: 'Run a capability', labelKey: 'openwa.nav.run', to: '/openwa/run', icon: 'code' },
+        { label: 'Analytics', labelKey: 'openwa.nav.analytics', to: '/openwa/analytics', icon: 'analytics' },
+        { label: 'Audit log', labelKey: 'openwa.nav.audit', to: '/openwa/audit', icon: 'policy' },
+        { label: 'Settings', labelKey: 'openwa.nav.settings', to: '/openwa/settings', icon: 'tune' },
       ],
     },
   ],

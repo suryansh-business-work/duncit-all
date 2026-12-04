@@ -12,7 +12,7 @@ import UserMessage from '../../src/pages/chat/messages/UserMessage';
 import { bootstrap, renderWithProviders } from '../testkit';
 
 vi.mock('../../src/components/approval/MessageApprovals', () => ({ default: ({ ids }: { ids: string[] }) => <div data-testid="approvals">{ids.join(',')}</div> }));
-vi.mock('../../src/pages/chat/composer/MicButton', () => ({ default: ({ onText }: { onText: (t: string) => void }) => <button type="button" onClick={() => onText('spoken words')}>mic</button> }));
+vi.mock('../../src/pages/chat/composer/MicButton', () => ({ default: () => null }));
 
 const boot = bootstrap();
 const settings = { model: 'gpt-4o', environment: 'STAGING', sources: [] as string[] };
@@ -44,12 +44,6 @@ describe('Composer', () => {
     const { onStop } = renderComposer({ draft: 'hi', streaming: true });
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.stop' }));
     expect(onStop).toHaveBeenCalled();
-  });
-
-  it('appends dictated text to the draft', () => {
-    const { onDraft } = renderComposer({ draft: 'show' });
-    fireEvent.click(screen.getByRole('button', { name: 'mic' }));
-    expect(onDraft).toHaveBeenCalledWith('show spoken words');
   });
 
   it('offers Both only to people who may read both environments', () => {

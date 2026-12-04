@@ -3,33 +3,21 @@ import type { GraphQLContext } from '@context';
 import { hasRole, requireRole } from '@middleware/rbac';
 import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
-import { callMediaSettings, missingTwilioFields, resolveAgentNumber } from './call.config';
 import { controlCall, CALL_ACTIONS, type CallAction } from './call.conference';
-import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import { crmAiCallOptions, crmCallSetup } from './call.setup';
 
-/** Who may edit the TWILIO entry — the Tech portal's own environment managers. */
+/** Who may edit the TWILIO and VOBIZ entries — the Tech portal's own environment managers. */
 const TWILIO_CONFIGURERS = ['SUPER_ADMIN', 'TECH_MANAGER'];
 
 export const crmCallResolvers = {
   Query: {
     crmCallSetup: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const user = requireRole(ctx, CRM_RW);
-      const [missing, from, agent, media] = await Promise.all([
-        missingTwilioFields(),
-        getRuntimeEnvValue('TWILIO_PHONE_NUMBER'),
-        resolveAgentNumber(user.id),
-        callMediaSettings(),
-      ]);
-      return {
-        configured: missing.length === 0,
-        missing,
-        from_number: from.trim() || null,
-        agent_number: agent?.number ?? null,
-        agent_source: agent?.source ?? null,
-        recording_enabled: media.record,
-        live_transcription: media.liveTranscription,
-        can_configure: hasRole(user, TWILIO_CONFIGURERS),
-      };
+      return crmCallSetup(user.id, hasRole(user, TWILIO_CONFIGURERS));
+    },
+    crmAiCallOptions: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, CRM_RW);
+      return crmAiCallOptions();
     },
     myActiveCrmCall: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const user = requireRole(ctx, CRM_RW);

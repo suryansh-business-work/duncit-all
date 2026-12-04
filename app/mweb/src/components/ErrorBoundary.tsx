@@ -7,6 +7,7 @@ import { SUBMIT_APP_FEEDBACK_SDL, buildAppFeedbackInput } from '@duncit/slack';
 import { buildCrashReportMessage, type BoundaryScope, type CrashReport } from '@duncit/utils';
 import { apolloClient } from '../apollo';
 import { isStaleChunkError, reloadForStaleChunk } from './staleChunkReload';
+import { reportRenderError } from '../app/clickstream/usePerformanceTracking';
 
 const SUBMIT_APP_FEEDBACK = gql(SUBMIT_APP_FEEDBACK_SDL);
 
@@ -18,7 +19,10 @@ const SUBMIT_APP_FEEDBACK = gql(SUBMIT_APP_FEEDBACK_SDL);
  */
 function onCaught(error: unknown): 'warn' | 'error' {
   reloadForStaleChunk(error);
-  return isStaleChunkError(error) ? 'warn' : 'error';
+  if (isStaleChunkError(error)) return 'warn';
+  // Clickstream: the error's name only, so error sessions can be found and replayed.
+  reportRenderError(error);
+  return 'error';
 }
 
 /**

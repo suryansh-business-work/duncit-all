@@ -45,7 +45,12 @@ export const categoryTypeDefs = /* GraphQL */ `
     id: ID!
     name: String!
     slug: String!
+    "The light-mode icon: an image URL, an emoji or an icon name."
     icon: String
+    "The icon drawn in dark mode and on a selected (accent-filled) tile, the same kinds of value as icon; blank = use icon."
+    icon_dark: String!
+    "A one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use icon."
+    line_icon_url: String! @deprecated(reason: "Use icon (light mode) and icon_dark (dark mode).")
     description: String
     media: [CategoryMedia!]!
     level: CategoryLevel!
@@ -88,6 +93,10 @@ export const categoryTypeDefs = /* GraphQL */ `
     level: CategoryLevel!
     parent_id: ID
     icon: String
+    "The dark-mode icon, the same kinds of value as icon; blank = use icon."
+    icon_dark: String
+    "An https:// image URL, or blank. Deprecated: use icon and icon_dark."
+    line_icon_url: String
     description: String
     media: [CategoryMediaInput!]
     sort_order: Int
@@ -103,6 +112,10 @@ export const categoryTypeDefs = /* GraphQL */ `
   input UpdateCategoryInput {
     name: String
     icon: String
+    "The dark-mode icon, the same kinds of value as icon; blank = use icon."
+    icon_dark: String
+    "An https:// image URL, or blank. Deprecated: use icon and icon_dark."
+    line_icon_url: String
     description: String
     media: [CategoryMediaInput!]
     sort_order: Int

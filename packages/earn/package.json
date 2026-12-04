@@ -12,7 +12,8 @@
     "@duncit/app-settings": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/onboarding": "workspace:*",
-    "@duncit/slots": "workspace:*"
+    "@duncit/slots": "workspace:*",
+    "@duncit/utils": "workspace:*"
   },
   "peerDependencies": {
     "@apollo/client": ">=3",
@@ -25,25 +26,25 @@
     "zod": ">=4"
   },
   "devDependencies": {
-    "@apollo/client": "^4.3.1",
-    "@hookform/resolvers": "^5.9.1",
-    "@mui/icons-material": "^9.4.0",
-    "@mui/material": "^9.4.0",
+    "@apollo/client": "4.3.8",
+    "@hookform/resolvers": "^7.0.10",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.7",
-    "@types/react": "^19.3.0",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^4.1.11",
     "graphql": "^16.14.2",
     "jsdom": "^30.1.1",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-hook-form": "^7.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
     "typescript": "^7.0.2",
     "vitest": "^4.1.11",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "scripts": {
     "deps:check": "node ../../scripts/deps.mjs check",

@@ -4,6 +4,7 @@ import { crmTextToHtml } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { trackMessageLogged } from '@/features/analytics/crmEvents';
 import { sanitizeHtml } from '@/components/rich-text';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import {
@@ -113,8 +114,10 @@ function ComposeSheet({
         ...contentOf(values, body, defaultSubject),
       });
       // An email that did not go stays, to try again without writing it twice.
-      if (result.ok) dropComposeDraft(draftKey);
-      else keepComposeDraft(draftKey, values, opened);
+      if (result.ok) {
+        dropComposeDraft(draftKey);
+        trackMessageLogged(kind, id, 'email');
+      } else keepComposeDraft(draftKey, values, opened);
       onResult(result.message ?? t('crm.compose.done'), result.ok);
       onClose();
     } catch (err) {

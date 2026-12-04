@@ -25,6 +25,21 @@ export interface ICategory extends Document {
   name: string;
   slug: string;
   icon?: string;
+  /**
+   * The icon drawn in DARK mode and on a selected (accent-filled) tile — the
+   * same kinds of value as `icon`, which is the light-mode one. Blank = `icon`
+   * everywhere, so app versions that know only `icon` keep working.
+   */
+  icon_dark?: string;
+  /**
+   * @deprecated Use `icon` (light mode) and `icon_dark` (dark mode). Kept for
+   * app builds that still ask for it.
+   *
+   * A one-colour line icon (white on transparent PNG) the apps TINT to the
+   * theme — mWeb masks it, native sets tintColor. `icon` stays for app versions
+   * that draw a picture as it is. Blank = those apps fall back to `icon`.
+   */
+  line_icon_url?: string;
   description?: string;
   media: ICategoryMedia[];
   level: CategoryLevel;
@@ -84,6 +99,8 @@ const categorySchema = new Schema<ICategory>(
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true, lowercase: true, trim: true },
     icon: { type: String, default: '' },
+    icon_dark: { type: String, default: '' },
+    line_icon_url: { type: String, default: '' },
     description: { type: String, default: '' },
     media: { type: [mediaSchema], default: [] },
     level: { type: String, enum: ['SUPER', 'CATEGORY', 'SUB'], required: true },

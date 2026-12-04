@@ -37,6 +37,7 @@ const NO_E2E_SURFACE = new Map([
   ],
   ['@duncit/category', 'library — rendered end-to-end by admin + mWeb'],
   ['@duncit/club-form', 'library — rendered end-to-end by admin + partners-app'],
+  ['@duncit/club-hosts', 'library — the club hosts list and host page are rendered end-to-end by partners-app + mWeb'],
   [
     '@duncit/communication',
     'zero-dep messaging contracts + template parser, no DOM — exercised end-to-end by the Marketing and Admin WhatsApp consoles',
@@ -129,6 +130,10 @@ const NO_E2E_SURFACE = new Map([
   [
     '@duncit/venue-rentals',
     'library — the rentals board is rendered end-to-end by mWeb, partners-app and the finance + venues consoles',
+  ],
+  [
+    '@duncit/whatsapp-groups',
+    'library — the groups panel and the club WhatsApp panel are rendered end-to-end by the Communications, CRM, Clubs and partners portals',
   ],
   [
     '@duncit/user-core',

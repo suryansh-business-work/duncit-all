@@ -57,6 +57,14 @@ describe('LeavePage', () => {
     expect(within(screen.getByRole('row', { name: /Casual leave/ })).getByText('A twelfth each month')).toBeInTheDocument();
   });
 
+  it('finds a leave type by its name or code', async () => {
+    renderLeave('?selectedtab=types', [leaveTypesMock([casualLeaveType(), casualLeaveType({ id: 'lt2', name: 'Sick leave', code: 'SL' })])]);
+    await screen.findByRole('row', { name: /Sick leave/ });
+    fireEvent.change(screen.getByLabelText('Search rows'), { target: { value: 'sl' } });
+    await waitFor(() => expect(screen.queryByRole('row', { name: /Casual leave/ })).not.toBeInTheDocument());
+    expect(screen.getByRole('row', { name: /Sick leave/ })).toBeInTheDocument();
+  });
+
   it('adds a leave type', async () => {
     const saved = vi.fn(() => ({ data: { saveHrLeaveType: casualLeaveType({ id: 'lt3', name: 'Sick leave', code: 'SL' }) } }));
     const input = { name: 'Sick leave', code: 'SL', paid: true, annual_quota: 12, accrual: 'YEARLY', carry_forward_max: 0, allow_half_day: true, active: true } as const;
@@ -90,6 +98,14 @@ describe('LeavePage', () => {
     fireEvent.click(screen.getByTestId('hr-holidays-year-prev'));
     expect(await screen.findByText('No holidays in 2025 yet.')).toBeInTheDocument();
     expect(screen.getByTestId('hr-holidays-year-value')).toHaveTextContent('2025');
+  });
+
+  it('finds a holiday by its name', async () => {
+    renderLeave('?selectedtab=holidays&year=2026', [holidaysMock(2026, [DIWALI, REPUBLIC_DAY])]);
+    await screen.findByRole('row', { name: /Diwali/ });
+    fireEvent.change(screen.getByLabelText('Search rows'), { target: { value: 'republic' } });
+    await waitFor(() => expect(screen.queryByRole('row', { name: /Diwali/ })).not.toBeInTheDocument());
+    expect(screen.getByRole('row', { name: /Republic Day/ })).toBeInTheDocument();
   });
 
   it('shows this year when the URL names none it can read', async () => {

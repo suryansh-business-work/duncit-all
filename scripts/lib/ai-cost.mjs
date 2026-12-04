@@ -1,6 +1,6 @@
 /**
- * Token usage and estimated cost of the Claude Code work behind each commit,
- * for scripts/ai-cost-report.mjs (the "AI cost" comment on a pull request).
+ * Token usage and estimated cost, per model, of the Claude Code work behind a
+ * pull request, for scripts/ai-cost-report.mjs (the PR's one "AI cost" comment).
  *
  * The numbers are MEASURED, not guessed: Claude Code writes every API call it
  * makes to a session transcript (`~/.claude/projects/<repo>/<session>.jsonl`)
@@ -20,10 +20,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const MARKER = 'duncit-ai-cost:v1';
+export const MARKER = 'duncit-ai-cost:v2';
+/** Every AI-cost comment carries it: this version's and the older per-commit (v1) ones. */
+export const MARKER_PREFIX = 'duncit-ai-cost:';
 const PRICING_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ai-pricing.json');
 const TOKENS_PER_RATE = 1_000_000;
-const MAX_SUBJECT = 72;
 
 export function loadPricing(file = PRICING_FILE) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -116,23 +117,25 @@ export function collectMessages(text, into = new Map()) {
 }
 
 function emptyTotals() {
-  return { messages: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, costUsd: 0, models: new Map(), editors: new Map(), unpriced: new Set() };
+  return { messages: 0, output: 0, costUsd: 0, models: new Map(), unpriced: new Set() };
 }
+
+/** Input is everything sent to the model: fresh tokens plus what was written to and read from the cache. */
+const sentTokens = (tokens) => tokens.input + tokens.cacheRead + tokens.cacheWrite5m + tokens.cacheWrite1h;
 
 function addMessage(totals, record, pricing) {
   const { tokens } = record;
-  totals.messages += 1;
-  totals.input += tokens.input;
-  totals.output += tokens.output;
-  totals.cacheRead += tokens.cacheRead;
-  totals.cacheWrite += tokens.cacheWrite5m + tokens.cacheWrite1h;
   const usd = costUsd(tokens, record.model, pricing);
+  totals.messages += 1;
+  totals.output += tokens.output;
   if (usd === null) totals.unpriced.add(record.model);
   else totals.costUsd += usd;
-  totals.models.set(record.model, (totals.models.get(record.model) ?? 0) + (usd ?? 0));
-  const editor = pricing.editors[record.editor] ?? record.editor;
-  if (!totals.editors.has(editor)) totals.editors.set(editor, new Set());
-  if (record.version) totals.editors.get(editor).add(record.version);
+  const model = totals.models.get(record.model) ?? { input: 0, output: 0, usd: 0, unpriced: false };
+  model.input += sentTokens(tokens);
+  model.output += tokens.output;
+  if (usd === null) model.unpriced = true;
+  else model.usd += usd;
+  totals.models.set(record.model, model);
 }
 
 /**
@@ -164,80 +167,88 @@ export function buildWindows(commits, parentCommittedMs) {
   });
 }
 
-/** Marker comments already on the PR → the commits they covered and what they cost. */
-export function parseReported(commentBodies) {
-  const costBySha = new Map();
-  const pattern = new RegExp(String.raw`<!-- ${MARKER} (\{.*?\}) -->`);
-  for (const body of commentBodies) {
-    const found = pattern.exec(body);
-    if (!found) continue;
-    try {
-      for (const [sha, usd] of Object.entries(JSON.parse(found[1]).commits ?? {})) costBySha.set(sha, num(usd));
-    } catch {
-      continue; // a hand-edited marker: treat that comment as not covering any commit
-    }
+/**
+ * Adds per-model usage (`model id → { input, output, usd, unpriced }`, a Map or
+ * a plain object) into the plain object `into`, which it returns.
+ */
+export function addModels(into, models) {
+  const entries = models instanceof Map ? [...models] : Object.entries(models ?? {});
+  for (const [model, usage] of entries) {
+    const sum = into[model] ?? { input: 0, output: 0, usd: 0, unpriced: false };
+    sum.input += num(usage.input);
+    sum.output += num(usage.output);
+    sum.usd += num(usage.usd);
+    sum.unpriced ||= usage.unpriced === true;
+    into[model] = sum;
   }
-  return costBySha;
+  return into;
 }
 
-const fmtInt = (value) => value.toLocaleString('en-US');
+const MARKER_PATTERN = new RegExp(String.raw`<!-- ${MARKER} (\{.*?\}) -->`);
+
+/** What the PR's AI-cost comment carries: the newest commit it covers and the usage per model; null if none. */
+export function parseState(body) {
+  const found = MARKER_PATTERN.exec(body ?? '');
+  if (!found) return null;
+  try {
+    const state = JSON.parse(found[1]);
+    if (typeof state.lastSha !== 'string') return null;
+    return { lastSha: state.lastSha, models: addModels({}, state.models) };
+  } catch {
+    return null; // a hand-edited marker: the next run measures the whole PR again
+  }
+}
+
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+/** A token count with its short form in brackets once it reaches a thousand: 6,803,315 (6.8M). */
+const fmtInt = (value) => (value >= 1000 ? `${value.toLocaleString('en-US')} (${compact.format(value)})` : value.toLocaleString('en-US'));
 const fmtUsd = (value) => `$${value.toFixed(value >= 1 ? 2 : 3)}`;
-const cell = (text) => text.replaceAll('|', String.raw`\|`).replaceAll('\n', ' ');
+const costText = ({ usd, unpriced }) => (unpriced ? `${fmtUsd(usd)} + unpriced` : fmtUsd(usd));
 
-function modelsCell(totals, pricing) {
-  if (totals.models.size === 0) return '—';
-  return [...totals.models]
-    .sort((a, b) => b[1] - a[1])
-    .map(([model, usd]) => `${findRates(model, pricing)?.label ?? model} · ${fmtUsd(usd)}`)
-    .join('<br>');
+function addRow(sum, usage) {
+  sum.input += usage.input;
+  sum.output += usage.output;
+  sum.usd += usage.usd;
+  sum.unpriced ||= usage.unpriced;
+  return sum;
 }
 
-function editorsCell(totals) {
-  if (totals.editors.size === 0) return '—';
-  return [...totals.editors]
-    .map(([editor, versions]) => (versions.size ? `${editor} (Claude Code ${[...versions].sort((a, b) => a.localeCompare(b)).join(', ')})` : editor))
-    .join('<br>');
-}
-
-function costCell(totals) {
-  if (totals.messages === 0) return '—';
-  return totals.unpriced.size ? `${fmtUsd(totals.costUsd)} + unpriced` : fmtUsd(totals.costUsd);
-}
-
-/** Input is everything sent to the model: fresh tokens plus what was written to and read from the cache. */
-function tokenCells(totals) {
-  if (totals.messages === 0) return ['—', '—', '—', '—'];
-  const input = totals.input + totals.cacheWrite + totals.cacheRead;
-  return [input, totals.cacheRead, totals.cacheWrite, totals.output].map(fmtInt);
+/** Model ids grouped under their rate-card label (dated snapshots share one row), costliest first. */
+function rowsByLabel(models, pricing) {
+  const rows = new Map();
+  for (const [model, usage] of Object.entries(models)) {
+    const label = findRates(model, pricing)?.label ?? model;
+    rows.set(label, addRow(rows.get(label) ?? { label, input: 0, output: 0, usd: 0, unpriced: false }, usage));
+  }
+  return [...rows.values()].sort((a, b) => b.usd - a.usd || a.label.localeCompare(b.label));
 }
 
 /**
- * The PR comment. `rows` are `{ sha, subject, totals }`; `priorUsd` is what
- * earlier AI-cost comments on this PR already reported.
+ * The one AI-cost comment of a PR: a totals line and a cost table per model.
+ * `models` is the whole PR's usage; `lastSha` the newest commit it covers.
  */
-export function renderComment({ rows, priorUsd, pricing, skippedOlder = 0 }) {
-  const pushUsd = rows.reduce((sum, row) => sum + row.totals.costUsd, 0);
-  const marker = { commits: Object.fromEntries(rows.map((row) => [row.sha, Number(row.totals.costUsd.toFixed(6))])) };
-  const unpriced = new Set(rows.flatMap((row) => [...row.totals.unpriced]));
+export function renderComment({ models, lastSha, pricing }) {
+  const stored = Object.fromEntries(
+    Object.entries(models).map(([model, usage]) => [model, { ...usage, usd: Number(usage.usd.toFixed(6)) }]),
+  );
+  const rows = rowsByLabel(models, pricing);
+  const total = rows.reduce(addRow, { input: 0, output: 0, usd: 0, unpriced: false });
   const lines = [
-    `<!-- ${MARKER} ${JSON.stringify(marker)} -->`,
-    `### AI cost: ${rows.length} commit${rows.length === 1 ? '' : 's'}, about ${fmtUsd(pushUsd)}`,
+    `<!-- ${MARKER} ${JSON.stringify({ lastSha, models: stored })} -->`,
+    `### AI cost: ${costText(total)}`,
     '',
-    '| Commit | LLM | Editor | Input tokens | of it cache read | of it cache write | Output tokens | Est. cost |',
-    '|---|---|---|---:|---:|---:|---:|---:|',
+    `**Input tokens:** ${fmtInt(total.input)} · **Output tokens:** ${fmtInt(total.output)} · **Models:** ${rows.map((row) => row.label).join(', ') || '—'}`,
+    '',
+    '| Model | Input tokens | Output tokens | Cost |',
+    '|---|---:|---:|---:|',
+    ...rows.map((row) => `| ${row.label} | ${fmtInt(row.input)} | ${fmtInt(row.output)} | ${costText(row)} |`),
+    `| **Total** | **${fmtInt(total.input)}** | **${fmtInt(total.output)}** | **${costText(total)}** |`,
   ];
-  for (const { sha, subject, totals } of rows) {
-    const title = subject.length > MAX_SUBJECT ? `${subject.slice(0, MAX_SUBJECT - 1)}…` : subject;
-    lines.push(
-      `| \`${sha.slice(0, 9)}\` ${cell(title)} | ${modelsCell(totals, pricing)} | ${editorsCell(totals)} | ${tokenCells(totals).join(' | ')} | ${costCell(totals)} |`,
-    );
-  }
-  lines.push('', `**This push:** ${fmtUsd(pushUsd)} · **PR total so far:** ${fmtUsd(priorUsd + pushUsd)}`);
-  if (unpriced.size) lines.push('', `No rate card for ${[...unpriced].join(', ')}; add it to scripts/lib/ai-pricing.json.`);
-  if (skippedOlder) lines.push('', `${skippedOlder} older unreported commit${skippedOlder === 1 ? '' : 's'} not shown.`);
+  const unpriced = rows.filter((row) => row.unpriced).map((row) => row.label);
+  if (unpriced.length) lines.push('', `No rate card for ${unpriced.join(', ')}; add it to scripts/lib/ai-pricing.json.`);
   lines.push(
     '',
-    `<sub>Measured from Claude Code session transcripts: every call between the previous commit and this one, across all sessions on this machine, so concurrent sessions land in the commit they overlapped. Cost is an estimate at Anthropic list API prices (${pricing.asOf}); a subscription plan bills differently. Input tokens = everything sent to the model (fresh + cache read + cache write). A dash means no recorded AI usage in that window.</sub>`,
+    `<sub>Whole PR up to \`${lastSha.slice(0, 9)}\`, measured from Claude Code session transcripts. Input = fresh + cache read + cache write. Estimate at Anthropic list API prices (${pricing.asOf}).</sub>`,
   );
   return lines.join('\n');
 }

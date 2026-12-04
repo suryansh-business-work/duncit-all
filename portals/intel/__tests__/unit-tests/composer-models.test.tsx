@@ -1,7 +1,7 @@
 /**
- * The composer inside its page: speech joins the draft, a change of model or
- * effort is saved to the open conversation and said when it was not, and the
- * page stands before the bootstrap arrives.
+ * The composer inside its page: a change of model or effort is saved to the
+ * open conversation and said when it was not, and the page stands before the
+ * bootstrap arrives.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
@@ -15,13 +15,7 @@ import { bootstrap, modelView, renderWithProviders } from '../testkit';
 
 const boot = vi.hoisted(() => ({ value: null as unknown }));
 vi.mock('../../src/components/IntelBootstrap', () => ({ useBootstrap: () => ({ data: boot.value, loading: false, error: null, refetch: vi.fn() }) }));
-vi.mock('../../src/pages/chat/composer/MicButton', () => ({
-  default: ({ onText }: { onText: (text: string) => void }) => (
-    <button type="button" onClick={() => onText('and this week')}>
-      speak
-    </button>
-  ),
-}));
+vi.mock('../../src/pages/chat/composer/MicButton', () => ({ default: () => null }));
 vi.mock('@duncit/dialogs', async (io) => ({ ...(await io<typeof import('@duncit/dialogs')>()), notifyError: vi.fn() }));
 
 const now = new Date().toISOString();
@@ -45,25 +39,6 @@ beforeEach(() => {
   boot.value = bootstrap({ models, deep_think_model: 'sol' } as never);
   liveStore.reset();
   vi.mocked(notifyError).mockClear();
-});
-
-describe('speech', () => {
-  const draw = (draft: string) => {
-    const onDraft = vi.fn();
-    renderWithProviders(
-      <Composer settings={{ model: 'gpt-4o', effort: '', environment: 'STAGING', sources: [] }} onSettings={vi.fn()} models={models} defaultModel="gpt-4o" deepThinkModel="sol" environments={['STAGING']} allowedSources={[]} busy={false} streaming={false} draft={draft} onDraft={onDraft} onSend={vi.fn()} onStop={vi.fn()} uploadMaxMb={5} uploadTypes={[]} />
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'speak' }));
-    return onDraft;
-  };
-
-  it('is the draft when there is none, and follows what was typed', () => {
-    expect(draw('')).toHaveBeenCalledWith('and this week');
-  });
-
-  it('is added after what was typed', () => {
-    expect(draw('Pods today')).toHaveBeenCalledWith('Pods today and this week');
-  });
 });
 
 describe('the model of an open conversation', () => {

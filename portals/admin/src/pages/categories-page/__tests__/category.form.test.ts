@@ -11,6 +11,7 @@ const base: CategoryFormValues = {
   name: 'Sports',
   iconMode: 'ICON',
   icon: 'sports',
+  icon_dark: '',
   description: '',
   mediaText: '',
   sort_order: 0,

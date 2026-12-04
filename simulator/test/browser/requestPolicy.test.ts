@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RequestPolicy, isReadOnlyGraphql, type RequestFacts } from '../../src/browser/requestPolicy.ts';
+import { RequestPolicy, isReadOnlyGraphql, reachableHosts, type RequestFacts } from '../../src/browser/requestPolicy.ts';
 import { specOf } from '../helpers/spec.ts';
 
 const GRAPHQL = 'https://api.duncit.test/graphql';
@@ -108,5 +108,29 @@ describe('RequestPolicy', () => {
   it('stops every POST of a read-only session whose application has no GraphQL address', () => {
     const none = new RequestPolicy(specOf({ policy: { ...policy, graphql_url: '' } }).policy);
     expect(none.judge(request({ url: 'https://api.duncit.test/graphql', method: 'POST', body: body('{ a }') }))).toBe('BLOCKED_READ_ONLY');
+  });
+});
+
+describe('RequestPolicy and the pages an application links to', () => {
+  const policy = new RequestPolicy(specOf({ policy: { link_hosts: ['legal.duncit.test'], graphql_url: GRAPHQL } }).policy);
+  const request = (changes: Partial<RequestFacts>): RequestFacts => ({ url: 'https://legal.duncit.test/policy/terms', method: 'GET', navigation: true, body: null, ...changes });
+
+  it('opens them in the top frame, and lets them load their own files', () => {
+    expect(policy.allowsNavigation('https://legal.duncit.test/policy/privacy-policy')).toBe(true);
+    expect(policy.judge(request({}))).toBe('ALLOW');
+    expect(policy.judge(request({ url: 'https://legal.duncit.test/app.js', navigation: false }))).toBe('ALLOW');
+  });
+
+  it.each(['POST', 'PUT', 'DELETE'])('never lets them be sent %s, even in a session that may write', (method) => {
+    expect(policy.judge(request({ method, navigation: false }))).toBe('BLOCKED_READ_ONLY');
+  });
+
+  it('leaves the application itself writable', () => {
+    expect(policy.judge(request({ url: 'https://app.duncit.test/pods', method: 'POST', navigation: false }))).toBe('ALLOW');
+  });
+
+  it('reaches nothing more than it names', () => {
+    expect(reachableHosts(specOf({ policy: { link_hosts: ['legal.duncit.test'] } }).policy)).toEqual(['app.duncit.test', 'legal.duncit.test', 'cdn.duncit.test']);
+    expect(policy.allowsNavigation('https://other.duncit.test/')).toBe(false);
   });
 });

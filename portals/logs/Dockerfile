@@ -46,6 +46,8 @@ COPY portals/tests/package.json ./portals/tests/
 COPY portals/intel/package.json ./portals/intel/
 COPY portals/uploads/package.json ./portals/uploads/
 COPY portals/workflows/package.json ./portals/workflows/
+COPY portals/agents/package.json ./portals/agents/
+COPY portals/engagement/package.json ./portals/engagement/
 COPY portals/ecomm-portal/package.json ./portals/ecomm-portal/
 COPY website/ecomm-store/package.json ./website/ecomm-store/
 COPY website/status-website/package.json ./website/status-website/
@@ -71,6 +73,7 @@ COPY packages/tabs/package.json ./packages/tabs/
 COPY packages/dashboard/package.json ./packages/dashboard/
 COPY packages/ui/package.json ./packages/ui/
 COPY packages/table/package.json ./packages/table/
+COPY packages/whatsapp-groups/package.json ./packages/whatsapp-groups/
 COPY packages/dialogs/package.json ./packages/dialogs/
 COPY packages/captcha/package.json ./packages/captcha/
 COPY packages/brand/package.json ./packages/brand/

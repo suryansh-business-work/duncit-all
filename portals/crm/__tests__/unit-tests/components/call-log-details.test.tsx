@@ -86,6 +86,38 @@ describe('CallLogDetails', () => {
     expect(screen.queryByRole('button', { name: 'Generate summary' })).not.toBeInTheDocument();
   });
 
+  it('plays the recording in place and still opens it in a new tab', () => {
+    details(call({ recording_url: 'https://rec.test/vobiz/1.mp3?sig=abc' }));
+
+    const player = screen.getByLabelText('Play recording');
+    expect(player.tagName).toBe('AUDIO');
+    expect(player).toHaveAttribute('src', 'https://rec.test/vobiz/1.mp3?sig=abc');
+    expect(player).toHaveAttribute('controls');
+    // A signed link expires: nothing is fetched until play is pressed.
+    expect(player).toHaveAttribute('preload', 'none');
+    expect(screen.getByRole('link', { name: 'Open recording' })).toHaveAttribute('href', 'https://rec.test/vobiz/1.mp3?sig=abc');
+  });
+
+  it('plays nothing from a link that is not http(s)', () => {
+    details(call({ recording_url: 'ftp://rec.test/1.mp3' }));
+    expect(screen.queryByTestId('call-recording')).not.toBeInTheDocument();
+  });
+
+  it("shows the carrier's bill, the billed seconds and why the call ended", () => {
+    details(call({ call_provider: 'VOBIZ', cost_amount: 1.25, cost_currency: 'inr', billed_seconds: 60, hangup_cause: 'NORMAL_CLEARING' }));
+    expect(screen.getByTestId('call-cost')).toHaveTextContent('Cost: ₹1.25 · Billed 60s · Ended: NORMAL_CLEARING');
+  });
+
+  it('says the cost is not reported yet until the carrier sends it', () => {
+    details(call({ call_provider: 'TWILIO', cost_amount: null, cost_currency: null }));
+    expect(screen.getByTestId('call-cost')).toHaveTextContent(/^Cost not reported yet$/);
+  });
+
+  it('shows no cost for a call made on a phone SIM', () => {
+    details(call({ call_provider: null, cost_amount: 3 }));
+    expect(screen.queryByTestId('call-cost')).not.toBeInTheDocument();
+  });
+
   it('asks for the summary of this log', () => {
     const onSummarize = vi.fn();
     details(call({ transcript_segments: [{ seq: 1, speaker: 'LEAD', text: 'Call me', at: null }] }), { onSummarize });

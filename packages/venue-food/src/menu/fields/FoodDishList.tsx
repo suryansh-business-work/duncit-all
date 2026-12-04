@@ -15,7 +15,9 @@ interface Props<T extends FieldValues, TOut> extends FoodControlProps<T, TOut> {
 }
 
 /** A list-level message (too many dishes) as react-hook-form files it on the array. */
-const listMessage = (error: { message?: unknown; root?: { message?: unknown } } | undefined): string => {
+type ListError = { message?: unknown; root?: { message?: unknown } } | undefined;
+
+const listMessage = (error: ListError): string => {
   const text = error?.root?.message ?? error?.message;
   return typeof text === 'string' ? text : '';
 };
@@ -34,8 +36,9 @@ export default function FoodDishList<T extends FieldValues, TOut = T>({
   const { t } = useTranslation();
   const { fields, append, remove } = useFieldArray({ control, name: menuArrayPath<T>() });
   const { errors } = useFormState({ control, name: menuPath<T>() });
-  const error = listMessage(get(errors, 'food_menu'));
+  const error = listMessage(get<typeof errors, ListError>(errors, 'food_menu'));
   const atLimit = fields.length >= config.food_menu_limit;
+  const empty = fields.length === 0;
 
   return (
     <Stack spacing={1.5}>
@@ -51,6 +54,11 @@ export default function FoodDishList<T extends FieldValues, TOut = T>({
         <FormHelperText error role="alert">
           {error}
         </FormHelperText>
+      )}
+      {empty && (
+        <Typography variant="body2" role="status" sx={{ color: 'text.secondary' }} data-testid={`${idPrefix}-food-empty`}>
+          {t('venueFoodOwner.menu.noDishes')}
+        </Typography>
       )}
       {fields.map((row, index) => (
         <FoodDishCard
@@ -73,7 +81,7 @@ export default function FoodDishList<T extends FieldValues, TOut = T>({
         sx={{ alignSelf: 'flex-start' }}
         data-testid={`${idPrefix}-food-add`}
       >
-        {t('venueFoodOwner.menu.addDish')}
+        {t(empty ? 'venueFoodOwner.menu.addFirstDish' : 'venueFoodOwner.menu.addDish')}
       </DuncitButton>
     </Stack>
   );

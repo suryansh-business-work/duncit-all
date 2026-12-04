@@ -1,15 +1,34 @@
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import {
   EarnBox,
+  StepProgressBar,
   blankMeetingReasonValues,
   buildEarnMeetingLabels,
   buildMeetingReasonSchema,
+  hostRequestInput,
+  splitSections,
+  type SurveyQuestion,
 } from '@duncit/earn';
 import { defineDemo, defineDemos } from '../types';
 
 interface ReasonMock {
   reason: string;
 }
+
+interface HostApplyMock {
+  superCategoryId: string;
+  categoryId: string;
+  subCategoryId: string;
+  sectionTitles: string[];
+  answer: string;
+}
+
+/** One SECTION heading and one required text question per title. */
+const sectionQuestions = (titles: string[]): SurveyQuestion[] =>
+  titles.flatMap((title, index) => [
+    { qid: `sec${index}`, type: 'SECTION', label: title, help: null, required: false, multi: false, options: [] },
+    { qid: `q${index}`, type: 'TEXT', label: title, help: null, required: true, multi: false, options: [] },
+  ]);
 
 interface CardMock {
   testId: string;
@@ -21,6 +40,33 @@ interface CardMock {
 }
 
 export default defineDemos('earn', [
+  defineDemo<HostApplyMock>({
+    id: 'host-apply',
+    title: 'Host apply: what one Host Request carries, and the survey steps it walks',
+    note:
+      'Blank a category id to see it sent as null: a leaf Super Category has nothing under it, so the request stops there. Add or remove section titles to see the progress bar the survey draws, one segment per SECTION. mWeb and the Partners portal render this same HostApplyFlow at /host/apply.',
+    mock: {
+      superCategoryId: 'arts',
+      categoryId: 'pottery',
+      subCategoryId: '',
+      sectionTitles: ['About you', 'Your space'],
+      answer: 'Five years of wheel throwing',
+    },
+    render: (mock) => {
+      const sections = splitSections(sectionQuestions(mock.sectionTitles), 'Survey');
+      return sections.length > 1 ? (
+        <StepProgressBar steps={sections.map((s) => s.title)} current={1} label={sections[0].title} />
+      ) : null;
+    },
+    compute: (mock) => ({
+      'submitHostRequest input': hostRequestInput(
+        { super_category_id: mock.superCategoryId, category_id: mock.categoryId, sub_category_id: mock.subCategoryId },
+        mock.sectionTitles.map((_, index) => ({ qid: `q${index}`, value: mock.answer })),
+        'survey-id',
+      ),
+      'Survey steps': splitSections(sectionQuestions(mock.sectionTitles), 'Survey').map((s) => s.title),
+    }),
+  }),
   defineDemo<ReasonMock>({
     id: 'reason',
     title: 'Cancelling or rescheduling an onboarding meeting needs a reason',

@@ -4,7 +4,6 @@ import { RhfSelect, RhfSwitch, RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
 import FormGrid, { Cell } from '../../settings/forms/FormGrid';
 import { resolverOf, useRuleMessages } from '../../settings/forms/rules';
-import { useRoles } from '../../settings/forms/useRoles';
 import { optionsOf } from '../../shared/labels';
 import { OPERATION_KEY } from '../labels';
 import type { VaultApplication } from '../queries';
@@ -30,7 +29,6 @@ export default function AccountFormBody({ initial, creating, applications, busy,
   const { t } = useTranslation();
   const rules = useRuleMessages();
   const signIn = useSignInMessages();
-  const { options: roles } = useRoles();
   const schema = useMemo(
     () =>
       accountSchema(
@@ -58,9 +56,6 @@ export default function AccountFormBody({ initial, creating, applications, busy,
       <Cell>
         <RhfTextField control={control} name="label" label={t('simulatorAdmin.vault.label')} hint={t('simulatorAdmin.vault.labelHint')} required />
       </Cell>
-      <Cell>
-        <RhfTextField control={control} name="role_label" label={t('simulatorAdmin.vault.purpose')} hint={t('simulatorAdmin.vault.purposeHint')} required />
-      </Cell>
       {creating && <HomeFields control={control} applications={applications} />}
       {authType === 'PHONE_PASSWORD' && (
         <Cell>
@@ -74,9 +69,6 @@ export default function AccountFormBody({ initial, creating, applications, busy,
         </Cell>
       )}
       {creating && <SignInFields control={control} authType={authType} identifier="identifier" password="password" />}
-      <Cell>
-        <RhfSelect control={control} name="expected_roles" label={t('simulatorAdmin.vault.expectedRoles')} hint={t('simulatorAdmin.vault.expectedRolesHint')} options={roles} multiple />
-      </Cell>
       <Cell>
         <RhfSelect control={control} name="allowed_operations" label={t('simulatorAdmin.vault.operations')} hint={t('simulatorAdmin.vault.operationsHint')} options={optionsOf(OPERATION_KEY, t)} multiple />
       </Cell>

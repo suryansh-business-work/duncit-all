@@ -1,8 +1,5 @@
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import EventIcon from '@mui/icons-material/EventOutlined';
-import BookmarkIcon from '@mui/icons-material/Bookmark';
-import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
-import { DuncitRoundButton } from '@duncit/buttons';
 
 /** A small surface pill over the card's image — the date and the category. */
 const PILL_SX = {
@@ -17,10 +14,10 @@ const PILL_SX = {
   color: 'text.primary',
 } as const;
 
-/** The date/time pill at the image's top-left (clear of the save button). */
+/** The full date and time at a stacked card's image top-left; the photo is wide enough for all of it. */
 export function PodDatePill({ text }: Readonly<{ text: string }>) {
   return (
-    <Box sx={{ ...PILL_SX, top: 8, height: 26, maxWidth: 'calc(100% - 60px)' }}>
+    <Box sx={{ ...PILL_SX, top: 8, height: 26, maxWidth: 'calc(100% - 16px)' }}>
       <EventIcon sx={{ fontSize: 14, color: 'text.secondary', flex: '0 0 auto' }} />
       <Typography noWrap sx={{ fontSize: 11.5, fontWeight: 600, lineHeight: 1 }}>
         {text}
@@ -37,47 +34,5 @@ export function PodCategoryPill({ label }: Readonly<{ label: string }>) {
         {label}
       </Typography>
     </Box>
-  );
-}
-
-interface PodSaveButtonProps {
-  podId: string;
-  saved?: boolean;
-  /** The toggle is in flight — the icon becomes a spinner. */
-  saving?: boolean;
-  label: string;
-  onToggle: () => void;
-}
-
-/** The 36px round save button at the image's top-right. Its click never
- * reaches the card, which would open the pod. */
-export function PodSaveButton({ podId, saved, saving, label, onToggle }: Readonly<PodSaveButtonProps>) {
-  // Hoisted out of the JSX: a spinner-or-icon choice inline would nest ternaries (S3358).
-  const savedIcon = saved ? <BookmarkIcon /> : <BookmarkBorderIcon />;
-  const content = saving ? <CircularProgress size={18} color="inherit" /> : savedIcon;
-  return (
-    <DuncitRoundButton
-      data-testid={`pod-card-save-${podId}`}
-      aria-label={label}
-      aria-pressed={saved}
-      disabled={saving}
-      onClick={(event) => {
-        event.stopPropagation();
-        onToggle();
-      }}
-      sx={{
-        position: 'absolute',
-        // Over the image corner: the card's 8px padding plus the 6px inset.
-        top: 14,
-        right: 14,
-        bgcolor: 'background.paper',
-        color: 'secondary.main',
-        '&:hover': { bgcolor: 'background.paper' },
-        // Disabled only while the toggle is in flight — keep it legible.
-        '&.Mui-disabled': { bgcolor: 'background.paper', color: 'secondary.main' },
-      }}
-    >
-      {content}
-    </DuncitRoundButton>
   );
 }

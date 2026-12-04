@@ -1,33 +1,19 @@
 import { gql } from '@apollo/client';
 import type { SocialHandles } from '@duncit/onboarding';
+import type { SurveyKind } from '@duncit/earn';
 
-export type SurveyKind = 'VENUE' | 'HOST' | 'ECOMM' | 'CLUB_ADMIN';
-export type SurveyQuestionType = 'SECTION' | 'MCQ' | 'TEXT' | 'TEXTAREA';
-export type CategoryLevel = 'SUPER' | 'CATEGORY' | 'SUB';
-
-export interface SurveyQuestion {
-  qid: string;
-  type: SurveyQuestionType;
-  label: string;
-  help?: string | null;
-  required: boolean;
-  multi: boolean;
-  options: string[];
-}
-export interface ActiveSurvey {
-  id: string;
-  kind: SurveyKind;
-  title: string;
-  questions: SurveyQuestion[];
-}
-export interface CategoryOption {
-  id: string;
-  name: string;
-  level: CategoryLevel;
-  parent_id?: string | null;
-  is_active?: boolean;
-  sort_order?: number;
-}
+// The category picker's and survey lookup's documents and types moved to
+// @duncit/earn with the components that send them (the host-apply flow shares
+// them with the Partners portal); re-exported so the gate keeps one import.
+export { ACTIVE_SURVEY_FOR, CATEGORIES } from '@duncit/earn';
+export type {
+  ActiveSurvey,
+  CategoryLevel,
+  CategoryOption,
+  SurveyKind,
+  SurveyQuestion,
+  SurveyQuestionType,
+} from '@duncit/earn';
 
 export interface OnboardingIntro {
   host_intro_html: string;
@@ -51,25 +37,6 @@ export const ONBOARDING_INTRO = gql`
         facebook_url
         website_url
       }
-    }
-  }
-`;
-
-export const CATEGORIES = gql`
-  query SurveyGateCategories($level: CategoryLevel!, $parent_id: ID) {
-    categories(filter: { level: $level, parent_id: $parent_id }) {
-      id name level parent_id is_active sort_order
-    }
-  }
-`;
-
-export const ACTIVE_SURVEY_FOR = gql`
-  query ActiveSurveyFor($kind: SurveyKind!, $super_category_id: ID, $category_id: ID, $sub_category_id: ID) {
-    activeSurveyFor(kind: $kind, super_category_id: $super_category_id, category_id: $category_id, sub_category_id: $sub_category_id) {
-      id
-      kind
-      title
-      questions { qid type label help required multi options }
     }
   }
 `;

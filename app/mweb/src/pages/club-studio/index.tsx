@@ -19,7 +19,7 @@ export default function ClubStudioPage() {
 
   return (
     <Stack data-testid="club-studio-page" spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
-      <StudioPageHeader icon={<GroupsRoundedIcon fontSize="small" />} title={t('mweb.studioPods.clubStudio')} />
+      <StudioPageHeader icon={<GroupsRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.yourClubs')} />
 
       <YourClubsSection />
 

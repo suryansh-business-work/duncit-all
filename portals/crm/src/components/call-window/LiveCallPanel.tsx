@@ -5,6 +5,7 @@ import ReplayIcon from '@mui/icons-material/Replay';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import { fireAndForget, logs } from '@duncit/logs';
+import { crmProviderSetup } from '@duncit/utils';
 import { CRM_CALL_SETUP, type CallSetup } from '../../api/call.gql';
 import { useCallSocketConnected } from '../../hooks/useCallSocket';
 import { callStatusView } from '../call/callStatusView';
@@ -12,6 +13,7 @@ import CallStage from '../call/CallStage';
 import CallControls from './CallControls';
 import CallTranscriptPanel from './CallTranscriptPanel';
 import { formatDuration, useCallClock } from './useCallClock';
+import { useHoldSupported } from './useHoldSupported';
 import type { CallSession } from './useCallSession';
 
 /**
@@ -27,6 +29,7 @@ export default function LiveCallPanel({ session }: Readonly<{ session: CallSessi
   const connected = session.status === 'IN_PROGRESS';
   const seconds = useCallClock(session.answeredAt, session.live);
   const view = callStatusView(session.status, session.onHold);
+  const holdSupported = useHoldSupported(session.provider);
 
   const control = (action: Parameters<CallSession['control']>[0]) =>
     fireAndForget(session.control(action), logs.portal.crm, 'LiveCallPanel', action);
@@ -40,7 +43,7 @@ export default function LiveCallPanel({ session }: Readonly<{ session: CallSessi
         </Alert>
       )}
       <CallStage
-        fromNumber={setup?.from_number ?? ''}
+        fromNumber={crmProviderSetup(setup, session.provider)?.from_number ?? setup?.from_number ?? ''}
         toNumber={session.lead?.to ?? ''}
         statusLabel={t(view.labelKey)}
         tone={view.tone}
@@ -50,7 +53,14 @@ export default function LiveCallPanel({ session }: Readonly<{ session: CallSessi
         <Chip icon={<TimerIcon />} label={`${t('crm.call.duration')} ${formatDuration(seconds)}`} data-testid="call-duration" />
       </Stack>
       {session.live ? (
-        <CallControls muted={session.muted} onHold={session.onHold} connected={connected} busy={session.busy} onControl={control} />
+        <CallControls
+          muted={session.muted}
+          onHold={session.onHold}
+          connected={connected}
+          busy={session.busy}
+          onControl={control}
+          holdSupported={holdSupported}
+        />
       ) : (
         <Stack spacing={1}>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>

@@ -45,12 +45,24 @@ export const MCP_CATEGORIES = [
   { key: 'moderation', label: 'Moderation', description: 'Content moderation and user reports.' },
   { key: 'crm', label: 'CRM', description: 'Leads, communication logs, call prompts, email verification, reminders, surveys and WhatsApp leads.' },
   { key: 'onboarding', label: 'Onboarding', description: 'Onboarding meetings, intros and lead surveys.' },
-  { key: 'communications', label: 'Communications', description: 'Email templates and logs, mail automation, WhatsApp templates and campaigns, SMS and Slack.' },
+  { key: 'communications', label: 'Communications', description: 'Email templates and logs, mail automation, WhatsApp templates and campaigns, SMS, Slack, and CRM calls: every call with its carrier (Twilio or Vobiz), cost and recording, the AI agent latency, each call timeline, and the Vobiz balance and call records.' },
   { key: 'marketing', label: 'Marketing', description: 'Marketing, short links, social publishing, Reel Studio and Instagram lead search and outreach.' },
   { key: 'analytics', label: 'Analytics', description: 'Product and entity analytics, App Insights (Google Play and App Store statistics), analytics mails, alerts and Google Analytics.' },
+  {
+    key: 'clickstream',
+    label: 'Clickstream & Behaviour',
+    description:
+      'What people do in the Duncit apps, mWeb and the CRM app: overview, events, user activity (audited, with a reason), journeys, interests, ignored content, component and screen performance, funnels, drop-off, frustration, heatmaps, sessions and replays, simulator reconstruction, behaviour insights, storage, bulk deletion (dry run first), retention, scheduled jobs, audit logs and the runtime switches, including the emergency kill switch.',
+  },
   { key: 'targets', label: 'Targets', description: 'The Growth Calculator (preview, save, edit, duplicate and delete growth and revenue target calculations) and monthly employee targets: assign goals, track and review submissions, and the month-end reminder settings, plus the dashboard summary (the current month targets by status, the review queue and the newest growth plan).' },
   { key: 'logs', label: 'Logs & monitoring', description: 'Telemetry, status reports and the GraphQL monitor.' },
   { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the two mobile applications (Duncit and Duncit CRM): builds, testing, releases, store listings, signing and private distribution.' },
+  {
+    key: 'openwa',
+    label: 'OpenWA (WhatsApp gateway)',
+    description:
+      'Every capability of the OpenWA WhatsApp gateway Duncit runs, one tool each: sessions, chats and full message history (groups and communities too), every message type and action, reactions, receipts, polls, groups, contacts and privacy ids, channels, status, labels, catalog, calls, media, webhooks and events, statistics and health. Answers carry evidence (verified, source, scope, completeness). Plus the capability registry, coverage, gaps, diagnostics, audit log and settings.',
+  },
   {
     key: 'simulator',
     label: 'App Web Simulator',
@@ -155,6 +167,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   clubTypeDefs: 'clubs',
   regionTypeDefs: 'clubs',
   clubAdminTypeDefs: 'clubs',
+  // Club WhatsApp automation; its sends ask for a yes (risk.ts CONFIRM_FIELDS).
+  clubWhatsappTypeDefs: 'clubs',
   clubHostsTypeDefs: 'clubs',
   clubAdminProfileTypeDefs: 'clubs',
   clubSlotRequestTypeDefs: 'clubs',
@@ -162,6 +176,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   venueTypeDefs: 'venues',
   venueFoodTypeDefs: 'venues',
+  // A venue's staff screen logins and the screens' own calls: setting a password and
+  // signing a screen in are a person's, and a board is read by a screen, not an agent.
+  venueKitchenTypeDefs: null,
   venueSlotTypeDefs: 'venues',
   venuePricingTypeDefs: 'venues',
   venueOfferTypeDefs: 'venues',
@@ -297,6 +314,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   crmTypeDefs: 'crm',
   commsProviderTypeDefs: 'crm',
   communicationLogTypeDefs: 'crm',
+  crmCallConsoleTypeDefs: 'communications',
   crmCallTypeDefs: 'crm',
   callPromptTypeDefs: 'crm',
   emailVerificationTypeDefs: 'crm',
@@ -308,6 +326,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   leadAiTypeDefs: 'crm',
   waLeadsTypeDefs: 'crm',
   waLeadOpsTypeDefs: 'crm',
+  // Running WhatsApp groups from a linked number; every change asks for a yes (risk.ts).
+  waGroupsTypeDefs: 'crm',
   prospectLeadTypeDefs: 'crm',
   leadQualityTypeDefs: 'crm',
   crmAppSettingsTypeDefs: 'crm',
@@ -327,6 +347,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   mailAutomationTypeDefs: 'communications',
   aisensyTypeDefs: 'communications',
   waAutomationTypeDefs: 'communications',
+  waActivityTypeDefs: 'communications',
   whatsappTypeDefs: 'communications',
   waCampaignTypeDefs: 'communications',
   msg91TypeDefs: 'communications',
@@ -380,6 +401,11 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   videoGenTypeDefs: 'marketing',
 
   analyticsTypeDefs: 'analytics',
+  clickstreamConfigTypeDefs: 'clickstream',
+  clickstreamAnalyticsTypeDefs: 'clickstream',
+  clickstreamHeatmapTypeDefs: 'clickstream',
+  clickstreamSessionTypeDefs: 'clickstream',
+  clickstreamDataTypeDefs: 'clickstream',
   entityAnalyticsTypeDefs: 'analytics',
   productAnalyticsTypeDefs: 'analytics',
   analyticsMailTypeDefs: 'analytics',
@@ -388,16 +414,21 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   googleAnalyticsTypeDefs: 'analytics',
 
   telemetryTypeDefs: 'logs',
+  signozTypeDefs: 'logs',
   statusReportTypeDefs: 'logs',
   graphqlMonitorTypeDefs: 'logs',
 
   techTypeDefs: 'tech',
+  // Tech > Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
+  runtimeHealthTypeDefs: 'tech',
   whisperTypeDefs: 'tech',
   simulatorTypeDefs: 'simulator',
   simulatorStudioTypeDefs: 'simulator',
   simulatorAccountTypeDefs: 'simulator',
   // The account vault's writes take a password: a person makes them in the Tech console.
   simulatorVaultTypeDefs: null,
+  // Tech › OpenWA. openwaRead/openwaWrite are served by the per-capability openwa_* tools (denylist.ts).
+  openwaTypeDefs: 'openwa',
   packageUpdatesTypeDefs: 'tech',
   dataCloneTypeDefs: 'tech',
   dbBackupTypeDefs: 'tech',

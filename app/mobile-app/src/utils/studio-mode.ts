@@ -16,14 +16,15 @@ export {
   type StudioOption,
 } from '@duncit/utils';
 
-/** The words beside each mode — the header badge, the switcher bubbles and the
- * drawer title all read this map. */
-export const STUDIO_LABEL: Record<StudioMode, string> = {
-  USER: 'User',
-  HOST: 'Host Studio',
-  VENUE: 'Venue Studio',
-  ECOMM: 'ecomm',
-  CLUB: 'Club Admin',
+/** The translation key of the words beside each mode — the header badge, the
+ * switcher bubbles and the menu's Switch role row render `t(STUDIO_LABEL_KEY[mode])`,
+ * the same keys mWeb renders. */
+export const STUDIO_LABEL_KEY: Record<StudioMode, string> = {
+  USER: 'mweb.studioMode.user',
+  HOST: 'mweb.studioMode.host',
+  VENUE: 'mweb.studioMode.venue',
+  ECOMM: 'mweb.studioMode.ecomm',
+  CLUB: 'mweb.studioMode.club',
 };
 
 /** Each mode's dashboard. A role switch lands on the role's Studio screen
@@ -55,10 +56,13 @@ export const STUDIO_ROUTE = {
   CLUB: 'ClubOptions',
 } as const;
 
+/** A studio's Options screen. */
+export type StudioOptionsRoute = (typeof STUDIO_ROUTE)[keyof typeof STUDIO_ROUTE];
+
 /** Any screen a role switch can land on. */
 export type StudioSwitchRoute =
   | (typeof STUDIO_HOME_ROUTE)['USER']
-  | (typeof STUDIO_ROUTE)[keyof typeof STUDIO_ROUTE]
+  | StudioOptionsRoute
   | (typeof AUTO_POD_ROUTE)[keyof typeof AUTO_POD_ROUTE];
 
 /**

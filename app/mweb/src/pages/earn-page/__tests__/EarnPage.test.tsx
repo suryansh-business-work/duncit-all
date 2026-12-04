@@ -159,7 +159,7 @@ describe('EarnPage', () => {
     navigateMock.mockClear();
     setup(makeMock(['HOST'], []));
     fireEvent.click(await screen.findByRole('button', { name: 'Ready to host more experiences?' }));
-    expect(navigateMock).toHaveBeenCalledWith('/host/manage');
+    expect(navigateMock).toHaveBeenCalledWith('/host/pods');
   });
 
   it('sends approved venue/brand/club users to the Partner Portal deep link', async () => {

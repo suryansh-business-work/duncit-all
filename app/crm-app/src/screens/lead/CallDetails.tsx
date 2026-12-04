@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
-import { crmCallHasTranscript } from '@duncit/utils';
+import { crmCallHasTranscript, crmFormatCallCost } from '@duncit/utils';
 
 import { CrmAppRequestTranscriptDocument, CrmAppSummarizeCallDocument } from '@/graphql/leadTabsB';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -15,10 +15,30 @@ import { RecordingPlayer } from './RecordingPlayer';
 
 type Busy = 'transcript' | 'summary' | null;
 
+/** What the carrier billed (once it reported it), the seconds it counted and why the call ended. */
+function CallBilling({ log }: Readonly<{ log: CommLog }>) {
+  const { t } = useTranslation();
+  if (!log.call_provider) return null;
+  const cost = crmFormatCallCost(log.cost_amount, log.cost_currency);
+  const parts = [
+    `${t('crm.call.costLabel')}: ${cost || t('crm.call.costPending')}`,
+    log.billed_seconds == null
+      ? ''
+      : t('crm.call.billedSeconds', { vars: { seconds: log.billed_seconds } }),
+    log.hangup_cause ? t('crm.call.hangupCause', { vars: { cause: log.hangup_cause } }) : '',
+  ].filter(Boolean);
+  return (
+    <Text color="$muted" fontSize="$2" testID={`comm-billing-${log.id}`}>
+      {parts.join(' · ')}
+    </Text>
+  );
+}
+
 /**
- * A call's caller-ID number, its recording, its transcript (by speaker when
- * transcribed live) or where the transcript stands with Get / Retry, and its
- * AI summary with Generate / Retry — the portal's call log details.
+ * A call's caller-ID number, what its carrier billed, its recording, its
+ * transcript (by speaker when transcribed live) or where the transcript stands
+ * with Get / Retry, and its AI summary with Generate / Retry — the portal's
+ * call log details.
  */
 export function CallDetails({
   log,
@@ -56,6 +76,7 @@ export function CallDetails({
           {t('crm.call.fromNumber', { vars: { number: log.from_number } })}
         </Text>
       ) : null}
+      <CallBilling log={log} />
       {log.recording_url ? (
         <RecordingPlayer id={log.id} url={log.recording_url} seconds={log.duration_seconds} />
       ) : null}

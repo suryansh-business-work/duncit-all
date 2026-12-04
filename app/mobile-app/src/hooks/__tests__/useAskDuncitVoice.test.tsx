@@ -1,0 +1,258 @@
+import { act, renderHook } from '@testing-library/react-native';
+import {
+  AudioModule,
+  createAudioPlayer,
+  setAudioModeAsync,
+  useAudioRecorder,
+  useAudioRecorderState,
+} from 'expo-audio';
+import * as FileSystem from 'expo-file-system/legacy';
+import { AI_LIMIT_ERROR_CODE, ASK_DUNCIT_TRANSCRIBE_PATH, DICTATION_BARS } from '@duncit/utils';
+
+import { useAskDuncitVoice } from '@/hooks/useAskDuncitVoice';
+import { getAuthToken } from '@/services/auth-token';
+import { raiseAiLimit } from '@/stores/ai-limit.store';
+
+/**
+ * Ask Duncit's native voice: the microphone listens with a live wave and the
+ * clip is read by the server once; answers are read aloud from its MP3.
+ */
+
+jest.mock('expo-file-system/legacy', () => ({
+  cacheDirectory: 'file:///cache/',
+  EncodingType: { Base64: 'base64' },
+  readAsStringAsync: jest.fn(async () => 'Y2xpcA=='),
+  writeAsStringAsync: jest.fn(async () => undefined),
+}));
+jest.mock('@/services/auth-token', () => ({ getAuthToken: jest.fn(async () => 'token-1') }));
+jest.mock('@/stores/ai-limit.store', () => ({ raiseAiLimit: jest.fn() }));
+
+const recorder = {
+  uri: 'file:///cache/clip.m4a' as string | null,
+  prepareToRecordAsync: jest.fn(async () => undefined),
+  record: jest.fn(),
+  stop: jest.fn(async () => undefined),
+};
+const fetchMock = jest.fn();
+const reply = (status: number, body: unknown) => ({
+  ok: status < 400,
+  status,
+  json: async () => body,
+  arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+});
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  recorder.uri = 'file:///cache/clip.m4a';
+  jest.mocked(useAudioRecorder).mockReturnValue(recorder as never);
+  jest.mocked(useAudioRecorderState).mockReturnValue({ isRecording: false } as never);
+  global.fetch = fetchMock as unknown as typeof fetch;
+});
+
+const listening = async () => {
+  const hook = renderHook(() => useAskDuncitVoice('member'));
+  let refused: string | null = 'unset';
+  await act(async () => {
+    refused = await hook.result.current.dictation.start();
+  });
+  expect(refused).toBeNull();
+  return hook;
+};
+
+describe('dictation', () => {
+  it('starts listening with a flat wave once the microphone is allowed', async () => {
+    const hook = await listening();
+    expect(hook.result.current.dictation.phase).toBe('LISTENING');
+    expect(hook.result.current.dictation.levels).toHaveLength(DICTATION_BARS);
+    expect(recorder.record).toHaveBeenCalledTimes(1);
+    expect(setAudioModeAsync).toHaveBeenCalledWith({
+      allowsRecording: true,
+      playsInSilentMode: true,
+    });
+  });
+
+  it('says so when the microphone is refused, or cannot record at all', async () => {
+    jest.mocked(AudioModule.requestRecordingPermissionsAsync).mockResolvedValueOnce({
+      granted: false,
+    } as never);
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    await act(async () => {
+      expect(await hook.result.current.dictation.start()).toBe('PERMISSION');
+    });
+    recorder.prepareToRecordAsync.mockRejectedValueOnce(new Error('busy'));
+    await act(async () => {
+      expect(await hook.result.current.dictation.start()).toBe('UNSUPPORTED');
+    });
+    expect(hook.result.current.dictation.phase).toBe('IDLE');
+    expect(recorder.record).not.toHaveBeenCalled();
+  });
+
+  it('draws each reading of the meter as the newest bar, only while listening', async () => {
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    jest.mocked(useAudioRecorderState).mockReturnValue({ metering: -25 } as never);
+    hook.rerender({});
+    expect(hook.result.current.dictation.levels.every((level) => level === 0)).toBe(true);
+    await act(async () => {
+      await hook.result.current.dictation.start();
+    });
+    jest.mocked(useAudioRecorderState).mockReturnValue({ metering: 0 } as never);
+    hook.rerender({});
+    expect(hook.result.current.dictation.levels.at(-1)).toBe(1);
+  });
+
+  it('reads the clip once on stop and gives back the words', async () => {
+    fetchMock.mockResolvedValueOnce(reply(200, { text: '  show my pods ' }));
+    const hook = await listening();
+    let heard: string | null = null;
+    await act(async () => {
+      heard = await hook.result.current.dictation.stop();
+    });
+    expect(heard).toBe('show my pods');
+    expect(recorder.stop).toHaveBeenCalledTimes(1);
+    expect(FileSystem.readAsStringAsync).toHaveBeenCalledWith('file:///cache/clip.m4a', {
+      encoding: 'base64',
+    });
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toContain(`${ASK_DUNCIT_TRANSCRIBE_PATH}?role=member`);
+    expect(init.headers.Authorization).toBe('Bearer token-1');
+    expect(JSON.parse(init.body)).toEqual({ audio_base64: 'Y2xpcA==', mime: 'audio/mp4' });
+    expect(hook.result.current.dictation.phase).toBe('IDLE');
+  });
+
+  it('hears nothing when there is no clip, no words, or the server refuses', async () => {
+    const stopOnce = async () => {
+      const hook = await listening();
+      let heard: string | null = 'unset';
+      await act(async () => {
+        heard = await hook.result.current.dictation.stop();
+      });
+      expect(hook.result.current.dictation.phase).toBe('IDLE');
+      return heard;
+    };
+    recorder.uri = null;
+    expect(await stopOnce()).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    recorder.uri = 'file:///cache/clip.m4a';
+    jest.mocked(getAuthToken).mockResolvedValueOnce(null);
+    fetchMock.mockResolvedValueOnce(reply(200, {}));
+    expect(await stopOnce()).toBeNull();
+    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBeUndefined();
+
+    fetchMock.mockResolvedValueOnce(reply(429, { error: AI_LIMIT_ERROR_CODE }));
+    expect(await stopOnce()).toBeNull();
+    expect(raiseAiLimit).toHaveBeenCalledWith(
+      expect.objectContaining({ reason: expect.any(String) }),
+    );
+  });
+
+  it('does nothing on stop or cancel when it is not listening', async () => {
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    await act(async () => {
+      expect(await hook.result.current.dictation.stop()).toBeNull();
+      await hook.result.current.dictation.cancel();
+    });
+    expect(recorder.stop).not.toHaveBeenCalled();
+  });
+
+  it('throws the recording away on cancel, even when the recorder will not stop cleanly', async () => {
+    const hook = await listening();
+    await act(async () => {
+      await hook.result.current.dictation.cancel();
+    });
+    expect(hook.result.current.dictation.phase).toBe('IDLE');
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(setAudioModeAsync).toHaveBeenLastCalledWith({
+      allowsRecording: false,
+      playsInSilentMode: true,
+    });
+
+    const again = await listening();
+    recorder.stop.mockRejectedValueOnce(new Error('already stopped'));
+    await act(async () => {
+      await again.result.current.dictation.cancel();
+    });
+    expect(again.result.current.dictation.phase).toBe('IDLE');
+  });
+});
+
+describe('reading an answer aloud', () => {
+  const player = () => jest.mocked(createAudioPlayer).mock.results.at(-1)?.value;
+
+  it('plays the server’s audio, stops when it ends, and a second press stops it', async () => {
+    fetchMock.mockResolvedValue(reply(200, {}));
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    await act(async () => {
+      expect(await hook.result.current.speak('m1', '**Hello**')).toBe(true);
+    });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ text: 'Hello' });
+    expect(FileSystem.writeAsStringAsync).toHaveBeenCalledTimes(1);
+    expect(hook.result.current.speakingId).toBe('m1');
+    const playing = player();
+    expect(playing.play).toHaveBeenCalledTimes(1);
+
+    const onStatus = playing.addListener.mock.calls[0][1];
+    act(() => onStatus({ didJustFinish: false }));
+    expect(hook.result.current.speakingId).toBe('m1');
+    act(() => onStatus({ didJustFinish: true }));
+    expect(hook.result.current.speakingId).toBeNull();
+    expect(playing.remove).toHaveBeenCalled();
+
+    await act(async () => {
+      await hook.result.current.speak('m2', 'Again');
+    });
+    await act(async () => {
+      expect(await hook.result.current.speak('m2', 'Again')).toBe(true);
+    });
+    expect(hook.result.current.speakingId).toBeNull();
+  });
+
+  it('gives up quietly when the voice is refused, and lets the player go on unmount', async () => {
+    fetchMock.mockResolvedValueOnce(reply(429, { error: AI_LIMIT_ERROR_CODE }));
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    await act(async () => {
+      expect(await hook.result.current.speak('m1', 'Hi')).toBe(false);
+    });
+    expect(raiseAiLimit).toHaveBeenCalledTimes(1);
+    expect(hook.result.current.speakingId).toBeNull();
+
+    fetchMock.mockResolvedValueOnce({
+      ...reply(500, {}),
+      json: async () => Promise.reject(new SyntaxError('not json')),
+    });
+    fetchMock.mockResolvedValueOnce(reply(200, {}));
+    await act(async () => {
+      expect(await hook.result.current.speak('m1', 'Hi')).toBe(false);
+      expect(await hook.result.current.speak('m3', 'Hi')).toBe(true);
+    });
+    const playing = player();
+    hook.unmount();
+    expect(playing.remove).toHaveBeenCalled();
+  });
+});
+
+it('keeps the answer’s audio beside the app when the phone has no cache folder', async () => {
+  let hookFn: typeof useAskDuncitVoice = useAskDuncitVoice;
+  let written: jest.Mock = jest.fn();
+  // One React for the hook and the renderer, or its hooks have no dispatcher.
+  const react = jest.requireActual<object>('react');
+  jest.isolateModules(() => {
+    jest.doMock('react', () => react);
+    // A fresh copy of the file-system mock, read by the hook as it loads.
+    const files = jest.requireMock<{
+      cacheDirectory: string | null;
+      writeAsStringAsync: jest.Mock;
+    }>('expo-file-system/legacy');
+    files.cacheDirectory = null;
+    written = files.writeAsStringAsync;
+    hookFn = jest.requireActual<{ useAskDuncitVoice: typeof useAskDuncitVoice }>(
+      '@/hooks/useAskDuncitVoice',
+    ).useAskDuncitVoice;
+  });
+  fetchMock.mockResolvedValueOnce(reply(200, {}));
+  const hook = renderHook(() => hookFn('member'));
+  await act(async () => {
+    expect(await hook.result.current.speak('m1', 'Hi')).toBe(true);
+  });
+  expect(written).toHaveBeenCalledWith('ask-duncit-speech.mp3', 'AQID', { encoding: 'base64' });
+});

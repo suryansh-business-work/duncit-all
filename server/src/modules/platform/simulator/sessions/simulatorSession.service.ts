@@ -5,7 +5,7 @@ import { inSequence } from '@utils/in-sequence';
 import { validate } from '@utils/validate';
 import { can, isSimulatorAdmin, type SimulatorActor } from '../access/simulatorAccess.service';
 import type { ISimulatorApplication } from '../registry/simulatorApplication.model';
-import { simulatorApplicationService } from '../registry/simulatorApplication.service';
+import { hostFitsEnvironment, simulatorApplicationService } from '../registry/simulatorApplication.service';
 import type { ISimulatorDevice } from '../registry/simulatorDevice.model';
 import { simulatorDeviceService } from '../registry/simulatorDevice.service';
 import { simulatorSettings } from '../settings/simulatorSettings.store';
@@ -17,6 +17,7 @@ import { isGone, workerJson } from '../worker/simulatorWorker.client';
 import type { WorkerSessionInfo } from '../worker/simulatorWorker.types';
 import { SimulatorSessionModel, type ISimulatorSession } from './simulatorSession.model';
 import { assertAiMayDrive, assertLive, drivableSession, logSession, toSessionPub, visibleSession, type SessionPub } from './simulatorSession.store';
+import { linkHostsOf } from './simulatorLinks';
 import { confirmSignIn, signIn } from './simulatorSignIn';
 
 const objectId = z.string().regex(OBJECT_ID);
@@ -41,11 +42,14 @@ type LaunchInput = z.infer<typeof launchInput>;
 
 const MINUTE_MS = 60_000;
 
-async function assertRoom(actor: SimulatorActor, { limits }: SimulatorSettings): Promise<void> {
-  const [total, mine] = await Promise.all([
-    SimulatorSessionModel.countDocuments({ status: { $in: LIVE_STATUSES } }),
-    SimulatorSessionModel.countDocuments({ status: { $in: LIVE_STATUSES }, owner_id: actor.id }),
-  ]);
+/**
+ * Room for one more session. Given the session just made, it is counted again with the ones made before it:
+ * two launches at once both pass the first count, and the later of the two gives its place back.
+ */
+async function assertRoom(actor: SimulatorActor, { limits }: SimulatorSettings, own?: ISimulatorSession): Promise<void> {
+  const live = { status: { $in: LIVE_STATUSES }, ...(own ? { _id: { $lte: own._id } } : {}) };
+  const counts = await Promise.all([SimulatorSessionModel.countDocuments(live), SimulatorSessionModel.countDocuments({ ...live, owner_id: actor.id })]);
+  const [total, mine] = counts.map((count) => (own ? count - 1 : count));
   if (mine >= limits.max_sessions_per_user) throw conflict('You already have a simulator open. Close it first.', 'USER_LIMIT');
   if (total >= limits.max_sessions) throw conflict('Every simulator is in use. Try again when one is closed.', 'AT_CAPACITY');
 }
@@ -74,6 +78,7 @@ function viewportOf(device: ISimulatorDevice, input: LaunchInput): { width: numb
 }
 
 async function openBrowser(doc: ISimulatorSession, application: ISimulatorApplication, device: ISimulatorDevice, input: LaunchInput, settings: SimulatorSettings): Promise<WorkerSessionInfo> {
+  const link_hosts = await linkHostsOf(application);
   return workerJson<WorkerSessionInfo>('browser', '/sessions', {
     method: 'POST',
     timeoutMs: 60_000,
@@ -94,7 +99,9 @@ async function openBrowser(doc: ISimulatorSession, application: ISimulatorApplic
       network: doc.network_profile,
       policy: {
         navigation_hosts: [...application.navigation_hosts],
-        resource_hosts: [...new Set([...application.resource_hosts, ...settings.resource_hosts])],
+        link_hosts,
+        // The shared list is one for every environment, so each session takes only the hosts its own environment may reach.
+        resource_hosts: [...new Set([...application.resource_hosts, ...settings.resource_hosts.filter((name) => hostFitsEnvironment(name, application.environment))])],
         graphql_url: application.graphql_url,
         read_only: doc.read_only,
       },
@@ -173,6 +180,10 @@ export const simulatorSessionService = {
       control: input.mode === 'AI' || actor.kind === 'AI' ? 'AI' : 'HUMAN',
       read_only: readOnlyFor(application, input),
       last_activity_at: new Date(),
+    });
+    await assertRoom(actor, settings, doc).catch(async (error: unknown) => {
+      await SimulatorSessionModel.deleteOne({ _id: doc._id });
+      throw error;
     });
     const started = Date.now();
     const info = await openBrowser(doc, application, device, input, settings).catch((error: unknown) => failLaunch(doc, error, actor));

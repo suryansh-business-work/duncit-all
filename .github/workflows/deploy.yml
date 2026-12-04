@@ -158,10 +158,30 @@ jobs:
   #         done
 
   # -----------------------------------------------------------
+  # PROMOTION GATE — production only. Production takes nothing that is not
+  # proven to run on staging: staging's latest deployment must be HEALTHY and a
+  # strict runtime smoke against staging must pass (promotion-gate.yml). Skipped
+  # on staging, which is what produces that proof. `changes` waits on it, and
+  # every build waits on `changes`, so a red gate ships nothing.
+  # -----------------------------------------------------------
+  # A job whose ancestor was SKIPPED is skipped too unless its if: calls a status
+  # function. promotion-gate is skipped on staging, so every build if: starts with
+  # !cancelled() && !failure(): staging builds again, and a FAILED gate still stops
+  # every build (failure() looks at all ancestors, the gate included).
+  promotion-gate:
+    if: github.ref_name != 'staging'
+    uses: ./.github/workflows/promotion-gate.yml
+    secrets: inherit
+
+  # -----------------------------------------------------------
   # Decide which services need to be (re)built based on changed paths.
   # On manual dispatch the input wins.
   # -----------------------------------------------------------
   changes:
+    needs: promotion-gate
+    # Runs when the gate passed, or was skipped because this is staging. A
+    # failed or cancelled gate stops the release here.
+    if: ${{ !cancelled() && (needs.promotion-gate.result == 'success' || needs.promotion-gate.result == 'skipped') }}
     # EVERY build job needs `changes`, and `deploy` needs every build job — so
     # this single edge puts the whole workflow behind the e2e gate. A red e2e
     # skips `changes`, which skips all 26 builds, which skips the deploy. There
@@ -217,6 +237,8 @@ jobs:
       intel: ${{ steps.gate.outputs.intel }}
       uploads: ${{ steps.gate.outputs.uploads }}
       workflows: ${{ steps.gate.outputs.workflows }}
+      agents: ${{ steps.gate.outputs.agents }}
+      engagement: ${{ steps.gate.outputs.engagement }}
       ecomm_portal: ${{ steps.gate.outputs.ecomm_portal }}
       ecomm_store: ${{ steps.gate.outputs.ecomm_store }}
       lite: ${{ steps.gate.outputs.lite }}
@@ -645,6 +667,24 @@ jobs:
               - 'packages/**'
               - 'deploy/**'
               - '.github/workflows/deploy.yml'
+            agents:
+              - 'portals/agents/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'tsconfig.base.json'
+              - 'packages/**'
+              - 'deploy/**'
+              - '.github/workflows/deploy.yml'
+            engagement:
+              - 'portals/engagement/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'tsconfig.base.json'
+              - 'packages/**'
+              - 'deploy/**'
+              - '.github/workflows/deploy.yml'
             targets:
               - 'portals/targets/**'
               - 'package.json'
@@ -741,7 +781,7 @@ jobs:
   # -----------------------------------------------------------
   build-server:
     needs: changes
-    if: needs.changes.outputs.server == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.server == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -775,7 +815,7 @@ jobs:
 
   build-admin:
     needs: changes
-    if: needs.changes.outputs.admin == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.admin == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -810,7 +850,7 @@ jobs:
 
   build-mweb:
     needs: changes
-    if: needs.changes.outputs.mweb == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.mweb == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -846,7 +886,7 @@ jobs:
 
   build-website:
     needs: changes
-    if: needs.changes.outputs.website == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.website == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -886,7 +926,7 @@ jobs:
 
   build-partners-app:
     needs: changes
-    if: needs.changes.outputs.partners_app == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.partners_app == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -921,7 +961,7 @@ jobs:
 
   build-partners-website:
     needs: changes
-    if: needs.changes.outputs.partners_website == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.partners_website == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -960,7 +1000,7 @@ jobs:
 
   build-ads-portal:
     needs: changes
-    if: needs.changes.outputs.ads_portal == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.ads_portal == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -996,7 +1036,7 @@ jobs:
 
   build-ads-website:
     needs: changes
-    if: needs.changes.outputs.ads_website == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.ads_website == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1037,7 +1077,7 @@ jobs:
   # context = duncit-mobile-app). Lint/typecheck/tests live in mobile-ci.yml.
   build-native:
     needs: changes
-    if: needs.changes.outputs.native == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.native == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1072,7 +1112,7 @@ jobs:
   # -----------------------------------------------------------
   crm-tests:
     needs: changes
-    if: needs.changes.outputs.crm == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.crm == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -1142,7 +1182,7 @@ jobs:
 
   build-crm:
     needs: [changes, crm-tests]
-    if: needs.changes.outputs.crm == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.crm == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1175,7 +1215,7 @@ jobs:
   # Dockerfile COPYs package*.json relative to itself.
   build-open-wa:
     needs: changes
-    if: needs.changes.outputs.open_wa == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.open_wa == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1205,7 +1245,7 @@ jobs:
   # before the image: a red one leaves the running container as it is.
   build-whisper:
     needs: changes
-    if: needs.changes.outputs.whisper == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.whisper == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1242,7 +1282,7 @@ jobs:
 
   build-finance:
     needs: changes
-    if: needs.changes.outputs.finance == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.finance == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1278,7 +1318,7 @@ jobs:
 
   build-tech:
     needs: changes
-    if: needs.changes.outputs.tech == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.tech == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1314,7 +1354,7 @@ jobs:
 
   build-support:
     needs: changes
-    if: needs.changes.outputs.support == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.support == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1350,7 +1390,7 @@ jobs:
 
   build-website-app:
     needs: changes
-    if: needs.changes.outputs.website_app == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.website_app == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1386,7 +1426,7 @@ jobs:
 
   build-legal:
     needs: changes
-    if: needs.changes.outputs.legal == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.legal == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1422,7 +1462,7 @@ jobs:
 
   build-ai:
     needs: changes
-    if: needs.changes.outputs.ai == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.ai == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1458,7 +1498,7 @@ jobs:
 
   build-products:
     needs: changes
-    if: needs.changes.outputs.products == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.products == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1494,7 +1534,7 @@ jobs:
 
   build-marketing:
     needs: changes
-    if: needs.changes.outputs.marketing == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.marketing == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1530,7 +1570,7 @@ jobs:
 
   build-onboarding:
     needs: changes
-    if: needs.changes.outputs.onboarding == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.onboarding == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1566,7 +1606,7 @@ jobs:
 
   build-hr:
     needs: changes
-    if: needs.changes.outputs.hr == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.hr == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1602,7 +1642,7 @@ jobs:
 
   build-employee:
     needs: changes
-    if: needs.changes.outputs.employee == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.employee == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1638,7 +1678,7 @@ jobs:
 
   build-status:
     needs: changes
-    if: needs.changes.outputs.status == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.status == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1673,7 +1713,7 @@ jobs:
 
   build-challenge:
     needs: changes
-    if: needs.changes.outputs.challenge == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.challenge == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1709,7 +1749,7 @@ jobs:
 
   build-developers:
     needs: changes
-    if: needs.changes.outputs.developers == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.developers == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1745,7 +1785,7 @@ jobs:
 
   build-regional-club-admin:
     needs: changes
-    if: needs.changes.outputs.regional_club_admin == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.regional_club_admin == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1781,7 +1821,7 @@ jobs:
 
   build-venues:
     needs: changes
-    if: needs.changes.outputs.venues == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.venues == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1817,7 +1857,7 @@ jobs:
 
   build-clubs:
     needs: changes
-    if: needs.changes.outputs.clubs == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.clubs == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1853,7 +1893,7 @@ jobs:
 
   build-club-admins:
     needs: changes
-    if: needs.changes.outputs.club_admins == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.club_admins == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1889,7 +1929,7 @@ jobs:
 
   build-hosts:
     needs: changes
-    if: needs.changes.outputs.hosts == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.hosts == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1925,7 +1965,7 @@ jobs:
 
   build-pods:
     needs: changes
-    if: needs.changes.outputs.pods == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.pods == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1961,7 +2001,7 @@ jobs:
 
   build-communications:
     needs: changes
-    if: needs.changes.outputs.communications == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.communications == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -1988,7 +2028,7 @@ jobs:
 
   build-logs:
     needs: changes
-    if: needs.changes.outputs.logs == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.logs == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2015,7 +2055,7 @@ jobs:
 
   build-analytics:
     needs: changes
-    if: needs.changes.outputs.analytics == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.analytics == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2042,7 +2082,7 @@ jobs:
 
   build-localization:
     needs: changes
-    if: needs.changes.outputs.localization == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.localization == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2077,7 +2117,7 @@ jobs:
 
   build-targets:
     needs: changes
-    if: needs.changes.outputs.targets == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.targets == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2112,7 +2152,7 @@ jobs:
 
   build-gig-jobs:
     needs: changes
-    if: needs.changes.outputs.gig_jobs == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.gig_jobs == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2147,7 +2187,7 @@ jobs:
 
   build-mcp:
     needs: changes
-    if: needs.changes.outputs.mcp == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.mcp == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2182,7 +2222,7 @@ jobs:
 
   build-loyalty:
     needs: changes
-    if: needs.changes.outputs.loyalty == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.loyalty == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2217,7 +2257,7 @@ jobs:
 
   build-tests:
     needs: changes
-    if: needs.changes.outputs.tests == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.tests == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2252,7 +2292,7 @@ jobs:
 
   build-intel:
     needs: changes
-    if: needs.changes.outputs.intel == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.intel == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2279,7 +2319,7 @@ jobs:
 
   build-uploads:
     needs: changes
-    if: needs.changes.outputs.uploads == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.uploads == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2306,7 +2346,7 @@ jobs:
 
   build-workflows:
     needs: changes
-    if: needs.changes.outputs.workflows == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.workflows == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2330,10 +2370,62 @@ jobs:
           retry_wait_seconds: 20
           command: |
             docker buildx build               --file portals/workflows/Dockerfile               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-workflows:${{ env.IMAGE_TAG }}               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-workflows:${{ env.SHA_TAG }}               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }}               --build-arg VITE_REQUIRED_ROLES=WORKFLOWS_MANAGER               --cache-from type=gha,scope=duncit-workflows${{ env.SCOPE_SUFFIX }}               --cache-to   type=gha,scope=duncit-workflows${{ env.SCOPE_SUFFIX }},mode=max               --push .
+  build-agents:
+    needs: changes
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.agents == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: TypeScript
+        uses: ./.github/actions/portal-ci
+        with:
+          workspace: agents-portal
+          typecheck: 'tsc -b --noEmit'
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build & push agents
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 30
+          max_attempts: 3
+          retry_wait_seconds: 20
+          command: |
+            docker buildx build               --file portals/agents/Dockerfile               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-agents:${{ env.IMAGE_TAG }}               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-agents:${{ env.SHA_TAG }}               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }}               --build-arg VITE_REQUIRED_ROLES=AGENTS_MANAGER               --cache-from type=gha,scope=duncit-agents${{ env.SCOPE_SUFFIX }}               --cache-to   type=gha,scope=duncit-agents${{ env.SCOPE_SUFFIX }},mode=max               --push .
+  build-engagement:
+    needs: changes
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.engagement == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: TypeScript
+        uses: ./.github/actions/portal-ci
+        with:
+          workspace: engagement-portal
+          typecheck: 'tsc -b --noEmit'
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build & push engagement
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 30
+          max_attempts: 3
+          retry_wait_seconds: 20
+          command: |
+            docker buildx build               --file portals/engagement/Dockerfile               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-engagement:${{ env.IMAGE_TAG }}               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-engagement:${{ env.SHA_TAG }}               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }}               --build-arg VITE_REQUIRED_ROLES=ENGAGEMENT_MANAGER               --cache-from type=gha,scope=duncit-engagement${{ env.SCOPE_SUFFIX }}               --cache-to   type=gha,scope=duncit-engagement${{ env.SCOPE_SUFFIX }},mode=max               --push .
 
   build-ecomm-portal:
     needs: changes
-    if: needs.changes.outputs.ecomm_portal == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.ecomm_portal == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2369,7 +2461,7 @@ jobs:
 
   build-ecomm-store:
     needs: changes
-    if: needs.changes.outputs.ecomm_store == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.ecomm_store == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2409,7 +2501,7 @@ jobs:
   # Its context is the repo root because the video composition is the Tech portal's.
   build-simulator:
     needs: changes
-    if: needs.changes.outputs.simulator == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.simulator == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2448,7 +2540,7 @@ jobs:
 
   build-lite:
     needs: changes
-    if: needs.changes.outputs.lite == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.lite == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2483,7 +2575,7 @@ jobs:
 
   build-earnwith:
     needs: changes
-    if: needs.changes.outputs.earnwith == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.earnwith == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2520,7 +2612,7 @@ jobs:
 
   build-cms-site:
     needs: changes
-    if: needs.changes.outputs.cms_site == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.cms_site == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2553,8 +2645,8 @@ jobs:
   # restarts the services whose images were rebuilt.
   # -----------------------------------------------------------
   deploy:
-    needs: [changes, build-server, build-admin, build-mweb, build-website, build-partners-app, build-partners-website, build-ads-portal, build-ads-website, build-native, build-crm, build-open-wa, build-whisper, build-finance, build-tech, build-support, build-website-app, build-legal, build-ai, build-products, build-marketing, build-onboarding, build-hr, build-employee, build-status, build-challenge, build-developers, build-regional-club-admin, build-venues, build-clubs, build-club-admins, build-hosts, build-pods, build-communications, build-logs, build-analytics, build-localization, build-targets, build-gig-jobs, build-mcp, build-loyalty, build-tests, build-intel, build-uploads, build-simulator, build-workflows, build-ecomm-portal, build-ecomm-store, build-earnwith, build-lite, build-cms-site]
-    if: always() && (needs.build-server.result == 'success' || needs.build-simulator.result == 'success' || needs.build-admin.result == 'success' || needs.build-mweb.result == 'success' || needs.build-website.result == 'success' || needs.build-partners-app.result == 'success' || needs.build-partners-website.result == 'success' || needs.build-ads-portal.result == 'success' || needs.build-ads-website.result == 'success' || needs.build-native.result == 'success' || needs.build-crm.result == 'success' || needs.build-open-wa.result == 'success' || needs.build-whisper.result == 'success' || needs.build-finance.result == 'success' || needs.build-tech.result == 'success' || needs.build-support.result == 'success' || needs.build-website-app.result == 'success' || needs.build-legal.result == 'success' || needs.build-ai.result == 'success' || needs.build-products.result == 'success' || needs.build-marketing.result == 'success' || needs.build-onboarding.result == 'success' || needs.build-hr.result == 'success' || needs.build-employee.result == 'success' || needs.build-status.result == 'success' || needs.build-challenge.result == 'success' || needs.build-developers.result == 'success' || needs.build-regional-club-admin.result == 'success' || needs.build-venues.result == 'success' || needs.build-clubs.result == 'success' || needs.build-club-admins.result == 'success' || needs.build-hosts.result == 'success' || needs.build-pods.result == 'success' || needs.build-communications.result == 'success' || needs.build-logs.result == 'success' || needs.build-analytics.result == 'success' || needs.build-localization.result == 'success' || needs.build-targets.result == 'success' || needs.build-gig-jobs.result == 'success' || needs.build-mcp.result == 'success' || needs.build-loyalty.result == 'success' || needs.build-tests.result == 'success' || needs.build-intel.result == 'success' || needs.build-uploads.result == 'success' || needs.build-workflows.result == 'success' || needs.build-ecomm-portal.result == 'success' || needs.build-ecomm-store.result == 'success' || needs.build-earnwith.result == 'success' || needs.build-lite.result == 'success' || needs.build-cms-site.result == 'success')
+    needs: [changes, build-server, build-admin, build-mweb, build-website, build-partners-app, build-partners-website, build-ads-portal, build-ads-website, build-native, build-crm, build-open-wa, build-whisper, build-finance, build-tech, build-support, build-website-app, build-legal, build-ai, build-products, build-marketing, build-onboarding, build-hr, build-employee, build-status, build-challenge, build-developers, build-regional-club-admin, build-venues, build-clubs, build-club-admins, build-hosts, build-pods, build-communications, build-logs, build-analytics, build-localization, build-targets, build-gig-jobs, build-mcp, build-loyalty, build-tests, build-intel, build-uploads, build-simulator, build-workflows, build-agents, build-engagement, build-ecomm-portal, build-ecomm-store, build-earnwith, build-lite, build-cms-site]
+    if: always() && (needs.build-server.result == 'success' || needs.build-simulator.result == 'success' || needs.build-admin.result == 'success' || needs.build-mweb.result == 'success' || needs.build-website.result == 'success' || needs.build-partners-app.result == 'success' || needs.build-partners-website.result == 'success' || needs.build-ads-portal.result == 'success' || needs.build-ads-website.result == 'success' || needs.build-native.result == 'success' || needs.build-crm.result == 'success' || needs.build-open-wa.result == 'success' || needs.build-whisper.result == 'success' || needs.build-finance.result == 'success' || needs.build-tech.result == 'success' || needs.build-support.result == 'success' || needs.build-website-app.result == 'success' || needs.build-legal.result == 'success' || needs.build-ai.result == 'success' || needs.build-products.result == 'success' || needs.build-marketing.result == 'success' || needs.build-onboarding.result == 'success' || needs.build-hr.result == 'success' || needs.build-employee.result == 'success' || needs.build-status.result == 'success' || needs.build-challenge.result == 'success' || needs.build-developers.result == 'success' || needs.build-regional-club-admin.result == 'success' || needs.build-venues.result == 'success' || needs.build-clubs.result == 'success' || needs.build-club-admins.result == 'success' || needs.build-hosts.result == 'success' || needs.build-pods.result == 'success' || needs.build-communications.result == 'success' || needs.build-logs.result == 'success' || needs.build-analytics.result == 'success' || needs.build-localization.result == 'success' || needs.build-targets.result == 'success' || needs.build-gig-jobs.result == 'success' || needs.build-mcp.result == 'success' || needs.build-loyalty.result == 'success' || needs.build-tests.result == 'success' || needs.build-intel.result == 'success' || needs.build-uploads.result == 'success' || needs.build-workflows.result == 'success' || needs.build-agents.result == 'success' || needs.build-engagement.result == 'success' || needs.build-ecomm-portal.result == 'success' || needs.build-ecomm-store.result == 'success' || needs.build-earnwith.result == 'success' || needs.build-lite.result == 'success' || needs.build-cms-site.result == 'success')
     runs-on: ubuntu-latest
     env:
       # Branch-aware deploy target: the staging stack lives side-by-side with
@@ -2639,6 +2731,8 @@ jobs:
           [ "${{ needs.build-intel.result }}" = "success" ] && PARTS+=("intel")
           [ "${{ needs.build-uploads.result }}" = "success" ] && PARTS+=("uploads")
           [ "${{ needs.build-workflows.result }}" = "success" ] && PARTS+=("workflows")
+          [ "${{ needs.build-agents.result }}" = "success" ] && PARTS+=("agents")
+          [ "${{ needs.build-engagement.result }}" = "success" ] && PARTS+=("engagement")
           [ "${{ needs.build-ecomm-portal.result }}" = "success" ] && PARTS+=("ecomm-portal")
           [ "${{ needs.build-ecomm-store.result }}" = "success" ] && PARTS+=("ecomm-store")
           [ "${{ needs.build-earnwith.result }}" = "success" ] && PARTS+=("earnwith")
@@ -2719,7 +2813,8 @@ jobs:
           # repo secret to enable it. AUTO_START_SESSIONS relaunches a linked
           # session after a redeploy (0.31 no longer does it by default), and
           # RESOLVE_LID_TO_PHONE turns group members' @lid ids into phone numbers
-          # so the Lead Generator can import them.
+          # so the Lead Generator can import them. SSRF_ALLOWED_HOSTS lets the
+          # gateway post its signed events to the `server` container (OPENWA_WEBHOOK_URL).
           cat > /tmp/open-wa.env <<EOF
           NODE_ENV=production
           PORT=2024
@@ -2731,6 +2826,7 @@ jobs:
           API_MASTER_KEY=${OPENWA_GATEWAY_MASTER_KEY}
           AUTO_START_SESSIONS=true
           RESOLVE_LID_TO_PHONE=true
+          SSRF_ALLOWED_HOSTS=server
           EOF
           # Latest mobile app version (from app.json) — the server upserts this
           # into the DB on boot so the mobile force-update gate knows the newest
@@ -2747,6 +2843,7 @@ jobs:
           SOCIAL_TOKEN_KEY=${SOCIAL_TOKEN_KEY}
           OPENWA_API_MASTER_KEY=${OPENWA_API_MASTER_KEY}
           APP_VERSION=${APP_VERSION}
+          RELEASE_SHA=${{ github.sha }}
           MWEB_BASE_URL=${{ env.MWEB_URL }}
           PUBLIC_SITE_URL=${{ env.MAIN_SITE_URL }}
           EARNWITH_URL=${{ env.EARNWITH_URL }}
@@ -2914,13 +3011,15 @@ jobs:
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/lite.env
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 deploy/redeploy.sh \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/redeploy.sh
+          with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 deploy/rollback.sh \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/rollback.sh
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 scripts/configure-nginx-tls.sh \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/configure-nginx-tls.sh
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 deploy/nginx/${{ env.NGINX_SITE }} \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/nginx/${{ env.NGINX_SITE }}
           with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "chmod 600 ${{ env.STACK_DIR }}/server.env ${{ env.STACK_DIR }}/open-wa.env ${{ env.STACK_DIR }}/lite.env ${{ env.STACK_DIR }}/simulator.env; chmod +x ${{ env.STACK_DIR }}/redeploy.sh ${{ env.STACK_DIR }}/configure-nginx-tls.sh; chmod 755 ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media; chmod 700 ${{ env.STACK_DIR }}/vps-private"
+            "chmod 600 ${{ env.STACK_DIR }}/server.env ${{ env.STACK_DIR }}/open-wa.env ${{ env.STACK_DIR }}/lite.env ${{ env.STACK_DIR }}/simulator.env; chmod +x ${{ env.STACK_DIR }}/redeploy.sh ${{ env.STACK_DIR }}/rollback.sh ${{ env.STACK_DIR }}/configure-nginx-tls.sh; chmod 755 ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media; chmod 700 ${{ env.STACK_DIR }}/vps-private"
 
       # Both environments install their vhost through scripts/configure-nginx-tls.sh.
       # Production and staging deploy to the SAME host from separate concurrency
@@ -2946,7 +3045,7 @@ jobs:
           # second list is folded in only once each hostname's DNS resolves.
           bash ${{ env.STACK_DIR }}/configure-nginx-tls.sh duncit.com ${{ env.STACK_DIR }}/nginx/duncit.com duncit.com \
             "duncit.com www.duncit.com admin.duncit.com mweb.duncit.com server.duncit.com partners.duncit.com partners-app.duncit.com ads.duncit.com ads-portal.duncit.com crm.duncit.com finance.duncit.com tech.duncit.com support.duncit.com website.duncit.com legal.duncit.com ai.duncit.com products.duncit.com marketing.duncit.com onboarding.duncit.com hr.duncit.com employee.duncit.com status.duncit.com signoz.duncit.com native.duncit.com sonarqube.duncit.com open-wa-server.duncit.com" \
-            "earnwith.duncit.com challenge.duncit.com developers.duncit.com regional-club-admin.duncit.com redis.duncit.com venues.duncit.com clubs.duncit.com club-admins.duncit.com hosts.duncit.com pods.duncit.com communications.duncit.com logs.duncit.com analytics.duncit.com localization.duncit.com ecomm.duncit.com ecomm-portal.duncit.com lite.duncit.com lite-portal.duncit.com targets.duncit.com gig-jobs.duncit.com mcp.duncit.com loyalty.duncit.com tests.duncit.com intel.duncit.com uploads.duncit.com workflows.duncit.com track.duncit.com"
+            "earnwith.duncit.com challenge.duncit.com developers.duncit.com regional-club-admin.duncit.com redis.duncit.com venues.duncit.com clubs.duncit.com club-admins.duncit.com hosts.duncit.com pods.duncit.com communications.duncit.com logs.duncit.com analytics.duncit.com localization.duncit.com ecomm.duncit.com ecomm-portal.duncit.com lite.duncit.com lite-portal.duncit.com targets.duncit.com gig-jobs.duncit.com mcp.duncit.com loyalty.duncit.com tests.duncit.com intel.duncit.com uploads.duncit.com workflows.duncit.com agents.duncit.com engagement.duncit.com track.duncit.com"
           REMOTE
 
       - name: Configure nginx + TLS (staging)
@@ -2960,10 +3059,28 @@ jobs:
           # DNS-gated: a missing A record drops that one host, not the whole cert.
           bash ${{ env.STACK_DIR }}/configure-nginx-tls.sh staging.duncit.com ${{ env.STACK_DIR }}/nginx/staging.duncit.com staging.duncit.com \
             "" \
-            "staging.duncit.com staging.server.duncit.com staging.admin.duncit.com staging.mweb.duncit.com staging.partners.duncit.com staging.partners-app.duncit.com staging.ads.duncit.com staging.ads-portal.duncit.com staging.crm.duncit.com staging.finance.duncit.com staging.tech.duncit.com staging.support.duncit.com staging.website.duncit.com staging.legal.duncit.com staging.ai.duncit.com staging.products.duncit.com staging.marketing.duncit.com staging.onboarding.duncit.com staging.hr.duncit.com staging.employee.duncit.com staging.status.duncit.com staging.native.duncit.com staging.open-wa-server.duncit.com staging.earnwith.duncit.com staging.challenge.duncit.com staging.developers.duncit.com staging.regional-club-admin.duncit.com staging.redis.duncit.com staging.venues.duncit.com staging.clubs.duncit.com staging.club-admins.duncit.com staging.hosts.duncit.com staging.pods.duncit.com staging.communications.duncit.com staging.logs.duncit.com staging.analytics.duncit.com staging.localization.duncit.com staging.ecomm.duncit.com staging.ecomm-portal.duncit.com staging.lite.duncit.com staging.lite-portal.duncit.com staging.targets.duncit.com staging.gig-jobs.duncit.com staging.mcp.duncit.com staging.loyalty.duncit.com staging.tests.duncit.com staging.intel.duncit.com staging.uploads.duncit.com staging.workflows.duncit.com staging.www.duncit.com staging.sonarqube.duncit.com staging.signoz.duncit.com"
+            "staging.duncit.com staging.server.duncit.com staging.admin.duncit.com staging.mweb.duncit.com staging.partners.duncit.com staging.partners-app.duncit.com staging.ads.duncit.com staging.ads-portal.duncit.com staging.crm.duncit.com staging.finance.duncit.com staging.tech.duncit.com staging.support.duncit.com staging.website.duncit.com staging.legal.duncit.com staging.ai.duncit.com staging.products.duncit.com staging.marketing.duncit.com staging.onboarding.duncit.com staging.hr.duncit.com staging.employee.duncit.com staging.status.duncit.com staging.native.duncit.com staging.open-wa-server.duncit.com staging.earnwith.duncit.com staging.challenge.duncit.com staging.developers.duncit.com staging.regional-club-admin.duncit.com staging.redis.duncit.com staging.venues.duncit.com staging.clubs.duncit.com staging.club-admins.duncit.com staging.hosts.duncit.com staging.pods.duncit.com staging.communications.duncit.com staging.logs.duncit.com staging.analytics.duncit.com staging.localization.duncit.com staging.ecomm.duncit.com staging.ecomm-portal.duncit.com staging.lite.duncit.com staging.lite-portal.duncit.com staging.targets.duncit.com staging.gig-jobs.duncit.com staging.mcp.duncit.com staging.loyalty.duncit.com staging.tests.duncit.com staging.intel.duncit.com staging.uploads.duncit.com staging.workflows.duncit.com staging.agents.duncit.com staging.engagement.duncit.com staging.www.duncit.com staging.sonarqube.duncit.com staging.signoz.duncit.com"
           REMOTE
 
+      # Runtime Health deployment ledger (Tech portal › Runtime Health). The
+      # token is derived from the JWT secret the server already holds, the way
+      # SIMULATOR_SECRET is, so no new secret exists. Reporting is best effort:
+      # a ledger that cannot be written must never block or fail a deploy.
+      - name: Derive deploy report token
+        env:
+          JWT_SECRET: ${{ github.ref_name == 'staging' && secrets.STAGING_JWT_SECRET || secrets.JWT_SECRET }}
+        run: |
+          TOKEN="$(printf '%s' 'duncit-deploy-report-v1' | openssl dgst -sha256 -hmac "${JWT_SECRET}" -r | cut -d' ' -f1)"
+          echo "::add-mask::${TOKEN}"
+          echo "DEPLOY_REPORT_TOKEN=${TOKEN}" >> "$GITHUB_ENV"
+
+      - name: Report deployment started
+        env:
+          SERVICES_LIST: ${{ steps.which.outputs.list }}
+        run: node scripts/report-deployment.mjs --status STARTED --services "$SERVICES_LIST"
+
       - name: Remote redeploy (only changed services)
+        id: redeploy
         uses: nick-fields/retry@v4
         with:
           timeout_minutes: 12
@@ -2978,9 +3095,11 @@ jobs:
                STACK_DIR='${{ env.STACK_DIR }}' \
                CONTAINER_PREFIX='${{ env.CONTAINER_PREFIX }}' \
                PORT_OFFSET='${{ env.PORT_OFFSET }}' \
+               DEPLOY_RUN_ID='${{ github.run_id }}-${{ github.run_attempt }}' \
                ${{ env.STACK_DIR }}/redeploy.sh"
 
       - name: Wait for health (loop until all up)
+        id: health
         uses: nick-fields/retry@v4
         with:
           timeout_minutes: 8
@@ -3019,6 +3138,70 @@ jobs:
                 curl -fsSI http://127.0.0.1:$((p+O))/ | head -1
               done
               '
+
+      # Post-deploy runtime validation against the REAL deployed environment:
+      # every console and website from the server's /status/services catalogue
+      # is loaded in Chromium; an uncaught exception, a console.error, a broken
+      # own asset, an API 5xx or a blank page fails it, as does an API that is
+      # not ready or runs another release. Pages this deploy restarted are
+      # critical (every page when the API restarted); the rest are reported.
+      # Anonymous and click-free, so it is safe on production — see the script.
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null
+          npm i --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+
+      - name: Runtime smoke test
+        id: smoke
+        env:
+          PLAYWRIGHT_DIR: /tmp/pw
+          SERVICES_LIST: ${{ steps.which.outputs.list }}
+          SERVER_RESTARTED: ${{ needs.build-server.result == 'success' }}
+        run: |
+          RELEASE_ARG=""
+          if [ "$SERVER_RESTARTED" = "true" ]; then RELEASE_ARG="--release ${{ github.sha }}"; fi
+          node scripts/runtime-smoke.mjs --server "${{ env.SERVER_URL }}" \
+            --restarted "$SERVICES_LIST" $RELEASE_ARG --out /tmp/smoke.json
+
+      # Automatic rollback: any failure after the containers were replaced
+      # (health wait or runtime smoke) puts every restarted service back on the
+      # image it ran before. Images only — see deploy/rollback.sh for why the
+      # database needs no rollback and what that demands of schema changes.
+      - name: Roll back failed deploy
+        id: rollback
+        if: failure() && steps.redeploy.outcome != 'skipped'
+        run: |
+          ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "ACTION=rollback \
+             SERVICES='${{ steps.which.outputs.list }}' \
+             STACK_DIR='${{ env.STACK_DIR }}' \
+             CONTAINER_PREFIX='${{ env.CONTAINER_PREFIX }}' \
+             DEPLOY_RUN_ID='${{ github.run_id }}-${{ github.run_attempt }}' \
+             ${{ env.STACK_DIR }}/rollback.sh"
+
+      - name: Release rollback images
+        if: success()
+        run: |
+          ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "ACTION=release SERVICES='${{ steps.which.outputs.list }}' STACK_DIR='${{ env.STACK_DIR }}' ${{ env.STACK_DIR }}/rollback.sh"
+
+      - name: Report deployment result
+        if: always() && steps.redeploy.outcome != 'skipped'
+        env:
+          SERVICES_LIST: ${{ steps.which.outputs.list }}
+          JOB_STATUS: ${{ job.status }}
+          ROLLBACK_OUTCOME: ${{ steps.rollback.outcome }}
+        run: |
+          # A run cancelled by a newer push is not a failed deploy; the newer
+          # run writes its own row.
+          if [ "$JOB_STATUS" = "cancelled" ]; then echo "Deploy cancelled; no result recorded."; exit 0; fi
+          STATUS=HEALTHY
+          if [ "$JOB_STATUS" != "success" ]; then STATUS=FAILED; fi
+          if [ "$ROLLBACK_OUTCOME" = "success" ]; then STATUS=ROLLED_BACK; fi
+          node scripts/report-deployment.mjs --status "$STATUS" --services "$SERVICES_LIST" --smoke /tmp/smoke.json
 
       # Only after the health gate passed: these services are live with the
       # inputs `changes` hashed, so the next run need not rebuild them. A red

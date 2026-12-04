@@ -14,7 +14,16 @@ describe('deniedReason — fields named one by one', () => {
     expect(deniedReason(field)).toBe(reason);
   });
 
-  it.each(['mcpAuthorizationRequest', 'approveMcpAuthorization', 'denyMcpAuthorization', 'revokeMcpConnection', 'updateMcpSettings'])(
+  it.each(['recordAppEvents', 'recordAppEvent', 'recordActivePing'])('keeps the apps’ own analytics call %s away from an agent, which taps nothing', (field) => {
+    expect(deniedReason(field)).toBe('reported by the apps as a person uses them');
+  });
+
+  it('keeps the app’s own clickstream config request out and points at the preview tool', () => {
+    expect(deniedReason('clickstreamClientConfig')).toMatch(/clickstream_get_effective_config is the preview$/);
+    expect(deniedReason('getClickstreamEffectiveConfig')).toBeNull();
+  });
+
+  it.each(['mcpAuthorizationRequest','approveMcpAuthorization', 'denyMcpAuthorization', 'revokeMcpConnection', 'updateMcpSettings'])(
     'keeps the MCP console decision %s away from the AI it constrains',
     (field) => {
       expect(deniedReason(field)).toEqual(expect.any(String));
@@ -44,6 +53,25 @@ describe('deniedReason — fields named one by one', () => {
   it('leaves the two masked login-verification tables to the people allowed to read them', () => {
     expect(deniedReason('portalSecurityLogsTable')).toBeNull();
     expect(deniedReason('portalSecurityExceptionsTable')).toBeNull();
+  });
+
+  it.each([
+    'createRazorpayOrder',
+    'createRazorpayGiftCardOrder',
+    'createRazorpayProductOrder',
+    'verifyRazorpayPayment',
+    'dummyCheckout',
+    'dummyGiftCardCheckout',
+    'dummyProductCheckout',
+    'reportPaymentFailure',
+  ])('keeps the member checkout %s off every connector, staff ones included', (field) => {
+    expect(deniedReason(field)).toBe('paying happens in the app’s own payment sheet');
+  });
+
+  it('leaves the other person-only app operations to their own rules, and payment reads exposed', () => {
+    expect(deniedReason('redeemGiftCard')).toBeNull();
+    expect(deniedReason('submitAccountDeletionRequest')).toBeNull();
+    expect(deniedReason('paymentsTable')).toBeNull();
   });
 
   it('matches a named field exactly, not by prefix or case', () => {

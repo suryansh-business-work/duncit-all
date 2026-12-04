@@ -35,6 +35,14 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, IconName>> = 
   refunds: 'currency-exchange',
   categories: 'category',
   chat: 'forum',
+  // A host's Draft Pods, and the Help / Gig Jobs / Earn rows every studio ends with.
+  drafts: 'edit-note',
+  help: 'help-outline',
+  faqs: 'quiz',
+  support: 'support-agent',
+  policies: 'gavel',
+  gigs: 'work-outline',
+  earn: 'volunteer-activism',
 };
 
 /**

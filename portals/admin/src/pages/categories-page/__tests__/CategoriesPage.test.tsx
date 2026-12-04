@@ -96,6 +96,7 @@ describe('CategoriesPage', () => {
         level: 'SUPER',
         parent_id: null,
         icon: '',
+        icon_dark: '',
         description: '',
         media: [],
         sort_order: 0,
@@ -124,6 +125,7 @@ describe('CategoriesPage', () => {
       name: 'Human',
       level: 'SUPER',
       icon: 'Pets',
+      icon_dark: 'https://ik.imagekit.io/x/icons/for_you-dark.png',
       description: 'People pods',
       media: [mediaNode('https://cdn.test/a.jpg')],
       sort_order: 4,
@@ -134,6 +136,8 @@ describe('CategoriesPage', () => {
       updateMock('s1', {
         name: 'Humans',
         icon: 'Pets',
+        // The dark-mode icon is swapped in the dialog and saved.
+        icon_dark: 'https://ik.imagekit.io/x/icons/group-dark.png',
         description: 'People pods',
         media: [{ url: 'https://cdn.test/a.jpg', type: 'IMAGE' }],
         sort_order: 4,
@@ -154,6 +158,9 @@ describe('CategoriesPage', () => {
       'https://cdn.test/a.jpg'
     );
     expect((screen.getByLabelText('Sort order') as HTMLInputElement).value).toBe('4');
+    const darkIcon = screen.getByLabelText('Dark mode image') as HTMLInputElement;
+    expect(darkIcon.value).toBe('https://ik.imagekit.io/x/icons/for_you-dark.png');
+    fireEvent.change(darkIcon, { target: { value: 'https://ik.imagekit.io/x/icons/group-dark.png' } });
 
     fireEvent.change(nameField(), { target: { value: 'Humans' } });
     fireEvent.click(dialogSave());
@@ -174,6 +181,7 @@ describe('CategoriesPage', () => {
               level: 'SUPER',
               parent_id: null,
               icon: '',
+              icon_dark: '',
               description: '',
               media: [],
               sort_order: 0,
@@ -272,6 +280,7 @@ describe('CategoriesPage', () => {
       updateMock('b1', {
         name: 'T20 Blast',
         icon: '',
+        icon_dark: '',
         description: '',
         media: [],
         sort_order: 0,

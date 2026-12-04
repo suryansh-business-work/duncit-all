@@ -21,7 +21,9 @@ const { menuProps, dashboardProps } = vi.hoisted(() => ({
 
 vi.mock(import('@duncit/venue-food'), async (importOriginal) => ({
   ...(await importOriginal()),
-  VenueFoodMenu: ((props: Record<string, unknown> & { onSaved: () => void; notApprovedAction: React.ReactNode }) => {
+  VenueFoodMenu: ((
+    props: Record<string, unknown> & { onSaved: () => void; notApprovedAction: React.ReactNode; settingsAction: React.ReactNode },
+  ) => {
     menuProps.current = props;
     return (
       <section data-testid="stub-menu">
@@ -30,6 +32,7 @@ vi.mock(import('@duncit/venue-food'), async (importOriginal) => ({
           saved
         </button>
         {props.notApprovedAction}
+        {props.settingsAction}
       </section>
     );
   }) as never,
@@ -87,6 +90,16 @@ describe('Food Menu page', () => {
     expect(screen.getByTestId('venue-food-menu-page')).toBeTruthy();
     expect(menuProps.current?.logger).toBe(logs.portal['partners-app']);
     expect(menuProps.current?.account).toMatchObject({ kind: 'picker' });
+    // The dishes only: serving food, ordering and the GST number are Food Settings'.
+    expect(menuProps.current?.part).toBe('menu');
+  });
+
+  it('offers a venue that serves no food the way to Food Settings, where food is switched on', async () => {
+    mount(<VenueFoodMenuPage />, [venue('v1', 'Blue Kettle', false)]);
+    const open = await screen.findByTestId('venue-food-menu-open-settings');
+    expect(open.textContent).toBe('Open Food Settings');
+    fireEvent.click(open);
+    await waitFor(() => expect(screen.getByTestId('location').textContent).toBe('/venues/food-settings'));
   });
 
   it('re-reads the venue list after a save, so the other food pages learn the venue serves food', async () => {

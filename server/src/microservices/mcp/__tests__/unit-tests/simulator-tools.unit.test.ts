@@ -32,7 +32,7 @@ function inputNames(schema: unknown): string[] {
 
 describe('names', () => {
   it.each([
-    'simulator_applications', 'simulator_environments', 'simulator_devices', 'simulator_device', 'simulator_accounts', 'simulator_account',
+    'simulator_applications', 'simulator_environments', 'simulator_devices', 'simulator_device', 'simulator_accounts', 'simulator_account', 'simulator_add_account_link',
     'simulator_create_session', 'simulator_session', 'simulator_authenticate_session', 'simulator_close_session', 'simulator_human_takeover', 'simulator_resume_automation',
     'simulator_run_steps', 'simulator_snapshot', 'simulator_screenshot', 'simulator_logs_table', 'simulator_session_timeline',
     'simulator_scenarios_table', 'simulator_create_scenario', 'simulator_validate_scenario', 'simulator_execute_scenario', 'simulator_execution', 'simulator_cancel_execution',

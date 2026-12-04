@@ -29,6 +29,18 @@ describe('DistributionCard', () => {
     expect(screen.getByText('server')).toBeInTheDocument();
   });
 
+  it('writes each value the way the caller formats it', () => {
+    render(
+      <DistributionCard
+        title="Time by platform"
+        buckets={[{ key: 'android', count: 90_000 }]}
+        formatValue={(ms) => `${ms / 60_000} min`}
+      />,
+    );
+    expect(screen.getByText('1.5 min')).toBeInTheDocument();
+    expect(screen.queryByText('90000')).not.toBeInTheDocument();
+  });
+
   it('guards the max divisor with 1 when every bucket is zero', () => {
     render(<DistributionCard title="By env" buckets={[{ key: 'production', count: 0 }]} />);
     expect(screen.getByText('production')).toBeInTheDocument();

@@ -11,6 +11,8 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({ params: mockParams }),
 }));
 jest.mock('@/hooks/useClubAdminPods', () => ({ useClubAdminPods: jest.fn() }));
+// Auto Pods off: the New Pod button opens the ordinary editor straight away.
+jest.mock('@/hooks/useFeatureFlag', () => ({ useFeatureFlag: () => false }));
 
 const mockOpenActions = jest.fn();
 const mockOpenPod = jest.fn();
@@ -106,6 +108,12 @@ describe('ClubPodsScreen', () => {
     renderWithProviders(<ClubPodsScreen />);
     fireEvent.press(screen.getByTestId('club-pods-new'));
     expect(mockNavigate).toHaveBeenCalledWith('ClubPodEditor', { clubId: 'club-1' });
+  });
+
+  it('opens the club WhatsApp screen from the WhatsApp button, as the Partners header does', () => {
+    renderWithProviders(<ClubPodsScreen />);
+    fireEvent.press(screen.getByTestId('club-pods-whatsapp'));
+    expect(mockNavigate).toHaveBeenCalledWith('ClubWhatsapp', { clubId: 'club-1' });
   });
 
   it('shows a spinner while loading and neither empty state nor rows', () => {

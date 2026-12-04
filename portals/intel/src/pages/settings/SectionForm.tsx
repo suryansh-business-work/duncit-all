@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useForm, type Control, type DefaultValues, type FieldValues, type Resolver } from 'react-hook-form';
+import { useForm, type Control, type DefaultValues, type FieldValues } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Stack } from '@mui/material';
 import SaveIcon from '@mui/icons-material/SaveOutlined';
@@ -27,7 +27,7 @@ export default function SectionForm<TIn extends FieldValues, TOut>({ schema, val
   const { control, handleSubmit } = useForm<TIn, unknown, TOut>({
     defaultValues: values as DefaultValues<TIn>,
     values,
-    resolver: zodResolver(schema as never) as Resolver<TIn, unknown, TOut>,
+    resolver: zodResolver(schema),
     mode: 'onTouched',
   });
   return (

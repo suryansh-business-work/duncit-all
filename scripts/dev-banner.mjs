@@ -56,6 +56,8 @@ const projects = [
   { label: 'intel',                    port: 2049 },
   { label: 'uploads',                  port: 2050 },
   { label: 'workflows',                port: 2051 },
+  { label: 'agents',                port: 2052 },
+  { label: 'engagement',            port: 2053 },
   // External: not a pnpm workspace, so `pnpm --recursive dev` doesn't start it.
   // Listed for reference; excluded from the "all ready" gate. Run via `pnpm dev:mobile`.
   { label: 'native (mobile web)',      port: 2022, external: true },

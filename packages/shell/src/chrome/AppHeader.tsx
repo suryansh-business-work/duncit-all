@@ -4,19 +4,18 @@ import { AppBar, Box, Toolbar, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from '../i18n/useTranslation';
 import AppsIcon from '@mui/icons-material/Apps';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import LightModeIcon from '@mui/icons-material/LightMode';
 import MenuIcon from '@mui/icons-material/Menu';
 import SearchIcon from '@mui/icons-material/Search';
 import { DuncitIconButton } from '@duncit/buttons';
-import { tokens, useColorMode } from '@duncit/theme';
+import { tokens } from '@duncit/theme';
 import type { AppNavItem, SearchItem } from '../types';
 import { BackgroundJobsIndicator } from '../background-jobs';
 import { StaffChatButton } from '../staff-chat/StaffChatButton';
 import { STAFF_CHAT_ROLES } from '../staff-chat/roles';
 import { AppsDrawer } from './AppsDrawer';
 import type { ShellTool } from './AppsDrawer/tools';
-import { HeaderSearch } from './HeaderSearch';
+import { HeaderAppearance } from './HeaderAppearance';
+import { HeaderSearch, type SearchRanker } from './HeaderSearch';
 import { UserMenu } from './UserMenu';
 import type { ShellUser } from './user-display';
 
@@ -27,6 +26,8 @@ export interface AppHeaderProps {
   name: string;
   nav: AppNavItem[];
   searchItems?: SearchItem[];
+  /** Ranks the header search's results (see HeaderSearch `rank`). */
+  rankSearch?: SearchRanker;
   user?: ShellUser;
   profileTo?: string;
   onLogout: () => void;
@@ -55,6 +56,7 @@ export function AppHeader({
   profileTo,
   onLogout,
   onOpenMobileNav,
+  rankSearch,
   tools,
   chatOpen = false,
   onToggleChat,
@@ -62,7 +64,6 @@ export function AppHeader({
   appsEnabled = true,
   actions,
 }: Readonly<AppHeaderProps>) {
-  const colorMode = useColorMode();
   const { t } = useTranslation();
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
@@ -83,6 +84,7 @@ export function AppHeader({
               <HeaderSearch
                 items={searchItems}
                 nav={nav}
+                rank={rankSearch}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves into the search overlay the user just opened (WCAG 2.4.3)
                 autoFocus
                 disableSlashShortcut
@@ -108,7 +110,7 @@ export function AppHeader({
               </Typography>
             </Box>
             <Box sx={{ flex: 1, minWidth: 0, display: { xs: 'none', sm: 'flex' }, justifyContent: 'center' }}>
-              <HeaderSearch items={searchItems} nav={nav} />
+              <HeaderSearch items={searchItems} nav={nav} rank={rankSearch} />
             </Box>
             <Box sx={{ flex: 1, display: { xs: 'block', sm: 'none' } }} />
             <DuncitIconButton
@@ -132,11 +134,7 @@ export function AppHeader({
                 </DuncitIconButton>
               </Tooltip>
             )}
-            <Tooltip title={`Switch to ${colorMode.mode === 'light' ? 'dark' : 'light'} mode`}>
-              <DuncitIconButton size="small" onClick={colorMode.toggle} aria-label={t('shell.chrome.toggleColorMode')} data-testid="shell-header-color-mode">
-                {colorMode.mode === 'light' ? <DarkModeIcon fontSize="small" /> : <LightModeIcon fontSize="small" />}
-              </DuncitIconButton>
-            </Tooltip>
+            <HeaderAppearance />
             <UserMenu user={user} fallbackName={name} profileTo={profileTo} onLogout={onLogout} />
           </>
         )}

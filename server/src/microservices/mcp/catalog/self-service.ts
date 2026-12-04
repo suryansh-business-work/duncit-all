@@ -134,6 +134,26 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
     ]),
   ],
   [
+    'communications',
+    new Set([
+      // Communications › WhatsApp › Numbers and Groups run CRM's linked numbers and groups (@duncit/whatsapp-groups).
+      'QUERY:waAccounts',
+      'QUERY:waGroups',
+      'QUERY:waGroupHistory',
+      'QUERY:waGroupInviteLink',
+      'MUTATION:waCreateGroup',
+      'MUTATION:waPostToGroup',
+      'MUTATION:waAddGroupMembers',
+      'MUTATION:waRemoveGroupMembers',
+      'MUTATION:waPromoteGroupAdmins',
+      'MUTATION:waDemoteGroupAdmins',
+      'MUTATION:waRenameGroup',
+      'MUTATION:waSetGroupDescription',
+      'MUTATION:waSetGroupPicture',
+      'MUTATION:waResetGroupInviteLink',
+    ]),
+  ],
+  [
     'uploads',
     new Set([
       // Upload Settings and the Media Organizer moved here from Admin and Tech.

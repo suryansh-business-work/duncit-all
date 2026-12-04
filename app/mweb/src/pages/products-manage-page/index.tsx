@@ -49,7 +49,7 @@ export default function ProductsManagePage() {
     <Stack data-testid="products-manage-page" spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
       <StudioPageHeader
         icon={<Inventory2Icon fontSize="small" />}
-        title={t('mweb.productsManage.ecommStudio')}
+        title={t('mweb.studioOptions.dashboard')}
       />
 
       {loading && !data && (

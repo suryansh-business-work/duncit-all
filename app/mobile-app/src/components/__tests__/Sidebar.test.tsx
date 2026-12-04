@@ -225,25 +225,39 @@ describe('Sidebar', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('renders the dark-mode icon when the dark scheme is active', () => {
+  it('offers the mode and the colour themes in Appearance, and switches both', () => {
+    const setPreference = jest.fn();
+    const setTheme = jest.fn();
     const { useThemeStore } = jest.requireActual('@/stores/theme.store');
     const original = useThemeStore.getState();
-    useThemeStore.setState({ ...original, scheme: 'dark' });
+    useThemeStore.setState({
+      ...original,
+      preference: 'dark',
+      themeId: 'violet',
+      setPreference,
+      setTheme,
+    });
     renderWithProviders(<Sidebar onClose={jest.fn()} />);
-    expand('account');
-    expect(screen.getByTestId('sidebar-theme-switch').props.value).toBe(true);
+    expect(screen.getByTestId('sidebar-appearance')).toBeOnTheScreen();
+    expect(screen.getByTestId('appearance-mode-dark').props['aria-checked']).toBe(true);
+    fireEvent.press(screen.getByTestId('appearance-mode-system'));
+    expect(setPreference).toHaveBeenCalledWith('system');
+    expect(screen.getByText('Ocean')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('appearance-theme-ocean'));
+    expect(setTheme).toHaveBeenCalledWith('ocean');
+    expect(screen.queryByTestId('appearance-theme-reset')).toBeNull();
     useThemeStore.setState(original);
   });
 
-  it('toggles dark mode from the sidebar switch', () => {
-    const toggle = jest.fn();
+  it('offers a way back to Violet once another theme is chosen', () => {
+    const setTheme = jest.fn();
     const { useThemeStore } = jest.requireActual('@/stores/theme.store');
     const original = useThemeStore.getState();
-    useThemeStore.setState({ ...original, toggle });
+    useThemeStore.setState({ ...original, themeId: 'emerald', setTheme });
     renderWithProviders(<Sidebar onClose={jest.fn()} />);
-    expand('account');
-    fireEvent(screen.getByTestId('sidebar-theme-switch'), 'valueChange', true);
-    expect(toggle).toHaveBeenCalled();
+    expect(screen.getByTestId('appearance-theme-emerald').props['aria-checked']).toBe(true);
+    fireEvent.press(screen.getByTestId('appearance-theme-reset'));
+    expect(setTheme).toHaveBeenCalledWith('violet');
     useThemeStore.setState(original);
   });
 });

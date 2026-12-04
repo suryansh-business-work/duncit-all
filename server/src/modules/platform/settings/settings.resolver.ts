@@ -1,6 +1,8 @@
 import { settingsService } from "./settings.service";
 import type { GraphQLContext } from "@context";
 import { requireRole } from "@middleware/rbac";
+import { STUDIO_FLAG_ROLES, type StudioFlagStudio } from "./studioOptionFlags";
+import { studioOptionFlagsService } from "./studioOptionFlags.service";
 
 // Feature flags and app settings (incl. JWT expiry) are managed from the Tech portal.
 const ADMIN_READ = [
@@ -56,6 +58,15 @@ export const settingsResolvers = {
       return settingsService.getFlag(args.key);
     },
     publicFeatureFlags: async () => settingsService.listPublicFlags(),
+    // One studio's option flags, for that studio's staff console (and Tech).
+    studioOptionFlags: async (
+      _p: unknown,
+      args: { studio: StudioFlagStudio },
+      ctx: GraphQLContext,
+    ) => {
+      requireRole(ctx, STUDIO_FLAG_ROLES[args.studio]);
+      return studioOptionFlagsService.list(args.studio);
+    },
     branding: async () => settingsService.getBranding(),
     appVersionInfo: async () => settingsService.getAppVersionInfo(),
   },
@@ -99,6 +110,14 @@ export const settingsResolvers = {
     ) => {
       requireRole(ctx, ADMIN_WRITE);
       return settingsService.deleteFlag(args.flag_id);
+    },
+    setStudioOptionFlag: async (
+      _p: unknown,
+      args: { studio: StudioFlagStudio; key: string; enabled: boolean },
+      ctx: GraphQLContext,
+    ) => {
+      requireRole(ctx, STUDIO_FLAG_ROLES[args.studio]);
+      return studioOptionFlagsService.set(args.studio, args.key, args.enabled, ctx.user?.id ?? null);
     },
     importFeatureFlags: async (
       _p: unknown,

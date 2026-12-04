@@ -6,6 +6,7 @@ import {
   deleteTemplate,
 } from '@modules/platform/aisensy/aisensy.project';
 import { whatsappAdminService } from './whatsapp.admin';
+import { userWhatsappLog } from './whatsapp.userLog';
 import type { WaDefaultKind } from './whatsapp.media';
 import { whatsappPreferenceService } from './whatsapp.preference.service';
 import { whatsappPreferenceLog } from './whatsapp.preference.log';
@@ -37,6 +38,10 @@ export const waAutomationResolvers = {
     whatsappMessageLog: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
       return whatsappAdminService.logById(args.id);
+    },
+    userWhatsappMessageLogs: (_p: unknown, args: { user_id: string; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+      requireRole(ctx, LOG_READ);
+      return userWhatsappLog(args.user_id, args.query);
     },
     whatsappDefaultMedia: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_ROLES);

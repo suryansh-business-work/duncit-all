@@ -1,4 +1,5 @@
 import gql from 'graphql-tag';
+import { Kind } from 'graphql';
 import { ENV_CATEGORIES } from './envEntry.model';
 
 /**
@@ -12,62 +13,11 @@ import { ENV_CATEGORIES } from './envEntry.model';
  * interpolation — the next person to re-run codegen would simply have deleted
  * twenty types.
  *
- * The cost of spelling them out is drift, which is what the guard below is for:
- * a category added to the model and forgotten here throws the moment this
- * module is imported, so `check:schema` catches it rather than a request.
+ * The cost of spelling them out is drift, which is what the guard at the end of
+ * this file is for: it reads the enum back out of the parsed document, so a
+ * category added to the model and forgotten here throws the moment this module
+ * is imported, and `check:schema` catches it rather than a request.
  */
-const SDL_CATEGORIES = [
-  'EMAIL',
-  'IMAGEKIT',
-  'PEXELS',
-  'GOOGLE_OAUTH',
-  'GOOGLE_MAPS',
-  'TWILIO',
-  'OPENAI',
-  'GEMINI',
-  'SERVAM',
-  'WHISPER',
-  'RAZORPAY',
-  'SHIPROCKET',
-  'SLACK',
-  'AISENSY',
-  'TURN',
-  'GITHUB',
-  'GOOGLE_PLAY',
-  'GOOGLE_DRIVE',
-  'MSG91',
-  'APPLE_SIGNIN',
-  'APP_STORE_CONNECT',
-  'SONARQUBE',
-  'GODADDY',
-  'CLOUDFLARE',
-  'SOCIAL_INSTAGRAM',
-  'SOCIAL_FACEBOOK',
-  'SOCIAL_THREADS',
-  'SOCIAL_YOUTUBE',
-  'SOCIAL_LINKEDIN',
-  'SOCIAL_X',
-  'TRUECALLER',
-  'SERPER',
-  'ANTHROPIC',
-  'REMOTION',
-  'PIXABAY',
-  'JAMENDO',
-  'MONGODB',
-  'MCP_SERVER',
-  'GMAIL',
-  'APPLE_WALLET',
-  'GOOGLE_WALLET',
-  'GOOGLE_ANALYTICS',
-];
-
-if (SDL_CATEGORIES.join(',') !== ENV_CATEGORIES.join(',')) {
-  throw new Error(
-    `EnvCategory drift: the SDL enum lists [${SDL_CATEGORIES.join(', ')}] but ENV_CATEGORIES ` +
-      `is [${ENV_CATEGORIES.join(', ')}]. Update envEntry.schema.ts to match.`
-  );
-}
-
 export const envEntryTypeDefs = gql`
   enum EnvCategory {
     EMAIL
@@ -112,6 +62,8 @@ export const envEntryTypeDefs = gql`
     APPLE_WALLET
     GOOGLE_WALLET
     GOOGLE_ANALYTICS
+    VOBIZ
+    SIGNOZ
   }
 
   type EnvConfigPair {
@@ -387,7 +339,7 @@ export const envEntryTypeDefs = gql`
     entry_id: ID!
     entry_name: String!
     category: EnvCategory!
-    "Which test ran: QUICK, CONNECTION, EMAIL, IMAGEKIT_UPLOAD, PEXELS, TWILIO_CALL, OPENAI, GEMINI, MSG91_SEND."
+    "Which test ran: QUICK, CONNECTION, EMAIL, IMAGEKIT_UPLOAD, PEXELS, TWILIO_CALL, VOBIZ_CALL, OPENAI, GEMINI, MSG91_SEND."
     kind: String!
     ok: Boolean!
     message: String!
@@ -484,6 +436,8 @@ export const envEntryTypeDefs = gql`
     testEnvImagekitUpload(id: ID!, fileBase64: String!, fileName: String!): EnvTestRichResult!
     testEnvPexels(id: ID!, query: String!): EnvTestRichResult!
     testEnvTwilioCall(id: ID!, to: String!): EnvTestRichResult!
+    "Place a real Vobiz test call from this entry's caller ID to the number given."
+    testEnvVobizCall(id: ID!, to: String!): EnvTestRichResult!
     testEnvOpenai(id: ID!, prompt: String!): EnvTestRichResult!
     testEnvGemini(id: ID!, prompt: String!): EnvTestRichResult!
     """
@@ -494,3 +448,17 @@ export const envEntryTypeDefs = gql`
     testEnvMsg91(id: ID!, input: EnvMsg91TestInput!): EnvTestRichResult!
   }
 `;
+
+/** The EnvCategory values the SDL above spells out, read from the parsed document. */
+const SDL_CATEGORIES = envEntryTypeDefs.definitions.flatMap((definition) =>
+  definition.kind === Kind.ENUM_TYPE_DEFINITION && definition.name.value === 'EnvCategory'
+    ? (definition.values ?? []).map((value) => value.name.value)
+    : []
+);
+
+if (SDL_CATEGORIES.join(',') !== ENV_CATEGORIES.join(',')) {
+  throw new Error(
+    `EnvCategory drift: the SDL enum lists [${SDL_CATEGORIES.join(', ')}] but ENV_CATEGORIES ` +
+      `is [${ENV_CATEGORIES.join(', ')}]. Update envEntry.schema.ts to match.`
+  );
+}

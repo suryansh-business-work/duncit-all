@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Card, CardContent, LinearProgress, Stack, Typography } from '@mui/material';
-import Grid from '@mui/material/Grid';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { PageHeader, QueryGuard } from '@duncit/ui';
@@ -83,15 +82,7 @@ export default function SpeechLivePage() {
           </CardContent>
         </Card>
       </QueryGuard>
-      {session ? (
-        <Grid container spacing={2}>
-          {session.models.map((model) => (
-            <Grid key={`${session.id}-${model}`} size={{ xs: 12, md: 6 }}>
-              <ModelPane model={model} language={session.language} recording={session.recording} />
-            </Grid>
-          ))}
-        </Grid>
-      ) : null}
+      {session ? <ModelPane key={session.id} model={session.model} language={session.language} recording={session.recording} /> : null}
     </Stack>
   );
 }

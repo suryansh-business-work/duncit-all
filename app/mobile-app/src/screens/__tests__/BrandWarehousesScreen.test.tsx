@@ -1,13 +1,13 @@
-import { Linking } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
-import { partnerPortalUrl } from '@duncit/onboarding';
 
 import { useBrandWarehouses } from '@/hooks/useBrandWarehouses';
 import { BrandWarehousesScreen } from '@/screens/BrandWarehousesScreen';
 import { renderWithProviders } from '@/utils/test-utils';
 
+let mockParams: { brandId?: string } | undefined;
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ canGoBack: () => true, navigate: jest.fn(), goBack: jest.fn() }),
+  useRoute: () => ({ params: mockParams }),
 }));
 jest.mock('@/hooks/useBrandWarehouses', () => ({ useBrandWarehouses: jest.fn() }));
 const mockedDesk = useBrandWarehouses as jest.Mock;
@@ -52,12 +52,14 @@ const deskState = (over: Record<string, unknown> = {}) => ({
   syncError: null,
   selectBrand: jest.fn(),
   retry: jest.fn(),
+  reload: jest.fn().mockResolvedValue(undefined),
   sync: jest.fn().mockResolvedValue(undefined),
   ...over,
 });
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockParams = undefined;
   mockedDesk.mockReturnValue(deskState());
 });
 
@@ -95,16 +97,23 @@ describe('BrandWarehousesScreen', () => {
     expect(screen.queryByTestId('brand-warehouses-brand-b1')).toBeNull();
   });
 
-  it('syncs with ShipRocket and opens the Partner app to add or edit', () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  it('syncs with ShipRocket, and says every change goes back to review', () => {
     const desk = deskState();
     mockedDesk.mockReturnValue(desk);
     renderWithProviders(<BrandWarehousesScreen />);
     fireEvent.press(screen.getByTestId('brand-warehouses-sync'));
     expect(desk.sync).toHaveBeenCalled();
-    fireEvent.press(screen.getByTestId('brand-warehouses-manage'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand/warehouses'));
-    open.mockRestore();
+    expect(screen.getByTestId('brand-warehouses-review-notice')).toHaveTextContent(
+      /reviewed by the Duncit team/,
+    );
+    expect(screen.getByTestId('brand-warehouses-add')).toBeOnTheScreen();
+  });
+
+  it("opens one brand's pickup addresses from its details page, without the picker", () => {
+    mockParams = { brandId: 'b2' };
+    renderWithProviders(<BrandWarehousesScreen />);
+    expect(mockedDesk).toHaveBeenCalledWith('b2');
+    expect(screen.queryByTestId('brand-warehouses-brand-b1')).toBeNull();
   });
 
   it('says what a sync found, and how many pickups it took in', () => {

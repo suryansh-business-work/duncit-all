@@ -553,6 +553,52 @@ export const WA_TEMPLATE_DRAFTS: Readonly<Record<string, WaTemplateDraft>> = {
       'Hi Aarav, your refund of Rs 450.00 for Sunday Badminton Doubles has been processed. ' +
       'It usually reaches your original payment method within 5-7 working days. Team Duncit',
   },
+  USER_CLUB_WELCOME: {
+    // MARKETING: a welcome after a follow invites them to come back for pods; Meta treats that as promotional.
+    category: 'MARKETING',
+    language: 'English',
+    body:
+      'Hi {{1}}, welcome to {{2}} on Duncit! You will hear about new pods, changes and meetups here. ' +
+      'See what is coming up and book your spot: {{3}} Team Duncit',
+    sample:
+      'Hi Aarav, welcome to Lucknow Sketchers on Duncit! You will hear about new pods, changes and meetups here. ' +
+      'See what is coming up and book your spot: https://mweb.duncit.com/club/lucknow-sketchers Team Duncit',
+  },
+  USER_CLUB_POD_UPDATE: {
+    // MARKETING: it invites followers to book; Meta treats that as promotional.
+    category: 'MARKETING',
+    language: 'English',
+    body:
+      'Hi {{1}}, people from {{2}} are booking {{3}} on {{4}}. Only {{5}} spots are left. ' +
+      'Book yours before it fills up: {{6}} Team Duncit',
+    sample:
+      'Hi Aarav, people from Lucknow Sketchers are booking Sunday Sketch Walk on 25 Aug 2026. Only 4 spots are left. ' +
+      'Book yours before it fills up: https://mweb.duncit.com/club/lucknow-sketchers/pod/sunday-sketch-walk Team Duncit',
+    header: 'IMAGE',
+  },
+  USER_CLUB_MESSAGE: {
+    // UTILITY: a club the person follows telling them about its own plans (a change, a meetup
+    // note). The fixed words around the update keep it a real template, not free text.
+    category: 'UTILITY',
+    language: 'English',
+    body:
+      'Hi {{1}}, here is an update from {{2}}, a club you follow on Duncit: {{3}}. ' +
+      'See the details here: {{4}} Team Duncit',
+    sample:
+      'Hi Aarav, here is an update from Lucknow Sketchers, a club you follow on Duncit: this Sunday we meet at Gate 2 of Ambedkar Park. ' +
+      'See the details here: https://mweb.duncit.com/club/lucknow-sketchers Team Duncit',
+  },
+  USER_BACKOUT_CONFIRMED: {
+    // UTILITY: it confirms a change the person just made to their own booking.
+    category: 'UTILITY',
+    language: 'English',
+    body:
+      'Hi {{1}}, your spot at {{2}} on {{3}} has been released as you asked. ' +
+      'If a refund is due, we will message you once it is processed. Pod details: {{4}} Team Duncit',
+    sample:
+      'Hi Aarav, your spot at Sunday Sketch Walk on 25 Aug 2026 has been released as you asked. ' +
+      'If a refund is due, we will message you once it is processed. Pod details: https://mweb.duncit.com/club/lucknow-sketchers/pod/sunday-sketch-walk Team Duncit',
+  },
   USER_CONTACT_CHANGED: {
     category: 'UTILITY',
     language: 'English',

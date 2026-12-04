@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 
 import { FieldLabel } from '@/components/Field';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -109,7 +110,7 @@ export function ChipSelectField({
           {emptyHint ?? t('mweb.createPod.noOptions')}
         </Text>
       ) : (
-        <XStack gap={8} flexWrap="wrap" role="radiogroup" aria-label={label}>
+        <XStack gap={layout.chipGap} flexWrap="wrap" role="radiogroup" aria-label={label}>
           {options.map((option) => {
             const selected = value === option.value;
             const named = option.place
@@ -127,7 +128,7 @@ export function ChipSelectField({
                 aria-label={ariaLabel}
                 aria-checked={selected}
                 onPress={() => onChange(option.value)}
-                minHeight={36}
+                minHeight={layout.chipHeight}
                 // A long "Club | (pin) Locality, City" chip stays inside the
                 // field: name and place truncate, the slot note keeps its width.
                 maxWidth="100%"

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { autoPodActionable, autoPodWithdrawable, type AutoPodRow } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -14,6 +14,7 @@ import {
 } from '@/components/auto-pods';
 import { useAutoPodScreen } from '@/hooks/useAutoPodScreen';
 import { useLocations } from '@/hooks/useLocations';
+import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -29,7 +30,11 @@ import type { RootStackParamList } from '@/navigation/types';
  * The mWeb twin is `/clubs/auto-pods` (rule 27).
  */
 export function ClubAutoPodsScreen() {
+  const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  // Set when the New Auto Pod editor lands here after a save, as mWeb notifies.
+  const opened =
+    useRoute<RouteProp<RootStackParamList, 'ClubAutoPods'>>().params?.notice === 'opened';
   const { selectedId } = useLocations();
   const { labels, formatWhen, formatMoney, rows, isLoading, hasError, refetch } = useAutoPodScreen(
     'club',
@@ -90,9 +95,18 @@ export function ClubAutoPodsScreen() {
     ) : null;
 
   return (
-    <StackScreen title={labels.clubTitle} testID="club-auto-pods-screen">
+    <StackScreen
+      title={labels.clubTitle}
+      testID="club-auto-pods-screen"
+      info={t('studioMenu.info.clubAutoPods')}
+    >
       <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <YStack gap={20}>
+          {opened ? (
+            <Text testID="club-auto-pods-opened" role="status" fontSize={13} color="$success">
+              {t('mweb.autoPods.openedAnyOrder')}
+            </Text>
+          ) : null}
           <AutoPodLocationRow labels={labels} />
           <AutoPodQueue
             role="club"

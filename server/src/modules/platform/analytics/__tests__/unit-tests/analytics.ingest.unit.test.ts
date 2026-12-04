@@ -91,6 +91,20 @@ describe('eventDocument', () => {
     expect(String(eventDocument(dto({ pod_id: pod }), identity, NOW).pod_id)).toBe(pod);
     expect(eventDocument(dto({ pod_id: 'nope' }), identity, NOW).pod_id).toBeNull();
   });
+
+  it('stamps the retention class: legacy names BASIC, the newer ones by their registry class', () => {
+    expect(eventDocument(dto({ event_name: 'screen_view' }), identity, NOW).data_class).toBe('BASIC');
+    expect(eventDocument(dto({ event_name: 'element_tap' }), identity, NOW).data_class).toBe('RAW');
+    expect(eventDocument(dto({ event_name: 'screen_load' }), identity, NOW).data_class).toBe('PERFORMANCE');
+    expect(eventDocument(dto({ event_name: 'app_crash' }), identity, NOW).data_class).toBe('ERROR');
+  });
+
+  it('adds micro only when the event carries micro fields, redacted, network type only with its switch on', () => {
+    expect(eventDocument(dto(), identity, NOW)).not.toHaveProperty('micro');
+    const event = dto({ event_name: 'element_tap', x: 0.25, y: 1.5, error_message: 'Failed for a@b.co', network_type: 'wifi' });
+    expect(eventDocument(event, identity, NOW).micro).toEqual({ x: 0.25, y: 1.5, error_message: 'Failed for [email]' });
+    expect(eventDocument(event, identity, NOW, { network: true }).micro).toEqual({ x: 0.25, y: 1.5, error_message: 'Failed for [email]', network_type: 'wifi' });
+  });
 });
 
 describe('ingestProductEvents', () => {
@@ -121,6 +135,16 @@ describe('ingestProductEvents', () => {
     expect(ops[0].updateOne).toMatchObject({ filter: { device_id: 'd1', client_event_id: 'already-stored' }, upsert: true });
     const rolled = sessions.mock.calls[0][0] as Array<{ updateOne: { filter: { session_id: string } } }>;
     expect(rolled.map((op) => op.updateOne.filter.session_id)).toEqual(['s9']);
+  });
+
+  it('stores the network type only when the caller says the Network Metadata switch is on', async () => {
+    const write = jest.spyOn(AppEventModel, 'bulkWrite').mockResolvedValue({ upsertedIds: {} } as never);
+    const event = dto({ event_name: 'element_tap', network_type: 'cellular', x: 0.5 });
+    await ingestProductEvents({ events: [event], user_id: null, device_id: 'd1', now: NOW });
+    await ingestProductEvents({ events: [event], user_id: null, device_id: 'd1', now: NOW, network: true });
+    const microOf = (call: number) => (write.mock.calls[call][0] as Array<{ updateOne: { update: { $setOnInsert: { micro?: unknown } } } }>)[0].updateOne.update.$setOnInsert.micro;
+    expect(microOf(0)).toEqual({ x: 0.5 });
+    expect(microOf(1)).toEqual({ x: 0.5, network_type: 'cellular' });
   });
 
   it('falls back to the account as the device for a signed-in caller without one', async () => {

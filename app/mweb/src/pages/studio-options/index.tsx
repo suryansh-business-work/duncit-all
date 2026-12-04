@@ -1,4 +1,5 @@
-import { Navigate, useNavigate } from 'react-router';
+import { useMemo } from 'react';
+import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Box, Skeleton, Stack, Typography } from '@mui/material';
 import AppsIcon from '@mui/icons-material/Apps';
@@ -12,7 +13,7 @@ import {
 } from '@duncit/utils';
 import { useStudioMode } from '../../StudioModeContext';
 import StudioPageHeader from '../../components/StudioPageHeader';
-import { useFeatureFlag } from '../../hooks/useFeatureFlag';
+import { useFeatureFlag, usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
 import { useStudioEmailGate } from '../../hooks/useStudioEmailGate';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -22,6 +23,8 @@ import { MY_VENUES_SWITCHER } from '../venue-manage-page/queries';
 import StudioEmailGateNotice from './StudioEmailGateNotice';
 import StudioOptionsList from './StudioOptionsList';
 import StudioRoleSwitcher from './StudioRoleSwitcher';
+import StudioSearchField from './StudioSearchField';
+import { useStudioMenu } from './useStudioMenu';
 
 /**
  * Venue Options: the venue every venue option opens for. The pick is
@@ -45,27 +48,31 @@ function VenueOptionsPicker() {
 }
 
 /**
- * The Studio — the page the drawer's one "Studio" entry and a role switch both
- * open: every option the role has, as a list with each option's hint, from the
- * catalogue native and the Partner console render too (@duncit/utils
- * studio-options). A partner with more than one role switches between them at
- * the top, and the options below swap to the chosen role's; the path
- * (`/host/options`, `/venues/options`, …) is the role, so a refresh, Back and a
- * shared link all keep it.
+ * The Studio — the page the drawer's one "Studio" entry, the header role chip
+ * and a role switch all open: the role's options under the same groups, in the
+ * same order, as the Partner app's sidebar (@duncit/utils studio-options), with
+ * one search over every studio held. A partner with more than one role switches
+ * between them at the top; the path (`/host/options`, `/venues/options`, …) is
+ * the role, so a refresh, Back and a shared link all keep it.
  */
 export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStudioMode }>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  // `?search=1`: opened from the header's search icon, so the search box takes the focus.
+  const [params] = useSearchParams();
   const { me, loading } = useUserInfo();
   const autoPods = useFeatureFlag('auto_pods');
   const products = useFeatureFlag(PRODUCT_VISIBILITY_FLAG);
   const { setMode } = useStudioMode();
   const emailGate = useStudioEmailGate();
   const entry = STUDIO_OPTIONS_ENTRY[mode];
-  const roles: string[] = me?.roles ?? [];
-  const items = studioOptionsFor(mode, roles, { autoPods });
+  const userRoles = me?.roles;
+  const roles = useMemo<string[]>(() => userRoles ?? [], [userRoles]);
+  const appFlags = usePublicFeatureFlags();
+  const items = studioOptionsFor(mode, roles, { autoPods, appFlags });
   // The roles the switcher offers — the same list the role switch offers.
-  const held = heldStudioModes(roles, { products });
+  const held = useMemo(() => heldStudioModes(roles, { products }), [roles, products]);
+  const menu = useStudioMenu(mode, roles, held, autoPods);
   // Switching here is a role switch like any other: the role is remembered,
   // and the path changes with it so a refresh, Back and a shared link keep it.
   // It REPLACES the entry — Back leaves the Studio instead of stepping back
@@ -84,7 +91,21 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
   // Reached by a link or a remembered role: the options stay hidden behind
   // the same "verify your email first" message the entries show.
   const locked = !loading && emailGate.blocks(mode);
-  let body = <StudioOptionsList items={items} onNavigate={(path) => navigate(path)} />;
+  let body = (
+    <StudioOptionsList
+      mode={mode}
+      sections={menu.sections}
+      results={menu.results}
+      searching={menu.searching}
+      query={menu.query}
+      countFor={menu.countFor}
+      recentShown={menu.recentShown}
+      onToggleRecent={menu.toggleRecent}
+      // A result from another Host, Venue or Club Admin studio switches into
+      // it, so it passes the same verified-email gate a role switch does.
+      onOpen={(found) => (found.mode && found.mode !== mode ? emailGate.guard(found.mode, () => menu.open(found)) : menu.open(found))}
+    />
+  );
   if (loading) {
     body = (
       <Box sx={{ px: 2 }} data-testid="studio-options-loading">
@@ -101,7 +122,12 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
         <StudioPageHeader icon={<AppsIcon fontSize="small" />} title={t(entry.labelKey)} />
       </Box>
       <StudioRoleSwitcher modes={held} value={mode} onChange={switchRole} />
-      {mode === 'VENUE' && !locked && <VenueOptionsPicker />}
+      {!locked && !loading && (
+        <Box sx={{ px: 2 }}>
+          <StudioSearchField value={menu.query} onChange={menu.setQuery} focusOnOpen={params.get('search') === '1'} />
+        </Box>
+      )}
+      {mode === 'VENUE' && !locked && !menu.searching && <VenueOptionsPicker />}
       {body}
     </Stack>
   );

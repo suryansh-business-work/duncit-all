@@ -44,9 +44,15 @@ const GUARDED_PATHS = [
   '/earn',
   '/tour-guide',
   '/create-pod',
-  '/host/manage',
+  // Your Pods split into three pages; /host/manage and /venues/manage now
+  // redirect to /host/pods and /venues/dashboard, which the guard is asked for.
+  '/host/pods',
+  '/host/requested-pods',
+  '/host/draft-pods',
   '/host/wallet',
-  '/venues/manage',
+  '/venues/dashboard',
+  '/venues/change-requests',
+  '/policies',
   '/venues/settings',
   '/venues/fees',
   // The Venue Pricing Module; the old /venues/availability redirects here

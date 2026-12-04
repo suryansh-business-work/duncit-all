@@ -12,6 +12,7 @@ import { VENUE_MIN_BUSINESS_KEY } from '@duncit/utils';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FieldLabel } from '@/components/Field';
 import { FormTextField } from '@/components/FormTextField';
+import { InfoTip } from '@/components/InfoTip';
 import { SelectChip } from '@/components/venue-availability/SelectChip';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -109,11 +110,18 @@ export function MinBusinessRows({ control }: Readonly<{ control: Control<Booking
 
   return (
     <YStack gap={12} testID="venue-min-business">
-      <FieldLabel
-        label={t('availability.offers.minBusiness.title')}
-        required
-        testID="venue-min-business"
-      />
+      <XStack alignItems="center" justifyContent="space-between" gap={10}>
+        <FieldLabel
+          label={t('availability.offers.minBusiness.title')}
+          required
+          testID="venue-min-business"
+        />
+        <InfoTip
+          testID="venue-min-business-info"
+          title={t('availability.offers.minBusiness.title')}
+          text={t('availability.offers.minBusiness.info')}
+        />
+      </XStack>
       <Text fontSize={13} color="$muted">
         {t('availability.offers.minBusiness.intro')}
       </Text>

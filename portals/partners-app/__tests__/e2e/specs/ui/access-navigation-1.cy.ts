@@ -19,8 +19,8 @@ import {
  * The console shows ONE studio at a time (config/app-config.ts buildNav): `/`
  * opens the Options page of the studio the partner was last in, else of the
  * first one they hold in PARTNER_SECTIONS order — Club Admin, Venue Owner,
- * Host (config/partner-sections.ts). The Venue Studio alone lists its options
- * in the sidebar (nestedNav). SectionGate keeps each studio's routes to its
+ * Host (config/partner-sections.ts). Every studio lists its options in the
+ * sidebar under their groups (config/studio-nav.ts). SectionGate keeps each studio's routes to its
  * role and waits for the user before deciding.
  *
  * The rows that need an account WITHOUT one of these roles are not here: the
@@ -85,7 +85,6 @@ describe('Partners UI · Access & navigation', () => {
     navLeaf('/venues/settings').should('be.visible').click();
     cy.location('pathname').should('eq', '/venues/settings');
     cy.wait('@MyVenuesSettings');
-    cy.byTestId('venues-hub-tab-/venues/settings').should('have.attr', 'aria-selected', 'true');
     cy.byTestId('venue-settings-title').should('have.text', copyOf('venueSettings.title', 'Venue settings'));
   });
 
@@ -140,7 +139,7 @@ describe('Partners UI · Access & navigation', () => {
     cy.byTestId('host-dashboard-hero').should('be.visible').and('contain.text', 'Host Dashboard');
   });
 
-  it('AN-08 the studio switcher lists the three studios; Host Studio options end with Verification then Withdrawal', () => {
+  it('AN-08 the studio switcher lists the three studios; Host Studio options end with Withdrawal, then Help, Gig Jobs and Earn', () => {
     cy.visitApp('/club-admin/options');
     cy.byTestId('studio-switcher').click();
     cy.byTestId('studio-option-CLUB_ADMIN').should('be.visible');
@@ -150,7 +149,10 @@ describe('Partners UI · Access & navigation', () => {
     navLeaf('/host/options').should('be.visible');
     cy.get('[data-testid^="studio-option-item-"]').then(($items) => {
       const keys = [...$items].map((item) => item.dataset.testid?.replace('studio-option-item-', ''));
-      expect(keys.slice(-2), 'the last two Host options').to.deep.equal(['verification', 'withdrawal']);
+      const studioKeys = keys.slice(0, keys.indexOf('faqs'));
+      expect(studioKeys.at(-1), 'the last Host option').to.equal('withdrawal');
+      expect(studioKeys, 'Verification sits in the Profile group').to.include('verification');
+      expect(keys.slice(keys.indexOf('faqs')), 'the shared groups').to.deep.equal(['faqs', 'support', 'policies', 'gigs-browse', 'gigs-post', 'gigs-mine', 'earn']);
     });
     cy.byTestId('studio-option-item-withdrawal').should('have.attr', 'href', '/wallet');
   });

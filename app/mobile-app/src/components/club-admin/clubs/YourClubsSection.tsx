@@ -19,11 +19,19 @@ interface Props {
   onQuery: (next: string) => void;
   onOpenPods: (clubId: string) => void;
   onEdit: (clubId: string) => void;
+  onOpenHosts: (clubId: string) => void;
 }
 
 /** "Your clubs" — every club the admin runs, as rows of one card above Club
  * Studio's pods. */
-export function YourClubsSection({ state, query, onQuery, onOpenPods, onEdit }: Readonly<Props>) {
+export function YourClubsSection({
+  state,
+  query,
+  onQuery,
+  onOpenPods,
+  onEdit,
+  onOpenHosts,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const empty = !state.isLoading && !state.hasError && state.clubs.length === 0;
   const searchLabel = t('clubAdmin.clubs.search');
@@ -73,6 +81,7 @@ export function YourClubsSection({ state, query, onQuery, onOpenPods, onEdit }: 
               testID={`club-studio-club-${club.id}`}
               onOpenPods={() => onOpenPods(club.id)}
               onEdit={() => onEdit(club.id)}
+              onOpenHosts={() => onOpenHosts(club.id)}
             />
           </Fragment>
         ))}

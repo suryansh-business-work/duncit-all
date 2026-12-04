@@ -231,6 +231,7 @@ export {
   OFFLINE_MESSAGE,
   firstGraphQLError,
   isNetworkFailureMessage,
+  isUnknownFieldError,
   parseApiError,
   type GraphQLErrorLike,
 } from './parse-api-error';
@@ -646,6 +647,8 @@ export {
   foodLicencesToValues,
   foodTablesToValues,
 } from './venue-food-menu';
+// Food Menu vs Food Settings: which half of the food block a page draws.
+export { hiddenFoodErrorKey, hiddenFoodErrorMessage, type FoodFormPart } from './food-form-part';
 // A dish's struck-through MRP and its saving label — display only, never charged.
 export {
   FOOD_CURRENCY_QUERY,
@@ -668,6 +671,48 @@ export {
   isFoodTableTooLong,
   parseFoodTables,
 } from './venue-food-tables';
+// A venue's staff order screens — one link per role, its own sign-in, a full-screen live board.
+export {
+  isKitchenSessionEnded,
+  KITCHEN_BOARD_POLL_MS,
+  KITCHEN_BOARD_STATUSES,
+  KITCHEN_LATE_AFTER_MINUTES,
+  KITCHEN_SESSION_ENDED,
+  KITCHEN_URGENT_AFTER_MINUTES,
+  kitchenBoardColumns,
+  kitchenClockSkew,
+  kitchenColumnLabel,
+  kitchenLastSignInText,
+  kitchenMoney,
+  kitchenNextStep,
+  kitchenTableLabel,
+  kitchenUrgency,
+  kitchenWaitLabel,
+  kitchenWaitMinutes,
+  MOVE_VENUE_KITCHEN_ORDER_MUTATION,
+  REMOVE_VENUE_KITCHEN_LOGIN_MUTATION,
+  SET_VENUE_KITCHEN_LOGIN_MUTATION,
+  SIGN_IN_VENUE_KITCHEN_MUTATION,
+  VENUE_KITCHEN_BOARD_QUERY,
+  VENUE_KITCHEN_LOGINS_QUERY,
+  VENUE_KITCHEN_ROLES,
+  VENUE_KITCHEN_SCREEN_QUERY,
+  venueKitchenPath,
+  venueKitchenRoleFromParam,
+  venueKitchenRoleHint,
+  venueKitchenRoleLabel,
+  venueKitchenSessionKey,
+  type KitchenBoardColumn,
+  type KitchenUrgency,
+  type VenueKitchenBoard,
+  type VenueKitchenLogin,
+  type VenueKitchenOrder,
+  type VenueKitchenOrderLine,
+  type VenueKitchenRole,
+  type VenueKitchenScreen,
+  type VenueKitchenSession,
+  type VenueKitchenToday,
+} from './venue-kitchen';
 export {
   DEFAULT_SMART_INCENTIVE_DELAY_SECONDS,
   DEFAULT_SMART_INCENTIVE_MAX_PCT,
@@ -1284,12 +1329,21 @@ export {
   buildParticipantTrend,
   buildPodsOverTime,
   buildStatusSlices,
+  compactAmount,
   DEFAULT_HOST_CHART_RANGE,
   hostRangeMeta,
   hostRangeOptions,
+  insightSummaryItems,
+  integerAxis,
+  statusShares,
+  summarizeSeries,
   type ChartDatum,
   type HostChartRange,
+  type InsightSeriesKind,
+  type InsightSummaryItem,
   type InsightsTranslate,
+  type SeriesSummary,
+  type StatusShare,
   type MonthlyEarning,
   type ParticipantPod,
   type RangeMeta,
@@ -1341,6 +1395,34 @@ export {
   type PickupShiprocketFacts,
   type PickupShiprocketState,
 } from './brand-desk';
+export {
+  BRAND_RETURN_DECISION_DONE,
+  BRAND_RETURN_STEP_DONE,
+  brandOrderItemsSummary,
+  brandReturnItemsSummary,
+  brandReturnNotice,
+  brandReturnPickupStateKey,
+  brandReturnRefundStateKey,
+  brandReturnStatus,
+  deletionRefundFacts,
+  orderRefundStatus,
+  type BrandItemLine,
+  type BrandReturnNotice,
+  type BrandReturnStep,
+  type BrandToneLabel,
+  type DeletionRefundFact,
+  type DeletionRefundFactsSource,
+  type DeletionRefundFormats,
+} from './brand-returns';
+export {
+  brandChangeDialog,
+  brandPortalPath,
+  pendingBrandChange,
+  type BrandChangeDialogText,
+  type BrandPortalPage,
+  type PendingBrandChange,
+} from './brand-list-actions';
+export { IDLE_SAVE_STATE, trackSave, type SaveState } from './save-state';
 export {
   PACKAGE_TYPES,
   PACKAGING_LIMITS,
@@ -1434,23 +1516,68 @@ export {
 export {
   STUDIO_OPTIONS_ENTRY,
   STUDIO_OPTION_LIST,
+  STUDIO_GROUP_ORDER,
+  STUDIO_SHARED_SECTIONS,
+  findStudioOption,
+  holdsStudio,
+  studioGroupLabelKey,
+  studioMenuSections,
   studioOptionsEntryFor,
   studioOptionsFor,
+  studioOptionFlagKey,
   studioOptionGroups,
+  type StudioFlagState,
+  type StudioBadgeSource,
+  type StudioGroupKey,
+  type StudioMenuSection,
   type StudioOptionGroups,
   type StudioOptionIcon,
   type StudioOptionItem,
   type PartnerStudioMode,
   type StudioOptionsEntry,
+  type StudioSharedGroupKey,
 } from './studio-options';
 export {
+  DEFAULT_HOST_POD_FILTERS,
+  HOST_POD_PAGE_SIZE,
+  HOST_POD_TABS,
+  activeHostPodFilterCount,
+  hostPodTab,
+  hostPodTableFilters,
+  type HostPodFilters,
+  type HostPodTableFilter,
+  type HostPodLifecycle,
+  type HostPodPage,
+  type HostPodTab,
+} from './host-pod-pages';
+export {
+  normalizeStudioQuery,
+  pushRecentStudioId,
+  recentStudioEntries,
+  searchStudio,
+  studioSearchEntries,
+  studioSearchId,
+  type StudioSearchEntry,
+  type StudioTranslate,
+} from './studio-search';
+export {
   emptyVenueOwnerStats,
+  splitVenueOwnerStatTiles,
   venueOwnerStatTiles,
   type VenueOwnerStatKey,
   type VenueOwnerStatKind,
+  type VenueOwnerStatSplit,
   type VenueOwnerStatTile,
   type VenueOwnerStats,
 } from './venue-dashboard';
+export {
+  hostCategoryPath,
+  hostPayoutLines,
+  hostPayoutTotal,
+  type HostPayoutAmounts,
+  type HostPayoutBreakdown,
+  type HostPayoutLine,
+} from './host-payout';
 export { venueImages, type VenueImageSource } from './venue-images';
 export {
   venueCancelDisabledText,
@@ -1492,6 +1619,7 @@ export {
 export {
   DEFAULT_CLUB_ADMIN_RANGE,
   clubAdminKpiGroups,
+  splitClubAdminKpiGroups,
   clubAdminKpiValue,
   clubAdminRangeFrom,
   clubAdminRanges,
@@ -1507,6 +1635,7 @@ export {
   type ClubAdminKpiCard,
   type ClubAdminKpiCardKey,
   type ClubAdminKpiGroup,
+  type ClubAdminKpiGroupSplit,
   type ClubAdminKpiGroupKey,
   type ClubAdminKpiKind,
   type ClubAdminKpis,
@@ -1794,6 +1923,23 @@ export {
   type ThemeTokenSettings,
   type ThemeTokenSource,
 } from './theme-tokens';
+// Sidebar → Appearance: which colour theme and mode apply (mWeb, member app, CRM app).
+export {
+  availableColorThemes,
+  colorThemeAccent,
+  colorThemePalettes,
+  defaultColorMode,
+  defaultColorTheme,
+  isColorModePreference,
+  resolveColorModePreference,
+  resolveColorScheme,
+  resolveColorThemeId,
+  type ColorModePreference,
+  type ColorScheme,
+  type ColorThemeAccent,
+  type ColorThemeBranding,
+} from './color-theme';
+export { NEARBY_PODS_LIMITS, groupNearbyByPlace, type NearbyPlace, type NearbyPodRow } from './nearby-pods';
 // Occasion looks (Marketing → Occasions): the festive design contract and the
 // renderer-agnostic engine mWeb, the native app and the portal preview share.
 export {
@@ -1880,6 +2026,7 @@ export {
 } from './brand-wizard';
 export {
   BOUNDARY_LOG_COMPONENT,
+  GLOBAL_ERROR_COMPONENT,
   buildCrashReport,
   buildCrashReportMessage,
   crashLogData,
@@ -2618,10 +2765,25 @@ export {
   type MdSpan,
 } from './ask-duncit-markdown';
 export {
+  DICTATION_BARS,
+  DICTATION_TICK_MS,
+  silentLevels,
+  pushLevel,
+  levelFromWave,
+  levelFromDecibels,
+  appendHeard,
+  endDictation,
+  type DictationEnd,
+  type DictationPhase,
+  type DictationControls,
+  type DictationVoice,
+  type DictationBox,
+} from './dictation';
+export {
   openAskDuncitThread,
   loadOlderAskDuncit,
-  toggleAskDuncitMic,
-  appendHeard,
+  startAskDuncitDictation,
+  endAskDuncitDictation,
   type AskDuncitPage,
   type AskDuncitFetchPage,
   type AskDuncitThreadSetters,
@@ -2634,6 +2796,7 @@ export {
   TOOL_STATUS_KEYS,
   HANDOVER_TEAM_KEYS,
   VOICE_ERROR_KEYS,
+  DICTATION_KEYS,
   SERVER_COPY_KEYS,
 } from './ask-duncit-copy';
 export {
@@ -2769,6 +2932,25 @@ export {
   type CrmCallStatus,
   type CrmCallStatusView,
 } from './crm-call';
+// Which carrier (Twilio or Vobiz) a CRM call goes through — CRM portal + Duncit CRM app.
+export {
+  CRM_CALL_PROVIDERS,
+  CRM_CALL_PROVIDER_FIELD_KEYS,
+  CRM_CALL_PROVIDER_LABEL_KEYS,
+  crmConfiguredProviders,
+  crmFormatCallCost,
+  crmNotConfiguredProvider,
+  crmPickCallProvider,
+  crmProviderRealtimeAi,
+  crmProviderSetup,
+  crmProviderSupportsHold,
+  crmProviderTechSection,
+  crmRealtimeVoiceName,
+  isCrmCallProvider,
+  type CrmCallProvider,
+  type CrmCallProviderSetupLike,
+  type CrmCallSetupLike,
+} from './crm-call-provider';
 // CRM managed lists (Amenities, Event Suitability) — CRM portal + Duncit CRM app.
 export {
   crmFilterManagedOptions,
@@ -3257,3 +3439,27 @@ export {
   crmDiscoveryErrorKey,
   crmLabelOf,
 } from './crm-lead-research';
+
+export {
+  ATTENDEE_NAME_DISPLAYS,
+  ATTENDEE_NAME_LABEL_KEY,
+  DEFAULT_ATTENDEE_NAME_DISPLAY,
+  attendeeNameDisplayOf,
+  type AttendeeNameDisplayChoice,
+} from './attendee-name';
+export {
+  BRAND_ANALYTICS_WINDOWS,
+  DEFAULT_BRAND_ANALYTICS_WINDOW,
+  actionOptions as brandLogActionOptions,
+  actorOptions as brandLogActorOptions,
+  labelOf as brandLogLabelOf,
+  sourceOptions as brandLogSourceOptions,
+  trendBarPercents,
+  trendPeak,
+  type BrandAnalyticsPoint,
+  type BrandAnalyticsWindow,
+  type BrandChangeAction,
+  type BrandChangeActorType,
+  type BrandChangeSource,
+  type BrandLogOption,
+} from './brand-console';

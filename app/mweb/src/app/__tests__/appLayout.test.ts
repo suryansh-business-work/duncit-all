@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bottomNavReserve, isCreatePodRoute, isFullHeightRoute, pageKey } from '../appLayout';
+import { bottomNavReserve, isCreatePodRoute, isFullHeightRoute, isHostCreatePodRoute, pageKey } from '../appLayout';
 
 describe('isCreatePodRoute', () => {
   it.each([
@@ -64,5 +64,19 @@ describe('bottomNavReserve', () => {
     expect(isFullHeightRoute('/chats')).toBe(false);
     expect(bottomNavReserve(true, '/chats')).toBe('var(--duncit-bottom-nav-content-offset, 148px)');
     expect(bottomNavReserve(true, '/')).toBe('var(--duncit-bottom-nav-content-offset, 148px)');
+  });
+});
+
+describe('the host Create a Pod form', () => {
+  it('is the host’s /create-pod, with or without a draft id, and not the club editors', () => {
+    expect(isHostCreatePodRoute('/create-pod')).toBe(true);
+    expect(isHostCreatePodRoute('/create-pod/draft-1')).toBe(true);
+    expect(isHostCreatePodRoute('/create-pod-ideas')).toBe(false);
+    expect(isHostCreatePodRoute('/clubs/c1/pods/new')).toBe(false);
+  });
+
+  it('keeps room under its own sticky bar while the bottom nav is hidden there', () => {
+    expect(bottomNavReserve(false, '/create-pod')).not.toBe('0px');
+    expect(bottomNavReserve(false, '/settings')).toBe('0px');
   });
 });

@@ -1,6 +1,6 @@
 ---
 name: '@duncit/earn'
-summary: 'The MUI Earn with Duncit journey cards, meeting reschedule/cancel dialogs and their GraphQL documents, shared by mWeb and the Partners portal.'
+summary: 'The MUI Earn with Duncit journey cards, meeting reschedule/cancel dialogs, the Host apply flow (category, survey, Host Request) and their GraphQL documents, shared by mWeb and the Partners portal.'
 category: 'ui'
 zeroDeps: false
 frameworkFree: false
@@ -25,6 +25,21 @@ exports:
   - 'MeetingReasonForm'
   - 'buildMeetingReasonSchema'
   - 'buildEarnMeetingLabels'
+  - 'HostApplyFlow'
+  - 'HostApplySuccess'
+  - 'useHostApplyFlow'
+  - 'hostRequestInput'
+  - 'CategoryStep'
+  - 'SurveyStepper'
+  - 'SurveyQuestionField'
+  - 'StepProgressBar'
+  - 'splitSections'
+  - 'useCategoryLevel'
+  - 'optionWithTestId'
+  - 'CATEGORIES'
+  - 'ACTIVE_SURVEY_FOR'
+  - 'SUBMIT_HOST_REQUEST'
+  - 'MY_HOST_TAKEN_CATEGORY_IDS'
 ---
 
 The **rendered** Earn with Duncit feature for MUI surfaces: journey cards,
@@ -77,6 +92,52 @@ const config: EarnSurfaceConfig = {
 On the Partners portal the same four callbacks invert: `partner` CTA paths are
 *in-portal* routes (`navigate(cta.partnerPath)`), while the survey flow and the
 host CTA live on mWeb and open externally via `urlConfigs.mwebUrl`.
+
+## Host apply (`/host/apply` on mWeb and on Partners)
+
+An APPROVED host applying to host another category: pick Super → Category →
+Sub (categories already held or pending are greyed out), answer that
+category's HOST survey when it has one, then `submitHostRequest` — no meeting
+gate. `HostApplyFlow` is the whole page body; the surface only says where Back
+and the success screen's Okay go, how an error is shown and how a step opens at
+the top:
+
+```tsx
+import { HostApplyFlow } from '@duncit/earn';
+
+// mWeb — back to Host Studio, its toast, its shell pane.
+<HostApplyFlow
+  t={t}
+  logo={<AuthLogo />}
+  onExit={() => navigate('/host/pods')}
+  onError={notifyError}
+  onStepChange={() => scrollPageTo(0)}
+/>;
+
+// Partners — back to Your Categories, @duncit/dialogs' toast, the shell's <main>.
+<HostApplyFlow t={t} onExit={() => navigate('/host/categories')} onError={notifyError} onStepChange={scrollMainToTop} />;
+```
+
+The copy is `mweb.hostApply.*`, `mweb.common.back` / `mweb.common.continue` and
+`mweb.surveyOnboarding.okay` — the namespace the native `HostApplyScreen` reads
+too. A portal layers those keys into its fallback catalogue (Partners:
+`SHARED_MWEB_PREFIXES` in `src/i18n.ts`).
+
+The building blocks are exported on their own because mWeb's `/survey/:kind`
+gate (Earn onboarding) walks the same category picker and survey:
+`CategoryStep`, `SurveyStepper` (takes `t` and an optional `onStepChange`),
+`SurveyQuestionField`, `StepProgressBar` (also mWeb's signup rail),
+`splitSections`, `useCategoryLevel`, `optionWithTestId`, and the documents
+`CATEGORIES`, `ACTIVE_SURVEY_FOR`, `SUBMIT_HOST_REQUEST`,
+`MY_HOST_TAKEN_CATEGORY_IDS` (operation names unchanged from mWeb).
+
+| Element | `data-testid` |
+| --- | --- |
+| The page body / Back | `host-apply-screen`, `host-apply-back` |
+| Category picker, its fields, an option, the warning, Continue | `category-step`, `category-step-super` / `-category` / `-sub`, `<field>-option-<id>`, `category-error`, `primary-action` |
+| Survey, a question, its input, the warning, Back / Next / Submit | `survey-stepper`, `survey-question-<qid>`, `q-<qid>-input`, `survey-stepper-error`, `survey-back`, `primary-action` |
+| Progress bar and its segments | `step-progress-bar`, `step-progress-bar-step-<title>` |
+| Success screen, its title, Okay | `host-request-success`, `host-request-success-title`, `host-request-done` |
 
 ## What it deliberately does not own
 

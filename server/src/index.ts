@@ -36,6 +36,7 @@ import { startCompetitorScheduler } from '@modules/crm/marketing/competitors/com
 import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo.planner';
 import { startShortLinkRetentionScheduler } from '@modules/crm/marketing/shortLink.retention';
 import { startAnalyticsRetentionScheduler } from '@modules/platform/analytics/analytics.retention';
+import { startClickstreamScheduler } from '@modules/platform/analytics/clickstream/scheduler/clickstreamScheduler.service';
 import { startContactInviteRetentionScheduler } from '@modules/access/contacts/contacts.retention';
 import { startUploadSessionSweeper } from '@modules/platform/uploadedFile/uploadSession.service';
 import { startPaymentReconciler } from '@modules/finance/payment/payment.reconciler';
@@ -81,6 +82,9 @@ import { startAutomationScheduler } from '@modules/ai/automation/automation.sche
 import { startOutreachScheduler } from '@modules/crm/marketing/outreach/outreach.runner';
 import { startAudienceListScheduler } from '@modules/crm/marketing/audienceList.scheduler';
 import { startWaLeadSchedulers } from '@modules/crm/whatsapp/whatsapp.broadcast';
+import { startOpenWaSchedulers } from '@modules/platform/openwa/openwa.schedulers';
+import { buildOpenWaRouter } from '@modules/platform/openwa/openwa.webhook.router';
+import { startClubWaDispatcher } from '@modules/clubs/clubWhatsapp/clubWa.scheduler';
 import { buildReelRouter } from '@modules/ai/reel/reel.router';
 import { buildVideoGenRouter } from '@modules/ai/videoGen/watch.router';
 import { seedVideoProfiles } from '@modules/ai/videoGen/profile.seed';
@@ -90,6 +94,10 @@ import { buildAppleRelayRouter } from '@modules/access/auth/apple.relay';
 import { buildTruecallerCallbackRouter } from '@modules/access/auth-truecaller/truecaller.web';
 import { graphqlErrorLevel } from './observability/graphqlErrorLevel';
 import { buildHealth } from './observability/health';
+import { readinessHandler } from './observability/readiness';
+import { registerProcessHandlers } from './observability/processHandlers';
+import { restErrorHandler } from './observability/errorMiddleware';
+import { buildRuntimeHealthRouter } from '@modules/platform/runtimeHealth/runtimeHealth.router';
 import { LANDING_HTML } from './observability/landing';
 import http from 'node:http';
 import cors from 'cors';
@@ -132,6 +140,7 @@ import { startWorkflows } from '@modules/ai/workflow/engine/dispatch';
 import { startSpeechWorker } from '@modules/ai/speech/job/speech.worker';
 import { startSimulator } from '@modules/platform/simulator/simulator.scheduler';
 import { buildSimulatorRouter } from '@modules/platform/simulator/simulator.router';
+import { buildClickstreamRouter } from '@modules/platform/analytics/clickstream/replay/clickstreamReplay.router';
 import { seedSimulatorRegistry } from '@modules/platform/simulator/registry/simulatorRegistry.seed';
 import { seedReviewWorkspace } from '@modules/crm/crmApp/reviewWorkspace.seed';
 import { attachSimulatorHandlers } from '@modules/platform/simulator/sessions/simulator.socket';
@@ -152,6 +161,8 @@ import { attachBouncerHandlers } from '@modules/support/bouncer/bouncer.socket';
 import { attachChallengeHandlers } from '@modules/engagement/challenge/runtime/challenge.socket';
 import { attachCallHandlers } from '@modules/crm/call/call.socket';
 import { buildCallWebhookRouter } from '@modules/crm/call/call.webhook';
+import { buildVobizWebhookRouter } from '@modules/crm/call/vobiz/vobiz.webhook';
+import { attachCallStreamServer } from '@modules/crm/call/realtime/realtime.server';
 import { buildShiprocketWebhookRouter } from '@modules/commerce/shiprocket/shiprocket.webhook';
 import { buildPayoutWebhookRouter } from '@modules/finance/payout/payout.webhook';
 import { buildVenueApiRouter } from '@modules/venues/publicApi/venueApi.router';
@@ -176,6 +187,8 @@ async function safeSeed(name: string, fn: () => Promise<void>) {
 }
 
 async function bootstrap() {
+  // First, so a stray rejection or throw during boot is logged like any other.
+  registerProcessHandlers();
   await connectDB();
   // Redis response cache (gated on REDIS_URL — a no-op without it, so local
   // dev and tests run cache-less). `?noRedis=true` on any portal/mWeb URL
@@ -811,6 +824,9 @@ async function bootstrap() {
   // CRM WhatsApp: send running bulk messages one at a time within their limits,
   // watch the linked number and read its new messages every minute.
   startWaLeadSchedulers();
+  // OpenWA: keep Duncit’s webhook on every linked account; drop events and audit past retention.
+  startOpenWaSchedulers();
+  startClubWaDispatcher();
 
   // Social Accounts (Marketing): re-read each connected Page, channel and
   // profile every few hours — posts, numbers, new comments — and send the new
@@ -841,6 +857,8 @@ async function bootstrap() {
   // clickstream and daily pings for 13 months, non-members' numbers for 90 days.
   startAnalyticsRetentionScheduler();
   startContactInviteRetentionScheduler();
+  // Clickstream & Behaviour: retention, aggregation and resource jobs, each on its own schedule (Analytics › Scheduler & Audit).
+  startClickstreamScheduler();
 
   // Uploads: close links and chunked uploads nobody finished, and remove their parts.
   startUploadSessionSweeper();
@@ -1115,6 +1133,9 @@ async function bootstrap() {
   // CRM softphone + AI call Twilio webhooks (parses its own urlencoded bodies).
   app.use('/twilio', buildCallWebhookRouter());
 
+  // CRM calls through Vobiz: answer/status/recording webhooks, each signed by Vobiz.
+  app.use('/vobiz', buildVobizWebhookRouter());
+
   // Razorpay webhook at /webhooks/razorpay. FIRST on /webhooks: it verifies an
   // HMAC over the raw body, which a JSON parser mounted earlier would consume.
   app.use('/webhooks', buildRazorpayWebhookRouter());
@@ -1135,12 +1156,18 @@ async function bootstrap() {
   // AI portal automation: where AiSensy posts each incoming WhatsApp message.
   app.use('/automation', buildAutomationRouter());
 
+  // OpenWA gateway events (signed with the server's secret). See openwa.webhook.router.ts.
+  app.use('/openwa', buildOpenWaRouter());
+
   // Marketing portal Reel Studio: Drive footage streamed to the player. No
   // session — the signed token in the path is the credential. See reel.router.ts.
   app.use('/reels', buildReelRouter());
 
   // Tech portal App Web Simulator: private recordings and videos, by signed link.
   app.use('/simulator', buildSimulatorRouter());
+
+  // Clickstream session-replay chunks and screen-recording frames from the apps (consent + switches checked per upload).
+  app.use('/clickstream', buildClickstreamRouter());
 
   // Marketing portal Video Generation: the GPU bridge's calls (its own secret),
   // and a shared video's file for its watch page (a signed link).
@@ -1212,6 +1239,13 @@ async function bootstrap() {
   // Rich health report (status, version, uptime, memory, DB check). Always 200
   // while the process is up; powers the Docker healthcheck + the status page.
   app.get('/health', (_req, res) => res.json(buildHealth()));
+  // Readiness for the deploy workflow: real pings with short timeouts, 503
+  // while Mongo or the queue's Redis is down. See observability/readiness.ts.
+  app.get('/health/ready', readinessHandler);
+
+  // The deploy workflow's reports into the deployment ledger (Tech > Runtime
+  // Health), behind a token derived from JWT_SECRET. See runtimeHealth.router.ts.
+  app.use('/runtime-health', buildRuntimeHealthRouter());
 
   // Status-page probe: real HTTP status + TLS cert for the status.duncit.com
   // "Details" dialog (the static page can't read either client-side).
@@ -1252,6 +1286,10 @@ async function bootstrap() {
   // same decode as the GraphQL context). See notification.stream.ts.
   app.get('/notifications/stream', notificationStreamHandler);
 
+  // Last: a REST route that throws gets a logged, generic JSON answer instead
+  // of Express's HTML stack page. Every route must be mounted above this.
+  app.use(restErrorHandler);
+
   // Real-time: socket.io shares the http server with Apollo. One io instance,
   // each feature attaches its own handlers + rooms.
   initSocketServer(httpServer);
@@ -1262,6 +1300,8 @@ async function bootstrap() {
   attachSupportChatHandlers();
   attachVenueChatHandlers();
   attachCallHandlers();
+  // Vobiz call audio (real-time AI calls, live transcription) on its own WebSocket path.
+  attachCallStreamServer(httpServer);
   attachChallengeHandlers();
 
   const port = Number(process.env.PORT || 2001);

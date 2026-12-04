@@ -9,10 +9,13 @@ export type AppEventType = 'PAGE_VIEW' | 'IMPRESSION' | 'CLICK' | 'TOUCH' | 'EVE
 
 export const APP_EVENT_TYPES: readonly AppEventType[] = ['PAGE_VIEW', 'IMPRESSION', 'CLICK', 'TOUCH', 'EVENT'];
 
-/** Where the app was running: the native app on iOS or Android, its web build, or mWeb. */
-export type AppEventPlatform = 'ios' | 'android' | 'web' | 'mweb' | '';
+/** Where the app was running: the member app on iOS or Android, its web build, mWeb, or the Duncit CRM app. */
+export type AppEventPlatform = 'ios' | 'android' | 'web' | 'mweb' | 'crm_android' | 'crm_ios' | '';
 
-export const APP_EVENT_PLATFORMS: readonly AppEventPlatform[] = ['ios', 'android', 'web', 'mweb', ''];
+export const APP_EVENT_PLATFORMS: readonly AppEventPlatform[] = ['ios', 'android', 'web', 'mweb', 'crm_android', 'crm_ios', ''];
+
+/** How long an event is kept is decided by its class (clickstream/clickstream.registry.ts). */
+export const APP_EVENT_DATA_CLASSES = ['BASIC', 'RAW', 'PERFORMANCE', 'ERROR'] as const;
 
 export interface IAppEvent extends Document {
   /** The signed-in member; null for a visitor who has not signed in (yet) — the device id stands in. */
@@ -51,6 +54,14 @@ export interface IAppEvent extends Document {
   pod_id: Types.ObjectId | null;
   checkout_url: string;
   metadata: Record<string, unknown>;
+  /**
+   * Micro-level fields (coordinates, component, scroll, visibility, entity,
+   * campaign, status, network) — only those the event carried; absent on
+   * older rows. See clickstream/ingest/clickstreamMicro.ts.
+   */
+  micro?: Record<string, unknown> | null;
+  /** BASIC (kept 395 days), RAW, PERFORMANCE or ERROR. Absent on rows from before it existed: they are BASIC. */
+  data_class?: (typeof APP_EVENT_DATA_CLASSES)[number];
   occurred_at: Date;
   created_at: Date;
   updated_at: Date;
@@ -87,6 +98,8 @@ const appEventSchema = new Schema<IAppEvent>(
     pod_id: { type: Schema.Types.ObjectId, ref: 'Pod', default: null, index: true },
     checkout_url: text,
     metadata: { type: Schema.Types.Mixed, default: {} },
+    micro: { type: Schema.Types.Mixed, default: undefined },
+    data_class: { type: String, enum: APP_EVENT_DATA_CLASSES, default: undefined },
     occurred_at: { type: Date, default: Date.now, index: true },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
@@ -100,5 +113,7 @@ appEventSchema.index({ event_name: 1, occurred_at: -1 });
 appEventSchema.index({ screen_name: 1, occurred_at: -1 });
 appEventSchema.index({ session_id: 1, occurred_at: 1 });
 appEventSchema.index({ device_id: 1, occurred_at: -1 });
+// Retention per class and the heatmap/aggregation sweeps: only rows that carry a class are indexed.
+appEventSchema.index({ data_class: 1, occurred_at: 1 }, { partialFilterExpression: { data_class: { $exists: true } } });
 
 export const AppEventModel = model<IAppEvent>('AppEvent', appEventSchema);

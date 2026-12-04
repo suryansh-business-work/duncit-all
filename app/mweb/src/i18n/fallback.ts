@@ -7,6 +7,7 @@ import {
   flattenCatalogue,
   GRIEVANCE_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
+  DISCOVER_NEARBY_BUNDLE,
   AI_LIMITS_BUNDLE,
   ASK_DUNCIT_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
@@ -25,12 +26,14 @@ import {
   SHELL_FOOD_TAX_SLICE,
   POD_REQUESTS_BUNDLE,
   CLUB_ADMIN_BUNDLE,
+  DIRECTORY_BUNDLE,
   FULFILMENT_BUNDLE,
   GIG_JOBS_BUNDLE,
+  STUDIO_MENU_BUNDLE,
   type NestedCatalogue,
   type Translator,
 } from '@duncit/app-settings';
-import { VENUE_PRICING_BUNDLE, VENUE_RENTALS_BUNDLE } from '@duncit/i18n';
+import { NATIVE_BRAND_STUDIO_SLICE, NATIVE_STUDIO_SETUP_SLICE, VENUE_PRICING_BUNDLE, VENUE_RENTALS_BUNDLE } from '@duncit/i18n';
 
 /**
  * mWeb's LOCAL FALLBACK bundle (CLAUDE.md rule 38).
@@ -61,6 +64,7 @@ export const MWEB_FALLBACK: NestedCatalogue = {
   ...POD_TIMELINE_BUNDLE,
   ...GRIEVANCE_BUNDLE,
   ...HEALTH_APPEAL_BUNDLE,
+  ...DISCOVER_NEARBY_BUNDLE,
   // aiLimits.*: the AI usage page and the "limit reached" dialog, as the app shows them.
   ...AI_LIMITS_BUNDLE,
   ...ASK_DUNCIT_BUNDLE,
@@ -95,10 +99,28 @@ export const MWEB_FALLBACK: NestedCatalogue = {
   ...GIG_JOBS_BUNDLE,
   ...CLUB_ADMIN_BUNDLE,
   ...FULFILMENT_BUNDLE,
+  // studioMenu.*: the Studio's groups, ⓘ text and search — the same keys native and the Partner app render.
+  ...STUDIO_MENU_BUNDLE,
 };
 
-/** Flat, runtime-ready form of the bundle above. */
-export const MWEB_FALLBACK_FLAT = flattenCatalogue(MWEB_FALLBACK);
+/**
+ * Flat, runtime-ready form of the bundle above, with the Partner app words of
+ * the Venue, Host and Brand Studio pages mWeb draws itself (the same slices the
+ * native app reads). They share the `partners` and `shell` namespaces, so they
+ * are merged key by key rather than spread into the nested bundle.
+ */
+export const MWEB_FALLBACK_FLAT = {
+  ...flattenCatalogue(MWEB_FALLBACK),
+  ...flattenCatalogue(NATIVE_STUDIO_SETUP_SLICE),
+  ...flattenCatalogue(NATIVE_BRAND_STUDIO_SLICE),
+  // A club's WhatsApp page (@duncit/whatsapp-groups) speaks the Clubs console's own words,
+  // the same slice the Partners console layers in (rule 27).
+  ...Object.fromEntries(
+    Object.entries(flattenCatalogue(DIRECTORY_BUNDLE)).filter(
+      ([key]) => key.startsWith('directory.clubs.whatsapp.') || key === 'directory.clubs.tabWhatsapp',
+    ),
+  ),
+};
 
 /** The `t` a component receives from `useTranslation`. */
 export type Translate = Translator['t'];

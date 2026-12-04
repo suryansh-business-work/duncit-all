@@ -1,53 +1,62 @@
-import { Box, Card, Stack, Typography } from '@mui/material';
-import GroupsIcon from '@mui/icons-material/GroupsRounded';
-import { DuncitButton } from '@duncit/buttons';
+import { Box, Typography } from '@mui/material';
+import FeatureCard from '../../components/ui-standard/FeatureCard';
+import PillCta from '../../components/ui-standard/PillCta';
 import { useTranslation } from '../../i18n/useTranslation';
 
+interface Props {
+  isHost: boolean;
+  onCreatePod: () => void;
+  onBecomeHost: () => void;
+  /** Admin › Branding › Host card picture; the card is text-only without it. */
+  imageUrl?: string;
+}
+
+/** The card's height in the design standard. */
+const MIN_HEIGHT = 140;
+
 /**
- * "Host your own pod → Create Pod" as a calm card: an accent icon disc, the
- * title and one green pill. Hosts go straight to pod creation; everyone else is
- * invited into the become-a-host flow. Native twin: HostCtaBanner.
+ * "Host your own pod" as the design standard's feature card: the title with
+ * "pod" in the accent, one line on what hosting is, the Create Pod pill, and
+ * the admin's picture on the right. Hosts go straight to pod creation;
+ * everyone else is invited into the become-a-host flow. Native twin:
+ * HostCtaBanner.
  */
-export default function HostCtaBanner({
-  isHost,
-  onCreatePod,
-  onBecomeHost,
-}: Readonly<{ isHost: boolean; onCreatePod: () => void; onBecomeHost: () => void }>) {
+export default function HostCtaBanner({ isHost, onCreatePod, onBecomeHost, imageUrl }: Readonly<Props>) {
   const { t } = useTranslation();
-  const title = isHost ? t('mweb.home.hostCtaTitle') : t('mweb.home.becomeHostCtaTitle');
-  const buttonLabel = isHost ? t('mweb.home.hostCtaButton') : t('mweb.home.becomeHostCtaButton');
-  const onPress = isHost ? onCreatePod : onBecomeHost;
+  const media = imageUrl ? (
+    <Box
+      component="img"
+      src={imageUrl}
+      alt=""
+      data-testid="host-cta-banner-image"
+      sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+    />
+  ) : undefined;
 
   return (
-    <Card data-testid="host-cta-banner" sx={{ p: 1.5 }}>
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-        <Box
-          aria-hidden
-          sx={{
-            width: 44,
-            height: 44,
-            borderRadius: '50%',
-            display: 'grid',
-            placeItems: 'center',
-            bgcolor: 'action.hover',
-            color: 'secondary.main',
-            flex: '0 0 auto',
-          }}
-        >
-          <GroupsIcon />
-        </Box>
-        <Typography sx={{ minWidth: 0, flex: 1, fontSize: 16, fontWeight: 600, lineHeight: 1.25 }}>
-          {title}
-        </Typography>
-        <DuncitButton
-          data-testid="host-cta-banner-button"
-          variant="contained"
-          onClick={onPress}
-          sx={{ flex: '0 0 auto', minHeight: 44 }}
-        >
-          {buttonLabel}
-        </DuncitButton>
-      </Stack>
-    </Card>
+    <FeatureCard testId="host-cta-banner" tinted media={media} minHeight={MIN_HEIGHT}>
+      <Typography component="h2" sx={{ fontSize: '1.4375rem', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+        {isHost ? (
+          <>
+            {t('mweb.home.hostCtaLead')}{' '}
+            <Box component="em" sx={{ color: 'accent.main', fontStyle: 'italic' }}>
+              {t('mweb.home.hostCtaAccent')}
+            </Box>
+          </>
+        ) : (
+          t('mweb.home.becomeHostCtaTitle')
+        )}
+      </Typography>
+      <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.35 }}>
+        {isHost ? t('mweb.home.hostCtaSubtitle') : t('mweb.home.becomeHostCtaSubtitle')}
+      </Typography>
+      <Box sx={{ mt: 1 }}>
+        <PillCta
+          testId="host-cta-banner-button"
+          label={isHost ? t('mweb.home.hostCtaButton') : t('mweb.home.becomeHostCtaButton')}
+          onClick={isHost ? onCreatePod : onBecomeHost}
+        />
+      </Box>
+    </FeatureCard>
   );
 }

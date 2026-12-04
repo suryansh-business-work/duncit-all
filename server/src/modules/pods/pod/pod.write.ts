@@ -548,6 +548,8 @@ export const podWriteMethods = {
     const state = venueStateForCreate({ slotDoc, needsVenueApproval }, offer, null);
     doc.venue_approval_status = state.approval satisfies PodVenueApproval;
     doc.is_active = !state.pending;
+    // A fresh request: the last venue's refusal no longer speaks for this pod.
+    doc.venue_decline_reason = null;
     await doc.save();
     if (slotDoc) await holdOrBookForResubmit(doc, slotDoc, needsVenueApproval);
     if (offer) await placeOfferForResubmit(doc, offer);

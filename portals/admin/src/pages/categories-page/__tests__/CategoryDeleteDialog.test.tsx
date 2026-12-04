@@ -12,6 +12,7 @@ import { renderWithProviders } from './testkit';
 const item = (over: Partial<CatItem> = {}): CatItem => ({
   id: 'c1',
   name: 'Cricket',
+  icon_dark: '',
   media: [],
   level: 'CATEGORY',
   parent_id: null,

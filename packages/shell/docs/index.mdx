@@ -91,6 +91,7 @@ exports:
   - 'effortLabel'
   - 'BrandLogsPanel'
   - 'EventRequestsPage'
+  - 'StudioOptionFlagsPage'
   - 'BannerKitPanel'
   - 'PodBannersPanel'
   - 'renderChangeLogField'
@@ -263,6 +264,27 @@ The bar strip has no chart dependency. It is a row of `Box` bars, each scaled to
 the order total and `trendPeak(trend)`. Money goes through `formatINR` and counts through
 `formatCount` (both `@duncit/utils`). The window start uses the admin-configured `formatDate`. All
 copy lives under `shell.brandConsole.*`.
+
+### Studio Options
+
+One switch per option of a studio's menu (`@duncit/utils` STUDIO_OPTION_LIST), under the same groups
+and in the same order partners see it, each naming the feature flag it writes
+(`studioOptionFlagKey`). Off hides the option from the Studio menu, the All options page and Studio
+search in the Partner app, mWeb and native. Hiding asks first (`useConfirm`); showing does not. A row
+whose flag the server has not seeded yet is shown switched off and disabled.
+
+```tsx
+import { StudioOptionFlagsPage } from '@duncit/shell';
+
+<Route path="/studio-options" element={authed(<StudioOptionFlagsPage studio="VENUE" />)} />
+```
+
+| Export | Props | Server operations |
+|---|---|---|
+| `StudioOptionFlagsPage` | `{ studio: 'VENUE' \| 'HOST' \| 'ECOMM' \| 'CLUB' }` | `studioOptionFlags(studio)` + `setStudioOptionFlag(studio, key, enabled)`, allowed to the studio's console editors (Venues, Hosts, Club Admins; PRODUCTS_MANAGER for the Brand Studio) and Tech; any other key is refused. Copy: `shell.studioFlags.*`, option names from `mweb.studioOptions.*`. |
+
+Mounted by the Venues (`VENUE`), Hosts (`HOST`), Club Admins (`CLUB`) and Products (`ECOMM`) consoles
+at `/studio-options` (sidebar: Studio Options).
 
 ### Event Requests
 
@@ -510,6 +532,7 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | `config` | `AppShellPortalConfig` | yes | — | `{ name, fullName?, footerCaption? }` — three fields only; pass your `appConfig` directly. |
 | `nav` | `AppNavItem[]` | yes | — | Sidebar tree. |
 | `searchItems` | `SearchItem[]` | no | derived from `nav` | Header search entries. |
+| `rankSearch` | `(items: SearchItem[], query: string) => SearchItem[]` | no | substring match | Orders and filters the header search's entries for a query (an empty query may return recent pages). The Partner app passes the shared Studio search (`@duncit/utils` `searchStudio`) so it ranks exactly like mWeb and native. |
 | `user` | `ShellUser` | no | `undefined` | Signed-in user for the header and sidebar card. |
 | `onLogout` | `() => void` | yes | — | Logout handler. |
 | `profileTo` | `string` | no | `undefined` | Profile route; omit to hide the Profile menu item. |
@@ -560,6 +583,8 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | `parseEnvRoles` | `(raw: unknown, fallback?: string[]) => string[]` | Parsed roles, or the fallback. |
 | `useBranding` | `() => BrandingSummary` | Server branding for the chrome. |
 | `useScrollUpHistory` | `({ scrollRef, oldestId, hasMore, loading, onLoadOlder }: ScrollUpHistoryOptions) => { onScroll, loadOlder }` | Scroll-up history for a chat thread (staff chat, the support console). `onScroll` asks for the older page once the list is within `CHAT_HISTORY_TRIGGER_PX` of the top; `loadOlder` asks from a button. When the page lands in front (`oldestId` changes) the scroll position moves down by the height it added, before paint, so the reader's line stays put. Give the list `overflow-anchor: none`. The caller fetches (`olderPageCursor`, `hasOlderPage`, `mergeEarlierMessages` from `@duncit/utils`) and keeps its own in-flight ref. |
+| `useRouteScrollTop` | `(scroller: RefObject<HTMLElement \| null>) => void` | Puts the page scroller back at the top when the pathname changes. `AppShell` already runs it on its `<main>`, so every portal opens a new page at the top; a query-string change (tab, filter) keeps the place, and chat screens keep their own scroll. |
+| `isChatPath` | `(pathname: string) => boolean` | Whether a path is a chat screen that `useRouteScrollTop` leaves alone: a `chat`, `chats`, `live-chat` or `messages` segment, `/c/:id`, or one network's `/dms/:network` (not the DM overview, comments, followers or automation). |
 | `useWorkspace` | `() => WorkspaceValue | null` | The console's desk — what is running, what is minimised, where the Agent tab sits, whether the sidebar is down to its icon rail. `null` outside the shell. |
 | `useWorkspaceWindow` | `(window: WorkspaceWindow | null) => WorkspaceWindowHandle` | Put one window on the taskbar while it is open. `null` unregisters it. |
 | `withSeconds` | `(pattern: string) => string` | The admin's time pattern, counting seconds — `'hh:mm a'` → `'hh:mm:ss a'`. |

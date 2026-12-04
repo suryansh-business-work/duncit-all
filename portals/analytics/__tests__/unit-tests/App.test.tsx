@@ -27,6 +27,13 @@ vi.mock('../../src/pages/google-analytics/insights/GoogleAnalyticsInsightsPage',
 vi.mock('../../src/pages/google-analytics/GoogleAnalyticsTagsPage', () => ({
   default: () => <div data-testid="google-analytics-tags" />,
 }));
+// Each Clickstream page is its own route; the stand-in names the route it was opened on.
+vi.mock('../../src/pages/clickstream/routes', async () => {
+  const { CLICKSTREAM_PATHS } = await import('../../src/pages/clickstream/copy');
+  return {
+    CLICKSTREAM_ROUTES: Object.values(CLICKSTREAM_PATHS).map((path) => ({ path, element: <div data-testid="clickstream-page">{path}</div> })),
+  };
+});
 vi.mock('@duncit/shell', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/shell')>()),
   ProfilePage: () => <div data-testid="profile-page" />,
@@ -78,6 +85,28 @@ describe('Analytics routes', () => {
     session.token = 'fixture-session';
     await open(path);
     expect(byTestId('app-shell').contains(byTestId(testId))).toBe(true);
+  });
+
+  it.each([
+    '/clickstream/overview',
+    '/clickstream/activity',
+    '/clickstream/heatmaps',
+    '/clickstream/sessions',
+    '/clickstream/intelligence',
+    '/clickstream/data',
+    '/clickstream/configuration',
+    '/clickstream/scheduler',
+  ])('opens the Clickstream page %s inside the chrome', async (path) => {
+    session.token = 'fixture-session';
+    await open(path);
+    expect(byTestId('app-shell').contains(byTestId('clickstream-page'))).toBe(true);
+    expect(byTestId('clickstream-page').textContent).toBe(path);
+  });
+
+  it('keeps Clickstream behind the sign-in', async () => {
+    await open('/clickstream/data');
+    expect(queryTestId('login-page')).not.toBeNull();
+    expect(queryTestId('clickstream-page')).toBeNull();
   });
 
   it('keeps Google Analytics behind the sign-in', async () => {

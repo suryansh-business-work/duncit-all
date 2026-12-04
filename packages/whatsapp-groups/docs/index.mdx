@@ -1,0 +1,37 @@
+---
+name: '@duncit/whatsapp-groups'
+summary: 'Run WhatsApp groups from a linked Duncit number (OpenWA): list them, create one, post into one, change who is in it and who runs it, its name, description and picture, its invite link, and read what was said lately. Also a club''s WhatsApp automation panel.'
+category: 'domain'
+zeroDeps: false
+coverageGate: true
+consumers:
+  - 'portals/communications'
+  - 'portals/crm'
+  - 'packages/entity-consoles'
+  - 'portals/partners-app'
+  - 'app/mweb'
+exports:
+  - 'WhatsappGroupsPanel'
+  - 'WhatsappGroupDrawer'
+  - 'CreateWhatsappGroupDialog'
+  - 'useGroupActions'
+  - 'ClubWhatsappPanel'
+---
+
+# @duncit/whatsapp-groups
+
+One panel, mounted in Communications › WhatsApp › Groups and CRM › WhatsApp › Groups, over the server's `waGroups`, `waGroupHistory`, `waGroupInviteLink` and the `wa*Group*` mutations (CRM writers and Communications managers; every change is confirmed on MCP and written to `wa_group_actions`).
+
+- A group is picked by the linked number and its JID; names are for people.
+- Taking people out, removing admin and resetting the invite link ask first.
+- WhatsApp's own refusal is shown in the toast.
+- Forms are React Hook Form + Zod; the rules live in `@duncit/forms/schemas` (`makeWaGroup*Schema`), shared with the Duncit CRM app; numbers are checked with `@duncit/regex` `PHONE_INTL_PLUS`, pictures must be https.
+- Copy lives under `marketing.waHub.*` (server first, bundled fallback).
+
+The native CRM app has its own Tamagui screens over the same operations (CRM › Tools › WhatsApp Groups).
+
+## ClubWhatsappPanel
+
+`<ClubWhatsappPanel clubId={id} />` is one club's WhatsApp automation: its groups (primary, batching window, minimum gap), which events are announced, the message templates, a live preview with a test post, what is waiting or held back, and the club's communication log. It is the Clubs console's WhatsApp tab, the partners' Club admin › club › WhatsApp page and mWeb's Club Studio › club › WhatsApp page (`/clubs/:clubId/whatsapp`). The server decides who may change what: a club admin tunes only groups a Duncit city admin already mapped to the club. Copy lives under `directory.clubs.whatsapp.*`.
+
+The settings and follower-update rules (schemas, bounds, converters) live in `@duncit/forms/schemas` (`makeClubWaSettingsSchema`, `makeClubWaFollowerMessageSchema`, `toClubWaSettingsForm`, …), shared with the native app's Club WhatsApp screen (`clubs/:clubId/whatsapp`); the panel re-exports them under its own short names.

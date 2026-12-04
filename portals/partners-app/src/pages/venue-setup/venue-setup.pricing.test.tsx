@@ -152,8 +152,9 @@ describe('Fees & Minimum Spend page — booking offers & minimum spend', () => {
     expect((screen.getByLabelText('Minimum spend per booking (₹)') as HTMLInputElement).value).toBe('3000');
     expect(screen.getByText('0 uses Duncit’s default. In effect now: 8 guests.')).toBeTruthy();
     expect(await screen.findByTestId('venue-pricing-fees')).toBeTruthy();
-    // The fees form no longer asks for a minimum spend of its own.
-    expect(screen.getAllByLabelText(/Minimum spend/)).toHaveLength(1);
+    // The fees form no longer asks for a minimum spend of its own (the one field's ⓘ is a button, not a field).
+    expect(screen.getAllByRole('spinbutton', { name: /Minimum spend/ })).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'About Minimum spend per booking (₹)' })).toBeTruthy();
   });
 
   it('saves the offers and minimum spend alone — the fees are not touched — and says so', async () => {

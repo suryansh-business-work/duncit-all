@@ -14,6 +14,7 @@ import { EMPTY_LOCATION, type AdminLocationValue } from '@duncit/location';
 import type { AutoPodRow } from '@duncit/utils';
 import AutoPodFilters from '../../components/auto-pods/AutoPodFilters';
 import AutoPodMineAction from '../../components/auto-pods/AutoPodMineAction';
+import { useTranslation } from '@duncit/shell';
 import AutoPodsPageHeader from '../../components/auto-pods/AutoPodsPageHeader';
 import useAutoPodsQueue from '../../components/auto-pods/useAutoPodsQueue';
 
@@ -26,6 +27,7 @@ import useAutoPodsQueue from '../../components/auto-pods/useAutoPodsQueue';
  * and may cancel until a club admin claims the pod.
  */
 export default function HostAutoPodsPage() {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<AutoPodRow | null>(null);
   const [location, setLocation] = useState<AdminLocationValue>(EMPTY_LOCATION);
   const [category, setCategory] = useState('');
@@ -44,7 +46,7 @@ export default function HostAutoPodsPage() {
 
   return (
     <Stack spacing={2} sx={{ width: '100%', pb: 4 }}>
-      <AutoPodsPageHeader title={queue.labels.hostTitle} />
+      <AutoPodsPageHeader title={queue.labels.hostTitle} info={t('studioMenu.info.hostAutoPods')} />
       <AutoPodFilters
         location={location}
         onLocationChange={setLocation}

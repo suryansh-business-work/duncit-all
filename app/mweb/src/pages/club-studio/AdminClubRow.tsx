@@ -3,6 +3,7 @@ import { Avatar, Box, Stack, Typography } from '@mui/material';
 import EditRoundedIcon from '@mui/icons-material/EditRounded';
 import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
+import PeopleAltRoundedIcon from '@mui/icons-material/PeopleAltRounded';
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { formatCount } from '@duncit/utils';
@@ -12,7 +13,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 
 /**
  * One club the admin runs: cover, name (with the verified mark), category and
- * locality, its three figures, and the two doors — its pods and its page.
+ * locality, its figures, and its doors — its pods, its hosts and its page.
  */
 export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow }>) {
   const { t } = useTranslation();
@@ -56,7 +57,7 @@ export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow
           </Stack>
         </Stack>
       </Stack>
-      <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
+      <Stack direction="row" useFlexGap sx={{ mt: 1.5, gap: 1, flexWrap: 'wrap' }}>
         <DuncitButton
           data-testid={`admin-club-row-${club.id}-pods`}
           component={RouterLink}
@@ -67,6 +68,17 @@ export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow
           sx={{ flex: 1 }}
         >
           {t('mweb.clubStudio.openPods')}
+        </DuncitButton>
+        <DuncitButton
+          data-testid={`admin-club-row-${club.id}-hosts`}
+          component={RouterLink}
+          to={`${clubPath}/hosts`}
+          variant="outlined"
+          size="small"
+          startIcon={<PeopleAltRoundedIcon />}
+          sx={{ flex: 1 }}
+        >
+          {t('clubAdmin.hosts.hostsAction')}
         </DuncitButton>
         <DuncitButton
           data-testid={`admin-club-row-${club.id}-edit`}

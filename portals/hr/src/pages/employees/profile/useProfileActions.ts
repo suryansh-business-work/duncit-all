@@ -52,7 +52,12 @@ export function useProfileActions(employee: HrEmployeeRecord | null) {
   const id = employee?.id ?? '';
   const revision = employee?.revision ?? 0;
   const done = useCallback(
-    async (action: string, run: () => Promise<unknown>, successKey: string) => (await write(action, async () => (await run()) ?? true, successKey)) !== null,
+    async (action: string, run: () => Promise<unknown>, successKey: string) =>
+      // Only success matters here, so the write resolves to true once the mutation does.
+      (await write(action, async () => {
+        await run();
+        return true;
+      }, successKey)) !== null,
     [write]
   );
 

@@ -28,8 +28,6 @@ export const accountSchema = (m: AccountMessages, creating: boolean) =>
     .object({
       label: text(m, 3, 80),
       application_id: z.string(),
-      role_label: text(m, 2, 60),
-      expected_roles: z.array(z.string()),
       auth_type: z.enum(AUTH_TYPES),
       phone_extension: z.string().trim(),
       allowed_operations: z.array(z.string()).min(1, m.pickOne),
@@ -52,8 +50,6 @@ export type AccountForm = z.infer<ReturnType<typeof accountSchema>>;
 export const BLANK_ACCOUNT: AccountForm = {
   label: '',
   application_id: '',
-  role_label: '',
-  expected_roles: [],
   auth_type: 'EMAIL_PASSWORD',
   phone_extension: '',
   allowed_operations: ['MANUAL', 'AUTOMATION', 'RECORDING'],
@@ -64,12 +60,13 @@ export const BLANK_ACCOUNT: AccountForm = {
   ...BLANK_SIGN_IN,
 };
 
-/** A stored account, as the form edits it. The server does not send the country code back, so it is typed again. */
+/**
+ * A stored account, as the form edits it. The server does not send the country code back, so it is typed again.
+ * Nobody picks roles: the application reports them after sign-in, and the server keeps what an older form saved.
+ */
 export const toAccountForm = (row: AccountRow): AccountForm => ({
   ...BLANK_ACCOUNT,
   label: row.label,
-  role_label: row.role_label,
-  expected_roles: row.expected_roles,
   auth_type: row.auth_type,
   allowed_operations: row.allowed_operations,
   ai_allowed: row.ai_allowed,
@@ -82,8 +79,6 @@ export const toMetadataInput = (form: AccountForm, home: AccountHome): Simulator
   label: form.label,
   application_key: home.key,
   environment: home.environment,
-  role_label: form.role_label,
-  expected_roles: form.expected_roles,
   auth_type: form.auth_type,
   phone_extension: form.auth_type === 'PHONE_PASSWORD' ? form.phone_extension : '',
   allowed_operations: form.allowed_operations,

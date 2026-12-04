@@ -6,6 +6,7 @@ import { hasPhoneFeatures } from '@/services/permissions';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AppearanceCard } from '@/screens/appearance/AppearanceCard';
 import { useFeaturesStore } from '@/stores/features.store';
+import { AnalyticsCard } from './AnalyticsCard';
 import { AppSecurityCard } from './AppSecurityCard';
 import { AppUpdateCard } from './AppUpdateCard';
 import { BuildChannelsCard } from './BuildChannelsCard';
@@ -18,7 +19,7 @@ import { ToggleRow } from './ToggleRow';
 
 /**
  * The app's own settings, opened from More: the call features, the CRM call
- * line, light or dark, sign-in security, permissions, the home-screen dialer
+ * line, light or dark, sign-in security, usage analytics, permissions, the home-screen dialer
  * icon, the caller-ID sync, the newest build and where builds are announced
  * (the portal's CRM Mobile App › Settings). The account and sign-out live on
  * More itself. The permissions, dialer icon and sync cards read the Android
@@ -75,6 +76,7 @@ export function SettingsScreen() {
       <CallLineCard />
       <AppearanceCard />
       <AppSecurityCard />
+      <AnalyticsCard />
       {phone ? (
         <>
           <HomeScreenCard />

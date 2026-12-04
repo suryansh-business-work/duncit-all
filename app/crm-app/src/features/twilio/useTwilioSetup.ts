@@ -1,18 +1,24 @@
 import { useState } from 'react';
+import type { CrmCallProvider } from '@duncit/utils';
 
 import {
-  CrmAppCreateTwilioEntryDocument,
+  CrmAppCarrierEntriesDocument,
+  CrmAppCreateCarrierEntryDocument,
   CrmAppEnvAccessStatusDocument,
   CrmAppRequestEnvAccessCodeDocument,
-  CrmAppTestTwilioEntryDocument,
-  CrmAppTwilioEntriesDocument,
-  CrmAppUpdateTwilioEntryDocument,
+  CrmAppTestCarrierEntryDocument,
+  CrmAppUpdateCarrierEntryDocument,
   CrmAppVerifyEnvAccessCodeDocument,
 } from '@/graphql/twilio';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import type { Translate } from '@/i18n/fallback';
 import { gqlRequest } from '@/services/graphql.client';
-import { pickTwilioEntry, twilioConfigPairs, type TwilioValues } from './twilioConfig';
+import {
+  CARRIER_COPY,
+  carrierConfigPairs,
+  pickCarrierEntry,
+  type CarrierValues,
+} from './twilioConfig';
 
 const NO_VARS = {};
 
@@ -22,21 +28,22 @@ export interface CodeChallenge {
 }
 
 /**
- * The Twilio settings flow on the Tech portal's own operations: is this
- * session unlocked (the root admin's emailed code), email and check a code,
- * read the TWILIO entry, save it (update, or create the default when there is
- * none), and test it against Twilio. Every rule is the server's.
+ * One carrier's settings flow (Twilio or Vobiz) on the Tech portal's own
+ * operations: is this session unlocked (the root admin's emailed code), email
+ * and check a code, read the carrier's entry, save it (update, or create the
+ * default when there is none), and test it. Every rule is the server's.
  */
-export function useTwilioSetup(t: Translate) {
+export function useTwilioSetup(t: Translate, provider: CrmCallProvider = 'TWILIO') {
   const fallbackError = t('crmApp.common.loadFailed');
   const status = useGqlQuery(CrmAppEnvAccessStatusDocument, NO_VARS, { fallbackError });
   const unlocked = status.data?.envAccessStatus.unlocked ?? false;
-  const entries = useGqlQuery(CrmAppTwilioEntriesDocument, NO_VARS, {
-    fallbackError,
-    skip: !unlocked,
-  });
+  const entries = useGqlQuery(
+    CrmAppCarrierEntriesDocument,
+    { category: provider },
+    { fallbackError, skip: !unlocked },
+  );
   const [challenge, setChallenge] = useState<CodeChallenge | null>(null);
-  const entry = pickTwilioEntry(entries.data?.envEntries);
+  const entry = pickCarrierEntry(entries.data?.envEntries);
 
   const requestCode = async () => {
     const { requestEnvAccessCode } = await gqlRequest(CrmAppRequestEnvAccessCodeDocument);
@@ -50,17 +57,17 @@ export function useTwilioSetup(t: Translate) {
   };
 
   /** Saves and returns the entry's id. */
-  const save = async (values: TwilioValues): Promise<string> => {
-    const config = twilioConfigPairs(values);
+  const save = async (values: CarrierValues): Promise<string> => {
+    const config = carrierConfigPairs(provider, values);
     if (entry) {
-      await gqlRequest(CrmAppUpdateTwilioEntryDocument, { id: entry.id, input: { config } });
+      await gqlRequest(CrmAppUpdateCarrierEntryDocument, { id: entry.id, input: { config } });
       await entries.refetch();
       return entry.id;
     }
-    const { createEnvEntry } = await gqlRequest(CrmAppCreateTwilioEntryDocument, {
+    const { createEnvEntry } = await gqlRequest(CrmAppCreateCarrierEntryDocument, {
       input: {
-        name: t('crmApp.twilio.title'),
-        category: 'TWILIO',
+        name: t(CARRIER_COPY[provider].title),
+        category: provider,
         is_default: true,
         is_active: true,
         config,
@@ -71,7 +78,7 @@ export function useTwilioSetup(t: Translate) {
   };
 
   const test = async (id: string) => {
-    const { testEnvEntry } = await gqlRequest(CrmAppTestTwilioEntryDocument, { id });
+    const { testEnvEntry } = await gqlRequest(CrmAppTestCarrierEntryDocument, { id });
     return testEnvEntry;
   };
 

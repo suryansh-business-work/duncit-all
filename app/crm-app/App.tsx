@@ -9,11 +9,13 @@ import { configureLogs, detectEnvironment, fireAndForget, httpTransport, logs } 
 import config from './tamagui.config';
 import { config as appConfig } from '@/constants/config';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ClickstreamRoot } from '@/components/clickstream';
 import { LaunchSplashGate } from '@/components/LaunchSplash';
 import { AppNavigation } from '@/navigation/AppNavigation';
+import { startProductAnalytics } from '@/services/product-analytics';
 import { peekToken } from '@/services/session';
 import { useAppSession } from '@/hooks/useAppSession';
-import { resolveColorMode, useAppearanceStore } from '@/stores/appearance.store';
+import { resolveColorMode, resolveCrmTheme, useAppearanceStore } from '@/stores/appearance.store';
 import { useWorkspaceStore } from '@/stores/workspace.store';
 
 // Structured logs to the server's /logs ingest (SignOz), attributed to the
@@ -39,6 +41,7 @@ export default function App() {
   const system = useColorScheme();
   const saved = useAppearanceStore((s) => s.mode);
   const scheme = resolveColorMode(saved, system);
+  const themeId = resolveCrmTheme(useAppearanceStore((s) => s.colorTheme));
   // Once per cold start: the app loads under the launch video.
   const [launching, setLaunching] = useState(true);
   useAppSession();
@@ -50,18 +53,24 @@ export default function App() {
       'appearance',
     );
   }, []);
+  // Usage analytics: lifecycle, screens and touches (ClickstreamRoot), once the notice is acknowledged.
+  useEffect(() => startProductAnalytics(), []);
 
   return (
     <ErrorBoundary scope="root" route="App">
       <GestureHandlerRootView style={{ flex: 1 }}>
-        <SafeAreaProvider>
-          <TamaguiProvider config={config} defaultTheme={scheme}>
-            <Theme name={scheme}>
-              <AppNavigation dark={scheme === 'dark'} />
-            </Theme>
-          </TamaguiProvider>
-        </SafeAreaProvider>
-        {launching ? <LaunchSplashGate onDone={() => setLaunching(false)} /> : null}
+        <ClickstreamRoot>
+          <SafeAreaProvider>
+            <TamaguiProvider config={config} defaultTheme={scheme}>
+              <Theme name={scheme}>
+                <Theme name={themeId}>
+                  <AppNavigation dark={scheme === 'dark'} themeId={themeId} />
+                </Theme>
+              </Theme>
+            </TamaguiProvider>
+          </SafeAreaProvider>
+          {launching ? <LaunchSplashGate onDone={() => setLaunching(false)} /> : null}
+        </ClickstreamRoot>
       </GestureHandlerRootView>
     </ErrorBoundary>
   );

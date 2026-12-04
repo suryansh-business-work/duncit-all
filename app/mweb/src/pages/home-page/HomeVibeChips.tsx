@@ -3,6 +3,7 @@ import { Box, Chip, Stack } from '@mui/material';
 import AppsRoundedIcon from '@mui/icons-material/AppsRounded';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
 import { renderSuperCategoryMark } from '../../components/app-header/superCategoryIcon';
+import type { CategoryDarkIcons } from '../../hooks/useCategoryDarkIcons';
 import { useTranslation } from '../../i18n/useTranslation';
 import HomeRail from './HomeRail';
 import VibeTab from './VibeTab';
@@ -27,12 +28,16 @@ interface HomeVibeChipsProps {
   onSelect: (id: string) => void;
   /** Admin-managed icon for the leading "All" chip (branding). */
   allIcon?: string | null;
+  /** The dark-mode icons (useCategoryDarkIcons); without them every chip draws its `icon`. */
+  darkIcons?: CategoryDarkIcons;
   /** Optional trailing slot above the chips (Home's filter now sits beside the search bar). */
   action?: ReactNode;
 }
 
-/** The glyph size inside a chip's 24px icon circle. */
-const MARK_SIZE = 16;
+const NO_DARK_ICONS: CategoryDarkIcons = { of: () => undefined, all: () => undefined };
+
+/** A tile's icon: the design standard's 26px mark. */
+const MARK_SIZE = 26;
 /** A sub-category pill's icon circle — smaller, to sit inside the 32px pill. */
 const SUB_CIRCLE = 20;
 const SUB_MARK_SIZE = 14;
@@ -40,7 +45,7 @@ const SUB_MARK_SIZE = 14;
 interface VibeChipProps {
   testId: string;
   label: string;
-  /** Admin-set sub-category icon; the pill stays label-only without one. */
+  /** Admin-set sub-category icon (light or dark, as the caller picked); the pill stays label-only without one. */
   icon?: string | null;
   selected: boolean;
   onClick: () => void;
@@ -90,7 +95,14 @@ function VibeChip({ testId, label, icon, selected, onClick }: Readonly<VibeChipP
 /** The vibe row — top-level categories as icon pills (with a leading "All");
  * the selected category's sub-categories appear as smaller pills directly
  * below. Native twin: HomeVibeChips. */
-export default function HomeVibeChips({ categories, selectedId, onSelect, allIcon, action }: Readonly<HomeVibeChipsProps>) {
+export default function HomeVibeChips({
+  categories,
+  selectedId,
+  onSelect,
+  allIcon,
+  darkIcons = NO_DARK_ICONS,
+  action,
+}: Readonly<HomeVibeChipsProps>) {
   const { t } = useTranslation();
   const hasCategories = categories.length > 0;
   if (!hasCategories && !action) return null;
@@ -98,14 +110,16 @@ export default function HomeVibeChips({ categories, selectedId, onSelect, allIco
   const activeCategory =
     categories.find((c) => c.id === selectedId || c.subs.some((s) => s.id === selectedId)) ?? null;
   const subs = activeCategory?.subs ?? [];
-  const allMark = renderSuperCategoryMark(allIcon, MARK_SIZE) ?? <AppsRoundedIcon sx={{ fontSize: MARK_SIZE }} />;
+  const allMark = renderSuperCategoryMark(darkIcons.all(selectedId === '') ?? allIcon, MARK_SIZE) ?? (
+    <AppsRoundedIcon sx={{ fontSize: MARK_SIZE }} />
+  );
 
   return (
     <Stack spacing={1.25}>
       {action && <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>{action}</Box>}
 
       {hasCategories && (
-        <HomeRail gap={1}>
+        <HomeRail gap={1} arrows={false}>
           <VibeTab
             testId="vibe-chip-all"
             label={t('mweb.home.vibeAll')}
@@ -115,9 +129,9 @@ export default function HomeVibeChips({ categories, selectedId, onSelect, allIco
           />
           {categories.map((category) => {
             const selected = category.id === selectedId || category.subs.some((s) => s.id === selectedId);
-            const mark =
-              renderSuperCategoryMark(category.icon, MARK_SIZE) ??
-              <CategoryOutlinedIcon sx={{ fontSize: MARK_SIZE }} />;
+            const mark = renderSuperCategoryMark(darkIcons.of(category.id, selected) ?? category.icon, MARK_SIZE) ?? (
+              <CategoryOutlinedIcon sx={{ fontSize: MARK_SIZE }} />
+            );
             const chipTestId = `vibe-chip-${category.id}`;
             return (
               <VibeTab
@@ -146,7 +160,7 @@ export default function HomeVibeChips({ categories, selectedId, onSelect, allIco
               key={sub.id}
               testId={`vibe-sub-${sub.id}`}
               label={sub.name}
-              icon={sub.icon}
+              icon={darkIcons.of(sub.id) ?? sub.icon}
               selected={selectedId === sub.id}
               onClick={() => onSelect(selectedId === sub.id ? activeCategory.id : sub.id)}
             />

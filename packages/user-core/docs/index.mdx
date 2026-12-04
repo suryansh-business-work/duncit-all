@@ -192,6 +192,52 @@ everything that has to behave the same on every surface:
 every pod is one screen; native screens are their route names. The taxonomy is
 `PRODUCT_EVENTS` — snake_case names the server accepts without a schema change.
 
+## Clickstream & Behaviour
+
+```ts
+import {
+  CLICKSTREAM_EVENTS, createClickstreamGate, createConfigRefresher, createProductTracker,
+  classifyTouch, createFrustrationDetector, createScrollTracker, createVisibilityTracker, createReplayBuffer,
+} from '@duncit/user-core';
+
+const gate = createClickstreamGate();
+createConfigRefresher({ gate, load: () => fetchClientConfig('mweb', version) }).refresh();
+
+const tracker = createProductTracker({ platform: 'mweb', appVersion, allowed, send, gate, device: deviceFields, storage: localQueueStorage });
+tracker.click({ id: 'book' }, { micro: { x: 0.42, y: 1.8, component_w: 0.9 } });
+tracker.track(CLICKSTREAM_EVENTS.hidden, { element: { id: 'pod-1' }, durationMs: 2_400 });
+```
+
+With a **gate**, the tracker applies the runtime switches of Analytics ›
+Clickstream & Behaviour to every event *before* it is queued: an event whose
+switch is off, on an excluded screen or component, or outside the session
+sample never leaves the device (the server drops it again for old builds).
+Before the first config arrives only the legacy events above are sent; after the
+config expires without a refresh its sensitive features (replay, snapshots,
+recording) read as off. The tracker also numbers events within their session
+(`sequence`), sends `session_started`, stamps `schema_version` and the config
+`version`, adds the surface's `device()` fields, takes the batch size, flush
+interval and queue cap from the config, drops verbose events first when the
+queue is full, keeps the queue across restarts through `storage`, and backs off
+after failed sends.
+
+The pieces are framework-free and timer-injected, so every surface behaves the
+same and every rule is unit-tested here:
+
+| Export | What it decides |
+| --- | --- |
+| `createClickstreamGate` / `createConfigRefresher` | which events, screens and components may be collected; refresh every `refresh_seconds`, doubling retries up to 10 min |
+| `classifyTouch` / `createDoubleTapDetector` | tap, long press, swipe, drag (with direction), double tap from a touch's start and end |
+| `createFrustrationDetector` | rage click (3 presses on one spot in 1 s), repeated click, back-and-forth navigation, excessive back, repeated validation failure |
+| `createVisibilityTracker` | impression (≥ 50 % in view), viewed (≥ 50 % for 1 s), hidden with exposure ms |
+| `createScrollTracker` / `depthOf` | scroll started / ended with depth, maximum depth, speed and direction; first sight of a section |
+| `createReplayBuffer` | replay chunks (DOM on mWeb, UI_STATE on the apps), numbered per session, stopping for good on a refusal |
+| `fnv1a` / `inSample` | deterministic session sampling — the same function as the server's |
+
+Coordinates are normalized: `x` 0–1 across the viewport, `y` in viewport heights
+from the top of the page (apps: of the screen). No value typed into a field, no
+key press and no message text is ever an event field.
+
 ## Surface
 
 ```ts

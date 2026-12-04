@@ -9,7 +9,6 @@ import { CreatePodStepper, type ClubAdminStepperMode } from '@/components/create
 import { useClubAdminPodEditor } from '@/hooks/useClubAdminPodEditor';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
-import { RefreshScrollView } from '@/components/PullToRefresh';
 
 type EditorRoute = RouteProp<RootStackParamList, 'ClubPodEditor' | 'ClubPodEdit'>;
 
@@ -77,25 +76,23 @@ export function ClubPodEditorScreen() {
         </Text>
       ) : null}
       {club && options && mode ? (
-        <RefreshScrollView showsVerticalScrollIndicator={false}>
-          <CreatePodStepper
-            initialValues={editor.initialValues}
-            initialStep={0}
-            initialDraftId={null}
-            clubs={[club]}
-            locations={options.locations ?? []}
-            venues={clubAdminVenueOptions(options.publicVenues ?? [], [], club)}
-            products={options.availablePodProducts ?? []}
-            subCategories={options.subCategories ?? []}
-            hostCategories={[]}
-            viewerUserId={editor.viewerUserId}
-            finance={options.publicFinanceSettings ?? BLANK_FINANCE}
-            onSaveDraft={noDraft}
-            onModerate={editor.moderate}
-            onPublish={noPublish}
-            clubAdmin={mode}
-          />
-        </RefreshScrollView>
+        <CreatePodStepper
+          initialValues={editor.initialValues}
+          initialStep={0}
+          initialDraftId={null}
+          clubs={[club]}
+          locations={options.locations ?? []}
+          venues={clubAdminVenueOptions(options.publicVenues ?? [], [], club)}
+          products={options.availablePodProducts ?? []}
+          subCategories={options.subCategories ?? []}
+          hostCategories={[]}
+          viewerUserId={editor.viewerUserId}
+          finance={options.publicFinanceSettings ?? BLANK_FINANCE}
+          onSaveDraft={noDraft}
+          onModerate={editor.moderate}
+          onPublish={noPublish}
+          clubAdmin={mode}
+        />
       ) : null}
     </StackScreen>
   );

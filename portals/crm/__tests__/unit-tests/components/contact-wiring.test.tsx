@@ -22,6 +22,8 @@ const CALL_SETUP = {
         recording_enabled: true,
         live_transcription: true,
         can_configure: false,
+        provider: null,
+        providers: [],
       },
     },
   },

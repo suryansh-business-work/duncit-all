@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Spinner, Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { FieldLabel } from '@/components/Field';
@@ -27,7 +28,7 @@ function HostChip({
       onPress={onRemove}
       alignItems="center"
       gap={4}
-      minHeight={32}
+      minHeight={layout.chipHeight}
       paddingHorizontal={12}
       borderRadius={999}
       backgroundColor="$primary"
@@ -78,6 +79,8 @@ export function AssignHostsField({ hosts, onChange, search }: Readonly<Props>) {
   }, [term, search]);
 
   const chosen = new Set(hosts.map((host) => host.user_id));
+  // An emptied box hides the last matches at once, not after the debounce.
+  const shown = query.trim() ? results : [];
   const add = (host: PodHostOption) => {
     onChange([...hosts, host]);
     setQuery('');
@@ -92,7 +95,7 @@ export function AssignHostsField({ hosts, onChange, search }: Readonly<Props>) {
         {t('clubAdmin.editor.hostNote')}
       </Text>
       {hosts.length > 0 ? (
-        <XStack gap={6} flexWrap="wrap">
+        <XStack gap={layout.chipGap} flexWrap="wrap">
           {hosts.map((host) => (
             <HostChip
               key={host.user_id}
@@ -123,7 +126,7 @@ export function AssignHostsField({ hosts, onChange, search }: Readonly<Props>) {
           color="$primary"
         />
       ) : null}
-      {results
+      {shown
         .filter((host) => !chosen.has(host.user_id))
         .map((host) => (
           <XStack

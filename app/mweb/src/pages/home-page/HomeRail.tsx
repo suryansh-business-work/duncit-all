@@ -7,6 +7,8 @@ interface Props {
   gap?: number;
   /** Optional root test id — each caller names its own rail. */
   testId?: string;
+  /** The arrow buttons; off for the category tiles, where one would cover a tile. Default on. */
+  arrows?: boolean;
 }
 
 /**
@@ -18,9 +20,9 @@ interface Props {
  * mouse/trackpad users; touch keeps swiping as before. Native twin: each
  * rail's `ScrollRail` in app/mobile-app/src/components/ScrollRail.
  */
-export default function HomeRail({ children, gap = 1.5, testId }: Readonly<Props>) {
+export default function HomeRail({ children, gap = 1.5, testId, arrows = true }: Readonly<Props>) {
   return (
-    <ScrollRail gap={gap} testId={testId} bleed>
+    <ScrollRail gap={gap} testId={testId} bleed arrows={arrows}>
       {children}
     </ScrollRail>
   );

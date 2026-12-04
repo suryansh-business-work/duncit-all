@@ -47,6 +47,13 @@ export const COMMUNICATION_LOGS = gql`
         transcript
         transcript_status
         from_number
+        call_provider
+        cost_amount
+        cost_currency
+        billed_seconds
+        hangup_cause
+        ai_engine
+        ai_model
         transcript_segments { seq speaker text at }
         summary { ${SUMMARY_FIELDS} }
         created_by
@@ -95,6 +102,15 @@ export interface CommunicationLogItem {
   transcript: string | null;
   transcript_status: 'NONE' | 'PENDING' | 'READY' | 'FAILED';
   from_number?: string | null;
+  /** TWILIO or VOBIZ for a portal or AI call; null for emails and SIM calls. */
+  call_provider?: string | null;
+  cost_amount?: number | null;
+  cost_currency?: string | null;
+  billed_seconds?: number | null;
+  hangup_cause?: string | null;
+  /** REALTIME for a streamed (Vobiz) AI call. */
+  ai_engine?: string | null;
+  ai_model?: string | null;
   transcript_segments?: Pick<CommsTranscriptSegment, 'seq' | 'speaker' | 'text' | 'at'>[];
   summary?: CallLogSummary | null;
   created_by: string | null;

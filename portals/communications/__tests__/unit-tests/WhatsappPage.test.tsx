@@ -22,6 +22,10 @@ vi.mock('../../src/pages/whatsapp-page/useWaCampaignActions', () => ({
 vi.mock('../../src/pages/whatsapp-page/wa-dashboard', () => ({
   default: () => <div>tab:dashboard</div>,
 }));
+// The hub tabs have their own suites (WaHubActivity / WaHubGroups / WaHubAccounts).
+vi.mock('../../src/pages/whatsapp-page/wa-hub/activity', () => ({ default: () => <div>tab:activity</div> }));
+vi.mock('@duncit/whatsapp-groups', () => ({ WhatsappGroupsPanel: () => <div>tab:groups</div> }));
+vi.mock('../../src/pages/whatsapp-page/wa-hub/accounts', () => ({ default: () => <div>tab:accounts</div> }));
 vi.mock('../../src/pages/whatsapp-page/wa-automation', () => ({
   default: () => <div>tab:automation</div>,
 }));
@@ -159,6 +163,11 @@ beforeEach(() => {
 });
 
 describe('WhatsappCampaignsPage', () => {
+  it.each(['activity', 'groups', 'accounts'])('opens the %s tab from the address', (tab) => {
+    mount(tab);
+    expect(screen.getByText(`tab:${tab}`)).toBeInTheDocument();
+  });
+
   it('opens on the dashboard', () => {
     mount();
     expect(screen.getByText('tab:dashboard')).toBeInTheDocument();

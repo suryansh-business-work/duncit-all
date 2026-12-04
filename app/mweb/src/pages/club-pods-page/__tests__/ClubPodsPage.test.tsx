@@ -82,6 +82,13 @@ describe('ClubPodsPage', () => {
     expect(screen.getByTestId('change-dialog')).toBeInTheDocument();
   });
 
+  it('opens the club’s WhatsApp automation from beside its pods, as the Partners console does', () => {
+    renderPage();
+    const link = screen.getByTestId('club-pods-whatsapp');
+    expect(link).toHaveAttribute('href', '/clubs/c1/whatsapp');
+    expect(link).toHaveTextContent(fallbackT('directory.clubs.tabWhatsapp'));
+  });
+
   it('falls back to the generic title for an unknown club and shows a lookup error', () => {
     h.useQuery.mockReturnValue({ data: { myAdminClubs: [] }, error: { message: 'Lookup failed' } });
     renderPage();

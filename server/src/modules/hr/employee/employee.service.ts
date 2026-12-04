@@ -3,7 +3,7 @@
  * the forms need and the dashboard counts. Every read is HR-only (the
  * resolver gates it); the slices other consoles may see live in jobIndex.
  */
-import { Types } from 'mongoose';
+import { Types, type HydratedDocument } from 'mongoose';
 import { escapedSearchRegex, runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { UserModel } from '@modules/access/user/user.model';
 import { consoleUrl } from '@modules/platform/portalMode/portalMode.links';
@@ -78,11 +78,13 @@ export async function employeeRow(doc: IHrEmployee) {
 
 export const employeeService = {
   async table(query: TableQueryInput | undefined) {
-    const page = await runTableQuery<IHrEmployee>(HrEmployeeModel, {}, query, HR_EMPLOYEE_TABLE_CONFIG, {
+    const page = await runTableQuery<HydratedDocument<IHrEmployee>>(HrEmployeeModel, {}, query, HR_EMPLOYEE_TABLE_CONFIG, {
       projection: { bank: 0, client_request_id: 0 },
     });
-    const managers = await managersOf(page.docs);
-    return { rows: page.docs.map((doc) => toEmployee(doc, managers)), total: page.total, page: page.page, page_size: page.page_size };
+    // runTableQuery hands back hydrated documents; toEmployee spreads `personal`/`job`, which needs plain objects.
+    const docs = page.docs.map((doc) => doc.toObject<IHrEmployee>());
+    const managers = await managersOf(docs);
+    return { rows: docs.map((doc) => toEmployee(doc, managers)), total: page.total, page: page.page, page_size: page.page_size };
   },
 
   /** Everything the profile page shows, in one round trip. */

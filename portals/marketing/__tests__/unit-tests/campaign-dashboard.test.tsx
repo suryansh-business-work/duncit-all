@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { Link } from 'react-router';
 import type { MockedResponse } from '@apollo/client/testing';
 import { renderCampaigns, settled, whereabouts } from '../campaign-testkit';
 import { campaignDashboardMock, makeCampaign, makeCampaignDashboard, makeCampaignStats, makeChannelFigures, makeFigures, makePostCampaign, makePostsDashboard } from '../mocks';
@@ -64,6 +65,26 @@ describe('the campaigns dashboard', () => {
     expect(Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)).toBe(7);
     // Networks mean nothing here: a campaign has a channel.
     expect(screen.queryByTestId('analytics-networks')).not.toBeInTheDocument();
+  });
+
+  it('asks once for each window the address moves to, even while the move is in flight', async () => {
+    const onRequest = vi.fn();
+    const mocks = Array.from({ length: 8 }, () => campaignDashboardMock(undefined, { onRequest }));
+    renderCampaigns(
+      <>
+        <Link to="/campaigns?from=2026-11-08&to=2026-11-14">Next window</Link>
+        <CampaignDashboardPage />
+      </>,
+      { mocks, entry: '/campaigns?from=2026-11-01&to=2026-11-07' },
+    );
+    await card('top');
+    // Outside `act`, as a browser does it: the move is free to interleave with the answers.
+    const env = globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean };
+    env.IS_REACT_ACT_ENVIRONMENT = false;
+    screen.getByRole('link', { name: 'Next window' }).click();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    env.IS_REACT_ACT_ENVIRONMENT = true;
+    expect(onRequest.mock.calls.map(([vars]) => (vars as { from: string }).from)).toEqual(['2026-10-31T18:30:00.000Z', '2026-11-07T18:30:00.000Z']);
   });
 
   it('shows the figures against the window before, what they cost among them', async () => {

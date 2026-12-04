@@ -38,7 +38,7 @@ export const EXPORT_FORMATS = ['TXT', 'TIMESTAMPED', 'WORDS', 'JSON', ...SUBTITL
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
 /** Where the sound is. Never a free address: each kind names something this server already holds or trusts. */
-export const MEDIA_REF_KINDS = ['UPLOAD', 'MEDIA_URL', 'TWILIO', 'INTEL', 'DRIVE', 'OPENWA'] as const;
+export const MEDIA_REF_KINDS = ['UPLOAD', 'MEDIA_URL', 'TWILIO', 'INTEL', 'DRIVE', 'OPENWA', 'PRIVATE_FILE'] as const;
 export type MediaRefKind = (typeof MEDIA_REF_KINDS)[number];
 
 /** Why a job failed, as the portal and an AI client read it. */

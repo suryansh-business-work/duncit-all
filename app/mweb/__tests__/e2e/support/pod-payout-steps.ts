@@ -286,9 +286,10 @@ export function scanTicket(code: string): void {
  * the bill itself, and "on top of the slot price".
  */
 export function completePodWithVenueBill(podId: string, stamp: string): void {
-  cy.interceptOperation('MyHostedPods');
-  cy.visitApp('/host/manage');
-  cy.wait('@MyHostedPods');
+  // Complete Pod opens once the pod is over, so it is on Your Pods › Past.
+  cy.interceptOperation('MwebHostPodsPage');
+  cy.visitApp('/host/pods?selectedtab=past');
+  cy.wait('@MwebHostPodsPage');
   cy.byTestId(`host-pod-row-${podId}`).scrollIntoView();
   answerConsent();
   cy.byTestId(`host-pod-actions-${podId}`).click();

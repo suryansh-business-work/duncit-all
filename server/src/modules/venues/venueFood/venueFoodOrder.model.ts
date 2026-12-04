@@ -187,6 +187,8 @@ const venueFoodOrderSchema = new Schema<IVenueFoodOrder>(
 
 // The venue's order board, newest first.
 venueFoodOrderSchema.index({ venue_id: 1, created_at: -1 });
+// A staff screen (venueKitchen.board), polled every few seconds: the paid orders still with the kitchen, oldest first.
+venueFoodOrderSchema.index({ venue_id: 1, payment_status: 1, status: 1, created_at: 1 }, { name: 'venue_kitchen_board' });
 // One order per checkout attempt — the database, not a read-then-write, is what refuses the duplicate.
 venueFoodOrderSchema.index({ venue_id: 1, client_key: 1 }, { unique: true });
 // "Your Food Orders": a signed-in member's own orders, newest first.

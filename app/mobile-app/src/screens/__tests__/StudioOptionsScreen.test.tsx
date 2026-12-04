@@ -1,9 +1,8 @@
 import { Linking } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
-import { partnerPortalUrl } from '@duncit/onboarding';
-import { STUDIO_OPTION_LIST } from '@duncit/utils';
+import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS } from '@duncit/utils';
 
-import { useFeatureFlag } from '@/hooks/useFeatureFlag';
+import { useFeatureFlag, usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useMe } from '@/hooks/useMe';
 import { useMyVenues } from '@/hooks/useMyVenues';
 import {
@@ -17,7 +16,9 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
 const mockReplace = jest.fn();
+let mockRouteParams: { search?: string } | undefined;
 jest.mock('@react-navigation/native', () => ({
+  useRoute: () => ({ params: mockRouteParams }),
   useNavigation: () => ({
     canGoBack: () => true,
     navigate: mockNavigate,
@@ -26,11 +27,21 @@ jest.mock('@react-navigation/native', () => ({
   }),
 }));
 jest.mock('@/hooks/useMe', () => ({ useMe: jest.fn() }));
-jest.mock('@/hooks/useFeatureFlag', () => ({ useFeatureFlag: jest.fn() }));
+// The app-wide flag list is still loading here, so it hides no option; the Auto Pods flag is
+// driven per test through useFeatureFlag.
+jest.mock('@/hooks/useFeatureFlag', () => ({
+  useFeatureFlag: jest.fn(),
+  usePublicFeatureFlags: jest.fn(() => undefined),
+}));
 jest.mock('@/hooks/useMyVenues', () => ({ useMyVenues: jest.fn() }));
+// The red counts read the server; these screens are about the menu, so the reads never answer.
+jest.mock('@/services/graphql.client', () => ({
+  graphqlRequest: jest.fn(() => new Promise(() => undefined)),
+}));
 
 const mockedMe = useMe as jest.Mock;
 const mockedFlag = useFeatureFlag as jest.Mock;
+const mockedAppFlags = usePublicFeatureFlags as jest.Mock;
 const mockedVenues = useMyVenues as jest.Mock;
 
 const HALL = { id: 'v1', venue_name: 'Hall', city: 'Pune', status: 'APPROVED' };
@@ -64,7 +75,9 @@ const flagsOff = (...off: string[]) =>
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockRouteParams = undefined;
   mockedFlag.mockReturnValue(true);
+  mockedAppFlags.mockReturnValue(undefined);
   mockedVenues.mockReturnValue(venuesState());
   useStudioModeStore.setState({ mode: 'USER' });
 });
@@ -81,14 +94,16 @@ describe('Studio Options screens', () => {
     signedIn([...roles]);
     renderWithProviders(<Screen />);
     const rendered = screen
-      .getAllByTestId(/^studio-option-(?!.*-external$)[a-z-]+$/)
-      .map((row) => row.props.testID);
-    expect(rendered).toEqual(
-      // Console-only options (the Partner portal's venue setup pages) are not listed in the app.
-      STUDIO_OPTION_LIST[mode]
-        .filter((option) => !option.consoleOnly)
-        .map((option) => `studio-option-${option.key}`),
-    );
+      .getAllByTestId(/^studio-option-[a-z-]+$/)
+      .map((row) => row.props.testID)
+      .filter((id: string) => !/-(external|info|count)$/.test(id));
+    expect(rendered).toEqual([
+      // Every option, in group order: one with no screen here opens the Partner app.
+      ...STUDIO_OPTION_LIST[mode].map((option) => `studio-option-${option.key}`),
+      ...STUDIO_SHARED_SECTIONS.flatMap((section) =>
+        section.items.map((item) => `studio-option-${item.key}`),
+      ),
+    ]);
   });
 
   it('lists every Venue option with its hint and opens the chosen screen', () => {
@@ -137,21 +152,18 @@ describe('Studio Options screens', () => {
     expect(screen.queryByTestId('selected-venue-empty')).toBeNull();
   });
 
-  it('opens a Brand option the app has no screen for in the Partner app', () => {
+  it('opens Your Brands on the app’s own brand screen, not in the Partner app', () => {
     signedIn(['ECOMM_MANAGER']);
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
     renderWithProviders(<BrandOptionsScreen />);
 
     expect(screen.getByTestId('brand-options-screen-title')).toHaveTextContent('Brand Options');
-    expect(screen.getByTestId('studio-option-brands-external')).toHaveTextContent(
-      'Opens in the Partner app',
-    );
-    // The brand dashboard is an app screen, so it carries no such marker.
-    expect(screen.queryByTestId('studio-option-dashboard-external')).toBeNull();
+    // The brand list is an app screen now, so it carries no "Opens in the Partner app" marker.
+    expect(screen.queryByTestId('studio-option-brands-external')).toBeNull();
 
     fireEvent.press(screen.getByTestId('studio-option-brands'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand'));
-    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(mockNavigate).toHaveBeenCalledWith('BrandList');
+    expect(open).not.toHaveBeenCalled();
     open.mockRestore();
   });
 
@@ -265,5 +277,84 @@ describe('Studio Options screens', () => {
     fireEvent.press(screen.getByTestId('studio-email-gate-dialog-confirm'));
     expect(mockNavigate).toHaveBeenCalledWith('Profile', { verifyEmail: true });
     expect(mockReplace).not.toHaveBeenCalled();
+  });
+});
+
+describe('Studio menu groups, search and info', () => {
+  it('heads each group as the Partner sidebar does, and folds a group away on tap', () => {
+    signedIn(['VENUE_OWNER']);
+    renderWithProviders(<VenueOptionsScreen />);
+    expect(screen.getByTestId('studio-group-food-toggle')).toHaveTextContent(/Food/);
+    expect(screen.getByTestId('studio-group-help-toggle')).toHaveTextContent(/Help/);
+    expect(screen.getByTestId('studio-option-food-menu')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('studio-group-food-toggle'));
+    expect(screen.queryByTestId('studio-option-food-menu')).toBeNull();
+  });
+
+  it('opens Price Rules on its app screen, and leaves it out while its app flag is off', () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    signedIn(['VENUE_OWNER']);
+    const { unmount } = renderWithProviders(<VenueOptionsScreen />);
+    fireEvent.press(screen.getByTestId('studio-option-price-rules'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenuePriceRules');
+    expect(open).not.toHaveBeenCalled();
+    open.mockRestore();
+    unmount();
+
+    // The server switches the app's Price Rules screen off: the option goes, the rest stay.
+    mockedAppFlags.mockReturnValue([{ key: 'app_studio_venue_price_rules', enabled: false }]);
+    renderWithProviders(<VenueOptionsScreen />);
+    expect(screen.queryByTestId('studio-option-price-rules')).toBeNull();
+    expect(screen.getByTestId('studio-option-fees')).toBeOnTheScreen();
+  });
+
+  it('leaves out an option whose Studio flag a staff console switched off, as the Partner app does', () => {
+    signedIn(['VENUE_OWNER']);
+    mockedAppFlags.mockReturnValue([{ key: 'studio_venue_fees', enabled: false }]);
+    renderWithProviders(<VenueOptionsScreen />);
+    expect(screen.queryByTestId('studio-option-fees')).toBeNull();
+    expect(screen.getByTestId('studio-option-price-rules')).toBeOnTheScreen();
+  });
+
+  it('explains an option in a sheet from its info button', () => {
+    signedIn(['HOST']);
+    renderWithProviders(<HostOptionsScreen />);
+    fireEvent.press(screen.getByTestId('studio-option-drafts-info'));
+    expect(screen.getByTestId('studio-info-sheet')).toHaveTextContent(
+      /Pods you started but did not publish/,
+    );
+  });
+
+  it('puts the focus in the search box when the header search icon opened it', () => {
+    signedIn(['HOST']);
+    mockRouteParams = { search: '1' };
+    renderWithProviders(<HostOptionsScreen />);
+    expect(screen.getByTestId('studio-search')).toHaveProp('autoFocus', true);
+  });
+
+  it('leaves the focus alone when the Studio is opened any other way', () => {
+    signedIn(['HOST']);
+    renderWithProviders(<HostOptionsScreen />);
+    expect(screen.getByTestId('studio-search')).toHaveProp('autoFocus', false);
+  });
+
+  it('searches every studio held by synonym, naming each result’s studio, and switches studio to open it', () => {
+    signedIn(['HOST', 'VENUE_OWNER']);
+    renderWithProviders(<HostOptionsScreen />);
+    fireEvent.changeText(screen.getByTestId('studio-search'), 'dishes');
+    expect(screen.getByTestId('studio-group-results')).toHaveTextContent(/Food Menu · Venue/);
+    expect(screen.queryByTestId('studio-group-pods')).toBeNull();
+    fireEvent.press(screen.getByTestId('studio-option-food-menu'));
+    expect(useStudioModeStore.getState().mode).toBe('VENUE');
+    expect(mockNavigate).toHaveBeenCalledWith('VenueFoodMenu');
+  });
+
+  it('says so when nothing matches', () => {
+    signedIn(['HOST']);
+    renderWithProviders(<HostOptionsScreen />);
+    fireEvent.changeText(screen.getByTestId('studio-search'), 'zzzz');
+    expect(screen.getByTestId('studio-search-empty')).toHaveTextContent('Nothing matches “zzzz”');
+    fireEvent.press(screen.getByTestId('studio-search-clear'));
+    expect(screen.queryByTestId('studio-search-empty')).toBeNull();
   });
 });

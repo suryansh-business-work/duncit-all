@@ -1,7 +1,8 @@
 import { STUDIO_OPTIONS_ENTRY } from '@duncit/utils';
+import { NATIVE_FALLBACK_FLAT } from '@/i18n/fallback';
 
 import {
-  STUDIO_LABEL,
+  STUDIO_LABEL_KEY,
   STUDIO_ROUTE,
   availableModes,
   resolveMode,
@@ -74,10 +75,16 @@ describe('studio-mode', () => {
     expect(studioSwitchRoute('USER', counts)).toBe('Home');
   });
 
-  it('exposes labels for every mode', () => {
-    expect(STUDIO_LABEL.HOST).toBe('Host Studio');
-    expect(STUDIO_LABEL.VENUE).toBe('Venue Studio');
-    expect(STUDIO_LABEL.ECOMM).toBe('ecomm');
-    expect(STUDIO_LABEL.USER).toBe('User');
+  it('names every mode with a translation key — the same words mWeb shows', () => {
+    expect(STUDIO_LABEL_KEY).toEqual({
+      USER: 'mweb.studioMode.user',
+      HOST: 'mweb.studioMode.host',
+      VENUE: 'mweb.studioMode.venue',
+      ECOMM: 'mweb.studioMode.ecomm',
+      CLUB: 'mweb.studioMode.club',
+    });
+    const words = NATIVE_FALLBACK_FLAT;
+    expect(words[STUDIO_LABEL_KEY.HOST]).toBe('Host Studio');
+    expect(words[STUDIO_LABEL_KEY.ECOMM]).toBe('Brand Studio');
   });
 });

@@ -12,8 +12,9 @@ vi.mock('@apollo/client/react', () => ({
   useQuery: vi.fn(),
 }));
 vi.mock('@duncit/utils', async (orig) => ({
-  // The real reader: the page asks it whether a failed sign-in wants the authenticator step.
-  firstGraphQLError: (await orig<typeof import('@duncit/utils')>()).firstGraphQLError,
+  // The real module (firstGraphQLError decides the authenticator step, and
+  // @duncit/forms reads its limits at import), with only the error text stubbed.
+  ...(await orig<typeof import('@duncit/utils')>()),
   parseApiError: (e: { message?: string }) => `DEF:${e?.message ?? ''}`,
 }));
 

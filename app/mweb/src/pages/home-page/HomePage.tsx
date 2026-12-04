@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router';
 import { Alert, Box, Fab, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { PriceFilter, DateFilter, SortBy } from './queries';
-import FilterMenu from './FilterMenu';
-import HomeSearch from './HomeSearch';
+import HomeSearchRow from './HomeSearchRow';
+import { useHostCtaImage } from './useHostCtaImage';
 import HomeSkeleton from './HomeSkeleton';
 import HomeStatusRail from './HomeStatusRail';
 import HomeEmptyState from './HomeEmptyState';
@@ -18,8 +18,9 @@ import EarnHomeCard from './EarnHomeCard';
 import PreviousPodsRail from './PreviousPodsRail';
 import SomethingForYouRail from './SomethingForYouRail';
 import AdSlot from '../../components/ads/AdSlot';
-import { useSavedPodHearts } from '../../hooks/useSavedPodHearts';
 import { useHomeData } from './useHomeData';
+import { UI } from '../../components/ui-standard';
+import { useCategoryDarkIcons } from '../../hooks/useCategoryDarkIcons';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface HomePageProps {
@@ -70,7 +71,8 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
     sortBy,
   });
 
-  const saved = useSavedPodHearts();
+  const darkIcons = useCategoryDarkIcons();
+  const hostImage = useHostCtaImage();
 
   if (categoryId && !categoryChips.some((c: any) => c.id === categoryId)) {
     setCategoryId('');
@@ -84,41 +86,27 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   // A chip/filter narrows the rails; the full-list pages are unfiltered, so
   // the See-all cards drop their count + jump-to-index while one is active.
   const railsFiltered = Boolean(categoryId) || priceFilter !== 'ALL' || dateFilter !== 'ALL';
-  const savedOf = saved.signedIn ? saved.isSaved : undefined;
-  const savingOf = saved.signedIn ? saved.isSaving : undefined;
-  const onToggleSave = saved.signedIn ? saved.toggle : undefined;
 
   // One 16px gutter for the whole page (native's paddingHorizontal: 16); the
-  // rails bleed out of it to the screen edges. 24px between sections.
+  // rails bleed out of it to the screen edges. The top group (search, stories,
+  // tiles, the two feature cards) sits 12px apart; sections 20px apart — the
+  // design standard's grid, the same as native.
   return (
     <Stack
       data-testid="home-screen"
-      spacing={3}
-      sx={{ pt: 0.25, mx: { xs: -1.25, sm: -2 }, px: 2, minHeight: '100%' }}
+      spacing={UI.sectionGap}
+      // The photo header ends at the tabs, so Home sits one inner gap (12px, the
+      // mockup's gap to the search bar) under them: the scroll area's own 16px
+      // top padding, less 4px.
+      sx={{ mt: UI.innerGap - UI.gutter, mx: { xs: -1.25, sm: -2 }, px: UI.gutter, minHeight: '100%' }}
     >
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
-        <Box data-tour="home-search" sx={{ flex: 1, minWidth: 0 }}>
-          <HomeSearch locationId={locationId} zoneName={zoneName} disabled={noContent} />
-        </Box>
-        <Box data-tour="home-filters" component="span" sx={{ display: 'inline-flex' }}>
-          <FilterMenu
-            round
-            open={filtersOpen}
-            onOpenChange={setFiltersOpen}
-            categoryChips={categoryChips}
-            categoryId={categoryId}
-            setCategoryId={setCategoryId}
-            priceFilter={priceFilter}
-            setPriceFilter={setPriceFilter}
-            dateFilter={dateFilter}
-            setDateFilter={setDateFilter}
-            sortBy={sortBy}
-            setSortBy={setSortBy}
-            locationId={locationId}
-            disabled={noContent}
-          />
-        </Box>
-      </Stack>
+      <Stack spacing={UI.innerGap}>
+      <HomeSearchRow
+        locationId={locationId}
+        zoneName={zoneName}
+        disabled={noContent}
+        filter={{ open: filtersOpen, onOpenChange: setFiltersOpen, categoryChips, categoryId, setCategoryId, priceFilter, setPriceFilter, dateFilter, setDateFilter, sortBy, setSortBy }}
+      />
       <HomeStatusRail
         me={me ? { ...me, my_stories: myStories } : me}
         branding={branding}
@@ -133,28 +121,29 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
           selectedId={categoryId}
           onSelect={setCategoryId}
           allIcon={branding?.home_all_vibe_icon_url}
+          darkIcons={darkIcons}
         />
       </Box>
+      <HostCtaBanner
+        isHost={isHost}
+        imageUrl={hostImage}
+        onCreatePod={() => navigate('/create-pod')}
+        onBecomeHost={() => navigate('/earn')}
+      />
       <HomeNearbySection
+        placeLabel={[zoneName, locations.find((l: { id: string; location_name?: string }) => l.id === locationId)?.location_name].filter(Boolean).join(', ')}
         pods={featuredPods}
         totalCount={totalPods}
         filtered={railsFiltered}
         categoryLabelOf={categoryLabelOf}
-        savedOf={savedOf}
-        savingOf={savingOf}
-        onToggleSave={onToggleSave}
       />
+      </Stack>
       <OngoingPodsRail pods={ongoingPods} hostNameOf={hostNameOf} />
-      <HostCtaBanner
-        isHost={isHost}
-        onCreatePod={() => navigate('/create-pod')}
-        onBecomeHost={() => navigate('/earn')}
-      />
       <ClubRecommendationRow clubs={clubs} locations={locations} />
       {clubs.length === 0 ? (
         <HomeEmptyState />
       ) : (
-        <Stack spacing={3} data-tour="home-clubs">
+        <Stack spacing={UI.sectionGap} data-tour="home-clubs">
           {clubs.map((club: any) => (
             <ClubSection
               key={club.id}
@@ -162,9 +151,6 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
               clubPods={podsByClub.get(club.id) ?? []}
               hostNameOf={hostNameOf}
               categoryLabelOf={categoryLabelOf}
-              savedOf={savedOf}
-              savingOf={savingOf}
-              onToggleSave={onToggleSave}
             />
           ))}
         </Stack>

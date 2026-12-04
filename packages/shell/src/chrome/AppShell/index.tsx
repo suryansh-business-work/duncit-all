@@ -4,6 +4,7 @@ import { Box } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import { Loader, useRouteFocus } from '@duncit/ui';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useRouteScrollTop } from '../../hooks/useRouteScrollTop';
 import { localizeNav, localizeSearchItems } from '../../i18n/localize-nav';
 import { AppHeader } from '../AppHeader';
 import { StaffChatPanel } from '../../staff-chat';
@@ -27,6 +28,7 @@ export function AppShell({
   config,
   nav,
   searchItems,
+  rankSearch,
   user,
   onLogout,
   profileTo,
@@ -68,6 +70,7 @@ export function AppShell({
   const features = usePortalAppFeatures(config.key);
   const mainRef = useRef<HTMLElement>(null);
   useRouteFocus(mainRef);
+  useRouteScrollTop(mainRef);
   // Read ONCE. `roles` is nullable on the session and not on the chat panel's
   // prop, and narrowing it twice would be a second branch saying the same thing
   // — one nobody can reach, because `showChat` below already implies a
@@ -131,6 +134,7 @@ export function AppShell({
                   name={config.name}
                   nav={localizedNav}
                   searchItems={localizedSearch}
+                  rankSearch={rankSearch}
                   user={user}
                   profileTo={profileTo}
                   onLogout={onLogout}

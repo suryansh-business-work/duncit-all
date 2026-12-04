@@ -58,6 +58,8 @@ const SEED_SYSTEMS: SeedSystem[] = [
   { surface: 'PORTAL', app: 'intel', label: 'Duncit Intel' },
   { surface: 'PORTAL', app: 'uploads', label: 'Uploads Portal' },
   { surface: 'PORTAL', app: 'workflows', label: 'Workflows Portal' },
+  { surface: 'PORTAL', app: 'agents', label: 'Agents Portal' },
+  { surface: 'PORTAL', app: 'engagement', label: 'Engagement Portal' },
   { surface: 'PORTAL', app: 'tech', label: 'Tech Portal' },
   { surface: 'PORTAL', app: 'website-app', label: 'Website Portal' },
   { surface: 'MWEB', app: 'mweb', label: 'mWeb' },
@@ -222,6 +224,24 @@ const SEED_RULES = [
     window_seconds: 300,
     block_seconds: 300,
     message: 'Too many attempts. Please wait a few minutes before trying again.',
+  },
+  {
+    // Its own rule for the same reason as the venue food ones above.
+    name: 'Venue staff screen sign-in',
+    description:
+      'A venue staff screen (the kitchen TV link) signs in with an e-mail and a password the owner set — no Duncit account and no captcha — which makes it the place a script would guess passwords. A kitchen signs its screens in a few times a day, and the whole staff often shares the Wi-Fi of the venue.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operations: ['signInVenueKitchen'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 10,
+    window_seconds: 300,
+    block_seconds: 900,
+    message: 'Too many sign-in attempts. Please wait a few minutes before trying again.',
   },
   {
     // Its own rule for the same reason as the venue food ones above.

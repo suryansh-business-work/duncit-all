@@ -25,14 +25,66 @@ export const PRODUCT_EVENTS = {
 
 export type ProductEventName = (typeof PRODUCT_EVENTS)[keyof typeof PRODUCT_EVENTS];
 
-/** Where the app is running: the native app on iOS or Android, its web build, or mWeb. */
-export type ProductPlatform = 'ios' | 'android' | 'web' | 'mweb';
+/** Where the app is running: the member app on iOS or Android, its web build, mWeb, or the Duncit CRM app. */
+export type ProductPlatform = 'ios' | 'android' | 'web' | 'mweb' | 'crm_android' | 'crm_ios';
 
 /** A session ends after this long without any activity — the industry default, so numbers compare. */
 export const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
 
+/**
+ * The micro-level fields an event may carry (Clickstream & Behaviour). All
+ * optional: a field is sent only when the surface knows it. `x` is 0–1 across
+ * the viewport; `y` is in viewport heights from the top of the page or screen.
+ */
+export interface ClickstreamMicroFields {
+  schema_version: number;
+  sequence: number;
+  config_version: number;
+  correlation_id: string;
+  build_number: string;
+  device_model: string;
+  browser: string;
+  screen_w: number;
+  screen_h: number;
+  viewport_w: number;
+  viewport_h: number;
+  pixel_ratio: number;
+  orientation: 'portrait' | 'landscape';
+  layout_version: string;
+  parent_component_id: string;
+  component_position: number;
+  component_x: number;
+  component_y: number;
+  component_w: number;
+  component_h: number;
+  x: number;
+  y: number;
+  scroll_container: string;
+  scroll_y: number;
+  scroll_depth: number;
+  max_scroll_depth: number;
+  scroll_velocity: number;
+  scroll_direction: 'up' | 'down' | 'left' | 'right';
+  visibility_pct: number;
+  entity_type: string;
+  entity_id: string;
+  list_position: number;
+  campaign_id: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  nav_source: string;
+  flag_context: string;
+  action_status: 'success' | 'failure' | 'cancelled' | 'pending';
+  error_code: string;
+  error_message: string;
+  network_type: 'wifi' | 'cellular' | 'ethernet' | 'offline' | 'unknown';
+}
+
+export type ClickstreamMicro = Partial<ClickstreamMicroFields>;
+
 /** What the server stores per event (its `AppEventInput`). */
-export interface ProductEventPayload {
+export interface ProductEventPayload extends ClickstreamMicro {
   event_name: string;
   client_event_id: string;
   session_id: string;

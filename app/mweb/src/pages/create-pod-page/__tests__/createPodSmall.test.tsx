@@ -125,7 +125,7 @@ describe('useCreatePodPublish', () => {
 
   it('sends the host to Host Management once the pod is live and needs no challenge', async () => {
     await publishWith({ id: 'pod2', venue_approval_status: 'APPROVED' });
-    expect(screen.getByTestId('where')).toHaveTextContent('/host/manage');
+    expect(screen.getByTestId('where')).toHaveTextContent('/host/pods');
     // The published draft's URL is replaced, so Back cannot reopen it empty.
     expect(screen.getByTestId('where')).toHaveAttribute('data-nav', 'REPLACE');
   });
@@ -137,7 +137,7 @@ describe('useCreatePodPublish', () => {
 
   it('keeps the host on Host Management when challenges are optional or have no template', async () => {
     await publishWith({ id: 'pod6', venue_approval_status: 'APPROVED' }, { enabled: true, require_challenge: true, templates: [] });
-    expect(screen.getByTestId('where')).toHaveTextContent('/host/manage');
+    expect(screen.getByTestId('where')).toHaveTextContent('/host/pods');
   });
 
   it('fails the publish when the server returns no pod', async () => {
@@ -149,7 +149,7 @@ describe('useCreatePodPublish', () => {
   it('never blocks a publish when the challenge setup cannot be read, and logs it', async () => {
     await publishWith({ id: 'pod3', venue_approval_status: 'APPROVED' }, new Error('offline'));
     expect(h.warn).toHaveBeenCalledWith('create-pod', 'challengeSetup', expect.objectContaining({ error: expect.any(Error) }));
-    expect(screen.getByTestId('where')).toHaveTextContent('/host/manage');
+    expect(screen.getByTestId('where')).toHaveTextContent('/host/pods');
   });
 
   it('treats a missing setup answer as no challenge required', async () => {
@@ -163,7 +163,7 @@ describe('useCreatePodPublish', () => {
     await act(async () => {
       fireEvent.click(screen.getByTestId('go'));
     });
-    expect(screen.getByTestId('where')).toHaveTextContent('/host/manage');
+    expect(screen.getByTestId('where')).toHaveTextContent('/host/pods');
   });
 });
 

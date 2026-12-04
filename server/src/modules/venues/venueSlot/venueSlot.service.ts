@@ -607,6 +607,10 @@ const NO_CLUB_ADMIN = 'the Duncit team';
  * audience. Only the primary host is told; the co-hosts already have the
  * approval message above. */
 async function podPublishedSends(facts: SlotDecisionFacts): Promise<NotifyInput[]> {
+  // The club's WhatsApp group may announce the new pod; once per pod.
+  await import('@modules/clubs/clubWhatsapp/clubWa.events')
+    .then(({ recordClubWaEvent }) => recordClubWaEvent({ trigger: 'POD_PUBLISHED', key: `published:${facts.entityId}`, pod_id: facts.entityId, club_id: facts.clubId ? String(facts.clubId) : null }))
+    .catch((error) => logs.server.warn('venueSlot', 'clubWhatsapp', { error }));
   // The template names the club admin the pod was handed to. A club with none
   // is run by Duncit itself, and saying so beats the old behaviour — telling
   // neither the venue nor the host that their pod went live at all.
@@ -914,7 +918,9 @@ export async function applyDecline(slot: IVenueSlot, reason: string, actor: Decl
   const before = beforePod ? snapshotPod(beforePod) : null;
   const pod = await PodModel.findByIdAndUpdate(
     podId,
-    { $set: { venue_approval_status: 'DECLINED', is_active: false, venue_slot_id: null } },
+    // The reason rides on the pod too: the slot that held it may be deleted just
+    // above, and the host's Rejected list must still say why.
+    { $set: { venue_approval_status: 'DECLINED', is_active: false, venue_slot_id: null, venue_decline_reason: note || null } },
     { new: true }
   );
   if (!pod) return;

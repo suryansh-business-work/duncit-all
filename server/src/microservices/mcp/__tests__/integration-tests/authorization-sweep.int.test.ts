@@ -56,7 +56,10 @@ const PET_STORE_SHOPPER = [
   'storeVerifyPayment',
 ];
 const CAPTCHA_FORMS = ['submitContactForm', 'submitFaqQuestion', 'submitGrievance', 'submitStatusReport', 'subscribeNewsletter'];
-const ANALYTICS_PINGS = ['recordActivePing', 'recordAppEvents', 'recordShortLinkJourney'];
+// recordActivePing, recordAppEvents and recordAppEvent are the apps' own calls and never become
+// tools (catalog/denylist.ts): an agent is nobody's app, so its events would be made up.
+// Nor do member checkout and payment-failure reports (PAYMENT_SHEET_REASON): the app keeps them for the person.
+const ANALYTICS_PINGS = ['recordShortLinkJourney'];
 const TABLE_FOOD_ORDERING = ['placeVenueFoodOrder', 'verifyVenueFoodOrderPayment', 'submitVenueFoodFeedback', 'venueFoodFeedbackUploadPass'];
 
 /**
@@ -103,15 +106,6 @@ const CHALLENGE_PLAY = [
   'transitionPodChallenge',
   'updatePodChallengeSettings',
   'voidPodChallengeScore',
-];
-const MEMBER_CHECKOUT = [
-  'createRazorpayGiftCardOrder',
-  'createRazorpayOrder',
-  'createRazorpayProductOrder',
-  'dummyCheckout',
-  'dummyGiftCardCheckout',
-  'dummyProductCheckout',
-  'verifyRazorpayPayment',
 ];
 const OWN_ACCOUNT = [
   'cancelMyAccountDeletionRequest',
@@ -177,17 +171,12 @@ const MEMBER_MUTATIONS: Readonly<Record<string, string>> = {
     'storeUpdateSubscription',
   ]),
   ...allow('pod challenges: players and hosts act on a challenge they belong to (checked after it loads)', CHALLENGE_PLAY),
-  ...allow('checking out their own booking, gift card or shop order (dummy mode only when Finance switched it on)', MEMBER_CHECKOUT),
   ...allow('their own account, wallet, verification and preferences', OWN_ACCOUNT),
   ...allow('their own background jobs and console layout; bulk delete checks the table’s roles itself', OWN_WORKSPACE),
   ...allow('uploads by the signed-in person; remote imports only from Pexels, Unsplash and ImageKit', MEMBER_UPLOADS),
   ...allow('reporting content, and the content check run before posting', REPORTING),
   ...allow('booking, moving or cancelling their own onboarding meeting', ['requestMeeting', 'cancelMyMeeting', 'rescheduleMyMeeting']),
-  ...allow('a buyer reporting their own failed payment or claiming it was deducted: the payment must be theirs (another’s answers NOT_FOUND)', [
-    'reportPaymentFailure',
-    'submitPaymentDeductionClaim',
-  ]),
-  recordAppEvent: 'the signed-in person’s own product analytics event',
+  submitPaymentDeductionClaim: 'a buyer claiming their own payment was deducted: the payment must be theirs (another’s answers NOT_FOUND)',
   recordOfficialStatusView: 'marks an official status as seen by the caller',
   completePodSettlement: 'the pod’s own host settles their pod (assertPodActor); an admin must administer its city',
   publishPublicPage: 'a venue or host publishes its own public page (resolved through the caller)',

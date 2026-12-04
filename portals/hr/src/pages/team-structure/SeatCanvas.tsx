@@ -38,11 +38,12 @@ function SeatCanvasInner({ nodes, currency, selectedId, onSelect, onAddChild, on
   const editable = Boolean(onReparent);
 
   const laidOut = useMemo<Node<SeatData>[]>(() => {
-    const at = new Map(layoutSeats(nodes).map((p) => [p.id, p]));
-    return nodes.map((node) => ({
+    // layoutSeats places every seat it is given, in the same order.
+    const placed = layoutSeats(nodes);
+    return nodes.map((node, index) => ({
       id: node.id,
       type: 'seat',
-      position: { x: at.get(node.id)?.x ?? 0, y: at.get(node.id)?.y ?? 0 },
+      position: { x: placed[index].x, y: placed[index].y },
       // A press on a card is about that card and never pans the canvas; without
       // this a click that moved a pixel or two became a pan and was swallowed.
       className: 'nopan',
@@ -82,7 +83,6 @@ function SeatCanvasInner({ nodes, currency, selectedId, onSelect, onAddChild, on
       nodesConnectable={editable}
       selectNodesOnDrag={false}
       nodeDragThreshold={CLICK_SLOP}
-      nodeClickDistance={CLICK_SLOP}
       onNodesChange={drag.onNodesChange}
       onNodeDrag={drag.onNodeDrag}
       onNodeDragStop={drag.onNodeDragStop}

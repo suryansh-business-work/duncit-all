@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Alert } from '@mui/material';
+import { Link as RouterLink } from 'react-router';
+import { Alert, Stack } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
@@ -12,6 +13,7 @@ import {
   VenueFoodDashboard,
   VenueFoodMenu,
   VenueFoodOrders,
+  VenueKitchenScreens,
   type FoodAccountMode,
 } from '@duncit/venue-food';
 import { STUDIO_OPTION_ICON } from '../../components/app-header/profile-drawer/studioOptionIcons';
@@ -20,8 +22,8 @@ import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 
-/** The four food desk options this page draws — their catalogue keys. */
-export type VenueFoodTool = 'food-dashboard' | 'food-menu' | 'food-orders' | 'food-coupons';
+/** The food desk options this page draws — their catalogue keys. */
+export type VenueFoodTool = 'food-dashboard' | 'food-menu' | 'food-settings' | 'food-orders' | 'food-coupons';
 
 /** The table-id prefix the food desk's tables remember their columns under on mWeb. */
 const SURFACE = 'mweb';
@@ -51,8 +53,18 @@ function AddAccountLink() {
   );
 }
 
+/** On the Food Menu of a venue that serves no food: the way to Food Settings, where food is switched on. */
+function FoodSettingsLink() {
+  const { t } = useTranslation();
+  return (
+    <DuncitButton size="small" color="inherit" component={RouterLink} to="/venues/food-settings" data-testid="venue-food-menu-open-settings">
+      {t('venueFoodOwner.menu.openFoodSettings')}
+    </DuncitButton>
+  );
+}
+
 interface ToolEntry {
-  /** What the venue misses while food is off; absent for the menu, which is where food is switched on. */
+  /** What the venue misses while food is off; absent for the menu and the settings, which say it themselves. */
   noFoodKey?: string;
   render: (venueId: string, editVenue: ReactNode) => ReactNode;
 }
@@ -68,6 +80,22 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
         venueId={venueId}
         surface={SURFACE}
         mode="owner"
+        part="menu"
+        account={MWEB_ACCOUNT}
+        uploadSurface="MWEB"
+        logger={logs.mWeb}
+        notApprovedAction={editVenue}
+        settingsAction={<FoodSettingsLink />}
+      />
+    ),
+  },
+  'food-settings': {
+    render: (venueId, editVenue) => (
+      <VenueFoodMenu
+        venueId={venueId}
+        surface={SURFACE}
+        mode="owner"
+        part="settings"
         account={MWEB_ACCOUNT}
         uploadSurface="MWEB"
         logger={logs.mWeb}
@@ -77,7 +105,13 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
   },
   'food-orders': {
     noFoodKey: 'venueFoodOwner.orders.noFood',
-    render: (venueId) => <VenueFoodOrders venueId={venueId} surface={SURFACE} />,
+    // The staff screens live on the Partner console — mWeb hands out their links there.
+    render: (venueId) => (
+      <Stack spacing={2.5}>
+        <VenueFoodOrders venueId={venueId} surface={SURFACE} />
+        <VenueKitchenScreens venueId={venueId} screenUrl={partnerPortalUrl} />
+      </Stack>
+    ),
   },
   'food-coupons': {
     noFoodKey: 'venueFoodOwner.coupons.noFood',
@@ -86,11 +120,11 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
 };
 
 /**
- * Venue Options → Food Dashboard / Food Menu / Food Orders / Food Coupons for
- * the selected venue — the same tools the Partners console and the Venues
- * console mount (@duncit/venue-food). A venue that serves no food has nothing
- * on the dashboard, orders or coupons; it gets the way to switch food on — the
- * Food Menu, or before approval the venue form in the Partner console.
+ * Venue Options → Food Dashboard / Food Menu / Food Settings / Food Orders /
+ * Food Coupons for the selected venue — the same tools the Partners console and
+ * the Venues console mount (@duncit/venue-food). A venue that serves no food has
+ * nothing on the dashboard, orders or coupons; it gets the way to switch food
+ * on — Food Settings, or before approval the venue form in the Partner console.
  */
 export default function VenueFoodPage({ tool }: Readonly<{ tool: VenueFoodTool }>) {
   const { t } = useTranslation();

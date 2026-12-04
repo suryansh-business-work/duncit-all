@@ -160,7 +160,7 @@ export function useGridStack({
         column: GRID_COLUMNS,
         cellHeight,
         margin: 8,
-        float: false,
+        mode: 'top',
         // Turned on below, once the responsive re-flow is committed to style.
         animate: false,
         handle: `.${DRAG_HANDLE_CLASS}`,

@@ -31,9 +31,16 @@ describe('every module loads', () => {
     expect(paths.length).toBeGreaterThan(0);
   });
 
-  it.each(paths)('loads %s', async (modulePath) => {
-    const load = modules[modulePath] as () => Promise<Record<string, unknown>>;
+  // The first module to load (DuncitTabs) pulls in MUI and the whole @duncit/ui barrel
+  // cold: about 5 s here and past Vitest's 5 s default on a two-core CI runner under
+  // coverage. The shell and pod-form suites carry the same 30 s for the same reason.
+  it.each(paths)(
+    'loads %s',
+    async (modulePath) => {
+      const load = modules[modulePath] as () => Promise<Record<string, unknown>>;
 
-    await expect(load()).resolves.toBeDefined();
-  });
+      await expect(load()).resolves.toBeDefined();
+    },
+    30_000,
+  );
 });

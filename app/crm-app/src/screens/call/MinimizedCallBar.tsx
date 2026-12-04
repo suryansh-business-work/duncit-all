@@ -1,6 +1,11 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
-import { crmCallStatusView, crmFormatDuration } from '@duncit/utils';
+import {
+  crmCallStatusView,
+  crmFormatDuration,
+  crmProviderSupportsHold,
+  type CrmCallProvider,
+} from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { ToneChip } from '@/components/ToneChip';
@@ -8,6 +13,8 @@ import { MOBILE } from '@/constants/design';
 import { isLiveCall, type CallLead, type ControlAction } from '@/features/calls/callLine';
 import { useCallStore } from '@/features/calls/callStore';
 import { useCallClock } from '@/features/calls/useCallClock';
+import { CrmAppCallSetupDocument } from '@/graphql/call';
+import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { navigationRef } from '@/navigation/navigationRef';
 
@@ -107,15 +114,28 @@ function CallSummary({ lead, live }: Readonly<{ lead: CallLead; live: boolean }>
 }
 
 /**
+ * Whether the minimised call can be muted. A call placed through a named
+ * carrier asks that carrier's setup (Vobiz bridges directly and cannot), and
+ * offers Mute only once it knows; a call from before carriers always could.
+ */
+function useCanMute(live: boolean, provider: CrmCallProvider | null): boolean {
+  const { data } = useGqlQuery(CrmAppCallSetupDocument, {}, { skip: !live || !provider });
+  if (!provider) return true;
+  return data !== null && crmProviderSupportsHold(data.crmCallSetup, provider);
+}
+
+/**
  * What a minimised call keeps on show (the portal's bar): who it is with, its
- * status and duration, Mute and End; tap it to go back to the call. A call that
- * ended, or could not be placed, while minimised says so until it is closed.
+ * status and duration, Mute (where the carrier can) and End; tap it to go back
+ * to the call. A call that ended, or could not be placed, while minimised says
+ * so until it is closed.
  */
 export function MinimizedCallBar({ lead }: Readonly<{ lead: CallLead }>) {
   const { t } = useTranslation();
   const call = useCallStore();
   const live = isLiveCall(call);
   const locked = call.busy !== null;
+  const canMute = useCanMute(live, call.provider);
   const control = (action: ControlAction) =>
     fireAndForget(call.control(action, t('crm.call.callFailed')), logs.crmApp, SCOPE, action);
   return (
@@ -131,13 +151,15 @@ export function MinimizedCallBar({ lead }: Readonly<{ lead: CallLead }>) {
       <CallSummary lead={lead} live={live} />
       {live ? (
         <>
-          <Control
-            icon={call.muted ? 'mic-off' : 'mic'}
-            label={call.muted ? t('crm.call.unmute') : t('crm.call.mute')}
-            disabled={call.status !== 'IN_PROGRESS' || locked}
-            onPress={() => control(call.muted ? 'UNMUTE' : 'MUTE')}
-            testID="call-bar-mute"
-          />
+          {canMute ? (
+            <Control
+              icon={call.muted ? 'mic-off' : 'mic'}
+              label={call.muted ? t('crm.call.unmute') : t('crm.call.mute')}
+              disabled={call.status !== 'IN_PROGRESS' || locked}
+              onPress={() => control(call.muted ? 'UNMUTE' : 'MUTE')}
+              testID="call-bar-mute"
+            />
+          ) : null}
           <Control
             icon="call-end"
             label={call.busy === 'END' ? t('crm.call.ending') : t('crm.call.endCall')}

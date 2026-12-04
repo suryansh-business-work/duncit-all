@@ -59,6 +59,7 @@ exports:
   - 'usePricingModule'
   - 'DayToggles'
   - 'MonthNavigator'
+  - 'TimeOfDayField'
   - 'holidaysWith'
   - 'pricingWithBlocked'
   - 'buildVenuePricingSchema'
@@ -594,6 +595,14 @@ touches the rules and the other way round), `DayToggles` with `pricingWithBlocke
 `holidaysWith` (one date's block and holiday), and `MonthNavigator` (the month header's
 previous / month / next / Today controls, shared with the Pricing calendar).
 
+`TimeOfDayField` is the venue's opening-hours time on the MUI X time picker (mWeb and the Partner
+app): an `'HH:mm'` string field of a React Hook Form, shown in the admin's clock format, with a
+cleared time written back as `''` so the schema says it is missing.
+
+```tsx
+<TimeOfDayField control={control} name="open" label={t('partners.venueSetup.opensAt')} testId="opening-hours-open" />
+```
+
 ```tsx
 const { pricing, save } = usePricingModule(venueId);
 await save({ ...savedPricingInput(pricing), price_rules: toPricingInput(values).price_rules });
@@ -712,6 +721,12 @@ brings — at least one amount, one per basis), `MinSpendField` (the minimum spe
 (`free_booking`): only then does Create Pod offer hosts the Free option, a ₹0 booking with no
 charges, commission or earnings that makes the pod free; the server refuses a free ask otherwise
 (`FREE_BOOKING_OFF`). Create Pod shows the picked venue's amounts with `VenueMinBusinessNote`.
+
+Each of these fields — and the deposit and GST in `FeesSection` — keeps ONE short line under it
+and puts the longer rule behind an ⓘ (`@duncit/ui` `HelpTip`, named `About <label>`):
+`venueSettings.offers.minSpendInfo` / `freeBookingInfo`, `availability.offers.minBusiness.info`,
+`venuePricing.fees.depositInfo` / `gstInfo`. The form's `NumberField` takes `info: { text, label }`
+for that. The native app draws the same keys behind its `InfoTip` sheet.
 
 ```tsx
 const offers = useChatVenueOffer(room.pod_id, lines, !loading);

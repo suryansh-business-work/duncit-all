@@ -7,6 +7,7 @@ import { QueryGuard } from '@duncit/ui';
 import BrandingAccordion from './BrandingAccordion';
 import IdentitySection from './IdentitySection';
 import { ThemeTokensSection, toThemeTokensInput } from './theme-tokens';
+import { ColorThemesSection, HostCardSection } from './color-themes';
 import LoginBackgroundSection from './LoginBackgroundSection';
 import LegalLinksSection from './LegalLinksSection';
 import PlatformAssetsSection from './PlatformAssetsSection';
@@ -98,6 +99,18 @@ export default function BrandingPage() {
           defaultExpanded
         >
           <IdentitySection form={form} setForm={setForm} />
+        </BrandingAccordion>
+
+        <BrandingAccordion title={t('admin.branding.colorThemes')} subtitle={t('admin.branding.colorThemesHint')}>
+          <ColorThemesSection form={form} setForm={setForm} />
+        </BrandingAccordion>
+
+        <BrandingAccordion title={t('admin.branding.hostCard')} subtitle={t('admin.branding.hostCardHint')}>
+          <HostCardSection form={form} setForm={setForm} />
+        </BrandingAccordion>
+
+        <BrandingAccordion title={t('admin.branding.discoverCard')} subtitle={t('admin.branding.discoverCardHint')}>
+          <HostCardSection form={form} setForm={setForm} card="discover" />
         </BrandingAccordion>
 
         <BrandingAccordion

@@ -45,6 +45,15 @@ vi.mock('../../src/pages/security/login-verifications', () => ({ default: () => 
 vi.mock('../../src/pages/security/verification-requests', () => ({
   default: () => <div>verification-requests-page</div>,
 }));
+// Each OpenWA page has its own OpenWa*.test.tsx; here only where it is mounted.
+vi.mock('../../src/pages/openwa/dashboard', () => ({ default: () => <div>openwa-dashboard</div> }));
+vi.mock('../../src/pages/openwa/chats', () => ({ default: () => <div>openwa-chats</div> }));
+vi.mock('../../src/pages/openwa/events', () => ({ default: () => <div>openwa-events</div> }));
+vi.mock('../../src/pages/openwa/capability-coverage', () => ({ default: () => <div>openwa-coverage</div> }));
+vi.mock('../../src/pages/openwa/run', () => ({ default: () => <div>openwa-run</div> }));
+vi.mock('../../src/pages/openwa/analytics', () => ({ default: () => <div>openwa-analytics</div> }));
+vi.mock('../../src/pages/openwa/audit', () => ({ default: () => <div>openwa-audit</div> }));
+vi.mock('../../src/pages/openwa/settings', () => ({ default: () => <div>openwa-settings</div> }));
 
 import App from '../../src/App';
 
@@ -113,6 +122,19 @@ describe('App routing', () => {
     m.token = null;
     at('/app-web-simulator/overview');
     expect(screen.queryByText('simulator-overview')).not.toBeInTheDocument();
+    expect(screen.getByText('need-login')).toBeInTheDocument();
+  });
+
+  it('mounts every OpenWA page at the path the sidebar links to, behind the session gate', () => {
+    const pages = ['dashboard', 'chats', 'events', 'coverage', 'run', 'analytics', 'audit', 'settings'];
+    for (const page of pages) {
+      at(page === 'dashboard' ? '/openwa' : `/openwa/${page}`);
+      expect(screen.getByTestId('shell')).toContainElement(screen.getByText(`openwa-${page}`));
+      cleanup();
+    }
+    m.token = null;
+    at('/openwa/run');
+    expect(screen.queryByText('openwa-run')).not.toBeInTheDocument();
     expect(screen.getByText('need-login')).toBeInTheDocument();
   });
 });

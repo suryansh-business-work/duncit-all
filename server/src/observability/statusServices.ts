@@ -67,6 +67,8 @@ const consoles: StatusService[] = [
   { key: 'intel', name: 'Duncit Intel', url: 'https://intel.duncit.com/', description: 'Internal business intelligence' },
   { key: 'uploads', name: 'Uploads', url: 'https://uploads.duncit.com/', description: 'Every uploaded file' },
   { key: 'workflows', name: 'Workflows', url: 'https://workflows.duncit.com/', description: 'Duncit workflows' },
+  { key: 'agents', name: 'Agents', url: 'https://agents.duncit.com/', description: 'Duncit bots and automations' },
+  { key: 'engagement', name: 'Engagement', url: 'https://engagement.duncit.com/', description: 'Duncit engagement' },
   { key: 'ecomm', name: 'Pet Store', url: 'https://ecomm.duncit.com/', description: 'Online pet store' },
 ];
 

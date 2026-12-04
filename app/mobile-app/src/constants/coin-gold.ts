@@ -1,4 +1,4 @@
-import type { ThemePref } from '@/services/theme';
+import type { ColorScheme } from '@duncit/utils';
 
 /**
  * Duncit Coin's gold accent — a direct port of mWeb's `theme/coinGold.ts`, so a
@@ -13,7 +13,7 @@ export const COIN_GOLD_DARK = '#E8C766';
 export const COIN_GOLD_TINT = 'rgba(212,175,55,0.16)';
 
 /** The readable gold per colour scheme — a map, so a lookup replaces a branch. */
-export const COIN_GOLD: Record<ThemePref, string> = {
+export const COIN_GOLD: Record<ColorScheme, string> = {
   light: COIN_GOLD_LIGHT,
   dark: COIN_GOLD_DARK,
 };

@@ -98,3 +98,18 @@ export function parseApiError(err: unknown, fallback: string = GENERIC_ERROR_MES
 
   return fallback;
 }
+
+/**
+ * True when the server refused a query because it does not know `field` yet —
+ * an app newer than the server it talks to (a feature still on its way to
+ * production). The screen can then say the feature is coming, rather than
+ * offering a retry that can only fail the same way. Reads every GraphQL error
+ * either Apollo generation reports, and the plain message the native client throws.
+ */
+export function isUnknownFieldError(err: unknown, field: string): boolean {
+  if (!err) return false;
+  const e = err as ApiErrorShape;
+  const needle = `Cannot query field "${field}"`;
+  const messages = [e.message, ...(e.graphQLErrors ?? []).map((g) => g.message), ...(e.errors ?? []).map((g) => g.message)];
+  return messages.some((message) => typeof message === 'string' && message.includes(needle));
+}

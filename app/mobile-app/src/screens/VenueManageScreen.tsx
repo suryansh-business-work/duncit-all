@@ -41,7 +41,7 @@ export function VenueManageScreen() {
   const capacity = venue?.capacity ?? 0;
 
   return (
-    <StackScreen header title={t('mweb.venueManage.venueStudio')} testID="venue-manage-screen">
+    <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="venue-manage-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         <YStack gap={24} padding={16} paddingBottom={48}>
           {isLoading ? (

@@ -58,7 +58,11 @@ export { usePricingModule } from './pricing/usePricingModule';
 export { default as VenuePricingPartEditor, pricingWithPart, type PricingPart } from './pricing/VenuePricingPartEditor';
 export { default as DayToggles } from './pricing/calendar/DayToggles';
 export { default as MonthNavigator } from './MonthNavigator';
+// An 'HH:mm' opening-hours field on the MUI X time picker, for mWeb and the Partner app.
+export { default as TimeOfDayField } from './TimeOfDayField';
 export { holidaysWith, pricingWithBlocked } from './pricing/calendar/day-edits';
+// Venue Options > Calendar: the month's bookings, blocked dates and holidays (Partners console and mWeb).
+export { default as VenueCalendar } from './venue-calendar/VenueCalendar';
 export { usePriceQuote, bookingOf, wallInstant } from './pricing/preview/usePriceQuote';
 export { BREAKDOWN_FIELDS, UPDATE_VENUE_PRICING, VENUE_BOOKING_CALENDAR, VENUE_PRICE_QUOTE, VENUE_PRICING } from './pricing/queries';
 export { modelLabel, rateLabel, ruleValueLabel, rupees } from './pricing/format';

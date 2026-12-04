@@ -6,33 +6,21 @@
  * its input to its output.
  */
 jest.mock('ffmpeg-static', () => '/mock/ffmpeg');
-jest.mock('fluent-ffmpeg', () => {
+jest.mock('node:child_process', () => {
   const nodeFs = jest.requireActual<typeof import('node:fs')>('node:fs');
-  const command = (inPath: string) => {
-    const handlers: Record<string, (arg?: unknown) => void> = {};
-    const chain = {
-      seekInput: () => chain,
-      duration: () => chain,
-      videoCodec: () => chain,
-      outputOptions: () => chain,
-      audioCodec: () => chain,
-      audioBitrate: () => chain,
-      videoFilters: () => chain,
-      on: (event: string, handler: (arg?: unknown) => void) => {
-        handlers[event] = handler;
-        return chain;
-      },
-      save: (outPath: string) => {
-        handlers.progress?.({ percent: 42 });
-        nodeFs.copyFileSync(inPath, outPath);
-        handlers.end?.();
-        return chain;
-      },
-    };
-    return chain;
-  };
+  const { EventEmitter } = jest.requireActual<typeof import('node:events')>('node:events');
+  const { PassThrough } = jest.requireActual<typeof import('node:stream')>('node:stream');
   // Plain functions, so restoring spies between tests never strips them.
-  return Object.assign((inPath: string) => command(inPath), { setFfmpegPath: () => undefined });
+  return {
+    spawn: (_binary: string, args: string[]) => {
+      const child = Object.assign(new EventEmitter(), { stdout: new PassThrough(), stderr: new PassThrough() });
+      setImmediate(() => {
+        nodeFs.copyFileSync(args[args.indexOf('-i') + 1], args.at(-1) as string);
+        child.emit('close', 0);
+      });
+      return child;
+    },
+  };
 });
 jest.mock('../../mediaProcessing', () => ({ getUploadSettingsSafe: jest.fn() }));
 jest.mock('../../upload.service', () => ({ uploadFileToImagekit: jest.fn() }));

@@ -13,14 +13,14 @@ import type { HomePod } from '@/hooks/useHomeFeed';
 import { formatDateTime, formatTime } from '@/utils/date-format';
 
 /**
- * The pod shape these formatters read. Only the home feed asks for a pod's
- * `attendance` (a card's "{n} Attended"), so it is left out here: Explore, the
- * club rail and Pod details pass pods from queries that never select it.
+ * Each formatter takes only the pod fields it reads: Explore, the club rail,
+ * search and Pod details pass pods from queries that select different fields,
+ * and a nullable field a query did not ask for is simply absent.
  */
-type FormatPod = Omit<HomePod, 'attendance'>;
+type FormatPod<K extends keyof HomePod> = Pick<HomePod, K>;
 
 /** First image (preferred) or first media url for a pod, else null. */
-export function podImageUrl(pod: FormatPod): string | null {
+export function podImageUrl(pod: FormatPod<'pod_images_and_videos'>): string | null {
   const media =
     pod.pod_images_and_videos.find((m) => m.type === 'IMAGE') ?? pod.pod_images_and_videos[0];
   return media?.url ?? null;
@@ -28,14 +28,17 @@ export function podImageUrl(pod: FormatPod): string | null {
 
 /** Pod date label in the admin's configured date and time patterns and zone,
  * e.g. "07 Jun 2026 · 06:30 PM" — the same reading mWeb's pod cards give. */
-export function podDateLabel(pod: FormatPod): string {
+export function podDateLabel(pod: FormatPod<'pod_date_time'>): string {
   return formatDateTime(pod.pod_date_time) || 'Date pending';
 }
 
 /** "Free" for a free pod, else the rupee amount. `t` comes from the rendering
  * screen so the word follows the reader's language; the bundled English is the
  * default for call sites that have none. */
-export function podPriceLabel(pod: FormatPod, t: Translate = fallbackT): string {
+export function podPriceLabel(
+  pod: FormatPod<'pod_type' | 'pod_amount'>,
+  t: Translate = fallbackT,
+): string {
   return pod.pod_type === 'FREE' ? t('mweb.podDetails.free') : `₹${pod.pod_amount}`;
 }
 
@@ -46,7 +49,7 @@ export function podTypeLabel(type: string, t: Translate = fallbackT): string {
 }
 
 /** "label · detail" from the optional place fields. */
-export function podPlaceLabel(pod: FormatPod): string {
+export function podPlaceLabel(pod: FormatPod<'place_label' | 'place_detail'>): string {
   return [pod.place_label, pod.place_detail].filter(Boolean).join(' · ');
 }
 

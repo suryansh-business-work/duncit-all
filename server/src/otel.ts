@@ -20,6 +20,7 @@ import { logs as logsApi } from '@opentelemetry/api-logs';
 import { LoggerProvider, BatchLogRecordProcessor } from '@opentelemetry/sdk-logs';
 import { OTLPLogExporter } from '@opentelemetry/exporter-logs-otlp-http';
 import { resourceFromAttributes } from '@opentelemetry/resources';
+import { otelResourceAttributes } from './observability/release';
 
 function resolveLogsEndpoint(): string {
   const direct = process.env.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT;
@@ -34,10 +35,7 @@ function initOtelLogs(): void {
   if (!endpoint) return; // opt-in: no endpoint → stay on plain console (local dev)
 
   try {
-    const resource = resourceFromAttributes({
-      'service.name': process.env.OTEL_SERVICE_NAME || 'duncit-server',
-      'deployment.environment': process.env.APP_ENV ?? process.env.NODE_ENV ?? 'production',
-    });
+    const resource = resourceFromAttributes(otelResourceAttributes());
     const exporter = new OTLPLogExporter({ url: endpoint });
     const provider = new LoggerProvider({
       resource,

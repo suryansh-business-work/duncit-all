@@ -18,12 +18,15 @@ import { DEFAULT_REOPEN_ZONE } from "@modules/support/reopenWindow";
 import { setAppTimeSettings } from "@utils/app-time";
 import { DEFAULT_MIN_ACCOUNT_AGE_YEARS, MAX_ACCOUNT_AGE_YEARS } from "@utils/age";
 import { invalidateFeatureFlagCache, PHONE_OTP_FLAG } from "./featureFlag.gate";
+import { STUDIO_APP_FLAGS } from "./studioAppFlags";
+import { STUDIO_OPTION_FLAGS } from "./studioOptionFlags";
 import {
   DEFAULT_THEME_TOKEN_SOURCE,
   normalizeThemeTokens,
   themeTokensToPub,
   type ThemeTokensInput,
 } from "./theme-tokens";
+import { colorThemeUpdate, colorThemesToPub, type ColorThemeInput } from "./color-themes";
 import { launchMediaOf } from "@modules/platform/location/location.model";
 import { launchMediaSchema, type LaunchMediaInput } from "@modules/platform/location/location.validator";
 import { validate } from "@utils/validate";
@@ -404,9 +407,13 @@ const BRANDING_FIELDS = [
   "terms_url",
   "privacy_url",
   "home_all_vibe_icon_url",
+  "home_all_vibe_icon_dark_url",
+  "home_all_vibe_line_icon_url",
   "home_vibe_heading",
   "home_vibe_subheading",
   "home_header_tagline",
+  "home_host_cta_image_url",
+  "home_discover_card_image_url",
   "app_latest_version",
   "app_min_supported_version",
 ] as const;
@@ -521,6 +528,8 @@ const brandingToPub = (doc: any) => ({
   terms_url: doc.terms_url || DEFAULT_TERMS_URL,
   privacy_url: doc.privacy_url || DEFAULT_PRIVACY_URL,
   home_all_vibe_icon_url: doc.home_all_vibe_icon_url ?? "",
+  home_all_vibe_icon_dark_url: doc.home_all_vibe_icon_dark_url ?? "",
+  home_all_vibe_line_icon_url: doc.home_all_vibe_line_icon_url ?? "",
   home_all_vibe_icon_layout: vibeIconLayoutToPub(doc.home_all_vibe_icon_layout),
   home_show_all_vibe_categories: !!doc.home_show_all_vibe_categories,
   home_vibe_heading: doc.home_vibe_heading ?? "",
@@ -531,6 +540,9 @@ const brandingToPub = (doc: any) => ({
   theme_token_source: doc.theme_token_source ?? DEFAULT_THEME_TOKEN_SOURCE,
   theme_tokens_light: themeTokensToPub(doc.theme_tokens_light),
   theme_tokens_dark: themeTokensToPub(doc.theme_tokens_dark),
+  ...colorThemesToPub(doc),
+  home_host_cta_image_url: doc.home_host_cta_image_url ?? "",
+  home_discover_card_image_url: doc.home_discover_card_image_url ?? "",
   pod_shop_slider: (doc.pod_shop_slider ?? []).map((m: any) => ({
     url: m.url,
     type: m.type,
@@ -704,6 +716,8 @@ const DEFAULT_FLAGS: {
       "Prove the mobile number with an SMS code (sent through MSG91) when someone adds or changes it in the mobile app and mobile web. Off, the number is saved as typed and stored unverified. The WhatsApp number is not affected.",
     enabled: false,
   },
+  ...STUDIO_APP_FLAGS,
+  ...STUDIO_OPTION_FLAGS,
 ];
 
 type AppSettingsUpdateInput = {
@@ -1051,7 +1065,7 @@ export const settingsService = {
       appLinksSha256,
       remotionLicenseKey,
       crmDemoServerUrl,
-      { serverUrl },
+      { serverUrl, partnersUrl },
     ] = await Promise.all([
       getRuntimeEnvValue("GOOGLE_CLIENT_ID"),
       getRuntimeEnvValue("GOOGLE_ANDROID_CLIENT_ID"),
@@ -1091,6 +1105,8 @@ export const settingsService = {
       // Public by design: Remotion takes the licence key in client code.
       remotion_license_key: remotionLicenseKey.trim(),
       crm_demo_server_url: trimTrailingSlash(crmDemoServerUrl.trim()),
+      // Public by nature: every "open in the Partner app" link the apps draw.
+      partners_url: trimTrailingSlash(partnersUrl),
     };
   },
 
@@ -1312,7 +1328,7 @@ export const settingsService = {
       theme_token_source?: string;
       theme_tokens_light?: ThemeTokensInput | null;
       theme_tokens_dark?: ThemeTokensInput | null;
-    },
+    } & ColorThemeInput,
   ) {
     const update: any = {};
     for (const k of BRANDING_FIELDS) {
@@ -1343,7 +1359,7 @@ export const settingsService = {
         await validate<LaunchMediaInput>(launchMediaSchema, input.launch_media ?? {}),
       );
     }
-    Object.assign(update, themeTokenUpdate(input));
+    Object.assign(update, themeTokenUpdate(input), colorThemeUpdate(input));
     const doc = await BrandingModel.findOneAndUpdate(
       { singleton_key: "branding" },
       { $set: update },

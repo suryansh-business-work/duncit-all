@@ -65,15 +65,20 @@ jest.mock('@/components/create-pod', () => {
     CreatePodStepper: ({
       onPublish,
       onAutosave,
+      header,
     }: {
       onPublish: (id: string, input: unknown) => Promise<void>;
       onAutosave: (handle: DraftAutosaveHandle) => void;
+      header?: unknown;
     }) => {
       mockStepper.onAutosave = onAutosave;
       return (
-        <Pressable testID="mock-publish" onPress={() => void onPublish('draft-1', {})}>
-          <Text>publish</Text>
-        </Pressable>
+        <>
+          {header}
+          <Pressable testID="mock-publish" onPress={() => void onPublish('draft-1', {})}>
+            <Text>publish</Text>
+          </Pressable>
+        </>
       );
     },
   };
@@ -122,6 +127,12 @@ describe('CreatePodScreen', () => {
     expect(screen.getByTestId('create-pod-not-host')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('create-pod-become-host'));
     expect(mockNavigate).toHaveBeenCalledWith('BecomeHost');
+  });
+
+  it('hands the stepper the commission banner to scroll above the steps', () => {
+    mockedUse.mockReturnValue(api());
+    renderWithProviders(<CreatePodScreen />);
+    expect(screen.getByTestId('offer-banner-HOST')).toBeOnTheScreen();
   });
 
   it('offers no header city switch — the pod sets its own city in step 1', () => {
@@ -185,6 +196,13 @@ describe('CreatePodScreen', () => {
       expect(minted.slice(8)).toBe('0123abcdef45678a');
       expect(mockedUse).toHaveBeenCalledWith(minted, undefined, 'pod-7', undefined);
       expect(mockSetParams).toHaveBeenCalledWith({ draftId: minted });
+    });
+
+    it('prefills from a Pod Request named the way the Partner app’s mWeb link names it', () => {
+      mockRoute.params = { draftId: DRAFT_ID, partner_request_id: 'req-9' };
+      mockedUse.mockReturnValue(api());
+      renderWithProviders(<CreatePodScreen />);
+      expect(mockedUse).toHaveBeenCalledWith(DRAFT_ID, 'req-9', undefined, undefined);
     });
 
     it('replaces a route id that is not a draft id', () => {

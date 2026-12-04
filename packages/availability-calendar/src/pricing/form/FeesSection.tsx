@@ -1,7 +1,7 @@
 import { Controller, type Control } from 'react-hook-form';
-import { FormControlLabel, Grid, Switch } from '@mui/material';
+import { FormControlLabel, Grid, Stack, Switch } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
-import { SectionCard } from '@duncit/ui';
+import { HelpTip, SectionCard } from '@duncit/ui';
 import { NumberField } from './fields';
 import type { VenuePricingFormValues } from './venue-pricing.types';
 
@@ -15,6 +15,9 @@ interface Props {
  */
 export default function FeesSection({ control }: Readonly<Props>) {
   const { t } = useTranslation();
+  const about = (label: string) => t('studioMenu.infoButton', { vars: { label } });
+  const deposit = t('venuePricing.fees.deposit');
+  const gst = t('venuePricing.fees.gst');
   return (
     <SectionCard title={t('venuePricing.fees.title')} subtitle={t('venuePricing.fees.subtitle')}>
       <Grid container spacing={2}>
@@ -22,8 +25,9 @@ export default function FeesSection({ control }: Readonly<Props>) {
           <NumberField
             control={control}
             name="deposit"
-            label={t('venuePricing.fees.deposit')}
+            label={deposit}
             hint={t('venuePricing.fees.depositHint')}
+            info={{ text: t('venuePricing.fees.depositInfo'), label: about(deposit) }}
             rupee
           />
         </Grid>
@@ -44,6 +48,7 @@ export default function FeesSection({ control }: Readonly<Props>) {
             control={control}
             name="gst_enabled"
             render={({ field }) => (
+              <Stack direction="row" sx={{ alignItems: 'center' }}>
               <FormControlLabel
                 control={
                   <Switch
@@ -52,8 +57,10 @@ export default function FeesSection({ control }: Readonly<Props>) {
                     data-testid="pricing-gst"
                   />
                 }
-                label={t('venuePricing.fees.gst')}
+                label={gst}
               />
+              <HelpTip title={t('venuePricing.fees.gstInfo')} label={about(gst)} />
+              </Stack>
             )}
           />
         </Grid>

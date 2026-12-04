@@ -16,6 +16,7 @@ import {
 import { useAutoPodEarnings } from '@/hooks/useAutoPodEarnings';
 import { useAutoPodScreen } from '@/hooks/useAutoPodScreen';
 import { useLocations } from '@/hooks/useLocations';
+import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /**
@@ -33,6 +34,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
  * The mWeb twin is `/host/auto-pods` (rule 27).
  */
 export function HostAutoPodsScreen() {
+  const { t } = useTranslation();
   const { selectedId, cityLabel } = useLocations();
   const [subCategoryId, setSubCategoryId] = useState('');
   const { labels, formatWhen, formatMoney, rows, isLoading, hasError, refetch } = useAutoPodScreen(
@@ -69,7 +71,11 @@ export function HostAutoPodsScreen() {
     ) : null;
 
   return (
-    <StackScreen title={labels.hostTitle} testID="host-auto-pods-screen">
+    <StackScreen
+      title={labels.hostTitle}
+      testID="host-auto-pods-screen"
+      info={t('studioMenu.info.hostAutoPods')}
+    >
       <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <YStack gap={16}>
           <AutoPodLocationRow labels={labels} />

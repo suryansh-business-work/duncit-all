@@ -122,9 +122,16 @@ function darker(surface, label, step, rest) {
 
 const STATUS = ['success', 'warning', 'error', 'info'];
 
-for (const mode of ['light', 'dark']) {
-  const m = authTokens[mode];
-  const surface = `mWeb + native (${mode})`;
+// The base palettes, then every colour theme a member can pick (Sidebar →
+// Appearance). Each one is painted exactly like the base, so each is gated the same.
+const PALETTES = [
+  ...['light', 'dark'].map((mode) => [`mWeb + native (${mode})`, authTokens[mode]]),
+  ...Object.entries(authTokens.colorThemes ?? {}).flatMap(([id, theme]) =>
+    ['light', 'dark'].map((mode) => [`theme ${id} (${mode})`, theme[mode]])
+  ),
+];
+
+for (const [surface, m] of PALETTES) {
   const grounds = { bg: m.bg, surface: m.surface, soft: m.soft };
 
   check(surface, 'ink', m.ink, grounds, TEXT);

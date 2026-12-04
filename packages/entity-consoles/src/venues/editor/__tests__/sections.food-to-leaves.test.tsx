@@ -64,21 +64,21 @@ describe('FoodSection', () => {
       <FoodSection control={control} config={registrationConfig()} venueId="venue-1" />
     ));
 
-  it('is its own section, and shows the menu only once the venue offers food', () => {
+  it('is its own section, and shows the empty menu only once the venue offers food', () => {
     const { form } = mount();
     const section = within(sectionCard('food', 'Food Menu'));
-    expect(section.queryByRole('button', { name: 'Add menu item' })).not.toBeInTheDocument();
+    expect(section.queryByRole('button', { name: 'Add your first dish' })).not.toBeInTheDocument();
 
     fireEvent.click(section.getByRole('switch', { name: 'Does this venue offer food?' }));
 
     expect(form().getValues('offers_food')).toBe(true);
-    expect(section.getByRole('button', { name: 'Add menu item' })).toBeInTheDocument();
+    expect(section.getByRole('button', { name: 'Add your first dish' })).toBeInTheDocument();
   });
 
   it("adds a dish on the catalogue's first entries, and files its photo in the venue's own folder", async () => {
     const { form } = mount({ offers_food: true });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Add menu item' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add your first dish' }));
     expect(form().getValues('food_menu.0')).toMatchObject({ item_id: '', diet: 'VEG', spice_level: 'NONE', is_available: true });
     fireEvent.click(await screen.findByRole('button', { name: 'Add photo of this menu item' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Pick a stub photo' }));

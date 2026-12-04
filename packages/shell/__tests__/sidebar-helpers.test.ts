@@ -97,6 +97,16 @@ describe('filterNav', () => {
   it('drops non-matching items', () => {
     expect(filterNav(nav, 'zzz')).toEqual([]);
   });
+
+  it('also matches an item by one of its search words, case-insensitively', () => {
+    const money: AppNavItem[] = [
+      { label: 'Finance', children: [{ label: 'Withdrawal', to: '/wallet', keywords: ['payout', 'bank'] }, { label: 'Earnings', to: '/earnings' }] },
+    ];
+    expect(filterNav(money, 'PAYOUT')).toEqual([
+      { label: 'Finance', children: [{ label: 'Withdrawal', to: '/wallet', keywords: ['payout', 'bank'] }] },
+    ]);
+    expect(filterNav(money, 'upi')).toEqual([]);
+  });
 });
 
 describe('splitPinned', () => {

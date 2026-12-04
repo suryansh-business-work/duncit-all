@@ -83,7 +83,7 @@ describe('CategoryFormDialog', () => {
     renderDialog(dialogState('SUPER', { iconMode: 'ICON', icon: 'Pets' }));
 
     expect(screen.getByLabelText('Icon')).toBeTruthy();
-    expect(screen.queryByLabelText('Category image')).toBeNull();
+    expect(screen.queryByLabelText('Light mode image')).toBeNull();
     expect(await screen.findByText('Material icon: Pets')).toBeTruthy();
   });
 
@@ -99,7 +99,7 @@ describe('CategoryFormDialog', () => {
   it('stores an image URL pasted into the image field', () => {
     const { setDialog } = renderDialog(dialogState('SUPER', { iconMode: 'IMAGE', icon: '' }));
 
-    fireEvent.change(screen.getByLabelText('Category image'), {
+    fireEvent.change(screen.getByLabelText('Light mode image'), {
       target: { value: 'https://cdn.test/icon.png' },
     });
 
@@ -126,10 +126,34 @@ describe('CategoryFormDialog', () => {
   it('renders the image field in IMAGE mode', () => {
     renderDialog(dialogState('SUPER', { iconMode: 'IMAGE', icon: 'https://cdn.test/i.png' }));
 
-    expect((screen.getByLabelText('Category image') as HTMLInputElement).value).toBe(
+    expect((screen.getByLabelText('Light mode image') as HTMLInputElement).value).toBe(
       'https://cdn.test/i.png'
     );
     expect(screen.queryByLabelText('Icon')).toBeNull();
+  });
+
+  it('offers a light mode and a dark mode image side by side in IMAGE mode', () => {
+    renderDialog(
+      dialogState('SUPER', {
+        iconMode: 'IMAGE',
+        icon: 'https://cdn.test/light.png',
+        icon_dark: 'https://cdn.test/dark.png',
+      })
+    );
+
+    expect((screen.getByLabelText('Light mode image') as HTMLInputElement).value).toBe('https://cdn.test/light.png');
+    expect((screen.getByLabelText('Dark mode image') as HTMLInputElement).value).toBe('https://cdn.test/dark.png');
+  });
+
+  it('stores the dark mode image apart from the light mode one', () => {
+    const { setDialog } = renderDialog(
+      dialogState('SUPER', { iconMode: 'IMAGE', icon: 'https://cdn.test/light.png', icon_dark: '' })
+    );
+
+    fireEvent.change(screen.getByLabelText('Dark mode image'), { target: { value: 'https://cdn.test/dark.png' } });
+
+    expect(formSentTo(setDialog).icon_dark).toBe('https://cdn.test/dark.png');
+    expect(formSentTo(setDialog).icon).toBe('https://cdn.test/light.png');
   });
 
   it('offers icon layout on CATEGORY only', () => {

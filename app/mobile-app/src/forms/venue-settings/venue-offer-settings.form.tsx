@@ -9,6 +9,7 @@ import {
 } from '@duncit/forms/schemas';
 
 import { FormTextField } from '@/components/FormTextField';
+import { InfoTip } from '@/components/InfoTip';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -87,6 +88,13 @@ export function BookingOffersForm({
         name="min_spend"
         label={t('venueSettings.offers.minSpend')}
         hint={t('venueSettings.offers.minSpendHint')}
+        labelAction={
+          <InfoTip
+            testID="venue-offer-settings-min-spend-info"
+            title={t('venueSettings.offers.minSpend')}
+            text={t('venueSettings.offers.minSpendInfo')}
+          />
+        }
         keyboardType="decimal-pad"
       />
       <Controller
@@ -97,6 +105,13 @@ export function BookingOffersForm({
             testID="venue-offer-settings-free-booking"
             label={t('venueSettings.offers.freeBooking')}
             hint={t('venueSettings.offers.freeBookingHint')}
+            labelAction={
+              <InfoTip
+                testID="venue-offer-settings-free-booking-info"
+                title={t('venueSettings.offers.freeBooking')}
+                text={t('venueSettings.offers.freeBookingInfo')}
+              />
+            }
             value={field.value}
             onChange={field.onChange}
             disabled={saving}

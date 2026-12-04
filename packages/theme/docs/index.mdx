@@ -412,6 +412,17 @@ If you need a colour in a portal, take it from `tokens` or from the MUI theme �
 in a `sx` prop is the drift starting over. If the value genuinely does not exist yet, add it to
 `tokens` so every surface gets it.
 
+## Colour themes and "System" (the CRM portal)
+
+`DuncitThemeProvider` keeps `light` · `dark` · `system` (`system` follows the device and changes
+with it). A portal may also pass `colorThemes: PortalColorThemes` — `ids`, `defaultId`,
+`accentFor(id, mode)` and a `storageKey` — and the provider then paints the chosen theme's
+accent instead of `accent`. `useColorMode()` answers `preference`, `colorTheme`,
+`colorThemeIds`, `colorThemeColors` (each theme's swatch fill in the mode on screen),
+`setPreference` and `setColorTheme` beside the old `mode`/`toggle`/`set`. Portals that pass no
+`colorThemes` behave exactly as before; the shell header shows them the one-tap switch and the
+CRM portal an Appearance menu (`HeaderAppearance`).
+
 ## Chat themes
 
 A person picks how their own messages look in a console's chats (Marketing's Direct Messages,

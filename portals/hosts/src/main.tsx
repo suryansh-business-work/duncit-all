@@ -6,7 +6,7 @@ import {
   HOSTS_SPEC,
 } from '@duncit/entity-consoles';
 import { logs } from '@duncit/logs';
-import { EventRequestsPage } from '@duncit/shell';
+import { EventRequestsPage, StudioOptionFlagsPage } from '@duncit/shell';
 import { appConfig } from './config/app-config';
 import HostRecordPage from './HostRecordPage';
 
@@ -29,6 +29,8 @@ mountDirectoryPortal({
     nav: [
       { label: 'Hosts', labelKey: 'shell.nav.hosts', to: '/hosts', icon: 'people' },
       { label: 'Event Requests', labelKey: 'shell.nav.eventRequests', to: '/event-requests', icon: 'calendar' },
+      // Show or hide each Host Studio option in the Partner app, mWeb and native.
+      { label: 'Studio Options', labelKey: 'shell.nav.studioOptions', to: '/studio-options', icon: 'tune' },
     ],
     routes: (authed) => (
       <>
@@ -36,6 +38,7 @@ mountDirectoryPortal({
         <Route path="/hosts/new" element={authed(<HostEditorPage />)} />
         <Route path="/hosts" element={authed(<HostsPage />)} />
         <Route path="/event-requests" element={authed(<EventRequestsPage targetType="HOST" scope="console" />)} />
+        <Route path="/studio-options" element={authed(<StudioOptionFlagsPage studio="HOST" />)} />
         <Route path="/hosts/:hostId" element={authed(<HostRecordPage />)} />
         <Route path="/hosts/:hostId/edit" element={authed(<HostEditorPage />)} />
       </>

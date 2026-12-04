@@ -5,14 +5,17 @@ import {
   EARNINGS_BUNDLE,
   POD_TIMELINE_BUNDLE,
   createTranslator,
+  DIRECTORY_BUNDLE,
   flattenCatalogue,
   GRIEVANCE_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
+  DISCOVER_NEARBY_BUNDLE,
   AI_LIMITS_BUNDLE,
   ASK_DUNCIT_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   MWEB_BUNDLE,
   POD_DETAILS_BUNDLE,
+  POD_FORM_BUNDLE,
   POD_PRODUCT_BUNDLE,
   POLICY_ACCEPTANCE_BUNDLE,
   PRIVACY_BUNDLE,
@@ -25,12 +28,15 @@ import {
   VENUE_SETTINGS_BUNDLE,
   VENUE_FOOD_OWNER_BUNDLE,
   SHELL_FOOD_TAX_SLICE,
+  NATIVE_STUDIO_SETUP_SLICE,
   POD_REQUESTS_BUNDLE,
   CLUB_ADMIN_BUNDLE,
   CLUB_FORM_BUNDLE,
   FULFILMENT_BUNDLE,
   VENUE_RENTALS_BUNDLE,
   GIG_JOBS_BUNDLE,
+  STUDIO_MENU_BUNDLE,
+  NATIVE_BRAND_STUDIO_SLICE,
   type NestedCatalogue,
   type Translator,
 } from '@duncit/i18n';
@@ -65,6 +71,7 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...POD_TIMELINE_BUNDLE,
   ...GRIEVANCE_BUNDLE,
   ...HEALTH_APPEAL_BUNDLE,
+  ...DISCOVER_NEARBY_BUNDLE,
   // aiLimits.*: the AI usage screen and the "limit reached" dialog, as mWeb shows them.
   ...AI_LIMITS_BUNDLE,
   ...ASK_DUNCIT_BUNDLE,
@@ -92,6 +99,9 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...VENUE_FOOD_OWNER_BUNDLE,
   // shell.foodTax.*: the GST words and rules the food menu editor shares with the consoles.
   ...SHELL_FOOD_TAX_SLICE,
+  // The Venue / Host Options pages drawn in the app (Banner Kit, Banners, venue
+  // setup, Price Rules) — the Partner app's own keys. Its `shell` keeps foodTax.
+  ...NATIVE_STUDIO_SETUP_SLICE,
   // podRequests.*: venue <-> host Pod Requests (search, lists, detail, limits).
   ...POD_REQUESTS_BUNDLE,
   ...CLUB_ADMIN_BUNDLE,
@@ -103,10 +113,30 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...VENUE_RENTALS_BUNDLE,
   // gigJobs.*: the Gig Jobs board, post form and freelancer profile.
   ...GIG_JOBS_BUNDLE,
+  // studioMenu.*: the Studio's groups, ⓘ text and search — the same keys mWeb and the Partner app render.
+  ...STUDIO_MENU_BUNDLE,
+  // podForm.*: the Club Admin New Auto Pod screen checks the template with the
+  // same rules and words @duncit/pod-form shows on mWeb and the Partners console.
+  ...POD_FORM_BUNDLE,
 };
 
-/** Flat, runtime-ready form of the bundle above. */
-export const NATIVE_FALLBACK_FLAT = flattenCatalogue(NATIVE_FALLBACK);
+/**
+ * Flat, runtime-ready form of the bundle above. The Brand Studio's `partners.*`
+ * and `shell.common` keys (the Partner app's own words) merge in flat, so they
+ * never replace another slice's branch of the same namespace.
+ */
+export const NATIVE_FALLBACK_FLAT = {
+  ...flattenCatalogue(NATIVE_FALLBACK),
+  ...flattenCatalogue(NATIVE_BRAND_STUDIO_SLICE),
+  // A club's WhatsApp screen speaks the Clubs console's own words — the same
+  // `directory.clubs.whatsapp.*` keys the MUI panel and the Partners app read.
+  ...Object.fromEntries(
+    Object.entries(flattenCatalogue(DIRECTORY_BUNDLE)).filter(
+      ([key]) =>
+        key.startsWith('directory.clubs.whatsapp.') || key === 'directory.clubs.tabWhatsapp',
+    ),
+  ),
+};
 
 /** The `t` a component receives from `useTranslation`. */
 export type Translate = Translator['t'];

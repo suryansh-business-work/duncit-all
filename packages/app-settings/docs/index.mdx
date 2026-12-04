@@ -403,8 +403,8 @@ provider layers over the shell bundle. Never add `i18next` or a second `t()` (ru
 
 The index deliberately re-exports the `@duncit/datetime` clock/formatter surface
 (`createClock`, `createDateFormatter`, `resolveNow`, `TIME_SOURCES`, `toTimeSource`, …) and the
-`@duncit/i18n` core (`createTranslator`, `MWEB_BUNDLE`, `SHELL_BUNDLE`, `WEBSITE_BUNDLE`,
-`flattenCatalogue`, `missingKeys`, …). A portal that already depends on `@duncit/app-settings`
+all of `@duncit/i18n` (`export *`: `createTranslator`, every `*_BUNDLE`, `flattenCatalogue`,
+`missingKeys`, …), so a new bundle is registered once, in `@duncit/i18n`. A portal that already depends on `@duncit/app-settings`
 should import them from here rather than adding a second workspace dependency it would then
 also have to add to a Dockerfile COPY line.
 

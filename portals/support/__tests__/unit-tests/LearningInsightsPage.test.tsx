@@ -73,6 +73,16 @@ describe('TutorialInsightsPage', () => {
     expect((await screen.findAllByText('Nothing in these days yet.')).length).toBeGreaterThan(1);
   });
 
+  it('names English as English, not by its code', async () => {
+    const english = [{ __typename: 'TutorialInsightGroup' as const, key: 'en', label: 'en', views: 7, plays: 9 }];
+    renderWithProviders(<TutorialInsightsPage />, {
+      mocks: [insightsMock([], makeInsights({ by_language: english })), optionsMock()],
+    });
+    const section = (await screen.findByText('By language')).closest('.MuiCard-root') as HTMLElement;
+    expect(within(section).getByText('English')).toBeInTheDocument();
+    expect(within(section).queryByText('Hindi')).toBeNull();
+  });
+
   it('shows the error in words', async () => {
     renderWithProviders(<TutorialInsightsPage />, { mocks: [insightsErrorMock(), optionsMock()] });
     expect(await screen.findByText("Couldn't load the insights.")).toBeInTheDocument();

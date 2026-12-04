@@ -68,7 +68,9 @@ export type ProfileIconKey =
   | 'explore'
   | 'loyalty'
   | 'shopping'
-  | 'assistant';
+  | 'assistant'
+  | 'policies'
+  | 'drafts';
 
 interface Destination {
   to: string;

@@ -9,7 +9,7 @@ import FilterBar from './FilterBar';
 import type { DateFilter, PriceFilter, SortBy } from './queries';
 
 interface Props {
-  categoryChips: any[];
+  categoryChips: Array<{ id: string; name: string; level?: string | null }>;
   categoryId: string;
   setCategoryId: (v: string) => void;
   priceFilter: PriceFilter;
@@ -34,6 +34,16 @@ const DEFAULT_SORT: SortBy = 'DATE_ASC';
 
 /** The round trigger's own look — the filled primary circle, kept legible (just
  * dimmed) while disabled, as native draws it. */
+/**
+ * The round trigger's count sits in the button's own top-right corner, not
+ * half outside it: Home's search row is the first thing in the scroll area,
+ * which clipped the part that stuck out. The hidden (zero) badge keeps MUI's
+ * scale-out. Native twin: HomeFilterButton's FilterBadge.
+ */
+const ROUND_BADGE_SX = {
+  '& .MuiBadge-badge:not(.MuiBadge-invisible)': { top: 0, right: 0, transform: 'none' },
+} as const;
+
 const ROUND_SX = {
   width: 52,
   height: 52,
@@ -93,7 +103,7 @@ export default function FilterMenu(props: Readonly<Props>) {
     ? t('mweb.a11y.openFiltersActive', { vars: { count: activeCount } })
     : t('mweb.explore.openFilters');
   const trigger = props.round ? (
-    <Badge badgeContent={activeCount} color="secondary" overlap="circular">
+    <Badge badgeContent={activeCount} color="secondary" overlap="circular" sx={ROUND_BADGE_SX}>
       <DuncitRoundButton
         data-testid="home-filter-button"
         onClick={() => setOpen(true)}

@@ -13,6 +13,7 @@ import {
 } from '@duncit/utils';
 import { submitAppFeedback } from '@/hooks/useFeedback';
 import { navigationRef } from '@/navigation/navigationRef';
+import { reportRenderError } from '@/services/product-analytics';
 import { useAuthStore } from '@/stores/auth.store';
 import { appVersion } from '@/utils/app-version';
 import { ErrorPanel } from './ErrorPanel';
@@ -72,6 +73,8 @@ export class ErrorBoundary extends Component<Props, State> {
       error: crashLogError(report),
       ...crashLogData(report, 'CAUGHT'),
     });
+    // One screen failed (not the whole app): a clickstream render_error, by its error's name only.
+    if (report.scope === 'page') reportRenderError(error);
     this.setState({ report });
   }
 

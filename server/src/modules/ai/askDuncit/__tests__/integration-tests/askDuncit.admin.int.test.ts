@@ -139,7 +139,8 @@ describe('one person’s tools', () => {
   it('says what decides each one', async () => {
     const id = await account();
     expect(await standing(id, 'account_update_my_profile')).toMatchObject({ standing: 'ALLOWED', approval_required: true, override: 'DEFAULT' });
-    expect(await standing(id, 'pods_pods_table')).toMatchObject({ standing: 'NOT_IN_APP', allowed: false });
+    // A Pods console table no member app or Partners screen sends (podsTable is sent by the Partners club hosts pages).
+    expect(await standing(id, 'pods_admin_free_arrangements_table')).toMatchObject({ standing: 'NOT_IN_APP', allowed: false });
     expect(await standing(id, 'find_pods')).toMatchObject({ standing: 'ALLOWED', built_in: true, approval_required: false });
     await askDuncitUsers.update(id, { access: 'READ_ONLY', blocked_tools: ['find_pods'] }, actor);
     expect(await standing(id, 'account_update_my_profile')).toMatchObject({ standing: 'WRITES_OFF' });

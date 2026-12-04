@@ -1,8 +1,10 @@
 import { useCallback, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { useParams } from 'react-router';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Alert, Stack } from '@mui/material';
 import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { DuncitButton } from '@duncit/buttons';
 import { CLUB_ADMIN_POD_LOOKUPS, CLUB_ADMIN_PODS_TABLE } from '@duncit/pod-form';
 import { useRequestPodChange } from '@duncit/pod-change-requests';
 import { useDebouncedValue } from '@duncit/ui';
@@ -74,6 +76,18 @@ export default function ClubPodsPage() {
           <CreatePodLauncher clubId={clubId} normalTo={`${podsPath}/new`} />
         }
       />
+      {/* The club's WhatsApp automation — beside its pods, as on the Partners console. */}
+      <DuncitButton
+        variant="outlined"
+        size="small"
+        startIcon={<WhatsAppIcon />}
+        component={RouterLink}
+        to={`/clubs/${clubId}/whatsapp`}
+        data-testid="club-pods-whatsapp"
+        sx={{ alignSelf: 'flex-start' }}
+      >
+        {t('directory.clubs.tabWhatsapp')}
+      </DuncitButton>
       {lookups.error && <Alert data-testid="club-pods-page-error" severity="error">{lookups.error.message}</Alert>}
 
       <ClubPodsFilters search={search} onSearch={setSearch} status={status} onStatus={setStatus} />

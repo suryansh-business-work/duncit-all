@@ -57,6 +57,20 @@ export const appConfig = {
         { label: 'MSG91 Settings', labelKey: 'shell.nav.msg91Settings', to: '/msg91-otp/settings', icon: 'tune' },
       ],
     },
+    {
+      // Every CRM call through Twilio or Vobiz: what it cost, the Vobiz credit,
+      // the AI agent's latency and each call's event timeline. Carrier keys sit
+      // on Carrier Settings, the VOBIZ / TWILIO categories of Environment Variables.
+      label: 'Calls', labelKey: 'shell.nav.calls',
+      icon: 'callback',
+      children: [
+        { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/calls', icon: 'dashboard' },
+        { label: 'All Calls', labelKey: 'shell.nav.callLogs', to: '/calls/logs', icon: 'article' },
+        { label: 'Vobiz Account', labelKey: 'shell.nav.vobizAccount', to: '/calls/vobiz', icon: 'wallet' },
+        { label: 'Event Log', labelKey: 'shell.nav.callEvents', to: '/calls/events', icon: 'timeline' },
+        { label: 'Carrier Settings', labelKey: 'shell.nav.callSettings', to: '/calls/settings', icon: 'tune' },
+      ],
+    },
   ],
   modules: [],
 } satisfies AppConfig;

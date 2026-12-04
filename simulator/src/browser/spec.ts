@@ -27,6 +27,8 @@ export const sessionSpecSchema = z.object({
   network: z.enum(NETWORK_PROFILES).default('NONE'),
   policy: z.object({
     navigation_hosts: z.array(host).min(1).max(40),
+    /** Pages the application links out to (its Terms, its Privacy Policy): they may be opened and read, never changed. */
+    link_hosts: z.array(host).max(20).default([]),
     resource_hosts: z.array(host).max(80).default([]),
     graphql_url: z.string().max(300).default(''),
     read_only: z.boolean(),

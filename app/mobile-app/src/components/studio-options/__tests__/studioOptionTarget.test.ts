@@ -1,4 +1,4 @@
-import { STUDIO_OPTION_LIST, STUDIO_OPTIONS_ENTRY } from '@duncit/utils';
+import { STUDIO_OPTION_LIST, STUDIO_OPTIONS_ENTRY, STUDIO_SHARED_SECTIONS } from '@duncit/utils';
 import { partnerPortalUrl } from '@duncit/onboarding';
 
 import { linking } from '@/navigation/linking';
@@ -17,7 +17,11 @@ function linkedScreens(node: unknown): string[] {
   ]);
 }
 
-const EVERY_OPTION = Object.values(STUDIO_OPTION_LIST).flat();
+const EVERY_OPTION = [
+  ...Object.values(STUDIO_OPTION_LIST).flat(),
+  // Help, Gig Jobs and Earn end every studio, so their screens must be linked too.
+  ...STUDIO_SHARED_SECTIONS.flatMap((section) => section.items),
+];
 
 describe('studioOptionTarget', () => {
   it('opens an option with a native route on that screen', () => {
@@ -29,10 +33,12 @@ describe('studioOptionTarget', () => {
   });
 
   it('opens an option the app has no screen for in the Partner console', () => {
-    const brands = STUDIO_OPTION_LIST.ECOMM.find((item) => item.key === 'brands');
-    expect(brands && studioOptionTarget(brands)).toEqual({
+    // Every catalogue option has an app screen now; an option without a route
+    // (e.g. a newer Partner page an older app build does not know) still opens
+    // the Partner console.
+    expect(studioOptionTarget({ portal: '/ecomm-brand/new-page' })).toEqual({
       kind: 'portal',
-      url: partnerPortalUrl('/ecomm-brand'),
+      url: partnerPortalUrl('/ecomm-brand/new-page'),
     });
   });
 
@@ -57,6 +63,26 @@ describe('studioOptionTarget', () => {
       VenuePublish: 'venues/publish',
       HostPublish: 'host/publish',
       VenuePods: 'venues/pods',
+      HostRequestedPods: 'host/requested-pods',
+      HostDraftPods: 'host/draft-pods',
+      VenueChangeRequests: 'venues/change-requests',
+      HostChangeRequests: 'host/change-requests',
+      ClubChangeRequests: 'clubs/change-requests',
     });
+  });
+
+  it('opens Your Pods and the Venue Dashboard on the new paths, and still on the old ones', () => {
+    const screens = linking.config?.screens ?? {};
+    expect(screens).toMatchObject({
+      HostManage: { path: 'host/pods', alias: ['host/manage'] },
+      VenueManage: { path: 'venues/dashboard', alias: ['venues/manage'] },
+    });
+  });
+
+  it('sends every option, the shared ones included, somewhere: a screen or the Partner app', () => {
+    for (const item of EVERY_OPTION) {
+      const target = studioOptionTarget(item);
+      expect(target.kind === 'route' ? target.route : target.url).toBeTruthy();
+    }
   });
 });

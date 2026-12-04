@@ -79,8 +79,25 @@ export const appConfig = {
         { label: 'Funnels', labelKey: 'shell.nav.productFunnels', to: '/product/funnels', icon: 'compare' },
         { label: 'Retention', labelKey: 'shell.nav.productRetention', to: '/product/retention', icon: 'callback' },
         { label: 'Sessions', labelKey: 'shell.nav.productSessions', to: '/product/sessions', icon: 'timeline' },
+        { label: 'Time Spent', labelKey: 'shell.nav.productTimeSpent', to: '/product/time-spent', icon: 'speed' },
         { label: 'User Analytics', labelKey: 'shell.nav.productUsers', to: '/product/users', icon: 'user-search' },
         { label: 'Events Explorer', labelKey: 'shell.nav.productEvents', to: '/product/events', icon: 'article' },
+      ],
+    },
+    {
+      // How people move through every app, tap by tap: activity, heatmaps, replays, intelligence,
+      // and the data, configuration and jobs behind it. Eight pages; each page's tabs live in the URL.
+      label: 'Clickstream & Behaviour', labelKey: 'analytics.clickstream.nav.group',
+      icon: 'insights',
+      children: [
+        { label: 'Overview', labelKey: 'analytics.clickstream.nav.overview', to: '/clickstream/overview', icon: 'dashboard' },
+        { label: 'Activity Explorer', labelKey: 'analytics.clickstream.nav.activity', to: '/clickstream/activity', icon: 'timeline' },
+        { label: 'Heatmaps', labelKey: 'analytics.clickstream.nav.heatmaps', to: '/clickstream/heatmaps', icon: 'widgets' },
+        { label: 'Sessions & Recordings', labelKey: 'analytics.clickstream.nav.sessions', to: '/clickstream/sessions', icon: 'movie' },
+        { label: 'Funnels & Intelligence', labelKey: 'analytics.clickstream.nav.intelligence', to: '/clickstream/intelligence', icon: 'compare' },
+        { label: 'Data Management', labelKey: 'analytics.clickstream.nav.data', to: '/clickstream/data', icon: 'storage' },
+        { label: 'Configuration', labelKey: 'analytics.clickstream.nav.configuration', to: '/clickstream/configuration', icon: 'settings' },
+        { label: 'Scheduler & Audit', labelKey: 'analytics.clickstream.nav.scheduler', to: '/clickstream/scheduler', icon: 'backup' },
       ],
     },
     {

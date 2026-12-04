@@ -58,6 +58,9 @@ vi.mock('../../src/components/AppShell', () => ({
   default: ({ children }: { children: ReactNode }) => <div data-testid="app-shell">{children}</div>,
 }));
 
+// jsdom has no canvas: a real chart breaks the page on its first update, and the controls after it are never pressed.
+vi.mock('react-chartjs-2', () => ({ Line: () => <div role="img" />, Bar: () => <div role="img" /> }));
+
 /**
  * Reel Studio draws with Remotion, which jsdom cannot host: the player needs a
  * real video element and canvas, and `@remotion/media` pulls in a decoder

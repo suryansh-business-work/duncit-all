@@ -286,6 +286,7 @@ describe('what the server refuses', () => {
     ['windows[0].ends_at', 'windows.0.ends_at', 'schedule'],
     ['ends_at', 'ends_at', 'schedule'],
     ['utm_campaign', 'utm_campaign', 'basics'],
+    ['goal', 'goal', 'content'],
   ])('%s is the form’s %s, on the step %s', (path, field, step) => {
     expect(formPath(path)).toBe(field);
     expect(stepOf(path)).toBe(step);

@@ -4,6 +4,7 @@ import { assertCan, requireSimulator, type SimulatorActor } from './access/simul
 import type { SimulatorEnvironment, SimulatorPermission } from './simulator.constants';
 import { simulatorSessionService } from './sessions/simulatorSession.service';
 import { forbidden } from './simulator.errors';
+import { credentialEntryOf } from './vault/simulatorAccount.entry';
 import { simulatorAccountService } from './vault/simulatorAccount.service';
 import { testAccountSignIn } from './vault/simulatorAccount.test-login';
 
@@ -30,6 +31,11 @@ export const simulatorAccountResolvers = {
       simulatorAccountService.get(args.id, await requireSimulator(ctx, 'simulator.credentials.view_metadata', 'simulatorAccount')),
     simulatorAccountsTable: async (_p: Parent, args: { query?: TableQueryInput | null }, ctx: GraphQLContext) =>
       simulatorAccountService.table(args.query, await requireSimulator(ctx, 'simulator.credentials.view_metadata', 'simulatorAccountsTable')),
+    // Only a link: the person who opens it still needs simulator.credentials.create in the portal.
+    simulatorAddAccountLink: async (_p: Parent, args: { application_key: string; environment: SimulatorEnvironment }, ctx: GraphQLContext) => {
+      await requireSimulator(ctx, 'simulator.credentials.view_metadata', 'simulatorAddAccountLink');
+      return credentialEntryOf(args.application_key, args.environment);
+    },
   },
 };
 

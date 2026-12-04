@@ -3,6 +3,7 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import { Text } from 'tamagui';
 
 import { FormLayout } from '@/components/mobile/FormLayout';
+import { trackFollowupScheduled } from '@/features/analytics/crmEvents';
 import { CrmAppCreateReminderDocument } from '@/graphql/reminders';
 import { ReminderForm, reminderDueDate, type ReminderValues } from '@/forms/reminder';
 import { gqlRequest } from '@/services/graphql.client';
@@ -30,6 +31,7 @@ export function AddReminderScreen() {
           notes: values.notes || null,
         },
       });
+      trackFollowupScheduled(params.kind ?? null, params.id ?? null, 'reminder');
       haptics.success();
       navigation.goBack();
     } catch (err) {

@@ -20,6 +20,7 @@ import {
 import type { EnvEntryConfig } from './envEntry.service';
 import { envAttemptService, type EnvTestAttempts } from './envAttempt.service';
 import { recordTest } from './envTestLog.service';
+import { vobizTestCall } from '@modules/crm/call/vobiz/vobiz.probe';
 import { normalizePhone } from '@modules/platform/otp/otp.service';
 import {
   msg91Identifier,
@@ -386,6 +387,18 @@ const impl = {
     }
   },
 
+  /** Place a real Vobiz call to `to` from the entry's own caller ID and credentials. */
+  async vobizCall(id: string, to: string): Promise<EnvTestRichResult> {
+    const config = await rawConfig(id, 'VOBIZ');
+    try {
+      const result = await vobizTestCall((key) => str(config, key), to);
+      if (result.ok) await touch(id);
+      return result;
+    } catch (err) {
+      return { ok: false, message: err instanceof Error ? err.message : 'Vobiz call failed' };
+    }
+  },
+
   /** Run a tiny prompt against an OpenAI entry's API key. */
   async openai(id: string, prompt: string): Promise<EnvTestRichResult> {
     const config = await rawConfig(id, 'OPENAI');
@@ -476,6 +489,7 @@ export const envEntryTests = {
     tracked(id, 'IMAGEKIT_UPLOAD', actor, () => impl.imagekitUpload(id, fileBase64, fileName)),
   pexels: (id: string, query: string, actor?: Actor) => tracked(id, 'PEXELS', actor, () => impl.pexels(id, query)),
   twilioCall: (id: string, to: string, actor?: Actor) => tracked(id, 'TWILIO_CALL', actor, () => impl.twilioCall(id, to)),
+  vobizCall: (id: string, to: string, actor?: Actor) => tracked(id, 'VOBIZ_CALL', actor, () => impl.vobizCall(id, to)),
   openai: (id: string, prompt: string, actor?: Actor) => tracked(id, 'OPENAI', actor, () => impl.openai(id, prompt)),
   gemini: (id: string, prompt: string, actor?: Actor) => tracked(id, 'GEMINI', actor, () => impl.gemini(id, prompt)),
   // Only a send stamps the entry: it is the step that proves the widget AND the

@@ -17,6 +17,9 @@ services:
       # Reach the WhatsApp gateway over the internal Docker network — calling the
       # public domain from inside the container fails on hairpin NAT.
       OPENWA_INTERNAL_URL: http://open-wa:2024
+      # Where the gateway posts its events (signed): this server, as the gateway container
+      # reaches it. The gateway's open-wa.env allows the host (SSRF_ALLOWED_HOSTS=server).
+      OPENWA_WEBHOOK_URL: http://server:2001/openwa/webhook
       # The CRM email verifier (the `reacher` service below), internal network only.
       REACHER_INTERNAL_URL: http://reacher:8080
       # Duncit Intel's vector index (the `qdrant` service below), internal network only.
@@ -397,6 +400,20 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:2051:8080"
+  # The Agents console (agents.duncit.com).
+  agents:
+    image: ${DOCKERHUB_USERNAME}/duncit-agents:${IMAGE_TAG:-latest}
+    container_name: duncit-agents
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2052:8080"
+  # The Engagement console (engagement.duncit.com).
+  engagement:
+    image: ${DOCKERHUB_USERNAME}/duncit-engagement:${IMAGE_TAG:-latest}
+    container_name: duncit-engagement
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2053:8080"
 
   # The Targets console (targets.duncit.com).
   targets:

@@ -69,7 +69,7 @@ export function cachedDuid(): string | null {
  * a display string for bug reports, and narrowing the union per platform would
  * be ceremony for one label.
  */
-function deviceModel(): string {
+export function deviceModel(): string {
   const constants = Platform.constants as unknown as Record<string, unknown> | undefined;
   const model = constants?.Model ?? constants?.Brand ?? constants?.systemName;
   return typeof model === 'string' ? model : '';

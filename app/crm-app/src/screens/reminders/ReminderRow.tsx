@@ -5,6 +5,7 @@ import { Text, XStack, YStack, useTheme } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { CrmAppToggleReminderDocument } from '@/graphql/reminders';
+import { trackTaskCompleted } from '@/features/analytics/crmEvents';
 import { displayDateTime } from '@/features/reminders/reminderTime';
 import { dueUrgency } from '@/features/reminders/urgency';
 import { isLeadKind } from '@/features/leads/leadKinds';
@@ -85,6 +86,8 @@ export function ReminderRow({
     setFailed(false);
     try {
       await gqlRequest(CrmAppToggleReminderDocument, { id: reminder.id });
+      // Pending → done is a completed task; done → pending is not.
+      if (!done) trackTaskCompleted(reminder.entity_type, reminder.lead_id ?? null);
       onChanged();
     } catch (error) {
       logs.crmApp.warn('crm-app/ReminderRow', 'toggle', { error });

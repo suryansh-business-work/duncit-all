@@ -16,11 +16,8 @@ jest.mock('@/hooks/useAskDuncit', () => ({ useAskDuncit: jest.fn() }));
 jest.mock('@/hooks/useAskDuncitVoice', () => ({
   useAskDuncitVoice: () => ({
     speakingId: null,
-    recording: false,
-    transcribing: false,
+    dictation: { phase: 'IDLE', levels: [], start: jest.fn(), stop: jest.fn(), cancel: jest.fn() },
     speak: jest.fn(),
-    start: jest.fn(),
-    stop: jest.fn(),
   }),
 }));
 jest.mock('@/hooks/useKeyboardInset', () => ({ useKeyboardInset: jest.fn(() => 0) }));

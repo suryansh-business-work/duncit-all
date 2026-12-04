@@ -8,13 +8,20 @@ import {
   foodOrderNextStep,
   foodPriceDisplay,
   foodTableFromParam,
+  hiddenFoodErrorKey,
+  hiddenFoodErrorMessage,
+  kitchenNextStep,
+  kitchenUrgency,
   parseFoodTables,
   toFoodMenuSaveInput,
+  venueKitchenPath,
+  type FoodFormPart,
   type FoodMenuFormValues,
   type FoodMenuMode,
   type FoodOwnerStats,
   type VenueFoodOrderStatus,
   type VenueFoodPaymentStatus,
+  type VenueKitchenRole,
 } from '@duncit/utils';
 import { venueVideosOf } from '@duncit/forms/schemas';
 import { defineDemo, defineDemos } from '../types';
@@ -80,6 +87,11 @@ interface PriceMock {
   saving_display: string;
 }
 
+interface PartMock {
+  part: FoodFormPart;
+  errors: Record<string, unknown>;
+}
+
 interface TablesMock {
   typed: string;
   scanned: string;
@@ -89,6 +101,15 @@ interface TablesMock {
 interface FlowMock {
   status: VenueFoodOrderStatus;
   payment_status: VenueFoodPaymentStatus;
+}
+
+interface ScreenMock {
+  venueId: string;
+  role: VenueKitchenRole;
+  /** What the server's board sends this role's screen as moves_to (a chef's, here). */
+  movesTo: VenueFoodOrderStatus[];
+  status: VenueFoodOrderStatus;
+  minutesWaiting: number;
 }
 
 export default defineDemos('venue-food', [
@@ -140,6 +161,22 @@ export default defineDemos('venue-food', [
     mock: { price: '120', original_price: '150', saving_display: 'PERCENT' },
     compute: (mock) => ({ 'foodPriceDisplay': foodPriceDisplay(mock) }),
   }),
+  defineDemo<PartMock>({
+    id: 'menu-vs-settings',
+    title: 'Food Menu vs Food Settings: a refusal on the other page',
+    note: 'Each page draws one half of the food block but saves the whole venue. Switch part between menu, settings and all, and see which refusal is named above the form.',
+    mock: {
+      part: 'menu',
+      errors: {
+        food_menu: [{ name: { type: 'custom', message: 'Give this menu item a name' } }],
+        food_ordering: { enabled: { type: 'custom', message: 'No Razorpay account is linked yet' } },
+      },
+    },
+    compute: (mock) => ({
+      'Named above the form': hiddenFoodErrorMessage(mock.errors, mock.part),
+      'Sentence key': mock.part === 'all' ? null : hiddenFoodErrorKey(mock.part),
+    }),
+  }),
   defineDemo<TablesMock>({
     id: 'tables-and-videos',
     title: 'Table stickers and videos',
@@ -163,6 +200,24 @@ export default defineDemos('venue-food', [
     compute: (mock) => ({
       'Next step': foodOrderNextStep(mock),
       'Can cancel & refund': canCancelFoodOrder(mock),
+    }),
+  }),
+  defineDemo<ScreenMock>({
+    id: 'staff-screens',
+    title: 'What each staff order screen shows and may do',
+    note:
+      'Food Orders › Order screens hands out one link per role. The server decides each role’s steps and sends them as moves_to (owner and manager: up to SERVED; chef: up to READY; kitchen: none). Change moves_to or the order’s status and watch the step its screen offers; minutes paid ago turn a card amber at 10 and red at 20. No screen cancels or refunds.',
+    mock: {
+      venueId: '64b7f0c2a1e4c9d3f0a1b2c3',
+      role: 'CHEF',
+      movesTo: ['ACCEPTED', 'PREPARING', 'READY'],
+      status: 'PREPARING',
+      minutesWaiting: 12,
+    },
+    compute: (mock) => ({
+      'Screen link (Partners console path)': venueKitchenPath(mock.venueId, mock.role),
+      'Step its screen offers': kitchenNextStep(mock.movesTo, { status: mock.status }),
+      'Card colour': kitchenUrgency(mock.minutesWaiting),
     }),
   }),
 ]);

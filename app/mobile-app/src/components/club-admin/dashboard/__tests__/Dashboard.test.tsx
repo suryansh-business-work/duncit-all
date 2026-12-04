@@ -140,16 +140,36 @@ describe('KpiGroupsSection', () => {
     fill_rate: 0.75,
   };
 
-  it('shows the four groups, each under its heading, with tiles two to a row', () => {
+  const FOLDED = ['engagement', 'community', 'revenue'];
+
+  it('leads with the four Overview tiles and folds the other groups under "See more"', () => {
     renderWithProviders(<KpiGroupsSection kpis={kpis} />);
-    for (const key of ['overview', 'engagement', 'community', 'revenue']) {
+    expect(screen.getByTestId('club-dashboard-group-overview')).toBeOnTheScreen();
+    FOLDED.forEach((key) => expect(screen.queryByTestId(`club-dashboard-group-${key}`)).toBeNull());
+    expect(screen.getAllByTestId('stat-tile')).toHaveLength(4);
+    const toggle = screen.getByTestId('club-dashboard-kpis-more');
+    expect(toggle).toHaveTextContent('studioMenu.seeMore');
+    expect(toggle.props['aria-expanded']).toBe(false);
+  });
+
+  it('opens all four groups, each under its heading, and folds them again', () => {
+    renderWithProviders(<KpiGroupsSection kpis={kpis} />);
+    fireEvent.press(screen.getByTestId('club-dashboard-kpis-more'));
+    for (const key of ['overview', ...FOLDED]) {
       expect(screen.getByTestId(`club-dashboard-group-${key}`)).toBeOnTheScreen();
     }
     // Fourteen cards altogether.
     expect(screen.getAllByTestId('stat-tile')).toHaveLength(14);
+    expect(screen.getByTestId('club-dashboard-kpis-more')).toHaveTextContent('studioMenu.seeLess');
+    expect(screen.getByTestId('club-dashboard-kpis-more').props['aria-expanded']).toBe(true);
+
+    fireEvent.press(screen.getByTestId('club-dashboard-kpis-more'));
+    expect(screen.getAllByTestId('stat-tile')).toHaveLength(4);
   });
+
   it('writes counts big and money in the admin currency', () => {
     renderWithProviders(<KpiGroupsSection kpis={kpis} />);
+    fireEvent.press(screen.getByTestId('club-dashboard-kpis-more'));
     const values = screen.getAllByTestId('stat-tile-value').map((node) => node.props.children);
     expect(values).toContain(formatCount(3));
     expect(values).toContain(formatMoney(125000, { symbol: '₹' }));

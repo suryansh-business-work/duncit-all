@@ -18,6 +18,7 @@ export default function PodsTable<T extends PodRowBase>({
   renderActions,
   actionsWidth = 120,
   renderMonitor,
+  renderSubtitle,
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
   const columns = useMemo<DuncitColumn<T>[]>(() => {
@@ -43,6 +44,7 @@ export default function PodsTable<T extends PodRowBase>({
             {clubName(pod.club_id)}
           </Typography>
         )}
+        {renderSubtitle?.(pod)}
       </Box>
     );
     const placeValue = (pod: T) =>
@@ -148,7 +150,7 @@ export default function PodsTable<T extends PodRowBase>({
       });
     }
     return cols;
-  }, [actionsWidth, clubName, venueName, renderActions, renderMonitor, t]);
+  }, [actionsWidth, clubName, venueName, renderActions, renderMonitor, renderSubtitle, t]);
 
   return (
     <DuncitTable<T>

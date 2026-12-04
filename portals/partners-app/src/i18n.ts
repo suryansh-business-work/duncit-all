@@ -1,9 +1,12 @@
 import {
   flattenCatalogue,
+  DIRECTORY_BUNDLE,
   FULFILMENT_BUNDLE,
   MWEB_BUNDLE,
   PACKAGING_BUNDLE,
   PARTNERS_BUNDLE,
+  STUDIO_MENU_BUNDLE,
+  VENUE_FOOD_OWNER_BUNDLE,
   useTranslation as useSharedTranslation,
 } from '@duncit/app-settings';
 
@@ -24,6 +27,16 @@ const SHARED_MWEB_PREFIXES = [
   'mweb.brandWarehouses.state',
   // The venue ↔ host chat's shared words (button, empty, refusal, failures) — one wording on every surface.
   'mweb.venueChat.',
+  // The password policy's messages (@duncit/forms passwordPairFields) — the staff screen login form.
+  'mweb.auth.validation.',
+  // Host Share's payout lines (@duncit/utils hostPayoutLines).
+  'mweb.hostManage.',
+  // Your Categories' apply button and the application it opens (@duncit/earn HostApplyFlow):
+  // its heading, Submit, failure and success copy, Back / Continue and the success screen's Okay.
+  'mweb.hostApply.',
+  'mweb.common.back',
+  'mweb.common.continue',
+  'mweb.surveyOnboarding.okay',
 ];
 
 const sharedMwebCopy = Object.fromEntries(
@@ -49,7 +62,18 @@ export const PARTNERS_FALLBACK = {
   ...flattenCatalogue(PACKAGING_BUNDLE),
   // Order status / method words (@duncit/utils statusLabel) — shared with mWeb and the Products portal.
   ...flattenCatalogue(FULFILMENT_BUNDLE),
+  // The food desk (@duncit/venue-food) and the venue staff screens (/kitchen): a kitchen TV
+  // that cannot reach the localization API must still read its board in words, not keys.
+  ...flattenCatalogue(VENUE_FOOD_OWNER_BUNDLE),
+  // studioMenu.*: the Studio's groups, ⓘ text and search — the same keys mWeb and native render.
+  ...flattenCatalogue(STUDIO_MENU_BUNDLE),
   ...sharedMwebCopy,
+  // A club's WhatsApp panel (@duncit/whatsapp-groups) speaks the Clubs console's own words.
+  ...Object.fromEntries(
+    Object.entries(flattenCatalogue(DIRECTORY_BUNDLE)).filter(
+      ([key]) => key.startsWith('directory.clubs.whatsapp.') || key === 'directory.clubs.tabWhatsapp',
+    ),
+  ),
 };
 
 export const useTranslation = () => useSharedTranslation(PARTNERS_FALLBACK);

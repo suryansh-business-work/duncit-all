@@ -59,7 +59,8 @@ describe('a signed link', () => {
 
   it('saves the file when asked to', async () => {
     const res = await request(app).get(`${linkTo(NAME)}?download=1`);
-    expect(res.headers['content-disposition']).toBe(`attachment; filename="${NAME}"`);
+    // content-disposition 2 (express 5.3) leaves a plain filename unquoted; 1.x quoted it. Both are RFC 6266.
+    expect(res.headers['content-disposition']).toMatch(/^attachment; filename="?recording\.webm"?$/);
   });
 });
 

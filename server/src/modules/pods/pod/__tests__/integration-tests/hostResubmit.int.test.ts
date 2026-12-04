@@ -157,7 +157,7 @@ describe('hostResubmitPod — venue-rejected booking cycle', () => {
   });
 
   it('goes live immediately when resubmitted as a virtual pod', async () => {
-    const pod = await seedDeclinedPod({ venue_id: new Types.ObjectId() });
+    const pod = await seedDeclinedPod({ venue_id: new Types.ObjectId(), venue_decline_reason: 'Closed that day' });
     const res = await podService.hostResubmit(String(pod._id), hostId, {
       pod_mode: 'VIRTUAL',
       meeting_platform: 'Zoom',
@@ -170,6 +170,8 @@ describe('hostResubmitPod — venue-rejected booking cycle', () => {
     expect(res.is_active).toBe(true);
     expect(res.venue_id).toBeNull();
     expect(res.venue_slot_id).toBeNull();
+    // The old venue's refusal no longer speaks for the pod.
+    expect((await PodModel.findById(pod._id))?.venue_decline_reason ?? null).toBeNull();
   });
 
   it('refuses to keep a partner venue without picking a fresh slot', async () => {

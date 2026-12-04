@@ -14,6 +14,7 @@ vi.mock('@duncit/media-picker', async () => ({
 
 interface SaveInput {
   home_all_vibe_icon_url: string;
+  home_all_vibe_icon_dark_url: string;
   home_show_all_vibe_categories: boolean;
   home_all_vibe_icon_layout: { position: string; width: number; height: number };
 }
@@ -25,6 +26,7 @@ const saveMock = (input: SaveInput): MockedResponse => ({
     data: {
       updateBranding: brandingNode({
         home_all_vibe_icon_url: input.home_all_vibe_icon_url,
+        home_all_vibe_icon_dark_url: input.home_all_vibe_icon_dark_url,
         home_show_all_vibe_categories: input.home_show_all_vibe_categories,
         home_all_vibe_icon_layout: layoutNode(
           input.home_all_vibe_icon_layout.position,
@@ -42,6 +44,7 @@ const saveErrorMock = (input: SaveInput, error: Error): MockedResponse => ({
 });
 
 const iconField = () => screen.getByLabelText('All tab icon') as HTMLInputElement;
+const darkField = () => screen.getByLabelText('All tab icon (dark mode)') as HTMLInputElement;
 const widthField = () => screen.getByLabelText('Width') as HTMLInputElement;
 const heightField = () => screen.getByLabelText('Height') as HTMLInputElement;
 const showAllSwitch = () =>
@@ -128,6 +131,7 @@ describe('AllVibeIconCard', () => {
   it('saves the icon, the home toggle and a __typename-free layout', async () => {
     const input: SaveInput = {
       home_all_vibe_icon_url: 'https://cdn.test/new.png',
+      home_all_vibe_icon_dark_url: '',
       home_show_all_vibe_categories: true,
       home_all_vibe_icon_layout: { position: 'BOTTOM', width: 72, height: 40 },
     };
@@ -157,9 +161,40 @@ describe('AllVibeIconCard', () => {
     expect(saveButton().disabled).toBe(true);
   });
 
+  it('loads the saved dark-mode icon and saves a new one beside the light icon', async () => {
+    const input: SaveInput = {
+      home_all_vibe_icon_url: 'https://cdn.test/all.png',
+      home_all_vibe_icon_dark_url: 'https://cdn.test/all-dark-2.png',
+      home_show_all_vibe_categories: false,
+      home_all_vibe_icon_layout: { position: 'TOP', width: 40, height: 40 },
+    };
+    renderWithProviders(<AllVibeIconCard />, [
+      brandingMock({
+        home_all_vibe_icon_url: 'https://cdn.test/all.png',
+        home_all_vibe_icon_dark_url: 'https://cdn.test/all-dark.png',
+        home_all_vibe_icon_layout: layoutNode('TOP', 40, 40),
+      }),
+      saveMock(input),
+      brandingMock({
+        home_all_vibe_icon_url: 'https://cdn.test/all.png',
+        home_all_vibe_icon_dark_url: input.home_all_vibe_icon_dark_url,
+        home_all_vibe_icon_layout: layoutNode('TOP', 40, 40),
+      }),
+    ]);
+
+    await waitFor(() => expect(darkField().value).toBe('https://cdn.test/all-dark.png'));
+    expect(saveButton().disabled).toBe(true);
+    fireEvent.change(darkField(), { target: { value: 'https://cdn.test/all-dark-2.png' } });
+    expect(saveButton().disabled).toBe(false);
+    fireEvent.click(saveButton());
+
+    expect(await screen.findByText('Saved')).toBeTruthy();
+  });
+
   it('shows the failure and leaves the edits in place', async () => {
     const input: SaveInput = {
       home_all_vibe_icon_url: 'https://cdn.test/old.png',
+      home_all_vibe_icon_dark_url: '',
       home_show_all_vibe_categories: false,
       home_all_vibe_icon_layout: { position: 'RIGHT', width: 40, height: 40 },
     };

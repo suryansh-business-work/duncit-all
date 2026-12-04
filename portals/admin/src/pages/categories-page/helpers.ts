@@ -41,6 +41,7 @@ export function buildUpdateInput(
   const base = {
     name: form.name,
     icon: form.icon,
+    icon_dark: form.icon_dark,
     description: form.description,
     media,
     sort_order: form.sort_order,
@@ -76,6 +77,7 @@ export function buildCreateInput(
     level,
     parent_id: parentId,
     icon: form.icon,
+    icon_dark: form.icon_dark,
     description: form.description,
     media,
     sort_order: form.sort_order,

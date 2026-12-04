@@ -585,7 +585,8 @@ describe('who may do what', () => {
   it('lets Tech manage and every console with a picker read its options', async () => {
     await expect(Query.openAiModelCatalog(null, {}, as('TECH_MANAGER'))).resolves.toMatchObject({ configured: true });
     await expect(Query.openAiModelsTable(null, {}, as('SUPER_ADMIN'))).resolves.toMatchObject({ total: LISTED.length });
-    for (const role of ['AI_MANAGER', 'INTEL_MANAGER', 'TECH_MANAGER']) {
+    // CRM_MANAGER: the AI Call dialog lets the agent pick the model the call's agent speaks with.
+    for (const role of ['AI_MANAGER', 'INTEL_MANAGER', 'TECH_MANAGER', 'CRM_MANAGER']) {
       await expect(Query.openAiModelOptions(null, { kind: 'CHAT' }, as(role))).resolves.toMatchObject({ kind: 'CHAT' });
     }
     await expect(Mutation.setOpenAiModelEnabled(null, { model: 'gpt-6-luna', enabled: true }, as('TECH_MANAGER'))).resolves.toMatchObject({ enabled: true });
@@ -606,5 +607,6 @@ describe('who may do what', () => {
       expect(() => Mutation.updateOpenAiModelLimits(null, { input: { high_input_per_1m: 2, high_output_per_1m: 9, shutdown_warn_days: 5 } }, ctx)).toThrow();
     }
     expect(() => Query.openAiModelOptions(null, { kind: 'CHAT' }, as('USER'))).toThrow();
+    expect(() => Mutation.setOpenAiModelEnabled(null, { model: 'gpt-4o', enabled: false }, as('CRM_MANAGER'))).toThrow();
   });
 });

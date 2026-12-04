@@ -16,11 +16,16 @@ import type { AppNavItem, SearchItem } from '../types';
  * yet renders exactly as it did. The caller memoises the result, so building a
  * fresh tree here costs one pass per language change rather than one per render.
  */
+/** A comma-separated translation as its separate words. */
+const splitKeywords = (text: string): string[] =>
+  text.split(',').map((word) => word.trim()).filter(Boolean);
+
 export function localizeNav(items: AppNavItem[], t: Translator['t']): AppNavItem[] {
   return items.map((item) => ({
     ...item,
     label: item.labelKey ? t(item.labelKey) : item.label,
     caption: item.captionKey ? t(item.captionKey) : item.caption,
+    ...(item.keywordsKey ? { keywords: splitKeywords(t(item.keywordsKey)) } : {}),
     ...(item.badge?.labelKey
       ? { badge: { ...item.badge, label: t(item.badge.labelKey, { vars: { count: item.badge.count } }) } }
       : {}),

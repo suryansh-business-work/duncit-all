@@ -3,6 +3,7 @@ import { Stack, Typography } from '@mui/material';
 import { SectionCard, StatusChip } from '@duncit/ui';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
 import { labelOf } from '../shared/labels';
+import { useSimulatorAccess } from '../shared/access';
 import { useSimulatorAction } from '../shared/useSimulatorAction';
 import { ReviewFormBody } from '../studio/review';
 import { PRIVACY_COLOR, PRIVACY_KEY } from './labels';
@@ -13,9 +14,13 @@ interface Props {
   onChanged: () => void;
 }
 
-/** Somebody watched it and says whether it shows anything private. Nothing made from it is published before that. */
+/**
+ * Somebody watched it and says whether it shows anything private. Nothing made from it is published before that,
+ * so only a person who may publish decides it; anybody else sees the verdict.
+ */
 export default function PrivacyReview({ recording, onChanged }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { can } = useSimulatorAccess();
   const { busy, run } = useSimulatorAction('SimulatorPrivacyReview');
   const [review] = useMutation(REVIEW_RECORDING);
   const decide = async (approve: boolean, note: string) => {
@@ -41,7 +46,7 @@ export default function PrivacyReview({ recording, onChanged }: Readonly<Props>)
           </Typography>
         )}
         {recording.privacy_note && <Typography variant="body2">{recording.privacy_note}</Typography>}
-        <ReviewFormBody key={recording.privacy_reviewed_at} busy={busy} onDecide={decide} />
+        {can('simulator.video.publish') && <ReviewFormBody key={recording.privacy_reviewed_at} busy={busy} onDecide={decide} />}
       </Stack>
     </SectionCard>
   );

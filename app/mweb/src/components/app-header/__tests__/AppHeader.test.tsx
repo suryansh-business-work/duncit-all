@@ -52,7 +52,11 @@ vi.mock('../HeaderNotificationsBell', () => ({
 }));
 
 vi.mock('../HeaderSearchButton', () => ({
-  default: (props: any) => <div data-testid="search">{props.locationId}|{props.zoneName}</div>,
+  default: (props: any) => (
+    <div data-testid="search">
+      {props.locationId}|{props.zoneName}|{props.studioPath ?? 'pods'}
+    </div>
+  ),
 }));
 
 vi.mock('../HeaderToast', () => ({
@@ -73,16 +77,6 @@ vi.mock('../LocationDialog', () => ({
         <button type="button" onClick={props.onApply}>apply</button>
         <button type="button" onClick={() => props.onAutoApply('loc-2', 'ZoneB')}>auto-apply</button>
         <button type="button" onClick={props.onClose}>close-dialog</button>
-      </div>
-    ) : null,
-}));
-
-vi.mock('../profile-drawer/StudioSwitchDialog', () => ({
-  default: (props: any) =>
-    props.open ? (
-      <div data-testid="studio-switch">
-        <button type="button" onClick={() => props.onSelect('HOST')}>select-host</button>
-        <button type="button" onClick={props.onClose}>close-switch</button>
       </div>
     ) : null,
 }));
@@ -130,7 +124,7 @@ const headerData = {
     { id: 'c2', name: 'Sports', slug: 'sports', icon: '' },
   ],
   locations: [
-    { id: 'loc-1', location_id: 'L1', location_name: 'Delhi', location_image: '', city: 'Delhi', state: '', state_code: '', country: '', country_code: '', location_pincode: '', active_club_count: 3, location_zones: [] },
+    { id: 'loc-1', location_id: 'L1', location_name: 'Delhi', location_image: 'https://ik.imagekit.io/d/delhi.jpg', city: 'Delhi', state: '', state_code: '', country: '', country_code: '', location_pincode: '', active_club_count: 3, location_zones: [] },
     { id: 'loc-2', location_id: 'L2', location_name: 'Mumbai', location_image: '', city: 'Mumbai', state: '', state_code: '', country: '', country_code: '', location_pincode: '', active_club_count: 5, location_zones: [] },
   ],
   activePodLocationIds: ['loc-1'],
@@ -216,17 +210,18 @@ describe('AppHeader', () => {
     localStorage.setItem('token', 'header-test-token');
   });
 
-  it('renders greeting, location pill, tabs and email-verify alert in USER mode on Home', async () => {
+  it('draws Home as the photo header: the large tagline (no logo) over the city photo, the pill, tabs and the email alert', async () => {
     renderHeader();
-    await screen.findByTestId('greeting');
-    // The greeting names the signed-in user over the admin tagline.
-    expect(await screen.findByTestId('greeting-name')).toHaveTextContent('Ada');
-    expect(screen.getByTestId('greeting-tagline')).toHaveTextContent('Find your people');
-    // The city and zone live in the location pill on row one.
+    await screen.findByTestId('header-home-hero');
+    expect(screen.queryByRole('img', { name: 'Duncit' })).toBeNull();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Find your people');
+    expect(screen.queryByTestId('greeting')).toBeNull();
+    // The city pill sits under the brand, and the city's photo is behind it all.
     expect(await screen.findByTestId('header-location')).toHaveTextContent('Delhi · North');
-    // The header's search button shows on every USER-studio page, Home included,
-    // and searches the selected city and zone.
-    expect(screen.getByTestId('search')).toHaveTextContent('loc-1|North');
+    expect(screen.getByTestId('city-photo-header-photo')).toBeInTheDocument();
+    // Home's own search bar is just below, so the header's search button is left out here.
+    expect(screen.queryByTestId('search')).toBeNull();
+    expect(screen.getByTestId('bell')).toBeInTheDocument();
     expect(screen.getByTestId('tabs')).toHaveTextContent('tabs:all');
     // is_email_verified === false -> alert shown
     expect(await screen.findByText('Verify your email')).toBeInTheDocument();
@@ -248,7 +243,7 @@ describe('AppHeader', () => {
   });
 
   it.each([
-    '/host/manage',
+    '/host/pods',
     '/create-pod-ideas',
     '/clubs/c1/pods',
     '/clubs/c1/pods/newest-pod',
@@ -268,13 +263,13 @@ describe('AppHeader', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/profile?verifyEmail=1');
   });
 
-  it('opens the location dialog via greeting and applies a draft selection', async () => {
+  it('opens the location dialog from the city pill and applies a draft selection', async () => {
     const { props } = renderHeader({ selectedLocationId: 'loc-1' }, [
       ...headerMocks(),
       policiesMock,
     ]);
-    await screen.findByTestId('greeting');
-    fireEvent.click(screen.getByText('open-location'));
+    await screen.findByTestId('header-home-hero');
+    fireEvent.click(await screen.findByTestId('header-location'));
     const dialog = await screen.findByTestId('loc-dialog');
     expect(dialog).toBeInTheDocument();
     expect(screen.getByTestId('draft-loc')).toHaveTextContent('loc-1');
@@ -292,8 +287,8 @@ describe('AppHeader', () => {
       policiesMock,
       setLocationMock('loc-2', 'ZoneB'),
     ]);
-    await screen.findByTestId('greeting');
-    fireEvent.click(screen.getByText('open-location'));
+    await screen.findByTestId('header-home-hero');
+    fireEvent.click(await screen.findByTestId('header-location'));
     await screen.findByTestId('loc-dialog');
     fireEvent.click(screen.getByText('auto-apply'));
     expect(props.onLocationChange).toHaveBeenCalledWith('loc-2');
@@ -303,14 +298,14 @@ describe('AppHeader', () => {
 
   it('opens the location dialog in response to the global event', async () => {
     renderHeader();
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     fireEvent(window, new Event(OPEN_LOCATION_PICKER_EVENT));
     expect(await screen.findByTestId('loc-dialog')).toBeInTheDocument();
   });
 
   it('opens the account menu page', async () => {
     renderHeader();
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     fireEvent.click(screen.getByLabelText('Open account menu'));
     // The menu is its own route now, so opening it is a plain push.
     expect(mockNavigate).toHaveBeenCalledWith('/menu');
@@ -318,7 +313,7 @@ describe('AppHeader', () => {
 
   it('forwards notification toasts to the toast component', async () => {
     renderHeader();
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     expect(screen.getByTestId('toast')).toHaveTextContent('no-toast');
     fireEvent.click(screen.getByTestId('bell'));
     expect(screen.getByTestId('toast')).toHaveTextContent('T');
@@ -326,37 +321,25 @@ describe('AppHeader', () => {
     expect(screen.getByTestId('toast')).toHaveTextContent('no-toast');
   });
 
-  it('renders the studio chip and opens the switch dialog in a non-USER mode', async () => {
+  it('renders the studio chip in a non-USER mode, and it opens that Studio — the page the menu’s Studio entry opens', async () => {
     studioModeValue = 'HOST';
     renderHeader();
     const chip = await screen.findByText('Host Studio');
-    // greeting not rendered in studio mode; search hidden
+    // greeting not rendered in studio mode; the search searches the Host Studio
     expect(screen.queryByTestId('greeting')).toBeNull();
-    expect(screen.queryByTestId('search')).toBeNull();
+    expect(screen.getByTestId('search').textContent?.endsWith('|/host/options')).toBe(true);
     fireEvent.click(chip);
-    const dialog = await screen.findByTestId('studio-switch');
-    expect(dialog).toBeInTheDocument();
-    fireEvent.click(screen.getByText('select-host'));
-    expect(mockSetMode).toHaveBeenCalledWith('HOST');
-    // A role switch lands on the role's Studio page, not its dashboard.
     expect(mockNavigate).toHaveBeenCalledWith('/host/options');
-  });
-
-  it('closes the switch dialog without changing the role when it is dismissed', async () => {
-    studioModeValue = 'HOST';
-    renderHeader();
-    fireEvent.click(await screen.findByText('Host Studio'));
-    fireEvent.click(await screen.findByText('close-switch'));
+    // Roles are switched on the Studio page or from the menu, not from the header.
     expect(screen.queryByTestId('studio-switch')).toBeNull();
     expect(mockSetMode).not.toHaveBeenCalled();
-    expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('falls back to USER when the persisted studio mode is not in the user roles', async () => {
     studioModeValue = 'VENUE'; // me.roles = ['HOST'] -> resolveMode -> USER
     renderHeader();
     // USER mode -> greeting present, no chip
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     expect(screen.queryByText('Venue Studio')).toBeNull();
   });
 
@@ -372,20 +355,20 @@ describe('AppHeader', () => {
 
   it('auto-defaults location to the persisted choice when none selected', async () => {
     const { props } = renderHeader({ selectedLocationId: '' });
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     await waitFor(() => expect(props.onLocationChange).toHaveBeenCalledWith('loc-1'));
   });
 
   it('auto-defaults super category when none selected', async () => {
     const { props } = renderHeader({ selectedSuperCategory: '' });
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     await waitFor(() => expect(props.onSuperCategoryChange).toHaveBeenCalledWith('all'));
   });
 
   it('no longer carries a cart entry point even with items — the bottom bar owns the cart', async () => {
     seedCart(3);
     renderHeader();
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     expect(screen.queryByRole('button', { name: /open cart/i })).toBeNull();
     expect(screen.queryByText('3')).toBeNull();
   });
@@ -393,13 +376,13 @@ describe('AppHeader', () => {
   it('drops the cart entry point entirely once products are switched off', async () => {
     seedCart(3);
     renderHeader({}, [...headerMocks(), policiesMock, flagsMock(false)]);
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     expect(screen.queryByRole('button', { name: /open cart/i })).toBeNull();
   });
 
   it('shows no cart entry point while the cart is empty', async () => {
     renderHeader();
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     expect(screen.queryByRole('button', { name: /open cart/i })).toBeNull();
   });
 
@@ -421,7 +404,7 @@ describe('AppHeader', () => {
   it('does not render the verify alert when the email is already verified', async () => {
     const verified = { ...headerData, me: { ...headerData.me, is_email_verified: true } };
     renderHeader({}, [...headerMocks(verified), policiesMock]);
-    await screen.findByTestId('greeting');
+    await screen.findByTestId('header-home-hero');
     expect(screen.queryByText('Verify your email')).toBeNull();
   });
 });

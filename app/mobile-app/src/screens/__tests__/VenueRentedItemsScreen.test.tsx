@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 
 import { useFoodDeskVenues } from '@/hooks/useFoodDesk';
 import { VenueRentedItemsScreen } from '@/screens/VenueRentedItemsScreen';
@@ -42,6 +42,26 @@ describe('VenueRentedItemsScreen', () => {
     expect(screen.getByTestId('venue-rented-items-screen')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-rentals-body')).toHaveTextContent('v2');
     expect(screen.queryByTestId('venue-rented-items-screen-no-food')).toBeNull();
+  });
+
+  it('explains the page behind an ⓘ beside the title', () => {
+    mockVenues.mockReturnValue({
+      venues: [],
+      venue: null,
+      selectVenue: jest.fn(),
+      isLoading: false,
+      error: null,
+    });
+    renderWithProviders(<VenueRentedItemsScreen />);
+
+    const info = screen.getByTestId('venue-rented-items-screen-info');
+    // Pressable hands its aria-label to the native view as accessibilityLabel.
+    expect(info).toHaveAccessibleName('About Rented Items');
+    fireEvent.press(info);
+    expect(screen.getByTestId('venue-rented-items-screen-info-sheet')).toHaveTextContent(
+      'Things guests can rent with a pod, like mats or projectors, and the bookings to mark back.',
+      { exact: false },
+    );
   });
 
   it('shows no desk until a venue is picked', () => {

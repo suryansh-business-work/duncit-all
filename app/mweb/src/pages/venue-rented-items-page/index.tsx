@@ -33,6 +33,7 @@ export default function VenueRentedItemsPage() {
       loading={loading && !data}
       error={error}
       noVenuesMessage={t('mweb.studioOptions.noVenuesYet')}
+      info={t('studioMenu.info.rentedItems')}
     >
       {venue && (
         <div key={venue.id} data-testid="venue-rented-items">

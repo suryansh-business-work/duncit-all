@@ -5,8 +5,10 @@ import { SignupScreen } from '@/screens/SignupScreen';
 import { SurveyScreen } from '@/screens/SurveyScreen';
 import { useAuthStore } from '@/stores/auth.store';
 import { screenLayout } from '../screenLayout';
+import { renderBrandScreens } from './brandScreens';
 import { renderCoreScreens } from './coreScreens';
 import { renderDiscoveryScreens } from './discoveryScreens';
+import { renderStudioScreens } from './studioScreens';
 import { Stack } from './stack';
 import { useRootNavigatorEffects } from './useRootNavigatorEffects';
 
@@ -29,6 +31,8 @@ export function RootNavigator() {
     <>
       {renderCoreScreens()}
       {renderDiscoveryScreens()}
+      {renderStudioScreens()}
+      {renderBrandScreens()}
     </>
   );
 

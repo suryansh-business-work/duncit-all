@@ -35,6 +35,7 @@ interface CategoryNode {
   name: string;
   slug: string;
   icon: string | null;
+  icon_dark: string;
   description: string | null;
   media: { __typename: string; url: string; type: 'IMAGE' | 'VIDEO' }[];
   level: Level;
@@ -59,6 +60,7 @@ export const catNode = (over: Partial<CategoryNode> = {}): CategoryNode => ({
   name: 'Cricket',
   slug: 'cricket',
   icon: '',
+  icon_dark: '',
   description: null,
   media: [],
   level: 'CATEGORY',
@@ -104,6 +106,7 @@ export const categoriesErrorMock = (
 
 interface BrandingOverrides {
   home_all_vibe_icon_url?: string;
+  home_all_vibe_icon_dark_url?: string;
   home_all_vibe_icon_layout?: { __typename: string; position: string; width: number; height: number } | null;
   home_show_all_vibe_categories?: boolean;
 }
@@ -139,6 +142,7 @@ export const brandingNode = (over: BrandingOverrides = {}) => ({
   ios_app_url: '',
   app_min_supported_version: '',
   home_all_vibe_icon_url: '',
+  home_all_vibe_icon_dark_url: '',
   home_all_vibe_icon_layout: null,
   home_show_all_vibe_categories: false,
   home_vibe_heading: '',

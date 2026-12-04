@@ -122,6 +122,19 @@ describe('LeaveRequestsPanel', () => {
     await waitFor(() => expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['Cancel leave']));
   });
 
+  it('shows a decided request in its row straight away, without reloading the table', async () => {
+    const row = leaveRequestRecord();
+    const approved = vi.fn(() => ({ data: { decideLeaveRequest: { ...row, status: 'APPROVED' } } }));
+    renderWithProviders(<LeaveRequestsPanel />, { mocks: [leaveRequestsTableMock([row]), decideLeaveMock({ id: 'lr1', approve: true, note: null }, approved)] });
+    const waitingRow = await screen.findByRole('row', { name: /Meera Nair/ });
+    expect(within(waitingRow).getByText('No manager: HR decides')).toBeInTheDocument();
+    fireEvent.click(within(waitingRow).getByRole('button', { name: 'Actions for the request from Meera Nair' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Approve' }));
+    fireEvent.click(await screen.findByTestId('hr-leave-approve-form-submit'));
+    await waitFor(() => expect(within(screen.getByRole('row', { name: /Meera Nair/ })).getByText('Approved')).toBeInTheDocument());
+    expect(approved).toHaveBeenCalledTimes(1);
+  });
+
   it('says so when nobody has asked for leave', async () => {
     renderWithProviders(<LeaveRequestsPanel />, { mocks: [leaveRequestsTableMock([])] });
     expect(await screen.findByText('No leave has been asked for yet.')).toBeInTheDocument();

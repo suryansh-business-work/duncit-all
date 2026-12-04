@@ -21,9 +21,15 @@ export const windowEndingToday = (days: number): DateWindowValues => {
 /**
  * Both days set, in order, no wider than `maxDays`, and not ending in the
  * future — the same refusals MSG91 makes, said before the round trip.
- * `yyyy-MM-dd` strings compare correctly as text.
+ * `yyyy-MM-dd` strings compare correctly as text. `tooWideKey` names the
+ * limit in the words of whoever set it (MSG91 by default; Vobiz records name
+ * their own).
  */
-export const makeDateWindowSchema = (t: Translate, maxDays: number) =>
+export const makeDateWindowSchema = (
+  t: Translate,
+  maxDays: number,
+  tooWideKey = 'tech.msg91.validation.rangeTooWide'
+) =>
   z
     .object({
       start: z.string().min(1, t('tech.msg91.validation.dateRequired')),
@@ -38,7 +44,7 @@ export const makeDateWindowSchema = (t: Translate, maxDays: number) =>
         ctx.addIssue({
           code: 'custom',
           path: ['start'],
-          message: t('tech.msg91.validation.rangeTooWide', { vars: { days: maxDays } }),
+          message: t(tooWideKey, { vars: { days: maxDays } }),
         });
       }
       if (values.end > dayOf(new Date())) {

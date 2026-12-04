@@ -15,6 +15,7 @@ import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import mongoose from 'mongoose';
 import { redisStatus } from '../config/redis';
+import { currentRelease } from './release';
 
 const READY_STATE: Record<number, string> = {
   0: 'disconnected',
@@ -40,6 +41,8 @@ export interface HealthReport {
   status: 'ok' | 'degraded';
   service: string;
   version: string;
+  /** The git sha this container was built from (RELEASE_SHA), or 'unknown'. */
+  release: string;
   environment: string;
   node: string;
   platform: string;
@@ -63,6 +66,7 @@ export function buildHealth(): HealthReport {
     status: database === 'connected' ? 'ok' : 'degraded',
     service: 'duncit-server',
     version: VERSION,
+    release: currentRelease(),
     environment: process.env.APP_ENV ?? process.env.NODE_ENV ?? 'development',
     node: process.version,
     platform: `${os.type()} ${os.release()} (${os.arch()})`,

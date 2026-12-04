@@ -56,7 +56,7 @@ describe('studio-mode', () => {
   });
 
   it('exposes a shipped label key for every mode', () => {
-    expect(MWEB_FALLBACK_FLAT[STUDIO_LABEL_KEY.ECOMM]).toBe('ecomm');
+    expect(MWEB_FALLBACK_FLAT[STUDIO_LABEL_KEY.ECOMM]).toBe('Brand Studio');
     expect(MWEB_FALLBACK_FLAT[STUDIO_LABEL_KEY.USER]).toBe('User');
     expect(MWEB_FALLBACK_FLAT[STUDIO_LABEL_KEY.HOST]).toBe('Host Studio');
   });

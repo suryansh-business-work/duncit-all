@@ -109,7 +109,10 @@ describe('DesignEditorPage — a new design', () => {
     fill();
     await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Design added'), { timeout: 5000 });
     // After the save the page navigates and loads the new design: slower than a second on a busy CI box.
-    expect(await screen.findByRole('heading', { name: 'Festive' }, { timeout: 10_000 })).toBeInTheDocument();
+    // The heading is looked up again on every retry: the move from /new to /des-new swaps the form
+    // into the record-page state, so a heading node caught mid-swap can be detached a moment later.
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Festive' })).toBeInTheDocument(), { timeout: 10_000 });
+    expect(screen.queryByText('New gift card design')).toBeNull();
   }, 20_000);
 
   it('stays on the form with the server’s reason when the design is refused', async () => {
@@ -132,6 +135,8 @@ describe('DesignEditorPage — a new design', () => {
     fill();
     await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Design added'));
     expect(screen.getByText('New gift card design')).toBeInTheDocument();
+    // A null design is no failure: the save must not also claim the design could not be saved.
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('goes back to the list on cancel', async () => {

@@ -1,67 +1,64 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { AppImage } from '@/components/AppImage';
+import { FeatureCard, PillCta } from '@/components/ui-standard';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
   isHost: boolean;
+  /** Admin › Branding's host card picture; without one the text takes the card. */
+  imageUrl?: string | null;
   onCreatePod: () => void;
   onBecomeHost: () => void;
 }
 
 /**
- * "Host your own pod → Create Pod" as a calm card: an accent icon disc, the
- * title and one green pill. Hosts go straight to pod creation; everyone else
- * is invited into the Earn hub. Tamagui twin of mWeb's HostCtaBanner.
+ * "Host your own pod" as the Home standard's feature card: the title with
+ * "pod" in the accent, one line on what it is, the Create Pod pill, and the
+ * admin's picture on the right. Hosts go straight to pod creation; everyone
+ * else is invited into the Earn hub (the become-host copy). mWeb twin: HostCtaBanner.
  */
-export function HostCtaBanner({ isHost, onCreatePod, onBecomeHost }: Readonly<Props>) {
+export function HostCtaBanner({ isHost, imageUrl, onCreatePod, onBecomeHost }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { accent } = useThemeColors();
-  const title = isHost ? t('mweb.home.hostCtaTitle') : t('mweb.home.becomeHostCtaTitle');
-  const buttonLabel = isHost ? t('mweb.home.hostCtaButton') : t('mweb.home.becomeHostCtaButton');
-  const onPress = isHost ? onCreatePod : onBecomeHost;
-
+  const photo = imageUrl?.trim();
   return (
-    <SurfaceCard
+    <FeatureCard
       testID="host-cta-banner"
-      role="button"
-      tabIndex={0}
-      aria-label={title}
-      onPress={onPress}
-      marginHorizontal={16}
-      flexDirection="row"
-      alignItems="center"
-      gap={12}
-      padding={12}
-      pressStyle={PRESS_STYLE.surface}
+      tinted
+      minHeight={140}
+      contentWidth={photo ? '62%' : '100%'}
+      media={
+        photo ? (
+          <AppImage
+            testID="host-cta-image"
+            source={{ uri: photo }}
+            style={{ width: '100%', height: '100%' }}
+          />
+        ) : undefined
+      }
     >
-      <XStack
-        width={44}
-        height={44}
-        borderRadius={22}
-        alignItems="center"
-        justifyContent="center"
-        backgroundColor="$soft"
-      >
-        <MaterialIcons name="groups" size={24} color={accent} />
-      </XStack>
-      <Text flex={1} minWidth={0} fontSize={16} fontWeight="600" color="$color" numberOfLines={2}>
-        {title}
-      </Text>
-      <XStack
-        height={44}
-        alignItems="center"
-        paddingHorizontal={20}
-        borderRadius={999}
-        backgroundColor="$primary"
-      >
-        <Text color="$onPrimary" fontSize={14} fontWeight="600">
-          {buttonLabel}
+      {isHost ? (
+        <Text role="heading" fontSize={23} fontWeight="700" letterSpacing={-0.4} color="$color">
+          {t('mweb.home.hostCtaLead')}{' '}
+          <Text fontStyle="italic" color="$accent">
+            {t('mweb.home.hostCtaAccent')}
+          </Text>
         </Text>
-      </XStack>
-    </SurfaceCard>
+      ) : (
+        <Text role="heading" fontSize={23} fontWeight="700" letterSpacing={-0.4} color="$color">
+          {t('mweb.home.becomeHostCtaTitle')}
+        </Text>
+      )}
+      <Text fontSize={13} lineHeight={18} color="$muted">
+        {isHost ? t('mweb.home.hostCtaSubtitle') : t('mweb.home.becomeHostCtaSubtitle')}
+      </Text>
+      <YStack paddingTop={8}>
+        <PillCta
+          testID="host-cta-button"
+          label={isHost ? t('mweb.home.hostCtaButton') : t('mweb.home.becomeHostCtaButton')}
+          onPress={isHost ? onCreatePod : onBecomeHost}
+        />
+      </YStack>
+    </FeatureCard>
   );
 }

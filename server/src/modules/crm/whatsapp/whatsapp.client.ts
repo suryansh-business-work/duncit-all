@@ -97,7 +97,30 @@ export interface GatewayMediaInput {
   caption?: string;
 }
 
+/** One call the OpenWA capability runner makes: a registry path with its values already filled in. */
+export interface GatewayCall {
+  method: Method;
+  /** Under `/api`, e.g. `/sessions/abc/chats`; built from a registry template, never from free text. */
+  path: string;
+  query?: Readonly<Record<string, string | number | boolean>>;
+  body?: unknown;
+}
+
+/** What the gateway answered, refusals included: the runner turns the status into an evidence code. */
+export interface GatewayAnswer {
+  status: number;
+  contentType: string;
+  /** Parsed JSON, the text of a text answer, or null for an empty or binary one. */
+  data: unknown;
+  /** Bytes of a binary answer (a file); 0 for JSON and text. */
+  byteLength: number;
+  /** The gateway's own words when it refused. */
+  error: string | null;
+}
+
 export interface WaClient {
+  /** Any registry capability; answers refusals instead of throwing them (network failures still throw). */
+  call(request: GatewayCall): Promise<GatewayAnswer>;
   createApiKey(name: string, role?: string): Promise<GatewayCreatedKey | null>;
   validateKey(): Promise<unknown>;
   listSessions(): Promise<unknown>;
@@ -127,9 +150,26 @@ export interface WaClient {
   messageMedia(id: string, chatId: string, messageId: string): Promise<{ mime_type: string; base64: string }>;
   sendText(id: string, chatId: string, text: string): Promise<GatewaySent | null>;
   sendMedia(id: string, kind: 'image' | 'video' | 'audio' | 'document', input: GatewayMediaInput): Promise<GatewaySent | null>;
+  /** Group administration. Participants are WhatsApp ids (`<digits>@c.us`); each call acts on WhatsApp itself. */
+  createGroup(id: string, name: string, participants: string[]): Promise<GatewayGroupDetail | null>;
+  addParticipants(id: string, groupId: string, participants: string[]): Promise<unknown>;
+  removeParticipants(id: string, groupId: string, participants: string[]): Promise<unknown>;
+  promoteParticipants(id: string, groupId: string, participants: string[]): Promise<unknown>;
+  demoteParticipants(id: string, groupId: string, participants: string[]): Promise<unknown>;
+  setGroupSubject(id: string, groupId: string, subject: string): Promise<unknown>;
+  setGroupDescription(id: string, groupId: string, description: string): Promise<unknown>;
+  setGroupPicture(id: string, groupId: string, url: string): Promise<unknown>;
+  groupInviteLink(id: string, groupId: string): Promise<GatewayInvite | null>;
+  revokeGroupInvite(id: string, groupId: string): Promise<GatewayInvite | null>;
 }
 
-type Method = 'GET' | 'POST' | 'DELETE';
+/** What the gateway answers for a group's invite. */
+export interface GatewayInvite {
+  inviteCode?: string;
+  inviteLink?: string;
+}
+
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 /** The gateway pages group/contact lists at 1000 rows; keep reading until a short page. */
 const LIST_PAGE_SIZE = 1000;
@@ -252,6 +292,26 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
 
   const chat = (chatId: string): string => encodeURIComponent(chatId);
 
+  /** A registry call, its refusal answered rather than thrown, its body read by what it is. */
+  async function call(request: GatewayCall): Promise<GatewayAnswer> {
+    if (!effective || keys.length === 0) {
+      throw new Error('The WhatsApp gateway is not set up on this server. Ask the Tech team to check OpenWA.');
+    }
+    const search = new URLSearchParams(Object.entries(request.query ?? {}).map(([name, value]) => [name, String(value)])).toString();
+    const path = search ? `${request.path}?${search}` : request.path;
+    const res = await sendThrottled(request.method, path, request.body, MAX_THROTTLE_RETRIES);
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!res.ok) {
+      const text = await res.text().catch(() => '');
+      return { status: res.status, contentType, data: null, byteLength: 0, error: parseGatewayError(text) || null };
+    }
+    if (res.status === 204) return { status: 204, contentType, data: null, byteLength: 0, error: null };
+    if (contentType.includes('json')) return { status: res.status, contentType, data: await res.json().catch(() => null), byteLength: 0, error: null };
+    if (contentType.startsWith('text/')) return { status: res.status, contentType, data: await res.text(), byteLength: 0, error: null };
+    const bytes = await res.arrayBuffer();
+    return { status: res.status, contentType, data: null, byteLength: bytes.byteLength, error: null };
+  }
+
   async function listAll(path: string): Promise<unknown[]> {
     const rows: unknown[] = [];
     for (let page = 0; page < LIST_MAX_PAGES; page += 1) {
@@ -266,6 +326,7 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
   }
 
   return {
+    call,
     createApiKey: (name, role = 'admin') => req<GatewayCreatedKey>('POST', '/auth/api-keys', { name, role }),
     validateKey: () => req('POST', '/auth/validate'),
     listSessions: () => req('GET', '/sessions'),
@@ -312,6 +373,16 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClien
     messageMedia: (id, chatId, messageId) => reqMedia(`/sessions/${id}/messages/${chat(chatId)}/${chat(messageId)}/media`),
     sendText: (id, chatId, text) => req<GatewaySent>('POST', `/sessions/${id}/messages/send-text`, { chatId, text }),
     sendMedia: (id, kind, input) => req<GatewaySent>('POST', `/sessions/${id}/messages/send-${kind}`, input),
+    createGroup: (id, name, participants) => req<GatewayGroupDetail>('POST', `/sessions/${id}/groups`, { name, participants }),
+    addParticipants: (id, groupId, participants) => req('POST', `/sessions/${id}/groups/${chat(groupId)}/participants`, { participants }),
+    removeParticipants: (id, groupId, participants) => req('DELETE', `/sessions/${id}/groups/${chat(groupId)}/participants`, { participants }),
+    promoteParticipants: (id, groupId, participants) => req('POST', `/sessions/${id}/groups/${chat(groupId)}/participants/promote`, { participants }),
+    demoteParticipants: (id, groupId, participants) => req('POST', `/sessions/${id}/groups/${chat(groupId)}/participants/demote`, { participants }),
+    setGroupSubject: (id, groupId, subject) => req('PUT', `/sessions/${id}/groups/${chat(groupId)}/subject`, { subject }),
+    setGroupDescription: (id, groupId, description) => req('PUT', `/sessions/${id}/groups/${chat(groupId)}/description`, { description }),
+    setGroupPicture: (id, groupId, url) => req('PUT', `/sessions/${id}/groups/${chat(groupId)}/picture`, { url }),
+    groupInviteLink: (id, groupId) => req<GatewayInvite>('GET', `/sessions/${id}/groups/${chat(groupId)}/invite-code`),
+    revokeGroupInvite: (id, groupId) => req<GatewayInvite>('POST', `/sessions/${id}/groups/${chat(groupId)}/invite-code/revoke`),
   };
 }
 

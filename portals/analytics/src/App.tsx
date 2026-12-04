@@ -6,6 +6,7 @@ import { ANALYTICS_PAGES } from './pages/entity-analytics/pages';
 import AnalyticsMailsPage from './pages/analytics-mails/AnalyticsMailsPage';
 import AnalyticsAlertsPage from './pages/analytics-alerts/AnalyticsAlertsPage';
 import { PRODUCT_ROUTES } from './pages/product/routes';
+import { CLICKSTREAM_ROUTES } from './pages/clickstream/routes';
 import AppInsightsPage from './pages/app-insights/AppInsightsPage';
 import { APP_INSIGHTS_PATH } from './pages/app-insights/tabs';
 import { GOOGLE_ANALYTICS_ROUTES } from './pages/google-analytics/routes';
@@ -26,6 +27,7 @@ const SIGNED_IN: ReadonlyArray<{ path: string; element: ReactElement }> = [
   { path: '/settings/analytics-mails', element: <AnalyticsMailsPage /> },
   { path: '/settings/alerts', element: <AnalyticsAlertsPage /> },
   ...PRODUCT_ROUTES,
+  ...CLICKSTREAM_ROUTES,
   { path: APP_INSIGHTS_PATH, element: <AppInsightsPage /> },
   ...GOOGLE_ANALYTICS_ROUTES,
   ...ANALYTICS_PAGES.map((page) => ({

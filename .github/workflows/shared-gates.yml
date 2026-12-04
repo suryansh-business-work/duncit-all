@@ -81,6 +81,14 @@ jobs:
       - name: Server WhatsApp registry matches the package
         run: node scripts/generate-wa-events.mjs --check
 
+      # Every operation of the vendored OpenWA gateway (its openapi.json) is in the
+      # server's capability registry with a decision: an openwa_* tool, an older
+      # crm_wa_* tool, or excluded with a reason. A gateway upgrade that adds an
+      # operation fails here until someone assesses it. Fix:
+      # `node scripts/openwa-capabilities.mjs --write`, then set its status.
+      - name: OpenWA capability registry matches the gateway
+        run: node scripts/openwa-capabilities.mjs
+
       # The other direction: the Targets console previews the Growth Calculator
       # with a GENERATED copy of the server's formulas. A stale copy would show
       # a planner figures the saved record does not hold.
@@ -97,6 +105,12 @@ jobs:
       # coverage back together for the Tests console.
       - name: Sharded test results add up
         run: node --test scripts/lib/unit-results.test.mjs
+
+      # The post-deploy runtime checks in deploy.yml: what the smoke test calls a
+      # failure, the ledger row it writes, and deploy/rollback.sh run for real
+      # against a fake docker. A rule changed here changes what rolls back a deploy.
+      - name: Runtime smoke, deployment ledger and rollback rules
+        run: node --test scripts/lib/runtime-smoke.test.mjs scripts/lib/deployment-report.test.mjs scripts/lib/rollback.test.mjs
 
       # One SigNoz dashboard per app and per portal, generated from the APPS and
       # PORTALS lists in @duncit/logs. A portal added there without regenerating

@@ -58,6 +58,16 @@ function producerConnection(url: string): Redis {
   return producer;
 }
 
+/**
+ * The shared producer connection, opened on first ask; null without
+ * REDIS_QUEUE_URL. For GET /health/ready, which has to know whether the queue's
+ * Redis answers before the first job is ever enqueued.
+ */
+export function queueProducerConnection(): Redis | null {
+  const url = queueUrl();
+  return url ? producerConnection(url) : null;
+}
+
 function queueFor(name: string): Queue | null {
   const url = queueUrl();
   if (!url) return null;

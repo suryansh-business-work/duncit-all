@@ -1,4 +1,4 @@
-import { Stack, Tooltip } from '@mui/material';
+import { Stack, Tooltip, Typography } from '@mui/material';
 import MicIcon from '@mui/icons-material/Mic';
 import MicOffIcon from '@mui/icons-material/MicOff';
 import PauseIcon from '@mui/icons-material/Pause';
@@ -17,10 +17,12 @@ interface Props {
   onControl: (action: ControlAction) => void;
   /** Icon-only buttons for the minimized window. */
   compact?: boolean;
+  /** The call's carrier can mute and hold (Vobiz cannot); only End is offered otherwise. */
+  holdSupported?: boolean;
 }
 
 /** Mute / Hold / End call. A control in flight disables them all, so a double click never sends two. */
-export default function CallControls({ muted, onHold, connected, busy, onControl, compact }: Readonly<Props>) {
+export default function CallControls({ muted, onHold, connected, busy, onControl, compact, holdSupported = true }: Readonly<Props>) {
   const { t } = useTranslation();
   const locked = busy !== null;
   const muteLabel = muted ? t('crm.call.unmute') : t('crm.call.mute');
@@ -30,22 +32,24 @@ export default function CallControls({ muted, onHold, connected, busy, onControl
 
   return (
     <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
-      <Tooltip title={connected ? '' : t('crm.call.controlsHint')}>
-        <span>
-          <DuncitButton
-            size={size}
-            variant={muted ? 'contained' : 'outlined'}
-            startIcon={muted ? <MicOffIcon /> : <MicIcon />}
-            onClick={() => onControl(muted ? 'UNMUTE' : 'MUTE')}
-            disabled={!connected || locked}
-            aria-pressed={muted}
-            aria-label={muteLabel}
-          >
-            {compact ? null : muteLabel}
-          </DuncitButton>
-        </span>
-      </Tooltip>
-      {!compact && (
+      {holdSupported && (
+        <Tooltip title={connected ? '' : t('crm.call.controlsHint')}>
+          <span>
+            <DuncitButton
+              size={size}
+              variant={muted ? 'contained' : 'outlined'}
+              startIcon={muted ? <MicOffIcon /> : <MicIcon />}
+              onClick={() => onControl(muted ? 'UNMUTE' : 'MUTE')}
+              disabled={!connected || locked}
+              aria-pressed={muted}
+              aria-label={muteLabel}
+            >
+              {compact ? null : muteLabel}
+            </DuncitButton>
+          </span>
+        </Tooltip>
+      )}
+      {holdSupported && !compact && (
         <Tooltip title={connected ? '' : t('crm.call.controlsHint')}>
           <span>
             <DuncitButton
@@ -65,6 +69,11 @@ export default function CallControls({ muted, onHold, connected, busy, onControl
       <DuncitButton size={size} variant="contained" color="error" startIcon={<CallEndIcon />} onClick={() => onControl('END')} disabled={locked} aria-label={endLabel}>
         {compact ? null : endLabel}
       </DuncitButton>
+      {!holdSupported && !compact && (
+        <Typography variant="caption" sx={{ color: 'text.secondary' }} data-testid="call-hold-unavailable">
+          {t('crm.call.holdUnavailable')}
+        </Typography>
+      )}
     </Stack>
   );
 }

@@ -432,6 +432,12 @@ describe('settingsService integration', () => {
     expect((await settingsService.getPublicClientConfig()).crm_demo_server_url).toBe('https://review.server.duncit.com');
   });
 
+  it('names this environment’s Partner app origin without a trailing slash', async () => {
+    const cfg = await settingsService.getPublicClientConfig();
+    expect(cfg.partners_url).toMatch(/^https?:\/\/[^/]+$/);
+    expect(cfg.partners_url.endsWith('/')).toBe(false);
+  });
+
   it('exposes the App Links fingerprints and the Remotion licence, trimmed, and blanks when unset', async () => {
     const empty = await settingsService.getPublicClientConfig();
     expect(empty.android_app_links_sha256).toBe('');
@@ -501,9 +507,12 @@ describe('settingsService integration', () => {
     });
 
     // Default sort matches listFlags (key asc) and the envelope reports clamps.
+    // The seeded flags outgrow one page, so page 1 is listFlags' first 25.
     const all = await settingsService.flagsTable();
-    expect(all.total).toBe((await settingsService.listFlags()).length);
-    expect(all.rows[all.rows.length - 1]!.key).toBe('zz_custom');
+    const listed = (await settingsService.listFlags()).map((f) => f!.key);
+    expect(all.total).toBe(listed.length);
+    expect(all.rows.map((f) => f!.key)).toEqual(listed.slice(0, 25));
+    expect(listed[listed.length - 1]).toBe('zz_custom');
     expect(all.page).toBe(1);
     expect(all.page_size).toBe(25);
 
@@ -521,8 +530,18 @@ describe('settingsService integration', () => {
     const enabled = await settingsService.flagsTable({
       filters: [{ field: 'enabled', op: 'is_true' }],
     });
-    expect(enabled.rows.some((f) => f!.key === 'zz_custom')).toBe(true);
     expect(enabled.rows.every((f) => f!.enabled)).toBe(true);
+    // The seeded flags (one per Studio option) fill more than a page, so find the custom one by search.
+    const enabledCustom = await settingsService.flagsTable({
+      search: 'zz_',
+      filters: [{ field: 'enabled', op: 'is_true' }],
+    });
+    expect(enabledCustom.rows.map((f) => f!.key)).toEqual(['zz_custom']);
+    const disabledCustom = await settingsService.flagsTable({
+      search: 'zz_',
+      filters: [{ field: 'enabled', op: 'is_false' }],
+    });
+    expect(disabledCustom.rows).toEqual([]);
 
     // Allowlisted sort, descending.
     const desc = await settingsService.flagsTable({ sort_by: 'key', sort_dir: 'desc' });

@@ -4,7 +4,7 @@ import { LANGUAGES } from '../studio/studio-upload.types';
 
 export function makeLiveSchema(t: Translate) {
   return z.object({
-    models: z.array(z.string()).min(1, { error: t('speech.live.modelsRequired') }),
+    model: z.string().min(1, { error: t('speech.live.modelRequired') }),
     language: z.enum(LANGUAGES),
   });
 }

@@ -27,6 +27,8 @@ export const openaiService = {
     systemContext: string;
     history?: OpenAiChatTurn[];
     maxTokens?: number;
+    /** The model the CRM agent picked for this call; the library entry's when empty. */
+    model?: string;
   }): Promise<OpenAiChatResult> {
     // A bespoke script from Call Prompts wins; the library entry is the default
     // for a call that has none. Either way the model comes from the library, so
@@ -39,7 +41,7 @@ export const openaiService = {
     const res = await openaiChat({
       task: 'crm.call_assistant',
       messages,
-      model: fallback.model,
+      model: input.model || fallback.model,
       temperature: 0.4,
       max_tokens: input.maxTokens ?? 220,
     });

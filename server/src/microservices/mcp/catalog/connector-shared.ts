@@ -34,6 +34,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:socialChatHistoryThread',
       'QUERY:somethingForYouItems',
       'QUERY:userActivityYear',
+      'QUERY:userAppTime',
       'QUERY:userCampaignEvents',
       'QUERY:userCampaignSummary',
       'QUERY:userCampaigns',
@@ -42,6 +43,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:userProductOrdersTable',
       'QUERY:userRefundsTable',
       'QUERY:userSurveyResponses',
+      'QUERY:userWhatsappMessageLogs',
       'MUTATION:aiFillLocationAreas',
       'MUTATION:createSomethingForYouItem',
       'MUTATION:deleteSomethingForYouItem',
@@ -54,17 +56,21 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   [
     'app',
     // What the member app and mWeb send that no connector of a plain member
-    // reached: pod challenges, a host's previews, message preferences, uploads
-    // and the member's own bookings and lookups.
+    // reached: pod challenges, a host's previews, message preferences, uploads,
+    // the member's own bookings, onboarding meetings and lookups, and the
+    // studio's banner kit, a brand's change log and Discover nearby's location.
     new Set([
       'QUERY:accountDeletionSettings',
       'QUERY:activeSurveyFor',
       'QUERY:availableCouponsForPod',
+      'QUERY:entityChangeLogsTable',
       'QUERY:giftCardStorefront',
+      'QUERY:location',
       'QUERY:locationLaunchStatus',
       'QUERY:meetingSlots',
       'QUERY:myHostPayouts',
       'QUERY:myMeeting',
+      'QUERY:myMeetings',
       'QUERY:mySurveyResponse',
       'QUERY:myVenueHealth',
       'QUERY:officialStatuses',
@@ -87,6 +93,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:answerPodChallengeQuiz',
       'MUTATION:buzzPodChallenge',
       'MUTATION:cancelMyAccountDeletionRequest',
+      'MUTATION:cancelMyMeeting',
       'MUTATION:castPodChallengePoll',
       'MUTATION:castPodChallengeVote',
       'MUTATION:completePodSettlement',
@@ -94,6 +101,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:controlPodChallengeClock',
       'MUTATION:controlPodChallengeQuiz',
       'MUTATION:createPodChallenge',
+      'MUTATION:generatePodBanners',
       'MUTATION:importRemoteImageToImagekit',
       'MUTATION:judgePodChallengeCompetitor',
       'MUTATION:moderatePodContent',
@@ -106,6 +114,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:recordPodChallengeScore',
       'MUTATION:removePodChallengeEntry',
       'MUTATION:requestMeeting',
+      'MUTATION:rescheduleMyMeeting',
       'MUTATION:sendPodChallengeNotice',
       'MUTATION:setAllMyMailPreferences',
       'MUTATION:setAllMyWhatsappPreferences',
@@ -137,6 +146,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:leaderboardSettings',
       'MUTATION:updateLeaderboardSettings',
     ]),
+  ],
+  [
+    'club-admins',
+    // Studio Options: show or hide each Club Admin Studio option (a platform flag).
+    new Set(['QUERY:studioOptionFlags', 'MUTATION:setStudioOptionFlag']),
   ],
   [
     'clubs',
@@ -174,6 +188,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       // The CRM app's More › AI usage: the person's own, and asking the admins for more (waits for a yes).
       'QUERY:myAiUsage',
       'MUTATION:requestMoreAiUsage',
+      // The AI Call dialog's model picker: the models Tech switched on.
+      'QUERY:openAiModelOptions',
       // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).
       'QUERY:locations',
       'MUTATION:getImagekitAuth',
@@ -224,11 +240,13 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'hosts',
-    // A host’s deductions, venue-offer pricing and pods.
+    // A host’s deductions, venue-offer pricing and pods, and Studio Options.
     new Set([
       'QUERY:podsTable',
+      'QUERY:studioOptionFlags',
       'MUTATION:setHostDeductions',
       'MUTATION:setHostPricingInclusion',
+      'MUTATION:setStudioOptionFlag',
     ]),
   ],
   [
@@ -236,6 +254,15 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // Leave requests are decided in HR.
     new Set([
       'MUTATION:decideLeaveRequest',
+    ]),
+  ],
+  [
+    'agents',
+    // The Agents console (agents.duncit.com): the club WhatsApp automation at a glance and the
+    // message log. Both are read-only; changing a club stays with its admins in the Clubs console.
+    new Set([
+      'QUERY:clubWhatsappOverview',
+      'QUERY:whatsappCommunicationsTable',
     ]),
   ],
   [
@@ -407,6 +434,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:me',
       'QUERY:myAccountHealth',
       'QUERY:myHostEarningsSummary',
+      'QUERY:myHostPayouts',
       'QUERY:myVenueEarningsSummary',
       'QUERY:myVenuePayouts',
       'QUERY:myWallet',
@@ -414,6 +442,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:myWithdrawals',
       'QUERY:policyBySlug',
       'QUERY:publicAppSettings',
+      'QUERY:publicFinanceSettings',
       'QUERY:publicPartnerFaqs',
       'QUERY:publicPolicies',
       'QUERY:publicUsersByIds',
@@ -445,15 +474,17 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'products',
-    // Brand change and warehouse requests, the pod shop slider and lookups.
+    // Brand change and warehouse requests, the pod shop slider, lookups and Studio Options.
     new Set([
       'QUERY:branding',
       'QUERY:categories',
       'QUERY:myEcommChangeRequests',
+      'QUERY:studioOptionFlags',
       'QUERY:warehouseApprovalRequests',
       'MUTATION:aiDescribeInventoryProduct',
       'MUTATION:approveWarehouseRequest',
       'MUTATION:denyWarehouseRequest',
+      'MUTATION:setStudioOptionFlag',
       'MUTATION:submitEcommChangeRequest',
       'MUTATION:updatePodShopSlider',
     ]),
@@ -530,6 +561,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     ]),
   ],
   [
+    'venues',
+    // Studio Options: show or hide each Venue Studio option (a platform flag).
+    new Set(['QUERY:studioOptionFlags', 'MUTATION:setStudioOptionFlag']),
+  ],
+  [
     'website-app',
     // Job applications.
     new Set([
@@ -541,6 +577,13 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
 ]);
 
 /**
+ * Why paying is never an MCP tool on any connector: the denylist refuses every
+ * operation filed under this reason, so a staff connector (Finance, Loyalty,
+ * Admin) cannot reach a checkout the member app keeps for the person.
+ */
+export const PAYMENT_SHEET_REASON = 'paying happens in the app’s own payment sheet';
+
+/**
  * What the member apps send that their connector is not lent, with why: an
  * agent must not do it, or it is the app's own plumbing and would only fill the
  * list. Read by portal-parity.unit.test.ts beside the operations themselves.
@@ -549,7 +592,7 @@ export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
   (
     [
       [
-        'paying happens in the app’s own payment sheet',
+        PAYMENT_SHEET_REASON,
         [
           'MUTATION:createRazorpayGiftCardOrder',
           'MUTATION:createRazorpayOrder',

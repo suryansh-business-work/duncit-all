@@ -3,6 +3,11 @@ import { IconButton, InputBase, Paper, Stack, Tooltip } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import StopCircleIcon from '@mui/icons-material/StopCircle';
 import { useTranslation } from '@duncit/app-settings';
+import { notifyError } from '@duncit/dialogs';
+import { DictationBar, useDictation } from '@duncit/ui';
+import { endDictation, type DictationEnd } from '@duncit/utils';
+import { intelLog } from '../../../lib/logger';
+import { transcribeAudio } from '../../../lib/rest';
 import type { IntelModel } from '../../../graphql/chat';
 import { AttachButton, AttachmentTray } from './AttachmentTray';
 import ComposerControls, { type ComposerSettings } from './ComposerControls';
@@ -31,7 +36,11 @@ interface Props {
   uploadTypes: readonly string[];
 }
 
-/** The input: Enter sends, Shift+Enter breaks the line; images and PDFs can be attached; Stop while an answer streams. */
+/**
+ * The input: Enter sends, Shift+Enter breaks the line; images and PDFs can be
+ * attached; Stop while an answer streams. A spoken question turns the box into
+ * a live wave until it is thrown away, put in the box, or sent.
+ */
 export default function Composer(props: Readonly<Props>) {
   const { settings, onSettings, models, defaultModel, deepThinkModel, environments, allowedSources, busy, streaming, draft, onDraft, onSend, onStop, uploadMaxMb, uploadTypes } = props;
   const { t } = useTranslation();
@@ -39,7 +48,9 @@ export default function Composer(props: Readonly<Props>) {
   const files = useChatAttachments({ maxMb: uploadMaxMb, types: uploadTypes });
   const text = draft.trim();
   const tooLong = draft.length > MAX_MESSAGE_CHARS;
-  const canSend = (text.length > 0 || files.ids.length > 0) && !files.uploading && !busy && !streaming && !tooLong;
+  const ready = !files.uploading && !busy && !streaming;
+  const canSend = (text.length > 0 || files.ids.length > 0) && ready && !tooLong;
+  const dictation = useDictation(transcribeAudio);
 
   const submit = () => {
     if (!canSend) return;
@@ -47,6 +58,32 @@ export default function Composer(props: Readonly<Props>) {
     onDraft('');
     files.clear();
   };
+  /** A spoken question goes at once; while an answer is still coming, or when too long, it waits in the box instead. */
+  const sendSpoken = (spoken: string) => {
+    if (!ready || spoken.length > MAX_MESSAGE_CHARS) {
+      onDraft(spoken);
+      return;
+    }
+    onSend(spoken, files.ids);
+    files.clear();
+  };
+  const endSpeaking = async (end: DictationEnd) => {
+    try {
+      const heard = await endDictation(end, dictation, { typed: draft.trim(), setText: onDraft, send: sendSpoken });
+      if (!heard) notifyError(t('intel.composer.micNothing'));
+    } catch (error) {
+      intelLog.warn('/', 'Dictation', { error });
+      notifyError(t('intel.composer.micFailed'));
+    }
+  };
+  const dictationLabels = {
+    cancel: t('intel.composer.micCancel'),
+    done: t('intel.composer.micDone'),
+    send: t('intel.composer.micSend'),
+    listening: t('intel.composer.micListening'),
+    reading: t('intel.composer.micReading'),
+  };
+  const speaking = dictation.phase !== 'IDLE';
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
@@ -57,7 +94,18 @@ export default function Composer(props: Readonly<Props>) {
   return (
     <Paper variant="outlined" sx={{ p: 1, borderRadius: 3, borderColor: focused ? 'primary.main' : 'divider', transition: 'border-color .2s, box-shadow .2s', boxShadow: focused ? 3 : 0 }}>
       <AttachmentTray items={files.items} onRemove={files.remove} />
-      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'flex-end', px: 0.5 }}>
+      {speaking ? (
+        <DictationBar
+          levels={dictation.levels}
+          reading={dictation.phase === 'READING'}
+          labels={dictationLabels}
+          onEnd={(end) => {
+            endSpeaking(end).catch(() => undefined);
+          }}
+        />
+      ) : null}
+      {/* Hidden, not removed, while speaking: what was typed stays, with its caret. */}
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'flex-end', px: 0.5, display: speaking ? 'none' : 'flex' }}>
         <AttachButton accept={files.accept} disabled={files.full || busy || streaming} onFiles={files.add} />
         <InputBase
           multiline
@@ -92,7 +140,7 @@ export default function Composer(props: Readonly<Props>) {
           </Tooltip>
         )}
       </Stack>
-      <ComposerControls value={settings} onChange={onSettings} models={models} defaultModel={defaultModel} deepThinkModel={deepThinkModel} environments={environments} allowedSources={allowedSources} onVoice={(spoken) => onDraft(draft ? `${draft} ${spoken}` : spoken)} disabled={busy || streaming} />
+      <ComposerControls value={settings} onChange={onSettings} models={models} defaultModel={defaultModel} deepThinkModel={deepThinkModel} environments={environments} allowedSources={allowedSources} onMic={dictation.start} disabled={busy || streaming || speaking} />
     </Paper>
   );
 }

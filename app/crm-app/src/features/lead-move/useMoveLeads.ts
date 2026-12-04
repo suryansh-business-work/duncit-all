@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 
+import { trackLeadsConverted } from '@/features/analytics/crmEvents';
 import { toMoveLeadsInput, type MoveLeadsSubmit, type MoveLeadType } from '@/forms/move-leads';
 import { CrmAppLeadsToMoveDocument, CrmAppMoveLeadsDocument } from '@/graphql/leadMove';
 import { PAGE_SIZE, usePagedSearch } from '@/hooks/usePagedSearch';
@@ -88,6 +89,7 @@ export function useMoveLeads() {
         input: toMoveLeadsInput(values, [...ticked]),
       });
       setResult(moveCrmLeads);
+      trackLeadsConverted(values.from, values.to, moveCrmLeads.moved);
       setPending(null);
       clear();
       if (moveCrmLeads.failed > 0) haptics.error();

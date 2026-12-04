@@ -1,18 +1,18 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { podRowStatusOptions, type PodRowStatusFilter } from '@duncit/utils';
 
-import { DuncitButton } from '@/components/DuncitButton';
 import { Field } from '@/components/Field';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { LoadMoreButton } from '@/components/club-admin/LoadMoreButton';
+import { NewPodLauncher } from '@/components/club-admin/NewPodLauncher';
 import { RowDivider } from '@/components/club-admin/NavRow';
 import { ClubPodRow } from '@/components/club-admin/pods/ClubPodRow';
 import { useClubPodSheets } from '@/components/club-admin/pods/useClubPodSheets';
+import { ClubWhatsappLink } from '@/components/club-admin/whatsapp/ClubWhatsappLink';
 import { ChipSelectField } from '@/components/create-pod';
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { useClubAdminPods } from '@/hooks/useClubAdminPods';
@@ -41,7 +41,6 @@ function noticeText(kind: string | undefined, deleted: boolean, t: Translate): s
 export function ClubPodsScreen() {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { params } = useRoute<RouteProp<RootStackParamList, 'ClubPods'>>();
   const { clubId } = params;
   const [status, setStatus] = useState<PodRowStatusFilter>('');
@@ -68,18 +67,14 @@ export function ClubPodsScreen() {
   }, [params]);
 
   // The new-pod door sits where mWeb's page header puts it: at the top right.
-  const newPod = (
-    <DuncitButton
-      testID="club-pods-new"
-      label={t('clubAdmin.pods.newPod')}
-      onPress={() => navigation.navigate('ClubPodEditor', { clubId })}
-    />
-  );
+  const newPod = <NewPodLauncher clubId={clubId} />;
 
   return (
     <StackScreen title={t('mweb.meta.clubPods.title')} testID="club-pods-screen" right={newPod}>
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         <YStack gap={20} padding={16} paddingBottom={48}>
+          {/* The club's WhatsApp, as the Partners club pods header links it. */}
+          <ClubWhatsappLink clubId={clubId} />
           {/* Server-side, like mWeb's: a club with two hundred pods paged
               twenty at a time cannot be searched by filtering what is already
               on screen. Debounced so a keystroke is not a request. */}

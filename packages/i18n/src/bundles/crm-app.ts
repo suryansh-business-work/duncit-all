@@ -200,6 +200,16 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       saved: 'Twilio settings saved.',
       test: 'Test connection',
     },
+    // Settings › Vobiz: the second carrier's keys, on the same screen and unlock as Twilio's (the shared words stay under twilio.*).
+    vobiz: {
+      title: 'Vobiz',
+      editSettings: 'Vobiz settings',
+      unlockBody: 'Vobiz keys are protected. Email a code to the root admin ({sentTo}) and enter it to edit them in this session.',
+      authIdHint: 'Starts with MA_, from the Vobiz console.',
+      phoneHint: 'The caller ID calls are made from: a number on this Vobiz account, as + and country code, e.g. +918071234567.',
+      agentHint: 'Rung and joined to the lead for your side of a Vobiz call. Leave blank to use the Twilio agent number or the signed-in person’s profile phone.',
+      saved: 'Vobiz settings saved.',
+    },
 
     // The More tab: every other CRM page, the app's settings and sign-out.
     more: {
@@ -553,6 +563,18 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       failureCall: '{time} · call not logged ({code})',
       failureRecording: '{time} · recording not attached ({code})',
     },
+    // Usage analytics: the one-time notice after sign-in and the Settings switch (decided 2026-12-02).
+    clickstream: {
+      noticeTitle: 'Usage analytics',
+      noticeBody: 'To find what is slow or confusing and fix it, Duncit CRM records how the app is used: the screens you open, where you tap and scroll, and how long things take.',
+      noticeNever: 'It never records what you type into fields, the content of your calls or your WhatsApp messages.',
+      noticeOptOut: 'Analytics are on. You can turn them off at any time in Settings.',
+      acknowledge: 'Got it',
+      openSettings: 'Open Settings',
+      settingsTitle: 'Privacy',
+      settingLabel: 'Share usage analytics',
+      settingHint: 'Screens, taps and timings help us fix what is slow or confusing. Never field values, call content or WhatsApp messages.',
+    },
     settings: {
       account: 'Account',
       signOut: 'Sign out',
@@ -565,6 +587,7 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       recordingsHint: 'Duncit CRM uses your phone’s own call recorder; turn on call recording in your phone’s dialer. Recordings are transcribed and summarised in the CRM.',
       callLine: 'Recorded calls (CRM call line)',
       callLineHint: 'Calls you start from a lead, or from the dialer for a CRM contact, go through the CRM call line: it rings this phone, joins the contact in, and records and transcribes the call.',
+      defaultCarrier: 'Used by default',
       permissions: 'Permissions',
       permPhone: 'Phone and call log',
       permCall: 'Place calls',

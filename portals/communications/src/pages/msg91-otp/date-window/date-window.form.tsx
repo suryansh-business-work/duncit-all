@@ -52,14 +52,19 @@ interface Props {
   maxDays: number;
   busy: boolean;
   onSubmit: (values: DateWindowValues) => void;
+  /** The "too wide" message key; MSG91's when omitted. */
+  tooWideKey?: string;
 }
 
-/** The From / To window both MSG91 pages read, validated against MSG91's limits. */
-export default function DateWindowForm({ initial, maxDays, busy, onSubmit }: Readonly<Props>) {
+/**
+ * The From / To window both MSG91 pages read, validated against MSG91's limits.
+ * Calls › Vobiz Account reuses it for Vobiz's call records.
+ */
+export default function DateWindowForm({ initial, maxDays, busy, onSubmit, tooWideKey }: Readonly<Props>) {
   const { t } = useTranslation();
   const { control, handleSubmit } = useForm<DateWindowValues, any, DateWindowValues>({
     defaultValues: initial,
-    resolver: zodResolver(makeDateWindowSchema(t, maxDays)) as unknown as Resolver<
+    resolver: zodResolver(makeDateWindowSchema(t, maxDays, tooWideKey)) as unknown as Resolver<
       DateWindowValues,
       any,
       DateWindowValues

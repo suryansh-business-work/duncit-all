@@ -1,5 +1,7 @@
 import {
   applyStatusCheck,
+  callProviderOf,
+  carrierView,
   IDLE_CALL,
   isLiveCall,
   isSameCall,
@@ -7,6 +9,7 @@ import {
   restoredCall,
   type ActiveCall,
   type CallLead,
+  type CallSetup,
   type CallState,
 } from '../callLine';
 
@@ -84,6 +87,75 @@ describe('restoredCall', () => {
     const call = restoredCall(active({ status: 'queued', answered_at: undefined }));
     expect(call.status).toBe('INITIATED');
     expect(call.answeredAt).toBeNull();
+  });
+
+  it('remembers the carrier the call went through, and none for an unknown or missing one', () => {
+    expect(restoredCall(active({ call_provider: 'VOBIZ' })).provider).toBe('VOBIZ');
+    expect(restoredCall(active({ call_provider: 'PLIVO' })).provider).toBeNull();
+    expect(restoredCall(active()).provider).toBeNull();
+  });
+});
+
+describe('callProviderOf', () => {
+  it('knows Twilio and Vobiz only', () => {
+    expect(callProviderOf('TWILIO')).toBe('TWILIO');
+    expect(callProviderOf('VOBIZ')).toBe('VOBIZ');
+    expect(callProviderOf('twilio')).toBeNull();
+    expect(callProviderOf(null)).toBeNull();
+    expect(callProviderOf(undefined)).toBeNull();
+  });
+});
+
+describe('carrierView', () => {
+  const SETUP: CallSetup = {
+    configured: true,
+    missing: [],
+    from_number: '+15550100',
+    agent_number: '+919811000009',
+    recording_enabled: true,
+    live_transcription: true,
+    can_configure: false,
+    provider: 'TWILIO',
+    providers: [
+      {
+        provider: 'VOBIZ',
+        configured: false,
+        missing: ['auth_id'],
+        from_number: null,
+        recording_enabled: false,
+        live_transcription: false,
+      },
+    ],
+  };
+
+  it('describes the picked carrier by its own setup', () => {
+    expect(carrierView(SETUP, 'VOBIZ')).toEqual({
+      provider: 'VOBIZ',
+      configured: false,
+      missing: ['auth_id'],
+      from_number: null,
+      recording_enabled: false,
+      live_transcription: false,
+    });
+  });
+
+  it('falls back to the default carrier (the top level) when the picked one is not listed', () => {
+    expect(carrierView(SETUP, 'TWILIO')).toEqual({
+      provider: 'TWILIO',
+      configured: true,
+      missing: [],
+      from_number: '+15550100',
+      recording_enabled: true,
+      live_transcription: true,
+    });
+    expect(carrierView(SETUP, null)?.provider).toBe('TWILIO');
+  });
+
+  it('names no carrier for a server older than carriers, and nothing without a setup', () => {
+    const { provider: _p, providers: _ps, ...old } = SETUP;
+    expect(carrierView(old, null)).toMatchObject({ provider: null, from_number: '+15550100' });
+    expect(carrierView({ ...old, from_number: undefined }, null)?.from_number).toBeNull();
+    expect(carrierView(null, 'TWILIO')).toBeNull();
   });
 });
 

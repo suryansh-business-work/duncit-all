@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { act, fireEvent, renderHook, screen, waitFor } from '@testing-library/react';
+import { act, createEvent, fireEvent, renderHook, screen, waitFor } from '@testing-library/react';
+import { EdgeChangeset, NodeChangeset } from '@xyflow/react';
 import { Route } from 'react-router';
 import { vi } from 'vitest';
 import AutomationBuilderPage from '../../src/pages/automation/builder';
@@ -15,6 +16,16 @@ vi.mock('@apollo/client/react', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@apollo/client/react')>()),
   ...(await import('../hooks-mock')).hooks,
 }));
+
+/**
+ * Drops on `target` at a screen point. jsdom has no DragEvent, so `fireEvent.drop`
+ * builds a plain Event and loses clientX/clientY; a real drop always carries them.
+ */
+const dropAt = (target: Element, clientX: number, clientY: number, dataTransfer: object) => {
+  const event = createEvent.drop(target, { dataTransfer });
+  Object.defineProperties(event, { clientX: { value: clientX }, clientY: { value: clientY } });
+  fireEvent(target, event);
+};
 
 const BRANCHING = flow({
   nodes: [
@@ -83,13 +94,13 @@ describe('useFlowGraph', () => {
 
   it('disconnects one exit, and flags only moves and removals as edits', () => {
     const hook = loaded();
-    act(() => hook.result.current.onNodesChange([{ id: 'd1', type: 'select', selected: true }]));
-    act(() => hook.result.current.onEdgesChange([{ id: 'e1', type: 'select', selected: true }]));
+    act(() => hook.result.current.onNodesChange(new NodeChangeset([{ id: 'd1', type: 'select', selected: true }])));
+    act(() => hook.result.current.onEdgesChange(new EdgeChangeset([{ id: 'e1', type: 'select', selected: true }])));
     expect(hook.result.current.dirty).toBe(false);
-    act(() => hook.result.current.onNodesChange([{ id: 'd1', type: 'position', position: { x: 5, y: 6 } }]));
+    act(() => hook.result.current.onNodesChange(new NodeChangeset([{ id: 'd1', type: 'position', position: { x: 5, y: 6 } }])));
     expect(hook.result.current.dirty).toBe(true);
     act(() => hook.result.current.markSaved());
-    act(() => hook.result.current.onEdgesChange([{ id: 'e1', type: 'remove' }]));
+    act(() => hook.result.current.onEdgesChange(new EdgeChangeset([{ id: 'e1', type: 'remove' }])));
     expect(hook.result.current.dirty).toBe(true);
     expect(hook.result.current.edges.find((e) => e.id === 'e1')).toBeUndefined();
     act(() => hook.result.current.disconnect('c1', 'yes'));
@@ -123,8 +134,7 @@ describe('Builder canvas with branching steps', () => {
     mount();
     const canvas = await screen.findByTestId('automation-canvas');
     const pane = canvas.querySelector('.react-flow') as HTMLElement;
-    const drop = (kind: string) =>
-      fireEvent.drop(pane, { clientX: 400, clientY: 300, dataTransfer: { getData: (type: string) => (type === DRAG_KIND ? kind : '') } });
+    const drop = (kind: string) => dropAt(pane, 400, 300, { getData: (type: string) => (type === DRAG_KIND ? kind : '') });
     drop('not_a_kind');
     expect(screen.queryByTestId('automation-node-http_request')).not.toBeInTheDocument();
     drop('http_request');
@@ -149,7 +159,7 @@ describe('useFlowGraph — arrows React Flow drew without an exit name', () => {
   const withBareArrow = () => {
     const hook = renderHook(() => useFlowGraph('WHATSAPP'));
     act(() => hook.result.current.load(BRANCHING));
-    act(() => hook.result.current.onEdgesChange([{ type: 'add', item: { id: 'bare', source: 'd1', target: 'k1' } }]));
+    act(() => hook.result.current.onEdgesChange(new EdgeChangeset([{ type: 'add', item: { id: 'bare', source: 'd1', target: 'k1' } }])));
     return hook;
   };
 
@@ -227,8 +237,10 @@ describe('Builder canvas — pointer and keyboard', () => {
     expect(carried[DRAG_KIND]).toBe('set_variable');
     expect(dataTransfer.effectAllowed).toBe('move');
 
-    fireEvent.drop(document.querySelector('.react-flow') as HTMLElement, { clientX: 300, clientY: 200, dataTransfer });
-    expect(await screen.findByTestId('automation-node-set_variable')).toBeInTheDocument();
+    dropAt(document.querySelector('.react-flow') as HTMLElement, 300, 200, dataTransfer);
+    const card = await screen.findByTestId('automation-node-set_variable');
+    // The canvas sits at the origin with no zoom here, so the drop point is where the step lands.
+    expect((card.closest('.react-flow__node') as HTMLElement).style.transform).toBe('translate(300px,200px)');
   });
 
   it('tints the minimap mask for the colour mode in use', async () => {

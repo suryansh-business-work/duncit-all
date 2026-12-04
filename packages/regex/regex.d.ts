@@ -40,6 +40,14 @@ export const IFSC: RegExp;
 export const UPI_ID: RegExp;
 /** Bank account number: 6–18 digits. */
 export const BANK_ACCOUNT_NUMBER: RegExp;
+/** A secure absolute link — what a vendor API address must be (ShipRocket's sandbox URL). */
+export const HTTPS_URL: RegExp;
+/** A four-digit calendar year, as a brand types the year it was established. */
+export const YEAR_4: RegExp;
+/** A brand's payout UPI id as the Partner brand wizard accepts it — looser than UPI_ID on purpose. */
+export const BRAND_UPI_ID: RegExp;
+/** A GST HSN code: 4 to 8 digits (pet food 2309, toys 9503) — what a product listing carries. */
+export const HSN_CODE: RegExp;
 /**
  * GSTIN — 15 characters, with the literal `Z` in position 14. The only correct
  * pattern; mWeb checkout's 14-character variant rejects every valid GSTIN.
@@ -236,6 +244,10 @@ export function isPlayOrganizationId(value: string): boolean;
 export const APPLE_ORGANIZATION_ID: RegExp;
 /** APPLE_ORGANIZATION_ID shape check. Trim before calling it. */
 export function isAppleOrganizationId(value: string): boolean;
+/** A WhatsApp chat: a full number with country code (optional `+`) or a JID — `@c.us` / `@s.whatsapp.net`, `@g.us`, `@lid`, `@newsletter`, `@broadcast`. Case-insensitive, linear. */
+export const WHATSAPP_CHAT_ID: RegExp;
+/** WHATSAPP_CHAT_ID shape check. Trim before calling it. */
+export function isWhatsappChatId(value: string): boolean;
 /** Something left in a message to fill in: `[event date]`, `{name}`, `<link>`, `____` or `XXXX`. Unanchored. */
 export const PLACEHOLDER: RegExp;
 /** Whether a message still has something to fill in. */

@@ -1,0 +1,133 @@
+# Duncit's self-hosted SigNoz, deployed by Foundry (foundryctl v0.5.0) on the VPS.
+#
+# Lives on the host as /opt/signoz-foundry/casting.yaml. Apply with:
+#   cd /opt/signoz-foundry && foundryctl cast -f casting.yaml --no-updater
+# Upgrades: bump the image pins below one required stop at a time (see README.md).
+#
+# What it keeps from the old deploy/docker install (moved 2026-12-04):
+# - the same volumes (ClickHouse, ZooKeeper, the SQLite metastore) and ClickHouse macros,
+#   so every table and replica path stays where it was;
+# - the UI on 127.0.0.1:2021 (nginx signoz.duncit.com) and OTLP on 127.0.0.1 only;
+# - the external `signoz-net` network the Duncit servers join, with the collector still
+#   answering as `signoz-otel-collector` (OTEL_EXPORTER_OTLP_ENDPOINT on both servers);
+# - replicated ClickHouse schema settings on the collector and the migrator;
+# - memory caps so SigNoz cannot starve the production stacks on the shared host;
+# - the logs filter: records below WARN are dropped before ClickHouse;
+# - the UI's JWT secret, read from /opt/signoz-foundry/signoz.env (root only, never in git).
+apiVersion: v1alpha1
+kind: Installation
+metadata:
+  name: signoz
+spec:
+  deployment:
+    flavor: compose
+    mode: docker
+  metastore:
+    kind: sqlite
+  telemetrykeeper:
+    kind: zookeeper
+    spec:
+      image: signoz/zookeeper:3.7.1
+  telemetrystore:
+    spec:
+      image: clickhouse/clickhouse-server:25.12.5
+      config:
+        data:
+          config-0-0.yaml: |
+            macros:
+              replica: "example01-01-1"
+              shard: "01"
+  signoz:
+    spec:
+      image: signoz/signoz:v0.153.0
+  ingester:
+    spec:
+      image: signoz/signoz-otel-collector:v0.144.15
+      config:
+        data:
+          ingester.yaml: |
+            processors:
+              filter/errors-only:
+                error_mode: ignore
+                logs:
+                  log_record:
+                    - severity_number < SEVERITY_NUMBER_WARN
+            service:
+              pipelines:
+                logs:
+                  processors: [filter/errors-only, batch]
+  patches:
+    - target: "deployment/compose.yaml"
+      operations:
+        # The old install's volumes.
+        - op: replace
+          path: /volumes/signoz-telemetrykeeper-0-data/name
+          value: signoz-zookeeper-1
+        - op: replace
+          path: /volumes/signoz-telemetrystore-0-0-data/name
+          value: signoz-clickhouse
+        - op: replace
+          path: /volumes/signoz-metastore-sqlite-0-data/name
+          value: signoz-sqlite
+        - op: add
+          path: /services/signoz-telemetrykeeper-zookeeper-0/user
+          value: root
+        # The network the Duncit servers already sit on.
+        - op: replace
+          path: /networks/signoz-network
+          value:
+            name: signoz-net
+            external: true
+        - op: add
+          path: /services/ingester/networks/signoz-network/aliases/-
+          value: signoz-otel-collector
+        - op: add
+          path: /services/ingester/networks/signoz-network/aliases/-
+          value: otel-collector
+        # Loopback only: nginx and the servers reach SigNoz, nothing else does.
+        - op: replace
+          path: /services/signoz-signoz-0/ports
+          value: ["127.0.0.1:2021:8080"]
+        - op: replace
+          path: /services/ingester/ports
+          value: ["127.0.0.1:4317:4317", "127.0.0.1:4318:4318"]
+        # The tables are replicated on cluster `cluster`; migrations must keep them so.
+        - op: add
+          path: /services/ingester/environment/-
+          value: SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_CLUSTER=cluster
+        - op: add
+          path: /services/ingester/environment/-
+          value: SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_REPLICATION=true
+        - op: add
+          path: /services/signoz-telemetrystore-migrator/environment/-
+          value: SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_CLUSTER=cluster
+        - op: add
+          path: /services/signoz-telemetrystore-migrator/environment/-
+          value: SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_REPLICATION=true
+        # The UI's JWT secret, kept from the old install.
+        - op: add
+          path: /services/signoz-signoz-0/env_file
+          value: ["/opt/signoz-foundry/signoz.env"]
+        - op: add
+          path: /services/signoz-signoz-0/environment/-
+          value: SIGNOZ_ALERTMANAGER_PROVIDER=signoz
+        # Memory caps (KVM8 shared with production).
+        - op: add
+          path: /services/signoz-telemetrystore-clickhouse-0-0/mem_limit
+          value: 4g
+        - op: add
+          path: /services/signoz-signoz-0/mem_limit
+          value: 1g
+        - op: add
+          path: /services/ingester/mem_limit
+          value: 1g
+        - op: add
+          path: /services/signoz-telemetrykeeper-zookeeper-0/mem_limit
+          value: 1g
+        # Foundry's 1 GB ZooKeeper heap does not fit that cap; the JVM was OOM-killed during migrations.
+        - op: test
+          path: /services/signoz-telemetrykeeper-zookeeper-0/environment/6
+          value: ZOO_HEAP_SIZE=1024
+        - op: replace
+          path: /services/signoz-telemetrykeeper-zookeeper-0/environment/6
+          value: ZOO_HEAP_SIZE=512

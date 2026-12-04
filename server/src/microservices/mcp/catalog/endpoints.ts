@@ -49,12 +49,14 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   { key: 'onboarding', label: 'Onboarding', portal: 'onboarding', categories: ['onboarding', 'hosts'] },
   { key: 'communications', label: 'Communications', portal: 'communications', categories: ['communications'] },
   { key: 'marketing', label: 'Marketing', portal: 'marketing', categories: ['marketing'] },
-  { key: 'analytics', label: 'Analytics', portal: 'analytics', categories: ['analytics'] },
+  { key: 'analytics', label: 'Analytics', portal: 'analytics', categories: ['analytics', 'clickstream'] },
   { key: 'targets', label: 'Targets', portal: 'targets', categories: ['targets'] },
   { key: 'logs', label: 'Logs', portal: 'logs', categories: ['logs'] },
   // A SIMULATOR_USER opens the Tech console for the simulator alone, so the Tech connector asks for the Tech seat itself.
-  { key: 'tech', label: 'Tech', portal: 'tech', roles: ['TECH_MANAGER'], categories: ['tech', 'logs', 'platform', 'uploads', 'simulator'] },
+  { key: 'tech', label: 'Tech', portal: 'tech', roles: ['TECH_MANAGER'], categories: ['tech', 'logs', 'platform', 'uploads', 'simulator', 'openwa'] },
   { key: 'simulator', label: 'App Web Simulator', portal: 'tech', categories: ['simulator'] },
+  // The OpenWA gateway alone (Tech › OpenWA): every capability, the registry, coverage and diagnostics.
+  { key: 'openwa', label: 'OpenWA', portal: 'tech', roles: ['TECH_MANAGER'], categories: ['openwa'] },
   // Every uploaded file (uploads.duncit.com), plus the upload settings, media
   // organizer and upload operations it moved from Admin and Tech (self-service.ts).
   { key: 'uploads', label: 'Uploads', portal: 'uploads', categories: ['uploads'] },
@@ -64,6 +66,8 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   // Its module is filed under AI, so only Intel's own operations are listed
   // (connector-shared.ts) — never the rest of the AI console.
   { key: 'intel', label: 'Duncit Intel', portal: 'intel', categories: [] },
+  // Duncit bots and automations; only the operations its screens send (connector-shared.ts).
+  { key: 'agents', label: 'Agents', portal: 'agents', categories: [] },
   // Builds and runs workflows; what a run does elsewhere is still the person's own consoles' tools.
   { key: 'workflows', label: 'Workflows', portal: 'workflows', categories: ['workflows'] },
   { key: 'localization', label: 'Localization', portal: 'localization', categories: ['localization'] },

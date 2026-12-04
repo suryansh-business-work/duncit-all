@@ -75,6 +75,8 @@ export const appConfig = {
         { label: 'Cart Settings', labelKey: 'shell.nav.cartSettings', to: '/cart/settings', icon: 'settings' },
       ],
     },
+    // Show or hide each Brand Studio option in the Partner app, mWeb and native.
+    { label: 'Studio Options', labelKey: 'shell.nav.studioOptions', to: '/studio-options', icon: 'tune' },
     {
       label: 'Settings', labelKey: 'shell.nav.settings',
       icon: 'settings',

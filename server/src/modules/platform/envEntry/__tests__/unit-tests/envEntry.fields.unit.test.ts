@@ -119,6 +119,8 @@ describe('the env registry (env-registry.json)', () => {
       SOCIAL_THREADS: ['app_id', 'app_secret'],
       APPLE_WALLET: ['certificate', 'private_key', 'wwdr_certificate'],
       GOOGLE_WALLET: ['issuer_id', 'service_account_json'],
+      // Vobiz authenticates with two headers: the Auth ID alone or the token alone proves nothing.
+      VOBIZ: ['auth_id', 'auth_token'],
     };
     for (const category of ENV_CATEGORIES) {
       const required = CATEGORY_FIELDS[category].filter((f) => f.validation.required).map((f) => f.name);

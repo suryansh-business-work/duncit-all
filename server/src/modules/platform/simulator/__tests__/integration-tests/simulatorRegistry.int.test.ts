@@ -1,14 +1,19 @@
+jest.mock('node:dns/promises', () => ({ lookup: jest.fn() }));
+
+import { lookup } from 'node:dns/promises';
 import { SimulatorApplicationModel } from '../../registry/simulatorApplication.model';
 import { simulatorApplicationService } from '../../registry/simulatorApplication.service';
 import { SimulatorDeviceModel } from '../../registry/simulatorDevice.model';
 import { simulatorDeviceService } from '../../registry/simulatorDevice.service';
-import { applicationSeeds, deviceSeeds, seedSimulatorRegistry } from '../../registry/simulatorRegistry.seed';
+import { applicationSeeds, deviceSeeds, openProductionOnce, seedSimulatorRegistry } from '../../registry/simulatorRegistry.seed';
 import { SimulatorSettingsModel } from '../../settings/simulatorSettings.model';
-import { clearSimulatorSettings, SETTINGS_KEY } from '../../settings/simulatorSettings.store';
+import { clearSimulatorSettings, SETTINGS_KEY, simulatorSettings } from '../../settings/simulatorSettings.store';
 import type { SimulatorActor } from '../../access/simulatorAccess.service';
 import { actor, deviceInput, eventsOf, holding, newId, productionApplication, refusal, stagingApplication } from '../support/coreFixtures';
 
 const realFetch = global.fetch;
+const lookupMock = lookup as unknown as jest.Mock;
+const admin = actor();
 
 beforeAll(async () => {
   await Promise.all([SimulatorApplicationModel.init(), SimulatorDeviceModel.init()]);
@@ -157,6 +162,8 @@ describe('an application', () => {
 });
 
 describe('the health of an application', () => {
+  beforeEach(() => lookupMock.mockReset().mockResolvedValue([{ address: '93.184.216.34', family: 4 }]));
+
   it.each([
     [200, 'UP'],
     [302, 'UP'],
@@ -178,6 +185,28 @@ describe('the health of an application', () => {
     const id = await stored();
     global.fetch = jest.fn().mockRejectedValue(new TypeError('fetch failed'));
     await expect(simulatorApplicationService.check(id)).resolves.toMatchObject({ health_status: 'DOWN', health_code: 0 });
+  });
+
+  it('is down, not refused, when the name does not resolve', async () => {
+    const id = await stored();
+    lookupMock.mockRejectedValue(Object.assign(new Error('getaddrinfo ENOTFOUND'), { code: 'ENOTFOUND' }));
+    global.fetch = jest.fn().mockRejectedValue(new TypeError('fetch failed'));
+    await expect(simulatorApplicationService.check(id)).resolves.toMatchObject({ health_status: 'DOWN', health_code: 0 });
+  });
+
+  it.each([
+    ['a private name', 'http://localhost:3000', null],
+    ['a link-local address', 'http://169.254.169.254', null],
+    ['a public name that resolves to a private address', 'https://staging.partners.duncit.com', { address: '10.0.0.7', family: 4 }],
+    ['a public name with one private IPv6 address', 'https://staging.partners.duncit.com', { address: 'fd00::1', family: 6 }],
+  ])('is never asked from the server at %s', async (_what, base_url, resolved) => {
+    const id = await stored({ base_url });
+    if (resolved) lookupMock.mockResolvedValue([{ address: '93.184.216.34', family: 4 }, resolved]);
+    const fetchMock = jest.fn();
+    global.fetch = fetchMock;
+    await expect(simulatorApplicationService.check(id)).rejects.toEqual(refusal('BAD_USER_INPUT', { field: 'base_url' }));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect((await SimulatorApplicationModel.findById(id).lean())?.health_checked_at).toBeFalsy();
   });
 });
 
@@ -206,6 +235,7 @@ describe('what may be opened', () => {
 
   it('is never production while that is switched off, or for who may not', async () => {
     await seed();
+    await setProduction(false);
     expect(await launchable(actor(), 'PRODUCTION')).toEqual([]);
     await setProduction(true);
     expect(await launchable(holding(['simulator.launch']), 'PRODUCTION')).toEqual([]);
@@ -223,6 +253,7 @@ describe('what may be opened', () => {
 
   it('is refused one by one, each with its own reason', async () => {
     const ids = await seed();
+    await setProduction(false);
     const open = (id: string, who: SimulatorActor) => simulatorApplicationService.openable(id, who);
     const tester = holding(['simulator.launch']);
     await expect(open(ids.open, tester)).resolves.toMatchObject({ key: 'open' });
@@ -344,9 +375,38 @@ describe('seeding', () => {
     }
   });
 
+  it('keeps an application nobody edited at the address the portal registry gives', async () => {
+    await seedSimulatorRegistry();
+    const where = { key: 'mweb', environment: 'PRODUCTION' };
+    await SimulatorApplicationModel.updateOne(where, { $set: { base_url: 'https://old.duncit.com', navigation_hosts: ['old.duncit.com'] } });
+    await seedSimulatorRegistry();
+    expect(await SimulatorApplicationModel.findOne(where).lean()).toMatchObject({ base_url: 'https://mweb.duncit.com', navigation_hosts: ['mweb.duncit.com'], enabled: true });
+  });
+
+  it('registers every application in production too, mWeb among them, ready to open', async () => {
+    await seedSimulatorRegistry();
+    const live = await SimulatorApplicationModel.find({ environment: 'PRODUCTION' }).lean();
+    expect(live).toHaveLength(applicationSeeds().length / 2);
+    expect(live.every((row) => row.enabled)).toBe(true);
+    expect(live.find((row) => row.key === 'mweb')).toMatchObject({ base_url: 'https://mweb.duncit.com', graphql_url: 'https://server.duncit.com/graphql', login_path: '/login/with-password' });
+  });
+
+  it('opens production once, and leaves it closed when a person closes it afterwards', async () => {
+    await SimulatorSettingsModel.create({ key: SETTINGS_KEY, production: { enabled: false } });
+    await SimulatorApplicationModel.create(productionApplication({ key: 'edited', enabled: false, updated_by_id: admin.id }));
+    await SimulatorApplicationModel.create(productionApplication({ key: 'seeded', enabled: false, updated_by_id: '' }));
+    await expect(openProductionOnce()).resolves.toBe(true);
+    expect((await simulatorSettings()).production.enabled).toBe(true);
+    expect(await SimulatorApplicationModel.findOne({ key: 'seeded' }).lean()).toMatchObject({ enabled: true });
+    expect(await SimulatorApplicationModel.findOne({ key: 'edited' }).lean()).toMatchObject({ enabled: false });
+    await setProduction(false);
+    await expect(openProductionOnce()).resolves.toBe(false);
+    expect((await simulatorSettings()).production.enabled).toBe(false);
+  });
+
   it('never touches what somebody has since changed', async () => {
     await seedSimulatorRegistry();
-    await SimulatorApplicationModel.updateOne({ key: 'mweb', environment: 'STAGING' }, { $set: { name: 'Ours', enabled: false } });
+    await SimulatorApplicationModel.updateOne({ key: 'mweb', environment: 'STAGING' }, { $set: { name: 'Ours', enabled: false, updated_by_id: admin.id } });
     await SimulatorDeviceModel.updateOne({ key: 'ipad' }, { $set: { width: 999 } });
     await seedSimulatorRegistry();
     expect(await SimulatorApplicationModel.findOne({ key: 'mweb', environment: 'STAGING' }).lean()).toMatchObject({ name: 'Ours', enabled: false });

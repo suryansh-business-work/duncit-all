@@ -5,6 +5,7 @@ import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { RhfTextField } from '@duncit/forms';
+import { HelpTip } from '@duncit/ui';
 import { MIN_BUSINESS_MODELS, nextMinBusinessRow, type BookingOffersValues } from '@duncit/forms/schemas';
 import { VENUE_MIN_BUSINESS_KEY } from '@duncit/utils';
 
@@ -32,9 +33,15 @@ export default function MinBusinessFields({ control, idPrefix, disabled = false 
 
   return (
     <Stack spacing={1.25} data-testid={`${idPrefix}-min-business`}>
-      <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 700 }}>
-        {t('availability.offers.minBusiness.title')}
-      </Typography>
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+        <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 700 }}>
+          {t('availability.offers.minBusiness.title')}
+        </Typography>
+        <HelpTip
+          title={t('availability.offers.minBusiness.info')}
+          label={t('studioMenu.infoButton', { vars: { label: t('availability.offers.minBusiness.title') } })}
+        />
+      </Stack>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('availability.offers.minBusiness.intro')}
       </Typography>

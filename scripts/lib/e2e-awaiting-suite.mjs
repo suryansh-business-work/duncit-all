@@ -46,6 +46,8 @@ export const AWAITING_SUITE = new Set([
   'intel-portal',
   'uploads-portal',
   'workflows-portal',
+  'agents-portal',
+  'engagement-portal',
   'tech',
   'venues',
   'website-app',

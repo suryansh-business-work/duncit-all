@@ -11,6 +11,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 const captured = vi.hoisted(() => ({ options: null as unknown }));
 const stubs = vi.hoisted(() => ({
   EventRequestsPage: () => null,
+  StudioOptionFlagsPage: () => null,
   VenueEditorPage: () => null,
   VenuesPage: () => null,
   VenueRecordPage: () => null,
@@ -26,7 +27,10 @@ vi.mock('@duncit/entity-consoles', () => ({
   VENUES_SPEC: { key: 'venues-spec' },
 }));
 vi.mock('@duncit/logs', () => ({ logs: { portal: { venues: 'venues-logs' } } }));
-vi.mock('@duncit/shell', () => ({ EventRequestsPage: stubs.EventRequestsPage }));
+vi.mock('@duncit/shell', () => ({
+  EventRequestsPage: stubs.EventRequestsPage,
+  StudioOptionFlagsPage: stubs.StudioOptionFlagsPage,
+}));
 vi.mock('../../src/config/app-config', () => ({ appConfig: { key: 'venues' } }));
 vi.mock('../../src/VenueRecordPage', () => ({ default: stubs.VenueRecordPage }));
 vi.mock('../../src/pages/venue-kit', () => ({ default: stubs.VenueKitPage }));
@@ -64,11 +68,12 @@ beforeAll(async () => {
 });
 
 describe('Venues console mount', () => {
-  it('lists Venues, Event Requests, then Venue Kit, each with a localization key', () => {
+  it('lists Venues, Event Requests, Venue Kit, then Studio Options, each with a localization key', () => {
     expect(options.console.nav).toEqual([
       { label: 'Venues', labelKey: 'shell.nav.venues', to: '/venues', icon: 'storefront' },
       { label: 'Event Requests', labelKey: 'shell.nav.eventRequests', to: '/event-requests', icon: 'calendar' },
       { label: 'Venue Kit', labelKey: 'shell.nav.venueKit', to: '/venue-kit', icon: 'inventory' },
+      { label: 'Studio Options', labelKey: 'shell.nav.studioOptions', to: '/studio-options', icon: 'tune' },
     ]);
   });
 
@@ -92,12 +97,21 @@ describe('Venues console mount', () => {
     expect(options.i18nFallback).toEqual({ venueKit: { name: 'Duncit Venue Kit' } });
   });
 
+  it('opens Studio Options as the shared flags page for the Venue Studio only', () => {
+    const route = routesOf(options).find(([path]) => path === '/studio-options');
+    const page = route?.[1].guarded;
+
+    expect(page?.type).toBe(stubs.StudioOptionFlagsPage);
+    expect(page?.props).toEqual({ studio: 'VENUE' });
+  });
+
   it('keeps every route behind the sign-in gate', () => {
     const routes = routesOf(options);
     expect(routes.map(([path]) => path)).toEqual([
       '/venues/new',
       '/venues',
       '/venue-kit',
+      '/studio-options',
       '/event-requests',
       '/venues/:venueId',
       '/venues/:venueId/edit',

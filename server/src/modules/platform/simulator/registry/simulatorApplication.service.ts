@@ -1,5 +1,7 @@
+import { lookup } from 'node:dns/promises';
 import { z } from 'zod';
 import { isDuplicateKeyError } from '@utils/mongo-error';
+import { isNonPublicAddress, isNonPublicHost } from '@utils/public-host';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { validate } from '@utils/validate';
 import { ROLES } from '@modules/access/user/user.constants';
@@ -93,6 +95,13 @@ const applicationInput = z.object({
 
 type ApplicationInput = z.infer<typeof applicationInput>;
 
+const isStagingHost = (name: string): boolean => name.startsWith('staging.');
+const isLiveHost = (name: string): boolean => (name === 'duncit.com' || name.endsWith('.duncit.com')) && !isStagingHost(name);
+
+/** Whether an application of this environment may reach a host: production never a staging one, anything else never a live one. */
+export const hostFitsEnvironment = (name: string, environment: string): boolean =>
+  environment === 'PRODUCTION' ? !isStagingHost(name) : !isLiveHost(name);
+
 /** The rules one field cannot check alone. */
 function assertConsistent(input: ApplicationInput): void {
   const { hostname, protocol } = new URL(input.base_url);
@@ -108,11 +117,9 @@ function assertConsistent(input: ApplicationInput): void {
     throw badInput('An application people sign in to needs its sign-in path, storage key and API address.', 'login_path');
   }
   const production = input.environment === 'PRODUCTION';
-  const staging = hosts.filter((name) => name.startsWith('staging.'));
-  if (production && staging.length > 0) throw badInput('A production application cannot use a staging host.', 'navigation_hosts');
+  if (production && hosts.some(isStagingHost)) throw badInput('A production application cannot use a staging host.', 'navigation_hosts');
   // Under any other name the live application would open without production's own gates.
-  const live = hosts.filter((name) => (name === 'duncit.com' || name.endsWith('.duncit.com')) && !name.startsWith('staging.'));
-  if (!production && live.length > 0) throw badInput('Only a production application can use a production host.', 'navigation_hosts');
+  if (!production && hosts.some(isLiveHost)) throw badInput('Only a production application can use a production host.', 'navigation_hosts');
 }
 
 async function load(id: string): Promise<ISimulatorApplication> {
@@ -139,6 +146,18 @@ async function saved(work: () => Promise<ISimulatorApplication | null>): Promise
 }
 
 const HEALTH_TIMEOUT_MS = 10_000;
+
+/**
+ * The health check is asked from the API server itself, so it must never reach this host, its network or the
+ * cloud metadata service. A name that does not resolve is let through: the check then simply finds it down.
+ */
+async function assertPublicAddress(base: string): Promise<void> {
+  const host = new URL(base).hostname.toLowerCase();
+  const addresses = isNonPublicHost(host) ? null : await lookup(host, { all: true, verbatim: true }).catch(() => []);
+  if (!addresses || addresses.some(({ address, family }) => isNonPublicAddress(address, family))) {
+    throw badInput('Only an application on a public address can be checked from the server.', 'base_url');
+  }
+}
 
 export const simulatorApplicationService = {
   load,
@@ -213,6 +232,7 @@ export const simulatorApplicationService = {
   /** Asks the application's own address whether it answers. */
   async check(id: string) {
     const doc = await load(id);
+    await assertPublicAddress(doc.base_url);
     const started = Date.now();
     const code = await fetch(doc.base_url, { redirect: 'manual', signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS) })
       .then((response) => response.status)

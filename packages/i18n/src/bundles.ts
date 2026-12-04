@@ -2,6 +2,7 @@ import { catalogueBranch, flattenCatalogue, type NestedCatalogue } from './catal
 import { ADMIN_BUNDLE } from './bundles/admin';
 import { ADS_BUNDLE } from './bundles/ads';
 import { ANALYTICS_BUNDLE } from './bundles/analytics';
+import { ANALYTICS_CLICKSTREAM_BUNDLE } from './bundles/analytics-clickstream';
 import { AI_BUNDLE } from './bundles/ai';
 import { AI_MONITORING_BUNDLE } from './bundles/ai-monitoring';
 import { CAMPAIGN_HISTORY_BUNDLE } from './bundles/campaign-history';
@@ -26,6 +27,7 @@ import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { HEALTH_APPEAL_BUNDLE } from './bundles/health-appeal';
+import { DISCOVER_NEARBY_BUNDLE } from './bundles/discover-nearby';
 import { ASK_DUNCIT_BUNDLE } from './bundles/ask-duncit';
 import { AI_ASK_DUNCIT_BUNDLE } from './bundles/ai-ask-duncit';
 import { AI_LIMITS_BUNDLE } from './bundles/ai-limits';
@@ -44,11 +46,13 @@ import { PUBLIC_PAGE_BUNDLE } from './bundles/public-page';
 import { VENUE_SETTINGS_BUNDLE } from './bundles/venue-settings';
 import { VENUE_FOOD_OWNER_BUNDLE } from './bundles/venue-food-owner';
 import { VENUE_RENTALS_BUNDLE } from './bundles/venue-rentals';
+import { STUDIO_MENU_BUNDLE } from './bundles/studio-menu';
 import { VENUE_PRICING_BUNDLE } from './bundles/venue-pricing';
 import { GIG_JOBS_BUNDLE } from './bundles/gig-jobs';
 import { MCP_BUNDLE } from './bundles/mcp';
 import { UPLOADS_BUNDLE } from './bundles/uploads';
 import { WORKFLOWS_BUNDLE } from './bundles/workflows';
+import { AGENTS_BUNDLE } from './bundles/agents';
 import { LOYALTY_BUNDLE } from './bundles/loyalty';
 import { TESTS_BUNDLE } from './bundles/tests';
 import { TESTS_UNIT_BUNDLE } from './bundles/tests-unit';
@@ -101,6 +105,7 @@ import { SUPPORT_BUNDLE } from './bundles/support';
 import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
 import { SPEECH_BUNDLE } from './bundles/speech';
+import { OPENWA_BUNDLE } from './bundles/openwa';
 import { TECH_MOBILE_BUNDLE } from './bundles/tech-mobile';
 import { SIMULATOR_BUNDLE } from './bundles/simulator';
 import { SIMULATOR_ADMIN_BUNDLE } from './bundles/simulator-admin';
@@ -135,6 +140,7 @@ export {
   ADMIN_BUNDLE,
   ADS_BUNDLE,
   ANALYTICS_BUNDLE,
+  ANALYTICS_CLICKSTREAM_BUNDLE,
   AI_BUNDLE,
   AI_MONITORING_BUNDLE,
   CAMPAIGN_HISTORY_BUNDLE,
@@ -159,6 +165,7 @@ export {
   GRIEVANCE_BUNDLE,
   VENUE_KIT_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
+  DISCOVER_NEARBY_BUNDLE,
   ASK_DUNCIT_BUNDLE,
   AI_ASK_DUNCIT_BUNDLE,
   AI_LIMITS_BUNDLE,
@@ -206,6 +213,7 @@ export {
   TABS_BUNDLE,
   TECH_BUNDLE,
   SPEECH_BUNDLE,
+  OPENWA_BUNDLE,
   TECH_MOBILE_BUNDLE,
   SIMULATOR_BUNDLE,
   SIMULATOR_ADMIN_BUNDLE,
@@ -219,11 +227,13 @@ export {
   VENUE_SETTINGS_BUNDLE,
   VENUE_FOOD_OWNER_BUNDLE,
   VENUE_RENTALS_BUNDLE,
+  STUDIO_MENU_BUNDLE,
   VENUE_PRICING_BUNDLE,
   GIG_JOBS_BUNDLE,
   MCP_BUNDLE,
   UPLOADS_BUNDLE,
   WORKFLOWS_BUNDLE,
+  AGENTS_BUNDLE,
   LOYALTY_BUNDLE,
   TESTS_BUNDLE,
   TESTS_UNIT_BUNDLE,
@@ -253,6 +263,33 @@ export const SHELL_FOOD_TAX_SLICE: NestedCatalogue = {
   shell: { foodTax: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'foodTax') },
 };
 
+const shellBranch = (key: string) => catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), key);
+const partnersBranch = (key: string) => catalogueBranch(catalogueBranch(PARTNERS_BUNDLE, 'partners'), key);
+
+/**
+ * The words of the Venue and Host Options pages the native app now draws
+ * itself — Banner Kit and Banners (`shell.bannerKit`, `shell.podBanners`), the
+ * venue setup pages (`partners.venueSetup`, `partners.registerVenuePage`) and
+ * Price Rules / the calendar's date switches (`venuePricing`) — the same keys
+ * the Partner app renders, so the app reads its sentences offline too. Its
+ * `shell` carries `foodTax` as well, so spreading it after
+ * SHELL_FOOD_TAX_SLICE keeps that branch.
+ */
+export const NATIVE_STUDIO_SETUP_SLICE: NestedCatalogue = {
+  ...VENUE_PRICING_BUNDLE,
+  shell: {
+    ...catalogueBranch(SHELL_FOOD_TAX_SLICE, 'shell'),
+    bannerKit: shellBranch('bannerKit'),
+    podBanners: shellBranch('podBanners'),
+    common: shellBranch('common'),
+  },
+  partners: {
+    venueSetup: partnersBranch('venueSetup'),
+    registerVenuePage: partnersBranch('registerVenuePage'),
+    common: partnersBranch('common'),
+  },
+};
+
 const financeBranch = (key: string) => catalogueBranch(catalogueBranch(FINANCE_BUNDLE, 'finance'), key);
 
 /**
@@ -275,6 +312,37 @@ export const LOYALTY_CONSOLE_CATALOGUE: NestedCatalogue = {
     address: {
       validation: catalogueBranch(catalogueBranch(catalogueBranch(MWEB_BUNDLE, 'mweb'), 'address'), 'validation'),
     },
+  },
+};
+
+const brandStudioBranch = (key: string) => catalogueBranch(catalogueBranch(PARTNERS_BUNDLE, 'partners'), key);
+
+/**
+ * The words of the Brand Studio pages the native app draws itself — Your
+ * Brands (list, details, pausing, deleting and deletion requests), the brand
+ * wizard and Integrations, Product Returns, Deletion Refunds, pickup addresses
+ * and the brand Analytics and Logs tabs — the same
+ * `partners.*`, `shell.common` and `shell.brandConsole` keys the Partner app renders, so the app
+ * reads its sentences offline too. Flatten it and merge it over a surface's
+ * fallback (it shares the `partners` and `shell` namespaces with other slices).
+ */
+export const NATIVE_BRAND_STUDIO_SLICE: NestedCatalogue = {
+  partners: {
+    common: brandStudioBranch('common'),
+    ecommBrandPage: brandStudioBranch('ecommBrandPage'),
+    brandDetails: brandStudioBranch('brandDetails'),
+    brandWizard: brandStudioBranch('brandWizard'),
+    brandPicker: brandStudioBranch('brandPicker'),
+    integrations: brandStudioBranch('integrations'),
+    deletionRequest: brandStudioBranch('deletionRequest'),
+    deletionRefunds: brandStudioBranch('deletionRefunds'),
+    returns: brandStudioBranch('returns'),
+    orders: brandStudioBranch('orders'),
+    warehouses: brandStudioBranch('warehouses'),
+  },
+  shell: {
+    common: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'common'),
+    brandConsole: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'brandConsole'),
   },
 };
 
@@ -301,12 +369,17 @@ export const UPLOADS_CONSOLE_CATALOGUE: NestedCatalogue = {
 };
 
 /**
- * What the Analytics console ships: its own `analytics` namespace, plus the
+ * What the Analytics console ships: its own `analytics` namespace (the
+ * Clickstream & Behaviour pages' `analytics.clickstream.*` included), plus the
  * Google Analytics website tags' `tech.googleAnalytics.*` keys — that screen
  * moved from Tech with its keys, so every stored translation still applies.
  */
 export const ANALYTICS_CONSOLE_CATALOGUE: NestedCatalogue = {
   ...ANALYTICS_BUNDLE,
+  analytics: {
+    ...catalogueBranch(ANALYTICS_BUNDLE, 'analytics'),
+    clickstream: catalogueBranch(catalogueBranch(ANALYTICS_CLICKSTREAM_BUNDLE, 'analytics'), 'clickstream'),
+  },
   tech: { googleAnalytics: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'googleAnalytics') },
 };
 
@@ -315,6 +388,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   admin: ADMIN_BUNDLE,
   ads: ADS_BUNDLE,
   analytics: ANALYTICS_BUNDLE,
+  analyticsClickstream: ANALYTICS_CLICKSTREAM_BUNDLE,
   ai: AI_BUNDLE,
   aiMonitoring: AI_MONITORING_BUNDLE,
   campaignHistory: CAMPAIGN_HISTORY_BUNDLE,
@@ -338,6 +412,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   grievance: GRIEVANCE_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
   healthAppeal: HEALTH_APPEAL_BUNDLE,
+  discoverNearby: DISCOVER_NEARBY_BUNDLE,
   askDuncit: ASK_DUNCIT_BUNDLE,
   aiAskDuncit: AI_ASK_DUNCIT_BUNDLE,
   aiLimits: AI_LIMITS_BUNDLE,
@@ -356,11 +431,13 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   venueSettings: VENUE_SETTINGS_BUNDLE,
   venueFoodOwner: VENUE_FOOD_OWNER_BUNDLE,
   venueRentals: VENUE_RENTALS_BUNDLE,
+  studioMenu: STUDIO_MENU_BUNDLE,
   venuePricing: VENUE_PRICING_BUNDLE,
   gigJobs: GIG_JOBS_BUNDLE,
   mcp: MCP_BUNDLE,
   uploads: UPLOADS_BUNDLE,
   workflows: WORKFLOWS_BUNDLE,
+  agents: AGENTS_BUNDLE,
   loyalty: LOYALTY_BUNDLE,
   tests: TESTS_BUNDLE,
   testsUnit: TESTS_UNIT_BUNDLE,
@@ -415,6 +492,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   tech: TECH_BUNDLE,
   techMobile: TECH_MOBILE_BUNDLE,
   speech: SPEECH_BUNDLE,
+  openwa: OPENWA_BUNDLE,
   simulator: SIMULATOR_BUNDLE,
   simulatorAdmin: SIMULATOR_ADMIN_BUNDLE,
   simulatorStudio: SIMULATOR_STUDIO_BUNDLE,

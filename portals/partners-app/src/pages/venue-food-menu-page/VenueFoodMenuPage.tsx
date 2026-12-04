@@ -15,12 +15,12 @@ import { partnersFoodAccount } from '../register-venue-page/sections/food/AddRaz
 const SURFACE = 'partners-app';
 
 /**
- * Food Menu — the selected venue's dishes, its online ordering and the GST
- * number on its food invoices, on a page of their own. The editor is
- * @duncit/venue-food's, the same one the Venues console and mWeb mount (and
- * the venue form's Food section is built from its fields); here the owner also
- * picks — or adds — the Razorpay account guests pay. A venue still on its way
- * to approval sets its menu up on Food > Food Settings.
+ * Food Menu — the selected venue's dishes, on a page of their own. The editor
+ * is @duncit/venue-food's, the same one the Venues console and mWeb mount (and
+ * the venue form's Food section is built from its fields). Whether the venue
+ * serves food, its online ordering, the Razorpay account guests pay and the GST
+ * number are Food > Food Settings — so is the menu of a venue still on its way
+ * to approval.
  */
 export default function VenueFoodMenuPage() {
   const { t } = useTranslation();
@@ -42,10 +42,22 @@ export default function VenueFoodMenuPage() {
             venueId={venue.id}
             surface={SURFACE}
             mode="owner"
+            part="menu"
             account={account}
             logger={logs.portal['partners-app']}
             // The venue list says whether each venue serves food — the other food pages read it.
             onSaved={() => fireAndForget(refetch(), logs.portal['partners-app'], 'venue-food-menu', 'refetchVenues')}
+            settingsAction={
+              <DuncitButton
+                size="small"
+                color="inherit"
+                component={RouterLink}
+                to="/venues/food-settings"
+                data-testid="venue-food-menu-open-settings"
+              >
+                {t('venueFoodOwner.menu.openFoodSettings')}
+              </DuncitButton>
+            }
             notApprovedAction={
               <DuncitButton
                 size="small"

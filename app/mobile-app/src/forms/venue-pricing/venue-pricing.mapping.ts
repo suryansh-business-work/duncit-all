@@ -112,7 +112,8 @@ export const savedRuleInput = (rule: SavedRule): PriceRuleInput => ({
   value: rule.value,
 });
 
-const formRuleInput = (rule: PriceRuleValues): PriceRuleInput => ({
+/** A validated weekday or date-range rule as an input row. */
+export const formRuleInput = (rule: PriceRuleValues): PriceRuleInput => ({
   type: rule.type === 'DATE_RANGE' ? PriceRuleType.DateRange : PriceRuleType.WeekdaySurcharge,
   label: rule.label.trim(),
   days: rule.type === 'WEEKDAY_SURCHARGE' ? rule.days : [],

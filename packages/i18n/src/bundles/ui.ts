@@ -166,5 +166,32 @@ export const UI_BUNDLE: NestedCatalogue = {
       done: 'Done',
       skip: 'Skip tour',
     },
+    /**
+     * Sidebar → Appearance: the mode and the colour theme. One set of words for
+     * mWeb, the member app, the CRM app, the CRM portal and Admin → Branding.
+     */
+    appearance: {
+      title: 'Appearance',
+      mode: 'Mode',
+      light: 'Light',
+      dark: 'Dark',
+      system: 'System',
+      colourTheme: 'Colour theme',
+      colourThemeHint: 'Buttons, highlights and the map follow it.',
+      resetTo: 'Reset to {name}',
+      lockedByOccasion: 'A festive look sets the mode right now.',
+    },
+    /** The colour themes' names, keyed by their `@duncit/auth-tokens` id. */
+    colorTheme: {
+      violet: 'Violet',
+      duncitRed: 'Duncit Red',
+      coral: 'Coral',
+      saffron: 'Saffron',
+      emerald: 'Emerald',
+      teal: 'Teal',
+      ocean: 'Ocean',
+      indigo: 'Indigo',
+      berry: 'Berry',
+    },
   },
 };

@@ -45,6 +45,8 @@ COPY portals/tests/package.json ./portals/tests/
 COPY portals/intel/package.json ./portals/intel/
 COPY portals/uploads/package.json ./portals/uploads/
 COPY portals/workflows/package.json ./portals/workflows/
+COPY portals/agents/package.json ./portals/agents/
+COPY portals/engagement/package.json ./portals/engagement/
 COPY portals/ecomm-portal/package.json ./portals/ecomm-portal/
 COPY website/ecomm-store/package.json ./website/ecomm-store/
 COPY website/status-website/package.json ./website/status-website/
@@ -91,6 +93,7 @@ COPY packages/logs/package.json ./packages/logs/
 COPY packages/media-picker/package.json ./packages/media-picker/
 COPY packages/onboarding/package.json ./packages/onboarding/
 COPY packages/pod-details/package.json ./packages/pod-details/
+COPY packages/club-hosts/package.json ./packages/club-hosts/
 COPY packages/pod-form/package.json ./packages/pod-form/
 COPY packages/pod-product-picker/package.json ./packages/pod-product-picker/
 COPY packages/portal-pod-form/package.json ./packages/portal-pod-form/
@@ -100,6 +103,7 @@ COPY packages/shell/package.json ./packages/shell/
 COPY packages/slack/package.json ./packages/slack/
 COPY packages/slots/package.json ./packages/slots/
 COPY packages/table/package.json ./packages/table/
+COPY packages/whatsapp-groups/package.json ./packages/whatsapp-groups/
 COPY packages/tabs/package.json ./packages/tabs/
 COPY packages/theme/package.json ./packages/theme/
 COPY packages/tours/package.json ./packages/tours/

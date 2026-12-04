@@ -8,6 +8,9 @@ import type { GiftCardSelection } from '@/utils/gift-cards';
 /** A sign-in method chosen on the Login options — its own stack entry (/login/with-otp). */
 export type LoginMethod = 'OTP' | 'PASSWORD';
 
+/** A studio Options screen's params: `search: '1'` opens it with the Studio search focused. */
+export type StudioOptionsParams = { search?: string } | undefined;
+
 /** The single React Navigation stack. Auth/Survey/App screens are gated by the
  * auth store, but they share one param list for typed navigation everywhere. */
 export type RootStackParamList = {
@@ -63,7 +66,12 @@ export type RootStackParamList = {
   /** Booking deep link from the receipt email; forwards to the pod detail. */
   Booking: { bookingId: string };
   BecomeHost: undefined;
+  /** /host/pods — Your Pods (published: Upcoming, Live now, Past). */
   HostManage: undefined;
+  /** /host/requested-pods — waiting for a venue, or turned down. */
+  HostRequestedPods: undefined;
+  /** /host/draft-pods — autosaved and saved drafts. */
+  HostDraftPods: undefined;
   /** Host Studio > Your Pods > actions > See Marked Attendance. */
   PodAttendance: { podId: string };
   /** Host Studio > Your Pods > actions > Challenges. */
@@ -79,7 +87,15 @@ export type RootStackParamList = {
   /** `partnerRequestId` opens a fresh pod on a Pod Request's confirmed venue + slot. */
   /** `hostAgainPodId`: open filled from one of the host's earlier pods ("Host again"). */
   CreatePod:
-    | { draftId?: string; partnerRequestId?: string; hostAgainPodId?: string; pickVenueId?: string }
+    | {
+        draftId?: string;
+        partnerRequestId?: string;
+        /** The same id as `partnerRequestId`, as the Partner app's mWeb link
+         * names it (`/create-pod?partner_request_id=…`) when it opens in the app. */
+        partner_request_id?: string;
+        hostAgainPodId?: string;
+        pickVenueId?: string;
+      }
     | undefined;
   /** Post-create waiting screen while the venue slot request is PENDING. */
   PodPending: { podId: string };
@@ -100,6 +116,10 @@ export type RootStackParamList = {
   /** /pod-requests/:id — one Pod Request; its notifications land here. */
   PodRequestDetail: { id: string };
   ChangeRequests: undefined;
+  /** Each studio's Change Requests, filtered to it (/venues|host|clubs/change-requests). */
+  VenueChangeRequests: undefined;
+  HostChangeRequests: undefined;
+  ClubChangeRequests: undefined;
   /** /venues/availability — the old path; opens the Venue Pricing Module. */
   VenueAvailability: undefined;
   /** /venues/pricing — the Venue Pricing Module (mWeb's exact path). */
@@ -112,7 +132,7 @@ export type RootStackParamList = {
   /** Auto Pods waiting for a host, once a venue has dated them. */
   HostAutoPods: undefined;
   /** Auto Pods waiting for a club admin to attach them to one of their clubs. */
-  ClubAutoPods: undefined;
+  ClubAutoPods: { notice?: 'opened' } | undefined;
   Earn: undefined;
   ListProduct: undefined;
   BeClubAdmin: undefined;
@@ -126,6 +146,8 @@ export type RootStackParamList = {
   ClubPods: { clubId: string; notice?: 'created' | 'updated' | 'draft' };
   /** /clubs/:clubId/pods/new — a new pod, pinned to the club. */
   ClubPodEditor: { clubId: string };
+  /** /clubs/:clubId/auto-pods/new — a new Auto Pod, claimed for the club. */
+  ClubAutoPodEditor: { clubId: string };
   /** /clubs/:clubId/pods/:podId/edit — the same editor over an existing pod. Its
    * own screen because React Navigation gives a screen ONE path and mWeb has two. */
   ClubPodEdit: { clubId: string; podId: string };
@@ -134,12 +156,20 @@ export type RootStackParamList = {
   ClubPodDetails: { clubId: string; podId: string };
   /** /clubs/:clubId/edit — the club's own page. */
   ClubEdit: { clubId: string };
+  /** /clubs/:clubId/whatsapp — the club's WhatsApp automation: settings, preview, status, followers, log. */
+  ClubWhatsapp: { clubId: string };
+  /** /clubs/:clubId/hosts — everyone who hosts the club's pods, with contacts and score. */
+  ClubHosts: { clubId: string };
+  /** /clubs/:clubId/hosts/:userId — one host of the club: score, engagement and pods. */
+  ClubHostDetail: { clubId: string; userId: string };
   ProductsManage: undefined;
-  /** The studios' Options pages — the one highlighted sidebar entry per studio. */
-  VenueOptions: undefined;
-  HostOptions: undefined;
-  ClubOptions: undefined;
-  BrandOptions: undefined;
+  /** The studios' Options pages — the one highlighted sidebar entry per studio.
+   * `search: '1'` (mWeb's `?search=1`) opens with the Studio search focused:
+   * the header's search icon in a partner studio. */
+  VenueOptions: StudioOptionsParams;
+  HostOptions: StudioOptionsParams;
+  ClubOptions: StudioOptionsParams;
+  BrandOptions: StudioOptionsParams;
   /** Venue Options → Your Venues, Publish Your Venue, Pods at Your Venue. */
   VenueList: undefined;
   VenuePublish: undefined;
@@ -149,6 +179,7 @@ export type RootStackParamList = {
   /** Venue Options → the food desk: Food Dashboard, Food Orders, Food Coupons. */
   VenueFoodDashboard: undefined;
   VenueFoodMenu: undefined;
+  VenueFoodSettings: undefined;
   VenueFoodOrders: undefined;
   VenueFoodCoupons: undefined;
   /** Venue Options → Rented Items. */
@@ -159,10 +190,36 @@ export type RootStackParamList = {
   HostPublish: undefined;
   HostShare: undefined;
   HostCategories: undefined;
+  /** Host Options → Event Requests, Banner Kit and Banners (each behind its app flag). */
+  HostEventRequests: undefined;
+  HostBannerKit: undefined;
+  HostBanners: undefined;
+  /** Venue Options → the venue setup pages, Banner Kit and Banners (each behind its app flag). */
+  VenueCalendar: undefined;
+  VenueTypeCapacity: undefined;
+  VenueAmenities: undefined;
+  VenueLeaves: undefined;
+  VenuePriceRules: undefined;
+  VenueBannerKit: undefined;
+  VenueBanners: undefined;
   /** Brand Options → Brand Orders, one order, and ShipRocket Warehouses. */
   BrandOrders: undefined;
   BrandOrderDetail: { id: string };
-  BrandWarehouses: undefined;
+  /** One brand's pickup addresses when `brandId` is given (the Partner app's brand settings); every brand's otherwise. */
+  BrandWarehouses: { brandId?: string } | undefined;
+  /** Brand Options → Your Brands (and one brand), Integrations, Product Returns, Deletion Refunds. */
+  BrandList: undefined;
+  BrandDetails: { id: string };
+  BrandIntegrations: undefined;
+  BrandReturns: undefined;
+  BrandDeletionRefunds: undefined;
+  /** The brand wizard: a new brand without `id`; `step` opens one step (e.g. `integration`). */
+  BrandWizard: { id?: string; step?: string } | undefined;
+  /** One brand's products: the list, one product, its settings, and the listing editor (new without `productId`). */
+  BrandProducts: { brandId: string };
+  BrandProductDetail: { brandId: string; productId: string };
+  BrandProductSettings: { brandId: string; productId: string };
+  BrandProductEditor: { brandId: string; productId?: string };
   Support: undefined;
   Sos: undefined;
   Callback: undefined;
@@ -206,6 +263,8 @@ export type RootStackParamList = {
   // rail's cap).
   PreviousPods: { initialIndex?: number } | undefined;
   HappeningNearby: { initialIndex?: number } | undefined;
+  /** Discover pods near you — the map of live pods around the member (mWeb /discover-nearby). */
+  DiscoverNearby: undefined;
   // Pod-membership checkout (pod_amount only — never carries products).
   Checkout: { podId: string; seats?: number };
   /** Where a FREE pod's instant join lands — the checkout confirmation with the
@@ -318,10 +377,19 @@ export type MenuStackRoute = Exclude<
   | 'GiftCardOrder'
   | 'ClubPods'
   | 'ClubPodEditor'
+  | 'ClubAutoPodEditor'
   | 'ClubPodEdit'
   | 'ClubPodDetails'
   | 'ClubEdit'
+  | 'ClubWhatsapp'
+  | 'ClubHosts'
+  | 'ClubHostDetail'
   | 'BrandOrderDetail'
+  | 'BrandDetails'
+  | 'BrandProducts'
+  | 'BrandProductDetail'
+  | 'BrandProductSettings'
+  | 'BrandProductEditor'
   | 'OrderDetail'
   | 'GigJobDetail'
   | 'GigJobForm'

@@ -169,6 +169,14 @@ describe('TeamsTable', () => {
     expect(overseas).not.toHaveTextContent('The core team');
   });
 
+  it('sorts by the plain name, and by the budget amount with a team without one as zero', async () => {
+    mount();
+    await screen.findByTestId('row-t1');
+    const sortValues = (field: string) => rows.map((row) => table.props.columns.find((c: { field: string }) => c.field === field).valueGetter(row));
+    expect(sortValues('name')).toEqual(['Core', 'Overseas']);
+    expect(sortValues('monthly_cost')).toEqual([52000, 0]);
+  });
+
   it('opens a team when its row is clicked', async () => {
     const { onOpen } = mount();
     fireEvent.click(await screen.findByTestId('row-t2'));

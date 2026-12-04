@@ -23,15 +23,19 @@ const WEB = [
   'packages/shell/src/chrome/ProfilePage',
   'packages/shell/src/chrome/agent',
   'packages/shell/src/chrome/ask-bot',
+  // CRM › WhatsApp Groups renders this package's groups panel (its club panel is the Clubs console's, not CRM's).
+  'packages/whatsapp-groups/src',
 ];
 const APP = ['app/crm-app/src'];
 
 const SKIP = new Set(['node_modules', 'generated', '__tests__', 'dist']);
+/** Folders inside a WEB entry that are not CRM's: the club WhatsApp panel belongs to the Clubs console and partners. */
+const SKIP_PATHS = new Set(['packages/whatsapp-groups/src/club']);
 
 function sources(dir) {
   return readdirSync(path.join(ROOT, dir)).flatMap((name) => {
     const rel = `${dir}/${name}`;
-    if (statSync(path.join(ROOT, rel)).isDirectory()) return SKIP.has(name) ? [] : sources(rel);
+    if (statSync(path.join(ROOT, rel)).isDirectory()) return SKIP.has(name) || SKIP_PATHS.has(rel) ? [] : sources(rel);
     if (!/\.tsx?$/.test(name) || /\.(test|cy)\.tsx?$/.test(name)) return [];
     return [{ path: rel, source: readFileSync(path.join(ROOT, rel), 'utf8') }];
   });

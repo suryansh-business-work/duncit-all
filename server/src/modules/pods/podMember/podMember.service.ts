@@ -53,6 +53,7 @@ import { assertPodOpenForBooking } from '@utils/hidden';
 import { podBookingClosed } from '@modules/pods/pod/pod.lifecycle';
 import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
 import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecycle.service';
+import type { ClubWaTrigger } from '@modules/clubs/clubWhatsapp/clubWa.constants';
 
 // Legacy display constant kept for schema compatibility (refund_threshold_pct).
 const REFUND_THRESHOLD_PCT = 80;
@@ -282,6 +283,8 @@ async function afterFreeJoin(doc: IPodMember, userId: string, podId: string) {
   evaluateBadgesForUser(userId, 'POD_JOIN').catch(() => {});
   awardJoinPoints(userId, podId);
   welcomeToChat(userId, podId, joinEventKey(doc));
+  tellClubWhatsapp('FREE_BOOKING_CONFIRMED', joinEventKey(doc), podId, userId);
+  tellClubFollowers(podId);
   try {
     const { ticketService } = await import('@modules/pods/ticket/ticket.service');
     await ticketService.ensureForMembership(String(doc._id));
@@ -314,6 +317,30 @@ function welcomeToChat(userId: string, podId: unknown, joinKey: string): void {
   import('@microservices/chat/rooms/chat.welcome')
     .then(({ welcomeToPodChat }) => welcomeToPodChat(userId, podId, joinKey))
     .catch((error) => logs.server.warn('podMember', 'welcomeToChat', { error }));
+}
+
+/** A happening the pod's club may announce in its WhatsApp group: queued once per `key`,
+ * fire-and-forget like the chat welcome (recordClubWaEvent never throws). */
+export function tellClubWhatsapp(trigger: ClubWaTrigger, key: string, podId: unknown, userId: string | null = null): void {
+  import('@modules/clubs/clubWhatsapp/clubWa.events')
+    .then(({ recordClubWaEvent }) => recordClubWaEvent({ trigger, key, pod_id: String(podId), user_id: userId }))
+    .catch((error) => logs.server.warn('podMember', 'clubWhatsapp', { error }));
+}
+
+/** The club's followers may hear of a booking (the club's follower-update setting decides). */
+function tellClubFollowers(podId: unknown): void {
+  import('@modules/clubs/clubWhatsapp/clubWa.followers')
+    .then(({ tellFollowersOfBooking }) => tellFollowersOfBooking(String(podId)))
+    .catch((error) => logs.server.warn('podMember', 'clubFollowers', { error }));
+}
+
+/** A spot given up (free cancel or backout): the club's group hears of it, and the person gets a
+ * WhatsApp note that it is released, both keyed on the same happening. */
+function tellSpotReleased(key: string, podId: unknown, userId: string): void {
+  tellClubWhatsapp('ATTENDEE_BACKOUT', key, podId, userId);
+  import('@modules/clubs/clubWhatsapp/clubWa.individual')
+    .then(({ sendBackoutConfirmed }) => sendBackoutConfirmed(userId, String(podId), key))
+    .catch((error) => logs.server.warn('podMember', 'backoutConfirmed', { error }));
 }
 
 /** One membership's join event: the row plus when it (re)joined, so a rejoin
@@ -393,6 +420,7 @@ async function notifySpotFilled(pod: any, member: IPodMember, request: IBackoutR
 
 /** Email + in-app + push after Finance processes the refund. */
 async function notifyRefundProcessed(request: IBackoutRequest, payment: any) {
+  tellClubWhatsapp('REFUND_PROCESSED', `backout-refund:${String(request._id)}`, request.pod_id, String(request.user_id));
   try {
     const [user, pod, finance] = await Promise.all([
       UserModel.findById(request.user_id).select(
@@ -1005,7 +1033,9 @@ export const podMemberService = {
   async cancelFreeSpot(podDocId: string, userId: string) {
     const pod = await loadFreePodForCancel(podDocId);
     const maxCancels = await settingsService.getMaxFreeSpotCancellations();
-    return toPub(await cancelFreeSpot(pod._id as Types.ObjectId, userId, maxCancels));
+    const cancelled = await cancelFreeSpot(pod._id as Types.ObjectId, userId, maxCancels);
+    tellSpotReleased(`free-cancel:${String(cancelled._id)}:${cancelled.updated_at?.getTime() ?? 0}`, pod._id, userId);
+    return toPub(cancelled);
   },
 
   async getState(podDocId: string, userId: string | null) {
@@ -1311,6 +1341,8 @@ export const podMemberService = {
       await syncTicketSeats(membership);
     }
 
+    // Keyed on the backout request (or the smaller party), so a replayed call is one happening.
+    tellSpotReleased(`backout:${String(membership._id)}:${membership.seats}:${String(membership.active_backout_id ?? '')}`, pod._id, userId);
     return toPub(membership);
   },
 

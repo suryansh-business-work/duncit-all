@@ -482,6 +482,15 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       somethingWentWrong: 'Something went wrong.',
       thisPermanentlyDeletesYourAccountAnd: 'This permanently deletes your account and data. This action cannot be undone.',
       togglePrivateAccount: 'Toggle private account',
+      // How you are named in a club's WhatsApp attendee list (mWeb and native, one set of keys).
+      attendeeName: {
+        title: 'Your name in club WhatsApp groups',
+        hint: 'When a club posts who is coming to a pod, this is how you appear. Your number is never shown.',
+        FIRST_NAME: 'First name only',
+        FULL_NAME: 'Full name',
+        ANONYMOUS: 'Don’t show my name (counted as Guest)',
+        saveFailed: 'Your choice could not be saved. Try again.',
+      },
       /*
         Account deletion. mWeb and native render the same flow (rule 27) over
         the same two mutations, so the copy is one set of keys.
@@ -960,6 +969,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       podsNearbyOne: '1 pod nearby',
       podsNearbyMany: '{count} pods nearby',
       hostCtaTitle: 'Host your own pod',
+      // The Home host card's title in two parts: the second is drawn in the accent (italic).
+      hostCtaLead: 'Host your own',
+      hostCtaAccent: 'pod',
       hostCtaSubtitle: 'Create an event and bring your people together.',
       hostCtaButton: 'Create Pod',
       becomeHostCtaTitle: 'Become a host',
@@ -973,8 +985,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // The rail of promo cards at the bottom of Home. The cards themselves
       // are admin content; only the heading over them is copy.
       somethingForYou: "We've got something for you",
-      savePod: 'Save pod',
-      savedPod: 'Remove from saved',
       dateEarliestFirst: 'Date · Earliest first',
       dateLatestFirst: 'Date · Latest first',
       happeningNearby: 'Happening nearby',
@@ -4229,7 +4239,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       searchLocalityOrPinCode: 'Search locality or PIN code',
       searchPods: 'Search pods',
       userDataNotLoaded: 'User data not loaded',
-      goToHomeAndRefresh: 'Go to home and refresh',
     },
     badges: {
       badgeDetails: 'Badge details',
@@ -4621,6 +4630,11 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       couldNotSubmitYourRequestPlease: 'Could not submit your request — please try again.',
       hostANewCategory: 'Host a new category',
       submit: 'Submit',
+      // The success screen of @duncit/earn's HostApplyFlow — mWeb's and the
+      // Partners portal's /host/apply (the native HostRequestSuccess reads the same words).
+      requestSubmittedTitle: 'Your Request Has Been Submitted',
+      requestSubmittedBody:
+        "Thank you for expanding your hosting journey with Duncit. Our onboarding team will review your request for the new category and get in touch with you shortly. You'll receive updates through Notifications and Email.",
     },
     hostDashboard: {
       dashboard: 'Dashboard',
@@ -4649,6 +4663,25 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         statusOngoing: 'Ongoing',
         statusCompleted: 'Completed',
         statusCancelled: 'Cancelled',
+        statTotalPods: 'Total pods',
+        statTotalEarned: 'Total earned',
+        statTotalGuests: 'Total guests',
+        statAvgMonth: 'Avg / month',
+        statAvgPod: 'Avg / pod',
+        statBusiestMonth: 'Busiest month',
+        statBestMonth: 'Best month',
+        statBiggestPod: 'Biggest pod',
+        donutTotal: 'Total pods',
+        legendValue: '{count} · {percent}%',
+        aboutChart: 'About this chart',
+        infoPods:
+          'Each point is the number of your pods that take place in that month. Use the filter to change the months shown. Cancelled pods are not counted.',
+        infoEarnings:
+          'Host payouts approved for you in each of the last 12 months, counted in the month they were approved. Each bar is one month.',
+        infoStatus:
+          'How all your pods split by state, including cancelled ones. The centre shows the total and each row its count and share.',
+        infoParticipants:
+          'Guests who took a seat in each pod you hosted, oldest pod first. Your own spot is not counted.',
       },
     },
     hostManage: {
@@ -5251,9 +5284,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
     sidebar: {
       completeYourProfile: 'Complete your profile',
       refreshing: 'Refreshing your menu',
-      toggleDarkMode: 'Toggle dark mode',
-      // The visible label of the menu's dark-mode row (toggleDarkMode names the switch).
-      darkMode: 'Dark mode',
       // Captions for the two tiles that came down from the bottom bar. Every
       // other tile in that grid says what it is for, so these do too.
       chatsCaption: 'Your pod conversations',
@@ -5848,7 +5878,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       priceRules: 'Price Rules',
       priceRulesHint: 'Weekday surcharges, date overrides and date ranges',
       foodSettings: 'Food Settings',
-      foodSettingsHint: 'Licences, online ordering, GST number and tables',
+      foodSettingsHint: 'Serving food, licences, online ordering, GST number and tables',
       venueSettings: 'Venue Settings',
       venueSettingsHint: 'Cancellation policy for bookings at your venue',
       venueEarnings: 'Venue Earnings',
@@ -5863,7 +5893,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       foodDashboard: 'Food Dashboard',
       foodDashboardHint: 'Food orders, revenue, ratings and scans at a glance',
       foodMenu: 'Food Menu',
-      foodMenuHint: 'The dishes guests can order and how ordering works',
+      foodMenuHint: 'The dishes guests can order, with prices and photos',
       foodOrders: 'Food Orders',
       foodOrdersHint: 'Orders guests placed from your venue QR',
       foodCoupons: 'Food Coupons',
@@ -5887,7 +5917,11 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       nearbyVenues: 'Search Nearby Venues',
       nearbyVenuesHint: 'Find venues near you and send a request',
       yourPods: 'Your Pods',
-      yourPodsHint: 'Requested, live, past and draft pods',
+      yourPodsHint: 'Your published pods: upcoming, live and past',
+      requestedPods: 'Requested Pods',
+      requestedPodsHint: 'Waiting for a venue, or turned down',
+      draftPods: 'Draft Pods',
+      draftPodsHint: 'Pods you started but did not publish',
       createPod: 'Create a Pod',
       createPodHint: 'Start a new pod in a few steps',
       publishHost: 'Publish Your Host Page',
@@ -6052,7 +6086,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       user: 'User',
       host: 'Host Studio',
       venue: 'Venue Studio',
-      ecomm: 'ecomm',
+      ecomm: 'Brand Studio',
       club: 'Club Admin',
       switch: 'Switch',
       switchTo: 'Switch to {mode}',

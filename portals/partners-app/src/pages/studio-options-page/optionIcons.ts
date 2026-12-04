@@ -25,6 +25,13 @@ import SwapHorizOutlined from '@mui/icons-material/SwapHorizOutlined';
 import TravelExploreOutlined from '@mui/icons-material/TravelExploreOutlined';
 import VerifiedUserOutlined from '@mui/icons-material/VerifiedUserOutlined';
 import WarehouseOutlined from '@mui/icons-material/WarehouseOutlined';
+import EditNoteOutlined from '@mui/icons-material/EditNoteOutlined';
+import HelpOutlineOutlined from '@mui/icons-material/HelpOutlineOutlined';
+import QuizOutlined from '@mui/icons-material/QuizOutlined';
+import SupportAgentOutlined from '@mui/icons-material/SupportAgentOutlined';
+import GavelOutlined from '@mui/icons-material/GavelOutlined';
+import WorkOutlineOutlined from '@mui/icons-material/WorkOutlineOutlined';
+import VolunteerActivismOutlined from '@mui/icons-material/VolunteerActivismOutlined';
 import type { StudioOptionIcon } from '@duncit/utils';
 
 /** The console's glyph for each option the shared catalogue names by meaning. */
@@ -55,4 +62,11 @@ export const STUDIO_OPTION_ICONS: Readonly<Record<StudioOptionIcon, SvgIconCompo
   refunds: CurrencyExchangeOutlined,
   categories: CategoryOutlined,
   chat: ForumOutlined,
+  drafts: EditNoteOutlined,
+  help: HelpOutlineOutlined,
+  faqs: QuizOutlined,
+  support: SupportAgentOutlined,
+  policies: GavelOutlined,
+  gigs: WorkOutlineOutlined,
+  earn: VolunteerActivismOutlined,
 };

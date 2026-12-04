@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
- * Posts the "AI cost" comment on a pull request: for each commit of a push,
- * the LLM, the editor, the input / output tokens and the estimated cost of the
- * Claude Code work that produced it. Run it right after every push.
+ * Keeps ONE "AI cost" comment on a pull request: total input / output tokens,
+ * the models used, and a cost table per model with the total, for the Claude
+ * Code work behind the whole PR. Run it right after every push.
  *
  *   node scripts/ai-cost-report.mjs                 # PR of the current branch
  *   node scripts/ai-cost-report.mjs --pr 478        # a specific PR
  *   node scripts/ai-cost-report.mjs --dry-run       # print the comment, post nothing
- *   node scripts/ai-cost-report.mjs --max-commits 10   # only the newest 10 (default: every new commit)
  *
- * A comment covers the commits after the newest one an earlier AI-cost comment
- * already reported, so running it twice posts nothing new, and the first run on
- * a PR reports its whole history. Needs `git` and an authenticated `gh`.
+ * Each run measures only the commits after the one the comment already covers,
+ * adds them to its totals and edits that comment in place; older AI-cost
+ * comments (the earlier per-commit format) are removed. Running it twice
+ * changes nothing. Needs `git` and an authenticated `gh`.
  * The measuring and pricing live in scripts/lib/ai-cost.mjs.
  */
 import fs from 'node:fs';
@@ -19,9 +19,8 @@ import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 import { execFileSync } from 'node:child_process';
-import { MARKER, attribute, buildWindows, collectMessages, loadPricing, parseReported, renderComment } from './lib/ai-cost.mjs';
+import { MARKER_PREFIX, addModels, attribute, buildWindows, collectMessages, loadPricing, parseState, renderComment } from './lib/ai-cost.mjs';
 
-const MAX_COMMENT_CHARS = 60000; // GitHub rejects a comment above 65,536
 const SEP = '\u001f';
 
 function run(cmd, args, input) {
@@ -29,19 +28,15 @@ function run(cmd, args, input) {
 }
 
 function parseArgs(argv) {
-  const args = { pr: null, dryRun: false, maxCommits: Infinity, projectsDir: path.join(os.homedir(), '.claude', 'projects') };
+  const args = { pr: null, dryRun: false, projectsDir: path.join(os.homedir(), '.claude', 'projects') };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     if (flag === '--dry-run') args.dryRun = true;
     else if (flag === '--pr') args.pr = argv[++i];
-    else if (flag === '--max-commits') args.maxCommits = Number(argv[++i]);
     else if (flag === '--projects-dir') args.projectsDir = argv[++i];
     else throw new Error(`Unknown option ${flag}`);
   }
   if (args.pr !== null && !/^\d+$/.test(args.pr)) throw new Error('--pr takes a pull request number');
-  if (args.maxCommits !== Infinity && (!Number.isInteger(args.maxCommits) || args.maxCommits < 1)) {
-    throw new Error('--max-commits takes a positive whole number');
-  }
   return args;
 }
 
@@ -85,26 +80,49 @@ function pullRequest(number) {
   return JSON.parse(run('gh', args));
 }
 
-function reportedBodies(number) {
+/** The PR's AI-cost comments, oldest first: `{ id, body }`. */
+function costComments(number) {
   const out = run('gh', [
     'api',
     `repos/{owner}/{repo}/issues/${number}/comments`,
     '--paginate',
     '--jq',
-    `.[] | select(.body | contains("${MARKER}")) | .body | @json`,
+    `.[] | select(.body | contains("${MARKER_PREFIX}")) | {id, body} | @json`,
   ]);
   return out.split('\n').filter(Boolean).map((line) => JSON.parse(line));
 }
 
+const ghJson = (method, endpoint, body) => run('gh', ['api', '-X', method, endpoint, '--input', '-'], JSON.stringify({ body }));
+
+/** Removes an old AI-cost comment; one already gone (the list endpoint lags behind deletes) is the goal, not an error. */
+function deleteComment(id) {
+  try {
+    run('gh', ['api', '-X', 'DELETE', `repos/{owner}/{repo}/issues/comments/${id}`]);
+  } catch (error) {
+    if (!String(error.stderr).includes('HTTP 404')) throw error;
+    console.log(`Old AI-cost comment ${id} was already deleted.`);
+  }
+}
+
 function prCommits(base, head) {
-  const log = run('git', ['log', '--reverse', `--format=%H${SEP}%ct${SEP}%s`, `${base}..${head}`]);
+  const log = run('git', ['log', '--reverse', `--format=%H${SEP}%ct`, `${base}..${head}`]);
   return log
     .split('\n')
     .filter(Boolean)
     .map((line) => {
-      const [sha, seconds, ...subject] = line.split(SEP);
-      return { sha, committedMs: Number(seconds) * 1000, subject: subject.join(SEP) };
+      const [sha, seconds] = line.split(SEP);
+      return { sha, committedMs: Number(seconds) * 1000 };
     });
+}
+
+/** Usage per model of `commits`, measured from the transcripts. */
+function measure(commits, projectsDir) {
+  const parentMs = Number(run('git', ['log', '-1', '--format=%ct', `${commits[0].sha}^`]).trim()) * 1000;
+  const windows = buildWindows(commits, parentMs);
+  const records = readMessages(transcriptDirs(projectsDir), windows[0].startMs);
+  const models = {};
+  for (const totals of attribute(records, windows, loadPricing()).values()) addModels(models, totals.models);
+  return models;
 }
 
 function main() {
@@ -113,36 +131,25 @@ function main() {
   const commits = prCommits(`origin/${pr.baseRefName}`, pr.headRefOid);
   if (commits.length === 0) return console.log(`PR #${pr.number} has no commits ahead of ${pr.baseRefName}.`);
 
-  const reported = parseReported(reportedBodies(pr.number));
-  const parentMs = Number(run('git', ['log', '-1', '--format=%ct', `${commits[0].sha}^`]).trim()) * 1000;
-  const windows = buildWindows(commits, parentMs);
-  // A push adds commits on top, so what is new is everything after the newest commit already reported.
-  const lastReported = commits.findLastIndex((commit) => reported.has(commit.sha));
-  const pending = commits.slice(lastReported + 1);
-  if (pending.length === 0) return console.log(`PR #${pr.number}: every commit already has an AI-cost report.`);
+  const comments = costComments(pr.number);
+  const current = comments.findLast((comment) => parseState(comment.body));
+  const state = current ? parseState(current.body) : null;
+  // A push adds commits on top: measure only what came after the commit the comment already covers.
+  // After a rebase that commit is gone (index -1), so the whole PR is measured again.
+  const from = state ? commits.findIndex((commit) => commit.sha === state.lastSha) + 1 : 0;
+  const pending = commits.slice(from);
+  const stale = comments.filter((comment) => comment !== current);
+  if (pending.length === 0 && stale.length === 0) return console.log(`PR #${pr.number}: the AI-cost comment is up to date.`);
 
-  const pricing = loadPricing();
-  const records = readMessages(transcriptDirs(args.projectsDir), windows[0].startMs);
-  const totals = attribute(records, windows, pricing);
-  const priorUsd = [...reported.values()].reduce((sum, usd) => sum + usd, 0);
-  const render = (shown) =>
-    renderComment({
-      rows: shown.map((commit) => ({ sha: commit.sha, subject: commit.subject, totals: totals.get(commit.sha) })),
-      priorUsd,
-      pricing,
-      skippedOlder: pending.length - shown.length,
-    });
-
-  let shown = pending.slice(-args.maxCommits);
-  let body = render(shown);
-  while (body.length > MAX_COMMENT_CHARS && shown.length > 1) {
-    shown = shown.slice(Math.max(1, Math.ceil(shown.length / 10))); // drop the oldest tenth, say so in the comment
-    body = render(shown);
-  }
-
+  const models = addModels(from > 0 ? state.models : {}, pending.length ? measure(pending, args.projectsDir) : {});
+  const body = renderComment({ models, lastSha: commits.at(-1).sha, pricing: loadPricing() });
   if (args.dryRun) return console.log(body);
-  run('gh', ['pr', 'comment', String(pr.number), '--body-file', '-'], body);
-  console.log(`Posted the AI-cost comment on PR #${pr.number} (${shown.length} commit${shown.length === 1 ? '' : 's'}).`);
+
+  if (current) ghJson('PATCH', `repos/{owner}/{repo}/issues/comments/${current.id}`, body);
+  else ghJson('POST', `repos/{owner}/{repo}/issues/${pr.number}/comments`, body);
+  // Older AI-cost comments (the per-commit ones, or a duplicate) go, so the PR keeps exactly one.
+  for (const comment of stale) deleteComment(comment.id);
+  console.log(`${current ? 'Updated' : 'Posted'} the AI-cost comment on PR #${pr.number} (${pending.length} new commit${pending.length === 1 ? '' : 's'}, ${stale.length} old comment${stale.length === 1 ? '' : 's'} removed).`);
 }
 
 try {

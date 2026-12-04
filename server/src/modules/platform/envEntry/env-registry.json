@@ -17,6 +17,7 @@
         "AISENSY",
         "MSG91",
         "TWILIO",
+        "VOBIZ",
         "SLACK",
         "TURN"
       ]
@@ -90,6 +91,14 @@
         "GOOGLE_PLAY",
         "APP_STORE_CONNECT",
         "SONARQUBE"
+      ]
+    },
+    {
+      "key": "OBSERVABILITY",
+      "label": "Logs & monitoring",
+      "description": "Where warnings and errors from every app are kept",
+      "categories": [
+        "SIGNOZ"
       ]
     },
     {
@@ -478,7 +487,7 @@
       "usedIn": [
         "server/src/modules/access/user/user.contact.ts",
         "server/src/modules/crm/call/call.config.ts",
-        "server/src/modules/crm/call/call.resolver.ts",
+        "server/src/modules/crm/call/call.setup.ts",
         "server/src/modules/crm/call/call.speech.ts",
         "server/src/modules/crm/call/twilioWebhookGuard.ts",
         "server/src/modules/crm/crm/crm.resolver.ts",
@@ -531,7 +540,7 @@
           "usedIn": [
             "server/src/modules/access/user/user.contact.ts",
             "server/src/modules/crm/call/call.config.ts",
-            "server/src/modules/crm/call/call.resolver.ts",
+            "server/src/modules/crm/call/call.setup.ts",
             "server/src/modules/crm/crm/crm.resolver.ts"
           ]
         },
@@ -602,6 +611,204 @@
           },
           "usedIn": [
             "server/src/modules/crm/call/call.config.ts"
+          ]
+        }
+      ]
+    },
+    "VOBIZ": {
+      "label": "Vobiz",
+      "description": "Indian calling carrier: CRM calls, real-time AI calls, recordings and call credits",
+      "docUrl": "https://console.vobiz.ai/",
+      "usedIn": [
+        "server/src/modules/crm/call/call.setup.ts",
+        "server/src/modules/crm/call/realtime/realtime.settings.ts",
+        "server/src/modules/crm/call/vobiz/vobiz.config.ts",
+        "server/src/modules/crm/call/vobiz/vobiz.signature.ts"
+      ],
+      "fields": [
+        {
+          "name": "auth_id",
+          "label": "Auth ID",
+          "hint": "MA_XXXXXXXX",
+          "envKey": "VOBIZ_AUTH_ID",
+          "description": "Vobiz account every CRM call, recording and credit read is made under (sent as X-Auth-ID).",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "auth_token",
+          "label": "Auth Token",
+          "hint": "From the Vobiz console",
+          "secret": true,
+          "envKey": "VOBIZ_AUTH_TOKEN",
+          "description": "Authenticates calls to the Vobiz API and verifies the signature on every Vobiz webhook.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts",
+            "server/src/modules/crm/call/vobiz/vobiz.signature.ts"
+          ]
+        },
+        {
+          "name": "phone_number",
+          "label": "Phone Number",
+          "hint": "E.164, e.g. +918071234567: a number on this Vobiz account",
+          "phone": true,
+          "envKey": "VOBIZ_PHONE_NUMBER",
+          "description": "Caller ID CRM calls placed through Vobiz are made from. It must be a number the Vobiz account owns.",
+          "validation": {
+            "type": "phone"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/call.setup.ts",
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "agent_phone_number",
+          "label": "Agent Phone Number (optional)",
+          "hint": "E.164: the phone Vobiz rings and bridges to the lead",
+          "phone": true,
+          "envKey": "VOBIZ_AGENT_PHONE_NUMBER",
+          "description": "Agent leg dialled for a Vobiz portal call; without it the Twilio agent number or the signed-in user’s profile phone is used.",
+          "validation": {
+            "type": "phone"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "preferred",
+          "label": "Use Vobiz for CRM calls",
+          "hint": "Unset counts as on. Agents can still pick either carrier per call.",
+          "bool": true,
+          "envKey": "VOBIZ_PREFERRED",
+          "description": "Makes Vobiz the carrier CRM calls and AI calls go through when the agent does not pick one. Off keeps Twilio as the default while both are set up.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "record_calls",
+          "label": "Record CRM calls",
+          "hint": "Unset counts as on. Recordings are kept in the server’s private store.",
+          "bool": true,
+          "envKey": "VOBIZ_RECORD_CALLS",
+          "description": "Records every Vobiz CRM call; switch off where call recording is not legally allowed.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "live_transcription",
+          "label": "Live call transcription",
+          "hint": "Unset counts as on.",
+          "bool": true,
+          "envKey": "VOBIZ_LIVE_TRANSCRIPTION",
+          "description": "Live speech-to-text on Vobiz portal calls, split by speaker (uses the Servam AI key).",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "transcription_language",
+          "label": "Transcription language (optional)",
+          "hint": "BCP-47 such as hi-IN or en-IN; auto detects it (default)",
+          "envKey": "VOBIZ_TRANSCRIPTION_LANGUAGE",
+          "description": "Language live transcription listens for on Vobiz portal calls.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "recording_notice",
+          "label": "Recording notice (optional)",
+          "hint": "Spoken before a recorded call connects",
+          "envKey": "VOBIZ_RECORDING_NOTICE",
+          "description": "Notice spoken to the lead before a recorded or transcribed Vobiz call connects (the AI agent says it in its own voice).",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "currency",
+          "label": "Balance currency (optional)",
+          "hint": "INR (default) or USD",
+          "envKey": "VOBIZ_CURRENCY",
+          "description": "Currency the account’s balance and call costs are read in.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
+          ]
+        },
+        {
+          "name": "ai_end_of_turn_ms",
+          "label": "AI call: end-of-turn silence (ms, optional)",
+          "hint": "200–3000, default 500",
+          "number": true,
+          "envKey": "VOBIZ_AI_END_OF_TURN_MS",
+          "description": "How long the lead must be silent before the AI agent answers. Lower answers faster but may cut people off.",
+          "validation": {
+            "type": "number",
+            "min": 200,
+            "max": 3000
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/realtime/realtime.settings.ts"
+          ]
+        },
+        {
+          "name": "ai_max_call_minutes",
+          "label": "AI call: longest call (minutes, optional)",
+          "hint": "1–60, default 10",
+          "number": true,
+          "envKey": "VOBIZ_AI_MAX_CALL_MINUTES",
+          "description": "A real-time AI call is ended after this long, so a stuck call cannot run up cost.",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 60
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/realtime/realtime.settings.ts"
+          ]
+        },
+        {
+          "name": "api_base_url",
+          "label": "API base URL (optional)",
+          "hint": "https://api.vobiz.ai",
+          "envKey": "VOBIZ_API_BASE_URL",
+          "description": "Overrides the Vobiz API address.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/vobiz/vobiz.config.ts"
           ]
         }
       ]
@@ -712,6 +919,7 @@
       "docUrl": "https://dashboard.sarvam.ai/admin",
       "usedIn": [
         "server/src/modules/ai/speech/provider/external.providers.ts",
+        "server/src/modules/crm/call/realtime/realtime.settings.ts",
         "server/src/services/servam/servam.service.ts"
       ],
       "fields": [
@@ -728,6 +936,7 @@
           },
           "usedIn": [
             "server/src/modules/ai/speech/provider/external.providers.ts",
+            "server/src/modules/crm/call/realtime/realtime.settings.ts",
             "server/src/services/servam/servam.service.ts"
           ]
         },
@@ -768,6 +977,45 @@
           },
           "usedIn": [
             "server/src/services/servam/servam.service.ts"
+          ]
+        },
+        {
+          "name": "realtime_stt_model",
+          "label": "Real-time STT model (default saaras:v4)",
+          "hint": "e.g. saaras:v4",
+          "envKey": "SERVAM_AI_REALTIME_STT_MODEL",
+          "description": "Streaming speech-to-text model real-time AI calls and live call transcription listen with.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/realtime/realtime.settings.ts"
+          ]
+        },
+        {
+          "name": "realtime_tts_model",
+          "label": "Real-time voice model (default bulbul:v3)",
+          "hint": "e.g. bulbul:v3 or bulbul:v4-flash",
+          "envKey": "SERVAM_AI_REALTIME_TTS_MODEL",
+          "description": "Streaming text-to-speech model the real-time AI call agent speaks with.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/realtime/realtime.settings.ts"
+          ]
+        },
+        {
+          "name": "realtime_voice",
+          "label": "Real-time default voice (default priya)",
+          "hint": "bulbul:v3 voices, e.g. priya, shubh, neha, rahul",
+          "envKey": "SERVAM_AI_REALTIME_VOICE",
+          "description": "Voice of the real-time AI call agent when the agent placing the call does not pick one. It must belong to the real-time voice model.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/crm/call/realtime/realtime.settings.ts"
           ]
         }
       ]
@@ -3033,6 +3281,44 @@
           ]
         }
       ]
+    },
+    "SIGNOZ": {
+      "label": "SigNoz (logs)",
+      "description": "Warnings and errors from every Duncit app, portal and website",
+      "docUrl": "https://signoz.io/docs/userguide/manage-api-keys/",
+      "usedIn": [
+        "server/src/modules/platform/signoz/signoz.client.ts"
+      ],
+      "fields": [
+        {
+          "name": "url",
+          "label": "SigNoz URL",
+          "hint": "e.g. https://signoz.duncit.com",
+          "envKey": "SIGNOZ_URL",
+          "description": "The SigNoz instance the SigNoz MCP tools (logs_signoz_*) read logs and dashboards from.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/modules/platform/signoz/signoz.client.ts"
+          ]
+        },
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "hint": "SigNoz → Settings → API Keys → New key (the Viewer role is enough)",
+          "secret": true,
+          "envKey": "SIGNOZ_API_KEY",
+          "description": "Read-only key those tools send as SIGNOZ-API-KEY. The dashboard push script keeps reading its own key from the shell.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/platform/signoz/signoz.client.ts"
+          ]
+        }
+      ]
     }
   },
   "githubSecrets": {
@@ -3077,7 +3363,8 @@
         "type": "text"
       },
       "usedIn": [
-        ".github/workflows/deploy.yml"
+        ".github/workflows/deploy.yml",
+        ".github/workflows/promotion-gate.yml"
       ]
     },
     "SOCIAL_TOKEN_KEY": {

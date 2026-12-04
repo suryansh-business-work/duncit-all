@@ -436,7 +436,7 @@ export const waLeadOpsTypeDefs = gql`
     waLeadLists: [WaLeadList!]!
     "How many leads an advanced filter matches."
     waCountLeads(query: WaPageInput): Int!
-    "A person's messages with the linked account, newest first; scope DIRECT (default), GROUPS or ALL."
+    "A person's messages with the linked account, newest first; scope DIRECT (default), GROUPS or ALL. Pass a group's id (…@g.us) as phone for that whole group's stored messages, every sender (scope is then ignored); openwa_chat_history reads any chat live."
     waMessages(phone: String!, scope: String, page: Int, page_size: Int): WaLeadMessagePage!
     "The file of a received message, when the gateway still holds it."
     waMessageMedia(id: ID!): WaMessageMedia
@@ -481,7 +481,7 @@ export const waLeadOpsTypeDefs = gql`
     waDeleteLeadList(id: ID!): Boolean!
     "Tags, lists, stage, place, user type or the do-not-campaign flag on many leads; returns how many changed."
     waBulkUpdateLeads(input: WaBulkLeadUpdateInput!): Int!
-    "Read a person's chat from WhatsApp into the CRM; returns how many messages were new."
+    "Read a person's chat (by number), or a group's (by its …@g.us id), from WhatsApp into the CRM; returns how many messages were new."
     waSyncMessages(phone: String!): Int!
     "Send one message from the linked WhatsApp number to a person, now. Refused for someone who opted out and past the daily limit."
     waSendMessage(input: WaSendMessageInput!): WaLeadMessage!

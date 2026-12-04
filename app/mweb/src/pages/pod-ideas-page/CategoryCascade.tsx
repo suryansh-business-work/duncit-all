@@ -1,7 +1,5 @@
-import type { HTMLAttributes, Key } from 'react';
-import { Autocomplete, Box, Stack, TextField } from '@mui/material';
-import { type CategoryOption } from '../survey-gate/queries';
-import { useCategoryLevel } from '../survey-gate/useCategoryLevel';
+import { Autocomplete, Stack, TextField } from '@mui/material';
+import { categoryName as nameOf, optionWithTestId, useCategoryLevel, type CategoryOption } from '@duncit/earn';
 
 export interface CategoryScope {
   super_category_id: string;
@@ -25,17 +23,6 @@ interface Props {
   /** Filter mode: drops the required markers (clearing a level means "All"). */
   allowAll?: boolean;
 }
-
-const nameOf = (list: CategoryOption[], id: string) => list.find((c) => c.id === id)?.name ?? '';
-
-/** Each option carries its level's id and the category id: `category-cascade-super-option-<id>`. */
-export const optionWithTestId =
-  (testId: string, list: CategoryOption[]) =>
-  ({ key, ...props }: HTMLAttributes<HTMLLIElement> & { key?: Key }, id: string) => (
-    <Box component="li" key={key} {...props} data-testid={`${testId}-option-${id}`}>
-      {nameOf(list, id)}
-    </Box>
-  );
 
 /**
  * Cascading Super → Category → Sub category picker shared by the pod-idea

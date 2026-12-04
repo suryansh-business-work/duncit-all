@@ -73,6 +73,14 @@ export const waAutomationTypeDefs = gql`
     rows: [WaScenario!]!
   }
 
+  "One person's WhatsApp template messages, a page at a time."
+  type WaMessageLogPage {
+    rows: [WaMessageLogRow!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
   type WaMessageLogRow {
     id: ID!
     event_key: String!
@@ -214,6 +222,8 @@ export const waAutomationTypeDefs = gql`
     whatsappScenarios: WaScenarioBoard!
     "One send attempt in full — the detail behind a row of the merged WhatsApp log."
     whatsappMessageLog(id: ID!): WaMessageLogRow
+    "Every WhatsApp template message sent, skipped or failed for one person, newest first (Admin › Users › WhatsApp)."
+    userWhatsappMessageLogs(user_id: ID!, query: TableQueryInput): WaMessageLogPage!
     "The default header assets every media-header scenario falls back to. Cheap: no AiSensy read."
     whatsappDefaultMedia: WaDefaultMedia!
     "The signed-in person's own WhatsApp switches."

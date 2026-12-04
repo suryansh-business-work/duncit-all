@@ -8,7 +8,7 @@ import type { UploadSurface } from '@duncit/media-picker';
 import { isFoodMenuEditable, parseApiError, type FoodMenuMode, type FoodMenuVenue } from '@duncit/utils';
 import { ADMIN_FOOD_MENU, FOOD_MENU_CONFIG, OWNER_FOOD_MENU } from '../documents';
 import type { FoodAccountMode } from './fields/FoodOrderingFields';
-import { FoodMenuForm } from './food-menu';
+import { FoodMenuForm, type FoodFormPart } from './food-menu';
 
 export interface VenueFoodMenuProps {
   /** The venue whose menu this is — venue selection stays with the host page. */
@@ -25,6 +25,13 @@ export interface VenueFoodMenuProps {
   logger: LevelFns;
   /** What to offer on a venue that is not approved yet — its menu lives in the venue form until then. */
   notApprovedAction?: ReactNode;
+  /**
+   * Which half of the food block to draw: the dishes (Food Menu), the rest
+   * (Food Settings) or both (the Venues console). Default both.
+   */
+  part?: FoodFormPart;
+  /** On the Food Menu of a venue that serves no food: the way to Food Settings, where food is switched on. */
+  settingsAction?: ReactNode;
   /** The server's copy after a save — a host whose venue list shows "serves food" refreshes it. */
   onSaved?: (venue: FoodMenuVenue) => void;
 }
@@ -43,6 +50,8 @@ export default function VenueFoodMenu({
   uploadSurface = 'PORTALS',
   logger,
   notApprovedAction,
+  part = 'all',
+  settingsAction,
   onSaved,
 }: Readonly<VenueFoodMenuProps>) {
   const { t } = useTranslation();
@@ -54,7 +63,7 @@ export default function VenueFoodMenu({
   const venue = mode === 'admin' ? admin.data?.venue : owner.data?.myVenue;
   const config = configQuery.data?.venueRegistrationConfig;
   const failure = venueQuery.error ?? configQuery.error;
-  const idPrefix = `${surface}-venue-food-menu`;
+  const idPrefix = `${surface}-venue-food-${part === 'settings' ? 'settings' : 'menu'}`;
 
   if ((venueQuery.loading && !venueQuery.data) || (configQuery.loading && !config)) {
     return (
@@ -92,6 +101,15 @@ export default function VenueFoodMenu({
     );
   }
 
+  // The menu lists dishes only once the venue serves food, which Food Settings switches on.
+  if (part === 'menu' && !venue.offers_food) {
+    return (
+      <Alert severity="info" data-testid={`${idPrefix}-food-off`} action={settingsAction}>
+        {t('venueFoodOwner.menu.foodOff')}
+      </Alert>
+    );
+  }
+
   return (
     <Card variant="outlined" sx={{ borderRadius: 2 }}>
       <CardContent>
@@ -103,6 +121,7 @@ export default function VenueFoodMenu({
           account={account}
           upload={{ venueId: venue.id, surface: uploadSurface }}
           idPrefix={idPrefix}
+          part={part}
           onSaved={onSaved}
         />
       </CardContent>

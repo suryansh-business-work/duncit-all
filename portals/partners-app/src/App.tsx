@@ -35,6 +35,7 @@ import ClubAdminPodDetailsPage from './pages/club-admin-pod-details-page/ClubAdm
 import ClubAdminPodAttendancePage from './pages/club-admin-pod-attendance-page';
 import ClubAdminPodEditorPage from './pages/club-admin-pod-editor-page';
 import ClubAdminAutoPodEditorPage from './pages/club-admin-auto-pod-editor-page';
+import ClubAdminWhatsappPage from './pages/club-admin-whatsapp-page/ClubAdminWhatsappPage';
 import VerificationPage from './pages/verification-page/VerificationPage';
 import EarnPage from './pages/earn-page/EarnPage';
 import { GigDetailPage, GigEditorPage, GigsPage, MyGigsPage } from './pages/gigs-page';
@@ -44,11 +45,13 @@ import VenuePublishPage from './pages/publish-page/VenuePublishPage';
 import VenueFoodDashboardPage from './pages/venue-food-dashboard-page/VenueFoodDashboardPage';
 import VenueFoodMenuPage from './pages/venue-food-menu-page/VenueFoodMenuPage';
 import VenueFoodOrdersPage from './pages/venue-food-orders-page/VenueFoodOrdersPage';
+import KitchenScreenPage from './pages/kitchen-screen-page/KitchenScreenPage';
 import VenueFoodCouponsPage from './pages/venue-food-coupons-page/VenueFoodCouponsPage';
 import VenueRentedItemsPage from './pages/venue-rented-items-page/VenueRentedItemsPage';
 import { venueSetupRoutes } from './pages/venue-setup/venueSetupRoutes';
 import { bannerRoutes } from './pages/banner-kit-page/bannerRoutes';
 import { clubHostRoutes } from './pages/club-admin-hosts-page/clubHostRoutes';
+import { hostOptionRoutes } from './pages/host-options-pages/hostOptionRoutes';
 import HostPublishPage from './pages/publish-page/HostPublishPage';
 import {
   ClubsHub,
@@ -63,16 +66,13 @@ import ChangeRequestsPage from './pages/change-requests-page';
 import PartnerPoliciesPage from './pages/policies-page/PartnerPoliciesPage';
 import AppShell from './components/AppShell';
 import SectionGate from './components/SectionGate';
-import StudioWorkspace from './components/studio/StudioWorkspace';
 import { getToken } from './lib/session';
 
 const authed = createAuthed({
   getToken,
   wrap: (el) => (
     <AppShell>
-      <SectionGate>
-        <StudioWorkspace>{el}</StudioWorkspace>
-      </SectionGate>
+      <SectionGate>{el}</SectionGate>
     </AppShell>
   ),
 });
@@ -81,6 +81,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      {/* A venue's staff order screen (the kitchen TV link): its own e-mail and password
+          sign-in, no Duncit session and no console chrome. */}
+      <Route path="/kitchen/:venueId/:role" element={<KitchenScreenPage />} />
       <Route path="/profile" element={authed(<ProfilePage />)} />
       <Route path="/" element={authed(<PartnerLanding />)} />
       {/* Each studio sidebar group is one page with tabs (pages/studio-hubs);
@@ -127,6 +130,7 @@ export default function App() {
       <Route path="/host/pods" element={authed(<HostPodsHub />)} />
       <Route path="/host/change-requests" element={authed(<HostRequestsHub />)} />
       <Route path="/host/auto-pods" element={authed(<HostPodsHub />)} />
+      {hostOptionRoutes(authed)}
       <Route path="/host/nearby-venues" element={authed(<NearbyVenuesPage />)} />
       <Route path="/host/pod-requests" element={authed(<HostRequestsHub />)} />
       <Route path="/host/pod-requests/:id" element={authed(<PodRequestDetailPage side="HOST" />)} />
@@ -171,6 +175,7 @@ export default function App() {
       <Route path="/club-admin/monitoring" element={authed(<ClubsHub />)} />
       <Route path="/club-admin/auto-pods" element={authed(<ClubsHub />)} />
       <Route path="/club-admin/clubs/:clubId/edit" element={authed(<ClubAdminEditClubPage />)} />
+      <Route path="/club-admin/clubs/:clubId/whatsapp" element={authed(<ClubAdminWhatsappPage />)} />
       {clubHostRoutes(authed)}
       {/* Static before dynamic so /pods/new is never read as a pod id —
           React Router ranks it first either way, and the order says so. */}

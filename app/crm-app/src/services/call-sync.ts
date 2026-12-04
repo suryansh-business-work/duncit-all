@@ -8,6 +8,7 @@ import {
 } from 'crm-telephony';
 
 import { CrmAppLogDeviceCallDocument } from '@/graphql/comms';
+import { trackCallLogged } from '@/features/analytics/crmEvents';
 import { callKey, planCall } from '@/features/calls/callPlan';
 import { readDirectoryStatus, syncDirectory } from '@/services/directory-sync';
 import { gqlRequest } from '@/services/graphql.client';
@@ -118,6 +119,7 @@ async function handle(
       duration_seconds: entry.durationSeconds,
     },
   });
+  trackCallLogged(call.entityType, call.lead.leadId, 'device', call.outcome);
   // A call that ran may have a recording; one already attached (an earlier run) needs nothing.
   if (recordings && call.outcome === 'COMPLETED' && !logCrmDeviceCall.recording_url)
     await queueRecording({ logId: logCrmDeviceCall.id, call });

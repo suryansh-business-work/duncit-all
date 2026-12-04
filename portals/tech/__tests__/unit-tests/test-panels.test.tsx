@@ -268,6 +268,27 @@ describe('CallTestPanel', () => {
     fireEvent.change(screen.getByLabelText('Number to call'), { target: { value: '+14155552671' } });
     expect(screen.getByRole('button', { name: 'Calling…' })).toBeDisabled();
   });
+
+  it('places a Vobiz entry test call and reads the Vobiz result', async () => {
+    confirmMock.mockResolvedValue(true);
+    h.run.mockResolvedValue({ data: { testEnvVobizCall: { ok: true, message: 'Call placed to +919876543210' } } });
+    render(<CallTestPanel entry={entry({ category: 'VOBIZ', name: 'Vobiz main' })} />);
+    expect(screen.getByText('Places a real test call from Vobiz main.')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Number to call'), { target: { value: '+919876543210' } });
+    fireEvent.click(screen.getByRole('button', { name: /place test call/i }));
+    expect(await screen.findByText('Call placed to +919876543210')).toBeInTheDocument();
+    expect(h.run).toHaveBeenCalledWith({ variables: { id: 'e1', to: '+919876543210' } });
+  });
+
+  it('does not read a Twilio result for a Vobiz entry', async () => {
+    confirmMock.mockResolvedValue(true);
+    h.run.mockResolvedValue({ data: { testEnvTwilioCall: { ok: true, message: 'Wrong carrier' } } });
+    render(<CallTestPanel entry={entry({ category: 'VOBIZ' })} />);
+    fireEvent.change(screen.getByLabelText('Number to call'), { target: { value: '+919876543210' } });
+    fireEvent.click(screen.getByRole('button', { name: /place test call/i }));
+    await waitFor(() => expect(h.run).toHaveBeenCalled());
+    expect(screen.queryByText('Wrong carrier')).not.toBeInTheDocument();
+  });
 });
 
 describe('GoogleMapsTest', () => {
@@ -354,6 +375,11 @@ describe('TestDrawer', () => {
     h.run.mockRejectedValueOnce(new Error('smtp down'));
     fireEvent.click(screen.getByRole('button', { name: /send test email/i }));
     await waitFor(() => expect(onTested).toHaveBeenCalledTimes(2));
+  });
+  it('gives a Vobiz entry the free balance check and the call test', () => {
+    render(<TestDrawer entry={entry({ category: 'VOBIZ', config: [] })} onClose={vi.fn()} onTested={vi.fn()} />);
+    expect(screen.getByText(/Reads this account’s balance and price tier from Vobiz/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Number to call')).toBeInTheDocument();
   });
   it('renders no panel for an unknown category', () => {
     render(<TestDrawer entry={entry({ category: 'UNKNOWN' as unknown as EnvEntry['category'] })} onClose={vi.fn()} onTested={vi.fn()} />);

@@ -1,5 +1,5 @@
 import { Image } from 'react-native';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 import { formatCount } from '@duncit/utils';
 
 import type { AdminClubRow as AdminClubRowData, AdminClubsState } from '@/hooks/useClubAdminClubs';
@@ -32,10 +32,17 @@ describe('AdminClubRow', () => {
   const mount = (club: AdminClubRowData) => {
     const onOpenPods = jest.fn();
     const onEdit = jest.fn();
+    const onOpenHosts = jest.fn();
     renderWithProviders(
-      <AdminClubRow club={club} testID="club" onOpenPods={onOpenPods} onEdit={onEdit} />,
+      <AdminClubRow
+        club={club}
+        testID="club"
+        onOpenPods={onOpenPods}
+        onEdit={onEdit}
+        onOpenHosts={onOpenHosts}
+      />,
     );
-    return { onOpenPods, onEdit };
+    return { onOpenPods, onEdit, onOpenHosts };
   };
 
   it('shows the name, the category path and the locality', () => {
@@ -57,7 +64,13 @@ describe('AdminClubRow', () => {
 
   it('shows a verified club as verified and an unverified one as not', () => {
     const { unmount } = renderWithProviders(
-      <AdminClubRow club={clubOf()} testID="club" onOpenPods={jest.fn()} onEdit={jest.fn()} />,
+      <AdminClubRow
+        club={clubOf()}
+        testID="club"
+        onOpenPods={jest.fn()}
+        onEdit={jest.fn()}
+        onOpenHosts={jest.fn()}
+      />,
     );
     expect(screen.getByTestId('club-verified')).toHaveTextContent('clubAdmin.clubs.verified');
     unmount();
@@ -67,6 +80,7 @@ describe('AdminClubRow', () => {
         testID="club"
         onOpenPods={jest.fn()}
         onEdit={jest.fn()}
+        onOpenHosts={jest.fn()}
       />,
     );
     expect(screen.getByTestId('club-verified')).toHaveTextContent('clubAdmin.clubs.unverified');
@@ -107,6 +121,17 @@ describe('AdminClubRow', () => {
     expect(onOpenPods).toHaveBeenCalledTimes(1);
     expect(onEdit).toHaveBeenCalledTimes(1);
   });
+
+  it('opens the club hosts from the Hosts button, like the console', () => {
+    const { onOpenHosts, onOpenPods } = mount(clubOf());
+    // The button's icon glyph is text too once its font loads, so the label is matched on its own.
+    expect(
+      within(screen.getByTestId('club-hosts')).getByText('clubAdmin.hosts.hostsAction'),
+    ).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('club-hosts'));
+    expect(onOpenHosts).toHaveBeenCalledTimes(1);
+    expect(onOpenPods).not.toHaveBeenCalled();
+  });
 });
 
 describe('YourClubsSection', () => {
@@ -119,7 +144,12 @@ describe('YourClubsSection', () => {
   });
 
   const mount = (state: AdminClubsState, query = '') => {
-    const handlers = { onQuery: jest.fn(), onOpenPods: jest.fn(), onEdit: jest.fn() };
+    const handlers = {
+      onQuery: jest.fn(),
+      onOpenPods: jest.fn(),
+      onEdit: jest.fn(),
+      onOpenHosts: jest.fn(),
+    };
     renderWithProviders(<YourClubsSection state={state} query={query} {...handlers} />);
     return handlers;
   };
@@ -146,6 +176,12 @@ describe('YourClubsSection', () => {
     fireEvent.press(screen.getByTestId('club-studio-club-c1-edit'));
     expect(onOpenPods).toHaveBeenCalledWith('c2');
     expect(onEdit).toHaveBeenCalledWith('c1');
+  });
+
+  it('opens the hosts of the club whose Hosts button was pressed', () => {
+    const { onOpenHosts } = mount(stateOf());
+    fireEvent.press(screen.getByTestId('club-studio-club-c2-hosts'));
+    expect(onOpenHosts).toHaveBeenCalledWith('c2');
   });
 
   it('shows a spinner while loading', () => {

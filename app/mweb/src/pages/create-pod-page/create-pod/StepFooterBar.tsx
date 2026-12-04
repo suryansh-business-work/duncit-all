@@ -52,17 +52,20 @@ export default function StepFooterBar({
       }}
     >
       <Stack direction="row" spacing={1.25} sx={{ maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto' }}>
-        <DuncitButton
-          data-testid="create-pod-back"
-          color="inherit"
-          size="large"
-          fullWidth
-          disabled={isFirst || busy}
-          onClick={onBack}
-          sx={{ flex: 1, bgcolor: 'action.hover' }}
-        >
-          {t('mweb.createPod.back')}
-        </DuncitButton>
+        {/* Step 1 has nowhere to go back to, so it shows no Back at all. */}
+        {isFirst ? null : (
+          <DuncitButton
+            data-testid="create-pod-back"
+            color="inherit"
+            size="large"
+            fullWidth
+            disabled={busy}
+            onClick={onBack}
+            sx={{ flex: 1, bgcolor: 'action.hover' }}
+          >
+            {t('mweb.createPod.back')}
+          </DuncitButton>
+        )}
         <DuncitButton
           data-testid="create-pod-submit"
           variant="contained"

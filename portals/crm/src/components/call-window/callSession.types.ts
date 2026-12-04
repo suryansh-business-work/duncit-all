@@ -1,3 +1,4 @@
+import type { CrmCallProvider } from '@duncit/utils';
 import type { CrmLeadEntityType } from '../../api/crm.types';
 import type { TranscriptSegment } from '../../api/call.gql';
 import type { CallStatus } from '../../lib/callSocket';
@@ -26,4 +27,6 @@ export interface CallSessionState {
   error: string | null;
   /** The server's reason code when the call was not placed (e.g. TWILIO_NOT_CONFIGURED). */
   errorCode: string | null;
+  /** The carrier picked for (or used by) the call; null = the server's default. */
+  provider: CrmCallProvider | null;
 }

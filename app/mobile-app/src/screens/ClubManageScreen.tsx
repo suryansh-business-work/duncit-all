@@ -32,7 +32,7 @@ export function ClubManageScreen() {
   const clubsState = useClubAdminClubs(useDebouncedValue(clubQuery.trim()));
 
   return (
-    <StackScreen header title={t('mweb.studioPods.clubStudio')} testID="club-manage-screen">
+    <StackScreen header title={t('mweb.studioOptions.yourClubs')} testID="club-manage-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         <YStack gap={24} padding={16} paddingBottom={48}>
           <YourClubsSection
@@ -41,6 +41,7 @@ export function ClubManageScreen() {
             onQuery={setClubQuery}
             onOpenPods={(clubId) => navigation.navigate('ClubPods', { clubId })}
             onEdit={(clubId) => navigation.navigate('ClubEdit', { clubId })}
+            onOpenHosts={(clubId) => navigation.navigate('ClubHosts', { clubId })}
           />
           <ClubStudioChangeRequests state={podsState} />
         </YStack>

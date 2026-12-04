@@ -169,6 +169,7 @@ export const CrmAppLeadCommsDocument = gql(`
       items {
         id type direction status subject provider_name contact_name contact_value error_message
         duration_seconds recording_url transcript transcript_status from_number created_at
+        call_provider cost_amount cost_currency billed_seconds hangup_cause ai_engine ai_model
         transcript_segments { seq speaker text at }
         summary { status text key_points sentiment outcome follow_ups reminder_id error }
       }

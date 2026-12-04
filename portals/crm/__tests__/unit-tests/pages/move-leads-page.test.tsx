@@ -88,7 +88,7 @@ beforeEach(() => {
 describe('CRM › Tools › Move leads', () => {
   it('is in the sidebar under Tools, after the Email Verifier', () => {
     const tools = appConfig.nav.find((item) => item.labelKey === 'shell.nav.tools');
-    expect(tools?.children?.map((child) => ('to' in child ? child.to : ''))).toEqual(['/tools/whatsapp', '/tools/email-verifier', '/tools/move-leads']);
+    expect(tools?.children?.map((child) => ('to' in child ? child.to : ''))).toEqual(['/tools/whatsapp', '/tools/whatsapp-groups', '/tools/email-verifier', '/tools/move-leads']);
   });
 
   it('opens on venue leads, newest first, and cannot move until a lead is ticked', async () => {

@@ -1,29 +1,41 @@
 import type { ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
+import { SquareTile, UI_SIZE } from '@/components/ui-standard';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
 /** The chip's icon circle, and the glyph inside it. */
 const CIRCLE = 24;
 const GLYPH = 16;
+/** A category picture inside a tile. */
+const TILE_PICTURE = 32;
 
 interface ChipIconProps {
   testID: string;
   icon?: string;
   fallback: IconName;
   tint: string;
+  /** A picture's size. */
   circle: number;
+  /** A glyph / emoji size; by default in proportion to the circle. */
+  glyph?: number;
 }
 
 /** The chip's icon: an image filling the circle for a URL, an emoji/text for a
- * short string, or a MaterialIcons fallback when the category has no icon. */
-function ChipIcon({ testID, icon, fallback, tint, circle }: Readonly<ChipIconProps>) {
-  const glyph = Math.round((circle * GLYPH) / CIRCLE);
+ * short string, or a MaterialIcons fallback when the category has no icon. The
+ * caller picks light or dark (useCategoryDarkIcons). */
+function ChipIcon({
+  testID,
+  icon,
+  fallback,
+  tint,
+  circle,
+  glyph = Math.round((circle * GLYPH) / CIRCLE),
+}: Readonly<ChipIconProps>) {
   if (icon?.startsWith('http')) {
     return (
       <AppImage
@@ -86,9 +98,11 @@ interface VibeCategoryTabProps {
   onPress: () => void;
 }
 
-/** A top-level category chip: a surface pill with the category's icon in a
- * small circle at the left; selected = the green primary fill. mWeb twin:
- * VibeTab. */
+/**
+ * A top-level category as the Home standard's square tile: the category's
+ * picture (light or dark, as the caller picked), its emoji, or a MaterialIcons
+ * fallback above its name. Selected = the accent fill. mWeb twin: VibeTab.
+ */
 export function VibeCategoryTab({
   testID,
   label,
@@ -97,35 +111,23 @@ export function VibeCategoryTab({
   selected,
   onPress,
 }: Readonly<VibeCategoryTabProps>) {
+  const { color, onPrimary } = useThemeColors();
   return (
-    <XStack
+    <SquareTile
       testID={testID}
-      role="button"
-      aria-label={label}
-      aria-pressed={selected}
-      accessibilityState={{ selected }}
-      tabIndex={0}
+      label={label}
+      selected={selected}
       onPress={onPress}
-      height={40}
-      alignItems="center"
-      gap={8}
-      paddingLeft={8}
-      paddingRight={14}
-      borderRadius={999}
-      borderWidth={1}
-      borderColor={selected ? '$primary' : '$cardBorder'}
-      backgroundColor={selected ? '$primary' : '$surface'}
-      pressStyle={PRESS_STYLE.control}
-    >
-      <VibeChipMark testID={testID} icon={icon} fallback={fallback} selected={selected} />
-      <Text
-        fontSize={13}
-        fontWeight="600"
-        color={selected ? '$onPrimary' : '$color'}
-        numberOfLines={1}
-      >
-        {label}
-      </Text>
-    </XStack>
+      icon={
+        <ChipIcon
+          testID={testID}
+          icon={icon}
+          fallback={fallback}
+          tint={selected ? onPrimary : color}
+          circle={TILE_PICTURE}
+          glyph={UI_SIZE.tileGlyph}
+        />
+      }
+    />
   );
 }

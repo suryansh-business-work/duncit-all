@@ -18,6 +18,8 @@ import {
   makePhysicalGiftCardSchema,
   makePaymentClaimSchema,
   formatPhysicalGiftCardPasscode,
+  makeReturnDecisionSchema,
+  makeDeletionRequestSchema,
 } from '@duncit/forms/schemas';
 import { defineDemo } from '../../types';
 
@@ -235,6 +237,16 @@ export const schemasDemo = defineDemo<SchemaMock>({
           evidence_type: 'TRANSACTION_ID',
           file_refs: [],
           transaction_id: mock.payment_transaction_id,
+        }),
+      ),
+      // Blank the reason and a brand can no longer reject a return; approving still passes.
+      'Brand rejecting a return': say(makeReturnDecisionSchema(t, 'reject').safeParse({ note: mock.reason })),
+      // The day must sit inside the window the server offers (here 10 Dec – 10 Jan).
+      'Brand deletion request': say(
+        makeDeletionRequestSchema(t, '2026-12-10', '2027-01-10').safeParse({
+          mode: 'WAIT_FOR_ORDERS',
+          scheduled_for: '2026-12-15',
+          reason: mock.reason,
         }),
       ),
     };

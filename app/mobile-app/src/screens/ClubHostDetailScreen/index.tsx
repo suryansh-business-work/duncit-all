@@ -1,0 +1,1 @@
+export { ClubHostDetailScreen } from './ClubHostDetailScreen';

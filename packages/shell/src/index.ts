@@ -29,7 +29,7 @@ export { PortalAppShell, type PortalAppShellProps } from './chrome/PortalAppShel
 // The socket.io origin of a portal API (for consoles that stream their own events).
 export { socketOrigin } from './lib/socket-origin';
 export { AppHeader, type AppHeaderProps } from './chrome/AppHeader';
-export { HeaderSearch, deriveSearchItems, type HeaderSearchProps } from './chrome/HeaderSearch';
+export { HeaderSearch, deriveSearchItems, type HeaderSearchProps, type SearchRanker } from './chrome/HeaderSearch';
 export { AppSidebar, type AppSidebarProps } from './chrome/AppSidebar';
 export { SidebarUserCard, type SidebarUserCardProps } from './chrome/AppSidebar/SidebarUserCard';
 export { NavCountBadge, NavBadgeTooltip } from './chrome/AppSidebar/NavCountBadge';
@@ -111,6 +111,9 @@ export {
   type EventRequestScope,
   type EventRequestTarget,
 } from './event-requests';
+// Studio Options — the Venues, Hosts, Club Admins and Products consoles show or
+// hide each option of their studio in the Partner app, mWeb and native.
+export { StudioOptionFlagsPage, type StudioOptionFlagsPageProps } from './studio-flags';
 // Banner kit + Banners — what a venue's or a host's pod banners are made from,
 // and making a pod's Instagram carousel from it (Partners, Venues, Hosts, Onboarding).
 export {
@@ -128,6 +131,7 @@ export type { ShellUser } from './chrome/user-display';
 // Shared helpers the portals previously carried as identical copies.
 export { useBranding, type BrandingSummary } from './hooks/useBranding';
 export { useScrollUpHistory, type ScrollUpHistoryOptions } from './hooks/useScrollUpHistory';
+export { useRouteScrollTop, isChatPath } from './hooks/useRouteScrollTop';
 export { createSession, SUPER_ROLE, type PortalSession } from './lib/session';
 export { createPortalRuntime, type PortalRuntime } from './lib/portal-runtime';
 export { createApolloClient, apolloErrorLink, type CreateApolloClientOptions } from './lib/apollo';

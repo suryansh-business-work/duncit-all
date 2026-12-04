@@ -7,11 +7,13 @@ import { AppNavigation } from '../AppNavigation';
 import {
   TAB_INDICATOR,
   activeTabInk,
+  chromeFor,
   consoleChrome,
   navigationTheme,
   useConsoleChrome,
 } from '../chrome';
 import { TabIcon } from '../TabIcon';
+import { accentOf } from '@/theme/colorThemes';
 
 jest.mock('../RootNavigator', () => {
   const { Text: MockText } = jest.requireActual('react-native');
@@ -99,6 +101,38 @@ describe('useConsoleChrome', () => {
     const { result } = renderHook(() => useConsoleChrome(), { wrapper: inMode(mode) });
     expect(result.current.tabBar.tabBarActiveTintColor).toBe(activeTabInk(mode));
   });
+
+  it('paints the app bar in the colour theme picked in Settings › Appearance', () => {
+    function OceanDark({ children }: { children: ReactNode }) {
+      return (
+        <TamaguiProvider config={config} defaultTheme="dark">
+          <Theme name="dark">
+            <Theme name="ocean">{children}</Theme>
+          </Theme>
+        </TamaguiProvider>
+      );
+    }
+    const { result } = renderHook(() => useConsoleChrome(), { wrapper: OceanDark });
+    expect(result.current.stackHeader.headerStyle.backgroundColor).toBe(
+      accentOf('ocean', 'dark').main,
+    );
+  });
+});
+
+describe('chromeFor', () => {
+  it('builds the chrome once per mode and colour theme', () => {
+    const first = chromeFor('light_teal');
+    expect(chromeFor('light_teal')).toBe(first);
+    expect(first.stackHeader.headerStyle.backgroundColor).toBe(accentOf('teal').main);
+    expect(chromeFor('dark_teal')).not.toBe(first);
+  });
+
+  it('reads a bare mode, or an unknown theme, as the default theme', () => {
+    expect(chromeFor('light').stackHeader.headerStyle.backgroundColor).toBe(
+      accentOf('violet').main,
+    );
+    expect(chromeFor('dark_rose')).toBe(chromeFor('dark'));
+  });
 });
 
 describe('AppNavigation', () => {
@@ -110,6 +144,15 @@ describe('AppNavigation', () => {
       expect(await screen.findByText('root navigator')).toBeTruthy();
     },
   );
+
+  it('re-renders a colour theme from the navigation theme it already built', async () => {
+    const { rerender } = render(<AppNavigation dark themeId="berry" />, {
+      wrapper: inMode('dark'),
+    });
+    expect(await screen.findByText('root navigator')).toBeTruthy();
+    rerender(<AppNavigation dark themeId="berry" />);
+    expect(await screen.findByText('root navigator')).toBeTruthy();
+  });
 });
 
 describe('TabIcon', () => {

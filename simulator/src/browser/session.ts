@@ -6,7 +6,8 @@ import { FrameCapture } from './capture.ts';
 import { EventLog, type EventActor, type EventData } from './events.ts';
 import { GUARD_BINDING, GUARD_FLAG, guardSource } from './pageGuard.ts';
 import { safeText, safeUrl } from './redact.ts';
-import { RequestPolicy } from './requestPolicy.ts';
+import { blockedPage, hostOf } from './blockedPage.ts';
+import { RequestPolicy, reachableHosts } from './requestPolicy.ts';
 import { captureSize, type NetworkProfile, type SessionSpec } from './spec.ts';
 import { contextOptions } from './launch.ts';
 
@@ -95,7 +96,7 @@ export class BrowserSession {
     this.network = spec.network;
     this.policy = new RequestPolicy(spec.policy);
     this.proxy = new EgressProxy({
-      hosts: [...spec.policy.navigation_hosts, ...spec.policy.resource_hosts],
+      hosts: reachableHosts(spec.policy),
       allowPrivateNetwork: deps.allowPrivateNetwork,
       onDecision: (decision) => this.onEgress(decision),
     });
@@ -258,13 +259,16 @@ export class BrowserSession {
   }
 
   private async onRequest(route: Route, request: Request): Promise<void> {
-    const verdict = this.policy.judge({ url: request.url(), method: request.method(), navigation: isTopNavigation(request), body: request.postData() });
+    const navigation = isTopNavigation(request);
+    const verdict = this.policy.judge({ url: request.url(), method: request.method(), navigation, body: request.postData() });
     if (verdict === 'ALLOW') {
       await route.continue();
       return;
     }
     this.events.add('SECURITY', verdict, this.actor, { method: request.method(), url: safeUrl(request.url()) });
-    await route.abort('blockedbyclient');
+    // A page that says why, not Chrome's own error page: the session, its tab and its recording carry on.
+    if (navigation && request.method() === 'GET') await route.fulfill(blockedPage(verdict, request.url()));
+    else await route.abort('blockedbyclient');
   }
 
   private onEgress(decision: EgressDecision): void {
@@ -300,7 +304,7 @@ export class BrowserSession {
     const target = URL.canParse(url) ? url : new URL(url, page.url()).toString();
     if (!this.policy.allowsNavigation(target)) {
       this.events.add('SECURITY', 'BLOCKED_NAVIGATION', this.actor, { url: safeUrl(target) });
-      throw new WorkerError('BLOCKED_NAVIGATION', 'That address is not on an allowed host', 403);
+      throw new WorkerError('BLOCKED_NAVIGATION', `${hostOf(target)} is not one of the hosts this application may open. Add it to the application in the Tech portal if it belongs to it.`, 403);
     }
     await page.goto(target, { waitUntil: 'domcontentloaded', timeout });
   }

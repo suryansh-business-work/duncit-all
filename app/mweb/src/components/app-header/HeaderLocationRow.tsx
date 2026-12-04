@@ -9,6 +9,8 @@ interface Props {
   loading: boolean;
   hasData: boolean;
   onOpen: () => void;
+  /** Home's photo header draws it with a 16px label. */
+  large?: boolean;
 }
 
 /** The location pill — coral pin + "City · Zone" + chevron — that opens the
@@ -21,6 +23,7 @@ export default function HeaderLocationRow({
   loading,
   hasData,
   onOpen,
+  large = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const cityText = selectedZoneName
@@ -61,14 +64,14 @@ export default function HeaderLocationRow({
         <Skeleton variant="text" width={110} height={16} />
       ) : (
         <>
-          <LocationOnIcon sx={{ fontSize: 18, color: 'secondary.main', flex: '0 0 auto' }} />
+          <LocationOnIcon sx={{ fontSize: large ? 22 : 18, color: 'secondary.main', flex: '0 0 auto' }} />
           <Typography
             noWrap
-            sx={{ fontSize: 13, fontWeight: 600, color: 'text.primary', minWidth: 0 }}
+            sx={{ fontSize: large ? 16 : 13, fontWeight: 600, color: 'text.primary', minWidth: 0 }}
           >
             {cityText}
           </Typography>
-          <KeyboardArrowDownIcon sx={{ fontSize: 18, color: 'text.secondary', flex: '0 0 auto' }} />
+          <KeyboardArrowDownIcon sx={{ fontSize: large ? 22 : 18, color: 'text.secondary', flex: '0 0 auto' }} />
         </>
       )}
     </Box>

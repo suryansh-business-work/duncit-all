@@ -1,4 +1,6 @@
 import { PORTAL_REGISTRY, type PortalRegistryEntry } from '@modules/platform/portalMode/portalMode.registry';
+import { SimulatorSettingsModel } from '../settings/simulatorSettings.model';
+import { SETTINGS_KEY, clearSimulatorSettings } from '../settings/simulatorSettings.store';
 import { SimulatorApplicationModel } from './simulatorApplication.model';
 import { SimulatorDeviceModel, type DeviceCategory, type DeviceFrame } from './simulatorDevice.model';
 
@@ -53,11 +55,31 @@ export function applicationSeeds() {
         auth_types: authTypesOf(entry),
         navigation_hosts: [host],
         resource_hosts: [API_HOST[environment]],
-        // Production opens only when somebody switches it on, application by application.
-        enabled: environment === 'STAGING',
+        // Production is available too: its sessions open read-only, behind confirm_production and its own permission.
+        enabled: true,
       };
     })
   );
+}
+
+/** What the portal registry decides about a seeded application: kept in step until a person edits that application. */
+const SYNCED_FIELDS = ['name', 'kind', 'base_url', 'login_path', 'storage_key', 'graphql_url', 'auth_types', 'navigation_hosts', 'resource_hosts'] as const;
+
+const syncedOf = (seed: ReturnType<typeof applicationSeeds>[number]) => Object.fromEntries(SYNCED_FIELDS.map((field) => [field, seed[field]]));
+
+/**
+ * Production was switched off everywhere until 2026-12. It is opened once, on the
+ * first boot that knows this, together with the seeded production applications
+ * nobody has edited. Whatever a person switches off afterwards stays off.
+ */
+export async function openProductionOnce(): Promise<boolean> {
+  const settings = await SimulatorSettingsModel.findOne({ key: SETTINGS_KEY }).select('production_opened_at').lean();
+  if (settings?.production_opened_at) return false;
+  const opened = { 'production.enabled': true, production_opened_at: new Date() };
+  await SimulatorSettingsModel.updateOne({ key: SETTINGS_KEY }, { $set: opened }, { upsert: true });
+  await SimulatorApplicationModel.updateMany({ environment: 'PRODUCTION', updated_by_id: '' }, { $set: { enabled: true } });
+  clearSimulatorSettings();
+  return true;
 }
 
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
@@ -174,9 +196,13 @@ export function deviceSeeds() {
 
 export async function seedSimulatorRegistry(): Promise<void> {
   await Promise.all(
-    applicationSeeds().map((seed) =>
-      SimulatorApplicationModel.updateOne({ key: seed.key, environment: seed.environment }, { $setOnInsert: seed }, { upsert: true })
-    )
+    applicationSeeds().map(async (seed) => {
+      const where = { key: seed.key, environment: seed.environment };
+      await SimulatorApplicationModel.updateOne(where, { $setOnInsert: seed }, { upsert: true });
+      // A portal whose address changed in the registry moves here too, unless a person has made the application their own.
+      await SimulatorApplicationModel.updateOne({ ...where, updated_by_id: '' }, { $set: syncedOf(seed) });
+    })
   );
+  await openProductionOnce();
   await Promise.all(deviceSeeds().map((seed) => SimulatorDeviceModel.updateOne({ key: seed.key }, { $setOnInsert: seed }, { upsert: true })));
 }

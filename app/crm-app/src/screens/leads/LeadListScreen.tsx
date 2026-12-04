@@ -7,6 +7,7 @@ import { fireAndForget, logs } from '@duncit/logs';
 import { Fab } from '@/components/mobile/Fab';
 import { IconButton } from '@/components/mobile/IconButton';
 import { StateView } from '@/components/StateView';
+import { TrackedView } from '@/components/clickstream';
 import { MOBILE } from '@/constants/design';
 import { useCardFacts } from '@/features/leads-list/cardFacts';
 import { useLeadListSource } from '@/features/leads-list/listColumns';
@@ -16,6 +17,7 @@ import { useLeadListState } from '@/features/leads-list/useLeadListState';
 import { useLeadSelection } from '@/features/leads-list/useLeadSelection';
 import { useListEmailStatuses } from '@/features/leads-list/useListEmailStatuses';
 import { ListTools } from '@/features/list-tools';
+import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { LeadListHeader } from './LeadListHeader';
@@ -54,6 +56,7 @@ export function LeadListScreen() {
   const [toolsOpen, setToolsOpen] = useState(false);
   const { navigation } = go;
   const { pulling, pull, reload } = useListRefresh(list.refresh, definition.table, SCOPE);
+  const onListScroll = useClickstreamScroll('lead-list');
   const done = (message: string) => {
     setStatus(message);
     reload();
@@ -84,6 +87,8 @@ export function LeadListScreen() {
         keyExtractor={(row) => row.id}
         onEndReached={list.loadMore}
         onEndReachedThreshold={0.4}
+        onScroll={onListScroll}
+        scrollEventThrottle={120}
         refreshControl={
           <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={theme.accentText?.val} />
         }
@@ -104,19 +109,26 @@ export function LeadListScreen() {
             onNearby={() => setSheet('nearby')}
           />
         }
-        renderItem={({ item }) => (
-          <LeadListRow
-            row={item}
-            facts={cards.shown}
-            statuses={statuses}
-            selecting={selection.selecting}
-            ticked={selection.ticks.has(item.id)}
-            onOpen={go.open}
-            onCall={go.call}
-            onMore={openActions}
-            onQuality={openQuality}
-            onToggle={selection.ticks.toggle}
-          />
+        renderItem={({ item, index }) => (
+          <TrackedView
+            trackId={`lead-${item.id}`}
+            entityType={kind}
+            entityId={item.id}
+            listPosition={index}
+          >
+            <LeadListRow
+              row={item}
+              facts={cards.shown}
+              statuses={statuses}
+              selecting={selection.selecting}
+              ticked={selection.ticks.has(item.id)}
+              onOpen={go.open}
+              onCall={go.call}
+              onMore={openActions}
+              onQuality={openQuality}
+              onToggle={selection.ticks.toggle}
+            />
+          </TrackedView>
         )}
         ListEmptyComponent={
           <StateView

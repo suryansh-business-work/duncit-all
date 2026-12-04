@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
-import { crmMergeSegment, parseApiError } from '@duncit/utils';
+import { crmMergeSegment, isCrmCallProvider, parseApiError, type CrmCallProvider } from '@duncit/utils';
 import {
   CONTROL_CRM_CALL,
   START_CRM_PORTAL_CALL,
@@ -23,6 +23,7 @@ const IDLE: Omit<CallSessionState, 'lead'> = {
   segments: [],
   error: null,
   errorCode: null,
+  provider: null,
 };
 
 /** Add a segment once (Twilio may send it twice), keeping spoken order — shared with the CRM app. */
@@ -80,18 +81,31 @@ export function useCallSession() {
       muted: log.muted,
       onHold: log.on_hold,
       segments: log.transcript_segments,
+      provider: isCrmCallProvider(log.call_provider) ? log.call_provider : null,
     });
   }, []);
 
   const clear = useCallback(() => setState({ lead: null, ...IDLE }), []);
 
-  const start = async () => {
+  /** Pick the carrier the next call goes through. */
+  const setProvider = useCallback((provider: CrmCallProvider | null) => setState((s) => ({ ...s, provider })), []);
+
+  /** Place the call, through `chosen` when given, else the carrier picked before (null = server default). */
+  const start = async (chosen?: CrmCallProvider | null) => {
     const lead = state.lead;
     if (!lead) return;
-    setState((s) => ({ ...IDLE, lead: s.lead }));
+    const provider = chosen === undefined ? state.provider : chosen;
+    setState((s) => ({ ...IDLE, lead: s.lead, provider }));
     try {
       const res = await startCall({
-        variables: { entity_type: lead.entityType, id: lead.entityId, contact_number: lead.to, contact_name: lead.contactName ?? null },
+        variables: {
+          entity_type: lead.entityType,
+          id: lead.entityId,
+          contact_number: lead.to,
+          contact_name: lead.contactName ?? null,
+          // Omitted = the server's default carrier.
+          ...(provider ? { provider } : {}),
+        },
       });
       const payload = res.data?.startCrmPortalCall;
       if (!payload?.ok || !payload.log_id) {
@@ -125,7 +139,7 @@ export function useCallSession() {
     }
   };
 
-  return { ...state, live, starting, busy, prepare, restore, clear, start, control };
+  return { ...state, live, starting, busy, prepare, restore, clear, setProvider, start, control };
 }
 
 export type CallSession = ReturnType<typeof useCallSession>;

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from 'react';
-import { Background, MarkerType, MiniMap, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type Connection, type Edge, type EdgeChange, type NodeChange } from '@xyflow/react';
+import { Background, MarkerType, MiniMap, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type Connection, type Edge, type EdgeChangeset, type NodeChangeset } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Box, useTheme } from '@mui/material';
 import { fireAndForget } from '@duncit/logs';
@@ -36,8 +36,8 @@ export interface FlowCanvasProps {
   onSelect: (id: string | null) => void;
   /** Left out: the drawing is only shown. */
   edit?: {
-    onNodesChange: (changes: NodeChange<CanvasNode>[]) => void;
-    onEdgesChange: (changes: EdgeChange[]) => void;
+    onNodesChange: (changes: NodeChangeset<CanvasNode>) => void;
+    onEdgesChange: (changes: EdgeChangeset<Edge>) => void;
     onConnect: (connection: Connection) => void;
     onDropKind: (kind: string, position: { x: number; y: number }) => void;
   };
@@ -72,8 +72,8 @@ function CanvasInner({ nodes, edges, taken, active, selectedId, fullScreen, onFu
 
   // A drawing that is only shown is made anew on every read; what React Flow measured of it is kept here.
   const [sizes, setSizes] = useState<ReadonlyMap<string, Size>>(new Map());
-  const keepSizes = useCallback((changes: NodeChange<CanvasNode>[]) => {
-    const measured = changes.flatMap((change): [string, Size][] => (change.type === 'dimensions' && change.dimensions ? [[change.id, change.dimensions]] : []));
+  const keepSizes = useCallback((changes: NodeChangeset<CanvasNode>) => {
+    const measured = changes.toArray().flatMap((change): [string, Size][] => (change.type === 'dimensions' && change.dimensions ? [[change.id, change.dimensions]] : []));
     if (measured.length) setSizes((current) => new Map([...current, ...measured]));
   }, []);
   const shown = useMemo(() => nodes.map((node) => ({ ...node, measured: node.measured ?? sizes.get(node.id), selected: node.id === selectedId })), [nodes, sizes, selectedId]);
@@ -107,7 +107,7 @@ function CanvasInner({ nodes, edges, taken, active, selectedId, fullScreen, onFu
       nodes={shown}
       edges={drawn}
       nodeTypes={NODE_TYPES}
-      colorMode={theme.palette.mode}
+      forceColorMode={theme.palette.mode}
       onNodesChange={edit?.onNodesChange ?? keepSizes}
       onEdgesChange={edit?.onEdgesChange}
       onConnect={edit?.onConnect}

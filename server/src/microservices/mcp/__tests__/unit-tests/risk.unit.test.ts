@@ -83,6 +83,28 @@ describe('needsConfirmation', () => {
   });
 });
 
+describe('the 8084a0c73 review siblings', () => {
+  it.each([
+    'transitionPodChallenge',
+    'publishPodChallengeResult',
+    'sendPodChallengeNotice',
+    'submitPaymentDeductionClaim',
+    'setAllMyMailPreferences',
+    'setAllMyWhatsappPreferences',
+    'denyRequest',
+    'editAdjustment',
+    'setHostActive',
+  ])('asks a person before %s runs', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it('still lets one message type be switched, and a challenge entry be sent, without asking', () => {
+    expect(needsConfirmation('MUTATION', 'setMyMailPreference')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'setMyWhatsappPreference')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'submitPodChallengeEntry')).toBe(false);
+  });
+});
+
 describe('commission offers', () => {
   it.each(['setCommissionOfferStatus', 'addCommissionOfferMembers', 'resendCommissionOfferMessages'])(
     '%s messages real people, so it waits for a yes and is flagged as reaching outside',
@@ -161,6 +183,31 @@ describe('consequential writes whose names do not say so', () => {
       expect(needsConfirmation('MUTATION', field)).toBe(true);
     }
     expect(needsConfirmation('QUERY', 'openAiModelCatalog')).toBe(false);
+  });
+});
+
+describe('Clickstream & Behaviour high-risk configuration', () => {
+  it.each([
+    'updateClickstreamConfig',
+    'toggleClickstreamFeature',
+    'manageClickstreamSampling',
+    'manageClickstreamExclusions',
+    'saveClickstreamRule',
+    'importClickstreamConfig',
+    'updateClickstreamRetention',
+    'manageClickstreamStorageLimits',
+    'manageClickstreamScheduler',
+    'runClickstreamJob',
+    'saveClickstreamAccess',
+    'compareClickstreamSession',
+  ])('%s waits for a yes', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it('never asks before reading the configuration or the audit log', () => {
+    for (const field of ['getClickstreamConfig', 'getClickstreamEffectiveConfig', 'listClickstreamConfigVersions']) {
+      expect([field, needsConfirmation('QUERY', field)]).toEqual([field, false]);
+    }
   });
 });
 

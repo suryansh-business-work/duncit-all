@@ -1,5 +1,11 @@
 import { useCallback, useState } from 'react';
-import { crmIsTerminalCallStatus, crmToCallStatus, type CrmCallStatus } from '@duncit/utils';
+import {
+  crmIsTerminalCallStatus,
+  crmNotConfiguredProvider,
+  crmToCallStatus,
+  type CrmCallProvider,
+  type CrmCallStatus,
+} from '@duncit/utils';
 
 import type { AiCallValues } from '@/forms/ai-call';
 import { CrmAppReconcileCallDocument, CrmAppStartAiCallDocument } from '@/graphql/call';
@@ -8,22 +14,24 @@ import { gqlRequest } from '@/services/graphql.client';
 import { errorMessage } from '@/utils/errors';
 import type { CallLead } from './callLine';
 
-/** How often an AI call's status is re-read from Twilio (the portal's own fallback interval). */
+/** How often an AI call's status is re-read from the carrier (the portal's own fallback interval). */
 export const AI_CALL_POLL_MS = 4000;
 
-const NOT_CONFIGURED = 'TWILIO_NOT_CONFIGURED';
-
 /**
- * One AI Call: the server calls the contact and a Servam agent talks to them
- * from the picked Static Content. The status is Twilio's own, re-read until the
- * call is over.
+ * One AI Call: the server calls the contact through the picked carrier and a
+ * Servam agent talks to them from the picked Static Content (in real time
+ * through Vobiz, turn by turn through Twilio). The status is the carrier's
+ * own, re-read until the call is over.
  */
 export function useAiCall(lead: CallLead, fallbackError: string) {
   const [logId, setLogId] = useState<string | null>(null);
   const [status, setStatus] = useState<CrmCallStatus | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [notConfigured, setNotConfigured] = useState(false);
+  /** The carrier a *_NOT_CONFIGURED refusal named. */
+  const [refusedProvider, setRefusedProvider] = useState<CrmCallProvider | null>(null);
+  /** The carrier the placed call went through ('' = the server's default). */
+  const [provider, setProvider] = useState<CrmCallProvider | ''>('');
   const ended = status !== null && crmIsTerminalCallStatus(status);
 
   const check = useCallback(async () => {
@@ -34,10 +42,10 @@ export function useAiCall(lead: CallLead, fallbackError: string) {
   }, [logId]);
   usePoll(check, AI_CALL_POLL_MS, logId !== null && !ended, 'crm-app/useAiCall');
 
-  const start = async ({ prompt_id, voice }: AiCallValues) => {
+  const start = async ({ prompt_id, voice, provider: picked, ai_model }: AiCallValues) => {
     setStarting(true);
     setError(null);
-    setNotConfigured(false);
+    setRefusedProvider(null);
     try {
       const { startCrmAiCall: placed } = await gqlRequest(CrmAppStartAiCallDocument, {
         entity_type: lead.kind,
@@ -46,13 +54,16 @@ export function useAiCall(lead: CallLead, fallbackError: string) {
         prompt_id,
         voice: voice || null,
         contact_name: lead.contactName ?? null,
+        provider: picked || null,
+        ai_model: ai_model || null,
       });
       if (placed.ok && placed.log_id) {
+        setProvider(picked);
         setLogId(placed.log_id);
         setStatus('INITIATED');
         return;
       }
-      setNotConfigured(placed.code === NOT_CONFIGURED);
+      setRefusedProvider(crmNotConfiguredProvider(placed.code));
       setError(placed.message || fallbackError);
     } catch (err) {
       setError(errorMessage(err, fallbackError));
@@ -61,7 +72,17 @@ export function useAiCall(lead: CallLead, fallbackError: string) {
     }
   };
 
-  return { placed: logId !== null, status, ended, starting, error, notConfigured, start };
+  return {
+    placed: logId !== null,
+    status,
+    ended,
+    starting,
+    error,
+    notConfigured: refusedProvider !== null,
+    refusedProvider,
+    provider,
+    start,
+  };
 }
 
 export type AiCall = ReturnType<typeof useAiCall>;

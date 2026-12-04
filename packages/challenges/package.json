@@ -24,19 +24,19 @@
     "zod": ">=4"
   },
   "devDependencies": {
-    "@apollo/client": "^4.3.1",
+    "@apollo/client": "4.3.8",
     "@duncit/gql-types": "workspace:*",
-    "@hookform/resolvers": "^5.9.1",
-    "@mui/icons-material": "^9.4.0",
-    "@mui/material": "^9.4.0",
-    "@types/react": "^19.3.0",
+    "@hookform/resolvers": "^7.0.10",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "graphql": "^16.14.2",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-hook-form": "^7.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
     "typescript": "^7.0.2",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "scripts": {
     "deps:check": "node ../../scripts/deps.mjs check",

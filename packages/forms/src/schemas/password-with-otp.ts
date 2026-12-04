@@ -34,9 +34,10 @@ export function makePasswordWithOtpSchema(t: Translate) {
  *
  * Split out because the recovery flow proves its code on a SEPARATE step, so
  * the last screen has the pair and no `otp` — and the ceiling, the floor and the
- * "these must match" rule must not be typed a second time to say so.
+ * "these must match" rule must not be typed a second time to say so. Exported
+ * for a form that sets a password beside other fields (a venue screen login).
  */
-function passwordPairFields(t: Translate) {
+export function passwordPairFields(t: Translate) {
   return {
     new_password: z
       .string()

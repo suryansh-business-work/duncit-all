@@ -23,7 +23,9 @@ import { requireAuthForShortLinkLanding } from './lib/session-guard';
 import { loadUserInfo } from './user-info/load';
 import { urlConfigs } from './config/url-configs';
 import { configureLogs, httpTransport, logs } from '@duncit/logs';
+import './lib/global-error-capture';
 import { getOrCreateDuid } from '@duncit/user-core';
+import { setPartnerPortalOrigin } from '@duncit/onboarding';
 import { ColorModeProvider } from './ColorModeContext';
 import { AppLocaleProvider, DuncitLocalizationProvider } from '@duncit/app-settings';
 import { MWEB_FALLBACK_FLAT } from './i18n/fallback';
@@ -43,6 +45,7 @@ const PUBLIC_CLIENT_CONFIG = gql`
       google_maps_api_key
       apple_services_id
       apple_web_redirect_uri
+      partners_url
     }
   }
 `;
@@ -138,6 +141,7 @@ const configReady = apolloClient
         appleServicesId: c.apple_services_id,
         appleWebRedirectUri: c.apple_web_redirect_uri,
       });
+      setPartnerPortalOrigin(c.partners_url);
     }
   })
   .catch(() => undefined);

@@ -1,39 +1,20 @@
 import { useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { Alert, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
 import type { BrandIntegrationProvider } from '../../queries';
-import type { Translate } from '../../brand-wizard/wizard-steps';
-import { integrationFields, makeIntegrationSchema, sandboxFields } from '../../brand-wizard/steps/integration-forms';
+import { PRODUCTION_USER_FIELDS, integrationFields, makeConnectionSchema, sandboxFields } from '@duncit/forms/schemas';
 import { INTEGRATION_LINKS } from '../../../../config/integration-links';
 import IntegrationGuide from '../../brand-wizard/steps/IntegrationGuide';
-import { CONNECTION_LABEL_MAX, type ConnectionFormValues } from './connection.types';
+import type { ConnectionFormValues } from './connection.types';
 import CredentialField from './CredentialField';
 import SandboxField from './SandboxField';
 
-/** The production API user: kept as saved, and not in use, while sandbox mode is on. */
-const PRODUCTION_USER = new Set(['email', 'password']);
-
-/** The provider's credential rules, plus a name for the connection. */
-export const makeConnectionSchema = (
-  t: Translate,
-  provider: BrandIntegrationProvider,
-  hasSecret: boolean,
-  hasSandboxSecret = false,
-) =>
-  z
-    .object({
-      label: z
-        .string()
-        .trim()
-        .min(1, t('partners.integrations.labelRequired'))
-        .max(CONNECTION_LABEL_MAX, t('partners.integrations.labelTooLong')),
-    })
-    .and(makeIntegrationSchema(t, provider, hasSecret, hasSandboxSecret));
+/** The provider's credential rules plus a name — shared with the native Brand Studio. */
+export { makeConnectionSchema } from '@duncit/forms/schemas';
 
 interface Props {
   provider: BrandIntegrationProvider;
@@ -91,7 +72,7 @@ export default function ConnectionForm({
           field={field}
           providerKey={key}
           secretOnFile={hasSecret}
-          disabled={sandboxOn && PRODUCTION_USER.has(field.name)}
+          disabled={sandboxOn && PRODUCTION_USER_FIELDS.has(field.name)}
         />
       ))}
       {provider === 'SHIPROCKET' && (

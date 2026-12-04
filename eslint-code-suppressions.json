@@ -867,11 +867,6 @@
       "count": 2
     }
   },
-  "app/mweb/src/pages/host-apply-page/index.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "app/mweb/src/pages/host-dashboard-page/HostInsights.tsx": {
     "no-restricted-syntax": {
       "count": 1

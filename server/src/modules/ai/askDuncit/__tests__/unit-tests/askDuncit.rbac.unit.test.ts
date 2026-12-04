@@ -109,10 +109,11 @@ describe('policyAllows', () => {
   });
 
   it('keeps a console’s operation from a member even inside their own areas, and says why', () => {
-    const consoleOnly = tool({ field: 'podsTable', name: 'pods_pods_table' });
+    // The Pods console's free arrangements table: no member app or Partners screen sends it.
+    const consoleOnly = tool({ field: 'adminFreeArrangementsTable', name: 'pods_admin_free_arrangements_table' });
     expect(policyRefusal(consoleOnly, member, true)).toBe('NOT_IN_APP');
     expect(policyAllows(consoleOnly, { ...member, app_tools_only: false }, true)).toBe(true);
-    expect(policyAllows(consoleOnly, { ...member, allowed_tools: ['pods_pods_table'] }, true)).toBe(true);
+    expect(policyAllows(consoleOnly, { ...member, allowed_tools: ['pods_admin_free_arrangements_table'] }, true)).toBe(true);
   });
 
   it('leaves to the person what only they may do: paying, gift card codes, leaving Duncit', () => {

@@ -66,6 +66,14 @@ describe('openaiService.chat', () => {
     );
   });
 
+  it('uses the model the agent picked for the call over the library default', async () => {
+    chat.mockResolvedValue({ ok: true, content: 'ok', model: 'm' });
+
+    await openaiService.chat({ systemContext: 'Script', model: 'gpt-x' });
+
+    expect(chat).toHaveBeenCalledWith(expect.objectContaining({ model: 'gpt-x' }));
+  });
+
   it('falls back to the library script and the default length when none is given', async () => {
     chat.mockResolvedValue({ ok: true, content: 'ok', model: 'm' });
 

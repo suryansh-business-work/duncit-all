@@ -7,7 +7,6 @@ import { INTEL_MEDIA, INTEL_MEDIA_FILE } from '../../src/graphql/media';
 import MessageApprovals from '../../src/components/approval/MessageApprovals';
 import KnowledgePage from '../../src/pages/knowledge';
 import MediaPage from '../../src/pages/media';
-import MicButton from '../../src/pages/chat/composer/MicButton';
 import AuditSection from '../../src/pages/settings/audit';
 import { ConnectorForm, toConnectorValues } from '../../src/pages/settings/connectors/connector-form';
 import SectionContent from '../../src/pages/settings/SectionContent';
@@ -67,57 +66,6 @@ describe('MessageApprovals', () => {
     renderWithProviders(<MessageApprovals ids={['ap1']} />, { mocks: [{ request: { query: INTEL_APPROVAL, variables: { id: 'ap1' } }, result: { data: { intelApproval: approval } } }] });
     expect(await screen.findByText('intel.approval.destructive')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'intel.approval.approve' })).toBeInTheDocument();
-  });
-});
-
-describe('MicButton', () => {
-  it('records, transcribes on the server and hands the text back', async () => {
-    const stop = vi.fn();
-    class FakeRecorder {
-      mimeType = 'audio/webm';
-      ondataavailable: ((e: { data: Blob }) => void) | null = null;
-      onstop: (() => void) | null = null;
-      start = vi.fn();
-      stop = () => {
-        this.ondataavailable?.({ data: new Blob(['a']) });
-        this.onstop?.();
-      };
-    }
-    vi.stubGlobal('MediaRecorder', FakeRecorder);
-    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop }] }) } });
-    rest.transcribe.mockResolvedValue('kitna revenue hua');
-    const onText = vi.fn();
-    renderWithProviders(<MicButton onText={onText} />);
-    fireEvent.click(screen.getByRole('button', { name: 'intel.composer.mic' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'intel.composer.micStop' }));
-    await waitFor(() => expect(onText).toHaveBeenCalledWith('kitna revenue hua'));
-    expect(stop).toHaveBeenCalled();
-  });
-
-  it('looks off and says why when AI is switched off for the person, without asking for the microphone', async () => {
-    const { listenForAiLimit } = await import('@duncit/utils');
-    const heard = vi.fn();
-    const stopListening = listenForAiLimit(heard);
-    const getUserMedia = vi.fn();
-    vi.stubGlobal('MediaRecorder', class {});
-    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } });
-    ai.off = true;
-    renderWithProviders(<MicButton onText={vi.fn()} />);
-    const mic = screen.getByRole('button', { name: 'intel.composer.mic' });
-    expect(mic).toHaveAttribute('aria-disabled', 'true');
-    expect(mic).toBeEnabled();
-    fireEvent.click(mic);
-    expect(heard).toHaveBeenCalledWith(expect.objectContaining({ reason: 'BLOCKED', scope: 'USER' }));
-    expect(getUserMedia).not.toHaveBeenCalled();
-    ai.off = false;
-    stopListening();
-  });
-
-  it('explains when the browser cannot record', () => {
-    vi.stubGlobal('MediaRecorder', undefined);
-    renderWithProviders(<MicButton onText={vi.fn()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'intel.composer.mic' }));
-    expect(screen.getByRole('button', { name: 'intel.composer.mic' })).toBeEnabled();
   });
 });
 

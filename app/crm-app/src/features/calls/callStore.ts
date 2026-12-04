@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { fireAndForget, logs } from '@duncit/logs';
+import type { CrmCallProvider } from '@duncit/utils';
 
 import {
   CrmAppActiveCallDocument,
@@ -47,8 +48,12 @@ export interface CallStore extends CallData {
   clearScreen: (screen: symbol) => void;
   /** Pick a call that is still live on the server back up. */
   restore: () => Promise<void>;
-  start: (fallbackError: string) => Promise<void>;
-  /** Mute / hold / end. Resolves true when Twilio accepted it. */
+  /**
+   * Place the call through `provider` (Twilio or Vobiz). Left out, Call again
+   * keeps the carrier the last call went through; null is the server's default.
+   */
+  start: (fallbackError: string, provider?: CrmCallProvider | null) => Promise<void>;
+  /** Mute / hold / end. Resolves true when the carrier accepted it. */
   control: (action: ControlAction, fallbackError: string) => Promise<boolean>;
   dismiss: () => void;
   /** Forget the call and stop asking about it (signed out). */
@@ -147,12 +152,13 @@ export const useCallStore = create<CallStore>((set, get) => {
       set({ ...FRESH, ...restoredCall(active), lead: known });
       schedule();
     },
-    start: async (fallbackError) => {
+    start: async (fallbackError, asked) => {
       const { lead } = get();
       if (!lead || get().starting || isLiveCall(get())) return;
+      const provider = asked === undefined ? get().provider : asked;
       const sent = generation;
       clearPoll();
-      set({ ...FRESH, starting: true });
+      set({ ...FRESH, provider, starting: true });
       let next: Partial<CallData>;
       try {
         const { startCrmPortalCall: placed } = await gqlRequest(CrmAppStartCallDocument, {
@@ -160,6 +166,7 @@ export const useCallStore = create<CallStore>((set, get) => {
           id: lead.leadId,
           contact_number: lead.to,
           contact_name: lead.contactName || null,
+          provider,
         });
         next =
           placed.ok && placed.log_id

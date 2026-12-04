@@ -31,6 +31,11 @@ export const PAGE_COPY = {
     subtitle: 'analytics.product.sessions.subtitle',
     note: 'analytics.product.sessions.note',
   },
+  timeSpent: {
+    title: 'analytics.product.timeSpent.title',
+    subtitle: 'analytics.product.timeSpent.subtitle',
+    note: 'analytics.product.timeSpent.note',
+  },
   users: {
     title: 'analytics.product.users.title',
     subtitle: 'analytics.product.users.subtitle',

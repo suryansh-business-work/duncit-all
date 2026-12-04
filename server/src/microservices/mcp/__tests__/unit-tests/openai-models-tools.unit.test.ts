@@ -127,12 +127,14 @@ describe('every place that takes a model', () => {
 });
 
 describe('where they are listed', () => {
-  it('Tech has all of them, Intel only the options its pickers use, and no other console any', () => {
+  it('Tech has all of them, Intel and CRM only the options their pickers use, and no other console any', () => {
     const on = (connector: string) => [...READS, ...WRITES].filter((name) => isListedOn(tool(name), connector));
     expect(on('tech')).toEqual([...READS, ...WRITES]);
     expect(on('ai')).toEqual([...READS, ...WRITES]);
     expect(on('intel')).toEqual(['ai_open_ai_model_options']);
-    for (const connector of ['finance', 'marketing', 'crm', 'app', 'partners']) expect(on(connector)).toEqual([]);
+    // The CRM's AI Call dialog picks a chat model from the ones Tech switched on.
+    expect(on('crm')).toEqual(['ai_open_ai_model_options']);
+    for (const connector of ['finance', 'marketing', 'app', 'partners']) expect(on(connector)).toEqual([]);
   });
 });
 

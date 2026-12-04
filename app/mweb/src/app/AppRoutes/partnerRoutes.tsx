@@ -1,6 +1,8 @@
-import { Navigate, Route } from 'react-router';
-import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueChatsPage, VenueEarningsPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
-import { withAuth, withProducts, type AppRoutesProps } from './routeGuards';
+import { Route } from 'react-router';
+import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubHostDetailPage, ClubHostsPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, ClubWhatsappPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueCalendarPage, VenueChatsPage, VenueEarningsPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePriceRulesPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
+import { MovedRoute, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
+import { partnerAppStudioRoutes } from './partnerAppStudioRoutes';
+import { withStudioPage } from './StudioPageGate';
 
 /** Earn, venue, club and Auto Pod routes. */
 export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'locationId'>>) {
@@ -31,6 +33,7 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
         {/* The venue's food desk — the same tools the Partners and Venues consoles mount. */}
         <Route path="/venues/food-dashboard" element={withAuth(<VenueFoodPage tool="food-dashboard" />)} />
         <Route path="/venues/food-menu" element={withAuth(<VenueFoodPage tool="food-menu" />)} />
+        <Route path="/venues/food-settings" element={withAuth(<VenueFoodPage tool="food-settings" />)} />
         <Route path="/venues/food-orders" element={withAuth(<VenueFoodPage tool="food-orders" />)} />
         <Route path="/venues/food-coupons" element={withAuth(<VenueFoodPage tool="food-coupons" />)} />
         <Route path="/venues/rented-items" element={withAuth(<VenueRentedItemsPage />)} />
@@ -39,7 +42,10 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
         <Route path="/host/publish" element={withAuth(<HostPublishPage />)} />
         <Route path="/host/share" element={withAuth(<HostSharePage />)} />
         <Route path="/host/categories" element={withAuth(<HostCategoriesPage />)} />
-        <Route path="/venues/manage" element={withAuth(<VenueManagePage />)} />
+        {/* The Venue Dashboard, at the Partner app's path; the old one (notifications,
+            emails, WhatsApp) lands here with its query kept. */}
+        <Route path="/venues/dashboard" element={withAuth(<VenueManagePage />)} />
+        <Route path="/venues/manage" element={<MovedRoute to="/venues/dashboard" />} />
         <Route path="/venues/earnings" element={withAuth(<VenueEarningsPage />)} />
         {/* Workshop & Event Requests; /venues/slot-requests is the old path of the same page. */}
         <Route path="/venues/event-requests" element={withAuth(<VenueSlotRequestsPage />)} />
@@ -52,11 +58,19 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
             host, and it is where the offer email, the WhatsApp CTA and the
             notification all land. */}
         <Route path="/change-requests" element={withAuth(<ChangeRequestsPage />)} />
+        {/* Each studio's Change Requests, already filtered to it (as the Partner app does). */}
+        <Route path="/venues/change-requests" element={withAuth(<ChangeRequestsPage role="VENUE" />)} />
+        <Route path="/host/change-requests" element={withAuth(<ChangeRequestsPage role="HOST" />)} />
+        <Route path="/clubs/change-requests" element={withAuth(<ChangeRequestsPage role="CLUB_ADMIN" />)} />
         {/* The Venue Pricing Module; the old availability calendar URL lands on it. */}
         <Route path="/venues/pricing" element={withAuth(<VenueAvailabilityPage />)} />
-        <Route path="/venues/availability" element={<Navigate to="/venues/pricing" replace />} />
+        <Route path="/venues/availability" element={<MovedRoute to="/venues/pricing" />} />
         <Route path="/venues/settings" element={withAuth(<VenueSettingsPage />)} />
         <Route path="/venues/fees" element={withAuth(<VenueFeesPage />)} />
+        {/* Venue Options pages that used to open the Partner app: each needs the venue role and its Admin flag. */}
+        <Route path="/venues/calendar" element={withStudioPage('VENUE', 'app_studio_venue_calendar', <VenueCalendarPage />)} />
+        <Route path="/venues/price-rules" element={withStudioPage('VENUE', 'app_studio_venue_price_rules', <VenuePriceRulesPage />)} />
+        {partnerAppStudioRoutes()}
         {/* Club Studio. `/clubs/manage` and NOT `/club/manage`, which would sit
             under the `/club/:clubSlug` pattern and shadow a real club slug. */}
         <Route path="/clubs/manage" element={withAuth(<ClubStudioPage />)} />
@@ -72,6 +86,11 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
             same door the Partners console offers (rule 27). */}
         <Route path="/clubs/:clubId/auto-pods/new" element={withAuth(<ClubAutoPodEditorPage />)} />
         <Route path="/clubs/:clubId/edit" element={withAuth(<ClubEditPage />)} />
+        {/* The club's WhatsApp automation, its hosts and one host — the Partners
+            console's Club Admin pages of the same names (rule 27). */}
+        <Route path="/clubs/:clubId/whatsapp" element={withAuth(<ClubWhatsappPage />)} />
+        <Route path="/clubs/:clubId/hosts" element={withAuth(<ClubHostsPage />)} />
+        <Route path="/clubs/:clubId/hosts/:userId" element={withAuth(<ClubHostDetailPage />)} />
         {/* Auto Pods — one queue per enrolment. Reached through the flag-gated
             drawer row, and `/clubs/...` for the same reason Club Studio is. */}
         <Route path="/venues/auto-pods" element={withAuth(<VenueAutoPodsPage locationId={locationId} />)} />

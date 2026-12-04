@@ -1,4 +1,5 @@
 import { Text, XStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { CreatePodSuperOption } from '@duncit/utils';
 
@@ -19,7 +20,7 @@ interface Props {
 export function CategorySuperFilter({ options, value, onChange, label, testID }: Readonly<Props>) {
   return (
     <XStack role="radiogroup" aria-label={label}>
-      <ScrollRail testID={testID} gap={8} alignItems="center">
+      <ScrollRail testID={testID} gap={layout.chipGap} alignItems="center">
         {options.map((option) => {
           const selected = option.id === value;
           return (
@@ -31,7 +32,7 @@ export function CategorySuperFilter({ options, value, onChange, label, testID }:
               aria-label={option.name}
               aria-checked={selected}
               onPress={() => onChange(option.id)}
-              minHeight={36}
+              minHeight={layout.chipHeight}
               paddingHorizontal={14}
               borderRadius={999}
               borderWidth={1}

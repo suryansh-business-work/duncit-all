@@ -124,6 +124,14 @@ describe('slot booking requests (hold → approve/decline)', () => {
     expect(pod?.venue_approval_status).toBe('DECLINED');
     expect(pod?.is_active).toBe(false);
     expect(pod?.venue_slot_id ?? null).toBeNull();
+    // The host's Rejected list says why, even once the slot is gone.
+    expect(pod?.venue_decline_reason).toBe('Double booked');
+  });
+
+  it('stores no reason on the pod when the owner gives none', async () => {
+    const { slotId, podId } = await seedHold();
+    await venueSlotService.declineRequest(ownerId, slotId, '   ');
+    expect((await PodModel.findById(podId))?.venue_decline_reason ?? null).toBeNull();
   });
 
   it('only the venue owner can decide a request', async () => {

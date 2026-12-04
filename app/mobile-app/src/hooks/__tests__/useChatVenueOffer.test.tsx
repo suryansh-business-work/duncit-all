@@ -46,6 +46,7 @@ const line = (id: string, over: Partial<VenueChatMessage> = {}): VenueChatMessag
   mentions: [],
   mention_users: [],
   offer: null,
+  edited_at: null,
   ...over,
 });
 

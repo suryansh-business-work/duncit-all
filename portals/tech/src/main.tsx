@@ -1,6 +1,7 @@
 import { mountPortal } from '@duncit/shell';
 import {
   flattenCatalogue,
+  OPENWA_BUNDLE,
   SIMULATOR_ADMIN_BUNDLE,
   SIMULATOR_BUNDLE,
   SIMULATOR_EDITOR_BUNDLE,
@@ -32,6 +33,7 @@ mountPortal({
     ...flattenCatalogue(TECH_BUNDLE),
     ...flattenCatalogue(TECH_MOBILE_BUNDLE),
     ...flattenCatalogue(SPEECH_BUNDLE),
+    ...flattenCatalogue(OPENWA_BUNDLE),
     ...flattenCatalogue(STATUS_BUNDLE),
     ...flattenCatalogue(SIMULATOR_BUNDLE),
     ...flattenCatalogue(SIMULATOR_ADMIN_BUNDLE),

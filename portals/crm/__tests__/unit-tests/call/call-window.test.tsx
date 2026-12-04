@@ -34,6 +34,8 @@ const SETUP: CallSetup = {
   recording_enabled: true,
   live_transcription: true,
   can_configure: false,
+  provider: null,
+  providers: [],
 };
 const setupMock = (over: Partial<CallSetup> = {}): MockedResponse => ({
   request: { query: CRM_CALL_SETUP },
@@ -127,7 +129,7 @@ describe('call window — before the call', () => {
     fireEvent.click(screen.getByRole('button', { name: 'open Asha Rao' }));
 
     const notice = await screen.findByTestId('twilio-setup-notice');
-    expect(within(notice).getByText('Twilio is not configured')).toBeInTheDocument();
+    expect(within(notice).getByText('Twilio is not set up')).toBeInTheDocument();
     expect(within(notice).getByText('Missing: Account SID, Phone Number, other_field')).toBeInTheDocument();
     expect(within(notice).getByText('Ask a Tech portal administrator to configure Twilio.')).toBeInTheDocument();
     expect(screen.getByText('No Number Configured')).toBeInTheDocument();
@@ -377,6 +379,8 @@ describe('call window — after a reload', () => {
           answered_at: new Date(Date.now() - 65_000).toISOString(),
           muted: true,
           on_hold: false,
+          // A call logged before carriers were recorded.
+          call_provider: null,
           transcript_segments: [{ seq: 1, speaker: 'LEAD', text: 'Hello again', confidence: null, at: null }],
         }),
         setupMock(),

@@ -6,7 +6,7 @@ import {
   signupStepIndex,
   type SignupStep,
 } from '@duncit/utils';
-import StepProgressBar from '../../components/StepProgressBar';
+import { StepProgressBar } from '@duncit/earn';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {

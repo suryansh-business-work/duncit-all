@@ -30,6 +30,7 @@ export type NavTarget =
         | 'LeadQualitySettings'
         | 'DynamicFields'
         | 'WhatsAppGenerator'
+        | 'WaGroups'
         | 'EmailTemplates'
         | 'EmailTemplateSettings';
     }
@@ -147,6 +148,12 @@ export const CRM_NAV: readonly NavItem[] = [
         labelKey: 'shell.nav.whatsappLeadGenerator',
         icon: WHATSAPP,
         target: { type: 'screen', screen: 'WhatsAppGenerator' },
+      },
+      {
+        key: 'whatsappGroups',
+        labelKey: 'shell.nav.whatsappGroups',
+        icon: WHATSAPP,
+        target: { type: 'screen', screen: 'WaGroups' },
       },
       {
         key: 'emailVerifier',

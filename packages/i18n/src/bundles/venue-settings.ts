@@ -56,16 +56,19 @@ export const VENUE_SETTINGS_BUNDLE: NestedCatalogue = {
     // Shared by the Partners console, mWeb, the app and the Venues console.
     offers: {
       title: 'Booking offers & minimum spend',
-      intro:
-        'How hosts book your venue: the fewest guests an offer may be for, how long you and the host each have to answer an offer or a counter before it expires, and the least each booking must bring you. Leave guests or hours at 0 to use Duncit’s default.',
+      intro: 'How hosts book your venue. Leave a number at 0 to use Duncit’s default.',
       minSpend: 'Minimum spend per booking (₹)',
-      minSpendHint:
-        'The least one booking’s offer must come to: the rate times your minimum guests, times the hours, or the flat price. A host cannot send an offer below it. 0 means no minimum.',
+      minSpendHint: 'The least one booking must bring you. 0 means no minimum.',
+      // The ⓘ beside Minimum spend: the longer explanation.
+      minSpendInfo:
+        'A host’s offer must reach this amount: your rate times your minimum guests and hours, or your flat price. Create Pod does not let a host send an offer below it.',
       minSpendInvalid: 'Enter an amount from 0 to {max}',
       // The switch that lets hosts ask for the venue free (offer model FREE) on Create Pod.
       freeBooking: 'Your venue is open for free venue booking for initiatives',
-      freeBookingHint:
-        'Hosts can then pick Free as their offer to you on Create Pod. A free booking is ₹0: no venue charges, no Duncit commission and no earnings, and the pod is free for its guests. You still accept or decline each request.',
+      freeBookingHint: 'Hosts can book your venue free for community initiatives.',
+      // The ⓘ beside the free booking switch.
+      freeBookingInfo:
+        'Hosts can then pick Free as their offer on Create Pod. A free booking is ₹0: no venue charges, no Duncit commission and no earnings, and the pod is free for its guests. You still accept or decline each request.',
       freeBookingOn: 'On',
       freeBookingOff: 'Off',
       minGuests: 'Minimum guests',

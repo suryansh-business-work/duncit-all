@@ -92,7 +92,8 @@ export function useModelTest(model: string, language: string, recording: Recordi
         return true;
       } catch (error) {
         if (signal.aborted) return false;
-        if (error instanceof LiveError && error.busy) {
+        // Waiting is only worth it while somebody still speaks: once they stopped, the test ends instead of waiting on.
+        if (error instanceof LiveError && error.busy && !recording.ended) {
           show({ state: 'WAITING' });
           await wait(BUSY_MS);
           return true;

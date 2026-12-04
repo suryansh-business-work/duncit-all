@@ -1,34 +1,27 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import {
-  Alert,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  MenuItem,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, Stack } from '@mui/material';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import { DuncitButton } from '@duncit/buttons';
 import {
   CRM_CALL_PROMPTS,
   CRM_CALL_FROM_NUMBER,
+  CRM_CALL_SETUP,
   START_CRM_AI_CALL,
+  type CallSetup,
   type CrmCallPrompt,
   type CrmAiCallResult,
 } from '../../api/call.gql';
 import { useCallSocket } from '../../hooks/useCallSocket';
 import { useCallReconcile } from '../../hooks/useCallReconcile';
 import { isTerminalCallStatus, type CallStatus } from '../../lib/callSocket';
-import { CRM_AI_CALL_VOICES, crmAiCallVoiceLabel, parseApiError } from '@duncit/utils';
+import { crmNotConfiguredProvider, crmPickCallProvider, crmProviderRealtimeAi, crmProviderSetup, parseApiError, type CrmCallProvider } from '@duncit/utils';
 import { callStatusView } from './callStatusView';
 import CallStage from './CallStage';
+import AiCallFields, { type AiCallChoice } from './AiCallFields';
 import { useTranslation } from '@duncit/shell';
 import type { CallLead } from '../call-window/callSession.types';
-import TwilioSetupNotice from '../call-window/TwilioSetupNotice';
+import ProviderSetupNotice from '../call-window/ProviderSetupNotice';
 
 export type AiCallLead = CallLead;
 
@@ -38,19 +31,22 @@ interface Props {
   onClose: () => void;
 }
 
+const EMPTY_CHOICE: AiCallChoice = { promptId: '', provider: null, voice: '', aiModel: '' };
+
 /**
- * "AI Call" — the agent picks a Static Content prompt; the server places a
- * Servam-driven AI call to the customer. Live call status streams back over the
- * socket so the dialog reflects RINGING → IN_PROGRESS → call over in real time.
+ * "AI Call" — the agent picks a Static Content prompt (and, optionally, the
+ * carrier, voice and AI model); the server places an AI call to the customer:
+ * real time through Vobiz, turn by turn through Twilio. Live call status
+ * streams back over the socket so the dialog reflects RINGING → IN_PROGRESS →
+ * call over in real time.
  */
 export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [promptId, setPromptId] = useState('');
-  const [voice, setVoice] = useState('');
+  const [choice, setChoice] = useState<AiCallChoice>(EMPTY_CHOICE);
   const [logId, setLogId] = useState<string | null>(null);
   const [status, setStatus] = useState<CallStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [notConfigured, setNotConfigured] = useState(false);
+  const [notConfigured, setNotConfigured] = useState<CrmCallProvider | null>(null);
 
   const { data, loading } = useQuery<{ crmCallPrompts: CrmCallPrompt[] }>(CRM_CALL_PROMPTS, {
     variables: { filter: { is_active: true } },
@@ -62,7 +58,11 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
     skip: !open,
     fetchPolicy: 'cache-first',
   });
-  const fromNumber = fromData?.crmCallFromNumber ?? '';
+  const { data: setupData } = useQuery<{ crmCallSetup: CallSetup }>(CRM_CALL_SETUP, { skip: !open, fetchPolicy: 'cache-and-network' });
+  const setup = setupData?.crmCallSetup;
+  const provider = crmPickCallProvider(setup, choice.provider);
+  const realtime = crmProviderRealtimeAi(setup, provider);
+  const fromNumber = crmProviderSetup(setup, provider)?.from_number ?? fromData?.crmCallFromNumber ?? '';
 
   const [start, { loading: starting }] = useMutation<{ startCrmAiCall: CrmAiCallResult }>(START_CRM_AI_CALL);
 
@@ -72,12 +72,11 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
   useCallReconcile(status && isTerminalCallStatus(status) ? null : logId, setStatus);
 
   const reset = () => {
-    setPromptId('');
-    setVoice('');
+    setChoice(EMPTY_CHOICE);
     setLogId(null);
     setStatus(null);
     setError(null);
-    setNotConfigured(false);
+    setNotConfigured(null);
   };
 
   const handleClose = () => {
@@ -86,7 +85,7 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
   };
 
   const placeCall = async () => {
-    if (!lead || !promptId) return;
+    if (!lead || !choice.promptId) return;
     setError(null);
     try {
       const res = await start({
@@ -94,14 +93,17 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
           entity_type: lead.entityType,
           id: lead.entityId,
           contact_number: lead.to,
-          prompt_id: promptId,
-          voice: voice || null,
+          prompt_id: choice.promptId,
+          voice: choice.voice || null,
           contact_name: lead.contactName ?? null,
+          // Omitted = the server's default carrier and model.
+          ...(provider ? { provider } : {}),
+          ...(choice.aiModel ? { ai_model: choice.aiModel } : {}),
         },
       });
       const payload = res.data?.startCrmAiCall;
       if (!payload?.ok) {
-        setNotConfigured(payload?.code === 'TWILIO_NOT_CONFIGURED');
+        setNotConfigured(crmNotConfiguredProvider(payload?.code));
         setError(payload?.message ?? t('crm.call.callFailed'));
         return;
       }
@@ -118,16 +120,14 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle>
-        <Stack direction="row" spacing={1} sx={{
-          alignItems: "center"
-        }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <SmartToyIcon color="primary" />
           <span>{t('crm.aiCall.title', { vars: { name: lead?.displayName ?? '' } })}</span>
         </Stack>
       </DialogTitle>
       <DialogContent>
         <Stack spacing={1.5} sx={{ mt: 0.5 }}>
-          {notConfigured ? <TwilioSetupNotice /> : error && <Alert severity="error">{error}</Alert>}
+          {notConfigured ? <ProviderSetupNotice provider={notConfigured} /> : error && <Alert severity="error">{error}</Alert>}
           {placed ? (
             <CallStage
               fromNumber={fromNumber}
@@ -138,52 +138,21 @@ export default function AiCallDialog({ open, lead, onClose }: Readonly<Props>) {
               ai
             />
           ) : (
-            <>
-              <Typography variant="body2" sx={{
-                color: "text.secondary"
-              }}>
-                {t('crm.aiCall.intro')}
-              </Typography>
-              <TextField
-                select
-                size="small"
-                label={t('crm.components.staticContentPrompt')}
-                value={promptId}
-                onChange={(e) => setPromptId(e.target.value)}
-                disabled={loading}
-                helperText={!loading && prompts.length === 0 ? t('crm.aiCall.noPrompts') : ' '}
-                fullWidth
-              >
-                {prompts.map((p) => (
-                  <MenuItem key={p.id} value={p.id}>
-                    {p.name}
-                    {p.language && p.language !== 'auto' ? ` · ${p.language}` : ''}
-                  </MenuItem>
-                ))}
-              </TextField>
-              <TextField
-                select
-                size="small"
-                label={t('crm.components.servamVoice')}
-                value={voice}
-                onChange={(e) => setVoice(e.target.value)}
-                helperText={t('crm.components.voiceTheAiAgentSpeaksIn')}
-                fullWidth
-              >
-                {CRM_AI_CALL_VOICES.map((v) => (
-                  <MenuItem key={v.value || 'default'} value={v.value}>
-                    {crmAiCallVoiceLabel(v, t)}
-                  </MenuItem>
-                ))}
-              </TextField>
-            </>
+            <AiCallFields
+              prompts={prompts}
+              loadingPrompts={loading}
+              setup={setup}
+              realtime={realtime}
+              value={{ ...choice, provider }}
+              onChange={setChoice}
+            />
           )}
         </Stack>
       </DialogContent>
       <DialogActions>
         <DuncitButton onClick={handleClose}>{ended ? t('shell.common.close') : t('shell.common.cancel')}</DuncitButton>
         {!placed && (
-          <DuncitButton variant="contained" onClick={placeCall} disabled={!promptId || starting}>
+          <DuncitButton variant="contained" onClick={placeCall} disabled={!choice.promptId || starting}>
             {starting ? t('crm.aiCall.placing') : t('crm.aiCall.start')}
           </DuncitButton>
         )}

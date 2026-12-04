@@ -23,7 +23,12 @@ interface Props {
   /** False on the current month — past months hold nothing to edit. */
   canGoPrev: boolean;
   modelLabel: string | null;
-  pricing: SavedPricing;
+  /** null: the month without prices — bookings, blocked dates and holidays only
+   * (Venue Options › Calendar). */
+  pricing: SavedPricing | null;
+  /** The heading and the line under the grid; the pricing calendar's own by default. */
+  title?: string;
+  hint?: string;
   days: ReadonlyMap<string, BookingDay>;
   blocked: ReadonlySet<string>;
   holidays: ReadonlySet<string>;
@@ -52,6 +57,7 @@ export function PricingCalendarCard(props: Readonly<Props>) {
     closed: t('availability.pricingModule.calendar.closed'),
   };
   const detailOf = (dayKey: string): string | null => {
+    if (!pricing) return null;
     if (isSlotModel(pricing)) {
       const count = days.get(dayKey)?.slots.length ?? 0;
       return count > 0
@@ -64,7 +70,7 @@ export function PricingCalendarCard(props: Readonly<Props>) {
 
   return (
     <SurfaceCard testID="pricing-calendar" gap={12} padding={12}>
-      <SectionHeader title={t('availability.pricingModule.calendar.title')} />
+      <SectionHeader title={props.title ?? t('availability.pricingModule.calendar.title')} />
       {modelLabel ? (
         <Text testID="pricing-calendar-model" fontSize={13} color="$muted">
           {t('availability.pricingModule.calendar.modelLine', { vars: { model: modelLabel } })}
@@ -126,6 +132,11 @@ export function PricingCalendarCard(props: Readonly<Props>) {
           );
         })}
       </YStack>
+      {props.hint ? (
+        <Text testID="pricing-calendar-hint" fontSize={12} color="$muted">
+          {props.hint}
+        </Text>
+      ) : null}
     </SurfaceCard>
   );
 }

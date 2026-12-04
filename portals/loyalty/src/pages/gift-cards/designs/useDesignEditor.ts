@@ -48,7 +48,7 @@ export function useDesignEditor(id: string | null) {
       }
       const res = await create({ variables: { input } });
       notifySuccess(t('loyalty.designs.created'));
-      const newId = res.data?.createGiftCardDesign.id;
+      const newId = res.data?.createGiftCardDesign?.id;
       if (newId) navigate(`/gift-cards/designs/${newId}`, { replace: true });
     } catch (e) {
       setFormError(messageOf(e, t('loyalty.designs.saveError')));

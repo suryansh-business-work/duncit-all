@@ -16,7 +16,7 @@ jest.mock('@/hooks/useBranding', () => ({
   useBranding: () => ({ data: { branding: { home_header_tagline: 'It All Starts Here!' } } }),
 }));
 jest.mock('@/hooks/useLocations', () => ({
-  useLocations: () => ({ cityLabel: 'Mumbai', countryCode: 'IN' }),
+  useLocations: () => ({ cityLabel: 'Mumbai', countryCode: 'IN', locations: [], selectedId: '' }),
 }));
 
 // Children are unit-tested on their own; here we just assert composition.
@@ -82,11 +82,15 @@ describe('AppHeader', () => {
     expect(screen.queryByTestId('header-studio-badge')).toBeNull();
   });
 
-  it('greets with the branding tagline on Home and keeps the search icon beside the bell', () => {
+  it('leads Home with the brand hero: no greeting, no header search (Home has its own search bar), and the city pill opens the picker', () => {
     renderWithProviders(<AppHeader home />);
-    expect(screen.getByTestId('header-greeting-title')).toHaveTextContent('It All Starts Here!');
-    fireEvent.press(screen.getByTestId('header-search'));
-    expect(mockNavigate).toHaveBeenCalledWith('Search');
+    expect(screen.getByTestId('home-hero')).toBeOnTheScreen();
+    expect(screen.queryByTestId('header-greeting-title')).toBeNull();
+    expect(screen.queryByTestId('header-search')).toBeNull();
+    fireEvent.press(screen.getByTestId('header-location'));
+    expect(screen.getByTestId('location-dialog')).toBeOnTheScreen();
+    fireEvent(screen.getByTestId('location-dialog'), 'touchEnd');
+    expect(screen.queryByTestId('location-dialog')).toBeNull();
   });
 
   it('shows the tappable location in User mode and opens the picker on press', () => {
@@ -104,17 +108,17 @@ describe('AppHeader', () => {
     expect(screen.queryByTestId('location-dialog')).toBeNull();
   });
 
-  it('shows the studio badge, closes via backdrop, and switches mode back to User', () => {
+  it('shows the studio badge in its own words, and it opens that Studio — the screen the menu’s Studio entry opens', () => {
     useStudioModeStore.setState({ mode: 'HOST' });
     renderWithProviders(<AppHeader />);
-    expect(screen.getByTestId('header-studio-badge')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('header-studio-badge'));
-    fireEvent.press(screen.getByTestId('studio-switch-backdrop'));
-    // Reopen and switch back to User.
-    fireEvent.press(screen.getByTestId('header-studio-badge'));
-    fireEvent.press(screen.getByTestId('studio-switch-USER'));
-    fireEvent.press(screen.getByTestId('studio-switch-confirm'));
-    expect(screen.queryByTestId('header-studio-badge')).toBeNull();
+    const badge = screen.getByTestId('header-studio-badge');
+    // The icon's glyph sits before the words, so the match is a part of the text.
+    expect(badge).toHaveTextContent('Host Studio', { exact: false });
+    fireEvent.press(badge);
+    expect(mockNavigate).toHaveBeenCalledWith('HostOptions');
+    // Roles are switched on the Studio screen or from the menu, not from the header.
+    expect(screen.queryByTestId('studio-switch-backdrop')).toBeNull();
+    expect(useStudioModeStore.getState().mode).toBe('HOST');
   });
 
   it('falls back to a plain logout button in minimal (survey) mode', () => {
@@ -138,12 +142,35 @@ describe('AppHeader', () => {
   it('hides the search icon in minimal mode', () => {
     renderWithProviders(<AppHeader minimal />);
     expect(screen.queryByTestId('header-search')).toBeNull();
+    expect(screen.queryByTestId('header-studio-search')).toBeNull();
   });
 
-  it('hides search but keeps the location switcher in a studio mode', () => {
+  it('keeps pod search, not Studio search, in User mode', () => {
+    renderWithProviders(<AppHeader />);
+    expect(screen.getByTestId('header-search')).toBeOnTheScreen();
+    expect(screen.queryByTestId('header-studio-search')).toBeNull();
+  });
+
+  it("searches the Studio in a studio mode: that studio's Options with its search focused", () => {
+    useStudioModeStore.setState({ mode: 'HOST' });
+    renderWithProviders(<AppHeader />);
+    const search = screen.getByTestId('header-studio-search');
+    expect(search).toHaveProp('aria-label', 'Search every studio’s options');
+    fireEvent.press(search);
+    expect(mockNavigate).toHaveBeenCalledWith('HostOptions', { search: '1' });
+  });
+
+  it('offers no Studio search on the minimal survey header, whatever studio is remembered', () => {
+    useStudioModeStore.setState({ mode: 'HOST' });
+    renderWithProviders(<AppHeader minimal />);
+    expect(screen.queryByTestId('header-studio-search')).toBeNull();
+  });
+
+  it('swaps pod search for Studio search but keeps the location switcher in a studio mode', () => {
     useStudioModeStore.setState({ mode: 'HOST' });
     renderWithProviders(<AppHeader />);
     expect(screen.queryByTestId('header-search')).toBeNull();
+    expect(screen.getByTestId('header-studio-search')).toBeOnTheScreen();
     expect(screen.getByTestId('header-studio-badge')).toBeOnTheScreen();
     expect(screen.getByTestId('header-location')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('header-location'));

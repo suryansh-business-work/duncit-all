@@ -16,7 +16,10 @@ vi.mock('../HeaderDeliveryAddress', () => ({
   default: (p: { signedIn: boolean }) => <span data-testid="delivery" data-signed={String(p.signedIn)} />,
 }));
 
-const Where = () => <div data-testid="where">{useLocation().pathname}</div>;
+const Where = () => {
+  const { pathname, search } = useLocation();
+  return <div data-testid="where">{`${pathname}${search}`}</div>;
+};
 const inRouter = (ui: React.ReactNode) =>
   render(
     <MemoryRouter initialEntries={['/start']}>
@@ -50,7 +53,7 @@ describe('HeaderGreeting', () => {
 
 describe('HeaderLeading', () => {
   const lead = (props: Partial<Parameters<typeof HeaderLeading>[0]> = {}) => {
-    const handlers = { onOpenStudioSwitch: vi.fn(), onOpenLocation: vi.fn() };
+    const handlers = { onOpenStudio: vi.fn(), onOpenLocation: vi.fn() };
     render(<HeaderLeading minimal={false} studio="USER" placeReady {...handlers} {...props} />);
     return handlers;
   };
@@ -69,7 +72,7 @@ describe('HeaderLeading', () => {
   it('shows the studio badge in a partner studio and opens the switcher from it', () => {
     const handlers = lead({ studio: 'HOST' as never, selectedLocationName: 'Pune' });
     fireEvent.click(screen.getByTestId('header-studio-badge'));
-    expect(handlers.onOpenStudioSwitch).toHaveBeenCalledTimes(1);
+    expect(handlers.onOpenStudio).toHaveBeenCalledTimes(1);
   });
 
   it('leaves the city pill out where a pod is created, keeping the studio badge', () => {
@@ -77,7 +80,7 @@ describe('HeaderLeading', () => {
     expect(screen.queryByTestId('header-location')).not.toBeInTheDocument();
     expect(screen.queryByText('Pune')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('header-studio-badge'));
-    expect(handlers.onOpenStudioSwitch).toHaveBeenCalledTimes(1);
+    expect(handlers.onOpenStudio).toHaveBeenCalledTimes(1);
   });
 
   it('swaps the city pill for the delivery address on the Pod Shop, passing the sign-in state', () => {
@@ -118,13 +121,36 @@ describe('HeaderQuickActions', () => {
     actions({ me: null });
     expect(screen.getByTestId('account-button')).toBeInTheDocument();
   });
+
+  it('searches the Studio in a partner studio', () => {
+    actions({ showSearch: false, studioSearchPath: '/venues/options' });
+    expect(screen.queryByTestId('header-search-button')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('header-studio-search-button'));
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/options?search=1');
+  });
+
+  it('keeps pod search in the user studio even when a studio path is known', () => {
+    actions({ studioSearchPath: '/host/options' });
+    expect(screen.getByTestId('header-search-button')).toBeInTheDocument();
+    expect(screen.queryByTestId('header-studio-search-button')).not.toBeInTheDocument();
+  });
 });
 
 describe('HeaderSearchButton', () => {
   it('opens the search page', () => {
     inRouter(<HeaderSearchButton locationId="l" zoneName="z" />);
-    fireEvent.click(screen.getByTestId('header-search-button'));
-    expect(screen.getByTestId('where')).toHaveTextContent('/search');
+    const button = screen.getByTestId('header-search-button');
+    expect(button).toHaveAccessibleName(fallbackT('mweb.common.search'));
+    fireEvent.click(button);
+    expect(screen.getByTestId('where').textContent).toBe('/search');
+  });
+
+  it("in a studio, opens that studio's Options page with its search focused", () => {
+    inRouter(<HeaderSearchButton locationId="l" zoneName="z" studioPath="/host/options" />);
+    const button = screen.getByTestId('header-studio-search-button');
+    expect(button).toHaveAccessibleName('Search every studio’s options');
+    fireEvent.click(button);
+    expect(screen.getByTestId('where').textContent).toBe('/host/options?search=1');
   });
 });
 

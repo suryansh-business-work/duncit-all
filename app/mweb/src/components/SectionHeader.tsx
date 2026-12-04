@@ -1,5 +1,5 @@
-import { Stack, Typography } from '@mui/material';
-import { DuncitButton } from '@duncit/buttons';
+import { ButtonBase, Stack, Typography } from '@mui/material';
+import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 
 interface Props {
   title: string;
@@ -13,9 +13,9 @@ interface Props {
 }
 
 /**
- * A section's title row: the title on the left, an optional accent "See all"
- * on the right. One look for every rail and list on every page. Native twin:
- * components/SectionHeader.
+ * A section's title row (the Home design standard): a bold title on the left,
+ * an accent "See all ›" on the right with a 44px tap target. One look for
+ * every rail and list on every page. Native twin: components/SectionHeader.
  */
 export default function SectionHeader({
   title,
@@ -25,20 +25,38 @@ export default function SectionHeader({
   actionTestId,
 }: Readonly<Props>) {
   return (
-    <Stack data-testid={testId} direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
-      <Typography data-testid={`${testId}-title`} component="h2" sx={{ fontSize: '1.05rem', fontWeight: 600, minWidth: 0 }} noWrap>
+    <Stack
+      data-testid={testId}
+      direction="row"
+      sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1, minHeight: 28 }}
+    >
+      <Typography
+        data-testid={`${testId}-title`}
+        component="h2"
+        noWrap
+        sx={{ fontSize: '1.1875rem', fontWeight: 700, letterSpacing: '-0.01em', minWidth: 0 }}
+      >
         {title}
       </Typography>
       {actionLabel && onAction ? (
-        <DuncitButton
+        <ButtonBase
           data-testid={actionTestId ?? `${testId}-action`}
-          size="small"
-          color="secondary"
           onClick={onAction}
-          sx={{ flexShrink: 0, px: 1, minHeight: 32 }}
+          sx={(theme) => ({
+            flexShrink: 0,
+            minHeight: 44,
+            px: 0.5,
+            gap: 0.25,
+            borderRadius: 1,
+            color: 'accent.main',
+            fontSize: 14,
+            fontWeight: 600,
+            '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 2 },
+          })}
         >
           {actionLabel}
-        </DuncitButton>
+          <ChevronRightRoundedIcon aria-hidden sx={{ fontSize: 18 }} />
+        </ButtonBase>
       ) : null}
     </Stack>
   );

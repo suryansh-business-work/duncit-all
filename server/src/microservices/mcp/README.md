@@ -95,7 +95,7 @@ Gemini expect from a remote MCP server. Discovery: `/.well-known/oauth-protected
 |---|---|
 | `mcp_reason` | Why the call is made (3–500 chars). **Required** for anything that writes. Saved in the activity log. |
 | `mcp_guard` | `block` (default from Settings) refuses arguments that look like injected instructions; `warn` lets them through and flags them. |
-| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do, content take-downs, account health, venue and brand switches): must be `true`, after the person agreed. |
+| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do, content take-downs, account health, venue, host and brand switches, a denied approval, pod challenge moves, results and notices, a payment deduction claim, and switching every mail or WhatsApp preference at once): must be `true`, after the person agreed. Member checkout (Razorpay orders, payment verification, dummy checkout, payment failure reports) is no tool on any connector, staff ones included: `denylist.ts` refuses every operation `APP_PERSON_ONLY` files under `PAYMENT_SHEET_REASON`. |
 
 ## Validation — a tool is held to its form's rules
 
@@ -366,7 +366,7 @@ needing `mcp_confirm` — `ai_set_open_ai_default_model`, `ai_set_open_ai_model_
 | --- | --- | --- |
 | `ai_open_ai_model_catalog` | `openAiModelCatalog` | Each kind's default and what it runs on now, the cost marks, when models and prices were last read and which source failed. Reads OpenAI again first when the list is older than an hour. |
 | `ai_open_ai_models_table` | `openAiModelsTable` | Every model the key can call, with switch, efforts, live USD price, warnings, shutdown date and replacement. |
-| `ai_open_ai_model_options` | `openAiModelOptions` | What a picker of one kind offers, and the default it starts on. Also on `intel` and `tech`, whose screens use the shared picker (`packages/shell/src/ai-models`). |
+| `ai_open_ai_model_options` | `openAiModelOptions` | What a picker of one kind offers, and the default it starts on. Also on `intel` and `tech`, whose screens use the shared picker (`packages/shell/src/ai-models`), and on `crm`, whose AI Call dialog picks a chat model. |
 | `ai_sync_open_ai_models` | `syncOpenAiModels` | Outward: reads OpenAI and the public price sources. Switches, efforts and defaults never change. |
 | `ai_set_open_ai_default_model`, `ai_set_open_ai_model_enabled`, `ai_set_open_ai_model_effort` | same names | Confirmed: they change what every AI feature runs on and what OpenAI bills. SUPER_ADMIN and TECH_MANAGER, checked by the resolver. |
 | `ai_update_open_ai_model_limits` | `updateOpenAiModelLimits` | When a model counts as high cost and how early a shutdown is warned about. |
@@ -577,7 +577,7 @@ Real browsers on real Duncit applications. Category `simulator`; its tool names 
 
 | Work | Tools |
 |---|---|
-| Find | `simulator_my_access`, `simulator_applications`, `simulator_environments`, `simulator_devices`, `simulator_accounts` |
+| Find | `simulator_my_access`, `simulator_applications`, `simulator_environments`, `simulator_devices`, `simulator_accounts`, `simulator_add_account_link` (a Tech portal link where a person saves an account the vault lacks) |
 | Session | `simulator_create_session`, `simulator_authenticate_session`, `simulator_human_takeover`, `simulator_resume_automation`, `simulator_close_session` |
 | Look and act | `simulator_snapshot`, `simulator_screenshot` (curated, an image), `simulator_run_steps` (navigate, click, fill, select, press, scroll, swipe, wait, rotate, upload, assert; up to 40 steps a call) |
 | Scenarios | `simulator_validate_scenario`, `simulator_create_scenario`, `simulator_execute_scenario`, `simulator_execution`, `simulator_cancel_execution` |
@@ -586,7 +586,51 @@ Real browsers on real Duncit applications. Category `simulator`; its tool names 
 | Publish | `simulator_create_publication`, `simulator_publish_readiness`, `simulator_submit_publication`, `simulator_publish_video` (only after a person approved it) |
 | Audit | `simulator_logs_table`, `simulator_session_timeline`, `simulator_verify_logs` |
 
-Accounts are used by id: the vault's writes are filed under no category, no tool takes a password or a code, and a step cannot type into such a field. Approvals, privacy reviews, access and the emergency stop are a person's (`denylist.ts`). An AI never holds the permissions in `HUMAN_ONLY_PERMISSIONS`.
+Accounts are used by id: the vault's writes are filed under no category, no tool takes a password or a code (a missing account is saved by a person through the link `simulator_add_account_link` gives), and a step cannot type into such a field. Approvals, privacy reviews, access and the emergency stop are a person's (`denylist.ts`). An AI never holds the permissions in `HUMAN_ONLY_PERMISSIONS`.
+
+### OpenWA — the WhatsApp gateway (`/openwa/mcp`, and `tech`; registry-generated + derived)
+
+Every capability of the OpenWA gateway (`open-wa-server.duncit.com`, vendored at `portals/crm/open-wa-server`) Duncit runs, one tool each. Category `openwa` (self-named, `naming.ts`). The connector needs `TECH_MANAGER` (`endpoints.ts`); who may read, write and remove is set per role in Tech › OpenWA › Settings, Super Admin always, and the server checks it on every call (`modules/platform/openwa/openwa.access.ts`).
+
+- **The registry** (`modules/platform/openwa/capabilities/openwa-capabilities.json`) lists all 207 gateway operations (OpenWA 0.33.0) with a decision. IMPLEMENTED (135) becomes an `openwa_*` tool, EXISTING (15) is already a `crm_wa_*` tool, and EXCLUDED (57) carries a reason: SECURITY, PERSON_ONLY, COMMUNICATIONS_PORTAL, DUNCIT_SAFETY, INTERNAL, MANAGED_BY_DUNCIT or IRREVERSIBLE. `node scripts/openwa-capabilities.mjs` (CI, shared-gates) fails when the gateway gains an operation nobody assessed; `--write` refreshes method, path and input from the gateway's `openapi.json` and keeps the decisions.
+- **Generated tools** (`tools/openwa/capability.tools.ts`): one per runnable capability. The schema is the gateway's own, with `account_id` instead of the session, chat ids normalised, no base64 and https-only URLs. Risk is the capability's access, writes need `mcp_confirm`, and `outward` marks what reaches people. Each runs through `openwaRead` / `openwaWrite`, which are denylisted as tools, so no tool takes an operation by name and nothing outside the registry can run. The server checks the seat, the account, the chat (blocked chats, group allowlist), consent (opted out, `do_not_campaign`, privacy ids), pace (writes per minute and hour, sends per account per day) and the engine. Every run goes into the OpenWA audit log with the AI's `mcp_reason` (`ToolContext.reason`).
+- **Typed reads** (derived): `openwa_chat_history` and `openwa_group_chat_history` (LIVE / CACHED / AUTO, with sender, quotes, mentions, reactions, media and delivery status), `openwa_accounts`, `openwa_events` (the signed webhook deliveries, deduplicated), `openwa_diagnostics`, `openwa_analytics`, `openwa_audit_log` and `openwa_settings`. The confirmed writes are `openwa_update_settings`, `openwa_ensure_webhooks` and `openwa_run_live_checks` (`risk.ts`).
+- **Registry tools** (`tools/openwa/registry.tools.ts`): `openwa_capabilities`, `openwa_coverage`, `openwa_gaps` and `openwa_unsupported`, paged views of `openwaCoverage` (itself denylisted: one call returns every row).
+- **Evidence**: every answer carries `verification` (VERIFIED, PARTIALLY_VERIFIED, UNVERIFIED, UNSUPPORTED, NO_DATA), `source`, `synced_at`, `scope`, `capability`, `page`, `error` and `reasons`. UNVERIFIED is never an empty answer. Secrets and inline media are taken out (`openwa.redact.ts`).
+- **Not offered**: gateway auth and API keys, session config and proxies, logging out or deleting a session, webhooks (Duncit manages its own), templates and bulk sends (Communications Portal, CRM broadcasts), automation writes, plugins and infrastructure writes. `openwa_unsupported` lists them with the reason.
+
+### Club WhatsApp automation (`clubs` category; derived from GraphQL)
+
+Event-driven: a club's WhatsApp groups hear of a happening (a member joined, a booking confirmed after payment, a backout, a cancellation…) after a batching window, never more often than the group's minimum interval, and never the same list twice. Groups are named by JID and the linked account; OpenWA posts to groups, AiSensy cannot (a club set to AiSensy for groups is refused, never switched). Every tool checks on the server that the caller is a club writer (SUPER_ADMIN, CITY_ADMIN) or an admin of that club.
+
+| Work | Tools |
+|---|---|
+| Read | `clubs_club_whatsapp_settings`, `clubs_club_whatsapp_group_choices`, `clubs_club_whatsapp_preview` (real next pod and confirmed list), `clubs_club_whatsapp_automation_status` (pending, held-back repeats, failures, next eligible time per group), `clubs_club_whatsapp_communications` (the club's slice of the one WhatsApp communication log) |
+| Change (confirmed) | `clubs_save_club_whatsapp_settings`, `clubs_send_club_whatsapp_test` (posts a message marked [Test]), `clubs_announce_pod_on_whatsapp` (refuses the same text twice in a row) |
+| Recover | `clubs_retry_club_whatsapp_event` (a FAILED happening back in line) |
+| Stop (SUPER_ADMIN, confirmed) | `clubs_club_whatsapp_global_stop`, `clubs_set_club_whatsapp_global_stop` (events wait while stopped) |
+
+Attendee names follow each member's choice (`myAttendeeNameDisplay`): first name unless they chose full name or anonymous. No phone, email or payment detail is ever put into a group. Pod reminders (`POD_REMINDER`, off by default) are queued by the reminder sweep only for pods someone besides the hosts joined.
+
+### CRM WhatsApp groups (`crm` category; derived from GraphQL)
+
+Run a group from a linked Duncit number (OpenWA). CRM writers only (SUPER_ADMIN, CRM_MANAGER); every change needs `mcp_confirm: true`, happens on WhatsApp at once and is written to the gateway log with who asked. Numbers are checked before anything reaches WhatsApp; a disconnected account is refused with where to reconnect it.
+
+| Work | Tools |
+|---|---|
+| Read | `crm_wa_group_history` (latest 100 messages as the account sees them), `crm_wa_group_invite_link` (anyone with it can join) |
+| Change (confirmed) | `crm_wa_create_group`, `crm_wa_add_group_members`, `crm_wa_remove_group_members`, `crm_wa_promote_group_admins`, `crm_wa_demote_group_admins`, `crm_wa_rename_group`, `crm_wa_set_group_description`, `crm_wa_set_group_picture`, `crm_wa_reset_group_invite_link` |
+| Post (confirmed) | `crm_wa_post_to_group` (text or an https picture; recorded in the WhatsApp communication log as a GROUP message, MCP calls as source MCP) |
+
+Communities cannot be created: the gateway has no endpoint for it (a group only reports its parent community).
+
+Communications managers may run groups too (the Communications portal has the same screens). Every change, worked or refused, is kept in `wa_group_actions`.
+
+### WhatsApp activity (`communications` category; derived from GraphQL)
+
+`communications_whatsapp_activity` counts every WhatsApp message in a window (last 30 days by default, a year at most) across all four logs, read as they are: the communication log (club automation, CRM group posts, MCP, tests), CRM chats and broadcasts over OpenWA, AiSensy automatic scenarios and AiSensy marketing campaigns. It answers totals, by provider, by channel (CLUB_AUTOMATION, CRM_GROUP, CRM_CHAT, CRM_BROADCAST, TEST, AISENSY_SCENARIO, AISENSY_CAMPAIGN), group vs individual, a day at a time in the admin time zone, the top failure reasons, group actions (created, members added/removed, admins, renamed, described, picture, invite reset), the busiest groups and who sent most. Delivered and read are counted only where the provider reported them; a group message is never counted as delivered to a person. `communications_whatsapp_communications_table` and `communications_whatsapp_group_actions_table` page the two logs. Read by SUPER_ADMIN, COMMUNICATIONS_MANAGER, CRM_MANAGER and MARKETING_MANAGER.
+
+CRM calls (Communications › Calls) come from the `crmCallConsoleTypeDefs` module: `crmCallLogsTable` pages every CRM call with its carrier (TWILIO or VOBIZ; older logs read as Twilio), status, cost, billed seconds, hangup cause and signed recording link, optionally narrowed to one carrier; `crmCallStats` totals calls, answers, talk time and billed cost per carrier and averages the real-time AI agent's latency (speech-to-text, model first word, voice first sound, end-to-end and p95) over 1 to 366 days; `crmCallEvents` and `crmCallEventsTable` read each call's timeline (placed, status, webhook, stream, AI turn, recording, cost, control, error); `vobizAccount` and `vobizCallRecords` read the Vobiz balance, price tier and call records live from Vobiz and spend nothing; `refreshCrmCallCost` (a write) re-reads one Vobiz call's cost. Read by SUPER_ADMIN, COMMUNICATIONS_MANAGER and CRM_MANAGER, checked by the resolvers themselves.
 
 ### Video Generation (`/marketing/mcp`; derived from GraphQL)
 
@@ -706,6 +750,8 @@ which tool gives the value).
 | Tools | For | Needs a person |
 |---|---|---|
 | `tech_mobile_release_readiness` (hand-written, `tools/tech/mobile-release.tool.ts`) | One call: the newest production build of each application and platform, put through the release check for every place it could go. What can go out, and what stops the rest | No, reads |
+| `tech_runtime_health` (hand-written, `tools/tech/runtime-health.tools.ts`) | Tech › Runtime Health in one call: errors and crashes over the last hours, apps ranked by crashes, the pages and GraphQL operations failing most, and the latest deploys with their smoke result | No, reads |
+| `tech_runtime_error_details` (hand-written, `tools/tech/runtime-health.tools.ts`) | The latest 20 errors one app logged on one page: message, stack head, release and path. Never who hit them | No, reads |
 | `tech_mobile_apps`, `tech_mobile_app`, `tech_mobile_app_config`, `tech_mobile_distribution` | What each application is, what it depends on (names only, never values) and its private setup | No, reads |
 | `tech_release_preflight`, `tech_latest_release_preflight` | What a release would send and every check on it. Call one before any push and show it to the person | No, reads |
 | `tech_push_app_build_to_play_store`, `tech_push_app_build_to_app_store`, `tech_submit_latest_build_to_store` | Releases. Production needs `confirm` exactly as the preflight gave it; the same `idempotency_key` is the same release | `mcp_confirm` |

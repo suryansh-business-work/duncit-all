@@ -11,7 +11,9 @@ import HomeNearbySection from '../HomeNearbySection';
 import HomeRoute from '../HomeRoute';
 import PodCard from '../PodCard';
 import PodCardInfo from '../PodCardInfo';
+import PodCardRowInfo from '../PodCardRowInfo';
 import { fallbackT } from '../../../i18n/fallback';
+import { formatDateTime } from '../../../utils/dateFormat';
 
 const h = vi.hoisted(() => ({ waitlisted: false, openPod: vi.fn() }));
 
@@ -139,20 +141,35 @@ describe('PodCard', () => {
     expect(screen.getByTestId('pod-card-DUN-1')).toHaveAttribute('aria-label', expect.stringContaining('—'));
   });
 
-  it('offers a save button that toggles and says whether the pod is saved', () => {
-    const onToggleSave = vi.fn();
-    const { unmount } = wrap(<PodCard pod={pod()} onOpen={vi.fn()} saved={false} onToggleSave={onToggleSave} />);
-    fireEvent.click(screen.getByRole('button', { name: fallbackT('mweb.home.savePod') }));
-    expect(onToggleSave).toHaveBeenCalledTimes(1);
+  it('carries no save button in either layout — saving is on the pod details page', () => {
+    const { unmount } = wrap(<PodCard pod={pod()} onOpen={vi.fn()} />);
+    expect(screen.getAllByRole('button')).toEqual([screen.getByTestId('pod-card-DUN-1')]);
     unmount();
-    wrap(<PodCard pod={pod()} onOpen={vi.fn()} saved onToggleSave={onToggleSave} />);
-    expect(screen.getByRole('button', { name: fallbackT('mweb.home.savedPod') })).toBeInTheDocument();
+    wrap(<PodCard pod={pod()} layout="row" onOpen={vi.fn()} />);
+    expect(screen.getAllByRole('button')).toEqual([screen.getByTestId('pod-card-DUN-1')]);
   });
 
-  it('has no save button when the surface passes none, and opens with Enter or Space', () => {
+  it('shows the whole date on a stacked card, over its photo', () => {
+    wrap(<PodCard pod={pod()} categoryLabel="Art" onOpen={vi.fn()} />);
+    const photo = screen.getByTestId('pod-card-DUN-1-photo');
+    expect(photo).toHaveTextContent(formatDateTime('2099-08-23T09:00:00.000Z'));
+    expect(photo).toHaveTextContent('Art');
+  });
+
+  it('gives a row card the whole date as a line beside the photo, which carries only the category', () => {
+    wrap(<PodCard pod={pod()} layout="row" categoryLabel="Art" hostName="Nayela" onOpen={vi.fn()} />);
+    const full = formatDateTime('2099-08-23T09:00:00.000Z');
+    expect(screen.getByTestId('pod-card-DUN-1-date')).toHaveTextContent(full);
+    expect(screen.getByTestId('pod-card-DUN-1-photo')).toHaveTextContent(/^Art$/);
+    expect(screen.getByTestId('pod-card-DUN-1-title')).toHaveTextContent('Sunday Badminton');
+    expect(screen.getByTestId('pod-card-DUN-1-price')).toHaveTextContent('250');
+    expect(screen.getByTestId('pod-card-DUN-1-spots')).toHaveTextContent(fallbackT('mweb.home.joiningNow', { count: 7 }));
+    expect(screen.getByTestId('pod-card-DUN-1')).toHaveTextContent('Nayela');
+  });
+
+  it('opens with Enter or Space, and ignores other keys', () => {
     const onOpen = vi.fn();
     wrap(<PodCard pod={pod()} onOpen={onOpen} />);
-    expect(screen.queryByRole('button', { name: fallbackT('mweb.home.savePod') })).not.toBeInTheDocument();
     const card = screen.getByTestId('pod-card-DUN-1');
     fireEvent.keyDown(card, { key: 'Enter' });
     fireEvent.keyDown(card, { key: ' ' });
@@ -178,6 +195,28 @@ describe('PodCardInfo', () => {
   });
 });
 
+describe('PodCardRowInfo', () => {
+  it('shows an over pod as Completed with the attended icon, and no host line without one', () => {
+    render(
+      <PodCardRowInfo
+        title="Jam"
+        price="₹10"
+        dateText="4 Nov 2026 · 07:00 PM"
+        joiningText=""
+        spotsText="Completed"
+        expired
+        subText=""
+        testIdPrefix="row"
+      />
+    );
+    expect(screen.getByTestId('row-date')).toHaveTextContent('4 Nov 2026 · 07:00 PM');
+    expect(screen.getByTestId('row-spots')).toHaveTextContent(/^Completed$/);
+    expect(screen.getByTestId('EventAvailableOutlinedIcon')).toBeInTheDocument();
+    expect(screen.queryByTestId('GroupOutlinedIcon')).toBeNull();
+    expect(screen.getByTestId('row-title').parentElement?.childElementCount).toBe(3);
+  });
+});
+
 describe('ClubSection pills and see all', () => {
   const club = { id: 'c1', club_id: 'runners', club_name: 'Runners', locality: null };
 
@@ -190,11 +229,10 @@ describe('ClubSection pills and see all', () => {
     expect(screen.getByTestId('where').textContent).toContain('runners');
   });
 
-  it('passes the save state of each pod through to its card', () => {
-    const onToggleSave = vi.fn();
-    wrap(<ClubSection club={club} clubPods={[pod()]} hostNameOf={() => null} savedOf={() => true} savingOf={() => false} onToggleSave={onToggleSave} />);
-    fireEvent.click(screen.getByRole('button', { name: fallbackT('mweb.home.savedPod') }));
-    expect(onToggleSave).toHaveBeenCalledWith('p1');
+  it('lays its pods out as row cards with no save button', () => {
+    wrap(<ClubSection club={club} clubPods={[pod()]} hostNameOf={() => null} />);
+    expect(screen.getByTestId('pod-card-DUN-1-date')).toBeInTheDocument();
+    expect(screen.queryByTestId('pod-card-save-DUN-1')).toBeNull();
   });
 
   it('shows the empty card for a club with no upcoming pods', () => {
@@ -204,15 +242,13 @@ describe('ClubSection pills and see all', () => {
 });
 
 describe('HomeFeaturedPods see all', () => {
-  it('shows nothing without pods, and passes save state, category pill and toggle through', () => {
+  it('shows nothing without pods, and passes the category pill through', () => {
     const { container, unmount } = wrap(<HomeFeaturedPods pods={[]} totalCount={0} filtered={false} />);
     expect(container.querySelector('[data-testid="home-featured-pods-rail"]')).toBeNull();
     unmount();
-    const onToggleSave = vi.fn();
-    wrap(<HomeFeaturedPods pods={[pod()]} totalCount={1} filtered={false} categoryLabelOf={() => 'Sports'} savedOf={() => true} savingOf={() => false} onToggleSave={onToggleSave} />);
+    wrap(<HomeFeaturedPods pods={[pod()]} totalCount={1} filtered={false} categoryLabelOf={() => 'Sports'} />);
     expect(screen.getByText('Sports')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: fallbackT('mweb.home.savedPod') }));
-    expect(onToggleSave).toHaveBeenCalledWith('p1');
+    expect(screen.queryByTestId('pod-card-save-DUN-1')).toBeNull();
   });
 
   it('continues on the full page right after the last pod, or with no jump when filtered', () => {
@@ -227,14 +263,24 @@ describe('HomeFeaturedPods see all', () => {
 });
 
 describe('HomeNearbySection', () => {
-  it('shows nothing, not even its title, when no pod is nearby', () => {
+  it('keeps the map entry but drops the rail and its title when no pod is nearby', () => {
     const { container } = wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} />);
     expect(container.querySelector('[data-tour="home-pods"]')).toBeNull();
+    expect(screen.queryByTestId('happening-nearby-header')).toBeNull();
+    expect(screen.getByTestId('discover-nearby-card')).toHaveTextContent(fallbackT('discoverNearby.entryTitle'));
+  });
+
+  it('opens Discover pods near you from its card', () => {
+    wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} placeLabel="Gomti Nagar, Lucknow" />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('discoverNearby.seeOnMap') }));
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/discover-nearby$/);
   });
 
   it('shows the title over the rail, and the title opens the full list', () => {
     const { container } = wrap(<HomeNearbySection pods={[pod()]} totalCount={1} filtered={false} />);
     expect(container.querySelector('[data-tour="home-pods"]')).not.toBeNull();
+    fireEvent.click(screen.getByTestId('happening-nearby-see-all'));
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/happening-nearby$/);
   });
 });
 

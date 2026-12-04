@@ -159,9 +159,7 @@ export default function GiftCardSettingsCard() {
           variant="contained"
           disabled={!formState.isDirty || saving}
           sx={{ mt: 2 }}
-          onClick={() => {
-            submit().catch(() => undefined);
-          }}
+          onClick={submit}
         >
           {t('finance.giftCards.saveSettings')}
         </DuncitButton>

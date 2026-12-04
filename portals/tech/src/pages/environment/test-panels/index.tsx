@@ -30,6 +30,15 @@ function Panel({ entry }: Readonly<{ entry: EnvEntry }>) {
       return <GoogleOAuthTab entry={entry} />;
     case 'TWILIO':
       return <CallTestPanel entry={entry} />;
+    // A free balance read first, then the real (billed) test call.
+    case 'VOBIZ':
+      return (
+        <Stack spacing={2}>
+          <ConnectionTestPanel entry={entry} description={t('tech.environment.vobizConnectionHint')} />
+          <Divider />
+          <CallTestPanel entry={entry} />
+        </Stack>
+      );
     case 'OPENAI':
     case 'GEMINI':
       return <AiTestPanel entry={entry} />;
@@ -44,6 +53,7 @@ function Panel({ entry }: Readonly<{ entry: EnvEntry }>) {
     case 'GITHUB':
     case 'GOOGLE_PLAY':
     case 'SONARQUBE':
+    case 'SIGNOZ':
     case 'SOCIAL_INSTAGRAM':
     case 'SOCIAL_FACEBOOK':
     case 'SOCIAL_THREADS':

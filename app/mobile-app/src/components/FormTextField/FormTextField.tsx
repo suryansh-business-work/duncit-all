@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useController, type Control, type FieldValues, type Path } from 'react-hook-form';
 import { toDigits } from '@duncit/regex';
 import type { TextInputProps } from 'react-native';
@@ -8,6 +8,7 @@ import { Input, XStack } from 'tamagui';
 import { FIELD_HEIGHT, FIELD_RADIUS, Field } from '@/components/Field';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { trackFormField } from '@/services/product-analytics';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 /** The RN TextInput props the auth forms pass through (Tamagui's <Input> styles
@@ -107,6 +108,11 @@ export function FormTextField<T extends FieldValues>({
   // below masks on both platforms.
   const maskType = masked ? 'password' : undefined;
   const toggleLabel = visible ? t('mweb.auth.hidePassword') : t('mweb.auth.showPassword');
+  // Form metadata for the clickstream (only while its switch is on): the field's name, never its value.
+  const invalid = Boolean(fieldState.error);
+  useEffect(() => {
+    if (invalid) trackFormField('invalid', name);
+  }, [invalid, name]);
 
   return (
     <Field
@@ -133,7 +139,11 @@ export function FormTextField<T extends FieldValues>({
           paddingRight={isSecure ? 44 : undefined}
           value={(field.value as string) ?? ''}
           onChangeText={(text) => field.onChange(storedValue(text, format, digitsOnly))}
-          onBlur={field.onBlur}
+          onFocus={() => trackFormField('focus', name)}
+          onBlur={() => {
+            field.onBlur();
+            trackFormField('blur', name, Boolean(field.value));
+          }}
           secureTextEntry={masked}
           type={maskType}
           aria-label={label}

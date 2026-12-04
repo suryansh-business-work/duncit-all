@@ -10,6 +10,7 @@ import { CLUB_DETAIL } from './queries';
 import ClubOverviewTab from './ClubOverviewTab';
 import ClubHostsTab from './ClubHostsTab';
 import ClubPodsTab from './ClubPodsTab';
+import { ClubWhatsappPanel } from '@duncit/whatsapp-groups';
 import ChangeLogsSection from '../../shared/change-logs';
 import type { ClubDetail } from './types';
 import { useTranslation } from '@duncit/shell';
@@ -25,13 +26,14 @@ import { ClubHiddenBanner, HiddenChip, VisibilityButton } from '../../shared/vis
  * sits on its own tab because hanging that table off the bottom of a
  * two-column layout would bury it.
  */
-export type ClubTab = 'overview' | 'hosts' | 'pods' | 'changeLogs';
+export type ClubTab = 'overview' | 'hosts' | 'pods' | 'whatsapp' | 'changeLogs';
 type Translate = ReturnType<typeof useTranslation>['t'];
 
 const clubTabs = (t: Translate): DuncitTabItem<ClubTab>[] => [
   { value: 'overview', label: t('directory.hostEditor.tabOverview'), testId: 'club-tab-overview' },
   { value: 'hosts', label: t('directory.clubs.tabHosts'), testId: 'club-tab-hosts' },
   { value: 'pods', label: t('directory.hostEditor.tabPods'), testId: 'club-tab-pods' },
+  { value: 'whatsapp', label: t('directory.clubs.tabWhatsapp'), testId: 'club-tab-whatsapp' },
   { value: 'changeLogs', label: t('directory.changeLogs.tab'), testId: 'club-tab-changeLogs' },
 ];
 
@@ -140,6 +142,7 @@ export default function ClubDetailsPage() {
       {/* Keyed on the flag: the tab's table is not a watched query, and the
           club's hide is what changes every row in it. */}
       {tabs.value === 'pods' && <ClubPodsTab key={String(!!club.is_hidden)} clubId={club.id} />}
+      {tabs.value === 'whatsapp' && <ClubWhatsappPanel clubId={club.id} />}
       {tabs.value === 'changeLogs' && (
         <ChangeLogsSection
           entityType="CLUB"

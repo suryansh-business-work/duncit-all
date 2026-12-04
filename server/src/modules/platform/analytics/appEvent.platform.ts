@@ -23,8 +23,8 @@ export function appEventPlatformFromRequest(req: Pick<Request, 'headers'>): AppE
 
 /** A stored event platform as the icons name it: mWeb and the native web build are both the web. */
 export function userPlatformOfEvent(platform: string | null | undefined): UserPlatform | null {
-  if (platform === 'android') return 'ANDROID';
-  if (platform === 'ios') return 'IOS';
+  if (platform === 'android' || platform === 'crm_android') return 'ANDROID';
+  if (platform === 'ios' || platform === 'crm_ios') return 'IOS';
   if (platform === 'web' || platform === 'mweb') return 'WEB';
   return null;
 }

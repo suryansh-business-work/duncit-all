@@ -29,6 +29,13 @@ describe('localizeNav', () => {
     expect(result.children?.[0].label).toBe('translated:nav.reports.child');
   });
 
+  it('turns a keyed list of search words into separate, trimmed words', () => {
+    const words = vi.fn(() => ' payout,  bank , ,upi ');
+    const [result] = localizeNav([{ label: 'Withdrawal', keywordsKey: 'nav.withdrawal.terms' }], words);
+    expect(words).toHaveBeenCalledWith('nav.withdrawal.terms');
+    expect(result.keywords).toEqual(['payout', 'bank', 'upi']);
+  });
+
   it('keeps the literal label and caption for an item with no keys, and no children key at all', () => {
     const items: AppNavItem[] = [{ label: 'Reports', caption: 'See totals' }];
 

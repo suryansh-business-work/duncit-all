@@ -30,6 +30,7 @@ import {
   whisperConnection,
   type EnvConfigReader,
 } from './envEntry.connection';
+import { vobizConnection } from '@modules/crm/call/vobiz/vobiz.probe';
 
 const iso = (v: any) => (v instanceof Date ? v.toISOString() : v ?? null);
 
@@ -233,6 +234,7 @@ const ENV_PROBES: Partial<Record<EnvCategory, (str: ConfigStr) => Promise<TestRe
   GEMINI: probeGemini,
   SERVAM: probeServam,
   WHISPER: whisperConnection,
+  VOBIZ: vobizConnection,
   RAZORPAY: razorpayConnection,
   SHIPROCKET: shiprocketConnection,
   SLACK: slackConnection,

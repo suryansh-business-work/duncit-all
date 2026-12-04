@@ -120,6 +120,21 @@ exports:
   - 'pickupReview'
   - 'shipToLines'
   - 'SHIPMENT_DOCUMENTS'
+  - 'brandReturnStatus'
+  - 'brandReturnPickupStateKey'
+  - 'brandReturnRefundStateKey'
+  - 'BRAND_RETURN_STEP_DONE'
+  - 'BRAND_RETURN_DECISION_DONE'
+  - 'brandReturnNotice'
+  - 'brandReturnItemsSummary'
+  - 'brandOrderItemsSummary'
+  - 'orderRefundStatus'
+  - 'deletionRefundFacts'
+  - 'brandPortalPath'
+  - 'pendingBrandChange'
+  - 'brandChangeDialog'
+  - 'IDLE_SAVE_STATE'
+  - 'trackSave'
   - 'ALL_FULFILMENT_STATUSES'
   - 'SHIP_FLOW'
   - 'PICKUP_FLOW'
@@ -156,6 +171,11 @@ exports:
   - 'hostRangeMeta'
   - 'allZero'
   - 'DEFAULT_HOST_CHART_RANGE'
+  - 'summarizeSeries'
+  - 'statusShares'
+  - 'integerAxis'
+  - 'compactAmount'
+  - 'insightSummaryItems'
   - 'parseApiError'
   - 'isNetworkFailureMessage'
   - 'OFFLINE_MESSAGE'
@@ -305,8 +325,28 @@ exports:
   - 'STUDIO_OPTION_LIST'
   - 'studioOptionsEntryFor'
   - 'studioOptionsFor'
+  - 'studioOptionFlagKey'
+  - 'StudioFlagState'
   - 'studioOptionGroups'
   - 'StudioOptionGroups'
+  - 'STUDIO_GROUP_ORDER'
+  - 'STUDIO_SHARED_SECTIONS'
+  - 'studioMenuSections'
+  - 'studioGroupLabelKey'
+  - 'findStudioOption'
+  - 'holdsStudio'
+  - 'StudioGroupKey'
+  - 'StudioSharedGroupKey'
+  - 'StudioMenuSection'
+  - 'StudioBadgeSource'
+  - 'studioSearchEntries'
+  - 'searchStudio'
+  - 'normalizeStudioQuery'
+  - 'pushRecentStudioId'
+  - 'recentStudioEntries'
+  - 'studioSearchId'
+  - 'StudioSearchEntry'
+  - 'StudioTranslate'
   - 'StudioOptionItem'
   - 'StudioOptionIcon'
   - 'StudioOptionsEntry'
@@ -501,6 +541,10 @@ exports:
   - 'tabCounts'
   - 'TAB_ORDER'
   - 'venueOwnerStatTiles'
+  - 'splitVenueOwnerStatTiles'
+  - 'hostPayoutLines'
+  - 'hostPayoutTotal'
+  - 'hostCategoryPath'
   - 'emptyVenueOwnerStats'
   - 'venueImages'
   - 'mwebAutoPodLabels'
@@ -676,6 +720,7 @@ exports:
   - 'POD_AUDIT_SOURCE_ORDER'
   - 'POD_AUDIT_RISK_ORDER'
   - 'clubAdminKpiGroups'
+  - 'splitClubAdminKpiGroups'
   - 'clubAdminKpiValue'
   - 'clubAdminRanges'
   - 'clubAdminRangeFrom'
@@ -894,18 +939,23 @@ commissionOffersFor(offers, 'HOST').map((offer) => describeCommissionOffer(offer
 appliedCommissionOfferNote(projection, t, money); // null when no offer is on the pod
 ```
 
-The partner studio OPTIONS — one catalogue mWeb, the native app and the Partner console all render. Switching into a studio puts ONE highlighted entry in the sidebar (`studioOptionsEntryFor`); it opens the studio's Options page, which lists `studioOptionsFor(mode, roles, { autoPods })` — each option with a title, a hint, an icon, and its mWeb `path`, native `route` and Partner console `portal` path (an app with no screen for an option opens the console).
+Duncit Studio's menu — one catalogue (`studio-catalogue.ts`) that the Partner console sidebar, its All options page, the mWeb Studio and the native Studio all render. Every option has a title and one-line hint (`mweb.studioOptions.*`), an ⓘ text (`infoKey`, `studioMenu.info.*`), search words (`termsKey`, `studioMenu.terms.*`), an icon by meaning, a `group`, and its mWeb `path`, native `route` and Partner console `portal` path. An option an app has no screen for yet opens the Partner console there.
 
-The catalogue is ONE flat list, so every Options page lists it in order. An option may name the sub-menu it belongs to with the optional `group` field (today only `'food'`: the venue's food Dashboard, Menu, Food Orders, Food Coupons and Food Settings). `studioOptionGroups(options)` splits any list of options into `{ main, food }`, each in catalogue order — the Partner console sidebar sorts `main` into its own categories and draws `food` as the "Food" group. An option without `group` is in `main`.
+Groups are the same on every surface, in `STUDIO_GROUP_ORDER`: every studio opens on Insights (its Dashboard); then Venue → Venues, Pods (with the Calendar), Requests, Food, Finance; Host → Pods, Requests, Profile, Finance; Brand → Brands, Orders, Finance; Club Admin → Clubs, Requests, Finance. `studioMenuSections(mode, options)` returns them as `{ key, labelKey, items }` (every group has a heading; empty groups are left out). The apps show the recent pages above them, which the partner can Hide or Show; the choice is remembered on the device. `STUDIO_SHARED_SECTIONS` holds Help, Gig Jobs and Earn — the groups every studio ends with.
 
-`appOnly` marks an app screen the Partner console has no page for (left out with `console: true`); `consoleOnly` marks a Partner console page the apps have no screen for (left out everywhere else) — the venue's Calendar, Type, Capacity & Hours, Amenities & Security, Leaves & Holidays, Fees & Minimum Spend, Price Rules and Food Settings.
+`studioOptionsFor(mode, roles, { autoPods, appFlags })` filters Auto Pods by its flag; the Partner console and the apps list the same options. An option with an `appFlag` (the 14 pages that used to open the Partner app, each now with its own mWeb path and native route) is hidden in the apps when that Admin feature flag is listed in `appFlags` (the server's public flags) switched off; a flag the server does not list counts as on, and the Partner console passes no `appFlags`, so it always lists every option. `studioSearchEntries` takes the same `appFlags`.
+
+Every option also has its own **Studio flag**, `studioOptionFlagKey(mode, key)` → `studio_<venue|host|brand|club>_<option key>` with dashes as underscores (`studio_venue_price_rules`). Off, the option is hidden on EVERY surface: the Partner console passes the server's public flags as `flags`, the apps already pass them as `appFlags` (both lists are read for Studio flags; only `appFlags` is read for `appFlag`). The server seeds all of them on; the Venues, Hosts, Club Admins and Products consoles switch their own studio's from their Studio Options page (`@duncit/shell` StudioOptionFlagsPage). `badge` names the count behind an option's red badge (`venueRequests`, `autoPods`).
+
+Studio search (`studio-search.ts`): `studioSearchEntries(modes, roles, { autoPods, current })` indexes every studio the person holds (the open one first, a shared page once) plus Help, Gig Jobs and Earn; `searchStudio(entries, query, t)` ranks title matches above search words above hints, ties in index order — so every surface lists the same results in the same order. `pushRecentStudioId` / `recentStudioEntries` keep the recent list shown while the query is empty.
 
 ```ts
-import { studioOptionsFor, venuePodPhase } from '@duncit/utils';
+import { searchStudio, studioMenuSections, studioOptionsFor, studioSearchEntries, venuePodPhase } from '@duncit/utils';
 
-studioOptionsFor('VENUE', roles, { autoPods }); // [] in User mode or once the role is revoked
-studioOptionGroups(studioOptionsFor('VENUE', roles, { autoPods }));
-// { main: [dashboard, venues, …], food: [food-dashboard, food-menu, food-orders, food-coupons, food-settings] }
+studioMenuSections('VENUE', studioOptionsFor('VENUE', roles, { autoPods }));
+// [{ key: 'insights', labelKey: 'studioMenu.group.insights', items: [dashboard] }, { key: 'venues', … }, …, { key: 'finance', … }]
+searchStudio(studioSearchEntries(['VENUE', 'HOST'], roles, { autoPods, current: 'VENUE' }), 'payout', t);
+// [{ mode: 'VENUE', item: withdrawal }, …]
 venuePodPhase('ONGOING'); // 'CURRENT' — the Upcoming / Current / Past tabs of Pods at your venue
 ```
 
@@ -2241,6 +2291,25 @@ venueCancelSuccessMessage(
 The Partners console keeps its own `applyVenuePodsQuery` (search, sort and paging over
 `@duncit/table`'s query state) beside these; that depends on the table and cannot come here.
 
+### A host's payouts — `host-payout`
+
+Host Share lists every completion payout with the breakdown the server froze when it was
+raised. `hostPayoutLines(breakdown)` answers the lines above the payable amount — "your
+amount" and "commission (n%)" on a v2 breakdown, venue bill / GST / Duncit on a legacy one —
+and `hostPayoutTotal(payout)` the payable line: approved amount, else the breakdown's, else
+the request, labelled "Payout" or "Your Commission (n%)". Each line is a `mweb.hostManage.*`
+key, its placeholder values and an amount; the caller translates. `hostCategoryPath` writes a
+host category as "Super › Category › Sub". The Partners console, mWeb and the native app all
+read these, so a host sees the same numbers under the same words everywhere.
+
+```ts
+hostPayoutLines({ version: 2, share_amount: 900, commission_pct: 10, commission_amount: 90 })
+// [{ key: 'mweb.hostManage.yourAmount2', value: 900 },
+//  { key: 'mweb.hostManage.commissionPct', vars: { pct: 10 }, value: 90 }]
+hostPayoutTotal({ approved_amount: null, amount_requested: 820, breakdown: { version: 2, payout_amount: 810 } })
+// { key: 'mweb.hostManage.payout', value: 810 }
+```
+
 ### The venue owner's dashboard — `venue-dashboard`
 
 `venueOwnerStats` answers eight numbers. Six of them are tiles, in one order, each either
@@ -2260,6 +2329,11 @@ venueOwnerStatTiles({ ...emptyVenueOwnerStats, potential_earning: 86_500, booked
 //   { key: 'total_capacity',    kind: 'count', value: 0 },
 // ]
 ```
+
+A dashboard leads with four of them — potential and booked earnings, upcoming slots and
+pending requests — and keeps booked slots and total capacity under "See more".
+`splitVenueOwnerStatTiles(stats)` answers `{ key, more }`, each half in tile order, so the
+three surfaces fold the same two tiles away.
 
 ### Club Admin — `pod-row-status`, `pod-audit`, `club-admin-dashboard` + `club-admin-copy`
 
@@ -2285,6 +2359,7 @@ Nothing here touches React or a date library.
 | `podAudit*Options` | `(t) => StatusOption[]` | The three filter selects, in `POD_AUDIT_*_ORDER` — risk lists the verdicts before `PENDING`. |
 | `POD_AUDIT_ACTION_COLORS` / `POD_AUDIT_RISK_COLORS` | | Tones for the action and risk chips. |
 | `clubAdminKpiGroups` | `(kpis) => ClubAdminKpiGroup[]` | Four groups, fourteen cards, in the console's order, each marked `count` / `money` / `percent` / `rating`; the rating card carries `count` (how many ratings). |
+| `splitClubAdminKpiGroups` | `(kpis) => { key, more }` | The same groups split for a dashboard: Overview's four cards always show, Engagement, Community and Revenue open under "See more" — on all three surfaces. |
 | `clubAdminKpiValue` | `(card, symbol) => string` | The figure written the console's way: `1,284`, `₹1,86,500`, `75%`, `4.4 (97)`. |
 | `formatCount` / `formatPercent` / `formatRating` | | The three formatters behind it; money is `formatMoney`. |
 | `clubAdminRanges` / `clubAdminRangeFrom` | `[{ value, from(now) }]` / `(range, now?) => string \| null` | The range select's rows and the `from` boundary `clubAdminDashboard` takes for each — `30d`, `month`, `12m` as ISO, `all` as null. |
@@ -2356,6 +2431,7 @@ re-exports it under its old names.
 | `dashboard-layout` | A saved dashboard arrangement: `normaliseDashboardSlot` (inside the twelve columns), `compareDashboardSlots` (reading order), `resolveDashboardLayout` (saved slots, then the defaults) and `swapDashboardSlots` (one place earlier or later). Used by `@duncit/dashboard` and the CRM app’s Dashboard; `crmDashboardDefaults` / `CRM_DASHBOARD_LAYOUT` / `CRM_DASHBOARD_ID` (`crm-dashboard`) are the CRM one’s widgets. |
 | `crm-lead-research` | CRM › Lead Research: the origin, approval outcome, source and discovery status keys and tones, `CRM_DISCOVERY_STATS` (every count a discovery keeps), `CRM_DECISION_NOTE_MAX`, `crmLabelOf` (a value’s copy, or the raw value this build does not know), `crmDiscoveryErrorKey`, `crmCandidatePoints`, `crmCandidateItemNames`, `crmCandidateContacts` (first phone and email, how many more) and `crmCandidateInstagram` (a handle alone still opens the profile). |
 | `crm-call` | The CRM call line (Twilio rings the agent, joins the lead, records): `CRM_CALL_STATUSES`, `crmToCallStatus`, `crmIsTerminalCallStatus`, `crmCallStatusView` (label key + tone, "On hold" for a held call), `crmMergeSegment` / `crmFilterSegments` (the live transcript; same array back when nothing changes), `crmFormatDuration`, `crmElapsedSeconds`, `crmCanStartCall`. AI Call: `CRM_AI_CALL_VOICES` (the Sarvam speakers an AI Call can use, the Tech portal’s default first), `crmAiCallVoiceLabel` ("Anushka (female)") and `crmCallNumber` ("+91 98…", a dash without a number). |
+| `crm-call-provider` | Which carrier a CRM call goes through (Twilio or Vobiz): `CRM_CALL_PROVIDERS`, `crmPickCallProvider` (the picked carrier when it is set up, else the server default), `crmConfiguredProviders`, `crmProviderSetup`, `crmProviderSupportsHold` (mute/hold: Twilio only), `crmProviderRealtimeAi` (streamed AI calls: Vobiz), `crmNotConfiguredProvider` (which carrier a *_NOT_CONFIGURED code names), `CRM_CALL_PROVIDER_FIELD_KEYS` / `CRM_CALL_PROVIDER_LABEL_KEYS` / `crmProviderTechSection` (the configure notice and its Tech portal link), `crmFormatCallCost` ("₹1.25", empty until the carrier reports it) and `crmRealtimeVoiceName`. |
 | `login-activity` | Profile › Login activity in every console and the Duncit CRM app, in words: `loginMethodOptions` / `loginMethodLabel`, `loginDeviceLabel` ("Chrome on Windows · Computer"), `loginPlaceLabel`, `loginSurfaceLabel` and `lastSignInVia` ("with password"). Whatever is not known reads "Unknown". |
 | `portal-roles` | A staff account's roles: `roleLabel`, `roleTitle`, `roleSummary` (the first role and how many more) and `portalsByRole` (the consoles each role opens, from the server's own `required_roles`). The header's role info, Profile › Access roles and the Duncit CRM app. |
 
@@ -3367,7 +3443,17 @@ buildParticipantTrend(pods); // seats taken minus the host(s), per pod, in date 
 buildStatusSlices(counts, semantic, t); // the donut, coloured by the caller's palette
 buildEarningsBars(rows); // "2026-08" -> { label: 'Aug', value: 4200 }
 allZero(series); // what drives the empty state
+summarizeSeries(series); // { total, average, peak } behind the chip row
+insightSummaryItems(series, 'earnings', t, '₹'); // Total / Avg / Best chips, worded + formatted
+statusShares(slices); // donut legend shares, rounded so they add up to exactly 100%
+integerAxis(3); // { maxValue: 4, stepValue: 1, sections: 4 } — never half a pod on the axis
+compactAmount(12500); // '12.5k' (Indian units: k, L, Cr) for bar labels and axes
 ```
+
+The chip row, the legend shares and the axis steps live here too, for the same reason as the
+series: a host who opens the dashboard on the web and in the app must read the same "Best month"
+and the same 34% / 33% / 33%. `statusShares` uses the largest-remainder method because plain
+rounding turns three equal slices into 99%.
 
 Two arguments are injected rather than held here, and both for the same reason — this package
 has **zero dependencies**:
@@ -3511,6 +3597,48 @@ SHIPMENT_DOCUMENTS; // LABEL, INVOICE, MANIFEST — each with its print and down
 shipToLines(order.shipping_address); // ['Riya', '98450…', '221B Indiranagar, 2nd Stage', 'Bengaluru, Karnataka 560038', 'India'] — blanks dropped
 PICKUP_SHIPROCKET_TONE.REGISTERED; // 'done' — map it with TONE_CHIP_COLOR like a status chip
 pickupReview('PENDING'); // { key: 'mweb.brandWarehouses.reviewPending', tone: 'pending' } — an unknown status reads as pending, never approved
+```
+
+### Product Returns and Deletion Refunds in the apps — `brand-returns`
+
+The Studio's Product Returns and Deletion Refunds screens, on mWeb and native, read their words
+and chip tones from here (they were two line-for-line copies; the duplicate-code gate is why
+they live here). Labels are literal keys; an unknown status never reads blank.
+
+```ts
+brandReturnStatus('REFUNDED'); // { key: 'partners.returns.status.refunded', tone: 'done' } — unknown reads as cancelled (neutral)
+brandReturnPickupStateKey('IN_TRANSIT'); // 'partners.returns.pickupState.inTransit' — unknown or none: '…pickupState.none'
+brandReturnRefundStateKey('FAILED'); // 'partners.returns.refundState.failed'
+BRAND_RETURN_STEP_DONE.retryRefund; // 'partners.returns.refundSent' — what each one-tap step says
+BRAND_RETURN_DECISION_DONE.reject; // 'partners.returns.rejected'
+brandReturnNotice(t, 'refund', next, BRAND_RETURN_STEP_DONE.refund);
+// { tone: 'error', text: 'Refund failed: …' } when Razorpay refused (next.refund.status FAILED), else success
+brandReturnItemsSummary(t, row.items); // 'Collar × 2', 'Collar × 2 +1', or '—' — brandOrderItemsSummary uses the order words
+orderRefundStatus('RECORDED'); // { key: 'partners.orders.refundRecorded', tone: 'moving' }
+deletionRefundFacts(t, row, { formatDate, formatDateTime });
+// [{ label, value }…] request, brand, order total, refund amount and coins, cancelled and refunded
+// on (the app's own date formats), then the Razorpay reference once there is one — map each to a Fact
+```
+
+### The brand list in the apps — `brand-list-actions`
+
+```ts
+brandPortalPath({ id: 'b1' }, 'integrations'); // '/ecomm-brand/b1/edit?step=integration' — the Partner app page the apps open
+pendingBrandChange('withdraw-deletion', brand, null); // null — the request closed after the menu opened
+brandChangeDialog(t, { kind: 'pause', brand: { is_active: false } }, 'Pawsome');
+// { title, message, confirmLabel, destructive: false } — the reactivate words; delete is destructive
+```
+
+### A card's save state — `save-state`
+
+The Venue Options setup cards (mWeb `venue-setup-shared/useSetupSave`, native
+`venue-setup/useSetupSave`) hold `{ saving, saved, error }`; `trackSave` is the one way a write
+moves it, and never throws:
+
+```ts
+const [state, setState] = useState<SaveState>(IDLE_SAVE_STATE);
+await trackSave(write, setState, (e) => toErrorMessage(e, t('partners.venueSetup.saveFailed')));
+// saving → saved, or saving → { error: <the server's reason or the fallback> }
 ```
 
 ## Pod Shop returns and refunds — `pod-shop-returns`
@@ -3923,6 +4051,28 @@ paints one operation, with a `createPaintCache()` that keeps parsed paths betwee
 
 Shape and artwork names are a server enum too (`server/src/modules/crm/marketing/occasions`); a name
 this build does not know is skipped, never thrown on.
+
+## Colour themes — which one applies
+
+`color-theme.ts` decides the colour theme and mode a person sees (Sidebar → Appearance on mWeb and
+the member app, Settings › Appearance in the CRM app, the CRM portal's header). Generic over the
+palette shape; the palettes come from `@duncit/auth-tokens` `colorThemes`.
+
+| Export | What it answers |
+| --- | --- |
+| `availableColorThemes(catalogue, fallbackId, branding?)` | The ids offered, catalogue order; the default is always kept |
+| `defaultColorTheme` / `defaultColorMode` | Admin → Branding's pick when valid, else the bundled one |
+| `resolveColorThemeId(saved, catalogue, fallbackId, branding?)` | A saved id still offered, else the default |
+| `resolveColorModePreference(saved, fallback, branding?)` | `light` · `dark` · `system` |
+| `resolveColorScheme(preference, deviceScheme?)` | The mode to paint; `system` follows the device, light when it says nothing |
+| `colorThemePalettes(themes, id, fallbackId)` | A theme's `{ light, dark }` (throws only when even the fallback is missing) |
+| `colorThemeAccent(themes, id, fallbackId, mode?)` | The four accent steps; dark mode takes the theme's dark-mode fill |
+
+```ts
+const id = resolveColorThemeId(localStorage.getItem('mweb_color_theme'), Object.keys(colorThemes), 'violet', branding);
+const scheme = resolveColorScheme(resolveColorModePreference(savedMode, 'dark', branding), deviceScheme);
+const palettes = resolveThemeTokens(colorThemePalettes(colorThemes, id, 'violet'), branding);
+```
 
 ## Theme tokens — bundled, or the admin's
 
@@ -4994,6 +5144,11 @@ screen (`components/venue-food-desk/menu/`). The rules are `@duncit/forms/schema
   `admin` may change it. `toFoodMenuSaveInput` is both in one save.
 - **Gates**: `canTakeFoodOrders(menu, accountReady)`, `isFoodMenuEditable(venue)` (approved only).
 - `foodSpiceLabel` (in `venue-food-owner`) names a spice level, beside `foodDietLabel`.
+- **Halves** (`food-form-part`): `FoodFormPart` is `'menu'` (the dishes — Food Menu), `'settings'`
+  (everything else — Food Settings) or `'all'`. Each half still saves the whole venue, so
+  `hiddenFoodErrorMessage(errors, part)` returns the first refusal on a field that half does not
+  draw, and `hiddenFoodErrorKey(part)` the sentence that names the page to fix it on
+  (`venueFoodOwner.menu.fixInSettings` / `fixInMenu`). Web and native both use them.
 
 ```ts
 import { foodMenuToValues, toFoodMenuSaveInput } from '@duncit/utils';
@@ -5001,6 +5156,39 @@ import { foodMenuToValues, toFoodMenuSaveInput } from '@duncit/utils';
 const values = foodMenuToValues(venue);
 // The Venues console: never names the owner's account, may change a saved GST number.
 const input = toFoodMenuSaveInput(values, { sendAccount: false, mode: 'admin', savedGstin: venue.gstin ?? '' });
+```
+
+## A venue's staff order screens — `venue-kitchen`
+
+Food Orders › Order screens hands out one link per role — Owner, Manager, Chef, Kitchen — each
+opened with the e-mail and password the owner set for it, then a full-screen live board on the
+Partners console (`/kitchen/:venueId/:role`). One contract for that screen, the owner's card in
+`@duncit/venue-food` (Partners console + mWeb) and the native `VenueKitchenScreensCard`.
+
+- **Who may do what** lives on the server alone (`venueKitchen.constants.ts`): money and phone
+  numbers come back null for the chef and the kitchen TV, `today` only for the owner, and the
+  board sends `moves_to` — the steps the role may take (chef: accept → ready; manager and owner: up
+  to served; kitchen TV: none). No role cancels. The client keeps no copy of the table.
+- **Links**: `venueKitchenPath(venueId, role)`, `venueKitchenRoleFromParam(param)`,
+  `venueKitchenSessionKey(venueId, role)` (where a signed-in screen keeps its session).
+- **Board**: `kitchenBoardColumns(orders)` (New, Accepted, Cooking, Ready — oldest first),
+  `kitchenWaitMinutes(order, nowMs)`, `kitchenUrgency(minutes)` (amber at
+  `KITCHEN_LATE_AFTER_MINUTES`, red at `KITCHEN_URGENT_AFTER_MINUTES`), `kitchenClockSkew`
+  (count on the server's clock), `kitchenNextStep(board.moves_to, order)`,
+  `isKitchenSessionEnded(error)`. An order whose time cannot be read waits 0 minutes and sorts first.
+- **Words**: `venueKitchenRoleLabel`, `venueKitchenRoleHint`, `kitchenColumnLabel`,
+  `kitchenWaitLabel`, `kitchenTableLabel`, `kitchenMoney`, `kitchenLastSignInText`.
+- **Documents**: `VENUE_KITCHEN_LOGINS_QUERY`, `SET_VENUE_KITCHEN_LOGIN_MUTATION`,
+  `REMOVE_VENUE_KITCHEN_LOGIN_MUTATION` (owner); `VENUE_KITCHEN_SCREEN_QUERY`,
+  `SIGN_IN_VENUE_KITCHEN_MUTATION`, `VENUE_KITCHEN_BOARD_QUERY`, `MOVE_VENUE_KITCHEN_ORDER_MUTATION`
+  (the screen; the last two take the screen's `session`).
+
+```ts
+import { kitchenNextStep, venueKitchenPath } from '@duncit/utils';
+
+venueKitchenPath(venue.id, 'CHEF'); // '/kitchen/<id>/chef'
+// A chef's board sends moves_to ['ACCEPTED', 'PREPARING', 'READY'].
+kitchenNextStep(board.moves_to, { status: 'READY' }); // null — serving is front of house
 ```
 
 ## The product cart control — `cart-control`
@@ -5265,10 +5453,31 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `tempMessageId` | `() => string` | A client-only id for the optimistic question. |
 | `openAskDuncitThread` | `(conversationId, current, fetchPage, io) => cancel` | Opens a conversation: its newest page replaces the thread, the one already on screen is kept. Returns the effect cleanup. |
 | `loadOlderAskDuncit` | `(current, busy, fetchPage, io) => Promise<void>` | Loads the page above the oldest stored message (never a temporary id). |
-| `toggleAskDuncitMic` / `appendHeard` | `(recording, voice, onHeard)` / `(typed, heard)` | The mic button: start, or stop and hand over the dictated text; resolves to the error copy key, or null. |
+| `startAskDuncitDictation` / `endAskDuncitDictation` | `(start)` / `(end, voice, box)` | The mic button starts listening; the recording bar's Cancel, Stop and edit, Stop and send finish it (see Dictation below). Each resolves to the error copy key, or null. |
+| `DICTATION_KEYS` | `{ cancel, done, send, listening, reading }` | Copy keys for the recording bar's buttons and its spoken status. |
 
 Renderers: mWeb `pages/ask-duncit-page/*`, native `screens/AskDuncitScreen` + `components/ask-duncit/*`.
 Server: `server/src/modules/ai/askDuncit`.
+
+## Dictation — `dictation`
+
+Speaking a message, the way every chat app does it: the message box becomes a bar with a live wave while the
+microphone listens, and the words are read once, by the self-hosted Whisper server, when the person presses
+Stop and edit (words into the box) or Stop and send. No audio is streamed while speaking, so the server reads
+each clip exactly once. Used by Intel's chat, Ask Duncit on mWeb, and Ask Duncit on native.
+
+| Export | Signature | What it is for |
+| --- | --- | --- |
+| `DICTATION_BARS` / `DICTATION_TICK_MS` | `48` / `80` | Bars in the wave, and how often the microphone is measured. |
+| `silentLevels` / `pushLevel` | `(count?) => number[]` / `(levels, level, count?) => number[]` | A flat wave; the newest loudness on the right, the oldest dropped, every value kept between 0 and 1. |
+| `levelFromWave` | `(frame: ArrayLike<number>) => number` | Loudness of one browser AnalyserNode frame (bytes around 128), lifted for speech. |
+| `levelFromDecibels` | `(dBFS?) => number` | Loudness from a phone recorder's metering (-50 dB and below is silence). |
+| `appendHeard` | `(typed, heard) => string` | What was said, after what is already typed. |
+| `endDictation` | `(end, voice, box) => Promise<boolean>` | `CANCEL` throws the clip away; `KEEP` puts the words in the box; `SEND` empties the box and sends (a box that cannot send yet puts them back). `false` when nothing was heard; a failure to read throws. |
+| `DictationControls` / `DictationVoice` / `DictationBox` | types | What a recorder gives the bar (`phase`, `levels`, `start`, `stop`, `cancel`) and what the box gives back (`typed`, `setText`, `send`). |
+
+Web recorder and bar: `useDictation` + `DictationBar` in `@duncit/ui`. Native: `useAskDuncitVoice` (expo-audio
+metering) + `AskDictationBar` (Tamagui).
 
 ## AI usage limits — `ai-limits`
 

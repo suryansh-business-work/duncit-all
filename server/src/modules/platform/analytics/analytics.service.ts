@@ -4,6 +4,7 @@ import { AppEventModel, type AppEventPlatform, type IAppEvent } from './appEvent
 import { userPlatformOfEvent } from './appEvent.platform';
 import type { ProductEventDTO, RecordAppEventDTO } from './analytics.validator';
 import { ingestProductEvents } from './analytics.ingest';
+import { countBatch, gateBatch } from './clickstream/ingest/clickstreamIngest';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
@@ -144,8 +145,18 @@ export const analyticsService = {
     events: readonly ProductEventDTO[];
     user_id: string | null;
     device_id: string | null;
+    /** The caller's roles, for the Clickstream segments (staff, role:…); absent for a visitor. */
+    roles?: readonly string[];
+    /** The batch's size as sent, for the payload limit and the storage counters. */
+    bytes?: number;
   }): Promise<number> {
-    const { stored, latest } = await ingestProductEvents(args);
+    // Clickstream & Behaviour: drop what the runtime switches turn off, then count the batch.
+    const user = args.user_id ? { id: args.user_id, roles: [...(args.roles ?? [])] } : null;
+    const gated = await gateBatch({ events: args.events, user, bytes: args.bytes ?? 0 });
+    const { stored, latest } = gated.kept.length > 0
+      ? await ingestProductEvents({ ...args, events: gated.kept, network: gated.effective.features.network_metadata === true })
+      : { stored: 0, latest: null };
+    await countBatch({ platform: gated.platform, received: args.events.length, stored, bytes: args.bytes ?? 0, dropped: gated.dropped });
     // The app was in use today: the same daily-active row a route ping writes.
     if (latest) {
       await recordActiveDay({

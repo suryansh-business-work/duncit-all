@@ -19,6 +19,12 @@ export interface ScrollRailProps {
   contentSx?: SxProps<Theme>;
   /** Cross-axis alignment of the row; default 'stretch'. */
   alignItems?: 'stretch' | 'flex-start' | 'center' | 'flex-end';
+  /**
+   * The left/right arrow buttons; default true. Turn them off for a row of
+   * small tiles, where an arrow would sit on top of a tile — the half-shown
+   * last tile already says the row scrolls, and it still swipes and scrolls.
+   */
+  arrows?: boolean;
 }
 
 const EDGE_TOLERANCE = 4;
@@ -61,6 +67,7 @@ export function ScrollRail({
   sx,
   contentSx,
   alignItems = 'stretch',
+  arrows = true,
 }: Readonly<ScrollRailProps>) {
   const { t } = useTranslation();
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -96,7 +103,7 @@ export function ScrollRail({
 
   return (
     <Box sx={{ position: 'relative' }}>
-      {scrollable && (
+      {arrows && scrollable && (
         <DuncitIconButton
           data-testid={testId ? `${testId}-scroll-prev` : undefined}
           aria-label={t('ui.scrollRail.previous')}
@@ -121,7 +128,7 @@ export function ScrollRail({
       >
         <Box sx={{ display: 'flex', gap, width: 'max-content', alignItems, ...contentSx }}>{children}</Box>
       </Box>
-      {scrollable && (
+      {arrows && scrollable && (
         <DuncitIconButton
           data-testid={testId ? `${testId}-scroll-next` : undefined}
           aria-label={t('ui.scrollRail.next')}

@@ -78,6 +78,24 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // OpenWA: who may use the gateway and how fast, the webhook every event arrives by, and a sweep of live reads.
+  'updateOpenwaSettings',
+  'openwaEnsureWebhooks',
+  'runOpenwaLiveChecks',
+  // Clickstream & Behaviour: what every app collects, who may watch, how long data is kept,
+  // and jobs that delete data on a schedule. High-risk configuration (spec section 17).
+  'updateClickstreamConfig',
+  'toggleClickstreamFeature',
+  'manageClickstreamSampling',
+  'manageClickstreamExclusions',
+  'saveClickstreamRule',
+  'importClickstreamConfig',
+  'updateClickstreamRetention',
+  'manageClickstreamStorageLimits',
+  'manageClickstreamScheduler',
+  'runClickstreamJob',
+  'saveClickstreamAccess',
+  'compareClickstreamSession',
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
   // What every recording is read with, where recordings may be sent, and how long words are kept.
@@ -166,6 +184,24 @@ const CONFIRM_FIELDS = new Set([
   'sendMarketingCampaign',
   'sendWaCampaign',
   'sendAisensyCampaign',
+  // A club group hears these; the global stop silences every club at once.
+  'saveClubWhatsappSettings',
+  'sendClubWhatsappTest',
+  'announcePodOnWhatsapp',
+  // Writes to every follower of a club at once.
+  'messageClubWhatsappFollowers',
+  'setClubWhatsappGlobalStop',
+  // A WhatsApp group changes on the spot for everyone in it.
+  'waCreateGroup',
+  'waAddGroupMembers',
+  'waRemoveGroupMembers',
+  'waPromoteGroupAdmins',
+  'waDemoteGroupAdmins',
+  'waRenameGroup',
+  'waSetGroupDescription',
+  'waSetGroupPicture',
+  'waResetGroupInviteLink',
+  'waPostToGroup',
   'saveEmailCampaign',
   'saveWhatsappCampaign',
   'saveAppCampaign',
@@ -342,6 +378,21 @@ const CONFIRM_FIELDS = new Set([
   'setEcommBrandActive',
   // How long every later deletion request keeps an account before it is erased.
   'updateAccountDeletionSettings',
+  // Pod challenges: moving a challenge on, publishing its result and messaging
+  // its people all happen live in front of everyone in the pod (the apps ask too).
+  'transitionPodChallenge',
+  'publishPodChallengeResult',
+  'sendPodChallengeNotice',
+  // A buyer's claim that money left their bank opens a refund case in Finance.
+  'submitPaymentDeductionClaim',
+  // Switching every message type at once can subscribe a member who opted out again.
+  'setAllMyMailPreferences',
+  'setAllMyWhatsappPreferences',
+  // Siblings of approve, adjustHealth and setVenueActive: an approval turned down,
+  // a person's standing edited, and a host shown or hidden for everyone.
+  'denyRequest',
+  'editAdjustment',
+  'setHostActive',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */

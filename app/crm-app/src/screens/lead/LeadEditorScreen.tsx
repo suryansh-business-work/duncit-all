@@ -73,8 +73,8 @@ function LeadEditor({ kind, openedId }: Readonly<{ kind: LeadKind; openedId: str
       leadId={flow.leadId}
       initial={initial}
       lists={lists}
-      onSubmit={flow.submit}
-      onSubmitAndContinue={flow.submitAndContinue}
+      onSubmit={(values) => flow.submit(values, initial)}
+      onSubmitAndContinue={(values) => flow.submitAndContinue(values, initial)}
       notice={flow.notice}
       onCloseNotice={flow.clearNotice}
       onOpenLead={flow.openLead}

@@ -120,6 +120,11 @@ exports:
   - 'BANNER_KIT_LIMITS'
   - 'isInstagramHandleEntry'
   - 'isBrandColorEntry'
+  - 'bannerKitPhotoEntries'
+  - 'deletionDateHint'
+  - 'ownOptionListView'
+  - 'toggleOption'
+  - 'addOwnEntry'
   - 'makeVenueOfferRejectSchema'
   - 'venueOfferRejectDefaults'
   - 'makePodRequestNoteSchema'
@@ -750,7 +755,7 @@ directly.
 | `makeVenueCancelPodSchema` | a venue owner cancelling a pod | the reason that goes into the cancellation email, at least 5 characters — see below |
 | `makeVenueOfferCounterSchema` | a venue owner countering a host's booking offer (Partners, mWeb, native) | either side countering the terms on the table: a pricing option (`VENUE_OFFER_COUNTER_MODELS`: per guest / per hour / flat — the per-slot option is retired), an amount above 0 and at most the server ceiling, the fewest guests paid for (1 up to the booking's guests; empty keeps the one on the table), the points (one per line, at most 20 of 120 characters), an optional note of at most 1000 characters and up to `VENUE_OFFER_IMAGES_MAX` (4) uploaded photos (`images`); `venueOfferCounterDefaults(currentOfferTerms(offer))` starts from the terms on the table with no photos, `venueOfferEditDefaults(terms)` starts an edit of one's own counter with its note and photos kept, and `venueOfferTermsOf(values)` is what the counter sends (null until usable; `images` only when there are some); `makeVenueOfferAskSchema` / `offeringsTextField` / `offerNoteField` are Create Pod's ask (at least one point); `makeVenueOfferRejectSchema` is the optional reason (≤ 280) a rejection sends |
 | `makeBookingOffersSchema` | a venue's own Booking offers settings (Partners, mWeb, native) | the fewest guests (0 to 1000) and the hours to answer (0 to 720), 0 = Duncit's default, and the business the venue hopes each booking brings (`min_business`): at least one row, each a basis from `MIN_BUSINESS_MODELS` (per guest / per hour / per booking) named once — a repeat is flagged on the later row — and an amount above 0, at most `BOOKING_OFFER_LIMITS.amountMax`. The least a host may offer on that basis: Create Pod holds a lower offer on its offer step and the server refuses it (`BELOW_MIN_BUSINESS`). `nextMinBusinessRow(rows)` is "Add amount" (the first basis not listed yet); the minimum spend (`min_spend`, empty or 0 = none), and `free_booking` — the venue is open to free bookings for initiatives (a boolean; only then does Create Pod offer it the Free option, which makes the pod free; the server refuses a free ask otherwise, `FREE_BOOKING_OFF`). `toBookingOffersValues` / `toBookingOffersInput` map them to and from `VenueSettings.offers` (no stored amounts start one empty row; amounts are sent as numbers; a switch an older server does not send reads as off) |
-| `makeBannerKitSchema` | a venue's or a host's banner kit (Partners, Venues, Hosts, Onboarding — `@duncit/shell` BannerKitPanel) | a logo, an Instagram handle (`normalizeInstagramHandle` accepts a pasted profile link and an @, then `INSTAGRAM_HANDLE` from `@duncit/regex`), the collab switch, photos and past-event photos (at most 12 each, captions ≤ 120), a tagline ≤ 80, a bio ≤ 400 and a brand colour that is empty or six-digit `HEX_COLOR`. `BANNER_KIT_LIMITS` are the server's numbers; the server checks every rule again, and that each photo is on the media library |
+| `makeBannerKitSchema` | a venue's or a host's banner kit (Partners, Venues, Hosts, Onboarding — `@duncit/shell` BannerKitPanel) | a logo, an Instagram handle (`normalizeInstagramHandle` accepts a pasted profile link and an @, then `INSTAGRAM_HANDLE` from `@duncit/regex`), the collab switch, photos and past-event photos (at most 12 each, captions ≤ 120), a tagline ≤ 80, a bio ≤ 400 and a brand colour that is empty or six-digit `HEX_COLOR`. `BANNER_KIT_LIMITS` are the server's numbers; the server checks every rule again, and that each photo is on the media library. `bannerKitPhotoEntries(urls, limit)` turns picked urls into uncaptioned photos, at most `limit` (the photo fields in `@duncit/shell`, mWeb and native) |
 | `makeVenueChatEditSchema` | the author rewriting their own venue chat line (mWeb, Partners, native) | something to say, trimmed, at most `VENUE_CHAT_TEXT_MAX` (2000, the server's bound); the server checks the words themselves |
 | `makePodRequestNoteSchema` | a venue or host sending a Pod Request | an optional note of at most 500 characters — see below |
 | `makePodRequestOverrideSchema` | an admin setting a venue's or host's monthly Pod Request limit | empty (the default of 10) or a whole number 0–1000 — see below |
@@ -957,6 +962,73 @@ makePodShopReturnSchema(t).safeParse({ lines: [{ …, max: 2, qty: 0 }], reason:
 It also refuses more units than `max`, an empty reason, and comments over `RETURN_COMMENTS_MAX`
 (2000, the server's limit). Defaults and the mutation input come from `returnFormDefaults` /
 `toReturnInput` in `@duncit/utils`.
+
+### A brand partner's Brand Studio — `brand`, `brand-integration`, `brand-integration-guide`, `return-decision`, `catalog-deletion`
+
+Moved out of the Partner app (`ecomm-brand-page`) so the native Brand Studio validates exactly the
+same way. These are Partner Brand rules; the ecomm.duncit.com store keeps its own.
+
+- `makeBrandSchema(t)` — the brand wizard. A blank draft passes; a value that is there must be well
+  formed (`PUBLIC_URL_PATTERN` links, `EMAIL`, a ten-digit mobile, `GSTIN`, `PAN`, `YEAR_4`, a
+  ten-character street line, `PINCODE`, `IFSC`, `BRAND_UPI_ID`). `toBrandFormValues(brand, email)` /
+  `toBrandSaveInput(values)` go to and from the server; `brandSchema` is the lenient draft shape.
+- `makeIntegrationSchema(t, provider, hasSecret, hasSandboxSecret?)` and `makeConnectionSchema(...)` —
+  ShipRocket and Razorpay credentials. A secret already on file may stay blank and is then left out of
+  `toShiprocketInput` / `toRazorpayInput` / `toConnectionInput`, so the server keeps it. ShipRocket in
+  sandbox mode checks the sandbox user and an `HTTPS_URL` address instead of the production
+  user. `integrationDefaults` / `connectionToValues` only ever fill the public half.
+- `integrationGuide(t, provider)`, `INTEGRATION_LINKS` and `courierWebhookUrl(apiOrigin)` — the
+  step-by-step connect guide and the vendor links.
+- `makeReturnDecisionSchema(t, decision)` — a rejection needs a reason, an approval note is optional,
+  both at most `DECISION_NOTE_MAX` (2000). `returnDecisionNote` gives the mutation's note (typed
+  `string` for a rejection).
+- `makeDeletionRequestSchema(t, earliest, latest)` — deleting a LIVE brand: a mode from
+  `DELETION_MODES`, a yyyy-MM-dd day inside the server's window and a reason of at most
+  `DELETION_REASON_MAX` (1000). `deletionDefaults(window)` and `toDeletionRequestInput(target, values)`.
+  `deletionDateHint(t, window, formatDate)` is the date field's hint — the window in the app's own
+  date format (mWeb, the Partner app and native).
+- Venue Options › Amenities & Security — `ownOptionListView(chosen, catalogue, search, limit)` is one
+  chip list under the page's search: the venue's own entries, what is taken, the options and own
+  entries the search keeps, the trimmed search, whether nothing matches and whether another own entry
+  fits the limit. `toggleOption(chosen, option)` picks or unpicks (any spelling) and
+  `addOwnEntry(chosen, catalogue, entry)` adds one in the catalogue's spelling when it already offers it.
+
+```ts
+import { makeDeletionRequestSchema } from '@duncit/forms/schemas';
+
+makeDeletionRequestSchema(t, '2026-12-10', '2027-01-10').safeParse({ mode: 'WAIT_FOR_ORDERS', scheduled_for: '2027-02-01', reason: '' });
+// partners.deletionRequest.dateOutOfWindow
+```
+
+### A brand partner's product listings — `product-listing`, `product-listing-schema`
+
+The Partner app's Add Product wizard and the native Brand Studio's product editor share these.
+
+- `productToValues(product)` turns a saved listing (or nothing) into the form's values. A legacy
+  listing's flat fields become one variant, and a blank parcel dimension starts from the first variant.
+  `toSubmitInput(values, brandId)` builds the `ProductListingInput`: blank free-delivery and shelf
+  life go as `null`, and stock is the SUM of the variants.
+- `generateVariants(options, existing)` makes every combination of the options and keeps what was
+  typed for a combination that still exists. `emptyVariant`, `emptyListingValues`,
+  `EMPTY_LISTING_CATEGORY`, `GST_RATE_OPTIONS` and `DEFAULT_GST_RATE` are the starting values, and
+  `PRODUCT_LISTING_STEP_FIELDS` lists the fields each wizard step's Next checks.
+- `buildProductModerationInput(values)` and `productViolationTarget(field)` handle the content check
+  and send each finding to its step (Product = 1, Variants = 2).
+- `makeProductListingSchema(t)` is `productListingSchema` plus `listingRules(t)`. A ShipRocket listing
+  needs its parcel (inside `PACKAGING_LIMITS`) and an `HSN_CODE` (4–8 digits). A variant's own parcel
+  is optional but must stay in bounds, and MRP may not sit below the price.
+- `makeProductSettingsSchema(t)` covers one product's low-stock alert and its return window, which runs
+  from 0 to `RETURN_WINDOW_MAX_DAYS` (30). `isLowStock(product)` is true when available stock is at or
+  below the alert, and only if the product turned alerts on.
+
+```ts
+import { makeProductListingSchema, productToValues, toSubmitInput } from '@duncit/forms/schemas';
+
+const values = productToValues(savedListing);
+makeProductListingSchema(t).safeParse({ ...values, hsn_code: '95A3' });
+// hsn_code: partners.listProductsPage.hsnFormat
+toSubmitInput(values, brandId); // ProductListingInput
+```
 
 ### A venue food order
 
@@ -1423,6 +1495,39 @@ CRM › Tools › WhatsApp Lead Generator, in the portal and the app: `makeWaPai
 of the phone to link, with its country code, and gives back its digits. Spaces, dashes, brackets and the
 leading + are optional.
 
+### A host's engagement status — `host-engagement`
+
+Club Admin › Your Clubs › Hosts › one host, in the Partners console, mWeb and the native app:
+`makeHostEngagementSchema(t)` requires a status and keeps the note within `HOST_ENGAGEMENT_NOTE_MAX`
+(the server's 1000 characters). `engagementOptions(statuses, currentKey)` is what the status picker offers —
+every active status plus the host's current one when it has since been switched off.
+`hostEngagementValuesOf(host)` opens the form on what the host is filed under, and
+`toSetClubHostEngagementVariables(clubId, hostUserId, values)` is what a save sends (an empty note as null).
+
+### A club's WhatsApp automation — `club-whatsapp`
+
+The MUI `ClubWhatsappPanel` (`@duncit/whatsapp-groups`: Clubs console, Partners club admin, mWeb) and the
+native app's Club WhatsApp screen check one set of rules. `makeClubWaSettingsSchema(clubWaSettingsMessages(t))`
+takes up to `CLUB_WA_MAX_GROUPS` groups (each a picked `account|group` key, a batching window from
+`CLUB_WA_BATCH_WINDOWS`, 1–1440 minutes apart, exactly one primary among several), the triggers, the two
+templates (3000 / 1000 characters) and the follower-update mode with its 2–100 count; number boxes may hold
+text. `toClubWaSettingsForm(settings)` opens the form on what the server stored and
+`toClubWaSettingsInput(values)` is what a save sends (a lone group is always primary).
+`makeClubWaFollowerMessageSchema(clubWaFollowerMessages(t))` takes a 10–500 character update and an optional
+https link; `toClubWaFollowerMessageInput(values)` leaves an empty link out so the club page is used. Copy:
+`directory.clubs.whatsapp.rules.*` and `directory.clubs.whatsapp.message.*`.
+
+### The WhatsApp gateway — `openwa`
+
+Tech › OpenWA › Settings and Chats & history: `makeOpenWaSettingsSchema(t)` takes the role lists, the
+switched-off capabilities, blocked accounts and chats and the group-write allowlist (one entry a line,
+at most 500, every chat checked with `isWhatsappChatId`), the pace limits and retention days within
+`OPENWA_SETTINGS_LIMITS` (the server's `SETTINGS_LIMITS`), and refuses more writes a minute than an hour.
+`toOpenWaSettingsValues(settings)` opens the form on the stored settings; `toOpenWaSettingsInput(values,
+withRoles)` is what a save sends, leaving the role lists out unless the person is a Super Admin.
+`makeOpenWaChatIdRule(t)` is the chat a history read names, and `OPENWA_HISTORY_LIMITS` how many
+messages it may ask for. `openWaLinesOf(text)` splits a box into its entries.
+
 ### WhatsApp leads — `wa-leads`
 
 CRM › WhatsApp in the portal and the app. `makeWaMessageSchema(t)` (text, or one file with a caption),
@@ -1454,4 +1559,21 @@ import { consoleLoginDefaults, makeConsoleLoginSchema } from '@duncit/forms/sche
 
 makeConsoleLoginSchema(t).safeParse({ email: ' asha@duncit.com ', password: '1' });
 // { success: true, data: { email: 'asha@duncit.com', password: '1' } }
+```
+
+### A venue staff screen's login — `makeKitchenLoginSchema`
+
+What a venue owner types in Venue Studio › Food Orders › Order screens to give one role (Owner,
+Manager, Chef, Kitchen) its screen login: an address of the shape the API accepts (`@duncit/regex`
+`EMAIL`, at most `KITCHEN_LOGIN_EMAIL_MAX` = 254 characters, `venueFoodOwner.kitchen.email*`
+messages) and the member password policy typed twice (`passwordPairFields`, now exported: 8–100
+characters, the mismatch reported under the confirm box). The Partners console and mWeb bind it in
+`@duncit/venue-food`'s `KitchenLoginForm`, the native app in `KitchenLoginSheet`; the server checks
+the same length and shape. Signing in on the screen itself is `makeConsoleLoginSchema`.
+
+```ts
+import { kitchenLoginDefaults, makeKitchenLoginSchema } from '@duncit/forms/schemas';
+
+makeKitchenLoginSchema(t).safeParse({ email: ' tv@cafe.in ', new_password: 'tandoor-42', confirm_password: 'tandoor-42' });
+// { success: true, data: { email: 'tv@cafe.in', new_password: 'tandoor-42', confirm_password: 'tandoor-42' } }
 ```

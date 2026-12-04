@@ -1,18 +1,23 @@
 import { DarkTheme, DefaultTheme, type Theme as NavigationTheme } from '@react-navigation/native';
 import { useThemeName } from 'tamagui';
 import type { ConsoleMode } from '@duncit/theme/mode-colors';
+import type { ThemeAccent } from '@duncit/auth-tokens';
 
 import { RADII } from '@/constants/design';
 import { crmTheme } from '../../tamagui.config';
+import { DEFAULT_CRM_THEME, accentOf, parseCrmThemeName } from '@/theme/colorThemes';
 
 /**
- * The navigation chrome: the Duncit CRM red app bar (white title and icons —
- * white on the red fill clears 4.5:1 in both modes), and a tab bar on the
- * surface colour whose current tab's icon sits in a soft red pill. The active
+ * The navigation chrome: the app bar in the colour theme's accent (white title
+ * and icons — white on every accent fill clears 4.5:1 in both modes), and a tab
+ * bar on the surface colour whose current tab's icon sits in a soft accent pill. The active
  * tab's colour is checked against that pill, not just the bar (see chrome.test).
  */
-export function consoleChrome(mode: ConsoleMode) {
-  const t = crmTheme(mode);
+export function consoleChrome(
+  mode: ConsoleMode,
+  accent: ThemeAccent = accentOf(DEFAULT_CRM_THEME, mode),
+) {
+  const t = crmTheme(mode, accent);
   const header = {
     headerStyle: { backgroundColor: t.primary },
     headerTintColor: t.onPrimary,
@@ -32,7 +37,7 @@ export function consoleChrome(mode: ConsoleMode) {
      * filled, so nothing is clipped against the bar's edge.
      */
     tabBar: {
-      tabBarActiveTintColor: activeTabInk(mode),
+      tabBarActiveTintColor: t.onPrimarySoft,
       tabBarInactiveTintColor: t.muted,
       tabBarLabelStyle: { fontWeight: '600' as const, fontSize: 12, marginTop: 4 },
       tabBarIconStyle: { width: TAB_INDICATOR.width, height: TAB_INDICATOR.height },
@@ -59,8 +64,11 @@ export const TAB_BAR_PADDING = 8;
  * The current tab's icon and label colour: the theme's colour for content on
  * the soft red pill behind it (the accent text colour falls under 4.5:1 there).
  */
-export function activeTabInk(mode: ConsoleMode): string {
-  return crmTheme(mode).onPrimarySoft;
+export function activeTabInk(
+  mode: ConsoleMode,
+  accent: ThemeAccent = accentOf(DEFAULT_CRM_THEME, mode),
+): string {
+  return crmTheme(mode, accent).onPrimarySoft;
 }
 
 /**
@@ -68,8 +76,11 @@ export function activeTabInk(mode: ConsoleMode): string {
  * paints its light default page behind every screen, so a dark screen showed a
  * light ground around its cards.
  */
-export function navigationTheme(mode: ConsoleMode): NavigationTheme {
-  const t = crmTheme(mode);
+export function navigationTheme(
+  mode: ConsoleMode,
+  accent: ThemeAccent = accentOf(DEFAULT_CRM_THEME, mode),
+): NavigationTheme {
+  const t = crmTheme(mode, accent);
   const base = mode === 'dark' ? DarkTheme : DefaultTheme;
   return {
     ...base,
@@ -84,9 +95,21 @@ export function navigationTheme(mode: ConsoleMode): NavigationTheme {
   };
 }
 
-const CHROME = { light: consoleChrome('light'), dark: consoleChrome('dark') };
+const CHROME = new Map<string, ReturnType<typeof consoleChrome>>();
 
-/** The chrome for the theme the navigator renders in. */
+/** The chrome for a Tamagui theme name (`dark_ocean`), built once per name. */
+export function chromeFor(themeName: string) {
+  const { mode, id } = parseCrmThemeName(themeName);
+  const key = `${mode}_${id}`;
+  let chrome = CHROME.get(key);
+  if (!chrome) {
+    chrome = consoleChrome(mode, accentOf(id, mode));
+    CHROME.set(key, chrome);
+  }
+  return chrome;
+}
+
+/** The chrome for the theme the navigator renders in: its mode and colour theme. */
 export function useConsoleChrome() {
-  return CHROME[String(useThemeName()).startsWith('dark') ? 'dark' : 'light'];
+  return chromeFor(String(useThemeName()));
 }

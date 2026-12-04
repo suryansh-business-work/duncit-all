@@ -114,8 +114,21 @@ describe('emptyBrandingForm', () => {
       'theme_token_source',
       'theme_tokens_light',
       'theme_tokens_dark',
+      'default_color_theme',
+      'default_color_mode',
+      'enabled_color_themes',
     ]);
     const stray = formKeys.filter((key) => !seeded.has(key) && emptyBrandingForm[key] !== '');
     expect(stray).toEqual([]);
+  });
+
+  it('seeds the colour-theme defaults the server answers for a fresh install', () => {
+    expect(emptyBrandingForm).toMatchObject({
+      default_color_theme: 'violet',
+      default_color_mode: 'DARK',
+      enabled_color_themes: [],
+      home_host_cta_image_url: '',
+      home_discover_card_image_url: '',
+    });
   });
 });

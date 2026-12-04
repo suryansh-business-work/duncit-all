@@ -16,4 +16,14 @@ describe('envEntry.schema drift guard', () => {
       expect(() => require('../../envEntry.schema')).toThrow(/EnvCategory drift: the SDL enum lists \[.*\] but ENV_CATEGORIES is \[.*BRAND_NEW\]/);
     });
   });
+
+  it('reads an EnvCategory enum with no values as an empty list, which is drift too', () => {
+    jest.isolateModules(() => {
+      const doc = { definitions: [{ kind: 'ScalarTypeDefinition', name: { value: 'X' } }, { kind: 'EnumTypeDefinition', name: { value: 'EnvCategory' } }] };
+      jest.doMock('graphql-tag', () => ({ __esModule: true, default: () => doc }));
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      expect(() => require('../../envEntry.schema')).toThrow(/EnvCategory drift: the SDL enum lists \[\] but ENV_CATEGORIES is \[EMAIL,/);
+    });
+    jest.dontMock('graphql-tag');
+  });
 });

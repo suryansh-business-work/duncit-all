@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Text, YStack } from 'tamagui';
 import { crmEvidenceByKey, crmItemNamesOf } from '@duncit/utils';
 
 import { StateView } from '@/components/StateView';
+import { trackQualityScoreViewed } from '@/features/analytics/crmEvents';
 import type { LeadTabProps } from './parts/tabTypes';
 import { EvidenceSheet } from './quality/EvidenceSheet';
 import { PreviewSheet } from './quality/PreviewSheet';
@@ -25,6 +26,7 @@ export function LeadQualityTab({ kind, id }: Readonly<LeadTabProps>) {
   const [previewing, setPreviewing] = useState(false);
   const evidence = useMemo(() => crmEvidenceByKey(details?.evidence ?? []), [details]);
   const itemNames = useMemo(() => crmItemNamesOf(details?.result), [details]);
+  useEffect(() => trackQualityScoreViewed(kind, id, 'tab'), [kind, id]);
 
   if (!details) {
     return <StateView loading={query.loading} error={query.error} onRetry={query.refetch} />;

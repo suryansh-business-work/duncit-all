@@ -4,11 +4,12 @@ import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import SubtitlesIcon from '@mui/icons-material/Subtitles';
 import { DuncitButton } from '@duncit/buttons';
-import { crmCanStartCall, parseApiError } from '@duncit/utils';
+import { crmCanStartCall, crmNotConfiguredProvider, crmPickCallProvider, parseApiError, type CrmCallProvider } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
 import { fireAndForget, logs } from '@duncit/logs';
 import { CRM_CALL_SETUP, type CallSetup } from '../../api/call.gql';
-import TwilioSetupNotice from './TwilioSetupNotice';
+import CallProviderPicker from './CallProviderPicker';
+import ProviderSetupNotice from './ProviderSetupNotice';
 import type { CallSession } from './useCallSession';
 
 function NumberRow({ label, value, missing }: Readonly<{ label: string; value: string | null | undefined; missing: string }>) {
@@ -27,17 +28,41 @@ function NumberRow({ label, value, missing }: Readonly<{ label: string; value: s
 /** True when everything a portal call needs is in place — shared with the CRM app. */
 export const canStartCall = crmCanStartCall;
 
+/** The setup as the picked carrier sees it: its own readiness, Call From number, recording and transcript. */
+function carrierView(setup: CallSetup | undefined, provider: CrmCallProvider | null): CallSetup | undefined {
+  const own = setup?.providers?.find((p) => p.provider === provider);
+  if (!setup || !own) return setup;
+  return {
+    ...setup,
+    configured: own.configured,
+    from_number: own.from_number,
+    recording_enabled: own.recording_enabled,
+    live_transcription: own.live_transcription,
+  };
+}
+
+/** The carrier a "not set up" notice is about, or null when calls can be placed. */
+function unconfiguredCarrier(setup: CallSetup | undefined, errorCode: string | null): CrmCallProvider | null {
+  const refused = crmNotConfiguredProvider(errorCode);
+  if (refused) return refused;
+  // Neither carrier set up: the server describes Twilio's entry.
+  return setup && !setup.configured ? (setup.provider ?? 'TWILIO') : null;
+}
+
 /**
- * Before the call: Call From (or "No Number Configured"), the contact's
- * number and the phone that will ring for the agent, what the call records,
- * and Start Call — which stays disabled until Twilio and both numbers are set.
+ * Before the call: which carrier it goes through, Call From (or "No Number
+ * Configured"), the contact's number and the phone that will ring for the
+ * agent, what the call records, and Start Call — which stays disabled until a
+ * carrier and both numbers are set.
  */
 export default function CallSetupPanel({ session }: Readonly<{ session: CallSession }>) {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery<{ crmCallSetup: CallSetup }>(CRM_CALL_SETUP, { fetchPolicy: 'cache-and-network' });
   const setup = data?.crmCallSetup;
-  const notConfigured = (setup && !setup.configured) || session.errorCode === 'TWILIO_NOT_CONFIGURED';
-  const ready = canStartCall(setup, session.lead?.to) && !session.starting;
+  const provider = crmPickCallProvider(setup, session.provider);
+  const view = carrierView(setup, provider);
+  const missingCarrier = unconfiguredCarrier(setup, session.errorCode);
+  const ready = canStartCall(view, session.lead?.to) && !session.starting;
 
   if (loading && !setup) {
     return (
@@ -50,21 +75,22 @@ export default function CallSetupPanel({ session }: Readonly<{ session: CallSess
   return (
     <Stack spacing={2}>
       {error && <Alert severity="error">{parseApiError(error)}</Alert>}
-      {notConfigured && <TwilioSetupNotice />}
-      {session.error && !notConfigured && <Alert severity="error">{session.error}</Alert>}
+      {missingCarrier && <ProviderSetupNotice provider={missingCarrier} />}
+      {session.error && !missingCarrier && <Alert severity="error">{session.error}</Alert>}
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {t('crm.call.intro')}
+        {t('crm.call.introCarrier')}
       </Typography>
+      <CallProviderPicker setup={setup} value={provider} onChange={session.setProvider} disabled={session.starting} />
       <Stack spacing={1}>
-        <NumberRow label={t('crm.call.fromLabel')} value={setup?.from_number} missing={t('crm.call.noNumberConfigured')} />
+        <NumberRow label={t('crm.call.fromLabel')} value={view?.from_number} missing={t('crm.call.noNumberConfigured')} />
         <NumberRow label={t('crm.call.toLabel')} value={session.lead?.to} missing={t('crm.call.noNumberConfigured')} />
         <NumberRow label={t('crm.call.agentLabel')} value={setup?.agent_number} missing={t('crm.call.noAgentNumber')} />
       </Stack>
-      {(setup?.recording_enabled || setup?.live_transcription) && (
+      {(view?.recording_enabled || view?.live_transcription) && (
         <Stack spacing={1}>
           <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-            {setup.recording_enabled && <Chip size="small" icon={<FiberManualRecordIcon />} label={t('crm.call.recordingOn')} />}
-            {setup.live_transcription && <Chip size="small" icon={<SubtitlesIcon />} label={t('crm.call.transcriptionOn')} />}
+            {view.recording_enabled && <Chip size="small" icon={<FiberManualRecordIcon />} label={t('crm.call.recordingOn')} />}
+            {view.live_transcription && <Chip size="small" icon={<SubtitlesIcon />} label={t('crm.call.transcriptionOn')} />}
           </Stack>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t('crm.call.consentNote')}
@@ -72,7 +98,7 @@ export default function CallSetupPanel({ session }: Readonly<{ session: CallSess
         </Stack>
       )}
       <Box>
-        <DuncitButton variant="contained" startIcon={<PhoneInTalkIcon />} onClick={() => fireAndForget(session.start(), logs.portal.crm, 'CallSetupPanel', 'start')}
+        <DuncitButton variant="contained" startIcon={<PhoneInTalkIcon />} onClick={() => fireAndForget(session.start(provider), logs.portal.crm, 'CallSetupPanel', 'start')}
           disabled={!ready}
         >
           {session.starting ? t('crm.call.starting') : t('crm.call.startCall')}

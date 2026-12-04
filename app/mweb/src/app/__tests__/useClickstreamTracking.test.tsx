@@ -11,8 +11,14 @@ vi.mock('@apollo/client/react', async (importOriginal) => {
   return { ...actual, useMutation: () => [recordSpy, {}] };
 });
 
+// No config arrives in these cases: the gate lets only the legacy events through, as before the switches existed.
+vi.mock('../clickstream/gate', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../clickstream/gate')>();
+  return { ...actual, refreshClickstreamConfig: vi.fn(async () => undefined), stopClickstreamConfig: vi.fn() };
+});
+
 // jsdom has no IntersectionObserver — provide a controllable stub.
-type IOEntry = { target: Element; isIntersecting: boolean };
+type IOEntry = { target: Element; isIntersecting: boolean; intersectionRatio: number };
 let ioCallback: ((entries: IOEntry[]) => void) | null = null;
 const ioObserve = vi.fn();
 const ioDisconnect = vi.fn();
@@ -184,10 +190,10 @@ describe('useClickstreamTracking', () => {
     const { flush } = await mount();
     expect(ioObserve).toHaveBeenCalled();
     act(() => {
-      ioCallback?.([{ target: el, isIntersecting: true }]);
+      ioCallback?.([{ target: el, isIntersecting: true, intersectionRatio: 1 }]);
       ioCallback?.([
-        { target: el, isIntersecting: true },
-        { target: el, isIntersecting: false },
+        { target: el, isIntersecting: true, intersectionRatio: 0.8 },
+        { target: el, isIntersecting: false, intersectionRatio: 0 },
       ]);
     });
     await flush();

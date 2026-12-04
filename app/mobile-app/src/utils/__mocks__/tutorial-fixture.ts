@@ -2,7 +2,6 @@ import { TutorialLanguage } from '@/generated/graphql/graphql';
 import type { TutorialItem } from '@/hooks/useTutorialFeed';
 
 export const tutorialItem = (over: Partial<TutorialItem> = {}): TutorialItem => ({
-  __typename: 'Tutorial',
   id: 't1',
   title: 'Join a pod',
   description: 'Open a pod and tap Join.',

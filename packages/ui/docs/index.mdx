@@ -35,6 +35,8 @@ exports:
   - 'VenueBillSummary'
   - 'VenueBillSummaryProps'
   - 'StatCard'
+  - 'SeeMoreFold'
+  - 'PayoutBreakdownRow'
   - 'usageColor'
   - 'StatusChip'
   - 'STATUS_CHIP_COLORS'
@@ -321,6 +323,36 @@ render(<LanguageSelect showSingle value="en" options={[{ code: 'en', label: 'Eng
 | `onClick` | `() => void` | no | — | Wraps the body in a clickable `CardActionArea`. |
 | `cardVariant` | `'outlined' \| 'elevation'` | no | `'outlined'` | MUI `Card` variant. |
 | `sx` / `contentSx` / `headerSx` / `labelSx` / `valueSx` / `hintSx` | `SxProps<Theme>` | no | — | Slot-level style overrides, merged via `mergeSx`. |
+
+### `SeeMoreFold`
+
+A dashboard's four key tiles, with the rest folded under a "See more" toggle. The fold stays
+mounted while closed (MUI `Collapse`), and the toggle carries `aria-expanded` and
+`aria-controls`. Used by the venue, host and club dashboards in Partners and mWeb; the
+native app draws the same fold in Tamagui.
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `children` | `ReactNode` | yes | — | What always shows. |
+| `more` | `ReactNode` | yes | — | What opens under the toggle. |
+| `moreLabel` / `lessLabel` | `string` | yes | — | The toggle's words, from the caller's bundle (`studioMenu.seeMore` / `seeLess`). |
+| `testId` | `string` | yes | — | The toggle's `data-testid`. |
+| `spacing` | `number` | no | `1.5` | MUI spacing between the parts. |
+
+### `PayoutBreakdownRow`
+
+One payout in a Host Share list: the pod's title, a status chip, the breakdown lines and the
+payable amount in the accent colour. Every word and number arrives ready to show — the
+lines come from `hostPayoutLines` / `hostPayoutTotal` in `@duncit/utils`, translated by
+the caller — so mWeb and the Partners console draw the same row from their own bundles.
+
+| Prop | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `title` | `string` | yes | The pod's title. |
+| `status` / `statusColor` | `string` / `'warning' | 'success' | 'error' | 'default'` | yes | The chip. |
+| `lines` | `{ label, value }[]` | yes | The breakdown above the payable amount. |
+| `total` | `{ label, value }` | yes | The payable amount. |
+| `testId` | `string` | yes | The row's `data-testid`. |
 
 ### `StatusChip`
 
@@ -823,6 +855,7 @@ import { ScrollRail } from '@duncit/ui';
 | `sx` | `SxProps<Theme>` | no | — | Merged onto the scroll container, e.g. a card surface, `scrollSnapType`, `minHeight`. |
 | `contentSx` | `SxProps<Theme>` | no | — | Merged onto the inner row, e.g. an inset baked into the scrollable width. |
 | `alignItems` | `'stretch' \| 'flex-start' \| 'center' \| 'flex-end'` | no | `'stretch'` | Cross-axis alignment of the row. |
+| `arrows` | `boolean` | no | `true` | The chevron buttons. Pass `false` for a row of small tiles (Home's category tiles), where an arrow would cover a tile; the row still swipes and scrolls, and its half-shown last entry says so. |
 
 The arrow labels come from `ui.scrollRail.previous` / `ui.scrollRail.next` in `UI_BUNDLE`.
 
@@ -949,6 +982,12 @@ const base = lineTrendOptions(theme, single);
   buckets={[{ key: 'TEMPLATE_DISABLED', count: 14 }, { key: 'NO_ADDRESS', count: 3 }]}
 />
 
+<DistributionCard
+  title="Time by platform"
+  buckets={[{ key: 'Android', count: 5_400_000 }, { key: 'iOS', count: 1_800_000 }]}
+  formatValue={(ms) => `${Math.round(ms / 60_000)} min`}
+/>
+
 <FillViewport>
   <SidebarList
     items={[{ key: 'pod-booked', primary: 'Pod booked', secondary: 'pod-booked', badge: countBadge(128, '128 sends') }]}
@@ -963,7 +1002,7 @@ const base = lineTrendOptions(theme, single);
 | Export | What it does |
 | --- | --- |
 | `SectionCard` | An outlined card with a bold title, optional caption subtitle, an optional `icon` before the title (e.g. an `IntegrationLogo`) and an `action` slot at the right of the title row. |
-| `DistributionCard` | Horizontal bars for a set of `{ key, count }`, scaled to the largest; `emptyText` overrides `ui.distributionCard.empty`. |
+| `DistributionCard` | Horizontal bars for a set of `{ key, count }`, scaled to the largest; `emptyText` overrides `ui.distributionCard.empty`; `formatValue` writes each value (a duration, money) instead of the plain number. |
 | `FillViewport` | A flex column that ends where the viewport ends (measured from its own top, floor 360px), so the panes inside scroll instead of the window. |
 | `chartSeriesColor(theme, index)` | The validated three-slot categorical palette for console charts, stepped per light/dark mode; index wraps after 3. |
 | `chartTooltip(theme)` | Chart.js tooltip options on the paper surface with the theme's text and divider colours. |
@@ -1108,6 +1147,20 @@ other words are `ui.iconPicker.loading` and `ui.iconPicker.loadFailed`.
 grid draws any category icon with it. It returns `{ icons, names, find, loading, failed }`;
 `find(name)` gives the icon exported under exactly that name, or `undefined` for anything else.
 
+## `ColorThemeSwatches` + `ColorModeChoice` — Appearance
+
+The colour-theme picker and the Light · Dark · System control, shared by mWeb's Sidebar →
+Appearance, the CRM portal's header menu and Admin → Branding (default theme and mode, and with
+`multiple` + `locked` the themes offered). Swatches are 44px targets named under the disc, so the
+choice never rests on colour alone; single choice is a radio group, `multiple` a set of checkboxes
+that answers ids in catalogue order. Names come from `colorThemeName` / `colorModeName`
+(`ui.colorTheme.*`, `ui.appearance.*`). The two Tamagui apps draw their own versions on the same keys.
+
+```tsx
+<ColorModeChoice value={preference} onChange={setPreference} disabled={locked} />
+<ColorThemeSwatches themes={ids.map((id) => ({ id, color: colorThemes[id][mode].primary }))} value={themeId} onChange={setTheme} />
+```
+
 ## Localization and coverage
 
 `LanguageSelect` renders each option as its own endonym plus the English name, so a user who has
@@ -1119,6 +1172,35 @@ come from a Localization key with a fallback bundle entry first (rule 38); the d
 `vitest.config.ts` gates at 100/100/100/100 with the barrels excluded, and every layout /
 variant branch has to be exercised — a new `StatCardLayout` value ships with the test that
 renders it.
+
+## `useDictation` + `DictationBar` — speak a message, like every chat app
+
+While the microphone listens, the message box becomes a recording bar: Cancel, a live wave, Stop and edit,
+and Stop and send. The words are read once, on stop, by whatever `transcribe` the screen passes (Intel posts
+to `/intel/transcribe`, Ask Duncit to `/ask-duncit/transcribe`, both self-hosted Whisper), so the server
+never reads a clip twice.
+
+```tsx
+const dictation = useDictation(transcribeAudio); // (audio: Blob) => Promise<string | null>
+const refused = await dictation.start();          // 'UNSUPPORTED' | 'PERMISSION' | null
+
+{dictation.phase !== 'IDLE' && (
+  <DictationBar
+    levels={dictation.levels}
+    reading={dictation.phase === 'READING'}
+    labels={{ cancel, done, send, listening, reading }} // localized by the screen
+    onEnd={(end) => endDictation(end, dictation, { typed, setText, send })}
+  />
+)}
+```
+
+- `useDictation` measures the microphone through a Web Audio analyser every `DICTATION_TICK_MS` and keeps
+  `DICTATION_BARS` levels (see `dictation` in `@duncit/utils`). `stop()` resolves to the words (or null),
+  and throws when `transcribe` throws, so the screen says why. `cancel()` throws the clip away. The
+  microphone is released on unmount.
+- `DictationBar` announces "listening" / "reading" to screen readers; while reading, a spinner replaces
+  the wave and the buttons wait. It holds no copy of its own: pass the labels.
+- Native twin: `AskDictationBar` + `useAskDuncitVoice` in the member app (Tamagui, expo-audio metering).
 
 ## `DuncitErrorBoundary` — no page or screen ends on a blank screen
 

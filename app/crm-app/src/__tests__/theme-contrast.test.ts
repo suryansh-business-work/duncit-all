@@ -1,10 +1,10 @@
-import accent from '../../crm-accent.json';
 import { crmTheme } from '../../tamagui.config';
 import { activeTabInk } from '@/navigation/chrome';
+import { CRM_THEME_IDS, DEFAULT_CRM_THEME, accentOf } from '@/theme/colorThemes';
 
 /**
- * WCAG 2.2 AA for the Duncit CRM red (#D8102D) in light AND dark mode: every
- * text/background pair the app paints clears 4.5:1, icons 3:1. Translucent
+ * WCAG 2.2 AA for every colour theme of Settings › Appearance, in light AND
+ * dark mode: every text/background pair the app paints clears 4.5:1, icons 3:1. Translucent
  * washes (the selected tab pill, chips) are composited over the surface they
  * sit on before measuring, because that is what the eye sees.
  */
@@ -47,12 +47,18 @@ function contrast(fg: Rgb, bg: Rgb): number {
 const TEXT = 4.5;
 const ICON = 3;
 
-it('uses #D8102D as the CRM accent', () => {
-  expect(accent.main.toLowerCase()).toBe('#d8102d');
+it('opens on Violet', () => {
+  expect(DEFAULT_CRM_THEME).toBe('violet');
+  expect(crmTheme('light').primary).toBe(accentOf('violet').main);
 });
 
-describe.each(['light', 'dark'] as const)('%s mode', (mode) => {
-  const t = crmTheme(mode);
+const CASES = CRM_THEME_IDS.flatMap((id) =>
+  (['light', 'dark'] as const).map((mode) => [id, mode] as const),
+);
+
+describe.each(CASES)('%s, %s mode', (id, mode) => {
+  const accent = accentOf(id, mode);
+  const t = crmTheme(mode, accent);
   const solid = (c: string) => parse(c).rgb;
 
   it('white on the red fill (buttons, the app bar, the call button) clears 4.5:1, pressed states too', () => {
@@ -67,7 +73,7 @@ describe.each(['light', 'dark'] as const)('%s mode', (mode) => {
 
   it('the current tab reads on its soft red pill', () => {
     const pill = over(t.primarySoft, t.surface);
-    expect(contrast(solid(activeTabInk(mode)), pill)).toBeGreaterThanOrEqual(TEXT);
+    expect(contrast(solid(activeTabInk(mode, accent)), pill)).toBeGreaterThanOrEqual(TEXT);
   });
 
   it('initials on the avatar wash and the "CRM Contact" chip read', () => {

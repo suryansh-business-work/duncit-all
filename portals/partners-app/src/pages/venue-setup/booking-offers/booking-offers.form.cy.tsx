@@ -180,7 +180,10 @@ describe('BookingOffersForm', () => {
     const props = mountForm();
     const toggle = screen.getByRole('switch', { name: 'Your venue is open for free venue booking for initiatives' }) as HTMLInputElement;
     expect(toggle.checked).toBe(false);
-    expect(screen.getByText(/A free booking is ₹0: no venue charges, no Duncit commission and no earnings/)).toBeTruthy();
+    // One line under the switch; what a free booking costs sits behind its ⓘ.
+    expect(screen.getByText('Hosts can book your venue free for community initiatives.')).toBeTruthy();
+    fireEvent.mouseOver(screen.getByRole('button', { name: 'About Your venue is open for free venue booking for initiatives' }));
+    expect((await screen.findByRole('tooltip')).textContent).toMatch(/A free booking is ₹0: no venue charges, no Duncit commission and no earnings/);
     fireEvent.click(toggle);
     fireEvent.click(screen.getByRole('button', { name: 'Save booking offers' }));
     await waitFor(() => expect(props.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ free_booking: true })));

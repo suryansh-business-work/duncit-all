@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
 import {
@@ -18,6 +17,11 @@ import {
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
+import {
+  RETURN_WINDOW_MAX_DAYS,
+  makeProductSettingsSchema as makeSettingsSchema,
+  type ProductSettingsValues as SettingsValues,
+} from '@duncit/forms/schemas';
 import { parseApiError } from '@duncit/utils';
 import { MY_PRODUCT_LISTINGS } from './ProductListingsTable';
 import { UPDATE_PRODUCT_SETTINGS } from './queries';
@@ -28,28 +32,7 @@ import {
 } from './productAccess';
 import { useTranslation } from '@duncit/shell';
 import { primaryHeroBackground } from '../../components/primaryHero';
-import type { Translate } from '../ecomm-brand-page/brand-wizard/wizard-steps';
 
-/** Mirrors the server's bound (inventory RETURN_WINDOW_MAX_DAYS); the server re-checks it. */
-const RETURN_WINDOW_MAX_DAYS = 30;
-
-const makeSettingsSchema = (t: Translate) => {
-  const returnWindowInvalid = t('partners.productSettings.returnWindowInvalid', { vars: { max: RETURN_WINDOW_MAX_DAYS } });
-  return z.object({
-    low_stock_alert: z.coerce
-      .number({ error: 'Enter a whole number' })
-      .int('Enter a whole number')
-      .min(0, 'Cannot be negative')
-      .max(1000000),
-    notify_low_stock: z.boolean(),
-    return_window_days: z.coerce
-      .number({ error: returnWindowInvalid })
-      .int(returnWindowInvalid)
-      .min(0, returnWindowInvalid)
-      .max(RETURN_WINDOW_MAX_DAYS, returnWindowInvalid),
-  });
-};
-type SettingsValues = z.infer<ReturnType<typeof makeSettingsSchema>>;
 
 export default function ProductSettingsPage() {
   const { t } = useTranslation();

@@ -14,9 +14,14 @@ import {
   buildParticipantTrend,
   buildPodsOverTime,
   buildStatusSlices,
+  compactAmount,
   DEFAULT_HOST_CHART_RANGE,
   hostRangeMeta,
   hostRangeOptions,
+  insightSummaryItems,
+  integerAxis,
+  statusShares,
+  summarizeSeries,
   type StatusPalette,
 } from '../src';
 
@@ -204,5 +209,150 @@ describe('allZero', () => {
     expect(allZero([{ value: 0 }, { value: 0 }])).toBe(true);
     expect(allZero([{ value: 0 }, { value: 1 }])).toBe(false);
     expect(allZero([])).toBe(true);
+  });
+});
+
+describe('summarizeSeries', () => {
+  it('gives the total, the mean per point and the highest point', () => {
+    expect(
+      summarizeSeries([
+        { label: 'Jun', value: 2 },
+        { label: 'Jul', value: 5 },
+        { label: 'Aug', value: 2 },
+      ]),
+    ).toEqual({ total: 9, average: 3, peak: { label: 'Jul', value: 5 } });
+  });
+
+  it('keeps the first month when two tie for the peak', () => {
+    const tie = [
+      { label: 'Jun', value: 4 },
+      { label: 'Jul', value: 4 },
+    ];
+    expect(summarizeSeries(tie).peak?.label).toBe('Jun');
+  });
+
+  it('has no peak for an all-zero or empty series, and never divides by zero', () => {
+    expect(summarizeSeries([{ label: 'Jun', value: 0 }])).toEqual({
+      total: 0,
+      average: 0,
+      peak: null,
+    });
+    expect(summarizeSeries([])).toEqual({ total: 0, average: 0, peak: null });
+  });
+});
+
+describe('statusShares', () => {
+  const slice = (value: number) => ({ label: `s${value}`, value, color: palette.info });
+
+  it('adds up to exactly 100 where plain rounding would give 99', () => {
+    const { total, shares } = statusShares([slice(1), slice(1), slice(1)]);
+    expect(total).toBe(3);
+    expect(shares.map((s) => s.percent).reduce((a, b) => a + b, 0)).toBe(100);
+    expect(shares.map((s) => s.percent).sort()).toEqual([33, 33, 34]);
+  });
+
+  it('hands the spare points to the slices that lost most to rounding', () => {
+    // 2/7 = 28.57, 2/7 = 28.57, 3/7 = 42.86 → floors 28 + 28 + 42 = 98; the .86
+    // remainder wins one spare point, the first .57 (stable order) the other.
+    const { shares } = statusShares(
+      [slice(2), slice(2), slice(3)].map((s, i) => ({ ...s, label: `s${i}` })),
+    );
+    expect(shares.map((s) => s.percent)).toEqual([29, 28, 43]);
+  });
+
+  it('keeps exact shares untouched and carries label and colour through', () => {
+    const { shares } = statusShares([
+      { label: 'Upcoming', value: 1, color: palette.warning },
+      { label: 'Completed', value: 3, color: palette.info },
+      { label: 'Cancelled', value: 0, color: palette.error },
+    ]);
+    expect(shares).toEqual([
+      { label: 'Upcoming', value: 1, color: palette.warning, percent: 25 },
+      { label: 'Completed', value: 3, color: palette.info, percent: 75 },
+      { label: 'Cancelled', value: 0, color: palette.error, percent: 0 },
+    ]);
+  });
+
+  it('reports 0% everywhere for a host with no pods', () => {
+    const { total, shares } = statusShares([slice(0), slice(0)]);
+    expect(total).toBe(0);
+    expect(shares.every((s) => s.percent === 0)).toBe(true);
+  });
+});
+
+describe('integerAxis', () => {
+  it('never labels the axis with a fraction of a pod', () => {
+    expect(integerAxis(3)).toEqual({ maxValue: 4, stepValue: 1, sections: 4 });
+    expect(integerAxis(9)).toEqual({ maxValue: 12, stepValue: 3, sections: 4 });
+  });
+
+  it('keeps a step of at least 1 for an empty or negative max', () => {
+    expect(integerAxis(0)).toEqual({ maxValue: 4, stepValue: 1, sections: 4 });
+    expect(integerAxis(-5)).toEqual({ maxValue: 4, stepValue: 1, sections: 4 });
+  });
+
+  it('honours a custom number of sections', () => {
+    expect(integerAxis(10, 5)).toEqual({ maxValue: 10, stepValue: 2, sections: 5 });
+  });
+});
+
+describe('compactAmount', () => {
+  it('shortens amounts in Indian units', () => {
+    expect(compactAmount(950)).toBe('950');
+    expect(compactAmount(1234)).toBe('1.2k');
+    expect(compactAmount(2000)).toBe('2k');
+    expect(compactAmount(345000)).toBe('3.5L');
+    expect(compactAmount(11000000)).toBe('1.1Cr');
+  });
+
+  it('rounds small amounts to whole units and keeps the sign', () => {
+    expect(compactAmount(99.6)).toBe('100');
+    expect(compactAmount(-1500)).toBe('-1.5k');
+  });
+
+  it('treats a non-number as 0 rather than printing NaN', () => {
+    expect(compactAmount(Number.NaN)).toBe('0');
+    expect(compactAmount(Number.POSITIVE_INFINITY)).toBe('0');
+  });
+});
+
+describe('insightSummaryItems', () => {
+  const months = [
+    { label: 'Jun', value: 1 },
+    { label: 'Jul', value: 4 },
+    { label: 'Aug', value: 2 },
+  ];
+
+  it('words the pods chips with the pods keys and plain counts', () => {
+    expect(insightSummaryItems(months, 'pods', t)).toEqual([
+      { label: 'mweb.hostDashboard.insights.statTotalPods', value: '7' },
+      { label: 'mweb.hostDashboard.insights.statAvgMonth', value: '2.3' },
+      { label: 'mweb.hostDashboard.insights.statBusiestMonth', value: 'Jul · 4' },
+    ]);
+  });
+
+  it('formats earnings as money with the given symbol, the best month compact', () => {
+    const earnings = [
+      { label: 'Jul', value: 12000 },
+      { label: 'Aug', value: 3000 },
+    ];
+    expect(insightSummaryItems(earnings, 'earnings', t, '₹')).toEqual([
+      { label: 'mweb.hostDashboard.insights.statTotalEarned', value: '₹15,000' },
+      { label: 'mweb.hostDashboard.insights.statAvgMonth', value: '₹7,500' },
+      { label: 'mweb.hostDashboard.insights.statBestMonth', value: 'Jul · ₹12k' },
+    ]);
+  });
+
+  it('words the guest chips per pod', () => {
+    const labels = insightSummaryItems(months, 'guests', t).map((i) => i.label);
+    expect(labels).toEqual([
+      'mweb.hostDashboard.insights.statTotalGuests',
+      'mweb.hostDashboard.insights.statAvgPod',
+      'mweb.hostDashboard.insights.statBiggestPod',
+    ]);
+  });
+
+  it('shows a dash for the best point when there is none', () => {
+    expect(insightSummaryItems([], 'pods', t)[2]?.value).toBe('-');
   });
 });

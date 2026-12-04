@@ -14,11 +14,13 @@ import {
   buildPodsOverTime,
   buildStatusSlices,
   hostRangeMeta,
+  insightSummaryItems,
   type HostChartRange,
   type ParticipantPod,
 } from '@duncit/utils';
 import { InsightCard } from './InsightCard';
-import { InsightsBars, InsightsDonut, InsightsLine } from './InsightCharts';
+import { InsightsBars, InsightsLine } from './InsightCharts';
+import { InsightsDonut } from './InsightsDonut';
 import { HostInsightsFilterSheet } from './HostInsightsFilterSheet';
 import { semantic } from '@duncit/auth-tokens';
 
@@ -64,6 +66,8 @@ export function HostInsightsSection({ pods, currency }: Readonly<Props>) {
 
       <InsightCard
         title={meta.title}
+        info={t('mweb.hostDashboard.insights.infoPods')}
+        summary={insightSummaryItems(overTime, 'pods', t)}
         empty={allZero(overTime)}
         action={
           <XStack
@@ -87,15 +91,29 @@ export function HostInsightsSection({ pods, currency }: Readonly<Props>) {
         <InsightsLine data={overTime} color={primary} area />
       </InsightCard>
 
-      <InsightCard title={t('mweb.common.monthlyHostEarnings')} empty={allZero(earnings)}>
+      <InsightCard
+        title={t('mweb.common.monthlyHostEarnings')}
+        info={t('mweb.hostDashboard.insights.infoEarnings')}
+        summary={insightSummaryItems(earnings, 'earnings', t, currency)}
+        empty={allZero(earnings)}
+      >
         <InsightsBars data={earnings} color={primary} />
       </InsightCard>
 
-      <InsightCard title={t('mweb.common.podStatusDistribution')} empty={allZero(slices)}>
+      <InsightCard
+        title={t('mweb.common.podStatusDistribution')}
+        info={t('mweb.hostDashboard.insights.infoStatus')}
+        empty={allZero(slices)}
+      >
         <InsightsDonut slices={slices} />
       </InsightCard>
 
-      <InsightCard title={t('mweb.common.participantTrend')} empty={allZero(participants)}>
+      <InsightCard
+        title={t('mweb.common.participantTrend')}
+        info={t('mweb.hostDashboard.insights.infoParticipants')}
+        summary={insightSummaryItems(participants, 'guests', t)}
+        empty={allZero(participants)}
+      >
         <InsightsLine data={participants} color={INFO} area />
       </InsightCard>
 

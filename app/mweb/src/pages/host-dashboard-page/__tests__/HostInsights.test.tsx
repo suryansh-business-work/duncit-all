@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import HostInsights from '../HostInsights';
@@ -93,6 +93,27 @@ describe('HostInsights', () => {
     expect(screen.getByText('₹1234.50')).toBeInTheDocument();
   });
 
+  it('summarises each chart and explains it from the info button', async () => {
+    setup(true);
+    // Earnings: ₹100 in Mar + ₹250 in Apr.
+    const earningsCard = (await screen.findByText('Total earned')).closest('[data-testid="insight-card-summary"]');
+    expect(earningsCard).toHaveTextContent('₹350');
+    expect(earningsCard).toHaveTextContent('₹175');
+    expect(earningsCard).toHaveTextContent('Apr · ₹250');
+    // Status donut: 2 + 1 + 3 + 1 pods.
+    expect(screen.getByTestId('insights-donut-total')).toHaveTextContent('7');
+    expect(screen.getByText('3 · 43%')).toBeInTheDocument();
+    // Participant trend: 2 guests then 1 guest (the host's seat is not counted).
+    const guests = screen.getByText('Total guests').closest('[data-testid="insight-card-summary"]');
+    expect(guests).toHaveTextContent('3');
+    expect(guests).toHaveTextContent('1.5');
+    // Every chart carries an explanation.
+    const infoButtons = screen.getAllByRole('button', { name: 'About this chart' });
+    expect(infoButtons).toHaveLength(4);
+    fireEvent.click(infoButtons[1]);
+    expect(screen.getByText(/Host payouts approved for you/)).toBeVisible();
+  });
+
   it('shows empty states when there is no chartable data', () => {
     setup(false, [{ pod_date_time: null, pod_attendees: [], pod_hosts_id: [] }]);
     // Every chart with all-zero data shows the shared empty message.
@@ -110,6 +131,16 @@ describe('HostInsights', () => {
     fireEvent.click(within(dialog).getByText('Apply'));
     // The chart title updates to the newly-applied range.
     expect(await screen.findByText('Pods Hosted in Past 3 Months')).toBeInTheDocument();
+  });
+
+  it('dismisses the filter sheet with Escape and keeps the applied range', async () => {
+    setup(true);
+    fireEvent.click(screen.getByLabelText('Filter pods by month'));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByText('Past 3 Months'));
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByText('Pods Hosted in Past 6 Months')).toBeInTheDocument();
   });
 
   it('closes the filter sheet on Reset without changing the applied range', async () => {

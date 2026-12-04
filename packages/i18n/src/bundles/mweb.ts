@@ -4663,6 +4663,25 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         statusOngoing: 'Ongoing',
         statusCompleted: 'Completed',
         statusCancelled: 'Cancelled',
+        statTotalPods: 'Total pods',
+        statTotalEarned: 'Total earned',
+        statTotalGuests: 'Total guests',
+        statAvgMonth: 'Avg / month',
+        statAvgPod: 'Avg / pod',
+        statBusiestMonth: 'Busiest month',
+        statBestMonth: 'Best month',
+        statBiggestPod: 'Biggest pod',
+        donutTotal: 'Total pods',
+        legendValue: '{count} · {percent}%',
+        aboutChart: 'About this chart',
+        infoPods:
+          'Each point is the number of your pods that take place in that month. Use the filter to change the months shown. Cancelled pods are not counted.',
+        infoEarnings:
+          'Host payouts approved for you in each of the last 12 months, counted in the month they were approved. Each bar is one month.',
+        infoStatus:
+          'How all your pods split by state, including cancelled ones. The centre shows the total and each row its count and share.',
+        infoParticipants:
+          'Guests who took a seat in each pod you hosted, oldest pod first. Your own spot is not counted.',
       },
     },
     hostManage: {

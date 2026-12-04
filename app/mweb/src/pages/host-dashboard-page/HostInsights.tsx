@@ -5,12 +5,13 @@ import { useTheme } from '@mui/material/styles';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import { BarChart } from '@mui/x-charts/BarChart';
 import { LineChart } from '@mui/x-charts/LineChart';
-import { PieChart } from '@mui/x-charts/PieChart';
 import { DuncitIconButton } from '@duncit/buttons';
 import { semantic } from '@duncit/auth-tokens';
 import InsightChartCard from './InsightChartCard';
 import HostInsightsFilterSheet from './HostInsightsFilterSheet';
 import StatCard from './StatCard';
+import StatusDonut from './StatusDonut';
+import { barValueLabel, countAxis, moneyTooltip } from './chart-format';
 import SectionHeader from '../../components/SectionHeader';
 import { HOST_INSIGHTS } from './queries';
 import {
@@ -20,7 +21,9 @@ import {
   buildParticipantTrend,
   buildPodsOverTime,
   buildStatusSlices,
+  compactAmount,
   hostRangeMeta,
+  insightSummaryItems,
   type HostChartRange,
 } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -29,6 +32,7 @@ const ALL_TIME_FROM = '1970-01-01T00:00:00.000Z';
 const CHART_HEIGHT = 220;
 const BAR_RADIUS = 6;
 const INFO = semantic.info;
+const MAX_LABELLED_POINTS = 12;
 const EMPTY_COUNTS = { upcoming: 0, ongoing: 0, completed: 0, cancelled: 0 };
 
 interface HostPod {
@@ -77,6 +81,8 @@ export default function HostInsights({ pods, currency }: Readonly<Props>) {
 
       <InsightChartCard
         title={meta.title}
+        info={t('mweb.hostDashboard.insights.infoPods')}
+        summary={insightSummaryItems(overTime, 'pods', t)}
         empty={allZero(overTime)}
         action={
           <Tooltip title={t('mweb.common.filter')}>
@@ -94,36 +100,65 @@ export default function HostInsights({ pods, currency }: Readonly<Props>) {
         <LineChart
           height={CHART_HEIGHT}
           xAxis={[{ scaleType: 'point', data: overTime.map((d) => d.label) }]}
-          series={[{ data: overTime.map((d) => d.value), color: primary, area: true, showMark: true }]}
+          yAxis={countAxis(overTime)}
+          series={[
+            { data: overTime.map((d) => d.value), color: primary, area: true, showMark: true },
+          ]}
+          hideLegend
         />
       </InsightChartCard>
 
-      <InsightChartCard title={t('mweb.common.monthlyHostEarnings')} empty={allZero(earnings)}>
+      <InsightChartCard
+        title={t('mweb.common.monthlyHostEarnings')}
+        info={t('mweb.hostDashboard.insights.infoEarnings')}
+        summary={insightSummaryItems(earnings, 'earnings', t, currency)}
+        empty={allZero(earnings)}
+      >
         <BarChart
           height={CHART_HEIGHT}
           borderRadius={BAR_RADIUS}
           xAxis={[{ scaleType: 'band', data: earnings.map((d) => d.label) }]}
-          series={[{ data: earnings.map((d) => d.value), color: primary }]}
-        />
-      </InsightChartCard>
-
-      <InsightChartCard title={t('mweb.common.podStatusDistribution')} empty={allZero(statusSlices)}>
-        <PieChart
-          height={CHART_HEIGHT}
+          yAxis={[{ min: 0, valueFormatter: compactAmount }]}
           series={[
             {
-              innerRadius: 50,
-              data: statusSlices.map((s, i) => ({ id: i, value: s.value, label: s.label, color: s.color })),
+              data: earnings.map((d) => d.value),
+              color: primary,
+              valueFormatter: moneyTooltip(currency),
+              barLabel: barValueLabel,
+              barLabelPlacement: 'outside',
             },
           ]}
+          hideLegend
         />
       </InsightChartCard>
 
-      <InsightChartCard title={t('mweb.common.participantTrend')} empty={allZero(participants)}>
+      <InsightChartCard
+        title={t('mweb.common.podStatusDistribution')}
+        info={t('mweb.hostDashboard.insights.infoStatus')}
+        empty={allZero(statusSlices)}
+      >
+        <StatusDonut slices={statusSlices} />
+      </InsightChartCard>
+
+      <InsightChartCard
+        title={t('mweb.common.participantTrend')}
+        info={t('mweb.hostDashboard.insights.infoParticipants')}
+        summary={insightSummaryItems(participants, 'guests', t)}
+        empty={allZero(participants)}
+      >
         <LineChart
           height={CHART_HEIGHT}
           xAxis={[{ scaleType: 'point', data: participants.map((d) => d.label) }]}
-          series={[{ data: participants.map((d) => d.value), color: INFO, area: true, showMark: false }]}
+          yAxis={countAxis(participants)}
+          series={[
+            {
+              data: participants.map((d) => d.value),
+              color: INFO,
+              area: true,
+              showMark: participants.length <= MAX_LABELLED_POINTS,
+            },
+          ]}
+          hideLegend
         />
       </InsightChartCard>
 

@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -122,16 +122,18 @@ describe('HostDashboardPage', () => {
     setup([meMock(), podsMock]);
     await screen.findByText('AVAILABLE BALANCE');
     // 3 pods total, 1 upcoming (future), 2 paid (non-FREE).
-    expect(await screen.findByText('3')).toBeInTheDocument();
-    const podStats = screen
-      .getAllByTestId('stat-tile')
-      .filter((tile) => ['Pods', 'Upcoming', 'Paid'].includes(tile.firstChild?.textContent ?? ''))
-      .map((tile) => [tile.firstChild?.textContent, tile.lastChild?.textContent]);
-    expect(podStats).toEqual([
-      ['Pods', '3'],
-      ['Upcoming', '1'],
-      ['Paid', '2'],
-    ]);
+    const podStats = () =>
+      screen
+        .getAllByTestId('stat-tile')
+        .filter((tile) => ['Pods', 'Upcoming', 'Paid'].includes(tile.firstChild?.textContent ?? ''))
+        .map((tile) => [tile.firstChild?.textContent, tile.lastChild?.textContent]);
+    await waitFor(() =>
+      expect(podStats()).toEqual([
+        ['Pods', '3'],
+        ['Upcoming', '1'],
+        ['Paid', '2'],
+      ]),
+    );
   });
 
   it('shows the health score and navigates on health row click', async () => {

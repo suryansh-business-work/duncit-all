@@ -23,6 +23,9 @@ interface Props {
   query: string;
   countFor: (item: StudioOptionItem, mode: PartnerStudioMode | null) => number;
   onOpen: (entry: StudioSearchEntry) => void;
+  /** Whether the recent pages are shown; the partner can hide them for good. */
+  recentShown: boolean;
+  onToggleRecent: () => void;
 }
 
 /**
@@ -39,6 +42,8 @@ export function StudioOptionsList({
   query,
   countFor,
   onOpen,
+  recentShown,
+  onToggleRecent,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [info, setInfo] = useState<StudioOptionItem | null>(null);
@@ -79,6 +84,22 @@ export function StudioOptionsList({
           id={searching ? 'results' : 'recent'}
           title={t(searching ? 'studioMenu.search.results' : 'studioMenu.search.recent')}
           rows={results.map((entry) => row(entry, true))}
+          fold={
+            searching
+              ? undefined
+              : {
+                  open: recentShown,
+                  onToggle: onToggleRecent,
+                  text: t(
+                    recentShown ? 'studioMenu.search.hideRecent' : 'studioMenu.search.showRecent',
+                  ),
+                  label: t(
+                    recentShown
+                      ? 'studioMenu.search.hideRecentLabel'
+                      : 'studioMenu.search.showRecentLabel',
+                  ),
+                }
+          }
         />
       ) : null}
       {searching

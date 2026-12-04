@@ -24,12 +24,11 @@ const childRoutes = (nav: readonly AppNavItem[], labelKey: string) => (group(nav
 const studioPart = (nav: readonly AppNavItem[]) => nav.slice(0, nav.length - tailKeys.length);
 
 describe('buildNav — every studio is grouped the same way', () => {
-  it('opens the Venue Studio with All options, Dashboard and Calendar, then Venues, Pods, Requests, Food and Finance', () => {
+  it('opens the Venue Studio with All options, then Insights, Venues, Pods, Requests, Food and Finance', () => {
     const nav = buildNav(['VENUE_OWNER']);
     expect(keysOf(studioPart(nav))).toEqual([
       'studioMenu.allOptions',
-      'mweb.studioOptions.dashboard',
-      'mweb.studioOptions.venueCalendar',
+      'studioMenu.group.insights',
       'studioMenu.group.venues',
       'studioMenu.group.pods',
       'studioMenu.group.requests',
@@ -37,8 +36,7 @@ describe('buildNav — every studio is grouped the same way', () => {
       'studioMenu.group.finance',
     ]);
     expect(nav[0]).toMatchObject({ to: '/venues/options', icon: 'widgets' });
-    expect(nav[1]).toMatchObject({ to: '/venues/dashboard' });
-    expect(nav[2]).toMatchObject({ to: '/venues/calendar' });
+    expect(childRoutes(nav, 'studioMenu.group.insights')).toEqual(['/venues/dashboard']);
   });
 
   it('lists each Venue group’s options in the agreed order', () => {
@@ -47,7 +45,9 @@ describe('buildNav — every studio is grouped the same way', () => {
       '/register-venue', '/venues/type-capacity', '/venues/amenities', '/venues/leaves', '/venues/fees',
       '/venues/price-rules', '/venues/settings', '/venues/publish', '/venues/banner-kit', '/verification',
     ]);
-    expect(childRoutes(nav, 'studioMenu.group.pods')).toEqual(['/venues/pods', '/venues/chats', '/venues/rented-items', '/venues/banners']);
+    expect(childRoutes(nav, 'studioMenu.group.pods')).toEqual([
+      '/venues/pods', '/venues/calendar', '/venues/chats', '/venues/rented-items', '/venues/banners',
+    ]);
     expect(childRoutes(nav, 'studioMenu.group.requests')).toEqual([
       '/venues/requests', '/venues/pod-requests', '/venues/change-requests', '/venues/auto-pods', '/venues/nearby-hosts',
     ]);
@@ -57,11 +57,11 @@ describe('buildNav — every studio is grouped the same way', () => {
     expect(childRoutes(nav, 'studioMenu.group.finance')).toEqual(['/venues/earnings', '/wallet']);
   });
 
-  it('groups the Host Studio: Pods, Requests, Profile, Finance — no single "Host Options" row', () => {
+  it('groups the Host Studio: Insights, Pods, Requests, Profile, Finance — no single "Host Options" row', () => {
     const nav = buildNav(['HOST'], { autoPods: true });
     expect(keysOf(studioPart(nav))).toEqual([
       'studioMenu.allOptions',
-      'mweb.studioOptions.dashboard',
+      'studioMenu.group.insights',
       'studioMenu.group.pods',
       'studioMenu.group.requests',
       'studioMenu.group.profile',
@@ -79,7 +79,7 @@ describe('buildNav — every studio is grouped the same way', () => {
   it('groups the Brand and Club Admin Studios', () => {
     const brand = buildNav(['ECOMM_MANAGER'], { products: true });
     expect(keysOf(studioPart(brand)).slice(1)).toEqual([
-      'mweb.studioOptions.dashboard', 'studioMenu.group.brands', 'studioMenu.group.orders', 'studioMenu.group.finance',
+      'studioMenu.group.insights', 'studioMenu.group.brands', 'studioMenu.group.orders', 'studioMenu.group.finance',
     ]);
     expect(childRoutes(brand, 'studioMenu.group.brands')).toEqual([
       '/ecomm-brand', '/ecomm-brand/integrations', '/ecomm-brand/warehouses', '/verification',
@@ -87,7 +87,9 @@ describe('buildNav — every studio is grouped the same way', () => {
     expect(childRoutes(brand, 'studioMenu.group.orders')).toEqual([
       '/ecomm-brand/orders', '/ecomm-brand/returns', '/ecomm-brand/deletion-refunds',
     ]);
+    expect(childRoutes(brand, 'studioMenu.group.insights')).toEqual(['/ecomm/dashboard']);
     const club = buildNav(['CLUB_ADMIN'], { autoPods: true });
+    expect(childRoutes(club, 'studioMenu.group.insights')).toEqual(['/club-admin/dashboard']);
     expect(childRoutes(club, 'studioMenu.group.clubs')).toEqual(['/club-admin/clubs', '/club-admin/monitoring', '/verification']);
     expect(childRoutes(club, 'studioMenu.group.requests')).toEqual(['/club-admin/auto-pods', '/club-admin/change-requests']);
   });

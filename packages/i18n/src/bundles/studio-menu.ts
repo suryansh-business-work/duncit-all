@@ -13,6 +13,7 @@ import type { NestedCatalogue } from '../catalogue';
 export const STUDIO_MENU_BUNDLE: NestedCatalogue = {
   studioMenu: {
     group: {
+      insights: 'Insights',
       venues: 'Venues',
       pods: 'Pods',
       requests: 'Requests',
@@ -174,6 +175,10 @@ export const STUDIO_MENU_BUNDLE: NestedCatalogue = {
       clear: 'Clear search',
       noResults: 'Nothing matches “{query}”',
       recent: 'Recent',
+      hideRecent: 'Hide',
+      showRecent: 'Show',
+      hideRecentLabel: 'Hide recent pages',
+      showRecentLabel: 'Show recent pages',
       results: 'Results',
       inStudio: '{label} · {studio}',
     },

@@ -59,7 +59,7 @@ const OPTION_NAV_ICON: Readonly<Record<StudioOptionIcon, string>> = {
 
 /** Each menu group's glyph in the sidebar. */
 const GROUP_NAV_ICON: Readonly<Record<StudioMenuSection['key'], string>> = {
-  top: 'dashboard',
+  insights: 'insights',
   venues: 'storefront',
   pods: 'community',
   requests: 'host-request',
@@ -120,8 +120,8 @@ export function sharedTail(): AppNavItem[] {
 
 /**
  * A studio's sidebar, the same groups in the same order as its All options page
- * and the apps' Studio: All options, then the top row (Dashboard, and Calendar
- * in the Venue Studio), then each group, collapsible. Auto Pods follows its
+ * and the apps' Studio: All options, then each group, collapsible, starting
+ * with Insights (the dashboard). Auto Pods follows its
  * flag exactly as the All options page does, and an option whose Studio flag
  * is off (`flags`) is left out; an empty group is left out.
  */
@@ -137,8 +137,6 @@ export function studioNestedNavItems(
     studioOptionsFor(section.mode, [section.role], { autoPods, flags }),
   );
   const allOptions: AppNavItem = { label: 'studioMenu.allOptions', labelKey: 'studioMenu.allOptions', to: entry.portal, icon: 'widgets' };
-  const top = sections.find((menu) => menu.key === 'top')?.items.map((option) => optionNavItem(option, badges)) ?? [];
-  const groups = sections.filter((menu) => menu.key !== 'top').map((menu) => groupNavItem(menu, badges));
-  return [allOptions, ...top, ...groups];
+  return [allOptions, ...sections.map((menu) => groupNavItem(menu, badges))];
 }
 

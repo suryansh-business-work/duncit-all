@@ -44,7 +44,7 @@ export type StudioOptionIcon =
  * options above the groups (Dashboard, and Calendar in the Venue Studio).
  */
 export type StudioGroupKey =
-  | 'top'
+  | 'insights'
   | 'venues'
   | 'pods'
   | 'requests'

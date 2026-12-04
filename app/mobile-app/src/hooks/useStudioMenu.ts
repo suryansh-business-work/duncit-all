@@ -31,6 +31,9 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 /** Where the Studio pages opened lately are remembered on this device. */
 export const STUDIO_RECENT_KEY = 'duncit.studio_recent';
 
+/** Set to '1' once the partner hides the recent pages; they stay hidden until shown again. */
+export const STUDIO_RECENT_HIDDEN_KEY = 'duncit.studio_recent_hidden';
+
 /**
  * Everything the Studio screen draws for one studio, from the shared catalogue:
  * its groups, the search over every studio the partner holds (with the recent
@@ -51,6 +54,7 @@ export function useStudioMenu(
   const fetchAutoPodCounts = useAutoPodCountsStore((s) => s.fetch);
   const [query, setQuery] = useState('');
   const [recent, setRecent] = useState<string[]>([]);
+  const [recentShown, setRecentShown] = useState(true);
   const [venueWaiting, setVenueWaiting] = useState(0);
   // An option whose Admin app flag is off is hidden here and in the search.
   const appFlags = usePublicFeatureFlags();
@@ -76,7 +80,18 @@ export function useStudioMenu(
           setRecent(parsed.filter((id): id is string => typeof id === 'string'));
       })
       .catch((error: unknown) => logs.mobileApp.warn('useStudioMenu', 'readRecent', { error }));
+    getItem(STUDIO_RECENT_HIDDEN_KEY)
+      .then((raw) => setRecentShown(raw !== '1'))
+      .catch((error: unknown) =>
+        logs.mobileApp.warn('useStudioMenu', 'readRecentHidden', { error }),
+      );
   }, []);
+
+  const toggleRecent = () => {
+    const next = !recentShown;
+    setRecentShown(next);
+    fireAndForget(setItem(STUDIO_RECENT_HIDDEN_KEY, next ? '0' : '1'));
+  };
 
   useEffect(() => {
     if (autoPods) fireAndForget(fetchAutoPodCounts());
@@ -112,5 +127,15 @@ export function useStudioMenu(
     else fireAndForget(Linking.openURL(target.url));
   };
 
-  return { query, setQuery, sections, results, searching: query.trim() !== '', countFor, open };
+  return {
+    query,
+    setQuery,
+    sections,
+    results,
+    searching: query.trim() !== '',
+    countFor,
+    open,
+    recentShown,
+    toggleRecent,
+  };
 }

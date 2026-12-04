@@ -27,20 +27,20 @@ const groupOf = (mode: PartnerStudioMode) =>
   );
 
 describe('STUDIO_OPTION_LIST', () => {
-  it('groups the Venue Studio as agreed: Venues, Pods, Requests, Food, Finance under Dashboard and Calendar', () => {
+  it('groups the Venue Studio as agreed: Insights, Venues, Pods (with the Calendar), Requests, Food, Finance', () => {
     expect(groupOf('VENUE')).toEqual({
-      top: ['dashboard', 'calendar'],
+      insights: ['dashboard'],
       venues: ['venues', 'type-capacity', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish', 'banner-kit', 'verification'],
-      pods: ['pods', 'chat', 'rented-items', 'banners'],
+      pods: ['pods', 'calendar', 'chat', 'rented-items', 'banners'],
       requests: ['slot-requests', 'pod-requests', 'change-requests', 'auto-pods', 'nearby'],
       food: ['food-dashboard', 'food-menu', 'food-orders', 'food-coupons', 'food-settings'],
       finance: ['earnings', 'withdrawal'],
     });
   });
 
-  it('groups the Host Studio: Pods, Requests, Profile, Finance', () => {
+  it('groups the Host Studio: Insights, Pods, Requests, Profile, Finance', () => {
     expect(groupOf('HOST')).toEqual({
-      top: ['dashboard'],
+      insights: ['dashboard'],
       pods: ['create', 'pods', 'requested', 'drafts', 'auto-pods'],
       requests: ['pod-requests', 'event-requests', 'change-requests', 'nearby'],
       profile: ['publish', 'banner-kit', 'banners', 'categories', 'verification'],
@@ -50,13 +50,13 @@ describe('STUDIO_OPTION_LIST', () => {
 
   it('groups the Brand and Club Admin Studios', () => {
     expect(groupOf('ECOMM')).toEqual({
-      top: ['dashboard'],
+      insights: ['dashboard'],
       brands: ['brands', 'integrations', 'warehouses', 'verification'],
       orders: ['orders', 'returns', 'deletion-refunds'],
       finance: ['withdrawal'],
     });
     expect(groupOf('CLUB')).toEqual({
-      top: ['dashboard'],
+      insights: ['dashboard'],
       clubs: ['clubs', 'monitoring', 'verification'],
       requests: ['auto-pods', 'change-requests'],
       finance: ['withdrawal'],
@@ -161,10 +161,10 @@ describe('STUDIO_SHARED_SECTIONS', () => {
 });
 
 describe('studioMenuSections', () => {
-  it('draws a studio’s groups in its order, the top row without a heading', () => {
+  it('draws a studio’s groups in its order, each under its heading', () => {
     const sections = studioMenuSections('VENUE', STUDIO_OPTION_LIST.VENUE);
     expect(sections.map((section) => [section.key, section.labelKey])).toEqual([
-      ['top', null],
+      ['insights', 'studioMenu.group.insights'],
       ['venues', 'studioMenu.group.venues'],
       ['pods', 'studioMenu.group.pods'],
       ['requests', 'studioMenu.group.requests'],
@@ -180,8 +180,8 @@ describe('studioMenuSections', () => {
     expect(studioMenuSections('HOST', [])).toEqual([]);
   });
 
-  it('names a heading for every group but the top row', () => {
-    expect(studioGroupLabelKey('top')).toBeNull();
+  it('names a heading for every group, Insights included', () => {
+    expect(studioGroupLabelKey('insights')).toBe('studioMenu.group.insights');
     expect(studioGroupLabelKey('food')).toBe('studioMenu.group.food');
   });
 });

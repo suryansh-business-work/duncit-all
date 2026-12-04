@@ -24,6 +24,9 @@ import { openPartnerPortal } from './openPartnerPortal';
 /** Where the Studio pages opened lately are remembered, per browser. */
 export const STUDIO_RECENT_KEY = 'mweb_studio_recent';
 
+/** Set to '1' once the partner hides the recent pages; they stay hidden until shown again. */
+export const STUDIO_RECENT_HIDDEN_KEY = 'mweb_studio_recent_hidden';
+
 /** What waits on the venue on Workshop & Event Requests — the Partner app reads the same two counts. */
 export const MWEB_VENUE_REQUESTS_WAITING = gql`
   query MwebVenueRequestsWaiting {
@@ -49,6 +52,15 @@ function readRecent(): string[] {
   }
 }
 
+function readRecentShown(): boolean {
+  try {
+    return globalThis.localStorage?.getItem(STUDIO_RECENT_HIDDEN_KEY) !== '1';
+  } catch {
+    // Blocked storage: the recent pages show, as they do by default.
+    return true;
+  }
+}
+
 /**
  * Everything the Studio page draws for one studio, from the shared catalogue:
  * its groups, the search over every studio the partner holds (with the recent
@@ -60,6 +72,7 @@ export function useStudioMenu(mode: PartnerStudioMode, roles: readonly string[],
   const { setMode } = useStudioMode();
   const [query, setQuery] = useState('');
   const [recent, setRecent] = useState(readRecent);
+  const [recentShown, setRecentShown] = useState(readRecentShown);
   // An option whose Admin app flag is off is hidden here and in the search.
   const appFlags = usePublicFeatureFlags();
   const items = useMemo(() => studioOptionsFor(mode, roles, { autoPods, appFlags }), [mode, roles, autoPods, appFlags]);
@@ -101,5 +114,15 @@ export function useStudioMenu(mode: PartnerStudioMode, roles: readonly string[],
     else openPartnerPortal(entry.item.portal);
   };
 
-  return { query, setQuery, sections, results, searching: query.trim() !== '', countFor, open };
+  const toggleRecent = () => {
+    const next = !recentShown;
+    setRecentShown(next);
+    try {
+      globalThis.localStorage?.setItem(STUDIO_RECENT_HIDDEN_KEY, next ? '0' : '1');
+    } catch {
+      // Not remembered: the choice still holds until the page is left.
+    }
+  };
+
+  return { query, setQuery, sections, results, searching: query.trim() !== '', countFor, open, recentShown, toggleRecent };
 }

@@ -6,11 +6,22 @@ import { layout } from '@duncit/auth-tokens';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
+/** A fold the parent owns and remembers (Recent), shown as a word, not a chevron. */
+export interface StudioGroupFold {
+  open: boolean;
+  onToggle: () => void;
+  /** The word on the heading: "Hide" while open, "Show" while folded. */
+  text: string;
+  /** What the button does, for screen readers. */
+  label: string;
+}
+
 interface Props {
   id: string;
   /** The heading; `null` for the top row, which is never folded. */
   title: string | null;
   rows: readonly { key: string; node: ReactNode }[];
+  fold?: StudioGroupFold;
 }
 
 /**
@@ -18,9 +29,11 @@ interface Props {
  * StudioMenuGroup: a heading the partner can tap to fold it away, then its rows
  * in one card with hairlines between them.
  */
-export function StudioMenuGroup({ id, title, rows }: Readonly<Props>) {
+export function StudioMenuGroup({ id, title, rows, fold }: Readonly<Props>) {
   const { muted } = useThemeColors();
-  const [open, setOpen] = useState(true);
+  const [ownOpen, setOwnOpen] = useState(true);
+  const open = fold?.open ?? ownOpen;
+  const toggle = fold?.onToggle ?? (() => setOwnOpen((value) => !value));
   const card = (
     <SurfaceCard testID={`studio-group-${id}`} padding={0} overflow="hidden">
       {rows.map((row, index) => (
@@ -36,10 +49,10 @@ export function StudioMenuGroup({ id, title, rows }: Readonly<Props>) {
       <XStack
         testID={`studio-group-${id}-toggle`}
         role="button"
-        aria-label={title}
+        aria-label={fold?.label ?? title}
         aria-expanded={open}
         tabIndex={0}
-        onPress={() => setOpen((value) => !value)}
+        onPress={toggle}
         minHeight={layout.touchTargetIos}
         alignItems="center"
         justifyContent="space-between"
@@ -55,7 +68,13 @@ export function StudioMenuGroup({ id, title, rows }: Readonly<Props>) {
         >
           {title}
         </Text>
-        <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={muted} />
+        {fold ? (
+          <Text fontSize={14} fontWeight="600" color="$primary">
+            {fold.text}
+          </Text>
+        ) : (
+          <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={muted} />
+        )}
       </XStack>
       {open ? card : null}
     </YStack>

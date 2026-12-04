@@ -118,6 +118,8 @@ function StudioOptionsScreen({
               searching={menu.searching}
               query={menu.query}
               countFor={menu.countFor}
+              recentShown={menu.recentShown}
+              onToggleRecent={menu.toggleRecent}
               // A result from another Host, Venue or Club Admin studio switches into
               // it, so it passes the same verified-email gate a role switch does.
               onOpen={(found) =>

@@ -99,6 +99,8 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
       searching={menu.searching}
       query={menu.query}
       countFor={menu.countFor}
+      recentShown={menu.recentShown}
+      onToggleRecent={menu.toggleRecent}
       // A result from another Host, Venue or Club Admin studio switches into
       // it, so it passes the same verified-email gate a role switch does.
       onOpen={(found) => (found.mode && found.mode !== mode ? emailGate.guard(found.mode, () => menu.open(found)) : menu.open(found))}

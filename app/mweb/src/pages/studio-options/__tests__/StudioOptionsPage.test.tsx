@@ -146,7 +146,7 @@ describe('StudioOptionsPage', () => {
   it('heads each group as the Partner sidebar does, and folds a group away on tap', () => {
     renderPage('VENUE', ['VENUE_OWNER']);
     const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-    expect(headings).toEqual(['Venues', 'Pods', 'Requests', 'Food', 'Finance', 'Help', 'Gig Jobs', 'Earn']);
+    expect(headings).toEqual(['Insights', 'Venues', 'Pods', 'Requests', 'Food', 'Finance', 'Help', 'Gig Jobs', 'Earn']);
     const toggle = screen.getByTestId('studio-group-food-toggle');
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     fireEvent.click(toggle);

@@ -72,15 +72,15 @@ export const STUDIO_OPTIONS_ENTRY: Readonly<Record<PartnerStudioMode, StudioOpti
 
 /** Each studio's groups, top to bottom — the order every surface draws them in. */
 export const STUDIO_GROUP_ORDER: Readonly<Record<PartnerStudioMode, readonly StudioGroupKey[]>> = {
-  VENUE: ['top', 'venues', 'pods', 'requests', 'food', 'finance'],
-  HOST: ['top', 'pods', 'requests', 'profile', 'finance'],
-  ECOMM: ['top', 'brands', 'orders', 'finance'],
-  CLUB: ['top', 'clubs', 'requests', 'finance'],
+  VENUE: ['insights', 'venues', 'pods', 'requests', 'food', 'finance'],
+  HOST: ['insights', 'pods', 'requests', 'profile', 'finance'],
+  ECOMM: ['insights', 'brands', 'orders', 'finance'],
+  CLUB: ['insights', 'clubs', 'requests', 'finance'],
 };
 
-/** A group's heading key (`top` has none). */
-export function studioGroupLabelKey(group: StudioGroupKey | StudioSharedGroupKey): string | null {
-  return group === 'top' ? null : `studioMenu.group.${group}`;
+/** A group's heading key: every group has one, Insights (the dashboard) included. */
+export function studioGroupLabelKey(group: StudioGroupKey | StudioSharedGroupKey): string {
+  return `studioMenu.group.${group}`;
 }
 
 const sharedOption = (

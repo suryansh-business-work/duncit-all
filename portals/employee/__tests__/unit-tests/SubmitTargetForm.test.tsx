@@ -46,7 +46,8 @@ describe('SubmitTargetForm — the achievements list as a whole', () => {
     const form = screen.getByTestId('submit-target-form');
     expect(await within(form).findByRole('alert')).toHaveTextContent(`Add at most ${max} achievements`);
     expect(onSubmit).not.toHaveBeenCalled();
-  });
+    // Thirty-one form rows: about a second here, well past five on a shared CI runner under coverage.
+  }, 20_000);
 });
 
 describe('useSubmitTarget before the month has loaded', () => {

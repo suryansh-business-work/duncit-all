@@ -319,7 +319,8 @@ describe('the models', () => {
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Language' }));
     fireEvent.click(screen.getByRole('option', { name: /Hinglish/ }));
     await startTest();
-    speak(10);
+    // Under a second: too short to read while still listening, so the one read is the last, on Stop.
+    speak(5);
     stopTest();
     expect(await pane('small').findByText('Done', undefined, LONG)).toBeInTheDocument();
     expect(pane('small').getByText('Nothing heard yet.')).toBeInTheDocument();

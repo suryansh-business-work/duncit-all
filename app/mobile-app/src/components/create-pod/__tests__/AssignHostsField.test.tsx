@@ -72,10 +72,12 @@ describe('AssignHostsField', () => {
     renderWithProviders(<AssignHostsField hosts={[]} onChange={jest.fn()} search={search} />);
     typeInSearch('as');
     await waitFor(() => expect(screen.getByTestId('create-pod-host-h1')).toBeOnTheScreen());
+    // Gone at once — no waiting out the debounce. Spaces alone count as empty.
+    typeInSearch('   ');
+    expect(screen.queryByTestId('create-pod-host-h1')).toBeNull();
     typeInSearch('');
-    await waitFor(() => expect(screen.getByTestId('create-pod-hosts-search').props.value).toBe(''));
-    await waitFor(() => expect(screen.queryByTestId('create-pod-host-h1')).toBeNull(), {
-      timeout: 3000,
-    });
+    expect(screen.getByTestId('create-pod-hosts-search').props.value).toBe('');
+    expect(screen.queryByTestId('create-pod-host-h1')).toBeNull();
+    expect(search).toHaveBeenCalledTimes(1);
   });
 });

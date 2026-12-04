@@ -79,6 +79,8 @@ export function AssignHostsField({ hosts, onChange, search }: Readonly<Props>) {
   }, [term, search]);
 
   const chosen = new Set(hosts.map((host) => host.user_id));
+  // An emptied box hides the last matches at once, not after the debounce.
+  const shown = query.trim() ? results : [];
   const add = (host: PodHostOption) => {
     onChange([...hosts, host]);
     setQuery('');
@@ -124,7 +126,7 @@ export function AssignHostsField({ hosts, onChange, search }: Readonly<Props>) {
           color="$primary"
         />
       ) : null}
-      {results
+      {shown
         .filter((host) => !chosen.has(host.user_id))
         .map((host) => (
           <XStack

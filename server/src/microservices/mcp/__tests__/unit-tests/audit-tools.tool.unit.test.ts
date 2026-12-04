@@ -48,11 +48,12 @@ describe('mcp_audit_tools — the catalog', () => {
     // + 4 pod money tools (read-only)
     // + tech_mobile_release_readiness + uploads_upload_file (a write that can fetch a link) are curated.
     // pods_page_state and simulator_screenshot, both reads, are two of them.
+    // + tech_runtime_health and tech_runtime_error_details (Tech › Runtime Health, read-only).
     // + the OpenWA tools (the registry's).
     expect(OPENWA.total).toBeGreaterThan(100);
-    expect(report.total_tools).toBe(51 + OPENWA.total);
-    expect(report.by_kind).toEqual({ CURATED: 38 + OPENWA.total, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 35 + OPENWA.read, WRITE: 13 + OPENWA.write, DESTRUCTIVE: 3 + OPENWA.destructive });
+    expect(report.total_tools).toBe(53 + OPENWA.total);
+    expect(report.by_kind).toEqual({ CURATED: 40 + OPENWA.total, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 37 + OPENWA.read, WRITE: 13 + OPENWA.write, DESTRUCTIVE: 3 + OPENWA.destructive });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
@@ -139,15 +140,15 @@ describe('mcp_audit_tools — scope "mine"', () => {
     expect(mine?.usable_tools).toBe(24);
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
-    // The OpenWA tools need the Tech console.
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 27 + OPENWA.total });
+    // The OpenWA tools and the 2 Runtime Health tools need the Tech console.
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 29 + OPENWA.total });
   });
 
   it('accounts for every tool on a read-only connection', async () => {
     const { mine } = await audit({}, { scopes: READ_ONLY });
     // A write is refused for the connection before its console is asked about (move_crm_leads included).
     const openwaWrites = OPENWA.write + OPENWA.destructive;
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 16 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 15 + OPENWA.read });
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 16 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 17 + OPENWA.read });
     expect((mine?.usable_tools ?? 0) + Object.values(mine?.hidden_tools ?? {}).reduce((a, b) => a + b, 0)).toBe(catalog.tools.length);
   });
 

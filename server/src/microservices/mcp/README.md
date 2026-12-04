@@ -366,7 +366,7 @@ needing `mcp_confirm` — `ai_set_open_ai_default_model`, `ai_set_open_ai_model_
 | --- | --- | --- |
 | `ai_open_ai_model_catalog` | `openAiModelCatalog` | Each kind's default and what it runs on now, the cost marks, when models and prices were last read and which source failed. Reads OpenAI again first when the list is older than an hour. |
 | `ai_open_ai_models_table` | `openAiModelsTable` | Every model the key can call, with switch, efforts, live USD price, warnings, shutdown date and replacement. |
-| `ai_open_ai_model_options` | `openAiModelOptions` | What a picker of one kind offers, and the default it starts on. Also on `intel` and `tech`, whose screens use the shared picker (`packages/shell/src/ai-models`). |
+| `ai_open_ai_model_options` | `openAiModelOptions` | What a picker of one kind offers, and the default it starts on. Also on `intel` and `tech`, whose screens use the shared picker (`packages/shell/src/ai-models`), and on `crm`, whose AI Call dialog picks a chat model. |
 | `ai_sync_open_ai_models` | `syncOpenAiModels` | Outward: reads OpenAI and the public price sources. Switches, efforts and defaults never change. |
 | `ai_set_open_ai_default_model`, `ai_set_open_ai_model_enabled`, `ai_set_open_ai_model_effort` | same names | Confirmed: they change what every AI feature runs on and what OpenAI bills. SUPER_ADMIN and TECH_MANAGER, checked by the resolver. |
 | `ai_update_open_ai_model_limits` | `updateOpenAiModelLimits` | When a model counts as high cost and how early a shutdown is warned about. |

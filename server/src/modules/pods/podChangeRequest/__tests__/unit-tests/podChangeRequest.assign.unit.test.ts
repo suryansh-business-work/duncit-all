@@ -31,6 +31,7 @@ jest.mock('@modules/pods/pod/pod.service', () => ({
 }));
 jest.mock('@modules/pods/podAudit/podAudit.service', () => ({ podAuditService: { record: jest.fn() } }));
 jest.mock('../../podChangeRequest.notify', () => ({ notifyAttendeesOfVenueChange: jest.fn() }));
+jest.mock('@modules/pods/pod/pod.rescheduleNotify', () => ({ notifyPodRescheduled: jest.fn() }));
 jest.mock('@utils/app-time', () => ({
   ...jest.requireActual('@utils/app-time'),
   appDateTime: (d: Date) => `AT(${new Date(d).toISOString()})`,
@@ -47,6 +48,7 @@ import { breakdownService } from '@modules/finance/finance/breakdown.service';
 import { assertActiveHost, resolveVenueLocation } from '@modules/pods/pod/pod.service';
 import { podAuditService } from '@modules/pods/podAudit/podAudit.service';
 import { notifyAttendeesOfVenueChange } from '../../podChangeRequest.notify';
+import { notifyPodRescheduled } from '@modules/pods/pod/pod.rescheduleNotify';
 import {
   applyReplacement,
   logAssignFailure,
@@ -66,6 +68,7 @@ const activeHost = assertActiveHost as jest.Mock;
 const resolvePlace = resolveVenueLocation as jest.Mock;
 const audit = podAuditService.record as jest.Mock;
 const notifyAttendees = notifyAttendeesOfVenueChange as jest.Mock;
+const notifyRescheduled = notifyPodRescheduled as jest.Mock;
 const logError = logs.server.error as jest.Mock;
 
 const id = (n: number) => new Types.ObjectId(`65f0000000000000000000${String(n).padStart(2, '0')}`);
@@ -133,6 +136,7 @@ beforeEach(() => {
   activeHost.mockResolvedValue(undefined);
   audit.mockResolvedValue(undefined);
   notifyAttendees.mockResolvedValue(undefined);
+  notifyRescheduled.mockResolvedValue(undefined);
   syncRoles.mockResolvedValue(undefined);
 });
 
@@ -210,6 +214,8 @@ describe('applyReplacement — VENUE', () => {
       note: `Change request DUN-CRQ-000007: venue moved to Play Arena (AT(${START.toISOString()}))`,
     });
     expect(notifyAttendees).toHaveBeenCalledWith(pod, 'Play Arena', `AT(${START.toISOString()})`);
+    // Guests not looking at the app are told by WhatsApp and email; the in-app row is the one above.
+    expect(notifyRescheduled).toHaveBeenCalledWith(pod, { inApp: false });
     expect(outcome).toEqual({
       summary: `Play Arena took the pod on AT(${START.toISOString()}).`,
       moved_to: `Play Arena · AT(${START.toISOString()})`,

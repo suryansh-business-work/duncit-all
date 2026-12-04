@@ -1,3 +1,8 @@
+// A join tells the club's followers and a backout WhatsApps the person (fire-and-forget, tested in
+// clubWhatsapp). Loaded for real, the first such call compiles that module tree mid-test — seconds under
+// coverage — and the send outlives the test.
+jest.mock('@modules/clubs/clubWhatsapp/clubWa.followers', () => ({ tellFollowersOfBooking: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('@modules/clubs/clubWhatsapp/clubWa.individual', () => ({ sendBackoutConfirmed: jest.fn().mockResolvedValue(undefined) }));
 import { Types } from 'mongoose';
 import { podMemberService } from '../../podMember.service';
 import { PodMemberModel } from '../../podMember.model';

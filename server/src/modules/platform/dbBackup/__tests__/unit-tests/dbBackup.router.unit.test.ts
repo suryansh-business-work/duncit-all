@@ -46,7 +46,8 @@ describe('GET /db-backups/download', () => {
     const res = await request(app()).get(`/db-backups/download?token=${encodeURIComponent(signDownloadToken('b1'))}`);
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toContain('application/gzip');
-    expect(res.headers['content-disposition']).toContain('attachment; filename="duncit.dbk.gz"');
+    // content-disposition 2 (express 5.3) leaves a plain filename unquoted; 1.x quoted it. Both are RFC 6266.
+    expect(res.headers['content-disposition']).toMatch(/^attachment; filename="?duncit\.dbk\.gz"?$/);
     expect(res.headers['cache-control']).toBe('no-store, max-age=0');
     expect(res.headers['x-robots-tag']).toBe('noindex, nofollow');
     expect(res.body.toString()).toBe('ARCHIVE-BYTES');

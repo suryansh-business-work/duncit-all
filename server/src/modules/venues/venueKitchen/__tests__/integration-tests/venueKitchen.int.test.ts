@@ -289,10 +289,15 @@ describe('what each role may do to an order', () => {
     const session = await screenFor(venue, 'CHEF');
     const moved = await Mutation.moveVenueKitchenOrder({}, { session, order_id: orderId, status: 'ACCEPTED' });
     expect(moved).toMatchObject({ id: orderId, status: 'ACCEPTED', total: null });
-    expect(send).toHaveBeenCalled();
     expect(await refusal(() => Mutation.moveVenueKitchenOrder({}, { session, order_id: orderId, status: 'ACCEPTED' }))).toMatchObject({
       code: 'BAD_REQUEST',
     });
+    expect(await Mutation.moveVenueKitchenOrder({}, { session, order_id: orderId, status: 'PREPARING' })).toMatchObject({ status: 'PREPARING' });
+    // The guest hears only when the food is ready, not of each step on the way.
+    expect(send).not.toHaveBeenCalled();
+    expect(await Mutation.moveVenueKitchenOrder({}, { session, order_id: orderId, status: 'READY' })).toMatchObject({ status: 'READY' });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ event: 'VENUE_FOOD_ORDER_READY', destination: '919876543210' }));
   });
 
   it('keeps serving to the manager and the owner', async () => {

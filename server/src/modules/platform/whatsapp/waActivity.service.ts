@@ -149,7 +149,7 @@ async function reasonsOf(spec: SourceSpec, range: Range): Promise<{ reason: stri
   const rows = await spec.model.aggregate<{ _id: string; count: number }>([
     { $match: { ...spec.match, [spec.dateField]: { $gte: range.from, $lte: range.to }, status: { $in: ['FAILED', 'SKIPPED', 'SUPPRESSED'] }, [spec.reasonField]: { $nin: ['', null] } } },
     { $group: { _id: { $substrCP: [field, 0, 120] }, count: { $sum: 1 } } },
-    { $sort: { count: -1 } },
+    { $sort: { count: -1, _id: 1 } },
     { $limit: 10 },
   ]);
   return rows.map(({ _id, count }) => ({ reason: _id, provider: spec.provider, count }));
@@ -193,6 +193,7 @@ function tallyBy(buckets: readonly Bucket[], key: (bucket: Bucket) => string): {
 
 async function groupActivity(range: Range) {
   const window = { created_at: { $gte: range.from, $lte: range.to } };
+  // Rankings break a tie by name, so the same data always lists in the same order.
   const [actions, topGroups, people] = await Promise.all([
     WaGroupActionModel.aggregate<{ _id: string; count: number; failed: number; people: number }>([
       { $match: window },
@@ -201,13 +202,13 @@ async function groupActivity(range: Range) {
     WaCommunicationModel.aggregate<{ _id: { jid: string; name: string }; count: number; failed: number }>([
       { $match: { ...window, recipient_kind: 'GROUP', status: { $in: ['SENT', 'DELIVERED', 'READ', 'FAILED'] } } },
       { $group: { _id: { jid: '$destination', name: '$destination_name' }, count: { $sum: 1 }, failed: { $sum: { $cond: [{ $eq: ['$status', 'FAILED'] }, 1, 0] } } } },
-      { $sort: { count: -1 } },
+      { $sort: { count: -1, _id: 1 } },
       { $limit: 10 },
     ]),
     WaCommunicationModel.aggregate<{ _id: string; count: number }>([
       { $match: { ...window, initiated_by_name: { $nin: ['', null] }, status: { $in: ['SENT', 'DELIVERED', 'READ'] } } },
       { $group: { _id: '$initiated_by_name', count: { $sum: 1 } } },
-      { $sort: { count: -1 } },
+      { $sort: { count: -1, _id: 1 } },
       { $limit: 10 },
     ]),
   ]);

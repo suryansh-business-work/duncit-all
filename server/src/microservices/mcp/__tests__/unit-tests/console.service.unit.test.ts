@@ -85,7 +85,9 @@ describe('catalogFor', () => {
 
   it('counts tools per category, largest first, with labels', () => {
     const { categories } = catalogFor(catalog, PODS_STAFF, settings(), {});
-    expect(categories.slice(0, 2)).toEqual([
+    expect(categories.slice(0, 3)).toEqual([
+      // One tool per OpenWA capability (the gateway registry's), so its count moves with the registry.
+      { category: 'openwa', label: 'OpenWA (WhatsApp gateway)', tools: catalog.tools.filter((tool) => tool.category === 'openwa').length },
       // 13 lead research tools (PRD 31) + list_crm_leads_to_move and move_crm_leads + get_lead_verification_diagnostics and preview_lead_quality_recalculation.
       { category: 'crm', label: 'CRM', tools: 17 },
       { category: 'pods', label: 'Pods', tools: 13 },

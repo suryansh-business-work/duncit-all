@@ -507,9 +507,12 @@ describe('settingsService integration', () => {
     });
 
     // Default sort matches listFlags (key asc) and the envelope reports clamps.
+    // The seeded flags outgrow one page, so page 1 is listFlags' first 25.
     const all = await settingsService.flagsTable();
-    expect(all.total).toBe((await settingsService.listFlags()).length);
-    expect(all.rows[all.rows.length - 1]!.key).toBe('zz_custom');
+    const listed = (await settingsService.listFlags()).map((f) => f!.key);
+    expect(all.total).toBe(listed.length);
+    expect(all.rows.map((f) => f!.key)).toEqual(listed.slice(0, 25));
+    expect(listed[listed.length - 1]).toBe('zz_custom');
     expect(all.page).toBe(1);
     expect(all.page_size).toBe(25);
 

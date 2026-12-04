@@ -257,7 +257,8 @@ describe('private files', () => {
     expect(opened.headers['x-content-type-options']).toBe('nosniff');
     expect(opened.headers['content-disposition']).toBeUndefined();
     const saved = await request(app).get(`${link.pathname}${link.search}&download=1`);
-    expect(saved.headers['content-disposition']).toBe('attachment; filename="salary.pdf"');
+    // content-disposition 2 (express 5.3) leaves a plain filename unquoted; 1.x quoted it. Both are RFC 6266.
+    expect(saved.headers['content-disposition']).toMatch(/^attachment; filename="?salary\.pdf"?$/);
 
     jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 11 * 60_000);
     expect((await request(app).get(`${link.pathname}${link.search}`)).status).toBe(404);

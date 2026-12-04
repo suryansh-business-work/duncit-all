@@ -56,17 +56,21 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   [
     'app',
     // What the member app and mWeb send that no connector of a plain member
-    // reached: pod challenges, a host's previews, message preferences, uploads
-    // and the member's own bookings and lookups.
+    // reached: pod challenges, a host's previews, message preferences, uploads,
+    // the member's own bookings, onboarding meetings and lookups, and the
+    // studio's banner kit, a brand's change log and Discover nearby's location.
     new Set([
       'QUERY:accountDeletionSettings',
       'QUERY:activeSurveyFor',
       'QUERY:availableCouponsForPod',
+      'QUERY:entityChangeLogsTable',
       'QUERY:giftCardStorefront',
+      'QUERY:location',
       'QUERY:locationLaunchStatus',
       'QUERY:meetingSlots',
       'QUERY:myHostPayouts',
       'QUERY:myMeeting',
+      'QUERY:myMeetings',
       'QUERY:mySurveyResponse',
       'QUERY:myVenueHealth',
       'QUERY:officialStatuses',
@@ -89,6 +93,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:answerPodChallengeQuiz',
       'MUTATION:buzzPodChallenge',
       'MUTATION:cancelMyAccountDeletionRequest',
+      'MUTATION:cancelMyMeeting',
       'MUTATION:castPodChallengePoll',
       'MUTATION:castPodChallengeVote',
       'MUTATION:completePodSettlement',
@@ -96,6 +101,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:controlPodChallengeClock',
       'MUTATION:controlPodChallengeQuiz',
       'MUTATION:createPodChallenge',
+      'MUTATION:generatePodBanners',
       'MUTATION:importRemoteImageToImagekit',
       'MUTATION:judgePodChallengeCompetitor',
       'MUTATION:moderatePodContent',
@@ -108,6 +114,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:recordPodChallengeScore',
       'MUTATION:removePodChallengeEntry',
       'MUTATION:requestMeeting',
+      'MUTATION:rescheduleMyMeeting',
       'MUTATION:sendPodChallengeNotice',
       'MUTATION:setAllMyMailPreferences',
       'MUTATION:setAllMyWhatsappPreferences',
@@ -420,6 +427,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:me',
       'QUERY:myAccountHealth',
       'QUERY:myHostEarningsSummary',
+      'QUERY:myHostPayouts',
       'QUERY:myVenueEarningsSummary',
       'QUERY:myVenuePayouts',
       'QUERY:myWallet',
@@ -427,6 +435,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:myWithdrawals',
       'QUERY:policyBySlug',
       'QUERY:publicAppSettings',
+      'QUERY:publicFinanceSettings',
       'QUERY:publicPartnerFaqs',
       'QUERY:publicPolicies',
       'QUERY:publicUsersByIds',

@@ -31,6 +31,8 @@ const CLUB_WHATSAPP = 'packages/whatsapp-groups/src/club';
 const CLUB_HOSTS = 'packages/club-hosts/src';
 /** The model picker the AI, Intel and Tech consoles share, with its own query. */
 const MODEL_PICKERS = 'packages/shell/src/ai-models';
+/** The Earn journeys, host apply flow and survey gate mWeb mounts (@duncit/earn). */
+const EARN = 'packages/earn/src';
 
 /**
  * What the CRM app's own frame sends. A portal's frame sends the same from
@@ -226,9 +228,10 @@ describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast
 });
 
 describe('the member apps', () => {
+  // mWeb's host apply and survey gate are @duncit/earn's screens (shared with the Partners portal).
   const operations = [
     ...new Set(
-      ['app/mweb/src', 'app/mobile-app/src'].flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))
+      ['app/mweb/src', 'app/mobile-app/src', EARN].flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))
     ),
   ];
   const lent = [...(CONNECTOR_SHARED_FIELDS.get('app') ?? [])];

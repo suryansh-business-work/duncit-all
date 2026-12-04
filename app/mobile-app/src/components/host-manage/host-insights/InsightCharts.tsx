@@ -11,6 +11,8 @@ const Y_LABEL_WIDTH = 36;
 /** Past this many points the value labels would overlap, so only the line shows. */
 const MAX_LABELLED_POINTS = 12;
 const chartWidth = () => Dimensions.get('window').width - 88;
+/** gifted-charts prints axis steps as "4.0"; a count axis reads "4". */
+const wholeNumber = (label: string) => String(Math.round(Number(label)));
 
 /** The amount over one bar; nothing over an empty month. */
 function BarTopLabel({ value }: Readonly<{ value: number }>) {
@@ -100,6 +102,7 @@ export function InsightsLine({
         maxValue={axis.maxValue}
         stepValue={axis.stepValue}
         noOfSections={axis.sections}
+        formatYLabel={wholeNumber}
         yAxisThickness={0}
         yAxisLabelWidth={Y_LABEL_WIDTH}
         xAxisColor={borderColor}

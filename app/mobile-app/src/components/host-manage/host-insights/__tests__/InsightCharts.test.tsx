@@ -57,6 +57,8 @@ describe('InsightsLine', () => {
     expect(props.data.map((d) => d.label)).toEqual(['Jun', 'Jul', 'Aug']);
     expect(props.hideDataPoints).toBe(false);
     expect([props.maxValue, props.stepValue, props.noOfSections]).toEqual([4, 1, 4]);
+    expect(props.formatYLabel?.('4.0')).toBe('4');
+    expect(props.formatYLabel?.('2.5000001')).toBe('3');
     expect(props.areaChart).toBe(true);
   });
 

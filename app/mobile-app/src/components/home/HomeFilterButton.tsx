@@ -17,14 +17,15 @@ interface HomeFilterButtonProps {
   round?: boolean;
 }
 
-/** The active-filter count, in an accent badge on the trigger's corner. */
+/** The active-filter count, in an accent badge inside the trigger's top-right
+ * corner — never sticking out, where the scroll view above clipped it. */
 function FilterBadge({ count }: Readonly<{ count: number }>) {
   return (
     <XStack
       testID="home-filter-badge"
       position="absolute"
-      top={-2}
-      right={-2}
+      top={0}
+      right={0}
       minWidth={18}
       height={18}
       borderRadius={999}

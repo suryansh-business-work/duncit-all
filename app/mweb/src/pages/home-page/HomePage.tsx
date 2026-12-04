@@ -20,6 +20,7 @@ import SomethingForYouRail from './SomethingForYouRail';
 import AdSlot from '../../components/ads/AdSlot';
 import { useSavedPodHearts } from '../../hooks/useSavedPodHearts';
 import { useHomeData } from './useHomeData';
+import { UI } from '../../components/ui-standard';
 import { useCategoryLineIcons } from '../../hooks/useCategoryLineIcons';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -92,13 +93,16 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   const onToggleSave = saved.signedIn ? saved.toggle : undefined;
 
   // One 16px gutter for the whole page (native's paddingHorizontal: 16); the
-  // rails bleed out of it to the screen edges. 24px between sections.
+  // rails bleed out of it to the screen edges. The top group (search, stories,
+  // tiles, the two feature cards) sits 12px apart; sections 20px apart — the
+  // design standard's grid, the same as native.
   return (
     <Stack
       data-testid="home-screen"
-      spacing={3}
-      sx={{ pt: 0.25, mx: { xs: -1.25, sm: -2 }, px: 2, minHeight: '100%' }}
+      spacing={UI.sectionGap}
+      sx={{ pt: 0.25, mx: { xs: -1.25, sm: -2 }, px: UI.gutter, minHeight: '100%' }}
     >
+      <Stack spacing={UI.innerGap}>
       <HomeSearchRow
         locationId={locationId}
         zoneName={zoneName}
@@ -138,12 +142,13 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         savingOf={savingOf}
         onToggleSave={onToggleSave}
       />
+      </Stack>
       <OngoingPodsRail pods={ongoingPods} hostNameOf={hostNameOf} />
       <ClubRecommendationRow clubs={clubs} locations={locations} />
       {clubs.length === 0 ? (
         <HomeEmptyState />
       ) : (
-        <Stack spacing={3} data-tour="home-clubs">
+        <Stack spacing={UI.sectionGap} data-tour="home-clubs">
           {clubs.map((club: any) => (
             <ClubSection
               key={club.id}

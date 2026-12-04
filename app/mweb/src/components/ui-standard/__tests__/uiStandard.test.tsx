@@ -4,7 +4,7 @@ import { CityPhotoHeader, FeatureCard, PillCta, SectionHeader, SquareTile, UI } 
 
 describe('UI layout', () => {
   it('keeps the standard on the 16px gutter, 24px between sections and 12px inside', () => {
-    expect([UI.gutter, UI.sectionGap, UI.innerGap].map((step) => step * 8)).toEqual([16, 24, 12]);
+    expect([UI.gutter, UI.sectionGap, UI.innerGap].map((step) => step * 8)).toEqual([16, 20, 12]);
   });
 });
 

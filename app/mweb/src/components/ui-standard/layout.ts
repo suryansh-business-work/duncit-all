@@ -3,13 +3,13 @@
  * that adopts the standard reads these instead of its own numbers. Spacing is
  * `theme.spacing` steps (8px); radii are multiples of `shape.borderRadius`
  * (16px), so a theme change rescales them all together. Native twin: the same
- * numbers in px (16 / 24 / 12 / 20 / 16).
+ * numbers in px (16 / 20 / 12 / 20 / 16).
  */
 export const UI = {
   /** The page gutter: 16px. */
   gutter: 2,
-  /** Between sections: 24px. */
-  sectionGap: 3,
+  /** Between sections: 20px — the mockup's space above every section title. */
+  sectionGap: 2.5,
   /** Inside a card, between its rows: 12px. */
   innerGap: 1.5,
   /** Between tiles in a rail: 8px. */

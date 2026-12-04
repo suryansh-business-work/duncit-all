@@ -38,7 +38,6 @@ import {
   SomethingForYouRail,
   openSomethingForYouTarget,
 } from '@/components/home/SomethingForYouRail';
-import { useSavedPodHearts } from '@/hooks/useSavedPodHearts';
 import { DEFAULT_HOME_FILTERS, activeFilterCount, type HomeFilters } from '@/utils/home-filters';
 
 /** Scrollable home body (mWeb's HomePage): the search row, stories, category
@@ -69,10 +68,6 @@ export function HomeFeed() {
     Boolean(selectedCategoryId) || filters.price !== 'ALL' || filters.date !== 'ALL';
   const bottomSpace = useBottomNavSpace();
   const { data: meData } = useMe();
-  const saved = useSavedPodHearts();
-  const savedOf = saved.signedIn ? saved.isSaved : undefined;
-  const savingOf = saved.signedIn ? saved.isSaving : undefined;
-  const onToggleSave = saved.signedIn ? saved.toggle : undefined;
   const { openPod, openClub, openPreviousPods, openHappeningNearby } = useDetailNav();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const isHost = meData?.me?.roles?.includes('HOST') ?? false;
@@ -135,9 +130,6 @@ export function HomeFeed() {
             onSeeAll={openHappeningNearby}
             onOpenPod={openFeedPod}
             categoryLabelOf={categoryLabelOf}
-            savedOf={savedOf}
-            savingOf={savingOf}
-            onToggleSave={onToggleSave}
           />
           <OngoingPodsRail pods={ongoingPods} onOpenPod={openFeedPod} />
           <ClubRecommendationRow
@@ -150,9 +142,6 @@ export function HomeFeed() {
             onOpenPod={openFeedPod}
             onOpenClub={(c) => openClub(c.club_id)}
             categoryLabelOf={categoryLabelOf}
-            savedOf={savedOf}
-            savingOf={savingOf}
-            onToggleSave={onToggleSave}
           />
           <EarnHomeCard onOpen={() => navigation.navigate('Earn')} />
           <Reveal index={5}>

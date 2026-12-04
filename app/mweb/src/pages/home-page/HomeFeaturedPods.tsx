@@ -14,11 +14,6 @@ interface HomeFeaturedPodsProps {
   filtered: boolean;
   /** The category pill over the image (mock: "Sports"). */
   categoryLabelOf?: (pod: any) => string | null;
-  /** Save state + toggle; omit to hide the save buttons (signed-out). */
-  savedOf?: (podDocId: string) => boolean;
-  /** True while THAT pod's toggle is in flight — its icon becomes a spinner. */
-  savingOf?: (podDocId: string) => boolean;
-  onToggleSave?: (podDocId: string) => void;
 }
 
 /** The "Happening nearby" rail — the same event card every other rail uses
@@ -28,9 +23,6 @@ export default function HomeFeaturedPods({
   totalCount,
   filtered,
   categoryLabelOf,
-  savedOf,
-  savingOf,
-  onToggleSave,
 }: Readonly<HomeFeaturedPodsProps>) {
   const navigate = useNavigate();
   if (pods.length === 0) return null;
@@ -43,9 +35,6 @@ export default function HomeFeaturedPods({
           pod={pod}
           showPlace={false}
           categoryLabel={categoryLabelOf?.(pod)}
-          saved={savedOf?.(pod.id) ?? false}
-          saving={savingOf?.(pod.id) ?? false}
-          onToggleSave={onToggleSave ? () => onToggleSave(pod.id) : undefined}
           onOpen={() => openPod(navigate, pod)}
         />
       ))}

@@ -18,7 +18,6 @@ import EarnHomeCard from './EarnHomeCard';
 import PreviousPodsRail from './PreviousPodsRail';
 import SomethingForYouRail from './SomethingForYouRail';
 import AdSlot from '../../components/ads/AdSlot';
-import { useSavedPodHearts } from '../../hooks/useSavedPodHearts';
 import { useHomeData } from './useHomeData';
 import { UI } from '../../components/ui-standard';
 import { useCategoryLineIcons } from '../../hooks/useCategoryLineIcons';
@@ -72,7 +71,6 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
     sortBy,
   });
 
-  const saved = useSavedPodHearts();
   const lineIcons = useCategoryLineIcons();
   const hostImage = useHostCtaImage();
 
@@ -88,9 +86,6 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   // A chip/filter narrows the rails; the full-list pages are unfiltered, so
   // the See-all cards drop their count + jump-to-index while one is active.
   const railsFiltered = Boolean(categoryId) || priceFilter !== 'ALL' || dateFilter !== 'ALL';
-  const savedOf = saved.signedIn ? saved.isSaved : undefined;
-  const savingOf = saved.signedIn ? saved.isSaving : undefined;
-  const onToggleSave = saved.signedIn ? saved.toggle : undefined;
 
   // One 16px gutter for the whole page (native's paddingHorizontal: 16); the
   // rails bleed out of it to the screen edges. The top group (search, stories,
@@ -141,9 +136,6 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         totalCount={totalPods}
         filtered={railsFiltered}
         categoryLabelOf={categoryLabelOf}
-        savedOf={savedOf}
-        savingOf={savingOf}
-        onToggleSave={onToggleSave}
       />
       </Stack>
       <OngoingPodsRail pods={ongoingPods} hostNameOf={hostNameOf} />
@@ -159,9 +151,6 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
               clubPods={podsByClub.get(club.id) ?? []}
               hostNameOf={hostNameOf}
               categoryLabelOf={categoryLabelOf}
-              savedOf={savedOf}
-              savingOf={savingOf}
-              onToggleSave={onToggleSave}
             />
           ))}
         </Stack>

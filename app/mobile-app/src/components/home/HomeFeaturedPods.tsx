@@ -19,11 +19,6 @@ interface HomeFeaturedPodsProps {
   onSeeAll: (startIndex?: number) => void;
   /** The category pill over each card's image (mock: "Sports"). */
   categoryLabelOf?: (pod: HomePod) => string | null;
-  /** Save state + toggle; omit to hide the save buttons (signed-out). */
-  savedOf?: (podDocId: string) => boolean;
-  /** True while THAT pod's toggle is in flight — its icon becomes a spinner. */
-  savingOf?: (podDocId: string) => boolean;
-  onToggleSave?: (podDocId: string) => void;
 }
 
 /** Horizontal strip of the soonest pods — RN port of mWeb's HomeFeaturedPods. */
@@ -34,9 +29,6 @@ export function HomeFeaturedPods({
   onOpenPod,
   onSeeAll,
   categoryLabelOf,
-  savedOf,
-  savingOf,
-  onToggleSave,
 }: Readonly<HomeFeaturedPodsProps>) {
   const onRailScroll = useClickstreamScroll('home-featured-pods', true);
   if (pods.length === 0) return null;
@@ -57,9 +49,6 @@ export function HomeFeaturedPods({
               showPlace={false}
               onPress={() => onOpenPod(pod)}
               categoryLabel={categoryLabelOf?.(pod)}
-              saved={savedOf?.(pod.id) ?? false}
-              saving={savingOf?.(pod.id) ?? false}
-              onToggleSave={onToggleSave ? () => onToggleSave(pod.id) : undefined}
             />
           </TrackedView>
         </Reveal>

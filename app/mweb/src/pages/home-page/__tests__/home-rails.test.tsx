@@ -7,9 +7,8 @@
  * left" reads as room, and a bare "6/8" is what is shown once the wording would
  * be misleading. Getting the boundary wrong turns urgency into noise.
  *
- * Every card is a `<div role="button">` rather than a real one, deliberately:
- * the save heart inside it IS a button, and button-in-button is invalid HTML.
- * That makes Enter and Space hand-wired, and therefore the exact thing that
+ * Every card is a `<div role="button">` rather than a real one (a card holds
+ * block content a <button> may not). That makes Enter and Space hand-wired, and therefore the exact thing that
  * stops working silently — so both are asserted, on both rails.
  *
  * The merchandising row keeps the rule that a route stays in the app and an
@@ -115,42 +114,6 @@ describe('HomeFeaturedPods', () => {
     expect(without.container.textContent).not.toContain('Sports');
   });
 
-  it('hides the save heart from a signed-out visitor', () => {
-    const signedOut = rail();
-    const signedIn = rail({ savedOf: () => false, onToggleSave: vi.fn() });
-
-    expect(signedIn.container.querySelectorAll('button').length).toBeGreaterThan(
-      signedOut.container.querySelectorAll('button').length
-    );
-  });
-
-  it('reports a save by pod id', () => {
-    const onToggleSave = vi.fn();
-    const { container } = rail({ savedOf: () => true, savingOf: () => false, onToggleSave });
-
-    for (const control of container.querySelectorAll<HTMLElement>('button')) {
-      fireEvent.click(control);
-    }
-
-    expect(onToggleSave).toHaveBeenCalledWith('pod-1');
-  });
-
-  it('cannot be tapped twice while that pod own toggle is still in flight', () => {
-    const onToggleSave = vi.fn();
-    const { container } = rail({
-      savedOf: () => true,
-      savingOf: (id: string) => id === 'pod-1',
-      onToggleSave,
-    });
-
-    for (const control of container.querySelectorAll<HTMLElement>('button')) {
-      fireEvent.click(control);
-    }
-
-    expect(onToggleSave).not.toHaveBeenCalled();
-    expect(container.querySelector('[role=\"progressbar\"]')).not.toBeNull();
-  });
-
   it('opens a pod from a click and from the keyboard — the card is not a real button', () => {
     const { container } = rail();
     const [card] = cardsIn(container);
@@ -222,16 +185,6 @@ describe('ClubSection', () => {
     expect(container.textContent).toContain('Sunday Badminton');
   });
 
-  it('reports a save by pod id here too', () => {
-    const onToggleSave = vi.fn();
-    const { container } = section({ savedOf: () => false, savingOf: () => false, onToggleSave });
-
-    for (const control of container.querySelectorAll<HTMLElement>('button')) {
-      fireEvent.click(control);
-    }
-
-    for (const [id] of onToggleSave.mock.calls) expect(id).toBe('pod-1');
-  });
 });
 
 describe('SomethingForYouRail', () => {

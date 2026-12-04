@@ -4,7 +4,6 @@ import { MemoryRouter } from 'react-router';
 
 const h = vi.hoisted(() => ({
   home: vi.fn(),
-  saved: { signedIn: false } as Record<string, unknown>,
   nearby: undefined as undefined | Record<string, any>,
   rail: undefined as undefined | Record<string, any>,
   section: [] as Array<Record<string, any>>,
@@ -12,7 +11,6 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock('../useHomeData', () => ({ useHomeData: (args: unknown) => h.home(args) }));
-vi.mock('../../../hooks/useSavedPodHearts', () => ({ useSavedPodHearts: () => h.saved }));
 // The category line icons are their own query; useCategoryLineIcons has its own tests.
 vi.mock('../../../hooks/useCategoryLineIcons', () => ({ useCategoryLineIcons: () => ({ of: () => undefined }) }));
 // The host card's picture is its own query too; useHostCtaImage has its own tests.
@@ -87,33 +85,18 @@ const page = () =>
 
 beforeEach(() => {
   vi.clearAllMocks();
-  h.saved = { signedIn: false };
   h.section = [];
   h.nearby = undefined;
   h.rail = undefined;
 });
 
 describe('HomePage wiring', () => {
-  it('hides the save buttons for a signed-out visitor', () => {
+  it('gives the rails no save state — saving is on the pod details page', () => {
     h.home.mockReturnValue(feed());
     page();
-    expect(h.nearby?.savedOf).toBeUndefined();
-    expect(h.nearby?.savingOf).toBeUndefined();
-    expect(h.nearby?.onToggleSave).toBeUndefined();
-    expect(h.section[0].savedOf).toBeUndefined();
-  });
-
-  it('passes the save state through to the rails for a signed-in member', () => {
-    const isSaved = vi.fn();
-    const isSaving = vi.fn();
-    const toggle = vi.fn();
-    h.saved = { signedIn: true, isSaved, isSaving, toggle };
-    h.home.mockReturnValue(feed());
-    page();
-    expect(h.nearby?.savedOf).toBe(isSaved);
-    expect(h.nearby?.savingOf).toBe(isSaving);
-    expect(h.nearby?.onToggleSave).toBe(toggle);
-    expect(h.section[0].onToggleSave).toBe(toggle);
+    expect(h.nearby).not.toHaveProperty('savedOf');
+    expect(h.nearby).not.toHaveProperty('onToggleSave');
+    expect(h.section[0]).not.toHaveProperty('onToggleSave');
   });
 
   it('gives the status rail the member with their own stories attached, or no member when signed out', () => {

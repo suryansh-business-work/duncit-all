@@ -985,8 +985,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // The rail of promo cards at the bottom of Home. The cards themselves
       // are admin content; only the heading over them is copy.
       somethingForYou: "We've got something for you",
-      savePod: 'Save pod',
-      savedPod: 'Remove from saved',
       dateEarliestFirst: 'Date · Earliest first',
       dateLatestFirst: 'Date · Latest first',
       happeningNearby: 'Happening nearby',

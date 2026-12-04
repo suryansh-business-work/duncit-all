@@ -1,60 +1,9 @@
 import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
 import { LocalityChip } from '@/components/LocalityChip';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { PRESS_STYLE } from '@duncit/buttons-native';
-
-interface PodSaveButtonProps {
-  podId: string;
-  saved: boolean;
-  saving: boolean;
-  label: string;
-  onPress: () => void;
-}
-
-/** The 36px round save button over the image — the bookmark the pod details
- * screen uses, and a spinner in its place while the toggle is in flight. */
-export function PodSaveButton({
-  podId,
-  saved,
-  saving,
-  label,
-  onPress,
-}: Readonly<PodSaveButtonProps>) {
-  const { accent } = useThemeColors();
-  const icon = (
-    <MaterialIcons name={saved ? 'bookmark' : 'bookmark-border'} size={18} color={accent} />
-  );
-  return (
-    <XStack
-      testID={`pod-card-save-${podId}`}
-      role="button"
-      aria-label={label}
-      aria-pressed={saved}
-      accessibilityState={{ selected: saved, busy: saving }}
-      tabIndex={0}
-      hitSlop={4}
-      // Ignored while in flight so a double tap cannot un-save what the first
-      // tap is still saving.
-      onPress={saving ? undefined : onPress}
-      position="absolute"
-      // Over the image corner: the card's 8px padding plus the 6px inset.
-      top={14}
-      right={14}
-      width={36}
-      height={36}
-      borderRadius={18}
-      alignItems="center"
-      justifyContent="center"
-      backgroundColor="$surface"
-      pressStyle={PRESS_STYLE.control}
-    >
-      {saving ? <Spinner size="small" color={accent} /> : icon}
-    </XStack>
-  );
-}
 
 interface ImagePillProps {
   children: ReactNode;

@@ -42,9 +42,7 @@ vi.mock('../SomethingForYouRail', () => ({ default: () => <div>something-for-you
 vi.mock('../../../hooks/useCategoryLineIcons', () => ({ useCategoryLineIcons: () => ({ of: () => undefined }) }));
 // The host card's picture is its own query too; useHostCtaImage has its own tests.
 vi.mock('../useHostCtaImage', () => ({ useHostCtaImage: () => 'https://ik.imagekit.io/d/host.png' }));
-vi.mock('../../../hooks/useSavedPodHearts', () => ({
-  useSavedPodHearts: () => ({ signedIn: false, isSaved: vi.fn(), isSaving: vi.fn(), toggle: vi.fn() }),
-}));
+vi.mock('../useBrandingImage', () => ({ useDiscoverCardImage: () => undefined }));
 vi.mock('../FilterMenu', () => ({
   default: ({ disabled }: any) => <div>filter-menu:{disabled ? 'off' : 'on'}</div>,
 }));

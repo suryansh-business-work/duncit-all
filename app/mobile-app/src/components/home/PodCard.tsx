@@ -6,7 +6,9 @@ import { Text, YStack } from 'tamagui';
 
 import { PressScale } from '@/animations/PressScale';
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { ImagePill, PodCardInfo, PodSaveButton } from '@/components/home/PodCardParts';
+import { ImagePill, PodCardInfo } from '@/components/home/PodCardParts';
+import { PodCardRowInfo } from '@/components/home/PodCardRowInfo';
+import { UI_SPACE } from '@/components/ui-standard';
 import type { HomePod } from '@/hooks/useHomeFeed';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -18,6 +20,8 @@ const CARD_IMAGE_WIDTH = 720;
 /** Every card is this tall at any width, so a rail's cards line up and the
  * full lists can size their rows up front. mWeb's PodCard draws the same. */
 const CARD_HEIGHT = 240;
+/** A row card (a club's "Upcoming at" card): the photo on the left, the text beside it. mWeb draws the same. */
+const ROW_HEIGHT = 136;
 /** The width every Home rail gives its cards — mWeb's PodCard is fixed at it. */
 export const POD_CARD_RAIL_WIDTH = 268;
 
@@ -35,18 +39,17 @@ interface PodCardProps {
   showPlace?: boolean;
   /** The category pill over the image (mock: "Sports"). */
   categoryLabel?: string | null;
-  /** Save state + toggle; omit to hide the save button. */
-  saved?: boolean;
-  /** The toggle is in flight for THIS pod — the icon becomes a spinner. */
-  saving?: boolean;
-  onToggleSave?: () => void;
+  /** `row`: the photo on the left and the text beside it (the design standard's club card). */
+  layout?: 'stacked' | 'row';
 }
 
 /**
- * The event card: a white card with the pod's image on top (the date pill and
- * the save button over it, the category at its foot), then who is coming, the
- * title with the price beside it, and the place. Tamagui twin of mWeb's
- * PodCard.
+ * The event card. Stacked (the rails): the photo on top with the full date at
+ * its top-left and the category at its foot, then who is coming, the title
+ * with the price beside it, and the place. Row (a club's "Upcoming at" card):
+ * the photo on the left carrying only the category, and beside it the title,
+ * the full date, the place and the price. Saving a pod is on its details
+ * screen, not on a list card. Tamagui twin of mWeb's PodCard.
  */
 export function PodCard({
   pod,
@@ -54,9 +57,7 @@ export function PodCard({
   onPress,
   showPlace = true,
   categoryLabel,
-  saved = false,
-  saving = false,
-  onToggleSave,
+  layout = 'stacked',
 }: Readonly<PodCardProps>) {
   const stored = podImageUrl(pod);
   // Card-sized copy of a photo (3-4x fewer bytes). A video address is left alone:
@@ -65,6 +66,7 @@ export function PodCard({
   const place = showPlace ? podPlaceLabel(pod) : '';
   const { muted } = useThemeColors();
   const { t } = useTranslation();
+  const row = layout === 'row';
 
   const taken = podSeatsTaken(pod);
   const spotsLeft = pod.no_of_spots > 0 ? Math.max(0, pod.no_of_spots - taken) : 0;
@@ -84,32 +86,46 @@ export function PodCard({
   if (expired) joiningText = attended > 0 ? t('mweb.home.attendedCount', { count: attended }) : '';
 
   const priceText = podPriceLabel(pod, t);
+  const dateText = podDateLabel(pod);
   // One spoken name for the whole card, title first (2.5.3) — the twin of mWeb.
-  const cardLabel = [pod.pod_title, podDateLabel(pod), priceText, spotsText].join(', ');
+  const cardLabel = [pod.pod_title, dateText, priceText, spotsText].join(', ');
+  const testIDPrefix = `pod-card-${pod.pod_id}`;
+  // A row card names its hosts, as mWeb's club card does (mWeb's hostNameOf reads the same field).
+  const hosts = pod.host_names?.join(', ');
+  const rowSubText = [hosts ? t('mweb.podDetails.hostedBy', { vars: { names: hosts } }) : '', place]
+    .filter(Boolean)
+    .join(' · ');
+  // The photo's width: the whole card when stacked, 42% of it in a row (mWeb's flex basis).
+  const photoWidth = row ? Math.round((width - 16) * 0.42) : width - 16;
 
-  // The save button is a SIBLING of the pressable card, laid over the image
-  // corner: an accessible parent hides a nested button from VoiceOver.
   return (
-    <YStack position="relative">
-      <PressScale
-        testID={`pod-card-${pod.pod_id}`}
-        accessibilityLabel={cardLabel}
-        onPress={onPress}
+    <PressScale testID={testIDPrefix} accessibilityLabel={cardLabel} onPress={onPress}>
+      <SurfaceCard
+        width={width}
+        height={row ? ROW_HEIGHT : CARD_HEIGHT}
+        padding={8}
+        overflow="hidden"
+        flexDirection={row ? 'row' : 'column'}
+        gap={row ? UI_SPACE.inner : 0}
       >
-        <SurfaceCard width={width} height={CARD_HEIGHT} padding={8} overflow="hidden">
-          <YStack flex={1} borderRadius={18} overflow="hidden" backgroundColor="$soft">
-            {image ? (
-              <AppImage
-                source={{ uri: image }}
-                style={StyleSheet.absoluteFill}
-                resizeMode="cover"
-              />
-            ) : (
-              <YStack flex={1} alignItems="center" justifyContent="center">
-                <MaterialIcons name="event" size={40} color={muted} />
-              </YStack>
-            )}
-            <ImagePill top={8} maxWidth={width - 76}>
+        <YStack
+          testID={`${testIDPrefix}-photo`}
+          flex={row ? undefined : 1}
+          width={row ? photoWidth : undefined}
+          borderRadius={18}
+          overflow="hidden"
+          backgroundColor="$soft"
+        >
+          {image ? (
+            <AppImage source={{ uri: image }} style={StyleSheet.absoluteFill} resizeMode="cover" />
+          ) : (
+            <YStack flex={1} alignItems="center" justifyContent="center">
+              <MaterialIcons name="event" size={40} color={muted} />
+            </YStack>
+          )}
+          {/* A row card's date is a line of its own beside the photo, so the photo carries only the category. */}
+          {row ? null : (
+            <ImagePill top={8} maxWidth={photoWidth - 16}>
               <MaterialIcons name="event" size={14} color={muted} />
               <Text
                 fontSize={11.5}
@@ -118,23 +134,30 @@ export function PodCard({
                 numberOfLines={1}
                 flexShrink={1}
               >
-                {podDateLabel(pod)}
+                {dateText}
               </Text>
             </ImagePill>
-            {categoryLabel ? (
-              <ImagePill maxWidth={width - 32}>
-                <Text
-                  fontSize={11}
-                  fontWeight="600"
-                  color="$color"
-                  numberOfLines={1}
-                  flexShrink={1}
-                >
-                  {categoryLabel}
-                </Text>
-              </ImagePill>
-            ) : null}
-          </YStack>
+          )}
+          {categoryLabel ? (
+            <ImagePill maxWidth={photoWidth - 16}>
+              <Text fontSize={11} fontWeight="600" color="$color" numberOfLines={1} flexShrink={1}>
+                {categoryLabel}
+              </Text>
+            </ImagePill>
+          ) : null}
+        </YStack>
+        {row ? (
+          <PodCardRowInfo
+            title={pod.pod_title}
+            price={priceText}
+            dateText={dateText}
+            joiningText={joiningText}
+            spotsText={spotsText}
+            expired={expired}
+            subText={rowSubText}
+            testIDPrefix={testIDPrefix}
+          />
+        ) : (
           <PodCardInfo
             title={pod.pod_title}
             price={priceText}
@@ -144,17 +167,8 @@ export function PodCard({
             subText={place}
             locality={pod.locality}
           />
-        </SurfaceCard>
-      </PressScale>
-      {onToggleSave ? (
-        <PodSaveButton
-          podId={pod.pod_id}
-          saved={saved}
-          saving={saving}
-          label={saved ? t('mweb.home.savedPod') : t('mweb.home.savePod')}
-          onPress={onToggleSave}
-        />
-      ) : null}
-    </YStack>
+        )}
+      </SurfaceCard>
+    </PressScale>
   );
 }

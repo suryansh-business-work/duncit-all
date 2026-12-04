@@ -29,17 +29,14 @@ describe('categoryFormSchema', () => {
   it('accepts a fully valid category', () => {
     expect(categoryFormSchema.safeParse(base).success).toBe(true);
   });
-  it('accepts a blank or https line icon, trimmed', () => {
-    expect(categoryFormSchema.parse({ ...base, line_icon_url: '' }).line_icon_url).toBe('');
-    expect(categoryFormSchema.parse(base).line_icon_url).toBe('');
-    expect(categoryFormSchema.parse({ ...base, line_icon_url: ' https://ik.imagekit.io/x/yoga.png ' }).line_icon_url).toBe(
-      'https://ik.imagekit.io/x/yoga.png',
+  it('keeps a dark-mode icon trimmed, and blank when none is given', () => {
+    expect(categoryFormSchema.parse(base).icon_dark).toBe('');
+    expect(categoryFormSchema.parse({ ...base, icon_dark: ' https://ik.imagekit.io/x/yoga-dark.png ' }).icon_dark).toBe(
+      'https://ik.imagekit.io/x/yoga-dark.png',
     );
   });
-  it('rejects a line icon that is not an https URL', () => {
-    for (const bad of ['http://ik.imagekit.io/x/yoga.png', 'yoga.png', 'javascript:alert(1)']) {
-      expect(messagesOf({ ...base, line_icon_url: bad })).toMatch(/https:\/\//);
-    }
+  it('rejects a dark-mode icon longer than 1000 characters', () => {
+    expect(messagesOf({ ...base, icon_dark: `https://x.io/${'a'.repeat(1000)}` })).toMatch(/dark mode icon/i);
   });
 });
 

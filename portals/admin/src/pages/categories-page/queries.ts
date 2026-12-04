@@ -7,7 +7,7 @@ export const CATEGORIES = gql`
       name
       slug
       icon
-      line_icon_url
+      icon_dark
       description
       media {
         url
@@ -73,8 +73,8 @@ export interface CatItem {
   id: string;
   name: string;
   icon?: string;
-  /** One-colour line icon the apps tint to the colour theme; blank = they draw `icon`. */
-  line_icon_url: string;
+  /** The icon drawn in dark mode and on a selected tile; blank = the apps draw `icon` everywhere. */
+  icon_dark: string;
   description?: string;
   media: { url: string; type: 'IMAGE' | 'VIDEO' }[];
   level: Level;
@@ -96,8 +96,8 @@ export interface FormState {
   name: string;
   icon: string;
   iconMode: 'ICON' | 'IMAGE';
-  /** https image URL or blank. */
-  line_icon_url: string;
+  /** The dark-mode icon (an image URL) or blank. */
+  icon_dark: string;
   description: string;
   mediaText: string;
   sort_order: number;
@@ -123,7 +123,7 @@ export const blankForm: FormState = {
   name: '',
   icon: '',
   iconMode: 'ICON',
-  line_icon_url: '',
+  icon_dark: '',
   description: '',
   mediaText: '',
   sort_order: 0,

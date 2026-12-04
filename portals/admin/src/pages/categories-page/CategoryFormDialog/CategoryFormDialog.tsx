@@ -14,7 +14,7 @@ import { DuncitButton } from '@duncit/buttons';
 import IconPickerField from '../../../components/IconPickerField';
 import MediaPickerField from '../../../components/MediaPickerField';
 import IconLayoutSection from '../IconLayoutSection';
-import LineIconField from './LineIconField';
+import DarkIconField from './DarkIconField';
 import GiftCardArtworkSection from '../GiftCardArtworkSection';
 import { useTranslation } from '@duncit/shell';
 import { levelLabel, type DialogState } from './constants';
@@ -90,9 +90,9 @@ export default function CategoryFormDialog({
                 helperText={t('admin.categories.imageHint')}
               />
             )}
-            <LineIconField
-              value={dialog.form.line_icon_url}
-              onChange={(next) => setDialog({ ...dialog, form: { ...dialog.form, line_icon_url: next } })}
+            <DarkIconField
+              value={dialog.form.icon_dark}
+              onChange={(next) => setDialog({ ...dialog, form: { ...dialog.form, icon_dark: next } })}
             />
             {/* Icon layout is a CATEGORY-only concept; the server rejects it on
                 SUPER/SUB, so the controls are only offered here. */}

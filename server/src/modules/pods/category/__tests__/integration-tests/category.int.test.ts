@@ -48,6 +48,32 @@ describe('categoryService integration', () => {
     expect(updated!.slug).toBe('live-events');
   });
 
+  it('keeps a dark-mode icon beside the light one: trimmed, blank by default, cleared by blank', async () => {
+    const plain = await makeSuper('Plain');
+    expect(plain!.icon_dark).toBe('');
+
+    const cat = await categoryService.create({
+      name: 'Yoga',
+      level: 'SUPER',
+      icon: 'https://ik.imagekit.io/x/yoga-light.png',
+      icon_dark: '  https://ik.imagekit.io/x/yoga-dark.png ',
+    });
+    expect(cat!.icon).toBe('https://ik.imagekit.io/x/yoga-light.png');
+    expect(cat!.icon_dark).toBe('https://ik.imagekit.io/x/yoga-dark.png');
+
+    // Changing another field leaves both icons alone.
+    const renamed = await categoryService.update(cat!.id, { name: 'Yoga Flow' });
+    expect(renamed!.icon_dark).toBe('https://ik.imagekit.io/x/yoga-dark.png');
+
+    const swapped = await categoryService.update(cat!.id, { icon_dark: ' 🧘 ' });
+    expect(swapped!.icon_dark).toBe('🧘');
+    expect(swapped!.icon).toBe('https://ik.imagekit.io/x/yoga-light.png');
+
+    const cleared = await categoryService.update(cat!.id, { icon_dark: '' });
+    expect(cleared!.icon_dark).toBe('');
+    expect((await CategoryModel.findById(cat!.id).lean())?.icon_dark).toBe('');
+  });
+
   it('stores + normalises the CATEGORY icon layout and rejects it on other levels', async () => {
     const sup = await makeSuper('Games');
     const cat = await categoryService.create({

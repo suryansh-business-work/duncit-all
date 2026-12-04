@@ -3,8 +3,7 @@ import { Box, Chip, Stack } from '@mui/material';
 import AppsRoundedIcon from '@mui/icons-material/AppsRounded';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
 import { renderSuperCategoryMark } from '../../components/app-header/superCategoryIcon';
-import LineIcon from '../../components/LineIcon';
-import type { CategoryLineIcons } from '../../hooks/useCategoryLineIcons';
+import type { CategoryDarkIcons } from '../../hooks/useCategoryDarkIcons';
 import { useTranslation } from '../../i18n/useTranslation';
 import HomeRail from './HomeRail';
 import VibeTab from './VibeTab';
@@ -29,15 +28,15 @@ interface HomeVibeChipsProps {
   onSelect: (id: string) => void;
   /** Admin-managed icon for the leading "All" chip (branding). */
   allIcon?: string | null;
-  /** The one-colour line icons (useCategoryLineIcons); without them the pictures draw. */
-  lineIcons?: CategoryLineIcons;
+  /** The dark-mode icons (useCategoryDarkIcons); without them every chip draws its `icon`. */
+  darkIcons?: CategoryDarkIcons;
   /** Optional trailing slot above the chips (Home's filter now sits beside the search bar). */
   action?: ReactNode;
 }
 
-const NO_LINE_ICONS: CategoryLineIcons = { of: () => undefined };
+const NO_DARK_ICONS: CategoryDarkIcons = { of: () => undefined, all: () => undefined };
 
-/** A tile's icon: the design standard's 26px line icon. */
+/** A tile's icon: the design standard's 26px mark. */
 const MARK_SIZE = 26;
 /** A sub-category pill's icon circle — smaller, to sit inside the 32px pill. */
 const SUB_CIRCLE = 20;
@@ -46,20 +45,18 @@ const SUB_MARK_SIZE = 14;
 interface VibeChipProps {
   testId: string;
   label: string;
-  /** Admin-set sub-category icon; the pill stays label-only without one. */
+  /** Admin-set sub-category icon (light or dark, as the caller picked); the pill stays label-only without one. */
   icon?: string | null;
-  /** The one-colour line icon, tinted to the pill; wins over `icon`. */
-  lineIcon?: string;
   selected: boolean;
   onClick: () => void;
 }
 
 /** A pill for a sub-category in the second row. */
-function VibeChip({ testId, label, icon, lineIcon, selected, onClick }: Readonly<VibeChipProps>) {
+function VibeChip({ testId, label, icon, selected, onClick }: Readonly<VibeChipProps>) {
   const restSx = selected
     ? null
     : { bgcolor: 'background.paper', border: '1px solid var(--duncit-card-border)', '&:hover': { bgcolor: 'action.hover' } };
-  const mark = lineIcon ? <LineIcon url={lineIcon} size={SUB_MARK_SIZE} /> : renderSuperCategoryMark(icon, SUB_MARK_SIZE);
+  const mark = renderSuperCategoryMark(icon, SUB_MARK_SIZE);
   return (
     <Chip
       data-testid={testId}
@@ -103,21 +100,18 @@ export default function HomeVibeChips({
   selectedId,
   onSelect,
   allIcon,
-  lineIcons = NO_LINE_ICONS,
+  darkIcons = NO_DARK_ICONS,
   action,
 }: Readonly<HomeVibeChipsProps>) {
   const { t } = useTranslation();
-  const lines = lineIcons;
   const hasCategories = categories.length > 0;
   if (!hasCategories && !action) return null;
 
   const activeCategory =
     categories.find((c) => c.id === selectedId || c.subs.some((s) => s.id === selectedId)) ?? null;
   const subs = activeCategory?.subs ?? [];
-  const allMark = lines.all ? (
-    <LineIcon url={lines.all} size={MARK_SIZE} testId="vibe-chip-all-line-icon" />
-  ) : (
-    renderSuperCategoryMark(allIcon, MARK_SIZE) ?? <AppsRoundedIcon sx={{ fontSize: MARK_SIZE }} />
+  const allMark = renderSuperCategoryMark(darkIcons.all(selectedId === '') ?? allIcon, MARK_SIZE) ?? (
+    <AppsRoundedIcon sx={{ fontSize: MARK_SIZE }} />
   );
 
   return (
@@ -135,11 +129,8 @@ export default function HomeVibeChips({
           />
           {categories.map((category) => {
             const selected = category.id === selectedId || category.subs.some((s) => s.id === selectedId);
-            const line = lines.of(category.id);
-            const mark = line ? (
-              <LineIcon url={line} size={MARK_SIZE} testId={`vibe-chip-${category.id}-line-icon`} />
-            ) : (
-              renderSuperCategoryMark(category.icon, MARK_SIZE) ?? <CategoryOutlinedIcon sx={{ fontSize: MARK_SIZE }} />
+            const mark = renderSuperCategoryMark(darkIcons.of(category.id, selected) ?? category.icon, MARK_SIZE) ?? (
+              <CategoryOutlinedIcon sx={{ fontSize: MARK_SIZE }} />
             );
             const chipTestId = `vibe-chip-${category.id}`;
             return (
@@ -169,8 +160,7 @@ export default function HomeVibeChips({
               key={sub.id}
               testId={`vibe-sub-${sub.id}`}
               label={sub.name}
-              icon={sub.icon}
-              lineIcon={lines.of(sub.id)}
+              icon={darkIcons.of(sub.id) ?? sub.icon}
               selected={selectedId === sub.id}
               onClick={() => onSelect(selectedId === sub.id ? activeCategory.id : sub.id)}
             />

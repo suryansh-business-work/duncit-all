@@ -38,8 +38,8 @@ vi.mock('../PreviousPodsRail', () => ({
 vi.mock('../../../components/ads/AdSlot', () => ({ default: () => <div>ad-slot</div> }));
 vi.mock('../ClubRecommendationRow', () => ({ default: () => <div>club-recommendation</div> }));
 vi.mock('../SomethingForYouRail', () => ({ default: () => <div>something-for-you</div> }));
-// The category line icons are their own query; useCategoryLineIcons has its own tests.
-vi.mock('../../../hooks/useCategoryLineIcons', () => ({ useCategoryLineIcons: () => ({ of: () => undefined }) }));
+// The dark-mode category icons are their own query; useCategoryDarkIcons has its own tests.
+vi.mock('../../../hooks/useCategoryDarkIcons', () => ({ useCategoryDarkIcons: () => ({ of: () => undefined, all: () => undefined }) }));
 // The host card's picture is its own query too; useHostCtaImage has its own tests.
 vi.mock('../useHostCtaImage', () => ({ useHostCtaImage: () => 'https://ik.imagekit.io/d/host.png' }));
 vi.mock('../useBrandingImage', () => ({ useDiscoverCardImage: () => undefined }));

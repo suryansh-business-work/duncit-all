@@ -60,6 +60,7 @@ export const BRANDING_FIELDS = `
   privacy_url
   app_min_supported_version
   home_all_vibe_icon_url
+  home_all_vibe_icon_dark_url
   home_all_vibe_icon_layout {
     position
     width

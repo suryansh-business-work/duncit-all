@@ -499,8 +499,10 @@ export const settingsTypeDefs = gql`
     "Privacy Policy page the sign-in / sign-up screens link to (never blank)."
     privacy_url: String!
     home_all_vibe_icon_url: String!
+    "The All tab's icon in dark mode and while the tab is selected; blank = use home_all_vibe_icon_url (the light-mode one)."
+    home_all_vibe_icon_dark_url: String!
     "The All tab's one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use home_all_vibe_icon_url."
-    home_all_vibe_line_icon_url: String!
+    home_all_vibe_line_icon_url: String! @deprecated(reason: "Use home_all_vibe_icon_url (light mode) and home_all_vibe_icon_dark_url (dark mode).")
     "Icon placement + size for the home All tab (null means the default TOP 40x40 look)."
     home_all_vibe_icon_layout: CategoryIconLayout
     "When true, the home vibe tabber shows every category (even ones with no pods); false shows only categories that have pods."
@@ -587,6 +589,7 @@ export const settingsTypeDefs = gql`
     terms_url: String
     privacy_url: String
     home_all_vibe_icon_url: String
+    home_all_vibe_icon_dark_url: String
     home_all_vibe_line_icon_url: String
     home_all_vibe_icon_layout: CategoryIconLayoutInput
     home_show_all_vibe_categories: Boolean

@@ -96,7 +96,7 @@ describe('CategoriesPage', () => {
         level: 'SUPER',
         parent_id: null,
         icon: '',
-        line_icon_url: '',
+        icon_dark: '',
         description: '',
         media: [],
         sort_order: 0,
@@ -125,7 +125,7 @@ describe('CategoriesPage', () => {
       name: 'Human',
       level: 'SUPER',
       icon: 'Pets',
-      line_icon_url: 'https://ik.imagekit.io/x/line-icons/for_you.png',
+      icon_dark: 'https://ik.imagekit.io/x/icons/for_you-dark.png',
       description: 'People pods',
       media: [mediaNode('https://cdn.test/a.jpg')],
       sort_order: 4,
@@ -136,8 +136,8 @@ describe('CategoriesPage', () => {
       updateMock('s1', {
         name: 'Humans',
         icon: 'Pets',
-        // The line icon is swapped in the dialog and saved.
-        line_icon_url: 'https://ik.imagekit.io/x/line-icons/group.png',
+        // The dark-mode icon is swapped in the dialog and saved.
+        icon_dark: 'https://ik.imagekit.io/x/icons/group-dark.png',
         description: 'People pods',
         media: [{ url: 'https://cdn.test/a.jpg', type: 'IMAGE' }],
         sort_order: 4,
@@ -158,9 +158,9 @@ describe('CategoriesPage', () => {
       'https://cdn.test/a.jpg'
     );
     expect((screen.getByLabelText('Sort order') as HTMLInputElement).value).toBe('4');
-    const lineIcon = screen.getByLabelText('Line icon (tinted to the colour theme)') as HTMLInputElement;
-    expect(lineIcon.value).toBe('https://ik.imagekit.io/x/line-icons/for_you.png');
-    fireEvent.change(lineIcon, { target: { value: 'https://ik.imagekit.io/x/line-icons/group.png' } });
+    const darkIcon = screen.getByLabelText('Dark mode icon') as HTMLInputElement;
+    expect(darkIcon.value).toBe('https://ik.imagekit.io/x/icons/for_you-dark.png');
+    fireEvent.change(darkIcon, { target: { value: 'https://ik.imagekit.io/x/icons/group-dark.png' } });
 
     fireEvent.change(nameField(), { target: { value: 'Humans' } });
     fireEvent.click(dialogSave());
@@ -181,7 +181,7 @@ describe('CategoriesPage', () => {
               level: 'SUPER',
               parent_id: null,
               icon: '',
-              line_icon_url: '',
+              icon_dark: '',
               description: '',
               media: [],
               sort_order: 0,
@@ -280,7 +280,7 @@ describe('CategoriesPage', () => {
       updateMock('b1', {
         name: 'T20 Blast',
         icon: '',
-        line_icon_url: '',
+        icon_dark: '',
         description: '',
         media: [],
         sort_order: 0,

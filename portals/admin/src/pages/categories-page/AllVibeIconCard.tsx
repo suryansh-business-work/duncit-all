@@ -8,9 +8,6 @@ import {
   Snackbar,
   Stack,
   Switch,
-  TextField,
-  ToggleButton,
-  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 import AppsIcon from '@mui/icons-material/Apps';
@@ -18,23 +15,14 @@ import { DuncitButton } from '@duncit/buttons';
 import MediaPickerField from '../../components/MediaPickerField';
 import { BRANDING, UPDATE_BRANDING, toIconLayoutInput } from '../branding-page/queries';
 import { useTranslation } from '@duncit/shell';
-
-const POSITIONS = ['TOP', 'LEFT', 'RIGHT', 'BOTTOM'] as const;
-type Position = (typeof POSITIONS)[number];
-interface Layout {
-  position: Position;
-  width: number;
-  height: number;
-}
-const DEFAULT_LAYOUT: Layout = { position: 'TOP', width: 40, height: 40 };
-
-const titleCase = (p: Position) => p[0] + p.slice(1).toLowerCase();
+import AllVibeIconLayout, { DEFAULT_LAYOUT, type Layout } from './AllVibeIconLayout';
 
 /**
  * "All" vibe-tab icon — the icon shown on the synthetic "All" tab that leads the
  * home "What's your vibe" tabber (mWeb + mobile). It has no Category document of
  * its own, so the icon + its layout (position/size) are stored on the Branding
- * singleton (`home_all_vibe_icon_url` / `home_all_vibe_icon_layout`).
+ * singleton (`home_all_vibe_icon_url` / `home_all_vibe_icon_layout`), with its
+ * dark-mode twin (`home_all_vibe_icon_dark_url`) for dark mode and the selected tab.
  */
 export default function AllVibeIconCard() {
   const { t } = useTranslation();
@@ -42,10 +30,12 @@ export default function AllVibeIconCard() {
   const [updateMut] = useMutation<any>(UPDATE_BRANDING, { refetchQueries: ['Branding'] });
 
   const savedIcon: string = data?.branding?.home_all_vibe_icon_url ?? '';
+  const savedDark: string = data?.branding?.home_all_vibe_icon_dark_url ?? '';
   const savedLayout: Layout | null = data?.branding?.home_all_vibe_icon_layout ?? null;
   const savedShowAll: boolean = data?.branding?.home_show_all_vibe_categories ?? false;
 
   const [value, setValue] = useState('');
+  const [dark, setDark] = useState('');
   const [layout, setLayout] = useState<Layout>(DEFAULT_LAYOUT);
   const [showAll, setShowAll] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -54,12 +44,14 @@ export default function AllVibeIconCard() {
 
   useEffect(() => {
     setValue(savedIcon);
+    setDark(savedDark);
     setLayout(savedLayout ?? DEFAULT_LAYOUT);
     setShowAll(savedShowAll);
-  }, [savedIcon, savedLayout, savedShowAll]);
+  }, [savedIcon, savedDark, savedLayout, savedShowAll]);
 
   const dirty =
     value !== savedIcon ||
+    dark !== savedDark ||
     showAll !== savedShowAll ||
     JSON.stringify(layout) !== JSON.stringify(savedLayout ?? DEFAULT_LAYOUT);
 
@@ -71,6 +63,7 @@ export default function AllVibeIconCard() {
         variables: {
           input: {
             home_all_vibe_icon_url: value,
+            home_all_vibe_icon_dark_url: dark,
             home_show_all_vibe_categories: showAll,
             home_all_vibe_icon_layout: toIconLayoutInput(layout),
           },
@@ -118,41 +111,16 @@ export default function AllVibeIconCard() {
         helperText={t('admin.branding.iconHint')}
       />
 
-      <Stack spacing={1.5} sx={{ mt: 2 }}>
-        <Typography variant="subtitle2">{t('admin.categories.iconLayout')}</Typography>
-        <ToggleButtonGroup
-          value={layout.position}
-          exclusive
-          size="small"
-          onChange={(_event, next: Position | null) => {
-            if (next) setLayout((l) => ({ ...l, position: next }));
-          }}
-        >
-          {POSITIONS.map((p) => (
-            <ToggleButton key={p} value={p}>
-              {titleCase(p)}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
-        <Stack direction="row" spacing={2}>
-          <TextField
-            label={t('admin.categories.iconWidth')}
-            type="number"
-            value={layout.width}
-            onChange={(e) => setLayout((l) => ({ ...l, width: Number(e.target.value) || 0 }))}
-            helperText="px"
-            sx={{ maxWidth: 140 }}
-          />
-          <TextField
-            label={t('admin.categories.iconHeight')}
-            type="number"
-            value={layout.height}
-            onChange={(e) => setLayout((l) => ({ ...l, height: Number(e.target.value) || 0 }))}
-            helperText="px"
-            sx={{ maxWidth: 140 }}
-          />
-        </Stack>
-      </Stack>
+      <MediaPickerField
+        label={t('admin.categories.allTabIconDark')}
+        value={dark}
+        onChange={setDark}
+        folder="/categories/all"
+        accept="image/png,image/webp"
+        helperText={t('admin.categories.darkIconHint')}
+      />
+
+      <AllVibeIconLayout layout={layout} onChange={setLayout} />
 
       <Divider sx={{ my: 2 }} />
 

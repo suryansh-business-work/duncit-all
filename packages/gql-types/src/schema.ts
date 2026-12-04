@@ -6006,10 +6006,15 @@ export type Branding = {
   default_color_theme: Scalars['String']['output'];
   /** The colour themes the picker offers, in catalogue order; empty offers every theme. The default theme is always offered. */
   enabled_color_themes: Array<Scalars['String']['output']>;
+  /** The All tab's icon in dark mode and while the tab is selected; blank = use home_all_vibe_icon_url (the light-mode one). */
+  home_all_vibe_icon_dark_url: Scalars['String']['output'];
   /** Icon placement + size for the home All tab (null means the default TOP 40x40 look). */
   home_all_vibe_icon_layout?: Maybe<CategoryIconLayout>;
   home_all_vibe_icon_url: Scalars['String']['output'];
-  /** The All tab's one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use home_all_vibe_icon_url. */
+  /**
+   * The All tab's one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use home_all_vibe_icon_url.
+   * @deprecated Use home_all_vibe_icon_url (light mode) and home_all_vibe_icon_dark_url (dark mode).
+   */
   home_all_vibe_line_icon_url: Scalars['String']['output'];
   /** Map picture behind the home 'Discover pods near you' card (mWeb + member app); blank shows the plain card. */
   home_discover_card_image_url: Scalars['String']['output'];
@@ -7049,7 +7054,10 @@ export type Category = {
    * was uploaded, and the clients render their generated gradient card instead.
    */
   gift_card_image_front: Scalars['String']['output'];
+  /** The light-mode icon: an image URL, an emoji or an icon name. */
   icon?: Maybe<Scalars['String']['output']>;
+  /** The icon drawn in dark mode and on a selected (accent-filled) tile, the same kinds of value as icon; blank = use icon. */
+  icon_dark: Scalars['String']['output'];
   /** CATEGORY level only: icon layout for the mWeb vibe tabber. */
   icon_layout_mweb?: Maybe<CategoryIconLayout>;
   /** CATEGORY level only: icon layout for the native-app vibe tabber. */
@@ -7058,7 +7066,10 @@ export type Category = {
   is_active: Scalars['Boolean']['output'];
   is_system: Scalars['Boolean']['output'];
   level: CategoryLevel;
-  /** A one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use icon. */
+  /**
+   * A one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use icon.
+   * @deprecated Use icon (light mode) and icon_dark (dark mode).
+   */
   line_icon_url: Scalars['String']['output'];
   /** SUB level only: how many co-hosts one pod may carry (1-5). */
   max_co_hosts: Scalars['Int']['output'];
@@ -12601,10 +12612,12 @@ export type CreateCategoryInput = {
   gift_card_image_back?: InputMaybe<Scalars['String']['input']>;
   gift_card_image_front?: InputMaybe<Scalars['String']['input']>;
   icon?: InputMaybe<Scalars['String']['input']>;
+  /** The dark-mode icon, the same kinds of value as icon; blank = use icon. */
+  icon_dark?: InputMaybe<Scalars['String']['input']>;
   icon_layout_mweb?: InputMaybe<CategoryIconLayoutInput>;
   icon_layout_native?: InputMaybe<CategoryIconLayoutInput>;
   level: CategoryLevel;
-  /** An https:// image URL, or blank. */
+  /** An https:// image URL, or blank. Deprecated: use icon and icon_dark. */
   line_icon_url?: InputMaybe<Scalars['String']['input']>;
   max_co_hosts?: InputMaybe<Scalars['Int']['input']>;
   media?: InputMaybe<Array<CategoryMediaInput>>;
@@ -72869,6 +72882,7 @@ export type UpdateBrandingInput = {
   default_color_theme?: InputMaybe<Scalars['String']['input']>;
   /** Theme ids to offer; an empty list offers every theme. An unknown id is refused. */
   enabled_color_themes?: InputMaybe<Array<Scalars['String']['input']>>;
+  home_all_vibe_icon_dark_url?: InputMaybe<Scalars['String']['input']>;
   home_all_vibe_icon_layout?: InputMaybe<CategoryIconLayoutInput>;
   home_all_vibe_icon_url?: InputMaybe<Scalars['String']['input']>;
   home_all_vibe_line_icon_url?: InputMaybe<Scalars['String']['input']>;
@@ -72925,10 +72939,12 @@ export type UpdateCategoryInput = {
   gift_card_image_back?: InputMaybe<Scalars['String']['input']>;
   gift_card_image_front?: InputMaybe<Scalars['String']['input']>;
   icon?: InputMaybe<Scalars['String']['input']>;
+  /** The dark-mode icon, the same kinds of value as icon; blank = use icon. */
+  icon_dark?: InputMaybe<Scalars['String']['input']>;
   icon_layout_mweb?: InputMaybe<CategoryIconLayoutInput>;
   icon_layout_native?: InputMaybe<CategoryIconLayoutInput>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
-  /** An https:// image URL, or blank. */
+  /** An https:// image URL, or blank. Deprecated: use icon and icon_dark. */
   line_icon_url?: InputMaybe<Scalars['String']['input']>;
   max_co_hosts?: InputMaybe<Scalars['Int']['input']>;
   media?: InputMaybe<Array<CategoryMediaInput>>;

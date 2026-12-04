@@ -20,7 +20,7 @@ import SomethingForYouRail from './SomethingForYouRail';
 import AdSlot from '../../components/ads/AdSlot';
 import { useHomeData } from './useHomeData';
 import { UI } from '../../components/ui-standard';
-import { useCategoryLineIcons } from '../../hooks/useCategoryLineIcons';
+import { useCategoryDarkIcons } from '../../hooks/useCategoryDarkIcons';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface HomePageProps {
@@ -71,7 +71,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
     sortBy,
   });
 
-  const lineIcons = useCategoryLineIcons();
+  const darkIcons = useCategoryDarkIcons();
   const hostImage = useHostCtaImage();
 
   if (categoryId && !categoryChips.some((c: any) => c.id === categoryId)) {
@@ -121,7 +121,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
           selectedId={categoryId}
           onSelect={setCategoryId}
           allIcon={branding?.home_all_vibe_icon_url}
-          lineIcons={lineIcons}
+          darkIcons={darkIcons}
         />
       </Box>
       <HostCtaBanner

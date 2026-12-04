@@ -51,6 +51,8 @@ vi.mock('@apollo/client/react', async (orig) => ({
   useApolloClient: () => ({}),
 }));
 vi.mock('@duncit/dialogs', async (orig) => ({ ...(await orig<object>()), notifySuccess: h.notify }));
+// The photo and licence pickers are never opened here; the real dialog keeps its tab in the URL and needs a router.
+vi.mock('@duncit/media-picker', async (orig) => ({ ...(await orig<object>()), MediaPickerDialog: () => null }));
 
 const venue = (over: Partial<FoodMenuVenue> = {}): FoodMenuVenue => ({
   id: 'v1',

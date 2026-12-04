@@ -38,7 +38,8 @@ export function studioSearchEntries(
   const entries: StudioSearchEntry[] = [];
   for (const mode of ordered) {
     for (const item of studioOptionsFor(mode, roles, options)) {
-      const page = item.path ?? item.portal;
+      // `portal` is on every option and names one page, whether or not the apps have a screen for it.
+      const page = item.portal;
       if (seen.has(page)) continue;
       seen.add(page);
       entries.push({ mode, item });

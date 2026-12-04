@@ -233,7 +233,8 @@ describe('a clip of frames for the portal', () => {
     await until('completed', () => duncit.completed.length === 1);
     expect(encoded).toEqual([{ frames: Array.from({ length: 12 }, (_, index) => frameName(index)), fps: 16 }]);
     expect(duncit.clips.get('u1')?.toString()).toBe('a clip of frames');
-    expect(readdirSync(path.join(dir, 'clips'))).toEqual([]);
+    // The clip file is removed once the server has it, a moment after the fake records it.
+    await until('clip removed', () => readdirSync(path.join(dir, 'clips')).length === 0);
     expect(duncit.failed).toEqual([]);
 
     // The next clip is not tried as a video first.

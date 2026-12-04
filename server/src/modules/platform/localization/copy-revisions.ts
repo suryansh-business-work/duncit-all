@@ -706,4 +706,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // A campaign goal's error says what to add and where.
   "marketing.websiteCampaigns.goal.needsButton": ["The goal is a press on a button, and nothing in this campaign has one."],
   "marketing.websiteCampaigns.goal.needsForm": ["The goal is a lead, and nothing in this campaign has a form."],
+  // The Atlas fallback secret was deleted (cluster frozen since the Sept 2026 move to self-hosted Mongo).
+  "tech.dbInfo.changeStep2": [
+    "Edit {secret} (this environment’s connection string) and paste the new one. To go back to Atlas, copy the value of ATLAS_MONGO_URI into it.",
+  ],
 };

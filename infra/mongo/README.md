@@ -79,7 +79,6 @@ source of truth. Editing `server.env` alone is undone by the next deploy.
 | --- | --- |
 | `MONGO_URI` | `duncit_prod` → `duncit-mongo:27017`, `replicaSet=rs0` |
 | `STAGING_MONGO_URI` | `duncit_staging` → same host |
-| `ATLAS_MONGO_URI` | the old Atlas cluster, frozen at the 10:51 UTC cutover |
 
 The container joins `duncit_default` and `duncit-staging_default`, so both
 servers resolve `duncit-mongo`. Start those stacks before this one.

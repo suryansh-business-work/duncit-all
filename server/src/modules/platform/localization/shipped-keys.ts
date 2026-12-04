@@ -41786,7 +41786,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "tech.dbInfo.changeIntro": "The connection string cannot be changed from this page or on the server. Every deploy writes it into server.env from a GitHub Actions secret, so the secret is the only place a change lasts.",
   "tech.dbInfo.changeLocal": "This API runs locally: change MONGO_URI (and MONGO_DB_NAME) in server/.env, then restart the server.",
   "tech.dbInfo.changeStep1": "Open GitHub → the repository → Settings → Secrets and variables → Actions.",
-  "tech.dbInfo.changeStep2": "Edit {secret} (this environment’s connection string) and paste the new one. To go back to Atlas, copy the value of ATLAS_MONGO_URI into it.",
+  "tech.dbInfo.changeStep2": "Edit {secret} (this environment’s connection string) and paste the new one.",
   "tech.dbInfo.changeStep3": "Deploy: push to {branch}, or re-run the latest Deploy workflow on {branch}. The deploy rewrites server.env and restarts the API.",
   "tech.dbInfo.changeStep4": "Come back here and check the provider, the host and a new Connected entry in the connection log.",
   "tech.dbInfo.changeTitle": "How to change the database",

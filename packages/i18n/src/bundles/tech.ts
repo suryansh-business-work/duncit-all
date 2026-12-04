@@ -173,7 +173,7 @@ export const TECH_BUNDLE: NestedCatalogue = {
         'The connection string cannot be changed from this page or on the server. Every deploy writes it into server.env from a GitHub Actions secret, so the secret is the only place a change lasts.',
       changeStep1: 'Open GitHub → the repository → Settings → Secrets and variables → Actions.',
       changeStep2:
-        'Edit {secret} (this environment’s connection string) and paste the new one. To go back to Atlas, copy the value of ATLAS_MONGO_URI into it.',
+        'Edit {secret} (this environment’s connection string) and paste the new one.',
       changeStep3:
         'Deploy: push to {branch}, or re-run the latest Deploy workflow on {branch}. The deploy rewrites server.env and restarts the API.',
       changeStep4: 'Come back here and check the provider, the host and a new Connected entry in the connection log.',

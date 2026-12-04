@@ -21,6 +21,12 @@ describe('the Home standard measurements', () => {
     expect(UI_SIZE.iconButton).toBeGreaterThanOrEqual(44);
     expect(UI_SIZE.control).toBe(52);
   });
+
+  it('keeps the Home header compact: a 44px super-category switch, never under the 44px tap floor', () => {
+    expect(UI_SIZE.segmented).toBe(44);
+    expect(UI_SIZE.segmented).toBeLessThan(UI_SIZE.control);
+    expect(UI_SIZE.segmented).toBeGreaterThanOrEqual(UI_SIZE.iconButton);
+  });
 });
 
 describe('PillCta', () => {

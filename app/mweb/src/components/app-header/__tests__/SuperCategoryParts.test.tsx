@@ -40,6 +40,12 @@ describe('SuperCategoryTabs', () => {
     expect(screen.getByTestId('super-cat-tabs-skeleton')).toBeInTheDocument();
   });
 
+  it('draws the compact 44px switch', () => {
+    tabs('/');
+    const track = screen.getByTestId('super-cat-you').parentElement;
+    expect(track).toHaveStyle({ height: '44px' });
+  });
+
   it('renders nothing for no categories once loaded', () => {
     tabs('/', { superCats: [] });
     expect(screen.queryByTestId('super-cat-tabs')).not.toBeInTheDocument();

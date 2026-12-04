@@ -9,7 +9,7 @@ interface Props {
   loading: boolean;
   hasData: boolean;
   onOpen: () => void;
-  /** Home's photo header draws it at the standard's 44px with a 16px label. */
+  /** Home's photo header draws it with a 16px label. */
   large?: boolean;
 }
 
@@ -48,8 +48,8 @@ export default function HeaderLocationRow({
         alignItems: 'center',
         gap: 0.75,
         flex: '0 1 auto',
-        height: large ? 44 : 40,
-        minHeight: large ? 44 : 40,
+        height: 40,
+        minHeight: 40,
         minWidth: 0,
         maxWidth: '100%',
         px: 1.5,

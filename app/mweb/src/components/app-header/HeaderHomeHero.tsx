@@ -25,14 +25,15 @@ export default function HeaderHomeHero({ tagline, photoUrl, location, actions }:
     <Box data-testid="header-home-hero" sx={{ width: '100%', maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto', boxSizing: 'border-box' }}>
       <CityPhotoHeader photoUrl={photoUrl}>
         <Stack direction="row" sx={{ alignItems: 'flex-start', justifyContent: 'space-between', gap: 1 }}>
-          <HeaderBrand tagline={tagline} />
+          {/* The city pill sits right under the tagline, beside the round actions — no row of its own. */}
+          <Stack sx={{ alignItems: 'flex-start', gap: 1, flex: '1 1 auto', minWidth: 0 }}>
+            <HeaderBrand tagline={tagline} />
+            <HeaderLocationRow large {...location} />
+          </Stack>
           <Stack direction="row" sx={{ alignItems: 'center', gap: 1.5, flex: '0 0 auto' }}>
             <HeaderQuickActions showSearch={false} {...actions} />
           </Stack>
         </Stack>
-        <Box sx={{ mt: 1.75 }}>
-          <HeaderLocationRow large {...location} />
-        </Box>
       </CityPhotoHeader>
     </Box>
   );

@@ -30,8 +30,10 @@ export const UI_RADIUS = {
 
 /** Control sizes: every tap target is at least 44px. */
 export const UI_SIZE = {
-  /** The search field, the super-category switch and the round filter button. */
+  /** The search field and the round filter button. */
   control: 52,
+  /** The super-category switch (For You / For Your Pet): compact, still a 44px tap. */
+  segmented: 44,
   /** A pill call-to-action inside a card. */
   cta: 40,
   /** A round header action (bell, avatar). */
@@ -42,5 +44,5 @@ export const UI_SIZE = {
   /** The glyph inside a tile. */
   tileGlyph: 26,
   /** The city photo behind the Home header. */
-  heroPhotoHeight: 178,
+  heroPhotoHeight: 164,
 } as const;

@@ -25,7 +25,8 @@ export function HomeHero({ onOpenLocation }: Readonly<{ onOpenLocation: () => vo
   return (
     <CityPhotoHeader testID="home-hero" photo={photo}>
       <XStack alignItems="flex-start" justifyContent="space-between" gap={UI_SPACE.inner}>
-        <YStack flex={1} minWidth={0}>
+        {/* The city pill sits right under the tagline, beside the round actions — no row of its own. */}
+        <YStack flex={1} minWidth={0} alignItems="flex-start" gap={UI_SPACE.tight}>
           {tagline ? (
             <Text
               testID="home-hero-tagline"
@@ -39,6 +40,7 @@ export function HomeHero({ onOpenLocation }: Readonly<{ onOpenLocation: () => vo
               {tagline}
             </Text>
           ) : null}
+          <HeaderLocationRow onOpen={onOpenLocation} />
         </YStack>
         <XStack alignItems="center" gap={UI_SPACE.tight}>
           <TourAnchor tour="home" anchor="home-notifications">
@@ -48,9 +50,6 @@ export function HomeHero({ onOpenLocation }: Readonly<{ onOpenLocation: () => vo
             <AccountButton />
           </TourAnchor>
         </XStack>
-      </XStack>
-      <XStack marginTop={14}>
-        <HeaderLocationRow onOpen={onOpenLocation} />
       </XStack>
     </CityPhotoHeader>
   );

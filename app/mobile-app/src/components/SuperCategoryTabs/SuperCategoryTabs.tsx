@@ -14,7 +14,7 @@ const fallbackGlyph = (slug: string) => (slug.includes('pet') ? 'pets' : 'groups
 /**
  * Super-category switch — "For You" / "For Your Pet" — as a segmented pill:
  * a `$surface` track with one equal segment per super category, the selected
- * one filled with the accent — the Home standard's 52px switch, each segment
+ * one filled with the accent — the Home standard's compact 44px switch, each segment
  * led by its icon. Tamagui twin of mWeb's SuperCategoryTabs; names and icons
  * stay admin-managed, and like mWeb there is no "All" tab.
  */
@@ -25,7 +25,7 @@ export function SuperCategoryTabs() {
   if (isLoading && superCats.length === 0) {
     return (
       <XStack paddingHorizontal={16} paddingBottom={12}>
-        <Skeleton width="100%" height={UI_SIZE.control} radius={UI_RADIUS.pill} />
+        <Skeleton width="100%" height={UI_SIZE.segmented} radius={UI_RADIUS.pill} />
       </XStack>
     );
   }
@@ -37,7 +37,7 @@ export function SuperCategoryTabs() {
       role="tablist"
       marginHorizontal={UI_SPACE.gutter}
       marginBottom={UI_SPACE.cluster}
-      height={UI_SIZE.control}
+      height={UI_SIZE.segmented}
       padding={4}
       gap={4}
       borderRadius={999}

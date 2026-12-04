@@ -32,16 +32,24 @@ const TRACK_SX = {
   display: 'flex',
   gap: 0.5,
   p: 0.5,
-  height: 52,
+  height: 44,
   boxSizing: 'border-box',
   borderRadius: 999,
   bgcolor: 'background.paper',
   border: '1px solid var(--duncit-card-border)',
 } as const;
 
+/** One super category as the header query returns it. */
+interface SuperCategoryTab {
+  id: string;
+  slug: string;
+  name: string;
+  icon?: string | null;
+}
+
 interface Props {
   loading: boolean;
-  superCats: any[];
+  superCats: ReadonlyArray<SuperCategoryTab>;
   value: string;
   onChange: (slug: string) => void;
 }
@@ -60,7 +68,7 @@ export default function SuperCategoryTabs({ loading, superCats, value, onChange 
   if (loading && superCats.length === 0) {
     return (
       <Box data-testid="super-cat-tabs" sx={WRAP_SX}>
-        <Skeleton data-testid="super-cat-tabs-skeleton" variant="rounded" height={52} sx={{ borderRadius: 999 }} />
+        <Skeleton data-testid="super-cat-tabs-skeleton" variant="rounded" height={44} sx={{ borderRadius: 999 }} />
       </Box>
     );
   }
@@ -69,7 +77,7 @@ export default function SuperCategoryTabs({ loading, superCats, value, onChange 
   return (
     <Box data-testid="super-cat-tabs" sx={WRAP_SX}>
       <Box sx={TRACK_SX}>
-        {superCats.map((c: any) => {
+        {superCats.map((c) => {
           const selected = c.slug === value;
           const tabTestId = `super-cat-${c.slug}`;
           return (

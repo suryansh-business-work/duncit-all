@@ -28,6 +28,7 @@ export const LINE_ICONS: ReadonlyArray<{ level: Level; name: string; parent?: st
   { level: 'SUPER', name: 'For You', file: 'for_you' },
   { level: 'SUPER', name: 'For Your Pet', file: 'for_your_pet' },
   { level: 'CATEGORY', name: 'Creative', parent: 'For You', file: 'creative' },
+  { level: 'CATEGORY', name: 'Cultural', parent: 'For You', file: 'cultural' },
   { level: 'CATEGORY', name: 'Games', parent: 'For You', file: 'games' },
   { level: 'CATEGORY', name: 'Outdoors', parent: 'For You', file: 'outdoors' },
   { level: 'CATEGORY', name: 'Sports', parent: 'For You', file: 'sports' },
@@ -65,16 +66,31 @@ const BLANK = { $in: ['', null] };
 
 type Upload = (file: string) => Promise<string>;
 
-/** Upload one bundled icon and answer its CDN URL. */
+/** The GraphQL code an error carries, if any. */
+const errorCode = (error: unknown) =>
+  (error as { extensions?: { code?: unknown } } | null)?.extensions?.code;
+
+/**
+ * Upload one bundled icon and answer its URL: ImageKit's CDN where the server
+ * has an ImageKit account, else the VPS media store. A server with no ImageKit
+ * entry (staging) refused every icon with CONFIG_ERROR at each boot and filled
+ * nothing; the VPS store needs no account, so the icons land there instead.
+ * Any other failure still fails the run, so the next boot tries again.
+ */
 export const uploadLineIcon: Upload = async (file) => {
   const fileBytes = await readFile(path.join(LINE_ICON_DIR, `${file}.png`));
-  const uploaded = await uploadToImagekit({
+  const opts = {
     fileBytes,
     fileName: `${file}.png`,
     folder: FOLDER,
     meta: { surface: 'SYSTEM', source: 'UPLOAD', mimeType: 'image/png' },
-  });
-  return uploaded.url;
+  } as const;
+  try {
+    return (await uploadToImagekit(opts)).url;
+  } catch (error) {
+    if (errorCode(error) !== 'CONFIG_ERROR') throw error;
+    return (await uploadToImagekit({ ...opts, storage: 'VPS' })).url;
+  }
 };
 
 /**

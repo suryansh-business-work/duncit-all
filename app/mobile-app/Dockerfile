@@ -43,6 +43,8 @@ COPY packages/forms ./packages/forms
 COPY server/src/modules ./server/src/modules
 # Chat schemas (rooms, staff, support) live in the chat service folder.
 COPY server/src/microservices ./server/src/microservices
+# `npm run codegen` first turns those type definitions into plain SDL with this script.
+COPY scripts/verify-gql-schema.mjs ./scripts/verify-gql-schema.mjs
 
 WORKDIR /repo/app/mobile-app
 COPY app/mobile-app/package.json app/mobile-app/package-lock.json ./

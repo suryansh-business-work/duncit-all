@@ -78,7 +78,8 @@ export const makeSurvey = (questions: SurveyQuestion[], title = 'My Survey'): Ac
 
 /** Opens a combobox by its accessible name and picks the option with that text. */
 export const openAndPick = async (comboName: string, optionText: string) => {
-  const input = screen.getByRole('combobox', { name: comboName });
+  // A level gains its " *" only once its options load, so wait for that label.
+  const input = await screen.findByRole('combobox', { name: comboName });
   fireEvent.mouseDown(input);
   fireEvent.click(input);
   const option = await screen.findByRole('option', { name: optionText });

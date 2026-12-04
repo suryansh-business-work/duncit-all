@@ -1,5 +1,10 @@
 import { parse } from 'graphql';
-import type { EarnCardImages, SocialHandles } from '@duncit/onboarding';
+import type {
+  ActiveSurvey,
+  CategoryOption,
+  EarnCardImages,
+  SocialHandles,
+} from '@duncit/onboarding';
 
 /**
  * Venue/Host onboarding survey shown before "Be a host" / "Register a venue".
@@ -8,33 +13,14 @@ import type { EarnCardImages, SocialHandles } from '@duncit/onboarding';
  * (server schema, no codegen) via graphqlRequest. Distinct from the
  * signup-interest survey in `survey.ts`.
  */
-export type SurveyKind = 'VENUE' | 'HOST' | 'ECOMM' | 'CLUB_ADMIN';
-export type SurveyQuestionType = 'SECTION' | 'MCQ' | 'TEXT' | 'TEXTAREA';
-export type CategoryLevel = 'SUPER' | 'CATEGORY' | 'SUB';
-
-export interface SurveyQuestion {
-  qid: string;
-  type: SurveyQuestionType;
-  label: string;
-  help?: string | null;
-  required: boolean;
-  multi: boolean;
-  options: string[];
-}
-export interface ActiveSurvey {
-  id: string;
-  kind: SurveyKind;
-  title: string;
-  questions: SurveyQuestion[];
-}
-export interface CategoryOption {
-  id: string;
-  name: string;
-  level: CategoryLevel;
-  parent_id?: string | null;
-  is_active?: boolean;
-  sort_order?: number;
-}
+export type {
+  ActiveSurvey,
+  CategoryLevel,
+  CategoryOption,
+  SurveyKind,
+  SurveyQuestion,
+  SurveyQuestionType,
+} from '@duncit/onboarding';
 export interface CategoriesResult {
   categories: CategoryOption[];
 }

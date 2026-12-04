@@ -1225,6 +1225,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@duncit/buttons", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/onboarding", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/slots", range: "workspace:*", kind: "dependencies" },
+      { name: "@duncit/utils", range: "workspace:*", kind: "dependencies" },
       { name: "@apollo/client", range: "4.3.8", kind: "devDependencies" },
       { name: "@hookform/resolvers", range: "^7.0.10", kind: "devDependencies" },
       { name: "@mui/icons-material", range: "^9.6.0", kind: "devDependencies" },

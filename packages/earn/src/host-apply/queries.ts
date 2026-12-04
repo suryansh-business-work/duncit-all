@@ -8,35 +8,14 @@ import { gql } from '@apollo/client';
  * app-operations registry see nothing new.
  */
 
-export type SurveyKind = 'VENUE' | 'HOST' | 'ECOMM' | 'CLUB_ADMIN';
-export type SurveyQuestionType = 'SECTION' | 'MCQ' | 'TEXT' | 'TEXTAREA';
-export type CategoryLevel = 'SUPER' | 'CATEGORY' | 'SUB';
-
-export interface SurveyQuestion {
-  qid: string;
-  type: SurveyQuestionType;
-  label: string;
-  help?: string | null;
-  required: boolean;
-  multi: boolean;
-  options: string[];
-}
-
-export interface ActiveSurvey {
-  id: string;
-  kind: SurveyKind;
-  title: string;
-  questions: SurveyQuestion[];
-}
-
-export interface CategoryOption {
-  id: string;
-  name: string;
-  level: CategoryLevel;
-  parent_id?: string | null;
-  is_active?: boolean;
-  sort_order?: number;
-}
+export type {
+  ActiveSurvey,
+  CategoryLevel,
+  CategoryOption,
+  SurveyKind,
+  SurveyQuestion,
+  SurveyQuestionType,
+} from '@duncit/onboarding';
 
 export interface SubmitHostRequestInput {
   super_category_id?: string | null;

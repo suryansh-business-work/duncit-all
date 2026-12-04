@@ -12,7 +12,8 @@
     "@duncit/app-settings": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/onboarding": "workspace:*",
-    "@duncit/slots": "workspace:*"
+    "@duncit/slots": "workspace:*",
+    "@duncit/utils": "workspace:*"
   },
   "peerDependencies": {
     "@apollo/client": ">=3",

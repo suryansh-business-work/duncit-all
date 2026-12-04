@@ -2077,6 +2077,9 @@ importers:
       '@duncit/slots':
         specifier: workspace:*
         version: link:../slots
+      '@duncit/utils':
+        specifier: workspace:*
+        version: link:../utils
     devDependencies:
       '@apollo/client':
         specifier: 4.3.8

@@ -1,3 +1,11 @@
+export type {
+  ActiveSurvey,
+  CategoryLevel,
+  CategoryOption,
+  SurveyKind,
+  SurveyQuestion,
+  SurveyQuestionType,
+} from './survey';
 export type { EarnBoxState, EarnCardImages, EarnJourney, EarnJourneyCta, EarnMeeting } from './types';
 export {
   ALREADY_ENABLED_LABEL,

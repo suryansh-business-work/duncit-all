@@ -149,6 +149,19 @@ const images = data.onboardingIntro.earn_card_images;
 images.host; // 'https://…' — the admin's pick, or Duncit's default
 ```
 
+## Survey types
+
+The category picker and the onboarding survey read the same server shapes on
+every surface: `CategoryLevel`, `CategoryOption`, `SurveyKind`,
+`SurveyQuestionType`, `SurveyQuestion` and `ActiveSurvey`. The Host apply flow in
+`@duncit/earn` (mWeb and the Partner app) and the native onboarding survey both
+import them from here, so a new question type changes in one place.
+
+```ts
+import type { ActiveSurvey } from "@duncit/onboarding";
+const steps = survey.questions.filter((q) => q.type !== "SECTION");
+```
+
 ## What is NOT here
 
 The GraphQL documents. Each surface declares its own `myMeetings` selection

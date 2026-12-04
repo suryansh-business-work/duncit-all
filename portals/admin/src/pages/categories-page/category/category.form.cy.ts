@@ -36,7 +36,9 @@ describe('categoryFormSchema', () => {
     );
   });
   it('rejects a dark-mode icon longer than 1000 characters', () => {
-    expect(messagesOf({ ...base, icon_dark: `https://x.io/${'a'.repeat(1000)}` })).toMatch(/dark mode icon/i);
+    const result = categoryFormSchema.safeParse({ ...base, icon_dark: `https://x.io/${'a'.repeat(1000)}` });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.path).toEqual(['icon_dark']);
   });
 });
 

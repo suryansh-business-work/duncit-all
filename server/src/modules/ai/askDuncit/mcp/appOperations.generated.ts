@@ -57,6 +57,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'MUTATION:controlPodChallengeQuiz',
   'MUTATION:counterVenueOffer',
   'MUTATION:counterVenueOfferAsHost',
+  'MUTATION:createAutoPod',
   'MUTATION:createGigJob',
   'MUTATION:createInterview',
   'MUTATION:createPartnerPod',

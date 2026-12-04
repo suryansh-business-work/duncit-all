@@ -27,6 +27,8 @@ const REPO_ROOT = path.resolve(__dirname, '../../../../../..');
 const ENTITY_CONSOLES = 'packages/entity-consoles/src';
 // A club's WhatsApp panel (@duncit/whatsapp-groups): the Clubs console's tab and the partners' club admin page.
 const CLUB_WHATSAPP = 'packages/whatsapp-groups/src/club';
+// A club admin's hosts list and host page (@duncit/club-hosts): the partners' club admin pages, also on mWeb.
+const CLUB_HOSTS = 'packages/club-hosts/src';
 /** The model picker the AI, Intel and Tech consoles share, with its own query. */
 const MODEL_PICKERS = 'packages/shell/src/ai-models';
 
@@ -113,7 +115,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'marketing', sources: ['portals/marketing/src', 'portals/communications/src/pages/whatsapp-page/aisensy.queries.ts'], atLeast: 100 },
   { connector: 'mcp', sources: ['portals/mcp/src'], atLeast: 6 },
   { connector: 'onboarding', sources: ['portals/onboarding/src'], atLeast: 40 },
-  { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP], atLeast: 65 },
+  { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP, CLUB_HOSTS], atLeast: 65 },
   { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
   { connector: 'products', sources: ['portals/products/src'], atLeast: 35 },
   { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },

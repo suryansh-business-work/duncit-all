@@ -37,6 +37,7 @@ const NO_E2E_SURFACE = new Map([
   ],
   ['@duncit/category', 'library — rendered end-to-end by admin + mWeb'],
   ['@duncit/club-form', 'library — rendered end-to-end by admin + partners-app'],
+  ['@duncit/club-hosts', 'library — the club hosts list and host page are rendered end-to-end by partners-app + mWeb'],
   [
     '@duncit/communication',
     'zero-dep messaging contracts + template parser, no DOM — exercised end-to-end by the Marketing and Admin WhatsApp consoles',

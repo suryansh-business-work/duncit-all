@@ -97,6 +97,7 @@ COPY packages/media-picker/package.json ./packages/media-picker/
 COPY packages/onboarding/package.json ./packages/onboarding/
 COPY packages/pod-change-requests/package.json ./packages/pod-change-requests/
 COPY packages/pod-details/package.json ./packages/pod-details/
+COPY packages/club-hosts/package.json ./packages/club-hosts/
 COPY packages/pod-form/package.json ./packages/pod-form/
 COPY packages/pod-product-picker/package.json ./packages/pod-product-picker/
 COPY packages/portal-pod-form/package.json ./packages/portal-pod-form/

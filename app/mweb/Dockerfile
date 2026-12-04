@@ -110,6 +110,7 @@ COPY packages/category/package.json ./packages/category/
 COPY packages/club-form/package.json ./packages/club-form/
 COPY packages/pod-form/package.json ./packages/pod-form/
 COPY packages/pod-details/package.json ./packages/pod-details/
+COPY packages/club-hosts/package.json ./packages/club-hosts/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile

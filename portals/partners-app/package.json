@@ -29,6 +29,7 @@
     "@duncit/buttons": "workspace:*",
     "@duncit/category": "workspace:*",
     "@duncit/club-form": "workspace:*",
+    "@duncit/club-hosts": "workspace:*",
     "@duncit/dashboard": "workspace:*",
     "@duncit/dialogs": "workspace:*",
     "@duncit/earn": "workspace:*",

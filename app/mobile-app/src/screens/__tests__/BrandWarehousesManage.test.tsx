@@ -247,7 +247,11 @@ describe('BrandWarehousesScreen — managing pickup addresses', () => {
       /Annex will be made inactive/,
     );
     fireEvent.press(screen.getByTestId('pickup-removal-confirm'));
-    await waitFor(() => expect(screen.queryByTestId('pickup-removal')).toBeNull());
+    // The sheet closes only after the switch-off is saved, which can outlast waitFor's
+    // 1 s default under coverage instrumentation in CI (same as the save test above).
+    await waitFor(() => expect(screen.queryByTestId('pickup-removal')).toBeNull(), {
+      timeout: 5000,
+    });
     expect(screen.getByTestId('brand-warehouses-notice')).toHaveTextContent(
       /Annex is now inactive/,
     );

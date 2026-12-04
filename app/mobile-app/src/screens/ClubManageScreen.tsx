@@ -41,6 +41,7 @@ export function ClubManageScreen() {
             onQuery={setClubQuery}
             onOpenPods={(clubId) => navigation.navigate('ClubPods', { clubId })}
             onEdit={(clubId) => navigation.navigate('ClubEdit', { clubId })}
+            onOpenHosts={(clubId) => navigation.navigate('ClubHosts', { clubId })}
           />
           <ClubStudioChangeRequests state={podsState} />
         </YStack>

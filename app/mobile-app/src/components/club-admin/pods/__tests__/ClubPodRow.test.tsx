@@ -102,4 +102,15 @@ describe('ClubPodRow', () => {
     expect(screen.getByTestId('row-open').props['aria-label']).toBe('Sunday Smash');
     expect(screen.getByLabelText('mweb.hostManage.podActions')).toBeOnTheScreen();
   });
+
+  it('is read-only without an actions handler: no menu button, the body still opens', () => {
+    const onOpen = jest.fn();
+    renderWithProviders(
+      <ClubPodRow pod={podOf()} when="9 Jan, 6 PM" testID="row" onOpen={onOpen} />,
+    );
+    expect(screen.queryByTestId('row-actions')).toBeNull();
+    expect(screen.queryByLabelText('mweb.hostManage.podActions')).toBeNull();
+    fireEvent.press(screen.getByTestId('row-open'));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
 });

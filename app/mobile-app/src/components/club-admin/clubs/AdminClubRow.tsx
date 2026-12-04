@@ -16,12 +16,14 @@ interface Props {
   testID: string;
   onOpenPods: () => void;
   onEdit: () => void;
+  /** Opens everyone who hosts the club's pods (the console's "Hosts" button). */
+  onOpenHosts: () => void;
 }
 
 /** One club the admin runs, as a row of the clubs card — cover, name,
- * category, locality, the three figures, and the two doors: its pods and its
- * page. */
-export function AdminClubRow({ club, testID, onOpenPods, onEdit }: Readonly<Props>) {
+ * category, locality, the figures, and the three doors: its pods, its page
+ * and its hosts. */
+export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: Readonly<Props>) {
   const { t } = useTranslation();
   const { accent, onPrimary, color: ink } = useThemeColors();
   const category = [club.super_category, club.category].filter(Boolean).join(' › ');
@@ -112,6 +114,16 @@ export function AdminClubRow({ club, testID, onOpenPods, onEdit }: Readonly<Prop
           />
         </YStack>
       </XStack>
+      <DuncitButton
+        testID={`${testID}-hosts`}
+        label={t('clubAdmin.hosts.hostsAction')}
+        onPress={onOpenHosts}
+        variant="outline"
+        tone="neutral"
+        size="sm"
+        fullWidth
+        icon={<MaterialIcons name="people-alt" size={16} color={ink} />}
+      />
     </YStack>
   );
 }

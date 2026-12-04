@@ -13,8 +13,11 @@ const userInfo = vi.fn();
 vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => userInfo() }));
 const autoPodsOn = vi.fn();
 const productsOn = vi.fn();
+// The server's public flags, where each Studio option's Admin app flag lives (undefined = not loaded yet).
+const appFlags = vi.fn();
 vi.mock('../../../hooks/useFeatureFlag', () => ({
   useFeatureFlag: (key: string) => (key === 'auto_pods' ? autoPodsOn() : productsOn()),
+  usePublicFeatureFlags: () => appFlags(),
 }));
 const setMode = vi.fn();
 vi.mock('../../../StudioModeContext', () => ({ useStudioMode: () => ({ mode: 'USER', setMode }) }));
@@ -63,6 +66,7 @@ function renderPage(
 beforeEach(() => {
   autoPodsOn.mockReturnValue(true);
   productsOn.mockReturnValue(true);
+  appFlags.mockReturnValue(undefined);
 });
 
 function Back() {
@@ -149,10 +153,11 @@ describe('StudioOptionsPage', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('opens a venue page the app has no screen for yet in the Partner app', () => {
+  it('opens a venue setup page in the app now that it has one, not in the Partner app', () => {
     renderPage('VENUE', ['VENUE_OWNER']);
     fireEvent.click(screen.getByTestId('studio-option-price-rules'));
-    expect(openPartnerPortal).toHaveBeenCalledWith('/venues/price-rules');
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/price-rules');
+    expect(openPartnerPortal).not.toHaveBeenCalled();
   });
 
   it('explains an option in a bottom sheet from its info button', async () => {
@@ -216,15 +221,21 @@ describe('StudioOptionsPage', () => {
     expect(screen.queryByTestId('studio-option-auto-pods')).not.toBeInTheDocument();
   });
 
-  it('opens a brand option the app has no page for in the Partner app, and says so', () => {
+  it('hides an option whose Admin app flag is off, and keeps one the server does not list', () => {
+    appFlags.mockReturnValue([{ key: 'app_studio_venue_calendar', enabled: false }]);
+    renderPage('VENUE', ['VENUE_OWNER']);
+    expect(screen.queryByTestId('studio-option-calendar')).not.toBeInTheDocument();
+    expect(screen.getByTestId('studio-option-amenities')).toBeInTheDocument();
+  });
+
+  it('opens the brand pages in the app, with no Partner app glyph on any brand option', () => {
     renderPage('ECOMM', ['ECOMM_MANAGER']);
-    expect(screen.getByTestId('studio-option-brands-external')).toBeInTheDocument();
-    // Brands, integrations, returns and deletion refunds — the four Partner-console-only screens.
-    expect(screen.getAllByTitle('Opens in the Partner app')).toHaveLength(4);
+    // Brands, integrations, returns and deletion refunds now have app pages too.
+    expect(screen.queryByTitle('Opens in the Partner app')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('studio-option-brands-external')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('studio-option-brands'));
-    expect(openPartnerPortal).toHaveBeenCalledWith('/ecomm-brand');
-    // An option with an app page keeps its chevron and stays in the app.
-    expect(screen.queryByTestId('studio-option-dashboard-external')).not.toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/products/brands');
+    expect(openPartnerPortal).not.toHaveBeenCalled();
   });
 
   it('shows no role switcher to a partner with a single role', () => {

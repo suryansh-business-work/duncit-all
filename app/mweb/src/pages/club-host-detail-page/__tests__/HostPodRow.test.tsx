@@ -1,9 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import type { ClubHostPodRow } from '@duncit/club-hosts';
 import HostPodRow from '../HostPodRow';
 import { fallbackT } from '../../../i18n/fallback';
+
+// The admin-configured formatter reads the app settings over Apollo; the row only has to print what it returns.
+vi.mock('../../../utils/dateFormat', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../utils/dateFormat')>()),
+  useDateFormat: () => ({ formatDateTime: (d: string | null) => `at:${d}` }),
+}));
 
 const renderRow = (pod: ClubHostPodRow) =>
   render(
@@ -19,6 +25,7 @@ describe('HostPodRow', () => {
     const row = screen.getByTestId('host-pod-row-p1');
     expect(row).toHaveAttribute('href', '/clubs/c1/pods/p1');
     expect(within(row).getByText('Sunday Run')).toBeInTheDocument();
+    expect(row).toHaveTextContent('at:2026-12-10T10:00:00.000Z');
     expect(row).toHaveTextContent(`2 ${fallbackT('mweb.studioPods.attendees')}`);
     expect(row).toHaveTextContent(`12 ${fallbackT('mweb.studioPods.spots')}`);
     expect(row).toHaveTextContent(fallbackT('clubAdmin.podStatus.active'));

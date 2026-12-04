@@ -6,6 +6,11 @@ import HostPodsList from '../HostPodsList';
 
 const h = vi.hoisted(() => ({ paged: vi.fn() }));
 vi.mock('../../../components/club-admin/usePagedRows', () => ({ usePagedRows: h.paged }));
+// Each row's admin-configured date formatter reads the app settings over Apollo; not under test here.
+vi.mock('../../../utils/dateFormat', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../utils/dateFormat')>()),
+  useDateFormat: () => ({ formatDateTime: (d: string | null) => `at:${d}` }),
+}));
 
 const pod = (id: string) => ({
   id,

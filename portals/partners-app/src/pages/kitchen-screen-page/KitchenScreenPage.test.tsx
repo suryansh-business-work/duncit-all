@@ -4,7 +4,7 @@
  * and the sign-in with the e-mail and password the owner set.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { GraphQLError } from 'graphql';
 import { boardAnswer, NOW, openScreen, screenAnswer, storedSession, VENUE } from '../../__tests__/kitchen-fixtures';
 import { SIGN_IN_VENUE_KITCHEN } from './kitchen.documents';
@@ -21,6 +21,7 @@ const fillAndSubmit = (email: string, password: string) => {
 };
 
 afterEach(() => {
+  cleanup();
   localStorage.clear();
 });
 

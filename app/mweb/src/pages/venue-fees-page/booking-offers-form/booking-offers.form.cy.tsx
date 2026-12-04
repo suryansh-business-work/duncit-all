@@ -154,7 +154,13 @@ describe('BookingOffersForm', () => {
     expect(screen.getByText('0 uses Duncit’s default. In effect now: 8 guests.')).toBeInTheDocument();
     expect(screen.getByText('0 uses Duncit’s default. In effect now: 24 hours.')).toBeInTheDocument();
     expect(screen.getByText('Business you expect per booking')).toBeInTheDocument();
-    expect(screen.getByText(/an offer below the amount for the way they pay cannot be sent/)).toBeInTheDocument();
+    expect(screen.getByText('The least one booking must bring you, per guest, hour or booking.')).toBeInTheDocument();
+  });
+
+  it('explains behind the amounts’ ⓘ that an offer below the amount cannot be sent', async () => {
+    renderForm();
+    fireEvent.mouseOver(screen.getByRole('button', { name: 'About Business you expect per booking' }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(/an offer below the amount for the way they pay cannot be sent/i);
   });
 
   it('submits the typed values with the amounts', async () => {
@@ -178,7 +184,9 @@ describe('BookingOffersForm', () => {
     const onSubmit = renderForm();
     const toggle = screen.getByRole('switch', { name: 'Your venue is open for free venue booking for initiatives' });
     expect(toggle).not.toBeChecked();
-    expect(screen.getByText(/A free booking is ₹0: no venue charges, no Duncit commission and no earnings/)).toBeInTheDocument();
+    expect(screen.getByText('Hosts can book your venue free for community initiatives.')).toBeInTheDocument();
+    fireEvent.mouseOver(screen.getByRole('button', { name: 'About Your venue is open for free venue booking for initiatives' }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(/A free booking is ₹0: no venue charges, no Duncit commission and no earnings/);
     fireEvent.click(toggle);
     save();
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));

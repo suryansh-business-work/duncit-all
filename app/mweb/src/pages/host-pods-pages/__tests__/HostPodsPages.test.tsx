@@ -90,7 +90,7 @@ const pod = (id: string, extra: Partial<HostPodsPageRow> = {}) => ({
 type Query = Record<string, unknown>;
 const pageMock = (
   statuses: string[],
-  lifecycle: string | undefined,
+  lifecycle: string | null,
   rows: ReturnType<typeof pod>[],
   total: number,
   query: Query = {},
@@ -270,7 +270,7 @@ describe('Your Pods', () => {
 
 describe('Requested Pods', () => {
   it('lists pods waiting for a venue as request rows, with Chat with venue on a venue pod', async () => {
-    renderAt(<HostRequestedPodsPage />, [pageMock(['AWAITING_VENUE'], undefined, [pod('w', { venue_id: 'v1' })], 1), countsMock], '/host/requested-pods');
+    renderAt(<HostRequestedPodsPage />, [pageMock(['AWAITING_VENUE'], null, [pod('w', { venue_id: 'v1' })], 1), countsMock], '/host/requested-pods');
 
     const row = await screen.findByTestId('request-row-w');
     expect(screen.getByTestId('host-requested-pods-tab-rejected')).toHaveTextContent('(4)');
@@ -281,7 +281,7 @@ describe('Requested Pods', () => {
 
 describe('Draft Pods', () => {
   it('shows the draft rule, the autosaved drafts and the saved drafts, with no tab strip for one tab', async () => {
-    renderAt(<HostDraftPodsPage />, [pageMock(['DRAFT'], undefined, [pod('d', { is_active: false })], 1), countsMock], '/host/draft-pods');
+    renderAt(<HostDraftPodsPage />, [pageMock(['DRAFT'], null, [pod('d', { is_active: false })], 1), countsMock], '/host/draft-pods');
 
     expect(await screen.findByTestId('pod-row-d')).toBeInTheDocument();
     expect(screen.getByTestId('draft-rule-hint')).toBeInTheDocument();

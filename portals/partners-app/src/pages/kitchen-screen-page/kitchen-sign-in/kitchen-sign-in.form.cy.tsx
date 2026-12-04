@@ -2,10 +2,12 @@
  * The staff screen's sign-in form on its own: the console sign-in rules (an
  * e-mail and a password, nothing more), what it hands on, and its controls.
  */
-import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import KitchenSignInForm from './kitchen-sign-in.form';
 import { kitchenSignInDefaults, makeKitchenSignInSchema } from './kitchen-sign-in.types';
+
+afterEach(cleanup);
 
 // The key comes back as the message, so a test reads which rule refused.
 const t = (key: string) => key;

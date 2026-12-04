@@ -27,7 +27,8 @@ const KPIS: ClubAdminKpis = {
 
 const toggle = () => screen.getByTestId('club-admin-kpi-more-toggle');
 const fold = () => document.getElementById(toggle().getAttribute('aria-controls') ?? '');
-const heading = (name: string) => screen.getByRole('heading', { name, hidden: true });
+// A folded group sits in a hidden Collapse, where a heading's accessible name reads as ''; match its h2 by text.
+const heading = (name: string) => screen.getByText(name, { selector: 'h2' });
 
 describe('ClubAdminKpiCards', () => {
   it('leads with the Overview group and folds Engagement, Community and Revenue under "See more"', () => {

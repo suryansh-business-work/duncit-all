@@ -3,13 +3,14 @@
  * order a step, and every way back to the sign-in.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { GraphQLError } from 'graphql';
 import { KITCHEN_SESSION_ENDED } from '@duncit/utils';
 import { boardAnswer, openScreen, order, screenAnswer, signedInAs, storedSession } from '../../__tests__/kitchen-fixtures';
 import { MOVE_VENUE_KITCHEN_ORDER, VENUE_KITCHEN_BOARD } from './kitchen.documents';
 
 afterEach(() => {
+  cleanup();
   localStorage.clear();
 });
 

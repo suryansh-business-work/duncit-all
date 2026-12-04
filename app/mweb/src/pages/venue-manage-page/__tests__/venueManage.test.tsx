@@ -352,7 +352,7 @@ describe('VenuePageFrame, NoVenuesAlert and the header', () => {
     inRouter(<NoVenuesAlert message="Add your first venue" />);
     expect(screen.getByTestId('no-venues-alert')).toHaveTextContent('Add your first venue');
     render(<VenueStudioHeader />);
-    expect(screen.getByTestId('header')).toHaveTextContent(fallbackT('mweb.venueManage.venueStudio'));
+    expect(screen.getByTestId('header')).toHaveTextContent(fallbackT('mweb.studioOptions.dashboard'));
   });
 
   it('falls back to the first venue in the switcher when the chosen one is gone', () => {

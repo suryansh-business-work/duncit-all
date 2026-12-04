@@ -1,5 +1,5 @@
 import { Image } from 'react-native';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 import { formatCount } from '@duncit/utils';
 
 import type { AdminClubRow as AdminClubRowData, AdminClubsState } from '@/hooks/useClubAdminClubs';
@@ -124,7 +124,10 @@ describe('AdminClubRow', () => {
 
   it('opens the club hosts from the Hosts button, like the console', () => {
     const { onOpenHosts, onOpenPods } = mount(clubOf());
-    expect(screen.getByTestId('club-hosts')).toHaveTextContent('clubAdmin.hosts.hostsAction');
+    // The button's icon glyph is text too once its font loads, so the label is matched on its own.
+    expect(
+      within(screen.getByTestId('club-hosts')).getByText('clubAdmin.hosts.hostsAction'),
+    ).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('club-hosts'));
     expect(onOpenHosts).toHaveBeenCalledTimes(1);
     expect(onOpenPods).not.toHaveBeenCalled();

@@ -1,5 +1,5 @@
 import { Linking } from 'react-native';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import type { ClubHostRow as ClubHostRowData, ClubHostsSummary } from '@/hooks/useClubHosts';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -79,9 +79,11 @@ describe('HostContactPills', () => {
         variant="reach"
       />,
     );
-    expect(screen.getByTestId('reach-email')).toHaveTextContent('clubAdmin.hosts.email');
-    expect(screen.getByTestId('reach-phone')).toHaveTextContent('clubAdmin.hosts.call');
-    expect(screen.getByTestId('reach-whatsapp')).toHaveTextContent('clubAdmin.hosts.whatsapp');
+    // Each button's icon glyph is text too once its font loads, so the label is matched on its own.
+    const labelOf = (id: string, key: string) => within(screen.getByTestId(id)).getByText(key);
+    expect(labelOf('reach-email', 'clubAdmin.hosts.email')).toBeOnTheScreen();
+    expect(labelOf('reach-phone', 'clubAdmin.hosts.call')).toBeOnTheScreen();
+    expect(labelOf('reach-whatsapp', 'clubAdmin.hosts.whatsapp')).toBeOnTheScreen();
   });
 
   it('renders nothing for a host with no contact', () => {

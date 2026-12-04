@@ -55,7 +55,8 @@ describe('VenueRentedItemsScreen', () => {
     renderWithProviders(<VenueRentedItemsScreen />);
 
     const info = screen.getByTestId('venue-rented-items-screen-info');
-    expect(info.props['aria-label']).toBe('About Rented Items');
+    // Pressable hands its aria-label to the native view as accessibilityLabel.
+    expect(info).toHaveAccessibleName('About Rented Items');
     fireEvent.press(info);
     expect(screen.getByTestId('venue-rented-items-screen-info-sheet')).toHaveTextContent(
       'Things guests can rent with a pod, like mats or projectors, and the bookings to mark back.',

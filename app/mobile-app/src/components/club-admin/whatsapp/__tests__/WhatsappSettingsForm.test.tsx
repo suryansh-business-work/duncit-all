@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import type { ClubWaSettingsFormInput } from '@duncit/forms/schemas';
 
 import { WhatsappSettingsForm } from '@/components/club-admin/whatsapp/WhatsappSettingsForm';
@@ -162,9 +162,12 @@ describe('WhatsappSettingsForm', () => {
     mount({ destinations: [row('k|1@g.us'), row('k|2@g.us', false)] });
     fireEvent(screen.getByTestId('club-wa-destination-1-primary-switch'), 'valueChange', true);
     save();
-    expect(await screen.findByTestId('club-wa-groups-error')).toHaveTextContent(
-      'directory.clubs.whatsapp.rules.onePrimary',
-    );
+    // The notice's icon glyph is text too once its font loads, so the title is matched on its own.
+    expect(
+      within(await screen.findByTestId('club-wa-groups-error')).getByText(
+        'directory.clubs.whatsapp.rules.onePrimary',
+      ),
+    ).toBeOnTheScreen();
     expect(onSave).not.toHaveBeenCalled();
   });
 

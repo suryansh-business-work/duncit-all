@@ -138,7 +138,11 @@ describe('BrandWarehousesScreen — managing pickup addresses', () => {
     });
     fireEvent(screen.getByTestId('warehouse-form-default'), 'valueChange', true);
     fireEvent.press(screen.getByTestId('warehouse-form-save'));
-    await waitFor(() => expect(screen.queryByTestId('warehouse-sheet')).toBeNull());
+    // The whole address form is validated and saved before the sheet closes, which takes
+    // longer than waitFor's 1 s default under coverage instrumentation in CI.
+    await waitFor(() => expect(screen.queryByTestId('warehouse-sheet')).toBeNull(), {
+      timeout: 5000,
+    });
     expect(mockRequest).toHaveBeenCalledWith(
       SaveMyBrandWarehouseDocument,
       {

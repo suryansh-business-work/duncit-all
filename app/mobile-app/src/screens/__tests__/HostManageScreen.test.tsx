@@ -128,7 +128,11 @@ describe('HostManageScreen — Your Pods', () => {
   });
 
   it('loads the next page on Show more until every pod is shown', async () => {
-    serve([pod()], 21);
+    // A full first page of 20 (the shared page size), with one pod still on the server.
+    serve(
+      Array.from({ length: 20 }, (_, i) => pod({ id: `p${i + 1}` })),
+      21,
+    );
     renderWithProviders(<HostManageScreen />);
     fireEvent.press(await screen.findByTestId('host-manage-screen-more'));
     await waitFor(() =>

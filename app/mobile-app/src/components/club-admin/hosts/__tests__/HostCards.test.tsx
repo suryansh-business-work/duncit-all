@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react-native';
+import { screen, within } from '@testing-library/react-native';
 
 import type { ClubHostDetail } from '@/hooks/useClubHostDetail';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -58,7 +58,10 @@ describe('HostContactCard', () => {
       'clubAdmin.hosts.warnTitle:Asha:30clubAdmin.hosts.warnBody',
       { exact: false },
     );
-    expect(screen.getByTestId('club-host-reach-phone')).toHaveTextContent('clubAdmin.hosts.call');
+    // The button's icon glyph is text too once its font loads, so the label is matched on its own.
+    expect(
+      within(screen.getByTestId('club-host-reach-phone')).getByText('clubAdmin.hosts.call'),
+    ).toBeOnTheScreen();
   });
 
   it('words the warning differently for a host who never completed a pod', () => {

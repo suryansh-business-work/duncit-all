@@ -1,9 +1,8 @@
 import { Linking } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
-import { partnerPortalUrl } from '@duncit/onboarding';
 import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS } from '@duncit/utils';
 
-import { useFeatureFlag } from '@/hooks/useFeatureFlag';
+import { useFeatureFlag, usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useMe } from '@/hooks/useMe';
 import { useMyVenues } from '@/hooks/useMyVenues';
 import {
@@ -28,7 +27,12 @@ jest.mock('@react-navigation/native', () => ({
   }),
 }));
 jest.mock('@/hooks/useMe', () => ({ useMe: jest.fn() }));
-jest.mock('@/hooks/useFeatureFlag', () => ({ useFeatureFlag: jest.fn() }));
+// The app-wide flag list is still loading here, so it hides no option; the Auto Pods flag is
+// driven per test through useFeatureFlag.
+jest.mock('@/hooks/useFeatureFlag', () => ({
+  useFeatureFlag: jest.fn(),
+  usePublicFeatureFlags: jest.fn(() => undefined),
+}));
 jest.mock('@/hooks/useMyVenues', () => ({ useMyVenues: jest.fn() }));
 // The red counts read the server; these screens are about the menu, so the reads never answer.
 jest.mock('@/services/graphql.client', () => ({
@@ -37,6 +41,7 @@ jest.mock('@/services/graphql.client', () => ({
 
 const mockedMe = useMe as jest.Mock;
 const mockedFlag = useFeatureFlag as jest.Mock;
+const mockedAppFlags = usePublicFeatureFlags as jest.Mock;
 const mockedVenues = useMyVenues as jest.Mock;
 
 const HALL = { id: 'v1', venue_name: 'Hall', city: 'Pune', status: 'APPROVED' };
@@ -72,6 +77,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockRouteParams = undefined;
   mockedFlag.mockReturnValue(true);
+  mockedAppFlags.mockReturnValue(undefined);
   mockedVenues.mockReturnValue(venuesState());
   useStudioModeStore.setState({ mode: 'USER' });
 });
@@ -146,21 +152,18 @@ describe('Studio Options screens', () => {
     expect(screen.queryByTestId('selected-venue-empty')).toBeNull();
   });
 
-  it('opens a Brand option the app has no screen for in the Partner app', () => {
+  it('opens Your Brands on the app’s own brand screen, not in the Partner app', () => {
     signedIn(['ECOMM_MANAGER']);
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
     renderWithProviders(<BrandOptionsScreen />);
 
     expect(screen.getByTestId('brand-options-screen-title')).toHaveTextContent('Brand Options');
-    expect(screen.getByTestId('studio-option-brands-external')).toHaveTextContent(
-      'Opens in the Partner app',
-    );
-    // The brand dashboard is an app screen, so it carries no such marker.
-    expect(screen.queryByTestId('studio-option-dashboard-external')).toBeNull();
+    // The brand list is an app screen now, so it carries no "Opens in the Partner app" marker.
+    expect(screen.queryByTestId('studio-option-brands-external')).toBeNull();
 
     fireEvent.press(screen.getByTestId('studio-option-brands'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand'));
-    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(mockNavigate).toHaveBeenCalledWith('BrandList');
+    expect(open).not.toHaveBeenCalled();
     open.mockRestore();
   });
 
@@ -288,12 +291,21 @@ describe('Studio menu groups, search and info', () => {
     expect(screen.queryByTestId('studio-option-food-menu')).toBeNull();
   });
 
-  it('opens a venue page the app has no screen for yet in the Partner app', () => {
+  it('opens Price Rules on its app screen, and leaves it out while its app flag is off', () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
     signedIn(['VENUE_OWNER']);
-    renderWithProviders(<VenueOptionsScreen />);
+    const { unmount } = renderWithProviders(<VenueOptionsScreen />);
     fireEvent.press(screen.getByTestId('studio-option-price-rules'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/venues/price-rules'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenuePriceRules');
+    expect(open).not.toHaveBeenCalled();
+    open.mockRestore();
+    unmount();
+
+    // The server switches the app's Price Rules screen off: the option goes, the rest stay.
+    mockedAppFlags.mockReturnValue([{ key: 'app_studio_venue_price_rules', enabled: false }]);
+    renderWithProviders(<VenueOptionsScreen />);
+    expect(screen.queryByTestId('studio-option-price-rules')).toBeNull();
+    expect(screen.getByTestId('studio-option-fees')).toBeOnTheScreen();
   });
 
   it('explains an option in a sheet from its info button', () => {

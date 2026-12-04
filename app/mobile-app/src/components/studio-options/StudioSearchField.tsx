@@ -56,7 +56,9 @@ export function StudioSearchField({
         aria-label={words.label}
         autoCapitalize="none"
         returnKeyType="search"
+        // Tamagui's native Input reads `autoFocusNative` and drops the web-only `autoFocus`.
         autoFocus={autoFocus}
+        autoFocusNative={autoFocus}
       />
       {value ? (
         <XStack

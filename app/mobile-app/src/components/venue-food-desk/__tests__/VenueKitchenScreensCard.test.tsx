@@ -94,7 +94,7 @@ describe('VenueKitchenScreensCard', () => {
     fireEvent.press(await screen.findByTestId('kitchen-role-kitchen-copy'));
     await waitFor(() =>
       expect(screen.getByTestId('venue-kitchen-screens-notice')).toHaveTextContent(
-        linkOf('kitchen'),
+        `Couldn’t copy the link. Here it is: ${linkOf('kitchen')}`,
       ),
     );
   });

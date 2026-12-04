@@ -96,6 +96,11 @@ const SAVED_INPUT = {
   food_tables: ['1', '2'],
 };
 
+// Each test counts its own save requests, so none carries over from the one before.
+beforeEach(() => {
+  jest.clearAllMocks();
+});
+
 describe('FoodMenuForm on Food Settings', () => {
   it('shows the food switch, the licences and the saved tables, and no dishes', () => {
     mount('settings');

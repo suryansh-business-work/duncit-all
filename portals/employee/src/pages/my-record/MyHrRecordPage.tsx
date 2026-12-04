@@ -17,10 +17,10 @@ export default function MyHrRecordPage() {
   const [save] = useMutation<UpdateMyContactData, UpdateMyContactVars>(UPDATE_MY_HR_CONTACT, { refetchQueries: [MY_HR_PROFILE] });
   const record = data?.myHrProfile ?? null;
 
-  const submit = async (input: MyContactOutput) => {
-    if (!record) return false;
+  // Only reachable from the contact form, which mounts with a record: the revision comes from there.
+  const submit = async (input: MyContactOutput, expectedRevision: number) => {
     try {
-      await save({ variables: { input, expectedRevision: record.employee.revision } });
+      await save({ variables: { input, expectedRevision } });
       notifySuccess(t('hrEmployee.self.saved'));
       return true;
     } catch (failure) {
@@ -49,7 +49,7 @@ export default function MyHrRecordPage() {
             <MyJobCard employee={record.employee} />
             <MyPayCard pay={record.current_compensation} />
             <SectionCard title={t('hrEmployee.self.contactTitle')} subtitle={t('hrEmployee.self.contactHint')}>
-              <MyContactForm personal={record.employee.personal} readOnly={record.employee.status === 'EXITED'} onSubmit={submit} />
+              <MyContactForm personal={record.employee.personal} readOnly={record.employee.status === 'EXITED'} onSubmit={(input) => submit(input, record.employee.revision)} />
             </SectionCard>
             <MyBankCard bank={record.employee.bank} />
           </Stack>

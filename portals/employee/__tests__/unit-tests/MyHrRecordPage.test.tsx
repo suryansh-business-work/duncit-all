@@ -1,9 +1,16 @@
-import { describe, expect, it } from 'vitest';
-import { screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
+import { notifyError, notifySuccess } from '@duncit/dialogs';
 import MyHrRecordPage from '../../src/pages/my-record/MyHrRecordPage';
-import { MY_HR_PROFILE } from '../../src/pages/my-record/queries';
+import { MY_HR_PROFILE, UPDATE_MY_HR_CONTACT } from '../../src/pages/my-record/queries';
 import { renderWithProviders } from '../testkit';
+
+vi.mock('@duncit/dialogs', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/dialogs')>()),
+  notifyError: vi.fn(),
+  notifySuccess: vi.fn(),
+}));
 
 const employee = {
   __typename: 'HrEmployee',
@@ -95,5 +102,78 @@ describe('MyHrRecordPage', () => {
     expect(await screen.findByText(/Your employment ended on/)).toBeInTheDocument();
     expect(screen.getByText('HR has not recorded your pay yet.')).toBeInTheDocument();
     expect(screen.queryByTestId('my-contact-save')).not.toBeInTheDocument();
+  });
+
+  it('says "Not set" for every job and bank detail HR has not filled in, and shows the probation end once set', async () => {
+    const sparse = {
+      ...employee,
+      job: { ...employee.job, department: null, manager_id: null, manager: null, probation_end_date: '2026-07-05' },
+      bank: { ...employee.bank, account_holder_name: null, account_number_masked: null, ifsc: null },
+    };
+    renderWithProviders(<MyHrRecordPage />, { mocks: [mock({ __typename: 'MyHrProfile', employee: sparse, current_compensation: null })] });
+    await screen.findByText('Community Manager');
+    expect(screen.queryByText('Growth')).not.toBeInTheDocument();
+    expect(screen.queryByText('Kiran Rao')).not.toBeInTheDocument();
+    expect(screen.queryByText('•••• 9012')).not.toBeInTheDocument();
+    expect(screen.queryByText('HDFC0001234')).not.toBeInTheDocument();
+    // department, location, manager + holder, account, IFSC, PAN, UAN.
+    expect(screen.getAllByText('Not set')).toHaveLength(8);
+  });
+});
+
+describe('MyHrRecordPage — saving my contact details', () => {
+  const profile = { __typename: 'MyHrProfile', employee, current_compensation: pay };
+  const saveMock = (outcome: Partial<MockedResponse>, asked: Record<string, unknown>[] = []): MockedResponse => ({
+    request: {
+      query: UPDATE_MY_HR_CONTACT,
+      variables: (variables) => {
+        asked.push(variables as Record<string, unknown>);
+        return true;
+      },
+    },
+    ...outcome,
+  });
+  const editAndSave = async () => {
+    fireEvent.change(await screen.findByTestId('my-contact-email'), { target: { value: 'meera@example.com' } });
+    const save = screen.getByTestId('my-contact-save');
+    await waitFor(() => expect(save).toBeEnabled());
+    fireEvent.click(save);
+  };
+
+  beforeEach(() => {
+    vi.mocked(notifySuccess).mockClear();
+    vi.mocked(notifyError).mockClear();
+  });
+
+  it('sends the new details with the revision I read, and says they are saved', async () => {
+    const asked: Record<string, unknown>[] = [];
+    const answer = { data: { updateMyHrContact: profile } };
+    renderWithProviders(<MyHrRecordPage />, { mocks: [mock(profile), saveMock({ result: answer }, asked)] });
+    await editAndSave();
+    await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Contact details saved'));
+    expect(asked[0]).toMatchObject({ expectedRevision: 2, input: { personal_email: 'meera@example.com' } });
+    expect(notifyError).not.toHaveBeenCalled();
+  });
+
+  it('asks me to reload when someone else changed the record first', async () => {
+    const conflict = { result: { errors: [{ message: 'stale', extensions: { code: 'CONFLICT' } }] as never } };
+    renderWithProviders(<MyHrRecordPage />, { mocks: [mock(profile), saveMock(conflict)] });
+    await editAndSave();
+    await waitFor(() => expect(notifyError).toHaveBeenCalledWith('Someone else changed this record. Reload it and try again.'));
+    expect(notifySuccess).not.toHaveBeenCalled();
+  });
+
+  it("shows the server's own words for any other refusal", async () => {
+    const refusal = { result: { errors: [{ message: 'Enter a valid phone number', extensions: { code: 'BAD_USER_INPUT' } }] as never } };
+    renderWithProviders(<MyHrRecordPage />, { mocks: [mock(profile), saveMock(refusal)] });
+    await editAndSave();
+    await waitFor(() => expect(notifyError).toHaveBeenCalledWith('Enter a valid phone number'));
+  });
+
+  it('falls back to a plain sentence when the save never reaches the server', async () => {
+    renderWithProviders(<MyHrRecordPage />, { mocks: [mock(profile), saveMock({ error: new Error('offline') })] });
+    await editAndSave();
+    await waitFor(() => expect(notifyError).toHaveBeenCalledWith('That did not save. Try again.'));
+    expect(notifySuccess).not.toHaveBeenCalled();
   });
 });

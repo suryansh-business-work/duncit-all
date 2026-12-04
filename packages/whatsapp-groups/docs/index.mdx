@@ -9,6 +9,7 @@ consumers:
   - 'portals/crm'
   - 'packages/entity-consoles'
   - 'portals/partners-app'
+  - 'app/mweb'
 exports:
   - 'WhatsappGroupsPanel'
   - 'WhatsappGroupDrawer'
@@ -31,4 +32,6 @@ The native CRM app has its own Tamagui screens over the same operations (CRM ›
 
 ## ClubWhatsappPanel
 
-`<ClubWhatsappPanel clubId={id} />` is one club's WhatsApp automation: its groups (primary, batching window, minimum gap), which events are announced, the message templates, a live preview with a test post, what is waiting or held back, and the club's communication log. It is the Clubs console's WhatsApp tab and the partners' Club admin › club › WhatsApp page. The server decides who may change what: a club admin tunes only groups a Duncit city admin already mapped to the club. Copy lives under `directory.clubs.whatsapp.*`.
+`<ClubWhatsappPanel clubId={id} />` is one club's WhatsApp automation: its groups (primary, batching window, minimum gap), which events are announced, the message templates, a live preview with a test post, what is waiting or held back, and the club's communication log. It is the Clubs console's WhatsApp tab, the partners' Club admin › club › WhatsApp page and mWeb's Club Studio › club › WhatsApp page (`/clubs/:clubId/whatsapp`). The server decides who may change what: a club admin tunes only groups a Duncit city admin already mapped to the club. Copy lives under `directory.clubs.whatsapp.*`.
+
+The settings and follower-update rules (schemas, bounds, converters) live in `@duncit/forms/schemas` (`makeClubWaSettingsSchema`, `makeClubWaFollowerMessageSchema`, `toClubWaSettingsForm`, …), shared with the native app's Club WhatsApp screen (`clubs/:clubId/whatsapp`); the panel re-exports them under its own short names.

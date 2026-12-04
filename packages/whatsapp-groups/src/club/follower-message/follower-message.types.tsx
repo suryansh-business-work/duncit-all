@@ -1,24 +1,9 @@
-import { z } from 'zod';
-
-/** One update to every follower — the server's bounds (clubWa.message.ts), checked again there. */
-export const UPDATE_MIN = 10;
-export const UPDATE_MAX = 500;
-
-export interface FollowerMessageMessages {
-  short: string;
-  long: string;
-  https: string;
-}
-
-const isHttps = (value: string) => URL.canParse(value) && new URL(value).protocol === 'https:';
-
-export const followerMessageSchema = (m: FollowerMessageMessages) =>
-  z.object({
-    update: z.string().trim().min(UPDATE_MIN, m.short).max(UPDATE_MAX, m.long),
-    link: z.string().trim().refine((value) => value === '' || isHttps(value), m.https),
-  });
-
-export type FollowerMessageForm = z.infer<ReturnType<typeof followerMessageSchema>>;
-
-/** What the server takes: no link means the club's page. */
-export const toFollowerMessageInput = (form: FollowerMessageForm): { update: string; link?: string } => (form.link ? { update: form.update, link: form.link } : { update: form.update });
+/** One update to every follower. The rules live in @duncit/forms/schemas, shared with the native app; the panel keeps its own short names. */
+export {
+  CLUB_WA_UPDATE_MAX as UPDATE_MAX,
+  CLUB_WA_UPDATE_MIN as UPDATE_MIN,
+  makeClubWaFollowerMessageSchema as followerMessageSchema,
+  toClubWaFollowerMessageInput as toFollowerMessageInput,
+  type ClubWaFollowerMessageValues as FollowerMessageForm,
+  type ClubWaFollowerMessages as FollowerMessageMessages,
+} from '@duncit/forms/schemas';

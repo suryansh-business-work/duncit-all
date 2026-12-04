@@ -1,0 +1,46 @@
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import ClubWhatsappPage from '../index';
+import { fallbackT } from '../../../i18n/fallback';
+
+// The panel has its own suite in @duncit/whatsapp-groups; here it only has to get the club.
+vi.mock('@duncit/whatsapp-groups', () => ({
+  ClubWhatsappPanel: ({ clubId }: { clubId: string }) => <div data-testid="club-wa-panel">{clubId}</div>,
+}));
+
+function Where() {
+  return <div data-testid="where">{useLocation().pathname}</div>;
+}
+
+const renderPage = () =>
+  render(
+    <MemoryRouter initialEntries={['/clubs/c1/whatsapp']}>
+      <Routes>
+        <Route path="/clubs/:clubId/whatsapp" element={<ClubWhatsappPage />} />
+        <Route path="*" element={<Where />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+/** Club Studio › a club › WhatsApp: the Partners console's club WhatsApp panel for the club in the address. */
+describe('ClubWhatsappPage', () => {
+  it('titles the page WhatsApp and shows the panel of the club in the address', () => {
+    renderPage();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(fallbackT('directory.clubs.tabWhatsapp'));
+    expect(fallbackT('directory.clubs.tabWhatsapp')).toBe('WhatsApp');
+    expect(screen.getByTestId('club-wa-panel')).toHaveTextContent('c1');
+  });
+
+  it('goes back to the club’s pods', () => {
+    renderPage();
+    const back = screen.getByTestId('club-whatsapp-back');
+    expect(back).toHaveTextContent(fallbackT('clubAdmin.pods.clubPods'));
+    fireEvent.click(back);
+    expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods');
+  });
+
+  it('carries the panel’s own words in the bundled copy, so they never show as keys', () => {
+    expect(fallbackT('directory.clubs.whatsapp.title')).toBe('WhatsApp integration & automation');
+  });
+});

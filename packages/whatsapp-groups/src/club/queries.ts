@@ -1,59 +1,14 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
+import type {
+  ClubWaDestination as WhatsappDestination,
+  ClubWaSettingsInput as WhatsappSettingsInput,
+  ClubWaSettingsSource as WhatsappSettings,
+  ClubWaTrigger as ClubWhatsappTrigger,
+} from '@duncit/forms/schemas';
 type ByClub = { clubId: string };
 
-/** The answers this panel reads, as the server schema (clubWa.schema.ts) gives them. */
-export type ClubWhatsappTrigger =
-  | 'MEMBER_JOINED'
-  | 'FREE_BOOKING_CONFIRMED'
-  | 'PAID_BOOKING_CONFIRMED'
-  | 'POD_PUBLISHED'
-  | 'POD_SOLD_OUT'
-  | 'ATTENDEE_BACKOUT'
-  | 'REFUND_PROCESSED'
-  | 'POD_CANCELLED'
-  | 'POD_RESCHEDULED'
-  | 'POD_REMINDER';
-
-export interface WhatsappDestination {
-  id: string;
-  account_key: string;
-  account_phone: string;
-  group_jid: string;
-  community_jid: string;
-  group_name: string;
-  primary: boolean;
-  enabled: boolean;
-  batch_minutes: number;
-  min_interval_minutes: number;
-}
-
-export interface WhatsappSettings {
-  club_id: string;
-  enabled: boolean;
-  paused: boolean;
-  group_provider: 'OPENWA' | 'AISENSY';
-  individual_provider: 'OPENWA' | 'AISENSY';
-  destinations: WhatsappDestination[];
-  triggers: { trigger: ClubWhatsappTrigger; enabled: boolean }[];
-  announcement_template: string;
-  welcome_template: string;
-  follower_update_mode: 'OFF' | 'EVERY_JOIN' | 'EVERY_N_JOINS';
-  follower_update_every: number;
-  last_follower_message_at: string | null;
-  updated_at: string | null;
-}
-
-export interface WhatsappSettingsInput {
-  enabled: boolean;
-  paused: boolean;
-  group_provider: 'OPENWA';
-  destinations: { account_key: string; group_jid: string; primary: boolean; enabled: boolean; batch_minutes: number; min_interval_minutes: number }[];
-  triggers: { trigger: ClubWhatsappTrigger; enabled: boolean }[];
-  announcement_template: string;
-  welcome_template: string;
-  follower_update_mode: 'OFF' | 'EVERY_JOIN' | 'EVERY_N_JOINS';
-  follower_update_every: number;
-}
+/** The answers this panel reads, as the server schema (clubWa.schema.ts) gives them. The settings shapes live with their form rules in @duncit/forms/schemas. */
+export type { ClubWhatsappTrigger, WhatsappDestination, WhatsappSettings, WhatsappSettingsInput };
 
 export interface GroupChoice {
   account_key: string;

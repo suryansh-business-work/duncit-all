@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { YStack } from 'tamagui';
 import { withAlpha } from '@duncit/buttons-native';
 
@@ -14,11 +15,12 @@ const PIN = 40;
 const PULSE_MS = 2400;
 
 /**
- * The Discover card's art, drawn from theme colours only (no bundled map
- * picture): rings in the accent around a pin, the outer one breathing slowly
- * so the card reads as live. Still when the device asks for less motion.
+ * The Discover card's art: Admin › Branding's map picture when one is set,
+ * then, from theme colours only, rings in the accent around a pin (it reads as
+ * "you are here" on the map), the outer one breathing slowly so the card reads
+ * as live. Still when the device asks for less motion.
  */
-export function NearbyRadarArt() {
+export function NearbyRadarArt({ map }: Readonly<{ map?: string }>) {
   const { primary, onPrimary } = useThemeColors();
   const reduce = useReduceMotion();
   const pulse = useRef(new Animated.Value(0)).current;
@@ -40,6 +42,15 @@ export function NearbyRadarArt() {
   const outer = OUTER;
   return (
     <YStack testID="nearby-radar-art" flex={1} alignItems="center" justifyContent="center">
+      {map ? (
+        <Image
+          testID="nearby-radar-map"
+          source={{ uri: map }}
+          contentFit="cover"
+          accessible={false}
+          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+        />
+      ) : null}
       <Animated.View
         testID="nearby-radar-pulse"
         style={{

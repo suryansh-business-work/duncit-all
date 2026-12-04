@@ -12,6 +12,7 @@ describe('Branding colour themes', () => {
       default_color_mode: 'DARK',
       enabled_color_themes: [],
       home_host_cta_image_url: '',
+      home_discover_card_image_url: '',
     });
   });
 
@@ -21,12 +22,14 @@ describe('Branding colour themes', () => {
       default_color_mode: 'SYSTEM',
       enabled_color_themes: ['ocean', 'violet', 'ocean'],
       home_host_cta_image_url: 'https://ik.imagekit.io/x/branding/host-cta.webp',
+      home_discover_card_image_url: 'https://ik.imagekit.io/x/branding/discover-map.webp',
     });
     expect(saved).toMatchObject({
       default_color_theme: 'ocean',
       default_color_mode: 'SYSTEM',
       enabled_color_themes: ['violet', 'ocean'],
       home_host_cta_image_url: 'https://ik.imagekit.io/x/branding/host-cta.webp',
+      home_discover_card_image_url: 'https://ik.imagekit.io/x/branding/discover-map.webp',
     });
     await expect(settingsService.getBranding()).resolves.toMatchObject({ default_color_theme: 'ocean' });
   });
@@ -64,12 +67,13 @@ describe('Branding colour themes', () => {
     await settingsService.updateBranding({ app_name: 'Duncit' });
     await BrandingModel.collection.updateOne(
       { singleton_key: 'branding' },
-      { $unset: { default_color_theme: '', default_color_mode: '', enabled_color_themes: '', home_host_cta_image_url: '' } },
+      { $unset: { default_color_theme: '', default_color_mode: '', enabled_color_themes: '', home_host_cta_image_url: '', home_discover_card_image_url: '' } },
     );
     await expect(settingsService.getBranding()).resolves.toMatchObject({
       default_color_theme: 'violet',
       default_color_mode: 'DARK',
       enabled_color_themes: [],
+      home_discover_card_image_url: '',
     });
   });
 });

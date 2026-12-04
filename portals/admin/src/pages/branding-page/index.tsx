@@ -109,6 +109,10 @@ export default function BrandingPage() {
           <HostCardSection form={form} setForm={setForm} />
         </BrandingAccordion>
 
+        <BrandingAccordion title={t('admin.branding.discoverCard')} subtitle={t('admin.branding.discoverCardHint')}>
+          <HostCardSection form={form} setForm={setForm} card="discover" />
+        </BrandingAccordion>
+
         <BrandingAccordion
           title={t('admin.branding.themeTokens')}
           subtitle={t('admin.branding.themeTokensHint')}

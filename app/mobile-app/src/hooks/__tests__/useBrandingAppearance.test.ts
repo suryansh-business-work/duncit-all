@@ -16,6 +16,7 @@ const APPEARANCE = {
   default_color_mode: 'LIGHT',
   enabled_color_themes: ['violet', 'ocean'],
   home_host_cta_image_url: 'https://ik.imagekit.io/d/host.png',
+  home_discover_card_image_url: 'https://ik.imagekit.io/d/map.webp',
 };
 
 beforeEach(() => {
@@ -73,6 +74,7 @@ describe('MobileBranding stays safe on an older server', () => {
       'default_color_mode',
       'enabled_color_themes',
       'home_host_cta_image_url',
+      'home_discover_card_image_url',
     ];
     const branding = print(BrandingDocument);
     const appearance = print(BrandingAppearanceDocument);

@@ -128,6 +128,7 @@ describe('emptyBrandingForm', () => {
       default_color_mode: 'DARK',
       enabled_color_themes: [],
       home_host_cta_image_url: '',
+      home_discover_card_image_url: '',
     });
   });
 });

@@ -5,7 +5,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { fallbackT } from '../../../i18n/fallback';
 import DiscoverNearbyCard from '../DiscoverNearbyCard';
 import HostCtaBanner from '../HostCtaBanner';
+import { DISCOVER_CARD_IMAGE } from '../useBrandingImage';
 import { HOST_CTA_IMAGE, useHostCtaImage } from '../useHostCtaImage';
+
+/** The Discover card asks Branding for its map picture; answer it (or with no picture). */
+const mapAnswer = (url: string) => ({
+  request: { query: DISCOVER_CARD_IMAGE },
+  result: { data: { branding: { __typename: 'Branding', home_discover_card_image_url: url } } },
+});
+const withMap = (url: string, ui: ReactNode) => render(<MockedProvider mocks={[mapAnswer(url)]}>{ui}</MockedProvider>);
 
 describe('HostCtaBanner', () => {
   it('titles a host card "Host your own pod" with pod in the accent, and creates a pod', () => {
@@ -33,7 +41,7 @@ describe('HostCtaBanner', () => {
 describe('DiscoverNearbyCard', () => {
   it('names the place the map opens on and opens it from See on Map', () => {
     const onOpen = vi.fn();
-    render(<DiscoverNearbyCard placeLabel="Gomti Nagar, Lucknow" onOpen={onOpen} />);
+    withMap('', <DiscoverNearbyCard placeLabel="Gomti Nagar, Lucknow" onOpen={onOpen} />);
     expect(screen.getByRole('heading', { name: fallbackT('discoverNearby.entryTitle') })).toBeInTheDocument();
     expect(screen.getByTestId('discover-nearby-card-place')).toHaveTextContent('Gomti Nagar, Lucknow');
     expect(screen.getByTestId('discover-nearby-card-media')).toContainElement(screen.getByTestId('discover-nearby-card-pulse'));
@@ -42,8 +50,22 @@ describe('DiscoverNearbyCard', () => {
   });
 
   it('leaves the place line out when there is no place yet', () => {
-    render(<DiscoverNearbyCard placeLabel="" onOpen={vi.fn()} />);
+    withMap('', <DiscoverNearbyCard placeLabel="" onOpen={vi.fn()} />);
     expect(screen.queryByTestId('discover-nearby-card-place')).toBeNull();
+  });
+
+  it("draws the admin's map picture behind the radar, inside the faded art area, and none without one", async () => {
+    const { unmount } = withMap(' https://ik.imagekit.io/d/map.webp ', <DiscoverNearbyCard placeLabel="Lucknow" onOpen={vi.fn()} />);
+    const map = await screen.findByTestId('discover-nearby-card-map');
+    expect(map).toHaveAttribute('src', 'https://ik.imagekit.io/d/map.webp');
+    // Decorative: the words on the card say what it is.
+    expect(map).toHaveAttribute('alt', '');
+    expect(screen.getByTestId('discover-nearby-card-media')).toContainElement(map);
+    expect(screen.getByTestId('discover-nearby-card-media')).toContainElement(screen.getByTestId('discover-nearby-card-pulse'));
+    unmount();
+    withMap('', <DiscoverNearbyCard placeLabel="Lucknow" onOpen={vi.fn()} />);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(screen.queryByTestId('discover-nearby-card-map')).toBeNull();
   });
 });
 

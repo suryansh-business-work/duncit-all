@@ -1007,6 +1007,10 @@ changeRequests: {
       hostCardHint: 'The picture on the card that invites members to host a pod, on mWeb and the app.',
       hostCardImage: 'Card picture',
       hostCardImageSize: 'PNG or WebP, about 640 × 480 px, subject on the right. Leave empty to show the card without a picture.',
+      discoverCard: 'Home: "Discover pods near you" card',
+      discoverCardHint: 'The map picture behind the card that opens Discover pods near you, on mWeb and the app.',
+      discoverCardImage: 'Map picture',
+      discoverCardImageSize: 'PNG or WebP, about 1200 × 400 px, dark map with no pins (the card draws its own). Leave empty to show the plain card.',
       themeTokens: 'Theme tokens (mWeb + app)',
       themeTokensHint: 'Light and dark colour tokens for mWeb and the mobile app — keep the bundled ones or take them from here.',
       themeTokensInfo:

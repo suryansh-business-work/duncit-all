@@ -411,6 +411,7 @@ const BRANDING_FIELDS = [
   "home_vibe_subheading",
   "home_header_tagline",
   "home_host_cta_image_url",
+  "home_discover_card_image_url",
   "app_latest_version",
   "app_min_supported_version",
 ] as const;
@@ -538,6 +539,7 @@ const brandingToPub = (doc: any) => ({
   theme_tokens_dark: themeTokensToPub(doc.theme_tokens_dark),
   ...colorThemesToPub(doc),
   home_host_cta_image_url: doc.home_host_cta_image_url ?? "",
+  home_discover_card_image_url: doc.home_discover_card_image_url ?? "",
   pod_shop_slider: (doc.pod_shop_slider ?? []).map((m: any) => ({
     url: m.url,
     type: m.type,

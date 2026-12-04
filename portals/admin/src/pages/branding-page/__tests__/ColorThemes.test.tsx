@@ -85,4 +85,21 @@ describe('HostCardSection', () => {
     });
     expect(lastForm(onForm).home_host_cta_image_url).toBe('https://ik.imagekit.io/x/branding/home/card.webp');
   });
+
+  it('edits the Discover card map instead when told to, leaving the host picture alone', () => {
+    const onForm = vi.fn();
+    render(
+      <FormHarness onForm={onForm} initial={{ home_host_cta_image_url: 'https://ik.imagekit.io/x/host.webp' }}>
+        {(form, setForm) => <HostCardSection form={form} setForm={setForm} card="discover" />}
+      </FormHarness>,
+    );
+    expect(screen.getByText(/1200 × 400/)).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Map picture' }), {
+      target: { value: 'https://ik.imagekit.io/x/branding/home/map.webp' },
+    });
+    expect(lastForm(onForm)).toMatchObject({
+      home_discover_card_image_url: 'https://ik.imagekit.io/x/branding/home/map.webp',
+      home_host_cta_image_url: 'https://ik.imagekit.io/x/host.webp',
+    });
+  });
 });

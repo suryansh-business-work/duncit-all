@@ -23,6 +23,11 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate }),
 }));
 jest.mock('@/hooks/useBranding');
+// The Discover card's map comes from the separate colour-theme request; each test sets it.
+const mockAppearance: { current?: { home_discover_card_image_url?: string | null } } = {};
+jest.mock('@/hooks/useBrandingAppearance', () => ({
+  useBrandingAppearance: () => mockAppearance.current,
+}));
 jest.mock('@/hooks/useLocations');
 jest.mock('@/hooks/useMe');
 jest.mock('@/hooks/useSuperCategories');
@@ -132,6 +137,27 @@ describe('DiscoverNearbyCard', () => {
   it('leaves the place line out before a city is picked', () => {
     renderWithProviders(<DiscoverNearbyCard onPress={jest.fn()} />);
     expect(screen.queryByTestId('discover-nearby-where')).toBeNull();
+  });
+
+  it("draws the admin's map behind the radar, trimmed, and none when it is blank or not loaded", () => {
+    mockAppearance.current = {
+      home_discover_card_image_url: ' https://ik.imagekit.io/d/map.webp ',
+    };
+    const { unmount } = renderWithProviders(<DiscoverNearbyCard onPress={jest.fn()} />);
+    const map = screen.getByTestId('nearby-radar-map', { includeHiddenElements: true });
+    expect(map.props.source).toEqual({ uri: 'https://ik.imagekit.io/d/map.webp' });
+    // Inside the art (aria-hidden), so it is never announced; the card's words say what it is.
+    expect(
+      screen.getByTestId('nearby-radar-art', { includeHiddenElements: true }),
+    ).toContainElement(map);
+    unmount();
+    mockAppearance.current = { home_discover_card_image_url: '  ' };
+    const blank = renderWithProviders(<DiscoverNearbyCard onPress={jest.fn()} />);
+    expect(screen.queryByTestId('nearby-radar-map', { includeHiddenElements: true })).toBeNull();
+    blank.unmount();
+    mockAppearance.current = undefined;
+    renderWithProviders(<DiscoverNearbyCard onPress={jest.fn()} />);
+    expect(screen.queryByTestId('nearby-radar-map', { includeHiddenElements: true })).toBeNull();
   });
 });
 

@@ -398,6 +398,9 @@ export interface IBranding extends Document {
   // The picture on the home "Host your own pod" card (mWeb + member app).
   // Blank = the card shows without one.
   home_host_cta_image_url: string;
+  // The map picture behind the home 'Discover pods near you' card (mWeb + member app).
+  // Blank = the card shows its plain surface.
+  home_discover_card_image_url: string;
   // Global Pod Shop top slider (image/video), admin-managed from the products
   // portal. Shown above the platform-wide Pod Shop grid on mobile + mWeb.
   pod_shop_slider: {
@@ -562,6 +565,7 @@ const brandingSchema = new Schema<IBranding>(
     default_color_mode: { type: String, enum: [...COLOR_MODE_DEFAULTS], default: DEFAULT_COLOR_MODE },
     enabled_color_themes: { type: [String], default: [] },
     home_host_cta_image_url: { type: String, default: "" },
+    home_discover_card_image_url: { type: String, default: "" },
     pod_shop_slider: { type: [podShopSliderMediaSchema], default: [] },
     occasional_icons: { type: [occasionalIconSchema], default: [] },
   },

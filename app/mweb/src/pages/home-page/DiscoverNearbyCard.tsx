@@ -3,6 +3,7 @@ import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
 import FeatureCard from '../../components/ui-standard/FeatureCard';
 import PillCta from '../../components/ui-standard/PillCta';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useDiscoverCardImage } from './useBrandingImage';
 
 const pulse = keyframes`
   from { transform: translate(-50%, -50%) scale(0.6); opacity: 0.5; }
@@ -13,10 +14,24 @@ const pulse = keyframes`
 const RINGS = [64, 112, 160];
 const MIN_HEIGHT = 124;
 
-/** The card's art, from theme colours only: rings in the accent around a pin, one ring pulsing. */
-function RadarArt() {
+/**
+ * The card's art: Admin › Branding's map picture when one is set, then, from
+ * theme colours only, rings in the accent around a pin, one ring pulsing — the
+ * pin reads as "you are here" on the map. The card's own fade melts it all into
+ * the surface from the left, so the words always sit on the card colour.
+ */
+function RadarArt({ map }: Readonly<{ map?: string }>) {
   return (
     <Box sx={{ position: 'absolute', inset: 0 }}>
+      {map && (
+        <Box
+          component="img"
+          src={map}
+          alt=""
+          data-testid="discover-nearby-card-map"
+          sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      )}
       {RINGS.map((size) => (
         <Box
           key={size}
@@ -63,12 +78,14 @@ interface Props {
 /**
  * Home's way into Discover pods near you, as the design standard's feature
  * card: the title, the area the map will open on, "See on Map", and the radar
- * art on the right. Native twin: DiscoverNearbyCard.
+ * art on the right (over the admin's map picture, when set). Native twin:
+ * DiscoverNearbyCard.
  */
 export default function DiscoverNearbyCard({ onOpen, placeLabel }: Readonly<Props>) {
   const { t } = useTranslation();
+  const map = useDiscoverCardImage();
   return (
-    <FeatureCard testId="discover-nearby-card" media={<RadarArt />} minHeight={MIN_HEIGHT}>
+    <FeatureCard testId="discover-nearby-card" media={<RadarArt map={map} />} minHeight={MIN_HEIGHT}>
       <Typography component="h2" sx={{ fontSize: '1.125rem', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: 1.2 }}>
         {t('discoverNearby.entryTitle')}
       </Typography>

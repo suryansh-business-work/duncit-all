@@ -6011,6 +6011,8 @@ export type Branding = {
   home_all_vibe_icon_url: Scalars['String']['output'];
   /** The All tab's one-colour line icon (white on transparent PNG) the apps tint to the colour theme; blank = use home_all_vibe_icon_url. */
   home_all_vibe_line_icon_url: Scalars['String']['output'];
+  /** Map picture behind the home 'Discover pods near you' card (mWeb + member app); blank shows the plain card. */
+  home_discover_card_image_url: Scalars['String']['output'];
   home_header_tagline: Scalars['String']['output'];
   /** Picture on the home 'Host your own pod' card (mWeb + member app); blank shows the card without one. */
   home_host_cta_image_url: Scalars['String']['output'];
@@ -17535,6 +17537,7 @@ export type EnvCategory =
   | 'SERPER'
   | 'SERVAM'
   | 'SHIPROCKET'
+  | 'SIGNOZ'
   | 'SLACK'
   | 'SOCIAL_FACEBOOK'
   | 'SOCIAL_INSTAGRAM'
@@ -40076,6 +40079,28 @@ export type NearbyPartnerSearchInput = {
   zone_name?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** A live pod (upcoming or on now) at a venue inside the radius, with where its pin goes. */
+export type NearbyPod = {
+  __typename?: 'NearbyPod';
+  /** Straight-line distance from the point to the venue, in km (2 decimals). */
+  distance_km: Scalars['Float']['output'];
+  /** The venue's pin. */
+  lat: Scalars['Float']['output'];
+  lng: Scalars['Float']['output'];
+  pod: Pod;
+};
+
+/** Discover pods near you: a point, a radius and how many pods to show. */
+export type NearbyPodsInput = {
+  /** The member's position (device location, or the chosen area's centre). */
+  lat: Scalars['Float']['input'];
+  /** 0-100 pods, nearest first; 0 shows none. */
+  limit: Scalars['Int']['input'];
+  lng: Scalars['Float']['input'];
+  /** 1-25 km. */
+  radius_km: Scalars['Float']['input'];
+};
+
 export type NearbyVenue = {
   __typename?: 'NearbyVenue';
   capacity: Scalars['Int']['output'];
@@ -49861,6 +49886,8 @@ export type Query = {
   myWithdrawals: Array<WalletWithdrawal>;
   /** Venue owner: approved hosts near the selected location, for one of their venues. */
   nearbyHostsForVenue: Array<NearbyHost>;
+  /** Discover pods near you: live pods at venues within radius_km of a point, nearest first, at most limit. */
+  nearbyPods: Array<NearbyPod>;
   /** Active host: approved venues near the selected location. */
   nearbyVenuesForHost: Array<NearbyVenue>;
   newsletterSubscribers: Array<NewsletterSubscriber>;
@@ -55140,6 +55167,11 @@ export type QueryMyWalletStatementFileArgs = {
 export type QueryNearbyHostsForVenueArgs = {
   search: NearbyPartnerSearchInput;
   venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryNearbyPodsArgs = {
+  input: NearbyPodsInput;
 };
 
 
@@ -72840,6 +72872,7 @@ export type UpdateBrandingInput = {
   home_all_vibe_icon_layout?: InputMaybe<CategoryIconLayoutInput>;
   home_all_vibe_icon_url?: InputMaybe<Scalars['String']['input']>;
   home_all_vibe_line_icon_url?: InputMaybe<Scalars['String']['input']>;
+  home_discover_card_image_url?: InputMaybe<Scalars['String']['input']>;
   home_header_tagline?: InputMaybe<Scalars['String']['input']>;
   home_host_cta_image_url?: InputMaybe<Scalars['String']['input']>;
   home_show_all_vibe_categories?: InputMaybe<Scalars['Boolean']['input']>;

@@ -83,6 +83,7 @@ export const BRANDING_FIELDS = `
   default_color_mode
   enabled_color_themes
   home_host_cta_image_url
+  home_discover_card_image_url
   updated_at
 `;
 
@@ -158,6 +159,7 @@ export interface BrandingFormState {
   /** Empty = every theme offered. */
   enabled_color_themes: string[];
   home_host_cta_image_url: string;
+  home_discover_card_image_url: string;
 }
 
 export type PlatformPrefix = 'mweb' | 'mobile' | 'portals';
@@ -205,6 +207,7 @@ export const emptyBrandingForm: BrandingFormState = {
   default_color_mode: 'DARK',
   enabled_color_themes: [],
   home_host_cta_image_url: '',
+  home_discover_card_image_url: '',
 };
 
 /**

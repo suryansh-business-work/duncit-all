@@ -531,6 +531,8 @@ export const settingsTypeDefs = gql`
     enabled_color_themes: [String!]!
     "Picture on the home 'Host your own pod' card (mWeb + member app); blank shows the card without one."
     home_host_cta_image_url: String!
+    "Map picture behind the home 'Discover pods near you' card (mWeb + member app); blank shows the plain card."
+    home_discover_card_image_url: String!
     "Global Pod Shop top slider — admin-managed image/video media (products portal)."
     pod_shop_slider: [PodShopSliderMedia!]!
     "Festive icon windows; the app clock picks which one is active."
@@ -603,6 +605,7 @@ export const settingsTypeDefs = gql`
     "Theme ids to offer; an empty list offers every theme. An unknown id is refused."
     enabled_color_themes: [String!]
     home_host_cta_image_url: String
+    home_discover_card_image_url: String
   }
 
   extend type Query {

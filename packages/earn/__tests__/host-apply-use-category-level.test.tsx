@@ -73,7 +73,7 @@ describe('useCategoryLevel', () => {
     expect(result.current.options[0].id).toBe('s1');
   });
 
-  it('treats a missing sort_order as 0 and keeps a category with no is_active flag', async () => {
+  it('treats a missing sort_order as 0 on either side and keeps a category with no is_active flag', async () => {
     // The server sends null for an unset flag / order (the fields are nullable).
     const { result } = renderHook(() => useCategoryLevel('SUPER', ''), {
       wrapper: makeWrapper([
@@ -84,6 +84,7 @@ describe('useCategoryLevel', () => {
               categories: [
                 { id: 'late', name: 'Late', level: 'SUPER', parent_id: null, is_active: true, sort_order: 1 },
                 { id: 'zero', name: 'Zero', level: 'SUPER', parent_id: null, is_active: null, sort_order: null },
+                { id: 'nil', name: 'Nil', level: 'SUPER', parent_id: null, is_active: null, sort_order: null },
               ],
             },
           },
@@ -91,8 +92,9 @@ describe('useCategoryLevel', () => {
       ]),
     });
 
-    await waitFor(() => expect(result.current.options).toHaveLength(2));
-    expect(result.current.options.map((o) => o.id)).toEqual(['zero', 'late']);
+    await waitFor(() => expect(result.current.options).toHaveLength(3));
+    // Both unordered ones sort as 0, by name, ahead of the one at 1.
+    expect(result.current.options.map((o) => o.id)).toEqual(['nil', 'zero', 'late']);
   });
 
   it('handles an empty categories payload', async () => {

@@ -4,7 +4,7 @@
  * A level is required only when it has options, so a leaf never dead-ends.
  */
 import type { ComponentProps } from 'react';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { CategoryStep, type CategoryScope } from '../src/host-apply/CategoryStep';
@@ -83,7 +83,7 @@ describe('CategoryStep', () => {
     await openAndPick('Category *', 'Snacks');
 
     // MUI renders a filled field's clear (×) button but shows it only on hover/focus.
-    fireEvent.click(screen.getAllByRole('button', { name: 'Clear', hidden: true })[0]);
+    fireEvent.click(within(screen.getByTestId('category-step-super')).getByLabelText('Clear'));
 
     await waitFor(() => expect(screen.getByRole('combobox', { name: 'Super Category *' })).toHaveValue(''));
     expect(screen.getByRole('combobox', { name: 'Category' })).toBeDisabled();

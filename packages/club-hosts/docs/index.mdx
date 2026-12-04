@@ -1,0 +1,56 @@
+---
+name: '@duncit/club-hosts'
+summary: 'A club admin''s hosts: who hosts the club''s pods, how to reach them, their last pod and this month''s score, the warning about hosts who went quiet, and one host''s page with the engagement status the club admin keeps and their pods.'
+category: 'domain'
+zeroDeps: false
+coverageGate: true
+consumers:
+  - 'portals/partners-app'
+  - 'app/mweb'
+exports:
+  - 'ClubHostsHeader'
+  - 'InactiveHostsAlert'
+  - 'HostIdentity'
+  - 'HostScoreBar'
+  - 'clubHostColumns'
+  - 'hostLastPodLabel'
+  - 'hostMonthProgress'
+  - 'ClubHostDetailView'
+  - 'HostContactCard'
+  - 'HostScoreCard'
+  - 'HostPodsTabs'
+  - 'hostPodsFilter'
+  - 'HOST_PODS_LIFECYCLE'
+  - 'HostEngagementForm'
+  - 'buildEngagementSchema'
+  - 'engagementOptions'
+  - 'ENGAGEMENT_NOTE_MAX'
+  - 'useClubHostsTranslation'
+  - 'CLUB_ADMIN_CLUB_HOSTS_TABLE'
+  - 'CLUB_ADMIN_CLUB_HOSTS_SUMMARY'
+  - 'CLUB_ADMIN_HOST_DETAIL'
+  - 'SET_CLUB_HOST_ENGAGEMENT'
+  - 'CLUB_ADMIN_HOST_PODS_TABLE'
+  - 'CLUB_HOST_VENUE_NAMES'
+---
+
+# @duncit/club-hosts
+
+Club Admin › Your Clubs › Hosts and one host's page, written once and rendered by the Partners console (`/club-admin/clubs/:clubId/hosts[/:userId]`) and mWeb (`/clubs/:clubId/hosts[/:userId]`). The server scopes every query and the mutation to a club the caller administers (`clubAdminClubHostsTable`, `clubAdminClubHostsSummary`, `clubAdminHostDetail`, `setClubHostEngagement`), so a club id in the URL cannot widen it.
+
+## The hosts list
+
+- `ClubHostsHeader` — eyebrow, the club's name, what the page is for and "Back to clubs" (`backTo` is each surface's clubs list).
+- `InactiveHostsAlert` — how many hosts have not run a pod inside Pod Settings' inactivity window, counted over every host of the club; "every host is active" when none; nothing for a club with no hosts.
+- `clubHostColumns(t)` — the Partners console's `@duncit/table` columns. mWeb draws the same facts as a "Load more" card list with `HostIdentity`, `HostScoreBar`, `hostLastPodLabel` and `hostMonthProgress`.
+
+## One host
+
+`<ClubHostDetailView clubId userId hostsPath renderPods />` is the whole page: the contact card (with call / WhatsApp / email buttons on the inactive warning), this month's score with the snapshotted months, the engagement status form, and the host's pods in Upcoming / Past tabs (`?tab=upcoming|past`, through `@duncit/tabs`).
+
+The pods list is the one part each surface draws itself: `renderPods({ tab, lifecycle, emptyText })` gets the open tab, and the surface pages `CLUB_ADMIN_HOST_PODS_TABLE` with `hostPodsFilter(hostId)` and that `lifecycle` — the Partners console through its `PodsTable`, mWeb as a card list. That keeps this package free of either app's components.
+
+## Form and copy
+
+- `HostEngagementForm` is React Hook Form + Zod; the rules (`makeHostEngagementSchema`, `engagementOptions`, the 1000-character note limit) live in `@duncit/forms/schemas`, shared with the native app. A switched-off status the host is already filed under stays shown, marked as no longer offered.
+- Copy lives under `clubAdmin.hosts.*` (`CLUB_ADMIN_BUNDLE`). `useClubHostsTranslation` reads the surface's catalogue first (server, then its fallback) and this package's bundled copy only for a key the surface never mounted.

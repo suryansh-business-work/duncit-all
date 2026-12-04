@@ -1,0 +1,59 @@
+{
+  "name": "@duncit/club-hosts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A club admin's hosts: the hosts list (who hosts the club's pods, how to reach them, last pod, this month's score, the inactive-hosts warning) and one host's page (contact card, score card, engagement status form, their pods in Upcoming / Past tabs). MUI; rendered by the Partners console and mWeb from one copy.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@duncit/app-settings": "workspace:*",
+    "@duncit/buttons": "workspace:*",
+    "@duncit/forms": "workspace:*",
+    "@duncit/pod-details": "workspace:*",
+    "@duncit/table": "workspace:*",
+    "@duncit/tabs": "workspace:*"
+  },
+  "peerDependencies": {
+    "@apollo/client": ">=3",
+    "@hookform/resolvers": ">=3",
+    "@mui/icons-material": ">=5",
+    "@mui/material": ">=5",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "react-hook-form": ">=7",
+    "react-router": ">=8",
+    "zod": ">=4"
+  },
+  "devDependencies": {
+    "@apollo/client": "4.3.8",
+    "@hookform/resolvers": "^7.0.10",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "graphql": "^16.14.2",
+    "jsdom": "^30.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "react-router": "^8.5.3",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "deps:check": "node ../../scripts/deps.mjs check",
+    "deps:update": "node ../../scripts/deps.mjs update",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "e2e": "node ../../scripts/e2e-no-surface.mjs @duncit/club-hosts"
+  }
+}

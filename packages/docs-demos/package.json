@@ -36,6 +36,7 @@
     "@duncit/category": "workspace:*",
     "@duncit/challenges": "workspace:*",
     "@duncit/club-form": "workspace:*",
+    "@duncit/club-hosts": "workspace:*",
     "@duncit/communication": "workspace:*",
     "@duncit/coupons": "workspace:*",
     "@duncit/dashboard": "workspace:*",

@@ -536,6 +536,16 @@ export {
 } from './dynamic-field';
 // CRM › Tools › WhatsApp Lead Generator: linking an account with its phone number (CRM portal + Duncit CRM app).
 export { makeWaPairingSchema, type WaPairingValues } from './wa-pairing';
+// Club Admin › Hosts › one host: the engagement status and note (Partners console, mWeb + native app).
+export {
+  engagementOptions,
+  HOST_ENGAGEMENT_NOTE_MAX,
+  hostEngagementValuesOf,
+  makeHostEngagementSchema,
+  toSetClubHostEngagementVariables,
+  type HostEngagementStatusOption,
+  type HostEngagementValues,
+} from './host-engagement';
 // Tech › OpenWA: the gateway's settings and the chat a history read names (the server's own limits).
 export {
   makeOpenWaChatIdRule,
@@ -548,6 +558,40 @@ export {
   type OpenWaSettingsSource,
   type OpenWaSettingsValues,
 } from './openwa';
+// A club's WhatsApp automation: its settings and the update to followers (MUI club panel + the native Club WhatsApp screen).
+export {
+  CLUB_WA_BATCH_WINDOWS,
+  CLUB_WA_BLANK_DESTINATION,
+  CLUB_WA_FOLLOWER_EVERY_BOUNDS,
+  CLUB_WA_FOLLOWER_MODES,
+  CLUB_WA_INTERVAL_BOUNDS,
+  CLUB_WA_MAX_GROUPS,
+  CLUB_WA_TEMPLATE_MAX,
+  CLUB_WA_TRIGGERS,
+  CLUB_WA_UPDATE_MAX,
+  CLUB_WA_UPDATE_MIN,
+  CLUB_WA_WELCOME_MAX,
+  clubWaFollowerMessageDefaults,
+  clubWaFollowerMessages,
+  clubWaGroupKey,
+  clubWaSettingsMessages,
+  makeClubWaFollowerMessageSchema,
+  makeClubWaSettingsSchema,
+  toClubWaFollowerMessageInput,
+  toClubWaSettingsForm,
+  toClubWaSettingsInput,
+  type ClubWaDestination,
+  type ClubWaDestinationValues,
+  type ClubWaFollowerMessages,
+  type ClubWaFollowerMessageValues,
+  type ClubWaFollowerMode,
+  type ClubWaSettingsFormInput,
+  type ClubWaSettingsInput,
+  type ClubWaSettingsMessages,
+  type ClubWaSettingsSource,
+  type ClubWaSettingsValues,
+  type ClubWaTrigger,
+} from './club-whatsapp';
 // WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
 export {
   makeWaAddLeadsSchema,

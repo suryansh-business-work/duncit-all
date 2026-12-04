@@ -1495,6 +1495,28 @@ CRM › Tools › WhatsApp Lead Generator, in the portal and the app: `makeWaPai
 of the phone to link, with its country code, and gives back its digits. Spaces, dashes, brackets and the
 leading + are optional.
 
+### A host's engagement status — `host-engagement`
+
+Club Admin › Your Clubs › Hosts › one host, in the Partners console, mWeb and the native app:
+`makeHostEngagementSchema(t)` requires a status and keeps the note within `HOST_ENGAGEMENT_NOTE_MAX`
+(the server's 1000 characters). `engagementOptions(statuses, currentKey)` is what the status picker offers —
+every active status plus the host's current one when it has since been switched off.
+`hostEngagementValuesOf(host)` opens the form on what the host is filed under, and
+`toSetClubHostEngagementVariables(clubId, hostUserId, values)` is what a save sends (an empty note as null).
+
+### A club's WhatsApp automation — `club-whatsapp`
+
+The MUI `ClubWhatsappPanel` (`@duncit/whatsapp-groups`: Clubs console, Partners club admin, mWeb) and the
+native app's Club WhatsApp screen check one set of rules. `makeClubWaSettingsSchema(clubWaSettingsMessages(t))`
+takes up to `CLUB_WA_MAX_GROUPS` groups (each a picked `account|group` key, a batching window from
+`CLUB_WA_BATCH_WINDOWS`, 1–1440 minutes apart, exactly one primary among several), the triggers, the two
+templates (3000 / 1000 characters) and the follower-update mode with its 2–100 count; number boxes may hold
+text. `toClubWaSettingsForm(settings)` opens the form on what the server stored and
+`toClubWaSettingsInput(values)` is what a save sends (a lone group is always primary).
+`makeClubWaFollowerMessageSchema(clubWaFollowerMessages(t))` takes a 10–500 character update and an optional
+https link; `toClubWaFollowerMessageInput(values)` leaves an empty link out so the club page is used. Copy:
+`directory.clubs.whatsapp.rules.*` and `directory.clubs.whatsapp.message.*`.
+
 ### The WhatsApp gateway — `openwa`
 
 Tech › OpenWA › Settings and Chats & history: `makeOpenWaSettingsSchema(t)` takes the role lists, the

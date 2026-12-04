@@ -30,8 +30,12 @@ describe('SHELL_FALLBACK — the profile page slices', () => {
       'common',
       'commPreference',
       'resetPassword',
+      'studioOptions',
     ]);
     expect(asNested(SHELL_FALLBACK.mweb).changePassword).toEqual(mweb.changePassword);
+    // The consoles' Studio Options page names each option with the mWeb copy.
+    expect(asNested(SHELL_FALLBACK.mweb).studioOptions).toEqual(mweb.studioOptions);
+    expect(Object.keys(asNested(asNested(SHELL_FALLBACK.mweb).studioOptions)).length).toBeGreaterThan(0);
     expect(asNested(asNested(SHELL_FALLBACK.mweb).auth)).toEqual({ validation: asNested(mweb.auth).validation });
     expect(SHELL_FALLBACK_FLAT['mweb.common.language']).toBe(asNested(mweb.common).language);
     // The person's own WhatsApp branch rides along, the consoles' copy does not.
@@ -48,6 +52,7 @@ describe('SHELL_FALLBACK — the profile page slices', () => {
       commPreference: {},
       auth: { validation: {} },
       resetPassword: { validation: {} },
+      studioOptions: {},
     });
     expect(SHELL_FALLBACK.whatsappPreference).toEqual({});
   });

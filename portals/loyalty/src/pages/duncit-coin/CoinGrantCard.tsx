@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
+import { parseApiError } from '@duncit/utils';
 import CoinUserPicker from './CoinUserPicker';
 import { ADJUST_USER_COINS, type CoinUserOption } from './queries';
 import { BLANK_GRANT, coinGrantSchema, type CoinGrantForm } from './coin-grant.schema';
@@ -73,7 +74,7 @@ export default function CoinGrantCard({ onApplied }: Readonly<Props>) {
       setUser(null);
       onApplied();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(parseApiError(e));
     }
   });
 
@@ -180,9 +181,7 @@ export default function CoinGrantCard({ onApplied }: Readonly<Props>) {
           <DuncitButton
             variant="contained"
             disabled={loading}
-            onClick={() => {
-              apply().catch(() => undefined);
-            }}
+            onClick={apply}
           >
             {loading ? 'Applying…' : 'Apply adjustment'}
           </DuncitButton>

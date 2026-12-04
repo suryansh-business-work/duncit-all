@@ -132,6 +132,8 @@ describe('DesignEditorPage — a new design', () => {
     fill();
     await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Design added'));
     expect(screen.getByText('New gift card design')).toBeInTheDocument();
+    // A null design is no failure: the save must not also claim the design could not be saved.
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('goes back to the list on cancel', async () => {

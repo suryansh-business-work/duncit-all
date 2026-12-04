@@ -101,9 +101,7 @@ export default function CoinSettingsPage() {
           <DuncitButton
             variant="contained"
             disabled={!formState.isDirty || saving}
-            onClick={() => {
-              submit().catch(() => undefined);
-            }}
+            onClick={submit}
           >
             {saving ? t('loyalty.coin.saving') : t('loyalty.coin.saveSettings')}
           </DuncitButton>

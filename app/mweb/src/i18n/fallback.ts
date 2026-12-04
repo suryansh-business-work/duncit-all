@@ -26,6 +26,7 @@ import {
   SHELL_FOOD_TAX_SLICE,
   POD_REQUESTS_BUNDLE,
   CLUB_ADMIN_BUNDLE,
+  DIRECTORY_BUNDLE,
   FULFILMENT_BUNDLE,
   GIG_JOBS_BUNDLE,
   STUDIO_MENU_BUNDLE,
@@ -112,6 +113,13 @@ export const MWEB_FALLBACK_FLAT = {
   ...flattenCatalogue(MWEB_FALLBACK),
   ...flattenCatalogue(NATIVE_STUDIO_SETUP_SLICE),
   ...flattenCatalogue(NATIVE_BRAND_STUDIO_SLICE),
+  // A club's WhatsApp page (@duncit/whatsapp-groups) speaks the Clubs console's own words,
+  // the same slice the Partners console layers in (rule 27).
+  ...Object.fromEntries(
+    Object.entries(flattenCatalogue(DIRECTORY_BUNDLE)).filter(
+      ([key]) => key.startsWith('directory.clubs.whatsapp.') || key === 'directory.clubs.tabWhatsapp',
+    ),
+  ),
 };
 
 /** The `t` a component receives from `useTranslation`. */

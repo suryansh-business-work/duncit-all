@@ -1,5 +1,5 @@
 import { Route } from 'react-router';
-import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueCalendarPage, VenueChatsPage, VenueEarningsPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePriceRulesPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
+import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubHostDetailPage, ClubHostsPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, ClubWhatsappPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueCalendarPage, VenueChatsPage, VenueEarningsPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePriceRulesPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
 import { MovedRoute, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
 import { partnerAppStudioRoutes } from './partnerAppStudioRoutes';
 import { withStudioPage } from './StudioPageGate';
@@ -86,6 +86,11 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
             same door the Partners console offers (rule 27). */}
         <Route path="/clubs/:clubId/auto-pods/new" element={withAuth(<ClubAutoPodEditorPage />)} />
         <Route path="/clubs/:clubId/edit" element={withAuth(<ClubEditPage />)} />
+        {/* The club's WhatsApp automation, its hosts and one host — the Partners
+            console's Club Admin pages of the same names (rule 27). */}
+        <Route path="/clubs/:clubId/whatsapp" element={withAuth(<ClubWhatsappPage />)} />
+        <Route path="/clubs/:clubId/hosts" element={withAuth(<ClubHostsPage />)} />
+        <Route path="/clubs/:clubId/hosts/:userId" element={withAuth(<ClubHostDetailPage />)} />
         {/* Auto Pods — one queue per enrolment. Reached through the flag-gated
             drawer row, and `/clubs/...` for the same reason Club Studio is. */}
         <Route path="/venues/auto-pods" element={withAuth(<VenueAutoPodsPage locationId={locationId} />)} />

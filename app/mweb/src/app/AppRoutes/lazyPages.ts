@@ -144,6 +144,9 @@ export const ClubPodEditorPage = lazy(() => import('../../pages/club-pod-editor-
 export const ClubPodDetailsPage = lazy(() => import('../../pages/club-pod-details-page'));
 export const ClubAutoPodEditorPage = lazy(() => import('../../pages/club-auto-pod-editor-page'));
 export const ClubEditPage = lazy(() => import('../../pages/club-edit-page'));
+export const ClubWhatsappPage = lazy(() => import('../../pages/club-whatsapp-page'));
+export const ClubHostsPage = lazy(() => import('../../pages/club-hosts-page'));
+export const ClubHostDetailPage = lazy(() => import('../../pages/club-host-detail-page'));
 export const ChatsPage = lazy(() => import('../../pages/ChatsPage'));
 export const ChatRoomPage = lazy(() => import('../../pages/ChatRoomPage'));
 // The private thread between a pod's hosts and its venue (also the push link).

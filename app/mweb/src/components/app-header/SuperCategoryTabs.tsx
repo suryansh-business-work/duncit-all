@@ -1,7 +1,13 @@
 import { Box, ButtonBase, Skeleton, Typography } from '@mui/material';
 import { useLocation } from 'react-router';
 import { APP_SHELL_MAX_WIDTH } from '../../app/appLayout';
+import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
+import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
 import { renderSuperCategoryMark } from './superCategoryIcon';
+
+/** The glyph when the admin set no icon: a paw for a pet category, people otherwise (native's fallbackGlyph). */
+const fallbackMark = (slug: string) =>
+  slug.includes('pet') ? <PetsRoundedIcon sx={{ fontSize: 22 }} /> : <GroupsRoundedIcon sx={{ fontSize: 22 }} />;
 
 /** The pages whose lists the super-category narrows. */
 const FILTER_PATHS: ReadonlySet<string> = new Set([
@@ -86,7 +92,7 @@ export default function SuperCategoryTabs({ loading, superCats, value, onChange 
                 transition: 'background-color 180ms ease, color 180ms ease',
               }}
             >
-              {renderSuperCategoryMark(c.icon, 22)}
+              {renderSuperCategoryMark(c.icon, 22) ?? fallbackMark(c.slug)}
               <Typography noWrap sx={{ fontSize: 15, fontWeight: 600, lineHeight: 1.2 }}>
                 {c.name}
               </Typography>

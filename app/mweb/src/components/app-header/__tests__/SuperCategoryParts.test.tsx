@@ -53,6 +53,12 @@ describe('SuperCategoryTabs', () => {
     fireEvent.click(screen.getByTestId('super-cat-pet'));
     expect(onChange).toHaveBeenCalledWith('pet');
   });
+
+  it('draws people for a category with no icon, and a paw for a pet one, as native does', () => {
+    tabs('/', { superCats: [CATS[0], { ...CATS[1], slug: 'for-your-pet', icon: '' }] });
+    expect(screen.getByTestId('super-cat-you').querySelector('[data-testid="GroupsRoundedIcon"]')).not.toBeNull();
+    expect(screen.getByTestId('super-cat-for-your-pet').querySelector('[data-testid="PetsRoundedIcon"]')).not.toBeNull();
+  });
 });
 
 describe('renderSuperCategoryMark', () => {

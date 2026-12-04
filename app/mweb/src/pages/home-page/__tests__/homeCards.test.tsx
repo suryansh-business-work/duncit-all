@@ -149,6 +149,17 @@ describe('PodCard', () => {
     expect(screen.getByRole('button', { name: fallbackT('mweb.home.savedPod') })).toBeInTheDocument();
   });
 
+  it('puts the save button on the photo in the row layout, clear of the title and price', () => {
+    const onToggleSave = vi.fn();
+    wrap(<PodCard pod={pod()} layout="row" onOpen={vi.fn()} saved={false} onToggleSave={onToggleSave} />);
+    const save = screen.getByRole('button', { name: fallbackT('mweb.home.savePod') });
+    // Inside the card, beside the photo — not in the text column, where the price sits.
+    expect(screen.getByTestId('pod-card-DUN-1')).toContainElement(save);
+    expect(screen.getByTestId('pod-card-DUN-1-price').parentElement).not.toContainElement(save);
+    fireEvent.click(save);
+    expect(onToggleSave).toHaveBeenCalledTimes(1);
+  });
+
   it('has no save button when the surface passes none, and opens with Enter or Space', () => {
     const onOpen = vi.fn();
     wrap(<PodCard pod={pod()} onOpen={onOpen} />);

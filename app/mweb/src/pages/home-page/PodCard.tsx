@@ -71,6 +71,15 @@ export default function PodCard({
   // One spoken name for the whole card, title first (2.5.3).
   const cardLabel = [pod.pod_title, dateText, priceText, spotsText].join(', ');
   const row = layout === 'row';
+  const saveButton = onToggleSave && (
+    <PodSaveButton
+      podId={pod.pod_id}
+      saved={saved}
+      saving={saving}
+      label={saved ? t('mweb.home.savedPod') : t('mweb.home.savePod')}
+      onToggle={onToggleSave}
+    />
+  );
 
   // The save button is a SIBLING of the card button, laid over the image
   // corner: a button nested inside role=button is unreachable (4.1.2).
@@ -124,6 +133,8 @@ export default function PodCard({
           <PodCardMedia media={pod.pod_images_and_videos?.[0]} title={pod.pod_title} />
           <PodDatePill text={dateText} />
           {categoryLabel && <PodCategoryPill label={categoryLabel} />}
+          {/* In a row the card's top-right corner is its text (the price), so the button sits on the photo, as the mockup draws it. */}
+          {row && saveButton}
         </Box>
         <Box sx={row ? { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' } : { display: 'contents' }}>
         <PodCardInfo
@@ -138,15 +149,7 @@ export default function PodCard({
         />
         </Box>
       </Card>
-      {onToggleSave && (
-        <PodSaveButton
-          podId={pod.pod_id}
-          saved={saved}
-          saving={saving}
-          label={saved ? t('mweb.home.savedPod') : t('mweb.home.savePod')}
-          onToggle={onToggleSave}
-        />
-      )}
+      {!row && saveButton}
     </Box>
   );
 }

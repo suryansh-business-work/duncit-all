@@ -69,7 +69,7 @@ export default function DiscoverNearbyCard({ onOpen, placeLabel }: Readonly<Prop
   const { t } = useTranslation();
   return (
     <FeatureCard testId="discover-nearby-card" media={<RadarArt />} minHeight={MIN_HEIGHT}>
-      <Typography component="h2" noWrap sx={{ fontSize: '1.125rem', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: 1.2 }}>
+      <Typography component="h2" sx={{ fontSize: '1.125rem', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: 1.2 }}>
         {t('discoverNearby.entryTitle')}
       </Typography>
       {placeLabel && (

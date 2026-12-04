@@ -100,7 +100,10 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
     <Stack
       data-testid="home-screen"
       spacing={UI.sectionGap}
-      sx={{ pt: 0.25, mx: { xs: -1.25, sm: -2 }, px: UI.gutter, minHeight: '100%' }}
+      // The photo header ends at the tabs, so Home sits one inner gap (12px, the
+      // mockup's gap to the search bar) under them: the scroll area's own 16px
+      // top padding, less 4px.
+      sx={{ mt: UI.innerGap - UI.gutter, mx: { xs: -1.25, sm: -2 }, px: UI.gutter, minHeight: '100%' }}
     >
       <Stack spacing={UI.innerGap}>
       <HomeSearchRow

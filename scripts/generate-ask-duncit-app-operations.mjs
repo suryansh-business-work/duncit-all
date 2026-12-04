@@ -22,7 +22,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { Kind, parse } = createRequire(join(ROOT, 'server/package.json'))('graphql');
 const OUT = join(ROOT, 'server/src/modules/ai/askDuncit/mcp/appOperations.generated.ts');
-const SOURCES = ['app/mweb/src', 'app/mobile-app/src', 'portals/partners-app/src'];
+// The Host apply flow (category → survey → Host Request) moved out of mWeb into
+// @duncit/earn, which mWeb and the Partners console both render: its documents
+// are still the apps' own.
+const SOURCES = ['app/mweb/src', 'app/mobile-app/src', 'portals/partners-app/src', 'packages/earn/src/host-apply'];
 const check = process.argv.includes('--check');
 
 const SKIPPED_DIRS = new Set(['__tests__', 'generated', 'node_modules', 'gql']);

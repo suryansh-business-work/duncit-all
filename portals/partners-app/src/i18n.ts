@@ -29,9 +29,14 @@ const SHARED_MWEB_PREFIXES = [
   'mweb.venueChat.',
   // The password policy's messages (@duncit/forms passwordPairFields) — the staff screen login form.
   'mweb.auth.validation.',
-  // Host Share's payout lines (@duncit/utils hostPayoutLines) and Your Categories' apply button.
+  // Host Share's payout lines (@duncit/utils hostPayoutLines).
   'mweb.hostManage.',
-  'mweb.hostApply.hostANewCategory',
+  // Your Categories' apply button and the application it opens (@duncit/earn HostApplyFlow):
+  // its heading, Submit, failure and success copy, Back / Continue and the success screen's Okay.
+  'mweb.hostApply.',
+  'mweb.common.back',
+  'mweb.common.continue',
+  'mweb.surveyOnboarding.okay',
 ];
 
 const sharedMwebCopy = Object.fromEntries(

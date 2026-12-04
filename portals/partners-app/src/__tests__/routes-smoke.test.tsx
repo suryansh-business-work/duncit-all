@@ -93,6 +93,7 @@ const ROUTES = [
   '/host/auto-pods',
   '/host/share',
   '/host/categories',
+  '/host/apply',
   '/become-host',
   '/ecomm-brand',
   '/ecomm/options',

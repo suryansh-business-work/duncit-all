@@ -30437,6 +30437,8 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "mweb.hostApply.aFewQuickQuestionsBeforeYou": "A few quick questions before you submit.",
   "mweb.hostApply.couldNotSubmitYourRequestPlease": "Could not submit your request — please try again.",
   "mweb.hostApply.hostANewCategory": "Host a new category",
+  "mweb.hostApply.requestSubmittedBody": "Thank you for expanding your hosting journey with Duncit. Our onboarding team will review your request for the new category and get in touch with you shortly. You'll receive updates through Notifications and Email.",
+  "mweb.hostApply.requestSubmittedTitle": "Your Request Has Been Submitted",
   "mweb.hostApply.submit": "Submit",
   "mweb.hostDashboard.dashboard": "Dashboard",
   "mweb.hostDashboard.insights.descAll": "Your complete Pod hosting history.",

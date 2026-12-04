@@ -4630,6 +4630,11 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       couldNotSubmitYourRequestPlease: 'Could not submit your request — please try again.',
       hostANewCategory: 'Host a new category',
       submit: 'Submit',
+      // The success screen of @duncit/earn's HostApplyFlow — mWeb's and the
+      // Partners portal's /host/apply (the native HostRequestSuccess reads the same words).
+      requestSubmittedTitle: 'Your Request Has Been Submitted',
+      requestSubmittedBody:
+        "Thank you for expanding your hosting journey with Duncit. Our onboarding team will review your request for the new category and get in touch with you shortly. You'll receive updates through Notifications and Email.",
     },
     hostDashboard: {
       dashboard: 'Dashboard',

@@ -112,7 +112,7 @@ const categoriesMock = (host_categories: { super_category_name: string; category
 });
 
 describe('Your Categories', () => {
-  it('lists every approved category path and links to the application on mWeb', async () => {
+  it('lists every approved category path and links to the application in this console', async () => {
     renderWithProviders(<HostCategoriesPage />, {
       mocks: [
         categoriesMock([
@@ -126,8 +126,11 @@ describe('Your Categories', () => {
     expect(rows.map((row) => row.textContent)).toEqual(['Wellness › Yoga › Hatha', 'Arts › Pottery']);
     const apply = screen.getByTestId('host-categories-apply');
     expect(apply.textContent).toContain('Host a new category');
-    expect(apply.getAttribute('href')).toMatch(/\/host\/apply$/);
-    expect(apply.getAttribute('target')).toBe('_blank');
+    expect(apply.getAttribute('href')).toBe('/host/apply');
+    // In-app: no new tab, and following it moves this console's router.
+    expect(apply.getAttribute('target')).toBeNull();
+    fireEvent.click(apply);
+    expect(screen.getByTestId('location').textContent).toBe('/host/apply');
   });
 
   it('still offers the application when the host has no category yet', async () => {

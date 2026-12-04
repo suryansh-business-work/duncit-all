@@ -1,6 +1,6 @@
 import type { ActiveSurvey, SurveyKind } from './queries';
 import type { CategoryLabels, CategoryScope } from './CategoryStep';
-import type { FieldAnswer } from './SurveyQuestionField';
+import type { FieldAnswer } from '@duncit/earn';
 import type { SurveyAnswerInput } from './SurveyStepper';
 
 export type GateStep = 'intro' | 'category' | 'survey' | 'meeting';

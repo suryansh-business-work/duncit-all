@@ -1,19 +1,19 @@
+import { Link as RouterLink } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Card, Chip, Stack } from '@mui/material';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { Loader } from '@duncit/ui';
 import { hostCategoryPath, parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
 import StudioPageHeader from '../../components/studio/StudioPageHeader';
-import { urlConfigs } from '../../config/url-configs';
 import { PARTNER_HOST_CATEGORIES, type PartnerHostCategoriesData } from './queries';
 
 /**
  * Host Options → Your Categories: the Super › Category › Sub paths the host is
  * approved for, written by `hostCategoryPath` as mWeb and the app write them,
- * and the way to apply for another. The application (category, then that
- * category's survey) runs on mWeb, so the button opens it there.
+ * and the way to apply for another: the button opens the application
+ * (category, then that category's survey) right here at /host/apply.
  */
 export default function HostCategoriesPage() {
   const { t } = useTranslation();
@@ -49,12 +49,10 @@ export default function HostCategoriesPage() {
       <StudioPageHeader title={t('mweb.studioOptions.hostCategories')} hint={t('mweb.studioOptions.hostCategoriesHint')} />
       {body}
       <DuncitButton
-        component="a"
-        href={`${urlConfigs.mwebUrl}/host/apply`}
-        target="_blank"
-        rel="noopener noreferrer"
+        component={RouterLink}
+        to="/host/apply"
         variant="contained"
-        endIcon={<OpenInNewIcon />}
+        startIcon={<AddRoundedIcon />}
         data-testid="host-categories-apply"
         sx={{ alignSelf: 'flex-start' }}
       >

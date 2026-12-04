@@ -45,7 +45,7 @@ describe('StudioOptionsPage', () => {
       ...expected.map((o) => o.portal),
       '/faqs', '/support', '/policies', '/gigs', '/gigs/new', '/gigs/mine', '/earn',
     ]);
-    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Pods', 'Requests', 'Profile', 'Finance', 'Help', 'Gig Jobs', 'Earn']);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Insights', 'Pods', 'Requests', 'Profile', 'Finance', 'Help', 'Gig Jobs', 'Earn']);
     expect(screen.getByTestId('studio-option-item-publish').textContent).toContain('Publish Your Host Page');
     expect(screen.queryByText('Auto Pods')).toBeNull();
   });

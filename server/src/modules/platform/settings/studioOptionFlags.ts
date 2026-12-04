@@ -23,7 +23,6 @@ const WITHDRAWAL: OptionRow = ["withdrawal", "withdrawal", "withdrawalHint"];
 export const STUDIO_OPTION_ROWS: Readonly<Record<StudioFlagStudio, readonly OptionRow[]>> = {
   VENUE: [
     ["dashboard", "dashboard", "venueDashboardHint"],
-    ["calendar", "venueCalendar", "venueCalendarHint"],
     ["venues", "yourVenues", "yourVenuesHint"],
     ["type-capacity", "typeCapacity", "typeCapacityHint"],
     ["amenities", "amenities", "amenitiesHint"],
@@ -35,6 +34,7 @@ export const STUDIO_OPTION_ROWS: Readonly<Record<StudioFlagStudio, readonly Opti
     ["banner-kit", "bannerKit", "venueBannerKitHint"],
     VERIFICATION,
     ["pods", "venuePods", "venuePodsHint"],
+    ["calendar", "venueCalendar", "venueCalendarHint"],
     ["chat", "venueChat", "venueChatHint"],
     ["rented-items", "rentedItems", "rentedItemsHint"],
     ["banners", "banners", "bannersHint"],

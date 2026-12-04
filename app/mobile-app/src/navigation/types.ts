@@ -156,6 +156,12 @@ export type RootStackParamList = {
   ClubPodDetails: { clubId: string; podId: string };
   /** /clubs/:clubId/edit — the club's own page. */
   ClubEdit: { clubId: string };
+  /** /clubs/:clubId/whatsapp — the club's WhatsApp automation: settings, preview, status, followers, log. */
+  ClubWhatsapp: { clubId: string };
+  /** /clubs/:clubId/hosts — everyone who hosts the club's pods, with contacts and score. */
+  ClubHosts: { clubId: string };
+  /** /clubs/:clubId/hosts/:userId — one host of the club: score, engagement and pods. */
+  ClubHostDetail: { clubId: string; userId: string };
   ProductsManage: undefined;
   /** The studios' Options pages — the one highlighted sidebar entry per studio.
    * `search: '1'` (mWeb's `?search=1`) opens with the Studio search focused:
@@ -375,6 +381,9 @@ export type MenuStackRoute = Exclude<
   | 'ClubPodEdit'
   | 'ClubPodDetails'
   | 'ClubEdit'
+  | 'ClubWhatsapp'
+  | 'ClubHosts'
+  | 'ClubHostDetail'
   | 'BrandOrderDetail'
   | 'BrandDetails'
   | 'BrandProducts'

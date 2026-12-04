@@ -5,6 +5,7 @@ import {
   EARNINGS_BUNDLE,
   POD_TIMELINE_BUNDLE,
   createTranslator,
+  DIRECTORY_BUNDLE,
   flattenCatalogue,
   GRIEVANCE_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
@@ -127,6 +128,14 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
 export const NATIVE_FALLBACK_FLAT = {
   ...flattenCatalogue(NATIVE_FALLBACK),
   ...flattenCatalogue(NATIVE_BRAND_STUDIO_SLICE),
+  // A club's WhatsApp screen speaks the Clubs console's own words — the same
+  // `directory.clubs.whatsapp.*` keys the MUI panel and the Partners app read.
+  ...Object.fromEntries(
+    Object.entries(flattenCatalogue(DIRECTORY_BUNDLE)).filter(
+      ([key]) =>
+        key.startsWith('directory.clubs.whatsapp.') || key === 'directory.clubs.tabWhatsapp',
+    ),
+  ),
 };
 
 /** The `t` a component receives from `useTranslation`. */

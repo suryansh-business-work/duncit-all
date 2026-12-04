@@ -12,6 +12,7 @@ import { NewPodLauncher } from '@/components/club-admin/NewPodLauncher';
 import { RowDivider } from '@/components/club-admin/NavRow';
 import { ClubPodRow } from '@/components/club-admin/pods/ClubPodRow';
 import { useClubPodSheets } from '@/components/club-admin/pods/useClubPodSheets';
+import { ClubWhatsappLink } from '@/components/club-admin/whatsapp/ClubWhatsappLink';
 import { ChipSelectField } from '@/components/create-pod';
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { useClubAdminPods } from '@/hooks/useClubAdminPods';
@@ -72,6 +73,8 @@ export function ClubPodsScreen() {
     <StackScreen title={t('mweb.meta.clubPods.title')} testID="club-pods-screen" right={newPod}>
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         <YStack gap={20} padding={16} paddingBottom={48}>
+          {/* The club's WhatsApp, as the Partners club pods header links it. */}
+          <ClubWhatsappLink clubId={clubId} />
           {/* Server-side, like mWeb's: a club with two hundred pods paged
               twenty at a time cannot be searched by filtering what is already
               on screen. Debounced so a keystroke is not a request. */}

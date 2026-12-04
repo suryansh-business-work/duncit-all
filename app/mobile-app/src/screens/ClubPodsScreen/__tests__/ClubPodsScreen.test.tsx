@@ -110,6 +110,12 @@ describe('ClubPodsScreen', () => {
     expect(mockNavigate).toHaveBeenCalledWith('ClubPodEditor', { clubId: 'club-1' });
   });
 
+  it('opens the club WhatsApp screen from the WhatsApp button, as the Partners header does', () => {
+    renderWithProviders(<ClubPodsScreen />);
+    fireEvent.press(screen.getByTestId('club-pods-whatsapp'));
+    expect(mockNavigate).toHaveBeenCalledWith('ClubWhatsapp', { clubId: 'club-1' });
+  });
+
   it('shows a spinner while loading and neither empty state nor rows', () => {
     state({ isLoading: true, rows: [] });
     renderWithProviders(<ClubPodsScreen />);

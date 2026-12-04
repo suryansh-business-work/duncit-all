@@ -165,6 +165,11 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     // screens: this pattern would otherwise swallow both path shapes.
     ClubPodDetails: 'clubs/:clubId/pods/:podId',
     ClubEdit: 'clubs/:clubId/edit',
+    // The club's WhatsApp automation — the path mWeb uses too.
+    ClubWhatsapp: 'clubs/:clubId/whatsapp',
+    // A club's hosts and one host, on the Partners console's paths under /clubs.
+    ClubHosts: 'clubs/:clubId/hosts',
+    ClubHostDetail: 'clubs/:clubId/hosts/:userId',
     BeClubAdmin: 'be-club-admin',
     Support: 'support',
     Sos: 'support/sos',

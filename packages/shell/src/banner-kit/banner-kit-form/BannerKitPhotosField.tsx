@@ -4,6 +4,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import { DuncitButton } from '@duncit/buttons';
+import { bannerKitPhotoEntries } from '@duncit/forms/schemas';
 import { MediaPickerDialog } from '@duncit/media-picker';
 import { useTranslation } from '../../i18n/useTranslation';
 import { BannerKitPhotoRow } from './BannerKitPhotoRow';
@@ -22,7 +23,7 @@ export function BannerKitPhotosField({ control, name, label, hint, max, folder, 
   const testId = `banner-kit-${name}`;
 
   const addUrls = (urls: readonly string[]) => {
-    append(urls.slice(0, room).map((url) => ({ url, caption: '' })));
+    append(bannerKitPhotoEntries(urls, room));
     setPicking(false);
   };
 
@@ -72,7 +73,7 @@ export function BannerKitPhotosField({ control, name, label, hint, max, folder, 
           <DuncitButton
             size="small"
             startIcon={<AutoAwesomeIcon />}
-            onClick={() => replace(suggested.slice(0, max).map((url) => ({ url, caption: '' })))}
+            onClick={() => replace(bannerKitPhotoEntries(suggested, max))}
             data-testid={`${testId}-suggested`}
           >
             {t('shell.bannerKit.useSuggested')}

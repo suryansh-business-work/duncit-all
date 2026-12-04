@@ -43,6 +43,10 @@ export const isInstagramHandleEntry = (raw: string): boolean => {
   return handle === '' || INSTAGRAM_HANDLE.test(handle);
 };
 
+/** Picked photo urls as kit photos — captions blank, at most the first `limit`. */
+export const bannerKitPhotoEntries = (urls: readonly string[], limit: number): { url: string; caption: string }[] =>
+  urls.slice(0, limit).map((url) => ({ url, caption: '' }));
+
 /** '' or `#rrggbb` — the banner renderer paints with six digits, not the `#rgb` short form. */
 export const isBrandColorEntry = (raw: string): boolean => raw === '' || (raw.length === 7 && HEX_COLOR.test(raw));
 

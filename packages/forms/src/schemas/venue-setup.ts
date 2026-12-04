@@ -69,6 +69,59 @@ export function ownEntriesOf(chosen: readonly string[], catalogue: readonly stri
   return chosen.filter((entry) => !known.has(optionKey(entry)));
 }
 
+/** One chip list (Amenities, Facilities or Venue Security) as the page shows it under its one search. */
+export interface OwnOptionListView {
+  /** The venue's own entries, all of them — what the limit counts. */
+  own: string[];
+  /** Every chosen entry's {@link optionKey}: what is picked, and what a new own entry may not repeat. */
+  taken: ReadonlySet<string>;
+  /** The catalogue's options the search keeps. */
+  options: string[];
+  /** The venue's own entries the search keeps. */
+  ownShown: string[];
+  /** The search, trimmed — what a new own entry starts from. */
+  term: string;
+  /** A search that keeps nothing at all. */
+  nothingMatches: boolean;
+  /** Whether the venue may add another entry of its own. */
+  canAdd: boolean;
+}
+
+export function ownOptionListView(
+  chosen: readonly string[],
+  catalogue: readonly string[],
+  search: string,
+  limit: number,
+): OwnOptionListView {
+  const own = ownEntriesOf(chosen, catalogue);
+  const options = catalogue.filter((option) => matchesSearch(option, search));
+  const ownShown = own.filter((entry) => matchesSearch(entry, search));
+  const term = search.trim();
+  return {
+    own,
+    taken: new Set(chosen.map(optionKey)),
+    options,
+    ownShown,
+    term,
+    nothingMatches: term !== '' && options.length === 0 && ownShown.length === 0,
+    canAdd: own.length < limit,
+  };
+}
+
+/** Picks a catalogue option, or unpicks it in whatever spelling it was chosen. */
+export function toggleOption(chosen: readonly string[], option: string): string[] {
+  const key = optionKey(option);
+  return chosen.some((item) => optionKey(item) === key)
+    ? chosen.filter((item) => optionKey(item) !== key)
+    : [...chosen, option];
+}
+
+/** Adds an own entry — in the catalogue's spelling when the catalogue already offers it. */
+export const addOwnEntry = (chosen: readonly string[], catalogue: readonly string[], entry: string): string[] => [
+  ...chosen,
+  catalogue.find((option) => optionKey(option) === optionKey(entry)) ?? entry,
+];
+
 /** No client-side cap: stands in until the config has answered, so the server's own limit decides. */
 export const NO_OWN_OPTION_CAP = Number.MAX_SAFE_INTEGER;
 

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Chip, Stack, Typography } from '@mui/material';
-import { matchesSearch, optionKey, ownEntriesOf, type OwnOptionLimits } from '@duncit/forms/schemas';
+import { addOwnEntry, optionKey, ownOptionListView, toggleOption, type OwnOptionLimits } from '@duncit/forms/schemas';
 import { useTranslation } from '../../i18n/useTranslation';
 import { OwnEntryForm } from './own-entry-form';
 
@@ -27,19 +27,8 @@ interface Props {
  */
 export default function AmenityGroup({ group, value, onChange, search, limits }: Readonly<Props>) {
   const { t } = useTranslation();
-  const own = ownEntriesOf(value, group.options);
-  const taken = useMemo(() => new Set(value.map(optionKey)), [value]);
-  const options = group.options.filter((option) => matchesSearch(option, search));
-  const ownShown = own.filter((entry) => matchesSearch(entry, search));
-  const toggle = (option: string) =>
-    onChange(
-      taken.has(optionKey(option)) ? value.filter((item) => optionKey(item) !== optionKey(option)) : [...value, option],
-    );
-  // A typed name the catalogue already offers picks that option, in the catalogue's spelling.
-  const add = (entry: string) =>
-    onChange([...value, group.options.find((option) => optionKey(option) === optionKey(entry)) ?? entry]);
-  const term = search.trim();
-  const nothingMatches = term !== '' && options.length === 0 && ownShown.length === 0;
+  const view = useMemo(() => ownOptionListView(value, group.options, search, limits.limit), [value, group.options, search, limits.limit]);
+  const { taken, options, ownShown, term } = view;
   const labelId = `amenity-group-${group.name}-label`;
 
   return (
@@ -61,7 +50,7 @@ export default function AmenityGroup({ group, value, onChange, search, limits }:
               label={option}
               color={selected ? 'primary' : 'default'}
               variant={selected ? 'filled' : 'outlined'}
-              onClick={() => toggle(option)}
+              onClick={() => onChange(toggleOption(value, option))}
               data-testid={`amenity-${group.name}-${option}`}
             />
           );
@@ -77,13 +66,13 @@ export default function AmenityGroup({ group, value, onChange, search, limits }:
           />
         ))}
       </Stack>
-      {own.length < limits.limit ? (
+      {view.canAdd ? (
         <OwnEntryForm
           groupLabel={group.label}
           maxLength={limits.maxLength}
           taken={taken}
           initial={term}
-          onAdd={add}
+          onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
           testId={`amenity-${group.name}-add`}
         />
       ) : (
@@ -91,7 +80,7 @@ export default function AmenityGroup({ group, value, onChange, search, limits }:
           {t('partners.registerVenuePage.ownEntryLimitReached', { vars: { limit: limits.limit } })}
         </Typography>
       )}
-      {nothingMatches && (
+      {view.nothingMatches && (
         <Typography variant="caption" role="status" sx={{ color: 'text.secondary' }} data-testid={`amenity-${group.name}-no-match`}>
           {t('partners.registerVenuePage.amenitySearchNoMatch', { vars: { term } })}
         </Typography>

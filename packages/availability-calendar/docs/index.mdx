@@ -59,6 +59,7 @@ exports:
   - 'usePricingModule'
   - 'DayToggles'
   - 'MonthNavigator'
+  - 'TimeOfDayField'
   - 'holidaysWith'
   - 'pricingWithBlocked'
   - 'buildVenuePricingSchema'
@@ -593,6 +594,14 @@ pricing as a whole input — a page overlays only its own fields on it, so a fee
 touches the rules and the other way round), `DayToggles` with `pricingWithBlocked` /
 `holidaysWith` (one date's block and holiday), and `MonthNavigator` (the month header's
 previous / month / next / Today controls, shared with the Pricing calendar).
+
+`TimeOfDayField` is the venue's opening-hours time on the MUI X time picker (mWeb and the Partner
+app): an `'HH:mm'` string field of a React Hook Form, shown in the admin's clock format, with a
+cleared time written back as `''` so the schema says it is missing.
+
+```tsx
+<TimeOfDayField control={control} name="open" label={t('partners.venueSetup.opensAt')} testId="opening-hours-open" />
+```
 
 ```tsx
 const { pricing, save } = usePricingModule(venueId);

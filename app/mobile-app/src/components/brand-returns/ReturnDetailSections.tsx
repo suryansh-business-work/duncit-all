@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react';
 import { Text, YStack } from 'tamagui';
-import { formatMoney } from '@duncit/utils';
+import {
+  brandReturnPickupStateKey,
+  brandReturnRefundStateKey,
+  brandReturnStatus,
+  formatMoney,
+} from '@duncit/utils';
 
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { BrandReturn } from '@/hooks/useBrandReturns';
-import { pickupStateKey, refundStateKey, returnStatus } from './return-labels';
 
 export function DetailSection({
   title,
@@ -69,7 +73,7 @@ export function ReturnDetailSections({ row }: Readonly<{ row: BrandReturn }>) {
         <Fact label={t('partners.returns.decisionNote')} value={row.decision_note} />
       </DetailSection>
       <DetailSection title={t('partners.returns.pickupHeading')}>
-        <Fact label={t('shell.common.status')} value={t(pickupStateKey(pickup.status))} />
+        <Fact label={t('shell.common.status')} value={t(brandReturnPickupStateKey(pickup.status))} />
         <Fact label={t('partners.returns.awb')} value={pickup.awb} />
         <Fact label={t('partners.returns.courier')} value={pickup.courier_name} />
         <Fact label={t('partners.returns.tracking')} value={pickup.tracking_status} />
@@ -81,7 +85,7 @@ export function ReturnDetailSections({ row }: Readonly<{ row: BrandReturn }>) {
         ) : null}
       </DetailSection>
       <DetailSection title={t('partners.returns.refundHeading')}>
-        <Fact label={t('shell.common.status')} value={t(refundStateKey(refund.status))} />
+        <Fact label={t('shell.common.status')} value={t(brandReturnRefundStateKey(refund.status))} />
         {refund.status === 'NONE' ? null : (
           <Fact
             label={t('partners.returns.refundAmount')}
@@ -99,7 +103,7 @@ export function ReturnDetailSections({ row }: Readonly<{ row: BrandReturn }>) {
         {row.events.map((event) => (
           <YStack key={`${event.status}-${event.at}`}>
             <Text fontSize={13} color="$color">
-              {t(returnStatus(event.status).key)} · {formatDateTime(event.at)}
+              {t(brandReturnStatus(event.status).key)} · {formatDateTime(event.at)}
             </Text>
             {event.note || event.by ? (
               <Text fontSize={12} color="$muted">

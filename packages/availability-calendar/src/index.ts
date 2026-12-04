@@ -58,6 +58,8 @@ export { usePricingModule } from './pricing/usePricingModule';
 export { default as VenuePricingPartEditor, pricingWithPart, type PricingPart } from './pricing/VenuePricingPartEditor';
 export { default as DayToggles } from './pricing/calendar/DayToggles';
 export { default as MonthNavigator } from './MonthNavigator';
+// An 'HH:mm' opening-hours field on the MUI X time picker, for mWeb and the Partner app.
+export { default as TimeOfDayField } from './TimeOfDayField';
 export { holidaysWith, pricingWithBlocked } from './pricing/calendar/day-edits';
 // Venue Options > Calendar: the month's bookings, blocked dates and holidays (Partners console and mWeb).
 export { default as VenueCalendar } from './venue-calendar/VenueCalendar';

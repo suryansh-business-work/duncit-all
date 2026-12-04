@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   DELETION_REASON_MAX,
+  deletionDateHint,
   deletionDefaults,
   makeDeletionRequestSchema,
   toDeletionRequestInput,
@@ -40,6 +41,14 @@ describe('a return decision', () => {
 });
 
 describe('a deletion request', () => {
+  it('hints the window in the app date format', () => {
+    const withVars = (key: string, options?: { vars?: Record<string, string | number> }) =>
+      `${key} ${JSON.stringify(options?.vars)}`;
+    expect(deletionDateHint(withVars, { earliest: '2026-12-10', latest: '2027-01-09' }, (day) => `on ${day}`)).toBe(
+      'partners.deletionRequest.dateHint {"earliest":"on 2026-12-10","latest":"on 2027-01-09"}',
+    );
+  });
+
   const window = { earliest: '2026-12-10', latest: '2027-01-10' };
   const schema = makeDeletionRequestSchema(t, window.earliest, window.latest);
 

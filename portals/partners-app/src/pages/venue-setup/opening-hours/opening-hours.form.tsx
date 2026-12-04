@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
-import { Controller, useForm, type Control } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { format, isValid, parse } from 'date-fns';
 import { Alert, Card, CardContent, Chip, Grid, Stack, Typography } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
-import { TimePicker } from '@mui/x-date-pickers/TimePicker';
-import { UPDATE_VENUE_SETTINGS } from '@duncit/availability-calendar';
+import { TimeOfDayField, UPDATE_VENUE_SETTINGS } from '@duncit/availability-calendar';
 import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
 import { logs } from '@duncit/logs';
@@ -20,43 +18,6 @@ import {
   type OpeningHoursSource,
   type OpeningHoursValues,
 } from './opening-hours.types';
-
-const CLOCK = 'HH:mm';
-
-/** A picker's test id, spread into its text field (MUI X types no data-* props there). */
-const testIdOf = (name: string): { 'data-testid': string } => ({ 'data-testid': `opening-hours-${name}` });
-
-interface TimeProps {
-  control: Control<OpeningHoursValues>;
-  name: 'open' | 'close';
-  label: string;
-}
-
-/** An 'HH:mm' form value on the MUI X time picker (the admin's clock format). */
-function TimeOfDayField({ control, name, label }: Readonly<TimeProps>) {
-  return (
-    <Controller
-      control={control}
-      name={name}
-      render={({ field, fieldState }) => (
-        <TimePicker
-          label={label}
-          value={parse(field.value, CLOCK, new Date())}
-          onChange={(next) => field.onChange(next && isValid(next) ? format(next, CLOCK) : '')}
-          slotProps={{
-            textField: {
-              size: 'small',
-              fullWidth: true,
-              error: !!fieldState.error,
-              helperText: fieldState.error?.message ?? ' ',
-              ...testIdOf(name),
-            },
-          }}
-        />
-      )}
-    />
-  );
-}
 
 interface Props {
   venueId: string;
@@ -106,10 +67,10 @@ export default function OpeningHoursForm({ venueId, settings, onSaved }: Readonl
             </Stack>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <TimeOfDayField control={control} name="open" label={t('partners.venueSetup.opensAt')} />
+                <TimeOfDayField control={control} name="open" label={t('partners.venueSetup.opensAt')} testId="opening-hours-open" />
               </Grid>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <TimeOfDayField control={control} name="close" label={t('partners.venueSetup.closesAt')} />
+                <TimeOfDayField control={control} name="close" label={t('partners.venueSetup.closesAt')} testId="opening-hours-close" />
               </Grid>
             </Grid>
             <Controller

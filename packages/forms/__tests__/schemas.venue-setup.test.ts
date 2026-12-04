@@ -9,6 +9,7 @@ import {
   CAPACITY_LABEL_MAX,
   CAPACITY_MAX,
   NO_OWN_OPTION_CAP,
+  addOwnEntry,
   capacityTotal,
   makeOpeningHoursSchema,
   makeOwnEntrySchema,
@@ -18,8 +19,10 @@ import {
   optionKey,
   ownEntriesOf,
   ownOptionLimitsOf,
+  ownOptionListView,
   toOpeningHoursInput,
   toVenueTypeCapacityInput,
+  toggleOption,
   venueTypeCapacityValues,
 } from '../src/schemas';
 
@@ -94,6 +97,54 @@ describe('amenity helpers', () => {
       'partners.registerVenuePage.ownEntryTooLong:{"max":10}',
     ]);
     expect(messages(schema.safeParse({ entry: 'PARKING' }))).toEqual(['partners.registerVenuePage.ownEntryDuplicate']);
+  });
+
+  describe('one chip list under the search', () => {
+    const catalogue = ['Wi-Fi', 'Parking', 'Projector'];
+    const chosen = ['wi-fi', 'Rooftop bar', 'Pet bowls'];
+
+    it('shows every option and own entry with no search, and may add more under the limit', () => {
+      const view = ownOptionListView(chosen, catalogue, '', 3);
+      expect(view).toMatchObject({
+        own: ['Rooftop bar', 'Pet bowls'],
+        options: catalogue,
+        ownShown: ['Rooftop bar', 'Pet bowls'],
+        term: '',
+        nothingMatches: false,
+        canAdd: true,
+      });
+      expect([...view.taken]).toEqual(['wi-fi', 'rooftop bar', 'pet bowls']);
+    });
+
+    it('narrows options and own entries alike, and starts a new entry from the trimmed search', () => {
+      expect(ownOptionListView(chosen, catalogue, ' p ', 3)).toMatchObject({
+        options: ['Parking', 'Projector'],
+        ownShown: ['Rooftop bar', 'Pet bowls'],
+        term: 'p',
+        nothingMatches: false,
+      });
+    });
+
+    it('says nothing matches only for a search that keeps no chip at all', () => {
+      expect(ownOptionListView(chosen, catalogue, 'sauna', 3).nothingMatches).toBe(true);
+      expect(ownOptionListView(chosen, catalogue, 'roof', 3).nothingMatches).toBe(false);
+      expect(ownOptionListView(chosen, catalogue, 'wi', 3).nothingMatches).toBe(false);
+      expect(ownOptionListView([], [], '   ', 3).nothingMatches).toBe(false);
+    });
+
+    it('stops new own entries at the limit', () => {
+      expect(ownOptionListView(chosen, catalogue, '', 2).canAdd).toBe(false);
+    });
+  });
+
+  it('picks an option, and unpicks it in whatever spelling it was chosen', () => {
+    expect(toggleOption(['Parking'], 'Wi-Fi')).toEqual(['Parking', 'Wi-Fi']);
+    expect(toggleOption(['wi-fi ', 'Parking'], 'Wi-Fi')).toEqual(['Parking']);
+  });
+
+  it('adds an own entry in the catalogue spelling when the catalogue already offers it', () => {
+    expect(addOwnEntry(['Parking'], ['Wi-Fi', 'Parking'], ' WI-FI')).toEqual(['Parking', 'Wi-Fi']);
+    expect(addOwnEntry(['Parking'], ['Wi-Fi'], 'Rooftop bar')).toEqual(['Parking', 'Rooftop bar']);
   });
 });
 

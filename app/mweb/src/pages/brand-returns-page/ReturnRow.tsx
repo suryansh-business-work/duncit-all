@@ -1,24 +1,14 @@
 import { ButtonBase, Stack, Typography } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import { formatMoney } from '@duncit/utils';
-import type { Translate } from '../../i18n/fallback';
+import { brandReturnItemsSummary, brandReturnStatus, formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useDateFormat } from '../../utils/dateFormat';
 import ToneChip from '../brand-studio-shared/ToneChip';
 import type { BrandReturn } from './queries';
-import { returnStatus } from './return-labels';
-
-/** "Name × 2", or "Name × 2 + 3 more". */
-export function returnItemsSummary(t: Translate, row: Pick<BrandReturn, 'items'>): string {
-  const [first] = row.items;
-  if (!first) return '—';
-  const line = t('partners.returns.itemLine', { vars: { name: first.name, qty: first.qty } });
-  return row.items.length > 1 ? t('partners.returns.itemsMore', { vars: { first: line, more: row.items.length - 1 } }) : line;
-}
 
 export function ReturnStatusChip({ status, testId }: Readonly<{ status: string; testId?: string }>) {
   const { t } = useTranslation();
-  const label = returnStatus(status);
+  const label = brandReturnStatus(status);
   return <ToneChip label={t(label.key)} tone={label.tone} testId={testId} />;
 }
 
@@ -40,7 +30,7 @@ export default function ReturnRow({ row, onOpen }: Readonly<{ row: BrandReturn; 
           <ReturnStatusChip status={row.status} testId={`brand-return-status-${row.id}`} />
         </Stack>
         <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
-          {row.buyer_name} · {returnItemsSummary(t, row)}
+          {row.buyer_name} · {brandReturnItemsSummary(t, row.items)}
         </Typography>
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t('partners.returns.colOrder')}: {row.order_no} · {formatDate(row.created_at) || '—'}

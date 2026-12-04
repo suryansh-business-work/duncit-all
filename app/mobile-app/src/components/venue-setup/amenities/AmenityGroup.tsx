@@ -3,9 +3,10 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import {
-  matchesSearch,
+  addOwnEntry,
   optionKey,
-  ownEntriesOf,
+  ownOptionListView,
+  toggleOption,
   type OwnOptionLimits,
 } from '@duncit/forms/schemas';
 
@@ -38,25 +39,10 @@ interface Props {
 export function AmenityGroup({ group, value, onChange, search, limits }: Readonly<Props>) {
   const { t } = useTranslation();
   const { onPrimary } = useThemeColors();
-  const own = ownEntriesOf(value, group.options);
-  const taken = useMemo(() => new Set(value.map(optionKey)), [value]);
-  const options = group.options.filter((option) => matchesSearch(option, search));
-  const ownShown = own.filter((entry) => matchesSearch(entry, search));
-  const toggle = (option: string) =>
-    onChange(
-      taken.has(optionKey(option))
-        ? value.filter((item) => optionKey(item) !== optionKey(option))
-        : [...value, option],
-    );
-  // A typed name the catalogue already offers picks that option, in the catalogue's spelling.
-  const add = (entry: string) =>
-    onChange([
-      ...value,
-      group.options.find((option) => optionKey(option) === optionKey(entry)) ?? entry,
-    ]);
-  const canAdd = own.length < limits.limit;
-  const term = search.trim();
-  const nothingMatches = term !== '' && options.length === 0 && ownShown.length === 0;
+  const { taken, options, ownShown, term, nothingMatches, canAdd } = useMemo(
+    () => ownOptionListView(value, group.options, search, limits.limit),
+    [value, group.options, search, limits.limit],
+  );
 
   return (
     <YStack gap={8} testID={`amenity-group-${group.name}`}>
@@ -74,7 +60,7 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
             role="checkbox"
             label={option}
             selected={taken.has(optionKey(option))}
-            onPress={() => toggle(option)}
+            onPress={() => onChange(toggleOption(value, option))}
           />
         ))}
         {ownShown.map((entry) => (
@@ -106,7 +92,7 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
           maxLength={limits.maxLength}
           taken={taken}
           initial={term}
-          onAdd={add}
+          onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
           testID={`amenity-${group.name}-add`}
         />
       ) : (

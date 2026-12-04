@@ -120,6 +120,21 @@ exports:
   - 'pickupReview'
   - 'shipToLines'
   - 'SHIPMENT_DOCUMENTS'
+  - 'brandReturnStatus'
+  - 'brandReturnPickupStateKey'
+  - 'brandReturnRefundStateKey'
+  - 'BRAND_RETURN_STEP_DONE'
+  - 'BRAND_RETURN_DECISION_DONE'
+  - 'brandReturnNotice'
+  - 'brandReturnItemsSummary'
+  - 'brandOrderItemsSummary'
+  - 'orderRefundStatus'
+  - 'deletionRefundFacts'
+  - 'brandPortalPath'
+  - 'pendingBrandChange'
+  - 'brandChangeDialog'
+  - 'IDLE_SAVE_STATE'
+  - 'trackSave'
   - 'ALL_FULFILMENT_STATUSES'
   - 'SHIP_FLOW'
   - 'PICKUP_FLOW'
@@ -3563,6 +3578,48 @@ SHIPMENT_DOCUMENTS; // LABEL, INVOICE, MANIFEST — each with its print and down
 shipToLines(order.shipping_address); // ['Riya', '98450…', '221B Indiranagar, 2nd Stage', 'Bengaluru, Karnataka 560038', 'India'] — blanks dropped
 PICKUP_SHIPROCKET_TONE.REGISTERED; // 'done' — map it with TONE_CHIP_COLOR like a status chip
 pickupReview('PENDING'); // { key: 'mweb.brandWarehouses.reviewPending', tone: 'pending' } — an unknown status reads as pending, never approved
+```
+
+### Product Returns and Deletion Refunds in the apps — `brand-returns`
+
+The Studio's Product Returns and Deletion Refunds screens, on mWeb and native, read their words
+and chip tones from here (they were two line-for-line copies; the duplicate-code gate is why
+they live here). Labels are literal keys; an unknown status never reads blank.
+
+```ts
+brandReturnStatus('REFUNDED'); // { key: 'partners.returns.status.refunded', tone: 'done' } — unknown reads as cancelled (neutral)
+brandReturnPickupStateKey('IN_TRANSIT'); // 'partners.returns.pickupState.inTransit' — unknown or none: '…pickupState.none'
+brandReturnRefundStateKey('FAILED'); // 'partners.returns.refundState.failed'
+BRAND_RETURN_STEP_DONE.retryRefund; // 'partners.returns.refundSent' — what each one-tap step says
+BRAND_RETURN_DECISION_DONE.reject; // 'partners.returns.rejected'
+brandReturnNotice(t, 'refund', next, BRAND_RETURN_STEP_DONE.refund);
+// { tone: 'error', text: 'Refund failed: …' } when Razorpay refused (next.refund.status FAILED), else success
+brandReturnItemsSummary(t, row.items); // 'Collar × 2', 'Collar × 2 +1', or '—' — brandOrderItemsSummary uses the order words
+orderRefundStatus('RECORDED'); // { key: 'partners.orders.refundRecorded', tone: 'moving' }
+deletionRefundFacts(t, row, { formatDate, formatDateTime });
+// [{ label, value }…] request, brand, order total, refund amount and coins, cancelled and refunded
+// on (the app's own date formats), then the Razorpay reference once there is one — map each to a Fact
+```
+
+### The brand list in the apps — `brand-list-actions`
+
+```ts
+brandPortalPath({ id: 'b1' }, 'integrations'); // '/ecomm-brand/b1/edit?step=integration' — the Partner app page the apps open
+pendingBrandChange('withdraw-deletion', brand, null); // null — the request closed after the menu opened
+brandChangeDialog(t, { kind: 'pause', brand: { is_active: false } }, 'Pawsome');
+// { title, message, confirmLabel, destructive: false } — the reactivate words; delete is destructive
+```
+
+### A card's save state — `save-state`
+
+The Venue Options setup cards (mWeb `venue-setup-shared/useSetupSave`, native
+`venue-setup/useSetupSave`) hold `{ saving, saved, error }`; `trackSave` is the one way a write
+moves it, and never throws:
+
+```ts
+const [state, setState] = useState<SaveState>(IDLE_SAVE_STATE);
+await trackSave(write, setState, (e) => toErrorMessage(e, t('partners.venueSetup.saveFailed')));
+// saving → saved, or saving → { error: <the server's reason or the fallback> }
 ```
 
 ## Pod Shop returns and refunds — `pod-shop-returns`

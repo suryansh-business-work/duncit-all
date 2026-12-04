@@ -1,7 +1,7 @@
 import { useFieldArray, useWatch, type Control } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import type { BannerKitValues } from '@duncit/forms/schemas';
+import { bannerKitPhotoEntries, type BannerKitValues } from '@duncit/forms/schemas';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { MediaUploadField } from '@/components/create-pod/MediaUploadField';
@@ -80,7 +80,7 @@ export function BannerKitPhotosField(props: Readonly<Props>) {
             testID={`${testID}-suggested`}
             label={t('shell.bannerKit.useSuggested')}
             icon={<MaterialIcons name="auto-awesome" size={18} color={primary} />}
-            onPress={() => replace(suggested.slice(0, max).map((url) => ({ url, caption: '' })))}
+            onPress={() => replace(bannerKitPhotoEntries(suggested, max))}
             variant="ghost"
             size="sm"
           />

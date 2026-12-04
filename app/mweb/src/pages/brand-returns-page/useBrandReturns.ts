@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { returnDecisionNote, type ReturnDecision, type ReturnDecisionValues } from '@duncit/forms/schemas';
-import { parseApiError } from '@duncit/utils';
+import { BRAND_RETURN_DECISION_DONE, BRAND_RETURN_STEP_DONE, brandReturnNotice, parseApiError, type BrandReturnStep } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { DeskNoticeValue } from '../brand-studio-shared/DeskNotice';
 import { useDeskTable } from '../brand-studio-shared/useDeskTable';
@@ -16,7 +16,7 @@ import {
   type BrandReturn,
 } from './queries';
 
-export type ReturnStep = 'retryPickup' | 'received' | 'refund' | 'retryRefund';
+export type ReturnStep = BrandReturnStep;
 type Busy = ReturnDecision | ReturnStep;
 
 /**
@@ -38,11 +38,15 @@ export function useBrandReturns() {
   const [refund] = useMutation(REFUND_BRAND_RETURN);
   const [retryRefund] = useMutation(RETRY_BRAND_RETURN_REFUND);
 
-  const steps: Readonly<Record<ReturnStep, { send: (id: string) => Promise<BrandReturn | undefined>; done: string }>> = {
-    retryPickup: { send: async (id) => (await retryPickup({ variables: { id } })).data?.retryPodShopReturnPickup, done: 'partners.returns.pickupRetried' },
-    received: { send: async (id) => (await received({ variables: { id } })).data?.markPodShopReturnReceived, done: 'partners.returns.markedReceived' },
-    refund: { send: async (id) => (await refund({ variables: { id } })).data?.refundPodShopReturn, done: 'partners.returns.refundSent' },
-    retryRefund: { send: async (id) => (await retryRefund({ variables: { id } })).data?.retryPodShopReturnRefund, done: 'partners.returns.refundSent' },
+  const decisions: Readonly<Record<ReturnDecision, (id: string, values: ReturnDecisionValues) => Promise<BrandReturn | undefined>>> = {
+    approve: async (id, values) => (await approve({ variables: { id, note: returnDecisionNote('approve', values) } })).data?.approvePodShopReturn,
+    reject: async (id, values) => (await reject({ variables: { id, note: returnDecisionNote('reject', values) } })).data?.rejectPodShopReturn,
+  };
+  const steps: Readonly<Record<ReturnStep, (id: string) => Promise<BrandReturn | undefined>>> = {
+    retryPickup: async (id) => (await retryPickup({ variables: { id } })).data?.retryPodShopReturnPickup,
+    received: async (id) => (await received({ variables: { id } })).data?.markPodShopReturnReceived,
+    refund: async (id) => (await refund({ variables: { id } })).data?.refundPodShopReturn,
+    retryRefund: async (id) => (await retryRefund({ variables: { id } })).data?.retryPodShopReturnRefund,
   };
 
   const run = async (action: Busy, send: () => Promise<BrandReturn | undefined>, done: string) => {
@@ -52,12 +56,7 @@ export function useBrandReturns() {
       const next = await send();
       if (!next) throw new Error(t('mweb.brandOrders.actionFailed'));
       setSelected(next);
-      const refused = (action === 'refund' || action === 'retryRefund') && next.refund.status === 'FAILED';
-      setNotice(
-        refused
-          ? { tone: 'error', text: t('partners.returns.refundFailed', { vars: { error: next.refund.error ?? '' } }) }
-          : { tone: 'success', text: t(done) },
-      );
+      setNotice(brandReturnNotice(t, action, next, done));
       return true;
     } catch (err) {
       setNotice({ tone: 'error', text: parseApiError(err, t('mweb.brandOrders.actionFailed')) });
@@ -77,10 +76,7 @@ export function useBrandReturns() {
       setSelected(row);
     },
     close: () => setSelected(null),
-    decide: (decision: ReturnDecision, id: string, values: ReturnDecisionValues) =>
-      decision === 'reject'
-        ? run(decision, async () => (await reject({ variables: { id, note: returnDecisionNote(decision, values) } })).data?.rejectPodShopReturn, 'partners.returns.rejected')
-        : run(decision, async () => (await approve({ variables: { id, note: returnDecisionNote(decision, values) } })).data?.approvePodShopReturn, 'partners.returns.approved'),
-    step: (action: ReturnStep, id: string) => run(action, () => steps[action].send(id), steps[action].done),
+    decide: (decision: ReturnDecision, id: string, values: ReturnDecisionValues) => run(decision, () => decisions[decision](id, values), BRAND_RETURN_DECISION_DONE[decision]),
+    step: (action: ReturnStep, id: string) => run(action, () => steps[action](id), BRAND_RETURN_STEP_DONE[action]),
   };
 }

@@ -348,6 +348,7 @@ export {
 
 export {
   BANNER_KIT_LIMITS,
+  bannerKitPhotoEntries,
   isBrandColorEntry,
   isInstagramHandleEntry,
   makeBannerKitSchema,
@@ -733,6 +734,7 @@ export {
 export {
   DELETION_MODES,
   DELETION_REASON_MAX,
+  deletionDateHint,
   deletionDefaults,
   makeDeletionRequestSchema,
   toDeletionRequestInput,
@@ -775,6 +777,7 @@ export {
   CAPACITY_LABEL_MAX,
   CAPACITY_MAX,
   NO_OWN_OPTION_CAP,
+  addOwnEntry,
   capacityTotal,
   makeOpeningHoursSchema,
   makeOwnEntrySchema,
@@ -784,14 +787,17 @@ export {
   optionKey,
   ownEntriesOf,
   ownOptionLimitsOf,
+  ownOptionListView,
   toOpeningHoursInput,
   toVenueTypeCapacityInput,
+  toggleOption,
   venueTypeCapacityValues,
   type CapacityItemValues,
   type OpeningHoursSource,
   type OpeningHoursValues,
   type OwnEntryValues,
   type OwnOptionLimits,
+  type OwnOptionListView,
   type VenueTypeCapacityValues,
 } from './venue-setup';
 export {

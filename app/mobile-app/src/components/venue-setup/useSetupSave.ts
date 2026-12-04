@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IDLE_SAVE_STATE, trackSave, type SaveState } from '@duncit/utils';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { toErrorMessage } from '@/utils/errors';
@@ -10,23 +11,8 @@ import { toErrorMessage } from '@/utils/errors';
  */
 export function useSetupSave() {
   const { t } = useTranslation();
-  const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const run = async (write: () => Promise<void>) => {
-    setSaving(true);
-    setSaved(false);
-    setError(null);
-    try {
-      await write();
-      setSaved(true);
-    } catch (e) {
-      setError(toErrorMessage(e, t('partners.venueSetup.saveFailed')));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return { saving, saved, error, run };
+  const [state, setState] = useState<SaveState>(IDLE_SAVE_STATE);
+  const run = (write: () => Promise<void>) =>
+    trackSave(write, setState, (e) => toErrorMessage(e, t('partners.venueSetup.saveFailed')));
+  return { ...state, run };
 }

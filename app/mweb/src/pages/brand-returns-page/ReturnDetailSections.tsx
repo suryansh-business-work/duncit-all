@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import { Alert, Box, Stack, Typography } from '@mui/material';
-import { formatMoney } from '@duncit/utils';
+import { brandReturnPickupStateKey, brandReturnRefundStateKey, brandReturnStatus, formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useDateFormat } from '../../utils/dateFormat';
 import Fact from '../brand-studio-shared/Fact';
 import type { BrandReturn } from './queries';
-import { pickupStateKey, refundStateKey, returnStatus } from './return-labels';
 
 function DetailSection({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
   return (
@@ -42,7 +41,7 @@ export default function ReturnDetailSections({ row }: Readonly<{ row: BrandRetur
         <Line label={t('partners.returns.decisionNote')} value={row.decision_note} />
       </DetailSection>
       <DetailSection title={t('partners.returns.pickupHeading')}>
-        <Line label={t('shell.common.status')} value={t(pickupStateKey(pickup.status))} />
+        <Line label={t('shell.common.status')} value={t(brandReturnPickupStateKey(pickup.status))} />
         <Line label={t('partners.returns.awb')} value={pickup.awb} />
         <Line label={t('partners.returns.courier')} value={pickup.courier_name} />
         <Line label={t('partners.returns.tracking')} value={pickup.tracking_status} />
@@ -51,7 +50,7 @@ export default function ReturnDetailSections({ row }: Readonly<{ row: BrandRetur
         )}
       </DetailSection>
       <DetailSection title={t('partners.returns.refundHeading')}>
-        <Line label={t('shell.common.status')} value={t(refundStateKey(refund.status))} />
+        <Line label={t('shell.common.status')} value={t(brandReturnRefundStateKey(refund.status))} />
         {refund.status !== 'NONE' && <Line label={t('partners.returns.refundAmount')} value={formatMoney(refund.amount, { decimals: 2 })} />}
         {refund.coins > 0 && <Line label={t('partners.returns.refundCoins')} value={refund.coins} />}
         {refund.status === 'FAILED' && refund.error && <Alert severity="error" data-testid="brand-return-refund-error">{refund.error}</Alert>}
@@ -59,7 +58,7 @@ export default function ReturnDetailSections({ row }: Readonly<{ row: BrandRetur
       <DetailSection title={t('partners.returns.historyHeading')}>
         {row.events.map((event) => (
           <Box key={`${event.status}-${event.at}`}>
-            <Typography variant="body2">{t(returnStatus(event.status).key)} · {formatDateTime(event.at)}</Typography>
+            <Typography variant="body2">{t(brandReturnStatus(event.status).key)} · {formatDateTime(event.at)}</Typography>
             {(event.note || event.by) && (
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>{[event.note, event.by].filter(Boolean).join(' — ')}</Typography>
             )}

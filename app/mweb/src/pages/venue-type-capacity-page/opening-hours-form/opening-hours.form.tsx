@@ -1,10 +1,9 @@
 import { useMemo } from 'react';
 import { useMutation } from '@apollo/client/react';
-import { Controller, useForm, type Control, type Resolver } from 'react-hook-form';
+import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { format, isValid, parse } from 'date-fns';
 import { Card, CardContent, Chip, Stack, Typography } from '@mui/material';
-import { TimePicker } from '@mui/x-date-pickers/TimePicker';
+import { TimeOfDayField } from '@duncit/availability-calendar';
 import { fireAndForget, logs } from '@duncit/logs';
 import { weekdayLabels } from '@duncit/slots';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -19,41 +18,6 @@ import {
   type OpeningHoursSource,
   type OpeningHoursValues,
 } from './opening-hours.types';
-
-/** The wire format of a time of day (`operating_hours.open|close`), not a display format. */
-const CLOCK = 'HH:mm';
-
-interface TimeProps {
-  control: Control<OpeningHoursValues>;
-  name: 'open' | 'close';
-  label: string;
-}
-
-/** An 'HH:mm' form value on the MUI X time picker, shown in the admin's clock format. */
-function TimeOfDayField({ control, name, label }: Readonly<TimeProps>) {
-  return (
-    <Controller
-      control={control}
-      name={name}
-      render={({ field, fieldState }) => (
-        <TimePicker
-          label={label}
-          value={parse(field.value, CLOCK, new Date())}
-          onChange={(next) => field.onChange(next && isValid(next) ? format(next, CLOCK) : '')}
-          slotProps={{
-            textField: {
-              size: 'small',
-              fullWidth: true,
-              error: !!fieldState.error,
-              helperText: fieldState.error?.message ?? ' ',
-              ...({ 'data-testid': `opening-hours-${name}` } as object),
-            },
-          }}
-        />
-      )}
-    />
-  );
-}
 
 interface Props {
   venueId: string;
@@ -100,8 +64,8 @@ export default function OpeningHoursForm({ venueId, settings, onSaved }: Readonl
               </Typography>
             </Stack>
             <Stack direction="row" spacing={1.5}>
-              <TimeOfDayField control={form.control} name="open" label={t('partners.venueSetup.opensAt')} />
-              <TimeOfDayField control={form.control} name="close" label={t('partners.venueSetup.closesAt')} />
+              <TimeOfDayField control={form.control} name="open" label={t('partners.venueSetup.opensAt')} testId="opening-hours-open" />
+              <TimeOfDayField control={form.control} name="close" label={t('partners.venueSetup.closesAt')} testId="opening-hours-close" />
             </Stack>
             <Controller
               control={form.control}

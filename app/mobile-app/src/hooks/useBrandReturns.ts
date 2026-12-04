@@ -5,6 +5,12 @@ import {
   type ReturnDecision,
   type ReturnDecisionValues,
 } from '@duncit/forms/schemas';
+import {
+  BRAND_RETURN_DECISION_DONE,
+  BRAND_RETURN_STEP_DONE,
+  brandReturnNotice,
+  type BrandReturnStep,
+} from '@duncit/utils';
 
 import type { DeskNoticeValue } from '@/components/brand-studio/DeskNotice';
 import type { TableQueryInput } from '@/generated/graphql/graphql';
@@ -25,35 +31,43 @@ import { toErrorMessage } from '@/utils/errors';
 export type BrandReturn = ResultOf<
   typeof BrandReturnsTableDocument
 >['podShopReturnsTable']['rows'][number];
-export type ReturnStep = 'retryPickup' | 'received' | 'refund' | 'retryRefund';
+export type ReturnStep = BrandReturnStep;
 
-/** Each one-tap step: its mutation (answering with the return) and what success says. */
-const STEPS: Readonly<
-  Record<ReturnStep, { send: (id: string) => Promise<BrandReturn>; done: string }>
+/** Each one-tap step's mutation, answering with the return. */
+const STEPS: Readonly<Record<ReturnStep, (id: string) => Promise<BrandReturn>>> = {
+  retryPickup: async (id) =>
+    (await graphqlRequest(RetryBrandReturnPickupDocument, { id }, { auth: true }))
+      .retryPodShopReturnPickup,
+  received: async (id) =>
+    (await graphqlRequest(MarkBrandReturnReceivedDocument, { id }, { auth: true }))
+      .markPodShopReturnReceived,
+  refund: async (id) =>
+    (await graphqlRequest(RefundBrandReturnDocument, { id }, { auth: true })).refundPodShopReturn,
+  retryRefund: async (id) =>
+    (await graphqlRequest(RetryBrandReturnRefundDocument, { id }, { auth: true }))
+      .retryPodShopReturnRefund,
+};
+
+/** Each decision's mutation, with the note the partner typed (a rejection always has one). */
+const DECISIONS: Readonly<
+  Record<ReturnDecision, (id: string, values: ReturnDecisionValues) => Promise<BrandReturn>>
 > = {
-  retryPickup: {
-    send: async (id) =>
-      (await graphqlRequest(RetryBrandReturnPickupDocument, { id }, { auth: true }))
-        .retryPodShopReturnPickup,
-    done: 'partners.returns.pickupRetried',
-  },
-  received: {
-    send: async (id) =>
-      (await graphqlRequest(MarkBrandReturnReceivedDocument, { id }, { auth: true }))
-        .markPodShopReturnReceived,
-    done: 'partners.returns.markedReceived',
-  },
-  refund: {
-    send: async (id) =>
-      (await graphqlRequest(RefundBrandReturnDocument, { id }, { auth: true })).refundPodShopReturn,
-    done: 'partners.returns.refundSent',
-  },
-  retryRefund: {
-    send: async (id) =>
-      (await graphqlRequest(RetryBrandReturnRefundDocument, { id }, { auth: true }))
-        .retryPodShopReturnRefund,
-    done: 'partners.returns.refundSent',
-  },
+  approve: async (id, values) =>
+    (
+      await graphqlRequest(
+        ApproveBrandReturnDocument,
+        { id, note: returnDecisionNote('approve', values) },
+        { auth: true },
+      )
+    ).approvePodShopReturn,
+  reject: async (id, values) =>
+    (
+      await graphqlRequest(
+        RejectBrandReturnDocument,
+        { id, note: returnDecisionNote('reject', values) },
+        { auth: true },
+      )
+    ).rejectPodShopReturn,
 };
 
 /**
@@ -77,6 +91,12 @@ export function useBrandReturns() {
   const [busy, setBusy] = useState<ReturnDecision | ReturnStep | null>(null);
   const [notice, setNotice] = useState<DeskNoticeValue | null>(null);
 
+  /** Opens a return in the sheet, clearing the last notice. */
+  const open = (row: BrandReturn) => {
+    setNotice(null);
+    setSelected(row);
+  };
+
   /** Runs one action; true when the server took it. */
   const run = async (
     action: ReturnDecision | ReturnStep,
@@ -89,17 +109,7 @@ export function useBrandReturns() {
       const next = await send();
       table.replaceRow((row) => row.id === next.id, next);
       setSelected(next);
-      // Razorpay can refuse a refund without the mutation failing — the return then carries the error.
-      const refused =
-        (action === 'refund' || action === 'retryRefund') && next.refund.status === 'FAILED';
-      setNotice(
-        refused
-          ? {
-              tone: 'error',
-              text: t('partners.returns.refundFailed', { vars: { error: next.refund.error } }),
-            }
-          : { tone: 'success', text: t(done) },
-      );
+      setNotice(brandReturnNotice(t, action, next, done));
       return true;
     } catch (err) {
       setNotice({ tone: 'error', text: toErrorMessage(err, t('mweb.brandOrders.actionFailed')) });
@@ -114,40 +124,11 @@ export function useBrandReturns() {
     selected,
     busy,
     notice,
-    open: (row: BrandReturn) => {
-      setNotice(null);
-      setSelected(row);
-    },
+    open,
     close: () => setSelected(null),
     decide: (decision: ReturnDecision, id: string, values: ReturnDecisionValues) =>
-      decision === 'reject'
-        ? run(
-            decision,
-            async () =>
-              (
-                await graphqlRequest(
-                  RejectBrandReturnDocument,
-                  { id, note: returnDecisionNote(decision, values) },
-                  { auth: true },
-                )
-              ).rejectPodShopReturn,
-            'partners.returns.rejected',
-          )
-        : run(
-            decision,
-            async () =>
-              (
-                await graphqlRequest(
-                  ApproveBrandReturnDocument,
-                  { id, note: returnDecisionNote(decision, values) },
-                  { auth: true },
-                )
-              ).approvePodShopReturn,
-            'partners.returns.approved',
-          ),
-    step: (action: ReturnStep, id: string) => {
-      const { send, done } = STEPS[action];
-      return run(action, () => send(id), done);
-    },
+      run(decision, () => DECISIONS[decision](id, values), BRAND_RETURN_DECISION_DONE[decision]),
+    step: (action: ReturnStep, id: string) =>
+      run(action, () => STEPS[action](id), BRAND_RETURN_STEP_DONE[action]),
   };
 }

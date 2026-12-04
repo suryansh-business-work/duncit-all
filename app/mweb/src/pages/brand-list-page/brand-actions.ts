@@ -1,4 +1,4 @@
-import { brandShippingReady } from '@duncit/utils';
+import { brandShippingReady, type PendingBrandChange as SharedPendingBrandChange } from '@duncit/utils';
 import type { BrandListRow, DeletionRequestRow } from './queries';
 
 export type BrandActionKey =
@@ -61,25 +61,8 @@ export function brandActionItems(brand: BrandListRow, request: DeletionRequestRo
   return items;
 }
 
-/** The Partner app pages mWeb does not draw — the setup wizard, a brand's products and its settings. */
-export const brandPortalPath = (brand: Pick<BrandListRow, 'id'>, key: 'setup' | 'integrations' | 'products' | 'settings') => {
-  const base = `/ecomm-brand/${brand.id}`;
-  if (key === 'setup') return `${base}/edit`;
-  if (key === 'integrations') return `${base}/edit?step=integration`;
-  return `${base}/${key}`;
-};
+/** The Partner app pages mWeb does not draw, and the change a menu pick waits on — shared with native. */
+export { brandPortalPath, pendingBrandChange as pendingChange } from '@duncit/utils';
 
 /** The change waiting for the partner's yes. */
-export type PendingBrandChange =
-  | { kind: 'pause' | 'delete'; brand: BrandListRow }
-  | { kind: 'withdraw'; brand: BrandListRow; request: DeletionRequestRow };
-
-/** The confirmation a menu pick asks for; none when the request closed after the menu opened. */
-export function pendingChange(
-  key: 'pause' | 'delete' | 'withdraw-deletion',
-  brand: BrandListRow,
-  request: DeletionRequestRow | null,
-): PendingBrandChange | null {
-  if (key !== 'withdraw-deletion') return { kind: key, brand };
-  return request ? { kind: 'withdraw', brand, request } : null;
-}
+export type PendingBrandChange = SharedPendingBrandChange<BrandListRow, DeletionRequestRow>;

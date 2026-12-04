@@ -1,6 +1,9 @@
 import type { ComponentProps } from 'react';
 import type { MaterialIcons } from '@expo/vector-icons';
-import { brandShippingReady } from '@duncit/utils';
+import {
+  brandShippingReady,
+  type PendingBrandChange as SharedPendingBrandChange,
+} from '@duncit/utils';
 
 import { EcommBrandStatus } from '@/generated/graphql/graphql';
 import type { DeletionRequestRow } from '@/hooks/useBrandDeletionRequests';
@@ -91,34 +94,8 @@ export function brandActionItems(
   return items;
 }
 
-/**
- * The Partner app pages the app does not draw yet — the setup wizard, a
- * brand's products and its settings — by their portal path.
- */
-export const brandPortalPath = (
-  brand: Pick<BrandListRow, 'id'>,
-  key: 'setup' | 'integrations' | 'products' | 'settings',
-) => {
-  const base = `/ecomm-brand/${brand.id}`;
-  if (key === 'setup') return `${base}/edit`;
-  if (key === 'integrations') return `${base}/edit?step=integration`;
-  return `${base}/${key}`;
-};
+/** The Partner app pages the app does not draw yet — shared with mWeb. */
+export { brandPortalPath, pendingBrandChange as pendingChange } from '@duncit/utils';
 
 /** The change waiting for the partner's yes. */
-export type PendingBrandChange =
-  | { kind: 'pause' | 'delete'; brand: BrandListRow }
-  | { kind: 'withdraw'; brand: BrandListRow; request: DeletionRequestRow };
-
-/**
- * The confirmation a menu pick asks for. Withdrawing needs the open request;
- * none when it closed after the menu opened.
- */
-export function pendingChange(
-  key: 'pause' | 'delete' | 'withdraw-deletion',
-  brand: BrandListRow,
-  request: DeletionRequestRow | null,
-): PendingBrandChange | null {
-  if (key !== 'withdraw-deletion') return { kind: key, brand };
-  return request ? { kind: 'withdraw', brand, request } : null;
-}
+export type PendingBrandChange = SharedPendingBrandChange<BrandListRow, DeletionRequestRow>;

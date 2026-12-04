@@ -7,6 +7,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import {
   DELETION_MODES,
   DELETION_REASON_MAX,
+  deletionDateHint,
   makeDeletionRequestSchema,
   type DeletionRequestValues,
 } from '@duncit/forms/schemas';
@@ -131,9 +132,7 @@ export function DeletionRequestForm({
               value={field.value ? parseISO(field.value) : null}
               onChange={(day) => field.onChange(format(day, DAY))}
               minDateTime={parseISO(earliest)}
-              hint={t('partners.deletionRequest.dateHint', {
-                vars: { earliest: formatDate(earliest), latest: formatDate(latest) },
-              })}
+              hint={deletionDateHint(t, { earliest, latest }, formatDate)}
               testID="deletion-request-date"
             />
             {fieldState.error ? (

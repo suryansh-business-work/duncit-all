@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { Controller, useController, useForm, type Control, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { parseISO } from 'date-fns';
 import { Alert, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { DELETION_MODES, DELETION_REASON_MAX, makeDeletionRequestSchema } from '@duncit/forms/schemas';
+import { DELETION_MODES, DELETION_REASON_MAX, deletionDateHint, makeDeletionRequestSchema } from '@duncit/forms/schemas';
 import DateField from '../../../../components/DateField';
 import RhfTextField from '../../../../forms/components/RhfTextField';
 import { fallbackT, type Translate } from '../../../../i18n/fallback';
@@ -21,13 +21,38 @@ const MODE_COPY = {
 export const makeDeletionRequestFormSchema = (earliest: string, latest: string, t: Translate = fallbackT) =>
   makeDeletionRequestSchema(t, earliest, latest);
 
+interface DateProps {
+  control: Control<DeletionRequestFormValues, unknown, DeletionRequestFormValues>;
+  earliest: string;
+  latest: string;
+}
+
+/** The deletion day, inside the window the server allows. */
+function DeletionDateField({ control, earliest, latest }: Readonly<DateProps>) {
+  const { t } = useTranslation();
+  const { formatDate } = useDateFormat();
+  const { field, fieldState } = useController({ control, name: 'scheduled_for' });
+  return (
+    <DateField
+      label={t('partners.deletionRequest.dateLabel')}
+      value={field.value}
+      onChange={field.onChange}
+      onBlur={field.onBlur}
+      minDate={parseISO(earliest)}
+      maxDate={parseISO(latest)}
+      required
+      error={Boolean(fieldState.error)}
+      helperText={fieldState.error?.message ?? deletionDateHint(t, { earliest, latest }, formatDate)}
+    />
+  );
+}
+
 /**
  * Delete a live brand: what happens to running orders, the day, and a reason
  * for the Products team (React Hook Form + Zod). Native twin: DeletionRequestForm.
  */
 export default function DeletionRequestForm({ earliest, latest, defaultValues, busy, apiError, onSubmit, onCancel }: Readonly<DeletionRequestFormProps>) {
   const { t } = useTranslation();
-  const { formatDate } = useDateFormat();
   const schema = useMemo(() => makeDeletionRequestFormSchema(earliest, latest, t), [t, earliest, latest]);
   const { control, handleSubmit } = useForm<DeletionRequestFormValues, unknown, DeletionRequestFormValues>({
     defaultValues,
@@ -63,26 +88,7 @@ export default function DeletionRequestForm({ earliest, latest, defaultValues, b
           </FormControl>
         )}
       />
-      <Controller
-        control={control}
-        name="scheduled_for"
-        render={({ field, fieldState }) => (
-          <DateField
-            label={t('partners.deletionRequest.dateLabel')}
-            value={field.value}
-            onChange={field.onChange}
-            onBlur={field.onBlur}
-            minDate={parseISO(earliest)}
-            maxDate={parseISO(latest)}
-            required
-            error={Boolean(fieldState.error)}
-            helperText={
-              fieldState.error?.message ??
-              t('partners.deletionRequest.dateHint', { vars: { earliest: formatDate(earliest), latest: formatDate(latest) } })
-            }
-          />
-        )}
-      />
+      <DeletionDateField control={control} earliest={earliest} latest={latest} />
       <RhfTextField
         control={control}
         name="reason"

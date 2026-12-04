@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   BANNER_KIT_LIMITS,
+  bannerKitPhotoEntries,
   isBrandColorEntry,
   isInstagramHandleEntry,
   makeBannerKitSchema,
@@ -65,6 +66,23 @@ describe('isInstagramHandleEntry / isBrandColorEntry', () => {
     expect(isBrandColorEntry('#abc')).toBe(false);
     expect(isBrandColorEntry('red')).toBe(false);
     expect(isBrandColorEntry('#12345g')).toBe(false);
+  });
+});
+
+describe('bannerKitPhotoEntries', () => {
+  it('turns picked urls into uncaptioned photos, in order', () => {
+    expect(bannerKitPhotoEntries(['https://cdn/a.jpg', 'https://cdn/b.jpg'], 5)).toEqual([
+      { url: 'https://cdn/a.jpg', caption: '' },
+      { url: 'https://cdn/b.jpg', caption: '' },
+    ]);
+  });
+
+  it('keeps only as many as the list has room for', () => {
+    expect(bannerKitPhotoEntries(['https://cdn/a.jpg', 'https://cdn/b.jpg', 'https://cdn/c.jpg'], 2)).toEqual([
+      { url: 'https://cdn/a.jpg', caption: '' },
+      { url: 'https://cdn/b.jpg', caption: '' },
+    ]);
+    expect(bannerKitPhotoEntries(['https://cdn/a.jpg'], 0)).toEqual([]);
   });
 });
 

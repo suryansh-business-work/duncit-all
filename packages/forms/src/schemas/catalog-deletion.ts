@@ -33,6 +33,16 @@ export const makeDeletionRequestSchema = (t: Translate, earliest: string, latest
     reason: z.string().trim().max(DELETION_REASON_MAX, t('partners.deletionRequest.reasonTooLong')),
   });
 
+/** The date field's hint: the window the server allows, in the app's own date format. */
+export const deletionDateHint = (
+  t: Translate,
+  window: { earliest: string; latest: string },
+  formatDate: (day: string) => string,
+): string =>
+  t('partners.deletionRequest.dateHint', {
+    vars: { earliest: formatDate(window.earliest), latest: formatDate(window.latest) },
+  });
+
 /** The form opens on the gentler choice and the first day allowed. */
 export const deletionDefaults = (window: { earliest: string }): DeletionRequestValues => ({
   mode: 'WAIT_FOR_ORDERS',

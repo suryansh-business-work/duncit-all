@@ -11,6 +11,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 const captured = vi.hoisted(() => ({ options: null as unknown }));
 const stubs = vi.hoisted(() => ({
   EventRequestsPage: () => null,
+  StudioOptionFlagsPage: () => null,
   HostDetailsPage: () => null,
   HostRecordPage: () => null,
   HostEditorPage: () => null,
@@ -27,7 +28,10 @@ vi.mock('@duncit/entity-consoles', () => ({
   HOSTS_SPEC: { key: 'hosts-spec' },
 }));
 vi.mock('@duncit/logs', () => ({ logs: { portal: { hosts: 'hosts-logs' } } }));
-vi.mock('@duncit/shell', () => ({ EventRequestsPage: stubs.EventRequestsPage }));
+vi.mock('@duncit/shell', () => ({
+  EventRequestsPage: stubs.EventRequestsPage,
+  StudioOptionFlagsPage: stubs.StudioOptionFlagsPage,
+}));
 vi.mock('../../src/config/app-config', () => ({ appConfig: { key: 'hosts' } }));
 vi.mock('../../src/HostRecordPage', () => ({ default: stubs.HostRecordPage }));
 
@@ -62,10 +66,11 @@ beforeAll(async () => {
 });
 
 describe('Hosts console mount', () => {
-  it('lists Hosts first, then Event Requests, each with a localization key', () => {
+  it('lists Hosts first, then Event Requests and Studio Options, each with a localization key', () => {
     expect(options.console.nav).toEqual([
       { label: 'Hosts', labelKey: 'shell.nav.hosts', to: '/hosts', icon: 'people' },
       { label: 'Event Requests', labelKey: 'shell.nav.eventRequests', to: '/event-requests', icon: 'calendar' },
+      { label: 'Studio Options', labelKey: 'shell.nav.studioOptions', to: '/studio-options', icon: 'tune' },
     ]);
   });
 
@@ -88,12 +93,21 @@ describe('Hosts console mount', () => {
     expect(route?.[1].guarded.type).toBe(stubs.HostRecordPage);
   });
 
+  it('opens Studio Options as the shared flags page for the Host Studio only', () => {
+    const route = routesOf(options).find(([path]) => path === '/studio-options');
+    const page = route?.[1].guarded;
+
+    expect(page?.type).toBe(stubs.StudioOptionFlagsPage);
+    expect(page?.props).toEqual({ studio: 'HOST' });
+  });
+
   it('keeps every route behind the sign-in gate', () => {
     const routes = routesOf(options);
     expect(routes.map(([path]) => path)).toEqual([
       '/hosts/new',
       '/hosts',
       '/event-requests',
+      '/studio-options',
       '/hosts/:hostId',
       '/hosts/:hostId/edit',
     ]);

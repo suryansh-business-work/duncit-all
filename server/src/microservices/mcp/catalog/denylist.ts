@@ -1,3 +1,4 @@
+import { APP_PERSON_ONLY, PAYMENT_SHEET_REASON } from './connector-shared';
 import { wordsOf } from './naming';
 
 /**
@@ -170,6 +171,8 @@ const DENIED_PAIRS: ReadonlyArray<readonly [string, string, string]> = [
 export function deniedReason(fieldName: string): string | null {
   const named = DENIED_FIELDS.get(fieldName);
   if (named) return named;
+  // A checkout the member app keeps for the person: no connector gets it.
+  if (APP_PERSON_ONLY.get(`MUTATION:${fieldName}`) === PAYMENT_SHEET_REASON) return PAYMENT_SHEET_REASON;
   const words = wordsOf(fieldName);
   for (const word of words) {
     const reason = DENIED_WORDS.get(word);

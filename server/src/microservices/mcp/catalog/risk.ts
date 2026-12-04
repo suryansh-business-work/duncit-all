@@ -378,6 +378,21 @@ const CONFIRM_FIELDS = new Set([
   'setEcommBrandActive',
   // How long every later deletion request keeps an account before it is erased.
   'updateAccountDeletionSettings',
+  // Pod challenges: moving a challenge on, publishing its result and messaging
+  // its people all happen live in front of everyone in the pod (the apps ask too).
+  'transitionPodChallenge',
+  'publishPodChallengeResult',
+  'sendPodChallengeNotice',
+  // A buyer's claim that money left their bank opens a refund case in Finance.
+  'submitPaymentDeductionClaim',
+  // Switching every message type at once can subscribe a member who opted out again.
+  'setAllMyMailPreferences',
+  'setAllMyWhatsappPreferences',
+  // Siblings of approve, adjustHealth and setVenueActive: an approval turned down,
+  // a person's standing edited, and a host shown or hidden for everyone.
+  'denyRequest',
+  'editAdjustment',
+  'setHostActive',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */

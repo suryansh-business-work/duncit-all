@@ -83,6 +83,28 @@ describe('needsConfirmation', () => {
   });
 });
 
+describe('the 8084a0c73 review siblings', () => {
+  it.each([
+    'transitionPodChallenge',
+    'publishPodChallengeResult',
+    'sendPodChallengeNotice',
+    'submitPaymentDeductionClaim',
+    'setAllMyMailPreferences',
+    'setAllMyWhatsappPreferences',
+    'denyRequest',
+    'editAdjustment',
+    'setHostActive',
+  ])('asks a person before %s runs', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it('still lets one message type be switched, and a challenge entry be sent, without asking', () => {
+    expect(needsConfirmation('MUTATION', 'setMyMailPreference')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'setMyWhatsappPreference')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'submitPodChallengeEntry')).toBe(false);
+  });
+});
+
 describe('commission offers', () => {
   it.each(['setCommissionOfferStatus', 'addCommissionOfferMembers', 'resendCommissionOfferMessages'])(
     '%s messages real people, so it waits for a yes and is flagged as reaching outside',

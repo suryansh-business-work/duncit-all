@@ -577,6 +577,13 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
 ]);
 
 /**
+ * Why paying is never an MCP tool on any connector: the denylist refuses every
+ * operation filed under this reason, so a staff connector (Finance, Loyalty,
+ * Admin) cannot reach a checkout the member app keeps for the person.
+ */
+export const PAYMENT_SHEET_REASON = 'paying happens in the app’s own payment sheet';
+
+/**
  * What the member apps send that their connector is not lent, with why: an
  * agent must not do it, or it is the app's own plumbing and would only fill the
  * list. Read by portal-parity.unit.test.ts beside the operations themselves.
@@ -585,7 +592,7 @@ export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
   (
     [
       [
-        'paying happens in the app’s own payment sheet',
+        PAYMENT_SHEET_REASON,
         [
           'MUTATION:createRazorpayGiftCardOrder',
           'MUTATION:createRazorpayOrder',

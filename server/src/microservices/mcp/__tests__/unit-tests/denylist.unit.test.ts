@@ -55,6 +55,25 @@ describe('deniedReason — fields named one by one', () => {
     expect(deniedReason('portalSecurityExceptionsTable')).toBeNull();
   });
 
+  it.each([
+    'createRazorpayOrder',
+    'createRazorpayGiftCardOrder',
+    'createRazorpayProductOrder',
+    'verifyRazorpayPayment',
+    'dummyCheckout',
+    'dummyGiftCardCheckout',
+    'dummyProductCheckout',
+    'reportPaymentFailure',
+  ])('keeps the member checkout %s off every connector, staff ones included', (field) => {
+    expect(deniedReason(field)).toBe('paying happens in the app’s own payment sheet');
+  });
+
+  it('leaves the other person-only app operations to their own rules, and payment reads exposed', () => {
+    expect(deniedReason('redeemGiftCard')).toBeNull();
+    expect(deniedReason('submitAccountDeletionRequest')).toBeNull();
+    expect(deniedReason('paymentsTable')).toBeNull();
+  });
+
   it('matches a named field exactly, not by prefix or case', () => {
     expect(deniedReason('staffCallIceServersCount')).toBeNull();
     expect(deniedReason('StaffCallIceServers')).toBeNull();

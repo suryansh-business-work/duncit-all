@@ -277,7 +277,7 @@ describe('the member apps', () => {
       null,
     ]);
     expect(refusals(['MUTATION:createRazorpayOrder', 'MUTATION:redeemGiftCard', 'MUTATION:setCommissionOfferStatus']).map(([, refusal]) => refusal)).toEqual([
-      'NO_PORTAL_ACCESS',
+      'no tool',
       'NO_PORTAL_ACCESS',
       'NO_PORTAL_ACCESS',
     ]);

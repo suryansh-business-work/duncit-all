@@ -174,7 +174,7 @@ describe('HappeningNearbySection', () => {
 });
 
 describe('HomeHero', () => {
-  it('shows the app name and tagline over the selected city photo, with the bell, avatar and city pill', () => {
+  it('shows the tagline as a large headline, with no logo or name, over the selected city photo, with the bell, avatar and city pill', () => {
     brandingWith({
       app_name: 'Duncit',
       home_header_tagline: 'Digitally Uniting Community In Town',
@@ -186,10 +186,10 @@ describe('HomeHero', () => {
     });
     const onOpenLocation = jest.fn();
     renderWithProviders(<HomeHero onOpenLocation={onOpenLocation} />);
-    expect(screen.getByRole('heading', { name: 'Duncit' })).toBeOnTheScreen();
-    expect(screen.getByTestId('home-hero-tagline')).toHaveTextContent(
-      'Digitally Uniting Community In Town',
+    expect(screen.getByRole('heading', { name: 'Digitally Uniting Community In Town' })).toBe(
+      screen.getByTestId('home-hero-tagline'),
     );
+    expect(screen.queryByText('Duncit')).toBeNull();
     expect(
       screen.getByTestId('home-hero-photo', { includeHiddenElements: true }),
     ).toBeOnTheScreen();
@@ -199,20 +199,18 @@ describe('HomeHero', () => {
     expect(onOpenLocation).toHaveBeenCalledTimes(1);
   });
 
-  it('draws the admin mobile logo, named for the screen reader, in place of the name', () => {
+  it('draws no logo even when Branding sets one, and no headline without a tagline', () => {
     brandingWith({ app_name: 'Duncit', mobile_logo_url: 'https://ik.imagekit.io/d/logo.png' });
     renderWithProviders(<HomeHero onOpenLocation={jest.fn()} />);
-    expect(screen.getByTestId('home-hero-logo').props.accessibilityLabel).toBe('Duncit');
-    expect(screen.queryByTestId('home-hero-brand')).toBeNull();
     expect(screen.queryByTestId('home-hero-tagline')).toBeNull();
+    expect(screen.queryByText('Duncit')).toBeNull();
     expect(screen.queryByTestId('home-hero-photo', { includeHiddenElements: true })).toBeNull();
   });
 
-  it('draws no brand at all before branding has loaded', () => {
+  it('draws no headline before branding has loaded', () => {
     branding.mockReturnValue({ data: undefined } as unknown as ReturnType<typeof useBranding>);
     renderWithProviders(<HomeHero onOpenLocation={jest.fn()} />);
-    expect(screen.queryByTestId('home-hero-brand')).toBeNull();
-    expect(screen.queryByTestId('home-hero-logo')).toBeNull();
+    expect(screen.queryByTestId('home-hero-tagline')).toBeNull();
   });
 });
 

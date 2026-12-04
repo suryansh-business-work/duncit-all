@@ -12,7 +12,7 @@ vi.mock('react-router', async () => {
   return { ...actual, useNavigate: () => navigateMock };
 });
 
-function renderBrand(props: { logoUrl?: string | null; appName?: string | null; tagline?: string | null } = {}) {
+function renderBrand(props: { tagline?: string | null } = {}) {
   return render(
     <MemoryRouter>
       <HeaderBrand {...props} />
@@ -29,30 +29,19 @@ afterEach(() => {
 });
 
 describe('HeaderBrand', () => {
-  it('draws the wordmark named for a screen reader, with the tagline under it', () => {
-    renderBrand({ appName: 'Acme', tagline: '  It All Starts Here!  ' });
-    expect(screen.getByRole('img', { name: 'Acme' })).toBe(screen.getByTestId('header-brand-wordmark'));
-    expect(screen.getByTestId('header-brand-tagline')).toHaveTextContent(/^It All Starts Here!$/);
+  it("shows the tagline as Home's large headline, with no logo, named by its own words", () => {
+    renderBrand({ tagline: '  It All Starts Here!  ' });
+    const headline = screen.getByRole('button', { name: 'It All Starts Here!' });
+    expect(headline).toBe(screen.getByTestId('header-brand-tagline'));
+    // A real button (Enter and Space work natively) inside the page's one h1.
+    expect(headline.tagName).toBe('BUTTON');
+    expect(screen.getByRole('heading', { level: 1 })).toContainElement(headline);
+    expect(screen.queryByRole('img')).toBeNull();
   });
 
-  it("shows the admin's logo when Branding sets one, named for a screen reader, instead of the wordmark", () => {
-    renderBrand({ logoUrl: ' https://ik.imagekit.io/d/wordmark.png ', appName: 'Acme' });
-    const logo = screen.getByRole('img', { name: 'Acme' });
-    expect(logo).toBe(screen.getByTestId('header-brand-logo'));
-    expect(logo).toHaveAttribute('src', 'https://ik.imagekit.io/d/wordmark.png');
-    expect(screen.queryByTestId('header-brand-wordmark')).toBeNull();
-  });
-
-  it('keeps the bundled wordmark when the admin logo is blank', () => {
-    renderBrand({ logoUrl: '   ', appName: 'Acme' });
-    expect(screen.getByTestId('header-brand-wordmark')).toBeInTheDocument();
-    expect(screen.queryByTestId('header-brand-logo')).toBeNull();
-  });
-
-  it('names the wordmark Duncit and shows no tagline line when neither is set', () => {
-    renderBrand({ appName: '  ', tagline: '   ' });
-    expect(screen.getByRole('img', { name: 'Duncit' })).toBeInTheDocument();
-    expect(screen.queryByTestId('header-brand-tagline')).toBeNull();
+  it('draws nothing when Branding has no tagline', () => {
+    const { container } = renderBrand({ tagline: '   ' });
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('navigates home and scrolls to top on click', () => {
@@ -62,8 +51,8 @@ describe('HeaderBrand', () => {
     (el as unknown as { scrollTo: typeof scrollSpy }).scrollTo = scrollSpy;
     document.body.appendChild(el);
 
-    renderBrand({ appName: 'Acme' });
-    fireEvent.click(screen.getByRole('button', { name: 'Go to home and refresh' }));
+    renderBrand({ tagline: 'It All Starts Here!' });
+    fireEvent.click(screen.getByRole('button', { name: 'It All Starts Here!' }));
 
     expect(navigateMock).toHaveBeenCalledWith('/');
     expect(scrollSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'smooth' });
@@ -72,8 +61,8 @@ describe('HeaderBrand', () => {
 
   it('falls back to window.scrollTo when there is no main-scroll element', () => {
     const scrollSpy = vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => {});
-    renderBrand({ appName: 'Acme' });
-    fireEvent.click(screen.getByRole('button', { name: 'Go to home and refresh' }));
+    renderBrand({ tagline: 'It All Starts Here!' });
+    fireEvent.click(screen.getByRole('button', { name: 'It All Starts Here!' }));
     expect(scrollSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'smooth' });
   });
 
@@ -81,8 +70,8 @@ describe('HeaderBrand', () => {
     window.history.pushState({}, '', '/');
     const listener = vi.fn();
     globalThis.addEventListener(HOME_REFRESH_EVENT, listener);
-    renderBrand({ appName: 'Acme' });
-    fireEvent.click(screen.getByRole('button', { name: 'Go to home and refresh' }));
+    renderBrand({ tagline: 'It All Starts Here!' });
+    fireEvent.click(screen.getByRole('button', { name: 'It All Starts Here!' }));
     expect(listener).toHaveBeenCalled();
     globalThis.removeEventListener(HOME_REFRESH_EVENT, listener);
   });
@@ -91,33 +80,9 @@ describe('HeaderBrand', () => {
     window.history.pushState({}, '', '/clubs');
     const listener = vi.fn();
     globalThis.addEventListener(HOME_REFRESH_EVENT, listener);
-    renderBrand({ appName: 'Acme' });
-    fireEvent.click(screen.getByRole('button', { name: 'Go to home and refresh' }));
+    renderBrand({ tagline: 'It All Starts Here!' });
+    fireEvent.click(screen.getByRole('button', { name: 'It All Starts Here!' }));
     expect(listener).not.toHaveBeenCalled();
     globalThis.removeEventListener(HOME_REFRESH_EVENT, listener);
-  });
-
-  it('triggers goHome via the Enter key', () => {
-    renderBrand({ appName: 'Acme' });
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Go to home and refresh' }), {
-      key: 'Enter',
-    });
-    expect(navigateMock).toHaveBeenCalledWith('/');
-  });
-
-  it('triggers goHome via the Space key', () => {
-    renderBrand({ appName: 'Acme' });
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Go to home and refresh' }), {
-      key: ' ',
-    });
-    expect(navigateMock).toHaveBeenCalledWith('/');
-  });
-
-  it('ignores other keys', () => {
-    renderBrand({ appName: 'Acme' });
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Go to home and refresh' }), {
-      key: 'Tab',
-    });
-    expect(navigateMock).not.toHaveBeenCalled();
   });
 });

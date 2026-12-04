@@ -121,8 +121,6 @@ export default function AppHeader({
       )}
       {homeHero ? (
         <HeaderHomeHero
-          logoUrl={branding?.mweb_logo_url}
-          appName={branding?.app_name}
           tagline={branding?.home_header_tagline}
           photoUrl={loc.selectedLocation?.location_image}
           location={{

@@ -59,6 +59,14 @@ describe('LeaveTab', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
+  it('finds a balance by its leave type name', async () => {
+    renderWithProviders(<LeaveTab employeeId="e1" />, { mocks: [leaveBalancesMock('e1')] });
+    await screen.findByRole('row', { name: /Casual leave/ });
+    fireEvent.change(screen.getByLabelText('Search rows'), { target: { value: 'unpaid' } });
+    await waitFor(() => expect(screen.queryByRole('row', { name: /Casual leave/ })).not.toBeInTheDocument());
+    expect(screen.getByRole('row', { name: /Unpaid leave/ })).toBeInTheDocument();
+  });
+
   it('moves to the previous leave year', async () => {
     renderWithProviders(<LeaveTab employeeId="e1" />, { mocks: [leaveBalancesMock('e1'), leaveBalancesMock('e1', 2025)] });
     fireEvent.click(await screen.findByTestId('hr-leave-year-prev'));

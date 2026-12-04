@@ -24,9 +24,10 @@ export const STUB_PAGE_VARIABLES = { query: { search: null, page: 1, page_size: 
 
 /**
  * Stands in for DuncitTable in the HR specs: AG Grid draws nothing in jsdom.
- * It asks `fetchRows` for one page (again when the fetch changes or a reload
- * is asked for, as the real grid does), prints each column's renderer (or its
- * getter's text, which every cell also carries as `data-value`) in a plain
+ * It asks `fetchRows` for one page (again when the fetch changes, the "Search
+ * rows" box changes or a reload is asked for, as the real grid does), prints
+ * each column's renderer (or its getter's text, which every cell also carries
+ * as `data-value`) in a plain
  * <table>, opens a row through a button named after its id, and fills the
  * reload and replace-one-row hooks a page hands it.
  */
@@ -34,6 +35,7 @@ export function StubTable<T>(props: Readonly<StubProps<T>>) {
   const { ariaLabel, columns, fetchRows, getRowId, onRowClick, toolbarActions, emptyText, refetchRef, updateRowRef } = props;
   const [rows, setRows] = useState<T[] | null>(null);
   const [reloads, setReloads] = useState(0);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     if (refetchRef) refetchRef.current = () => setReloads((count) => count + 1);
@@ -42,7 +44,7 @@ export function StubTable<T>(props: Readonly<StubProps<T>>) {
 
   useEffect(() => {
     let live = true;
-    fetchRows({ search: '', page: 1, pageSize: 100, sortBy: null, sortDir: 'asc', filters: [] })
+    fetchRows({ search, page: 1, pageSize: 100, sortBy: null, sortDir: 'asc', filters: [] })
       .then((page) => {
         if (live) setRows(page.rows);
       })
@@ -52,10 +54,11 @@ export function StubTable<T>(props: Readonly<StubProps<T>>) {
     return () => {
       live = false;
     };
-  }, [fetchRows, reloads]);
+  }, [fetchRows, reloads, search]);
 
   return (
     <div>
+      <input aria-label="Search rows" value={search} onChange={(event) => setSearch(event.target.value)} />
       {toolbarActions}
       {rows?.length === 0 && <p>{emptyText}</p>}
       {rows && rows.length > 0 && (

@@ -73,10 +73,11 @@ export function hireSchema(t: Translate) {
       }
     })
     .transform((v) => ({
-      account_user_id: v.account_mode === 'EXISTING' ? (v.account?.id ?? null) : null,
+      // A NEW account never links the picked one, even if it was picked before switching mode.
+      account_user_id: (v.account_mode === 'EXISTING' ? v.account : null)?.id ?? null,
       new_account:
         v.account_mode === 'NEW'
-          ? { email: v.new_email.toLowerCase(), phone_number: v.new_phone_number || null, phone_extension: v.new_phone_extension || null }
+          ? { email: v.new_email.toLowerCase(), phone_number: v.new_phone_number || null, phone_extension: v.new_phone_extension }
           : null,
       employee_code: v.employee_code ? v.employee_code.toUpperCase() : null,
       personal: v.personal,
@@ -89,7 +90,7 @@ export function hireSchema(t: Translate) {
 /** First and last name from an account's display name, for the personal step. */
 function splitName(name: string): { first_name: string; last_name: string } {
   const parts = name.trim().split(/\s+/);
-  return { first_name: parts[0] ?? '', last_name: parts.slice(1).join(' ') };
+  return { first_name: parts[0], last_name: parts.slice(1).join(' ') };
 }
 
 export function initialHireValues(settings: HrSettingsRecord, preset: PresetAccount | null): HireFormValues {

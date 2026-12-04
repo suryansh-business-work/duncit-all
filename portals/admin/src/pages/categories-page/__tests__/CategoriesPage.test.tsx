@@ -158,7 +158,7 @@ describe('CategoriesPage', () => {
       'https://cdn.test/a.jpg'
     );
     expect((screen.getByLabelText('Sort order') as HTMLInputElement).value).toBe('4');
-    const darkIcon = screen.getByLabelText('Dark mode icon') as HTMLInputElement;
+    const darkIcon = screen.getByLabelText('Dark mode image') as HTMLInputElement;
     expect(darkIcon.value).toBe('https://ik.imagekit.io/x/icons/for_you-dark.png');
     fireEvent.change(darkIcon, { target: { value: 'https://ik.imagekit.io/x/icons/group-dark.png' } });
 

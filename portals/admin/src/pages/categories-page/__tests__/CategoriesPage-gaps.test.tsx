@@ -42,7 +42,7 @@ describe('CategoriesPage — an uploaded icon', () => {
     clickRowIcon('Human', 'EditIcon');
 
     expect(screen.getByRole('button', { name: 'Image' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('textbox', { name: 'Category image' })).toHaveValue('https://cdn.duncit.com/icons/human.png');
+    expect(screen.getByRole('textbox', { name: 'Light mode image' })).toHaveValue('https://cdn.duncit.com/icons/human.png');
   });
 });
 

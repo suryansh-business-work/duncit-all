@@ -81,13 +81,13 @@ export default function CategoryFormDialog({
               />
             ) : (
               <MediaPickerField
-                label={t('admin.categories.image')}
+                label={t('admin.categories.imageLight')}
                 value={dialog.form.icon}
                 onChange={(next) =>
                   setDialog({ ...dialog, form: { ...dialog.form, icon: next } })
                 }
                 folder="/categories/icons"
-                helperText={t('admin.categories.imageHint')}
+                helperText={t('admin.categories.imageLightHint')}
               />
             )}
             <DarkIconField

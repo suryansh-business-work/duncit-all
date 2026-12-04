@@ -1,14 +1,11 @@
 import { Controller } from 'react-hook-form';
 import { YStack } from 'tamagui';
 
-import { FormTextField } from '@/components/FormTextField';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { HashtagChipsField } from '../HashtagChipsField';
-import { MediaUploadField } from '../MediaUploadField';
+import { PodBasicsCards } from '../PodBasicsCards';
 import {
   DETAILS_EXTRA_FIELDS,
-  MAX_COVER_IMAGES,
-  POD_COVER_CROP_KEY,
   anyFieldFailed,
   coverCategoryName,
   detailsExtrasFilled,
@@ -21,6 +18,8 @@ import { ReelEngagementNotice } from '../ReelEngagementNotice';
 import { ReelUploadField } from '../ReelUploadField';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CreatePodForm, CreatePodHostCategory } from '../create-pod.types';
+
+const POD_BASICS = { title: 'pod_title', description: 'pod_description', media: 'media_text' } as const;
 
 interface Props {
   form: CreatePodForm;
@@ -51,40 +50,7 @@ export function BasicsStep({ form, hostCategories }: Readonly<Props>) {
   );
   return (
     <YStack gap={16}>
-      <SurfaceCard gap={14}>
-        <FormTextField
-          control={control}
-          name="pod_title"
-          label={t('mweb.createPod.podTitleLabel')}
-          required
-          hint={t('mweb.createPod.podTitleHint')}
-        />
-        <FormTextField
-          control={control}
-          name="pod_description"
-          label={t('mweb.createPod.podDescriptionLabel')}
-          multiline
-          required
-          hint={t('mweb.createPod.podDescriptionHint')}
-        />
-      </SurfaceCard>
-      <SurfaceCard>
-        <Controller
-          control={control}
-          name="media_text"
-          render={({ field, fieldState }) => (
-            <MediaUploadField
-              value={field.value}
-              onChange={field.onChange}
-              error={fieldState.error?.message}
-              required
-              subCategoryName={subCategoryName}
-              maxImages={MAX_COVER_IMAGES}
-              cropKey={POD_COVER_CROP_KEY}
-            />
-          )}
-        />
-      </SurfaceCard>
+      <PodBasicsCards control={control} names={POD_BASICS} subCategoryName={subCategoryName} />
       <SurfaceCard gap={16}>
         <Controller
           control={control}

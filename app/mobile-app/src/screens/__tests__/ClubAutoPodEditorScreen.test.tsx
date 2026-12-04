@@ -192,7 +192,11 @@ describe('ClubAutoPodEditorScreen', () => {
 
   it('shows the saving label while the write is in flight', () => {
     mount(baseEditor({ busy: true }));
-    expect(screen.getByTestId('club-auto-pod-submit')).toHaveTextContent('podForm.autoPod.saving');
+    // A busy button draws a spinner in place of its words and keeps them as its accessible name.
+    const submit = screen.getByTestId('club-auto-pod-submit');
+    expect(submit.props['aria-label']).toBe('podForm.autoPod.saving');
+    expect(submit.props['aria-busy']).toBe(true);
+    expect(screen.getByTestId('club-auto-pod-submit-spinner')).toBeOnTheScreen();
   });
 
   it('drops products and hides the picker when the pod turns virtual', async () => {

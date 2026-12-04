@@ -1,16 +1,18 @@
 import { Controller, type UseFormReturn } from 'react-hook-form';
 import { YStack } from 'tamagui';
-import { MAX_COVER_IMAGES, POD_COVER_CROP_KEY, type PodPickerProduct } from '@duncit/utils';
+import type { PodPickerProduct } from '@duncit/utils';
 
 import { FormTextField } from '@/components/FormTextField';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { ChipArrayField } from '@/components/create-pod/ChipArrayField';
 import { ChipSelectField } from '@/components/create-pod/ChipSelectField';
-import { MediaUploadField } from '@/components/create-pod/MediaUploadField';
+import { PodBasicsCards } from '@/components/create-pod/PodBasicsCards';
 import { ReelUploadField } from '@/components/create-pod/ReelUploadField';
 import { PodProductsField } from '@/components/create-pod/product-picker';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AutoPodFormValues } from './autoPod.form';
+
+const POD_BASICS = { title: 'pod_title', description: 'pod_description', media: 'media_text' } as const;
 
 interface Props {
   form: UseFormReturn<AutoPodFormValues>;
@@ -56,41 +58,7 @@ export function AutoPodFields({ form, products, categoryName }: Readonly<Props>)
           )}
         />
       </SurfaceCard>
-      <SurfaceCard gap={14}>
-        <FormTextField
-          control={control}
-          name="pod_title"
-          label={t('mweb.createPod.podTitleLabel')}
-          required
-          hint={t('mweb.createPod.podTitleHint')}
-        />
-        <FormTextField
-          control={control}
-          name="pod_description"
-          label={t('mweb.createPod.podDescriptionLabel')}
-          multiline
-          required
-          hint={t('mweb.createPod.podDescriptionHint')}
-        />
-      </SurfaceCard>
-      <SurfaceCard>
-        <Controller
-          control={control}
-          name="media_text"
-          render={({ field, fieldState }) => (
-            <MediaUploadField
-              value={field.value}
-              onChange={field.onChange}
-              error={fieldState.error?.message}
-              required
-              folder="/auto-pods"
-              subCategoryName={categoryName}
-              maxImages={MAX_COVER_IMAGES}
-              cropKey={POD_COVER_CROP_KEY}
-            />
-          )}
-        />
-      </SurfaceCard>
+      <PodBasicsCards control={control} names={POD_BASICS} folder="/auto-pods" subCategoryName={categoryName} />
       <SurfaceCard gap={16}>
         <Controller
           control={control}

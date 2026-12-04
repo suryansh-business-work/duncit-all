@@ -34,13 +34,7 @@ interface VibeSubChipProps {
 }
 
 /** A small pill used for the sub-category row below the category chips. */
-function VibeSubChip({
-  testID,
-  label,
-  icon,
-  selected,
-  onPress,
-}: Readonly<VibeSubChipProps>) {
+function VibeSubChip({ testID, label, icon, selected, onPress }: Readonly<VibeSubChipProps>) {
   const hasMark = Boolean(icon);
   return (
     <XStack
@@ -63,12 +57,7 @@ function VibeSubChip({
       pressStyle={PRESS_STYLE.control}
     >
       {hasMark ? (
-        <VibeChipMark
-          testID={`${testID}-icon`}
-          icon={icon}
-          selected={selected}
-          size={SUB_CIRCLE}
-        />
+        <VibeChipMark testID={`${testID}-icon`} icon={icon} selected={selected} size={SUB_CIRCLE} />
       ) : null}
       <Text fontSize={12.5} fontWeight="600" color={selected ? '$onPrimary' : '$color'}>
         {label}

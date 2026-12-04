@@ -78,7 +78,9 @@ describe('HomeVibeChips dark-mode icons', () => {
   });
 
   it('keeps every icon as set when no dark icons are given', () => {
-    renderWithProviders(<HomeVibeChips categories={categories} selectedId="well" onSelect={jest.fn()} />);
+    renderWithProviders(
+      <HomeVibeChips categories={categories} selectedId="well" onSelect={jest.fn()} />,
+    );
     expect(uriOf('vibe-chip-well-image')).toBe(WELL_LIGHT);
   });
 });

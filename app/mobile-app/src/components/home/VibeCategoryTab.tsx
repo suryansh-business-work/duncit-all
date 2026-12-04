@@ -84,13 +84,7 @@ export function VibeChipMark({
       justifyContent="center"
       backgroundColor={selected ? '$surface' : '$soft'}
     >
-      <ChipIcon
-        testID={testID}
-        icon={icon}
-        fallback={fallback}
-        tint={color}
-        circle={size}
-      />
+      <ChipIcon testID={testID} icon={icon} fallback={fallback} tint={color} circle={size} />
     </YStack>
   );
 }

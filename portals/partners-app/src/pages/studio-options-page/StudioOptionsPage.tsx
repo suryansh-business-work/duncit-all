@@ -11,6 +11,7 @@ import {
   type PartnerStudioMode,
 } from '@duncit/utils';
 import StudioPageHeader from '../../components/studio/StudioPageHeader';
+import { useStudioFlags } from '../../components/studio/useStudioFlags';
 import { AUTO_PODS_OPTION_KEY, useAutoPodsWaiting } from '../../components/studio/useAutoPodsWaiting';
 import { REQUESTS_OPTION_KEY, useVenueRequestsWaiting } from '../../components/studio/useVenueRequestsWaiting';
 import StudioOptionSection from './StudioOptionSection';
@@ -30,10 +31,11 @@ export default function StudioOptionsPage({ mode }: Readonly<Props>) {
   const { user } = useUserData();
   const autoPods = useFeatureFlag('auto_pods');
   const entry = STUDIO_OPTIONS_ENTRY[mode];
+  const flags = useStudioFlags();
   const roles = user?.roles;
   const sections = useMemo(
-    () => studioMenuSections(mode, studioOptionsFor(mode, roles ?? [], { autoPods })),
-    [mode, roles, autoPods],
+    () => studioMenuSections(mode, studioOptionsFor(mode, roles ?? [], { autoPods, flags })),
+    [mode, roles, autoPods, flags],
   );
   // The counts the sidebar already fetched — read from the same cache.
   const requestsWaiting = useVenueRequestsWaiting(mode === 'VENUE', 'cache');

@@ -289,6 +289,14 @@ export const settingsTypeDefs = gql`
     updated_at: String
   }
 
+  "A partner studio whose Studio options each have a feature flag (Brand Studio is ECOMM)."
+  enum StudioFlagStudio {
+    VENUE
+    HOST
+    ECOMM
+    CLUB
+  }
+
   type PublicFeatureFlag {
     key: String!
     enabled: Boolean!
@@ -619,6 +627,12 @@ export const settingsTypeDefs = gql`
     featureFlagsTable(query: TableQueryInput): FeatureFlagTablePage!
     featureFlag(key: String!): FeatureFlag
     publicFeatureFlags: [PublicFeatureFlag!]!
+    """
+    One studio's option flags in Studio menu order: each shows or hides that
+    option in the Partner app, mobile web and the mobile app. Read from the
+    studio's staff console (Venues, Hosts, Club Admins, Products) and Tech.
+    """
+    studioOptionFlags(studio: StudioFlagStudio!): [FeatureFlag!]!
     branding: Branding!
     appVersionInfo: AppVersionInfo!
   }
@@ -632,6 +646,12 @@ export const settingsTypeDefs = gql`
     ): FeatureFlag!
     setFeatureFlag(flag_id: ID!, enabled: Boolean!): FeatureFlag!
     deleteFeatureFlag(flag_id: ID!): Boolean!
+    """
+    Show (enabled true) or hide (false) one Studio option in the Partner app,
+    mobile web and the mobile app. The key must be one of this studio's option
+    flags (studioOptionFlags); any other key is refused.
+    """
+    setStudioOptionFlag(studio: StudioFlagStudio!, key: String!, enabled: Boolean!): FeatureFlag!
 
     """
     Restore flags from an exported JSON file, matching on key: a key this

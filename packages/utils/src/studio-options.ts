@@ -148,27 +148,61 @@ export function studioOptionsEntryFor(
   return holdsStudio(mode, roles) ? STUDIO_OPTIONS_ENTRY[mode] : null;
 }
 
+/** The word each studio's flags carry in their key (`studio_brand_orders`). */
+const STUDIO_FLAG_WORD: Readonly<Record<PartnerStudioMode, string>> = {
+  VENUE: 'venue',
+  HOST: 'host',
+  ECOMM: 'brand',
+  CLUB: 'club',
+};
+
+/**
+ * The feature flag that shows one Studio option on EVERY surface — the Partner
+ * app, mWeb and the native app: `studio_<studio>_<option key>`, dashes as
+ * underscores (`studio_venue_price_rules`). Each studio's staff console (Venues,
+ * Hosts, Club Admins, Products) switches its own; the server seeds them on.
+ */
+export function studioOptionFlagKey(mode: PartnerStudioMode, optionKey: string): string {
+  return ['studio', STUDIO_FLAG_WORD[mode], optionKey.replaceAll('-', '_')].join('_');
+}
+
+/** A public feature flag as the server lists it. */
+export interface StudioFlagState {
+  key: string;
+  enabled?: boolean | null;
+}
+
+const offKeys = (flags: readonly StudioFlagState[]): Set<string> =>
+  new Set(flags.filter((flag) => flag.enabled === false).map((flag) => flag.key));
+
 /**
  * The studio's options in catalogue order, minus Auto Pods while its flag is
  * off — the same list on the Partner console and the apps (an option an app
  * has no screen for opens the Partner console). `[]` when the user does not
  * hold the studio.
  *
- * The apps also pass `appFlags` (the server's public feature flags): an option
- * whose `appFlag` is listed there switched off is left out. A flag the server
- * does not list counts as on, so a server without the row keeps the option.
- * The Partner console passes none and always lists every option.
+ * Two kinds of flag, both from the server's public feature flags. A flag the
+ * server does not list counts as on, so a server without the row keeps the
+ * option.
+ *  - The option's Studio flag (studioOptionFlagKey) hides it on EVERY surface:
+ *    the Partner console passes the flags as `flags`, the apps as `appFlags`.
+ *  - The option's `appFlag` hides it in the apps only (`appFlags`); the
+ *    Partner console never passes `appFlags`, so it keeps those options.
  */
 export function studioOptionsFor(
   mode: StudioMode,
   roles: readonly string[],
-  options: { autoPods: boolean; appFlags?: readonly { key: string; enabled?: boolean | null }[] },
+  options: { autoPods: boolean; appFlags?: readonly StudioFlagState[]; flags?: readonly StudioFlagState[] },
 ): StudioOptionItem[] {
   if (!holdsStudio(mode, roles)) return [];
-  const { autoPods, appFlags = [] } = options;
-  const off = new Set(appFlags.filter((flag) => flag.enabled === false).map((flag) => flag.key));
+  const { autoPods, appFlags = [], flags = [] } = options;
+  const appOff = offKeys(appFlags);
+  const studioOff = offKeys([...appFlags, ...flags]);
   return STUDIO_OPTION_LIST[mode].filter(
-    (option) => (autoPods || !option.autoPods) && !(option.appFlag && off.has(option.appFlag)),
+    (option) =>
+      (autoPods || !option.autoPods) &&
+      !(option.appFlag && appOff.has(option.appFlag)) &&
+      !studioOff.has(studioOptionFlagKey(mode, option.key)),
   );
 }
 

@@ -4,6 +4,7 @@ import {
   STUDIO_SHARED_SECTIONS,
   studioMenuSections,
   studioOptionsFor,
+  type StudioFlagState,
   type StudioMenuSection,
   type StudioOptionIcon,
   type StudioOptionItem,
@@ -121,13 +122,19 @@ export function sharedTail(): AppNavItem[] {
  * A studio's sidebar, the same groups in the same order as its All options page
  * and the apps' Studio: All options, then the top row (Dashboard, and Calendar
  * in the Venue Studio), then each group, collapsible. Auto Pods follows its
- * flag exactly as the All options page does; an empty group is left out.
+ * flag exactly as the All options page does, and an option whose Studio flag
+ * is off (`flags`) is left out; an empty group is left out.
  */
-export function studioNestedNavItems(section: PartnerSection, autoPods: boolean, badges?: OptionBadges): AppNavItem[] {
+export function studioNestedNavItems(
+  section: PartnerSection,
+  autoPods: boolean,
+  badges?: OptionBadges,
+  flags?: readonly StudioFlagState[],
+): AppNavItem[] {
   const entry = STUDIO_OPTIONS_ENTRY[section.mode];
   const sections = studioMenuSections(
     section.mode,
-    studioOptionsFor(section.mode, [section.role], { autoPods }),
+    studioOptionsFor(section.mode, [section.role], { autoPods, flags }),
   );
   const allOptions: AppNavItem = { label: 'studioMenu.allOptions', labelKey: 'studioMenu.allOptions', to: entry.portal, icon: 'widgets' };
   const top = sections.find((menu) => menu.key === 'top')?.items.map((option) => optionNavItem(option, badges)) ?? [];

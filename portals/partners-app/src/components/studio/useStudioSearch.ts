@@ -8,6 +8,7 @@ import {
   studioSearchEntries,
   studioSearchId,
   type PartnerStudioMode,
+  type StudioFlagState,
   type StudioSearchEntry,
 } from '@duncit/utils';
 import { visibleSections } from '../../config/partner-sections';
@@ -33,6 +34,9 @@ function writeRecent(ids: readonly string[]) {
   }
 }
 
+/** One empty list, so a caller passing no flags keeps the index memoised. */
+const NO_FLAGS: readonly StudioFlagState[] = [];
+
 const studioKey = (entry: StudioSearchEntry) => `studioMenu.studio.${entry.mode ?? 'shared'}`;
 
 export interface StudioSearch {
@@ -51,13 +55,14 @@ export function useStudioSearch(
   products: boolean,
   autoPods: boolean,
   current: PartnerStudioMode | null,
+  flags: readonly StudioFlagState[] = NO_FLAGS,
 ): StudioSearch {
   const { t } = useTranslation();
   const { pathname, search } = useLocation();
   const modes = useMemo(() => visibleSections(roles, products).map((section) => section.mode), [roles, products]);
   const entries = useMemo(
-    () => studioSearchEntries(modes, roles ?? [], { autoPods, current }),
-    [modes, roles, autoPods, current],
+    () => studioSearchEntries(modes, roles ?? [], { autoPods, current, flags }),
+    [modes, roles, autoPods, current, flags],
   );
   const [recent, setRecent] = useState(readRecent);
 

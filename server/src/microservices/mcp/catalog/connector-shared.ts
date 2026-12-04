@@ -148,6 +148,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     ]),
   ],
   [
+    'club-admins',
+    // Studio Options: show or hide each Club Admin Studio option (a platform flag).
+    new Set(['QUERY:studioOptionFlags', 'MUTATION:setStudioOptionFlag']),
+  ],
+  [
     'clubs',
     // Club settings and a club’s pods.
     new Set([
@@ -235,11 +240,13 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'hosts',
-    // A host’s deductions, venue-offer pricing and pods.
+    // A host’s deductions, venue-offer pricing and pods, and Studio Options.
     new Set([
       'QUERY:podsTable',
+      'QUERY:studioOptionFlags',
       'MUTATION:setHostDeductions',
       'MUTATION:setHostPricingInclusion',
+      'MUTATION:setStudioOptionFlag',
     ]),
   ],
   [
@@ -467,15 +474,17 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'products',
-    // Brand change and warehouse requests, the pod shop slider and lookups.
+    // Brand change and warehouse requests, the pod shop slider, lookups and Studio Options.
     new Set([
       'QUERY:branding',
       'QUERY:categories',
       'QUERY:myEcommChangeRequests',
+      'QUERY:studioOptionFlags',
       'QUERY:warehouseApprovalRequests',
       'MUTATION:aiDescribeInventoryProduct',
       'MUTATION:approveWarehouseRequest',
       'MUTATION:denyWarehouseRequest',
+      'MUTATION:setStudioOptionFlag',
       'MUTATION:submitEcommChangeRequest',
       'MUTATION:updatePodShopSlider',
     ]),
@@ -550,6 +559,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:updateAccountDeletionSettings',
       'MUTATION:updateOpenAiModelLimits',
     ]),
+  ],
+  [
+    'venues',
+    // Studio Options: show or hide each Venue Studio option (a platform flag).
+    new Set(['QUERY:studioOptionFlags', 'MUTATION:setStudioOptionFlag']),
   ],
   [
     'website-app',

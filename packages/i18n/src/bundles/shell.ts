@@ -55,6 +55,29 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       },
     },
     /**
+     * Studio Options (@duncit/shell StudioOptionFlagsPage): the Venues, Hosts,
+     * Club Admins and Products consoles show or hide each option of their
+     * studio in the Partner app, mobile web and the mobile app.
+     */
+    studioFlags: {
+      title: 'Studio Options',
+      subtitleVenue: 'Show or hide each Venue Studio option for every venue owner, in the Partner app, mobile web and the mobile app.',
+      subtitleHost: 'Show or hide each Host Studio option for every host, in the Partner app, mobile web and the mobile app.',
+      subtitleBrand: 'Show or hide each Brand Studio option for every brand partner, in the Partner app, mobile web and the mobile app.',
+      subtitleClub: 'Show or hide each Club Admin Studio option for every club admin, in the Partner app, mobile web and the mobile app.',
+      flagKey: 'Feature flag: {key}',
+      hidden: 'Hidden',
+      notCreated: 'Not created on this server yet',
+      switchLabel: 'Show {option}',
+      hideTitle: 'Hide {option}?',
+      hideMessage: 'Partners will no longer see {option} in the Partner app, mobile web or the mobile app until you show it again.',
+      hide: 'Hide',
+      nowHidden: '{option} is hidden.',
+      nowShown: '{option} is shown.',
+      saveFailed: '{option} could not be saved. Try again.',
+      loadFailed: 'The Studio options could not be loaded.',
+    },
+    /**
      * A venue's or a host's banner kit (@duncit/shell BannerKitPanel) — what
      * their pod banners are made from — wherever it is edited: the Partners
      * console, the Venues and Hosts consoles and Onboarding.
@@ -1021,6 +1044,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       clubSlotRequests: 'Requests for Club Admins',
       clubSettings: 'Club Settings',
       eventRequests: 'Event Requests',
+      // Venues, Hosts, Club Admins and Products: show or hide each Studio option.
+      studioOptions: 'Studio Options',
       venueKit: 'Venue Kit',
       solutions: 'Solutions',
       coinSettings: 'Coin Settings',

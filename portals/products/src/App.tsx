@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
-import { createAuthed, ProfilePage } from '@duncit/shell';
+import { createAuthed, ProfilePage, StudioOptionFlagsPage } from '@duncit/shell';
 import { useProductVisibility } from '@duncit/app-settings';
 import LoginPage from './pages/LoginPage';
 import WelcomePage from './pages/WelcomePage';
@@ -51,6 +51,8 @@ export default function App() {
       <Route path="/profile" element={authed(<ProfilePage />)} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/" element={authed(<WelcomePage />)} />
+      {/* Not behind the product flag: the Brand Studio's options are set up before the shop opens. */}
+      <Route path="/studio-options" element={authed(<StudioOptionFlagsPage studio="ECOMM" />)} />
       <Route path="/inventory" element={products(<InventoryPage />)} />
       <Route path="/inventory/new" element={products(<InventoryProductPage />)} />
       <Route path="/inventory/:id/edit" element={products(<InventoryProductPage />)} />

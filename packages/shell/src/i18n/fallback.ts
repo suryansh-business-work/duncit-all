@@ -19,6 +19,7 @@ import {
   CHANGE_REQUEST_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   MWEB_BUNDLE,
+  STUDIO_MENU_BUNDLE,
   WHATSAPP_BUNDLE,
   type NestedCatalogue,
   type Translator,
@@ -46,7 +47,12 @@ const PROFILE_MWEB_SLICE: NestedCatalogue = {
     commPreference: branch(MWEB, 'commPreference'),
     auth: { validation: branch(branch(MWEB, 'auth'), 'validation') },
     resetPassword: { validation: branch(branch(MWEB, 'resetPassword'), 'validation') },
+    // The Studio options' titles and hints — the Studio Options page of the
+    // Venues, Hosts, Club Admins and Products consoles names each one with them.
+    studioOptions: branch(MWEB, 'studioOptions'),
   },
+  // …and their group headings.
+  studioMenu: { group: branch(branch(STUDIO_MENU_BUNDLE, 'studioMenu'), 'group') },
 };
 
 /**

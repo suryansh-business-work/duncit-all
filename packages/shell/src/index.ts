@@ -111,6 +111,9 @@ export {
   type EventRequestScope,
   type EventRequestTarget,
 } from './event-requests';
+// Studio Options — the Venues, Hosts, Club Admins and Products consoles show or
+// hide each option of their studio in the Partner app, mWeb and native.
+export { StudioOptionFlagsPage, type StudioOptionFlagsPageProps } from './studio-flags';
 // Banner kit + Banners — what a venue's or a host's pod banners are made from,
 // and making a pod's Instagram carousel from it (Partners, Venues, Hosts, Onboarding).
 export {

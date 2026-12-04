@@ -113,6 +113,18 @@ describe('buildNav — every studio is grouped the same way', () => {
     expect(routes(buildNav(['CLUB_ADMIN'], { autoPods: true }))).toContain('/club-admin/auto-pods');
   });
 
+  it('leaves out an option whose Studio flag a staff console switched off, and keeps the rest', () => {
+    const off = (key: string) => [{ key, enabled: false }];
+    expect(routes(buildNav(['VENUE_OWNER'], { flags: off('studio_venue_food_menu') }))).not.toContain('/venues/food-menu');
+    expect(routes(buildNav(['VENUE_OWNER'], { flags: off('studio_venue_food_menu') }))).toContain('/venues/food-orders');
+    // The Partner console never reads the app-only flags.
+    expect(routes(buildNav(['VENUE_OWNER'], { flags: off('app_studio_venue_calendar') }))).toContain('/venues/calendar');
+    // A group whose every option is hidden leaves the sidebar too.
+    const clubs = ['studio_club_clubs', 'studio_club_monitoring', 'studio_club_verification'].map((key) => ({ key, enabled: false }));
+    expect(keysOf(buildNav(['CLUB_ADMIN'], { flags: clubs }))).not.toContain('studioMenu.group.clubs');
+    expect(routes(buildNav(['CLUB_ADMIN'], { flags: [{ key: 'studio_club_clubs', enabled: true }] }))).toContain('/club-admin/clubs');
+  });
+
   it('links exactly one All options page per nav, whichever studio is open', () => {
     for (const role of ['VENUE_OWNER', 'HOST', 'CLUB_ADMIN', 'ECOMM_MANAGER'] as const) {
       expect(optionsRoutes(buildNav([role], { products: true, autoPods: true }))).toEqual([OPTIONS[role]]);

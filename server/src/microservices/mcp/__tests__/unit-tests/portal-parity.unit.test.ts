@@ -31,6 +31,8 @@ const CLUB_WHATSAPP = 'packages/whatsapp-groups/src/club';
 const CLUB_HOSTS = 'packages/club-hosts/src';
 /** The model picker the AI, Intel and Tech consoles share, with its own query. */
 const MODEL_PICKERS = 'packages/shell/src/ai-models';
+/** Studio Options (@duncit/shell): the Venues, Hosts, Club Admins and Products consoles mount it. */
+const STUDIO_FLAGS = 'packages/shell/src/studio-flags';
 /** The Earn journeys, host apply flow and survey gate mWeb mounts (@duncit/earn). */
 const EARN = 'packages/earn/src';
 
@@ -96,7 +98,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'ai', sources: ['portals/ai/src', MODEL_PICKERS], atLeast: 25 },
   { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
   { connector: 'challenge', sources: ['portals/challenge-portal/src'], atLeast: 12 },
-  { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`], atLeast: 5 },
+  { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`, STUDIO_FLAGS], atLeast: 5 },
   { connector: 'agents', sources: ['portals/agents/src'], atLeast: 2 },
   { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`, CLUB_WHATSAPP], atLeast: 6 },
   { connector: 'communications', sources: ['portals/communications/src', 'packages/whatsapp-groups/src/queries.ts'], atLeast: 30 },
@@ -106,7 +108,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'employee', sources: ['portals/employee/src'], atLeast: 12 },
   { connector: 'finance', sources: ['portals/finance/src'], atLeast: 50 },
   { connector: 'gig-jobs', sources: ['portals/gig-jobs/src'], atLeast: 5 },
-  { connector: 'hosts', sources: ['portals/hosts/src', `${ENTITY_CONSOLES}/hosts`], atLeast: 5 },
+  { connector: 'hosts', sources: ['portals/hosts/src', `${ENTITY_CONSOLES}/hosts`, STUDIO_FLAGS], atLeast: 5 },
   { connector: 'hr', sources: ['portals/hr/src'], atLeast: 30 },
   { connector: 'intel', sources: ['portals/intel/src', MODEL_PICKERS], atLeast: 25 },
   { connector: 'legal', sources: ['portals/legal/src'], atLeast: 25 },
@@ -119,14 +121,14 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'onboarding', sources: ['portals/onboarding/src'], atLeast: 40 },
   { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP, CLUB_HOSTS], atLeast: 65 },
   { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
-  { connector: 'products', sources: ['portals/products/src'], atLeast: 35 },
+  { connector: 'products', sources: ['portals/products/src', STUDIO_FLAGS], atLeast: 35 },
   { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },
   { connector: 'support', sources: ['portals/support/src'], atLeast: 30 },
   { connector: 'targets', sources: ['portals/targets/src'], atLeast: 7 },
   { connector: 'tech', sources: ['portals/tech/src', MODEL_PICKERS], atLeast: 70 },
   { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },
   { connector: 'uploads', sources: ['portals/uploads/src'], atLeast: 8 },
-  { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`], atLeast: 10 },
+  { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`, STUDIO_FLAGS], atLeast: 10 },
   { connector: 'workflows', sources: ['portals/workflows/src'], atLeast: 35 },
   { connector: 'website-app', sources: ['portals/website-app/src'], atLeast: 30 },
 ];

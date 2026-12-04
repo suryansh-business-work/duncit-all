@@ -7,7 +7,7 @@ import {
 } from '@duncit/entity-consoles';
 import { VENUE_KIT_BUNDLE } from '@duncit/app-settings';
 import { logs } from '@duncit/logs';
-import { EventRequestsPage } from '@duncit/shell';
+import { EventRequestsPage, StudioOptionFlagsPage } from '@duncit/shell';
 import { appConfig } from './config/app-config';
 import VenueRecordPage from './VenueRecordPage';
 import VenueKitPage from './pages/venue-kit';
@@ -33,6 +33,8 @@ mountDirectoryPortal({
       { label: 'Venues', labelKey: 'shell.nav.venues', to: '/venues', icon: 'storefront' },
       { label: 'Event Requests', labelKey: 'shell.nav.eventRequests', to: '/event-requests', icon: 'calendar' },
       { label: 'Venue Kit', labelKey: 'shell.nav.venueKit', to: '/venue-kit', icon: 'inventory' },
+      // Show or hide each Venue Studio option in the Partner app, mWeb and native.
+      { label: 'Studio Options', labelKey: 'shell.nav.studioOptions', to: '/studio-options', icon: 'tune' },
     ],
     routes: (authed) => (
       <>
@@ -40,6 +42,7 @@ mountDirectoryPortal({
         <Route path="/venues/new" element={authed(<VenueEditorPage />)} />
         <Route path="/venues" element={authed(<VenuesPage />)} />
         <Route path="/venue-kit" element={authed(<VenueKitPage />)} />
+        <Route path="/studio-options" element={authed(<StudioOptionFlagsPage studio="VENUE" />)} />
         <Route path="/event-requests" element={authed(<EventRequestsPage targetType="VENUE" scope="console" />)} />
         <Route path="/venues/:venueId" element={authed(<VenueRecordPage />)} />
         <Route path="/venues/:venueId/edit" element={authed(<VenueEditorPage />)} />

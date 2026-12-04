@@ -91,6 +91,7 @@ exports:
   - 'effortLabel'
   - 'BrandLogsPanel'
   - 'EventRequestsPage'
+  - 'StudioOptionFlagsPage'
   - 'BannerKitPanel'
   - 'PodBannersPanel'
   - 'renderChangeLogField'
@@ -263,6 +264,27 @@ The bar strip has no chart dependency. It is a row of `Box` bars, each scaled to
 the order total and `trendPeak(trend)`. Money goes through `formatINR` and counts through
 `formatCount` (both `@duncit/utils`). The window start uses the admin-configured `formatDate`. All
 copy lives under `shell.brandConsole.*`.
+
+### Studio Options
+
+One switch per option of a studio's menu (`@duncit/utils` STUDIO_OPTION_LIST), under the same groups
+and in the same order partners see it, each naming the feature flag it writes
+(`studioOptionFlagKey`). Off hides the option from the Studio menu, the All options page and Studio
+search in the Partner app, mWeb and native. Hiding asks first (`useConfirm`); showing does not. A row
+whose flag the server has not seeded yet is shown switched off and disabled.
+
+```tsx
+import { StudioOptionFlagsPage } from '@duncit/shell';
+
+<Route path="/studio-options" element={authed(<StudioOptionFlagsPage studio="VENUE" />)} />
+```
+
+| Export | Props | Server operations |
+|---|---|---|
+| `StudioOptionFlagsPage` | `{ studio: 'VENUE' \| 'HOST' \| 'ECOMM' \| 'CLUB' }` | `studioOptionFlags(studio)` + `setStudioOptionFlag(studio, key, enabled)`, allowed to the studio's console editors (Venues, Hosts, Club Admins; PRODUCTS_MANAGER for the Brand Studio) and Tech; any other key is refused. Copy: `shell.studioFlags.*`, option names from `mweb.studioOptions.*`. |
+
+Mounted by the Venues (`VENUE`), Hosts (`HOST`), Club Admins (`CLUB`) and Products (`ECOMM`) consoles
+at `/studio-options` (sidebar: Studio Options).
 
 ### Event Requests
 

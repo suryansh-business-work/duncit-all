@@ -9,6 +9,7 @@ import {
   studioMenuSections,
   studioOptionGroups,
   studioOptionsEntryFor,
+  studioOptionFlagKey,
   studioOptionsFor,
   type PartnerStudioMode,
 } from '../src/studio-options';
@@ -260,6 +261,49 @@ describe('studioOptionsFor', () => {
     }).map((option) => option.key);
     expect(keys).not.toContain('auto-pods');
     expect(keys).toContain('calendar');
+  });
+
+  it('names each option its own Studio flag: studio, then the option key with underscores', () => {
+    expect(studioOptionFlagKey('VENUE', 'price-rules')).toBe('studio_venue_price_rules');
+    expect(studioOptionFlagKey('HOST', 'create')).toBe('studio_host_create');
+    expect(studioOptionFlagKey('ECOMM', 'deletion-refunds')).toBe('studio_brand_deletion_refunds');
+    expect(studioOptionFlagKey('CLUB', 'monitoring')).toBe('studio_club_monitoring');
+    // The same option in two studios (Withdrawal) is switched per studio.
+    const all = MODES.flatMap((mode) => STUDIO_OPTION_LIST[mode].map((option) => studioOptionFlagKey(mode, option.key)));
+    expect(new Set(all).size).toBe(all.length);
+    expect(all.every((key) => /^studio_[a-z_]+$/.test(key))).toBe(true);
+  });
+
+  it('hides an option on the Partner console when its Studio flag is off, keeping app-only flags', () => {
+    const keys = (flags: Record<string, boolean | null>) =>
+      studioOptionsFor('VENUE', ['VENUE_OWNER'], {
+        autoPods: true,
+        flags: Object.entries(flags).map(([key, enabled]) => ({ key, enabled })),
+      }).map((option) => option.key);
+    expect(keys({ studio_venue_food_menu: false })).not.toContain('food-menu');
+    expect(keys({ studio_venue_food_menu: false })).toContain('food-orders');
+    expect(keys({ studio_venue_food_menu: true, studio_venue_withdrawal: null })).toEqual(keys({}));
+    // `flags` is the console's list: an app-only flag off does not hide the option there.
+    expect(keys({ app_studio_venue_calendar: false })).toContain('calendar');
+    // Another studio's flag with the same option key leaves this studio alone.
+    expect(keys({ studio_host_withdrawal: false })).toContain('withdrawal');
+  });
+
+  it('hides an option in the apps when its Studio flag is off in the list the apps pass', () => {
+    const keys = studioOptionsFor('CLUB', ['CLUB_ADMIN'], {
+      autoPods: true,
+      appFlags: [{ key: 'studio_club_monitoring', enabled: false }],
+    }).map((option) => option.key);
+    expect(keys).not.toContain('monitoring');
+    expect(keys).toContain('clubs');
+  });
+
+  it('hides a flagged option when either its Studio flag or its app flag is off', () => {
+    const keys = (appFlags: { key: string; enabled: boolean }[]) =>
+      studioOptionsFor('HOST', ['HOST'], { autoPods: true, appFlags }).map((option) => option.key);
+    expect(keys([{ key: 'studio_host_banners', enabled: false }, { key: 'app_studio_host_banners', enabled: true }])).not.toContain('banners');
+    expect(keys([{ key: 'studio_host_banners', enabled: true }, { key: 'app_studio_host_banners', enabled: false }])).not.toContain('banners');
+    expect(keys([{ key: 'studio_host_banners', enabled: true }, { key: 'app_studio_host_banners', enabled: true }])).toContain('banners');
   });
 
   it('is empty in User mode and for a studio the user does not hold', () => {

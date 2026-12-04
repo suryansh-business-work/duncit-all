@@ -30,6 +30,22 @@ describe('studioSearchEntries', () => {
     expect(withdrawals[0]?.mode).toBe('HOST');
   });
 
+  it('drops an option whose Studio flag is off, and finds a shared page under the next studio that shows it', () => {
+    const entries = studioSearchEntries(['HOST', 'VENUE'], ALL_ROLES, {
+      autoPods: true,
+      current: 'HOST',
+      flags: [
+        { key: 'studio_venue_food_menu', enabled: false },
+        { key: 'studio_host_withdrawal', enabled: false },
+      ],
+    });
+    const ids = entries.map((entry) => `${entry.mode ?? 'shared'}:${entry.item.key}`);
+    expect(ids).not.toContain('VENUE:food-menu');
+    expect(ids).toContain('VENUE:food-orders');
+    expect(ids).not.toContain('HOST:withdrawal');
+    expect(ids).toContain('VENUE:withdrawal');
+  });
+
   it('only searches the studios the person holds', () => {
     const hostOnly = studioSearchEntries(['HOST', 'VENUE'], ['HOST'], { autoPods: true });
     expect(new Set(hostOnly.map((entry) => entry.mode))).toEqual(new Set(['HOST', null]));

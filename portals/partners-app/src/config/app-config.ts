@@ -1,4 +1,5 @@
 import type { AppNavItem } from '@duncit/shell';
+import type { StudioFlagState } from '@duncit/utils';
 import { sharedTail, studioNestedNavItems, type OptionBadges } from './studio-nav';
 import {
   activeSection,
@@ -74,6 +75,8 @@ export interface BuildNavOptions {
   /** Work waiting behind a studio option, by its catalogue key (e.g.
    * `slot-requests`): the entry's red count in the sidebar. */
   badges?: OptionBadges;
+  /** The public feature flags: an option whose Studio flag is off leaves the sidebar. */
+  flags?: readonly StudioFlagState[];
 }
 
 /** Withdrawal for a partner with no studio to show it (see buildNav). */
@@ -95,7 +98,7 @@ export function buildNav(
   const products = options?.products === true;
   const active = activeSection(roles, products, options?.activeRole);
   const studio = active
-    ? studioNestedNavItems(active, options?.autoPods === true, options?.badges)
+    ? studioNestedNavItems(active, options?.autoPods === true, options?.badges, options?.flags)
     : PARTNER_SECTIONS.filter((section) => products || !section.products)
         .map((section) => section.onboarding)
         .filter((item): item is AppNavItem => item !== undefined);

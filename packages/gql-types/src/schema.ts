@@ -28970,6 +28970,12 @@ export type Mutation = {
   setSocialIdeaStatus: SocialIdea;
   /** Keep the reviewer's message on an issue and write the advice again with it. Tech/Super admin only. */
   setStoreIssueReviewerMessage: StoreReleaseIssue;
+  /**
+   * Show (enabled true) or hide (false) one Studio option in the Partner app,
+   * mobile web and the mobile app. The key must be one of this studio's option
+   * flags (studioOptionFlags); any other key is refused.
+   */
+  setStudioOptionFlag: FeatureFlag;
   /** Publish or unpublish a tutorial without touching anything else. */
   setTutorialStatus: Tutorial;
   setVenueActive: Venue;
@@ -36812,6 +36818,13 @@ export type MutationSetSocialIdeaStatusArgs = {
 export type MutationSetStoreIssueReviewerMessageArgs = {
   id: Scalars['ID']['input'];
   message: Scalars['String']['input'];
+};
+
+
+export type MutationSetStudioOptionFlagArgs = {
+  enabled: Scalars['Boolean']['input'];
+  key: Scalars['String']['input'];
+  studio: StudioFlagStudio;
 };
 
 
@@ -50942,6 +50955,12 @@ export type Query = {
   stressSettings: StressSettings;
   stressTriggerConfig: StressTriggerConfig;
   /**
+   * One studio's option flags in Studio menu order: each shows or hides that
+   * option in the Partner app, mobile web and the mobile app. Read from the
+   * studio's staff console (Venues, Hosts, Club Admins, Products) and Tech.
+   */
+  studioOptionFlags: Array<FeatureFlag>;
+  /**
    * Suggested ₹x99 ticket prices for Create-a-Pod Step 4 — the same input
    * surface as potentialPodEarnings minus the ticket price. Walks 99, 199, 299…
    * and returns the first candidates whose projected host payout is strictly
@@ -57248,6 +57267,11 @@ export type QueryStressRunShardsArgs = {
 
 export type QueryStressRunsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStudioOptionFlagsArgs = {
+  studio: StudioFlagStudio;
 };
 
 
@@ -69849,6 +69873,13 @@ export type StressVerdictItem = {
   level: StressLevel;
   title: Scalars['String']['output'];
 };
+
+/** A partner studio whose Studio options each have a feature flag (Brand Studio is ECOMM). */
+export type StudioFlagStudio =
+  | 'CLUB'
+  | 'ECOMM'
+  | 'HOST'
+  | 'VENUE';
 
 export type SubmitAccountDeletionRequestInput = {
   /** The 6-digit code from requestAccountDeletionOtp. */

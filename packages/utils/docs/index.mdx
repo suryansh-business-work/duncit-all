@@ -171,6 +171,11 @@ exports:
   - 'hostRangeMeta'
   - 'allZero'
   - 'DEFAULT_HOST_CHART_RANGE'
+  - 'summarizeSeries'
+  - 'statusShares'
+  - 'integerAxis'
+  - 'compactAmount'
+  - 'insightSummaryItems'
   - 'parseApiError'
   - 'isNetworkFailureMessage'
   - 'OFFLINE_MESSAGE'
@@ -320,6 +325,8 @@ exports:
   - 'STUDIO_OPTION_LIST'
   - 'studioOptionsEntryFor'
   - 'studioOptionsFor'
+  - 'studioOptionFlagKey'
+  - 'StudioFlagState'
   - 'studioOptionGroups'
   - 'StudioOptionGroups'
   - 'STUDIO_GROUP_ORDER'
@@ -936,7 +943,9 @@ Duncit Studio's menu — one catalogue (`studio-catalogue.ts`) that the Partner 
 
 Groups are the same on every surface, in `STUDIO_GROUP_ORDER`: Venue → top row (Dashboard, Calendar), Venues, Pods, Requests, Food, Finance; Host → Pods, Requests, Profile, Finance; Brand → Brands, Orders, Finance; Club Admin → Clubs, Requests, Finance. `studioMenuSections(mode, options)` returns them as `{ key, labelKey, items }` (the top row has no heading; empty groups are left out). `STUDIO_SHARED_SECTIONS` holds Help, Gig Jobs and Earn — the groups every studio ends with.
 
-`studioOptionsFor(mode, roles, { autoPods, appFlags })` filters Auto Pods by its flag; the Partner console and the apps list the same options. An option with an `appFlag` (the 14 pages that used to open the Partner app, each now with its own mWeb path and native route) is hidden in the apps when that Admin feature flag is listed in `appFlags` (the server's public flags) switched off; a flag the server does not list counts as on, and the Partner console passes no `appFlags`, so it always lists every option. `studioSearchEntries` takes the same `appFlags`. `badge` names the count behind an option's red badge (`venueRequests`, `autoPods`).
+`studioOptionsFor(mode, roles, { autoPods, appFlags })` filters Auto Pods by its flag; the Partner console and the apps list the same options. An option with an `appFlag` (the 14 pages that used to open the Partner app, each now with its own mWeb path and native route) is hidden in the apps when that Admin feature flag is listed in `appFlags` (the server's public flags) switched off; a flag the server does not list counts as on, and the Partner console passes no `appFlags`, so it always lists every option. `studioSearchEntries` takes the same `appFlags`.
+
+Every option also has its own **Studio flag**, `studioOptionFlagKey(mode, key)` → `studio_<venue|host|brand|club>_<option key>` with dashes as underscores (`studio_venue_price_rules`). Off, the option is hidden on EVERY surface: the Partner console passes the server's public flags as `flags`, the apps already pass them as `appFlags` (both lists are read for Studio flags; only `appFlags` is read for `appFlag`). The server seeds all of them on; the Venues, Hosts, Club Admins and Products consoles switch their own studio's from their Studio Options page (`@duncit/shell` StudioOptionFlagsPage). `badge` names the count behind an option's red badge (`venueRequests`, `autoPods`).
 
 Studio search (`studio-search.ts`): `studioSearchEntries(modes, roles, { autoPods, current })` indexes every studio the person holds (the open one first, a shared page once) plus Help, Gig Jobs and Earn; `searchStudio(entries, query, t)` ranks title matches above search words above hints, ties in index order — so every surface lists the same results in the same order. `pushRecentStudioId` / `recentStudioEntries` keep the recent list shown while the query is empty.
 
@@ -3434,7 +3443,17 @@ buildParticipantTrend(pods); // seats taken minus the host(s), per pod, in date 
 buildStatusSlices(counts, semantic, t); // the donut, coloured by the caller's palette
 buildEarningsBars(rows); // "2026-08" -> { label: 'Aug', value: 4200 }
 allZero(series); // what drives the empty state
+summarizeSeries(series); // { total, average, peak } behind the chip row
+insightSummaryItems(series, 'earnings', t, '₹'); // Total / Avg / Best chips, worded + formatted
+statusShares(slices); // donut legend shares, rounded so they add up to exactly 100%
+integerAxis(3); // { maxValue: 4, stepValue: 1, sections: 4 } — never half a pod on the axis
+compactAmount(12500); // '12.5k' (Indian units: k, L, Cr) for bar labels and axes
 ```
+
+The chip row, the legend shares and the axis steps live here too, for the same reason as the
+series: a host who opens the dashboard on the web and in the app must read the same "Best month"
+and the same 34% / 33% / 33%. `statusShares` uses the largest-remainder method because plain
+rounding turns three equal slices into 99%.
 
 Two arguments are injected rather than held here, and both for the same reason — this package
 has **zero dependencies**:

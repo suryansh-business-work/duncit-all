@@ -19,6 +19,7 @@ import { setAppTimeSettings } from "@utils/app-time";
 import { DEFAULT_MIN_ACCOUNT_AGE_YEARS, MAX_ACCOUNT_AGE_YEARS } from "@utils/age";
 import { invalidateFeatureFlagCache, PHONE_OTP_FLAG } from "./featureFlag.gate";
 import { STUDIO_APP_FLAGS } from "./studioAppFlags";
+import { STUDIO_OPTION_FLAGS } from "./studioOptionFlags";
 import {
   DEFAULT_THEME_TOKEN_SOURCE,
   normalizeThemeTokens,
@@ -716,6 +717,7 @@ const DEFAULT_FLAGS: {
     enabled: false,
   },
   ...STUDIO_APP_FLAGS,
+  ...STUDIO_OPTION_FLAGS,
 ];
 
 type AppSettingsUpdateInput = {

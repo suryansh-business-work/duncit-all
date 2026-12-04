@@ -9,6 +9,7 @@ import { clearToken } from '../lib/session';
 import StudioSwitcher from './studio/StudioSwitcher';
 import { useActiveStudio } from './studio/useActiveStudio';
 import { AUTO_PODS_OPTION_KEY, useAutoPodsWaiting } from './studio/useAutoPodsWaiting';
+import { useStudioFlags } from './studio/useStudioFlags';
 import { useStudioSearch } from './studio/useStudioSearch';
 import { REQUESTS_OPTION_KEY, useVenueRequestsWaiting } from './studio/useVenueRequestsWaiting';
 
@@ -34,7 +35,9 @@ export default function AppShell({ children }: Readonly<{ children: ReactNode }>
   const waiting = useVenueRequestsWaiting(section?.role === 'VENUE_OWNER');
   // Auto Pods' red count, in whichever Host, Venue or Club Admin studio is open.
   const autoPodsWaiting = useAutoPodsWaiting(section?.mode, autoPods);
-  const { searchItems, rankSearch } = useStudioSearch(roles, products, autoPods, section?.mode ?? null);
+  // A Studio option switched off in its staff console leaves the sidebar and the search.
+  const flags = useStudioFlags();
+  const { searchItems, rankSearch } = useStudioSearch(roles, products, autoPods, section?.mode ?? null, flags);
 
   const logout = () => {
     clearToken();
@@ -50,6 +53,7 @@ export default function AppShell({ children }: Readonly<{ children: ReactNode }>
         activeRole,
         autoPods,
         badges: { [REQUESTS_OPTION_KEY]: waiting, [AUTO_PODS_OPTION_KEY]: autoPodsWaiting },
+        flags,
       })}
       searchItems={searchItems}
       rankSearch={rankSearch}

@@ -15,7 +15,8 @@ interface StudioMenuMock {
   /** What the person typed into the Studio search. */
   query: string;
   autoPods: boolean;
-  /** App flags switched off in Admin, e.g. app_studio_venue_banners — hidden in the apps only. */
+  /** Flags switched off: an app flag (app_studio_venue_banners) hides the option in the apps only,
+   * a Studio flag (studio_venue_food_menu) everywhere. */
   appFlagsOff: string[];
 }
 
@@ -28,7 +29,7 @@ export const studioMenuDemos: PackageDemo[] = [
     id: 'studio-menu',
     title: 'studio-options + studio-search — one grouped Studio menu and one search for every surface',
     note:
-      'Change studio and the groups change (Venue: Venues, Pods, Requests, Food, Finance). Type payout, dishes, holiday, poster, gig or draft and the synonyms find their pages, the open studio first. Put an app flag in appFlagsOff (e.g. app_studio_venue_banners) and the apps drop that option and its search result; the Partner console never passes flags. The Partner sidebar, its All options page and both apps draw exactly these sections and list exactly these results.',
+      'Change studio and the groups change (Venue: Venues, Pods, Requests, Food, Finance). Type payout, dishes, holiday, poster, gig or draft and the synonyms find their pages, the open studio first. Put an app flag in appFlagsOff (e.g. app_studio_venue_banners) and the apps drop that option and its search result; put a Studio flag there (e.g. studio_venue_food_menu, see studioOptionFlagKey) and every surface drops it, the Partner console passing the same flags as `flags`. The Partner sidebar, its All options page and both apps draw exactly these sections and list exactly these results.',
     mock: { studio: 'VENUE', query: 'payout', autoPods: true, appFlagsOff: [] },
     compute: ({ studio, query, autoPods, appFlagsOff }) => {
       const appFlags = appFlagsOff.map((key) => ({ key, enabled: false }));

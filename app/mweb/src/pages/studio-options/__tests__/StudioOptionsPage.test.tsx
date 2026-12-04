@@ -228,6 +228,13 @@ describe('StudioOptionsPage', () => {
     expect(screen.getByTestId('studio-option-amenities')).toBeInTheDocument();
   });
 
+  it('hides an option whose Studio flag a staff console switched off, as the Partner app does', () => {
+    appFlags.mockReturnValue([{ key: 'studio_venue_food_menu', enabled: false }]);
+    renderPage('VENUE', ['VENUE_OWNER']);
+    expect(screen.queryByTestId('studio-option-food-menu')).not.toBeInTheDocument();
+    expect(screen.getByTestId('studio-option-food-orders')).toBeInTheDocument();
+  });
+
   it('opens the brand pages in the app, with no Partner app glyph on any brand option', () => {
     renderPage('ECOMM', ['ECOMM_MANAGER']);
     // Brands, integrations, returns and deletion refunds now have app pages too.

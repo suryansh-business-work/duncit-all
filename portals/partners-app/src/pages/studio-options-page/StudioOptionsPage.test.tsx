@@ -14,10 +14,17 @@ afterEach(() => {
   localStorage.clear();
 });
 
-const flagsMock = (autoPods: boolean): MockedResponse => ({
+const flagsMock = (autoPods: boolean, off: string[] = []): MockedResponse => ({
   request: { query: PUBLIC_FEATURE_FLAGS, variables: {} },
   maxUsageCount: Number.POSITIVE_INFINITY,
-  result: { data: { publicFeatureFlags: [{ __typename: 'PublicFeatureFlag', key: 'auto_pods', enabled: autoPods }] } },
+  result: {
+    data: {
+      publicFeatureFlags: [
+        { __typename: 'PublicFeatureFlag', key: 'auto_pods', enabled: autoPods },
+        ...off.map((key) => ({ __typename: 'PublicFeatureFlag', key, enabled: false })),
+      ],
+    },
+  },
 });
 
 /** The studio's own option links (not Help, Gig Jobs or Earn), in page order. */
@@ -62,6 +69,20 @@ describe('StudioOptionsPage', () => {
 
     expect(await screen.findByText('Auto Pods')).toBeTruthy();
     expect(screen.getByTestId('studio-option-item-auto-pods').getAttribute('href')).toBe('/club-admin/auto-pods');
+  });
+
+  it('leaves out an option whose Studio flag is switched off', async () => {
+    renderWithProviders(<StudioOptionsPage mode="HOST" />, {
+      mocks: [flagsMock(false, ['studio_host_drafts', 'app_studio_host_banners'])],
+      user: partnerUser({ roles: ['USER', 'HOST'] }),
+    });
+
+    await screen.findByText('Start a new pod in a few steps');
+    expect(await screen.findByRole('heading', { name: 'Host Options' })).toBeTruthy();
+    await screen.findByTestId('studio-option-item-requested');
+    expect(screen.queryByTestId('studio-option-item-drafts')).toBeNull();
+    // An app-only flag never hides an option in the Partner console.
+    expect(screen.getByTestId('studio-option-item-banners')).toBeTruthy();
   });
 
   it('lists nothing for a studio the user does not hold', async () => {

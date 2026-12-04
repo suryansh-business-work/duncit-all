@@ -308,6 +308,14 @@ describe('Studio menu groups, search and info', () => {
     expect(screen.getByTestId('studio-option-fees')).toBeOnTheScreen();
   });
 
+  it('leaves out an option whose Studio flag a staff console switched off, as the Partner app does', () => {
+    signedIn(['VENUE_OWNER']);
+    mockedAppFlags.mockReturnValue([{ key: 'studio_venue_fees', enabled: false }]);
+    renderWithProviders(<VenueOptionsScreen />);
+    expect(screen.queryByTestId('studio-option-fees')).toBeNull();
+    expect(screen.getByTestId('studio-option-price-rules')).toBeOnTheScreen();
+  });
+
   it('explains an option in a sheet from its info button', () => {
     signedIn(['HOST']);
     renderWithProviders(<HostOptionsScreen />);

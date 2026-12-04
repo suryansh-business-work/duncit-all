@@ -530,8 +530,18 @@ describe('settingsService integration', () => {
     const enabled = await settingsService.flagsTable({
       filters: [{ field: 'enabled', op: 'is_true' }],
     });
-    expect(enabled.rows.some((f) => f!.key === 'zz_custom')).toBe(true);
     expect(enabled.rows.every((f) => f!.enabled)).toBe(true);
+    // The seeded flags (one per Studio option) fill more than a page, so find the custom one by search.
+    const enabledCustom = await settingsService.flagsTable({
+      search: 'zz_',
+      filters: [{ field: 'enabled', op: 'is_true' }],
+    });
+    expect(enabledCustom.rows.map((f) => f!.key)).toEqual(['zz_custom']);
+    const disabledCustom = await settingsService.flagsTable({
+      search: 'zz_',
+      filters: [{ field: 'enabled', op: 'is_false' }],
+    });
+    expect(disabledCustom.rows).toEqual([]);
 
     // Allowlisted sort, descending.
     const desc = await settingsService.flagsTable({ sort_by: 'key', sort_dir: 'desc' });

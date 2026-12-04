@@ -86,6 +86,13 @@ export const brandThemes = (palettes: ThemePalettes<ModeColors>) => ({
   dark: brandTheme(palettes.dark, palettes.dark.border),
 });
 
+// A field without `placeholderTextColor` drew its hint near-invisible on the
+// dark ground: Input/TextArea run inside the default config's `dark_Input` /
+// `dark_TextArea` sub-themes, whose own `placeholderColor` (33% grey) hides the
+// brand one. `$muted` is not in those sub-themes, so it reaches the brand muted
+// ink — the same hint colour as mWeb's `::placeholder`. An explicit prop wins.
+const PLACEHOLDER = { placeholderTextColor: '$muted' } as const;
+
 /** Builds the Tamagui config, optionally around a runtime-loaded font family
  * (the admin Branding → Fonts pick, registered via expo-font) and the admin's
  * theme tokens (Branding → Theme tokens, resolved over the bundled palettes). */
@@ -103,6 +110,7 @@ export function createBrandConfig(
   return createTamagui({
     ...defaultConfig,
     fonts,
+    defaultProps: { Input: PLACEHOLDER, TextArea: PLACEHOLDER },
     // Allow long-form React Native style props (alignItems, paddingHorizontal, …)
     // and raw colour values (hex/rgba), not just shorthands + tokens — the app
     // uses RN-style prop names and dynamic per-category hues.

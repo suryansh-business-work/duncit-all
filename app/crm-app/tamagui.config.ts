@@ -107,8 +107,16 @@ export function crmTheme(mode: ConsoleMode, a: Accent = accentOf(DEFAULT_CRM_THE
   };
 }
 
+// A field without `placeholderTextColor` drew its hint near-invisible on the
+// dark ground: Input/TextArea run inside the default config's `dark_Input` /
+// `dark_TextArea` sub-themes, whose own `placeholderColor` (33% grey) hides the
+// CRM one. `$muted` is not in those sub-themes, so it reaches the CRM muted
+// ink — the same hint colour as the CRM portal. An explicit prop wins.
+const PLACEHOLDER = { placeholderTextColor: '$muted' } as const;
+
 export const config = createTamagui({
   ...defaultConfig,
+  defaultProps: { Input: PLACEHOLDER, TextArea: PLACEHOLDER },
   settings: { ...defaultConfig.settings, onlyAllowShorthands: false, allowedStyleValues: false },
   themes: {
     ...defaultConfig.themes,

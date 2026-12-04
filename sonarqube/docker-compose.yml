@@ -25,7 +25,10 @@ services:
       - postgresql_data:/var/lib/postgresql/data
     networks:
       - sonarnet
-    mem_limit: 512m
+    # The compute engine reads the whole analysis report back as one bytea row
+    # (~180 MB for duncit-all). At 512m Postgres was OOM-killed on that SELECT and
+    # every analysis failed with "Fail to select data of CE task … part 1".
+    mem_limit: 2g
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U sonar -d sonarqube']
       interval: 15s
@@ -33,7 +36,8 @@ services:
       retries: 5
 
   sonarqube:
-    image: sonarqube:community
+    # Pinned to the version the VPS runs, so re-applying this file never upgrades it.
+    image: sonarqube:26.10.0.133078-community
     container_name: sonarqube
     restart: unless-stopped
     depends_on:

@@ -12,6 +12,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 import { useBranding } from '@/hooks/useBranding';
+import { useBrandingAppearance } from '@/hooks/useBrandingAppearance';
 import { useCategoryLineIcons } from '@/hooks/useCategoryLineIcons';
 import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 import { useDetailNav } from '@/hooks/useDetailNav';
@@ -47,6 +48,7 @@ export function HomeFeed() {
   const [filters, setFilters] = useState<HomeFilters>(DEFAULT_HOME_FILTERS);
   const [filterOpen, setFilterOpen] = useState(false);
   const { data: brandingData } = useBranding();
+  const appearance = useBrandingAppearance();
   const lineIcons = useCategoryLineIcons();
   const showAllVibes = brandingData?.branding.home_show_all_vibe_categories ?? false;
   const {
@@ -95,13 +97,9 @@ export function HomeFeed() {
         onScroll={onFeedScroll}
         scrollEventThrottle={120}
       >
-        {/* The Home standard: 16px gutter (rows pad themselves), 12px in a cluster, 20px between sections. */}
-        <YStack
-          gap={UI_SPACE.section}
-          paddingTop={4}
-          paddingBottom={bottomSpace}
-          testID="home-feed"
-        >
+        {/* The Home standard: 16px gutter (rows pad themselves), 12px in a cluster, 20px between sections; the
+            tabs above already end 12px over the search bar. */}
+        <YStack gap={UI_SPACE.section} paddingBottom={bottomSpace} testID="home-feed">
           <YStack gap={UI_SPACE.cluster}>
             <Reveal index={0}>
               <HomeSearchRow
@@ -125,7 +123,7 @@ export function HomeFeed() {
             </Reveal>
             <HomePromoCards
               isHost={isHost}
-              hostImageUrl={brandingData?.branding.home_host_cta_image_url}
+              hostImageUrl={appearance?.home_host_cta_image_url}
               onCreatePod={() => navigation.navigate('CreatePod')}
               onBecomeHost={() => navigation.navigate('Earn')}
             />

@@ -6,8 +6,10 @@ import { ClubAutoPodsScreen } from '@/screens/ClubAutoPodsScreen';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
+let mockRouteParams: { notice?: string } | undefined;
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate }),
+  useRoute: () => ({ params: mockRouteParams }),
 }));
 jest.mock('@duncit/utils', () => ({
   ...jest.requireActual('@duncit/utils'),
@@ -138,6 +140,7 @@ const mount = (rows: unknown[] = [row('r1')], patch: Record<string, unknown> = {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockRouteParams = undefined;
   actionable.mockReturnValue(false);
   withdrawable.mockReturnValue(false);
 });
@@ -148,6 +151,19 @@ describe('ClubAutoPodsScreen', () => {
     expect(screenMock).toHaveBeenCalledWith('club', { locationId: 'loc1' });
     expect(screen.getByTestId('screen-title')).toHaveTextContent('Club Auto Pods');
     expect(screen.getByTestId('location-row')).toBeOnTheScreen();
+  });
+
+  it('says nothing extra on an ordinary visit', () => {
+    mount();
+    expect(screen.queryByTestId('club-auto-pods-opened')).toBeNull();
+  });
+
+  it('confirms an Auto Pod the New Auto Pod editor just opened', () => {
+    mockRouteParams = { notice: 'opened' };
+    mount();
+    expect(screen.getByTestId('club-auto-pods-opened')).toHaveTextContent(
+      'Auto Pod opened — venues, hosts and club admins can now enrol.',
+    );
   });
 
   it('hands the queue its state and retry', () => {

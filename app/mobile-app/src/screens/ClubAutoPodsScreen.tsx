@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { autoPodActionable, autoPodWithdrawable, type AutoPodRow } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -32,6 +32,9 @@ import type { RootStackParamList } from '@/navigation/types';
 export function ClubAutoPodsScreen() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  // Set when the New Auto Pod editor lands here after a save, as mWeb notifies.
+  const opened =
+    useRoute<RouteProp<RootStackParamList, 'ClubAutoPods'>>().params?.notice === 'opened';
   const { selectedId } = useLocations();
   const { labels, formatWhen, formatMoney, rows, isLoading, hasError, refetch } = useAutoPodScreen(
     'club',
@@ -99,6 +102,11 @@ export function ClubAutoPodsScreen() {
     >
       <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <YStack gap={20}>
+          {opened ? (
+            <Text testID="club-auto-pods-opened" role="status" fontSize={13} color="$success">
+              {t('mweb.autoPods.openedAnyOrder')}
+            </Text>
+          ) : null}
           <AutoPodLocationRow labels={labels} />
           <AutoPodQueue
             role="club"

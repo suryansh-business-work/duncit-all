@@ -160,6 +160,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     ClubPods: 'clubs/:clubId/pods',
     ClubPodEditor: 'clubs/:clubId/pods/new',
     ClubPodEdit: 'clubs/:clubId/pods/:podId/edit',
+    ClubAutoPodEditor: 'clubs/:clubId/auto-pods/new',
     // Declared AFTER the two above so `new` and `…/edit` keep their own
     // screens: this pattern would otherwise swallow both path shapes.
     ClubPodDetails: 'clubs/:clubId/pods/:podId',

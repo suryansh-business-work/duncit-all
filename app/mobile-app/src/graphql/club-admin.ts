@@ -313,3 +313,14 @@ export const ClubAdminUpdateClubDocument = gql(`
     }
   }
 `);
+
+/** "New Auto Pod" from a club's pods — the same `createAutoPod` the mWeb and
+ * Partners editors send, pinned to the club server-side (rule 27). */
+export const ClubAdminCreateAutoPodDocument = gql(`
+  mutation MobileClubAdminCreateAutoPod($input: CreateAutoPodInput!, $club_id: ID) {
+    createAutoPod(input: $input, club_id: $club_id) {
+      id
+      auto_pod_no
+    }
+  }
+`);

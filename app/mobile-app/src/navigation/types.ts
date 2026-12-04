@@ -132,7 +132,7 @@ export type RootStackParamList = {
   /** Auto Pods waiting for a host, once a venue has dated them. */
   HostAutoPods: undefined;
   /** Auto Pods waiting for a club admin to attach them to one of their clubs. */
-  ClubAutoPods: undefined;
+  ClubAutoPods: { notice?: 'opened' } | undefined;
   Earn: undefined;
   ListProduct: undefined;
   BeClubAdmin: undefined;
@@ -146,6 +146,8 @@ export type RootStackParamList = {
   ClubPods: { clubId: string; notice?: 'created' | 'updated' | 'draft' };
   /** /clubs/:clubId/pods/new — a new pod, pinned to the club. */
   ClubPodEditor: { clubId: string };
+  /** /clubs/:clubId/auto-pods/new — a new Auto Pod, claimed for the club. */
+  ClubAutoPodEditor: { clubId: string };
   /** /clubs/:clubId/pods/:podId/edit — the same editor over an existing pod. Its
    * own screen because React Navigation gives a screen ONE path and mWeb has two. */
   ClubPodEdit: { clubId: string; podId: string };
@@ -369,6 +371,7 @@ export type MenuStackRoute = Exclude<
   | 'GiftCardOrder'
   | 'ClubPods'
   | 'ClubPodEditor'
+  | 'ClubAutoPodEditor'
   | 'ClubPodEdit'
   | 'ClubPodDetails'
   | 'ClubEdit'

@@ -11,6 +11,8 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({ params: mockParams }),
 }));
 jest.mock('@/hooks/useClubAdminPods', () => ({ useClubAdminPods: jest.fn() }));
+// Auto Pods off: the New Pod button opens the ordinary editor straight away.
+jest.mock('@/hooks/useFeatureFlag', () => ({ useFeatureFlag: () => false }));
 
 const mockOpenActions = jest.fn();
 const mockOpenPod = jest.fn();

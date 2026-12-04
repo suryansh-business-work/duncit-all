@@ -14,6 +14,7 @@ import {
   MAIL_PREFERENCE_BUNDLE,
   MWEB_BUNDLE,
   POD_DETAILS_BUNDLE,
+  POD_FORM_BUNDLE,
   POD_PRODUCT_BUNDLE,
   POLICY_ACCEPTANCE_BUNDLE,
   PRIVACY_BUNDLE,
@@ -113,6 +114,9 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...GIG_JOBS_BUNDLE,
   // studioMenu.*: the Studio's groups, ⓘ text and search — the same keys mWeb and the Partner app render.
   ...STUDIO_MENU_BUNDLE,
+  // podForm.*: the Club Admin New Auto Pod screen checks the template with the
+  // same rules and words @duncit/pod-form shows on mWeb and the Partners console.
+  ...POD_FORM_BUNDLE,
 };
 
 /**

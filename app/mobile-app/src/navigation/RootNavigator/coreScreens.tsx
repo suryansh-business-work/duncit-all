@@ -15,6 +15,7 @@ import { ClubEditScreen } from '@/screens/ClubEditScreen';
 import { ClubManageScreen } from '@/screens/ClubManageScreen';
 import { ClubPodDetailsScreen } from '@/screens/ClubPodDetailsScreen';
 import { ClubPodEditorScreen } from '@/screens/ClubPodEditorScreen';
+import { ClubAutoPodEditorScreen } from '@/screens/ClubAutoPodEditorScreen';
 import { ClubPodMonitoringScreen } from '@/screens/ClubPodMonitoringScreen';
 import { ClubPodsScreen } from '@/screens/ClubPodsScreen';
 import { CommPreferenceScreen } from '@/screens/CommPreferenceScreen';
@@ -161,6 +162,7 @@ export function renderCoreScreens() {
       <Stack.Screen name="ClubPods" component={ClubPodsScreen} />
       <Stack.Screen name="ClubPodEditor" component={ClubPodEditorScreen} />
       <Stack.Screen name="ClubPodEdit" component={ClubPodEditorScreen} />
+      <Stack.Screen name="ClubAutoPodEditor" component={ClubAutoPodEditorScreen} />
       <Stack.Screen name="ClubPodDetails" component={ClubPodDetailsScreen} />
       <Stack.Screen name="ClubEdit" component={ClubEditScreen} />
       <Stack.Screen name="ProductsManage" component={GatedProductsManageScreen} />

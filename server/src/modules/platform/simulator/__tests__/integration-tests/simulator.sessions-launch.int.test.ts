@@ -62,6 +62,15 @@ describe('launch', () => {
     expect(line).toMatchObject({ category: 'SESSION', type: 'LAUNCH', result: 'OK', actor_id: person.id, correlation_id: opened.correlation_id });
   });
 
+  it('takes from the shared resource hosts only those its own environment may reach', async () => {
+    await settings({ production: { enabled: true }, resource_hosts: ['cdn.example.com', 'api.duncit.com', 'staging.server.duncit.com'] });
+    const hostsOf = (index: number) => (calls(worker, 'POST', /^\/sessions$/)[index].body.policy as { resource_hosts: string[] }).resource_hosts;
+    await launch();
+    expect(hostsOf(0)).toEqual(['ik.imagekit.io', 'maps.example.com', 'cdn.example.com', 'staging.server.duncit.com']);
+    await launch({ confirm_production: true }, actor(), await application({ environment: 'PRODUCTION', base_url: 'https://m.duncit.com' }));
+    expect(hostsOf(1)).toEqual(['ik.imagekit.io', 'maps.example.com', 'cdn.example.com', 'api.duncit.com']);
+  });
+
   it('may follow the Terms and Privacy links and the website of its environment, only over https and never its own host twice', async () => {
     await BrandingModel.create({ singleton_key: 'branding', terms_url: 'https://legal.duncit.com/terms', privacy_url: 'http://plain.example.com/privacy' });
     await SimulatorApplicationModel.create([
@@ -174,6 +183,27 @@ describe('launch limits', () => {
     await launch();
     await launch();
     expect(await refusal(launch())).toMatchObject({ reason: 'USER_LIMIT' });
+  });
+
+  it('hold when the same person launches twice at once', async () => {
+    const app = await application();
+    const screen = await device();
+    const both = await Promise.allSettled([launch({ device_id: String(screen._id) }, person, app), launch({ device_id: String(screen._id) }, person, app)]);
+    expect(both.map((result) => result.status).sort()).toEqual(['fulfilled', 'rejected']);
+    const lost = both.find((result) => result.status === 'rejected') as PromiseRejectedResult;
+    expect(await refusal(Promise.reject(lost.reason))).toMatchObject({ code: 'CONFLICT', reason: 'USER_LIMIT' });
+    expect(await SimulatorSessionModel.countDocuments({ owner_id: person.id })).toBe(1);
+    expect(calls(worker, 'POST', /^\/sessions$/)).toHaveLength(1);
+  });
+
+  it('hold the total when different people launch at once', async () => {
+    await settings({ limits: { max_sessions: 1 } });
+    const app = await application();
+    const screen = await device();
+    const both = await Promise.allSettled([launch({ device_id: String(screen._id) }, actor(), app), launch({ device_id: String(screen._id) }, actor(), app)]);
+    const lost = both.find((result) => result.status === 'rejected') as PromiseRejectedResult;
+    expect(await refusal(Promise.reject(lost.reason))).toMatchObject({ reason: 'AT_CAPACITY' });
+    expect(await SimulatorSessionModel.countDocuments()).toBe(1);
   });
 });
 

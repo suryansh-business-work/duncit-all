@@ -68,7 +68,7 @@ export const simulatorStudioResolvers = {
     updateSimulatorRecording: async (_p: Parent, args: ById & Input, ctx: GraphQLContext) =>
       simulatorRecordingService.update(args.id, args.input, await requireSimulator(ctx, 'simulator.recordings.create', 'updateSimulatorRecording')),
     reviewSimulatorRecording: async (_p: Parent, args: ById & Input, ctx: GraphQLContext) =>
-      simulatorRecordingService.review(args.id, args.input, await requireSimulator(ctx, 'simulator.recordings.view', 'reviewSimulatorRecording')),
+      simulatorRecordingService.review(args.id, args.input, await requireSimulator(ctx, 'simulator.video.publish', 'reviewSimulatorRecording')),
     addSimulatorVoiceNote: async (_p: Parent, args: ById & Input, ctx: GraphQLContext) =>
       simulatorRecordingService.addVoiceNote(args.id, args.input, await requireSimulator(ctx, 'simulator.recordings.create', 'addSimulatorVoiceNote')),
     downloadSimulatorRecording: async (_p: Parent, args: ById, ctx: GraphQLContext) =>

@@ -249,6 +249,15 @@ describe('the privacy review', () => {
     expect(timesAsked(LIST)).toBe(before);
   });
 
+  it('is decided only by a person who may publish; anybody else sees the verdict', async () => {
+    allow(ALL.filter((permission) => permission !== 'simulator.video.publish'));
+    await show({ privacy_status: 'APPROVED', privacy_reviewer_name: 'Ravi', privacy_reviewed_at: '2026-11-21T10:30:00.000Z' });
+    expect(screen.getByText('Privacy review', { selector: 'h6, p' })).toBeInTheDocument();
+    expect(screen.getByText(`Ravi, ${formatDateTime('2026-11-21T10:30:00.000Z')}`)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Approve' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Reject' })).not.toBeInTheDocument();
+  });
+
   it('says who decided, when and why', async () => {
     await show({ privacy_status: 'REJECTED', privacy_note: 'A phone number shows', privacy_reviewer_name: 'Ravi', privacy_reviewed_at: '2026-11-21T10:30:00.000Z' });
     expect(screen.getByText(`Ravi, ${formatDateTime('2026-11-21T10:30:00.000Z')}`)).toBeInTheDocument();

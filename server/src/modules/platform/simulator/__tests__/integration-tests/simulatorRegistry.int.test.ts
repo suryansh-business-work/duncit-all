@@ -1,3 +1,6 @@
+jest.mock('node:dns/promises', () => ({ lookup: jest.fn() }));
+
+import { lookup } from 'node:dns/promises';
 import { SimulatorApplicationModel } from '../../registry/simulatorApplication.model';
 import { simulatorApplicationService } from '../../registry/simulatorApplication.service';
 import { SimulatorDeviceModel } from '../../registry/simulatorDevice.model';
@@ -9,6 +12,7 @@ import type { SimulatorActor } from '../../access/simulatorAccess.service';
 import { actor, deviceInput, eventsOf, holding, newId, productionApplication, refusal, stagingApplication } from '../support/coreFixtures';
 
 const realFetch = global.fetch;
+const lookupMock = lookup as unknown as jest.Mock;
 const admin = actor();
 
 beforeAll(async () => {
@@ -158,6 +162,8 @@ describe('an application', () => {
 });
 
 describe('the health of an application', () => {
+  beforeEach(() => lookupMock.mockReset().mockResolvedValue([{ address: '93.184.216.34', family: 4 }]));
+
   it.each([
     [200, 'UP'],
     [302, 'UP'],
@@ -179,6 +185,28 @@ describe('the health of an application', () => {
     const id = await stored();
     global.fetch = jest.fn().mockRejectedValue(new TypeError('fetch failed'));
     await expect(simulatorApplicationService.check(id)).resolves.toMatchObject({ health_status: 'DOWN', health_code: 0 });
+  });
+
+  it('is down, not refused, when the name does not resolve', async () => {
+    const id = await stored();
+    lookupMock.mockRejectedValue(Object.assign(new Error('getaddrinfo ENOTFOUND'), { code: 'ENOTFOUND' }));
+    global.fetch = jest.fn().mockRejectedValue(new TypeError('fetch failed'));
+    await expect(simulatorApplicationService.check(id)).resolves.toMatchObject({ health_status: 'DOWN', health_code: 0 });
+  });
+
+  it.each([
+    ['a private name', 'http://localhost:3000', null],
+    ['a link-local address', 'http://169.254.169.254', null],
+    ['a public name that resolves to a private address', 'https://staging.partners.duncit.com', { address: '10.0.0.7', family: 4 }],
+    ['a public name with one private IPv6 address', 'https://staging.partners.duncit.com', { address: 'fd00::1', family: 6 }],
+  ])('is never asked from the server at %s', async (_what, base_url, resolved) => {
+    const id = await stored({ base_url });
+    if (resolved) lookupMock.mockResolvedValue([{ address: '93.184.216.34', family: 4 }, resolved]);
+    const fetchMock = jest.fn();
+    global.fetch = fetchMock;
+    await expect(simulatorApplicationService.check(id)).rejects.toEqual(refusal('BAD_USER_INPUT', { field: 'base_url' }));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect((await SimulatorApplicationModel.findById(id).lean())?.health_checked_at).toBeFalsy();
   });
 });
 

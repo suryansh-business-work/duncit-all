@@ -60,7 +60,7 @@ const ROWS: Row[] = [
   ['stopSimulatorRecording', RECORD, { session_id: ID }, simulatorRecordingService, 'stop', [ID]],
   ['restartSimulatorRecording', RECORD, { session_id: ID }, simulatorRecordingService, 'restart', [ID]],
   ['updateSimulatorRecording', RECORD, { id: ID, input: INPUT }, simulatorRecordingService, 'update', [ID, INPUT]],
-  ['reviewSimulatorRecording', VIEW, { id: ID, input: INPUT }, simulatorRecordingService, 'review', [ID, INPUT]],
+  ['reviewSimulatorRecording', PUBLISH, { id: ID, input: INPUT }, simulatorRecordingService, 'review', [ID, INPUT]],
   ['addSimulatorVoiceNote', RECORD, { id: ID, input: INPUT }, simulatorRecordingService, 'addVoiceNote', [ID, INPUT]],
   ['downloadSimulatorRecording', 'simulator.recordings.download', { id: ID }, simulatorRecordingService, 'download', [ID]],
   ['deleteSimulatorRecording', 'simulator.recordings.delete', { id: ID }, simulatorRecordingService, 'remove', [ID]],

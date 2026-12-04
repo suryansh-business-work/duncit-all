@@ -30,10 +30,10 @@ export default function AskDuncitFeedbackPage() {
   const [open, setOpen] = useState<FeedbackRow | null>(null);
   const [conversationId, setConversationId] = useState<string | null>(null);
 
-  const submit = async (values: AskDuncitReviewValues) => {
-    if (!open) return;
+  // Only the review form calls this, and it mounts with a row: the row comes from there.
+  const submit = async (row: FeedbackRow, values: AskDuncitReviewValues) => {
     try {
-      const { data } = await review({ variables: { messageId: open.id, status: values.status, note: values.note, addToKnowledge: values.add_to_knowledge } });
+      const { data } = await review({ variables: { messageId: row.id, status: values.status, note: values.note, addToKnowledge: values.add_to_knowledge } });
       notifySuccess(t(data?.reviewAskDuncitFeedback.knowledge_draft_id ? 'ai.askDuncit.feedback.drafted' : 'ai.askDuncit.saved'));
       setOpen(null);
       refetchRef.current?.();
@@ -78,7 +78,7 @@ export default function AskDuncitFeedbackPage() {
           <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', mb: 1.5, color: 'text.secondary' }}>
             {open?.content}
           </Typography>
-          {open && <AskDuncitReviewForm key={open.id} formId={FORM_ID} onSubmit={submit} />}
+          {open && <AskDuncitReviewForm key={open.id} formId={FORM_ID} onSubmit={(values) => submit(open, values)} />}
         </DialogContent>
         <DialogActions>
           {open && <DuncitButton onClick={() => setConversationId(open.conversation_id)}>{t('ai.askDuncit.openConversation')}</DuncitButton>}

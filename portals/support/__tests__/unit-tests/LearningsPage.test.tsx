@@ -101,6 +101,14 @@ describe('the Learnings table', () => {
     await waitFor(() => expect(notify.error).toHaveBeenCalledWith("Couldn't get the share link."));
   });
 
+  it('copies nothing when the server answers without a link', async () => {
+    const noLink = { ...shareLinkMock('unused'), result: { data: null } };
+    renderPage([...base(), tableMock([makeLearning()]), noLink]);
+    await pick('Copy share link');
+    await waitFor(() => expect(notify.error).toHaveBeenCalledWith("Couldn't get the share link."));
+    expect(writeText).not.toHaveBeenCalled();
+  });
+
   it('opens the insights of that one learning', async () => {
     renderPage([...base(), tableMock([makeLearning()])]);
     await pick('Insights');

@@ -855,6 +855,7 @@ import { ScrollRail } from '@duncit/ui';
 | `sx` | `SxProps<Theme>` | no | — | Merged onto the scroll container, e.g. a card surface, `scrollSnapType`, `minHeight`. |
 | `contentSx` | `SxProps<Theme>` | no | — | Merged onto the inner row, e.g. an inset baked into the scrollable width. |
 | `alignItems` | `'stretch' \| 'flex-start' \| 'center' \| 'flex-end'` | no | `'stretch'` | Cross-axis alignment of the row. |
+| `arrows` | `boolean` | no | `true` | The chevron buttons. Pass `false` for a row of small tiles (Home's category tiles), where an arrow would cover a tile; the row still swipes and scrolls, and its half-shown last entry says so. |
 
 The arrow labels come from `ui.scrollRail.previous` / `ui.scrollRail.next` in `UI_BUNDLE`.
 

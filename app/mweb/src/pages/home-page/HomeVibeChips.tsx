@@ -125,7 +125,7 @@ export default function HomeVibeChips({
       {action && <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>{action}</Box>}
 
       {hasCategories && (
-        <HomeRail gap={1}>
+        <HomeRail gap={1} arrows={false}>
           <VibeTab
             testId="vibe-chip-all"
             label={t('mweb.home.vibeAll')}

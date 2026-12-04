@@ -89,6 +89,19 @@ describe('ScrollRail', () => {
     await waitFor(() => expect(scrollBy).toHaveBeenCalledWith({ left: 340, behavior: 'smooth' }));
   });
 
+  it('draws no arrows when told not to, even on overflow — the row still scrolls', () => {
+    Object.assign(metrics, { scrollWidth: 1000, clientWidth: 400, scrollLeft: 0 });
+    render(
+      <ScrollRail testId="vibe-tiles" arrows={false}>
+        {cards}
+      </ScrollRail>
+    );
+
+    expect(screen.getByTestId('vibe-tiles')).toHaveTextContent('DUN-POD-4822');
+    expect(screen.queryByRole('button', { name: 'Scroll left' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Scroll right' })).not.toBeInTheDocument();
+  });
+
   it('re-measures on scroll: at the far end the left arrow wakes and the right one fades', async () => {
     Object.assign(metrics, { scrollWidth: 1000, clientWidth: 400, scrollLeft: 0 });
     const { container } = render(<ScrollRail>{cards}</ScrollRail>);

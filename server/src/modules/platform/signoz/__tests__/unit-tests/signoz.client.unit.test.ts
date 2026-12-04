@@ -149,17 +149,49 @@ describe('signozSql', () => {
 });
 
 describe('listDashboards and probeSignoz', () => {
-  it('lists the dashboards, or none when SigNoz sends no list', async () => {
-    mockFetch.mockResolvedValueOnce(reply(200, { data: [{ id: 'd1', data: { title: 'T' } }] }));
-    await expect(listDashboards(CFG)).resolves.toEqual([{ id: 'd1', data: { title: 'T' } }]);
+  const listed = (count: number, from = 0) =>
+    Array.from({ length: count }, (_, index) => ({ id: `d${from + index}`, name: `slug-${from + index}`, spec: { display: { name: `Board ${from + index}` } } }));
+
+  it('lists the dashboards from the v2 list, titled by their display name', async () => {
+    mockFetch.mockResolvedValueOnce(
+      reply(200, { data: { total: 3, dashboards: [{ id: 'd1', name: 'errors', spec: { display: { name: 'Errors', description: 'All of them' } } }, { id: 'd2', name: 'bare' }, { id: 'd3' }] } }),
+    );
+    await expect(listDashboards(CFG)).resolves.toEqual([
+      { id: 'd1', data: { title: 'Errors', description: 'All of them' } },
+      { id: 'd2', data: { title: 'bare', description: undefined } },
+      { id: 'd3', data: { title: '', description: undefined } },
+    ]);
+    expect(mockFetch.mock.calls[0][1]).toBe(`${CFG.url}/api/v2/dashboards?limit=200&offset=0`);
+  });
+
+  it('reads every page, and stops at the total', async () => {
+    mockFetch.mockResolvedValueOnce(reply(200, { data: { total: 250, dashboards: listed(200) } })).mockResolvedValueOnce(reply(200, { data: { total: 250, dashboards: listed(50, 200) } }));
+    const rows = await listDashboards(CFG);
+    expect(rows).toHaveLength(250);
+    expect(rows[249]).toEqual({ id: 'd249', data: { title: 'Board 249', description: undefined } });
+    expect(mockFetch.mock.calls[1][1]).toBe(`${CFG.url}/api/v2/dashboards?limit=200&offset=200`);
+    mockFetch.mockReset().mockResolvedValueOnce(reply(200, { data: { total: 200, dashboards: listed(200) } }));
+    await expect(listDashboards(CFG)).resolves.toHaveLength(200);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('never asks forever when a full page comes without a total', async () => {
+    mockFetch.mockResolvedValueOnce(reply(200, { data: { dashboards: listed(200) } }));
+    await expect(listDashboards(CFG)).resolves.toHaveLength(200);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('lists none when SigNoz sends no list', async () => {
     mockFetch.mockResolvedValueOnce(reply(200, { data: null }));
+    await expect(listDashboards(CFG)).resolves.toEqual([]);
+    mockFetch.mockResolvedValueOnce(reply(200, { data: { dashboards: null } }));
     await expect(listDashboards(CFG)).resolves.toEqual([]);
   });
 
   it('reads the version, then counts the dashboards', async () => {
-    mockFetch.mockResolvedValueOnce(reply(200, { version: 'v0.127.1' })).mockResolvedValueOnce(reply(200, { data: [{ id: 'a' }, { id: 'b' }] }));
+    mockFetch.mockResolvedValueOnce(reply(200, { version: 'v0.127.1' })).mockResolvedValueOnce(reply(200, { data: { total: 2, dashboards: [{ id: 'a' }, { id: 'b' }] } }));
     await expect(probeSignoz(CFG)).resolves.toEqual({ version: 'v0.127.1', dashboards: 2 });
-    mockFetch.mockResolvedValueOnce(reply(200, {})).mockResolvedValueOnce(reply(200, { data: [] }));
+    mockFetch.mockResolvedValueOnce(reply(200, {})).mockResolvedValueOnce(reply(200, { data: { total: 0, dashboards: [] } }));
     await expect(probeSignoz(CFG)).resolves.toEqual({ version: null, dashboards: 0 });
   });
 });
@@ -177,17 +209,17 @@ describe('signozConnection', () => {
   });
 
   it('reports the version and how many dashboards the key can see', async () => {
-    mockFetch.mockResolvedValueOnce(reply(200, { version: 'v0.127.1' })).mockResolvedValueOnce(reply(200, { data: [{ id: 'a' }] }));
+    mockFetch.mockResolvedValueOnce(reply(200, { version: 'v0.127.1' })).mockResolvedValueOnce(reply(200, { data: { total: 1, dashboards: [{ id: 'a' }] } }));
     await expect(signozConnection(entry({ url: 'https://signoz.example.test/', api_key: 'key-1' }))).resolves.toEqual({
       ok: true,
       message: 'Connected to SigNoz v0.127.1',
       details: ['1 dashboard(s) in SigNoz.'],
     });
-    expect(mockFetch.mock.calls[1][1]).toBe('https://signoz.example.test/api/v1/dashboards');
+    expect(mockFetch.mock.calls[1][1]).toBe('https://signoz.example.test/api/v2/dashboards?limit=200&offset=0');
   });
 
   it('says Connected without a version SigNoz did not send', async () => {
-    mockFetch.mockResolvedValueOnce(reply(200, {})).mockResolvedValueOnce(reply(200, { data: [] }));
+    mockFetch.mockResolvedValueOnce(reply(200, {})).mockResolvedValueOnce(reply(200, { data: { total: 0, dashboards: [] } }));
     await expect(signozConnection(entry({ url: CFG.url, api_key: 'k' }))).resolves.toMatchObject({ ok: true, message: 'Connected to SigNoz' });
   });
 

@@ -131,8 +131,27 @@ export interface SignozDashboardRow {
   data?: { title?: string; description?: string } | null;
 }
 
+interface SignozDashboardPage {
+  data?: {
+    dashboards?: { id: string; name?: string; spec?: { display?: { name?: string; description?: string } } }[] | null;
+    total?: number;
+  } | null;
+}
+
+/** SigNoz's largest page of the dashboard list. */
+const DASHBOARD_PAGE = 200;
+
+/** Every dashboard, read a page at a time from the v2 list: SigNoz 0.135 and later answer 501 on the v1 one. */
 export async function listDashboards(cfg: SignozConfig): Promise<SignozDashboardRow[]> {
-  return (await signozRequest<{ data?: SignozDashboardRow[] | null }>(cfg, '/api/v1/dashboards')).data ?? [];
+  const rows: SignozDashboardRow[] = [];
+  for (;;) {
+    const page = (await signozRequest<SignozDashboardPage>(cfg, `/api/v2/dashboards?limit=${DASHBOARD_PAGE}&offset=${rows.length}`)).data;
+    const dashboards = page?.dashboards ?? [];
+    for (const { id, name, spec } of dashboards) {
+      rows.push({ id, data: { title: spec?.display?.name ?? name ?? '', description: spec?.display?.description } });
+    }
+    if (dashboards.length < DASHBOARD_PAGE || rows.length >= (page?.total ?? 0)) return rows;
+  }
 }
 
 /** Reads the version, then the dashboards: the first proves the URL, the second the key. */

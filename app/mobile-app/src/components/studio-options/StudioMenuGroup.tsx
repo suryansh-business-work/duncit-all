@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -39,7 +40,7 @@ export function StudioMenuGroup({ id, title, rows }: Readonly<Props>) {
         aria-expanded={open}
         tabIndex={0}
         onPress={() => setOpen((value) => !value)}
-        minHeight={44}
+        minHeight={layout.touchTargetIos}
         alignItems="center"
         justifyContent="space-between"
         paddingHorizontal={4}

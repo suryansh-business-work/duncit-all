@@ -2,6 +2,7 @@ import { Badge, Box, ButtonBase, IconButton, Typography } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { layout } from '@duncit/auth-tokens';
 import type { StudioOptionItem } from '@duncit/utils';
 import { profileIcon } from '../../components/app-header/profile-drawer/profileIcons';
 import { STUDIO_OPTION_ICON } from '../../components/app-header/profile-drawer/studioOptionIcons';
@@ -28,7 +29,7 @@ export default function StudioOptionRow({ item, studioTag, count = 0, onOpen, on
   const label = t(item.labelKey);
   const outside = item.path === undefined;
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', minHeight: 56 }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', minHeight: layout.menuRowMinHeight }}>
       <ButtonBase
         data-testid={`studio-option-${item.key}`}
         onClick={() => onOpen(item)}

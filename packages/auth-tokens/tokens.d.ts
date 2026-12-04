@@ -188,6 +188,33 @@ export interface AuthVisuals {
   };
 }
 
+/** The 8pt grid and the named gaps the Studio screens share (px). */
+export interface Spacing {
+  xs: number;
+  sm: number;
+  md: number;
+  lg: number;
+  xl: number;
+  xxl: number;
+  /** Page padding. */
+  screen: number;
+  /** Padding inside a card. */
+  card: number;
+  cardGap: number;
+  sectionGap: number;
+  labelField: number;
+  fieldField: number;
+}
+
+/** Minimum sizes: menu rows, touch targets and chips (px / dp). */
+export interface Layout {
+  menuRowMinHeight: number;
+  touchTargetIos: number;
+  touchTargetAndroid: number;
+  chipHeight: number;
+  chipGap: number;
+}
+
 export interface Radii {
   sm: number;
   md: number;
@@ -198,6 +225,14 @@ export interface Radii {
 
 export interface Typography {
   fontFamily: string;
+  /** Font sizes (px): page title, uppercase section header, body, hint, and the floor. */
+  size: {
+    title: number;
+    sectionHeader: number;
+    body: number;
+    hint: number;
+    min: number;
+  };
   weight: {
     regular: number;
     medium: number;
@@ -217,6 +252,8 @@ export const dark: ModeColors;
 export const colorThemes: Record<ColorThemeId, ColorTheme>;
 export const colorThemeDefaults: ColorThemeDefaults;
 export const auth: AuthVisuals;
+export const spacing: Spacing;
+export const layout: Layout;
 export const radii: Radii;
 export const typography: Typography;
 
@@ -230,6 +267,8 @@ declare const tokens: {
   colorThemes: Record<ColorThemeId, ColorTheme>;
   colorThemeDefaults: ColorThemeDefaults;
   auth: AuthVisuals;
+  spacing: Spacing;
+  layout: Layout;
   radii: Radii;
   typography: Typography;
 };

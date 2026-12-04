@@ -16,6 +16,8 @@ exports:
   - 'light'
   - 'dark'
   - 'auth'
+  - 'spacing'
+  - 'layout'
   - 'radii'
   - 'typography'
 ---
@@ -76,7 +78,15 @@ semantic   // { success:'#16833f', warning:'#b85609', error:'#dc2626',
            //   info:'#2a6aee', secondary:'#8b5cf6', accent:'#06b6d4' }   ← mode-less, see below
 surface    // { bg:'#f2f3ef', paper:'#ffffff', soft:'#ebede8', border:'#e3e5df' }
 radii      // { sm: 8, md: 10, lg: 16, xl: 24, pill: 999 }
+spacing    // { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32,
+           //   screen: 16, card: 16, cardGap: 12, sectionGap: 24, labelField: 8, fieldField: 16 }
+layout     // { menuRowMinHeight: 56, touchTargetIos: 44, touchTargetAndroid: 48, chipHeight: 36, chipGap: 8 }
+typography.size // { title: 20, sectionHeader: 13, body: 15, hint: 13, min: 12 }
 ```
+
+`spacing`, `layout` and `typography.size` are the Studio layout rules shared by the Partner app,
+mWeb and the native app: an 8pt grid, menu rows at least 56 tall, chips 36 tall and 8 apart that
+wrap, and no text smaller than 12. Read them instead of typing the numbers.
 
 The two mode palettes are deliberately the same shape, key for key — that is what lets a
 theme switch modes by swapping the object:
@@ -256,7 +266,7 @@ destructure them without a length check.
 
 ## API
 
-Nine named exports plus a default. Every one is a frozen data object — there are no
+Eleven named exports plus a default. Every one is a frozen data object — there are no
 functions, no options and no defaults to pass.
 
 | Export | Type | Contents |
@@ -268,9 +278,11 @@ functions, no options and no defaults to pass.
 | `light` | `ModeColors` | Light palette — 19 keys. |
 | `dark` | `ModeColors` | Dark palette — the same 19 keys. |
 | `auth` | `AuthVisuals` | `accent`, `avatars`, `avatarRing`, `bgGradient`, `cardGradient`, `hero`, `fit`, `legal`. |
+| `spacing` | `Spacing` | The 8pt grid `xs`–`xxl` (4–32) and the named gaps `screen`, `card`, `cardGap`, `sectionGap`, `labelField`, `fieldField` (px). |
+| `layout` | `Layout` | `menuRowMinHeight`, `touchTargetIos`, `touchTargetAndroid`, `chipHeight`, `chipGap` (px / dp). |
 | `radii` | `Radii` | `sm`, `md`, `lg`, `xl`, `pill` (numbers, px). |
-| `typography` | `Typography` | `fontFamily` plus six named `weight`s. |
-| default | the whole object | All nine under one import. |
+| `typography` | `Typography` | `fontFamily`, five `size`s (`title`, `sectionHeader`, `body`, `hint`, `min`) and six named `weight`s. |
+| default | the whole object | All eleven under one import. |
 
 | Type | Shape |
 | --- | --- |

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 
 import { FieldLabel } from '@/components/Field';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -45,7 +46,7 @@ export function ChipArrayField({
     <YStack gap={6}>
       <FieldLabel label={label} required={required} testID={testID} />
       {value.length > 0 ? (
-        <XStack gap={6} flexWrap="wrap">
+        <XStack gap={layout.chipGap} flexWrap="wrap">
           {value.map((tag) => (
             <XStack
               key={tag}
@@ -57,7 +58,7 @@ export function ChipArrayField({
               onPress={() => onChange(value.filter((item) => item !== tag))}
               alignItems="center"
               gap={4}
-              minHeight={32}
+              minHeight={layout.chipHeight}
               paddingHorizontal={12}
               borderRadius={999}
               backgroundColor="$primary"

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 import {
   hourChips,
   MERIDIEMS,
@@ -53,7 +54,7 @@ export function TimeChip({
       aria-checked={selected}
       aria-disabled={blocked}
       onPress={blocked ? undefined : onPress}
-      minHeight={36}
+      minHeight={layout.chipHeight}
       justifyContent="center"
       paddingHorizontal={paddingHorizontal}
       opacity={blocked ? 0.35 : 1}
@@ -143,7 +144,7 @@ export function TimeChipRows({
           ))}
         </XStack>
       </ScrollView>
-      <XStack gap={6} flexWrap="wrap">
+      <XStack gap={layout.chipGap} flexWrap="wrap">
         {MINUTES.map((m) => (
           <TimeChip
             key={m}

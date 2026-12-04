@@ -1,6 +1,7 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { Box, ButtonBase, Collapse, Divider, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { layout } from '@duncit/auth-tokens';
 import { SURFACE_SX } from '../../theme';
 
 interface Props {
@@ -37,7 +38,7 @@ export default function StudioMenuGroup({ id, title, rows }: Readonly<Props>) {
         aria-expanded={open}
         aria-controls={panelId}
         data-testid={`${panelId}-toggle`}
-        sx={{ width: '100%', minHeight: 44, justifyContent: 'space-between', px: 0.5, mb: 1 }}
+        sx={{ width: '100%', minHeight: layout.touchTargetIos, justifyContent: 'space-between', px: 0.5, mb: 1 }}
       >
         <Typography component="h2" sx={{ fontSize: 13, fontWeight: 600, letterSpacing: 0.6, textTransform: 'uppercase', color: 'text.secondary' }}>
           {title}

@@ -14,6 +14,8 @@ export const {
   colorThemes,
   colorThemeDefaults,
   auth,
+  spacing,
+  layout,
   radii,
   typography,
 } = tokens;

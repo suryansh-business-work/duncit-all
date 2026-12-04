@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -59,7 +60,7 @@ export function HashtagChipsField({ form }: Readonly<Props>) {
               {hashtags}
             </Text>
             {tags.length > 0 ? (
-              <XStack gap={6} flexWrap="wrap">
+              <XStack gap={layout.chipGap} flexWrap="wrap">
                 {tags.map((tag) => (
                   <XStack
                     key={tag}
@@ -67,7 +68,7 @@ export function HashtagChipsField({ form }: Readonly<Props>) {
                     alignItems="center"
                     gap={4}
                     borderRadius={999}
-                    minHeight={32}
+                    minHeight={layout.chipHeight}
                     paddingHorizontal={12}
                     backgroundColor="$primary"
                   >

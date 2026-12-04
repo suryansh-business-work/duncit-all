@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -41,7 +42,7 @@ export function StudioOptionRow({
 }: Readonly<Props>) {
   const { color: ink, muted } = useThemeColors();
   return (
-    <XStack alignItems="center" minHeight={56}>
+    <XStack alignItems="center" minHeight={layout.menuRowMinHeight}>
       <XStack
         testID={testID}
         role="button"

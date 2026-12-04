@@ -1,6 +1,6 @@
 import { createTheme, alpha } from '@mui/material/styles';
 import type { PaletteMode } from '@mui/material';
-import { brand, neutral, semantic, light, dark, radii, type ModeColors } from '@duncit/auth-tokens';
+import { brand, neutral, semantic, light, dark, layout, radii, typography, type ModeColors } from '@duncit/auth-tokens';
 import { focusVisibleGlobalCss, reducedMotionGlobalCss, withPress } from '@duncit/buttons';
 
 // Design-system tokens now come from the shared @duncit/auth-tokens package so
@@ -135,7 +135,8 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
     subtitle1: { fontWeight: 600, lineHeight: 1.3 },
     subtitle2: { fontWeight: 600, lineHeight: 1.3 },
     button: { fontWeight: 600, textTransform: 'none', letterSpacing: 0 },
-    body1: { fontSize: '0.95rem', lineHeight: 1.4 },
+    // Body text at the shared Studio body size (15), as the native app draws it.
+    body1: { fontSize: typography.size.body, lineHeight: 1.4 },
     body2: { fontSize: '0.875rem', lineHeight: 1.4 },
     caption: { fontSize: '0.75rem', lineHeight: 1.35 },
   },
@@ -303,7 +304,8 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
           root: {
             borderRadius: RADIUS.pill,
             fontWeight: 600,
-            height: 32,
+            // The shared chip height (36), a comfortable touch target on every surface.
+            height: layout.chipHeight,
             paddingInline: 6,
             fontSize: '0.8125rem',
           },

@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -35,7 +36,7 @@ function FilterChip({ label, active, onPress, testID }: Readonly<ChipProps>) {
       aria-label={label}
       aria-checked={active}
       onPress={onPress}
-      minHeight={36}
+      minHeight={layout.chipHeight}
       alignItems="center"
       paddingHorizontal={14}
       borderRadius={999}
@@ -83,7 +84,7 @@ export function ProductPickerFilters({ criteria, onChange, onClear, brands }: Re
       </XStack>
 
       {brands.length > 0 ? (
-        <XStack gap={8} flexWrap="wrap">
+        <XStack gap={layout.chipGap} flexWrap="wrap">
           <FilterChip
             testID="product-brand-all"
             label={t('podProduct.allBrands')}
@@ -102,7 +103,7 @@ export function ProductPickerFilters({ criteria, onChange, onClear, brands }: Re
         </XStack>
       ) : null}
 
-      <XStack gap={8} flexWrap="wrap">
+      <XStack gap={layout.chipGap} flexWrap="wrap">
         {POD_PRODUCT_SORTS.map((option) => (
           <FilterChip
             key={option.value}

@@ -1,6 +1,6 @@
 {
   "name": "mweb-app",
-  "version": "1.87.1368",
+  "version": "1.87.1369",
   "private": true,
   "scripts": {
     "deps:check": "node ../../scripts/deps.mjs check",
@@ -30,6 +30,7 @@
     "@duncit/buttons": "workspace:*",
     "@duncit/category": "workspace:*",
     "@duncit/club-form": "workspace:*",
+    "@duncit/club-hosts": "workspace:*",
     "@duncit/datetime": "workspace:*",
     "@duncit/dialogs": "workspace:*",
     "@duncit/earn": "workspace:*",
@@ -62,6 +63,7 @@
     "@duncit/venue-rentals": "workspace:*",
     "@duncit/verification": "workspace:*",
     "@duncit/virtual-scroll": "workspace:*",
+    "@duncit/whatsapp-groups": "workspace:*",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@fontsource-variable/quicksand": "^5.3.0",

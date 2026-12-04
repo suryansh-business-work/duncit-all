@@ -9,8 +9,10 @@ import esmTokens, {
   dark,
   light,
   neutral,
+  layout,
   radii,
   semantic,
+  spacing,
   surface,
   typography,
 } from '../tokens.mjs';
@@ -32,6 +34,17 @@ describe('@duncit/auth-tokens ESM view (tokens.mjs)', () => {
     expect(auth).toBe(raw.auth);
     expect(radii).toBe(raw.radii);
     expect(typography).toBe(raw.typography);
+    expect(spacing).toBe(raw.spacing);
+    expect(layout).toBe(raw.layout);
+  });
+
+  it('holds the Studio layout rules: an 8pt grid, 56 menu rows, 36 chips 8 apart, a 12 font floor', () => {
+    expect([spacing.xs, spacing.sm, spacing.md, spacing.lg, spacing.xl, spacing.xxl]).toEqual([4, 8, 12, 16, 24, 32]);
+    expect(spacing).toMatchObject({ screen: 16, card: 16, cardGap: 12, sectionGap: 24, labelField: 8, fieldField: 16 });
+    expect(layout).toEqual({ menuRowMinHeight: 56, touchTargetIos: 44, touchTargetAndroid: 48, chipHeight: 36, chipGap: 8 });
+    expect(typography.size).toEqual({ title: 20, sectionHeader: 13, body: 15, hint: 13, min: 12 });
+    // No size drops under the floor.
+    expect(Math.min(...Object.values(typography.size))).toBe(typography.size.min);
   });
 
   it('exposes concrete token values (spot-check across scales and modes)', () => {

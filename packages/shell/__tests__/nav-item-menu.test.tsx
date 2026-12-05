@@ -61,7 +61,8 @@ describe('the three-dot menu beside a count', () => {
     renderRow(chats);
     const menu = await openMenu();
     expect(within(menu).getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['Show unread chats', 'Mark all as read']);
-    expect(screen.getByRole('button', { name: 'More for Instagram DMs' })).toHaveAttribute('aria-expanded', 'true');
+    // The open menu is modal: everything behind it, its own button too, is aria-hidden until it closes.
+    expect(screen.getByRole('button', { name: 'More for Instagram DMs', hidden: true })).toHaveAttribute('aria-expanded', 'true');
     expect(within(screen.getByTestId('shell-nav-menu-unread')).getByTestId('FilterListIcon')).toBeInTheDocument();
   });
 

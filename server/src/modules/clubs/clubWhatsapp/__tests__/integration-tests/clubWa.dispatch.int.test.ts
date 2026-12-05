@@ -12,7 +12,7 @@ import { ClubWaDestinationStateModel, ClubWaEventModel, ClubWaGlobalModel, ClubW
 import { automatedClub, booking, GROUP_JID, linkedAccount, minutes, pod, T0, user } from '../support/clubWaFixtures';
 
 const gateway = { sendText: jest.fn(), sendMedia: jest.fn() };
-jest.mock('@modules/crm/whatsapp/whatsapp.gateway', () => ({ gatewayClient: async () => gateway }));
+jest.mock('@modules/crm/whatsapp/whatsapp.gateway', () => ({ ...jest.requireActual('@modules/crm/whatsapp/whatsapp.gateway'), gatewayClient: async () => gateway }));
 
 afterEach(() => jest.restoreAllMocks());
 

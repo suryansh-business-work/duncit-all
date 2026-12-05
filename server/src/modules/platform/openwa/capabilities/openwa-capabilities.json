@@ -393,6 +393,7 @@
       "typed": false,
       "reason": null,
       "note": "Reject a ringing incoming call",
+      "engine_method": "rejectCall",
       "input": {
         "path": [
           "sessionId",
@@ -416,6 +417,7 @@
       "typed": false,
       "reason": null,
       "note": "Get business catalog info (Baileys engine only)",
+      "engine_method": "getCatalog",
       "input": {
         "path": [
           "sessionId"
@@ -438,6 +440,7 @@
       "typed": false,
       "reason": null,
       "note": "Get a specific product (Baileys engine only)",
+      "engine_method": "getProduct",
       "input": {
         "path": [
           "sessionId",
@@ -461,6 +464,7 @@
       "typed": false,
       "reason": null,
       "note": "List catalog products (Baileys engine only)",
+      "engine_method": "getProducts",
       "input": {
         "path": [
           "sessionId"
@@ -498,6 +502,7 @@
       "typed": false,
       "reason": null,
       "note": "Send a product message (Baileys engine only)",
+      "engine_method": "sendProduct",
       "input": {
         "path": [
           "sessionId"
@@ -582,6 +587,7 @@
       "typed": false,
       "reason": null,
       "note": "Demote a channel admin back to a subscriber",
+      "engine_method": "demoteChannelAdmin",
       "input": {
         "path": [
           "sessionId",
@@ -616,6 +622,7 @@
       "typed": false,
       "reason": null,
       "note": "Get all subscribed channels/newsletters",
+      "engine_method": "getSubscribedChannels",
       "input": {
         "path": [
           "sessionId"
@@ -661,6 +668,7 @@
       "typed": false,
       "reason": null,
       "note": "Get messages from a channel",
+      "engine_method": "getChannelMessages",
       "input": {
         "path": [
           "sessionId",
@@ -750,6 +758,7 @@
       "typed": false,
       "reason": null,
       "note": "Subscribe to a channel using invite code",
+      "engine_method": "subscribeToChannel",
       "input": {
         "path": [
           "sessionId"
@@ -775,14 +784,35 @@
       "method": "POST",
       "path": "/sessions/{sessionId}/channels/{channelId}/owner/transfer",
       "area": "channels",
-      "access": "WRITE",
-      "status": "EXCLUDED",
-      "tool": null,
+      "access": "DESTRUCTIVE",
+      "status": "IMPLEMENTED",
+      "tool": "openwa_channel_transfer_ownership",
       "engines": "baileys",
       "outward": true,
       "typed": false,
-      "reason": "IRREVERSIBLE",
-      "note": "Hands the business channel to someone else for good."
+      "reason": null,
+      "note": "Hand a business channel you own to another admin, for good: it cannot be undone and you stop being its owner. Show the user the channel and the new owner, and run it only after they say yes",
+      "engine_method": "transferChannelOwnership",
+      "input": {
+        "path": [
+          "sessionId",
+          "channelId"
+        ],
+        "query": null,
+        "body": {
+          "type": "object",
+          "properties": {
+            "newOwnerId": {
+              "type": "string",
+              "description": "WhatsApp ID of the account that becomes the new owner — a phone number, `<phone>@c.us` or `<lid>@lid`; a bare number is qualified for you. Anything that does not name an individual is rejected with 400 rather than handed to WhatsApp. This i"
+            }
+          },
+          "required": [
+            "newOwnerId"
+          ]
+        },
+        "body_type": "application/json"
+      }
     },
     {
       "op": "ChannelController_unsubscribe",
@@ -1181,7 +1211,8 @@
       "outward": true,
       "typed": false,
       "reason": null,
-      "note": "CRM › WhatsApp groups."
+      "note": "CRM › WhatsApp groups.",
+      "engine_method": "createGroup"
     },
     {
       "op": "GroupController_deletePicture",
@@ -1520,6 +1551,7 @@
       "typed": false,
       "reason": null,
       "note": "Set this account's member label in a group",
+      "engine_method": "setGroupMemberLabel",
       "input": {
         "path": [
           "sessionId",
@@ -1582,7 +1614,10 @@
       "outward": true,
       "typed": false,
       "reason": null,
-      "note": "Update group settings (announce / locked / ephemeral timer / member-add mode)",
+      "note": "Update group settings (announce / locked / ephemeral timer / member-add mode). The ephemeral timer is Baileys only; the other settings work on both engines.",
+      "engine_partial": [
+        "setGroupEphemeral"
+      ],
       "input": {
         "path": [
           "sessionId",
@@ -2128,6 +2163,7 @@
       "typed": false,
       "reason": null,
       "note": "Delete a label",
+      "engine_method": "deleteLabel",
       "input": {
         "path": [
           "sessionId",
@@ -2151,6 +2187,7 @@
       "typed": false,
       "reason": null,
       "note": "Get all labels (WhatsApp Business only)",
+      "engine_method": "getLabels",
       "input": {
         "path": [
           "sessionId"
@@ -2173,6 +2210,7 @@
       "typed": false,
       "reason": null,
       "note": "Get a specific label by ID",
+      "engine_method": "getLabelById",
       "input": {
         "path": [
           "sessionId",
@@ -2196,6 +2234,7 @@
       "typed": false,
       "reason": null,
       "note": "Get labels for a specific chat",
+      "engine_method": "getChatLabels",
       "input": {
         "path": [
           "sessionId",
@@ -2219,6 +2258,7 @@
       "typed": false,
       "reason": null,
       "note": "Get every chat carrying a label",
+      "engine_method": "getChatsByLabel",
       "input": {
         "path": [
           "sessionId",
@@ -2266,6 +2306,7 @@
       "typed": false,
       "reason": null,
       "note": "Create or update a label",
+      "engine_method": "upsertLabel",
       "input": {
         "path": [
           "sessionId",
@@ -2418,6 +2459,7 @@
       "typed": false,
       "reason": null,
       "note": "Click a button on a WhatsApp Business prompt (Baileys only)",
+      "engine_method": "clickButton",
       "input": {
         "path": [
           "sessionId"
@@ -2625,6 +2667,7 @@
       "typed": true,
       "reason": null,
       "note": "Live history of any chat (person, group, LID, channel) with evidence: openwa_chat_history.",
+      "engine_method": "getChatHistory",
       "input": {
         "path": [
           "sessionId",
@@ -2772,6 +2815,7 @@
       "typed": false,
       "reason": null,
       "note": "Get reactions for a specific message",
+      "engine_method": "getMessageReactions",
       "input": {
         "path": [
           "sessionId",
@@ -2796,6 +2840,7 @@
       "typed": false,
       "reason": null,
       "note": "Get delivery and read receipts for a specific message",
+      "engine_method": "getMessageReceipts",
       "input": {
         "path": [
           "sessionId",
@@ -3637,6 +3682,7 @@
       "typed": false,
       "reason": null,
       "note": "Cast a vote on a poll",
+      "engine_method": "votePoll",
       "input": {
         "path": [
           "sessionId"
@@ -4802,6 +4848,7 @@
       "typed": false,
       "reason": null,
       "note": "Subscribe to a chat's presence",
+      "engine_method": "subscribeToPresence",
       "input": {
         "path": [
           "sessionId"
@@ -4978,6 +5025,7 @@
       "typed": false,
       "reason": null,
       "note": "Get status updates from a specific contact",
+      "engine_method": "getContactStatus",
       "input": {
         "path": [
           "sessionId",
@@ -5001,6 +5049,7 @@
       "typed": false,
       "reason": null,
       "note": "Get all contact status updates",
+      "engine_method": "getContactStatuses",
       "input": {
         "path": [
           "sessionId"

@@ -1,14 +1,16 @@
 import { logs } from '@observability/log';
 import { isSealed, openToken, sealToken } from '@modules/crm/marketing/social/social.tokens';
-import { WaConnectionModel } from './whatsapp.model';
+import { WaConnectionModel, type WaEngine } from './whatsapp.model';
 import { createWaClient, createWaClientWithKeys, type WaClient } from './whatsapp.client';
 import { masterKeyCandidates } from './whatsapp.keys';
+import { baileysClient, routedClient } from './whatsapp.routing';
 
 /**
  * Where the OpenWA gateway is, and the key the server talks to it with. Nobody types either: the
  * address is the stack's own (OPENWA_INTERNAL_URL, else the one saved before), and the key is minted
  * with the gateway's master key, sealed in the database (AES-256-GCM) and never sent to a browser.
- * One gateway carries every linked account, so both are kept once, on the first account's row.
+ * The whatsapp-web.js gateway carries most accounts, so both are kept once, on the first account's
+ * row; the Baileys gateway uses the master key only (whatsapp.routing.ts).
  */
 export const GATEWAY_ROW = 'default';
 /** Name shown in the gateway's key list for the key the CRM mints. */
@@ -45,10 +47,17 @@ export async function loadGateway(): Promise<Gateway> {
 export const gatewayReady = (gateway: Gateway): boolean =>
   (gateway.baseUrl !== '' || !!process.env.OPENWA_INTERNAL_URL) && (gateway.apiKey !== '' || masterKeyCandidates().length > 0);
 
-/** The gateway, called with the stored key and, when it refuses that, the master key. */
-export async function gatewayClient(): Promise<WaClient> {
+/**
+ * The gateway client. Without an engine it routes each session's calls to the gateway that holds
+ * that session (whatsapp.routing.ts); with one it talks to that engine's gateway only, which is what
+ * linking an account needs (its session is created there). The first gateway is called with the
+ * stored key and, when it refuses that, the master key.
+ */
+export async function gatewayClient(engine?: WaEngine): Promise<WaClient> {
+  if (engine === 'baileys') return baileysClient();
   const { baseUrl, apiKey } = await loadGateway();
-  return createWaClient(baseUrl, apiKey);
+  const primary = createWaClient(baseUrl, apiKey);
+  return engine ? primary : routedClient(primary);
 }
 
 /** Mint an ADMIN key on the gateway with the given client and return it. */

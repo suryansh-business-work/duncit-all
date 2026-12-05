@@ -36,6 +36,9 @@ const refusal = (code: string, field?: string) => expect.objectContaining({ exte
 
 beforeAll(() => Promise.all([WaConnectionModel.init(), WaGroupModel.init(), WaGatewayLogModel.init(), WaCommunicationModel.init()]), 60_000);
 
+/** Only a number linked on Baileys can create a group (whatsapp.engines.int.test.ts covers the refusal). */
+const linkedOnBaileys = () => WaConnectionModel.collection.updateOne({ key: 'default' }, { $set: { engine: 'baileys' } });
+
 beforeEach(async () => {
   Object.values(gateway).forEach((fn) => fn.mockReset().mockResolvedValue({}));
   await WaConnectionModel.collection.insertOne({ key: 'default', phone: '919800000001', session_id: 'duncit-crm', status: 'CONNECTED' });
@@ -44,6 +47,7 @@ beforeEach(async () => {
 describe('a group from CRM', () => {
   it('is created with the numbers typed, remembered by its JID, and written down', async () => {
     gateway.createGroup.mockResolvedValue({ id: { _serialized: JID } });
+    await linkedOnBaileys();
     await expect(waGroups.create({ account_key: 'default', name: ' Lucknow Sketchers ', phones: ['+91 98000 00002', '919800000002', '919800000003'] }, by)).resolves.toEqual({ group_jid: JID, name: 'Lucknow Sketchers' });
     expect(gateway.createGroup).toHaveBeenCalledWith('duncit-crm', 'Lucknow Sketchers', ['919800000002@c.us', '919800000003@c.us']);
     expect(await WaGroupModel.findOne({ group_jid: JID }).lean()).toMatchObject({ name: 'Lucknow Sketchers', is_admin: true, accounts: [{ phone: '919800000001', is_admin: true }] });
@@ -149,6 +153,7 @@ describe('who may', () => {
 
   it('answers each mutation through the API for a CRM writer', async () => {
     gateway.createGroup.mockResolvedValue({ gid: JID });
+    await linkedOnBaileys();
     const ref = { account_key: 'default', group_jid: JID };
     const members = { ...ref, phones: ['919800000002'] };
     const M = waGroupsResolvers.Mutation;

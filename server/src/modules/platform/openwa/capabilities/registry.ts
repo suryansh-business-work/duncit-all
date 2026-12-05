@@ -55,6 +55,10 @@ export interface Capability {
   reason: ExclusionReason | null;
   note: string;
   input?: CapabilityInput;
+  /** The gateway engine method behind an engine-limited entry (checked against its engine matrix). */
+  engine_method?: string;
+  /** Engine methods that limit only part of this operation (its note says which part). */
+  engine_partial?: string[];
 }
 
 interface Registry {

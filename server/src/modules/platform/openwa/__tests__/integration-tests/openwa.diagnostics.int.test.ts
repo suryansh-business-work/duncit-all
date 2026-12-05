@@ -1,7 +1,7 @@
 import * as gateway from '@modules/crm/whatsapp/whatsapp.gateway';
 import { WaConnectionModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { ASSESSED_VERSION } from '../../capabilities/registry';
-import { listOpenWaAccounts, resolveAccount } from '../../openwa.accounts';
+import { listOpenWaAccounts, resolveAccount, accountsThatCanRun } from '../../openwa.accounts';
 import { openWaAnalytics } from '../../openwa.analytics';
 import { listAudit, pruneAudit } from '../../openwa.audit';
 import { diagnostics } from '../../openwa.diagnostics';
@@ -56,11 +56,50 @@ describe('diagnostics — a healthy integration', () => {
       accounts: [{ id: 'default', status: 'CONNECTED' }],
     });
     expect(d.last_event_at).not.toBeNull();
-    expect(stateOf(d)).toEqual({ gateway: 'OK', version: 'OK', registry: 'OK', engine: 'OK', accounts: 'OK', webhooks: 'OK', events: 'OK', deliveries: 'OK' });
+    expect(stateOf(d)).toEqual({ gateway: 'OK', version: 'OK', registry: 'OK', engine: 'OK', baileys: 'WARN', groups: 'WARN', accounts: 'OK', webhooks: 'OK', events: 'OK', deliveries: 'OK' });
+    expect(messageOf(d, 'baileys')).toBe('Baileys gateway: This stack runs no Baileys gateway (OPENWA_BAILEYS_INTERNAL_URL is not set).');
+    expect(messageOf(d, 'groups')).toBe('No connected account can create groups: WhatsApp Web no longer can. Link a number on the Baileys engine in CRM › WhatsApp › Accounts › Add account.');
+    expect(d.gateways).toEqual([
+      { engine: 'whatsapp-web.js', configured: true, reachable: true, version: ASSESSED_VERSION, message: 'The gateway answers.' },
+      { engine: 'baileys', configured: false, reachable: false, version: null, message: 'This stack runs no Baileys gateway (OPENWA_BAILEYS_INTERNAL_URL is not set).' },
+    ]);
     expect(messageOf(d, 'gateway')).toBe('The gateway answers.');
     expect(messageOf(d, 'version')).toBe(`Gateway ${ASSESSED_VERSION}, as assessed.`);
     expect(messageOf(d, 'accounts')).toBe('1 of 1 linked accounts are connected.');
     expect(fake.callsTo('GET', '/webhooks/delivery-failures')[0].query).toEqual({ limit: '1000' });
+  });
+});
+
+describe('diagnostics — the Baileys gateway', () => {
+  beforeEach(() => {
+    process.env.OPENWA_BAILEYS_INTERNAL_URL = 'http://baileys.test';
+    process.env.OPENWA_API_MASTER_KEY = 'a-master-key-long-enough-for-the-gateway-0123456789';
+  });
+  afterEach(() => {
+    delete process.env.OPENWA_BAILEYS_INTERNAL_URL;
+    delete process.env.OPENWA_API_MASTER_KEY;
+  });
+
+  it('asks the Baileys gateway for its health, and finds an account that can create groups', async () => {
+    await linkOpenWaAccount();
+    await linkOpenWaAccount({ key: 'b1', session_id: 's2', phone: '918791234694', engine: 'baileys' });
+    healthyGateway();
+    fake.on('GET', '/sessions/s2/webhooks', { json: [{ id: 'wh2', url: URL, active: true }] });
+    const d = await diagnostics(settings);
+    expect(d.gateways[1]).toEqual({ engine: 'baileys', configured: true, reachable: true, version: ASSESSED_VERSION, message: 'The gateway answers.' });
+    expect(stateOf(d)).toMatchObject({ baileys: 'OK', groups: 'OK' });
+    expect(messageOf(d, 'baileys')).toBe(`Baileys gateway answers (${ASSESSED_VERSION}).`);
+    expect(messageOf(d, 'groups')).toBe('A connected account can create WhatsApp groups.');
+    expect(fake.calls.some((call) => call.origin === 'http://baileys.test' && call.path === '/health')).toBe(true);
+  });
+
+  it('warns when the Baileys gateway does not answer, without a version', async () => {
+    await linkOpenWaAccount();
+    healthyGateway();
+    fake.on('GET', '/health', (call) => (call.origin === 'http://baileys.test' ? { status: 503, json: { message: 'down' } } : { json: { status: 'ok', version: ASSESSED_VERSION } }));
+    const d = await diagnostics(settings);
+    expect(d.gateways[1]).toMatchObject({ engine: 'baileys', configured: true, reachable: false, version: null });
+    expect(stateOf(d).baileys).toBe('WARN');
   });
 });
 
@@ -273,14 +312,31 @@ describe('listOpenWaAccounts / resolveAccount', () => {
     await linkOpenWaAccount({ push_name: 'Duncit' });
     await WaConnectionModel.collection.insertOne({ key: 'raw' });
     expect(await listOpenWaAccounts({ ...settings, blocked_accounts: ['second'] })).toEqual([
-      { id: 'default', phone: '918791234693', name: 'Duncit', status: 'CONNECTED', is_primary: true, blocked: false },
-      { id: 'raw', phone: null, name: null, status: 'DISCONNECTED', is_primary: false, blocked: false },
-      { id: 'second', phone: null, name: null, status: 'CONNECTED', is_primary: false, blocked: true },
+      { id: 'default', phone: '918791234693', name: 'Duncit', status: 'CONNECTED', is_primary: true, blocked: false, engine: 'whatsapp-web.js' },
+      { id: 'raw', phone: null, name: null, status: 'DISCONNECTED', is_primary: false, blocked: false, engine: 'whatsapp-web.js' },
+      { id: 'second', phone: null, name: null, status: 'CONNECTED', is_primary: false, blocked: true, engine: 'whatsapp-web.js' },
     ]);
   });
 
   it('resolves an account without a session or a status as having neither', async () => {
     await WaConnectionModel.collection.insertOne({ key: 'raw' });
-    expect(await resolveAccount('raw', settings)).toEqual({ ok: true, account: { id: 'raw', phone: null, status: 'DISCONNECTED', sessionId: '' } });
+    expect(await resolveAccount('raw', settings)).toEqual({ ok: true, account: { id: 'raw', phone: null, status: 'DISCONNECTED', sessionId: '', engine: 'whatsapp-web.js' } });
+  });
+
+  it('prefers a connected account whose engine can run the capability, and keeps a named one as named', async () => {
+    await linkOpenWaAccount();
+    await linkOpenWaAccount({ key: 'b1', session_id: 's2', phone: '918791234694', engine: 'baileys' });
+    const catalog = { engines: 'baileys' as const };
+    expect(await resolveAccount(null, settings, catalog)).toMatchObject({ ok: true, account: { id: 'b1', engine: 'baileys', sessionId: 's2' } });
+    expect(await resolveAccount(null, settings, { engines: 'wwjs' })).toMatchObject({ ok: true, account: { id: 'default', engine: 'whatsapp-web.js' } });
+    expect(await resolveAccount(null, { ...settings, blocked_accounts: ['b1'] }, catalog)).toMatchObject({ ok: true, account: { id: 'default' } });
+    expect(await resolveAccount('default', settings, catalog)).toMatchObject({ ok: true, account: { id: 'default' } });
+    expect(await accountsThatCanRun(catalog, settings)).toEqual(['+918791234694 (account b1)']);
+    expect(await accountsThatCanRun({ engines: 'both' }, settings)).toEqual(['+918791234693 (account default)', '+918791234694 (account b1)']);
+    expect(await accountsThatCanRun(catalog, settings, { except: 'b1' })).toEqual([]);
+    expect(await accountsThatCanRun(catalog, settings, { firstEngine: 'baileys' })).toEqual(['+918791234693 (account default)', '+918791234694 (account b1)']);
+    expect(await accountsThatCanRun({ engines: 'wwjs' }, settings, { firstEngine: 'baileys' })).toEqual([]);
+    await linkOpenWaAccount({ key: 'nophone', session_id: 's5', phone: null, engine: 'baileys' });
+    expect(await accountsThatCanRun(catalog, settings)).toEqual(['+918791234694 (account b1)', 'account nophone']);
   });
 });

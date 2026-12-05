@@ -24,6 +24,17 @@ export const waLeadsTypeDefs = gql`
     is_linked: Boolean!
     last_error: String
     connected_at: String
+    "The WhatsApp engine the account is linked on: whatsapp-web.js or baileys (waEngines)."
+    engine: String!
+  }
+
+  "A WhatsApp engine an account can be linked on, and whether this server runs a gateway for it."
+  type WaEngineOption {
+    "whatsapp-web.js or baileys: the value waAddAccount takes."
+    id: String!
+    available: Boolean!
+    "What only this engine can do here, as OpenWA operation ids (openwa_capabilities)."
+    only_ops: [String!]!
   }
 
   type WaQr {
@@ -323,6 +334,8 @@ export const waLeadsTypeDefs = gql`
   extend type Query {
     "Every linked WhatsApp account, the first one first; refresh asks the gateway about each before answering."
     waAccounts(refresh: Boolean): [WaConnection!]!
+    "The WhatsApp engines an account can be linked on (waAddAccount engine)."
+    waEngines: [WaEngineOption!]!
     "An account's last-known status (no network call)."
     waConnection(
       "An account's id from waAccounts; left out, the first one."
@@ -368,7 +381,10 @@ export const waLeadsTypeDefs = gql`
     waGenerateApiKey(base_url: String, master_key: String): WaGeneratedKey!
       @deprecated(reason: "The server mints and keeps the gateway key by itself.")
     "Start linking one more WhatsApp account; read its QR with waQr, or ask for a code with waPairingCode. Refused once the most accounts are linked."
-    waAddAccount: WaConnection!
+    waAddAccount(
+      "whatsapp-web.js (left out) or baileys, from waEngines. Baileys creates groups and runs catalogs, labels and call rejection; the same number can be linked on both."
+      engine: String
+    ): WaConnection!
     "Create/start an account's session so a QR can be scanned. restart: stop the engine first (a session stuck before its QR)."
     waConnect(
       restart: Boolean

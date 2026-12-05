@@ -18,20 +18,12 @@ const DEFAULT_ROLES: readonly string[] = ['TECH_MANAGER'];
 const DUPLICATE_KEY = 11000;
 
 /**
- * Off until a person switches them on: they speak for the whole business number to every contact
- * (a story, the profile name or picture) or kill the account's browser.
+ * Switched off until a person saves another list in Tech › OpenWA › Settings: nothing. Stories,
+ * profile changes and force-kill used to start off; they stay guarded the way every change is: only
+ * the write or destructive seats may run them, each needs the person's yes (mcp_confirm), and an
+ * admin can still switch any of them off. A list an admin saved is never replaced by this default.
  */
-export const DEFAULT_DISABLED: readonly string[] = [
-  'StatusController_sendTextStatus',
-  'StatusController_sendImageStatus',
-  'StatusController_sendVideoStatus',
-  'StatusController_sendVoiceStatus',
-  'ProfileController_setName',
-  'ProfileController_setStatus',
-  'ProfileController_setPicture',
-  'ProfileController_deletePicture',
-  'SessionController_forceKill',
-];
+export const DEFAULT_DISABLED: readonly string[] = [];
 
 export const SETTINGS_LIMITS = {
   writesPerMinute: { min: 1, max: 60 },

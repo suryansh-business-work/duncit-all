@@ -39620,6 +39620,11 @@ export type MutationVoteProductReviewArgs = {
 };
 
 
+export type MutationWaAddAccountArgs = {
+  engine?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationWaAddContactsToLeadsArgs = {
   input: WaAddContactsInput;
 };
@@ -41079,6 +41084,8 @@ export type OpenAiUsageLogTablePage = {
 export type OpenWaAccount = {
   __typename?: 'OpenWaAccount';
   blocked: Scalars['Boolean']['output'];
+  /** The engine the account is linked on: whatsapp-web.js or baileys. It decides which capabilities it can run. */
+  engine: Scalars['String']['output'];
   id: Scalars['String']['output'];
   is_primary: Scalars['Boolean']['output'];
   name?: Maybe<Scalars['String']['output']>;
@@ -41099,6 +41106,17 @@ export type OpenWaAnalytics = {
   since: Scalars['String']['output'];
   timezone: Scalars['String']['output'];
   top_capabilities: Array<OpenWaCount>;
+};
+
+/** Coverage of one area of the gateway (messages, groups, …). */
+export type OpenWaAreaCoverage = {
+  __typename?: 'OpenWaAreaCoverage';
+  area: Scalars['String']['output'];
+  coverage_pct: Scalars['Float']['output'];
+  eligible: Scalars['Int']['output'];
+  executable: Scalars['Int']['output'];
+  mapped: Scalars['Int']['output'];
+  verified: Scalars['Int']['output'];
 };
 
 export type OpenWaAuditFilter = {
@@ -41147,12 +41165,21 @@ export type OpenWaCapability = {
   access: Scalars['String']['output'];
   area: Scalars['String']['output'];
   enabled: Scalars['Boolean']['output'];
+  /** An engine a connected account runs can do it; null when no engine is known. */
   engine_supported?: Maybe<Scalars['Boolean']['output']>;
   engines: Scalars['String']['output'];
+  /** Mapped to a tool, switched on, and a connected account's engine can do it: it can run now. */
+  executable: Scalars['Boolean']['output'];
   /** What still needs doing about it; null when nothing. */
   gap?: Maybe<Scalars['String']['output']>;
   /** JSON Schema of the tool's input (account_id instead of the session); null when Duncit does not run it. */
   input_schema_json?: Maybe<Scalars['String']['output']>;
+  /** The last real run that failed, in the last 90 days. */
+  last_failed_at?: Maybe<Scalars['String']['output']>;
+  /** Why the last failed run failed: its code and HTTP status. */
+  last_failure?: Maybe<Scalars['String']['output']>;
+  /** The last real run that answered OK, in the last 90 days (OpenWA audit log). */
+  last_ok_at?: Maybe<Scalars['String']['output']>;
   method: Scalars['String']['output'];
   note: Scalars['String']['output'];
   op: Scalars['String']['output'];
@@ -41163,6 +41190,8 @@ export type OpenWaCapability = {
   status: Scalars['String']['output'];
   test?: Maybe<OpenWaLiveTest>;
   tool?: Maybe<Scalars['String']['output']>;
+  /** A live check or a real run against the live gateway answered OK (never a mocked test). */
+  verified: Scalars['Boolean']['output'];
 };
 
 export type OpenWaChatHistory = {
@@ -41196,15 +41225,42 @@ export type OpenWaCoverage = {
   assessed_version: Scalars['String']['output'];
   by_access: Array<OpenWaCount>;
   by_area: Array<OpenWaCount>;
+  by_area_coverage: Array<OpenWaAreaCoverage>;
+  by_engine: Array<OpenWaEngineCoverage>;
   by_reason: Array<OpenWaCount>;
   by_status: Array<OpenWaCount>;
+  coverage_pct: Scalars['Float']['output'];
+  disabled: Scalars['Int']['output'];
+  /** Mapped operations listed as tools (mcp_list_tools / mcp_search_tools). */
+  discoverable: Scalars['Int']['output'];
+  /** Operations not excluded: what Duncit should offer. */
+  eligible: Scalars['Int']['output'];
+  enabled: Scalars['Int']['output'];
+  /** The engine the first gateway runs (engines lists every engine a connected account runs). */
   engine?: Maybe<Scalars['String']['output']>;
+  /** Mapped operations no connected account's engine can run. */
+  engine_unsupported: Scalars['Int']['output'];
+  /** The engines the connected accounts run. */
+  engines: Array<Scalars['String']['output']>;
+  excluded: Scalars['Int']['output'];
+  executable: Scalars['Int']['output'];
+  executable_pct: Scalars['Float']['output'];
+  failed: Scalars['Int']['output'];
   gaps: Scalars['Int']['output'];
+  last_failed_at?: Maybe<Scalars['String']['output']>;
+  last_ok_at?: Maybe<Scalars['String']['output']>;
+  live_tested: Scalars['Int']['output'];
+  /** Eligible operations a tool runs (openwa_* or crm_wa_*). */
+  mapped: Scalars['Int']['output'];
+  /** Eligible operations no tool runs. */
+  missing: Scalars['Int']['output'];
+  pending_verification: Scalars['Int']['output'];
   returned: Scalars['Int']['output'];
   rows: Array<OpenWaCapability>;
   tested: Scalars['Int']['output'];
   total: Scalars['Int']['output'];
   verified: Scalars['Int']['output'];
+  verified_pct: Scalars['Float']['output'];
 };
 
 export type OpenWaCoverageFilter = {
@@ -41241,11 +41297,26 @@ export type OpenWaDiagnostics = {
   engine?: Maybe<Scalars['String']['output']>;
   events_last_24h: Scalars['Int']['output'];
   gateway_version?: Maybe<Scalars['String']['output']>;
+  /** Each gateway (engine) this stack can run, and whether it answers. */
+  gateways: Array<OpenWaGatewayState>;
   last_event_at?: Maybe<Scalars['String']['output']>;
   reachable: Scalars['Boolean']['output'];
   unassessed: Scalars['Int']['output'];
   version_drift: Scalars['Boolean']['output'];
   webhooks: Array<OpenWaWebhookState>;
+};
+
+/** What one WhatsApp engine can run of what Duncit maps. */
+export type OpenWaEngineCoverage = {
+  __typename?: 'OpenWaEngineCoverage';
+  can_run: Scalars['Int']['output'];
+  /** A connected account runs this engine. */
+  connected: Scalars['Boolean']['output'];
+  coverage_pct: Scalars['Float']['output'];
+  /** whatsapp-web.js or baileys. */
+  engine: Scalars['String']['output'];
+  /** Mapped operations only this engine can run. */
+  only_here: Scalars['Int']['output'];
 };
 
 export type OpenWaEvent = {
@@ -41334,6 +41405,18 @@ export type OpenWaEvidenceScope = {
   chat_id?: Maybe<Scalars['String']['output']>;
   /** PERSON, LID, GROUP, CHANNEL, STATUS or BROADCAST. */
   chat_kind?: Maybe<Scalars['String']['output']>;
+};
+
+/** One OpenWA gateway: each runs one WhatsApp engine. */
+export type OpenWaGatewayState = {
+  __typename?: 'OpenWaGatewayState';
+  /** This stack runs a gateway for the engine. */
+  configured: Scalars['Boolean']['output'];
+  /** whatsapp-web.js or baileys. */
+  engine: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  reachable: Scalars['Boolean']['output'];
+  version?: Maybe<Scalars['String']['output']>;
 };
 
 export type OpenWaHistoryInput = {
@@ -51320,6 +51403,8 @@ export type Query = {
   waContacts: WaContactPage;
   /** How many leads an advanced filter matches. */
   waCountLeads: Scalars['Int']['output'];
+  /** The WhatsApp engines an account can be linked on (waAddAccount engine). */
+  waEngines: Array<WaEngineOption>;
   /** Export user leads as a base64 .xlsx: every lead, those matching search, or those matching query. */
   waExportUserLeads: Scalars['String']['output'];
   /** Latest background extraction job (for progress polling). */
@@ -77360,6 +77445,8 @@ export type WaConnection = {
   /** @deprecated The server finds the gateway by itself. */
   base_url: Scalars['String']['output'];
   connected_at?: Maybe<Scalars['String']['output']>;
+  /** The WhatsApp engine the account is linked on: whatsapp-web.js or baileys (waEngines). */
+  engine: Scalars['String']['output'];
   /** @deprecated The server mints and keeps the gateway key by itself. */
   has_api_key: Scalars['Boolean']['output'];
   /** For account_id arguments; the first account's id is default. */
@@ -77494,6 +77581,16 @@ export type WaDefaultMedia = {
   filename: Scalars['String']['output'];
   /** The default IMAGE. Empty when no default is set. */
   url: Scalars['String']['output'];
+};
+
+/** A WhatsApp engine an account can be linked on, and whether this server runs a gateway for it. */
+export type WaEngineOption = {
+  __typename?: 'WaEngineOption';
+  available: Scalars['Boolean']['output'];
+  /** whatsapp-web.js or baileys: the value waAddAccount takes. */
+  id: Scalars['String']['output'];
+  /** What only this engine can do here, as OpenWA operation ids (openwa_capabilities). */
+  only_ops: Array<Scalars['String']['output']>;
 };
 
 /** Background extraction job — live progress + quality breakdown. */

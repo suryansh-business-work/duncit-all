@@ -4,7 +4,7 @@ import { errorMessage } from '@modules/crm/whatsapp/whatsapp.service';
 import { issuesText } from '@utils/zod-issues';
 import { engineRefuses, runnableCapability, type Capability, type CapabilityAccess } from './capabilities/registry';
 import { evidenceFromAnswer } from './openwa.answer';
-import { resolveAccount, type ResolvedAccount } from './openwa.accounts';
+import { accountsThatCanRun, resolveAccount, type ResolvedAccount } from './openwa.accounts';
 import { recordAudit } from './openwa.audit';
 import { currentEngine } from './openwa.engine';
 import { capabilityRef, failure, type EvidenceScope, type OpenWaEvidence } from './openwa.envelope';
@@ -73,7 +73,7 @@ async function prepare(request: RunRequest, capability: Capability): Promise<Ste
   const filter = sessionFilterOf(capability);
   let account: ResolvedAccount | null = null;
   if (filter === 'path' || (filter && split.accountId)) {
-    const found = await resolveAccount(split.accountId, request.settings);
+    const found = await resolveAccount(split.accountId, request.settings, capability);
     if (!found.ok) return { ok: false, evidence: failure(found.code, found.message, { capability: ref, source: 'DUNCIT_REGISTRY' }) };
     account = found.account;
     if (capability.access !== 'READ' && filter === 'path' && account.status !== 'CONNECTED') {
@@ -104,20 +104,36 @@ function withSession(prepared: Prepared): { path: string; query: SplitInput['que
   return { path: fillPath(capability, sessionId, split.path), query, body };
 }
 
-async function callGateway(prepared: Prepared): Promise<OpenWaEvidence> {
-  const { capability, split, scope } = prepared;
+/**
+ * Why this capability cannot run on the engine it would run on, with what to do instead: the
+ * connected accounts whose engine can, or how to link one. Never worked around by itself.
+ */
+async function engineRefusal(capability: Capability, account: ResolvedAccount, engine: string, settings: OpenWaSettings): Promise<string> {
+  const only = capability.engines === 'wwjs' ? 'whatsapp-web.js' : 'Baileys';
+  // Off Baileys, the engine refused is the first gateway's own, which every account not on Baileys shares.
+  const able = await accountsThatCanRun(capability, settings, { except: account.id, firstEngine: account.engine === 'baileys' ? null : engine });
+  const next = able.length
+    ? `Run it with account_id of ${able.join(' or ')}.`
+    : `No connected account runs ${only}: link one in CRM › WhatsApp › Accounts › Add account (the same number can be linked on both engines).`;
+  return `Only the ${only} engine can do this; account ${account.id} runs ${engine}. ${next}`;
+}
+
+async function callGateway(prepared: Prepared, settings: OpenWaSettings): Promise<OpenWaEvidence> {
+  const { capability, split, scope, account } = prepared;
   let client;
   try {
-    client = await gatewayClient();
+    // An account's calls go to the gateway of the engine it is linked on; calls about no account to the first.
+    client = await gatewayClient(account?.engine);
   } catch (error) {
     return failure('GATEWAY_UNREACHABLE', errorMessage(error) || 'The WhatsApp gateway is not set up.', { capability: capabilityRef(capability, null, null), scope });
   }
-  const engine = await currentEngine(client);
+  // A Baileys account is on the Baileys gateway; any other is on the first, which says which engine it runs.
+  const engine = account?.engine === 'baileys' ? account.engine : await currentEngine(client);
   const supported = engine ? !engineRefuses(capability, engine) : null;
   const ref = capabilityRef(capability, engine, supported);
-  if (supported === false) {
-    const only = capability.engines === 'wwjs' ? 'whatsapp-web.js' : 'Baileys';
-    return failure('ENGINE_UNSUPPORTED', `Only the ${only} engine can do this; the gateway runs ${engine}.`, { capability: ref, scope, source: 'DUNCIT_REGISTRY' });
+  // Every engine-limited operation is about a session, so a refusal always names its account.
+  if (account && engine && supported === false) {
+    return failure('ENGINE_UNSUPPORTED', await engineRefusal(capability, account, engine, settings), { capability: ref, scope, source: 'DUNCIT_REGISTRY' });
   }
   const call = withSession(prepared);
   try {
@@ -170,6 +186,6 @@ export async function runCapability(request: RunRequest): Promise<OpenWaEvidence
     });
     return audited(request, found.value, evidence, true, started);
   }
-  return audited(request, found.value, await callGateway(ready.value), false, started);
+  return audited(request, found.value, await callGateway(ready.value, request.settings), false, started);
 }
 

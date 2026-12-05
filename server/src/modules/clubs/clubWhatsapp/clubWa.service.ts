@@ -4,7 +4,8 @@ import type { AuthUser } from '@context';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
-import { WaConnectionModel, WaGroupModel } from '@modules/crm/whatsapp/whatsapp.model';
+import { connectedAccounts } from '@modules/crm/whatsapp/whatsapp.accounts';
+import { WaGroupModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { WaCommunicationModel, type IWaCommunication } from '@modules/platform/whatsapp/waCommunication.model';
 import { renderAnnouncement, renderWelcome } from './clubWa.announce';
 import { MINUTE_MS } from './clubWa.constants';
@@ -79,7 +80,8 @@ export const clubWaService = {
   /** Groups each connected account can post in, to pick from. `onlyFor` keeps a club admin to their club's own groups. */
   async groupChoices(onlyFor: Types.ObjectId | null = null) {
     const allowed = onlyFor ? new Set(((await ClubWaSettingsModel.findOne({ club_id: onlyFor }).select('destinations').lean())?.destinations ?? []).map((entry) => `${entry.account_key}|${entry.group_jid}`)) : null;
-    const accounts = await WaConnectionModel.find({ status: 'CONNECTED', phone: { $ne: null } }).select('key phone').lean<{ key: string; phone: string }[]>();
+    // One choice per number: an engine companion of a number (whatsapp.accounts.ts) adds no groups of its own.
+    const accounts = (await connectedAccounts()).flatMap((account) => (account.phone ? [{ key: account.key, phone: account.phone }] : []));
     const rows = await Promise.all(
       accounts.map(async (account) => {
         const groups = await WaGroupModel.find({ 'accounts.phone': account.phone }).select('group_jid name community_jid community_name is_announce accounts members_count').sort({ name: 1 }).limit(1000).lean();

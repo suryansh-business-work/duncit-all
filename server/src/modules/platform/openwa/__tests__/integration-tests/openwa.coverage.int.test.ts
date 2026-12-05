@@ -1,10 +1,11 @@
 import * as gateway from '@modules/crm/whatsapp/whatsapp.gateway';
+import { WaConnectionModel } from '@modules/crm/whatsapp/whatsapp.model';
 import type { AuthUser } from '@context';
 import { ASSESSED_VERSION, CAPABILITIES, RUNNABLE } from '../../capabilities/registry';
 import { coverage } from '../../openwa.coverage';
 import { coverageView, inputSchemaJson } from '../../openwa.coverage-view';
 import { PROBES, runLiveChecks } from '../../openwa.live-checks';
-import { OpenWaLiveCheckModel } from '../../openwa.model';
+import { OpenWaAuditModel, OpenWaLiveCheckModel } from '../../openwa.model';
 import { getOpenWaSettings, type OpenWaSettings } from '../../openwa.settings';
 import { linkOpenWaAccount, startFakeOpenWa, stopFakeOpenWa, type FakeOpenWa } from '../fakeOpenWa';
 
@@ -43,14 +44,14 @@ describe('coverage', () => {
     await check('SessionController_findAll', 'VERIFIED');
     await check('HealthController_check', 'UNVERIFIED', 'down');
     await check('AuthController_create', 'VERIFIED');
-    const matrix = await coverage(settings, 'baileys');
+    const matrix = await coverage({ ...settings, disabled_capabilities: ['StatusController_sendTextStatus'] }, 'baileys');
     const rowOf = (op: string) => matrix.rows.find((row) => row.op === op);
     expect(rowOf('SessionController_findAll')).toMatchObject({ enabled: true, engine_supported: true, test: { verification: 'VERIFIED', http_status: null, message: '' }, gap: null });
     expect(rowOf('HealthController_check')).toMatchObject({ gap: 'Last live test failed: down', test: { http_status: 503 } });
-    expect(rowOf('ChannelController_findAll')).toMatchObject({ engine_supported: false, gap: 'Implemented, but the engine the gateway runs cannot do it (wwjs only).' });
+    expect(rowOf('ChannelController_findAll')).toMatchObject({ engine_supported: false, gap: 'Implemented, but no connected account runs an engine that can do it (wwjs only): link an account on that engine.' });
     expect(rowOf('StatusController_sendTextStatus')).toMatchObject({ enabled: false, gap: 'Implemented, switched off in Settings.' });
     expect(rowOf('AuthController_create')).toMatchObject({ enabled: false, gap: null });
-    expect(rowOf('GroupController_findOne')).toMatchObject({ test: null, gap: 'Implemented, not yet tested against the live gateway.' });
+    expect(rowOf('GroupController_findOne')).toMatchObject({ test: null, gap: 'Implemented, not yet verified against the live gateway (no OK live check or run).' });
     expect(matrix.tested).toBe(2);
     expect(matrix.verified).toBe(1);
     expect(matrix.gaps).toBe(matrix.rows.filter((row) => row.gap).length);
@@ -79,6 +80,85 @@ describe('coverage', () => {
   });
 });
 
+describe('coverage — the numbers on top', () => {
+  const audit = (op: string, outcome: string, at: string, extra: Record<string, unknown> = {}) =>
+    OpenWaAuditModel.create({ op, access: 'READ', outcome, at: new Date(at), ...extra });
+  const BOTH = ['whatsapp-web.js', 'baileys'];
+  const eligible = CAPABILITIES.filter((c) => c.status !== 'EXCLUDED');
+  const mapped = CAPABILITIES.filter((c) => c.status === 'IMPLEMENTED' || c.status === 'EXISTING');
+  const pct = (part: number, whole: number) => Math.round((part / whole) * 1000) / 10;
+
+  it('reads each operation’s last OK and failed run from the audit log, within 90 days, refusals left out', async () => {
+    const now = Date.now();
+    const daysAgo = (days: number) => new Date(now - days * 86_400_000).toISOString();
+    await audit('GroupController_findOne', 'OK', daysAgo(2));
+    await audit('GroupController_findOne', 'OK', daysAgo(5));
+    await audit('HealthController_check', 'FAILED', daysAgo(4), { code: 'GATEWAY_TIMEOUT' });
+    await audit('HealthController_check', 'FAILED', daysAgo(1), { code: 'GATEWAY_ERROR', http_status: 502 });
+    await audit('SessionController_findOne', 'FAILED', daysAgo(1));
+    await audit('MessageController_sendText', 'REFUSED', daysAgo(1), { code: 'RATE_LIMITED' });
+    await audit('LabelController_findAll', 'OK', daysAgo(120));
+
+    const matrix = await coverage(settings, BOTH);
+    const rowOf = (op: string) => matrix.rows.find((row) => row.op === op);
+    expect(rowOf('GroupController_findOne')).toMatchObject({ verified: true, last_ok_at: daysAgo(2), last_failed_at: null, gap: null });
+    expect(rowOf('HealthController_check')).toMatchObject({ verified: false, last_failed_at: daysAgo(1), last_failure: 'GATEWAY_ERROR · HTTP 502', gap: 'Its last run failed: GATEWAY_ERROR · HTTP 502' });
+    expect(rowOf('SessionController_findOne')).toMatchObject({ last_failure: null, gap: 'Its last run failed: see the audit log' });
+    expect(rowOf('MessageController_sendText')).toMatchObject({ last_ok_at: null, last_failed_at: null, verified: false });
+    expect(rowOf('LabelController_findAll')).toMatchObject({ last_ok_at: null, verified: false });
+    expect(matrix).toMatchObject({ last_ok_at: daysAgo(2), last_failed_at: daysAgo(1), failed: 2 });
+  });
+
+  it('counts each stage once both engines are connected, by area and by engine', async () => {
+    const matrix = await coverage(settings, BOTH);
+    const enabled = mapped.filter((c) => !settings.disabled_capabilities.includes(c.op));
+    expect(matrix).toMatchObject({
+      engines: BOTH,
+      eligible: eligible.length,
+      mapped: mapped.length,
+      missing: eligible.length - mapped.length,
+      discoverable: mapped.filter((c) => c.tool).length,
+      enabled: enabled.length,
+      disabled: mapped.length - enabled.length,
+      executable: enabled.length,
+      engine_unsupported: 0,
+      live_tested: 0,
+      failed: 0,
+      excluded: CAPABILITIES.length - eligible.length,
+      coverage_pct: pct(mapped.length, eligible.length),
+      executable_pct: pct(enabled.length, eligible.length),
+      verified_pct: 0,
+      last_ok_at: null,
+      last_failed_at: null,
+    });
+    expect(matrix.pending_verification).toBe(CAPABILITIES.filter((c) => c.status === 'IMPLEMENTED' && !settings.disabled_capabilities.includes(c.op)).length);
+    const messages = matrix.by_area_coverage.find((area) => area.area === 'messages');
+    const inMessages = eligible.filter((c) => c.area === 'messages');
+    expect(messages).toEqual({
+      area: 'messages',
+      eligible: inMessages.length,
+      mapped: inMessages.filter((c) => mapped.includes(c)).length,
+      executable: inMessages.filter((c) => enabled.includes(c)).length,
+      verified: 0,
+      coverage_pct: pct(inMessages.filter((c) => mapped.includes(c)).length, inMessages.length),
+    });
+    expect(matrix.by_area_coverage.map((area) => area.area)).toEqual([...new Set(CAPABILITIES.map((c) => c.area))].sort());
+    expect(matrix.by_engine).toEqual([
+      { engine: 'whatsapp-web.js', connected: true, can_run: mapped.filter((c) => c.engines !== 'baileys').length, only_here: mapped.filter((c) => c.engines === 'wwjs').length, coverage_pct: pct(mapped.filter((c) => c.engines !== 'baileys').length, mapped.length) },
+      { engine: 'baileys', connected: true, can_run: mapped.filter((c) => c.engines !== 'wwjs').length, only_here: mapped.filter((c) => c.engines === 'baileys').length, coverage_pct: pct(mapped.filter((c) => c.engines !== 'wwjs').length, mapped.length) },
+    ]);
+  });
+
+  it('leaves out of what can run now what only the engine nobody connected can do', async () => {
+    const matrix = await coverage(settings, ['whatsapp-web.js']);
+    const baileysOnly = mapped.filter((c) => c.engines === 'baileys');
+    expect(baileysOnly.length).toBeGreaterThan(0);
+    expect(matrix.engine_unsupported).toBe(baileysOnly.length);
+    expect(matrix.by_engine.find((e) => e.engine === 'baileys')?.connected).toBe(false);
+    expect(matrix.rows.find((row) => row.op === baileysOnly[0].op)).toMatchObject({ executable: false, engine_supported: false });
+  });
+});
+
 describe('inputSchemaJson', () => {
   it('is the JSON Schema an AI client is shown, built once; null for what Duncit does not run', () => {
     const json = inputSchemaJson('MessageController_sendText');
@@ -95,6 +175,7 @@ describe('coverageView', () => {
     const view = await coverageView(settings, { status: 'IMPLEMENTED', area: 'messages' });
     expect(view).toMatchObject({ assessed_version: ASSESSED_VERSION, engine: 'whatsapp-web.js', total: CAPABILITIES.length });
     expect(view.returned).toBe(view.rows.length);
+    expect(view.engines).toEqual(['whatsapp-web.js']);
     expect(view.rows.find((row) => row.op === 'MessageController_sendText')?.input_schema_json).toContain('"chatId"');
     expect(view.rows.find((row) => row.op === 'MessageController_getChatHistory')?.input_schema_json).toBeNull();
   });
@@ -102,6 +183,22 @@ describe('coverageView', () => {
   it('shows the matrix without an engine when the gateway is not set up', async () => {
     jest.spyOn(gateway, 'gatewayClient').mockRejectedValueOnce(new Error('unreadable'));
     expect((await coverageView(settings, {})).engine).toBeNull();
+  });
+
+  it('counts what the engines of the connected accounts can do, an older row without one on the default', async () => {
+    await WaConnectionModel.collection.insertOne({ key: 'legacy', status: 'CONNECTED', phone: '918791234696' });
+    await linkOpenWaAccount({ key: 'b1', session_id: 's2', phone: '918791234694', engine: 'baileys' });
+    await linkOpenWaAccount({ key: 'off', session_id: 's3', phone: '918791234695', engine: 'baileys', status: 'DISCONNECTED' });
+    fake.on('GET', '/infra/engines/current', { json: { engineType: 'whatsapp-web.js' } });
+    const view = await coverageView(settings, {});
+    expect([...view.engines].sort()).toEqual(['baileys', 'whatsapp-web.js']);
+    expect(view.engine_unsupported).toBe(0);
+  });
+
+  it('falls back to what the first gateway runs when no account is connected', async () => {
+    await linkOpenWaAccount({ status: 'DISCONNECTED' });
+    fake.on('GET', '/infra/engines/current', { json: { engineType: 'baileys' } });
+    expect((await coverageView(settings, {})).engines).toEqual(['baileys']);
   });
 });
 

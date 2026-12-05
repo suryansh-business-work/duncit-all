@@ -6,6 +6,7 @@ import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import type { WaConnectionDoc } from './whatsapp.model';
+import { waEngineOptions } from './whatsapp.engines';
 import type { WaQuery, WaSelection } from './whatsapp.filters';
 import type { LeadEdit } from './whatsapp.leads';
 import { toCommunity, toContact, toExtraction, toGroup, toUserLead } from './whatsapp.map';
@@ -58,6 +59,7 @@ function toConnection(conn: WaConnectionDoc) {
     phone: conn.phone ?? null,
     name: conn.push_name || null,
     is_linked: !!conn.phone,
+    engine: conn.engine,
     last_error: plainProblemOrNull(conn.last_error),
     connected_at: conn.connected_at ? new Date(conn.connected_at).toISOString() : null,
   };
@@ -75,6 +77,10 @@ export const waLeadsResolvers = {
     waAccounts: async (_p: unknown, args: { refresh?: boolean | null }, ctx: GraphQLContext) => {
       requireRole(ctx, READ);
       return (await waAccounts.list({ refresh: args.refresh === true })).map(toConnection);
+    },
+    waEngines: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, READ);
+      return waEngineOptions();
     },
     waConnection: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
       requireRole(ctx, READ);
@@ -141,9 +147,9 @@ export const waLeadsResolvers = {
       const { connection } = await whatsappService.generateApiKey(args);
       return { api_key: MASKED_KEY, connection: toConnection(connection) };
     },
-    waAddAccount: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+    waAddAccount: async (_p: unknown, args: { engine?: string | null }, ctx: GraphQLContext) => {
       const user = requireRole(ctx, RW);
-      return toConnection(await waAccounts.add(await actor(user)));
+      return toConnection(await waAccounts.add(await actor(user), args.engine));
     },
     waConnect: async (_p: unknown, args: AccountArg & { restart?: boolean | null }, ctx: GraphQLContext) => {
       requireRole(ctx, RW);

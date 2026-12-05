@@ -80,10 +80,10 @@ describe('descriptionOf', () => {
   });
 
   it('names the only engine that can do it, and ends the note with one full stop', () => {
-    expect(descriptionOf(real('ChannelController_findAll'))).toContain('Only the whatsapp-web.js engine can do this');
+    expect(descriptionOf(real('ChannelController_findAll'))).toContain('Only an account on the whatsapp-web.js engine can do this.');
     const reject = descriptionOf(real('CallController_reject'));
     expect(reject).toContain('· Destructive]');
-    expect(reject).toContain('Only the Baileys engine can do this');
+    expect(reject).toContain('Only an account on the Baileys engine can do this.');
     const made: Capability = { ...real('HealthController_check'), note: 'Ends with a stop.' };
     expect(descriptionOf(made)).toContain('Ends with a stop. ');
     expect(descriptionOf(made)).not.toContain('stop..');

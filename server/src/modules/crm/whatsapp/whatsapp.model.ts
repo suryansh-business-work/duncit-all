@@ -12,6 +12,15 @@ import { Schema, model, InferSchemaType, Types } from 'mongoose';
  */
 export const WA_STATUSES = ['DISCONNECTED', 'CONNECTING', 'CONNECTED', 'ERROR'] as const;
 export type WaStatus = (typeof WA_STATUSES)[number];
+/**
+ * The WhatsApp engine an account is linked on. A gateway runs one engine, so each engine is its own
+ * gateway (OPENWA_INTERNAL_URL, OPENWA_BAILEYS_INTERNAL_URL). An account stays on the engine it was
+ * linked with, because its WhatsApp login lives in that gateway. Accounts linked before this field
+ * existed all run whatsapp-web.js, the default.
+ */
+export const WA_ENGINES = ['whatsapp-web.js', 'baileys'] as const;
+export type WaEngine = (typeof WA_ENGINES)[number];
+export const DEFAULT_WA_ENGINE: WaEngine = 'whatsapp-web.js';
 
 const connectionSchema = new Schema(
   {
@@ -21,6 +30,8 @@ const connectionSchema = new Schema(
     /** The gateway key, sealed (social.tokens.ts), on the first account's row only. */
     api_key: { type: String, default: '' },
     session_id: { type: String, default: 'duncit-crm' },
+    /** The engine, and so the gateway, the account is linked on. */
+    engine: { type: String, enum: WA_ENGINES, default: DEFAULT_WA_ENGINE },
     status: { type: String, enum: WA_STATUSES, default: 'DISCONNECTED' },
     /** The linked number; null while nothing is linked. */
     phone: { type: String, default: null },

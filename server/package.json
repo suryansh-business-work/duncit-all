@@ -81,6 +81,8 @@
     "backfill:withdrawal-approvals:dry": "ts-node -r tsconfig-paths/register --transpile-only scripts/backfill-withdrawal-approvals.ts --dry-run",
     "backfill:user-activity": "ts-node -r tsconfig-paths/register --transpile-only scripts/backfill-user-activity.ts",
     "backfill:user-activity:dry": "ts-node -r tsconfig-paths/register --transpile-only scripts/backfill-user-activity.ts --dry-run",
+    "backfill:signup-platform": "ts-node -r tsconfig-paths/register --transpile-only scripts/backfill-signup-platform.ts",
+    "backfill:signup-platform:dry": "ts-node -r tsconfig-paths/register --transpile-only scripts/backfill-signup-platform.ts --dry-run",
     "check:prompts": "ts-node -r tsconfig-paths/register --transpile-only scripts/check-prompt-catalog.ts",
     "migrate:usernames": "ts-node -r tsconfig-paths/register --transpile-only scripts/migrate-usernames.ts",
     "migrate:usernames:dry": "ts-node -r tsconfig-paths/register --transpile-only scripts/migrate-usernames.ts --dry-run",

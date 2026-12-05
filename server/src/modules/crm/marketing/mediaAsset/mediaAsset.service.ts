@@ -2,6 +2,7 @@ import { Types, isValidObjectId } from 'mongoose';
 import { auditActorName } from '@utils/audit-actor';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { registerFolderStorage } from '@modules/platform/upload/folderStorage';
+import type { UploadStorage } from '@modules/platform/upload/mediaStore';
 import type { UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
 import { MediaAssetModel, type MediaAssetDoc } from './mediaAsset.model';
 import { parseAdd, parseMove, parseUpdate } from './mediaAsset.input';
@@ -28,8 +29,8 @@ const TABLE_CONFIG: TableEntityConfig = {
  * library's own folder is AUTO.
  */
 export const LIBRARY_UPLOAD_FOLDERS = { AUTO: 'marketing/media_library', IMAGEKIT: 'marketing/media_library/imagekit', VPS: 'marketing/media_library/vps' } as const;
-registerFolderStorage(LIBRARY_UPLOAD_FOLDERS.IMAGEKIT, async () => 'IMAGEKIT');
-registerFolderStorage(LIBRARY_UPLOAD_FOLDERS.VPS, async () => 'VPS');
+registerFolderStorage(LIBRARY_UPLOAD_FOLDERS.IMAGEKIT, () => Promise.resolve<UploadStorage>('IMAGEKIT'));
+registerFolderStorage(LIBRARY_UPLOAD_FOLDERS.VPS, () => Promise.resolve<UploadStorage>('VPS'));
 
 /** Only files that were not removed are listed or offered for banners and reels. */
 const LIVE = { archived_at: null };

@@ -266,6 +266,8 @@ export interface IFeatureFlag extends Document {
   description?: string;
   enabled: boolean;
   is_system: boolean;
+  /** The group flag this one sits under; null for a group or a loose flag. */
+  parent_key?: string | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -283,6 +285,7 @@ const featureFlagSchema = new Schema<IFeatureFlag>(
     description: { type: String, default: "" },
     enabled: { type: Boolean, default: false },
     is_system: { type: Boolean, default: false },
+    parent_key: { type: String, default: null, lowercase: true, trim: true, index: true },
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } },
 );

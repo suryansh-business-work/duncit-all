@@ -3463,3 +3463,10 @@ export {
   type BrandChangeSource,
   type BrandLogOption,
 } from './brand-console';
+export {
+  SUPPORT_FLAGS,
+  SUPPORT_SECTION_FLAG,
+  supportFlagReader,
+  visibleSupportSections,
+  type SupportFlagKey,
+} from './support-flags';

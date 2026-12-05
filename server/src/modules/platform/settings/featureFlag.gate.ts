@@ -25,31 +25,59 @@ export const PHONE_OTP_FLAG = "phone_otp_verification";
  */
 const CACHE_TTL_MS = 30_000;
 
-const cache = new Map<string, { enabled: boolean; expires_at: number }>();
+/** The refusal a gated operation answers with while its feature is off. */
+const refuse = (key: string) =>
+  new GraphQLError("This feature is currently unavailable.", {
+    extensions: { code: "FEATURE_DISABLED", flag: key },
+  });
+
+type CachedFlag = { enabled: boolean; parent_key: string | null; expires_at: number };
+
+const cache = new Map<string, CachedFlag>();
 
 /** Drop every cached flag read — called from each write in `settingsService`. */
 export function invalidateFeatureFlagCache(): void {
   cache.clear();
 }
 
-/** Whether a flag is on right now. A key with no row is off. */
-export async function isFeatureEnabled(key: string): Promise<boolean> {
+async function readFlag(key: string): Promise<CachedFlag> {
   const hit = cache.get(key);
-  if (hit && hit.expires_at > Date.now()) return hit.enabled;
-  const doc = await FeatureFlagModel.findOne({ key }, { enabled: 1 }).lean();
-  const enabled = doc?.enabled === true;
-  cache.set(key, { enabled, expires_at: Date.now() + CACHE_TTL_MS });
-  return enabled;
+  if (hit && hit.expires_at > Date.now()) return hit;
+  const doc = await FeatureFlagModel.findOne({ key }, { enabled: 1, parent_key: 1 }).lean();
+  const entry: CachedFlag = {
+    enabled: doc?.enabled === true,
+    parent_key: doc?.parent_key ?? null,
+    expires_at: Date.now() + CACHE_TTL_MS,
+  };
+  cache.set(key, entry);
+  return entry;
+}
+
+/**
+ * Whether a flag is on right now: its own switch AND its group's. A key with
+ * no row is off, and so is a child whose group row is missing. Groups are one
+ * level deep (settings refuses a group under a child), so this reads at most
+ * two rows.
+ */
+export async function isFeatureEnabled(key: string): Promise<boolean> {
+  const flag = await readFlag(key);
+  if (!flag.enabled) return false;
+  if (!flag.parent_key) return true;
+  return (await readFlag(flag.parent_key)).enabled;
+}
+
+/**
+ * Refuse unless the feature is on. For a resolver that members and staff
+ * share: pass `bypass` (the caller is support staff) so the desk keeps working
+ * while the member-facing feature is switched off.
+ */
+export async function assertFeatureEnabled(key: string, bypass = false): Promise<void> {
+  if (bypass) return;
+  if (!(await isFeatureEnabled(key))) throw refuse(key);
 }
 
 type ResolverFn = (...args: unknown[]) => unknown;
 type ResolverMap = Record<string, unknown>;
-
-/** The refusal a gated operation answers with while its feature is off. */
-const refuse = (key: string) =>
-  new GraphQLError("This feature is currently unavailable.", {
-    extensions: { code: "FEATURE_DISABLED", flag: key },
-  });
 
 /** How a gated map is narrowed. */
 export type GateOptions = {

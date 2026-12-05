@@ -12814,6 +12814,7 @@ export type CreateFeatureFlagInput = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   key: Scalars['String']['input'];
   name: Scalars['String']['input'];
+  parent_key?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type CreateInterviewInput = {
@@ -18479,11 +18480,13 @@ export type FeatureFlag = {
   __typename?: 'FeatureFlag';
   created_at?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
+  effective_enabled: Scalars['Boolean']['output'];
   enabled: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
   is_system: Scalars['Boolean']['output'];
   key: Scalars['String']['output'];
   name: Scalars['String']['output'];
+  parent_key?: Maybe<Scalars['String']['output']>;
   updated_at?: Maybe<Scalars['String']['output']>;
 };
 
@@ -21969,6 +21972,7 @@ export type ImportFeatureFlagInput = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   key: Scalars['String']['input'];
   name: Scalars['String']['input'];
+  parent_key?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ImportSocialFollowersInput = {
@@ -47911,6 +47915,7 @@ export type PublicFeatureFlag = {
   __typename?: 'PublicFeatureFlag';
   enabled: Scalars['Boolean']['output'];
   key: Scalars['String']['output'];
+  parent_key?: Maybe<Scalars['String']['output']>;
 };
 
 export type PublicFinanceSettings = {
@@ -73219,6 +73224,7 @@ export type UpdateFeatureFlagInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
+  parent_key?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type UpdateFinanceSettingsInput = {

@@ -4,6 +4,8 @@ import { CategoryModel } from '@modules/pods/category/category.model';
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import { requireHuman } from '@modules/platform/captcha/captcha.guard';
+import { assertFeatureEnabled, isFeatureEnabled } from '@modules/platform/settings/featureFlag.gate';
+import { SUPPORT_FLAG } from '@modules/platform/settings/featureFlagKeys';
 
 // FAQs are authored from the Support portal, so its managers write them
 // alongside the admins who still hold every platform key. The submission
@@ -43,8 +45,12 @@ export const faqResolvers = {
     faqs: (_p: unknown, args: { filter?: any }) => faqService.list(args.filter),
     faqsTable: (_p: unknown, args: { query?: any }) => faqService.table(args.query),
     faq: (_p: unknown, args: { faq_doc_id: string }) => faqService.getById(args.faq_doc_id),
-    publicFaqGroups: () => faqService.publicGroups(),
-    publicPartnerFaqs: (_p: unknown, args: { topic?: any }) => faqService.publicPartnerFaqs(args.topic),
+    // Off, the lists answer empty rather than refuse: a refusal on a [T!]!
+    // root takes every sibling field in the page's query down with it.
+    publicFaqGroups: async () =>
+      (await isFeatureEnabled(SUPPORT_FLAG.FAQ)) ? faqService.publicGroups() : [],
+    publicPartnerFaqs: async (_p: unknown, args: { topic?: any }) =>
+      (await isFeatureEnabled(SUPPORT_FLAG.FAQ)) ? faqService.publicPartnerFaqs(args.topic) : [],
     faqSubmissions: (_p: unknown, args: { status?: any }, ctx: GraphQLContext) => {
       requireRole(ctx, FAQ_RW);
       return faqSubmissionService.list(args.status);
@@ -67,7 +73,8 @@ export const faqResolvers = {
       requireRole(ctx, FAQ_RW);
       return faqService.remove(args.faq_doc_id);
     },
-    submitFaqQuestion: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
+    submitFaqQuestion: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
+      await assertFeatureEnabled(SUPPORT_FLAG.FAQ);
       requireHuman(ctx, args.input);
       return faqSubmissionService.submit(args.input);
     },

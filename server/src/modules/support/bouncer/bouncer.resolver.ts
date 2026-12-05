@@ -2,6 +2,8 @@ import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole } from '@middleware/rbac';
 import type { TableFilterInput } from '@utils/table-query';
 import { bouncerService } from './bouncer.service';
+import { assertFeatureEnabled, isFeatureEnabled } from '@modules/platform/settings/featureFlag.gate';
+import { SUPPORT_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import type { PodFeedbackReminderChoice } from './bouncer.model';
 
 // Bouncer monitoring now lives in the Support portal, so the agent-side
@@ -94,8 +96,10 @@ export const bouncerResolvers = {
       const user = requireAuth(ctx);
       return bouncerService.listMyCallbacks(user.id, args.limit ?? 100);
     },
-    myPendingPodFeedback: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+    myPendingPodFeedback: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
+      // Off, there is simply nothing to ask: the prompt never opens.
+      if (!(await isFeatureEnabled(SUPPORT_FLAG.POD_FEEDBACK))) return null;
       return bouncerService.getPendingPodFeedback(user.id);
     },
     podFeedbackForm: (_p: unknown, args: { pod_id: string }, ctx: GraphQLContext) => {
@@ -104,8 +108,9 @@ export const bouncerResolvers = {
     },
   },
   Mutation: {
-    raiseBouncerSos: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
+    raiseBouncerSos: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
+      await assertFeatureEnabled(SUPPORT_FLAG.SOS);
       return bouncerService.raiseSos(user.id, args.input);
     },
     acknowledgeBouncerSos: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
@@ -116,8 +121,9 @@ export const bouncerResolvers = {
       const user = requireRole(ctx, ADMIN_ROLES);
       return bouncerService.resolveSos(user.id, args.id);
     },
-    requestBouncerCallback: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
+    requestBouncerCallback: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
+      await assertFeatureEnabled(SUPPORT_FLAG.CALLBACK_REQUEST);
       return bouncerService.requestCallback(user.id, args.input);
     },
     markBouncerCallbackContacted: (
@@ -142,8 +148,9 @@ export const bouncerResolvers = {
         conclusion: args.conclusion,
       });
     },
-    submitBouncerFeedback: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
+    submitBouncerFeedback: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
+      await assertFeatureEnabled(SUPPORT_FLAG.POD_FEEDBACK);
       return bouncerService.submitFeedback(user.id, args.input);
     },
     remindPodFeedback: (

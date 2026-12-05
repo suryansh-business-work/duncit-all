@@ -285,6 +285,10 @@ export const settingsTypeDefs = gql`
     description: String
     enabled: Boolean!
     is_system: Boolean!
+    "The group flag this one sits under (its key); null for a group or a loose flag."
+    parent_key: String
+    "On right now: this flag's own switch AND its group's."
+    effective_enabled: Boolean!
     created_at: String
     updated_at: String
   }
@@ -299,7 +303,10 @@ export const settingsTypeDefs = gql`
 
   type PublicFeatureFlag {
     key: String!
+    "The effective state: this flag's own switch AND its group's."
     enabled: Boolean!
+    "The group flag this one sits under; null for a group or a loose flag."
+    parent_key: String
   }
 
   "Server-side table page for the shared table engine (featureFlagsTable)."
@@ -315,12 +322,16 @@ export const settingsTypeDefs = gql`
     name: String!
     description: String
     enabled: Boolean
+    "Key of the group flag to put this one under; omit or null for none."
+    parent_key: String
   }
 
   input UpdateFeatureFlagInput {
     name: String
     description: String
     enabled: Boolean
+    "Key of the group flag to move this one under; null for none, omit to keep it."
+    parent_key: String
   }
 
   """
@@ -333,6 +344,8 @@ export const settingsTypeDefs = gql`
     name: String!
     description: String
     enabled: Boolean
+    "Key of its group flag. Ignored for system flags, whose group is fixed."
+    parent_key: String
   }
 
   """

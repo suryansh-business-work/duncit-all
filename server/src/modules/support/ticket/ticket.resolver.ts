@@ -2,6 +2,8 @@ import { GraphQLError } from 'graphql';
 import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole, hasRole } from '@middleware/rbac';
 import { ticketService } from './ticket.service';
+import { assertFeatureEnabled } from '@modules/platform/settings/featureFlag.gate';
+import { SUPPORT_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import type { TranscriptFormat } from '@modules/support/transcript';
 import type { TableFilterInput } from '@utils/table-query';
 
@@ -72,8 +74,12 @@ export const ticketResolvers = {
     },
   },
   Mutation: {
-    createTicket: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
+    createTicket: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
+      // A payment ticket (raised when a payment fails) is never blocked: a
+      // money problem must always reach support. Staff are never blocked.
+      const exempt = hasRole(user, SUPPORT_ROLES) || args.input?.category === 'PAYMENT';
+      await assertFeatureEnabled(SUPPORT_FLAG.TICKET_OPEN, exempt);
       return ticketService.createTicket(user.id, args.input);
     },
     replyToTicket: (
@@ -106,9 +112,10 @@ export const ticketResolvers = {
       await requireTicketAccess(ctx, args.ticket_id);
       return ticketService.markRead(user.id, hasRole(user, SUPPORT_ROLES), args.ticket_id);
     },
-    reopenTicket: (_p: unknown, args: { ticket_id: string; reason?: string | null }, ctx: GraphQLContext) => {
+    reopenTicket: async (_p: unknown, args: { ticket_id: string; reason?: string | null }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
       const isAgent = hasRole(user, SUPPORT_ROLES);
+      await assertFeatureEnabled(SUPPORT_FLAG.TICKET_REOPEN, isAgent);
       return ticketService.reopen(user.id, isAgent, args.ticket_id, args.reason ?? null);
     },
     resolveTicket: (_p: unknown, args: { ticket_id: string }, ctx: GraphQLContext) => {
@@ -116,12 +123,13 @@ export const ticketResolvers = {
       const isAgent = hasRole(user, SUPPORT_ROLES);
       return ticketService.resolve(user.id, isAgent, args.ticket_id);
     },
-    submitTicketFeedback: (
+    submitTicketFeedback: async (
       _p: unknown,
       args: { ticket_id: string; rating: number; comment?: string },
       ctx: GraphQLContext
     ) => {
       const user = requireAuth(ctx);
+      await assertFeatureEnabled(SUPPORT_FLAG.TICKET_RATING);
       return ticketService.submitFeedback(user.id, args.ticket_id, {
         rating: args.rating,
         comment: args.comment,

@@ -73,7 +73,7 @@ describe('Studio option flags', () => {
     expect(off).toMatchObject({ key: 'studio_venue_food_menu', enabled: false });
     expect(await isFeatureEnabled('studio_venue_food_menu')).toBe(false);
     const publicFlag = (await settingsService.listPublicFlags()).find((flag) => flag.key === 'studio_venue_food_menu');
-    expect(publicFlag).toEqual({ key: 'studio_venue_food_menu', enabled: false });
+    expect(publicFlag).toEqual({ key: 'studio_venue_food_menu', enabled: false, parent_key: 'studio_venue' });
 
     const on = await set('VENUE', ' STUDIO_VENUE_FOOD_MENU ', true, ctx);
     expect(on.enabled).toBe(true);

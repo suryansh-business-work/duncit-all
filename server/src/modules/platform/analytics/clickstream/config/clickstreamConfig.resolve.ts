@@ -112,6 +112,19 @@ export function isRuleLive(rule: RuleLike, now: Date): boolean {
   return !(rule.expires_at && rule.expires_at.getTime() <= now.getTime());
 }
 
+/**
+ * What the live GLOBAL rules (a temporary or scheduled activation) say about
+ * one switch, or undefined when none of them names it. OFF wins over ON. The
+ * server-side gates (MCP access, exports…) and the console's switch list both
+ * read this, so the console never shows a switch the gate reads differently.
+ */
+export function liveGlobalSetting(rules: readonly RuleLike[], key: string, now: Date): { enabled: boolean; match: string } | undefined {
+  const live = rules.filter((rule) => rule.scope === 'GLOBAL' && key in rule.features && isRuleLive(rule, now));
+  const [first] = live;
+  if (!first) return undefined;
+  return { enabled: live.every((rule) => rule.features[key] === true), match: first.match };
+}
+
 const platformFits = (rule: RuleLike, platform: string) => !rule.platform || rule.platform === platform;
 
 function audienceMatches(rule: RuleLike, context: ResolveContext): boolean {

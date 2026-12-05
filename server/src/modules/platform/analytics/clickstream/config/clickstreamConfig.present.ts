@@ -1,7 +1,7 @@
 import { auditActorName } from '@utils/audit-actor';
 import { CLICKSTREAM_FEATURES } from '../clickstream.features';
 import { DEFAULT_RETENTION } from './clickstreamConfig.defaults';
-import { isRuleLive, type EffectiveConfig } from './clickstreamConfig.resolve';
+import { isRuleLive, liveGlobalSetting, type EffectiveConfig } from './clickstreamConfig.resolve';
 import { environmentDefaults, type ConfigState, type PlainRule } from './clickstreamConfig.store';
 
 /** The configuration as the GraphQL types read it. */
@@ -39,20 +39,30 @@ export function presentSwitches(effectiveFeatures: Readonly<Record<string, boole
   }));
 }
 
-/** The saved global switches (not any one app's resolve), with where each came from. */
-function globalSwitches(state: ConfigState) {
+function globalSource(live: { match: string } | undefined, saved: boolean | undefined): string {
+  if (live) return `GLOBAL:${live.match}`;
+  return saved === undefined ? 'default' : 'global';
+}
+
+/**
+ * The global switches (not any one app's resolve), with where each came from:
+ * a live GLOBAL rule (temporary or scheduled) over the saved switch over the
+ * environment default — the same order the server-side gates read.
+ */
+function globalSwitches(state: ConfigState, now: Date) {
   const defaults = environmentDefaults();
   const values: Record<string, boolean> = {};
   const sources: Record<string, string> = {};
   for (const entry of CLICKSTREAM_FEATURES) {
+    const live = liveGlobalSetting(state.rules, entry.key, now);
     const saved = state.features[entry.key];
-    values[entry.key] = saved ?? defaults[entry.key] ?? false;
-    sources[entry.key] = saved === undefined ? 'default' : 'global';
+    values[entry.key] = live?.enabled ?? saved ?? defaults[entry.key] ?? false;
+    sources[entry.key] = globalSource(live, saved);
   }
   return presentSwitches(values, sources);
 }
 
-export async function presentConfig(state: ConfigState) {
+export async function presentConfig(state: ConfigState, now = new Date()) {
   return {
     environment: state.environment,
     version: state.version,
@@ -61,7 +71,7 @@ export async function presentConfig(state: ConfigState) {
     kill_at: state.kill_at,
     throttle: state.throttle,
     throttle_reason: state.throttle_reason,
-    switches: globalSwitches(state),
+    switches: globalSwitches(state, now),
     limits: state.limits,
     recording: state.recording,
     quotas: state.quotas,

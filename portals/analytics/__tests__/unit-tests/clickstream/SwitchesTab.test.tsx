@@ -69,6 +69,24 @@ describe('Global tracking switches', () => {
     expect(switchInput('heatmaps').disabled).toBe(true);
   });
 
+  it('names each switch the way the server’s messages do, keeps its key beside it, and names it in the change dialog', async () => {
+    const mcp = { __typename: 'ClickstreamSwitch', key: 'mcp_access', group: 'OPERATIONS', enabled: false, default_enabled: false, sensitive: false, collection: false, source: 'default' };
+    const named = clickstreamConfig({ switches: [mcp] }) as never;
+    await mountWith(<SwitchesTab config={named} canManage />, [configMock()]);
+    const row = byTestId('clickstream-switch-mcp_access').closest('li') as HTMLElement;
+    expect(copy('analytics.clickstream.switches.names.mcp_access')).toBe('MCP Analytics Access');
+    expect(row.textContent).toContain('MCP Analytics Access');
+    expect(row.textContent).toContain('mcp_access');
+    await click(switchInput('mcp_access'));
+    await waitUntil(() => expect(queryTestId('clickstream-toggle-form')).not.toBeNull());
+    expect(document.body.textContent).toContain(copy('analytics.clickstream.switches.turnOn', { key: 'MCP Analytics Access' }));
+  });
+
+  it('shows a switch it has no name for by its key', async () => {
+    await mountWith(<SwitchesTab config={config} canManage />, [configMock()]);
+    expect((byTestId('clickstream-switch-heatmaps').closest('li') as HTMLElement).textContent).toContain('heatmaps');
+  });
+
   it('is read-only for someone who may not manage the configuration', async () => {
     await mountWith(<SwitchesTab config={config} canManage={false} />, [configMock()]);
     expect(switchInput('heatmaps').disabled).toBe(true);

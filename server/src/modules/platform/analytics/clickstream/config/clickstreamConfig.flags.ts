@@ -1,5 +1,5 @@
 import { FEATURE_BY_KEY } from '../clickstream.features';
-import { isRuleLive } from './clickstreamConfig.resolve';
+import { liveGlobalSetting } from './clickstreamConfig.resolve';
 import { environmentDefaults, getConfigState } from './clickstreamConfig.store';
 
 /**
@@ -15,7 +15,7 @@ export async function isServerFeatureOn(key: string, now = new Date()): Promise<
   if (!entry) return false;
   const state = await getConfigState();
   if (state.killed && (entry.collection || entry.group === 'SESSION')) return false;
-  const temporary = state.rules.filter((rule) => rule.scope === 'GLOBAL' && key in rule.features && isRuleLive(rule, now));
-  if (temporary.length > 0) return temporary.every((rule) => rule.features[key]);
+  const live = liveGlobalSetting(state.rules, key, now);
+  if (live) return live.enabled;
   return state.features[key] ?? environmentDefaults()[key] ?? false;
 }

@@ -12,12 +12,13 @@ import RowsTable from '../common/RowsTable';
 import { useReasonPrompt } from '../common/useReasonPrompt';
 import { DELETE_CLICKSTREAM_RULE, SAVE_CLICKSTREAM_RULE, type ClickstreamConfig, type ClickstreamRule } from './queries';
 import { RULE_SCOPES, RuleForm, SCOPE_LABEL, emptyRule, toRuleInput, toRuleValues, type RuleScope, type RuleValues } from './rule-form';
+import { switchName } from './switch-names';
 import { useClickstreamConfig } from './useClickstreamConfig';
 
 const searchOf = (row: ClickstreamRule) => `${row.scope} ${row.match} ${row.match_label} ${row.reason}`;
 
 const switchesText = (row: ClickstreamRule, t: Translate) =>
-  row.features.map((one) => t(one.enabled ? 'analytics.clickstream.rules.on' : 'analytics.clickstream.rules.off', { vars: { key: one.key } })).join(', ');
+  row.features.map((one) => t(one.enabled ? 'analytics.clickstream.rules.on' : 'analytics.clickstream.rules.off', { vars: { key: switchName(t, one.key) } })).join(', ');
 
 interface Props {
   config: ClickstreamConfig;

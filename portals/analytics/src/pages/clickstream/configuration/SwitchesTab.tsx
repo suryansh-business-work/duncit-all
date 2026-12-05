@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Chip, Dialog, DialogTitle, FormControlLabel, List, ListItem, Stack, Switch, Tooltip } from '@mui/material';
+import { Chip, Dialog, DialogTitle, FormControlLabel, List, ListItem, Stack, Switch, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { SectionCard } from '@duncit/ui';
 import { TOGGLE_CLICKSTREAM_FEATURE, type ClickstreamConfig, type ClickstreamSwitch } from './queries';
 import { ToggleForm, toToggleInput, type ToggleValues } from './toggle-form';
 import { useConfigChange } from './useConfigChange';
 import EmergencyCard from './EmergencyCard';
+import { switchName } from './switch-names';
 
 /** The switch groups, in the order they read, with their words. Written out for the localization gate. */
 export const GROUPS: ReadonlyArray<{ key: string; label: string }> = [
@@ -58,7 +59,12 @@ export default function SwitchesTab({ config, canManage }: Readonly<Props>) {
                         data-testid={`clickstream-switch-${one.key}`}
                       />
                     }
-                    label={one.key}
+                    label={
+                      <Stack component="span">
+                        <Typography component="span" variant="body2">{switchName(t, one.key)}</Typography>
+                        <Typography component="span" variant="caption" color="text.secondary">{one.key}</Typography>
+                      </Stack>
+                    }
                   />
                   {one.sensitive && <Chip size="small" color="warning" variant="outlined" label={t('analytics.clickstream.switches.sensitive')} />}
                   {one.collection && <Chip size="small" variant="outlined" label={t('analytics.clickstream.switches.collection')} />}
@@ -74,7 +80,7 @@ export default function SwitchesTab({ config, canManage }: Readonly<Props>) {
         {pending && (
           <>
             <DialogTitle id="clickstream-toggle-title">
-              {t(pending.enabled ? 'analytics.clickstream.switches.turnOn' : 'analytics.clickstream.switches.turnOff', { vars: { key: pending.key } })}
+              {t(pending.enabled ? 'analytics.clickstream.switches.turnOn' : 'analytics.clickstream.switches.turnOff', { vars: { key: switchName(t, pending.key) } })}
             </DialogTitle>
             <ToggleForm description={t('analytics.clickstream.switches.changeBody')} busy={toggle.busy} onCancel={() => setPending(null)} onSubmit={submit} />
           </>

@@ -4,8 +4,10 @@ import { clickstreamActorOf, type ClickstreamActor } from '../../access/clickstr
 import { ClickstreamAuditModel } from '../../audit/clickstreamAudit.model';
 import { DEFAULT_LIMITS, DEFAULT_PRIVACY } from '../../config/clickstreamConfig.defaults';
 import { clientSliceOf, effectiveFromState } from '../../config/clickstreamConfig.effective';
+import { isServerFeatureOn } from '../../config/clickstreamConfig.flags';
 import { clickstreamConfigHistory } from '../../config/clickstreamConfig.history';
 import { ClickstreamConfigVersionModel, ClickstreamRuleModel } from '../../config/clickstreamConfig.model';
+import { presentConfig } from '../../config/clickstreamConfig.present';
 import { clickstreamConfigService } from '../../config/clickstreamConfig.service';
 import { forgetConfigState, getConfigState } from '../../config/clickstreamConfig.store';
 
@@ -142,6 +144,28 @@ describe('toggleFeature', () => {
     expect(effectiveFromState(state, ANDROID).features.gesture).toBe(true);
     expect(effectiveFromState(state, ANDROID, new Date(until.getTime() + 1)).features.gesture).toBe(false);
     expect(await ClickstreamAuditModel.findOne({ action: 'toggleClickstreamFeature' }).lean()).toMatchObject({ after: { gesture: true, expires_at: until.toISOString() } });
+  });
+
+  it('shows a temporary activation in the console exactly as the server-side gate reads it, and back once it ends', async () => {
+    const until = new Date(Date.now() + HOUR);
+    const state = await clickstreamConfigService.toggleFeature({ key: 'mcp_access', enabled: true, expires_at: until.toISOString(), reason: 'One hour of AI analytics' }, operator());
+    const switchOf = async (at: Date) => (await presentConfig(state, at)).switches.find((one) => one.key === 'mcp_access');
+
+    expect(await isServerFeatureOn('mcp_access')).toBe(true);
+    expect(await switchOf(new Date())).toMatchObject({ enabled: true, source: 'GLOBAL:*' });
+
+    const after = new Date(until.getTime() + 1);
+    expect(await isServerFeatureOn('mcp_access', after)).toBe(false);
+    expect(await switchOf(after)).toMatchObject({ enabled: false, source: 'default' });
+  });
+
+  it('shows a saved switch as off while a live temporary rule holds it off, as the gate reads it', async () => {
+    await clickstreamConfigService.toggleFeature({ key: 'mcp_access', enabled: true, reason: 'AI analytics on' }, operator());
+    const state = await clickstreamConfigService.toggleFeature({ key: 'mcp_access', enabled: false, expires_at: new Date(Date.now() + HOUR).toISOString(), reason: 'Pause AI for an hour' }, operator());
+
+    expect(state.features.mcp_access).toBe(true);
+    expect(await isServerFeatureOn('mcp_access')).toBe(false);
+    expect((await presentConfig(state)).switches.find((one) => one.key === 'mcp_access')).toMatchObject({ enabled: false, source: 'GLOBAL:*' });
   });
 
   it('refuses an end in the past', async () => {

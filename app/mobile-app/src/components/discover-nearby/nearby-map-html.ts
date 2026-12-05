@@ -42,7 +42,9 @@ const scriptJson = (value: unknown) => JSON.stringify(value).split('<').join(LT_
  * circle in the accent, fitted to the screen; "you are here"; one pin per
  * place as a real button (a dot with a slow pulse, the count on a shared
  * place) whose tap posts `{ type: 'place', key }`. A script or key failure
- * posts `{ type: 'error' }`. Pin labels are set as attributes, never as HTML,
+ * posts `{ type: 'error' }`. Android's bridge `postMessage` is a Java method
+ * that takes exactly one string (a second argument throws), so only the web
+ * twin's `window.parent` gets the target origin. Pin labels are set as attributes, never as HTML,
  * because pod titles are member-written. mWeb twin: NearbyMap + NearbyPin.
  */
 export function buildNearbyMapHtml(c: NearbyMapConfig): string {
@@ -74,7 +76,7 @@ ${still}
 </style></head><body><div id="map"></div>
 <script>
 var D=${data};
-function send(m){var t=window.ReactNativeWebView||window.parent;t.postMessage(JSON.stringify(m),'*');}
+function send(m){var s=JSON.stringify(m),n=window.ReactNativeWebView;if(n)n.postMessage(s);else window.parent.postMessage(s,'*');}
 window.gm_authFailure=function(){send({type:'error'});};
 function makePin(p,i,pane){
   var b=document.createElement('button');b.className='pin';b.style.animationDelay=Math.min(i*30,900)+'ms';

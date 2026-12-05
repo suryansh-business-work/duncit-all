@@ -104,6 +104,35 @@ describe('buildNearbyMapHtml', () => {
     expect(html).toContain("b.setAttribute('aria-label',p.label)");
   });
 
+  describe('send', () => {
+    // The page's own send(), run against a stand-in window.
+    const sendFrom = (html: string) => {
+      const source = /function send\(m\)\{.*?\}\n/.exec(html)?.[0] ?? '';
+      return (win: object, message: object) =>
+        // eslint-disable-next-line @typescript-eslint/no-implied-eval -- runs the page's script under test
+        new Function('window', `${source}send(arguments[1]);`)(win, message);
+    };
+
+    it("posts to Android's bridge with exactly one string argument", () => {
+      const calls: unknown[][] = [];
+      // Android's @JavascriptInterface postMessage(String): any other arity throws.
+      const bridge = {
+        postMessage: (...args: unknown[]) => {
+          if (args.length !== 1) throw new Error('Method not found');
+          calls.push(args);
+        },
+      };
+      sendFrom(buildNearbyMapHtml(config))({ ReactNativeWebView: bridge }, { type: 'ready' });
+      expect(calls).toEqual([['{"type":"ready"}']]);
+    });
+
+    it('posts to the parent frame with a target origin on the web twin', () => {
+      const parent = { postMessage: jest.fn() };
+      sendFrom(buildNearbyMapHtml(config))({ parent }, { type: 'error' });
+      expect(parent.postMessage).toHaveBeenCalledWith('{"type":"error"}', '*');
+    });
+  });
+
   it('stops the pulse and the pop when the device asks for less motion', () => {
     expect(buildNearbyMapHtml(config)).not.toContain('.pin,.ring{animation:none}');
     expect(buildNearbyMapHtml({ ...config, reduceMotion: true })).toContain(

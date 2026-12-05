@@ -84,6 +84,73 @@ describe('AskActionCard', () => {
     fireEvent.press(screen.getByTestId('ask-duncit-undo'));
     expect(onRollback).toHaveBeenCalledWith('a1');
   });
+  it('shows what will change as rows in words, never as JSON', () => {
+    renderWithProviders(
+      <AskActionCard action={action()} canRollback onDecide={jest.fn()} onRollback={jest.fn()} />,
+    );
+    expect(screen.getByText('What will change')).toBeOnTheScreen();
+    expect(screen.getByText('Pod id')).toBeOnTheScreen();
+    expect(screen.getByText('p1')).toBeOnTheScreen();
+    expect(screen.queryByText(/pod_id/)).toBeNull();
+  });
+
+  it('shows a profile change field by field, with yes, no and cleared in words', () => {
+    const preview =
+      '{"input":{"first_name":"Suryansh","is_pet_owner":true,"is_smoker":false,"bio":null}}';
+    renderWithProviders(
+      <AskActionCard
+        action={action({ args_preview: preview })}
+        canRollback
+        onDecide={jest.fn()}
+        onRollback={jest.fn()}
+      />,
+    );
+    const changes = screen.getByTestId('ask-duncit-action-changes');
+    expect(changes).toHaveTextContent(/First names*Suryansh/);
+    expect(changes).toHaveTextContent(/Is pet owners*Yes/);
+    expect(changes).toHaveTextContent(/Is smokers*No/);
+    expect(changes).toHaveTextContent(/Bios*Cleared/);
+  });
+
+  it('shows a preview it cannot read as it came, and nothing for a change with no values', () => {
+    const cut = renderWithProviders(
+      <AskActionCard
+        action={action({ args_preview: '{"input":{"bio":"cut…' })}
+        canRollback
+        onDecide={jest.fn()}
+        onRollback={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('{"input":{"bio":"cut…')).toBeOnTheScreen();
+    cut.unmount();
+    renderWithProviders(
+      <AskActionCard
+        action={action({ args_preview: '{}' })}
+        canRollback
+        onDecide={jest.fn()}
+        onRollback={jest.fn()}
+      />,
+    );
+    expect(screen.queryByTestId('ask-duncit-action-changes')).toBeNull();
+    expect(screen.queryByText('{}')).toBeNull();
+  });
+
+  it('shows why a change failed', () => {
+    renderWithProviders(
+      <AskActionCard
+        action={action({
+          status: 'FAILED',
+          error_message: 'Change your phone number from Contact details.',
+        })}
+        canRollback
+        onDecide={jest.fn()}
+        onRollback={jest.fn()}
+      />,
+    );
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Change your phone number from Contact details.',
+    );
+  });
 });
 
 describe('AskMarkdown', () => {
@@ -219,5 +286,24 @@ describe('while an answer is being written', () => {
     stream({ tool_calls: [{ name: 'call_tool', title: 'call_tool', status: 'RUNNING' }] });
     expect(screen.getByText('Thinking…')).toBeTruthy();
     expect(screen.queryByText(/call_tool/)).toBeNull();
+  });
+  it('shows three typing dots screen readers skip, and none once the answer is done', () => {
+    const view = stream({});
+    expect(
+      screen.getByTestId('ask-duncit-typing', { includeHiddenElements: true }).props['aria-hidden'],
+    ).toBe(true);
+    expect(
+      screen.getByTestId('ask-duncit-typing', { includeHiddenElements: true }).children,
+    ).toHaveLength(3);
+    view.rerender(
+      <AskMessageBubble
+        message={message()}
+        canRollback
+        voice={false}
+        speaking={false}
+        {...handlers()}
+      />,
+    );
+    expect(screen.queryByTestId('ask-duncit-typing', { includeHiddenElements: true })).toBeNull();
   });
 });

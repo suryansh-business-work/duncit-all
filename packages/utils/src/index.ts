@@ -2825,6 +2825,14 @@ export {
   SERVER_COPY_KEYS,
 } from './ask-duncit-copy';
 export {
+  ASK_DUNCIT_ARG_VALUE_KEYS,
+  ASK_DUNCIT_MAX_ARG_ROWS,
+  askDuncitActionRows,
+  humanizeArgKey,
+  type AskDuncitArgRow,
+  type AskDuncitArgValue,
+} from './ask-duncit-action-rows';
+export {
   AI_LIMIT_ERROR_CODE,
   AI_LIMIT_STREAM_CODE,
   AI_PERIOD_KEYS,

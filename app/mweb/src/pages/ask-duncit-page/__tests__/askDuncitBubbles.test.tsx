@@ -40,7 +40,9 @@ describe('ActionCard', () => {
   it('approves or rejects a pending change, and shows what will run', () => {
     const onDecide = vi.fn();
     render(<ActionCard action={action()} canRollback onDecide={onDecide} onRollback={vi.fn()} />);
-    expect(screen.getByText('{"pod_id":"p1"}')).toBeInTheDocument();
+    expect(screen.getByText(fallbackT('askDuncit.action.changes'))).toBeInTheDocument();
+    expect(screen.getByText('Pod id')).toBeInTheDocument();
+    expect(screen.getByText('p1')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('ask-duncit-approve'));
     fireEvent.click(screen.getByTestId('ask-duncit-reject'));
     expect(onDecide.mock.calls).toEqual([
@@ -58,6 +60,30 @@ describe('ActionCard', () => {
     expect(onRollback).toHaveBeenCalledWith('a1');
     rerender(<ActionCard action={action({ status: 'EXECUTED', can_rollback: true })} canRollback={false} onDecide={vi.fn()} onRollback={onRollback} />);
     expect(screen.queryByTestId('ask-duncit-undo')).not.toBeInTheDocument();
+  });
+
+  it('shows a profile change as the fields it changes, in words, never as JSON', () => {
+    const preview = '{"input":{"first_name":"Suryansh","last_name":"Sri","is_pet_owner":true,"bio":null}}';
+    render(<ActionCard action={action({ args_preview: preview })} canRollback onDecide={vi.fn()} onRollback={vi.fn()} />);
+    const changes = screen.getByTestId('ask-duncit-action-changes');
+    expect(changes).toHaveTextContent('First nameSuryansh');
+    expect(changes).toHaveTextContent('Last nameSri');
+    expect(changes).toHaveTextContent(`Is pet owner${fallbackT('askDuncit.action.yes')}`);
+    expect(changes).toHaveTextContent(`Bio${fallbackT('askDuncit.action.cleared')}`);
+    expect(screen.queryByText(/first_name/)).not.toBeInTheDocument();
+  });
+
+  it('shows a preview it cannot read as it came, and nothing for a change with no values', () => {
+    const { rerender } = render(<ActionCard action={action({ args_preview: '{"input":{"bio":"cut…' })} canRollback onDecide={vi.fn()} onRollback={vi.fn()} />);
+    expect(screen.getByText('{"input":{"bio":"cut…')).toBeInTheDocument();
+    rerender(<ActionCard action={action({ args_preview: '{}' })} canRollback onDecide={vi.fn()} onRollback={vi.fn()} />);
+    expect(screen.queryByText(fallbackT('askDuncit.action.changes'))).not.toBeInTheDocument();
+    expect(screen.queryByText('{}')).not.toBeInTheDocument();
+  });
+
+  it('shows why a change failed', () => {
+    render(<ActionCard action={action({ status: 'FAILED', error_message: 'Change your phone number from Contact details.' })} canRollback onDecide={vi.fn()} onRollback={vi.fn()} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('Change your phone number from Contact details.');
   });
 
   it('warns that a destructive change removes or cancels something', () => {
@@ -133,6 +159,15 @@ describe('while an answer is being written', () => {
     stream({ tool_calls: [{ name: 'call_tool', title: 'call_tool', status: 'RUNNING' }] });
     expect(screen.getByText(fallbackT('askDuncit.thinking'))).toBeInTheDocument();
     expect(screen.queryByText(/call_tool/)).toBeNull();
+  });
+
+  it('shows typing dots that screen readers skip, three of them, and none once the answer is done', () => {
+    const { rerender } = stream({});
+    const dots = screen.getByTestId('ask-duncit-typing');
+    expect(dots).toHaveAttribute('aria-hidden', 'true');
+    expect(dots.children).toHaveLength(3);
+    rerender(<MessageBubble message={message()} canRollback voice={false} speaking={false} {...handlers()} />);
+    expect(screen.queryByTestId('ask-duncit-typing')).not.toBeInTheDocument();
   });
 
   it('keeps the text so far above the tool it is running', () => {

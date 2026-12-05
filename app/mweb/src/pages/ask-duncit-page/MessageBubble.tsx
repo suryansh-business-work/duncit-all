@@ -1,13 +1,15 @@
 import { memo } from 'react';
-import { Box, Chip, CircularProgress, Stack, Typography } from '@mui/material';
+import { Box, Chip, Stack, Typography } from '@mui/material';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
 import { errorKey, repeatKeys, runningToolTitle, toolStatusKey, visibleToolCalls } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { bubbleRadiusSx } from '../support-chat/calmStyles';
 import ActionCard from './ActionCard';
 import AnswerActions from './AnswerActions';
+import { riseInSx } from './askMotion';
 import MarkdownView from './MarkdownView';
 import type { Message } from './queries';
+import TypingDots from './TypingDots';
 
 interface Props {
   message: Message;
@@ -44,7 +46,7 @@ function AssistantBody({ message }: Readonly<{ message: Message }>) {
       {message.content && <MarkdownView text={message.content} />}
       {streaming && (!message.content || running) && (
         <Stack direction="row" sx={{ alignItems: 'center', gap: 1, mt: message.content ? 1 : 0 }} aria-live="polite">
-          <CircularProgress size={14} />
+          <TypingDots />
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {running ? `${running}…` : t('askDuncit.thinking')}
           </Typography>
@@ -62,17 +64,20 @@ function MessageBubble({ message, canRollback, voice, speaking, onDecide, onRoll
   return (
     <Stack sx={{ alignItems: mine ? 'flex-end' : 'flex-start', gap: 0.75 }} data-testid={`ask-duncit-message-${message.role}`}>
       <Box
-        sx={{
-          // The answer gets the width of the screen; the person's own words stay a bubble.
-          maxWidth: mine ? '85%' : '100%',
-          px: 2,
-          py: 1.25,
-          ...bubbleRadiusSx(mine),
-          bgcolor: mine ? 'primary.main' : 'background.paper',
-          color: mine ? 'primary.contrastText' : 'text.primary',
-          border: mine ? 0 : 1,
-          borderColor: 'divider',
-        }}
+        sx={[
+          {
+            // The answer gets the width of the screen; the person's own words stay a bubble.
+            maxWidth: mine ? '85%' : '100%',
+            px: 2,
+            py: 1.25,
+            ...bubbleRadiusSx(mine),
+            bgcolor: mine ? 'primary.main' : 'background.paper',
+            color: mine ? 'primary.contrastText' : 'text.primary',
+            border: mine ? 0 : 1,
+            borderColor: 'divider',
+          },
+          riseInSx(mine),
+        ]}
       >
         {mine ? (
           <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>

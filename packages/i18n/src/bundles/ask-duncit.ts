@@ -123,6 +123,10 @@ export const ASK_DUNCIT_BUNDLE: NestedCatalogue = {
       approve: 'Approve',
       reject: 'Cancel',
       undo: 'Undo',
+      changes: 'What will change',
+      yes: 'Yes',
+      no: 'No',
+      cleared: 'Cleared',
     },
     actionStatus: {
       PENDING: 'Waiting for you',

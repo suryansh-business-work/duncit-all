@@ -26,6 +26,11 @@ jest.mock('@/hooks/useUploadSettings', () => ({
 }));
 jest.mock('@/hooks/useSupport', () => ({ useTickets: jest.fn() }));
 jest.mock('@/hooks/useUnifiedTickets', () => ({ useUnifiedTickets: jest.fn() }));
+// Support flags by key; one left out reads as the caller's default (on).
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, fallback: boolean) => mockFlags[key] ?? fallback,
+}));
 jest.mock('@/hooks/useAppSettings', () => ({
   useAppSettings: () => ({ dateFormat: 'dd MMM yyyy', timeFormat: 'HH:mm', timeZone: 'UTC' }),
 }));
@@ -115,6 +120,7 @@ const chatBase = () => ({
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockFlags = {};
   mockedChat.mockReturnValue(chatBase());
   mockedTickets.mockReturnValue({ tickets: [], isLoading: false, reload: jest.fn() });
 });
@@ -768,5 +774,68 @@ describe('AllSupportTicketsScreen', () => {
     mockNavigate.mockClear();
     fireEvent.press(screen.getByTestId('all-ticket-SOS-CCC333'));
     expect(mockNavigate).not.toHaveBeenCalled();
+  });
+});
+
+describe('Support flags', () => {
+  const offText =
+    'This option is switched off for now. Please use another way to reach us from Support.';
+  const resolvedSession = () =>
+    session({ status: 'CLOSED', resolved_at: PAST_DEADLINE, reopen_deadline: FUTURE_DEADLINE });
+
+  it('Chat with Us switched off shows the note instead of the live-chat card', () => {
+    mockFlags = { support_live_chat: false };
+    renderWithProviders(<ChatWithUsScreen />);
+    expect(screen.getByTestId('chat-with-us-screen-title')).toHaveTextContent('Chat with Us');
+    expect(screen.getByText(offText)).toBeOnTheScreen();
+    expect(screen.queryByTestId('chat-live-card')).toBeNull();
+  });
+
+  it('live chat switched off shows the note and never opens a chat session', () => {
+    mockFlags = { support_live_chat: false };
+    renderWithProviders(<LiveChatScreen />);
+    expect(screen.getByTestId('live-chat-screen-title')).toHaveTextContent('Chat with Us');
+    expect(screen.getByText(offText)).toBeOnTheScreen();
+    expect(mockedChat).not.toHaveBeenCalled();
+  });
+
+  it('re-open switched off drops the re-open toggle and the window from a resolved chat', () => {
+    mockFlags = { support_ticket_reopen: false };
+    const reopen = jest.fn();
+    mockedChat.mockReturnValue({
+      ...chatBase(),
+      session: { ...resolvedSession(), rating: 5 },
+      reopen,
+    });
+    renderWithProviders(<LiveChatScreen />);
+    expect(screen.queryByTestId('chat-action-toggle')).toBeNull();
+    expect(screen.getByTestId('chat-closed-note')).toHaveTextContent(
+      'This conversation has been marked as resolved.',
+    );
+    expect(screen.queryByTestId('chat-reopen-deadline')).toBeNull();
+    expect(reopen).not.toHaveBeenCalled();
+  });
+
+  it('rating switched off never prompts for feedback on a resolved, unrated chat', () => {
+    mockFlags = { support_ticket_rating: false };
+    mockedChat.mockReturnValue({ ...chatBase(), session: resolvedSession() });
+    renderWithProviders(<LiveChatScreen />);
+    expect(screen.queryByTestId('support-feedback-modal')).toBeNull();
+    // Re-opening is a separate switch and stays.
+    expect(screen.getByTestId('chat-action-toggle')).toBeOnTheScreen();
+  });
+
+  it('rating switched off resolves without opening the feedback form', async () => {
+    mockFlags = { support_ticket_rating: false };
+    const resolve = jest.fn().mockResolvedValue(undefined);
+    const submitFeedback = jest.fn();
+    mockedChat.mockReturnValue({ ...chatBase(), resolve, submitFeedback });
+    renderWithProviders(<LiveChatScreen />);
+    fireEvent.press(screen.getByTestId('chat-action-toggle'));
+    fireEvent.press(screen.getByTestId('resolve-confirm-yes'));
+    await waitFor(() => expect(resolve).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByTestId('resolve-confirm-modal')).toBeNull());
+    expect(screen.queryByTestId('support-feedback-modal')).toBeNull();
+    expect(submitFeedback).not.toHaveBeenCalled();
   });
 });

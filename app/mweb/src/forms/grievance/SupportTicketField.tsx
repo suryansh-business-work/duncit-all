@@ -4,9 +4,10 @@ import { Alert, AlertTitle, MenuItem } from '@mui/material';
 import ConfirmationNumberIcon from '@mui/icons-material/ConfirmationNumber';
 import { DuncitButton } from '@duncit/buttons';
 import { grievanceTicketFieldCopy } from '@duncit/i18n';
-import type { GrievanceSupportTicketOption } from '@duncit/utils';
+import { SUPPORT_FLAGS, type GrievanceSupportTicketOption } from '@duncit/utils';
 import RhfTextField from '../components/RhfTextField';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import type { GrievanceValues } from './grievance.types';
 
 interface Props {
@@ -34,6 +35,8 @@ const CREATE_TICKET_PATH = '/support/tickets';
 export default function SupportTicketField({ control, options, loading }: Readonly<Props>) {
   const { t } = useTranslation();
   const copy = grievanceTicketFieldCopy(t);
+  // No way into a new ticket while ticket creation is switched off.
+  const ticketOpenOn = useFeatureFlag(SUPPORT_FLAGS.TICKET_OPEN, true);
 
   if (!loading && options.length === 0) {
     return (
@@ -41,16 +44,18 @@ export default function SupportTicketField({ control, options, loading }: Readon
         data-testid="support-ticket-field-empty"
         severity="warning"
         action={
-          <DuncitButton
-            data-testid="support-ticket-field-create"
-            component={RouterLink}
-            to={CREATE_TICKET_PATH}
-            size="small"
-            color="inherit"
-            startIcon={<ConfirmationNumberIcon fontSize="small" />}
-          >
-            {copy.emptyCta}
-          </DuncitButton>
+          ticketOpenOn ? (
+            <DuncitButton
+              data-testid="support-ticket-field-create"
+              component={RouterLink}
+              to={CREATE_TICKET_PATH}
+              size="small"
+              color="inherit"
+              startIcon={<ConfirmationNumberIcon fontSize="small" />}
+            >
+              {copy.emptyCta}
+            </DuncitButton>
+          ) : undefined
         }
       >
         <AlertTitle>{copy.emptyTitle}</AlertTitle>

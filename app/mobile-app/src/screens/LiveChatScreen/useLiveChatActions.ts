@@ -4,6 +4,7 @@ import type { useSupportChat } from '@/hooks/useSupportChat';
 import { TranscriptFormat } from '@/generated/graphql/graphql';
 import { shareTranscript } from '@/utils/transcript';
 import { toErrorMessage } from '@/utils/errors';
+import { useSupportTicketFlags } from '@/hooks/useSupportTicketFlags';
 
 type Chat = ReturnType<typeof useSupportChat>;
 
@@ -13,6 +14,7 @@ type Chat = ReturnType<typeof useSupportChat>;
  */
 export function useLiveChatActions(chat: Chat, scrollToEnd: (animated: boolean) => void) {
   const { send, resolve, reopen, submitFeedback, getTranscript, emailTranscript } = chat;
+  const { reopenOn, ratingOn } = useSupportTicketFlags();
   const [busy, setBusy] = useState(false);
   const [sendError, setSendError] = useState('');
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -50,7 +52,8 @@ export function useLiveChatActions(chat: Chat, scrollToEnd: (animated: boolean) 
       setConfirmOpen(false);
       setFeedbackDone(false);
       setFeedbackError('');
-      setFeedbackOpen(true);
+      // No rating prompt while ticket rating is switched off.
+      setFeedbackOpen(ratingOn);
     } finally {
       setResolveBusy(false);
     }
@@ -101,6 +104,8 @@ export function useLiveChatActions(chat: Chat, scrollToEnd: (animated: boolean) 
   };
 
   return {
+    reopenOn,
+    ratingOn,
     busy,
     setBusy,
     sendError,

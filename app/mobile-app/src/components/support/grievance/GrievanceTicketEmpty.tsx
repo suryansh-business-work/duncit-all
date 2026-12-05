@@ -2,9 +2,11 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { grievanceTicketFieldCopy } from '@duncit/i18n';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
@@ -21,6 +23,8 @@ export function GrievanceTicketEmpty() {
   const { warning } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const copy = grievanceTicketFieldCopy(t);
+  // No way into a new ticket while ticket creation is switched off.
+  const ticketOpenOn = useFeatureFlag(SUPPORT_FLAGS.TICKET_OPEN, true);
 
   return (
     <YStack
@@ -39,12 +43,14 @@ export function GrievanceTicketEmpty() {
       <Text fontSize={12} color="$muted">
         {copy.emptyBody}
       </Text>
-      <DuncitButton
-        testID="grievance-ticket-empty-cta"
-        size="sm"
-        label={copy.emptyCta}
-        onPress={() => navigation.navigate('SupportTickets')}
-      />
+      {ticketOpenOn ? (
+        <DuncitButton
+          testID="grievance-ticket-empty-cta"
+          size="sm"
+          label={copy.emptyCta}
+          onPress={() => navigation.navigate('SupportTickets')}
+        />
+      ) : null}
     </YStack>
   );
 }

@@ -6,6 +6,11 @@ import GrievanceForm from '../grievance.form';
 import type { GrievanceValues } from '../grievance.types';
 import { fallbackT } from '../../../i18n/fallback';
 
+const flags = vi.hoisted(() => ({} as Record<string, boolean>));
+vi.mock('../../../hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, defaultValue = false) => flags[key] ?? defaultValue,
+}));
+
 const tickets = [
   { value: 'ST-AAA111', label: 'ST-AAA111 · Refund not received' },
   { value: 'ST-BBB222', label: 'ST-BBB222 · Pod cancelled' },
@@ -104,6 +109,17 @@ describe('GrievanceForm', () => {
     expect(screen.getByTestId('support-ticket-field-empty')).toBeInTheDocument();
     expect(screen.getByTestId('support-ticket-field-create')).toHaveAttribute('href', '/support/tickets');
     expect(screen.getByTestId('grievance-form-submit')).toBeDisabled();
+  });
+
+  it('keeps the no-tickets notice but offers no way to raise one while ticket creation is switched off', () => {
+    flags.support_ticket_open = false;
+    try {
+      renderForm({ tickets: [] });
+      expect(screen.getByTestId('support-ticket-field-empty')).toBeInTheDocument();
+      expect(screen.queryByTestId('support-ticket-field-create')).not.toBeInTheDocument();
+    } finally {
+      delete flags.support_ticket_open;
+    }
   });
 
   it('keeps the picker, not the empty notice, while tickets are still loading', () => {

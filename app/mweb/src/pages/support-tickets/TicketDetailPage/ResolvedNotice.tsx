@@ -1,6 +1,9 @@
 import { Paper, Stack, Typography } from '@mui/material';
 import ReplayIcon from '@mui/icons-material/Replay';
 import { DuncitButton } from '@duncit/buttons';
+import { SUPPORT_FLAGS } from '@duncit/utils';
+import { useFeatureFlag } from '../../../hooks/useFeatureFlag';
+import { useTranslation } from '../../../i18n/useTranslation';
 
 interface Props {
   statusLabel: string;
@@ -20,6 +23,9 @@ export default function ResolvedNotice({
   formatDateTime,
   onReopen,
 }: Readonly<Props>) {
+  // Reopen switched off in Tech › Feature Flags: no button and no window note.
+  const { t } = useTranslation();
+  const reopenOn =useFeatureFlag(SUPPORT_FLAGS.TICKET_REOPEN, true);
   let windowNote: React.ReactNode;
   if (reopenable && reopenDeadline) {
     windowNote = (
@@ -54,19 +60,25 @@ export default function ResolvedNotice({
           }}>
             This ticket is {statusLabel}. Re-open it to continue.
           </Typography>
-          {windowNote}
+          {reopenOn ? windowNote : (
+            <Typography data-testid="ticket-reopen-off" variant="caption" sx={{ color: 'text.secondary' }}>
+              {t('mweb.support.featureOff')}
+            </Typography>
+          )}
         </Stack>
-        <DuncitButton
-          data-testid="ticket-reopen"
-          variant="outlined"
-          size="small"
-          startIcon={<ReplayIcon />}
-          disabled={!reopenable || reopening}
-          onClick={onReopen}
-          sx={{ borderRadius: 99, fontWeight: 600, flexShrink: 0 }}
-        >
-          Re-open
-        </DuncitButton>
+        {reopenOn && (
+          <DuncitButton
+            data-testid="ticket-reopen"
+            variant="outlined"
+            size="small"
+            startIcon={<ReplayIcon />}
+            disabled={!reopenable || reopening}
+            onClick={onReopen}
+            sx={{ borderRadius: 99, fontWeight: 600, flexShrink: 0 }}
+          >
+            Re-open
+          </DuncitButton>
+        )}
       </Stack>
     </Paper>
   );

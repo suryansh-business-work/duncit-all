@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, TextArea, XStack, YStack } from 'tamagui';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { Field } from '@/components/Field';
 import { PodPicker } from '@/components/support-live';
 import { StackScreen } from '@/components/StackScreen';
+import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useBouncer, type ActiveSos } from '@/hooks/useBouncer';
@@ -48,7 +50,7 @@ function SosSendButton({
 }
 
 /** SOS — emergency help scoped to a live pod. RN twin of mWeb's SosContent. */
-export function SosScreen() {
+function SosContent() {
   const { t } = useTranslation();
   const { success, danger } = useThemeColors();
   const { options, selected, selectedId, setSelectedId } = useSupportPods();
@@ -156,3 +158,8 @@ export function SosScreen() {
     </StackScreen>
   );
 }
+
+export const SosScreen = withSupportFlag(SosContent, SUPPORT_FLAGS.SOS, {
+  title: () => 'SOS',
+  testID: 'sos-screen',
+});

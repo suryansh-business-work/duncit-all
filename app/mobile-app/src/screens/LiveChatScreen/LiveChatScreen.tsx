@@ -5,8 +5,10 @@ import {
   ScrollView as RNScrollView,
 } from 'react-native';
 import { Text, YStack } from 'tamagui';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
+import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { SupportChatComposer } from '@/components/support-chat/SupportChatComposer';
 import { JumpToLatestButton } from '@/components/support-chat/JumpToLatestButton';
 import { useSupportChat } from '@/hooks/useSupportChat';
@@ -24,7 +26,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 /** Live chat — real-time support with AI-first replies, read receipts, resolve/
  * reopen, feedback, attachments and transcript export. mWeb twin of the chat. */
-export function LiveChatScreen() {
+function LiveChatContent() {
   const { t } = useTranslation();
   const chat = useSupportChat();
   const {
@@ -64,13 +66,13 @@ export function LiveChatScreen() {
   const { busy, setBusy, sendError, setSendError, submit } = a;
 
   const closed = session?.status === 'CLOSED';
-  const reopenAllowed = closed && canReopen(session?.reopen_deadline);
+  const reopenAllowed = a.reopenOn && closed && canReopen(session?.reopen_deadline);
   const reopenDeadlineLabel = session?.reopen_deadline
     ? formatDateTime(session.reopen_deadline)
     : '';
 
   // Auto-open the feedback form once a chat is resolved and not yet rated (B8).
-  const needsFeedback = closed && session?.rating == null;
+  const needsFeedback = a.ratingOn && closed && session?.rating == null;
   const openFeedback = a.feedback.setOpen;
   useEffect(() => {
     if (needsFeedback) openFeedback(true);
@@ -187,3 +189,8 @@ export function LiveChatScreen() {
     </StackScreen>
   );
 }
+
+export const LiveChatScreen = withSupportFlag(LiveChatContent, SUPPORT_FLAGS.LIVE_CHAT, {
+  title: (t) => t('mweb.common.chatWithUs'),
+  testID: 'live-chat-screen',
+});

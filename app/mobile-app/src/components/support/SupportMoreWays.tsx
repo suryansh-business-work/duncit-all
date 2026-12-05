@@ -1,8 +1,10 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { supportFlagReader, visibleSupportSections } from '@duncit/utils';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { SUPPORT_MORE_WAYS, type SupportSection } from './supportSections';
@@ -54,11 +56,16 @@ export function SupportMoreWays({
   onNavigate,
 }: Readonly<{ onNavigate: (section: SupportSection) => void }>) {
   const { t } = useTranslation();
+  // A tile whose Support flag is off goes (SOS, Callback, Create ticket).
+  const sections = visibleSupportSections(
+    SUPPORT_MORE_WAYS,
+    supportFlagReader(usePublicFeatureFlags()),
+  );
   return (
     <YStack gap={12}>
       <SectionHeader title={t('mweb.supportHub.moreWaysToReachUs')} />
       <XStack flexWrap="wrap" gap={12}>
-        {SUPPORT_MORE_WAYS.map((section) => (
+        {sections.map((section) => (
           <MoreWayCard key={section.key} section={section} onPress={() => onNavigate(section)} />
         ))}
       </XStack>

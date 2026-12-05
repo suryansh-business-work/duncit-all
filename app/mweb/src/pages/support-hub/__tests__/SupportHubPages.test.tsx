@@ -15,12 +15,17 @@ const h = vi.hoisted(() => ({
   useMutation: vi.fn(),
   me: { current: undefined as unknown },
   debounced: vi.fn((v: string) => v),
+  flags: {} as Record<string, boolean>,
 }));
 
 vi.mock('@apollo/client/react', async (orig) => ({
   ...(await orig<object>()),
   useQuery: h.useQuery,
   useMutation: h.useMutation,
+}));
+vi.mock('../../../hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, defaultValue = false) => h.flags[key] ?? defaultValue,
+  usePublicFeatureFlags: () => Object.entries(h.flags).map(([key, enabled]) => ({ key, enabled })),
 }));
 vi.mock('../../../hooks/useDebouncedValue', () => ({ useDebouncedValue: h.debounced }));
 vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: h.me.current }) }));
@@ -58,6 +63,7 @@ const inRouter = (ui: React.ReactNode) =>
 beforeEach(() => {
   vi.clearAllMocks();
   h.me.current = undefined;
+  h.flags = {};
   h.debounced.mockImplementation((v: string) => v);
 });
 
@@ -165,6 +171,33 @@ describe('SupportHubPage', () => {
     expect(screen.queryByTestId('frequently-asked')).not.toBeInTheDocument();
     expect(screen.queryByTestId('support-topics')).not.toBeInTheDocument();
     expect(screen.getByTestId('support-search-empty')).toBeInTheDocument();
+  });
+
+  it('hides the FAQ search, FAQs and topics when FAQs are off, and skips the FAQ read', () => {
+    h.flags = { support_faq: false };
+    mockQueries({ data: { publicFaqGroups: groups }, loading: true });
+    inRouter(<SupportHubPage />);
+    expect(screen.queryByTestId('support-search')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('support-loading')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('frequently-asked')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('support-topics')).not.toBeInTheDocument();
+    const hubCall = h.useQuery.mock.calls.find(([doc]) => doc.definitions[0]?.name?.value === 'PublicFaqGroups');
+    expect(hubCall?.[1]).toMatchObject({ skip: true });
+    expect(screen.getByTestId('support-start-chat')).toBeInTheDocument();
+  });
+
+  it('hides the chat entry and each switched-off tile, keeping tiles that have no switch', () => {
+    h.flags = { support_live_chat: false, support_sos: false, support_callback_request: false, support_ticket_open: false };
+    mockQueries({ data: { publicFaqGroups: groups }, loading: false });
+    inRouter(<SupportHubPage />);
+    expect(screen.queryByTestId('support-start-chat')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('support-more-sos')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('support-more-callback')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('support-more-tickets')).not.toBeInTheDocument();
+    expect(screen.getByTestId('support-more-all')).toBeInTheDocument();
+    expect(screen.getByTestId('support-more-grievance')).toBeInTheDocument();
+    expect(screen.getByTestId('support-more-feedback')).toBeInTheDocument();
+    expect(screen.getByTestId('frequently-asked')).toBeInTheDocument();
   });
 
   it('does not show a skeleton for the hub while searching', () => {
@@ -422,6 +455,21 @@ describe('FaqsPage', () => {
     expect(screen.queryByTestId('faqs-group-GENERIC-header')).not.toBeInTheDocument();
     fireEvent.change(screen.getByTestId('faqs-search'), { target: { value: 'nothing-matches' } });
     expect(screen.getByTestId('faqs-no-match')).toBeInTheDocument();
+  });
+
+  it('shows the switched-off notice instead of the FAQs when FAQs are off, and skips the read', () => {
+    h.flags = { support_faq: false };
+    page({ data: { publicFaqGroups: groups }, loading: false, error: undefined });
+    expect(screen.getByTestId('support-feature-off')).toHaveTextContent(fallbackT('mweb.support.featureOff'));
+    expect(screen.queryByTestId('faqs-screen')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('faq-f1')).not.toBeInTheDocument();
+    expect(h.useQuery.mock.calls[0][1]).toMatchObject({ skip: true });
+  });
+
+  it('reads the FAQs while FAQs are on', () => {
+    page({ data: { publicFaqGroups: groups }, loading: false, error: undefined });
+    expect(h.useQuery.mock.calls[0][1]).toMatchObject({ skip: false });
+    expect(screen.queryByTestId('support-feature-off')).not.toBeInTheDocument();
   });
 
   it('toggles helpful, and opens still-need-help on not helpful', async () => {

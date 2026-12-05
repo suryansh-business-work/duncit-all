@@ -4,10 +4,13 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Box, CircularProgress, Stack } from '@mui/material';
 import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
 import { DuncitButton } from '@duncit/buttons';
-import { hasTutorialFilters, parseTutorialFilters, tutorialFilterParams, type TutorialFilters } from '@duncit/utils';
+import { hasTutorialFilters, parseTutorialFilters, SUPPORT_FLAGS, tutorialFilterParams, type TutorialFilters } from '@duncit/utils';
 import ReportContentDialog from '../../components/content-report/ReportContentDialog';
 import EmptyState from '../../components/EmptyState';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useFeatureFlag } from '../../hooks/useFeatureFlag';
+import SupportShell from '../support-hub/SupportShell';
+import SupportFeatureOff from '../support-hub/SupportFeatureOff';
 import LearningCommentsDrawer from './LearningCommentsDrawer';
 import LearningInsightsDialog from './LearningInsightsDialog';
 import LearningReels from './LearningReels';
@@ -31,9 +34,21 @@ const feedKey = (filters: TutorialFilters) =>
 /**
  * Learnings (code name: tutorials) — short how-to videos from the Support
  * portal, as a vertical reel. The filters live in the URL so a link reproduces
- * the view. Native twin: TutorialsScreen.
+ * the view. Native twin: TutorialsScreen. While Tutorials is switched off the
+ * reel is unmounted and a switched-off notice shows in its place.
  */
 export default function LearningsPage() {
+  const { t } = useTranslation();
+  const tutorialsOn = useFeatureFlag(SUPPORT_FLAGS.TUTORIALS, true);
+  if (tutorialsOn) return <LearningsReel />;
+  return (
+    <SupportShell title={t('mweb.sidebar.tutorials')}>
+      <SupportFeatureOff />
+    </SupportShell>
+  );
+}
+
+function LearningsReel() {
   const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseTutorialFilters((name) => params.get(name)), [params]);

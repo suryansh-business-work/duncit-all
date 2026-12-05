@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { Reveal } from '@/animations/Reveal';
 import { Accordion } from '@/components/details/Accordion';
 import { SectionHeader } from '@/components/SectionHeader';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { FaqFeedback } from '@/components/support/FaqFeedback';
 import { StillNeedHelpDialog } from '@/components/support/StillNeedHelpDialog';
 import { useFaqs, type FaqGroup } from '@/hooks/useLibrary';
@@ -36,7 +38,7 @@ function groupHeaderTestId(group: FaqGroup): string {
 }
 
 /** FAQs — searchable, grouped questions in collapsible accordions. */
-export function FaqsScreen() {
+function FaqsContent() {
   const { t } = useTranslation();
   const { groups, isLoading } = useFaqs();
   const { muted } = useThemeColors();
@@ -144,3 +146,8 @@ export function FaqsScreen() {
     </StackScreen>
   );
 }
+
+export const FaqsScreen = withSupportFlag(FaqsContent, SUPPORT_FLAGS.FAQ, {
+  title: () => 'FAQs',
+  testID: 'faqs-screen',
+});

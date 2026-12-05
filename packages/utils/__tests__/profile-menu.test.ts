@@ -302,10 +302,12 @@ describe('profileMenuFlagsFrom', () => {
       tour_guide: false,
       ask_duncit: false,
       products: true,
+      support_faq: true,
+      support_tutorials: true,
     });
   });
 
-  it('counts a flag that is missing, null or not loaded yet as off', () => {
+  it('counts a flag that is missing, null or not loaded yet as off, but keeps Support entries on', () => {
     const off = {
       pod_plans_section: false,
       leaderboard: false,
@@ -314,11 +316,32 @@ describe('profileMenuFlagsFrom', () => {
       tour_guide: false,
       ask_duncit: false,
       products: false,
+      support_faq: true,
+      support_tutorials: true,
     };
     expect(profileMenuFlagsFrom(undefined, 'is_product_visible')).toEqual(off);
     expect(profileMenuFlagsFrom([{ key: 'gift_cards', enabled: null }], 'is_product_visible')).toEqual(off);
     // The menu's `products` name is not the server key: only the passed-in key turns it on.
     expect(profileMenuFlagsFrom([{ key: 'products', enabled: true }], 'is_product_visible').products).toBe(false);
+  });
+
+  it('hides FAQs and Tutorials only once the server switches their Support feature off', () => {
+    const flags = profileMenuFlagsFrom(
+      [
+        { key: 'support_faq', enabled: false },
+        { key: 'support_tutorials', enabled: null },
+      ],
+      'is_product_visible',
+    );
+    expect(flags.support_faq).toBe(false);
+    expect(flags.support_tutorials).toBe(true);
+    expect(isProfileMenuItemVisible('faqs', flags)).toBe(false);
+    expect(isProfileMenuItemVisible('tutorials', flags)).toBe(true);
+    expect(availableQuickAccess(flags)).not.toContain('faqs');
+    // A hand-built flag map that leaves the Support flags out still shows both.
+    expect(isProfileMenuItemVisible('faqs', {})).toBe(true);
+    expect(isProfileMenuItemVisible('tutorials', { support_tutorials: false })).toBe(false);
+    expect(isProfileMenuItemVisible('leaderboard', {})).toBe(false);
   });
 });
 

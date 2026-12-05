@@ -12,6 +12,9 @@ import MyTicketsList from '../support-tickets/MyTicketsList';
 import { CREATE_TICKET } from '../support-tickets/queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
+import { useFeatureFlag } from '../../hooks/useFeatureFlag';
+import SupportFeatureOff from './SupportFeatureOff';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 const ICON_DISC_SX = {
   width: 40,
@@ -30,6 +33,7 @@ export default function SupportTicketsPage() {
   const location = useLocation();
   const params = new URLSearchParams(location.search);
   const { me } = useUserInfo();
+  const ticketOpenOn = useFeatureFlag(SUPPORT_FLAGS.TICKET_OPEN, true);
 
   const initialValues = {
     name: me?.full_name || me?.first_name || '',
@@ -125,14 +129,18 @@ export default function SupportTicketsPage() {
           </CardActionArea>
         </Paper>
 
-        <Paper sx={{ ...SURFACE_SX, p: 2 }}>
-          <SupportForm
-            loading={loading}
-            errorMessage={error}
-            initialValues={initialValues}
-            onSubmit={handleSubmit}
-          />
-        </Paper>
+        {ticketOpenOn ? (
+          <Paper sx={{ ...SURFACE_SX, p: 2 }}>
+            <SupportForm
+              loading={loading}
+              errorMessage={error}
+              initialValues={initialValues}
+              onSubmit={handleSubmit}
+            />
+          </Paper>
+        ) : (
+          <SupportFeatureOff />
+        )}
 
         <MyTicketsList />
       </Stack>

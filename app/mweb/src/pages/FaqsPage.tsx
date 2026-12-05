@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 import {
   Accordion,
   AccordionDetails,
@@ -20,6 +20,9 @@ import { useTranslation } from '../i18n/useTranslation';
 import SupportShell from './support-hub/SupportShell';
 import FaqFeedback from './support-hub/FaqFeedback';
 import StillNeedHelpDialog from './support-hub/StillNeedHelpDialog';
+import SupportFeatureOff from './support-hub/SupportFeatureOff';
+import { PUBLIC_FAQS } from './support-hub/faqQueries';
+import { useFeatureFlag } from '../hooks/useFeatureFlag';
 import SectionHeader from '../components/SectionHeader';
 
 /** A filter chip: surface pill at rest, the green primary pill when chosen. */
@@ -32,27 +35,10 @@ function chipSx(selected: boolean) {
   };
 }
 
-const PUBLIC_FAQS = gql`
-  query PublicFaqs {
-    publicFaqGroups {
-      super_category {
-        id
-        name
-        slug
-        icon
-      }
-      faqs {
-        id
-        question
-        answer
-      }
-    }
-  }
-`;
-
 export default function FaqsPage() {
   const { t } = useTranslation();
-  const { data, loading, error } = useQuery<any>(PUBLIC_FAQS, { fetchPolicy: 'cache-and-network' });
+  const faqOn = useFeatureFlag(SUPPORT_FLAGS.FAQ, true);
+  const { data, loading, error } = useQuery<any>(PUBLIC_FAQS, { fetchPolicy: 'cache-and-network', skip: !faqOn });
   const [params] = useSearchParams();
   const [activeSuper, setActiveSuper] = useState<string>(params.get('cat') ?? 'ALL');
   const [search, setSearch] = useState('');
@@ -78,6 +64,14 @@ export default function FaqsPage() {
       }))
       .filter((g) => g.faqs.length > 0);
   }, [groups, activeSuper, search]);
+
+  if (!faqOn) {
+    return (
+      <SupportShell title={t('mweb.meta.faqs.title')}>
+        <SupportFeatureOff />
+      </SupportShell>
+    );
+  }
 
   return (
     <SupportShell title={t('mweb.meta.faqs.title')}>

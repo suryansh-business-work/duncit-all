@@ -13,6 +13,11 @@ jest.mock('@/hooks/useLibrary', () => ({ useFaqs: jest.fn() }));
 jest.mock('@/hooks/useSavedPods', () => ({ useSavedPods: jest.fn() }));
 jest.mock('@/hooks/usePodHistory', () => ({ usePodHistoryCategories: jest.fn(() => []) }));
 jest.mock('@/hooks/usePolicies', () => ({ usePublicPolicies: jest.fn() }));
+// Support flags by key; one left out reads as the caller's default (on).
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, fallback: boolean) => mockFlags[key] ?? fallback,
+}));
 const mockOpenPod = jest.fn();
 jest.mock('@/hooks/useDetailNav', () => ({
   useDetailNav: () => ({ openPod: mockOpenPod, openClub: jest.fn() }),
@@ -47,6 +52,7 @@ const pod = (id: string) =>
 beforeEach(() => {
   mockNavigate.mockClear();
   mockOpenPod.mockClear();
+  mockFlags = {};
 });
 
 describe('FaqsScreen', () => {
@@ -186,5 +192,25 @@ describe('PoliciesScreen', () => {
     mockedPolicies.mockReturnValue({ data: undefined, isLoading: true });
     rerender(<PoliciesScreen />);
     expect(screen.getByTestId('policies-loading')).toBeOnTheScreen();
+  });
+});
+
+describe('FaqsScreen Support flag', () => {
+  it('switched off shows the note under the FAQs header instead of the questions', () => {
+    mockFlags = { support_faq: false };
+    mockedFaqs.mockReturnValue({
+      groups: [
+        { super_category: null, faqs: [{ id: 'f1', question: 'How?', answer: 'Like this' }] },
+      ],
+      isLoading: false,
+    });
+    renderWithProviders(<FaqsScreen />);
+    expect(screen.getByTestId('faqs-screen-title')).toHaveTextContent('FAQs');
+    expect(
+      screen.getByText(
+        'This option is switched off for now. Please use another way to reach us from Support.',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText('How?')).toBeNull();
   });
 });

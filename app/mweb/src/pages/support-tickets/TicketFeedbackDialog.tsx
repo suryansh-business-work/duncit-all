@@ -3,6 +3,8 @@ import { useMutation } from '@apollo/client/react';
 import EmojiFeedbackDialog from '../support-chat/EmojiFeedbackDialog';
 import { SUBMIT_TICKET_FEEDBACK } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useFeatureFlag } from '../../hooks/useFeatureFlag';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 interface Props {
   open: boolean;
@@ -24,6 +26,8 @@ export default function TicketFeedbackDialog({
   onSubmitted,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  // Rating switched off in Tech › Feature Flags: never open (the server refuses it).
+  const ratingOn = useFeatureFlag(SUPPORT_FLAGS.TICKET_RATING, true);
   const [submit, { loading }] = useMutation<any>(SUBMIT_TICKET_FEEDBACK);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,7 +43,7 @@ export default function TicketFeedbackDialog({
 
   return (
     <EmojiFeedbackDialog
-      open={open}
+      open={open && ratingOn}
       existingRating={rating}
       existingComment={comment}
       busy={loading}

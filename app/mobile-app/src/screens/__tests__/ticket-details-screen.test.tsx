@@ -8,6 +8,11 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useUnifiedTickets', () => ({ useTicketDetails: jest.fn() }));
 jest.mock('@/hooks/useSupportUpload', () => ({ useSupportUpload: jest.fn() }));
+// Support flags by key; one left out reads as the caller's default (on).
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, fallback: boolean) => mockFlags[key] ?? fallback,
+}));
 jest.mock('@/hooks/useAppSettings', () => ({
   useAppSettings: () => ({ dateFormat: 'dd MMM yyyy', timeFormat: 'HH:mm', timeZone: 'UTC' }),
 }));
@@ -97,6 +102,7 @@ const mount = (status: string, over: Record<string, unknown> = {}, handlers = ba
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockFlags = {};
   pickAndUpload.mockReset();
   mockedUpload.mockReturnValue({ uploading: false, error: '', pickAndUpload });
 });
@@ -333,5 +339,39 @@ describe('TicketDetailsScreen — reopen (B11) + transcript (B15)', () => {
     fireEvent.changeText(screen.getByTestId('email-input'), 'me@x.com');
     fireEvent.press(screen.getByTestId('email-send'));
     await waitFor(() => expect(screen.getByTestId('email-error')).toHaveTextContent('mail down'));
+  });
+});
+
+describe('TicketDetailsScreen — Support flags', () => {
+  it('re-open switched off drops the Re-open button and the window note', () => {
+    const h = mount('RESOLVED', { resolved_at: PAST, reopen_deadline: FUTURE, rating: 4 });
+    mockFlags = { support_ticket_reopen: false };
+    renderWithProviders(<TicketDetailsScreen />);
+    expect(screen.queryByTestId('ticket-reopen')).toBeNull();
+    expect(screen.queryByTestId('ticket-reopen-until')).toBeNull();
+    // No "window has passed" either: there is no window while it is off.
+    expect(screen.queryByTestId('ticket-reopen-expired')).toBeNull();
+    expect(h.reopen).not.toHaveBeenCalled();
+  });
+
+  it('rating switched off never prompts for feedback on a resolved, unrated ticket', () => {
+    mount('RESOLVED', { resolved_at: PAST, reopen_deadline: FUTURE });
+    mockFlags = { support_ticket_rating: false };
+    renderWithProviders(<TicketDetailsScreen />);
+    expect(screen.queryByTestId('support-feedback-modal')).toBeNull();
+    // Re-opening is a separate switch and stays.
+    expect(screen.getByTestId('ticket-reopen')).toBeOnTheScreen();
+  });
+
+  it('rating switched off resolves without opening the feedback form', async () => {
+    const h = mount('OPEN');
+    mockFlags = { support_ticket_rating: false };
+    renderWithProviders(<TicketDetailsScreen />);
+    fireEvent.press(screen.getByTestId('ticket-action-resolve'));
+    fireEvent.press(screen.getByTestId('resolve-confirm-yes'));
+    await waitFor(() => expect(h.resolve).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByTestId('resolve-confirm-modal')).toBeNull());
+    expect(screen.queryByTestId('support-feedback-modal')).toBeNull();
+    expect(h.submitFeedback).not.toHaveBeenCalled();
   });
 });

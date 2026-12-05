@@ -5342,6 +5342,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       trimStart: 'Trim start',
     },
     support: {
+      // Shown when a Support option is switched off in Tech > Feature Flags.
+      featureOff: 'This option is switched off for now. Please use another way to reach us from Support.',
       addFiles: 'Add files',
       attachFilesCount: 'Attach files ({count}/{max})',
       uploadingFiles: 'Uploading…',

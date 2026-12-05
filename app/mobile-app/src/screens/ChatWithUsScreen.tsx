@@ -2,8 +2,10 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
+import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { RootStackParamList } from '@/navigation/types';
@@ -16,7 +18,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
  * inbox and the "New ticket" shortcut that used to live here have been removed:
  * this screen now offers only "Chat live with an agent".
  */
-export function ChatWithUsScreen() {
+function ChatWithUsContent() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { onPrimary, muted } = useThemeColors();
@@ -54,3 +56,8 @@ export function ChatWithUsScreen() {
     </StackScreen>
   );
 }
+
+export const ChatWithUsScreen = withSupportFlag(ChatWithUsContent, SUPPORT_FLAGS.LIVE_CHAT, {
+  title: (t) => t('mweb.common.chatWithUs'),
+  testID: 'chat-with-us-screen',
+});

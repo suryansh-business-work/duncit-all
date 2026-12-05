@@ -191,4 +191,31 @@ describe('TicketDetailPage', () => {
     mount();
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
+
+  // The server's effective Support flags, as the real useFeatureFlag reads them.
+  const flagsOff = (...keys: string[]) => ({
+    PublicFeatureFlags: () => ({
+      publicFeatureFlags: keys.map((key) => ({ __typename: 'PublicFeatureFlag', key, enabled: false })),
+    }),
+  });
+
+  it('drops the re-open button and says why when re-opening is switched off', async () => {
+    ticket = { ...baseTicket, status: 'RESOLVED', reopen_deadline: '2099-01-01T00:00:00.000Z', rating: 5 };
+    const ops = mount(flagsOff('support_ticket_reopen'));
+    expect(await screen.findByTestId('ticket-reopen-off')).toHaveTextContent(
+      'This option is switched off for now. Please use another way to reach us from Support.',
+    );
+    expect(screen.queryByTestId('ticket-reopen')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ticket-reopen-until')).not.toBeInTheDocument();
+    expect(ops.callsTo('ReopenMyTicket')).toHaveLength(0);
+  });
+
+  it('shows no rating dialog once the server says rating is switched off', async () => {
+    ticket = { ...baseTicket, status: 'RESOLVED', reopen_deadline: null, rating: null };
+    const ops = mount(flagsOff('support_ticket_rating'));
+    expect(await screen.findByTestId('ticket-resolved-notice')).toBeInTheDocument();
+    await waitFor(() => expect(ops.callsTo('PublicFeatureFlags')).toHaveLength(1));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByTestId('ticket-reopen-expired')).toBeInTheDocument();
+  });
 });

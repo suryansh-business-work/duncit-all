@@ -1,5 +1,7 @@
 import { Text, YStack } from 'tamagui';
 
+import { useSupportTicketFlags } from '@/hooks/useSupportTicketFlags';
+
 const RESOLVED_NOTE = 'This conversation has been marked as resolved.';
 const EXPIRED_NOTE =
   'This chat is resolved. The re-open window has passed — start a new chat if you still need help.';
@@ -14,6 +16,8 @@ interface Props {
  * copy no longer invites sending; it can still be re-opened within the window.
  */
 export function ClosedNote({ reopenAllowed, deadlineLabel }: Readonly<Props>) {
+  // With re-opening switched off there is no window to have passed: just resolved.
+  const { reopenOn } = useSupportTicketFlags();
   return (
     <YStack
       alignItems="center"
@@ -24,7 +28,7 @@ export function ClosedNote({ reopenAllowed, deadlineLabel }: Readonly<Props>) {
       backgroundColor="$soft"
     >
       <Text testID="chat-closed-note" fontSize={12} color="$muted" textAlign="center">
-        {reopenAllowed ? RESOLVED_NOTE : EXPIRED_NOTE}
+        {reopenAllowed || !reopenOn ? RESOLVED_NOTE : EXPIRED_NOTE}
       </Text>
       {reopenAllowed && deadlineLabel ? (
         <Text testID="chat-reopen-deadline" fontSize={11} color="$muted" textAlign="center">

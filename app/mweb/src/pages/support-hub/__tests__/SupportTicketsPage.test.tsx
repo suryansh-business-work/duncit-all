@@ -9,6 +9,10 @@ import { CREATE_TICKET, MY_TICKETS } from '../../support-tickets/queries';
 import { DuncitLocalizationProvider } from '@duncit/app-settings';
 
 const mockNavigate = vi.fn();
+const flags = vi.hoisted(() => ({ current: {} as Record<string, boolean> }));
+vi.mock('../../../hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, defaultValue = false) => flags.current[key] ?? defaultValue,
+}));
 vi.mock('react-router', async (importOriginal) => {
   const actual = await importOriginal<typeof import('react-router')>();
   return { ...actual, useNavigate: () => mockNavigate };
@@ -116,6 +120,7 @@ function renderPage(initialEntries: string[], mocks: any[]) {
 describe('SupportTicketsPage', () => {
   beforeEach(() => {
     mockNavigate.mockReset();
+    flags.current = {};
     localStorage.setItem('token', 'test-session');
   });
   afterEach(() => localStorage.removeItem('token'));
@@ -180,6 +185,22 @@ describe('SupportTicketsPage', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Send to support' }));
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/tickets/pod-ticket'));
+  });
+
+  it('replaces the ticket form with the switched-off notice when opening tickets is off, keeping the ticket list', async () => {
+    flags.current = { support_ticket_open: false };
+    renderPage(['/support/tickets'], [headerMock, ticketsMock]);
+    expect(screen.getByTestId('support-feature-off')).toHaveTextContent(
+      'This option is switched off for now. Please use another way to reach us from Support.',
+    );
+    expect(screen.queryByRole('button', { name: 'Send to support' })).not.toBeInTheDocument();
+    expect(await screen.findByText('Payment failed')).toBeInTheDocument();
+  });
+
+  it('shows the ticket form and no switched-off notice while opening tickets is on', () => {
+    renderPage(['/support/tickets'], [headerMock, emptyTicketsMock]);
+    expect(screen.getByRole('button', { name: 'Send to support' })).toBeInTheDocument();
+    expect(screen.queryByTestId('support-feature-off')).not.toBeInTheDocument();
   });
 
   it('navigates to /faqs when the "already answered" card is clicked', async () => {

@@ -6,6 +6,8 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutlined';
 import SearchIcon from '@mui/icons-material/Search';
 import { useTranslation } from '@duncit/shell';
+import { useFeatureFlag } from '@duncit/app-settings';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 const PARTNER_FAQS = gql`
   query PartnerFaqs($topic: PartnerFaqTopic) {
@@ -35,9 +37,12 @@ export default function PartnerFaqsPage() {
   const { t } = useTranslation();
   const [topic, setTopic] = useState<ReturnType<typeof topics>[number]['value']>('ALL');
   const [search, setSearch] = useState('');
+  // On until the flags say otherwise, so the page never flashes "off" while they load.
+  const faqsOn = useFeatureFlag(SUPPORT_FLAGS.FAQ, true);
   const { data, loading, error } = useQuery<any>(PARTNER_FAQS, {
     variables: { topic: topic === 'ALL' ? null : topic },
     fetchPolicy: 'cache-and-network',
+    skip: !faqsOn,
   });
   const faqs = data?.publicPartnerFaqs ?? [];
   const filteredFaqs = useMemo(() => {
@@ -45,6 +50,14 @@ export default function PartnerFaqsPage() {
     if (!query) return faqs;
     return faqs.filter((faq: any) => `${faq.question} ${faq.answer}`.toLowerCase().includes(query));
   }, [faqs, search]);
+
+  if (!faqsOn) {
+    return (
+      <Alert severity="info" data-testid="partner-faqs-off">
+        {t('partners.page.faqsOff')}
+      </Alert>
+    );
+  }
 
   return (
     <Stack spacing={2.25} sx={{ width: '100%' }}>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Skeleton, Stack } from '@mui/material';
+import { SUPPORT_FLAGS, supportFlagReader, visibleSupportSections } from '@duncit/utils';
 import SupportShell from './SupportShell';
 import SupportSectionCard from './SupportSectionCard';
 import FaqSearch from './FaqSearch';
@@ -13,13 +14,16 @@ import { PUBLIC_FAQ_GROUPS, type FaqGroup, type FaqItem } from './faqQueries';
 import { useTranslation } from '../../i18n/useTranslation';
 import TwoToneHeading from '../../components/TwoToneHeading';
 import SectionHeader from '../../components/SectionHeader';
+import { usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
 
 const TOP_FAQ_COUNT = 6;
 const MORE_WAYS = SUPPORT_SECTIONS.filter((section) => section.key !== 'live');
 
 export default function SupportHubPage() {
   const { t } = useTranslation();
-  const { data, loading, error } = useQuery<any>(PUBLIC_FAQ_GROUPS, { fetchPolicy: 'cache-and-network' });
+  const isOn = supportFlagReader(usePublicFeatureFlags());
+  const faqOn = isOn(SUPPORT_FLAGS.FAQ);
+  const { data, loading, error } = useQuery<any>(PUBLIC_FAQ_GROUPS, { fetchPolicy: 'cache-and-network', skip: !faqOn });
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<FaqItem | null>(null);
 
@@ -37,31 +41,31 @@ export default function SupportHubPage() {
             component="h2"
             testId="support-hero-title"
           />
-          <FaqSearch query={query} onQueryChange={setQuery} onOpen={setSelected} />
+          {faqOn && <FaqSearch query={query} onQueryChange={setQuery} onOpen={setSelected} />}
         </Stack>
 
         {error && <Alert data-testid="support-error" severity="error">{error.message}</Alert>}
 
-        {!searching && loading && (
+        {faqOn && !searching && loading && (
           <Stack data-testid="support-loading" spacing={1.5} role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')}>
             <Skeleton variant="rounded" height={140} sx={{ borderRadius: '24px' }} />
             <Skeleton variant="rounded" height={180} sx={{ borderRadius: '24px' }} />
           </Stack>
         )}
 
-        {!searching && !loading && (
+        {faqOn && !searching && !loading && (
           <>
             <FrequentlyAsked faqs={topFaqs} onOpen={setSelected} />
             <SupportTopics groups={groups} />
           </>
         )}
 
-        <StartConversation />
+        {isOn(SUPPORT_FLAGS.LIVE_CHAT) && <StartConversation />}
 
         <Stack spacing={1.5}>
           <SectionHeader testId="support-more-ways-header" title={t('mweb.supportHub.moreWaysToReachUs')} />
           <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
-            {MORE_WAYS.map((section) => (
+            {visibleSupportSections(MORE_WAYS, isOn).map((section) => (
               <SupportSectionCard key={section.key} section={section} />
             ))}
           </Box>

@@ -9,6 +9,7 @@ import {
   TUTORIAL_FILTER_PARAMS,
   tutorialFilterParams,
   tutorialSheetFilterCount,
+  SUPPORT_FLAGS,
   type TutorialFilters,
 } from '@duncit/utils';
 
@@ -16,6 +17,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { ReportContentSheet } from '@/components/content-report/ReportContentSheet';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { TutorialCommentsSheet } from '@/components/tutorials/TutorialCommentsSheet';
 import { TutorialFeed } from '@/components/tutorials/TutorialFeed';
 import { TutorialFilterSheet } from '@/components/tutorials/TutorialFilterSheet';
@@ -49,7 +51,7 @@ function routeParamsFor(filters: TutorialFilters): NonNullable<RootStackParamLis
 
 /** Learnings — short how-to videos with search, topics and filters; like, comment,
  * share, save, rate and a Watched check. mWeb twin: /learnings. */
-export function TutorialsScreen() {
+function TutorialsContent() {
   const { t } = useTranslation();
   const route = useRoute<TutorialsRoute>();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList, 'Tutorials'>>();
@@ -170,3 +172,8 @@ export function TutorialsScreen() {
     </StackScreen>
   );
 }
+
+export const TutorialsScreen = withSupportFlag(TutorialsContent, SUPPORT_FLAGS.TUTORIALS, {
+  title: (t) => t('mweb.tutorials.title'),
+  testID: 'tutorials-screen',
+});

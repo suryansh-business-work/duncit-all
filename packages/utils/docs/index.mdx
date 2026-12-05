@@ -423,6 +423,10 @@ exports:
   - 'isPhoneChannel'
   - 'contactChangeNeedsOtp'
   - 'PHONE_OTP_FLAG'
+  - 'SUPPORT_FLAGS'
+  - 'SUPPORT_SECTION_FLAG'
+  - 'visibleSupportSections'
+  - 'supportFlagReader'
   - 'formatPhoneLine'
   - 'currentContactValue'
   - 'contactDetailsComplete'
@@ -3421,6 +3425,27 @@ podRequestNextAction({ direction: 'VENUE_TO_HOST', status: 'ACCEPTED', viewer_si
 widerPodRequestRadius(5); // 10
 ```
 
+## Support feature flags — one switch per Support option
+
+Tech › Feature Flags groups every flag under a top-level group. The **Support** group holds one
+micro flag per Support option (`SUPPORT_FLAGS`: open a ticket, reopen, rate support, callback, SOS,
+live chat, FAQs, tutorials, pod feedback). The server gates each operation too, so hiding a button
+is never the only line of defence. A payment ticket is never refused.
+
+`publicFeatureFlags` already sends each flag's **effective** state (the flag AND its group), so an
+app never looks the group up itself. Read a Support flag as ON while the list loads, because every
+Support flag is seeded on and a slow load must not hide help:
+
+```ts
+const isOn = supportFlagReader(publicFlags);            // missing or loading → true
+const tiles = visibleSupportSections(SUPPORT_SECTIONS, isOn); // sos / callback / tickets / live
+isOn(SUPPORT_FLAGS.TICKET_REOPEN);                      // show the Reopen button?
+```
+
+`SUPPORT_SECTION_FLAG` maps the hub tiles that have a switch (`sos`, `callback`, `tickets`,
+`live`); any other tile always shows. The server keeps its own copy of the keys
+(`featureFlagKeys.ts`); a server unit test fails if the two lists drift.
+
 ## Adding a helper
 
 `src/index.ts` is a pure re-export barrel and is coverage-excluded; everything else is under a
@@ -5308,7 +5333,9 @@ up from the defaults, so a flag switching off never leaves a hole. Both editors 
 `makeQuickAccessSchema` from `@duncit/forms/schemas` (built on `isValidQuickAccess`) and move tiles
 with `toggleQuickAccess` / `moveQuickAccess`. Each app's `useMenuFlags` reads the server's public
 flag list and hands it to `profileMenuFlagsFrom(rows, productFlagKey)`; a missing or not-yet-loaded
-flag counts as off.
+flag counts as off. The two Support switches are the exception: FAQs (`support_faq`) and Tutorials
+(`support_tutorials`) stay in the menu until the server says the feature is off, the same rule the
+Support hub reads them by.
 
 **Section cards** come from `profileMenuSections(flags)`: Explore & Community, Work & Earnings,
 Shopping & Orders, Account & Preferences and Support & Legal, each with only its visible rows. A
@@ -5347,7 +5374,7 @@ profileSectionSubtitleKeys(explore?.items ?? []);
 | `PROFILE_MENU_SECTIONS` | `ProfileMenuSectionDef[]` | The six section cards (Explore, Work, Loyalty — Duncit Coin, gift cards, Refer & Earn — Shopping, Account, Support), their title keys and rows, in order. |
 | `QUICK_ACCESS_CATALOGUE` / `DEFAULT_QUICK_ACCESS` | `ProfileMenuKey[]` | What may be pinned, in editor order / the grid until edited. |
 | `FEATURED_QUICK_ACCESS` | `ProfileMenuKey` | The tile both apps highlight with an animated brand gradient (`'earn'`). |
-| `isProfileMenuItemVisible` | `(key, flags) => boolean` | False while the destination's flag is not explicitly on. |
+| `isProfileMenuItemVisible` | `(key, flags) => boolean` | False while the destination's flag is not explicitly on; for FAQs and Tutorials, false only while their Support flag is explicitly off. |
 | `availableQuickAccess` | `(flags) => ProfileMenuKey[]` | The catalogue entries pickable right now. |
 | `isValidQuickAccess` | `(selection, flags) => boolean` | Exactly six, distinct, each pickable. |
 | `normaliseQuickAccess` / `parseStoredQuickAccess` | `(stored, flags) => ProfileMenuKey[]` | A stored value (parsed / JSON string) read back into a valid grid. |

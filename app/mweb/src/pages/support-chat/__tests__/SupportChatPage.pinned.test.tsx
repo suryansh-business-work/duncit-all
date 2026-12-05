@@ -20,12 +20,18 @@ function makeMessages(n: number): SupportChatMessage[] {
   }));
 }
 
+const flags = vi.hoisted(() => ({ current: {} as Record<string, boolean> }));
+vi.mock('../../../hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, defaultValue = false) => flags.current[key] ?? defaultValue,
+}));
+
 const mockSend = vi.fn();
 // Prefixed `mock…` so vitest allows referencing it inside the hoisted vi.mock factory.
 let mockChat: Record<string, unknown>;
 
 beforeEach(() => {
   mockSend.mockReset();
+  flags.current = {};
   mockChat = {
     session: { ticket_no: 'T1', status: 'OPEN', rating: 3, agent_last_read_at: null, reopen_deadline: null },
     sessionId: 's1',
@@ -129,5 +135,25 @@ describe('SupportChatPage — jump-to-latest', () => {
     mockChat.messages = makeMessages(3);
     rerender(<SupportChatPage />);
     expect(scrollToSpy).toHaveBeenCalled(); // pinned again → auto-scrolled
+  });
+});
+
+describe('SupportChatPage — live chat switch', () => {
+  it('shows the chat while live chat is on', () => {
+    renderPage();
+    expect(screen.getByTestId('support-chat-page')).toBeInTheDocument();
+    expect(screen.queryByTestId('support-feature-off')).not.toBeInTheDocument();
+  });
+
+  it('shows the switched-off notice and no composer when live chat is off', () => {
+    flags.current = { support_live_chat: false };
+    renderPage();
+    expect(screen.getByTestId('support-shell-title')).toHaveTextContent('Chat with Us');
+    expect(screen.getByTestId('support-feature-off')).toHaveTextContent(
+      'This option is switched off for now. Please use another way to reach us from Support.',
+    );
+    expect(screen.queryByTestId('support-chat-page')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('composer-send')).not.toBeInTheDocument();
+    expect(mockSend).not.toHaveBeenCalled();
   });
 });

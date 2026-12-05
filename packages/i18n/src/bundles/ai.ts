@@ -1108,6 +1108,7 @@ export const AI_BUNDLE: NestedCatalogue = {
         tabMusic: 'Music',
         tabUpload: 'Upload',
         tabVoice: 'Voice',
+        tabLibrary: 'Media Library',
       },
       preview: {
         title: 'Reel preview',
@@ -1554,6 +1555,18 @@ export const AI_BUNDLE: NestedCatalogue = {
         start: 'Start export',
       },
       // The Upload tab of the Sources pane.
+      // The Marketing Media Library as a footage shelf.
+      library: {
+        hint: 'Files from the Marketing Media Library, in its folders. A Drive folder opens its Google Drive files.',
+        foldersLabel: 'Folders',
+        filesLabel: 'Files in this folder',
+        driveFolder: 'Google Drive folder',
+        search: 'Search this folder',
+        searchPlaceholder: 'Name or tag',
+        empty: 'No files in this folder.',
+        failed: 'The Media Library could not be read',
+        more: 'Showing the newest {shown} of {total}. Search to find the rest.',
+      },
       upload: {
         addFailed: 'The uploaded file could not be added to the reel',
         adding: 'Adding to the reel…',

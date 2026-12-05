@@ -38,6 +38,8 @@ export const makeAsset = (over: Partial<MediaAsset> = {}): MediaAsset => ({
   tags: ['brand', 'white'],
   source: 'UPLOAD',
   source_url: '',
+  folder_id: null,
+  storage: 'IMAGEKIT',
   created_by_name: 'Asha',
   created_at: '2026-11-20T10:00:00.000Z',
   ...over,
@@ -64,13 +66,17 @@ export const assetErrorMock = (id: string): MockedResponse => ({
   result: { errors: [new GraphQLError('Image not found')] },
 });
 
-export const addAssetMock = (input: AddMediaAssetInput, saved: MediaAsset): MockedResponse => ({
-  request: { query: ADD_MEDIA_ASSET, variables: { input } },
+/** What the dialog sends: filed at the top of the library and kept wherever fits, unless the test says otherwise. */
+type AddInput = Omit<AddMediaAssetInput, 'folder_id' | 'storage'> & Partial<Pick<AddMediaAssetInput, 'folder_id' | 'storage'>>;
+const fullAddInput = (input: AddInput): AddMediaAssetInput => ({ folder_id: null, storage: 'AUTO', ...input });
+
+export const addAssetMock = (input: AddInput, saved: MediaAsset): MockedResponse => ({
+  request: { query: ADD_MEDIA_ASSET, variables: { input: fullAddInput(input) } },
   result: { data: { addMediaAsset: typedAsset(saved) } },
 });
 
-export const addAssetErrorMock = (input: AddMediaAssetInput, message: string): MockedResponse => ({
-  request: { query: ADD_MEDIA_ASSET, variables: { input } },
+export const addAssetErrorMock = (input: AddInput, message: string): MockedResponse => ({
+  request: { query: ADD_MEDIA_ASSET, variables: { input: fullAddInput(input) } },
   result: { errors: [new GraphQLError(message)] },
 });
 

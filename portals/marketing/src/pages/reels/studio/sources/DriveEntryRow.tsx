@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ListItem, ListItemButton, ListItemText, Tooltip } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import CheckIcon from '@mui/icons-material/Check';
@@ -9,12 +10,20 @@ import { formatReelDuration } from '../../format';
 import type { ReelDriveEntry } from '../../types';
 import MediaThumb from '../MediaThumb';
 
+/** What a file's add button says, when it adds somewhere other than the reel. */
+export interface DriveAddLabels {
+  add: string;
+  addFile: (name: string) => string;
+}
+
 interface Props {
   entry: ReelDriveEntry;
+  addLabels?: DriveAddLabels;
   /** True when the reel already holds this file. */
   added: boolean;
   onEnter: (entry: ReelDriveEntry) => void;
-  onAdd: (entry: ReelDriveEntry) => Promise<void>;
+  /** Absent: the file is only shown, without an add button. */
+  onAdd?: (entry: ReelDriveEntry) => Promise<void>;
 }
 
 /** What is worth knowing about a file before adding it: how long, how big. */
@@ -29,7 +38,7 @@ function entryMeta(entry: ReelDriveEntry): string {
 const TEXT_SLOTS = { primary: { noWrap: true, variant: 'body2' }, secondary: { noWrap: true, variant: 'caption' } } as const;
 
 /** One line of the Drive browser: a folder to step into, or a file to add to the reel. */
-export default function DriveEntryRow({ entry, added, onEnter, onAdd }: Readonly<Props>) {
+export default function DriveEntryRow({ entry, added, onEnter, onAdd, addLabels }: Readonly<Props>) {
   const { t } = useTranslation();
 
   if (entry.kind === 'FOLDER') {
@@ -44,20 +53,25 @@ export default function DriveEntryRow({ entry, added, onEnter, onAdd }: Readonly
     );
   }
 
-  const addLabel = t('ai.reels.sources.addFile', { vars: { name: entry.name } });
-  const action = added ? (
-    <Tooltip title={t('ai.reels.sources.alreadyAdded')}>
-      <CheckIcon fontSize="small" titleAccess={t('ai.reels.sources.alreadyAdded')} sx={{ color: 'text.secondary', mx: 1 }} />
-    </Tooltip>
-  ) : (
-    <Tooltip title={t('ai.reels.sources.add')}>
-      <span>
-        <DuncitIconButton size="small" color="primary" aria-label={addLabel} onClick={() => onAdd(entry)} data-testid={`reel-drive-add-${entry.id}`}>
-          <AddIcon fontSize="small" />
-        </DuncitIconButton>
-      </span>
-    </Tooltip>
-  );
+  const addLabel = addLabels ? addLabels.addFile(entry.name) : t('ai.reels.sources.addFile', { vars: { name: entry.name } });
+  let action: ReactNode = null;
+  if (added) {
+    action = (
+      <Tooltip title={t('ai.reels.sources.alreadyAdded')}>
+        <CheckIcon fontSize="small" titleAccess={t('ai.reels.sources.alreadyAdded')} sx={{ color: 'text.secondary', mx: 1 }} />
+      </Tooltip>
+    );
+  } else if (onAdd) {
+    action = (
+      <Tooltip title={addLabels?.add ?? t('ai.reels.sources.add')}>
+        <span>
+          <DuncitIconButton size="small" color="primary" aria-label={addLabel} onClick={() => onAdd(entry)} data-testid={`reel-drive-add-${entry.id}`}>
+            <AddIcon fontSize="small" />
+          </DuncitIconButton>
+        </span>
+      </Tooltip>
+    );
+  }
 
   return (
     <ListItem secondaryAction={action} sx={{ gap: 1.5, py: 0.75, pr: 7 }} data-testid={`reel-drive-file-${entry.id}`}>

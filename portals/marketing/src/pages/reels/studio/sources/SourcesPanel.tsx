@@ -6,12 +6,13 @@ import type { ReelProject } from '../../types';
 import type { ReelActions } from '../useReelActions';
 import AssetList from './AssetList';
 import DriveTab from './DriveTab';
+import LibraryTab from './LibraryTab';
 import MusicTab from './MusicTab';
 import StockTab from './StockTab';
 import UploadTab from './UploadTab';
 import VoiceTab from './VoiceTab';
 
-export type SourceTab = 'drive' | 'stock' | 'pixabay' | 'music' | 'upload' | 'voice';
+export type SourceTab = 'drive' | 'library' | 'stock' | 'pixabay' | 'music' | 'upload' | 'voice';
 
 /** Its own query key: the side panel owns `selectedtab`. */
 export const SOURCE_TAB_PARAM = 'sources';
@@ -26,7 +27,7 @@ interface Props {
 
 /**
  * The left pane: what the reel holds, and the shelves it is filled from —
- * the Drive folder, Pexels and Pixabay footage, Jamendo music, the operator's
+ * the Drive folder, the Marketing Media Library, Pexels and Pixabay footage, Jamendo music, the operator's
  * own files, and generated voice. The editor only ever sees what is in the reel, so a shelf of
  * hundreds of files costs nothing until something is taken off it.
  */
@@ -35,6 +36,7 @@ export default function SourcesPanel({ project, actions, onEditDetails }: Readon
   const items = useMemo(
     () => [
       { value: 'drive' as const, label: t('ai.reels.sources.driveTitle'), testId: 'reel-sources-tab-drive' },
+      { value: 'library' as const, label: t('ai.reels.sources.tabLibrary'), testId: 'reel-sources-tab-library' },
       { value: 'stock' as const, label: t('ai.reels.sources.tabStock'), testId: 'reel-sources-tab-stock' },
       { value: 'pixabay' as const, label: t('ai.reels.sources.tabPixabay'), testId: 'reel-sources-tab-pixabay' },
       { value: 'music' as const, label: t('ai.reels.sources.tabMusic'), testId: 'reel-sources-tab-music' },
@@ -74,6 +76,7 @@ export default function SourcesPanel({ project, actions, onEditDetails }: Readon
       <DuncitTabs {...tabs} idPrefix={ID_PREFIX} searchable={false} variant="scrollable" scrollButtons="auto" allowScrollButtonsMobile aria-label={t('ai.reels.sources.tabsLabel')} />
       <Stack {...tabPanelProps(ID_PREFIX, tabs.value)} sx={{ flex: 1, minHeight: 0 }}>
         {tabs.value === 'drive' && <DriveTab project={project} actions={actions} onEditDetails={onEditDetails} />}
+        {tabs.value === 'library' && <LibraryTab project={project} actions={actions} />}
         {tabs.value === 'stock' && <StockTab project={project} actions={actions} provider="PEXELS" />}
         {tabs.value === 'pixabay' && <StockTab key="pixabay" project={project} actions={actions} provider="PIXABAY" />}
         {tabs.value === 'music' && <MusicTab project={project} actions={actions} />}

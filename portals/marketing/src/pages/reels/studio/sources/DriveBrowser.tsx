@@ -7,13 +7,21 @@ import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import type { ReelDriveEntry } from '../../types';
 import DriveEntryRow from './DriveEntryRow';
-import { useDriveFolder } from './useDriveFolder';
+import { useDriveFolder, type DriveSource } from './useDriveFolder';
+import type { DriveAddLabels } from './DriveEntryRow';
 
 interface Props {
   rootFolderId: string;
   /** Drive file ids this reel already holds, as the server reports them. */
   heldFileIds: ReadonlySet<string>;
-  onAdd: (fileIds: string[]) => Promise<void>;
+  /** Adds the picked files; the entries come along for a caller that needs their names and kinds. */
+  onAdd: (fileIds: string[], entries: ReelDriveEntry[]) => Promise<void>;
+  /** False shows the files without an add button, for people who may only look. */
+  canAdd?: boolean;
+  /** Where the folder is listed from; the reel's own Drive query unless given. */
+  source?: DriveSource;
+  /** What the add button says; "add to the reel" unless given. */
+  addLabels?: DriveAddLabels;
 }
 
 /**
@@ -23,12 +31,12 @@ interface Props {
  * tick instead of the button — adding it twice would only give the editor two
  * names for one clip.
  */
-export default function DriveBrowser({ rootFolderId, heldFileIds, onAdd }: Readonly<Props>) {
+export default function DriveBrowser({ rootFolderId, heldFileIds, onAdd, canAdd = true, source, addLabels }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { folder, loading, error, trail, enter, goTo, reload } = useDriveFolder(rootFolderId);
+  const { folder, loading, error, trail, enter, goTo, reload } = useDriveFolder(rootFolderId, source);
   const entries = folder?.entries ?? [];
   const rootName = trail.length === 0 ? folder?.name : undefined;
-  const addOne = useMemo(() => (entry: ReelDriveEntry) => onAdd([entry.id]), [onAdd]);
+  const addOne = useMemo(() => (canAdd ? (entry: ReelDriveEntry) => onAdd([entry.id], [entry]) : undefined), [canAdd, onAdd]);
 
   return (
     <Stack sx={{ minHeight: 0, flex: 1 }} data-testid="reel-drive-browser">
@@ -84,7 +92,7 @@ export default function DriveBrowser({ rootFolderId, heldFileIds, onAdd }: Reado
         {entries.length > 0 && (
           <List dense disablePadding aria-label={t('ai.reels.sources.driveFiles')}>
             {entries.map((entry) => (
-              <DriveEntryRow key={entry.id} entry={entry} added={heldFileIds.has(entry.id)} onEnter={enter} onAdd={addOne} />
+              <DriveEntryRow key={entry.id} entry={entry} added={heldFileIds.has(entry.id)} onEnter={enter} onAdd={addOne} addLabels={addLabels} />
             ))}
           </List>
         )}

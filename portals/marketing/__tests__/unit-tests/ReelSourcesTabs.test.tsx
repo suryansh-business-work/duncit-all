@@ -88,10 +88,10 @@ describe('SourcesPanel', () => {
     expect(screen.queryByTestId('reel-drive-tab')).not.toBeInTheDocument();
   });
 
-  it('lists every shelf without a tab search box, so the six shelves stay one strip', () => {
+  it('lists every shelf without a tab search box, so the seven shelves stay one strip', () => {
     configured();
     renderWithProviders(<SourcesPanel project={reelProject()} actions={actions()} onEditDetails={vi.fn()} />);
-    expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual(['Google Drive', 'Stock', 'Pixabay', 'Music', 'Upload', 'Voice']);
+    expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual(['Google Drive', 'Media Library', 'Stock', 'Pixabay', 'Music', 'Upload', 'Voice']);
     // Portal strips of five or more tabs get the box unless they opt out.
     expect(screen.queryByTestId('reel-sources-tabs-search')).not.toBeInTheDocument();
     expect(screen.queryByPlaceholderText('Search tabs')).not.toBeInTheDocument();
@@ -164,7 +164,7 @@ describe('DriveTab', () => {
     // The tick a screen reader hears, not just the missing button.
     expect(within(screen.getByTestId('reel-drive-file-drive-a1')).getByRole('img', { name: 'Already in the reel' })).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('reel-drive-add-drive-new'));
-    await waitFor(() => expect(studio.addDriveFiles).toHaveBeenCalledWith(['drive-new']));
+    await waitFor(() => expect(studio.addDriveFiles).toHaveBeenCalledWith(['drive-new'], [expect.objectContaining({ id: 'drive-new' })]));
     fireEvent.click(within(screen.getByTestId('reel-drive-share-hint')).getByRole('button'));
     expect(onEditDetails).toHaveBeenCalledTimes(1);
   });

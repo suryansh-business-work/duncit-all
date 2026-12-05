@@ -27,6 +27,16 @@ describe('bankAccountSchema', () => {
     expect(isValid({ ...base, payout_method: undefined })).toBe(false);
   });
 
+  it('says whether the payout method is missing or not one of UPI, IMPS and NEFT', () => {
+    const messageOf = (payout_method: unknown) =>
+      bankAccountSchema
+        .safeParse({ ...base, account_holder_name: 'Asha', upi_id: 'asha@okhdfc', payout_method })
+        .error?.issues.find((issue) => issue.path[0] === 'payout_method')?.message;
+    expect(messageOf(undefined)).toBe('Payout method is required');
+    expect(messageOf('CASH')).toBe('Select UPI, IMPS or NEFT');
+    expect(messageOf('UPI')).toBeUndefined();
+  });
+
   it('validates a UPI payout', () => {
     const valid = { ...base, payout_method: 'UPI', account_holder_name: 'Asha', upi_id: 'asha@okhdfc' };
     expect(isValid(valid)).toBe(true);

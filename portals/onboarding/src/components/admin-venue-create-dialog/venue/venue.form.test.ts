@@ -53,6 +53,14 @@ describe('venue step schemas', () => {
     expect(isValid(venueStep1Schema, { ...step1, capacity: Number.NaN })).toBe(false);
   });
 
+  it('says whether the capacity is missing or not a number', () => {
+    const messageOf = (capacity: unknown) =>
+      venueStep1Schema.safeParse({ ...step1, capacity }).error?.issues.find((issue) => issue.path[0] === 'capacity')?.message;
+    expect(messageOf(undefined)).toBe('Capacity is required');
+    expect(messageOf('forty')).toBe('Capacity must be a number');
+    expect(messageOf(40)).toBeUndefined();
+  });
+
   it('validates step2 documents, gstin and pan branches', () => {
     expect(isValid(venueStep2Schema, step2)).toBe(true);
     expect(isValid(venueStep2Schema, { ...step2, documents: [{ type: 'GST', url: '' }] })).toBe(false);

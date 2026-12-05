@@ -5,16 +5,38 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { MemoryRouter } from 'react-router';
 import { BRANDING } from '../../branding-page/queries';
-import { CATEGORIES, type Level } from '../queries';
+import { CATEGORIES, ICON_CONTRAST_BRANDING, type Level } from '../queries';
 
 const theme = createTheme();
+
+/**
+ * The icon contrast panel (on the "All" card and in the dialog) asks Branding for
+ * the colour themes and tile colours. Every screen here gets this answer, so a
+ * test that is not about contrast needs no mock of its own: local tokens, every
+ * theme offered.
+ */
+export const iconContrastBrandingMock: MockedResponse = {
+  request: { query: ICON_CONTRAST_BRANDING },
+  result: {
+    data: {
+      branding: {
+        __typename: 'Branding',
+        theme_token_source: 'LOCAL',
+        theme_tokens_light: null,
+        theme_tokens_dark: null,
+        enabled_color_themes: [],
+      },
+    },
+  },
+  maxUsageCount: Number.POSITIVE_INFINITY,
+};
 
 function Providers({
   mocks,
   children,
 }: Readonly<{ mocks: readonly MockedResponse[]; children: ReactNode }>) {
   return (
-    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks as MockedResponse[]}>
+    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[...mocks, iconContrastBrandingMock]}>
       {/* The category dialog keeps its open tab in the URL (`selectedtab_category`). */}
       <MemoryRouter>
         <ThemeProvider theme={theme}>{children}</ThemeProvider>

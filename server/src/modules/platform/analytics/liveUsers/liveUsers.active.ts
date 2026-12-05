@@ -100,7 +100,7 @@ export async function activeNow(options: {
 async function memberPlaces(rows: readonly SessionRow[], members: Record<string, unknown> | null): Promise<Map<string, string>> {
   const ids = [...new Set(rows.map((row) => row._id.user?.toHexString()).filter((id): id is string => Boolean(id)))];
   if (ids.length === 0) return new Map();
-  const docs = await UserModel.find({ ...(members ?? {}), _id: { $in: ids.map((id) => new Types.ObjectId(id)) } })
+  const docs = await UserModel.find({ ...members, _id: { $in: ids.map((id) => new Types.ObjectId(id)) } })
     .select('profile.selected_location_id')
     .lean<Array<{ _id: Types.ObjectId; profile?: { selected_location_id?: Types.ObjectId | null } }>>();
   return new Map(docs.map((doc) => [doc._id.toHexString(), doc.profile?.selected_location_id ? String(doc.profile.selected_location_id) : '']));

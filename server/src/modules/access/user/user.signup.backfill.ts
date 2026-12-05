@@ -14,6 +14,7 @@
  * or an account created while it runs, is never overwritten.
  */
 import { Types } from 'mongoose';
+import { inSequence } from '@utils/in-sequence';
 import { AppSessionModel } from '@modules/platform/analytics/appSession.model';
 import { LoginActivityModel } from '@modules/access/auth/login-activity/loginActivity.model';
 import { UserModel } from './user.model';
@@ -43,7 +44,7 @@ interface Earliest {
 }
 
 /** Keep the earlier of two records for an account. */
-export function keepEarliest(seen: Map<string, Earliest>, userId: unknown, platform: SignupPlatform | null, at: unknown): void {
+export function keepEarliest(seen: Map<string, Earliest>, userId: Types.ObjectId | string | null, platform: SignupPlatform | null, at: unknown): void {
   if (!userId || !platform || !(at instanceof Date)) return;
   const key = String(userId);
   const current = seen.get(key);
@@ -89,10 +90,11 @@ export async function backfillSignupPlatforms({ dryRun }: { dryRun: boolean }): 
         update: { $set: { signup: { platform: record.platform, source: 'INFERRED' } } },
       },
     }));
-    for (let start = 0; start < ops.length; start += BATCH_SIZE) {
-      const result = await UserModel.collection.bulkWrite(ops.slice(start, start + BATCH_SIZE), { ordered: false });
-      written += result.modifiedCount;
-    }
+    const batches: BulkOps[] = [];
+    for (let start = 0; start < ops.length; start += BATCH_SIZE) batches.push(ops.slice(start, start + BATCH_SIZE));
+    // One batch at a time, as before, so a big backfill never floods the database.
+    const results = await inSequence(batches, (batch) => UserModel.collection.bulkWrite(batch, { ordered: false }));
+    written = results.reduce((sum, result) => sum + result.modifiedCount, 0);
   }
   return { inferred: seen.size, by_platform: byPlatform, written };
 }

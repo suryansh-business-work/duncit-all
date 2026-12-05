@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { getUrlConfigs } from '@config/url-configs';
+import { trimTrailingSlash } from '@utils/url';
 import type { AuthUser } from '@context';
 import { hasRole } from '@middleware/rbac';
 import { logs } from '@observability/log';
@@ -42,7 +43,7 @@ export const stateOf = (link: Pick<ILiveLink, 'revoked_at' | 'expires_at'>, now 
 const refuse = (message: string, code: string) => new GraphQLError(message, { extensions: { code } });
 
 async function linkUrl(token: string): Promise<string> {
-  const admin = (await getUrlConfigs()).adminUrl.replace(/\/+$/, '');
+  const admin = trimTrailingSlash((await getUrlConfigs()).adminUrl);
   return `${admin}/live/${token}`;
 }
 
@@ -180,7 +181,8 @@ export const liveLinkService = {
 async function byToken(token: string, withPassword = false): Promise<ILiveLink> {
   const clean = typeof token === 'string' ? token.trim() : '';
   const query = clean && clean.length <= 64 ? LiveLinkModel.findOne({ token: clean }) : null;
-  const link = query ? await (withPassword ? query.select('+password_hash') : query) : null;
+  let link: ILiveLink | null = null;
+  if (query) link = await (withPassword ? query.select('+password_hash') : query);
   if (!link) throw refuse('This link does not exist.', 'NOT_FOUND');
   return link;
 }

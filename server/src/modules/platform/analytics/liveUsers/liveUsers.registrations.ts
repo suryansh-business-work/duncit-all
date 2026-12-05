@@ -130,7 +130,7 @@ export async function growthSeries(
 
 /** A bucket's start on the zone's wall clock: the hour, the day or the 1st of the month. */
 function truncate(wall: Date, granularity: LiveWindow['granularity']): Date {
-  const out = new Date(wall.getTime());
+  const out = new Date(wall);
   out.setMinutes(0, 0, 0);
   if (granularity !== 'HOUR') out.setHours(0);
   if (granularity === 'MONTH') out.setDate(1);
@@ -138,7 +138,7 @@ function truncate(wall: Date, granularity: LiveWindow['granularity']): Date {
 }
 
 function step(wall: Date, granularity: LiveWindow['granularity']): Date {
-  const out = new Date(wall.getTime());
+  const out = new Date(wall);
   if (granularity === 'HOUR') out.setHours(out.getHours() + 1);
   else if (granularity === 'DAY') out.setDate(out.getDate() + 1);
   else out.setMonth(out.getMonth() + 1);

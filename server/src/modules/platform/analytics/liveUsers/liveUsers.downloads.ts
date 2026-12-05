@@ -39,7 +39,7 @@ async function storeDaysOf(window: LiveWindow, platforms: readonly DownloadPlatf
     .filter((cov) => platforms.includes(cov.platform))
     .map((cov) => cov.firstDay)
     .filter((day): day is string => Boolean(day));
-  return { from: firsts.length > 0 ? firsts.reduce((a, b) => (a < b ? a : b)) : last, to: last };
+  return { from: firsts.length > 0 ? firsts.reduce((a, b) => (a < b ? a : b), firsts[0]) : last, to: last };
 }
 
 export function liveDownloads(window: LiveWindow, platform?: LivePlatformFilter | null): Promise<LiveDownloads> | null {

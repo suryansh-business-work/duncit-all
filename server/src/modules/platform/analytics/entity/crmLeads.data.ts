@@ -49,13 +49,8 @@ export function outcomeStage(names: { won: readonly string[]; lost: readonly str
   return {
     $addFields: {
       [OUTCOME]: {
-        $switch: {
-          branches: [
-            { case: { $in: ['$lead_status', names.won] }, then: 'WON' },
-            { case: { $in: ['$lead_status', names.lost] }, then: 'LOST' },
-          ],
-          default: 'OPEN',
-        },
+        // Won, else Lost, else Open: nested $cond in its array form, so no object carries a `then` key.
+        $cond: [{ $in: ['$lead_status', names.won] }, 'WON', { $cond: [{ $in: ['$lead_status', names.lost] }, 'LOST', 'OPEN'] }],
       },
     },
   };

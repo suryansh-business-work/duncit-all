@@ -1,7 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
 
-import { FieldLabel } from '@/components/Field';
+import { FieldLabel, FieldErrorText } from '@/components/Field';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CreatePodVenue } from './create-pod.types';
@@ -116,11 +116,7 @@ export function VenuePicker({
           })}
         </XStack>
       </ScrollView>
-      {error ? (
-        <Text role="alert" testID="create-pod-venue-error" fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <FieldErrorText testID="create-pod-venue-error">{error}</FieldErrorText> : null}
     </YStack>
   );
 }

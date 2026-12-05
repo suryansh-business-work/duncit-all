@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Text, XStack, YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 import { addToSelection, coverSearchTerm, pickerBatchSize } from '@duncit/utils';
 
 import { AiMonitoringChip } from '@/components/ai-monitoring';
-import { FieldLabel } from '@/components/Field';
+import { FieldLabel, FieldErrorText } from '@/components/Field';
 import { MediaCropDialog } from '@/components/media-crop/MediaCropDialog';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -109,15 +109,9 @@ export function MediaUploadField({
         onOpen={openPicker}
       />
       {upload.error && !upload.pending ? (
-        <Text role="alert" testID="media-upload-error" fontSize={12} color="$danger">
-          {upload.error}
-        </Text>
+        <FieldErrorText testID="media-upload-error">{upload.error}</FieldErrorText>
       ) : null}
-      {error ? (
-        <Text role="alert" testID="media_text-error" fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <FieldErrorText testID="media_text-error">{error}</FieldErrorText> : null}
       {/*
         Stand the picker down while the crop sheet is up. Both are RN Modals,
         and two of those visible at once is not a stacking order — iOS presents

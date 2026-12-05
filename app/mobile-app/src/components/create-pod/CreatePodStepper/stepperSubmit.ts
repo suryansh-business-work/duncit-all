@@ -5,6 +5,8 @@ import {
   buildModerationInput,
   stepForField,
 } from '../create-pod.form';
+import type { SubmitErrorHandler } from 'react-hook-form';
+
 import type { CreatePodFormValues, PodModerationViolation } from '../create-pod.types';
 import type { BlockedViolation } from '../ModerationBlockedDialog';
 import type { CreatePodStepperProps } from './types';
@@ -12,11 +14,19 @@ import type { CreatePodFormState } from './useCreatePodForm';
 
 type StepperSubmitArgs = Pick<CreatePodStepperProps, 'clubAdmin' | 'onModerate' | 'onPublish'> & {
   state: CreatePodFormState;
+  /** A publish refused by the schema: opens the step holding the first error. */
+  onInvalid?: SubmitErrorHandler<CreatePodFormValues>;
 };
 
 /** The stepper's end-of-flow handlers: moderation preflight, publish, the Club
  * Admin's draft save and the jump back to a flagged step. */
-export function buildStepperSubmit({ clubAdmin, onModerate, onPublish, state }: StepperSubmitArgs) {
+export function buildStepperSubmit({
+  clubAdmin,
+  onModerate,
+  onPublish,
+  state,
+  onInvalid,
+}: StepperSubmitArgs) {
   const { t, form, step, setStep, setBusy, setError, setBlocked, hosts, persist, autosave } = state;
 
   // Map each flagged violation to its form field + step, set an inline error, and
@@ -101,7 +111,7 @@ export function buildStepperSubmit({ clubAdmin, onModerate, onPublish, state }: 
     } finally {
       setBusy(false);
     }
-  });
+  }, onInvalid);
 
   const jumpToStep = (target: number) => {
     setBlocked([]);

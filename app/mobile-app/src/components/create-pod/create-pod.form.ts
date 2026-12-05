@@ -23,6 +23,9 @@ import {
   venueOfferPriceInput,
   type VenueOfferFloor,
   type VenueOfferSource,
+  POD_DESCRIPTION_MIN,
+  POD_TITLE_MAX,
+  POD_TITLE_MIN,
 } from '@duncit/utils';
 
 import { appFreeJustification, hostOfferInput } from '@/components/venue-offer/offer-terms-input';
@@ -398,8 +401,8 @@ export function makeCreatePodSchema(
       pod_title: z
         .string()
         .trim()
-        .min(3, t('mweb.createPod.validation.titleShort'))
-        .max(120, t('mweb.createPod.validation.titleLong')),
+        .min(POD_TITLE_MIN, t('mweb.createPod.validation.titleShort'))
+        .max(POD_TITLE_MAX, t('mweb.createPod.validation.titleLong')),
       club_id: z.string().min(1, t('mweb.createPod.validation.clubRequired')),
       pod_mode: z.enum(['PHYSICAL', 'VIRTUAL']),
       venue_id: z.string(),
@@ -408,7 +411,10 @@ export function makeCreatePodSchema(
       meeting_platform: z.string().trim().max(80),
       meeting_url: z.string().trim(),
       meeting_notes: z.string().trim().max(1000),
-      pod_description: z.string().trim().min(10, t('mweb.createPod.validation.descriptionShort')),
+      pod_description: z
+        .string()
+        .trim()
+        .min(POD_DESCRIPTION_MIN, t('mweb.createPod.validation.descriptionShort')),
       pod_info: z.string().max(2000),
       pod_date_time_text: z.string().refine(
         (text) => !!parseDateTimeText(text),

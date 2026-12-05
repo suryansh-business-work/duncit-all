@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CreatePodForm } from './create-pod.types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { FieldErrorText } from '@/components/Field';
 
 /** The pod turned free: ₹0, and never a Smart Incentive. */
 function makeFree(form: CreatePodForm) {
@@ -115,11 +116,7 @@ export function PodTypeCards({ form }: Readonly<{ form: CreatePodForm }>) {
           {t('mweb.createPod.freeVenueTicket')}
         </Text>
       ) : null}
-      {typeError ? (
-        <Text role="alert" testID="pod_type-error" fontSize={12} color="$danger">
-          {typeError}
-        </Text>
-      ) : null}
+      {typeError ? <FieldErrorText testID="pod_type-error">{typeError}</FieldErrorText> : null}
     </YStack>
   );
 }

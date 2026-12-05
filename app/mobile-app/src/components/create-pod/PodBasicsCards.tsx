@@ -1,5 +1,11 @@
-import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
-import { MAX_COVER_IMAGES, POD_COVER_CROP_KEY } from '@duncit/utils';
+import { Controller, useWatch, type Control, type FieldValues, type Path } from 'react-hook-form';
+import { Text } from 'tamagui';
+import {
+  MAX_COVER_IMAGES,
+  POD_COVER_CROP_KEY,
+  POD_DESCRIPTION_MIN,
+  POD_TITLE_MAX,
+} from '@duncit/utils';
 
 import { FormTextField } from '@/components/FormTextField';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -16,6 +22,28 @@ interface Props<T extends FieldValues> {
   subCategoryName?: string | null;
 }
 
+/** Characters typed, counted as the schema counts them: trimmed. */
+const trimmedLength = (value: unknown) => (typeof value === 'string' ? value.trim().length : 0);
+
+/** The count at the right of a field's label, so a limit is seen while typing
+ * rather than only once it is broken. mWeb twin: HelperWithCount. */
+function CharCount({
+  text,
+  warn = false,
+  testID,
+}: Readonly<{ text: string; warn?: boolean; testID: string }>) {
+  return (
+    <Text
+      testID={testID}
+      fontSize={12}
+      color={warn ? '$danger' : '$muted'}
+      fontVariant={['tabular-nums']}
+    >
+      {text}
+    </Text>
+  );
+}
+
 /**
  * The title and description card, then the cover media card: what a pod is
  * called and looks like, the same in Create Pod and the club's Auto Pod editor.
@@ -27,6 +55,8 @@ export function PodBasicsCards<T extends FieldValues>({
   subCategoryName,
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
+  const titleLength = trimmedLength(useWatch({ control, name: names.title }));
+  const descriptionLength = trimmedLength(useWatch({ control, name: names.description }));
   return (
     <>
       <SurfaceCard gap={14}>
@@ -36,6 +66,16 @@ export function PodBasicsCards<T extends FieldValues>({
           label={t('mweb.createPod.podTitleLabel')}
           required
           hint={t('mweb.createPod.podTitleHint')}
+          maxLength={POD_TITLE_MAX}
+          labelAction={
+            <CharCount
+              testID="pod-title-count"
+              text={t('mweb.createPod.charCount', {
+                vars: { count: titleLength, max: POD_TITLE_MAX },
+              })}
+              warn={titleLength >= POD_TITLE_MAX}
+            />
+          }
         />
         <FormTextField
           control={control}
@@ -44,6 +84,16 @@ export function PodBasicsCards<T extends FieldValues>({
           multiline
           required
           hint={t('mweb.createPod.podDescriptionHint')}
+          labelAction={
+            descriptionLength < POD_DESCRIPTION_MIN ? (
+              <CharCount
+                testID="pod-description-count"
+                text={t('mweb.createPod.descriptionMinHint', {
+                  vars: { min: POD_DESCRIPTION_MIN },
+                })}
+              />
+            ) : undefined
+          }
         />
       </SurfaceCard>
       <SurfaceCard>

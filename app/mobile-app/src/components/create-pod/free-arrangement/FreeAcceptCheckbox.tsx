@@ -6,6 +6,7 @@ import { FREE_POLICY_KEYS } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { FieldErrorText } from '@/components/Field';
 
 interface Props<T extends FieldValues> {
   control: Control<T>;
@@ -53,9 +54,7 @@ export function FreeAcceptCheckbox<T extends FieldValues>({
         </Text>
       </XStack>
       {fieldState.error ? (
-        <Text testID={`${testID}-error`} role="alert" fontSize={12} color="$danger">
-          {fieldState.error.message}
-        </Text>
+        <FieldErrorText testID={`${testID}-error`}>{fieldState.error.message}</FieldErrorText>
       ) : null}
     </YStack>
   );

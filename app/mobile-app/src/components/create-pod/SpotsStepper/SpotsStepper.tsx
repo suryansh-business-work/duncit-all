@@ -4,6 +4,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { SpotsSlider, StepButton } from './SpotsControls';
+import { FieldErrorText } from '@/components/Field';
 
 interface Props {
   value: string;
@@ -85,11 +86,7 @@ export function SpotsStepper({
             </Text>
           ) : null}
         </YStack>
-        {error ? (
-          <Text role="alert" testID="no_of_spots_text-error" fontSize={12} color="$danger">
-            {error}
-          </Text>
-        ) : null}
+        {error ? <FieldErrorText testID="no_of_spots_text-error">{error}</FieldErrorText> : null}
       </YStack>
     );
   }
@@ -152,11 +149,7 @@ export function SpotsStepper({
           </XStack>
         )}
       </XStack>
-      {error ? (
-        <Text role="alert" testID="no_of_spots_text-error" fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <FieldErrorText testID="no_of_spots_text-error">{error}</FieldErrorText> : null}
     </YStack>
   );
 }

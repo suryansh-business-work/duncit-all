@@ -56,8 +56,8 @@ describe('mcp_list_tools', () => {
   });
 
   it('searches name, title and description case-insensitively', async () => {
-    // pods_page_state says how many joined.
-    expect(names(await list({ search: 'JOIN' }))).toEqual(['pods_page_state', 'pods_join_free_pod']);
+    // pods_page_state says how many joined; pods_create_pod's field doc says hosts join as attendees.
+    expect(names(await list({ search: 'JOIN' }))).toEqual(['pods_page_state', 'pods_create_pod', 'pods_join_free_pod']);
   });
 
   it('combines filters', async () => {
@@ -89,7 +89,8 @@ describe('mcp_list_tools', () => {
   it('gives each tool a short row with its risk and a summary without the tag', async () => {
     const row = (await list({ search: 'delete' })).tools.find((tool) => tool.name === 'pods_delete_pod');
     expect(row).toMatchObject({ title: 'Delete pod', category: 'pods', risk: 'DESTRUCTIVE', needs_confirmation: true });
-    expect(row?.summary.startsWith('Delete pod. Runs the Duncit GraphQL mutation')).toBe(true);
+    // The field doc's summary, without the "[Pods · Destructive]" tag, clipped short.
+    expect(row?.summary.startsWith('Admin (SUPER_ADMIN, CITY_ADMIN or ZONAL_ADMIN): cancel a pod as Duncit.')).toBe(true);
     expect(row?.summary.length).toBeLessThanOrEqual(180);
   });
 

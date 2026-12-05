@@ -26,9 +26,13 @@ export function assertWritablePodType(type: PodType) {
   }
 }
 
+/** A pod ticket price in rupees lies between these; the MCP tool schemas show the same limits. */
+export const POD_AMOUNT_MIN = 0;
+export const POD_AMOUNT_MAX = 1999;
+
 export function validateAmount(type: PodType, amount: number) {
-  if (amount < 0 || amount > 1999) {
-    throw new GraphQLError('pod_amount must be between 0 and 1999', {
+  if (amount < POD_AMOUNT_MIN || amount > POD_AMOUNT_MAX) {
+    throw new GraphQLError(`pod_amount must be between ${POD_AMOUNT_MIN} and ${POD_AMOUNT_MAX}`, {
       extensions: { code: 'BAD_USER_INPUT' },
     });
   }

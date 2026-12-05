@@ -1,6 +1,7 @@
 import { buildSchema, isObjectType, parse, print, validate, type OperationDefinitionNode } from 'graphql';
 import { META_CONFIRM, META_GUARD, META_REASON } from '../../mcp.constants';
 import { buildGraphQLTools, isSelectableLeaf, type CatalogSource } from '../../catalog/build';
+import { fieldDocOf } from '../../catalog/field-docs';
 import type { GraphQLTool } from '../../tools/tool.types';
 import { FIXTURE_RESOLVERS, FIXTURE_TYPE_DEFS } from './fixtures';
 
@@ -305,14 +306,24 @@ describe('buildGraphQLTools — descriptions', () => {
   });
 
   it('uses the title when the field has no description and warns about side effects of a write', () => {
+    // Neither an SDL description nor a field doc (createPod has a doc now).
+    const built = build({ podTypeDefs: 'type Mutation { createPodBadge(name: String!): Boolean }' });
+    expect(named(built.tools, 'pods_create_pod_badge').description).toBe(
+      "[Pods · Writes data] Create pod badge. Runs the Duncit GraphQL mutation `createPodBadge` with the signed-in person's own permissions, exactly as their console would. It has the same side effects as doing it in the console (history, audit log, notifications)."
+    );
+  });
+
+  it('puts a field doc’s summary where the SDL description would go', () => {
+    const summary = fieldDocOf('MUTATION', 'createPod')?.summary;
+    expect(summary).toMatch(/^Admin \(SUPER_ADMIN/);
     expect(named(fixture.tools, 'pods_create_pod').description).toBe(
-      "[Pods · Writes data] Create pod. Runs the Duncit GraphQL mutation `createPod` with the signed-in person's own permissions, exactly as their console would. It has the same side effects as doing it in the console (history, audit log, notifications)."
+      `[Pods · Writes data] ${summary} Runs the Duncit GraphQL mutation \`createPod\` with the signed-in person's own permissions, exactly as their console would. It has the same side effects as doing it in the console (history, audit log, notifications).`
     );
   });
 
   it('tells the model to ask first on a tool that needs confirmation', () => {
     const description = named(fixture.tools, 'pods_delete_pod').description;
-    expect(description.startsWith('[Pods · Destructive] Delete pod.')).toBe(true);
+    expect(description.startsWith(`[Pods · Destructive] ${fieldDocOf('MUTATION', 'deletePod')?.summary} `)).toBe(true);
     expect(description.endsWith('Tell the user exactly what will happen and only call it with mcp_confirm: true after they say yes.')).toBe(true);
   });
 

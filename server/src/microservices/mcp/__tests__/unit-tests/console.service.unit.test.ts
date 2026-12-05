@@ -76,9 +76,11 @@ describe('catalogFor', () => {
       'finance_approve_payment_release',
       'finance_refund_payment',
     ]);
-    // mcp_search_tools mentions "refund payment" as an example in its description.
+    // mcp_search_tools mentions "refund payment" as an example in its description;
+    // pods_delete_pod's field doc says every payment is refunded.
     expect(catalogFor(catalog, PODS_STAFF, settings(), { search: '  REFUND ' }).tools.map((tool) => tool.name)).toEqual([
       'mcp_search_tools',
+      'pods_delete_pod',
       'finance_refund_payment',
     ]);
   });

@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import ClubSection from '../ClubSection';
 import HomeFeaturedPods from '../HomeFeaturedPods';
 import HomeNearbySection from '../HomeNearbySection';
+import HomePromoCards from '../HomePromoCards';
 import HomeRoute from '../HomeRoute';
 import PodCard from '../PodCard';
 import PodCardInfo from '../PodCardInfo';
@@ -263,17 +264,11 @@ describe('HomeFeaturedPods see all', () => {
 });
 
 describe('HomeNearbySection', () => {
-  it('keeps the map entry but drops the rail and its title when no pod is nearby', () => {
+  it('renders nothing, title and map entry included, when no pod is nearby', () => {
     const { container } = wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} />);
     expect(container.querySelector('[data-tour="home-pods"]')).toBeNull();
     expect(screen.queryByTestId('happening-nearby-header')).toBeNull();
-    expect(screen.getByTestId('discover-nearby-card')).toHaveTextContent(fallbackT('discoverNearby.entryTitle'));
-  });
-
-  it('opens Discover pods near you from its card', () => {
-    wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} placeLabel="Gomti Nagar, Lucknow" />);
-    fireEvent.click(screen.getByRole('button', { name: fallbackT('discoverNearby.seeOnMap') }));
-    expect(screen.getByTestId('where')).toHaveTextContent(/^\/discover-nearby$/);
+    expect(screen.queryByTestId('discover-nearby-card')).toBeNull();
   });
 
   it('shows the title over the rail, and the title opens the full list', () => {
@@ -281,6 +276,35 @@ describe('HomeNearbySection', () => {
     expect(container.querySelector('[data-tour="home-pods"]')).not.toBeNull();
     fireEvent.click(screen.getByTestId('happening-nearby-see-all'));
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/happening-nearby$/);
+  });
+});
+
+describe('HomePromoCards', () => {
+  it('shows the host card, then the Discover card with its place line', () => {
+    wrap(<HomePromoCards isHost placeLabel="Gomti Nagar, Lucknow" />);
+    const host = screen.getByTestId('host-cta-banner');
+    const discover = screen.getByTestId('discover-nearby-card');
+    expect(host.compareDocumentPosition(discover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(discover).toHaveTextContent(fallbackT('discoverNearby.entryTitle'));
+    expect(screen.getByTestId('discover-nearby-card-place')).toHaveTextContent('Gomti Nagar, Lucknow');
+  });
+
+  it('opens Discover pods near you from its card', () => {
+    wrap(<HomePromoCards isHost={false} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('discoverNearby.seeOnMap') }));
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/discover-nearby$/);
+  });
+
+  it('sends a host to Create Pod', () => {
+    wrap(<HomePromoCards isHost />);
+    fireEvent.click(screen.getByTestId('host-cta-banner-button'));
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/create-pod$/);
+  });
+
+  it('sends everyone else to the Earn hub', () => {
+    wrap(<HomePromoCards isHost={false} />);
+    fireEvent.click(screen.getByTestId('host-cta-banner-button'));
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/earn$/);
   });
 });
 

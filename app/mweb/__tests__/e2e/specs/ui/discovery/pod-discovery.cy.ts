@@ -63,8 +63,9 @@ describe('UI Pod discovery', () => {
       'home-search',
       'happening-nearby-header',
       'home-featured-pods-rail',
-      'host-cta-banner',
       `club-section-${club?.club_id}`,
+      'host-cta-banner',
+      'discover-nearby-card',
     ]);
     cy.byTestId('happening-nearby-header-title').should('have.text', 'Happening nearby');
     cy.byTestId(`club-section-${club?.club_id}-header-title`).should('have.text', club?.club_name);

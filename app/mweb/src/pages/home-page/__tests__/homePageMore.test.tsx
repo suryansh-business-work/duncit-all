@@ -28,6 +28,8 @@ vi.mock('../HomeNearbySection', () => ({
     return <div>nearby</div>;
   },
 }));
+// The two feature cards have their own tests (homeCards).
+vi.mock('../HomePromoCards', () => ({ default: () => <div>promo-cards</div> }));
 vi.mock('../ClubSection', () => ({
   default: (p: Record<string, any>) => {
     h.section.push(p);

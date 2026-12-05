@@ -136,6 +136,10 @@ describe('HomePage', () => {
     // The Discover card names the area and city the map opens on; the host card shows its picture.
     expect(screen.getByTestId('discover-nearby-card-place')).toHaveTextContent('zoneA, Lucknow');
     expect(screen.getByTestId('host-cta-banner-image')).toHaveAttribute('src', 'https://ik.imagekit.io/d/host.png');
+    // The two feature cards sit right above Previous pods, below the club sections.
+    const promo = screen.getByTestId('home-promo-cards');
+    expect(screen.getByText('club:c1').compareDocumentPosition(promo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(promo.compareDocumentPosition(screen.getByText('previous:1')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('tells the rails they are filtered once a vibe is picked', () => {

@@ -40,8 +40,9 @@ import {
 } from '@/components/home/SomethingForYouRail';
 import { DEFAULT_HOME_FILTERS, activeFilterCount, type HomeFilters } from '@/utils/home-filters';
 
-/** Scrollable home body (mWeb's HomePage): the search row, stories, category
- * tiles and the two feature cards as one cluster, then the pod sections. */
+/** Scrollable home body (mWeb's HomePage): the search row, stories and category
+ * tiles as one cluster, then the pod sections, with the two feature cards
+ * right above Previous pods. */
 export function HomeFeed() {
   const [selectedCategoryId, setSelectedCategoryId] = useState('');
   const [filters, setFilters] = useState<HomeFilters>(DEFAULT_HOME_FILTERS);
@@ -116,12 +117,6 @@ export function HomeFeed() {
                 />
               </TourAnchor>
             </Reveal>
-            <HomePromoCards
-              isHost={isHost}
-              hostImageUrl={appearance?.home_host_cta_image_url}
-              onCreatePod={() => navigation.navigate('CreatePod')}
-              onBecomeHost={() => navigation.navigate('Earn')}
-            />
           </YStack>
           <HappeningNearbySection
             pods={featuredPods}
@@ -144,6 +139,12 @@ export function HomeFeed() {
             categoryLabelOf={categoryLabelOf}
           />
           <EarnHomeCard onOpen={() => navigation.navigate('Earn')} />
+          <HomePromoCards
+            isHost={isHost}
+            hostImageUrl={appearance?.home_host_cta_image_url}
+            onCreatePod={() => navigation.navigate('CreatePod')}
+            onBecomeHost={() => navigation.navigate('Earn')}
+          />
           <Reveal index={5}>
             <PreviousPodsRail
               pods={previousPods}

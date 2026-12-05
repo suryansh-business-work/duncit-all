@@ -22,7 +22,8 @@ export function agentsOrigin({ protocol, hostname, port }: HostLocation): string
   const at = labels.indexOf('ai');
   if (at < 0) return null;
   labels[at] = 'agents';
-  return `${protocol}//${labels.join('.')}${port ? `:${port}` : ''}`;
+  const portPart = port ? `:${port}` : '';
+  return `${protocol}//${labels.join('.')}${portPart}`;
 }
 
 /** The Agents portal path for the bot list, or for one bot. */

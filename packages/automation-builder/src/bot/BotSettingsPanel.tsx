@@ -60,8 +60,8 @@ export default function BotSettingsPanel({ flow, provider, onSaved, onClose }: R
       }
       notifySuccess(t('ai.automation.bot.saved'));
       onSaved?.(saved);
-    } catch (caught) {
-      notifyError(parseApiError(caught, t('ai.automation.bot.saveFailed')));
+    } catch (error_) {
+      notifyError(parseApiError(error_, t('ai.automation.bot.saveFailed')));
     }
   };
 

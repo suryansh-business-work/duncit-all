@@ -31,6 +31,12 @@ export const WHATSAPP_WEBHOOK_PATH = '/automation/whatsapp/inbound';
 /** Variables a template must not ask the operator for: sendEmail supplies them. */
 const CHROME_KEYS = new Set(CHROME_VARS.map((row) => row.key));
 
+/** Where AiSensy posts a number's replies: the main number on the bare path, any other under its key. */
+function webhookUrl(serverUrl: string, account?: string | null): string {
+  const path = isDefaultAccount(account) ? WHATSAPP_WEBHOOK_PATH : `${WHATSAPP_WEBHOOK_PATH}/${account}`;
+  return `${trimTrailingSlash(serverUrl)}${path}`;
+}
+
 /** Whether this AiSensy number can send templates: the main number's key, or the number's own. */
 async function campaignKeySet(account?: string | null): Promise<boolean> {
   if (isDefaultAccount(account)) return isAisensyConfigured();
@@ -65,7 +71,7 @@ async function whatsappOptions(account?: string | null) {
     campaigns,
     templates,
     saved_campaign_names: saved.map((row: any) => ({ id: String(row._id), name: row.name, description: row.description ?? '' })),
-    webhook_url: `${trimTrailingSlash(serverUrl)}${WHATSAPP_WEBHOOK_PATH}${isDefaultAccount(account) ? '' : `/${account}`}`,
+    webhook_url: webhookUrl(serverUrl, account),
     webhook_secret_set: Boolean(secret),
   };
 }

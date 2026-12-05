@@ -1,4 +1,5 @@
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 import {
   AutomationFlowModel,
   AutomationRunModel,
@@ -163,8 +164,8 @@ export async function inboundWhatsapp(message: InboundWhatsapp): Promise<Inbound
   if (eligible.ignored) return ignore(ref, eligible.ignored, message.text);
   const chosen = matchingFlows(eligible.flows, 'INBOUND_MESSAGE', message.text, () => true);
   if (!chosen.length) return ignore(ref, 'NO_MATCHING_BOT', message.text);
-  let started = 0;
-  for (const flow of chosen) {
+  // One flow after another, as before: each start writes its own run and event.
+  const outcomes = await inSequence(chosen, async (flow) => {
     try {
       const run = await startRun({
         flow: { id: String(flow._id), name: flow.name, channel: 'WHATSAPP' },
@@ -178,14 +179,15 @@ export async function inboundWhatsapp(message: InboundWhatsapp): Promise<Inbound
         account_key: ref.account_key,
       });
       await recordBotEvent({ ...ref, type: 'ROUTED', reason: 'STARTED', flow_id: String(flow._id), flow_name: flow.name, run_id: String(run._id), text: message.text });
-      started += 1;
+      return true;
     } catch (error) {
       logs.server.error('automation', 'inboundWhatsapp', { error, flow_id: String(flow._id) });
       const detail = error instanceof Error ? error.message : String(error);
       await recordBotEvent({ ...ref, type: 'SEND_FAILED', reason: 'START_FAILED', flow_id: String(flow._id), flow_name: flow.name, text: message.text, detail });
+      return false;
     }
-  }
-  return { resumed: 0, started };
+  });
+  return { resumed: 0, started: outcomes.filter(Boolean).length };
 }
 
 export interface InboundEmail {

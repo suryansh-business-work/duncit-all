@@ -25,8 +25,8 @@ export function useCancelRun(flowId?: string) {
       try {
         await cancel({ variables: { id: run.id } });
         notifySuccess(t('ai.automation.runs.cancelled'));
-      } catch (caught) {
-        notifyError(parseApiError(caught, t('ai.automation.runs.cancelFailed')));
+      } catch (error_) {
+        notifyError(parseApiError(error_, t('ai.automation.runs.cancelFailed')));
       }
     },
     [cancel, t]

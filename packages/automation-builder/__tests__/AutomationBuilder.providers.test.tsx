@@ -90,7 +90,7 @@ describe('Automation builder — providers and bot settings', () => {
     const input = mutationOf(SAVE_FLOW).mock.calls[0][0]?.variables?.input as Record<string, unknown>;
     expect(input).toMatchObject({ id: 'F1', name: 'Welcome flow', numbers: ['acc1'], test_mode: false, test_numbers: [], takeover_hours: 4 });
     // The graph as last saved: two steps, not the delay just added.
-    expect((input.nodes as unknown[]).length).toBe(2);
+    expect(input.nodes as unknown[]).toHaveLength(2);
     await waitFor(() => expect(screen.getByTestId('automation-issues')).toHaveTextContent(en('ai.automation.builder.noIssues')));
     expect(screen.getByText(en('ai.automation.builder.unsaved'))).toBeInTheDocument();
     expect(nameField()).toHaveValue('Typed, not saved');

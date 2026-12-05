@@ -44,9 +44,7 @@ class ResizeObserverStub {
   }
 }
 
-if (globalThis.ResizeObserver === undefined) {
-  globalThis.ResizeObserver = ResizeObserverStub as unknown as typeof ResizeObserver;
-}
+globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
 
 // jsdom reports zero sizes; give elements a nominal one so the canvas lays out.
 const DIMENSIONS: Record<string, number> = { offsetWidth: 800, offsetHeight: 600, clientWidth: 800, clientHeight: 600 };

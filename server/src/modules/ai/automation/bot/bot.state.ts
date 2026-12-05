@@ -23,7 +23,7 @@ export interface ChatRef {
 const where = (ref: ChatRef) => ({ provider: ref.provider, account_key: ref.account_key, contact_key: ref.contact_key });
 
 export async function chatState(ref: ChatRef): Promise<BotChatStateDoc | null> {
-  return BotChatStateModel.findOne(where(ref)).lean<BotChatStateDoc>();
+  return await BotChatStateModel.findOne(where(ref)).lean<BotChatStateDoc>();
 }
 
 /** Quiet for a bot that steps back `takeoverHours` after a person writes; 0 ignores people, never a pause. */

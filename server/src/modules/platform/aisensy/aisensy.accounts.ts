@@ -20,7 +20,7 @@ const KEY_RE = /^[a-z\d][a-z\d-]{1,38}[a-z\d]$/;
 
 const badInput = (message: string) => new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
 const notFound = () => new GraphQLError('That AiSensy number does not exist', { extensions: { code: 'NOT_FOUND' } });
-const trimmed = (value: unknown): string => String(value ?? '').trim();
+const trimmed = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
 /** What a send or a Project API call needs for one number. Server-only: it holds keys. */
 export interface AisensyCredentials {
@@ -122,7 +122,8 @@ function checked(input: SaveAisensyAccountInput) {
 }
 
 function keyFor(label: string): string {
-  const slug = label.toLowerCase().replaceAll(/[^a-z\d]+/g, '-').replaceAll(/(?:^-+)|(?:-+$)/g, '').slice(0, 30);
+  // Words joined by single dashes: no leading or trailing dash, and no backtracking regex to strip one.
+  const slug = label.toLowerCase().split(/[^a-z\d]+/).filter(Boolean).join('-').slice(0, 30);
   return `${slug.length >= 3 ? slug : 'number'}-${Date.now().toString(36).slice(-6)}`;
 }
 

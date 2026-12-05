@@ -46,9 +46,9 @@ export async function assertNumbersExist(provider: WhatsappProvider, numbers: st
     if (missing.length) throw badInput(`No linked OpenWA number "${missing[0]}" — link it in Numbers first`);
     return;
   }
-  for (const key of numbers) {
-    if (!(await aisensyAccountExists(key))) throw badInput(`No AiSensy number "${key}" — add it in Numbers first`);
-  }
+  const exists = await Promise.all(numbers.map((key) => aisensyAccountExists(key)));
+  const missing = numbers.find((_key, index) => !exists[index]);
+  if (missing) throw badInput(`No AiSensy number "${missing}" — add it in Numbers first`);
 }
 
 function testNumbersOf(raw: string[]): string[] {

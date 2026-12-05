@@ -73,6 +73,10 @@ vi.mock('../components/AppShell', () => ({
 vi.mock('../pages/dashboard/CountsBySuperCategoryGrid', () => ({
   default: () => <div data-testid="counts-chart-stub" />,
 }));
+// The same gap for the Real-Time Dashboard's line and donut; and no socket server answers in jsdom.
+vi.mock('../pages/live-users/GrowthChart', () => ({ default: () => <div data-testid="growth-chart-stub" /> }));
+vi.mock('../pages/live-users/PlatformDonut', () => ({ default: () => <div data-testid="donut-chart-stub" /> }));
+vi.mock('socket.io-client', () => ({ io: () => ({ on: () => undefined, emit: () => undefined, disconnect: () => undefined }) }));
 
 import App from '../App';
 import { clearToken, setToken } from '../lib/session';
@@ -83,6 +87,9 @@ const ROUTES = [
   '/dashboard',
   '/users',
   '/users/smoke-id',
+  '/users/realtime',
+  '/tv/users',
+  '/live/smoke-token',
   '/categories',
   '/locations',
   '/location-subscriptions',

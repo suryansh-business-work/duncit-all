@@ -35,6 +35,7 @@
     "@duncit/dialogs": "workspace:*",
     "@duncit/fallback-icons": "workspace:*",
     "@duncit/forms": "workspace:*",
+    "@duncit/location": "workspace:*",
     "@duncit/logs": "workspace:*",
     "@duncit/media-picker": "workspace:*",
     "@duncit/pod-change-requests": "workspace:*",

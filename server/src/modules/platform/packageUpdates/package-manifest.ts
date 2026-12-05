@@ -2356,6 +2356,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@duncit/dialogs", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/fallback-icons", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/forms", range: "workspace:*", kind: "dependencies" },
+      { name: "@duncit/location", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/logs", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/media-picker", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/pod-change-requests", range: "workspace:*", kind: "dependencies" },

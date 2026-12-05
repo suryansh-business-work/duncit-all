@@ -1303,6 +1303,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       productReturns: 'Product Returns',
       referAndEarn: 'Refer & Earn',
       referrals: 'Referrals',
+      realtimeDashboard: 'Real-Time Dashboard',
       regionStructure: 'Region Structure',
       reminders: 'Reminders',
       ugcMonitoring: 'UGC Monitoring',

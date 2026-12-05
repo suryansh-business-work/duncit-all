@@ -5,6 +5,13 @@ import { Route } from 'react-router';
 import { renderWithProviders } from '../../../__tests__/testkit';
 import UsersPage from '../UsersPage';
 import { CREATE_USER, ROLES, USERS_TABLE } from '../queries';
+import { LIVE_DASHBOARD_LINKS } from '../../live-users/documents';
+
+/** The console's shell provides the signed-in user; here a city admin, who may not make a no-sign-in link. */
+vi.mock('@duncit/user-context', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/user-context')>()),
+  useUserData: () => ({ user: { user_id: 'u-admin', roles: ['CITY_ADMIN'] }, loading: false }),
+}));
 
 /**
  * Grid stub with a fetch that round-trips through the suite's MockedProvider.
@@ -166,6 +173,15 @@ describe('UsersPage — the table', () => {
       'Search name, email or phone…'
     );
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('opens the live dashboard share dialog from the link icon beside the title', async () => {
+    renderPage([{ request: { query: LIVE_DASHBOARD_LINKS }, result: { data: { liveDashboardLinks: [] } } }]);
+    fireEvent.click(screen.getByTestId('admin-users-share-live'));
+    const dialog = await screen.findByTestId('live-share-dialog');
+    expect(within(dialog).getByText('Share the live dashboard')).toBeInTheDocument();
+    expect(within(dialog).getByTestId('live-link-access-SIGNED_IN')).toBeInTheDocument();
+    expect(within(dialog).queryByTestId('live-link-access-PUBLIC')).toBeNull();
   });
 
   it("opens a user's details when their row is clicked", async () => {

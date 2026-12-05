@@ -46,6 +46,7 @@ export const appConfig = {
       icon: 'people',
       children: [
         { label: 'Users Dashboard', labelKey: 'shell.nav.usersDashboard', to: '/users-dashboard', icon: 'insights' },
+        { label: 'Real-Time Dashboard', labelKey: 'shell.nav.realtimeDashboard', to: '/users/realtime', icon: 'speed' },
         { label: 'All Users', labelKey: 'shell.nav.allUsers', to: '/users', icon: 'people' },
         { label: 'Roles', labelKey: 'shell.nav.roles', to: '/rbac/roles', icon: 'shield' },
       ],
@@ -112,6 +113,12 @@ export const appConfig = {
       to: '/users-dashboard',
       section: 'User Management', sectionKey: 'shell.nav.userManagement',
       keywords: ['insights', 'analytics', 'last active', 'data issues', 'duplicate', 'missing email', 'missing phone'],
+    },
+    {
+      label: 'Real-Time Dashboard', labelKey: 'shell.nav.realtimeDashboard',
+      to: '/users/realtime',
+      section: 'User Management', sectionKey: 'shell.nav.userManagement',
+      keywords: ['live', 'real time', 'tv', 'active now', 'registrations', 'downloads', 'share link'],
     },
     { label: 'Roles', labelKey: 'shell.nav.roles', to: '/rbac/roles', section: 'User Management', sectionKey: 'shell.nav.userManagement', keywords: ['rbac', 'permissions', 'access'] },
     { label: 'Partners', labelKey: 'shell.nav.partners', to: '/partners', section: 'Partners', sectionKey: 'shell.nav.partners', keywords: ['host', 'venue partner', 'seller', 'club admin'] },

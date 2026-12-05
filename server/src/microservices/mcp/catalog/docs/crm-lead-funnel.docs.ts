@@ -6,7 +6,7 @@ import type { ArgDoc, FieldDocs } from '../field-docs';
 const LEAD_TYPE = 'The lead type: VENUE_LEAD, HOST_LEAD, ECOMM_LEAD, CREATOR_LEAD or COMMUNITY_LEAD.';
 const DAY = 'yyyy-MM-dd, read in the admin’s time zone.';
 
-const FILTERS: Readonly<Record<string, string>> = {
+export const FILTERS: Readonly<Record<string, string>> = {
   input: 'Which leads the funnel reads; every field is optional, and left out it reads every lead of every type.',
   'input.entity_type': `${LEAD_TYPE} Leave out for every lead type folded into one funnel (stages with the same name meet; every Won stage is one step).`,
   'input.from': `Only leads created on or after this day, ${DAY} Leave out for no start.`,

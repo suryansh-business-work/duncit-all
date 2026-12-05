@@ -189,6 +189,9 @@ contactSchema.index({ connection_key: 1, display_name: 1 });
 export type WaContactDoc = InferSchemaType<typeof contactSchema> & { _id: Types.ObjectId };
 export const WaContactModel = model('WaContact', contactSchema);
 
+/** The WhatsApp account whose leads CRM › Leads › User Leads lists (and the CRM's lead totals count). */
+export const WA_LEADS_CONNECTION = 'default';
+
 export const WA_LEAD_STAGES = ['NEW', 'CONTACTED', 'REPLIED', 'INTERESTED', 'CONVERTED', 'NOT_INTERESTED'] as const;
 export type WaLeadStage = (typeof WA_LEAD_STAGES)[number];
 export const WA_NUMBER_STATUSES = ['UNKNOWN', 'ON_WHATSAPP', 'NOT_ON_WHATSAPP'] as const;

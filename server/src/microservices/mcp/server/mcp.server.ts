@@ -23,6 +23,7 @@ import { GOOGLE_DRIVE_RULE } from './drive-rules';
 import { MEDIA_LIBRARY_RULE } from './media-library-rules';
 import { COMPETITORS_RULE } from './competitor-rules';
 import { LEAD_FUNNEL_RULE } from './lead-funnel-rules';
+import { LEADS_DASHBOARD_RULE } from './leads-dashboard-rules';
 import { WEBSITE_EXPERIENCE_RULE } from './website-experience-rules';
 import { WORKFLOWS_RULE } from './workflow-rules';
 import { findPrompt, MCP_PROMPTS } from './prompts';
@@ -172,6 +173,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: LEAD_RESEARCH_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: MOVE_LEADS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: LEAD_FUNNEL_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
+  { rule: LEADS_DASHBOARD_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: WHATSAPP_LEADS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: OPENWA_RULE, endpoints: OPENWA_ENDPOINTS },
   { rule: REEL_ENGINE_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },

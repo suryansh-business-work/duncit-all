@@ -1,0 +1,3 @@
+/** How an agent answers "how many leads" from CRM › Leads › Leads Dashboard: figures as measured, every type added together. */
+export const LEADS_DASHBOARD_RULE =
+  'CRM Leads Dashboard: for how many leads there are and how they break down, read crm_crm_leads_dashboard instead of counting lead lists. Without entity_type it adds every lead type together; grand_total also counts the WhatsApp leads, and whatsapp is null when a lead type, assignee, source or priority is picked, because WhatsApp leads carry none of them. Rates are 0 to 1; a null rate or average is “not enough data”, never 0. Keys __none (no value) and __other (the rest past the top ten) are not real names. Never invent a figure.';

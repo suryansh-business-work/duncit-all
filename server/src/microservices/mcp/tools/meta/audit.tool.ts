@@ -41,13 +41,21 @@ function catalogAudit(catalog: McpCatalog, publicUrl: string) {
         served_on: endpointsForCategory(category.key),
       };
     }),
-    connectors: MCP_ENDPOINTS.map((endpoint) => ({
-      key: endpoint.key,
-      label: endpoint.label,
-      url: connectorUrl(publicUrl, endpoint.key),
-      categories: endpoint.categories,
-      tools: tools.filter((tool) => tool.source === 'graphql' && isListedOn(tool, endpoint.key)).length,
-    })),
+    connectors: MCP_ENDPOINTS.map((endpoint) => {
+      const listed = tools.filter((tool) => isListedOn(tool, endpoint.key));
+      const api = listed.filter((tool) => tool.source === 'graphql').length;
+      // `tools` stays the API's own count; the hand-written ones (Lite's, OpenWA's, the
+      // meta tools) are counted beside it, so a connector built from them never reads 0.
+      return {
+        key: endpoint.key,
+        label: endpoint.label,
+        url: connectorUrl(publicUrl, endpoint.key),
+        categories: endpoint.categories,
+        tools: api,
+        curated_tools: listed.length - api,
+        listed_tools: listed.length,
+      };
+    }),
     not_exposed: {
       total: skipped.length,
       by_reason: [...skippedByReason.entries()]

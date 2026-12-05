@@ -180,7 +180,7 @@ export function parseHistoryHours(raw: unknown): number | null {
   return hours;
 }
 
-interface ServiceSummary {
+export interface ServiceSummary {
   latest: LatestCheck | null;
   uptime_24h: number | null;
   uptime_7d: number | null;
@@ -230,7 +230,7 @@ function computeSummary(
   return { services, global, overall: rollUp(services, global) };
 }
 
-interface OverallRoll {
+export interface OverallRoll {
   state: ServiceState;
   operational: number;
   degraded: number;
@@ -271,8 +271,15 @@ const STATE_ORDER: Record<ServiceState, number> = {
   down: 5,
 };
 
-async function handleSummary(store: StatusHistoryStore, res: Response): Promise<void> {
-  const now = new Date();
+export interface StatusSummary {
+  generated_at: string;
+  overall: OverallRoll;
+  services: Record<string, ServiceSummary>;
+  global: GlobalDailyPoint[];
+}
+
+/** What GET /status/summary answers; also read by the MCP tool tech_status_summary. */
+export async function loadStatusSummary(store: StatusHistoryStore, now: Date = new Date()): Promise<StatusSummary> {
   const since = new Date(now.getTime() - DAILY_WINDOW_DAYS * DAY_MS);
   const [probeByService, latestByKey, incidents] = await Promise.all([
     store.probeDailyByService(since),
@@ -280,7 +287,11 @@ async function handleSummary(store: StatusHistoryStore, res: Response): Promise<
     store.incidents(since),
   ]);
   const { services, global, overall } = computeSummary(probeByService, latestByKey, incidents, now);
-  res.json({ generated_at: now.toISOString(), overall, services, global });
+  return { generated_at: now.toISOString(), overall, services, global };
+}
+
+async function handleSummary(store: StatusHistoryStore, res: Response): Promise<void> {
+  res.json(await loadStatusSummary(store));
 }
 
 async function handleHistory(store: StatusHistoryStore, req: Request, res: Response): Promise<void> {
@@ -311,12 +322,28 @@ async function handleHistory(store: StatusHistoryStore, req: Request, res: Respo
   res.json({ service: key, points, daily });
 }
 
-async function handleIncidents(store: StatusHistoryStore, res: Response): Promise<void> {
-  const since = new Date(Date.now() - DAILY_WINDOW_DAYS * DAY_MS);
+export interface StatusIncident {
+  id: string;
+  service_key: string;
+  service_name: string;
+  title: string;
+  body: string;
+  impact: IncidentImpact;
+  status: IncidentStatus;
+  started_at: string;
+  resolved_at: string | null;
+}
+
+/** What GET /status/incidents answers; also read by the MCP tool tech_status_incidents. */
+export async function loadStatusIncidents(
+  store: StatusHistoryStore,
+  now: Date = new Date()
+): Promise<{ generated_at: string; incidents: StatusIncident[] }> {
+  const since = new Date(now.getTime() - DAILY_WINDOW_DAYS * DAY_MS);
   const nameByKey = new Map(listStatusServices().map((service) => [service.key, service.name]));
   const incidents = await store.incidents(since);
-  res.json({
-    generated_at: new Date().toISOString(),
+  return {
+    generated_at: now.toISOString(),
     incidents: incidents.map((incident) => ({
       id: incident.id,
       service_key: incident.service_key,
@@ -328,7 +355,11 @@ async function handleIncidents(store: StatusHistoryStore, res: Response): Promis
       started_at: incident.started_at.toISOString(),
       resolved_at: incident.resolved_at ? incident.resolved_at.toISOString() : null,
     })),
-  });
+  };
+}
+
+async function handleIncidents(store: StatusHistoryStore, res: Response): Promise<void> {
+  res.json(await loadStatusIncidents(store));
 }
 
 /** Attach the public read routes to the /status router. */
@@ -344,8 +375,8 @@ export function registerStatusReadRoutes(router: Router, store: StatusHistorySto
   router.get('/summary', async (_req: Request, res: Response) => {
     try {
       await handleSummary(store, res);
-    } catch (err) {
-      logs.server.error('status', 'summary', { error: err, msg: 'summary failed' });
+    } catch (error) {
+      logs.server.error('status', 'summary', { error, msg: 'summary failed' });
       res.status(500).json({ error: 'Failed to load status summary' });
     }
   });
@@ -353,8 +384,8 @@ export function registerStatusReadRoutes(router: Router, store: StatusHistorySto
   router.get('/history', async (req: Request, res: Response) => {
     try {
       await handleHistory(store, req, res);
-    } catch (err) {
-      logs.server.error('status', 'history', { error: err, msg: 'history failed' });
+    } catch (error) {
+      logs.server.error('status', 'history', { error, msg: 'history failed' });
       res.status(500).json({ error: 'Failed to load status history' });
     }
   });
@@ -362,8 +393,8 @@ export function registerStatusReadRoutes(router: Router, store: StatusHistorySto
   router.get('/incidents', async (_req: Request, res: Response) => {
     try {
       await handleIncidents(store, res);
-    } catch (err) {
-      logs.server.error('status', 'incidents', { error: err, msg: 'incidents failed' });
+    } catch (error) {
+      logs.server.error('status', 'incidents', { error, msg: 'incidents failed' });
       res.status(500).json({ error: 'Failed to load incidents' });
     }
   });

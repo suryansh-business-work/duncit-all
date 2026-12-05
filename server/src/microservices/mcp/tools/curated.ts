@@ -28,6 +28,7 @@ import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketin
 import { getSocialVideoFramesTool } from './marketing/social-frames.tool';
 import { mobileReleaseReadinessTool } from './tech/mobile-release.tool';
 import { runtimeErrorDetailsTool, runtimeHealthTool } from './tech/runtime-health.tools';
+import { statusIncidentsTool, statusSummaryTool } from './tech/status-page.tools';
 import { simulatorScreenshotTool } from './simulator/screenshot.tool';
 import { uploadFileTool } from './uploads/upload-file.tool';
 import { OPENWA_CAPABILITY_TOOLS } from './openwa/capability.tools';
@@ -79,6 +80,9 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   // Tech › Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
   runtimeHealthTool,
   runtimeErrorDetailsTool,
+  // The public status page: live state and uptime per app, and its incidents (read-only).
+  statusSummaryTool,
+  statusIncidentsTool,
   // Tech › App Web Simulator: what an open session shows, as a picture.
   simulatorScreenshotTool,
   // Uploads: one file from this chat, a link or base64, into the store the person chose.

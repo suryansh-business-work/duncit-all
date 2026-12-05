@@ -19,6 +19,7 @@ import { SOCIAL_MEDIA_RULE } from '../tools/marketing/social-media.shared';
 import { POD_PAGE_LISTING, POD_PAGE_RULE } from '../tools/pods/pod-page.tool';
 import { AI_LIMITS_RULE, MY_AI_USAGE_RULE } from './ai-limits';
 import { CAMPAIGNS_RULE, LEAD_CAMPAIGNS_RULE, USER_CAMPAIGNS_RULE } from './campaign-rules';
+import { GOOGLE_DRIVE_RULE } from './drive-rules';
 import { COMPETITORS_RULE } from './competitor-rules';
 import { WEBSITE_EXPERIENCE_RULE } from './website-experience-rules';
 import { WORKFLOWS_RULE } from './workflow-rules';
@@ -172,6 +173,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: OPENWA_RULE, endpoints: OPENWA_ENDPOINTS },
   { rule: REEL_ENGINE_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: REEL_EXPORT_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
+  { rule: GOOGLE_DRIVE_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: VIDEO_GEN_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: SOCIAL_MEDIA_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: SOCIAL_CHATS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },

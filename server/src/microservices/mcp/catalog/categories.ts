@@ -46,7 +46,7 @@ export const MCP_CATEGORIES = [
   { key: 'crm', label: 'CRM', description: 'Leads, communication logs, call prompts, email verification, reminders, surveys and WhatsApp leads.' },
   { key: 'onboarding', label: 'Onboarding', description: 'Onboarding meetings, intros and lead surveys.' },
   { key: 'communications', label: 'Communications', description: 'Email templates and logs, mail automation, WhatsApp templates and campaigns, SMS, Slack, and CRM calls: every call with its carrier (Twilio or Vobiz), cost and recording, the AI agent latency, each call timeline, and the Vobiz balance and call records.' },
-  { key: 'marketing', label: 'Marketing', description: 'Marketing, short links, social publishing, Reel Studio and Instagram lead search and outreach.' },
+  { key: 'marketing', label: 'Marketing', description: 'Marketing, short links, social publishing, Reel Studio, Google Drive (search, rename, move, copy, share, trash and download) and Instagram lead search and outreach.' },
   { key: 'analytics', label: 'Analytics', description: 'Product and entity analytics, App Insights (Google Play and App Store statistics), analytics mails, alerts and Google Analytics.' },
   {
     key: 'clickstream',
@@ -397,6 +397,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   marketingAgentTypeDefs: 'marketing',
   // Reel Studio: reels cut from Drive footage, posted from the Marketing console.
   reelTypeDefs: 'marketing',
+  // The Google Drive manager: search, rename, move, copy, share, trash and download what is shared with Reel Studio's Drive account.
+  googleDriveTypeDefs: 'marketing',
   // Video Generation: clips rendered on the person's own GPU, then edited in Reel Studio.
   videoGenTypeDefs: 'marketing',
 

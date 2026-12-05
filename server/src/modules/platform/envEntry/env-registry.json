@@ -2104,10 +2104,10 @@
         {
           "name": "service_account_json",
           "label": "Service Account Key (JSON)",
-          "hint": "Paste the whole JSON key file of a service account. Enable the Google Drive API on its project, then share each footage folder with its client_email as Viewer",
+          "hint": "Paste the whole JSON key file of a service account. Enable the Google Drive API on its project, then share each folder with its client_email: Viewer for Reel Studio footage, Editor to rename, move, share or trash it from the Drive tools",
           "secret": true,
           "envKey": "GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON",
-          "description": "Reads raw footage from shared Drive folders for Reel Studio (read-only).",
+          "description": "Reads raw footage from shared Drive folders for Reel Studio (read-only), and lets the Google Drive tools (Marketing MCP connector) search, rename, move, copy, share and trash what is shared with the account.",
           "validation": {
             "type": "json",
             "required": true

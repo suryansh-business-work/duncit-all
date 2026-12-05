@@ -59,7 +59,8 @@ const driveError = (message: string) => new GraphQLError(message, { extensions: 
 
 /* --------------------------------- sign-in ------------------------------- */
 
-let cached: { fingerprint: string; token: string; expiresAt: number } | null = null;
+/** One token per scope: Reel Studio reads, the Drive manager (modules/platform/googleDrive) also writes. */
+const cached = new Map<string, { fingerprint: string; token: string; expiresAt: number }>();
 
 async function accountJson(): Promise<string> {
   return (await getRuntimeEnvValue('GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON')).trim();
@@ -79,22 +80,24 @@ export async function driveAccountEmail(): Promise<string> {
 /**
  * A Drive access token, reused until shortly before Google would expire it.
  * Keyed on the credential itself, so replacing the key in the Tech portal
- * takes effect on the next call rather than an hour later.
+ * takes effect on the next call rather than an hour later. Read-only unless
+ * the caller asks for another scope.
  */
-export async function driveToken(): Promise<string> {
+export async function driveToken(scope: string = SCOPE): Promise<string> {
   const json = await accountJson();
   if (!json) {
     throw configError('Google Drive is not connected. Add a Google Drive entry in Tech portal → Environment.');
   }
   const fingerprint = createHash('sha256').update(json).digest('hex');
-  if (cached?.fingerprint === fingerprint && cached.expiresAt > Date.now()) return cached.token;
+  const held = cached.get(scope);
+  if (held?.fingerprint === fingerprint && held.expiresAt > Date.now()) return held.token;
   let token: string;
   try {
-    token = await serviceAccountToken(parseServiceAccount(json), SCOPE);
-  } catch (err) {
-    throw configError(err instanceof Error ? err.message : String(err));
+    token = await serviceAccountToken(parseServiceAccount(json), scope);
+  } catch (error) {
+    throw configError(error instanceof Error ? error.message : String(error));
   }
-  cached = { fingerprint, token, expiresAt: Date.now() + TOKEN_TTL_MS };
+  cached.set(scope, { fingerprint, token, expiresAt: Date.now() + TOKEN_TTL_MS });
   return token;
 }
 

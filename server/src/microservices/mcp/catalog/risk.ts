@@ -285,6 +285,12 @@ const CONFIRM_FIELDS = new Set([
   'buildVideoGenReel',
   'updateVideoGenModel',
   'setVideoGenShareVisibility',
+  // Google Drive: a share hands a file to someone outside, a trash takes it out
+  // of everyone's folders, and a move can take it out of a folder people share.
+  // (Removing access and restoring are confirmed by their own words.)
+  'shareGoogleDriveFile',
+  'trashGoogleDriveFile',
+  'moveGoogleDriveFile',
   // HR: a hire grants the Employee console, an exit takes it away, a rehire
   // gives it back, and a bank change decides where a salary is paid.
   'hireHrEmployee',
@@ -425,6 +431,15 @@ const OUTWARD_WORDS = new Set([
  * notifies everybody on it.
  */
 const OUTWARD_FIELDS = new Set([
+  // Google Drive: every change is made in Google's Drive, and a share can email the person.
+  'createGoogleDriveFolder',
+  'renameGoogleDriveFile',
+  'moveGoogleDriveFile',
+  'copyGoogleDriveFile',
+  'shareGoogleDriveFile',
+  'removeGoogleDrivePermission',
+  'trashGoogleDriveFile',
+  'restoreGoogleDriveFile',
   // App Web Simulator: these act on a real application in a real browser.
   'createSimulatorSession',
   'authenticateSimulatorSession',

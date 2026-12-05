@@ -62,6 +62,17 @@ describe('driveAccountEmail', () => {
 });
 
 describe('driveToken', () => {
+  it('keeps one token per scope, so the write scope never hands out the read-only token or the reverse', async () => {
+    const write = 'https://www.googleapis.com/auth/drive';
+    mockSignIn.mockImplementation((_account: unknown, scope: string) => Promise.resolve(`token-for-${scope}`));
+    await expect(driveToken()).resolves.toBe('token-for-https://www.googleapis.com/auth/drive.readonly');
+    await expect(driveToken(write)).resolves.toBe(`token-for-${write}`);
+    await expect(driveToken(write)).resolves.toBe(`token-for-${write}`);
+    await expect(driveToken()).resolves.toBe('token-for-https://www.googleapis.com/auth/drive.readonly');
+    expect(mockSignIn).toHaveBeenCalledTimes(2);
+    expect(mockSignIn).toHaveBeenLastCalledWith(ACCOUNT, write);
+  });
+
   it('refuses while Drive is not connected', async () => {
     mockEnv.mockResolvedValue('');
     await expect(driveToken()).rejects.toMatchObject({ extensions: { code: 'CONFIG_ERROR' } });

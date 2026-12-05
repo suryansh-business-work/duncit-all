@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
-import { waAccountLabel, waConnectionStatusView } from '@duncit/utils';
+import { waAccountLabel, waConnectionStatusView, waOnGroupsEngine } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -48,6 +48,9 @@ export function AccountRow({ account, wa, onLogout }: Readonly<Props>) {
           <XStack alignItems="center" gap="$2" flexWrap="wrap">
             <Text fontWeight="700">{label}</Text>
             <ToneChip label={t(view.labelKey)} tone={view.tone} testID={`${id}-status`} />
+            {waOnGroupsEngine(account) ? (
+              <ToneChip label={t('crmWaGen.accounts.engineGroups')} tone="default" testID={`${id}-engine`} />
+            ) : null}
           </XStack>
           <Text color={account.last_error ? '$danger' : '$muted'} fontSize="$2">
             {account.last_error || t('crm.tools.sessionSaved')}

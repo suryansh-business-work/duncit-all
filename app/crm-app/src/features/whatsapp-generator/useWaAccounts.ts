@@ -121,10 +121,11 @@ export function useWaAccounts() {
     }
   }, [data, start]);
 
+  /** A new account to link; `engine` links it on that engine (the server's default when left out). */
   const add = useCallback(
-    () =>
+    (engine?: string) =>
       change('add', async () => {
-        const { waAddAccount } = await gqlRequest(CrmAppWhatsappAddAccountDocument, {});
+        const { waAddAccount } = await gqlRequest(CrmAppWhatsappAddAccountDocument, engine ? { engine } : {});
         armed.current.add(waAddAccount.id);
       }),
     [change],

@@ -1,6 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
-import { waAccountsView } from '@duncit/utils';
+import { WA_GROUPS_ENGINE, waAccountsView } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { Card } from '@/components/Card';
@@ -8,6 +8,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { StatusBox } from '@/components/settings-editors/StatusBox';
 import { ToneChip } from '@/components/ToneChip';
 import { MOBILE } from '@/constants/design';
+import { useGroupsEngine } from '@/features/whatsapp-generator/useGroupsEngine';
 import type { WaAccountsState } from '@/features/whatsapp-generator/useWaAccounts';
 import type { WaLogout } from '@/features/whatsapp-generator/useWaLogout';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -27,6 +28,7 @@ interface Props {
 export function WhatsAppAccounts({ wa, logout }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const groupsEngine = useGroupsEngine();
   const { linking, linked } = waAccountsView(wa.accounts);
   const connected = wa.accounts.filter((account) => account.status === 'CONNECTED').length;
   return (
@@ -74,6 +76,22 @@ export function WhatsAppAccounts({ wa, logout }: Readonly<Props>) {
           fullWidth
           testID="wa-account-add"
         />
+      ) : null}
+      {connected > 0 && !linking && groupsEngine ? (
+        <YStack gap="$1">
+          <DuncitButton
+            label={t('crmWaGen.accounts.addForGroups')}
+            icon={<MaterialIcons name="group-add" size={MOBILE.iconSm} color={theme.accentText?.val} />}
+            onPress={() => fireAndForget(wa.add(WA_GROUPS_ENGINE), logs.crmApp, 'crm-app/WhatsAppAccounts', 'addForGroups')}
+            variant="outline"
+            disabled={wa.busy !== null}
+            fullWidth
+            testID="wa-account-add-groups"
+          />
+          <Text color="$muted" fontSize="$2">
+            {t('crmWaGen.accounts.addForGroupsHint')}
+          </Text>
+        </YStack>
       ) : null}
     </Card>
   );

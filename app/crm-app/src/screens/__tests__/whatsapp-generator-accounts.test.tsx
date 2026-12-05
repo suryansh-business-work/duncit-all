@@ -1,4 +1,4 @@
-import { act, configure, fireEvent, screen } from '@testing-library/react-native';
+import { act, configure, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import type { WaAccount } from '@/features/wa/types';
 import { useWaExtraction } from '@/features/whatsapp-generator/extractionStore';
@@ -7,6 +7,7 @@ import * as docs from '@/graphql/whatsappGenerator';
 import { gqlRequest } from '@/services/graphql.client';
 import { haptics } from '@/services/haptics';
 import { renderWithTheme, waAccount } from '@/test-utils';
+import { logs } from '@duncit/logs';
 import { WhatsAppGeneratorScreen } from '../whatsapp-generator/WhatsAppGeneratorScreen';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
@@ -60,6 +61,15 @@ beforeEach(() => {
     [docs.CrmAppWhatsappAccountsDocument, () => ({ waAccounts: accounts })],
     [docs.CrmAppWhatsappQrDocument, () => ({ waQr: { qr_code: 'data:image/png;base64,UVI=' } })],
     [docs.CrmAppWhatsappExtractionDocument, () => ({ waExtraction: null })],
+    [
+      docs.CrmAppWhatsappEnginesDocument,
+      () => ({
+        waEngines: [
+          { id: 'whatsapp-web.js', available: true },
+          { id: 'baileys', available: false },
+        ],
+      }),
+    ],
     [
       docs.CrmAppWhatsappConnectDocument,
       ({ account_id }) => {
@@ -122,6 +132,50 @@ describe('WhatsApp accounts — connect another', () => {
     expect(screen.getByTestId('wa-account-default-disconnect')).toBeDisabled();
     expect(screen.getByTestId('wa-account-acc2-logout')).toBeDisabled();
     expect(screen.getByTestId('wa-account-add')).toBeDisabled();
+  });
+
+  it('offers an account for groups only when this stack runs the Baileys engine, and links it there', async () => {
+    answers.set(docs.CrmAppWhatsappEnginesDocument, () => ({
+      waEngines: [
+        { id: 'whatsapp-web.js', available: true },
+        { id: 'baileys', available: true },
+      ],
+    }));
+    await open();
+    expect(
+      await screen.findByText(
+        'WhatsApp Web can no longer create groups. This links a number on the Baileys engine, which can. The same number can be linked on both.',
+      ),
+    ).toBeOnTheScreen();
+    await press('wa-account-add-groups');
+    expect(varsOf(docs.CrmAppWhatsappAddAccountDocument)).toEqual([{ engine: 'baileys' }]);
+    expect(await screen.findByTestId('wa-qr')).toBeOnTheScreen();
+  });
+
+  it('adds a plain account on the default engine, and offers no groups account without Baileys', async () => {
+    await open();
+    await screen.findByTestId('wa-account-add');
+    expect(screen.queryByTestId('wa-account-add-groups')).toBeNull();
+    await press('wa-account-add');
+    expect(varsOf(docs.CrmAppWhatsappAddAccountDocument)).toEqual([{}]);
+  });
+
+  it('still adds accounts when the engines cannot be read', async () => {
+    const warn = jest.spyOn(logs.crmApp, 'warn').mockImplementation(() => undefined);
+    answers.set(docs.CrmAppWhatsappEnginesDocument, () => {
+      throw new Error('The engines could not be read.');
+    });
+    await open();
+    expect(await screen.findByTestId('wa-account-add')).toBeEnabled();
+    expect(screen.queryByTestId('wa-account-add-groups')).toBeNull();
+    await waitFor(() => expect(warn).toHaveBeenCalledWith('crm-app/WhatsAppAccounts', 'engines', expect.anything()));
+  });
+
+  it('marks an account linked on the groups engine', async () => {
+    accounts = [SALES, waAccount({ id: 'b1', phone: '919800000009', engine: 'baileys' })];
+    await open();
+    expect(await screen.findByTestId('wa-account-b1-engine')).toHaveTextContent('Groups (Baileys)');
+    expect(screen.queryByTestId('wa-account-default-engine')).toBeNull();
   });
 
   it('says why no more can be linked', async () => {

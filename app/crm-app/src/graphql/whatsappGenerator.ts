@@ -13,6 +13,7 @@ export const CrmAppWhatsappAccountFieldsFragment = gql(`
     phone
     name
     is_linked
+    engine
     last_error
     connected_at
   }
@@ -31,9 +32,17 @@ export const CrmAppWhatsappQrDocument = gql(`
   }
 `);
 
+/** The engines an account can be linked on; Baileys, when this stack runs it, is the one that can create groups. */
+export const CrmAppWhatsappEnginesDocument = gql(`
+  query CrmAppWhatsappEngines {
+    waEngines { id available }
+  }
+`);
+
+/** A new free place; `engine` links it on that engine (the server's default when left out). */
 export const CrmAppWhatsappAddAccountDocument = gql(`
-  mutation CrmAppWhatsappAddAccount {
-    waAddAccount { id }
+  mutation CrmAppWhatsappAddAccount($engine: String) {
+    waAddAccount(engine: $engine) { id }
   }
 `);
 

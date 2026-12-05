@@ -28,6 +28,7 @@ export const waAccount = (o: Partial<WaAccount> = {}): WaAccount => ({
   phone: '919812345678',
   name: 'Duncit Sales',
   is_linked: true,
+  engine: 'whatsapp-web.js',
   last_error: null,
   connected_at: '2026-11-20T10:00:00.000Z',
   ...o,

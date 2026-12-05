@@ -125,7 +125,10 @@ export function useWaAccounts() {
   const add = useCallback(
     (engine?: string) =>
       change('add', async () => {
-        const { waAddAccount } = await gqlRequest(CrmAppWhatsappAddAccountDocument, engine ? { engine } : {});
+        const { waAddAccount } = await gqlRequest(
+          CrmAppWhatsappAddAccountDocument,
+          engine ? { engine } : {},
+        );
         armed.current.add(waAddAccount.id);
       }),
     [change],

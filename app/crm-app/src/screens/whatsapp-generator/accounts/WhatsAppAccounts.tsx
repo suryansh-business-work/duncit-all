@@ -81,8 +81,17 @@ export function WhatsAppAccounts({ wa, logout }: Readonly<Props>) {
         <YStack gap="$1">
           <DuncitButton
             label={t('crmWaGen.accounts.addForGroups')}
-            icon={<MaterialIcons name="group-add" size={MOBILE.iconSm} color={theme.accentText?.val} />}
-            onPress={() => fireAndForget(wa.add(WA_GROUPS_ENGINE), logs.crmApp, 'crm-app/WhatsAppAccounts', 'addForGroups')}
+            icon={
+              <MaterialIcons name="group-add" size={MOBILE.iconSm} color={theme.accentText?.val} />
+            }
+            onPress={() =>
+              fireAndForget(
+                wa.add(WA_GROUPS_ENGINE),
+                logs.crmApp,
+                'crm-app/WhatsAppAccounts',
+                'addForGroups',
+              )
+            }
             variant="outline"
             disabled={wa.busy !== null}
             fullWidth

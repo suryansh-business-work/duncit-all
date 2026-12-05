@@ -168,7 +168,9 @@ describe('WhatsApp accounts — connect another', () => {
     await open();
     expect(await screen.findByTestId('wa-account-add')).toBeEnabled();
     expect(screen.queryByTestId('wa-account-add-groups')).toBeNull();
-    await waitFor(() => expect(warn).toHaveBeenCalledWith('crm-app/WhatsAppAccounts', 'engines', expect.anything()));
+    await waitFor(() =>
+      expect(warn).toHaveBeenCalledWith('crm-app/WhatsAppAccounts', 'engines', expect.anything()),
+    );
   });
 
   it('marks an account linked on the groups engine', async () => {

@@ -49,7 +49,11 @@ export function AccountRow({ account, wa, onLogout }: Readonly<Props>) {
             <Text fontWeight="700">{label}</Text>
             <ToneChip label={t(view.labelKey)} tone={view.tone} testID={`${id}-status`} />
             {waOnGroupsEngine(account) ? (
-              <ToneChip label={t('crmWaGen.accounts.engineGroups')} tone="default" testID={`${id}-engine`} />
+              <ToneChip
+                label={t('crmWaGen.accounts.engineGroups')}
+                tone="default"
+                testID={`${id}-engine`}
+              />
             ) : null}
           </XStack>
           <Text color={account.last_error ? '$danger' : '$muted'} fontSize="$2">

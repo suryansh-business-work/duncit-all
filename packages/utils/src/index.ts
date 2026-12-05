@@ -3103,6 +3103,7 @@ export {
 // CRM › Tools › WhatsApp Lead Generator: connection and extraction (CRM portal + Duncit CRM app).
 export {
   WA_EXTRACTION_POLL_MS,
+  WA_GROUPS_ENGINE,
   WA_MAX_ERROR_RESTARTS,
   WA_POLL_MS,
   WA_STUCK_RESTART_MS,
@@ -3114,6 +3115,8 @@ export {
   waConnectionStatusView,
   waExtractionPercent,
   waExtractionView,
+  waGroupsEngineReady,
+  waOnGroupsEngine,
   waShouldRetryError,
   type WaAccountOption,
   type WaAccountStart,

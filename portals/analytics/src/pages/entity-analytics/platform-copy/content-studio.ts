@@ -60,6 +60,8 @@ export const CONTENT_STUDIO_COPY: PageCopy = {
       BACKGROUND: 'analytics.slice.cstBackground',
       PHOTO: 'analytics.slice.cstPhoto',
       STICKER: 'analytics.slice.cstSticker',
+      VIDEO: 'analytics.slice.cstVideo',
+      AUDIO: 'analytics.slice.cstAudio',
     },
     cst_promos_by_status: {
       PLANNED: 'analytics.slice.cstPlanned',

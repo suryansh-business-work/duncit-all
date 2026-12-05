@@ -3571,6 +3571,8 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
       cstBackground: 'Backgrounds',
       cstPhoto: 'Photos',
       cstSticker: 'Stickers',
+      cstVideo: 'Videos',
+      cstAudio: 'Sounds',
       cstPlanned: 'Planned',
       cstBannerReady: 'Banner ready',
       cstScheduled: 'Scheduled',

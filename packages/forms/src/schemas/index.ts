@@ -869,3 +869,12 @@ export {
   type LiveLinkUnlockValues,
   type LiveLinkValues,
 } from './live-dashboard-link';
+// CRM › Leads › Settings › Lead Stages: a lead type's pipeline and the AI goal box (CRM portal + Duncit CRM app).
+export {
+  crmLeadStagesDefaults,
+  makeCrmLeadStagesSchema,
+  makeCrmStageGoalSchema,
+  makeCrmStageSchema,
+  toSaveCrmLeadStagesInput,
+  type CrmLeadStagesValues,
+} from './crm-lead-stages';

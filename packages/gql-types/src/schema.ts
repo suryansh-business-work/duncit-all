@@ -14374,6 +14374,111 @@ export type CrmLeadFilter = {
   super_category_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
+export type CrmLeadFunnel = {
+  __typename?: 'CrmLeadFunnel';
+  /** The step with the lowest conversion among those with at least 5 leads arriving. */
+  bottleneck?: Maybe<Scalars['String']['output']>;
+  by_type: Array<CrmLeadFunnelTypeSummary>;
+  entity_type?: Maybe<CrmEntityType>;
+  generated_at: Scalars['String']['output'];
+  lost: Array<CrmLeadFunnelLost>;
+  stages: Array<CrmLeadFunnelStage>;
+  totals: CrmLeadFunnelTotals;
+  /** True when a lead type had more leads than one funnel reads. */
+  truncated: Scalars['Boolean']['output'];
+};
+
+export type CrmLeadFunnelAction = {
+  __typename?: 'CrmLeadFunnelAction';
+  detail: Scalars['String']['output'];
+  priority: CrmLeadFunnelActionPriority;
+  stage?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+};
+
+export type CrmLeadFunnelActionPriority =
+  | 'HIGH'
+  | 'LOW'
+  | 'MEDIUM';
+
+export type CrmLeadFunnelInput = {
+  assigned_user_id?: InputMaybe<Scalars['ID']['input']>;
+  city?: InputMaybe<Scalars['String']['input']>;
+  /** Leave out for every lead type folded into one funnel. */
+  entity_type?: InputMaybe<CrmEntityType>;
+  /** Leads created on or after this day, yyyy-MM-dd in the admin's time zone. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  lead_source?: InputMaybe<Scalars['String']['input']>;
+  /** Leads created on or before this day, yyyy-MM-dd. */
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CrmLeadFunnelInsight = {
+  __typename?: 'CrmLeadFunnelInsight';
+  actions: Array<CrmLeadFunnelAction>;
+  bottleneck?: Maybe<Scalars['String']['output']>;
+  generated_at: Scalars['String']['output'];
+  risks: Array<Scalars['String']['output']>;
+  summary: Scalars['String']['output'];
+};
+
+export type CrmLeadFunnelLost = {
+  __typename?: 'CrmLeadFunnelLost';
+  count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  tone: CrmLeadStageTone;
+};
+
+export type CrmLeadFunnelStage = {
+  __typename?: 'CrmLeadFunnelStage';
+  avg_days_in_stage?: Maybe<Scalars['Float']['output']>;
+  conversion_from_previous?: Maybe<Scalars['Float']['output']>;
+  conversion_from_top?: Maybe<Scalars['Float']['output']>;
+  /** Leads in this stage now. */
+  current: Scalars['Int']['output'];
+  drop_off: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  /** Lost leads whose last open stage was this one. */
+  lost_here: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  outcome: CrmLeadStageOutcome;
+  phase: CrmLeadStagePhase;
+  probability: Scalars['Int']['output'];
+  /** Leads that got at least this far. */
+  reached: Scalars['Int']['output'];
+  /** Leads in this stage longer than target_days. */
+  stale: Scalars['Int']['output'];
+  target_days?: Maybe<Scalars['Int']['output']>;
+  tone: CrmLeadStageTone;
+};
+
+export type CrmLeadFunnelTotals = {
+  __typename?: 'CrmLeadFunnelTotals';
+  avg_days_to_win?: Maybe<Scalars['Float']['output']>;
+  conversion_rate?: Maybe<Scalars['Float']['output']>;
+  /** Sum of the win chance of every open lead. */
+  expected_wins: Scalars['Float']['output'];
+  leads: Scalars['Int']['output'];
+  lost: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+  stale: Scalars['Int']['output'];
+  /** Leads whose status is no longer one of the stages. */
+  unstaged: Scalars['Int']['output'];
+  win_rate?: Maybe<Scalars['Float']['output']>;
+  won: Scalars['Int']['output'];
+};
+
+export type CrmLeadFunnelTypeSummary = {
+  __typename?: 'CrmLeadFunnelTypeSummary';
+  conversion_rate?: Maybe<Scalars['Float']['output']>;
+  entity_type: CrmEntityType;
+  leads: Scalars['Int']['output'];
+  lost: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+  truncated: Scalars['Boolean']['output'];
+  won: Scalars['Int']['output'];
+};
+
 /** A logo or image uploaded to a CRM lead (any of the five lead kinds). */
 export type CrmLeadMedia = {
   __typename?: 'CrmLeadMedia';
@@ -15028,6 +15133,89 @@ export type CrmLeadSourceKind =
   | 'INSTAGRAM'
   | 'WEB';
 
+/** One stage of a lead type's pipeline. A lead's lead_status holds the stage's name. */
+export type CrmLeadStage = {
+  __typename?: 'CrmLeadStage';
+  description: Scalars['String']['output'];
+  entity_type: CrmEntityType;
+  /** What has to be true before a lead moves on — for the team and for the AI. */
+  exit_criteria: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** Leads in this stage now. */
+  lead_count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  outcome: CrmLeadStageOutcome;
+  phase: CrmLeadStagePhase;
+  /** Chance (0-100) that a lead in this stage is won; WON is 100 and LOST 0. */
+  probability: Scalars['Int']['output'];
+  sort_order: Scalars['Int']['output'];
+  /** Days a lead may stay before it counts as stale; null for no limit. */
+  target_days?: Maybe<Scalars['Int']['output']>;
+  tone: CrmLeadStageTone;
+};
+
+/** A suggested stage; id is set when it keeps an existing stage. */
+export type CrmLeadStageDraft = {
+  __typename?: 'CrmLeadStageDraft';
+  description: Scalars['String']['output'];
+  exit_criteria: Scalars['String']['output'];
+  id?: Maybe<Scalars['ID']['output']>;
+  name: Scalars['String']['output'];
+  outcome: CrmLeadStageOutcome;
+  phase: CrmLeadStagePhase;
+  probability: Scalars['Int']['output'];
+  target_days?: Maybe<Scalars['Int']['output']>;
+  tone: CrmLeadStageTone;
+};
+
+export type CrmLeadStageInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  exit_criteria?: InputMaybe<Scalars['String']['input']>;
+  /** Leave out for a new stage. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  name: Scalars['String']['input'];
+  outcome: CrmLeadStageOutcome;
+  phase: CrmLeadStagePhase;
+  probability?: InputMaybe<Scalars['Int']['input']>;
+  target_days?: InputMaybe<Scalars['Int']['input']>;
+  tone: CrmLeadStageTone;
+};
+
+/** OPEN stages are worked; the single WON stage is the goal; LOST stages close a lead without a win. */
+export type CrmLeadStageOutcome =
+  | 'LOST'
+  | 'OPEN'
+  | 'WON';
+
+/** The half of the funnel a stage is drawn in. */
+export type CrmLeadStagePhase =
+  | 'MARKETING'
+  | 'SALES';
+
+export type CrmLeadStageReassignInput = {
+  /** A removed stage's name. */
+  from: Scalars['String']['input'];
+  /** The stage (in the new list) its leads move to. */
+  to: Scalars['String']['input'];
+};
+
+export type CrmLeadStageSuggestion = {
+  __typename?: 'CrmLeadStageSuggestion';
+  reason: Scalars['String']['output'];
+  stages: Array<CrmLeadStageDraft>;
+};
+
+/** Design-system colour a stage is drawn in. */
+export type CrmLeadStageTone =
+  | 'ACCENT'
+  | 'ERROR'
+  | 'INFO'
+  | 'NEUTRAL'
+  | 'PRIMARY'
+  | 'SECONDARY'
+  | 'SUCCESS'
+  | 'WARNING';
+
 /** A lead offered for moving: enough to pick it, and no contact details. */
 export type CrmLeadToMove = {
   __typename?: 'CrmLeadToMove';
@@ -15112,9 +15300,13 @@ export type CrmOptionGroup = {
   audience_sizes: Array<Scalars['String']['output']>;
   booking_notices: Array<Scalars['String']['output']>;
   collaboration_types: Array<Scalars['String']['output']>;
+  community_lead_statuses: Array<Scalars['String']['output']>;
   community_platforms: Array<Scalars['String']['output']>;
   community_types: Array<Scalars['String']['output']>;
+  creator_lead_statuses: Array<Scalars['String']['output']>;
   creator_platforms: Array<Scalars['String']['output']>;
+  /** Each lead type's stages in funnel order (CRM › Leads › Settings › Lead Stages). */
+  ecomm_lead_statuses: Array<Scalars['String']['output']>;
   frequencies: Array<Scalars['String']['output']>;
   host_intent_scores: Array<Scalars['String']['output']>;
   host_interests: Array<Scalars['String']['output']>;
@@ -27563,6 +27755,8 @@ export type Mutation = {
    * @deprecated Use askCrmLeadAi, which keeps the conversation and works for every lead kind.
    */
   crmLeadAiChat: Scalars['String']['output'];
+  /** AI reading of the funnel: summary, bottleneck and next actions. Nothing is changed. */
+  crmLeadFunnelInsights: CrmLeadFunnelInsight;
   /** Discover up to `limit` pages from the lead's website and save them. */
   crmScrapeWebsitePages: CrmWebsiteScrapeResult;
   /** Check one address now. */
@@ -29265,6 +29459,8 @@ export type Mutation = {
   saveCrmLeadCandidates: CrmLeadCandidateSaveReport;
   /** Create or replace a lead type's draft scoring model. A draft may total under 100% but never over. Pass the revision you loaded to avoid overwriting someone else's save. */
   saveCrmLeadQualityDraft: CrmLeadQualityConfig;
+  /** Replaces a lead type's stage list; leads of renamed stages follow, leads of removed stages move as reassign says. */
+  saveCrmLeadStages: Array<CrmLeadStage>;
   /**
    * Store the caller's arrangement of one dashboard, replacing any previous
    * one. Positions only — widget ids the running build does not define are
@@ -30043,6 +30239,8 @@ export type Mutation = {
    */
   subscribeMembershipNews: MembershipNewsSubscriber;
   subscribeNewsletter: NewsletterSubscribeResult;
+  /** AI-suggested stage list for a lead type. Nothing is saved; review it and save with saveCrmLeadStages. */
+  suggestCrmLeadStages: CrmLeadStageSuggestion;
   /** Ask the AI for a draft direct message, by the chat history or by a prompt, in a language you pick or the person's own (the default). Nothing is sent: the person edits it and presses Send. */
   suggestSocialMessage: SocialReplySuggestion;
   /** Ask Claude for a draft reply. Nothing is sent: the person edits it and presses Send. */
@@ -32734,6 +32932,11 @@ export type MutationCrmLeadAiChatArgs = {
   entity: CrmAiEntity;
   lead_id: Scalars['ID']['input'];
   messages: Array<CrmChatMessageInput>;
+};
+
+
+export type MutationCrmLeadFunnelInsightsArgs = {
+  input?: InputMaybe<CrmLeadFunnelInput>;
 };
 
 
@@ -36585,6 +36788,11 @@ export type MutationSaveCrmLeadQualityDraftArgs = {
 };
 
 
+export type MutationSaveCrmLeadStagesArgs = {
+  input: SaveCrmLeadStagesInput;
+};
+
+
 export type MutationSaveDashboardLayoutArgs = {
   dashboard_id: Scalars['ID']['input'];
   items: Array<DashboardLayoutItemInput>;
@@ -38597,6 +38805,12 @@ export type MutationSubscribeLocationLaunchArgs = {
 
 export type MutationSubscribeNewsletterArgs = {
   input: SubscribeNewsletterInput;
+};
+
+
+export type MutationSuggestCrmLeadStagesArgs = {
+  entity_type: CrmEntityType;
+  goal?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -49760,6 +49974,8 @@ export type Query = {
   crmLeadDiscoveryJobs: Array<CrmLeadDiscoveryJob>;
   /** Which of these phone numbers, emails or website already belong to a lead of any kind (the lead forms' live duplicate check). */
   crmLeadDuplicates: Array<CrmLeadDuplicateMatch>;
+  /** The CRM Leads Funnel: how far leads get through the stages, where they stall and where they are lost. */
+  crmLeadFunnel: CrmLeadFunnel;
   /** Every logo and image of one lead: logos first, each kind in its upload order. */
   crmLeadMedia: Array<CrmLeadMedia>;
   /** One lead's score, criterion-wise breakdown, evidence with sources and the configuration it was scored with. */
@@ -49774,6 +49990,8 @@ export type Query = {
   crmLeadQualitySettingsHistory: Array<CrmLeadQualityEvent>;
   /** Every version of a lead type's scoring model, newest first. */
   crmLeadQualityVersions: Array<CrmLeadQualityConfig>;
+  /** A lead type's stages in funnel order, with how many leads sit in each. */
+  crmLeadStages: Array<CrmLeadStage>;
   /** The leads of one type to pick from in Move leads: search (name, city, phone, email), sort, filter and page like the CRM listings. */
   crmLeadsToMove: CrmLeadsToMovePage;
   crmManagedOptions: Array<CrmManagedOption>;
@@ -54036,6 +54254,11 @@ export type QueryCrmLeadDuplicatesArgs = {
 };
 
 
+export type QueryCrmLeadFunnelArgs = {
+  input?: InputMaybe<CrmLeadFunnelInput>;
+};
+
+
 export type QueryCrmLeadMediaArgs = {
   entity_type: CrmEntityType;
   lead_id: Scalars['ID']['input'];
@@ -54073,6 +54296,11 @@ export type QueryCrmLeadQualitySettingsHistoryArgs = {
 
 export type QueryCrmLeadQualityVersionsArgs = {
   lead_type: CrmEntityType;
+};
+
+
+export type QueryCrmLeadStagesArgs = {
+  entity_type: CrmEntityType;
 };
 
 
@@ -61867,6 +62095,13 @@ export type SaveAutomationFlowInput = {
   id?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
   nodes: Array<AutomationNodeInput>;
+};
+
+export type SaveCrmLeadStagesInput = {
+  entity_type: CrmEntityType;
+  reassign?: InputMaybe<Array<CrmLeadStageReassignInput>>;
+  /** The whole list in funnel order; a stage left out is removed. */
+  stages: Array<CrmLeadStageInput>;
 };
 
 export type SaveGrievanceOfficerInput = {

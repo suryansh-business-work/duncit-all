@@ -29,6 +29,7 @@ import DescriptionIcon from '@mui/icons-material/Description';
 import DnsIcon from '@mui/icons-material/Dns';
 import DoneAllIcon from '@mui/icons-material/DoneAll';
 import FilterListIcon from '@mui/icons-material/FilterList';
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import StorageIcon from '@mui/icons-material/Storage';
 import EmailIcon from '@mui/icons-material/Email';
 import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
@@ -130,6 +131,8 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   expenses: RequestQuoteIcon,
   feedback: StarRateIcon,
   filterList: FilterListIcon,
+  // CRM › Leads › CRM Leads Funnel.
+  funnel: FilterAltIcon,
   flag: FlagIcon,
   forum: ForumIcon,
   groups: GroupsIcon,

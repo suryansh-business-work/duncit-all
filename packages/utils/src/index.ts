@@ -3510,3 +3510,28 @@ export {
   visibleSupportSections,
   type SupportFlagKey,
 } from './support-flags';
+// CRM › Leads › CRM Leads Funnel + Settings › Lead Stages (CRM portal + Duncit CRM app).
+export {
+  CRM_FUNNEL_MIN_WIDTH,
+  CRM_STAGE_ISSUE_KEYS,
+  CRM_STAGE_LIMITS,
+  CRM_STAGE_OUTCOMES,
+  CRM_STAGE_PHASES,
+  CRM_STAGE_TONES,
+  crmBlankStage,
+  crmFunnelPercent,
+  crmFunnelPhaseGroups,
+  crmFunnelSteps,
+  crmFunnelWidths,
+  crmInsertOpenStage,
+  crmMoveStage,
+  crmStagesNeedingReassign,
+  crmStagesToDrafts,
+  type CrmFunnelPhaseGroup,
+  type CrmFunnelStepLike,
+  type CrmSavedStageLike,
+  type CrmStageDraft,
+  type CrmStageOutcome,
+  type CrmStagePhase,
+  type CrmStageTone,
+} from './crm-lead-funnel';

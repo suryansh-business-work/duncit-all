@@ -1458,6 +1458,25 @@ toMoveLeadsInput({ from: 'VENUE_LEAD', to: 'HOST_LEAD', reason: ' ' }, ['a']);
 // { from: 'VENUE_LEAD', to: 'HOST_LEAD', lead_ids: ['a'], reason: null }
 ```
 
+### CRM Lead Stages — `crm-lead-stages`
+
+CRM › Leads › Settings › Lead Stages, in the CRM portal and the Duncit CRM app: one lead type's whole
+pipeline, with the rules the server's `saveCrmLeadStages` applies — `CRM_STAGE_LIMITS.minStages` to
+`maxStages` stages, names unique in any case or spacing, at least one open stage, exactly one Won stage,
+Won and Lost after every open stage, a whole win chance 0–100 and whole days in stage 1–`maxTargetDays` or
+blank. `reassign` holds where the leads of each removed stage go (a removed stage's name → a stage in the
+list). `toSaveCrmLeadStagesInput(entity_type, values)` trims the text, drops the chance, days and
+Marketing half from Won and Lost stages, and leaves out a move with no stage picked.
+`makeCrmStageGoalSchema(t)` is the optional goal of the "Suggest with AI" box (at most `CRM_STAGE_LIMITS.goal`).
+
+```ts
+import { crmLeadStagesDefaults, makeCrmLeadStagesSchema, toSaveCrmLeadStagesInput } from '@duncit/forms/schemas';
+import { crmStagesToDrafts } from '@duncit/utils';
+
+const form = useForm({ resolver: zodResolver(makeCrmLeadStagesSchema(t)), defaultValues: crmLeadStagesDefaults(crmStagesToDrafts(saved)) });
+// on submit: saveCrmLeadStages({ input: toSaveCrmLeadStagesInput('HOST_LEAD', values) })
+```
+
 ### CRM settings — `lead-quality-config`, `lead-quality-issues`, `dynamic-field`
 
 `leadQualityEditor(rules)` binds the Lead Quality Score form (Zod schema, conversions to and from

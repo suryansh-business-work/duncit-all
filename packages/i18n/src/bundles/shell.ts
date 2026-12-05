@@ -1388,6 +1388,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       leadQualityAnalytics: 'Quality Analytics',
       leadsSettings: 'Settings',
       leadQualityScore: 'Lead Quality Score',
+      leadsFunnel: 'CRM Leads Funnel',
+      leadStages: 'Lead Stages',
       whatsappLeads: 'WhatsApp Leads',
       whatsappLogs: 'WhatsApp Logs',
       withdrawal: 'Withdrawal',

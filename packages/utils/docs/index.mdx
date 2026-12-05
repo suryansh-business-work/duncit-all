@@ -5544,6 +5544,38 @@ Web recorder, mic and bar: `useDictation` + `DictationMicButton` + `DictationBar
 `useAskDuncitVoice` (expo-speech-recognition, expo-audio where there is no recognizer) + `AskMicButton` +
 `AskDictationBar` (Tamagui).
 
+## CRM Leads Funnel and Lead Stages — `crm-lead-funnel`
+
+CRM › Leads › CRM Leads Funnel and CRM › Leads › Settings › Lead Stages, drawn by the CRM portal (MUI) and
+the Duncit CRM app (Tamagui) from the same rules. The limits and vocabularies mirror the server's
+`leadStage.rules.ts`; change both together.
+
+```ts
+import { crmFunnelPhaseGroups, crmFunnelWidths, crmInsertOpenStage, crmBlankStage, crmStagesNeedingReassign } from '@duncit/utils';
+
+crmFunnelWidths([{ reached: 100, phase: 'MARKETING' }, { reached: 50, phase: 'SALES' }]); // [100, 67]
+crmFunnelPhaseGroups(stages); // [{ phase: 'MARKETING', from: 0, to: 1 }, { phase: 'SALES', from: 2, to: 5 }]
+crmInsertOpenStage(draft, crmBlankStage()); // added after the last open stage, so Won and Lost stay last
+crmStagesNeedingReassign(saved, draft); // removed stages that still hold leads: ask where they go
+```
+
+| Export | Shape | What it is |
+| --- | --- | --- |
+| `CRM_STAGE_TONES` / `CRM_STAGE_PHASES` / `CRM_STAGE_OUTCOMES` | `readonly string[]` | A stage's design-system tone, funnel half and outcome (OPEN, WON, LOST). |
+| `CRM_STAGE_LIMITS` | object | Stages per list, text lengths, most days in stage, AI goal length — the server's own. |
+| `crmFunnelWidths` | `(steps) => number[]` | Each step's width as a % of the top: in proportion to the leads that reached it, never wider than the step above, never under `CRM_FUNNEL_MIN_WIDTH`; an even taper with no leads. |
+| `crmFunnelSteps` | `(steps) => (step & { width })[]` | The same widths, each attached to its step, so a chart maps one list instead of looking a width up by position. |
+| `crmFunnelPhaseGroups` | `(steps) => { phase, from, to }[]` | The Marketing / Sales brackets beside the funnel. |
+| `crmFunnelPercent` | `(rate) => number \| null` | A 0..1 rate as a whole %, or null when nothing was divided (show "Not enough data", never 0). |
+| `crmBlankStage` | `(outcome?) => CrmStageDraft` | A new editor row: open at 50% and 7 days, Won green, Lost red. |
+| `crmInsertOpenStage` / `crmMoveStage` | list helpers | Add an open stage before Won and Lost; move a row up or down. |
+| `crmStagesNeedingReassign` | `(saved, draft) => saved[]` | Saved stages the draft removes while leads sit in them. |
+| `CRM_STAGE_ISSUE_KEYS` | `Record<code, key>` | The copy key for each issue code a refused save answers with. |
+| `crmStagesToDrafts` | `(stages) => CrmStageDraft[]` | Saved stages as editor rows. |
+
+Form: `makeCrmLeadStagesSchema` of `@duncit/forms/schemas`. Copy: the `crmFunnel.*` bundle of `@duncit/i18n`.
+Server: `server/src/modules/crm/leadStage`. MCP: `crm_crm_lead_funnel`, `crm_save_crm_lead_stages` and the rest of the CRM connector.
+
 ## AI usage limits — `ai-limits`
 
 Every person, channel (mWeb, native, portals) and app has an AI allowance per period, set in the AI portal's

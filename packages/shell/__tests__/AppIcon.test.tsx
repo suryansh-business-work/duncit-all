@@ -20,6 +20,11 @@ describe('AppIcon', () => {
     expect(screen.getByTestId(testId)).toBeInTheDocument();
   });
 
+  it('draws a funnel for CRM Leads Funnel', () => {
+    render(<AppIcon name="funnel" />);
+    expect(screen.getByTestId('FilterAltIcon')).toBeInTheDocument();
+  });
+
   it('falls back to the neutral glyph for an unknown name', () => {
     render(<AppIcon name="totally-unknown" />);
     expect(screen.getByTestId('WidgetsIcon')).toBeInTheDocument();

@@ -696,6 +696,19 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       decrease: 'Decrease {name}',
       increase: 'Increase {name}',
     },
+    // CRM Leads Funnel and Lead Stages: the phone's own words; the rest is the portal's copy (crmFunnel).
+    funnel: {
+      filtersOn: {
+        one: 'Filters, {count} on',
+        other: 'Filters, {count} on',
+      },
+    },
+    leadStages: {
+      tapToEdit: 'Tap a stage to edit it.',
+      chance: '{value}% win chance',
+      noLimit: 'No day limit',
+      saveHint: 'Done puts the stage back in the list. Nothing is saved until you save the stages.',
+    },
     // WhatsApp: the phone's own words; the rest of these screens is the portal's copy (crmWa, crmWaGen, crmWaLeads).
     wa: {
       select: 'Select {name}',

@@ -16,6 +16,7 @@ import MediaPickerField from '../../components/MediaPickerField';
 import { BRANDING, UPDATE_BRANDING, toIconLayoutInput } from '../branding-page/queries';
 import { useTranslation } from '@duncit/shell';
 import AllVibeIconLayout, { DEFAULT_LAYOUT, type Layout } from './AllVibeIconLayout';
+import IconContrastPanel from './icon-contrast/IconContrastPanel';
 
 /**
  * "All" vibe-tab icon — the icon shown on the synthetic "All" tab that leads the
@@ -119,6 +120,8 @@ export default function AllVibeIconCard() {
         accept="image/png,image/webp"
         helperText={t('admin.categories.darkIconHint')}
       />
+
+      <IconContrastPanel light={value} dark={dark} />
 
       <AllVibeIconLayout layout={layout} onChange={setLayout} />
 

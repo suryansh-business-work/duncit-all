@@ -39,7 +39,7 @@ describe('pathForTab', () => {
     expect(pathForTab(tab)).toBe('/whatsapp/openwa');
   });
 
-  it.each(['dashboard', 'activity', 'campaigns', 'templates', 'automation', 'logs', 'settings'])(
+  it.each(['dashboard', 'activity', 'campaigns', 'templates', 'automation', 'logs', 'delivery', 'webhooks', 'diagnostics', 'settings'])(
     'sends the AiSensy tab %s to AiSensy',
     (tab) => {
       expect(pathForTab(tab)).toBe('/whatsapp/aisensy');

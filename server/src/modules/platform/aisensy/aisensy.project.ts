@@ -250,6 +250,10 @@ export interface AisensyTemplate {
   buttons: string[];
   /** The interactive buttons in full — the only place a dynamic link shows up. */
   cta_buttons: AisensyTemplateButton[];
+  /** Meta's reason for a REJECTED template, as AiSensy relays it. Empty otherwise. */
+  rejected_reason: string;
+  /** Meta's quality rating for the template (GREEN / YELLOW / RED / UNKNOWN), when AiSensy relays it. */
+  quality: string;
 }
 
 const str = (row: Record<string, any>, ...keys: string[]) => {
@@ -384,23 +388,62 @@ function ctaButtons(row: Record<string, any>): AisensyTemplateButton[] {
  * templates against a 100 ceiling, so this stops silently truncating the moment
  * the missing scenarios get their campaigns.
  */
-async function listAll(
-  page: (skip: number) => Promise<unknown>,
-  keyOf: (row: Record<string, any>) => string
-): Promise<Record<string, any>[]> {
-  const rows: Record<string, any>[] = [];
+/** Where the next page starts: AiSensy's own cursor when it gave one, else an offset. */
+export interface PageCursor {
+  skip: number;
+  /** 1-based page number for the same offset — sent beside `skip` for an endpoint that reads that instead. */
+  page: number;
+  after: string;
+}
+
+/** Every row a walk could read, and whether AiSensy stopped it short. */
+export interface ListResult {
+  rows: Record<string, unknown>[];
+  /**
+   * True when a full page came back holding nothing new and no cursor: the
+   * endpoint ignored every way of asking for the next page, so rows past the
+   * first page exist but cannot be read. Said out loud rather than returned as
+   * a silently short list.
+   */
+  truncated: boolean;
+}
+
+/** AiSensy's cursor for the next page, when its answer carries one (`paging.cursors.after`). */
+export function nextCursorOf(payload: unknown): string {
+  const paging = (payload as { paging?: { cursors?: { after?: unknown }; next?: unknown } } | null)?.paging;
+  const after = paging?.cursors?.after;
+  return typeof after === 'string' ? after.trim() : '';
+}
+
+export async function listAllDetailed(
+  page: (cursor: PageCursor) => Promise<unknown>,
+  keyOf: (row: Record<string, unknown>) => string
+): Promise<ListResult> {
+  const rows: Record<string, unknown>[] = [];
   const seen = new Set<string>();
+  let after = '';
   for (let index = 0; index < MAX_PAGES; index += 1) {
-    // Sequential on purpose: the next skip is only worth asking for once this
-    // page came back short-or-not, and AiSensy rate-limits the project API.
+    // Sequential on purpose: the next page is only worth asking for once this
+    // one came back full, and AiSensy rate-limits the project API.
     // eslint-disable-next-line no-await-in-loop
-    const batch = toArray(await page(index * PAGE_SIZE));
+    const payload = await page({ skip: rows.length, page: index + 1, after });
+    const batch = toArray(payload);
     const fresh = batch.filter((row) => !seen.has(keyOf(row)));
     for (const row of fresh) seen.add(keyOf(row));
     rows.push(...fresh);
-    if (batch.length < PAGE_SIZE || fresh.length === 0) break;
+    const next = nextCursorOf(payload);
+    if (batch.length < PAGE_SIZE) return { rows, truncated: false };
+    if (fresh.length === 0) return { rows, truncated: !next || next === after };
+    after = next && next !== after ? next : '';
   }
-  return rows;
+  return { rows, truncated: true };
+}
+
+async function listAll(
+  page: (cursor: PageCursor) => Promise<unknown>,
+  keyOf: (row: Record<string, any>) => string,
+): Promise<Record<string, any>[]> {
+  return (await listAllDetailed(page, keyOf)).rows;
 }
 
 const PLACEHOLDER = /\{\{\d+\}\}/;
@@ -529,7 +572,7 @@ function paramCount(body: string): number {
 /** The project's campaigns, as AiSensy has them right now. */
 export async function listCampaigns(account?: AisensyAccountKey): Promise<AisensyCampaign[]> {
   const rows = await listAll(
-    (skip) => projectRequest(CAMPAIGNS_PATH, { skip, limit: PAGE_SIZE, campaignType: 'ALL' }, undefined, account),
+    ({ skip }) => projectRequest(CAMPAIGNS_PATH, { skip, limit: PAGE_SIZE, campaignType: 'ALL' }, undefined, account),
     (row) => str(row, '_id', 'id') || str(row, 'name', 'campaignName')
   );
   return rows.map((row) => ({
@@ -544,41 +587,57 @@ export async function listCampaigns(account?: AisensyAccountKey): Promise<Aisens
   }));
 }
 
-/** The project's WhatsApp message templates. */
-export async function listTemplates(account?: AisensyAccountKey): Promise<AisensyTemplate[]> {
-  const rows = await listAll(
-    (skip) => projectRequest(`${TEMPLATES_PATH}?limit=${PAGE_SIZE}&skip=${skip}`, undefined, undefined, account),
+/** One page of templates: `skip` and `page` for an offset, `after` when AiSensy handed over a cursor. */
+export function templatesPagePath(cursor: PageCursor): string {
+  const params = new URLSearchParams({ limit: String(PAGE_SIZE), skip: String(cursor.skip), page: String(cursor.page) });
+  if (cursor.after) params.set('after', cursor.after);
+  return `${TEMPLATES_PATH}?${params.toString()}`;
+}
+
+/** Every template AiSensy would hand over, and whether it stopped short (see {@link ListResult}). */
+export async function listTemplatesDetailed(account?: AisensyAccountKey): Promise<{ templates: AisensyTemplate[]; truncated: boolean }> {
+  const { rows, truncated } = await listAllDetailed(
+    (cursor) => projectRequest(templatesPagePath(cursor), undefined, undefined, account),
     // The same template exists once per language, so the name alone is not a row.
     (row) =>
       str(row, '_id', 'id') ||
       `${str(row, 'name', 'templateName', 'elementName')}:${str(row, 'language', 'languageCode', 'language_code')}`
   );
-  return rows.map((row) => {
-    const body = bodyText(row);
-    // The body's own {{n}} wins over AiSensy's declared `total_parameters`:
-    // that number counts the parameters in its `text`, and its `text` embeds
-    // the buttons — so on a template whose link carries a {{n}} the declared
-    // number is one more than `templateParams` may hold. The declared number is
-    // the fallback for a row whose body could not be read.
-    const declared = Number(row.total_parameters);
-    const fromBody = paramCount(body);
-    const declaredCount = Number.isInteger(declared) && declared > 0 ? declared : 0;
-    const header = headerOf(row);
-    const cta_buttons = ctaButtons(row);
-    const quickReplies = arrayOf(row.quick_replies).map(trimmed).filter(Boolean);
-    return {
-      id: str(row, '_id', 'id'),
-      name: str(row, 'name', 'templateName', 'elementName'),
-      status: str(row, 'status'),
-      category: str(row, 'category'),
-      language: str(row, 'language', 'languageCode', 'language_code'),
-      body,
-      param_count: fromBody > 0 ? fromBody : declaredCount,
-      ...header,
-      needs_media: needsMedia(header.header_format),
-      footer: trimmed(componentOf(row, 'FOOTER')?.text) || trimmed(row.footerText),
-      buttons: [...cta_buttons.map((button) => button.text), ...quickReplies].filter(Boolean),
-      cta_buttons,
-    };
-  });
+  return { templates: rows.map(toTemplate), truncated };
+}
+
+/** The project's WhatsApp message templates. */
+export async function listTemplates(account?: AisensyAccountKey): Promise<AisensyTemplate[]> {
+  return (await listTemplatesDetailed(account)).templates;
+}
+
+function toTemplate(row: Record<string, any>): AisensyTemplate {
+  const body = bodyText(row);
+  // The body's own {{n}} wins over AiSensy's declared `total_parameters`:
+  // that number counts the parameters in its `text`, and its `text` embeds
+  // the buttons — so on a template whose link carries a {{n}} the declared
+  // number is one more than `templateParams` may hold. The declared number is
+  // the fallback for a row whose body could not be read.
+  const declared = Number(row.total_parameters);
+  const fromBody = paramCount(body);
+  const declaredCount = Number.isInteger(declared) && declared > 0 ? declared : 0;
+  const header = headerOf(row);
+  const cta_buttons = ctaButtons(row);
+  const quickReplies = arrayOf(row.quick_replies).map(trimmed).filter(Boolean);
+  return {
+    id: str(row, '_id', 'id'),
+    name: str(row, 'name', 'templateName', 'elementName'),
+    status: str(row, 'status'),
+    category: str(row, 'category'),
+    language: str(row, 'language', 'languageCode', 'language_code'),
+    body,
+    param_count: fromBody > 0 ? fromBody : declaredCount,
+    ...header,
+    needs_media: needsMedia(header.header_format),
+    footer: trimmed(componentOf(row, 'FOOTER')?.text) || trimmed(row.footerText),
+    buttons: [...cta_buttons.map((button) => button.text), ...quickReplies].filter(Boolean),
+    cta_buttons,
+    rejected_reason: str(row, 'rejected_reason', 'rejectedReason', 'rejection_reason'),
+    quality: str(row, 'quality_score', 'qualityScore', 'quality_rating', 'quality'),
+  };
 }

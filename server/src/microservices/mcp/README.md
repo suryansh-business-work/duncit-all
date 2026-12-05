@@ -638,6 +638,34 @@ Communications managers may run groups too (the Communications portal has the sa
 
 CRM calls (Communications › Calls) come from the `crmCallConsoleTypeDefs` module: `crmCallLogsTable` pages every CRM call with its carrier (TWILIO or VOBIZ; older logs read as Twilio), status, cost, billed seconds, hangup cause and signed recording link, optionally narrowed to one carrier; `crmCallStats` totals calls, answers, talk time and billed cost per carrier and averages the real-time AI agent's latency (speech-to-text, model first word, voice first sound, end-to-end and p95) over 1 to 366 days; `crmCallEvents` and `crmCallEventsTable` read each call's timeline (placed, status, webhook, stream, AI turn, recording, cost, control, error); `vobizAccount` and `vobizCallRecords` read the Vobiz balance, price tier and call records live from Vobiz and spend nothing; `refreshCrmCallCost` (a write) re-reads one Vobiz call's cost. Read by SUPER_ADMIN, COMMUNICATIONS_MANAGER and CRM_MANAGER, checked by the resolvers themselves.
 
+### AiSensy delivery tracking (`tools/aisensy/`, `communications` category)
+
+24 curated `aisensy_*` tools, listed on the gateway and the `communications` connector. Each one calls the GraphQL resolver in `modules/platform/whatsapp/delivery`, so the resolver's role check is the one that applies:
+
+- **Readers.** SUPER_ADMIN, TECH_MANAGER, COMMUNICATIONS_MANAGER and the logs reader role (`AISENSY_LOG_READERS`).
+- **Catalogue tools.** Template and campaign tools are also open to the WhatsApp campaign roles.
+
+The state of a message is one of CREATED, QUEUED, SUBMITTED, SENT, DELIVERED, READ, REPLIED, FAILED, REJECTED, SKIPPED, EXPIRED or UNKNOWN, and comes with a `verification`:
+
+- **PROVIDER_CONFIRMED.** WhatsApp reported the state.
+- **SUBMITTED_ONLY.** AiSensy accepted the message and nothing more is known.
+- **NOT_SENT.** The message never reached the provider.
+
+AiSensy's own `message_status: SENT` only means AiSensy took the message. It is never read as delivered.
+
+| Group | Tools |
+| --- | --- |
+| Templates and campaigns | `aisensy_list_all_templates`, `aisensy_get_template_by_name`, `aisensy_get_template_by_id`, `aisensy_delete_template`, `aisensy_get_campaign_details`, `aisensy_get_campaign_analytics`, `aisensy_delete_campaign`, `aisensy_capabilities` |
+| Messages | `aisensy_get_message_status`, `aisensy_get_message_details`, `aisensy_get_delivery_receipts`, `aisensy_get_failure_details`, `aisensy_search_messages`, `aisensy_get_failed_messages` |
+| Webhooks and operations | `aisensy_get_webhook_logs`, `aisensy_get_webhook_event`, `aisensy_get_webhook_health`, `aisensy_replay_failed_webhook`, `aisensy_sync_message_status`, `aisensy_reconcile_delivery`, `aisensy_get_billing_logs`, `aisensy_get_wallet_balance`, `aisensy_run_diagnostics`, `aisensy_retry_failed_message` |
+
+Writes:
+
+- **Sync and reconcile.** `aisensy_sync_message_status` and `aisensy_reconcile_delivery` ask AiSensy again. They change only what Duncit knows about a message and never send anything. Allowed for SUPER_ADMIN, TECH_MANAGER and COMMUNICATIONS_MANAGER.
+- **Replay.** `aisensy_replay_failed_webhook` applies a stored webhook post again. It is safe to repeat. It needs `mcp_confirm`.
+- **Retry.** `aisensy_retry_failed_message` sends a new, paid message to a real person, so it needs `mcp_confirm`. It is allowed for SUPER_ADMIN and COMMUNICATIONS_MANAGER only. It sends only an AiSensy message log row that failed or was rejected. It refuses, with the reason, when the row is not failed, is a one-time code, the person muted or switched off that message, opted out, has an invalid number, or someone is already sending it again. Campaign recipients and OpenWA messages are never retried from here.
+- **Deletes.** `aisensy_delete_template` is destructive and needs `mcp_confirm`. AiSensy has no API to delete a campaign, so `aisensy_delete_campaign` only answers that, with the reason, and deletes nothing.
+
 ### Video Generation (`/marketing/mcp`; derived from GraphQL)
 
 Clips are rendered by ComfyUI on the person's own computer, through the Duncit GPU bridge they paired. No tool renders in the cloud, and none can start that computer.

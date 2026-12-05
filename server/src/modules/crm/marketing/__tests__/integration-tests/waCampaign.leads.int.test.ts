@@ -48,6 +48,8 @@ beforeEach(() => {
       footer: '',
       buttons: [],
       cta_buttons: [],
+      rejected_reason: '',
+      quality: '',
     },
   ]);
   jest.spyOn(aisensyService, 'send').mockResolvedValue({ ok: true, submitted_message_id: 'msg', message: 'ok' });

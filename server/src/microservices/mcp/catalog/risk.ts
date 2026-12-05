@@ -227,6 +227,10 @@ const CONFIRM_FIELDS = new Set([
   'sendEmailCampaignTest',
   'sendAppCampaignTest',
   'sendWhatsappCampaignTest',
+  // A failed WhatsApp message sent again: a new, paid message to a real person.
+  'retryWhatsappMessage',
+  // A stored webhook post applied again to a message's delivery record.
+  'replayAisensyWebhook',
   // How every campaign runs from then on, and what a WhatsApp message is costed at.
   'updateCampaignSettings',
   'updateWhatsappRates',

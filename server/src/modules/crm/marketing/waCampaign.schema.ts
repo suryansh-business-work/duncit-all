@@ -196,6 +196,10 @@ export const waCampaignTypeDefs = gql`
     buttons: [String!]!
     "The interactive buttons in full — the only place a dynamic link shows up."
     cta_buttons: [AisensyTemplateButton!]!
+    "Meta's reason for a REJECTED template, as AiSensy relays it. Empty otherwise."
+    rejected_reason: String
+    "Meta's quality rating for the template (GREEN, YELLOW, RED or UNKNOWN), when AiSensy relays it. Empty when it does not."
+    quality: String
   }
 
   type WaTestSendResult {
@@ -203,6 +207,10 @@ export const waCampaignTypeDefs = gql`
     "AiSensy's own id for the queued message."
     submitted_message_id: String!
     message: String!
+    "The WhatsApp log row this test was filed as — open it (whatsappDeliveryMessage) to follow its delivery. Empty when the row could not be written."
+    log_id: String
+    "Where the message is: SUBMITTED right after AiSensy accepted it. Accepted is not delivered; DELIVERED only comes from WhatsApp."
+    delivery_status: String
   }
 
   "One test message to one number — the check before pointing a template at an audience."

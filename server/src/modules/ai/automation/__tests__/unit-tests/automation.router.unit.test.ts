@@ -21,18 +21,18 @@ jest.mock('@modules/platform/aisensy/aisensy.accounts', () => ({
   DEFAULT_AISENSY_ACCOUNT: 'default',
   aisensyAccountExists: jest.fn(),
 }));
-// What a receipt is, and what becomes of it, is the campaigns' own (whatsapp.outcomes.int.test.ts).
-jest.mock('@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes', () => ({ parseReceipt: jest.fn(), takeReceipt: jest.fn() }));
+// The real receipt reader runs; what becomes of a receipt is the delivery module's own (delivery.webhook tests).
+jest.mock('@modules/platform/whatsapp/delivery/delivery.webhook', () => ({ markReceived: jest.fn(), processReceipt: jest.fn() }));
 // What a log row holds once written is the log service's own (aisensy.logs.int.test.ts); here, what the door reports.
 jest.mock('@modules/platform/aisensy/aisensy.logs.service', () => ({ recordWebhook: jest.fn() }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
-import { parseReceipt, takeReceipt } from '@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes';
+import { markReceived, processReceipt } from '@modules/platform/whatsapp/delivery/delivery.webhook';
 import { aisensyAccountExists } from '@modules/platform/aisensy/aisensy.accounts';
 import { recordWebhook } from '@modules/platform/aisensy/aisensy.logs.service';
 import { inboundWhatsapp } from '../../automation.inbound';
-import { buildAutomationRouter, secretRefusal } from '../../automation.router';
+import { buildAutomationRouter, malformedBody, secretRefusal } from '../../automation.router';
 
 const SECRET = 'aisensy-test-secret';
 const PATH = '/automation/whatsapp/inbound';
@@ -40,8 +40,9 @@ const PATH = '/automation/whatsapp/inbound';
 const mockEnv = getRuntimeEnvValue as jest.Mock;
 const mockInbound = inboundWhatsapp as jest.Mock;
 const mockError = logs.server.error as jest.Mock;
-const mockParse = parseReceipt as jest.Mock;
-const mockTake = takeReceipt as jest.Mock;
+const mockMark = markReceived as jest.Mock;
+const mockProcess = processReceipt as jest.Mock;
+const mockRecordWebhook = recordWebhook as jest.Mock;
 const mockExists = aisensyAccountExists as jest.Mock;
 
 const app = express().use('/automation', buildAutomationRouter());
@@ -65,8 +66,9 @@ const META_MESSAGE = {
 beforeEach(() => {
   mockEnv.mockImplementation(async (key: string) => (key === 'AISENSY_WEBHOOK_SECRET' ? SECRET : ''));
   mockInbound.mockResolvedValue({ resumed: 0, started: 1 });
-  mockParse.mockReturnValue(null);
-  mockTake.mockReset().mockResolvedValue(true);
+  mockMark.mockReset().mockResolvedValue(undefined);
+  mockProcess.mockReset().mockResolvedValue('PROCESSED');
+  mockRecordWebhook.mockReset().mockResolvedValue('w1');
   mockExists.mockReset().mockResolvedValue(true);
 });
 
@@ -100,26 +102,45 @@ describe('POST /automation/whatsapp/inbound', () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ ok: true, ignored: true });
     expect(mockInbound).not.toHaveBeenCalled();
-    expect(mockTake).not.toHaveBeenCalled();
+    expect(mockProcess).not.toHaveBeenCalled();
   });
 
-  it('hands a delivery receipt to the campaign it is about, starting nothing', async () => {
-    const body = { topic: 'message.status.updated', data: { messageId: 'm1', status: 'READ' } };
-    const receipt = { message_id: 'm1', outcome: 'READ', at: null };
-    mockParse.mockReturnValue(receipt);
+  it('files a delivery receipt, marks it received, then writes it onto its message, starting nothing', async () => {
+    const body = { topic: 'message.status.updated', data: { messageId: 'm1', status: 'READ', timestamp: '1764900000' } };
     const res = await request(app).post(`${PATH}?secret=${SECRET}`).send(body);
+    await new Promise((resolve) => setImmediate(resolve));
 
+    const receipt = {
+      message_id: 'm1',
+      wamid: '',
+      state: 'READ',
+      provider_status: 'READ',
+      at: new Date(1_764_900_000_000),
+      failure_code: '',
+      failure_reason: '',
+      event_id: '',
+    };
+    expect(res.status).toBe(200);
     expect(res.body).toEqual({ ok: true });
-    expect(mockParse).toHaveBeenCalledWith(body);
-    expect(mockTake).toHaveBeenCalledWith(receipt);
+    expect(mockMark).toHaveBeenCalledWith('w1', receipt);
+    expect(mockProcess).toHaveBeenCalledWith(receipt, 'w1');
+    expect(mockMark.mock.invocationCallOrder[0]).toBeLessThan(mockProcess.mock.invocationCallOrder[0]);
     expect(mockInbound).not.toHaveBeenCalled();
+  });
+
+  it('still processes a receipt whose post could not be filed, without marking a row that does not exist', async () => {
+    mockRecordWebhook.mockResolvedValue(null);
+    await request(app).post(`${PATH}?secret=${SECRET}`).send({ messageId: 'm2', status: 'FAILED', reason: 'Not on WhatsApp' });
+    await new Promise((resolve) => setImmediate(resolve));
+
+    expect(mockMark).not.toHaveBeenCalled();
+    expect(mockProcess).toHaveBeenCalledWith(expect.objectContaining({ message_id: 'm2', state: 'FAILED', failure_reason: 'Not on WhatsApp' }), null);
   });
 
   it('logs a receipt that could not be kept after the 200 instead of swallowing it', async () => {
     const failure = new Error('no database');
-    mockParse.mockReturnValue({ message_id: 'm1', outcome: 'READ', at: null });
-    mockTake.mockRejectedValueOnce(failure);
-    const res = await request(app).post(`${PATH}?secret=${SECRET}`).send({ status: 'READ' });
+    mockProcess.mockRejectedValueOnce(failure);
+    const res = await request(app).post(`${PATH}?secret=${SECRET}`).send({ messageId: 'm1', status: 'READ' });
     await new Promise((resolve) => setImmediate(resolve));
 
     expect(res.body).toEqual({ ok: true });
@@ -152,6 +173,46 @@ describe('POST /automation/whatsapp/inbound', () => {
 
     expect(res.status).toBe(403);
     expect(mockInbound).not.toHaveBeenCalled();
+  });
+
+  it('answers malformed JSON behind the right secret with a 400 and files it without the body', async () => {
+    const res = await request(app).post(`${PATH}?secret=${SECRET}`).set('Content-Type', 'application/json').send('{not json');
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ ok: false, error: 'The body is not valid JSON' });
+    expect(mockRecordWebhook).toHaveBeenCalledWith({ event: 'unknown', result: 'REJECTED', reason: 'MALFORMED_JSON', account: 'default' });
+    expect(mockInbound).not.toHaveBeenCalled();
+    expect(mockProcess).not.toHaveBeenCalled();
+  });
+
+  it('files malformed JSON posted to another number’s address under that number, not the main one', async () => {
+    const res = await request(app).post(`${PATH}/sales-k1?secret=${SECRET}`).set('Content-Type', 'application/json').send('{not json');
+
+    expect(res.status).toBe(400);
+    expect(mockRecordWebhook).toHaveBeenCalledWith({ event: 'unknown', result: 'REJECTED', reason: 'MALFORMED_JSON', account: 'sales-k1' });
+    expect(mockExists).not.toHaveBeenCalled();
+  });
+
+  it('passes any other error on to the next error handler untouched', () => {
+    const failure = new Error('something else');
+    const next = jest.fn();
+    const res = { status: jest.fn(), json: jest.fn() };
+
+    malformedBody(failure, { params: {} } as never, res as never, next);
+
+    expect(next).toHaveBeenCalledWith(failure);
+    expect(res.status).not.toHaveBeenCalled();
+    expect(mockRecordWebhook).not.toHaveBeenCalled();
+  });
+
+  it('files a malformed body under the account the error handler is given', () => {
+    const res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
+    const error = Object.assign(new SyntaxError('bad'), { type: 'entity.parse.failed' });
+
+    malformedBody(error, { params: { account: 'sales-k1' } } as never, res as never, jest.fn());
+
+    expect(mockRecordWebhook).toHaveBeenCalledWith({ event: 'unknown', result: 'REJECTED', reason: 'MALFORMED_JSON', account: 'sales-k1' });
+    expect(res.status).toHaveBeenCalledWith(400);
   });
 
   it('logs a failure of the flow work after the 200 instead of swallowing it', async () => {
@@ -231,14 +292,12 @@ describe('the webhook log', () => {
     expect(recorded()).toEqual([{ event: 'message', result: 'ACCEPTED', account: 'default', payload: META_MESSAGE }]);
   });
 
-  it('records a receipt by its outcome and message id', async () => {
+  it('records a receipt by its state and message id, under the number it was posted to', async () => {
     const body = { data: { messageId: 'm1', status: 'DELIVERED' } };
-    mockParse.mockReturnValue({ message_id: 'm1', outcome: 'DELIVERED', at: null });
     await request(app).post(`${PATH}/sales-k1?secret=${SECRET}`).send(body);
+    await new Promise((resolve) => setImmediate(resolve));
 
-    expect(recorded()).toEqual([
-      { event: 'receipt.delivered', result: 'ACCEPTED', reason: '', account: 'sales-k1', payload: body, message_id: 'm1' },
-    ]);
+    expect(recorded()).toEqual([{ event: 'receipt.delivered', result: 'ACCEPTED', account: 'sales-k1', payload: body, message_id: 'm1' }]);
   });
 
   it('records an event that is neither as accepted but ignored, and why', async () => {
@@ -246,7 +305,7 @@ describe('the webhook log', () => {
     await request(app).post(`${PATH}?secret=${SECRET}`).send(body);
 
     expect(recorded()).toEqual([
-      { event: 'ignored', result: 'ACCEPTED', reason: 'NO_TEXT_OR_RECEIPT', account: 'default', payload: body, message_id: undefined },
+      { event: 'ignored', result: 'ACCEPTED', reason: 'NO_TEXT_OR_RECEIPT', account: 'default', payload: body },
     ]);
   });
 

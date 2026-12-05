@@ -354,6 +354,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // Every AiSensy API call and webhook post, redacted, kept 180 days.
   aisensyLogTypeDefs: 'communications',
   waAutomationTypeDefs: 'communications',
+  // WhatsApp delivery tracking: unified log, message detail, dashboard, webhook health, retries.
+  whatsappDeliveryTypeDefs: 'communications',
   waActivityTypeDefs: 'communications',
   whatsappTypeDefs: 'communications',
   waCampaignTypeDefs: 'communications',

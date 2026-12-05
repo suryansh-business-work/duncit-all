@@ -69,8 +69,13 @@ describe('webhookLogQuery', () => {
       at: { $gte: new Date('2026-12-01') },
       event: 'receipt.read',
       result: 'REJECTED',
-      $or: [{ message_id: 'm1' }, { campaign_id: 'm1' }],
+      $or: [{ message_id: 'm1' }, { campaign_id: 'm1' }, { wamid: 'm1' }],
     });
+  });
+
+  it('narrows to what processing did with an accepted post', () => {
+    expect(webhookLogQuery({ result: 'ACCEPTED', processing_status: 'UNMATCHED' })).toEqual({ result: 'ACCEPTED', processing_status: 'UNMATCHED' });
+    expect(webhookLogQuery({ processing_status: null })).toEqual({});
   });
 });
 

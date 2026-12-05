@@ -1742,6 +1742,13 @@ export type AisensyApiLogPage = {
   total: Scalars['Int']['output'];
 };
 
+export type AisensyBilledUsage = {
+  __typename?: 'AisensyBilledUsage';
+  category: Scalars['String']['output'];
+  credit: Scalars['Float']['output'];
+  messages: Scalars['Int']['output'];
+};
+
 /**
  * What fills a CTA button's dynamic link. It travels in its own field and never
  * as a template parameter — a template_params of the wrong length is refused.
@@ -1777,11 +1784,43 @@ export type AisensyCampaign = {
   type: Scalars['String']['output'];
 };
 
+/** What AiSensy counted for a campaign, beside what our own log counted. */
+export type AisensyCampaignAnalytics = {
+  __typename?: 'AisensyCampaignAnalytics';
+  billed: Array<AisensyBilledUsage>;
+  campaign: AisensyCampaignDetail;
+  from: Scalars['String']['output'];
+  local?: Maybe<WhatsappCampaignPerformance>;
+  provider_outcomes: Array<AisensyOutcomeCount>;
+  to: Scalars['String']['output'];
+};
+
+export type AisensyCampaignDetail = {
+  __typename?: 'AisensyCampaignDetail';
+  fetched_at: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  media_url: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  template_category: Scalars['String']['output'];
+  template_language: Scalars['String']['output'];
+  template_name: Scalars['String']['output'];
+  template_status: Scalars['String']['output'];
+  type: Scalars['String']['output'];
+};
+
 export type AisensyCampaignDraft = {
   __typename?: 'AisensyCampaignDraft';
   name: Scalars['String']['output'];
   status: Scalars['String']['output'];
   template_name: Scalars['String']['output'];
+};
+
+export type AisensyCapability = {
+  __typename?: 'AisensyCapability';
+  operation: Scalars['String']['output'];
+  reason: Scalars['String']['output'];
+  supported: Scalars['Boolean']['output'];
 };
 
 /**
@@ -1829,6 +1868,13 @@ export type AisensyNumberCheck = {
   tier: Scalars['String']['output'];
 };
 
+export type AisensyOutcomeCount = {
+  __typename?: 'AisensyOutcomeCount';
+  count: Scalars['Int']['output'];
+  /** DELIVERED, READ, REPLIED, CLICKED or FAILED. */
+  outcome: Scalars['String']['output'];
+};
+
 export type AisensySendResult = {
   __typename?: 'AisensySendResult';
   message: Scalars['String']['output'];
@@ -1869,6 +1915,10 @@ export type AisensyTemplate = {
   needs_media: Scalars['Boolean']['output'];
   /** How many variables the body expects — the number of params a send must fill. */
   param_count: Scalars['Int']['output'];
+  /** Meta's quality rating for the template (GREEN, YELLOW, RED or UNKNOWN), when AiSensy relays it. Empty when it does not. */
+  quality?: Maybe<Scalars['String']['output']>;
+  /** Meta's reason for a REJECTED template, as AiSensy relays it. Empty otherwise. */
+  rejected_reason?: Maybe<Scalars['String']['output']>;
   status: Scalars['String']['output'];
 };
 
@@ -1899,6 +1949,15 @@ export type AisensyTemplateDraft = {
   status: Scalars['String']['output'];
 };
 
+export type AisensyTemplateList = {
+  __typename?: 'AisensyTemplateList';
+  error: Scalars['String']['output'];
+  fetched_at: Scalars['String']['output'];
+  templates: Array<AisensyTemplate>;
+  /** AiSensy stopped the list short, so some templates may be missing. */
+  truncated: Scalars['Boolean']['output'];
+};
+
 /**
  * One post AiSensy made to the server's webhook, accepted or refused. The
  * payload is redacted the same way as the API log; a refused secret is never
@@ -1911,15 +1970,40 @@ export type AisensyWebhookLog = {
   /** When it arrived (ISO 8601). */
   at: Scalars['String']['output'];
   campaign_id: Scalars['String']['output'];
+  /** The delivery state the message is in after this post. */
+  delivery_state: Scalars['String']['output'];
+  /** Why applying it failed. Empty otherwise. */
+  error: Scalars['String']['output'];
   /** message, receipt.delivered, receipt.read, receipt.failed, ignored, or unknown when refused before it was read. */
   event: Scalars['String']['output'];
+  /** The provider's id for this event, used to spot repeats. */
+  event_id: Scalars['String']['output'];
+  failure_code: Scalars['String']['output'];
+  /** The provider's own failure text. */
+  failure_reason: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  matched_id: Scalars['String']['output'];
+  /** MESSAGE (a one-off send) or RECIPIENT (a campaign send) when it matched one; empty otherwise. */
+  matched_kind: Scalars['String']['output'];
   message_id: Scalars['String']['output'];
   /** The redacted payload, as JSON text. Empty when it was refused before the body was read. */
   payload: Scalars['String']['output'];
+  /** When it was applied (ISO 8601); null until then. */
+  processed_at?: Maybe<Scalars['String']['output']>;
+  processing_ms: Scalars['Int']['output'];
+  /** What became of an accepted post: RECEIVED (taken, not yet applied), PROCESSED (applied to a message), DUPLICATE (already known, nothing changed), UNMATCHED (no message has that id), FAILED (applying it went wrong; it can be replayed). Empty for a refused post or one from before this was recorded. */
+  processing_status: Scalars['String']['output'];
   /** Why it was refused or ignored: SECRET_MISSING, SECRET_WRONG, SECRET_NOT_CONFIGURED, UNKNOWN_ACCOUNT, NO_TEXT_OR_RECEIPT. Empty otherwise. */
   reason: Scalars['String']['output'];
+  /** When the provider says it happened (ISO 8601); null when the receipt carried no time. */
+  receipt_at?: Maybe<Scalars['String']['output']>;
+  /** The provider's own status word in the receipt, exactly as sent. */
+  receipt_status: Scalars['String']['output'];
+  /** How many times a person replayed it. */
+  replay_count: Scalars['Int']['output'];
   result: AisensyWebhookResult;
+  /** Meta's message id, when the receipt carried it. */
+  wamid: Scalars['String']['output'];
 };
 
 export type AisensyWebhookLogFilter = {
@@ -1927,8 +2011,10 @@ export type AisensyWebhookLogFilter = {
   event?: InputMaybe<Scalars['String']['input']>;
   /** Posts at or after this ISO 8601 date-time. */
   from?: InputMaybe<Scalars['String']['input']>;
+  /** RECEIVED, PROCESSED, DUPLICATE, UNMATCHED or FAILED. */
+  processing_status?: InputMaybe<Scalars['String']['input']>;
   result?: InputMaybe<AisensyWebhookResult>;
-  /** An exact message id or campaign id. */
+  /** An exact message id, Meta message id (wamid) or campaign id. */
   search?: InputMaybe<Scalars['String']['input']>;
   /** Posts at or before this ISO 8601 date-time. */
   to?: InputMaybe<Scalars['String']['input']>;
@@ -28926,6 +29012,8 @@ export type Mutation = {
   recomputeHrPayrollRun: HrPayrollRun;
   /** Re-sync a non-terminal call's status from its carrier (fallback when the async callback is missed). */
   reconcileCrmCall: CrmAiCallResult;
+  /** Run the reconciler now over every message still waiting to hear from WhatsApp. Never sends anything. Returns how many were asked about. */
+  reconcileWhatsappDelivery: Scalars['Int']['output'];
   /** Re-read AiSensy and cache each template's category, which sets the rate. */
   reconcileWhatsappScenarios: WaScenarioBoard;
   recordActivePing: Scalars['Boolean']['output'];
@@ -28990,6 +29078,8 @@ export type Mutation = {
   refreshSocialCampaignInsights: SocialCampaignInsights;
   /** Read the person's photo and name from the network again. Refused with LOOKUP_FAILED when it does not give them. */
   refreshSocialParticipant: SocialConversationThread;
+  /** Ask AiSensy now about one message it accepted. Only for a one-off (MESSAGE) send; campaign sends are refreshed with their campaign. Never sends anything. */
+  refreshWhatsappDeliveryStatus: WhatsappRefreshResult;
   refundPayment: Payment;
   /**
    * Send one owed refund back to the payment's own source, with a note on record.
@@ -29108,6 +29198,8 @@ export type Mutation = {
   reorderCrmDynamicFields: Array<CrmDynamicField>;
   /** Set the board's order; ids must name every column once. */
   reorderManualTestColumns: Array<ManualTestColumn>;
+  /** Apply a stored AiSensy webhook post again (one that FAILED or was UNMATCHED). Safe to repeat: a receipt already applied changes nothing. */
+  replayAisensyWebhook: AisensyWebhookLog;
   /** The same, up to one event. */
   replayClickstreamEvent: ClickstreamSimulatorScenario;
   /** Makes a STAGING draft scenario in the simulator from the session (test account, never the member's). Needs Simulator Reconstruction. */
@@ -29481,6 +29573,8 @@ export type Mutation = {
   retryVideoGenJob: VideoGenJob;
   /** Re-attempt only the people this campaign did not reach. Returns immediately. */
   retryWaCampaign: WaCampaign;
+  /** Send a FAILED or REJECTED one-off message again, as a new log row. A paid message: confirm first. Never a one-time code, never past an opt-out or a switched-off scenario. */
+  retryWhatsappMessage: WhatsappRetryResult;
   /** Start a failed or stalled payout again (a failed one is a new, deliberate attempt). */
   retryWithdrawalPayout: WalletWithdrawal;
   /** Carries a failed or stopped run on: does the failed step again, or skips it. Finished steps are not done again. */
@@ -35690,6 +35784,11 @@ export type MutationRefreshSocialParticipantArgs = {
 };
 
 
+export type MutationRefreshWhatsappDeliveryStatusArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationRefundPaymentArgs = {
   payment_doc_id: Scalars['ID']['input'];
   reason?: InputMaybe<Scalars['String']['input']>;
@@ -36032,6 +36131,11 @@ export type MutationReorderCrmDynamicFieldsArgs = {
 
 export type MutationReorderManualTestColumnsArgs = {
   ids: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationReplayAisensyWebhookArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -36627,6 +36731,11 @@ export type MutationRetryVideoGenJobArgs = {
 
 export type MutationRetryWaCampaignArgs = {
   campaign_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRetryWhatsappMessageArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -49558,16 +49667,29 @@ export type Query = {
   aiUsageReport: AiUsageReport;
   /** Every call the server made to AiSensy, newest first. page starts at 1; page_size is 1 to 100 (default 25). */
   aisensyApiLogs: AisensyApiLogPage;
+  /** AiSensy's counts and billing for one campaign in a window (default the last 7 days). */
+  aisensyCampaignAnalytics: AisensyCampaignAnalytics;
+  aisensyCampaignDetail: AisensyCampaignDetail;
   /** The API campaigns AiSensy has for this project. */
   aisensyCampaigns: Array<AisensyCampaign>;
+  /** What can and cannot be done with AiSensy from here. */
+  aisensyCapabilities: Array<AisensyCapability>;
   /** Every AiSensy number: the Tech-portal one first. */
   aisensyNumbers: Array<AisensyNumber>;
   /** Whether the Tech portal holds the AiSensy Project credentials that read campaigns and templates. */
   aisensyProjectConfigured: Scalars['Boolean']['output'];
   /** AiSensy configuration state for the Tech portal. */
   aisensyStatus: AisensyStatus;
+  /** One template by AiSensy's id. Null when AiSensy has none with that id. */
+  aisensyTemplateById?: Maybe<AisensyTemplate>;
+  /** Every AiSensy template, paged through in full. fresh reads AiSensy again now. */
+  aisensyTemplateList: AisensyTemplateList;
   /** The WhatsApp message templates AiSensy has for this project. */
   aisensyTemplates: Array<AisensyTemplate>;
+  /** Templates with this exact name (one per language). */
+  aisensyTemplatesByName: Array<AisensyTemplate>;
+  /** One webhook post by its id, as aisensyWebhookLogs lists it. Null when it is not (or no longer) kept. */
+  aisensyWebhookLog?: Maybe<AisensyWebhookLog>;
   /** Every webhook post from AiSensy, accepted or refused, newest first. page starts at 1; page_size is 1 to 100 (default 25). */
   aisensyWebhookLogs: AisensyWebhookLogPage;
   /** Admin: both surfaces for the Upload Settings pages. */
@@ -52847,6 +52969,14 @@ export type Query = {
   whatsappCommunicationsTable: WhatsappCommunicationPage;
   /** The default header assets every media-header scenario falls back to. Cheap: no AiSensy read. */
   whatsappDefaultMedia: WaDefaultMedia;
+  /** One message by AiSensy's submitted id, Meta's wamid or OpenWA's id. Null when no record has it. */
+  whatsappDeliveryByMessageId?: Maybe<WhatsappDeliveryMessage>;
+  /** Every WhatsApp message across AiSensy and OpenWA, newest first. Filter on kind, provider, campaign, template, phone, message_id, category, source, message_status, delivery_status, failure_reason, failure_code, cost, created_at, updated_at; search covers name, phone, campaign, template, message id and failure. */
+  whatsappDeliveryLog: WhatsappDeliveryPage;
+  /** One message in full, by the kind and id a log row carries. Null when it no longer exists. */
+  whatsappDeliveryMessage?: Maybe<WhatsappDeliveryMessage>;
+  /** The dashboard for a window (default the last 7 days, at most 92). provider: AISENSY or OPENWA, or omit for both. */
+  whatsappDeliveryStats: WhatsappDeliveryStats;
   /** What sending this many messages of an AiSensy campaign's template would cost, against the wallet. */
   whatsappEstimate: WhatsappEstimate;
   /** Every change made to a WhatsApp group from Duncit, newest first. */
@@ -52863,10 +52993,14 @@ export type Query = {
   whatsappRates: WhatsappRates;
   /** Every automatic message, its switch, and what AiSensy holds for it. */
   whatsappScenarios: WaScenarioBoard;
+  /** Every check a test send would fail, before anything is sent. */
+  whatsappTestPreflight: WhatsappTestPreflight;
   /** Where a template's button must point for its presses to be known per person. */
   whatsappTrackedBase: Scalars['String']['output'];
   /** What is left in the AiSensy wallet, with the number's daily limit and quality. fresh reads it again instead of the last minute's answer. */
   whatsappWallet: WhatsappWallet;
+  /** Whether delivery tracking is working: the webhook, its processing and the reconciler. */
+  whatsappWebhookHealth: WhatsappWebhookHealth;
   whisperHealth: WhisperHealth;
   whisperMetrics: WhisperMetrics;
   whisperModels: Array<WhisperModel>;
@@ -53123,6 +53257,39 @@ export type QueryAisensyApiLogsArgs = {
   filter?: InputMaybe<AisensyApiLogFilter>;
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryAisensyCampaignAnalyticsArgs = {
+  from?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryAisensyCampaignDetailArgs = {
+  name: Scalars['String']['input'];
+};
+
+
+export type QueryAisensyTemplateByIdArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryAisensyTemplateListArgs = {
+  fresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryAisensyTemplatesByNameArgs = {
+  language?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+};
+
+
+export type QueryAisensyWebhookLogArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -59879,6 +60046,29 @@ export type QueryWhatsappCommunicationsTableArgs = {
 };
 
 
+export type QueryWhatsappDeliveryByMessageIdArgs = {
+  message_id: Scalars['String']['input'];
+};
+
+
+export type QueryWhatsappDeliveryLogArgs = {
+  input?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWhatsappDeliveryMessageArgs = {
+  id: Scalars['ID']['input'];
+  kind: Scalars['String']['input'];
+};
+
+
+export type QueryWhatsappDeliveryStatsArgs = {
+  from?: InputMaybe<Scalars['String']['input']>;
+  provider?: InputMaybe<Scalars['String']['input']>;
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type QueryWhatsappEstimateArgs = {
   messages: Scalars['Int']['input'];
   wa_campaign_name: Scalars['String']['input'];
@@ -59907,6 +60097,11 @@ export type QueryWhatsappPreferenceLogDetailArgs = {
 
 export type QueryWhatsappPreferenceLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWhatsappTestPreflightArgs = {
+  input: SendWaTestInput;
 };
 
 
@@ -79874,6 +80069,10 @@ export type WaSyncResult = {
 
 export type WaTestSendResult = {
   __typename?: 'WaTestSendResult';
+  /** Where the message is: SUBMITTED right after AiSensy accepted it. Accepted is not delivered; DELIVERED only comes from WhatsApp. */
+  delivery_status?: Maybe<Scalars['String']['output']>;
+  /** The WhatsApp log row this test was filed as — open it (whatsappDeliveryMessage) to follow its delivery. Empty when the row could not be written. */
+  log_id?: Maybe<Scalars['String']['output']>;
   message: Scalars['String']['output'];
   ok: Scalars['Boolean']['output'];
   /** AiSensy's own id for the queued message. */
@@ -81790,6 +81989,22 @@ export type WhatsappCampaignInput = {
   wa_campaign_name?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type WhatsappCampaignPerformance = {
+  __typename?: 'WhatsappCampaignPerformance';
+  accepted: Scalars['Int']['output'];
+  attempts: Scalars['Int']['output'];
+  campaign: Scalars['String']['output'];
+  delivered: Scalars['Int']['output'];
+  delivery_rate: Scalars['Float']['output'];
+  estimated_cost: Scalars['Float']['output'];
+  failed: Scalars['Int']['output'];
+  provider: Scalars['String']['output'];
+  read: Scalars['Int']['output'];
+  read_rate: Scalars['Float']['output'];
+  replied: Scalars['Int']['output'];
+  template: Scalars['String']['output'];
+};
+
 /** CLUB_AUTOMATION, CRM_GROUP, CRM_CHAT, CRM_BROADCAST, TEST (OpenWA); AISENSY_SCENARIO, AISENSY_CAMPAIGN (AiSensy). */
 export type WhatsappChannelTally = {
   __typename?: 'WhatsappChannelTally';
@@ -81855,6 +82070,164 @@ export type WhatsappDay = {
   openwa: Scalars['Int']['output'];
 };
 
+/** Counts for one provider (or ALL) in a window. Rates are percentages. */
+export type WhatsappDeliveryCounts = {
+  __typename?: 'WhatsappDeliveryCounts';
+  /** Taken by the provider (it may have billed). */
+  accepted: Scalars['Int']['output'];
+  attempts: Scalars['Int']['output'];
+  delivered: Scalars['Int']['output'];
+  /** delivered / accepted. */
+  delivery_rate: Scalars['Float']['output'];
+  estimated_cost: Scalars['Float']['output'];
+  expired: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  /** (failed + not sent) / attempts. */
+  failure_rate: Scalars['Float']['output'];
+  /** Rejected or skipped before the provider took it. */
+  not_sent: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  provider: Scalars['String']['output'];
+  read: Scalars['Int']['output'];
+  /** read / delivered. */
+  read_rate: Scalars['Float']['output'];
+  replied: Scalars['Int']['output'];
+  /** replied / delivered. */
+  reply_rate: Scalars['Float']['output'];
+  sent: Scalars['Int']['output'];
+  unknown: Scalars['Int']['output'];
+};
+
+export type WhatsappDeliveryDay = {
+  __typename?: 'WhatsappDeliveryDay';
+  accepted: Scalars['Int']['output'];
+  attempts: Scalars['Int']['output'];
+  day: Scalars['String']['output'];
+  delivered: Scalars['Int']['output'];
+  failed: Scalars['Int']['output'];
+  not_sent: Scalars['Int']['output'];
+  provider: Scalars['String']['output'];
+  read: Scalars['Int']['output'];
+  replied: Scalars['Int']['output'];
+};
+
+/** One message in full. */
+export type WhatsappDeliveryMessage = {
+  __typename?: 'WhatsappDeliveryMessage';
+  /** What the provider reported billing; null when it did not report. */
+  actual_cost?: Maybe<Scalars['Float']['output']>;
+  api_calls: Array<WhatsappTrailApiCall>;
+  campaign: Scalars['String']['output'];
+  /** Whether AiSensy can be asked about it again now. */
+  can_refresh: Scalars['Boolean']['output'];
+  category: Scalars['String']['output'];
+  check_error: Scalars['String']['output'];
+  cost: Scalars['Float']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  delivered_at?: Maybe<Scalars['String']['output']>;
+  delivery_status: Scalars['String']['output'];
+  event_key: Scalars['String']['output'];
+  expired_at?: Maybe<Scalars['String']['output']>;
+  failed_at?: Maybe<Scalars['String']['output']>;
+  failure_code: Scalars['String']['output'];
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  initiated_by_id: Scalars['String']['output'];
+  initiated_by_name: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  last_checked_at?: Maybe<Scalars['String']['output']>;
+  media_url: Scalars['String']['output'];
+  message_id: Scalars['String']['output'];
+  message_status: Scalars['String']['output'];
+  msg_rate: Scalars['Float']['output'];
+  params: Array<Scalars['String']['output']>;
+  phone: Scalars['String']['output'];
+  preview?: Maybe<WhatsappMessagePreview>;
+  /** Why there is no preview: TEMPLATE_NOT_FOUND, FREE_TEXT, or what AiSensy said. Empty when there is one. */
+  preview_unavailable: Scalars['String']['output'];
+  provider: Scalars['String']['output'];
+  /** AiSensy's own answer to the send, redacted. Empty when it was not logged. */
+  provider_response: Scalars['String']['output'];
+  read_at?: Maybe<Scalars['String']['output']>;
+  recipient_name: Scalars['String']['output'];
+  replied_at?: Maybe<Scalars['String']['output']>;
+  /** The WhatsApp error code the failure matches (e.g. 131026), worked out from the code or the provider's text. Empty when unknown. */
+  resolved_failure_code: Scalars['String']['output'];
+  retries: Array<WhatsappRetryRef>;
+  /** Why it cannot be sent again: NOT_FAILED, ONE_TIME_CODE, CAMPAIGN_RECIPIENT, OTHER_PROVIDER. Empty when it can. */
+  retry_block: Scalars['String']['output'];
+  retry_count: Scalars['Int']['output'];
+  retry_of: Scalars['String']['output'];
+  sent_at?: Maybe<Scalars['String']['output']>;
+  source: Scalars['String']['output'];
+  submitted_at?: Maybe<Scalars['String']['output']>;
+  template_language: Scalars['String']['output'];
+  template_name: Scalars['String']['output'];
+  template_status: Scalars['String']['output'];
+  /** The text of a free-form (OpenWA) message. */
+  text: Scalars['String']['output'];
+  timeline: Array<WhatsappTimelineEntry>;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  /** PROVIDER_CONFIRMED (WhatsApp reported it), SUBMITTED_ONLY (only the provider's acceptance is known) or NOT_SENT. */
+  verification: Scalars['String']['output'];
+  /** Meta's own message id, when a receipt carried it. */
+  wamid: Scalars['String']['output'];
+  webhook_events: Array<WhatsappTrailWebhook>;
+};
+
+export type WhatsappDeliveryPage = {
+  __typename?: 'WhatsappDeliveryPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WhatsappDeliveryRow>;
+  total: Scalars['Int']['output'];
+};
+
+/** One WhatsApp message in the unified log. */
+export type WhatsappDeliveryRow = {
+  __typename?: 'WhatsappDeliveryRow';
+  campaign: Scalars['String']['output'];
+  /** Meta's template category: MARKETING, UTILITY, AUTHENTICATION or SERVICE. Empty when unknown. */
+  category: Scalars['String']['output'];
+  /** The rate at send time for an accepted message (an estimate); what AiSensy reported when it did. */
+  cost: Scalars['Float']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  delivery_status: Scalars['String']['output'];
+  failure_code: Scalars['String']['output'];
+  /** The provider's own failure text. */
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** MESSAGE (automatic, test, one-time code), RECIPIENT (a campaign send) or COMMUNICATION (OpenWA and other senders). Pass it with id to whatsappDeliveryMessage. */
+  kind: Scalars['String']['output'];
+  /** AiSensy's submitted message id, or OpenWA's message id. */
+  message_id: Scalars['String']['output'];
+  /** What the record says: SENT means the provider accepted it, not that it arrived. */
+  message_status: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  /** AISENSY or OPENWA. */
+  provider: Scalars['String']['output'];
+  recipient_name: Scalars['String']['output'];
+  /** AUTOMATIC, TEST, OTP, OUTREACH, AUTOMATION, CAMPAIGN, RETRY, MANUAL, BOT or MCP. */
+  source: Scalars['String']['output'];
+  template: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type WhatsappDeliveryStats = {
+  __typename?: 'WhatsappDeliveryStats';
+  /** What AiSensy reported billing for one-off sends; null when it reported nothing. */
+  actual_cost?: Maybe<Scalars['Float']['output']>;
+  campaigns: Array<WhatsappCampaignPerformance>;
+  daily: Array<WhatsappDeliveryDay>;
+  failure_reasons: Array<WhatsappDeliveryFailureReason>;
+  from: Scalars['String']['output'];
+  providers: Array<WhatsappDeliveryCounts>;
+  time_zone: Scalars['String']['output'];
+  to: Scalars['String']['output'];
+  total: WhatsappDeliveryCounts;
+  wallet?: Maybe<WhatsappWallet>;
+};
+
 /** What a WhatsApp campaign is about to cost, against the wallet. */
 export type WhatsappEstimate = {
   __typename?: 'WhatsappEstimate';
@@ -81875,6 +82248,13 @@ export type WhatsappEstimate = {
   template_name: Scalars['String']['output'];
   total: Scalars['Float']['output'];
   wallet: WhatsappWallet;
+};
+
+export type WhatsappDeliveryFailureReason = {
+  __typename?: 'WhatsappDeliveryFailureReason';
+  code: Scalars['String']['output'];
+  count: Scalars['Int']['output'];
+  reason: Scalars['String']['output'];
 };
 
 export type WhatsappFailureReason = {
@@ -81920,6 +82300,29 @@ export type WhatsappGroupActionRow = {
   source: Scalars['String']['output'];
 };
 
+export type WhatsappHealthCheck = {
+  __typename?: 'WhatsappHealthCheck';
+  /** SECRET_CONFIGURED, PROJECT_API_CONFIGURED, RECEIPTS_ARRIVING, PROCESSING_FAILURES, REJECTED_POSTS or RECONCILER. */
+  key: Scalars['String']['output'];
+  /** OK, WARN or FAIL. */
+  level: Scalars['String']['output'];
+  value: Scalars['String']['output'];
+};
+
+/** The message as the recipient's WhatsApp would draw it. */
+export type WhatsappMessagePreview = {
+  __typename?: 'WhatsappMessagePreview';
+  body: Scalars['String']['output'];
+  buttons: Array<WhatsappPreviewButton>;
+  footer: Scalars['String']['output'];
+  header: Scalars['String']['output'];
+  header_format: Scalars['String']['output'];
+  media_url: Scalars['String']['output'];
+  /** A {{n}} the body needs that the message carried no value for. */
+  missing_params: Array<Scalars['Int']['output']>;
+  replies: Array<Scalars['String']['output']>;
+};
+
 /** What one kind of message was really billed at lately, read from AiSensy. */
 export type WhatsappObservedRate = {
   __typename?: 'WhatsappObservedRate';
@@ -81927,6 +82330,25 @@ export type WhatsappObservedRate = {
   messages: Scalars['Float']['output'];
   per_message: Scalars['Float']['output'];
   spent: Scalars['Float']['output'];
+};
+
+export type WhatsappPreflightCheck = {
+  __typename?: 'WhatsappPreflightCheck';
+  detail: Scalars['String']['output'];
+  /** CAMPAIGN, TEMPLATE_APPROVED, NUMBER, CONSENT or PARAMS. */
+  key: Scalars['String']['output'];
+  level: Scalars['String']['output'];
+};
+
+export type WhatsappPreviewButton = {
+  __typename?: 'WhatsappPreviewButton';
+  /** The link the recipient got: the same as original_url for a static link; empty when its value was never recorded. */
+  final_url: Scalars['String']['output'];
+  /** The link as the approved template holds it. */
+  original_url: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  type: Scalars['String']['output'];
+  value_known: Scalars['Boolean']['output'];
 };
 
 /** OPENWA posts into groups from a linked number. AISENSY sends approved templates to one person and cannot post into groups. */
@@ -81991,6 +82413,39 @@ export type WhatsappRecipientTally = {
   total: Scalars['Int']['output'];
 };
 
+export type WhatsappReconcileFound = {
+  __typename?: 'WhatsappReconcileFound';
+  changed: Scalars['Boolean']['output'];
+  matched: Scalars['String']['output'];
+  state: Scalars['String']['output'];
+};
+
+/** What asking AiSensy again found. */
+export type WhatsappRefreshResult = {
+  __typename?: 'WhatsappRefreshResult';
+  error: Scalars['String']['output'];
+  found: Array<WhatsappReconcileFound>;
+  id: Scalars['ID']['output'];
+  message?: Maybe<WhatsappDeliveryMessage>;
+};
+
+export type WhatsappRetryRef = {
+  __typename?: 'WhatsappRetryRef';
+  created_at?: Maybe<Scalars['String']['output']>;
+  delivery_status: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+};
+
+export type WhatsappRetryResult = {
+  __typename?: 'WhatsappRetryResult';
+  /** SUBMITTED when AiSensy accepted it, REJECTED when it refused. */
+  delivery_status: Scalars['String']['output'];
+  /** The new log row, or empty when nothing was sent. */
+  log_id: Scalars['String']['output'];
+  message_id: Scalars['String']['output'];
+  reason: Scalars['String']['output'];
+};
+
 /** Counts for one slice. Delivered and read are also counted in sent, and only where the provider reported them. */
 export type WhatsappTally = {
   __typename?: 'WhatsappTally';
@@ -82015,6 +82470,29 @@ export type WhatsappTestInput = {
   to: CampaignContactInput;
   /** The AiSensy campaign whose template is sent. It has to be live, and its template approved. */
   wa_campaign_name: Scalars['String']['input'];
+};
+
+/** What a test send would be refused for, asked before anything is sent or billed. */
+export type WhatsappTestPreflight = {
+  __typename?: 'WhatsappTestPreflight';
+  campaign_status: Scalars['String']['output'];
+  checks: Array<WhatsappPreflightCheck>;
+  estimated_cost: Scalars['Float']['output'];
+  /** No check FAILed. */
+  ok: Scalars['Boolean']['output'];
+  preview?: Maybe<WhatsappMessagePreview>;
+  template_category: Scalars['String']['output'];
+  template_name: Scalars['String']['output'];
+  template_status: Scalars['String']['output'];
+};
+
+export type WhatsappTimelineEntry = {
+  __typename?: 'WhatsappTimelineEntry';
+  at: Scalars['String']['output'];
+  detail: Scalars['String']['output'];
+  /** WEBHOOK, RECONCILE, REPLAY, SUBMIT, RETRY, or RECORD for a time kept without an event behind it. */
+  source: Scalars['String']['output'];
+  state: Scalars['String']['output'];
 };
 
 export type WhatsappTopGroup = {
@@ -82042,6 +82520,32 @@ export type WhatsappTotals = {
   sent: Scalars['Int']['output'];
   skipped: Scalars['Int']['output'];
   total: Scalars['Int']['output'];
+};
+
+export type WhatsappTrailApiCall = {
+  __typename?: 'WhatsappTrailApiCall';
+  at: Scalars['String']['output'];
+  duration_ms: Scalars['Int']['output'];
+  error: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  ok: Scalars['Boolean']['output'];
+  operation: Scalars['String']['output'];
+  status_code?: Maybe<Scalars['Int']['output']>;
+};
+
+export type WhatsappTrailWebhook = {
+  __typename?: 'WhatsappTrailWebhook';
+  at: Scalars['String']['output'];
+  delivery_state: Scalars['String']['output'];
+  error: Scalars['String']['output'];
+  event: Scalars['String']['output'];
+  failure_code: Scalars['String']['output'];
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  processing_status: Scalars['String']['output'];
+  receipt_status: Scalars['String']['output'];
+  replay_count: Scalars['Int']['output'];
+  result: Scalars['String']['output'];
 };
 
 /** The AiSensy wallet and number, read live. */
@@ -82074,6 +82578,25 @@ export type WhatsappWallet = {
   tier: Scalars['String']['output'];
   /** Who named the tier: META (live), META_WEBHOOK (last reported), AISENSY, or empty when nobody did. */
   tier_source: Scalars['String']['output'];
+};
+
+export type WhatsappWebhookHealth = {
+  __typename?: 'WhatsappWebhookHealth';
+  checked_at: Scalars['String']['output'];
+  checks: Array<WhatsappHealthCheck>;
+  duplicate_24h: Scalars['Int']['output'];
+  failed_24h: Scalars['Int']['output'];
+  last_event_at: Scalars['String']['output'];
+  last_receipt_at: Scalars['String']['output'];
+  last_reconcile_at: Scalars['String']['output'];
+  pending_reconcile: Scalars['Int']['output'];
+  processed_24h: Scalars['Int']['output'];
+  project_api_configured: Scalars['Boolean']['output'];
+  received_24h: Scalars['Int']['output'];
+  rejected_24h: Scalars['Int']['output'];
+  secret_configured: Scalars['Boolean']['output'];
+  status: Scalars['String']['output'];
+  unmatched_24h: Scalars['Int']['output'];
 };
 
 export type WhisperBenchmark = {

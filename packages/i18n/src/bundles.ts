@@ -108,6 +108,7 @@ import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
 import { SPEECH_BUNDLE } from './bundles/speech';
 import { OPENWA_BUNDLE } from './bundles/openwa';
+import { WHATSAPP_DELIVERY_BUNDLE } from './bundles/whatsapp-delivery';
 import { TECH_MOBILE_BUNDLE } from './bundles/tech-mobile';
 import { SIMULATOR_BUNDLE } from './bundles/simulator';
 import { SIMULATOR_ADMIN_BUNDLE } from './bundles/simulator-admin';
@@ -218,6 +219,7 @@ export {
   TECH_BUNDLE,
   SPEECH_BUNDLE,
   OPENWA_BUNDLE,
+  WHATSAPP_DELIVERY_BUNDLE,
   TECH_MOBILE_BUNDLE,
   SIMULATOR_BUNDLE,
   SIMULATOR_ADMIN_BUNDLE,
@@ -500,6 +502,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   techMobile: TECH_MOBILE_BUNDLE,
   speech: SPEECH_BUNDLE,
   openwa: OPENWA_BUNDLE,
+  whatsappDelivery: WHATSAPP_DELIVERY_BUNDLE,
   simulator: SIMULATOR_BUNDLE,
   simulatorAdmin: SIMULATOR_ADMIN_BUNDLE,
   simulatorStudio: SIMULATOR_STUDIO_BUNDLE,

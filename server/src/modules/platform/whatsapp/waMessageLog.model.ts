@@ -1,4 +1,5 @@
 import mongoose, { Schema, type Types } from 'mongoose';
+import { deliveryFieldsSchema, type DeliveryFields } from './delivery/delivery.fields';
 
 /**
  * One row per WhatsApp message Duncit tried to send on its own.
@@ -16,7 +17,7 @@ import mongoose, { Schema, type Types } from 'mongoose';
 export const WA_MESSAGE_STATUSES = ['SENDING', 'SENT', 'SKIPPED', 'FAILED'] as const;
 export type WaMessageStatus = (typeof WA_MESSAGE_STATUSES)[number];
 
-export interface IWaMessageLog {
+export interface IWaMessageLog extends DeliveryFields {
   _id: Types.ObjectId;
   /** The registry key, never the campaign name — renaming a campaign at AiSensy
    * must not orphan the history. */
@@ -86,6 +87,7 @@ const waMessageLogSchema = new Schema<IWaMessageLog>(
     msg_rate: { type: Number, default: 0 },
     duration_ms: { type: Number, default: 0 },
     holds_slot: { type: Boolean, default: true },
+    ...deliveryFieldsSchema,
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
@@ -102,6 +104,10 @@ waMessageLogSchema.index(
   { event_key: 1, entity_id: 1, destination: 1 },
   { unique: true, partialFilterExpression: { holds_slot: true } }
 );
+
+// A receipt names the message by AiSensy's id, or by Meta's.
+waMessageLogSchema.index({ submitted_message_id: 1 }, { partialFilterExpression: { submitted_message_id: { $gt: '' } } });
+waMessageLogSchema.index({ wamid: 1 }, { partialFilterExpression: { wamid: { $gt: '' } } });
 
 // The console reads newest-first, filtered by status.
 waMessageLogSchema.index({ created_at: -1 });

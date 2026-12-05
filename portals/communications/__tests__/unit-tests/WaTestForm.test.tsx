@@ -15,6 +15,10 @@ vi.mock('@apollo/client/react', async (io) => ({
   useQuery: () => ({ data: m.catalogue, loading: false, error: undefined, refetch: vi.fn() }),
 }));
 
+vi.mock('../../src/pages/whatsapp-page/wa-test-form/TestPreflight', () => ({
+  default: (p: { input: { destination: string } }) => <div>preflight:{p.input.destination}</div>,
+}));
+
 const template = {
   id: 'tpl-1',
   name: 'order_tpl',
@@ -90,7 +94,10 @@ describe('WaTestForm', () => {
     fireEvent.change(screen.getByLabelText(/User name/i), { target: { value: 'Asha' } });
     fireEvent.change(await screen.findByLabelText(/Value \{\{1\}\}/), { target: { value: 'Asha' } });
     const send = screen.getByRole('button', { name: 'Send test' });
+    expect(screen.queryByText(/preflight:/)).not.toBeInTheDocument();
     await waitFor(() => expect(send).toBeEnabled());
+    // The pre-check is offered only for a valid test, carrying exactly what would be sent.
+    expect(screen.getByText('preflight:919000000000')).toBeInTheDocument();
     fireEvent.click(send);
     await waitFor(() =>
       expect(h.onSubmit).toHaveBeenCalledWith({

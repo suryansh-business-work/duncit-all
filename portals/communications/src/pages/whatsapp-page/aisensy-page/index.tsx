@@ -8,6 +8,7 @@ import WaDashboard from '../wa-dashboard';
 import WaActivity from '../wa-hub/activity';
 import WaLogs from '../wa-logs';
 import WaSettings from '../wa-settings';
+import WaDelivery, { DeliveryDiagnostics, WebhookLogs } from '../wa-delivery';
 import { WaTestForm } from '../wa-test-form';
 import AisensyCampaigns from '../wa-aisensy/AisensyCampaigns';
 import AisensyTemplates from '../wa-aisensy/AisensyTemplates';
@@ -122,6 +123,9 @@ export default function AisensyWhatsappPage() {
             onClearCampaigns={logFilter.clear}
           />
         )}
+        {tab === 'delivery' && <WaDelivery />}
+        {tab === 'webhooks' && <WebhookLogs />}
+        {tab === 'diagnostics' && <DeliveryDiagnostics />}
         {tab === 'settings' && (
           <WaSettings
             names={data?.waCampaignNames ?? []}

@@ -76,7 +76,7 @@ const recipient = (over: Partial<WaCampaignRecipientDoc> = {}) => {
 const rowNow = async (row: { _id: Types.ObjectId }) => (await WaCampaignRecipientModel.findById(row._id).lean<WaCampaignRecipientDoc>()) as WaCampaignRecipientDoc;
 const now = async () => (await WaCampaignModel.findOne({ campaign_id: CAMPAIGN }).lean<WaCampaignDoc>()) as WaCampaignDoc;
 const heard = (by: Partial<Record<AisensyOutcome, Partial<AisensyContactOutcome>[]>>) =>
-  jest.mocked(campaignOutcome).mockImplementation(async (_id, outcome) => (by[outcome] ?? []).map((one) => ({ number: '', sent_at: null, delivered_at: null, read_at: null, ...one })));
+  jest.mocked(campaignOutcome).mockImplementation((_id, outcome) => Promise.resolve((by[outcome] ?? []).map((one) => ({ number: '', sent_at: null, delivered_at: null, read_at: null, failure_reason: '', ...one }))));
 
 describe('asked of AiSensy', () => {
   it('who it was delivered to, read by, answered by and followed by, with the times AiSensy has', async () => {
@@ -122,9 +122,32 @@ describe('asked of AiSensy', () => {
     const [lost, got] = [await recipient(), await recipient({ delivered_at: ago(MINUTE) })];
     heard({ FAILED: [{ number: lost.destination }, { number: got.destination }] });
     await syncCampaign(doc);
-    expect(await rowNow(lost)).toMatchObject({ status: 'FAILED', reason: UNDELIVERED, cost: 0 });
-    expect(await rowNow(got)).toMatchObject({ status: 'SENT', cost: 1 });
+    expect(await rowNow(lost)).toMatchObject({ status: 'FAILED', reason: UNDELIVERED, cost: 0, failed_at: expect.any(Date), failure_code: '', failure_reason: '' });
+    expect(await rowNow(got)).toMatchObject({ status: 'SENT', cost: 1, failed_at: null });
     expect(await now()).toMatchObject({ sent_count: 1, failed_count: 1 });
+  });
+
+  it('a failure AiSensy explains keeps AiSensy’s own words, never a sentence made up here', async () => {
+    const doc = await campaignDoc();
+    const row = await recipient();
+    heard({ FAILED: [{ number: row.destination, failure_reason: 'Message undeliverable' }] });
+    const at = new Date();
+    await syncCampaign(doc, at);
+    expect(await rowNow(row)).toMatchObject({ status: 'FAILED', reason: 'Message undeliverable', failure_reason: 'Message undeliverable', failed_at: at, cost: 0 });
+  });
+
+  it('a failure carries the provider’s code, and a long reason is cut to fit each field', async () => {
+    await campaignDoc();
+    const row = await recipient();
+    const reason = 'x'.repeat(1_200);
+    const at = new Date();
+    expect(await recordOutcome(row.toObject() as WaCampaignRecipientDoc, 'FAILED', at, { code: '131026', reason })).toBe(true);
+    const stored = await rowNow(row);
+    expect(stored).toMatchObject({ status: 'FAILED', failure_code: '131026', failed_at: at });
+    expect(stored.reason).toHaveLength(500);
+    expect(stored.failure_reason).toHaveLength(1_000);
+    // Heard again, it changes nothing: the row is no longer SENT.
+    expect(await recordOutcome(row.toObject() as WaCampaignRecipientDoc, 'FAILED', new Date(), { code: '1', reason: 'other' })).toBe(false);
   });
 
   it('a figure belongs to the message sent nearest to when AiSensy says it was', async () => {
@@ -144,7 +167,7 @@ describe('asked of AiSensy', () => {
     const doc = await campaignDoc();
     const row = await recipient();
     jest.mocked(campaignOutcome).mockImplementation(async (_id, outcome) => {
-      if (outcome === 'DELIVERED') return [{ number: row.destination, sent_at: null, delivered_at: null, read_at: null }];
+      if (outcome === 'DELIVERED') return [{ number: row.destination, sent_at: null, delivered_at: null, read_at: null, failure_reason: '' }];
       throw new Error('HTTP 500');
     });
     await syncCampaign(doc);
@@ -239,34 +262,61 @@ describe('when it is asked', () => {
 
 describe('a receipt AiSensy posts by itself', () => {
   it.each([
-    [{ status: 'delivered', messageId: 'm1', delivered_at: '2026-11-30T10:00:00Z' }, { message_id: 'm1', outcome: 'DELIVERED', at: new Date('2026-11-30T10:00:00Z') }],
-    [{ data: { message: { message_status: 'READ', submitted_message_id: 'm2', readAt: '2026-11-30T10:00:00Z' } } }, { message_id: 'm2', outcome: 'READ', at: new Date('2026-11-30T10:00:00Z') }],
-    [{ topic: 'message.status.updated', data: { messageStatus: 'undelivered', message_id: 'm3' } }, { message_id: 'm3', outcome: 'FAILED', at: null }],
-    [{ status: 'FAILED', submittedMessageId: 'm4', delivered_at: 'whenever' }, { message_id: 'm4', outcome: 'FAILED', at: null }],
-    [{ status: 'SENT', messageId: 'm5' }, null],
+    [
+      { status: 'delivered', messageId: 'm1', delivered_at: '2026-11-30T10:00:00Z' },
+      { message_id: 'm1', state: 'DELIVERED', outcome: 'DELIVERED', at: new Date('2026-11-30T10:00:00Z') },
+    ],
+    [
+      { data: { message: { message_status: 'READ', submitted_message_id: 'm2', readAt: '2026-11-30T10:00:00Z' } } },
+      { message_id: 'm2', state: 'READ', outcome: 'READ', at: new Date('2026-11-30T10:00:00Z') },
+    ],
+    [{ topic: 'message.status.updated', data: { messageStatus: 'undelivered', message_id: 'm3' } }, { message_id: 'm3', state: 'FAILED', outcome: 'FAILED', at: null }],
+    [{ status: 'FAILED', submittedMessageId: 'm4', delivered_at: 'whenever' }, { message_id: 'm4', state: 'FAILED', outcome: 'FAILED', at: null }],
+    [{ status: 'REPLIED', messageId: 'm7' }, { message_id: 'm7', state: 'REPLIED', outcome: 'REPLIED' }],
+    // WhatsApp's own "sent" is a receipt too, but no campaign outcome.
+    [{ status: 'SENT', messageId: 'm5' }, { message_id: 'm5', state: 'SENT', outcome: null }],
+    [{ a: { b: { c: { d: { status: 'READ', messageId: 'deep' } } } } }, { message_id: 'deep', state: 'READ', outcome: 'READ' }],
+    [{ list: [{ status: 'READ', messageId: 'm6' }] }, { message_id: 'm6', state: 'READ', outcome: 'READ' }],
     [{ status: 'READ' }, null],
-    [{ a: { b: { c: { d: { status: 'READ', messageId: 'deep' } } } } }, null],
-    [{ list: [{ status: 'READ', messageId: 'm6' }] }, null],
     ['READ', null],
     [null, null],
   ])('%j', (body, receipt) => {
-    expect(parseReceipt(body)).toEqual(receipt);
+    expect(parseReceipt(body)).toEqual(receipt && expect.objectContaining(receipt));
   });
 
-  it('is taken once, and only for a message a campaign sent', async () => {
+  const receiptFor = (message_id: string, state: 'DELIVERED' | 'READ', at: Date | null) => ({
+    message_id,
+    wamid: '',
+    state,
+    provider_status: state,
+    at,
+    failure_code: '',
+    failure_reason: '',
+    event_id: '',
+  });
+
+  it('is taken once, and only for a message one of our sends carries', async () => {
     await campaignDoc();
     const row = await recipient();
-    const receipt = { message_id: row.submitted_message_id, outcome: 'READ' as const, at: ago(MINUTE) };
-    expect(await takeReceipt(receipt)).toBe(true);
-    expect(await rowNow(row)).toMatchObject({ read_at: receipt.at, delivered_at: receipt.at });
+    const receipt = receiptFor(row.submitted_message_id, 'READ', ago(MINUTE));
+    expect(await takeReceipt(receipt, 'hook-1')).toBe(true);
+    const stored = await rowNow(row);
+    expect(stored).toMatchObject({ read_at: receipt.at, delivered_at: receipt.at, provider_status: 'READ' });
+    expect(stored.delivery_events).toEqual([expect.objectContaining({ state: 'READ', source: 'WEBHOOK', webhook_id: 'hook-1' })]);
     expect(await now()).toMatchObject({ read_count: 1 });
     expect(await takeReceipt(receipt)).toBe(true);
     expect(await events(CAMPAIGN)).toHaveLength(1);
     expect(await takeReceipt({ ...receipt, message_id: 'somebody-else' })).toBe(false);
+  });
+
+  it('a receipt that says no time of its own is stamped when it is taken', async () => {
+    await campaignDoc();
     const other = await recipient();
-    const at = new Date();
-    await takeReceipt({ message_id: other.submitted_message_id, outcome: 'DELIVERED', at: null }, at);
-    expect((await rowNow(other)).delivered_at).toEqual(at);
+    const before = Date.now();
+    await takeReceipt(receiptFor(other.submitted_message_id, 'DELIVERED', null));
+    const stamped = (await rowNow(other)).delivered_at as Date;
+    expect(stamped.getTime()).toBeGreaterThanOrEqual(before);
+    expect(stamped.getTime()).toBeLessThanOrEqual(Date.now());
   });
 });
 

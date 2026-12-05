@@ -113,3 +113,32 @@ prompts on these tools are unchanged.
 The check is only as complete as `listTemplates` / `listCampaigns` in
 `aisensy.project.ts`: if that list stops short, a name past its end is not seen.
 The claim still stops concurrent duplicates made through this server.
+
+## Delivery tracking
+
+AiSensy answers a send with `SENT` as soon as it has queued the message. That
+is not delivery. The real state only arrives later, in AiSensy's webhook or
+from its campaign reports. `modules/platform/whatsapp/delivery` therefore keeps
+the state apart from what AiSensy said at the send:
+
+- **Lifecycle.** `delivery.lifecycle.ts` works out the state at read time from
+  the stamps a message holds (`wa_sent_at`, `delivered_at`, `read_at`,
+  `replied_at`, `failed_at`, `expired_at`). `delivery.expressions.ts` holds the
+  same rules as aggregation expressions, so the log filters and counts on the
+  server. A message that hears nothing for 72 hours reads as UNKNOWN and is
+  never resent automatically. No migration is needed: the new fields are
+  additive, and older rows read as SUBMITTED or UNKNOWN.
+- **Webhook.** `delivery.webhook.ts` applies each receipt once. A repeat, or a
+  step backwards, changes nothing. Every post is stamped with what happened to
+  it, and a stored post can be replayed.
+- **Reconcile.** Every 5 minutes, `campaignTick` runs `reconcileDue`. It asks
+  AiSensy's campaign reports about messages that are still waiting: often on
+  the first day, hourly after that, and no longer once they are UNKNOWN.
+- **Retry.** `delivery.retry.ts` sends a failed AiSensy message again, once,
+  after the same consent checks as any send.
+
+Read it in Communications › WhatsApp › AiSensy (Delivery, Webhooks and
+Diagnostics tabs), over GraphQL (`whatsappDeliveryLog`,
+`whatsappDeliveryMessage`, `whatsappDeliveryStats`, `whatsappWebhookHealth`,
+`whatsappTestPreflight`), or through the `aisensy_*` MCP tools listed in the
+MCP README.

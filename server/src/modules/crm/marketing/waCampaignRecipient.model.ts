@@ -1,6 +1,7 @@
 import { Schema, model, type Types } from 'mongoose';
 import { FOUND_SOURCES, FOUND_VIA } from './contactMap/contactMap.types';
 import type { FoundOnRow } from './contactMap/contactMap.people';
+import { deliveryReceiptFieldsSchema, type DeliveryReceiptFields } from '@modules/platform/whatsapp/delivery/delivery.fields';
 import { AUDIENCE_LEAD_TYPES, type AudienceLeadType } from './crmAudience/crmAudience.types';
 import { CAMPAIGN_PERSON_TYPES, RECIPIENT_STATUSES, SKIP_REASONS, type CampaignPersonType, type RecipientStatus, type SkipReason } from './campaigns/campaign.types';
 
@@ -19,7 +20,7 @@ export type WaRecipientStatus = 'SENT' | 'SKIPPED' | 'FAILED';
  * own collection because a send is one row per recipient and a campaign
  * document must not grow with the audience.
  */
-export interface WaCampaignRecipient extends FoundOnRow {
+export interface WaCampaignRecipient extends FoundOnRow, DeliveryReceiptFields {
   campaign_id: string;
   /** One row per person; the row that is written to holds its number's slot. '' on rows an older send wrote. */
   slot: string;
@@ -112,6 +113,7 @@ const waCampaignRecipientSchema = new Schema<WaCampaignRecipient>(
     conversions: count,
     revenue: count,
     cost: count,
+    ...deliveryReceiptFieldsSchema,
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
@@ -124,6 +126,9 @@ waCampaignRecipientSchema.index({ campaign_id: 1, slot: 1 }, { unique: true, par
 waCampaignRecipientSchema.index({ lead_id: 1, status: 1, created_at: -1 }, { sparse: true });
 // The weekly marketing cap counts a number's recent sends across campaigns.
 waCampaignRecipientSchema.index({ destination: 1, status: 1, created_at: -1 });
+// A receipt names the message by AiSensy's id, or by Meta's.
+waCampaignRecipientSchema.index({ submitted_message_id: 1 }, { partialFilterExpression: { submitted_message_id: { $gt: '' } } });
+waCampaignRecipientSchema.index({ wamid: 1 }, { partialFilterExpression: { wamid: { $gt: '' } } });
 // One person's campaigns.
 waCampaignRecipientSchema.index({ user_id: 1, created_at: -1 }, { sparse: true });
 waCampaignRecipientSchema.index({ person_type: 1, person_id: 1, created_at: -1 }, { sparse: true });

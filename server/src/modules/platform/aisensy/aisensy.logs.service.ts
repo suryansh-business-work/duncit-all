@@ -6,6 +6,7 @@ import {
   type AisensyApiLogDoc,
   type AisensyWebhookLogDoc,
   type AisensyWebhookResult,
+  type WebhookProcessingStatus,
 } from './aisensy.logs.model';
 import { urlPath, webhookIds, type CorrelationIds } from './aisensy.logs.ops';
 import { redactForLog } from './aisensy.redact';
@@ -153,6 +154,8 @@ export interface AisensyApiLogFilter extends LogFilterBase {
 export interface AisensyWebhookLogFilter extends LogFilterBase {
   event?: string | null;
   result?: AisensyWebhookResult | null;
+  /** What became of a post after it was accepted: PROCESSED, DUPLICATE, UNMATCHED, FAILED or RECEIVED. */
+  processing_status?: WebhookProcessingStatus | null;
 }
 
 export interface PageArgs {
@@ -190,7 +193,7 @@ export function pageOf(args: PageArgs): { page: number; page_size: number } {
 }
 
 const API_ID_FIELDS = ['message_id', 'campaign_id', 'campaign_name', 'template_id', 'template_name'] as const;
-const WEBHOOK_ID_FIELDS = ['message_id', 'campaign_id'] as const;
+const WEBHOOK_ID_FIELDS = ['message_id', 'campaign_id', 'wamid'] as const;
 
 export function apiLogQuery(filter: AisensyApiLogFilter = {}): FilterQuery<AisensyApiLogDoc> {
   const operation = trimmed(filter.operation);
@@ -208,6 +211,7 @@ export function webhookLogQuery(filter: AisensyWebhookLogFilter = {}): FilterQue
     ...atRange(filter),
     ...(event ? { event } : {}),
     ...(filter.result ? { result: filter.result } : {}),
+    ...(filter.processing_status ? { processing_status: filter.processing_status } : {}),
     ...idSearch(filter.search, WEBHOOK_ID_FIELDS),
   };
 }
@@ -225,6 +229,13 @@ async function readPage<T extends { _id: Types.ObjectId; at: Date }>(model: Mode
 /** The API log, newest first, one page at a time. */
 export function listAisensyApiLogs(filter: AisensyApiLogFilter | null | undefined, args: PageArgs) {
   return readPage<AisensyApiLogDoc>(AisensyApiLogModel, apiLogQuery(filter ?? {}), args);
+}
+
+/** One webhook post by its id, with its id and time as text; null when it is not (or no longer) kept. */
+export async function aisensyWebhookLogById(id: string) {
+  if (!mongoose.isValidObjectId(id)) return null;
+  const doc = await AisensyWebhookLogModel.findById(id).lean<AisensyWebhookLogDoc>();
+  return doc ? { ...doc, id: String(doc._id), at: new Date(doc.at).toISOString() } : null;
 }
 
 /** The webhook log, newest first, one page at a time. */

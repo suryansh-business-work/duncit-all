@@ -86,6 +86,31 @@ export const aisensyLogTypeDefs = gql`
     payload: String!
     message_id: String!
     campaign_id: String!
+    "What became of an accepted post: RECEIVED (taken, not yet applied), PROCESSED (applied to a message), DUPLICATE (already known, nothing changed), UNMATCHED (no message has that id), FAILED (applying it went wrong; it can be replayed). Empty for a refused post or one from before this was recorded."
+    processing_status: String!
+    "When it was applied (ISO 8601); null until then."
+    processed_at: String
+    processing_ms: Int!
+    "How many times a person replayed it."
+    replay_count: Int!
+    "Why applying it failed. Empty otherwise."
+    error: String!
+    "MESSAGE (a one-off send) or RECIPIENT (a campaign send) when it matched one; empty otherwise."
+    matched_kind: String!
+    matched_id: String!
+    "The delivery state the message is in after this post."
+    delivery_state: String!
+    "The provider's own status word in the receipt, exactly as sent."
+    receipt_status: String!
+    "When the provider says it happened (ISO 8601); null when the receipt carried no time."
+    receipt_at: String
+    "Meta's message id, when the receipt carried it."
+    wamid: String!
+    failure_code: String!
+    "The provider's own failure text."
+    failure_reason: String!
+    "The provider's id for this event, used to spot repeats."
+    event_id: String!
   }
 
   type AisensyWebhookLogPage {
@@ -103,7 +128,9 @@ export const aisensyLogTypeDefs = gql`
     "One event, e.g. receipt.delivered."
     event: String
     result: AisensyWebhookResult
-    "An exact message id or campaign id."
+    "RECEIVED, PROCESSED, DUPLICATE, UNMATCHED or FAILED."
+    processing_status: String
+    "An exact message id, Meta message id (wamid) or campaign id."
     search: String
   }
 
@@ -112,5 +139,7 @@ export const aisensyLogTypeDefs = gql`
     aisensyApiLogs(filter: AisensyApiLogFilter, page: Int, page_size: Int): AisensyApiLogPage!
     "Every webhook post from AiSensy, accepted or refused, newest first. page starts at 1; page_size is 1 to 100 (default 25)."
     aisensyWebhookLogs(filter: AisensyWebhookLogFilter, page: Int, page_size: Int): AisensyWebhookLogPage!
+    "One webhook post by its id, as aisensyWebhookLogs lists it. Null when it is not (or no longer) kept."
+    aisensyWebhookLog(id: ID!): AisensyWebhookLog
   }
 `;

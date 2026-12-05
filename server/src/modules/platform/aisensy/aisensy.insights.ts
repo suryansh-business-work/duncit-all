@@ -71,6 +71,8 @@ export interface AisensyContactOutcome {
   sent_at: Date | null;
   delivered_at: Date | null;
   read_at: Date | null;
+  /** AiSensy's own words for a failed message, when its report carries any. */
+  failure_reason: string;
 }
 
 const moment = (value: unknown): Date | null => {
@@ -98,6 +100,11 @@ const contactOf = (row: Row): AisensyContactOutcome => ({
   sent_at: moment(row.sentAt),
   delivered_at: moment(row.deliveredAt),
   read_at: moment(row.readAt),
+  failure_reason:
+    text(row.failureReason) ||
+    text(row.failedReason) ||
+    text(row.failure_reason) ||
+    text(row.reason),
 });
 
 /** Everybody one outcome happened to, of one AiSensy campaign, in a window. */

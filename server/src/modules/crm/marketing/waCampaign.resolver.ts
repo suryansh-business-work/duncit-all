@@ -7,6 +7,7 @@ import { WHATSAPP_CAMPAIGN_ROLES } from './campaigns/campaign.access';
 import { CRM_AUDIENCE_SEND_ROLES, readsContacts } from './crmAudience/crmAudience.access';
 import type { GraphQLContext } from '@context';
 import { LOGS_READER, requireRole } from '@middleware/rbac';
+import { actorOf } from '@modules/platform/whatsapp/delivery/delivery.actor';
 
 // WhatsApp sends are run from the Communications console.
 const ADMIN_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'COMMUNICATIONS_MANAGER'];
@@ -144,9 +145,9 @@ export const waCampaignResolvers = {
       await requireCampaignAccess(ctx, args.campaign_id, ADMIN_ROLES, CRM_AUDIENCE_SEND_ROLES);
       return waCampaignService.retry(args.campaign_id);
     },
-    sendWaTestMessage: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_ROLES);
-      return waCampaignService.testSend(args.input);
+    sendWaTestMessage: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, ADMIN_ROLES);
+      return waCampaignService.testSend(args.input, await actorOf(user));
     },
     deleteWaCampaign: (_p: unknown, args: { campaign_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_ROLES);

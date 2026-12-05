@@ -11,7 +11,17 @@ type Translate = ReturnType<typeof useTranslation>['t'];
  * Activity counts messages from both providers, so it stays with AiSensy, where
  * the cost it reports is billed.
  */
-export type AisensyTab = 'dashboard' | 'activity' | 'campaigns' | 'templates' | 'automation' | 'logs' | 'settings';
+export type AisensyTab =
+  | 'dashboard'
+  | 'activity'
+  | 'campaigns'
+  | 'templates'
+  | 'automation'
+  | 'logs'
+  | 'delivery'
+  | 'webhooks'
+  | 'diagnostics'
+  | 'settings';
 export type OpenwaTab = 'groups' | 'accounts';
 
 export const WA_PATH = { aisensy: '/whatsapp/aisensy', openwa: '/whatsapp/openwa' } as const;
@@ -24,7 +34,7 @@ export const pathForTab = (tab: string | null): string =>
 
 /* The order a question is usually asked in: what did this cost, what can I
    send, what do those templates say, what goes out without anybody sending it,
-   what actually went out, and what does it cost. */
+   what actually went out, where each message really is, and what does it cost. */
 export const aisensyTabs = (t: Translate): DuncitTabItem<AisensyTab>[] => [
   { value: 'dashboard', label: t('shell.nav.dashboard'), testId: 'whatsapp-tab-dashboard' },
   { value: 'activity', label: t('marketing.waHub.tabActivity'), testId: 'whatsapp-tab-activity' },
@@ -32,6 +42,9 @@ export const aisensyTabs = (t: Translate): DuncitTabItem<AisensyTab>[] => [
   { value: 'templates', label: t('shell.nav.templates'), testId: 'whatsapp-tab-templates' },
   { value: 'automation', label: t('shell.nav.automation'), testId: 'whatsapp-tab-automation' },
   { value: 'logs', label: t('shell.nav.logs'), testId: 'whatsapp-tab-logs' },
+  { value: 'delivery', label: t('waDelivery.tabs.delivery'), testId: 'whatsapp-tab-delivery' },
+  { value: 'webhooks', label: t('waDelivery.tabs.webhooks'), testId: 'whatsapp-tab-webhooks' },
+  { value: 'diagnostics', label: t('waDelivery.tabs.diagnostics'), testId: 'whatsapp-tab-diagnostics' },
   { value: 'settings', label: t('shell.nav.settings'), testId: 'whatsapp-tab-settings' },
 ];
 

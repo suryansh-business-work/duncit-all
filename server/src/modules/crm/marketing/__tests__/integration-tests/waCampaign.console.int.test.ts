@@ -24,6 +24,7 @@ import { waCampaignResolvers } from '../../waCampaign.resolver';
 import { waCampaignService } from '../../waCampaign.service';
 import { WaPricingModel, getWaPricing, ratePerMessage } from '../../waPricing.model';
 import { waLogService } from '../../waLog.service';
+import { member } from '../../campaigns/__tests__/helpers';
 
 /**
  * The Communications console beside the campaign screens: what it reads of a
@@ -242,6 +243,17 @@ describe('who may', () => {
     ['waCampaignRecipientsCsv', (ctx) => Query.waCampaignRecipientsCsv(null, { campaign_id: 'x' }, ctx), LOG],
   ])('%s', async (_name, call, roles) => {
     expect((await through(call)).sort()).toEqual([...roles].sort());
+  });
+});
+
+describe('a test send', () => {
+  it('is filed under the person who sent it, by their name as the console shows it', async () => {
+    const asha = await member({ first_name: 'Asha', last_name: 'Rao' });
+    const testSend = jest.spyOn(waCampaignService, 'testSend').mockResolvedValue({ ok: true } as never);
+    const input = { wa_campaign_name: 'welcome_back', destination: '919876543210' };
+    await waCampaignResolvers.Mutation.sendWaTestMessage(null, { input }, makeContext({ id: String(asha._id), roles: ['COMMUNICATIONS_MANAGER'] }));
+    expect(testSend).toHaveBeenCalledWith(input, { id: String(asha._id), name: 'Asha Rao' });
+    testSend.mockRestore();
   });
 });
 

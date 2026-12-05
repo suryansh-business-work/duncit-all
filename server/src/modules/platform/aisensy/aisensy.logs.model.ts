@@ -17,6 +17,19 @@ const RETENTION_SECONDS = AISENSY_LOG_RETENTION_DAYS * 24 * 60 * 60;
 export const AISENSY_WEBHOOK_RESULTS = ['ACCEPTED', 'REJECTED'] as const;
 export type AisensyWebhookResult = (typeof AISENSY_WEBHOOK_RESULTS)[number];
 
+/**
+ * What became of an accepted delivery receipt once it was processed
+ * (`platform/whatsapp/delivery/delivery.webhook.ts`). Empty on rows that were
+ * never a receipt.
+ *  - RECEIVED   stored, not processed yet (or the server stopped mid-way)
+ *  - PROCESSED  it moved a message forward
+ *  - DUPLICATE  the message already knew this (a re-post, or an out-of-order receipt)
+ *  - UNMATCHED  no send of ours carries its id
+ *  - FAILED     processing threw; `error` says why, and it can be replayed
+ */
+export const WEBHOOK_PROCESSING_STATUSES = ['RECEIVED', 'PROCESSED', 'DUPLICATE', 'UNMATCHED', 'FAILED'] as const;
+export type WebhookProcessingStatus = (typeof WEBHOOK_PROCESSING_STATUSES)[number];
+
 const apiLogSchema = new Schema(
   {
     at: { type: Date, required: true, default: Date.now },
@@ -70,6 +83,26 @@ const webhookLogSchema = new Schema(
     payload: { type: String, default: '' },
     message_id: { type: String, default: '' },
     campaign_id: { type: String, default: '' },
+    // ── Processing (delivery receipts only) ──
+    processing_status: { type: String, enum: [...WEBHOOK_PROCESSING_STATUSES, ''], default: '' },
+    processed_at: { type: Date, default: null },
+    processing_ms: { type: Number, default: 0 },
+    /** How many times it was processed again by hand. */
+    replay_count: { type: Number, default: 0 },
+    error: { type: String, default: '' },
+    /** MESSAGE (the WhatsApp log) or RECIPIENT (a campaign recipient), and that row's id. */
+    matched_kind: { type: String, default: '' },
+    matched_id: { type: String, default: '' },
+    /** The message's state after this receipt. */
+    delivery_state: { type: String, default: '' },
+    // The receipt as it was read, so a replay never depends on the redacted, size-capped payload.
+    receipt_status: { type: String, default: '' },
+    receipt_at: { type: Date, default: null },
+    wamid: { type: String, default: '' },
+    failure_code: { type: String, default: '' },
+    failure_reason: { type: String, default: '' },
+    /** The provider's id for the post itself, when it gave one. */
+    event_id: { type: String, default: '' },
   },
   { collection: 'aisensy_webhook_logs', versionKey: false }
 );
@@ -77,6 +110,7 @@ webhookLogSchema.index({ at: 1 }, { expireAfterSeconds: RETENTION_SECONDS });
 webhookLogSchema.index({ event: 1, at: -1 });
 webhookLogSchema.index({ result: 1, at: -1 });
 webhookLogSchema.index({ message_id: 1 });
+webhookLogSchema.index({ processing_status: 1, at: -1 });
 webhookLogSchema.index({ campaign_id: 1 });
 
 export type AisensyWebhookLogDoc = InferSchemaType<typeof webhookLogSchema> & { _id: Types.ObjectId };

@@ -26,6 +26,12 @@ vi.mock('../../src/pages/whatsapp-page/wa-dashboard', () => ({
 vi.mock('../../src/pages/whatsapp-page/wa-hub/activity', () => ({ default: () => <div>tab:activity</div> }));
 vi.mock('@duncit/whatsapp-groups', () => ({ WhatsappGroupsPanel: () => <div>tab:groups</div> }));
 vi.mock('../../src/pages/whatsapp-page/wa-hub/accounts', () => ({ default: () => <div>tab:accounts</div> }));
+// The delivery tabs have their own suites (WaDelivery / DeliveryDrawer / DeliveryWebhooks).
+vi.mock('../../src/pages/whatsapp-page/wa-delivery', () => ({
+  default: () => <div>tab:delivery</div>,
+  WebhookLogs: () => <div>tab:webhooks</div>,
+  DeliveryDiagnostics: () => <div>tab:diagnostics</div>,
+}));
 vi.mock('../../src/pages/whatsapp-page/wa-automation', () => ({
   default: () => <div>tab:automation</div>,
 }));
@@ -176,6 +182,9 @@ describe('AisensyWhatsappPage', () => {
       'whatsapp-tab-templates',
       'whatsapp-tab-automation',
       'whatsapp-tab-logs',
+      'whatsapp-tab-delivery',
+      'whatsapp-tab-webhooks',
+      'whatsapp-tab-diagnostics',
       'whatsapp-tab-settings',
     ]);
   });
@@ -198,6 +207,9 @@ describe('AisensyWhatsappPage', () => {
 
   it.each([
     ['automation', 'tab:automation'],
+    ['delivery', 'tab:delivery'],
+    ['webhooks', 'tab:webhooks'],
+    ['diagnostics', 'tab:diagnostics'],
     ['templates', 'tab:templates'],
     ['logs', 'logs:'],
     ['settings', 'tab:settings:1:true'],

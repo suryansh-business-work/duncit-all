@@ -16,6 +16,7 @@ import { useTranslation } from '@duncit/app-settings';
 import TemplateInputs from '../wa-campaign-form/TemplateInputs';
 import { useTemplateFields } from '../wa-campaign-form/useTemplateFields';
 import TemplateSample from '../wa-aisensy/TemplateSample';
+import TestPreflight from './TestPreflight';
 import { campaignFor, templateFor, useCampaignOptions } from '../wa-aisensy/useAisensyCatalogue';
 import type { WaCampaignNameOption } from '../queries';
 import {
@@ -155,6 +156,8 @@ export default function WaTestForm({
                 buttons={values.buttons}
               />
             )}
+
+            {isValid && <TestPreflight input={toTestInput(values)} />}
           </Stack>
         </DialogContent>
         <DialogActions>

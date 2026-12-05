@@ -4,6 +4,7 @@ import { whatsappPreferenceService } from '../../whatsapp.preference.service';
 import { whatsappPreferenceLog } from '../../whatsapp.preference.log';
 import { deleteTemplate } from '@modules/platform/aisensy/aisensy.project';
 import { createCampaignOnce as createCampaign, createTemplateOnce as createTemplate } from '@modules/platform/aisensy/aisensy.createGuard';
+import { forgetCatalogue } from '../../delivery/delivery.catalogue';
 import { LOGS_READER } from '@middleware/rbac';
 import { makeContext } from '@test/harness';
 
@@ -22,6 +23,7 @@ jest.mock('../../whatsapp.preference.log', () => ({
 jest.mock('@modules/platform/aisensy/aisensy.project', () => ({
   deleteTemplate: jest.fn(),
 }));
+jest.mock('../../delivery/delivery.catalogue', () => ({ forgetCatalogue: jest.fn() }));
 jest.mock('@modules/platform/aisensy/aisensy.createGuard', () => ({
   createCampaignOnce: jest.fn(), createTemplateOnce: jest.fn(),
 }));
@@ -99,22 +101,41 @@ describe('AiSensy templates and campaigns', () => {
     expect(() => M.createAisensyTemplate({}, { input }, member)).toThrow();
   });
 
-  it('creates a campaign and deletes a template for the console only', () => {
+  it('creates a campaign and deletes a template for the console only', async () => {
+    (deleteTemplate as jest.Mock).mockResolvedValue(true);
     M.createAisensyCampaign({}, { input: { template_name: 't', campaign_name: 'c' } }, comms);
-    M.deleteAisensyTemplate({}, { template_id: 'tid' }, comms);
+    await expect(M.deleteAisensyTemplate({}, { template_id: 'tid' }, comms)).resolves.toBe(true);
     expect(createCampaign).toHaveBeenCalledWith('t', 'c');
     expect(deleteTemplate).toHaveBeenCalledWith('tid');
     expect(() => M.createAisensyCampaign({}, { input: {} }, member)).toThrow();
-    expect(() => M.deleteAisensyTemplate({}, { template_id: 'x' }, member)).toThrow();
+    await expect(M.deleteAisensyTemplate({}, { template_id: 'x' }, member)).rejects.toThrow();
+    expect(deleteTemplate).toHaveBeenCalledTimes(1);
   });
 
-  it('lets a marketing manager make what a WhatsApp campaign needs, and delete nothing', () => {
+  it('forgets the cached template list only after AiSensy deleted the template', async () => {
+    const order: string[] = [];
+    (deleteTemplate as jest.Mock).mockImplementation(() => {
+      order.push('delete');
+      return Promise.resolve(true);
+    });
+    (forgetCatalogue as jest.Mock).mockImplementation(() => order.push('forget'));
+    await M.deleteAisensyTemplate({}, { template_id: 'tid' }, comms);
+    expect(order).toEqual(['delete', 'forget']);
+  });
+
+  it('keeps the cached template list when AiSensy refuses the delete', async () => {
+    (deleteTemplate as jest.Mock).mockRejectedValue(new Error('AiSensy said no'));
+    await expect(M.deleteAisensyTemplate({}, { template_id: 'tid' }, comms)).rejects.toThrow('AiSensy said no');
+    expect(forgetCatalogue).not.toHaveBeenCalled();
+  });
+
+  it('lets a marketing manager make what a WhatsApp campaign needs, and delete nothing', async () => {
     const marketing = makeContext({ id: 'mk1', roles: ['MARKETING_MANAGER'] });
     M.createAisensyTemplate({}, { input }, marketing);
     M.createAisensyCampaign({}, { input: { template_name: 't', campaign_name: 'c' } }, marketing);
     expect(createTemplate).toHaveBeenCalledTimes(1);
     expect(createCampaign).toHaveBeenCalledWith('t', 'c');
-    expect(() => M.deleteAisensyTemplate({}, { template_id: 'x' }, marketing)).toThrow();
+    await expect(M.deleteAisensyTemplate({}, { template_id: 'x' }, marketing)).rejects.toThrow();
     expect(() => Q.whatsappScenarios({}, {}, marketing)).toThrow();
   });
 });

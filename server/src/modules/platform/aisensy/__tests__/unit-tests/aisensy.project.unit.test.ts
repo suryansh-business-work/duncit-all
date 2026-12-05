@@ -19,8 +19,12 @@ import {
   createTemplate,
   deleteTemplate,
   isProjectApiConfigured,
+  listAllDetailed,
   listCampaigns,
   listTemplates,
+  listTemplatesDetailed,
+  nextCursorOf,
+  templatesPagePath,
   needsMedia,
   projectConfig,
 } from '../../aisensy.project';
@@ -118,7 +122,7 @@ describe('every request', () => {
     fetchMock.mockResolvedValue(reply('nope', 500));
 
     await expect(listTemplates()).rejects.toThrow(
-      `AiSensy Project API: GET ${BASE}/wa_template/?limit=100&skip=0 → HTTP 500 nope`
+      `AiSensy Project API: GET ${BASE}/wa_template/?limit=100&skip=0&page=1 → HTTP 500 nope`
     );
   });
 
@@ -353,7 +357,7 @@ describe('listTemplates', () => {
     await listTemplates();
 
     const [url, init] = lastCall();
-    expect(url).toBe(`${BASE}/wa_template/?limit=100&skip=0`);
+    expect(url).toBe(`${BASE}/wa_template/?limit=100&skip=0&page=1`);
     expect(init.method).toBeUndefined();
     expect(init.headers).toEqual({ Accept: 'application/json', 'X-AiSensy-Project-API-Pwd': 'project-key' });
   });
@@ -401,7 +405,32 @@ describe('listTemplates', () => {
         { type: 'URL', text: 'Visit', url: 'https://duncit.example/{{2}}', url_param: 2 },
         { type: 'PHONE_NUMBER', text: 'Call', url: '', url_param: 0 },
       ],
+      rejected_reason: '',
+      quality: '',
     });
+  });
+
+  it('carries Meta’s rejection reason and quality rating under whichever name AiSensy uses', async () => {
+    configure();
+    fetchMock.mockResolvedValue(
+      reply([
+        { _id: 'a', name: 'a', language: 'en', status: 'REJECTED', rejected_reason: ' INVALID_FORMAT ', quality_score: 'RED' },
+        { _id: 'b', name: 'b', language: 'en', rejectedReason: 'TAG_CONTENT_MISMATCH', qualityScore: 'YELLOW' },
+        { _id: 'c', name: 'c', language: 'en', rejection_reason: 'SCAM', quality_rating: 'GREEN' },
+        { _id: 'd', name: 'd', language: 'en', quality: 'UNKNOWN' },
+        { _id: 'e', name: 'e', language: 'en' },
+      ])
+    );
+
+    const rows = await listTemplates();
+
+    expect(rows.map(({ rejected_reason, quality }) => [rejected_reason, quality])).toEqual([
+      ['INVALID_FORMAT', 'RED'],
+      ['TAG_CONTENT_MISMATCH', 'YELLOW'],
+      ['SCAM', 'GREEN'],
+      ['', 'UNKNOWN'],
+      ['', ''],
+    ]);
   });
 
   it('reads a Meta-shaped row off its components', async () => {
@@ -478,6 +507,111 @@ describe('listTemplates', () => {
     const rows = await listTemplates();
 
     expect(rows.map((row) => row.language)).toEqual(['en', 'hi']);
+  });
+});
+
+describe('reading every page', () => {
+  const rows = (from: number, count: number) => Array.from({ length: count }, (_, i) => ({ _id: `r${from + i}` }));
+  const keyOf = (row: Record<string, unknown>) => String(row._id);
+
+  it('asks for each page by offset, page number and the cursor AiSensy handed over', async () => {
+    const page = jest
+      .fn()
+      .mockResolvedValueOnce({ data: rows(0, 100), paging: { cursors: { after: ' c1 ' } } })
+      .mockResolvedValueOnce({ data: rows(100, 100), paging: { cursors: { after: 'c1' } } })
+      .mockResolvedValueOnce({ data: rows(200, 5) });
+
+    const result = await listAllDetailed(page, keyOf);
+
+    expect(result).toEqual({ rows: rows(0, 205), truncated: false });
+    expect(page.mock.calls.map(([cursor]) => cursor)).toEqual([
+      { skip: 0, page: 1, after: '' },
+      { skip: 100, page: 2, after: 'c1' },
+      // The same cursor again is no cursor at all: the walk falls back to the offset.
+      { skip: 200, page: 3, after: '' },
+    ]);
+  });
+
+  it('says the list is cut short when a full page brings nothing new and no way to the next', async () => {
+    const page = jest.fn().mockResolvedValue({ data: rows(0, 100) });
+
+    await expect(listAllDetailed(page, keyOf)).resolves.toEqual({ rows: rows(0, 100), truncated: true });
+    expect(page).toHaveBeenCalledTimes(2);
+  });
+
+  it('says it is cut short when AiSensy repeats the cursor it was just given', async () => {
+    const page = jest
+      .fn()
+      .mockResolvedValueOnce({ data: rows(0, 100), paging: { cursors: { after: 'c1' } } })
+      .mockResolvedValueOnce({ data: rows(0, 100), paging: { cursors: { after: 'c1' } } });
+
+    await expect(listAllDetailed(page, keyOf)).resolves.toEqual({ rows: rows(0, 100), truncated: true });
+  });
+
+  it('stops without calling it short when a page of repeats points somewhere new', async () => {
+    const page = jest
+      .fn()
+      .mockResolvedValueOnce({ data: rows(0, 100) })
+      .mockResolvedValueOnce({ data: rows(0, 100), paging: { cursors: { after: 'c9' } } });
+
+    await expect(listAllDetailed(page, keyOf)).resolves.toEqual({ rows: rows(0, 100), truncated: false });
+    expect(page).toHaveBeenCalledTimes(2);
+  });
+
+  it('gives up at the page backstop and says the list may be incomplete', async () => {
+    let from = 0;
+    const page = jest.fn(() => {
+      from += 100;
+      return Promise.resolve(rows(from, 100));
+    });
+
+    const result = await listAllDetailed(page, keyOf);
+
+    expect(page).toHaveBeenCalledTimes(20);
+    expect(result.rows).toHaveLength(2000);
+    expect(result.truncated).toBe(true);
+  });
+
+  it('reads AiSensy’s next cursor only when it is text', () => {
+    expect(nextCursorOf({ paging: { cursors: { after: ' abc ' } } })).toBe('abc');
+    expect(nextCursorOf({ paging: { cursors: { after: 42 } } })).toBe('');
+    expect(nextCursorOf({ paging: {} })).toBe('');
+    expect(nextCursorOf([])).toBe('');
+    expect(nextCursorOf(null)).toBe('');
+  });
+
+  it('builds the template page path with the cursor only when there is one', () => {
+    expect(templatesPagePath({ skip: 200, page: 3, after: '' })).toBe('wa_template/?limit=100&skip=200&page=3');
+    expect(templatesPagePath({ skip: 100, page: 2, after: 'c 1&x' })).toBe('wa_template/?limit=100&skip=100&page=2&after=c+1%26x');
+  });
+
+  it('tells the template reader when AiSensy cut the list short', async () => {
+    configure();
+    const full = Array.from({ length: 100 }, (_, i) => ({ _id: `t${i}`, name: `t${i}`, language: 'en' }));
+    fetchMock.mockResolvedValue(reply(full));
+
+    const { templates, truncated } = await listTemplatesDetailed();
+
+    expect(templates).toHaveLength(100);
+    expect(truncated).toBe(true);
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      `${BASE}/wa_template/?limit=100&skip=0&page=1`,
+      `${BASE}/wa_template/?limit=100&skip=100&page=2`,
+    ]);
+  });
+
+  it('follows a template cursor to the second page and calls the list complete', async () => {
+    configure();
+    const full = Array.from({ length: 100 }, (_, i) => ({ _id: `t${i}`, name: `t${i}`, language: 'en' }));
+    fetchMock
+      .mockResolvedValueOnce(reply({ data: full, paging: { cursors: { after: 'next1' } } }))
+      .mockResolvedValueOnce(reply({ data: [{ _id: 'last', name: 'last', language: 'hi' }] }));
+
+    const { templates, truncated } = await listTemplatesDetailed();
+
+    expect(templates.map((template) => template.id).slice(-2)).toEqual(['t99', 'last']);
+    expect(truncated).toBe(false);
+    expect(fetchMock.mock.calls[1][0]).toBe(`${BASE}/wa_template/?limit=100&skip=100&page=2&after=next1`);
   });
 });
 
@@ -577,7 +711,7 @@ describe('a second AiSensy number (account)', () => {
     await expect(listTemplates('second')).resolves.toEqual([]);
 
     const [url, init] = lastCall();
-    expect(url).toBe(`${SECOND_BASE}/wa_template/?limit=100&skip=0`);
+    expect(url).toBe(`${SECOND_BASE}/wa_template/?limit=100&skip=0&page=1`);
     expect(init.headers).toEqual({ Accept: 'application/json', 'X-AiSensy-Project-API-Pwd': 'second-key' });
   });
 });

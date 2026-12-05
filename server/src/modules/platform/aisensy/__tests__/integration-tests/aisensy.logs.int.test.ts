@@ -20,7 +20,7 @@ import {
   type AisensyApiLogDoc,
   type AisensyWebhookLogDoc,
 } from '../../aisensy.logs.model';
-import { listAisensyApiLogs, listAisensyWebhookLogs, recordApiCall, recordWebhook } from '../../aisensy.logs.service';
+import { aisensyWebhookLogById, listAisensyApiLogs, listAisensyWebhookLogs, recordApiCall, recordWebhook } from '../../aisensy.logs.service';
 import { projectRequest } from '../../aisensy.project';
 import { sendCampaign } from '../../aisensy.gateway';
 
@@ -276,5 +276,27 @@ describe('listAisensyWebhookLogs', () => {
     expect(receipts.total).toBe(1);
     expect(byCampaign.rows).toEqual([expect.objectContaining({ message_id: 'm1' })]);
     expect(before.rows).toEqual([expect.objectContaining({ message_id: 'wamid.1' })]);
+  });
+
+  it('finds a post by Meta’s id and filters by what became of it', async () => {
+    await AisensyWebhookLogModel.insertMany([
+      { at: new Date('2026-12-01T00:00:00Z'), event: 'receipt.delivered', result: 'ACCEPTED', message_id: 'm1', wamid: 'wamid.X', processing_status: 'PROCESSED' },
+      { at: new Date('2026-12-02T00:00:00Z'), event: 'receipt.read', result: 'ACCEPTED', message_id: 'm2', processing_status: 'UNMATCHED' },
+    ]);
+
+    expect((await listAisensyWebhookLogs({ search: 'wamid.X' }, {})).rows).toEqual([expect.objectContaining({ message_id: 'm1' })]);
+    expect((await listAisensyWebhookLogs({ processing_status: 'UNMATCHED' }, {})).rows).toEqual([expect.objectContaining({ message_id: 'm2' })]);
+  });
+});
+
+describe('aisensyWebhookLogById', () => {
+  it('reads one post with its id and time as text', async () => {
+    const row = await AisensyWebhookLogModel.create({ at: new Date('2026-12-03T00:00:00Z'), event: 'receipt.read', result: 'ACCEPTED', message_id: 'm1' });
+    expect(await aisensyWebhookLogById(String(row._id))).toMatchObject({ id: String(row._id), at: '2026-12-03T00:00:00.000Z', event: 'receipt.read', message_id: 'm1' });
+  });
+
+  it('is null for an id that is not one, or a post no longer kept', async () => {
+    expect(await aisensyWebhookLogById('nope')).toBeNull();
+    expect(await aisensyWebhookLogById('64b000000000000000000000')).toBeNull();
   });
 });

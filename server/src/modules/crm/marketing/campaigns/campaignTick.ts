@@ -12,6 +12,8 @@ import { emailEngine } from './email/email.engine';
 import { SOCIAL_TICK_MS, runSocialTick } from './social/social.tick';
 import { whatsappEngine } from './whatsapp/whatsapp.engine';
 import { syncOutcomes } from './whatsapp/whatsapp.outcomes';
+import { watchHealth } from '@modules/platform/whatsapp/delivery/delivery.health';
+import { reconcileDue } from '@modules/platform/whatsapp/delivery/delivery.reconcile';
 
 /**
  * The clocks behind campaigns. One process in the cluster runs them, and a run
@@ -67,6 +69,10 @@ const JOBS: readonly Omit<ClusterJob, 'component'>[] = [
   { operation: 'whatsapp', firstDelayMs: 45 * SECOND_MS, intervalMs: WHATSAPP_TICK_MS, run: () => runWhatsappTick() },
   { operation: 'app', firstDelayMs: 50 * SECOND_MS, intervalMs: APP_TICK_MS, run: () => runAppTick() },
   { operation: 'whatsappOutcomes', firstDelayMs: 3 * 60 * SECOND_MS, intervalMs: 2 * 60 * SECOND_MS, run: () => syncOutcomes() },
+  // Automatic, test and one-time-code messages nobody has heard back about: asked of AiSensy, never resent.
+  { operation: 'whatsappDelivery', firstDelayMs: 4 * 60 * SECOND_MS, intervalMs: 5 * 60 * SECOND_MS, run: () => reconcileDue() },
+  // Delivery tracking's own health: one error log when a check turns FAIL, for the log pipeline's alerts.
+  { operation: 'whatsappDeliveryHealth', firstDelayMs: 6 * 60 * SECOND_MS, intervalMs: 15 * 60 * SECOND_MS, run: () => watchHealth() },
   { operation: 'social', firstDelayMs: 90 * SECOND_MS, intervalMs: SOCIAL_TICK_MS, run: () => runSocialTick() },
   { operation: 'conversions', firstDelayMs: 5 * 60 * SECOND_MS, intervalMs: HOUR_MS / 4, run: () => runConversionTick() },
   { operation: 'orphans', firstDelayMs: 2 * 60 * SECOND_MS, intervalMs: HOUR_MS, run: () => closeOrphans() },

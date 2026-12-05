@@ -3,6 +3,7 @@ import { CategoryModel } from '@modules/pods/category/category.model';
 import { LocationModel } from '@modules/platform/location/location.model';
 import { CRM_LEAD_ENTITY_TYPES } from '@modules/crm/crm/crm.constants';
 import { usersByIds } from '@modules/crm/crmUser/crmUser.service';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 import { WaLeadListModel } from '@modules/crm/whatsapp/whatsapp.model.ops';
 import type { TableQueryInput } from '@utils/table-query';
 import { audienceMemberService } from '../audienceMember.service';
@@ -170,9 +171,15 @@ async function qualityClasses(): Promise<FieldOption[]> {
   return [...classes].map(([value, label]) => ({ value, label })).sort(byText);
 }
 
+/** The field's per-type lists with each CRM lead type's configured stages in place of the built-in ones. */
+async function withCrmStages(sets: NonNullable<FieldDef['optionsByType']>): Promise<NonNullable<FieldDef['optionsByType']>> {
+  const names = await Promise.all(CRM_LEAD_ENTITY_TYPES.map((type) => leadStageService.names(type)));
+  return { ...sets, ...Object.fromEntries(CRM_LEAD_ENTITY_TYPES.map((type, i) => [type, names[i]])) };
+}
+
 /** What a field can be, read where it is kept. */
 function choicesOf(def: FieldDef): Promise<OfferedOption[]> {
-  if (def.optionsByType) return Promise.resolve(optionsByType(def.optionsByType));
+  if (def.optionsByType) return withCrmStages(def.optionsByType).then(optionsByType);
   switch (def.optionsFrom) {
     case 'DISTINCT':
       return distinctOptions(def);

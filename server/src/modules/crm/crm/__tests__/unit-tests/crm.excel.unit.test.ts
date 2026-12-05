@@ -22,6 +22,24 @@ jest.mock('@modules/crm/leadDuplicate/leadDuplicate.service', () => ({
   findLeadDuplicates: jest.fn(),
 }));
 
+// A lead may only be imported in one of its type's stages; the stage list has
+// its own tests. Here the built-in list stands in for what Settings holds.
+jest.mock('@modules/crm/leadStage/leadStage.service', () => {
+  const { GraphQLError } = jest.requireActual('graphql');
+  const STAGES = ['New', 'Contacted', 'Qualified', 'Follow-up', 'Negotiation', 'Won', 'Lost'];
+  return {
+    leadStageService: {
+      resolveStatus: jest.fn(async (_type: string, status: unknown) => {
+        const given = typeof status === 'string' ? status.trim() : '';
+        if (!given) return 'New';
+        const match = STAGES.find((name) => name.toLowerCase() === given.toLowerCase());
+        if (!match) throw new GraphQLError(`"${given}" is not a stage of this lead type. Use one of: ${STAGES.join(', ')}.`, { extensions: { code: 'BAD_USER_INPUT', reason: 'UNKNOWN_STAGE' } });
+        return match;
+      }),
+    },
+  };
+});
+
 import { VenueLeadModel, HostLeadModel } from '../../crm.model';
 import { findLeadDuplicates } from '@modules/crm/leadDuplicate/leadDuplicate.service';
 import {
@@ -358,6 +376,19 @@ describe('importLeads', () => {
     expect(venues.create).toHaveBeenCalledWith(
       expect.objectContaining({ lead_status: 'New', priority: 'Medium' })
     );
+  });
+
+  it('stores a status in its stage’s spelling, and turns down a row whose status is not a stage', async () => {
+    const base64 = sheetBase64([...VENUE_HEADER, 'lead_status'], [
+      ['Sunset Hall', 'Pune', '1 MG Road', 'Rohan', '9876543210', 'won'],
+      ['Moonrise', 'Goa', '2 Beach Road', 'Priya', '9876543211', 'Maybe later'],
+    ]);
+
+    const result = await importLeads('VENUE_LEAD', base64);
+
+    expect(venues.create).toHaveBeenCalledWith(expect.objectContaining({ venue_name: 'Sunset Hall', lead_status: 'Won' }));
+    expect(result.inserted).toBe(1);
+    expect(result.errors).toEqual([{ row: 3, message: expect.stringContaining('"Maybe later" is not a stage of this lead type') }]);
   });
 
   it('needs only a name for a host lead', async () => {

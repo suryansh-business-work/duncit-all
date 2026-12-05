@@ -396,6 +396,10 @@ export const crmTypeDefs = gql`
     lead_sources: [String!]!
     venue_lead_statuses: [String!]!
     host_lead_statuses: [String!]!
+    "Each lead type's stages in funnel order (CRM › Leads › Settings › Lead Stages)."
+    ecomm_lead_statuses: [String!]!
+    creator_lead_statuses: [String!]!
+    community_lead_statuses: [String!]!
     priorities: [String!]!
     host_types: [String!]!
     host_interests: [String!]!

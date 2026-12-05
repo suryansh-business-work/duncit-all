@@ -33,7 +33,11 @@ export interface FieldDef {
   lead_types?: readonly AudienceLeadType[];
   /** A fixed list of values. */
   options?: readonly string[];
-  /** A fixed list of values that is not the same for every lead type. */
+  /**
+   * A list of values that is not the same for every lead type. A CRM lead type's
+   * list is its configured stages (CRM › Leads › Settings › Lead Stages), read
+   * when offered; the list here stands for the other types.
+   */
   optionsByType?: Readonly<Record<AudienceLeadType, readonly string[]>>;
   /** Values read from the data instead: the stored ones, or a named source. */
   optionsFrom?: 'DISTINCT' | 'STAFF' | 'SUPER_CATEGORIES' | 'CATEGORIES' | 'SUB_CATEGORIES' | 'LOCATION_CITIES' | 'QUALITY_CLASSES' | 'WA_LISTS';

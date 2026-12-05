@@ -6,6 +6,7 @@ import { CRM_PROMPTS } from './crm.prompts';
 import { CRM_LEAD_AI_PROMPTS } from './crmLeadAi.prompts';
 import { CRM_WHATSAPP_PROMPTS } from './crmWhatsapp.prompts';
 import { CRM_LEAD_RESEARCH_PROMPTS } from './crmLeadResearch.prompts';
+import { CRM_LEAD_FUNNEL_PROMPTS } from './crmLeadFunnel.prompts';
 import { PLATFORM_PROMPTS } from './platform.prompts';
 import { MARKETING_PROMPTS } from './marketing.prompts';
 import { COMPETITOR_PROMPTS } from './competitors.prompts';
@@ -48,6 +49,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...CRM_LEAD_AI_PROMPTS,
   ...CRM_WHATSAPP_PROMPTS,
   ...CRM_LEAD_RESEARCH_PROMPTS,
+  ...CRM_LEAD_FUNNEL_PROMPTS,
   ...PLATFORM_PROMPTS,
   ...MARKETING_PROMPTS,
   ...IG_LEAD_PROMPTS,

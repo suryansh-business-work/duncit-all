@@ -1,5 +1,5 @@
 import { LEAD_NAME_FIELDS } from '@modules/crm/crm/leadModels';
-import { WON_LEAD_STATUS } from '@modules/crm/crm/crm.constants';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 import { LeadCandidateModel } from '@modules/crm/leadResearch/leadResearch.model';
 import { leadModel } from './leadQuality.lead';
 import { LeadQualityModel } from './leadQuality.model';
@@ -42,7 +42,7 @@ interface Facets {
   top: Array<{ _id: unknown; name: string; city: string; quality: { score: number; classification_label: string; qualification: string } }>;
 }
 
-function pipeline(entity_type: QualityLeadType, since: Date): Record<string, unknown>[] {
+function pipeline(entity_type: QualityLeadType, since: Date, wonNames: readonly string[]): Record<string, unknown>[] {
   return [
     {
       $facet: {
@@ -81,7 +81,7 @@ function pipeline(entity_type: QualityLeadType, since: Date): Record<string, unk
               _id: '$quality.classification',
               label: { $first: '$quality.classification_label' },
               leads: { $sum: 1 },
-              won: countIf({ $eq: ['$lead_status', WON_LEAD_STATUS] }),
+              won: countIf({ $in: ['$lead_status', wonNames] }),
             },
           },
         ],
@@ -165,7 +165,10 @@ export async function leadQualityAnalytics(entity_type?: QualityLeadType | null,
   const types = entity_type ? [entity_type] : [...QUALITY_LEAD_TYPES];
   const since = new Date(now.getTime() - TREND_WEEKS * 7 * DAY_MS);
   const facets = await Promise.all(
-    types.map(async (type) => ({ type, facets: (await leadModel(type).aggregate<Facets>(pipeline(type, since)))[0] }))
+    types.map(async (type) => {
+      const { won } = await leadStageService.outcomeNames(type);
+      return { type, facets: (await leadModel(type).aggregate<Facets>(pipeline(type, since, won)))[0] };
+    })
   );
   const all = facets.filter((f): f is { type: QualityLeadType; facets: Facets } => Boolean(f.facets));
   const cities = mergeBy(all.flatMap((f) => f.facets.cities), (c) => c._id, (into, row) => {

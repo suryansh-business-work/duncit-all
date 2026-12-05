@@ -8,6 +8,7 @@ import { LEAD_LABELS, LEAD_MODELS, LEAD_NAME_FIELDS } from '@modules/crm/crm/lea
 import { leadQualityService } from '@modules/crm/leadQuality/leadQuality.service';
 import { namesForNote, recordsLeftBehind, repointLinkedRecords, unlinkHostFromVenues } from './leadMove.linked';
 import { buildMovedLead, MOVE_LIMITS, moveProblem } from './leadMove.rules';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 
 /**
  * Move CRM leads to another lead type — a host lead filed under venue leads
@@ -133,10 +134,12 @@ async function moveInSession(plan: MovePlan, leadId: Types.ObjectId, actor: Move
   const names = await namesForNote(source, hasPath, session);
   const linkedVenueNames = plan.from === 'HOST_LEAD' ? await unlinkHostFromVenues(leadId, session) : [];
   const leftBehind = await recordsLeftBehind(plan.from, plan.to, leadId, session);
+  const [fromStages, toStages] = await Promise.all([leadStageService.names(plan.from), leadStageService.names(plan.to)]);
   const { doc, carried } = buildMovedLead(source, {
     from: plan.from,
     to: plan.to,
     hasPath,
+    stages: { from: fromStages, to: toStages },
     movedAt: new Date(),
     actorName: actor.name,
     reason: plan.reason,

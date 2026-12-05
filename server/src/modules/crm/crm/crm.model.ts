@@ -1,5 +1,5 @@
 import { Schema, model, Types, InferSchemaType } from 'mongoose';
-import { VENUE_LEAD_STATUSES, HOST_LEAD_STATUSES, PRIORITIES, ACTIVITY_TYPES } from './crm.constants';
+import { PRIORITIES, ACTIVITY_TYPES } from './crm.constants';
 
 export const contactSchema = new Schema(
   {
@@ -173,7 +173,7 @@ const venueLeadSchema = new Schema(
     assigned_to: { type: String, trim: true, default: '' },
     // The CRM team member (users._id) behind assigned_to; null for unassigned or legacy free text.
     assigned_user_id: { type: String, default: null, index: true },
-    lead_status: { type: String, enum: VENUE_LEAD_STATUSES, default: 'New', index: true },
+    lead_status: { type: String, default: 'New', index: true }, // a stage name, checked against crm_lead_stages by the services
     priority: { type: String, enum: PRIORITIES, default: 'Medium', index: true },
     next_follow_up_date: { type: Date, default: null },
     remarks: { type: String, trim: true, default: '' },
@@ -229,7 +229,7 @@ const hostLeadSchema = new Schema(
     assigned_to: { type: String, trim: true, default: '' },
     // The CRM team member (users._id) behind assigned_to; null for unassigned or legacy free text.
     assigned_user_id: { type: String, default: null, index: true },
-    lead_status: { type: String, enum: HOST_LEAD_STATUSES, default: 'New', index: true },
+    lead_status: { type: String, default: 'New', index: true }, // a stage name, checked against crm_lead_stages by the services
     priority: { type: String, enum: PRIORITIES, default: 'Medium', index: true },
     next_follow_up_date: { type: Date, default: null },
     notes: { type: String, trim: true, default: '' },
@@ -279,7 +279,7 @@ const ecommLeadSchema = new Schema(
     assigned_to: { type: String, trim: true, default: '' },
     // The CRM team member (users._id) behind assigned_to; null for unassigned or legacy free text.
     assigned_user_id: { type: String, default: null, index: true },
-    lead_status: { type: String, enum: HOST_LEAD_STATUSES, default: 'New', index: true },
+    lead_status: { type: String, default: 'New', index: true }, // a stage name, checked against crm_lead_stages by the services
     priority: { type: String, enum: PRIORITIES, default: 'Medium', index: true },
     next_follow_up_date: { type: Date, default: null },
     notes: { type: String, trim: true, default: '' },

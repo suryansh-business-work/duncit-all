@@ -26,6 +26,7 @@ import { LEAD_MODELS } from './leadModels';
 import { leadUpdate, type LeadGeoKind } from '@modules/crm/leadGeo/leadGeo.place';
 import { nearbyLeadTable, type LeadNearInput } from '@modules/crm/leadGeo/leadGeo.nearby';
 import { leadQualityService } from '@modules/crm/leadQuality/leadQuality.service';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 import { leadPlatformFilter, splitPlatformFilter } from '@modules/crm/leadUserMatch/leadUserMatch';
 
 // Re-exported: leadMedia.service and older callers import LEAD_MODELS from here.
@@ -384,14 +385,21 @@ async function loadServiceNames(kind: ServiceKind): Promise<string[]> {
   return names.includes('Other') ? names : [...names, 'Other'];
 }
 
+/** Every lead type's stage names, in funnel order. */
+async function stageNamesByType(): Promise<Record<C.CrmLeadEntityType, string[]>> {
+  const lists = await Promise.all(C.CRM_LEAD_ENTITY_TYPES.map((type) => leadStageService.names(type)));
+  return Object.fromEntries(C.CRM_LEAD_ENTITY_TYPES.map((type, i) => [type, lists[i]])) as Record<C.CrmLeadEntityType, string[]>;
+}
+
 export const crmService = {
   async config() {
     const { managedOptionService } = await import('@modules/crm/managedOption/managedOption.service');
-    const [venueServices, hostServices, amenities, eventSuitability] = await Promise.all([
+    const [venueServices, hostServices, amenities, eventSuitability, stages] = await Promise.all([
       loadServiceNames('VENUE'),
       loadServiceNames('HOST'),
       managedOptionService.activeNames('AMENITY'),
       managedOptionService.activeNames('EVENT_SUITABILITY'),
+      stageNamesByType(),
     ]);
     // services_offered_options stays around as the union of both — kept for
     // older callers / dashboard widgets that aggregate venue + host together.
@@ -406,8 +414,14 @@ export const crmService = {
       pricing_models: C.PRICING_MODELS,
       amenities,
       lead_sources: C.LEAD_SOURCES,
-      venue_lead_statuses: C.VENUE_LEAD_STATUSES,
-      host_lead_statuses: C.HOST_LEAD_STATUSES,
+      // Each lead type's stages (CRM › Leads › Settings › Lead Stages). Ecomm,
+      // creator and community forms read host_lead_statuses before they had
+      // their own lists, so older builds keep a working dropdown.
+      venue_lead_statuses: stages.VENUE_LEAD,
+      host_lead_statuses: stages.HOST_LEAD,
+      ecomm_lead_statuses: stages.ECOMM_LEAD,
+      creator_lead_statuses: stages.CREATOR_LEAD,
+      community_lead_statuses: stages.COMMUNITY_LEAD,
       priorities: C.PRIORITIES,
       host_types: C.HOST_TYPES,
       host_interests: C.HOST_INTERESTS,
@@ -660,14 +674,14 @@ export const crmService = {
     return doc ? pub(doc) : null;
   },
   async createVenueLead(input: any) {
-    const safe = await applyAssignee(normaliseLeadInput(input));
+    const safe = await leadStageService.withStatus('VENUE_LEAD', await applyAssignee(normaliseLeadInput(input)), 'CREATE');
     await assertNoLeadDuplicates(safe, { entity_type: 'VENUE_LEAD' });
     const created = await VenueLeadModel.create({ ...safe, next_follow_up_date: parseDate(safe.next_follow_up_date) });
     await leadQualityService.refreshAfterSave('VENUE_LEAD', String(created._id), 'CREATE');
     return pub(created);
   },
   async updateVenueLead(id: string, input: any) {
-    const safe = await applyAssignee(normaliseLeadInput(input), { entity_type: 'VENUE_LEAD', id });
+    const safe = await leadStageService.withStatus('VENUE_LEAD', await applyAssignee(normaliseLeadInput(input), { entity_type: 'VENUE_LEAD', id }), 'UPDATE');
     await assertNoLeadDuplicates(safe, { entity_type: 'VENUE_LEAD', id });
     const updated = await VenueLeadModel.findByIdAndUpdate(
       id,
@@ -700,7 +714,7 @@ export const crmService = {
     return doc ? pub(doc) : null;
   },
   async createHostLead(input: any) {
-    const safe = await applyAssignee(normaliseLeadInput(input));
+    const safe = await leadStageService.withStatus('HOST_LEAD', await applyAssignee(normaliseLeadInput(input)), 'CREATE');
     await assertNoLeadDuplicates(safe, { entity_type: 'HOST_LEAD' });
     const created = await HostLeadModel.create({
       ...safe,
@@ -711,7 +725,7 @@ export const crmService = {
     return pub(created);
   },
   async updateHostLead(id: string, input: any) {
-    const safe = await applyAssignee(normaliseLeadInput(input), { entity_type: 'HOST_LEAD', id });
+    const safe = await leadStageService.withStatus('HOST_LEAD', await applyAssignee(normaliseLeadInput(input), { entity_type: 'HOST_LEAD', id }), 'UPDATE');
     await assertNoLeadDuplicates(safe, { entity_type: 'HOST_LEAD', id });
     const updated = await HostLeadModel.findByIdAndUpdate(
       id,
@@ -751,14 +765,14 @@ export const crmService = {
     return doc ? pub(doc) : null;
   },
   async createEcommLead(input: any) {
-    const safe = await applyAssignee(normaliseLeadInput(input));
+    const safe = await leadStageService.withStatus('ECOMM_LEAD', await applyAssignee(normaliseLeadInput(input)), 'CREATE');
     await assertNoLeadDuplicates(safe, { entity_type: 'ECOMM_LEAD' });
     const created = await EcommLeadModel.create({ ...safe, next_follow_up_date: parseDate(safe.next_follow_up_date) });
     await leadQualityService.refreshAfterSave('ECOMM_LEAD', String(created._id), 'CREATE');
     return pub(created);
   },
   async updateEcommLead(id: string, input: any) {
-    const safe = await applyAssignee(normaliseLeadInput(input), { entity_type: 'ECOMM_LEAD', id });
+    const safe = await leadStageService.withStatus('ECOMM_LEAD', await applyAssignee(normaliseLeadInput(input), { entity_type: 'ECOMM_LEAD', id }), 'UPDATE');
     await assertNoLeadDuplicates(safe, { entity_type: 'ECOMM_LEAD', id });
     const updated = await EcommLeadModel.findByIdAndUpdate(
       id,

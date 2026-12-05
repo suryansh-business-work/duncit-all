@@ -45,11 +45,10 @@ export const AMENITIES = [
 /** The lead_source of a lead added from a CRM › Lead Research candidate. */
 export const RESEARCH_LEAD_SOURCE = 'Lead Research';
 export const LEAD_SOURCES = ['Referral', 'Website', 'WhatsApp', 'Instagram', 'Walk-in', 'Partner', 'Cold Outreach', RESEARCH_LEAD_SOURCE, 'Other'];
+/** The built-in stage lists every lead type starts with; the live lists are CRM › Leads › Settings › Lead Stages (crm_lead_stages). */
 export const VENUE_LEAD_STATUSES = ['New', 'Contacted', 'Follow-up', 'Negotiation', 'Won', 'Lost'];
 export const HOST_LEAD_STATUSES = ['New', 'Contacted', 'Qualified', 'Follow-up', 'Negotiation', 'Won', 'Lost'];
 export const PRIORITIES = ['Low', 'Medium', 'High'];
-/** The pipeline status every lead kind ends on when it converts (lead quality conversion analytics). */
-export const WON_LEAD_STATUS = 'Won';
 
 export const HOST_TYPES = [
   'Individual', 'Community Admin', 'Event Organizer', 'Coach / Trainer',

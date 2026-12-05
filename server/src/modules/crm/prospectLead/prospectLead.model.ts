@@ -7,7 +7,7 @@ import {
   serviceOfferedSchema,
   socialLinkSchema,
 } from '@modules/crm/crm/crm.model';
-import { HOST_LEAD_STATUSES, PRIORITIES } from '@modules/crm/crm/crm.constants';
+import { PRIORITIES } from '@modules/crm/crm/crm.constants';
 
 /**
  * Creator and community leads — prospects worked from the CRM's Leads section.
@@ -32,7 +32,7 @@ const leadBackbone: SchemaDefinition = {
   assigned_to: { type: String, trim: true, default: '' },
   // The CRM team member (users._id) behind assigned_to; null for unassigned or legacy free text.
   assigned_user_id: { type: String, default: null, index: true },
-  lead_status: { type: String, enum: HOST_LEAD_STATUSES, default: 'New', index: true },
+  lead_status: { type: String, default: 'New', index: true }, // a stage name, checked against crm_lead_stages by the services
   priority: { type: String, enum: PRIORITIES, default: 'Medium', index: true },
   next_follow_up_date: { type: Date, default: null },
   notes: { type: String, trim: true, default: '' },

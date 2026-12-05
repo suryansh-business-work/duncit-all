@@ -1,5 +1,7 @@
 import { CRM_LEAD_ENTITY_TYPES, HOST_LEAD_STATUSES, type CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
 import { CANDIDATE_STATUSES } from '@modules/crm/leadResearch/leadResearch.model';
+import { mergeOrder } from '@modules/crm/leadStage/leadFunnel.merge';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 import { consoleLink } from './links';
 import { userNames } from './lookups';
 import type { AnalyticsWindow } from './window';
@@ -47,8 +49,18 @@ const BANDS = ['0', '1', '2', '3', '4'];
 const OWNER_COLUMNS = ['lead_owner_added', 'lead_owner_open', 'lead_owner_won', 'lead_owner_late'];
 /** The types with a trend line of their own; brand, creator and community leads share the third. */
 const OWN_LINE: ReadonlySet<CrmLeadEntityType> = new Set<CrmLeadEntityType>(['VENUE_LEAD', 'HOST_LEAD']);
-/** Every status a lead of any type can stand on. Venue leads only skip Qualified. */
-const STATUSES = HOST_LEAD_STATUSES;
+/** The built-in stages: their slices keep the translated label every client already has. */
+const BUILT_IN_STATUSES: ReadonlySet<string> = new Set(HOST_LEAD_STATUSES);
+
+/** Every lead type's configured stages, each name once, in an order every type agrees with. */
+async function stageNames(): Promise<string[]> {
+  const lists = await Promise.all(CRM_LEAD_ENTITY_TYPES.map((type) => leadStageService.names(type)));
+  return mergeOrder(lists);
+}
+
+/** One slice per stage; a stage added in Settings is named by itself, as nothing translates it. */
+const stageSlices = (names: readonly string[], counts: ReadonlyMap<string, number>): AnalyticsSlice[] =>
+  names.map((key) => ({ key, label: BUILT_IN_STATUSES.has(key) ? null : key, value: counts.get(key) ?? 0 }));
 
 type Research = Awaited<ReturnType<typeof loadResearch>>;
 
@@ -165,7 +177,8 @@ function namedSlices(rows: readonly Tally[]): AnalyticsSlice[] {
 function leadBreakdowns(
   collections: readonly LeadCollection[],
   window: AnalyticsWindow,
-  research: Research
+  research: Research,
+  stages: readonly string[]
 ): AnalyticsBreakdown[] {
   const perType = new Map<string, number>(
     collections.map((item) => [item.type, added([item], window, (row) => row.leads).now])
@@ -183,7 +196,7 @@ function leadBreakdowns(
   const standing = { scope: 'ALL_TIME', ordered: true } as const;
   return [
     breakdown('lead_by_type', fixedSlices(CRM_LEAD_ENTITY_TYPES, perType)),
-    breakdown('lead_by_status', fixedSlices(STATUSES, perStatus), standing),
+    breakdown('lead_by_status', stageSlices(stages, perStatus), standing),
     breakdown('lead_by_source', namedSlices(collections.flatMap((item) => item.sources))),
     breakdown('lead_by_city', namedSlices(collections.flatMap((item) => item.cities))),
     breakdown('lead_quality_bands', fixedSlices(BANDS, perBand), { ...standing, link: QUALITY }),
@@ -213,10 +226,11 @@ async function ownerLeaderboard(collections: readonly LeadCollection[]): Promise
 }
 
 export async function crmLeadsAnalytics(window: AnalyticsWindow): Promise<EntityAnalyticsSections> {
-  const [collections, onDuncit, research] = await Promise.all([
+  const [collections, onDuncit, research, stages] = await Promise.all([
     loadLeads(window, new Date()),
     countLeadsOnDuncit(),
     loadResearch(window),
+    stageNames(),
   ]);
   const figures = leadFigures(collections, window);
   const found = researchFigures(research, window);
@@ -224,7 +238,7 @@ export async function crmLeadsAnalytics(window: AnalyticsWindow): Promise<Entity
     {
       kpis: leadKpis(collections, figures, found, research.waiting, onDuncit),
       trends: leadTrends(collections, figures, found, window),
-      breakdowns: leadBreakdowns(collections, window, research),
+      breakdowns: leadBreakdowns(collections, window, research, stages),
       leaderboard: await ownerLeaderboard(collections),
     },
     HOME

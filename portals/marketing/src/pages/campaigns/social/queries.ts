@@ -380,6 +380,13 @@ export const ACKNOWLEDGE_SOCIAL_CAMPAIGN_DELETIONS = gql`
   ${SOCIAL_INSIGHTS_FIELDS}
 `;
 
+/** The sidebar's Mark all as seen: every deleted post of one network's campaigns; how many were counted comes back. */
+export const ACKNOWLEDGE_SOCIAL_CHANNEL_DELETIONS = gql`
+  mutation AcknowledgeSocialChannelDeletions($channel: CampaignChannel!) {
+    acknowledgeSocialChannelDeletions(channel: $channel)
+  }
+`;
+
 /** A reel a post can be made from. */
 export interface ReelChoice {
   id: string;

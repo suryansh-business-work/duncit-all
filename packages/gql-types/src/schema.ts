@@ -26139,6 +26139,8 @@ export type Mutation = {
   acknowledgeHostRequest: HostRequest;
   /** Say that the deleted posts of a campaign have been seen. They stay marked as deleted; they are no longer counted as news. */
   acknowledgeSocialCampaignDeletions: SocialCampaignInsights;
+  /** Say that every deleted post of one network's campaigns has been seen, as the sidebar's Mark all as seen does. Returns how many were still counted. */
+  acknowledgeSocialChannelDeletions: Scalars['Int']['output'];
   /** Run on this model from now on. It has to be downloaded first. */
   activateWhisperModel: Scalars['Boolean']['output'];
   /** Give one person, channel or app extra AI usage until the current period ends. */
@@ -27705,6 +27707,8 @@ export type Mutation = {
   /** The content is fine: close every open report on it as DISMISSED. */
   markReportedContentOk: ContentReport;
   markSocialConversationRead: SocialConversationThread;
+  /** Mark every unread chat of one network as read, as the sidebar's Mark all as read does. Returns how many were unread. */
+  markSocialConversationsRead: Scalars['Int']['output'];
   /** Mark what they sent you as read. Returns how many that was. */
   markStaffThreadRead: Scalars['Int']['output'];
   markSupportChatRead: SupportChatSession;
@@ -30084,6 +30088,11 @@ export type MutationAcknowledgeHostRequestArgs = {
 
 export type MutationAcknowledgeSocialCampaignDeletionsArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationAcknowledgeSocialChannelDeletionsArgs = {
+  channel: CampaignChannel;
 };
 
 
@@ -33979,6 +33988,11 @@ export type MutationMarkReportedContentOkArgs = {
 
 export type MutationMarkSocialConversationReadArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationMarkSocialConversationsReadArgs = {
+  platform: SocialPlatform;
 };
 
 
@@ -48521,7 +48535,7 @@ export type Query = {
   campaignRecipientsTable: CampaignRecipientPage;
   /** How campaigns run: quiet hours, speeds, limits, attribution and link tags. */
   campaignSettings: CampaignSettings;
-  /** One page of campaigns, of the channels asked for or of every channel the viewer works with. list_id keeps the ones sent to one saved audience. */
+  /** One page of campaigns, of the channels asked for or of every channel the viewer works with. list_id keeps the ones sent to one saved audience; deleted_only keeps the ones with a post taken down on its network that nobody has marked as seen. */
   campaignsTable: CampaignPage;
   /**
    * PUBLIC. Every form anyone on the internet can post asks for one of these
@@ -52278,6 +52292,7 @@ export type QueryCampaignRecipientsTableArgs = {
 
 export type QueryCampaignsTableArgs = {
   channels?: InputMaybe<Array<CampaignChannel>>;
+  deleted_only?: InputMaybe<Scalars['Boolean']['input']>;
   list_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<TableQueryInput>;
 };

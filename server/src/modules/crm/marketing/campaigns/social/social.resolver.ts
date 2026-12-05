@@ -4,10 +4,10 @@ import { requireRole } from '@middleware/rbac';
 import { SOCIAL_CAMPAIGN_ROLES } from '../campaign.access';
 import { launchTime, type ScheduleInput } from '../campaign.resolver';
 import { campaign } from '../campaignService';
-import type { SocialChannel } from '../campaign.types';
+import { isSocialChannel, type SocialChannel } from '../campaign.types';
 import type { SocialCampaignInput } from './social.input';
 import { socialCampaignNetworks } from './social.networks';
-import { acknowledgeDeleted, deletedPostCounts } from './social.presence';
+import { acknowledgeChannelDeleted, acknowledgeDeleted, deletedPostCounts } from './social.presence';
 import { socialCampaignInsights } from './social.report';
 import { launchSocialCampaign, saveSocialCampaign, socialCampaignById } from './social.service';
 import { refreshSocialCampaign } from './social.tick';
@@ -56,6 +56,11 @@ export const campaignSocialResolvers = {
       const { channel } = await socialCampaignById(args.id);
       await acknowledgeDeleted(args.id, user.id);
       return socialCampaignInsights(channel, args.id);
+    },
+    acknowledgeSocialChannelDeletions: (_p: unknown, args: { channel: string }, ctx: GraphQLContext) => {
+      const user = mayUse(ctx);
+      if (!isSocialChannel(args.channel)) throw new GraphQLError('Deleted posts are kept only for the social networks.', { extensions: { code: 'BAD_USER_INPUT', field: 'channel' } });
+      return acknowledgeChannelDeleted(args.channel, user.id);
     },
   },
 };

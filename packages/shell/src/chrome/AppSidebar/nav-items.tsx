@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Box, Collapse, List, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
+import { Box, Collapse, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { alpha, type Theme } from '@mui/material/styles';
 import { tokens } from '@duncit/theme';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
@@ -7,8 +7,9 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { NavLink } from 'react-router';
 import type { AppNavItem } from '../../types';
 import { AppIcon } from '../AppIcon';
-import { bestChild, groupActive, matches, navBadgeOf } from './helpers';
+import { bestChild, groupActive, hasNavBadge, matches, navBadgeOf } from './helpers';
 import { NavBadgeTooltip, NavCountBadge } from './NavCountBadge';
+import { NavItemMenu } from './NavItemMenu';
 
 /** Broadcast from the Expand-all / Collapse-all button: `nonce` forces groups to
  * re-sync their open state to `open` even after the user toggled them manually. */
@@ -67,7 +68,7 @@ const featuredLeafSx = {
 
 function LeafItem({ item, pathname, onNavigate, forceSelected }: Readonly<LeafItemProps>) {
   const selected = forceSelected ?? matches(pathname, item.to);
-  return (
+  const row = (
     <NavBadgeTooltip badge={item.badge}>
       <ListItemButton
         component={NavLink}
@@ -94,6 +95,13 @@ function LeafItem({ item, pathname, onNavigate, forceSelected }: Readonly<LeafIt
         <NavCountBadge badge={item.badge} />
       </ListItemButton>
     </NavBadgeTooltip>
+  );
+  // Waiting work with something to do about it gets a three-dot menu beside the row, never inside its link.
+  if (!hasNavBadge(item.badge) || !item.menu?.length) return row;
+  return (
+    <ListItem disablePadding secondaryAction={<NavItemMenu label={item.label} actions={item.menu} onNavigate={onNavigate} />} sx={{ '& .MuiListItemSecondaryAction-root': { right: 0 } }}>
+      {row}
+    </ListItem>
   );
 }
 

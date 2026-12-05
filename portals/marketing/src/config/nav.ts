@@ -6,6 +6,7 @@ import { APP_OCCASIONS_PATH } from '../pages/occasions-page/paths';
 import { COMPETITORS_ANALYSIS_PATH, COMPETITORS_LIST_PATH, COMPETITORS_PATH, COMPETITORS_SETTINGS_PATH, COMPETITORS_SUGGESTIONS_PATH } from '../pages/competitors/paths';
 import type { SocialChatNavChannel } from '../pages/direct-messages/queries';
 import { WEBSITE_CAMPAIGNS_PATH, WEBSITE_OCCASIONS_PATH, mayWorkOnWebsites } from '../pages/website-experience/paths';
+import { chatMenu, deletedMenu, type NavMenuHandlers } from './nav-menus';
 
 /**
  * The sidebar, grouped by what a marketer is doing: answering people,
@@ -48,11 +49,13 @@ const directMessages = (networks: readonly AppNavItem[]): AppNavItem =>
 
 const DIRECT_MESSAGES = directMessages(DM_LEAVES.map(({ item }) => item));
 
-/** The chats this team can open: a network is listed only once an account on it is connected and may message. */
-function openNetworks(channels: readonly SocialChatNavChannel[]): AppNavItem[] {
+/** The chats this team can open: a network is listed only once an account on it is connected and may message. Its unread count has a menu. */
+function openNetworks(channels: readonly SocialChatNavChannel[], handlers?: NavMenuHandlers): AppNavItem[] {
   return DM_LEAVES.flatMap(({ platform, item }) => {
     const channel = channels.find((one) => one.platform === platform);
-    return channel?.enabled ? [{ ...item, badge: { count: channel.unread, label: 'marketing.chats.navUnread', labelKey: 'marketing.chats.navUnread' } }] : [];
+    if (!channel?.enabled) return [];
+    const badge = { count: channel.unread, label: 'marketing.chats.navUnread', labelKey: 'marketing.chats.navUnread' };
+    return [{ ...item, badge, menu: chatMenu(platform, handlers) }];
   });
 }
 
@@ -86,14 +89,16 @@ const SOCIAL_LEAVES: readonly { channel: SocialChannel; item: AppNavItem }[] = [
   { channel: 'X', item: leaf('shell.nav.x', CHANNEL_PATH.X, 'x') },
 ];
 
-/** The networks' campaigns, each with how many of its posts were taken down there and nobody has looked at. */
-const socialsCampaign = (deleted: readonly SocialCampaignDeleted[]): AppNavItem =>
+/** The networks' campaigns, each with how many of its posts were taken down there and nobody has looked at, and a menu for them. */
+const socialsCampaign = (deleted: readonly SocialCampaignDeleted[], handlers?: NavMenuHandlers): AppNavItem =>
   group(
     'shell.nav.socialsCampaign',
     'hub',
     SOCIAL_LEAVES.map(({ channel, item }) => {
       const gone = deleted.find((one) => one.channel === channel);
-      return gone ? { ...item, badge: { count: gone.count, label: 'marketing.campaigns.social.deleted.nav', labelKey: 'marketing.campaigns.social.deleted.nav' } } : item;
+      if (!gone) return item;
+      const badge = { count: gone.count, label: 'marketing.campaigns.social.deleted.nav', labelKey: 'marketing.campaigns.social.deleted.nav' };
+      return { ...item, badge, menu: deletedMenu(channel, handlers) };
     }),
   );
 
@@ -119,8 +124,8 @@ const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
 ]);
 
 /** Campaigns for one person: an editor writes posts and website campaigns, and may not read the rest. */
-function campaignsFor(roles: readonly string[], deleted: readonly SocialCampaignDeleted[]): AppNavItem {
-  const socials = socialsCampaign(deleted);
+function campaignsFor(roles: readonly string[], deleted: readonly SocialCampaignDeleted[], handlers?: NavMenuHandlers): AppNavItem {
+  const socials = socialsCampaign(deleted, handlers);
   const website = mayWorkOnWebsites(roles) ? [WEBSITE_CAMPAIGNS] : [];
   const children = mayUseChannel(roles, 'EMAIL') ? CAMPAIGNS.children?.map((child) => (child === SOCIALS_CAMPAIGN ? socials : child)) : [socials, ...website];
   return { ...CAMPAIGNS, children };
@@ -201,14 +206,15 @@ function forEditor(item: AppNavItem): AppNavItem {
  * The sidebar for one person: what their roles cannot act on is left out, not
  * greyed, and a network's chat is listed only while it can be opened
  * (`channels`, none until they are read). A network's campaigns say how many of
- * their posts were taken down there (`deleted`).
+ * their posts were taken down there (`deleted`). Each count has a three-dot
+ * menu: its list filtered to it, and what `handlers` do about it.
  */
-export function buildNav(roles: readonly string[], channels: readonly SocialChatNavChannel[] = [], deleted: readonly SocialCampaignDeleted[] = []): AppNavItem[] {
+export function buildNav(roles: readonly string[], channels: readonly SocialChatNavChannel[] = [], deleted: readonly SocialCampaignDeleted[] = [], handlers?: NavMenuHandlers): AppNavItem[] {
   const manager = roles.some((role) => MANAGER_ROLES.has(role));
-  const chats = directMessages(openNetworks(channels));
+  const chats = directMessages(openNetworks(channels, handlers));
   return MARKETING_NAV.map((item) => {
     if (item === DIRECT_MESSAGES) return chats;
-    if (item === CAMPAIGNS) return campaignsFor(roles, deleted);
+    if (item === CAMPAIGNS) return campaignsFor(roles, deleted, handlers);
     return manager ? item : forEditor(item);
   });
 }

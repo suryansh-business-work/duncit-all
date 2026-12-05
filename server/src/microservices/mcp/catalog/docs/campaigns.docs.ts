@@ -99,6 +99,7 @@ export const CAMPAIGN_DOCS: FieldDocs = {
     args: {
       channels: CHANNELS,
       list_id: 'Only the campaigns sent to this saved audience.',
+      deleted_only: 'True for only the social campaigns with a post deleted on its network that nobody has marked as seen yet.',
       query: tableText(CAMPAIGN_TABLE, 'the name, the description and the audience'),
     },
   },

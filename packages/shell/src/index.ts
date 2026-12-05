@@ -20,7 +20,7 @@ export {
   type PortalBuildEnv,
 } from './mountWelcomePortal';
 export { PortalBranding } from './PortalBranding';
-export type { MountPortalOptions, PortalBootConfig, AppConfig, AppModule, AppNavItem, NavBadge, SearchItem } from './types';
+export type { MountPortalOptions, PortalBootConfig, AppConfig, AppModule, AppNavItem, NavBadge, NavMenuAction, SearchItem } from './types';
 export { useColorMode, type AccentColors } from '@duncit/theme';
 
 // Unified chrome.

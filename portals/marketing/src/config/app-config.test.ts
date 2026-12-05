@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { AppNavItem } from '@duncit/shell';
 import { appConfig } from './app-config';
 import { MARKETING_NAV, buildNav } from './nav';
@@ -265,6 +265,39 @@ describe('Marketing sidebar', () => {
     expect(open.map((child) => child.to)).toEqual(['/dms', '/dms/instagram', '/dms/x', '/dms/comments', '/dms/followers', '/dms/automation']);
     expect(open[1].badge).toEqual({ count: 3, label: 'marketing.chats.navUnread', labelKey: 'marketing.chats.navUnread' });
     expect(open[2].badge?.count).toBe(0);
+  });
+
+  it('gives a network’s unread chats a menu: its unread list, and marking them all read', () => {
+    const handlers = { markChatsRead: vi.fn(), markDeletedSeen: vi.fn() };
+    const instagram = buildNav(['MARKETING_EDITOR'], [{ platform: 'INSTAGRAM', enabled: true, unread: 3 }], [], handlers)[1].children?.[1];
+    expect(instagram?.menu?.map(({ key, labelKey, icon, to }) => [key, labelKey, icon, to])).toEqual([
+      ['unread', 'marketing.chats.navShowUnread', 'filterList', '/dms/instagram?list=unread'],
+      ['read', 'marketing.chats.navMarkAllRead', 'markEmailRead', undefined],
+    ]);
+    instagram?.menu?.[1].onSelect?.();
+    expect(handlers.markChatsRead).toHaveBeenCalledWith('INSTAGRAM');
+    expect(handlers.markDeletedSeen).not.toHaveBeenCalled();
+    // Without handlers there is nothing to run: only the list is offered.
+    const plain = buildNav(['MARKETING_EDITOR'], [{ platform: 'X', enabled: true, unread: 1 }])[1].children?.[1];
+    expect(plain?.menu?.map((action) => action.key)).toEqual(['unread']);
+  });
+
+  it('gives a network’s deleted campaign posts a count and a menu: those campaigns listed, and all marked seen', () => {
+    const handlers = { markChatsRead: vi.fn(), markDeletedSeen: vi.fn() };
+    const socials = (nav: ReadonlyArray<AppNavItem>) =>
+      nav.find((item) => item.labelKey === 'shell.nav.campaigns')?.children?.find((child) => child.labelKey === 'shell.nav.socialsCampaign')?.children ?? [];
+    const leaves = socials(buildNav(['MARKETING_MANAGER'], [], [{ channel: 'YOUTUBE', count: 2 }], handlers));
+    const youtube = leaves.find((leaf) => leaf.labelKey === 'shell.nav.youtube');
+    expect(youtube?.badge).toEqual({ count: 2, label: 'marketing.campaigns.social.deleted.nav', labelKey: 'marketing.campaigns.social.deleted.nav' });
+    expect(youtube?.menu?.map(({ key, labelKey, icon, to }) => [key, labelKey, icon, to])).toEqual([
+      ['deleted', 'marketing.campaigns.social.deleted.navShow', 'filterList', '/campaigns/social/youtube?deleted=1'],
+      ['seen', 'marketing.campaigns.social.deleted.navMarkSeen', 'doneAll', undefined],
+    ]);
+    youtube?.menu?.[1].onSelect?.();
+    expect(handlers.markDeletedSeen).toHaveBeenCalledWith('YOUTUBE');
+    // A network with nothing deleted has neither, and an editor's sidebar gets the same menu.
+    expect(leaves.filter((leaf) => leaf.menu || leaf.badge).map((leaf) => leaf.labelKey)).toEqual(['shell.nav.youtube']);
+    expect(socials(buildNav(['MARKETING_EDITOR'], [], [{ channel: 'X', count: 1 }])).find((leaf) => leaf.labelKey === 'shell.nav.x')?.menu?.map((action) => action.key)).toEqual(['deleted']);
   });
 
   it('has no Move leads tool: it is one of the CRM portal’s tools', () => {

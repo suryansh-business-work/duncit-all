@@ -40,4 +40,8 @@ export const CAMPAIGN_SOCIAL_DOCS: FieldDocs = {
     summary: 'Marketing: say that the deleted posts of a social campaign have been seen, so they are no longer counted as news. They stay marked as deleted, and nothing changes on the network. Only once the user has been told which posts are gone.',
     args: { id: CAMPAIGN_ID },
   },
+  'MUTATION:acknowledgeSocialChannelDeletions': {
+    summary: "Marketing: say that every deleted post of one network's social campaigns has been seen, as the sidebar's Mark all as seen does. They stay marked as deleted, and nothing changes on the network. Returns how many were still counted. Only once the user has been told which posts are gone (marketing_campaigns_table with deleted_only).",
+    args: { channel: 'INSTAGRAM, FACEBOOK, THREADS, YOUTUBE, LINKEDIN or X. Any other channel is refused.' },
+  },
 };

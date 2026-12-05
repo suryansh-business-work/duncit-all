@@ -302,7 +302,7 @@ describe('social Inbox replies', () => {
     expect(reachesOutside('MUTATION', 'sendSocialMessage')).toBe(true);
     expect(reachesOutside('MUTATION', 'sendNewSocialMessage')).toBe(true);
     expect(reachesOutside('MUTATION', 'sendSocialChatMessage')).toBe(true);
-    for (const field of ['assignSocialConversation', 'setSocialConversationStatus', 'markSocialConversationRead']) {
+    for (const field of ['assignSocialConversation', 'setSocialConversationStatus', 'markSocialConversationRead', 'markSocialConversationsRead']) {
       expect(needsConfirmation('MUTATION', field)).toBe(false);
     }
     expect(needsConfirmation('QUERY', 'socialConversation')).toBe(false);

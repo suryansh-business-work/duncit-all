@@ -712,8 +712,8 @@ export const campaignTypeDefs = /* GraphQL */ `
     campaignAudienceCheck(channel: CampaignChannel!, audience: CampaignAudienceInput!, devices: [CampaignDevice!], template_params: [String!], campaign_id: ID, include_unnamed: Boolean): CampaignAudienceCheck!
     "One page of the people a channel reaches in an audience, or leaves out and why, before anything is sent: the check's own answer, person by person."
     campaignAudiencePeople(channel: CampaignChannel!, audience: CampaignAudienceInput!, part: CampaignAudiencePart!, devices: [CampaignDevice!], template_params: [String!], campaign_id: ID, include_unnamed: Boolean, query: TableQueryInput): CampaignAudiencePeoplePage!
-    "One page of campaigns, of the channels asked for or of every channel the viewer works with. list_id keeps the ones sent to one saved audience."
-    campaignsTable(channels: [CampaignChannel!], list_id: ID, query: TableQueryInput): CampaignPage!
+    "One page of campaigns, of the channels asked for or of every channel the viewer works with. list_id keeps the ones sent to one saved audience; deleted_only keeps the ones with a post taken down on its network that nobody has marked as seen."
+    campaignsTable(channels: [CampaignChannel!], list_id: ID, query: TableQueryInput, deleted_only: Boolean): CampaignPage!
     "One campaign in full: its audience as it was, its links, when and on what it was opened, and its content."
     campaignDetail(channel: CampaignChannel!, id: ID!): CampaignDetail!
     "One page of the people a campaign was for, with what each of them did."

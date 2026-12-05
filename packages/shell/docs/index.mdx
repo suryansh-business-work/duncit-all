@@ -603,8 +603,9 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | --- | --- |
 | `PortalBootConfig` | `key`, `name`, `tokenKey`, `colorModeKey`, `accent?`, `fullName?`, `nav?`, `searchItems?`, `requiredRoles?`, `footerCaption?` (default `© Duncit`) |
 | `AppConfig` | `PortalBootConfig` + `fullName`, `tagline`, `promoTitle`, `promoText`, `portalLabel`, `loginImage`, `requiredRoles`, `nav`, `modules?` |
-| `AppNavItem` | `{ label, to?, icon?, children?, pinBottom?, badge? }` — `children` renders a collapsible group; `pinBottom` (top-level, opt-in) moves the entry out of the scrolling menu to the sidebar's foot, just above the signed-in user, on the full sidebar, the icon rail and the mobile drawer; `badge` puts an animated red count on the entry (see [Nav badges](#nav-badges)). `icon` is an `AppIcon` name, the social networks among them (`instagram`, `facebook`, `threads`, `youtube`, `linkedin`, `x`). Of the entries in a group only the one nearest the page is marked current: a leaf at `/campaigns` is not, while a page of a group beside it (`/campaigns/app/popups`) is open |
+| `AppNavItem` | `{ label, to?, icon?, children?, pinBottom?, badge?, menu? }` — `children` renders a collapsible group; `pinBottom` (top-level, opt-in) moves the entry out of the scrolling menu to the sidebar's foot, just above the signed-in user, on the full sidebar, the icon rail and the mobile drawer; `badge` puts an animated red count on the entry, and `menu` a three-dot menu beside it (see [Nav badges](#nav-badges)). `icon` is an `AppIcon` name, the social networks among them (`instagram`, `facebook`, `threads`, `youtube`, `linkedin`, `x`). Of the entries in a group only the one nearest the page is marked current: a leaf at `/campaigns` is not, while a page of a group beside it (`/campaigns/app/popups`) is open |
 | `NavBadge` | `{ count, label?, labelKey? }` — `labelKey` is translated by `localizeNav` with `{count}` filled in; a count of 0 shows nothing |
+| `NavMenuAction` | `{ key, label, labelKey?, icon?, to?, onSelect? }` — one choice in `AppNavItem.menu`: `to` opens a page (and closes the mobile drawer), `onSelect` runs where it is; with both, the page opens first. `labelKey` is translated by `localizeNav`; `icon` is an `AppIcon` name |
 | `SearchItem` | `{ label, to, keywords?, section? }` |
 | `AppModule` | `{ title, description, icon }` — a "Coming soon" dashboard card |
 
@@ -634,6 +635,31 @@ const nav: AppNavItem[] = [
   `Label (badge label)`.
 - **Screen readers** hear the label in place of the bare number. Counts above 99 read `99+`.
 - **Reduced motion:** both animations stop under `prefers-reduced-motion: reduce`.
+
+### A menu for the waiting work
+
+Give the counted entry a `menu` and a three-dot button appears beside its count, so the work can be
+handled from the sidebar: shown on its own in its list, or marked read. Marketing gives each
+network's unread DMs *Show unread chats* and *Mark all as read*, and each network's deleted campaign
+posts *Show campaigns with deleted posts* and *Mark all as seen*.
+
+```tsx
+{
+  label: 'Instagram DMs',
+  to: '/dms/instagram',
+  badge: { count: 3, labelKey: 'marketing.chats.navUnread' },
+  menu: [
+    { key: 'unread', label: 'Show unread chats', icon: 'filterList', to: '/dms/instagram?list=unread' },
+    { key: 'read', label: 'Mark all as read', icon: 'markEmailRead', onSelect: markAllRead },
+  ],
+}
+```
+
+- It shows on a **leaf** only while its badge has a count, and not on the **icon rail**.
+- The button sits **beside** the link, never inside it, so the link keeps one name and one action.
+  It is read out as "More for Instagram DMs" (`shell.nav.moreFor`) and opens a menu (`aria-haspopup`).
+- The shell only runs `onSelect`: telling the person how it went, and reading the count again, is
+  the console's job.
 
 A console with its own menu outside the sidebar (Partners' studio menu) uses the same pieces:
 `NavCountBadge` (`{ badge, children? }`: a pill, or the corner count around `children`) and

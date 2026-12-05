@@ -27,6 +27,8 @@ import ContactsIcon from '@mui/icons-material/Contacts';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import DescriptionIcon from '@mui/icons-material/Description';
 import DnsIcon from '@mui/icons-material/Dns';
+import DoneAllIcon from '@mui/icons-material/DoneAll';
+import FilterListIcon from '@mui/icons-material/FilterList';
 import StorageIcon from '@mui/icons-material/Storage';
 import EmailIcon from '@mui/icons-material/Email';
 import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
@@ -118,6 +120,7 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   dashboard: DashboardIcon,
   description: DescriptionIcon,
   dns: DnsIcon,
+  doneAll: DoneAllIcon,
   storage: StorageIcon,
   backup: BackupIcon,
   docker: ViewInArIcon,
@@ -126,6 +129,7 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   markEmailRead: MarkEmailReadIcon,
   expenses: RequestQuoteIcon,
   feedback: StarRateIcon,
+  filterList: FilterListIcon,
   flag: FlagIcon,
   forum: ForumIcon,
   groups: GroupsIcon,

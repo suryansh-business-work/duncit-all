@@ -1,11 +1,11 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router';
-import { Stack } from '@mui/material';
+import { useNavigate, useSearchParams } from 'react-router';
+import { Chip, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
 import { PageHeader } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
-import { newCampaignPath, type CampaignChannel } from '../channels';
+import { ONLY_DELETED_PARAM, isSocialChannel, newCampaignPath, type CampaignChannel } from '../channels';
 import { channelLabel } from '../labels';
 import { hasWizard } from '../registry';
 import CampaignListKpis from './CampaignListKpis';
@@ -27,6 +27,15 @@ export default function CampaignListPage({ channels, title, subtitle, notice }: 
   const [version, setVersion] = useState(0);
   const writable = useMemo(() => channels.filter(hasWizard), [channels]);
   const single = channels.length === 1;
+  // The sidebar's "Show campaigns with deleted posts" opens a network's list kept to those.
+  const [params, setParams] = useSearchParams();
+  const deletedOnly = single && isSocialChannel(channels[0]) && params.get(ONLY_DELETED_PARAM) === '1';
+  const showAll = () =>
+    setParams((now) => {
+      const next = new URLSearchParams(now);
+      next.delete(ONLY_DELETED_PARAM);
+      return next;
+    });
 
   return (
     <Stack spacing={2} data-testid="campaign-list">
@@ -40,11 +49,13 @@ export default function CampaignListPage({ channels, title, subtitle, notice }: 
         ))}
       />
       {notice}
+      {deletedOnly && <Chip label={t('marketing.campaigns.social.deleted.onlyDeleted')} onDelete={showAll} color="error" variant="outlined" sx={{ alignSelf: 'flex-start' }} data-testid="campaigns-only-deleted" />}
       <CampaignListKpis key={version} channels={channels} />
       <CampaignTable
         title={title}
         tableId={`marketing-campaigns-${channels.join('-').toLowerCase()}`}
         channels={channels}
+        deletedOnly={deletedOnly}
         emptyText={writable.length > 0 ? t('marketing.campaigns.empty') : t('marketing.campaigns.emptyNoWizard')}
         onChanged={() => setVersion((now) => now + 1)}
       />

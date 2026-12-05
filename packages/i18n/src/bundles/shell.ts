@@ -959,6 +959,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       syncDashboard: 'Sync Dashboard',
       activity: 'Activity',
       myTasks: 'My Tasks',
+      // The three-dot button beside a counted entry: "More for Instagram DMs".
+      moreFor: 'More for {label}',
       authentication: 'Authentication',
       automation: 'Automation',
       autoPods: 'Auto Pods',

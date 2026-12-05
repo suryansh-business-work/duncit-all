@@ -249,6 +249,25 @@ describe('the DM queue', () => {
     expect(() => socialInboxResolvers.Query.socialConversationsTable(undefined, {}, outsider)).toThrow();
     expect(() => socialInboxResolvers.Query.socialDmSummary(undefined, undefined, outsider)).toThrow();
   });
+
+  it('marks every unread chat of one network read at once, as the sidebar menu does, and leaves the other networks unread', async () => {
+    const chat = (platform: 'INSTAGRAM' | 'FACEBOOK', id: string, unread: number) =>
+      SocialConversationModel.create({ account_id: ACCOUNT, platform, participant: { external_id: id, name: id }, unread_count: unread });
+    await Promise.all([chat('INSTAGRAM', 'a', 3), chat('INSTAGRAM', 'b', 1), chat('INSTAGRAM', 'c', 0), chat('FACEBOOK', 'd', 2)]);
+    const editor = makeContext({ roles: ['MARKETING_EDITOR'] });
+
+    expect(await socialInboxResolvers.Mutation.markSocialConversationsRead(undefined, { platform: 'INSTAGRAM' }, editor)).toBe(2);
+
+    const counts = await SocialConversationModel.find({}, { platform: 1, unread_count: 1, _id: 0 }).sort({ platform: 1, unread_count: 1 }).lean();
+    expect(counts.map(({ platform, unread_count }) => [platform, unread_count])).toEqual([['FACEBOOK', 2], ['INSTAGRAM', 0], ['INSTAGRAM', 0], ['INSTAGRAM', 0]]);
+    expect(await socialInboxResolvers.Mutation.markSocialConversationsRead(undefined, { platform: 'INSTAGRAM' }, editor)).toBe(0);
+  });
+
+  it('refuses to mark a network read for a role outside the Inbox', async () => {
+    await SocialConversationModel.create({ account_id: ACCOUNT, platform: 'X', participant: { external_id: 'x', name: 'x' }, unread_count: 4 });
+    expect(() => socialInboxResolvers.Mutation.markSocialConversationsRead(undefined, { platform: 'X' }, makeContext({ roles: ['CLUB_ADMIN'] }))).toThrow();
+    expect((await SocialConversationModel.findOne({ platform: 'X' }).lean())?.unread_count).toBe(4);
+  });
 });
 
 describe('the All tab and the channel tabs', () => {

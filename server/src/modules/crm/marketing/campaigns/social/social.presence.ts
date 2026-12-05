@@ -97,6 +97,18 @@ export async function deletedPostCounts(): Promise<{ channel: SocialChannel; cou
   ]);
 }
 
+/** Somebody has seen every gone post of one network's campaigns, from the sidebar. How many were news is returned. */
+export async function acknowledgeChannelDeleted(channel: SocialChannel, userId: string, now = new Date()): Promise<number> {
+  const waiting = (await deletedPostCounts()).find((row) => row.channel === channel)?.count ?? 0;
+  if (waiting === 0) return 0;
+  await MarketingSocialCampaignModel.updateMany(
+    { channel, published: { $elemMatch: { gone_at: { $ne: null }, acknowledged_at: null } } },
+    { $set: { 'published.$[post].acknowledged_at': now, 'published.$[post].acknowledged_by': userId } },
+    { arrayFilters: [{ 'post.gone_at': { $ne: null }, 'post.acknowledged_at': null }], timestamps: false }
+  );
+  return waiting;
+}
+
 /** Somebody has seen which posts of a campaign are gone. They stay marked as gone, and are no longer news. */
 export async function acknowledgeDeleted(campaignId: string, userId: string, now = new Date()): Promise<void> {
   await MarketingSocialCampaignModel.updateOne(

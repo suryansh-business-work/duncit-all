@@ -193,6 +193,11 @@ export const MARKETING_CAMPAIGNS_SOCIAL_BUNDLE: NestedCatalogue = {
           gotIt: 'Got it',
           seen: 'Marked as seen.',
           failed: 'That could not be saved. Try again.',
+          // The network's sidebar entry: its three-dot menu, and the list it filters.
+          navShow: 'Show campaigns with deleted posts',
+          navMarkSeen: 'Mark all as seen',
+          navSeen: { one: 'Marked 1 deleted post as seen.', other: 'Marked {count} deleted posts as seen.' },
+          onlyDeleted: 'Only campaigns with deleted posts',
           column: 'On the network',
           gone: 'Deleted',
           up: 'Still up',

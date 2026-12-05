@@ -318,5 +318,7 @@ export const campaignSocialTypeDefs = /* GraphQL */ `
     refreshSocialCampaignInsights(id: ID!): SocialCampaignInsights!
     "Say that the deleted posts of a campaign have been seen. They stay marked as deleted; they are no longer counted as news."
     acknowledgeSocialCampaignDeletions(id: ID!): SocialCampaignInsights!
+    "Say that every deleted post of one network's campaigns has been seen, as the sidebar's Mark all as seen does. Returns how many were still counted."
+    acknowledgeSocialChannelDeletions(channel: CampaignChannel!): Int!
   }
 `;

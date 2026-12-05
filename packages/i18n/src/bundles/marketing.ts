@@ -698,6 +698,10 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       yes: 'Yes',
     },
     whatsappCampaigns: {
+      aisensyPageIntro:
+        'Send an approved WhatsApp template to an audience, a few people or a list of numbers. Recipients come from what you pick; the AiSensy API key comes from the Tech portal.',
+      aisensyNotConfigured:
+        'No AiSensy API key yet — add one in the Tech portal under Environment Variables → AiSensy before sending.',
       weeklyCap: 'Marketing messages per person per week',
       weeklyCapInvalid: 'Use a whole number from 0 to 50.',
       weeklyCapHint:

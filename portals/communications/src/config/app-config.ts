@@ -42,7 +42,17 @@ export const appConfig = {
         { label: 'Mail Automation', labelKey: 'shell.nav.mailAutomation', to: '/mail-automation', icon: 'markEmailRead' },
       ],
     },
-    { label: 'WhatsApp', labelKey: 'shell.nav.whatsapp', to: '/whatsapp', icon: 'whatsapp' },
+    {
+      // One section, one page per provider: OpenWA is Duncit's own linked
+      // numbers and the groups they run; AiSensy is the paid Business API
+      // (templates, campaigns, scenarios, their logs and cost).
+      label: 'WhatsApp', labelKey: 'shell.nav.whatsapp',
+      icon: 'whatsapp',
+      children: [
+        { label: 'OpenWA', labelKey: 'shell.nav.openwa', to: '/whatsapp/openwa', icon: 'chat' },
+        { label: 'AiSensy', labelKey: 'shell.nav.aisensy', to: '/whatsapp/aisensy', icon: 'whatsapp' },
+      ],
+    },
     { label: 'Slack', labelKey: 'shell.nav.slack', to: '/slack', icon: 'chat' },
     {
       // MSG91's own records of the OTP widget that carries every phone code —

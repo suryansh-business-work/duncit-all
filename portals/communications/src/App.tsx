@@ -7,7 +7,7 @@ import EmailFragmentsPage from './pages/email-fragments-page';
 import EmailLogsPage from './pages/email-logs-page';
 import MailAutomationPage from './pages/mail-automation';
 import MailPreferencesPage from './pages/mail-preferences-page';
-import WhatsappPage from './pages/whatsapp-page';
+import { AisensyWhatsappPage, OpenwaWhatsappPage, WhatsappLegacyRedirect } from './pages/whatsapp-page';
 import SlackSettingsPage from './pages/slack/SlackSettingsPage';
 import Msg91LogsPage from './pages/msg91-otp/logs';
 import Msg91AnalyticsPage from './pages/msg91-otp/analytics';
@@ -37,7 +37,10 @@ export default function App() {
       <Route path="/emails/mail-preferences" element={authed(<MailPreferencesPage />)} />
       {/* Connecting a mailbox only. What it replies with lives in Support. */}
       <Route path="/mail-automation" element={authed(<MailAutomationPage />)} />
-      <Route path="/whatsapp" element={authed(<WhatsappPage />)} />
+      {/* Old links: /whatsapp?selectedtab=<tab> lands on the page that owns the tab. */}
+      <Route path="/whatsapp" element={<WhatsappLegacyRedirect />} />
+      <Route path="/whatsapp/aisensy" element={authed(<AisensyWhatsappPage />)} />
+      <Route path="/whatsapp/openwa" element={authed(<OpenwaWhatsappPage />)} />
       <Route path="/slack" element={authed(<SlackSettingsPage />)} />
       <Route path="/msg91-otp" element={<Navigate to="/msg91-otp/logs" replace />} />
       <Route path="/msg91-otp/logs" element={authed(<Msg91LogsPage />)} />

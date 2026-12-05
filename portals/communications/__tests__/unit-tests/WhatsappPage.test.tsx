@@ -22,7 +22,7 @@ vi.mock('../../src/pages/whatsapp-page/useWaCampaignActions', () => ({
 vi.mock('../../src/pages/whatsapp-page/wa-dashboard', () => ({
   default: () => <div>tab:dashboard</div>,
 }));
-// The hub tabs have their own suites (WaHubActivity / WaHubGroups / WaHubAccounts).
+// The hub tabs have their own suites (WaHubActivity / WaHubAccounts); Groups is @duncit/whatsapp-groups'.
 vi.mock('../../src/pages/whatsapp-page/wa-hub/activity', () => ({ default: () => <div>tab:activity</div> }));
 vi.mock('@duncit/whatsapp-groups', () => ({ WhatsappGroupsPanel: () => <div>tab:groups</div> }));
 vi.mock('../../src/pages/whatsapp-page/wa-hub/accounts', () => ({ default: () => <div>tab:accounts</div> }));
@@ -135,10 +135,11 @@ vi.mock('../../src/pages/whatsapp-page/wa-test-form', () => ({
     ) : null,
 }));
 
-import WhatsappCampaignsPage from '../../src/pages/whatsapp-page';
+import AisensyWhatsappPage from '../../src/pages/whatsapp-page/aisensy-page';
+import OpenwaWhatsappPage from '../../src/pages/whatsapp-page/openwa-page';
 
 const mount = (tab = '') =>
-  renderWithProviders(<WhatsappCampaignsPage />, {
+  renderWithProviders(<AisensyWhatsappPage />, {
     initialEntries: [tab ? `/?selectedtab=${tab}` : '/'],
   });
 
@@ -162,10 +163,32 @@ beforeEach(() => {
   };
 });
 
-describe('WhatsappCampaignsPage', () => {
-  it.each(['activity', 'groups', 'accounts'])('opens the %s tab from the address', (tab) => {
+describe('AisensyWhatsappPage', () => {
+  it('is headed AiSensy under WhatsApp, and offers only the AiSensy tabs', () => {
+    mount();
+    expect(screen.getByRole('heading', { level: 1, name: 'AiSensy' })).toBeInTheDocument();
+    expect(screen.getByText('WhatsApp')).toBeInTheDocument();
+    const tabs = screen.getAllByRole('tab').map((tab) => tab.getAttribute('data-testid'));
+    expect(tabs).toEqual([
+      'whatsapp-tab-dashboard',
+      'whatsapp-tab-activity',
+      'whatsapp-tab-campaigns',
+      'whatsapp-tab-templates',
+      'whatsapp-tab-automation',
+      'whatsapp-tab-logs',
+      'whatsapp-tab-settings',
+    ]);
+  });
+
+  it('opens the activity tab from the address', () => {
+    mount('activity');
+    expect(screen.getByText('tab:activity')).toBeInTheDocument();
+  });
+
+  it.each(['groups', 'accounts'])('falls back to the dashboard for the OpenWA tab %s', (tab) => {
     mount(tab);
-    expect(screen.getByText(`tab:${tab}`)).toBeInTheDocument();
+    expect(screen.getByText('tab:dashboard')).toBeInTheDocument();
+    expect(screen.queryByText(`tab:${tab}`)).not.toBeInTheDocument();
   });
 
   it('opens on the dashboard', () => {
@@ -288,5 +311,43 @@ describe('WhatsappCampaignsPage', () => {
     mount('logs');
     fireEvent.click(screen.getByRole('button', { name: 'duplicate-send' }));
     expect(screen.getByText('send-form:old_camp:Old (copy)')).toBeInTheDocument();
+  });
+});
+
+describe('OpenwaWhatsappPage', () => {
+  const mountOpenwa = (query = '') =>
+    renderWithProviders(<OpenwaWhatsappPage />, { initialEntries: [`/${query}`] });
+
+  it('is headed OpenWA under WhatsApp, and offers only the OpenWA tabs', () => {
+    mountOpenwa();
+    expect(screen.getByRole('heading', { level: 1, name: 'OpenWA' })).toBeInTheDocument();
+    expect(screen.getByText('WhatsApp')).toBeInTheDocument();
+    const tabs = screen.getAllByRole('tab').map((tab) => tab.getAttribute('data-testid'));
+    expect(tabs).toEqual(['whatsapp-tab-groups', 'whatsapp-tab-accounts']);
+  });
+
+  it('opens on the groups', () => {
+    mountOpenwa();
+    expect(screen.getByText('tab:groups')).toBeInTheDocument();
+    expect(screen.queryByText('tab:accounts')).not.toBeInTheDocument();
+  });
+
+  it('opens the numbers from the address', () => {
+    mountOpenwa('?selectedtab=accounts');
+    expect(screen.getByText('tab:accounts')).toBeInTheDocument();
+    expect(screen.queryByText('tab:groups')).not.toBeInTheDocument();
+  });
+
+  it('switches tab when one is clicked', () => {
+    mountOpenwa();
+    fireEvent.click(screen.getByTestId('whatsapp-tab-accounts'));
+    expect(screen.getByText('tab:accounts')).toBeInTheDocument();
+  });
+
+  it.each(['logs', 'dashboard'])('falls back to the groups for the AiSensy tab %s, with no AiSensy key warning', (tab) => {
+    m.setup = { ...(m.setup as object), waCampaignConfigured: false };
+    mountOpenwa(`?selectedtab=${tab}`);
+    expect(screen.getByText('tab:groups')).toBeInTheDocument();
+    expect(screen.queryByText(/No AiSensy API key yet/)).not.toBeInTheDocument();
   });
 });

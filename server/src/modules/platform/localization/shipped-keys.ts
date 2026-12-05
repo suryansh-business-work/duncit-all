@@ -28541,6 +28541,8 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "marketing.whatsappCampaigns.addAtLeastOneContactTo": "Add at least one contact to send to",
   "marketing.whatsappCampaigns.aisensyDidNotAnswer": "AiSensy did not answer",
   "marketing.whatsappCampaigns.aisensyMessageId": "AiSensy message id",
+  "marketing.whatsappCampaigns.aisensyNotConfigured": "No AiSensy API key yet — add one in the Tech portal under Environment Variables → AiSensy before sending.",
+  "marketing.whatsappCampaigns.aisensyPageIntro": "Send an approved WhatsApp template to an audience, a few people or a list of numbers. Recipients come from what you pick; the AiSensy API key comes from the Tech portal.",
   "marketing.whatsappCampaigns.aisensyReturnedNoCampaignsForThis": "AiSensy returned no campaigns for this project.",
   "marketing.whatsappCampaigns.aisensyReturnedNoTemplatesForThis": "AiSensy returned no templates for this project.",
   "marketing.whatsappCampaigns.allTime": "All time",

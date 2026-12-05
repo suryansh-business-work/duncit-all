@@ -48,6 +48,28 @@ describe('DailyDataTable', () => {
     expect(headers()).toContain(COPY['analytics.appInsights.col.country']);
   });
 
+  it('splits by device on request — a new read, with the device column', async () => {
+    await withApollo(<DailyDataTable store="APP_STORE" {...range} />, [
+      daily('APP_STORE', 'TOTAL', [dailyRow({ store: 'APP_STORE' })]),
+      daily('APP_STORE', 'DEVICE', [
+        dailyRow({ id: 'v1', store: 'APP_STORE', dimension: 'DEVICE', key: 'iPhone' }),
+        dailyRow({ id: 'v2', store: 'APP_STORE', dimension: 'DEVICE', key: 'iPad' }),
+      ]),
+    ]);
+    await waitUntil(() => expect(document.querySelectorAll('[data-testid="table-row"]')).toHaveLength(1));
+    expect(byTestId('app-insights-dimension-device').textContent).toBe(COPY['analytics.appInsights.dimension.device']);
+    expect(headers()).not.toContain(COPY['analytics.appInsights.col.device']);
+
+    await click(byTestId('app-insights-dimension-device'));
+    await waitUntil(() => expect(document.querySelectorAll('[data-testid="table-row"]')).toHaveLength(2));
+    expect(headers()[1]).toBe(COPY['analytics.appInsights.col.device']);
+    expect(byTestId('app-insights-dimension-device').getAttribute('aria-pressed')).toBe('true');
+    expect([...document.querySelectorAll('[data-testid="cell-key"]')].map((c) => c.textContent).sort((a, b) => (a ?? '').localeCompare(b ?? ''))).toEqual([
+      'iPad',
+      'iPhone',
+    ]);
+  });
+
   it("shows the App Store's own columns, and says when there are no stored days", async () => {
     await withApollo(<DailyDataTable store="APP_STORE" {...range} />, [daily('APP_STORE', 'TOTAL', [])]);
     await waitUntil(() => expect(queryTestId('table-empty')?.textContent).toBe(COPY['analytics.appInsights.daily.empty']));

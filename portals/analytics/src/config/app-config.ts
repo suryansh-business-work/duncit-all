@@ -110,6 +110,15 @@ export const appConfig = {
       ],
     },
     {
+      // Official store downloads (Google Play, App Store) beside what Duncit observes: first opens,
+      // registrations, verified phones — never added together. Synced every six hours.
+      label: 'App Downloads', labelKey: 'analytics.appDownloads.nav.group',
+      icon: 'installMobile',
+      children: [
+        { label: 'Downloads Dashboard', labelKey: 'analytics.appDownloads.nav.dashboard', to: '/app-downloads', icon: 'dashboard' },
+      ],
+    },
+    {
       // What Google says about each Duncit website's visitors, and the GA4 tag each website loads.
       label: 'Google Analytics', labelKey: 'shell.nav.googleAnalytics',
       icon: 'analytics',

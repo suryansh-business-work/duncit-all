@@ -44,6 +44,7 @@ const STORE_COLUMNS: Record<AppInsightStore, ReadonlyArray<readonly [MetricField
 const KEY_HEADER: Record<Exclude<AppInsightDimension, 'TOTAL'>, string> = {
   COUNTRY: 'analytics.appInsights.col.country',
   VERSION: 'analytics.appInsights.col.version',
+  DEVICE: 'analytics.appInsights.col.device',
 };
 
 /** The day, the slice (when split) and the store's metrics. A metric the store did not report reads blank, never 0. */

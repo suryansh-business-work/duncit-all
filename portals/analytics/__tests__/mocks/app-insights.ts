@@ -19,6 +19,8 @@ export const integration = (over: Partial<AppInsightIntegration> = {}): AppInsig
   last_error: null,
   first_day: '2024-10-01',
   last_day: '2026-11-20',
+  reported_through: '2026-11-20',
+  report_zone: 'America/Los_Angeles',
   setup_url: 'https://tech.example.test/?selectedtab_category=GOOGLE_PLAY',
   ...over,
 });

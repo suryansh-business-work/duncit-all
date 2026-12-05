@@ -6,7 +6,11 @@ import { BREAKDOWN_COPY, COLUMN_COPY, KPI_COPY, LEADERBOARD_COPY, TREND_COPY } f
 import { ANALYTICS_PAGES } from '../../../src/pages/entity-analytics/pages';
 import { APP_INSIGHTS_TABS } from '../../../src/pages/app-insights/tabs';
 import { GOOGLE_ANALYTICS_PAGE } from '../../../src/pages/google-analytics/insights/page';
-import { COPY } from '../../mocks/analytics';
+import { ANALYTICS_CONSOLE_CATALOGUE, flattenCatalogue } from '@duncit/app-settings';
+
+// Checked against everything the console ships (main.tsx mounts this catalogue):
+// App Downloads keeps its words in a bundle of its own, beside ANALYTICS_BUNDLE.
+const COPY = flattenCatalogue(ANALYTICS_CONSOLE_CATALOGUE);
 
 /**
  * The server sends keys and this console holds the words, in two packages that

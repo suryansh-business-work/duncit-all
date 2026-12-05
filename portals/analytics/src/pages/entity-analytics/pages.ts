@@ -51,6 +51,20 @@ export const COMMUNICATIONS_PAGE: AnalyticsPageSpec = {
  * Also Admin > Email Validations > Dashboard, which mounts this same spec — so a
  * layout saved in one console is the layout in the other.
  */
+/**
+ * App Downloads: the stores' official downloads beside what Duncit observes.
+ * Listed in ANALYTICS_PAGES so its tiles can be mailed and alerted on, but
+ * mounted by its own page (health cards, sync and the tables under the grid).
+ */
+export const APP_DOWNLOADS_PAGE: AnalyticsPageSpec = {
+  path: '/app-downloads',
+  entity: 'APP_DOWNLOADS',
+  title: 'analytics.page.appDownloads.title',
+  subtitle: 'analytics.page.appDownloads.subtitle',
+  note: 'analytics.page.appDownloads.note',
+  dashboardId: 'analytics.appDownloads',
+};
+
 export const EMAIL_VALIDATIONS_PAGE: AnalyticsPageSpec = {
   path: '/growth/email-validations',
   entity: 'EMAIL_VALIDATIONS',
@@ -195,6 +209,7 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
   },
   ...FINANCE_PAGES,
   PRODUCT_PAGE,
+  APP_DOWNLOADS_PAGE,
   {
     path: '/growth/funnel',
     entity: 'FUNNEL',

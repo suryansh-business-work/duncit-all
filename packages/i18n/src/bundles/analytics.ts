@@ -53,7 +53,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
         bundleId: 'Bundle ID',
       },
       sync: { now: 'Sync now', started: 'Sync started. The page refreshes itself when it finishes.' },
-      dimension: { label: 'Split rows by', total: 'Total', country: 'Country', version: 'Version' },
+      dimension: { label: 'Split rows by', total: 'Total', country: 'Country', version: 'Version', device: 'Device' },
       daily: {
         title: '{store}: daily data',
         search: 'Search by day, country or version',
@@ -64,6 +64,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
         day: 'Day',
         country: 'Country',
         version: 'Version',
+        device: 'Device',
         newInstalls: 'New users',
         deviceInstalls: 'Device installs',
         uninstalls: 'Device uninstalls',
@@ -153,6 +154,11 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
         title: 'App Insights',
         subtitle: 'Google Play and App Store statistics, side by side.',
         note: 'Numbers come from each store’s own reports, synced into Duncit daily: Google Play Console’s bulk reports and App Store Connect’s Analytics Reports. Stores publish a day or two late and count by their own calendar day. Only measures that mean the same thing are added together; active devices and lifetime ratings stay on each store’s tab. Store revenue is not synced.',
+      },
+      appDownloads: {
+        title: 'App Downloads',
+        subtitle: 'Official Google Play and App Store downloads beside what Duncit sees itself: first opens, registrations and verified phones.',
+        note: 'Store downloads come from each store’s own reports, synced every six hours, and follow the store’s calendar day: Google Play’s Pacific day and Apple’s UTC day. Stores publish one to three days late, so today is never reported yet. First opens, registrations and active users are Duncit’s own counts on Asia/Kolkata days, and are never added to store downloads.',
       },
       appInsightsAndroid: {
         title: 'App Insights: Google Play',

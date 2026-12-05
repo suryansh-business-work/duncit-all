@@ -3,6 +3,7 @@ import { ADMIN_BUNDLE } from './bundles/admin';
 import { ADS_BUNDLE } from './bundles/ads';
 import { ANALYTICS_BUNDLE } from './bundles/analytics';
 import { ANALYTICS_CLICKSTREAM_BUNDLE } from './bundles/analytics-clickstream';
+import { ANALYTICS_APP_DOWNLOADS_BUNDLE } from './bundles/analytics-app-downloads';
 import { AI_BUNDLE } from './bundles/ai';
 import { AI_MONITORING_BUNDLE } from './bundles/ai-monitoring';
 import { CAMPAIGN_HISTORY_BUNDLE } from './bundles/campaign-history';
@@ -141,6 +142,7 @@ export {
   ADS_BUNDLE,
   ANALYTICS_BUNDLE,
   ANALYTICS_CLICKSTREAM_BUNDLE,
+  ANALYTICS_APP_DOWNLOADS_BUNDLE,
   AI_BUNDLE,
   AI_MONITORING_BUNDLE,
   CAMPAIGN_HISTORY_BUNDLE,
@@ -379,6 +381,7 @@ export const ANALYTICS_CONSOLE_CATALOGUE: NestedCatalogue = {
   analytics: {
     ...catalogueBranch(ANALYTICS_BUNDLE, 'analytics'),
     clickstream: catalogueBranch(catalogueBranch(ANALYTICS_CLICKSTREAM_BUNDLE, 'analytics'), 'clickstream'),
+    appDownloads: catalogueBranch(catalogueBranch(ANALYTICS_APP_DOWNLOADS_BUNDLE, 'analytics'), 'appDownloads'),
   },
   tech: { googleAnalytics: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'googleAnalytics') },
 };
@@ -389,6 +392,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   ads: ADS_BUNDLE,
   analytics: ANALYTICS_BUNDLE,
   analyticsClickstream: ANALYTICS_CLICKSTREAM_BUNDLE,
+  analyticsAppDownloads: ANALYTICS_APP_DOWNLOADS_BUNDLE,
   ai: AI_BUNDLE,
   aiMonitoring: AI_MONITORING_BUNDLE,
   campaignHistory: CAMPAIGN_HISTORY_BUNDLE,

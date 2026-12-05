@@ -9,6 +9,8 @@ import { PRODUCT_ROUTES } from './pages/product/routes';
 import { CLICKSTREAM_ROUTES } from './pages/clickstream/routes';
 import AppInsightsPage from './pages/app-insights/AppInsightsPage';
 import { APP_INSIGHTS_PATH } from './pages/app-insights/tabs';
+import AppDownloadsPage from './pages/app-downloads/AppDownloadsPage';
+import { APP_DOWNLOADS_PAGE } from './pages/entity-analytics/pages';
 import { GOOGLE_ANALYTICS_ROUTES } from './pages/google-analytics/routes';
 import { runtime } from './runtime';
 
@@ -29,8 +31,10 @@ const SIGNED_IN: ReadonlyArray<{ path: string; element: ReactElement }> = [
   ...PRODUCT_ROUTES,
   ...CLICKSTREAM_ROUTES,
   { path: APP_INSIGHTS_PATH, element: <AppInsightsPage /> },
+  { path: APP_DOWNLOADS_PAGE.path, element: <AppDownloadsPage /> },
   ...GOOGLE_ANALYTICS_ROUTES,
-  ...ANALYTICS_PAGES.map((page) => ({
+  // App Downloads is a dashboard (mails, alerts) with a page of its own, routed above.
+  ...ANALYTICS_PAGES.filter((page) => page !== APP_DOWNLOADS_PAGE).map((page) => ({
     path: page.path,
     element: <EntityAnalyticsPage key={page.path} page={page} />,
   })),

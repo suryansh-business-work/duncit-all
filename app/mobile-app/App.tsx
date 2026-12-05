@@ -4,9 +4,10 @@ import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { TamaguiProvider, Theme } from 'tamagui';
+import { TamaguiProvider } from 'tamagui';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ColorThemeLayer } from '@/components/ColorThemeLayer';
 import { ClickstreamRoot } from '@/components/clickstream';
 import { useBranding } from '@/hooks/useBranding';
 import { useBrandFont } from '@/hooks/useBrandFont';
@@ -107,7 +108,7 @@ export default function App() {
   // Marketing → Occasions: the live festive look's colours over those (same
   // reference without a look) and the mode it may pin (Halloween is a night).
   const { look, palettes, mode, navTheme } = useOccasionAppearance(brandPalettes, scheme);
-  const tamaguiConfig = useBrandTamaguiConfig(brandFont, palettes);
+  const tamaguiConfig = useBrandTamaguiConfig(brandFont, palettes, branding);
   // The look's greeting waits for the boot splash to lift, so nobody misses it.
   const [splashDone, setSplashDone] = useState(false);
   const onSplashDone = useCallback(() => setSplashDone(true), []);
@@ -152,7 +153,7 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <TamaguiProvider config={tamaguiConfig} defaultTheme={mode}>
-        <Theme name={mode}>
+        <ColorThemeLayer mode={mode}>
           <SafeAreaProvider>
             <ErrorBoundary scope="root">
               <OfflineBanner />
@@ -192,7 +193,7 @@ export default function App() {
               </ClickstreamRoot>
             </ErrorBoundary>
           </SafeAreaProvider>
-        </Theme>
+        </ColorThemeLayer>
       </TamaguiProvider>
     </GestureHandlerRootView>
   );

@@ -1,37 +1,40 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { updateTheme } from 'tamagui';
-import type { ModeColors } from '@duncit/auth-tokens';
-import type { ThemePalettes } from '@duncit/utils';
+import { useMemo } from 'react';
+import { colorThemeDefaults, colorThemes, type ModeColors } from '@duncit/auth-tokens';
+import {
+  colorThemePalettes,
+  resolveThemeTokens,
+  type ThemePalettes,
+  type ThemeTokenSettings,
+} from '@duncit/utils';
 
-import config, { LOCAL_PALETTES, brandThemes, createBrandConfig } from '../../tamagui.config';
+import config, { LOCAL_PALETTES, createBrandConfig } from '../../tamagui.config';
 
 /**
  * The Tamagui config the app root hands its provider: the bundled one until an
- * admin font or other palettes are in play, then one rebuilt around them.
+ * admin font, other palettes or Branding → Theme tokens are in play, then one
+ * rebuilt around them.
  *
- * A rebuilt config alone does not repaint what is already on screen — Tamagui
- * reads a mounted screen's theme once — so a colour theme picked in Sidebar →
- * Appearance (or a festive look going live) also writes the new light and dark
- * keys into the live themes, which repaints every mounted component at once.
+ * Tamagui reads the config once, when the provider mounts, so the rebuilt one
+ * only matters for the first paint. A colour theme picked later in Sidebar →
+ * Appearance repaints through the sub-theme registered for it here (every
+ * colour theme, with the admin's tokens laid over it), which ColorThemeLayer
+ * switches to.
  */
 export function useBrandTamaguiConfig(
   brandFont: string | undefined,
   palettes: ThemePalettes<ModeColors>,
+  tokenSettings?: ThemeTokenSettings<ModeColors> | null,
 ) {
-  const tamaguiConfig = useMemo(() => {
-    const isBundled = !brandFont && palettes === LOCAL_PALETTES;
-    return isBundled ? config : createBrandConfig(brandFont, palettes);
-  }, [brandFont, palettes]);
-
-  // The first paint already uses these palettes; only a later change repaints.
-  const painted = useRef(palettes);
-  useEffect(() => {
-    if (painted.current === palettes) return;
-    painted.current = palettes;
-    const brand = brandThemes(palettes);
-    updateTheme({ name: 'light', theme: brand.light });
-    updateTheme({ name: 'dark', theme: brand.dark });
-  }, [palettes]);
-
-  return tamaguiConfig;
+  return useMemo(() => {
+    // `resolveThemeTokens` changes nothing unless the admin set the tokens to Server.
+    const adminTokens = tokenSettings?.theme_token_source === 'SERVER';
+    const isBundled = !brandFont && palettes === LOCAL_PALETTES && !adminTokens;
+    if (isBundled) return config;
+    return createBrandConfig(brandFont, palettes, (id) =>
+      resolveThemeTokens(
+        colorThemePalettes(colorThemes, id, colorThemeDefaults.theme),
+        tokenSettings,
+      ),
+    );
+  }, [brandFont, palettes, tokenSettings]);
 }

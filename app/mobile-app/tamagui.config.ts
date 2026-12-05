@@ -1,9 +1,16 @@
 import { defaultConfig } from '@tamagui/config/v4';
 import { Platform } from 'react-native';
 import { createTamagui } from 'tamagui';
-import { dark, light, typography, type ModeColors } from '@duncit/auth-tokens';
+import {
+  colorThemeDefaults,
+  colorThemes,
+  dark,
+  light,
+  typography,
+  type ModeColors,
+} from '@duncit/auth-tokens';
 import { pressThemeKeys, SOFT_ALPHA, withAlpha } from '@duncit/buttons-native';
-import type { ThemePalettes } from '@duncit/utils';
+import { colorThemePalettes, type ThemePalettes } from '@duncit/utils';
 
 /**
  * Brand themes layered on top of Tamagui's default config. We keep the default
@@ -93,12 +100,52 @@ export const brandThemes = (palettes: ThemePalettes<ModeColors>) => ({
 // ink — the same hint colour as mWeb's `::placeholder`. An explicit prop wins.
 const PLACEHOLDER = { placeholderTextColor: '$muted' } as const;
 
+/**
+ * The sub-theme that repeats the palettes the app opened with (`light_base`,
+ * `dark_base`): ColorThemeLayer names it while the colour theme on screen is
+ * still the one picked at launch, so a festive look or Branding → Theme tokens
+ * folded into those palettes stay painted.
+ */
+export const BASE_SUB_THEME = 'base';
+
+/** A colour theme's palettes, as the app paints them (admin tokens laid over it). */
+export type ColorThemePalettesFor = (id: string) => ThemePalettes<ModeColors>;
+
+const bundledColorTheme: ColorThemePalettesFor = (id) =>
+  colorThemePalettes(colorThemes, id, colorThemeDefaults.theme);
+
+/**
+ * One sub-theme per colour theme and mode (`dark_ocean`), plus the launch
+ * palettes as `base`. Tamagui reads its config once, when the provider mounts,
+ * so a theme picked later can only repaint by switching to a theme that is
+ * already registered: ColorThemeLayer nests <Theme name={id}> inside the mode.
+ */
+export function colorSubThemes(
+  launch: ThemePalettes<ModeColors>,
+  palettesFor: ColorThemePalettesFor,
+) {
+  const named = [
+    [BASE_SUB_THEME, launch] as const,
+    ...Object.keys(colorThemes).map((id) => [id, palettesFor(id)] as const),
+  ];
+  return Object.fromEntries(
+    named.flatMap(([name, palettes]) => {
+      const brand = brandThemes(palettes);
+      return [
+        [`light_${name}`, { ...defaultConfig.themes.light, ...brand.light }],
+        [`dark_${name}`, { ...defaultConfig.themes.dark, ...brand.dark }],
+      ];
+    }),
+  );
+}
+
 /** Builds the Tamagui config, optionally around a runtime-loaded font family
  * (the admin Branding → Fonts pick, registered via expo-font) and the admin's
  * theme tokens (Branding → Theme tokens, resolved over the bundled palettes). */
 export function createBrandConfig(
   customFamily?: string,
   palettes: ThemePalettes<ModeColors> = LOCAL_PALETTES,
+  palettesFor: ColorThemePalettesFor = bundledColorTheme,
 ) {
   const family = customFamily || brandFamily;
   const brand = brandThemes(palettes);
@@ -123,6 +170,7 @@ export function createBrandConfig(
       ...defaultConfig.themes,
       light: { ...defaultConfig.themes.light, ...brand.light },
       dark: { ...defaultConfig.themes.dark, ...brand.dark },
+      ...colorSubThemes(palettes, palettesFor),
     },
   });
 }

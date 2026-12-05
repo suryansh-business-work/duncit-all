@@ -55,7 +55,10 @@ export const CrmAppLeadEditDocument = gql(`
 /** The lists the listing's filters and the Dashboard read: statuses, priorities, super categories. */
 export const CrmAppLeadOptionsDocument = gql(`
   query CrmAppLeadOptions {
-    crmLeadConfig { venue_lead_statuses host_lead_statuses priorities }
+    crmLeadConfig {
+      venue_lead_statuses host_lead_statuses ecomm_lead_statuses creator_lead_statuses
+      community_lead_statuses priorities
+    }
     categories(filter: { level: SUPER }) { id name is_active }
   }
 `);
@@ -66,6 +69,7 @@ export const CrmAppLeadEditorListsDocument = gql(`
     crmLeadConfig {
       venue_types space_types venue_event_suitability week_days booking_notices
       pricing_models amenities lead_sources venue_lead_statuses host_lead_statuses
+      ecomm_lead_statuses creator_lead_statuses community_lead_statuses
       priorities host_types host_interests audience_sizes frequencies revenue_models host_intent_scores
       creator_platforms collaboration_types community_types community_platforms
     }

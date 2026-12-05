@@ -43,7 +43,7 @@ export function crmTheme(mode: ConsoleMode, a: Accent = accentOf(DEFAULT_CRM_THE
   const c = modeColors(mode, a);
   const { state } = tokens;
   const tint = (color: string) => withAlpha(color, state.tint[mode]);
-  const { error, success, warning, info } = c.semantic;
+  const { error, success, warning, info, secondary, accent: highlight } = c.semantic;
   const { dangerPress, successPress } = pressThemeKeys({
     primary: c.primaryFill,
     primaryActive: c.primaryActive,
@@ -98,6 +98,11 @@ export function crmTheme(mode: ConsoleMode, a: Accent = accentOf(DEFAULT_CRM_THE
     successSoft: tint(success),
     warningSoft: tint(warning),
     infoSoft: tint(info),
+    // The design system's secondary (purple) and accent (teal): a lead stage can be drawn in either.
+    secondary,
+    secondarySoft: tint(secondary),
+    highlight,
+    highlightSoft: tint(highlight),
     scrim: withAlpha(c.bg, SCRIM_ALPHA),
     glass: withAlpha(c.surface, GLASS_ALPHA),
     // The login card's "ink" call-to-action: this mode's ink under its surface

@@ -23,7 +23,7 @@ describe('CRM_NAV — the portal sidebar', () => {
 
   it('gives every page a destination and a shell.nav label, each page once', () => {
     const pages = leaves(CRM_NAV);
-    expect(pages).toHaveLength(22);
+    expect(pages).toHaveLength(24);
     for (const page of pages) {
       expect(page.target).toBeDefined();
       expect(page.labelKey).toMatch(/^shell\.nav\./);
@@ -39,6 +39,19 @@ describe('CRM_NAV — the portal sidebar', () => {
       'shell.nav.emailVerifier',
       'shell.nav.moveLeads',
     ]);
+  });
+
+  it('puts the CRM Leads Funnel after Quality Analytics and Lead Stages in the leads Settings, as the portal does', () => {
+    const leadsGroup = CRM_NAV.find((item) => item.key === 'leads');
+    const keys = leadsGroup?.children?.map((page) => page.key) ?? [];
+    expect(keys.indexOf('leadsFunnel')).toBe(keys.indexOf('leadQualityAnalytics') + 1);
+    const settings = leadsGroup?.children?.find((page) => page.key === 'leadsSettings');
+    expect(settings?.children?.map((page) => page.key)).toEqual(['leadQualityScore', 'leadStages']);
+    const nav = { navigate: jest.fn() };
+    openNavTarget(nav as never, leaves(CRM_NAV).find((p) => p.key === 'leadsFunnel')?.target);
+    expect(nav.navigate).toHaveBeenLastCalledWith('LeadsFunnel');
+    openNavTarget(nav as never, leaves(CRM_NAV).find((p) => p.key === 'leadStages')?.target);
+    expect(nav.navigate).toHaveBeenLastCalledWith('LeadStages');
   });
 
   it('sends the five lead pages to their own kind’s lead list', () => {

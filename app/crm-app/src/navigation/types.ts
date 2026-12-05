@@ -96,6 +96,10 @@ export type AppStackParamList = {
   /** CRM › Tools › WhatsApp Lead Generator, and one extracted person. */
   WhatsAppGenerator: undefined;
   WaContact: { id: string };
+  /** CRM › Leads › CRM Leads Funnel. */
+  LeadsFunnel: undefined;
+  /** CRM › Leads › Settings › Lead Stages, opened on one lead type or the first. */
+  LeadStages: { leadType?: LeadKind } | undefined;
   /** CRM › Settings › Lead Quality Score, opened on one lead type or the first. */
   LeadQualitySettings: { leadType?: LeadKind } | undefined;
   /** CRM › Settings › Dynamic Fields, and adding (no id) or editing one field. */

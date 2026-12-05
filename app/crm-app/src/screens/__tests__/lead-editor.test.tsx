@@ -33,6 +33,9 @@ const LISTS = {
     ...Object.fromEntries(CONFIG_LISTS.map((list) => [list, ['One', 'Two']])),
     venue_lead_statuses: ['New', 'Contacted'],
     host_lead_statuses: ['New', 'Onboarded'],
+    ecomm_lead_statuses: ['New', 'Sampling'],
+    creator_lead_statuses: ['New', 'Pitched'],
+    community_lead_statuses: ['New', 'Joined'],
     priorities: ['Low', 'Medium', 'High'],
   },
   categories: [
@@ -220,6 +223,21 @@ describe('new lead', () => {
     rerender(<LeadEditorScreen />);
     expect(screen.getByDisplayValue('Paws Co')).toBeOnTheScreen();
     expect(callsTo(docs.CrmAppLeadEditDocument)).toHaveLength(0);
+  });
+});
+
+describe('lead stages per type', () => {
+  it.each([
+    ['ECOMM_LEAD', 'lead-seller_name', 'Sampling'],
+    ['CREATOR_LEAD', 'lead-creator_name', 'Pitched'],
+    ['COMMUNITY_LEAD', 'lead-community_name', 'Joined'],
+  ])('offers a %s its own stages, not the host ones', async (kind, nameField, stage) => {
+    mockRouteParams = { kind };
+    renderWithTheme(<LeadEditorScreen />);
+    await screen.findByTestId(nameField);
+    openSection('tracking');
+    expect(screen.getByTestId(`lead-lead_status-${stage}`)).toBeOnTheScreen();
+    expect(screen.queryByTestId('lead-lead_status-Onboarded')).toBeNull();
   });
 });
 

@@ -238,13 +238,17 @@ describe('CategoryFormDialog', () => {
     expect(screen.getByText('name already taken')).toBeTruthy();
   });
 
-  it('blocks Save on a blank or whitespace-only name', () => {
-    const { unmount } = renderDialog(dialogState('SUPER', { name: '' }));
-    expect(saveButton().disabled).toBe(true);
-    unmount();
+  it('refuses to save a blank or whitespace-only name and says why on the field', () => {
+    const blank = renderDialog(dialogState('SUPER', { name: '' }));
+    fireEvent.click(saveButton());
+    expect(blank.onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText('Enter a name.')).toBeTruthy();
+    blank.unmount();
 
-    renderDialog(dialogState('SUPER', { name: '   ' }));
-    expect(saveButton().disabled).toBe(true);
+    const spaces = renderDialog(dialogState('SUPER', { name: '   ' }));
+    fireEvent.click(saveButton());
+    expect(spaces.onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText('Enter a name.')).toBeTruthy();
   });
 
   it('submits a named form and shows the busy label while saving', () => {

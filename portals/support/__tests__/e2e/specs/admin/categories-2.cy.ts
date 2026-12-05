@@ -79,6 +79,11 @@ function startCreate(level: Level): void {
   cy.byTestId('category-form-dialog').should('be.visible');
 }
 
+/** The dialog groups its fields in tabs: General, Icon & look, Media and (sub-category) Hosting. */
+function openTab(tab: 'general' | 'appearance' | 'media' | 'hosting'): void {
+  cy.byTestId(`category-tab-${tab}`).click();
+}
+
 function save(): void {
   cy.byTestId('category-form-save').click();
 }
@@ -127,6 +132,7 @@ describe('Admin · Categories (City Admin, run account)', () => {
     startCreate('SUPER');
     cy.byTestId('category-form-status').should('not.exist');
     typeInto('category-form-name', superName);
+    openTab('media');
     fieldInput('category-form-media').type(`${image}\n${image}?e2e=clip.mp4`, { delay: 0 });
     cy.interceptOperation('CreateCategory');
     save();
@@ -145,6 +151,7 @@ describe('Admin · Categories (City Admin, run account)', () => {
     drill(superName);
     startCreate('CATEGORY');
     typeInto('category-form-name', catName);
+    openTab('appearance');
     cy.byTestId('category-icon-surface-MWEB').click();
     cy.byTestId('category-icon-position-LEFT').click();
     cy.byTestId('category-icon-surface-NATIVE').click();
@@ -156,6 +163,7 @@ describe('Admin · Categories (City Admin, run account)', () => {
       expect(cat.icon_layout_native?.position).to.eq('RIGHT');
     });
     rowIn('CATEGORY', catName).find('[data-testid="category-column-edit"]').click();
+    openTab('appearance');
     cy.byTestId('category-icon-surface-MWEB').click();
     cy.byTestId('category-icon-position-LEFT').should('have.attr', 'aria-pressed', 'true');
     cy.byTestId('category-icon-surface-NATIVE').click();
@@ -167,6 +175,7 @@ describe('Admin · Categories (City Admin, run account)', () => {
     drill(superName, catName);
     startCreate('SUB');
     typeInto('category-form-name', subName);
+    openTab('hosting');
     typeInto('category-form-min-pax', '4');
     cy.byTestId('category-form-max-co-hosts').should('not.exist');
     cy.byTestId('category-form-allow-co-hosts').check();
@@ -188,7 +197,10 @@ describe('Admin · Categories (City Admin, run account)', () => {
     startCreate('SUB');
     typeInto('category-form-name', subName);
     save();
-    cy.byTestId('category-form-error').should('have.text', 'A sibling with that name already exists');
+    // The refusal is pinned on the Name field (General tab, drawn red), not a banner.
+    cy.byTestId('category-form-name').should('contain.text', 'Another item at this level already has this name.');
+    cy.byTestId('category-tab-general').should('have.attr', 'aria-selected', 'true');
+    cy.byTestId('category-form-error').should('not.exist');
     cy.byTestId('category-form-dialog').should('be.visible');
     lookup(subName).should('have.length', 1);
   });

@@ -54,13 +54,8 @@ export default function GiftCardArtworkSection({ form, onFormChange }: Readonly<
   const backLabel = t('admin.categories.giftCardBack');
 
   return (
-    <Stack spacing={1.5}>
-      <Typography variant="subtitle2">{t('admin.categories.giftCardArtwork')}</Typography>
-      <Typography variant="caption" sx={{
-        color: "text.secondary"
-      }}>
-        {t('admin.categories.giftCardArtworkHint')}
-      </Typography>
+    // Title and hint are the dialog section's header, so the fields start here.
+    <Stack spacing={2}>
       <MediaPickerField
         label={frontLabel}
         value={form.gift_card_image_front}

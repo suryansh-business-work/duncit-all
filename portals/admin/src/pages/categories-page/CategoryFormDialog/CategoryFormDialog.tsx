@@ -1,25 +1,14 @@
-import {
-  Alert,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  MenuItem,
-  Stack,
-  TextField,
-  ToggleButton,
-  ToggleButtonGroup,
-} from '@mui/material';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Alert, Box, Dialog, DialogActions, DialogContent, DialogTitle, useMediaQuery } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 import { DuncitButton } from '@duncit/buttons';
-import IconPickerField from '../../../components/IconPickerField';
-import MediaPickerField from '../../../components/MediaPickerField';
-import IconLayoutSection from '../IconLayoutSection';
-import DarkIconField from './DarkIconField';
-import GiftCardArtworkSection from '../GiftCardArtworkSection';
+import { useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { useTranslation } from '@duncit/shell';
+import { categoryFieldErrors, serverFieldError } from '../category/category.validation';
 import { levelLabel, type DialogState } from './constants';
-import CoHostSection from './CoHostSection';
-import CategoryChallengeTools from '../CategoryChallengeTools';
+import CategoryFormTabs from './CategoryFormTabs';
+import CategoryFormPanels from './CategoryFormPanels';
+import { defaultExpanded, errorCounts, sectionsFor, tabsFor, type SectionId, type TabId } from './formLayout';
 
 interface Props {
   dialog: DialogState | null;
@@ -29,167 +18,126 @@ interface Props {
   onSubmit: () => void;
 }
 
-export default function CategoryFormDialog({
-  dialog,
-  setDialog,
-  busy,
-  opError,
-  onSubmit,
-}: Readonly<Props>) {
-  const { t } = useTranslation();
-  return (
-    <Dialog open={!!dialog?.open} onClose={() => setDialog(null)} fullWidth maxWidth="sm" data-testid="category-form-dialog">
-      <DialogTitle>
-        {dialog?.form.id ? 'Edit' : 'New'} {levelLabel(dialog?.level)}
-      </DialogTitle>
-      <DialogContent>
-        {dialog && (
-          <Stack spacing={2} sx={{ mt: 1 }}>
-            <TextField
-              label={t('shell.common.name')}
-              value={dialog.form.name}
-              onChange={(e) =>
-                setDialog({ ...dialog, form: { ...dialog.form, name: e.target.value } })
-              }
-              fullWidth
-              required
-              data-testid="category-form-name"
-            />
-            <ToggleButtonGroup
-              value={dialog.form.iconMode}
-              exclusive
-              fullWidth
-              size="small"
-              onChange={(_event, nextMode) => {
-                if (!nextMode) return;
-                setDialog({
-                  ...dialog,
-                  form: { ...dialog.form, iconMode: nextMode, icon: '' },
-                });
-              }}
-            >
-              <ToggleButton value="ICON">{t('admin.categories.muiIcon')}</ToggleButton>
-              <ToggleButton value="IMAGE">{t('admin.branding.assetImage')}</ToggleButton>
-            </ToggleButtonGroup>
-            {dialog.form.iconMode === 'ICON' ? (
-              <IconPickerField
-                value={dialog.form.icon}
-                onChange={(next) =>
-                  setDialog({ ...dialog, form: { ...dialog.form, icon: next } })
-                }
-                helperText={t('admin.categories.muiIconHint')}
-              />
-            ) : (
-              <MediaPickerField
-                label={t('admin.categories.imageLight')}
-                value={dialog.form.icon}
-                onChange={(next) =>
-                  setDialog({ ...dialog, form: { ...dialog.form, icon: next } })
-                }
-                folder="/categories/icons"
-                helperText={t('admin.categories.imageLightHint')}
-              />
-            )}
-            <DarkIconField
-              value={dialog.form.icon_dark}
-              onChange={(next) => setDialog({ ...dialog, form: { ...dialog.form, icon_dark: next } })}
-            />
-            {/* Icon layout is a CATEGORY-only concept; the server rejects it on
-                SUPER/SUB, so the controls are only offered here. */}
-            {dialog.level === 'CATEGORY' && (
-              <IconLayoutSection
-                form={dialog.form}
-                onFormChange={(form) => setDialog({ ...dialog, form })}
-              />
-            )}
-            <TextField
-              label={t('shell.common.description')}
-              value={dialog.form.description}
-              onChange={(e) =>
-                setDialog({
-                  ...dialog,
-                  form: { ...dialog.form, description: e.target.value },
-                })
-              }
-              multiline
-              minRows={2}
-              fullWidth
-            />
-            {/* Gift card artwork is offered on every level — a card is sold
-                for a super category, a category and a sub-category alike. */}
-            <GiftCardArtworkSection
-              form={dialog.form}
-              onFormChange={(form) => setDialog({ ...dialog, form })}
-            />
-            <TextField
-              label={t('admin.categories.media')}
-              value={dialog.form.mediaText}
-              onChange={(e) =>
-                setDialog({
-                  ...dialog,
-                  form: { ...dialog.form, mediaText: e.target.value },
-                })
-              }
-              multiline
-              minRows={3}
-              helperText={t('admin.categories.mediaHint')}
-              fullWidth
-              data-testid="category-form-media"
-            />
-            <Stack direction="row" spacing={2}>
-              <TextField
-                label={t('admin.podPlans.sortOrder')}
-                type="number"
-                value={dialog.form.sort_order}
-                onChange={(e) =>
-                  setDialog({
-                    ...dialog,
-                    form: { ...dialog.form, sort_order: Number(e.target.value) || 0 },
-                  })
-                }
-                sx={{ maxWidth: 160 }}
-              />
-              {dialog.form.id && (
-                <TextField
-                  label={t('shell.common.status')}
-                  select
-                  value={dialog.form.is_active ? 'active' : 'inactive'}
-                  onChange={(e) =>
-                    setDialog({
-                      ...dialog,
-                      form: { ...dialog.form, is_active: e.target.value === 'active' },
-                    })
-                  }
-                  sx={{ minWidth: 160 }}
-                  data-testid="category-form-status"
-                >
-                  <MenuItem value="active" data-testid="category-form-status-active">{t('admin.profile.active')}</MenuItem>
-                  <MenuItem value="inactive" data-testid="category-form-status-inactive">{t('admin.profile.inactive')}</MenuItem>
-                </TextField>
-              )}
-            </Stack>
+/** The URL key the dialog's tab lives under, apart from the media picker's own. */
+const TAB_PARAM = 'selectedtab_category';
 
-            {/* Co-hosting is configured per SUB-category — the server rejects
-                these fields on SUPER/CATEGORY, so they are only offered here. */}
-            {dialog.level === 'SUB' && <CoHostSection dialog={dialog} setDialog={setDialog} />}
-            {/* Challenge tools are chosen per SUB-category and nowhere else —
-                nothing is inherited from the levels above. */}
-            {dialog.level === 'SUB' && <CategoryChallengeTools categoryId={dialog.form.id} />}
-            {opError && <Alert severity="error" data-testid="category-form-error">{opError}</Alert>}
-          </Stack>
+/** The open dialog. Keyed by record, so a fresh open starts with no errors shown. */
+function CategoryFormBody({ dialog, setDialog, busy, opError, onSubmit }: Readonly<Props & { dialog: DialogState }>) {
+  const { t } = useTranslation();
+  const { level, form } = dialog;
+  // The strip draws its own labels; these items only tell the URL hook which tabs exist.
+  const items = useMemo<DuncitTabItem<TabId>[]>(() => tabsFor(level).map((value) => ({ value, label: value })), [level]);
+  const tabIds = items.map((item) => item.value);
+  const tabs = useTabParam<TabId>({ items, fallback: 'general', param: TAB_PARAM });
+  const [showErrors, setShowErrors] = useState(false);
+  const [expanded, setExpanded] = useState<Set<SectionId>>(() => defaultExpanded(level));
+
+  // Client errors only once a save was tried, then live, so fixing a field clears its red.
+  const clientErrors = showErrors ? categoryFieldErrors(form, level, t) : {};
+  // A server refusal pinned on a field holds only for the value it refused.
+  const [refusedName, setRefusedName] = useState<string | null>(null);
+  const pinned = serverFieldError(opError, t);
+  const pinnedToField = Object.keys(pinned).length > 0;
+  const serverErrors = pinnedToField && refusedName === form.name ? pinned : {};
+  const errors = { ...clientErrors, ...serverErrors };
+  const counts = errorCounts(level, errors);
+  const total = Object.keys(clientErrors).length;
+  const banner = pinnedToField ? null : opError;
+
+  /** Open the first tab holding an error, and every section holding one. */
+  const reveal = (found: Record<string, string>) => {
+    const { bySection, byTab } = errorCounts(level, found);
+    const firstTab = tabIds.find((tab) => (byTab[tab] ?? 0) > 0);
+    if (firstTab) tabs.onChange(firstTab);
+    const bad = sectionsFor(level).filter((s) => (bySection[s.id] ?? 0) > 0).map((s) => s.id);
+    setExpanded((prev) => new Set([...prev, ...bad]));
+  };
+
+  // Only a NEW server answer may move the admin to its field. `reveal` and `t`
+  // are rebuilt every render, so the effect reads them through a ref.
+  const latest = useRef({ reveal, t, name: form.name });
+  latest.current = { reveal, t, name: form.name };
+  useEffect(() => {
+    const found = serverFieldError(opError, latest.current.t);
+    if (Object.keys(found).length === 0) return;
+    setRefusedName(latest.current.name);
+    latest.current.reveal(found);
+  }, [opError]);
+
+  const save = () => {
+    const found = categoryFieldErrors(form, level, t);
+    if (Object.keys(found).length > 0) {
+      setShowErrors(true);
+      reveal(found);
+      return;
+    }
+    onSubmit();
+  };
+
+  const toggle = (id: SectionId, open: boolean) =>
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (open) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+
+  return (
+    <>
+      <DialogTitle sx={{ pb: 1 }}>
+        {form.id ? 'Edit' : 'New'} {levelLabel(level)}
+      </DialogTitle>
+      <Box sx={{ px: { xs: 1, sm: 3 }, borderBottom: 1, borderColor: 'divider' }}>
+        <CategoryFormTabs tabs={tabIds} state={tabs} errorsByTab={counts.byTab} />
+      </Box>
+      <DialogContent sx={{ pt: 2.5, minHeight: { sm: 440 } }}>
+        {total > 0 && (
+          <Alert severity="error" sx={{ mb: 2 }} data-testid="category-form-summary">
+            {t('admin.categories.form.summary', { vars: { count: total } })}
+          </Alert>
         )}
+        {banner && (
+          <Alert severity="error" sx={{ mb: 2 }} data-testid="category-form-error">
+            {banner}
+          </Alert>
+        )}
+        <CategoryFormPanels
+          dialog={dialog}
+          setDialog={setDialog}
+          tabs={tabIds}
+          activeTab={tabs.value}
+          errors={errors}
+          errorsBySection={counts.bySection}
+          expanded={expanded}
+          onToggle={toggle}
+        />
       </DialogContent>
-      <DialogActions>
+      <DialogActions sx={{ px: 3, py: 2, borderTop: 1, borderColor: 'divider' }}>
         <DuncitButton onClick={() => setDialog(null)}>{t('shell.common.cancel')}</DuncitButton>
-        <DuncitButton
-          variant="contained"
-          onClick={onSubmit}
-          disabled={busy || !dialog?.form.name?.trim()}
-          data-testid="category-form-save"
-        >
-          {busy ? 'Saving…' : 'Save'}
+        <DuncitButton variant="contained" onClick={save} disabled={busy} data-testid="category-form-save">
+          {busy ? t('shell.common.saving') : t('shell.common.save')}
         </DuncitButton>
       </DialogActions>
+    </>
+  );
+}
+
+export default function CategoryFormDialog(props: Readonly<Props>) {
+  const { dialog, setDialog } = props;
+  const phone = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'));
+  return (
+    <Dialog
+      open={!!dialog?.open}
+      onClose={() => setDialog(null)}
+      fullWidth
+      maxWidth="md"
+      fullScreen={phone}
+      scroll="paper"
+      data-testid="category-form-dialog"
+    >
+      {dialog && (
+        <CategoryFormBody key={`${dialog.level}:${dialog.form.id ?? 'new'}`} {...props} dialog={dialog} />
+      )}
     </Dialog>
   );
 }

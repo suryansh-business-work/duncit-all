@@ -3,6 +3,7 @@ import { render } from '@testing-library/react';
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { MemoryRouter } from 'react-router';
 import { BRANDING } from '../../branding-page/queries';
 import { CATEGORIES, type Level } from '../queries';
 
@@ -14,7 +15,10 @@ function Providers({
 }: Readonly<{ mocks: readonly MockedResponse[]; children: ReactNode }>) {
   return (
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks as MockedResponse[]}>
-      <ThemeProvider theme={theme}>{children}</ThemeProvider>
+      {/* The category dialog keeps its open tab in the URL (`selectedtab_category`). */}
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>{children}</ThemeProvider>
+      </MemoryRouter>
     </MockedProvider>
   );
 }

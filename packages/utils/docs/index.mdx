@@ -837,6 +837,9 @@ exports:
   - 'hrPayrollEventKey'
   - 'HR_PAYROLL_CURRENCY'
   - 'coinLedgerLabelKey'
+  - 'coinAmountText'
+  - 'coinTransactionFacts'
+  - 'coinSupportDraft'
   - 'ConsentCategory'
   - 'ConsentChoice'
   - 'CONSENT_COOKIE'
@@ -1500,6 +1503,24 @@ screen name the row through this, so an expiry never reads as "Redeemed" on one 
 coinLedgerLabelKey({ type: 'CREDIT', source: 'POD_FEEDBACK' })   // 'mweb.coin.earned'
 coinLedgerLabelKey({ type: 'DEBIT', source: 'PAYMENT_REDEEM' })  // 'mweb.coin.redeemed'
 coinLedgerLabelKey({ type: 'DEBIT', source: 'COIN_EXPIRY' })     // 'mweb.coin.expired'
+```
+
+**Transaction details.** Tapping a ledger row opens its details page (mWeb `/duncit-coin/:txnId`,
+native `DuncitCoinTransaction`). Both apps read the facts and the support ticket from here, so they
+state the same things in the same order, and the ticket quotes exactly what the member saw.
+
+| Export | Signature | Meaning |
+| --- | --- | --- |
+| `coinAmountText` | `(row: { type; amount }) => string` | `+50` for a credit, `−50` for a debit. The sign says the direction, so colour is never the only cue. |
+| `coinTransactionFacts` | `(txn, t, { formatDate, formatDateTime, currencySymbol }) => CoinTransactionFact[]` | Type, coins, date and balance after, then valid till, earned on, description and payment reference when the row has them, then the transaction ID. A fact with no value is left out. |
+| `coinSupportDraft` | `(txn, t, format) => { subject, category: 'PAYMENT', message }` | The prefilled create-ticket form behind the page's "Contact support" button. |
+
+```ts
+const format = { formatDate, formatDateTime, currencySymbol: '₹' };
+coinTransactionFacts(txn, t, format).map((f) => f.id);
+// ['type', 'coins', 'date', 'balance', 'validTill', 'earnedOn', 'reason', 'payment', 'reference']
+coinSupportDraft(txn, t, format);
+// { subject: 'Duncit Coin: Earned +25', category: 'PAYMENT', message: 'I need help with …\n\nType: Earned\n…' }
 ```
 
 ### Pod economics

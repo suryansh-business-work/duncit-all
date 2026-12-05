@@ -234,6 +234,8 @@ export type RootStackParamList = {
   PodIdeas: undefined;
   Referral: undefined;
   DuncitCoin: undefined;
+  /** One row of the member's coin ledger — mWeb's /duncit-coin/:txnId. */
+  DuncitCoinTransaction: { txnId: string };
   Faqs: undefined;
   /** Filters ride as the same query names mWeb uses (q, topic, lang) plus v, a tutorial to open on. */
   Tutorials: { q?: string; topic?: string; lang?: string; show?: string; v?: string } | undefined;
@@ -391,6 +393,7 @@ export type MenuStackRoute = Exclude<
   | 'BrandProductSettings'
   | 'BrandProductEditor'
   | 'OrderDetail'
+  | 'DuncitCoinTransaction'
   | 'GigJobDetail'
   | 'GigJobForm'
 >;

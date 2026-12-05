@@ -65,6 +65,7 @@ export const PolicyPage = lazy(() => import('../../pages/PolicyPage'));
 export const PodIdeasPage = lazy(() => import('../../pages/PodIdeasPage'));
 export const ReferralPage = lazy(() => import('../../pages/referral-page'));
 export const DuncitCoinPage = lazy(() => import('../../pages/duncit-coin-page'));
+export const DuncitCoinTransactionPage = lazy(() => import('../../pages/duncit-coin-page/CoinTransactionPage'));
 export const LeaderboardPage = lazy(() => import('../../pages/leaderboard-page'));
 export const AskDuncitPage = lazy(() => import('../../pages/ask-duncit-page'));
 export const MembershipPage = lazy(() => import('../../pages/membership-page'));

@@ -54,6 +54,32 @@ export function refreshCoinBalance(): void {
   fireAndForget(useCoinBalanceStore.getState().refetch());
 }
 
+/**
+ * One row of the member's own ledger, for the transaction details screen. It
+ * reads the ledger the coin screen already loaded, so a tap opens with no
+ * request; a deep link loads that ledger first. A pull re-reads it. The RN twin
+ * of mWeb's CoinTransactionPage reading MY_COIN_TRANSACTIONS cache-first.
+ */
+export function useCoinTransaction(txnId: string) {
+  const data = useCoinLedgerStore((s) => s.data);
+  const error = useCoinLedgerStore((s) => s.error);
+  const fetch = useCoinLedgerStore((s) => s.fetch);
+  const refetch = useCoinLedgerStore((s) => s.refetch);
+
+  useEffect(() => {
+    fireAndForget(fetch());
+  }, [fetch]);
+
+  useRefreshRegistration(refetch);
+
+  return {
+    txn: data?.myCoinTransactions.find((row) => row.id === txnId) ?? null,
+    loaded: !!data,
+    error,
+    retry: () => fireAndForget(refetch()),
+  };
+}
+
 /** Balance + the full coin ledger for the Duncit Coin screen. */
 export function useCoinLedger() {
   const data = useCoinLedgerStore((s) => s.data);

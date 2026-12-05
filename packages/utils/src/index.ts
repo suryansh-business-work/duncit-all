@@ -409,7 +409,19 @@ export {
   type PodProductSort,
 } from './pod-product-picker';
 export { coinCheckoutSummary, coinsForSpend, type CoinCheckoutSummary } from './coin-checkout';
-export { coinLedgerLabelKey, type CoinLedgerLabelKey } from './coin-ledger';
+export {
+  coinAmountText,
+  coinLedgerLabelKey,
+  coinSupportDraft,
+  coinTransactionFacts,
+  type CoinFactFormat,
+  type CoinFactId,
+  type CoinLedgerLabelKey,
+  type CoinSupportDraft,
+  type CoinTransactionFact,
+  type CoinTransactionForDetail,
+  type CoinTranslate,
+} from './coin-ledger';
 export {
   AI_MONITOR_GRADIENT,
   AI_MONITOR_GRADIENT_CSS,

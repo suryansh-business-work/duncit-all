@@ -3618,6 +3618,29 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // refund takes, which is why the percentage is named in the line.
       refundCoins: 'Coins refunded',
       refundCoinsEstimate: '+{coins} Duncit Coins back, after the same {pct}% deduction.',
+      // One ledger row in full: mWeb /duncit-coin/:txnId and the app's
+      // DuncitCoinTransaction screen. The detail* labels are the facts
+      // @duncit/utils coinTransactionFacts lists; the support* lines are the
+      // ticket coinSupportDraft prefills, quoting those same facts.
+      detailTitle: 'Transaction details',
+      detailType: 'Type',
+      detailCoins: 'Coins',
+      detailDate: 'Date and time',
+      detailBalanceAfter: 'Balance after',
+      detailValidTill: 'Valid till',
+      detailEarnedOn: 'Earned on',
+      detailEarnedOnValue: '{symbol}{amount} payment at {pct}%',
+      detailReason: 'Description',
+      detailPaymentRef: 'Payment reference',
+      detailReference: 'Transaction ID',
+      notFoundTitle: 'We could not find this transaction',
+      notFoundBody: 'It may be older than your recent history, or the link may be out of date.',
+      backToCoins: 'Back to Duncit Coin',
+      retry: 'Try again',
+      needHelp: 'Something wrong with this transaction?',
+      getHelp: 'Contact support',
+      supportSubject: 'Duncit Coin: {label} {coins}',
+      supportIntro: 'I need help with this Duncit Coin transaction:',
     },
     // The Leaderboard — five boards (Users, Hosts, Club Admins, Venues,
     // Brands), each ranking a different way of showing up for the platform.

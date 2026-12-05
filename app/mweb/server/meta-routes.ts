@@ -167,6 +167,7 @@ export const STATIC_ROUTES: StaticRoute[] = [
   { pattern: '/pod-ideas', titleKey: 'mweb.meta.podIdeas.title', descriptionKey: 'mweb.meta.podIdeas.description' },
   { pattern: '/referral', titleKey: 'mweb.meta.referral.title', descriptionKey: 'mweb.meta.referral.description' },
   { pattern: '/duncit-coin', titleKey: 'mweb.meta.coin.title' },
+  { pattern: '/duncit-coin/:txnId', titleKey: 'mweb.meta.coin.title' },
   { pattern: '/leaderboard', titleKey: 'mweb.meta.leaderboard.title' },
   // Gig Jobs: the static paths before `/gigs/:id` — the first row that matches wins.
   { pattern: '/gigs', titleKey: 'mweb.meta.gigJobs.title', descriptionKey: 'mweb.meta.gigJobs.description' },

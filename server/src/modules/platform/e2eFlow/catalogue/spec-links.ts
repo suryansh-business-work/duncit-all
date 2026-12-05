@@ -177,6 +177,7 @@ export const E2E_FLOW_SPEC_LINKS: Readonly<Record<string, readonly string[]>> = 
   'App: Contacts invite': ['mweb/__tests__/e2e/specs/api/apps/contacts-on-duncit.cy.ts'],
   'App: Duncit Coins wallet': [
     'mweb/__tests__/e2e/specs/api/apps/duncit-coins.cy.ts',
+    'mweb/__tests__/e2e/specs/ui/account/duncit-coin.cy.ts',
   ],
   'App: Duncit Lite - Calendars and Profile': ['mweb/__tests__/e2e/specs/api/apps/duncit-lite.cy.ts'],
   'App: Duncit Lite - Discovery': ['mweb/__tests__/e2e/specs/api/apps/duncit-lite.cy.ts'],

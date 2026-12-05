@@ -1,7 +1,9 @@
-import { Box, Card, Stack, Typography, useTheme } from '@mui/material';
+import { Link as RouterLink } from 'react-router';
+import { Box, Card, CardActionArea, Stack, Typography, useTheme } from '@mui/material';
 import CallMadeRoundedIcon from '@mui/icons-material/CallMadeRounded';
 import CallReceivedRoundedIcon from '@mui/icons-material/CallReceivedRounded';
-import { coinLedgerLabelKey } from '@duncit/utils';
+import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import { coinAmountText, coinLedgerLabelKey } from '@duncit/utils';
 import SectionHeader from '../../components/SectionHeader';
 import { coinGold } from '../../theme/coinGold';
 import { useDateFormat } from '../../utils/dateFormat';
@@ -9,7 +11,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import type { CoinTransaction } from './queries';
 
 /** The row's icon: a 40px soft disc with the in/out arrow. */
-const DISC_SX = {
+export const COIN_DISC_SX = {
   width: 40,
   height: 40,
   flexShrink: 0,
@@ -21,53 +23,54 @@ const DISC_SX = {
   '& svg': { fontSize: 20 },
 } as const;
 
-/** One ledger row. A CREDIT reads "+N" in gold, a DEBIT "−N" in the body colour
- * — the sign is what distinguishes them, so it is never colour alone. A grant
- * that expires says how long it lasts on a line of its own. */
+/** One ledger row, a link to its details page. A CREDIT reads "+N" in gold, a
+ * DEBIT "−N" in the body colour — the sign is what distinguishes them, so it is
+ * never colour alone. A grant that expires says how long it lasts on a line of
+ * its own. */
 function CoinRow({ txn, gold }: Readonly<{ txn: CoinTransaction; gold: string }>) {
   const { t } = useTranslation();
   const { formatDate, formatDateTime } = useDateFormat();
   const credit = txn.type === 'CREDIT';
   const label = t(coinLedgerLabelKey(txn));
-  const sign = credit ? '+' : '−';
   const validTill = txn.expires_at
     ? t('mweb.coin.validTill', { vars: { date: formatDate(txn.expires_at) } })
     : null;
 
   return (
-    <Stack
-      data-testid={`coin-row-${txn.id}`}
-      component="li"
-      direction="row"
-      spacing={1.5}
-      sx={{ alignItems: 'flex-start', py: 1.5, '& + &': { borderTop: 1, borderColor: 'divider' } }}
-    >
-      <Box sx={DISC_SX}>{credit ? <CallReceivedRoundedIcon /> : <CallMadeRoundedIcon />}</Box>
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="body2" sx={{ fontWeight: 600 }}>
-          {txn.reason || label}
-        </Typography>
-        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-          {`${label} · ${formatDateTime(txn.created_at)}`}
-        </Typography>
-        {validTill ? (
-          <Typography data-testid={`coin-row-valid-${txn.id}`} variant="caption" sx={{ color: 'text.secondary', display: 'block', fontWeight: 600 }}>
-            {validTill}
+    <Box component="li" sx={{ '& + &': { borderTop: 1, borderColor: 'divider' } }}>
+      <CardActionArea
+        component={RouterLink}
+        to={`/duncit-coin/${txn.id}`}
+        data-testid={`coin-row-${txn.id}`}
+        sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5, py: 1.5 }}
+      >
+        <Box sx={COIN_DISC_SX}>{credit ? <CallReceivedRoundedIcon /> : <CallMadeRoundedIcon />}</Box>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            {txn.reason || label}
           </Typography>
-        ) : null}
-      </Box>
-      <Typography
-        variant="body2"
-        sx={{
-          fontWeight: 700,
-          color: credit ? gold : 'text.primary',
-          whiteSpace: 'nowrap',
-          pl: 1
-        }}>
-        {sign}
-        {txn.amount}
-      </Typography>
-    </Stack>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+            {`${label} · ${formatDateTime(txn.created_at)}`}
+          </Typography>
+          {validTill ? (
+            <Typography data-testid={`coin-row-valid-${txn.id}`} variant="caption" sx={{ color: 'text.secondary', display: 'block', fontWeight: 600 }}>
+              {validTill}
+            </Typography>
+          ) : null}
+        </Box>
+        <Typography
+          variant="body2"
+          sx={{
+            fontWeight: 700,
+            color: credit ? gold : 'text.primary',
+            whiteSpace: 'nowrap',
+            pl: 1
+          }}>
+          {coinAmountText(txn)}
+        </Typography>
+        <ChevronRightRoundedIcon aria-hidden sx={{ color: 'text.secondary', alignSelf: 'center' }} />
+      </CardActionArea>
+    </Box>
   );
 }
 

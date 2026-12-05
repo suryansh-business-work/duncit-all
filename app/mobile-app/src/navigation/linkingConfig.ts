@@ -182,6 +182,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     PodIdeas: 'pod-ideas',
     Referral: 'referral',
     DuncitCoin: 'duncit-coin',
+    DuncitCoinTransaction: 'duncit-coin/:txnId',
     HappeningNearby: { path: 'happening-nearby', parse: { initialIndex: Number } },
     DiscoverNearby: 'discover-nearby',
     Faqs: 'faqs',

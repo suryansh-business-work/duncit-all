@@ -364,15 +364,22 @@ export type AddExpenseRefundInput = {
 };
 
 export type AddMediaAssetInput = {
+  /** The library folder to file it in (a LIBRARY folder, never a Drive one); null or absent for the top level. */
+  folder_id?: InputMaybe<Scalars['ID']['input']>;
   kind: MediaAssetKind;
   /** 1 to 80 characters. */
   name: Scalars['String']['input'];
+  /** Where a copied file is kept: AUTO, IMAGEKIT (up to 20 MB) or VPS. Absent: the folder's own choice, else AUTO. */
+  storage?: InputMaybe<UploadStorage>;
   /** Up to 10 tags of up to 30 characters each. */
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
   /**
-   * The image: an address on the Duncit CDN (what the console upload returns),
-   * or a public https link to a PNG, JPEG, WebP or GIF of at most 10 MB, which
-   * is copied onto the Duncit CDN.
+   * The file: an address in the Duncit media store (what the console upload
+   * returns), a Google Drive file link (shared with Duncit's Drive account), or
+   * a public https link. It must be the kind's family: a picture kind takes a
+   * PNG, JPEG, WebP or GIF of at most 10 MB, VIDEO a video, AUDIO a sound file,
+   * each up to the Upload Settings size. Anything not already in the media store
+   * is copied there.
    */
   url: Scalars['String']['input'];
 };
@@ -12864,6 +12871,18 @@ export type CreateLocationInput = {
   state: Scalars['String']['input'];
   state_code: Scalars['String']['input'];
   whatsapp_group_url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CreateMediaFolderInput = {
+  /** DRIVE only, required there: a Google Drive folder link or id, shared with Duncit's Drive account (mediaLibraryDriveStatus gives its address). */
+  drive_url?: InputMaybe<Scalars['String']['input']>;
+  /** 1 to 60 characters, no slash; unique among the folders beside it. */
+  name: Scalars['String']['input'];
+  /** The LIBRARY folder to make it in; null or absent for the top level. Folders go at most 6 deep. */
+  parent_id?: InputMaybe<Scalars['ID']['input']>;
+  source: MediaFolderSource;
+  /** LIBRARY only: where files added to it are kept — AUTO (the default), IMAGEKIT or VPS. */
+  storage?: InputMaybe<UploadStorage>;
 };
 
 export type CreateNotificationInput = {
@@ -25679,27 +25698,33 @@ export type MediaActor = {
   name: Scalars['String']['output'];
 };
 
-/** One image in the Marketing Media Library, kept on the Duncit CDN, for banners. */
+/** One file in the Marketing Media Library, kept in the Duncit media store (ImageKit or the VPS): pictures for banners, videos and sound for reels. */
 export type MediaAsset = {
   __typename?: 'MediaAsset';
   created_at?: Maybe<Scalars['String']['output']>;
   created_by_name: Scalars['String']['output'];
+  /** The library folder it is filed in; null at the top level. */
+  folder_id?: Maybe<Scalars['ID']['output']>;
   height: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
   kind: MediaAssetKind;
-  /** image/png, image/jpeg, image/webp or image/gif. */
+  /** The file's real type, e.g. image/png, video/mp4, audio/mpeg. */
   mime: Scalars['String']['output'];
   name: Scalars['String']['output'];
+  /** 0 when not known (a video uploaded before files were recorded). */
   size_bytes: Scalars['Int']['output'];
   source: MediaAssetSource;
-  /** The public link it was copied from; empty for an upload. */
+  /** The public or Google Drive link it was copied from; empty for an upload. */
   source_url: Scalars['String']['output'];
+  /** Where the file is kept: IMAGEKIT or VPS. */
+  storage: MediaStore;
   tags: Array<Scalars['String']['output']>;
-  /** A small preview of the image, for lists and pickers. */
+  /** A small preview, for lists and pickers. Empty for a sound file, and for a video kept on the VPS. */
   thumbnail_url: Scalars['String']['output'];
   updated_at?: Maybe<Scalars['String']['output']>;
-  /** The image on the Duncit CDN. */
+  /** The file in the media store. */
   url: Scalars['String']['output'];
+  /** 0 for a sound file, or a video whose frame size is not known. */
   width: Scalars['Int']['output'];
 };
 
@@ -25708,16 +25733,21 @@ export type MediaAsset = {
  * logo, best as a PNG with a transparent background. BACKGROUND: a picture
  * laid under the whole banner. PHOTO: a picture placed where the banner style
  * puts its photo. STICKER: a small cut-out laid on top, like a badge or a
- * festive mark, best as a PNG with a transparent background.
+ * festive mark, best as a PNG with a transparent background. VIDEO: a clip
+ * for reels. AUDIO: a sound file (music, a voice) for reels. Banners take only
+ * the four picture kinds.
  */
 export type MediaAssetKind =
+  | 'AUDIO'
   | 'BACKGROUND'
   | 'LOGO'
   | 'PHOTO'
-  | 'STICKER';
+  | 'STICKER'
+  | 'VIDEO';
 
-/** UPLOAD: uploaded in the Marketing console. LINK: copied onto the Duncit CDN from a public image link. */
+/** UPLOAD: uploaded in the Marketing console. LINK: copied into the media store from a public link. DRIVE: copied into the media store from a Google Drive file. */
 export type MediaAssetSource =
+  | 'DRIVE'
   | 'LINK'
   | 'UPLOAD';
 
@@ -25766,6 +25796,34 @@ export type MediaFileStatus =
   | 'ACTIVE'
   | 'DELETED';
 
+/** A folder in the Media Library. */
+export type MediaFolder = {
+  __typename?: 'MediaFolder';
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by_name: Scalars['String']['output'];
+  /** DRIVE: the Google Drive folder id. Empty for a library folder. */
+  drive_folder_id: Scalars['String']['output'];
+  /** DRIVE: the link it was made from. Empty for a library folder. */
+  drive_url: Scalars['String']['output'];
+  /** Live library files directly in it (always 0 for a Drive folder). */
+  file_count: Scalars['Int']['output'];
+  /** Folders directly in it. */
+  folder_count: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  /** The folder it sits in; null at the top level. */
+  parent_id?: Maybe<Scalars['ID']['output']>;
+  source: MediaFolderSource;
+  /** LIBRARY: where files added to it are kept unless the person picks otherwise (AUTO: ImageKit up to 20 MB, the VPS above). DRIVE: always AUTO. */
+  storage: UploadStorage;
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** LIBRARY: a folder of library files kept in the media store. DRIVE: a Google Drive folder, listed live from Drive and never copied. */
+export type MediaFolderSource =
+  | 'DRIVE'
+  | 'LIBRARY';
+
 /**
  * One file (or folder) in the ImageKit media library.
  *
@@ -25800,6 +25858,17 @@ export type MediaKind =
   | 'IMAGE'
   | 'OTHER'
   | 'VIDEO';
+
+/** Where a folder sits and what folders it holds. */
+export type MediaLibraryBrowse = {
+  __typename?: 'MediaLibraryBrowse';
+  /** The folder asked for; null for the top level. */
+  folder?: Maybe<MediaFolder>;
+  /** The folders in it, by name. */
+  folders: Array<MediaFolder>;
+  /** Its ancestors, top first, then the folder itself. Empty at the top level. */
+  path: Array<MediaFolder>;
+};
 
 /**
  * One media organizer run: how many files it found in each state.
@@ -26403,6 +26472,13 @@ export type MoneyOutStatus =
   | 'PROCESSING'
   | 'REJECTED';
 
+export type MoveMediaAssetsInput = {
+  /** The LIBRARY folder to file them in; null for the top level. */
+  folder_id?: InputMaybe<Scalars['ID']['input']>;
+  /** 1 to 100 library file ids. */
+  ids: Array<Scalars['ID']['input']>;
+};
+
 export type Msg91WidgetAnalytics = {
   __typename?: 'Msg91WidgetAnalytics';
   days: Array<Msg91WidgetDay>;
@@ -26523,7 +26599,7 @@ export type Mutation = {
   addHrPayrollAdjustment: HrPayrollLine;
   addManualCaseComment: ManualTestComment;
   addMarketingLeadNote: MarketingLead;
-  /** Add an image to the Media Library (marketing editors and managers). */
+  /** Add a file to the Media Library (marketing editors and managers). */
   addMediaAsset: MediaAsset;
   /** Onboarding staff add (or update) a holiday / leave day. */
   addMeetingHoliday: MeetingHoliday;
@@ -27157,6 +27233,8 @@ export type Mutation = {
   createMarketingCampaign: MarketingCampaign;
   /** Add a lead by hand. One matching a known lead by phone, email, website or handle merges into it. */
   createMarketingLead: MarketingLeadUpsert;
+  /** Make a Media Library folder: a LIBRARY folder, or a DRIVE folder from a Google Drive folder link. */
+  createMediaFolder: MediaFolder;
   createMembershipBenefit: MembershipBenefit;
   createMembershipPlan: MembershipPlan;
   createNotification: Notification;
@@ -27448,12 +27526,17 @@ export type Mutation = {
    */
   deleteMarketingCampaign: Scalars['Boolean']['output'];
   /**
-   * Remove an image from the Media Library. Banners already made with it keep
-   * their picture; it is no longer offered for new ones.
+   * Remove a file from the Media Library. Banners and reels already made with
+   * it keep it; it is no longer offered for new ones.
    */
   deleteMediaAsset: Scalars['Boolean']['output'];
   /** Delete files by id. Returns how many ImageKit actually removed. */
   deleteMediaFiles: Scalars['Int']['output'];
+  /**
+   * Remove an EMPTY folder (move or remove its files and folders first). A
+   * Drive folder is only unlinked: nothing changes in Google Drive.
+   */
+  deleteMediaFolder: Scalars['Boolean']['output'];
   deleteMembershipBenefit: Scalars['Boolean']['output'];
   deleteMembershipPlan: Scalars['Boolean']['output'];
   deleteMyAddress: Scalars['Boolean']['output'];
@@ -28095,6 +28178,8 @@ export type Mutation = {
    * column, is refused (CONFLICT) so the board reloads.
    */
   moveManualCase: ManualTestCard;
+  /** File several Media Library files in one folder; answers how many moved. */
+  moveMediaAssets: Scalars['Int']['output'];
   /** Take up to 100 waiting posts back: drafts again, with no date and their approval closed. */
   moveSocialPostsToDrafts: SocialBulkResult;
   /** A signed-in screen: move one of its venue's paid orders a step forward, if its role may. */
@@ -30068,10 +30153,12 @@ export type Mutation = {
   updateMarketingLead: MarketingLead;
   /** MCP managers only. */
   updateMcpSettings: McpSettings;
-  /** Rename a Media Library image, file it under another kind or change its tags. */
+  /** Rename a Media Library file, file it under another kind or folder, or change its tags. */
   updateMediaAsset: MediaAsset;
   /** Tags, and the focus rectangle a smart crop uses. */
   updateMediaFile: MediaItem;
+  /** Rename a folder, change a library folder's store or a Drive folder's link. */
+  updateMediaFolder: MediaFolder;
   updateMeeting: OnboardingMeeting;
   updateMeetingAvailability: MeetingAvailability;
   updateMembershipBenefit: MembershipBenefit;
@@ -32064,6 +32151,11 @@ export type MutationCreateMarketingLeadArgs = {
 };
 
 
+export type MutationCreateMediaFolderArgs = {
+  input: CreateMediaFolderInput;
+};
+
+
 export type MutationCreateMembershipBenefitArgs = {
   input: MembershipBenefitInput;
 };
@@ -32942,6 +33034,11 @@ export type MutationDeleteMediaAssetArgs = {
 
 export type MutationDeleteMediaFilesArgs = {
   fileIds: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationDeleteMediaFolderArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -34445,6 +34542,11 @@ export type MutationMoveManualCaseArgs = {
   column_id: Scalars['ID']['input'];
   expected_updated_at?: InputMaybe<Scalars['String']['input']>;
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationMoveMediaAssetsArgs = {
+  input: MoveMediaAssetsInput;
 };
 
 
@@ -39291,6 +39393,12 @@ export type MutationUpdateMediaFileArgs = {
   customCoordinates?: InputMaybe<Scalars['String']['input']>;
   fileId: Scalars['ID']['input'];
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
+export type MutationUpdateMediaFolderArgs = {
+  id: Scalars['ID']['input'];
+  input: UpdateMediaFolderInput;
 };
 
 
@@ -50151,11 +50259,12 @@ export type Query = {
   /** The usage dashboard. Everyone sees their own; MCP managers see everyone (or one person). */
   mcpUsageSummary: McpUsageSummary;
   me?: Maybe<User>;
-  /** One Media Library image. */
+  /** One Media Library file. */
   mediaAsset: MediaAsset;
   /**
-   * Every image in the Media Library, newest first. Filters: kind, source,
-   * created_at; search matches the name and the tags.
+   * Every file in the Media Library, newest first. Filters: kind, source,
+   * created_at; search matches the name and the tags. folder_id narrows it to
+   * one folder (ROOT: files in no folder); storage to IMAGEKIT or VPS.
    */
   mediaAssetsTable: MediaAssetTablePage;
   /** Everything ImageKit knows about one file — the details panel. */
@@ -50166,6 +50275,19 @@ export type Query = {
    * by default).
    */
   mediaFiles: Array<MediaItem>;
+  /** One Media Library folder. */
+  mediaFolder: MediaFolder;
+  /** A Media Library folder (folder_id) or the top level (absent): where it sits and the folders in it. Its files come from mediaAssetsTable with the same folder_id. */
+  mediaLibraryBrowse: MediaLibraryBrowse;
+  /**
+   * What a DRIVE folder holds right now in Google Drive: videos, pictures,
+   * sound files and sub-folders. drive_folder_id opens one of its sub-folders.
+   * Nothing is copied; add a file to the library with addMediaAsset and its
+   * Drive link, or to a reel with addReelDriveAssets.
+   */
+  mediaLibraryDriveFolder: ReelDriveFolder;
+  /** Whether Duncit's Google Drive account is set up, and the address to share Drive folders and files with. */
+  mediaLibraryDriveStatus: ReelDriveStatus;
   /** One run's files as a portal table page. */
   mediaOrganizerFilesTable: MediaRelocationTablePage;
   /** Media organizer runs, newest first. */
@@ -55405,7 +55527,9 @@ export type QueryMediaAssetArgs = {
 
 
 export type QueryMediaAssetsTableArgs = {
+  folder_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<TableQueryInput>;
+  storage?: InputMaybe<MediaStore>;
 };
 
 
@@ -55421,6 +55545,22 @@ export type QueryMediaFilesArgs = {
   search?: InputMaybe<Scalars['String']['input']>;
   skip?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryMediaFolderArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryMediaLibraryBrowseArgs = {
+  folder_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryMediaLibraryDriveFolderArgs = {
+  drive_folder_id?: InputMaybe<Scalars['String']['input']>;
+  folder_id: Scalars['ID']['input'];
 };
 
 
@@ -74102,11 +74242,22 @@ export type UpdateMarketingAgentInput = {
 };
 
 export type UpdateMediaAssetInput = {
+  /** Another LIBRARY folder to file it in, or null for the top level. Absent: it stays where it is. */
+  folder_id?: InputMaybe<Scalars['ID']['input']>;
   kind: MediaAssetKind;
   /** 1 to 80 characters. */
   name: Scalars['String']['input'];
   /** Up to 10 tags of up to 30 characters each. */
   tags: Array<Scalars['String']['input']>;
+};
+
+export type UpdateMediaFolderInput = {
+  /** DRIVE only: another Google Drive folder link. Absent or empty: unchanged. */
+  drive_url?: InputMaybe<Scalars['String']['input']>;
+  /** 1 to 60 characters, no slash; unique among the folders beside it. */
+  name: Scalars['String']['input'];
+  /** LIBRARY only: AUTO, IMAGEKIT or VPS. Absent: unchanged. Files already in it stay where they are kept. */
+  storage?: InputMaybe<UploadStorage>;
 };
 
 export type UpdateMeetingInput = {

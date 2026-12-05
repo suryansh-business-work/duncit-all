@@ -31,13 +31,13 @@ const PREFIX = 'duncit-speech-';
 const gone = (message: string) => new SpeechFailure('MEDIA_UNAVAILABLE', message);
 const tooLarge = (maxBytes: number) => new SpeechFailure('FILE_TOO_LARGE', `The recording is larger than ${Math.floor(maxBytes / (1024 * 1024))} MB.`);
 
-/** Stream bytes to disk, refusing the rest once they pass the limit. */
-export async function writeLimited(source: Readable, destPath: string, maxBytes: number): Promise<number> {
+/** Stream bytes to disk, refusing the rest once they pass the limit — with `refuse`'s error when the caller words it its own way. */
+export async function writeLimited(source: Readable, destPath: string, maxBytes: number, refuse: (maxBytes: number) => Error = tooLarge): Promise<number> {
   let total = 0;
   const counter = new Transform({
     transform(chunk: Buffer, _encoding, done) {
       total += chunk.length;
-      if (total > maxBytes) done(tooLarge(maxBytes));
+      if (total > maxBytes) done(refuse(maxBytes));
       else done(null, chunk);
     },
   });

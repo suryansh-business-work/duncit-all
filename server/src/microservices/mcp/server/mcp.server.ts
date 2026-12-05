@@ -20,6 +20,7 @@ import { POD_PAGE_LISTING, POD_PAGE_RULE } from '../tools/pods/pod-page.tool';
 import { AI_LIMITS_RULE, MY_AI_USAGE_RULE } from './ai-limits';
 import { CAMPAIGNS_RULE, LEAD_CAMPAIGNS_RULE, USER_CAMPAIGNS_RULE } from './campaign-rules';
 import { GOOGLE_DRIVE_RULE } from './drive-rules';
+import { MEDIA_LIBRARY_RULE } from './media-library-rules';
 import { COMPETITORS_RULE } from './competitor-rules';
 import { WEBSITE_EXPERIENCE_RULE } from './website-experience-rules';
 import { WORKFLOWS_RULE } from './workflow-rules';
@@ -180,6 +181,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: SOCIAL_FOLLOWERS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: SOCIAL_COMMENTS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: BANNER_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
+  { rule: MEDIA_LIBRARY_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: CAMPAIGNS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: COMPETITORS_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },
   { rule: WEBSITE_EXPERIENCE_RULE, endpoints: [GATEWAY_ENDPOINT, 'marketing'] },

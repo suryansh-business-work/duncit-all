@@ -79,6 +79,15 @@ export const DICTATION_KEYS = {
   reading: 'askDuncit.voice.reading',
 } as const satisfies Readonly<Record<string, string>>;
 
+/** The options beside the mic: how the words are made, the same on both apps. */
+export const DICTATION_MODE_KEYS = {
+  open: 'askDuncit.voice.mode.open',
+  title: 'askDuncit.voice.mode.title',
+  unavailable: 'askDuncit.voice.mode.unavailable',
+  LIVE: { label: 'askDuncit.voice.mode.LIVE.label', hint: 'askDuncit.voice.mode.LIVE.hint' },
+  LIVE_ACCURATE: { label: 'askDuncit.voice.mode.LIVE_ACCURATE.label', hint: 'askDuncit.voice.mode.LIVE_ACCURATE.hint' },
+} as const;
+
 export const VOICE_ERROR_KEYS = {
   PERMISSION: 'askDuncit.voice.error.PERMISSION',
   UNSUPPORTED: 'askDuncit.voice.error.UNSUPPORTED',

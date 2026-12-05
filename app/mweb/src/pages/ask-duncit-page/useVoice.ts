@@ -5,15 +5,18 @@ import {
   ASK_DUNCIT_SPEAK_PATH,
   ASK_DUNCIT_TRANSCRIBE_PATH,
   aiLimitFromCode,
+  dictationLanguage,
   markdownToPlainText,
   raiseAiLimit,
 } from '@duncit/utils';
 import { logs } from '@duncit/logs';
 import { urlConfigs } from '../../config/url-configs';
+import { useTranslation } from '../../i18n/useTranslation';
 
 /**
- * Voice for Ask Duncit on mWeb: dictation (the browser records with a live wave
- * and the server transcribes, Hindi and Hinglish included) and answers read
+ * Voice for Ask Duncit on mWeb: dictation (the browser writes the words live
+ * where it can, and the server transcribes in the accuracy mode or where it
+ * cannot, Hindi and Hinglish included) and answers read
  * aloud with the server's speech. The native app calls the same two endpoints,
  * so both platforms hear and speak identically.
  */
@@ -35,6 +38,7 @@ async function refused(what: string, res: Response): Promise<never> {
 const roleQuery = (role: string) => `?role=${encodeURIComponent(role)}`;
 
 export function useVoice(role: string) {
+  const { locale } = useTranslation();
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
 
@@ -59,7 +63,7 @@ export function useVoice(role: string) {
     },
     [role]
   );
-  const dictation = useDictation(transcribe);
+  const dictation = useDictation(transcribe, { lang: dictationLanguage(locale) });
 
   const stopSpeaking = useCallback(() => {
     audio.current?.pause();

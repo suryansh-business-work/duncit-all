@@ -8,6 +8,8 @@
  * (a Web Audio analyser, or the recorder's metering on a phone) differs.
  */
 
+import type { DictationMode } from './dictation-live';
+
 /** How many bars the wave shows: about four seconds at one bar per tick. */
 export const DICTATION_BARS = 48;
 /** How often a new bar enters, in milliseconds. */
@@ -51,6 +53,12 @@ export function levelFromDecibels(decibels: number | undefined): number {
   return unit((decibels - FLOOR_DB) / -FLOOR_DB);
 }
 
+/** Loudness from 0 to 1 of a phone speech recognizer's volume (-2 to 10, below 0 is inaudible). */
+export function levelFromVolume(volume: number | undefined): number {
+  if (volume === undefined) return 0;
+  return unit(volume / 10);
+}
+
 export interface DictationVoice {
   /** Stop and read what was said: the words, or null when nothing was heard. */
   stop: () => Promise<string | null>;
@@ -65,6 +73,14 @@ export interface DictationControls extends DictationVoice {
   levels: readonly number[];
   /** Start listening: resolves to why it could not, or null. */
   start: () => Promise<string | null>;
+  /** The words heard so far, while it listens (empty when this device has no live engine). */
+  heard?: string;
+  /** How the words are made: live only, or live and then read again by the server. */
+  mode?: DictationMode;
+  /** Remembers a new choice on this device. */
+  setMode?: (mode: DictationMode) => void;
+  /** The device has a live engine; without one the words come from the server on stop. */
+  liveSupported?: boolean;
 }
 
 export interface DictationBox {

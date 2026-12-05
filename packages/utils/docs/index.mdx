@@ -5503,6 +5503,7 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `loadOlderAskDuncit` | `(current, busy, fetchPage, io) => Promise<void>` | Loads the page above the oldest stored message (never a temporary id). |
 | `startAskDuncitDictation` / `endAskDuncitDictation` | `(start)` / `(end, voice, box)` | The mic button starts listening; the recording bar's Cancel, Stop and edit, Stop and send finish it (see Dictation below). Each resolves to the error copy key, or null. |
 | `DICTATION_KEYS` | `{ cancel, done, send, listening, reading }` | Copy keys for the recording bar's buttons and its spoken status. |
+| `DICTATION_MODE_KEYS` | `{ open, title, unavailable, LIVE: { label, hint }, LIVE_ACCURATE: { label, hint } }` | Copy keys for the voice typing options behind the arrow beside the mic. |
 
 Renderers: mWeb `pages/ask-duncit-page/*`, native `screens/AskDuncitScreen` + `components/ask-duncit/*`.
 Server: `server/src/modules/ai/askDuncit`.
@@ -5510,9 +5511,11 @@ Server: `server/src/modules/ai/askDuncit`.
 ## Dictation — `dictation`
 
 Speaking a message, the way every chat app does it: the message box becomes a bar with a live wave while the
-microphone listens, and the words are read once, by the self-hosted Whisper server, when the person presses
-Stop and edit (words into the box) or Stop and send. No audio is streamed while speaking, so the server reads
-each clip exactly once. Used by Intel's chat, Ask Duncit on mWeb, and Ask Duncit on native.
+microphone listens. The device's own speech engine (the browser's SpeechRecognition, or the Android / iOS
+recognizer) writes the words while the person speaks. In the **Live** mode those are the words. In **Live +
+accuracy check** the recording is also read once by the self-hosted Whisper server on Stop and edit / Stop
+and send, and its words win. No audio is streamed to our server while speaking. A device with no engine reads
+the clip on the server as before. Used by Intel's chat, Ask Duncit on mWeb, and Ask Duncit on native.
 
 | Export | Signature | What it is for |
 | --- | --- | --- |
@@ -5520,12 +5523,24 @@ each clip exactly once. Used by Intel's chat, Ask Duncit on mWeb, and Ask Duncit
 | `silentLevels` / `pushLevel` | `(count?) => number[]` / `(levels, level, count?) => number[]` | A flat wave; the newest loudness on the right, the oldest dropped, every value kept between 0 and 1. |
 | `levelFromWave` | `(frame: ArrayLike<number>) => number` | Loudness of one browser AnalyserNode frame (bytes around 128), lifted for speech. |
 | `levelFromDecibels` | `(dBFS?) => number` | Loudness from a phone recorder's metering (-50 dB and below is silence). |
+| `levelFromVolume` | `(volume?) => number` | Loudness from a phone speech recognizer's volume (-2 to 10; 0 and below is silence). |
 | `appendHeard` | `(typed, heard) => string` | What was said, after what is already typed. |
 | `endDictation` | `(end, voice, box) => Promise<boolean>` | `CANCEL` throws the clip away; `KEEP` puts the words in the box; `SEND` empties the box and sends (a box that cannot send yet puts them back). `false` when nothing was heard; a failure to read throws. |
-| `DictationControls` / `DictationVoice` / `DictationBox` | types | What a recorder gives the bar (`phase`, `levels`, `start`, `stop`, `cancel`) and what the box gives back (`typed`, `setText`, `send`). |
+| `DictationControls` / `DictationVoice` / `DictationBox` | types | What a recorder gives the bar (`phase`, `levels`, `start`, `stop`, `cancel`, and optionally `heard`, `mode`, `setMode`, `liveSupported`) and what the box gives back (`typed`, `setText`, `send`). |
 
-Web recorder and bar: `useDictation` + `DictationBar` in `@duncit/ui`. Native: `useAskDuncitVoice` (expo-audio
-metering) + `AskDictationBar` (Tamagui).
+Live modes — `dictation-live`:
+
+| Export | Signature | What it is for |
+| --- | --- | --- |
+| `DICTATION_MODES` / `DEFAULT_DICTATION_MODE` | `['LIVE', 'LIVE_ACCURATE']` / `'LIVE'` | The two modes; a new device starts on Live. |
+| `DICTATION_MODE_STORAGE_KEY` / `parseDictationMode` | `'duncit.dictation.mode'` / `(raw) => DictationMode` | Where a device keeps the choice; a missing or unknown value reads as Live. |
+| `dictationLanguage` | `(locale?) => string` | The engine's language: `hi-IN` for a Hindi app, otherwise `en-IN` (which also writes Hinglish). |
+| `joinHeard` | `(...parts) => string` | Settled and unsure words joined with single spaces. |
+| `settleHeard` | `(mode, live, readRecording) => Promise<string \| null>` | The final words: Live with a finished engine takes the live words at once; otherwise the server's reading wins and the live words stand in when it hears nothing or fails. Throws only when the server failed and nothing was heard live. |
+
+Web recorder, mic and bar: `useDictation` + `DictationMicButton` + `DictationBar` in `@duncit/ui`. Native:
+`useAskDuncitVoice` (expo-speech-recognition, expo-audio where there is no recognizer) + `AskMicButton` +
+`AskDictationBar` (Tamagui).
 
 ## AI usage limits — `ai-limits`
 

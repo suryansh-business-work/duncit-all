@@ -185,6 +185,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "expo-notifications", range: "~57.0.21", kind: "dependencies" },
       { name: "expo-secure-store", range: "~57.0.4", kind: "dependencies" },
       { name: "expo-sharing", range: "~57.0.22", kind: "dependencies" },
+      { name: "expo-speech-recognition", range: "~57.1.1", kind: "dependencies" },
       { name: "expo-splash-screen", range: "~57.0.9", kind: "dependencies" },
       { name: "expo-status-bar", range: "~57.0.1", kind: "dependencies" },
       { name: "expo-video", range: "~57.0.5", kind: "dependencies" },

@@ -2783,6 +2783,7 @@ export {
   pushLevel,
   levelFromWave,
   levelFromDecibels,
+  levelFromVolume,
   appendHeard,
   endDictation,
   type DictationEnd,
@@ -2791,6 +2792,17 @@ export {
   type DictationVoice,
   type DictationBox,
 } from './dictation';
+export {
+  DICTATION_MODES,
+  DEFAULT_DICTATION_MODE,
+  DICTATION_MODE_STORAGE_KEY,
+  parseDictationMode,
+  dictationLanguage,
+  joinHeard,
+  settleHeard,
+  type DictationMode,
+  type LiveHeard,
+} from './dictation-live';
 export {
   openAskDuncitThread,
   loadOlderAskDuncit,
@@ -2809,6 +2821,7 @@ export {
   HANDOVER_TEAM_KEYS,
   VOICE_ERROR_KEYS,
   DICTATION_KEYS,
+  DICTATION_MODE_KEYS,
   SERVER_COPY_KEYS,
 } from './ask-duncit-copy';
 export {

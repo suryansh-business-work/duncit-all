@@ -1,18 +1,24 @@
-import { IconButton, Tooltip } from '@mui/material';
 import MicIcon from '@mui/icons-material/Mic';
 import { useTranslation } from '@duncit/app-settings';
 import { notifyError } from '@duncit/dialogs';
-import type { DictationRefusal } from '@duncit/ui';
+import { DictationMicButton, type DictationRefusal } from '@duncit/ui';
 import { useAiSwitchedOff } from '@duncit/user-context';
-import { aiSwitchedOffNotice, raiseAiLimit } from '@duncit/utils';
+import { aiSwitchedOffNotice, raiseAiLimit, type DictationMode } from '@duncit/utils';
 
 const REFUSAL_KEYS: Record<DictationRefusal, string> = { UNSUPPORTED: 'intel.composer.micUnsupported', PERMISSION: 'intel.composer.micDenied' };
 
+interface Props {
+  mic: { start: () => Promise<DictationRefusal | null>; mode: DictationMode; setMode: (mode: DictationMode) => void; liveSupported: boolean };
+  disabled?: boolean;
+}
+
 /**
- * Speak a question: opens the recording bar in place of the box. The words are
- * read on the server, so every browser behaves the same and Hindi/Hinglish work too.
+ * Speak a question: opens the recording bar in place of the box. The words
+ * appear live where the browser can write them; the up arrow beside the mic
+ * picks Live or Live + accuracy check (read again on the server, Hindi and
+ * Hinglish included).
  */
-export default function MicButton({ onStart, disabled }: Readonly<{ onStart: () => Promise<DictationRefusal | null>; disabled?: boolean }>) {
+export default function MicButton({ mic, disabled }: Readonly<Props>) {
   const { t } = useTranslation();
   const off = useAiSwitchedOff();
 
@@ -21,28 +27,33 @@ export default function MicButton({ onStart, disabled }: Readonly<{ onStart: () 
       raiseAiLimit(aiSwitchedOffNotice());
       return;
     }
-    const refused = await onStart();
+    const refused = await mic.start();
     if (refused) notifyError(t(REFUSAL_KEYS[refused]));
   };
 
-  const label = t('intel.composer.mic');
+  const labels = {
+    open: t('intel.composer.micModeOpen'),
+    title: t('intel.composer.micModeTitle'),
+    unavailable: t('intel.composer.micModeUnavailable'),
+    modes: {
+      LIVE: { label: t('intel.composer.micModeLive'), hint: t('intel.composer.micModeLiveHint') },
+      LIVE_ACCURATE: { label: t('intel.composer.micModeAccurate'), hint: t('intel.composer.micModeAccurateHint') },
+    },
+  };
   return (
-    <Tooltip title={label}>
-      <span>
-        <IconButton
-          aria-label={label}
-          // Not `disabled`: it stays in the tab order, and pressing it explains.
-          aria-disabled={off || undefined}
-          disabled={disabled}
-          onClick={() => {
-            start().catch(() => undefined);
-          }}
-          size="small"
-          sx={off ? { color: 'action.disabled' } : undefined}
-        >
-          <MicIcon fontSize="small" />
-        </IconButton>
-      </span>
-    </Tooltip>
+    <DictationMicButton
+      micLabel={t('intel.composer.mic')}
+      micIcon={<MicIcon fontSize="small" />}
+      size="small"
+      off={off}
+      disabled={disabled}
+      onStart={() => {
+        start().catch(() => undefined);
+      }}
+      mode={mic.mode}
+      onModeChange={mic.setMode}
+      liveSupported={mic.liveSupported}
+      labels={labels}
+    />
   );
 }

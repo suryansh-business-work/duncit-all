@@ -93,6 +93,19 @@ export const ASK_DUNCIT_BUNDLE: NestedCatalogue = {
       reading: 'Turning your voice into text…',
       readAloud: 'Read aloud',
       stopReading: 'Stop reading',
+      mode: {
+        open: 'Voice typing options',
+        title: 'Voice typing',
+        unavailable: 'Live words are not available on this device. Your words will appear after you stop.',
+        LIVE: {
+          label: 'Live',
+          hint: 'Words appear as you speak.',
+        },
+        LIVE_ACCURATE: {
+          label: 'Live + accuracy check',
+          hint: 'Words appear as you speak, then your voice is read again when you stop for a more accurate result.',
+        },
+      },
       error: {
         PERMISSION: 'Allow microphone access to speak your message.',
         UNSUPPORTED: 'Voice input is not available on this device.',

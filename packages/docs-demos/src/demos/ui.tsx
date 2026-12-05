@@ -28,6 +28,7 @@ import { MuiIconPickerDemo, type MuiIconPickerMock } from './ui/MuiIconPickerDem
 import { CHRISTMAS_MOCK, OccasionDemo, type OccasionMock } from './ui/OccasionDemo';
 import { guideKitDemo } from './ui/GuideKitDemo';
 import { actionsMenuDemo } from './ui/ActionsMenuDemo';
+import { DictationDemo, type DictationMock } from './ui/DictationDemo';
 
 interface ErrorFallbackMock {
   reference: string;
@@ -243,6 +244,14 @@ export default defineDemos('ui', [
         onReport={() => (mock.report_fails ? Promise.reject(new Error('offline')) : Promise.resolve())}
       />
     ),
+  }),
+  defineDemo<DictationMock>({
+    id: 'dictation',
+    title: 'DictationMicButton + DictationBar — words as you speak, Live or Live + accuracy check',
+    note:
+      'Press the up arrow beside the mic to pick the mode; the choice is remembered on the device (useDictationMode). Live takes the words the browser or phone writes while you speak. Live + accuracy check also reads the recording on the server (self-hosted Whisper) on stop, and its words replace the live ones. Set live_supported to false for Firefox, where the words come from the server on stop; set reading to true to see the bar while the server reads, the live words still in sight.',
+    mock: { mode: 'LIVE', live_supported: true, heard: 'aaj shaam ke pickleball pods dikhao', reading: false },
+    render: (mock) => <DictationDemo mock={mock} />,
   }),
   guideKitDemo,
 ]);

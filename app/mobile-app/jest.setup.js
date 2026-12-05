@@ -92,6 +92,23 @@ jest.mock('expo-audio', () => ({
   })),
 }));
 
+// expo-speech-recognition reads its native module at import, which jest does not
+// have. Ask Duncit's live dictation uses it; by default the phone has no
+// recognizer, so the voice hook records with expo-audio as before. Live-word
+// specs switch isRecognitionAvailable on and drive the events themselves.
+jest.mock('expo-speech-recognition', () => ({
+  __esModule: true,
+  ExpoSpeechRecognitionModule: {
+    isRecognitionAvailable: jest.fn(() => false),
+    supportsRecording: jest.fn(() => true),
+    requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+    start: jest.fn(),
+    stop: jest.fn(),
+    abort: jest.fn(),
+  },
+  useSpeechRecognitionEvent: jest.fn(),
+}));
+
 // The header cart (rendered by AppHeader and every StackScreen back-bar) reads
 // the active route through the navigation container ref. Unit tests render
 // components with no <NavigationContainer> — and many of them mock

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DICTATION_TICK_MS, levelFromWave, pushLevel, silentLevels, type DictationPhase } from '@duncit/utils';
+import { DICTATION_TICK_MS, levelFromWave, pushLevel, settleHeard, silentLevels, type DictationPhase } from '@duncit/utils';
+import { speechEngineClass, startLiveSpeech, type LiveSpeech } from './liveSpeech';
+import { useDictationMode } from './useDictationMode';
 
 /** Why listening could not start. */
 export type DictationRefusal = 'UNSUPPORTED' | 'PERMISSION';
@@ -9,6 +11,8 @@ interface Open {
   chunks: Blob[];
   context: AudioContext | null;
   timer: ReturnType<typeof setInterval> | null;
+  /** The browser's engine writing the words live, when it has one. */
+  live: LiveSpeech | null;
 }
 
 /** Let go of the microphone and of the meter. */
@@ -45,19 +49,42 @@ function finish(open: Open): Promise<Blob> {
   return done;
 }
 
+/** Start the browser's engine, or null when it has none or refuses to start. */
+function listenLive(lang: string, onHeard: (words: string) => void): LiveSpeech | null {
+  const Engine = speechEngineClass();
+  if (!Engine) return null;
+  try {
+    return startLiveSpeech(Engine, lang, onHeard);
+  } catch {
+    // The engine would not start: the recording is read on the server instead.
+    return null;
+  }
+}
+
+export interface DictationOptions {
+  /** The language the browser's engine listens in (dictationLanguage of the app's locale). */
+  lang: string;
+}
+
 /**
  * Dictation in the browser: the microphone, a live wave of how loud it is, and
- * the recording handed to `transcribe` when the person is done. The words come
- * from the server, so every browser hears Hindi and Hinglish the same.
+ * the words. Where the browser has a speech engine the words appear while the
+ * person speaks; in the LIVE_ACCURATE mode (and in a browser with no engine)
+ * the recording is also handed to `transcribe` on stop, so the server's reading
+ * wins. The mode is chosen beside the mic and remembered on this browser.
  * The native app's twin is useAskDuncitVoice.
  */
-export function useDictation(transcribe: (audio: Blob) => Promise<string | null>) {
+export function useDictation(transcribe: (audio: Blob) => Promise<string | null>, { lang }: DictationOptions) {
   const [phase, setPhase] = useState<DictationPhase>('IDLE');
   const [levels, setLevels] = useState<number[]>(silentLevels);
+  const [heard, setHeard] = useState('');
+  const [mode, setMode] = useDictationMode();
+  const [liveSupported] = useState(() => speechEngineClass() !== null);
   const open = useRef<Open | null>(null);
 
   useEffect(
     () => () => {
+      open.current?.live?.abort();
       if (open.current) release(open.current);
       open.current = null;
     },
@@ -87,10 +114,12 @@ export function useDictation(transcribe: (audio: Blob) => Promise<string | null>
       if (event.data.size > 0) chunks.push(event.data);
     };
     setLevels(silentLevels());
-    open.current = { recorder, chunks, ...meter(stream, (level) => setLevels((before) => pushLevel(before, level))) };
+    setHeard('');
+    const live = listenLive(lang, setHeard);
+    open.current = { recorder, chunks, live, ...meter(stream, (level) => setLevels((before) => pushLevel(before, level))) };
     setPhase('LISTENING');
     return null;
-  }, []);
+  }, [lang]);
 
   /** Stop, and read what was said: the words, or null when nothing was heard. A failure to read is thrown. */
   const stop = useCallback(async (): Promise<string | null> => {
@@ -99,20 +128,28 @@ export function useDictation(transcribe: (audio: Blob) => Promise<string | null>
     open.current = null;
     setPhase('READING');
     try {
-      const audio = await finish(current);
-      return audio.size > 0 ? await transcribe(audio) : null;
+      const live = current.live ? await current.live.stop() : null;
+      // Always stopped: the recording is only read when the words need the server.
+      const audio = finish(current);
+      return await settleHeard(mode, live, async () => {
+        const clip = await audio;
+        return clip.size > 0 ? transcribe(clip) : null;
+      });
     } finally {
       setPhase('IDLE');
+      setHeard('');
     }
-  }, [transcribe]);
+  }, [mode, transcribe]);
 
   /** Stop and throw the sound away. */
   const cancel = useCallback(async (): Promise<void> => {
     const current = open.current;
     open.current = null;
     setPhase('IDLE');
+    setHeard('');
+    current?.live?.abort();
     if (current) await finish(current);
   }, []);
 
-  return { phase, levels, start, stop, cancel };
+  return { phase, levels, heard, mode, setMode, liveSupported, start, stop, cancel };
 }

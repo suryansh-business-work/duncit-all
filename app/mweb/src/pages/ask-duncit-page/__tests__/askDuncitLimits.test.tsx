@@ -7,10 +7,11 @@ import { listenForAiLimit } from '@duncit/utils';
 const socket = vi.hoisted(() => ({ handlers: new Map<string, (event: unknown) => void>(), on: vi.fn(), disconnect: vi.fn() }));
 vi.mock('socket.io-client', () => ({ io: () => socket }));
 /** The recorder is the shared one: what this app adds is how the words are read. */
-const recorder = vi.hoisted(() => ({ transcribe: null as null | ((audio: Blob) => Promise<string | null>) }));
+const recorder = vi.hoisted(() => ({ transcribe: null as null | ((audio: Blob) => Promise<string | null>), options: null as null | { lang: string } }));
 vi.mock('@duncit/ui', () => ({
-  useDictation: (transcribe: (audio: Blob) => Promise<string | null>) => {
+  useDictation: (transcribe: (audio: Blob) => Promise<string | null>, options: { lang: string }) => {
     recorder.transcribe = transcribe;
+    recorder.options = options;
     return { phase: 'IDLE', levels: [] };
   },
 }));
@@ -53,6 +54,11 @@ describe('reading what was said', () => {
     const words = await recorder.transcribe?.(new Blob(['voice'], { type: 'audio/webm;codecs=opus' }));
     return { words, fetched };
   };
+
+  it("listens live in the app's language", () => {
+    renderHook(() => useVoice('HOST'));
+    expect(recorder.options).toEqual({ lang: 'en-IN' });
+  });
 
   it('sends the recording as this app, for the role, and hands back the words', async () => {
     const { words, fetched } = await read({ ok: true, json: async () => ({ text: '  kal ke pods ' }) });

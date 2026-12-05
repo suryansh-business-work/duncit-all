@@ -1173,21 +1173,41 @@ come from a Localization key with a fallback bundle entry first (rule 38); the d
 variant branch has to be exercised — a new `StatCardLayout` value ships with the test that
 renders it.
 
-## `useDictation` + `DictationBar` — speak a message, like every chat app
+## `useDictation` + `DictationBar` + `DictationMicButton` — speak a message, words as you speak
 
-While the microphone listens, the message box becomes a recording bar: Cancel, a live wave, Stop and edit,
-and Stop and send. The words are read once, on stop, by whatever `transcribe` the screen passes (Intel posts
-to `/intel/transcribe`, Ask Duncit to `/ask-duncit/transcribe`, both self-hosted Whisper), so the server
-never reads a clip twice.
+While the microphone listens, the message box becomes a recording bar: Cancel, the words heard so far, a
+live wave, Stop and edit, and Stop and send. Where the browser has a speech engine (Chrome, Edge, Safari)
+the words appear while the person speaks. The up arrow beside the mic picks the mode, remembered per
+browser (`useDictationMode`, localStorage key `DICTATION_MODE_STORAGE_KEY`):
+
+- **Live** (default): the browser's words are the words. Nothing waits for the server.
+- **Live + accuracy check**: the words still appear live; on stop the recording is read once by
+  whatever `transcribe` the screen passes (Intel posts to `/intel/transcribe`, Ask Duncit to
+  `/ask-duncit/transcribe`, both self-hosted Whisper) and its words replace the live ones. When the
+  server hears nothing or fails, the live words stand.
+
+A browser with no engine (Firefox), or an engine that breaks off (no network), reads the recording on the
+server in either mode, as before.
 
 ```tsx
-const dictation = useDictation(transcribeAudio); // (audio: Blob) => Promise<string | null>
-const refused = await dictation.start();          // 'UNSUPPORTED' | 'PERMISSION' | null
+const dictation = useDictation(transcribeAudio, { lang: dictationLanguage(locale) }); // hi → hi-IN, else en-IN
+const refused = await dictation.start(); // 'UNSUPPORTED' | 'PERMISSION' | null
+
+<DictationMicButton
+  micLabel={t('…mic')}
+  micIcon={<MicIcon />}
+  onStart={start}
+  mode={dictation.mode}
+  onModeChange={dictation.setMode}
+  liveSupported={dictation.liveSupported}
+  labels={{ open, title, unavailable, modes: { LIVE: { label, hint }, LIVE_ACCURATE: { label, hint } } }}
+/>
 
 {dictation.phase !== 'IDLE' && (
   <DictationBar
     levels={dictation.levels}
     reading={dictation.phase === 'READING'}
+    heard={dictation.heard}
     labels={{ cancel, done, send, listening, reading }} // localized by the screen
     onEnd={(end) => endDictation(end, dictation, { typed, setText, send })}
   />
@@ -1199,8 +1219,13 @@ const refused = await dictation.start();          // 'UNSUPPORTED' | 'PERMISSION
   and throws when `transcribe` throws, so the screen says why. `cancel()` throws the clip away. The
   microphone is released on unmount.
 - `DictationBar` announces "listening" / "reading" to screen readers; while reading, a spinner replaces
-  the wave and the buttons wait. It holds no copy of its own: pass the labels.
-- Native twin: `AskDictationBar` + `useAskDuncitVoice` in the member app (Tamagui, expo-audio metering).
+  the wave and the buttons wait. `heard` is written above the wave, at most three lines with the newest
+  in sight. It holds no copy of its own: pass the labels.
+- `DictationMicButton` is one pill holding the up arrow and the mic, as in a video call. The arrow opens a
+  menu above it (`menuitemradio` items). Without `mode`/`onModeChange` it is only the mic. `off` keeps
+  the mic pressable (it explains why AI is off); `micSx` sizes the mic (mWeb: a 44px touch square).
+- Native twin: `AskMicButton` + `AskDictationModeSheet` + `AskDictationBar` + `useAskDuncitVoice` in the
+  member app (Tamagui; the phone's recognizer via expo-speech-recognition, expo-audio where it has none).
 
 ## `DuncitErrorBoundary` — no page or screen ends on a blank screen
 

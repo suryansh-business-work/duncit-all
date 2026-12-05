@@ -1,4 +1,4 @@
-import { Box, CircularProgress, Stack, Tooltip } from '@mui/material';
+import { Box, CircularProgress, Stack, Tooltip, Typography } from '@mui/material';
 import ArrowUpwardRoundedIcon from '@mui/icons-material/ArrowUpwardRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import StopRoundedIcon from '@mui/icons-material/StopRounded';
@@ -22,6 +22,8 @@ export interface DictationBarProps {
   levels: readonly number[];
   /** The words are being read: the buttons wait. */
   reading: boolean;
+  /** The words heard so far, written live above the wave. */
+  heard?: string;
   labels: DictationBarLabels;
   onEnd: (end: DictationEnd) => void;
 }
@@ -31,6 +33,20 @@ const SCREEN_READER_ONLY = { position: 'absolute', width: '1px', height: '1px', 
 
 /** One name per place in the wave: a bar keeps its place while the sound moves through it. */
 const BAR_IDS = Array.from({ length: DICTATION_BARS }, (_unused, place) => `bar-${place}`);
+
+/**
+ * The live words: at most three lines, and the newest stay in sight (the
+ * column runs bottom up, so older lines leave at the top).
+ */
+function Heard({ words }: Readonly<{ words: string }>) {
+  return (
+    <Box data-testid="dictation-heard" sx={{ display: 'flex', flexDirection: 'column-reverse', maxHeight: (theme) => `calc(3 * ${theme.typography.body2.lineHeight} * ${theme.typography.body2.fontSize})`, overflow: 'hidden', px: 1, pt: 0.5 }}>
+      <Typography variant="body2" sx={{ color: 'text.primary', overflowWrap: 'anywhere' }}>
+        {words}
+      </Typography>
+    </Box>
+  );
+}
 
 /** The quietest bar is a dot; the loudest fills the bar's height. */
 const barHeight = (level: number) => `calc(var(--dot) + ${level} * (100% - var(--dot)))`;
@@ -56,45 +72,48 @@ function Wave({ levels }: Readonly<{ levels: readonly number[] }>) {
  * live wave, put the words in the box, or send them at once. Native twin:
  * AskDictationBar.
  */
-export function DictationBar({ levels, reading, labels, onEnd }: Readonly<DictationBarProps>) {
+export function DictationBar({ levels, reading, heard = '', labels, onEnd }: Readonly<DictationBarProps>) {
   return (
-    <Stack direction="row" spacing={1} data-testid="dictation-bar" sx={{ alignItems: 'center', width: '100%', minWidth: 0 }}>
-      <Tooltip title={labels.cancel}>
-        <span>
-          <DuncitIconButton aria-label={labels.cancel} onClick={() => onEnd('CANCEL')} disabled={reading} sx={{ border: 1, borderColor: 'divider' }}>
-            <CloseRoundedIcon fontSize="small" />
-          </DuncitIconButton>
-        </span>
-      </Tooltip>
-      <Box role="status" sx={SCREEN_READER_ONLY}>
-        {reading ? labels.reading : labels.listening}
-      </Box>
-      {reading ? (
-        <Stack sx={{ flex: 1, alignItems: 'center' }}>
-          <CircularProgress size={20} aria-hidden />
-        </Stack>
-      ) : (
-        <Wave levels={levels} />
-      )}
-      <Tooltip title={labels.done}>
-        <span>
-          <DuncitIconButton aria-label={labels.done} onClick={() => onEnd('KEEP')} disabled={reading} sx={{ border: 1, borderColor: 'divider' }}>
-            <StopRoundedIcon fontSize="small" />
-          </DuncitIconButton>
-        </span>
-      </Tooltip>
-      <Tooltip title={labels.send}>
-        <span>
-          <DuncitIconButton
-            aria-label={labels.send}
-            onClick={() => onEnd('SEND')}
-            disabled={reading}
-            sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', '&:hover': { bgcolor: 'primary.dark' } }}
-          >
-            <ArrowUpwardRoundedIcon fontSize="small" />
-          </DuncitIconButton>
-        </span>
-      </Tooltip>
+    <Stack sx={{ width: '100%', minWidth: 0 }}>
+      {heard ? <Heard words={heard} /> : null}
+      <Stack direction="row" spacing={1} data-testid="dictation-bar" sx={{ alignItems: 'center', width: '100%', minWidth: 0 }}>
+        <Tooltip title={labels.cancel}>
+          <span>
+            <DuncitIconButton aria-label={labels.cancel} onClick={() => onEnd('CANCEL')} disabled={reading} sx={{ border: 1, borderColor: 'divider' }}>
+              <CloseRoundedIcon fontSize="small" />
+            </DuncitIconButton>
+          </span>
+        </Tooltip>
+        <Box role="status" sx={SCREEN_READER_ONLY}>
+          {reading ? labels.reading : labels.listening}
+        </Box>
+        {reading ? (
+          <Stack sx={{ flex: 1, alignItems: 'center' }}>
+            <CircularProgress size={20} aria-hidden />
+          </Stack>
+        ) : (
+          <Wave levels={levels} />
+        )}
+        <Tooltip title={labels.done}>
+          <span>
+            <DuncitIconButton aria-label={labels.done} onClick={() => onEnd('KEEP')} disabled={reading} sx={{ border: 1, borderColor: 'divider' }}>
+              <StopRoundedIcon fontSize="small" />
+            </DuncitIconButton>
+          </span>
+        </Tooltip>
+        <Tooltip title={labels.send}>
+          <span>
+            <DuncitIconButton
+              aria-label={labels.send}
+              onClick={() => onEnd('SEND')}
+              disabled={reading}
+              sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', '&:hover': { bgcolor: 'primary.dark' } }}
+            >
+              <ArrowUpwardRoundedIcon fontSize="small" />
+            </DuncitIconButton>
+          </span>
+        </Tooltip>
+      </Stack>
     </Stack>
   );
 }

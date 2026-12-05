@@ -7,6 +7,7 @@ import {
   useAudioRecorderState,
 } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
+import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
 import { AI_LIMIT_ERROR_CODE, ASK_DUNCIT_TRANSCRIBE_PATH, DICTATION_BARS } from '@duncit/utils';
 
 import { useAskDuncitVoice } from '@/hooks/useAskDuncitVoice';
@@ -26,6 +27,10 @@ jest.mock('expo-file-system/legacy', () => ({
 }));
 jest.mock('@/services/auth-token', () => ({ getAuthToken: jest.fn(async () => 'token-1') }));
 jest.mock('@/stores/ai-limit.store', () => ({ raiseAiLimit: jest.fn() }));
+jest.mock('@/services/secure-storage', () => ({
+  getItem: jest.fn(async () => null),
+  setItem: jest.fn(async () => undefined),
+}));
 
 const recorder = {
   uri: 'file:///cache/clip.m4a' as string | null,
@@ -173,6 +178,54 @@ describe('dictation', () => {
       await again.result.current.dictation.cancel();
     });
     expect(again.result.current.dictation.phase).toBe('IDLE');
+  });
+});
+
+describe('live dictation', () => {
+  const speech = jest.mocked(ExpoSpeechRecognitionModule);
+  const handlers = new Map<string, (event: never) => void>();
+
+  beforeEach(() => {
+    handlers.clear();
+    jest.mocked(useSpeechRecognitionEvent).mockImplementation((name, handler) => {
+      handlers.set(name, handler as (event: never) => void);
+    });
+    speech.stop.mockImplementation(() => handlers.get('end')?.(null as never));
+  });
+  afterEach(() => speech.isRecognitionAvailable.mockReturnValue(false));
+
+  it('records with expo-audio and offers no live words on a phone without a recognizer', () => {
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    expect(hook.result.current.dictation.liveSupported).toBe(false);
+    expect(hook.result.current.dictation.mode).toBe('LIVE');
+  });
+
+  it("uses the phone's recognizer where there is one, and Live + accuracy check reads its recording on the server", async () => {
+    speech.isRecognitionAvailable.mockReturnValue(true);
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    expect(hook.result.current.dictation.liveSupported).toBe(true);
+    act(() => hook.result.current.dictation.setMode?.('LIVE_ACCURATE'));
+    expect(hook.result.current.dictation.mode).toBe('LIVE_ACCURATE');
+    await act(async () => {
+      expect(await hook.result.current.dictation.start()).toBeNull();
+    });
+    expect(recorder.record).not.toHaveBeenCalled();
+    expect(speech.start).toHaveBeenCalledWith(expect.objectContaining({ lang: 'en-IN' }));
+    act(() =>
+      handlers.get('result')?.({ isFinal: true, results: [{ transcript: 'kal ke pod' }] } as never),
+    );
+    expect(hook.result.current.dictation.heard).toBe('kal ke pod');
+    act(() => handlers.get('audioend')?.({ uri: 'file:///cache/recording.wav' } as never));
+    fetchMock.mockResolvedValueOnce(reply(200, { text: 'kal ke pods' }));
+    let heard: string | null = null;
+    await act(async () => {
+      heard = await hook.result.current.dictation.stop();
+    });
+    expect(heard).toBe('kal ke pods');
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      audio_base64: 'Y2xpcA==',
+      mime: 'audio/wav',
+    });
   });
 });
 

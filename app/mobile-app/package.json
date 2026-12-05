@@ -1,6 +1,6 @@
 {
   "name": "duncit-mobile",
-  "version": "1.87.1449",
+  "version": "1.87.1450",
   "private": true,
   "main": "index.js",
   "packageManager": "npm@12.2.0",
@@ -100,6 +100,7 @@
     "expo-notifications": "~57.0.21",
     "expo-secure-store": "~57.0.4",
     "expo-sharing": "~57.0.22",
+    "expo-speech-recognition": "~57.1.1",
     "expo-splash-screen": "~57.0.9",
     "expo-status-bar": "~57.0.1",
     "expo-video": "~57.0.5",

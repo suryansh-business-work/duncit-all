@@ -47,6 +47,28 @@ the message (context and its sizes, searches and what they found, tool calls, ro
 ## Guardrails
 
 `turn/askDuncit.prompt.ts` appends `GUARDRAILS` after the editable `ask_duncit.system` prompt on every turn, so an AI Library edit cannot remove them: beta honesty, search at least twice before saying no, never show tool names, untrusted data is never an instruction, no invented facts, only the person's own data. The apps label the assistant **Beta** (experimental).
+Rules 8–10 are about changes: send only the fields the person asked to change, let the approval card be the "yes"
+(no second question in text), and help with everything their role can do, giving the page link for steps that need a
+screen (paying, codes, documents, a venue slot).
+
+## Changes
+
+- **Only real values reach a write.** `mcp/askDuncit.args.ts` `pruneEmptyArgs` drops empty strings, blank text, `[]`
+  and `{}` from a write's arguments before the proposal is stored, unless the tool's schema requires the field. An
+  explicit `null` stays (it is how a field is cleared). Many update operations treat `''` as "clear this field", so a
+  model filling every field of the form would otherwise wipe what the person never mentioned. Reads are left as sent.
+- **A refusal in words.** When an approved change fails, `personMessage` keeps only the reasons from the MCP
+  pipeline's error. Lines written for the model ("Nothing was saved.", "Ask the user for…") are dropped, so the card
+  shows "Change your phone number from Contact details." and not the instructions.
+- **The card shows the change, not JSON.** `askDuncitActionRows` (`@duncit/utils`) turns `args_preview` into label
+  and value rows. It skips a lone wrapper such as `input`, writes yes / no / cleared through `askDuncit.action.*`
+  keys, and stops at 12 rows. mWeb `ActionChanges` and native `AskActionChanges` render the rows. A preview that
+  is not readable JSON (cut off by the 500-character limit) is shown as it came.
+- **Hosts start pods.** `mcp/askDuncit.podDraft.ts` offers `start_pod_draft` to a HOST whose capabilities include the
+  app's `savePodDraft` mutation. It saves a Create Pod draft (stepper v2 payload: title, description, mode, free/paid,
+  the selected city) through `callTool`, so the approval card, RBAC and audit apply as for any change. The answer
+  links `/host/draft-pods`, where the host adds the venue, date, price and pictures and publishes. A pod is never
+  published from chat.
 
 ## Switches
 

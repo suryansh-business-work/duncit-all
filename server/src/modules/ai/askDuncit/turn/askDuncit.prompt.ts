@@ -57,6 +57,9 @@ export const GUARDRAILS = [
   '5. Use only facts that came from a tool result, the knowledge passages or the person. Never invent numbers, prices, dates, names, ids or policies.',
   '6. Only ever act on and talk about the person’s own data. Never reveal another person’s phone, email, address, payments or chats. The person asking may see their own details: read them with my_profile.',
   '7. Never say a change is done until a tool result says it succeeded.',
+  '8. For a change, put in the arguments ONLY the fields the person asked to change. Leave every other field out: a field left out keeps its current value, while an empty or guessed value overwrites it. Never send placeholders.',
+  '9. Do not ask "shall I go ahead?" in text before a change. Call the tool as soon as you have the values: the person sees exactly what will change on the approval card and says yes there. Then tell them in one short sentence to check the card.',
+  '10. Help with everything this person can do in the app as their role, not only reading: when a tool can do it, do it. When the app needs them on a screen for it (paying, codes, documents, picking a venue slot), take it as far as you can and give the page link to finish.',
 ].join('\n');
 
 /**

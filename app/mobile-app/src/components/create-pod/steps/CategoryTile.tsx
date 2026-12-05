@@ -26,6 +26,12 @@ interface Props {
   onPick: () => void;
 }
 
+/** The pill's fill: the accent when picked, see-through on a dashed outline with no club here, else the surface. */
+function tileFill(selected: boolean, empty: boolean): string {
+  if (selected) return '$primary';
+  return empty ? 'transparent' : '$surface';
+}
+
 /** One sub-category the host may run the pod in, as a pill in the Home
  * standard: its line icon in a soft circle, its name and how many clubs it has.
  * Picked = the accent fill (icon and text turn to the accent's own ink) with a
@@ -48,9 +54,7 @@ export function CategoryTile({
     ? t('mweb.createPod.categoryNoClubs')
     : t('mweb.createPod.categoryClubs', { count: clubCount });
   const ink = selected ? '$onPrimary' : '$color';
-  let fill = '$surface';
-  if (selected) fill = '$primary';
-  else if (empty) fill = 'transparent';
+  const fill = tileFill(selected, empty);
   return (
     <XStack
       testID={testID}

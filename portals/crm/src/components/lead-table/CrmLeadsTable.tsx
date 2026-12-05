@@ -10,7 +10,7 @@ import {
 } from './leadColumns';
 import { duplicateRowStyle, withDuplicateMark, type DuplicateFlagged } from './duplicateRow';
 import { useTranslation } from '@duncit/shell';
-import { useCrmStaffSearch } from '../../hooks/useCrmStaffSearch';
+import { STAFF_FILTER_LIMIT, useCrmStaffSearch } from '../../hooks/useCrmStaffSearch';
 import type { NearbyLeads } from '../../hooks/useNearbyLeads';
 import { distanceColumn, type NearbyRowFields } from '../nearby-leads/distanceColumn';
 import NearbyLeadsControl from '../nearby-leads/NearbyLeadsControl';
@@ -20,9 +20,6 @@ import RecalculateScoresAction from './quality/RecalculateScoresAction';
 import { MATCHED_USER_ENTITIES, buildMatchedUserColumns } from './matchedUserColumns';
 import { usePlatformText } from '@duncit/ui';
 import { useDateFormat } from '@duncit/app-settings';
-
-/** The Assigned To filter lists the whole CRM team; it is a small group. */
-const ASSIGNEE_FILTER_LIMIT = 50;
 
 type LeadRow = CrmLeadRowBase & DuplicateFlagged & NearbyRowFields;
 
@@ -61,7 +58,7 @@ export default function CrmLeadsTable<T extends LeadRow>({
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { users } = useCrmStaffSearch('', { limit: ASSIGNEE_FILTER_LIMIT });
+  const { users } = useCrmStaffSearch('', { limit: STAFF_FILTER_LIMIT });
   const assigneeOptions = useMemo(
     () => users.map((user) => ({ value: user.id, label: user.name || user.email || user.id })),
     [users],

@@ -64,6 +64,7 @@ const ownsOf = (columns: ReadonlyArray<readonly [string, readonly string[]]>) =>
 const total = () => '';
 const country = (row: ReportRow) => row.text('Country').toUpperCase();
 const versionCode = (row: ReportRow) => row.text('App Version Code');
+const device = (row: ReportRow) => row.text('Device');
 
 export const PLAY_REPORT_KINDS: readonly PlayReportKind[] = [
   {
@@ -91,6 +92,15 @@ export const PLAY_REPORT_KINDS: readonly PlayReportKind[] = [
     dimension: 'VERSION',
     owns: ownsOf(INSTALL_COLUMNS),
     keyOf: versionCode,
+    read: columnsReader(INSTALL_COLUMNS),
+  },
+  {
+    id: 'installs_device',
+    prefix: 'stats/installs/installs_',
+    suffix: '_device',
+    dimension: 'DEVICE',
+    owns: ownsOf(INSTALL_COLUMNS),
+    keyOf: device,
     read: columnsReader(INSTALL_COLUMNS),
   },
   {
@@ -170,6 +180,14 @@ export function parsePlayStats(bytes: Uint8Array, kind: PlayReportKind): MetricR
     kind.read(row, rows, { day, dimension: kind.dimension, key });
   }
   return [...rows.values()];
+}
+
+/** The id of the file whose days say how far Google has published: the installs overview has a row for every day, zeros included. */
+export const PLAY_COVERAGE_KIND = 'installs_overview';
+
+/** The last day rows cover, or '' for none. */
+export function lastDayOf(rows: readonly MetricRow[]): string {
+  return rows.reduce((last, row) => (row.day > last ? row.day : last), '');
 }
 
 /** The reviews file's rows: reviews submitted per day, per star. */

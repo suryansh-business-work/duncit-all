@@ -2,6 +2,7 @@ import { gzipSync } from 'node:zlib';
 import { addTo, reviewMetricOf, type MetricRow } from '../../appInsights/appInsights.metrics';
 import {
   classifyPlayObject,
+  lastDayOf,
   monthDays,
   parsePlayReviews,
   parsePlayStats,
@@ -108,6 +109,22 @@ describe('Google Play report files', () => {
     });
   });
 
+  it('reads the device file per device model and skips a row with no device', () => {
+    expect(classifyPlayObject(`stats/installs/installs_${PKG}_202605_device.csv`, PKG)?.kind).toBe(kind('installs_device'));
+    const csv = `Date,Package Name,Device,Daily User Installs,Daily Device Installs
+2026-05-01,${PKG},Pixel 8,3,4
+2026-05-01,${PKG},,9,9`;
+    expect(byKey(parsePlayStats(utf16le(csv), kind('installs_device')))).toEqual({
+      '2026-05-01|DEVICE|Pixel 8': { new_installs: 3, device_installs: 4 },
+    });
+  });
+
+  it('finds the newest day in a set of rows, or blank for none', () => {
+    const at = (day: string): MetricRow => ({ day, dimension: 'TOTAL', key: '', metrics: {} });
+    expect(lastDayOf([at('2026-05-02'), at('2026-05-09'), at('2026-05-04')])).toBe('2026-05-09');
+    expect(lastDayOf([])).toBe('');
+  });
+
   it('reads crashes per version code and ratings for the whole app', () => {
     const crashes = parsePlayStats(
       utf16le(`Date,Package Name,App Version Code,Daily Crashes,Daily ANRs\n2026-05-01,${PKG},181,4,1`),
@@ -178,6 +195,23 @@ describe('App Store analytics reports', () => {
       '2026-05-01|VERSION|1.80': { first_downloads: 5 },
       '2026-05-01|VERSION|1.81': { first_downloads: 2, redownloads: 1 },
     });
+  });
+
+  it('adds a downloads segment per device type when the report has a Device column', () => {
+    const tsv = [
+      'Date\tDownload Type\tTerritory\tDevice\tCounts',
+      '2026-05-01\tFirst-time download\tIN\tiPhone\t4',
+      '2026-05-01\tRedownload\tIN\tiPad\t1',
+      '2026-05-01\tFirst-time download\tIN\t\t2',
+    ].join('\n');
+    const rows = new Map<string, MetricRow>();
+    if (!downloads) throw new Error('kind');
+    readAppleSegment(new Uint8Array(gzipSync(Buffer.from(tsv))), downloads, rows);
+    const got = byKey([...rows.values()]);
+    expect(got['2026-05-01|DEVICE|iPhone']).toEqual({ first_downloads: 4 });
+    expect(got['2026-05-01|DEVICE|iPad']).toEqual({ redownloads: 1 });
+    expect(got['2026-05-01|TOTAL|']).toEqual({ first_downloads: 6, redownloads: 1 });
+    expect(Object.keys(got).filter((key) => key.includes('|DEVICE|'))).toHaveLength(2);
   });
 
   it('splits crashes by version only — the crash report has no territory', () => {

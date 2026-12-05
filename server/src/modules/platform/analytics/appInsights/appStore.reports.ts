@@ -45,7 +45,7 @@ export const APPLE_REPORT_KINDS: readonly AppleReportKind[] = [
   {
     name: 'App Downloads Standard',
     owns: [APPLE_METRICS.firstDownloads, APPLE_METRICS.redownloads, APPLE_METRICS.updates],
-    dimensions: ['TOTAL', 'COUNTRY', 'VERSION'],
+    dimensions: ['TOTAL', 'COUNTRY', 'VERSION', 'DEVICE'],
     read: (row) => {
       const metric = downloadMetricOf(row.text('Download Type'));
       return metric ? [[metric, counts(row)]] : [];
@@ -79,6 +79,9 @@ export const APPLE_REPORT_KINDS: readonly AppleReportKind[] = [
   },
 ];
 
+/** The report whose days say how far Apple has published downloads. */
+export const APPLE_COVERAGE_REPORT = 'App Downloads Standard';
+
 /** The kind for one of Apple's report names, compared loosely; null for a report App Insights does not read. */
 export function appleKindOf(name: string): AppleReportKind | null {
   const wanted = normalizeHeading(name);
@@ -95,6 +98,7 @@ export function unzipSegment(bytes: Uint8Array): Uint8Array {
 function keyOf(row: ReportRow, dimension: AppInsightDimension): string {
   if (dimension === 'COUNTRY') return row.text('Territory').toUpperCase();
   if (dimension === 'VERSION') return row.text('App Version');
+  if (dimension === 'DEVICE') return row.text('Device');
   return '';
 }
 

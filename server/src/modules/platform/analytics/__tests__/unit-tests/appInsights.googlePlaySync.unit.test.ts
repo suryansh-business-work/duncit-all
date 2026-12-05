@@ -42,11 +42,16 @@ describe('monthsBefore / pickPlayFiles', () => {
         { name: `stats/installs/installs_${PKG}_202301_overview.csv`, generation: '1' },
         { name: `stats/installs/installs_${PKG}_202610_country.csv`, generation: '1' },
         { name: `stats/installs/installs_${PKG}_202610_carrier.csv`, generation: '1' },
+        { name: `stats/installs/installs_${PKG}_202610_device.csv`, generation: '1' },
       ],
       PKG,
       '202410'
     );
-    expect(files.map((f) => `${f.month}:${f.kind.id}`)).toEqual(['202610:installs_country', '202611:installs_overview']);
+    expect(files.map((f) => `${f.month}:${f.kind.id}`)).toEqual([
+      '202610:installs_country',
+      '202610:installs_device',
+      '202611:installs_overview',
+    ]);
   });
 });
 
@@ -54,11 +59,14 @@ describe('syncGooglePlay', () => {
   const overview = `stats/installs/installs_${PKG}_202611_overview.csv`;
   const reviews = `reviews/reviews_${PKG}_202611.csv`;
   const unchanged = `stats/crashes/crashes_${PKG}_202610_overview.csv`;
+  const device = `stats/installs/installs_${PKG}_202611_device.csv`;
 
   beforeEach(() => {
     m(storeJson).mockImplementation(async ({ url }: { url: string }) => {
       const prefix = new URL(url).searchParams.get('prefix');
-      if (prefix === `stats/installs/installs_${PKG}_`) return { items: [{ name: overview, generation: '7' }] };
+      if (prefix === `stats/installs/installs_${PKG}_`) {
+        return { items: [{ name: overview, generation: '7' }, { name: device, generation: '1' }] };
+      }
       if (prefix === `stats/crashes/crashes_${PKG}_`) return { items: [{ name: unchanged, generation: '3' }] };
       if (prefix === `reviews/reviews_${PKG}_`) return { items: [{ name: reviews, generation: '1' }] };
       return {};
@@ -66,12 +74,12 @@ describe('syncGooglePlay', () => {
     m(storeBytes).mockImplementation(async ({ url }: { url: string }) =>
       url.includes('reviews')
         ? utf16le('Review Submit Date and Time,Star Rating\n2026-11-02T10:00:00Z,5')
-        : utf16le('Date,Daily User Installs\n2026-11-01,9')
+        : utf16le('Date,Device,Daily User Installs,Daily Device Installs\n2026-11-01,Pixel 8,9,11\n2026-11-03,Pixel 8,0,0')
     );
   });
 
   it('reads only the files Google rewrote since the last sync, replacing each month it owns', async () => {
-    m(readSources).mockResolvedValue(new Map([[unchanged, '3']]));
+    m(readSources).mockResolvedValue(new Map([[unchanged, '3'], [device, '1']]));
     const counter = newCounter();
     const result = await syncGooglePlay(CFG, counter, NOW);
 
@@ -82,15 +90,29 @@ describe('syncGooglePlay', () => {
     );
     expect(replaceMetrics).toHaveBeenCalledWith(
       expect.objectContaining({ store: 'GOOGLE_PLAY', dimension: 'TOTAL', fromDay: '2026-11-01', toDay: '2026-11-31' }),
-      [{ day: '2026-11-01', dimension: 'TOTAL', key: '', metrics: { new_installs: 9 } }]
+      [
+        { day: '2026-11-01', dimension: 'TOTAL', key: '', metrics: { new_installs: 9, device_installs: 11 } },
+        { day: '2026-11-03', dimension: 'TOTAL', key: '', metrics: { new_installs: 0, device_installs: 0 } },
+      ]
     );
     expect(replaceMetrics).toHaveBeenCalledWith(expect.objectContaining({ owns: expect.arrayContaining(['reviews_5']) }), [
       { day: '2026-11-02', dimension: 'TOTAL', key: '', metrics: { reviews_5: 1 } },
     ]);
     expect(markSource).toHaveBeenCalledWith('GOOGLE_PLAY', overview, '7');
     expect(markSource).not.toHaveBeenCalledWith('GOOGLE_PLAY', unchanged, '3');
-    expect(result).toEqual({ read: 2, skipped: 1, rows: 4, message: 'Read 2 report file(s), 1 unchanged.' });
+    // The installs overview has a row for every published day, zeros included: Google has published through the 3rd.
+    expect(result).toEqual({ read: 2, skipped: 2, rows: 4, message: 'Read 2 report file(s), 2 unchanged.', reportedThrough: '2026-11-03' });
     expect(counter.calls).toBeGreaterThanOrEqual(1);
+  });
+
+  it('reads the device file into DEVICE slices, which say nothing about how far Google has published', async () => {
+    m(readSources).mockResolvedValue(new Map([[unchanged, '3'], [overview, '7']]));
+    const result = await syncGooglePlay(CFG, newCounter(), NOW);
+    expect(replaceMetrics).toHaveBeenCalledWith(expect.objectContaining({ dimension: 'DEVICE' }), [
+      { day: '2026-11-01', dimension: 'DEVICE', key: 'Pixel 8', metrics: { new_installs: 9, device_installs: 11 } },
+      { day: '2026-11-03', dimension: 'DEVICE', key: 'Pixel 8', metrics: { new_installs: 0, device_installs: 0 } },
+    ]);
+    expect(result.reportedThrough).toBe('');
   });
 
   it('follows the listing across pages', async () => {

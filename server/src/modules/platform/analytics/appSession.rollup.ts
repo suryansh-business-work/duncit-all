@@ -2,6 +2,7 @@ import { Types } from 'mongoose';
 import { AppSessionModel } from './appSession.model';
 import type { AppEventPlatform } from './appEvent.model';
 import { EVENT_REGISTRY } from './clickstream/clickstream.registry';
+import { recordInstalls } from './appDownloads/appInstall.record';
 
 /** The fields of a stored event the session rollup reads. */
 export interface RollupEvent {
@@ -174,7 +175,7 @@ export function sessionUpdate(delta: SessionDelta) {
   ];
 }
 
-/** Folds a batch's newly stored events into their sessions. */
+/** Folds a batch's newly stored events into their sessions, and notes phones seen for the first time (App Downloads). */
 export async function rollUpSessions(events: readonly RollupEvent[]): Promise<void> {
   const deltas = sessionDeltas(events);
   if (deltas.length === 0) return;
@@ -190,4 +191,5 @@ export async function rollUpSessions(events: readonly RollupEvent[]): Promise<vo
     })),
     { ordered: false }
   );
+  await recordInstalls(deltas);
 }

@@ -415,6 +415,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   analyticsMailTypeDefs: 'analytics',
   analyticsAlertTypeDefs: 'analytics',
   appInsightsTypeDefs: 'analytics',
+  appDownloadsTypeDefs: 'analytics',
   googleAnalyticsTypeDefs: 'analytics',
 
   telemetryTypeDefs: 'logs',

@@ -4,9 +4,11 @@ import { storeBytes, storeJson, StoreHttpError, type SyncCounter } from './appIn
 import { markSource, readSources, replaceMetrics } from './appInsights.store';
 import {
   classifyPlayObject,
+  lastDayOf,
   monthDays,
   parsePlayReviews,
   parsePlayStats,
+  PLAY_COVERAGE_KIND,
   PLAY_REVIEWS_KIND,
   type PlayReportFile,
 } from './googlePlay.reports';
@@ -32,6 +34,8 @@ export interface StoreSyncResult {
   skipped: number;
   rows: number;
   message: string;
+  /** The newest store day a report read this time covers (published, zeros included); '' when this run read none. */
+  reportedThrough: string;
 }
 
 interface ObjectList {
@@ -80,6 +84,7 @@ export function pickPlayFiles(
   return files.sort((a, b) => a.month.localeCompare(b.month) || a.name.localeCompare(b.name));
 }
 
+/** Reads one file into the history; answers the store-days written and, for the installs overview, its last day. */
 async function readFile(file: PlayReportFile, cfg: PlayInsightsConfig, token: string, counter: SyncCounter) {
   const bytes = await storeBytes({
     service: SERVICE,
@@ -90,7 +95,8 @@ async function readFile(file: PlayReportFile, cfg: PlayInsightsConfig, token: st
   const { from, to } = monthDays(file.month);
   const kind = file.kind;
   const rows = 'keyOf' in kind ? parsePlayStats(bytes, kind) : parsePlayReviews(bytes);
-  return replaceMetrics({ store: STORE, dimension: kind.dimension, owns: kind.owns, fromDay: from, toDay: to }, rows);
+  const written = await replaceMetrics({ store: STORE, dimension: kind.dimension, owns: kind.owns, fromDay: from, toDay: to }, rows);
+  return { written, lastDay: kind.id === PLAY_COVERAGE_KIND ? lastDayOf(rows) : '' };
 }
 
 const PREFIXES = (pkg: string) => [
@@ -123,9 +129,12 @@ export async function syncGooglePlay(cfg: PlayInsightsConfig, counter: SyncCount
     const seen = await readSources(STORE);
     let read = 0;
     let rows = 0;
+    let reportedThrough = '';
     for (const file of files) {
       if (seen.get(file.name) === file.generation) continue;
-      rows += await readFile(file, cfg, token, counter);
+      const result = await readFile(file, cfg, token, counter);
+      rows += result.written;
+      if (result.lastDay > reportedThrough) reportedThrough = result.lastDay;
       await markSource(STORE, file.name, file.generation);
       read += 1;
     }
@@ -134,7 +143,7 @@ export async function syncGooglePlay(cfg: PlayInsightsConfig, counter: SyncCount
       files.length === 0
         ? 'No report files in the bucket yet. Google writes them within a day or two of access being granted.'
         : `Read ${read} report file(s), ${skipped} unchanged.`;
-    return { read, skipped, rows, message };
+    return { read, skipped, rows, message, reportedThrough };
   } catch (err) {
     return explain(err, cfg);
   }

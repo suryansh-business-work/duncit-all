@@ -18,7 +18,7 @@ import { ascToken } from '@modules/platform/appBuild/appStoreConnect.gateway';
 import { newCounter, storeBytes, storeJson, StoreHttpError } from '../../appInsights/appInsights.http';
 import { markSource, readSources, replaceMetrics } from '../../appInsights/appInsights.store';
 import { AppInsightStateModel } from '../../appInsights/appInsights.model';
-import { ascClient, syncAppStore, tokenSource } from '../../appInsights/appStore.sync';
+import { ascClient, snapshotRequestOf, syncAppStore, tokenSource } from '../../appInsights/appStore.sync';
 import { reviewsFromDay } from '../../appInsights/appStore.reviews';
 
 const m = (fn: unknown) => fn as jest.Mock;
@@ -41,7 +41,16 @@ beforeEach(() => {
   routes = {
     'GET /apps?filter%5BbundleId%5D=com.duncit.mobile&limit=1': { data: [{ id: 'app1' }] },
     'GET /apps/app1/analyticsReportRequests?filter[accessType]=ONGOING&limit=50': { data: [] },
-    'POST /analyticsReportRequests': { data: { id: 'req1' } },
+    'GET /apps/app1/analyticsReportRequests?filter[accessType]=ONE_TIME_SNAPSHOT&limit=50': { data: [] },
+    'POST /analyticsReportRequests ONGOING': { data: { id: 'req1' } },
+    'POST /analyticsReportRequests ONE_TIME_SNAPSHOT': { data: { id: 'snap1' } },
+    'GET /analyticsReportRequests/snap1/reports?limit=200': { data: [{ id: 'rep3', attributes: { name: 'App Downloads Standard' } }] },
+    'GET /analyticsReports/rep3/instances?filter[granularity]=DAILY&limit=200': {
+      data: [{ id: 'snapinst', attributes: { processingDate: '2026-11-21' } }],
+    },
+    'GET /analyticsReportInstances/snapinst/segments?limit=200': {
+      data: [{ attributes: { url: 'https://segments.example.test/downloads.gz' } }],
+    },
     'GET /analyticsReportRequests/req1/reports?limit=200': {
       data: [
         { id: 'rep1', attributes: { name: 'App Sessions Standard' } },
@@ -64,12 +73,23 @@ beforeEach(() => {
     const method = init?.method ?? 'GET';
     calls.push({ method, path, body: init?.body });
     if (path.startsWith('/apps/app1/customerReviews')) return { data: [] };
-    const key = `${method} ${path}`;
+    const accessType = method === 'POST' ? ` ${JSON.parse(String(init?.body)).data.attributes.accessType}` : '';
+    const key = `${method} ${path}${accessType}`;
     if (!(key in routes)) throw new Error(`unexpected ${key}`);
-    return routes[key];
+    const route = routes[key];
+    if (route instanceof Error) throw route;
+    return route;
   });
-  m(storeBytes).mockResolvedValue(
-    new Uint8Array(gzipSync(Buffer.from('Date\tApp Version\tTerritory\tSessions\tUnique Devices\n2026-11-19\t1.81\tIN\t40\t12\n')))
+  m(storeBytes).mockImplementation(async ({ url }: { url: string }) =>
+    url.endsWith('downloads.gz')
+      ? new Uint8Array(
+          gzipSync(
+            Buffer.from(
+              'Date\tDownload Type\tApp Version\tDevice\tTerritory\tCounts\n2026-11-18\tFirst-time download\t1.80\tiPhone\tIN\t4\n2026-11-18\tRedownload\t1.80\tiPad\tUS\t1\n'
+            )
+          )
+        )
+      : new Uint8Array(gzipSync(Buffer.from('Date\tApp Version\tTerritory\tSessions\tUnique Devices\n2026-11-19\t1.81\tIN\t40\t12\n')))
   );
 });
 
@@ -107,23 +127,42 @@ describe('syncAppStore', () => {
   it('makes the ONGOING report request, reads each new instance once over every dimension, and remembers it', async () => {
     const result = await syncAppStore(CFG, newCounter(), NOW);
 
-    const post = calls.find((c) => c.method === 'POST');
-    expect(JSON.parse(String(post?.body))).toEqual({
+    const posts = calls.filter((c) => c.method === 'POST');
+    expect(posts).toHaveLength(2);
+    expect(JSON.parse(String(posts[0]?.body))).toEqual({
       data: {
         type: 'analyticsReportRequests',
         attributes: { accessType: 'ONGOING' },
         relationships: { app: { data: { type: 'apps', id: 'app1' } } },
       },
     });
+    expect(JSON.parse(String(posts[1]?.body)).data.attributes.accessType).toBe('ONE_TIME_SNAPSHOT');
     expect(AppInsightStateModel.updateOne).toHaveBeenCalledWith(
       { store: 'APP_STORE' },
-      { $set: { app_id: 'app1', report_request_id: 'req1' } }
+      { $set: { app_id: 'app1', report_request_id: 'req1', snapshot_request_id: 'snap1' } }
     );
-    // Only the secure segment URL is downloaded, and only for the unread, in-window instance.
-    expect(storeBytes).toHaveBeenCalledTimes(1);
-    expect(m(storeBytes).mock.calls[0][0].url).toBe('https://segments.example.test/1.gz');
+    // Only secure segment URLs are downloaded, and only for unread, in-window instances (the ongoing one and the snapshot's).
+    expect(m(storeBytes).mock.calls.map((c) => c[0].url)).toEqual([
+      'https://segments.example.test/1.gz',
+      'https://segments.example.test/downloads.gz',
+    ]);
     const scopes = m(replaceMetrics).mock.calls.map((c) => c[0]);
     expect(scopes.filter((s) => s.owns.includes('sessions')).map((s) => s.dimension)).toEqual(['TOTAL', 'COUNTRY', 'VERSION']);
+    expect(scopes.filter((s) => s.owns.includes('first_downloads')).map((s) => s.dimension)).toEqual([
+      'TOTAL',
+      'COUNTRY',
+      'VERSION',
+      'DEVICE',
+    ]);
+    const deviceRows = m(replaceMetrics).mock.calls.find((c) => c[0].dimension === 'DEVICE')?.[1];
+    expect(deviceRows).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ dimension: 'DEVICE', key: 'iPhone', metrics: { first_downloads: 4 } }),
+        expect.objectContaining({ dimension: 'DEVICE', key: 'iPad', metrics: { redownloads: 1 } }),
+      ])
+    );
+    // Only the downloads report says how far Apple has published.
+    expect(result.reportedThrough).toBe('2026-11-18');
     expect(scopes[0]).toMatchObject({ store: 'APP_STORE', fromDay: '2026-11-19', toDay: '2026-11-19' });
     expect(markSource).toHaveBeenCalledWith('APP_STORE', 'inst1', '');
     expect(markSource).not.toHaveBeenCalledWith('APP_STORE', 'seen', '');
@@ -132,7 +171,9 @@ describe('syncAppStore', () => {
   });
 
   it('reuses a live request and the app id it already knows, skipping one Apple stopped', async () => {
-    m(AppInsightStateModel.findOne).mockReturnValue(lean({ app_id: 'app1', report_request_id: 'req1', reviews_through: '2026-11-20' }));
+    m(AppInsightStateModel.findOne).mockReturnValue(
+      lean({ app_id: 'app1', report_request_id: 'req1', snapshot_request_id: 'snap1', reviews_through: '2026-11-20' })
+    );
     routes['GET /apps/app1/analyticsReportRequests?filter[accessType]=ONGOING&limit=50'] = {
       data: [
         { id: 'stopped', attributes: { stoppedDueToInactivity: true } },
@@ -142,7 +183,46 @@ describe('syncAppStore', () => {
     const result = await syncAppStore(CFG, newCounter(), NOW);
     expect(calls.some((c) => c.method === 'POST')).toBe(false);
     expect(calls.some((c) => c.path.startsWith('/apps?'))).toBe(false);
-    expect(result.message).toMatch(/^Read 1 report instance\(s\), 1 unchanged/);
+    expect(calls.some((c) => c.path.includes('ONE_TIME_SNAPSHOT'))).toBe(false);
+    expect(result.message).toMatch(/^Read 2 report instance\(s\), 1 unchanged/);
+  });
+
+  it('reuses a snapshot request Apple already has instead of asking for another', async () => {
+    m(AppInsightStateModel.findOne).mockReturnValue(lean({ app_id: 'app1', report_request_id: 'req1', reviews_through: '' }));
+    routes['GET /apps/app1/analyticsReportRequests?filter[accessType]=ONGOING&limit=50'] = { data: [{ id: 'req1', attributes: {} }] };
+    routes['GET /apps/app1/analyticsReportRequests?filter[accessType]=ONE_TIME_SNAPSHOT&limit=50'] = { data: [{ id: 'snap1' }] };
+    await syncAppStore(CFG, newCounter(), NOW);
+    expect(calls.some((c) => c.method === 'POST')).toBe(false);
+    expect(AppInsightStateModel.updateOne).toHaveBeenCalledWith(
+      { store: 'APP_STORE' },
+      { $set: { app_id: 'app1', report_request_id: 'req1', snapshot_request_id: 'snap1' } }
+    );
+  });
+
+  it('still reads the ongoing reports when Apple refuses the snapshot, and says why', async () => {
+    routes['POST /analyticsReportRequests ONE_TIME_SNAPSHOT'] = new StoreHttpError(409, 'App Store Connect refused the request (HTTP 409): conflict');
+    const result = await syncAppStore(CFG, newCounter(), NOW);
+    expect(result.message).toMatch(/History before the ongoing reports is not available yet: .*HTTP 409/);
+    expect(markSource).toHaveBeenCalledWith('APP_STORE', 'inst1', '');
+    expect(calls.some((c) => c.path.includes('/analyticsReportRequests//'))).toBe(false);
+    expect(AppInsightStateModel.updateOne).toHaveBeenCalledWith(
+      { store: 'APP_STORE' },
+      { $set: { app_id: 'app1', report_request_id: 'req1', snapshot_request_id: '' } }
+    );
+    expect(result.reportedThrough).toBe('');
+  });
+
+  it('keeps a snapshot it already knows without asking Apple', async () => {
+    const api = ascClient(() => 'jwt', newCounter());
+    await expect(snapshotRequestOf(api, 'app1', 'snapKnown')).resolves.toEqual({ id: 'snapKnown', note: '' });
+    expect(storeJson).not.toHaveBeenCalled();
+  });
+
+  it('turns a non-Error refusal into a note too', async () => {
+    m(storeJson).mockReset();
+    m(storeJson).mockRejectedValueOnce('boom');
+    const api = ascClient(() => 'jwt', newCounter());
+    await expect(snapshotRequestOf(api, 'app1', '')).resolves.toEqual({ id: '', note: ' History before the ongoing reports is not available yet: boom.' });
   });
 
   it('says an Admin key is needed when Apple refuses to create the request', async () => {

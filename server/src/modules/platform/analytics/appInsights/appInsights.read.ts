@@ -59,13 +59,8 @@ export async function appInsightsDaily(args: DailyArgs) {
 
 const iso = (date: Date | null | undefined) => date?.toISOString() ?? null;
 
-export async function appInsightsSyncLogs(store?: AppInsightStore | null, limit?: number | null) {
-  const take = Math.min(MAX_LOGS, Math.max(1, Math.round(limit ?? 50)));
-  const docs = await AppInsightSyncLogModel.find(store ? { store } : {})
-    .sort({ started_at: -1 })
-    .limit(take)
-    .lean<IAppInsightSyncLog[]>();
-  return docs.map((doc) => ({
+/** One sync log as the API returns it. */
+export const syncLogRow = (doc: IAppInsightSyncLog) => ({
     id: String(doc._id),
     store: doc.store,
     trigger: doc.trigger,
@@ -79,5 +74,13 @@ export async function appInsightsSyncLogs(store?: AppInsightStore | null, limit?
     api_calls: doc.api_calls,
     retries: doc.retries,
     message: doc.message,
-  }));
+  });
+
+export async function appInsightsSyncLogs(store?: AppInsightStore | null, limit?: number | null) {
+  const take = Math.min(MAX_LOGS, Math.max(1, Math.round(limit ?? 50)));
+  const docs = await AppInsightSyncLogModel.find(store ? { store } : {})
+    .sort({ started_at: -1 })
+    .limit(take)
+    .lean<IAppInsightSyncLog[]>();
+  return docs.map(syncLogRow);
 }

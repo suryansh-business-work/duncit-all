@@ -1,5 +1,10 @@
+jest.mock('../../appSession.model', () => ({ AppSessionModel: { bulkWrite: jest.fn() } }));
+jest.mock('../../appDownloads/appInstall.record', () => ({ recordInstalls: jest.fn() }));
+
 import { Types } from 'mongoose';
-import { FOREGROUND_CAP_MS, foregroundOf, sessionDeltas, sessionUpdate, type RollupEvent } from '../../appSession.rollup';
+import { AppSessionModel } from '../../appSession.model';
+import { recordInstalls } from '../../appDownloads/appInstall.record';
+import { FOREGROUND_CAP_MS, foregroundOf, rollUpSessions, sessionDeltas, sessionUpdate, type RollupEvent } from '../../appSession.rollup';
 
 const member = new Types.ObjectId();
 
@@ -135,5 +140,24 @@ describe('sessionUpdate', () => {
     const [stage] = sessionUpdate(delta) as Array<{ $set: Record<string, unknown> }>;
     expect(stage.$set.entry_screen).toEqual({ $ifNull: ['$entry_screen', ''] });
     expect(stage.$set.exit_at).toEqual({ $ifNull: ['$exit_at', null] });
+  });
+});
+
+describe('rollUpSessions', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it('upserts each session of the batch, then records the installs those sessions show', async () => {
+    await rollUpSessions([event({ session_id: 's1' }), event({ session_id: 's2', device_id: 'd2' })]);
+    const [ops, options] = (AppSessionModel.bulkWrite as jest.Mock).mock.calls[0];
+    expect(ops.map((op: { updateOne: { filter: unknown } }) => op.updateOne.filter)).toEqual([{ session_id: 's1' }, { session_id: 's2' }]);
+    expect(options).toEqual({ ordered: false });
+    const sightings = (recordInstalls as jest.Mock).mock.calls[0][0];
+    expect(sightings.map((s: { device_id: string; platform: string }) => `${s.device_id}:${s.platform}`)).toEqual(['d1:android', 'd2:android']);
+  });
+
+  it('writes nothing for a batch with no session', async () => {
+    await rollUpSessions([event({ session_id: '' })]);
+    expect(AppSessionModel.bulkWrite).not.toHaveBeenCalled();
+    expect(recordInstalls).not.toHaveBeenCalled();
   });
 });

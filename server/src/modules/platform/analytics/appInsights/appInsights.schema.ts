@@ -26,6 +26,8 @@ export const appInsightsTypeDefs = /* GraphQL */ `
     TOTAL
     COUNTRY
     VERSION
+    "The device type the store names (phone, tablet; iPhone, iPad). Google Play's device file and Apple's downloads only."
+    DEVICE
   }
 
   enum AppInsightSyncTrigger {
@@ -54,6 +56,10 @@ export const appInsightsTypeDefs = /* GraphQL */ `
     "The first and last store day the history holds (yyyy-MM-dd)."
     first_day: String
     last_day: String
+    "The newest store day the store has published a report for, zeros included (yyyy-MM-dd, the store's own zone). Later days are not reported yet."
+    reported_through: String
+    "The time zone the store's report days are cut in (America/Los_Angeles for Google Play, UTC for the App Store)."
+    report_zone: String!
     "Tech > Environment Variables, opened on this store's entry."
     setup_url: String
   }
@@ -83,7 +89,7 @@ export const appInsightsTypeDefs = /* GraphQL */ `
     store: AppInsightStore!
     day: String!
     dimension: AppInsightDimension!
-    "Empty for TOTAL; a country code; an app version (version code on Google Play)."
+    "Empty for TOTAL; a country code; an app version (version code on Google Play); a device type."
     key: String!
     "Google Play: users installing on their first device."
     new_installs: Float

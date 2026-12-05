@@ -16,8 +16,21 @@ export type AppInsightStore = 'GOOGLE_PLAY' | 'APP_STORE';
 
 export const APP_INSIGHT_STORES: readonly AppInsightStore[] = ['GOOGLE_PLAY', 'APP_STORE'];
 
-/** TOTAL is the whole app for the day; COUNTRY and VERSION split the same day by one dimension. */
-export type AppInsightDimension = 'TOTAL' | 'COUNTRY' | 'VERSION';
+/** TOTAL is the whole app for the day; COUNTRY, VERSION and DEVICE split the same day by one dimension. */
+export type AppInsightDimension = 'TOTAL' | 'COUNTRY' | 'VERSION' | 'DEVICE';
+
+export const APP_INSIGHT_DIMENSIONS: readonly AppInsightDimension[] = ['TOTAL', 'COUNTRY', 'VERSION', 'DEVICE'];
+
+/**
+ * The time zone each store's report days are cut in. Google Play's install,
+ * rating and crash statistics are recorded in Pacific Time; App Store
+ * Connect's App Analytics in UTC. A store day is kept exactly as the store
+ * wrote it — it is never re-cut into the admin's zone.
+ */
+export const STORE_REPORT_ZONES: Readonly<Record<AppInsightStore, string>> = {
+  GOOGLE_PLAY: 'America/Los_Angeles',
+  APP_STORE: 'UTC',
+};
 
 /** Google Play's daily statistics reports (Play Console → Download reports → Statistics). */
 export const PLAY_METRICS = {

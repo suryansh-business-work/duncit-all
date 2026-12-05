@@ -4,7 +4,7 @@ import { storeBytes, storeJson, StoreHttpError, type SyncCounter } from './appIn
 import { AppInsightStateModel } from './appInsights.model';
 import { markSource, readSources, replaceMetrics } from './appInsights.store';
 import type { MetricRow } from './appInsights.metrics';
-import { appleKindOf, dayBounds, readAppleSegment, type AppleReportKind } from './appStore.reports';
+import { APPLE_COVERAGE_REPORT, appleKindOf, dayBounds, readAppleSegment, type AppleReportKind } from './appStore.reports';
 import { syncAppleReviews } from './appStore.reviews';
 import type { StoreSyncResult } from './googlePlay.sync';
 
@@ -103,6 +103,27 @@ async function appIdOf(api: AscClient, bundleId: string, known: string): Promise
   return String(app.id);
 }
 
+const adminRoleHint = (err: unknown): never => {
+  if (err instanceof StoreHttpError && err.status === 403) {
+    throw new Error(`${err.message}. Analytics reports need an App Store Connect API key with the Admin role.`, { cause: err });
+  }
+  throw err;
+};
+
+/** Asks Apple for a new report request of `accessType` for the app; answers its id. */
+async function createRequest(api: AscClient, appId: string, accessType: 'ONGOING' | 'ONE_TIME_SNAPSHOT'): Promise<string> {
+  const made = await api.post('/analyticsReportRequests', {
+    data: {
+      type: 'analyticsReportRequests',
+      attributes: { accessType },
+      relationships: { app: { data: { type: 'apps', id: appId } } },
+    },
+  });
+  const id = Array.isArray(made.data) ? undefined : made.data?.id;
+  if (!id) throw new Error(`${SERVICE} did not return the new report request.`);
+  return String(id);
+}
+
 /** The ONGOING report request to read: an existing live one, or a new one. */
 async function reportRequestOf(api: AscClient, appId: string, known: string): Promise<{ id: string; created: boolean }> {
   const requests = await api.all(`/apps/${appId}/analyticsReportRequests?filter[accessType]=ONGOING&limit=50`);
@@ -110,26 +131,36 @@ async function reportRequestOf(api: AscClient, appId: string, known: string): Pr
     requests.find((r) => r.attributes?.stoppedDueToInactivity !== true);
   if (live?.id) return { id: String(live.id), created: false };
   try {
-    const made = await api.post('/analyticsReportRequests', {
-      data: {
-        type: 'analyticsReportRequests',
-        attributes: { accessType: 'ONGOING' },
-        relationships: { app: { data: { type: 'apps', id: appId } } },
-      },
-    });
-    const id = Array.isArray(made.data) ? undefined : made.data?.id;
-    if (!id) throw new Error(`${SERVICE} did not return the new report request.`);
-    return { id: String(id), created: true };
+    return { id: await createRequest(api, appId, 'ONGOING'), created: true };
   } catch (err) {
-    if (err instanceof StoreHttpError && err.status === 403) {
-      throw new Error(`${err.message}. Analytics reports need an App Store Connect API key with the Admin role.`, { cause: err });
-    }
-    throw err;
+    return adminRoleHint(err);
   }
 }
 
-/** Reads one instance — every segment — and writes it over its days. Returns store-days written. */
-async function readInstance(api: AscClient, instanceId: string, kind: AppleReportKind): Promise<number> {
+/**
+ * The ONE_TIME_SNAPSHOT request: an ONGOING request only reports days from its
+ * own creation on, so the history before it — and with it lifetime downloads —
+ * comes from a snapshot, asked for once and kept. Never fails the sync: when
+ * Apple refuses it the ongoing reports are still read and the reason is said.
+ */
+export async function snapshotRequestOf(
+  api: AscClient,
+  appId: string,
+  known: string
+): Promise<{ id: string; note: string }> {
+  if (known) return { id: known, note: '' };
+  try {
+    const existing = await api.all(`/apps/${appId}/analyticsReportRequests?filter[accessType]=ONE_TIME_SNAPSHOT&limit=50`);
+    const found = existing.find((request) => request.id)?.id;
+    return { id: found ? String(found) : await createRequest(api, appId, 'ONE_TIME_SNAPSHOT'), note: '' };
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    return { id: '', note: ` History before the ongoing reports is not available yet: ${reason}.` };
+  }
+}
+
+/** Reads one instance — every segment — and writes it over its days. Returns store-days written and, for downloads, the last day. */
+async function readInstance(api: AscClient, instanceId: string, kind: AppleReportKind): Promise<{ written: number; lastDay: string }> {
   const segments = await api.all(`/analyticsReportInstances/${instanceId}/segments?limit=200`);
   const rows = new Map<string, MetricRow>();
   for (const segment of segments) {
@@ -139,7 +170,7 @@ async function readInstance(api: AscClient, instanceId: string, kind: AppleRepor
     readAppleSegment(bytes, kind, rows);
   }
   const bounds = dayBounds(rows.values());
-  if (!bounds) return 0;
+  if (!bounds) return { written: 0, lastDay: '' };
   let written = 0;
   for (const dimension of kind.dimensions) {
     written += await replaceMetrics(
@@ -147,12 +178,14 @@ async function readInstance(api: AscClient, instanceId: string, kind: AppleRepor
       [...rows.values()]
     );
   }
-  return written;
+  return { written, lastDay: kind.name === APPLE_COVERAGE_REPORT ? bounds.to : '' };
 }
 
-/** Every daily instance of the wanted reports, inside the backfill window. */
-async function instancesOf(api: AscClient, requestId: string, now: Date) {
-  const reports = await api.all(`/analyticsReportRequests/${requestId}/reports?limit=200`);
+/** Every daily instance of the wanted reports of each request, inside the backfill window. */
+async function instancesOf(api: AscClient, requestIds: readonly string[], now: Date) {
+  const reports = (
+    await Promise.all(requestIds.map((id) => api.all(`/analyticsReportRequests/${id}/reports?limit=200`)))
+  ).flat();
   const oldest = new Date(now.getTime() - BACKFILL_DAYS * DAY_MS).toISOString().slice(0, 10);
   const out: Array<{ id: string; kind: AppleReportKind }> = [];
   for (const report of reports) {
@@ -172,15 +205,22 @@ export async function syncAppStore(cfg: AppleInsightsConfig, counter: SyncCounte
   const state = await AppInsightStateModel.findOne({ store: STORE }).lean();
   const appId = await appIdOf(api, cfg.bundleId, state?.app_id ?? '');
   const request = await reportRequestOf(api, appId, state?.report_request_id ?? '');
-  await AppInsightStateModel.updateOne({ store: STORE }, { $set: { app_id: appId, report_request_id: request.id } });
+  const snapshot = await snapshotRequestOf(api, appId, state?.snapshot_request_id ?? '');
+  await AppInsightStateModel.updateOne(
+    { store: STORE },
+    { $set: { app_id: appId, report_request_id: request.id, snapshot_request_id: snapshot.id } }
+  );
 
-  const instances = await instancesOf(api, request.id, now);
+  const instances = await instancesOf(api, [request.id, snapshot.id].filter(Boolean), now);
   const seen = await readSources(STORE);
   let read = 0;
   let rows = 0;
+  let reportedThrough = '';
   for (const instance of instances) {
     if (seen.has(instance.id)) continue;
-    rows += await readInstance(api, instance.id, instance.kind);
+    const result = await readInstance(api, instance.id, instance.kind);
+    rows += result.written;
+    if (result.lastDay > reportedThrough) reportedThrough = result.lastDay;
     await markSource(STORE, instance.id, '');
     read += 1;
   }
@@ -192,5 +232,5 @@ export async function syncAppStore(cfg: AppleInsightsConfig, counter: SyncCounte
   const message = waiting
     ? `Apple is preparing the first analytics reports; they usually appear within one to two days. Read ${reviews.reviews} review(s).`
     : `Read ${read} report instance(s), ${skipped} unchanged, and ${reviews.reviews} review(s).`;
-  return { read: read + reviews.pages, skipped, rows, message };
+  return { read: read + reviews.pages, skipped, rows, message: message + snapshot.note, reportedThrough };
 }

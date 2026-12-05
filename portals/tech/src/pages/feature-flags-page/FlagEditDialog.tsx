@@ -4,13 +4,16 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  MenuItem,
   Stack,
   Switch,
   TextField,
   Typography,
 } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { type FlagEdit } from './queries';
+import { useQuery } from '@apollo/client/react';
+import { QUERY, type FeatureFlagRow, type FlagEdit } from './queries';
+import { groupOptions } from './flag-groups';
 import { useTranslation } from '@duncit/app-settings';
 
 interface Props {
@@ -33,6 +36,14 @@ export default function FlagEditDialog({
   onSave,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { data } = useQuery<{ featureFlags: FeatureFlagRow[] }>(QUERY, { skip: !open });
+  const rows = data?.featureFlags ?? [];
+  // A flag with flags inside it is a group, and groups are one level deep.
+  const isGroup = !!editing.id && rows.some((row) => row.parent_key === editing.key);
+  const groupLocked = !!editing.is_system || isGroup;
+  let groupHelp = t('tech.featureFlags.groupHint');
+  if (editing.is_system) groupHelp = t('tech.featureFlags.groupFixed');
+  else if (isGroup) groupHelp = t('tech.featureFlags.isGroupHint');
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
       <DialogTitle>{editing.id ? 'Edit Flag' : 'New Feature Flag'}</DialogTitle>
@@ -62,6 +73,23 @@ export default function FlagEditDialog({
             multiline
             minRows={2}
           />
+          <TextField
+            select
+            label={t('tech.featureFlags.group')}
+            value={editing.parent_key}
+            onChange={(e) => setEditing((p) => ({ ...p, parent_key: e.target.value }))}
+            disabled={groupLocked}
+            helperText={groupHelp}
+            fullWidth
+            slotProps={{ htmlInput: { 'data-testid': 'flag-edit-group' } }}
+          >
+            <MenuItem value="">{t('tech.featureFlags.noGroup')}</MenuItem>
+            {groupOptions(rows, editing.key).map((row) => (
+              <MenuItem key={row.key} value={row.key}>
+                {row.name} ({row.key})
+              </MenuItem>
+            ))}
+          </TextField>
           <Stack direction="row" spacing={1} sx={{
             alignItems: "center"
           }}>

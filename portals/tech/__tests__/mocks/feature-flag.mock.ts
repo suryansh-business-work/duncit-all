@@ -24,6 +24,8 @@ export const makeFeatureFlag = (over: Partial<FeatureFlag> = {}): FeatureFlag =>
   description: 'a',
   enabled: false,
   is_system: false,
+  parent_key: null,
+  effective_enabled: false,
   created_at: '2026-01-01T00:00:00.000Z',
   updated_at: '2026-01-01T00:00:00.000Z',
   ...over,
@@ -39,6 +41,8 @@ export const makeFeatureFlagRow = (over: Partial<FeatureFlagRow> = {}): FeatureF
     description: f.description ?? '',
     enabled: f.enabled,
     is_system: f.is_system,
+    parent_key: f.parent_key ?? null,
+    effective_enabled: f.effective_enabled,
     updated_at: f.updated_at ?? '2026-01-01T00:00:00.000Z',
     ...over,
   };

@@ -87,9 +87,15 @@ describe('Duncit AI app config', () => {
       '/ask-duncit/tools',
       '/ask-duncit/guard',
       '/ask-duncit/control-center',
-      '/automation/whatsapp',
       '/automation/email',
     ]);
+  });
+
+  it('has no WhatsApp automation entry, since bots live in the Agents portal', () => {
+    // /automation/whatsapp stays routed, to send old links to the Agents portal.
+    const entries = appConfig.nav.flatMap((n) => [n, ...(n.children ?? [])]);
+    expect(entries.some((n) => n.to === '/automation/whatsapp')).toBe(false);
+    expect(entries.find((n) => n.labelKey === 'shell.nav.automation')?.children?.map((n) => n.to)).toEqual(['/automation/email']);
   });
 
   it('opens on the Dashboard at /, with no Welcome entry left', () => {

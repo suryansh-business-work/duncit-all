@@ -12,11 +12,10 @@ import AiFeaturesDashboardPage from './pages/ai-features-dashboard';
 import AiLibraryDashboardPage from './pages/library-dashboard';
 import AiMonitoringLogsPage from './pages/ai-monitoring/logs';
 import AiMonitoringSettingsPage from './pages/ai-monitoring/settings';
-import AutomationFlowsPage from './pages/automation/flows-list';
-import AutomationBuilderPage from './pages/automation/builder';
 import ReelStudioMovedPage from './pages/reels-moved';
 import { askDuncitRoutes } from './pages/ask-duncit/routes';
 import { limitsRoutes } from './pages/limits/routes';
+import { automationRoutes } from './pages/automation/routes';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -42,8 +41,7 @@ export default function App() {
       <Route path="/monitoring/settings" element={authed(<AiMonitoringSettingsPage />)} />
       {limitsRoutes(authed)}
       {askDuncitRoutes(authed)}
-      <Route path="/automation/:channel" element={authed(<AutomationFlowsPage />)} />
-      <Route path="/automation/:channel/:flowId" element={authed(<AutomationBuilderPage />)} />
+      {automationRoutes(authed)}
       {/* Reel Studio moved to the Marketing console; the old addresses point there. */}
       <Route path="/reels" element={authed(<ReelStudioMovedPage />)} />
       <Route path="/reels/:projectId" element={authed(<ReelStudioMovedPage />)} />

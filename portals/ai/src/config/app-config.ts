@@ -108,7 +108,6 @@ export const appConfig = {
       label: 'Automation', labelKey: 'shell.nav.automation',
       icon: 'hub',
       children: [
-        { label: 'WhatsApp', labelKey: 'shell.nav.whatsapp', to: '/automation/whatsapp', icon: 'whatsapp' },
         { label: 'Email', labelKey: 'shell.nav.email', to: '/automation/email', icon: 'email' },
       ],
     },

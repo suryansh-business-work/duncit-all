@@ -32,6 +32,15 @@ export type VoiceOutcome =
 
 const VOICE_MS = 90_000;
 
+/**
+ * Below this a voice message is a tap or a breath (about two seconds of Opus at
+ * the bitrates browsers and phones record). Our engine finding no words in a
+ * clip that short is believed. A longer one goes to a second engine first.
+ */
+export const SPEECH_MIN_BYTES = 12 * 1024;
+
+export const mayHoldSpeech = (request: Pick<VoiceRequest, 'audio'>): boolean => request.audio.byteLength >= SPEECH_MIN_BYTES;
+
 interface Done {
   integration: string;
   mimeType: string;
@@ -160,8 +169,10 @@ export async function transcribeVoice(request: VoiceRequest): Promise<VoiceOutco
   } catch (error) {
     const failure = asFailure(error, 'The voice message could not be read.');
     await record(voiceDone(request), startedAt, null, failure);
-    // Silence is silence on any engine; anything else the caller's own provider may try, if it is allowed to.
-    if (mayLeave && failure.code !== 'NOTHING_HEARD') return { handled: false };
+    // The caller's own provider may try anything else, if it is allowed to, and "nothing heard" too when the
+    // clip is long enough to hold words: our engine's silence filter trims quiet browser speech, and members
+    // were told "could not catch that" for sentences they had said.
+    if (mayLeave && (failure.code !== 'NOTHING_HEARD' || mayHoldSpeech(request))) return { handled: false };
     return { handled: true, ok: false, code: failure.code, message: failure.message };
   }
 }

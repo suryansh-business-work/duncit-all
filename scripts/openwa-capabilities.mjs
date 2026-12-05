@@ -14,19 +14,26 @@
  *   EXCLUDED     deliberately not exposed — `reason` + `note` say why;
  *   UNASSESSED   new in the gateway, nobody has decided yet. CI fails until someone does.
  *
- * What a person decides (status, access, tool, engines, outward, reason, note) is kept by --write;
+ * What a person decides (status, access, tool, engines, outward, reason, note, engine_method,
+ * engine_partial) is kept by --write;
  * what the gateway decides (method, path, area, input) is always re-read from the spec, so an upgrade
  * that changes a body field is caught here and not by a refused call in production.
+ *
+ * Engines must agree with the gateway's own engine matrix (lib/openwa-engine-matrix.mjs): an entry
+ * limited to one engine names the engine method behind it, and every method the matrix limits is
+ * named by an entry, so an upgrade that moves a capability to another engine fails CI here.
  *
  * Re-vendoring the gateway: run --write, give every UNASSESSED entry a status, review the diff, commit.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { engineProblems, parseMatrix } from './lib/openwa-engine-matrix.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SPEC_PATH = join(ROOT, 'portals/crm/open-wa-server/openapi.json');
 const REGISTRY_PATH = join(ROOT, 'server/src/modules/platform/openwa/capabilities/openwa-capabilities.json');
+const MATRIX_PATH = join(ROOT, 'portals/crm/open-wa-server/src/engine/engine-capability-matrix.ts');
 const NAME = 'openwa-capabilities';
 const WRITE = process.argv.includes('--write');
 
@@ -135,6 +142,8 @@ function build(current) {
       typed: kept?.typed ?? false,
       reason: kept?.reason ?? null,
       note: kept?.note ?? String(operation.summary ?? '').slice(0, 160),
+      ...(kept?.engine_method ? { engine_method: kept.engine_method } : {}),
+      ...(kept?.engine_partial ? { engine_partial: kept.engine_partial } : {}),
       ...(status === 'IMPLEMENTED' ? { input: inputOf(operation, path) } : {}),
     };
   });
@@ -146,6 +155,7 @@ function build(current) {
     if (tools.has(entry.tool)) problems.push(`${entry.op}: tool ${entry.tool} is also ${tools.get(entry.tool)}`);
     tools.set(entry.tool, entry.op);
   }
+  problems.push(...engineProblems(capabilities, parseMatrix(readFileSync(MATRIX_PATH, 'utf8'))));
   capabilities.sort((a, b) => a.area.localeCompare(b.area) || a.op.localeCompare(b.op));
   return { registry: { assessed_version: spec.info.version, capabilities }, problems };
 }

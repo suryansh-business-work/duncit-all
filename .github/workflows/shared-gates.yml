@@ -86,8 +86,12 @@ jobs:
       # crm_wa_* tool, or excluded with a reason. A gateway upgrade that adds an
       # operation fails here until someone assesses it. Fix:
       # `node scripts/openwa-capabilities.mjs --write`, then set its status.
+      # It also fails when the registry's engines disagree with the gateway's
+      # engine matrix (an upgrade that moves a capability to another engine).
       - name: OpenWA capability registry matches the gateway
-        run: node scripts/openwa-capabilities.mjs
+        run: |
+          node --test scripts/lib/openwa-engine-matrix.test.mjs
+          node scripts/openwa-capabilities.mjs
 
       # The other direction: the Targets console previews the Growth Calculator
       # with a GENERATED copy of the server's formulas. A stale copy would show

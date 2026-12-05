@@ -20,7 +20,6 @@ import { errorMessage } from '@/utils/errors';
 
 type SavedItem = { widget_id: string; x: number; y: number; w: number; h: number };
 
-const VARIABLES = { dashboard_id: CRM_DASHBOARD_ID };
 const DEFAULTS = crmDashboardDefaults();
 
 const fromSaved = ({ widget_id, x, y, w, h }: SavedItem): DashboardLayoutSlot => ({
@@ -35,11 +34,17 @@ const toSaved = ({ id, ...slot }: DashboardLayoutSlot): SavedItem => ({ widget_i
 /**
  * The order the dashboard's sections stand in: the person's saved arrangement,
  * the one the portal's dashboard uses too, read top to bottom. Moving a section
- * is kept aside until Save; Reset brings the default back on both.
+ * is kept aside until Save; Reset brings the default back on both. The CRM
+ * Dashboard's by default; another dashboard passes its id and default slots
+ * (keep the defaults a module constant, they are a memo input).
  */
-export function useDashboardOrder() {
+export function useDashboardOrder(
+  dashboardId: string = CRM_DASHBOARD_ID,
+  defaults: readonly DashboardLayoutSlot[] = DEFAULTS,
+) {
   const { t } = useTranslation();
-  const query = useGqlQuery(CrmAppDashboardLayoutDocument, VARIABLES);
+  const variables = useMemo(() => ({ dashboard_id: dashboardId }), [dashboardId]);
+  const query = useGqlQuery(CrmAppDashboardLayoutDocument, variables);
   /** What this screen last saved or reset, over what was read. */
   const [stored, setStored] = useState<{ items: DashboardLayoutSlot[] } | null>(null);
   const [draft, setDraft] = useState<DashboardLayoutSlot[] | null>(null);
@@ -48,8 +53,8 @@ export function useDashboardOrder() {
 
   const layout = useMemo(() => {
     const read = query.data?.myDashboardLayout?.items.map(fromSaved) ?? null;
-    return resolveDashboardLayout(DEFAULTS, stored?.items ?? read);
-  }, [query.data, stored]);
+    return resolveDashboardLayout(defaults, stored?.items ?? read);
+  }, [query.data, stored, defaults]);
   const shown = draft ?? layout;
   const order = useMemo(
     () => [...shown].sort(compareDashboardSlots).map((item) => item.id),
@@ -89,15 +94,15 @@ export function useDashboardOrder() {
     save: () =>
       run(t('shell.dashboard.saveFailed'), async () => {
         const { saveDashboardLayout } = await gqlRequest(CrmAppSaveDashboardLayoutDocument, {
-          ...VARIABLES,
+          ...variables,
           items: shown.map(toSaved),
         });
         return saveDashboardLayout.items.map(fromSaved);
       }),
     reset: () =>
       run(t('shell.dashboard.resetFailed'), async () => {
-        await gqlRequest(CrmAppResetDashboardLayoutDocument, VARIABLES);
-        return DEFAULTS;
+        await gqlRequest(CrmAppResetDashboardLayoutDocument, variables);
+        return [...defaults];
       }),
   };
 }

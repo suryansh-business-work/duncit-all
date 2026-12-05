@@ -6,7 +6,7 @@ import type { Translate } from '@/i18n/fallback';
 
 /** A dashboard section as the file lists it: its title and either single numbers or counted bars. */
 export type CsvSection =
-  | { title: string; kpis: readonly Kpi[] }
+  | { title: string; kpis: readonly Pick<Kpi, 'label' | 'value'>[] }
   | { title: string; bars: readonly BarRow[]; names: Readonly<Record<string, string>> };
 
 type Line = readonly [section: string, item: string, series: string, value: string | number];

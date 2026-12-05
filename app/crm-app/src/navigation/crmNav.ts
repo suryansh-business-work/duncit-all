@@ -24,6 +24,7 @@ export type NavTarget =
         | 'EmailVerifier'
         | 'MoveLeads'
         | 'QualityAnalytics'
+        | 'LeadsDashboard'
         | 'LeadsFunnel'
         | 'LeadStages'
         | 'LeadResearch'
@@ -111,6 +112,12 @@ export const CRM_NAV: readonly NavItem[] = [
         labelKey: 'shell.nav.leadQualityAnalytics',
         icon: m('insights'),
         target: { type: 'screen', screen: 'QualityAnalytics' },
+      },
+      {
+        key: 'leadsDashboard',
+        labelKey: 'shell.nav.leadsDashboard',
+        icon: m('dashboard'),
+        target: { type: 'screen', screen: 'LeadsDashboard' },
       },
       {
         key: 'leadsFunnel',

@@ -21,6 +21,8 @@ interface Props {
   filters: FunnelFilters;
   /** crmLeadConfig.lead_sources. */
   sources: readonly string[];
+  /** crmLeadConfig.priorities: given on the Leads Dashboard, which filters by priority too. */
+  priorities?: readonly string[];
   onApply: (filters: FunnelFilters) => void;
   onClose: () => void;
 }
@@ -28,9 +30,17 @@ interface Props {
 /**
  * The funnel's filters in a sheet, as the portal's filter bar offers them:
  * created from / to (whole days), lead source, city and who the lead is
- * assigned to. Nothing changes on screen until Apply.
+ * assigned to (and, on the Leads Dashboard, priority). Nothing changes on
+ * screen until Apply.
  */
-export function FunnelFiltersSheet({ open, filters, sources, onApply, onClose }: Readonly<Props>) {
+export function FunnelFiltersSheet({
+  open,
+  filters,
+  sources,
+  priorities,
+  onApply,
+  onClose,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const resolver = useMemo(() => formResolver<FunnelFilters>(makeFunnelFiltersSchema(t)), [t]);
   const { control, handleSubmit, reset, setValue } = useForm<FunnelFilters>({
@@ -45,6 +55,10 @@ export function FunnelFiltersSheet({ open, filters, sources, onApply, onClose }:
   const sourceOptions = useMemo(
     () => sources.map((source) => ({ value: source, label: source })),
     [sources],
+  );
+  const priorityOptions = useMemo(
+    () => priorities?.map((priority) => ({ value: priority, label: priority })),
+    [priorities],
   );
   const pickDate = t('crmApp.dashboard.pickDate');
 
@@ -127,6 +141,23 @@ export function FunnelFiltersSheet({ open, filters, sources, onApply, onClose }:
           />
         )}
       />
+      {priorityOptions ? (
+        <Controller
+          control={control}
+          name="priority"
+          render={({ field }) => (
+            <OptionPicker
+              label={t('crmLeadsDash.filters.priority')}
+              value={field.value}
+              options={priorityOptions}
+              onChange={field.onChange}
+              placeholder={t('crmLeadsDash.filters.anyPriority')}
+              noneLabel={t('crmLeadsDash.filters.anyPriority')}
+              testID="funnel-filter-priority"
+            />
+          )}
+        />
+      ) : null}
       <XStack gap="$2" justifyContent="flex-end">
         <DuncitButton
           label={t('crmFunnel.funnel.filters.clear')}

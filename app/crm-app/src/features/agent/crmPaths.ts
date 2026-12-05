@@ -20,6 +20,7 @@ const PAGES: Readonly<Record<string, Open>> = {
   '/lead-research': (nav) => nav.navigate('LeadResearch'),
   '/lead-quality/analytics': (nav) => nav.navigate('QualityAnalytics'),
   '/settings/lead-quality': (nav) => nav.navigate('LeadQualitySettings'),
+  '/leads-dashboard': (nav) => nav.navigate('LeadsDashboard'),
   '/leads-funnel': (nav) => nav.navigate('LeadsFunnel'),
   '/settings/lead-stages': (nav) => nav.navigate('LeadStages'),
   '/user-leads': (nav) => nav.navigate('UserLeads'),

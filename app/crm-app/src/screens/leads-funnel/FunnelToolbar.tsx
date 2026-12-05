@@ -17,7 +17,10 @@ interface Props {
   /** How many filters are on. */
   filters: number;
   onFilters: () => void;
-  onSettings: () => void;
+  /** Opens Lead Stages; left out (the Leads Dashboard), no button. */
+  onSettings?: () => void;
+  /** The type chips' test ids start with it. */
+  testPrefix?: string;
 }
 
 /** The lead type picker (All + the five types) in a row that scrolls sideways, then Filters and Stage settings. */
@@ -27,6 +30,7 @@ export function FunnelToolbar({
   filters,
   onFilters,
   onSettings,
+  testPrefix = 'funnel',
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -45,7 +49,7 @@ export function FunnelToolbar({
               label={c === ALL_TYPES ? t('crmFunnel.common.allTypes') : t(`crmApp.kind.${c}`)}
               onPress={() => onChoice(c)}
               selected={choice === c}
-              testID={`funnel-type-${c}`}
+              testID={`${testPrefix}-type-${c}`}
             />
           ))}
         </XStack>
@@ -59,18 +63,20 @@ export function FunnelToolbar({
           icon={
             <MaterialIcons name="filter-list" size={MOBILE.iconSm} color={theme.accentText?.val} />
           }
-          testID="funnel-filters"
+          testID={`${testPrefix}-filters`}
         />
-        <DuncitButton
-          label={t('crmFunnel.funnel.settings')}
-          variant="ghost"
-          size="sm"
-          onPress={onSettings}
-          icon={
-            <MaterialIcons name="timeline" size={MOBILE.iconSm} color={theme.accentText?.val} />
-          }
-          testID="funnel-settings"
-        />
+        {onSettings ? (
+          <DuncitButton
+            label={t('crmFunnel.funnel.settings')}
+            variant="ghost"
+            size="sm"
+            onPress={onSettings}
+            icon={
+              <MaterialIcons name="timeline" size={MOBILE.iconSm} color={theme.accentText?.val} />
+            }
+            testID="funnel-settings"
+          />
+        ) : null}
       </XStack>
     </YStack>
   );

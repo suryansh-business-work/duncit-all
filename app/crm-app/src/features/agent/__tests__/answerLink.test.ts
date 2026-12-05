@@ -27,6 +27,7 @@ describe('crmScreenFor', () => {
       '/community-leads',
       '/lead-research',
       '/lead-quality/analytics',
+      '/leads-dashboard',
       '/leads-funnel',
       '/settings/lead-quality',
       '/settings/lead-stages',

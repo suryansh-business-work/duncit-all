@@ -16,6 +16,8 @@ export interface BarRow {
   segments: BarSegment[];
   /** What a screen reader says for the row, numbers included. */
   description: string;
+  /** Shown instead of the bare total (a share). */
+  value?: string;
 }
 
 interface Props {
@@ -45,7 +47,7 @@ export function BarRows({ rows, empty }: Readonly<Props>) {
               {row.label}
             </Text>
             <Text fontSize="$3" fontWeight="700">
-              {totalOf(row)}
+              {row.value ?? totalOf(row)}
             </Text>
           </XStack>
           <XStack

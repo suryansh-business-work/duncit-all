@@ -2,7 +2,7 @@ import { format } from 'date-fns';
 import { z } from 'zod';
 
 import type { LeadKind } from '@/features/leads/leadKinds';
-import type { CrmLeadFunnelInput } from '@/generated/graphql/graphql';
+import type { CrmLeadFunnelInput, CrmLeadsDashboardInput } from '@/generated/graphql/graphql';
 import type { Translate } from '@/i18n/fallback';
 
 /** Every lead type folded into one funnel, or one type's. */
@@ -18,6 +18,8 @@ export interface FunnelFilters {
   assigneeId: string;
   /** The picked person's name, only to show who is picked. */
   assigneeName: string;
+  /** Leads Dashboard only (the funnel offers no priority filter, as on the portal). */
+  priority: string;
 }
 
 export const NO_FILTERS: FunnelFilters = {
@@ -27,6 +29,7 @@ export const NO_FILTERS: FunnelFilters = {
   city: '',
   assigneeId: '',
   assigneeName: '',
+  priority: '',
 };
 
 /** The server reads created-from and created-to as whole days in the admin's time zone. */
@@ -46,6 +49,14 @@ export function toFunnelInput(choice: FunnelChoice, filters: FunnelFilters): Crm
   };
 }
 
+/** The crmLeadsDashboard input: the funnel's, plus the picked priority. */
+export function toDashboardInput(
+  choice: FunnelChoice,
+  filters: FunnelFilters,
+): CrmLeadsDashboardInput {
+  return { ...toFunnelInput(choice, filters), priority: filters.priority || null };
+}
+
 /** The filter sheet's rules: the start day on or before the end day (the portal's check). */
 export const makeFunnelFiltersSchema = (t: Translate) =>
   z
@@ -56,6 +67,7 @@ export const makeFunnelFiltersSchema = (t: Translate) =>
       city: z.string().trim(),
       assigneeId: z.string(),
       assigneeName: z.string(),
+      priority: z.string(),
     })
     .refine((values) => !values.from || !values.to || dayOf(values.from) <= dayOf(values.to), {
       path: ['to'],
@@ -64,6 +76,11 @@ export const makeFunnelFiltersSchema = (t: Translate) =>
 
 /** How many filters are on, for the Filters button. */
 export const activeFilterCount = (filters: FunnelFilters): number =>
-  [filters.from, filters.to, filters.source, filters.city.trim(), filters.assigneeId].filter(
-    Boolean,
-  ).length;
+  [
+    filters.from,
+    filters.to,
+    filters.source,
+    filters.city.trim(),
+    filters.assigneeId,
+    filters.priority,
+  ].filter(Boolean).length;

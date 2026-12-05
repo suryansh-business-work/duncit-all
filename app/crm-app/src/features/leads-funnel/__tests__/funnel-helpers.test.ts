@@ -4,6 +4,7 @@ import {
   NO_FILTERS,
   activeFilterCount,
   makeFunnelFiltersSchema,
+  toDashboardInput,
   toFunnelInput,
 } from '../funnelFilters';
 import { daysText, funnelTiles, percentText, truncatedAt } from '../funnelTiles';
@@ -36,7 +37,7 @@ describe('toFunnelInput', () => {
     });
   });
 
-  it('sends one type, whole days as yyyy-MM-dd, the source, the trimmed city and the assignee', () => {
+  it('sends one type, whole days as yyyy-MM-dd, the source, the trimmed city and the assignee, never the priority', () => {
     const input = toFunnelInput('HOST_LEAD', {
       from: new Date(2026, 10, 3, 18, 45),
       to: new Date(2026, 11, 1, 9, 0),
@@ -44,6 +45,7 @@ describe('toFunnelInput', () => {
       city: '  Pune ',
       assigneeId: 'u1',
       assigneeName: 'Asha',
+      priority: 'High',
     });
     expect(input).toEqual({
       entity_type: 'HOST_LEAD',
@@ -60,6 +62,23 @@ describe('toFunnelInput', () => {
   });
 });
 
+describe('toDashboardInput', () => {
+  it('sends the funnel input plus the priority, and null when none is picked', () => {
+    expect(
+      toDashboardInput('VENUE_LEAD', { ...NO_FILTERS, priority: 'High', city: ' Pune' }),
+    ).toEqual({
+      entity_type: 'VENUE_LEAD',
+      from: null,
+      to: null,
+      lead_source: null,
+      city: 'Pune',
+      assigned_user_id: null,
+      priority: 'High',
+    });
+    expect(toDashboardInput(ALL_TYPES, NO_FILTERS).priority).toBeNull();
+  });
+});
+
 describe('activeFilterCount', () => {
   it('counts each filter that is on, a blank city not among them', () => {
     expect(activeFilterCount(NO_FILTERS)).toBe(0);
@@ -72,8 +91,9 @@ describe('activeFilterCount', () => {
         city: 'Pune',
         assigneeId: 'u1',
         assigneeName: 'Asha',
+        priority: 'High',
       }),
-    ).toBe(5);
+    ).toBe(6);
   });
 });
 

@@ -151,7 +151,9 @@ describe('instructionsFor', () => {
   it('makes the uploads rule start from the dashboard, send the file in the call and never a link from a chat, and ask before deleting', () => {
     expect(UPLOADS_RULE).toMatch(/uploads_uploads_dashboard.*uploads_uploads_browse.*uploads_uploaded_files_table.*uploads_uploaded_file\b/);
     expect(UPLOADS_RULE).toContain('uploads_import_upload_from_url');
-    expect(UPLOADS_RULE).toMatch(/uploads_upload_file itself .*with exactly one source: file \(.*in ChatGPT always this one.*file_url .*file_base64/);
+    expect(UPLOADS_RULE).toMatch(
+      /uploads_upload_file itself .*with exactly one source: file \(a file the user attached in this chat\), file_base64 \(the bytes, unchanged.*a \/mnt\/data\/… picture in ChatGPT, which is never handed over as file.*\), or file_url \(a public https link/
+    );
     expect(UPLOADS_RULE).toMatch(/uploads_start_chunked_upload, uploads_upload_file_chunk .*uploads_complete_chunked_upload/);
     expect(UPLOADS_RULE).toContain('never try to POST a file from it or ask for a link to do that');
     expect(UPLOADS_RULE).toMatch(/uploads_create_upload_link is for a person, a script or a coding agent .*ChatGPT is refused/);

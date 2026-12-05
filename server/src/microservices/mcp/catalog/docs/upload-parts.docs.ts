@@ -11,7 +11,7 @@ const POST_SUMMARY =
   'A picture or video goes in input.media as the public_url of a file put up first with uploads_upload_file. Instagram takes no post without one, so ask the user before saving one with none.';
 
 const POST_MEDIA_URL =
-  'The public https link of the picture or video: the public_url uploads_upload_file answers with (on the gateway, Uploads, Admin and Tech connectors). Never an upload_url or a /mnt/data path.';
+  'The public https link of the picture or video: the public_url uploads_upload_file answers with (on the gateway, Uploads, Admin, Tech and Marketing connectors). Never an upload_url or a /mnt/data path.';
 
 const POST_ARGS = { 'input.media[].url': POST_MEDIA_URL, 'input.media_url': POST_MEDIA_URL };
 

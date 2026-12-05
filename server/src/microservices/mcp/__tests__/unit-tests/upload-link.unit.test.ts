@@ -38,9 +38,9 @@ describe('assertLinkUsable', () => {
 });
 
 describe('the answer ChatGPT gets', () => {
-  it('starts with the file in the call, then the person attaching it, and never a record without it', () => {
+  it('sends an attachment as file, a sandbox file as its unchanged bytes, then the person attaching it, and never a record without it', () => {
     expect(HAND_OVER_FILE).toMatch(
-      /^Call uploads_upload_file itself, not through mcp_call_tool, with file set.*ask the user to save the file and attach it in this chat.*Upload page of the Uploads console.*Do not save a post/
+      /^A file the user attached in this chat: call uploads_upload_file itself, not through mcp_call_tool, with file set to that attachment.*A file made in your own sandbox \(a path such as \/mnt\/data\/poster\.png.*send them as file_base64 with file_name, unchanged \(never shrink or re-encode it first\).*uploads_start_chunked_upload.*ask the user to save the file and attach it in this chat.*Upload page of the Uploads console.*Do not save a post/
     );
   });
 });

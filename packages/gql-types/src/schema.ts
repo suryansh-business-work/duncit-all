@@ -69612,6 +69612,8 @@ export type StoredUpload = {
   file_id: Scalars['String']['output'];
   file_name: Scalars['String']['output'];
   folder: Scalars['String']['output'];
+  /** A picture's height in pixels; null for anything else. */
+  height?: Maybe<Scalars['Int']['output']>;
   /** The file's id in the Uploads console (uploadedFile). */
   id: Scalars['ID']['output'];
   mime_type: Scalars['String']['output'];
@@ -69625,6 +69627,8 @@ export type StoredUpload = {
   /** @deprecated Use public_url. */
   url: Scalars['String']['output'];
   visibility: MediaVisibility;
+  /** A picture's width in pixels; null for anything else. */
+  width?: Maybe<Scalars['Int']['output']>;
 };
 
 /** One viewer of a STORY (Bugs 2 & 4). */

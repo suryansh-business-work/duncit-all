@@ -403,6 +403,7 @@ async function processImageForUpload(params: {
   setting: UploadSetting;
   crop?: CropRect | null;
   cropPresetKey?: string | null;
+  keepQuality?: boolean;
 }): Promise<{ fileBytes: Buffer; safeName: string }> {
   let fileBytes = params.fileBytes;
   let safeName = params.safeName;
@@ -419,6 +420,7 @@ async function processImageForUpload(params: {
       crop: params.crop,
       cropPresetKey: params.cropPresetKey,
       forceJpeg,
+      keepQuality: params.keepQuality,
     });
     if (forceJpeg) safeName = safeName.replace(/\.[a-z0-9]{2,5}$/i, '.jpg');
   } catch (err) {
@@ -478,7 +480,8 @@ export async function uploadCapBytes(fileName: string, surface?: string): Promis
  */
 export async function uploadSpooledFileToImagekit(
   // `meta` is the attribution for the media_files record — from the ticket that admitted the upload.
-  opts: Omit<StoreOptions, 'tags'> & { filePath: string; bytes: number; surface?: string }
+  // `keepQuality` stores the picture as it came (no compression or size cap): AI and Uploads console uploads.
+  opts: Omit<StoreOptions, 'tags'> & { filePath: string; bytes: number; surface?: string; keepQuality?: boolean }
 ): Promise<{ uploaded: ImagekitUploadResult; fileName: string; isImage: boolean }> {
   // Classified rather than gated: this route has always accepted whatever a
   // picker handed it, and a file the extension cannot name (a pasted blob) is
@@ -511,6 +514,7 @@ export async function uploadSpooledFileToImagekit(
     safeName,
     mimeType,
     setting,
+    keepQuality: opts.keepQuality,
   });
   safeName = processed.safeName;
   const uploaded = await uploadToImagekit({

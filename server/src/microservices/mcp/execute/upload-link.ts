@@ -13,10 +13,20 @@ import { ToolInputError } from './validate';
 export const UPLOAD_TOOL_NAME = 'uploads_upload_file';
 export const UPLOAD_LINK_TOOL_NAME = 'uploads_create_upload_link';
 
-/** What to do when a file did not come through, in the order that works. */
+/**
+ * What to do when a file did not come through, in the order that works.
+ *
+ * ChatGPT fills a file parameter only with a file the user ATTACHED: a file
+ * made in its own sandbox (/mnt/data/…) reaches the tool as that bare path,
+ * which the server cannot open (every such call in the activity log, 4 Dec
+ * 2026; OpenAI documents file parameters for attachments only). The bytes of
+ * a sandbox file do travel as file_base64, at full size (the 1080×1350
+ * banners of 1 Dec 2026), so that is the way for a generated file.
+ */
 export const HAND_OVER_FILE = [
-  `Call ${UPLOAD_TOOL_NAME} itself, not through mcp_call_tool, with file set to the picture or file from this chat, attached by the user or made here (in ChatGPT its path, such as /mnt/data/poster.png): ChatGPT puts its download_url and file_id in place.`,
-  'If that fails, ask the user to save the file and attach it in this chat, and pass the attachment as file; or to put it up on the Upload page of the Uploads console and give you its public link.',
+  `A file the user attached in this chat: call ${UPLOAD_TOOL_NAME} itself, not through mcp_call_tool, with file set to that attachment; ChatGPT puts its download_url and file_id in place.`,
+  'A file made in your own sandbox (a path such as /mnt/data/poster.png: a picture you generated, edited or cropped there) is not handed over that way: read its bytes there and send them as file_base64 with file_name, unchanged (never shrink or re-encode it first), up to about 10 MB; a bigger one in parts with uploads_start_chunked_upload.',
+  'If neither works, ask the user to save the file and attach it in this chat, and pass the attachment as file; or to put it up on the Upload page of the Uploads console and give you its public link.',
   'Do not save a post or any other record without the file it needs unless the user says so.',
 ].join(' ');
 

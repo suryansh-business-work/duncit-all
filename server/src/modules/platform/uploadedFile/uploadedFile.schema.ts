@@ -227,6 +227,10 @@ export const uploadedFileTypeDefs = /* GraphQL */ `
     folder: String!
     description: String!
     checksum_sha256: String!
+    "A picture's width in pixels; null for anything else."
+    width: Int
+    "A picture's height in pixels; null for anything else."
+    height: Int
     "True when this exact file was already stored there, and that copy is the one returned."
     duplicate: Boolean!
     "Whether Instagram and Facebook publishing can take public_url."

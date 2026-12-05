@@ -295,7 +295,7 @@ UPLOADS_MANAGER, the backfill SUPER_ADMIN).
 | `uploads_uploads_browse` | `uploadsBrowse` | Folders and files under a `path` (default `/`), `store` IMAGEKIT / VPS, `search`, `limit` up to 500. |
 | `uploads_uploaded_files_table` | `uploadedFilesTable` | Paged table; filters store, kind, status, source, surface, folder, uploaded_by, created_at. |
 | `uploads_uploaded_file` | `uploadedFile` | One file: record, AI scan and every event. |
-| `uploads_upload_file` | curated (`tools/uploads/upload-file.tool.ts`) | Put one file up from inside the call: `file` (ChatGPT's file parameter), `file_url` or `file_base64`; `signed_url: true` is deprecated, kept for callers that already send it and refused in ChatGPT. Listed on the gateway itself, because a client passes a file only to a tool it sees directly. `file` must declare `download_url`, `file_id`, `mime_type` and `file_name` and require exactly the first two, or OpenAI does not treat it as a file. Runs `importUploadFromUrl` / `uploadFileContent` / `createUploadLink` as the person. |
+| `uploads_upload_file` | curated (`tools/uploads/upload-file.tool.ts`) | Put one file up from inside the call: `file` (ChatGPT's file parameter), `file_url` or `file_base64`; `signed_url: true` is deprecated, kept for callers that already send it and refused in ChatGPT. Listed on the gateway itself (and on Uploads, Admin, Tech and Marketing), because a client passes a file only to a tool it sees directly. `_meta` carries `openai/fileParams` and the `openai/toolInvocation/invoking` / `invoked` status lines. `file` must declare `download_url`, `file_id`, `mime_type` and `file_name` and require exactly the first two, or OpenAI does not treat it as a file. Runs `importUploadFromUrl` / `uploadFileContent` / `createUploadLink` as the person. |
 | `uploads_start_chunked_upload`, `uploads_upload_file_chunk`, `uploads_complete_chunked_upload`, `uploads_cancel_chunked_upload` | `startChunkedUpload`, … | A file in parts, up to 300 MB in 2 hours. Parts in any order; completing twice answers with the same file. |
 | `uploads_upload_session` | `uploadSession` | Your own link or chunked upload: status, missing parts and, once done, the stored file. |
 | `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; for a person, a script or a coding agent with internet. ChatGPT is refused (`execute/upload-link.ts`). Any signed-in person (like `getImagekitAuth`) for AUTO + PUBLIC; choosing a store or PRIVATE needs the write roles. |
@@ -318,13 +318,17 @@ server.duncit.com, and a chat's own sandbox has no internet (30 Nov and 1 Dec 20
 valid link, no request ever reached nginx, and the second time it asked for the link although the tool
 called it the last resort). So ChatGPT is refused a link, and a file that arrives as a bare path is
 answered with the way it does travel (`HAND_OVER_FILE`). OpenAI documents `file` for files a person
-attached; whether ChatGPT also hands over a picture it made itself is not documented, so the answer ends
-with asking the person to attach it. Connected clients keep the old tool list until the connector is
-refreshed. `storage` is AUTO (ImageKit up
+attached, and ChatGPT does not hand over a file it made in its sandbox: on 4 Dec 2026 it sent
+`"file": "/mnt/data/duncit_carousel/01.jpg"` to the tool directly, and no ChatGPT call has ever carried
+`download_url`. Its sandbox bytes do travel as `file_base64` (the 1080×1350 banners of 1 Dec 2026), so a
+generated file goes that way, or in parts when it is over ~10 MB. Connected clients keep the old tool list
+until the connector is refreshed. `storage` is AUTO (ImageKit up
 to 20 MiB, the VPS above), VPS (always) or IMAGEKIT; `visibility` is PUBLIC or PRIVATE. Every managed
 upload is checked against its real bytes (`upload/fileSignature.ts`), de-duplicated by sha-256 and
 recorded before it is answered (`uploadedFile/uploadedFile.store.ts`), and answers `public_url`, the
-permanent address. `uploadFileContent` and `uploadedFileAccessLink` (a signed link to a private file) are
+permanent address, with `width` / `height` for a picture. A picture is stored as sent (`keepQuality`):
+the Upload Settings' compression and size cap are for the apps' own pickers, so `checksum_sha256` is the
+stored file's; only a format the admin does not allow is still turned into a full-size JPEG. `uploadFileContent` and `uploadedFileAccessLink` (a signed link to a private file) are
 not tools of their own (`denylist.ts`). The gateway and the `uploads`, `admin` and `tech` connector
 instructions carry the same guidance (`UPLOADS_RULE`).
 

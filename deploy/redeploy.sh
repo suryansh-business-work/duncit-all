@@ -30,6 +30,10 @@ docker compose up -d --no-deps redis-queue || true
 docker compose up -d --no-deps reacher || true
 # Duncit Intel's vector index (Qdrant). Its own line for the same reason.
 docker compose up -d --no-deps qdrant || true
+# The WhatsApp gateway on the Baileys engine: started the first time even when the gateway image
+# was not rebuilt this deploy (an image rebuild restarts it below, with open-wa). Optional and
+# stateful, like open-wa, so it never fails the deploy.
+docker compose up -d --no-deps open-wa-baileys || true
 
 ALL_SERVICES=(server admin mweb website partners-website partners-app ads-portal ads-website native crm open-wa whisper finance tech support website-app legal ai products marketing onboarding hr employee status earnwith challenge developers regional-club-admin venues clubs club-admins hosts pods communications logs analytics ecomm-portal ecomm-store lite localization cms-site targets gig-jobs mcp loyalty tests intel uploads workflows agents engagement simulator)
 declare -A PORT_OF=(
@@ -82,6 +86,10 @@ fi
 # One image, two containers: the simulator's browser worker and its video renderer.
 if printf '%s\n' "${to_restart[@]}" | grep -qx simulator; then
   to_restart+=(simulator-render)
+fi
+# One image, two containers: the WhatsApp gateway on whatsapp-web.js and on Baileys.
+if printf '%s\n' "${to_restart[@]}" | grep -qx open-wa; then
+  to_restart+=(open-wa-baileys)
 fi
 echo ">>> Restarting only: ${to_restart[*]}"
 

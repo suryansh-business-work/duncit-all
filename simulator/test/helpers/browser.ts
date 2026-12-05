@@ -112,8 +112,10 @@ export class FakeContext extends EventEmitter {
   readonly exposeBinding = vi.fn(async (name: string, binding: Binding) => {
     this.bindings.set(name, binding);
   });
-  readonly addInitScript = vi.fn(async ({ content }: { content: string }) => {
-    this.scripts.push(content);
+  /** Kept as source, as Playwright sends it: a script's text, or a function with its argument. */
+  readonly addInitScript = vi.fn((script: { content: string } | ((arg: never) => void), arg?: unknown): Promise<void> => {
+    this.scripts.push(typeof script === 'function' ? `(${script.toString()})(${JSON.stringify(arg)})` : script.content);
+    return Promise.resolve();
   });
   readonly route = vi.fn(async (_pattern: string, handler: RouteHandler) => {
     this.onRoute = handler;

@@ -1,7 +1,7 @@
 import type { Browser, BrowserContext, CDPSession, Page, Request, Route } from 'playwright-core';
 import { WorkerError, firstLine } from '../errors.ts';
 import { EgressProxy, type EgressDecision } from '../net/egressProxy.ts';
-import { declinedConsent, declinedConsentScript } from './consent.ts';
+import { declinedConsent, declinedStoredConsent, storeDeclinedConsent } from './consent.ts';
 import { FrameCapture } from './capture.ts';
 import { EventLog, type EventActor, type EventData } from './events.ts';
 import { GUARD_BINDING, GUARD_FLAG, guardSource } from './pageGuard.ts';
@@ -126,7 +126,7 @@ export class BrowserSession {
     context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS);
     const decidedAt = new Date();
     await context.addCookies([declinedConsent(this.spec.start_url, decidedAt)]);
-    await context.addInitScript({ content: declinedConsentScript(this.spec.start_url, decidedAt) });
+    await context.addInitScript(storeDeclinedConsent, declinedStoredConsent(this.spec.start_url, decidedAt));
     await context.exposeBinding(GUARD_BINDING, (_source, payload: unknown) => this.onReport(payload));
     await context.addInitScript({
       content: guardSource({ maskPersonalText: this.spec.privacy.mask_personal_text, selectors: this.spec.privacy.selectors, binding: GUARD_BINDING }),

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { declinedConsent, declinedConsentScript } from '../../src/browser/consent.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { declinedConsent, declinedStoredConsent, storeDeclinedConsent } from '../../src/browser/consent.ts';
 
 /** The applications’ own reader, loaded as it is: it belongs to a package this project does not build. */
 const source = new URL('../../../packages/utils/src/consent.ts', import.meta.url).href;
@@ -28,12 +28,17 @@ describe('declinedConsent', () => {
   });
 });
 
-describe('declinedConsentScript', () => {
+describe('storeDeclinedConsent', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   /** Runs the page script against one page's address and storage, the way the browser would. */
   const runOn = (startUrl: string, pageHost: string, held: Record<string, string> = {}): Record<string, string> => {
     const storage = { ...held };
-    const localStorage = { getItem: (key: string) => storage[key] ?? null, setItem: (key: string, value: string) => (storage[key] = value) };
-    new Function('location', 'localStorage', declinedConsentScript(startUrl, NOW))({ hostname: pageHost }, localStorage);
+    vi.stubGlobal('location', { hostname: pageHost });
+    vi.stubGlobal('localStorage', { getItem: (key: string) => storage[key] ?? null, setItem: (key: string, value: string) => (storage[key] = value) });
+    storeDeclinedConsent(declinedStoredConsent(startUrl, NOW));
     return storage;
   };
 

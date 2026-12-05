@@ -43,18 +43,24 @@ export function declinedConsent(startUrl: string, now: Date): ConsentCookie {
   };
 }
 
+/** The same answer for an application that reads it from localStorage, and the hosts it is for: those the cookie covers. */
+export interface StoredConsent {
+  scope: string;
+  key: string;
+  value: string;
+}
+
+export function declinedStoredConsent(startUrl: string, now: Date): StoredConsent {
+  return { scope: scopeOf(startUrl), key: CONSENT_STORAGE_KEY, value: declinedChoice(now) };
+}
+
 /**
- * The same answer for an application that reads it from localStorage, as a page
- * script that runs before the application's own. It writes only on the hosts the
- * cookie covers and only while nothing is stored, so a choice made during the
- * session stands.
+ * Runs in the page before the application's own scripts (Playwright sends its
+ * source there, so it uses nothing but what a page has). It writes only while
+ * nothing is stored, so a choice made during the session stands.
  */
-export function declinedConsentScript(startUrl: string, now: Date): string {
-  const facts = JSON.stringify({ scope: scopeOf(startUrl), key: CONSENT_STORAGE_KEY, value: declinedChoice(now) });
-  return `(() => {
-  const { scope, key, value } = ${facts};
-  const host = location.hostname;
+export function storeDeclinedConsent({ scope, key, value }: StoredConsent): void {
+  const host = globalThis.location.hostname;
   const covered = scope.startsWith('.') ? host === scope.slice(1) || host.endsWith(scope) : host === scope;
-  if (covered && localStorage.getItem(key) === null) localStorage.setItem(key, value);
-})();`;
+  if (covered && globalThis.localStorage.getItem(key) === null) globalThis.localStorage.setItem(key, value);
 }

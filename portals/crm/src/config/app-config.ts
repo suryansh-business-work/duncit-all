@@ -38,10 +38,14 @@ export const appConfig = {
         { label: 'Community Leads', labelKey: 'shell.nav.communityLeads', to: '/community-leads', icon: 'community' },
         { label: 'Lead Research', labelKey: 'shell.nav.leadResearch', to: '/lead-research', icon: 'personSearch' },
         { label: 'Quality Analytics', labelKey: 'shell.nav.leadQualityAnalytics', to: '/lead-quality/analytics', icon: 'insights' },
+        { label: 'CRM Leads Funnel', labelKey: 'shell.nav.leadsFunnel', to: '/leads-funnel', icon: 'funnel' },
         {
           label: 'Settings', labelKey: 'shell.nav.leadsSettings',
           icon: 'settings',
-          children: [{ label: 'Lead Quality Score', labelKey: 'shell.nav.leadQualityScore', to: '/settings/lead-quality', icon: 'tune' }],
+          children: [
+            { label: 'Lead Quality Score', labelKey: 'shell.nav.leadQualityScore', to: '/settings/lead-quality', icon: 'tune' },
+            { label: 'Lead Stages', labelKey: 'shell.nav.leadStages', to: '/settings/lead-stages', icon: 'timeline' },
+          ],
         },
         {
           label: 'User Leads', labelKey: 'shell.nav.userLeads',

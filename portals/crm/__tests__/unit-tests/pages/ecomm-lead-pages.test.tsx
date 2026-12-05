@@ -26,6 +26,7 @@ import { ecommLead } from '../fixtures/leads';
 const config: CrmOptionGroup = {
   venue_types: [], space_types: [], venue_event_suitability: [], week_days: [], booking_notices: [],
   pricing_models: [], amenities: [], lead_sources: ['Instagram'], venue_lead_statuses: [], host_lead_statuses: ['New'],
+  ecomm_lead_statuses: ['New'], creator_lead_statuses: ['New'], community_lead_statuses: ['New'],
   priorities: ['High', 'Medium'], host_types: [], host_interests: [], audience_sizes: [], frequencies: [],
   revenue_models: [], host_intent_scores: [], services_offered_options: ['Catering'],
   venue_services_offered_options: [], host_services_offered_options: [],
@@ -237,7 +238,7 @@ describe('EcommLeadsPage', () => {
 
   it('still lists leads when the server config has no status or priority lists', async () => {
     renderList([
-      configMock({ ...config, host_lead_statuses: null, priorities: null }),
+      configMock({ ...config, host_lead_statuses: null, ecomm_lead_statuses: null, priorities: null }),
       superCategoriesMock,
       tableMock([lead]),
     ]);

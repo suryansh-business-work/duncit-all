@@ -105,6 +105,8 @@ const ROUTES = [
   '/data/venues/event-suitability',
   '/settings/dynamic-fields',
   '/settings/lead-quality',
+  '/settings/lead-stages',
+  '/leads-funnel',
   '/lead-research',
   '/lead-quality/analytics',
   '/download-app',

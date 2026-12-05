@@ -136,6 +136,9 @@ describe('prospect lead mapping', () => {
 const config = {
   lead_sources: [],
   host_lead_statuses: ['New'],
+  ecomm_lead_statuses: ['New'],
+  creator_lead_statuses: ['New'],
+  community_lead_statuses: ['New'],
   priorities: ['Medium'],
   frequencies: ['Weekly'],
   creator_platforms: ['Instagram'],

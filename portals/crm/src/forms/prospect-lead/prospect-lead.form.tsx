@@ -79,7 +79,7 @@ function sectionsFor(entity: ProspectLeadEntity, config: CrmOptionGroup): Sectio
       render: () => <LeadServicesSection appliesTo={creator ? 'CREATOR' : 'COMMUNITY'} />,
     },
     { titleKey: 'crm.prospectLeads.sectionBranding', paths: BRANDING_PATHS, render: () => <ProspectBrandingSection entity={entity} /> },
-    { titleKey: 'crm.prospectLeads.sectionTracking', paths: TRACKING_PATHS, render: () => <EcommTrackingSection config={config} /> },
+    { titleKey: 'crm.prospectLeads.sectionTracking', paths: TRACKING_PATHS, render: () => <EcommTrackingSection config={config} entity={entity} /> },
   ];
 }
 

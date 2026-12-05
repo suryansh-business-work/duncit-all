@@ -8,7 +8,8 @@ import type { HostLead, VenueLead } from '@/api/crm.types';
 import type { NearbyLeads } from '@/hooks/useNearbyLeads';
 
 // The Assigned To filter lists the CRM team; the table itself is what is under test here.
-vi.mock('@/hooks/useCrmStaffSearch', () => ({
+vi.mock('@/hooks/useCrmStaffSearch', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/useCrmStaffSearch')>()),
   useCrmStaffSearch: () => ({ users: [{ id: 'u-priya', name: 'Priya Sharma', email: '' }], loading: false, error: undefined }),
 }));
 

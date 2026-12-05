@@ -11,7 +11,8 @@ import { renderWithApollo } from '../helpers/renderWithApollo';
 import { englishT } from '../helpers/englishT';
 import { details, qualityVars } from './fixtures';
 
-vi.mock('@/hooks/useCrmStaffSearch', () => ({
+vi.mock('@/hooks/useCrmStaffSearch', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/useCrmStaffSearch')>()),
   useCrmStaffSearch: () => ({ users: [], loading: false, error: undefined }),
 }));
 

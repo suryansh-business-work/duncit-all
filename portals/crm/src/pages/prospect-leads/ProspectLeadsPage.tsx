@@ -14,6 +14,7 @@ import { useSuperCategories } from '../../api/useSuperCategories';
 import { CrmLeadsTable } from '../../components/lead-table';
 import { useLeadsTableFetch } from '../../hooks/useNearbyLeads';
 import { useLeadEditorOrigin } from '../../hooks/useLeadEditorFlow';
+import { leadStatusesOf } from '../../lib/leadKinds';
 import { PROSPECT_KINDS } from './prospectKinds';
 
 const asOptions = (values: string[]) => values.map((value) => ({ label: value, value }));
@@ -34,7 +35,7 @@ export default function ProspectLeadsPage({ entity }: Readonly<{ entity: Prospec
   const [deleteLead, { loading: deleting }] = useMutation<{ [key: string]: boolean }, { id: string }>(kind.docs.remove);
 
   const { fetchRows, nearby } = useLeadsTableFetch<ProspectLead>(kind.docs.table, kind.docs.tableKey);
-  const statusOptions = useMemo(() => asOptions(config.host_lead_statuses ?? []), [config]);
+  const statusOptions = useMemo(() => asOptions(leadStatusesOf(config, entity)), [config, entity]);
   const priorityOptions = useMemo(() => asOptions(config.priorities ?? []), [config]);
   const superCategoryOptions = useMemo(
     () => superCategories.map((c) => ({ label: c.name, value: c.id })),

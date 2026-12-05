@@ -1888,6 +1888,9 @@ copies are numbered the five-step way by the server, and resume the same way.
 | `categoryIconLookup` | `(icons) => (category) => string` | A tile's admin icon: its own level's, else its parent category's, else `''`. |
 | `categoryIconOwner` | `(icons) => (category) => string` | Which level's id that icon belongs to (own, else parent, else `''`), so the tile's dark-mode / on-accent icon is read from the same level. |
 | `POD_TITLE_MIN` / `POD_TITLE_MAX` / `POD_DESCRIPTION_MIN` | `number` | A pod title's length limits and the shortest description, trimmed. Both apps' schemas and their always-visible counters read them. |
+| `categoryTileIcon` | `(icons, darkOf) => (category, onAccent) => string` | The icon a picker tile draws: the dark-mode / on-accent icon of the level its icon belongs to (`darkOf` is each app's `useCategoryDarkIcons().of`), else the admin icon. |
+| `createPodInitialPick` | `(rows, selectedKey) => { superId, categoryId }` | Where the category picker opens: a resumed draft's Super and Category, else nothing narrowed. |
+| `StepGate` / `STEP_GATE_OPEN` / `stepGateAfter` / `stepGateCount` / `earliestErrorStep` | gate rules | Next's gate on the Create Pod steps: a refused Next blocks its step and bumps `signal` (re-show, re-nudge), the notice counts that step's failing fields, a refused publish opens the earliest errored step. Each app's `useStepGate` keeps only its state and how it shows the first error. |
 | `moneyExtrasFilled` / `detailsExtrasFilled` | `(values) => boolean` | Whether a step's folded More options opens on arrival (an extra is already set). |
 | `MONEY_EXTRA_FIELDS` / `DETAILS_EXTRA_FIELDS` + `anyFieldFailed` | `(errors, fields) => boolean` | Holds a More options open while one of its fields has a validation error. |
 

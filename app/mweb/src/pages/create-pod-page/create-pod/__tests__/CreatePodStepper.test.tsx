@@ -536,5 +536,21 @@ describe('CreatePodStepper', () => {
       await screen.findByText('WhereWhenStep');
       expect(screen.getByTestId('create-pod-step-transition')).toHaveAttribute('data-direction', 'forward');
     });
+
+    it('says why a paid Create Pod is held and takes the host back to Money', async () => {
+      // No earnings projection has come back, so the price is not yet shown to cover the costs.
+      const { onPublish } = setup({
+        initialStep: 3,
+        initialValues: validVirtual({ pod_type: 'PAID', pod_amount: 500, free_reason: '', free_accepted: false }),
+      });
+      expect(screen.getByTestId('create-pod-publish-blocked')).toHaveTextContent(fallbackT('mweb.createPod.publishBlocked'));
+      expect(screen.getByRole('button', { name: 'Create Pod' })).toBeDisabled();
+      fireEvent.click(
+        screen.getByRole('button', { name: fallbackT('mweb.createPod.stepGoBack', { vars: { step: STEP_TITLES[2] } }) }),
+      );
+      expect(await screen.findByText('MoneyStep ticket only')).toBeInTheDocument();
+      expect(screen.queryByTestId('create-pod-publish-blocked')).not.toBeInTheDocument();
+      expect(onPublish).not.toHaveBeenCalled();
+    });
   });
 });

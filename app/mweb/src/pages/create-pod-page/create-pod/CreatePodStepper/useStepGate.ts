@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FieldErrors } from 'react-hook-form';
-import { clampCreatePodStep } from '@duncit/utils';
+import { STEP_GATE_OPEN, clampCreatePodStep, earliestErrorStep, stepGateAfter, stepGateCount } from '@duncit/utils';
 import { stepFieldsFor, stepForField } from '../create-pod.form';
 import type { CreatePodForm, CreatePodFormValues } from '../create-pod.types';
 
@@ -24,55 +24,50 @@ export function showFirstError(root: ParentNode = document): boolean {
   return true;
 }
 
+const stepOf = (field: string) => stepForField(field as keyof CreatePodFormValues);
+
 /** The earliest step holding one of `errors` — where a refused publish sends the host. */
-export const firstStepWithError = (errors: FieldErrors<CreatePodFormValues>, fallback: number): number => {
-  const steps = Object.keys(errors).map((field) => stepForField(field as keyof CreatePodFormValues));
-  return steps.length > 0 ? Math.min(...steps) : fallback;
-};
+export const firstStepWithError = (errors: FieldErrors<CreatePodFormValues>, fallback: number): number =>
+  earliestErrorStep(Object.keys(errors), stepOf, fallback);
 
 /**
- * Next's gate. A step whose fields fail does not just stay put: the footer
- * says how many details need attention (counting down live as each is fixed),
- * the first one scrolls into view and takes focus, and pressing Next again
- * nudges the notice. A publish refused by a field on an earlier step (a stale
- * draft) opens that step the same way. Native twin: useStepGate.
+ * Next's gate (rules in @duncit/utils, shared with native). A refused step
+ * stays put with a notice counting the details left; after the paint that
+ * draws the errors, the first one scrolls into view and takes focus; each
+ * refusal re-signals so pressing Next again nudges the notice.
  */
 export function useStepGate(form: CreatePodForm, step: number, goTo: (target: number) => void) {
-  const [blockedStep, setBlockedStep] = useState<number | null>(null);
-  const [signal, setSignal] = useState(0);
+  const [gate, setGate] = useState(STEP_GATE_OPEN);
   const fields = stepFieldsFor(step, form.getValues());
   // Read on every render: React Hook Form only hands this component new errors
   // once it has read them, so the count follows each error as it is fixed.
   const { errors } = form.formState;
-  const count = blockedStep === step ? fields.filter((field) => errors[field]).length : 0;
+  const count = stepGateCount(gate, step, fields, (field) => Boolean(errors[field as keyof CreatePodFormValues]));
 
   useEffect(() => {
-    if (signal === 0) return undefined;
-    // After the paint that draws the new errors.
+    if (gate.signal === 0) return undefined;
     const frame = requestAnimationFrame(() => showFirstError());
     return () => cancelAnimationFrame(frame);
-  }, [signal]);
+  }, [gate.signal]);
 
-  const block = (target: number) => {
-    setBlockedStep(target);
-    setSignal((value) => value + 1);
-  };
+  /** A refused Next on this step, or a refused publish opening the step that failed. */
+  const refuse = (target: number) => setGate((now) => stepGateAfter(now, false, target));
 
   const next = async () => {
-    if (await form.trigger(fields)) {
-      setBlockedStep(null);
-      goTo(clampCreatePodStep(step + 1));
+    if (!(await form.trigger(fields))) {
+      refuse(step);
       return;
     }
-    block(step);
+    setGate((now) => stepGateAfter(now, true, step));
+    goTo(clampCreatePodStep(step + 1));
   };
 
   /** handleSubmit's invalid callback: open the step that holds the first error. */
   const onInvalid = (invalid: FieldErrors<CreatePodFormValues>) => {
     const target = firstStepWithError(invalid, step);
     goTo(target);
-    block(target);
+    refuse(target);
   };
 
-  return { next, onInvalid, count, signal, show: () => showFirstError() };
+  return { next, onInvalid, count, signal: gate.signal, show: () => showFirstError() };
 }

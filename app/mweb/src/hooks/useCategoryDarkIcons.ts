@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTheme } from '@mui/material';
+import { categoryTileIcon, type CreatePodCategoryIconSource } from '@duncit/utils';
 
 /**
  * Its own document, with errors ignored: a server older than the dark-mode
@@ -52,4 +53,11 @@ export function useCategoryDarkIcons(): CategoryDarkIcons {
       all: (onAccent = false) => (dark || onAccent ? allDark : undefined),
     };
   }, [data, dark]);
+}
+
+/** A category picker tile's icon: this app's dark-mode / on-accent icon of the
+ * level the icon belongs to, else the admin icon (rules: categoryTileIcon). */
+export function useCategoryTileIcon(icons: readonly CreatePodCategoryIconSource[]) {
+  const { of } = useCategoryDarkIcons();
+  return useMemo(() => categoryTileIcon(icons, of), [icons, of]);
 }

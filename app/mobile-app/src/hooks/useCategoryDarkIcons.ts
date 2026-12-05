@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { categoryTileIcon, type CreatePodCategoryIconSource } from '@duncit/utils';
 
 import { useEffectiveScheme } from '@/hooks/useEffectiveScheme';
 import { useCategoryDarkIconsStore } from '@/stores/category-dark-icons.store';
@@ -38,4 +39,11 @@ export function useCategoryDarkIcons(): CategoryDarkIcons {
       all: (onAccent = false) => (dark || onAccent ? allDark : undefined),
     };
   }, [data, dark]);
+}
+
+/** A category picker tile's icon: this app's dark-mode / on-accent icon of the
+ * level the icon belongs to, else the admin icon (rules: categoryTileIcon). */
+export function useCategoryTileIcon(icons: readonly CreatePodCategoryIconSource[]) {
+  const { of } = useCategoryDarkIcons();
+  return useMemo(() => categoryTileIcon(icons, of), [icons, of]);
 }

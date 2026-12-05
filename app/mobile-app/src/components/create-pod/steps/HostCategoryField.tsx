@@ -1,16 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
-import {
-  categoryIconLookup,
-  categoryIconOwner,
-  clubCountsByCategory,
-  createPodCategoryLevels,
-  superCategoryIdOf,
-} from '@duncit/utils';
+import { clubCountsByCategory, createPodCategoryLevels, createPodInitialPick } from '@duncit/utils';
 
 import { FieldLabel, FieldErrorText } from '@/components/Field';
 import { ScrollRail } from '@/components/ScrollRail';
-import { useCategoryDarkIcons } from '@/hooks/useCategoryDarkIcons';
+import { useCategoryTileIcon } from '@/hooks/useCategoryDarkIcons';
 import { useTranslation } from '@/hooks/useTranslation';
 import { hostCategoryKeyOf } from '../create-pod.form';
 import type {
@@ -52,22 +46,12 @@ export function HostCategoryField({
   const selectedKey = watch('host_category_key');
   const locationId = watch('location_id');
   const podMode = watch('pod_mode');
-  const iconOf = useMemo(() => categoryIconLookup(categoryIcons), [categoryIcons]);
-  const ownerOf = useMemo(() => categoryIconOwner(categoryIcons), [categoryIcons]);
-  // Admin › Categories' dark-mode icons: drawn in dark mode, and on a picked
-  // chip's accent fill in either mode, as on Home.
-  const darkIcons = useCategoryDarkIcons();
+  const tileIcon = useCategoryTileIcon(categoryIcons);
   const counts = useMemo(
     () => clubCountsByCategory(clubs, hostCategories, { locationId, podMode }),
     [clubs, hostCategories, locationId, podMode],
   );
-  const [pick, setPick] = useState(() => {
-    const selected = hostCategories.find((category) => hostCategoryKeyOf(category) === selectedKey);
-    return {
-      superId: selected ? superCategoryIdOf(selected) : '',
-      categoryId: selected?.category_id ?? '',
-    };
-  });
+  const [pick, setPick] = useState(() => createPodInitialPick(hostCategories, selectedKey));
   const levels = createPodCategoryLevels(hostCategories, pick);
   const error = formState.errors.host_category_key?.message;
 
@@ -116,7 +100,7 @@ export function HostCategoryField({
                   <CategoryTile
                     key={key}
                     category={category}
-                    icon={darkIcons.of(ownerOf(category), selected) ?? iconOf(category)}
+                    icon={tileIcon(category, selected)}
                     selected={selected}
                     clubCount={counts.get(key) ?? 0}
                     testID={`create-pod-category-${key}`}

@@ -7,20 +7,26 @@ import { describe, expect, it } from 'vitest';
 import {
   DETAILS_EXTRA_FIELDS,
   MONEY_EXTRA_FIELDS,
+  STEP_GATE_OPEN,
   anyFieldFailed,
   categoriesForGroup,
   categoriesForSuper,
   categoryIconLookup,
   categoryIconOwner,
   categoryTileGroup,
+  categoryTileIcon,
   categoryTileName,
   createPodCatalogRows,
   createPodCategoryLevels,
   createPodGrantedRows,
   createPodGroupOptions,
+  createPodInitialPick,
   createPodSuperOptions,
   detailsExtrasFilled,
+  earliestErrorStep,
   moneyExtrasFilled,
+  stepGateAfter,
+  stepGateCount,
 } from '../src/create-pod-fields';
 
 const badminton = { super_category_id: 'you', category_id: 'sports', sub_category_id: 'bad', super_category_name: 'For You', category_name: 'Sports', sub_category_name: 'Badminton' };
@@ -79,6 +85,34 @@ describe('category tiles', () => {
     // A category-level grant with a blank icon, and a row with no ids, draw none.
     expect(ownerOf(ball)).toBe('');
     expect(ownerOf(bare)).toBe('');
+  });
+
+  it("opens the picker on a resumed draft's Super and Category, else narrows nothing", () => {
+    const rows = [badminton, ball, grooming];
+    expect(createPodInitialPick(rows, 'pet|dog')).toEqual({ superId: 'pet', categoryId: 'groom' });
+    expect(createPodInitialPick(rows, 'you|bad')).toEqual({ superId: 'you', categoryId: 'sports' });
+    // No grant picked yet, or a stale key from an old draft.
+    expect(createPodInitialPick(rows, '')).toEqual({ superId: '', categoryId: '' });
+    expect(createPodInitialPick(rows, 'gone|gone')).toEqual({ superId: '', categoryId: '' });
+  });
+
+  it("draws the dark icon of the icon's own level when there is one, else the admin icon", () => {
+    const dark = new Map([['groom', 'https://cdn/grooming-dark.png']]);
+    // Like useCategoryDarkIcons().of in light mode: a dark icon only on the accent fill.
+    const darkOf = (id: string, onAccent = false) => (onAccent ? dark.get(id) : undefined);
+    const tileIcon = categoryTileIcon(
+      [
+        { id: 'bad', icon: 'https://cdn/badminton.png' },
+        { id: 'groom', icon: 'https://cdn/grooming.png' },
+      ],
+      darkOf,
+    );
+    // A sub with no icon draws its parent's, so the parent's dark icon is the one used.
+    expect(tileIcon(grooming, true)).toBe('https://cdn/grooming-dark.png');
+    expect(tileIcon(grooming, false)).toBe('https://cdn/grooming.png');
+    // No dark icon for that level: the admin icon stays, picked or not.
+    expect(tileIcon(badminton, true)).toBe('https://cdn/badminton.png');
+    expect(tileIcon(bare, true)).toBe('');
   });
 });
 
@@ -204,5 +238,35 @@ describe('More options', () => {
     expect(anyFieldFailed({ pod_title: { message: 'Required' } }, MONEY_EXTRA_FIELDS)).toBe(false);
     expect(anyFieldFailed({ reel_url: { message: 'Not a video' } }, DETAILS_EXTRA_FIELDS)).toBe(true);
     expect(anyFieldFailed({}, DETAILS_EXTRA_FIELDS)).toBe(false);
+  });
+});
+
+describe("Next's gate", () => {
+  const STEP_OF: Record<string, number> = { host_category_key: 0, pod_title: 0, venue_id: 1, pod_price: 2 };
+  const stepOf = (field: string) => STEP_OF[field] ?? 3;
+
+  it('blocks the refused step and counts every refusal, then clears on a pass without losing the count', () => {
+    const once = stepGateAfter(STEP_GATE_OPEN, false, 1);
+    expect(once).toEqual({ blockedStep: 1, signal: 1 });
+    // Pressing Next again on the same step re-signals (re-show, re-nudge).
+    const twice = stepGateAfter(once, false, 1);
+    expect(twice).toEqual({ blockedStep: 1, signal: 2 });
+    expect(stepGateAfter(twice, true, 1)).toEqual({ blockedStep: null, signal: 2 });
+    // The open gate is never mutated.
+    expect(STEP_GATE_OPEN).toEqual({ blockedStep: null, signal: 0 });
+  });
+
+  it('counts the failing fields only while that step is the blocked one', () => {
+    const gate = stepGateAfter(STEP_GATE_OPEN, false, 0);
+    const fails = (field: string) => field !== 'pod_title';
+    expect(stepGateCount(gate, 0, ['host_category_key', 'pod_title', 'club_id'], fails)).toBe(2);
+    expect(stepGateCount(gate, 1, ['venue_id'], fails)).toBe(0);
+    expect(stepGateCount(STEP_GATE_OPEN, 0, ['host_category_key'], fails)).toBe(0);
+  });
+
+  it('opens the earliest step holding a failed field, else the fallback', () => {
+    expect(earliestErrorStep(['pod_price', 'venue_id'], stepOf, 3)).toBe(1);
+    expect(earliestErrorStep(['pod_title', 'pod_price'], stepOf, 3)).toBe(0);
+    expect(earliestErrorStep([], stepOf, 2)).toBe(2);
   });
 });

@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Box, FormHelperText, Stack, Typography } from '@mui/material';
-import { categoryIconLookup, categoryIconOwner, clubCountsByCategory, createPodCategoryLevels, superCategoryIdOf } from '@duncit/utils';
+import { clubCountsByCategory, createPodCategoryLevels, createPodInitialPick } from '@duncit/utils';
 import { requiredLabel } from '../../../../forms/components/requiredLabel';
 import { hostCategoryKeyOf } from '../create-pod.form';
 import { useTranslation } from '../../../../i18n/useTranslation';
-import { useCategoryDarkIcons } from '../../../../hooks/useCategoryDarkIcons';
+import { useCategoryTileIcon } from '../../../../hooks/useCategoryDarkIcons';
 import type { CreatePodCategoryIcon, CreatePodClub, CreatePodForm, CreatePodHostCategory } from '../create-pod.types';
 import CategoryChipRow from './CategoryChipRow';
 import CategorySuperFilter from './CategorySuperFilter';
@@ -38,16 +38,9 @@ export default function HostCategoryField({ form, hostCategories, categoryIcons 
   const selectedKey = watch('host_category_key');
   const locationId = watch('location_id');
   const podMode = watch('pod_mode');
-  const iconOf = useMemo(() => categoryIconLookup(categoryIcons), [categoryIcons]);
-  const ownerOf = useMemo(() => categoryIconOwner(categoryIcons), [categoryIcons]);
-  // Admin › Categories' dark-mode icons: drawn in dark mode, and on a picked
-  // chip's accent fill in either mode, as on Home.
-  const darkIcons = useCategoryDarkIcons();
+  const tileIcon = useCategoryTileIcon(categoryIcons);
   const counts = useMemo(() => clubCountsByCategory(clubs, hostCategories, { locationId, podMode }), [clubs, hostCategories, locationId, podMode]);
-  const [pick, setPick] = useState(() => {
-    const selected = hostCategories.find((category) => hostCategoryKeyOf(category) === selectedKey);
-    return { superId: selected ? superCategoryIdOf(selected) : '', categoryId: selected?.category_id ?? '' };
-  });
+  const [pick, setPick] = useState(() => createPodInitialPick(hostCategories, selectedKey));
   const levels = createPodCategoryLevels(hostCategories, pick);
 
   const pickCategory = (key: string) => {
@@ -92,7 +85,7 @@ export default function HostCategoryField({ form, hostCategories, categoryIcons 
                 <CategoryTile
                   key={key}
                   category={category}
-                  icon={darkIcons.of(ownerOf(category), selected) ?? iconOf(category)}
+                  icon={tileIcon(category, selected)}
                   selected={selected}
                   clubCount={counts.get(key) ?? 0}
                   testId={`create-pod-category-${key}`}

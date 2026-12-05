@@ -129,6 +129,6 @@ describe('LinkAccountDialog', () => {
     expect(screen.getByText(/enter this code:/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Get a new code' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Scan the QR code instead' }));
-    expect(screen.queryByTestId('agents-wa-pairing-form')).toBeNull();
+    expect(screen.queryByTestId('wa-pairing-form')).toBeNull();
   });
 });

@@ -1,6 +1,7 @@
 export { default as RhfTextField, type RhfTextFieldProps } from './RhfTextField';
 export { default as RhfSwitch, type RhfSwitchProps } from './RhfSwitch';
 export { RowRangeForm, SelectRowsDialog, type RowRangeFormProps, type RowRangeTranslate, type SelectRowsDialogProps } from './row-range';
+export { WaPairingForm, type WaPairingFormProps, type WaPairingFormValues } from './wa-pairing';
 export { default as RhfSelect, type RhfSelectOption, type RhfSelectProps } from './RhfSelect';
 export {
   default as PackagingFields,

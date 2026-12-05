@@ -1512,7 +1512,7 @@ falls back). `toCrmAppChannelsForm(settings)` opens the form on the stored ones.
 
 CRM › Tools › WhatsApp Lead Generator, in the portal and the app: `makeWaPairingSchema(t)` takes the number
 of the phone to link, with its country code, and gives back its digits. Spaces, dashes, brackets and the
-leading + are optional. The Agents portal's OpenWA › Numbers links a bot number with the same rule.
+leading + are optional. The Agents portal's OpenWA › Numbers links a bot number with the same rule. Both portals draw it with `<WaPairingForm t submitting error hasCode onSubmit />` from `@duncit/forms` (labels from `crmWaGen.accounts.*`); the Duncit CRM app renders the same schema in Tamagui.
 
 ### An AiSensy number — `aisensy-number`
 

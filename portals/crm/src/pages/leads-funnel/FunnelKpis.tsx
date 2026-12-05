@@ -34,7 +34,7 @@ const tilesOf = (t: Translate, totals: FunnelTotals): Tile[] => {
 };
 
 /** What a tile's number means, on hover and on keyboard focus (WCAG 1.4.13). */
-function TileHint({ text }: Readonly<{ text: string }>) {
+export function TileHint({ text }: Readonly<{ text: string }>) {
   return (
     <Tooltip title={text}>
       <DuncitIconButton size="small" aria-label={text} sx={{ color: 'text.secondary', p: 0.25 }}>

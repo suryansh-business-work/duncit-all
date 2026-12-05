@@ -106,6 +106,7 @@ const ROUTES = [
   '/settings/dynamic-fields',
   '/settings/lead-quality',
   '/settings/lead-stages',
+  '/leads-dashboard',
   '/leads-funnel',
   '/lead-research',
   '/lead-quality/analytics',

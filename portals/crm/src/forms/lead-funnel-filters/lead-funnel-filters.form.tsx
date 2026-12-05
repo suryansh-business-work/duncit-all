@@ -23,7 +23,7 @@ const anyOption = (testId: string) => ({
  * sent until Apply, so typing a city or picking dates does not reload the
  * funnel on every keystroke; Clear filters goes back to every lead at once.
  */
-export default function LeadFunnelFiltersForm({ value, leadSources, assignees, onApply }: Readonly<LeadFunnelFiltersFormProps>) {
+export default function LeadFunnelFiltersForm({ value, leadSources, assignees, priorities, onApply }: Readonly<LeadFunnelFiltersFormProps>) {
   const { t } = useTranslation();
   const schema = useMemo(() => leadFunnelFiltersSchema(t), [t]);
   const methods = useForm<LeadFunnelFilterValues>({ resolver: zodResolver(schema), mode: 'onChange', defaultValues: value });
@@ -41,7 +41,7 @@ export default function LeadFunnelFiltersForm({ value, leadSources, assignees, o
           sx={{
             display: 'grid',
             gap: 1.5,
-            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(5, minmax(0, 1fr))' },
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: `repeat(${priorities ? 6 : 5}, minmax(0, 1fr))` },
           }}
         >
           <DateField name="from" label={t('crmFunnel.funnel.filters.from')} />
@@ -69,6 +69,16 @@ export default function LeadFunnelFiltersForm({ value, leadSources, assignees, o
               </MenuItem>
             ))}
           </FormField>
+          {priorities && (
+            <FormField name="priority" select size="small" label={t('crmLeadsDash.filters.priority')} slotProps={anyOption('funnel-filter-priority')}>
+              <MenuItem value="">{t('crmLeadsDash.filters.anyPriority')}</MenuItem>
+              {priorities.map((priority) => (
+                <MenuItem key={priority} value={priority}>
+                  {priority}
+                </MenuItem>
+              ))}
+            </FormField>
+          )}
         </Box>
         <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end', flexWrap: 'wrap' }}>
           <DuncitButton variant="text" startIcon={<FilterAltOffIcon />} onClick={clear} data-testid="funnel-filters-clear">

@@ -15,8 +15,8 @@ describe('toFunnelInput', () => {
     expect(toFunnelInput(EMPTY_FUNNEL_FILTERS, ALL_TYPES)).toEqual({});
   });
 
-  it('sends the lead type, dates as calendar days, and only the filters that are set', () => {
-    const filters = { from: new Date(2026, 10, 1, 23, 30), to: new Date(2026, 10, 30), lead_source: 'Referral', city: '  Pune  ', assigned_user_id: 'u-1' };
+  it('sends the lead type, dates as calendar days, and only the filters that are set (never the dashboard-only priority)', () => {
+    const filters = { from: new Date(2026, 10, 1, 23, 30), to: new Date(2026, 10, 30), lead_source: 'Referral', city: '  Pune  ', assigned_user_id: 'u-1', priority: 'High' };
     expect(toFunnelInput(filters, 'ECOMM_LEAD')).toEqual({
       entity_type: 'ECOMM_LEAD',
       from: '2026-11-01',

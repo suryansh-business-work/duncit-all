@@ -11,9 +11,9 @@ export const ALL_TYPES = 'ALL';
 export type FunnelTab = typeof ALL_TYPES | CrmLeadEntityType;
 
 /** All lead types, then one tab per type; the URL's ?selectedtab= names it. */
-export const funnelTabs = (t: Translate): DuncitTabItem<FunnelTab>[] => [
-  { value: ALL_TYPES, label: t('crmFunnel.common.allTypes'), testId: `funnel-tab-${ALL_TYPES}` },
-  ...LEAD_KINDS.map((type) => ({ value: type, label: t(LEAD_KIND_LABEL_KEY[type]), testId: `funnel-tab-${type}` })),
+export const funnelTabs = (t: Translate, testPrefix = 'funnel'): DuncitTabItem<FunnelTab>[] => [
+  { value: ALL_TYPES, label: t('crmFunnel.common.allTypes'), testId: `${testPrefix}-tab-${ALL_TYPES}` },
+  ...LEAD_KINDS.map((type) => ({ value: type, label: t(LEAD_KIND_LABEL_KEY[type]), testId: `${testPrefix}-tab-${type}` })),
 ];
 
 /** What crmLeadFunnel and crmLeadFunnelInsights are asked for: only the filters that are set, dates as yyyy-MM-dd. */

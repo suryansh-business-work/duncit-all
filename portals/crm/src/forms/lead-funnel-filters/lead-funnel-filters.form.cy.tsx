@@ -24,13 +24,14 @@ vi.mock('@mui/x-date-pickers/DatePicker', () => ({
   ),
 }));
 
-const setup = (value = EMPTY_FUNNEL_FILTERS) => {
+const setup = (value = EMPTY_FUNNEL_FILTERS, priorities?: string[]) => {
   const onApply = vi.fn();
   render(
     <LeadFunnelFiltersForm
       value={value}
       leadSources={['Instagram', 'Referral']}
       assignees={[{ id: 'u-asha', label: 'Asha' }]}
+      priorities={priorities}
       onApply={onApply}
     />,
   );
@@ -52,7 +53,23 @@ describe('LeadFunnelFiltersForm', () => {
       lead_source: 'Referral',
       city: 'Lucknow',
       assigned_user_id: '',
+      priority: '',
     });
+  });
+
+  it('offers no priority filter on the funnel', () => {
+    setup();
+    expect(screen.queryByTestId('funnel-filter-priority')).not.toBeInTheDocument();
+  });
+
+  it('offers the priorities it is given on the dashboard, any priority first, and applies the one picked', async () => {
+    const onApply = setup(EMPTY_FUNNEL_FILTERS, ['Low', 'Medium', 'High']);
+    expect(screen.getByRole('combobox', { name: 'Priority' })).toHaveTextContent('Any priority');
+    fireEvent.change(screen.getByTestId('funnel-filter-priority'), { target: { value: 'High' } });
+    fireEvent.click(screen.getByTestId('funnel-filters-apply'));
+
+    await waitFor(() => expect(onApply).toHaveBeenCalledTimes(1));
+    expect(onApply).toHaveBeenCalledWith(expect.objectContaining({ priority: 'High' }));
   });
 
   it('refuses a window that ends before it starts, and says why under the end date', async () => {

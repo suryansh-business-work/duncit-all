@@ -19,6 +19,7 @@ import LeadQualitySettingsPage from './pages/lead-quality-settings';
 import LeadResearchPage from './pages/lead-research';
 import LeadQualityAnalyticsPage from './pages/lead-quality-analytics';
 import LeadsFunnelPage from './pages/leads-funnel';
+import LeadsDashboardPage from './pages/leads-dashboard';
 import LeadStagesSettingsPage from './pages/lead-stages-settings';
 import CallPromptsPage from './pages/call-prompts';
 import EmailTemplatesPage from './pages/email-templates';
@@ -101,6 +102,7 @@ export default function App() {
       <Route path="/settings/dynamic-fields" element={authed(<ManageDynamicFieldsPage />)} />
       <Route path="/settings/lead-quality" element={authed(<LeadQualitySettingsPage />)} />
       <Route path="/settings/lead-stages" element={authed(<LeadStagesSettingsPage />)} />
+      <Route path="/leads-dashboard" element={authed(<LeadsDashboardPage />)} />
       <Route path="/leads-funnel" element={authed(<LeadsFunnelPage />)} />
       <Route path="/lead-research" element={authed(<LeadResearchPage />)} />
       <Route path="/lead-quality/analytics" element={authed(<LeadQualityAnalyticsPage />)} />

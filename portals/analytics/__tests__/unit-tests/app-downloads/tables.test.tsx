@@ -21,7 +21,8 @@ const withApollo = (ui: ReactElement, mocks: MockedResponse[]) =>
   );
 const headers = (root: HTMLElement) => [...byTestId('table-headers', root).querySelectorAll('span')].map((s) => s.textContent);
 const rowsIn = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>('[data-testid="table-row"]')];
-const cell = (row: HTMLElement, field: string) => byTestId(`cell-${field}`, row).textContent;
+/** A column's own cell: `:scope >` so the column named `value` is never confused with a cell's inner `cell-value`. */
+const cell = (row: HTMLElement, field: string) => row.querySelector(`:scope > [data-testid="cell-${field}"]`)?.textContent;
 
 describe('SummaryTable', () => {
   const summaryMock = (platform: DownloadPlatform | null, periods: PeriodFixture[], lifetime: PeriodFixture): MockedResponse => ({

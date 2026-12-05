@@ -20,8 +20,14 @@ export function fill(key: string, vars: Readonly<Record<string, string | number>
   return Object.entries(vars).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), template);
 }
 
-/** The words before a sentence's first placeholder — for sentences that carry a formatted date. */
-export const lead = (key: string): string => (AD[key] ?? '').split('{')[0];
+/**
+ * The longest run of fixed words in a sentence — for sentences that carry a formatted date or count.
+ * Never empty for a known key, so `not.toContain(lead(...))` cannot pass or fail on an empty string.
+ */
+export const lead = (key: string): string =>
+  (AD[key] ?? '')
+    .split(/\{[^}]*\}/)
+    .reduce((longest, part) => (part.trim().length > longest.trim().length ? part : longest), '');
 
 /** One store's official figure, every field the page selects. */
 export const storeFigure = (over: Partial<StoreDownloadFigure> = {}): StoreDownloadFigure => ({

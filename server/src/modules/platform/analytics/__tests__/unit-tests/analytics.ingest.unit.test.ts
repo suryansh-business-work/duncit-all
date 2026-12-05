@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
 import { AppEventModel } from '../../appEvent.model';
 import { AppSessionModel } from '../../appSession.model';
+import { AppInstallModel } from '../../appDownloads/appInstall.model';
 import { eventDocument, eventTime, ingestProductEvents } from '../../analytics.ingest';
 import { redactText, safeProperties } from '../../analytics.privacy';
 import type { ProductEventDTO } from '../../analytics.validator';
@@ -124,6 +125,7 @@ describe('ingestProductEvents', () => {
       .spyOn(AppEventModel, 'bulkWrite')
       .mockResolvedValue({ upsertedIds: { 1: new Types.ObjectId() } } as never);
     const sessions = jest.spyOn(AppSessionModel, 'bulkWrite').mockResolvedValue({} as never);
+    const installs = jest.spyOn(AppInstallModel, 'bulkWrite').mockResolvedValue({} as never);
     const result = await ingestProductEvents({
       events: [dto({ client_event_id: 'already-stored' }), dto({ client_event_id: 'fresh', session_id: 's9' })],
       user_id: null,
@@ -135,6 +137,9 @@ describe('ingestProductEvents', () => {
     expect(ops[0].updateOne).toMatchObject({ filter: { device_id: 'd1', client_event_id: 'already-stored' }, upsert: true });
     const rolled = sessions.mock.calls[0][0] as Array<{ updateOne: { filter: { session_id: string } } }>;
     expect(rolled.map((op) => op.updateOne.filter.session_id)).toEqual(['s9']);
+    // The new session's phone is noted as an install for App Downloads, keyed by its device.
+    const noted = installs.mock.calls[0][0] as Array<{ updateOne: { filter: { device_id: string }; upsert: boolean } }>;
+    expect(noted.map((op) => op.updateOne)).toEqual([expect.objectContaining({ filter: { device_id: 'd1' }, upsert: true })]);
   });
 
   it('stores the network type only when the caller says the Network Metadata switch is on', async () => {

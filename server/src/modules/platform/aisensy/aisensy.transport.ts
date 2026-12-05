@@ -1,5 +1,6 @@
 import { logs } from '@observability/log';
 import { describeFetchFailure } from '@utils/outboundFetch';
+import { redactValue } from './aisensy.redact';
 
 /**
  * The transport half of the server's WhatsApp gateway: HTTP, retries, timeouts
@@ -22,24 +23,20 @@ const TIMEOUT_MS = 15_000;
 /** How every "every attempt threw" failure opens — `whatsapp.retry` matches on it. */
 export const UNREACHABLE_PREFIX = 'Could not reach AiSensy';
 
-/** Fields never written to a log line. AiSensy carries its key in the BODY. */
-const SECRET_KEYS = new Set(['apikey', 'api_key', 'authorization', 'token', 'password']);
-
 export interface JsonResponse {
   status: number;
   ok: boolean;
   data: Record<string, any>;
 }
 
-/** A copy of `value` with every secret replaced, however deeply it is nested. */
+/**
+ * A copy of `value` with every secret replaced and every phone number masked,
+ * however deeply it is nested. AiSensy carries its key in the BODY, so the body
+ * is redacted rather than a header allow-list. The rule is the shared one in
+ * `aisensy.redact.ts`, which the API and webhook logs use too.
+ */
 export function redact(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(redact);
-  if (!value || typeof value !== 'object') return value;
-  const out: Record<string, unknown> = {};
-  for (const [key, entry] of Object.entries(value)) {
-    out[key] = SECRET_KEYS.has(key.toLowerCase()) ? '[redacted]' : redact(entry);
-  }
-  return out;
+  return redactValue(value);
 }
 
 /**

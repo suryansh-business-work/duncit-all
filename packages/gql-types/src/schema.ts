@@ -1685,6 +1685,64 @@ export type AiUsageRow = {
 };
 
 /**
+ * One HTTP call the server made to AiSensy. Bodies are redacted: keys, secrets
+ * and tokens removed, phone numbers masked to their last four digits, cut to
+ * 8 KB. Kept 180 days.
+ */
+export type AisensyApiLog = {
+  __typename?: 'AisensyApiLog';
+  /** The AiSensy number the call was made as; empty is the main number. */
+  account: Scalars['String']['output'];
+  /** The person whose action caused the call; empty for the server's own sends. */
+  actor_id: Scalars['String']['output'];
+  /** When the call finished (ISO 8601). */
+  at: Scalars['String']['output'];
+  campaign_id: Scalars['String']['output'];
+  campaign_name: Scalars['String']['output'];
+  duration_ms: Scalars['Int']['output'];
+  /** Why it failed, as the server reported it. Empty when it succeeded. */
+  error: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  message_id: Scalars['String']['output'];
+  method: Scalars['String']['output'];
+  /** Whether AiSensy accepted the call. */
+  ok: Scalars['Boolean']['output'];
+  /** What was asked: campaign.send, campaign.create, campaign.list, campaign.audience, campaign.analytics, template.create, template.list, template.delete, message.send or project.get. */
+  operation: Scalars['String']['output'];
+  /** The URL path, without host or query string. */
+  path: Scalars['String']['output'];
+  /** The redacted request body, as JSON text. Empty for a call with no body. */
+  request_body: Scalars['String']['output'];
+  /** The redacted answer, as JSON text. */
+  response_body: Scalars['String']['output'];
+  /** The HTTP status AiSensy answered with; null when no answer came back (timeout, refused connection). */
+  status_code?: Maybe<Scalars['Int']['output']>;
+  template_id: Scalars['String']['output'];
+  template_name: Scalars['String']['output'];
+};
+
+export type AisensyApiLogFilter = {
+  /** Calls at or after this ISO 8601 date-time. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  /** true for accepted calls only, false for failed ones only. */
+  ok?: InputMaybe<Scalars['Boolean']['input']>;
+  /** One operation, e.g. campaign.send. */
+  operation?: InputMaybe<Scalars['String']['input']>;
+  /** An exact message id, campaign id, campaign name, template id or template name. */
+  search?: InputMaybe<Scalars['String']['input']>;
+  /** Calls at or before this ISO 8601 date-time. */
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AisensyApiLogPage = {
+  __typename?: 'AisensyApiLogPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<AisensyApiLog>;
+  total: Scalars['Int']['output'];
+};
+
+/**
  * What fills a CTA button's dynamic link. It travels in its own field and never
  * as a template parameter — a template_params of the wrong length is refused.
  */
@@ -1840,6 +1898,53 @@ export type AisensyTemplateDraft = {
   reason: Scalars['String']['output'];
   status: Scalars['String']['output'];
 };
+
+/**
+ * One post AiSensy made to the server's webhook, accepted or refused. The
+ * payload is redacted the same way as the API log; a refused secret is never
+ * stored. Kept 180 days.
+ */
+export type AisensyWebhookLog = {
+  __typename?: 'AisensyWebhookLog';
+  /** The AiSensy number whose address it was posted to. */
+  account: Scalars['String']['output'];
+  /** When it arrived (ISO 8601). */
+  at: Scalars['String']['output'];
+  campaign_id: Scalars['String']['output'];
+  /** message, receipt.delivered, receipt.read, receipt.failed, ignored, or unknown when refused before it was read. */
+  event: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  message_id: Scalars['String']['output'];
+  /** The redacted payload, as JSON text. Empty when it was refused before the body was read. */
+  payload: Scalars['String']['output'];
+  /** Why it was refused or ignored: SECRET_MISSING, SECRET_WRONG, SECRET_NOT_CONFIGURED, UNKNOWN_ACCOUNT, NO_TEXT_OR_RECEIPT. Empty otherwise. */
+  reason: Scalars['String']['output'];
+  result: AisensyWebhookResult;
+};
+
+export type AisensyWebhookLogFilter = {
+  /** One event, e.g. receipt.delivered. */
+  event?: InputMaybe<Scalars['String']['input']>;
+  /** Posts at or after this ISO 8601 date-time. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  result?: InputMaybe<AisensyWebhookResult>;
+  /** An exact message id or campaign id. */
+  search?: InputMaybe<Scalars['String']['input']>;
+  /** Posts at or before this ISO 8601 date-time. */
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AisensyWebhookLogPage = {
+  __typename?: 'AisensyWebhookLogPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<AisensyWebhookLog>;
+  total: Scalars['Int']['output'];
+};
+
+export type AisensyWebhookResult =
+  | 'ACCEPTED'
+  | 'REJECTED';
 
 /** A watch on one Analytics tile, checked every hour (Analytics > Settings > Alerts). */
 export type AnalyticsAlert = {
@@ -49451,6 +49556,8 @@ export type Query = {
   aiTranslationPending: Array<AiTranslationPending>;
   /** AI usage history by person, app, device, feature and model, with a day-by-day series. */
   aiUsageReport: AiUsageReport;
+  /** Every call the server made to AiSensy, newest first. page starts at 1; page_size is 1 to 100 (default 25). */
+  aisensyApiLogs: AisensyApiLogPage;
   /** The API campaigns AiSensy has for this project. */
   aisensyCampaigns: Array<AisensyCampaign>;
   /** Every AiSensy number: the Tech-portal one first. */
@@ -49461,6 +49568,8 @@ export type Query = {
   aisensyStatus: AisensyStatus;
   /** The WhatsApp message templates AiSensy has for this project. */
   aisensyTemplates: Array<AisensyTemplate>;
+  /** Every webhook post from AiSensy, accepted or refused, newest first. page starts at 1; page_size is 1 to 100 (default 25). */
+  aisensyWebhookLogs: AisensyWebhookLogPage;
   /** Admin: both surfaces for the Upload Settings pages. */
   allUploadSettings: Array<UploadSetting>;
   analyticsAlerts: Array<AnalyticsAlert>;
@@ -53007,6 +53116,20 @@ export type QueryAiUsageReportArgs = {
   channel?: InputMaybe<Scalars['String']['input']>;
   range_days?: InputMaybe<Scalars['Int']['input']>;
   user_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAisensyApiLogsArgs = {
+  filter?: InputMaybe<AisensyApiLogFilter>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryAisensyWebhookLogsArgs = {
+  filter?: InputMaybe<AisensyWebhookLogFilter>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 

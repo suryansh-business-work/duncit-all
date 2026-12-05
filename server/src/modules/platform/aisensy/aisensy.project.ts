@@ -1,6 +1,9 @@
 import { GraphQLError } from 'graphql';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { AISENSY_PROJECT_ID_RE, aisensyCredentials } from './aisensy.accounts';
+import { recordApiCall, type AisensyApiCall } from './aisensy.logs.service';
+import { projectIds, projectOperation } from './aisensy.logs.ops';
+import { describeFetchError } from './aisensy.transport';
 
 /**
  * AiSensy Project API — the READ side of AiSensy.
@@ -68,6 +71,52 @@ const badProjectId = () =>
 /** Longer than any answer takes; a hung read must not hold up whatever waits on it. */
 const TIMEOUT_MS = 30_000;
 
+interface ProjectCall {
+  method: string;
+  path: string;
+  postBody?: Record<string, unknown>;
+  account?: AisensyAccountKey;
+}
+
+/** The answer as text, or null when it is not JSON (the log then keeps the text itself). */
+const jsonOrNull = (body: string): unknown => {
+  try {
+    return JSON.parse(body);
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * One Project API round trip, recorded in `aisensy_api_logs` whatever its
+ * outcome: an answer of any status, or a request that never got one. The
+ * record is written after the fact and cannot fail the call.
+ */
+async function loggedFetch(url: string, init: RequestInit, call: ProjectCall): Promise<{ res: Response; body: string }> {
+  const operation = projectOperation(call.method, call.path);
+  const startedAt = Date.now();
+  const logCall = (outcome: Pick<AisensyApiCall, 'ok' | 'status_code' | 'error' | 'response'>, answer: unknown) =>
+    recordApiCall({
+      operation,
+      method: call.method,
+      url,
+      duration_ms: Date.now() - startedAt,
+      request: call.postBody,
+      account: call.account,
+      ...projectIds(operation, call.path, call.postBody, answer),
+      ...outcome,
+    });
+  try {
+    const res = await fetch(url, init);
+    const body = await res.text();
+    logCall({ ok: res.ok, status_code: res.status, error: res.ok ? '' : `HTTP ${res.status}`, response: body }, jsonOrNull(body));
+    return { res, body };
+  } catch (error) {
+    logCall({ ok: false, status_code: null, error: describeFetchError(error) }, null);
+    throw error;
+  }
+}
+
 export async function projectRequest(
   path: string,
   postBody?: Record<string, unknown>,
@@ -93,12 +142,11 @@ export async function projectRequest(
     headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(postBody);
   }
-  const res = await fetch(url, init);
-  const body = await res.text();
+  const method = init.method ?? 'GET';
+  const { res, body } = await loggedFetch(url, init, { method, path, postBody, account });
   if (!res.ok) {
     // The URL is in the message on purpose: a 404 here means the path, not the
     // credentials, and the reader needs to see which path was asked for.
-    const method = init.method ?? 'GET';
     throw new GraphQLError(`AiSensy Project API: ${method} ${url} → HTTP ${res.status} ${body.slice(0, 200)}`, {
       extensions: { code: 'BAD_GATEWAY' },
     });

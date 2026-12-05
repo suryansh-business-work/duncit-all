@@ -4,6 +4,7 @@ import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
 import { parseReceipt, takeReceipt } from '@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes';
 import { aisensyAccountExists, DEFAULT_AISENSY_ACCOUNT } from '@modules/platform/aisensy/aisensy.accounts';
+import { recordWebhook } from '@modules/platform/aisensy/aisensy.logs.service';
 import { inboundWhatsapp, parseWhatsappInbound } from './automation.inbound';
 
 /**
@@ -26,6 +27,12 @@ function secretMatches(given: string, expected: string): boolean {
   return timingSafeEqual(Buffer.from(given), Buffer.from(expected));
 }
 
+/** Why a post was refused at the door — for the webhook log, which never keeps the secret itself. */
+export function secretRefusal(given: string, expected: string): string {
+  if (!expected) return 'SECRET_NOT_CONFIGURED';
+  return given ? 'SECRET_WRONG' : 'SECRET_MISSING';
+}
+
 export function buildAutomationRouter(): Router {
   const router = Router();
 
@@ -37,6 +44,13 @@ export function buildAutomationRouter(): Router {
     const header = req.get('x-webhook-secret') ?? '';
     const given = typeof req.query.secret === 'string' ? req.query.secret : header;
     if (!secretMatches(given, expected)) {
+      // Refused before the body is read, so the log row holds no payload — and never the secret.
+      recordWebhook({
+        event: 'unknown',
+        result: 'REJECTED',
+        reason: secretRefusal(given, expected),
+        account: String(req.params.account ?? DEFAULT_AISENSY_ACCOUNT),
+      });
       res.status(403).json({ ok: false, error: 'Webhook secret missing or wrong' });
       return;
     }
@@ -49,10 +63,19 @@ export function buildAutomationRouter(): Router {
     if (!message) {
       // Delivery receipts and read events arrive on the same webhook; they carry no text.
       const receipt = parseReceipt(req.body);
+      recordWebhook({
+        event: receipt ? `receipt.${receipt.outcome.toLowerCase()}` : 'ignored',
+        result: 'ACCEPTED',
+        reason: receipt ? '' : 'NO_TEXT_OR_RECEIPT',
+        account,
+        payload: req.body,
+        message_id: receipt?.message_id,
+      });
       res.status(200).json(receipt ? { ok: true } : { ok: true, ignored: true });
       if (receipt) takeReceipt(receipt).catch((error) => logs.server.error('automation', 'receipt', { error }));
       return;
     }
+    recordWebhook({ event: 'message', result: 'ACCEPTED', account, payload: req.body });
     res.status(200).json({ ok: true });
     inboundWhatsapp({ ...message, provider: 'AISENSY', account_key: account }).catch((error) =>
       logs.server.error('automation', 'inbound', { error, from: message.from, account })
@@ -70,6 +93,7 @@ export function buildAutomationRouter(): Router {
       return false;
     });
     if (!known) {
+      recordWebhook({ event: 'unknown', result: 'REJECTED', reason: 'UNKNOWN_ACCOUNT', account, payload: req.body });
       res.status(404).json({ ok: false, error: 'Unknown AiSensy number' });
       return;
     }

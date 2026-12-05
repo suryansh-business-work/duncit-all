@@ -101,4 +101,9 @@ describe('resolvers', () => {
     expect(() => aisensyResolvers.Query.aisensyStatus({}, {}, outsider)).toThrow();
     expect(() => aisensyResolvers.Mutation.sendAisensyCampaign({}, { input: valid() }, outsider)).toThrow();
   });
+
+  it('hands the signed-in person to the gateway so the API log can name who sent it', async () => {
+    await aisensyResolvers.Mutation.sendAisensyCampaign({}, { input: valid() }, tech);
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ actor_id: 't', campaign_name: 'welcome' }));
+  });
 });

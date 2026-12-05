@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { isWhatsappDestination } from '@utils/phone';
 import { projectRequest, type AisensyAccountKey } from './aisensy.project';
+import { messageIdOf } from './aisensy.logs.ops';
 
 /**
  * A session message: free text to someone who wrote to the number in the last 24
@@ -17,16 +18,11 @@ export const SESSION_TEXT_LIMIT = 4096;
 
 const badInput = (message: string) => new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
 
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
-
-/** The message id out of the answer, whichever of the two shapes AiSensy used. */
-export function sessionMessageId(answer: unknown): string {
-  const root = isRecord(answer) && isRecord(answer.data) ? answer.data : answer;
-  if (!isRecord(root)) return '';
-  const first = Array.isArray(root.messages) ? root.messages[0] : null;
-  const id = isRecord(first) ? first.id : root.id;
-  return typeof id === 'string' ? id : '';
-}
+/**
+ * The message id out of the answer, whichever of the two shapes AiSensy used.
+ * The rule lives with the API log, which records the same id for every send.
+ */
+export const sessionMessageId = messageIdOf;
 
 export async function sendSessionText(account: AisensyAccountKey, to: string, body: string): Promise<string> {
   const destination = to.replace(/^\+/, '');

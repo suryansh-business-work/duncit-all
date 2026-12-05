@@ -15,8 +15,8 @@ export const aisensyResolvers = {
   },
   Mutation: {
     sendAisensyCampaign: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, AISENSY_MANAGE);
-      return aisensyService.send(args.input);
+      const user = requireRole(ctx, AISENSY_MANAGE);
+      return aisensyService.send(args.input, user.id);
     },
   },
 };

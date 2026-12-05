@@ -23,13 +23,16 @@ jest.mock('@modules/platform/aisensy/aisensy.accounts', () => ({
 }));
 // What a receipt is, and what becomes of it, is the campaigns' own (whatsapp.outcomes.int.test.ts).
 jest.mock('@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes', () => ({ parseReceipt: jest.fn(), takeReceipt: jest.fn() }));
+// What a log row holds once written is the log service's own (aisensy.logs.int.test.ts); here, what the door reports.
+jest.mock('@modules/platform/aisensy/aisensy.logs.service', () => ({ recordWebhook: jest.fn() }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
 import { parseReceipt, takeReceipt } from '@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes';
 import { aisensyAccountExists } from '@modules/platform/aisensy/aisensy.accounts';
+import { recordWebhook } from '@modules/platform/aisensy/aisensy.logs.service';
 import { inboundWhatsapp } from '../../automation.inbound';
-import { buildAutomationRouter } from '../../automation.router';
+import { buildAutomationRouter, secretRefusal } from '../../automation.router';
 
 const SECRET = 'aisensy-test-secret';
 const PATH = '/automation/whatsapp/inbound';
@@ -195,5 +198,62 @@ describe('POST /automation/whatsapp/inbound/:account', () => {
 
     expect(res.status).toBe(403);
     expect(mockExists).not.toHaveBeenCalled();
+  });
+});
+
+describe('the webhook log', () => {
+  const mockRecord = recordWebhook as jest.Mock;
+  const recorded = () => mockRecord.mock.calls.map(([call]) => call);
+
+  it('names why a secret was refused without ever repeating it', () => {
+    expect(secretRefusal('', '')).toBe('SECRET_NOT_CONFIGURED');
+    expect(secretRefusal('anything', '')).toBe('SECRET_NOT_CONFIGURED');
+    expect(secretRefusal('', SECRET)).toBe('SECRET_MISSING');
+    expect(secretRefusal('nope', SECRET)).toBe('SECRET_WRONG');
+  });
+
+  it('records a wrong secret as rejected, with no payload and no secret in the row', async () => {
+    await request(app).post(`${PATH}?secret=not-the-secret`).send(META_MESSAGE);
+
+    expect(recorded()).toEqual([{ event: 'unknown', result: 'REJECTED', reason: 'SECRET_WRONG', account: 'default' }]);
+    expect(JSON.stringify(recorded())).not.toContain('not-the-secret');
+  });
+
+  it("records a refusal on a number's own address under that number", async () => {
+    await request(app).post(`${PATH}/sales-k1`).send(META_MESSAGE);
+
+    expect(recorded()).toEqual([{ event: 'unknown', result: 'REJECTED', reason: 'SECRET_MISSING', account: 'sales-k1' }]);
+  });
+
+  it('records an accepted message with its payload for the log service to redact', async () => {
+    await request(app).post(`${PATH}?secret=${SECRET}`).send(META_MESSAGE);
+
+    expect(recorded()).toEqual([{ event: 'message', result: 'ACCEPTED', account: 'default', payload: META_MESSAGE }]);
+  });
+
+  it('records a receipt by its outcome and message id', async () => {
+    const body = { data: { messageId: 'm1', status: 'DELIVERED' } };
+    mockParse.mockReturnValue({ message_id: 'm1', outcome: 'DELIVERED', at: null });
+    await request(app).post(`${PATH}/sales-k1?secret=${SECRET}`).send(body);
+
+    expect(recorded()).toEqual([
+      { event: 'receipt.delivered', result: 'ACCEPTED', reason: '', account: 'sales-k1', payload: body, message_id: 'm1' },
+    ]);
+  });
+
+  it('records an event that is neither as accepted but ignored, and why', async () => {
+    const body = { entry: [] };
+    await request(app).post(`${PATH}?secret=${SECRET}`).send(body);
+
+    expect(recorded()).toEqual([
+      { event: 'ignored', result: 'ACCEPTED', reason: 'NO_TEXT_OR_RECEIPT', account: 'default', payload: body, message_id: undefined },
+    ]);
+  });
+
+  it('records a post to a number that is not added as rejected', async () => {
+    mockExists.mockResolvedValue(false);
+    await request(app).post(`${PATH}/ghost?secret=${SECRET}`).send(META_MESSAGE);
+
+    expect(recorded()).toEqual([{ event: 'unknown', result: 'REJECTED', reason: 'UNKNOWN_ACCOUNT', account: 'ghost', payload: META_MESSAGE }]);
   });
 });

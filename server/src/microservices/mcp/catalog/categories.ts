@@ -351,6 +351,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   emailTemplateTypeDefs: 'communications',
   mailAutomationTypeDefs: 'communications',
   aisensyTypeDefs: 'communications',
+  // Every AiSensy API call and webhook post, redacted, kept 180 days.
+  aisensyLogTypeDefs: 'communications',
   waAutomationTypeDefs: 'communications',
   waActivityTypeDefs: 'communications',
   whatsappTypeDefs: 'communications',

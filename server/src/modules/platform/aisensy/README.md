@@ -1,0 +1,80 @@
+# AiSensy API and webhook logs
+
+Every HTTP call the server makes to AiSensy, and every webhook post AiSensy
+makes to the server, leaves one row. Use them to answer "did AiSensy get it,
+what did it say, and how long did it take".
+
+## Collections
+
+### `aisensy_api_logs` (`AisensyApiLogModel`)
+
+One row per call, written by the two places that talk to AiSensy:
+
+| Call site | Operations |
+| --- | --- |
+| `sendCampaign` (`aisensy.gateway.ts`, campaign key) | `campaign.send` |
+| `projectRequest` (`aisensy.project.ts`, Project API key) | `project.get`, `campaign.list`, `campaign.create`, `campaign.audience`, `campaign.analytics`, `template.list`, `template.create`, `template.delete`, `message.send` |
+
+Fields: `at`, `operation`, `method`, `path` (no host, no query string),
+`status_code` (null when no answer came back), `duration_ms`, `ok`, `error`,
+`request_body`, `response_body`, `actor_id` (the signed-in person, empty for
+the server's own sends), `account` (the AiSensy number, empty is the main one),
+and the ids to search by: `campaign_id`, `campaign_name`, `template_id`,
+`template_name`, `message_id`.
+
+A campaign send is one row however many times the transport retried it.
+
+### `aisensy_webhook_logs` (`AisensyWebhookLogModel`)
+
+One row per post to `POST /automation/whatsapp/inbound` and
+`/automation/whatsapp/inbound/:account` (`automation.router.ts`).
+
+Fields: `at`, `event` (`message`, `receipt.delivered`, `receipt.read`,
+`receipt.failed`, `ignored`, or `unknown` when refused before the body was
+read), `result` (`ACCEPTED` / `REJECTED`), `reason` (`SECRET_MISSING`,
+`SECRET_WRONG`, `SECRET_NOT_CONFIGURED`, `UNKNOWN_ACCOUNT`,
+`NO_TEXT_OR_RECEIPT`), `account`, `payload`, `message_id`, `campaign_id`.
+
+A refused secret is logged with its reason only: no payload, and never the
+secret.
+
+## Retention
+
+180 days (`AISENSY_LOG_RETENTION_DAYS`), through a TTL index on `at` in both
+collections. MongoDB removes expired rows by itself.
+
+## Redaction
+
+Every body goes through `aisensy.redact.ts` before it is stored (the transport's
+debug lines use the same rule):
+
+- credential-named keys at any depth are replaced with `[redacted]`: the MCP
+  catalog's word rule (`apiKey`, `api_key`, `token`, `secret`, `password`, …)
+  plus `Authorization`, `Cookie`, `X-AiSensy-Project-API-Pwd`,
+  `X-Webhook-Secret`;
+- phone numbers are masked to their last four digits (`******3210`): any value
+  under a phone-like key (`destination`, `phone`, `from`, `to`, `wa_id`,
+  `userNumber`, …) and any run of 10–19 digits inside other text;
+- each body is cut to 8 KB of JSON text, ending `… [cut N chars]`.
+
+## Writing never hurts the call
+
+`recordApiCall` / `recordWebhook` (`aisensy.logs.service.ts`) run after the
+call has moved on (`setImmediate`), catch every error and report it through
+`logs.server.error('aisensy', 'apiLog' | 'webhookLog')`, and skip the write
+(with a debug line) while the database is not connected.
+
+## Reading: GraphQL and MCP
+
+Read-only, for `SUPER_ADMIN`, `TECH_MANAGER`, `COMMUNICATIONS_MANAGER` and
+`LOGS_MANAGER` (`AISENSY_LOG_READERS`):
+
+| GraphQL query | MCP tool (category `communications`) |
+| --- | --- |
+| `aisensyApiLogs(filter, page, page_size)` | `communications_aisensy_api_logs` |
+| `aisensyWebhookLogs(filter, page, page_size)` | `communications_aisensy_webhook_logs` |
+
+Newest first. `page` starts at 1; `page_size` is 1 to 100 (default 25).
+Filters: `from` / `to` (ISO 8601, inclusive), `operation` + `ok` (API log),
+`event` + `result` (webhook log), and `search`, an exact id (message, campaign
+or template).

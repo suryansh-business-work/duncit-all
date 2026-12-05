@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { declinedConsent } from '../../src/browser/consent.ts';
+import { declinedConsent, declinedConsentScript } from '../../src/browser/consent.ts';
 
 /** The applications’ own reader, loaded as it is: it belongs to a package this project does not build. */
 const source = new URL('../../../packages/utils/src/consent.ts', import.meta.url).href;
@@ -25,5 +25,37 @@ describe('declinedConsent', () => {
 
   it('is not marked secure on a plain-http host', () => {
     expect(declinedConsent('http://127.0.0.1:4000/', NOW)).toMatchObject({ domain: '127.0.0.1', secure: false });
+  });
+});
+
+describe('declinedConsentScript', () => {
+  /** Runs the page script against one page's address and storage, the way the browser would. */
+  const runOn = (startUrl: string, pageHost: string, held: Record<string, string> = {}): Record<string, string> => {
+    const storage = { ...held };
+    const localStorage = { getItem: (key: string) => storage[key] ?? null, setItem: (key: string, value: string) => (storage[key] = value) };
+    new Function('location', 'localStorage', declinedConsentScript(startUrl, NOW))({ hostname: pageHost }, localStorage);
+    return storage;
+  };
+
+  it('answers the native app’s stored question with nothing allowed', () => {
+    const stored = runOn('https://staging.native.duncit.com/login/with-password', 'staging.native.duncit.com');
+    expect(Object.keys(stored)).toEqual(['duncit.consent']);
+    expect(contract.parseConsent(stored['duncit.consent'] ?? '', NOW)).toEqual({ analytics: false, marketing: false, decided_at: NOW.toISOString() });
+  });
+
+  it.each([
+    ['another Duncit host', 'https://native.duncit.com/', 'staging.server.duncit.com', true],
+    ['the apex', 'https://native.duncit.com/', 'duncit.com', true],
+    ['a look-alike host', 'https://native.duncit.com/', 'notduncit.com', false],
+    ['a host that only starts like Duncit', 'https://native.duncit.com/', 'duncit.com.example.org', false],
+    ['the same non-Duncit host', 'http://127.0.0.1:4000/', '127.0.0.1', true],
+    ['another non-Duncit host', 'http://127.0.0.1:4000/', 'example.org', false],
+  ])('on %s writes %s', (_what, startUrl, pageHost, writes) => {
+    expect('duncit.consent' in runOn(startUrl, pageHost)).toBe(writes);
+  });
+
+  it('leaves a choice already made in the session as it is', () => {
+    const made = JSON.stringify({ analytics: true, marketing: false, decided_at: NOW.toISOString() });
+    expect(runOn('https://native.duncit.com/', 'native.duncit.com', { 'duncit.consent': made })).toEqual({ 'duncit.consent': made });
   });
 });

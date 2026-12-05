@@ -79,7 +79,7 @@ const applicationInput = z.object({
   environment: z.enum(SIMULATOR_ENVIRONMENTS),
   base_url: url,
   login_path: z.string().trim().max(200).regex(/^(?:\/[\w./-]*)?$/, 'Start the path with /').default(''),
-  storage_key: z.string().trim().regex(/^[A-Za-z0-9_-]{0,60}$/, 'Use letters, numbers, - and _').default(''),
+  storage_key: z.string().trim().regex(/^[A-Za-z0-9._-]{0,60}$/, 'Use letters, numbers, ., - and _').default(''),
   graphql_url: z.union([z.literal(''), url]).default(''),
   auth_types: z.array(z.enum(SIMULATOR_AUTH_TYPES)).min(1),
   allowed_roles: z.array(z.enum(ROLES as readonly [string, ...string[]])).max(40).default([]),

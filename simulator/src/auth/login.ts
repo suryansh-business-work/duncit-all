@@ -21,7 +21,7 @@ export const loginSchema = z.object({
   phone_extension: z.string().max(6).default(''),
   secret: z.string().max(200).default(''),
   /** Where the application keeps its session, and where it can be asked who it belongs to. */
-  storage_key: z.string().regex(/^[A-Za-z0-9_-]{1,60}$/),
+  storage_key: z.string().regex(/^[A-Za-z0-9._-]{1,60}$/),
   graphql_url: z.url(),
 });
 

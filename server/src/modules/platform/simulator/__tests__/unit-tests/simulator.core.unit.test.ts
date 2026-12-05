@@ -184,7 +184,7 @@ describe('the seeds', () => {
     expect(seeds).toHaveLength(PORTAL_REGISTRY.length * 2);
     expect(new Set(seeds.map((seed) => `${seed.key}:${seed.environment}`)).size).toBe(seeds.length);
     expect(seeds.every((seed) => seed.enabled)).toBe(true);
-    expect(seeds.find((seed) => seed.key === 'mweb' && seed.environment === 'PRODUCTION')).toMatchObject({ base_url: 'https://mweb.duncit.com', resource_hosts: ['server.duncit.com'] });
+    expect(seeds.find((seed) => seed.key === 'mweb' && seed.environment === 'PRODUCTION')).toMatchObject({ base_url: 'https://native.duncit.com', resource_hosts: ['server.duncit.com'] });
   });
 
   it('keep each environment on its own hosts', () => {
@@ -196,7 +196,7 @@ describe('the seeds', () => {
 
   it('know how each kind of surface signs in', () => {
     const find = (key: string) => applicationSeeds().find((seed) => seed.key === key && seed.environment === 'STAGING');
-    expect(find('mweb')).toMatchObject({ login_path: '/login/with-password', storage_key: 'token', auth_types: ['GUEST', 'EMAIL_PASSWORD', 'PHONE_PASSWORD', 'HUMAN_ASSISTED'] });
+    expect(find('mweb')).toMatchObject({ name: 'Duncit App (native.duncit.com)', base_url: 'https://staging.native.duncit.com', navigation_hosts: ['staging.native.duncit.com'], login_path: '/login/with-password', storage_key: 'duncit.auth.token', auth_types: ['GUEST', 'EMAIL_PASSWORD', 'PHONE_PASSWORD', 'HUMAN_ASSISTED'] });
     expect(find('partners')).toMatchObject({ login_path: '/login', storage_key: 'token', auth_types: ['EMAIL_PASSWORD', 'HUMAN_ASSISTED'] });
     expect(find('website-app')).toMatchObject({ storage_key: 'website_app_token', login_path: '/login' });
     const website = applicationSeeds().find((seed) => seed.kind === 'WEBSITE');

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Box, FormHelperText, Stack, Typography } from '@mui/material';
-import { categoryIconLookup, clubCountsByCategory, createPodCategoryLevels, superCategoryIdOf } from '@duncit/utils';
+import { categoryIconLookup, categoryIconOwner, clubCountsByCategory, createPodCategoryLevels, superCategoryIdOf } from '@duncit/utils';
 import { requiredLabel } from '../../../../forms/components/requiredLabel';
 import { hostCategoryKeyOf } from '../create-pod.form';
 import { useTranslation } from '../../../../i18n/useTranslation';
+import { useCategoryDarkIcons } from '../../../../hooks/useCategoryDarkIcons';
 import type { CreatePodCategoryIcon, CreatePodClub, CreatePodForm, CreatePodHostCategory } from '../create-pod.types';
 import CategoryChipRow from './CategoryChipRow';
 import CategorySuperFilter from './CategorySuperFilter';
@@ -38,6 +39,10 @@ export default function HostCategoryField({ form, hostCategories, categoryIcons 
   const locationId = watch('location_id');
   const podMode = watch('pod_mode');
   const iconOf = useMemo(() => categoryIconLookup(categoryIcons), [categoryIcons]);
+  const ownerOf = useMemo(() => categoryIconOwner(categoryIcons), [categoryIcons]);
+  // Admin › Categories' dark-mode icons: drawn in dark mode, and on a picked
+  // chip's accent fill in either mode, as on Home.
+  const darkIcons = useCategoryDarkIcons();
   const counts = useMemo(() => clubCountsByCategory(clubs, hostCategories, { locationId, podMode }), [clubs, hostCategories, locationId, podMode]);
   const [pick, setPick] = useState(() => {
     const selected = hostCategories.find((category) => hostCategoryKeyOf(category) === selectedKey);
@@ -79,15 +84,16 @@ export default function HostCategoryField({ form, hostCategories, categoryIcons 
             label={t('mweb.createPod.categoryGroup')}
             testId="create-pod-category-group"
           />
-          <CategoryChipRow label={t('mweb.createPod.categoryLabel')} testId="create-pod-category-subs">
+          <CategoryChipRow label={t('mweb.createPod.categoryLabel')} testId="create-pod-category-subs" role="radiogroup">
             {levels.subs.map((category) => {
               const key = hostCategoryKeyOf(category);
+              const selected = key === selectedKey;
               return (
                 <CategoryTile
                   key={key}
                   category={category}
-                  icon={iconOf(category)}
-                  selected={key === selectedKey}
+                  icon={darkIcons.of(ownerOf(category), selected) ?? iconOf(category)}
+                  selected={selected}
                   clubCount={counts.get(key) ?? 0}
                   testId={`create-pod-category-${key}`}
                   onPick={() => pickCategory(key)}

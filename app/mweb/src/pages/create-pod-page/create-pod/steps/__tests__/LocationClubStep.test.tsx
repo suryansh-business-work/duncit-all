@@ -17,6 +17,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import LocationClubStep from '../LocationClubStep';
 import PodModeField from '../PodModeField';
+import { fallbackT } from '../../../../../i18n/fallback';
 import {
   blankCreatePodForm,
   type CreatePodClub,
@@ -212,11 +213,31 @@ describe('LocationClubStep', () => {
   it('keeps a free pod free when it switches to physical', () => {
     step({ values: { location_id: 'loc-1', pod_mode: 'VIRTUAL', pod_type: 'FREE', pod_amount: 0 } });
 
-    fireEvent.click(screen.getByRole('button', { name: /Physical/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /Physical/ }));
 
     expect(formRef?.getValues('pod_mode')).toBe('PHYSICAL');
     expect(formRef?.getValues('pod_type')).toBe('FREE');
     expect(formRef?.getValues('pod_amount')).toBe(0);
+  });
+
+  it('offers the two modes as one radio choice, each saying what it means', () => {
+    step({ values: { location_id: 'loc-1', pod_mode: 'PHYSICAL', club_id: 'club-1' } });
+
+    const group = screen.getByRole('radiogroup', { name: fallbackT('mweb.createPod.podMode') });
+    const physical = within(group).getByRole('radio', { name: /Physical/ });
+    const virtual = within(group).getByRole('radio', { name: /Virtual/ });
+    expect(physical).toHaveAttribute('aria-checked', 'true');
+    expect(physical).toHaveTextContent(fallbackT('mweb.createPod.modePhysicalHint'));
+    expect(virtual).toHaveTextContent(fallbackT('mweb.createPod.modeVirtualHint'));
+
+    // Picking the mode already on keeps the club; switching drops it, as the
+    // club list depends on the mode.
+    fireEvent.click(physical);
+    expect(formRef?.getValues('club_id')).toBe('club-1');
+    fireEvent.click(virtual);
+    expect(formRef?.getValues('pod_mode')).toBe('VIRTUAL');
+    expect(formRef?.getValues('club_id')).toBe('');
+    expect(virtual).toHaveAttribute('aria-checked', 'true');
   });
 
   it('opens on the club the host already picked', () => {

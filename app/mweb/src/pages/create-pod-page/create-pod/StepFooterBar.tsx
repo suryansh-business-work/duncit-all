@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Box, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { APP_SHELL_MAX_WIDTH } from '../../../app/appLayout';
@@ -11,6 +12,8 @@ interface Props {
   submitDisabled?: boolean;
   /** Names the next step on the Next button ("Next: Money"); plain "Next" without it. */
   nextLabel?: string;
+  /** Why the step cannot go on yet (StepBlockedNotice), shown above the buttons. */
+  notice?: ReactNode;
   onBack: () => void;
   onNext: () => void;
   onSubmit: () => void;
@@ -19,14 +22,15 @@ interface Props {
 /** Pinned Back / Next (or Create Pod) action bar: a surface strip under a
  * hairline, sitting right on top of the app's bottom navigation
  * (--duncit-bottom-nav-height) so the actions are never hidden behind the
- * bottom menu. Back is a soft pill, the green pill is the step's action.
- * Native twin: the footer row in CreatePodStepper. */
+ * bottom menu. Back is a soft pill, the green pill is the step's action, and a
+ * blocked step's notice sits right above them. Native twin: StepperActions. */
 export default function StepFooterBar({
   isFirst,
   isLast,
   busy,
   submitDisabled = false,
   nextLabel,
+  notice,
   onBack,
   onNext,
   onSubmit,
@@ -51,33 +55,36 @@ export default function StepFooterBar({
         borderColor: 'divider',
       }}
     >
-      <Stack direction="row" spacing={1.25} sx={{ maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto' }}>
-        {/* Step 1 has nowhere to go back to, so it shows no Back at all. */}
-        {isFirst ? null : (
+      <Box sx={{ maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto' }}>
+        {notice}
+        <Stack direction="row" spacing={1.25}>
+          {/* Step 1 has nowhere to go back to, so it shows no Back at all. */}
+          {isFirst ? null : (
+            <DuncitButton
+              data-testid="create-pod-back"
+              color="inherit"
+              size="large"
+              fullWidth
+              disabled={busy}
+              onClick={onBack}
+              sx={{ flex: 1, bgcolor: 'action.hover' }}
+            >
+              {t('mweb.createPod.back')}
+            </DuncitButton>
+          )}
           <DuncitButton
-            data-testid="create-pod-back"
-            color="inherit"
+            data-testid="create-pod-submit"
+            variant="contained"
             size="large"
             fullWidth
-            disabled={busy}
-            onClick={onBack}
-            sx={{ flex: 1, bgcolor: 'action.hover' }}
+            disabled={primaryDisabled}
+            onClick={isLast ? onSubmit : onNext}
+            sx={{ flex: 2 }}
           >
-            {t('mweb.createPod.back')}
+            {primaryLabel}
           </DuncitButton>
-        )}
-        <DuncitButton
-          data-testid="create-pod-submit"
-          variant="contained"
-          size="large"
-          fullWidth
-          disabled={primaryDisabled}
-          onClick={isLast ? onSubmit : onNext}
-          sx={{ flex: 2 }}
-        >
-          {primaryLabel}
-        </DuncitButton>
-      </Stack>
+        </Stack>
+      </Box>
     </Box>
   );
 }

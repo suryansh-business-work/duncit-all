@@ -3542,3 +3542,28 @@ export {
   type CrmStagePhase,
   type CrmStageTone,
 } from './crm-lead-funnel';
+
+// CRM › Leads › Leads Dashboard (CRM portal + Duncit CRM app).
+export {
+  CRM_LEADS_DASHBOARD_ID,
+  CRM_LEADS_DASHBOARD_LAYOUT,
+  CRM_LEADS_DASH_NONE,
+  CRM_LEADS_DASH_OTHER,
+  CRM_LEADS_DASH_WHATSAPP,
+  crmLeadsDashBarWidth,
+  crmLeadsDashDefaults,
+  crmLeadsDashLargest,
+  crmLeadsDashSections,
+  crmLeadsDashShare,
+  crmLeadsDashSliceKey,
+  crmLeadsDashTileText,
+  crmLeadsDashTiles,
+  type CrmLeadsDashLike,
+  type CrmLeadsDashSection,
+  type CrmLeadsDashTile,
+  type CrmLeadsDashTileFormat,
+  type CrmLeadsDashTileTone,
+  type CrmLeadsDashTotalsLike,
+  type CrmLeadsDashWordedGroup,
+  type CrmLeadsDashWords,
+} from './crm-leads-dashboard';

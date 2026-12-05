@@ -5579,6 +5579,32 @@ crmStagesNeedingReassign(saved, draft); // removed stages that still hold leads:
 Form: `makeCrmLeadStagesSchema` of `@duncit/forms/schemas`. Copy: the `crmFunnel.*` bundle of `@duncit/i18n`.
 Server: `server/src/modules/crm/leadStage`. MCP: `crm_crm_lead_funnel`, `crm_save_crm_lead_stages` and the rest of the CRM connector.
 
+## CRM Leads Dashboard — `crm-leads-dashboard`
+
+CRM › Leads › Leads Dashboard, drawn by the CRM portal (MUI, on `@duncit/dashboard`) and the Duncit CRM app
+(Tamagui) from one server read (`crmLeadsDashboard`). The slice keys mirror the server's `leadDashboard.compute.ts`.
+
+```ts
+import { crmLeadsDashTiles, crmLeadsDashTileText, crmLeadsDashSliceKey, CRM_LEADS_DASHBOARD_LAYOUT } from '@duncit/utils';
+
+crmLeadsDashTiles(dashboard).map((tile) => [t(tile.labelKey), crmLeadsDashTileText(tile, t)]); // [['Total leads', '46'], …]
+crmLeadsDashSliceKey('__none'); // 'crmLeadsDash.slice.none' ("Not set")
+crmLeadsDashSliceKey('OVERDUE', 'followUp'); // 'crmLeadsDash.followUp.OVERDUE'
+crmLeadsDashSliceKey('Instagram'); // null: a value named by the data, shown as it is
+```
+
+| Export | Shape | What it is |
+| --- | --- | --- |
+| `crmLeadsDashTiles` | `(dashboard) => CrmLeadsDashTile[]` | The headline tiles in both clients' order: the grand total (every lead type plus WhatsApp leads), CRM leads, WhatsApp leads when counted, open / won / lost, conversion, win rate, average score, qualified, unassigned, high priority, overdue. A rate with nothing to divide is null. |
+| `crmLeadsDashTileText` | `(tile, t) => string` | A tile's figure as shown: a count with separators, a whole percent, or "Not enough data" for null. |
+| `crmLeadsDashSliceKey` | `(key, group?) => string | null` | The words key for a slice: the reserved `CRM_LEADS_DASH_NONE` / `CRM_LEADS_DASH_OTHER`, a worded group (`band`, `followUp`, `age`, `waStage`, `type`), or null. |
+| `crmLeadsDashBarWidth` / `crmLeadsDashLargest` / `crmLeadsDashShare` | number helpers | A bar's width as a % of the largest (or of a scale), the largest count, and a whole-percent share (null of nothing). |
+| `CRM_LEADS_DASHBOARD_ID` / `CRM_LEADS_DASHBOARD_LAYOUT` | `'crm.leads'` / slots | The saved-arrangement id and each widget's default slot on the twelve-column grid. |
+| `crmLeadsDashSections` / `crmLeadsDashDefaults` | `() => ids` / `() => slots` | The widgets top to bottom (the order the app stacks them), and the default slots the app's arrange-and-save starts from. |
+
+Copy: the `crmLeadsDash.*` bundle of `@duncit/i18n`. Server: `server/src/modules/crm/leadDashboard`. MCP: `crm_crm_leads_dashboard`.
+Analytics portal: CRM Leads › Total leads (`lead_total`) adds every lead type and the WhatsApp leads, and links here.
+
 ## AI usage limits — `ai-limits`
 
 Every person, channel (mWeb, native, portals) and app has an AI allowance per period, set in the AI portal's

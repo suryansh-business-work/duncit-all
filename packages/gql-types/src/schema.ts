@@ -15470,6 +15470,149 @@ export type CrmLeadVerificationProgress =
   | 'IN_PROGRESS'
   | 'PENDING';
 
+export type CrmLeadsDashboard = {
+  __typename?: 'CrmLeadsDashboard';
+  /** Open leads by days since added: D0_7, D8_30, D31_90, D90_PLUS. */
+  ages: Array<CrmLeadsDashboardSlice>;
+  by_type: Array<CrmLeadsDashboardType>;
+  cities: Array<CrmLeadsDashboardSlice>;
+  contact: CrmLeadsDashboardContact;
+  entity_type?: Maybe<CrmEntityType>;
+  /** Open leads: OVERDUE, TODAY, UPCOMING, NONE (no follow-up date). */
+  follow_ups: Array<CrmLeadsDashboardSlice>;
+  generated_at: Scalars['String']['output'];
+  /** Every CRM lead plus the WhatsApp leads, when they are counted. */
+  grand_total: Scalars['Int']['output'];
+  /** The top ten by leads. */
+  owners: Array<CrmLeadsDashboardOwner>;
+  /** High, Medium, Low, any other stored value, then __none. */
+  priorities: Array<CrmLeadsDashboardSlice>;
+  /** B0 (score 0-19) to B4 (80-100), then UNSCORED. */
+  quality_bands: Array<CrmLeadsDashboardSlice>;
+  sources: Array<CrmLeadsDashboardSlice>;
+  stages: Array<CrmLeadsDashboardStage>;
+  totals: CrmLeadsDashboardTotals;
+  trend: Array<CrmLeadsDashboardPoint>;
+  trend_bucket: CrmLeadsDashboardBucket;
+  /** Null when a lead type, an assignee, a source or a priority is picked: WhatsApp leads carry none of them. */
+  whatsapp?: Maybe<CrmLeadsDashboardWhatsapp>;
+};
+
+/** How the trend is drawn: a point per day, per week (from Monday) or per month. */
+export type CrmLeadsDashboardBucket =
+  | 'DAY'
+  | 'MONTH'
+  | 'WEEK';
+
+/** Leads with at least one contact phone or email, an Instagram link or a website. */
+export type CrmLeadsDashboardContact = {
+  __typename?: 'CrmLeadsDashboardContact';
+  with_email: Scalars['Int']['output'];
+  with_instagram: Scalars['Int']['output'];
+  with_phone: Scalars['Int']['output'];
+  with_website: Scalars['Int']['output'];
+};
+
+export type CrmLeadsDashboardInput = {
+  assigned_user_id?: InputMaybe<Scalars['ID']['input']>;
+  city?: InputMaybe<Scalars['String']['input']>;
+  /** Leave out for every lead type added together. */
+  entity_type?: InputMaybe<CrmEntityType>;
+  /** Leads created on or after this day, yyyy-MM-dd in the admin's time zone. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  lead_source?: InputMaybe<Scalars['String']['input']>;
+  /** Low, Medium or High. */
+  priority?: InputMaybe<Scalars['String']['input']>;
+  /** Leads created on or before this day, yyyy-MM-dd. */
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A CRM team member's leads; leads that only name an owner in older free text are filed under that text. */
+export type CrmLeadsDashboardOwner = {
+  __typename?: 'CrmLeadsDashboardOwner';
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  open: Scalars['Int']['output'];
+  overdue: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+  won: Scalars['Int']['output'];
+};
+
+/** Leads added in one period, named by its first day (yyyy-MM-dd); won counts those of them on the Won stage now. */
+export type CrmLeadsDashboardPoint = {
+  __typename?: 'CrmLeadsDashboardPoint';
+  by_type: Array<CrmLeadsDashboardTypeCount>;
+  period: Scalars['String']['output'];
+  total: Scalars['Int']['output'];
+  won: Scalars['Int']['output'];
+};
+
+/** A count under a key. __none is leads with no value, __other the rest past the top ten. */
+export type CrmLeadsDashboardSlice = {
+  __typename?: 'CrmLeadsDashboardSlice';
+  count: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+};
+
+/** Leads standing on a stage now. A status that is no longer a stage is NEUTRAL and OPEN. */
+export type CrmLeadsDashboardStage = {
+  __typename?: 'CrmLeadsDashboardStage';
+  count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  outcome: CrmLeadStageOutcome;
+  tone: CrmLeadStageTone;
+};
+
+export type CrmLeadsDashboardTotals = {
+  __typename?: 'CrmLeadsDashboardTotals';
+  avg_quality_score?: Maybe<Scalars['Float']['output']>;
+  /** Won leads out of all leads (0-1); null with no leads. */
+  conversion_rate?: Maybe<Scalars['Float']['output']>;
+  /** Open leads of High priority. */
+  high_priority: Scalars['Int']['output'];
+  lost: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+  /** Open leads whose follow-up date has passed. */
+  overdue_follow_ups: Scalars['Int']['output'];
+  /** Leads the score marks QUALIFIED. */
+  qualified: Scalars['Int']['output'];
+  /** Leads with a Lead Quality Score. */
+  scored: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+  /** Open leads with nobody assigned. */
+  unassigned: Scalars['Int']['output'];
+  /** Won leads out of the closed ones, won and lost (0-1); null when none is closed. */
+  win_rate?: Maybe<Scalars['Float']['output']>;
+  won: Scalars['Int']['output'];
+};
+
+export type CrmLeadsDashboardType = {
+  __typename?: 'CrmLeadsDashboardType';
+  avg_quality_score?: Maybe<Scalars['Float']['output']>;
+  conversion_rate?: Maybe<Scalars['Float']['output']>;
+  entity_type: CrmEntityType;
+  lost: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+  won: Scalars['Int']['output'];
+};
+
+export type CrmLeadsDashboardTypeCount = {
+  __typename?: 'CrmLeadsDashboardTypeCount';
+  count: Scalars['Int']['output'];
+  entity_type: CrmEntityType;
+};
+
+/** WhatsApp leads (CRM > Leads > User Leads), counted with the date and city filters. */
+export type CrmLeadsDashboardWhatsapp = {
+  __typename?: 'CrmLeadsDashboardWhatsapp';
+  by_stage: Array<CrmLeadsDashboardSlice>;
+  converted: Scalars['Int']['output'];
+  not_interested: Scalars['Int']['output'];
+  replied: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
 export type CrmLeadsToMovePage = {
   __typename?: 'CrmLeadsToMovePage';
   page: Scalars['Int']['output'];
@@ -50320,6 +50463,8 @@ export type Query = {
   crmLeadQualityVersions: Array<CrmLeadQualityConfig>;
   /** A lead type's stages in funnel order, with how many leads sit in each. */
   crmLeadStages: Array<CrmLeadStage>;
+  /** The CRM Leads Dashboard: total leads of every type (WhatsApp leads included) and how they break down. */
+  crmLeadsDashboard: CrmLeadsDashboard;
   /** The leads of one type to pick from in Move leads: search (name, city, phone, email), sort, filter and page like the CRM listings. */
   crmLeadsToMove: CrmLeadsToMovePage;
   crmManagedOptions: Array<CrmManagedOption>;
@@ -54699,6 +54844,11 @@ export type QueryCrmLeadQualityVersionsArgs = {
 
 export type QueryCrmLeadStagesArgs = {
   entity_type: CrmEntityType;
+};
+
+
+export type QueryCrmLeadsDashboardArgs = {
+  input?: InputMaybe<CrmLeadsDashboardInput>;
 };
 
 
@@ -82111,6 +82261,13 @@ export type WhatsappDeliveryDay = {
   replied: Scalars['Int']['output'];
 };
 
+export type WhatsappDeliveryFailureReason = {
+  __typename?: 'WhatsappDeliveryFailureReason';
+  code: Scalars['String']['output'];
+  count: Scalars['Int']['output'];
+  reason: Scalars['String']['output'];
+};
+
 /** One message in full. */
 export type WhatsappDeliveryMessage = {
   __typename?: 'WhatsappDeliveryMessage';
@@ -82248,13 +82405,6 @@ export type WhatsappEstimate = {
   template_name: Scalars['String']['output'];
   total: Scalars['Float']['output'];
   wallet: WhatsappWallet;
-};
-
-export type WhatsappDeliveryFailureReason = {
-  __typename?: 'WhatsappDeliveryFailureReason';
-  code: Scalars['String']['output'];
-  count: Scalars['Int']['output'];
-  reason: Scalars['String']['output'];
 };
 
 export type WhatsappFailureReason = {

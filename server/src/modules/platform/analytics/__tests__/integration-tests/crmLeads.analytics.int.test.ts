@@ -10,6 +10,7 @@ import { EcommLeadModel, HostLeadModel, VenueLeadModel } from '@modules/crm/crm/
 import { LeadCandidateModel } from '@modules/crm/leadResearch/leadResearch.model';
 import { LeadStageModel } from '@modules/crm/leadStage/leadStage.model';
 import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
+import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { crmLeadsAnalytics } from '../../entity/crmLeads.analytics';
 import { resolveWindow } from '../../entity/window';
 import { total, type EntityAnalyticsSections } from '../../entity/shapes';
@@ -180,6 +181,12 @@ describe('crmLeadsAnalytics', () => {
     beforeEach(async () => {
       await seedLeads();
       await seedResearch();
+      // WhatsApp leads of the CRM's own account count into the total; another account's do not.
+      await WaUserLeadModel.collection.insertMany([
+        { connection_key: 'default', phone: '1', created_at: ago(400) },
+        { connection_key: 'default', phone: '2', created_at: ago(1) },
+        { connection_key: 'other', phone: '3', created_at: ago(1) },
+      ]);
       page = await crmLeadsAnalytics(window);
     });
 
@@ -189,6 +196,20 @@ describe('crmLeadsAnalytics', () => {
       // 85, 100 and 15 against the previous period's single 55; unscored leads are left out.
       expect(kpi(page, 'lead_quality_score')).toMatchObject({ value: 66.7, previous: 55, format: 'DECIMAL' });
       expect(kpi(page, 'lead_qualified_rate')).toMatchObject({ value: 66.7, previous: 0 });
+    });
+
+    it('adds every lead the CRM holds, whenever it was added, into one total', () => {
+      expect(page.kpis[0]).toMatchObject({ key: 'lead_total', value: 11, previous: null, format: 'COUNT' });
+      expect(page.kpis[0].link).toEqual({ surface: 'crm', path: '/leads-dashboard' });
+      expect(slices(page, 'lead_total_by_type')).toEqual({
+        VENUE_LEAD: 4,
+        HOST_LEAD: 2,
+        ECOMM_LEAD: 1,
+        CREATOR_LEAD: 1,
+        COMMUNITY_LEAD: 1,
+        WHATSAPP_LEAD: 2,
+      });
+      expect(page.breakdowns.find((item) => item.key === 'lead_total_by_type')).toMatchObject({ scope: 'ALL_TIME' });
     });
 
     it('counts what stands open right now, whenever it was added', () => {

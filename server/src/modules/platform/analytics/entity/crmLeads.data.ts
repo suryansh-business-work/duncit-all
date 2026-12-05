@@ -4,6 +4,7 @@ import { LEAD_MODELS } from '@modules/crm/crm/leadModels';
 import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 import { LeadCandidateModel, type CandidateStatus } from '@modules/crm/leadResearch/leadResearch.model';
 import { leadMemberFilter } from '@modules/crm/leadUserMatch/leadUserMatch';
+import { WaUserLeadModel, WA_LEADS_CONNECTION } from '@modules/crm/whatsapp/whatsapp.model';
 import { dayKeyExpr, inEitherPeriod, inRange, type AnalyticsWindow } from './window';
 import { perDay, tallyOf, whenTrue, type CountRow, type PeriodDayKey, type Tally } from './aggregates';
 import { total } from './shapes';
@@ -232,3 +233,6 @@ export async function loadResearch(window: AnalyticsWindow) {
   ]);
   return { found, decided, statuses, waiting };
 }
+
+/** The WhatsApp leads (CRM › Leads › User Leads), counted into the all-time lead total. */
+export const countWhatsappLeads = (): Promise<number> => WaUserLeadModel.countDocuments({ connection_key: WA_LEADS_CONNECTION });

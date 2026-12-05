@@ -336,6 +336,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   leadResearchTypeDefs: 'crm',
   leadMediaTypeDefs: 'crm',
   leadMoveTypeDefs: 'crm',
+  leadStageTypeDefs: 'crm',
   surveyTypeDefs: 'crm',
 
   meetingTypeDefs: 'onboarding',

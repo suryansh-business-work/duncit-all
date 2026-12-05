@@ -272,6 +272,9 @@ const CONFIRM_FIELDS = new Set([
   'publishCrmLeadQualityConfig',
   // Takes leads out of one CRM list and files them under another lead type.
   'moveCrmLeads',
+  // Replaces a lead type's pipeline: removed stages' leads move to another stage
+  // and every lead form, list and funnel changes with it.
+  'saveCrmLeadStages',
   // Reel Studio's AI calls run on Duncit's own model and voice keys. A chat
   // with its own subscription can make the same reel without them (writing the
   // spec itself and saving it with saveReelSpec), so the person must choose

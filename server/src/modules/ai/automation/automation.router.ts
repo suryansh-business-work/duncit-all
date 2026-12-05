@@ -3,6 +3,7 @@ import express, { Router, type RequestHandler } from 'express';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
 import { parseReceipt, takeReceipt } from '@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes';
+import { aisensyAccountExists, DEFAULT_AISENSY_ACCOUNT } from '@modules/platform/aisensy/aisensy.accounts';
 import { inboundWhatsapp, parseWhatsappInbound } from './automation.inbound';
 
 /**
@@ -42,7 +43,8 @@ export function buildAutomationRouter(): Router {
     next();
   };
 
-  router.post('/whatsapp/inbound', requireSecret, express.json({ limit: '256kb' }), (req, res) => {
+  /** One AiSensy number's webhook: the message is that number's, and only its bots hear it. */
+  const handle = (account: string): RequestHandler => (req, res) => {
     const message = parseWhatsappInbound(req.body);
     if (!message) {
       // Delivery receipts and read events arrive on the same webhook; they carry no text.
@@ -52,9 +54,26 @@ export function buildAutomationRouter(): Router {
       return;
     }
     res.status(200).json({ ok: true });
-    inboundWhatsapp(message).catch((error) =>
-      logs.server.error('automation', 'inbound', { error, from: message.from })
+    inboundWhatsapp({ ...message, provider: 'AISENSY', account_key: account }).catch((error) =>
+      logs.server.error('automation', 'inbound', { error, from: message.from, account })
     );
+  };
+
+  // The main number keeps the address it always had.
+  router.post('/whatsapp/inbound', requireSecret, express.json({ limit: '256kb' }), handle(DEFAULT_AISENSY_ACCOUNT));
+
+  // Every other number posts to its own address, so a message is never heard by another number's bots.
+  router.post('/whatsapp/inbound/:account', requireSecret, express.json({ limit: '256kb' }), async (req, res, next) => {
+    const account = String(req.params.account ?? '');
+    const known = await aisensyAccountExists(account).catch((error: unknown) => {
+      logs.server.error('automation', 'inbound account lookup', { error, account });
+      return false;
+    });
+    if (!known) {
+      res.status(404).json({ ok: false, error: 'Unknown AiSensy number' });
+      return;
+    }
+    handle(account)(req, res, next);
   });
 
   return router;

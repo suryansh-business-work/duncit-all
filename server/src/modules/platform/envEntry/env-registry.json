@@ -1775,7 +1775,9 @@
       "usedIn": [
         "server/src/modules/ai/automation/automation.options.ts",
         "server/src/modules/ai/automation/automation.router.ts",
+        "server/src/modules/ai/automation/bot/bot.numbers.ts",
         "server/src/modules/crm/marketing/campaigns/whatsapp/whatsapp.limit.ts",
+        "server/src/modules/platform/aisensy/aisensy.accounts.ts",
         "server/src/modules/platform/aisensy/aisensy.gateway.ts",
         "server/src/modules/platform/aisensy/aisensy.project.ts"
       ],
@@ -1792,6 +1794,7 @@
             "required": true
           },
           "usedIn": [
+            "server/src/modules/platform/aisensy/aisensy.accounts.ts",
             "server/src/modules/platform/aisensy/aisensy.gateway.ts"
           ]
         },
@@ -1844,7 +1847,7 @@
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/aisensy/aisensy.project.ts"
+            "server/src/modules/platform/aisensy/aisensy.accounts.ts"
           ]
         },
         {
@@ -1858,7 +1861,7 @@
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/aisensy/aisensy.project.ts"
+            "server/src/modules/platform/aisensy/aisensy.accounts.ts"
           ]
         },
         {
@@ -1886,7 +1889,8 @@
           },
           "usedIn": [
             "server/src/modules/ai/automation/automation.options.ts",
-            "server/src/modules/ai/automation/automation.router.ts"
+            "server/src/modules/ai/automation/automation.router.ts",
+            "server/src/modules/ai/automation/bot/bot.numbers.ts"
           ]
         },
         {

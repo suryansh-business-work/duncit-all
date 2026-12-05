@@ -62,6 +62,7 @@ export const aisensyService = {
       template_params,
       media: toMedia(input.media),
       buttons: toButtons(input.buttons),
+      account: trimmed(input.account_key) || null,
     });
     logs.server.info('aisensy', 'send', { campaign_name, submitted_message_id });
     return { ok: true, submitted_message_id, message: `Campaign "${campaign_name}" submitted` };

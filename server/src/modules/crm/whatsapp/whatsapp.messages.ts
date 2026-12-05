@@ -225,14 +225,16 @@ export function requirePhone(raw: string | null | undefined): string {
 }
 
 /** Someone who asked to stop may be answered only after they write again. */
-async function assertMayWrite(phone: string): Promise<void> {
+/** Refuses a person who opted out and has not written since. Also used by the WhatsApp bots. */
+export async function assertMayWrite(phone: string): Promise<void> {
   const lead = await WaUserLeadModel.findOne({ connection_key: KEY, phone }).select('opted_out_at last_received_at').lean();
   if (!lead?.opted_out_at) return;
   if (lead.last_received_at && lead.last_received_at > lead.opted_out_at) return;
   throw badInput('This person asked not to get messages. You can write again after they message you.');
 }
 
-async function assertMaySend(conn: WaConnectionRow): Promise<void> {
+/** Refuses an account that is not connected or has used today's limit. Also used by the WhatsApp bots. */
+export async function assertMaySend(conn: WaConnectionRow): Promise<void> {
   if (conn.status !== 'CONNECTED') throw badInput(NOT_CONNECTED_HELP);
   const [safety, usage] = await Promise.all([getSafety(), sendUsage(conn)]);
   if (usage.sent_today >= safety.daily_limit) throw badInput('Today’s sending limit is reached. Raise it in Sending limits or try tomorrow.');

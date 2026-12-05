@@ -35,6 +35,8 @@ const MODEL_PICKERS = 'packages/shell/src/ai-models';
 const STUDIO_FLAGS = 'packages/shell/src/studio-flags';
 /** The Earn journeys, host apply flow and survey gate mWeb mounts (@duncit/earn). */
 const EARN = 'packages/earn/src';
+/** The flow builder, flows list and run views the Agents (WhatsApp bots) and AI (email flows) consoles mount (@duncit/automation-builder). */
+const AUTOMATION_BUILDER = 'packages/automation-builder/src';
 
 /**
  * What the CRM app's own frame sends. A portal's frame sends the same from
@@ -95,11 +97,11 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   // A user's Chats tab is the CRM console's own section, mounted from its source.
   { connector: 'admin', sources: ['portals/admin/src', 'portals/crm/src/components/social-chats'], atLeast: 50 },
   { connector: 'ads', sources: ['portals/ads-portal/src'], atLeast: 3 },
-  { connector: 'ai', sources: ['portals/ai/src', MODEL_PICKERS], atLeast: 25 },
+  { connector: 'ai', sources: ['portals/ai/src', MODEL_PICKERS, AUTOMATION_BUILDER], atLeast: 25 },
   { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
   { connector: 'challenge', sources: ['portals/challenge-portal/src'], atLeast: 12 },
   { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`, STUDIO_FLAGS], atLeast: 5 },
-  { connector: 'agents', sources: ['portals/agents/src'], atLeast: 2 },
+  { connector: 'agents', sources: ['portals/agents/src', AUTOMATION_BUILDER], atLeast: 30 },
   { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`, CLUB_WHATSAPP], atLeast: 6 },
   { connector: 'communications', sources: ['portals/communications/src', 'packages/whatsapp-groups/src/queries.ts'], atLeast: 30 },
   // The Duncit CRM app is the same console on a phone, so its operations count too.

@@ -39,8 +39,9 @@ export interface AisensyWallet {
   name: string;
 }
 
-export async function aisensyWallet(): Promise<AisensyWallet> {
-  const raw = rowOf(await projectRequest(''));
+/** The project's wallet, tier and number; `account` picks the AiSensy number (absent: the Tech-portal one). */
+export async function aisensyWallet(account?: string | null): Promise<AisensyWallet> {
+  const raw = rowOf(await projectRequest('', undefined, undefined, account));
   const row = isRow(raw.data) ? raw.data : raw;
   const tier = text(row.wa_messaging_tier);
   // The names of what AiSensy answered, not the values: enough to see whether it says the limit some other way.

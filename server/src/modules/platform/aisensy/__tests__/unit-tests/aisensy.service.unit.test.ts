@@ -54,9 +54,16 @@ describe('send', () => {
     expect(out).toEqual({ ok: true, submitted_message_id: 'mid-1', message: 'Campaign "welcome" submitted' });
     expect(send).toHaveBeenCalledWith({
       campaign_name: 'welcome', destination: '919876543210', user_name: 'Asha', template_params: ['Asha', 'pod'],
-      media: { url: 'https://i/x.png', filename: '' }, buttons: [{ index: 0, value: 'abc' }],
+      media: { url: 'https://i/x.png', filename: '' }, buttons: [{ index: 0, value: 'abc' }], account: null,
     });
     expect(logs.server.info).toHaveBeenCalledWith('aisensy', 'send', { campaign_name: 'welcome', submitted_message_id: 'mid-1' });
+  });
+
+  it("sends from an added number when the caller names one, and from the Tech-portal number when it names none or blank", async () => {
+    await aisensyService.send(valid({ account_key: ' sales-k1 ' }));
+    expect(send).toHaveBeenLastCalledWith(expect.objectContaining({ account: 'sales-k1' }));
+    await aisensyService.send(valid({ account_key: '   ' }));
+    expect(send).toHaveBeenLastCalledWith(expect.objectContaining({ account: null }));
   });
 
   it('falls back to the default campaign when none is named, and says so when there is none at all', async () => {

@@ -3,6 +3,7 @@ jest.mock('@config/runtimeEnv', () => ({
 }));
 
 import { logs } from '@observability/log';
+import { AisensyAccountModel } from '../../aisensy.accounts.model';
 import { aisensyWallet, campaignOutcome, campaignUsage } from '../../aisensy.insights';
 
 /**
@@ -79,6 +80,19 @@ describe('the wallet', () => {
     expect(warn).toHaveBeenCalledWith('aisensy', 'messagingTier', expect.objectContaining({ tier: 'tier_2', fields: ['wa_messaging_tier', 'wa_number'] }));
     expect(JSON.stringify(warn.mock.calls)).not.toContain('15550001111');
     warn.mockRestore();
+  });
+
+  it('is read as the AiSensy number asked for: its own project and key', async () => {
+    const findOne = jest
+      .spyOn(AisensyAccountModel, 'findOne')
+      .mockReturnValue({ lean: jest.fn().mockResolvedValue({ key: 'second', project_id: '65e000000000000000000002', project_api_key: 'key-2' }) } as never);
+    answer({ credit: 200_000, billing_currency: 'INR', wa_display_name: 'Sales' });
+    expect(await aisensyWallet('second')).toMatchObject({ balance: 2, name: 'Sales' });
+    expect(findOne).toHaveBeenCalledWith({ key: 'second' });
+    const [{ url, init }] = calls();
+    expect(url).toBe('https://apis.aisensy.com/project-apis/v1/project/65e000000000000000000002');
+    expect(init.headers['X-AiSensy-Project-API-Pwd']).toBe('key-2');
+    findOne.mockRestore();
   });
 });
 

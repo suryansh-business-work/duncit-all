@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { envEntryService } from '@modules/platform/envEntry/envEntry.service';
 import { postJson } from './aisensy.transport';
+import { aisensyCredentials, isDefaultAccount } from './aisensy.accounts';
 
 /**
  * AiSensy — the WhatsApp provider, and the only file in the server that knows
@@ -26,7 +27,15 @@ import { postJson } from './aisensy.transport';
 const DEFAULT_BASE_URL = 'https://backend.aisensy.com';
 const CAMPAIGN_PATH = '/campaign/t1/api/v2';
 
-async function apiKey(): Promise<string> {
+/** The campaign key: Tech › Environment for the main number, the number's own row for any other. */
+async function apiKey(account?: string | null): Promise<string> {
+  if (!isDefaultAccount(account)) {
+    const { apiKey: key } = await aisensyCredentials(account);
+    if (key) return key;
+    throw new GraphQLError('This AiSensy number has no campaign API key. Add it in Agents › AiSensy › Numbers.', {
+      extensions: { code: 'BAD_REQUEST' },
+    });
+  }
   const key = await getRuntimeEnvValue('AISENSY_API_KEY');
   if (!key) {
     throw new GraphQLError('AiSensy is not configured. Add the API key in the Tech portal.', {
@@ -101,6 +110,8 @@ export interface CampaignMessage {
   media?: CampaignMedia;
   /** Only for a template whose CTA link carries a {{n}}. */
   buttons?: CampaignButton[];
+  /** The AiSensy number to send from; absent is the Tech-portal number. */
+  account?: string | null;
 }
 
 /** Human-readable reason out of an AiSensy error body. */
@@ -158,9 +169,13 @@ export function campaignSucceeded(body: any): boolean {
  * used, so "the key I just pasted is wrong" and "I pasted it into an entry that
  * isn't the default one" look identical from AiSensy's side.
  */
-async function failureMessage(body: any, status: number): Promise<string> {
+async function failureMessage(body: any, status: number, account?: string | null): Promise<string> {
   const reason = campaignErrorReason(body, status);
   if (status !== 401 && status !== 403) return `AiSensy error: ${reason} (HTTP ${status})`;
+  // An added number sends with its own key, kept in the Agents portal — not the Tech-portal entry's.
+  if (!isDefaultAccount(account)) {
+    return `AiSensy rejected the campaign API key of number "${account}" — fix it in Agents › AiSensy › Numbers (HTTP ${status}: ${reason})`;
+  }
   const entry = await envEntryService.resolveRuntime('AISENSY');
   const source = entry ? `entry "${entry.name}"` : 'no active default entry';
   return `AiSensy rejected the API key from ${source} (HTTP ${status}: ${reason})`;
@@ -220,13 +235,13 @@ export function campaignEndpoint(baseUrl: string): string {
 
 /** Send one campaign message; resolves to AiSensy's submitted_message_id. */
 export async function sendCampaign(message: CampaignMessage): Promise<string> {
-  const key = await apiKey();
+  const key = await apiKey(message.account);
   const url = campaignEndpoint(await getRuntimeEnvValue('AISENSY_BASE_URL'));
 
   const res = await postJson(url, campaignPayload(message, key));
 
   if (!res.ok || !campaignSucceeded(res.data)) {
-    throw new GraphQLError(await failureMessage(res.data, res.status), {
+    throw new GraphQLError(await failureMessage(res.data, res.status, message.account), {
       extensions: { code: 'BAD_GATEWAY' },
     });
   }

@@ -24,6 +24,7 @@ import {
   needsMedia,
   projectConfig,
 } from '../../aisensy.project';
+import { AisensyAccountModel } from '../../aisensy.accounts.model';
 
 const PROJECT_ID = 'a1b2c3d4e5f6a1b2c3d4e5f6';
 const BASE = `https://apis.aisensy.com/project-apis/v1/project/${PROJECT_ID}`;
@@ -490,5 +491,93 @@ describe('needsMedia', () => {
     ['', false],
   ])('%s → %s', (format, expected) => {
     expect(needsMedia(format)).toBe(expected);
+  });
+});
+
+describe('a second AiSensy number (account)', () => {
+  const SECOND_ID = 'b2c3d4e5f6a1b2c3d4e5f6a1';
+  const SECOND_BASE = `https://apis.aisensy.com/project-apis/v1/project/${SECOND_ID}`;
+  let findOne: jest.SpyInstance;
+
+  /** The number's stored row, as findOne(...).lean() answers it. Keys here are unsealed, so openToken returns them as written. */
+  const storedRow = (row: Record<string, unknown> | null) => {
+    findOne.mockReturnValue({ lean: jest.fn().mockResolvedValue(row) } as never);
+  };
+
+  beforeEach(() => {
+    findOne = jest.spyOn(AisensyAccountModel, 'findOne');
+  });
+  afterEach(() => findOne.mockRestore());
+
+  it('reads the number’s own project id and key, on the shared host', async () => {
+    configure();
+    mockEnv.AISENSY_PROJECT_API_BASE_URL = 'https://aisensy.example.test/';
+    storedRow({ key: 'second', project_id: SECOND_ID, project_api_key: 'second-key', api_key: '' });
+
+    await expect(projectConfig('second')).resolves.toEqual({
+      projectId: SECOND_ID,
+      key: 'second-key',
+      baseUrl: 'https://aisensy.example.test',
+    });
+    expect(findOne).toHaveBeenCalledWith({ key: 'second' });
+  });
+
+  it('is not configured when the number has no project key, whatever the main number has', async () => {
+    configure();
+    storedRow({ key: 'second', project_id: SECOND_ID, project_api_key: '', api_key: 'campaign-key' });
+
+    await expect(projectConfig('second')).resolves.toBeNull();
+    await expect(isProjectApiConfigured('second')).resolves.toBe(false);
+    await expect(isProjectApiConfigured()).resolves.toBe(true);
+  });
+
+  it('treats `default` as the Tech-portal number without reading any row', async () => {
+    configure();
+
+    await expect(projectConfig('default')).resolves.toMatchObject({ projectId: PROJECT_ID, key: 'project-key' });
+    expect(findOne).not.toHaveBeenCalled();
+  });
+
+  it('refuses a number that does not exist before calling out', async () => {
+    storedRow(null);
+
+    await expect(listCampaigns('gone')).rejects.toMatchObject({
+      message: 'That AiSensy number does not exist',
+      extensions: { code: 'NOT_FOUND' },
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('refuses a number whose stored project id is not the 24-hex id', async () => {
+    storedRow({ key: 'second', project_id: 'Sales project', project_api_key: 'second-key' });
+
+    await expect(listTemplates('second')).rejects.toThrow(/must be the 24-character id/);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('lists campaigns as the number: its project in the URL, its key in the header', async () => {
+    configure();
+    storedRow({ key: 'second', project_id: SECOND_ID, project_api_key: 'second-key' });
+    fetchMock.mockResolvedValue(reply({ campaigns: [{ _id: 'c1', name: 'sales_welcome' }] }));
+
+    const rows = await listCampaigns('second');
+
+    expect(rows.map((row) => row.name)).toEqual(['sales_welcome']);
+    const [url, init] = lastCall();
+    expect(url).toBe(`${SECOND_BASE}/campaigns`);
+    expect(init.method).toBe('POST');
+    expect((init.headers as Record<string, string>)['X-AiSensy-Project-API-Pwd']).toBe('second-key');
+  });
+
+  it('lists templates as the number', async () => {
+    configure();
+    storedRow({ key: 'second', project_id: SECOND_ID, project_api_key: 'second-key' });
+    fetchMock.mockResolvedValue(reply([]));
+
+    await expect(listTemplates('second')).resolves.toEqual([]);
+
+    const [url, init] = lastCall();
+    expect(url).toBe(`${SECOND_BASE}/wa_template/?limit=100&skip=0`);
+    expect(init.headers).toEqual({ Accept: 'application/json', 'X-AiSensy-Project-API-Pwd': 'second-key' });
   });
 });

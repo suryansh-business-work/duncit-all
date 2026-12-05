@@ -1,5 +1,15 @@
 import { logs } from '@observability/log';
-import { AutomationFlowModel, AutomationRunModel, type AutomationFlowFields } from './automation.model';
+import {
+  AutomationFlowModel,
+  AutomationRunModel,
+  DEFAULT_PROVIDER,
+  type AutomationFlowFields,
+  type WhatsappProvider,
+} from './automation.model';
+import { admitsSender, DEFAULT_NUMBER, providerOf, servesNumber, takeoverHoursOf, waitingRunFilter } from './bot/bot.routing';
+import { chatState, isQuiet, type ChatRef } from './bot/bot.state';
+import { recordBotEvent } from './bot/bot.events';
+import type { BotIgnoreReason } from './bot/bot.model';
 import { whatsappPreferenceService } from '@modules/platform/whatsapp/whatsapp.preference.service';
 import { resumeWithReply, startRun } from './automation.engine';
 import { hasKeywords, matchesKeywords } from './automation.vars';
@@ -23,6 +33,10 @@ export interface InboundWhatsapp {
   from: string;
   name: string;
   text: string;
+  /** Who delivered it; absent is AiSensy, the only provider before bots had a choice. */
+  provider?: WhatsappProvider;
+  /** The number it reached; absent is the AiSensy main number. */
+  account_key?: string;
 }
 
 /** Loose on purpose: a provider payload is read, never trusted, and every value it yields is coerced below. */
@@ -90,37 +104,88 @@ function matchingFlows(flows: LeanFlow[], trigger: string, text: string, extra: 
   return keyworded.length ? keyworded : candidates;
 }
 
-export async function inboundWhatsapp(message: InboundWhatsapp): Promise<{ resumed: number; started: number }> {
+export interface InboundOutcome {
+  resumed: number;
+  started: number;
+  /** Set when the message started nothing: why, as the bot log shows it. */
+  ignored?: BotIgnoreReason;
+}
+
+/** The bots that may hear this message: on this provider and number, letting this sender in, not quieted here. */
+async function eligibleFlows(ref: ChatRef): Promise<{ flows: LeanFlow[]; ignored?: BotIgnoreReason }> {
+  const active = await AutomationFlowModel.find({ channel: 'WHATSAPP', status: 'ACTIVE' }).lean<LeanFlow[]>();
+  const onNumber = active.filter((flow) => providerOf(flow) === ref.provider && servesNumber(flow, ref.account_key));
+  if (!onNumber.length) return { flows: [], ignored: 'NO_MATCHING_BOT' };
+  const admitted = onNumber.filter((flow) => admitsSender(flow, ref.contact_key));
+  if (!admitted.length) return { flows: [], ignored: 'TEST_MODE' };
+  const state = await chatState(ref);
+  const awake = admitted.filter((flow) => !isQuiet(state, takeoverHoursOf(flow)));
+  return awake.length ? { flows: awake } : { flows: [], ignored: 'TAKEN_OVER' };
+}
+
+async function ignore(ref: ChatRef, reason: BotIgnoreReason, text: string): Promise<InboundOutcome> {
+  await recordBotEvent({ ...ref, type: 'IGNORED', reason, text });
+  return { resumed: 0, started: 0, ignored: reason };
+}
+
+/** The reply a waiting run asked for — unless a person has taken the chat since. */
+async function resumeWaiting(ref: ChatRef, message: InboundWhatsapp): Promise<InboundOutcome | null> {
+  const waiting = await AutomationRunModel.findOne(waitingRunFilter(ref.provider, ref.account_key, ref.contact_key)).sort({ updated_at: -1 });
+  if (!waiting) return null;
+  const flow = await AutomationFlowModel.findById(waiting.flow_id).select('takeover_hours').lean<Pick<LeanFlow, 'takeover_hours'>>();
+  if (isQuiet(await chatState(ref), takeoverHoursOf(flow ?? {}))) return ignore(ref, 'TAKEN_OVER', message.text);
+  await resumeWithReply(waiting, message.text);
+  await recordBotEvent({
+    ...ref,
+    type: 'ROUTED',
+    reason: 'REPLY',
+    flow_id: String(waiting.flow_id),
+    flow_name: waiting.flow_name,
+    run_id: String(waiting._id),
+    text: message.text,
+  });
+  return { resumed: 1, started: 0 };
+}
+
+export async function inboundWhatsapp(message: InboundWhatsapp): Promise<InboundOutcome> {
+  const provider = message.provider ?? DEFAULT_PROVIDER;
+  const ref: ChatRef = { provider, account_key: message.account_key || DEFAULT_NUMBER, contact_key: message.from };
   // STOP / START is a preference change, never the opening of a flow.
   const keyword = await whatsappPreferenceService.applyReplyKeyword(message.from, message.text);
   // An outreach lead writing back, or opting out (read from the preference just applied), stops its sequences.
   await noteOutreachReply('WHATSAPP', message.from);
-  if (keyword) return { resumed: 0, started: 0 };
-  const waiting = await AutomationRunModel.findOne({
-    status: 'WAITING_REPLY',
-    mode: 'LIVE',
-    channel: 'WHATSAPP',
-    contact_key: message.from,
-  }).sort({ updated_at: -1 });
-  if (waiting) {
-    await resumeWithReply(waiting, message.text);
-    return { resumed: 1, started: 0 };
-  }
+  if (keyword) return ignore(ref, 'OPT_OUT_KEYWORD', message.text);
 
-  const flows = await AutomationFlowModel.find({ channel: 'WHATSAPP', status: 'ACTIVE' }).lean<LeanFlow[]>();
-  const chosen = matchingFlows(flows, 'INBOUND_MESSAGE', message.text, () => true);
+  const resumed = await resumeWaiting(ref, message);
+  if (resumed) return resumed;
+
+  const eligible = await eligibleFlows(ref);
+  if (eligible.ignored) return ignore(ref, eligible.ignored, message.text);
+  const chosen = matchingFlows(eligible.flows, 'INBOUND_MESSAGE', message.text, () => true);
+  if (!chosen.length) return ignore(ref, 'NO_MATCHING_BOT', message.text);
+  let started = 0;
   for (const flow of chosen) {
-    await startRun({
-      flow: { id: String(flow._id), name: flow.name, channel: 'WHATSAPP' },
-      graph: { nodes: flow.nodes, edges: flow.edges },
-      contact: { name: message.name || message.from, phone: message.from, email: '' },
-      text: message.text,
-      subject: '',
-      mode: 'LIVE',
-      deliver: true,
-    }).catch((error) => logs.server.error('automation', 'inboundWhatsapp', { error, flow_id: String(flow._id) }));
+    try {
+      const run = await startRun({
+        flow: { id: String(flow._id), name: flow.name, channel: 'WHATSAPP' },
+        graph: { nodes: flow.nodes, edges: flow.edges },
+        contact: { name: message.name || message.from, phone: message.from, email: '' },
+        text: message.text,
+        subject: '',
+        mode: 'LIVE',
+        deliver: true,
+        provider,
+        account_key: ref.account_key,
+      });
+      await recordBotEvent({ ...ref, type: 'ROUTED', reason: 'STARTED', flow_id: String(flow._id), flow_name: flow.name, run_id: String(run._id), text: message.text });
+      started += 1;
+    } catch (error) {
+      logs.server.error('automation', 'inboundWhatsapp', { error, flow_id: String(flow._id) });
+      const detail = error instanceof Error ? error.message : String(error);
+      await recordBotEvent({ ...ref, type: 'SEND_FAILED', reason: 'START_FAILED', flow_id: String(flow._id), flow_name: flow.name, text: message.text, detail });
+    }
   }
-  return { resumed: 0, started: chosen.length };
+  return { resumed: 0, started };
 }
 
 export interface InboundEmail {

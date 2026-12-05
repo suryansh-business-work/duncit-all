@@ -12,7 +12,10 @@ import { AiPromptModel } from '@modules/ai/prompt/prompt.model';
 import { detectVariables, emailTemplateService } from '@modules/content/emailTemplate/emailTemplate.service';
 import { CHROME_VARS } from '@services/email/catalogue';
 import { EMAIL_CATEGORIES } from '@services/email/email.provider';
-import type { AutomationChannel } from './automation.model';
+import { aisensyCredentials, isDefaultAccount } from '@modules/platform/aisensy/aisensy.accounts';
+import { connectedAccounts } from '@modules/crm/whatsapp/whatsapp.accounts';
+import { DEFAULT_PROVIDER, type AutomationChannel, type WhatsappProvider } from './automation.model';
+import { kindsFor } from './automation.graph';
 
 /**
  * Everything the builder's step settings pick from, in one read.
@@ -28,13 +31,24 @@ export const WHATSAPP_WEBHOOK_PATH = '/automation/whatsapp/inbound';
 /** Variables a template must not ask the operator for: sendEmail supplies them. */
 const CHROME_KEYS = new Set(CHROME_VARS.map((row) => row.key));
 
-async function whatsappOptions() {
-  const [configured, projectConfigured] = await Promise.all([isAisensyConfigured(), isProjectApiConfigured()]);
+/** Whether this AiSensy number can send templates: the main number's key, or the number's own. */
+async function campaignKeySet(account?: string | null): Promise<boolean> {
+  if (isDefaultAccount(account)) return isAisensyConfigured();
+  return Boolean((await aisensyCredentials(account)).apiKey);
+}
+
+/** An OpenWA bot has no templates or webhook to show; it is ready when a number is linked. */
+async function openWaOptions() {
+  return { whatsapp_configured: (await connectedAccounts()).length > 0 };
+}
+
+async function whatsappOptions(account?: string | null) {
+  const [configured, projectConfigured] = await Promise.all([campaignKeySet(account), isProjectApiConfigured(account)]);
   let campaigns: Awaited<ReturnType<typeof listCampaigns>> = [];
   let templates: Awaited<ReturnType<typeof listTemplates>> = [];
   if (projectConfigured) {
     try {
-      [campaigns, templates] = await Promise.all([listCampaigns(), listTemplates()]);
+      [campaigns, templates] = await Promise.all([listCampaigns(account), listTemplates(account)]);
     } catch (error) {
       // The Project API is a second credential; a flow can still name a campaign by hand.
       logs.server.warn('automation', 'options', { error, msg: 'AiSensy Project API could not be read' });
@@ -51,7 +65,7 @@ async function whatsappOptions() {
     campaigns,
     templates,
     saved_campaign_names: saved.map((row: any) => ({ id: String(row._id), name: row.name, description: row.description ?? '' })),
-    webhook_url: `${trimTrailingSlash(serverUrl)}${WHATSAPP_WEBHOOK_PATH}`,
+    webhook_url: `${trimTrailingSlash(serverUrl)}${WHATSAPP_WEBHOOK_PATH}${isDefaultAccount(account) ? '' : `/${account}`}`,
     webhook_secret_set: Boolean(secret),
   };
 }
@@ -89,13 +103,23 @@ async function emailOptions() {
   };
 }
 
-export async function automationOptions(channel: AutomationChannel) {
-  const [prompts, channelOptions] = await Promise.all([
+function channelOptions(channel: AutomationChannel, provider: WhatsappProvider, account?: string | null) {
+  if (channel === 'EMAIL') return emailOptions();
+  return provider === 'OPENWA' ? openWaOptions() : whatsappOptions(account);
+}
+
+export async function automationOptions(
+  channel: AutomationChannel,
+  provider: WhatsappProvider = DEFAULT_PROVIDER,
+  account?: string | null
+) {
+  const [prompts, options] = await Promise.all([
     AiPromptModel.find({ is_active: { $ne: false } }).select('name category kind').sort({ kind: 1, name: 1 }).lean(),
-    channel === 'WHATSAPP' ? whatsappOptions() : emailOptions(),
+    channelOptions(channel, provider, account),
   ]);
   return {
     channel,
+    node_kinds: [...kindsFor(channel, provider)],
     variables: WA_VARIABLES.map((row) => ({ name: row.name, description: row.description })),
     prompts: prompts.map((row: any) => ({ id: String(row._id), name: row.name, category: row.category ?? '', kind: row.kind })),
     // Every field the schema declares, whatever the channel — the client reads one shape.
@@ -110,6 +134,6 @@ export async function automationOptions(channel: AutomationChannel) {
     email_templates: [],
     email_categories: [],
     mailboxes: [],
-    ...channelOptions,
+    ...options,
   };
 }

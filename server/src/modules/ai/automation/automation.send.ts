@@ -8,6 +8,7 @@ import { emailTemplateService } from '@modules/content/emailTemplate/emailTempla
 import { sendHtmlEmail } from '@services/email/email.service';
 import { EMAIL_CATEGORIES, type EmailCategory } from '@services/email/email.provider';
 import { renderVars } from './automation.vars';
+import { noteSend } from './bot/bot.send';
 import { list, str } from './automation.graph';
 import type { StepContext, StepResult } from './automation.types';
 
@@ -99,7 +100,9 @@ export async function sendWhatsappStep(ctx: StepContext): Promise<StepResult> {
       template_params: params,
       media,
       buttons,
+      account_key: run.account_key || undefined,
     });
+    await noteSend(run, true, text, `Sent via campaign "${campaignName}"`);
     await WaMessageLogModel.create({
       ...log,
       status: 'SENT',
@@ -115,6 +118,7 @@ export async function sendWhatsappStep(ctx: StepContext): Promise<StepResult> {
     };
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
+    await noteSend(run, false, text, reason);
     await WaMessageLogModel.create({
       ...log,
       status: 'FAILED',

@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import { AISENSY_PROJECT_ID_RE, aisensyCredentials } from './aisensy.accounts';
 
 /**
  * AiSensy Project API — the READ side of AiSensy.
@@ -30,34 +31,33 @@ interface ProjectConfig {
   baseUrl: string;
 }
 
+/** Which AiSensy number a Project API call is for; absent or `default` is the Tech-portal number. */
+export type AisensyAccountKey = string | null | undefined;
+
 const trimmed = (v: unknown) => String(v ?? '').trim();
 
-/** The project credentials, or null when the Tech portal has not set them. */
-export async function projectConfig(): Promise<ProjectConfig | null> {
-  const [projectId, key, baseUrl] = await Promise.all([
-    getRuntimeEnvValue('AISENSY_PROJECT_ID'),
-    getRuntimeEnvValue('AISENSY_PROJECT_API_KEY'),
+/** One number's project credentials, or null when they are not set. The host is shared by every number. */
+export async function projectConfig(account?: AisensyAccountKey): Promise<ProjectConfig | null> {
+  const [credentials, baseUrl] = await Promise.all([
+    aisensyCredentials(account),
     getRuntimeEnvValue('AISENSY_PROJECT_API_BASE_URL'),
   ]);
-  if (!trimmed(projectId) || !trimmed(key)) return null;
+  if (!credentials.projectId || !credentials.projectKey) return null;
   return {
-    projectId: trimmed(projectId),
-    key: trimmed(key),
+    projectId: credentials.projectId,
+    key: credentials.projectKey,
     baseUrl: (trimmed(baseUrl) || DEFAULT_BASE_URL).replace(/\/$/, ''),
   };
 }
 
-export async function isProjectApiConfigured(): Promise<boolean> {
-  return (await projectConfig()) !== null;
+export async function isProjectApiConfigured(account?: AisensyAccountKey): Promise<boolean> {
+  return (await projectConfig(account)) !== null;
 }
 
 const notConfigured = () =>
   new GraphQLError('Add the AiSensy Project ID and Project API Key in the Tech portal', {
     extensions: { code: 'BAD_REQUEST' },
   });
-
-/** AiSensy project ids are Mongo-style 24-hex — the dashboard URL's id, never the name. */
-const PROJECT_ID_RE = /^[\da-f]{24}$/i;
 
 const badProjectId = () =>
   new GraphQLError(
@@ -72,11 +72,13 @@ export async function projectRequest(
   path: string,
   postBody?: Record<string, unknown>,
   /** Only for verbs that carry no body — DELETE. A body always means POST. */
-  bodylessMethod?: 'DELETE'
+  bodylessMethod?: 'DELETE',
+  /** The number to call as; absent is the Tech-portal number. */
+  account?: AisensyAccountKey
 ): Promise<unknown> {
-  const config = await projectConfig();
+  const config = await projectConfig(account);
   if (!config) throw notConfigured();
-  if (!PROJECT_ID_RE.test(config.projectId)) throw badProjectId();
+  if (!AISENSY_PROJECT_ID_RE.test(config.projectId)) throw badProjectId();
   // The project itself is the bare address: a trailing slash there is a 404.
   const project = `${config.baseUrl}/project-apis/v1/project/${config.projectId}`;
   const url = path ? `${project}/${path}` : project;
@@ -477,9 +479,9 @@ function paramCount(body: string): number {
 }
 
 /** The project's campaigns, as AiSensy has them right now. */
-export async function listCampaigns(): Promise<AisensyCampaign[]> {
+export async function listCampaigns(account?: AisensyAccountKey): Promise<AisensyCampaign[]> {
   const rows = await listAll(
-    (skip) => projectRequest(CAMPAIGNS_PATH, { skip, limit: PAGE_SIZE, campaignType: 'ALL' }),
+    (skip) => projectRequest(CAMPAIGNS_PATH, { skip, limit: PAGE_SIZE, campaignType: 'ALL' }, undefined, account),
     (row) => str(row, '_id', 'id') || str(row, 'name', 'campaignName')
   );
   return rows.map((row) => ({
@@ -495,9 +497,9 @@ export async function listCampaigns(): Promise<AisensyCampaign[]> {
 }
 
 /** The project's WhatsApp message templates. */
-export async function listTemplates(): Promise<AisensyTemplate[]> {
+export async function listTemplates(account?: AisensyAccountKey): Promise<AisensyTemplate[]> {
   const rows = await listAll(
-    (skip) => projectRequest(`${TEMPLATES_PATH}?limit=${PAGE_SIZE}&skip=${skip}`),
+    (skip) => projectRequest(`${TEMPLATES_PATH}?limit=${PAGE_SIZE}&skip=${skip}`, undefined, undefined, account),
     // The same template exists once per language, so the name alone is not a row.
     (row) =>
       str(row, '_id', 'id') ||

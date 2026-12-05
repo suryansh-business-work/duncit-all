@@ -275,6 +275,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   aiOverviewTypeDefs: 'ai',
   aiMonitoringTypeDefs: 'ai',
   automationTypeDefs: 'ai',
+  // WhatsApp bots (Agents portal): numbers, sessions, logs, controls — lent to the agents connector.
+  whatsappBotTypeDefs: 'ai',
   workflowTypeDefs: 'workflows',
 
   websiteContentTypeDefs: 'website',

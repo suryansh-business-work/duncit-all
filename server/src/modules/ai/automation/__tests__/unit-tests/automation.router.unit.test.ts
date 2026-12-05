@@ -17,12 +17,17 @@ jest.mock('./../../automation.inbound', () => ({
   ...jest.requireActual('./../../automation.inbound'),
   inboundWhatsapp: jest.fn(),
 }));
+jest.mock('@modules/platform/aisensy/aisensy.accounts', () => ({
+  DEFAULT_AISENSY_ACCOUNT: 'default',
+  aisensyAccountExists: jest.fn(),
+}));
 // What a receipt is, and what becomes of it, is the campaigns' own (whatsapp.outcomes.int.test.ts).
 jest.mock('@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes', () => ({ parseReceipt: jest.fn(), takeReceipt: jest.fn() }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
 import { parseReceipt, takeReceipt } from '@modules/crm/marketing/campaigns/whatsapp/whatsapp.outcomes';
+import { aisensyAccountExists } from '@modules/platform/aisensy/aisensy.accounts';
 import { inboundWhatsapp } from '../../automation.inbound';
 import { buildAutomationRouter } from '../../automation.router';
 
@@ -34,6 +39,7 @@ const mockInbound = inboundWhatsapp as jest.Mock;
 const mockError = logs.server.error as jest.Mock;
 const mockParse = parseReceipt as jest.Mock;
 const mockTake = takeReceipt as jest.Mock;
+const mockExists = aisensyAccountExists as jest.Mock;
 
 const app = express().use('/automation', buildAutomationRouter());
 
@@ -58,6 +64,7 @@ beforeEach(() => {
   mockInbound.mockResolvedValue({ resumed: 0, started: 1 });
   mockParse.mockReturnValue(null);
   mockTake.mockReset().mockResolvedValue(true);
+  mockExists.mockReset().mockResolvedValue(true);
 });
 
 describe('POST /automation/whatsapp/inbound', () => {
@@ -66,14 +73,20 @@ describe('POST /automation/whatsapp/inbound', () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ ok: true });
-    expect(mockInbound).toHaveBeenCalledWith({ from: '919800000000', name: 'Asha', text: 'Hi, is the pod on?' });
+    expect(mockInbound).toHaveBeenCalledWith({
+      from: '919800000000',
+      name: 'Asha',
+      text: 'Hi, is the pod on?',
+      provider: 'AISENSY',
+      account_key: 'default',
+    });
   });
 
   it('accepts the secret from the x-webhook-secret header too', async () => {
     const res = await request(app).post(PATH).set('x-webhook-secret', SECRET).send({ from: '+91 98000 00000', text: 'hello' });
 
     expect(res.body).toEqual({ ok: true });
-    expect(mockInbound).toHaveBeenCalledWith({ from: '919800000000', name: '', text: 'hello' });
+    expect(mockInbound).toHaveBeenCalledWith({ from: '919800000000', name: '', text: 'hello', provider: 'AISENSY', account_key: 'default' });
   });
 
   it('acknowledges an event that is neither a message nor a receipt as ignored, without starting anything', async () => {
@@ -145,6 +158,42 @@ describe('POST /automation/whatsapp/inbound', () => {
     await new Promise((resolve) => setImmediate(resolve));
 
     expect(res.body).toEqual({ ok: true });
-    expect(mockError).toHaveBeenCalledWith('automation', 'inbound', { error: failure, from: '919800000000' });
+    expect(mockError).toHaveBeenCalledWith('automation', 'inbound', { error: failure, from: '919800000000', account: 'default' });
+  });
+});
+
+describe('POST /automation/whatsapp/inbound/:account', () => {
+  it("hands an added number's message on as that number's, so only its bots hear it", async () => {
+    const res = await request(app).post(`${PATH}/sales-k1?secret=${SECRET}`).send(META_MESSAGE);
+
+    expect(res.status).toBe(200);
+    expect(mockExists).toHaveBeenCalledWith('sales-k1');
+    expect(mockInbound).toHaveBeenCalledWith(expect.objectContaining({ provider: 'AISENSY', account_key: 'sales-k1', from: '919800000000' }));
+  });
+
+  it('answers 404 for a number that is not added, without handing anything on', async () => {
+    mockExists.mockResolvedValue(false);
+    const res = await request(app).post(`${PATH}/ghost?secret=${SECRET}`).send(META_MESSAGE);
+
+    expect(res.status).toBe(404);
+    expect(res.body).toEqual({ ok: false, error: 'Unknown AiSensy number' });
+    expect(mockInbound).not.toHaveBeenCalled();
+  });
+
+  it('treats a failed number lookup as unknown and logs it rather than hiding it', async () => {
+    const failure = new Error('db down');
+    mockExists.mockRejectedValue(failure);
+    const res = await request(app).post(`${PATH}/sales-k1?secret=${SECRET}`).send(META_MESSAGE);
+
+    expect(res.status).toBe(404);
+    expect(mockError).toHaveBeenCalledWith('automation', 'inbound account lookup', { error: failure, account: 'sales-k1' });
+    expect(mockInbound).not.toHaveBeenCalled();
+  });
+
+  it('still checks the secret first on a per-number address', async () => {
+    const res = await request(app).post(`${PATH}/sales-k1?secret=wrong`).send(META_MESSAGE);
+
+    expect(res.status).toBe(403);
+    expect(mockExists).not.toHaveBeenCalled();
   });
 });

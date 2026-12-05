@@ -8,6 +8,7 @@ import {
   type AutomationGraph,
   type AutomationRunMode,
   type IAutomationRun,
+  type WhatsappProvider,
 } from './automation.model';
 import { executeNode } from './automation.nodes';
 import { initialVars, withReply } from './automation.vars';
@@ -37,6 +38,9 @@ export interface StartRunInput {
   subject: string;
   mode: AutomationRunMode;
   deliver: boolean;
+  /** WhatsApp: the provider and number the run talks through. */
+  provider?: WhatsappProvider;
+  account_key?: string;
 }
 
 /** The phone digits or the lower-cased email — what an incoming reply is matched on. */
@@ -60,6 +64,7 @@ export async function startRun(input: StartRunInput): Promise<IAutomationRun> {
     flow_id: input.flow.id,
     flow_name: input.flow.name,
     channel: input.flow.channel,
+    ...(input.flow.channel === 'WHATSAPP' && input.provider ? { provider: input.provider, account_key: input.account_key ?? '' } : {}),
     mode: input.mode,
     deliver: input.deliver,
     status: 'RUNNING',

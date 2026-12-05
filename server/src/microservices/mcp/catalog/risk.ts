@@ -198,6 +198,13 @@ const CONFIRM_FIELDS = new Set([
   'setClubWhatsappGlobalStop',
   // A WhatsApp group changes on the spot for everyone in it.
   'waCreateGroup',
+  // WhatsApp bots: a live run writes to a real person; a test with delivery on does too;
+  // activating a bot or switching it on for a number makes it answer everyone who writes there.
+  'startAutomationRun',
+  'startAutomationTest',
+  'resumeAutomationTest',
+  'setAutomationFlowStatus',
+  'setWhatsappBotNumbers',
   'waAddGroupMembers',
   'waRemoveGroupMembers',
   'waPromoteGroupAdmins',
@@ -450,6 +457,11 @@ const OUTWARD_FIELDS = new Set([
   'removeGoogleDrivePermission',
   'trashGoogleDriveFile',
   'restoreGoogleDriveFile',
+  // WhatsApp bots: these write to real people, or ask AiSensy about a number.
+  'startAutomationRun',
+  'startAutomationTest',
+  'resumeAutomationTest',
+  'checkAisensyNumber',
   // App Web Simulator: these act on a real application in a real browser.
   'createSimulatorSession',
   'authenticateSimulatorSession',

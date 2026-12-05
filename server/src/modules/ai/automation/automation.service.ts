@@ -5,6 +5,7 @@ import {
   AutomationFlowModel,
   AutomationRunModel,
   FLOW_STATUSES,
+  WHATSAPP_PROVIDERS,
   type AutomationChannel,
   type AutomationContact,
   type AutomationFlowStatus,
@@ -12,7 +13,10 @@ import {
   type AutomationRunMode,
   type IAutomationFlow,
   type IAutomationRun,
+  type WhatsappProvider,
 } from './automation.model';
+import { botIssues, botSettings, testAccountOf, type BotSettingsInput } from './bot/bot.settings';
+import { providerOf } from './bot/bot.routing';
 import { normalizeGraph, str, triggerOf, validateGraph, type GraphIssue } from './automation.graph';
 import { advance, cancelRun, resumeTimeout, resumeWithReply, startRun } from './automation.engine';
 import { isWhatsappDestination } from '@utils/phone';
@@ -28,7 +32,7 @@ export interface GraphInput {
   edges?: Array<{ id: string; source: string; source_handle?: string | null; target: string }> | null;
 }
 
-export interface SaveFlowInput extends GraphInput {
+export interface SaveFlowInput extends GraphInput, BotSettingsInput {
   id?: string | null;
   name: string;
   description?: string | null;
@@ -47,6 +51,8 @@ export interface TestInput extends GraphInput {
   text?: string | null;
   subject?: string | null;
   deliver?: boolean | null;
+  /** WhatsApp: the number the test talks through; absent is the bot's first number. */
+  account_key?: string | null;
 }
 
 export interface TestReplyInput {
@@ -58,16 +64,22 @@ export interface TestReplyInput {
 /** A flow as the API returns it: the graph with each node's data as JSON, plus what is wrong with it. */
 export function toPubFlow(doc: IAutomationFlow) {
   const graph: AutomationGraph = { nodes: doc.nodes, edges: doc.edges };
+  const provider = providerOf(doc);
   return {
     id: String(doc._id),
     name: doc.name,
     description: doc.description,
     channel: doc.channel,
+    provider,
+    numbers: doc.numbers ?? [],
+    test_mode: Boolean(doc.test_mode),
+    test_numbers: doc.test_numbers ?? [],
+    takeover_hours: doc.takeover_hours ?? 0,
     status: doc.status,
     nodes: doc.nodes.map((node) => ({ id: node.id, kind: node.kind, x: node.x, y: node.y, data: JSON.stringify(node.data ?? {}) })),
     edges: doc.edges.map((edge) => ({ id: edge.id, source: edge.source, source_handle: edge.source_handle, target: edge.target })),
     trigger: triggerOf(graph),
-    issues: validateGraph(graph, doc.channel),
+    issues: [...validateGraph(graph, doc.channel, provider), ...botIssues(doc)],
     run_count: doc.run_count,
     last_run_at: iso(doc.last_run_at),
     created_at: iso(doc.created_at),
@@ -76,11 +88,16 @@ export function toPubFlow(doc: IAutomationFlow) {
 }
 
 export function toPubRun(doc: IAutomationRun) {
+  // A hydrated run's steps and messages are subdocuments: spread, they carry only
+  // Mongoose internals, so their fields are read from the plain object.
+  const { steps, messages } = doc.toObject<Pick<IAutomationRun, 'steps' | 'messages'>>();
   return {
     id: String(doc._id),
     flow_id: String(doc.flow_id),
     flow_name: doc.flow_name,
     channel: doc.channel,
+    provider: doc.channel === 'WHATSAPP' ? providerOf(doc) : null,
+    account_key: doc.account_key || (doc.channel === 'WHATSAPP' ? 'default' : ''),
     mode: doc.mode,
     deliver: doc.deliver,
     status: doc.status,
@@ -89,8 +106,8 @@ export function toPubRun(doc: IAutomationRun) {
     trigger_subject: doc.trigger_subject,
     variables_json: JSON.stringify(doc.variables ?? {}),
     current_node_id: doc.current_node_id,
-    steps: doc.steps.map((step) => ({ ...step, at: step.at.toISOString() })),
-    messages: doc.messages.map((message) => ({ ...message, at: message.at.toISOString() })),
+    steps: steps.map((step) => ({ ...step, at: step.at.toISOString() })),
+    messages: messages.map((message) => ({ ...message, at: message.at.toISOString() })),
     error: doc.error,
     started_at: iso(doc.started_at),
     finished_at: iso(doc.finished_at),
@@ -99,9 +116,14 @@ export function toPubRun(doc: IAutomationRun) {
   };
 }
 
-/** Refuse a graph that cannot run, naming every fix at once. */
-function assertRunnable(graph: AutomationGraph, channel: AutomationChannel): void {
-  const issues: GraphIssue[] = validateGraph(graph, channel);
+/** Refuse a graph that cannot run, naming every fix at once. `extra` adds the bot's own (its numbers). */
+function assertRunnable(
+  graph: AutomationGraph,
+  channel: AutomationChannel,
+  provider?: WhatsappProvider,
+  extra: GraphIssue[] = []
+): void {
+  const issues: GraphIssue[] = [...validateGraph(graph, channel, provider), ...extra];
   if (!issues.length) return;
   throw new GraphQLError(`The flow is not ready: ${issues.map((issue) => issue.message).join('; ')}`, {
     extensions: { code: 'BAD_USER_INPUT', issues },
@@ -137,8 +159,12 @@ async function runOrThrow(id: string): Promise<IAutomationRun> {
 }
 
 export const automationService = {
-  list: (channel: AutomationChannel) =>
-    AutomationFlowModel.find({ channel }).sort({ updated_at: -1 }).exec(),
+  /** A channel's flows; for WhatsApp, optionally one provider's bots (a flow saved before providers is AiSensy's). */
+  list: (channel: AutomationChannel, provider?: WhatsappProvider | null) => {
+    const filter: Record<string, unknown> = { channel };
+    if (channel === 'WHATSAPP' && provider) filter.provider = provider === 'AISENSY' ? { $in: ['AISENSY', null] } : provider;
+    return AutomationFlowModel.find(filter).sort({ updated_at: -1 }).exec();
+  },
 
   get: (id: string) => (mongoose.isValidObjectId(id) ? AutomationFlowModel.findById(id).exec() : null),
 
@@ -146,23 +172,28 @@ export const automationService = {
     if (!AUTOMATION_CHANNELS.includes(input.channel)) throw badInput('Pick a channel');
     const name = str(input.name).slice(0, 80);
     if (!name) throw badInput('Give the flow a name');
+    if (input.provider && !WHATSAPP_PROVIDERS.includes(input.provider)) throw badInput('Pick AiSensy or OpenWA');
     const graph = normalizeGraph(input);
+    const existing = input.id ? await flowOrThrow(input.id) : null;
+    if (existing && existing.channel !== input.channel) throw badInput('A flow cannot change channel');
+    if (existing && input.provider && input.provider !== providerOf(existing)) throw badInput('A bot cannot change provider — duplicate it instead');
+    const bot = input.channel === 'WHATSAPP' ? await botSettings(input, existing) : {};
     const set = {
       name,
       description: str(input.description).slice(0, 300),
       nodes: graph.nodes,
       edges: graph.edges,
+      ...bot,
       updated_by: actor,
     };
-    if (input.id) {
-      const doc = await flowOrThrow(input.id);
-      if (doc.channel !== input.channel) throw badInput('A flow cannot change channel');
+    if (existing) {
       // An active flow that stops being runnable is paused rather than left
       // running a graph the server would refuse to start.
-      const status: AutomationFlowStatus =
-        doc.status === 'ACTIVE' && validateGraph(graph, doc.channel).length ? 'PAUSED' : doc.status;
-      doc.set({ ...set, status });
-      return doc.save();
+      const next = { ...existing.toObject(), ...set };
+      const broken = validateGraph(graph, existing.channel, providerOf(next)).length > 0 || botIssues(next).length > 0;
+      const status: AutomationFlowStatus = existing.status === 'ACTIVE' && broken ? 'PAUSED' : existing.status;
+      existing.set({ ...set, status });
+      return existing.save();
     }
     return AutomationFlowModel.create({ ...set, channel: input.channel, status: 'DRAFT', created_by: actor });
   },
@@ -170,7 +201,7 @@ export const automationService = {
   async setStatus(id: string, status: AutomationFlowStatus, actor: string): Promise<IAutomationFlow> {
     if (!FLOW_STATUSES.includes(status)) throw badInput('Unknown status');
     const doc = await flowOrThrow(id);
-    if (status === 'ACTIVE') assertRunnable({ nodes: doc.nodes, edges: doc.edges }, doc.channel);
+    if (status === 'ACTIVE') assertRunnable({ nodes: doc.nodes, edges: doc.edges }, doc.channel, providerOf(doc), botIssues(doc));
     doc.status = status;
     doc.updated_by = actor;
     return doc.save();
@@ -189,6 +220,15 @@ export const automationService = {
       name: `${doc.name} (copy)`.slice(0, 80),
       description: doc.description,
       channel: doc.channel,
+      ...(doc.channel === 'WHATSAPP'
+        ? {
+            provider: providerOf(doc),
+            numbers: doc.numbers ?? [],
+            test_mode: Boolean(doc.test_mode),
+            test_numbers: doc.test_numbers ?? [],
+            takeover_hours: doc.takeover_hours,
+          }
+        : {}),
       status: 'DRAFT',
       nodes: doc.nodes,
       edges: doc.edges,
@@ -219,7 +259,7 @@ export const automationService = {
   async startTest(input: TestInput): Promise<IAutomationRun> {
     const flow = await flowOrThrow(input.flow_id);
     const graph = normalizeGraph(input);
-    assertRunnable(graph, flow.channel);
+    assertRunnable(graph, flow.channel, providerOf(flow));
     return startRun({
       flow: { id: String(flow._id), name: flow.name, channel: flow.channel },
       graph,
@@ -228,6 +268,8 @@ export const automationService = {
       subject: str(input.subject).slice(0, 300),
       mode: 'TEST',
       deliver: Boolean(input.deliver),
+      provider: providerOf(flow),
+      account_key: await testAccountOf(flow, input.account_key),
     });
   },
 
@@ -242,10 +284,15 @@ export const automationService = {
   },
 
   /** A live run for one person, started by hand from the builder. */
-  async startLive(flowId: string, contact: ContactInput, text: string | null | undefined): Promise<IAutomationRun> {
+  async startLive(
+    flowId: string,
+    contact: ContactInput,
+    text: string | null | undefined,
+    accountKey?: string | null
+  ): Promise<IAutomationRun> {
     const flow = await flowOrThrow(flowId);
     const graph: AutomationGraph = { nodes: flow.nodes, edges: flow.edges };
-    assertRunnable(graph, flow.channel);
+    assertRunnable(graph, flow.channel, providerOf(flow), botIssues(flow));
     return startRun({
       flow: { id: String(flow._id), name: flow.name, channel: flow.channel },
       graph,
@@ -254,6 +301,8 @@ export const automationService = {
       subject: '',
       mode: 'LIVE',
       deliver: true,
+      provider: providerOf(flow),
+      account_key: await testAccountOf(flow, accountKey),
     });
   },
 

@@ -157,3 +157,11 @@ export const ROLE_CATALOG: RoleDefinition[] = [
 
 // The portal login gate (PORTAL_ROLE_REQUIREMENTS / PORTAL_GATE_EXEMPT_KEYS /
 // assertPortalLogin) now lives in @modules/portals.
+
+/** The platform an account signed up on (user.signup.ts); exactly one per account. */
+export const SIGNUP_PLATFORMS = ['ANDROID', 'IOS', 'MWEB', 'OTHER'] as const;
+export type SignupPlatform = (typeof SIGNUP_PLATFORMS)[number];
+
+/** RECORDED at creation; INFERRED by the backfill from the earliest history. */
+export const SIGNUP_SOURCES = ['RECORDED', 'INFERRED'] as const;
+export type SignupSource = (typeof SIGNUP_SOURCES)[number];

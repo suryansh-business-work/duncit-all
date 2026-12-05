@@ -32,6 +32,7 @@ const ROWS = [
 const coverage = (rows = ROWS) => ({
   assessed_version: '0.33.0',
   engine: 'baileys',
+  engines: ['baileys'],
   total: 207,
   by_status: [{ key: 'IMPLEMENTED', count: 135 }],
   by_access: [],
@@ -81,6 +82,7 @@ describe('openwa_coverage', () => {
     expect(result).toEqual({
       assessed_version: '0.33.0',
       engine: 'baileys',
+      engines: ['baileys'],
       total: 207,
       by_status: [{ key: 'IMPLEMENTED', count: 135 }],
       by_access: [],
@@ -114,15 +116,24 @@ describe('openwa_unsupported', () => {
     const result = await openwaUnsupportedTool.run(context, {});
     expect(result).toEqual({
       engine: 'baileys',
+      engines: ['baileys'],
       matched: 2,
       rows: [
-        { op: 'B', why: 'SECURITY', note: 'B note' },
-        { op: 'C', why: 'ENGINE (baileys only)', note: 'C note' },
+        { op: 'B', why: 'SECURITY', note: 'B note', fix: null },
+        { op: 'C', why: 'ENGINE (baileys only)', note: 'C note', fix: 'Link a number on the Baileys engine (CRM › WhatsApp › Accounts › Add account, or crm_wa_add_account with engine), then name that account with account_id. The same number can be linked on both engines.' },
       ],
       page: 1,
       page_size: 50,
       has_more: false,
     });
+  });
+
+  it('says to link a whatsapp-web.js account for what only that engine can do', async () => {
+    context.execute.mockResolvedValue({ data: { openwaCoverage: coverage([row('F', { engines: 'wwjs', engine_supported: false })]) } });
+    const result = await openwaUnsupportedTool.run(context, {});
+    expect(result.rows).toEqual([
+      { op: 'F', why: 'ENGINE (wwjs only)', note: 'F note', fix: 'Link a number on the whatsapp-web.js engine (CRM › WhatsApp › Accounts › Add account, or crm_wa_add_account with engine), then name that account with account_id. The same number can be linked on both engines.' },
+    ]);
   });
 });
 

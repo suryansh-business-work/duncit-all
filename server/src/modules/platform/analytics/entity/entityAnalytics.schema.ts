@@ -45,6 +45,8 @@ export const entityAnalyticsTypeDefs = /* GraphQL */ `
     APP_INSIGHTS_ANDROID
     "App Store Connect's analytics for the iOS app (Analytics > App Insights > App Store)."
     APP_INSIGHTS_IOS
+    "Official store downloads beside Duncit's own first opens, registrations and data health (Analytics > App Downloads)."
+    APP_DOWNLOADS
     "One Duncit website's traffic, read live from its GA4 property (Analytics > Google Analytics)."
     GOOGLE_ANALYTICS
     "What venues sell beyond slots: rentals, food, offers, event requests and venue kits."

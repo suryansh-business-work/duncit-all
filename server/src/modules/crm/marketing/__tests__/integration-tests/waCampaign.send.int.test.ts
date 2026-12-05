@@ -54,6 +54,8 @@ const TEMPLATE = {
   footer: '',
   buttons: [],
   cta_buttons: [],
+  rejected_reason: '',
+  quality: '',
 };
 
 let seq = 0;

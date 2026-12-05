@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { Reveal } from '@/animations/Reveal';
 import { FieldLabel } from './FieldLabel';
+import { FieldErrorText } from './fieldErrors';
 
 export interface FieldProps {
   /** The field label, rendered above the control (label on top, input below). */
@@ -52,14 +53,7 @@ export function Field({
   if (error) {
     helper = (
       <Reveal>
-        <Text
-          role="alert"
-          fontSize={12}
-          color="$danger"
-          testID={testID ? `${testID}-error` : undefined}
-        >
-          {error}
-        </Text>
+        <FieldErrorText testID={testID ? `${testID}-error` : undefined}>{error}</FieldErrorText>
       </Reveal>
     );
   } else if (hint) {

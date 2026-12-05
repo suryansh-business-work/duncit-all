@@ -6,6 +6,11 @@ import ClosedNotice from '../SupportChatPage/ClosedNotice';
 import AttachmentList from '../../../components/AttachmentList';
 import type { SupportChatMessage } from '../queries';
 
+const flags = vi.hoisted(() => ({ current: {} as Record<string, boolean> }));
+vi.mock('../../../hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, defaultValue = false) => flags.current[key] ?? defaultValue,
+}));
+
 const base: SupportChatMessage = {
   id: 'm1',
   session_id: 's1',
@@ -101,5 +106,15 @@ describe('ClosedNotice', () => {
   it('tells the person to start a new chat once the window has passed', () => {
     render(<ClosedNotice reopenable={false} reopenDeadline={null} formatDateTime={() => ''} />);
     expect(screen.getByTestId('chat-reopen-deadline')).toHaveTextContent(/start a new chat/i);
+  });
+
+  it('says re-opening is switched off instead of naming a window when the flag is off', () => {
+    flags.current = { support_ticket_reopen: false };
+    render(<ClosedNotice reopenable reopenDeadline="2099-01-01T00:00:00.000Z" formatDateTime={() => '1 Jan 2099'} />);
+    expect(screen.getByTestId('chat-reopen-deadline')).toHaveTextContent(
+      'This option is switched off for now. Please use another way to reach us from Support.',
+    );
+    expect(screen.getByTestId('chat-reopen-deadline')).not.toHaveTextContent('1 Jan 2099');
+    flags.current = {};
   });
 });

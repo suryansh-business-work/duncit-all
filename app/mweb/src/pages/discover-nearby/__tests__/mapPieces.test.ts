@@ -1,62 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createTheme } from '@mui/material/styles';
-import { loadGoogleMaps, resetGoogleMapsLoader } from '../googleMaps';
 import { mapStylesFor } from '../mapStyles';
 import { createPinLayer } from '../pinLayer';
 import { fakeMaps } from './fakeMaps';
 
-type MapsGlobal = { google?: unknown; __duncitNearbyMaps?: () => void };
-const win = globalThis as unknown as MapsGlobal;
-const lastScript = () => document.head.querySelector<HTMLScriptElement>('script[src*="maps.googleapis.com"]');
-
-afterEach(() => {
-  resetGoogleMapsLoader();
-  delete win.google;
-  delete win.__duncitNearbyMaps;
-  document.head.querySelectorAll('script').forEach((s) => s.remove());
-});
-
-describe('loadGoogleMaps', () => {
-  it('answers the API already on the page without adding a script', async () => {
-    const { api } = fakeMaps();
-    win.google = { maps: api };
-    await expect(loadGoogleMaps('key')).resolves.toBe(api);
-    expect(lastScript()).toBeNull();
-  });
-
-  it('refuses without a key, and adds no script', async () => {
-    await expect(loadGoogleMaps('')).rejects.toThrow('MAPS_KEY_MISSING');
-    expect(lastScript()).toBeNull();
-  });
-
-  it('adds one script for concurrent loads, with the key encoded, and resolves on its callback', async () => {
-    const first = loadGoogleMaps('a b');
-    const second = loadGoogleMaps('a b');
-    expect(document.head.querySelectorAll('script')).toHaveLength(1);
-    expect(lastScript()?.src).toContain('key=a%20b');
-    expect(lastScript()?.src).toContain('callback=__duncitNearbyMaps');
-    const { api } = fakeMaps();
-    win.google = { maps: api };
-    win.__duncitNearbyMaps?.();
-    await expect(first).resolves.toBe(api);
-    await expect(second).resolves.toBe(api);
-  });
-
-  it('fails when the callback fires with no API, and loads afresh on the next try', async () => {
-    const failed = loadGoogleMaps('key');
-    win.__duncitNearbyMaps?.();
-    await expect(failed).rejects.toThrow('MAPS_SCRIPT_FAILED');
-    expect(lastScript()).toBeNull();
-    void loadGoogleMaps('key').catch(() => undefined);
-    expect(lastScript()).not.toBeNull();
-  });
-
-  it('fails when the script cannot load', async () => {
-    const failed = loadGoogleMaps('key');
-    lastScript()?.dispatchEvent(new Event('error'));
-    await expect(failed).rejects.toThrow('MAPS_SCRIPT_FAILED');
-  });
-});
+// Loading the Maps script is tested with the loader in @duncit/location.
 
 describe('mapStylesFor', () => {
   const dark = createTheme({ palette: { mode: 'dark' } }).palette;

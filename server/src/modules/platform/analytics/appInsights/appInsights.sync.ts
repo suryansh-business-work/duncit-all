@@ -2,7 +2,7 @@ import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { readAppleInsightsConfig, readPlayInsightsConfig, type ConfigRead } from './appInsights.config';
 import { newCounter, type SyncCounter } from './appInsights.http';
-import { AppInsightStateModel, AppInsightSyncLogModel, type AppInsightSyncTrigger } from './appInsights.model';
+import { AppInsightSourceModel, AppInsightStateModel, AppInsightSyncLogModel, type AppInsightSyncTrigger } from './appInsights.model';
 import { APP_INSIGHT_STORES, type AppInsightStore } from './appInsights.metrics';
 import { syncGooglePlay, type StoreSyncResult } from './googlePlay.sync';
 import { syncAppStore } from './appStore.sync';
@@ -21,8 +21,14 @@ import { syncAppStore } from './appStore.sync';
 export const SYNC_STALE_MS = 30 * 60_000;
 /** A manual sync this soon after the last attempt is refused — the stores publish daily. */
 export const MANUAL_COOLDOWN_MS = 5 * 60_000;
-/** The schedule syncs a store whose last success is older than this. */
-export const DAILY_MS = 24 * 60 * 60_000;
+/**
+ * The schedule syncs a store whose last success is older than this. The
+ * stores publish once a day at a time of their own choosing; a sync that only
+ * ran 24 hours after the last one drifted later every day and could leave a
+ * published day unread for a day more. An unchanged report is skipped without
+ * being downloaded, so the extra runs cost a listing each.
+ */
+export const SYNC_INTERVAL_MS = 6 * 60 * 60_000;
 /** After a failure the schedule waits this long before trying again. */
 export const RETRY_AFTER_FAILURE_MS = 60 * 60_000;
 
@@ -84,7 +90,10 @@ export async function runStoreSync(store: AppInsightStore, trigger: AppInsightSy
   try {
     const result = await run(counter);
     const finished = new Date();
-    await AppInsightStateModel.updateOne({ store }, { $set: { last_success_at: finished, last_error: '' } });
+    await AppInsightStateModel.updateOne(
+      { store },
+      { $set: { last_success_at: finished, last_error: '' }, $max: { reported_through: result.reportedThrough } }
+    );
     await AppInsightSyncLogModel.updateOne(
       { _id: log._id },
       {
@@ -151,7 +160,7 @@ export async function startManualSync(stores: readonly AppInsightStore[], by: st
   if (started === 0) throw badInput(`Nothing to sync: ${reasons.join('; ')}.`);
 }
 
-/** Whether the schedule should sync a store now: a day since the last success, an hour since a failure. */
+/** Whether the schedule should sync a store now: six hours since the last success, an hour since a failure. */
 export function isDue(
   state: { last_success_at: Date | null; last_attempt_at: Date | null; last_error: string } | null,
   now: Date
@@ -161,9 +170,39 @@ export function isDue(
     return now.getTime() - lastTry >= RETRY_AFTER_FAILURE_MS;
   }
   const sinceSuccess = now.getTime() - state.last_success_at.getTime();
-  if (sinceSuccess < DAILY_MS) return false;
+  if (sinceSuccess < SYNC_INTERVAL_MS) return false;
   const lastTry = state.last_attempt_at?.getTime() ?? 0;
   return !state.last_error || now.getTime() - lastTry >= RETRY_AFTER_FAILURE_MS;
+}
+
+/**
+ * Backfill: forgets which reports were read, so the next sync reads every
+ * report the store still keeps (Google: 25 months of files; Apple: the
+ * snapshot and every ongoing instance) and rewrites those days. Writing a
+ * report replaces the numbers it owns, so a backfill never doubles a day. It
+ * starts that sync at once, past the Sync now cooldown — but never beside a
+ * sync already running, whose half-read reports would be read again anyway.
+ */
+export async function startBackfill(stores: readonly AppInsightStore[], by: string, now = new Date()): Promise<void> {
+  const reasons: string[] = [];
+  let started = 0;
+  for (const store of stores) {
+    if (!(await STORE_SYNCS[store]())) {
+      reasons.push(`${store} is not configured`);
+      continue;
+    }
+    const state = await AppInsightStateModel.findOne({ store }).lean();
+    if (state?.syncing && state.sync_started_at && now.getTime() - state.sync_started_at.getTime() < SYNC_STALE_MS) {
+      reasons.push(`${store} is already syncing`);
+      continue;
+    }
+    await AppInsightSourceModel.deleteMany({ store });
+    await AppInsightStateModel.updateOne({ store }, { $set: { reviews_through: '' } });
+    logs.server.info('appInsights', 'backfill', { store, by });
+    background(store, by);
+    started += 1;
+  }
+  if (started === 0) throw badInput(`Nothing to backfill: ${reasons.join('; ')}.`);
 }
 
 /** The scheduler's tick: each store that is due, one after the other. */

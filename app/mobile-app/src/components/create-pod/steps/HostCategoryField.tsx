@@ -1,14 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
-import {
-  categoryIconLookup,
-  clubCountsByCategory,
-  createPodCategoryLevels,
-  superCategoryIdOf,
-} from '@duncit/utils';
+import { clubCountsByCategory, createPodCategoryLevels, createPodInitialPick } from '@duncit/utils';
 
-import { FieldLabel } from '@/components/Field';
+import { FieldLabel, FieldErrorText } from '@/components/Field';
 import { ScrollRail } from '@/components/ScrollRail';
+import { useCategoryTileIcon } from '@/hooks/useCategoryDarkIcons';
 import { useTranslation } from '@/hooks/useTranslation';
 import { hostCategoryKeyOf } from '../create-pod.form';
 import type {
@@ -50,18 +46,12 @@ export function HostCategoryField({
   const selectedKey = watch('host_category_key');
   const locationId = watch('location_id');
   const podMode = watch('pod_mode');
-  const iconOf = useMemo(() => categoryIconLookup(categoryIcons), [categoryIcons]);
+  const tileIcon = useCategoryTileIcon(categoryIcons);
   const counts = useMemo(
     () => clubCountsByCategory(clubs, hostCategories, { locationId, podMode }),
     [clubs, hostCategories, locationId, podMode],
   );
-  const [pick, setPick] = useState(() => {
-    const selected = hostCategories.find((category) => hostCategoryKeyOf(category) === selectedKey);
-    return {
-      superId: selected ? superCategoryIdOf(selected) : '',
-      categoryId: selected?.category_id ?? '',
-    };
-  });
+  const [pick, setPick] = useState(() => createPodInitialPick(hostCategories, selectedKey));
   const levels = createPodCategoryLevels(hostCategories, pick);
   const error = formState.errors.host_category_key?.message;
 
@@ -105,12 +95,13 @@ export function HostCategoryField({
             <ScrollRail testID="create-pod-category-subs" gap={8} alignItems="center">
               {levels.subs.map((category) => {
                 const key = hostCategoryKeyOf(category);
+                const selected = key === selectedKey;
                 return (
                   <CategoryTile
                     key={key}
                     category={category}
-                    icon={iconOf(category)}
-                    selected={key === selectedKey}
+                    icon={tileIcon(category, selected)}
+                    selected={selected}
                     clubCount={counts.get(key) ?? 0}
                     testID={`create-pod-category-${key}`}
                     onPick={() => pickCategory(key)}
@@ -121,11 +112,7 @@ export function HostCategoryField({
           </XStack>
         </>
       )}
-      {error ? (
-        <Text role="alert" fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <FieldErrorText>{error}</FieldErrorText> : null}
     </YStack>
   );
 }

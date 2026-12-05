@@ -12,6 +12,9 @@ export const CONFIG_LISTS = [
   'lead_sources',
   'venue_lead_statuses',
   'host_lead_statuses',
+  'ecomm_lead_statuses',
+  'creator_lead_statuses',
+  'community_lead_statuses',
   'priorities',
   'host_types',
   'host_interests',
@@ -26,6 +29,9 @@ export const CONFIG_LISTS = [
 ] as const;
 
 export type ConfigList = (typeof CONFIG_LISTS)[number];
+
+/** The crmLeadConfig list that holds one lead kind's statuses (its Lead Stages, in funnel order). */
+export type StatusList = Extract<ConfigList, `${string}_lead_statuses`>;
 
 interface FieldBase {
   name: string;

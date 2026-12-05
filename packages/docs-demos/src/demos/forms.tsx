@@ -27,6 +27,8 @@ import { venueOfferAskDemo } from './forms/VenueOfferAskDemo';
 import { freeArrangementDemo } from './forms/FreeArrangementDemo';
 import { rowRangeDemo } from './forms/RowRangeDemo';
 import { aiUsageDemo } from './forms/AiUsageDemo';
+import { waPairingDemo } from './forms/WaPairingDemo';
+import { crmLeadStagesDemo } from './forms/crm-lead-stages-demo';
 import { WalletStatementDemo, type WalletStatementMock } from './forms/WalletStatementDemo';
 
 interface FoodTaxMock {
@@ -68,6 +70,8 @@ export default defineDemos('forms', [
   freeArrangementDemo,
   rowRangeDemo,
   aiUsageDemo,
+  waPairingDemo,
+  crmLeadStagesDemo,
 
   defineDemo<FoodTaxMock>({
     id: 'food-tax',

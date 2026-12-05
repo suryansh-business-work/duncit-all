@@ -132,6 +132,8 @@ export const openwaTypeDefs = /* GraphQL */ `
     status: String!
     is_primary: Boolean!
     blocked: Boolean!
+    "The engine the account is linked on: whatsapp-web.js or baileys. It decides which capabilities it can run."
+    engine: String!
   }
 
   type OpenWaLiveTest {
@@ -155,8 +157,19 @@ export const openwaTypeDefs = /* GraphQL */ `
     reason: String
     note: String!
     enabled: Boolean!
+    "An engine a connected account runs can do it; null when no engine is known."
     engine_supported: Boolean
+    "Mapped to a tool, switched on, and a connected account's engine can do it: it can run now."
+    executable: Boolean!
+    "A live check or a real run against the live gateway answered OK (never a mocked test)."
+    verified: Boolean!
     test: OpenWaLiveTest
+    "The last real run that answered OK, in the last 90 days (OpenWA audit log)."
+    last_ok_at: String
+    "The last real run that failed, in the last 90 days."
+    last_failed_at: String
+    "Why the last failed run failed: its code and HTTP status."
+    last_failure: String
     "What still needs doing about it; null when nothing."
     gap: String
     "JSON Schema of the tool's input (account_id instead of the session); null when Duncit does not run it."
@@ -168,10 +181,59 @@ export const openwaTypeDefs = /* GraphQL */ `
     count: Int!
   }
 
+  "Coverage of one area of the gateway (messages, groups, …)."
+  type OpenWaAreaCoverage {
+    area: String!
+    eligible: Int!
+    mapped: Int!
+    executable: Int!
+    verified: Int!
+    coverage_pct: Float!
+  }
+
+  "What one WhatsApp engine can run of what Duncit maps."
+  type OpenWaEngineCoverage {
+    "whatsapp-web.js or baileys."
+    engine: String!
+    "A connected account runs this engine."
+    connected: Boolean!
+    can_run: Int!
+    "Mapped operations only this engine can run."
+    only_here: Int!
+    coverage_pct: Float!
+  }
+
   type OpenWaCoverage {
     assessed_version: String!
+    "The engine the first gateway runs (engines lists every engine a connected account runs)."
     engine: String
+    "The engines the connected accounts run."
+    engines: [String!]!
     total: Int!
+    "Operations not excluded: what Duncit should offer."
+    eligible: Int!
+    "Eligible operations a tool runs (openwa_* or crm_wa_*)."
+    mapped: Int!
+    "Eligible operations no tool runs."
+    missing: Int!
+    "Mapped operations listed as tools (mcp_list_tools / mcp_search_tools)."
+    discoverable: Int!
+    enabled: Int!
+    disabled: Int!
+    executable: Int!
+    "Mapped operations no connected account's engine can run."
+    engine_unsupported: Int!
+    live_tested: Int!
+    failed: Int!
+    pending_verification: Int!
+    excluded: Int!
+    coverage_pct: Float!
+    executable_pct: Float!
+    verified_pct: Float!
+    last_ok_at: String
+    last_failed_at: String
+    by_area_coverage: [OpenWaAreaCoverage!]!
+    by_engine: [OpenWaEngineCoverage!]!
     by_status: [OpenWaCount!]!
     by_access: [OpenWaCount!]!
     by_area: [OpenWaCount!]!
@@ -208,8 +270,21 @@ export const openwaTypeDefs = /* GraphQL */ `
     message: String!
   }
 
+  "One OpenWA gateway: each runs one WhatsApp engine."
+  type OpenWaGatewayState {
+    "whatsapp-web.js or baileys."
+    engine: String!
+    "This stack runs a gateway for the engine."
+    configured: Boolean!
+    reachable: Boolean!
+    version: String
+    message: String!
+  }
+
   type OpenWaDiagnostics {
     checked_at: String!
+    "Each gateway (engine) this stack can run, and whether it answers."
+    gateways: [OpenWaGatewayState!]!
     reachable: Boolean!
     gateway_version: String
     assessed_version: String!

@@ -1,6 +1,6 @@
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
-import type { AutomationChannel, AutomationFlowStatus, AutomationRunMode } from './automation.model';
+import type { AutomationChannel, AutomationFlowStatus, AutomationRunMode, WhatsappProvider } from './automation.model';
 import { automationOptions } from './automation.options';
 import {
   automationService,
@@ -12,25 +12,33 @@ import {
   type TestReplyInput,
 } from './automation.service';
 
-/** The AI portal owns automation. Nothing here is read by another console. */
-const AUTOMATION_ROLES = ['SUPER_ADMIN', 'AI_MANAGER'];
+/** The AI portal builds email flows; the Agents portal builds the WhatsApp bots on the same engine. */
+export const AUTOMATION_ROLES = ['SUPER_ADMIN', 'AI_MANAGER', 'AGENTS_MANAGER'];
 
 const actorOf = (ctx: GraphQLContext) => requireRole(ctx, AUTOMATION_ROLES).email ?? '';
 
 export const automationResolvers = {
   Query: {
-    automationFlows: async (_p: unknown, args: { channel: AutomationChannel }, ctx: GraphQLContext) => {
+    automationFlows: async (
+      _p: unknown,
+      args: { channel: AutomationChannel; provider?: WhatsappProvider | null },
+      ctx: GraphQLContext
+    ) => {
       requireRole(ctx, AUTOMATION_ROLES);
-      return (await automationService.list(args.channel)).map(toPubFlow);
+      return (await automationService.list(args.channel, args.provider)).map(toPubFlow);
     },
     automationFlow: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, AUTOMATION_ROLES);
       const doc = await automationService.get(args.id);
       return doc ? toPubFlow(doc) : null;
     },
-    automationOptions: (_p: unknown, args: { channel: AutomationChannel }, ctx: GraphQLContext) => {
+    automationOptions: (
+      _p: unknown,
+      args: { channel: AutomationChannel; provider?: WhatsappProvider | null; account_key?: string | null },
+      ctx: GraphQLContext
+    ) => {
       requireRole(ctx, AUTOMATION_ROLES);
-      return automationOptions(args.channel);
+      return automationOptions(args.channel, args.provider ?? undefined, args.account_key);
     },
     automationRuns: async (
       _p: unknown,
@@ -70,11 +78,11 @@ export const automationResolvers = {
     },
     startAutomationRun: async (
       _p: unknown,
-      args: { flow_id: string; contact: ContactInput; text?: string | null },
+      args: { flow_id: string; contact: ContactInput; text?: string | null; account_key?: string | null },
       ctx: GraphQLContext
     ) => {
       requireRole(ctx, AUTOMATION_ROLES);
-      return toPubRun(await automationService.startLive(args.flow_id, args.contact, args.text));
+      return toPubRun(await automationService.startLive(args.flow_id, args.contact, args.text, args.account_key));
     },
     cancelAutomationRun: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, AUTOMATION_ROLES);

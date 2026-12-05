@@ -14,6 +14,7 @@ const ALL_TIME: DateWindow = {};
 const emptyLists = {
   venue_types: [], space_types: [], venue_event_suitability: [], week_days: [], booking_notices: [],
   pricing_models: [], amenities: [], lead_sources: [], host_types: [], host_interests: [], audience_sizes: [],
+  ecomm_lead_statuses: [], creator_lead_statuses: [], community_lead_statuses: [],
   frequencies: [], revenue_models: [], host_intent_scores: [], services_offered_options: [],
   venue_services_offered_options: [], host_services_offered_options: [],
   creator_platforms: [], collaboration_types: [], community_types: [], community_platforms: [],

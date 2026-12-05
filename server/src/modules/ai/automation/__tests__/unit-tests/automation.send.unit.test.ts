@@ -5,6 +5,7 @@ import { emailTemplateService } from '@modules/content/emailTemplate/emailTempla
 import { sendHtmlEmail } from '@services/email/email.service';
 import { logs } from '@observability/log';
 import { previewTemplate, sendEmailStep, sendWhatsappStep, WA_AUTOMATION_EVENT } from '../../automation.send';
+import { noteSend } from '../../bot/bot.send';
 import type { AutomationNode, IAutomationRun } from '../../automation.model';
 import type { StepContext } from '../../automation.types';
 import type { AisensyTemplate } from '@modules/platform/aisensy/aisensy.project';
@@ -17,6 +18,8 @@ jest.mock('@modules/content/emailTemplate/emailTemplate.service', () => ({
 }));
 jest.mock('@services/email/email.service', () => ({ sendHtmlEmail: jest.fn() }));
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn(), error: jest.fn(), info: jest.fn() } } }));
+// The bot log and chat state are bot.send's own (bot.send.unit.test.ts); here only that each send is noted.
+jest.mock('../../bot/bot.send', () => ({ noteSend: jest.fn() }));
 // automation.vars pulls these in for initialVars, which the send steps never call.
 jest.mock('@modules/access/user/user.model', () => ({ UserModel: {} }));
 jest.mock('@modules/crm/marketing/waCampaign.recipients', () => ({ WA_VARIABLES: [] }));
@@ -27,6 +30,7 @@ const mockLogCreate = WaMessageLogModel.create as jest.Mock;
 const mockRender = emailTemplateService.render as jest.Mock;
 const mockSendEmail = sendHtmlEmail as jest.Mock;
 const mockWarn = logs.server.warn as jest.Mock;
+const mockNote = noteSend as jest.Mock;
 
 const template = (over: Partial<AisensyTemplate> = {}): AisensyTemplate =>
   ({
@@ -57,11 +61,12 @@ const resolved = (over: Record<string, unknown> = {}) => ({
 
 const node = (data: Record<string, unknown>): AutomationNode => ({ id: 'n1', kind: 'send_whatsapp', x: 0, y: 0, data });
 
-const run = (contact: Partial<IAutomationRun['contact']> = {}) =>
+const run = (contact: Partial<IAutomationRun['contact']> = {}, over: Partial<IAutomationRun> = {}) =>
   ({
     _id: 'run-1',
     flow_id: 'flow-9',
     contact: { name: 'Asha', phone: '919876543210', email: 'asha@x.com', ...contact },
+    ...over,
   }) as unknown as IAutomationRun;
 
 const ctx = (data: Record<string, unknown>, over: Partial<StepContext> = {}): StepContext => ({
@@ -128,6 +133,7 @@ describe('sendWhatsappStep', () => {
     });
     expect(mockSend).not.toHaveBeenCalled();
     expect(mockLogCreate).not.toHaveBeenCalled();
+    expect(mockNote).not.toHaveBeenCalled();
   });
 
   it('a live send passes rendered params, node media and rendered buttons, logs SENT and marks delivered', async () => {
@@ -169,6 +175,20 @@ describe('sendWhatsappStep', () => {
     expect(result.status).toBe('OK');
     expect(result.detail).toBe('Sent via campaign "c1"');
     expect(result.message?.delivered).toBe(true);
+    expect(mockSend.mock.calls[0][0].account_key).toBeUndefined();
+    expect(mockNote).toHaveBeenCalledWith(
+      expect.objectContaining({ _id: 'run-1' }),
+      true,
+      'Reminder\n\nHi Asha, your pod Sunday Hike starts soon\n\nDuncit',
+      'Sent via campaign "c1"'
+    );
+  });
+
+  it("sends through the run's own AiSensy number when the run carries one", async () => {
+    mockSend.mockResolvedValue({ submitted_message_id: 'm' });
+    await sendWhatsappStep({ ...ctx({ campaign_name: 'c1' }), run: run({}, { account_key: 'sales-k1' }) });
+
+    expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({ account_key: 'sales-k1' }));
   });
 
   it('falls back to the campaign media, the campaign name and "there" when the node and contact have none', async () => {
@@ -197,6 +217,7 @@ describe('sendWhatsappStep', () => {
     expect(logged.status).toBe('FAILED');
     expect(logged.reason).toHaveLength(500);
     expect(logged.media_url).toBe('');
+    expect(mockNote).toHaveBeenCalledWith(expect.objectContaining({ _id: 'run-1' }), false, expect.any(String), long);
   });
 
   it('a non-Error rejection is stringified into the detail', async () => {

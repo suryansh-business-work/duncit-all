@@ -380,7 +380,7 @@ describe('seeding', () => {
     const where = { key: 'mweb', environment: 'PRODUCTION' };
     await SimulatorApplicationModel.updateOne(where, { $set: { base_url: 'https://old.duncit.com', navigation_hosts: ['old.duncit.com'] } });
     await seedSimulatorRegistry();
-    expect(await SimulatorApplicationModel.findOne(where).lean()).toMatchObject({ base_url: 'https://mweb.duncit.com', navigation_hosts: ['mweb.duncit.com'], enabled: true });
+    expect(await SimulatorApplicationModel.findOne(where).lean()).toMatchObject({ base_url: 'https://native.duncit.com', navigation_hosts: ['native.duncit.com'], enabled: true });
   });
 
   it('registers every application in production too, mWeb among them, ready to open', async () => {
@@ -388,7 +388,7 @@ describe('seeding', () => {
     const live = await SimulatorApplicationModel.find({ environment: 'PRODUCTION' }).lean();
     expect(live).toHaveLength(applicationSeeds().length / 2);
     expect(live.every((row) => row.enabled)).toBe(true);
-    expect(live.find((row) => row.key === 'mweb')).toMatchObject({ base_url: 'https://mweb.duncit.com', graphql_url: 'https://server.duncit.com/graphql', login_path: '/login/with-password' });
+    expect(live.find((row) => row.key === 'mweb')).toMatchObject({ base_url: 'https://native.duncit.com', graphql_url: 'https://server.duncit.com/graphql', login_path: '/login/with-password' });
   });
 
   it('opens production once, and leaves it closed when a person closes it afterwards', async () => {

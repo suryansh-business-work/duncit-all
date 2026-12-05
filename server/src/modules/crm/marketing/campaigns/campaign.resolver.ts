@@ -86,8 +86,8 @@ export const campaignResolvers = {
       await requireAudience(ctx, args);
       return audiencePeople(args, part, query, !readsContacts(ctx));
     },
-    campaignsTable: (_p: unknown, args: { channels?: CampaignChannel[] | null; list_id?: string | null; query?: TableQueryInput | null }, ctx: GraphQLContext) =>
-      campaignsTable(visibleChannels(ctx, args.channels), args.query, args.list_id),
+    campaignsTable: (_p: unknown, args: { channels?: CampaignChannel[] | null; list_id?: string | null; query?: TableQueryInput | null; deleted_only?: boolean | null }, ctx: GraphQLContext) =>
+      campaignsTable(visibleChannels(ctx, args.channels), args.query, args.list_id, { deletedOnly: args.deleted_only === true }),
     campaignDetail: (_p: unknown, args: Ref, ctx: GraphQLContext) => {
       requireChannel(ctx, args.channel);
       return campaignDetail(args.channel, args.id);

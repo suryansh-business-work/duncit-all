@@ -34,6 +34,9 @@ const PROCESSABLE_MIME_RE = /^image\/(jpe?g|png|webp)$/i;
 
 export const isProcessableImage = (mimeType: string) => PROCESSABLE_MIME_RE.test(mimeType);
 
+/** JPEG quality for a picture that must change format but should keep its detail (keepQuality). */
+const KEEP_QUALITY_JPEG = 95;
+
 const clampInt = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, Math.round(value)));
 
@@ -52,13 +55,16 @@ export async function processImageBytes(opts: {
   cropPresetKey?: string | null;
   /** Re-encode to JPEG regardless of source format (disallowed-format uploads). */
   forceJpeg?: boolean;
+  /** Keep every pixel: no compression and no size cap (an AI or Uploads console upload stores the original). */
+  keepQuality?: boolean;
 }): Promise<Buffer> {
   const { fileBytes, mimeType, setting } = opts;
+  const compress = setting.image_compression_enabled && !opts.keepQuality;
   if (!isProcessableImage(mimeType)) return fileBytes;
   const hasCrop = !!opts.crop && opts.crop.width > 0 && opts.crop.height > 0;
   const hasPreset = !!opts.cropPresetKey;
   // Nothing to do — never re-encode (and degrade) an image for no reason.
-  if (!hasCrop && !hasPreset && !setting.image_compression_enabled && !opts.forceJpeg) {
+  if (!hasCrop && !hasPreset && !compress && !opts.forceJpeg) {
     return fileBytes;
   }
 
@@ -88,7 +94,7 @@ export async function processImageBytes(opts: {
       fit: 'cover',
       withoutEnlargement: true,
     });
-  } else if (setting.image_compression_enabled) {
+  } else if (compress) {
     pipeline = pipeline.resize({
       width: setting.image_max_dimension,
       height: setting.image_max_dimension,
@@ -98,9 +104,9 @@ export async function processImageBytes(opts: {
   }
 
   if (opts.forceJpeg) {
-    return pipeline.jpeg({ quality: setting.image_quality, mozjpeg: true }).toBuffer();
+    return pipeline.jpeg({ quality: opts.keepQuality ? KEEP_QUALITY_JPEG : setting.image_quality, mozjpeg: true }).toBuffer();
   }
-  if (setting.image_compression_enabled) {
+  if (compress) {
     if (/jpe?g$/i.test(mimeType)) {
       pipeline = pipeline.jpeg({ quality: setting.image_quality, mozjpeg: true });
     } else if (/webp$/i.test(mimeType)) {

@@ -9,6 +9,7 @@ import {
   WA_CANCEL_LINKING,
   WA_CONNECT,
   WA_DISCONNECT,
+  WA_ENGINES,
   WA_LOGOUT,
   WA_PAIRING_CODE,
   WA_QR,
@@ -29,11 +30,13 @@ export interface AccountsServer {
   refuse: Partial<Record<'waConnect' | 'waAddAccount' | 'waDisconnect' | 'waLogout' | 'waCancelLinking' | 'waPairingCode', string>>;
   /** What a started account becomes. */
   startsAs: Partial<WaAccount>;
+  /** Whether this stack runs the Baileys gateway, which can create groups; null: the engines cannot be read. */
+  baileys: boolean | null;
   calls: { field: string; variables: Record<string, unknown> }[];
 }
 
 type Variables = Record<string, unknown>;
-type Change = (server: AccountsServer, id: string) => unknown;
+type Change = (server: AccountsServer, id: string, variables: Variables) => unknown;
 
 function patch(server: AccountsServer, id: string, change: Partial<WaAccount>) {
   server.accounts = server.accounts.map((account) => (account.id === id ? { ...account, ...change } : account));
@@ -44,10 +47,11 @@ const CHANGES: Record<string, { query: MockedResponse['request']['query']; chang
   waConnect: { query: WA_CONNECT, change: (server, id) => patch(server, id, { status: 'CONNECTING', last_error: null, ...server.startsAs }) },
   waAddAccount: {
     query: WA_ADD_ACCOUNT,
-    change: (server) => {
+    change: (server, _id, variables) => {
+      const engine = typeof variables.engine === 'string' ? variables.engine : 'whatsapp-web.js';
       const free = server.accounts.find((account) => !account.is_linked);
-      if (free) return patch(server, free.id, { status: 'CONNECTING' });
-      const added = waAccount({ id: `new${server.accounts.length}`, status: 'CONNECTING' });
+      if (free) return patch(server, free.id, { status: 'CONNECTING', engine });
+      const added = waAccount({ id: `new${server.accounts.length}`, status: 'CONNECTING', engine });
       server.accounts = [...server.accounts, added];
       return added;
     },
@@ -81,14 +85,14 @@ function changeMock(server: AccountsServer, field: keyof AccountsServer['refuse'
       server.calls.push({ field, variables });
       const message = server.refuse[field];
       if (message) return { errors: [{ message }] };
-      return { data: { [field]: change(server, String(variables.account_id ?? 'default')) } };
+      return { data: { [field]: change(server, String(variables.account_id ?? 'default'), variables) } };
     },
     ...FOREVER,
   };
 }
 
 export function accountsServer(accounts: AccountsServer['accounts'], extra: Partial<AccountsServer> = {}) {
-  const server: AccountsServer = { accounts, qr: null, listError: null, refuse: {}, startsAs: {}, calls: [], ...extra };
+  const server: AccountsServer = { accounts, qr: null, listError: null, refuse: {}, startsAs: {}, baileys: false, calls: [], ...extra };
   const mocks: MockedResponse[] = [
     {
       request: { query: WA_ACCOUNTS, variables: () => true },
@@ -101,6 +105,21 @@ export function accountsServer(accounts: AccountsServer['accounts'], extra: Part
         server.calls.push({ field: 'waQr', variables });
         return { data: { waQr: { __typename: 'WaQr', qr_code: server.qr, status: 'CONNECTING' } } };
       },
+      ...FOREVER,
+    },
+    {
+      request: { query: WA_ENGINES },
+      result: () =>
+        server.baileys === null
+          ? { errors: [{ message: 'The engines could not be read.' }] }
+          : {
+              data: {
+                waEngines: [
+                  { __typename: 'WaEngineOption', id: 'whatsapp-web.js', available: true },
+                  { __typename: 'WaEngineOption', id: 'baileys', available: server.baileys },
+                ],
+              },
+            },
       ...FOREVER,
     },
     ...(Object.keys(CHANGES) as (keyof AccountsServer['refuse'])[]).map((field) => changeMock(server, field)),

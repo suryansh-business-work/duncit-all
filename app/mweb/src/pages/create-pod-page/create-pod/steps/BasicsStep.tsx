@@ -2,11 +2,21 @@ import { Controller } from 'react-hook-form';
 import { Box, Stack, TextField } from '@mui/material';
 import HashtagChipsField from '../fields/HashtagChipsField';
 import MediaUrlsField from '../fields/MediaUrlsField';
-import { DETAILS_EXTRA_FIELDS, MAX_COVER_IMAGES, POD_COVER_CROP_KEY, anyFieldFailed, coverCategoryName, detailsExtrasFilled } from '@duncit/utils';
+import {
+  DETAILS_EXTRA_FIELDS,
+  MAX_COVER_IMAGES,
+  POD_COVER_CROP_KEY,
+  POD_DESCRIPTION_MIN,
+  POD_TITLE_MAX,
+  anyFieldFailed,
+  coverCategoryName,
+  detailsExtrasFilled,
+} from '@duncit/utils';
 import { hostCategoryKeyOf } from '../create-pod.form';
 import PodReelAccordion from '../fields/PodReelAccordion';
 import ReelEngagementNotice from '../fields/ReelEngagementNotice';
 import ChipArrayField from '../fields/ChipArrayField';
+import HelperWithCount from '../fields/HelperWithCount';
 import OptionalSettingsCards from '../OptionalSettingsCards';
 import MoreOptionsSection from '../MoreOptionsSection';
 import { requiredLabel } from '../../../../forms/components/requiredLabel';
@@ -46,6 +56,9 @@ export default function BasicsStep({ form, hostCategories }: Readonly<Props>) {
   // The reel nudge is the only thing on this step that reacts to the reel,
   // and it goes away the moment one is added.
   const hasReel = !!watch('reel_url');
+  // Counted as the schema counts them: trimmed.
+  const titleLength = watch('pod_title').trim().length;
+  const descriptionLength = watch('pod_description').trim().length;
 
   return (
     <Stack data-testid="create-pod-basics-step" spacing={2}>
@@ -57,8 +70,14 @@ export default function BasicsStep({ form, hostCategories }: Readonly<Props>) {
           placeholder={t('mweb.createPod.podTitlePlaceholder')}
           {...register('pod_title')}
           error={!!errors.pod_title}
-          helperText={errors.pod_title?.message ?? t('mweb.createPod.podTitleHint')}
-          slotProps={{ htmlInput: { 'data-testid': 'pod_title-input' } }}
+          helperText={
+            <HelperWithCount
+              text={errors.pod_title?.message ?? t('mweb.createPod.podTitleHint')}
+              count={t('mweb.createPod.charCount', { vars: { count: titleLength, max: POD_TITLE_MAX } })}
+              warn={titleLength >= POD_TITLE_MAX}
+            />
+          }
+          slotProps={{ htmlInput: { 'data-testid': 'pod_title-input', maxLength: POD_TITLE_MAX } }}
         />
         <TextField
           data-testid="pod_description"
@@ -69,7 +88,12 @@ export default function BasicsStep({ form, hostCategories }: Readonly<Props>) {
           placeholder={t('mweb.createPod.podDescriptionPlaceholder')}
           {...register('pod_description')}
           error={!!errors.pod_description}
-          helperText={errors.pod_description?.message ?? t('mweb.createPod.podDescriptionHint')}
+          helperText={
+            <HelperWithCount
+              text={errors.pod_description?.message ?? t('mweb.createPod.podDescriptionHint')}
+              count={descriptionLength < POD_DESCRIPTION_MIN ? t('mweb.createPod.descriptionMinHint', { vars: { min: POD_DESCRIPTION_MIN } }) : ''}
+            />
+          }
           slotProps={{ htmlInput: { 'data-testid': 'pod_description-input' } }}
         />
       </Stack>

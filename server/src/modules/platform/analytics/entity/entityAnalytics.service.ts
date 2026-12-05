@@ -34,6 +34,7 @@ import { emailValidationsAnalytics } from './emailValidations.analytics';
 import { appInsightsOverviewAnalytics } from './appInsightsOverview.analytics';
 import { appInsightsAndroidAnalytics } from './appInsightsAndroid.analytics';
 import { appInsightsIosAnalytics } from './appInsightsIos.analytics';
+import { appDownloadsAnalytics } from './appDownloads.analytics';
 import { googleAnalyticsAnalytics } from './googleAnalytics.analytics';
 import { venueServicesAnalytics } from './venueServices.analytics';
 import { incentivesAnalytics } from './incentives.analytics';
@@ -109,6 +110,7 @@ const LOADERS: Record<
   APP_INSIGHTS: appInsightsOverviewAnalytics,
   APP_INSIGHTS_ANDROID: appInsightsAndroidAnalytics,
   APP_INSIGHTS_IOS: appInsightsIosAnalytics,
+  APP_DOWNLOADS: appDownloadsAnalytics,
   GOOGLE_ANALYTICS: googleAnalyticsAnalytics,
   VENUE_SERVICES: venueServicesAnalytics,
   INCENTIVES: incentivesAnalytics,

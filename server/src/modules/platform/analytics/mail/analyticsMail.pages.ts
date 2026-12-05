@@ -75,6 +75,7 @@ export const ANALYTICS_MAIL_PAGES: Readonly<Record<AnalyticsEntity, { path: stri
   APP_INSIGHTS: { path: '/app-insights', copy: 'appInsights' },
   APP_INSIGHTS_ANDROID: { path: '/app-insights', copy: 'appInsightsAndroid' },
   APP_INSIGHTS_IOS: { path: '/app-insights', copy: 'appInsightsIos' },
+  APP_DOWNLOADS: { path: '/app-downloads', copy: 'appDownloads' },
   GOOGLE_ANALYTICS: { path: '/google-analytics', copy: 'googleAnalytics' },
 };
 

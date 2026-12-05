@@ -54,6 +54,7 @@ export const waAccount = (overrides: Partial<WaAccount> = {}): WaAccount & { __t
   phone: null,
   name: null,
   is_linked: false,
+  engine: 'whatsapp-web.js',
   last_error: null,
   connected_at: null,
   ...overrides,

@@ -225,12 +225,13 @@ export function parseGatewayError(text: string): string {
  * Client authenticated with an explicit, ordered key list. A `401` moves on to
  * the next key, so a stale generated key falls back to the master key.
  */
-export function createWaClientWithKeys(baseUrl: string, keys: string[]): WaClient {
+export function createWaClientWithKeys(baseUrl: string, keys: string[], internalUrl = process.env.OPENWA_INTERNAL_URL): WaClient {
   // Prefer the internal Docker-network URL (e.g. http://open-wa:2024) for
   // server→gateway calls: the public domain resolves to the host's own IP and
   // hairpin-NAT loopback from inside a container typically fails ("fetch
   // failed"). The stored/public `baseUrl` is kept only for display in the UI.
-  const internal = (process.env.OPENWA_INTERNAL_URL || '').trim();
+  // The Baileys gateway passes its own internal address (whatsapp.routing.ts).
+  const internal = (internalUrl || '').trim();
   const effective = (internal || baseUrl || '').replace(/\/+$/, '');
   const root = `${effective}/api`;
 

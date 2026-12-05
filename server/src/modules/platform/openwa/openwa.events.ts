@@ -67,7 +67,8 @@ export function storedData(data: Record<string, unknown> | undefined): string {
 let accounts: { at: number; bySession: Map<string, string> } | null = null;
 const ACCOUNT_TTL_MS = 60_000;
 
-async function accountForSession(sessionId: string, now = Date.now()): Promise<string | null> {
+/** The account a gateway session belongs to (cached a minute). Also read by the WhatsApp bots. */
+export async function accountForSession(sessionId: string, now = Date.now()): Promise<string | null> {
   if (!accounts || now - accounts.at > ACCOUNT_TTL_MS) {
     const rows = await WaConnectionModel.find().select('key session_id').lean();
     accounts = { at: now, bySession: new Map(rows.map((row) => [row.session_id ?? '', row.key])) };

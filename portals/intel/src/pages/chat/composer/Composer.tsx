@@ -5,7 +5,7 @@ import StopCircleIcon from '@mui/icons-material/StopCircle';
 import { useTranslation } from '@duncit/app-settings';
 import { notifyError } from '@duncit/dialogs';
 import { DictationBar, useDictation } from '@duncit/ui';
-import { endDictation, type DictationEnd } from '@duncit/utils';
+import { dictationLanguage, endDictation, type DictationEnd } from '@duncit/utils';
 import { intelLog } from '../../../lib/logger';
 import { transcribeAudio } from '../../../lib/rest';
 import type { IntelModel } from '../../../graphql/chat';
@@ -43,14 +43,14 @@ interface Props {
  */
 export default function Composer(props: Readonly<Props>) {
   const { settings, onSettings, models, defaultModel, deepThinkModel, environments, allowedSources, busy, streaming, draft, onDraft, onSend, onStop, uploadMaxMb, uploadTypes } = props;
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const [focused, setFocused] = useState(false);
   const files = useChatAttachments({ maxMb: uploadMaxMb, types: uploadTypes });
   const text = draft.trim();
   const tooLong = draft.length > MAX_MESSAGE_CHARS;
   const ready = !files.uploading && !busy && !streaming;
   const canSend = (text.length > 0 || files.ids.length > 0) && ready && !tooLong;
-  const dictation = useDictation(transcribeAudio);
+  const dictation = useDictation(transcribeAudio, { lang: dictationLanguage(locale) });
 
   const submit = () => {
     if (!canSend) return;
@@ -98,6 +98,7 @@ export default function Composer(props: Readonly<Props>) {
         <DictationBar
           levels={dictation.levels}
           reading={dictation.phase === 'READING'}
+          heard={dictation.heard}
           labels={dictationLabels}
           onEnd={(end) => {
             endSpeaking(end).catch(() => undefined);
@@ -140,7 +141,7 @@ export default function Composer(props: Readonly<Props>) {
           </Tooltip>
         )}
       </Stack>
-      <ComposerControls value={settings} onChange={onSettings} models={models} defaultModel={defaultModel} deepThinkModel={deepThinkModel} environments={environments} allowedSources={allowedSources} onMic={dictation.start} disabled={busy || streaming || speaking} />
+      <ComposerControls value={settings} onChange={onSettings} models={models} defaultModel={defaultModel} deepThinkModel={deepThinkModel} environments={environments} allowedSources={allowedSources} mic={dictation} disabled={busy || streaming || speaking} />
     </Paper>
   );
 }

@@ -36,6 +36,39 @@ const COVERAGE = parse(/* GraphQL */ `
       tested
       verified
       gaps
+      engines
+      eligible
+      mapped
+      missing
+      discoverable
+      enabled
+      disabled
+      executable
+      engine_unsupported
+      live_tested
+      failed
+      pending_verification
+      excluded
+      coverage_pct
+      executable_pct
+      verified_pct
+      last_ok_at
+      last_failed_at
+      by_area_coverage {
+        area
+        eligible
+        mapped
+        executable
+        verified
+        coverage_pct
+      }
+      by_engine {
+        engine
+        connected
+        can_run
+        only_here
+        coverage_pct
+      }
       returned
       rows {
         op
@@ -51,6 +84,11 @@ const COVERAGE = parse(/* GraphQL */ `
         note
         enabled
         engine_supported
+        executable
+        verified
+        last_ok_at
+        last_failed_at
+        last_failure
         gap
         test {
           verification
@@ -78,6 +116,7 @@ interface Row {
 interface Coverage {
   assessed_version: string;
   engine: string | null;
+  engines: string[];
   total: number;
   returned: number;
   rows: Row[];
@@ -126,7 +165,7 @@ export const openwaCoverageTool = defineTool({
   name: 'openwa_coverage',
   title: 'OpenWA coverage report',
   description:
-    '[OpenWA (WhatsApp gateway) · Read-only] The coverage report: how many gateway operations there are, how many Duncit runs as tools, serves with older tools or excludes (by reason), by access and by area, how many were tested against the live gateway and verified, and how many still need work. Follow with openwa_gaps for the list.',
+    '[OpenWA (WhatsApp gateway) · Read-only] The coverage report, stage by stage: how many gateway operations there are and how many are eligible (not excluded); how many a tool runs (mapped: openwa_* or an older crm_wa_*), is listed (discoverable), is switched on, can run now on a connected account’s engine (executable) and answered OK against the live gateway (verified, from live checks and real runs — never a mocked test); how many failed or still wait for verification; the exclusions by reason; percentages; coverage by area and by engine (whatsapp-web.js, Baileys); and the last OK and failed run. Follow with openwa_gaps for the list.',
   category: 'openwa',
   listedOn: OPENWA_LISTING,
   schema: z.object({}).strict(),
@@ -150,11 +189,15 @@ export const openwaGapsTool = defineTool({
   },
 });
 
+/** How an operation only one engine runs becomes possible: an account on that engine. */
+const engineFix = (engines: string): string =>
+  `Link a number on the ${engines === 'baileys' ? 'Baileys' : 'whatsapp-web.js'} engine (CRM › WhatsApp › Accounts › Add account, or crm_wa_add_account with engine), then name that account with account_id. The same number can be linked on both engines.`;
+
 export const openwaUnsupportedTool = defineTool({
   name: 'openwa_unsupported',
   title: 'OpenWA unsupported capabilities',
   description:
-    '[OpenWA (WhatsApp gateway) · Read-only] What an AI client cannot do with the gateway, and why: operations Duncit excludes (credentials, a person’s own steps, the Communications Portal’s templates and campaigns, Duncit’s safety rules, internal plumbing, irreversible acts) and those the engine the gateway runs cannot do. Say this to the user instead of trying another way.',
+    '[OpenWA (WhatsApp gateway) · Read-only] What an AI client cannot do with the gateway, and why: operations Duncit excludes (credentials, a person’s own steps, the Communications Portal’s templates and campaigns, Duncit’s safety rules, internal plumbing) and those no connected account’s engine can do right now (with how to make them possible: link the number on the other engine in CRM › WhatsApp). Say this to the user instead of trying another way.',
   category: 'openwa',
   listedOn: OPENWA_LISTING,
   schema: z.object(paging).strict(),
@@ -162,8 +205,8 @@ export const openwaUnsupportedTool = defineTool({
     const coverage = await readCoverage(context, {});
     const rows = coverage.rows
       .filter((row) => row.status === 'EXCLUDED' || (row.status === 'IMPLEMENTED' && row.engine_supported === false))
-      .map(({ op, status, reason, engines, note }) => ({ op, why: status === 'EXCLUDED' ? reason : `ENGINE (${engines} only)`, note }));
-    return { engine: coverage.engine, matched: rows.length, ...pageOf(rows, args.page, args.page_size) };
+      .map(({ op, status, reason, engines, note }) => ({ op, why: status === 'EXCLUDED' ? reason : `ENGINE (${engines} only)`, note, fix: status === 'EXCLUDED' ? null : engineFix(engines) }));
+    return { engine: coverage.engine, engines: coverage.engines, matched: rows.length, ...pageOf(rows, args.page, args.page_size) };
   },
 });
 

@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { gql } from '@apollo/client';
 import { card, feedErrorMock, feedMock, optionsMock, page, renderLearnings, topicsMock } from './testkit';
 
 const where = () => screen.getByTestId('where').textContent;
@@ -8,6 +9,40 @@ const where = () => screen.getByTestId('where').textContent;
 beforeEach(() => {
   vi.mocked(HTMLMediaElement.prototype.play).mockReset().mockResolvedValue(undefined);
   vi.mocked(HTMLMediaElement.prototype.pause).mockReset();
+});
+
+// The server's public flag list, as the real useFeatureFlag asks for it.
+const tutorialsOff = () => ({
+  request: {
+    query: gql`
+      query PublicFeatureFlags {
+        publicFeatureFlags {
+          key
+          enabled
+        }
+      }
+    `,
+  },
+  result: {
+    data: { publicFeatureFlags: [{ __typename: 'PublicFeatureFlag', key: 'support_tutorials', enabled: false }] },
+  },
+});
+
+describe('the Tutorials switch', () => {
+  it('shows the switched-off notice instead of the reel once the server says Tutorials is off', async () => {
+    renderLearnings([tutorialsOff(), ...page()]);
+    expect(await screen.findByTestId('support-feature-off')).toHaveTextContent(
+      'This option is switched off for now. Please use another way to reach us from Support.',
+    );
+    expect(screen.queryByTestId('learnings-page')).toBeNull();
+    expect(screen.getByTestId('support-shell-title')).toHaveTextContent('Learnings');
+  });
+
+  it('shows the reel while Tutorials is on', async () => {
+    renderLearnings(page());
+    expect(await screen.findByTestId('learnings-feed')).toBeInTheDocument();
+    expect(screen.queryByTestId('support-feature-off')).toBeNull();
+  });
 });
 
 describe('the toolbar', () => {

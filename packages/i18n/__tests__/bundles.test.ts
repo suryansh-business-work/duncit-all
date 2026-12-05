@@ -127,16 +127,19 @@ describe('NATIVE_STUDIO_SETUP_SLICE', () => {
 });
 
 describe('ANALYTICS_CONSOLE_CATALOGUE', () => {
-  it('is the console’s own words, the Clickstream pages’ words and the website tags’ words from Tech, under their own keys', () => {
+  it('is the console’s own words, the Clickstream and App Downloads pages’ words and the website tags’ words from Tech, under their own keys', () => {
     const shipped = flattenCatalogue(bundles.ANALYTICS_CONSOLE_CATALOGUE);
     const analytics = flattenCatalogue(bundles.ANALYTICS_BUNDLE);
     const clickstream = flattenCatalogue(bundles.ANALYTICS_CLICKSTREAM_BUNDLE);
+    const downloads = flattenCatalogue(bundles.ANALYTICS_APP_DOWNLOADS_BUNDLE);
     const tech = flattenCatalogue(bundles.TECH_BUNDLE);
     const moved = Object.keys(tech).filter((key) => key.startsWith('tech.googleAnalytics.'));
 
     expect(moved.length).toBeGreaterThan(0);
     expect(Object.keys(clickstream).every((key) => key.startsWith('analytics.clickstream.'))).toBe(true);
-    expect(Object.keys(shipped).sort()).toEqual([...Object.keys(analytics), ...Object.keys(clickstream), ...moved].sort());
+    expect(Object.keys(downloads).every((key) => key.startsWith('analytics.appDownloads.'))).toBe(true);
+    expect(Object.keys(shipped).sort()).toEqual([...Object.keys(analytics), ...Object.keys(clickstream), ...Object.keys(downloads), ...moved].sort());
+    for (const [key, text] of Object.entries(downloads)) expect(shipped[key]).toBe(text);
     for (const key of moved) expect(shipped[key]).toBe(tech[key]);
     for (const [key, text] of Object.entries(clickstream)) expect(shipped[key]).toBe(text);
   });

@@ -90,6 +90,21 @@ describe.each(CASES)('%s, %s mode', (id, mode) => {
     }
   });
 
+  it('a lead stage’s name and its badges read on every stage colour’s wash (funnel steps, stage rows)', () => {
+    const washes = [
+      t.primarySoft,
+      t.infoSoft,
+      t.highlightSoft,
+      t.secondarySoft,
+      t.warningSoft,
+      t.successSoft,
+      t.dangerSoft,
+      t.soft,
+    ];
+    for (const wash of washes)
+      expect(contrast(solid(t.color), over(wash, t.surface))).toBeGreaterThanOrEqual(TEXT);
+  });
+
   it('a missed call (danger) stands out as text on the surface', () => {
     expect(contrast(solid(t.danger), solid(t.surface))).toBeGreaterThanOrEqual(TEXT);
   });

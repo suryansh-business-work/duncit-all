@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-import { listenForAiLimit } from '@duncit/utils';
+import { DICTATION_MODE_KEYS, listenForAiLimit } from '@duncit/utils';
 import Composer from '../Composer';
 import { fallbackT } from '../../../i18n/fallback';
 
@@ -103,6 +103,24 @@ describe('Composer', () => {
     fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.done') }));
     await waitFor(() => expect(input()).toHaveValue('find spoken words'));
     expect(p.onSend).not.toHaveBeenCalled();
+  });
+
+  it('writes the words heard so far in the bar while somebody speaks', () => {
+    render(<Composer {...props()} dictation={{ ...dictation('LISTENING'), heard: 'kal ke pods' }} />);
+    expect(screen.getByTestId('dictation-heard')).toHaveTextContent('kal ke pods');
+  });
+
+  it('offers Live or Live + accuracy check from the arrow beside the mic', () => {
+    const setMode = vi.fn();
+    render(<Composer {...props()} dictation={{ ...dictation(), mode: 'LIVE', setMode, liveSupported: false }} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT(DICTATION_MODE_KEYS.open) }));
+    expect(screen.getByText(fallbackT(DICTATION_MODE_KEYS.unavailable))).toBeInTheDocument();
+    const [live, accurate] = screen.getAllByRole('menuitemradio');
+    expect(live).toHaveTextContent(fallbackT(DICTATION_MODE_KEYS.LIVE.label));
+    expect(live).toHaveAttribute('aria-checked', 'true');
+    expect(accurate).toHaveTextContent(fallbackT(DICTATION_MODE_KEYS.LIVE_ACCURATE.hint));
+    fireEvent.click(accurate);
+    expect(setMode).toHaveBeenCalledWith('LIVE_ACCURATE');
   });
 
   it('sends what was said at once, with what is typed', async () => {

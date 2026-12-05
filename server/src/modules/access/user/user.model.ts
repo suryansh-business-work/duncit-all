@@ -1,5 +1,5 @@
 import { Schema, model, InferSchemaType, type HydratedDocument } from 'mongoose';
-import { GENDERS, STATUSES } from './user.constants';
+import { GENDERS, SIGNUP_PLATFORMS, SIGNUP_SOURCES, STATUSES } from './user.constants';
 
 // Nested storage. Keep one-to-one + bounded data embedded (auth, profile,
 // pet_profile, metadata, counters, security, communication). Unbounded
@@ -313,6 +313,20 @@ const activitySchema = new Schema(
   { _id: false }
 );
 
+/**
+ * The one platform the account signed up on (user.signup.ts) — set when it is
+ * created, never edited. Unlike `activity.platforms` it names exactly one, so
+ * registrations split by platform add up to the total. Absent on accounts
+ * created outside a request (seeds, scripts) until the backfill infers it.
+ */
+const signupSchema = new Schema(
+  {
+    platform: { type: String, enum: SIGNUP_PLATFORMS },
+    source: { type: String, enum: SIGNUP_SOURCES },
+  },
+  { _id: false }
+);
+
 // Partner payout settings (host overrides for "Default Deductions"). Two %s:
 // host_share_pct = this host's slice of the pod net (after venue bill + GST);
 // host_commission_pct = the commission Duncit takes from that slice. Set per
@@ -343,6 +357,7 @@ const userSchema = new Schema(
     security: { type: securitySchema, default: () => ({}) },
     finance: { type: userFinanceSchema, default: () => ({}) },
     activity: { type: activitySchema, required: false },
+    signup: { type: signupSchema, required: false },
   },
   {
     timestamps: { createdAt: 'metadata.created_at', updatedAt: 'metadata.updated_at' },
@@ -404,6 +419,8 @@ userSchema.index({ 'metadata.deleted_at': 1 });
 userSchema.index({ 'metadata.role_keys': 1 });
 // Admin > Users sorts by Last Activity to find the most and least active accounts.
 userSchema.index({ 'activity.last_at': -1 });
+// Real-Time Users: registrations over a period, split by sign-up platform.
+userSchema.index({ 'metadata.created_at': -1 });
 
 // Legacy flat-field virtuals. Server code reads/writes these names in dozens
 // of places. Routing them through the nested storage keeps existing call

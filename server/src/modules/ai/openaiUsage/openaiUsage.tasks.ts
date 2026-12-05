@@ -197,6 +197,18 @@ export const OPENAI_TASKS = {
     description: 'Turns words into lead filters, suggests lists, drafts messages, reads a lead’s chat and explains gateway logs in CRM › WhatsApp.',
     when_off: 'These buttons say the AI feature is switched off; filters, messages and logs work by hand as before.',
   },
+  'crm.lead_funnel_insights': {
+    label: 'Lead funnel insights',
+    module: 'CRM',
+    description: 'Reads the CRM Leads Funnel’s numbers (stage counts, conversions, time in stage, stale and lost leads) and names the bottleneck and the next actions, in CRM › Leads › CRM Leads Funnel and the CRM app.',
+    when_off: 'The funnel shows its numbers and the bottleneck it computes itself; the AI insights card says the feature is switched off.',
+  },
+  'crm.lead_stages_suggest': {
+    label: 'Lead stage suggestions',
+    module: 'CRM',
+    description: 'Proposes a pipeline of lead stages (names, exit criteria, win chance, days in stage) for a lead type in CRM › Leads › Settings › Lead Stages; nothing is saved until a person saves it.',
+    when_off: 'The Suggest with AI button says the feature is switched off; stages are edited by hand.',
+  },
   'crm.lead_research_plan': {
     label: 'Lead research search plan',
     module: 'CRM',

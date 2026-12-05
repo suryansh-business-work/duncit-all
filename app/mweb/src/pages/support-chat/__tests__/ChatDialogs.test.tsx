@@ -92,6 +92,22 @@ describe('FeedbackDialog', () => {
   });
 });
 
+describe('FeedbackDialog with rating switched off', () => {
+  it('shows no dialog once the server says rating is off, so nothing can be sent', async () => {
+    const ops = withOps(
+      <FeedbackDialog open sessionId="s1" rating={null} comment={null} onClose={vi.fn()} onSubmitted={vi.fn()} />,
+      {
+        PublicFeatureFlags: () => ({
+          publicFeatureFlags: [{ __typename: 'PublicFeatureFlag', key: 'support_ticket_rating', enabled: false }],
+        }),
+      },
+    );
+    await waitFor(() => expect(ops.callsTo('PublicFeatureFlags')).toHaveLength(1));
+    await waitFor(() => expect(screen.queryByTestId('feedback-submit')).not.toBeInTheDocument());
+    expect(ops.callsTo('SubmitMySupportChatFeedback')).toHaveLength(0);
+  });
+});
+
 describe('ReopenReasonDialog', () => {
   it('hands the trimmed reason to the caller and disables the button while re-opening', () => {
     const onSubmit = vi.fn();

@@ -5,6 +5,7 @@ import { HARD_LIMITS } from '../askDuncit.constants';
 import { maskSensitiveText, maskToolArgs } from '../audit/askDuncit.redact';
 import { recordAudit } from '../audit/askDuncitAudit.service';
 import { AskDuncitMessageModel } from '../conversation/askDuncitMessage.model';
+import { personMessage } from '../mcp/askDuncit.args';
 import { runAsPerson } from '../mcp/askDuncit.run';
 import type { TurnContext } from '../turn/askDuncit.context';
 import { emitToUser } from '../turn/askDuncit.stream';
@@ -131,7 +132,8 @@ export const askDuncitActions = {
       const failed = await transition(claimed._id, 'EXECUTING', {
         status: 'FAILED',
         error_code: outcome.error?.code ?? 'ERROR',
-        error_message: maskSensitiveText(outcome.error?.message, 500),
+        // The card is read by the person, not the model: keep the reasons, drop the instructions to the model.
+        error_message: maskSensitiveText(personMessage(outcome.error?.message), 500),
       });
       await syncToolCall(claimed, 'ERROR', outcome.error?.code);
       await recordAudit({ type: 'ACTION_FAILED', status: 'FAILED', error_code: outcome.error?.code, error_message: outcome.error?.message, latency_ms: outcome.durationMs, ...audit });

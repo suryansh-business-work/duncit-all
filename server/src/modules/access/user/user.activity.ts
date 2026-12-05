@@ -50,7 +50,7 @@ function header(req: Pick<Request, 'headers'>, name: string): string {
  * React Native's own HTTP stack names itself: OkHttp on Android, CFNetwork on
  * iOS. A browser user agent means the native web build, which is the web.
  */
-function nativePlatformFromAgent(userAgent: string): UserPlatform | null {
+export function nativePlatformFromAgent(userAgent: string): UserPlatform | null {
   if (/^Mozilla\//i.test(userAgent)) return 'WEB';
   if (/okhttp|Dalvik|Android/i.test(userAgent)) return 'ANDROID';
   if (/CFNetwork|Darwin|iPhone|iPad|iOS/i.test(userAgent)) return 'IOS';

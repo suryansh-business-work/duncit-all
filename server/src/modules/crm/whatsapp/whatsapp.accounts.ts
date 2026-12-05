@@ -2,7 +2,8 @@ import { randomBytes } from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { inSequence } from '@utils/in-sequence';
-import { WaConnectionModel, type WaConnectionDoc } from './whatsapp.model';
+import { DEFAULT_WA_ENGINE, WA_ENGINES, WaConnectionModel, type WaConnectionDoc, type WaEngine } from './whatsapp.model';
+import { BAILEYS_NOT_SET_UP, engineAvailable } from './whatsapp.routing';
 import { WaBroadcastModel, WaLeadMessageModel, WaSafetyModel } from './whatsapp.model.ops';
 import { gatewayClient } from './whatsapp.gateway';
 import { waLogs } from './whatsapp.logs';
@@ -37,9 +38,25 @@ async function allAccounts(): Promise<WaConnectionRow[]> {
   return [...rows].sort(firstAccountFirst);
 }
 
-/** Every account that can be used right now. */
+/**
+ * One account per number. A number can also be linked on the other engine as its companion (the same
+ * phone as a second linked device, for what only that engine can do); the companion runs only the
+ * capabilities asked of it by account id (group creation, OpenWA tools) and never reads, extracts or
+ * sends for the number, so nothing is read or sent twice.
+ */
+export function withoutCompanions<T extends Pick<WaConnectionDoc, 'phone'>>(accounts: readonly T[]): T[] {
+  const seen = new Set<string>();
+  return accounts.filter((account) => {
+    if (!account.phone) return true;
+    if (seen.has(account.phone)) return false;
+    seen.add(account.phone);
+    return true;
+  });
+}
+
+/** Every account that can be used right now, one per number. */
 export async function connectedAccounts(): Promise<WaConnectionRow[]> {
-  return (await allAccounts()).filter((account) => account.status === 'CONNECTED');
+  return withoutCompanions((await allAccounts()).filter((account) => account.status === 'CONNECTED'));
 }
 
 /** The account used when nothing says which: the first connected one, else the first. */
@@ -118,10 +135,16 @@ async function unlink(conn: WaConnectionRow): Promise<WaConnectionRow> {
   return freePlace(conn);
 }
 
-/** The number was linked before on another place: the new link is undone, so nothing is read or sent twice. */
+/** A filter for the rows on this engine; rows from before the engine field are whatsapp-web.js. */
+const onSameEngine = (engine: WaEngine) => (engine === DEFAULT_WA_ENGINE ? { engine: { $in: [DEFAULT_WA_ENGINE, null] } } : { engine });
+
+/**
+ * The number was linked before on another place of the same engine: the new link is undone, so
+ * nothing is read or sent twice. On the other engine it is the number's companion (withoutCompanions).
+ */
 async function refuseTwin(conn: WaConnectionRow): Promise<WaConnectionRow> {
   if (conn.status !== 'CONNECTED' || !conn.phone) return conn;
-  const twin = await WaConnectionModel.exists({ key: { $ne: conn.key }, phone: conn.phone, connected_at: { $lt: conn.connected_at, $ne: null } });
+  const twin = await WaConnectionModel.exists({ key: { $ne: conn.key }, phone: conn.phone, connected_at: { $lt: conn.connected_at, $ne: null }, ...onSameEngine(conn.engine) });
   if (!twin) return conn;
   await unlinkSession(conn.session_id);
   forgetLink(conn);
@@ -133,6 +156,32 @@ async function refuseTwin(conn: WaConnectionRow): Promise<WaConnectionRow> {
 }
 
 const label = (conn: Pick<WaConnectionDoc, 'phone'>): string => (conn.phone ? `+${conn.phone}` : '');
+
+/** The engine asked for, checked: one this stack runs a gateway for. */
+function engineOf(raw: string | null | undefined): WaEngine {
+  const asked = raw ?? DEFAULT_WA_ENGINE;
+  const known = WA_ENGINES.find((engine) => engine === asked);
+  if (!known) throw badInput(`Pick an engine: ${WA_ENGINES.join(' or ')}.`);
+  if (!engineAvailable(known)) throw badInput(BAILEYS_NOT_SET_UP);
+  return known;
+}
+
+/**
+ * A free place moved to another engine. A session it started on the old engine's gateway (a QR
+ * nobody scanned) is removed there first, so nothing keeps running on the gateway it left.
+ */
+async function onEngine(place: WaConnectionRow, engine: WaEngine): Promise<WaConnectionRow> {
+  if (place.engine === engine) return place;
+  if (place.session_id && !(await unlinkSession(place.session_id))) {
+    throw new GraphQLError('The WhatsApp gateway did not answer, so the free place could not be switched to another engine. Try again.');
+  }
+  place.engine = engine;
+  place.session_id = '';
+  place.status = 'DISCONNECTED';
+  place.last_error = null;
+  await place.save();
+  return place;
+}
 
 export const waAccounts = {
   /** Every account; `refresh` asks the gateway about each first. */
@@ -146,12 +195,16 @@ export const waAccounts = {
     return refuseTwin(await whatsappService.refreshStatus(account));
   },
 
-  /** Start linking one more account, in a free place when there is one. Its QR is read with waQr. */
-  async add(by: AccountActor): Promise<WaConnectionRow> {
+  /**
+   * Start linking one more account, in a free place when there is one, on the engine asked for
+   * (whatsapp-web.js unless said otherwise). Its QR is read with waQr.
+   */
+  async add(by: AccountActor, rawEngine?: string | null): Promise<WaConnectionRow> {
+    const engine = engineOf(rawEngine);
     const rows = await allAccounts();
     const free = rows.find((row) => !row.phone);
     if (!free && rows.length >= WA_ACCOUNT_LIMIT) throw badInput(`Up to ${WA_ACCOUNT_LIMIT} WhatsApp accounts can be linked. Log one out first.`);
-    const place = free ?? (await WaConnectionModel.create({ key: randomBytes(4).toString('hex'), session_id: '' }));
+    const place = free ? await onEngine(free, engine) : await WaConnectionModel.create({ key: randomBytes(4).toString('hex'), session_id: '', engine });
     const conn = await whatsappService.connect({ account: place.key, restart: place.status === 'ERROR' });
     await waLogs.event('ACCOUNT_ADDED', 'Linking a WhatsApp account was started.', '', by);
     return conn;
@@ -180,8 +233,9 @@ export const waAccounts = {
     if (!valid) throw badInput('Enter a valid phone number (8–15 digits, with country code).');
     const conn = await whatsappService.getConnection(account);
     // Asking WhatsApp for a code for a number that is already linked can end its own link.
+    // A companion on the other engine is linked by scanning the QR from the phone's Linked devices.
     const twin = await WaConnectionModel.exists({ phone });
-    if (twin) throw badInput('This WhatsApp number is already linked.');
+    if (twin) throw badInput('This WhatsApp number is already linked. To link it on the other engine too, scan the QR instead.');
     if (!conn.session_id) throw badInput('Start linking the account first, then ask for the code.');
     const client = await gatewayClient();
     const answer = await client.requestPairingCode(conn.session_id, phone);

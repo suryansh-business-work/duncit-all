@@ -8,7 +8,7 @@ import { WHATSAPP_RATES, type WhatsappRates } from '../whatsapp/queries';
 import ObservedRatesCard from '../whatsapp/rates/ObservedRatesCard';
 import RatesCard from '../whatsapp/rates/RatesCard';
 import { mayEditRates } from '../whatsapp/rates/roles';
-import WalletCard from '../whatsapp/rates/WalletCard';
+import { AisensyWalletCard } from '@duncit/whatsapp-groups';
 
 export interface WhatsappRatesPanelProps {
   /** A seat that may read the settings and not change them. */
@@ -29,7 +29,7 @@ export default function WhatsappRatesPanel({ readOnly }: Readonly<WhatsappRatesP
       {() =>
         rates && (
           <Stack spacing={2} data-testid="whatsapp-rates">
-            <WalletCard symbol={rates.currency_symbol} />
+            <AisensyWalletCard symbol={rates.currency_symbol} />
             <RatesCard rates={rates} readOnly={locked} />
             <ObservedRatesCard rates={rates} readOnly={locked} />
           </Stack>

@@ -56,9 +56,12 @@ export type ProfileMenuFlag =
   | 'gift_cards'
   | 'tour_guide'
   | 'ask_duncit'
-  | 'products';
+  | 'products'
+  | 'support_faq'
+  | 'support_tutorials';
 
-/** Which flags are on. A flag left out counts as off. */
+/** Which flags are on. A flag left out counts as off, except the Support ones,
+ * which count as on until the server says off (see SUPPORT_MENU_FLAGS). */
 export type ProfileMenuFlags = Readonly<Partial<Record<ProfileMenuFlag, boolean>>>;
 
 /** One flag as both apps' `publicFeatureFlags` read returns it. */
@@ -78,6 +81,12 @@ const MENU_FLAG_KEYS: readonly Exclude<ProfileMenuFlag, 'products'>[] = [
   'ask_duncit',
 ];
 
+/** Support's own switches (Tech › Feature Flags › Support). Unlike the flags
+ * above they are on unless the server explicitly says off, the same rule the
+ * Support hub reads them by, so the menu never hides FAQs or Tutorials while
+ * the flags are still loading. */
+const SUPPORT_MENU_FLAGS: ReadonlySet<ProfileMenuFlag> = new Set<ProfileMenuFlag>(['support_faq', 'support_tutorials']);
+
 /**
  * The menu's flags from the server's public flag list. A flag missing from the
  * list — or the list not loaded yet — counts as off, exactly as each app's
@@ -90,6 +99,8 @@ export function profileMenuFlagsFrom(
   const on = new Set((rows ?? []).filter((row) => row.enabled === true).map((row) => row.key));
   const flags: Partial<Record<ProfileMenuFlag, boolean>> = { products: on.has(productFlagKey) };
   for (const key of MENU_FLAG_KEYS) flags[key] = on.has(key);
+  const off = new Set((rows ?? []).filter((row) => row.enabled === false).map((row) => row.key));
+  for (const key of SUPPORT_MENU_FLAGS) flags[key] = !off.has(key);
   return flags;
 }
 
@@ -116,8 +127,8 @@ export const PROFILE_MENU_ITEMS: Readonly<Record<ProfileMenuKey, ProfileMenuItem
   ideas: { key: 'ideas', labelKey: 'mweb.podIdeas.podIdeas' },
   support: { key: 'support', labelKey: 'mweb.sidebar.helpSupport' },
   help: { key: 'help', labelKey: 'mweb.sidebar.help' },
-  faqs: { key: 'faqs', labelKey: 'mweb.sidebar.faqs' },
-  tutorials: { key: 'tutorials', labelKey: 'mweb.sidebar.tutorials' },
+  faqs: { key: 'faqs', labelKey: 'mweb.sidebar.faqs', flag: 'support_faq' },
+  tutorials: { key: 'tutorials', labelKey: 'mweb.sidebar.tutorials', flag: 'support_tutorials' },
   leaderboard: {
     key: 'leaderboard',
     labelKey: 'mweb.leaderboard.sidebarLabel',
@@ -170,10 +181,12 @@ export const PROFILE_MENU_ITEMS: Readonly<Record<ProfileMenuKey, ProfileMenuItem
   'ai-usage': { key: 'ai-usage', labelKey: 'aiLimits.menu.label' },
 };
 
-/** True while the destination's flag (if it has one) is on. */
+/** True while the destination's flag (if it has one) is on. A Support flag
+ * left out of `flags` counts as on. */
 export function isProfileMenuItemVisible(key: ProfileMenuKey, flags: ProfileMenuFlags): boolean {
   const { flag } = PROFILE_MENU_ITEMS[key];
-  return flag === undefined || flags[flag] === true;
+  if (flag === undefined) return true;
+  return SUPPORT_MENU_FLAGS.has(flag) ? flags[flag] !== false : flags[flag] === true;
 }
 
 // ── Quick Access ────────────────────────────────────────────────────────────

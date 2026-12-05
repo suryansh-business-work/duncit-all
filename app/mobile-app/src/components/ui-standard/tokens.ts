@@ -28,6 +28,14 @@ export const UI_RADIUS = {
   pill: 999,
 } as const;
 
+/** Motion (ms), the same steps as the web theme's `tokens.motion`: short and
+ * decelerating, so a screen feels immediate. */
+export const UI_MOTION = {
+  fast: 120,
+  base: 180,
+  slow: 240,
+} as const;
+
 /** Control sizes: every tap target is at least 44px. */
 export const UI_SIZE = {
   /** The search field and the round filter button. */

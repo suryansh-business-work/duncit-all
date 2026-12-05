@@ -117,6 +117,7 @@ describe('who may call', () => {
     ['refreshSocialCampaignInsights', (ctx) => Mutation.refreshSocialCampaignInsights(null, { id: 'nobody' }, ctx)],
     ['socialCampaignDeletedPosts', (ctx) => Query.socialCampaignDeletedPosts(null, null, ctx)],
     ['acknowledgeSocialCampaignDeletions', (ctx) => Mutation.acknowledgeSocialCampaignDeletions(null, { id: 'nobody' }, ctx)],
+    ['acknowledgeSocialChannelDeletions', (ctx) => Mutation.acknowledgeSocialChannelDeletions(null, { channel: 'INSTAGRAM' }, ctx)],
     ['launchCampaign', (ctx) => campaignResolvers.Mutation.launchCampaign(null, { channel: 'INSTAGRAM', id: 'nobody', schedule: { when: 'NOW' } }, ctx)],
     ['cancelCampaign', (ctx) => campaignResolvers.Mutation.cancelCampaign(null, { channel: 'X', id: 'nobody' }, ctx)],
     ['retryCampaign', (ctx) => campaignResolvers.Mutation.retryCampaign(null, { channel: 'YOUTUBE', id: 'nobody' }, ctx)],
@@ -369,6 +370,29 @@ describe('posts that were taken down', () => {
 
   it('are not acknowledged of a campaign that is not there', async () => {
     expect((await refusal(ask('mutation { acknowledgeSocialCampaignDeletions(id: "nobody") { id } }'))).extensions.code).toBe('NOT_FOUND');
+  });
+
+  it('are listed on their own, and all seen at once for one network, as the sidebar menu does', async () => {
+    const gone = await campaignOf({ status: 'SENT', published: [published({ gone_at: NOW }), published()] });
+    await campaignOf({ status: 'SENT', published: [published()] });
+    await campaignOf({ status: 'SENT', published: [published({ gone_at: NOW, acknowledged_at: NOW, acknowledged_by: 'asha' })] });
+    await campaignOf({ channel: 'X', status: 'SENT', published: [published({ gone_at: NOW })] });
+    const LISTED = 'query ($channels: [CampaignChannel!]) { campaignsTable(channels: $channels, deleted_only: true) { total rows { id } } }';
+    const listed = async (channels: string[]) => (await ask<{ campaignsTable: { total: number; rows: { id: string }[] } }>(LISTED, { channels })).campaignsTable;
+    expect(await listed(['INSTAGRAM'])).toEqual({ total: 1, rows: [{ id: gone.campaign_id }] });
+    expect((await listed(['INSTAGRAM', 'EMAIL'])).total).toBe(1);
+
+    const SEEN = 'mutation ($channel: CampaignChannel!) { acknowledgeSocialChannelDeletions(channel: $channel) }';
+    const seen = await ask<{ acknowledgeSocialChannelDeletions: number }>(SEEN, { channel: 'INSTAGRAM' });
+    expect(seen.acknowledgeSocialChannelDeletions).toBe(1);
+    expect(await counts()).toEqual([{ channel: 'X', count: 1 }]);
+    expect((await stored(gone.campaign_id)).published.map((post) => post.acknowledged_by)).toEqual([MANAGER.id, null]);
+    expect(await listed(['INSTAGRAM'])).toEqual({ total: 0, rows: [] });
+  });
+
+  it('are seen only for a social network', async () => {
+    const error = await refusal(ask('mutation { acknowledgeSocialChannelDeletions(channel: EMAIL) }'));
+    expect(error.extensions).toMatchObject({ code: 'BAD_USER_INPUT', field: 'channel' });
   });
 });
 

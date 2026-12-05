@@ -39,6 +39,9 @@ export const CHANNEL_PATH: Readonly<Record<CampaignChannel, string>> = {
 export const campaignPath = (channel: CampaignChannel, id: string): string => `${CHANNEL_PATH[channel]}/${id}`;
 export const editCampaignPath = (channel: CampaignChannel, id: string): string => `${CHANNEL_PATH[channel]}/${id}/edit`;
 
+/** On a social channel's campaign list, keeps only the campaigns with a post deleted on the network that nobody has marked as seen. */
+export const ONLY_DELETED_PARAM = 'deleted';
+
 /** The wizard, blank or filled from another campaign. */
 export function newCampaignPath(channel: CampaignChannel, copyOf?: string): string {
   const path = `${CHANNEL_PATH[channel]}/new`;

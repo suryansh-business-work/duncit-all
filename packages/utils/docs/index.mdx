@@ -423,6 +423,10 @@ exports:
   - 'isPhoneChannel'
   - 'contactChangeNeedsOtp'
   - 'PHONE_OTP_FLAG'
+  - 'SUPPORT_FLAGS'
+  - 'SUPPORT_SECTION_FLAG'
+  - 'visibleSupportSections'
+  - 'supportFlagReader'
   - 'formatPhoneLine'
   - 'currentContactValue'
   - 'contactDetailsComplete'
@@ -833,6 +837,9 @@ exports:
   - 'hrPayrollEventKey'
   - 'HR_PAYROLL_CURRENCY'
   - 'coinLedgerLabelKey'
+  - 'coinAmountText'
+  - 'coinTransactionFacts'
+  - 'coinSupportDraft'
   - 'ConsentCategory'
   - 'ConsentChoice'
   - 'CONSENT_COOKIE'
@@ -1498,6 +1505,24 @@ coinLedgerLabelKey({ type: 'DEBIT', source: 'PAYMENT_REDEEM' })  // 'mweb.coin.r
 coinLedgerLabelKey({ type: 'DEBIT', source: 'COIN_EXPIRY' })     // 'mweb.coin.expired'
 ```
 
+**Transaction details.** Tapping a ledger row opens its details page (mWeb `/duncit-coin/:txnId`,
+native `DuncitCoinTransaction`). Both apps read the facts and the support ticket from here, so they
+state the same things in the same order, and the ticket quotes exactly what the member saw.
+
+| Export | Signature | Meaning |
+| --- | --- | --- |
+| `coinAmountText` | `(row: { type; amount }) => string` | `+50` for a credit, `−50` for a debit. The sign says the direction, so colour is never the only cue. |
+| `coinTransactionFacts` | `(txn, t, { formatDate, formatDateTime, currencySymbol }) => CoinTransactionFact[]` | Type, coins, date and balance after, then valid till, earned on, description and payment reference when the row has them, then the transaction ID. A fact with no value is left out. |
+| `coinSupportDraft` | `(txn, t, format) => { subject, category: 'PAYMENT', message }` | The prefilled create-ticket form behind the page's "Contact support" button. |
+
+```ts
+const format = { formatDate, formatDateTime, currencySymbol: '₹' };
+coinTransactionFacts(txn, t, format).map((f) => f.id);
+// ['type', 'coins', 'date', 'balance', 'validTill', 'earnedOn', 'reason', 'payment', 'reference']
+coinSupportDraft(txn, t, format);
+// { subject: 'Duncit Coin: Earned +25', category: 'PAYMENT', message: 'I need help with …\n\nType: Earned\n…' }
+```
+
 ### Pod economics
 
 | Export | Signature | Meaning |
@@ -1861,6 +1886,11 @@ copies are numbered the five-step way by the server, and resume the same way.
 | `categoriesForSuper` | `(categories, superCount, superId) => categories` | The picked super's tiles, or all of them when there is nothing to narrow. |
 | `categoryTileName` / `categoryTileGroup` | `(category) => string` | A tile's name (most specific level) and the level above it. |
 | `categoryIconLookup` | `(icons) => (category) => string` | A tile's admin icon: its own level's, else its parent category's, else `''`. |
+| `categoryIconOwner` | `(icons) => (category) => string` | Which level's id that icon belongs to (own, else parent, else `''`), so the tile's dark-mode / on-accent icon is read from the same level. |
+| `POD_TITLE_MIN` / `POD_TITLE_MAX` / `POD_DESCRIPTION_MIN` | `number` | A pod title's length limits and the shortest description, trimmed. Both apps' schemas and their always-visible counters read them. |
+| `categoryTileIcon` | `(icons, darkOf) => (category, onAccent) => string` | The icon a picker tile draws: the dark-mode / on-accent icon of the level its icon belongs to (`darkOf` is each app's `useCategoryDarkIcons().of`), else the admin icon. |
+| `createPodInitialPick` | `(rows, selectedKey) => { superId, categoryId }` | Where the category picker opens: a resumed draft's Super and Category, else nothing narrowed. |
+| `StepGate` / `STEP_GATE_OPEN` / `stepGateAfter` / `stepGateCount` / `earliestErrorStep` | gate rules | Next's gate on the Create Pod steps: a refused Next blocks its step and bumps `signal` (re-show, re-nudge), the notice counts that step's failing fields, a refused publish opens the earliest errored step. Each app's `useStepGate` keeps only its state and how it shows the first error. |
 | `moneyExtrasFilled` / `detailsExtrasFilled` | `(values) => boolean` | Whether a step's folded More options opens on arrival (an extra is already set). |
 | `MONEY_EXTRA_FIELDS` / `DETAILS_EXTRA_FIELDS` + `anyFieldFailed` | `(errors, fields) => boolean` | Holds a More options open while one of its fields has a validation error. |
 
@@ -2423,7 +2453,7 @@ re-exports it under its old names.
 | `crm-wa-view` | What a screen does with a lead filter: edit it as a draft (`toWaDraft` / `fromWaDraft`, rules and groups with ids), the quick chips (`WA_QUICK_FILTERS`, `withWaQuick`), say it in words (`waRuleText`, `waGroupText`), and `isWaOptedOut`. |
 | `campaign-codes` | Marketing campaigns, in words: every code the server answers as a label key, with a tone where it is shown as a chip. Lists (`CAMPAIGN_CHANNELS`, `CAMPAIGN_STATES`, `CAMPAIGN_RECIPIENT_STATUSES`, `CAMPAIGN_SKIP_REASONS`, `CAMPAIGN_EVENT_KINDS`, `CAMPAIGN_EVENT_SOURCES`, `CAMPAIGN_DEVICES`, `CAMPAIGN_PERSON_TYPES`, `CAMPAIGN_AUDIENCE_KINDS`) and their words (`campaignChannelKey`, `campaignStateView`, `campaignRecipientStatusView`, `campaignReasonKey`, `campaignEventView`, `campaignEventSourceKey`, `campaignDeviceKey`, `campaignDeviceTypeKey`, `campaignPersonKey`, `campaignAudienceKey`); `campaignOpenKeys` says "opened", "read" or "seen" as the channel does. Also used by `@duncit/campaign-history` in Admin and Marketing. |
 | `campaign-history` | One person's part in a campaign: `campaignRecipientFacts` (what its channel cannot do is left out), `campaignAboutFacts` and `campaignFactText`, `campaignOutcome` (the furthest they got), `campaignNotice` (why it did not reach them), `campaignRowLine`, `campaignStory` (every step in order, with the ones only their own row remembers), `campaignClickedLinks`, `campaignEventDevice` / `campaignEventPlace` / `campaignEventSource` (how it is known), and `campaignSummaryTiles` (the figures over the list). A surface passes its own `CampaignWords`: `t`, dates and money. |
-| `crm-whatsapp` | Tools › WhatsApp Lead Generator: the poll, stuck-restart and extraction-poll timings (`WA_*`), `waConnectionStatusView` / `waExtractionView` (label key + tone), `waExtractionPercent`, the linked accounts (`waAccountsToStart`: what starts by itself when the screen opens, `waNoneConnected`: none of the known accounts is connected, `waAccountsView`: the one whose QR is shown and the linked ones, `waAccountLabel`, `waAccountOptions`: the accounts the data can be limited to), `waShouldRetryError`. |
+| `crm-whatsapp` | Tools › WhatsApp Lead Generator: the poll, stuck-restart and extraction-poll timings (`WA_*`), `waConnectionStatusView` / `waExtractionView` (label key + tone), `waExtractionPercent`, the linked accounts (`waAccountsToStart`: what starts by itself when the screen opens, `waNoneConnected`: none of the known accounts is connected, `waAccountsView`: the one whose QR is shown and the linked ones, `waAccountLabel`, `waAccountOptions`: the accounts the data can be limited to), `waShouldRetryError`, the engines (`WA_GROUPS_ENGINE`: Baileys, the one that can create groups; `waGroupsEngineReady`: this stack can link an account on it, from `waEngines`; `waOnGroupsEngine`: an account linked on it). |
 | `crm-managed-options` | The Amenities / Event Suitability lists: `crmSortManagedOptions` (by place, then name), `crmFilterManagedOptions` (name search), `crmNextManagedOrder` (after the last entry). |
 | `background-jobs` | A person’s background work (portal header drawer, CRM app’s Background tasks): the `BackgroundJob` type, `isJobRunning`, `jobPercent`, `overallPercent`, the copy keys `JOB_TITLE_KEYS` / `JOB_STATUS_KEYS` / `JOB_FAILED_KEYS`, `backgroundJobNotice` (how a job ended, null for a cancel) and `settledJobs` (which jobs just stopped, given what each was last seen doing). |
 | `table-rows` | A table’s rows on their way out: `fetchEveryRow` (every page at the server’s ceiling), `csvField` / `csvText` (quoted, never a formula, UTF-8 BOM), `rowsToJson` (no `__typename`) and `tableApiUrl` (the GET URL of a `<name>Table` query). Used by `@duncit/table` and the CRM app’s list tools. |
@@ -3420,6 +3450,27 @@ console, mWeb and native agree on what each side may do (rules 27 + 40).
 podRequestNextAction({ direction: 'VENUE_TO_HOST', status: 'ACCEPTED', viewer_side: 'HOST' }); // 'PICK_SLOT'
 widerPodRequestRadius(5); // 10
 ```
+
+## Support feature flags — one switch per Support option
+
+Tech › Feature Flags groups every flag under a top-level group. The **Support** group holds one
+micro flag per Support option (`SUPPORT_FLAGS`: open a ticket, reopen, rate support, callback, SOS,
+live chat, FAQs, tutorials, pod feedback). The server gates each operation too, so hiding a button
+is never the only line of defence. A payment ticket is never refused.
+
+`publicFeatureFlags` already sends each flag's **effective** state (the flag AND its group), so an
+app never looks the group up itself. Read a Support flag as ON while the list loads, because every
+Support flag is seeded on and a slow load must not hide help:
+
+```ts
+const isOn = supportFlagReader(publicFlags);            // missing or loading → true
+const tiles = visibleSupportSections(SUPPORT_SECTIONS, isOn); // sos / callback / tickets / live
+isOn(SUPPORT_FLAGS.TICKET_REOPEN);                      // show the Reopen button?
+```
+
+`SUPPORT_SECTION_FLAG` maps the hub tiles that have a switch (`sos`, `callback`, `tickets`,
+`live`); any other tile always shows. The server keeps its own copy of the keys
+(`featureFlagKeys.ts`); a server unit test fails if the two lists drift.
 
 ## Adding a helper
 
@@ -5308,7 +5359,9 @@ up from the defaults, so a flag switching off never leaves a hole. Both editors 
 `makeQuickAccessSchema` from `@duncit/forms/schemas` (built on `isValidQuickAccess`) and move tiles
 with `toggleQuickAccess` / `moveQuickAccess`. Each app's `useMenuFlags` reads the server's public
 flag list and hands it to `profileMenuFlagsFrom(rows, productFlagKey)`; a missing or not-yet-loaded
-flag counts as off.
+flag counts as off. The two Support switches are the exception: FAQs (`support_faq`) and Tutorials
+(`support_tutorials`) stay in the menu until the server says the feature is off, the same rule the
+Support hub reads them by.
 
 **Section cards** come from `profileMenuSections(flags)`: Explore & Community, Work & Earnings,
 Shopping & Orders, Account & Preferences and Support & Legal, each with only its visible rows. A
@@ -5347,7 +5400,7 @@ profileSectionSubtitleKeys(explore?.items ?? []);
 | `PROFILE_MENU_SECTIONS` | `ProfileMenuSectionDef[]` | The six section cards (Explore, Work, Loyalty — Duncit Coin, gift cards, Refer & Earn — Shopping, Account, Support), their title keys and rows, in order. |
 | `QUICK_ACCESS_CATALOGUE` / `DEFAULT_QUICK_ACCESS` | `ProfileMenuKey[]` | What may be pinned, in editor order / the grid until edited. |
 | `FEATURED_QUICK_ACCESS` | `ProfileMenuKey` | The tile both apps highlight with an animated brand gradient (`'earn'`). |
-| `isProfileMenuItemVisible` | `(key, flags) => boolean` | False while the destination's flag is not explicitly on. |
+| `isProfileMenuItemVisible` | `(key, flags) => boolean` | False while the destination's flag is not explicitly on; for FAQs and Tutorials, false only while their Support flag is explicitly off. |
 | `availableQuickAccess` | `(flags) => ProfileMenuKey[]` | The catalogue entries pickable right now. |
 | `isValidQuickAccess` | `(selection, flags) => boolean` | Exactly six, distinct, each pickable. |
 | `normaliseQuickAccess` / `parseStoredQuickAccess` | `(stored, flags) => ProfileMenuKey[]` | A stored value (parsed / JSON string) read back into a valid grid. |
@@ -5455,6 +5508,7 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `loadOlderAskDuncit` | `(current, busy, fetchPage, io) => Promise<void>` | Loads the page above the oldest stored message (never a temporary id). |
 | `startAskDuncitDictation` / `endAskDuncitDictation` | `(start)` / `(end, voice, box)` | The mic button starts listening; the recording bar's Cancel, Stop and edit, Stop and send finish it (see Dictation below). Each resolves to the error copy key, or null. |
 | `DICTATION_KEYS` | `{ cancel, done, send, listening, reading }` | Copy keys for the recording bar's buttons and its spoken status. |
+| `DICTATION_MODE_KEYS` | `{ open, title, unavailable, LIVE: { label, hint }, LIVE_ACCURATE: { label, hint } }` | Copy keys for the voice typing options behind the arrow beside the mic. |
 
 Renderers: mWeb `pages/ask-duncit-page/*`, native `screens/AskDuncitScreen` + `components/ask-duncit/*`.
 Server: `server/src/modules/ai/askDuncit`.
@@ -5462,9 +5516,11 @@ Server: `server/src/modules/ai/askDuncit`.
 ## Dictation — `dictation`
 
 Speaking a message, the way every chat app does it: the message box becomes a bar with a live wave while the
-microphone listens, and the words are read once, by the self-hosted Whisper server, when the person presses
-Stop and edit (words into the box) or Stop and send. No audio is streamed while speaking, so the server reads
-each clip exactly once. Used by Intel's chat, Ask Duncit on mWeb, and Ask Duncit on native.
+microphone listens. The device's own speech engine (the browser's SpeechRecognition, or the Android / iOS
+recognizer) writes the words while the person speaks. In the **Live** mode those are the words. In **Live +
+accuracy check** the recording is also read once by the self-hosted Whisper server on Stop and edit / Stop
+and send, and its words win. No audio is streamed to our server while speaking. A device with no engine reads
+the clip on the server as before. Used by Intel's chat, Ask Duncit on mWeb, and Ask Duncit on native.
 
 | Export | Signature | What it is for |
 | --- | --- | --- |
@@ -5472,12 +5528,82 @@ each clip exactly once. Used by Intel's chat, Ask Duncit on mWeb, and Ask Duncit
 | `silentLevels` / `pushLevel` | `(count?) => number[]` / `(levels, level, count?) => number[]` | A flat wave; the newest loudness on the right, the oldest dropped, every value kept between 0 and 1. |
 | `levelFromWave` | `(frame: ArrayLike<number>) => number` | Loudness of one browser AnalyserNode frame (bytes around 128), lifted for speech. |
 | `levelFromDecibels` | `(dBFS?) => number` | Loudness from a phone recorder's metering (-50 dB and below is silence). |
+| `levelFromVolume` | `(volume?) => number` | Loudness from a phone speech recognizer's volume (-2 to 10; 0 and below is silence). |
 | `appendHeard` | `(typed, heard) => string` | What was said, after what is already typed. |
 | `endDictation` | `(end, voice, box) => Promise<boolean>` | `CANCEL` throws the clip away; `KEEP` puts the words in the box; `SEND` empties the box and sends (a box that cannot send yet puts them back). `false` when nothing was heard; a failure to read throws. |
-| `DictationControls` / `DictationVoice` / `DictationBox` | types | What a recorder gives the bar (`phase`, `levels`, `start`, `stop`, `cancel`) and what the box gives back (`typed`, `setText`, `send`). |
+| `DictationControls` / `DictationVoice` / `DictationBox` | types | What a recorder gives the bar (`phase`, `levels`, `start`, `stop`, `cancel`, and optionally `heard`, `mode`, `setMode`, `liveSupported`) and what the box gives back (`typed`, `setText`, `send`). |
 
-Web recorder and bar: `useDictation` + `DictationBar` in `@duncit/ui`. Native: `useAskDuncitVoice` (expo-audio
-metering) + `AskDictationBar` (Tamagui).
+Live modes — `dictation-live`:
+
+| Export | Signature | What it is for |
+| --- | --- | --- |
+| `DICTATION_MODES` / `DEFAULT_DICTATION_MODE` | `['LIVE', 'LIVE_ACCURATE']` / `'LIVE'` | The two modes; a new device starts on Live. |
+| `DICTATION_MODE_STORAGE_KEY` / `parseDictationMode` | `'duncit.dictation.mode'` / `(raw) => DictationMode` | Where a device keeps the choice; a missing or unknown value reads as Live. |
+| `dictationLanguage` | `(locale?) => string` | The engine's language: `hi-IN` for a Hindi app, otherwise `en-IN` (which also writes Hinglish). |
+| `joinHeard` | `(...parts) => string` | Settled and unsure words joined with single spaces. |
+| `settleHeard` | `(mode, live, readRecording) => Promise<string \| null>` | The final words: Live with a finished engine takes the live words at once; otherwise the server's reading wins and the live words stand in when it hears nothing or fails. Throws only when the server failed and nothing was heard live. |
+
+Web recorder, mic and bar: `useDictation` + `DictationMicButton` + `DictationBar` in `@duncit/ui`. Native:
+`useAskDuncitVoice` (expo-speech-recognition, expo-audio where there is no recognizer) + `AskMicButton` +
+`AskDictationBar` (Tamagui).
+
+## CRM Leads Funnel and Lead Stages — `crm-lead-funnel`
+
+CRM › Leads › CRM Leads Funnel and CRM › Leads › Settings › Lead Stages, drawn by the CRM portal (MUI) and
+the Duncit CRM app (Tamagui) from the same rules. The limits and vocabularies mirror the server's
+`leadStage.rules.ts`; change both together.
+
+```ts
+import { crmFunnelPhaseGroups, crmFunnelWidths, crmInsertOpenStage, crmBlankStage, crmStagesNeedingReassign } from '@duncit/utils';
+
+crmFunnelWidths([{ reached: 100, phase: 'MARKETING' }, { reached: 50, phase: 'SALES' }]); // [100, 67]
+crmFunnelPhaseGroups(stages); // [{ phase: 'MARKETING', from: 0, to: 1 }, { phase: 'SALES', from: 2, to: 5 }]
+crmInsertOpenStage(draft, crmBlankStage()); // added after the last open stage, so Won and Lost stay last
+crmStagesNeedingReassign(saved, draft); // removed stages that still hold leads: ask where they go
+```
+
+| Export | Shape | What it is |
+| --- | --- | --- |
+| `CRM_STAGE_TONES` / `CRM_STAGE_PHASES` / `CRM_STAGE_OUTCOMES` | `readonly string[]` | A stage's design-system tone, funnel half and outcome (OPEN, WON, LOST). |
+| `CRM_STAGE_LIMITS` | object | Stages per list, text lengths, most days in stage, AI goal length — the server's own. |
+| `crmFunnelWidths` | `(steps) => number[]` | Each step's width as a % of the top: in proportion to the leads that reached it, never wider than the step above, never under `CRM_FUNNEL_MIN_WIDTH`; an even taper with no leads. |
+| `crmFunnelSteps` | `(steps) => (step & { width })[]` | The same widths, each attached to its step, so a chart maps one list instead of looking a width up by position. |
+| `crmFunnelPhaseGroups` | `(steps) => { phase, from, to }[]` | The Marketing / Sales brackets beside the funnel. |
+| `crmFunnelPercent` | `(rate) => number \| null` | A 0..1 rate as a whole %, or null when nothing was divided (show "Not enough data", never 0). |
+| `crmBlankStage` | `(outcome?) => CrmStageDraft` | A new editor row: open at 50% and 7 days, Won green, Lost red. |
+| `crmInsertOpenStage` / `crmMoveStage` | list helpers | Add an open stage before Won and Lost; move a row up or down. |
+| `crmStagesNeedingReassign` | `(saved, draft) => saved[]` | Saved stages the draft removes while leads sit in them. |
+| `CRM_STAGE_ISSUE_KEYS` | `Record<code, key>` | The copy key for each issue code a refused save answers with. |
+| `crmStagesToDrafts` | `(stages) => CrmStageDraft[]` | Saved stages as editor rows. |
+
+Form: `makeCrmLeadStagesSchema` of `@duncit/forms/schemas`. Copy: the `crmFunnel.*` bundle of `@duncit/i18n`.
+Server: `server/src/modules/crm/leadStage`. MCP: `crm_crm_lead_funnel`, `crm_save_crm_lead_stages` and the rest of the CRM connector.
+
+## CRM Leads Dashboard — `crm-leads-dashboard`
+
+CRM › Leads › Leads Dashboard, drawn by the CRM portal (MUI, on `@duncit/dashboard`) and the Duncit CRM app
+(Tamagui) from one server read (`crmLeadsDashboard`). The slice keys mirror the server's `leadDashboard.compute.ts`.
+
+```ts
+import { crmLeadsDashTiles, crmLeadsDashTileText, crmLeadsDashSliceKey, CRM_LEADS_DASHBOARD_LAYOUT } from '@duncit/utils';
+
+crmLeadsDashTiles(dashboard).map((tile) => [t(tile.labelKey), crmLeadsDashTileText(tile, t)]); // [['Total leads', '46'], …]
+crmLeadsDashSliceKey('__none'); // 'crmLeadsDash.slice.none' ("Not set")
+crmLeadsDashSliceKey('OVERDUE', 'followUp'); // 'crmLeadsDash.followUp.OVERDUE'
+crmLeadsDashSliceKey('Instagram'); // null: a value named by the data, shown as it is
+```
+
+| Export | Shape | What it is |
+| --- | --- | --- |
+| `crmLeadsDashTiles` | `(dashboard) => CrmLeadsDashTile[]` | The headline tiles in both clients' order: the grand total (every lead type plus WhatsApp leads), CRM leads, WhatsApp leads when counted, open / won / lost, conversion, win rate, average score, qualified, unassigned, high priority, overdue. A rate with nothing to divide is null. |
+| `crmLeadsDashTileText` | `(tile, t) => string` | A tile's figure as shown: a count with separators, a whole percent, or "Not enough data" for null. |
+| `crmLeadsDashSliceKey` | `(key, group?) => string | null` | The words key for a slice: the reserved `CRM_LEADS_DASH_NONE` / `CRM_LEADS_DASH_OTHER`, a worded group (`band`, `followUp`, `age`, `waStage`, `type`), or null. |
+| `crmLeadsDashBarWidth` / `crmLeadsDashLargest` / `crmLeadsDashShare` | number helpers | A bar's width as a % of the largest (or of a scale), the largest count, and a whole-percent share (null of nothing). |
+| `CRM_LEADS_DASHBOARD_ID` / `CRM_LEADS_DASHBOARD_LAYOUT` | `'crm.leads'` / slots | The saved-arrangement id and each widget's default slot on the twelve-column grid. |
+| `crmLeadsDashSections` / `crmLeadsDashDefaults` | `() => ids` / `() => slots` | The widgets top to bottom (the order the app stacks them), and the default slots the app's arrange-and-save starts from. |
+
+Copy: the `crmLeadsDash.*` bundle of `@duncit/i18n`. Server: `server/src/modules/crm/leadDashboard`. MCP: `crm_crm_leads_dashboard`.
+Analytics portal: CRM Leads › Total leads (`lead_total`) adds every lead type and the WhatsApp leads, and links here.
 
 ## AI usage limits — `ai-limits`
 

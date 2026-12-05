@@ -46,6 +46,18 @@ describe('needsConfirmation', () => {
     expect(reachesOutside('MUTATION', 'controlCrmCall')).toBe(true);
   });
 
+  it('asks a person before an order is placed for a shopper, a repeat order is set up or a table orders food', () => {
+    for (const field of ['storePlaceOrder', 'storeCreateSubscription', 'placeVenueFoodOrder']) {
+      expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, true]);
+      expect([field, riskOf('MUTATION', field)]).toEqual([field, 'WRITE']);
+    }
+    // Filling the cart the order is built from spends nothing, so it needs no yes.
+    expect(needsConfirmation('MUTATION', 'storeAddToCart')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'storeSetCartQty')).toBe(false);
+    // Changing an existing repeat order is not the one that starts charging.
+    expect(needsConfirmation('MUTATION', 'storeUpdateSubscription')).toBe(false);
+  });
+
   it('asks a person before WhatsApp messages go out, limits change or many leads change', () => {
     for (const field of ['waSendMessage', 'waCreateBroadcast', 'waSetBroadcastStatus', 'waSaveSafety', 'waAddContactsToLeads', 'waBulkUpdateLeads', 'waStartAiTagging', 'waCancelLinking']) {
       expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, true]);
@@ -56,6 +68,17 @@ describe('needsConfirmation', () => {
     expect(needsConfirmation('MUTATION', 'waPauseAllBroadcasts')).toBe(false);
     expect(needsConfirmation('QUERY', 'waPreviewBroadcast')).toBe(false);
     expect(riskOf('MUTATION', 'waDeleteLeadList')).toBe('DESTRUCTIVE');
+  });
+
+  it('asks before a live dashboard link is made, and treats taking one down as destructive', () => {
+    // A link can open the live member figures to anyone who has it...
+    expect(needsConfirmation('MUTATION', 'createLiveDashboardLink')).toBe(true);
+    // ...and revoking one blanks every screen using it.
+    expect(riskOf('MUTATION', 'revokeLiveDashboardLink')).toBe('DESTRUCTIVE');
+    expect(needsConfirmation('MUTATION', 'revokeLiveDashboardLink')).toBe(true);
+    // Reading the board or the list changes nothing.
+    expect(riskOf('QUERY', 'liveUsersDashboard')).toBe('READ');
+    expect(needsConfirmation('QUERY', 'liveDashboardLinks')).toBe(false);
   });
 
   it('treats the AI Library prompt tools by what they do to the prompt', () => {
@@ -302,7 +325,7 @@ describe('social Inbox replies', () => {
     expect(reachesOutside('MUTATION', 'sendSocialMessage')).toBe(true);
     expect(reachesOutside('MUTATION', 'sendNewSocialMessage')).toBe(true);
     expect(reachesOutside('MUTATION', 'sendSocialChatMessage')).toBe(true);
-    for (const field of ['assignSocialConversation', 'setSocialConversationStatus', 'markSocialConversationRead']) {
+    for (const field of ['assignSocialConversation', 'setSocialConversationStatus', 'markSocialConversationRead', 'markSocialConversationsRead']) {
       expect(needsConfirmation('MUTATION', field)).toBe(false);
     }
     expect(needsConfirmation('QUERY', 'socialConversation')).toBe(false);

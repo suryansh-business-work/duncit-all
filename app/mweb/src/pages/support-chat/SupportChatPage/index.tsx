@@ -12,8 +12,25 @@ import { useSupportChat } from './useSupportChat';
 import { useDateFormat } from '../../../utils/dateFormat';
 import type { SupportChatMessage } from '../queries';
 import { useTranslation } from '../../../i18n/useTranslation';
+import { useFeatureFlag } from '../../../hooks/useFeatureFlag';
+import SupportShell from '../../support-hub/SupportShell';
+import SupportFeatureOff from '../../support-hub/SupportFeatureOff';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
+/** Live chat, or the switched-off notice when Tech › Feature Flags has turned it
+ * off (the server refuses a member's start and send then). */
 export default function SupportChatPage() {
+  const { t } = useTranslation();
+  const liveChatOn = useFeatureFlag(SUPPORT_FLAGS.LIVE_CHAT, true);
+  if (liveChatOn) return <SupportChatView />;
+  return (
+    <SupportShell title={t('mweb.common.chatWithUs')} backTo="/support">
+      <SupportFeatureOff />
+    </SupportShell>
+  );
+}
+
+function SupportChatView() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const chat = useSupportChat();

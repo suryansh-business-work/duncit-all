@@ -108,6 +108,7 @@ export function AskComposer(props: Readonly<Props>) {
           <AskDictationBar
             levels={dictation.levels}
             reading={dictation.phase === 'READING'}
+            heard={dictation.heard}
             onEnd={endMic}
           />
         ) : (
@@ -127,6 +128,9 @@ export function AskComposer(props: Readonly<Props>) {
             {voiceEnabled && (
               <AskMicButton
                 off={props.voiceOff === true}
+                mode={dictation.mode}
+                onModeChange={dictation.setMode}
+                liveSupported={dictation.liveSupported}
                 onStart={() => {
                   startMic().catch(() => undefined);
                 }}

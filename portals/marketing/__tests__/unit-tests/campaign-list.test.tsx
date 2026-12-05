@@ -77,7 +77,7 @@ describe('a channel’s campaigns', () => {
     renderList();
     expect(screen.getByRole('heading', { name: 'Emails Campaign' })).toBeInTheDocument();
     expect(await screen.findByTestId('table-empty')).toHaveTextContent('Start one with New campaign');
-    expect(asked()).toEqual({ channels: ['EMAIL'], list_id: null });
+    expect(asked()).toEqual({ channels: ['EMAIL'], list_id: null, deleted_only: false });
     expect(screen.getByPlaceholderText('Search by name, description or audience')).toBeInTheDocument();
   });
 
@@ -138,6 +138,31 @@ describe('a channel’s campaigns', () => {
     expect(cell('failed')).toHaveTextContent('1');
     expect(cell('conversions')).toHaveTextContent('12');
     for (const field of ['delivered', 'unsubscribed', 'skipped']) expect(within(row).queryByTestId(`cell-${field}`)).not.toBeInTheDocument();
+  });
+
+  it('of a network are kept to those with deleted posts when the sidebar asks, until the filter is taken off', async () => {
+    renderCampaigns(<ChannelCampaignsPage channel="INSTAGRAM" />, { mocks: [campaignHeadlineMock()], entry: '/campaigns/social/instagram?deleted=1' });
+    const chip = await screen.findByTestId('campaigns-only-deleted');
+    expect(chip).toHaveTextContent('Only campaigns with deleted posts');
+    await waitFor(() => expect(asked()).toEqual({ channels: ['INSTAGRAM'], list_id: null, deleted_only: true }));
+
+    fireEvent.click(within(chip).getByTestId('CancelIcon'));
+    await waitFor(() => expect(asked()).toMatchObject({ deleted_only: false }));
+    expect(screen.queryByTestId('campaigns-only-deleted')).not.toBeInTheDocument();
+    expect(whereabouts()).toBe('/campaigns/social/instagram');
+  });
+
+  it('keep the other parts of the address when the deleted filter is taken off', async () => {
+    renderCampaigns(<ChannelCampaignsPage channel="INSTAGRAM" />, { mocks: [campaignHeadlineMock()], entry: '/campaigns/social/instagram?deleted=1&tab=campaigns' });
+    fireEvent.click(within(await screen.findByTestId('campaigns-only-deleted')).getByTestId('CancelIcon'));
+    await waitFor(() => expect(whereabouts()).toBe('/campaigns/social/instagram?tab=campaigns'));
+  });
+
+  it('are never kept to deleted posts on a channel that has no posts, whatever the address says', async () => {
+    renderCampaigns(<ChannelCampaignsPage channel="WHATSAPP" />, { mocks: [campaignHeadlineMock()], entry: '/campaigns/whatsapp?deleted=1' });
+    await screen.findByTestId('table-empty');
+    expect(asked()).toMatchObject({ deleted_only: false });
+    expect(screen.queryByTestId('campaigns-only-deleted')).not.toBeInTheDocument();
   });
 
   it('are below what has to be put right on their channel', async () => {
@@ -297,7 +322,7 @@ describe('the campaigns sent to one audience', () => {
     userCtx.roles = [role];
     renderCampaigns(<AudienceCampaigns listId="l1" />);
     expect(await screen.findByTestId('table-empty')).toHaveTextContent('No campaign has been sent to this audience.');
-    expect(asked()).toEqual({ channels, list_id: 'l1' });
+    expect(asked()).toEqual({ channels, list_id: 'l1', deleted_only: false });
     expect(screen.getByRole('region', { name: 'Campaigns' })).toBeInTheDocument();
   });
 

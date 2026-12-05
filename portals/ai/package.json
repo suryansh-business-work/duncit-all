@@ -24,6 +24,7 @@
     "@apollo/client": "4.3.8",
     "@duncit/ai-prompts": "workspace:*",
     "@duncit/app-settings": "workspace:*",
+    "@duncit/automation-builder": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/dashboard": "workspace:*",
     "@duncit/dialogs": "workspace:*",

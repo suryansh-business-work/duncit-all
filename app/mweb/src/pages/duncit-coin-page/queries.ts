@@ -32,6 +32,7 @@ export const MY_COIN_TRANSACTIONS = gql`
       balance_after
       source
       reason
+      payment_id
       spend_amount
       earn_pct
       expires_at
@@ -47,11 +48,19 @@ export interface CoinTransaction {
   balance_after: number;
   source: string;
   reason: string;
+  /** Business key of the payment the row settled. Null on rows no payment made. */
+  payment_id: string | null;
   spend_amount: number;
   earn_pct: number;
   /** When the unspent part of this grant lapses. Null on debits and on coins that never expire. */
   expires_at: string | null;
   created_at: string;
+}
+
+/** What MY_COIN_TRANSACTIONS answers: the coin page and the transaction details page share it. */
+export interface MyCoinTransactionsData {
+  myCoinBalance: CoinBalance;
+  myCoinTransactions: CoinTransaction[];
 }
 
 export interface CoinBalance {

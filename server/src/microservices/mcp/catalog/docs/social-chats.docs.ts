@@ -27,6 +27,10 @@ export const SOCIAL_CHAT_DOCS: FieldDocs = {
       'input.update_social': 'false maps the chat and leaves the lead as it is.',
     },
   },
+  'MUTATION:markSocialConversationsRead': {
+    summary: "Marketing: mark every unread chat of one network as read, as the sidebar's Mark all as read does. Nothing is sent to anybody and the messages stay; only the unread counts go to zero. Returns how many chats were unread. Only when the user asks for it.",
+    args: { platform: 'INSTAGRAM, FACEBOOK or X: the network whose chats are marked read.' },
+  },
   'MUTATION:unmapSocialConversation': { summary: 'Marketing: take the mapping off a chat. It is not matched by itself again, and the lead keeps the profile.', args: { id: CHAT_ID } },
   'MUTATION:refreshSocialParticipant': { summary: "Marketing: read the person's photo and name from their network again.", args: { id: CHAT_ID } },
   'MUTATION:analyseSocialConversation': {

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { aisensyService } from '@modules/platform/aisensy/aisensy.service';
+import type { Actor } from '@modules/platform/whatsapp/delivery/delivery.actor';
 import { isAisensyConfigured } from '@modules/platform/aisensy/aisensy.gateway';
 import { cancelMessages } from './campaigns/campaignMessages';
 import { CampaignEventModel } from './campaigns/campaignEvent.model';
@@ -550,7 +551,7 @@ export const waCampaignService = {
    * a template that passes here is the template a campaign will send: the same
    * template checks run, and the campaign's own asset fills in the same way.
    */
-  async testSend(input: any) {
+  async testSend(input: any, actor: Actor | null = null) {
     const templateParams = (input.template_params ?? []).map(str);
     const resolved = await resolveCampaign(str(input.wa_campaign_name));
     const extras = sendExtras(resolved, {
@@ -572,9 +573,11 @@ export const waCampaignService = {
         msg_rate: resolved.msg_rate,
         params: templateParams,
         media: extras.media,
+        buttons: extras.buttons,
         submitted_message_id,
         reason,
         duration_ms: Date.now() - startedAt,
+        initiated_by: actor,
       });
     try {
       const result = await aisensyService.send({
@@ -584,8 +587,9 @@ export const waCampaignService = {
         template_params: templateParams,
         ...extras,
       });
-      await log('', result.submitted_message_id);
-      return result;
+      const log_id = await log('', result.submitted_message_id);
+      // Accepted is not delivered: the log row is where delivery is followed from here.
+      return { ...result, log_id, delivery_status: 'SUBMITTED' };
     } catch (error) {
       // Filed, then re-thrown: the dialog still shows AiSensy's own sentence,
       // and the row is what says the attempt happened at all.

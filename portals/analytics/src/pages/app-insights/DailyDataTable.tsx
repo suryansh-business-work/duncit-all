@@ -18,6 +18,7 @@ const DIMENSIONS: ReadonlyArray<{ value: AppInsightDimension; label: string }> =
   { value: 'TOTAL', label: 'analytics.appInsights.dimension.total' },
   { value: 'COUNTRY', label: 'analytics.appInsights.dimension.country' },
   { value: 'VERSION', label: 'analytics.appInsights.dimension.version' },
+  { value: 'DEVICE', label: 'analytics.appInsights.dimension.device' },
 ];
 
 const getRowId = (row: AppInsightDailyRow) => row.id;

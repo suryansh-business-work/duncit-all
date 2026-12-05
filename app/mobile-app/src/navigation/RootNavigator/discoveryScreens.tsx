@@ -8,6 +8,7 @@ import { FreeJoinSuccessScreen } from '@/screens/FreeJoinSuccessScreen';
 import { CityLaunchScreen } from '@/screens/CityLaunchScreen';
 import { ClubDetailsScreen } from '@/screens/ClubDetailsScreen';
 import { DuncitCoinScreen } from '@/screens/DuncitCoinScreen';
+import { DuncitCoinTransactionScreen } from '@/screens/DuncitCoinTransactionScreen';
 import { FaqsScreen } from '@/screens/FaqsScreen';
 import { TutorialsScreen } from '@/screens/TutorialsScreen';
 import { FollowListScreen } from '@/screens/FollowListScreen';
@@ -68,6 +69,7 @@ export function renderDiscoveryScreens() {
       <Stack.Screen name="PodIdeas" component={PodIdeasScreen} />
       <Stack.Screen name="Referral" component={ReferralScreen} />
       <Stack.Screen name="DuncitCoin" component={DuncitCoinScreen} />
+      <Stack.Screen name="DuncitCoinTransaction" component={DuncitCoinTransactionScreen} />
       <Stack.Screen name="PreviousPods" component={PreviousPodsScreen} />
       <Stack.Screen name="HappeningNearby" component={HappeningNearbyScreen} />
       <Stack.Screen name="DiscoverNearby" component={DiscoverNearbyScreen} />

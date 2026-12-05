@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
 
+import type { FieldErrorRegistry } from '@/components/Field';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 interface Props {
@@ -10,6 +11,9 @@ interface Props {
   children: ReactNode;
   /** The Back / Next / Create Pod row. */
   footer: ReactNode;
+  /** The steps' field errors: told where the page is scrolled, so a blocked
+   * Next can bring the first one into view. */
+  errors?: FieldErrorRegistry;
 }
 
 /**
@@ -19,10 +23,19 @@ interface Props {
  * than stacking a second bar on top of one. StackScreen keeps it clear of the
  * home indicator.
  */
-export function StepperLayout({ header, children, footer }: Readonly<Props>) {
+export function StepperLayout({ header, children, footer, errors }: Readonly<Props>) {
   return (
     <YStack flex={1}>
-      <RefreshScrollView flex={1} showsVerticalScrollIndicator={false}>
+      <RefreshScrollView
+        ref={errors?.attach}
+        flex={1}
+        showsVerticalScrollIndicator={false}
+        // A tap on a chip or a button lands while the keyboard is up, rather
+        // than only closing the keyboard.
+        keyboardShouldPersistTaps="handled"
+        scrollEventThrottle={64}
+        onScroll={(event) => errors?.track(event.nativeEvent.contentOffset.y)}
+      >
         {header}
         {children}
       </RefreshScrollView>

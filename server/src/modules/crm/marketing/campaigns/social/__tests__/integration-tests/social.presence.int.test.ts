@@ -9,7 +9,7 @@ import { logs } from '@observability/log';
 import { inSequence } from '@utils/in-sequence';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
 import { sealToken } from '../../../../social/social.tokens';
-import { acknowledgeDeleted, checkPosts, deletedPostCounts } from '../../social.presence';
+import { acknowledgeChannelDeleted, acknowledgeDeleted, checkPosts, deletedPostCounts } from '../../social.presence';
 import { MarketingSocialCampaignModel, type PublishedPost } from '../../socialCampaign.model';
 import { NOW, answer, hoursAgo, metaError, network, paths, refuse, silence } from '../fakeNetwork';
 import { campaignOf, connected, indexesBuilt, published, stored } from '../fixtures';
@@ -189,6 +189,27 @@ describe('what is news', () => {
   it('is not acknowledged twice: the first who did stands', async () => {
     const doc = await campaignWith({ external_id: '1', gone_at: NOW, acknowledged_at: NOW, acknowledged_by: 'asha' });
     await acknowledgeDeleted(doc.campaign_id, 'ravi', LATER);
+    expect(await onlyPost(doc.campaign_id)).toMatchObject({ acknowledged_at: NOW, acknowledged_by: 'asha' });
+  });
+});
+
+describe('everything on one network seen at once, from the sidebar', () => {
+  it('acknowledges every campaign of that network, counts what was news, and leaves the other networks counted', async () => {
+    const first = await campaignWith({ external_id: '1', gone_at: NOW }, { external_id: '2' });
+    const second = await campaignWith({ external_id: '3', gone_at: NOW }, { external_id: '4', gone_at: NOW, acknowledged_at: NOW, acknowledged_by: 'asha' });
+    await campaignOf({ channel: 'YOUTUBE', published: [published({ gone_at: NOW })] });
+
+    expect(await acknowledgeChannelDeleted('INSTAGRAM', 'ravi', LATER)).toBe(2);
+
+    expect(await deletedPostCounts()).toEqual([{ channel: 'YOUTUBE', count: 1 }]);
+    expect((await stored(first.campaign_id)).published.map((post) => [post.acknowledged_at, post.acknowledged_by])).toEqual([[LATER, 'ravi'], [null, null]]);
+    expect((await stored(second.campaign_id)).published.map((post) => [post.acknowledged_at, post.acknowledged_by])).toEqual([[LATER, 'ravi'], [NOW, 'asha']]);
+    expect((await stored(first.campaign_id)).updated_at).toEqual(first.updated_at);
+  });
+
+  it('changes nothing, and says so, when that network has no news', async () => {
+    const doc = await campaignWith({ external_id: '1', gone_at: NOW, acknowledged_at: NOW, acknowledged_by: 'asha' });
+    expect(await acknowledgeChannelDeleted('INSTAGRAM', 'ravi', LATER)).toBe(0);
     expect(await onlyPost(doc.campaign_id)).toMatchObject({ acknowledged_at: NOW, acknowledged_by: 'asha' });
   });
 });

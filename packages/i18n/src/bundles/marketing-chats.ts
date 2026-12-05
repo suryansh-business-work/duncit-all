@@ -10,6 +10,11 @@ export const MARKETING_CHATS_BUNDLE: NestedCatalogue = {
       networkSubtitle: 'Read and answer every chat, see its score and who opened your links.',
       networkOff: 'This chat opens once an account is connected and allowed to message.',
       navUnread: '{count} unread chats',
+      // The sidebar entry's three-dot menu.
+      navShowUnread: 'Show unread chats',
+      navMarkAllRead: 'Mark all as read',
+      navMarkedRead: { one: 'Marked 1 chat as read.', other: 'Marked {count} chats as read.' },
+      navMarkReadFailed: 'The chats could not be marked as read. Try again.',
       loading: 'Loading',
       // The Comments page: what the Inbox became once every network got its own chat.
       commentsTitle: 'Comments',

@@ -3,15 +3,18 @@ import { dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
 import { formatBytes } from '@duncit/media-picker';
 import { StatusChip } from '@duncit/ui';
 import type { Translate } from '@duncit/shell';
+import MediaThumb from '../reels/studio/MediaThumb';
 import { enumOptions } from '../social-accounts-page/copy';
-import { KIND_COLOR, KIND_LABEL, SOURCE_LABEL } from './copy';
+import { KIND_COLOR, KIND_LABEL, SOURCE_LABEL, STORE_LABEL, familyOf, isImageKind } from './copy';
 import type { MediaAsset, MediaAssetSource } from './queries';
 
 const THUMB = 56;
-const SOURCES: readonly MediaAssetSource[] = ['UPLOAD', 'LINK'];
+const SOURCES: readonly MediaAssetSource[] = ['UPLOAD', 'LINK', 'DRIVE'];
+const THUMB_KIND = { image: 'IMAGE', video: 'VIDEO', audio: 'AUDIO' } as const;
 
-/** The picture, small and lazy; the list never downloads a full-size original. */
-export function AssetThumbCell({ asset, t, size = THUMB }: Readonly<{ asset: Pick<MediaAsset, 'name' | 'thumbnail_url' | 'url'>; t: Translate; size?: number }>) {
+/** The picture, small and lazy — the list never downloads a full-size original; a video shows its frame, a sound file its icon. */
+export function AssetThumbCell({ asset, t, size = THUMB }: Readonly<{ asset: Pick<MediaAsset, 'name' | 'kind' | 'thumbnail_url' | 'url'>; t: Translate; size?: number }>) {
+  if (!isImageKind(asset.kind)) return <MediaThumb kind={THUMB_KIND[familyOf(asset.kind)]} src={asset.thumbnail_url} size={size} />;
   return (
     <Box
       component="img"
@@ -28,7 +31,7 @@ export function getMediaColumns(t: Translate): DuncitColumn<MediaAsset>[] {
   return [
     {
       field: 'thumbnail_url',
-      headerName: t('marketing.mediaLibrary.colImage'),
+      headerName: t('marketing.mediaLibrary.colFile'),
       type: 'text',
       width: 90,
       sortable: false,
@@ -52,7 +55,7 @@ export function getMediaColumns(t: Translate): DuncitColumn<MediaAsset>[] {
       width: 140,
       sortable: false,
       filterable: false,
-      valueGetter: (row) => t('marketing.mediaLibrary.dimensions', { vars: { width: String(row.width), height: String(row.height) } }),
+      valueGetter: (row) => (isImageKind(row.kind) ? t('marketing.mediaLibrary.dimensions', { vars: { width: String(row.width), height: String(row.height) } }) : EM_DASH),
     },
     {
       field: 'size_bytes',
@@ -80,6 +83,15 @@ export function getMediaColumns(t: Translate): DuncitColumn<MediaAsset>[] {
       sortable: false,
       options: enumOptions(SOURCES, SOURCE_LABEL, t),
       valueGetter: (row) => t(SOURCE_LABEL[row.source]),
+    },
+    {
+      field: 'storage',
+      headerName: t('marketing.mediaLibrary.colStore'),
+      type: 'text',
+      width: 120,
+      sortable: false,
+      filterable: false,
+      valueGetter: (row) => t(STORE_LABEL[row.storage]),
     },
     { field: 'created_by_name', headerName: t('marketing.mediaLibrary.colAddedBy'), type: 'text', width: 160, sortable: false, filterable: false },
     dateColumn<MediaAsset>({ field: 'created_at', headerName: t('marketing.mediaLibrary.colAdded'), width: 170 }),

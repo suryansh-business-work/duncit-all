@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { Box } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip, type ChartOptions } from 'chart.js';
+import { BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
 import { formatDay, useTranslation } from '@duncit/app-settings';
 import { SectionCard, chartSeriesColor } from '@duncit/ui';
+import { dailyBarOptions } from '../../../../lib/dailyBarOptions';
 import type { Activity } from '../queries';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
@@ -23,20 +24,7 @@ export default function ActivityDailyChart({ days }: Readonly<{ days: Activity['
     }),
     [days, t, theme],
   );
-  const options = useMemo<ChartOptions<'bar'>>(
-    () => ({
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { position: 'top', align: 'start', labels: { color: theme.palette.text.secondary, boxWidth: 10, boxHeight: 10, usePointStyle: true } } },
-      scales: {
-        x: { stacked: true, grid: { display: false }, ticks: { color: theme.palette.text.secondary, maxTicksLimit: 12, autoSkip: true, maxRotation: 0 } },
-        y: { stacked: true, beginAtZero: true, grid: { color: theme.palette.divider }, border: { display: false }, ticks: { color: theme.palette.text.secondary, maxTicksLimit: 5, precision: 0 } },
-      },
-    }),
-    [theme],
-  );
+  const options = useMemo(() => dailyBarOptions(theme, true), [theme]);
   return (
     <SectionCard title={t('marketing.waHub.daily')}>
       <Box sx={{ height: 260, position: 'relative' }} data-testid="wa-hub-daily-chart">

@@ -27,6 +27,15 @@ export const appConfig = {
   nav: [
     { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
     { label: 'WhatsApp Logs', labelKey: 'shell.nav.whatsappLogs', to: '/messages', icon: 'whatsapp' },
+    {
+      label: 'WhatsApp Bots',
+      labelKey: 'shell.nav.whatsappBots',
+      icon: 'ai',
+      children: [
+        { label: 'AiSensy', labelKey: 'shell.nav.aisensy', to: '/whatsapp/aisensy', icon: 'whatsapp' },
+        { label: 'OpenWA', labelKey: 'shell.nav.openwa', to: '/whatsapp/openwa', icon: 'chat' },
+      ],
+    },
   ],
   modules: [],
 } satisfies AppConfig;

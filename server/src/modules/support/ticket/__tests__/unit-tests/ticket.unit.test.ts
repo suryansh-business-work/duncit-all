@@ -40,14 +40,14 @@ describe('ticket unit', () => {
     ).toThrow(/not authenticated/i);
   });
 
-  it('submitTicketFeedback requires authentication', () => {
-    expect(() =>
+  it('submitTicketFeedback requires authentication', async () => {
+    await expect(
       (ticketResolvers.Mutation as any).submitTicketFeedback(
         {},
         { ticket_id: 'x', rating: 5 },
         makeContext(null)
       )
-    ).toThrow(/not authenticated/i);
+    ).rejects.toThrow(/not authenticated/i);
   });
 
   it('ticketTranscript requires authentication', async () => {

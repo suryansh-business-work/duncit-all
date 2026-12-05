@@ -14,6 +14,7 @@ import { DAY_MS, isSocialChannel, type CampaignChannel } from './campaign.types'
 import { CAMPAIGN_TABLE, type CampaignRow, type CampaignStore, type RecipientFilter, type RecipientRow } from './campaignStore';
 import { availableChannels, storeOf } from './campaignStores';
 import { accountNames } from './campaignNames';
+import { MarketingSocialCampaignModel } from './social/socialCampaign.model';
 
 /** Reading campaigns of any channel, and acting on them through their own store. */
 
@@ -103,10 +104,19 @@ export async function campaignRows(channels: readonly CampaignChannel[], match: 
   return [...(await source.model.aggregate<CampaignRow>([...source.stages, { $sort: { created_at: -1 } }, ...tail]))];
 }
 
-export async function campaignsTable(channels: readonly CampaignChannel[], query?: TableQueryInput | null, listId?: string | null) {
+/** Campaigns with a post taken down on its network that nobody has marked as seen: what the sidebar counts. */
+const withNewDeletions = async (): Promise<Record<string, unknown>> => ({
+  campaign_id: { $in: await MarketingSocialCampaignModel.distinct('campaign_id', { published: { $elemMatch: { gone_at: { $ne: null }, acknowledged_at: null } } }) },
+});
+
+export async function campaignsTable(channels: readonly CampaignChannel[], query?: TableQueryInput | null, listId?: string | null, { deletedOnly = false }: { deletedOnly?: boolean } = {}) {
   const nothing = { rows: [], total: 0, page: 1, page_size: 25 };
   if (listId && !Types.ObjectId.isValid(listId)) return nothing;
-  const source = union(channels, listId ? { audience_list_id: new Types.ObjectId(listId) } : {});
+  const match = {
+    ...(listId ? { audience_list_id: new Types.ObjectId(listId) } : {}),
+    ...(deletedOnly ? await withNewDeletions() : {}),
+  };
+  const source = union(deletedOnly ? channels.filter(isSocialChannel) : channels, match);
   if (!source) return nothing;
   const { docs, ...page } = await runTableAggregate<CampaignRow>(source.model, source.stages, query, CAMPAIGN_TABLE);
   return { rows: await campaignsOf(docs), ...page };

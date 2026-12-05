@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  WA_GROUPS_ENGINE,
   WA_MAX_ERROR_RESTARTS,
   waAccountLabel,
   waAccountOptions,
@@ -9,6 +10,8 @@ import {
   waConnectionStatusView,
   waExtractionPercent,
   waExtractionView,
+  waGroupsEngineReady,
+  waOnGroupsEngine,
   waShouldRetryError,
   type WaAccountState,
 } from '../src/crm-whatsapp';
@@ -150,5 +153,22 @@ describe('waShouldRetryError', () => {
   it('never retries a session nobody started, or one that has not failed', () => {
     expect(waShouldRetryError('ERROR', false, 0)).toBe(false);
     expect(waShouldRetryError('CONNECTING', true, 0)).toBe(false);
+  });
+});
+
+describe('the groups engine', () => {
+  it('is Baileys, offered only when this stack runs it', () => {
+    expect(WA_GROUPS_ENGINE).toBe('baileys');
+    expect(waGroupsEngineReady([{ id: 'whatsapp-web.js', available: true }, { id: 'baileys', available: true }])).toBe(true);
+    expect(waGroupsEngineReady([{ id: 'whatsapp-web.js', available: true }, { id: 'baileys', available: false }])).toBe(false);
+    expect(waGroupsEngineReady([{ id: 'whatsapp-web.js', available: true }])).toBe(false);
+    expect(waGroupsEngineReady(undefined)).toBe(false);
+    expect(waGroupsEngineReady(null)).toBe(false);
+  });
+
+  it('marks an account linked on it, and none other (an older one has no engine)', () => {
+    expect(waOnGroupsEngine({ engine: 'baileys' })).toBe(true);
+    expect(waOnGroupsEngine({ engine: 'whatsapp-web.js' })).toBe(false);
+    expect(waOnGroupsEngine({})).toBe(false);
   });
 });

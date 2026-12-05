@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
+import { isLowQualityLead } from '@duncit/forms/schemas';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 
 import { LeadAvatar } from '@/components/LeadAvatar';
@@ -34,7 +35,7 @@ interface Props {
   onToggle: (id: string) => void;
 }
 
-/** The duplicate lead's mark, so the red card is never the only cue. */
+/** The duplicate lead's mark, in words a screen reader hears too. */
 function DuplicateMark() {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -112,12 +113,14 @@ function RowHead({
  * One lead on a kind's listing — the portal table's row as a mobile card:
  * who and how to reach them first, status and score next, the facts the person
  * chose under it. Call sits at the thumb's side; Edit and Delete live in the ⋯
- * sheet so a stray tap cannot delete. A duplicate lead's card is red.
+ * sheet so a stray tap cannot delete. A lead scoring below 50 has a red card
+ * (as the portal's red row); a missing phone never does.
  */
 function LeadListRowImpl(props: Readonly<Props>) {
   const { row, facts, statuses, selecting, ticked, onOpen, onMore, onQuality, onToggle } = props;
   const duplicate = Boolean(row.is_duplicate);
-  const edge = duplicate ? '$danger' : SURFACE.borderColor;
+  const low = isLowQualityLead(row.quality?.score);
+  const edge = low ? '$danger' : SURFACE.borderColor;
   const toggle = () => {
     haptics.tap();
     onToggle(row.id);
@@ -131,13 +134,13 @@ function LeadListRowImpl(props: Readonly<Props>) {
       {...SURFACE}
       gap="$2"
       borderColor={ticked ? '$primary' : edge}
-      backgroundColor={duplicate ? '$dangerSoft' : SURFACE.backgroundColor}
+      backgroundColor={low ? '$dangerSoft' : SURFACE.backgroundColor}
       role={selecting ? 'checkbox' : 'button'}
       aria-checked={selecting ? ticked : undefined}
       aria-label={row.name}
       onPress={selecting ? toggle : () => onOpen(row)}
       onLongPress={selecting ? undefined : more}
-      pressStyle={{ backgroundColor: duplicate ? '$dangerSoft' : '$soft' }}
+      pressStyle={{ backgroundColor: low ? '$dangerSoft' : '$soft' }}
       testID={`lead-list-row-${row.id}`}
     >
       <RowHead

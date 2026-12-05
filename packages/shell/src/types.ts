@@ -49,6 +49,27 @@ export interface AppNavItem {
    * Omitted or a count of 0, nothing renders.
    */
   badge?: NavBadge;
+  /**
+   * What can be done about that waiting work (show it in its list, mark it
+   * read…): a three-dot button beside the count opens these. Shown on a leaf
+   * only while its badge has a count; the icon rail leaves it out.
+   */
+  menu?: NavMenuAction[];
+}
+
+/** One choice in `AppNavItem.menu`: a page to open, or something to do. */
+export interface NavMenuAction {
+  /** Stable id, also the React key. */
+  key: string;
+  label: string;
+  /** Translation key for `label`, resolved by `localizeNav`. */
+  labelKey?: string;
+  /** An `AppIcon` name. */
+  icon?: string;
+  /** Given, picking it opens this page. */
+  to?: string;
+  /** Given, picking it runs this (after opening `to`, when both are set). */
+  onSelect?: () => void;
 }
 
 /** `AppNavItem.badge`: how many things wait, and what to call them on hover. */

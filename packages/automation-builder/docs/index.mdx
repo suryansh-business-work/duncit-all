@@ -1,0 +1,142 @@
+---
+name: '@duncit/automation-builder'
+summary: 'The React Flow automation builder shared by the Agents portal (WhatsApp bots on AiSensy and OpenWA) and the AI portal (email flows): flows list, canvas, step inspector, bot settings, test chat and run history, all on the server automation GraphQL.'
+category: 'domain'
+zeroDeps: false
+frameworkFree: false
+coverageGate: true
+consumers:
+  - 'portals/agents'
+  - 'portals/ai'
+exports:
+  - 'AutomationBuilder'
+  - 'AutomationBuilderProps'
+  - 'AutomationFlowsList'
+  - 'AutomationFlowsListProps'
+  - 'AutomationRunDialog'
+  - 'AutomationRunDialogProps'
+  - 'BotSettingsPanel'
+  - 'BotSettingsPanelProps'
+  - 'useBotNumbers'
+  - 'useFlowNumbers'
+  - 'AUTOMATION_FLOW'
+  - 'AUTOMATION_FLOWS'
+  - 'AUTOMATION_OPTIONS'
+  - 'AUTOMATION_RUN'
+  - 'AUTOMATION_RUNS'
+  - 'CANCEL_RUN'
+  - 'DELETE_FLOW'
+  - 'DUPLICATE_FLOW'
+  - 'RESUME_TEST'
+  - 'SAVE_FLOW'
+  - 'SET_FLOW_STATUS'
+  - 'START_RUN'
+  - 'START_TEST'
+  - 'WHATSAPP_BOT_NUMBERS'
+  - 'exitsOf'
+  - 'renameExits'
+  - 'routeRemovalMap'
+  - 'routesOf'
+  - 'savedGraphInputs'
+  - 'toCanvasEdges'
+  - 'toCanvasNodes'
+  - 'toEdgeInputs'
+  - 'toNodeInputs'
+  - 'CanvasNode'
+  - 'CanvasNodeData'
+  - 'EdgeInput'
+  - 'NodeInput'
+  - 'NODE_KINDS'
+  - 'NODE_KIND_LIST'
+  - 'isNodeKind'
+  - 'paletteFor'
+  - 'NodeKind'
+  - 'NodeKindMeta'
+  - 'TEXT_LIMIT'
+  - 'CAPTION_LIMIT'
+  - 'MAX_ROUTES'
+  - 'MAX_DELAY_AMOUNT'
+  - 'MAX_WAIT_HOURS'
+  - 'MAX_TAKEOVER_HOURS'
+  - 'DEFAULT_TAKEOVER_HOURS'
+  - 'MAX_TEST_NUMBERS'
+  - 'MAX_BOT_NUMBERS'
+  - 'MEDIA_KINDS'
+  - 'MediaKind'
+  - 'issuesFromError'
+  - 'AutomationChannel'
+  - 'AutomationFlow'
+  - 'AutomationFlowRow'
+  - 'AutomationOptions'
+  - 'AutomationRun'
+  - 'BotNumber'
+  - 'WhatsappBotProvider'
+---
+
+## Why this exists
+
+The builder used to live inside the AI portal, with WhatsApp and email flows side by side. WhatsApp
+bots moved to the Agents portal (WhatsApp > AiSensy, and OpenWA next to it), while email flows stay
+in the AI portal. Both run on the same server engine, the same `saveAutomationFlow` contract and the
+same step kinds, so the builder lives here once. Each portal mounts it with its own routes and its
+own provider.
+
+## Use it
+
+A host gives the list a base path. Each flow opens at `basePath/<flow id>`, and the host routes that
+path to the builder:
+
+```tsx
+import { AutomationBuilder, AutomationFlowsList } from '@duncit/automation-builder';
+
+// Agents portal — OpenWA bots
+<Route path="/whatsapp/openwa/bots" element={<AutomationFlowsList channel="WHATSAPP" provider="OPENWA" basePath="/whatsapp/openwa/bots" title={t('agents.openwa.bots')} />} />
+<Route path="/whatsapp/openwa/bots/:flowId" element={<BotPage />} />
+
+function BotPage() {
+  const { flowId = '' } = useParams();
+  return <AutomationBuilder key={flowId} channel="WHATSAPP" provider="OPENWA" flowId={flowId} basePath="/whatsapp/openwa/bots" />;
+}
+
+// AI portal — email flows (no provider)
+<AutomationFlowsList channel="EMAIL" basePath="/automation/email" />
+<AutomationBuilder channel="EMAIL" flowId={flowId} basePath="/automation/email" />
+```
+
+| Component | Props |
+| --- | --- |
+| `AutomationFlowsList` | `channel`, `provider?`, `basePath`, `title?` — lists only that channel's (and provider's) flows. A new bot is created on that provider for good. |
+| `AutomationBuilder` | `channel`, `provider?`, `flowId`, `basePath`, `onBack?` — the canvas, palette, inspector, test chat, runs and (WhatsApp) bot settings. |
+| `BotSettingsPanel` | `flow`, `provider`, `onSaved?`, `onClose?` — numbers, test mode, test numbers and (OpenWA) the quiet time after a person replies. |
+| `AutomationRunDialog` | `runId`, `onClose` — one run's transcript and step trace by id, for a host that lists runs its own way. |
+
+## The provider decides the palette
+
+The builder never hardcodes which steps a bot may use. `automationOptions(channel, provider,
+account_key)` answers `node_kinds`, and the palette shows those kinds (`paletteFor`). OpenWA bots get
+**Send a message**, **Send media**, **Route by keyword** and **Hand over to a person**. AiSensy bots
+get template and campaign sends, and email flows get email sends. When the host passes no
+`provider`, the flow's saved provider is used.
+
+## Router exits follow their keywords
+
+A keyword router has one exit per route (`route:0`, `route:1`, …) plus `other`. When a route is
+removed, the builder sends `routeRemovalMap(index, count)` with the change. The removed route's arrow
+is dropped, and each later arrow moves up one place, so it stays on the keywords it was drawn for.
+A handover has no exits, because the flow ends there.
+
+## Bot settings never send half-done canvas work
+
+Bot settings save through `saveAutomationFlow` like the canvas does, but they send the graph **as
+last saved** (`savedGraphInputs`). Unsaved canvas edits stay unsaved. The server's bot-wide issues
+("Switch the bot on for at least one number", "Add a test number, or turn test mode off") are shown
+at the top of the panel. A saved number the provider no longer lists still appears, so it can be
+switched off.
+
+## Rules it keeps
+
+- Every limit mirrors the server (`limits.ts`); the server's checks still decide.
+- Phone and variable checks come from `@duncit/regex` (`isWhatsappNumber`, `isFlowVariableToken`).
+- Copy lives under `ai.automation.*` in the AI bundle and is layered under the host's own bundle, so
+  the Agents portal renders it without shipping the AI bundle.
+- Each side panel has its own error boundary: a failing test chat does not take the canvas down.

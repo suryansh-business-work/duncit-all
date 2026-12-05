@@ -3,7 +3,7 @@
  * microphone reports, and each of the bar's three buttons finishes the way it says.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { appendHeard, DICTATION_BARS, endDictation, levelFromDecibels, levelFromWave, pushLevel, silentLevels } from '../src/dictation';
+import { appendHeard, DICTATION_BARS, endDictation, levelFromDecibels, levelFromVolume, levelFromWave, pushLevel, silentLevels } from '../src/dictation';
 
 describe('the wave', () => {
   it('starts flat, as wide as the bar', () => {
@@ -21,6 +21,17 @@ describe('the wave', () => {
     expect(pushLevel([], 7, 2)).toEqual([1]);
     expect(pushLevel([], -1, 2)).toEqual([0]);
     expect(pushLevel([], Number.NaN, 2)).toEqual([0]);
+  });
+});
+
+describe("loudness from a phone's speech recognizer", () => {
+  it('is nothing at or below 0, full at 10, and nothing when the recognizer gives none', () => {
+    expect(levelFromVolume(undefined)).toBe(0);
+    expect(levelFromVolume(-2)).toBe(0);
+    expect(levelFromVolume(0)).toBe(0);
+    expect(levelFromVolume(5)).toBe(0.5);
+    expect(levelFromVolume(10)).toBe(1);
+    expect(levelFromVolume(12)).toBe(1);
   });
 });
 

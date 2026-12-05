@@ -71,6 +71,20 @@ describe('PartnerFaqsPage', () => {
     expect(screen.getByRole('progressbar')).toBeTruthy();
   });
 
+  it('says FAQs are switched off, and lists none, while the Support FAQs feature is off', async () => {
+    renderWithProviders(<PartnerFaqsPage />, {
+      link: scriptedLink(
+        {
+          PublicFeatureFlags: { publicFeatureFlags: [{ __typename: 'PublicFeatureFlag', key: 'support_faq', enabled: false }] },
+          PartnerFaqs: faqs(rows),
+        },
+      ),
+    });
+    expect((await screen.findByTestId('partner-faqs-off')).textContent).toBe('FAQs are switched off for now. Please reach us through Support.');
+    expect(screen.queryByLabelText('Search FAQs')).toBeNull();
+    expect(screen.queryByText('How do I list my venue?')).toBeNull();
+  });
+
   it('treats an answer with no list as no FAQs', async () => {
     mount({ publicPartnerFaqs: null });
     expect(await screen.findByText('No FAQs found for this filter.')).toBeTruthy();

@@ -409,7 +409,19 @@ export {
   type PodProductSort,
 } from './pod-product-picker';
 export { coinCheckoutSummary, coinsForSpend, type CoinCheckoutSummary } from './coin-checkout';
-export { coinLedgerLabelKey, type CoinLedgerLabelKey } from './coin-ledger';
+export {
+  coinAmountText,
+  coinLedgerLabelKey,
+  coinSupportDraft,
+  coinTransactionFacts,
+  type CoinFactFormat,
+  type CoinFactId,
+  type CoinLedgerLabelKey,
+  type CoinSupportDraft,
+  type CoinTransactionFact,
+  type CoinTransactionForDetail,
+  type CoinTranslate,
+} from './coin-ledger';
 export {
   AI_MONITOR_GRADIENT,
   AI_MONITOR_GRADIENT_CSS,
@@ -2339,19 +2351,29 @@ export {
 export {
   DETAILS_EXTRA_FIELDS,
   MONEY_EXTRA_FIELDS,
+  POD_DESCRIPTION_MIN,
+  POD_TITLE_MAX,
+  POD_TITLE_MIN,
+  STEP_GATE_OPEN,
   anyFieldFailed,
   categoriesForGroup,
   categoriesForSuper,
   categoryIconLookup,
+  categoryIconOwner,
   categoryTileGroup,
+  categoryTileIcon,
   categoryTileName,
   createPodCatalogRows,
   createPodCategoryLevels,
   createPodGrantedRows,
   createPodGroupOptions,
+  createPodInitialPick,
   createPodSuperOptions,
   detailsExtrasFilled,
+  earliestErrorStep,
   moneyExtrasFilled,
+  stepGateAfter,
+  stepGateCount,
   superCategoryIdOf,
   type CreatePodCatalogCategory,
   type CreatePodCategoryIconSource,
@@ -2359,6 +2381,7 @@ export {
   type CreatePodSuperOption,
   type DetailsExtrasSource,
   type MoneyExtrasSource,
+  type StepGate,
 } from './create-pod-fields';
 export {
   CHAT_PREVIEW_PAGE,
@@ -2771,6 +2794,7 @@ export {
   pushLevel,
   levelFromWave,
   levelFromDecibels,
+  levelFromVolume,
   appendHeard,
   endDictation,
   type DictationEnd,
@@ -2779,6 +2803,17 @@ export {
   type DictationVoice,
   type DictationBox,
 } from './dictation';
+export {
+  DICTATION_MODES,
+  DEFAULT_DICTATION_MODE,
+  DICTATION_MODE_STORAGE_KEY,
+  parseDictationMode,
+  dictationLanguage,
+  joinHeard,
+  settleHeard,
+  type DictationMode,
+  type LiveHeard,
+} from './dictation-live';
 export {
   openAskDuncitThread,
   loadOlderAskDuncit,
@@ -2797,8 +2832,17 @@ export {
   HANDOVER_TEAM_KEYS,
   VOICE_ERROR_KEYS,
   DICTATION_KEYS,
+  DICTATION_MODE_KEYS,
   SERVER_COPY_KEYS,
 } from './ask-duncit-copy';
+export {
+  ASK_DUNCIT_ARG_VALUE_KEYS,
+  ASK_DUNCIT_MAX_ARG_ROWS,
+  askDuncitActionRows,
+  humanizeArgKey,
+  type AskDuncitArgRow,
+  type AskDuncitArgValue,
+} from './ask-duncit-action-rows';
 export {
   AI_LIMIT_ERROR_CODE,
   AI_LIMIT_STREAM_CODE,
@@ -3103,6 +3147,7 @@ export {
 // CRM › Tools › WhatsApp Lead Generator: connection and extraction (CRM portal + Duncit CRM app).
 export {
   WA_EXTRACTION_POLL_MS,
+  WA_GROUPS_ENGINE,
   WA_MAX_ERROR_RESTARTS,
   WA_POLL_MS,
   WA_STUCK_RESTART_MS,
@@ -3114,6 +3159,8 @@ export {
   waConnectionStatusView,
   waExtractionPercent,
   waExtractionView,
+  waGroupsEngineReady,
+  waOnGroupsEngine,
   waShouldRetryError,
   type WaAccountOption,
   type WaAccountStart,
@@ -3463,3 +3510,60 @@ export {
   type BrandChangeSource,
   type BrandLogOption,
 } from './brand-console';
+export {
+  SUPPORT_FLAGS,
+  SUPPORT_SECTION_FLAG,
+  supportFlagReader,
+  visibleSupportSections,
+  type SupportFlagKey,
+} from './support-flags';
+// CRM › Leads › CRM Leads Funnel + Settings › Lead Stages (CRM portal + Duncit CRM app).
+export {
+  CRM_FUNNEL_MIN_WIDTH,
+  CRM_STAGE_ISSUE_KEYS,
+  CRM_STAGE_LIMITS,
+  CRM_STAGE_OUTCOMES,
+  CRM_STAGE_PHASES,
+  CRM_STAGE_TONES,
+  crmBlankStage,
+  crmFunnelPercent,
+  crmFunnelPhaseGroups,
+  crmFunnelSteps,
+  crmFunnelWidths,
+  crmInsertOpenStage,
+  crmMoveStage,
+  crmStagesNeedingReassign,
+  crmStagesToDrafts,
+  type CrmFunnelPhaseGroup,
+  type CrmFunnelStepLike,
+  type CrmSavedStageLike,
+  type CrmStageDraft,
+  type CrmStageOutcome,
+  type CrmStagePhase,
+  type CrmStageTone,
+} from './crm-lead-funnel';
+
+// CRM › Leads › Leads Dashboard (CRM portal + Duncit CRM app).
+export {
+  CRM_LEADS_DASHBOARD_ID,
+  CRM_LEADS_DASHBOARD_LAYOUT,
+  CRM_LEADS_DASH_NONE,
+  CRM_LEADS_DASH_OTHER,
+  CRM_LEADS_DASH_WHATSAPP,
+  crmLeadsDashBarWidth,
+  crmLeadsDashDefaults,
+  crmLeadsDashLargest,
+  crmLeadsDashSections,
+  crmLeadsDashShare,
+  crmLeadsDashSliceKey,
+  crmLeadsDashTileText,
+  crmLeadsDashTiles,
+  type CrmLeadsDashLike,
+  type CrmLeadsDashSection,
+  type CrmLeadsDashTile,
+  type CrmLeadsDashTileFormat,
+  type CrmLeadsDashTileTone,
+  type CrmLeadsDashTotalsLike,
+  type CrmLeadsDashWordedGroup,
+  type CrmLeadsDashWords,
+} from './crm-leads-dashboard';

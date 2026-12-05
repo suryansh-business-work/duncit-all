@@ -9,6 +9,7 @@ import { refreshCounts } from '../campaignEngine';
 import { recordEvent } from '../campaignEvent.service';
 import { CAMPAIGN_ENGINE, DAY_MS, MINUTE_MS, type CampaignEventKind } from '../campaign.types';
 import { whatsappEngine } from './whatsapp.engine';
+import { parseDeliveryReceipt, type DeliveryReceipt } from '@modules/platform/whatsapp/delivery/delivery.receipt';
 
 /**
  * What happened to a WhatsApp message after AiSensy took it: delivered, read,
@@ -29,10 +30,21 @@ const STAMP: Readonly<Record<Exclude<AisensyOutcome, 'FAILED'>, { field: Stamp; 
 /** WhatsApp took it from AiSensy and could not deliver it. Nothing is paid for it. */
 export const UNDELIVERED = 'WhatsApp could not deliver this message';
 
+/** What WhatsApp said about a failure, when it said anything. */
+export interface OutcomeFailure {
+  code: string;
+  reason: string;
+}
+
+const NO_FAILURE: OutcomeFailure = { code: '', reason: '' };
+
 /** Record one thing that happened to one message, the first time it is heard of. */
-export async function recordOutcome(row: WaCampaignRecipientDoc, outcome: AisensyOutcome, at: Date): Promise<boolean> {
+export async function recordOutcome(row: WaCampaignRecipientDoc, outcome: AisensyOutcome, at: Date, failure: OutcomeFailure = NO_FAILURE): Promise<boolean> {
   if (outcome === 'FAILED') {
-    const { modifiedCount } = await WaCampaignRecipientModel.updateOne({ _id: row._id, status: 'SENT', delivered_at: null }, { $set: { status: 'FAILED', reason: UNDELIVERED, cost: 0 } });
+    // The provider's own words when it gave any; the plain fact otherwise — never a reason made up here.
+    const reason = failure.reason ? failure.reason.slice(0, 500) : UNDELIVERED;
+    const set = { status: 'FAILED', reason, cost: 0, failed_at: at, failure_code: failure.code, failure_reason: failure.reason.slice(0, 1000) };
+    const { modifiedCount } = await WaCampaignRecipientModel.updateOne({ _id: row._id, status: 'SENT', delivered_at: null }, { $set: set });
     return modifiedCount > 0;
   }
   const { field, kind } = STAMP[outcome];
@@ -83,7 +95,7 @@ async function syncOutcome(doc: WaCampaignDoc, rows: ReadonlyMap<string, WaCampa
   const contacts = await campaignOutcome(doc.aisensy_campaign_id, outcome, from, now);
   await inSequence(contacts, async (contact) => {
     const row = rows.get(contact.number);
-    if (row && isTheirs(row, contact)) await recordOutcome(row, outcome, momentOf(outcome, contact, now));
+    if (row && isTheirs(row, contact)) await recordOutcome(row, outcome, momentOf(outcome, contact, now), { code: '', reason: contact.failure_reason });
   });
 }
 
@@ -153,45 +165,27 @@ export async function syncOutcomes(now = new Date()): Promise<number> {
   return due.length;
 }
 
-interface Receipt {
-  message_id: string;
-  outcome: AisensyOutcome;
-  at: Date | null;
-}
+/** A receipt as the webhook router hands it over: the full delivery receipt, plus the older campaign word. */
+export type Receipt = DeliveryReceipt & { outcome: AisensyOutcome | null };
 
-const STATUS: Readonly<Record<string, AisensyOutcome>> = { DELIVERED: 'DELIVERED', READ: 'READ', FAILED: 'FAILED', UNDELIVERED: 'FAILED' };
-const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
-
-const firstText = (row: Record<string, unknown>, keys: readonly string[]): string => {
-  const found = keys.map((key) => row[key]).find((value) => typeof value === 'string' && value.trim());
-  return typeof found === 'string' ? found.trim() : '';
-};
-
-function receiptOf(row: Record<string, unknown>): Receipt | null {
-  const outcome = STATUS[firstText(row, ['status', 'message_status', 'messageStatus']).toUpperCase()];
-  const message_id = firstText(row, ['submitted_message_id', 'submittedMessageId', 'messageId', 'message_id']);
-  if (!outcome || !message_id) return null;
-  const said = firstText(row, outcome === 'READ' ? ['read_at', 'readAt'] : ['delivered_at', 'deliveredAt']);
-  const at = new Date(said);
-  return { message_id, outcome, at: said && !Number.isNaN(at.getTime()) ? at : null };
-}
+const OUTCOME_OF: Readonly<Partial<Record<DeliveryReceipt['state'], AisensyOutcome>>> = { DELIVERED: 'DELIVERED', READ: 'READ', REPLIED: 'REPLIED', FAILED: 'FAILED' };
 
 /** A delivery receipt anywhere in what AiSensy posted, or null when it is something else. */
-export function parseReceipt(body: unknown, depth = 3): Receipt | null {
-  if (!isObject(body)) return null;
-  const here = receiptOf(body);
-  if (here || depth === 0) return here;
-  for (const value of Object.values(body)) {
-    const found = parseReceipt(value, depth - 1);
-    if (found) return found;
-  }
-  return null;
+export function parseReceipt(body: unknown): Receipt | null {
+  const receipt = parseDeliveryReceipt(body);
+  return receipt
+    ? { ...receipt, outcome: OUTCOME_OF[receipt.state] ?? null }
+    : null;
 }
 
-/** Take a receipt AiSensy posted. False when it is about a message no campaign sent. */
-export async function takeReceipt(receipt: Receipt, now = new Date()): Promise<boolean> {
-  const row = await WaCampaignRecipientModel.findOne({ submitted_message_id: receipt.message_id }).lean<WaCampaignRecipientDoc>();
-  if (!row) return false;
-  if (await recordOutcome(row, receipt.outcome, receipt.at ?? now)) await refreshOutcomes(row.campaign_id);
-  return true;
+/**
+ * Take a receipt AiSensy posted, whichever send it is about: a campaign
+ * recipient or any message in the WhatsApp log. False when no send of ours
+ * carries its id. Loaded on first use: the delivery module records campaign
+ * outcomes through this file, so a static import would close a cycle.
+ */
+export async function takeReceipt(receipt: DeliveryReceipt, webhookId = ''): Promise<boolean> {
+  const { applyReceipt } = await import('@modules/platform/whatsapp/delivery/delivery.apply');
+  const result = await applyReceipt(receipt, { source: 'WEBHOOK', webhook_id: webhookId });
+  return result.matched !== 'NONE';
 }

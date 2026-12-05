@@ -225,7 +225,8 @@ export const whatsappService = {
   async connect(options: { restart?: boolean; account?: string | null } = {}): Promise<WaConnectionRow> {
     await ensureGatewayKey();
     const conn = await getConnection(options.account);
-    const client = await gatewayClient();
+    // The session lives on the gateway of the account's engine.
+    const client = await gatewayClient(conn.engine);
     // Resolve the gateway's real session id (UUID) by name, creating it if
     // needed, and persist it — start/qr/status all key off this id, not the name.
     const sessionId = await resolveSessionId(client, sessionNameOf(conn.key));

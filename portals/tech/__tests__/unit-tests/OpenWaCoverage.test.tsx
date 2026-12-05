@@ -61,7 +61,7 @@ describe('loading the report', () => {
 });
 
 describe('the totals', () => {
-  it('counts operations, tests, gaps and the assessed version, and breaks them down', () => {
+  it('counts operations, tests, gaps and the assessed version, and breaks them down', async () => {
     seed();
     renderWithProviders(<CoveragePage />);
     expect(lastFilter()).toEqual({ status: undefined, access: undefined, area: undefined, search: undefined, gaps_only: undefined });
@@ -72,7 +72,7 @@ describe('the totals', () => {
     expect(screen.getByText('Engine WWEBJS')).toBeInTheDocument();
     expect(screen.getByText('Implemented')).toBeInTheDocument();
     expect(screen.getByText('groups')).toBeInTheDocument();
-    expect(screen.getByText('Nothing to show')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getAllByText('Nothing to show')).toHaveLength(1));
   });
 
   it('says when the engine was not reported', () => {
@@ -114,7 +114,7 @@ describe('the matrix', () => {
     seed();
     renderWithProviders(<CoveragePage />);
     await waitFor(() => expect(rowsOf('Capabilities')).toHaveLength(4));
-    fireEvent.change(screen.getByLabelText('Search the rows below'), { target: { value: 'browser' } });
+    fireEvent.change(within(screen.getByRole('table', { name: 'Capabilities' })).getByLabelText('Search the rows below'), { target: { value: 'browser' } });
     await waitFor(() => expect(rowsOf('Capabilities')).toHaveLength(1));
     expect(rowsOf('Capabilities')[0]).toHaveAttribute('data-id', 'SessionController_forceKill');
   });
@@ -150,5 +150,71 @@ describe('filtering', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
     expect(await screen.findByText('Use at most 200 characters')).toBeInTheDocument();
     expect(lastFilter().search).toBeUndefined();
+  });
+});
+
+describe('coverage stage by stage', () => {
+  it('shows eligible, mapped, runnable and verified against what is eligible, on the connected engines', () => {
+    seed();
+    renderWithProviders(<CoveragePage />);
+    expect(screen.getByText('151')).toBeInTheDocument();
+    expect(screen.getByText('56 excluded')).toBeInTheDocument();
+    expect(screen.getByText('99.3%')).toBeInTheDocument();
+    expect(screen.getByText('99.3% of eligible, 1 missing')).toBeInTheDocument();
+    expect(screen.getByText('92.7% of eligible, on whatsapp-web.js, baileys')).toBeInTheDocument();
+    expect(screen.getByText('23.2% of eligible, 2 failed, 105 waiting')).toBeInTheDocument();
+  });
+
+  it('says so when no account is connected on any engine', () => {
+    seed(coverage({ engines: [] }));
+    renderWithProviders(<CoveragePage />);
+    expect(screen.getByText('92.7% of eligible, on no connected account')).toBeInTheDocument();
+  });
+
+  it('breaks coverage down by engine and by area', async () => {
+    seed();
+    renderWithProviders(<CoveragePage />);
+    await waitFor(() => expect(rowsOf('Coverage by engine')).toHaveLength(2));
+    const [wwjs, baileys] = rowsOf('Coverage by engine');
+    expect(value(wwjs, 'engine')).toBe('whatsapp-web.js');
+    expect(value(wwjs, 'connected')).toBe('Yes');
+    expect(value(wwjs, 'can_run')).toBe('137');
+    expect(value(wwjs, 'only_here')).toBe('14');
+    expect(value(wwjs, 'coverage_pct')).toBe('91.3%');
+    expect(value(baileys, 'connected')).toBe('No');
+    await waitFor(() => expect(rowsOf('Coverage by area')).toHaveLength(1));
+    const [chats] = rowsOf('Coverage by area');
+    expect(value(chats, 'area')).toBe('chats');
+    expect(value(chats, 'eligible')).toBe('20');
+    expect(value(chats, 'mapped')).toBe('20');
+    expect(value(chats, 'executable')).toBe('19');
+    expect(value(chats, 'verified')).toBe('5');
+    expect(value(chats, 'coverage_pct')).toBe('100%');
+  });
+
+  it('shows per capability whether it can run now, is verified, and its last real run', async () => {
+    seed(
+      coverage({
+        rows: [
+          capability(),
+          capability({ op: 'A_ok', executable: false, verified: false, last_ok_at: '2026-12-01T08:00:00.000Z' }),
+          capability({ op: 'B_failed', last_ok_at: '2026-12-01T08:00:00.000Z', last_failed_at: '2026-12-02T08:00:00.000Z', last_failure: 'Gateway timeout' }),
+          capability({ op: 'C_unknown', last_failed_at: '2026-12-02T08:00:00.000Z', last_failure: null }),
+          capability({ op: 'D_recovered', last_ok_at: '2026-12-03T08:00:00.000Z', last_failed_at: '2026-12-02T08:00:00.000Z', last_failure: 'old' }),
+        ],
+      })
+    );
+    renderWithProviders(<CoveragePage />);
+    await waitFor(() => expect(rowsOf('Capabilities')).toHaveLength(5));
+    const rows = Object.fromEntries(rowsOf('Capabilities').map((row) => [row.getAttribute('data-id'), row]));
+    expect(value(rows.ChatController_getChats, 'executable')).toBe('Yes');
+    expect(value(rows.ChatController_getChats, 'verified')).toBe('Yes');
+    expect(value(rows.ChatController_getChats, 'last_ok_at')).toBe('Not run in 90 days');
+    expect(value(rows.A_ok, 'executable')).toBe('No');
+    expect(value(rows.A_ok, 'verified')).toBe('No');
+    expect(value(rows.A_ok, 'last_ok_at')).toMatch(/^OK /);
+    expect(value(rows.B_failed, 'last_ok_at')).toMatch(/^Failed .+: Gateway timeout$/);
+    expect(value(rows.C_unknown, 'last_ok_at')).toMatch(/^Failed .+: Unknown$/);
+    expect(value(rows.D_recovered, 'last_ok_at')).toMatch(/^OK /);
   });
 });

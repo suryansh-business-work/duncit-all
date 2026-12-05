@@ -1,59 +1,19 @@
 /**
  * Dictation in the browser: the microphone is asked for only on start and always
  * let go; the wave follows the microphone; done reads the words, cancel throws
- * the sound away; and the bar's three buttons say what they do.
+ * the sound away; and the bar's three buttons say what they do. A browser with
+ * no speech engine (jsdom has none) always reads the words on the server.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { DICTATION_BARS, DICTATION_TICK_MS } from '@duncit/utils';
 import { DictationBar } from '../src/dictation/DictationBar';
 import { useDictation } from '../src/dictation/useDictation';
-
-const track = { stop: vi.fn() };
-const stream = { getTracks: () => [track] };
-const getUserMedia = vi.fn();
-let swing = 128;
-const closed = vi.fn();
-
-class FakeRecorder {
-  static last: FakeRecorder | null = null;
-  stream = stream;
-  mimeType = '';
-  ondataavailable: ((event: { data: Blob }) => void) | null = null;
-  onstop: (() => void) | null = null;
-  constructor() {
-    FakeRecorder.last = this;
-  }
-  start = vi.fn();
-  stop = vi.fn(() => {
-    this.onstop?.();
-  });
-  say(bytes: number) {
-    this.ondataavailable?.({ data: new Blob([new Uint8Array(bytes)]) });
-  }
-}
-
-class FakeContext {
-  createAnalyser = () => ({
-    fftSize: 0,
-    getByteTimeDomainData: (frame: Uint8Array) => frame.forEach((_value, index) => (frame[index] = index % 2 ? 128 + swing : 128 - swing)),
-  });
-  createMediaStreamSource = () => ({ connect: vi.fn() });
-  close = () => {
-    closed();
-    return Promise.reject(new Error('closed already'));
-  };
-}
+import { closed, FakeRecorder, getUserMedia, meter, stubBrowser, track } from './helpers/dictationFakes';
 
 beforeEach(() => {
   vi.useFakeTimers();
-  swing = 0;
-  track.stop.mockReset();
-  closed.mockReset();
-  getUserMedia.mockReset().mockResolvedValue(stream);
-  vi.stubGlobal('MediaRecorder', FakeRecorder);
-  vi.stubGlobal('AudioContext', FakeContext);
-  Object.defineProperty(globalThis.navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } });
+  stubBrowser();
 });
 
 afterEach(() => {
@@ -61,7 +21,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const hook = (transcribe = vi.fn(async () => 'kal ke pods')) => ({ transcribe, ...renderHook(() => useDictation(transcribe)) });
+const hook = (transcribe = vi.fn(async () => 'kal ke pods')) => ({ transcribe, ...renderHook(() => useDictation(transcribe, { lang: 'en-IN' })) });
 
 describe('useDictation', () => {
   it('listens, draws the wave and reads what was said when done', async () => {
@@ -71,7 +31,7 @@ describe('useDictation', () => {
     expect(getUserMedia).not.toHaveBeenCalled();
     await act(async () => expect(await result.current.start()).toBeNull());
     expect(result.current.phase).toBe('LISTENING');
-    swing = 16;
+    meter.swing = 16;
     act(() => vi.advanceTimersByTime(DICTATION_TICK_MS));
     expect(result.current.levels.at(-1)).toBe(0.5);
     expect(result.current.levels).toHaveLength(DICTATION_BARS);
@@ -175,5 +135,12 @@ describe('DictationBar', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Reading');
     expect(screen.queryByTestId('dictation-wave')).toBeNull();
     for (const name of ['Cancel', 'Done', 'Send now']) expect(screen.getByRole('button', { name })).toBeDisabled();
+  });
+
+  it('writes the words heard so far above the wave, and nothing when none were', () => {
+    const { rerender } = render(<DictationBar levels={[]} reading={false} labels={labels} onEnd={vi.fn()} />);
+    expect(screen.queryByTestId('dictation-heard')).toBeNull();
+    rerender(<DictationBar levels={[]} reading={false} heard="kal ke pods" labels={labels} onEnd={vi.fn()} />);
+    expect(screen.getByTestId('dictation-heard')).toHaveTextContent('kal ke pods');
   });
 });

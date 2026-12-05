@@ -5,7 +5,8 @@ import { WaCommunicationModel, type WaCommSource } from '@modules/platform/whats
 import { WaGroupActionModel, type WaGroupAction } from '@modules/platform/whatsapp/waGroupAction.model';
 import { gatewayClient } from './whatsapp.gateway';
 import { waLogs } from './whatsapp.logs';
-import { WaConnectionModel, WaGroupModel } from './whatsapp.model';
+import { CREATE_GROUP_OP, engineCanRun } from './whatsapp.engines';
+import { DEFAULT_WA_ENGINE, WaConnectionModel, WaGroupModel } from './whatsapp.model';
 import { normalizePhone } from './whatsapp.phone';
 import { errorMessage } from './whatsapp.service';
 
@@ -55,12 +56,34 @@ function participantsOf(raw: readonly string[]): string[] {
   ];
 }
 
+interface Sender {
+  key: string;
+  phone: string;
+  session_id: string;
+  engine: string;
+}
+
 /** The linked account, connected; refused otherwise with where to fix it. */
-async function connected(accountKey: string): Promise<{ key: string; phone: string; session_id: string }> {
-  const row = await WaConnectionModel.findOne({ key: accountKey }).select('key phone session_id status').lean<{ key: string; phone?: string | null; session_id: string; status: string }>();
+async function connected(accountKey: string): Promise<Sender> {
+  const row = await WaConnectionModel.findOne({ key: accountKey }).select('key phone session_id status engine').lean<{ key: string; phone?: string | null; session_id: string; status: string; engine?: string | null }>();
   if (!row?.phone) throw badInput('That WhatsApp account is not linked. Link it in CRM › WhatsApp › Accounts.', 'account_key');
   if (row.status !== 'CONNECTED') throw badInput('That WhatsApp account is not connected. Reconnect it in CRM › WhatsApp › Accounts.', 'account_key');
-  return { key: row.key, phone: row.phone, session_id: row.session_id };
+  return { key: row.key, phone: row.phone, session_id: row.session_id, engine: row.engine ?? DEFAULT_WA_ENGINE };
+}
+
+/**
+ * Refuses, before WhatsApp is asked, an account whose engine cannot create groups (WhatsApp Web no
+ * longer can), naming the connected accounts that can, or how to link one. Never switches the
+ * group's creator to another number by itself: the person picks the account.
+ */
+async function assertCanCreateGroups(sender: Sender): Promise<void> {
+  if (engineCanRun(CREATE_GROUP_OP, sender.engine)) return;
+  const rows = await WaConnectionModel.find({ status: 'CONNECTED', phone: { $ne: null }, key: { $ne: sender.key } }).select('key phone engine').lean<{ key: string; phone: string; engine?: string | null }[]>();
+  const able = rows.filter((row) => engineCanRun(CREATE_GROUP_OP, row.engine));
+  const where = able.length
+    ? `Create it from ${able.map((row) => `+${row.phone} (account ${row.key})`).join(' or ')}.`
+    : 'Link this number on the Baileys engine too (CRM › WhatsApp › Accounts › Add account › Baileys), then create the group from that account.';
+  throw badInput(`+${sender.phone} runs ${sender.engine}, which WhatsApp no longer lets create groups. ${where}`, 'account_key');
 }
 
 interface Target {
@@ -115,6 +138,7 @@ export const waGroups = {
   async create(raw: unknown, by: GroupActor) {
     const input = await validate(createInput, raw);
     const sender = await connected(input.account_key);
+    await assertCanCreateGroups(sender);
     const participants = participantsOf(input.phones);
     const client = await gatewayClient();
     const created = await act('CREATED', 'GROUP_CREATED', `Group "${input.name}" was created.`, { sender, group_jid: '', group_name: input.name, people_count: participants.length }, by, () => client.createGroup(sender.session_id, input.name, participants));

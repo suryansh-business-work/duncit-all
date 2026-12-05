@@ -392,8 +392,8 @@ const CAMPAIGN_RECIPIENT_FIELDS = gql`
 `;
 
 export const CAMPAIGNS_TABLE = gql`
-  query CampaignsTable($channels: [CampaignChannel!], $list_id: ID, $query: TableQueryInput) {
-    campaignsTable(channels: $channels, list_id: $list_id, query: $query) {
+  query CampaignsTable($channels: [CampaignChannel!], $list_id: ID, $query: TableQueryInput, $deleted_only: Boolean) {
+    campaignsTable(channels: $channels, list_id: $list_id, query: $query, deleted_only: $deleted_only) {
       total
       rows {
         ...CampaignFields

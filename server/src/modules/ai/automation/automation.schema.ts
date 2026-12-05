@@ -6,6 +6,12 @@ export const automationTypeDefs = gql`
     EMAIL
   }
 
+  "The WhatsApp provider a bot answers through: AiSensy (templates and session text) or OpenWA (a number linked by QR)."
+  enum WhatsappBotProvider {
+    AISENSY
+    OPENWA
+  }
+
   enum AutomationFlowStatus {
     DRAFT
     ACTIVE
@@ -59,6 +65,15 @@ export const automationTypeDefs = gql`
     name: String!
     description: String!
     channel: AutomationChannel!
+    "WhatsApp only: the provider the bot answers through. A bot saved before providers existed is AISENSY."
+    provider: WhatsappBotProvider
+    "WhatsApp only: the numbers the bot answers on (OpenWA account ids or AiSensy number keys). Empty on an AiSensy bot means the main number."
+    numbers: [String!]!
+    "While true, an ACTIVE bot answers only test_numbers."
+    test_mode: Boolean!
+    test_numbers: [String!]!
+    "OpenWA: hours a person's own message in a chat keeps the bot quiet there; 0 never."
+    takeover_hours: Int!
     status: AutomationFlowStatus!
     nodes: [AutomationNode!]!
     edges: [AutomationEdge!]!
@@ -110,6 +125,9 @@ export const automationTypeDefs = gql`
     flow_id: ID!
     flow_name: String!
     channel: AutomationChannel!
+    "WhatsApp only: the provider and number the run talks through."
+    provider: WhatsappBotProvider
+    account_key: String!
     mode: AutomationRunMode!
     deliver: Boolean!
     status: AutomationRunStatus!
@@ -163,6 +181,8 @@ export const automationTypeDefs = gql`
   """
   type AutomationOptions {
     channel: AutomationChannel!
+    "The step kinds this channel (and, for WhatsApp, this provider) may use."
+    node_kinds: [String!]!
     "Recipient variables read off the matching Duncit account, e.g. first_name."
     variables: [WaCampaignVariable!]!
     prompts: [AutomationPromptOption!]!
@@ -205,6 +225,14 @@ export const automationTypeDefs = gql`
     channel: AutomationChannel!
     nodes: [AutomationNodeInput!]!
     edges: [AutomationEdgeInput!]!
+    "WhatsApp only. Set when the bot is created; a bot cannot change provider."
+    provider: WhatsappBotProvider
+    "WhatsApp only: the numbers to switch the bot on for. Left out keeps them."
+    numbers: [String!]
+    test_mode: Boolean
+    "Country code + digits."
+    test_numbers: [String!]
+    takeover_hours: Int
   }
 
   input AutomationContactInput {
@@ -226,6 +254,8 @@ export const automationTypeDefs = gql`
     subject: String
     "Send and call webhooks for real instead of previewing."
     deliver: Boolean
+    "WhatsApp: the number the test talks through; left out is the bot's first number."
+    account_key: String
   }
 
   input AutomationTestReplyInput {
@@ -236,9 +266,11 @@ export const automationTypeDefs = gql`
   }
 
   extend type Query {
-    automationFlows(channel: AutomationChannel!): [AutomationFlow!]!
+    "A channel's flows; for WhatsApp, provider narrows them to one provider's bots."
+    automationFlows(channel: AutomationChannel!, provider: WhatsappBotProvider): [AutomationFlow!]!
     automationFlow(id: ID!): AutomationFlow
-    automationOptions(channel: AutomationChannel!): AutomationOptions!
+    "What the builder picks from. For an AiSensy bot, account_key reads that number's campaigns and templates."
+    automationOptions(channel: AutomationChannel!, provider: WhatsappBotProvider, account_key: String): AutomationOptions!
     automationRuns(flow_id: ID!, mode: AutomationRunMode, limit: Int): [AutomationRun!]!
     automationRun(id: ID!): AutomationRun
   }
@@ -255,7 +287,7 @@ export const automationTypeDefs = gql`
     "Answer a test run that is waiting for the contact, or let it time out."
     resumeAutomationTest(input: AutomationTestReplyInput!): AutomationRun!
     "A live run for one contact, started by hand. Messages are really sent."
-    startAutomationRun(flow_id: ID!, contact: AutomationContactInput!, text: String): AutomationRun!
+    startAutomationRun(flow_id: ID!, contact: AutomationContactInput!, text: String, account_key: String): AutomationRun!
     cancelAutomationRun(id: ID!): AutomationRun!
   }
 `;

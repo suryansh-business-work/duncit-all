@@ -95,6 +95,8 @@ describe('CategoryFormDialog — closing and gift card artwork', () => {
 
   it('writes both gift card faces back onto the form', () => {
     const setDialog = renderDialog(dialogState('CATEGORY'));
+    // Gift card artwork lives on the Media tab; a hidden panel's fields have no role.
+    fireEvent.click(screen.getByTestId('category-tab-media'));
 
     fireEvent.change(screen.getByRole('textbox', { name: 'Gift card front image' }), {
       target: { value: 'https://cdn.duncit.com/gift/front.png' },

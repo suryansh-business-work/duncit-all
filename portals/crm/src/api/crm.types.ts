@@ -275,6 +275,10 @@ export interface CrmOptionGroup {
   lead_sources: string[];
   venue_lead_statuses: string[];
   host_lead_statuses: string[];
+  /** Each lead type’s stage names, from CRM › Leads › Settings › Lead Stages. */
+  ecomm_lead_statuses: string[];
+  creator_lead_statuses: string[];
+  community_lead_statuses: string[];
   priorities: string[];
   host_types: string[];
   host_interests: string[];

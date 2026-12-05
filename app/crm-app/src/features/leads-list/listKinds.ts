@@ -11,6 +11,7 @@ import {
   CrmAppHostLeadsTableDocument,
   CrmAppVenueLeadsTableDocument,
 } from '@/graphql/leadLists';
+import type { StatusList } from '@/features/leads/editor/fields';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import { gqlRequest } from '@/services/graphql.client';
 
@@ -74,7 +75,7 @@ export interface LeadListKind {
   nameField: string;
   extraField: string | null;
   /** Which crmLeadConfig list holds this kind's statuses (the portal's choice per kind). */
-  statusList: 'venue_lead_statuses' | 'host_lead_statuses';
+  statusList: StatusList;
   /** The server matches venue, host and ecomm leads to Duncit accounts (Devices, Last activity). */
   matchedUser: boolean;
   /** Fill with AI and Excel import (venue and host lists only, as on the portal). */
@@ -146,7 +147,7 @@ export const LEAD_LIST_KINDS: Record<LeadKind, LeadListKind> = {
     table: 'ecommLeadsTable',
     nameField: 'seller_name',
     extraField: 'brand_name',
-    statusList: 'host_lead_statuses',
+    statusList: 'ecomm_lead_statuses',
     matchedUser: true,
     bulkCreate: false,
     fetchPage: async (vars) =>
@@ -169,7 +170,7 @@ export const LEAD_LIST_KINDS: Record<LeadKind, LeadListKind> = {
     table: 'creatorLeadsTable',
     nameField: 'creator_name',
     extraField: 'primary_platform',
-    statusList: 'host_lead_statuses',
+    statusList: 'creator_lead_statuses',
     matchedUser: false,
     bulkCreate: false,
     fetchPage: async (vars) =>
@@ -192,7 +193,7 @@ export const LEAD_LIST_KINDS: Record<LeadKind, LeadListKind> = {
     table: 'communityLeadsTable',
     nameField: 'community_name',
     extraField: 'community_type',
-    statusList: 'host_lead_statuses',
+    statusList: 'community_lead_statuses',
     matchedUser: false,
     bulkCreate: false,
     fetchPage: async (vars) =>

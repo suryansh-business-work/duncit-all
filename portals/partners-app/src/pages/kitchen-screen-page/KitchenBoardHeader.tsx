@@ -4,9 +4,8 @@ import FullscreenExitIcon from '@mui/icons-material/FullscreenExit';
 import LogoutIcon from '@mui/icons-material/Logout';
 import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
 import { DuncitButton } from '@duncit/buttons';
-import { useTranslation } from '@duncit/shell';
+import { useFullscreen, useTranslation } from '@duncit/shell';
 import { formatCount, kitchenMoney, venueKitchenRoleLabel, type VenueKitchenBoard } from '@duncit/utils';
-import { useFullscreen } from './useScreenControls';
 
 interface Props {
   board: VenueKitchenBoard;

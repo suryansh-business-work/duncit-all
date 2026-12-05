@@ -9,6 +9,13 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useSupport', () => ({ useTickets: jest.fn(), createTicket: jest.fn() }));
 jest.mock('@/hooks/useLibrary', () => ({ useFaqs: jest.fn(), useFaqSearch: jest.fn() }));
+// Support flags by key; one left out reads as the caller's default (on).
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, fallback: boolean) => mockFlags[key] ?? fallback,
+  usePublicFeatureFlags: () =>
+    Object.entries(mockFlags).map(([key, enabled]) => ({ key, enabled })),
+}));
 const mockNavigate = jest.fn();
 let mockRouteParams: { podId?: string; podTitle?: string } | undefined;
 jest.mock('@react-navigation/native', () => ({
@@ -42,6 +49,7 @@ beforeEach(() => {
   mockNavigate.mockClear();
   mockedCreate.mockReset();
   mockRouteParams = undefined;
+  mockFlags = {};
   mockedTickets.mockReturnValue({ tickets: [], isLoading: false, reload: jest.fn() });
   mockedFaqs.mockReturnValue({ groups, isLoading: false, error: undefined });
   mockedFaqSearch.mockReturnValue({ results: [], isLoading: false, hasQuery: false });
@@ -202,5 +210,70 @@ describe('SupportTicketsScreen', () => {
         title: 'Sunset Jam',
       }),
     );
+  });
+});
+
+describe('Support flags', () => {
+  it('hides the FAQ search, top FAQs, topics and their error while FAQs are off', () => {
+    mockFlags = { support_faq: false };
+    mockedFaqs.mockReturnValue({ groups, isLoading: false, error: new Error('boom') });
+    renderWithProviders(<SupportScreen />);
+    expect(screen.getByTestId('support-hero-title')).toBeOnTheScreen();
+    expect(screen.queryByTestId('support-search')).toBeNull();
+    expect(screen.queryByTestId('faq-card-a')).toBeNull();
+    expect(screen.queryByTestId('support-topic-s1')).toBeNull();
+    expect(screen.queryByTestId('support-error')).toBeNull();
+    // The other ways in stay.
+    expect(screen.getByTestId('support-start-chat')).toBeOnTheScreen();
+    expect(screen.getByTestId('support-more-sos')).toBeOnTheScreen();
+  });
+
+  it('shows no FAQ loading skeleton while FAQs are off', () => {
+    mockFlags = { support_faq: false };
+    mockedFaqs.mockReturnValue({ groups: [], isLoading: true, error: undefined });
+    renderWithProviders(<SupportScreen />);
+    expect(screen.queryByTestId('support-loading')).toBeNull();
+  });
+
+  it('hides the Start-a-conversation CTA while live chat is off', () => {
+    mockFlags = { support_live_chat: false };
+    renderWithProviders(<SupportScreen />);
+    expect(screen.queryByTestId('support-start-chat')).toBeNull();
+    expect(screen.getByTestId('faq-card-a')).toBeOnTheScreen();
+  });
+
+  it('drops the SOS, Callback and Create-ticket tiles whose flags are off, keeping the rest', () => {
+    mockFlags = { support_sos: false, support_callback_request: false, support_ticket_open: false };
+    renderWithProviders(<SupportScreen />);
+    expect(screen.queryByTestId('support-more-sos')).toBeNull();
+    expect(screen.queryByTestId('support-more-callback')).toBeNull();
+    expect(screen.queryByTestId('support-more-tickets')).toBeNull();
+    expect(screen.getByTestId('support-more-all')).toBeOnTheScreen();
+    expect(screen.getByTestId('support-more-grievance')).toBeOnTheScreen();
+    expect(screen.getByTestId('support-more-feedback')).toBeOnTheScreen();
+  });
+
+  it('keeps a tile whose flag is listed as on', () => {
+    mockFlags = { support_sos: true };
+    renderWithProviders(<SupportScreen />);
+    expect(screen.getByTestId('support-more-sos')).toBeOnTheScreen();
+  });
+
+  it('replaces the ticket form with the switched-off note while ticket creation is off', () => {
+    mockFlags = { support_ticket_open: false };
+    mockRouteParams = { podId: 'p1', podTitle: 'Sunset Jam' };
+    renderWithProviders(<SupportTicketsScreen />);
+    expect(screen.queryByTestId('ticket-form')).toBeNull();
+    expect(screen.queryByTestId('ticket-submit')).toBeNull();
+    expect(screen.getByTestId('support-feature-off')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'This option is switched off for now. Please use another way to reach us from Support.',
+      ),
+    ).toBeOnTheScreen();
+    // The screen itself (and its other banners) stays.
+    expect(screen.getByTestId('support-tickets-screen-title')).toBeOnTheScreen();
+    expect(screen.getByTestId('tickets-faq-banner')).toBeOnTheScreen();
+    expect(mockedCreate).not.toHaveBeenCalled();
   });
 });

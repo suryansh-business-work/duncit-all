@@ -3,6 +3,7 @@ jest.mock('@config/runtimeEnv', () => ({
 }));
 
 import { logs } from '@observability/log';
+import { AisensyAccountModel } from '../../aisensy.accounts.model';
 import { aisensyWallet, campaignOutcome, campaignUsage } from '../../aisensy.insights';
 
 /**
@@ -80,6 +81,19 @@ describe('the wallet', () => {
     expect(JSON.stringify(warn.mock.calls)).not.toContain('15550001111');
     warn.mockRestore();
   });
+
+  it('is read as the AiSensy number asked for: its own project and key', async () => {
+    const findOne = jest
+      .spyOn(AisensyAccountModel, 'findOne')
+      .mockReturnValue({ lean: jest.fn().mockResolvedValue({ key: 'second', project_id: '65e000000000000000000002', project_api_key: 'key-2' }) } as never);
+    answer({ credit: 200_000, billing_currency: 'INR', wa_display_name: 'Sales' });
+    expect(await aisensyWallet('second')).toMatchObject({ balance: 2, name: 'Sales' });
+    expect(findOne).toHaveBeenCalledWith({ key: 'second' });
+    const [{ url, init }] = calls();
+    expect(url).toBe('https://apis.aisensy.com/project-apis/v1/project/65e000000000000000000002');
+    expect(init.headers['X-AiSensy-Project-API-Pwd']).toBe('key-2');
+    findOne.mockRestore();
+  });
 });
 
 describe('what happened to a campaign’s messages', () => {
@@ -93,7 +107,7 @@ describe('what happened to a campaign’s messages', () => {
     answer(page(3));
     const rows = await campaignOutcome('as 1', 'READ', FROM, TO);
     expect(rows).toHaveLength(1_003);
-    expect(rows[0]).toEqual({ number: '919876500000', sent_at: new Date('2026-11-10T10:00:00Z'), delivered_at: null, read_at: null });
+    expect(rows[0]).toEqual({ number: '919876500000', sent_at: new Date('2026-11-10T10:00:00Z'), delivered_at: null, read_at: null, failure_reason: '' });
     const window = 'category=READ&startDate=2026-11-01T00%3A00%3A00.000Z&endDate=2026-11-30T00%3A00%3A00.000Z&limit=1000';
     expect(calls().map(({ url }) => url)).toEqual([`${ROOT}/campaign/audience/as%201?${window}`, `${ROOT}/campaign/audience/as%201?${window}&after=c1`]);
   });
@@ -115,9 +129,25 @@ describe('what happened to a campaign’s messages', () => {
 
   it('leaves out a row with no number, and a time that is not one', async () => {
     answer({ data: [{ userNumber: '' }, { userNumber: 919876500001, deliveredAt: 'soon', readAt: '2026-11-10T10:05:00Z' }, 'odd'] });
-    expect(await campaignOutcome('a', 'DELIVERED', FROM, TO)).toEqual([{ number: '919876500001', sent_at: null, delivered_at: null, read_at: new Date('2026-11-10T10:05:00Z') }]);
+    expect(await campaignOutcome('a', 'DELIVERED', FROM, TO)).toEqual([
+      { number: '919876500001', sent_at: null, delivered_at: null, read_at: new Date('2026-11-10T10:05:00Z'), failure_reason: '' },
+    ]);
     answer({ data: 'nothing' });
     expect(await campaignOutcome('a', 'DELIVERED', FROM, TO)).toEqual([]);
+  });
+
+  it('keeps AiSensy’s own words for a failure, from whichever field its report uses', async () => {
+    answer({
+      data: [
+        { userNumber: '919876500001', failureReason: ' Not on WhatsApp ', failedReason: 'second' },
+        { userNumber: '919876500002', failedReason: 'Template paused' },
+        { userNumber: '919876500003', failure_reason: 'Spam rate limit hit' },
+        { userNumber: '919876500004', reason: 'Undeliverable' },
+        { userNumber: '919876500005' },
+      ],
+    });
+    const rows = await campaignOutcome('a', 'FAILED', FROM, TO);
+    expect(rows.map((row) => row.failure_reason)).toEqual(['Not on WhatsApp', 'Template paused', 'Spam rate limit hit', 'Undeliverable', '']);
   });
 
   it('that AiSensy refuses is an error that says what was asked', async () => {

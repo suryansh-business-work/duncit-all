@@ -12,6 +12,7 @@ import type {
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { sendWelcomeEmail } from '@services/email/email.service';
 import { generateUsername } from './username';
+import { signupStamp } from './user.signup';
 import { logs } from '@observability/log';
 
 // Spec: reject placeholder/dummy phone numbers in non-seeded paths.
@@ -151,6 +152,8 @@ export function shapeUserDoc(
       role_keys: Array.isArray(input.roles) && input.roles.length ? input.roles : ['USER'],
       assigned_zones: input.assigned_zones ?? [],
     },
+    // Every create door shapes its document here, so every door records where it was.
+    ...signupStamp(),
   };
 }
 

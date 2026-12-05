@@ -486,4 +486,71 @@ describe('CreatePodStepper', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
     await waitFor(() => expect(onPublish).toHaveBeenCalled());
   });
+
+  describe('blocked steps', () => {
+    const twoCategories = [hostCat, { ...hostCat, sub_category_id: 'sub2' }];
+
+    it('says how many details a blocked Next waits on, by the button, and nudges it on a second press', async () => {
+      setup({ hostCategories: twoCategories, initialValues: validVirtual({ host_category_key: '' }) });
+      expect(screen.queryByTestId('create-pod-step-blocked')).not.toBeInTheDocument();
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: NEXT }));
+      });
+      const notice = await screen.findByTestId('create-pod-step-blocked');
+      expect(screen.getByRole('alert')).toHaveTextContent(fallbackT('mweb.createPod.stepBlocked', { count: 1 }));
+      expect(notice).toHaveTextContent(fallbackT('mweb.createPod.stepBlockedShow'));
+      // "Show me" is a button that stays put (the step doubles draw no field).
+      fireEvent.click(screen.getByTestId('create-pod-step-blocked-action'));
+      expect(screen.getByText('WhatStep')).toBeInTheDocument();
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: NEXT }));
+      });
+      // Remounted for the second press, so it plays its nudge again.
+      expect(screen.getByTestId('create-pod-step-blocked')).not.toBe(notice);
+    });
+
+    it('opens the step that holds the error when the schema refuses Create Pod', async () => {
+      const { onModerate, onPublish } = setup({
+        initialStep: 3,
+        hostCategories: twoCategories,
+        initialValues: validVirtual({ host_category_key: '' }),
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
+      });
+      expect(await screen.findByText('WhatStep')).toBeInTheDocument();
+      expect(screen.getByTestId('create-pod-step-blocked')).toHaveTextContent(
+        fallbackT('mweb.createPod.stepBlocked', { count: 1 }),
+      );
+      expect(onModerate).not.toHaveBeenCalled();
+      expect(onPublish).not.toHaveBeenCalled();
+    });
+
+    it('slides a step in from the side the host is heading', async () => {
+      setup({ initialStep: 1 });
+      expect(screen.getByTestId('create-pod-step-transition')).toHaveAttribute('data-direction', 'forward');
+      fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+      await screen.findByText('WhatStep');
+      expect(screen.getByTestId('create-pod-step-transition')).toHaveAttribute('data-direction', 'back');
+      fireEvent.click(screen.getByRole('button', { name: NEXT }));
+      await screen.findByText('WhereWhenStep');
+      expect(screen.getByTestId('create-pod-step-transition')).toHaveAttribute('data-direction', 'forward');
+    });
+
+    it('says why a paid Create Pod is held and takes the host back to Money', async () => {
+      // No earnings projection has come back, so the price is not yet shown to cover the costs.
+      const { onPublish } = setup({
+        initialStep: 3,
+        initialValues: validVirtual({ pod_type: 'PAID', pod_amount: 500, free_reason: '', free_accepted: false }),
+      });
+      expect(screen.getByTestId('create-pod-publish-blocked')).toHaveTextContent(fallbackT('mweb.createPod.publishBlocked'));
+      expect(screen.getByRole('button', { name: 'Create Pod' })).toBeDisabled();
+      fireEvent.click(
+        screen.getByRole('button', { name: fallbackT('mweb.createPod.stepGoBack', { vars: { step: STEP_TITLES[2] } }) }),
+      );
+      expect(await screen.findByText('MoneyStep ticket only')).toBeInTheDocument();
+      expect(screen.queryByTestId('create-pod-publish-blocked')).not.toBeInTheDocument();
+      expect(onPublish).not.toHaveBeenCalled();
+    });
+  });
 });

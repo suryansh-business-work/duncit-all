@@ -23,6 +23,7 @@ export default function ComposerDictation({ dictation, typed, setText, send, onE
     <DictationBar
       levels={dictation.levels}
       reading={dictation.phase === 'READING'}
+      heard={dictation.heard}
       labels={labels}
       onEnd={(how) => {
         end(how).catch(() => undefined);

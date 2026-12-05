@@ -29,6 +29,7 @@ export function localizeNav(items: AppNavItem[], t: Translator['t']): AppNavItem
     ...(item.badge?.labelKey
       ? { badge: { ...item.badge, label: t(item.badge.labelKey, { vars: { count: item.badge.count } }) } }
       : {}),
+    ...(item.menu ? { menu: item.menu.map((action) => ({ ...action, label: action.labelKey ? t(action.labelKey) : action.label })) } : {}),
     ...(item.children ? { children: localizeNav(item.children, t) } : {}),
   }));
 }

@@ -2,7 +2,7 @@ import { Types } from 'mongoose';
 import { defaultFeatures } from '../../clickstream.features';
 import { EVENT_REGISTRY } from '../../clickstream.registry';
 import { DEFAULT_LIMITS, DEFAULT_RECORDING } from '../../config/clickstreamConfig.defaults';
-import { isRuleLive, resolveClickstreamConfig, screenMatches, type ResolveInput, type RuleLike } from '../../config/clickstreamConfig.resolve';
+import { isRuleLive, liveGlobalSetting, resolveClickstreamConfig, screenMatches, type ResolveInput, type RuleLike } from '../../config/clickstreamConfig.resolve';
 
 /**
  * The effective configuration: inheritance GLOBAL < PLATFORM < APP_VERSION <
@@ -277,5 +277,27 @@ describe('isRuleLive / screenMatches', () => {
     expect(screenMatches('Wa*', 'Home')).toBe(false);
     expect(screenMatches('Login', 'LoginHelp')).toBe(false);
     expect(screenMatches('Login', 'Login')).toBe(true);
+  });
+});
+
+describe('liveGlobalSetting', () => {
+  it('says nothing when no live GLOBAL rule names the switch', () => {
+    expect(liveGlobalSetting([], 'mcp_access', NOW)).toBeUndefined();
+    expect(liveGlobalSetting([rule({ features: { data_export: true } })], 'mcp_access', NOW)).toBeUndefined();
+    expect(liveGlobalSetting([rule({ scope: 'PLATFORM', match: 'android', features: { mcp_access: true } })], 'mcp_access', NOW)).toBeUndefined();
+    expect(liveGlobalSetting([rule({ enabled: false, features: { mcp_access: true } })], 'mcp_access', NOW)).toBeUndefined();
+    expect(liveGlobalSetting([rule({ expires_at: NOW, features: { mcp_access: true } })], 'mcp_access', NOW)).toBeUndefined();
+    expect(liveGlobalSetting([rule({ starts_at: new Date(NOW.getTime() + HOUR), features: { mcp_access: true } })], 'mcp_access', NOW)).toBeUndefined();
+  });
+
+  it('reads a live temporary activation, naming the rule that sets it', () => {
+    expect(liveGlobalSetting([rule({ expires_at: new Date(NOW.getTime() + HOUR), features: { mcp_access: true } })], 'mcp_access', NOW)).toEqual({ enabled: true, match: '*' });
+    expect(liveGlobalSetting([rule({ features: { mcp_access: false } })], 'mcp_access', NOW)).toEqual({ enabled: false, match: '*' });
+  });
+
+  it('lets OFF win when two live GLOBAL rules disagree', () => {
+    const rules = [rule({ features: { mcp_access: true } }), rule({ features: { mcp_access: false } })];
+    expect(liveGlobalSetting(rules, 'mcp_access', NOW)?.enabled).toBe(false);
+    expect(liveGlobalSetting([...rules].reverse(), 'mcp_access', NOW)?.enabled).toBe(false);
   });
 });

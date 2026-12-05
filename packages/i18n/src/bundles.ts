@@ -3,6 +3,7 @@ import { ADMIN_BUNDLE } from './bundles/admin';
 import { ADS_BUNDLE } from './bundles/ads';
 import { ANALYTICS_BUNDLE } from './bundles/analytics';
 import { ANALYTICS_CLICKSTREAM_BUNDLE } from './bundles/analytics-clickstream';
+import { ANALYTICS_APP_DOWNLOADS_BUNDLE } from './bundles/analytics-app-downloads';
 import { AI_BUNDLE } from './bundles/ai';
 import { AI_MONITORING_BUNDLE } from './bundles/ai-monitoring';
 import { CAMPAIGN_HISTORY_BUNDLE } from './bundles/campaign-history';
@@ -14,6 +15,8 @@ import { CRM_BUNDLE } from './bundles/crm';
 import { CRM_APP_BUNDLE } from './bundles/crm-app';
 import { CRM_WA_BUNDLE } from './bundles/crm-wa';
 import { CRM_WA_GEN_BUNDLE } from './bundles/crm-wa-gen';
+import { CRM_FUNNEL_BUNDLE } from './bundles/crm-funnel';
+import { CRM_LEADS_DASHBOARD_BUNDLE } from './bundles/crm-leads-dashboard';
 import { CRM_WA_LEADS_BUNDLE } from './bundles/crm-wa-leads';
 import { DEVELOPERS_BUNDLE } from './bundles/developers';
 import { ECOMM_PORTAL_BUNDLE } from './bundles/ecomm-portal';
@@ -106,6 +109,7 @@ import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
 import { SPEECH_BUNDLE } from './bundles/speech';
 import { OPENWA_BUNDLE } from './bundles/openwa';
+import { WHATSAPP_DELIVERY_BUNDLE } from './bundles/whatsapp-delivery';
 import { TECH_MOBILE_BUNDLE } from './bundles/tech-mobile';
 import { SIMULATOR_BUNDLE } from './bundles/simulator';
 import { SIMULATOR_ADMIN_BUNDLE } from './bundles/simulator-admin';
@@ -141,6 +145,7 @@ export {
   ADS_BUNDLE,
   ANALYTICS_BUNDLE,
   ANALYTICS_CLICKSTREAM_BUNDLE,
+  ANALYTICS_APP_DOWNLOADS_BUNDLE,
   AI_BUNDLE,
   AI_MONITORING_BUNDLE,
   CAMPAIGN_HISTORY_BUNDLE,
@@ -152,6 +157,8 @@ export {
   CRM_APP_BUNDLE,
   CRM_WA_BUNDLE,
   CRM_WA_GEN_BUNDLE,
+  CRM_FUNNEL_BUNDLE,
+  CRM_LEADS_DASHBOARD_BUNDLE,
   CRM_WA_LEADS_BUNDLE,
   CHANGE_REQUEST_BUNDLE,
   DEVELOPERS_BUNDLE,
@@ -214,6 +221,7 @@ export {
   TECH_BUNDLE,
   SPEECH_BUNDLE,
   OPENWA_BUNDLE,
+  WHATSAPP_DELIVERY_BUNDLE,
   TECH_MOBILE_BUNDLE,
   SIMULATOR_BUNDLE,
   SIMULATOR_ADMIN_BUNDLE,
@@ -379,6 +387,7 @@ export const ANALYTICS_CONSOLE_CATALOGUE: NestedCatalogue = {
   analytics: {
     ...catalogueBranch(ANALYTICS_BUNDLE, 'analytics'),
     clickstream: catalogueBranch(catalogueBranch(ANALYTICS_CLICKSTREAM_BUNDLE, 'analytics'), 'clickstream'),
+    appDownloads: catalogueBranch(catalogueBranch(ANALYTICS_APP_DOWNLOADS_BUNDLE, 'analytics'), 'appDownloads'),
   },
   tech: { googleAnalytics: catalogueBranch(catalogueBranch(TECH_BUNDLE, 'tech'), 'googleAnalytics') },
 };
@@ -389,6 +398,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   ads: ADS_BUNDLE,
   analytics: ANALYTICS_BUNDLE,
   analyticsClickstream: ANALYTICS_CLICKSTREAM_BUNDLE,
+  analyticsAppDownloads: ANALYTICS_APP_DOWNLOADS_BUNDLE,
   ai: AI_BUNDLE,
   aiMonitoring: AI_MONITORING_BUNDLE,
   campaignHistory: CAMPAIGN_HISTORY_BUNDLE,
@@ -400,6 +410,8 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   crmApp: CRM_APP_BUNDLE,
   crmWa: CRM_WA_BUNDLE,
   crmWaGen: CRM_WA_GEN_BUNDLE,
+  crmFunnel: CRM_FUNNEL_BUNDLE,
+  crmLeadsDash: CRM_LEADS_DASHBOARD_BUNDLE,
   crmWaLeads: CRM_WA_LEADS_BUNDLE,
   developers: DEVELOPERS_BUNDLE,
   ecommPortal: ECOMM_PORTAL_BUNDLE,
@@ -493,6 +505,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   techMobile: TECH_MOBILE_BUNDLE,
   speech: SPEECH_BUNDLE,
   openwa: OPENWA_BUNDLE,
+  whatsappDelivery: WHATSAPP_DELIVERY_BUNDLE,
   simulator: SIMULATOR_BUNDLE,
   simulatorAdmin: SIMULATOR_ADMIN_BUNDLE,
   simulatorStudio: SIMULATOR_STUDIO_BUNDLE,

@@ -2,6 +2,14 @@
  * What Create Pod's steps show, shared by mWeb and the native app (rules 29 + 56):
  * the What step's category tiles, and when a step's folded "More options" opens.
  */
+import { hostCategoryKeyOf } from './club-venues';
+
+/** A pod title's length, in characters after trimming. Both apps' schemas and
+ * their always-visible counters read these, so a limit is changed in one place. */
+export const POD_TITLE_MIN = 3;
+export const POD_TITLE_MAX = 120;
+/** The fewest characters a pod description may have. */
+export const POD_DESCRIPTION_MIN = 10;
 
 /** One of the host's onboarded categories, as the Create Pod options query returns it. */
 export interface CreatePodCategorySource {
@@ -129,6 +137,16 @@ export function createPodCategoryLevels<C extends CreatePodCategorySource>(
   return { supers, superId, groups, categoryId, subs };
 }
 
+/** Where the category picker opens: the Super and Category of the grant already
+ * picked (a resumed draft), else nothing narrowed (the first of each is shown). */
+export function createPodInitialPick(
+  rows: readonly CreatePodCategorySource[],
+  selectedKey: string,
+): { superId: string; categoryId: string } {
+  const selected = rows.find((row) => hostCategoryKeyOf(row) === selectedKey);
+  return { superId: selected ? superCategoryIdOf(selected) : '', categoryId: selected?.category_id ?? '' };
+}
+
 /** The tiles a super filter shows: the picked super's, or every one when there is nothing to narrow. */
 export const categoriesForSuper = <C extends CreatePodCategorySource>(
   categories: readonly C[],
@@ -149,6 +167,32 @@ export function categoryIconLookup(icons: readonly CreatePodCategoryIconSource[]
   const byId = new Map(icons.map((entry) => [entry.id, entry.icon ?? '']));
   return (category: Readonly<CreatePodCategorySource>): string =>
     byId.get(category.sub_category_id ?? '') || byId.get(category.category_id ?? '') || '';
+}
+
+/** Which level's icon a tile draws — its own, else its parent category's, else
+ * '' — so its dark-mode or on-accent icon is read from that same level and a
+ * sub's own light icon is never swapped for its parent's dark one. */
+export function categoryIconOwner(icons: readonly CreatePodCategoryIconSource[]) {
+  const drawn = new Set(icons.filter((entry) => Boolean(entry.icon)).map((entry) => entry.id));
+  return (category: Readonly<CreatePodCategorySource>): string => {
+    const sub = category.sub_category_id ?? '';
+    if (sub && drawn.has(sub)) return sub;
+    const parent = category.category_id ?? '';
+    return parent && drawn.has(parent) ? parent : '';
+  };
+}
+
+/** What a picker tile draws: Admin › Categories' dark-mode icon of the level its
+ * icon belongs to (in dark mode, and on a picked tile's accent fill in either
+ * mode — `darkOf` is each app's useCategoryDarkIcons().of), else its admin icon. */
+export function categoryTileIcon(
+  icons: readonly CreatePodCategoryIconSource[],
+  darkOf: (id: string, onAccent?: boolean) => string | undefined,
+) {
+  const iconOf = categoryIconLookup(icons);
+  const ownerOf = categoryIconOwner(icons);
+  return (category: Readonly<CreatePodCategorySource>, onAccent: boolean): string =>
+    darkOf(ownerOf(category), onAccent) ?? iconOf(category);
 }
 
 /** Money's folded extras — Smart Incentive, payment terms, place charges, products. */
@@ -188,3 +232,33 @@ export const detailsExtrasFilled = (values: Readonly<DetailsExtrasSource>): bool
 /** Whether any of `fields` holds a validation error — a folded section is then held open. */
 export const anyFieldFailed = (errors: Readonly<Record<string, unknown>>, fields: readonly string[]): boolean =>
   fields.some((field) => Boolean(errors[field]));
+
+/**
+ * Next's gate on the Create Pod steps (mWeb and native share these rules; each
+ * app keeps only its own state and how it shows the first error). `blockedStep`
+ * is the step whose Next was refused, `signal` counts refusals so each one
+ * re-shows the first error and re-nudges the notice.
+ */
+export interface StepGate {
+  blockedStep: number | null;
+  signal: number;
+}
+
+export const STEP_GATE_OPEN: StepGate = { blockedStep: null, signal: 0 };
+
+/** The gate after a check: a pass clears the block; a refusal blocks `step`. */
+export const stepGateAfter = (gate: Readonly<StepGate>, passed: boolean, step: number): StepGate =>
+  passed ? { ...gate, blockedStep: null } : { blockedStep: step, signal: gate.signal + 1 };
+
+/** How many of the step's fields still fail, counted only while that step is the blocked one. */
+export const stepGateCount = (
+  gate: Readonly<StepGate>,
+  step: number,
+  fields: readonly string[],
+  fails: (field: string) => boolean,
+): number => (gate.blockedStep === step ? fields.filter(fails).length : 0);
+
+/** The earliest step holding one of the failed fields, else `fallback`: where a refused publish sends the host. */
+export function earliestErrorStep(failed: readonly string[], stepOf: (field: string) => number, fallback: number): number {
+  return failed.length > 0 ? Math.min(...failed.map(stepOf)) : fallback;
+}

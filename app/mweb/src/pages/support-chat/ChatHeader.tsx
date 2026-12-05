@@ -10,6 +10,8 @@ import EmailIcon from '@mui/icons-material/Email';
 import { DuncitRoundButton } from '@duncit/buttons';
 import type { TranscriptFormat } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useFeatureFlag } from '../../hooks/useFeatureFlag';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 import { HEADER_BUTTON_SX } from './calmStyles';
 
 interface Props {
@@ -38,6 +40,8 @@ export default function ChatHeader({
   muteSlot,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  // Reopen switched off in Tech › Feature Flags: the menu drops it.
+  const reopenOn = useFeatureFlag(SUPPORT_FLAGS.TICKET_REOPEN, true);
   const [anchor, setAnchor] = useState<null | HTMLElement>(null);
   const close = () => setAnchor(null);
   const run = (fn: () => void) => () => {
@@ -85,11 +89,12 @@ export default function ChatHeader({
         <MoreHorizRoundedIcon />
       </DuncitRoundButton>
       <Menu data-testid="chat-header-menu" anchorEl={anchor} open={!!anchor} onClose={close}>
-        {status === 'OPEN' ? (
+        {status === 'OPEN' && (
           <MenuItem data-testid="chat-action-resolve" onClick={run(onResolve)}>
             <CheckCircleIcon fontSize="small" sx={{ mr: 1 }} /> Mark resolved
           </MenuItem>
-        ) : (
+        )}
+        {status !== 'OPEN' && reopenOn && (
           <MenuItem data-testid="chat-action-reopen" onClick={run(onReopen)} disabled={!reopenable}>
             <ReplayIcon fontSize="small" sx={{ mr: 1 }} /> Re-open chat
           </MenuItem>

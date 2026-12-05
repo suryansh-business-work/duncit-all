@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Input, Text, YStack } from 'tamagui';
 import { clubPlaceLabel } from '@duncit/utils';
 
-import { FieldLabel } from '@/components/Field';
+import { FieldLabel, FieldErrorText } from '@/components/Field';
 import { useTranslation } from '@/hooks/useTranslation';
 import { ChipSelectField } from './ChipSelectField';
 import type { CreatePodClub, CreatePodLocation } from './create-pod.types';
@@ -90,11 +90,7 @@ export function ClubSearchField({
           />
         </>
       )}
-      {error ? (
-        <Text role="alert" testID="create-pod-club-error" fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <FieldErrorText testID="create-pod-club-error">{error}</FieldErrorText> : null}
     </YStack>
   );
 }

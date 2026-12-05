@@ -115,7 +115,7 @@ describe('flag-io', () => {
       '2026-08-11T09:00:00.000Z',
     );
     expect(file.duncit_flag_export).toBe(FLAG_EXPORT_VERSION);
-    expect(file.flags).toEqual([{ key: 'beta', name: 'Beta', description: '', enabled: true }]);
+    expect(file.flags).toEqual([{ key: 'beta', name: 'Beta', description: '', enabled: true, parent_key: null }]);
     expect(flagExportFilename('2026-08-11T09:00:00.000Z')).toBe('duncit-feature-flags-2026-08-11.json');
   });
 

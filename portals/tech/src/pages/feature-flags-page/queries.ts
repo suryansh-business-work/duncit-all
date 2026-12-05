@@ -9,6 +9,8 @@ export const QUERY = gql`
       description
       enabled
       is_system
+      parent_key
+      effective_enabled
       updated_at
     }
   }
@@ -26,6 +28,8 @@ export const FLAGS_TABLE = gql`
         description
         enabled
         is_system
+        parent_key
+        effective_enabled
         updated_at
       }
     }
@@ -39,6 +43,10 @@ export interface FeatureFlagRow {
   description: string;
   enabled: boolean;
   is_system: boolean;
+  /** The group flag this one sits under; null for a group or a loose flag. */
+  parent_key: string | null;
+  /** On right now: its own switch AND its group's. */
+  effective_enabled: boolean;
   updated_at: string;
 }
 export const SET_FLAG = gql`
@@ -92,6 +100,10 @@ export interface FlagEdit {
   name: string;
   description: string;
   enabled: boolean;
+  /** Group key, or '' for none. */
+  parent_key: string;
+  /** A system flag's group is fixed by the platform. */
+  is_system?: boolean;
 }
 
-export const blankFlag: FlagEdit = { key: '', name: '', description: '', enabled: false };
+export const blankFlag: FlagEdit = { key: '', name: '', description: '', enabled: false, parent_key: '' };

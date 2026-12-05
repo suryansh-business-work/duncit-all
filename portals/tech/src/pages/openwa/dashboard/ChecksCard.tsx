@@ -14,6 +14,8 @@ function checkTitle(key: string, t: Translate): string {
     webhooks: t('openwa.dashboard.check.webhooks'),
     events: t('openwa.dashboard.check.events'),
     deliveries: t('openwa.dashboard.check.deliveries'),
+    baileys: t('openwa.dashboard.check.baileys'),
+    groups: t('openwa.dashboard.check.groups'),
   };
   return titles[key] ?? key;
 }

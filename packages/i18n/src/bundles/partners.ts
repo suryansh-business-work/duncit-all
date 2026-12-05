@@ -357,6 +357,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       chooseYourPartnerPath: 'Choose your partner path',
       listYourProducts: 'List your products',
       noFaqsFoundForThisFilter: 'No FAQs found for this filter.',
+      faqsOff: 'FAQs are switched off for now. Please reach us through Support.',
       partnerHelp: 'Partner help',
       products: 'Products',
       searchFaqs: 'Search FAQs',

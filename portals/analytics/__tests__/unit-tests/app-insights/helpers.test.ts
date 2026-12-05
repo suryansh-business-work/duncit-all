@@ -49,6 +49,14 @@ describe('dailyColumns', () => {
     expect(apple.find((c) => c.field === 'key')?.headerName).toBe('t:analytics.appInsights.col.version');
   });
 
+  it('heads the slice column of a split by device as the device, for either store', () => {
+    for (const store of ['GOOGLE_PLAY', 'APP_STORE'] as const) {
+      const columns = dailyColumns(store, 'DEVICE', t);
+      expect(columns.map((c) => c.field).slice(0, 2)).toEqual(['day', 'key']);
+      expect(columns.find((c) => c.field === 'key')?.headerName).toBe('t:analytics.appInsights.col.device');
+    }
+  });
+
   it('searches a row by its day and slice', () => {
     expect(dailySearchOf(dailyRow({ day: '2026-11-20', key: 'IN' }))).toBe('2026-11-20 IN');
   });

@@ -33,8 +33,15 @@ import type { ToolContext } from '../tool.types';
  * to one it reaches through mcp_call_tool.
  */
 
-/** The tool parameter ChatGPT may fill with a file from the conversation. */
-const FILE_PARAMS = { 'openai/fileParams': ['file'] } as const;
+/**
+ * ChatGPT's hints: the parameter it may fill with a file the user attached,
+ * and the short status lines it shows while the tool runs (64 characters at most).
+ */
+const FILE_PARAMS = {
+  'openai/fileParams': ['file'],
+  'openai/toolInvocation/invoking': 'Uploading file...',
+  'openai/toolInvocation/invoked': 'File uploaded',
+} as const;
 
 const STORED = /* GraphQL */ `
   id
@@ -48,6 +55,8 @@ const STORED = /* GraphQL */ `
   folder
   description
   checksum_sha256
+  width
+  height
   duplicate
   social_media_ready
   created_at
@@ -143,7 +152,7 @@ const schema = z
       )
       .optional()
       .describe(
-        'A picture or file from this chat, attached by the user or made here: the first choice for every file in ChatGPT. Give the file itself (in ChatGPT its path, such as /mnt/data/poster.png) and ChatGPT puts download_url and file_id in its place.'
+        'A file the user attached in this chat: give that attachment and ChatGPT puts download_url and file_id in its place. Not for a file made in your own sandbox (a /mnt/data/… path): ChatGPT does not hand that over, so send it as file_base64.'
       ),
     file_url: z.string().min(8).max(2048).optional().describe('A public https link to the file, which the server downloads.'),
     file_base64: z
@@ -151,7 +160,9 @@ const schema = z
       .min(1)
       .max(MAX_BASE64_FILE_CHARS)
       .optional()
-      .describe('The whole file as base64, optionally after data:<mime>;base64, for a small file you can write out in full or a client that sends calls from code (up to about 10 MB; for more, uploads_start_chunked_upload).'),
+      .describe(
+        'The whole file as base64, optionally after data:<mime>;base64: the way to send a file made in your own sandbox (such as /mnt/data/poster.png) or by a client that sends calls from code. Send the bytes unchanged, never shrunk or re-encoded, up to about 10 MB; for more, uploads_start_chunked_upload.'
+      ),
     file_name: z.string().min(1).max(200).optional().describe('The name with its extension, e.g. "poster.png". Required with file_base64.'),
     mime_type: z.string().max(200).optional().describe('E.g. "image/png". It is checked against the content, so leave it out when unsure.'),
     folder: z.string().max(200).optional().describe('Where to file it, e.g. "marketing/banners". Default: "uploads".'),
@@ -212,8 +223,8 @@ export const uploadFileTool = defineTool({
   name: UPLOAD_TOOL_NAME,
   title: 'Upload a file',
   description: [
-    '[Uploads · Writes data] Stores one image, video, audio file, PDF, Office document, text, CSV or ZIP in Duncit and returns its record: file_id, public_url (the permanent https link), storage, file_name, mime_type, size_bytes, folder and created_at.',
-    'Pass exactly one of: file, a picture or file from this chat, attached or made here (in ChatGPT always this one; call this tool itself, because a file cannot travel through mcp_call_tool); file_url, a public https link the server downloads; file_base64, the content, for a small file you can write out in full or a client that sends calls from code (up to about 10 MB, above that uploads_start_chunked_upload).',
+    '[Uploads · Writes data] Stores one image, video, audio file, PDF, Office document, text, CSV or ZIP in Duncit, exactly as sent (never resized or recompressed), and returns its record: file_id, public_url (the permanent https link), storage, file_name, mime_type, size_bytes, width and height (pictures), checksum_sha256, duplicate, social_media_ready, folder and created_at.',
+    'Pass exactly one of: file, a file the user attached in this chat (call this tool itself, because a file cannot travel through mcp_call_tool); file_base64, the bytes, for a file made in your own sandbox (in ChatGPT a /mnt/data/… path, which is never handed over as file) or a client that sends calls from code (up to about 10 MB, above that uploads_start_chunked_upload); file_url, a public https link the server downloads.',
     "Never try to POST a file from a chat's sandbox: it has no internet.",
     'storage VPS keeps it on the VPS whatever its size, IMAGEKIT on ImageKit, AUTO decides.',
     'Example: {"file_url":"https://example.com/poster.png","file_name":"poster.png","storage":"VPS","folder":"marketing/posters","mcp_reason":"The user asked to upload the poster."}',
@@ -222,7 +233,7 @@ export const uploadFileTool = defineTool({
   category: 'uploads',
   risk: 'WRITE',
   outward: true,
-  listedOn: [GATEWAY_ENDPOINT, 'uploads', 'admin', 'tech'],
+  listedOn: [GATEWAY_ENDPOINT, 'uploads', 'admin', 'tech', 'marketing'],
   limits: UPLOAD_FILE_LIMITS,
   meta: FILE_PARAMS,
   schema,

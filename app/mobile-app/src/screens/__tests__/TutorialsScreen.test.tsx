@@ -30,6 +30,11 @@ jest.mock('@react-navigation/native', () => ({
 }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@/services/share-link', () => ({ shareUrl: jest.fn() }));
+// Support flags by key; one left out reads as the caller's default (on).
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, fallback: boolean) => mockFlags[key] ?? fallback,
+}));
 jest.mock('@/components/content-report/ReportContentSheet', () => {
   const { Text } = jest.requireActual('react-native');
   return {
@@ -89,6 +94,7 @@ const answer = async (document: unknown, variables: Record<string, unknown>) => 
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockFlags = {};
   mockParams = undefined;
   rows = [tutorialItem()];
   hasMore = false;
@@ -347,5 +353,21 @@ describe('the feed', () => {
     fireEvent.press(screen.getByTestId('tutorial-more-t1'));
     await act(async () => fireEvent.press(screen.getByTestId('tutorial-menu-save')));
     expect(screen.getByText('Saved to your learnings')).toBeOnTheScreen();
+  });
+});
+
+describe('the Support flag', () => {
+  it('switched off shows the note under the Learnings header and loads no videos', async () => {
+    mockFlags = { support_tutorials: false };
+    renderWithProviders(<TutorialsScreen />);
+    await act(async () => undefined);
+    expect(screen.getByTestId('tutorials-screen-title')).toHaveTextContent('Learnings');
+    expect(
+      screen.getByText(
+        'This option is switched off for now. Please use another way to reach us from Support.',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.queryByTestId('tutorials-feed')).toBeNull();
+    expect(request).not.toHaveBeenCalled();
   });
 });

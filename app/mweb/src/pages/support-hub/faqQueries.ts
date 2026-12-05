@@ -37,6 +37,26 @@ export const PUBLIC_FAQ_GROUPS = gql`
   }
 `;
 
+/** The same groups for the full FAQs page, under its own operation name (the
+ * E2E specs intercept `PublicFaqs`). */
+export const PUBLIC_FAQS = gql`
+  query PublicFaqs {
+    publicFaqGroups {
+      super_category {
+        id
+        name
+        slug
+        icon
+      }
+      faqs {
+        id
+        question
+        answer
+      }
+    }
+  }
+`;
+
 /** Server-side FAQ search (used by the help-center search bar). */
 export const SEARCH_FAQS = gql`
   query SearchFaqs($search: String!) {

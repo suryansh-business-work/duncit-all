@@ -12,11 +12,8 @@ import {
 import { defineDemo, defineDemos } from '../types';
 import { floatingWindowDemo } from './shell/FloatingWindowDemo';
 import { modelNoticeDemo } from './shell/ModelNoticeDemo';
-import {
-  SCROLL_UP_HISTORY_MOCK,
-  ScrollUpHistoryDemo,
-  type ScrollUpHistoryMock,
-} from './shell/ScrollUpHistoryDemo';
+import { SCROLL_UP_HISTORY_MOCK, ScrollUpHistoryDemo, type ScrollUpHistoryMock } from './shell/ScrollUpHistoryDemo';
+import { screenControlsDemo } from './shell/ScreenControlsDemo';
 
 interface NavMock {
   /** A portal's sidebar, exactly as it is declared in its app-config. */
@@ -197,4 +194,5 @@ export default defineDemos('shell', [
   }),
   floatingWindowDemo,
   modelNoticeDemo,
+  screenControlsDemo,
 ]);

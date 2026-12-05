@@ -244,7 +244,7 @@ describe('DriveBrowser', () => {
     expect(screen.queryByTestId('reel-drive-add-f2')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('reel-drive-add-f1'));
-    await waitFor(() => expect(onAdd).toHaveBeenCalledWith(['f1']));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledWith(['f1'], [expect.objectContaining({ id: 'f1' })]));
   });
 
   it('steps into a sub-folder and back out by the trail', () => {
@@ -327,7 +327,7 @@ describe('SourcesPanel', () => {
     // Held already: a tick, not an add button.
     expect(screen.queryByTestId('reel-drive-add-drive-a1')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('reel-drive-add-drive-new'));
-    await waitFor(() => expect(studio.addDriveFiles).toHaveBeenCalledWith(['drive-new']));
+    await waitFor(() => expect(studio.addDriveFiles).toHaveBeenCalledWith(['drive-new'], [expect.objectContaining({ id: 'drive-new' })]));
 
     // Footage, overlay picture and music are all in use — removing any of them asks first.
     confirm.mockResolvedValue(false);

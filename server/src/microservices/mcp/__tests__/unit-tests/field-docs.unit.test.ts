@@ -86,6 +86,41 @@ describe('a feature documented whole', () => {
   });
 });
 
+describe('the WhatsApp bot tools, documented whole', () => {
+  const bots = [...tools.values()].filter((each) => each.module === 'whatsappBotTypeDefs');
+
+  it('are every tool of the module', () => {
+    expect(bots.map((each) => each.name).sort((a, b) => a.localeCompare(b))).toEqual([
+      'ai_aisensy_numbers',
+      'ai_check_aisensy_number',
+      'ai_pause_whatsapp_bot_chat',
+      'ai_release_whatsapp_bot_chat',
+      'ai_remove_aisensy_number',
+      'ai_save_aisensy_number',
+      'ai_set_whatsapp_bot_numbers',
+      'ai_whatsapp_bot_events_table',
+      'ai_whatsapp_bot_mcp_calls_table',
+      'ai_whatsapp_bot_numbers',
+      'ai_whatsapp_bot_sessions_table',
+    ]);
+  });
+
+  it.each(bots.map((each) => [each.name, each] as const))('%s leaves no argument undescribed', (_name, each) => {
+    expect(undescribed(each.inputSchema)).toEqual([]);
+  });
+
+  it('tells an AI that AiSensy keys are never taken over MCP', () => {
+    const input = tool('MUTATION:saveAisensyNumber').inputSchema.properties.input;
+    expect(input.properties?.api_key.description).toContain('Never over MCP');
+    expect(input.properties?.project_api_key.description).toContain('Never over MCP');
+  });
+
+  it('holds the takeover hours to the range the server checks', () => {
+    const takeover = tool('MUTATION:saveAutomationFlow').inputSchema.properties.input.properties?.takeover_hours;
+    expect(takeover).toMatchObject({ minimum: 0, maximum: 168 });
+  });
+});
+
 describe('the limits', () => {
   const offer = (over: Record<string, unknown> = {}) => ({
     name: 'Diwali',

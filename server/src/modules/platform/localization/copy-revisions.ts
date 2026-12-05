@@ -710,4 +710,14 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "tech.dbInfo.changeStep2": [
     "Edit {secret} (this environment’s connection string) and paste the new one. To go back to Atlas, copy the value of ATLAS_MONGO_URI into it.",
   ],
+  // The Media Library holds videos and sound files in folders, from ImageKit, the VPS and Google Drive.
+  "marketing.mediaLibrary.subtitle": ["The logos, backgrounds, photos and stickers your banners are made from."],
+  "marketing.mediaLibrary.introSummary": [
+    "Keep the images banners use in one place: brand and partner logos, backgrounds, photos and stickers, each filed by what it is for.",
+  ],
+  "marketing.mediaLibrary.introStep1": ["Press Add image: upload from your device, pick from Pexels, or paste a public image link."],
+  "marketing.mediaLibrary.empty": ["No images here yet. Press Add image to add one."],
+  "marketing.mediaLibrary.addTitle": ["Add an image"],
+  "marketing.mediaLibrary.editTitle": ["Change the image"],
+  "marketing.mediaLibrary.imageRequired": ["Upload an image or paste a link to one."],
 };

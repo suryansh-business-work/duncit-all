@@ -2,6 +2,8 @@ import { Box, Chip, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { actionStatusKey, canDecide } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import ActionChanges from './ActionChanges';
+import { riseInSx } from './askMotion';
 import type { Action } from './queries';
 
 interface Props {
@@ -35,7 +37,7 @@ export default function ActionCard({ action, canRollback, onDecide, onRollback }
       data-testid="ask-duncit-action"
       role="group"
       aria-label={t('askDuncit.action.ariaLabel')}
-      sx={{ border: 1, borderColor: destructive ? 'error.main' : 'divider', borderRadius: 2, p: 1.5, bgcolor: 'background.paper' }}
+      sx={[{ border: 1, borderColor: destructive ? 'error.main' : 'divider', borderRadius: 2, p: 1.5, bgcolor: 'background.paper' }, riseInSx(false)]}
     >
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
@@ -46,9 +48,7 @@ export default function ActionCard({ action, canRollback, onDecide, onRollback }
       <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 1 }}>
         {destructive ? t('askDuncit.action.destructiveHint') : t('askDuncit.action.hint')}
       </Typography>
-      <Box component="pre" sx={{ m: 0, mb: 1, p: 1, bgcolor: 'action.hover', borderRadius: 1, fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all', maxHeight: 160, overflow: 'auto' }}>
-        {action.args_preview}
-      </Box>
+      <ActionChanges preview={action.args_preview} />
       {action.error_message && (
         <Typography variant="caption" role="alert" sx={{ color: 'error.main', display: 'block', mb: 1 }}>
           {action.error_message}

@@ -3,11 +3,14 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { SupportFeatureOff } from '@/components/support/SupportFeatureOff';
 import { TicketForm } from '@/components/support/TicketForm';
 import { MyTicketsList } from '@/components/support/MyTicketsList';
+import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useMeStore } from '@/stores/me.store';
 import type { RootStackParamList } from '@/navigation/types';
@@ -45,6 +48,8 @@ export function SupportTicketsScreen() {
   const podTitle = route.params?.podTitle;
   const me = useMeStore((s) => s.data?.me);
   const { muted } = useThemeColors();
+  // Off, the form goes (the server would refuse it) — the user's tickets stay.
+  const ticketOpenOn = useFeatureFlag(SUPPORT_FLAGS.TICKET_OPEN, true);
 
   return (
     <StackScreen title={t('mweb.common.createSupportTickets')} testID="support-tickets-screen">
@@ -89,16 +94,20 @@ export function SupportTicketsScreen() {
           <MaterialIcons name="chevron-right" size={22} color={muted} />
         </SurfaceCard>
 
-        <TicketForm
-          initialName={me?.full_name || ''}
-          initialEmail={me?.email || ''}
-          podId={podId}
-          podTitle={podTitle}
-          initialSubject={route.params?.subject}
-          initialMessage={route.params?.message}
-          initialCategory={route.params?.category}
-          onCreated={(id) => navigation.navigate('TicketDetails', { ticketId: id })}
-        />
+        {ticketOpenOn ? (
+          <TicketForm
+            initialName={me?.full_name || ''}
+            initialEmail={me?.email || ''}
+            podId={podId}
+            podTitle={podTitle}
+            initialSubject={route.params?.subject}
+            initialMessage={route.params?.message}
+            initialCategory={route.params?.category}
+            onCreated={(id) => navigation.navigate('TicketDetails', { ticketId: id })}
+          />
+        ) : (
+          <SupportFeatureOff />
+        )}
 
         <MyTicketsList />
       </RefreshScrollView>

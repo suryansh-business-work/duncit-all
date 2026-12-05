@@ -134,6 +134,58 @@ describe('AskComposer', () => {
     expect(p.onStop).toHaveBeenCalledTimes(1);
   });
 
+  it('writes the words heard so far while somebody speaks, newest in sight', () => {
+    renderWithProviders(
+      <AskComposer {...props()} dictation={{ ...dictation('LISTENING'), heard: 'kal ke pods' }} />,
+    );
+    const heard = screen.getByTestId('ask-duncit-heard');
+    expect(heard).toHaveTextContent('kal ke pods');
+    expect(heard.props.ellipsizeMode).toBe('head');
+  });
+
+  it('offers Live or Live + accuracy check from the arrow beside the mic', () => {
+    const setMode = jest.fn();
+    renderWithProviders(
+      <AskComposer
+        {...props()}
+        dictation={{ ...dictation(), mode: 'LIVE', setMode, liveSupported: false }}
+      />,
+    );
+    fireEvent.press(screen.getByLabelText('Voice typing options'));
+    expect(screen.getByTestId('ask-duncit-dictation-mode-title')).toHaveTextContent('Voice typing');
+    expect(screen.getByTestId('ask-duncit-dictation-unavailable')).toBeTruthy();
+    expect(screen.getByTestId('ask-duncit-dictation-mode-LIVE').props['aria-checked']).toBe(true);
+    const accurate = screen.getByTestId('ask-duncit-dictation-mode-LIVE_ACCURATE');
+    expect(accurate.props['aria-checked']).toBe(false);
+    expect(accurate).toHaveTextContent('Live + accuracy check', { exact: false });
+    fireEvent.press(accurate);
+    expect(setMode).toHaveBeenCalledWith('LIVE_ACCURATE');
+    expect(screen.queryByTestId('ask-duncit-dictation-mode-title')).toBeNull();
+    fireEvent.press(screen.getByLabelText('Voice typing options'));
+    fireEvent.press(screen.getByTestId('ask-duncit-dictation-mode-close'));
+    expect(screen.queryByTestId('ask-duncit-dictation-mode-title')).toBeNull();
+    expect(setMode).toHaveBeenCalledTimes(1);
+  });
+
+  it('marks Live + accuracy check when it is the choice, with no warning where live words work', () => {
+    renderWithProviders(
+      <AskComposer
+        {...props()}
+        dictation={{
+          ...dictation(),
+          mode: 'LIVE_ACCURATE',
+          setMode: jest.fn(),
+          liveSupported: true,
+        }}
+      />,
+    );
+    fireEvent.press(screen.getByLabelText('Voice typing options'));
+    expect(
+      screen.getByTestId('ask-duncit-dictation-mode-LIVE_ACCURATE').props['aria-checked'],
+    ).toBe(true);
+    expect(screen.queryByTestId('ask-duncit-dictation-unavailable')).toBeNull();
+  });
+
   it('starts listening from the mic, and says when it could not', async () => {
     const p = props();
     const view = renderWithProviders(<AskComposer {...p} />);

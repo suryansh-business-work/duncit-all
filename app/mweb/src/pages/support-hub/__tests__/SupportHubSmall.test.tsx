@@ -18,9 +18,12 @@ import { usePodPicker } from '../usePodPicker';
 import { SUPPORT_SECTIONS } from '../sections';
 import { fallbackT } from '../../../i18n/fallback';
 
-const h = vi.hoisted(() => ({ useQuery: vi.fn() }));
+const h = vi.hoisted(() => ({ useQuery: vi.fn(), flags: {} as Record<string, boolean> }));
 
 vi.mock('@apollo/client/react', async (orig) => ({ ...(await orig<object>()), useQuery: h.useQuery }));
+vi.mock('../../../hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, defaultValue = false) => h.flags[key] ?? defaultValue,
+}));
 vi.mock('../CallbackContent', () => ({
   default: (p: { selected: unknown }) => <div data-testid="callback-content" data-selected={String(p.selected)} />,
 }));
@@ -47,6 +50,7 @@ const inRouter = (ui: React.ReactNode, start = '/start') =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  h.flags = {};
 });
 
 describe('FaqAnswerDialog', () => {
@@ -136,6 +140,15 @@ describe('LiveTicketsPage', () => {
     fireEvent.click(screen.getByTestId('live-tickets-chat-entry'));
     expect(screen.getByTestId('where')).toHaveTextContent('/live-chat');
   });
+
+  it('shows the switched-off notice instead of the chat entry when live chat is off', () => {
+    h.flags = { support_live_chat: false };
+    inRouter(<LiveTicketsPage />);
+    expect(screen.getByTestId('support-shell-title')).toHaveTextContent(fallbackT('mweb.common.chatWithUs'));
+    expect(screen.getByTestId('support-feature-off')).toHaveTextContent(fallbackT('mweb.support.featureOff'));
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.queryByTestId('live-tickets-chat-entry')).not.toBeInTheDocument();
+  });
 });
 
 describe('SupportSectionCard', () => {
@@ -194,6 +207,7 @@ describe('SupportShell', () => {
 describe('CallbackPage and SosPage', () => {
   it('shows the callback form with no pod selected', () => {
     inRouter(<CallbackPage />);
+    expect(screen.queryByTestId('support-feature-off')).not.toBeInTheDocument();
     expect(screen.getByTestId('support-shell-title')).toHaveTextContent(fallbackT('mweb.common.callbackRequest'));
     expect(screen.getByTestId('callback-content')).toHaveAttribute('data-selected', 'null');
   });
@@ -210,6 +224,25 @@ describe('CallbackPage and SosPage', () => {
     inRouter(<SosPage />);
     expect(screen.getByTestId('support-shell-title')).toHaveTextContent('SOS');
     expect(screen.getByTestId('sos-content')).toHaveTextContent('pd1');
+    expect(screen.queryByTestId('support-feature-off')).not.toBeInTheDocument();
+  });
+
+  it('shows the switched-off notice instead of the callback form when callbacks are off', () => {
+    h.flags = { support_callback_request: false };
+    inRouter(<CallbackPage />);
+    expect(screen.getByTestId('support-shell-title')).toHaveTextContent(fallbackT('mweb.common.callbackRequest'));
+    expect(screen.getByTestId('support-feature-off')).toHaveTextContent(fallbackT('mweb.support.featureOff'));
+    expect(screen.queryByTestId('callback-content')).not.toBeInTheDocument();
+  });
+
+  it('shows the switched-off notice with no pod picker when SOS is off', () => {
+    h.flags = { support_sos: false };
+    inRouter(<SosPage />);
+    expect(screen.getByTestId('support-shell-title')).toHaveTextContent('SOS');
+    expect(screen.getByTestId('support-feature-off')).toHaveTextContent(fallbackT('mweb.support.featureOff'));
+    expect(screen.queryByTestId('pod-scoped-page')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('sos-content')).not.toBeInTheDocument();
+    expect(h.useQuery).not.toHaveBeenCalled();
   });
 });
 

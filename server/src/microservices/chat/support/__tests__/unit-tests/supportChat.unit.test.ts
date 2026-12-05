@@ -27,9 +27,9 @@ describe('supportChat unit', () => {
     ).toThrow(/access denied/i);
   });
 
-  it('startSupportChat requires authentication', () => {
-    expect(() =>
+  it('startSupportChat requires authentication', async () => {
+    await expect(
       (supportChatResolvers.Mutation as any).startSupportChat({}, {}, makeContext(null))
-    ).toThrow(/not authenticated/i);
+    ).rejects.toThrow(/not authenticated/i);
   });
 });

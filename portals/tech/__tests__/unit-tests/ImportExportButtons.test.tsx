@@ -215,7 +215,7 @@ describe('FlagImportExport', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Export' }));
     await waitFor(() => expect(m.download).toHaveBeenCalled());
     expect(JSON.parse(m.download.mock.calls[0][0]).flags).toEqual([
-      { key: 'a', name: 'A', description: '', enabled: true },
+      { key: 'a', name: 'A', description: '', enabled: true, parent_key: null },
     ]);
     expect(m.download.mock.calls[0][1]).toMatch(/^duncit-feature-flags-\d{4}-\d{2}-\d{2}\.json$/);
     expect(m.notify).toHaveBeenCalledWith('Exported 1 flags', 'success');

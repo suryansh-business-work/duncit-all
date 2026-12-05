@@ -56,6 +56,8 @@ const TEMPLATE = {
   footer: '',
   buttons: ['Open'],
   cta_buttons: [{ type: 'URL', text: 'Open', url: 'https://duncit.com/{{2}}', url_param: 2 }],
+  rejected_reason: '',
+  quality: '',
 };
 
 const scheduledInput = (inMs: number) => ({
@@ -223,7 +225,9 @@ describe('waCampaignService.testSend', () => {
       buttons: [{ index: 0, value: 'pods' }],
     });
 
-    expect(result).toMatchObject({ ok: true, submitted_message_id: 'msg-test-1' });
+    const log = await WaMessageLogModel.findOne({ campaign: 'welcome_back' }).lean();
+    // Accepted is not delivered: the row it was filed as is where delivery is followed.
+    expect(result).toEqual({ ok: true, submitted_message_id: 'msg-test-1', message: 'Campaign "welcome_back" submitted', log_id: String(log?._id), delivery_status: 'SUBMITTED' });
     expect(send).toHaveBeenCalledWith({
       campaign_name: 'welcome_back',
       destination: '919876543210',
@@ -232,7 +236,6 @@ describe('waCampaignService.testSend', () => {
       media: { url: 'https://ik.imagekit.io/duncit/welcome.jpg', filename: 'welcome.jpg' },
       buttons: [{ index: 0, value: 'pods' }],
     });
-    const log = await WaMessageLogModel.findOne({ campaign: 'welcome_back' }).lean();
     expect(log).toMatchObject({
       status: 'SENT',
       destination: '919876543210',
@@ -242,7 +245,20 @@ describe('waCampaignService.testSend', () => {
       msg_rate: 0.145,
       params: ['Ravi'],
       media_url: 'https://ik.imagekit.io/duncit/welcome.jpg',
+      button_values: [{ index: 0, value: 'pods' }],
+      // Sent without a person behind it (a script, an older caller): nobody is named.
+      initiated_by_id: '',
+      initiated_by_name: '',
     });
+  });
+
+  it('names the person who sent the test on its row', async () => {
+    jest.spyOn(aisensyService, 'send').mockResolvedValue({ ok: true, submitted_message_id: 'msg-test-2', message: 'ok' });
+    await waCampaignService.testSend(
+      { wa_campaign_name: 'welcome_back', destination: '919876543210', template_params: ['Ravi'], buttons: [{ index: 0, value: 'pods' }] },
+      { id: 'u1', name: 'Asha Rao' }
+    );
+    expect(await WaMessageLogModel.findOne({ submitted_message_id: 'msg-test-2' }).lean()).toMatchObject({ initiated_by_id: 'u1', initiated_by_name: 'Asha Rao' });
   });
 
   it('files a refused test as FAILED and re-throws AiSensy’s own sentence', async () => {

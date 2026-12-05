@@ -257,6 +257,13 @@ export const socialConversations = {
 
   /** Opening a conversation reads it. */
   markRead: (id: string) => update(id, { unread_count: 0 }),
+
+  /** Every unread chat of one network read at once, from the sidebar. How many were unread is returned. */
+  async markAllRead(platform: SocialPlatform, actorId: string): Promise<number> {
+    const { modifiedCount } = await SocialConversationModel.updateMany({ platform, unread_count: { $gt: 0 } }, { $set: { unread_count: 0 } });
+    logs.server.info('social-inbox', 'conversationsMarkedRead', { platform, count: modifiedCount, by: actorId });
+    return modifiedCount;
+  },
 };
 
 /**

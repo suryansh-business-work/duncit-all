@@ -18,6 +18,8 @@ interface Props {
   channels: readonly CampaignChannel[];
   /** Only the ones sent to this saved audience. */
   listId?: string;
+  /** Only the social ones with a post deleted on the network that nobody has marked as seen. */
+  deletedOnly?: boolean;
   emptyText: string;
   toolbarActions?: ReactNode;
   /** Told when something was done to a row, so figures above it can be read again. */
@@ -27,7 +29,7 @@ interface Props {
 const getRowId = (row: CampaignRow) => row.id;
 
 /** Campaigns, with what each came to. A row opens its page; what can be done with it is in its menu. */
-export default function CampaignTable({ title, tableId, channels, listId, emptyText, toolbarActions, onChanged }: Readonly<Props>) {
+export default function CampaignTable({ title, tableId, channels, listId, deletedOnly = false, emptyText, toolbarActions, onChanged }: Readonly<Props>) {
   const { t } = useTranslation();
   const client = useApolloClient();
   const navigate = useNavigate();
@@ -40,8 +42,8 @@ export default function CampaignTable({ title, tableId, channels, listId, emptyT
     client,
     CAMPAIGNS_TABLE,
     'campaignsTable',
-    { extraVariables: { channels, list_id: listId ?? null } },
-    [asked, listId],
+    { extraVariables: { channels, list_id: listId ?? null, deleted_only: deletedOnly } },
+    [asked, listId, deletedOnly],
   );
   const { run } = useCampaignActions(
     useCallback(() => {

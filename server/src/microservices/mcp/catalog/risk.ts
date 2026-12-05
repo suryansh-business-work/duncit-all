@@ -78,6 +78,11 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // An order a staff member places for a shopper (it can spend coins), a repeat order that
+  // charges again on its own, and a table's food order: each is money the person agreed to.
+  'storePlaceOrder',
+  'storeCreateSubscription',
+  'placeVenueFoodOrder',
   // OpenWA: who may use the gateway and how fast, the webhook every event arrives by, and a sweep of live reads.
   'updateOpenwaSettings',
   'openwaEnsureWebhooks',
@@ -193,6 +198,13 @@ const CONFIRM_FIELDS = new Set([
   'setClubWhatsappGlobalStop',
   // A WhatsApp group changes on the spot for everyone in it.
   'waCreateGroup',
+  // WhatsApp bots: a live run writes to a real person; a test with delivery on does too;
+  // activating a bot or switching it on for a number makes it answer everyone who writes there.
+  'startAutomationRun',
+  'startAutomationTest',
+  'resumeAutomationTest',
+  'setAutomationFlowStatus',
+  'setWhatsappBotNumbers',
   'waAddGroupMembers',
   'waRemoveGroupMembers',
   'waPromoteGroupAdmins',
@@ -215,6 +227,10 @@ const CONFIRM_FIELDS = new Set([
   'sendEmailCampaignTest',
   'sendAppCampaignTest',
   'sendWhatsappCampaignTest',
+  // A failed WhatsApp message sent again: a new, paid message to a real person.
+  'retryWhatsappMessage',
+  // A stored webhook post applied again to a message's delivery record.
+  'replayAisensyWebhook',
   // How every campaign runs from then on, and what a WhatsApp message is costed at.
   'updateCampaignSettings',
   'updateWhatsappRates',
@@ -241,6 +257,8 @@ const CONFIRM_FIELDS = new Set([
   'markGiftCardOrderPrinted',
   'controlCrmCall',
   'enableAiPromptPublicShare',
+  // A Real-Time Dashboard share link can open the live member figures to anyone with it.
+  'createLiveDashboardLink',
   // Approving makes a failed payment refundable; rejecting or closing one as not
   // refundable resolves the buyer's ticket and tells them so.
   'reviewFailedPayment',
@@ -265,6 +283,9 @@ const CONFIRM_FIELDS = new Set([
   'publishCrmLeadQualityConfig',
   // Takes leads out of one CRM list and files them under another lead type.
   'moveCrmLeads',
+  // Replaces a lead type's pipeline: removed stages' leads move to another stage
+  // and every lead form, list and funnel changes with it.
+  'saveCrmLeadStages',
   // Reel Studio's AI calls run on Duncit's own model and voice keys. A chat
   // with its own subscription can make the same reel without them (writing the
   // spec itself and saving it with saveReelSpec), so the person must choose
@@ -285,6 +306,12 @@ const CONFIRM_FIELDS = new Set([
   'buildVideoGenReel',
   'updateVideoGenModel',
   'setVideoGenShareVisibility',
+  // Google Drive: a share hands a file to someone outside, a trash takes it out
+  // of everyone's folders, and a move can take it out of a folder people share.
+  // (Removing access and restoring are confirmed by their own words.)
+  'shareGoogleDriveFile',
+  'trashGoogleDriveFile',
+  'moveGoogleDriveFile',
   // HR: a hire grants the Employee console, an exit takes it away, a rehire
   // gives it back, and a bank change decides where a salary is paid.
   'hireHrEmployee',
@@ -425,6 +452,20 @@ const OUTWARD_WORDS = new Set([
  * notifies everybody on it.
  */
 const OUTWARD_FIELDS = new Set([
+  // Google Drive: every change is made in Google's Drive, and a share can email the person.
+  'createGoogleDriveFolder',
+  'renameGoogleDriveFile',
+  'moveGoogleDriveFile',
+  'copyGoogleDriveFile',
+  'shareGoogleDriveFile',
+  'removeGoogleDrivePermission',
+  'trashGoogleDriveFile',
+  'restoreGoogleDriveFile',
+  // WhatsApp bots: these write to real people, or ask AiSensy about a number.
+  'startAutomationRun',
+  'startAutomationTest',
+  'resumeAutomationTest',
+  'checkAisensyNumber',
   // App Web Simulator: these act on a real application in a real browser.
   'createSimulatorSession',
   'authenticateSimulatorSession',

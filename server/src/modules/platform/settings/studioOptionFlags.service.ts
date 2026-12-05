@@ -16,6 +16,7 @@ const toPub = (doc: IFeatureFlag) => ({
   description: doc.description ?? "",
   enabled: doc.enabled === true,
   is_system: doc.is_system === true,
+  parent_key: doc.parent_key ?? null,
   created_at: doc.created_at.toISOString(),
   updated_at: doc.updated_at.toISOString(),
 });

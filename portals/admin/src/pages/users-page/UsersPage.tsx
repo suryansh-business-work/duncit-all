@@ -15,6 +15,7 @@ import CreateUserDialog from './CreateUserDialog';
 import { createUserSchema, toCreateUserInput } from './create-user.form';
 import { useTranslation } from '@duncit/shell';
 import { usePlatformText } from '@duncit/ui';
+import ShareLiveLinkButton from '../live-users/share/ShareLiveLinkButton';
 
 const getUserRowId = (u: UserRow) => u.user_id;
 
@@ -81,14 +82,17 @@ export default function UsersPage() {
 
   return (
     <Stack spacing={2}>
-      <Box>
-        <Typography variant="h5" component="h1">{t('admin.users.title')}</Typography>
-        <Typography variant="body2" sx={{
-          color: "text.secondary"
-        }}>
-          {t('admin.users.subtitle')}
-        </Typography>
-      </Box>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
+        <Box>
+          <Typography variant="h5" component="h1">{t('admin.users.title')}</Typography>
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
+            {t('admin.users.subtitle')}
+          </Typography>
+        </Box>
+        <ShareLiveLinkButton />
+      </Stack>
 
       <DuncitTable<UserRow>
         ariaLabel={t('admin.users.title')}

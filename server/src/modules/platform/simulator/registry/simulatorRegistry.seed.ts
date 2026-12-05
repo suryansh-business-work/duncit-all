@@ -18,25 +18,36 @@ type SeedEnvironment = 'STAGING' | 'PRODUCTION';
 const API_HOST: Readonly<Record<SeedEnvironment, string>> = { STAGING: 'staging.server.duncit.com', PRODUCTION: 'server.duncit.com' };
 const SEED_ENVIRONMENTS: readonly SeedEnvironment[] = ['STAGING', 'PRODUCTION'];
 
+/**
+ * The member app is simulated as the native app's web build, not as mWeb, so
+ * recordings and walkthroughs show the app people install. It keeps the key
+ * `mweb`, so the scenarios, sessions and vault accounts already filed under it
+ * carry on. The native app keeps its session under its own name (auth-token.ts).
+ */
+const MEMBER_APP = { key: 'mweb', name: 'Duncit App (native.duncit.com)', host: 'native.duncit.com', storage_key: 'duncit.auth.token' } as const;
+
+const isMemberApp = (entry: PortalRegistryEntry): boolean => entry.key === MEMBER_APP.key;
+
 const hostOf = (entry: PortalRegistryEntry, environment: SeedEnvironment): string => {
-  const host = new URL(entry.url).hostname;
+  const host = isMemberApp(entry) ? MEMBER_APP.host : new URL(entry.url).hostname;
   return environment === 'STAGING' ? `staging.${host}` : host;
 };
 
-/** The member app and the partner app keep their session under `token`; every console under its own name. */
+/** The partner app keeps its session under `token`; every console under its own name. */
 const storageKeyOf = (entry: PortalRegistryEntry): string => {
   if (entry.kind === 'WEBSITE') return '';
-  return entry.key === 'mweb' || entry.key === 'partners' ? 'token' : `${entry.key.replaceAll('-', '_')}_token`;
+  if (isMemberApp(entry)) return MEMBER_APP.storage_key;
+  return entry.key === 'partners' ? 'token' : `${entry.key.replaceAll('-', '_')}_token`;
 };
 
 const loginPathOf = (entry: PortalRegistryEntry): string => {
   if (entry.kind === 'WEBSITE') return '';
-  return entry.key === 'mweb' ? '/login/with-password' : '/login';
+  return isMemberApp(entry) ? '/login/with-password' : '/login';
 };
 
 const authTypesOf = (entry: PortalRegistryEntry): string[] => {
   if (entry.kind === 'WEBSITE') return ['GUEST'];
-  return entry.key === 'mweb' ? ['GUEST', 'EMAIL_PASSWORD', 'PHONE_PASSWORD', 'HUMAN_ASSISTED'] : ['EMAIL_PASSWORD', 'HUMAN_ASSISTED'];
+  return isMemberApp(entry) ? ['GUEST', 'EMAIL_PASSWORD', 'PHONE_PASSWORD', 'HUMAN_ASSISTED'] : ['EMAIL_PASSWORD', 'HUMAN_ASSISTED'];
 };
 
 export function applicationSeeds() {
@@ -45,7 +56,7 @@ export function applicationSeeds() {
       const host = hostOf(entry, environment);
       return {
         key: entry.key,
-        name: entry.name,
+        name: isMemberApp(entry) ? MEMBER_APP.name : entry.name,
         kind: entry.kind,
         environment,
         base_url: `https://${host}`,

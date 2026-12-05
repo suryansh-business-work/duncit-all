@@ -1,3 +1,4 @@
+import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { destinationFor } from '@modules/crm/marketing/waCampaign.recipients';
 import { getWaPricing, ratePerMessage } from '@modules/crm/marketing/waPricing.model';
@@ -11,11 +12,11 @@ import {
 } from '@modules/platform/aisensy/aisensy.gateway';
 import { isWhatsappDestination } from '@utils/phone';
 import {
-  createCampaign,
   isProjectApiConfigured,
   listCampaigns,
   listTemplates,
 } from '@modules/platform/aisensy/aisensy.project';
+import { createCampaignOnce, DUPLICATE_CAMPAIGN } from '@modules/platform/aisensy/aisensy.createGuard';
 import { communicationsMuted, MUTED_REASON } from '@modules/platform/e2eRun/e2eRun.mute';
 import { WA_EVENT_BY_KEY, isRequiredWaCategory, type WaEvent } from './whatsapp.events';
 import { WA_TEMPLATE_DRAFTS } from './whatsapp.drafts';
@@ -619,7 +620,7 @@ async function provisionCampaign(event: WaEvent): Promise<boolean> {
   try {
     const template = (await listTemplates()).find((row) => row.name === event.campaign);
     if (template?.status !== 'APPROVED') return false;
-    const created = await createCampaign(template.name, event.campaign);
+    const created = await createCampaignOnce(template.name, event.campaign);
     logs.server.info('whatsapp', 'provision', {
       event_key: event.key,
       campaign: created.name,
@@ -628,6 +629,8 @@ async function provisionCampaign(event: WaEvent): Promise<boolean> {
     });
     return true;
   } catch (error) {
+    // A concurrent send created it first: it exists now, so this send can go again.
+    if (error instanceof GraphQLError && error.extensions.code === DUPLICATE_CAMPAIGN) return true;
     logs.server.warn('whatsapp', 'provision', { error, event: event.key });
     return false;
   }

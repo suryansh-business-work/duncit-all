@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Chip, Stack, Tooltip } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import type { DuncitColumn } from '@duncit/table';
 import type { useTranslation } from '@duncit/shell';
@@ -12,15 +11,9 @@ export interface DuplicateFlagged {
   is_duplicate?: boolean | null;
 }
 
-/** The Leads listing's red row for a duplicate lead; untouched otherwise. */
-export const duplicateRowStyle = (theme: Theme) => (row: DuplicateFlagged) =>
-  row.is_duplicate
-    ? { backgroundColor: alpha(theme.palette.error.main, 0.12), boxShadow: `inset 4px 0 0 ${theme.palette.error.main}` }
-    : undefined;
-
 /**
- * Puts a "Duplicate" chip beside the name in the first column, so the red row
- * is never the only cue (WCAG 1.4.1) and a screen reader hears it.
+ * Puts a "Duplicate" chip beside the name in the first column, so a duplicate
+ * lead is marked in words a screen reader hears too.
  */
 export function withDuplicateMark<T extends DuplicateFlagged>(columns: DuncitColumn<T>[], t: Translate): DuncitColumn<T>[] {
   const [first, ...rest] = columns;

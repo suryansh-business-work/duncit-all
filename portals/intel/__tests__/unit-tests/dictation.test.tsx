@@ -2,7 +2,9 @@
  * Speaking a question: the mic turns the box into a live wave; cancel throws the
  * sound away, done puts the words after what was typed, send asks at once; and
  * every way it can go wrong is said. The mic says why it cannot listen, and
- * looks off without asking for the microphone when AI is switched off.
+ * looks off without asking for the microphone when AI is switched off. Where
+ * the browser has a speech engine the words are written live; the arrow beside
+ * the mic picks Live or Live + accuracy check, which reads the words on the server.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
@@ -32,6 +34,26 @@ class FakeRecorder {
   };
 }
 
+/** The browser's speech engine: hears what the test says, and ends when stopped. */
+class FakeEngine {
+  static last: FakeEngine | null = null;
+  lang = '';
+  continuous = false;
+  interimResults = false;
+  onresult: ((event: { results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null = null;
+  onerror: ((event: { error: string }) => void) | null = null;
+  onend: (() => void) | null = null;
+  constructor() {
+    FakeEngine.last = this;
+  }
+  start = vi.fn();
+  stop = () => this.onend?.();
+  abort = vi.fn();
+  hear(words: string) {
+    this.onresult?.({ results: [Object.assign({ 0: { transcript: words } }, { isFinal: true })] });
+  }
+}
+
 const boot = bootstrap();
 const MIC = 'intel.composer.mic';
 
@@ -58,6 +80,7 @@ beforeEach(() => {
   track.stop.mockReset();
   vi.mocked(notifyError).mockClear();
   rest.transcribe.mockReset().mockResolvedValue('kitna revenue hua');
+  localStorage.clear();
   getUserMedia.mockReset().mockResolvedValue({ getTracks: () => [track] });
   vi.stubGlobal('MediaRecorder', FakeRecorder);
   Object.defineProperty(globalThis.navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } });
@@ -122,6 +145,41 @@ describe('speaking a question', () => {
     await speak();
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micDone' }));
     await waitFor(() => expect(notifyError).toHaveBeenCalledWith('intel.composer.micFailed'));
+  });
+});
+
+describe('live words', () => {
+  it('are written while speaking in the app language, and are the words in Live, with no server call', async () => {
+    vi.stubGlobal('SpeechRecognition', FakeEngine);
+    const { onDraft } = draw();
+    await speak();
+    expect(FakeEngine.last?.lang).toBe('en-IN');
+    act(() => FakeEngine.last?.hear('aaj ke pods'));
+    expect(screen.getByTestId('dictation-heard')).toHaveTextContent('aaj ke pods');
+    fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micDone' }));
+    await waitFor(() => expect(onDraft).toHaveBeenCalledWith('aaj ke pods'));
+    expect(rest.transcribe).not.toHaveBeenCalled();
+  });
+
+  it('are read again on the server after picking Live + accuracy check from the arrow beside the mic', async () => {
+    vi.stubGlobal('SpeechRecognition', FakeEngine);
+    const { onDraft } = draw();
+    fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micModeOpen' }));
+    expect(screen.getByText('intel.composer.micModeTitle')).toBeInTheDocument();
+    const accurate = screen.getAllByRole('menuitemradio')[1];
+    expect(accurate).toHaveTextContent('intel.composer.micModeAccurateHint');
+    fireEvent.click(accurate);
+    await speak();
+    act(() => FakeEngine.last?.hear('aaj ke pod'));
+    fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micDone' }));
+    await waitFor(() => expect(onDraft).toHaveBeenCalledWith('kitna revenue hua'));
+    expect(rest.transcribe).toHaveBeenCalledTimes(1);
+  });
+
+  it('are not offered in a browser with no engine, and the options say so', () => {
+    draw();
+    fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micModeOpen' }));
+    expect(screen.getByText('intel.composer.micModeUnavailable')).toBeInTheDocument();
   });
 });
 

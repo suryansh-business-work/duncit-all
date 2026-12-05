@@ -4,6 +4,7 @@ jest.mock('@observability/log', () => ({
 jest.mock('../../appInsights/appInsights.model', () => ({
   AppInsightStateModel: { updateOne: jest.fn(), findOneAndUpdate: jest.fn(), findOne: jest.fn() },
   AppInsightSyncLogModel: { create: jest.fn(), updateOne: jest.fn() },
+  AppInsightSourceModel: { deleteMany: jest.fn() },
 }));
 jest.mock('../../appInsights/appInsights.config', () => ({
   readPlayInsightsConfig: jest.fn(),
@@ -12,19 +13,20 @@ jest.mock('../../appInsights/appInsights.config', () => ({
 jest.mock('../../appInsights/googlePlay.sync', () => ({ syncGooglePlay: jest.fn() }));
 jest.mock('../../appInsights/appStore.sync', () => ({ syncAppStore: jest.fn() }));
 
-import { AppInsightStateModel, AppInsightSyncLogModel } from '../../appInsights/appInsights.model';
+import { AppInsightSourceModel, AppInsightStateModel, AppInsightSyncLogModel } from '../../appInsights/appInsights.model';
 import { readAppleInsightsConfig, readPlayInsightsConfig } from '../../appInsights/appInsights.config';
 import { syncGooglePlay } from '../../appInsights/googlePlay.sync';
 import { syncAppStore } from '../../appInsights/appStore.sync';
 import {
   acquireLock,
-  DAILY_MS,
+  SYNC_INTERVAL_MS,
   isDue,
   MANUAL_COOLDOWN_MS,
   RETRY_AFTER_FAILURE_MS,
   runStoreSync,
   safeMessage,
   scheduledSync,
+  startBackfill,
   startManualSync,
   SYNC_STALE_MS,
 } from '../../appInsights/appInsights.sync';
@@ -45,6 +47,7 @@ beforeEach(() => {
   m(AppInsightStateModel.findOne).mockReturnValue(lean(null));
   m(AppInsightSyncLogModel.create).mockResolvedValue({ _id: 'log1' });
   m(AppInsightSyncLogModel.updateOne).mockResolvedValue({});
+  m(AppInsightSourceModel.deleteMany).mockResolvedValue({});
 });
 
 describe('safeMessage', () => {
@@ -86,7 +89,7 @@ describe('runStoreSync', () => {
     m(syncGooglePlay).mockImplementation(async (_cfg, counter) => {
       counter.calls += 5;
       counter.retries += 1;
-      return { read: 3, skipped: 9, rows: 120, message: 'Read 3 report file(s), 9 unchanged.' };
+      return { read: 3, skipped: 9, rows: 120, message: 'Read 3 report file(s), 9 unchanged.', reportedThrough: '2026-11-19' };
     });
     await runStoreSync('GOOGLE_PLAY', 'MANUAL', 'staff-1');
     expect(syncGooglePlay).toHaveBeenCalledWith(PLAY, expect.any(Object));
@@ -103,7 +106,7 @@ describe('runStoreSync', () => {
     });
     expect(AppInsightStateModel.updateOne).toHaveBeenCalledWith(
       { store: 'GOOGLE_PLAY' },
-      { $set: expect.objectContaining({ last_error: '' }) }
+      { $set: { last_success_at: expect.any(Date), last_error: '' }, $max: { reported_through: '2026-11-19' } }
     );
     expect(AppInsightStateModel.updateOne).toHaveBeenLastCalledWith(
       { store: 'GOOGLE_PLAY' },
@@ -179,6 +182,37 @@ describe('startManualSync', () => {
   });
 });
 
+describe('startBackfill', () => {
+  beforeEach(() => m(syncGooglePlay).mockResolvedValue({ read: 0, skipped: 0, rows: 0, message: 'ok', reportedThrough: '' }));
+
+  it('forgets what was read for the store, resets the review watermark and syncs again at once', async () => {
+    m(AppInsightStateModel.findOne).mockReturnValue(lean({ syncing: false, sync_started_at: null, last_attempt_at: new Date(NOW.getTime() - 1000) }));
+    await expect(startBackfill(['GOOGLE_PLAY', 'APP_STORE'], 'staff-1', NOW)).resolves.toBeUndefined();
+    expect(AppInsightSourceModel.deleteMany).toHaveBeenCalledWith({ store: 'GOOGLE_PLAY' });
+    expect(AppInsightSourceModel.deleteMany).not.toHaveBeenCalledWith({ store: 'APP_STORE' });
+    expect(AppInsightStateModel.updateOne).toHaveBeenCalledWith({ store: 'GOOGLE_PLAY' }, { $set: { reviews_through: '' } });
+    await flush();
+    // No manual cooldown: a backfill one second after the last attempt still runs.
+    expect(syncGooglePlay).toHaveBeenCalledTimes(1);
+    expect(m(AppInsightSyncLogModel.create).mock.calls[0][0]).toMatchObject({ trigger: 'MANUAL', by: 'staff-1' });
+  });
+
+  it('treats a stale lock as free', async () => {
+    m(AppInsightStateModel.findOne).mockReturnValue(lean({ syncing: true, sync_started_at: new Date(NOW.getTime() - SYNC_STALE_MS - 1) }));
+    await expect(startBackfill(['GOOGLE_PLAY'], 'staff-1', NOW)).resolves.toBeUndefined();
+    expect(AppInsightSourceModel.deleteMany).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses with every reason, touching nothing, when no store could start', async () => {
+    m(AppInsightStateModel.findOne).mockReturnValue(lean({ syncing: true, sync_started_at: new Date(NOW.getTime() - 60_000) }));
+    await expect(startBackfill(['GOOGLE_PLAY', 'APP_STORE'], 'staff-1', NOW)).rejects.toMatchObject({
+      message: 'Nothing to backfill: GOOGLE_PLAY is already syncing; APP_STORE is not configured.',
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+    expect(AppInsightSourceModel.deleteMany).not.toHaveBeenCalled();
+  });
+});
+
 describe('isDue', () => {
   const at = (ms: number) => new Date(NOW.getTime() - ms);
 
@@ -188,13 +222,13 @@ describe('isDue', () => {
     expect(isDue({ last_success_at: null, last_attempt_at: at(RETRY_AFTER_FAILURE_MS), last_error: 'x' }, NOW)).toBe(true);
   });
 
-  it('syncs once a day after a success', () => {
-    expect(isDue({ last_success_at: at(DAILY_MS - 1), last_attempt_at: at(DAILY_MS - 1), last_error: '' }, NOW)).toBe(false);
-    expect(isDue({ last_success_at: at(DAILY_MS), last_attempt_at: at(DAILY_MS), last_error: '' }, NOW)).toBe(true);
+  it('syncs again once the interval has passed after a success', () => {
+    expect(isDue({ last_success_at: at(SYNC_INTERVAL_MS - 1), last_attempt_at: at(SYNC_INTERVAL_MS - 1), last_error: '' }, NOW)).toBe(false);
+    expect(isDue({ last_success_at: at(SYNC_INTERVAL_MS), last_attempt_at: at(SYNC_INTERVAL_MS), last_error: '' }, NOW)).toBe(true);
   });
 
-  it('after a failure past the daily mark, waits an hour between tries', () => {
-    const old = at(DAILY_MS * 2);
+  it('after a failure past the interval, waits an hour between tries', () => {
+    const old = at(SYNC_INTERVAL_MS * 2);
     expect(isDue({ last_success_at: old, last_attempt_at: at(5 * 60_000), last_error: 'boom' }, NOW)).toBe(false);
     expect(isDue({ last_success_at: old, last_attempt_at: at(RETRY_AFTER_FAILURE_MS), last_error: 'boom' }, NOW)).toBe(true);
   });

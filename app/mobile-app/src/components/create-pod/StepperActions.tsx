@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -24,6 +25,8 @@ interface Props {
    */
   draftLabel?: string;
   onSaveDraft?: () => Promise<void>;
+  /** Above the buttons: why the step cannot go on yet (StepperNotice), or nothing. */
+  notice?: ReactNode;
 }
 
 /**
@@ -50,11 +53,13 @@ export function StepperActions({
   onNext,
   draftLabel,
   onSaveDraft,
+  notice,
 }: Readonly<Props>) {
   const showDraft = isLast && !!draftLabel && !!onSaveDraft;
 
   return (
     <YStack gap={10}>
+      {notice}
       <XStack gap={10}>
         {showBack ? (
           <YStack flex={1}>
@@ -66,6 +71,7 @@ export function StepperActions({
               tone="neutral"
               size="lg"
               fullWidth
+              disabled={busy}
             />
           </YStack>
         ) : null}

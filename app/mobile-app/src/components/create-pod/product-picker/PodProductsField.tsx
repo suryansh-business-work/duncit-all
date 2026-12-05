@@ -9,6 +9,7 @@ import type { PodProductRequest } from '../create-pod.types';
 import { AttachedProductRow } from './AttachedProductRow';
 import { ProductPickerDialog } from './ProductPickerDialog';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { FieldErrorText } from '@/components/Field';
 
 interface Props {
   value: PodProductRequest[];
@@ -113,11 +114,7 @@ export function PodProductsField({ value, onChange, products, error }: Readonly<
         </Text>
       ) : null}
 
-      {error ? (
-        <Text role="alert" testID="product-error" fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <FieldErrorText testID="product-error">{error}</FieldErrorText> : null}
 
       <ProductPickerDialog
         open={open}

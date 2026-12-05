@@ -496,6 +496,47 @@ export const WHATSAPP_CHAT_ID = /^(?:\+?[1-9]\d{7,14}|[0-9a-z][\w.:-]{0,63}@(?:c
 /** WHATSAPP_CHAT_ID shape check. Trim before calling it. */
 export const isWhatsappChatId = (v) => WHATSAPP_CHAT_ID.test(v);
 
+/**
+ * An AiSensy Project ID: the 24 hex characters in the AiSensy dashboard URL,
+ * never the project's name (Agents › AiSensy › Numbers). The server's
+ * `AISENSY_PROJECT_ID_RE` is the same pattern and has the last word.
+ */
+export const AISENSY_PROJECT_ID = /^[\da-f]{24}$/i;
+
+/** AISENSY_PROJECT_ID shape check. Trim before calling it. */
+export const isAisensyProjectId = (v) => AISENSY_PROJECT_ID.test(v);
+
+/**
+ * A WhatsApp number as a person types it: country code + number, 8 to 15
+ * digits, never a leading zero, a pasted `+` tolerated. The number half of
+ * {@link WHATSAPP_CHAT_ID}, without the JIDs — what a bot's test numbers and a
+ * test contact are. The server (`isWhatsappDestination`) has the last word.
+ */
+export const WHATSAPP_NUMBER = /^\+?[1-9]\d{7,14}$/;
+
+/** WHATSAPP_NUMBER shape check. Trim before calling it. */
+export const isWhatsappNumber = (v) => WHATSAPP_NUMBER.test(v);
+
+/**
+ * A variable an automation step stores: a letter or underscore, then up to 63
+ * letters, digits or underscores (`ai_reply`, `intent`). The server's
+ * `VARIABLE_NAME` in automation.graph.ts is the same pattern.
+ */
+export const FLOW_VARIABLE_NAME = /^[A-Za-z_]\w{0,63}$/;
+
+/** FLOW_VARIABLE_NAME shape check. Trim before calling it. */
+export const isFlowVariableName = (v) => FLOW_VARIABLE_NAME.test(v);
+
+/**
+ * A whole field that is one `{{variable}}` token, dotted paths included
+ * (`{{contact.photo}}`) — what a send-media step accepts in place of a link.
+ * One bounded class between fixed braces — linear.
+ */
+export const FLOW_VARIABLE_TOKEN = /^\{\{[\w.]+\}\}$/;
+
+/** FLOW_VARIABLE_TOKEN shape check. Trim before calling it. */
+export const isFlowVariableToken = (v) => FLOW_VARIABLE_TOKEN.test(v);
+
 const BLANK_IN_BRACKETS = /\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
 const BLANK_IN_BRACES = /\{{1,2}[^{}\n]{1,60}\}{1,2}/;
 const BLANK_IN_ANGLES = /<[A-Za-z][^<>\n]{0,59}>/;

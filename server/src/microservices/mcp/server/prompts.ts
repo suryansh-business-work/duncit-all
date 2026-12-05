@@ -3,6 +3,7 @@ import { CREATIVE_RUBRIC } from '../tools/marketing/social-media.shared';
 import { AI_LIMIT_PROMPTS } from './ai-limits';
 import { CAMPAIGN_PROMPTS } from './campaign-prompts';
 import { COMPETITOR_PROMPTS } from './competitor-rules';
+import { LEAD_FUNNEL_PROMPTS } from './lead-funnel-rules';
 import { WEBSITE_EXPERIENCE_PROMPTS } from './website-experience-rules';
 import { WORKFLOW_PROMPTS } from './workflow-rules';
 import { DATA_RULE, lines, promptValue, type McpPrompt } from './prompt-kit';
@@ -373,6 +374,13 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
       'marketing_reel_project',
       'marketing_reel_media_search',
       'marketing_add_reel_stock_assets',
+      'marketing_google_drive_search',
+      'marketing_reel_drive_folder',
+      'marketing_add_reel_drive_assets',
+      'marketing_media_library_browse',
+      'marketing_media_assets_table',
+      'marketing_media_library_drive_folder',
+      'marketing_add_reel_upload_assets',
       'marketing_save_reel_spec',
       'marketing_send_reel_message',
       'marketing_generate_reel_ideas',
@@ -390,6 +398,8 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
         `Help me make a reel${which}${about}.`,
         "1. Before anything else, ask me which to use: (a) Reel Studio — its AI runs on Duncit's own API key; or (b) this chat's own subscription — you do the creative work yourself and Reel Studio only stores the result. Wait for my answer.",
         '2. Find the reel with marketing_reel_projects, or create it with marketing_create_reel_project after confirming the name with me. Read it with marketing_reel_project.',
+        '2b. Footage from my Google Drive: find the folder I name with marketing_google_drive_search (kind FOLDER), give its id as drive_url when you create the reel, list it with marketing_reel_drive_folder and add the clips I pick with marketing_add_reel_drive_assets.',
+        '2c. Files from the Marketing Media Library: walk its folders with marketing_media_library_browse and list a folder with marketing_media_assets_table (same folder_id); add the library files I pick with marketing_add_reel_upload_assets (url, name, width, height, size_bytes). A Drive folder in the library is listed with marketing_media_library_drive_folder; add its clips with marketing_add_reel_drive_assets.',
         `3a. Reel Studio: use marketing_generate_reel_ideas, marketing_generate_reel_script and marketing_apply_reel_storyboard, or marketing_send_reel_message for edits. Each needs ${META_CONFIRM}: true — pass it only after I said yes to (a).`,
         '3b. This chat: plan the scenes yourself, find footage with marketing_reel_media_search (provider PEXELS or PIXABAY; provider JAMENDO with kind AUDIO for music), add what I approve with marketing_add_reel_stock_assets, then write the whole spec and save it with marketing_save_reel_spec. Do not call any Reel Studio AI tool on this path.',
         '4. Tell me what changed and that I can watch and export it in Marketing → Reel Studio, or that you can export it for me as an MP4 (the export_reel steps).',
@@ -641,6 +651,7 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
   },
   ...CAMPAIGN_PROMPTS,
   ...COMPETITOR_PROMPTS,
+  ...LEAD_FUNNEL_PROMPTS,
   ...WEBSITE_EXPERIENCE_PROMPTS,
   ...WORKFLOW_PROMPTS,
   ...AI_LIMIT_PROMPTS,

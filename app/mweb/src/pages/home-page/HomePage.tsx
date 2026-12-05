@@ -10,7 +10,7 @@ import HomeStatusRail from './HomeStatusRail';
 import HomeEmptyState from './HomeEmptyState';
 import HomeNearbySection from './HomeNearbySection';
 import HomeVibeChips from './HomeVibeChips';
-import HostCtaBanner from './HostCtaBanner';
+import HomePromoCards from './HomePromoCards';
 import OngoingPodsRail from './OngoingPodsRail';
 import ClubRecommendationRow from './ClubRecommendationRow';
 import ClubSection from './ClubSection';
@@ -89,8 +89,8 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
 
   // One 16px gutter for the whole page (native's paddingHorizontal: 16); the
   // rails bleed out of it to the screen edges. The top group (search, stories,
-  // tiles, the two feature cards) sits 12px apart; sections 20px apart — the
-  // design standard's grid, the same as native.
+  // tiles) sits 12px apart; sections 20px apart — the design standard's grid,
+  // the same as native. The two feature cards sit right above Previous pods.
   return (
     <Stack
       data-testid="home-screen"
@@ -124,20 +124,13 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
           darkIcons={darkIcons}
         />
       </Box>
-      <HostCtaBanner
-        isHost={isHost}
-        imageUrl={hostImage}
-        onCreatePod={() => navigate('/create-pod')}
-        onBecomeHost={() => navigate('/earn')}
-      />
+      </Stack>
       <HomeNearbySection
-        placeLabel={[zoneName, locations.find((l: { id: string; location_name?: string }) => l.id === locationId)?.location_name].filter(Boolean).join(', ')}
         pods={featuredPods}
         totalCount={totalPods}
         filtered={railsFiltered}
         categoryLabelOf={categoryLabelOf}
       />
-      </Stack>
       <OngoingPodsRail pods={ongoingPods} hostNameOf={hostNameOf} />
       <ClubRecommendationRow clubs={clubs} locations={locations} />
       {clubs.length === 0 ? (
@@ -156,6 +149,11 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         </Stack>
       )}
       <EarnHomeCard onOpen={() => navigate('/earn')} />
+      <HomePromoCards
+        isHost={isHost}
+        hostImageUrl={hostImage}
+        placeLabel={[zoneName, locations.find((l: { id: string; location_name?: string }) => l.id === locationId)?.location_name].filter(Boolean).join(', ')}
+      />
       <PreviousPodsRail pods={previousPods} hostNameOf={hostNameOf} filtered={railsFiltered} />
       <SomethingForYouRail />
       <AdSlot position="HOME_BOTTOM" variant="banner" />

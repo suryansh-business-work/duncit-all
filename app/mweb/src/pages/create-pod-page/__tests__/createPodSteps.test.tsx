@@ -122,8 +122,33 @@ describe('HostCategoryField', () => {
 
     fireEvent.click(tile);
     await waitFor(() => expect(JSON.parse(screen.getByTestId('state').textContent ?? '[]')).toEqual([hostCategoryKeyOf(badminton), '', '', '']));
-    expect(tile).toHaveAttribute('aria-pressed', 'true');
-    expect(chip(cricket)).toHaveAttribute('aria-pressed', 'false');
+    expect(tile).toHaveAttribute('aria-checked', 'true');
+    expect(chip(cricket)).toHaveAttribute('aria-checked', 'false');
+    // The subs are one choice, read out as a radio group.
+    expect(screen.getByRole('radiogroup', { name: fallbackT('mweb.createPod.categoryLabel') })).toContainElement(tile);
+  });
+
+  it("draws the admin's dark icon on the picked chip only, read from the level whose icon the chip shows", () => {
+    const CDN = 'https://cdn.example.com';
+    // Badminton has its own icon; Cricket borrows its parent Sports'.
+    h.slots = {
+      data: { categories: [{ id: 'u1', icon_dark: `${CDN}/badminton-dark.png` }, { id: 'c1', icon_dark: `${CDN}/sports-dark.png` }] },
+      loading: false,
+    };
+    const icons = [{ id: 'u1', icon: `${CDN}/badminton.png` }, { id: 'c1', icon: `${CDN}/sports.png` }];
+    const cricketClubs = [...clubs, club('k1', cricket, 'loc1')];
+    render(
+      <Harness values={{ ...physical, host_category_key: hostCategoryKeyOf(badminton) }}>
+        {(form) => <HostCategoryField form={form} hostCategories={categories} categoryIcons={icons} clubs={cricketClubs} />}
+      </Harness>,
+    );
+    // Picked: its own level's dark icon, on the accent fill.
+    expect(chip(badminton).querySelector('img')).toHaveAttribute('src', `${CDN}/badminton-dark.png`);
+    // Not picked, light mode: the light icon it inherits from Sports.
+    expect(chip(cricket).querySelector('img')).toHaveAttribute('src', `${CDN}/sports.png`);
+    fireEvent.click(chip(cricket));
+    expect(chip(cricket).querySelector('img')).toHaveAttribute('src', `${CDN}/sports-dark.png`);
+    expect(chip(badminton).querySelector('img')).toHaveAttribute('src', `${CDN}/badminton.png`);
   });
 
   it('narrows to the picked Category, and to the picked Super with its first Category', () => {
@@ -159,7 +184,7 @@ describe('HostCategoryField', () => {
       </Harness>
     );
     expect(screen.getByTestId('create-pod-category-group-c2')).toHaveAttribute('aria-pressed', 'true');
-    expect(chip(music)).toHaveAttribute('aria-pressed', 'true');
+    expect(chip(music)).toHaveAttribute('aria-checked', 'true');
   });
 
   it('says the host has no granted categories, and shows the validation message', async () => {

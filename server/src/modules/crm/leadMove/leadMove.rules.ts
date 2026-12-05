@@ -71,6 +71,13 @@ export interface MoveContext extends MoveNoteContext {
   to: CrmLeadEntityType;
   /** Whether the target type's schema has this field. */
   hasPath: (path: string) => boolean;
+  /** Both types' stage names in funnel order (CRM › Leads › Settings › Lead Stages); the built-in lists when left out. */
+  stages?: StageLists;
+}
+
+export interface StageLists {
+  from: readonly string[];
+  to: readonly string[];
 }
 
 export interface MovedLead {
@@ -128,14 +135,16 @@ function equivalentOf(key: string, hasPath: (path: string) => boolean): string |
 
 /**
  * The status the lead keeps: its own when the target type has it, else the
- * nearest earlier stage the target type has (a venue lead has no "Qualified",
- * so a qualified host lead becomes "Contacted"), else the first stage.
+ * nearest earlier stage of its own pipeline that the target type has (a venue
+ * lead has no "Qualified", so a qualified host lead becomes "Contacted"), else
+ * the target's first stage.
  */
-export function statusFor(to: CrmLeadEntityType, status: unknown): string {
-  const allowed = STATUSES[to];
+export function statusFor(to: CrmLeadEntityType, status: unknown, stages?: StageLists): string {
+  const allowed = stages?.to ?? STATUSES[to];
+  const order = stages?.from ?? HOST_LEAD_STATUSES;
   const current = text(status);
   if (allowed.includes(current)) return current;
-  const nearestFirst = HOST_LEAD_STATUSES.slice(0, Math.max(HOST_LEAD_STATUSES.indexOf(current), 0)).reverse();
+  const nearestFirst = order.slice(0, Math.max(order.indexOf(current), 0)).reverse();
   return nearestFirst.find((stage) => allowed.includes(stage)) ?? allowed[0];
 }
 
@@ -186,7 +195,7 @@ export function buildMovedLead(source: Record<string, unknown>, context: MoveCon
     carriedLines.push(`${labelOf(key)}: ${displayOf(key, value, context.names)}`);
   }
 
-  doc.lead_status = statusFor(to, source.lead_status);
+  doc.lead_status = statusFor(to, source.lead_status, context.stages);
   // The lead keeps when and by whom it was first made; the move is stamped as its latest change.
   doc.created_at = source.created_at ?? context.movedAt;
   doc.created_by = source.created_by ?? null;

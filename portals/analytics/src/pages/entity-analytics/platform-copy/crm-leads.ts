@@ -3,6 +3,7 @@ import type { PageCopy } from './types';
 /** CRM Leads. Cities, sources and owners are named by the data; types, stages and bands are named here. */
 export const CRM_LEADS_COPY: PageCopy = {
   kpis: {
+    lead_total: { title: 'analytics.kpi.leadTotal', hint: 'analytics.kpi.leadTotalHint' },
     lead_new: { title: 'analytics.kpi.leadNew', hint: 'analytics.kpi.leadNewHint' },
     lead_open: { title: 'analytics.kpi.leadOpen', hint: 'analytics.kpi.leadOpenHint' },
     lead_won_rate: { title: 'analytics.kpi.leadWonRate', hint: 'analytics.kpi.leadWonRateHint' },
@@ -34,6 +35,7 @@ export const CRM_LEADS_COPY: PageCopy = {
   },
   breakdowns: {
     lead_by_type: 'analytics.breakdown.leadByType',
+    lead_total_by_type: 'analytics.breakdown.leadTotalByType',
     lead_by_status: 'analytics.breakdown.leadByStatus',
     lead_by_source: 'analytics.breakdown.leadBySource',
     lead_by_city: 'analytics.breakdown.leadByCity',
@@ -47,6 +49,14 @@ export const CRM_LEADS_COPY: PageCopy = {
       ECOMM_LEAD: 'analytics.slice.leadEcomm',
       CREATOR_LEAD: 'analytics.slice.leadCreator',
       COMMUNITY_LEAD: 'analytics.slice.leadCommunity',
+    },
+    lead_total_by_type: {
+      VENUE_LEAD: 'analytics.slice.leadVenue',
+      HOST_LEAD: 'analytics.slice.leadHost',
+      ECOMM_LEAD: 'analytics.slice.leadEcomm',
+      CREATOR_LEAD: 'analytics.slice.leadCreator',
+      COMMUNITY_LEAD: 'analytics.slice.leadCommunity',
+      WHATSAPP_LEAD: 'analytics.slice.leadWhatsapp',
     },
     lead_by_status: {
       New: 'analytics.slice.leadStageNew',

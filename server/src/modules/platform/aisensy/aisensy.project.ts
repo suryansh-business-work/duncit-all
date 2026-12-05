@@ -1,5 +1,9 @@
 import { GraphQLError } from 'graphql';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import { AISENSY_PROJECT_ID_RE, aisensyCredentials } from './aisensy.accounts';
+import { recordApiCall, type AisensyApiCall } from './aisensy.logs.service';
+import { projectIds, projectOperation } from './aisensy.logs.ops';
+import { describeFetchError } from './aisensy.transport';
 
 /**
  * AiSensy Project API — the READ side of AiSensy.
@@ -30,34 +34,33 @@ interface ProjectConfig {
   baseUrl: string;
 }
 
+/** Which AiSensy number a Project API call is for; absent or `default` is the Tech-portal number. */
+export type AisensyAccountKey = string | null | undefined;
+
 const trimmed = (v: unknown) => String(v ?? '').trim();
 
-/** The project credentials, or null when the Tech portal has not set them. */
-export async function projectConfig(): Promise<ProjectConfig | null> {
-  const [projectId, key, baseUrl] = await Promise.all([
-    getRuntimeEnvValue('AISENSY_PROJECT_ID'),
-    getRuntimeEnvValue('AISENSY_PROJECT_API_KEY'),
+/** One number's project credentials, or null when they are not set. The host is shared by every number. */
+export async function projectConfig(account?: AisensyAccountKey): Promise<ProjectConfig | null> {
+  const [credentials, baseUrl] = await Promise.all([
+    aisensyCredentials(account),
     getRuntimeEnvValue('AISENSY_PROJECT_API_BASE_URL'),
   ]);
-  if (!trimmed(projectId) || !trimmed(key)) return null;
+  if (!credentials.projectId || !credentials.projectKey) return null;
   return {
-    projectId: trimmed(projectId),
-    key: trimmed(key),
+    projectId: credentials.projectId,
+    key: credentials.projectKey,
     baseUrl: (trimmed(baseUrl) || DEFAULT_BASE_URL).replace(/\/$/, ''),
   };
 }
 
-export async function isProjectApiConfigured(): Promise<boolean> {
-  return (await projectConfig()) !== null;
+export async function isProjectApiConfigured(account?: AisensyAccountKey): Promise<boolean> {
+  return (await projectConfig(account)) !== null;
 }
 
 const notConfigured = () =>
   new GraphQLError('Add the AiSensy Project ID and Project API Key in the Tech portal', {
     extensions: { code: 'BAD_REQUEST' },
   });
-
-/** AiSensy project ids are Mongo-style 24-hex — the dashboard URL's id, never the name. */
-const PROJECT_ID_RE = /^[\da-f]{24}$/i;
 
 const badProjectId = () =>
   new GraphQLError(
@@ -68,15 +71,63 @@ const badProjectId = () =>
 /** Longer than any answer takes; a hung read must not hold up whatever waits on it. */
 const TIMEOUT_MS = 30_000;
 
+interface ProjectCall {
+  method: string;
+  path: string;
+  postBody?: Record<string, unknown>;
+  account?: AisensyAccountKey;
+}
+
+/** The answer as text, or null when it is not JSON (the log then keeps the text itself). */
+const jsonOrNull = (body: string): unknown => {
+  try {
+    return JSON.parse(body);
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * One Project API round trip, recorded in `aisensy_api_logs` whatever its
+ * outcome: an answer of any status, or a request that never got one. The
+ * record is written after the fact and cannot fail the call.
+ */
+async function loggedFetch(url: string, init: RequestInit, call: ProjectCall): Promise<{ res: Response; body: string }> {
+  const operation = projectOperation(call.method, call.path);
+  const startedAt = Date.now();
+  const logCall = (outcome: Pick<AisensyApiCall, 'ok' | 'status_code' | 'error' | 'response'>, answer: unknown) =>
+    recordApiCall({
+      operation,
+      method: call.method,
+      url,
+      duration_ms: Date.now() - startedAt,
+      request: call.postBody,
+      account: call.account,
+      ...projectIds(operation, call.path, call.postBody, answer),
+      ...outcome,
+    });
+  try {
+    const res = await fetch(url, init);
+    const body = await res.text();
+    logCall({ ok: res.ok, status_code: res.status, error: res.ok ? '' : `HTTP ${res.status}`, response: body }, jsonOrNull(body));
+    return { res, body };
+  } catch (error) {
+    logCall({ ok: false, status_code: null, error: describeFetchError(error) }, null);
+    throw error;
+  }
+}
+
 export async function projectRequest(
   path: string,
   postBody?: Record<string, unknown>,
   /** Only for verbs that carry no body — DELETE. A body always means POST. */
-  bodylessMethod?: 'DELETE'
+  bodylessMethod?: 'DELETE',
+  /** The number to call as; absent is the Tech-portal number. */
+  account?: AisensyAccountKey
 ): Promise<unknown> {
-  const config = await projectConfig();
+  const config = await projectConfig(account);
   if (!config) throw notConfigured();
-  if (!PROJECT_ID_RE.test(config.projectId)) throw badProjectId();
+  if (!AISENSY_PROJECT_ID_RE.test(config.projectId)) throw badProjectId();
   // The project itself is the bare address: a trailing slash there is a 404.
   const project = `${config.baseUrl}/project-apis/v1/project/${config.projectId}`;
   const url = path ? `${project}/${path}` : project;
@@ -91,12 +142,11 @@ export async function projectRequest(
     headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(postBody);
   }
-  const res = await fetch(url, init);
-  const body = await res.text();
+  const method = init.method ?? 'GET';
+  const { res, body } = await loggedFetch(url, init, { method, path, postBody, account });
   if (!res.ok) {
     // The URL is in the message on purpose: a 404 here means the path, not the
     // credentials, and the reader needs to see which path was asked for.
-    const method = init.method ?? 'GET';
     throw new GraphQLError(`AiSensy Project API: ${method} ${url} → HTTP ${res.status} ${body.slice(0, 200)}`, {
       extensions: { code: 'BAD_GATEWAY' },
     });
@@ -200,6 +250,10 @@ export interface AisensyTemplate {
   buttons: string[];
   /** The interactive buttons in full — the only place a dynamic link shows up. */
   cta_buttons: AisensyTemplateButton[];
+  /** Meta's reason for a REJECTED template, as AiSensy relays it. Empty otherwise. */
+  rejected_reason: string;
+  /** Meta's quality rating for the template (GREEN / YELLOW / RED / UNKNOWN), when AiSensy relays it. */
+  quality: string;
 }
 
 const str = (row: Record<string, any>, ...keys: string[]) => {
@@ -334,23 +388,62 @@ function ctaButtons(row: Record<string, any>): AisensyTemplateButton[] {
  * templates against a 100 ceiling, so this stops silently truncating the moment
  * the missing scenarios get their campaigns.
  */
-async function listAll(
-  page: (skip: number) => Promise<unknown>,
-  keyOf: (row: Record<string, any>) => string
-): Promise<Record<string, any>[]> {
-  const rows: Record<string, any>[] = [];
+/** Where the next page starts: AiSensy's own cursor when it gave one, else an offset. */
+export interface PageCursor {
+  skip: number;
+  /** 1-based page number for the same offset — sent beside `skip` for an endpoint that reads that instead. */
+  page: number;
+  after: string;
+}
+
+/** Every row a walk could read, and whether AiSensy stopped it short. */
+export interface ListResult {
+  rows: Record<string, unknown>[];
+  /**
+   * True when a full page came back holding nothing new and no cursor: the
+   * endpoint ignored every way of asking for the next page, so rows past the
+   * first page exist but cannot be read. Said out loud rather than returned as
+   * a silently short list.
+   */
+  truncated: boolean;
+}
+
+/** AiSensy's cursor for the next page, when its answer carries one (`paging.cursors.after`). */
+export function nextCursorOf(payload: unknown): string {
+  const paging = (payload as { paging?: { cursors?: { after?: unknown }; next?: unknown } } | null)?.paging;
+  const after = paging?.cursors?.after;
+  return typeof after === 'string' ? after.trim() : '';
+}
+
+export async function listAllDetailed(
+  page: (cursor: PageCursor) => Promise<unknown>,
+  keyOf: (row: Record<string, unknown>) => string
+): Promise<ListResult> {
+  const rows: Record<string, unknown>[] = [];
   const seen = new Set<string>();
+  let after = '';
   for (let index = 0; index < MAX_PAGES; index += 1) {
-    // Sequential on purpose: the next skip is only worth asking for once this
-    // page came back short-or-not, and AiSensy rate-limits the project API.
+    // Sequential on purpose: the next page is only worth asking for once this
+    // one came back full, and AiSensy rate-limits the project API.
     // eslint-disable-next-line no-await-in-loop
-    const batch = toArray(await page(index * PAGE_SIZE));
+    const payload = await page({ skip: rows.length, page: index + 1, after });
+    const batch = toArray(payload);
     const fresh = batch.filter((row) => !seen.has(keyOf(row)));
     for (const row of fresh) seen.add(keyOf(row));
     rows.push(...fresh);
-    if (batch.length < PAGE_SIZE || fresh.length === 0) break;
+    const next = nextCursorOf(payload);
+    if (batch.length < PAGE_SIZE) return { rows, truncated: false };
+    if (fresh.length === 0) return { rows, truncated: !next || next === after };
+    after = next && next !== after ? next : '';
   }
-  return rows;
+  return { rows, truncated: true };
+}
+
+async function listAll(
+  page: (cursor: PageCursor) => Promise<unknown>,
+  keyOf: (row: Record<string, any>) => string,
+): Promise<Record<string, any>[]> {
+  return (await listAllDetailed(page, keyOf)).rows;
 }
 
 const PLACEHOLDER = /\{\{\d+\}\}/;
@@ -477,9 +570,9 @@ function paramCount(body: string): number {
 }
 
 /** The project's campaigns, as AiSensy has them right now. */
-export async function listCampaigns(): Promise<AisensyCampaign[]> {
+export async function listCampaigns(account?: AisensyAccountKey): Promise<AisensyCampaign[]> {
   const rows = await listAll(
-    (skip) => projectRequest(CAMPAIGNS_PATH, { skip, limit: PAGE_SIZE, campaignType: 'ALL' }),
+    ({ skip }) => projectRequest(CAMPAIGNS_PATH, { skip, limit: PAGE_SIZE, campaignType: 'ALL' }, undefined, account),
     (row) => str(row, '_id', 'id') || str(row, 'name', 'campaignName')
   );
   return rows.map((row) => ({
@@ -494,41 +587,57 @@ export async function listCampaigns(): Promise<AisensyCampaign[]> {
   }));
 }
 
-/** The project's WhatsApp message templates. */
-export async function listTemplates(): Promise<AisensyTemplate[]> {
-  const rows = await listAll(
-    (skip) => projectRequest(`${TEMPLATES_PATH}?limit=${PAGE_SIZE}&skip=${skip}`),
+/** One page of templates: `skip` and `page` for an offset, `after` when AiSensy handed over a cursor. */
+export function templatesPagePath(cursor: PageCursor): string {
+  const params = new URLSearchParams({ limit: String(PAGE_SIZE), skip: String(cursor.skip), page: String(cursor.page) });
+  if (cursor.after) params.set('after', cursor.after);
+  return `${TEMPLATES_PATH}?${params.toString()}`;
+}
+
+/** Every template AiSensy would hand over, and whether it stopped short (see {@link ListResult}). */
+export async function listTemplatesDetailed(account?: AisensyAccountKey): Promise<{ templates: AisensyTemplate[]; truncated: boolean }> {
+  const { rows, truncated } = await listAllDetailed(
+    (cursor) => projectRequest(templatesPagePath(cursor), undefined, undefined, account),
     // The same template exists once per language, so the name alone is not a row.
     (row) =>
       str(row, '_id', 'id') ||
       `${str(row, 'name', 'templateName', 'elementName')}:${str(row, 'language', 'languageCode', 'language_code')}`
   );
-  return rows.map((row) => {
-    const body = bodyText(row);
-    // The body's own {{n}} wins over AiSensy's declared `total_parameters`:
-    // that number counts the parameters in its `text`, and its `text` embeds
-    // the buttons — so on a template whose link carries a {{n}} the declared
-    // number is one more than `templateParams` may hold. The declared number is
-    // the fallback for a row whose body could not be read.
-    const declared = Number(row.total_parameters);
-    const fromBody = paramCount(body);
-    const declaredCount = Number.isInteger(declared) && declared > 0 ? declared : 0;
-    const header = headerOf(row);
-    const cta_buttons = ctaButtons(row);
-    const quickReplies = arrayOf(row.quick_replies).map(trimmed).filter(Boolean);
-    return {
-      id: str(row, '_id', 'id'),
-      name: str(row, 'name', 'templateName', 'elementName'),
-      status: str(row, 'status'),
-      category: str(row, 'category'),
-      language: str(row, 'language', 'languageCode', 'language_code'),
-      body,
-      param_count: fromBody > 0 ? fromBody : declaredCount,
-      ...header,
-      needs_media: needsMedia(header.header_format),
-      footer: trimmed(componentOf(row, 'FOOTER')?.text) || trimmed(row.footerText),
-      buttons: [...cta_buttons.map((button) => button.text), ...quickReplies].filter(Boolean),
-      cta_buttons,
-    };
-  });
+  return { templates: rows.map(toTemplate), truncated };
+}
+
+/** The project's WhatsApp message templates. */
+export async function listTemplates(account?: AisensyAccountKey): Promise<AisensyTemplate[]> {
+  return (await listTemplatesDetailed(account)).templates;
+}
+
+function toTemplate(row: Record<string, any>): AisensyTemplate {
+  const body = bodyText(row);
+  // The body's own {{n}} wins over AiSensy's declared `total_parameters`:
+  // that number counts the parameters in its `text`, and its `text` embeds
+  // the buttons — so on a template whose link carries a {{n}} the declared
+  // number is one more than `templateParams` may hold. The declared number is
+  // the fallback for a row whose body could not be read.
+  const declared = Number(row.total_parameters);
+  const fromBody = paramCount(body);
+  const declaredCount = Number.isInteger(declared) && declared > 0 ? declared : 0;
+  const header = headerOf(row);
+  const cta_buttons = ctaButtons(row);
+  const quickReplies = arrayOf(row.quick_replies).map(trimmed).filter(Boolean);
+  return {
+    id: str(row, '_id', 'id'),
+    name: str(row, 'name', 'templateName', 'elementName'),
+    status: str(row, 'status'),
+    category: str(row, 'category'),
+    language: str(row, 'language', 'languageCode', 'language_code'),
+    body,
+    param_count: fromBody > 0 ? fromBody : declaredCount,
+    ...header,
+    needs_media: needsMedia(header.header_format),
+    footer: trimmed(componentOf(row, 'FOOTER')?.text) || trimmed(row.footerText),
+    buttons: [...cta_buttons.map((button) => button.text), ...quickReplies].filter(Boolean),
+    cta_buttons,
+    rejected_reason: str(row, 'rejected_reason', 'rejectedReason', 'rejection_reason'),
+    quality: str(row, 'quality_score', 'qualityScore', 'quality_rating', 'quality'),
+  };
 }

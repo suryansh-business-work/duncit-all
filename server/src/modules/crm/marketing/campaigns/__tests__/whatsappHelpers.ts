@@ -32,6 +32,8 @@ export const aisensyTemplate = (over: Partial<AisensyTemplate> = {}): AisensyTem
   footer: '',
   buttons: [],
   cta_buttons: [],
+  rejected_reason: '',
+  quality: '',
   ...over,
 });
 

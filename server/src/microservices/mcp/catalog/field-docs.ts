@@ -7,6 +7,8 @@ import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
 import { CAMPAIGN_DOCS } from './docs/campaigns.docs';
 import { COMMISSION_OFFER_DOCS } from './docs/commission-offers.docs';
 import { COMPETITOR_DOCS } from './docs/competitors.docs';
+import { CRM_LEAD_FUNNEL_DOCS } from './docs/crm-lead-funnel.docs';
+import { CRM_LEADS_DASHBOARD_DOCS } from './docs/crm-leads-dashboard.docs';
 import { HOST_MONEY_DOCS } from './docs/host-money.docs';
 import { MARKETING_ALERT_DOCS } from './docs/marketing-alerts.docs';
 import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
@@ -21,6 +23,12 @@ import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
 import { WORKFLOW_DOCS } from './docs/workflows.docs';
 import { VIDEO_GEN_DOCS } from './docs/video-gen.docs';
 import { WEBSITE_EXPERIENCE_DOCS } from './docs/website-experience.docs';
+import { STORE_ADMIN_DOCS } from './docs/store.docs';
+import { INVENTORY_DOCS } from './docs/inventory.docs';
+import { POD_WRITE_DOCS } from './docs/pods-writes.docs';
+import { PARTNER_ONBOARDING_DOCS } from './docs/partners-onboarding.docs';
+import { ACCESS_FINANCE_HR_DOCS } from './docs/access-finance-hr.docs';
+import { WHATSAPP_BOT_DOCS } from './docs/whatsapp-bots.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -66,6 +74,8 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...CAMPAIGN_SOCIAL_DOCS,
     ...COMMISSION_OFFER_DOCS,
     ...COMPETITOR_DOCS,
+    ...CRM_LEAD_FUNNEL_DOCS,
+    ...CRM_LEADS_DASHBOARD_DOCS,
     ...HOST_MONEY_DOCS,
     ...MARKETING_ALERT_DOCS,
     ...MOBILE_APP_DOCS,
@@ -81,6 +91,12 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...CLICKSTREAM_DOCS,
     ...VIDEO_GEN_DOCS,
     ...WEBSITE_EXPERIENCE_DOCS,
+    ...STORE_ADMIN_DOCS,
+    ...INVENTORY_DOCS,
+    ...POD_WRITE_DOCS,
+    ...PARTNER_ONBOARDING_DOCS,
+    ...ACCESS_FINANCE_HR_DOCS,
+    ...WHATSAPP_BOT_DOCS,
   })
 );
 

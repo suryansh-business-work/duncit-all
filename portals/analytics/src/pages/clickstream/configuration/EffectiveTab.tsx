@@ -7,6 +7,7 @@ import { asShare } from '../common/format';
 import { CLICKSTREAM_PLATFORMS } from '../common/labels';
 import QueryState from '../common/QueryState';
 import { CLICKSTREAM_EFFECTIVE_CONFIG } from './queries';
+import { switchName } from './switch-names';
 
 /** Effective Config: what one platform, version, segment or person would collect right now, every rule applied. */
 export default function EffectiveTab() {
@@ -49,7 +50,7 @@ export default function EffectiveTab() {
             <SectionCard title={t('analytics.clickstream.effective.switches')}>
               <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
                 {effective.switches.map((one) => (
-                  <Chip key={one.key} size="small" color={one.enabled ? 'success' : 'default'} variant={one.enabled ? 'filled' : 'outlined'} label={`${one.key} · ${one.source}`} />
+                  <Chip key={one.key} size="small" color={one.enabled ? 'success' : 'default'} variant={one.enabled ? 'filled' : 'outlined'} label={`${switchName(t, one.key)} · ${one.source}`} />
                 ))}
               </Stack>
             </SectionCard>

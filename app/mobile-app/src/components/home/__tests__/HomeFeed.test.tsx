@@ -114,6 +114,15 @@ describe('HomeFeed', () => {
       previousPods: [{ ...pod, id: 'old', pod_id: 'pod-old', pod_title: 'Old Jam' }],
     });
     renderWithProviders(<HomeFeed />);
+    // The two feature cards sit right above Previous pods, below the club rails.
+    const order = screen
+      .getAllByTestId(/^(club-section-cl-1-header-title|home-promo-cards|previous-pods-see-all)$/)
+      .map((node) => node.props.testID);
+    expect(order).toEqual([
+      'club-section-cl-1-header-title',
+      'home-promo-cards',
+      'previous-pods-see-all',
+    ]);
     fireEvent.press(screen.getByTestId('previous-pods-see-all'));
     expect(mockNavigate).toHaveBeenCalledWith('PreviousPods', undefined);
     fireEvent.press(screen.getByTestId('pod-card-pod-old'));
@@ -154,7 +163,7 @@ describe('HomeFeed', () => {
     expect(mockNavigate).toHaveBeenCalledWith('CreatePod');
   });
 
-  it('puts the host card under the category tiles: Create Pod for a host, Earn for everyone else', () => {
+  it('the host card opens Create Pod for a host, Earn for everyone else', () => {
     mockRoles = ['HOST'];
     const { unmount } = renderWithProviders(<HomeFeed />);
     fireEvent.press(screen.getByTestId('host-cta-button'));

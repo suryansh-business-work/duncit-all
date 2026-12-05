@@ -1,15 +1,17 @@
 import { useId } from 'react';
-import { Box, Chip, Drawer, Link, Stack, Tooltip, Typography } from '@mui/material';
+import { Chip, Drawer, Link, Stack, Tooltip, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import DriveFileMoveOutlinedIcon from '@mui/icons-material/DriveFileMoveOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
 import { formatBytes } from '@duncit/media-picker';
 import { InfoRow, StatusChip } from '@duncit/ui';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
-import { KIND_COLOR, KIND_LABEL, SOURCE_LABEL } from './copy';
+import AssetPreview from './AssetPreview';
+import { KIND_COLOR, KIND_LABEL, SOURCE_LABEL, STORE_LABEL, isImageKind } from './copy';
 import CopyLinkButton from './CopyLinkButton';
 import { DELETE_MEDIA_ASSET, type MediaAsset } from './queries';
 import { useConfirmedDelete, type DeleteCopy } from './useConfirmedDelete';
@@ -27,12 +29,13 @@ interface Props {
   canEdit: boolean;
   onClose: () => void;
   onEdit: (asset: MediaAsset) => void;
+  onMove: (asset: MediaAsset) => void;
   /** The image was removed — the table re-reads its page. */
   onDeleted: () => void;
 }
 
 /** One image, large: what it is, where it came from, and the actions on it. */
-export default function MediaDrawer({ asset, canEdit, onClose, onEdit, onDeleted }: Readonly<Props>) {
+export default function MediaDrawer({ asset, canEdit, onClose, onEdit, onMove, onDeleted }: Readonly<Props>) {
   const { t } = useTranslation();
   const titleId = useId();
   const { formatDateTime } = useDateFormat({ timeZoneAware: true });
@@ -56,20 +59,16 @@ export default function MediaDrawer({ asset, canEdit, onClose, onEdit, onDeleted
               </DuncitIconButton>
             </Tooltip>
           </Stack>
-          <Box
-            component="img"
-            src={asset.url}
-            alt={t('marketing.mediaLibrary.previewAlt', { vars: { name: asset.name } })}
-            sx={{ width: '100%', maxHeight: 360, objectFit: 'contain', borderRadius: 1, bgcolor: 'action.hover' }}
-          />
+          <AssetPreview asset={asset} />
           <InfoRow
-            label={t('marketing.mediaLibrary.colDimensions')}
+            label={t('marketing.mediaLibrary.details')}
             value={[
-              t('marketing.mediaLibrary.dimensions', { vars: { width: String(asset.width), height: String(asset.height) } }),
+              ...(isImageKind(asset.kind) ? [t('marketing.mediaLibrary.dimensions', { vars: { width: String(asset.width), height: String(asset.height) } })] : []),
               formatBytes(asset.size_bytes),
               asset.mime,
             ].join(' · ')}
           />
+          <InfoRow label={t('marketing.mediaLibrary.colStore')} value={t(STORE_LABEL[asset.storage])} />
           {asset.tags.length > 0 && (
             <InfoRow
               label={t('marketing.mediaLibrary.tags')}
@@ -105,13 +104,16 @@ export default function MediaDrawer({ asset, canEdit, onClose, onEdit, onDeleted
           <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
             <Link href={asset.url} target="_blank" rel="noopener noreferrer" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
               <OpenInNewIcon fontSize="small" aria-hidden />
-              {t('marketing.mediaLibrary.openOriginal')}
+              {t('marketing.mediaLibrary.openFile')}
             </Link>
             <CopyLinkButton url={asset.url} />
             {canEdit && (
               <>
                 <DuncitButton variant="outlined" startIcon={<EditIcon />} onClick={() => onEdit(asset)} data-testid="media-edit">
                   {t('marketing.mediaLibrary.edit')}
+                </DuncitButton>
+                <DuncitButton variant="outlined" startIcon={<DriveFileMoveOutlinedIcon />} onClick={() => onMove(asset)} data-testid="media-move">
+                  {t('marketing.mediaLibrary.move')}
                 </DuncitButton>
                 <DuncitButton
                   variant="outlined"

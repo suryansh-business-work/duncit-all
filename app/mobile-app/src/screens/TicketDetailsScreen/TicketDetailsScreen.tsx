@@ -66,12 +66,12 @@ export function TicketDetailsScreen() {
   };
 
   const resolved = ticket?.status === 'RESOLVED' || ticket?.status === 'CLOSED';
-  const reopenable = resolved && canReopen(ticket?.reopen_deadline);
+  const reopenable = a.reopenOn && resolved && canReopen(ticket?.reopen_deadline);
   const reopenDeadlineLabel = ticket?.reopen_deadline ? formatDateTime(ticket.reopen_deadline) : '';
   const canResolve = ticket?.status === 'OPEN' || ticket?.status === 'PENDING';
 
   // Auto-open feedback once resolved/closed and not yet rated (B8).
-  const needsFeedback = !!resolved && ticket?.rating == null;
+  const needsFeedback = a.ratingOn && !!resolved && ticket?.rating == null;
   const openFeedback = a.feedback.setOpen;
   useEffect(() => {
     if (needsFeedback) openFeedback(true);
@@ -137,7 +137,7 @@ export function TicketDetailsScreen() {
         ) : null}
         <TicketReopenFooter
           reopenable={!!reopenable}
-          expired={!!resolved && !reopenable}
+          expired={a.reopenOn && !!resolved && !reopenable}
           deadlineLabel={reopenDeadlineLabel}
           onReopen={() => {
             a.reopen.setError('');

@@ -126,7 +126,7 @@ export function summaryWidgets(d: OverviewDashboard, t: Translate): DashboardWid
       hint: t('ai.overview.kpiRunsHint', {
         vars: { failed: automation.failed, active: automation.active_flows, total: automation.total_flows },
       }),
-      to: '/automation/whatsapp',
+      to: '/automation/email',
     },
   ];
   return tiles.map((tile, index) => tileWidget(tile, { x: index * 4, y: 2, w: 4, h: 2 }));

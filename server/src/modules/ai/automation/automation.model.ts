@@ -17,6 +17,20 @@ import mongoose, { Schema, type Document, type Types } from 'mongoose';
 export const AUTOMATION_CHANNELS = ['WHATSAPP', 'EMAIL'] as const;
 export type AutomationChannel = (typeof AUTOMATION_CHANNELS)[number];
 
+/**
+ * Which WhatsApp provider a bot answers through. AISENSY sends approved templates
+ * (and session text) from an AiSensy project; OPENWA sends free messages from a
+ * number linked by QR. A flow saved before providers existed has no value and is
+ * read as AISENSY, which is what it always was.
+ */
+export const WHATSAPP_PROVIDERS = ['AISENSY', 'OPENWA'] as const;
+export type WhatsappProvider = (typeof WHATSAPP_PROVIDERS)[number];
+export const DEFAULT_PROVIDER: WhatsappProvider = 'AISENSY';
+
+/** How long a person writing in a chat keeps an OpenWA bot quiet there, by default. */
+export const DEFAULT_TAKEOVER_HOURS = 4;
+export const MAX_TAKEOVER_HOURS = 168;
+
 export const FLOW_STATUSES = ['DRAFT', 'ACTIVE', 'PAUSED'] as const;
 export type AutomationFlowStatus = (typeof FLOW_STATUSES)[number];
 
@@ -96,6 +110,19 @@ export interface AutomationFlowFields {
   name: string;
   description: string;
   channel: AutomationChannel;
+  /** WhatsApp only; absent on a flow saved before providers existed (read as AISENSY). */
+  provider?: WhatsappProvider;
+  /**
+   * The numbers the bot answers on: WaConnection keys for OPENWA, AiSensy account
+   * keys for AISENSY. Empty on an AiSensy bot means the main number, as before.
+   */
+  numbers?: string[];
+  /** While true, an ACTIVE bot answers only the test numbers. */
+  test_mode?: boolean;
+  /** Country code + digits. */
+  test_numbers?: string[];
+  /** OpenWA: hours a person's own message in a chat keeps the bot quiet there; 0 never. */
+  takeover_hours?: number;
   status: AutomationFlowStatus;
   nodes: AutomationNode[];
   edges: AutomationEdge[];
@@ -112,6 +139,9 @@ export interface AutomationRunFields {
   flow_id: Types.ObjectId;
   flow_name: string;
   channel: AutomationChannel;
+  /** WhatsApp only: the provider and number the run talks through. */
+  provider?: WhatsappProvider;
+  account_key?: string;
   mode: AutomationRunMode;
   /** TEST only: sends and webhooks act for real instead of previewing. */
   deliver: boolean;
@@ -164,6 +194,11 @@ const flowSchema = new Schema<IAutomationFlow>(
     name: { type: String, required: true, trim: true, maxlength: 80 },
     description: { type: String, default: '', trim: true, maxlength: 300 },
     channel: { type: String, enum: AUTOMATION_CHANNELS, required: true, index: true },
+    provider: { type: String, enum: WHATSAPP_PROVIDERS, default: DEFAULT_PROVIDER },
+    numbers: { type: [String], default: [] },
+    test_mode: { type: Boolean, default: false },
+    test_numbers: { type: [String], default: [] },
+    takeover_hours: { type: Number, default: DEFAULT_TAKEOVER_HOURS, min: 0, max: MAX_TAKEOVER_HOURS },
     status: { type: String, enum: FLOW_STATUSES, default: 'DRAFT', index: true },
     nodes: { type: [nodeSchema], default: [] },
     edges: { type: [edgeSchema], default: [] },
@@ -217,6 +252,8 @@ const runSchema = new Schema<IAutomationRun>(
     flow_id: { type: Schema.Types.ObjectId, ref: 'AutomationFlow', required: true, index: true },
     flow_name: { type: String, default: '' },
     channel: { type: String, enum: AUTOMATION_CHANNELS, required: true },
+    provider: { type: String, enum: WHATSAPP_PROVIDERS, default: DEFAULT_PROVIDER },
+    account_key: { type: String, default: '' },
     mode: { type: String, enum: RUN_MODES, required: true, index: true },
     deliver: { type: Boolean, default: false },
     status: { type: String, enum: RUN_STATUSES, default: 'RUNNING', index: true },
@@ -240,6 +277,11 @@ const runSchema = new Schema<IAutomationRun>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }, collection: 'automation_runs' }
 );
+
+// An incoming message looks for the run waiting on this person at this number.
+runSchema.index({ contact_key: 1, account_key: 1, status: 1, updated_at: -1 });
+// The sessions page lists a provider's runs newest first.
+runSchema.index({ provider: 1, created_at: -1 });
 
 // Test runs are scaffolding: gone after a month so the collection stays the
 // size of what actually happened to real contacts.

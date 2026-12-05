@@ -2,7 +2,10 @@ import { useNavigate } from 'react-router';
 import { Box, CardActionArea, Paper, Stack, Typography } from '@mui/material';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 import SupportShell from './SupportShell';
+import SupportFeatureOff from './SupportFeatureOff';
+import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
 
@@ -15,6 +18,15 @@ import { SURFACE_SX } from '../../theme';
 export default function LiveTicketsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const liveChatOn = useFeatureFlag(SUPPORT_FLAGS.LIVE_CHAT, true);
+
+  if (!liveChatOn) {
+    return (
+      <SupportShell title={t('mweb.common.chatWithUs')} backTo="/support">
+        <SupportFeatureOff />
+      </SupportShell>
+    );
+  }
 
   return (
     <SupportShell title={t('mweb.common.chatWithUs')} backTo="/support">

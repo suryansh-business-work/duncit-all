@@ -10,6 +10,7 @@ import { mayUseChannel } from '../pages/campaigns/channels';
 import { SOCIAL_CAMPAIGN_DELETED, type SocialCampaignDeleted } from '../pages/campaigns/social/queries';
 import { SOCIAL_CHAT_NAV, type SocialChatNavChannel } from '../pages/direct-messages/queries';
 import AlertBell from './alerts/AlertBell';
+import { useNavMenuHandlers } from './useNavMenuHandlers';
 
 /** How often the sidebar reads which chats can be opened, what waits in them, and which posts were taken down. */
 const NAV_POLL_MS = 60_000;
@@ -37,7 +38,9 @@ export default function AppShell({ children }: Readonly<{ children: ReactNode }>
   });
   const channels = data?.socialChatChannels;
   const deleted = campaigns?.socialCampaignDeletedPosts;
-  const nav = useMemo(() => buildNav(roles ?? [], channels, deleted), [roles, channels, deleted]);
+  // What the counts' three-dot menus do: mark a network's chats read, or its deleted posts seen.
+  const handlers = useNavMenuHandlers();
+  const nav = useMemo(() => buildNav(roles ?? [], channels, deleted, handlers), [roles, channels, deleted, handlers]);
 
   return (
     <PortalAppShell config={appConfig} nav={nav} clearToken={clearToken} hasAppAccess={hasAppAccess} profileTo="/profile" headerActions={user ? <AlertBell /> : undefined}>

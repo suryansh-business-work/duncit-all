@@ -136,3 +136,21 @@ export const blankForm: FormState = {
   gift_card_image_front: '',
   gift_card_image_back: '',
 };
+
+/** Only what the icon contrast check needs: the colour themes offered and the tile colours set on the server. */
+export const ICON_CONTRAST_BRANDING = gql`
+  query IconContrastBranding {
+    branding {
+      theme_token_source
+      theme_tokens_light {
+        surface
+        primary
+      }
+      theme_tokens_dark {
+        surface
+        primary
+      }
+      enabled_color_themes
+    }
+  }
+`;

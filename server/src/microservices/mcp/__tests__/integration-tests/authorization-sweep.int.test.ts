@@ -12,7 +12,7 @@ import {
 import type { AuthUser, GraphQLContext } from '@context';
 import { resolvers, typeDefs, typeDefsByModule } from '@modules';
 import { NO_CONSENT } from '@utils/consent';
-import { enableProducts } from '@test/feature-flags';
+import { enableProducts, enableSupport } from '@test/feature-flags';
 import { buildGraphQLTools } from '../../catalog/build';
 import { reachableCategories } from '../../catalog/visibility';
 import type { GraphQLTool } from '../../tools/tool.types';
@@ -48,19 +48,19 @@ const PET_STORE_SHOPPER = [
   'storeClearCart',
   'storeCreateSupportTicket',
   'storePlaceOrder',
-  'storeRecordView',
   'storeRequestReturn',
   'storeSetCartQty',
   'storeSubscribeStockAlert',
   'storeToggleWishlist',
-  'storeVerifyPayment',
 ];
+// storeVerifyPayment, verifyVenueFoodOrderPayment and storeRecordView never become tools
+// (catalog/denylist.ts): a payment signature and a product view belong to the shopper's own page.
 const CAPTCHA_FORMS = ['submitContactForm', 'submitFaqQuestion', 'submitGrievance', 'submitStatusReport', 'subscribeNewsletter'];
 // recordActivePing, recordAppEvents and recordAppEvent are the apps' own calls and never become
 // tools (catalog/denylist.ts): an agent is nobody's app, so its events would be made up.
 // Nor do member checkout and payment-failure reports (PAYMENT_SHEET_REASON): the app keeps them for the person.
 const ANALYTICS_PINGS = ['recordShortLinkJourney'];
-const TABLE_FOOD_ORDERING = ['placeVenueFoodOrder', 'verifyVenueFoodOrderPayment', 'submitVenueFoodFeedback', 'venueFoodFeedbackUploadPass'];
+const TABLE_FOOD_ORDERING = ['placeVenueFoodOrder', 'submitVenueFoodFeedback', 'venueFoodFeedbackUploadPass'];
 
 /**
  * Public by design: a person who is not signed in uses these. Each answer in
@@ -280,6 +280,8 @@ beforeAll(async () => {
   // Partner-brand and shop mutations are refused wholesale while the product
   // flag is off — switched on, so their own permission checks are what answer.
   await enableProducts();
+  // Support's micro flags are seeded on; a wiped database has no row, which reads as off.
+  await enableSupport();
   apollo = new ApolloServer<GraphQLContext>({ typeDefs, resolvers });
   await apollo.start();
   anonymous = [];

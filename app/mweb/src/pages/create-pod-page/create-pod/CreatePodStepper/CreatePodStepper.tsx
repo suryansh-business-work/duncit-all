@@ -1,24 +1,15 @@
 import { useState } from 'react';
 
 import { Alert, Box, Stack } from '@mui/material';
-import { CREATE_POD_STEP_COUNT, CREATE_POD_WHERE_STEP, clampCreatePodStep, createPodSendsOffer } from '@duncit/utils';
-import {
-  MODERATION_FIELD_MAP,
-  STEP_TITLE_KEYS,
-  stepTitleKey,
-  stepSubtitleKey,
-  buildCreatePodInput,
-  buildModerationInput,
-  serializeDraft,
-  stepFieldsFor,
-  stepForField,
-} from '../create-pod.form';
+import { CREATE_POD_MONEY_STEP, CREATE_POD_WHERE_STEP, createPodSendsOffer, clampCreatePodStep } from '@duncit/utils';
+import { STEP_TITLE_KEYS, stepTitleKey, stepSubtitleKey, buildCreatePodInput, buildModerationInput, serializeDraft } from '../create-pod.form';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import AiMonitorBackdrop from '../AiMonitorBackdrop';
 import StepHero from '../StepHero';
 import StepFooterBar from '../StepFooterBar';
+import { StepperNotice } from '../StepBlockedNotice';
+import StepTransition from '../StepTransition';
 import { ModerationBlockedDialog, type BlockedViolation } from '@duncit/ui';
-import type { PodModerationViolation } from '../create-pod.types';
 import WhatStep from '../steps/WhatStep';
 import WhereWhenStep from '../steps/WhereWhenStep';
 import MoneyStep from '../steps/MoneyStep';
@@ -31,6 +22,8 @@ import { useCreatePodForm } from './useCreatePodForm';
 import { useStepperFormSync } from './useStepperFormSync';
 import { useDraftAutosave } from './useDraftAutosave';
 import { useStepperSelections } from './useStepperSelections';
+import { useStepGate } from './useStepGate';
+import { applyModerationViolations } from './moderationViolations';
 import { useScrollTopOnChange } from '../../../../app/pageScroll';
 
 /** Host Create Pod stepper: What (category, mode) → Where & when (locality,
@@ -67,6 +60,8 @@ export default function CreatePodStepper({
   const smartIncentiveOn = useSmartIncentiveSettings().enabled;
 
   const [step, setStep] = useState(() => clampCreatePodStep(initialStep));
+  // Which way the host last moved, so the next step slides in from that side.
+  const [forward, setForward] = useState(true);
   useScrollTopOnChange(step); // each step opens at its top, like a new page
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -84,30 +79,11 @@ export default function CreatePodStepper({
   );
 
   // The step is part of the draft, so the autosave saves the move at once.
-  const goTo = (target: number) => setStep(target);
-  const next = async () => {
-    if (!(await form.trigger(stepFieldsFor(step, form.getValues())))) return;
-    goTo(clampCreatePodStep(step + 1));
+  const goTo = (target: number) => {
+    setForward(target >= step);
+    setStep(target);
   };
-
-  // Map each flagged violation to its form field + step, set an inline error, and
-  // jump to the first offending step so the host can fix it.
-  const applyModeration = (violations: PodModerationViolation[]) => {
-    const mapped = violations.map((violation, index) => {
-      const formField = MODERATION_FIELD_MAP[violation.field] ?? 'pod_title';
-      const stepIndex = stepForField(formField);
-      form.setError(formField, { type: 'moderation', message: violation.message });
-      return {
-        id: `${violation.field}-${violation.type}-${index}`,
-        message: violation.message,
-        type: violation.type,
-        stepIndex,
-        stepTitle: t(STEP_TITLE_KEYS[stepIndex]),
-      };
-    });
-    setBlocked(mapped);
-    setStep(mapped[0].stepIndex);
-  };
+  const gate = useStepGate(form, step, goTo);
 
   const submit = form.handleSubmit(async (values) => {
     setBusy(true);
@@ -115,7 +91,10 @@ export default function CreatePodStepper({
     try {
       const moderation = await onModerate(buildModerationInput(values));
       if (!moderation.allowed) {
-        applyModeration(moderation.violations);
+        // Inline errors on the flagged fields; open the first one's step.
+        const mapped = applyModerationViolations(form, moderation.violations, t);
+        setBlocked(mapped);
+        goTo(mapped[0].stepIndex);
         return;
       }
       // Let any autosave still out land first, so none can arrive after the
@@ -133,11 +112,11 @@ export default function CreatePodStepper({
     } finally {
       setBusy(false);
     }
-  });
+  }, gate.onInvalid);
 
   const jumpToStep = (target: number) => {
     setBlocked([]);
-    setStep(target);
+    goTo(target);
   };
 
   const { podMode, clubsInCity, clubsForLocation, clubVenueIds, availableProducts, spots, offerMinGuests, preview, venueNotice, venueLocked } =
@@ -154,6 +133,18 @@ export default function CreatePodStepper({
     <MoneyStep key="money" form={form} venues={venues} sendsOffer={sendsOffer} products={availableProducts} showProducts={showProducts} preview={preview} venueNotice={venueNotice} />,
     <DetailsStep key="details" form={form} hostCategories={hostCategories} venues={venues} onEditWhen={() => goTo(CREATE_POD_WHERE_STEP)} />,
   ];
+  // The notice adds a line to the fixed footer, so the spacer below grows with it.
+  const noticeShown = gate.count > 0 || (isLast && preview.blocked);
+  const notice = (
+    <StepperNotice
+      count={gate.count}
+      signal={gate.signal}
+      onShow={gate.show}
+      publishBlocked={isLast && preview.blocked}
+      priceStepName={t(STEP_TITLE_KEYS[CREATE_POD_MONEY_STEP])}
+      onFixPrice={() => goTo(CREATE_POD_MONEY_STEP)}
+    />
+  );
   const nextLabel = isLast ? undefined : t('mweb.createPod.nextTo', { vars: { step: t(stepTitleKey(step + 1, podMode)) } });
 
   return (
@@ -162,13 +153,15 @@ export default function CreatePodStepper({
           the page the host lands on. The hero's step pills are what lets the
           walkthrough explain the step-by-step journey. */}
       <Box data-tour="create-pod-steps">
-        <StepHero step={step} total={CREATE_POD_STEP_COUNT} title={t(stepTitleKey(step, podMode))} subtitle={t(stepSubtitleKey(step, podMode, sendsOffer))} />
+        <StepHero step={step} title={t(stepTitleKey(step, podMode))} subtitle={t(stepSubtitleKey(step, podMode, sendsOffer))} onJump={goTo} />
       </Box>
       {venueLocked && step <= CREATE_POD_WHERE_STEP && <PickedVenueNote venues={venues} venueId={form.watch('venue_id')} />}
-      {steps[step]}
+      <StepTransition step={step} forward={forward}>
+        {steps[step]}
+      </StepTransition>
       {error &&<Alert data-testid="create-pod-error" severity="error">{error}</Alert>}
       {/* Spacer so the last field is never hidden behind the fixed footer bar. */}
-      <Box aria-hidden sx={{ height: 88 }} />
+      <Box aria-hidden sx={{ height: noticeShown ? 140 : 88 }} />
       <Box data-tour="create-pod-publish">
         <StepFooterBar
           isFirst={step === 0}
@@ -176,9 +169,10 @@ export default function CreatePodStepper({
           busy={busy}
           submitDisabled={preview.blocked}
           nextLabel={nextLabel}
+          notice={notice}
           onBack={() => goTo(clampCreatePodStep(step - 1))}
           onNext={() => {
-            next().catch(() => undefined);
+            gate.next().catch(() => undefined);
           }}
           onSubmit={() => {
             submit().catch(() => undefined);

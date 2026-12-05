@@ -3,6 +3,7 @@ import { GraphQLError } from 'graphql';
 import { VenueLeadModel, HostLeadModel } from './crm.model';
 import { duplicateMessage, findLeadDuplicates } from '@modules/crm/leadDuplicate/leadDuplicate.service';
 import { leadQualityService } from '@modules/crm/leadQuality/leadQuality.service';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 
 export type CrmExcelEntity = 'VENUE_LEAD' | 'HOST_LEAD';
 
@@ -348,7 +349,7 @@ async function insertLead(entity: CrmExcelEntity, row: Record<string, any>): Pro
       services_offered: parseServices(row.services_offered_json),
       lead_source: String(row.lead_source ?? '').trim(),
       assigned_to: String(row.assigned_to ?? '').trim(),
-      lead_status: String(row.lead_status ?? 'New').trim() || 'New',
+      lead_status: await leadStageService.resolveStatus('VENUE_LEAD', row.lead_status, 'CREATE'),
       priority: String(row.priority ?? 'Medium').trim() || 'Medium',
       remarks: String(row.remarks ?? '').trim(),
     });
@@ -385,7 +386,7 @@ async function insertLead(entity: CrmExcelEntity, row: Record<string, any>): Pro
     services_offered: parseServices(row.services_offered_json),
     lead_source: String(row.lead_source ?? '').trim(),
     assigned_to: String(row.assigned_to ?? '').trim(),
-    lead_status: String(row.lead_status ?? 'New').trim() || 'New',
+    lead_status: await leadStageService.resolveStatus('HOST_LEAD', row.lead_status, 'CREATE'),
     priority: String(row.priority ?? 'Medium').trim() || 'Medium',
     notes: String(row.notes ?? '').trim(),
   });

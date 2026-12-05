@@ -28,7 +28,9 @@ vi.mock('@duncit/media-picker', () => ({
   useUploadCaps: () => ({ maxVideoBytes: 25 * 1024 * 1024 }),
 }));
 
+import { POD_DESCRIPTION_MIN, POD_TITLE_MAX } from '@duncit/utils';
 import BasicsStep from '../BasicsStep';
+import { fallbackT } from '../../../../../i18n/fallback';
 import { blankCreatePodForm } from '../../create-pod.types';
 
 let formRef: any;
@@ -82,6 +84,32 @@ describe('BasicsStep', () => {
     const desc = screen.getByPlaceholderText(/Describe the purpose, vibe/);
     fireEvent.change(desc, { target: { value: 'A calm session' } });
     expect(formRef.getValues('pod_description')).toBe('A calm session');
+  });
+
+  it('counts the title against its limit as it is typed, trimmed, and warns at the limit', () => {
+    renderStep();
+    const title = screen.getByPlaceholderText('e.g. Downtown Runners Club');
+    expect(title).toHaveAttribute('maxLength', String(POD_TITLE_MAX));
+    const count = (n: number) => fallbackT('mweb.createPod.charCount', { vars: { count: n, max: POD_TITLE_MAX } });
+    expect(screen.getByText(count(0))).toBeInTheDocument();
+    fireEvent.change(title, { target: { value: '  Morning Yoga  ' } });
+    const typed = screen.getByText(count('Morning Yoga'.length));
+    expect(typed).toHaveStyle({ fontVariantNumeric: 'tabular-nums' });
+    const calm = getComputedStyle(typed).color;
+    fireEvent.change(title, { target: { value: 'x'.repeat(POD_TITLE_MAX) } });
+    // At the limit the count turns to the error ink (a colour the theme names).
+    expect(getComputedStyle(screen.getByText(count(POD_TITLE_MAX))).color).not.toBe(calm);
+  });
+
+  it('says how long a description must be until it is long enough', () => {
+    renderStep();
+    const minHint = fallbackT('mweb.createPod.descriptionMinHint', { vars: { min: POD_DESCRIPTION_MIN } });
+    expect(screen.getByText(minHint)).toBeInTheDocument();
+    const desc = screen.getByPlaceholderText(/Describe the purpose, vibe/);
+    fireEvent.change(desc, { target: { value: 'x'.repeat(POD_DESCRIPTION_MIN - 1) } });
+    expect(screen.getByText(minHint)).toBeInTheDocument();
+    fireEvent.change(desc, { target: { value: 'x'.repeat(POD_DESCRIPTION_MIN) } });
+    expect(screen.queryByText(minHint)).not.toBeInTheDocument();
   });
 
   it('shows validation error helper text when the form has field errors', () => {

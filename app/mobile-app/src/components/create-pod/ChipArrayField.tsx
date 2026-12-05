@@ -3,7 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
 import { layout } from '@duncit/auth-tokens';
 
-import { FieldLabel } from '@/components/Field';
+import { FieldLabel, FieldErrorText } from '@/components/Field';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -86,11 +86,7 @@ export function ChipArrayField({
         placeholder={placeholder ?? t('mweb.createPod.chipPlaceholder')}
         aria-label={label}
       />
-      {error ? (
-        <Text role="alert" testID={`${testID}-error`} fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <FieldErrorText testID={`${testID}-error`}>{error}</FieldErrorText> : null}
     </YStack>
   );
 }

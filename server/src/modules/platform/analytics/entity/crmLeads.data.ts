@@ -1,8 +1,10 @@
 import type { PipelineStage } from 'mongoose';
-import { CRM_LEAD_ENTITY_TYPES, WON_LEAD_STATUS, type CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
+import { CRM_LEAD_ENTITY_TYPES, type CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
 import { LEAD_MODELS } from '@modules/crm/crm/leadModels';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 import { LeadCandidateModel, type CandidateStatus } from '@modules/crm/leadResearch/leadResearch.model';
 import { leadMemberFilter } from '@modules/crm/leadUserMatch/leadUserMatch';
+import { WaUserLeadModel, WA_LEADS_CONNECTION } from '@modules/crm/whatsapp/whatsapp.model';
 import { dayKeyExpr, inEitherPeriod, inRange, type AnalyticsWindow } from './window';
 import { perDay, tallyOf, whenTrue, type CountRow, type PeriodDayKey, type Tally } from './aggregates';
 import { total } from './shapes';
@@ -14,7 +16,6 @@ import { total } from './shapes';
  * that, so conversion is read on the leads added in a period.
  */
 
-const LOST_LEAD_STATUS = 'Lost';
 const HIGH_PRIORITY = 'High';
 /** Scores fall into the five 20-point bands of CRM > Quality Analytics; 100 belongs to the last one. */
 const BAND_WIDTH = 20;
@@ -39,8 +40,22 @@ const LEAD_FIELDS: PipelineStage.Project = {
 const textOf = (field: string) => ({ $ifNull: [`$${field}`, ''] });
 const hasText = (field: string) => ({ $gt: [textOf(field), ''] });
 
-const isOpen = { $not: [{ $in: ['$lead_status', [WON_LEAD_STATUS, LOST_LEAD_STATUS]] }] };
-const isWon = { $eq: ['$lead_status', WON_LEAD_STATUS] };
+/** Set per lead type from its Won and Lost stages (outcomeStage); anything else, an old status included, is open. */
+const OUTCOME = 'lead_outcome';
+const isOpen = { $eq: [`$${OUTCOME}`, 'OPEN'] };
+const isWon = { $eq: [`$${OUTCOME}`, 'WON'] };
+
+/** Tags each lead with the outcome of the stage it stands on, under its own type's stage names. */
+export function outcomeStage(names: { won: readonly string[]; lost: readonly string[] }): PipelineStage.AddFields {
+  return {
+    $addFields: {
+      [OUTCOME]: {
+        // Won, else Lost, else Open: nested $cond in its array form, so no object carries a `then` key.
+        $cond: [{ $in: ['$lead_status', names.won] }, 'WON', { $cond: [{ $in: ['$lead_status', names.lost] }, 'LOST', 'OPEN'] }],
+      },
+    },
+  };
+}
 const isScored = { $isNumber: '$quality.score' };
 const isQualified = { $eq: ['$quality.qualification', 'QUALIFIED'] };
 const isAssigned = { $or: [hasText('assigned_user_id'), hasText('assigned_to')] };
@@ -120,8 +135,9 @@ const perOwner = (window: AnalyticsWindow, now: Date): PipelineStage.FacetPipeli
 
 const bandOfScore = { $min: [LAST_BAND, { $floor: { $divide: ['$quality.score', BAND_WIDTH] } }] };
 
-const facetsOf = (window: AnalyticsWindow, now: Date): PipelineStage[] => [
+const facetsOf = (window: AnalyticsWindow, now: Date, outcome: PipelineStage.AddFields): PipelineStage[] => [
   LEAD_FIELDS,
+  outcome,
   {
     $facet: {
       days: addedPerDay(window),
@@ -159,7 +175,12 @@ export interface LeadCollection extends LeadFacets {
 }
 
 export async function loadLeads(window: AnalyticsWindow, now: Date): Promise<LeadCollection[]> {
-  const collections = await eachLeadCollection<LeadFacets>(facetsOf(window, now));
+  const collections = await Promise.all(
+    CRM_LEAD_ENTITY_TYPES.map(async (type) => {
+      const outcome = outcomeStage(await leadStageService.outcomeNames(type));
+      return { type, rows: await LEAD_MODELS[type].aggregate<LeadFacets>(facetsOf(window, now, outcome)) };
+    }),
+  );
   return collections.flatMap(({ type, rows }) => rows.map((facets) => ({ type, ...facets })));
 }
 
@@ -212,3 +233,6 @@ export async function loadResearch(window: AnalyticsWindow) {
   ]);
   return { found, decided, statuses, waiting };
 }
+
+/** The WhatsApp leads (CRM › Leads › User Leads), counted into the all-time lead total. */
+export const countWhatsappLeads = (): Promise<number> => WaUserLeadModel.countDocuments({ connection_key: WA_LEADS_CONNECTION });

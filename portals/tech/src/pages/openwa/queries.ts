@@ -61,6 +61,7 @@ export const OPENWA_DIAGNOSTICS: TypedDocumentNode<Pick<Query, 'openwaDiagnostic
       accounts { id phone name status is_primary blocked }
       webhooks { ...OpenWaWebhookFields }
       checks { key state message }
+      gateways { engine configured reachable version message }
     }
   }
   ${WEBHOOK_FIELDS}
@@ -99,13 +100,16 @@ export const OPENWA_EVENTS: TypedDocumentNode<Pick<Query, 'openwaEvents'>, Query
 export const OPENWA_COVERAGE: TypedDocumentNode<Pick<Query, 'openwaCoverage'>, QueryOpenwaCoverageArgs> = gql`
   query OpenWaCoverage($filter: OpenWaCoverageFilter) {
     openwaCoverage(filter: $filter) {
-      assessed_version engine total tested verified gaps returned
+      assessed_version engine engines total tested verified gaps returned
+      eligible mapped missing executable failed pending_verification excluded coverage_pct executable_pct verified_pct last_ok_at last_failed_at
+      by_engine { engine connected can_run only_here coverage_pct }
+      by_area_coverage { area eligible mapped executable verified coverage_pct }
       by_status { key count }
       by_access { key count }
       by_area { key count }
       by_reason { key count }
       rows {
-        op method path area access status tool engines outward reason note enabled engine_supported gap input_schema_json
+        op method path area access status tool engines outward reason note enabled engine_supported executable verified last_ok_at last_failed_at last_failure gap input_schema_json
         test { verification checked_at http_status message }
       }
     }

@@ -1,11 +1,16 @@
-import { CAPABILITIES, engineRefuses, type Capability, type CapabilityAccess, type CapabilityStatus } from './capabilities/registry';
+import { CAPABILITIES, engineRefuses, type Capability, type CapabilityAccess, type CapabilityEngines, type CapabilityStatus } from './capabilities/registry';
 import { OpenWaLiveCheckModel, type OpenWaLiveCheckDoc } from './openwa.model';
+import { executionsByOp, summarise, type Execution } from './openwa.coverage-stats';
 import type { OpenWaSettings } from './openwa.settings';
 
 /**
  * The coverage matrix: every gateway operation, what Duncit does with it (implemented as an openwa_*
- * tool, served by an older crm_wa_* tool, or excluded and why), whether it is switched on, whether the
- * engine the gateway runs can do it, and the last real test against the live gateway.
+ * tool, served by an older crm_wa_* tool, or excluded and why), whether it is switched on, whether an
+ * engine Duncit runs can do it, its last real test against the live gateway and its last real run.
+ *
+ * The stages are kept apart on purpose: mapped (a tool runs it), discoverable (the tool is listed),
+ * executable (switched on, and a connected account's engine can do it) and verified (a live check or
+ * a real run answered OK). A mocked or simulated test never counts as verified.
  */
 
 export interface LiveTest {
@@ -23,14 +28,21 @@ export interface CoverageRow {
   access: CapabilityAccess;
   status: CapabilityStatus;
   tool: string | null;
-  engines: string;
+  engines: CapabilityEngines;
   outward: boolean;
   reason: string | null;
   note: string;
   enabled: boolean;
-  /** null when the engine is not known (the gateway did not answer). */
+  /** Some engine a connected account runs can do it; null when no engine is known (nothing answered). */
   engine_supported: boolean | null;
+  /** Mapped, switched on and supported by a connected account's engine: it can run right now. */
+  executable: boolean;
+  /** A live check or a real run answered OK. */
+  verified: boolean;
   test: LiveTest | null;
+  last_ok_at: string | null;
+  last_failed_at: string | null;
+  last_failure: string | null;
 }
 
 export interface CoverageFilter {
@@ -59,7 +71,25 @@ async function liveTests(): Promise<Map<string, LiveTest>> {
   return new Map(rows.map((row) => [row.op, toTest(row)]));
 }
 
-function rowOf(capability: Capability, settings: OpenWaSettings, engine: string | null, tests: Map<string, LiveTest>): CoverageRow {
+const mapped = (status: CapabilityStatus): boolean => status === 'IMPLEMENTED' || status === 'EXISTING';
+
+function supportedBy(capability: Capability, engines: readonly string[]): boolean | null {
+  if (engines.length === 0) return null;
+  return engines.some((engine) => !engineRefuses(capability, engine));
+}
+
+interface Inputs {
+  settings: OpenWaSettings;
+  engines: readonly string[];
+  tests: Map<string, LiveTest>;
+  runs: Map<string, Execution>;
+}
+
+function rowOf(capability: Capability, { settings, engines, tests, runs }: Inputs): CoverageRow {
+  const enabled = capability.status !== 'EXCLUDED' && !settings.disabled_capabilities.includes(capability.op);
+  const engineSupported = supportedBy(capability, engines);
+  const test = tests.get(capability.op) ?? null;
+  const run = runs.get(capability.op);
   return {
     op: capability.op,
     method: capability.method,
@@ -72,9 +102,14 @@ function rowOf(capability: Capability, settings: OpenWaSettings, engine: string 
     outward: capability.outward,
     reason: capability.reason,
     note: capability.note,
-    enabled: capability.status !== 'EXCLUDED' && !settings.disabled_capabilities.includes(capability.op),
-    engine_supported: engine ? !engineRefuses(capability, engine) : null,
-    test: tests.get(capability.op) ?? null,
+    enabled,
+    engine_supported: engineSupported,
+    executable: mapped(capability.status) && enabled && engineSupported === true,
+    verified: (!!test && test.verification !== 'UNVERIFIED') || !!run?.last_ok_at,
+    test,
+    last_ok_at: run?.last_ok_at ?? null,
+    last_failed_at: run?.last_failed_at ?? null,
+    last_failure: run?.last_failure ?? null,
   };
 }
 
@@ -83,10 +118,11 @@ export function gapOf(row: CoverageRow): string | null {
   if (row.status === 'UNASSESSED') return 'Nobody has assessed this gateway operation yet.';
   if (row.status !== 'IMPLEMENTED') return null;
   if (!row.enabled) return 'Implemented, switched off in Settings.';
-  if (row.engine_supported === false) return `Implemented, but the engine the gateway runs cannot do it (${row.engines} only).`;
-  if (!row.test) return 'Implemented, not yet tested against the live gateway.';
-  if (row.test.verification === 'UNVERIFIED') return `Last live test failed: ${row.test.message}`;
-  return null;
+  if (row.engine_supported === false) return `Implemented, but no connected account runs an engine that can do it (${row.engines} only): link an account on that engine.`;
+  if (row.verified) return null;
+  if (row.test?.verification === 'UNVERIFIED') return `Last live test failed: ${row.test.message}`;
+  if (row.last_failed_at) return `Its last run failed: ${row.last_failure ?? 'see the audit log'}`;
+  return 'Implemented, not yet verified against the live gateway (no OK live check or run).';
 }
 
 function matches(row: CoverageRow, filter: CoverageFilter): boolean {
@@ -99,15 +135,22 @@ function matches(row: CoverageRow, filter: CoverageFilter): boolean {
   return [row.op, row.path, row.tool ?? '', row.note].some((text) => text.toLowerCase().includes(term));
 }
 
-const countBy = (rows: CoverageRow[], key: (row: CoverageRow) => string): Count[] => {
+export const countBy = <T>(rows: readonly T[], key: (row: T) => string): Count[] => {
   const counts = new Map<string, number>();
   for (const row of rows) counts.set(key(row), (counts.get(key(row)) ?? 0) + 1);
   return [...counts].map(([k, count]) => ({ key: k, count })).sort((a, b) => a.key.localeCompare(b.key));
 };
 
-export async function coverage(settings: OpenWaSettings, engine: string | null, filter: CoverageFilter = {}) {
-  const tests = await liveTests();
-  const all = CAPABILITIES.map((capability) => rowOf(capability, settings, engine, tests));
+/** The engines given as a list: one engine, several, or none known. */
+const engineList = (engines: string | readonly string[] | null): string[] => {
+  if (!engines) return [];
+  return typeof engines === 'string' ? [engines] : [...new Set(engines)];
+};
+
+export async function coverage(settings: OpenWaSettings, engines: string | readonly string[] | null, filter: CoverageFilter = {}) {
+  const [tests, runs] = await Promise.all([liveTests(), executionsByOp()]);
+  const inputs: Inputs = { settings, engines: engineList(engines), tests, runs };
+  const all = CAPABILITIES.map((capability) => rowOf(capability, inputs));
   const rows = all.filter((row) => matches(row, filter));
   const implemented = all.filter((row) => row.status === 'IMPLEMENTED');
   return {
@@ -117,8 +160,9 @@ export async function coverage(settings: OpenWaSettings, engine: string | null, 
     by_area: countBy(all, (row) => row.area),
     by_reason: countBy(all, (row) => row.reason ?? 'NONE').filter((entry) => entry.key !== 'NONE'),
     tested: implemented.filter((row) => row.test).length,
-    verified: implemented.filter((row) => row.test && row.test.verification !== 'UNVERIFIED').length,
+    verified: implemented.filter((row) => row.verified).length,
     gaps: all.filter((row) => gapOf(row)).length,
+    ...summarise(all, inputs.engines),
     rows: rows.map((row) => ({ ...row, gap: gapOf(row) })),
   };
 }

@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 
 import ClubAdminContactRow from '../ClubAdminContactRow';
 import StepHero from '../StepHero';
 import SlotPicker from '../SlotPicker';
 import { POD_GUIDELINE_RULE_KEYS } from '../create-pod.form';
+import { STEP_TITLE_KEYS } from '../create-pod.steps';
 import type { CreatePodSlot } from '../create-pod.types';
 import { fallbackT } from '../../../../i18n/fallback';
 
@@ -54,27 +55,40 @@ describe('ClubAdminContactRow', () => {
 });
 
 describe('StepHero', () => {
-  it('fills the progress pills up to the current step and names the step in the bar', () => {
-    render(<StepHero step={1} total={5} title="Where and when" />);
-    const bar = screen.getByRole('progressbar');
-    expect(bar).toHaveAttribute('aria-valuenow', '2');
-    expect(bar).toHaveAttribute('aria-valuemax', '5');
-    expect(bar).toHaveAttribute('aria-label', fallbackT('mweb.createPod.stepCounter', { vars: { step: 2, total: 5 } }));
+  const stepName = (index: number) => fallbackT(STEP_TITLE_KEYS[index] as string);
+
+  it('names the step in a nav and lists every step, the current one marked', () => {
+    render(<StepHero step={1} title="Where and when" subtitle="Pick the place and time" onJump={vi.fn()} />);
+    expect(screen.getByTestId('create-pod-step-subtitle')).toHaveTextContent('Pick the place and time');
+    const nav = screen.getByRole('navigation', {
+      name: fallbackT('mweb.createPod.stepCounter', { vars: { step: 2, total: STEP_TITLE_KEYS.length } }),
+    });
+    expect(within(nav).getAllByRole('listitem')).toHaveLength(STEP_TITLE_KEYS.length);
     expect(screen.getByRole('heading', { name: 'Where and when' })).toBeInTheDocument();
-    expect(bar.children).toHaveLength(5);
+    expect(screen.getByTestId('create-pod-progress-step-1')).toHaveAttribute('aria-current', 'step');
+    // Reached steps are filled with the accent; later ones wait empty.
+    expect(screen.getByTestId('create-pod-progress-fill-0')).toHaveAttribute('data-filled', 'true');
+    expect(screen.getByTestId('create-pod-progress-fill-1')).toHaveAttribute('data-filled', 'true');
+    expect(screen.getByTestId('create-pod-progress-fill-2')).toHaveAttribute('data-filled', 'false');
   });
 
-  it('draws one pill per step the pod walks — four when it sends no venue offer', () => {
-    render(<StepHero step={3} total={4} title="Pricing" />);
-    const bar = screen.getByRole('progressbar');
-    expect(bar.children).toHaveLength(4);
-    expect(bar).toHaveAttribute('aria-valuenow', '4');
-    expect(bar).toHaveAttribute('aria-valuemax', '4');
-    expect(bar).toHaveAttribute('aria-label', fallbackT('mweb.createPod.stepCounter', { vars: { step: 4, total: 4 } }));
+  it('turns only the done steps into buttons back to themselves', () => {
+    const onJump = vi.fn();
+    render(<StepHero step={2} title="Money" onJump={onJump} />);
+    const back = screen.getAllByRole('button', { name: /^Go back to / });
+    expect(back.map((button) => button.getAttribute('aria-label'))).toEqual([
+      fallbackT('mweb.createPod.stepGoBack', { vars: { step: stepName(0) } }),
+      fallbackT('mweb.createPod.stepGoBack', { vars: { step: stepName(1) } }),
+    ]);
+    fireEvent.click(screen.getByTestId('create-pod-progress-step-1'));
+    expect(onJump).toHaveBeenCalledWith(1);
+    // The current and later steps open only through Next.
+    expect(screen.getByTestId('create-pod-progress-step-2').tagName).not.toBe('BUTTON');
+    expect(screen.getByTestId('create-pod-progress-step-3')).not.toHaveAttribute('aria-current');
   });
 
   it('opens the guidelines dialog from the AI chip and closes it again', async () => {
-    render(<StepHero step={0} total={5} title="Basics" />);
+    render(<StepHero step={0} title="Basics" onJump={vi.fn()} />);
     expect(screen.queryByTestId('pod-guidelines-dialog')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('create-pod-ai-chip'));
     const dialog = await screen.findByTestId('pod-guidelines-dialog');

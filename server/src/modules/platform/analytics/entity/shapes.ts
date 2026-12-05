@@ -46,6 +46,7 @@ export type AnalyticsEntity =
   | 'APP_INSIGHTS'
   | 'APP_INSIGHTS_ANDROID'
   | 'APP_INSIGHTS_IOS'
+  | 'APP_DOWNLOADS'
   | 'GOOGLE_ANALYTICS'
   | 'VENUE_SERVICES'
   | 'INCENTIVES'

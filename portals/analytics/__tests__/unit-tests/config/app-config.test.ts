@@ -35,6 +35,7 @@ describe('Analytics console app config', () => {
       'Product',
       'Clickstream & Behaviour',
       'App Insights',
+      'App Downloads',
       'Google Analytics',
       'Growth',
       'Support',
@@ -86,10 +87,10 @@ describe('Analytics console app config', () => {
   it('lists every dashboard route exactly once', async () => {
     const appConfig = await loadConfig();
     const routes = appConfig.nav.flatMap((group) => group.children.map((item) => item.to));
-    expect(routes).toHaveLength(81);
+    expect(routes).toHaveLength(82);
     expect(new Set(routes).size).toBe(routes.length);
     expect(routes).toEqual(
-      expect.arrayContaining(['/product/overview', '/app-insights', '/growth/funnel', '/support/legal', '/tech/logs', '/settings/alerts']),
+      expect.arrayContaining(['/product/overview', '/app-insights', '/app-downloads', '/growth/funnel', '/support/legal', '/tech/logs', '/settings/alerts']),
     );
   });
 
@@ -154,6 +155,21 @@ describe('Analytics console app config', () => {
     expect(insights?.children).toEqual([
       { label: 'Store Dashboard', labelKey: 'shell.nav.appInsightsDashboard', to: '/app-insights', icon: 'dashboard' },
     ]);
+  });
+
+  it('files App Downloads as its own section right after App Insights, one dashboard, worded as its bundle', async () => {
+    const { ANALYTICS_APP_DOWNLOADS_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
+    const shipped = flattenCatalogue(ANALYTICS_APP_DOWNLOADS_BUNDLE);
+    const appConfig = await loadConfig();
+    const labels = appConfig.nav.map((group) => group.label);
+    expect(labels.indexOf('App Downloads')).toBe(labels.indexOf('App Insights') + 1);
+    const downloads = appConfig.nav.find((group) => group.label === 'App Downloads');
+    expect(downloads).toMatchObject({ labelKey: 'analytics.appDownloads.nav.group', icon: 'installMobile' });
+    expect(downloads?.children).toEqual([
+      { label: 'Downloads Dashboard', labelKey: 'analytics.appDownloads.nav.dashboard', to: '/app-downloads', icon: 'dashboard' },
+    ]);
+    expect(shipped[downloads?.labelKey ?? '']).toBe('App Downloads');
+    for (const item of downloads?.children ?? []) expect(shipped[item.labelKey]).toBe(item.label);
   });
 
   it('files Google Analytics as its own section after App Insights, its insights first', async () => {

@@ -8,6 +8,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CreatePodForm } from './create-pod.types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { FieldErrorText } from '@/components/Field';
 
 /** Client-side publish gate — the host must accept the Organizer Terms before
  * the last step's "Create Pod" action validates. Mobile twin of mWeb's; the
@@ -70,9 +71,9 @@ export function TermsAgreement({ form }: Readonly<{ form: CreatePodForm }>) {
             </Text>
           </XStack>
           {fieldState.error ? (
-            <Text testID="agreed_to_terms-error" role="alert" fontSize={12} color="$danger">
+            <FieldErrorText testID="agreed_to_terms-error">
               {fieldState.error.message}
-            </Text>
+            </FieldErrorText>
           ) : null}
         </YStack>
       )}

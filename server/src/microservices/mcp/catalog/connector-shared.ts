@@ -23,11 +23,14 @@
 export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> = new Map<string, ReadonlySet<string>>([
   [
     'admin',
-    // User (its Chats tab included), location and Something For You pages read and write other consoles’ modules.
+    // User (its Chats tab included), location and Something For You pages read and write other consoles’ modules;
+    // the Real-Time Dashboard reads Analytics' live users and makes its share links.
     new Set([
       'QUERY:coinTransactionsTable',
       'QUERY:contactSubmissions',
       'QUERY:dashboardTotals',
+      'QUERY:liveDashboardLinks',
+      'QUERY:liveUsersDashboard',
       'QUERY:me',
       'QUERY:paymentsTable',
       'QUERY:socialChatHistory',
@@ -45,10 +48,12 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:userSurveyResponses',
       'QUERY:userWhatsappMessageLogs',
       'MUTATION:aiFillLocationAreas',
+      'MUTATION:createLiveDashboardLink',
       'MUTATION:createSomethingForYouItem',
       'MUTATION:deleteSomethingForYouItem',
       'MUTATION:deleteUserActivityDay',
       'MUTATION:deleteUserActivityYear',
+      'MUTATION:revokeLiveDashboardLink',
       'MUTATION:updateMyProfile',
       'MUTATION:updateSomethingForYouItem',
     ]),
@@ -164,9 +169,14 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'communications',
-    // Picks a Marketing audience list, and the AI MJML writer.
+    // Picks a Marketing audience list, and the AI MJML writer. WhatsApp › AiSensy's dashboard shows
+    // Marketing's AiSensy wallet, its number's tier and the per-message rates AiSensy billed (@duncit/whatsapp-groups);
+    // reads only, the rates are still changed from Marketing.
     new Set([
       'QUERY:audienceLists',
+      'QUERY:whatsappObservedRates',
+      'QUERY:whatsappRates',
+      'QUERY:whatsappWallet',
       'MUTATION:aiCreateOrUpdateMjml',
     ]),
   ],
@@ -259,10 +269,44 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   [
     'agents',
     // The Agents console (agents.duncit.com): the club WhatsApp automation at a glance and the
-    // message log. Both are read-only; changing a club stays with its admins in the Clubs console.
+    // message log (read-only; changing a club stays with its admins in the Clubs console), and the
+    // WhatsApp bots — OpenWA and AiSensy — built, tested, run and connected to numbers from here.
     new Set([
       'QUERY:clubWhatsappOverview',
       'QUERY:whatsappCommunicationsTable',
+      'QUERY:automationFlows',
+      'QUERY:automationFlow',
+      'QUERY:automationOptions',
+      'QUERY:automationRuns',
+      'QUERY:automationRun',
+      'QUERY:whatsappBotNumbers',
+      'QUERY:aisensyNumbers',
+      'QUERY:whatsappBotEventsTable',
+      'QUERY:whatsappBotSessionsTable',
+      'QUERY:whatsappBotMcpCallsTable',
+      'QUERY:waAccounts',
+      'QUERY:waEngines',
+      'QUERY:waStatus',
+      'QUERY:waQr',
+      'MUTATION:saveAutomationFlow',
+      'MUTATION:setAutomationFlowStatus',
+      'MUTATION:deleteAutomationFlow',
+      'MUTATION:duplicateAutomationFlow',
+      'MUTATION:startAutomationTest',
+      'MUTATION:resumeAutomationTest',
+      'MUTATION:startAutomationRun',
+      'MUTATION:cancelAutomationRun',
+      'MUTATION:saveAisensyNumber',
+      'MUTATION:removeAisensyNumber',
+      'MUTATION:checkAisensyNumber',
+      'MUTATION:setWhatsappBotNumbers',
+      'MUTATION:pauseWhatsappBotChat',
+      'MUTATION:releaseWhatsappBotChat',
+      'MUTATION:waAddAccount',
+      'MUTATION:waConnect',
+      'MUTATION:waPairingCode',
+      'MUTATION:waDisconnect',
+      'MUTATION:waCancelLinking',
     ]),
   ],
   [

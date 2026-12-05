@@ -131,3 +131,13 @@ export function waAccountOptions(
 /** A start that failed is retried only for a session somebody started, and only a few times. */
 export const waShouldRetryError = (status: string, armed: boolean, restarts: number): boolean =>
   status === 'ERROR' && armed && restarts < WA_MAX_ERROR_RESTARTS;
+
+/** The engine that can create WhatsApp groups (WhatsApp Web no longer can); a number can be linked on it as well. */
+export const WA_GROUPS_ENGINE = 'baileys';
+
+/** True when this stack can link an account on the groups engine (`waEngines`). */
+export const waGroupsEngineReady = (engines: readonly { id: string; available: boolean }[] | null | undefined): boolean =>
+  engines?.some((engine) => engine.id === WA_GROUPS_ENGINE && engine.available) ?? false;
+
+/** True for an account linked on the groups engine. */
+export const waOnGroupsEngine = (account: { engine?: string | null }): boolean => account.engine === WA_GROUPS_ENGINE;

@@ -1,4 +1,3 @@
-import type { StatusChipColor } from '@duncit/ui';
 import type { T } from '../labels';
 import type { CampaignNumbers } from '../rates';
 import type { LinkTracking } from './message/links';
@@ -6,24 +5,8 @@ import type { WhatsappWallet } from './queries';
 
 // Every key is written out: the translation gate greps for the literal.
 
-/** What WhatsApp bills a message as. One AiSensy could not name says so: an empty cell would read as free. */
-export const categoryLabel = (t: T, category: string): string =>
-  new Map([
-    ['MARKETING', t('marketing.campaigns.whatsapp.category.marketing')],
-    ['UTILITY', t('marketing.campaigns.whatsapp.category.utility')],
-    ['AUTHENTICATION', t('marketing.campaigns.whatsapp.category.authentication')],
-    ['SERVICE', t('marketing.campaigns.whatsapp.category.service')],
-    ['', t('marketing.campaigns.whatsapp.category.unknown')],
-  ]).get(category.toUpperCase()) ?? category;
-
-/** How WhatsApp rates the number, in words. */
-export const qualityLabel = (t: T, quality: string): string =>
-  new Map([
-    ['GREEN', t('marketing.campaigns.whatsapp.quality.green')],
-    ['YELLOW', t('marketing.campaigns.whatsapp.quality.yellow')],
-    ['RED', t('marketing.campaigns.whatsapp.quality.red')],
-    ['UNKNOWN', t('marketing.campaigns.whatsapp.quality.unknown')],
-  ]).get(quality.toUpperCase()) ?? quality;
+/** What a message is billed as and the number's quality: the same words as the Communications wallet (shared). */
+export { categoryLabel, qualityColor, qualityLabel } from '@duncit/whatsapp-groups';
 
 /** How many people may be written to in 24 hours: a count only when the limit is known to be one. */
 export function dailyLimitLabel(t: T, numbers: Pick<CampaignNumbers, 'count'>, { daily_limit, daily_limit_state }: Pick<WhatsappWallet, 'daily_limit' | 'daily_limit_state'>): string {
@@ -35,14 +18,6 @@ export function dailyLimitLabel(t: T, numbers: Pick<CampaignNumbers, 'count'>, {
     ]).get(daily_limit_state) ?? t('marketing.campaigns.whatsapp.wallet.limitUnknown')
   );
 }
-
-const QUALITY_COLORS: ReadonlyMap<string, StatusChipColor> = new Map([
-  ['GREEN', 'success'],
-  ['YELLOW', 'warning'],
-  ['RED', 'error'],
-]);
-
-export const qualityColor = (quality: string): StatusChipColor => QUALITY_COLORS.get(quality.toUpperCase()) ?? 'default';
 
 /** How much is known of who followed a link. */
 export const trackingLabel = (t: T, tracking: LinkTracking): string =>

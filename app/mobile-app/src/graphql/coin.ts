@@ -33,6 +33,7 @@ export const MobileMyCoinTransactionsDocument = gql(`
       balance_after
       source
       reason
+      payment_id
       spend_amount
       earn_pct
       expires_at

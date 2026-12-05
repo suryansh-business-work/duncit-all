@@ -17,6 +17,8 @@ export interface FlagExportEntry {
   name: string;
   description: string;
   enabled: boolean;
+  /** The group it sits under. Optional: files taken before groups have none. */
+  parent_key?: string | null;
 }
 
 export interface FlagExportFile {
@@ -40,6 +42,7 @@ export function buildFlagExport(flags: FeatureFlagRow[], exportedAt: string): Fl
       name: flag.name,
       description: flag.description ?? '',
       enabled: flag.enabled,
+      parent_key: flag.parent_key ?? null,
     })),
   };
 }
@@ -54,6 +57,9 @@ export interface FlagImportEntry {
   name: string;
   description: string;
   enabled: boolean;
+  /** Left out when the file says nothing about groups (taken before them),
+   * so the flag keeps the group it has here. */
+  parent_key?: string | null;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -81,12 +87,14 @@ export function parseFlagImport(text: string): { flags: FlagImportEntry[] } | { 
     if (!isRecord(raw) || typeof raw.key !== 'string' || typeof raw.name !== 'string') {
       return { error: 'One of the flags has no key or name, so nothing was imported.' };
     }
-    flags.push({
+    const entry: FlagImportEntry = {
       key: raw.key,
       name: raw.name,
       description: typeof raw.description === 'string' ? raw.description : '',
       enabled: raw.enabled === true,
-    });
+    };
+    if ('parent_key' in raw) entry.parent_key = typeof raw.parent_key === 'string' && raw.parent_key ? raw.parent_key : null;
+    flags.push(entry);
   }
 
   if (flags.length === 0) return { error: 'That file has no flags in it.' };

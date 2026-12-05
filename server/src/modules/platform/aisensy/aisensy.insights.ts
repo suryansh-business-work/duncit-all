@@ -39,8 +39,9 @@ export interface AisensyWallet {
   name: string;
 }
 
-export async function aisensyWallet(): Promise<AisensyWallet> {
-  const raw = rowOf(await projectRequest(''));
+/** The project's wallet, tier and number; `account` picks the AiSensy number (absent: the Tech-portal one). */
+export async function aisensyWallet(account?: string | null): Promise<AisensyWallet> {
+  const raw = rowOf(await projectRequest('', undefined, undefined, account));
   const row = isRow(raw.data) ? raw.data : raw;
   const tier = text(row.wa_messaging_tier);
   // The names of what AiSensy answered, not the values: enough to see whether it says the limit some other way.
@@ -70,6 +71,8 @@ export interface AisensyContactOutcome {
   sent_at: Date | null;
   delivered_at: Date | null;
   read_at: Date | null;
+  /** AiSensy's own words for a failed message, when its report carries any. */
+  failure_reason: string;
 }
 
 const moment = (value: unknown): Date | null => {
@@ -97,6 +100,11 @@ const contactOf = (row: Row): AisensyContactOutcome => ({
   sent_at: moment(row.sentAt),
   delivered_at: moment(row.deliveredAt),
   read_at: moment(row.readAt),
+  failure_reason:
+    text(row.failureReason) ||
+    text(row.failedReason) ||
+    text(row.failure_reason) ||
+    text(row.reason),
 });
 
 /** Everybody one outcome happened to, of one AiSensy campaign, in a window. */

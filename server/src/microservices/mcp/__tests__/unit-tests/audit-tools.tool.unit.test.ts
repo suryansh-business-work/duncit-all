@@ -12,7 +12,7 @@ interface CatalogAudit {
   needing_confirmation: number;
   reaching_outside_duncit: number;
   categories: Array<{ category: string; label: string; tools: number; by_risk: Record<string, number>; served_on: string[] }>;
-  connectors: Array<{ key: string; label: string; url: string; categories: readonly string[]; tools: number }>;
+  connectors: Array<{ key: string; label: string; url: string; categories: readonly string[]; tools: number; curated_tools: number; listed_tools: number }>;
   not_exposed: { total: number; by_reason: Array<{ reason: string; count: number; examples: string[] }> };
 }
 interface Report {
@@ -49,25 +49,29 @@ describe('mcp_audit_tools — the catalog', () => {
     // + tech_mobile_release_readiness + uploads_upload_file (a write that can fetch a link) are curated.
     // pods_page_state and simulator_screenshot, both reads, are two of them.
     // + tech_runtime_health and tech_runtime_error_details (Tech › Runtime Health, read-only).
+    // + tech_status_summary and tech_status_incidents (the public status page, read-only).
     // + the OpenWA tools (the registry's).
+    // + 24 AiSensy delivery tools: 19 reads, 4 writes (sync, reconcile, replay, retry) and delete_template.
     expect(OPENWA.total).toBeGreaterThan(100);
-    expect(report.total_tools).toBe(53 + OPENWA.total);
-    expect(report.by_kind).toEqual({ CURATED: 40 + OPENWA.total, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 37 + OPENWA.read, WRITE: 13 + OPENWA.write, DESTRUCTIVE: 3 + OPENWA.destructive });
+    expect(report.total_tools).toBe(79 + OPENWA.total);
+    expect(report.by_kind).toEqual({ CURATED: 66 + OPENWA.total, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 58 + OPENWA.read, WRITE: 17 + OPENWA.write, DESTRUCTIVE: 4 + OPENWA.destructive });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
     const { catalog: report } = await audit({ scope: 'catalog' });
     // + add_qualified_leads, cancel_lead_search_job and move_crm_leads.
     // + every OpenWA tool that changes WhatsApp.
+    // + aisensy_delete_template, aisensy_replay_failed_webhook and aisensy_retry_failed_message.
     expect(OPENWA.confirm).toBe(OPENWA.write + OPENWA.destructive);
-    expect(report.needing_confirmation).toBe(6 + OPENWA.confirm);
+    expect(report.needing_confirmation).toBe(9 + OPENWA.confirm);
     // + discover_external_leads and retry_lead_search_job (Serper, Instagram),
     // + get_social_profile_intelligence and preview_lead_quality_recalculation (Instagram Business Discovery),
     // + the three social media tools (Meta's Graph API and CDN),
     // + uploads_upload_file (a public link or an app's file).
     // + the OpenWA tools that reach people on WhatsApp.
-    expect(report.reaching_outside_duncit).toBe(11 + OPENWA.outward);
+    // + aisensy_delete_template and aisensy_retry_failed_message (AiSensy itself, and a real person).
+    expect(report.reaching_outside_duncit).toBe(13 + OPENWA.outward);
   });
 
   it('reports every category, with its risk split and where it is served', async () => {
@@ -92,6 +96,20 @@ describe('mcp_audit_tools — the catalog', () => {
     expect(byKey.admin.tools).toBe(9);
     expect(byKey.finance.tools).toBe(3);
     expect(byKey.mcp.tools).toBe(0);
+  });
+
+  it('counts the hand-written tools each connector lists beside the API’s, so none reads empty', async () => {
+    const { catalog: report } = await audit({ scope: 'catalog' });
+    const byKey = Object.fromEntries(report.connectors.map((connector) => [connector.key, connector]));
+    for (const connector of report.connectors) {
+      expect([connector.key, connector.listed_tools]).toEqual([connector.key, connector.tools + connector.curated_tools]);
+    }
+    // The MCP console has no API tools of its own here, only the seven meta tools every connector lists.
+    expect(byKey.mcp).toMatchObject({ tools: 0, curated_tools: 7, listed_tools: 7 });
+    // OpenWA's tools are all hand-written from the gateway registry: the API count alone said almost nothing.
+    expect(byKey.openwa.curated_tools).toBe(OPENWA.total + 7);
+    // The gateway lists mcp_call_tool, which no console connector does.
+    expect(byKey.pods.curated_tools).toBeGreaterThan(byKey.mcp.curated_tools);
   });
 
   it('lists the deliberately unexposed fields grouped by reason, most common first', async () => {
@@ -140,21 +158,22 @@ describe('mcp_audit_tools — scope "mine"', () => {
     expect(mine?.usable_tools).toBe(24);
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
-    // The OpenWA tools and the 2 Runtime Health tools need the Tech console.
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 29 + OPENWA.total });
+    // The OpenWA tools, the 2 Runtime Health tools and the 2 status page tools need the Tech console,
+    // and the 24 AiSensy delivery tools need the Communications console.
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 55 + OPENWA.total });
   });
 
   it('accounts for every tool on a read-only connection', async () => {
     const { mine } = await audit({}, { scopes: READ_ONLY });
     // A write is refused for the connection before its console is asked about (move_crm_leads included).
     const openwaWrites = OPENWA.write + OPENWA.destructive;
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 16 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 17 + OPENWA.read });
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 21 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 38 + OPENWA.read });
     expect((mine?.usable_tools ?? 0) + Object.values(mine?.hidden_tools ?? {}).reduce((a, b) => a + b, 0)).toBe(catalog.tools.length);
   });
 
   it('counts switched-off tools and categories, and writes switched off', async () => {
     const { mine } = await audit({}, { settings: settings({ disabled_tools: ['pods_pod'], disabled_categories: ['chat'], write_tools_enabled: false }) });
-    expect(mine?.hidden_tools).toMatchObject({ DISABLED: 2, WRITES_DISABLED: 16 + OPENWA.write + OPENWA.destructive });
+    expect(mine?.hidden_tools).toMatchObject({ DISABLED: 2, WRITES_DISABLED: 21 + OPENWA.write + OPENWA.destructive });
   });
 
   it('lists the person’s own connectors with what each would list', async () => {

@@ -1,4 +1,7 @@
 import { Paper, Stack, Typography } from '@mui/material';
+import { SUPPORT_FLAGS } from '@duncit/utils';
+import { useFeatureFlag } from '../../../hooks/useFeatureFlag';
+import { useTranslation } from '../../../i18n/useTranslation';
 
 interface Props {
   reopenable: boolean;
@@ -8,8 +11,13 @@ interface Props {
 
 /** Banner shown when the chat is resolved/closed — locks the conversation (B7). */
 export default function ClosedNotice({ reopenable, reopenDeadline, formatDateTime }: Readonly<Props>) {
+  const { t } = useTranslation();
+  const reopenOn = useFeatureFlag(SUPPORT_FLAGS.TICKET_REOPEN, true);
   let windowText: string;
-  if (reopenable && reopenDeadline) {
+  if (!reopenOn) {
+    // Reopen switched off in Tech › Feature Flags: say so instead of a reopen window.
+    windowText = t('mweb.support.featureOff');
+  } else if (reopenable && reopenDeadline) {
     windowText = `You can reopen it until ${formatDateTime(reopenDeadline)}.`;
   } else {
     windowText = 'The reopen window has passed — start a new chat if you still need help.';

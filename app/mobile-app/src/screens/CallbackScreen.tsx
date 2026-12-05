@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, TextArea, XStack } from 'tamagui';
+import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { Field } from '@/components/Field';
 import { StackScreen } from '@/components/StackScreen';
+import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { SupportAlert } from '@/components/support/SupportAlert';
 import { CallbackHistory } from '@/components/support/CallbackHistory';
@@ -63,7 +65,7 @@ function CallNowCard({ target }: Readonly<{ target: SupportTarget }>) {
 
 /** Callback Request — call support now or request a callback. RN twin of mWeb's
  * CallbackContent. */
-export function CallbackScreen() {
+function CallbackContent() {
   const { t } = useTranslation();
   const { loadSupportTarget, requestCallback } = useBouncer();
   const { accent, muted } = useThemeColors();
@@ -178,3 +180,8 @@ export function CallbackScreen() {
     </StackScreen>
   );
 }
+
+export const CallbackScreen = withSupportFlag(CallbackContent, SUPPORT_FLAGS.CALLBACK_REQUEST, {
+  title: (t) => t('mweb.common.callbackRequest'),
+  testID: 'callback-screen',
+});

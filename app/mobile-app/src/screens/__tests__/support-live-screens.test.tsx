@@ -9,6 +9,11 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useSupportPods', () => ({ useSupportPods: jest.fn() }));
 jest.mock('@/hooks/useBouncer', () => ({ useBouncer: jest.fn() }));
+// Support flags by key; one left out reads as the caller's default (on).
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/hooks/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string, fallback: boolean) => mockFlags[key] ?? fallback,
+}));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ canGoBack: () => true, goBack: jest.fn(), navigate: jest.fn() }),
 }));
@@ -33,6 +38,7 @@ const listMyCallbacks = jest.fn();
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockFlags = {};
   mockedPods.mockReturnValue({
     options: [pod],
     selected: pod,
@@ -164,5 +170,29 @@ describe('CallbackScreen', () => {
     await waitFor(() => expect(loadSupportTarget).toHaveBeenCalled());
     fireEvent.press(screen.getByTestId('callback-call-now'));
     expect(openURL).not.toHaveBeenCalled();
+  });
+});
+
+describe('Support flags', () => {
+  const offText =
+    'This option is switched off for now. Please use another way to reach us from Support.';
+
+  it('SOS switched off shows the note under the SOS header, with no form and no SOS sent', () => {
+    mockFlags = { support_sos: false };
+    renderWithProviders(<SosScreen />);
+    expect(screen.getByTestId('sos-screen-title')).toHaveTextContent('SOS');
+    expect(screen.getByText(offText)).toBeOnTheScreen();
+    expect(screen.queryByTestId('sos-send')).toBeNull();
+    expect(getActiveSos).not.toHaveBeenCalled();
+    expect(raiseSos).not.toHaveBeenCalled();
+  });
+
+  it('Callback switched off shows the note under its header, with no request made', () => {
+    mockFlags = { support_callback_request: false };
+    renderWithProviders(<CallbackScreen />);
+    expect(screen.getByTestId('callback-screen-title')).toHaveTextContent('Callback Request');
+    expect(screen.getByText(offText)).toBeOnTheScreen();
+    expect(loadSupportTarget).not.toHaveBeenCalled();
+    expect(requestCallback).not.toHaveBeenCalled();
   });
 });

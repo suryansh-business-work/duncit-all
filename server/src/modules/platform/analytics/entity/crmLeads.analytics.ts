@@ -1,5 +1,7 @@
 import { CRM_LEAD_ENTITY_TYPES, HOST_LEAD_STATUSES, type CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
 import { CANDIDATE_STATUSES } from '@modules/crm/leadResearch/leadResearch.model';
+import { mergeOrder } from '@modules/crm/leadStage/leadFunnel.merge';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 import { consoleLink } from './links';
 import { userNames } from './lookups';
 import type { AnalyticsWindow } from './window';
@@ -24,6 +26,7 @@ import {
 } from './shapes';
 import {
   countLeadsOnDuncit,
+  countWhatsappLeads,
   loadLeads,
   loadResearch,
   mergeOwners,
@@ -34,7 +37,7 @@ import {
 
 /**
  * Analytics > CRM Leads: venue, host, brand, creator and community leads
- * together. How many arrive, where they come from, how good they are, who
+ * together, and every lead the CRM holds (WhatsApp leads too) in one total. How many arrive, where they come from, how good they are, who
  * works on them, how many are won, and what Lead Research finds.
  */
 
@@ -42,15 +45,37 @@ const HOME = consoleLink('crm', '/');
 const QUALITY = consoleLink('crm', '/lead-quality/analytics');
 const RESEARCH = consoleLink('crm', '/lead-research');
 const FOLLOW_UPS = consoleLink('crm', '/reminders');
+const DASHBOARD = consoleLink('crm', '/leads-dashboard');
+
+/** Every lead the CRM holds: the five lead types, then the WhatsApp leads of CRM › Leads › User Leads. */
+const WHATSAPP_LEAD = 'WHATSAPP_LEAD';
+const TOTAL_KEYS = [...CRM_LEAD_ENTITY_TYPES, WHATSAPP_LEAD];
 
 const BANDS = ['0', '1', '2', '3', '4'];
 const OWNER_COLUMNS = ['lead_owner_added', 'lead_owner_open', 'lead_owner_won', 'lead_owner_late'];
 /** The types with a trend line of their own; brand, creator and community leads share the third. */
 const OWN_LINE: ReadonlySet<CrmLeadEntityType> = new Set<CrmLeadEntityType>(['VENUE_LEAD', 'HOST_LEAD']);
-/** Every status a lead of any type can stand on. Venue leads only skip Qualified. */
-const STATUSES = HOST_LEAD_STATUSES;
+/** The built-in stages: their slices keep the translated label every client already has. */
+const BUILT_IN_STATUSES: ReadonlySet<string> = new Set(HOST_LEAD_STATUSES);
+
+/** Every lead type's configured stages, each name once, in an order every type agrees with. */
+async function stageNames(): Promise<string[]> {
+  const lists = await Promise.all(CRM_LEAD_ENTITY_TYPES.map((type) => leadStageService.names(type)));
+  return mergeOrder(lists);
+}
+
+/** One slice per stage; a stage added in Settings is named by itself, as nothing translates it. */
+const stageSlices = (names: readonly string[], counts: ReadonlyMap<string, number>): AnalyticsSlice[] =>
+  names.map((key) => ({ key, label: BUILT_IN_STATUSES.has(key) ? null : key, value: counts.get(key) ?? 0 }));
 
 type Research = Awaited<ReturnType<typeof loadResearch>>;
+
+/** Every lead of each type whenever it was added (the stage tally reads them all), and the WhatsApp leads. */
+function allTimeByType(collections: readonly LeadCollection[], whatsapp: number): Map<string, number> {
+  const counts = new Map<string, number>(collections.map((item) => [item.type, total(item.statuses.map((row) => row.count))]));
+  counts.set(WHATSAPP_LEAD, whatsapp);
+  return counts;
+}
 
 /** One number of the leads added per day, for this period and the one before. */
 const added = (collections: readonly LeadCollection[], window: AnalyticsWindow, valueOf: (row: LeadDay) => number) =>
@@ -90,12 +115,14 @@ function leadKpis(
   figures: LeadFigures,
   found: ResearchFigures,
   waiting: number,
-  onDuncit: number
+  onDuncit: number,
+  allTime: number
 ): AnalyticsKpi[] {
   const { leads, won, scored, score, qualified } = figures;
   const live = (valueOf: (row: LeadLive) => number) => total(collections.flatMap((item) => item.live).map(valueOf));
   const backlog = { higherIsBetter: false, link: HOME };
   return [
+    kpi('lead_total', allTime, null, { link: DASHBOARD }),
     kpi('lead_new', leads.now, leads.before, { link: HOME }),
     kpi('lead_open', live((row) => row.open), null, { link: HOME }),
     kpi('lead_won_rate', ...rate(won, leads), { format: 'PERCENT', link: HOME }),
@@ -165,7 +192,9 @@ function namedSlices(rows: readonly Tally[]): AnalyticsSlice[] {
 function leadBreakdowns(
   collections: readonly LeadCollection[],
   window: AnalyticsWindow,
-  research: Research
+  research: Research,
+  stages: readonly string[],
+  allTime: ReadonlyMap<string, number>
 ): AnalyticsBreakdown[] {
   const perType = new Map<string, number>(
     collections.map((item) => [item.type, added([item], window, (row) => row.leads).now])
@@ -183,7 +212,8 @@ function leadBreakdowns(
   const standing = { scope: 'ALL_TIME', ordered: true } as const;
   return [
     breakdown('lead_by_type', fixedSlices(CRM_LEAD_ENTITY_TYPES, perType)),
-    breakdown('lead_by_status', fixedSlices(STATUSES, perStatus), standing),
+    breakdown('lead_total_by_type', fixedSlices(TOTAL_KEYS, allTime), { scope: 'ALL_TIME', link: DASHBOARD }),
+    breakdown('lead_by_status', stageSlices(stages, perStatus), standing),
     breakdown('lead_by_source', namedSlices(collections.flatMap((item) => item.sources))),
     breakdown('lead_by_city', namedSlices(collections.flatMap((item) => item.cities))),
     breakdown('lead_quality_bands', fixedSlices(BANDS, perBand), { ...standing, link: QUALITY }),
@@ -213,18 +243,21 @@ async function ownerLeaderboard(collections: readonly LeadCollection[]): Promise
 }
 
 export async function crmLeadsAnalytics(window: AnalyticsWindow): Promise<EntityAnalyticsSections> {
-  const [collections, onDuncit, research] = await Promise.all([
+  const [collections, onDuncit, research, stages, whatsapp] = await Promise.all([
     loadLeads(window, new Date()),
     countLeadsOnDuncit(),
     loadResearch(window),
+    stageNames(),
+    countWhatsappLeads(),
   ]);
+  const allTime = allTimeByType(collections, whatsapp);
   const figures = leadFigures(collections, window);
   const found = researchFigures(research, window);
   return linkEverything(
     {
-      kpis: leadKpis(collections, figures, found, research.waiting, onDuncit),
+      kpis: leadKpis(collections, figures, found, research.waiting, onDuncit, total([...allTime.values()])),
       trends: leadTrends(collections, figures, found, window),
-      breakdowns: leadBreakdowns(collections, window, research),
+      breakdowns: leadBreakdowns(collections, window, research, stages, allTime),
       leaderboard: await ownerLeaderboard(collections),
     },
     HOME

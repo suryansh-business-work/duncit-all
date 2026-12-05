@@ -67,6 +67,8 @@ COPY packages/ai-monitoring/package.json ./packages/ai-monitoring/
 COPY packages/media-picker/package.json ./packages/media-picker/
 COPY packages/rich-text/package.json ./packages/rich-text/
 COPY packages/tabs/package.json ./packages/tabs/
+COPY packages/automation-builder/package.json ./packages/automation-builder/
+COPY packages/regex/package.json ./packages/regex/
 COPY packages/dashboard/package.json ./packages/dashboard/
 COPY packages/ui/package.json ./packages/ui/
 COPY packages/table/package.json ./packages/table/

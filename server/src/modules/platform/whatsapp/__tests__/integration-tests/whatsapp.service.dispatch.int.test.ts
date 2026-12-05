@@ -453,6 +453,23 @@ describe('a campaign nobody created yet', () => {
     );
   });
 
+  it('sends again without a second create when a concurrent send made the campaign first', async () => {
+    await globalOn();
+    await synced('HOST_ONBOARDING_REJECTED');
+    projectApi.mockResolvedValue(true);
+    templates.mockResolvedValue([{ name: 'host_onboarding_rejection', status: 'APPROVED' }]);
+    campaigns.mockResolvedValue([
+      { name: 'host_onboarding_rejection', status: 'LIVE', template_name: 'host_onboarding_rejection' },
+    ]);
+    send.mockRejectedValueOnce(CAMPAIGN_MISSING).mockResolvedValueOnce('msg-2');
+
+    const outcome = await whatsappService.send(rejection);
+
+    expect(provision).not.toHaveBeenCalled();
+    expect(outcome).toEqual({ status: 'SENT', reason: '', message_id: 'msg-2' });
+    expect(log.warn).not.toHaveBeenCalledWith('whatsapp', 'provision', expect.anything());
+  });
+
   it('leaves a template Meta has not approved alone', async () => {
     await globalOn();
     await synced('HOST_ONBOARDING_REJECTED');

@@ -109,6 +109,7 @@ describe('CategoryFormDialog', () => {
   it('swaps to the image field and clears the icon when IMAGE is chosen', () => {
     const { setDialog } = renderDialog(dialogState('SUPER', { iconMode: 'ICON', icon: 'Pets' }));
 
+    fireEvent.click(screen.getByTestId('category-tab-appearance'));
     fireEvent.click(screen.getByRole('button', { name: 'Image' }));
 
     expect(formSentTo(setDialog).iconMode).toBe('IMAGE');
@@ -118,6 +119,7 @@ describe('CategoryFormDialog', () => {
   it('ignores a de-select click on the already-active icon mode', () => {
     const { setDialog } = renderDialog(dialogState('SUPER', { iconMode: 'ICON' }));
 
+    fireEvent.click(screen.getByTestId('category-tab-appearance'));
     fireEvent.click(screen.getByRole('button', { name: 'MUI Icon' }));
 
     expect(setDialog).not.toHaveBeenCalled();
@@ -238,13 +240,17 @@ describe('CategoryFormDialog', () => {
     expect(screen.getByText('name already taken')).toBeTruthy();
   });
 
-  it('blocks Save on a blank or whitespace-only name', () => {
-    const { unmount } = renderDialog(dialogState('SUPER', { name: '' }));
-    expect(saveButton().disabled).toBe(true);
-    unmount();
+  it('refuses to save a blank or whitespace-only name and says why on the field', () => {
+    const blank = renderDialog(dialogState('SUPER', { name: '' }));
+    fireEvent.click(saveButton());
+    expect(blank.onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText('Enter a name.')).toBeTruthy();
+    blank.unmount();
 
-    renderDialog(dialogState('SUPER', { name: '   ' }));
-    expect(saveButton().disabled).toBe(true);
+    const spaces = renderDialog(dialogState('SUPER', { name: '   ' }));
+    fireEvent.click(saveButton());
+    expect(spaces.onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText('Enter a name.')).toBeTruthy();
   });
 
   it('submits a named form and shows the busy label while saving', () => {

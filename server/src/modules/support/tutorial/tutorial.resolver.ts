@@ -5,6 +5,8 @@ import type { TableQueryInput } from '@utils/table-query';
 import type { IdLike } from '@utils/request-cache';
 import { loadPublicUser } from '@modules/access/user/user.loaders';
 import { tutorialService } from './tutorial.service';
+import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
+import { SUPPORT_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { tutorialEngagementService, type TutorialFeedArgs } from './tutorialEngagement.service';
 import { tutorialInsightsService, type TutorialInsightsArgs } from './tutorialInsights.service';
 import { tutorialReactionService } from './tutorialReaction.service';
@@ -17,7 +19,7 @@ import { tutorialInputSchema, tutorialTopicInputSchema } from './tutorial.valida
 // its FAQs (see faq.resolver FAQ_RW) — the server is the gate, not the nav.
 const TUTORIAL_RW = ['SUPER_ADMIN', 'CITY_ADMIN', 'SUPPORT_MANAGER'];
 
-export const tutorialResolvers = {
+const resolvers = {
   TutorialComment: {
     // Every comment of a page asks in the same tick: one batched user read.
     author: (parent: { author_id?: IdLike }, _a: unknown, ctx: GraphQLContext) =>
@@ -121,3 +123,24 @@ export const tutorialResolvers = {
       tutorialReactionService.download(requireAuth(ctx).id, args.tutorial_id),
   },
 };
+
+/**
+ * What a member does with a tutorial. With Support > Tutorials off these are
+ * refused; reading the feed and every staff operation keep working, so the
+ * Support desk can still manage the library while it is hidden.
+ */
+export const TUTORIAL_MEMBER_OPERATIONS = [
+  'toggleTutorialLike',
+  'addTutorialComment',
+  'deleteMyTutorialComment',
+  'markTutorialWatched',
+  'toggleTutorialSave',
+  'rateTutorial',
+  'recordTutorialPlay',
+  'recordTutorialShare',
+  'downloadTutorial',
+] as const;
+
+export const tutorialResolvers = gateResolvers(resolvers, SUPPORT_FLAG.TUTORIALS, {
+  fields: TUTORIAL_MEMBER_OPERATIONS,
+});

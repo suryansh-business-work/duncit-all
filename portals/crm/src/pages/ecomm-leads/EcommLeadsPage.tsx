@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
+import type { Mutation, MutationDeleteEcommLeadArgs } from '@duncit/gql-types';
 import { useNavigate } from 'react-router';
 import { Alert, Snackbar, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
@@ -15,6 +16,7 @@ import { useLeadsTableFetch } from '../../hooks/useNearbyLeads';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
 import { useLeadEditorOrigin } from '../../hooks/useLeadEditorFlow';
+import { leadStatusesOf } from '../../lib/leadKinds';
 
 export default function EcommLeadsPage() {
   const { t } = useTranslation();
@@ -28,12 +30,12 @@ export default function EcommLeadsPage() {
   const [error, setError] = useState<string | null>(null);
   const [toDelete, setToDelete] = useState<EcommLead | null>(null);
 
-  const [deleteLead, { loading: deleting }] = useMutation<any>(DELETE_ECOMM_LEAD);
+  const [deleteLead, { loading: deleting }] = useMutation<Pick<Mutation, 'deleteEcommLead'>, MutationDeleteEcommLeadArgs>(DELETE_ECOMM_LEAD);
 
   const { fetchRows, nearby } = useLeadsTableFetch<EcommLead>(ECOMM_LEADS_TABLE, 'ecommLeadsTable');
 
   const statusOptions = useMemo(
-    () => (config.host_lead_statuses ?? []).map((value) => ({ label: value, value })),
+    () => leadStatusesOf(config, 'ECOMM_LEAD').map((value) => ({ label: value, value })),
     [config]
   );
   const priorityOptions = useMemo(

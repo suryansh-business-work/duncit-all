@@ -6,6 +6,7 @@ import HubPage from './pages/HubPage';
 import UsersPage from './pages/UsersPage';
 import UserDetailsPage from './pages/UserDetailsPage';
 import UsersDashboardPage from './pages/users-dashboard/UsersDashboardPage';
+import { LiveUsersPage, LiveUsersTvPage, SharedLivePage } from './pages/live-users';
 import DashboardPage from './pages/DashboardPage';
 import SettingsPage from './pages/SettingsPage';
 import PortalAppSettingsPage from './pages/portal-app-settings';
@@ -28,6 +29,16 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      {/* A share link stands outside the sign-in; the TV screen is signed in but has no console chrome. */}
+      <Route path="/live/:token" element={<SharedLivePage />} />
+      <Route
+        path="/tv/users"
+        element={
+          <RequireAuth getToken={getToken}>
+            <LiveUsersTvPage />
+          </RequireAuth>
+        }
+      />
       <Route
         path="*"
         element={
@@ -40,6 +51,7 @@ export default function App() {
                   <Route path="/users" element={<UsersPage />} />
                   <Route path="/users/:user_id" element={<UserDetailsPage />} />
                   <Route path="/users-dashboard" element={<UsersDashboardPage />} />
+                  <Route path="/users/realtime" element={<LiveUsersPage />} />
                   <Route path="/categories" element={<CategoriesPage />} />
                   <Route path="/locations" element={<LocationsPage />} />
                   <Route path="/location-subscriptions" element={<LocationSubscriptionsPage />} />

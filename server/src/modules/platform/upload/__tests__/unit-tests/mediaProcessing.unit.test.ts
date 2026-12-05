@@ -108,4 +108,42 @@ describe('mediaProcessing', () => {
     const meta = await sharp(out).metadata();
     expect(meta.format).toBe('jpeg');
   });
+
+  describe('keepQuality (an AI or Uploads console upload keeps the original)', () => {
+    /** A picture full of detail, so the JPEG quality shows in its size. Same bytes every run. */
+    const detailed = (width: number, height: number) => {
+      const pixels = Buffer.alloc(width * height * 3);
+      let seed = 7;
+      for (let i = 0; i < pixels.length; i += 1) {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        pixels[i] = seed % 256;
+      }
+      return sharp(pixels, { raw: { width, height, channels: 3 } }).png().toBuffer();
+    };
+
+    it('returns the very same bytes even with compression on and a size cap it is far over', async () => {
+      const source = await png(1500, 500);
+      const out = await processImageBytes({
+        fileBytes: source,
+        mimeType: 'image/png',
+        setting: setting({ image_max_dimension: 320 }),
+        keepQuality: true,
+      });
+      expect(out).toBe(source);
+    });
+
+    it('still turns a format the admin does not allow into JPEG, at full size and higher quality than the compressed one', async () => {
+      const source = await detailed(400, 300);
+      const kept = await processImageBytes({ fileBytes: source, mimeType: 'image/png', setting: setting({ image_max_dimension: 100 }), forceJpeg: true, keepQuality: true });
+      const squeezed = await processImageBytes({ fileBytes: source, mimeType: 'image/png', setting: setting({ image_max_dimension: 100 }), forceJpeg: true });
+
+      const keptMeta = await sharp(kept).metadata();
+      expect([keptMeta.format, keptMeta.width, keptMeta.height]).toEqual(['jpeg', 400, 300]);
+      const squeezedMeta = await sharp(squeezed).metadata();
+      expect([squeezedMeta.width, squeezedMeta.height]).toEqual([100, 75]);
+      // Same pixels at full size: quality 95 must weigh more than quality 80 would at that size.
+      const at80 = await sharp(source).jpeg({ quality: 80, mozjpeg: true }).toBuffer();
+      expect(kept.length).toBeGreaterThan(at80.length);
+    });
+  });
 });

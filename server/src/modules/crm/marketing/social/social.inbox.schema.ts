@@ -621,6 +621,8 @@ export const socialInboxTypeDefs = gql`
     assignSocialConversation(id: ID!, user_id: ID): SocialConversationThread!
     setSocialConversationStatus(id: ID!, status: SocialInboxStatus!): SocialConversationThread!
     markSocialConversationRead(id: ID!): SocialConversationThread!
+    "Mark every unread chat of one network as read, as the sidebar's Mark all as read does. Returns how many were unread."
+    markSocialConversationsRead(platform: SocialPlatform!): Int!
     updateSocialSettings(input: SocialSettingsInput!): SocialSettings!
     "Put the person into the Marketing pipeline (matched by Instagram handle) and link the conversation to the lead."
     createLeadFromSocialConversation(id: ID!): SocialConversationLead!

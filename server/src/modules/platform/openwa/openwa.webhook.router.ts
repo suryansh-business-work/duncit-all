@@ -1,6 +1,7 @@
 import express, { type Router } from 'express';
 import { logs } from '@observability/log';
-import { parsePayload, storeEvent, validSignature } from './openwa.events';
+import { routeOpenWaEvent } from '@modules/ai/automation/bot/bot.openwa';
+import { accountForSession, parsePayload, storeEvent, validSignature } from './openwa.events';
 import { getOpenWaSettings, webhookSecret } from './openwa.settings';
 
 /**
@@ -30,12 +31,19 @@ export function buildOpenWaRouter(): Router {
       res.sendStatus(202);
       return;
     }
+    let fresh = false;
     try {
-      await storeEvent(payload, req.get('x-openwa-idempotency-key') ?? null, req.get('x-openwa-delivery-id') ?? null);
+      fresh = await storeEvent(payload, req.get('x-openwa-idempotency-key') ?? null, req.get('x-openwa-delivery-id') ?? null);
       res.sendStatus(200);
     } catch (error) {
       logs.server.error('openwa-webhook', 'store', { error, event: payload.event });
       res.sendStatus(500);
+      return;
+    }
+    // After the answer: the WhatsApp bots on that number. A repeat delivery was handled the first time.
+    if (fresh) {
+      const account = await accountForSession(payload.sessionId).catch(() => null);
+      await routeOpenWaEvent(payload.event, payload.data, account);
     }
   });
   return router;

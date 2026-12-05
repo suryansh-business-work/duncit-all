@@ -3,6 +3,8 @@ import { Chip, Stack } from '@mui/material';
 import ContactSupportIcon from '@mui/icons-material/ContactSupport';
 import { DuncitButton } from '@duncit/buttons';
 import { useNavigate } from 'react-router';
+import { SUPPORT_FLAGS } from '@duncit/utils';
+import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
 import type PodDetailAccordions from '../pod-details-page/PodDetailAccordions';
 
@@ -14,6 +16,8 @@ interface PodHashtagsAndSupportProps {
 export default function PodHashtagsAndSupport({ pod }: Readonly<PodHashtagsAndSupportProps>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  // The door opens a new ticket, so it goes while ticket creation is switched off.
+  const ticketOpenOn = useFeatureFlag(SUPPORT_FLAGS.TICKET_OPEN, true);
   const supportSubject = `Support - ${pod.pod_title}`;
   return (
     <>
@@ -25,20 +29,22 @@ export default function PodHashtagsAndSupport({ pod }: Readonly<PodHashtagsAndSu
         </Stack>
       )}
 
-      <DuncitButton
-        variant="text"
-        size="small"
-        startIcon={<ContactSupportIcon />}
-        data-testid="pod-details-contact-support"
-        onClick={() =>
-          navigate(
-            `/support/tickets?category=BOOKING&podId=${pod.id}&podTitle=${encodeURIComponent(pod.pod_title)}&subject=${encodeURIComponent(supportSubject)}`
-          )
-        }
-        sx={{ alignSelf: 'flex-start', fontWeight: 600 }}
-      >
-        {t('mweb.podDetails.contactSupport')}
-      </DuncitButton>
+      {ticketOpenOn && (
+        <DuncitButton
+          variant="text"
+          size="small"
+          startIcon={<ContactSupportIcon />}
+          data-testid="pod-details-contact-support"
+          onClick={() =>
+            navigate(
+              `/support/tickets?category=BOOKING&podId=${pod.id}&podTitle=${encodeURIComponent(pod.pod_title)}&subject=${encodeURIComponent(supportSubject)}`
+            )
+          }
+          sx={{ alignSelf: 'flex-start', fontWeight: 600 }}
+        >
+          {t('mweb.podDetails.contactSupport')}
+        </DuncitButton>
+      )}
     </>
   );
 }

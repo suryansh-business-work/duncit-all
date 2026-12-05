@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
 
-import { FieldLabel } from '@/components/Field';
+import { FieldLabel, FieldErrorText } from '@/components/Field';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -88,11 +88,7 @@ export function DateTimeField({
           {format(parsed, fmt.dateTimeInputFormat)}
         </Text>
       ) : null}
-      {error ? (
-        <Text role="alert" testID={`${testID}-error`} fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <FieldErrorText testID={`${testID}-error`}>{error}</FieldErrorText> : null}
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={closeSheet}>
         <ModalThemeScope>

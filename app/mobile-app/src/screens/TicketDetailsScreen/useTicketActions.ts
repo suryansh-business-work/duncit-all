@@ -4,6 +4,7 @@ import type { useTicketDetails } from '@/hooks/useUnifiedTickets';
 import { TranscriptFormat } from '@/generated/graphql/graphql';
 import { shareTranscript } from '@/utils/transcript';
 import { toErrorMessage } from '@/utils/errors';
+import { useSupportTicketFlags } from '@/hooks/useSupportTicketFlags';
 
 type Details = ReturnType<typeof useTicketDetails>;
 
@@ -13,6 +14,7 @@ type Details = ReturnType<typeof useTicketDetails>;
  */
 export function useTicketActions(details: Details) {
   const { reply, reopen, resolve, submitFeedback, getTranscript, emailTranscript } = details;
+  const { reopenOn, ratingOn } = useSupportTicketFlags();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [reopenOpen, setReopenOpen] = useState(false);
@@ -65,7 +67,8 @@ export function useTicketActions(details: Details) {
       setConfirmOpen(false);
       setFeedbackDone(false);
       setFeedbackError('');
-      setFeedbackOpen(true);
+      // No rating prompt while ticket rating is switched off.
+      setFeedbackOpen(ratingOn);
     } finally {
       setResolveBusy(false);
     }
@@ -103,6 +106,8 @@ export function useTicketActions(details: Details) {
   };
 
   return {
+    reopenOn,
+    ratingOn,
     busy,
     error,
     submitReply,

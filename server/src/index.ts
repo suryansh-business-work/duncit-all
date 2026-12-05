@@ -159,6 +159,7 @@ import {
 } from '@microservices/chat';
 import { attachBouncerHandlers } from '@modules/support/bouncer/bouncer.socket';
 import { attachChallengeHandlers } from '@modules/engagement/challenge/runtime/challenge.socket';
+import { attachLiveUsersHandlers } from '@modules/platform/analytics/liveUsers/liveUsers.socket';
 import { attachCallHandlers } from '@modules/crm/call/call.socket';
 import { buildCallWebhookRouter } from '@modules/crm/call/call.webhook';
 import { buildVobizWebhookRouter } from '@modules/crm/call/vobiz/vobiz.webhook';
@@ -1303,6 +1304,7 @@ async function bootstrap() {
   // Vobiz call audio (real-time AI calls, live transcription) on its own WebSocket path.
   attachCallStreamServer(httpServer);
   attachChallengeHandlers();
+  attachLiveUsersHandlers();
 
   const port = Number(process.env.PORT || 2001);
   await new Promise<void>((resolve) => httpServer.listen({ port }, resolve));

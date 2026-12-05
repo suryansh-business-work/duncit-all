@@ -76,9 +76,11 @@ describe('catalogFor', () => {
       'finance_approve_payment_release',
       'finance_refund_payment',
     ]);
-    // mcp_search_tools mentions "refund payment" as an example in its description.
+    // mcp_search_tools mentions "refund payment" as an example in its description;
+    // pods_delete_pod's field doc says every payment is refunded.
     expect(catalogFor(catalog, PODS_STAFF, settings(), { search: '  REFUND ' }).tools.map((tool) => tool.name)).toEqual([
       'mcp_search_tools',
+      'pods_delete_pod',
       'finance_refund_payment',
     ]);
   });
@@ -88,9 +90,10 @@ describe('catalogFor', () => {
     expect(categories.slice(0, 3)).toEqual([
       // One tool per OpenWA capability (the gateway registry's), so its count moves with the registry.
       { category: 'openwa', label: 'OpenWA (WhatsApp gateway)', tools: catalog.tools.filter((tool) => tool.category === 'openwa').length },
+      // The 24 AiSensy delivery tools (tools/aisensy).
+      { category: 'communications', label: 'Communications', tools: 24 },
       // 13 lead research tools (PRD 31) + list_crm_leads_to_move and move_crm_leads + get_lead_verification_diagnostics and preview_lead_quality_recalculation.
       { category: 'crm', label: 'CRM', tools: 17 },
-      { category: 'pods', label: 'Pods', tools: 13 },
     ]);
     expect(categories.find((entry) => entry.category === 'mcp')).toEqual({ category: 'mcp', label: 'MCP', tools: 8 });
     expect(categories.find((entry) => entry.category === 'finance')).toEqual({ category: 'finance', label: 'Finance', tools: 3 });

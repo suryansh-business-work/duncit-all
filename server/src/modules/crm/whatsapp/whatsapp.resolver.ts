@@ -6,6 +6,7 @@ import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import type { WaConnectionDoc } from './whatsapp.model';
+import { waEngineOptions } from './whatsapp.engines';
 import type { WaQuery, WaSelection } from './whatsapp.filters';
 import type { LeadEdit } from './whatsapp.leads';
 import { toCommunity, toContact, toExtraction, toGroup, toUserLead } from './whatsapp.map';
@@ -16,6 +17,9 @@ import { plainProblemOrNull, withPlainProblems } from './whatsapp.problems';
 const RW = [...CRM_RW];
 /** Who may look at the linked numbers and their groups: CRM, and Communications, whose WhatsApp page runs the same groups. Linking a number stays CRM's. */
 const READ = [...CRM_RW, 'COMMUNICATIONS_MANAGER'];
+/** Linking a number and reading the linked ones: CRM, and the Agents console, whose WhatsApp bots run on the same numbers. Logging a number out stays CRM's. */
+const LINK = [...CRM_RW, 'AGENTS_MANAGER'];
+const LINK_READ = [...READ, 'AGENTS_MANAGER'];
 /** What older CRM builds get in place of a key they never showed. */
 const MASKED_KEY = '********';
 
@@ -58,6 +62,7 @@ function toConnection(conn: WaConnectionDoc) {
     phone: conn.phone ?? null,
     name: conn.push_name || null,
     is_linked: !!conn.phone,
+    engine: conn.engine,
     last_error: plainProblemOrNull(conn.last_error),
     connected_at: conn.connected_at ? new Date(conn.connected_at).toISOString() : null,
   };
@@ -73,19 +78,23 @@ export const waLeadsResolvers = {
   WaContact: { duncit_user: matchedUser },
   Query: withPlainProblems({
     waAccounts: async (_p: unknown, args: { refresh?: boolean | null }, ctx: GraphQLContext) => {
-      requireRole(ctx, READ);
+      requireRole(ctx, LINK_READ);
       return (await waAccounts.list({ refresh: args.refresh === true })).map(toConnection);
+    },
+    waEngines: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, LINK_READ);
+      return waEngineOptions();
     },
     waConnection: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
       requireRole(ctx, READ);
       return toConnection(await whatsappService.getConnection(args.account_id));
     },
     waStatus: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, LINK);
       return toConnection(await waAccounts.refresh(args.account_id));
     },
     waQr: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, LINK);
       return whatsappService.qr(args.account_id);
     },
     waLeadStats: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
@@ -141,20 +150,20 @@ export const waLeadsResolvers = {
       const { connection } = await whatsappService.generateApiKey(args);
       return { api_key: MASKED_KEY, connection: toConnection(connection) };
     },
-    waAddAccount: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      const user = requireRole(ctx, RW);
-      return toConnection(await waAccounts.add(await actor(user)));
+    waAddAccount: async (_p: unknown, args: { engine?: string | null }, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, LINK);
+      return toConnection(await waAccounts.add(await actor(user), args.engine));
     },
     waConnect: async (_p: unknown, args: AccountArg & { restart?: boolean | null }, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, LINK);
       return toConnection(await whatsappService.connect({ restart: args.restart === true, account: args.account_id }));
     },
     waPairingCode: async (_p: unknown, args: AccountArg & { phone: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, LINK);
       return waAccounts.pairingCode(args.account_id, args.phone);
     },
     waDisconnect: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, LINK);
       return toConnection(await whatsappService.disconnect(args.account_id));
     },
     waLogout: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
@@ -162,7 +171,7 @@ export const waLeadsResolvers = {
       return toConnection(await waAccounts.logout(args.account_id, await actor(user)));
     },
     waCancelLinking: async (_p: unknown, args: AccountArg, ctx: GraphQLContext) => {
-      requireRole(ctx, RW);
+      requireRole(ctx, LINK);
       return waAccounts.cancelLinking(args.account_id);
     },
     waRefresh: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {

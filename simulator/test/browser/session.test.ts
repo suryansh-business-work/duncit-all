@@ -25,8 +25,9 @@ describe('opening a session', () => {
     expect(browser.context.setDefaultNavigationTimeout).toHaveBeenCalledExactlyOnceWith(30_000);
     expect(browser.context.addCookies).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({ name: 'duncit_consent', domain: 'app.duncit.test', secure: true })]);
     expect([...browser.context.bindings.keys()]).toEqual([GUARD_BINDING]);
-    expect(browser.context.scripts).toHaveLength(1);
-    expect(browser.context.scripts[0]).toContain('{"maskPersonalText":false,"selectors":[".salary"],"binding":"__duncitSimReport"}');
+    expect(browser.context.scripts).toHaveLength(2);
+    expect(browser.context.scripts[0]).toContain('"key":"duncit.consent"');
+    expect(browser.context.scripts[1]).toContain('{"maskPersonalText":false,"selectors":[".salary"],"binding":"__duncitSimReport"}');
     expect(browser.context.route).toHaveBeenCalledExactlyOnceWith('**/*', expect.any(Function));
     expect(browser.page.goto).toHaveBeenCalledExactlyOnceWith(START_URL, { waitUntil: 'domcontentloaded', timeout: 30_000 });
     expect(browser.page.screencast.start).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ size: { width: 780, height: 1688 } }));

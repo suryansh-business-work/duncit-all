@@ -8,11 +8,11 @@ import {
   Legend,
   LinearScale,
   Tooltip,
-  type ChartOptions,
 } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
 import { formatDay, useTranslation } from '@duncit/app-settings';
 import { SectionCard, chartSeriesColor } from '@duncit/ui';
+import { dailyBarOptions } from '../../../lib/dailyBarOptions';
 import type { Msg91WidgetDay } from '../queries';
 
 // Chart.js keeps one global registry; this is everything a bar chart with a legend draws.
@@ -42,34 +42,7 @@ export default function DailyChart({ days }: Readonly<{ days: readonly Msg91Widg
     }),
     [days, t, theme]
   );
-  const options = useMemo<ChartOptions<'bar'>>(
-    () => ({
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: {
-          position: 'top',
-          align: 'start',
-          labels: { color: theme.palette.text.secondary, boxWidth: 10, boxHeight: 10, usePointStyle: true },
-        },
-      },
-      scales: {
-        x: {
-          grid: { display: false },
-          ticks: { color: theme.palette.text.secondary, maxTicksLimit: 12, autoSkip: true, maxRotation: 0 },
-        },
-        y: {
-          beginAtZero: true,
-          grid: { color: theme.palette.divider },
-          border: { display: false },
-          ticks: { color: theme.palette.text.secondary, maxTicksLimit: 5, precision: 0 },
-        },
-      },
-    }),
-    [theme]
-  );
+  const options = useMemo(() => dailyBarOptions(theme, false), [theme]);
 
   return (
     <SectionCard title={t('tech.msg91.chartTitle')}>

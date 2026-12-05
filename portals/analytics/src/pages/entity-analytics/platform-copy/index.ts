@@ -24,6 +24,7 @@ import { WHATSAPP_COSTS_COPY } from './whatsapp-costs';
 import { OPENAI_COSTS_COPY } from './openai-costs';
 import { PRODUCT_COPY } from './product';
 import { APP_INSIGHTS_COPY } from './app-insights';
+import { APP_DOWNLOADS_COPY } from './app-downloads';
 import { GOOGLE_ANALYTICS_COPY } from './google-analytics';
 import { VENUE_SERVICES_COPY } from './venue-services';
 import { INCENTIVES_COPY } from './incentives';
@@ -90,6 +91,7 @@ const PAGES: readonly PageCopy[] = [
   OPENAI_COSTS_COPY,
   PRODUCT_COPY,
   APP_INSIGHTS_COPY,
+  APP_DOWNLOADS_COPY,
   GOOGLE_ANALYTICS_COPY,
   VENUE_SERVICES_COPY,
   INCENTIVES_COPY,

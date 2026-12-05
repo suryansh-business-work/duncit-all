@@ -24,6 +24,9 @@ vi.mock('../../src/pages/entity-analytics/EntityAnalyticsPage', () => ({
 vi.mock('../../src/pages/google-analytics/insights/GoogleAnalyticsInsightsPage', () => ({
   default: () => <div data-testid="google-analytics-insights" />,
 }));
+vi.mock('../../src/pages/app-downloads/AppDownloadsPage', () => ({
+  default: () => <div data-testid="app-downloads-page" />,
+}));
 vi.mock('../../src/pages/google-analytics/GoogleAnalyticsTagsPage', () => ({
   default: () => <div data-testid="google-analytics-tags" />,
 }));
@@ -101,6 +104,19 @@ describe('Analytics routes', () => {
     await open(path);
     expect(byTestId('app-shell').contains(byTestId('clickstream-page'))).toBe(true);
     expect(byTestId('clickstream-page').textContent).toBe(path);
+  });
+
+  it('opens App Downloads on its own page, not the plain dashboard its spec also lists', async () => {
+    session.token = 'fixture-session';
+    await open('/app-downloads');
+    expect(byTestId('app-shell').contains(byTestId('app-downloads-page'))).toBe(true);
+    expect(queryTestId('analytics-page')).toBeNull();
+  });
+
+  it('keeps App Downloads behind the sign-in', async () => {
+    await open('/app-downloads');
+    expect(queryTestId('login-page')).not.toBeNull();
+    expect(queryTestId('app-downloads-page')).toBeNull();
   });
 
   it('keeps Clickstream behind the sign-in', async () => {

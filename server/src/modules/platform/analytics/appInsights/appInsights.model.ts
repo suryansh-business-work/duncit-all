@@ -1,5 +1,5 @@
 import { Schema, model, type Document } from 'mongoose';
-import type { AppInsightDimension, AppInsightStore } from './appInsights.metrics';
+import { APP_INSIGHT_DIMENSIONS, type AppInsightDimension, type AppInsightStore } from './appInsights.metrics';
 
 /**
  * App Insights' history: what Google Play and the App Store reported about the
@@ -13,14 +13,13 @@ import type { AppInsightDimension, AppInsightStore } from './appInsights.metrics
  */
 
 const STORES = ['GOOGLE_PLAY', 'APP_STORE'] as const;
-const DIMENSIONS = ['TOTAL', 'COUNTRY', 'VERSION'] as const;
 
 export interface IAppInsightDay extends Document {
   store: AppInsightStore;
   /** The store's own calendar day, yyyy-MM-dd. */
   day: string;
   dimension: AppInsightDimension;
-  /** '' for TOTAL; a country code; a version. */
+  /** '' for TOTAL; a country code; a version; a device type. */
   key: string;
   /** Metric name → value. Only what the store reported is present. */
   m: Record<string, number>;
@@ -31,7 +30,7 @@ const appInsightDaySchema = new Schema<IAppInsightDay>(
   {
     store: { type: String, enum: STORES, required: true },
     day: { type: String, required: true },
-    dimension: { type: String, enum: DIMENSIONS, required: true },
+    dimension: { type: String, enum: APP_INSIGHT_DIMENSIONS, required: true },
     key: { type: String, default: '' },
     m: { type: Schema.Types.Mixed, default: {} },
     updated_at: { type: Date, default: Date.now },
@@ -60,6 +59,14 @@ export interface IAppInsightState extends Document {
   report_request_id: string;
   /** The last day whose reviews were read completely — the next sync starts a little before it. */
   reviews_through: string;
+  /**
+   * The newest store day the store has published a report for (yyyy-MM-dd,
+   * the store's own zone) — whether or not anything happened that day. A day
+   * after it is "not reported yet", never zero.
+   */
+  reported_through: string;
+  /** App Store only: the ONE_TIME_SNAPSHOT report request that carries the history from before the ONGOING one began. */
+  snapshot_request_id: string;
 }
 
 const appInsightStateSchema = new Schema<IAppInsightState>(
@@ -73,6 +80,8 @@ const appInsightStateSchema = new Schema<IAppInsightState>(
     app_id: { type: String, default: '' },
     report_request_id: { type: String, default: '' },
     reviews_through: { type: String, default: '' },
+    reported_through: { type: String, default: '' },
+    snapshot_request_id: { type: String, default: '' },
   },
   { collection: 'app_insight_states' }
 );

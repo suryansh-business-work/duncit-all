@@ -5,6 +5,8 @@ import type { CrmStaffUser } from '../api/crm.types';
 
 /** How long typing settles before the team list is searched again. */
 export const STAFF_SEARCH_DEBOUNCE_MS = 250;
+/** How many team members an Assigned To filter lists: the whole CRM team, a small group. */
+export const STAFF_FILTER_LIMIT = 50;
 const EMPTY: CrmStaffUser[] = [];
 
 /**

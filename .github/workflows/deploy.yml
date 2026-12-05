@@ -2992,7 +2992,7 @@ jobs:
           }
           with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "mkdir -p ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/nginx ${{ env.STACK_DIR }}/open-wa-data ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media ${{ env.STACK_DIR }}/vps-private ${{ env.STACK_DIR }}/whisper-data ${{ env.STACK_DIR }}/whisper-models && chown 10001 ${{ env.STACK_DIR }}/whisper-data ${{ env.STACK_DIR }}/whisper-models"
+            "mkdir -p ${{ env.STACK_DIR }} ${{ env.STACK_DIR }}/nginx ${{ env.STACK_DIR }}/open-wa-data ${{ env.STACK_DIR }}/open-wa-baileys-data ${{ env.STACK_DIR }}/app-builds ${{ env.STACK_DIR }}/vps-media ${{ env.STACK_DIR }}/vps-private ${{ env.STACK_DIR }}/whisper-data ${{ env.STACK_DIR }}/whisper-models && chown 10001 ${{ env.STACK_DIR }}/whisper-data ${{ env.STACK_DIR }}/whisper-models"
           # The speech service's first key: made on the host, once, and known to the two
           # containers there only. The server replaces it with its own over the private network.
           with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
@@ -3130,6 +3130,9 @@ jobs:
               echo
               # open-wa is optional/stateful — never block the gate on it.
               curl -fsSI http://127.0.0.1:$((2024+O))/ | head -1 || true
+              # The Baileys gateway has no host port; asked from inside its container, never blocking.
+              echo -n "open-wa-baileys: "
+              docker exec ${{ env.CONTAINER_PREFIX }}open-wa-baileys curl -fsS http://localhost:2024/api/health/ready | head -c 120 || true; echo
               # Duncit Lite answers /health once its own database is connected.
               echo -n "$((2040+O)) lite: "
               curl -fsS http://127.0.0.1:$((2040+O))/health | head -c 120; echo

@@ -50,6 +50,10 @@ export interface WaManualLogInput {
   /** Empty on a clean send; AiSensy's own sentence on a rejected one. */
   reason?: string;
   duration_ms: number;
+  /** The values that filled the template's dynamic button links. */
+  buttons?: readonly { index: number; value: string }[];
+  /** The person who pressed Send. */
+  initiated_by?: { id: string; name: string } | null;
 }
 
 /**
@@ -60,8 +64,8 @@ export interface WaManualLogInput {
  * to stop a domain event firing twice, and somebody testing the same template
  * twice on purpose must not be refused the second one.
  */
-export async function recordManualSend(input: WaManualLogInput): Promise<void> {
-  await WaMessageLogModel.create({
+export async function recordManualSend(input: WaManualLogInput): Promise<string> {
+  const row = await WaMessageLogModel.create({
     event_key: input.key,
     campaign: input.campaign,
     // Our consent category, not Meta's. A message a person sent by hand is a
@@ -79,5 +83,13 @@ export async function recordManualSend(input: WaManualLogInput): Promise<void> {
     msg_rate: input.msg_rate ?? 0,
     duration_ms: input.duration_ms,
     holds_slot: false,
-  }).catch((error) => logs.server.warn('whatsapp', 'record', { error, event: input.key }));
+    button_values: (input.buttons ?? []).map((button) => ({ index: button.index, value: button.value })),
+    initiated_by_id: input.initiated_by?.id ?? '',
+    initiated_by_name: input.initiated_by?.name ?? '',
+  }).catch((error) => {
+    logs.server.warn('whatsapp', 'record', { error, event: input.key });
+    return null;
+  });
+  // The row's id is what a test-send hands back, so its delivery can be followed in the log.
+  return row ? String(row._id) : '';
 }

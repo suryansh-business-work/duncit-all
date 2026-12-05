@@ -25,6 +25,8 @@ const renderType = (f: FeatureFlagRow, t: Translate) =>
 const typeValue = (f: FeatureFlagRow) => (f.is_system ? 'System' : 'Custom');
 
 const enabledValue = (f: FeatureFlagRow) => (f.enabled ? 'Yes' : 'No');
+const groupValue = (f: FeatureFlagRow) => f.parent_key ?? '—';
+const effectiveValue = (f: FeatureFlagRow) => (f.effective_enabled ? 'Yes' : 'No');
 
 interface Props {
   fetchRows: TableFetch<FeatureFlagRow>;
@@ -63,7 +65,19 @@ export default function FeatureFlagsTable({
         cellRenderer: renderEnabled,
         valueGetter: enabledValue,
       },
+      {
+        // On right now (own switch AND group): computed by the server per row,
+        // so it is shown but not sorted or filtered on.
+        field: 'effective_enabled',
+        headerName: t('tech.featureFlags.onNow'),
+        width: 100,
+        type: 'text',
+        sortable: false,
+        filterable: false,
+        valueGetter: effectiveValue,
+      },
       { field: 'key', headerName: t('tech.featureFlags.key'), flex: 1, minWidth: 160, type: 'text', cellRenderer: renderKey },
+      { field: 'parent_key', headerName: t('tech.featureFlags.group'), width: 150, type: 'text', valueGetter: groupValue },
       { field: 'name', headerName: t('shell.common.name'), flex: 1, minWidth: 160, type: 'text' },
       {
         field: 'description',

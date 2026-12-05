@@ -23,6 +23,8 @@ services:
       OTEL_SERVICE_NAME: duncit-server-staging
       # Reach the staging WhatsApp gateway over the staging compose network.
       OPENWA_INTERNAL_URL: http://open-wa:2024
+      # The second gateway, on the Baileys engine (open-wa-baileys below).
+      OPENWA_BAILEYS_INTERNAL_URL: http://open-wa-baileys:2024
       # Where the staging gateway posts its events (signed): this server on the staging network.
       OPENWA_WEBHOOK_URL: http://server:2001/openwa/webhook
       # The staging CRM email verifier, over the staging compose network.
@@ -173,6 +175,29 @@ services:
       - /opt/duncit-staging/open-wa-data:/app/data
     shm_size: "1gb"
     # OpenWA 0.32 force-exits after an 82 s teardown; a shorter grace period kills it mid-save.
+    stop_grace_period: 90s
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:2024/api/health/ready || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # The same gateway image on the Baileys engine. A gateway runs one engine, and WhatsApp Web
+  # (whatsapp-web.js above) can no longer create groups, read catalogs, edit labels or reject
+  # calls, so accounts linked here do those. Own data dir: an account stays on the gateway it
+  # was linked on. Same open-wa.env (master key, webhook allow-list); only the engine differs.
+  # Baileys needs no browser, so no shm_size. Internal only: the server reaches it by name.
+  open-wa-baileys:
+    image: ${DOCKERHUB_USERNAME}/duncit-open-wa-server:${IMAGE_TAG:-staging}
+    container_name: duncit-staging-open-wa-baileys
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit-staging/open-wa.env
+    environment:
+      ENGINE_TYPE: baileys
+    volumes:
+      - /opt/duncit-staging/open-wa-baileys-data:/app/data
     stop_grace_period: 90s
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:2024/api/health/ready || exit 1"]

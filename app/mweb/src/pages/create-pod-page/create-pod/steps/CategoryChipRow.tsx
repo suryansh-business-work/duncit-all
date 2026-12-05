@@ -4,15 +4,17 @@ import { Box } from '@mui/material';
 interface Props {
   label: string;
   testId: string;
+  /** A row of mutually exclusive choices is a radiogroup; a filter row stays a plain group. */
+  role?: 'group' | 'radiogroup';
   children: ReactNode;
 }
 
 /** A single line of chips that scrolls sideways instead of wrapping, so every
  * option stays one swipe away on a phone. */
-export default function CategoryChipRow({ label, testId, children }: Readonly<Props>) {
+export default function CategoryChipRow({ label, testId, role = 'group', children }: Readonly<Props>) {
   return (
     <Box
-      role="group"
+      role={role}
       aria-label={label}
       data-testid={testId}
       sx={{

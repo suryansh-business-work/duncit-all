@@ -154,6 +154,13 @@ export const SOCIAL_CHAT_NAV = gql`
   }
 `;
 
+/** The sidebar's Mark all as read: every unread chat of one network; how many were unread comes back. */
+export const MARK_SOCIAL_CONVERSATIONS_READ = gql`
+  mutation MarkSocialConversationsRead($platform: SocialPlatform!) {
+    markSocialConversationsRead(platform: $platform)
+  }
+`;
+
 export const SOCIAL_CHAT_CHANNELS = gql`
   query SocialChatChannels {
     socialChatChannels {

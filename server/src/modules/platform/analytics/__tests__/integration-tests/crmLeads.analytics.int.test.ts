@@ -8,6 +8,9 @@ import { UserModel } from '@modules/access/user/user.model';
 import { CommunityLeadModel, CreatorLeadModel } from '@modules/crm/prospectLead/prospectLead.model';
 import { EcommLeadModel, HostLeadModel, VenueLeadModel } from '@modules/crm/crm/crm.model';
 import { LeadCandidateModel } from '@modules/crm/leadResearch/leadResearch.model';
+import { LeadStageModel } from '@modules/crm/leadStage/leadStage.model';
+import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
+import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
 import { crmLeadsAnalytics } from '../../entity/crmLeads.analytics';
 import { resolveWindow } from '../../entity/window';
 import { total, type EntityAnalyticsSections } from '../../entity/shapes';
@@ -178,6 +181,12 @@ describe('crmLeadsAnalytics', () => {
     beforeEach(async () => {
       await seedLeads();
       await seedResearch();
+      // WhatsApp leads of the CRM's own account count into the total; another account's do not.
+      await WaUserLeadModel.collection.insertMany([
+        { connection_key: 'default', phone: '1', created_at: ago(400) },
+        { connection_key: 'default', phone: '2', created_at: ago(1) },
+        { connection_key: 'other', phone: '3', created_at: ago(1) },
+      ]);
       page = await crmLeadsAnalytics(window);
     });
 
@@ -187,6 +196,20 @@ describe('crmLeadsAnalytics', () => {
       // 85, 100 and 15 against the previous period's single 55; unscored leads are left out.
       expect(kpi(page, 'lead_quality_score')).toMatchObject({ value: 66.7, previous: 55, format: 'DECIMAL' });
       expect(kpi(page, 'lead_qualified_rate')).toMatchObject({ value: 66.7, previous: 0 });
+    });
+
+    it('adds every lead the CRM holds, whenever it was added, into one total', () => {
+      expect(page.kpis[0]).toMatchObject({ key: 'lead_total', value: 11, previous: null, format: 'COUNT' });
+      expect(page.kpis[0].link).toEqual({ surface: 'crm', path: '/leads-dashboard' });
+      expect(slices(page, 'lead_total_by_type')).toEqual({
+        VENUE_LEAD: 4,
+        HOST_LEAD: 2,
+        ECOMM_LEAD: 1,
+        CREATOR_LEAD: 1,
+        COMMUNITY_LEAD: 1,
+        WHATSAPP_LEAD: 2,
+      });
+      expect(page.breakdowns.find((item) => item.key === 'lead_total_by_type')).toMatchObject({ scope: 'ALL_TIME' });
     });
 
     it('counts what stands open right now, whenever it was added', () => {
@@ -279,5 +302,30 @@ describe('crmLeadsAnalytics', () => {
     expect(slices(page, 'lead_by_status').Won).toBe(0);
     expect(slices(page, 'lead_by_city')).toEqual({});
     expect(page.leaderboard?.rows).toEqual([]);
+  });
+
+  it('counts a lead as won on its type’s Won stage, whatever it is called now', async () => {
+    await LeadStageModel.create([
+      { entity_type: 'CREATOR_LEAD', name: 'Pitched', name_key: 'pitched', tone: 'INFO', phase: 'SALES', outcome: 'OPEN', sort_order: 0 },
+      { entity_type: 'CREATOR_LEAD', name: 'Signed', name_key: 'signed', tone: 'SUCCESS', phase: 'SALES', outcome: 'WON', sort_order: 1 },
+      { entity_type: 'CREATOR_LEAD', name: 'Passed', name_key: 'passed', tone: 'ERROR', phase: 'SALES', outcome: 'LOST', sort_order: 2 },
+    ]);
+    leadStageService.forget('CREATOR_LEAD');
+    await CreatorLeadModel.create([
+      { creator_name: 'Kabir', lead_status: 'Signed', created_at: ago(2) },
+      { creator_name: 'Meera', lead_status: 'Passed', created_at: ago(2) },
+      // An old status that is no longer a stage still counts as open.
+      { creator_name: 'Old', lead_status: 'Won', created_at: ago(2) },
+    ]);
+
+    const page = await crmLeadsAnalytics(window);
+
+    expect(kpi(page, 'lead_won_rate')?.value).toBe(33.3);
+    expect(kpi(page, 'lead_open')?.value).toBe(1);
+    // A stage added in Settings gets a slice named by itself; built-in ones keep their translated label.
+    expect(slices(page, 'lead_by_status')).toMatchObject({ Signed: 1, Passed: 1, Pitched: 0, Won: 1 });
+    expect(labels(page, 'lead_by_status')).toEqual(expect.arrayContaining(['Signed', 'Passed', 'Pitched']));
+    expect(labels(page, 'lead_by_status').filter((label) => label === null)).toHaveLength(7);
+    leadStageService.forget('CREATOR_LEAD');
   });
 });

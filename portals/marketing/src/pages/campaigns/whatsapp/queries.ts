@@ -304,17 +304,6 @@ export const WHATSAPP_RATES = gql`
 `;
 
 /** Asks AiSensy for every campaign sent lately, so it takes a while. */
-export const WHATSAPP_OBSERVED_RATES = gql`
-  query WhatsappObservedRates($days: Int) {
-    whatsappObservedRates(days: $days) {
-      category
-      messages
-      spent
-      per_message
-    }
-  }
-`;
-
 export const UPDATE_WHATSAPP_RATES = gql`
   mutation UpdateWhatsappRates($input: WhatsappRatesInput!) {
     updateWhatsappRates(input: $input) {

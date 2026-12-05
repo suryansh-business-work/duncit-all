@@ -3,6 +3,7 @@ import type { GraphQLContext } from "@context";
 import { requireRole } from "@middleware/rbac";
 import { STUDIO_FLAG_ROLES, type StudioFlagStudio } from "./studioOptionFlags";
 import { studioOptionFlagsService } from "./studioOptionFlags.service";
+import { isFeatureEnabled } from "./featureFlag.gate";
 
 // Feature flags and app settings (incl. JWT expiry) are managed from the Tech portal.
 const ADMIN_READ = [
@@ -29,6 +30,11 @@ export const settingsResolvers = {
   },
   PublicAppSettings: {
     ticket_discount_max_pct: retiredTicketDiscountMaxPct,
+  },
+  FeatureFlag: {
+    // Reads the group through the gate's cache, so a page of flags costs at
+    // most one read per distinct group.
+    effective_enabled: (flag: { key: string }) => isFeatureEnabled(flag.key),
   },
   Query: {
     appSettings: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {

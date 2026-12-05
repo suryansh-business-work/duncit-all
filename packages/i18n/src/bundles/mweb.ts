@@ -2535,6 +2535,23 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       flowDetailsTitle: 'Details',
       flowDetailsSubtitle: 'Tell people what the pod is about.',
       nextTo: 'Next: {step}',
+      // The step track: a finished step is a button back to itself.
+      stepGoBack: 'Go back to {step}',
+      // A blocked Next: the line above the footer's buttons, counting down as
+      // each detail is fixed, and its button to the first one.
+      stepBlocked: {
+        one: '1 detail needs your attention',
+        other: '{count} details need your attention',
+      },
+      stepBlockedShow: 'Show me',
+      // Why Create Pod is greyed out on the last step.
+      publishBlocked: "Your ticket price doesn't cover the costs yet.",
+      // Pod mode cards: one line under each choice.
+      modePhysicalHint: 'Meet at a partner venue',
+      modeVirtualHint: 'Meet online with a link',
+      // Title and description: characters used of the limit, always shown.
+      charCount: '{count}/{max}',
+      descriptionMinHint: 'At least {min} characters',
       categoryFor: 'Who the pod is for',
       ticketTitle: 'Ticket',
       moreOptions: 'More options',
@@ -3618,6 +3635,29 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // refund takes, which is why the percentage is named in the line.
       refundCoins: 'Coins refunded',
       refundCoinsEstimate: '+{coins} Duncit Coins back, after the same {pct}% deduction.',
+      // One ledger row in full: mWeb /duncit-coin/:txnId and the app's
+      // DuncitCoinTransaction screen. The detail* labels are the facts
+      // @duncit/utils coinTransactionFacts lists; the support* lines are the
+      // ticket coinSupportDraft prefills, quoting those same facts.
+      detailTitle: 'Transaction details',
+      detailType: 'Type',
+      detailCoins: 'Coins',
+      detailDate: 'Date and time',
+      detailBalanceAfter: 'Balance after',
+      detailValidTill: 'Valid till',
+      detailEarnedOn: 'Earned on',
+      detailEarnedOnValue: '{symbol}{amount} payment at {pct}%',
+      detailReason: 'Description',
+      detailPaymentRef: 'Payment reference',
+      detailReference: 'Transaction ID',
+      notFoundTitle: 'We could not find this transaction',
+      notFoundBody: 'It may be older than your recent history, or the link may be out of date.',
+      backToCoins: 'Back to Duncit Coin',
+      retry: 'Try again',
+      needHelp: 'Something wrong with this transaction?',
+      getHelp: 'Contact support',
+      supportSubject: 'Duncit Coin: {label} {coins}',
+      supportIntro: 'I need help with this Duncit Coin transaction:',
     },
     // The Leaderboard — five boards (Users, Hosts, Club Admins, Venues,
     // Brands), each ranking a different way of showing up for the platform.
@@ -5342,6 +5382,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       trimStart: 'Trim start',
     },
     support: {
+      // Shown when a Support option is switched off in Tech > Feature Flags.
+      featureOff: 'This option is switched off for now. Please use another way to reach us from Support.',
       addFiles: 'Add files',
       attachFilesCount: 'Attach files ({count}/{max})',
       uploadingFiles: 'Uploading…',

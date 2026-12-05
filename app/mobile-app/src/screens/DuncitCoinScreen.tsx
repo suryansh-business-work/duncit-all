@@ -1,3 +1,5 @@
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -6,6 +8,7 @@ import { CoinBalanceCard, CoinHistoryList } from '@/components/duncit-coin';
 import { useCoinLedger } from '@/hooks/useCoins';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { RootStackParamList } from '@/navigation/types';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /** Duncit Coin — the consumer's loyalty balance and its full ledger. Coins are
@@ -13,6 +16,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
  * DuncitCoinPage. */
 export function DuncitCoinScreen() {
   const { t } = useTranslation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { balance, transactions, isLoading, error } = useCoinLedger();
   const { currency } = usePublicFinance();
   const pending = isLoading && !balance;
@@ -35,7 +39,10 @@ export function DuncitCoinScreen() {
               <Spinner testID="coin-loading" color="$primary" {...loadingRegion} />
             </YStack>
           ) : (
-            <CoinHistoryList transactions={transactions} />
+            <CoinHistoryList
+              transactions={transactions}
+              onOpen={(txnId) => navigation.navigate('DuncitCoinTransaction', { txnId })}
+            />
           )}
         </YStack>
       </RefreshScrollView>

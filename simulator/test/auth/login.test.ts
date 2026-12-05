@@ -268,4 +268,8 @@ describe('loginSchema', () => {
   ])('refuses %s', (_what, changes) => {
     expect(loginSchema.safeParse({ ...requestOf(), ...changes }).success).toBe(false);
   });
+
+  it('takes the dotted name the native app keeps its session under', () => {
+    expect(loginSchema.parse({ ...requestOf(), storage_key: 'duncit.auth.token' }).storage_key).toBe('duncit.auth.token');
+  });
 });

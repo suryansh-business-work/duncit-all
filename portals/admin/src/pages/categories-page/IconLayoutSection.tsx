@@ -4,10 +4,10 @@ import {
   TextField,
   ToggleButton,
   ToggleButtonGroup,
-  Typography,
 } from '@mui/material';
 import { CategoryIconLayout, CategoryIconPosition, FormState } from './queries';
 import { useTranslation } from '@duncit/shell';
+import { CATEGORY_LIMITS, type CategoryFieldErrors } from './category/category.validation';
 
 /** Server default applied the first time an admin edits a surface's layout. */
 const DEFAULT_ICON_LAYOUT: CategoryIconLayout = { position: 'TOP', width: 40, height: 40 };
@@ -23,9 +23,23 @@ const positionOptions = (t: Translate): ReadonlyArray<{ value: CategoryIconPosit
 
 type IconSurface = 'MWEB' | 'NATIVE';
 
+const SURFACES: readonly IconSurface[] = ['MWEB', 'NATIVE'];
+
+const LAYOUT_KEY: Record<IconSurface, 'icon_layout_mweb' | 'icon_layout_native'> = {
+  MWEB: 'icon_layout_mweb',
+  NATIVE: 'icon_layout_native',
+};
+
+const SIZE_INPUT = { min: CATEGORY_LIMITS.iconSize.min, max: CATEGORY_LIMITS.iconSize.max };
+
+const surfaceHasError = (errors: CategoryFieldErrors, surface: IconSurface) =>
+  Object.keys(errors).some((key) => key.startsWith(`${LAYOUT_KEY[surface]}.`));
+
 interface Props {
   form: FormState;
   onFormChange: (form: FormState) => void;
+  /** Keyed `icon_layout_mweb.width` etc. A surface holding one is drawn red on its toggle. */
+  errors?: CategoryFieldErrors;
 }
 
 /**
@@ -33,24 +47,20 @@ interface Props {
  * which layout (`icon_layout_mweb` vs `icon_layout_native`) the position/size
  * controls below edit; mWeb and Native are configured independently.
  */
-export default function IconLayoutSection({ form, onFormChange }: Readonly<Props>) {
+export default function IconLayoutSection({ form, onFormChange, errors = {} }: Readonly<Props>) {
   const { t } = useTranslation();
   const [surface, setSurface] = useState<IconSurface>('MWEB');
-  const raw = surface === 'MWEB' ? form.icon_layout_mweb : form.icon_layout_native;
-  const layout = raw ?? DEFAULT_ICON_LAYOUT;
+  const key = LAYOUT_KEY[surface];
+  const layout = form[key] ?? DEFAULT_ICON_LAYOUT;
+  const widthError = errors[`${key}.width`];
+  const heightError = errors[`${key}.height`];
 
   const patchLayout = (patch: Partial<CategoryIconLayout>) => {
-    const next: CategoryIconLayout = { ...layout, ...patch };
-    if (surface === 'MWEB') {
-      onFormChange({ ...form, icon_layout_mweb: next });
-    } else {
-      onFormChange({ ...form, icon_layout_native: next });
-    }
+    onFormChange({ ...form, [key]: { ...layout, ...patch } });
   };
 
   return (
-    <Stack spacing={1.5}>
-      <Typography variant="subtitle2">{t('admin.categories.iconLayout')}</Typography>
+    <Stack spacing={2}>
       <ToggleButtonGroup
         value={surface}
         exclusive
@@ -59,8 +69,20 @@ export default function IconLayoutSection({ form, onFormChange }: Readonly<Props
           if (next) setSurface(next);
         }}
       >
-        <ToggleButton value="MWEB" data-testid="category-icon-surface-MWEB">mWeb</ToggleButton>
-        <ToggleButton value="NATIVE" data-testid="category-icon-surface-NATIVE">{t('admin.categories.layoutNative')}</ToggleButton>
+        {SURFACES.map((value) => {
+          const bad = surfaceHasError(errors, value);
+          return (
+            <ToggleButton
+              key={value}
+              value={value}
+              data-testid={`category-icon-surface-${value}`}
+              data-error={bad ? 'true' : undefined}
+              sx={bad ? { color: 'error.main', borderColor: 'error.main' } : undefined}
+            >
+              {value === 'MWEB' ? 'mWeb' : t('admin.categories.layoutNative')}
+            </ToggleButton>
+          );
+        })}
       </ToggleButtonGroup>
       <ToggleButtonGroup
         value={layout.position}
@@ -76,22 +98,26 @@ export default function IconLayoutSection({ form, onFormChange }: Readonly<Props
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
-      <Stack direction="row" spacing={2}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
         <TextField
           label={t('admin.categories.iconWidth')}
           type="number"
           value={layout.width}
           onChange={(e) => patchLayout({ width: Number(e.target.value) || 0 })}
-          helperText="px"
-          sx={{ maxWidth: 160 }}
+          error={!!widthError}
+          helperText={widthError ?? 'px'}
+          slotProps={{ htmlInput: SIZE_INPUT }}
+          sx={{ flex: 1 }}
         />
         <TextField
           label={t('admin.categories.iconHeight')}
           type="number"
           value={layout.height}
           onChange={(e) => patchLayout({ height: Number(e.target.value) || 0 })}
-          helperText="px"
-          sx={{ maxWidth: 160 }}
+          error={!!heightError}
+          helperText={heightError ?? 'px'}
+          slotProps={{ htmlInput: SIZE_INPUT }}
+          sx={{ flex: 1 }}
         />
       </Stack>
     </Stack>

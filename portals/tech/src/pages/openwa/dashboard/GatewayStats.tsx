@@ -2,12 +2,23 @@ import Grid from '@mui/material/Grid';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { StatCard } from '@duncit/ui';
 import type { DiagnosticsView } from '../queries';
+import type { Translate } from '../shared';
+
+type Gateway = DiagnosticsView['gateways'][number];
+
+/** The Baileys gateway in one word: its version when it answers, else whether it is set up at all. */
+function baileysValue(gateway: Gateway | undefined, t: Translate): string {
+  if (!gateway?.configured) return t('openwa.dashboard.baileysOff');
+  if (!gateway.reachable) return t('openwa.dashboard.baileysDown');
+  return gateway.version ?? t('openwa.unknown');
+}
 
 /** The gateway at a glance: its version against the assessed one, engine, accounts, events, failures. */
 export default function GatewayStats({ diagnostics: d }: Readonly<{ diagnostics: DiagnosticsView }>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
   const connected = d.accounts.filter((account) => account.status === 'CONNECTED').length;
+  const baileys = d.gateways.find((gateway) => gateway.engine === 'baileys');
   const cards = [
     {
       label: t('openwa.dashboard.version'),
@@ -18,6 +29,7 @@ export default function GatewayStats({ diagnostics: d }: Readonly<{ diagnostics:
     { label: t('openwa.dashboard.accounts'), value: t('openwa.dashboard.accountsValue', { vars: { connected, total: d.accounts.length } }), hint: '' },
     { label: t('openwa.dashboard.events24h'), value: d.events_last_24h, hint: d.last_event_at ? t('openwa.dashboard.lastEvent', { vars: { time: formatDateTime(d.last_event_at) } }) : t('openwa.dashboard.noEvent') },
     { label: t('openwa.dashboard.deliveryFailures'), value: d.delivery_failures ?? t('openwa.unknown'), hint: '' },
+    { label: t('openwa.dashboard.baileys'), value: baileysValue(baileys, t), hint: baileys?.message ?? '' },
     { label: t('openwa.dashboard.unassessed'), value: d.unassessed, hint: t('openwa.dashboard.checkedAt', { vars: { time: formatDateTime(d.checked_at) } }) },
   ];
   return (

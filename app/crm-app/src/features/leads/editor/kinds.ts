@@ -10,7 +10,7 @@ import {
 
 import type { LeadKind } from '@/features/leads/leadKinds';
 import type { FormSchema } from '@/utils/form-resolver';
-import type { EditorField, EditorSection } from './fields';
+import type { EditorField, EditorSection, StatusList } from './fields';
 import {
   CATEGORIES,
   contactsSection,
@@ -35,7 +35,7 @@ export interface KindEditor {
   /** The portal's rules for this kind, shared through @duncit/forms/schemas. */
   schema: (t: Translate) => FormSchema;
   /** Which crmLeadConfig list holds this kind's statuses (the portal's own choice per kind). */
-  statusList: 'venue_lead_statuses' | 'host_lead_statuses';
+  statusList: StatusList;
   /** Venue, host and ecomm sections are numbered as they come; the prospect titles carry their own numbers. */
   numbered: boolean;
   /** Expand all / Collapse all over the sections (the portal's venue form). */
@@ -386,13 +386,17 @@ const ECOMM_SECTIONS: EditorSection[] = [
   },
   trackingSection({
     titleKey: 'crm.forms.sections.internalTracking',
-    statuses: 'host_lead_statuses',
+    statuses: 'ecomm_lead_statuses',
     notes: 'notes',
   }),
 ];
 
 /** The sections creator and community leads end with: presence, services, photo + custom fields, tracking. */
-const prospectTail = (appliesTo: 'CREATOR' | 'COMMUNITY', folder: string): EditorSection[] => [
+const prospectTail = (
+  appliesTo: 'CREATOR' | 'COMMUNITY',
+  folder: string,
+  statuses: StatusList,
+): EditorSection[] => [
   websiteSection(),
   SOCIAL_SECTION,
   servicesSection(appliesTo, 'crm.common.servicesOffered'),
@@ -403,7 +407,7 @@ const prospectTail = (appliesTo: 'CREATOR' | 'COMMUNITY', folder: string): Edito
   },
   trackingSection({
     titleKey: 'crm.prospectLeads.sectionTracking',
-    statuses: 'host_lead_statuses',
+    statuses,
     notes: 'notes',
   }),
 ];
@@ -466,7 +470,7 @@ const CREATOR_SECTIONS: EditorSection[] = [
       }),
     ],
   },
-  ...prospectTail('CREATOR', 'crm/creator-photos'),
+  ...prospectTail('CREATOR', 'crm/creator-photos', 'creator_lead_statuses'),
 ];
 
 const COMMUNITY_SECTIONS: EditorSection[] = [
@@ -531,7 +535,7 @@ const COMMUNITY_SECTIONS: EditorSection[] = [
       },
     ],
   },
-  ...prospectTail('COMMUNITY', 'crm/community-photos'),
+  ...prospectTail('COMMUNITY', 'crm/community-photos', 'community_lead_statuses'),
 ];
 
 /**
@@ -560,7 +564,7 @@ export const KIND_EDITORS: Record<LeadKind, KindEditor> = {
   ECOMM_LEAD: {
     nameField: 'seller_name',
     schema: (t) => withSocialLinks(makeEcommLeadSchema(t), t),
-    statusList: 'host_lead_statuses',
+    statusList: 'ecomm_lead_statuses',
     numbered: true,
     expandAll: false,
     sections: ECOMM_SECTIONS,
@@ -568,7 +572,7 @@ export const KIND_EDITORS: Record<LeadKind, KindEditor> = {
   CREATOR_LEAD: {
     nameField: 'creator_name',
     schema: makeCreatorLeadSchema,
-    statusList: 'host_lead_statuses',
+    statusList: 'creator_lead_statuses',
     numbered: false,
     expandAll: false,
     sections: CREATOR_SECTIONS,
@@ -576,7 +580,7 @@ export const KIND_EDITORS: Record<LeadKind, KindEditor> = {
   COMMUNITY_LEAD: {
     nameField: 'community_name',
     schema: makeCommunityLeadSchema,
-    statusList: 'host_lead_statuses',
+    statusList: 'community_lead_statuses',
     numbered: false,
     expandAll: false,
     sections: COMMUNITY_SECTIONS,

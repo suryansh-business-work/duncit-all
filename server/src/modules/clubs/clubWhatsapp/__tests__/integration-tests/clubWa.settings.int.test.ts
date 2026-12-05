@@ -14,7 +14,7 @@ import { assertClubWaAccess, clubWaSettings } from '../../clubWa.settings';
 import { ACCOUNT, automatedClub, booking, club, group, GROUP_JID, linkedAccount, pod, user } from '../support/clubWaFixtures';
 
 const gateway = { sendText: jest.fn(), sendMedia: jest.fn() };
-jest.mock('@modules/crm/whatsapp/whatsapp.gateway', () => ({ gatewayClient: async () => gateway }));
+jest.mock('@modules/crm/whatsapp/whatsapp.gateway', () => ({ ...jest.requireActual('@modules/crm/whatsapp/whatsapp.gateway'), gatewayClient: async () => gateway }));
 jest.mock('@utils/audit-actor', () => ({ auditActorName: async () => 'Asha Admin' }));
 
 const refusal = (code: string, field?: string) => expect.objectContaining({ extensions: expect.objectContaining({ code, ...(field ? { field } : {}) }) });

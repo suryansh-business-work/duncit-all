@@ -23,6 +23,7 @@ import request from 'supertest';
 import { makeContext } from '@test/harness';
 import type { GraphQLContext } from '@context';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
+import { UploadSettingModel } from '@modules/platform/uploadSetting/uploadSetting.model';
 import { mediaScanService } from '@modules/ai/aiMonitoring/aiMonitoring.service';
 import { downloadToFile } from '@modules/platform/upload/safeDownload';
 import { outboundFetch } from '@utils/outboundFetch';
@@ -191,6 +192,45 @@ describe('content sent straight to the VPS', () => {
     const listed = fs.readdirSync(publicDir).length;
     await expect(content(distinct(PDF), 'lost.pdf')).rejects.toThrow('could not be recorded');
     expect(fs.readdirSync(publicDir)).toHaveLength(listed);
+  });
+});
+
+describe('pictures keep their full quality, whatever the Upload Settings compress', () => {
+  /** Production's PORTALS settings (5 Dec 2026), with the size cap at its lowest so any resize shows. */
+  const squeezing = (allowed = ['jpg', 'jpeg', 'png', 'gif']) =>
+    UploadSettingModel.findOneAndUpdate(
+      { surface: 'PORTALS' },
+      { $set: { image_compression_enabled: true, image_quality: 80, image_max_dimension: 320, allowed_image_formats: allowed } },
+      { upsert: true }
+    );
+  const picture = (width: number, height: number) =>
+    sharp({ create: { width, height, channels: 3, background: { r: 30, g: 120, b: 200 } } });
+
+  it('stores a picture over the size cap byte for byte, so its checksum is the stored file\'s, and answers with its size', async () => {
+    await squeezing();
+    const banner = await picture(800, 400).png().toBuffer();
+    const res = await content(banner, 'banner.png', { folder: 'marketing/banners' }, viaMcp(operator('ai-1')));
+
+    const kept = fs.readFileSync(onDisk(res.file_id));
+    expect(kept.equals(banner)).toBe(true);
+    expect(res).toMatchObject({ checksum_sha256: sha(banner), size_bytes: banner.length, width: 800, height: 400 });
+    expect(sha(kept)).toBe(res.checksum_sha256);
+    const { file } = await Query.uploadedFile({}, { id: res.id }, operator());
+    expect(file).toMatchObject({ width: 800, height: 400 });
+  });
+
+  it('still turns a format the admin does not allow into JPEG, at full size', async () => {
+    await squeezing(['jpg', 'jpeg', 'png']);
+    const res = await content(await picture(800, 400).webp().toBuffer(), 'story.webp', { folder: 'marketing/stories' });
+
+    expect(await sharp(fs.readFileSync(onDisk(res.file_id))).metadata()).toMatchObject({ format: 'jpeg', width: 800, height: 400 });
+    expect(res).toMatchObject({ width: 800, height: 400 });
+  });
+
+  it('gives a file that is not a picture no size', async () => {
+    await squeezing();
+    const res = await content(distinct(PDF), 'brief.pdf');
+    expect(res).toMatchObject({ mime_type: 'application/pdf', width: null, height: null });
   });
 });
 

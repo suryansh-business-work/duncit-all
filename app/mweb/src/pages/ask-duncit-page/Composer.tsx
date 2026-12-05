@@ -1,7 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Box, Chip, CircularProgress, FormHelperText, InputBase, Stack } from '@mui/material';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
-import MicNoneOutlinedIcon from '@mui/icons-material/MicNoneOutlined';
 import StopRoundedIcon from '@mui/icons-material/StopRounded';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import { DuncitIconButton } from '@duncit/buttons';
@@ -11,6 +10,7 @@ import { useAttachmentGate } from '../../utils/uploadLimits';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SEND_BUTTON_SX } from '../support-chat/calmStyles';
 import ComposerDictation from './ComposerDictation';
+import ComposerMic from './ComposerMic';
 
 interface Props {
   streaming: boolean;
@@ -164,17 +164,7 @@ export default function Composer(props: Readonly<Props>) {
               } as Record<string, unknown>,
             }}
           />
-          {voiceEnabled && (
-            <DuncitIconButton
-              sx={voiceOff ? { ...CONTROL_SX, color: 'action.disabled' } : CONTROL_SX}
-              // Not `disabled`: it stays in the tab order, and pressing it explains.
-              aria-disabled={voiceOff || undefined}
-              aria-label={t('askDuncit.voice.start')}
-              onClick={() => { startMic().catch(() => undefined); }}
-            >
-              <MicNoneOutlinedIcon />
-            </DuncitIconButton>
-          )}
+          {voiceEnabled && <ComposerMic dictation={dictation} off={voiceOff} micSx={CONTROL_SX} onStart={() => { startMic().catch(() => undefined); }} />}
           {streaming && (
             <DuncitIconButton data-testid="ask-duncit-stop" sx={{ ...CONTROL_SX, ...SEND_BUTTON_SX }} aria-label={t('askDuncit.composer.stop')} onClick={props.onStop}>
               <StopRoundedIcon />

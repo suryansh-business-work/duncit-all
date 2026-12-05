@@ -17,10 +17,12 @@ interface Props {
   order: DashboardOrder;
   /** The numbers on screen as a CSV; null until they are read. */
   csv: (() => string) | null;
+  /** The shared file's name. */
+  fileName?: string;
 }
 
 /** Share the numbers on screen as a file, and arrange the sections: the portal dashboard's toolbar. */
-export function DashboardTools({ order, csv }: Readonly<Props>) {
+export function DashboardTools({ order, csv, fileName = 'crm-dashboard.csv' }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const [resetting, setResetting] = useState(false);
@@ -37,7 +39,7 @@ export function DashboardTools({ order, csv }: Readonly<Props>) {
     setSharing(true);
     setShareError(null);
     try {
-      const shared = await shareTextFile(csv(), 'crm-dashboard.csv', 'text/csv');
+      const shared = await shareTextFile(csv(), fileName, 'text/csv');
       if (!shared) setShareError(t('crmApp.listTools.cannotShare'));
     } catch (error) {
       logs.crmApp.warn(SCOPE, 'share', { error });

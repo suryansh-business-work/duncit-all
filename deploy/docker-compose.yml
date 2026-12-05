@@ -17,6 +17,8 @@ services:
       # Reach the WhatsApp gateway over the internal Docker network — calling the
       # public domain from inside the container fails on hairpin NAT.
       OPENWA_INTERNAL_URL: http://open-wa:2024
+      # The second gateway, on the Baileys engine (open-wa-baileys below).
+      OPENWA_BAILEYS_INTERNAL_URL: http://open-wa-baileys:2024
       # Where the gateway posts its events (signed): this server, as the gateway container
       # reaches it. The gateway's open-wa.env allows the host (SSRF_ALLOWED_HOSTS=server).
       OPENWA_WEBHOOK_URL: http://server:2001/openwa/webhook
@@ -160,6 +162,29 @@ services:
       - /opt/duncit/open-wa-data:/app/data
     shm_size: "1gb"
     # OpenWA 0.32 force-exits after an 82 s teardown; a shorter grace period kills it mid-save.
+    stop_grace_period: 90s
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:2024/api/health/ready || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # The same gateway image on the Baileys engine. A gateway runs one engine, and WhatsApp Web
+  # (whatsapp-web.js above) can no longer create groups, read catalogs, edit labels or reject
+  # calls, so accounts linked here do those. Own data dir: an account stays on the gateway it
+  # was linked on. Same open-wa.env (master key, webhook allow-list); only the engine differs.
+  # Baileys needs no browser, so no shm_size. Internal only: the server reaches it by name.
+  open-wa-baileys:
+    image: ${DOCKERHUB_USERNAME}/duncit-open-wa-server:${IMAGE_TAG:-latest}
+    container_name: duncit-open-wa-baileys
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit/open-wa.env
+    environment:
+      ENGINE_TYPE: baileys
+    volumes:
+      - /opt/duncit/open-wa-baileys-data:/app/data
     stop_grace_period: 90s
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:2024/api/health/ready || exit 1"]

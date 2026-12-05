@@ -8,12 +8,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { useSmartIncentiveSettings } from '@/hooks/useSmartIncentiveSettings';
 import { usePodMinAdvance } from '@/hooks/usePodMinAdvance';
-import {
-  hostCategoryKeyOf,
-  makeCreatePodSchema,
-  serializeDraft,
-  stepFieldsFor,
-} from '../create-pod.form';
+import { hostCategoryKeyOf, makeCreatePodSchema, serializeDraft } from '../create-pod.form';
 import type { CreatePodFormValues, PodHostOption } from '../create-pod.types';
 import type { BlockedViolation } from '../ModerationBlockedDialog';
 import type { CreatePodStepperProps } from './types';
@@ -109,15 +104,9 @@ export function useCreatePodForm({
 
   // The step is part of the draft, so the autosave saves the move at once.
   const goTo = (target: number) => setStep(target);
-  const next = async () => {
-    // The category is on the FIRST step, so it gates it — enforced
-    // by the schema (host_category_key is in STEP_FIELDS[0]) rather than by a
-    // second hand-written check here, which only ran when the host already had
-    // categories and so let a category-less host straight through. A free
-    // venue or a free pod adds its justification to the step that shows it.
-    if (!(await form.trigger(stepFieldsFor(step, form.getValues())))) return;
-    goTo(clampCreatePodStep(step + 1));
-  };
+  // Next is useStepGate's: it checks the step's fields (the category is on the
+  // FIRST step, so the schema gates it; a free venue or a free pod adds its
+  // justification to the step that shows it) and shows what is in the way.
   const back = () => goTo(clampCreatePodStep(step - 1));
 
   return {
@@ -139,7 +128,6 @@ export function useCreatePodForm({
     persist,
     autosave,
     goTo,
-    next,
     back,
   };
 }

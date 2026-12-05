@@ -15,9 +15,8 @@ interface Props {
 }
 
 /**
- * Home's two feature cards, one cluster under the category tiles as in the
- * mockup: "Host your own pod", then "Discover pods near you". mWeb twin: the
- * same pair on HomePage.
+ * Home's two feature cards, one cluster right above Previous pods: "Host your
+ * own pod", then "Discover pods near you". mWeb twin: HomePromoCards.
  */
 export function HomePromoCards({
   isHost,

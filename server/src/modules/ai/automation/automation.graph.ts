@@ -1,4 +1,11 @@
-import type { AutomationChannel, AutomationEdge, AutomationGraph, AutomationNode } from './automation.model';
+import {
+  DEFAULT_PROVIDER,
+  type AutomationChannel,
+  type AutomationEdge,
+  type AutomationGraph,
+  type AutomationNode,
+  type WhatsappProvider,
+} from './automation.model';
 
 /**
  * The node contract — what each kind of step is, which channel offers it, and
@@ -20,36 +27,56 @@ export const NODE_KINDS = [
   'delay',
   'set_variable',
   'http_request',
+  'send_text',
+  'send_media',
+  'keyword_router',
+  'handover',
 ] as const;
 export type NodeKind = (typeof NODE_KINDS)[number];
 
 const KIND_SET: ReadonlySet<string> = new Set(NODE_KINDS);
 export const isNodeKind = (kind: string): kind is NodeKind => KIND_SET.has(kind);
 
-/** Which kinds each channel may use. A WhatsApp flow never sends email and vice versa. */
-const CHANNEL_KINDS: Record<AutomationChannel, ReadonlySet<NodeKind>> = {
-  WHATSAPP: new Set<NodeKind>([
-    'trigger',
-    'send_whatsapp',
-    'ai_compose',
-    'ai_classify',
-    'condition',
-    'wait_for_reply',
-    'delay',
-    'set_variable',
-    'http_request',
-  ]),
-  EMAIL: new Set<NodeKind>([
-    'trigger',
-    'send_email',
-    'ai_compose',
-    'ai_classify',
-    'condition',
-    'delay',
-    'set_variable',
-    'http_request',
-  ]),
+/** The steps every WhatsApp bot has, whichever provider it talks through. */
+const WHATSAPP_COMMON: readonly NodeKind[] = [
+  'trigger',
+  'send_text',
+  'ai_compose',
+  'ai_classify',
+  'keyword_router',
+  'condition',
+  'wait_for_reply',
+  'delay',
+  'set_variable',
+  'http_request',
+  'handover',
+];
+
+/**
+ * What each WhatsApp provider adds. AiSensy sends approved templates (and session
+ * text inside the 24-hour window); OpenWA sends any message, files included, but
+ * has no templates — an AiSensy campaign cannot go out through a QR-linked number.
+ */
+const PROVIDER_KINDS: Record<WhatsappProvider, ReadonlySet<NodeKind>> = {
+  AISENSY: new Set<NodeKind>([...WHATSAPP_COMMON, 'send_whatsapp']),
+  OPENWA: new Set<NodeKind>([...WHATSAPP_COMMON, 'send_media']),
 };
+
+const EMAIL_KINDS: ReadonlySet<NodeKind> = new Set<NodeKind>([
+  'trigger',
+  'send_email',
+  'ai_compose',
+  'ai_classify',
+  'condition',
+  'delay',
+  'set_variable',
+  'http_request',
+]);
+
+/** The kinds a flow may use. A WhatsApp flow never sends email and vice versa. */
+export function kindsFor(channel: AutomationChannel, provider: WhatsappProvider = DEFAULT_PROVIDER): ReadonlySet<NodeKind> {
+  return channel === 'WHATSAPP' ? PROVIDER_KINDS[provider] : EMAIL_KINDS;
+}
 
 export const TRIGGERS_BY_CHANNEL: Record<AutomationChannel, readonly string[]> = {
   WHATSAPP: ['INBOUND_MESSAGE', 'MANUAL'],
@@ -59,6 +86,10 @@ export const TRIGGERS_BY_CHANNEL: Record<AutomationChannel, readonly string[]> =
 export const CONDITION_OPS = ['contains', 'equals', 'starts_with', 'matches', 'is_empty', 'not_empty'] as const;
 export const DELAY_UNITS = ['MINUTES', 'HOURS', 'DAYS'] as const;
 export const HTTP_METHODS = ['POST', 'GET'] as const;
+export const MEDIA_KINDS = ['IMAGE', 'VIDEO', 'AUDIO', 'DOCUMENT'] as const;
+export const TEXT_LIMIT = 4096;
+export const CAPTION_LIMIT = 1024;
+export const MAX_ROUTES = 10;
 /** The largest single pause: a long drip is several delay steps, not one. */
 export const MAX_DELAY_AMOUNT = 10_000;
 export const MAX_WAIT_HOURS = 720;
@@ -94,6 +125,10 @@ export function exitsOf(node: AutomationNode): string[] {
       const labels = list(node.data.labels).filter(Boolean);
       return [...labels.map((_label, index) => `label:${index}`), 'other'];
     }
+    case 'keyword_router':
+      return [...routesOf(node).map((_route, index) => `route:${index}`), 'other'];
+    case 'handover':
+      return [];
     default:
       return ['next'];
   }
@@ -114,6 +149,40 @@ function checkSendWhatsapp(node: AutomationNode, out: GraphIssue[]) {
   const params = list(node.data.template_params);
   const blank = params.findIndex((param) => !param);
   if (blank >= 0) out.push({ node_id: node.id, message: `Fill template variable ${blank + 1}` });
+}
+
+/** A keyword router's routes, each a comma-separated keyword list. */
+export function routesOf(node: AutomationNode): string[] {
+  const rows = Array.isArray(node.data.routes) ? node.data.routes : [];
+  return rows.map((row) => str((row as { keywords?: unknown } | null)?.keywords));
+}
+
+function checkSendText(node: AutomationNode, out: GraphIssue[]) {
+  const text = str(node.data.text);
+  if (!text) out.push({ node_id: node.id, message: 'Write the message' });
+  if (text.length > TEXT_LIMIT) out.push({ node_id: node.id, message: `A message takes up to ${TEXT_LIMIT} characters` });
+}
+
+function checkSendMedia(node: AutomationNode, out: GraphIssue[]) {
+  if (!(MEDIA_KINDS as readonly string[]).includes(str(node.data.media_kind))) {
+    out.push({ node_id: node.id, message: 'Pick what kind of file to send' });
+  }
+  const url = str(node.data.media_url);
+  if (!/^https:\/\/\S+$/i.test(url) && !/^\{\{[\w.]+\}\}$/.test(url)) {
+    out.push({ node_id: node.id, message: 'Give the file as an https:// link or a {{variable}}' });
+  }
+  if (str(node.data.caption).length > CAPTION_LIMIT) {
+    out.push({ node_id: node.id, message: `A caption takes up to ${CAPTION_LIMIT} characters` });
+  }
+}
+
+function checkRouter(node: AutomationNode, out: GraphIssue[]) {
+  const routes = routesOf(node);
+  if (routes.length < 1 || routes.length > MAX_ROUTES) {
+    out.push({ node_id: node.id, message: `Add 1 to ${MAX_ROUTES} keyword routes` });
+  }
+  const blank = routes.findIndex((keywords) => !keywords);
+  if (blank >= 0) out.push({ node_id: node.id, message: `Give route ${blank + 1} its keywords` });
 }
 
 function checkSendEmail(node: AutomationNode, out: GraphIssue[]) {
@@ -180,6 +249,10 @@ const CHECKS: Record<NodeKind, (node: AutomationNode, channel: AutomationChannel
   delay: (node, _channel, out) => checkDelay(node, out),
   set_variable: (node, _channel, out) => checkSetVariable(node, out),
   http_request: (node, _channel, out) => checkHttp(node, out),
+  send_text: (node, _channel, out) => checkSendText(node, out),
+  send_media: (node, _channel, out) => checkSendMedia(node, out),
+  keyword_router: (node, _channel, out) => checkRouter(node, out),
+  handover: () => undefined,
 };
 
 /** Every node an edge walk from the trigger can reach. */
@@ -205,21 +278,32 @@ function reachable(trigger: AutomationNode, edges: AutomationEdge[]): Set<string
  * run are refused until the list is empty. The messages are for the operator
  * and name the fix, not the rule.
  */
-export function validateGraph(graph: AutomationGraph, channel: AutomationChannel): GraphIssue[] {
+export function validateGraph(
+  graph: AutomationGraph,
+  channel: AutomationChannel,
+  provider: WhatsappProvider = DEFAULT_PROVIDER
+): GraphIssue[] {
   const out: GraphIssue[] = [];
   const triggers = graph.nodes.filter((node) => node.kind === 'trigger');
   if (triggers.length !== 1) out.push({ node_id: null, message: 'A flow has exactly one trigger' });
-  checkNodes(graph, channel, out);
+  checkNodes(graph, channel, provider, out);
   checkEdges(graph, out);
   if (triggers.length === 1) checkConnected(graph, triggers[0], out);
   return out;
 }
 
+const PROVIDER_NAMES: Record<WhatsappProvider, string> = { AISENSY: 'AiSensy', OPENWA: 'OpenWA' };
+
+/** What the builder calls a graph: an email flow, an AiSensy bot or an OpenWA bot. */
+const graphName = (channel: AutomationChannel, provider: WhatsappProvider): string =>
+  channel === 'WHATSAPP' ? `an ${PROVIDER_NAMES[provider]} bot` : 'an email flow';
+
 /** Every step is one this channel offers, and is filled in. */
-function checkNodes(graph: AutomationGraph, channel: AutomationChannel, out: GraphIssue[]) {
+function checkNodes(graph: AutomationGraph, channel: AutomationChannel, provider: WhatsappProvider, out: GraphIssue[]) {
+  const allowed = kindsFor(channel, provider);
   for (const node of graph.nodes) {
-    if (!isNodeKind(node.kind) || !CHANNEL_KINDS[channel].has(node.kind)) {
-      out.push({ node_id: node.id, message: `This step is not available on a ${channel.toLowerCase()} flow` });
+    if (!isNodeKind(node.kind) || !allowed.has(node.kind)) {
+      out.push({ node_id: node.id, message: `This step is not available on ${graphName(channel, provider)}` });
       continue;
     }
     CHECKS[node.kind](node, channel, out);

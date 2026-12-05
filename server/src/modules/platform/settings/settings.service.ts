@@ -20,6 +20,8 @@ import { DEFAULT_MIN_ACCOUNT_AGE_YEARS, MAX_ACCOUNT_AGE_YEARS } from "@utils/age
 import { invalidateFeatureFlagCache, PHONE_OTP_FLAG } from "./featureFlag.gate";
 import { STUDIO_APP_FLAGS } from "./studioAppFlags";
 import { STUDIO_OPTION_FLAGS } from "./studioOptionFlags";
+import { GROUP_FLAGS, SUPPORT_FLAGS, parentOfSystemFlag } from "./featureFlagGroups";
+import { assertNoChildren, checkParentKey, effectiveStates } from "./featureFlag.hierarchy";
 import {
   DEFAULT_THEME_TOKEN_SOURCE,
   normalizeThemeTokens,
@@ -342,6 +344,7 @@ const toFlagPub = (d: any) => {
     description: d.description ?? "",
     enabled: !!d.enabled,
     is_system: !!d.is_system,
+    parent_key: d.parent_key ?? null,
     created_at: d.created_at.toISOString(),
     updated_at: d.updated_at.toISOString(),
   };
@@ -363,6 +366,7 @@ const FEATURE_FLAG_TABLE_CONFIG: TableEntityConfig = {
     enabled: { type: "boolean" },
     is_system: { type: "boolean" },
     key: { type: "string" },
+    parent_key: { type: "string" },
     name: { type: "string" },
     description: { type: "string" },
   },
@@ -574,6 +578,8 @@ const DEFAULT_FLAGS: {
   description: string;
   enabled: boolean;
 }[] = [
+  // Groups first, so every child's group row exists by the time it is seeded.
+  ...GROUP_FLAGS,
   {
     key: "public_signup",
     name: "Public Signup",
@@ -718,6 +724,7 @@ const DEFAULT_FLAGS: {
   },
   ...STUDIO_APP_FLAGS,
   ...STUDIO_OPTION_FLAGS,
+  ...SUPPORT_FLAGS,
 ];
 
 type AppSettingsUpdateInput = {
@@ -1167,11 +1174,21 @@ export const settingsService = {
     return toFlagPub(f);
   },
 
+  /**
+   * What the apps read. `enabled` is the EFFECTIVE state (own AND group), so
+   * an app build that predates groups still hides a feature whose group is
+   * off without knowing groups exist.
+   */
   async listPublicFlags() {
-    const all = await FeatureFlagModel.find({}, { key: 1, enabled: 1 }).sort({
-      key: 1,
-    });
-    return all.map((d: any) => ({ key: d.key, enabled: !!d.enabled }));
+    const all = await FeatureFlagModel.find({}, { key: 1, enabled: 1, parent_key: 1 })
+      .sort({ key: 1 })
+      .lean();
+    const effective = effectiveStates(all);
+    return all.map((d) => ({
+      key: d.key,
+      enabled: effective.get(d.key) === true,
+      parent_key: d.parent_key ?? null,
+    }));
   },
 
   async createFlag(input: {
@@ -1179,6 +1196,7 @@ export const settingsService = {
     name: string;
     description?: string;
     enabled?: boolean;
+    parent_key?: string | null;
   }) {
     const key = input.key.toLowerCase().trim();
     const exists = await FeatureFlagModel.findOne({ key });
@@ -1186,11 +1204,13 @@ export const settingsService = {
       throw new GraphQLError("Flag key exists", {
         extensions: { code: "CONFLICT" },
       });
+    const parent_key = (await checkParentKey(key, input.parent_key)) ?? null;
     const created = await FeatureFlagModel.create({
       key,
       name: input.name,
       description: input.description ?? "",
       enabled: !!input.enabled,
+      parent_key,
     });
     invalidateFeatureFlagCache();
     return toFlagPub(created);
@@ -1198,9 +1218,21 @@ export const settingsService = {
 
   async updateFlag(
     id: string,
-    input: { name?: string; description?: string; enabled?: boolean },
+    input: { name?: string; description?: string; enabled?: boolean; parent_key?: string | null },
   ) {
-    const updated = await FeatureFlagModel.findByIdAndUpdate(id, input, {
+    const { parent_key: wantedParent, ...rest } = input;
+    const current = await FeatureFlagModel.findById(id, { key: 1, is_system: 1, parent_key: 1 }).lean();
+    if (!current) notFound("FeatureFlag");
+    const parent_key = await checkParentKey(current.key, wantedParent);
+    // A system flag's group comes from the catalogue and is re-applied on
+    // every boot, so a change here would silently revert: refuse it instead.
+    if (parent_key !== undefined && current.is_system && parent_key !== (current.parent_key ?? null)) {
+      throw new GraphQLError("A system flag's group is fixed by the platform.", {
+        extensions: { code: "BAD_USER_INPUT", field: "parent_key" },
+      });
+    }
+    const patch = parent_key === undefined ? rest : { ...rest, parent_key };
+    const updated = await FeatureFlagModel.findByIdAndUpdate(id, patch, {
       new: true,
     });
     if (!updated) notFound("FeatureFlag");
@@ -1234,6 +1266,7 @@ export const settingsService = {
       name: string;
       description?: string | null;
       enabled?: boolean | null;
+      parent_key?: string | null;
     }>,
   ) {
     const created: string[] = [];
@@ -1252,6 +1285,9 @@ export const settingsService = {
         name,
         description: flag.description ?? "",
         enabled: !!flag.enabled,
+        // A system flag keeps the group the platform gives it, and a file
+        // that says nothing about groups (taken before them) moves nothing.
+        ...(existing?.is_system || flag.parent_key === undefined ? {} : { parent_key: flag.parent_key }),
       };
       if (existing) {
         await this.updateFlag(existing.id, input);
@@ -1273,6 +1309,7 @@ export const settingsService = {
         extensions: { code: "FORBIDDEN" },
       });
     }
+    await assertNoChildren(f.key);
     await f.deleteOne();
     invalidateFeatureFlagCache();
     return true;
@@ -1473,7 +1510,9 @@ export const settingsService = {
           // created it by hand before the feature shipped. Left insert-only it
           // stayed `false` forever on exactly those servers, and the flag that
           // gates a whole feature stayed deletable from the Admin table.
-          $set: { is_system: true },
+          // `parent_key` is $set too: which group a system flag sits in is
+          // platform structure, not an operator's choice.
+          $set: { is_system: true, parent_key: parentOfSystemFlag(f.key) },
           // `enabled`, `name` and `description` stay insert-only — the seed
           // names a default, never the switch position an operator chose.
           $setOnInsert: {

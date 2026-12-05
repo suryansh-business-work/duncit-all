@@ -1110,6 +1110,17 @@ export const APP_SOCIAL_COMMERCE_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
+        name: 'Coin transaction details and support',
+        description:
+          'Every history row opens /duncit-coin/:txnId (native DuncitCoinTransaction, same URL), and its "Contact support" opens a create-ticket form already filled in with that transaction.',
+        steps: [
+          ['Tap a row in "Transaction history"', 'The "Transaction details" page shows the signed amount, then Type, Coins, Date and time, Balance after, and Valid till, Earned on, Description and Payment reference when the row has them, then Transaction ID'],
+          ['Tap "Contact support" at the bottom', 'The create-ticket form opens with category "Payment / Refund", subject "Duncit Coin: <Earned|Redeemed|Expired> <+/−amount>" and a message listing the same facts'],
+          ['Open /duncit-coin/<an id not in your ledger>', 'The page says "We could not find this transaction" and "Back to Duncit Coin" returns to /duncit-coin'],
+          ['Make the coins query fail on the details page', 'An error says "Could not load your Duncit Coins. Please try again." with "Try again"'],
+        ],
+      },
+      {
         name: 'Pod feedback coin note',
         description: 'The feedback reward line is shown only when Finance pays it.',
         steps: [

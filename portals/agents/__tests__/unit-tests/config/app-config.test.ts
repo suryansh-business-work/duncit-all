@@ -34,9 +34,12 @@ describe('Agents app config', () => {
     expect((await loadConfig()).loginImage).toBe('https://example.com/login.jpg');
   });
 
-  it('opens on the club automation dashboard, with its message log beside it, and lists no modules', async () => {
+  it('opens on the club automation dashboard, with its message log and the WhatsApp bot sections beside it, and lists no modules', async () => {
     const config = await loadConfig();
-    expect(config.nav.map((item) => item.to)).toEqual(['/', '/messages']);
+    expect(config.nav.map((item) => item.to)).toEqual(['/', '/messages', undefined]);
+    const bots = config.nav[2];
+    expect(bots.labelKey).toBe('shell.nav.whatsappBots');
+    expect(bots.children?.map((item) => item.to)).toEqual(['/whatsapp/aisensy', '/whatsapp/openwa']);
     expect(config.modules).toEqual([]);
   });
 
@@ -45,6 +48,8 @@ describe('Agents app config', () => {
     expect(SHELL[config.taglineKey]).toBe(config.tagline);
     expect(SHELL[config.promoTitleKey]).toBe(config.promoTitle);
     expect(SHELL[config.promoTextKey]).toBe(config.promoText);
-    for (const item of config.nav) expect(SHELL[item.labelKey]).toBe(item.label);
+    const items = config.nav.flatMap((item) => [item, ...(item.children ?? [])]);
+    expect(items).toHaveLength(5);
+    for (const item of items) expect(SHELL[item.labelKey]).toBe(item.label);
   });
 });

@@ -42,7 +42,7 @@ export const aisensyService = {
    * the Tech portal test and by server-side callers. Every template parameter
    * must be filled: AiSensy silently renders a blank variable in the message.
    */
-  async send(input: any) {
+  async send(input: any, actorId?: string) {
     const campaign_name = trimmed(input.campaign_name) || (await defaultCampaign());
     if (!campaign_name) throw badInput('Campaign name is required');
     const destination = trimmed(input.destination).replace(/^\+/, '');
@@ -62,6 +62,9 @@ export const aisensyService = {
       template_params,
       media: toMedia(input.media),
       buttons: toButtons(input.buttons),
+      account: trimmed(input.account_key) || null,
+      // Only when a person asked: the API log keeps who, the server's own sends stay unattributed.
+      ...(actorId ? { actor_id: actorId } : {}),
     });
     logs.server.info('aisensy', 'send', { campaign_name, submitted_message_id });
     return { ok: true, submitted_message_id, message: `Campaign "${campaign_name}" submitted` };

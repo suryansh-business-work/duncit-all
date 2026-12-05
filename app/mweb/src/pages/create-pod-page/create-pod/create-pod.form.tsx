@@ -1,8 +1,15 @@
 import { z } from 'zod';
 import { freeJustificationFields } from '@duncit/forms/schemas';
-import { DEFAULT_SMART_INCENTIVE_MAX_PCT } from '@duncit/utils';
+import { DEFAULT_SMART_INCENTIVE_MAX_PCT, POD_DESCRIPTION_MIN, POD_TITLE_MAX, POD_TITLE_MIN } from '@duncit/utils';
 import { fallbackT, type Translate } from '../../../i18n/fallback';
-import { refineFreeJustification, refinePublish, refineVenueOrMeeting, type OfferFloorOf, type OfferShortfallOf } from './create-pod.refine';
+import {
+  refineFreeJustification,
+  refinePodWindow,
+  refinePublish,
+  refineVenueOrMeeting,
+  type OfferFloorOf,
+  type OfferShortfallOf,
+} from './create-pod.refine';
 import { refineSmartIncentive } from './create-pod.smart-incentive';
 
 export { hasImageLine, buildCreatePodInput, buildModerationInput, MODERATION_FIELD_MAP } from './create-pod.payload';
@@ -20,10 +27,7 @@ export {
 export { hostCategoryKeyOf, filterClubs } from './create-pod.clubs';
 export { serializeDraft, hydrateDraft } from './create-pod.draft';
 
-/** Minimum pod length — the end picker blocks the first 30 minutes after the
- * start, and the schema enforces the same for typed times. Native twin. */
-export const MIN_POD_DURATION_MINUTES = 30;
-const MIN_POD_DURATION_MS = MIN_POD_DURATION_MINUTES * 60_000;
+export { MIN_POD_DURATION_MINUTES } from './create-pod.refine';
 
 /** Zod schema for the host Create Pod stepper — mirrors the server's
  * createPartnerPod rules (venue for physical, link for virtual, paid amounts).
@@ -56,8 +60,8 @@ export function makeCreatePodSchema(
       pod_title: z
         .string()
         .trim()
-        .min(3, t('mweb.createPod.validation.titleShort'))
-        .max(120, t('mweb.createPod.validation.titleLong')),
+        .min(POD_TITLE_MIN, t('mweb.createPod.validation.titleShort'))
+        .max(POD_TITLE_MAX, t('mweb.createPod.validation.titleLong')),
       club_id: z.string().min(1, t('mweb.createPod.validation.clubRequired')),
       pod_mode: z.enum(['PHYSICAL', 'VIRTUAL']),
       venue_id: z.string(),
@@ -67,9 +71,13 @@ export function makeCreatePodSchema(
       meeting_platform: z.string().trim().max(80),
       meeting_url: z.string().trim(),
       meeting_notes: z.string().trim().max(1000),
-      pod_description: z.string().trim().min(10, t('mweb.createPod.validation.descriptionShort')),
+      pod_description: z.string().trim().min(POD_DESCRIPTION_MIN, t('mweb.createPod.validation.descriptionShort')),
       pod_info: z.string().max(2000),
-      pod_date_time: z.date({ error: t('mweb.createPod.validation.startRequired') }),
+      // Nullable in the SHAPE and required in superRefine: Zod 4 skips every
+      // refinement once a type check fails, so a blank start (null) used to hide
+      // the venue, space and slot messages — Next on an empty Where & when did
+      // nothing visible. Native keeps its dates as text and never had the gap.
+      pod_date_time: z.date().nullable(),
       pod_end_date_time: z.date().nullable(),
       pod_type: z.string().min(1, t('mweb.createPod.validation.podTypeRequired')),
       pod_amount: z
@@ -132,25 +140,7 @@ export function makeCreatePodSchema(
     .superRefine((values, ctx) => {
       refineVenueOrMeeting(values, ctx, t, { floor: offerFloor, shortfall: offerShortfall });
       refineFreeJustification(values, ctx, t);
-      if (values.pod_date_time.getTime() <= Date.now()) {
-        ctx.addIssue({ code: 'custom', path: ['pod_date_time'], message: t('mweb.createPod.validation.startFuture') });
-      } else if (minAdvance && values.pod_date_time.getTime() < minAdvance.startMs) {
-        const message = t('mweb.createPod.validation.startTooSoon', { count: minAdvance.days });
-        ctx.addIssue({ code: 'custom', path: ['pod_date_time'], message });
-      }
-      // A virtual pod's window is what marks a joining member present, so it
-      // needs an end — the server refuses one without. Native twin.
-      if (values.pod_mode === 'VIRTUAL' && !values.pod_end_date_time) {
-        ctx.addIssue({ code: 'custom', path: ['pod_end_date_time'], message: t('mweb.createPod.validation.endRequiredVirtual') });
-      }
-      if (values.pod_end_date_time && values.pod_end_date_time <= values.pod_date_time) {
-        ctx.addIssue({ code: 'custom', path: ['pod_end_date_time'], message: t('mweb.createPod.validation.endAfterStart') });
-      } else if (
-        values.pod_end_date_time &&
-        values.pod_end_date_time.getTime() - values.pod_date_time.getTime() < MIN_POD_DURATION_MS
-      ) {
-        ctx.addIssue({ code: 'custom', path: ['pod_end_date_time'], message: t('mweb.createPod.validation.endMinDuration') });
-      }
+      refinePodWindow(values, ctx, t, minAdvance);
       refinePublish(values, ctx, t);
       refineSmartIncentive(values, ctx, t, smartIncentiveMaxPct);
     });

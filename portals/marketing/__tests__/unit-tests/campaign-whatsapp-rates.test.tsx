@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { renderCampaigns, settled } from '../campaign-testkit';
-import { applyObservedMock, makeObserved, makeRates, makeWallet, observedRatesMock, ratesMock, updateRatesMock, walletMock } from '../mocks/whatsapp-campaigns.mock';
+import { applyObservedMock, makeObserved, makeRates, makeWallet, observedRatesMock, ratesMock, updateRatesMock, walletCardMock } from '../mocks/whatsapp-campaigns.mock';
 
 vi.mock('@duncit/table', () => import('./table-mock'));
 const userCtx = vi.hoisted(() => ({ roles: ['MARKETING_MANAGER'] as string[] }));
@@ -15,7 +15,7 @@ vi.mock('@duncit/dialogs', async (importOriginal) => ({ ...(await importOriginal
 
 import WhatsappRatesPanel from '../../src/pages/campaigns/settings/WhatsappRatesPanel';
 
-const renderPanel = (mocks: MockedResponse[] = [ratesMock(), walletMock()], readOnly = false) => renderCampaigns(<WhatsappRatesPanel readOnly={readOnly} />, { mocks });
+const renderPanel = (mocks: MockedResponse[] = [ratesMock(), walletCardMock()], readOnly = false) => renderCampaigns(<WhatsappRatesPanel readOnly={readOnly} />, { mocks });
 const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 const rate = (name: string) => screen.findByRole('spinbutton', { name });
 const type = (element: HTMLElement, value: string) => fireEvent.change(element, { target: { value } });
@@ -44,41 +44,41 @@ describe('the AiSensy wallet', () => {
   });
 
   it('says only what AiSensy said', async () => {
-    renderPanel([ratesMock(), walletMock(makeWallet({ number: '', name: '', status: '', quality: '', tier: '', daily_limit: null, daily_limit_state: 'UNKNOWN', plan: '', plan_renews_on: 'soon', active_users: 7, active_users_quota: 0 }))]);
+    renderPanel([ratesMock(), walletCardMock(makeWallet({ number: '', name: '', status: '', quality: '', tier: '', daily_limit: null, daily_limit_state: 'UNKNOWN', plan: '', plan_renews_on: 'soon', active_users: 7, active_users_quota: 0 }))]);
     const facts = await screen.findByTestId('wallet-facts');
     for (const empty of ['Number—', 'Status—', 'Quality—', 'Messaging tier—', 'AiSensy plan—', 'People a dayUnknown', 'Renews onsoon', 'Active users this month7']) expect(facts).toHaveTextContent(empty);
   });
 
   it('shows AiSensy’s own word for a tier it cannot read, and no number made of it', async () => {
-    renderPanel([ratesMock(), walletMock(makeWallet({ tier: 'tier_2', daily_limit: null, daily_limit_state: 'UNKNOWN' }))]);
+    renderPanel([ratesMock(), walletCardMock(makeWallet({ tier: 'tier_2', daily_limit: null, daily_limit_state: 'UNKNOWN' }))]);
     const facts = await screen.findByTestId('wallet-facts');
     expect(facts).toHaveTextContent('Messaging tiertier_2');
     expect(facts).toHaveTextContent('People a dayUnknown');
   });
 
   it('has no day it renews on when AiSensy names none', async () => {
-    renderPanel([ratesMock(), walletMock(makeWallet({ plan_renews_on: '' }))]);
+    renderPanel([ratesMock(), walletCardMock(makeWallet({ plan_renews_on: '' }))]);
     expect(await screen.findByTestId('wallet-facts')).toHaveTextContent('Renews on—');
   });
 
   it('warns when it is low', async () => {
-    renderPanel([ratesMock(), walletMock(makeWallet({ balance: 400, low: true }))]);
+    renderPanel([ratesMock(), walletCardMock(makeWallet({ balance: 400, low: true }))]);
     expect(await screen.findByText('The wallet is at or below ₹500.00. Add credit in AiSensy.')).toBeInTheDocument();
     expect(screen.getByTestId('wallet-balance')).toHaveTextContent('₹400.00');
   });
 
   it('says why it cannot be shown', async () => {
-    const first = renderPanel([ratesMock(), walletMock(makeWallet({ configured: false, error: 'NOT_CONFIGURED' }))]);
+    const first = renderPanel([ratesMock(), walletCardMock(makeWallet({ configured: false, error: 'NOT_CONFIGURED' }))]);
     expect(await screen.findByText('The wallet cannot be shown: add the AiSensy Project ID and Project API Key in the Tech portal.')).toBeInTheDocument();
     expect(screen.queryByTestId('wallet-balance')).not.toBeInTheDocument();
     first.unmount();
-    renderPanel([ratesMock(), walletMock(undefined, { failWith: 'Not for this seat' })]);
+    renderPanel([ratesMock(), walletCardMock(undefined, { failWith: 'Not for this seat' })]);
     expect(await screen.findByText('Not for this seat')).toBeInTheDocument();
   });
 
   it('is read from AiSensy again when that is asked for', async () => {
     const onRequest = vi.fn();
-    renderPanel([ratesMock(), walletMock(undefined, { when: ({ fresh }) => fresh === false }), walletMock(makeWallet({ balance: 9_000 }), { when: ({ fresh }) => fresh === true, onRequest })]);
+    renderPanel([ratesMock(), walletCardMock(undefined, { when: ({ fresh }) => fresh === false }), walletCardMock(makeWallet({ balance: 9_000 }), { when: ({ fresh }) => fresh === true, onRequest })]);
     await screen.findByTestId('wallet-balance');
     press('Refresh wallet');
     await waitFor(() => expect(screen.getByTestId('wallet-balance')).toHaveTextContent('₹9,000.00'));
@@ -86,7 +86,7 @@ describe('the AiSensy wallet', () => {
   });
 
   it('says when it could not be read again', async () => {
-    renderPanel([ratesMock(), walletMock(undefined, { times: 1 }), walletMock(undefined, { failWith: 'AiSensy is away' })]);
+    renderPanel([ratesMock(), walletCardMock(undefined, { times: 1 }), walletCardMock(undefined, { failWith: 'AiSensy is away' })]);
     await screen.findByTestId('wallet-balance');
     press('Refresh wallet');
     await waitFor(() => expect(toasts.notifyError).toHaveBeenCalledWith('AiSensy is away'));
@@ -111,7 +111,7 @@ describe('the rates', () => {
 
   it('are changed by hand, sending what was changed', async () => {
     const onRequest = vi.fn();
-    renderPanel([ratesMock(), walletMock(), updateRatesMock(makeRates({ marketing_per_msg: 1.2, updated_at: '2026-11-30T06:00:00.000Z' }), { onRequest })]);
+    renderPanel([ratesMock(), walletCardMock(), updateRatesMock(makeRates({ marketing_per_msg: 1.2, updated_at: '2026-11-30T06:00:00.000Z' }), { onRequest })]);
     type(await rate('Marketing, per message'), '1.2');
     type(screen.getByRole('textbox', { name: 'Currency symbol' }), 'Rs.');
     expect(screen.getByTestId('rates-example')).toHaveTextContent('Rs.1,416.00');
@@ -134,7 +134,7 @@ describe('the rates', () => {
   });
 
   it('say why they could not be saved', async () => {
-    renderPanel([ratesMock(), walletMock(), updateRatesMock(undefined, { failWith: 'marketing_per_msg: Too big' })]);
+    renderPanel([ratesMock(), walletCardMock(), updateRatesMock(undefined, { failWith: 'marketing_per_msg: Too big' })]);
     type(await rate('Marketing, per message'), '2');
     await waitFor(() => expect(saveButton()).toBeEnabled());
     fireEvent.click(saveButton());
@@ -144,7 +144,7 @@ describe('the rates', () => {
 
   it('are only read by a seat that may not change them', async () => {
     userCtx.roles = ['CITY_ADMIN'];
-    renderPanel([ratesMock(), walletMock(), observedRatesMock()], true);
+    renderPanel([ratesMock(), walletCardMock(), observedRatesMock()], true);
     expect(await rate('Marketing, per message')).toBeDisabled();
     expect(screen.getByText('Only a marketing or communications manager can change the rates.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Save rates' })).not.toBeInTheDocument();
@@ -155,13 +155,13 @@ describe('the rates', () => {
 
   it('are changed by the communications manager too, who may not change the settings', async () => {
     userCtx.roles = ['COMMUNICATIONS_MANAGER'];
-    renderPanel([ratesMock(), walletMock()], true);
+    renderPanel([ratesMock(), walletCardMock()], true);
     expect(await rate('Marketing, per message')).toBeEnabled();
     expect(saveButton()).toBeInTheDocument();
   });
 
   it('say when they cannot be read', async () => {
-    renderPanel([ratesMock(undefined, { failWith: 'No rates today' }), walletMock()]);
+    renderPanel([ratesMock(undefined, { failWith: 'No rates today' }), walletCardMock()]);
     expect(await screen.findByText('No rates today')).toBeInTheDocument();
   });
 });
@@ -172,7 +172,7 @@ describe('AiSensy’s bills', () => {
   it('are read when that is asked for, beside what is saved', async () => {
     const onRequest = vi.fn();
     const rows = [makeObserved(), makeObserved({ category: 'UTILITY', messages: 1_500, spent: 300, per_message: 0.2 }), makeObserved({ category: 'SERVICE', messages: 5, spent: 1, per_message: 0.2 }), makeObserved({ category: 'REFERRAL', messages: 1, spent: 1, per_message: 1 })];
-    renderPanel([ratesMock(), walletMock(), observedRatesMock(rows, { onRequest })]);
+    renderPanel([ratesMock(), walletCardMock(), observedRatesMock(rows, { onRequest })]);
     await screen.findByTestId('whatsapp-rates');
     expect(onRequest).not.toHaveBeenCalled();
     press('Read the bills');
@@ -187,7 +187,7 @@ describe('AiSensy’s bills', () => {
 
   it('are read for as long as was chosen, and not shown under another length of time', async () => {
     const onRequest = vi.fn();
-    renderPanel([ratesMock(), walletMock(), observedRatesMock(undefined, { onRequest })]);
+    renderPanel([ratesMock(), walletCardMock(), observedRatesMock(undefined, { onRequest })]);
     await screen.findByTestId('whatsapp-rates');
     press('Read the bills');
     await screen.findByTestId('table-row');
@@ -202,7 +202,7 @@ describe('AiSensy’s bills', () => {
 
   it('become the rates once that is agreed to', async () => {
     const onRequest = vi.fn();
-    renderPanel([ratesMock(), walletMock(), observedRatesMock(), applyObservedMock(undefined, { onRequest })]);
+    renderPanel([ratesMock(), walletCardMock(), observedRatesMock(), applyObservedMock(undefined, { onRequest })]);
     await screen.findByTestId('whatsapp-rates');
     press('Read the bills');
     await screen.findByTestId('table-row');
@@ -219,7 +219,7 @@ describe('AiSensy’s bills', () => {
 
   it('change nothing when the answer is no', async () => {
     const onRequest = vi.fn();
-    renderPanel([ratesMock(), walletMock(), observedRatesMock(), applyObservedMock(undefined, { onRequest })]);
+    renderPanel([ratesMock(), walletCardMock(), observedRatesMock(), applyObservedMock(undefined, { onRequest })]);
     await screen.findByTestId('whatsapp-rates');
     press('Read the bills');
     await screen.findByTestId('table-row');
@@ -230,7 +230,7 @@ describe('AiSensy’s bills', () => {
   });
 
   it('say why they could not become the rates', async () => {
-    renderPanel([ratesMock(), walletMock(), observedRatesMock(), applyObservedMock(undefined, { failWith: 'AiSensy has no bills for that time' })]);
+    renderPanel([ratesMock(), walletCardMock(), observedRatesMock(), applyObservedMock(undefined, { failWith: 'AiSensy has no bills for that time' })]);
     await screen.findByTestId('whatsapp-rates');
     press('Read the bills');
     await screen.findByTestId('table-row');
@@ -241,7 +241,7 @@ describe('AiSensy’s bills', () => {
   });
 
   it('say when there are none, and offer nothing to apply', async () => {
-    renderPanel([ratesMock(), walletMock(), observedRatesMock([])]);
+    renderPanel([ratesMock(), walletCardMock(), observedRatesMock([])]);
     await screen.findByTestId('whatsapp-rates');
     press('Read the bills');
     expect(await screen.findByTestId('table-empty')).toHaveTextContent('AiSensy billed nothing in this time.');
@@ -249,7 +249,7 @@ describe('AiSensy’s bills', () => {
   });
 
   it('say when they could not be read', async () => {
-    renderPanel([ratesMock(), walletMock(), observedRatesMock([], { failWith: 'Add the AiSensy Project ID' })]);
+    renderPanel([ratesMock(), walletCardMock(), observedRatesMock([], { failWith: 'Add the AiSensy Project ID' })]);
     await screen.findByTestId('whatsapp-rates');
     press('Read the bills');
     expect(await screen.findByText('Add the AiSensy Project ID')).toBeInTheDocument();

@@ -47,19 +47,23 @@ beforeEach(() => {
 });
 
 describe('where it is offered', () => {
-  it('is listed on the gateway itself and on Uploads, Admin and Tech, and nowhere else', () => {
-    for (const endpoint of [GATEWAY_ENDPOINT, 'uploads', 'admin', 'tech']) expect(isListedOn(uploadFileTool, endpoint)).toBe(true);
-    for (const endpoint of ['marketing', 'app', 'finance']) expect(isListedOn(uploadFileTool, endpoint)).toBe(false);
+  it('is listed on the gateway itself and on Uploads, Admin, Tech and Marketing (social post pictures), and nowhere else', () => {
+    for (const endpoint of [GATEWAY_ENDPOINT, 'uploads', 'admin', 'tech', 'marketing']) expect(isListedOn(uploadFileTool, endpoint)).toBe(true);
+    for (const endpoint of ['app', 'partners', 'finance']) expect(isListedOn(uploadFileTool, endpoint)).toBe(false);
   });
 
-  it('tells ChatGPT which parameter takes a file from the conversation', async () => {
+  it('tells ChatGPT which parameter takes a file from the conversation, and what to show while it runs', async () => {
     const server = createMcpServer(session()) as unknown as {
       _requestHandlers: Map<string, (request: unknown, extra: unknown) => Promise<{ tools: Array<{ name: string; _meta?: unknown }> }>>;
     };
     const list = server._requestHandlers.get('tools/list');
     if (!list) throw new Error('no tools/list handler');
     const { tools } = await list({ method: 'tools/list', params: {} }, {});
-    expect(tools.find((tool) => tool.name === UPLOAD_TOOL_NAME)?._meta).toEqual({ 'openai/fileParams': ['file'] });
+    expect(tools.find((tool) => tool.name === UPLOAD_TOOL_NAME)?._meta).toEqual({
+      'openai/fileParams': ['file'],
+      'openai/toolInvocation/invoking': 'Uploading file...',
+      'openai/toolInvocation/invoked': 'File uploaded',
+    });
     expect(tools.filter((tool) => tool._meta)).toHaveLength(1);
   });
 
@@ -71,12 +75,15 @@ describe('where it is offered', () => {
     expect(uploadFileTool.inputSchema.required).not.toContain('file');
   });
 
-  it('points the model at the file first, and never at a link', () => {
-    const { file, signed_url: link } = uploadFileTool.inputSchema.properties as Record<string, { description?: string }>;
-    expect(file.description).toMatch(/first choice for every file in ChatGPT/);
+  it('sends an attachment as file and a sandbox file as its bytes, and never points at a link', () => {
+    const { file, file_base64: bytes, signed_url: link } = uploadFileTool.inputSchema.properties as Record<string, { description?: string }>;
+    expect(file.description).toMatch(/^A file the user attached in this chat/);
+    expect(file.description).toMatch(/Not for a file made in your own sandbox \(a \/mnt\/data\/… path\).*send it as file_base64/);
     expect(file.description).not.toMatch(/never/i);
+    expect(bytes.description).toMatch(/the way to send a file made in your own sandbox.*never shrunk or re-encoded/);
     expect(link.description).toMatch(/^Deprecated, and refused in ChatGPT/);
-    expect(uploadFileTool.description).toContain('in ChatGPT always this one');
+    expect(uploadFileTool.description).toMatch(/file_base64, the bytes, for a file made in your own sandbox \(in ChatGPT a \/mnt\/data\/… path, which is never handed over as file\)/);
+    expect(uploadFileTool.description).toContain('exactly as sent (never resized or recompressed)');
     expect(uploadFileTool.description).not.toContain('signed_url');
   });
 
@@ -94,7 +101,7 @@ describe('the ways in', () => {
     expect(outcome).toEqual({ ok: true, data: STORED });
     expect(sent().text).toContain('uploadFileContent');
     expect(sent().variables).toMatchObject({ file_base64: PNG, file_name: 'a.png', storage: 'VPS', visibility: 'PUBLIC', folder: 'posters', description: 'Poster' });
-    for (const field of ['file_id', 'public_url', 'storage', 'file_name', 'mime_type', 'size_bytes', 'folder', 'created_at']) {
+    for (const field of ['file_id', 'public_url', 'storage', 'file_name', 'mime_type', 'size_bytes', 'width', 'height', 'checksum_sha256', 'folder', 'created_at']) {
       expect(sent().text).toContain(field);
     }
   });

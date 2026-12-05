@@ -1,6 +1,6 @@
 import type { CrmServiceTargetKind } from '@duncit/utils';
 
-import type { ConfigList, EditorField, EditorSection } from './fields';
+import type { EditorField, EditorSection, StatusList } from './fields';
 
 /** The sections and fields every lead kind has, as the portal's shared form sections (fields/*.tsx) draw them. */
 
@@ -120,7 +120,7 @@ export const DYNAMIC_SECTION: EditorSection = {
 
 interface Tracking {
   titleKey: string;
-  statuses: Extract<ConfigList, 'venue_lead_statuses' | 'host_lead_statuses'>;
+  statuses: StatusList;
   /** Venue leads call their free text "remarks"; every other kind "notes". */
   notes: 'remarks' | 'notes';
   /** Fields above the shared ones (the host's intent score). */

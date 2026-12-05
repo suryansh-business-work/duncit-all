@@ -83,7 +83,7 @@ describe('contentStudioAnalytics', () => {
     expect(sum(series(page, 'cst_made', 'cst_media_added'))).toBe(1);
     expect(slices(page, 'cst_banners_by_size')).toEqual({ PORTRAIT: 0, SQUARE: 1, STORY: 2, LANDSCAPE: 0 });
     expect(page.breakdowns.find((one) => one.key === 'cst_media_by_kind')?.scope).toBe('ALL_TIME');
-    expect(slices(page, 'cst_media_by_kind')).toEqual({ LOGO: 1, BACKGROUND: 0, PHOTO: 1, STICKER: 0 });
+    expect(slices(page, 'cst_media_by_kind')).toEqual({ LOGO: 1, BACKGROUND: 0, PHOTO: 1, STICKER: 0, VIDEO: 0, AUDIO: 0 });
   });
 
   it('says how exports ended, and the typical time one took to give its file', async () => {

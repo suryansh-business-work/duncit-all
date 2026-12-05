@@ -10,7 +10,7 @@ import { startDirectMessage, type NewDirectMessage } from './social.dm.start';
 import { loadSocialSettings, saveSocialSettings, type SocialSettings } from './social.settings';
 import { ownerNamesOf } from '../userNames';
 import { detectLanguage } from './social.reply.language';
-import type { SocialInboxStatus, SocialInboxView } from './social.types';
+import type { SocialInboxStatus, SocialInboxView, SocialPlatform } from './social.types';
 
 /**
  * The Inbox's DMs and Social Settings. Everyone who works the comment Inbox
@@ -74,6 +74,10 @@ export const socialConversationMutations = {
   markSocialConversationRead: (_p: unknown, args: { id: string }, ctx: Ctx) => {
     requireRole(ctx, DM_ROLES);
     return socialConversations.markRead(args.id);
+  },
+  markSocialConversationsRead: (_p: unknown, args: { platform: SocialPlatform }, ctx: Ctx) => {
+    const user = requireRole(ctx, DM_ROLES);
+    return socialConversations.markAllRead(args.platform, user.id);
   },
   createLeadFromSocialConversation: (_p: unknown, args: { id: string }, ctx: Ctx) => {
     const user = requireRole(ctx, DM_ROLES);

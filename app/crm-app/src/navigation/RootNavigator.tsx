@@ -28,6 +28,9 @@ import { BackgroundJobsScreen } from '@/screens/background-jobs/BackgroundJobsSc
 import { EmailVerifierScreen } from '@/screens/email-verifier/EmailVerifierScreen';
 import { MoveLeadsScreen } from '@/screens/move-leads/MoveLeadsScreen';
 import { QualityAnalyticsScreen } from '@/screens/quality-analytics/QualityAnalyticsScreen';
+import { LeadsDashboardScreen } from '@/screens/leads-dashboard/LeadsDashboardScreen';
+import { LeadsFunnelScreen } from '@/screens/leads-funnel/LeadsFunnelScreen';
+import { LeadStagesScreen } from '@/screens/lead-stages/LeadStagesScreen';
 import { LeadResearchScreen } from '@/screens/lead-research/LeadResearchScreen';
 import { CandidateScreen } from '@/screens/lead-research/CandidateScreen';
 import { LeadDiscoveryScreen } from '@/screens/lead-research/LeadDiscoveryScreen';
@@ -120,6 +123,21 @@ export function RootNavigator() {
           name="QualityAnalytics"
           component={QualityAnalyticsScreen}
           options={{ title: t('shell.nav.leadQualityAnalytics') }}
+        />
+        <Stack.Screen
+          name="LeadsDashboard"
+          component={LeadsDashboardScreen}
+          options={{ title: t('shell.nav.leadsDashboard') }}
+        />
+        <Stack.Screen
+          name="LeadsFunnel"
+          component={LeadsFunnelScreen}
+          options={{ title: t('shell.nav.leadsFunnel') }}
+        />
+        <Stack.Screen
+          name="LeadStages"
+          component={LeadStagesScreen}
+          options={{ title: t('shell.nav.leadStages') }}
         />
         <Stack.Screen
           name="EmailVerifier"

@@ -1,8 +1,9 @@
+import { formatInTimeZone } from 'date-fns-tz';
 import type { Environment } from '@modules/ai/askBot/askBot.links';
 import { consoleLink, linkUrl } from '../entity/links';
 import { ENV_CATEGORY_OF, readAppleInsightsConfig, readPlayInsightsConfig, type ConfigRead } from './appInsights.config';
 import { AppInsightDayModel, AppInsightStateModel, type IAppInsightState } from './appInsights.model';
-import { APP_INSIGHT_STORES, type AppInsightStore } from './appInsights.metrics';
+import { APP_INSIGHT_STORES, STORE_REPORT_ZONES, type AppInsightStore } from './appInsights.metrics';
 import { SYNC_STALE_MS } from './appInsights.sync';
 
 /**
@@ -20,6 +21,30 @@ import { SYNC_STALE_MS } from './appInsights.sync';
 export type AppInsightStatus = 'CONNECTED' | 'DISCONNECTED' | 'SYNCING' | 'ERROR' | 'PENDING';
 
 type StateLike = Pick<IAppInsightState, 'syncing' | 'sync_started_at' | 'last_success_at' | 'last_attempt_at' | 'last_error'>;
+
+/** A day of the store's own zone, n days before `at`. */
+const storeDayBefore = (store: AppInsightStore, at: Date, days: number) =>
+  formatInTimeZone(new Date(at.getTime() - days * 86_400_000), STORE_REPORT_ZONES[store], 'yyyy-MM-dd');
+
+/**
+ * Apple writes no report instance for a day nothing was downloaded, so the
+ * last instance read does not say how far Apple has published. Apple
+ * publishes a day within APPLE_SETTLE_DAYS; a day at least that old by the
+ * last successful sync has been published — an empty one had no downloads
+ * Apple reports (none, or too few for its privacy threshold).
+ */
+export const APPLE_SETTLE_DAYS = 3;
+
+/** How far the store has published: what the reports said, and for the App Store at least its settle window. */
+export function reportedThroughOf(
+  store: AppInsightStore,
+  state: Pick<IAppInsightState, 'reported_through' | 'last_success_at'> | null
+): string | null {
+  const read = state?.reported_through ?? '';
+  const settled = store === 'APP_STORE' && state?.last_success_at ? storeDayBefore(store, state.last_success_at, APPLE_SETTLE_DAYS) : '';
+  const through = read > settled ? read : settled;
+  return through || null;
+}
 
 export function statusOf(configured: boolean, state: StateLike | null, now = new Date()): AppInsightStatus {
   if (!configured) return 'DISCONNECTED';
@@ -66,6 +91,8 @@ async function storeStatus(store: AppInsightStore, environment: Environment) {
     last_error: state?.last_error || null,
     first_day: days.first,
     last_day: days.last,
+    reported_through: reportedThroughOf(store, state),
+    report_zone: STORE_REPORT_ZONES[store],
     setup_url: linkUrl(consoleLink('tech', `/?section=${ENV_CATEGORY_OF[store]}`), environment),
   };
 }

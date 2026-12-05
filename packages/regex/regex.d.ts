@@ -248,6 +248,22 @@ export function isAppleOrganizationId(value: string): boolean;
 export const WHATSAPP_CHAT_ID: RegExp;
 /** WHATSAPP_CHAT_ID shape check. Trim before calling it. */
 export function isWhatsappChatId(value: string): boolean;
+/** An AiSensy Project ID: the 24 hex characters in the AiSensy dashboard URL, never the project name. */
+export const AISENSY_PROJECT_ID: RegExp;
+/** AISENSY_PROJECT_ID shape check. Trim before calling it. */
+export function isAisensyProjectId(value: string): boolean;
+/** A WhatsApp number: country code + number, 8–15 digits, never a leading zero, optional leading `+`. */
+export const WHATSAPP_NUMBER: RegExp;
+/** WHATSAPP_NUMBER shape check. Trim before calling it. */
+export function isWhatsappNumber(value: string): boolean;
+/** A variable an automation step stores: a letter or underscore, then up to 63 word characters (`ai_reply`). */
+export const FLOW_VARIABLE_NAME: RegExp;
+/** FLOW_VARIABLE_NAME shape check. Trim before calling it. */
+export function isFlowVariableName(value: string): boolean;
+/** A whole field that is one `{{variable}}` token, dotted paths included (`{{contact.photo}}`). */
+export const FLOW_VARIABLE_TOKEN: RegExp;
+/** FLOW_VARIABLE_TOKEN shape check. Trim before calling it. */
+export function isFlowVariableToken(value: string): boolean;
 /** Something left in a message to fill in: `[event date]`, `{name}`, `<link>`, `____` or `XXXX`. Unanchored. */
 export const PLACEHOLDER: RegExp;
 /** Whether a message still has something to fill in. */

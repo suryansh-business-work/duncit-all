@@ -1470,3 +1470,93 @@ describe('CreatePodStepper — a venue minimum', () => {
     expectStep(4);
   });
 });
+
+describe('CreatePodStepper — blocked steps', () => {
+  const twoSupers = [
+    {
+      super_category_id: 'sc-sports',
+      super_category_name: 'Sports',
+      category_name: 'Running',
+      sub_category_name: 'Trail',
+    },
+    {
+      super_category_id: 'sc-games',
+      super_category_name: 'Games',
+      category_name: 'Board',
+      sub_category_name: 'Chess',
+    },
+  ];
+
+  it('counts what a blocked Next waits on by the button, and clears the count as it is fixed', async () => {
+    setup({ hostCategories: twoSupers });
+    expect(screen.queryByTestId('create-pod-step-blocked')).toBeNull();
+    press('create-pod-submit');
+    expect(await screen.findByTestId('create-pod-step-blocked')).toHaveTextContent(
+      /1 detail needs your attention/,
+    );
+    // Show me brings the error into view without leaving the step.
+    press('create-pod-step-blocked-action');
+    expectStep(1);
+    press('create-pod-category-sc-sports|');
+    // The whole-form resolver re-checks on the pick; the suite is slow under load.
+    await waitFor(() => expect(screen.queryByTestId('create-pod-step-blocked')).toBeNull(), {
+      timeout: 5000,
+    });
+    press('create-pod-submit');
+    await screen.findByTestId('create-pod-where-step');
+  });
+
+  it('goes back to a done step from its bar in the step track', async () => {
+    setup();
+    await toWhere();
+    expectStep(2);
+    press('create-pod-progress-step-0');
+    await screen.findByTestId('create-pod-mode-PHYSICAL');
+    expectStep(1);
+  });
+
+  it('opens the step that holds the error when the schema refuses Create Pod', async () => {
+    const { onModerate, onPublish } = setup({ hostCategories: twoSupers, initialStep: 3 });
+    expectStep(4);
+    press('create-pod-submit');
+    await screen.findByTestId('create-pod-category');
+    expectStep(1);
+    expect(screen.getByTestId('create-pod-step-blocked')).toHaveTextContent(
+      /1 detail needs your attention/,
+    );
+    expect(onModerate).not.toHaveBeenCalled();
+    expect(onPublish).not.toHaveBeenCalled();
+  });
+
+  it('says why Create Pod is held on Details, and takes the host back to the price', async () => {
+    // A paid draft with no ticket price yet: Create Pod waits for one.
+    setup({ initialStep: 3 });
+    expectStep(4);
+    expect(await screen.findByTestId('create-pod-publish-blocked')).toHaveTextContent(
+      /Your ticket price doesn't cover the costs yet./,
+    );
+    press('create-pod-publish-blocked-action');
+    await screen.findByTestId('create-pod-money-step');
+    expectStep(3);
+    expect(screen.queryByTestId('create-pod-publish-blocked')).toBeNull();
+  });
+});
+
+describe('CreatePodStepper — Club Admin', () => {
+  it('lets a Club Admin assign hosts and save a draft on Details', () => {
+    const clubAdmin = {
+      club: clubs[0],
+      initialHosts: [{ user_id: 'h1', full_name: 'Asha Rao' }],
+      searchHosts: jest.fn().mockResolvedValue([]),
+      submit: jest.fn().mockResolvedValue(undefined),
+      submitLabel: 'Schedule pod',
+      busyLabel: 'Scheduling…',
+      draftLabel: 'Save as draft',
+    };
+    setup({ initialStep: 3, clubAdmin });
+    expect(screen.getByTestId('create-pod-hosts')).toBeOnTheScreen();
+    expect(screen.getByTestId('create-pod-host-chip-h1')).toBeOnTheScreen();
+    expect(screen.getByTestId('create-pod-save-draft')).toBeOnTheScreen();
+    expect(screen.getByTestId('create-pod-submit')).toHaveTextContent('Schedule pod');
+  });
+});

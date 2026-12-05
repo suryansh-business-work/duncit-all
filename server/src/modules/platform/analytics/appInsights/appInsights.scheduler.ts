@@ -1,10 +1,10 @@
 /**
  * The clock behind Analytics → App Insights.
  *
- * Ticks hourly and syncs each configured store whose last success is a day
- * old (an hour after a failure), so the dashboard holds the stores' latest
- * published day without anyone pressing Sync now. The stores publish their
- * reports once a day, so syncing more often would only spend API quota.
+ * Ticks hourly and syncs each configured store whose last success is six
+ * hours old (an hour after a failure), so a day the store publishes reaches
+ * the dashboard within hours, without anyone pressing Sync now. Reports
+ * already read are skipped without being downloaded.
  *
  * No-ops under NODE_ENV=test (startClusterJob).
  */

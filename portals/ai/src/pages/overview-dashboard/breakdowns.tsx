@@ -153,7 +153,7 @@ export function breakdownWidgets(d: OverviewDashboard, t: Translate): DashboardW
       seriesLabel: t('ai.overview.seriesCount'),
       format: tokens,
       emptyText: t('ai.overview.noRuns'),
-      details: { to: '/automation/whatsapp', label: t('ai.overview.automationDetails') },
+      details: { to: '/automation/email', label: t('ai.overview.automationDetails') },
     },
   ];
 

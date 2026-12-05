@@ -517,6 +517,7 @@ export {
   type LeadQualityFailure,
   type LeadQualityIssueLike,
 } from './lead-quality-issues';
+export { LOW_QUALITY_SCORE, isLowQualityLead } from './lead-quality-row';
 // CRM › Settings › Dynamic Fields (CRM portal + Duncit CRM app).
 export {
   DYNAMIC_FIELD_APPLIES,
@@ -536,6 +537,15 @@ export {
 } from './dynamic-field';
 // CRM › Tools › WhatsApp Lead Generator: linking an account with its phone number (CRM portal + Duncit CRM app).
 export { makeWaPairingSchema, type WaPairingValues } from './wa-pairing';
+// Agents › AiSensy › Numbers: add or edit an AiSensy number (keys are write-only).
+export {
+  AISENSY_NUMBER_LIMITS,
+  aisensyNumberDefaults,
+  aisensyNumberValuesOf,
+  makeAisensyNumberSchema,
+  toSaveAisensyNumberInput,
+  type AisensyNumberValues,
+} from './aisensy-number';
 // Club Admin › Hosts › one host: the engagement status and note (Partners console, mWeb + native app).
 export {
   engagementOptions,
@@ -852,3 +862,29 @@ export {
   type WarehouseFormValues,
   type WarehouseSource,
 } from './warehouse';
+// A share link to the Admin console's Real-Time Users dashboard, and opening a password one.
+export {
+  LIVE_LINK_ACCESS,
+  LIVE_LINK_EXPIRY_DAYS,
+  LIVE_LINK_EXPIRY_MAX,
+  LIVE_LINK_EXPIRY_MIN,
+  LIVE_LINK_LABEL_MAX,
+  LIVE_LINK_PASSWORD_MAX,
+  LIVE_LINK_PASSWORD_MIN,
+  liveLinkDefaults,
+  liveLinkUnlockDefaults,
+  makeLiveLinkSchema,
+  makeLiveLinkUnlockSchema,
+  type LiveLinkAccess,
+  type LiveLinkUnlockValues,
+  type LiveLinkValues,
+} from './live-dashboard-link';
+// CRM › Leads › Settings › Lead Stages: a lead type's pipeline and the AI goal box (CRM portal + Duncit CRM app).
+export {
+  crmLeadStagesDefaults,
+  makeCrmLeadStagesSchema,
+  makeCrmStageGoalSchema,
+  makeCrmStageSchema,
+  toSaveCrmLeadStagesInput,
+  type CrmLeadStagesValues,
+} from './crm-lead-stages';

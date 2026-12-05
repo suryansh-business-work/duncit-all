@@ -9,6 +9,7 @@ import { recordAudit } from '../audit/askDuncitAudit.service';
 import type { MessageToolCall } from '../conversation/askDuncitMessage.model';
 import { flagIds, fenceUntrusted, inspectUntrusted } from '../guard/askDuncit.guard';
 import type { TurnContext } from '../turn/askDuncit.context';
+import { pruneEmptyArgs } from './askDuncit.args';
 import { runAsPerson, stripMetaParams } from './askDuncit.run';
 import { rankTools } from './askDuncit.search';
 import { compactParameters } from './askDuncit.toolSheet';
@@ -117,7 +118,9 @@ function failedStatus(code: string): MessageToolCall['status'] {
 export async function callTool(ctx: TurnContext, ids: EngineIds, name: unknown, rawArgs: unknown, reason: unknown): Promise<EngineResult> {
   const tool = typeof name === 'string' ? ctx.caps.byName.get(name) : undefined;
   if (!tool) return unauthorized(ctx, ids, String(name ?? ''));
-  const args = stripMetaParams(rawArgs);
+  // A change carries only what the person asked for: the empty fields a model fills in would overwrite theirs.
+  const stripped = stripMetaParams(rawArgs);
+  const args = tool.risk === 'READ' ? stripped : pruneEmptyArgs(stripped, tool.inputSchema);
   const base = { name: tool.name, title: tool.title, risk: tool.risk };
 
   if (ctx.caps.requiresApproval(tool)) {

@@ -7,6 +7,7 @@ import ReportGmailerrorredIcon from '@mui/icons-material/ReportGmailerrorred';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { parseApiError } from '@duncit/utils';
 import { StatCard } from '@duncit/ui';
+import { AisensyWalletPanel } from '@duncit/whatsapp-groups';
 import { waMoney } from '../helpers';
 import { WA_DASHBOARD, type WaDashboardData } from '../queries';
 import SpendByCategory from './SpendByCategory';
@@ -63,6 +64,8 @@ export default function WaDashboard() {
 
   return (
     <Stack spacing={2}>
+      {/* The wallet, the number's tier and the rates AiSensy billed: the same parts Marketing's Campaign Settings shows. */}
+      <AisensyWalletPanel />
       <Box>
         <TextField
           select

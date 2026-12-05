@@ -27,6 +27,8 @@ export interface FakeAnswer {
 
 export interface FakeCall {
   method: string;
+  /** Which gateway was called, e.g. `http://baileys.test`. */
+  origin: string;
   /** Decoded path under `/api`, without the query. */
   path: string;
   query: Record<string, string>;
@@ -90,6 +92,7 @@ export function startFakeOpenWa(): FakeOpenWa {
     const parsed = new URL(String(url));
     const call: FakeCall = {
       method: init?.method ?? 'GET',
+      origin: parsed.origin,
       path: decodeURIComponent(parsed.pathname.replace(/^\/api/, '')),
       query: Object.fromEntries(parsed.searchParams.entries()),
       body: init?.body ? (JSON.parse(init.body) as Record<string, unknown>) : null,
@@ -118,6 +121,7 @@ export interface AccountRow {
   phone?: string | null;
   push_name?: string;
   connected_at?: Date;
+  engine?: 'whatsapp-web.js' | 'baileys';
 }
 
 /**
@@ -133,6 +137,7 @@ export function linkOpenWaAccount(row: AccountRow = {}) {
     phone: row.phone === undefined ? '918791234693' : row.phone,
     push_name: row.push_name ?? '',
     connected_at: row.connected_at ?? new Date('2026-11-01T00:00:00Z'),
+    ...(row.engine ? { engine: row.engine } : {}),
     ...(key === 'default' ? { base_url: 'https://wa.test', api_key: 'k' } : {}),
   });
 }

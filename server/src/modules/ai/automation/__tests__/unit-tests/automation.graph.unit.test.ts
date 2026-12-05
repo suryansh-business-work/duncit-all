@@ -1,12 +1,17 @@
 import {
+  CAPTION_LIMIT,
   exitsOf,
+  kindsFor,
   isNodeKind,
   list,
   MAX_DELAY_AMOUNT,
+  MAX_ROUTES,
   MAX_WAIT_HOURS,
   normalizeGraph,
+  routesOf,
   scalarText,
   str,
+  TEXT_LIMIT,
   triggerOf,
   validateGraph,
 } from '../../automation.graph';
@@ -92,11 +97,11 @@ describe('validateGraph — structure', () => {
       'WHATSAPP'
     );
     expect(issues).toEqual([
-      { node_id: 'm', message: 'This step is not available on a whatsapp flow' },
-      { node_id: 'x', message: 'This step is not available on a whatsapp flow' },
+      { node_id: 'm', message: 'This step is not available on an AiSensy bot' },
+      { node_id: 'x', message: 'This step is not available on an AiSensy bot' },
     ]);
     expect(issuesOf(n('w', 'wait_for_reply', { timeout_hours: 2 }), 'EMAIL')).toEqual([
-      'This step is not available on a email flow',
+      'This step is not available on an email flow',
     ]);
   });
 
@@ -258,5 +263,122 @@ describe('triggerOf', () => {
   it('reads the trigger node type, or empty when there is none', () => {
     expect(triggerOf({ nodes: [n('x', 'delay'), waTrigger], edges: [] })).toBe('INBOUND_MESSAGE');
     expect(triggerOf({ nodes: [], edges: [] })).toBe('');
+  });
+});
+
+describe('WhatsApp bot steps by provider', () => {
+  /** A one-step bot on `provider`: trigger -> node. Issues are those of `node` alone. */
+  const issuesOn = (node: AutomationNode, provider: 'AISENSY' | 'OPENWA') =>
+    validateGraph({ nodes: [waTrigger, node], edges: [e('t', node.id)] }, 'WHATSAPP', provider).map((i) => i.message);
+
+  it('offers each provider the common bot steps plus its own way to send', () => {
+    const aisensy = kindsFor('WHATSAPP', 'AISENSY');
+    const openwa = kindsFor('WHATSAPP', 'OPENWA');
+    for (const kind of ['send_text', 'keyword_router', 'handover', 'wait_for_reply', 'ai_compose'] as const) {
+      expect(aisensy.has(kind)).toBe(true);
+      expect(openwa.has(kind)).toBe(true);
+    }
+    expect(aisensy.has('send_whatsapp')).toBe(true);
+    expect(aisensy.has('send_media')).toBe(false);
+    expect(openwa.has('send_media')).toBe(true);
+    expect(openwa.has('send_whatsapp')).toBe(false);
+    expect(openwa.has('send_email')).toBe(false);
+    expect(kindsFor('WHATSAPP')).toBe(aisensy);
+  });
+
+  it('keeps the bot steps off email flows', () => {
+    const email = kindsFor('EMAIL', 'OPENWA');
+    expect(email.has('send_email')).toBe(true);
+    for (const kind of ['send_text', 'send_media', 'keyword_router', 'handover', 'wait_for_reply', 'send_whatsapp'] as const) {
+      expect(email.has(kind)).toBe(false);
+    }
+    expect(kindsFor('EMAIL')).toBe(email);
+  });
+
+  it('names the provider when a step belongs to the other one', () => {
+    expect(issuesOn(n('m', 'send_media', { media_kind: 'IMAGE', media_url: 'https://x.com/a.png' }), 'AISENSY')).toEqual([
+      'This step is not available on an AiSensy bot',
+    ]);
+    expect(issuesOn(n('s', 'send_whatsapp', { campaign_name: 'c1' }), 'OPENWA')).toEqual(['This step is not available on an OpenWA bot']);
+  });
+
+  it('send_text needs a message of at most TEXT_LIMIT characters', () => {
+    expect(issuesOn(n('s', 'send_text', { text: '   ' }), 'AISENSY')).toEqual(['Write the message']);
+    expect(issuesOn(n('s', 'send_text'), 'OPENWA')).toEqual(['Write the message']);
+    expect(issuesOn(n('s', 'send_text', { text: 'x'.repeat(TEXT_LIMIT) }), 'OPENWA')).toEqual([]);
+    expect(issuesOn(n('s', 'send_text', { text: 'x'.repeat(TEXT_LIMIT + 1) }), 'AISENSY')).toEqual([
+      `A message takes up to ${TEXT_LIMIT} characters`,
+    ]);
+  });
+
+  it('send_media needs a known kind, an https link or a variable, and a caption within CAPTION_LIMIT', () => {
+    expect(issuesOn(n('m', 'send_media', { media_kind: 'IMAGE', media_url: 'HTTPS://cdn.x.com/a.png' }), 'OPENWA')).toEqual([]);
+    expect(
+      issuesOn(n('m', 'send_media', { media_kind: 'DOCUMENT', media_url: '{{file.url}}', caption: 'x'.repeat(CAPTION_LIMIT) }), 'OPENWA')
+    ).toEqual([]);
+    expect(issuesOn(n('m', 'send_media', { media_kind: 'GIF', media_url: 'http://x.com/a.gif', caption: 'x'.repeat(CAPTION_LIMIT + 1) }), 'OPENWA')).toEqual([
+      'Pick what kind of file to send',
+      'Give the file as an https:// link or a {{variable}}',
+      `A caption takes up to ${CAPTION_LIMIT} characters`,
+    ]);
+  });
+
+  it.each([
+    ['', false],
+    ['https://', false],
+    ['https://x.com/a b.png', false],
+    ['{{ file }}', false],
+    ['{{file}} extra', false],
+    ['{{file-url}}', false],
+    ['{{file_url}}', true],
+    ['https://x.com/a.png', true],
+  ])('send_media link %p valid=%p', (media_url, ok) => {
+    const issues = issuesOn(n('m', 'send_media', { media_kind: 'VIDEO', media_url }), 'OPENWA');
+    expect(issues).toEqual(ok ? [] : ['Give the file as an https:// link or a {{variable}}']);
+  });
+
+  it('keyword_router needs 1 to MAX_ROUTES routes, each with keywords', () => {
+    const routes = (count: number) => Array.from({ length: count }, (_v, i) => ({ keywords: `k${i}` }));
+    expect(issuesOn(n('r', 'keyword_router', { routes: routes(1) }), 'AISENSY')).toEqual([]);
+    expect(issuesOn(n('r', 'keyword_router', { routes: routes(MAX_ROUTES) }), 'OPENWA')).toEqual([]);
+    expect(issuesOn(n('r', 'keyword_router'), 'OPENWA')).toEqual([`Add 1 to ${MAX_ROUTES} keyword routes`]);
+    expect(issuesOn(n('r', 'keyword_router', { routes: routes(MAX_ROUTES + 1) }), 'OPENWA')).toEqual([
+      `Add 1 to ${MAX_ROUTES} keyword routes`,
+    ]);
+    expect(issuesOn(n('r', 'keyword_router', { routes: [{ keywords: 'a' }, { keywords: ' ' }, {}] }), 'OPENWA')).toEqual([
+      'Give route 2 its keywords',
+    ]);
+  });
+
+  it('handover needs nothing filled in and ends the flow', () => {
+    expect(issuesOn(n('h', 'handover', {}), 'AISENSY')).toEqual([]);
+    expect(issuesOn(n('h', 'handover', { hours: 'soon' }), 'OPENWA')).toEqual([]);
+  });
+});
+
+describe('routesOf and the router and handover exits', () => {
+  it('reads each route’s keywords trimmed, a broken row as blank, and no list as no routes', () => {
+    expect(routesOf(n('r', 'keyword_router', { routes: [{ keywords: ' price, cost ' }, null, { keywords: 7 }, 'x'] }))).toEqual([
+      'price, cost',
+      '',
+      '7',
+      '',
+    ]);
+    expect(routesOf(n('r', 'keyword_router', { routes: 'price' }))).toEqual([]);
+    expect(routesOf(n('r', 'keyword_router'))).toEqual([]);
+  });
+
+  it('gives a router one exit per route plus other, and a handover none', () => {
+    expect(exitsOf(n('r', 'keyword_router', { routes: [{ keywords: 'a' }, { keywords: 'b' }] }))).toEqual(['route:0', 'route:1', 'other']);
+    expect(exitsOf(n('r', 'keyword_router'))).toEqual(['other']);
+    expect(exitsOf(n('h', 'handover'))).toEqual([]);
+    expect(exitsOf(n('s', 'send_text'))).toEqual(['next']);
+  });
+});
+
+describe('normalizeGraph — positions', () => {
+  it('keeps finite coordinates on both axes', () => {
+    const graph = normalizeGraph({ nodes: [{ id: 'a', kind: 'handover', x: -40, y: 120 }] });
+    expect(graph.nodes[0]).toMatchObject({ x: -40, y: 120 });
   });
 });

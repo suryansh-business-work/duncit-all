@@ -68,7 +68,7 @@ describe('capabilities that do not run', () => {
   });
 
   it('refuses a capability switched off in the settings', async () => {
-    const evidence = await run({ capability: 'StatusController_sendTextStatus', mode: 'WRITE', input: { text: 'Hello all' } });
+    const evidence = await run({ capability: 'StatusController_sendTextStatus', mode: 'WRITE', input: { text: 'Hello all' }, settings: { disabled_capabilities: ['StatusController_sendTextStatus'] } });
     expect(evidence).toMatchObject({ error: { code: 'CAPABILITY_DISABLED' }, capability: { op: 'StatusController_sendTextStatus' } });
     expect(await auditOf(evidence)).toMatchObject({ outcome: 'REFUSED', tool: 'openwa_status_send_text_status', access: 'WRITE' });
   });
@@ -234,7 +234,7 @@ describe('the engine', () => {
     const evidence = await run({ capability: 'ChannelController_findAll' });
     expect(evidence).toMatchObject({
       verification: 'UNSUPPORTED',
-      error: { code: 'ENGINE_UNSUPPORTED', message: 'Only the whatsapp-web.js engine can do this; the gateway runs baileys.' },
+      error: { code: 'ENGINE_UNSUPPORTED', message: 'Only the whatsapp-web.js engine can do this; account default runs baileys. No connected account runs whatsapp-web.js: link one in CRM › WhatsApp › Accounts › Add account (the same number can be linked on both engines).' },
       capability: { engine: 'baileys', supported: false },
     });
     expect(fake.callsTo('GET', '/channels')).toEqual([]);
@@ -243,12 +243,45 @@ describe('the engine', () => {
 
   it('refuses a Baileys capability on whatsapp-web.js', async () => {
     fake.on('GET', '/infra/engines/current', { json: { engineType: 'whatsapp-web.js' } });
-    expect((await run({ capability: 'CatalogController_getCatalog' })).error?.message).toBe('Only the Baileys engine can do this; the gateway runs whatsapp-web.js.');
+    expect((await run({ capability: 'CatalogController_getCatalog' })).error?.message).toBe('Only the Baileys engine can do this; account default runs whatsapp-web.js. No connected account runs Baileys: link one in CRM › WhatsApp › Accounts › Add account (the same number can be linked on both engines).');
+  });
+
+  it('names the connected accounts whose engine can, and runs on one when none is named', async () => {
+    fake.on('GET', '/infra/engines/current', { json: { engineType: 'whatsapp-web.js' } });
+    await linkOpenWaAccount({ key: 'b1', session_id: 's2', phone: '918791234694', engine: 'baileys' });
+    expect((await run({ capability: 'CatalogController_getCatalog', input: { account_id: 'default' } })).error?.message).toBe(
+      'Only the Baileys engine can do this; account default runs whatsapp-web.js. Run it with account_id of +918791234694 (account b1).'
+    );
+    const routed = jest.spyOn(gateway, 'gatewayClient').mockRejectedValueOnce(new Error('The Baileys gateway is not set up.'));
+    const evidence = await run({ capability: 'CatalogController_getCatalog' });
+    expect(routed).toHaveBeenCalledWith('baileys');
+    expect(evidence).toMatchObject({ error: { code: 'GATEWAY_UNREACHABLE', message: 'The Baileys gateway is not set up.' }, scope: { account_id: 'b1' } });
   });
 
   it('marks a capability supported on its engine, and unknown when the gateway does not say', async () => {
     fake.on('GET', '/infra/engines/current', { json: { engineType: 'whatsapp-web.js' } });
     expect((await run({ capability: 'ChannelController_findAll' })).capability).toMatchObject({ engine: 'whatsapp-web.js', supported: true });
+  });
+
+  it('calls a Baileys account on the Baileys gateway, and refuses there what only whatsapp-web.js can do', async () => {
+    process.env.OPENWA_BAILEYS_INTERNAL_URL = 'http://baileys.test';
+    process.env.OPENWA_API_MASTER_KEY = 'a-master-key-long-enough-for-the-gateway-0123456789';
+    try {
+      await linkOpenWaAccount({ key: 'b1', session_id: 's2', phone: '918791234694', engine: 'baileys' });
+      const refused = await run({ capability: 'ChannelController_findAll', input: { account_id: 'b1' } });
+      expect(refused).toMatchObject({
+        error: { code: 'ENGINE_UNSUPPORTED', message: 'Only the whatsapp-web.js engine can do this; account b1 runs baileys. Run it with account_id of +918791234693 (account default).' },
+        capability: { engine: 'baileys', supported: false },
+        scope: { account_id: 'b1' },
+      });
+      expect(fake.calls).toEqual([]);
+      fake.on('GET', '/sessions/s2/catalog', { json: { products: [] } });
+      expect((await run({ capability: 'CatalogController_getCatalog', input: { account_id: 'b1' } })).status).toBe('OK');
+      expect(fake.calls.map((call) => [call.origin, call.path])).toEqual([['http://baileys.test', '/sessions/s2/catalog']]);
+    } finally {
+      delete process.env.OPENWA_BAILEYS_INTERNAL_URL;
+      delete process.env.OPENWA_API_MASTER_KEY;
+    }
   });
 
   it('tries the capability when the engine is not known', async () => {

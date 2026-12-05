@@ -1,6 +1,7 @@
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { envEntryService } from '@modules/platform/envEntry/envEntry.service';
 import { postJson } from '../../aisensy.transport';
+import { AisensyAccountModel } from '../../aisensy.accounts.model';
 import {
   DEFAULT_OTP_CAMPAIGN,
   campaignEndpoint,
@@ -155,5 +156,67 @@ describe('sendCampaign', () => {
     (envEntryService.resolveRuntime as jest.Mock).mockResolvedValueOnce(null);
     post.mockResolvedValue({ ok: false, status: 403, data: null });
     await expect(sendCampaign(message())).rejects.toThrow('AiSensy rejected the API key from no active default entry (HTTP 403: HTTP 403)');
+  });
+});
+
+describe('sendCampaign from a second AiSensy number', () => {
+  let findOne: jest.SpyInstance;
+  /** The number's stored row, as findOne(...).lean() answers it; an unsealed key is opened as written. */
+  const storedRow = (row: Record<string, unknown> | null) => {
+    findOne.mockReturnValue({ lean: jest.fn().mockResolvedValue(row) } as never);
+  };
+
+  beforeEach(() => {
+    findOne = jest.spyOn(AisensyAccountModel, 'findOne');
+  });
+  afterEach(() => findOne.mockRestore());
+
+  it('signs the send with the number’s own campaign key, not the Tech-portal one', async () => {
+    env.AISENSY_API_KEY = 'main-key';
+    storedRow({ key: 'second', api_key: 'second-key', project_id: '', project_api_key: '' });
+    post.mockResolvedValue({ ok: true, status: 200, data: { success: true, submitted_message_id: 'mid-2' } });
+
+    await expect(sendCampaign(message({ account: 'second' }))).resolves.toBe('mid-2');
+    expect(findOne).toHaveBeenCalledWith({ key: 'second' });
+    const [, payload] = post.mock.calls[0];
+    expect(payload).toMatchObject({ apiKey: 'second-key', campaignName: 'welcome' });
+    expect(payload).not.toHaveProperty('account');
+  });
+
+  it("names that number, not the Tech-portal entry, when AiSensy rejects the number's own key", async () => {
+    storedRow({ key: 'second', api_key: 'stale-key', project_id: '', project_api_key: '' });
+    post.mockResolvedValue({ ok: false, status: 401, data: { error: 'bad key' } });
+
+    await expect(sendCampaign(message({ account: 'second' }))).rejects.toThrow(
+      'AiSensy rejected the campaign API key of number "second" — fix it in Agents › AiSensy › Numbers (HTTP 401: bad key)'
+    );
+    expect(envEntryService.resolveRuntime).not.toHaveBeenCalled();
+  });
+
+  it('refuses a number with no campaign key, even when the main number has one', async () => {
+    env.AISENSY_API_KEY = 'main-key';
+    storedRow({ key: 'second', api_key: '', project_id: '', project_api_key: '' });
+
+    await expect(sendCampaign(message({ account: 'second' }))).rejects.toMatchObject({
+      message: 'This AiSensy number has no campaign API key. Add it in Agents › AiSensy › Numbers.',
+      extensions: { code: 'BAD_REQUEST' },
+    });
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('refuses a number that does not exist', async () => {
+    storedRow(null);
+    await expect(sendCampaign(message({ account: 'gone' }))).rejects.toMatchObject({ extensions: { code: 'NOT_FOUND' } });
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('sends `default` and a null account with the Tech-portal key, reading no row', async () => {
+    env.AISENSY_API_KEY = 'main-key';
+    post.mockResolvedValue({ ok: true, status: 200, data: { success: true, submitted_message_id: 'mid-1' } });
+
+    await sendCampaign(message({ account: 'default' }));
+    await sendCampaign(message({ account: null }));
+    expect(findOne).not.toHaveBeenCalled();
+    expect(post.mock.calls.map(([, payload]) => payload.apiKey)).toEqual(['main-key', 'main-key']);
   });
 });

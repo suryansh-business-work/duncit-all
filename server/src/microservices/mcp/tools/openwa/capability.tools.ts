@@ -20,8 +20,8 @@ const NEEDS_YES = ' Needs the user’s OK (mcp_confirm).';
 
 const ENGINE_NOTE = {
   both: '',
-  wwjs: ' Only the whatsapp-web.js engine can do this; on Baileys it answers UNSUPPORTED.',
-  baileys: ' Only the Baileys engine can do this; on whatsapp-web.js it answers UNSUPPORTED.',
+  wwjs: ' Only an account on the whatsapp-web.js engine can do this. Without account_id one that can is picked; a Baileys account answers ENGINE_UNSUPPORTED naming one that can.',
+  baileys: ' Only an account on the Baileys engine can do this. Without account_id one that can is picked; a whatsapp-web.js account answers ENGINE_UNSUPPORTED naming one that can (openwa_accounts shows each engine).',
 } as const;
 
 const titleOf = (capability: Capability): string => {

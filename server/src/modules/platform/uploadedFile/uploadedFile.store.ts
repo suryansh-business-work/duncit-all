@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
 import { GraphQLError } from 'graphql';
+import sharp from 'sharp';
 import { logs } from '@observability/log';
 import { mediaScanService } from '@modules/ai/aiMonitoring/aiMonitoring.service';
 import { headOfFile, isSocialMime, verifyFile } from '@modules/platform/upload/fileSignature';
@@ -31,7 +32,8 @@ import type { UploadRecordMeta } from './uploadedFile.origin';
  * to be: an upload link, content an AI client sent, an import, a finished
  * chunked upload. All four end here, so they share one set of rules:
  *
- *   real type (its bytes) → Upload Settings (size, format, compression) →
+ *   real type (its bytes) → Upload Settings (size, format; a picture keeps its
+ *   full quality, never resized or recompressed) →
  *   duplicate check (sha-256) → the chosen store → the record, waited for.
  *
  * The record is written before the caller is answered: the answer's `id` is
@@ -69,6 +71,9 @@ export interface StoredUpload {
   folder: string;
   description: string;
   checksum_sha256: string;
+  /** A picture's size in pixels; null for anything else. */
+  width: number | null;
+  height: number | null;
   /** True when this exact file was already there, and that copy was returned. */
   duplicate: boolean;
   /** Whether Instagram and Facebook publishing can take `public_url`. */
@@ -97,6 +102,8 @@ export function toStoredUpload(doc: IMediaFile, duplicate = false): StoredUpload
     folder: doc.folder,
     description: doc.description ?? '',
     checksum_sha256: doc.checksum ?? '',
+    width: doc.width ?? null,
+    height: doc.height ?? null,
     duplicate,
     social_media_ready: isPublic && isSocialMime(doc.mime_type),
     created_at: new Date(doc.created_at).toISOString(),
@@ -104,6 +111,15 @@ export function toStoredUpload(doc: IMediaFile, duplicate = false): StoredUpload
     fileId: doc.file_id,
     thumbnailUrl: null,
   };
+}
+
+/** A picture's size in pixels, read from its header; nulls for anything sharp cannot read (a video, a PDF). */
+export async function pictureSize(filePath: string, mimeType: string): Promise<{ width: number | null; height: number | null }> {
+  if (!mimeType.startsWith('image/')) return { width: null, height: null };
+  const meta = await sharp(filePath, { failOn: 'none' })
+    .metadata()
+    .catch(() => null);
+  return { width: meta?.width ?? null, height: meta?.height ?? null };
 }
 
 export async function sha256OfFile(filePath: string): Promise<string> {
@@ -176,6 +192,7 @@ export async function storeManagedUpload(input: ManagedUpload): Promise<StoredUp
   const storage = input.storage ?? 'AUTO';
   const visibility = effectiveVisibility(input.folder, input.visibility ?? 'PUBLIC');
   const checksum = await sha256OfFile(input.filePath);
+  const size = await pictureSize(input.filePath, verified.mimeType);
 
   const store = chooseMediaStore(bytes, input.folder, storage);
   const existing = await findDuplicate(checksum, { store, folder: input.folder, visibility, userId: input.userId });
@@ -201,6 +218,7 @@ export async function storeManagedUpload(input: ManagedUpload): Promise<StoredUp
     surface: input.surface,
     storage,
     visibility,
+    keepQuality: true,
     meta: { ...input.meta, mimeType: undefined },
     record: (record) => {
       captured.record = record;
@@ -209,6 +227,8 @@ export async function storeManagedUpload(input: ManagedUpload): Promise<StoredUp
   if (!captured.record) throw new Error('The store answered without describing the file it kept');
   const doc = await writeRecord({
     ...captured.record,
+    width: size.width ?? captured.record.width,
+    height: size.height ?? captured.record.height,
     visibility,
     checksum,
     description: (input.description ?? '').trim().slice(0, MAX_DESCRIPTION),

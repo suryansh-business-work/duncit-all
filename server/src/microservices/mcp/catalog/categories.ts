@@ -176,9 +176,11 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   venueTypeDefs: 'venues',
   venueFoodTypeDefs: 'venues',
-  // A venue's staff screen logins and the screens' own calls: setting a password and
-  // signing a screen in are a person's, and a board is read by a screen, not an agent.
-  venueKitchenTypeDefs: null,
+  // A venue's staff screen logins: which roles have one, by which e-mail, last used when
+  // (venueKitchenLogins) is the owner's to read. Setting or removing one carries a password
+  // and signs screens out (the word "login" keeps both out), and the screens' own calls are
+  // denied by name in denylist.ts: a board is read by a screen, not an agent.
+  venueKitchenTypeDefs: 'venues',
   venueSlotTypeDefs: 'venues',
   venuePricingTypeDefs: 'venues',
   venueOfferTypeDefs: 'venues',

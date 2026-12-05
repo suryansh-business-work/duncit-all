@@ -29,6 +29,18 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['recordAppEvents', 'reported by the apps as a person uses them'],
   ['recordAppEvent', 'reported by the apps as a person uses them'],
   ['recordActivePing', 'reported by the apps as a person uses them'],
+  // The pet store and table ordering: the page that opened Razorpay's sheet hands back
+  // the signature the payer's own browser received. An agent never holds one, so a call
+  // would only probe signatures. Staff may still place an order (risk.ts asks for a yes).
+  ['storeVerifyPayment', 'paying happens in the store’s own payment sheet'],
+  ['verifyVenueFoodOrderPayment', 'paying happens in the table’s own payment sheet'],
+  ['storeRecordView', 'reported by the store as a shopper opens a product'],
+  // A venue's kitchen, counter and floor screens: each signs in with its own role's password
+  // and then reads and moves orders on a session only that screen holds.
+  ['signInVenueKitchen', 'only the person at the screen signs it in'],
+  ['venueKitchenScreen', 'part of a screen’s sign-in page'],
+  ['venueKitchenBoard', 'read by a signed-in screen with its own session'],
+  ['moveVenueKitchenOrder', 'moved by a signed-in screen with its own session'],
   ['clickstreamClientConfig', 'what an app collects, asked by the app itself; clickstream_get_effective_config is the preview'],
   ['submitWebsiteCampaignLead', 'sent by a visitor who fills in a form on a website'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],

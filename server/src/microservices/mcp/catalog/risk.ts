@@ -78,6 +78,11 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // An order a staff member places for a shopper (it can spend coins), a repeat order that
+  // charges again on its own, and a table's food order: each is money the person agreed to.
+  'storePlaceOrder',
+  'storeCreateSubscription',
+  'placeVenueFoodOrder',
   // OpenWA: who may use the gateway and how fast, the webhook every event arrives by, and a sweep of live reads.
   'updateOpenwaSettings',
   'openwaEnsureWebhooks',

@@ -18,6 +18,35 @@ describe('deniedReason — fields named one by one', () => {
     expect(deniedReason(field)).toBe('reported by the apps as a person uses them');
   });
 
+  it('keeps the payment signature check of the store and of table ordering with the payer’s own page', () => {
+    expect(deniedReason('storeVerifyPayment')).toBe('paying happens in the store’s own payment sheet');
+    expect(deniedReason('verifyVenueFoodOrderPayment')).toBe('paying happens in the table’s own payment sheet');
+    // Placing the order stays a tool (risk.ts asks for a yes); staff read and act on orders as before.
+    expect(deniedReason('storePlaceOrder')).toBeNull();
+    expect(deniedReason('placeVenueFoodOrder')).toBeNull();
+    expect(deniedReason('storeAdminCancelOrder')).toBeNull();
+  });
+
+  it('keeps the store’s own product-view count away from an agent, which opens no page', () => {
+    expect(deniedReason('storeRecordView')).toBe('reported by the store as a shopper opens a product');
+    expect(deniedReason('storeAdminProductsTable')).toBeNull();
+  });
+
+  it('lets a venue owner read the screen logins and keeps every screen’s own call and every password change out', () => {
+    expect(deniedReason('venueKitchenLogins')).toBeNull();
+    expect(deniedReason('setVenueKitchenLogin')).toBe('signing in is for the person');
+    expect(deniedReason('removeVenueKitchenLogin')).toBe('signing in is for the person');
+    expect(deniedReason('signInVenueKitchen')).toBe('only the person at the screen signs it in');
+    expect(deniedReason('venueKitchenScreen')).toBe('part of a screen’s sign-in page');
+    expect(deniedReason('venueKitchenBoard')).toBe('read by a signed-in screen with its own session');
+    expect(deniedReason('moveVenueKitchenOrder')).toBe('moved by a signed-in screen with its own session');
+  });
+
+  it('refuses the store’s cash-on-delivery phone codes by their word', () => {
+    expect(deniedReason('storeRequestCodOtp')).toBe('one-time codes are for the person to receive');
+    expect(deniedReason('storeVerifyCodOtp')).toBe('one-time codes are for the person to receive');
+  });
+
   it('keeps the app’s own clickstream config request out and points at the preview tool', () => {
     expect(deniedReason('clickstreamClientConfig')).toMatch(/clickstream_get_effective_config is the preview$/);
     expect(deniedReason('getClickstreamEffectiveConfig')).toBeNull();

@@ -46,6 +46,18 @@ describe('needsConfirmation', () => {
     expect(reachesOutside('MUTATION', 'controlCrmCall')).toBe(true);
   });
 
+  it('asks a person before an order is placed for a shopper, a repeat order is set up or a table orders food', () => {
+    for (const field of ['storePlaceOrder', 'storeCreateSubscription', 'placeVenueFoodOrder']) {
+      expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, true]);
+      expect([field, riskOf('MUTATION', field)]).toEqual([field, 'WRITE']);
+    }
+    // Filling the cart the order is built from spends nothing, so it needs no yes.
+    expect(needsConfirmation('MUTATION', 'storeAddToCart')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'storeSetCartQty')).toBe(false);
+    // Changing an existing repeat order is not the one that starts charging.
+    expect(needsConfirmation('MUTATION', 'storeUpdateSubscription')).toBe(false);
+  });
+
   it('asks a person before WhatsApp messages go out, limits change or many leads change', () => {
     for (const field of ['waSendMessage', 'waCreateBroadcast', 'waSetBroadcastStatus', 'waSaveSafety', 'waAddContactsToLeads', 'waBulkUpdateLeads', 'waStartAiTagging', 'waCancelLinking']) {
       expect([field, needsConfirmation('MUTATION', field)]).toEqual([field, true]);

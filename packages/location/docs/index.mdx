@@ -306,6 +306,9 @@ renders on the **City** dropdown.
 | `buildMapQuery` | `(parts?, lat?, lng?) => string` | `"lat,lng"` or the joined parts; `''` when neither. |
 | `mapEmbedUrl` | `(query, { apiKey?, zoom? }?) => string` | The iframe `src`; `''` for an empty query. |
 | `mapSearchUrl` | `(query) => string` | The "open in Maps" deep link. |
+| `loadGoogleMaps` | `(apiKey: string) => Promise<MapsApi>` | Loads the Maps JavaScript API once per page and resolves with `window.google.maps`; a second call (any key) reuses the first load. Rejects with `MAPS_SCRIPT_FAILED` when the script cannot load, and the next call tries again. |
+| `resetGoogleMapsLoader` | `() => void` | Forgets the load so a test can start clean. |
+| `MapsApi`, `GMap`, `GCircle`, `LatLngLiteral`, `MapStyle`, `Projection`, `OverlayBase` | types | The slice of the Maps JavaScript API Duncit draws with, typed here so no app needs `@types/google.maps`. |
 
 ### Value types
 
@@ -397,6 +400,19 @@ rotating it is a Tech-portal edit rather than a rebuild of every app that shows 
 ```tsx
 const mapsKey = useGoogleMapsApiKey();
 <MapEmbedCard parts={[address, city]} apiKey={mapsKey} hideWhenKeyMissing />
+```
+
+An interactive map (markers, circles, your own overlays) needs the JavaScript API rather than
+an iframe. `loadGoogleMaps(key)` loads it once per page, so mWeb's Discover Nearby and the Admin
+console's Real-Time Users map share one loader. The key must have the **Maps JavaScript API**
+enabled in Google Cloud; without a key, show a message instead of calling the loader.
+
+```tsx
+const key = useGoogleMapsApiKey();
+useEffect(() => {
+  if (!key) return;
+  loadGoogleMaps(key).then((maps) => new maps.Map(element, { center, zoom: 5 }), showFailure);
+}, [key]);
 ```
 
 ## Coverage

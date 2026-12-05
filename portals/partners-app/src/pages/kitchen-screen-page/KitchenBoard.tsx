@@ -1,11 +1,10 @@
 import { Alert, Badge, Box, CircularProgress, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { useTranslation } from '@duncit/shell';
+import { useTranslation, useWakeLock } from '@duncit/shell';
 import { kitchenBoardColumns, kitchenColumnLabel } from '@duncit/utils';
 import KitchenBoardHeader from './KitchenBoardHeader';
 import KitchenOrderCard from './KitchenOrderCard';
 import { useKitchenBoard } from './useKitchenBoard';
-import { useWakeLock } from './useScreenControls';
 
 interface Props {
   session: string;

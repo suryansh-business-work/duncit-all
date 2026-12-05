@@ -31,3 +31,14 @@ export {
   type LocationDoc,
   type LocationZone,
 } from './types';
+export {
+  loadGoogleMaps,
+  resetGoogleMapsLoader,
+  type GCircle,
+  type GMap,
+  type LatLngLiteral,
+  type MapStyle,
+  type MapsApi,
+  type OverlayBase,
+  type Projection,
+} from './googleMapsJs';

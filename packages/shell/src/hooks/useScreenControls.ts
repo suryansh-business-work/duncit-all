@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fireAndForget, logs } from '@duncit/logs';
+import { createLogger, fireAndForget } from '@duncit/logs';
 
-const LOGGER = logs.portal['partners-app'];
+const LOGGER = createLogger('portal');
 
 /**
- * Full screen for the kitchen TV: one press hides the browser's own bars, and
+ * Full screen for a wall screen (a kitchen TV, the office's live users board):
+ * one press hides the browser's own bars, and
  * the button follows the browser when the person leaves with Esc instead. A
  * browser that refuses (a TV without the API, a press the browser did not count
  * as a gesture) is logged and the board simply stays in its window.
@@ -24,7 +25,7 @@ export function useFullscreen() {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch (error) {
-      LOGGER.warn('kitchen-screen', 'fullscreen', { error });
+      LOGGER.warn('screen-controls', 'fullscreen', { error });
     }
   }, []);
 
@@ -40,7 +41,7 @@ interface WakeLockNavigator {
 }
 
 /**
- * Keeps the TV's screen from dimming while the board is open. The browser lets
+ * Keeps a TV's screen from dimming while a board is open. The browser lets
  * go of the lock whenever the tab is hidden, so it is asked for again each time
  * the board comes back into view. Where the API does not exist nothing happens.
  */
@@ -56,17 +57,17 @@ export function useWakeLock() {
       try {
         lock = await wakeLock.request('screen');
       } catch (error) {
-        LOGGER.warn('kitchen-screen', 'wake-lock', { error });
+        LOGGER.warn('screen-controls', 'wake-lock', { error });
       }
     };
-    const onVisible = () => fireAndForget(acquire(), LOGGER, 'kitchen-screen', 'wake-lock');
+    const onVisible = () => fireAndForget(acquire(), LOGGER, 'screen-controls', 'wake-lock');
 
     onVisible();
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       active = false;
       document.removeEventListener('visibilitychange', onVisible);
-      if (lock) fireAndForget(lock.release(), LOGGER, 'kitchen-screen', 'wake-lock.release');
+      if (lock) fireAndForget(lock.release(), LOGGER, 'screen-controls', 'wake-lock.release');
     };
   }, []);
 }

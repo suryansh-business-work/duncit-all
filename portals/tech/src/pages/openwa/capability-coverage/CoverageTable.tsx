@@ -5,7 +5,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { clientTableFetch, DuncitTable, type DuncitColumn } from '@duncit/table';
 import { StatusChip } from '@duncit/ui';
 import type { CapabilityRow } from '../queries';
-import { accessLabel, ACCESS_COLORS, CAPABILITY_COLORS, capabilityStatusLabel, flagLabel, OPENWA_PATHS, verificationLabel } from '../shared';
+import { accessLabel, ACCESS_COLORS, CAPABILITY_COLORS, capabilityStatusLabel, flagLabel, lastRunLabel, OPENWA_PATHS, verificationLabel } from '../shared';
 
 const searchOf = (row: CapabilityRow) => [row.op, row.path, row.tool, row.area, row.reason, row.note].filter(Boolean).join(' ');
 const rowId = (row: CapabilityRow) => row.op;
@@ -34,6 +34,9 @@ export default function CoverageTable({ rows }: Readonly<{ rows: readonly Capabi
       { field: 'engines', headerName: t('openwa.coverage.engines'), type: 'text', width: 140, valueGetter: (row) => row.engines },
       { field: 'enabled', headerName: t('openwa.coverage.enabled'), type: 'text', width: 110, valueGetter: (row) => flagLabel(row.enabled, t) },
       { field: 'engine_supported', headerName: t('openwa.coverage.engineSupported'), type: 'text', width: 140, valueGetter: (row) => flagLabel(row.engine_supported, t) },
+      { field: 'executable', headerName: t('openwa.coverage.executableCol'), type: 'text', width: 130, valueGetter: (row) => flagLabel(row.executable, t) },
+      { field: 'verified', headerName: t('openwa.coverage.verifiedCol'), type: 'text', width: 110, valueGetter: (row) => flagLabel(row.verified, t) },
+      { field: 'last_ok_at', headerName: t('openwa.coverage.lastRun'), type: 'text', width: 260, sortable: false, valueGetter: (row) => lastRunLabel(row, t, formatDateTime) },
       {
         field: 'test.checked_at', headerName: t('openwa.coverage.lastTest'), type: 'text', width: 260, sortable: false,
         valueGetter: (row) => (row.test ? t('openwa.coverage.testResult', { vars: { verification: verificationLabel(row.test.verification, t), time: formatDateTime(row.test.checked_at) } }) : t('openwa.coverage.neverTested')),

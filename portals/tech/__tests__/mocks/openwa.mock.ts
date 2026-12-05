@@ -36,6 +36,10 @@ export const diagnostics = (over: Partial<OpenWaDiagnostics> = {}): OpenWaDiagno
     { key: 'version', state: 'WARN', message: 'Drift.' },
     { key: 'mystery', state: 'FAIL', message: 'Unknown check.' },
   ],
+  gateways: [
+    { engine: 'whatsapp-web.js', configured: true, reachable: true, version: '1.4.0', message: 'The gateway answers.' },
+    { engine: 'baileys', configured: true, reachable: true, version: '1.5.0', message: 'Baileys answers.' },
+  ],
   ...over,
 });
 
@@ -102,13 +106,21 @@ export const event = (over: Partial<OpenWaEvent> = {}): OpenWaEvent => ({
 
 export const capability = (over: Partial<OpenWaCapability> = {}): OpenWaCapability => ({
   op: 'ChatController_getChats', method: 'GET', path: '/sessions/{id}/chats', area: 'chats', access: 'READ', status: 'IMPLEMENTED', tool: 'openwa_chats_list', engines: 'ALL', outward: false,
-  reason: null, note: 'Lists chats.', enabled: true, engine_supported: true, test: { verification: 'VERIFIED', checked_at: '2026-12-02T08:00:00.000Z', http_status: 200, message: 'ok' }, gap: null,
+  reason: null, note: 'Lists chats.', enabled: true, engine_supported: true, executable: true, verified: true, last_ok_at: null, last_failed_at: null, last_failure: null, test: { verification: 'VERIFIED', checked_at: '2026-12-02T08:00:00.000Z', http_status: 200, message: 'ok' }, gap: null,
   input_schema_json: JSON.stringify({ type: 'object', properties: { account_id: { type: 'string' }, limit: { type: 'number', default: 20 } }, required: ['account_id', 'limit'] }),
   ...over,
 });
 
 export const coverage = (over: Partial<OpenWaCoverage> = {}): OpenWaCoverage => ({
   assessed_version: '1.4.0', engine: 'WWEBJS', total: 207, tested: 40, verified: 35, gaps: 12, returned: 3,
+  engines: ['whatsapp-web.js', 'baileys'], eligible: 151, mapped: 150, missing: 1, executable: 140, failed: 2, pending_verification: 105, excluded: 56,
+  discoverable: 150, enabled: 145, disabled: 5, engine_unsupported: 0, live_tested: 40,
+  coverage_pct: 99.3, executable_pct: 92.7, verified_pct: 23.2, last_ok_at: '2026-12-02T08:00:00.000Z', last_failed_at: null,
+  by_engine: [
+    { engine: 'whatsapp-web.js', connected: true, can_run: 137, only_here: 14, coverage_pct: 91.3 },
+    { engine: 'baileys', connected: false, can_run: 136, only_here: 13, coverage_pct: 90.7 },
+  ],
+  by_area_coverage: [{ area: 'chats', eligible: 20, mapped: 20, executable: 19, verified: 5, coverage_pct: 100 }],
   by_status: [{ key: 'IMPLEMENTED', count: 150 }], by_access: [{ key: 'READ', count: 100 }], by_area: [{ key: 'chats', count: 20 }, { key: 'groups', count: 30 }], by_reason: [],
   rows: [
     capability(),

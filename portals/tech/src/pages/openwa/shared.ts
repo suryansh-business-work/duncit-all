@@ -82,6 +82,21 @@ export function directionLabel(value: string, t: Translate): string {
 }
 
 /** Yes or No for a flag that may be unknown (null): unknown says so. */
+/** A capability's last real run through the runner (90 days of the audit log): the later of its last OK and last failure. */
+export function lastRunLabel(
+  row: { last_ok_at?: string | null; last_failed_at?: string | null; last_failure?: string | null },
+  t: Translate,
+  formatDateTime: (value: string) => string
+): string {
+  const { last_ok_at: ok, last_failed_at: failed } = row;
+  if (failed && (!ok || failed > ok)) return t('openwa.coverage.lastFailed', { vars: { time: formatDateTime(failed), reason: row.last_failure ?? t('openwa.unknown') } });
+  if (ok) return t('openwa.coverage.lastOk', { vars: { time: formatDateTime(ok) } });
+  return t('openwa.coverage.neverRun');
+}
+
+/** A percentage as the coverage pages show it. */
+export const pctLabel = (value: number, t: Translate): string => t('openwa.coverage.pct', { vars: { value } });
+
 export function flagLabel(value: boolean | null | undefined, t: Translate): string {
   if (value == null) return t('openwa.unknown');
   return value ? t('openwa.yes') : t('openwa.no');

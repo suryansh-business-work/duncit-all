@@ -141,3 +141,38 @@ describe('registering webhooks', () => {
     expect(refetch).not.toHaveBeenCalled();
   });
 });
+
+describe('the Baileys gateway and group creation', () => {
+  it('shows the Baileys version when it answers, and names the new checks', () => {
+    seed(diagnostics({ checks: [
+      { key: 'baileys', state: 'OK', message: 'Baileys gateway answers.' },
+      { key: 'groups', state: 'WARN', message: 'No account can create groups.' },
+    ] }));
+    renderWithProviders(<DashboardPage />);
+    expect(screen.getByText('1.5.0')).toBeInTheDocument();
+    expect(screen.getByText('Baileys answers.')).toBeInTheDocument();
+    const checks = screen.getByRole('list', { name: 'Checks' });
+    expect(within(checks).getByText('Baileys gateway')).toBeInTheDocument();
+    expect(within(checks).getByText('Group creation')).toBeInTheDocument();
+  });
+
+  it('says when Baileys is not set up, not answering, or answers without a version', () => {
+    const baileys = (over: object) => [{ engine: 'baileys', configured: true, reachable: true, version: null, message: 'm', ...over }];
+    seed(diagnostics({ gateways: [] }));
+    const { unmount } = renderWithProviders(<DashboardPage />);
+    expect(screen.getByText('Not set up')).toBeInTheDocument();
+    unmount();
+    seed(diagnostics({ gateways: baileys({ configured: false }) }));
+    const second = renderWithProviders(<DashboardPage />);
+    expect(screen.getByText('Not set up')).toBeInTheDocument();
+    second.unmount();
+    seed(diagnostics({ gateways: baileys({ reachable: false, message: 'Connection refused' }) }));
+    const third = renderWithProviders(<DashboardPage />);
+    expect(screen.getByText('Not answering')).toBeInTheDocument();
+    expect(screen.getByText('Connection refused')).toBeInTheDocument();
+    third.unmount();
+    seed(diagnostics({ gateways: baileys({}) }));
+    renderWithProviders(<DashboardPage />);
+    expect(screen.getAllByText('Unknown').length).toBeGreaterThan(0);
+  });
+});

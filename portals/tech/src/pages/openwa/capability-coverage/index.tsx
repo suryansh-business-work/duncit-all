@@ -11,6 +11,8 @@ import { OPENWA_COVERAGE } from '../queries';
 import { OPENWA_PATHS, useAction } from '../shared';
 import CoverageFilterForm from './coverage-filter.form';
 import { COVERAGE_FILTER_DEFAULTS, toCoverageFilter, type CoverageFilterValues } from './coverage-filter.types';
+import CoverageBreakdown from './CoverageBreakdown';
+import CoverageStages from './CoverageStages';
 import CoverageTable from './CoverageTable';
 import CoverageTotals from './CoverageTotals';
 import LiveChecksCard from './LiveChecksCard';
@@ -37,7 +39,9 @@ export default function OpenWaCoveragePage() {
       <QueryGuard loading={loading && !coverage} error={coverage ? undefined : error} errorText={parseApiError(error)}>
         {coverage ? (
           <Stack spacing={2.5}>
+            <CoverageStages coverage={coverage} />
             <CoverageTotals coverage={coverage} />
+            <CoverageBreakdown coverage={coverage} />
             <LiveChecksCard
               onDone={() => fireAndForget(run('reload', () => refetch(), ''), logs.portal.tech, 'OpenWaCoverage', 'reload')}
             />

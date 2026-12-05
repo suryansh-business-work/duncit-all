@@ -237,9 +237,17 @@ const LEAVE_CODE = /^[A-Z][A-Z0-9_]{0,11}$/;
 const MONTH_KEY = /^\d{4}-(?:0[1-9]|1[0-2])$/;
 const PLAY_ORGANIZATION_ID = /^[A-Z][A-Za-z0-9]{5,19}$/;
 const APPLE_ORGANIZATION_ID = /^[A-Za-z0-9]{4,20}$/;
+/** An AiSensy Project ID: 24 hex characters. See regex.mjs. */
+const AISENSY_PROJECT_ID = /^[\da-f]{24}$/i;
 /** A WhatsApp chat: a full number with country code or a person/group/privacy/channel/broadcast JID. See regex.mjs. */
 const WHATSAPP_CHAT_ID = /^(?:\+?[1-9]\d{7,14}|[0-9a-z][\w.:-]{0,63}@(?:c\.us|s\.whatsapp\.net|g\.us|lid|newsletter|broadcast))$/i;
-const BLANK_IN_BRACKETS = /\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
+/** A WhatsApp number: country code + number, 8–15 digits, optional leading +. See regex.mjs. */
+const WHATSAPP_NUMBER = /^\+?[1-9]\d{7,14}$/;
+/** A variable an automation step stores. See regex.mjs. */
+const FLOW_VARIABLE_NAME = /^[A-Za-z_]\w{0,63}$/;
+/** A whole field that is one {{variable}} token. See regex.mjs. */
+const FLOW_VARIABLE_TOKEN = /^\{\{[\w.]+\}\}$/;
+const BLANK_IN_BRACKETS =/\[(?!\d{1,4}\])[^[\]\n]{1,60}\]/;
 const BLANK_IN_BRACES = /\{{1,2}[^{}\n]{1,60}\}{1,2}/;
 const BLANK_IN_ANGLES = /<[A-Za-z][^<>\n]{0,59}>/;
 const BLANK_RULE = /_{3,}|\bX{4,}\b/;
@@ -305,6 +313,10 @@ module.exports = {
   PLAY_ORGANIZATION_ID,
   APPLE_ORGANIZATION_ID,
   WHATSAPP_CHAT_ID,
+  AISENSY_PROJECT_ID,
+  WHATSAPP_NUMBER,
+  FLOW_VARIABLE_NAME,
+  FLOW_VARIABLE_TOKEN,
   PLACEHOLDER,
   toDigits,
   isPhoneNumber: (v) => PHONE_NUMBER.test(v),
@@ -353,6 +365,10 @@ module.exports = {
   isPlayOrganizationId: (v) => PLAY_ORGANIZATION_ID.test(v),
   isAppleOrganizationId: (v) => APPLE_ORGANIZATION_ID.test(v),
   isWhatsappChatId: (v) => WHATSAPP_CHAT_ID.test(v),
+  isAisensyProjectId: (v) => AISENSY_PROJECT_ID.test(v),
+  isWhatsappNumber: (v) => WHATSAPP_NUMBER.test(v),
+  isFlowVariableName: (v) => FLOW_VARIABLE_NAME.test(v),
+  isFlowVariableToken: (v) => FLOW_VARIABLE_TOKEN.test(v),
   hasPlaceholder: (v) => PLACEHOLDER.test(v),
   isHostname: (v) => {
     const name = String(v ?? '').replace(/\.$/, '');

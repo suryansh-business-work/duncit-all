@@ -536,6 +536,15 @@ export {
 } from './dynamic-field';
 // CRM › Tools › WhatsApp Lead Generator: linking an account with its phone number (CRM portal + Duncit CRM app).
 export { makeWaPairingSchema, type WaPairingValues } from './wa-pairing';
+// Agents › AiSensy › Numbers: add or edit an AiSensy number (keys are write-only).
+export {
+  AISENSY_NUMBER_LIMITS,
+  aisensyNumberDefaults,
+  aisensyNumberValuesOf,
+  makeAisensyNumberSchema,
+  toSaveAisensyNumberInput,
+  type AisensyNumberValues,
+} from './aisensy-number';
 // Club Admin › Hosts › one host: the engagement status and note (Partners console, mWeb + native app).
 export {
   engagementOptions,

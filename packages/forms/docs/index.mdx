@@ -1512,7 +1512,16 @@ falls back). `toCrmAppChannelsForm(settings)` opens the form on the stored ones.
 
 CRM › Tools › WhatsApp Lead Generator, in the portal and the app: `makeWaPairingSchema(t)` takes the number
 of the phone to link, with its country code, and gives back its digits. Spaces, dashes, brackets and the
-leading + are optional.
+leading + are optional. The Agents portal's OpenWA › Numbers links a bot number with the same rule.
+
+### An AiSensy number — `aisensy-number`
+
+Agents › AiSensy › Numbers: `makeAisensyNumberSchema(t)` requires a name (up to
+`AISENSY_NUMBER_LIMITS.labelMax`, the server's 60), takes an optional phone with its country code and gives
+back its digits, and an optional Project ID checked with `isAisensyProjectId` (24 hex characters). The
+Project API key and API key are write-only: `aisensyNumberValuesOf(number)` opens the edit form with both
+empty, and `toSaveAisensyNumberInput(values, key)` sends a blank key as null so the stored one is kept.
+Copy: `agents.whatsappBots.numberForm.*`.
 
 ### A host's engagement status — `host-engagement`
 

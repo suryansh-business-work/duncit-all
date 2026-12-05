@@ -29,6 +29,10 @@ const NO_E2E_SURFACE = new Map([
   ],
   ['@duncit/app-settings', 'library — rendered end-to-end by every portal shell'],
   ['@duncit/auth-tokens', 'zero-dep token helpers, no DOM'],
+  [
+    '@duncit/automation-builder',
+    'library — the flow builder is rendered end-to-end by the agents portal WhatsApp bots and the ai portal email flows',
+  ],
   ['@duncit/availability-calendar', 'library — rendered end-to-end by admin + partners-app'],
   ['@duncit/breadcrumb', 'library — rendered end-to-end by the portal shell'],
   [

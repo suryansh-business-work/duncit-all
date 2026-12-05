@@ -26,6 +26,7 @@
     "@duncit/ai-prompts": "workspace:*",
     "@duncit/app-settings": "workspace:*",
     "@duncit/auth-tokens": "workspace:*",
+    "@duncit/automation-builder": "workspace:*",
     "@duncit/auto-pods": "workspace:*",
     "@duncit/availability-calendar": "workspace:*",
     "@duncit/breadcrumb": "workspace:*",

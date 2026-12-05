@@ -1744,6 +1744,33 @@ export type AisensyMediaInput = {
   url: Scalars['String']['input'];
 };
 
+/** An AiSensy number. Keys are never returned, only whether each is set. */
+export type AisensyNumber = {
+  __typename?: 'AisensyNumber';
+  has_api_key: Scalars['Boolean']['output'];
+  has_project_key: Scalars['Boolean']['output'];
+  /** The Tech-portal number: edited in Tech › Environment, never here. */
+  is_default: Scalars['Boolean']['output'];
+  key: Scalars['ID']['output'];
+  label: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  project_id: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** What AiSensy says the number is. */
+export type AisensyNumberCheck = {
+  __typename?: 'AisensyNumberCheck';
+  balance: Scalars['Float']['output'];
+  currency: Scalars['String']['output'];
+  key: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  quality: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  tier: Scalars['String']['output'];
+};
+
 export type AisensySendResult = {
   __typename?: 'AisensySendResult';
   message: Scalars['String']['output'];
@@ -5065,9 +5092,18 @@ export type AutomationFlow = {
   last_run_at?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
   nodes: Array<AutomationNode>;
+  /** WhatsApp only: the numbers the bot answers on (OpenWA account ids or AiSensy number keys). Empty on an AiSensy bot means the main number. */
+  numbers: Array<Scalars['String']['output']>;
+  /** WhatsApp only: the provider the bot answers through. A bot saved before providers existed is AISENSY. */
+  provider?: Maybe<WhatsappBotProvider>;
   /** Live runs only — a test never counts. */
   run_count: Scalars['Int']['output'];
   status: AutomationFlowStatus;
+  /** OpenWA: hours a person's own message in a chat keeps the bot quiet there; 0 never. */
+  takeover_hours: Scalars['Int']['output'];
+  /** While true, an ACTIVE bot answers only test_numbers. */
+  test_mode: Scalars['Boolean']['output'];
+  test_numbers: Array<Scalars['String']['output']>;
   /** The trigger step's kind — INBOUND_MESSAGE, INBOUND_EMAIL or MANUAL; empty before one is set. */
   trigger: Scalars['String']['output'];
   updated_at?: Maybe<Scalars['String']['output']>;
@@ -5142,6 +5178,8 @@ export type AutomationOptions = {
   email_senders: Array<AutomationEmailSender>;
   email_templates: Array<AutomationEmailTemplate>;
   mailboxes: Array<AutomationMailbox>;
+  /** The step kinds this channel (and, for WhatsApp, this provider) may use. */
+  node_kinds: Array<Scalars['String']['output']>;
   project_configured: Scalars['Boolean']['output'];
   prompts: Array<AutomationPromptOption>;
   saved_campaign_names: Array<WaCampaignNameOption>;
@@ -5166,6 +5204,7 @@ export type AutomationPromptOption = {
 /** One walk of a flow for one contact. */
 export type AutomationRun = {
   __typename?: 'AutomationRun';
+  account_key: Scalars['String']['output'];
   channel: AutomationChannel;
   contact: AutomationContact;
   current_node_id: Scalars['String']['output'];
@@ -5177,6 +5216,8 @@ export type AutomationRun = {
   id: Scalars['ID']['output'];
   messages: Array<AutomationMessage>;
   mode: AutomationRunMode;
+  /** WhatsApp only: the provider and number the run talks through. */
+  provider?: Maybe<WhatsappBotProvider>;
   resume_at?: Maybe<Scalars['String']['output']>;
   started_at?: Maybe<Scalars['String']['output']>;
   status: AutomationRunStatus;
@@ -5211,6 +5252,8 @@ export type AutomationStep = {
 
 /** A test run. The graph is the one on the canvas, so an unsaved change is tested as drawn. */
 export type AutomationTestInput = {
+  /** WhatsApp: the number the test talks through; left out is the bot's first number. */
+  account_key?: InputMaybe<Scalars['String']['input']>;
   contact: AutomationContactInput;
   /** Send and call webhooks for real instead of previewing. */
   deliver?: InputMaybe<Scalars['Boolean']['input']>;
@@ -27378,6 +27421,8 @@ export type Mutation = {
   changePasswordWithOtp: Scalars['Boolean']['output'];
   /** Halt, resume, widen or finish a staged Google Play rollout (member app only). Returns the version codes. Tech/Super admin only. */
   changePlayRollout: Array<Scalars['String']['output']>;
+  /** Ask AiSensy for the number's phone, name, quality and tier. */
+  checkAisensyNumber: AisensyNumberCheck;
   /** Check one alert now; a tripped one tells its people straight away. */
   checkAnalyticsAlertNow: AnalyticsAlertCheckResult;
   /** Asks Cloudflare to re-check the domain's nameservers now. */
@@ -28638,6 +28683,8 @@ export type Mutation = {
   /** Takes it off the websites within a minute. */
   pauseWebsiteCampaign: WebsiteCampaign;
   pauseWebsiteOccasion: WebsiteOccasion;
+  /** Keep every bot quiet with one person at one number for some hours. Answers when the pause ends. */
+  pauseWhatsappBotChat: Scalars['String']['output'];
   /** Stops the run before its next step, until it is resumed. */
   pauseWorkflowRun: WorkflowRun;
   /** Finance: pay a salary HR held, once its reason is fixed. Reads the bank account fresh from the HR record. */
@@ -28878,11 +28925,15 @@ export type Mutation = {
   rejoinPod: PodMember;
   /** Finance: release an approved payroll for a pay date (today or up to 60 days ahead). Not by the person who approved it. Salaries are paid through RazorpayX on that day. */
   releaseHrPayrollRun: HrPayrollRun;
+  /** Hand a chat back to the bots now. */
+  releaseWhatsappBotChat: Scalars['Boolean']['output'];
   /**
    * Record that the guest closed the rating prompt for this pod, and whether to
    * ask again — so the pop-up stops reappearing on every page load.
    */
   remindPodFeedback: Scalars['Boolean']['output'];
+  /** Remove an added AiSensy number. Bots on it stop answering there. */
+  removeAisensyNumber: Scalars['Boolean']['output'];
   /**
    * Take one person out of a saved list. A list stores criteria, not people, so
    * this records a removal rather than deleting a row: the person stays out as
@@ -29440,6 +29491,8 @@ export type Mutation = {
   runSimulatorSteps: SimulatorStepsOutcome;
   /** Starts a workflow. Steps that change data follow its approval rules. */
   runWorkflow: WorkflowRun;
+  /** Add or edit an AiSensy number. Keys are set by a person in the Agents portal only. */
+  saveAisensyNumber: AisensyNumber;
   /** Save a notification, popup or status campaign, and start it now, schedule it or keep it as a draft. It reaches only people with a Duncit account, on the devices chosen. */
   saveAppCampaign: Campaign;
   /** Create or update a flow. A draft may be incomplete; the returned issues say what is left. */
@@ -29888,6 +29941,8 @@ export type Mutation = {
   setWebsiteExperienceSwitch: WebsiteExperienceSettings;
   /** Off takes it off the websites and keeps its dates; on lets it show again. */
   setWebsiteOccasionEnabled: WebsiteOccasion;
+  /** Switch a bot on for exactly these numbers. An ACTIVE bot left with none is paused. */
+  setWhatsappBotNumbers: AutomationFlow;
   /** Set one of the platform default header assets — what a media-header scenario sends when neither it nor its campaign carries one. An empty url clears it. */
   setWhatsappDefaultMedia: WaScenarioBoard;
   /** Flip one scenario. Pass __global__ as the key for the kill switch. */
@@ -31958,6 +32013,11 @@ export type MutationChangePlayRolloutArgs = {
   action: PlayRolloutAction;
   app: AppBuildApp;
   rollout_pct?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type MutationCheckAisensyNumberArgs = {
+  key: Scalars['ID']['input'];
 };
 
 
@@ -35071,6 +35131,15 @@ export type MutationPauseWebsiteOccasionArgs = {
 };
 
 
+export type MutationPauseWhatsappBotChatArgs = {
+  account_key: Scalars['String']['input'];
+  contact: Scalars['String']['input'];
+  hours: Scalars['Int']['input'];
+  provider: WhatsappBotProvider;
+  reason?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationPauseWorkflowRunArgs = {
   id: Scalars['ID']['input'];
 };
@@ -35640,9 +35709,21 @@ export type MutationReleaseHrPayrollRunArgs = {
 };
 
 
+export type MutationReleaseWhatsappBotChatArgs = {
+  account_key: Scalars['String']['input'];
+  contact: Scalars['String']['input'];
+  provider: WhatsappBotProvider;
+};
+
+
 export type MutationRemindPodFeedbackArgs = {
   choice: PodFeedbackReminderChoice;
   pod_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRemoveAisensyNumberArgs = {
+  key: Scalars['ID']['input'];
 };
 
 
@@ -36715,6 +36796,11 @@ export type MutationRunSimulatorStepsArgs = {
 
 export type MutationRunWorkflowArgs = {
   input: WorkflowRunInput;
+};
+
+
+export type MutationSaveAisensyNumberArgs = {
+  input: SaveAisensyNumberInput;
 };
 
 
@@ -37898,6 +37984,12 @@ export type MutationSetWebsiteOccasionEnabledArgs = {
 };
 
 
+export type MutationSetWhatsappBotNumbersArgs = {
+  flow_id: Scalars['ID']['input'];
+  numbers: Array<Scalars['String']['input']>;
+};
+
+
 export type MutationSetWhatsappDefaultMediaArgs = {
   filename?: InputMaybe<Scalars['String']['input']>;
   kind: WaMediaKind;
@@ -38024,6 +38116,7 @@ export type MutationStartAiTranslationArgs = {
 
 
 export type MutationStartAutomationRunArgs = {
+  account_key?: InputMaybe<Scalars['String']['input']>;
   contact: AutomationContactInput;
   flow_id: Scalars['ID']['input'];
   text?: InputMaybe<Scalars['String']['input']>;
@@ -49360,6 +49453,8 @@ export type Query = {
   aiUsageReport: AiUsageReport;
   /** The API campaigns AiSensy has for this project. */
   aisensyCampaigns: Array<AisensyCampaign>;
+  /** Every AiSensy number: the Tech-portal one first. */
+  aisensyNumbers: Array<AisensyNumber>;
   /** Whether the Tech portal holds the AiSensy Project credentials that read campaigns and templates. */
   aisensyProjectConfigured: Scalars['Boolean']['output'];
   /** AiSensy configuration state for the Tech portal. */
@@ -49516,7 +49611,9 @@ export type Query = {
    */
   autoPodVenueSlots: AutoPodVenueSlots;
   automationFlow?: Maybe<AutomationFlow>;
+  /** A channel's flows; for WhatsApp, provider narrows them to one provider's bots. */
   automationFlows: Array<AutomationFlow>;
+  /** What the builder picks from. For an AiSensy bot, account_key reads that number's campaigns and templates. */
   automationOptions: AutomationOptions;
   automationRun?: Maybe<AutomationRun>;
   automationRuns: Array<AutomationRun>;
@@ -52629,6 +52726,14 @@ export type Query = {
   websiteUpcomingPods: Array<WebsitePod>;
   /** WhatsApp activity in a window (the last 30 days when none is given, a year at most), across OpenWA and AiSensy and every log. */
   whatsappActivity: WhatsappActivity;
+  /** A provider's bot log, newest first. */
+  whatsappBotEventsTable: WhatsappBotEventPage;
+  /** MCP calls to the tools that build, run or connect WhatsApp bots. */
+  whatsappBotMcpCallsTable: WhatsappBotMcpCallPage;
+  /** A provider's numbers and the bots on each. */
+  whatsappBotNumbers: WhatsappBotNumbers;
+  /** A provider's sessions (one per person per bot), newest first. */
+  whatsappBotSessionsTable: WhatsappBotSessionPage;
   /** Every message in the WhatsApp communication log (clubs, CRM groups, MCP, tests), newest first. */
   whatsappCommunicationsTable: WhatsappCommunicationPage;
   /** The default header assets every media-header scenario falls back to. Cheap: no AiSensy read. */
@@ -53181,11 +53286,14 @@ export type QueryAutomationFlowArgs = {
 
 export type QueryAutomationFlowsArgs = {
   channel: AutomationChannel;
+  provider?: InputMaybe<WhatsappBotProvider>;
 };
 
 
 export type QueryAutomationOptionsArgs = {
+  account_key?: InputMaybe<Scalars['String']['input']>;
   channel: AutomationChannel;
+  provider?: InputMaybe<WhatsappBotProvider>;
 };
 
 
@@ -59621,6 +59729,28 @@ export type QueryWhatsappActivityArgs = {
 };
 
 
+export type QueryWhatsappBotEventsTableArgs = {
+  provider: WhatsappBotProvider;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWhatsappBotMcpCallsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWhatsappBotNumbersArgs = {
+  provider: WhatsappBotProvider;
+};
+
+
+export type QueryWhatsappBotSessionsTableArgs = {
+  provider: WhatsappBotProvider;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryWhatsappCommunicationsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
@@ -62087,6 +62217,20 @@ export type RuntimeHealthTrendPoint = {
   errors: Scalars['Int']['output'];
 };
 
+export type SaveAisensyNumberInput = {
+  /** Blank keeps the stored key. Only a person may set it — refused over MCP. */
+  api_key?: InputMaybe<Scalars['String']['input']>;
+  /** Absent adds a number; present edits it. */
+  key?: InputMaybe<Scalars['ID']['input']>;
+  label: Scalars['String']['input'];
+  /** Country code + digits. */
+  phone?: InputMaybe<Scalars['String']['input']>;
+  /** Blank keeps the stored key. Only a person may set it — refused over MCP. */
+  project_api_key?: InputMaybe<Scalars['String']['input']>;
+  /** The 24-character id from the AiSensy dashboard URL. */
+  project_id?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type SaveAutomationFlowInput = {
   channel: AutomationChannel;
   description?: InputMaybe<Scalars['String']['input']>;
@@ -62095,6 +62239,14 @@ export type SaveAutomationFlowInput = {
   id?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
   nodes: Array<AutomationNodeInput>;
+  /** WhatsApp only: the numbers to switch the bot on for. Left out keeps them. */
+  numbers?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** WhatsApp only. Set when the bot is created; a bot cannot change provider. */
+  provider?: InputMaybe<WhatsappBotProvider>;
+  takeover_hours?: InputMaybe<Scalars['Int']['input']>;
+  test_mode?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Country code + digits. */
+  test_numbers?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 export type SaveCrmLeadStagesInput = {
@@ -81330,6 +81482,123 @@ export type WhatsappActivity = {
   top_groups: Array<WhatsappTopGroup>;
   top_senders: Array<WhatsappTopSender>;
   totals: WhatsappTotals;
+};
+
+/** One thing a bot did or decided: a message routed or ignored (and why), a reply sent or refused, a takeover. */
+export type WhatsappBotEvent = {
+  __typename?: 'WhatsappBotEvent';
+  account_key: Scalars['String']['output'];
+  contact_key: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  detail: Scalars['String']['output'];
+  flow_id: Scalars['String']['output'];
+  flow_name: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  provider: WhatsappBotProvider;
+  reason: Scalars['String']['output'];
+  run_id: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  /** ROUTED, IGNORED, SENT, SEND_FAILED, TAKEOVER or RELEASED. */
+  type: Scalars['String']['output'];
+};
+
+export type WhatsappBotEventPage = {
+  __typename?: 'WhatsappBotEventPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WhatsappBotEvent>;
+  total: Scalars['Int']['output'];
+};
+
+/** One MCP call to a tool that builds, runs or connects WhatsApp bots. Arguments are redacted. */
+export type WhatsappBotMcpCall = {
+  __typename?: 'WhatsappBotMcpCall';
+  args_preview: Scalars['String']['output'];
+  client_name: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  duration_ms: Scalars['Int']['output'];
+  endpoint: Scalars['String']['output'];
+  error_message: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  reason: Scalars['String']['output'];
+  risk: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  tool: Scalars['String']['output'];
+  user_email: Scalars['String']['output'];
+};
+
+export type WhatsappBotMcpCallPage = {
+  __typename?: 'WhatsappBotMcpCallPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WhatsappBotMcpCall>;
+  total: Scalars['Int']['output'];
+};
+
+/** A number a provider's bots can run on, with the bots switched on for it. Never a key. */
+export type WhatsappBotNumber = {
+  __typename?: 'WhatsappBotNumber';
+  bots: Array<WhatsappBotOnNumber>;
+  engine: Scalars['String']['output'];
+  key: Scalars['ID']['output'];
+  label: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  provider: WhatsappBotProvider;
+  ready: Scalars['Boolean']['output'];
+  /** OpenWA: CONNECTED, QR_READY, DISCONNECTED… AiSensy: READY or NEEDS_KEYS. */
+  status: Scalars['String']['output'];
+  /** AiSensy: where this number's incoming-message webhook must point; add ?secret= with the webhook secret by hand. */
+  webhook_url: Scalars['String']['output'];
+};
+
+export type WhatsappBotNumbers = {
+  __typename?: 'WhatsappBotNumbers';
+  /** OpenWA: whether gateway events reach the server. Off means no bot hears anything. */
+  events_enabled: Scalars['Boolean']['output'];
+  numbers: Array<WhatsappBotNumber>;
+  provider: WhatsappBotProvider;
+  /** AiSensy: whether the webhook secret is set. Unset means every incoming message is refused. */
+  webhook_secret_set: Scalars['Boolean']['output'];
+};
+
+export type WhatsappBotOnNumber = {
+  __typename?: 'WhatsappBotOnNumber';
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  status: AutomationFlowStatus;
+  test_mode: Scalars['Boolean']['output'];
+};
+
+/** The WhatsApp provider a bot answers through: AiSensy (templates and session text) or OpenWA (a number linked by QR). */
+export type WhatsappBotProvider =
+  | 'AISENSY'
+  | 'OPENWA';
+
+/** One person talking with one bot on one number. The transcript is automationRun(id). */
+export type WhatsappBotSession = {
+  __typename?: 'WhatsappBotSession';
+  account_key: Scalars['String']['output'];
+  contact_name: Scalars['String']['output'];
+  contact_phone: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  flow_id: Scalars['ID']['output'];
+  flow_name: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  last_direction: Scalars['String']['output'];
+  last_message: Scalars['String']['output'];
+  message_count: Scalars['Int']['output'];
+  mode: AutomationRunMode;
+  started_at?: Maybe<Scalars['String']['output']>;
+  status: AutomationRunStatus;
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type WhatsappBotSessionPage = {
+  __typename?: 'WhatsappBotSessionPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WhatsappBotSession>;
+  total: Scalars['Int']['output'];
 };
 
 export type WhatsappCampaignButton = {

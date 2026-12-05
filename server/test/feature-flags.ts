@@ -3,6 +3,7 @@ import {
   invalidateFeatureFlagCache,
   PRODUCT_VISIBILITY_FLAG,
 } from '@modules/platform/settings/featureFlag.gate';
+import { FLAG_GROUP, SUPPORT_FLAG } from '@modules/platform/settings/featureFlagKeys';
 
 /**
  * Turns the product system flag ON for a suite.
@@ -31,6 +32,32 @@ export async function disableProducts(): Promise<void> {
     { key: PRODUCT_VISIBILITY_FLAG },
     { $set: { name: 'Product Features Visible', enabled: false, is_system: true } },
     { upsert: true },
+  );
+  invalidateFeatureFlagCache();
+}
+
+/**
+ * Turns Support and every one of its micro flags ON for a suite, as the seed
+ * ships them. A key with no row is off, so on a wiped test database Support's
+ * resolvers answer FEATURE_DISABLED before their own sign-in and role checks
+ * run. A suite about those checks describes a server with Support on.
+ * Collections are wiped between tests, so this belongs in a `beforeEach`
+ * (or the `beforeAll` that does the work).
+ */
+export async function enableSupport(): Promise<void> {
+  await FeatureFlagModel.updateOne(
+    { key: FLAG_GROUP.SUPPORT },
+    { $set: { name: 'Support', enabled: true, is_system: true, parent_key: null } },
+    { upsert: true },
+  );
+  await FeatureFlagModel.bulkWrite(
+    Object.values(SUPPORT_FLAG).map((key) => ({
+      updateOne: {
+        filter: { key },
+        update: { $set: { name: key, enabled: true, is_system: true, parent_key: FLAG_GROUP.SUPPORT } },
+        upsert: true,
+      },
+    })),
   );
   invalidateFeatureFlagCache();
 }

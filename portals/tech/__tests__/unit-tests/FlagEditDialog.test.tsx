@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { render as rtlRender, screen, fireEvent } from '@testing-library/react';
+import { MockedProvider } from '@apollo/client/testing/react';
 import FlagEditDialog from '../../src/pages/feature-flags-page/FlagEditDialog';
 import { blankFlag } from '../../src/pages/feature-flags-page/queries';
+
+// The dialog reads the flag list to offer groups; with no mocked answer it has none, which these cases do not need.
+const wrapper = ({ children }: { children: ReactNode }) => <MockedProvider mocks={[]}>{children}</MockedProvider>;
+const render = (ui: Parameters<typeof rtlRender>[0]) => rtlRender(ui, { wrapper });
 
 describe('FlagEditDialog', () => {
   it('renders the create title and disables Save until key + name are set', () => {

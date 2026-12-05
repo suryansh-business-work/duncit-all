@@ -8,6 +8,7 @@ jest.mock('@modules/content/report/report.email', () => ({
 }));
 
 import { makeContext } from '@test/harness';
+import { enableSupport } from '@test/feature-flags';
 import { resolveShareDestination, shareCampaignFor } from '@modules/crm/marketing/shortLink.share';
 import { cardForLink } from '@modules/crm/marketing/shortLink.preview';
 import { linkPreviewService } from '@modules/platform/linkPreview/linkPreview.service';
@@ -118,6 +119,9 @@ describe('reporting a video', () => {
 });
 
 describe('the member mutations', () => {
+  // Tutorials is on, as seeded, so a visitor meets the sign-in check rather than the switch.
+  beforeEach(enableSupport);
+
   it('act as the signed-in member and refuse a visitor', async () => {
     const { id } = await tutorial();
     const visitor = makeContext(null);

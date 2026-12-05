@@ -18,10 +18,10 @@ describe('bouncer unit', () => {
     ).rejects.toThrow(/invalid pod_id/i);
   });
 
-  it('raiseBouncerSos requires authentication', () => {
-    expect(() =>
+  it('raiseBouncerSos requires authentication', async () => {
+    await expect(
       (bouncerResolvers.Mutation as any).raiseBouncerSos({}, { input: {} }, makeContext(null))
-    ).toThrow(/not authenticated/i);
+    ).rejects.toThrow(/not authenticated/i);
   });
 
   it('bouncerSosAlerts is gated to support roles', () => {

@@ -12,7 +12,7 @@ import {
 import type { AuthUser, GraphQLContext } from '@context';
 import { resolvers, typeDefs, typeDefsByModule } from '@modules';
 import { NO_CONSENT } from '@utils/consent';
-import { enableProducts } from '@test/feature-flags';
+import { enableProducts, enableSupport } from '@test/feature-flags';
 import { buildGraphQLTools } from '../../catalog/build';
 import { reachableCategories } from '../../catalog/visibility';
 import type { GraphQLTool } from '../../tools/tool.types';
@@ -280,6 +280,8 @@ beforeAll(async () => {
   // Partner-brand and shop mutations are refused wholesale while the product
   // flag is off — switched on, so their own permission checks are what answer.
   await enableProducts();
+  // Support's micro flags are seeded on; a wiped database has no row, which reads as off.
+  await enableSupport();
   apollo = new ApolloServer<GraphQLContext>({ typeDefs, resolvers });
   await apollo.start();
   anonymous = [];

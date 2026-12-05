@@ -109,6 +109,7 @@ describe('CategoryFormDialog', () => {
   it('swaps to the image field and clears the icon when IMAGE is chosen', () => {
     const { setDialog } = renderDialog(dialogState('SUPER', { iconMode: 'ICON', icon: 'Pets' }));
 
+    fireEvent.click(screen.getByTestId('category-tab-appearance'));
     fireEvent.click(screen.getByRole('button', { name: 'Image' }));
 
     expect(formSentTo(setDialog).iconMode).toBe('IMAGE');
@@ -118,6 +119,7 @@ describe('CategoryFormDialog', () => {
   it('ignores a de-select click on the already-active icon mode', () => {
     const { setDialog } = renderDialog(dialogState('SUPER', { iconMode: 'ICON' }));
 
+    fireEvent.click(screen.getByTestId('category-tab-appearance'));
     fireEvent.click(screen.getByRole('button', { name: 'MUI Icon' }));
 
     expect(setDialog).not.toHaveBeenCalled();

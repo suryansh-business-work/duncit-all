@@ -22,7 +22,14 @@ interface Props {
 const TAB_PARAM = 'selectedtab_category';
 
 /** The open dialog. Keyed by record, so a fresh open starts with no errors shown. */
-function CategoryFormBody({ dialog, setDialog, busy, opError, onSubmit }: Readonly<Props & { dialog: DialogState }>) {
+function CategoryFormBody({
+  dialog,
+  setDialog,
+  busy,
+  opError,
+  onSubmit,
+  closing,
+}: Readonly<Props & { dialog: DialogState; closing: boolean }>) {
   const { t } = useTranslation();
   const { level, form } = dialog;
   // The strip draws its own labels; these items only tell the URL hook which tabs exist.
@@ -114,7 +121,7 @@ function CategoryFormBody({ dialog, setDialog, busy, opError, onSubmit }: Readon
       </DialogContent>
       <DialogActions sx={{ px: 3, py: 2, borderTop: 1, borderColor: 'divider' }}>
         <DuncitButton onClick={() => setDialog(null)}>{t('shell.common.cancel')}</DuncitButton>
-        <DuncitButton variant="contained" onClick={save} disabled={busy} data-testid="category-form-save">
+        <DuncitButton variant="contained" onClick={save} disabled={busy || closing} data-testid="category-form-save">
           {busy ? t('shell.common.saving') : t('shell.common.save')}
         </DuncitButton>
       </DialogActions>
@@ -125,6 +132,11 @@ function CategoryFormBody({ dialog, setDialog, busy, opError, onSubmit }: Readon
 export default function CategoryFormDialog(props: Readonly<Props>) {
   const { dialog, setDialog } = props;
   const phone = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'));
+  // While the dialog fades out it keeps showing the last form, with Save switched off,
+  // so it never collapses to an empty box and a second press cannot save twice.
+  const [last, setLast] = useState(dialog);
+  if (dialog && dialog !== last) setLast(dialog);
+  const shown = dialog ?? last;
   return (
     <Dialog
       open={!!dialog?.open}
@@ -134,9 +146,15 @@ export default function CategoryFormDialog(props: Readonly<Props>) {
       fullScreen={phone}
       scroll="paper"
       data-testid="category-form-dialog"
+      slotProps={{ transition: { onExited: () => setLast(null) } }}
     >
-      {dialog && (
-        <CategoryFormBody key={`${dialog.level}:${dialog.form.id ?? 'new'}`} {...props} dialog={dialog} />
+      {shown && (
+        <CategoryFormBody
+          key={`${shown.level}:${shown.form.id ?? 'new'}`}
+          {...props}
+          dialog={shown}
+          closing={!dialog}
+        />
       )}
     </Dialog>
   );

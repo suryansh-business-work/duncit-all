@@ -40,6 +40,8 @@ describe('CategoriesPage — an uploaded icon', () => {
 
     await screen.findByText('Human');
     clickRowIcon('Human', 'EditIcon');
+    // The icon fields live on the Icon & look tab.
+    fireEvent.click(screen.getByTestId('category-tab-appearance'));
 
     expect(screen.getByRole('button', { name: 'Image' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('textbox', { name: 'Light mode image' })).toHaveValue('https://cdn.duncit.com/icons/human.png');

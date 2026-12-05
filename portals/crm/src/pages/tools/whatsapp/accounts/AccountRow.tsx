@@ -3,7 +3,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
-import { waAccountLabel, waConnectionStatusView } from '@duncit/utils';
+import { waAccountLabel, waConnectionStatusView, waOnGroupsEngine } from '@duncit/utils';
 import type { WaAccount } from '../../../../components/wa-shared/waAccounts.gql';
 import type { WaAccountsState } from './useWaAccounts';
 
@@ -36,6 +36,7 @@ export default function AccountRow({ account, wa, onLogout }: Readonly<Props>) {
         <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
           <Typography sx={{ fontWeight: 800 }}>{label}</Typography>
           <Chip size="small" label={t(view.labelKey)} color={view.tone} />
+          {waOnGroupsEngine(account) ? <Chip size="small" variant="outlined" label={t('crmWaGen.accounts.engineGroups')} /> : null}
         </Stack>
         <Typography variant="caption" sx={{ color: account.last_error ? 'error.main' : 'text.secondary' }}>
           {account.last_error || t('crm.tools.sessionSaved')}

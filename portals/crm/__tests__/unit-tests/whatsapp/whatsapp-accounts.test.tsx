@@ -232,6 +232,37 @@ describe('connecting another account', () => {
     expect(screen.getByText('1 account connected')).toBeInTheDocument();
   });
 
+  it('offers an account for groups only when this stack runs the Baileys engine, and links it there', async () => {
+    const { called } = renderAccounts([connectedAccount()], { qr: QR, baileys: true });
+    const forGroups = await screen.findByRole('button', { name: 'Connect an account for groups' });
+    expect(forGroups).toHaveAccessibleDescription('WhatsApp Web can no longer create groups. This links a number on the Baileys engine, which can. The same number can be linked on both.');
+    fireEvent.click(forGroups);
+    await qrImage();
+    expect(called('waAddAccount')).toEqual([{ engine: 'baileys' }]);
+  });
+
+  it('adds a plain account on the default engine, and offers no groups account without Baileys', async () => {
+    const { called } = renderAccounts([connectedAccount()], { qr: QR });
+    fireEvent.click(await screen.findByRole('button', { name: 'Connect another account' }));
+    await qrImage();
+    expect(called('waAddAccount')).toEqual([{}]);
+    expect(screen.queryByRole('button', { name: 'Connect an account for groups' })).toBeNull();
+  });
+
+  it('still adds accounts when the engines cannot be read', async () => {
+    const warn = vi.spyOn(logs.portal.crm, 'warn').mockImplementation(() => undefined);
+    renderAccounts([connectedAccount()], { baileys: null });
+    expect(await screen.findByRole('button', { name: 'Connect another account' })).toBeEnabled();
+    await waitFor(() => expect(warn).toHaveBeenCalledWith('WhatsAppAccounts', 'engines', expect.anything()));
+    expect(screen.queryByRole('button', { name: 'Connect an account for groups' })).toBeNull();
+  });
+
+  it('marks an account linked on the groups engine', async () => {
+    renderAccounts([connectedAccount(), connectedAccount({ id: 'b1', phone: '919800000009', engine: 'baileys' })]);
+    expect(await within(await screen.findByTestId('wa-account-b1')).findByText('Groups (Baileys)')).toBeInTheDocument();
+    expect(within(screen.getByTestId('wa-account-default')).queryByText('Groups (Baileys)')).toBeNull();
+  });
+
   it('says why no more can be linked', async () => {
     vi.spyOn(logs.portal.crm, 'warn').mockImplementation(() => undefined);
     renderAccounts([connectedAccount()], { refuse: { waAddAccount: 'Up to 5 WhatsApp accounts can be linked.' } });

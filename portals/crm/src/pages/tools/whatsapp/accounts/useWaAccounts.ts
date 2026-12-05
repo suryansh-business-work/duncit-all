@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import type { MutationWaConnectArgs, MutationWaDisconnectArgs, MutationWaLogoutArgs, MutationWaCancelLinkingArgs } from '@duncit/gql-types';
+import type { MutationWaAddAccountArgs, MutationWaConnectArgs, MutationWaDisconnectArgs, MutationWaLogoutArgs, MutationWaCancelLinkingArgs } from '@duncit/gql-types';
 import { fireAndForget, logs } from '@duncit/logs';
 import { parseApiError, WA_POLL_MS, waAccountsToStart, waShouldRetryError } from '@duncit/utils';
 import {
@@ -31,7 +31,7 @@ export function useWaAccounts() {
     fetchPolicy: 'network-only',
   });
   const [connect] = useMutation<{ waConnect: WaAccount }, MutationWaConnectArgs>(WA_CONNECT);
-  const [addAccount] = useMutation<{ waAddAccount: WaAccount }>(WA_ADD_ACCOUNT);
+  const [addAccount] = useMutation<{ waAddAccount: WaAccount }, MutationWaAddAccountArgs>(WA_ADD_ACCOUNT);
   const [disconnectAccount] = useMutation<{ waDisconnect: WaAccount }, MutationWaDisconnectArgs>(WA_DISCONNECT);
   const [logoutAccount] = useMutation<{ waLogout: WaAccount }, MutationWaLogoutArgs>(WA_LOGOUT);
   const [cancel] = useMutation<{ waCancelLinking: boolean }, MutationWaCancelLinkingArgs>(WA_CANCEL_LINKING);
@@ -100,10 +100,11 @@ export function useWaAccounts() {
     }
   }, [data, changes, start]);
 
+  /** A new account to link; `engine` links it on that engine (the server's default when left out). */
   const add = useCallback(
-    () =>
+    (engine?: string) =>
       run('new', 'add', async () => {
-        const answer = await addAccount();
+        const answer = await addAccount({ variables: { engine } });
         if (answer.data) armed.current.add(answer.data.waAddAccount.id);
       }),
     [run, addAccount],

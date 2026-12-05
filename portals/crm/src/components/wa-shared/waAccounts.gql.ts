@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { WaConnection } from '@duncit/gql-types';
+import type { WaConnection, WaEngineOption } from '@duncit/gql-types';
 
 /** CRM › WhatsApp: the linked accounts, read by the Lead Generator, the composer, bulk sends and the limits. */
 
@@ -10,6 +10,7 @@ const ACCOUNT_FIELDS = gql`
     phone
     name
     is_linked
+    engine
     last_error
     connected_at
   }
@@ -34,10 +35,21 @@ export const WA_QR = gql`
   }
 `;
 
+/** The engines an account can be linked on; Baileys, when this stack runs it, is the one that can create groups. */
+export const WA_ENGINES = gql`
+  query WaEngines {
+    waEngines {
+      id
+      available
+    }
+  }
+`;
+
+/** A new free place; `engine` links it on that engine (the server's default when left out). */
 export const WA_ADD_ACCOUNT = gql`
   ${ACCOUNT_FIELDS}
-  mutation WaAddAccount {
-    waAddAccount {
+  mutation WaAddAccount($engine: String) {
+    waAddAccount(engine: $engine) {
       ...WaAccountFields
     }
   }
@@ -83,7 +95,11 @@ export const WA_PAIRING_CODE = gql`
   }
 `;
 
-export type WaAccount = Pick<WaConnection, 'id' | 'status' | 'phone' | 'name' | 'is_linked' | 'last_error' | 'connected_at'>;
+export type WaAccount = Pick<WaConnection, 'id' | 'status' | 'phone' | 'name' | 'is_linked' | 'engine' | 'last_error' | 'connected_at'>;
+
+export interface WaEnginesData {
+  waEngines: Pick<WaEngineOption, 'id' | 'available'>[];
+}
 
 export interface WaAccountsData {
   waAccounts: WaAccount[];

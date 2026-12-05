@@ -1,15 +1,17 @@
 import { useState } from 'react';
-import { Alert, Card, CardContent, Chip, Divider, Stack, Typography } from '@mui/material';
+import { Alert, Card, CardContent, Chip, Divider, Stack, Tooltip, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
+import GroupAddIcon from '@mui/icons-material/GroupAdd';
 import { DuncitButton } from '@duncit/buttons';
 import { notify } from '@duncit/dialogs';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
-import { waAccountLabel, waAccountsView } from '@duncit/utils';
+import { WA_GROUPS_ENGINE, waAccountLabel, waAccountsView } from '@duncit/utils';
 import type { WaAccount } from '../../../../components/wa-shared/waAccounts.gql';
 import AccountRow from './AccountRow';
 import LinkPanel from './LinkPanel';
 import LogoutDialog from './LogoutDialog';
+import { useGroupsEngine } from './useGroupsEngine';
 import type { WaAccountsState } from './useWaAccounts';
 
 /**
@@ -19,6 +21,7 @@ import type { WaAccountsState } from './useWaAccounts';
 export default function WhatsAppAccounts({ wa }: Readonly<{ wa: WaAccountsState }>) {
   const { t } = useTranslation();
   const [leaving, setLeaving] = useState<WaAccount | null>(null);
+  const groupsEngine = useGroupsEngine();
   const { linking, linked } = waAccountsView(wa.accounts);
   const connected = wa.accounts.filter((account) => account.status === 'CONNECTED').length;
   const nameOf = (account: WaAccount) => waAccountLabel(account, t('crmWaGen.accounts.unnamed'));
@@ -50,6 +53,19 @@ export default function WhatsAppAccounts({ wa }: Readonly<{ wa: WaAccountsState 
               >
                 {t('crmWaGen.accounts.add')}
               </DuncitButton>
+            ) : null}
+            {connected > 0 && !linking && groupsEngine ? (
+              <Tooltip describeChild title={t('crmWaGen.accounts.addForGroupsHint')}>
+                <DuncitButton
+                  size="small"
+                  variant="outlined"
+                  startIcon={<GroupAddIcon />}
+                  disabled={wa.busy !== null}
+                  onClick={() => fireAndForget(wa.add(WA_GROUPS_ENGINE), logs.portal.crm, 'WhatsAppAccounts', 'addForGroups')}
+                >
+                  {t('crmWaGen.accounts.addForGroups')}
+                </DuncitButton>
+              </Tooltip>
             ) : null}
           </Stack>
           {wa.actionError && !linking ? <Alert severity="error">{wa.actionError}</Alert> : null}

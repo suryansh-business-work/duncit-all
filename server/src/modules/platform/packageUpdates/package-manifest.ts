@@ -3620,6 +3620,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@duncit/ui", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/user-context", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/utils", range: "workspace:*", kind: "dependencies" },
+      { name: "@duncit/whatsapp-groups", range: "workspace:*", kind: "dependencies" },
       { name: "@emotion/react", range: "^11.14.0", kind: "dependencies" },
       { name: "@emotion/styled", range: "^11.14.1", kind: "dependencies" },
       { name: "@hookform/resolvers", range: "^7.0.10", kind: "dependencies" },

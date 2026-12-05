@@ -16,7 +16,6 @@ import {
   WHATSAPP_CAMPAIGN,
   WHATSAPP_ESTIMATE,
   WHATSAPP_MESSAGE_SETUP,
-  WHATSAPP_OBSERVED_RATES,
   WHATSAPP_RATES,
   WHATSAPP_TRACKED_BASE,
   WHATSAPP_WALLET,
@@ -29,6 +28,7 @@ import {
   type WhatsappWallet,
 } from '../../src/pages/campaigns/whatsapp/queries';
 import { answer, campaignActionMock, makeCampaign, typed, typedList, type CampaignMockOptions } from './campaigns.mock';
+import { AISENSY_OBSERVED_RATES, AISENSY_WALLET } from '@duncit/whatsapp-groups';
 
 /** WhatsApp campaigns, the AiSensy catalogue they are written on, and the wallet they are paid out of. */
 
@@ -209,13 +209,16 @@ export const estimateMock = (estimate: WhatsappEstimate = makeEstimate(), option
 
 export const walletMock = (wallet: WhatsappWallet = makeWallet(), options?: CampaignMockOptions) => answer(WHATSAPP_WALLET, { whatsappWallet: typedWallet(wallet) }, options);
 
+/** The wallet card shared with Communications (`@duncit/whatsapp-groups`) asks with its own query. */
+export const walletCardMock = (wallet: WhatsappWallet = makeWallet(), options?: CampaignMockOptions) => answer(AISENSY_WALLET, { whatsappWallet: typedWallet(wallet) }, options);
+
 export const ratesMock = (rates: WhatsappRates = makeRates(), options?: CampaignMockOptions) => answer(WHATSAPP_RATES, { whatsappRates: typed('WhatsappRates', rates) }, options);
 
 export const updateRatesMock = (rates: WhatsappRates = makeRates(), options?: CampaignMockOptions) =>
   answer(UPDATE_WHATSAPP_RATES, { updateWhatsappRates: typed('WhatsappRates', rates) }, options);
 
 export const observedRatesMock = (rows: WhatsappObservedRate[] = [makeObserved()], options?: CampaignMockOptions) =>
-  answer(WHATSAPP_OBSERVED_RATES, { whatsappObservedRates: typedList('WhatsappObservedRate', rows) }, options);
+  answer(AISENSY_OBSERVED_RATES, { whatsappObservedRates: typedList('WhatsappObservedRate', rows) }, options);
 
 export const applyObservedMock = (rates: WhatsappRates = makeRates({ marketing_per_msg: 0.7846, source: 'AISENSY' }), options?: CampaignMockOptions) =>
   answer(APPLY_OBSERVED_WHATSAPP_RATES, { applyObservedWhatsappRates: typed('WhatsappRates', rates) }, options);

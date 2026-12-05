@@ -85,4 +85,22 @@ describe('AisensyObservedRatesCard', () => {
     pickWindow('Last 90 days');
     expect(screen.queryByTestId('row-MARKETING')).not.toBeInTheDocument();
   });
+  it('hands the bills it read, and their window, to what the console offers beside Read the bills', async () => {
+    const actions = vi.fn(({ rows, days }: { rows: readonly unknown[]; days: number }) => <button type="button">{`Apply ${rows.length} for ${days}`}</button>);
+    renderWithProviders(<AisensyObservedRatesCard rates={SAVED} actions={actions} />, { mocks: [billsMock(7, [MARKETING, UTILITY])] });
+    expect(screen.queryByRole('button', { name: /^Apply/ })).not.toBeInTheDocument();
+    pickWindow('Last 7 days');
+    readBills();
+    expect(await screen.findByRole('button', { name: 'Apply 2 for 7' })).toBeInTheDocument();
+    expect(actions).toHaveBeenLastCalledWith({ rows: [expect.objectContaining(MARKETING), expect.objectContaining(UTILITY)], days: 7 });
+  });
+
+  it('offers nothing beside Read the bills when the read failed', async () => {
+    const actions = vi.fn(() => <button type="button">Apply</button>);
+    renderWithProviders(<AisensyObservedRatesCard rates={SAVED} actions={actions} />, { mocks: [billsMock(30, [], 'AiSensy timed out')] });
+    readBills();
+    expect(await screen.findByText('AiSensy timed out')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Apply' })).not.toBeInTheDocument();
+    expect(actions).not.toHaveBeenCalled();
+  });
 });

@@ -852,3 +852,20 @@ export {
   type WarehouseFormValues,
   type WarehouseSource,
 } from './warehouse';
+// A share link to the Admin console's Real-Time Users dashboard, and opening a password one.
+export {
+  LIVE_LINK_ACCESS,
+  LIVE_LINK_EXPIRY_DAYS,
+  LIVE_LINK_EXPIRY_MAX,
+  LIVE_LINK_EXPIRY_MIN,
+  LIVE_LINK_LABEL_MAX,
+  LIVE_LINK_PASSWORD_MAX,
+  LIVE_LINK_PASSWORD_MIN,
+  liveLinkDefaults,
+  liveLinkUnlockDefaults,
+  makeLiveLinkSchema,
+  makeLiveLinkUnlockSchema,
+  type LiveLinkAccess,
+  type LiveLinkUnlockValues,
+  type LiveLinkValues,
+} from './live-dashboard-link';

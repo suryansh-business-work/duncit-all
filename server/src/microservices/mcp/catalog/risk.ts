@@ -246,6 +246,8 @@ const CONFIRM_FIELDS = new Set([
   'markGiftCardOrderPrinted',
   'controlCrmCall',
   'enableAiPromptPublicShare',
+  // A Real-Time Dashboard share link can open the live member figures to anyone with it.
+  'createLiveDashboardLink',
   // Approving makes a failed payment refundable; rejecting or closing one as not
   // refundable resolves the buyer's ticket and tells them so.
   'reviewFailedPayment',

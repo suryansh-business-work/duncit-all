@@ -70,6 +70,17 @@ describe('needsConfirmation', () => {
     expect(riskOf('MUTATION', 'waDeleteLeadList')).toBe('DESTRUCTIVE');
   });
 
+  it('asks before a live dashboard link is made, and treats taking one down as destructive', () => {
+    // A link can open the live member figures to anyone who has it...
+    expect(needsConfirmation('MUTATION', 'createLiveDashboardLink')).toBe(true);
+    // ...and revoking one blanks every screen using it.
+    expect(riskOf('MUTATION', 'revokeLiveDashboardLink')).toBe('DESTRUCTIVE');
+    expect(needsConfirmation('MUTATION', 'revokeLiveDashboardLink')).toBe(true);
+    // Reading the board or the list changes nothing.
+    expect(riskOf('QUERY', 'liveUsersDashboard')).toBe('READ');
+    expect(needsConfirmation('QUERY', 'liveDashboardLinks')).toBe(false);
+  });
+
   it('treats the AI Library prompt tools by what they do to the prompt', () => {
     // Publishing a prompt to anyone with the link needs a person's yes...
     expect(needsConfirmation('MUTATION', 'enableAiPromptPublicShare')).toBe(true);

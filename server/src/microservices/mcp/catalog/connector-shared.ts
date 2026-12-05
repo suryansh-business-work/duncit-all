@@ -23,11 +23,14 @@
 export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> = new Map<string, ReadonlySet<string>>([
   [
     'admin',
-    // User (its Chats tab included), location and Something For You pages read and write other consoles’ modules.
+    // User (its Chats tab included), location and Something For You pages read and write other consoles’ modules;
+    // the Real-Time Dashboard reads Analytics' live users and makes its share links.
     new Set([
       'QUERY:coinTransactionsTable',
       'QUERY:contactSubmissions',
       'QUERY:dashboardTotals',
+      'QUERY:liveDashboardLinks',
+      'QUERY:liveUsersDashboard',
       'QUERY:me',
       'QUERY:paymentsTable',
       'QUERY:socialChatHistory',
@@ -45,10 +48,12 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:userSurveyResponses',
       'QUERY:userWhatsappMessageLogs',
       'MUTATION:aiFillLocationAreas',
+      'MUTATION:createLiveDashboardLink',
       'MUTATION:createSomethingForYouItem',
       'MUTATION:deleteSomethingForYouItem',
       'MUTATION:deleteUserActivityDay',
       'MUTATION:deleteUserActivityYear',
+      'MUTATION:revokeLiveDashboardLink',
       'MUTATION:updateMyProfile',
       'MUTATION:updateSomethingForYouItem',
     ]),

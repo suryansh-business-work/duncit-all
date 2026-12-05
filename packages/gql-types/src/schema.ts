@@ -23647,6 +23647,226 @@ export type LinkPreviewKind =
   | 'USER'
   | 'VENUE';
 
+/** A share link to the Real-Time Users dashboard. It only ever opens totals, never a person. */
+export type LiveDashboardLink = {
+  __typename?: 'LiveDashboardLink';
+  access: LiveLinkAccess;
+  created_at: Scalars['String']['output'];
+  created_by: Scalars['ID']['output'];
+  expires_at: Scalars['String']['output'];
+  filter: LiveLinkFilter;
+  id: Scalars['ID']['output'];
+  label: Scalars['String']['output'];
+  last_viewed_at?: Maybe<Scalars['String']['output']>;
+  revoked_at?: Maybe<Scalars['String']['output']>;
+  /** The duncit.com short link; null when it could not be made (the url still works). */
+  short_url?: Maybe<Scalars['String']['output']>;
+  state: LiveLinkState;
+  url: Scalars['String']['output'];
+  view_count: Scalars['Int']['output'];
+};
+
+/** What a screen needs to open a link before any figure is shown. */
+export type LiveDashboardLinkInfo = {
+  __typename?: 'LiveDashboardLinkInfo';
+  access: LiveLinkAccess;
+  expires_at: Scalars['String']['output'];
+  filter: LiveLinkFilter;
+  label: Scalars['String']['output'];
+  state: LiveLinkState;
+};
+
+/**
+ * label: 1-80 characters. password: 8-100 characters, only (and always) for PASSWORD. expires_in_days: 1-90.
+ * filter: the filters the link opens with (the viewer can still change them). PUBLIC needs SUPER_ADMIN.
+ */
+export type LiveDashboardLinkInput = {
+  access: LiveLinkAccess;
+  expires_in_days: Scalars['Int']['input'];
+  filter?: InputMaybe<LiveUsersFilter>;
+  label: Scalars['String']['input'];
+  password?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A pass for a PASSWORD link, sent with each reading until expires_at. */
+export type LiveDashboardPass = {
+  __typename?: 'LiveDashboardPass';
+  expires_at: Scalars['String']['output'];
+  pass: Scalars['String']['output'];
+};
+
+/** PUBLIC: anyone with the link. PASSWORD: anyone with the link and its password. SIGNED_IN: staff signed in with a dashboard role. */
+export type LiveLinkAccess =
+  | 'PASSWORD'
+  | 'PUBLIC'
+  | 'SIGNED_IN';
+
+export type LiveLinkFilter = {
+  __typename?: 'LiveLinkFilter';
+  country?: Maybe<Scalars['String']['output']>;
+  location_id?: Maybe<Scalars['ID']['output']>;
+  platform?: Maybe<LiveUsersPlatform>;
+  range: LiveUsersRange;
+  state?: Maybe<Scalars['String']['output']>;
+};
+
+export type LiveLinkState =
+  | 'ACTIVE'
+  | 'EXPIRED'
+  | 'REVOKED';
+
+/**
+ * People with an app or member-web session in the last window_minutes (only clients with analytics consent report sessions, so it is a floor).
+ * people: signed-in members by account plus signed-out visitors by device, each once. visitors_included is false when the reading is narrowed
+ * to a place: visitors have none and are left out.
+ */
+export type LiveUsersActiveNow = {
+  __typename?: 'LiveUsersActiveNow';
+  devices: Scalars['Int']['output'];
+  people: Scalars['Int']['output'];
+  visitors_included: Scalars['Boolean']['output'];
+  window_minutes: Scalars['Int']['output'];
+};
+
+/**
+ * One reading of the Real-Time Users dashboard. Registrations and active users are real time; downloads come from the stores with a delay
+ * and are null when the reader is held to a place (City / Zonal Admin) or the platform filter is MWEB.
+ */
+export type LiveUsersDashboard = {
+  __typename?: 'LiveUsersDashboard';
+  active_now: LiveUsersActiveNow;
+  downloads?: Maybe<LiveUsersDownloads>;
+  generated_at: Scalars['String']['output'];
+  granularity: LiveUsersGranularity;
+  growth: Array<LiveUsersGrowthPoint>;
+  /** Cities by registered members, largest first (at most 200). */
+  locations: Array<LiveUsersLocationRow>;
+  options: Array<LiveUsersLocationOption>;
+  platforms: Array<LiveUsersPlatformRow>;
+  range: LiveUsersRange;
+  registrations: LiveUsersRegistrations;
+  /** True when the reader only sees their own city or zones. */
+  scoped: Scalars['Boolean']['output'];
+  /** Start of the period (ISO instant); null for all time. */
+  window_from?: Maybe<Scalars['String']['output']>;
+  zone: Scalars['String']['output'];
+};
+
+/**
+ * The stores' OFFICIAL downloads (App Downloads), delayed one to three days and always with their state. range: per platform over the period's
+ * store days, with store downloads by country. today: today's figure (almost always NOT_YET_REPORTED) and each store's newest published day.
+ * Never added to registrations or active users.
+ */
+export type LiveUsersDownloads = {
+  __typename?: 'LiveUsersDownloads';
+  range: PlatformDownloadBreakdown;
+  today: TodayDownloads;
+};
+
+/** Country, State and City (a Location id) narrow each other; platform and range apply to every figure. Every field is optional. */
+export type LiveUsersFilter = {
+  country?: InputMaybe<Scalars['String']['input']>;
+  location_id?: InputMaybe<Scalars['ID']['input']>;
+  platform?: InputMaybe<LiveUsersPlatform>;
+  range?: InputMaybe<LiveUsersRange>;
+  state?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** HOUR for today and the last 24 hours, DAY for 7 and 30 days, MONTH for all time. */
+export type LiveUsersGranularity =
+  | 'DAY'
+  | 'HOUR'
+  | 'MONTH';
+
+/** One step of the growth line: new registrations in the bucket starting at 'at' (ISO instant) and the running total of registered members. */
+export type LiveUsersGrowthPoint = {
+  __typename?: 'LiveUsersGrowthPoint';
+  at: Scalars['String']['output'];
+  cumulative: Scalars['Int']['output'];
+  new_users: Scalars['Int']['output'];
+};
+
+/** A Location the Country, State and City filters can pick. */
+export type LiveUsersLocationOption = {
+  __typename?: 'LiveUsersLocationOption';
+  city: Scalars['String']['output'];
+  country: Scalars['String']['output'];
+  location_id: Scalars['ID']['output'];
+  state: Scalars['String']['output'];
+};
+
+/**
+ * One city (a Location; location_id null = members with no selected city). android/ios/mweb/other/unknown: registrations per sign-up platform,
+ * all time. total/in_range/previous/growth_pct follow the platform filter. active_now: signed-in members active now.
+ */
+export type LiveUsersLocationRow = {
+  __typename?: 'LiveUsersLocationRow';
+  active_now: Scalars['Int']['output'];
+  android: Scalars['Int']['output'];
+  city: Scalars['String']['output'];
+  country: Scalars['String']['output'];
+  country_code: Scalars['String']['output'];
+  growth_pct?: Maybe<Scalars['Float']['output']>;
+  in_range: Scalars['Int']['output'];
+  ios: Scalars['Int']['output'];
+  lat?: Maybe<Scalars['Float']['output']>;
+  lng?: Maybe<Scalars['Float']['output']>;
+  location_id?: Maybe<Scalars['ID']['output']>;
+  mweb: Scalars['Int']['output'];
+  other: Scalars['Int']['output'];
+  previous: Scalars['Int']['output'];
+  state: Scalars['String']['output'];
+  total: Scalars['Int']['output'];
+  unknown: Scalars['Int']['output'];
+};
+
+/** The member platforms the dashboard filters by. MWEB is the member web (mWeb and the native web build). */
+export type LiveUsersPlatform =
+  | 'ANDROID'
+  | 'IOS'
+  | 'MWEB';
+
+/** Registrations per sign-up platform (always every platform, so the split shows the whole) and people active on it now (null for OTHER and UNKNOWN). */
+export type LiveUsersPlatformRow = {
+  __typename?: 'LiveUsersPlatformRow';
+  active_now?: Maybe<Scalars['Int']['output']>;
+  in_range: Scalars['Int']['output'];
+  platform: LiveUsersSignupPlatform;
+  today: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** The period a Real-Time Users reading covers, on the admin's time zone. TODAY is compared with yesterday up to the same time. */
+export type LiveUsersRange =
+  | 'ALL_TIME'
+  | 'LAST_7_DAYS'
+  | 'LAST_24_HOURS'
+  | 'LAST_30_DAYS'
+  | 'TODAY';
+
+/**
+ * Registered members, each counted once (by sign-up platform). total: every live account (all time, inside the place and platform filter).
+ * in_range: registered in the period. today: registered since midnight. previous: registered in the period before (null for all time).
+ * growth_pct: in_range against previous, in percent (null when there is nothing to compare). unknown_platform: of total, accounts with no recorded sign-up platform.
+ */
+export type LiveUsersRegistrations = {
+  __typename?: 'LiveUsersRegistrations';
+  growth_pct?: Maybe<Scalars['Float']['output']>;
+  in_range: Scalars['Int']['output'];
+  previous?: Maybe<Scalars['Int']['output']>;
+  today: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+  unknown_platform: Scalars['Int']['output'];
+};
+
+/** The one platform an account signed up on. OTHER: created by staff or a tool. UNKNOWN: created before it was recorded and not yet inferred. */
+export type LiveUsersSignupPlatform =
+  | 'ANDROID'
+  | 'IOS'
+  | 'MWEB'
+  | 'OTHER'
+  | 'UNKNOWN';
+
 /** A language/country the platform can render in. */
 export type Locale = {
   __typename?: 'Locale';
@@ -27225,6 +27445,8 @@ export type Mutation = {
   /** Put the person into the Marketing pipeline (matched by Instagram handle) and link the conversation to the lead. */
   createLeadFromSocialConversation: SocialConversationLead;
   createLegalDocument: LegalDocument;
+  /** Make a share link to the Real-Time Users dashboard (with a duncit.com short link). SUPER_ADMIN or ANALYTICS_MANAGER; PUBLIC only SUPER_ADMIN. */
+  createLiveDashboardLink: LiveDashboardLink;
   createLocation: Location;
   /** File a case; it gets the next QA-<n> key and lands at the bottom of its column. */
   createManualCase: ManualTestCase;
@@ -28960,6 +29182,8 @@ export type Mutation = {
   /** Take roles granted by grantE2eRunAccountRoles away again, under the same checks. Answers with the account's roles. */
   revokeE2eRunAccountRoles: Array<Scalars['String']['output']>;
   revokeLeadSurveyLink: Scalars['Boolean']['output'];
+  /** Turn a dashboard share link off at once, on every screen using it. SUPER_ADMIN or ANALYTICS_MANAGER. */
+  revokeLiveDashboardLink: LiveDashboardLink;
   /** End a connection — your own, or anyone's for MCP managers. */
   revokeMcpConnection: McpConnection;
   revokeMyTableApiToken: TableApiAccess;
@@ -29968,6 +30192,8 @@ export type Mutation = {
   unfollowPod: User;
   unfollowUser: User;
   unholdHrPayrollLine: HrPayrollLine;
+  /** Exchange a PASSWORD link's password for a pass. Ten wrong tries per 15 minutes per address. */
+  unlockLiveDashboard: LiveDashboardPass;
   /** The pod page showed the offer: unlock it for the signed-in member. Idempotent; refused when the pod offers them none. */
   unlockSmartIncentive: PodSmartIncentive;
   /** Take the mapping off; it is not matched by itself again. The lead keeps the profile. */
@@ -32123,6 +32349,11 @@ export type MutationCreateLeadFromSocialConversationArgs = {
 
 export type MutationCreateLegalDocumentArgs = {
   input: CreateLegalDocumentInput;
+};
+
+
+export type MutationCreateLiveDashboardLinkArgs = {
+  input: LiveDashboardLinkInput;
 };
 
 
@@ -36188,6 +36419,11 @@ export type MutationRevokeLeadSurveyLinkArgs = {
 };
 
 
+export type MutationRevokeLiveDashboardLinkArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationRevokeMcpConnectionArgs = {
   id: Scalars['ID']['input'];
 };
@@ -38677,6 +38913,12 @@ export type MutationUnfollowUserArgs = {
 
 export type MutationUnholdHrPayrollLineArgs = {
   line_id: Scalars['ID']['input'];
+};
+
+
+export type MutationUnlockLiveDashboardArgs = {
+  password: Scalars['String']['input'];
+  token: Scalars['String']['input'];
 };
 
 
@@ -50132,6 +50374,12 @@ export type Query = {
    * a date window rather than a stored status, so it needs its own query.
    */
   liveAdsTable: AdRequestTablePage;
+  /** How a dashboard share link opens (access, label, filters, state) — no figures. Public: the token is the key. */
+  liveDashboardLinkInfo: LiveDashboardLinkInfo;
+  /** Share links to the Real-Time Users dashboard, newest first (at most 100). SUPER_ADMIN or ANALYTICS_MANAGER. */
+  liveDashboardLinks: Array<LiveDashboardLink>;
+  /** Real-Time Users dashboard: registrations by platform and city, active users now, the growth line and store downloads. SUPER_ADMIN, ANALYTICS_MANAGER, or CITY/ZONAL_ADMIN (their place only). */
+  liveUsersDashboard: LiveUsersDashboard;
   /**
    * How complete each ACTIVE locale is — the Locales table's progress column,
    * and how an admin tells at a glance which language still needs a run.
@@ -51271,6 +51519,8 @@ export type Query = {
    * bundles when seeding Translations, so email copy is translatable too.
    */
   serverTranslationSeed: Array<TranslationEntry>;
+  /** The dashboard through a share link. pass: from unlockLiveDashboard for PASSWORD links. SIGNED_IN links need a session with a dashboard role. */
+  sharedLiveUsersDashboard: LiveUsersDashboard;
   /**
    * The caller's own chrome arrangement, with every default filled in when they
    * have never changed anything. Always scoped to the caller — this is a
@@ -55268,6 +55518,16 @@ export type QueryLiveAdsTableArgs = {
 };
 
 
+export type QueryLiveDashboardLinkInfoArgs = {
+  token: Scalars['String']['input'];
+};
+
+
+export type QueryLiveUsersDashboardArgs = {
+  filter?: InputMaybe<LiveUsersFilter>;
+};
+
+
 export type QueryLocationArgs = {
   location_doc_id: Scalars['ID']['input'];
 };
@@ -57290,6 +57550,13 @@ export type QuerySendMoneyRecipientsArgs = {
 
 export type QuerySendMoneyTransfersTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySharedLiveUsersDashboardArgs = {
+  filter?: InputMaybe<LiveUsersFilter>;
+  pass?: InputMaybe<Scalars['String']['input']>;
+  token: Scalars['String']['input'];
 };
 
 

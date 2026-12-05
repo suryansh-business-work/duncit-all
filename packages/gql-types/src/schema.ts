@@ -12814,6 +12814,7 @@ export type CreateFeatureFlagInput = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   key: Scalars['String']['input'];
   name: Scalars['String']['input'];
+  /** Key of the group flag to put this one under; omit or null for none. */
   parent_key?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -18480,12 +18481,14 @@ export type FeatureFlag = {
   __typename?: 'FeatureFlag';
   created_at?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
+  /** On right now: this flag's own switch AND its group's. */
   effective_enabled: Scalars['Boolean']['output'];
   enabled: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
   is_system: Scalars['Boolean']['output'];
   key: Scalars['String']['output'];
   name: Scalars['String']['output'];
+  /** The group flag this one sits under (its key); null for a group or a loose flag. */
   parent_key?: Maybe<Scalars['String']['output']>;
   updated_at?: Maybe<Scalars['String']['output']>;
 };
@@ -19808,6 +19811,158 @@ export type GoogleAnalyticsSiteInput = {
 export type GoogleAuthInput = {
   id_token: Scalars['String']['input'];
   portal_key?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type GoogleDriveFile = {
+  __typename?: 'GoogleDriveFile';
+  can_copy: Scalars['Boolean']['output'];
+  can_download: Scalars['Boolean']['output'];
+  /** What the Duncit service account may do with it. */
+  can_edit: Scalars['Boolean']['output'];
+  can_move: Scalars['Boolean']['output'];
+  can_rename: Scalars['Boolean']['output'];
+  can_share: Scalars['Boolean']['output'];
+  can_trash: Scalars['Boolean']['output'];
+  /** ISO 8601. */
+  created_at: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  /**
+   * A link that downloads the file for a few hours, no sign-in needed. Empty for
+   * a folder and for Google Docs, Sheets and Slides, which are opened at
+   * web_view_link instead.
+   */
+  download_url: Scalars['String']['output'];
+  /** Videos only; 0 while Drive is still measuring. */
+  duration_ms: Scalars['Int']['output'];
+  height: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  kind: GoogleDriveKind;
+  mime_type: Scalars['String']['output'];
+  /** ISO 8601. */
+  modified_at: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** Owner emails. */
+  owners: Array<Scalars['String']['output']>;
+  /** The folders it is in. */
+  parent_ids: Array<Scalars['String']['output']>;
+  shared: Scalars['Boolean']['output'];
+  /** The Shared Drive it is in; empty for My Drive files. */
+  shared_drive_id: Scalars['String']['output'];
+  size_bytes: Scalars['Float']['output'];
+  starred: Scalars['Boolean']['output'];
+  trashed: Scalars['Boolean']['output'];
+  /** Where a person opens it in Google Drive. */
+  web_view_link: Scalars['String']['output'];
+  width: Scalars['Int']['output'];
+};
+
+/** What a Drive file is. */
+export type GoogleDriveKind =
+  | 'AUDIO'
+  /** A Google Doc. */
+  | 'DOCUMENT'
+  | 'FOLDER'
+  | 'IMAGE'
+  /** Anything else. Cannot be searched for. */
+  | 'OTHER'
+  | 'PDF'
+  /** A Google Slides file. */
+  | 'PRESENTATION'
+  /** A Google Sheet. */
+  | 'SPREADSHEET'
+  | 'VIDEO';
+
+export type GoogleDrivePermission = {
+  __typename?: 'GoogleDrivePermission';
+  display_name: Scalars['String']['output'];
+  domain: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** OWNER, ORGANIZER, FILEORGANIZER, WRITER, COMMENTER or READER. */
+  role: Scalars['String']['output'];
+  /** USER, GROUP, DOMAIN or ANYONE. */
+  type: Scalars['String']['output'];
+};
+
+/** Every filter is optional and they all apply together. With none, the newest files come first. */
+export type GoogleDriveSearchInput = {
+  /** Only what is directly in this folder: a folder link or id. With nothing else, it lists the folder. */
+  folder?: InputMaybe<Scalars['String']['input']>;
+  /** true lists the trash instead (what can be restored). Default false. */
+  in_trash?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Only this kind; OTHER is refused. */
+  kind?: InputMaybe<GoogleDriveKind>;
+  /** Only files changed after this ISO 8601 date and time. */
+  modified_after?: InputMaybe<Scalars['String']['input']>;
+  /** Part of the name. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** 1 to 100; 50 when not given. */
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  /** next_page_token from the page before, for the next page. */
+  page_token?: InputMaybe<Scalars['String']['input']>;
+  /** Only this Shared Drive (its id from googleSharedDrives). */
+  shared_drive_id?: InputMaybe<Scalars['String']['input']>;
+  /** true for starred files only, false for the rest. */
+  starred?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Words in the name or inside the file. Results are then sorted by relevance. */
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type GoogleDriveSearchResult = {
+  __typename?: 'GoogleDriveSearchResult';
+  files: Array<GoogleDriveFile>;
+  /** True when Drive could not search everywhere this time; narrow the search. */
+  incomplete: Scalars['Boolean']['output'];
+  /** Pass it back as page_token for the next page; empty on the last page. */
+  next_page_token: Scalars['String']['output'];
+};
+
+export type GoogleDriveShareInput = {
+  /** For DOMAIN, such as duncit.com. */
+  domain?: InputMaybe<Scalars['String']['input']>;
+  /** For USER and GROUP. */
+  email?: InputMaybe<Scalars['String']['input']>;
+  /** A file or folder link, or its id. */
+  file: Scalars['String']['input'];
+  /** Words for that email. */
+  message?: InputMaybe<Scalars['String']['input']>;
+  /** Email the person about it (USER and GROUP only). Default true. */
+  notify?: InputMaybe<Scalars['Boolean']['input']>;
+  /** What they may do: view (READER), comment (COMMENTER) or edit (WRITER). */
+  role: GoogleDriveShareRole;
+  /** Who it is shared with. */
+  type: GoogleDriveShareType;
+};
+
+/** What they may do with it. */
+export type GoogleDriveShareRole =
+  | 'COMMENTER'
+  | 'READER'
+  | 'WRITER';
+
+/** Who a file is shared with. */
+export type GoogleDriveShareType =
+  /** Anyone with the link. Never as WRITER. */
+  | 'ANYONE'
+  /** Everyone signed in with an address on a domain. */
+  | 'DOMAIN'
+  /** A Google Group, by its email. */
+  | 'GROUP'
+  /** One person, by email. */
+  | 'USER';
+
+/** Whether the server can reach Google Drive, and the address files must be shared with. */
+export type GoogleDriveStatus = {
+  __typename?: 'GoogleDriveStatus';
+  configured: Scalars['Boolean']['output'];
+  /** Share a file or folder with this address: Viewer to read and download, Editor to rename, move, share or trash. */
+  service_account_email: Scalars['String']['output'];
+};
+
+export type GoogleSharedDrive = {
+  __typename?: 'GoogleSharedDrive';
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
 };
 
 export type GoogleSignupInput = {
@@ -21972,6 +22127,7 @@ export type ImportFeatureFlagInput = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   key: Scalars['String']['input'];
   name: Scalars['String']['input'];
+  /** Key of its group flag. Ignored for system flags, whose group is fixed. */
   parent_key?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -26706,6 +26862,11 @@ export type Mutation = {
   controlPodChallengeQuiz: PodChallenge;
   /** Copies the named GoDaddy-only records onto Cloudflare, DNS-only. Never writes GoDaddy. */
   copyDnsToCloudflare: DnsSyncResult;
+  /**
+   * A copy of a file (not a folder). Outside a Shared Drive, Google may refuse
+   * because the service account cannot own files.
+   */
+  copyGoogleDriveFile: GoogleDriveFile;
   /** Venue owner answers a host's offer with its own terms (accept / reject: approveVenueSlotRequest / declineVenueSlotRequest). round: the round read. */
   counterVenueOffer: VenueBookingOffer;
   /** Host answers the venue's counter with terms of their own; the venue answers next. */
@@ -26784,6 +26945,8 @@ export type Mutation = {
   createGiftCardDesign: GiftCardDesign;
   createGigCategory: GigCategory;
   createGigJob: GigJob;
+  /** A new folder inside parent. */
+  createGoogleDriveFolder: GoogleDriveFile;
   createHostLead: HostLead;
   /** Prepare a month's payroll from the pay in force, unpaid leave and reviewed targets. One run per month. */
   createHrPayrollRun: HrPayrollRun;
@@ -27729,6 +27892,8 @@ export type Mutation = {
   moderateProductContent: ModerationResult;
   /** Move CRM leads to another lead type (e.g. a host filed under venue leads becomes a host lead). Each lead keeps its id, contacts, status, owner, activity, call and email logs, reminders, audience lists, campaign messages, media and Ask AI threads; fields the target type has no place for are written into its notes, and its quality score is worked out again under the target type's model. Each lead moves in its own transaction, so one failure leaves the others moved. */
   moveCrmLeads: CrmLeadMoveResult;
+  /** Out of every folder it is in, into to_folder. */
+  moveGoogleDriveFile: GoogleDriveFile;
   /**
    * Move a case to a column and a place in it: directly after after_id, or
    * directly before before_id, or at the bottom when neither is given. Writes
@@ -28050,6 +28215,8 @@ export type Mutation = {
   /** Take the lead out of the sequence; what was sent stays on record. */
   removeEnrollment: Scalars['Boolean']['output'];
   removeExpenseRefund: Expense;
+  /** Takes one person's or link's access away. Never the owner's. */
+  removeGoogleDrivePermission: Scalars['Boolean']['output'];
   /** Withdraw a pay revision that has not started yet. */
   removeHrCompensation: Scalars['Boolean']['output'];
   removeHrHoliday: Scalars['Boolean']['output'];
@@ -28074,6 +28241,8 @@ export type Mutation = {
   /** Takes one step out. bridge connects what was before it to what was after. */
   removeWorkflowNode: Workflow;
   renameAskDuncitConversation: AskDuncitConversation;
+  /** A new name for a file or folder. */
+  renameGoogleDriveFile: GoogleDriveFile;
   /** Rename in place. Purging the CDN copy costs a purge credit, so it is opt-in. */
   renameMediaFile: MediaItem;
   renameMyRegion: Region;
@@ -28403,6 +28572,8 @@ export type Mutation = {
    * SUPER_ADMIN only, and audited.
    */
   restoreDbBackup: DbRestore;
+  /** Back out of the trash. */
+  restoreGoogleDriveFile: GoogleDriveFile;
   /** Give a current employee back the Employee console after it was removed elsewhere. */
   restoreHrEmployeeAccess: HrEmployee;
   restoreInventoryProduct: InventoryProduct;
@@ -29030,6 +29201,8 @@ export type Mutation = {
   setWorkflowStatus: Workflow;
   /** Email the signed contract, with the PDF attached. */
   shareContract: Scalars['Boolean']['output'];
+  /** Gives a person, a group, a domain or anyone with the link access to a file or folder. */
+  shareGoogleDriveFile: GoogleDrivePermission;
   /** Email the signed contract, with the PDF attached. */
   shareLegalDocument: Scalars['Boolean']['output'];
   /**
@@ -29482,6 +29655,8 @@ export type Mutation = {
   transitionPodChallenge: PodChallenge;
   /** Translates the captions (en or hi). The voice is not changed. */
   translateSimulatorSubtitles: SimulatorProject;
+  /** Into the Drive trash, where it can be restored for 30 days. */
+  trashGoogleDriveFile: GoogleDriveFile;
   /**
    * Start a build of one application on GitHub Actions. Tech/Super admin only.
    *
@@ -31339,6 +31514,13 @@ export type MutationCopyDnsToCloudflareArgs = {
 };
 
 
+export type MutationCopyGoogleDriveFileArgs = {
+  file: Scalars['String']['input'];
+  name?: InputMaybe<Scalars['String']['input']>;
+  to_folder?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationCounterVenueOfferArgs = {
   note?: InputMaybe<Scalars['String']['input']>;
   round?: InputMaybe<Scalars['Int']['input']>;
@@ -31616,6 +31798,12 @@ export type MutationCreateGigCategoryArgs = {
 
 export type MutationCreateGigJobArgs = {
   input: GigJobInput;
+};
+
+
+export type MutationCreateGoogleDriveFolderArgs = {
+  name: Scalars['String']['input'];
+  parent: Scalars['String']['input'];
 };
 
 
@@ -34043,6 +34231,12 @@ export type MutationMoveCrmLeadsArgs = {
 };
 
 
+export type MutationMoveGoogleDriveFileArgs = {
+  file: Scalars['String']['input'];
+  to_folder: Scalars['String']['input'];
+};
+
+
 export type MutationMoveManualCaseArgs = {
   after_id?: InputMaybe<Scalars['ID']['input']>;
   before_id?: InputMaybe<Scalars['ID']['input']>;
@@ -34776,6 +34970,12 @@ export type MutationRemoveExpenseRefundArgs = {
 };
 
 
+export type MutationRemoveGoogleDrivePermissionArgs = {
+  file: Scalars['String']['input'];
+  permission_id: Scalars['String']['input'];
+};
+
+
 export type MutationRemoveHrCompensationArgs = {
   id: Scalars['ID']['input'];
 };
@@ -34856,6 +35056,12 @@ export type MutationRemoveWorkflowNodeArgs = {
 export type MutationRenameAskDuncitConversationArgs = {
   id: Scalars['ID']['input'];
   title: Scalars['String']['input'];
+};
+
+
+export type MutationRenameGoogleDriveFileArgs = {
+  file: Scalars['String']['input'];
+  name: Scalars['String']['input'];
 };
 
 
@@ -35337,6 +35543,11 @@ export type MutationRestoreCmsVersionArgs = {
 
 export type MutationRestoreDbBackupArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRestoreGoogleDriveFileArgs = {
+  file: Scalars['String']['input'];
 };
 
 
@@ -36984,6 +37195,11 @@ export type MutationShareContractArgs = {
 };
 
 
+export type MutationShareGoogleDriveFileArgs = {
+  input: GoogleDriveShareInput;
+};
+
+
 export type MutationShareLegalDocumentArgs = {
   id: Scalars['ID']['input'];
   message?: InputMaybe<Scalars['String']['input']>;
@@ -38095,6 +38311,11 @@ export type MutationTransitionPodChallengeArgs = {
 export type MutationTranslateSimulatorSubtitlesArgs = {
   id: Scalars['ID']['input'];
   language: Scalars['String']['input'];
+};
+
+
+export type MutationTrashGoogleDriveFileArgs = {
+  file: Scalars['String']['input'];
 };
 
 
@@ -48010,8 +48231,10 @@ export type PublicClientConfig = {
 
 export type PublicFeatureFlag = {
   __typename?: 'PublicFeatureFlag';
+  /** The effective state: this flag's own switch AND its group's. */
   enabled: Scalars['Boolean']['output'];
   key: Scalars['String']['output'];
+  /** The group flag this one sits under; null for a group or a loose flag. */
   parent_key?: Maybe<Scalars['String']['output']>;
 };
 
@@ -49298,6 +49521,16 @@ export type Query = {
   googleAnalyticsSites: Array<GoogleAnalyticsSite>;
   /** The measurement id a website loads, or null when it has none or it is switched off. Public: every page of every website asks for it. */
   googleAnalyticsTag?: Maybe<Scalars['String']['output']>;
+  /** One file or folder. */
+  googleDriveFile: GoogleDriveFile;
+  /** Who a file or folder is shared with. */
+  googleDrivePermissions: Array<GoogleDrivePermission>;
+  /** Search, or list a folder, across everything shared with the Duncit Drive account. */
+  googleDriveSearch: GoogleDriveSearchResult;
+  /** Whether Drive is connected, and the address to share files with. */
+  googleDriveStatus: GoogleDriveStatus;
+  /** The Shared Drives the Duncit Drive account is a member of. */
+  googleSharedDrives: Array<GoogleSharedDrive>;
   graphqlMonitorErrors: Array<GraphqlErrorGroup>;
   /** Every field in the schema, used or not. */
   graphqlMonitorFields: Array<GraphqlFieldUsage>;
@@ -53991,6 +54224,21 @@ export type QueryGigJobsAdminTableArgs = {
 
 export type QueryGoogleAnalyticsTagArgs = {
   site: TrackedWebsite;
+};
+
+
+export type QueryGoogleDriveFileArgs = {
+  file: Scalars['String']['input'];
+};
+
+
+export type QueryGoogleDrivePermissionsArgs = {
+  file: Scalars['String']['input'];
+};
+
+
+export type QueryGoogleDriveSearchArgs = {
+  input?: InputMaybe<GoogleDriveSearchInput>;
 };
 
 
@@ -73328,6 +73576,7 @@ export type UpdateFeatureFlagInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
+  /** Key of the group flag to move this one under; null for none, omit to keep it. */
   parent_key?: InputMaybe<Scalars['String']['input']>;
 };
 

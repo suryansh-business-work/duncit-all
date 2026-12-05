@@ -1,6 +1,6 @@
 ---
 name: '@duncit/whatsapp-groups'
-summary: 'Run WhatsApp groups from a linked Duncit number (OpenWA): list them, create one, post into one, change who is in it and who runs it, its name, description and picture, its invite link, and read what was said lately. Also a club''s WhatsApp automation panel.'
+summary: 'Run WhatsApp groups from a linked Duncit number (OpenWA): list them, create one, post into one, change who is in it and who runs it, its name, description and picture, its invite link, and read what was said lately. Also a club''s WhatsApp automation panel, and the AiSensy wallet, tier and billed rates.'
 category: 'domain'
 zeroDeps: false
 coverageGate: true
@@ -16,6 +16,10 @@ exports:
   - 'CreateWhatsappGroupDialog'
   - 'useGroupActions'
   - 'ClubWhatsappPanel'
+  - 'AisensyWalletPanel'
+  - 'AisensyWalletCard'
+  - 'AisensyObservedRatesCard'
+  - 'AisensyObservedRatesTable'
 ---
 
 # @duncit/whatsapp-groups
@@ -35,3 +39,9 @@ The native CRM app has its own Tamagui screens over the same operations (CRM ›
 `<ClubWhatsappPanel clubId={id} />` is one club's WhatsApp automation: its groups (primary, batching window, minimum gap), which events are announced, the message templates, a live preview with a test post, what is waiting or held back, and the club's communication log. It is the Clubs console's WhatsApp tab, the partners' Club admin › club › WhatsApp page and mWeb's Club Studio › club › WhatsApp page (`/clubs/:clubId/whatsapp`). The server decides who may change what: a club admin tunes only groups a Duncit city admin already mapped to the club. Copy lives under `directory.clubs.whatsapp.*`.
 
 The settings and follower-update rules (schemas, bounds, converters) live in `@duncit/forms/schemas` (`makeClubWaSettingsSchema`, `makeClubWaFollowerMessageSchema`, `toClubWaSettingsForm`, …), shared with the native app's Club WhatsApp screen (`clubs/:clubId/whatsapp`); the panel re-exports them under its own short names.
+
+## AiSensy wallet
+
+`<AisensyWalletPanel />` is the AiSensy wallet WhatsApp messages are paid from and the number they go out on: the balance, status, quality, messaging tier, people a day, plan, renewal date and active users, with a Refresh that reads AiSensy again. Under it, a read-only card reads AiSensy's bills for the last 7, 30 or 90 days and shows what each kind of message was really billed at, beside the saved rate and the difference. It is Communications › WhatsApp › AiSensy › Dashboard. The parts are exported one by one too (`AisensyWalletCard`, `AisensyObservedRatesCard`, `AisensyObservedRatesTable`) so Marketing › Campaign Settings can show the same wallet and bills table beside its own Apply these rates (it still has its own copies until the Marketing portal depends on this package).
+
+It reads `whatsappRates`, `whatsappWallet(fresh)` and `whatsappObservedRates(days)` (documents exported as `AISENSY_*`). The server lets super admins, city admins, marketing managers and communications managers read them; the rates are changed only in Marketing › Campaign Settings. The three reads are Marketing's MCP tools (`marketing_whatsapp_wallet`, `marketing_whatsapp_observed_rates`, `marketing_whatsapp_rates`), lent to the Communications connector as well. Copy is Marketing's (`marketing.campaigns.whatsapp.wallet.*`, `.bills.*`), server first, with those branches bundled as the fallback so a console that does not ship Marketing's campaign bundle still reads it.

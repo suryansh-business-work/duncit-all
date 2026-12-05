@@ -16,6 +16,9 @@ vi.mock('@apollo/client/react', async (io) => ({
   },
 }));
 
+// The wallet panel is @duncit/whatsapp-groups' own, tested there; here only where it is mounted.
+vi.mock('@duncit/whatsapp-groups', () => ({ AisensyWalletPanel: () => <section data-testid="aisensy-wallet-panel" /> }));
+
 import WaDashboard from '../../src/pages/whatsapp-page/wa-dashboard';
 import SpendByCategory from '../../src/pages/whatsapp-page/wa-dashboard/SpendByCategory';
 import { categoryLabel } from '../../src/pages/whatsapp-page/helpers';
@@ -64,6 +67,12 @@ beforeEach(() => {
 });
 
 describe('WaDashboard', () => {
+  it('shows the AiSensy wallet, tier and billed rates above the window picker', () => {
+    renderWithProviders(<WaDashboard />);
+    // The wallet does not move with the window: it comes first, and the picker right after it.
+    expect(screen.getByTestId('aisensy-wallet-panel').nextElementSibling).toContainElement(screen.getByRole('combobox', { name: /Window/ }));
+  });
+
   it('shows spend and reach figures in the rate card currency', () => {
     renderWithProviders(<WaDashboard />);
     expect(screen.getByText('$940.50')).toBeInTheDocument();
@@ -141,5 +150,6 @@ describe('WaDashboard', () => {
     renderWithProviders(<WaDashboard />);
     expect(screen.getByText('Dashboard exploded')).toBeInTheDocument();
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('aisensy-wallet-panel')).not.toBeInTheDocument();
   });
 });

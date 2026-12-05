@@ -27,6 +27,8 @@ const REPO_ROOT = path.resolve(__dirname, '../../../../../..');
 const ENTITY_CONSOLES = 'packages/entity-consoles/src';
 // A club's WhatsApp panel (@duncit/whatsapp-groups): the Clubs console's tab and the partners' club admin page.
 const CLUB_WHATSAPP = 'packages/whatsapp-groups/src/club';
+/** The AiSensy wallet, tier and billed rates (@duncit/whatsapp-groups): the Communications console's AiSensy dashboard. */
+const AISENSY_WALLET = 'packages/whatsapp-groups/src/aisensy-wallet';
 // A club admin's hosts list and host page (@duncit/club-hosts): the partners' club admin pages, also on mWeb.
 const CLUB_HOSTS = 'packages/club-hosts/src';
 /** The model picker the AI, Intel and Tech consoles share, with its own query. */
@@ -103,7 +105,8 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'club-admins', sources: ['portals/club-admins/src', `${ENTITY_CONSOLES}/club-admins`, STUDIO_FLAGS], atLeast: 5 },
   { connector: 'agents', sources: ['portals/agents/src', AUTOMATION_BUILDER], atLeast: 30 },
   { connector: 'clubs', sources: ['portals/clubs/src', `${ENTITY_CONSOLES}/clubs`, CLUB_WHATSAPP], atLeast: 6 },
-  { connector: 'communications', sources: ['portals/communications/src', 'packages/whatsapp-groups/src/queries.ts'], atLeast: 30 },
+  // Its AiSensy dashboard mounts the wallet panel Marketing shares (@duncit/whatsapp-groups).
+  { connector: 'communications', sources: ['portals/communications/src', 'packages/whatsapp-groups/src/queries.ts', AISENSY_WALLET], atLeast: 30 },
   // The Duncit CRM app is the same console on a phone, so its operations count too.
   { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src'], atLeast: 150, chrome: APP_CHROME },
   { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
@@ -328,6 +331,27 @@ describe('an operation lent to a connector', () => {
     // The rest of the AI console stays closed to an Intel user.
     const models = graphqlTools.get('QUERY:openAiModelCatalog');
     expect(models && refusalFor(models, viewer(['INTEL_USER']))).toBe('NO_PORTAL_ACCESS');
+  });
+
+  it('gives Communications the AiSensy wallet, tier and billed rates as reads, still Marketing’s tools, and never the rate changes', () => {
+    const viewer = (roles: string[]) => ({
+      user: { id: '64b7f0c2a1e4c9d3f0a1b2c9', email: 'someone@duncit.test', roles },
+      scopes: READ_WRITE,
+      settings: settings(),
+    });
+    const reads = ['QUERY:whatsappWallet', 'QUERY:whatsappObservedRates', 'QUERY:whatsappRates'].map((key) => graphqlTools.get(key));
+    expect(
+      reads.map((tool) => tool && { name: tool.name, category: tool.category, alsoOn: tool.alsoOn, on: ['marketing', 'communications', 'finance'].map((connector) => isListedOn(tool, connector)) })
+    ).toEqual([
+      { name: 'marketing_whatsapp_wallet', category: 'marketing', alsoOn: ['communications'], on: [true, true, false] },
+      { name: 'marketing_whatsapp_observed_rates', category: 'marketing', alsoOn: ['communications'], on: [true, true, false] },
+      { name: 'marketing_whatsapp_rates', category: 'marketing', alsoOn: ['communications'], on: [true, true, false] },
+    ]);
+    expect(reads.map((tool) => tool && refusalFor(tool, viewer(['COMMUNICATIONS_MANAGER'])))).toEqual([null, null, null]);
+    expect(reads.map((tool) => tool && refusalFor(tool, viewer(['LOYALTY_MANAGER'])))).toEqual(['NO_PORTAL_ACCESS', 'NO_PORTAL_ACCESS', 'NO_PORTAL_ACCESS']);
+    // Changing what messages cost stays on Marketing's connector.
+    const writes = ['MUTATION:updateWhatsappRates', 'MUTATION:applyObservedWhatsappRates'].map((key) => graphqlTools.get(key));
+    expect(writes.map((tool) => tool && isListedOn(tool, 'communications'))).toEqual([false, false]);
   });
 });
 

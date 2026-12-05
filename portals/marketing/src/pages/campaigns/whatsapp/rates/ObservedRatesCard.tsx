@@ -11,7 +11,7 @@ import { parseApiError } from '@duncit/utils';
 import { useMoney } from '../cost/useMoney';
 import { APPLY_OBSERVED_WHATSAPP_RATES, WHATSAPP_OBSERVED_RATES, WHATSAPP_RATES, type WhatsappObservedRate, type WhatsappRates } from '../queries';
 import { categoryLabel } from '../whatsapp-copy';
-import ObservedRatesTable from './ObservedRatesTable';
+import { AisensyObservedRatesTable } from '@duncit/whatsapp-groups';
 import { WINDOWS, windowLabel, type Days } from './rates-copy';
 
 interface Props {
@@ -84,7 +84,7 @@ export default function ObservedRatesCard({ rates, readOnly }: Readonly<Props>) 
         {bills.loading && <LinearProgress aria-label={t('marketing.campaigns.whatsapp.bills.reading')} />}
         {answered && bills.error && <Alert severity="error">{parseApiError(bills.error, t('marketing.campaigns.whatsapp.bills.failed'))}</Alert>}
         {applying.error && <Alert severity="error">{parseApiError(applying.error, t('marketing.campaigns.whatsapp.rates.saveFailed'))}</Alert>}
-        {answered && !bills.error && <ObservedRatesTable rows={rows} rates={rates} />}
+        {answered && !bills.error && <AisensyObservedRatesTable rows={rows} rates={rates} />}
       </Stack>
     </SectionCard>
   );

@@ -169,9 +169,14 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'communications',
-    // Picks a Marketing audience list, and the AI MJML writer.
+    // Picks a Marketing audience list, and the AI MJML writer. WhatsApp › AiSensy's dashboard shows
+    // Marketing's AiSensy wallet, its number's tier and the per-message rates AiSensy billed (@duncit/whatsapp-groups);
+    // reads only, the rates are still changed from Marketing.
     new Set([
       'QUERY:audienceLists',
+      'QUERY:whatsappObservedRates',
+      'QUERY:whatsappRates',
+      'QUERY:whatsappWallet',
       'MUTATION:aiCreateOrUpdateMjml',
     ]),
   ],

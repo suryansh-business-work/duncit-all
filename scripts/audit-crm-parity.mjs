@@ -29,8 +29,11 @@ const WEB = [
 const APP = ['app/crm-app/src'];
 
 const SKIP = new Set(['node_modules', 'generated', '__tests__', 'dist']);
-/** Folders inside a WEB entry that are not CRM's: the club WhatsApp panel belongs to the Clubs console and partners. */
-const SKIP_PATHS = new Set(['packages/whatsapp-groups/src/club']);
+/**
+ * Folders inside a WEB entry that are not CRM's: the club WhatsApp panel belongs to the Clubs console and partners,
+ * the AiSensy wallet panel to Communications and Marketing.
+ */
+const SKIP_PATHS = new Set(['packages/whatsapp-groups/src/club', 'packages/whatsapp-groups/src/aisensy-wallet']);
 
 function sources(dir) {
   return readdirSync(path.join(ROOT, dir)).flatMap((name) => {

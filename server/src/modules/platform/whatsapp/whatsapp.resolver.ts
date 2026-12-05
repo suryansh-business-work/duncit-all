@@ -1,10 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { LOGS_READER, requireAuth, requireRole } from '@middleware/rbac';
-import {
-  createCampaign,
-  createTemplate,
-  deleteTemplate,
-} from '@modules/platform/aisensy/aisensy.project';
+import { deleteTemplate } from '@modules/platform/aisensy/aisensy.project';
+import { createCampaignOnce, createTemplateOnce } from '@modules/platform/aisensy/aisensy.createGuard';
 import { whatsappAdminService } from './whatsapp.admin';
 import { userWhatsappLog } from './whatsapp.userLog';
 import type { WaDefaultKind } from './whatsapp.media';
@@ -130,10 +127,11 @@ export const waAutomationResolvers = {
 
     // AiSensy is the system of record for templates and campaigns — these write
     // straight through and store nothing locally, which is why there is no
-    // "draft" collection and no sync job to drift.
+    // "draft" collection and no sync job to drift. The `Once` wrappers refuse a
+    // name AiSensy already has or another request is creating (aisensy.createGuard).
     createAisensyTemplate: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       requireRole(ctx, TEMPLATE_WRITERS);
-      return createTemplate({
+      return createTemplateOnce({
         name: args.input.name,
         category: args.input.category,
         language: args.input.language,
@@ -146,7 +144,7 @@ export const waAutomationResolvers = {
     },
     createAisensyCampaign: (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       requireRole(ctx, TEMPLATE_WRITERS);
-      return createCampaign(args.input.template_name, args.input.campaign_name);
+      return createCampaignOnce(args.input.template_name, args.input.campaign_name);
     },
     deleteAisensyTemplate: (_p: unknown, args: { template_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_ROLES);

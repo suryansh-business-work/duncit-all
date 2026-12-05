@@ -78,3 +78,38 @@ Newest first. `page` starts at 1; `page_size` is 1 to 100 (default 25).
 Filters: `from` / `to` (ISO 8601, inclusive), `operation` + `ok` (API log),
 `event` + `result` (webhook log), and `search`, an exact id (message, campaign
 or template).
+
+## No duplicates (templates and campaigns)
+
+AiSensy keeps no lock of its own and will hold two templates or two campaigns
+under one name. Every create therefore goes through `aisensy.createGuard.ts`
+(`createTemplateOnce` / `createCampaignOnce`), never straight to
+`createTemplate` / `createCampaign`. Callers: the `createAisensyTemplate` and
+`createAisensyCampaign` mutations (and so their MCP tools), the Automation
+board's `provisionWhatsappScenario`, and the send that creates a missing
+campaign on its first use (`whatsapp.service.ts`).
+
+1. **Claim** the name in `aisensy_create_claims` (`AisensyCreateClaimModel`),
+   unique on `kind` + normalized name. Of two concurrent creates only one
+   insert succeeds. A PENDING claim is a 5-minute lease (`CLAIM_LEASE_MS`), so
+   a request that crashed frees the name by itself; a TTL index on
+   `expires_at` deletes old rows.
+2. **Check** AiSensy's own list while holding the claim. Names are compared
+   after trimming, folding case and collapsing spaces. A template name is
+   refused whatever its language.
+3. **Create**, then mark the claim DONE for 10 minutes (`REPLAY_MS`). Any
+   failure releases the claim so the next attempt can go ahead.
+
+| Code | When |
+| --- | --- |
+| `DUPLICATE_AISENSY_TEMPLATE` / `DUPLICATE_AISENSY_CAMPAIGN` | AiSensy already lists the name, or a different create took it moments ago. `extensions.existing` names the item (`kind`, `name`, `status`, `template_name`). |
+| `AISENSY_CREATE_IN_PROGRESS` | Another request holds the name right now. |
+
+The same create sent twice (same name after normalizing, same body) within the
+replay window gets the first result back instead of an error: a double-click,
+a retried request or an agent calling twice is not an error. The MCP confirm
+prompts on these tools are unchanged.
+
+The check is only as complete as `listTemplates` / `listCampaigns` in
+`aisensy.project.ts`: if that list stops short, a name past its end is not seen.
+The claim still stops concurrent duplicates made through this server.

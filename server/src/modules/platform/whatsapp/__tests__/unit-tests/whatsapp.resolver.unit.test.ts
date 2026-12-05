@@ -2,7 +2,8 @@ import { waAutomationResolvers } from '../../whatsapp.resolver';
 import { whatsappAdminService } from '../../whatsapp.admin';
 import { whatsappPreferenceService } from '../../whatsapp.preference.service';
 import { whatsappPreferenceLog } from '../../whatsapp.preference.log';
-import { createCampaign, createTemplate, deleteTemplate } from '@modules/platform/aisensy/aisensy.project';
+import { deleteTemplate } from '@modules/platform/aisensy/aisensy.project';
+import { createCampaignOnce as createCampaign, createTemplateOnce as createTemplate } from '@modules/platform/aisensy/aisensy.createGuard';
 import { LOGS_READER } from '@middleware/rbac';
 import { makeContext } from '@test/harness';
 
@@ -19,7 +20,10 @@ jest.mock('../../whatsapp.preference.log', () => ({
   whatsappPreferenceLog: { table: jest.fn(), detail: jest.fn() },
 }));
 jest.mock('@modules/platform/aisensy/aisensy.project', () => ({
-  createCampaign: jest.fn(), createTemplate: jest.fn(), deleteTemplate: jest.fn(),
+  deleteTemplate: jest.fn(),
+}));
+jest.mock('@modules/platform/aisensy/aisensy.createGuard', () => ({
+  createCampaignOnce: jest.fn(), createTemplateOnce: jest.fn(),
 }));
 
 const admin = whatsappAdminService as unknown as Record<string, jest.Mock>;

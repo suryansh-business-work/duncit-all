@@ -2,8 +2,6 @@ import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { logs } from '@observability/log';
 import {
-  createCampaign,
-  createTemplate,
   isProjectApiConfigured,
   listCampaigns,
   listTemplates,
@@ -11,6 +9,7 @@ import {
   type AisensyCampaign,
   type AisensyTemplate,
 } from '@modules/platform/aisensy/aisensy.project';
+import { createCampaignOnce, createTemplateOnce } from '@modules/platform/aisensy/aisensy.createGuard';
 import { WA_EVENTS, isRequiredWaCategory } from './whatsapp.events';
 import { WA_TEMPLATE_DRAFTS } from './whatsapp.drafts';
 import { linkButtonFields } from './whatsapp.button';
@@ -348,7 +347,7 @@ export const whatsappAdminService = {
     }
     const template = live.templates.get(event.campaign);
     if (!template) {
-      const submitted = await createTemplate({
+      const submitted = await createTemplateOnce({
         name: event.campaign,
         category: draft.category,
         language: draft.language,
@@ -371,7 +370,7 @@ export const whatsappAdminService = {
         { extensions: { code: 'BAD_REQUEST' } }
       );
     }
-    const bound = await createCampaign(template.name, event.campaign);
+    const bound = await createCampaignOnce(template.name, event.campaign);
     logs.server.info('whatsapp', 'provision', {
       event_key: eventKey,
       campaign: bound.name,

@@ -1886,6 +1886,8 @@ copies are numbered the five-step way by the server, and resume the same way.
 | `categoriesForSuper` | `(categories, superCount, superId) => categories` | The picked super's tiles, or all of them when there is nothing to narrow. |
 | `categoryTileName` / `categoryTileGroup` | `(category) => string` | A tile's name (most specific level) and the level above it. |
 | `categoryIconLookup` | `(icons) => (category) => string` | A tile's admin icon: its own level's, else its parent category's, else `''`. |
+| `categoryIconOwner` | `(icons) => (category) => string` | Which level's id that icon belongs to (own, else parent, else `''`), so the tile's dark-mode / on-accent icon is read from the same level. |
+| `POD_TITLE_MIN` / `POD_TITLE_MAX` / `POD_DESCRIPTION_MIN` | `number` | A pod title's length limits and the shortest description, trimmed. Both apps' schemas and their always-visible counters read them. |
 | `moneyExtrasFilled` / `detailsExtrasFilled` | `(values) => boolean` | Whether a step's folded More options opens on arrival (an extra is already set). |
 | `MONEY_EXTRA_FIELDS` / `DETAILS_EXTRA_FIELDS` + `anyFieldFailed` | `(errors, fields) => boolean` | Holds a More options open while one of its fields has a validation error. |
 

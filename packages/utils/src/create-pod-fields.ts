@@ -3,6 +3,13 @@
  * the What step's category tiles, and when a step's folded "More options" opens.
  */
 
+/** A pod title's length, in characters after trimming. Both apps' schemas and
+ * their always-visible counters read these, so a limit is changed in one place. */
+export const POD_TITLE_MIN = 3;
+export const POD_TITLE_MAX = 120;
+/** The fewest characters a pod description may have. */
+export const POD_DESCRIPTION_MIN = 10;
+
 /** One of the host's onboarded categories, as the Create Pod options query returns it. */
 export interface CreatePodCategorySource {
   super_category_id?: string | null;
@@ -149,6 +156,19 @@ export function categoryIconLookup(icons: readonly CreatePodCategoryIconSource[]
   const byId = new Map(icons.map((entry) => [entry.id, entry.icon ?? '']));
   return (category: Readonly<CreatePodCategorySource>): string =>
     byId.get(category.sub_category_id ?? '') || byId.get(category.category_id ?? '') || '';
+}
+
+/** Which level's icon a tile draws — its own, else its parent category's, else
+ * '' — so its dark-mode or on-accent icon is read from that same level and a
+ * sub's own light icon is never swapped for its parent's dark one. */
+export function categoryIconOwner(icons: readonly CreatePodCategoryIconSource[]) {
+  const drawn = new Set(icons.filter((entry) => Boolean(entry.icon)).map((entry) => entry.id));
+  return (category: Readonly<CreatePodCategorySource>): string => {
+    const sub = category.sub_category_id ?? '';
+    if (sub && drawn.has(sub)) return sub;
+    const parent = category.category_id ?? '';
+    return parent && drawn.has(parent) ? parent : '';
+  };
 }
 
 /** Money's folded extras — Smart Incentive, payment terms, place charges, products. */

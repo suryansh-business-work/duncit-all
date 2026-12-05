@@ -2535,6 +2535,23 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       flowDetailsTitle: 'Details',
       flowDetailsSubtitle: 'Tell people what the pod is about.',
       nextTo: 'Next: {step}',
+      // The step track: a finished step is a button back to itself.
+      stepGoBack: 'Go back to {step}',
+      // A blocked Next: the line above the footer's buttons, counting down as
+      // each detail is fixed, and its button to the first one.
+      stepBlocked: {
+        one: '1 detail needs your attention',
+        other: '{count} details need your attention',
+      },
+      stepBlockedShow: 'Show me',
+      // Why Create Pod is greyed out on the last step.
+      publishBlocked: "Your ticket price doesn't cover the costs yet.",
+      // Pod mode cards: one line under each choice.
+      modePhysicalHint: 'Meet at a partner venue',
+      modeVirtualHint: 'Meet online with a link',
+      // Title and description: characters used of the limit, always shown.
+      charCount: '{count}/{max}',
+      descriptionMinHint: 'At least {min} characters',
       categoryFor: 'Who the pod is for',
       ticketTitle: 'Ticket',
       moreOptions: 'More options',

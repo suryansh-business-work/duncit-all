@@ -11,6 +11,7 @@ import {
   categoriesForGroup,
   categoriesForSuper,
   categoryIconLookup,
+  categoryIconOwner,
   categoryTileGroup,
   categoryTileName,
   createPodCatalogRows,
@@ -61,6 +62,23 @@ describe('category tiles', () => {
     expect(iconOf(grooming)).toBe('https://cdn/grooming.png');
     expect(iconOf(ball)).toBe('');
     expect(iconOf(bare)).toBe('');
+  });
+
+  it('names the level whose icon the tile draws, so its dark icon comes from that same level', () => {
+    const ownerOf = categoryIconOwner([
+      { id: 'bad', icon: 'https://cdn/badminton.png' },
+      { id: 'sports', icon: 'https://cdn/sports.png' },
+      { id: 'groom', icon: 'https://cdn/grooming.png' },
+      { id: 'dog', icon: null },
+      { id: 'ball', icon: '' },
+    ]);
+    // Its own icon wins over the parent's, even though the parent has one too.
+    expect(ownerOf(badminton)).toBe('bad');
+    // A sub with no icon of its own draws (and so darkens) its parent's.
+    expect(ownerOf(grooming)).toBe('groom');
+    // A category-level grant with a blank icon, and a row with no ids, draw none.
+    expect(ownerOf(ball)).toBe('');
+    expect(ownerOf(bare)).toBe('');
   });
 });
 

@@ -15,7 +15,8 @@ export default defineConfig({
     // take seconds.
     testTimeout: 30_000,
     hookTimeout: 30_000,
-    include: ['__tests__/unit-tests/**/*.{test,spec}.{ts,tsx}'],
+    // Form validation specs sit beside their form (the .form.cy.tsx contract), as in Admin and AI.
+    include: ['__tests__/unit-tests/**/*.{test,spec}.{ts,tsx}', 'src/**/*.form.cy.{ts,tsx}'],
     exclude: ['node_modules/**', 'dist/**'],
     coverage: {
       provider: 'v8',

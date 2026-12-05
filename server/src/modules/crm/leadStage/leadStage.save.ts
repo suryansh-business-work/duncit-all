@@ -1,6 +1,7 @@
 import { Types, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { withTransaction } from '@utils/mongoTransaction';
+import { inSequence } from '@utils/in-sequence';
 import type { CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
 import { LEAD_MODELS } from '@modules/crm/crm/leadModels';
 import { LeadStageModel } from './leadStage.model';
@@ -33,10 +34,9 @@ function assertValid(stages: StageDraft[]): CleanStage[] {
   return stages.map(cleanStage);
 }
 
-/** Renamed stages carry their leads to the new name; removed stages with leads need a `reassign` target. */
-function planMoves(current: PublicStage[], next: CleanStage[], counts: Map<string, number>, reassign: LeadMove[]): LeadMove[] {
+/** Kept stages whose name changed carry their leads to the new name. */
+function renameMoves(current: PublicStage[], next: CleanStage[]): LeadMove[] {
   const byId = new Map(current.map((s) => [s.id, s]));
-  const nextKeys = new Map(next.map((s) => [stageKey(s.name), s.name]));
   const moves: LeadMove[] = [];
   for (const stage of next) {
     if (!stage.id) continue;
@@ -44,18 +44,30 @@ function planMoves(current: PublicStage[], next: CleanStage[], counts: Map<strin
     if (!before) throw leadStageService.stageError(`Stage ${stage.id} is not one of this lead type’s stages; reload and try again.`, 'UNKNOWN_STAGE_ID');
     if (before.name !== stage.name) moves.push({ from: before.name, to: stage.name });
   }
+  return moves;
+}
+
+/**
+ * Where a removed stage's leads go: a new stage with the same name, else the
+ * `reassign` target. `undefined` means nobody said, so the save is refused.
+ */
+function removedTarget(removed: PublicStage, nextKeys: Map<string, string>, reassign: LeadMove[]): string | undefined {
+  const sameName = nextKeys.get(stageKey(removed.name));
+  if (sameName) return sameName;
+  const target = reassign.find((r) => stageKey(r.from) === stageKey(removed.name));
+  return target ? nextKeys.get(stageKey(target.to)) : undefined;
+}
+
+/** Renamed stages carry their leads to the new name; removed stages with leads need a `reassign` target. */
+function planMoves(current: PublicStage[], next: CleanStage[], counts: Map<string, number>, reassign: LeadMove[]): LeadMove[] {
+  const nextKeys = new Map(next.map((s) => [stageKey(s.name), s.name]));
+  const moves = renameMoves(current, next);
   const kept = new Set(next.map((s) => s.id).filter(Boolean));
   const missing: string[] = [];
   for (const removed of current.filter((s) => !kept.has(s.id))) {
     const count = counts.get(removed.name) ?? 0;
-    const sameName = nextKeys.get(stageKey(removed.name));
     if (!count) continue;
-    if (sameName) {
-      if (sameName !== removed.name) moves.push({ from: removed.name, to: sameName });
-      continue;
-    }
-    const target = reassign.find((r) => stageKey(r.from) === stageKey(removed.name));
-    const to = target ? nextKeys.get(stageKey(target.to)) : undefined;
+    const to = removedTarget(removed, nextKeys, reassign);
     if (to) moves.push({ from: removed.name, to });
     else missing.push(`${removed.name} (${count})`);
   }
@@ -74,13 +86,16 @@ async function writeStages(entityType: CrmLeadEntityType, current: PublicStage[]
   const kept = new Set(next.map((s) => s.id).filter((id): id is string => Boolean(id)));
   const removedIds = current.filter((s) => !kept.has(s.id)).map((s) => new Types.ObjectId(s.id));
   if (removedIds.length) await LeadStageModel.deleteMany({ _id: { $in: removedIds } }, { session });
-  for (const id of kept) await LeadStageModel.updateOne({ _id: id }, { $set: { name_key: `~${id}` } }, { session });
-  for (const [index, stage] of next.entries()) {
+  // One write at a time: they share the transaction's session, and the parking must land before the renames.
+  await inSequence([...kept], async (id) => {
+    await LeadStageModel.updateOne({ _id: id }, { $set: { name_key: `~${id}` } }, { session });
+  });
+  await inSequence(next, async (stage, index) => {
     const { id, ...fields } = stage;
     const values = { ...fields, entity_type: entityType, name_key: stageKey(stage.name), sort_order: index };
     if (id) await LeadStageModel.updateOne({ _id: id }, { $set: values }, { session });
     else await LeadStageModel.create([values], { session });
-  }
+  });
 }
 
 /**
@@ -97,11 +112,10 @@ async function moveLeads(entityType: CrmLeadEntityType, moves: LeadMove[]): Prom
   if (total > MAX_LEADS_MOVED) {
     throw leadStageService.stageError(`This save would move ${total} leads; at most ${MAX_LEADS_MOVED} can move at once.`, 'TOO_MANY_LEADS');
   }
-  for (const { move, ids } of targets) {
-    for (const { _id } of ids) {
-      await model.updateOne({ _id, lead_status: move.from }, { $set: { lead_status: move.to } });
-    }
-  }
+  const writes = targets.flatMap(({ move, ids }) => ids.map(({ _id }) => ({ _id, move })));
+  await inSequence(writes, async ({ _id, move }) => {
+    await model.updateOne({ _id, lead_status: move.from }, { $set: { lead_status: move.to } });
+  });
   return total;
 }
 

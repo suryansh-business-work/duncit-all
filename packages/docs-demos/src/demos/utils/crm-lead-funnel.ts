@@ -47,7 +47,10 @@ export const crmLeadFunnelDemos: PackageDemo[] = [
           const percent = crmFunnelPercent(step.reached / Math.max(above.reached, 1));
           return `${step.width}% wide · ${step.reached} reached · ${crmFunnelT('crmFunnel.funnel.step.conversion', { vars: { percent: percent ?? 0 } })}`;
         }),
-        Halves: crmFunnelPhaseGroups(steps).map((group) => `${crmFunnelT(`crmFunnel.phase.${group.phase}`)}: steps ${group.from + 1}–${group.to + 1}`),
+        Halves: crmFunnelPhaseGroups(steps).map((group) => {
+          const phase = crmFunnelT(`crmFunnel.phase.${group.phase}`);
+          return `${phase}: steps ${group.from + 1}–${group.to + 1}`;
+        }),
       };
     },
   }),
@@ -64,7 +67,10 @@ export const crmLeadFunnelDemos: PackageDemo[] = [
       if (mock.add.trim()) draft = crmInsertOpenStage(draft, { ...crmBlankStage(), name: mock.add.trim() });
       if (mock.remove.trim()) draft = draft.filter((s) => s.name !== mock.remove.trim());
       return {
-        Stages: draft.map((s) => `${s.name} (${crmFunnelT(`crmFunnel.outcome.${s.outcome}`)})`),
+        Stages: draft.map((s) => {
+          const outcome = crmFunnelT(`crmFunnel.outcome.${s.outcome}`);
+          return `${s.name} (${outcome})`;
+        }),
         'Needs a new stage': crmStagesNeedingReassign(saved, draft).map((s) => `${s.name}: ${crmFunnelT('crmFunnel.common.leads', { count: s.lead_count })}`),
       };
     },

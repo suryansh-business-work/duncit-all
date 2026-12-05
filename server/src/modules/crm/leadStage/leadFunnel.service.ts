@@ -1,6 +1,7 @@
 import { fromZonedTime } from 'date-fns-tz';
 import { getAppTimeZone } from '@utils/app-time';
 import { escapeRegexLiteral } from '@utils/vet-regex';
+import { inSequence } from '@utils/in-sequence';
 import { CRM_LEAD_ENTITY_TYPES, type CrmLeadEntityType } from '@modules/crm/crm/crm.constants';
 import { LEAD_MODELS } from '@modules/crm/crm/leadModels';
 import { TableChangeLogModel } from '@modules/platform/tableChangeLog/tableChangeLog.model';
@@ -72,14 +73,15 @@ export function leadFilter(input: FunnelInput): Record<string, unknown> {
 }
 
 async function historyOf(collection: string, ids: string[]): Promise<FunnelTransition[]> {
-  const out: FunnelTransition[] = [];
-  for (let i = 0; i < ids.length; i += HISTORY_CHUNK) {
-    const rows = await TableChangeLogModel.find({ collection_name: collection, doc_id: { $in: ids.slice(i, i + HISTORY_CHUNK) }, field: 'lead_status', action: 'UPDATE' })
+  const chunks: string[][] = [];
+  for (let i = 0; i < ids.length; i += HISTORY_CHUNK) chunks.push(ids.slice(i, i + HISTORY_CHUNK));
+  // One chunk at a time, as before: a 50,000-lead funnel is a few hundred reads, not a burst of them.
+  const pages = await inSequence(chunks, async (chunk) =>
+    await TableChangeLogModel.find({ collection_name: collection, doc_id: { $in: chunk }, field: 'lead_status', action: 'UPDATE' })
       .select('doc_id old_value new_value created_at')
-      .lean<{ doc_id: string; old_value: string; new_value: string; created_at: Date }[]>();
-    for (const r of rows) out.push({ lead_id: r.doc_id, from: r.old_value, to: r.new_value, at: r.created_at });
-  }
-  return out;
+      .lean<{ doc_id: string; old_value: string; new_value: string; created_at: Date }[]>(),
+  );
+  return pages.flat().map((r) => ({ lead_id: r.doc_id, from: r.old_value, to: r.new_value, at: r.created_at }));
 }
 
 async function typeFunnel(entityType: CrmLeadEntityType, filter: Record<string, unknown>, now: Date) {

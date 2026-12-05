@@ -120,7 +120,7 @@ function listIssues(stages: StageDraft[]): StageIssue[] {
 
 /** Every problem with a stage list, in list order; empty when it can be saved. */
 export function validateStages(stages: StageDraft[]): StageIssue[] {
-  return [...listIssues(stages), ...stages.flatMap(fieldIssues)];
+  return [...listIssues(stages), ...stages.flatMap((stage, index) => fieldIssues(stage, index))];
 }
 
 /** Won is always a 100% chance and Lost 0%; an open stage without one counts as 0. */

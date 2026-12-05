@@ -67,7 +67,7 @@ export function crmFunnelPhaseGroups(steps: readonly Pick<CrmFunnelStepLike, 'ph
   const groups: CrmFunnelPhaseGroup[] = [];
   steps.forEach((step, i) => {
     const last = groups.at(-1);
-    if (last && last.phase === step.phase) last.to = i;
+    if (last?.phase === step.phase) last.to = i;
     else groups.push({ phase: step.phase, from: i, to: i });
   });
   return groups;

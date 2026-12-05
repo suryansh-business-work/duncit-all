@@ -38,7 +38,7 @@ export default function FunnelBody({ funnel, loading, error, input, allTypes, on
         </Alert>
       ) : null}
       {!funnel && loading ? <FunnelSkeleton /> : null}
-      {funnel && funnel.totals.leads === 0 ? (
+      {funnel?.totals.leads === 0 ? (
         <EmptyState icon={<FilterAltIcon />} title={t('crmFunnel.funnel.empty')} body={t('crmFunnel.funnel.emptyHint')} data-testid="funnel-empty" />
       ) : null}
       {funnel && funnel.totals.leads > 0 ? <FunnelContent funnel={funnel} input={input} allTypes={allTypes} /> : null}

@@ -38,8 +38,9 @@ export const LEAD_FUNNEL_PROMPTS: readonly McpPrompt[] = [
     render: (args) => {
       const type = promptValue(args.lead_type) ?? 'the lead type I name (ask me which one)';
       const goal = promptValue(args.goal);
+      const goalPart = goal ? `, so that: "${goal}"` : '';
       return lines(
-        `Redesign the CRM lead stages of ${type}${goal ? `, so that: "${goal}"` : ''}.`,
+        `Redesign the CRM lead stages of ${type}${goalPart}.`,
         '1. Read crm_crm_lead_stages and show me the current list with each stage’s lead_count.',
         `2. Call crm_suggest_crm_lead_stages with ${META_REASON}${goal ? ' and the goal' : ''}, and show me the old and new list side by side with its reason.`,
         '3. For every current stage the new list drops that still has leads, ask me which new stage its leads move to.',

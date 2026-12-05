@@ -143,7 +143,9 @@ function addLost(pass: Pass, lead: FunnelLead, facts: LeadFacts): void {
 
 function addWon(pass: Pass, lead: FunnelLead, history: FunnelTransition[]): void {
   pass.totals.won += 1;
-  const winAt = history.filter((t) => t.to === lead.status).at(-1)?.at;
+  // The last time the lead reached its won stage (ES2022 has no findLast).
+  let winAt: Date | undefined;
+  for (const t of history) if (t.to === lead.status) winAt = t.at;
   if (!winAt) return;
   pass.totals.winDays += winAt.getTime() - lead.created_at.getTime();
   pass.totals.win_samples += 1;
@@ -152,7 +154,8 @@ function addWon(pass: Pass, lead: FunnelLead, history: FunnelTransition[]): void
 function addOpen(pass: Pass, row: Row, facts: LeadFacts): void {
   pass.totals.open += 1;
   pass.totals.expected += row.probability / 100;
-  const enteredAt = facts.stints[facts.stints.length - 1].from;
+  const [current] = facts.stints.slice(-1);
+  const enteredAt = current.from;
   if (row.target_days && pass.now.getTime() - enteredAt.getTime() > row.target_days * DAY_MS) {
     row.stale += 1;
     pass.totals.stale += 1;

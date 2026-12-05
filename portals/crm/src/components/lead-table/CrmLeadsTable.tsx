@@ -8,7 +8,8 @@ import {
   type CrmLeadRowBase,
   type LeadFilterOption,
 } from './leadColumns';
-import { duplicateRowStyle, withDuplicateMark, type DuplicateFlagged } from './duplicateRow';
+import { withDuplicateMark, type DuplicateFlagged } from './duplicateRow';
+import { lowQualityRowStyle } from './lowQualityRow';
 import { useTranslation } from '@duncit/shell';
 import { STAFF_FILTER_LIMIT, useCrmStaffSearch } from '../../hooks/useCrmStaffSearch';
 import type { NearbyLeads } from '../../hooks/useNearbyLeads';
@@ -42,7 +43,7 @@ const getLeadRowId = (row: CrmLeadRowBase) => row.id;
 const FOLLOW_UP_FIRST = { field: 'next_follow_up_date', dir: 'asc' } as const;
 const NEAREST_FIRST = { field: 'distance_km', dir: 'asc' } as const;
 
-/** Shared server-driven table for every lead kind; a duplicate lead's row is red. */
+/** Shared server-driven table for every lead kind; a lead scoring below 50 has a red row, a duplicate a chip. */
 export default function CrmLeadsTable<T extends LeadRow>({
   entity,
   fetchRows,
@@ -76,7 +77,7 @@ export default function CrmLeadsTable<T extends LeadRow>({
     const matched = MATCHED_USER_ENTITIES.has(entity) ? buildMatchedUserColumns<T>({ platformText, formatDateTime, t }) : [];
     return withDuplicateMark([...lead, ...quality, ...matched, ...base.slice(1)], t);
   }, [entity, statusOptions, priorityOptions, superCategoryOptions, assigneeOptions, onEdit, onDelete, t, nearbyOn, platformText, formatDateTime]);
-  const getRowStyle = useMemo(() => duplicateRowStyle(theme), [theme]);
+  const getRowStyle = useMemo(() => lowQualityRowStyle(theme), [theme]);
 
   return (
     <DuncitTable<T>

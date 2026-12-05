@@ -6,6 +6,7 @@ import { CrmAppLeadSearchDocument } from '@/graphql/leads';
 import { CrmAppContactEmailStatusesDocument } from '@/graphql/leadTabs';
 import { gqlRequest } from '@/services/graphql.client';
 import { pressHeaderRight, renderWithTheme } from '@/test-utils';
+import { crmTheme } from '../../../tamagui.config';
 import { LeadListScreen } from '../leads/LeadListScreen';
 import { LeadsScreen } from '../leads/LeadsScreen';
 
@@ -291,6 +292,39 @@ describe('LeadListScreen', () => {
     expect(screen.queryByTestId('lead-duplicate-chip')).toBeNull();
     expect(screen.getByText('Not scored yet')).toBeOnTheScreen();
     expect(screen.getByText('Not on Duncit')).toBeOnTheScreen();
+  });
+
+  it('paints a card red only when its quality score is below 50 — never for a missing phone', async () => {
+    const card = (id: string, name: string, extra: Record<string, unknown>) => ({
+      ...ROW,
+      id,
+      name,
+      is_duplicate: false,
+      ...extra,
+    });
+    const rows = [
+      card('v1', 'Low Arena', { quality: { ...ROW.quality, score: 49.5 } }),
+      card('v2', 'Fifty Arena', { quality: { ...ROW.quality, score: 50 } }),
+      card('v3', 'Quiet Arena', { contacts: [] }),
+      card('v4', 'New Arena', { quality: null }),
+      card('v5', 'Copy Arena', { is_duplicate: true }),
+    ];
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppVenueLeadsTableDocument,
+          () => ({ venueLeadsTable: { total: rows.length, unplaced: null, rows } }),
+        ],
+      ]),
+    );
+    renderWithTheme(<LeadListScreen />);
+    expect(await screen.findByText('Low Arena', {}, WAIT)).toBeOnTheScreen();
+    const red = { backgroundColor: crmTheme('light').dangerSoft };
+    expect(screen.getByTestId('lead-list-row-v1')).toHaveStyle(red);
+    for (const id of ['v2', 'v3', 'v4', 'v5'])
+      expect(screen.getByTestId(`lead-list-row-${id}`)).not.toHaveStyle(red);
+    // A duplicate is still marked, in words.
+    expect(screen.getByTestId('lead-duplicate-chip')).toHaveTextContent('Duplicate');
   });
 });
 

@@ -100,17 +100,31 @@ describe('CrmLeadsTable (venue)', () => {
     expect(await screen.findByText(/No venue leads yet/i)).toBeTruthy();
   });
 
-  it('paints a duplicate lead’s row red and marks it "Duplicate", leaving unique rows plain', async () => {
-    const duplicate = { ...venueLead, id: 'v2', venue_name: 'Copy Hall', is_duplicate: true } as VenueLead;
+  it('paints a row red only when its quality score is below 50 — never for a missing phone', async () => {
+    const quality = (score: number) => ({ quality: { score } }) as Partial<VenueLead>;
+    const low = { ...venueLead, id: 'v2', venue_name: 'Low Hall', ...quality(49) } as VenueLead;
+    const edge = { ...venueLead, id: 'v3', venue_name: 'Fifty Hall', ...quality(50) } as VenueLead;
+    const noPhone = { ...venueLead, id: 'v4', venue_name: 'Quiet Hall', contacts: [], ...quality(72) } as VenueLead;
+    const unscored = { ...venueLead, id: 'v5', venue_name: 'New Hall', quality: null } as VenueLead;
+    renderLeadTable('venue', makeFetch([low, edge, noPhone, unscored]));
+
+    const rowOf = (name: string) => screen.getByText(name).closest('.ag-row') as HTMLElement;
+    await screen.findByText('Low Hall');
+    expect(rowOf('Low Hall').style.backgroundColor).not.toBe('');
+    expect(rowOf('Fifty Hall').style.backgroundColor).toBe('');
+    expect(rowOf('Quiet Hall').style.backgroundColor).toBe('');
+    expect(rowOf('New Hall').style.backgroundColor).toBe('');
+  });
+
+  it('marks a duplicate lead "Duplicate" in words without painting its row', async () => {
+    const duplicate = { ...venueLead, id: 'v2', venue_name: 'Copy Hall', is_duplicate: true, quality: { score: 80 } } as VenueLead;
     const unique = { ...venueLead, is_duplicate: false } as VenueLead;
     renderLeadTable('venue', makeFetch([duplicate, unique]));
 
     const copyRow = (await screen.findByText('Copy Hall')).closest('.ag-row') as HTMLElement;
     const plainRow = screen.getByText('Grand Hall').closest('.ag-row') as HTMLElement;
 
-    expect(copyRow.style.backgroundColor).not.toBe('');
-    expect(plainRow.style.backgroundColor).toBe('');
-    // Colour is never the only cue: the row says it in words too.
+    expect(copyRow.style.backgroundColor).toBe('');
     expect(screen.getAllByTestId('lead-duplicate-chip')).toHaveLength(1);
     expect(copyRow).toHaveTextContent('Duplicate');
     expect(plainRow).not.toHaveTextContent('Duplicate');

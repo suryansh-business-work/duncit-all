@@ -517,6 +517,7 @@ export {
   type LeadQualityFailure,
   type LeadQualityIssueLike,
 } from './lead-quality-issues';
+export { LOW_QUALITY_SCORE, isLowQualityLead } from './lead-quality-row';
 // CRM › Settings › Dynamic Fields (CRM portal + Duncit CRM app).
 export {
   DYNAMIC_FIELD_APPLIES,

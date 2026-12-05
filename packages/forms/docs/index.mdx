@@ -1488,6 +1488,17 @@ rules issue to its form field and copy key and reads a refused save (`leadQualit
 Select) in the portal's order of messages; `deriveDynamicFieldName`, `toDynamicFieldInput` and
 `moveDynamicFieldRow` (the app's up / down reorder) build what is saved.
 
+`lead-quality-row`: `isLowQualityLead(score)` is true when a scored lead is below `LOW_QUALITY_SCORE`
+(50). The portal's lead tables paint that row red and the CRM app paints that card red; a missing
+phone or a missing score never does.
+
+```ts
+import { isLowQualityLead } from '@duncit/forms/schemas';
+isLowQualityLead(42); // true  → red row
+isLowQualityLead(50); // false
+isLowQualityLead(null); // false (not scored yet)
+```
+
 ### Media names — `media-name`
 
 `makeMediaNameSchema(t)` with `MEDIA_NAME_MAX`: the name given to an uploaded image or file on a CRM

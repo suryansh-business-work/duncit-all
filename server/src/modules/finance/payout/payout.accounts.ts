@@ -3,6 +3,7 @@ import { Types } from 'mongoose';
 import { HostModel } from '@modules/venues/host/host.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
+import { UserVerificationModel } from '@modules/access/verification/verification.model';
 import { normalizeBankAccountInput, type BankPayoutMethod } from '@modules/finance/finance/bankAccount';
 import type { AccountSource } from './payout.model';
 
@@ -11,7 +12,9 @@ import type { AccountSource } from './payout.model';
  *
  * An account counts as verified when it sits on a record Duncit approved — an
  * approved host, venue or e-commerce brand — because approval is where the
- * details were checked. A withdrawal request or a Send Money form never makes
+ * details were checked — or when the person's own BANK_ACCOUNT verification is
+ * approved: the bank confirmed it with Razorpay's ₹1 check, under the person's
+ * name or with an admin's say-so when the name differed. A withdrawal request or a Send Money form never makes
  * an account verified by being typed into it.
  *
  * Money only ever goes to one of these, or to an account Finance explicitly
@@ -57,12 +60,13 @@ export function toVerifiedAccount(
 export async function verifiedAccountsFor(userId: string): Promise<VerifiedAccount[]> {
   if (!Types.ObjectId.isValid(userId)) return [];
   const id = new Types.ObjectId(userId);
-  const [hosts, venues, brands] = await Promise.all([
+  const [hosts, venues, brands, own] = await Promise.all([
     HostModel.find({ user_id: id, status: 'APPROVED' }).select('full_name bank_account').lean(),
     VenueModel.find({ owner_user_id: id, status: 'APPROVED' }).select('venue_name bank_account').lean(),
     EcommBrandModel.find({ owner_user_id: id, status: 'APPROVED' })
       .select('brand_name account_holder_name account_number ifsc_code upi_id')
       .lean(),
+    UserVerificationModel.findOne({ user_id: id, type: 'BANK_ACCOUNT', status: 'APPROVED' }).select('bank').lean(),
   ]);
   return [
     ...hosts.map((h) => toVerifiedAccount('HOST', h._id, h.full_name ?? '', h.bank_account)),
@@ -78,6 +82,7 @@ export async function verifiedAccountsFor(userId: string): Promise<VerifiedAccou
         upi_id: b.upi_id,
       })
     ),
+    own ? toVerifiedAccount('USER', own._id, own.bank?.account_holder_name ?? '', own.bank) : null,
   ].filter((account): account is VerifiedAccount => account !== null);
 }
 

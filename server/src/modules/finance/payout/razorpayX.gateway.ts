@@ -193,6 +193,74 @@ export async function fetchPayout(payoutId: string): Promise<RazorpayPayoutSumma
   return summaryOf(await call(`/payouts/${encodeURIComponent(payoutId)}`, { method: 'GET' }));
 }
 
+// --- Fund account validation (the ₹1 bank check) ------------------------------
+
+/** A fund account validation as this system reads it. */
+export interface FundAccountValidationSummary {
+  id: string;
+  /** created | completed | failed */
+  status: string;
+  /** active | invalid — set once the bank has answered. */
+  account_status: string;
+  /** The account holder's name as the bank or UPI app holds it. */
+  registered_name: string;
+  failure_reason: string;
+}
+
+/** Razorpay's validation entity, read defensively — a field may be missing or null. Pure. */
+export function validationSummaryOf(json: Record<string, unknown>): FundAccountValidationSummary {
+  const results = (json.results ?? {}) as Record<string, unknown>;
+  const details = (json.status_details ?? {}) as Record<string, unknown>;
+  return {
+    id: text(json.id),
+    status: text(json.status),
+    account_status: text(results.account_status),
+    registered_name: text(results.registered_name),
+    failure_reason: text(details.description ?? json.failure_reason),
+  };
+}
+
+/** Amount Razorpay deposits to prove a bank account — ₹1, in paise. */
+export const VALIDATION_AMOUNT_PAISE = 100;
+
+/**
+ * Ask Razorpay to validate a fund account. A bank account is proven by
+ * depositing ₹1 into it; a UPI address is resolved by the UPI network. Both
+ * answer with the holder's registered name, usually within seconds, through the
+ * `fund_account.validation.*` webhook or {@link fetchFundAccountValidation}.
+ */
+export async function createFundAccountValidation(args: {
+  fundAccountId: string;
+  reference: string;
+  idempotencyKey: string;
+}): Promise<FundAccountValidationSummary> {
+  const accountNumber = await payoutAccountNumber();
+  if (!accountNumber) {
+    throw new GraphQLError('Bank verification is not set up. Add the RazorpayX account number in the Tech portal.', {
+      extensions: { code: 'BAD_REQUEST' },
+    });
+  }
+  const json = await call('/fund_accounts/validations', {
+    method: 'POST',
+    idempotencyKey: args.idempotencyKey,
+    body: {
+      account_number: accountNumber,
+      fund_account: { id: args.fundAccountId },
+      amount: VALIDATION_AMOUNT_PAISE,
+      currency: 'INR',
+      notes: { reference: args.reference.slice(0, 40) },
+    },
+  });
+  const summary = validationSummaryOf(json);
+  if (!summary.id) throw new GraphQLError('RazorpayX did not return a validation id.', { extensions: { code: 'BAD_GATEWAY' } });
+  return summary;
+}
+
+/** The validation as Razorpay reports it now — the path for a missed webhook. */
+export async function fetchFundAccountValidation(validationId: string): Promise<FundAccountValidationSummary> {
+  return validationSummaryOf(await call(`/fund_accounts/validations/${encodeURIComponent(validationId)}`, { method: 'GET' }));
+}
+
 // --- Webhook verification ----------------------------------------------------
 
 /**

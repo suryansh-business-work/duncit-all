@@ -110,7 +110,11 @@ const CHALLENGE_PLAY = [
 const OWN_ACCOUNT = [
   'cancelMyAccountDeletionRequest',
   'submitAccountDeletionRequest',
+  'submitAadhaarVerification',
   'submitAddressVerification',
+  'submitBankVerification',
+  'refreshBankVerification',
+  'submitPanVerification',
   'submitVerification',
   'requestPortalAccess',
   'redeemGiftCard',

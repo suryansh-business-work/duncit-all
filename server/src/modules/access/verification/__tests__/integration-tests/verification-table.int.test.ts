@@ -24,11 +24,18 @@ describe('verificationService.tableForUser (userVerificationsTable) integration'
       pincode: '110001',
     });
 
-    // Plain envelope in the catalog order (IDENTITY, ADDRESS, EMAIL).
+    // Plain envelope in the catalog order — every type, the KYC ones too.
     const all = await verificationService.tableForUser(userId);
-    expect(all.total).toBe(3);
-    expect(all.rows.map((r) => r.type)).toEqual(['IDENTITY', 'ADDRESS', 'EMAIL']);
-    expect(all.rows.map((r) => r.status)).toEqual(['PENDING', 'PENDING', 'VERIFIED_BY_APP']);
+    expect(all.total).toBe(6);
+    expect(all.rows.map((r) => r.type)).toEqual(['IDENTITY', 'ADDRESS', 'EMAIL', 'AADHAAR', 'PAN', 'BANK_ACCOUNT']);
+    expect(all.rows.map((r) => r.status)).toEqual([
+      'PENDING',
+      'PENDING',
+      'VERIFIED_BY_APP',
+      'NOT_SUBMITTED',
+      'NOT_SUBMITTED',
+      'NOT_SUBMITTED',
+    ]);
     expect(all.page).toBe(1);
     expect(all.page_size).toBe(25);
 
@@ -54,12 +61,12 @@ describe('verificationService.tableForUser (userVerificationsTable) integration'
       sort_by: 'type',
       sort_dir: 'asc',
     });
-    expect(sorted.rows.map((r) => r.type)).toEqual(['ADDRESS', 'EMAIL', 'IDENTITY']);
+    expect(sorted.rows.map((r) => r.type)).toEqual(['AADHAAR', 'ADDRESS', 'BANK_ACCOUNT', 'EMAIL', 'IDENTITY', 'PAN']);
 
     // Paging keeps total and reports the clamped page/page_size back.
     const page2 = await verificationService.tableForUser(userId, { page: 2, page_size: 1 });
     expect(page2.rows.map((r) => r.type)).toEqual(['ADDRESS']);
-    expect(page2.total).toBe(3);
+    expect(page2.total).toBe(6);
     expect(page2.page).toBe(2);
     expect(page2.page_size).toBe(1);
 

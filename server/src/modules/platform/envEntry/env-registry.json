@@ -128,6 +128,16 @@
         "APPLE_WALLET",
         "GOOGLE_WALLET"
       ]
+    },
+    {
+      "key": "KYC",
+      "label": "KYC verification",
+      "description": "PAN and Aadhaar checks by an outside vendor",
+      "categories": [
+        "SANDBOX_KYC",
+        "CASHFREE_KYC",
+        "SUREPASS_KYC"
+      ]
     }
   ],
   "categories": {
@@ -3322,6 +3332,165 @@
           },
           "usedIn": [
             "server/src/modules/platform/signoz/signoz.client.ts"
+          ]
+        }
+      ]
+    },
+    "SANDBOX_KYC": {
+      "label": "Sandbox.co.in KYC",
+      "description": "PAN check and Aadhaar OTP e-KYC when Sandbox is the active verification vendor (Onboarding > Verification > Settings)",
+      "docUrl": "https://developer.sandbox.co.in/",
+      "usedIn": [
+        "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+      ],
+      "fields": [
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "hint": "Sandbox console → Settings → API Keys (key_test_… or key_live_…)",
+          "secret": true,
+          "envKey": "KYC_SANDBOX_API_KEY",
+          "description": "Identifies Duncit to Sandbox; sent with every PAN and Aadhaar call and to obtain the access token.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        },
+        {
+          "name": "api_secret",
+          "label": "API Secret",
+          "hint": "Shown once beside the API key in the Sandbox console",
+          "secret": true,
+          "envKey": "KYC_SANDBOX_API_SECRET",
+          "description": "Exchanged with the API key for the 24-hour access token every Sandbox KYC call carries.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        },
+        {
+          "name": "test_mode",
+          "label": "Test mode — free test calls only",
+          "bool": true,
+          "envKey": "KYC_SANDBOX_TEST_MODE",
+          "hint": "On: every call goes to Sandbox's test environment (https://test-api.sandbox.co.in) with test keys, so nothing is charged and no real person is checked. Off: production (https://api.sandbox.co.in).",
+          "description": "Sends every Sandbox KYC call to its free test environment, so nothing is charged while the integration is tried.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        }
+      ]
+    },
+    "CASHFREE_KYC": {
+      "label": "Cashfree Secure ID KYC",
+      "description": "PAN check (PAN Lite: name and date of birth match) when Cashfree is the active verification vendor. Cashfree has discontinued Aadhaar OTP, so Aadhaar stays a manual review with it.",
+      "docUrl": "https://www.cashfree.com/docs/secure-id/kyc-stack/verify-pan",
+      "usedIn": [
+        "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+      ],
+      "fields": [
+        {
+          "name": "client_id",
+          "label": "Client ID (x-client-id)",
+          "hint": "Merchant Dashboard → Developers → API Keys (Payouts / Secure ID keys, not Payment Gateway)",
+          "envKey": "KYC_CASHFREE_CLIENT_ID",
+          "description": "Identifies Duncit on every Cashfree verification call.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        },
+        {
+          "name": "client_secret",
+          "label": "Client Secret (x-client-secret)",
+          "hint": "Shown beside the client ID; the server IP must be whitelisted in Cashfree",
+          "secret": true,
+          "envKey": "KYC_CASHFREE_CLIENT_SECRET",
+          "description": "Authenticates every Cashfree verification call.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        },
+        {
+          "name": "test_mode",
+          "label": "Test mode — free test calls only",
+          "bool": true,
+          "envKey": "KYC_CASHFREE_TEST_MODE",
+          "hint": "On: every call goes to Cashfree's test environment (https://sandbox.cashfree.com/verification) with test keys, so nothing is charged and no real person is checked. Off: production (https://api.cashfree.com/verification).",
+          "description": "Sends every Cashfree KYC call to its free test environment, so nothing is charged while the integration is tried.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        }
+      ]
+    },
+    "SUREPASS_KYC": {
+      "label": "Surepass KYC",
+      "description": "PAN check and Aadhaar OTP e-KYC when Surepass is the active verification vendor",
+      "docUrl": "https://surepass.io/get-api-key/",
+      "usedIn": [
+        "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+      ],
+      "fields": [
+        {
+          "name": "api_token",
+          "label": "API Token",
+          "hint": "Surepass console → API token (sent as Bearer)",
+          "secret": true,
+          "envKey": "KYC_SUREPASS_API_TOKEN",
+          "description": "Authenticates every Surepass PAN and Aadhaar call.",
+          "validation": {
+            "type": "text",
+            "required": true
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        },
+        {
+          "name": "test_mode",
+          "label": "Test mode — free test calls only",
+          "bool": true,
+          "envKey": "KYC_SUREPASS_TEST_MODE",
+          "hint": "On: every call goes to Surepass's test environment (https://sandbox.surepass.io) with test keys, so nothing is charged and no real person is checked. Off: production (https://kyc-api.surepass.io).",
+          "description": "Sends every Surepass KYC call to its free test environment, so nothing is charged while the integration is tried.",
+          "validation": {
+            "type": "bool"
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        },
+        {
+          "name": "api_url",
+          "label": "API URL (optional)",
+          "hint": "Leave blank for the standard address. Fill only if Surepass gives your account another host; it must be https.",
+          "envKey": "KYC_SUREPASS_API_URL",
+          "description": "Overrides the Surepass host when the account is served from another address.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
           ]
         }
       ]

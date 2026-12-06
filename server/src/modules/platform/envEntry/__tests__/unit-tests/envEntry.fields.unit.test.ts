@@ -121,6 +121,10 @@ describe('the env registry (env-registry.json)', () => {
       GOOGLE_WALLET: ['issuer_id', 'service_account_json'],
       // Vobiz authenticates with two headers: the Auth ID alone or the token alone proves nothing.
       VOBIZ: ['auth_id', 'auth_token'],
+      // Sandbox KYC signs in with the API key AND the secret to get its access token.
+      SANDBOX_KYC: ['api_key', 'api_secret'],
+      // Cashfree Secure ID sends the client ID and secret as a pair on every call.
+      CASHFREE_KYC: ['client_id', 'client_secret'],
     };
     for (const category of ENV_CATEGORIES) {
       const required = CATEGORY_FIELDS[category].filter((f) => f.validation.required).map((f) => f.name);

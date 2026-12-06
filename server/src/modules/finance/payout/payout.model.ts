@@ -148,8 +148,9 @@ export type SendMoneyCategory = (typeof SEND_MONEY_CATEGORIES)[number];
 /**
  * Whose verified record the destination account came from, or CUSTOM when Finance
  * typed the account in for this one transfer (and confirmed they checked it).
+ * USER is the person's own account, verified by account verification's ₹1 check.
  */
-export const ACCOUNT_SOURCES = ['HOST', 'VENUE', 'ECOMM_BRAND', 'CUSTOM'] as const;
+export const ACCOUNT_SOURCES = ['HOST', 'VENUE', 'ECOMM_BRAND', 'USER', 'CUSTOM'] as const;
 export type AccountSource = (typeof ACCOUNT_SOURCES)[number];
 
 export interface ISendMoneyTransfer extends Document {

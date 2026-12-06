@@ -64,6 +64,9 @@ export const envEntryTypeDefs = gql`
     GOOGLE_ANALYTICS
     VOBIZ
     SIGNOZ
+    SANDBOX_KYC
+    CASHFREE_KYC
+    SUREPASS_KYC
   }
 
   type EnvConfigPair {

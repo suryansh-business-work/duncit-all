@@ -1,5 +1,10 @@
 const settle = jest.fn();
 const secrets = jest.fn();
+const applyValidation = jest.fn();
+
+jest.mock('@modules/access/verification/verification.bank', () => ({
+  applyValidation: (...a: unknown[]) => applyValidation(...a),
+}));
 
 jest.mock('../../payout.settle', () => ({
   ...jest.requireActual('../../payout.settle'),
@@ -35,6 +40,44 @@ const post = (body: unknown, opts: { signature?: string; eventId?: string; raw?:
 beforeEach(() => {
   secrets.mockResolvedValue([SECRET]);
   settle.mockResolvedValue('APPLIED');
+  applyValidation.mockResolvedValue('APPLIED');
+});
+
+describe('POST /webhooks/razorpay-payouts — ₹1 bank check answers', () => {
+  const answer = {
+    event: 'fund_account.validation.completed',
+    payload: {
+      'fund_account.validation': {
+        entity: { id: 'fav_1', status: 'completed', results: { account_status: 'active', registered_name: 'ASHA RAO' } },
+      },
+    },
+  };
+
+  it('hands a signed answer to account verification and settles no payout', async () => {
+    const res = await post(answer);
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true, applied: true });
+    expect(applyValidation).toHaveBeenCalledWith({
+      id: 'fav_1',
+      status: 'completed',
+      account_status: 'active',
+      registered_name: 'ASHA RAO',
+      failure_reason: '',
+    });
+    expect(settle).not.toHaveBeenCalled();
+  });
+
+  it('answers a redelivered answer 200 without applying it again', async () => {
+    applyValidation.mockResolvedValue('IGNORED');
+    const res = await post(answer);
+    expect(res.body).toEqual({ ok: true, applied: false });
+  });
+
+  it('refuses an unsigned answer — nobody may approve a bank account by posting to us', async () => {
+    const res = await post(answer, { signature: sign('{}', 'wrong') });
+    expect(res.status).toBe(400);
+    expect(applyValidation).not.toHaveBeenCalled();
+  });
 });
 
 describe('subjectOfReference', () => {

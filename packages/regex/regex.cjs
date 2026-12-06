@@ -108,6 +108,37 @@ const HSN_CODE = /^\d{4,8}$/;
  */
 const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 
+/** Aadhaar — 12 digits, first 2–9. See regex.mjs; isAadhaar adds the Verhoeff checksum. */
+const AADHAAR = /^[2-9]\d{11}$/;
+const VERHOEFF_D = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+const VERHOEFF_P = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+const verhoeffValid = (digits) => {
+  let c = 0;
+  const reversed = [...digits].reverse();
+  for (let i = 0; i < reversed.length; i++) c = VERHOEFF_D[c][VERHOEFF_P[i % 8][Number(reversed[i])]];
+  return c === 0;
+};
+
 /** Indian PAN — 5 letters, 4 digits, 1 letter. See regex.mjs. */
 const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
 
@@ -277,6 +308,7 @@ module.exports = {
   HSN_CODE,
   GSTIN,
   PAN,
+  AADHAAR,
   UAN,
   FSSAI_NUMBER,
   YOUTUBE_URL,
@@ -331,6 +363,7 @@ module.exports = {
   isBankAccountNumber: (v) => BANK_ACCOUNT_NUMBER.test(v),
   isGstin: (v) => GSTIN.test(v),
   isPan: (v) => PAN.test(v),
+  isAadhaar: (v) => AADHAAR.test(v) && verhoeffValid(v),
   isUan: (v) => UAN.test(v),
   isFssaiNumber: (v) => FSSAI_NUMBER.test(v),
   isYoutubeUrl: (v) => YOUTUBE_URL.test(v),

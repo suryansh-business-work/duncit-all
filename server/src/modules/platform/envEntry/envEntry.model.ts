@@ -63,6 +63,10 @@ export const ENV_CATEGORIES = [
   'VOBIZ',
   // Self-hosted SigNoz: the SigNoz MCP tools (logs_signoz_*) read warnings and errors with its API key.
   'SIGNOZ',
+  // Outside KYC vendors for PAN and Aadhaar checks; Onboarding > Verification > Settings picks at most one.
+  'SANDBOX_KYC',
+  'CASHFREE_KYC',
+  'SUREPASS_KYC',
 ] as const;
 export type EnvCategory = (typeof ENV_CATEGORIES)[number];
 

@@ -9,6 +9,13 @@ export type Scalars = {
   Float: { input: number; output: number; }
 };
 
+/** An Aadhaar OTP was sent to the mobile number linked with the Aadhaar. */
+export type AadhaarOtpRequest = {
+  __typename?: 'AadhaarOtpRequest';
+  aadhaar_last4: Scalars['String']['output'];
+  expires_in_seconds: Scalars['Int']['output'];
+};
+
 export type AccountDeletionCronFrequency =
   | 'DAILY'
   | 'WEEKLY';
@@ -5734,10 +5741,26 @@ export type BankChangeRequestInput = {
   proof_url: Scalars['String']['input'];
 };
 
+/** Where the ₹1 bank check stands: IN_PROGRESS (waiting for the bank), MATCHED (confirmed, name matched — approved), MISMATCH (confirmed under another name — an admin decides), FAILED (the bank could not confirm the account). */
+export type BankCheckState =
+  | 'FAILED'
+  | 'IN_PROGRESS'
+  | 'MATCHED'
+  | 'MISMATCH';
+
 export type BankPayoutMethod =
   | 'IMPS'
   | 'NEFT'
   | 'UPI';
+
+/** A bank account (IMPS / NEFT: holder, number, IFSC) or a UPI ID (holder, UPI ID) to verify with Razorpay's ₹1 check. */
+export type BankVerificationInput = {
+  account_holder_name: Scalars['String']['input'];
+  account_number?: InputMaybe<Scalars['String']['input']>;
+  ifsc_code?: InputMaybe<Scalars['String']['input']>;
+  payout_method: WithdrawalMethod;
+  upi_id?: InputMaybe<Scalars['String']['input']>;
+};
 
 /**
  * What a venue's or a host's pod banners are made from. A kit nobody has saved
@@ -18382,6 +18405,7 @@ export type EnvCategory =
   | 'APPLE_SIGNIN'
   | 'APPLE_WALLET'
   | 'APP_STORE_CONNECT'
+  | 'CASHFREE_KYC'
   | 'CLOUDFLARE'
   | 'EMAIL'
   | 'GEMINI'
@@ -18404,6 +18428,7 @@ export type EnvCategory =
   | 'PIXABAY'
   | 'RAZORPAY'
   | 'REMOTION'
+  | 'SANDBOX_KYC'
   | 'SERPER'
   | 'SERVAM'
   | 'SHIPROCKET'
@@ -18416,6 +18441,7 @@ export type EnvCategory =
   | 'SOCIAL_X'
   | 'SOCIAL_YOUTUBE'
   | 'SONARQUBE'
+  | 'SUREPASS_KYC'
   | 'TRUECALLER'
   | 'TURN'
   | 'TWILIO'
@@ -24155,6 +24181,29 @@ export type JoinSource =
   | 'PAID'
   | 'REFERRAL';
 
+/** An outside KYC vendor for PAN and Aadhaar checks. */
+export type KycVendor =
+  | 'CASHFREE'
+  | 'SANDBOX'
+  | 'SUREPASS';
+
+/** The verification vendor setting: one vendor, or NONE for a manual review of every PAN and Aadhaar. */
+export type KycVendorMode =
+  | 'CASHFREE'
+  | 'NONE'
+  | 'SANDBOX'
+  | 'SUREPASS';
+
+/** One vendor as the Settings page shows it: are its keys set in Tech > Environment. Never a key's value. */
+export type KycVendorStatus = {
+  __typename?: 'KycVendorStatus';
+  /** False for a vendor without an Aadhaar OTP flow (Cashfree): Aadhaar stays a manual review while it is active. */
+  aadhaar_otp: Scalars['Boolean']['output'];
+  configured: Scalars['Boolean']['output'];
+  test_mode: Scalars['Boolean']['output'];
+  vendor: KycVendor;
+};
+
 /**
  * The backdrop behind each of the four full-page sections of a city's launch
  * waitlist page: the top (live count), Host, Venue Partner and Club Admin. A
@@ -24244,6 +24293,14 @@ export type LeadSurveySource =
   | 'APP'
   | 'LINK'
   | 'MANUAL';
+
+/** A CRM lead's Verification tab: the matched Duncit account's verifications, masked. user_id is null when no account matches the lead's contacts. */
+export type LeadVerifications = {
+  __typename?: 'LeadVerifications';
+  full_name?: Maybe<Scalars['String']['output']>;
+  user_id?: Maybe<Scalars['ID']['output']>;
+  verifications: Array<Verification>;
+};
 
 /** One points ledger row joined to its user and pod, for Admin > Leaderboard. */
 export type LeaderboardAdminPoint = {
@@ -29527,6 +29584,8 @@ export type Mutation = {
   redeemPodReferral: PodMember;
   /** Look up everybody in a saved list again, now. Changes no account and no lead. */
   refreshAudienceContacts: AudienceContactMap;
+  /** Ask Razorpay for the answer to the signed-in user's ₹1 check still in progress. */
+  refreshBankVerification: Verification;
   /** Read a Vobiz call's cost again from its call record (it is read automatically after each call). Returns the updated log. */
   refreshCrmCallCost?: Maybe<CommunicationLog>;
   /** Pull the latest courier tracking for an order now. */
@@ -29733,6 +29792,8 @@ export type Mutation = {
   reportUnitTestWorkspaces: Scalars['Int']['output'];
   /** A STAGING scenario of the steps leading to the session's last error, expecting it not to happen. */
   reproduceClickstreamError: ClickstreamSimulatorScenario;
+  /** Send an Aadhaar OTP to the mobile number linked with this Aadhaar (only when myVerificationOptions.aadhaar_otp). Only the last four digits are kept. */
+  requestAadhaarOtp: AadhaarOtpRequest;
   /**
    * Auth-required: email a confirmation code before asking to be deleted.
    *
@@ -30073,7 +30134,7 @@ export type Mutation = {
   /** A person's privacy review. Nothing is published from a recording without one. */
   reviewSimulatorRecording: SimulatorRecording;
   reviewSocialComment: SocialComment;
-  /** Approve or reject a user's IDENTITY/ADDRESS verification — admin only. */
+  /** Approve or reject a user's verification under review — admin only. A BANK_ACCOUNT is reviewed only when its bank-held name did not match. */
   reviewVerification: Verification;
   /** @deprecated Use decideWithdrawal: it approves, partially approves or rejects, and pays through Razorpay. */
   reviewWithdrawal: WalletWithdrawal;
@@ -30861,6 +30922,8 @@ export type Mutation = {
   storeUpdateSubscription: StoreSubscription;
   storeVerifyCodOtp: Scalars['Boolean']['output'];
   storeVerifyPayment: StorePlaceOrderResult;
+  /** Submit an Aadhaar card for review — moves AADHAAR to PENDING. The number is checked (shape and checksum) and only its last four digits are kept. */
+  submitAadhaarVerification: Verification;
   /**
    * Ask for the account to be removed.
    *
@@ -30886,6 +30949,8 @@ export type Mutation = {
    * so an unconfigured channel threw the report away.
    */
   submitAppFeedback: SlackSendResult;
+  /** Verify a bank account or UPI ID with Razorpay's ₹1 check (a few per day, set in Onboarding > Verification > Settings). Approved at once when the bank's name matches; otherwise an admin reviews it. */
+  submitBankVerification: Verification;
   submitBouncerFeedback: BouncerFeedback;
   submitContactForm: ContactSubmitResult;
   /** Partner: submit an owned brand for onboarding review. */
@@ -30918,6 +30983,8 @@ export type Mutation = {
   submitLatestBuildToStore: AppBuild;
   /** Public — submit answers via a share token (no auth). */
   submitLeadSurveyByToken: Scalars['Boolean']['output'];
+  /** Submit a PAN. With no vendor active the PAN card is required and goes to an admin (PENDING). With a vendor active (myVerificationOptions.pan_auto_check) the card is optional: the vendor checks the number and the row comes back APPROVED, REJECTED, or PENDING for an admin. */
+  submitPanVerification: Verification;
   /** Signed-in user says money was deducted but the booking did not complete; opens a PAYMENT support ticket linked to the payment. */
   submitPaymentDeductionClaim: PaymentDeductionClaimResult;
   /** Competitor (or host on their behalf): submit or replace an entry. */
@@ -31426,6 +31493,8 @@ export type Mutation = {
   /** Owner sets up their venue's type, capacity, amenities and food settings, at any status. */
   updateVenueSetup: Venue;
   updateVenueSlot: VenueSlot;
+  /** Save Onboarding > Verification > Settings — onboarding managers and super admins. Every change is logged. */
+  updateVerificationSettings: VerificationSettings;
   /** Managers only: switch a model on or off, or change the memory it asks for. */
   updateVideoGenModel: VideoGenSetup;
   updateVideoGenProject: VideoGenProject;
@@ -31493,6 +31562,8 @@ export type Mutation = {
   venueFoodFeedbackUploadPass: ImagekitAuth;
   /** The venue takes its slot back while the offer is still enrolling; the offer returns to venues' lists and the venue pays the Pod Settings penalty. */
   venueWithdrawAutoPod: AutoPod;
+  /** Verify the 6-digit Aadhaar OTP: APPROVED when the UIDAI name matches the profile, otherwise PENDING for an admin. */
+  verifyAadhaarOtp: Verification;
   /** Record evidence on a queued candidate and rescore it. */
   verifyCrmLeadCandidateEvidence: CrmLeadCandidate;
   /** Public. Checks the emailed code and returns the proof bookEarnMeeting spends. */
@@ -36728,6 +36799,11 @@ export type MutationReproduceClickstreamErrorArgs = {
 };
 
 
+export type MutationRequestAadhaarOtpArgs = {
+  aadhaar_number: Scalars['String']['input'];
+};
+
+
 export type MutationRequestBouncerCallbackArgs = {
   input: RequestCallbackInput;
 };
@@ -39408,6 +39484,12 @@ export type MutationStoreVerifyPaymentArgs = {
 };
 
 
+export type MutationSubmitAadhaarVerificationArgs = {
+  aadhaar_number: Scalars['String']['input'];
+  document_url: Scalars['String']['input'];
+};
+
+
 export type MutationSubmitAccountDeletionRequestArgs = {
   input: SubmitAccountDeletionRequestInput;
 };
@@ -39430,6 +39512,11 @@ export type MutationSubmitAddressVerificationArgs = {
 
 export type MutationSubmitAppFeedbackArgs = {
   input: AppFeedbackInput;
+};
+
+
+export type MutationSubmitBankVerificationArgs = {
+  input: BankVerificationInput;
 };
 
 
@@ -39504,6 +39591,12 @@ export type MutationSubmitLatestBuildToStoreArgs = {
 export type MutationSubmitLeadSurveyByTokenArgs = {
   answers: Array<SurveyAnswerInput>;
   token: Scalars['String']['input'];
+};
+
+
+export type MutationSubmitPanVerificationArgs = {
+  document_url?: InputMaybe<Scalars['String']['input']>;
+  pan_number: Scalars['String']['input'];
 };
 
 
@@ -41140,6 +41233,11 @@ export type MutationUpdateVenueSlotArgs = {
 };
 
 
+export type MutationUpdateVerificationSettingsArgs = {
+  input: VerificationSettingsInput;
+};
+
+
 export type MutationUpdateVideoGenModelArgs = {
   input: VideoGenModelInput;
   key: Scalars['ID']['input'];
@@ -41355,6 +41453,11 @@ export type MutationVenueFoodFeedbackUploadPassArgs = {
 
 export type MutationVenueWithdrawAutoPodArgs = {
   auto_pod_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationVerifyAadhaarOtpArgs = {
+  otp: Scalars['String']['input'];
 };
 
 
@@ -50837,6 +50940,8 @@ export type Query = {
   crmLeadQualityVersions: Array<CrmLeadQualityConfig>;
   /** A lead type's stages in funnel order, with how many leads sit in each. */
   crmLeadStages: Array<CrmLeadStage>;
+  /** The verifications of the Duncit account matched to a CRM lead — CRM managers. */
+  crmLeadVerifications: LeadVerifications;
   /** The CRM Leads Dashboard: total leads of every type (WhatsApp leads included) and how they break down. */
   crmLeadsDashboard: CrmLeadsDashboard;
   /** The leads of one type to pick from in Move leads: search (name, city, phone, email), sort, filter and page like the CRM listings. */
@@ -51960,7 +52065,9 @@ export type Query = {
   myVenues: Array<Venue>;
   /** Owner-scoped table page over the caller's venues (shared table engine). */
   myVenuesTable: VenueTablePage;
-  /** All verification types for the signed-in user (NOT_SUBMITTED when absent). */
+  /** What the signed-in person's verification page may offer now: vendor PAN check, Aadhaar OTP. */
+  myVerificationOptions: VerificationOptions;
+  /** The signed-in user's verifications (NOT_SUBMITTED when absent). Without types: IDENTITY, ADDRESS and EMAIL only — what app versions before AADHAAR, PAN and BANK_ACCOUNT can draw. */
   myVerifications: Array<Verification>;
   myWallet: Wallet;
   /** The caller's own wallet statement. There is no user argument: nobody can ask for another account's. */
@@ -53203,7 +53310,7 @@ export type Query = {
   userSurveyResponses: Array<UserSurveyResponse>;
   /** A user's verifications — admin review (user details). */
   userVerifications: Array<Verification>;
-  /** Server-side table page over a user's verifications — admin review (user details). */
+  /** Server-side table page over a user's verifications, every type — admin review (user details). */
   userVerificationsTable: VerificationTablePage;
   /** Every WhatsApp template message sent, skipped or failed for one person, newest first (Admin › Users › WhatsApp). */
   userWhatsappMessageLogs: WaMessageLogPage;
@@ -53319,6 +53426,10 @@ export type Query = {
   venuesNeedingPricingSetup: Array<VenuePricingSetupGap>;
   /** Admin/onboarding table page over all venues (shared table engine). */
   venuesTable: VenueTablePage;
+  /** Onboarding > Verification > Logs (newest first); user_id narrows it to one person. Onboarding managers and admins. */
+  verificationLogsTable: VerificationLogPage;
+  /** Onboarding > Verification > Settings — onboarding managers and super admins. */
+  verificationSettings: VerificationSettings;
   /** Poll a running FFmpeg compression job for its real progress percentage. */
   videoCompressionJob: VideoCompressionJob;
   /** How each scene would be rendered on the paired computer, and how long it should take. */
@@ -55234,6 +55345,12 @@ export type QueryCrmLeadQualityVersionsArgs = {
 
 export type QueryCrmLeadStagesArgs = {
   entity_type: CrmEntityType;
+};
+
+
+export type QueryCrmLeadVerificationsArgs = {
+  entity_type: CrmEntityType;
+  lead_id: Scalars['ID']['input'];
 };
 
 
@@ -57456,6 +57573,11 @@ export type QueryMyVenueUpcomingBookingsArgs = {
 
 export type QueryMyVenuesTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryMyVerificationsArgs = {
+  types?: InputMaybe<Array<VerificationType>>;
 };
 
 
@@ -59946,6 +60068,7 @@ export type QueryUserSurveyResponsesArgs = {
 
 
 export type QueryUserVerificationsArgs = {
+  types?: InputMaybe<Array<VerificationType>>;
   user_id: Scalars['ID']['input'];
 };
 
@@ -60216,6 +60339,12 @@ export type QueryVenuesArgs = {
 
 export type QueryVenuesTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryVerificationLogsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  user_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -63345,7 +63474,7 @@ export type SendMoneyTransfer = {
   __typename?: 'SendMoneyTransfer';
   account_holder_name: Scalars['String']['output'];
   account_number: Scalars['String']['output'];
-  /** HOST, VENUE or ECOMM_BRAND for a verified account; CUSTOM for one typed into Send Money. */
+  /** HOST, VENUE, ECOMM_BRAND or USER (the person's own ₹1-checked account) for a verified account; CUSTOM for one typed into Send Money. */
   account_source: Scalars['String']['output'];
   amount: Scalars['Float']['output'];
   approved_by_name: Scalars['String']['output'];
@@ -76876,6 +77005,14 @@ export type VariantOptionValueInput = {
   value: Scalars['String']['input'];
 };
 
+/** Where a vendor's PAN or Aadhaar check stands: IN_PROGRESS, MATCHED (record name matches the profile — approved), MISMATCH (another name — an admin decides), INVALID (no such PAN — rejected), ERROR (the vendor could not answer — an admin reviews). */
+export type VendorCheckState =
+  | 'ERROR'
+  | 'INVALID'
+  | 'IN_PROGRESS'
+  | 'MATCHED'
+  | 'MISMATCH';
+
 export type Venue = {
   __typename?: 'Venue';
   address_line1: Scalars['String']['output'];
@@ -78886,13 +79023,103 @@ export type VenueTablePage = {
 
 export type Verification = {
   __typename?: 'Verification';
+  /** AADHAAR: the last four digits — the only part Duncit keeps. */
+  aadhaar_last4?: Maybe<Scalars['String']['output']>;
   address?: Maybe<Address>;
+  bank?: Maybe<VerificationBank>;
+  /** BANK_ACCOUNT on myVerifications: ₹1 checks the person may still start in the next 24 hours. */
+  bank_attempts_left?: Maybe<Scalars['Int']['output']>;
+  bank_check?: Maybe<VerificationBankCheck>;
   document_url?: Maybe<Scalars['String']['output']>;
+  /** PAN: masked to the last four for the person themselves, whole for staff. */
+  pan_number?: Maybe<Scalars['String']['output']>;
   reject_reason?: Maybe<Scalars['String']['output']>;
   reviewed_at?: Maybe<Scalars['String']['output']>;
   status: VerificationStatus;
   type: VerificationType;
   updated_at?: Maybe<Scalars['String']['output']>;
+  /** AADHAAR / PAN checked by an outside vendor: what it found. */
+  vendor_check?: Maybe<VerificationVendorCheck>;
+};
+
+/** The bank account or UPI ID a BANK_ACCOUNT verification is about. The account number is masked to its last four for the person themselves. */
+export type VerificationBank = {
+  __typename?: 'VerificationBank';
+  account_holder_name: Scalars['String']['output'];
+  account_number: Scalars['String']['output'];
+  ifsc_code: Scalars['String']['output'];
+  payout_method: WithdrawalMethod;
+  upi_id: Scalars['String']['output'];
+};
+
+/** What Razorpay's ₹1 check found. */
+export type VerificationBankCheck = {
+  __typename?: 'VerificationBankCheck';
+  checked_at?: Maybe<Scalars['String']['output']>;
+  failure_reason?: Maybe<Scalars['String']['output']>;
+  /** The account holder's name as the bank or UPI app holds it. */
+  registered_name?: Maybe<Scalars['String']['output']>;
+  state: BankCheckState;
+};
+
+/** One line of the verification trail: a vendor call, a ₹1 bank check, an admin verdict or a settings change. Never a full number or a key. */
+export type VerificationLog = {
+  __typename?: 'VerificationLog';
+  /** PAN_CHECK, AADHAAR_OTP, AADHAAR_VERIFY, BANK_CHECK, REVIEW or SETTINGS. */
+  action: Scalars['String']['output'];
+  actor_id?: Maybe<Scalars['ID']['output']>;
+  actor_name: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  detail_last4: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  message: Scalars['String']['output'];
+  outcome: Scalars['String']['output'];
+  test_mode: Scalars['Boolean']['output'];
+  type?: Maybe<VerificationType>;
+  user_id?: Maybe<Scalars['ID']['output']>;
+  user_name: Scalars['String']['output'];
+  /** SANDBOX, CASHFREE, SUREPASS, RAZORPAY or MANUAL. */
+  vendor: Scalars['String']['output'];
+};
+
+export type VerificationLogPage = {
+  __typename?: 'VerificationLogPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<VerificationLog>;
+  total: Scalars['Int']['output'];
+};
+
+/** What the signed-in person's verification page may offer now. Never names the vendor. */
+export type VerificationOptions = {
+  __typename?: 'VerificationOptions';
+  /** Aadhaar can be verified with an OTP to the Aadhaar-linked mobile number (requestAadhaarOtp, then verifyAadhaarOtp). */
+  aadhaar_otp: Scalars['Boolean']['output'];
+  /** PAN is checked by a vendor against the Income Tax record; the PAN card is optional. */
+  pan_auto_check: Scalars['Boolean']['output'];
+  /** Vendor checks (PAN checks and Aadhaar OTPs) the person may still start in the next 24 hours; null when no vendor is active. */
+  vendor_checks_left?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Onboarding > Verification > Settings. */
+export type VerificationSettings = {
+  __typename?: 'VerificationSettings';
+  /** ₹1 bank checks one person may start in 24 hours (1-10). */
+  bank_verification_daily_attempts: Scalars['Int']['output'];
+  kyc_vendor: KycVendorMode;
+  /** Vendor checks one person may start in 24 hours (1-10). */
+  kyc_vendor_daily_attempts: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  vendors: Array<KycVendorStatus>;
+};
+
+/** Leave a field out to keep it. Switching a vendor on needs its keys in Tech > Environment first. */
+export type VerificationSettingsInput = {
+  /** 1-10, whole number. */
+  bank_verification_daily_attempts?: InputMaybe<Scalars['Int']['input']>;
+  kyc_vendor?: InputMaybe<KycVendorMode>;
+  /** 1-10, whole number. */
+  kyc_vendor_daily_attempts?: InputMaybe<Scalars['Int']['input']>;
 };
 
 export type VerificationStatus =
@@ -78912,9 +79139,25 @@ export type VerificationTablePage = {
 };
 
 export type VerificationType =
+  | 'AADHAAR'
   | 'ADDRESS'
+  | 'BANK_ACCOUNT'
   | 'EMAIL'
-  | 'IDENTITY';
+  | 'IDENTITY'
+  | 'PAN';
+
+/** What the outside vendor said about a PAN or an Aadhaar. */
+export type VerificationVendorCheck = {
+  __typename?: 'VerificationVendorCheck';
+  checked_at?: Maybe<Scalars['String']['output']>;
+  failure_reason?: Maybe<Scalars['String']['output']>;
+  /** The holder's name as the Income Tax or UIDAI record has it. */
+  registered_name?: Maybe<Scalars['String']['output']>;
+  state: VendorCheckState;
+  /** True when the check went to the vendor's free test environment. */
+  test_mode: Scalars['Boolean']['output'];
+  vendor: KycVendor;
+};
 
 /** A bank or UPI account Duncit has verified for a person (it sits on an approved host, venue or brand). */
 export type VerifiedBankAccount = {

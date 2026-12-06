@@ -141,7 +141,7 @@ export const payoutTypeDefs = /* GraphQL */ `
     account_number: String!
     ifsc_code: String!
     upi_id: String!
-    "HOST, VENUE or ECOMM_BRAND for a verified account; CUSTOM for one typed into Send Money."
+    "HOST, VENUE, ECOMM_BRAND or USER (the person's own ₹1-checked account) for a verified account; CUSTOM for one typed into Send Money."
     account_source: String!
     initiated_by_name: String!
     approved_by_name: String!

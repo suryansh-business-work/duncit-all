@@ -110,6 +110,13 @@ export const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 /** Indian PAN (Permanent Account Number) — 5 letters, 4 digits, 1 letter, uppercase. */
 export const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
 
+/**
+ * Aadhaar number shape — 12 digits, never starting with 0 or 1 (UIDAI does not
+ * issue those). The shape alone accepts a typo; {@link isAadhaar} also runs the
+ * Verhoeff checksum every Aadhaar number carries in its last digit.
+ */
+export const AADHAAR = /^[2-9]\d{11}$/;
+
 /** EPFO UAN (Universal Account Number) — exactly 12 digits. */
 export const UAN = /^\d{12}$/;
 
@@ -214,6 +221,37 @@ export const isBankAccountNumber = (v) => BANK_ACCOUNT_NUMBER.test(v);
 export const isGstin = (v) => GSTIN.test(v);
 /** PAN shape check — uppercase, 10 characters. */
 export const isPan = (v) => PAN.test(v);
+/** Verhoeff multiplication and permutation tables — the checksum UIDAI puts in an Aadhaar number's last digit. */
+const VERHOEFF_D = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+const VERHOEFF_P = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+const verhoeffValid = (digits) => {
+  let c = 0;
+  const reversed = [...digits].reverse();
+  for (let i = 0; i < reversed.length; i++) c = VERHOEFF_D[c][VERHOEFF_P[i % 8][Number(reversed[i])]];
+  return c === 0;
+};
+/** Aadhaar check — the 12-digit shape AND a valid Verhoeff checksum. Spaces are not stripped: clean first. */
+export const isAadhaar = (v) => AADHAAR.test(v) && verhoeffValid(v);
 /** UAN shape check — 12 digits. */
 export const isUan = (v) => UAN.test(v);
 /** FSSAI number shape check — 14 digits. */

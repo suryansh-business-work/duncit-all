@@ -29,6 +29,8 @@ import {
   PERSON_NAME,
   PAN,
   isPan,
+  AADHAAR,
+  isAadhaar,
   UAN,
   isUan,
   PHONE_INTL,
@@ -362,6 +364,28 @@ describe('PAN', () => {
     expect(isPan('ABCDE1234')).toBe(false);
     expect(isPan('ABCDE1234FG')).toBe(false);
     expect(isPan('ABCDE 1234F')).toBe(false);
+  });
+});
+
+describe('AADHAAR', () => {
+  it('accepts 12-digit numbers with a valid Verhoeff check digit', () => {
+    expect(isAadhaar('499118665246')).toBe(true);
+    expect(isAadhaar('234123412346')).toBe(true);
+  });
+
+  it('rejects a single mistyped digit even though the shape is right', () => {
+    expect(AADHAAR.test('234123412345')).toBe(true);
+    expect(isAadhaar('234123412345')).toBe(false);
+    expect(isAadhaar('499118665247')).toBe(false);
+  });
+
+  it('rejects numbers UIDAI never issues, the wrong length and separators', () => {
+    expect(isAadhaar('023412341234')).toBe(false);
+    expect(isAadhaar('123412341234')).toBe(false);
+    expect(isAadhaar('23412341234')).toBe(false);
+    expect(isAadhaar('2341234123461')).toBe(false);
+    expect(isAadhaar('2341 2341 2346')).toBe(false);
+    expect(isAadhaar('')).toBe(false);
   });
 });
 

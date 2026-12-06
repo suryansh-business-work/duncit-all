@@ -17,6 +17,7 @@ import { LeadPlansTab } from './tabs/LeadPlansTab';
 import { LeadQualityTab } from './tabs/LeadQualityTab';
 import { LeadServicesTab } from './tabs/LeadServicesTab';
 import { LeadSocialTab } from './tabs/LeadSocialTab';
+import { LeadVerificationTab } from './tabs/LeadVerificationTab';
 import { ManualLogsTab } from './tabs/ManualLogsTab';
 import { MediaTab } from './tabs/MediaTab';
 import { SurveyTab } from './tabs/SurveyTab';
@@ -32,6 +33,7 @@ export type LeadPaneKey =
   | 'social'
   | 'services'
   | 'media'
+  | 'verification'
   | 'survey'
   | 'website'
   | 'reminders'
@@ -51,6 +53,7 @@ const PROSPECT_TABS: readonly LeadTabKey[] = [
   'social',
   'services',
   'media',
+  'verification',
   'custom-fields',
   'reminders',
   'manual-logs',
@@ -70,6 +73,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'social',
     'services',
     'media',
+    'verification',
     'survey',
     'website',
     'reminders',
@@ -89,6 +93,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'social',
     'services',
     'media',
+    'verification',
     'survey',
     'website',
     'reminders',
@@ -105,6 +110,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'contacts',
     'services',
     'media',
+    'verification',
     'survey',
     'custom-fields',
     'reminders',
@@ -133,6 +139,7 @@ const LABELS: Record<LeadTabKey, (t: Translate, lead: Lead) => string> = {
   services: (t, lead) =>
     t('crm.services.tabLabel', { vars: { count: lead.services_offered?.length ?? 0 } }),
   media: (t) => t('crm.media.tabLabel'),
+  verification: (t) => t('crm.verification.tabLabel'),
   survey: (t) => t('crm.common.survey'),
   website: (t) => t('crm.common.website'),
   reminders: (t) => t('shell.nav.reminders'),
@@ -157,6 +164,7 @@ const PANES: Record<LeadPaneKey, ComponentType<LeadTabProps>> = {
   social: LeadSocialTab,
   services: LeadServicesTab,
   media: MediaTab,
+  verification: LeadVerificationTab,
   survey: SurveyTab,
   website: WebsitePagesTab,
   reminders: LeadReminders,

@@ -16,6 +16,7 @@ import {
   SHELL_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
   UI_BUNDLE,
+  VERIFICATION_BUNDLE,
   WHATSAPP_BUNDLE,
   catalogueBranch,
   createTranslator,
@@ -51,6 +52,8 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...SOCIAL_CHATS_BUNDLE,
   ...SHELL_BUNDLE,
   ...UI_BUNDLE,
+  // verification.*: the Verification tab's row names, statuses and vendor notes, as the portal's tab shows them.
+  ...VERIFICATION_BUNDLE,
   // The profile screen's email and WhatsApp switches, and the mweb.* keys the shared
   // profile and password rules word their messages with (the portal's profile page ships the same).
   ...MAIL_PREFERENCE_BUNDLE,

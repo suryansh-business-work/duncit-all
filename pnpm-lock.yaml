@@ -4100,9 +4100,21 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
+      '@duncit/forms':
+        specifier: workspace:*
+        version: link:../forms
       '@duncit/media-picker':
         specifier: workspace:*
         version: link:../media-picker
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../regex
+      '@duncit/table':
+        specifier: workspace:*
+        version: link:../table
+      '@hookform/resolvers':
+        specifier: ^7.0.10
+        version: 7.0.10(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(yup@1.7.1)(zod@4.6.7)
       '@mui/icons-material':
         specifier: ^9.6.0
         version: 9.6.0(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
@@ -4139,6 +4151,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.92.0
+        version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -4329,6 +4344,9 @@ importers:
       '@duncit/portal-pod-form':
         specifier: workspace:*
         version: link:../../packages/portal-pod-form
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../../packages/regex
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell
@@ -4353,6 +4371,9 @@ importers:
       '@duncit/utils':
         specifier: workspace:*
         version: link:../../packages/utils
+      '@duncit/verification':
+        specifier: workspace:*
+        version: link:../../packages/verification
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1)
@@ -5688,6 +5709,9 @@ importers:
       '@duncit/utils':
         specifier: workspace:*
         version: link:../../packages/utils
+      '@duncit/verification':
+        specifier: workspace:*
+        version: link:../../packages/verification
       '@duncit/whatsapp-groups':
         specifier: workspace:*
         version: link:../../packages/whatsapp-groups
@@ -7849,6 +7873,9 @@ importers:
       '@duncit/media-picker':
         specifier: workspace:*
         version: link:../../packages/media-picker
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../../packages/regex
       '@duncit/rich-text':
         specifier: workspace:*
         version: link:../../packages/rich-text
@@ -7876,6 +7903,9 @@ importers:
       '@duncit/utils':
         specifier: workspace:*
         version: link:../../packages/utils
+      '@duncit/verification':
+        specifier: workspace:*
+        version: link:../../packages/verification
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1)

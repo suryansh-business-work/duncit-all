@@ -24,6 +24,7 @@ import { leadCampaignsTab } from '../../components/leadCampaignsTab';
 import { leadServicesTab } from '../../components/leadServicesTab';
 import { leadSocialTab } from '../../components/leadSocialTab';
 import { leadMediaTab } from '../../components/lead-media/leadMediaTab';
+import { leadVerificationTab } from '../../components/lead-verification-tab/leadVerificationTab';
 import { leadQualityTab } from '../../components/lead-quality-tab';
 import { profileRows } from './prospectDetails';
 
@@ -112,6 +113,7 @@ export function buildProspectLeadTabs(
     leadSocialTab(lead, t),
     leadServicesTab(lead.services_offered ?? [], t),
     leadMediaTab(entity, lead.id, t),
+    leadVerificationTab(entity, lead.id, t),
     {
       value: 'custom-fields',
       label: t('crm.common.customFields2'),

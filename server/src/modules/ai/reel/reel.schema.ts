@@ -395,10 +395,15 @@ export const reelTypeDefs = gql`
     updated_at: String
   }
 
-  "Whether the server can read Google Drive, and the address a folder must be shared with."
+  "Whether the server can read Google Drive, and as whom."
   type ReelDriveStatus {
     configured: Boolean!
+    "The service account in Tech › Environment; '' when none is set. Drive is read as it only while source is SERVICE_ACCOUNT."
     service_account_email: String!
+    "OAUTH: Drive is read as the default connected Google account, which reaches everything that person can open. SERVICE_ACCOUNT: as the service account, which reaches only what is shared with it."
+    source: GoogleDriveIdentitySource!
+    "The address Drive is read as right now: the connected account's, or the service account's. A folder must be open to this address."
+    account_email: String!
   }
 
   type ReelDriveEntry {

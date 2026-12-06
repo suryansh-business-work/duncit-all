@@ -78,6 +78,7 @@ describe('toDriveFile', () => {
         mimeType: 'video/mp4',
         description: 'Take 2',
         size: '1048576',
+        md5Checksum: 'abc123',
         createdTime: '2026-12-01T10:00:00.000Z',
         modifiedTime: '2026-12-02T10:00:00.000Z',
         parents: ['folder1'],
@@ -112,6 +113,8 @@ describe('toDriveFile', () => {
       parent_ids: ['folder1'],
       web_view_link: 'https://drive.google.com/file/d/v1/view',
       download_url: 'https://server.test/reels/media/signed-v1',
+      thumbnail_url: 'https://server.test/reels/thumbnail/signed-v1',
+      md5_checksum: 'abc123',
       starred: true,
       trashed: false,
       shared: true,
@@ -145,6 +148,8 @@ describe('toDriveFile', () => {
       parent_ids: [],
       owners: [],
       download_url: '',
+      thumbnail_url: '',
+      md5_checksum: '',
       starred: false,
       can_edit: false,
       can_download: false,
@@ -168,6 +173,13 @@ describe('toDriveFile', () => {
     expect(toDriveFile({ id: 'p1', mimeType: 'application/pdf' }, links).download_url).toBe(
       'https://server.test/reels/media/signed-p1'
     );
+  });
+
+  it('offers a preview frame for pictures and videos only', () => {
+    expect(toDriveFile({ id: 'i1', mimeType: 'image/jpeg' }, links).thumbnail_url).toBe('https://server.test/reels/thumbnail/signed-i1');
+    for (const mimeType of ['audio/mpeg', 'application/pdf', 'application/vnd.google-apps.folder']) {
+      expect(toDriveFile({ id: 'x1', mimeType }, links).thumbnail_url).toBe('');
+    }
   });
 
   it('treats a size Drive cannot give as 0', () => {

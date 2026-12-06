@@ -1184,6 +1184,7 @@ export const AI_BUNDLE: NestedCatalogue = {
         addFolderLink: 'Add folder link',
         changeFolder: 'Change folder',
         shareWith: 'Share the folder with {email} as Viewer so the studio can read it.',
+        readsAs: 'Drive is read as {email}: any folder that account can open works here.',
         driveRoot: 'Folder',
         driveTrail: 'Folder path',
         driveFiles: 'Files in this folder',

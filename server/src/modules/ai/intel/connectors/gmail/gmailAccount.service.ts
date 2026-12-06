@@ -9,6 +9,7 @@ import {
   INTEL_GMAIL_PURPOSE,
   INTEL_GMAIL_SCOPES,
   readIdToken,
+  revokeGoogleToken,
   trimTrailingSlash,
   verifyOAuthState,
 } from '@modules/platform/mailAutomation/gmail.oauth';
@@ -30,7 +31,6 @@ import { IntelGmailAccountModel } from './gmailAccount.model';
  */
 
 const READONLY_SCOPE = 'https://www.googleapis.com/auth/gmail.readonly';
-const REVOKE_ENDPOINT = 'https://oauth2.googleapis.com/revoke';
 const DEFAULT_CONFIG = { query: 'in:inbox', max_threads: 500, include_attachments: false, history_days: 90 };
 
 const notFound = () => new GraphQLError('Gmail account not found', { extensions: { code: 'NOT_FOUND' } });
@@ -58,13 +58,9 @@ async function ensureConnector(accountId: string, email: string, userId: string)
 }
 
 async function revokeAtGoogle(refreshToken: string, email: string): Promise<void> {
-  try {
-    const res = await fetch(REVOKE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token: refreshToken }), signal: AbortSignal.timeout(10_000) });
-    if (!res.ok) logs.server.warn('intel', 'gmailRevoke', { msg: `Google answered ${res.status} to the token revocation`, mailbox: email });
-  } catch (error) {
-    // The account is removed from Intel either way; the person can still revoke it in their Google account.
-    logs.server.warn('intel', 'gmailRevoke', { error, mailbox: email });
-  }
+  // The account is removed from Intel either way; the person can still revoke it in their Google account.
+  const failed = await revokeGoogleToken(refreshToken);
+  if (failed) logs.server.warn('intel', 'gmailRevoke', { msg: failed, mailbox: email });
 }
 
 export const intelGmailAccounts = {

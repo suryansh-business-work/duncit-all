@@ -45,16 +45,22 @@ const SEARCH_KINDS = [
   'PRESENTATION',
 ] as const satisfies readonly SearchableKind[];
 
+const kindSchema = z.enum(SEARCH_KINDS, { message: 'kind OTHER cannot be searched for; leave kind out instead.' }).optional().nullable();
+
 const pageSize = z
   .number()
   .int(`page_size must be a whole number from 1 to ${MAX_PAGE_SIZE}.`)
   .min(1, `page_size must be a whole number from 1 to ${MAX_PAGE_SIZE}.`)
   .max(MAX_PAGE_SIZE, `page_size must be a whole number from 1 to ${MAX_PAGE_SIZE}.`);
 
+/** Where a search looks: everywhere (the default), the identity's own My Drive top level, or what others shared with it. */
+export const SEARCH_SCOPES = ['ALL', 'MY_DRIVE', 'SHARED_WITH_ME'] as const;
+export type DriveSearchScope = (typeof SEARCH_SCOPES)[number];
+
 export const searchSchema = z.object({
   text: optionalText('text', MAX_TEXT),
   name: optionalText('name', MAX_TEXT),
-  kind: z.enum(SEARCH_KINDS, { message: 'kind OTHER cannot be searched for; leave kind out instead.' }).optional().nullable(),
+  kind: kindSchema,
   folder: itemRef.optional().nullable(),
   shared_drive_id: optionalText('shared_drive_id', MAX_REF),
   starred: z.boolean().optional().nullable(),
@@ -65,6 +71,7 @@ export const searchSchema = z.object({
     .nullable(),
   page_size: pageSize.optional().nullable(),
   page_token: optionalText('page_token', MAX_REF),
+  scope: z.enum(SEARCH_SCOPES, { message: 'scope must be ALL, MY_DRIVE or SHARED_WITH_ME.' }).optional().nullable(),
 });
 export type DriveSearchInput = z.infer<typeof searchSchema>;
 
@@ -95,3 +102,66 @@ export const shareSchema = z
     }
   });
 export type DriveShareInput = z.infer<typeof shareSchema>;
+
+const intIn = (field: string, min: number, max: number) =>
+  z
+    .number()
+    .int(`${field} must be a whole number from ${min} to ${max}.`)
+    .min(min, `${field} must be a whole number from ${min} to ${max}.`)
+    .max(max, `${field} must be a whole number from ${min} to ${max}.`);
+
+export const TREE_LIMITS = { files: 1000, defaultFiles: 200, depth: 20, defaultDepth: 10, cursor: 120_000 } as const;
+
+export const treeSchema = z.object({
+  folder: itemRef,
+  kind: kindSchema,
+  max_files: intIn('max_files', 1, TREE_LIMITS.files).optional().nullable(),
+  max_depth: intIn('max_depth', 1, TREE_LIMITS.depth).optional().nullable(),
+  include_folders: z.boolean().optional().nullable(),
+  cursor: z.string().max(TREE_LIMITS.cursor, 'cursor is too long; leave it out to start again.').optional().nullable(),
+});
+export type DriveTreeInput = z.infer<typeof treeSchema>;
+
+/** What a stats or duplicates run reads: one folder tree, one Shared Drive, or everything the identity can see. */
+export const scanSchema = z
+  .object({
+    folder: itemRef.optional().nullable(),
+    shared_drive_id: optionalText('shared_drive_id', MAX_REF),
+    kind: kindSchema,
+  })
+  .refine((input) => !(input.folder && input.shared_drive_id), { message: 'Give folder or shared_drive_id, not both.' });
+export type DriveScanInput = z.infer<typeof scanSchema>;
+
+export const DUPLICATE_LIMITS = { groups: 200, defaultGroups: 50 } as const;
+export const maxGroupsSchema = intIn('max_groups', 1, DUPLICATE_LIMITS.groups).optional().nullable();
+
+export const uploadSchema = z.object({
+  url: z
+    .string({ message: 'url: give the public https link of the file.' })
+    .trim()
+    .min(1, 'url: give the public https link of the file.')
+    .max(MAX_REF, `url can be at most ${MAX_REF} characters.`),
+  folder: itemRef,
+  name: itemName.optional().nullable(),
+  description: optionalText('description', MAX_MESSAGE),
+});
+export type DriveUploadInput = z.infer<typeof uploadSchema>;
+
+/** Kinds a Drive file can be filed under in the Media Library (server mediaAsset.types MEDIA_ASSET_KINDS). */
+const LIBRARY_KINDS = ['LOGO', 'BACKGROUND', 'PHOTO', 'STICKER', 'VIDEO', 'AUDIO'] as const;
+const LIBRARY_STORES = ['AUTO', 'IMAGEKIT', 'VPS'] as const;
+export const IMPORT_LIMIT = 10;
+
+export const importSchema = z.object({
+  files: z
+    .array(itemRef, { message: 'files: give the Google Drive files to import.' })
+    .min(1, 'files: give at least one Google Drive file.')
+    .max(IMPORT_LIMIT, `files: at most ${IMPORT_LIMIT} files at a time.`),
+  folder_id: optionalText('folder_id', 64),
+  kind: z.enum(LIBRARY_KINDS, { message: 'kind must be LOGO, BACKGROUND, PHOTO, STICKER, VIDEO or AUDIO.' }).optional().nullable(),
+  storage: z.enum(LIBRARY_STORES, { message: 'storage must be AUTO, IMAGEKIT or VPS.' }).optional().nullable(),
+});
+export type DriveImportInput = z.infer<typeof importSchema>;
+
+export const accountRef = z.string({ message: 'account: give an account id, or SERVICE_ACCOUNT.' }).trim().min(1, 'account: give an account id, or SERVICE_ACCOUNT.').max(64, 'account is too long.');
+export const loginHint = optionalText('login_hint', MAX_EMAIL_LENGTH);

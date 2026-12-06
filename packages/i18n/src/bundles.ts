@@ -91,6 +91,7 @@ import { MARKETING_CAMPAIGNS_SOCIAL_BUNDLE } from './bundles/marketing-campaigns
 import { MARKETING_SOCIAL_GUIDE_BUNDLE } from './bundles/marketing-social-guide';
 import { MARKETING_ALERTS_BUNDLE } from './bundles/marketing-alerts';
 import { MARKETING_COMPETITORS_BUNDLE } from './bundles/marketing-competitors';
+import { MARKETING_GOOGLE_DRIVE_BUNDLE } from './bundles/marketing-google-drive';
 import { MARKETING_WEBSITE_BUNDLE } from './bundles/marketing-website';
 import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
 import { MARKETING_FOLLOWERS_BUNDLE } from './bundles/marketing-followers';
@@ -203,6 +204,7 @@ export {
   MARKETING_CHATS_BUNDLE,
   MARKETING_FOLLOWERS_BUNDLE,
   MARKETING_COMPETITORS_BUNDLE,
+  MARKETING_GOOGLE_DRIVE_BUNDLE,
   MARKETING_WEBSITE_BUNDLE,
   MARKETING_PLANNER_BUNDLE,
   MARKETING_POST_INSIGHTS_BUNDLE,
@@ -486,6 +488,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   marketingChats: MARKETING_CHATS_BUNDLE,
   marketingFollowers: MARKETING_FOLLOWERS_BUNDLE,
   marketingCompetitors: MARKETING_COMPETITORS_BUNDLE,
+  marketingGoogleDrive: MARKETING_GOOGLE_DRIVE_BUNDLE,
   marketingWebsite: MARKETING_WEBSITE_BUNDLE,
   marketingPlanner: MARKETING_PLANNER_BUNDLE,
   marketingPostInsights: MARKETING_POST_INSIGHTS_BUNDLE,

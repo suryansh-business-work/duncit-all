@@ -2683,6 +2683,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       driveUrlRequired: 'Paste the Google Drive folder link.',
       driveViewHint: 'The files in this Google Drive folder, as they are now. Add one to copy it into the library.',
       driveShareWith: 'Share Drive folders with {email} as Viewer so Duncit can read them.',
+      driveReadsAs: 'Drive is read as {email}: any folder that account can open works here.',
       driveNotConfigured: 'Google Drive is not connected. Ask a Tech admin to add a Google Drive entry in Tech › Environment.',
       driveAdd: 'Add to the library',
       driveAddFile: 'Add {name} to the library',

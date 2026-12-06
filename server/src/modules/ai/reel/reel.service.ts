@@ -3,7 +3,7 @@ import { logs } from '@observability/log';
 import { isTrustedMediaUrl } from '@utils/url';
 import type { SocialPlatform } from '@modules/crm/marketing/social/social.types';
 import { directReel, type DirectorTurn } from './reel.director';
-import { driveAccountEmail, driveFile, driveFolder, parseDriveFolderId, type DriveEntry } from './reel.drive';
+import { driveAccountEmail, driveFile, driveIdentity, driveFolder, parseDriveFolderId, type DriveEntry } from './reel.drive';
 import { reelMediaLinks } from './reel.media';
 import { ReelProjectModel, type IReelProject, type ReelAsset, type ReelMessage } from './reel.model';
 import { emptySpec, keepingNewParts, sanitizeSpec, specDurationMs, type ReelAspect } from './reel.edit';
@@ -146,8 +146,8 @@ export const reelService = {
   },
 
   async driveStatus() {
-    const service_account_email = await driveAccountEmail();
-    return { configured: service_account_email !== '', service_account_email };
+    const [service_account_email, identity] = await Promise.all([driveAccountEmail(), driveIdentity()]);
+    return { configured: identity.email !== '', service_account_email, source: identity.source, account_email: identity.email };
   },
 
   async driveFolder(folder: string) {

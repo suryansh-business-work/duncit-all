@@ -47,6 +47,7 @@ import BannersPage from './pages/banners-page';
 import NewBannerPage from './pages/banners-page/new/NewBannerPage';
 import BannerDetailPage from './pages/banners-page/detail/BannerDetailPage';
 import MediaLibraryPage from './pages/media-library-page';
+import GoogleDrivePage from './pages/google-drive-page';
 import AppShell from './components/AppShell';
 import { MovedToCommunications, MovedToLoyalty } from './components/MovedPages';
 import Redirect from './components/Redirect';
@@ -99,6 +100,8 @@ export default function App() {
         <Route path="/studio/banners/new" element={authed(<NewBannerPage />)} />
         <Route path="/studio/banners/:bannerId" element={authed(<BannerDetailPage />)} />
         <Route path="/studio/media" element={authed(<MediaLibraryPage />)} />
+        {/* Create: the Google Drive the reels and the library are cut from */}
+        <Route path="/studio/google-drive" element={authed(<GoogleDrivePage />)} />
         {/* Outreach: multi-step sequences to the leads */}
         <Route path="/outreach/sequences" element={authed(<OutreachPage />)} />
         {/* Automation: the agents that plan with Claude and act through code */}

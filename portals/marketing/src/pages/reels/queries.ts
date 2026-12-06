@@ -279,6 +279,8 @@ export const REEL_DRIVE_STATUS = gql`
     reelDriveStatus {
       configured
       service_account_email
+      source
+      account_email
     }
   }
 `;

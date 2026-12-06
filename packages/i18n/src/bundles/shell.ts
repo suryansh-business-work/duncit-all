@@ -1295,6 +1295,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       videoGeneration: 'Video Generation',
       banners: 'Banners',
       mediaLibrary: 'Media Library',
+      googleDrive: 'Google Drive',
       reelSlider: 'Reel Slider',
       reelSliderReels: 'Reels',
       reelSliderSettings: 'Reel Slider Settings',

@@ -1,4 +1,4 @@
-import { driveAccountEmail, driveToken } from '@modules/ai/reel/reel.drive';
+import { driveAccessAdvice, driveIdentity, driveToken } from '@modules/ai/reel/reel.drive';
 import {
   DRIVE_MANAGE_SCOPE,
   badInput,
@@ -11,12 +11,15 @@ import {
 jest.mock('@modules/ai/reel/reel.drive', () => ({
   ...jest.requireActual('@modules/ai/reel/reel.drive'),
   driveToken: jest.fn(),
-  driveAccountEmail: jest.fn(),
+  driveIdentity: jest.fn(),
+  driveAccessAdvice: jest.fn(),
 }));
 
 const mockToken = driveToken as jest.Mock;
-const mockEmail = driveAccountEmail as jest.Mock;
+const mockIdentity = driveIdentity as jest.Mock;
+const mockAdvice = driveAccessAdvice as jest.Mock;
 const ACCOUNT = 'duncit@duncit-drive.iam.gserviceaccount.com';
+const ADVICE = `Share it, or the folder it is in, with ${ACCOUNT} (Viewer to read and download, Editor to rename, move, share or trash).`;
 
 let fetchMock: jest.SpyInstance;
 
@@ -32,7 +35,8 @@ const call = (index = 0) => {
 
 beforeEach(() => {
   mockToken.mockResolvedValue('manage-token');
-  mockEmail.mockResolvedValue(ACCOUNT);
+  mockIdentity.mockResolvedValue({ source: 'SERVICE_ACCOUNT', email: ACCOUNT });
+  mockAdvice.mockResolvedValue(ADVICE);
   fetchMock = jest.spyOn(globalThis, 'fetch');
 });
 
@@ -68,27 +72,36 @@ describe('driveRequest', () => {
     expect(call().url.searchParams.has('supportsAllDrives')).toBe(false);
   });
 
-  it.each([403, 404])('asks for the file to be shared with the account on HTTP %i', async (status) => {
+  it.each([403, 404])('gives the advice for a change, for whichever identity Drive is reached as, on HTTP %i', async (status) => {
     fetchMock.mockResolvedValueOnce(googleError(status, 'File not found: f1.'));
     await expect(driveRequest('/files/f1', { what: 'that file' })).rejects.toMatchObject({
-      message: expect.stringContaining(`Share it, or the folder it is in, with ${ACCOUNT}`),
+      message: `Google Drive cannot do that with that file. ${ADVICE} Google said: File not found: f1.`,
       extensions: { code: 'DRIVE_ERROR' },
     });
+    expect(mockAdvice).toHaveBeenCalledWith('edit');
   });
 
   it('says Editor is what a change needs, with Google’s own reason', async () => {
     fetchMock.mockResolvedValueOnce(googleError(403, 'Insufficient permissions'));
     await expect(driveRequest('/files/f1', { what: 'that file' })).rejects.toThrow(
-      /Editor to rename, move, share or trash\. Google said: Insufficient permissions/
+      /Editor to rename, move, share or trash\)\. Google said: Insufficient permissions/
     );
   });
 
-  it('explains that the account cannot own a copy outside a Shared Drive', async () => {
+  it('explains that the service account owns no storage outside a Shared Drive', async () => {
     fetchMock.mockResolvedValue(googleError(403, 'Service Accounts do not have storage quota.', 'storageQuotaExceeded'));
     await expect(driveRequest('/files/f1/copy', { method: 'POST', what: 'that file' })).rejects.toThrow(
-      /will not let the Duncit service account own a new file outside a Shared Drive\..*Google said: Service Accounts do not have storage quota\./
+      /A service account owns no storage outside a Shared Drive\..*Google said: Service Accounts do not have storage quota\./
     );
-    expect(mockEmail).not.toHaveBeenCalled();
+    expect(mockAdvice).not.toHaveBeenCalled();
+  });
+
+  it('says the connected person’s storage is full when Drive is reached as them', async () => {
+    mockIdentity.mockResolvedValue({ source: 'OAUTH', email: 'admin@duncit.test' });
+    fetchMock.mockResolvedValue(googleError(403, 'The user has exceeded their Drive storage quota', 'storageQuotaExceeded'));
+    await expect(driveRequest('/files', { method: 'POST', what: 'that folder' })).rejects.toThrow(
+      'Google Drive has no room for a new file. The Google Drive storage of admin@duncit.test is full. Free some space or put the file in a Shared Drive. Google said: The user has exceeded their Drive storage quota'
+    );
   });
 
   it('passes any other refusal on with its status and Google’s reason', async () => {

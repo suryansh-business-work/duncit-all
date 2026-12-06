@@ -237,6 +237,8 @@ export const MEDIA_LIBRARY_DRIVE_STATUS = gql`
     mediaLibraryDriveStatus {
       configured
       service_account_email
+      source
+      account_email
     }
   }
 `;

@@ -20593,11 +20593,80 @@ export type GoogleAuthInput = {
   portal_key?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** A Google account connected with Connect with Google. */
+export type GoogleDriveAccount = {
+  __typename?: 'GoogleDriveAccount';
+  /** ISO 8601. */
+  connected_at: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** Every Drive call signs in as the default account. With none, as the service account. */
+  is_default: Scalars['Boolean']['output'];
+  /** Why Google last refused to refresh access; empty while it works. Reconnect to fix. */
+  last_error: Scalars['String']['output'];
+  /** ISO 8601; empty while it works. */
+  last_error_at: Scalars['String']['output'];
+  /** The access the person granted. */
+  scopes: Array<Scalars['String']['output']>;
+  /** ISO 8601. */
+  updated_at: Scalars['String']['output'];
+};
+
+export type GoogleDriveCheck = {
+  __typename?: 'GoogleDriveCheck';
+  detail: Scalars['String']['output'];
+  /** What to do; empty when nothing is needed. */
+  fix: Scalars['String']['output'];
+  /** oauth_client, service_account, accounts, scope, identity, reach, token, drive_api or listing. */
+  key: Scalars['String']['output'];
+  status: GoogleDriveCheckStatus;
+};
+
+export type GoogleDriveCheckStatus =
+  | 'FAIL'
+  | 'PASS'
+  /** Not run because an earlier check failed. */
+  | 'SKIPPED'
+  | 'WARN';
+
+export type GoogleDriveDiagnostics = {
+  __typename?: 'GoogleDriveDiagnostics';
+  account_email: Scalars['String']['output'];
+  /** ISO 8601. */
+  checked_at: Scalars['String']['output'];
+  checks: Array<GoogleDriveCheck>;
+  source: GoogleDriveIdentitySource;
+};
+
+/** Files with identical bytes (same MD5 and size). */
+export type GoogleDriveDuplicateGroup = {
+  __typename?: 'GoogleDriveDuplicateGroup';
+  count: Scalars['Int']['output'];
+  files: Array<GoogleDriveFile>;
+  md5_checksum: Scalars['String']['output'];
+  size_bytes: Scalars['Float']['output'];
+  /** Bytes freed by keeping one copy. */
+  wasted_bytes: Scalars['Float']['output'];
+};
+
+export type GoogleDriveDuplicates = {
+  __typename?: 'GoogleDriveDuplicates';
+  files_scanned: Scalars['Int']['output'];
+  /** Biggest waste first. */
+  groups: Array<GoogleDriveDuplicateGroup>;
+  incomplete: Scalars['Boolean']['output'];
+  /** Groups found, before max_groups cut the list. */
+  total_groups: Scalars['Int']['output'];
+  truncated: Scalars['Boolean']['output'];
+  /** Bytes freed by keeping one copy in every group found. */
+  wasted_bytes: Scalars['Float']['output'];
+};
+
 export type GoogleDriveFile = {
   __typename?: 'GoogleDriveFile';
   can_copy: Scalars['Boolean']['output'];
   can_download: Scalars['Boolean']['output'];
-  /** What the Duncit service account may do with it. */
+  /** What the identity Drive is reached as may do with it. */
   can_edit: Scalars['Boolean']['output'];
   can_move: Scalars['Boolean']['output'];
   can_rename: Scalars['Boolean']['output'];
@@ -20617,6 +20686,8 @@ export type GoogleDriveFile = {
   height: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
   kind: GoogleDriveKind;
+  /** Drive's MD5 of the bytes; equal sums mean identical files. Empty for folders and Google Docs, Sheets and Slides. */
+  md5_checksum: Scalars['String']['output'];
   mime_type: Scalars['String']['output'];
   /** ISO 8601. */
   modified_at: Scalars['String']['output'];
@@ -20630,10 +20701,57 @@ export type GoogleDriveFile = {
   shared_drive_id: Scalars['String']['output'];
   size_bytes: Scalars['Float']['output'];
   starred: Scalars['Boolean']['output'];
+  /** A preview frame for a video or picture, signed like download_url; empty for everything else. */
+  thumbnail_url: Scalars['String']['output'];
   trashed: Scalars['Boolean']['output'];
   /** Where a person opens it in Google Drive. */
   web_view_link: Scalars['String']['output'];
   width: Scalars['Int']['output'];
+};
+
+export type GoogleDriveFolderTreeInput = {
+  /** next_cursor from the stretch before, to carry on. */
+  cursor?: InputMaybe<Scalars['String']['input']>;
+  /** The folder to walk: a folder link or id. */
+  folder: Scalars['String']['input'];
+  /** Also list the sub-folders themselves. Default false. */
+  include_folders?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Only this kind (FOLDER lists the folders themselves); every file when not given. */
+  kind?: InputMaybe<GoogleDriveKind>;
+  /** How many folder levels to go down, 1 to 20; 10 when not given. */
+  max_depth?: InputMaybe<Scalars['Int']['input']>;
+  /** About how many entries to return in this stretch, 1 to 1000; 200 when not given. A stretch can hold up to 200 more, because a Drive page is never cut in half. */
+  max_files?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** Who Drive is reached as. */
+export type GoogleDriveIdentitySource =
+  /** The default connected Google account: everything that person can open in Drive. */
+  | 'OAUTH'
+  /** The service account in Tech › Environment: only what is shared with its address. */
+  | 'SERVICE_ACCOUNT';
+
+export type GoogleDriveImportInput = {
+  /** Up to 10 Google Drive file links or ids: pictures, videos or sound files. */
+  files: Array<Scalars['String']['input']>;
+  /** The Media Library folder to file them in (its id); the top level when not given. */
+  folder_id?: InputMaybe<Scalars['String']['input']>;
+  /** The library kind for pictures (LOGO, BACKGROUND, PHOTO or STICKER; PHOTO when not given). Videos and sound files are always VIDEO and AUDIO. */
+  kind?: InputMaybe<MediaAssetKind>;
+  /** Where the copies are kept: AUTO (default), IMAGEKIT or VPS. */
+  storage?: InputMaybe<UploadStorage>;
+};
+
+/** What happened to one file of an import. */
+export type GoogleDriveImportOutcome = {
+  __typename?: 'GoogleDriveImportOutcome';
+  /** The new Media Library file's id when ok. */
+  asset_id: Scalars['String']['output'];
+  /** Why it was not imported; empty when ok. */
+  error: Scalars['String']['output'];
+  file_id: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
 };
 
 /** What a Drive file is. */
@@ -20652,6 +20770,13 @@ export type GoogleDriveKind =
   | 'SPREADSHEET'
   | 'VIDEO';
 
+export type GoogleDriveKindStat = {
+  __typename?: 'GoogleDriveKindStat';
+  bytes: Scalars['Float']['output'];
+  count: Scalars['Int']['output'];
+  kind: GoogleDriveKind;
+};
+
 export type GoogleDrivePermission = {
   __typename?: 'GoogleDrivePermission';
   display_name: Scalars['String']['output'];
@@ -20662,6 +20787,16 @@ export type GoogleDrivePermission = {
   role: Scalars['String']['output'];
   /** USER, GROUP, DOMAIN or ANYONE. */
   type: Scalars['String']['output'];
+};
+
+/** What a stats or duplicates run reads: one folder tree, one Shared Drive, or (neither given) everything the identity can see. */
+export type GoogleDriveScanInput = {
+  /** A folder link or id: it and every folder below it. */
+  folder?: InputMaybe<Scalars['String']['input']>;
+  /** Only this kind; every file when not given. */
+  kind?: InputMaybe<GoogleDriveKind>;
+  /** Only this Shared Drive (its id from googleSharedDrives). */
+  shared_drive_id?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** Every filter is optional and they all apply together. With none, the newest files come first. */
@@ -20680,6 +20815,8 @@ export type GoogleDriveSearchInput = {
   page_size?: InputMaybe<Scalars['Int']['input']>;
   /** next_page_token from the page before, for the next page. */
   page_token?: InputMaybe<Scalars['String']['input']>;
+  /** ALL (default), MY_DRIVE or SHARED_WITH_ME. MY_DRIVE and SHARED_WITH_ME cannot be combined with folder or shared_drive_id. */
+  scope?: InputMaybe<GoogleDriveSearchScope>;
   /** Only this Shared Drive (its id from googleSharedDrives). */
   shared_drive_id?: InputMaybe<Scalars['String']['input']>;
   /** true for starred files only, false for the rest. */
@@ -20696,6 +20833,15 @@ export type GoogleDriveSearchResult = {
   /** Pass it back as page_token for the next page; empty on the last page. */
   next_page_token: Scalars['String']['output'];
 };
+
+/** Where a search looks. */
+export type GoogleDriveSearchScope =
+  /** Everywhere the identity can see (the default). */
+  | 'ALL'
+  /** The top level of the identity's own My Drive. */
+  | 'MY_DRIVE'
+  /** What other people shared with the identity. */
+  | 'SHARED_WITH_ME';
 
 export type GoogleDriveShareInput = {
   /** For DOMAIN, such as duncit.com. */
@@ -20731,12 +20877,86 @@ export type GoogleDriveShareType =
   /** One person, by email. */
   | 'USER';
 
-/** Whether the server can reach Google Drive, and the address files must be shared with. */
+export type GoogleDriveStats = {
+  __typename?: 'GoogleDriveStats';
+  /** Per kind; kinds with no files are left out. */
+  by_kind: Array<GoogleDriveKindStat>;
+  /** Files counted (folders are not files). */
+  files: Scalars['Int']['output'];
+  /** Folders read; 0 when everything was searched at once. */
+  folders_scanned: Scalars['Int']['output'];
+  /** True when Drive said its search could not cover everything. */
+  incomplete: Scalars['Boolean']['output'];
+  /** ISO 8601. */
+  scanned_at: Scalars['String']['output'];
+  total_bytes: Scalars['Float']['output'];
+  /** True when the run stopped at its limit (25,000 files or 2,000 folders) before reading everything. */
+  truncated: Scalars['Boolean']['output'];
+};
+
+/** Whether the server can reach Google Drive, and as whom. */
 export type GoogleDriveStatus = {
   __typename?: 'GoogleDriveStatus';
+  /** The address Drive is reached as right now. A file or folder must be open to this address. */
+  account_email: Scalars['String']['output'];
+  /** How many Google accounts are connected. */
+  accounts: Scalars['Int']['output'];
   configured: Scalars['Boolean']['output'];
-  /** Share a file or folder with this address: Viewer to read and download, Editor to rename, move, share or trash. */
+  /** Whether a Google OAuth client is set up, so accounts can be connected. */
+  oauth_configured: Scalars['Boolean']['output'];
+  /** The redirect URI the Google OAuth client must list. */
+  redirect_uri: Scalars['String']['output'];
+  /** The service account in Tech › Environment; '' when none. Drive is reached as it only while source is SERVICE_ACCOUNT: then share a file or folder with it (Viewer to read and download, Editor to rename, move, share or trash). */
   service_account_email: Scalars['String']['output'];
+  /** OAUTH: as the default connected Google account. SERVICE_ACCOUNT: as the service account. */
+  source: GoogleDriveIdentitySource;
+};
+
+export type GoogleDriveStorage = {
+  __typename?: 'GoogleDriveStorage';
+  display_name: Scalars['String']['output'];
+  /** Of usage_bytes, what Drive files take. */
+  drive_bytes: Scalars['Float']['output'];
+  /** Who Google says the identity is. */
+  email: Scalars['String']['output'];
+  /** 0 when the account's storage has no limit. */
+  limit_bytes: Scalars['Float']['output'];
+  source: GoogleDriveIdentitySource;
+  /** Of usage_bytes, what the Drive trash takes. */
+  trash_bytes: Scalars['Float']['output'];
+  usage_bytes: Scalars['Float']['output'];
+};
+
+/** One file found by a folder tree walk. */
+export type GoogleDriveTreeEntry = {
+  __typename?: 'GoogleDriveTreeEntry';
+  /** 0 for files directly in the walked folder. */
+  depth: Scalars['Int']['output'];
+  file: GoogleDriveFile;
+  /** The folders between the walked folder and this file's folder, joined with ' / '; empty for files directly in it. */
+  path: Scalars['String']['output'];
+};
+
+export type GoogleDriveTreePage = {
+  __typename?: 'GoogleDriveTreePage';
+  entries: Array<GoogleDriveTreeEntry>;
+  /** Folders fully read in this stretch. */
+  folders_read: Scalars['Int']['output'];
+  /** Pass it back as cursor for the rest; empty when every file below the folder has been listed. */
+  next_cursor: Scalars['String']['output'];
+  /** Sub-folders deeper than max_depth that were not opened. */
+  skipped_folders: Scalars['Int']['output'];
+};
+
+export type GoogleDriveUploadInput = {
+  /** A description for the file in Drive. */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** The folder to put it in: a folder link or id. */
+  folder: Scalars['String']['input'];
+  /** The file's name in Drive; taken from the link when not given. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** The public https link of the file to upload. Private and internal addresses are refused; the size cap is the Upload Settings one for its kind. */
+  url: Scalars['String']['input'];
 };
 
 export type GoogleSharedDrive = {
@@ -27924,8 +28144,8 @@ export type Mutation = {
   /** Copies the named GoDaddy-only records onto Cloudflare, DNS-only. Never writes GoDaddy. */
   copyDnsToCloudflare: DnsSyncResult;
   /**
-   * A copy of a file (not a folder). Outside a Shared Drive, Google may refuse
-   * because the service account cannot own files.
+   * A copy of a file (not a folder). As the service account, Google may refuse
+   * outside a Shared Drive because a service account owns no storage.
    */
   copyGoogleDriveFile: GoogleDriveFile;
   /** Venue owner answers a host's offer with its own terms (accept / reject: approveVenueSlotRequest / declineVenueSlotRequest). round: the round read. */
@@ -28484,6 +28704,8 @@ export type Mutation = {
    * and unlinking it would lock the user out of their own account.
    */
   disconnectGoogleAccount: ConnectedAccounts;
+  /** Removes a connected Google account and withdraws Duncit's access at Google. When it was the default, Drive goes back to the service account. */
+  disconnectGoogleDriveAccount: Scalars['Boolean']['output'];
   /** Tech portal only: forget the mailbox. Tickets it already opened stay. */
   disconnectMailAutomationAccount: Scalars['Boolean']['output'];
   /** Remove the account, its tokens and everything read from it; the network is asked to forget the token too. */
@@ -28735,6 +28957,8 @@ export type Mutation = {
    * the file only carries whether the feature is on, never the seeding itself.
    */
   importFeatureFlags: FeatureFlagImportResult;
+  /** Copies Drive pictures, videos and sound files into the Marketing Media Library, one by one; each answer says whether it worked. */
+  importGoogleDriveFilesToMediaLibrary: Array<GoogleDriveImportOutcome>;
   /** Rows of cells from a file (header row removed) become leads; bad rows are reported by number. Recorded as a LEAD_IMPORT run. */
   importMarketingLeads: MarketingLeadImportResult;
   /**
@@ -30120,6 +30344,8 @@ export type Mutation = {
   /** Support portal: move a report through triage. */
   setFeedbackReportStatus: FeedbackReport;
   setGigJobStatus: GigJob;
+  /** Who every Drive call signs in as from now on — the Drive manager, Reel Studio and the Media Library alike. */
+  setGoogleDriveDefaultAccount: Array<GoogleDriveAccount>;
   setHostActive: Host;
   setHostDeductions: Scalars['Boolean']['output'];
   /** Admin-only: this host's Minimum Advance Days for Pod Creation, 1-30 (null = the platform's Pod Settings value). */
@@ -30382,6 +30608,8 @@ export type Mutation = {
    * password does not belong there.
    */
   startE2eRun: E2eRunStart;
+  /** Google's consent screen for connecting (or reconnecting) a Google account. Open the returned link in a browser and sign in; the browser comes back to Marketing › Google Drive. */
+  startGoogleDriveConnect: Scalars['String']['output'];
   /** Start a lead search in the background; poll igLeadSearches for its progress. */
   startIgLeadSearch: IgLeadSearch;
   /**
@@ -31136,6 +31364,8 @@ export type Mutation = {
   uploadFileChunk: UploadSession;
   /** Store one file sent as base64 (up to about 10 MB decoded; startChunkedUpload for more). The content is checked against its name and type. UPLOADS write roles. */
   uploadFileContent: StoredUpload;
+  /** Uploads the file behind a public https link into a Drive folder. Large files are streamed in chunks. */
+  uploadGoogleDriveFile: GoogleDriveFile;
   /**
    * Server-side ImageKit upload for admin/device files. This avoids browser
    * signature failures by keeping the private-key upload on the API server.
@@ -34309,6 +34539,11 @@ export type MutationDisconnectBrandIntegrationArgs = {
 };
 
 
+export type MutationDisconnectGoogleDriveAccountArgs = {
+  account_id: Scalars['ID']['input'];
+};
+
+
 export type MutationDisconnectMailAutomationAccountArgs = {
   id: Scalars['ID']['input'];
 };
@@ -34901,6 +35136,11 @@ export type MutationImportEnvEntriesArgs = {
 
 export type MutationImportFeatureFlagsArgs = {
   flags: Array<ImportFeatureFlagInput>;
+};
+
+
+export type MutationImportGoogleDriveFilesToMediaLibraryArgs = {
+  input: GoogleDriveImportInput;
 };
 
 
@@ -37908,6 +38148,11 @@ export type MutationSetGigJobStatusArgs = {
 };
 
 
+export type MutationSetGoogleDriveDefaultAccountArgs = {
+  account: Scalars['String']['input'];
+};
+
+
 export type MutationSetHostActiveArgs = {
   active: Scalars['Boolean']['input'];
   host_doc_id: Scalars['ID']['input'];
@@ -38546,6 +38791,11 @@ export type MutationStartCrmPortalCallArgs = {
 
 export type MutationStartE2eRunArgs = {
   input: StartE2eRunInput;
+};
+
+
+export type MutationStartGoogleDriveConnectArgs = {
+  login_hint?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -40909,6 +41159,11 @@ export type MutationUploadFileContentArgs = {
   mime_type?: InputMaybe<Scalars['String']['input']>;
   storage?: InputMaybe<UploadStorage>;
   visibility?: InputMaybe<MediaVisibility>;
+};
+
+
+export type MutationUploadGoogleDriveFileArgs = {
+  input: GoogleDriveUploadInput;
 };
 
 
@@ -50837,15 +51092,31 @@ export type Query = {
   googleAnalyticsSites: Array<GoogleAnalyticsSite>;
   /** The measurement id a website loads, or null when it has none or it is switched off. Public: every page of every website asks for it. */
   googleAnalyticsTag?: Maybe<Scalars['String']['output']>;
+  /** Every Google account connected to the Drive manager, the default first. */
+  googleDriveAccounts: Array<GoogleDriveAccount>;
+  /** Every check of the Drive connection, each with what to do when it fails. */
+  googleDriveDiagnostics: GoogleDriveDiagnostics;
+  /** Files that are byte-for-byte the same, in a folder tree, a Shared Drive or everything. */
+  googleDriveDuplicates: GoogleDriveDuplicates;
   /** One file or folder. */
   googleDriveFile: GoogleDriveFile;
+  /** Every file below a folder — all sub-folders and all pages — a stretch at a time: follow next_cursor until it is empty. */
+  googleDriveFolderTree: GoogleDriveTreePage;
+  /** How many videos, pictures, sound files and documents there are, and how much they weigh, in a folder tree, a Shared Drive or everything. */
+  googleDriveMediaStats: GoogleDriveStats;
+  /** The top level of the identity's own My Drive, newest first. */
+  googleDriveMyDrive: GoogleDriveSearchResult;
   /** Who a file or folder is shared with. */
   googleDrivePermissions: Array<GoogleDrivePermission>;
-  /** Search, or list a folder, across everything shared with the Duncit Drive account. */
+  /** Search, or list a folder, across everything the identity can open (scope narrows it to My Drive or Shared with me). */
   googleDriveSearch: GoogleDriveSearchResult;
-  /** Whether Drive is connected, and the address to share files with. */
+  /** What other people shared with the identity, newest first. */
+  googleDriveSharedWithMe: GoogleDriveSearchResult;
+  /** Whether Drive is connected, and as whom. */
   googleDriveStatus: GoogleDriveStatus;
-  /** The Shared Drives the Duncit Drive account is a member of. */
+  /** The identity's Google storage: limit, used, Drive and trash. */
+  googleDriveStorage: GoogleDriveStorage;
+  /** Every Shared Drive the identity is a member of. */
   googleSharedDrives: Array<GoogleSharedDrive>;
   graphqlMonitorErrors: Array<GraphqlErrorGroup>;
   /** Every field in the schema, used or not. */
@@ -55700,8 +55971,31 @@ export type QueryGoogleAnalyticsTagArgs = {
 };
 
 
+export type QueryGoogleDriveDuplicatesArgs = {
+  input?: InputMaybe<GoogleDriveScanInput>;
+  max_groups?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
 export type QueryGoogleDriveFileArgs = {
   file: Scalars['String']['input'];
+};
+
+
+export type QueryGoogleDriveFolderTreeArgs = {
+  input: GoogleDriveFolderTreeInput;
+};
+
+
+export type QueryGoogleDriveMediaStatsArgs = {
+  input?: InputMaybe<GoogleDriveScanInput>;
+};
+
+
+export type QueryGoogleDriveMyDriveArgs = {
+  kind?: InputMaybe<GoogleDriveKind>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  page_token?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -55712,6 +56006,13 @@ export type QueryGoogleDrivePermissionsArgs = {
 
 export type QueryGoogleDriveSearchArgs = {
   input?: InputMaybe<GoogleDriveSearchInput>;
+};
+
+
+export type QueryGoogleDriveSharedWithMeArgs = {
+  kind?: InputMaybe<GoogleDriveKind>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  page_token?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -60907,11 +61208,16 @@ export type ReelDriveFolder = {
   truncated: Scalars['Boolean']['output'];
 };
 
-/** Whether the server can read Google Drive, and the address a folder must be shared with. */
+/** Whether the server can read Google Drive, and as whom. */
 export type ReelDriveStatus = {
   __typename?: 'ReelDriveStatus';
+  /** The address Drive is read as right now: the connected account's, or the service account's. A folder must be open to this address. */
+  account_email: Scalars['String']['output'];
   configured: Scalars['Boolean']['output'];
+  /** The service account in Tech › Environment; '' when none is set. Drive is read as it only while source is SERVICE_ACCOUNT. */
   service_account_email: Scalars['String']['output'];
+  /** OAUTH: Drive is read as the default connected Google account, which reaches everything that person can open. SERVICE_ACCOUNT: as the service account, which reaches only what is shared with it. */
+  source: GoogleDriveIdentitySource;
 };
 
 /** The closing card, after the last scene. */

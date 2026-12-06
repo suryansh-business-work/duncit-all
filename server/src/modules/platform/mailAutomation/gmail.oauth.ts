@@ -193,6 +193,28 @@ export async function refreshAccessToken(refreshToken: string): Promise<GoogleTo
   });
 }
 
+const REVOKE_ENDPOINT = 'https://oauth2.googleapis.com/revoke';
+
+/**
+ * Withdraw Duncit's grant at Google (a disconnect). Never throws: the account
+ * is removed from Duncit either way, and the person can still revoke it in
+ * their Google account. Answers null when Google confirmed, else why not —
+ * for the caller to log.
+ */
+export async function revokeGoogleToken(token: string): Promise<string | null> {
+  try {
+    const res = await fetch(REVOKE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ token }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    return res.ok ? null : `Google answered ${res.status} to the token revocation`;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
+
 /**
  * The email + subject out of the id_token Google returned.
  *

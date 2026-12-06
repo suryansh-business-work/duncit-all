@@ -129,6 +129,14 @@ describe('DriveTab', () => {
     expect(screen.queryByTestId('reel-drive-share-hint')).not.toBeInTheDocument();
   });
 
+  it('says Drive is read as the connected Google account instead of asking for a share', () => {
+    answerQuery(REEL_DRIVE_STATUS, { data: { reelDriveStatus: { configured: true, service_account_email: 'reels@duncit-drive.iam.gserviceaccount.com', source: 'OAUTH', account_email: 'admin@duncit.com' } } });
+    renderWithProviders(<DriveTab project={reelProject()} actions={actions()} onEditDetails={vi.fn()} />);
+    const hint = screen.getByTestId('reel-drive-share-hint');
+    expect(hint).toHaveTextContent('Drive is read as admin@duncit.com');
+    expect(hint).not.toHaveTextContent('reels@duncit-drive.iam.gserviceaccount.com');
+  });
+
   it('asks for a folder link when the reel has none, and shows nothing until the status is known', () => {
     const onEditDetails = vi.fn();
     const { unmount } = renderWithProviders(<DriveTab project={reelProject()} actions={actions()} onEditDetails={onEditDetails} />);

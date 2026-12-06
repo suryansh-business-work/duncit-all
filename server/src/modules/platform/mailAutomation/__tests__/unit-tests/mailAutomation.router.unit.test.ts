@@ -2,11 +2,17 @@ import express from 'express';
 import request from 'supertest';
 import { logs } from '@observability/log';
 import { getUrlConfigs } from '@config/url-configs';
+import { intelGmailAccounts } from '@modules/ai/intel/connectors/gmail/gmailAccount.service';
+import { googleDriveAccounts } from '@modules/platform/googleDrive/googleDrive.accounts';
+import { oauthStatePurpose } from '../../gmail.oauth';
 import { mailAutomationService } from '../../mailAutomation.service';
 import { buildGmailOAuthRouter } from '../../mailAutomation.router';
 
 jest.mock('@config/url-configs', () => ({ getUrlConfigs: jest.fn() }));
 jest.mock('../../mailAutomation.service', () => ({ mailAutomationService: { completeConnect: jest.fn() } }));
+jest.mock('../../gmail.oauth', () => ({ ...jest.requireActual('../../gmail.oauth'), oauthStatePurpose: jest.fn() }));
+jest.mock('@modules/ai/intel/connectors/gmail/gmailAccount.service', () => ({ intelGmailAccounts: { callbackRedirect: jest.fn() } }));
+jest.mock('@modules/platform/googleDrive/googleDrive.accounts', () => ({ GOOGLE_DRIVE_PURPOSE: 'google_drive_connect', googleDriveAccounts: { callbackRedirect: jest.fn() } }));
 jest.mock('@observability/log', () => ({ logs: { server: { error: jest.fn() } } }));
 
 const app = express().use('/gmail', buildGmailOAuthRouter());
@@ -61,5 +67,35 @@ describe('the Gmail OAuth callback', () => {
   it('reports a failure that was not an Error by its text', async () => {
     complete.mockRejectedValue('plain failure');
     expect((await land('?code=c&state=s')).searchParams.get('error')).toBe('plain failure');
+  });
+});
+
+describe('the flows that share the callback', () => {
+  it('hands a Google Drive connection to the Drive accounts with what Google sent', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue('google_drive_connect');
+    (googleDriveAccounts.callbackRedirect as jest.Mock).mockResolvedValue('https://marketing.duncit.test/studio/google-drive?tab=accounts&connected=admin%40duncit.test');
+    const url = await land('?code=c&state=signed');
+    expect(url.pathname).toBe('/studio/google-drive');
+    expect(googleDriveAccounts.callbackRedirect).toHaveBeenCalledWith({ code: 'c', state: 'signed', denied: '' });
+    expect(oauthStatePurpose).toHaveBeenCalledWith('signed');
+    expect(complete).not.toHaveBeenCalled();
+    expect(intelGmailAccounts.callbackRedirect).not.toHaveBeenCalled();
+  });
+
+  it('hands a Duncit Intel mailbox to Intel', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue('intel_gmail_connect');
+    (intelGmailAccounts.callbackRedirect as jest.Mock).mockResolvedValue('https://intel.duncit.test/connectors');
+    expect((await land('?error=access_denied&state=signed')).host).toBe('intel.duncit.test');
+    expect(intelGmailAccounts.callbackRedirect).toHaveBeenCalledWith({ code: '', state: 'signed', denied: 'access_denied' });
+    expect(googleDriveAccounts.callbackRedirect).not.toHaveBeenCalled();
+  });
+
+  it('never reads a purpose without a state, and keeps a forged state on Mail Automation', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue(null);
+    complete.mockResolvedValue({ account: { email: 'help@duncit.com' }, alreadyConnected: false });
+    expect((await land('?code=c&state=forged')).pathname).toBe('/mail-automation');
+    await land('?code=c');
+    expect(oauthStatePurpose).toHaveBeenCalledTimes(1);
+    expect(googleDriveAccounts.callbackRedirect).not.toHaveBeenCalled();
   });
 });

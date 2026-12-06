@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
 import { logs } from '@observability/log';
 import { directReel } from '../../reel.director';
-import { driveAccountEmail, driveFile, driveFolder, type DriveEntry } from '../../reel.drive';
+import { driveAccountEmail, driveFile, driveFolder, driveIdentity, type DriveEntry } from '../../reel.drive';
 import { ReelProjectModel } from '../../reel.model';
 import { reelService, type ReelUploadInput } from '../../reel.service';
 import { emptySpec } from '../../reel.edit';
@@ -11,6 +11,7 @@ jest.mock('../../reel.director', () => ({ directReel: jest.fn() }));
 jest.mock('../../reel.drive', () => ({
   ...jest.requireActual('../../reel.drive'),
   driveAccountEmail: jest.fn(),
+  driveIdentity: jest.fn(),
   driveFile: jest.fn(),
   driveFolder: jest.fn(),
 }));
@@ -23,6 +24,7 @@ jest.mock('../../reel.media', () => ({
 
 const mockDirect = directReel as jest.Mock;
 const mockEmail = driveAccountEmail as jest.Mock;
+const mockIdentity = driveIdentity as jest.Mock;
 const mockFile = driveFile as jest.Mock;
 const mockFolder = driveFolder as jest.Mock;
 const mockError = logs.server.error as jest.Mock;
@@ -155,11 +157,27 @@ describe('reelService — projects', () => {
 describe('reelService — Drive', () => {
   it('reports whether Drive is connected, and as whom', async () => {
     mockEmail.mockResolvedValueOnce('');
-    await expect(reelService.driveStatus()).resolves.toEqual({ configured: false, service_account_email: '' });
-    mockEmail.mockResolvedValueOnce('reels@duncit-drive.iam.gserviceaccount.com');
+    mockIdentity.mockResolvedValueOnce({ source: 'SERVICE_ACCOUNT', email: '' });
+    await expect(reelService.driveStatus()).resolves.toEqual({
+      configured: false,
+      service_account_email: '',
+      source: 'SERVICE_ACCOUNT',
+      account_email: '',
+    });
+    const sa = 'reels@duncit-drive.iam.gserviceaccount.com';
+    mockEmail.mockResolvedValueOnce(sa);
+    mockIdentity.mockResolvedValueOnce({ source: 'SERVICE_ACCOUNT', email: sa });
+    await expect(reelService.driveStatus()).resolves.toEqual({ configured: true, service_account_email: sa, source: 'SERVICE_ACCOUNT', account_email: sa });
+  });
+
+  it('reports the connected Google account when Drive is reached as a person, keeping the service account address', async () => {
+    mockEmail.mockResolvedValueOnce('');
+    mockIdentity.mockResolvedValueOnce({ source: 'OAUTH', email: 'admin@duncit.com' });
     await expect(reelService.driveStatus()).resolves.toEqual({
       configured: true,
-      service_account_email: 'reels@duncit-drive.iam.gserviceaccount.com',
+      service_account_email: '',
+      source: 'OAUTH',
+      account_email: 'admin@duncit.com',
     });
   });
 

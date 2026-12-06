@@ -7,6 +7,7 @@ jest.mock('@modules/ai/reel/reel.drive', () => ({
   ...jest.requireActual('@modules/ai/reel/reel.drive'),
   driveFile: jest.fn(),
   driveContent: jest.fn(),
+  driveAccessAdvice: jest.fn(async () => 'Share it with reels@sa.test (Viewer).'),
 }));
 
 import fsp from 'node:fs/promises';
@@ -92,7 +93,7 @@ describe('downloadDriveFile', () => {
 
   it('says so when Drive refuses the file', async () => {
     content.mockResolvedValueOnce(new Response('no', { status: 403 }));
-    await expect(downloadDriveFile(entry('VIDEO'), path.join(dir, 'd'), 100)).rejects.toThrow("url: Google Drive would not hand over that file (HTTP 403). Share it with Duncit's Drive account.");
+    await expect(downloadDriveFile(entry('VIDEO'), path.join(dir, 'd'), 100)).rejects.toThrow("url: Google Drive would not hand over that file (HTTP 403). Share it with reels@sa.test (Viewer).");
     content.mockResolvedValueOnce(new Response(null, { status: 200 }));
     await expect(downloadDriveFile(entry('VIDEO'), path.join(dir, 'e'), 100)).rejects.toThrow('(HTTP 200)');
   });

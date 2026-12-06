@@ -66,12 +66,14 @@ const PUBLISHING = group('shell.nav.publishing', 'calendar', [
 ]);
 
 // What is made here before it is published: reels cut by chat from Drive footage,
-// pod banners, and the Media Library of logos, backgrounds, photos and stickers they use.
+// pod banners, the Media Library of logos, backgrounds, photos and stickers they use,
+// and the Google Drive all of it is cut from.
 const CREATE = group('shell.nav.create', 'movie', [
   leaf('shell.nav.reelStudio', '/studio/reels', 'movie'),
   leaf('shell.nav.videoGeneration', VIDEO_GENERATION_PATH, 'videoSparkle'),
   leaf('shell.nav.banners', '/studio/banners', 'image'),
   leaf('shell.nav.mediaLibrary', '/studio/media', 'upload'),
+  leaf('shell.nav.googleDrive', '/studio/google-drive', 'backup'),
 ]);
 
 // Reaching the leads: sequences of emails, WhatsApp messages and hand-sent DMs.

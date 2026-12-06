@@ -768,6 +768,32 @@ export const WA_EVENTS: readonly WaEvent[] = [
     fires: 'A club-admin application is rejected',
     params: ['Recipient name', 'Reason'],
   },
+  // A freelancer books the same interview from the Earn with Duncit website.
+  // Clearing it drafts no record, so there is no approved message.
+  {
+    key: 'FREELANCER_ONBOARDING_BOOKED',
+    campaign: 'freelancer_onboarding_book',
+    audience: 'USER',
+    category: 'account',
+    fires: 'A freelancer books an onboarding interview',
+    params: ['Recipient name', 'Date', 'Time'],
+  },
+  {
+    key: 'FREELANCER_ONBOARDING_INTERVIEW',
+    campaign: 'freelancer_interview_scheduled',
+    audience: 'USER',
+    category: 'account',
+    fires: 'The freelancer interview is scheduled',
+    params: ['Recipient name', 'Date', 'Time', 'Meet'],
+  },
+  {
+    key: 'FREELANCER_ONBOARDING_REJECTED',
+    campaign: 'freelancer_rejected',
+    audience: 'USER',
+    category: 'account',
+    fires: 'A freelancer application is rejected',
+    params: ['Recipient name', 'Reason'],
+  },
   {
     key: 'CLUB_ADMIN_HOST_HELP',
     campaign: 'clubadmin_host_request',
@@ -1130,6 +1156,14 @@ export const WA_EVENTS: readonly WaEvent[] = [
     audience: 'CLUB_ADMIN',
     category: 'reminder',
     fires: 'A scheduled club-admin onboarding call starts within the reminder window (Onboarding > Meetings > Availability)',
+    params: ['Recipient name', 'Date', 'Time', 'Meeting link'],
+  },
+  {
+    key: 'FREELANCER_ONBOARDING_REMINDER',
+    campaign: 'onboarding_meeting_reminder',
+    audience: 'USER',
+    category: 'reminder',
+    fires: 'A scheduled freelancer onboarding call starts within the reminder window (Onboarding > Meetings > Availability)',
     params: ['Recipient name', 'Date', 'Time', 'Meeting link'],
   },
   {

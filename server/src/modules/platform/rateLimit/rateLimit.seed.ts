@@ -284,6 +284,26 @@ const SEED_RULES = [
     message: 'Too many attempts. Please wait a few minutes before trying again.',
   },
   {
+    // Its codes sit under "Sign-in and one-time codes" like the Venue Kit's; the
+    // booking that spends them is metered here.
+    name: 'Earn with Duncit meeting booking',
+    description:
+      'Booking an onboarding meeting on an Earn with Duncit role page (club admin, host, venue, brand, freelancer). Each booking needs a fresh email code, so a real visitor books once; this caps a script replaying the form from one address.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operation_type: 'MUTATION',
+    operations: ['bookEarnMeeting'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 10,
+    window_seconds: 300,
+    block_seconds: 300,
+    message: 'Too many attempts. Please wait a few minutes before trying again.',
+  },
+  {
     // A campaign's form carries a captcha and only a live campaign takes it; this
     // caps a script replaying it from one address.
     name: 'Website campaign forms',

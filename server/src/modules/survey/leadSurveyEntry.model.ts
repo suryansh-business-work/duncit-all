@@ -34,7 +34,8 @@ const leadSurveyEntrySchema = new Schema(
     answers: { type: [answerSchema], default: [] },
     filled: { type: Boolean, default: false },
     submitted_at: { type: Date, default: null },
-    // staff user id (MANUAL), 'external' (LINK), or the gate user id (APP).
+    // staff user id (MANUAL), 'external' (LINK), or the gate user id (APP;
+    // 'website' when a guest booked from the Earn with Duncit website).
     submitted_by: { type: String, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }

@@ -306,4 +306,11 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   'gift-card-order-out-for-delivery',
   'gift-card-order-delivery-failed',
   'gift-card-order-delivered',
+  // The Earn with Duncit role pages' email code and the freelancer onboarding
+  // emails, first shipped 2026-12-06.
+  'earn-meeting-otp',
+  'freelancer-onboarding-booked',
+  'freelancer-onboarding-interview',
+  'freelancer-meeting-rescheduled',
+  'freelancer-onboarding-rejected',
 ]);

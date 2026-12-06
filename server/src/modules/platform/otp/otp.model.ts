@@ -48,6 +48,10 @@ export const OTP_PURPOSES = [
   // can never stand in for the email proof, and neither can open an account.
   'VENUE_KIT_EMAIL',
   'VENUE_KIT_PHONE',
+  // A visitor booking an onboarding meeting on an Earn with Duncit role page
+  // proves their mailbox. Its own purpose so the proof can only book a meeting,
+  // never sign anybody in or register Venue Kit interest.
+  'EARN_MEETING_EMAIL',
 ] as const;
 export type OtpPurpose = (typeof OTP_PURPOSES)[number];
 

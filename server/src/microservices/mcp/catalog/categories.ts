@@ -343,6 +343,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   surveyTypeDefs: 'crm',
 
   meetingTypeDefs: 'onboarding',
+  earnMeetingTypeDefs: 'onboarding',
   onboardingIntroTypeDefs: 'onboarding',
   leadSurveyTypeDefs: 'onboarding',
 

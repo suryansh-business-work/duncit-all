@@ -225,6 +225,17 @@ describe('email.service dynamic logo', () => {
     );
     expect(sendMailMock.mock.calls[0][0].subject).toBe('Your spot was filled — Yoga');
   });
+
+  it('sendEarnMeetingOtpEmail mails the website booking code on its own template', async () => {
+    getBrandingMock.mockResolvedValue({ logo_url: 'https://cdn.test/brand.png' });
+    renderMock.mockResolvedValue({ html: '<p>ok</p>' });
+
+    const result = await loadService().sendEarnMeetingOtpEmail({ to: 'asha@example.com', name: 'Asha', otp: '482913', expiresMinutes: '10' });
+
+    expect(renderMock).toHaveBeenCalledWith('earn-meeting-otp', expect.objectContaining({ name: 'Asha', otp: '482913', expiresMinutes: '10' }));
+    expect(sendMailMock.mock.calls[0][0]).toMatchObject({ to: 'asha@example.com', subject: 'Your Duncit meeting verification code' });
+    expect(result.skipped).toBeFalsy();
+  });
 });
 
 describe('the unsubscribe link an email carries', () => {

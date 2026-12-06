@@ -9,8 +9,9 @@ export const meetingResolvers = {
   // Lazily resolve the linked onboarded record's status — only hit when a query
   // selects it (the Earn cards do; the portal table does not), so no N+1 there.
   OnboardingMeeting: {
-    onboarded_status: (parent: { user_id: string; kind: SurveyKind }) =>
-      meetingService.onboardedStatusFor(parent.user_id, parent.kind),
+    // A website guest's row has no account, so no onboarded record yet.
+    onboarded_status: (parent: { user_id: string | null; kind: SurveyKind }) =>
+      parent.user_id ? meetingService.onboardedStatusFor(parent.user_id, parent.kind) : null,
   },
   Query: {
     myMeeting: (_p: unknown, args: { kind: SurveyKind }, ctx: GraphQLContext) => {
@@ -33,10 +34,10 @@ export const meetingResolvers = {
       requireAuth(ctx);
       return meetingService.availability();
     },
-    meetingSlots: (_p: unknown, args: { kind?: SurveyKind | null; exclude_meeting_id?: string | null }, ctx: GraphQLContext) => {
-      const user = requireAuth(ctx);
-      return meetingService.slots(user.id, { kind: args.kind ?? null, excludeMeetingId: args.exclude_meeting_id ?? null });
-    },
+    // Public: the Earn with Duncit website offers slots before anyone signs in.
+    // It reveals only which times are free, never who holds the others.
+    meetingSlots: (_p: unknown, args: { kind?: SurveyKind | null; exclude_meeting_id?: string | null }, ctx: GraphQLContext) =>
+      meetingService.slots(ctx.user?.id ?? null, { kind: args.kind ?? null, excludeMeetingId: args.exclude_meeting_id ?? null }),
     meetingHolidays: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireAuth(ctx);
       return meetingService.holidays();

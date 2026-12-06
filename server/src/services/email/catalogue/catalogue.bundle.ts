@@ -243,6 +243,20 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.ecommOnboardingRejected.body':
     'We reviewed your application to sell on Duncit and are not able to approve it this time. The reason is below, and you are welcome to apply again.',
 
+  // --- Freelancer onboarding (no approved email: clearing drafts nothing) ---
+  'email.freelancerOnboardingBooked.title': 'Your freelancer interview is booked',
+  'email.freelancerOnboardingBooked.body':
+    'Thanks for wanting to freelance with Duncit. We have your interview slot below — it is a short call about your skills and the work you want to take on.',
+  'email.freelancerOnboardingScheduled.title': 'Your freelancer interview is confirmed',
+  'email.freelancerOnboardingScheduled.body':
+    'Your freelancer interview is confirmed for the time below. The call link is in this email, so keep it handy.',
+  'email.freelancerOnboardingRescheduled.title': 'Your freelancer interview has moved',
+  'email.freelancerOnboardingRescheduled.body':
+    'Your freelancer interview has been moved. The new slot is below — nothing else about your application changes, and we will see you then.',
+  'email.freelancerOnboardingRejected.title': 'About your freelancer application',
+  'email.freelancerOnboardingRejected.body':
+    'We reviewed your application to freelance with Duncit and are not able to take it forward this time. The reason is below, and you are welcome to apply again.',
+
   // --- Club admin onboarding and account -----------------------------------
   'email.clubAdminOnboardingBooked.title': 'Your club admin interview is booked',
   'email.clubAdminOnboardingBooked.body':

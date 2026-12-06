@@ -20,7 +20,23 @@ const REMINDER_EVENT: Record<string, string> = {
   VENUE: 'VENUE_ONBOARDING_REMINDER',
   ECOMM: 'ECOMM_ONBOARDING_REMINDER',
   CLUB_ADMIN: 'CLUB_ADMIN_ONBOARDING_REMINDER',
+  FREELANCER: 'FREELANCER_ONBOARDING_REMINDER',
 };
+
+interface ReminderGuest {
+  name: string;
+  email: string;
+  phone_extension: string;
+  phone_number: string;
+}
+
+/** Who a reminder goes to when the row is a website guest's: no account, so
+ * the proved email and the typed number (the booking requires both) stand in. */
+const guestContact = (guest: ReminderGuest) => ({
+  name: guest.name,
+  email: guest.email,
+  destination: `${guest.phone_extension}${guest.phone_number}`,
+});
 
 /** What the reminder says when staff have not added the call link yet. */
 const LINK_PENDING = 'shared by our team before the call';
@@ -55,7 +71,7 @@ export async function runMeetingReminders(now = Date.now()): Promise<void> {
     status: 'SCHEDULED',
     scheduled_at: { $gt: new Date(now), $gte: new Date(edge - WINDOW_MS), $lte: new Date(edge) },
   })
-    .select('kind user_id scheduled_at meeting_link reminded_for')
+    .select('kind user_id guest scheduled_at meeting_link reminded_for')
     .lean();
   if (meetings.length === 0) return;
   const users = await loadNotifyRecipients(meetings.map((meeting) => meeting.user_id));
@@ -64,15 +80,17 @@ export async function runMeetingReminders(now = Date.now()): Promise<void> {
     const scheduledAt = meeting.scheduled_at as Date;
     // eslint-disable-next-line no-await-in-loop -- one claim per meeting, sequential like every other sweep
     if (!(await claim(meeting._id, scheduledAt))) continue;
-    const user = users.get(String(meeting.user_id)) ?? null;
-    const name = recipientName(user);
+    const user = meeting.user_id ? (users.get(String(meeting.user_id)) ?? null) : null;
+    const guest = meeting.guest && !meeting.user_id ? guestContact(meeting.guest) : null;
+    const name = guest ? guest.name : recipientName(user);
+    const email = guest ? guest.email : user?.auth?.email;
     const when = slotPartsTz(scheduledAt.toISOString(), offset);
     const link = meeting.meeting_link || LINK_PENDING;
     // eslint-disable-next-line no-await-in-loop -- AiSensy rate-limits; one at a time
     await Promise.all([
-      user?.auth?.email
+      email
         ? sendEmail({
-            to: user.auth.email,
+            to: email,
             subject: `Reminder: your Duncit onboarding call on ${when.date}`,
             template: 'meeting-reminder',
             category: 'notification',
@@ -83,6 +101,7 @@ export async function runMeetingReminders(now = Date.now()): Promise<void> {
         event: REMINDER_EVENT[meeting.kind] ?? REMINDER_EVENT.HOST,
         entityId: `${String(meeting._id)}:${scheduledAt.getTime()}`,
         user,
+        destination: guest?.destination ?? null,
         name,
         params: [name, when.date, when.time, link],
       }),

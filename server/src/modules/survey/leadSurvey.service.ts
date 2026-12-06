@@ -10,6 +10,7 @@ import { LeadSurveyEntryModel, type LeadSurveyEntity } from './leadSurveyEntry.m
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import type { CacheCarrier } from '@utils/request-cache';
 import { matchedUserForLead } from '@modules/crm/leadUserMatch/leadUserMatch';
+import type { MeetingGuest, GuestSurvey } from './meeting.service';
 
 const iso = (v: any) => (v instanceof Date ? v.toISOString() : v ?? null);
 // Returned as `any` — the lead models have structurally different docs, so
@@ -194,50 +195,47 @@ export const leadSurveyService = {
     if (!user) return;
     const entity = ENTITY_FOR_KIND[kind];
     if (!entity) return; // kinds without a CRM lead entity (e.g. CLUB_ADMIN)
-    const Model = modelFor(entity);
     const email = user.auth?.email || '';
-    const phone = user.auth?.phone?.number || '';
-    const name = [user.profile?.first_name, user.profile?.last_name].filter(Boolean).join(' ').trim() || email || 'Onboarding user';
-
     const response = await SurveyResponseModel.findOne({ user_id: new Types.ObjectId(userId), kind }).sort({ submitted_at: -1 }).lean();
     const survey: any = response ? await SurveyModel.findById((response as any).survey_id).lean() : null;
-
-    let lead = await findLeadByContact(Model, email, phone);
-    if (!lead) {
-      const contacts = [{ name, email, mobile_number: phone, whatsapp_number: phone }];
-      const base: any = {
-        contacts,
-        lead_source: 'App Onboarding',
+    await upsertGateLead(entity, {
+      contact: {
+        name: [user.profile?.first_name, user.profile?.last_name].filter(Boolean).join(' ').trim() || email || 'Onboarding user',
+        email,
+        phone: user.auth?.phone?.number || '',
+        city: user.profile?.city || '',
+      },
+      scope: {
         super_category_id: survey?.super_category_id ?? null,
-        category_ids: survey?.category_id ? [survey.category_id] : [],
-        sub_category_ids: survey?.sub_category_id ? [survey.sub_category_id] : [],
-      };
-      if (entity === 'HOST_LEAD') {
-        lead = await Model.create({ ...base, host_name: name });
-      } else if (entity === 'ECOMM_LEAD') {
-        lead = await Model.create({ ...base, seller_name: name });
-      } else {
-        lead = await Model.create({
-          ...base,
-          venue_name: `${name}'s venue`,
-          city: user.profile?.city || 'Not provided',
-          full_address: 'Provided via app onboarding',
-        });
-      }
-    }
+        category_id: survey?.category_id ?? null,
+        sub_category_id: survey?.sub_category_id ?? null,
+      },
+      leadSource: 'App Onboarding',
+      entry: response ? { survey_id: response.survey_id, answers: cleanAnswers(response.answers), by: userId } : null,
+    });
+  },
 
-    if (response) {
-      await LeadSurveyEntryModel.findOneAndUpdate(
-        { entity, lead_id: lead._id, survey_id: (response as any).survey_id, source: 'APP' },
-        {
-          $set: {
-            answers: cleanAnswers((response as any).answers),
-            filled: true, submitted_at: new Date(), submitted_by: userId, generated_by: userId,
-          },
-        },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
-      );
-    }
+  /**
+   * The same lead, for a website GUEST booking: the contact is the guest's
+   * proved email and typed number, the taxonomy is what they picked, and the
+   * survey entry is their answers as the meeting row stored them. Best-effort,
+   * like `syncFromGate`.
+   */
+  async syncFromGuest(guest: MeetingGuest, kind: SurveyKind, scope: GuestLeadScope, survey: GuestSurvey | null) {
+    const entity = ENTITY_FOR_KIND[kind];
+    if (!entity) return; // kinds without a CRM lead entity (CLUB_ADMIN, FREELANCER)
+    await upsertGateLead(entity, {
+      contact: { name: guest.name, email: guest.email, phone: guest.phone_number, city: '' },
+      scope: {
+        super_category_id: scope.super_category_id || null,
+        category_id: scope.category_id || null,
+        sub_category_id: scope.sub_category_id || null,
+      },
+      leadSource: 'Website Onboarding',
+      entry: survey
+        ? { survey_id: survey.survey_id, answers: survey.answers.map((a) => ({ qid: a.qid, value: a.answer, values: [] })), by: 'website' }
+        : null,
+    });
   },
 
   /**
@@ -261,6 +259,60 @@ async function resolveCategoryRefs(ids: any[] = []): Promise<{ id: string; name:
   const cats = await CategoryModel.find({ _id: { $in: list } }).select('name').lean();
   const byId = new Map(cats.map((c: any) => [String(c._id), c.name as string]));
   return list.filter((id) => byId.has(id)).map((id) => ({ id, name: byId.get(id) as string }));
+}
+
+/** Taxonomy a website guest picked, as the booking input carries it. */
+export interface GuestLeadScope {
+  super_category_id?: string | null;
+  category_id?: string | null;
+  sub_category_id?: string | null;
+}
+
+interface GateLeadInput {
+  contact: { name: string; email: string; phone: string; city: string };
+  scope: { super_category_id: unknown; category_id: unknown; sub_category_id: unknown };
+  leadSource: string;
+  entry: { survey_id: unknown; answers: { qid: string; value: string | null; values: string[] }[]; by: string } | null;
+}
+
+/**
+ * Find the CRM lead behind this contact, or raise one, then keep the
+ * onboarding survey entry on it. Shared by account and website-guest bookings
+ * so both land in the CRM the same way.
+ */
+async function upsertGateLead(entity: LeadSurveyEntity, input: GateLeadInput) {
+  const Model = modelFor(entity);
+  const { name, email, phone, city } = input.contact;
+  let lead = await findLeadByContact(Model, email, phone);
+  if (!lead) {
+    const { super_category_id, category_id, sub_category_id } = input.scope;
+    const base = {
+      contacts: [{ name, email, mobile_number: phone, whatsapp_number: phone }],
+      lead_source: input.leadSource,
+      super_category_id: super_category_id ?? null,
+      category_ids: category_id ? [category_id] : [],
+      sub_category_ids: sub_category_id ? [sub_category_id] : [],
+    };
+    if (entity === 'HOST_LEAD') {
+      lead = await Model.create({ ...base, host_name: name });
+    } else if (entity === 'ECOMM_LEAD') {
+      lead = await Model.create({ ...base, seller_name: name });
+    } else {
+      lead = await Model.create({
+        ...base,
+        venue_name: `${name}'s venue`,
+        city: city || 'Not provided',
+        full_address: 'Provided via app onboarding',
+      });
+    }
+  }
+  if (!input.entry) return;
+  const { survey_id, answers, by } = input.entry;
+  await LeadSurveyEntryModel.findOneAndUpdate(
+    { entity, lead_id: lead._id, survey_id, source: 'APP' },
+    { $set: { answers, filled: true, submitted_at: new Date(), submitted_by: by, generated_by: by } },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  );
 }
 
 async function findLeadByContact(Model: any, email: string, phone: string) {

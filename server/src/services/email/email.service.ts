@@ -879,6 +879,17 @@ export function sendVenueKitOtpEmail(opts: {
   });
 }
 
+/** The code a visitor types on an Earn with Duncit role page before an onboarding meeting is booked. */
+export function sendEarnMeetingOtpEmail(opts: { to: string; name: string; otp: string; expiresMinutes: string }) {
+  return sendEmail({
+    to: opts.to,
+    subject: 'Your Duncit meeting verification code',
+    template: 'earn-meeting-otp',
+    category: 'authentication',
+    vars: opts,
+  });
+}
+
 /**
  * "Your password was changed" — the notice AFTER a password moves, whichever
  * door moved it.

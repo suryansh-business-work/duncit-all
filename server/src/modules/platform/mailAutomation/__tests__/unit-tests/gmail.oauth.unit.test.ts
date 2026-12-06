@@ -8,8 +8,10 @@ import {
   exchangeCode,
   gmailRedirectUri,
   googleOAuthCredentials,
+  oauthStatePurpose,
   readIdToken,
   refreshAccessToken,
+  revokeGoogleToken,
   signOAuthState,
   verifyOAuthState,
 } from '../../gmail.oauth';
@@ -174,5 +176,43 @@ describe('readIdToken', () => {
     expect(readIdToken(undefined)).toEqual({ email: '', sub: '' });
     expect(readIdToken('header-only')).toEqual({ email: '', sub: '' });
     expect(readIdToken(`h.${Buffer.from('not json').toString('base64url')}.s`)).toEqual({ email: '', sub: '' });
+  });
+});
+
+describe('revokeGoogleToken', () => {
+  let spy: jest.SpyInstance;
+  beforeEach(() => {
+    spy = jest.spyOn(globalThis, 'fetch');
+  });
+  afterEach(() => spy.mockRestore());
+
+  it('posts the token to Google and answers null when Google takes it back', async () => {
+    spy.mockResolvedValue(new Response(null, { status: 200 }));
+    await expect(revokeGoogleToken('rt-1')).resolves.toBeNull();
+    const [url, init] = spy.mock.calls[0];
+    expect(url).toBe('https://oauth2.googleapis.com/revoke');
+    expect(init).toMatchObject({ method: 'POST' });
+    expect(String(init.body)).toBe('token=rt-1');
+  });
+
+  it('answers why when Google refuses, and never throws', async () => {
+    spy.mockResolvedValueOnce(new Response(null, { status: 400 }));
+    await expect(revokeGoogleToken('rt-1')).resolves.toBe('Google answered 400 to the token revocation');
+    spy.mockRejectedValueOnce(new Error('offline'));
+    await expect(revokeGoogleToken('rt-1')).resolves.toBe('offline');
+    spy.mockRejectedValueOnce('timeout');
+    await expect(revokeGoogleToken('rt-1')).resolves.toBe('timeout');
+  });
+});
+
+describe('oauthStatePurpose', () => {
+  it('reads the flow a genuine state was signed for', () => {
+    expect(oauthStatePurpose(signOAuthState('user-1', 'google_drive_connect'))).toBe('google_drive_connect');
+  });
+
+  it('answers null for a forged state or one that names no flow', () => {
+    expect(oauthStatePurpose('not-a-token')).toBeNull();
+    expect(oauthStatePurpose(jwt.sign({ purpose: 'google_drive_connect' }, 'another-secret'))).toBeNull();
+    expect(oauthStatePurpose(jwt.sign({ uid: 'u', purpose: 7 }, SECRET))).toBeNull();
   });
 });

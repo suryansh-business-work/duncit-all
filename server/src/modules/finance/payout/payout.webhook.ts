@@ -1,6 +1,12 @@
 import express, { Router, type Request, type Response } from 'express';
 import { logs } from '@observability/log';
-import { payoutWebhookSecrets, verifyPayoutWebhookSignature } from './razorpayX.gateway';
+import {
+  payoutWebhookSecrets,
+  validationSummaryOf,
+  verifyPayoutWebhookSignature,
+  type FundAccountValidationSummary,
+} from './razorpayX.gateway';
+import { applyValidation } from '@modules/access/verification/verification.bank';
 import { settlePayout, subjectOfReference, type SettleOutcome } from './payout.settle';
 import type { PayoutSubjectKind } from './payout.model';
 
@@ -22,6 +28,11 @@ import type { PayoutSubjectKind } from './payout.model';
  *  - Events this system does not act on are acknowledged with 200 and ignored.
  *
  * Only `payout.processed` can make a withdrawal or a transfer PAID.
+ *
+ * The same endpoint takes `fund_account.validation.completed` and
+ * `fund_account.validation.failed` — the answer to a ₹1 bank check started by
+ * account verification — and hands it to {@link applyValidation}, which is
+ * idempotent in the same way. Add both events to the same Razorpay webhook.
  */
 export const PAYOUT_WEBHOOK_PATH = '/razorpay-payouts';
 
@@ -69,6 +80,16 @@ export function payoutEventOf(body: Body): PayoutEvent | null {
   };
 }
 
+const VALIDATION_EVENTS = new Set(['fund_account.validation.completed', 'fund_account.validation.failed']);
+
+/** The ₹1 bank check answer one delivery carries, or null when it is not one. Pure. */
+export function validationEventOf(body: Body): FundAccountValidationSummary | null {
+  if (!VALIDATION_EVENTS.has(text(body.event))) return null;
+  const payload = (body.payload ?? {}) as Record<string, { entity?: Entity } | undefined>;
+  const summary = validationSummaryOf(payload['fund_account.validation']?.entity ?? {});
+  return summary.id ? summary : null;
+}
+
 function parse(raw: Buffer): Body | null {
   try {
     const body = JSON.parse(raw.toString('utf8')) as unknown;
@@ -91,6 +112,12 @@ async function handle(req: Request, res: Response) {
   }
   const body = parse(raw);
   if (!body) return res.status(400).json({ ok: false });
+
+  const validation = validationEventOf(body);
+  if (validation) {
+    const applied = await applyValidation(validation);
+    return res.status(200).json({ ok: true, applied: applied === 'APPLIED' });
+  }
 
   const event = payoutEventOf(body);
   if (!event) return res.status(200).json({ ok: true, ignored: true });

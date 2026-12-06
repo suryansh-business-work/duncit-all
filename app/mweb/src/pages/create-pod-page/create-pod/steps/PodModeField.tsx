@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
+import { layout } from '@duncit/auth-tokens';
 import VideocamRoundedIcon from '@mui/icons-material/VideocamRounded';
 import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
@@ -9,6 +10,9 @@ import { SURFACE_SX } from '../../../../theme';
 import { UI } from '../../../../components/ui-standard/layout';
 import { popIn } from '../motion';
 import type { CreatePodForm } from '../create-pod.types';
+
+/** A screen narrower than the shared compact width: the cards stack (native twin's rule). */
+const COMPACT = `@media (max-width: ${layout.compactWidth - 0.02}px)`;
 
 interface ModeCardProps {
   value: 'PHYSICAL' | 'VIRTUAL';
@@ -47,6 +51,8 @@ function ModeCard({ value, icon, title, hint, selected, onPick }: Readonly<ModeC
         transition: theme.transitions.create(['border-color', 'background-color', 'transform'], { duration: theme.transitions.duration.short }),
         '&:active': { transform: 'scale(0.98)' },
         '&.Mui-focusVisible': { outline: `3px solid ${theme.palette.primary.main}`, outlineOffset: 2 },
+        // Stacked, each card is a full-width row; the right inset keeps the text clear of the check.
+        [COMPACT]: { flex: 'none', minHeight: 0, flexDirection: 'row', alignItems: 'center', pr: 5 },
       })}
     >
       <Box aria-hidden sx={{ width: 40, height: 40, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: selected ? 'primary.main' : 'action.hover', color: selected ? 'primary.contrastText' : 'text.primary' }}>
@@ -67,8 +73,9 @@ function ModeCard({ value, icon, title, hint, selected, onPick }: Readonly<ModeC
 }
 
 /** Physical or virtual — decides whether Where & when asks for a venue or a
- * meeting. Two cards side by side, each saying what it means, so the choice
- * reads without knowing the words. Native twin: PodModeField. */
+ * meeting. Two cards side by side (one under the other on a narrow screen),
+ * each saying what it means, so the choice reads without knowing the words.
+ * Native twin: PodModeField. */
 export default function PodModeField({ form }: Readonly<{ form: CreatePodForm }>) {
   const { control, setValue } = form;
   const { t } = useTranslation();
@@ -89,7 +96,7 @@ export default function PodModeField({ form }: Readonly<{ form: CreatePodForm }>
             setValue('club_id', '', { shouldDirty: true });
           };
           return (
-            <Stack data-testid="create-pod-mode" role="radiogroup" aria-labelledby="create-pod-mode-label" direction="row" spacing={1.25}>
+            <Stack data-testid="create-pod-mode" role="radiogroup" aria-labelledby="create-pod-mode-label" direction="row" spacing={1.25} useFlexGap sx={{ [COMPACT]: { flexDirection: 'column' } }}>
               <ModeCard
                 value="PHYSICAL"
                 icon={<StorefrontRoundedIcon />}

@@ -2,6 +2,7 @@ import { useMemo, type MutableRefObject } from 'react';
 import { Link, Typography } from '@mui/material';
 import { DuncitTable, type DuncitColumn, type TableFetch } from '@duncit/table';
 import MeetingRowActions from '../MeetingRowActions';
+import MeetingSourceChip from '../MeetingSourceChip';
 import type { OnboardingMeeting } from '../queries';
 import { useTranslation } from '@duncit/app-settings';
 import {
@@ -68,6 +69,7 @@ export default function MeetingsTable({
           }}>
           {m.user_email || m.contact_phone || ''}
         </Typography>
+        <MeetingSourceChip meeting={m} />
       </>
     );
     const renderActions = (m: OnboardingMeeting) => (

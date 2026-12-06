@@ -110,6 +110,11 @@ jobs:
       - name: Sharded test results add up
         run: node --test scripts/lib/unit-results.test.mjs
 
+      # The pre-commit hook's version bump (member app + mWeb + CRM app): the
+      # semver step, the store build number and the lockfile rewrite.
+      - name: App version bump rules
+        run: node --test scripts/lib/app-version.test.mjs
+
       # The post-deploy runtime checks in deploy.yml: what the smoke test calls a
       # failure, the ledger row it writes, and deploy/rollback.sh run for real
       # against a fake docker. A rule changed here changes what rolls back a deploy.

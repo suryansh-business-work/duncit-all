@@ -198,6 +198,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       // The CRM app's More › AI usage: the person's own, and asking the admins for more (waits for a yes).
       'QUERY:myAiUsage',
       'MUTATION:requestMoreAiUsage',
+      // A lead's Verification tab: the matched account's verifications, masked (portal and CRM app).
+      'QUERY:crmLeadVerifications',
       // The AI Call dialog's model picker: the models Tech switched on.
       'QUERY:openAiModelOptions',
       // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).
@@ -436,6 +438,10 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:venueRegistrationConfig',
       'QUERY:venues',
       'QUERY:venuesTable',
+      // Verification › Settings (the one KYC vendor, the daily caps) and Verification › Logs.
+      'QUERY:verificationLogsTable',
+      'QUERY:verificationSettings',
+      'MUTATION:updateVerificationSettings',
       'MUTATION:adjustHealth',
       'MUTATION:adminCreateVenue',
       'MUTATION:adminCreateVenueSlots',
@@ -649,7 +655,23 @@ export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
         ],
       ],
       ['a gift card’s code is the card’s value', ['MUTATION:redeemGiftCard', 'MUTATION:redeemPhysicalGiftCard', 'QUERY:giftCardByCode']],
-      ['identity documents are the person’s to send', ['MUTATION:submitAddressVerification', 'MUTATION:submitVerification']],
+      [
+        'identity documents are the person’s to send',
+        [
+          'MUTATION:submitAadhaarVerification',
+          'MUTATION:submitAddressVerification',
+          'MUTATION:submitPanVerification',
+          'MUTATION:submitVerification',
+        ],
+      ],
+      [
+        'a ₹1 bank check costs money and proves the person’s own account, so they start it in the app',
+        ['MUTATION:refreshBankVerification', 'MUTATION:submitBankVerification'],
+      ],
+      [
+        'an Aadhaar OTP goes to the person’s own Aadhaar-linked phone, so only they can ask for and type it',
+        ['MUTATION:requestAadhaarOtp', 'MUTATION:verifyAadhaarOtp'],
+      ],
       ['leaving Duncit is asked for in the app', ['MUTATION:submitAccountDeletionRequest']],
       ['asking the admins for more AI usage is the person’s own choice', ['MUTATION:requestMoreAiUsage']],
       [

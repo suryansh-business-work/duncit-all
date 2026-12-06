@@ -2,17 +2,18 @@ import { createHash } from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { parseServiceAccount, serviceAccountToken } from '@utils/googleServiceAccount';
+import { activeAccessToken, activeDriveAccount, type DriveIdentitySource } from '@modules/platform/googleDrive/googleDrive.credential';
 import type { ReelAssetKind } from './reel.model';
 
 /**
  * Google Drive, as far as Reel Studio needs it: read a folder, read a file.
  *
- * The server signs in as a SERVICE ACCOUNT (the Google Drive entry in Tech >
- * Environment), so nobody connects a personal Google account and there is no
- * consent screen. A folder is readable when it is shared with that account's
- * email, or with "Anyone with the link" — Drive treats the account like any
- * other signed-in reader. The scope is read-only on purpose: the studio never
- * writes to, moves or deletes anything in someone's Drive.
+ * The server signs in as the DEFAULT CONNECTED GOOGLE ACCOUNT when one is
+ * connected (Marketing › Google Drive › Accounts, googleDrive.credential) and
+ * then sees everything that person can open in Drive. With none it signs in as
+ * the SERVICE ACCOUNT (the Google Drive entry in Tech > Environment), which
+ * sees only what is shared with its email or with "Anyone with the link". The
+ * studio itself only ever reads: it never writes to, moves or deletes anything.
  *
  * Deliberately no database: the service decides which files a project keeps;
  * this file only talks to Google.
@@ -77,16 +78,49 @@ export async function driveAccountEmail(): Promise<string> {
   }
 }
 
+export interface DriveIdentity {
+  source: DriveIdentitySource;
+  /** The connected person's address, or the service account's; '' when neither is set up. */
+  email: string;
+}
+
+/** Who Drive is reached as right now: the default connected account, else the service account. */
+export async function driveIdentity(): Promise<DriveIdentity> {
+  const account = await activeDriveAccount();
+  if (account) return { source: 'OAUTH', email: account.email };
+  return { source: 'SERVICE_ACCOUNT', email: await driveAccountEmail() };
+}
+
+/** What to do when Drive will not open something, for whichever identity Drive is reached as. */
+export async function driveAccessAdvice(level: 'read' | 'edit' = 'read'): Promise<string> {
+  const { source, email } = await driveIdentity();
+  if (source === 'OAUTH') {
+    return `The connected Google account ${email} cannot open it. Ask its owner to share it with ${email}, or connect a Google account that can open it (Marketing › Google Drive › Accounts).`;
+  }
+  const how = level === 'edit' ? 'Viewer to read and download, Editor to rename, move, share or trash' : 'Viewer';
+  return `Share it, or the folder it is in, with ${email} (${how}), or set it to "Anyone with the link". To reach everything a Google Workspace user can open, connect that account in Marketing › Google Drive › Accounts.`;
+}
+
 /**
- * A Drive access token, reused until shortly before Google would expire it.
- * Keyed on the credential itself, so replacing the key in the Tech portal
- * takes effect on the next call rather than an hour later. Read-only unless
- * the caller asks for another scope.
+ * A Drive access token: the default connected Google account's when there is
+ * one (googleDrive.credential refreshes it), otherwise the service account's.
  */
 export async function driveToken(scope: string = SCOPE): Promise<string> {
+  return (await activeAccessToken()) ?? serviceAccountDriveToken(scope);
+}
+
+/**
+ * The service account's token, reused until shortly before Google would expire
+ * it. Keyed on the key itself, so replacing it in the Tech portal takes effect
+ * on the next call rather than an hour later. For the scope the caller asks for
+ * (driveToken passes read-only unless told otherwise).
+ */
+export async function serviceAccountDriveToken(scope: string): Promise<string> {
   const json = await accountJson();
   if (!json) {
-    throw configError('Google Drive is not connected. Add a Google Drive entry in Tech portal → Environment.');
+    throw configError(
+      'Google Drive is not connected. Connect a Google account in Marketing › Google Drive › Accounts, or add a Google Drive service account in Tech portal → Environment.'
+    );
   }
   const fingerprint = createHash('sha256').update(json).digest('hex');
   const held = cached.get(scope);
@@ -128,10 +162,7 @@ async function refusal(res: Response, what: string): Promise<GraphQLError> {
   const data = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
   const reason = data.error?.message ?? 'no reason given';
   if (res.status === 404 || res.status === 403) {
-    const email = await driveAccountEmail();
-    return driveError(
-      `Google Drive cannot open ${what}. Share it with ${email} (Viewer), or set it to "Anyone with the link". Google said: ${reason}`
-    );
+    return driveError(`Google Drive cannot open ${what}. ${await driveAccessAdvice()} Google said: ${reason}`);
   }
   return driveError(`Google Drive refused the request (HTTP ${res.status}): ${reason}`);
 }

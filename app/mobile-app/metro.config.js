@@ -20,6 +20,8 @@ config.resolver.extraNodeModules = {
   ...config.resolver.extraNodeModules,
   'date-fns': path.resolve(__dirname, 'node_modules/date-fns'),
   'date-fns-tz': path.resolve(__dirname, 'node_modules/date-fns-tz'),
+  // @duncit/verification imports @duncit/forms/schemas from packages/verification/ (empty in CI).
+  '@duncit/forms': path.resolve(__dirname, 'node_modules/@duncit/forms'),
 };
 
 // Expo SDK 54 enables package exports, so Metro prefers each package's ESM

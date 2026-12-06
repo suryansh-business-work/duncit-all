@@ -31,7 +31,7 @@ const siteUrl =
 
 /** Stock photography is served through Pexels' own resizer rather than at full
  * resolution, since the originals are several megabytes each. */
-const photo = (id: string, width: number) =>
+export const photo = (id: string, width: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
 
 export interface EarnPath {
@@ -82,8 +82,8 @@ const build = (t: SiteTranslate) => ({
     // main site, so the header links across instead of duplicating them.
     links: [
       { label: t('website.earn.nav.aboutUs'), href: `${mainSiteUrl}/about` },
-      { label: t('website.earn.nav.howItWorks'), href: '#how' },
-      { label: t('website.earn.nav.earnWithDuncit'), href: '#paths' },
+      { label: t('website.earn.nav.howItWorks'), href: '/#how' },
+      { label: t('website.earn.nav.earnWithDuncit'), href: '/#paths' },
       { label: t('website.earn.nav.resources'), href: `${mainSiteUrl}/safety/resources` },
       { label: t('website.earn.nav.blog'), href: `${mainSiteUrl}/blog` },
     ],
@@ -118,8 +118,9 @@ const build = (t: SiteTranslate) => ({
       t('website.earn.hero.ribbon5'),
     ],
   },
-  // The same five journeys the app offers (@duncit/onboarding journeys), each
-  // deep-linking into its start, so the site and the Earn screen do not drift apart.
+  // The same five journeys the app offers (@duncit/onboarding journeys). Each
+  // opens its own page on this site, which books the same onboarding call the
+  // app's Earn gate books, without signing in.
   pathsSection: {
     eyebrow: t('website.earn.paths.sectionEyebrow'),
     headingLead: t('website.earn.paths.sectionHeadingLead'),
@@ -135,7 +136,7 @@ const build = (t: SiteTranslate) => ({
       text: t('website.earn.paths.venueText'),
       image: photo('2813132', 800),
       imageAlt: t('website.earn.paths.venueImageAlt'),
-      href: `${mwebUrl}/survey/venue`,
+      href: '/venue',
       cta: t('website.earn.paths.venueCta'),
       tag: t('website.earn.paths.venueTag'),
       chips: [t('website.earn.paths.venueChip1'), t('website.earn.paths.venueChip2')],
@@ -146,7 +147,7 @@ const build = (t: SiteTranslate) => ({
       text: t('website.earn.paths.hostText'),
       image: photo('34766307', 800),
       imageAlt: t('website.earn.paths.hostImageAlt'),
-      href: `${mwebUrl}/survey/host`,
+      href: '/host',
       cta: t('website.earn.paths.hostCta'),
       tag: t('website.earn.paths.hostTag'),
       chips: [t('website.earn.paths.hostChip1'), t('website.earn.paths.hostChip2')],
@@ -157,7 +158,7 @@ const build = (t: SiteTranslate) => ({
       text: t('website.earn.paths.clubText'),
       image: photo('8111879', 800),
       imageAlt: t('website.earn.paths.clubImageAlt'),
-      href: `${mwebUrl}/survey/club_admin`,
+      href: '/club-admin',
       cta: t('website.earn.paths.clubCta'),
       tag: t('website.earn.paths.clubTag'),
       chips: [t('website.earn.paths.clubChip1'), t('website.earn.paths.clubChip2')],
@@ -168,7 +169,7 @@ const build = (t: SiteTranslate) => ({
       text: t('website.earn.paths.brandText'),
       image: photo('13013767', 800),
       imageAlt: t('website.earn.paths.brandImageAlt'),
-      href: `${mwebUrl}/survey/ecomm`,
+      href: '/ecomm',
       cta: t('website.earn.paths.brandCta'),
       tag: t('website.earn.paths.brandTag'),
       chips: [t('website.earn.paths.brandChip1'), t('website.earn.paths.brandChip2')],
@@ -179,8 +180,7 @@ const build = (t: SiteTranslate) => ({
       text: t('website.earn.paths.gigText'),
       image: photo('2608517', 800),
       imageAlt: t('website.earn.paths.gigImageAlt'),
-      // Self-serve: the freelancer profile, not a survey gate.
-      href: `${mwebUrl}/earn/freelancer`,
+      href: '/freelancer',
       cta: t('website.earn.paths.gigCta'),
       tag: t('website.earn.paths.gigTag'),
       chips: [t('website.earn.paths.gigChip1'), t('website.earn.paths.gigChip2')],
@@ -441,9 +441,9 @@ const build = (t: SiteTranslate) => ({
       {
         label: t('website.earn.footer.groupProduct'),
         links: [
-          { label: t('website.earn.footer.earnWithUs'), href: '#paths' },
-          { label: t('website.earn.footer.howItWorks'), href: '#how' },
-          { label: t('website.earn.footer.earningsEstimator'), href: '#calculator' },
+          { label: t('website.earn.footer.earnWithUs'), href: '/#paths' },
+          { label: t('website.earn.footer.howItWorks'), href: '/#how' },
+          { label: t('website.earn.footer.earningsEstimator'), href: '/#calculator' },
           { label: t('website.earn.footer.resources'), href: `${mainSiteUrl}/safety/resources` },
           { label: t('website.earn.footer.blog'), href: `${mainSiteUrl}/blog` },
         ],
@@ -451,10 +451,10 @@ const build = (t: SiteTranslate) => ({
       {
         label: t('website.earn.footer.groupCommunity'),
         links: [
-          { label: t('website.earn.footer.forHosts'), href: `${mwebUrl}/survey/host` },
-          { label: t('website.earn.footer.forVenues'), href: `${mwebUrl}/survey/venue` },
-          { label: t('website.earn.footer.forClubs'), href: `${mwebUrl}/survey/club_admin` },
-          { label: t('website.earn.footer.forBrands'), href: `${mwebUrl}/survey/ecomm` },
+          { label: t('website.earn.footer.forHosts'), href: '/host' },
+          { label: t('website.earn.footer.forVenues'), href: '/venue' },
+          { label: t('website.earn.footer.forClubs'), href: '/club-admin' },
+          { label: t('website.earn.footer.forBrands'), href: '/ecomm' },
           { label: t('website.earn.footer.community'), href: `${mainSiteUrl}/community` },
         ],
       },

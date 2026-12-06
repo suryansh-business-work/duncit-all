@@ -1,11 +1,18 @@
 import { gql } from '@apollo/client';
+import type { OnboardingKind } from '../../utils/onboardingKinds';
 
-export type SurveyKind = 'VENUE' | 'HOST' | 'ECOMM' | 'CLUB_ADMIN';
+export type SurveyKind = OnboardingKind;
+
+/** One question and what the applicant put — the row every answers block lists. */
+export interface SurveyAnswerItem {
+  label: string;
+  answer: string;
+}
 
 export interface UserSurveyResponse {
   kind: SurveyKind;
   title: string;
-  items: { label: string; answer: string }[];
+  items: SurveyAnswerItem[];
 }
 
 /** What an applicant answered in the Earn with Duncit gate, per kind. Read by

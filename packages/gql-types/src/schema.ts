@@ -9,6 +9,13 @@ export type Scalars = {
   Float: { input: number; output: number; }
 };
 
+/** An Aadhaar OTP was sent to the mobile number linked with the Aadhaar. */
+export type AadhaarOtpRequest = {
+  __typename?: 'AadhaarOtpRequest';
+  aadhaar_last4: Scalars['String']['output'];
+  expires_in_seconds: Scalars['Int']['output'];
+};
+
 export type AccountDeletionCronFrequency =
   | 'DAILY'
   | 'WEEKLY';
@@ -5734,10 +5741,26 @@ export type BankChangeRequestInput = {
   proof_url: Scalars['String']['input'];
 };
 
+/** Where the ₹1 bank check stands: IN_PROGRESS (waiting for the bank), MATCHED (confirmed, name matched — approved), MISMATCH (confirmed under another name — an admin decides), FAILED (the bank could not confirm the account). */
+export type BankCheckState =
+  | 'FAILED'
+  | 'IN_PROGRESS'
+  | 'MATCHED'
+  | 'MISMATCH';
+
 export type BankPayoutMethod =
   | 'IMPS'
   | 'NEFT'
   | 'UPI';
+
+/** A bank account (IMPS / NEFT: holder, number, IFSC) or a UPI ID (holder, UPI ID) to verify with Razorpay's ₹1 check. */
+export type BankVerificationInput = {
+  account_holder_name: Scalars['String']['input'];
+  account_number?: InputMaybe<Scalars['String']['input']>;
+  ifsc_code?: InputMaybe<Scalars['String']['input']>;
+  payout_method: WithdrawalMethod;
+  upi_id?: InputMaybe<Scalars['String']['input']>;
+};
 
 /**
  * What a venue's or a host's pod banners are made from. A kit nobody has saved
@@ -5815,6 +5838,32 @@ export type BillingDetails = {
   phone: Scalars['String']['output'];
   pincode: Scalars['String']['output'];
   state: Scalars['String']['output'];
+};
+
+export type BookEarnMeetingInput = {
+  accepted_policy_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  age_confirmed?: InputMaybe<Scalars['Boolean']['input']>;
+  answers?: InputMaybe<Array<SurveyAnswerInput>>;
+  category_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Create a Duncit account for this email (off by default). Needs whatsapp_token, age_confirmed and accepted_policy_ids. */
+  create_account?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The token verifyEarnMeetingEmailOtp returned. */
+  email_token: Scalars['String']['input'];
+  kind: SurveyKind;
+  marketing_opt_in?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** The WhatsApp number the onboarding team reaches the applicant on. */
+  phone_extension: Scalars['String']['input'];
+  phone_number: Scalars['String']['input'];
+  /** One of the free meetingSlots start_at instants. */
+  requested_at: Scalars['String']['input'];
+  sub_category_id?: InputMaybe<Scalars['ID']['input']>;
+  super_category_id?: InputMaybe<Scalars['ID']['input']>;
+  /** The activeSurveyFor survey the answers belong to (required when one applies). */
+  survey_id?: InputMaybe<Scalars['ID']['input']>;
+  /** From verifySignupWhatsAppOtp — proves the WhatsApp number when create_account is on. */
+  whatsapp_token?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** One booking resolved from a booking deep link (the receipt email's View Booking CTA). */
@@ -17308,6 +17357,55 @@ export type EarnCardImagesInput = {
   venue?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** What a website booking was attached to. */
+export type EarnMeetingBookedAs =
+  /** An account already held the proved email. */
+  | 'ACCOUNT'
+  /** No account: a guest meeting, linked to an account at approval. */
+  | 'GUEST'
+  /** The visitor switched on account creation; a new account holds the meeting. */
+  | 'NEW_ACCOUNT';
+
+export type EarnMeetingBooking = {
+  __typename?: 'EarnMeetingBooking';
+  booked_as: EarnMeetingBookedAs;
+  meeting: OnboardingMeeting;
+};
+
+export type EarnMeetingEmailOtpInput = {
+  captcha_answer?: InputMaybe<Scalars['String']['input']>;
+  /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
+  captcha_token?: InputMaybe<Scalars['String']['input']>;
+  email: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+};
+
+/** The one-shot email proof bookEarnMeeting spends. */
+export type EarnMeetingEmailProof = {
+  __typename?: 'EarnMeetingEmailProof';
+  /** True when a Duncit account already holds the proved address — the meeting joins that account. */
+  has_account: Scalars['Boolean']['output'];
+  token: Scalars['String']['output'];
+};
+
+export type EarnMeetingEmailVerifyInput = {
+  code: Scalars['String']['input'];
+  email: Scalars['String']['input'];
+};
+
+/** An Earn with Duncit email code that was issued. */
+export type EarnMeetingOtpRequest = {
+  __typename?: 'EarnMeetingOtpRequest';
+  /** ISO instant the code stops working. */
+  expires_at: Scalars['String']['output'];
+  expires_in_minutes: Scalars['Int']['output'];
+  resend_after_seconds: Scalars['Int']['output'];
+  /** Whether a provider really carried the code. */
+  sent: Scalars['Boolean']['output'];
+  /** The code itself, ONLY while no provider is configured. Null whenever a real send happened. */
+  test_code?: Maybe<Scalars['String']['output']>;
+};
+
 /** Where the Earn section sits on the home page. */
 export type EarnPosition =
   | 'AFTER_DOWNLOAD'
@@ -18307,6 +18405,7 @@ export type EnvCategory =
   | 'APPLE_SIGNIN'
   | 'APPLE_WALLET'
   | 'APP_STORE_CONNECT'
+  | 'CASHFREE_KYC'
   | 'CLOUDFLARE'
   | 'EMAIL'
   | 'GEMINI'
@@ -18329,6 +18428,7 @@ export type EnvCategory =
   | 'PIXABAY'
   | 'RAZORPAY'
   | 'REMOTION'
+  | 'SANDBOX_KYC'
   | 'SERPER'
   | 'SERVAM'
   | 'SHIPROCKET'
@@ -18341,6 +18441,7 @@ export type EnvCategory =
   | 'SOCIAL_X'
   | 'SOCIAL_YOUTUBE'
   | 'SONARQUBE'
+  | 'SUREPASS_KYC'
   | 'TRUECALLER'
   | 'TURN'
   | 'TWILIO'
@@ -20593,11 +20694,80 @@ export type GoogleAuthInput = {
   portal_key?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** A Google account connected with Connect with Google. */
+export type GoogleDriveAccount = {
+  __typename?: 'GoogleDriveAccount';
+  /** ISO 8601. */
+  connected_at: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** Every Drive call signs in as the default account. With none, as the service account. */
+  is_default: Scalars['Boolean']['output'];
+  /** Why Google last refused to refresh access; empty while it works. Reconnect to fix. */
+  last_error: Scalars['String']['output'];
+  /** ISO 8601; empty while it works. */
+  last_error_at: Scalars['String']['output'];
+  /** The access the person granted. */
+  scopes: Array<Scalars['String']['output']>;
+  /** ISO 8601. */
+  updated_at: Scalars['String']['output'];
+};
+
+export type GoogleDriveCheck = {
+  __typename?: 'GoogleDriveCheck';
+  detail: Scalars['String']['output'];
+  /** What to do; empty when nothing is needed. */
+  fix: Scalars['String']['output'];
+  /** oauth_client, service_account, accounts, scope, identity, reach, token, drive_api or listing. */
+  key: Scalars['String']['output'];
+  status: GoogleDriveCheckStatus;
+};
+
+export type GoogleDriveCheckStatus =
+  | 'FAIL'
+  | 'PASS'
+  /** Not run because an earlier check failed. */
+  | 'SKIPPED'
+  | 'WARN';
+
+export type GoogleDriveDiagnostics = {
+  __typename?: 'GoogleDriveDiagnostics';
+  account_email: Scalars['String']['output'];
+  /** ISO 8601. */
+  checked_at: Scalars['String']['output'];
+  checks: Array<GoogleDriveCheck>;
+  source: GoogleDriveIdentitySource;
+};
+
+/** Files with identical bytes (same MD5 and size). */
+export type GoogleDriveDuplicateGroup = {
+  __typename?: 'GoogleDriveDuplicateGroup';
+  count: Scalars['Int']['output'];
+  files: Array<GoogleDriveFile>;
+  md5_checksum: Scalars['String']['output'];
+  size_bytes: Scalars['Float']['output'];
+  /** Bytes freed by keeping one copy. */
+  wasted_bytes: Scalars['Float']['output'];
+};
+
+export type GoogleDriveDuplicates = {
+  __typename?: 'GoogleDriveDuplicates';
+  files_scanned: Scalars['Int']['output'];
+  /** Biggest waste first. */
+  groups: Array<GoogleDriveDuplicateGroup>;
+  incomplete: Scalars['Boolean']['output'];
+  /** Groups found, before max_groups cut the list. */
+  total_groups: Scalars['Int']['output'];
+  truncated: Scalars['Boolean']['output'];
+  /** Bytes freed by keeping one copy in every group found. */
+  wasted_bytes: Scalars['Float']['output'];
+};
+
 export type GoogleDriveFile = {
   __typename?: 'GoogleDriveFile';
   can_copy: Scalars['Boolean']['output'];
   can_download: Scalars['Boolean']['output'];
-  /** What the Duncit service account may do with it. */
+  /** What the identity Drive is reached as may do with it. */
   can_edit: Scalars['Boolean']['output'];
   can_move: Scalars['Boolean']['output'];
   can_rename: Scalars['Boolean']['output'];
@@ -20617,6 +20787,8 @@ export type GoogleDriveFile = {
   height: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
   kind: GoogleDriveKind;
+  /** Drive's MD5 of the bytes; equal sums mean identical files. Empty for folders and Google Docs, Sheets and Slides. */
+  md5_checksum: Scalars['String']['output'];
   mime_type: Scalars['String']['output'];
   /** ISO 8601. */
   modified_at: Scalars['String']['output'];
@@ -20630,10 +20802,57 @@ export type GoogleDriveFile = {
   shared_drive_id: Scalars['String']['output'];
   size_bytes: Scalars['Float']['output'];
   starred: Scalars['Boolean']['output'];
+  /** A preview frame for a video or picture, signed like download_url; empty for everything else. */
+  thumbnail_url: Scalars['String']['output'];
   trashed: Scalars['Boolean']['output'];
   /** Where a person opens it in Google Drive. */
   web_view_link: Scalars['String']['output'];
   width: Scalars['Int']['output'];
+};
+
+export type GoogleDriveFolderTreeInput = {
+  /** next_cursor from the stretch before, to carry on. */
+  cursor?: InputMaybe<Scalars['String']['input']>;
+  /** The folder to walk: a folder link or id. */
+  folder: Scalars['String']['input'];
+  /** Also list the sub-folders themselves. Default false. */
+  include_folders?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Only this kind (FOLDER lists the folders themselves); every file when not given. */
+  kind?: InputMaybe<GoogleDriveKind>;
+  /** How many folder levels to go down, 1 to 20; 10 when not given. */
+  max_depth?: InputMaybe<Scalars['Int']['input']>;
+  /** About how many entries to return in this stretch, 1 to 1000; 200 when not given. A stretch can hold up to 200 more, because a Drive page is never cut in half. */
+  max_files?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** Who Drive is reached as. */
+export type GoogleDriveIdentitySource =
+  /** The default connected Google account: everything that person can open in Drive. */
+  | 'OAUTH'
+  /** The service account in Tech › Environment: only what is shared with its address. */
+  | 'SERVICE_ACCOUNT';
+
+export type GoogleDriveImportInput = {
+  /** Up to 10 Google Drive file links or ids: pictures, videos or sound files. */
+  files: Array<Scalars['String']['input']>;
+  /** The Media Library folder to file them in (its id); the top level when not given. */
+  folder_id?: InputMaybe<Scalars['String']['input']>;
+  /** The library kind for pictures (LOGO, BACKGROUND, PHOTO or STICKER; PHOTO when not given). Videos and sound files are always VIDEO and AUDIO. */
+  kind?: InputMaybe<MediaAssetKind>;
+  /** Where the copies are kept: AUTO (default), IMAGEKIT or VPS. */
+  storage?: InputMaybe<UploadStorage>;
+};
+
+/** What happened to one file of an import. */
+export type GoogleDriveImportOutcome = {
+  __typename?: 'GoogleDriveImportOutcome';
+  /** The new Media Library file's id when ok. */
+  asset_id: Scalars['String']['output'];
+  /** Why it was not imported; empty when ok. */
+  error: Scalars['String']['output'];
+  file_id: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
 };
 
 /** What a Drive file is. */
@@ -20652,6 +20871,13 @@ export type GoogleDriveKind =
   | 'SPREADSHEET'
   | 'VIDEO';
 
+export type GoogleDriveKindStat = {
+  __typename?: 'GoogleDriveKindStat';
+  bytes: Scalars['Float']['output'];
+  count: Scalars['Int']['output'];
+  kind: GoogleDriveKind;
+};
+
 export type GoogleDrivePermission = {
   __typename?: 'GoogleDrivePermission';
   display_name: Scalars['String']['output'];
@@ -20662,6 +20888,16 @@ export type GoogleDrivePermission = {
   role: Scalars['String']['output'];
   /** USER, GROUP, DOMAIN or ANYONE. */
   type: Scalars['String']['output'];
+};
+
+/** What a stats or duplicates run reads: one folder tree, one Shared Drive, or (neither given) everything the identity can see. */
+export type GoogleDriveScanInput = {
+  /** A folder link or id: it and every folder below it. */
+  folder?: InputMaybe<Scalars['String']['input']>;
+  /** Only this kind; every file when not given. */
+  kind?: InputMaybe<GoogleDriveKind>;
+  /** Only this Shared Drive (its id from googleSharedDrives). */
+  shared_drive_id?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** Every filter is optional and they all apply together. With none, the newest files come first. */
@@ -20680,6 +20916,8 @@ export type GoogleDriveSearchInput = {
   page_size?: InputMaybe<Scalars['Int']['input']>;
   /** next_page_token from the page before, for the next page. */
   page_token?: InputMaybe<Scalars['String']['input']>;
+  /** ALL (default), MY_DRIVE or SHARED_WITH_ME. MY_DRIVE and SHARED_WITH_ME cannot be combined with folder or shared_drive_id. */
+  scope?: InputMaybe<GoogleDriveSearchScope>;
   /** Only this Shared Drive (its id from googleSharedDrives). */
   shared_drive_id?: InputMaybe<Scalars['String']['input']>;
   /** true for starred files only, false for the rest. */
@@ -20696,6 +20934,15 @@ export type GoogleDriveSearchResult = {
   /** Pass it back as page_token for the next page; empty on the last page. */
   next_page_token: Scalars['String']['output'];
 };
+
+/** Where a search looks. */
+export type GoogleDriveSearchScope =
+  /** Everywhere the identity can see (the default). */
+  | 'ALL'
+  /** The top level of the identity's own My Drive. */
+  | 'MY_DRIVE'
+  /** What other people shared with the identity. */
+  | 'SHARED_WITH_ME';
 
 export type GoogleDriveShareInput = {
   /** For DOMAIN, such as duncit.com. */
@@ -20731,12 +20978,86 @@ export type GoogleDriveShareType =
   /** One person, by email. */
   | 'USER';
 
-/** Whether the server can reach Google Drive, and the address files must be shared with. */
+export type GoogleDriveStats = {
+  __typename?: 'GoogleDriveStats';
+  /** Per kind; kinds with no files are left out. */
+  by_kind: Array<GoogleDriveKindStat>;
+  /** Files counted (folders are not files). */
+  files: Scalars['Int']['output'];
+  /** Folders read; 0 when everything was searched at once. */
+  folders_scanned: Scalars['Int']['output'];
+  /** True when Drive said its search could not cover everything. */
+  incomplete: Scalars['Boolean']['output'];
+  /** ISO 8601. */
+  scanned_at: Scalars['String']['output'];
+  total_bytes: Scalars['Float']['output'];
+  /** True when the run stopped at its limit (25,000 files or 2,000 folders) before reading everything. */
+  truncated: Scalars['Boolean']['output'];
+};
+
+/** Whether the server can reach Google Drive, and as whom. */
 export type GoogleDriveStatus = {
   __typename?: 'GoogleDriveStatus';
+  /** The address Drive is reached as right now. A file or folder must be open to this address. */
+  account_email: Scalars['String']['output'];
+  /** How many Google accounts are connected. */
+  accounts: Scalars['Int']['output'];
   configured: Scalars['Boolean']['output'];
-  /** Share a file or folder with this address: Viewer to read and download, Editor to rename, move, share or trash. */
+  /** Whether a Google OAuth client is set up, so accounts can be connected. */
+  oauth_configured: Scalars['Boolean']['output'];
+  /** The redirect URI the Google OAuth client must list. */
+  redirect_uri: Scalars['String']['output'];
+  /** The service account in Tech › Environment; '' when none. Drive is reached as it only while source is SERVICE_ACCOUNT: then share a file or folder with it (Viewer to read and download, Editor to rename, move, share or trash). */
   service_account_email: Scalars['String']['output'];
+  /** OAUTH: as the default connected Google account. SERVICE_ACCOUNT: as the service account. */
+  source: GoogleDriveIdentitySource;
+};
+
+export type GoogleDriveStorage = {
+  __typename?: 'GoogleDriveStorage';
+  display_name: Scalars['String']['output'];
+  /** Of usage_bytes, what Drive files take. */
+  drive_bytes: Scalars['Float']['output'];
+  /** Who Google says the identity is. */
+  email: Scalars['String']['output'];
+  /** 0 when the account's storage has no limit. */
+  limit_bytes: Scalars['Float']['output'];
+  source: GoogleDriveIdentitySource;
+  /** Of usage_bytes, what the Drive trash takes. */
+  trash_bytes: Scalars['Float']['output'];
+  usage_bytes: Scalars['Float']['output'];
+};
+
+/** One file found by a folder tree walk. */
+export type GoogleDriveTreeEntry = {
+  __typename?: 'GoogleDriveTreeEntry';
+  /** 0 for files directly in the walked folder. */
+  depth: Scalars['Int']['output'];
+  file: GoogleDriveFile;
+  /** The folders between the walked folder and this file's folder, joined with ' / '; empty for files directly in it. */
+  path: Scalars['String']['output'];
+};
+
+export type GoogleDriveTreePage = {
+  __typename?: 'GoogleDriveTreePage';
+  entries: Array<GoogleDriveTreeEntry>;
+  /** Folders fully read in this stretch. */
+  folders_read: Scalars['Int']['output'];
+  /** Pass it back as cursor for the rest; empty when every file below the folder has been listed. */
+  next_cursor: Scalars['String']['output'];
+  /** Sub-folders deeper than max_depth that were not opened. */
+  skipped_folders: Scalars['Int']['output'];
+};
+
+export type GoogleDriveUploadInput = {
+  /** A description for the file in Drive. */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** The folder to put it in: a folder link or id. */
+  folder: Scalars['String']['input'];
+  /** The file's name in Drive; taken from the link when not given. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** The public https link of the file to upload. Private and internal addresses are refused; the size cap is the Upload Settings one for its kind. */
+  url: Scalars['String']['input'];
 };
 
 export type GoogleSharedDrive = {
@@ -21191,6 +21512,14 @@ export type GrowthTotals = {
   total_leads: Scalars['Float']['output'];
   venue_leads: Scalars['Float']['output'];
   venues: Scalars['Float']['output'];
+};
+
+/** One answer a website guest gave, with the question as it read when they answered. */
+export type GuestSurveyAnswer = {
+  __typename?: 'GuestSurveyAnswer';
+  answer: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  qid: Scalars['String']['output'];
 };
 
 export type HealthAdjustment = {
@@ -23852,6 +24181,29 @@ export type JoinSource =
   | 'PAID'
   | 'REFERRAL';
 
+/** An outside KYC vendor for PAN and Aadhaar checks. */
+export type KycVendor =
+  | 'CASHFREE'
+  | 'SANDBOX'
+  | 'SUREPASS';
+
+/** The verification vendor setting: one vendor, or NONE for a manual review of every PAN and Aadhaar. */
+export type KycVendorMode =
+  | 'CASHFREE'
+  | 'NONE'
+  | 'SANDBOX'
+  | 'SUREPASS';
+
+/** One vendor as the Settings page shows it: are its keys set in Tech > Environment. Never a key's value. */
+export type KycVendorStatus = {
+  __typename?: 'KycVendorStatus';
+  /** False for a vendor without an Aadhaar OTP flow (Cashfree): Aadhaar stays a manual review while it is active. */
+  aadhaar_otp: Scalars['Boolean']['output'];
+  configured: Scalars['Boolean']['output'];
+  test_mode: Scalars['Boolean']['output'];
+  vendor: KycVendor;
+};
+
 /**
  * The backdrop behind each of the four full-page sections of a city's launch
  * waitlist page: the top (live count), Host, Venue Partner and Club Admin. A
@@ -23941,6 +24293,14 @@ export type LeadSurveySource =
   | 'APP'
   | 'LINK'
   | 'MANUAL';
+
+/** A CRM lead's Verification tab: the matched Duncit account's verifications, masked. user_id is null when no account matches the lead's contacts. */
+export type LeadVerifications = {
+  __typename?: 'LeadVerifications';
+  full_name?: Maybe<Scalars['String']['output']>;
+  user_id?: Maybe<Scalars['ID']['output']>;
+  verifications: Array<Verification>;
+};
 
 /** One points ledger row joined to its user and pod, for Admin > Leaderboard. */
 export type LeaderboardAdminPoint = {
@@ -26785,6 +27145,13 @@ export type MeetingSlot = {
   start_at: Scalars['String']['output'];
 };
 
+/** Where an onboarding meeting was requested. */
+export type MeetingSource =
+  /** The apps' Earn gate (mWeb, Android, iOS). */
+  | 'APP'
+  /** The Earn with Duncit website. */
+  | 'WEBSITE';
+
 export type MeetingStatus =
   | 'CANCELLED'
   | 'DONE'
@@ -27636,6 +28003,8 @@ export type Mutation = {
    * the blocked member is never told.
    */
   blockUser: Scalars['Boolean']['output'];
+  /** Public. Books an onboarding meeting from the Earn with Duncit website — for the account holding the proved email, a new account (create_account), or as a guest. */
+  bookEarnMeeting: EarnMeetingBooking;
   /** Book (or resume booking) the courier for a printed order. Spends the ShipRocket wallet. */
   bookGiftCardOrderShipment: GiftCardAdminOrder;
   /** Partner: book, or resume booking, the ShipRocket shipment of an own-brand order. */
@@ -27924,8 +28293,8 @@ export type Mutation = {
   /** Copies the named GoDaddy-only records onto Cloudflare, DNS-only. Never writes GoDaddy. */
   copyDnsToCloudflare: DnsSyncResult;
   /**
-   * A copy of a file (not a folder). Outside a Shared Drive, Google may refuse
-   * because the service account cannot own files.
+   * A copy of a file (not a folder). As the service account, Google may refuse
+   * outside a Shared Drive because a service account owns no storage.
    */
   copyGoogleDriveFile: GoogleDriveFile;
   /** Venue owner answers a host's offer with its own terms (accept / reject: approveVenueSlotRequest / declineVenueSlotRequest). round: the round read. */
@@ -28484,6 +28853,8 @@ export type Mutation = {
    * and unlinking it would lock the user out of their own account.
    */
   disconnectGoogleAccount: ConnectedAccounts;
+  /** Removes a connected Google account and withdraws Duncit's access at Google. When it was the default, Drive goes back to the service account. */
+  disconnectGoogleDriveAccount: Scalars['Boolean']['output'];
   /** Tech portal only: forget the mailbox. Tickets it already opened stay. */
   disconnectMailAutomationAccount: Scalars['Boolean']['output'];
   /** Remove the account, its tokens and everything read from it; the network is asked to forget the token too. */
@@ -28735,6 +29106,8 @@ export type Mutation = {
    * the file only carries whether the feature is on, never the seeding itself.
    */
   importFeatureFlags: FeatureFlagImportResult;
+  /** Copies Drive pictures, videos and sound files into the Marketing Media Library, one by one; each answer says whether it worked. */
+  importGoogleDriveFilesToMediaLibrary: Array<GoogleDriveImportOutcome>;
   /** Rows of cells from a file (header row removed) become leads; bad rows are reported by number. Recorded as a LEAD_IMPORT run. */
   importMarketingLeads: MarketingLeadImportResult;
   /**
@@ -29211,6 +29584,8 @@ export type Mutation = {
   redeemPodReferral: PodMember;
   /** Look up everybody in a saved list again, now. Changes no account and no lead. */
   refreshAudienceContacts: AudienceContactMap;
+  /** Ask Razorpay for the answer to the signed-in user's ₹1 check still in progress. */
+  refreshBankVerification: Verification;
   /** Read a Vobiz call's cost again from its call record (it is read automatically after each call). Returns the updated log. */
   refreshCrmCallCost?: Maybe<CommunicationLog>;
   /** Pull the latest courier tracking for an order now. */
@@ -29417,6 +29792,8 @@ export type Mutation = {
   reportUnitTestWorkspaces: Scalars['Int']['output'];
   /** A STAGING scenario of the steps leading to the session's last error, expecting it not to happen. */
   reproduceClickstreamError: ClickstreamSimulatorScenario;
+  /** Send an Aadhaar OTP to the mobile number linked with this Aadhaar (only when myVerificationOptions.aadhaar_otp). Only the last four digits are kept. */
+  requestAadhaarOtp: AadhaarOtpRequest;
   /**
    * Auth-required: email a confirmation code before asking to be deleted.
    *
@@ -29458,6 +29835,8 @@ export type Mutation = {
    * header. The link names one backup and stops working within minutes.
    */
   requestDbBackupDownload: DbBackupDownload;
+  /** Public, captcha-gated when signed out. Emails a 6-digit code before an Earn with Duncit meeting is booked. */
+  requestEarnMeetingEmailOtp: EarnMeetingOtpRequest;
   /**
    * Email a one-time code to an address this account wants to start using.
    *
@@ -29755,7 +30134,7 @@ export type Mutation = {
   /** A person's privacy review. Nothing is published from a recording without one. */
   reviewSimulatorRecording: SimulatorRecording;
   reviewSocialComment: SocialComment;
-  /** Approve or reject a user's IDENTITY/ADDRESS verification — admin only. */
+  /** Approve or reject a user's verification under review — admin only. A BANK_ACCOUNT is reviewed only when its bank-held name did not match. */
   reviewVerification: Verification;
   /** @deprecated Use decideWithdrawal: it approves, partially approves or rejects, and pays through Razorpay. */
   reviewWithdrawal: WalletWithdrawal;
@@ -30120,6 +30499,8 @@ export type Mutation = {
   /** Support portal: move a report through triage. */
   setFeedbackReportStatus: FeedbackReport;
   setGigJobStatus: GigJob;
+  /** Who every Drive call signs in as from now on — the Drive manager, Reel Studio and the Media Library alike. */
+  setGoogleDriveDefaultAccount: Array<GoogleDriveAccount>;
   setHostActive: Host;
   setHostDeductions: Scalars['Boolean']['output'];
   /** Admin-only: this host's Minimum Advance Days for Pod Creation, 1-30 (null = the platform's Pod Settings value). */
@@ -30382,6 +30763,8 @@ export type Mutation = {
    * password does not belong there.
    */
   startE2eRun: E2eRunStart;
+  /** Google's consent screen for connecting (or reconnecting) a Google account. Open the returned link in a browser and sign in; the browser comes back to Marketing › Google Drive. */
+  startGoogleDriveConnect: Scalars['String']['output'];
   /** Start a lead search in the background; poll igLeadSearches for its progress. */
   startIgLeadSearch: IgLeadSearch;
   /**
@@ -30539,6 +30922,8 @@ export type Mutation = {
   storeUpdateSubscription: StoreSubscription;
   storeVerifyCodOtp: Scalars['Boolean']['output'];
   storeVerifyPayment: StorePlaceOrderResult;
+  /** Submit an Aadhaar card for review — moves AADHAAR to PENDING. The number is checked (shape and checksum) and only its last four digits are kept. */
+  submitAadhaarVerification: Verification;
   /**
    * Ask for the account to be removed.
    *
@@ -30564,6 +30949,8 @@ export type Mutation = {
    * so an unconfigured channel threw the report away.
    */
   submitAppFeedback: SlackSendResult;
+  /** Verify a bank account or UPI ID with Razorpay's ₹1 check (a few per day, set in Onboarding > Verification > Settings). Approved at once when the bank's name matches; otherwise an admin reviews it. */
+  submitBankVerification: Verification;
   submitBouncerFeedback: BouncerFeedback;
   submitContactForm: ContactSubmitResult;
   /** Partner: submit an owned brand for onboarding review. */
@@ -30596,6 +30983,8 @@ export type Mutation = {
   submitLatestBuildToStore: AppBuild;
   /** Public — submit answers via a share token (no auth). */
   submitLeadSurveyByToken: Scalars['Boolean']['output'];
+  /** Submit a PAN. With no vendor active the PAN card is required and goes to an admin (PENDING). With a vendor active (myVerificationOptions.pan_auto_check) the card is optional: the vendor checks the number and the row comes back APPROVED, REJECTED, or PENDING for an admin. */
+  submitPanVerification: Verification;
   /** Signed-in user says money was deducted but the booking did not complete; opens a PAYMENT support ticket linked to the payment. */
   submitPaymentDeductionClaim: PaymentDeductionClaimResult;
   /** Competitor (or host on their behalf): submit or replace an entry. */
@@ -31104,6 +31493,8 @@ export type Mutation = {
   /** Owner sets up their venue's type, capacity, amenities and food settings, at any status. */
   updateVenueSetup: Venue;
   updateVenueSlot: VenueSlot;
+  /** Save Onboarding > Verification > Settings — onboarding managers and super admins. Every change is logged. */
+  updateVerificationSettings: VerificationSettings;
   /** Managers only: switch a model on or off, or change the memory it asks for. */
   updateVideoGenModel: VideoGenSetup;
   updateVideoGenProject: VideoGenProject;
@@ -31136,6 +31527,8 @@ export type Mutation = {
   uploadFileChunk: UploadSession;
   /** Store one file sent as base64 (up to about 10 MB decoded; startChunkedUpload for more). The content is checked against its name and type. UPLOADS write roles. */
   uploadFileContent: StoredUpload;
+  /** Uploads the file behind a public https link into a Drive folder. Large files are streamed in chunks. */
+  uploadGoogleDriveFile: GoogleDriveFile;
   /**
    * Server-side ImageKit upload for admin/device files. This avoids browser
    * signature failures by keeping the private-key upload on the API server.
@@ -31169,8 +31562,12 @@ export type Mutation = {
   venueFoodFeedbackUploadPass: ImagekitAuth;
   /** The venue takes its slot back while the offer is still enrolling; the offer returns to venues' lists and the venue pays the Pod Settings penalty. */
   venueWithdrawAutoPod: AutoPod;
+  /** Verify the 6-digit Aadhaar OTP: APPROVED when the UIDAI name matches the profile, otherwise PENDING for an admin. */
+  verifyAadhaarOtp: Verification;
   /** Record evidence on a queued candidate and rescore it. */
   verifyCrmLeadCandidateEvidence: CrmLeadCandidate;
+  /** Public. Checks the emailed code and returns the proof bookEarnMeeting spends. */
+  verifyEarnMeetingEmailOtp: EarnMeetingEmailProof;
   verifyEmailVerificationOtp: User;
   verifyEnvAccessCode: EnvAccessStatus;
   verifyEventTicketQr: EventTicketVerifyResult;
@@ -32060,6 +32457,11 @@ export type MutationBenchmarkWhisperModelArgs = {
 
 export type MutationBlockUserArgs = {
   user_id: Scalars['ID']['input'];
+};
+
+
+export type MutationBookEarnMeetingArgs = {
+  input: BookEarnMeetingInput;
 };
 
 
@@ -34309,6 +34711,11 @@ export type MutationDisconnectBrandIntegrationArgs = {
 };
 
 
+export type MutationDisconnectGoogleDriveAccountArgs = {
+  account_id: Scalars['ID']['input'];
+};
+
+
 export type MutationDisconnectMailAutomationAccountArgs = {
   id: Scalars['ID']['input'];
 };
@@ -34901,6 +35308,11 @@ export type MutationImportEnvEntriesArgs = {
 
 export type MutationImportFeatureFlagsArgs = {
   flags: Array<ImportFeatureFlagInput>;
+};
+
+
+export type MutationImportGoogleDriveFilesToMediaLibraryArgs = {
+  input: GoogleDriveImportInput;
 };
 
 
@@ -36387,6 +36799,11 @@ export type MutationReproduceClickstreamErrorArgs = {
 };
 
 
+export type MutationRequestAadhaarOtpArgs = {
+  aadhaar_number: Scalars['String']['input'];
+};
+
+
 export type MutationRequestBouncerCallbackArgs = {
   input: RequestCallbackInput;
 };
@@ -36416,6 +36833,11 @@ export type MutationRequestContactPhoneChangeOtpArgs = {
 
 export type MutationRequestDbBackupDownloadArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRequestEarnMeetingEmailOtpArgs = {
+  input: EarnMeetingEmailOtpInput;
 };
 
 
@@ -37908,6 +38330,11 @@ export type MutationSetGigJobStatusArgs = {
 };
 
 
+export type MutationSetGoogleDriveDefaultAccountArgs = {
+  account: Scalars['String']['input'];
+};
+
+
 export type MutationSetHostActiveArgs = {
   active: Scalars['Boolean']['input'];
   host_doc_id: Scalars['ID']['input'];
@@ -38549,6 +38976,11 @@ export type MutationStartE2eRunArgs = {
 };
 
 
+export type MutationStartGoogleDriveConnectArgs = {
+  login_hint?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationStartIgLeadSearchArgs = {
   input: IgLeadSearchInput;
 };
@@ -39052,6 +39484,12 @@ export type MutationStoreVerifyPaymentArgs = {
 };
 
 
+export type MutationSubmitAadhaarVerificationArgs = {
+  aadhaar_number: Scalars['String']['input'];
+  document_url: Scalars['String']['input'];
+};
+
+
 export type MutationSubmitAccountDeletionRequestArgs = {
   input: SubmitAccountDeletionRequestInput;
 };
@@ -39074,6 +39512,11 @@ export type MutationSubmitAddressVerificationArgs = {
 
 export type MutationSubmitAppFeedbackArgs = {
   input: AppFeedbackInput;
+};
+
+
+export type MutationSubmitBankVerificationArgs = {
+  input: BankVerificationInput;
 };
 
 
@@ -39148,6 +39591,12 @@ export type MutationSubmitLatestBuildToStoreArgs = {
 export type MutationSubmitLeadSurveyByTokenArgs = {
   answers: Array<SurveyAnswerInput>;
   token: Scalars['String']['input'];
+};
+
+
+export type MutationSubmitPanVerificationArgs = {
+  document_url?: InputMaybe<Scalars['String']['input']>;
+  pan_number: Scalars['String']['input'];
 };
 
 
@@ -40784,6 +41233,11 @@ export type MutationUpdateVenueSlotArgs = {
 };
 
 
+export type MutationUpdateVerificationSettingsArgs = {
+  input: VerificationSettingsInput;
+};
+
+
 export type MutationUpdateVideoGenModelArgs = {
   input: VideoGenModelInput;
   key: Scalars['ID']['input'];
@@ -40912,6 +41366,11 @@ export type MutationUploadFileContentArgs = {
 };
 
 
+export type MutationUploadGoogleDriveFileArgs = {
+  input: GoogleDriveUploadInput;
+};
+
+
 export type MutationUploadImageToImagekitArgs = {
   allow_documents?: InputMaybe<Scalars['Boolean']['input']>;
   crop?: InputMaybe<UploadCropRectInput>;
@@ -40997,10 +41456,20 @@ export type MutationVenueWithdrawAutoPodArgs = {
 };
 
 
+export type MutationVerifyAadhaarOtpArgs = {
+  otp: Scalars['String']['input'];
+};
+
+
 export type MutationVerifyCrmLeadCandidateEvidenceArgs = {
   decisions: Array<CrmLeadEvidenceDecisionInput>;
   external_checks?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationVerifyEarnMeetingEmailOtpArgs = {
+  input: EarnMeetingEmailVerifyInput;
 };
 
 
@@ -42241,7 +42710,11 @@ export type OnboardingMeeting = {
   dismissed?: Maybe<Scalars['Boolean']['output']>;
   /** The interviewer's post-meeting feedback (set when the meeting is approved / denied). */
   feedback?: Maybe<Scalars['String']['output']>;
+  /** The survey answers a website guest gave (empty for account bookings — read those from userSurveyResponses). */
+  guest_survey_answers: Array<GuestSurveyAnswer>;
   id: Scalars['ID']['output'];
+  /** True while the row is a website guest's with no account linked. */
+  is_guest: Scalars['Boolean']['output'];
   kind: SurveyKind;
   meeting_link?: Maybe<Scalars['String']['output']>;
   notes?: Maybe<Scalars['String']['output']>;
@@ -42253,13 +42726,17 @@ export type OnboardingMeeting = {
   /** Times the user has rescheduled (reschedule is one-time). */
   reschedule_count?: Maybe<Scalars['Int']['output']>;
   scheduled_at?: Maybe<Scalars['String']['output']>;
+  source: MeetingSource;
   status: MeetingStatus;
   sub_category_name?: Maybe<Scalars['String']['output']>;
   /** Taxonomy the applicant chose in the gate. */
   super_category_name?: Maybe<Scalars['String']['output']>;
   updated_at?: Maybe<Scalars['String']['output']>;
+  /** The account's email, or the email a website guest proved with a code. */
   user_email?: Maybe<Scalars['String']['output']>;
-  user_id: Scalars['ID']['output'];
+  /** The applicant's account. Null only for a website guest booking until approval links it to the account behind the guest's email. */
+  user_id?: Maybe<Scalars['ID']['output']>;
+  /** The account's name, or a website guest's typed name. */
   user_name?: Maybe<Scalars['String']['output']>;
 };
 
@@ -50463,6 +50940,8 @@ export type Query = {
   crmLeadQualityVersions: Array<CrmLeadQualityConfig>;
   /** A lead type's stages in funnel order, with how many leads sit in each. */
   crmLeadStages: Array<CrmLeadStage>;
+  /** The verifications of the Duncit account matched to a CRM lead — CRM managers. */
+  crmLeadVerifications: LeadVerifications;
   /** The CRM Leads Dashboard: total leads of every type (WhatsApp leads included) and how they break down. */
   crmLeadsDashboard: CrmLeadsDashboard;
   /** The leads of one type to pick from in Move leads: search (name, city, phone, email), sort, filter and page like the CRM listings. */
@@ -50837,15 +51316,31 @@ export type Query = {
   googleAnalyticsSites: Array<GoogleAnalyticsSite>;
   /** The measurement id a website loads, or null when it has none or it is switched off. Public: every page of every website asks for it. */
   googleAnalyticsTag?: Maybe<Scalars['String']['output']>;
+  /** Every Google account connected to the Drive manager, the default first. */
+  googleDriveAccounts: Array<GoogleDriveAccount>;
+  /** Every check of the Drive connection, each with what to do when it fails. */
+  googleDriveDiagnostics: GoogleDriveDiagnostics;
+  /** Files that are byte-for-byte the same, in a folder tree, a Shared Drive or everything. */
+  googleDriveDuplicates: GoogleDriveDuplicates;
   /** One file or folder. */
   googleDriveFile: GoogleDriveFile;
+  /** Every file below a folder — all sub-folders and all pages — a stretch at a time: follow next_cursor until it is empty. */
+  googleDriveFolderTree: GoogleDriveTreePage;
+  /** How many videos, pictures, sound files and documents there are, and how much they weigh, in a folder tree, a Shared Drive or everything. */
+  googleDriveMediaStats: GoogleDriveStats;
+  /** The top level of the identity's own My Drive, newest first. */
+  googleDriveMyDrive: GoogleDriveSearchResult;
   /** Who a file or folder is shared with. */
   googleDrivePermissions: Array<GoogleDrivePermission>;
-  /** Search, or list a folder, across everything shared with the Duncit Drive account. */
+  /** Search, or list a folder, across everything the identity can open (scope narrows it to My Drive or Shared with me). */
   googleDriveSearch: GoogleDriveSearchResult;
-  /** Whether Drive is connected, and the address to share files with. */
+  /** What other people shared with the identity, newest first. */
+  googleDriveSharedWithMe: GoogleDriveSearchResult;
+  /** Whether Drive is connected, and as whom. */
   googleDriveStatus: GoogleDriveStatus;
-  /** The Shared Drives the Duncit Drive account is a member of. */
+  /** The identity's Google storage: limit, used, Drive and trash. */
+  googleDriveStorage: GoogleDriveStorage;
+  /** Every Shared Drive the identity is a member of. */
   googleSharedDrives: Array<GoogleSharedDrive>;
   graphqlMonitorErrors: Array<GraphqlErrorGroup>;
   /** Every field in the schema, used or not. */
@@ -51235,7 +51730,7 @@ export type Query = {
   meetingAvailability: MeetingAvailability;
   /** Onboarding-team holidays / leave days (block slots; shown on the calendar). */
   meetingHolidays: Array<MeetingHoliday>;
-  /** Bookable slots (others' bookings disabled). Pass kind so the user's own other-flow bookings show unavailable; staff pass exclude_meeting_id to keep the meeting being scheduled selectable. */
+  /** Bookable slots (others' bookings disabled). Public: signed out (the Earn with Duncit website) every booked slot is disabled. Signed in, pass kind so the user's own other-flow bookings show unavailable; staff pass exclude_meeting_id to keep the meeting being scheduled selectable. */
   meetingSlots: Array<MeetingSlot>;
   /** Admin > Membership > Plans > Benefits. */
   membershipBenefits: Array<MembershipBenefit>;
@@ -51570,7 +52065,9 @@ export type Query = {
   myVenues: Array<Venue>;
   /** Owner-scoped table page over the caller's venues (shared table engine). */
   myVenuesTable: VenueTablePage;
-  /** All verification types for the signed-in user (NOT_SUBMITTED when absent). */
+  /** What the signed-in person's verification page may offer now: vendor PAN check, Aadhaar OTP. */
+  myVerificationOptions: VerificationOptions;
+  /** The signed-in user's verifications (NOT_SUBMITTED when absent). Without types: IDENTITY, ADDRESS and EMAIL only — what app versions before AADHAAR, PAN and BANK_ACCOUNT can draw. */
   myVerifications: Array<Verification>;
   myWallet: Wallet;
   /** The caller's own wallet statement. There is no user argument: nobody can ask for another account's. */
@@ -52813,7 +53310,7 @@ export type Query = {
   userSurveyResponses: Array<UserSurveyResponse>;
   /** A user's verifications — admin review (user details). */
   userVerifications: Array<Verification>;
-  /** Server-side table page over a user's verifications — admin review (user details). */
+  /** Server-side table page over a user's verifications, every type — admin review (user details). */
   userVerificationsTable: VerificationTablePage;
   /** Every WhatsApp template message sent, skipped or failed for one person, newest first (Admin › Users › WhatsApp). */
   userWhatsappMessageLogs: WaMessageLogPage;
@@ -52929,6 +53426,10 @@ export type Query = {
   venuesNeedingPricingSetup: Array<VenuePricingSetupGap>;
   /** Admin/onboarding table page over all venues (shared table engine). */
   venuesTable: VenueTablePage;
+  /** Onboarding > Verification > Logs (newest first); user_id narrows it to one person. Onboarding managers and admins. */
+  verificationLogsTable: VerificationLogPage;
+  /** Onboarding > Verification > Settings — onboarding managers and super admins. */
+  verificationSettings: VerificationSettings;
   /** Poll a running FFmpeg compression job for its real progress percentage. */
   videoCompressionJob: VideoCompressionJob;
   /** How each scene would be rendered on the paired computer, and how long it should take. */
@@ -54847,6 +55348,12 @@ export type QueryCrmLeadStagesArgs = {
 };
 
 
+export type QueryCrmLeadVerificationsArgs = {
+  entity_type: CrmEntityType;
+  lead_id: Scalars['ID']['input'];
+};
+
+
 export type QueryCrmLeadsDashboardArgs = {
   input?: InputMaybe<CrmLeadsDashboardInput>;
 };
@@ -55700,8 +56207,31 @@ export type QueryGoogleAnalyticsTagArgs = {
 };
 
 
+export type QueryGoogleDriveDuplicatesArgs = {
+  input?: InputMaybe<GoogleDriveScanInput>;
+  max_groups?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
 export type QueryGoogleDriveFileArgs = {
   file: Scalars['String']['input'];
+};
+
+
+export type QueryGoogleDriveFolderTreeArgs = {
+  input: GoogleDriveFolderTreeInput;
+};
+
+
+export type QueryGoogleDriveMediaStatsArgs = {
+  input?: InputMaybe<GoogleDriveScanInput>;
+};
+
+
+export type QueryGoogleDriveMyDriveArgs = {
+  kind?: InputMaybe<GoogleDriveKind>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  page_token?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -55712,6 +56242,13 @@ export type QueryGoogleDrivePermissionsArgs = {
 
 export type QueryGoogleDriveSearchArgs = {
   input?: InputMaybe<GoogleDriveSearchInput>;
+};
+
+
+export type QueryGoogleDriveSharedWithMeArgs = {
+  kind?: InputMaybe<GoogleDriveKind>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  page_token?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -57036,6 +57573,11 @@ export type QueryMyVenueUpcomingBookingsArgs = {
 
 export type QueryMyVenuesTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryMyVerificationsArgs = {
+  types?: InputMaybe<Array<VerificationType>>;
 };
 
 
@@ -59526,6 +60068,7 @@ export type QueryUserSurveyResponsesArgs = {
 
 
 export type QueryUserVerificationsArgs = {
+  types?: InputMaybe<Array<VerificationType>>;
   user_id: Scalars['ID']['input'];
 };
 
@@ -59796,6 +60339,12 @@ export type QueryVenuesArgs = {
 
 export type QueryVenuesTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryVerificationLogsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  user_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -60907,11 +61456,16 @@ export type ReelDriveFolder = {
   truncated: Scalars['Boolean']['output'];
 };
 
-/** Whether the server can read Google Drive, and the address a folder must be shared with. */
+/** Whether the server can read Google Drive, and as whom. */
 export type ReelDriveStatus = {
   __typename?: 'ReelDriveStatus';
+  /** The address Drive is read as right now: the connected account's, or the service account's. A folder must be open to this address. */
+  account_email: Scalars['String']['output'];
   configured: Scalars['Boolean']['output'];
+  /** The service account in Tech › Environment; '' when none is set. Drive is read as it only while source is SERVICE_ACCOUNT. */
   service_account_email: Scalars['String']['output'];
+  /** OAUTH: Drive is read as the default connected Google account, which reaches everything that person can open. SERVICE_ACCOUNT: as the service account, which reaches only what is shared with it. */
+  source: GoogleDriveIdentitySource;
 };
 
 /** The closing card, after the last scene. */
@@ -62920,7 +63474,7 @@ export type SendMoneyTransfer = {
   __typename?: 'SendMoneyTransfer';
   account_holder_name: Scalars['String']['output'];
   account_number: Scalars['String']['output'];
-  /** HOST, VENUE or ECOMM_BRAND for a verified account; CUSTOM for one typed into Send Money. */
+  /** HOST, VENUE, ECOMM_BRAND or USER (the person's own ₹1-checked account) for a verified account; CUSTOM for one typed into Send Money. */
   account_source: Scalars['String']['output'];
   amount: Scalars['Float']['output'];
   approved_by_name: Scalars['String']['output'];
@@ -72143,6 +72697,7 @@ export type SurveyAnswerInput = {
 export type SurveyKind =
   | 'CLUB_ADMIN'
   | 'ECOMM'
+  | 'FREELANCER'
   | 'HOST'
   | 'VENUE';
 
@@ -76450,6 +77005,14 @@ export type VariantOptionValueInput = {
   value: Scalars['String']['input'];
 };
 
+/** Where a vendor's PAN or Aadhaar check stands: IN_PROGRESS, MATCHED (record name matches the profile — approved), MISMATCH (another name — an admin decides), INVALID (no such PAN — rejected), ERROR (the vendor could not answer — an admin reviews). */
+export type VendorCheckState =
+  | 'ERROR'
+  | 'INVALID'
+  | 'IN_PROGRESS'
+  | 'MATCHED'
+  | 'MISMATCH';
+
 export type Venue = {
   __typename?: 'Venue';
   address_line1: Scalars['String']['output'];
@@ -78460,13 +79023,103 @@ export type VenueTablePage = {
 
 export type Verification = {
   __typename?: 'Verification';
+  /** AADHAAR: the last four digits — the only part Duncit keeps. */
+  aadhaar_last4?: Maybe<Scalars['String']['output']>;
   address?: Maybe<Address>;
+  bank?: Maybe<VerificationBank>;
+  /** BANK_ACCOUNT on myVerifications: ₹1 checks the person may still start in the next 24 hours. */
+  bank_attempts_left?: Maybe<Scalars['Int']['output']>;
+  bank_check?: Maybe<VerificationBankCheck>;
   document_url?: Maybe<Scalars['String']['output']>;
+  /** PAN: masked to the last four for the person themselves, whole for staff. */
+  pan_number?: Maybe<Scalars['String']['output']>;
   reject_reason?: Maybe<Scalars['String']['output']>;
   reviewed_at?: Maybe<Scalars['String']['output']>;
   status: VerificationStatus;
   type: VerificationType;
   updated_at?: Maybe<Scalars['String']['output']>;
+  /** AADHAAR / PAN checked by an outside vendor: what it found. */
+  vendor_check?: Maybe<VerificationVendorCheck>;
+};
+
+/** The bank account or UPI ID a BANK_ACCOUNT verification is about. The account number is masked to its last four for the person themselves. */
+export type VerificationBank = {
+  __typename?: 'VerificationBank';
+  account_holder_name: Scalars['String']['output'];
+  account_number: Scalars['String']['output'];
+  ifsc_code: Scalars['String']['output'];
+  payout_method: WithdrawalMethod;
+  upi_id: Scalars['String']['output'];
+};
+
+/** What Razorpay's ₹1 check found. */
+export type VerificationBankCheck = {
+  __typename?: 'VerificationBankCheck';
+  checked_at?: Maybe<Scalars['String']['output']>;
+  failure_reason?: Maybe<Scalars['String']['output']>;
+  /** The account holder's name as the bank or UPI app holds it. */
+  registered_name?: Maybe<Scalars['String']['output']>;
+  state: BankCheckState;
+};
+
+/** One line of the verification trail: a vendor call, a ₹1 bank check, an admin verdict or a settings change. Never a full number or a key. */
+export type VerificationLog = {
+  __typename?: 'VerificationLog';
+  /** PAN_CHECK, AADHAAR_OTP, AADHAAR_VERIFY, BANK_CHECK, REVIEW or SETTINGS. */
+  action: Scalars['String']['output'];
+  actor_id?: Maybe<Scalars['ID']['output']>;
+  actor_name: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  detail_last4: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  message: Scalars['String']['output'];
+  outcome: Scalars['String']['output'];
+  test_mode: Scalars['Boolean']['output'];
+  type?: Maybe<VerificationType>;
+  user_id?: Maybe<Scalars['ID']['output']>;
+  user_name: Scalars['String']['output'];
+  /** SANDBOX, CASHFREE, SUREPASS, RAZORPAY or MANUAL. */
+  vendor: Scalars['String']['output'];
+};
+
+export type VerificationLogPage = {
+  __typename?: 'VerificationLogPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<VerificationLog>;
+  total: Scalars['Int']['output'];
+};
+
+/** What the signed-in person's verification page may offer now. Never names the vendor. */
+export type VerificationOptions = {
+  __typename?: 'VerificationOptions';
+  /** Aadhaar can be verified with an OTP to the Aadhaar-linked mobile number (requestAadhaarOtp, then verifyAadhaarOtp). */
+  aadhaar_otp: Scalars['Boolean']['output'];
+  /** PAN is checked by a vendor against the Income Tax record; the PAN card is optional. */
+  pan_auto_check: Scalars['Boolean']['output'];
+  /** Vendor checks (PAN checks and Aadhaar OTPs) the person may still start in the next 24 hours; null when no vendor is active. */
+  vendor_checks_left?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Onboarding > Verification > Settings. */
+export type VerificationSettings = {
+  __typename?: 'VerificationSettings';
+  /** ₹1 bank checks one person may start in 24 hours (1-10). */
+  bank_verification_daily_attempts: Scalars['Int']['output'];
+  kyc_vendor: KycVendorMode;
+  /** Vendor checks one person may start in 24 hours (1-10). */
+  kyc_vendor_daily_attempts: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  vendors: Array<KycVendorStatus>;
+};
+
+/** Leave a field out to keep it. Switching a vendor on needs its keys in Tech > Environment first. */
+export type VerificationSettingsInput = {
+  /** 1-10, whole number. */
+  bank_verification_daily_attempts?: InputMaybe<Scalars['Int']['input']>;
+  kyc_vendor?: InputMaybe<KycVendorMode>;
+  /** 1-10, whole number. */
+  kyc_vendor_daily_attempts?: InputMaybe<Scalars['Int']['input']>;
 };
 
 export type VerificationStatus =
@@ -78486,9 +79139,25 @@ export type VerificationTablePage = {
 };
 
 export type VerificationType =
+  | 'AADHAAR'
   | 'ADDRESS'
+  | 'BANK_ACCOUNT'
   | 'EMAIL'
-  | 'IDENTITY';
+  | 'IDENTITY'
+  | 'PAN';
+
+/** What the outside vendor said about a PAN or an Aadhaar. */
+export type VerificationVendorCheck = {
+  __typename?: 'VerificationVendorCheck';
+  checked_at?: Maybe<Scalars['String']['output']>;
+  failure_reason?: Maybe<Scalars['String']['output']>;
+  /** The holder's name as the Income Tax or UIDAI record has it. */
+  registered_name?: Maybe<Scalars['String']['output']>;
+  state: VendorCheckState;
+  /** True when the check went to the vendor's free test environment. */
+  test_mode: Scalars['Boolean']['output'];
+  vendor: KycVendor;
+};
 
 /** A bank or UPI account Duncit has verified for a person (it sits on an approved host, venue or brand). */
 export type VerifiedBankAccount = {

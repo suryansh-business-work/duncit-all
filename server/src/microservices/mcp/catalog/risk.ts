@@ -103,6 +103,8 @@ const CONFIRM_FIELDS = new Set([
   'compareClickstreamSession',
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
+  // Which outside vendor receives people's PAN and Aadhaar numbers (and bills per check), and the daily caps.
+  'updateVerificationSettings',
   // What every recording is read with, where recordings may be sent, and how long words are kept.
   'activateWhisperModel',
   'updateSpeechSettings',
@@ -312,6 +314,11 @@ const CONFIRM_FIELDS = new Set([
   'shareGoogleDriveFile',
   'trashGoogleDriveFile',
   'moveGoogleDriveFile',
+  // Which Google account Drive is reached as decides whose whole Drive every
+  // Drive tool, reel and library folder works in; a disconnect also withdraws
+  // Duncit's access at Google.
+  'setGoogleDriveDefaultAccount',
+  'disconnectGoogleDriveAccount',
   // HR: a hire grants the Employee console, an exit takes it away, a rehire
   // gives it back, and a bank change decides where a salary is paid.
   'hireHrEmployee',
@@ -461,6 +468,9 @@ const OUTWARD_FIELDS = new Set([
   'removeGoogleDrivePermission',
   'trashGoogleDriveFile',
   'restoreGoogleDriveFile',
+  'uploadGoogleDriveFile',
+  // A disconnect revokes Duncit's grant at Google.
+  'disconnectGoogleDriveAccount',
   // WhatsApp bots: these write to real people, or ask AiSensy about a number.
   'startAutomationRun',
   'startAutomationTest',

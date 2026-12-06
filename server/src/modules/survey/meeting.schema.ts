@@ -14,14 +14,37 @@ export const meetingTypeDefs = gql`
     DENIED
   }
 
+  "Where an onboarding meeting was requested."
+  enum MeetingSource {
+    "The apps' Earn gate (mWeb, Android, iOS)."
+    APP
+    "The Earn with Duncit website."
+    WEBSITE
+  }
+
+  "One answer a website guest gave, with the question as it read when they answered."
+  type GuestSurveyAnswer {
+    qid: String!
+    label: String!
+    answer: String!
+  }
+
   type OnboardingMeeting {
     id: ID!
     "Human-readable request id, e.g. DUN-VEN-000001."
     request_no: String
     kind: SurveyKind!
-    user_id: ID!
+    "The applicant's account. Null only for a website guest booking until approval links it to the account behind the guest's email."
+    user_id: ID
+    "The account's name, or a website guest's typed name."
     user_name: String
+    "The account's email, or the email a website guest proved with a code."
     user_email: String
+    source: MeetingSource!
+    "True while the row is a website guest's with no account linked."
+    is_guest: Boolean!
+    "The survey answers a website guest gave (empty for account bookings — read those from userSurveyResponses)."
+    guest_survey_answers: [GuestSurveyAnswer!]!
     "Taxonomy the applicant chose in the gate."
     super_category_name: String
     category_name: String
@@ -145,7 +168,7 @@ export const meetingTypeDefs = gql`
     onboardingMeetingsTable(query: TableQueryInput): OnboardingMeetingTablePage!
     "Global slot-availability config."
     meetingAvailability: MeetingAvailability!
-    "Bookable slots (others' bookings disabled). Pass kind so the user's own other-flow bookings show unavailable; staff pass exclude_meeting_id to keep the meeting being scheduled selectable."
+    "Bookable slots (others' bookings disabled). Public: signed out (the Earn with Duncit website) every booked slot is disabled. Signed in, pass kind so the user's own other-flow bookings show unavailable; staff pass exclude_meeting_id to keep the meeting being scheduled selectable."
     meetingSlots(kind: SurveyKind, exclude_meeting_id: ID): [MeetingSlot!]!
     "Onboarding-team holidays / leave days (block slots; shown on the calendar)."
     meetingHolidays: [MeetingHoliday!]!

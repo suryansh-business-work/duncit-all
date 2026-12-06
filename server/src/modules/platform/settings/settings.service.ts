@@ -127,6 +127,19 @@ const DEFAULT_POD_MIN_ADVANCE_DAYS = 2;
 /** The range an admin may set it to, platform-wide or per host. */
 export const POD_MIN_ADVANCE_DAYS_RANGE = { min: 1, max: 30 } as const;
 
+/** ₹1 bank checks one person may start in 24 hours — three covers a typo or two. */
+const DEFAULT_BANK_VERIFICATION_DAILY_ATTEMPTS = 3;
+export const BANK_VERIFICATION_DAILY_ATTEMPTS_RANGE = { min: 1, max: 10 } as const;
+
+/** The daily ₹1-check cap, held to 1 – 10. An unset value is the default, not the minimum. */
+export const cleanBankVerificationDailyAttempts = (value: unknown) => {
+  if (value === null || value === undefined || value === "") return DEFAULT_BANK_VERIFICATION_DAILY_ATTEMPTS;
+  const n = Math.floor(Number(value));
+  if (!Number.isFinite(n)) return DEFAULT_BANK_VERIFICATION_DAILY_ATTEMPTS;
+  const { min, max } = BANK_VERIFICATION_DAILY_ATTEMPTS_RANGE;
+  return Math.min(max, Math.max(min, n));
+};
+
 const cleanRetentionDays = (value: unknown) =>
   Math.max(1, Math.floor(Number(value)) || DEFAULT_DRAFT_RETENTION_DAYS);
 
@@ -909,6 +922,12 @@ export const settingsService = {
   async getPodMinAdvanceDays(): Promise<number> {
     const doc = await AppSettingsModel.findOne({ singleton_key: "app" }).select("pod_min_advance_days").lean();
     return cleanPodMinAdvanceDays(doc?.pod_min_advance_days);
+  },
+
+  /** ₹1 bank checks one person may start in 24 hours (Account verification). */
+  async getBankVerificationDailyAttempts(): Promise<number> {
+    const doc = await AppSettingsModel.findOne({ singleton_key: "app" }).select("bank_verification_daily_attempts").lean();
+    return cleanBankVerificationDailyAttempts(doc?.bank_verification_daily_attempts);
   },
 
   /** Everything Club Admin host engagement reads from Pod Settings, clamped — one read for the whole group. */

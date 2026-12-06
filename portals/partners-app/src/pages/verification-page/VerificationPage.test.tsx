@@ -12,15 +12,18 @@ vi.mock('@duncit/verification/mui', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   VerificationCards: ({
     items,
+    options,
     onChanged,
     onError,
   }: {
     items: { type: string; status: string }[];
+    options?: { aadhaar_otp: boolean; pan_auto_check: boolean } | null;
     onChanged: () => void;
     onError: (message: string) => void;
   }) => (
     <section data-testid="cards">
       <output data-testid="items">{items.map((item) => `${item.type}:${item.status}`).join(',')}</output>
+      <output data-testid="options">{options ? `otp:${options.aadhaar_otp},pan:${options.pan_auto_check}` : 'manual'}</output>
       <button type="button" onClick={onChanged}>
         card changed
       </button>
@@ -68,6 +71,15 @@ describe('VerificationPage', () => {
     expect(screen.getByTestId('items').textContent).toBe('IDENTITY:PENDING,ADDRESS:APPROVED,EMAIL:APPROVED');
   });
 
+  it('asks for every type, Aadhaar, PAN and the bank account included', async () => {
+    const sent: SentOperation[] = [];
+    mount({ MyVerifications: { myVerifications: [] } }, sent);
+    await screen.findByTestId('items');
+    expect(sent.find((op) => op.name === 'MyVerifications')?.variables).toEqual({
+      types: ['IDENTITY', 'ADDRESS', 'EMAIL', 'AADHAAR', 'PAN', 'BANK_ACCOUNT'],
+    });
+  });
+
   it('hands the cards an empty list when the partner has none yet', async () => {
     mount({ MyVerifications: { myVerifications: null } });
     expect((await screen.findByTestId('items')).textContent).toBe('');
@@ -81,6 +93,19 @@ describe('VerificationPage', () => {
     await waitFor(() => expect(sent.filter((op) => op.name === 'MyVerifications').length).toBeGreaterThan(1));
     fireEvent.click(note.closest('[role="alert"]')?.querySelector('button') as HTMLElement);
     await waitFor(() => expect(screen.queryByText('Submitted for review.')).toBeNull());
+  });
+
+  it('hands the cards what the active KYC vendor can check', async () => {
+    mount({
+      MyVerifications: { myVerifications: [] },
+      VerificationOptions: { myVerificationOptions: { __typename: 'VerificationOptions', aadhaar_otp: true, pan_auto_check: true } },
+    });
+    await waitFor(() => expect(screen.getByTestId('options').textContent).toBe('otp:true,pan:true'));
+  });
+
+  it('keeps the cards on manual review when the options cannot be read', async () => {
+    mount({ MyVerifications: { myVerifications: [] }, VerificationOptions: new Error('down') });
+    expect((await screen.findByTestId('options')).textContent).toBe('manual');
   });
 
   it('shows a card’s failure message', async () => {

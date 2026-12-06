@@ -222,6 +222,23 @@ describe('AskComposer', () => {
     expect(input().props.value).toBe('');
   });
 
+  it('sends the live words on screen at once, without waiting for them to be read again', async () => {
+    const p = props();
+    const stop = jest.fn();
+    const cancel = jest.fn();
+    renderWithProviders(
+      <AskComposer
+        {...p}
+        dictation={{ ...dictation('LISTENING'), heard: 'am I a host?', stop, cancel }}
+      />,
+    );
+    await act(async () => fireEvent.press(screen.getByLabelText('Stop and send')));
+    expect(p.onSend).toHaveBeenCalledWith('am I a host?', []);
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(stop).not.toHaveBeenCalled();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('keeps what was said in the box while an answer is still coming', async () => {
     const { p, listen } = speaking({ streaming: true });
     act(() => listen());

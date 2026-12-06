@@ -3,6 +3,7 @@ import { Card, CardContent, FormControlLabel, MenuItem, Stack, Switch, TextField
 import type { SurveyKind } from '../queries';
 import ScopePicker, { type Scope } from '../ScopePicker';
 import { useTranslation } from '@duncit/app-settings';
+import { ONBOARDING_KINDS, onboardingKindLabel } from '../../../utils/onboardingKinds';
 
 interface Props {
   isDefaultMode: boolean;
@@ -37,10 +38,9 @@ export default function SurveyMetaCard({
         }}>
           {!isDefaultMode && (
             <TextField select size="small" label={t('onboarding.surveys.kind')} value={kind} onChange={(e) => setKind(e.target.value as SurveyKind)} sx={{ minWidth: 160 }} data-testid="survey-meta-kind">
-              <MenuItem value="VENUE">{t('onboarding.common.venue')}</MenuItem>
-              <MenuItem value="HOST">Host</MenuItem>
-              <MenuItem value="ECOMM">E-Commerce Brand</MenuItem>
-              <MenuItem value="CLUB_ADMIN">{t('onboarding.common.clubAdmin')}</MenuItem>
+              {ONBOARDING_KINDS.map((option) => (
+                <MenuItem key={option} value={option}>{onboardingKindLabel(option, t)}</MenuItem>
+              ))}
             </TextField>
           )}
           <TextField size="small" label={t('onboarding.surveys.surveyTitle')} value={title} onChange={(e) => setTitle(e.target.value)} sx={{ flex: 1 }} fullWidth data-testid="survey-meta-title" />

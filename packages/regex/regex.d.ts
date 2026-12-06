@@ -55,6 +55,8 @@ export const HSN_CODE: RegExp;
 export const GSTIN: RegExp;
 /** Indian PAN (Permanent Account Number) — 5 letters, 4 digits, 1 letter, uppercase. */
 export const PAN: RegExp;
+/** Aadhaar number shape — 12 digits, first 2–9. Use isAadhaar for the checksum too. */
+export const AADHAAR: RegExp;
 /** EPFO UAN (Universal Account Number) — exactly 12 digits. */
 export const UAN: RegExp;
 /** FSSAI licence / registration number — exactly 14 digits. */
@@ -105,6 +107,8 @@ export function isBankAccountNumber(value: string): boolean;
 export function isGstin(value: string): boolean;
 /** PAN shape check — uppercase, 10 characters. */
 export function isPan(value: string): boolean;
+/** Aadhaar check — 12-digit shape and a valid Verhoeff checksum. */
+export function isAadhaar(value: string): boolean;
 /** UAN shape check — 12 digits. */
 export function isUan(value: string): boolean;
 /** FSSAI number shape check — 14 digits. */

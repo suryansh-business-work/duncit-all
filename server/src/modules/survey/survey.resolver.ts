@@ -34,10 +34,9 @@ export const surveyResolvers = {
       requireAuth(ctx);
       return surveyService.active(args.kind);
     },
-    activeSurveyFor: (_p: unknown, args: ScopeArgs, ctx: GraphQLContext) => {
-      requireAuth(ctx);
-      return surveyService.activeFor(args);
-    },
+    // Public: the Earn with Duncit website asks the survey before anyone signs
+    // in. The questions are the same ones any new account is shown.
+    activeSurveyFor: (_p: unknown, args: ScopeArgs) => surveyService.activeFor(args),
     mySurveyResponse: (_p: unknown, args: { survey_id: string }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
       return surveyService.myResponse(user.id, args.survey_id);

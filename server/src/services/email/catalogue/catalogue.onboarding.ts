@@ -3,7 +3,7 @@ import { CTA, FIELD, FOOTER, HELP, LABEL } from './catalogue.copy';
 import { defineEmail, v, type EmailAudience, type EmailDef, type EmailVar } from './catalogue.types';
 
 /**
- * The onboarding emails, for each of the four partner kinds.
+ * The onboarding emails, for each of the five onboarding kinds.
  *
  * Written as one shape × four audiences rather than twenty hand-written rows:
  * a host, a venue, a brand and a club admin walk the same steps — booked,
@@ -22,6 +22,8 @@ import { defineEmail, v, type EmailAudience, type EmailDef, type EmailVar } from
 
 /** One partner kind, and the words that change for it. */
 interface Party {
+  /** The meeting kind this party books (`OnboardingMeeting.kind`). */
+  kind: string;
   audience: EmailAudience;
   /** Slug prefix, e.g. `host` → `host-onboarding-approved`. */
   slug: string;
@@ -33,13 +35,28 @@ interface Party {
   footer: string;
   /** WhatsApp event prefix, e.g. `HOST` → `HOST_ONBOARDING_APPROVED`. */
   wa: string;
+  /** Step suffixes this party never receives. */
+  skip?: readonly string[];
 }
 
 const PARTIES: readonly Party[] = [
-  { audience: 'HOST', slug: 'host', label: 'Host', ns: 'email.hostOnboarding', footer: FOOTER.onboarding, wa: 'HOST' },
-  { audience: 'VENUE', slug: 'venue', label: 'Venue', ns: 'email.venueOnboarding', footer: FOOTER.onboarding, wa: 'VENUE' },
-  { audience: 'ECOMM', slug: 'ecomm', label: 'Brand', ns: 'email.ecommOnboarding', footer: FOOTER.onboarding, wa: 'ECOMM' },
+  { kind: 'HOST', audience: 'HOST', slug: 'host', label: 'Host', ns: 'email.hostOnboarding', footer: FOOTER.onboarding, wa: 'HOST' },
+  { kind: 'VENUE', audience: 'VENUE', slug: 'venue', label: 'Venue', ns: 'email.venueOnboarding', footer: FOOTER.onboarding, wa: 'VENUE' },
+  { kind: 'ECOMM', audience: 'ECOMM', slug: 'ecomm', label: 'Brand', ns: 'email.ecommOnboarding', footer: FOOTER.onboarding, wa: 'ECOMM' },
+  // A freelancer is a member, not a partner, until the interview clears; and
+  // clearing it drafts no record to approve, so there is no approved email.
   {
+    kind: 'FREELANCER',
+    audience: 'USER',
+    slug: 'freelancer',
+    label: 'Freelancer',
+    ns: 'email.freelancerOnboarding',
+    footer: FOOTER.onboarding,
+    wa: 'FREELANCER',
+    skip: ['onboarding-approved'],
+  },
+  {
+    kind: 'CLUB_ADMIN',
     audience: 'CLUB_ADMIN',
     slug: 'club-admin',
     label: 'Club Admin',
@@ -292,8 +309,11 @@ const build = (party: Party, step: Step): EmailDef => {
   });
 };
 
+/** The steps one party receives. */
+const stepsFor = (party: Party): readonly Step[] => STEPS.filter((step) => !party.skip?.includes(step.suffix));
+
 export const ONBOARDING_EMAILS: readonly EmailDef[] = [
-  ...PARTIES.flatMap((party) => STEPS.map((step) => build(party, step))),
+  ...PARTIES.flatMap((party) => stepsFor(party).map((step) => build(party, step))),
   ...ACCOUNT_STEPS.map((step) => build(CLUB_ADMIN, step)),
 ];
 
@@ -306,11 +326,11 @@ export const ONBOARDING_EMAILS: readonly EmailDef[] = [
  * missing its template (rule 34).
  */
 export const ONBOARDING_SLUG_BY_AUDIENCE: Readonly<Record<string, string>> = Object.fromEntries(
-  PARTIES.map((party) => [party.audience, party.slug])
+  PARTIES.map((party) => [party.kind, party.slug])
 );
 
 /** Every `email.<party><step>` namespace this file renders, for the bundle. */
 export const ONBOARDING_COPY_KEYS: readonly string[] = [
-  ...PARTIES.flatMap((party) => STEPS.map((step) => copyKeyFor(party, step))),
+  ...PARTIES.flatMap((party) => stepsFor(party).map((step) => copyKeyFor(party, step))),
   ...ACCOUNT_STEPS.map((step) => copyKeyFor(CLUB_ADMIN, step)),
 ];

@@ -6,6 +6,7 @@ export const surveyTypeDefs = gql`
     HOST
     ECOMM
     CLUB_ADMIN
+    FREELANCER
   }
   enum SurveyQuestionType {
     SECTION

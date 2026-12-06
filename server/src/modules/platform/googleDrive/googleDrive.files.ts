@@ -56,7 +56,7 @@ export const KIND_CLAUSES: Record<SearchableKind, string> = {
 export const quoteQuery = (value: string): string => value.replaceAll('\\', '\\\\').replaceAll("'", "\\'");
 
 export const FILE_FIELDS = [
-  'id,name,mimeType,description,size,createdTime,modifiedTime,parents,webViewLink,starred,trashed,shared,driveId',
+  'id,name,mimeType,description,size,md5Checksum,createdTime,modifiedTime,parents,webViewLink,starred,trashed,shared,driveId',
   'owners(emailAddress)',
   'capabilities(canEdit,canRename,canShare,canTrash,canMoveItemWithinDrive,canCopy,canDownload)',
   'videoMediaMetadata(durationMillis,width,height)',
@@ -80,6 +80,7 @@ export interface RawDriveFile {
   mimeType?: string;
   description?: string;
   size?: string;
+  md5Checksum?: string;
   createdTime?: string;
   modifiedTime?: string;
   parents?: string[];
@@ -106,6 +107,10 @@ export interface DriveFile {
   parent_ids: string[];
   web_view_link: string;
   download_url: string;
+  /** A preview frame (videos and pictures), signed like download_url; '' for everything else. */
+  thumbnail_url: string;
+  /** Drive's MD5 of the bytes; '' for folders and Google Docs, Sheets and Slides. Equal sums mean identical files. */
+  md5_checksum: string;
   starred: boolean;
   trashed: boolean;
   shared: boolean;
@@ -129,6 +134,9 @@ export interface DriveFile {
  */
 const hasNoBytes = (mimeType: string): boolean => mimeType.startsWith(NATIVE_PREFIX);
 
+/** Drive makes a preview frame for videos and pictures. */
+const hasPreview = (mimeType: string): boolean => mimeType.startsWith('video/') || mimeType.startsWith('image/');
+
 export function toDriveFile(raw: RawDriveFile, links: ReelMediaLinks): DriveFile {
   const id = raw.id ?? '';
   const mime_type = raw.mimeType ?? '';
@@ -147,6 +155,8 @@ export function toDriveFile(raw: RawDriveFile, links: ReelMediaLinks): DriveFile
     parent_ids: raw.parents ?? [],
     web_view_link: raw.webViewLink ?? '',
     download_url: downloadable ? links.media(id) : '',
+    thumbnail_url: id && hasPreview(mime_type) ? links.thumbnail(id) : '',
+    md5_checksum: raw.md5Checksum ?? '',
     starred: raw.starred === true,
     trashed: raw.trashed === true,
     shared: raw.shared === true,

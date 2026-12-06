@@ -18,6 +18,29 @@ export type MeetingStatus = (typeof MEETING_STATUSES)[number];
 export const MEETING_APPROVAL_STATUSES = ['NONE', 'PENDING', 'APPROVED', 'DENIED'] as const;
 export type MeetingApprovalStatus = (typeof MEETING_APPROVAL_STATUSES)[number];
 
+export const MEETING_SOURCES = ['APP', 'WEBSITE'] as const;
+export type MeetingSource = (typeof MEETING_SOURCES)[number];
+
+/** A website booking made without an account. The email is always proved by a code. */
+const guestSchema = new Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
+    phone_extension: { type: String, default: '' },
+    phone_number: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
+const guestAnswerSchema = new Schema(
+  {
+    qid: { type: String, required: true },
+    label: { type: String, required: true },
+    answer: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
 const meetingSchema = new Schema(
   {
     /** Human-readable request id shown in the apps + onboarding tables
@@ -26,7 +49,16 @@ const meetingSchema = new Schema(
      * only reused while the current request is still active (Requested/Scheduled). */
     request_no: { type: String, default: null, index: true },
     kind: { type: String, enum: SURVEY_KINDS, required: true, index: true },
-    user_id: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    /** The applicant's account. Null only for a website GUEST booking (see
+     * `guest`), until approval links it to the account behind that email. */
+    user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null, index: true },
+    /** Where the request was raised: the apps' gate, or the Earn with Duncit website. */
+    source: { type: String, enum: MEETING_SOURCES, default: 'APP' },
+    /** Who a website guest is: the proved email, and the name + number they typed. */
+    guest: { type: guestSchema, default: null },
+    /** The survey answers a guest gave, with each question's label as it read
+     * then — a guest has no account to hang a SurveyResponse on. */
+    guest_survey_answers: { type: [guestAnswerSchema], default: [] },
     /** Taxonomy the applicant chose in the gate (drives the schedule listing). */
     super_category_id: { type: Schema.Types.ObjectId, ref: 'Category', default: null },
     category_id: { type: Schema.Types.ObjectId, ref: 'Category', default: null },
@@ -70,6 +102,9 @@ const meetingSchema = new Schema(
 // Request HISTORY: many rows per user/kind (never overwritten). Non-unique
 // index optimised for "latest row for a user+kind" lookups (Earn card state).
 meetingSchema.index({ user_id: 1, kind: 1, created_at: -1 });
+// A guest's latest row per kind, found by the proved email (re-apply guard and
+// linking the row to an account at approval). Sparse: app rows carry no guest.
+meetingSchema.index({ 'guest.email': 1, kind: 1, created_at: -1 }, { sparse: true });
 
 export type MeetingDoc = InferSchemaType<typeof meetingSchema> & { _id: Types.ObjectId };
 export const MeetingModel = model('OnboardingMeeting', meetingSchema);
@@ -80,6 +115,7 @@ const MEETING_REQUEST_PREFIX: Record<string, string> = {
   HOST: 'DUN-HOST',
   ECOMM: 'DUN-BRAND',
   CLUB_ADMIN: 'DUN-CLUB',
+  FREELANCER: 'DUN-FRL',
 };
 
 // Atomic sequential counter per kind (pattern: hostRequest.nextHostRequestNo).

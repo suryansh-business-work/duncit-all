@@ -92,7 +92,12 @@ export function HostCategoryField({
             testID="create-pod-category-group"
           />
           <XStack role="radiogroup" aria-label={t('mweb.createPod.categoryLabel')}>
-            <ScrollRail testID="create-pod-category-subs" gap={8} alignItems="center">
+            <ScrollRail
+              testID="create-pod-category-subs"
+              gap={8}
+              alignItems="center"
+              arrows={false}
+            >
               {levels.subs.map((category) => {
                 const key = hostCategoryKeyOf(category);
                 const selected = key === selectedKey;

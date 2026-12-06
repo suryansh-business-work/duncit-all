@@ -1,10 +1,13 @@
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { parseServiceAccount, serviceAccountToken } from '@utils/googleServiceAccount';
+import { activeAccessToken, activeDriveAccount } from '@modules/platform/googleDrive/googleDrive.credential';
 import {
+  driveAccessAdvice,
   driveAccountEmail,
   driveContent,
   driveFile,
   driveFolder,
+  driveIdentity,
   driveThumbnail,
   driveToken,
   parseDriveFolderId,
@@ -13,6 +16,9 @@ import {
 
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 jest.mock('@utils/googleServiceAccount', () => ({ parseServiceAccount: jest.fn(), serviceAccountToken: jest.fn() }));
+jest.mock('@modules/platform/googleDrive/googleDrive.credential', () => ({ activeAccessToken: jest.fn(), activeDriveAccount: jest.fn() }));
+const mockActiveToken = activeAccessToken as jest.Mock;
+const mockActiveAccount = activeDriveAccount as jest.Mock;
 
 const mockEnv = getRuntimeEnvValue as jest.Mock;
 const mockParse = parseServiceAccount as jest.Mock;
@@ -38,10 +44,54 @@ beforeEach(() => {
   mockEnv.mockResolvedValue(`  {"key":${keySerial}}  `);
   mockParse.mockReturnValue(ACCOUNT);
   mockSignIn.mockResolvedValue('drive-token');
+  // No connected Google account: Drive is reached as the service account, as before.
+  mockActiveToken.mockResolvedValue(null);
+  mockActiveAccount.mockResolvedValue(null);
   fetchMock = jest.spyOn(globalThis, 'fetch');
 });
 
 afterEach(() => jest.restoreAllMocks());
+
+describe('the connected Google account', () => {
+  it('signs every call in as the default connected account, never asking for the service account', async () => {
+    mockActiveToken.mockResolvedValue('person-token');
+    await expect(driveToken()).resolves.toBe('person-token');
+    await expect(driveToken('https://www.googleapis.com/auth/drive')).resolves.toBe('person-token');
+    expect(mockSignIn).not.toHaveBeenCalled();
+  });
+
+  it('says Drive is reached as the connected person, else as the service account, else as nobody', async () => {
+    mockActiveAccount.mockResolvedValueOnce({ id: 'a1', email: 'admin@duncit.test', version: 1 });
+    await expect(driveIdentity()).resolves.toEqual({ source: 'OAUTH', email: 'admin@duncit.test' });
+    await expect(driveIdentity()).resolves.toEqual({ source: 'SERVICE_ACCOUNT', email: ACCOUNT.client_email });
+    mockEnv.mockResolvedValue('');
+    await expect(driveIdentity()).resolves.toEqual({ source: 'SERVICE_ACCOUNT', email: '' });
+  });
+
+  it('asks the owner to share with the connected person, and never to share with the service account', async () => {
+    mockActiveAccount.mockResolvedValue({ id: 'a1', email: 'admin@duncit.test', version: 1 });
+    const advice = await driveAccessAdvice('edit');
+    expect(advice).toContain('The connected Google account admin@duncit.test cannot open it');
+    expect(advice).not.toContain(ACCOUNT.client_email);
+  });
+
+  it('tells the service account what each level of sharing allows, and how to reach a whole Drive', async () => {
+    await expect(driveAccessAdvice()).resolves.toContain(`with ${ACCOUNT.client_email} (Viewer)`);
+    const edit = await driveAccessAdvice('edit');
+    expect(edit).toContain('Editor to rename, move, share or trash');
+    expect(edit).toContain('connect that account in Marketing › Google Drive › Accounts');
+  });
+
+  it('names the connected account when Drive refuses a file', async () => {
+    mockActiveToken.mockResolvedValue('person-token');
+    mockActiveAccount.mockResolvedValue({ id: 'a1', email: 'admin@duncit.test', version: 1 });
+    fetchMock.mockResolvedValue(json({ error: { message: 'File not found' } }, 404));
+    await expect(driveFile('1AbCdEfGhIjKlMnOp')).rejects.toMatchObject({
+      message: expect.stringContaining('The connected Google account admin@duncit.test cannot open it'),
+    });
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({ headers: { Authorization: 'Bearer person-token' } });
+  });
+});
 
 describe('driveAccountEmail', () => {
   it('is empty while Drive is not set up', async () => {
@@ -75,7 +125,10 @@ describe('driveToken', () => {
 
   it('refuses while Drive is not connected', async () => {
     mockEnv.mockResolvedValue('');
-    await expect(driveToken()).rejects.toMatchObject({ extensions: { code: 'CONFIG_ERROR' } });
+    await expect(driveToken()).rejects.toMatchObject({
+      message: expect.stringContaining('Connect a Google account in Marketing › Google Drive › Accounts'),
+      extensions: { code: 'CONFIG_ERROR' },
+    });
   });
 
   it('reuses a token until shortly before Google would expire it', async () => {
@@ -192,7 +245,7 @@ describe('driveFile', () => {
   it.each([403, 404])('tells the operator who to share with on a %i', async (status) => {
     fetchMock.mockResolvedValue(json({ error: { message: 'File not found' } }, status));
     await expect(driveFile('v1')).rejects.toMatchObject({
-      message: expect.stringContaining(`Share it with ${ACCOUNT.client_email}`),
+      message: expect.stringContaining(`with ${ACCOUNT.client_email} (Viewer)`),
       extensions: { code: 'DRIVE_ERROR' },
     });
   });

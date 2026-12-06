@@ -247,3 +247,129 @@ describe('UserVerificationsSection — reviewing', () => {
     expect(within(row('Identity')).getByTestId('value-status')).toHaveTextContent('Under Review');
   });
 });
+
+const kyc = (type: 'AADHAAR' | 'PAN' | 'BANK_ACCOUNT', over: Partial<VerificationItem> = {}): VerificationItem => ({
+  type,
+  status: 'PENDING',
+  document_url: null,
+  address: null,
+  reject_reason: null,
+  ...over,
+});
+
+const bank = {
+  payout_method: 'IMPS',
+  account_holder_name: 'Asha Rao',
+  account_number: '123456789012',
+  ifsc_code: 'HDFC0001234',
+  upi_id: '',
+};
+
+describe('UserVerificationsSection — Aadhaar, PAN and the bank account', () => {
+  it('shows the Aadhaar last four and the full PAN with their cards, ready for review', async () => {
+    __setTableRows([
+      kyc('AADHAAR', { aadhaar_last4: '5246', document_url: 'https://cdn.test/aadhaar-card.jpg' }),
+      kyc('PAN', { pan_number: 'ABCDE1234F', document_url: 'https://cdn.test/pan.jpg' }),
+    ]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('Aadhaar')).toBeInTheDocument());
+    expect(within(row('Aadhaar')).getByTestId('value-details')).toHaveTextContent('XXXX XXXX 5246');
+    expect(within(row('Aadhaar')).getByRole('link', { name: 'View card' })).toHaveAttribute('href', 'https://cdn.test/aadhaar-card.jpg');
+    expect(within(row('PAN')).getByTestId('value-details')).toHaveTextContent('ABCDE1234F');
+    expect(within(row('Aadhaar')).getByRole('button', { name: 'Approve' })).toBeInTheDocument();
+    expect(within(row('PAN')).getByRole('button', { name: 'Reject' })).toBeInTheDocument();
+  });
+
+  it('asks an admin about a bank account only when the bank holds it under another name', async () => {
+    __setTableRows([kyc('BANK_ACCOUNT', { bank, bank_check: { state: 'MISMATCH', registered_name: 'A RAO' } })]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('Bank account / UPI')).toBeInTheDocument());
+    const details = within(row('Bank account / UPI')).getByTestId('value-details');
+    expect(details).toHaveTextContent('IMPS · Asha Rao · 123456789012 · HDFC0001234');
+    const cell = within(row('Bank account / UPI')).getByTestId('cell-details');
+    expect(cell).toHaveTextContent('Name at the bank: A RAO');
+    expect(cell).toHaveTextContent('Name differs, review it');
+    expect(within(row('Bank account / UPI')).getByRole('button', { name: 'Approve' })).toBeInTheDocument();
+  });
+
+  it('shows what the KYC vendor found on an Aadhaar or PAN, with the name on the record', async () => {
+    __setTableRows([
+      kyc('PAN', { pan_number: 'ABCDE1234F', vendor_check: { state: 'MISMATCH', registered_name: 'A RAO' } }),
+      kyc('AADHAAR', { status: 'APPROVED', aadhaar_last4: '5246', vendor_check: { state: 'MATCHED', registered_name: 'ASHA RAO' } }),
+    ]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('PAN')).toBeInTheDocument());
+    const pan = within(row('PAN')).getByTestId('cell-details');
+    expect(pan).toHaveTextContent('Name on the official record: A RAO');
+    expect(pan).toHaveTextContent('Name differs, review it');
+    expect(within(row('PAN')).getByRole('button', { name: 'Approve' })).toBeInTheDocument();
+    expect(within(row('Aadhaar')).getByTestId('cell-details')).toHaveTextContent('Official record matched');
+  });
+
+  it('names a vendor failure and a PAN the records do not hold', async () => {
+    __setTableRows([
+      kyc('PAN', { status: 'REJECTED', pan_number: 'ABCDE1234F', vendor_check: { state: 'INVALID', registered_name: null } }),
+      kyc('AADHAAR', { aadhaar_last4: '5246', vendor_check: { state: 'ERROR', registered_name: null } }),
+    ]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('PAN')).toBeInTheDocument());
+    expect(within(row('PAN')).getByTestId('cell-details')).toHaveTextContent('Not found in the official record');
+    expect(within(row('Aadhaar')).getByTestId('cell-details')).toHaveTextContent('Vendor failed, review it');
+    expect(within(row('Aadhaar')).getByTestId('cell-details')).not.toHaveTextContent('Name on the official record');
+  });
+
+  it('leaves a bank check still running, and a matched one, to Razorpay', async () => {
+    __setTableRows([kyc('BANK_ACCOUNT', { bank: { ...bank, payout_method: 'UPI', upi_id: 'asha@okhdfc' }, bank_check: { state: 'IN_PROGRESS' } })]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('Bank account / UPI')).toBeInTheDocument());
+    expect(within(row('Bank account / UPI')).getByTestId('value-details')).toHaveTextContent('UPI · Asha Rao · asha@okhdfc');
+    expect(within(row('Bank account / UPI')).getByTestId('cell-details')).toHaveTextContent('Bank is checking');
+    expect(within(row('Bank account / UPI')).getByText('No review needed')).toBeInTheDocument();
+  });
+
+  it('goes quiet on a decided KYC row and shows a dash when nothing is on file', async () => {
+    __setTableRows([
+      kyc('PAN', { status: 'APPROVED', pan_number: 'ABCDE1234F' }),
+      kyc('AADHAAR', { status: 'NOT_SUBMITTED' }),
+      kyc('BANK_ACCOUNT', { status: 'NOT_SUBMITTED' }),
+    ]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('PAN')).toBeInTheDocument());
+    expect(within(row('PAN')).getByText('No review needed')).toBeInTheDocument();
+    expect(within(row('Aadhaar')).getByTestId('cell-details')).toHaveTextContent('—');
+    expect(within(row('Bank account / UPI')).getByTestId('cell-details')).toHaveTextContent('—');
+  });
+
+  it('shows the card alone when no number is on file, and an unknown check state as sent', async () => {
+    __setTableRows([
+      kyc('AADHAAR', { document_url: 'https://cdn.test/aadhaar-card.jpg' }),
+      kyc('BANK_ACCOUNT', { bank_check: { state: 'REVERSED' } }),
+      kyc('PAN', { document_url: 'https://cdn.test/pan.jpg' }),
+    ]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('Aadhaar')).toBeInTheDocument());
+    expect(within(row('Aadhaar')).getByRole('link', { name: 'View card' })).toBeInTheDocument();
+    expect(within(row('Aadhaar')).getByTestId('value-details')).toHaveTextContent('');
+    expect(within(row('Bank account / UPI')).getByTestId('cell-details')).toHaveTextContent('REVERSED');
+    expect(within(row('PAN')).getByRole('link', { name: 'View card' })).toHaveAttribute('href', 'https://cdn.test/pan.jpg');
+  });
+
+  it('sends the verdict on a KYC row with its type', async () => {
+    const called = vi.fn();
+    __setTableRows([kyc('PAN', { pan_number: 'ABCDE1234F' })]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />, {
+      mocks: [reviewMock({ user_id: USER_ID, type: 'PAN', status: 'APPROVED', reject_reason: null }, called)],
+    });
+
+    await waitFor(() => expect(row('PAN')).toBeInTheDocument());
+    fireEvent.click(within(row('PAN')).getByRole('button', { name: 'Approve' }));
+    await waitFor(() => expect(called).toHaveBeenCalled());
+  });
+});

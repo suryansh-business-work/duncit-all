@@ -12,7 +12,9 @@ import { Schema, model, InferSchemaType, Types } from 'mongoose';
  * becomes a host. Responses are stored per user per survey and surfaced in the
  * Admin user-details page.
  */
-export const SURVEY_KINDS = ['VENUE', 'HOST', 'ECOMM', 'CLUB_ADMIN'] as const;
+// FREELANCER books the same onboarding interview from the Earn with Duncit
+// website; approving it clears the interview and drafts no record.
+export const SURVEY_KINDS = ['VENUE', 'HOST', 'ECOMM', 'CLUB_ADMIN', 'FREELANCER'] as const;
 export const QUESTION_TYPES = ['SECTION', 'MCQ', 'TEXT', 'TEXTAREA'] as const;
 export type SurveyKind = (typeof SURVEY_KINDS)[number];
 export type QuestionType = (typeof QUESTION_TYPES)[number];

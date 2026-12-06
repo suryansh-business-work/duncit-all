@@ -157,6 +157,14 @@ export interface IAppSettings extends Document {
    * days ahead of today a host's new pod must start, 1-30. A host's own
    * override in the Hosts console wins over it. */
   pod_min_advance_days: number;
+  /** ₹1 bank checks one person may start in 24 hours (Account verification), 1-10.
+   * Each check costs Razorpay's validation fee plus the ₹1 it deposits. */
+  bank_verification_daily_attempts: number;
+  /** The outside vendor PAN and Aadhaar checks go to (Onboarding > Verification >
+   * Settings): one of SANDBOX, CASHFREE, SUREPASS, or NONE for a manual review. */
+  kyc_vendor: string;
+  /** Vendor KYC calls (PAN checks, Aadhaar OTPs) one person may start in 24 hours, 1-10. */
+  kyc_vendor_daily_attempts: number;
   /** Club Admin host engagement (Pod Settings): days without a completed pod
    * before a host is flagged inactive, 1-90. */
   host_inactivity_days: number;
@@ -227,6 +235,9 @@ const appSettingsSchema = new Schema<IAppSettings>(
     venue_offer_response_hours_default: { type: Number, default: 24, min: 1, max: 720 },
     venue_offer_max_counters: { type: Number, default: 6, min: 2, max: 20 },
     pod_min_advance_days: { type: Number, default: 2, min: 1, max: 30 },
+    bank_verification_daily_attempts: { type: Number, default: 3, min: 1, max: 10 },
+    kyc_vendor: { type: String, enum: ['NONE', 'SANDBOX', 'CASHFREE', 'SUREPASS'], default: 'NONE' },
+    kyc_vendor_daily_attempts: { type: Number, default: 3, min: 1, max: 10 },
     host_inactivity_days: { type: Number, default: 14, min: 1, max: 90 },
     host_monthly_pod_target: { type: Number, default: 8, min: 1, max: 100 },
     // Empty means "the defaults" (settings.hostEngagement reads it that way),

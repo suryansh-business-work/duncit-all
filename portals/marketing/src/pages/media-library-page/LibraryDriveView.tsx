@@ -46,7 +46,9 @@ export default function LibraryDriveView({ folder, canEdit, onPick }: Readonly<P
         </Typography>
         {status?.configured && (
           <Typography variant="caption" sx={{ color: 'text.secondary', overflowWrap: 'anywhere' }} data-testid="media-drive-share">
-            {t('marketing.mediaLibrary.driveShareWith', { vars: { email: status.service_account_email } })}
+            {status.source === 'OAUTH'
+              ? t('marketing.mediaLibrary.driveReadsAs', { vars: { email: status.account_email } })
+              : t('marketing.mediaLibrary.driveShareWith', { vars: { email: status.service_account_email } })}
           </Typography>
         )}
       </Stack>

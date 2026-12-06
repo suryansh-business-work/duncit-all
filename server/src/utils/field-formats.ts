@@ -23,6 +23,42 @@ export const BANK_ACCOUNT_NUMBER_PATTERN = /^\d{6,18}$/;
 export const GSTIN_PATTERN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 /** `@duncit/regex` PAN — 5 letters, 4 digits, 1 letter (Indian Permanent Account Number). */
 export const PAN_PATTERN = /^[A-Z]{5}\d{4}[A-Z]$/;
+/** `@duncit/regex` AADHAAR — 12 digits, never starting 0 or 1. {@link isAadhaarNumber} adds the checksum. */
+export const AADHAAR_PATTERN = /^[2-9]\d{11}$/;
+/** `@duncit/regex` OTP_6 — a six-digit one-time code (the Aadhaar OTP). */
+export const OTP_6_PATTERN = /^\d{6}$/;
+const VERHOEFF_D = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+const VERHOEFF_P = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+/** `@duncit/regex` isAadhaar — the 12-digit shape AND the Verhoeff check digit UIDAI puts last. */
+export function isAadhaarNumber(value: string): boolean {
+  if (!AADHAAR_PATTERN.test(value)) return false;
+  let check = 0;
+  const reversed = [...value].reverse();
+  reversed.forEach((digit, i) => {
+    check = VERHOEFF_D[check][VERHOEFF_P[i % 8][Number(digit)]];
+  });
+  return check === 0;
+}
 /** `@duncit/regex` UAN — the 12-digit EPFO Universal Account Number. */
 export const UAN_PATTERN = /^\d{12}$/;
 /** `@duncit/regex` LEAVE_CODE — a capital letter, then up to 11 capitals, digits or `_` (HR leave types). */

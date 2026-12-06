@@ -207,6 +207,18 @@ const EXISTING_ROWS: readonly EmailDef[] = [
     footerNote: '',
     vars: otpVars('registering interest in the Venue Kit'),
   }),
+  describeEmail({
+    slug: 'earn-meeting-otp',
+    name: 'Earn with Duncit Meeting Email OTP',
+    description:
+      'The code a visitor types on an Earn with Duncit role page (club admin, host, venue, brand, freelancer) to prove their email before an onboarding meeting is booked.',
+    audience: 'PUBLIC',
+    category: 'authentication',
+    fires: 'A visitor asks for a code while booking an onboarding meeting on the Earn with Duncit website',
+    subject: 'Your Duncit meeting verification code',
+    footerNote: '',
+    vars: otpVars('booking your Duncit onboarding meeting'),
+  }),
 
   // --- Bookings and pods --------------------------------------------------
   describeEmail({

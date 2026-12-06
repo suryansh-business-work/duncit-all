@@ -204,7 +204,7 @@ describe('onboardingAnalytics', () => {
         REJECTED: 1,
         CANCELLED: 1,
       });
-      expect(slices(page, 'onb_meeting_kind')).toEqual({ VENUE: 3, HOST: 5, ECOMM: 1, CLUB_ADMIN: 0 });
+      expect(slices(page, 'onb_meeting_kind')).toEqual({ VENUE: 3, HOST: 5, ECOMM: 1, CLUB_ADMIN: 0, FREELANCER: 0 });
       expect(slices(page, 'onb_approval_status')).toEqual({ NONE: 1, PENDING: 0, APPROVED: 1, DENIED: 1 });
     });
 

@@ -73,6 +73,7 @@ export const ACCOUNT_BODIES: Record<string, string> = {
   'portal-login-otp': otpBody('email.portalLoginOtp', { expiryKey: 'email.portalLoginOtp.expires' }),
   'env-access-otp': otpBody('email.envAccessOtp', { expiryKey: 'email.envAccessOtp.expires', tone: PAUSED }),
   'venue-kit-otp': otpBody('email.venueKitOtp'),
+  'earn-meeting-otp': otpBody('email.earnMeetingOtp'),
 
   'admin-credentials': shell(
     'email.adminCredentials.title',

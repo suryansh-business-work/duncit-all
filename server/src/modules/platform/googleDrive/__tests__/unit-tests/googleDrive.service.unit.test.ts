@@ -1,13 +1,26 @@
 import { logs } from '@observability/log';
-import { driveAccountEmail } from '@modules/ai/reel/reel.drive';
+import { driveAccountEmail, driveIdentity } from '@modules/ai/reel/reel.drive';
 import { reelMediaLinks } from '@modules/ai/reel/reel.media';
+import { googleDriveAccounts } from '../../googleDrive.accounts';
 import { driveDelete, driveRequest } from '../../googleDrive.client';
+import { diagnostics } from '../../googleDrive.diagnostics';
+import { importToMediaLibrary } from '../../googleDrive.import';
+import { about, duplicates, mediaStats } from '../../googleDrive.insights';
 import { googleDriveService as drive } from '../../googleDrive.service';
+import { uploadFromUrl } from '../../googleDrive.transfer';
+import { treePage } from '../../googleDrive.tree';
 
 jest.mock('@modules/ai/reel/reel.drive', () => ({
   ...jest.requireActual('@modules/ai/reel/reel.drive'),
   driveAccountEmail: jest.fn(),
+  driveIdentity: jest.fn(),
 }));
+jest.mock('../../googleDrive.accounts', () => ({ googleDriveAccounts: { list: jest.fn(), oauthSetup: jest.fn() } }));
+jest.mock('../../googleDrive.diagnostics', () => ({ diagnostics: jest.fn() }));
+jest.mock('../../googleDrive.import', () => ({ importToMediaLibrary: jest.fn() }));
+jest.mock('../../googleDrive.insights', () => ({ about: jest.fn(), duplicates: jest.fn(), mediaStats: jest.fn() }));
+jest.mock('../../googleDrive.transfer', () => ({ uploadFromUrl: jest.fn() }));
+jest.mock('../../googleDrive.tree', () => ({ treePage: jest.fn() }));
 jest.mock('@modules/ai/reel/reel.media', () => ({ reelMediaLinks: jest.fn() }));
 jest.mock('@observability/log', () => ({ logs: { server: { info: jest.fn() } } }));
 jest.mock('../../googleDrive.client', () => ({
@@ -16,9 +29,13 @@ jest.mock('../../googleDrive.client', () => ({
   driveDelete: jest.fn(),
 }));
 
+/** A Validation failed refusal whose field errors include this message. */
+const invalidWith = (message: string) => ({ extensions: { code: 'BAD_USER_INPUT', errors: expect.arrayContaining([expect.stringContaining(message)]) } });
 const mockRequest = driveRequest as jest.Mock;
 const mockDelete = driveDelete as jest.Mock;
 const mockEmail = driveAccountEmail as jest.Mock;
+const mockIdentity = driveIdentity as jest.Mock;
+const mockAccounts = googleDriveAccounts as unknown as { list: jest.Mock; oauthSetup: jest.Mock };
 const mockLinks = reelMediaLinks as jest.Mock;
 const mockLog = logs.server.info as jest.Mock;
 
@@ -40,17 +57,38 @@ beforeEach(() => {
 });
 
 describe('status', () => {
-  it('is connected with the address files are shared with', async () => {
-    mockEmail.mockResolvedValue('duncit@x.iam.gserviceaccount.com');
+  const SA = 'duncit@x.iam.gserviceaccount.com';
+  beforeEach(() => {
+    mockAccounts.list.mockResolvedValue([]);
+    mockAccounts.oauthSetup.mockResolvedValue({ configured: true, redirect_uri: 'https://server.test/gmail/oauth/callback' });
+  });
+
+  it('is connected as the service account, keeping the address files are shared with', async () => {
+    mockEmail.mockResolvedValue(SA);
+    mockIdentity.mockResolvedValue({ source: 'SERVICE_ACCOUNT', email: SA });
     await expect(drive.status()).resolves.toEqual({
       configured: true,
-      service_account_email: 'duncit@x.iam.gserviceaccount.com',
+      service_account_email: SA,
+      source: 'SERVICE_ACCOUNT',
+      account_email: SA,
+      accounts: 0,
+      oauth_configured: true,
+      redirect_uri: 'https://server.test/gmail/oauth/callback',
     });
   });
 
-  it('is not connected while no key is stored', async () => {
+  it('is connected as the default Google account, and counts the accounts', async () => {
+    mockEmail.mockResolvedValue(SA);
+    mockIdentity.mockResolvedValue({ source: 'OAUTH', email: 'admin@duncit.test' });
+    mockAccounts.list.mockResolvedValue([{ id: 'a1' }, { id: 'a2' }]);
+    await expect(drive.status()).resolves.toMatchObject({ configured: true, source: 'OAUTH', account_email: 'admin@duncit.test', service_account_email: SA, accounts: 2 });
+  });
+
+  it('is not connected while there is neither an account nor a key', async () => {
     mockEmail.mockResolvedValue('');
-    await expect(drive.status()).resolves.toEqual({ configured: false, service_account_email: '' });
+    mockIdentity.mockResolvedValue({ source: 'SERVICE_ACCOUNT', email: '' });
+    mockAccounts.oauthSetup.mockResolvedValue({ configured: false, redirect_uri: 'https://server.test/gmail/oauth/callback' });
+    await expect(drive.status()).resolves.toMatchObject({ configured: false, service_account_email: '', account_email: '', oauth_configured: false });
   });
 });
 
@@ -176,6 +214,24 @@ describe('permissions and Shared Drives', () => {
     ]);
     expect(sent(0)).toEqual(['/drives', expect.objectContaining({ allDrives: false })]);
     await expect(drive.sharedDrives()).resolves.toEqual([]);
+  });
+
+  it('follows every page of Shared Drives, not only the first hundred', async () => {
+    mockRequest
+      .mockResolvedValueOnce({ drives: [{ id: 'd1', name: 'One' }], nextPageToken: 'p2' })
+      .mockResolvedValueOnce({ drives: [{ id: 'd2', name: 'Two' }] });
+    await expect(drive.sharedDrives()).resolves.toEqual([
+      { id: 'd1', name: 'One' },
+      { id: 'd2', name: 'Two' },
+    ]);
+    expect(sent(0)[1].query.pageToken).toBeUndefined();
+    expect(sent(1)[1].query.pageToken).toBe('p2');
+  });
+
+  it('stops after twenty pages of Shared Drives', async () => {
+    mockRequest.mockResolvedValue({ drives: [{ id: 'd', name: 'D' }], nextPageToken: 'more' });
+    await expect(drive.sharedDrives()).resolves.toHaveLength(20);
+    expect(mockRequest).toHaveBeenCalledTimes(20);
   });
 });
 
@@ -384,5 +440,130 @@ describe('setTrashed', () => {
     await expect(drive.setTrashed(FILE, trashed, ACTOR)).resolves.toMatchObject({ trashed });
     expect(sent(0)[1]).toMatchObject({ method: 'PATCH', body: { trashed } });
     expect(mockLog).toHaveBeenCalledWith('google-drive', action, { file_id: FILE, by: ACTOR });
+  });
+});
+
+describe('search scope', () => {
+  it('lists the top of My Drive in the person’s own corpus', async () => {
+    mockRequest.mockResolvedValue({ files: [] });
+    await drive.search({ scope: 'MY_DRIVE', kind: 'VIDEO' });
+    const query = sent(0)[1].query;
+    expect(query.q).toBe("trashed = false and mimeType contains 'video/' and 'root' in parents");
+    expect(query.corpora).toBe('user');
+  });
+
+  it('lists what was shared with the person', async () => {
+    mockRequest.mockResolvedValue({ files: [] });
+    await drive.search({ scope: 'SHARED_WITH_ME' });
+    expect(sent(0)[1].query).toMatchObject({ q: 'trashed = false and sharedWithMe = true', corpora: 'user' });
+  });
+
+  it('searches everywhere for ALL, as with no scope', async () => {
+    mockRequest.mockResolvedValue({ files: [] });
+    await drive.search({ scope: 'ALL' });
+    expect(sent(0)[1].query).toMatchObject({ q: 'trashed = false', corpora: 'allDrives' });
+  });
+
+  it.each([{ folder: FOLDER }, { shared_drive_id: 'drive-1' }])('refuses a My Drive scope mixed with %o', async (extra) => {
+    await expect(drive.search({ scope: 'MY_DRIVE', ...extra })).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
+    expect(mockRequest).not.toHaveBeenCalled();
+  });
+
+  it('refuses a scope it does not know', async () => {
+    await expect(drive.search({ scope: 'TEAM' })).rejects.toMatchObject(invalidWith('scope must be ALL, MY_DRIVE or SHARED_WITH_ME.'));
+  });
+});
+
+describe('folderTree', () => {
+  it('checks the folder, walks it with the defaults, and reports each file with its path', async () => {
+    mockRequest.mockResolvedValueOnce(folder());
+    (treePage as jest.Mock).mockResolvedValue({ entries: [{ raw: video(), path: 'Day 1', depth: 1 }], folders_read: 2, next_cursor: 'c2', skipped_folders: 0 });
+    const page = await drive.folderTree({ folder: FOLDER });
+    expect(treePage).toHaveBeenCalledWith({ root: FOLDER, kind: undefined, maxFiles: 200, maxDepth: 10, includeFolders: false, cursor: undefined });
+    expect(page).toMatchObject({ folders_read: 2, next_cursor: 'c2', skipped_folders: 0, entries: [{ path: 'Day 1', depth: 1, file: { id: FILE, kind: 'VIDEO' } }] });
+  });
+
+  it('passes the limits and the cursor on', async () => {
+    mockRequest.mockResolvedValueOnce(folder());
+    (treePage as jest.Mock).mockResolvedValue({ entries: [], folders_read: 0, next_cursor: '', skipped_folders: 3 });
+    await drive.folderTree({ folder: FOLDER, kind: 'IMAGE', max_files: 1000, max_depth: 2, include_folders: true, cursor: 'abc' });
+    expect(treePage).toHaveBeenCalledWith({ root: FOLDER, kind: 'IMAGE', maxFiles: 1000, maxDepth: 2, includeFolders: true, cursor: 'abc' });
+  });
+
+  it('refuses a link that is not a folder, and limits out of range', async () => {
+    mockRequest.mockResolvedValueOnce(video());
+    await expect(drive.folderTree({ folder: FILE })).rejects.toThrow('folder: that Google Drive link is not a folder.');
+    await expect(drive.folderTree({ folder: FOLDER, max_files: 1001 })).rejects.toMatchObject(invalidWith('max_files must be a whole number from 1 to 1000.'));
+    await expect(drive.folderTree({ folder: FOLDER, max_depth: 0 })).rejects.toMatchObject(invalidWith('max_depth must be a whole number from 1 to 20.'));
+    expect(treePage).not.toHaveBeenCalled();
+  });
+});
+
+describe('stats, duplicates and storage', () => {
+  it('counts a folder tree, after checking it is a folder', async () => {
+    mockRequest.mockResolvedValueOnce(folder());
+    (mediaStats as jest.Mock).mockResolvedValue({ files: 3 });
+    await expect(drive.mediaStats({ folder: FOLDER, kind: 'VIDEO' })).resolves.toEqual({ files: 3 });
+    expect(mediaStats).toHaveBeenCalledWith({ folderId: FOLDER, sharedDriveId: null, kind: 'VIDEO' });
+  });
+
+  it('counts everything when no scope is given, or one Shared Drive', async () => {
+    (mediaStats as jest.Mock).mockResolvedValue({ files: 0 });
+    await drive.mediaStats(undefined);
+    expect(mediaStats).toHaveBeenLastCalledWith({ folderId: null, sharedDriveId: null, kind: null });
+    await drive.mediaStats({ shared_drive_id: 'drive-1' });
+    expect(mediaStats).toHaveBeenLastCalledWith({ folderId: null, sharedDriveId: 'drive-1', kind: null });
+  });
+
+  it('refuses a folder and a Shared Drive together', async () => {
+    await expect(drive.mediaStats({ folder: FOLDER, shared_drive_id: 'd' })).rejects.toMatchObject(invalidWith('Give folder or shared_drive_id, not both.'));
+  });
+
+  it('finds duplicates with 50 groups by default, or as many as asked, up to 200', async () => {
+    (duplicates as jest.Mock).mockResolvedValue({ groups: [] });
+    await drive.duplicates(null, null);
+    expect(duplicates).toHaveBeenLastCalledWith({ folderId: null, sharedDriveId: null, kind: null }, 50);
+    await drive.duplicates({ kind: 'IMAGE' }, 7);
+    expect(duplicates).toHaveBeenLastCalledWith({ folderId: null, sharedDriveId: null, kind: 'IMAGE' }, 7);
+    await expect(drive.duplicates(null, 201)).rejects.toMatchObject(invalidWith('max_groups must be a whole number from 1 to 200.'));
+  });
+
+  it('reports storage with who it belongs to', async () => {
+    mockIdentity.mockResolvedValue({ source: 'OAUTH', email: 'admin@duncit.test' });
+    (about as jest.Mock).mockResolvedValue({ email: 'admin@duncit.test', display_name: 'Admin', limit_bytes: 0, usage_bytes: 5, drive_bytes: 4, trash_bytes: 1 });
+    await expect(drive.storage()).resolves.toEqual({ source: 'OAUTH', email: 'admin@duncit.test', display_name: 'Admin', limit_bytes: 0, usage_bytes: 5, drive_bytes: 4, trash_bytes: 1 });
+  });
+
+  it('hands diagnostics over unchanged', async () => {
+    (diagnostics as jest.Mock).mockResolvedValue({ checks: [] });
+    await expect(drive.diagnostics()).resolves.toEqual({ checks: [] });
+  });
+});
+
+describe('upload and import', () => {
+  it('uploads into a checked folder', async () => {
+    mockRequest.mockResolvedValueOnce(folder());
+    (uploadFromUrl as jest.Mock).mockResolvedValue({ id: 'new' });
+    await expect(drive.upload({ url: 'https://cdn.test/a.mp4', folder: FOLDER, name: 'Clip' }, ACTOR)).resolves.toEqual({ id: 'new' });
+    expect(uploadFromUrl).toHaveBeenCalledWith({ url: 'https://cdn.test/a.mp4', folderId: FOLDER, name: 'Clip', description: undefined }, ACTOR);
+  });
+
+  it('refuses an upload with no link or no folder before asking Drive anything', async () => {
+    await expect(drive.upload({ url: ' ', folder: FOLDER }, ACTOR)).rejects.toMatchObject(invalidWith('url: give the public https link of the file.'));
+    await expect(drive.upload({ url: 'https://cdn.test/a.mp4' }, ACTOR)).rejects.toMatchObject(invalidWith('Give a Google Drive link or id.'));
+    expect(mockRequest).not.toHaveBeenCalled();
+  });
+
+  it('imports into the Media Library with the checked input and the upload record', async () => {
+    (importToMediaLibrary as jest.Mock).mockResolvedValue([{ ok: true }]);
+    const meta = { surface: 'PORTALS' };
+    await expect(drive.importToMediaLibrary({ files: [FILE], kind: 'LOGO' }, ACTOR, meta)).resolves.toEqual([{ ok: true }]);
+    expect(importToMediaLibrary).toHaveBeenCalledWith({ files: [FILE], kind: 'LOGO' }, { id: ACTOR }, meta);
+  });
+
+  it('refuses an import of no files or of more than ten', async () => {
+    await expect(drive.importToMediaLibrary({ files: [] }, ACTOR, {})).rejects.toMatchObject(invalidWith('files: give at least one Google Drive file.'));
+    await expect(drive.importToMediaLibrary({ files: Array.from({ length: 11 }, () => FILE) }, ACTOR, {})).rejects.toMatchObject(invalidWith('files: at most 10 files at a time.'));
+    expect(importToMediaLibrary).not.toHaveBeenCalled();
   });
 });

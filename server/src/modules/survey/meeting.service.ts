@@ -1,14 +1,23 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { logs } from '@observability/log';
-import { MeetingAvailabilityModel, MeetingHolidayModel, MeetingModel, nextMeetingRequestNo, type MeetingAvailabilityDoc, type HolidayType, type MeetingStatus } from './meeting.model';
+import {
+  MeetingAvailabilityModel,
+  MeetingHolidayModel,
+  MeetingModel,
+  nextMeetingRequestNo,
+  type MeetingAvailabilityDoc,
+  type HolidayType,
+  type MeetingSource,
+  type MeetingStatus,
+} from './meeting.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { leadSurveyService } from './leadSurvey.service';
 import type { SurveyKind } from './survey.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { aiValidateMeetingReason } from '@modules/moderation/moderation.ai';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyEvent, type NotifyInput } from '@services/notify/notify.service';
 import {
   sendMeetingCancelledEmail,
   sendMeetingScheduledAdminEmail,
@@ -62,9 +71,13 @@ const pub = (doc: any, names?: Map<string, { name: string; email: string }>, cat
     id: String(o._id),
     request_no: o.request_no ?? null,
     kind: o.kind,
-    user_id: String(o.user_id),
-    user_name: u?.name ?? null,
-    user_email: u?.email ?? null,
+    user_id: o.user_id ? String(o.user_id) : null,
+    // A website guest has no account yet: the name and proved email they booked with.
+    user_name: u?.name ?? o.guest?.name ?? null,
+    user_email: u?.email ?? o.guest?.email ?? null,
+    source: o.source,
+    is_guest: !o.user_id,
+    guest_survey_answers: o.guest_survey_answers.map((a: GuestSurveyAnswer) => ({ qid: a.qid, label: a.label, answer: a.answer })),
     super_category_name: cat(o.super_category_id),
     category_name: cat(o.category_id),
     sub_category_name: cat(o.sub_category_id),
@@ -123,12 +136,17 @@ async function pubJoined(doc: any) {
 interface MeetingRecipient {
   name: string;
   email: string;
-  user: Record<string, any>;
+  /** The account, when there is one. A website guest has none. */
+  user?: NotifyInput['user'];
+  /** A guest's typed number, sent as the funnel's explicit destination. */
+  destination?: string;
 }
 
-/** Batch-resolve display name, email and account for the given user ids. */
+/** Batch-resolve display name, email and account for the given user ids.
+ * Blank ids (a guest row's null user_id read as a string) are dropped, so a
+ * table holding guests never asks Mongo to cast "null" to an ObjectId. */
 async function userMap(ids: string[]): Promise<Map<string, MeetingRecipient>> {
-  const unique = [...new Set(ids)];
+  const unique = [...new Set(ids)].filter((id) => Types.ObjectId.isValid(id));
   if (unique.length === 0) return new Map();
   const users = await UserModel.find({ _id: { $in: unique } }).select('profile.first_name profile.last_name auth.email auth.phone communication.whatsapp').lean();
   return new Map(
@@ -141,6 +159,35 @@ async function userMap(ids: string[]): Promise<Map<string, MeetingRecipient>> {
       },
     ]),
   );
+}
+
+/** A guest's WhatsApp number as one dialable string (the booking requires it). */
+const guestPhone = (guest: { phone_extension: string; phone_number: string }) => `${guest.phone_extension}${guest.phone_number}`;
+
+/**
+ * Who a meeting's notifications go to: the account behind it, or — for a
+ * website guest with no account yet — the proved email and the typed number.
+ */
+async function applicantOf(doc: MeetingParty): Promise<MeetingRecipient | undefined> {
+  if (doc.user_id) return (await userMap([String(doc.user_id)])).get(String(doc.user_id));
+  const guest = guestOf(doc);
+  return { name: guest.name, email: guest.email, destination: guestPhone(guest) };
+}
+
+/** The part of a meeting row that says who booked it. */
+interface MeetingParty {
+  user_id?: unknown;
+  guest?: MeetingGuest | null;
+}
+
+/**
+ * A row with no account is always a guest's — requestAsGuest is its only
+ * writer — so a row with neither is broken data, and said so loudly rather
+ * than notifying or linking nobody.
+ */
+function guestOf(doc: MeetingParty): MeetingGuest {
+  if (!doc.guest) throw new GraphQLError('This meeting has neither an account nor a website guest behind it', { extensions: { code: 'INTERNAL_SERVER_ERROR' } });
+  return doc.guest;
 }
 
 /** Batch-resolve category names for the super/category/sub ids on the docs. */
@@ -157,8 +204,10 @@ async function categoryNameMap(docs: any[]): Promise<Map<string, string>> {
 }
 
 /** Best-effort in-app (Notification Center) message to a single user. The
- * optional link_url deep-links the notification tap to the meeting surface. */
-async function notifyUserInApp(userId: string, title: string, body: string, link_url?: string | null) {
+ * optional link_url deep-links the notification tap to the meeting surface.
+ * A website guest has no account, so no Notification Center to write to. */
+async function notifyUserInApp(userId: unknown, title: string, body: string, link_url?: string | null) {
+  if (!userId) return;
   try {
     const { notificationService } = await import('@modules/engagement/notification/notification.service');
     await notificationService.create({ title, body, scope: 'USER', target_user_ids: [userId], silent: false, link_url: link_url ?? null });
@@ -212,7 +261,13 @@ export function slotPartsTz(value: string | null | undefined, offsetMin: number)
   };
 }
 
-const MEETING_KIND_LABELS: Record<string, string> = { VENUE: 'Venue', HOST: 'Host', ECOMM: 'E-Commerce Brand', CLUB_ADMIN: 'Club Admin' };
+const MEETING_KIND_LABELS: Record<string, string> = {
+  VENUE: 'Venue',
+  HOST: 'Host',
+  ECOMM: 'E-Commerce Brand',
+  CLUB_ADMIN: 'Club Admin',
+  FREELANCER: 'Freelancer',
+};
 
 interface MeetingWaEvents {
   booked: string;
@@ -251,6 +306,14 @@ const MEETING_WA_EVENTS: Record<string, MeetingWaEvents> = {
     interview: 'ECOMM_ONBOARDING_INTERVIEW',
     rejected: 'ECOMM_ONBOARDING_REJECTED',
   },
+  // Its three campaigns are registered in @duncit/communication; until the
+  // templates are approved at AiSensy the funnel logs each send against its
+  // name, exactly as `host_onboarding_rejection` above did.
+  FREELANCER: {
+    booked: 'FREELANCER_ONBOARDING_BOOKED',
+    interview: 'FREELANCER_ONBOARDING_INTERVIEW',
+    rejected: 'FREELANCER_ONBOARDING_REJECTED',
+  },
   CLUB_ADMIN: {
     booked: 'CLUB_ADMIN_ONBOARDING_BOOKED',
     interview: 'CLUB_ADMIN_ONBOARDING_INTERVIEW',
@@ -273,6 +336,16 @@ const MEETING_EVENT_INAPP: Record<MeetingEvent, (kind: string, slot: string) => 
   rejected: (kind) => ({ title: 'Onboarding update', body: `There's an update on your ${kind} onboarding request.` }),
 };
 
+/** A FREELANCER interview drafts nothing (see `draftFromMeeting`), so clearing
+ * it is the end of the road — there is no Review step to wait for. */
+const FREELANCER_CLEARED = {
+  title: 'Onboarding interview cleared',
+  body: 'Your Freelancer interview went well — set up your freelancer profile from Earn in the Duncit app.',
+};
+
+const inAppFor = (event: MeetingEvent, kind: string, kindLabel: string, slot: string) =>
+  event === 'cleared' && kind === 'FREELANCER' ? FREELANCER_CLEARED : MEETING_EVENT_INAPP[event](kindLabel, slot);
+
 /**
  * Single source for staff-driven meeting events: fires the in-app Notification
  * Center message (with a deep-link to the Earn surface) AND the matching email.
@@ -281,18 +354,14 @@ const MEETING_EVENT_INAPP: Record<MeetingEvent, (kind: string, slot: string) => 
  */
 async function notifyMeetingEvent(doc: any, event: MeetingEvent) {
   const kindLabel = MEETING_KIND_LABELS[doc.kind] ?? 'Host';
-  const [names, av] = await Promise.all([
-    userMap([String(doc.user_id)]),
-    MeetingAvailabilityModel.findOne(),
-  ]);
-  const who = names.get(String(doc.user_id));
+  const [who, av] = await Promise.all([applicantOf(doc), MeetingAvailabilityModel.findOne()]);
   const offset = av?.timezone_offset_minutes ?? 330;
   const slot = slotLabelTz(iso(doc.scheduled_at ?? doc.requested_at), offset);
   const link = doc.meeting_link || '';
   const notes = doc.notes || '';
 
-  const inApp = MEETING_EVENT_INAPP[event](kindLabel, slot);
-  await notifyUserInApp(String(doc.user_id), inApp.title, inApp.body, MEETING_DEEP_LINK);
+  const inApp = inAppFor(event, doc.kind, kindLabel, slot);
+  await notifyUserInApp(doc.user_id, inApp.title, inApp.body, MEETING_DEEP_LINK);
 
   // The applicant's address, missing or not. Guarding on it used to skip the
   // whole block, which cost two things: the send never recorded why nobody was
@@ -319,6 +388,7 @@ async function notifyMeetingEvent(doc: any, event: MeetingEvent) {
       event: waEvent,
       entityId: String(doc._id),
       user: who?.user,
+      destination: who?.destination,
       name,
       params,
       email: to,
@@ -547,8 +617,7 @@ async function notifyScheduleChange(doc: any, wasScheduled: boolean, prevSchedul
 /** Best-effort applicant notification for booking, reschedule and cancellation. */
 async function notifyApplicant(doc: any, event: 'booked' | 'rescheduled' | 'cancelled', reason?: string) {
   try {
-    const [names, av] = await Promise.all([userMap([String(doc.user_id)]), MeetingAvailabilityModel.findOne()]);
-    const who = names.get(String(doc.user_id));
+    const [who, av] = await Promise.all([applicantOf(doc), MeetingAvailabilityModel.findOne()]);
     const offset = av?.timezone_offset_minutes ?? 330;
     const at = iso(doc.scheduled_at ?? doc.requested_at);
     // Sent regardless — an applicant with no address becomes a FAILED log row
@@ -577,6 +646,7 @@ async function notifyApplicant(doc: any, event: 'booked' | 'rescheduled' | 'canc
       event: waEventsFor(doc.kind).booked,
       entityId: String(doc._id),
       user: who?.user,
+      destination: who?.destination,
       name: opts.name,
       params: [opts.name, when.date, when.time],
       email: event === 'booked' ? opts.to : '',
@@ -615,13 +685,13 @@ async function notifyApplicant(doc: any, event: 'booked' | 'rescheduled' | 'canc
  */
 async function notifyRejectedByStaff(doc: any, reason: string) {
   try {
-    const names = await userMap([String(doc.user_id)]);
-    const who = names.get(String(doc.user_id));
+    const who = await applicantOf(doc);
     const name = who?.name ?? 'there';
     await notifyEvent({
       event: waEventsFor(doc.kind).rejected,
       entityId: String(doc._id),
       user: who?.user,
+      destination: who?.destination,
       name,
       params: [name, reason],
       email: '',
@@ -717,6 +787,80 @@ async function draftFromMeeting(doc: any, who?: { name: string; email: string })
   }
 }
 
+/**
+ * Attach a website guest's row to the account behind its proved email.
+ *
+ * The email is the identity a guest proved with a code, so the account that
+ * holds it is theirs. With no such account yet there is nobody to draft a
+ * record for or grant a role to, and staff are told exactly what to ask for.
+ */
+async function linkGuestToAccount(doc: MeetingParty): Promise<void> {
+  const { email } = guestOf(doc);
+  const account = await UserModel.findOne({ 'auth.email': email }).select('_id').lean();
+  if (!account) {
+    throw new GraphQLError(
+      `This applicant booked from the website without a Duncit account. Ask them to sign up with ${email}, then approve.`,
+      { extensions: { code: 'BAD_USER_INPUT' } }
+    );
+  }
+  doc.user_id = account._id;
+}
+
+/** What the gate (app or website) sends to raise a request. */
+export interface MeetingRequestInput {
+  requested_at: string;
+  notes?: string | null;
+  contact_name?: string | null;
+  contact_phone?: string | null;
+  super_category_id?: string | null;
+  category_id?: string | null;
+  sub_category_id?: string | null;
+}
+
+/** A website guest: the proved email, and the name and number they typed. */
+export interface MeetingGuest {
+  name: string;
+  email: string;
+  phone_extension: string;
+  phone_number: string;
+}
+
+/** One survey answer a guest gave, with the question as it read when they answered. */
+export interface GuestSurveyAnswer {
+  qid: string;
+  label: string;
+  answer: string;
+}
+
+/** The survey a guest answered, and their answers to it. */
+export interface GuestSurvey {
+  survey_id: string;
+  answers: GuestSurveyAnswer[];
+}
+
+/** Whose history decides a re-application: an account's, or a guest's by email. */
+export type MeetingApplicant = { userId: string } | { guestEmail: string };
+
+/** The applicant's own rows for a kind. A guest's are the account-less rows on
+ * that email; once approval links one to an account it counts as the account's. */
+const latestRowFilter = (who: MeetingApplicant, kind: SurveyKind) =>
+  'userId' in who
+    ? { user_id: new Types.ObjectId(who.userId), kind }
+    : { user_id: null, 'guest.email': who.guestEmail, kind };
+
+/** The fields every new request row carries, whoever raised it. */
+const requestFields = (kind: SurveyKind, input: MeetingRequestInput) => ({
+  kind,
+  requested_at: new Date(input.requested_at),
+  notes: input.notes ?? null,
+  contact_name: input.contact_name ?? null,
+  contact_phone: input.contact_phone,
+  super_category_id: oid(input.super_category_id),
+  category_id: oid(input.category_id),
+  sub_category_id: oid(input.sub_category_id),
+  status: 'REQUESTED' as const,
+});
+
 export const meetingService = {
   /** Global slot-availability config (singleton; created with defaults on first read). */
   async availability() {
@@ -799,11 +943,15 @@ export const meetingService = {
    * - The user gate/reschedule pass `kind`: block other users AND the caller's
    *   own OTHER-kind meetings (so a slot already booked in another onboarding
    *   flow shows unavailable), while keeping the caller's own same-kind slot
-   *   selectable — matching request()/reschedule validation. */
-  async slots(userId: string, opts: { kind?: SurveyKind | null; excludeMeetingId?: string | null } = {}) {
+   *   selectable — matching request()/reschedule validation.
+   * - A signed-out website visitor (no userId) holds nothing, so every active
+   *   meeting blocks its slot. */
+  async slots(userId: string | null, opts: { kind?: SurveyKind | null; excludeMeetingId?: string | null } = {}) {
     const doc = (await MeetingAvailabilityModel.findOne()) ?? (await MeetingAvailabilityModel.create({}));
     let occupy: OccupyOpts;
-    if (opts.excludeMeetingId) {
+    if (!userId) {
+      occupy = {};
+    } else if (opts.excludeMeetingId) {
       occupy = { excludeMeetingId: opts.excludeMeetingId };
     } else if (opts.kind) {
       const own = await MeetingModel.findOne({ user_id: new Types.ObjectId(userId), kind: opts.kind, status: { $in: ['REQUESTED', 'SCHEDULED'] } })
@@ -858,62 +1006,54 @@ export const meetingService = {
     }
     if (latest.approval_status !== 'APPROVED') return null; // DENIED → re-apply allowed
     // Meeting approved: check the onboarded record — under review, live, or rejected.
+    // Approval always links a guest row to an account, so user_id is set here.
     const onboarded = await meetingService.onboardedStatusFor(String(latest.user_id), kind);
     if (onboarded === 'DRAFT' || onboarded === 'SUBMITTED') return 'Onboarding in process.';
     if (onboarded === 'APPROVED') return 'You are already onboarded.';
-    if (kind === 'CLUB_ADMIN') return 'You are already onboarded.'; // role granted on approval
+    // No drafted record behind these: the approval itself is the onboarding
+    // (CLUB_ADMIN is granted its role; a FREELANCER's interview is cleared).
+    if (kind === 'CLUB_ADMIN' || kind === 'FREELANCER') return 'You are already onboarded.';
     return null; // REJECTED (or missing) → re-apply allowed
   },
 
-  /** User raises a NEW meeting request for a kind (a fresh history record). */
-  async request(
-    userId: string,
-    kind: SurveyKind,
-    input: {
-      requested_at: string;
-      notes?: string | null;
-      contact_name?: string | null;
-      contact_phone?: string | null;
-      super_category_id?: string | null;
-      category_id?: string | null;
-      sub_category_id?: string | null;
-    },
-  ) {
-    if (!input.requested_at) throw new GraphQLError('A preferred date & time is required', { extensions: { code: 'BAD_USER_INPUT' } });
-    if (!input.contact_phone?.trim()) {
+  /**
+   * Every check a NEW request must pass, writing nothing. `request` and
+   * `requestAsGuest` run it first; the website runs it before it spends the
+   * visitor's email proof, so a taken slot costs them a re-pick, not a new code.
+   */
+  async assertCanRequest(who: MeetingApplicant, kind: SurveyKind, requestedAt: string, contactPhone?: string | null) {
+    if (!requestedAt) throw new GraphQLError('A preferred date & time is required', { extensions: { code: 'BAD_USER_INPUT' } });
+    if (!contactPhone?.trim()) {
       throw new GraphQLError('Phone number is required so our onboarding team can reach you', { extensions: { code: 'BAD_USER_INPUT' } });
     }
-    const uid = new Types.ObjectId(userId);
-    // History model (Item 1): the user's LATEST row for this kind decides whether
-    // a NEW request is allowed — never overwrite. An active request, an undecided
-    // DONE meeting, or an onboarded record still under review all block
-    // re-application (Item 2); a Cancelled/Denied/Rejected chain re-opens.
-    const latest = await MeetingModel.findOne({ user_id: uid, kind }).sort({ created_at: -1 });
+    // History model (Item 1): the applicant's LATEST row for this kind decides
+    // whether a NEW request is allowed — never overwrite. An active request, an
+    // undecided DONE meeting, or an onboarded record still under review all
+    // block re-application (Item 2); a Cancelled/Denied/Rejected chain re-opens.
+    const latest = await MeetingModel.findOne(latestRowFilter(who, kind)).sort({ created_at: -1 });
     const blocked = await meetingService.reapplyBlockReason(latest, kind);
     if (blocked) throw new GraphQLError(blocked, { extensions: { code: 'CONFLICT' } });
-    // Slot race: block instants held by any other active meeting (this user has
-    // no active meeting for THIS kind — that would have blocked above).
+    // Slot race: block instants held by any other active meeting (this applicant
+    // has no active meeting for THIS kind — that would have blocked above).
     const [busy, slotMs] = await Promise.all([occupiedInstants({}), slotWindowMs()]);
-    if (isTaken(new Date(input.requested_at).getTime(), busy, slotMs)) {
+    if (isTaken(new Date(requestedAt).getTime(), busy, slotMs)) {
       throw new GraphQLError('That slot is already booked — please pick another one', { extensions: { code: 'CONFLICT' } });
     }
-    if (await isHolidayInstant(input.requested_at)) {
+    if (await isHolidayInstant(requestedAt)) {
       throw new GraphQLError(HOLIDAY_BLOCKED, { extensions: { code: 'CONFLICT' } });
     }
+  },
+
+  /** User raises a NEW meeting request for a kind (a fresh history record). */
+  async request(userId: string, kind: SurveyKind, input: MeetingRequestInput, opts: { source?: MeetingSource } = {}) {
+    await meetingService.assertCanRequest({ userId }, kind, input.requested_at, input.contact_phone);
     // Every submission is a brand-new immutable record with a fresh request id —
     // prior rows are kept forever for audit/history (never overwritten).
     const doc = await MeetingModel.create({
+      ...requestFields(kind, input),
       request_no: await nextMeetingRequestNo(kind),
-      kind,
-      user_id: uid,
-      requested_at: new Date(input.requested_at),
-      notes: input.notes ?? null,
-      contact_name: input.contact_name ?? null,
-      contact_phone: input.contact_phone ?? null,
-      super_category_id: oid(input.super_category_id),
-      category_id: oid(input.category_id),
-      sub_category_id: oid(input.sub_category_id),
-      status: 'REQUESTED',
+      user_id: new Types.ObjectId(userId),
+      source: opts.source ?? 'APP',
     });
     // Completing the gate (meeting requested) is what pushes the survey data
     // into CRM as a lead. Best-effort — a sync failure must not block the
@@ -922,6 +1062,31 @@ export const meetingService = {
       await leadSurveyService.syncFromGate(userId, kind);
     } catch (err) {
       logs.server.error('meeting.request', 'syncFromGate', { error: err, msg: 'syncFromGate failed', userId, kind });
+    }
+    await notifyApplicant(doc, 'booked');
+    return pub(doc);
+  },
+
+  /**
+   * A website visitor with no account books the interview. The email is the
+   * one their code proved; the survey answers ride on the row (with each
+   * question's label as it read), and the CRM lead is raised from both. The row
+   * is linked to an account at approval — see `decide`.
+   */
+  async requestAsGuest(guest: MeetingGuest, kind: SurveyKind, input: MeetingRequestInput, survey: GuestSurvey | null) {
+    await meetingService.assertCanRequest({ guestEmail: guest.email }, kind, input.requested_at, input.contact_phone);
+    const doc = await MeetingModel.create({
+      ...requestFields(kind, input),
+      request_no: await nextMeetingRequestNo(kind),
+      user_id: null,
+      source: 'WEBSITE',
+      guest,
+      guest_survey_answers: survey?.answers ?? [],
+    });
+    try {
+      await leadSurveyService.syncFromGuest(guest, kind, input, survey);
+    } catch (error) {
+      logs.server.error('meeting.requestAsGuest', 'syncFromGuest', { error, msg: 'syncFromGuest failed', kind });
     }
     await notifyApplicant(doc, 'booked');
     return pub(doc);
@@ -1015,7 +1180,7 @@ export const meetingService = {
     // that only emailed left the WhatsApp half of the decision unsent.
     await notifyRejectedByStaff(doc, cleanReason);
     await notifyUserInApp(
-      String(doc.user_id),
+      doc.user_id,
       'Onboarding meeting cancelled',
       `Your ${MEETING_KIND_LABELS[doc.kind] ?? 'onboarding'} meeting was cancelled. Reason: ${cleanReason}`,
       MEETING_DEEP_LINK,
@@ -1056,6 +1221,9 @@ export const meetingService = {
     if (doc.approval_status !== 'NONE') {
       throw new GraphQLError('This meeting has already been decided', { extensions: { code: 'BAD_USER_INPUT' } });
     }
+    // Approval drafts a record or grants a role ON AN ACCOUNT, so a website
+    // guest's row is linked first — before anything is committed.
+    if (decision === 'APPROVED' && !doc.user_id) await linkGuestToAccount(doc);
     doc.feedback = feedback.trim();
     doc.feedback_sent_at = new Date();
     doc.approval_status = decision;

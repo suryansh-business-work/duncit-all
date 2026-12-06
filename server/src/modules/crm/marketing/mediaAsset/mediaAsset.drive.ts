@@ -1,6 +1,6 @@
 import { Readable } from 'node:stream';
 import type { ReadableStream as WebReadableStream } from 'node:stream/web';
-import { driveContent, driveFile, type DriveEntry } from '@modules/ai/reel/reel.drive';
+import { driveAccessAdvice, driveContent, driveFile, type DriveEntry } from '@modules/ai/reel/reel.drive';
 import { writeLimited } from '@modules/ai/speech/media/speech.media';
 import { parseDriveItemId } from '@modules/platform/googleDrive/googleDrive.client';
 import { badField } from './mediaAsset.errors';
@@ -52,7 +52,7 @@ export async function downloadDriveFile(entry: DriveEntry, destPath: string, max
   if (entry.size_bytes > maxBytes) throw tooLarge(maxBytes);
   const res = await driveContent(entry.id, '', AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS));
   if (!res.ok || !res.body) {
-    throw badField('url', `Google Drive would not hand over that file (HTTP ${res.status}). Share it with Duncit's Drive account.`);
+    throw badField('url', `Google Drive would not hand over that file (HTTP ${res.status}). ${await driveAccessAdvice()}`);
   }
   await writeLimited(Readable.fromWeb(res.body as WebReadableStream<Uint8Array>), destPath, maxBytes, tooLarge);
 }

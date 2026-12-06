@@ -195,6 +195,14 @@ describe('folder actions', () => {
 });
 
 describe('a Google Drive folder', () => {
+  it('says Drive is read as the connected Google account when one is in use', async () => {
+    mount('/studio/media?folder=f3', [driveStatusMock(true, 'admin@duncit.com'), libraryDriveMock('f3', 'drv1', [])]);
+    const view = await screen.findByTestId('media-drive-view');
+    const share = await within(view).findByTestId('media-drive-share');
+    expect(share).toHaveTextContent('admin@duncit.com');
+    expect(share).not.toHaveTextContent('reels@duncit.iam.gserviceaccount.com');
+  });
+
   it('shows its Drive files instead of the library list, and Add copies one to the top of the library', async () => {
     const lamp = driveEntry();
     const saved = makeAsset({ id: 'v2', name: 'Lamp shoot', kind: 'VIDEO' });

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { logs } from '@observability/log';
 import { getUrlConfigs } from '@config/url-configs';
 import { intelGmailAccounts } from '@modules/ai/intel/connectors/gmail/gmailAccount.service';
+import { GOOGLE_DRIVE_PURPOSE, googleDriveAccounts } from '@modules/platform/googleDrive/googleDrive.accounts';
 import { INTEL_GMAIL_PURPOSE, oauthStatePurpose, trimTrailingSlash } from './gmail.oauth';
 import { mailAutomationService } from './mailAutomation.service';
 
@@ -25,10 +26,16 @@ export function buildGmailOAuthRouter(): Router {
     const code = typeof req.query.code === 'string' ? req.query.code : '';
     const state = typeof req.query.state === 'string' ? req.query.state : '';
 
-    // One registered redirect URI serves two flows; the signed state names its
-    // own (Duncit Intel's read-only mailbox connection, or Mail Automation's).
-    if (state && oauthStatePurpose(state) === INTEL_GMAIL_PURPOSE) {
+    // One registered redirect URI serves three flows; the signed state names its
+    // own (Duncit Intel's read-only mailbox connection, the Google Drive
+    // manager's account connection, or Mail Automation's).
+    const purpose = state ? oauthStatePurpose(state) : null;
+    if (purpose === INTEL_GMAIL_PURPOSE) {
       res.redirect(await intelGmailAccounts.callbackRedirect({ code, state, denied }));
+      return;
+    }
+    if (purpose === GOOGLE_DRIVE_PURPOSE) {
+      res.redirect(await googleDriveAccounts.callbackRedirect({ code, state, denied }));
       return;
     }
 

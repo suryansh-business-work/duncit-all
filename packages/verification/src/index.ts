@@ -8,15 +8,30 @@
 export type {
   AddressInput,
   AddressValues,
+  BankCheckState,
+  BankInput,
+  BankMethod,
+  BankValues,
+  DocumentNumberValues,
+  OtpValues,
+  VendorCheckState,
   Verification,
+  VerificationBank,
+  VerificationBankCheck,
   VerificationAddress,
   VerificationStatus,
   VerificationTone,
   VerificationTranslate,
   VerificationType,
+  VerificationOptions,
+  VerificationVendorCheck,
 } from './types';
 
 export {
+  ALL_VERIFICATION_TYPES,
+  bankAttemptsExhausted,
+  bankCheckNoteKey,
+  isBankCheckInProgress,
   isVerificationLocked,
   isVerificationSettled,
   rejectReasonOf,
@@ -25,6 +40,7 @@ export {
   TONE_HEX,
   uploadLabelKey,
   VERIFICATION_LABEL_KEYS,
+  vendorCheckNoteKey,
 } from './labels';
 
 export { base64ByteSize, DOCUMENT_ACCEPT, isDocumentTooLarge, MAX_DOC_BYTES } from './documents';
@@ -42,3 +58,38 @@ export {
   type AddressField,
   type AddressSchema,
 } from './address.form';
+
+export {
+  BANK_METHOD_LABEL_KEYS,
+  BANK_METHODS,
+  bankSummary,
+  bankValuesFrom,
+  blankDocumentNumberValues,
+  blankOtpValues,
+  buildBankInput,
+  documentNumberCopy,
+  DOCUMENT_NUMBER_CONFIG,
+  makeBankSchema,
+  makeDocumentNumberSchema,
+  makeOtpSchema,
+  normalizePan,
+  verificationOnFile,
+  type DocumentNumberConfig,
+} from './kyc.form';
+
+export {
+  DAILY_CHECKS_RANGE,
+  KYC_VENDOR_MODES,
+  logActionKey,
+  logOutcomeKey,
+  logOutcomeTone,
+  logVendorKey,
+  VERIFICATION_LOG_ACTIONS,
+  VERIFICATION_LOG_OUTCOMES,
+  VERIFICATION_LOG_VENDORS,
+  type KycVendorMode,
+  type VerificationLogAction,
+  type VerificationLogOutcome,
+  type VerificationLogRow,
+  type VerificationLogVendor,
+} from './logs';

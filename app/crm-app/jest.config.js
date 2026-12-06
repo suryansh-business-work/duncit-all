@@ -21,6 +21,9 @@ module.exports = {
     // The portal's console colours, from @duncit/theme's MUI-free files.
     '^@duncit/theme/(mode-colors|tokens)$': '<rootDir>/../../packages/theme/src/$1.ts',
     '^zod$': '<rootDir>/node_modules/zod',
+    // @duncit/verification's root reads the withdrawal methods from @duncit/forms/schemas,
+    // and jest walking up from packages/verification/ finds nothing in CI.
+    '^@duncit/forms/schemas$': '<rootDir>/../../packages/forms/src/schemas/index.ts',
   },
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',

@@ -29,6 +29,9 @@
       // and @duncit/utils, and the app compiles that subpath from source. Both
       // are already this app's own file: dependencies — Metro finds them, tsc
       // walking up from packages/forms/ does not.
+      // @duncit/verification's root reads the withdrawal methods from @duncit/forms/schemas,
+      // compiled from packages/verification/ — empty in CI: use this app's linked copy.
+      "@duncit/forms/schemas": ["./node_modules/@duncit/forms/src/schemas/index.ts"],
       "@duncit/regex": ["./node_modules/@duncit/regex"],
       "@duncit/utils": ["./node_modules/@duncit/utils"],
       // …and @duncit/datetime since the signup schema moved in there: the

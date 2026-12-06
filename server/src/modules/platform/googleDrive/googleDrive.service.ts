@@ -1,6 +1,13 @@
 import { logs } from '@observability/log';
 import { validate } from '@utils/validate';
-import { driveAccountEmail } from '@modules/ai/reel/reel.drive';
+import { driveAccountEmail, driveIdentity } from '@modules/ai/reel/reel.drive';
+import type { UploadRecordMeta } from '@modules/platform/uploadedFile/uploadedFile.origin';
+import { googleDriveAccounts } from './googleDrive.accounts';
+import { diagnostics } from './googleDrive.diagnostics';
+import { importToMediaLibrary } from './googleDrive.import';
+import { about, duplicates, mediaStats, type ScanScope } from './googleDrive.insights';
+import { treePage } from './googleDrive.tree';
+import { uploadFromUrl } from './googleDrive.transfer';
 import { reelMediaLinks } from '@modules/ai/reel/reel.media';
 import { FOLDER_MIME, badInput, driveDelete, driveRequest, parseDriveItemId } from './googleDrive.client';
 import { FILE_FIELDS, KIND_CLAUSES, quoteQuery, toDriveFile, type DriveFile, type RawDriveFile } from './googleDrive.files';
@@ -8,8 +15,16 @@ import {
   DEFAULT_PAGE_SIZE,
   itemName,
   itemRef,
+  DUPLICATE_LIMITS,
+  importSchema,
+  maxGroupsSchema,
+  scanSchema,
   searchSchema,
   shareSchema,
+  TREE_LIMITS,
+  treeSchema,
+  uploadSchema,
+  type DriveScanInput,
   type DriveSearchInput,
   type DriveShareInput,
 } from './googleDrive.inputs';
@@ -21,6 +36,8 @@ import {
  */
 
 const PERMISSION_FIELDS = 'id,type,role,emailAddress,domain,displayName';
+/** 100 Shared Drives a page; 20 pages is more than any Workspace here holds. */
+const MAX_DRIVE_PAGES = 20;
 
 interface RawPermission {
   id?: string;
@@ -93,6 +110,8 @@ async function searchClauses(input: DriveSearchInput): Promise<string> {
   if (input.folder) clauses.push(`'${await idOf(input.folder, 'folder')}' in parents`);
   if (typeof input.starred === 'boolean') clauses.push(`starred = ${input.starred}`);
   if (input.modified_after) clauses.push(`modifiedTime > '${new Date(input.modified_after).toISOString()}'`);
+  if (input.scope === 'MY_DRIVE') clauses.push("'root' in parents");
+  if (input.scope === 'SHARED_WITH_ME') clauses.push('sharedWithMe = true');
   return clauses.join(' and ');
 }
 
@@ -104,6 +123,7 @@ function orderOf(input: DriveSearchInput): Record<string, string> {
 
 function corpusOf(input: DriveSearchInput): Record<string, string> {
   if (input.shared_drive_id) return { corpora: 'drive', driveId: input.shared_drive_id };
+  if (input.scope === 'MY_DRIVE' || input.scope === 'SHARED_WITH_ME') return { corpora: 'user' };
   return { corpora: 'allDrives' };
 }
 
@@ -117,14 +137,36 @@ async function listPermissions(id: string): Promise<DrivePermission[]> {
 
 const by = (actorId: string) => ({ by: actorId });
 
+/** A stats or duplicates scope, checked: a folder (any link, checked to be a folder), a Shared Drive, or everything. */
+async function scanScope(rawInput: unknown): Promise<ScanScope> {
+  const input: DriveScanInput = await validate(scanSchema, rawInput ?? {});
+  return {
+    folderId: input.folder ? await folderId(input.folder, 'folder') : null,
+    sharedDriveId: input.shared_drive_id ?? null,
+    kind: input.kind ?? null,
+  };
+}
+
 export const googleDriveService = {
   async status() {
-    const service_account_email = await driveAccountEmail();
-    return { configured: service_account_email !== '', service_account_email };
+    const [service_account_email, identity, accounts, setup] = await Promise.all([driveAccountEmail(), driveIdentity(), googleDriveAccounts.list(), googleDriveAccounts.oauthSetup()]);
+    return {
+      configured: identity.email !== '',
+      service_account_email,
+      source: identity.source,
+      account_email: identity.email,
+      accounts: accounts.length,
+      oauth_configured: setup.configured,
+      redirect_uri: setup.redirect_uri,
+    };
   },
 
   async search(rawInput: unknown) {
     const input = await validate(searchSchema, rawInput ?? {});
+    const scoped = input.scope === 'MY_DRIVE' || input.scope === 'SHARED_WITH_ME';
+    if (scoped && (input.folder || input.shared_drive_id)) {
+      throw badInput('scope: MY_DRIVE and SHARED_WITH_ME cannot be combined with folder or shared_drive_id. Leave scope out to search inside a folder or Shared Drive.');
+    }
     const query: Record<string, string> = {
       q: await searchClauses(input),
       fields: `nextPageToken,incompleteSearch,files(${FILE_FIELDS})`,
@@ -154,13 +196,23 @@ export const googleDriveService = {
     return listPermissions(await idOf(ref));
   },
 
+  /** Every Shared Drive the identity is a member of, every page followed. */
   async sharedDrives() {
-    const data = await driveRequest<{ drives?: { id?: string; name?: string }[] }>('/drives', {
-      query: { pageSize: '100', fields: 'drives(id,name)' },
-      what: 'the Shared Drives list',
-      allDrives: false,
-    });
-    return (data.drives ?? []).map((drive) => ({ id: drive.id ?? '', name: drive.name ?? '' }));
+    const drives: { id: string; name: string }[] = [];
+    let token = '';
+    for (let page = 0; page < MAX_DRIVE_PAGES; page += 1) {
+      const query: Record<string, string> = { pageSize: '100', fields: 'nextPageToken,drives(id,name)' };
+      if (token) query.pageToken = token;
+      const data = await driveRequest<{ drives?: { id?: string; name?: string }[]; nextPageToken?: string }>('/drives', {
+        query,
+        what: 'the Shared Drives list',
+        allDrives: false,
+      });
+      drives.push(...(data.drives ?? []).map((drive) => ({ id: drive.id ?? '', name: drive.name ?? '' })));
+      token = data.nextPageToken ?? '';
+      if (!token) break;
+    }
+    return drives;
   },
 
   async createFolder(rawName: unknown, parentRef: unknown, actorId: string) {
@@ -260,5 +312,53 @@ export const googleDriveService = {
     const file = await patchFile(id, { trashed });
     logs.server.info('google-drive', trashed ? 'trash' : 'restore', { file_id: id, ...by(actorId) });
     return file;
+  },
+
+  /** Everything below a folder, every sub-folder and page, a stretch at a time (follow next_cursor). */
+  async folderTree(rawInput: unknown) {
+    const input = await validate(treeSchema, rawInput);
+    const root = await folderId(input.folder, 'folder');
+    const page = await treePage({
+      root,
+      kind: input.kind,
+      maxFiles: input.max_files ?? TREE_LIMITS.defaultFiles,
+      maxDepth: input.max_depth ?? TREE_LIMITS.defaultDepth,
+      includeFolders: input.include_folders === true,
+      cursor: input.cursor,
+    });
+    const links = await reelMediaLinks();
+    return {
+      entries: page.entries.map((entry) => ({ file: toDriveFile(entry.raw, links), path: entry.path, depth: entry.depth })),
+      folders_read: page.folders_read,
+      next_cursor: page.next_cursor,
+      skipped_folders: page.skipped_folders,
+    };
+  },
+
+  async mediaStats(rawInput: unknown) {
+    return mediaStats(await scanScope(rawInput));
+  },
+
+  async duplicates(rawInput: unknown, rawMaxGroups: unknown) {
+    const scope = await scanScope(rawInput);
+    const maxGroups = (await validate(maxGroupsSchema, rawMaxGroups)) ?? DUPLICATE_LIMITS.defaultGroups;
+    return duplicates(scope, maxGroups);
+  },
+
+  async storage() {
+    const [identity, me] = await Promise.all([driveIdentity(), about()]);
+    return { source: identity.source, ...me };
+  },
+
+  diagnostics: () => diagnostics(),
+
+  async upload(rawInput: unknown, actorId: string) {
+    const input = await validate(uploadSchema, rawInput);
+    const parent = await folderId(input.folder, 'folder');
+    return uploadFromUrl({ url: input.url, folderId: parent, name: input.name, description: input.description }, actorId);
+  },
+
+  async importToMediaLibrary(rawInput: unknown, actorId: string, meta: UploadRecordMeta) {
+    return importToMediaLibrary(await validate(importSchema, rawInput), { id: actorId }, meta);
   },
 };

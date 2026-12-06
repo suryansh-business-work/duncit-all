@@ -5,6 +5,7 @@ import {
   rejectReasonOf,
   STATUS_META,
   VERIFICATION_LABEL_KEYS,
+  vendorCheckNoteKey,
   type VerificationTone,
 } from '@duncit/verification';
 import { Text, XStack, YStack } from 'tamagui';
@@ -39,6 +40,8 @@ export function VerificationCard({
   const meta = STATUS_META[item.status];
   const verified = isVerificationSettled(item.status);
   const reason = rejectReasonOf(item);
+  const vendorNote = vendorCheckNoteKey(item);
+  const recordName = vendorNote ? item.vendor_check?.registered_name : null;
 
   return (
     <SurfaceCard testID={`verification-${item.type}`} gap={12}>
@@ -70,6 +73,16 @@ export function VerificationCard({
           {reason ? (
             <Text fontSize={12} color="$danger">
               {reason}
+            </Text>
+          ) : null}
+          {vendorNote ? (
+            <Text testID={`verification-${item.type}-vendor-note`} fontSize={12} color="$muted">
+              {t(vendorNote)}
+            </Text>
+          ) : null}
+          {recordName ? (
+            <Text testID={`verification-${item.type}-record-name`} fontSize={12} color="$muted">
+              {t('verification.recordName')}: {recordName}
             </Text>
           ) : null}
         </YStack>

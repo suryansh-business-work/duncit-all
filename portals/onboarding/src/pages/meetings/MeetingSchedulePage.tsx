@@ -25,6 +25,7 @@ import {
   type SurveyKind,
 } from './queries';
 import { useTranslation } from '@duncit/app-settings';
+import { isOnboardingKind, onboardingKindLabel } from '../../utils/onboardingKinds';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
@@ -36,7 +37,6 @@ const statusFilters = (t: Translate): { value: StatusFilterKey | ''; label: stri
   { value: 'REJECTED', label: t('onboarding.common.rejected') },
   { value: 'CANCELLED', label: t('onboarding.meetings.cancelled') },
 ];
-const KIND_LABELS: Record<SurveyKind, string> = { VENUE: 'Venue', HOST: 'Host', ECOMM: 'E-Commerce Brand', CLUB_ADMIN: 'Club Admin' };
 const STATUS_FILTER_KEYS = new Set<StatusFilterKey>(['REQUESTED', 'SCHEDULED', 'DONE', 'REJECTED', 'CANCELLED']);
 
 /** Onboarding → Meeting → Venue/Host/E-Commerce Brand Meeting Schedule: requests + scheduling. */
@@ -44,7 +44,8 @@ export default function MeetingSchedulePage() {
   const { t } = useTranslation();
   const params = useParams<{ kind: string }>();
   const kind = (params.kind?.toUpperCase() as SurveyKind) || 'VENUE';
-  const valid = kind === 'VENUE' || kind === 'HOST' || kind === 'ECOMM' || kind === 'CLUB_ADMIN';
+  const valid = isOnboardingKind(kind);
+  const kindLabel = onboardingKindLabel(kind, t);
   const [searchParams, setSearchParams] = useSearchParams();
   // Seed the status filter from ?status= (e.g. the Dashboard meeting cards link
   // to ?status=REQUESTED) and keep the URL in sync so the view is shareable.
@@ -151,10 +152,10 @@ export default function MeetingSchedulePage() {
         <Box>
           <Typography variant="h5" component="h1" data-testid="meeting-schedule-title" sx={{
             fontWeight: 800
-          }}>{KIND_LABELS[kind]} Meeting Schedule</Typography>
+          }}>{t('onboarding.meetings.kindMeetingSchedule', { vars: { kind: kindLabel } })}</Typography>
           <Typography variant="body2" sx={{
             color: "text.secondary"
-          }}>Onboarding meeting requests from {KIND_LABELS[kind].toLowerCase()} applicants.</Typography>
+          }}>{t('onboarding.meetings.kindMeetingScheduleSubtitle', { vars: { kind: kindLabel.toLowerCase() } })}</Typography>
         </Box>
       </Stack>
 

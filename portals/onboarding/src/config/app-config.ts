@@ -34,6 +34,7 @@ export const appConfig = {
         { label: 'Host Meetings', labelKey: 'shell.nav.hostMeetings', to: '/meetings/host', icon: 'people' },
         { label: 'E-Commerce Brand Meetings', labelKey: 'shell.nav.eCommerceBrandMeetings', to: '/meetings/ecomm', icon: 'inventory' },
         { label: 'Club Admin Meetings', labelKey: 'shell.nav.clubAdminMeetings', to: '/meetings/club_admin', icon: 'groups' },
+        { label: 'Freelancer Meetings', labelKey: 'shell.nav.freelancerMeetings', to: '/meetings/freelancer', icon: 'work' },
         { label: 'Meeting Availability', labelKey: 'shell.nav.meetingAvailability', to: '/meetings/availability', icon: 'settings' },
       ],
     },
@@ -46,6 +47,14 @@ export const appConfig = {
         { label: 'Onboarded Venues', labelKey: 'shell.nav.onboardedVenues', to: '/venues', icon: 'storefront' },
         { label: 'Onboarded E-Commerce Brands', labelKey: 'shell.nav.onboardedECommerceBrands', to: '/ecomm-brands', icon: 'inventory' },
         { label: 'Onboarded Club Admins', labelKey: 'shell.nav.onboardedClubAdmins', to: '/club-admins', icon: 'groups' },
+      ],
+    },
+    {
+      label: 'Verification', labelKey: 'shell.nav.verification',
+      icon: 'verified-user',
+      children: [
+        { label: 'Logs', labelKey: 'shell.nav.logs', to: '/verification/logs', icon: 'timeline' },
+        { label: 'Settings', labelKey: 'shell.nav.settings', to: '/verification/settings', icon: 'settings' },
       ],
     },
     { label: 'Earn with Duncit', labelKey: 'shell.nav.earnWithDuncit', to: '/earn-config', icon: 'volunteer-activism' },

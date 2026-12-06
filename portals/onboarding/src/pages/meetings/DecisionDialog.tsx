@@ -11,7 +11,7 @@ import {
   Typography,
 } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { SurveyAnswers } from '../../components/survey-answers';
+import MeetingSurveyAnswers from './MeetingSurveyAnswers';
 import { DECIDE_MEETING, type MeetingDecision, type OnboardingMeeting } from './queries';
 import { useTranslation } from '@duncit/app-settings';
 
@@ -71,7 +71,12 @@ export default function DecisionDialog({ meeting, onClose, onDecided }: Readonly
           Review {meeting?.user_name || meeting?.contact_name || 'the applicant'}'s survey answers and add your
           feedback. Approving drafts them into the Onboarded list; denying asks them to re-apply.
         </Typography>
-        {meeting?.user_id && <SurveyAnswers userId={meeting.user_id} kind={meeting.kind} />}
+        {meeting?.is_guest && (
+          <Alert severity="info" sx={{ mb: 1.5 }} data-testid="meeting-decision-guest-hint">
+            {t('onboarding.meetings.guestApprovalHint', { vars: { email: meeting.user_email || '—' } })}
+          </Alert>
+        )}
+        {meeting && <MeetingSurveyAnswers meeting={meeting} />}
         <Divider sx={{ my: 2 }} />
         <TextField
           size="small"

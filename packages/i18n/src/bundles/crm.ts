@@ -695,6 +695,16 @@ export const CRM_BUNDLE: NestedCatalogue = {
       resetPromptTitle: 'Reset this prompt?',
       resetPromptMessage: 'Your edits to this prompt are replaced with the shipped default.',
     },
+    /** A lead's Verification tab: the matched Duncit account's verifications, masked. */
+    verification: {
+      tabLabel: 'Verification',
+      subtitle: 'The verifications of the Duncit account that matches this lead’s phone or email.',
+      matchedAccount: 'Duncit account: {name}',
+      unnamedAccount: 'no name yet',
+      noAccount: 'No Duncit account matches this lead’s phone or email yet, so there is nothing verified.',
+      empty: 'This account has no verifications yet.',
+      loadFailed: 'Could not load the verifications.',
+    },
     services: {
       emptySubtitle: 'No services yet. Add them on the lead form.',
       tabLabel: 'Services ({count})',

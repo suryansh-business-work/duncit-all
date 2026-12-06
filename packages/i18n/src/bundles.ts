@@ -29,6 +29,7 @@ import { FINANCE_BUNDLE } from './bundles/finance';
 import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
+import { EARN_ROLES_BUNDLE } from './bundles/earn-roles';
 import { HEALTH_APPEAL_BUNDLE } from './bundles/health-appeal';
 import { DISCOVER_NEARBY_BUNDLE } from './bundles/discover-nearby';
 import { ASK_DUNCIT_BUNDLE } from './bundles/ask-duncit';
@@ -91,6 +92,7 @@ import { MARKETING_CAMPAIGNS_SOCIAL_BUNDLE } from './bundles/marketing-campaigns
 import { MARKETING_SOCIAL_GUIDE_BUNDLE } from './bundles/marketing-social-guide';
 import { MARKETING_ALERTS_BUNDLE } from './bundles/marketing-alerts';
 import { MARKETING_COMPETITORS_BUNDLE } from './bundles/marketing-competitors';
+import { MARKETING_GOOGLE_DRIVE_BUNDLE } from './bundles/marketing-google-drive';
 import { MARKETING_WEBSITE_BUNDLE } from './bundles/marketing-website';
 import { MARKETING_CHATS_BUNDLE } from './bundles/marketing-chats';
 import { MARKETING_FOLLOWERS_BUNDLE } from './bundles/marketing-followers';
@@ -171,6 +173,7 @@ export {
   FINANCE_BUNDLE,
   GRIEVANCE_BUNDLE,
   VENUE_KIT_BUNDLE,
+  EARN_ROLES_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
   DISCOVER_NEARBY_BUNDLE,
   ASK_DUNCIT_BUNDLE,
@@ -203,6 +206,7 @@ export {
   MARKETING_CHATS_BUNDLE,
   MARKETING_FOLLOWERS_BUNDLE,
   MARKETING_COMPETITORS_BUNDLE,
+  MARKETING_GOOGLE_DRIVE_BUNDLE,
   MARKETING_WEBSITE_BUNDLE,
   MARKETING_PLANNER_BUNDLE,
   MARKETING_POST_INSIGHTS_BUNDLE,
@@ -423,6 +427,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   finance: FINANCE_BUNDLE,
   grievance: GRIEVANCE_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
+  earnRoles: EARN_ROLES_BUNDLE,
   healthAppeal: HEALTH_APPEAL_BUNDLE,
   discoverNearby: DISCOVER_NEARBY_BUNDLE,
   askDuncit: ASK_DUNCIT_BUNDLE,
@@ -486,6 +491,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   marketingChats: MARKETING_CHATS_BUNDLE,
   marketingFollowers: MARKETING_FOLLOWERS_BUNDLE,
   marketingCompetitors: MARKETING_COMPETITORS_BUNDLE,
+  marketingGoogleDrive: MARKETING_GOOGLE_DRIVE_BUNDLE,
   marketingWebsite: MARKETING_WEBSITE_BUNDLE,
   marketingPlanner: MARKETING_PLANNER_BUNDLE,
   marketingPostInsights: MARKETING_POST_INSIGHTS_BUNDLE,

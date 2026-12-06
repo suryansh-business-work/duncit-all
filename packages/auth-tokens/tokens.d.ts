@@ -213,6 +213,8 @@ export interface Layout {
   touchTargetAndroid: number;
   chipHeight: number;
   chipGap: number;
+  /** Below this screen width (px / dp) side-by-side choice cards stack one under the other. */
+  compactWidth: number;
 }
 
 export interface Radii {

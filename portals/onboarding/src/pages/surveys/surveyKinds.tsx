@@ -4,6 +4,7 @@ import StorefrontIcon from '@mui/icons-material/Storefront';
 import PeopleIcon from '@mui/icons-material/People';
 import Inventory2Icon from '@mui/icons-material/Inventory2';
 import GroupsIcon from '@mui/icons-material/Groups';
+import WorkIcon from '@mui/icons-material/Work';
 import type { SurveyKind } from './queries';
 import { useTranslation } from '@duncit/app-settings';
 
@@ -21,7 +22,7 @@ export interface SurveyKindMeta {
   Icon: ComponentType<SvgIconProps>;
 }
 
-/** The four onboarding audiences a survey can target. Single source of truth
+/** The five onboarding audiences a survey can target. Single source of truth
  *  for the Surveys hub cards, the kind-scoped list and the builder back-nav. */
 type Translate = ReturnType<typeof useTranslation>['t'];
 
@@ -58,12 +59,20 @@ export const kindMeta = (t: Translate): Record<SurveyKind, SurveyKindMeta> => ({
     subtitle: t('onboarding.surveys.questionsForClubAdminOnboarding'),
     Icon: GroupsIcon,
   },
+  FREELANCER: {
+    kind: 'FREELANCER',
+    slug: 'freelancer',
+    label: t('onboarding.common.freelancer'),
+    title: t('onboarding.surveys.freelancerSurveys'),
+    subtitle: t('onboarding.surveys.questionsForFreelancerOnboarding'),
+    Icon: WorkIcon,
+  },
 });
 
 /** Ordered list for the hub cards. */
 export const surveyKinds = (t: Translate): SurveyKindMeta[] => {
   const meta = kindMeta(t);
-  return [meta.VENUE, meta.HOST, meta.ECOMM, meta.CLUB_ADMIN];
+  return [meta.VENUE, meta.HOST, meta.ECOMM, meta.CLUB_ADMIN, meta.FREELANCER];
 };
 
 const bySlug = (t: Translate): Record<string, SurveyKindMeta> =>

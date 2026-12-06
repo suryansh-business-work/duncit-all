@@ -5,6 +5,7 @@ import {
   GRIEVANCE_BUNDLE,
   PRIVACY_BUNDLE,
   VENUE_KIT_BUNDLE,
+  EARN_ROLES_BUNDLE,
   WEBSITE_BUNDLE,
   type NestedCatalogue,
   type Translator,
@@ -43,6 +44,8 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
   ...VENUE_KIT_BUNDLE,
   // The human check, on the forms a campaign draws.
   ...CAPTCHA_BUNDLE,
+  // Earn with Duncit's role pages and the meeting booking they end with.
+  ...EARN_ROLES_BUNDLE,
 };
 
 export const WEBSITE_FALLBACK_FLAT = flattenCatalogue(WEBSITE_FALLBACK);

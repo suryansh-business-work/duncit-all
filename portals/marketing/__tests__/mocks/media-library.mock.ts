@@ -72,9 +72,20 @@ export const moveMock = (ids: string[], folderId: string | null, fail?: string):
   result: fail ? { errors: [new GraphQLError(fail)] } : { data: { moveMediaAssets: ids.length } },
 });
 
-export const driveStatusMock = (configured: boolean): MockedResponse => ({
+/** Drive as the service account, or, given an address, as that connected Google account. */
+export const driveStatusMock = (configured: boolean, oauthEmail = ''): MockedResponse => ({
   request: { query: MEDIA_LIBRARY_DRIVE_STATUS },
-  result: { data: { mediaLibraryDriveStatus: { __typename: 'ReelDriveStatus', configured, service_account_email: configured ? 'reels@duncit.iam.gserviceaccount.com' : '' } } },
+  result: {
+    data: {
+      mediaLibraryDriveStatus: {
+        __typename: 'ReelDriveStatus',
+        configured,
+        service_account_email: configured ? 'reels@duncit.iam.gserviceaccount.com' : '',
+        source: oauthEmail ? 'OAUTH' : 'SERVICE_ACCOUNT',
+        account_email: oauthEmail,
+      },
+    },
+  },
   maxUsageCount: 20,
 });
 

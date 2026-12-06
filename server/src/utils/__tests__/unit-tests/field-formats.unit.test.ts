@@ -1,4 +1,4 @@
-import { formatForField, formatProblem } from '@utils/field-formats';
+import { AADHAAR_PATTERN, formatForField, formatProblem, isAadhaarNumber } from '@utils/field-formats';
 
 describe('formatForField — the format a field name implies', () => {
   it.each([
@@ -94,5 +94,23 @@ describe('formatProblem', () => {
 
   it('holds a field whose name implies no format to nothing', () => {
     expect(formatProblem('notes', 'anything @ all')).toBeNull();
+  });
+});
+
+describe('isAadhaarNumber — the server twin of @duncit/regex isAadhaar', () => {
+  it('accepts 12 digits with a valid Verhoeff check digit', () => {
+    expect(isAadhaarNumber('499118665246')).toBe(true);
+    expect(isAadhaarNumber('234123412346')).toBe(true);
+  });
+
+  it('refuses a single mistyped digit even though the shape is right', () => {
+    expect(AADHAAR_PATTERN.test('234123412345')).toBe(true);
+    expect(isAadhaarNumber('234123412345')).toBe(false);
+  });
+
+  it('refuses numbers starting 0 or 1, the wrong length and separators', () => {
+    for (const bad of ['023412341234', '123412341234', '23412341234', '2341234123461', '2341 2341 2346', '']) {
+      expect(isAadhaarNumber(bad)).toBe(false);
+    }
   });
 });

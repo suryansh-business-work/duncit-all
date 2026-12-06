@@ -66,6 +66,11 @@ export const CORE_EMAIL_FALLBACK: Record<string, string> = {
   'email.venueKitOtp.title': 'Verify your email for the Duncit Venue Kit',
   'email.venueKitOtp.body':
     'Thanks for your interest in the Duncit Venue Kit. Enter this code on the form to confirm this email address.',
+  'email.earnMeetingOtp.title': 'Verify your email to book your Duncit meeting',
+  'email.earnMeetingOtp.body':
+    'Thanks for wanting to earn with Duncit. Enter this code on the booking form to confirm this email address — we send your meeting details here.',
+  'email.earnMeetingOtp.ignore':
+    'If you did not ask to book a meeting with Duncit, ignore this email. Nothing is booked without the code.',
   'email.venueKitOtp.ignore':
     'If you did not ask to hear about the Venue Kit, ignore this email. Nothing is registered without the code.',
 

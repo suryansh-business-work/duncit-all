@@ -45,6 +45,7 @@ import { authPayload } from './user.public';
 import { twoFactorService } from '@modules/access/auth/two-factor/two-factor.service';
 import { applySignupMarketingChoice } from '@modules/access/privacy/privacy.service';
 import type { IdLike } from '@utils/request-cache';
+import { isDuplicateKeyError } from '@utils/mongo-error';
 import {
   isPlaceholderPhone,
   nextFreeUsername,
@@ -155,98 +156,126 @@ function assertNotSealed(userId: IdLike): void {
   if (isAccountLocked(String(userId ?? ''))) throw invalidCredentials();
 }
 
-export const userAuthMethods = {
-  async register(input: RegisterDTO, acceptance?: PolicyAcceptanceIntent) {
-    if (isPlaceholderPhone(input.phone_number)) {
-      throw new GraphQLError('Invalid phone number', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
-    const existing = await UserModel.findOne({ 'auth.email': input.email });
-    if (existing) {
-      throw new GraphQLError('Email already in use', { extensions: { code: 'CONFLICT' } });
-    }
-    /*
-      Signup always carries a number, so this always runs. It looks at BOTH
-      fields a number can live in: the tick box decides which one it is written
-      to, and a number that is somebody's WhatsApp number is just as taken as
-      one that is their mobile — `accountFor` matches either, so letting two
-      accounts share one would leave the phone doors picking between them.
+/** What signup writes besides the form: the password door hashes one; the
+ * website's meeting booking proved the mailbox with a code and sets none. */
+interface SignupCredentials {
+  password?: string;
+  emailVerified: boolean;
+}
 
-      It is still a friendlier read of the rule the unique index enforces on
-      auth.phone; registerDuplicateError catches the race that gets past here.
-    */
-    const phoneExists = await UserModel.findOne({
-      $or: [
-        { 'auth.phone.number': input.phone_number, 'auth.phone.extension': input.phone_extension },
-        {
-          'communication.whatsapp.number': input.phone_number,
-          'communication.whatsapp.extension': input.phone_extension,
-        },
-      ],
-    });
-    if (phoneExists) {
-      throw new GraphQLError(
-        'This phone number is already registered. Please use a different number or login.',
-        { extensions: { code: 'CONFLICT' } }
-      );
-    }
-    /*
-      The number has to have answered before any of this exists.
+/** The one body every signup door that collects a WhatsApp proof runs. */
+async function createSignupAccount(
+  input: Omit<RegisterDTO, 'password'>,
+  acceptance: PolicyAcceptanceIntent | undefined,
+  credentials: SignupCredentials
+) {
+  if (isPlaceholderPhone(input.phone_number)) {
+    throw new GraphQLError('Invalid phone number', { extensions: { code: 'BAD_USER_INPUT' } });
+  }
+  const existing = await UserModel.findOne({ 'auth.email': input.email });
+  if (existing) {
+    throw new GraphQLError('Email already in use', { extensions: { code: 'CONFLICT' } });
+  }
+  /*
+    Signup always carries a number, so this always runs. It looks at BOTH
+    fields a number can live in: the tick box decides which one it is written
+    to, and a number that is somebody's WhatsApp number is just as taken as
+    one that is their mobile — `accountFor` matches either, so letting two
+    accounts share one would leave the phone doors picking between them.
 
-      Redeemed here rather than checked on a later screen: an account created
-      first and verified afterwards is an account that survives every way of
-      leaving that screen, which is exactly what this door used to do. Spent
-      immediately after — single use is what stops one proof opening two
-      accounts, and it has to be true before anything is written.
-    */
-    const proof = await whatsappAuthService.redeemSignupProof(
-      input.whatsapp_token,
-      input.phone_extension,
-      input.phone_number
+    It is still a friendlier read of the rule the unique index enforces on
+    auth.phone; registerDuplicateError catches the race that gets past here.
+  */
+  const phoneExists = await UserModel.findOne({
+    $or: [
+      { 'auth.phone.number': input.phone_number, 'auth.phone.extension': input.phone_extension },
+      {
+        'communication.whatsapp.number': input.phone_number,
+        'communication.whatsapp.extension': input.phone_extension,
+      },
+    ],
+  });
+  if (phoneExists) {
+    throw new GraphQLError(
+      'This phone number is already registered. Please use a different number or login.',
+      { extensions: { code: 'CONFLICT' } }
     );
-    await whatsappAuthService.spendSignupProof(proof);
+  }
+  /*
+    The number has to have answered before any of this exists.
 
-    const hashed = await bcrypt.hash(input.password, 10);
-    let created: any;
-    try {
-      const username = await nextFreeUsername(input.first_name, input.last_name);
-      /*
-        The number the form collects is the WhatsApp one — that is what its
-        label says and what the code just proved — so it is always recorded
-        there, verified. Whether it is ALSO the mobile number is the tick box's
-        answer, and the only thing that writes auth.phone: unticked, the profile
-        phone stays blank rather than being guessed from a number the person
-        said was different.
-      */
-      const alsoMobile = input.whatsapp_is_mobile !== false;
-      const doc = {
-        ...shapeUserDoc(
-          { ...input, phone_number: alsoMobile ? input.phone_number : '' },
-          { passwordHash: hashed, username, phoneVerified: alsoMobile }
-        ),
-        communication: {
-          whatsapp: {
-            extension: input.phone_extension,
-            number: input.phone_number,
-            verified_at: new Date(),
-          },
+    Redeemed here rather than checked on a later screen: an account created
+    first and verified afterwards is an account that survives every way of
+    leaving that screen, which is exactly what this door used to do. Spent
+    immediately after — single use is what stops one proof opening two
+    accounts, and it has to be true before anything is written.
+  */
+  const proof = await whatsappAuthService.redeemSignupProof(
+    input.whatsapp_token,
+    input.phone_extension,
+    input.phone_number
+  );
+  await whatsappAuthService.spendSignupProof(proof);
+
+  const passwordHash = credentials.password ? await bcrypt.hash(credentials.password, 10) : undefined;
+  let created: InstanceType<typeof UserModel>;
+  try {
+    const username = await nextFreeUsername(input.first_name, input.last_name);
+    /*
+      The number the form collects is the WhatsApp one — that is what its
+      label says and what the code just proved — so it is always recorded
+      there, verified. Whether it is ALSO the mobile number is the tick box's
+      answer, and the only thing that writes auth.phone: unticked, the profile
+      phone stays blank rather than being guessed from a number the person
+      said was different.
+    */
+    const alsoMobile = input.whatsapp_is_mobile !== false;
+    const doc = {
+      ...shapeUserDoc(
+        { ...input, phone_number: alsoMobile ? input.phone_number : '' },
+        { passwordHash, emailVerified: credentials.emailVerified, username, phoneVerified: alsoMobile }
+      ),
+      communication: {
+        whatsapp: {
+          extension: input.phone_extension,
+          number: input.phone_number,
+          verified_at: new Date(),
         },
-      };
-      created = await UserModel.create(doc);
-      await UserRoleModel.create({
-        user_id: created._id,
-        role: 'USER',
-        scope: { city: null, zone: null },
-      });
-    } catch (e: any) {
-      if (e?.code === 11000) throw registerDuplicateError(e);
-      throw e;
-    }
+      },
+    };
+    created = await UserModel.create(doc);
+    await UserRoleModel.create({
+      user_id: created._id,
+      role: 'USER',
+      scope: { city: null, zone: null },
+    });
+  } catch (error) {
+    if (isDuplicateKeyError(error)) throw registerDuplicateError(error);
+    throw error;
+  }
 
-    await welcomeNewAccount(created, 'register');
-    await recordSignupAcceptance(created, 'SIGNUP_FORM', acceptance);
-    await applySignupMarketingChoice(created, acceptance?.marketing_opt_in === true);
-    await userAuditService.recordCreate(String(created._id), created);
-    return authPayload(created);
+  await welcomeNewAccount(created, 'register');
+  await recordSignupAcceptance(created, 'SIGNUP_FORM', acceptance);
+  await applySignupMarketingChoice(created, acceptance?.marketing_opt_in === true);
+  await userAuditService.recordCreate(String(created._id), created);
+  return authPayload(created);
+}
+
+export const userAuthMethods = {
+  register(input: RegisterDTO, acceptance?: PolicyAcceptanceIntent) {
+    return createSignupAccount(input, acceptance, { password: input.password, emailVerified: false });
+  },
+
+  /**
+   * Signup from the Earn with Duncit website's meeting booking. The same door
+   * as `register` — same duplicate checks, same WhatsApp proof, same welcome
+   * and policy record — but the email was already proved with a code (the
+   * caller redeems that proof), so the account starts verified, with no
+   * password: its owner signs in with a one-time code, or sets a password
+   * later through Forgot password.
+   */
+  registerWithProvedEmail(input: Omit<RegisterDTO, 'password'>, acceptance?: PolicyAcceptanceIntent) {
+    return createSignupAccount(input, acceptance, { emailVerified: true });
   },
 
   async login(input: LoginDTO, signIn?: SignInContext) {

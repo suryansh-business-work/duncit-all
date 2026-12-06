@@ -46,6 +46,9 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['moveVenueKitchenOrder', 'moved by a signed-in screen with its own session'],
   ['clickstreamClientConfig', 'what an app collects, asked by the app itself; clickstream_get_effective_config is the preview'],
   ['submitWebsiteCampaignLead', 'sent by a visitor who fills in a form on a website'],
+  // Spends the code the visitor's own mailbox received; staff work the meeting
+  // it books with the onboarding_* meeting tools.
+  ['bookEarnMeeting', 'sent by a visitor who books a meeting on the Earn with Duncit website'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],
   ['createRecordingUpload', 'a browser upload of the Studio; an AI client sends files with uploads_upload_file'],

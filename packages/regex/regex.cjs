@@ -108,6 +108,14 @@ const HSN_CODE = /^\d{4,8}$/;
  */
 const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 
+/** Aadhaar — 12 digits, first 2–9. See regex.mjs; isAadhaar adds the Verhoeff checksum. */
+const AADHAAR = /^[2-9]\d{11}$/;
+// Verhoeff checksum, as in regex.mjs (the base permutation first, then D5's product).
+const VERHOEFF_P1 = [1, 5, 7, 6, 2, 8, 3, 0, 9, 4];
+const verhoeffD = (j, k) => (j < 5 ? (j + k) % 5 + (k < 5 ? 0 : 5) : (j - k + 5) % 5 + (k < 5 ? 5 : 0));
+const verhoeffP = (i, n) => Array.from({ length: i % 8 }).reduce((x) => VERHOEFF_P1[x], n);
+const verhoeffValid = (digits) => [...digits].reverse().reduce((c, d, i) => verhoeffD(c, verhoeffP(i, Number(d))), 0) === 0;
+
 /** Indian PAN — 5 letters, 4 digits, 1 letter. See regex.mjs. */
 const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
 
@@ -277,6 +285,7 @@ module.exports = {
   HSN_CODE,
   GSTIN,
   PAN,
+  AADHAAR,
   UAN,
   FSSAI_NUMBER,
   YOUTUBE_URL,
@@ -331,6 +340,7 @@ module.exports = {
   isBankAccountNumber: (v) => BANK_ACCOUNT_NUMBER.test(v),
   isGstin: (v) => GSTIN.test(v),
   isPan: (v) => PAN.test(v),
+  isAadhaar: (v) => AADHAAR.test(v) && verhoeffValid(v),
   isUan: (v) => UAN.test(v),
   isFssaiNumber: (v) => FSSAI_NUMBER.test(v),
   isYoutubeUrl: (v) => YOUTUBE_URL.test(v),

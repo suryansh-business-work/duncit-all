@@ -110,6 +110,13 @@ export const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 /** Indian PAN (Permanent Account Number) — 5 letters, 4 digits, 1 letter, uppercase. */
 export const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
 
+/**
+ * Aadhaar number shape — 12 digits, never starting with 0 or 1 (UIDAI does not
+ * issue those). The shape alone accepts a typo; {@link isAadhaar} also runs the
+ * Verhoeff checksum every Aadhaar number carries in its last digit.
+ */
+export const AADHAAR = /^[2-9]\d{11}$/;
+
 /** EPFO UAN (Universal Account Number) — exactly 12 digits. */
 export const UAN = /^\d{12}$/;
 
@@ -214,6 +221,16 @@ export const isBankAccountNumber = (v) => BANK_ACCOUNT_NUMBER.test(v);
 export const isGstin = (v) => GSTIN.test(v);
 /** PAN shape check — uppercase, 10 characters. */
 export const isPan = (v) => PAN.test(v);
+/**
+ * Verhoeff check, the digit UIDAI puts last in an Aadhaar number. d is the
+ * dihedral group D5's multiplication; p applies the base permutation i times.
+ */
+const verhoeffD = (j, k) => (j < 5 ? (j + k) % 5 + (k < 5 ? 0 : 5) : (j - k + 5) % 5 + (k < 5 ? 5 : 0));
+const VERHOEFF_P1 = [1, 5, 7, 6, 2, 8, 3, 0, 9, 4];
+const verhoeffP = (i, n) => Array.from({ length: i % 8 }).reduce((x) => VERHOEFF_P1[x], n);
+const verhoeffValid = (digits) => [...digits].reverse().reduce((c, d, i) => verhoeffD(c, verhoeffP(i, Number(d))), 0) === 0;
+/** Aadhaar check — the 12-digit shape AND a valid Verhoeff checksum. Spaces are not stripped: clean first. */
+export const isAadhaar = (v) => AADHAAR.test(v) && verhoeffValid(v);
 /** UAN shape check — 12 digits. */
 export const isUan = (v) => UAN.test(v);
 /** FSSAI number shape check — 14 digits. */

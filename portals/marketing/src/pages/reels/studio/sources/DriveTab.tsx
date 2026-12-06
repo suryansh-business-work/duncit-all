@@ -63,7 +63,9 @@ export default function DriveTab({ project, actions, onEditDetails }: Readonly<P
       </Typography>
       {status?.configured && (
         <Typography variant="caption" sx={{ color: 'text.secondary', px: 2, pb: 1, overflowWrap: 'anywhere' }} data-testid="reel-drive-share-hint">
-          {t('ai.reels.sources.shareWith', { vars: { email: status.service_account_email } })}{' '}
+          {status.source === 'OAUTH'
+            ? t('ai.reels.sources.readsAs', { vars: { email: status.account_email } })
+            : t('ai.reels.sources.shareWith', { vars: { email: status.service_account_email } })}{' '}
           {hasFolder && (
             <Link component="button" type="button" variant="caption" onClick={onEditDetails}>
               {t('ai.reels.sources.changeFolder')}

@@ -47,6 +47,19 @@ describe('every Drive operation', () => {
       removeGoogleDrivePermission: 'marketing_remove_google_drive_permission',
       trashGoogleDriveFile: 'marketing_trash_google_drive_file',
       restoreGoogleDriveFile: 'marketing_restore_google_drive_file',
+      googleDriveAccounts: 'marketing_google_drive_accounts',
+      googleDriveMyDrive: 'marketing_google_drive_my_drive',
+      googleDriveSharedWithMe: 'marketing_google_drive_shared_with_me',
+      googleDriveFolderTree: 'marketing_google_drive_folder_tree',
+      googleDriveMediaStats: 'marketing_google_drive_media_stats',
+      googleDriveDuplicates: 'marketing_google_drive_duplicates',
+      googleDriveStorage: 'marketing_google_drive_storage',
+      googleDriveDiagnostics: 'marketing_google_drive_diagnostics',
+      startGoogleDriveConnect: 'marketing_start_google_drive_connect',
+      setGoogleDriveDefaultAccount: 'marketing_set_google_drive_default_account',
+      disconnectGoogleDriveAccount: 'marketing_disconnect_google_drive_account',
+      uploadGoogleDriveFile: 'marketing_upload_google_drive_file',
+      importGoogleDriveFilesToMediaLibrary: 'marketing_import_google_drive_files_to_media_library',
     });
   });
 
@@ -71,24 +84,36 @@ describe('a yes first', () => {
     'trashGoogleDriveFile',
     'restoreGoogleDriveFile',
     'moveGoogleDriveFile',
+    'setGoogleDriveDefaultAccount',
+    'disconnectGoogleDriveAccount',
   ])('%s', (field) => {
     expect(needsConfirmation('MUTATION', field)).toBe(true);
     expect(byField.get(field)?.confirm).toBe(true);
   });
 
-  it('reading, a new folder, a rename and a copy wait for nobody', () => {
-    for (const field of ['createGoogleDriveFolder', 'renameGoogleDriveFile', 'copyGoogleDriveFile']) {
+  it('reading, a new folder, a rename, a copy, an upload, an import and a connect link wait for nobody', () => {
+    for (const field of [
+      'createGoogleDriveFolder',
+      'renameGoogleDriveFile',
+      'copyGoogleDriveFile',
+      'uploadGoogleDriveFile',
+      'importGoogleDriveFilesToMediaLibrary',
+      'startGoogleDriveConnect',
+    ]) {
       expect(needsConfirmation('MUTATION', field)).toBe(false);
       expect(riskOf('MUTATION', field)).toBe('WRITE');
     }
-    for (const field of ['googleDriveSearch', 'googleDriveFile', 'googleDrivePermissions']) {
+    for (const field of ['googleDriveSearch', 'googleDriveFile', 'googleDrivePermissions', 'googleDriveFolderTree', 'googleDriveDuplicates', 'googleDriveDiagnostics']) {
       expect(riskOf('QUERY', field)).toBe('READ');
     }
     expect(riskOf('MUTATION', 'removeGoogleDrivePermission')).toBe('DESTRUCTIVE');
   });
 
-  it('every change is marked as acting outside Duncit, and no read is', () => {
-    for (const tool of tools) expect(tool.outward).toBe(tool.kind === 'MUTATION');
+  it('every change made in Google is marked as acting outside Duncit, and no read is', () => {
+    // Inside Duncit only: a consent link changes nothing, a new default is a Duncit setting,
+    // and an import writes to Duncit's own Media Library.
+    const inside = new Set(['startGoogleDriveConnect', 'setGoogleDriveDefaultAccount', 'importGoogleDriveFilesToMediaLibrary']);
+    for (const tool of tools) expect(tool.outward).toBe(tool.kind === 'MUTATION' && !inside.has(tool.field));
   });
 });
 
@@ -107,10 +132,19 @@ describe('what an agent is told', () => {
     expect(named.filter((name) => !names.has(name))).toEqual([]);
   });
 
-  it('says the account sees only what is shared with it, and that changes wait for a yes', () => {
-    expect(GOOGLE_DRIVE_RULE).toContain("never the user's whole Drive");
+  it('says which identity Drive is reached as, to follow every page, and that changes wait for a yes', () => {
+    expect(GOOGLE_DRIVE_RULE).toContain('source OAUTH means the default connected Google account');
+    expect(GOOGLE_DRIVE_RULE).toContain('source SERVICE_ACCOUNT means');
+    expect(GOOGLE_DRIVE_RULE).toContain('ALWAYS follow next_page_token until it is empty');
+    expect(GOOGLE_DRIVE_RULE).toContain('follow next_cursor until it is empty');
     expect(GOOGLE_DRIVE_RULE).toContain("need the user's yes for each file");
     expect(GOOGLE_DRIVE_RULE).toContain('Never make up a file');
+  });
+
+  it('names every Drive tool, so an agent can find each one from the rule', () => {
+    const named = new Set(toolsIn(GOOGLE_DRIVE_RULE));
+    const unnamed = tools.map((tool) => tool.name).filter((name) => !named.has(name));
+    expect(unnamed).toEqual([]);
   });
 
   it('the make_reel prompt can take its footage from Drive, with tools that exist', () => {

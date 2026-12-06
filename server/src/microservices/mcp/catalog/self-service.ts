@@ -20,6 +20,7 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
   'myAccountHealth',
   'myAccountDeletionRequest',
   'myVerifications',
+  'myVerificationOptions',
   // Finance
   'myPayments',
   'myPayment',

@@ -1,0 +1,57 @@
+---
+/**
+ * A role page's banner: the same dark photographic panel as the home page, so
+ * the two read as one site. Its main button scrolls to the booking below.
+ */
+import type { EarnRole } from '../../config/earn-roles';
+
+interface Props {
+  role: EarnRole;
+  bookCta: string;
+  allPaths: string;
+}
+
+const { role, bookCta, allPaths } = Astro.props;
+---
+
+<section class="frame-scope relative isolate mx-2 mt-2 overflow-hidden rounded-[2rem] bg-frame text-ink sm:mx-4 sm:mt-3 sm:rounded-panel">
+  <img src={role.image} alt={role.imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" loading="eager" fetchpriority="high" />
+  <div class="role-scrim absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="blob -top-40 -right-20 -z-10 h-[26rem] w-[26rem] bg-primary opacity-35 mix-blend-screen" aria-hidden="true"></div>
+
+  <div class="mx-auto w-full max-w-6xl px-5 pt-32 pb-20 sm:pt-40 lg:pb-28">
+    <span data-reveal="fade" class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/40 py-1.5 pr-4 pl-1.5 font-head text-sm font-bold backdrop-blur">
+      <span class="grid h-7 w-7 place-items-center rounded-full bg-primary-fill text-on-primary">
+        <i class:list={['fa-solid', role.icon, 'text-xs']} aria-hidden="true"></i>
+      </span>
+      {role.eyebrow}
+    </span>
+    <h1 data-reveal class="mt-7 max-w-4xl text-5xl leading-[0.98] sm:text-7xl">
+      {role.headingLead}{' '}
+      <span class="text-primary">{role.headingAccent}</span>
+    </h1>
+    <p data-reveal class="mt-7 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">{role.text}</p>
+    <div data-reveal class="mt-9 flex flex-wrap items-center gap-3">
+      <a href="#book" class="btn grow bg-primary-fill text-on-primary shadow-lift sm:grow-0">
+        {bookCta}
+        <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i>
+      </a>
+      <a href="/#paths" class="btn grow border border-ink-soft/50 bg-surface/30 text-ink backdrop-blur hover:border-ink sm:grow-0">
+        {allPaths}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .role-scrim {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-frame) 92%, transparent) 0%, color-mix(in srgb, var(--color-frame) 55%, transparent) 100%),
+      linear-gradient(0deg, color-mix(in srgb, var(--color-frame) 70%, transparent), transparent 45%);
+  }
+  @media (max-width: 1023px) {
+    .role-scrim {
+      background: color-mix(in srgb, var(--color-frame) 82%, transparent);
+    }
+  }
+</style>

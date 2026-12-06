@@ -22,6 +22,12 @@ export interface ScrollRailProps {
   alignItems?: 'stretch' | 'flex-start' | 'center' | 'flex-end';
   /** Every scroll of the row, after the arrows have updated (the clickstream's exposure). */
   onScrolled?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  /**
+   * The left/right arrow buttons; default true. Turn them off for a row of
+   * small chips, where an arrow would sit on top of a chip (the web twin's
+   * `arrows` prop). The row still swipes.
+   */
+  arrows?: boolean;
 }
 
 const EDGE_TOLERANCE = 4;
@@ -107,6 +113,7 @@ export function ScrollRail({
   paddingVertical = 0,
   alignItems = 'stretch',
   onScrolled,
+  arrows = true,
 }: Readonly<ScrollRailProps>) {
   const { t } = useTranslation();
   const { surface, color } = useThemeColors();
@@ -114,12 +121,13 @@ export function ScrollRail({
   const containerWidth = useRef(0);
   const contentWidth = useRef(0);
   const offsetX = useRef(0);
-  const [scrollable, setScrollable] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  const scrollable = arrows && overflows;
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
   const evaluate = () => {
-    setScrollable(contentWidth.current > containerWidth.current + EDGE_TOLERANCE);
+    setOverflows(contentWidth.current > containerWidth.current + EDGE_TOLERANCE);
     setCanScrollLeft(offsetX.current > EDGE_TOLERANCE);
     setCanScrollRight(
       offsetX.current + containerWidth.current < contentWidth.current - EDGE_TOLERANCE,

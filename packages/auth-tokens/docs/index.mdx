@@ -80,7 +80,7 @@ surface    // { bg:'#f2f3ef', paper:'#ffffff', soft:'#ebede8', border:'#e3e5df' 
 radii      // { sm: 8, md: 10, lg: 16, xl: 24, pill: 999 }
 spacing    // { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32,
            //   screen: 16, card: 16, cardGap: 12, sectionGap: 24, labelField: 8, fieldField: 16 }
-layout     // { menuRowMinHeight: 56, touchTargetIos: 44, touchTargetAndroid: 48, chipHeight: 36, chipGap: 8 }
+layout     // { menuRowMinHeight: 56, touchTargetIos: 44, touchTargetAndroid: 48, chipHeight: 36, chipGap: 8, compactWidth: 400 }
 typography.size // { title: 20, sectionHeader: 13, body: 15, hint: 13, min: 12 }
 ```
 
@@ -279,7 +279,7 @@ functions, no options and no defaults to pass.
 | `dark` | `ModeColors` | Dark palette — the same 19 keys. |
 | `auth` | `AuthVisuals` | `accent`, `avatars`, `avatarRing`, `bgGradient`, `cardGradient`, `hero`, `fit`, `legal`. |
 | `spacing` | `Spacing` | The 8pt grid `xs`–`xxl` (4–32) and the named gaps `screen`, `card`, `cardGap`, `sectionGap`, `labelField`, `fieldField` (px). |
-| `layout` | `Layout` | `menuRowMinHeight`, `touchTargetIos`, `touchTargetAndroid`, `chipHeight`, `chipGap` (px / dp). |
+| `layout` | `Layout` | `menuRowMinHeight`, `touchTargetIos`, `touchTargetAndroid`, `chipHeight`, `chipGap` (px / dp), and `compactWidth`, the screen width below which side-by-side choice cards stack. |
 | `radii` | `Radii` | `sm`, `md`, `lg`, `xl`, `pill` (numbers, px). |
 | `typography` | `Typography` | `fontFamily`, five `size`s (`title`, `sectionHeader`, `body`, `hint`, `min`) and six named `weight`s. |
 | default | the whole object | All eleven under one import. |

@@ -1,6 +1,8 @@
 import { Controller } from 'react-hook-form';
+import { useWindowDimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { layout } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { UI_RADIUS, UI_SIZE, UI_SPACE } from '@/components/ui-standard';
@@ -44,13 +46,15 @@ interface CardProps {
   title: string;
   hint: string;
   selected: boolean;
+  /** The cards sit one under the other, so each takes the full width. */
+  stacked: boolean;
   testID: string;
   onPick: () => void;
 }
 
 /** One way to meet: its icon, name and what it means; picked = an accent ring
  * and a check that pops in. */
-function ModeCard({ icon, title, hint, selected, testID, onPick }: Readonly<CardProps>) {
+function ModeCard({ icon, title, hint, selected, stacked, testID, onPick }: Readonly<CardProps>) {
   const { color, primary, onPrimary } = useThemeColors();
   return (
     <XStack
@@ -60,7 +64,7 @@ function ModeCard({ icon, title, hint, selected, testID, onPick }: Readonly<Card
       aria-checked={selected}
       accessibilityState={{ checked: selected }}
       onPress={onPick}
-      flex={1}
+      flex={stacked ? undefined : 1}
       padding={UI_SPACE.inner}
       gap={UI_SPACE.tight}
       alignItems="center"
@@ -98,12 +102,15 @@ function ModeCard({ icon, title, hint, selected, testID, onPick }: Readonly<Card
 }
 
 /** Physical or virtual — decides whether Where & when asks for a venue or a
- * meeting. Two cards that say what each means, as a radio group.
- * mWeb twin: steps/PodModeField. */
+ * meeting. Two cards that say what each means, as a radio group: side by side,
+ * or one under the other on a narrow screen (or a large font size) so neither
+ * name is cut off. mWeb twin: steps/PodModeField. */
 export function PodModeField({ form, pinnedClub }: Readonly<Props>) {
   const { control, setValue } = form;
   const { t } = useTranslation();
   const label = t('mweb.createPod.podMode');
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = width / fontScale < layout.compactWidth;
   return (
     <SurfaceCard gap={UI_SPACE.tight}>
       <FieldLabel label={label} />
@@ -115,6 +122,7 @@ export function PodModeField({ form, pinnedClub }: Readonly<Props>) {
             testID="create-pod-mode"
             role="radiogroup"
             aria-label={label}
+            flexDirection={stacked ? 'column' : 'row'}
             gap={UI_SPACE.tight}
           >
             {MODES.map((mode) => (
@@ -124,6 +132,7 @@ export function PodModeField({ form, pinnedClub }: Readonly<Props>) {
                 title={t(mode.label)}
                 hint={t(mode.hint)}
                 selected={field.value === mode.value}
+                stacked={stacked}
                 testID={`create-pod-mode-${mode.value}`}
                 onPick={() => {
                   if (field.value === mode.value) return;

@@ -20,7 +20,7 @@ interface Props {
 export function CategorySuperFilter({ options, value, onChange, label, testID }: Readonly<Props>) {
   return (
     <XStack role="radiogroup" aria-label={label}>
-      <ScrollRail testID={testID} gap={layout.chipGap} alignItems="center">
+      <ScrollRail testID={testID} gap={layout.chipGap} alignItems="center" arrows={false}>
         {options.map((option) => {
           const selected = option.id === value;
           return (

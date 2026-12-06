@@ -69,7 +69,7 @@ export function panVerdict(result: PanCheckResult, profileName: string): { state
   }
   const registered = result.registered_name ?? '';
   let matched = result.name_matched;
-  if (matched === null) matched = Boolean(registered && profileName && namesMatch(profileName, registered));
+  matched ??= Boolean(registered && profileName && namesMatch(profileName, registered));
   return matched
     ? { state: 'MATCHED', status: 'APPROVED', registered, reason: '' }
     : { state: 'MISMATCH', status: 'PENDING', registered, reason: '' };

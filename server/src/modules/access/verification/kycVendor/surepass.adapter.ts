@@ -1,3 +1,4 @@
+import { trimTrailingSlash } from '@utils/url';
 import { pick, pickText, postVendorJson, vendorMessage, type VendorAnswer } from './kycVendor.http';
 import {
   KycVendorError,
@@ -25,7 +26,7 @@ const HOSTS = { test: 'https://sandbox.surepass.io', live: 'https://kyc-api.sure
 
 /** The API root: the override when set (https only), else the test or live host; always ending in /api/v1. Pure. */
 export function surepassBase(cfg: KycVendorConfig): string {
-  const override = (cfg.api_url ?? '').trim().replace(/\/+$/, '');
+  const override = trimTrailingSlash((cfg.api_url ?? '').trim());
   if (override && !override.startsWith('https://')) throw new KycVendorError('The Surepass API URL must start with https://');
   const host = override || (cfg.test_mode === 'true' ? HOSTS.test : HOSTS.live);
   return host.endsWith('/api/v1') ? host : `${host}/api/v1`;

@@ -5817,6 +5817,32 @@ export type BillingDetails = {
   state: Scalars['String']['output'];
 };
 
+export type BookEarnMeetingInput = {
+  accepted_policy_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  age_confirmed?: InputMaybe<Scalars['Boolean']['input']>;
+  answers?: InputMaybe<Array<SurveyAnswerInput>>;
+  category_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Create a Duncit account for this email (off by default). Needs whatsapp_token, age_confirmed and accepted_policy_ids. */
+  create_account?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The token verifyEarnMeetingEmailOtp returned. */
+  email_token: Scalars['String']['input'];
+  kind: SurveyKind;
+  marketing_opt_in?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** The WhatsApp number the onboarding team reaches the applicant on. */
+  phone_extension: Scalars['String']['input'];
+  phone_number: Scalars['String']['input'];
+  /** One of the free meetingSlots start_at instants. */
+  requested_at: Scalars['String']['input'];
+  sub_category_id?: InputMaybe<Scalars['ID']['input']>;
+  super_category_id?: InputMaybe<Scalars['ID']['input']>;
+  /** The activeSurveyFor survey the answers belong to (required when one applies). */
+  survey_id?: InputMaybe<Scalars['ID']['input']>;
+  /** From verifySignupWhatsAppOtp — proves the WhatsApp number when create_account is on. */
+  whatsapp_token?: InputMaybe<Scalars['String']['input']>;
+};
+
 /** One booking resolved from a booking deep link (the receipt email's View Booking CTA). */
 export type BookingDetail = {
   __typename?: 'BookingDetail';
@@ -17308,6 +17334,55 @@ export type EarnCardImagesInput = {
   venue?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** What a website booking was attached to. */
+export type EarnMeetingBookedAs =
+  /** An account already held the proved email. */
+  | 'ACCOUNT'
+  /** No account: a guest meeting, linked to an account at approval. */
+  | 'GUEST'
+  /** The visitor switched on account creation; a new account holds the meeting. */
+  | 'NEW_ACCOUNT';
+
+export type EarnMeetingBooking = {
+  __typename?: 'EarnMeetingBooking';
+  booked_as: EarnMeetingBookedAs;
+  meeting: OnboardingMeeting;
+};
+
+export type EarnMeetingEmailOtpInput = {
+  captcha_answer?: InputMaybe<Scalars['String']['input']>;
+  /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
+  captcha_token?: InputMaybe<Scalars['String']['input']>;
+  email: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+};
+
+/** The one-shot email proof bookEarnMeeting spends. */
+export type EarnMeetingEmailProof = {
+  __typename?: 'EarnMeetingEmailProof';
+  /** True when a Duncit account already holds the proved address — the meeting joins that account. */
+  has_account: Scalars['Boolean']['output'];
+  token: Scalars['String']['output'];
+};
+
+export type EarnMeetingEmailVerifyInput = {
+  code: Scalars['String']['input'];
+  email: Scalars['String']['input'];
+};
+
+/** An Earn with Duncit email code that was issued. */
+export type EarnMeetingOtpRequest = {
+  __typename?: 'EarnMeetingOtpRequest';
+  /** ISO instant the code stops working. */
+  expires_at: Scalars['String']['output'];
+  expires_in_minutes: Scalars['Int']['output'];
+  resend_after_seconds: Scalars['Int']['output'];
+  /** Whether a provider really carried the code. */
+  sent: Scalars['Boolean']['output'];
+  /** The code itself, ONLY while no provider is configured. Null whenever a real send happened. */
+  test_code?: Maybe<Scalars['String']['output']>;
+};
+
 /** Where the Earn section sits on the home page. */
 export type EarnPosition =
   | 'AFTER_DOWNLOAD'
@@ -21411,6 +21486,14 @@ export type GrowthTotals = {
   total_leads: Scalars['Float']['output'];
   venue_leads: Scalars['Float']['output'];
   venues: Scalars['Float']['output'];
+};
+
+/** One answer a website guest gave, with the question as it read when they answered. */
+export type GuestSurveyAnswer = {
+  __typename?: 'GuestSurveyAnswer';
+  answer: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  qid: Scalars['String']['output'];
 };
 
 export type HealthAdjustment = {
@@ -27005,6 +27088,13 @@ export type MeetingSlot = {
   start_at: Scalars['String']['output'];
 };
 
+/** Where an onboarding meeting was requested. */
+export type MeetingSource =
+  /** The apps' Earn gate (mWeb, Android, iOS). */
+  | 'APP'
+  /** The Earn with Duncit website. */
+  | 'WEBSITE';
+
 export type MeetingStatus =
   | 'CANCELLED'
   | 'DONE'
@@ -27856,6 +27946,8 @@ export type Mutation = {
    * the blocked member is never told.
    */
   blockUser: Scalars['Boolean']['output'];
+  /** Public. Books an onboarding meeting from the Earn with Duncit website — for the account holding the proved email, a new account (create_account), or as a guest. */
+  bookEarnMeeting: EarnMeetingBooking;
   /** Book (or resume booking) the courier for a printed order. Spends the ShipRocket wallet. */
   bookGiftCardOrderShipment: GiftCardAdminOrder;
   /** Partner: book, or resume booking, the ShipRocket shipment of an own-brand order. */
@@ -29682,6 +29774,8 @@ export type Mutation = {
    * header. The link names one backup and stops working within minutes.
    */
   requestDbBackupDownload: DbBackupDownload;
+  /** Public, captcha-gated when signed out. Emails a 6-digit code before an Earn with Duncit meeting is booked. */
+  requestEarnMeetingEmailOtp: EarnMeetingOtpRequest;
   /**
    * Email a one-time code to an address this account wants to start using.
    *
@@ -31401,6 +31495,8 @@ export type Mutation = {
   venueWithdrawAutoPod: AutoPod;
   /** Record evidence on a queued candidate and rescore it. */
   verifyCrmLeadCandidateEvidence: CrmLeadCandidate;
+  /** Public. Checks the emailed code and returns the proof bookEarnMeeting spends. */
+  verifyEarnMeetingEmailOtp: EarnMeetingEmailProof;
   verifyEmailVerificationOtp: User;
   verifyEnvAccessCode: EnvAccessStatus;
   verifyEventTicketQr: EventTicketVerifyResult;
@@ -32290,6 +32386,11 @@ export type MutationBenchmarkWhisperModelArgs = {
 
 export type MutationBlockUserArgs = {
   user_id: Scalars['ID']['input'];
+};
+
+
+export type MutationBookEarnMeetingArgs = {
+  input: BookEarnMeetingInput;
 };
 
 
@@ -36656,6 +36757,11 @@ export type MutationRequestContactPhoneChangeOtpArgs = {
 
 export type MutationRequestDbBackupDownloadArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRequestEarnMeetingEmailOtpArgs = {
+  input: EarnMeetingEmailOtpInput;
 };
 
 
@@ -41259,6 +41365,11 @@ export type MutationVerifyCrmLeadCandidateEvidenceArgs = {
 };
 
 
+export type MutationVerifyEarnMeetingEmailOtpArgs = {
+  input: EarnMeetingEmailVerifyInput;
+};
+
+
 export type MutationVerifyEmailVerificationOtpArgs = {
   otp: Scalars['String']['input'];
 };
@@ -42496,7 +42607,11 @@ export type OnboardingMeeting = {
   dismissed?: Maybe<Scalars['Boolean']['output']>;
   /** The interviewer's post-meeting feedback (set when the meeting is approved / denied). */
   feedback?: Maybe<Scalars['String']['output']>;
+  /** The survey answers a website guest gave (empty for account bookings — read those from userSurveyResponses). */
+  guest_survey_answers: Array<GuestSurveyAnswer>;
   id: Scalars['ID']['output'];
+  /** True while the row is a website guest's with no account linked. */
+  is_guest: Scalars['Boolean']['output'];
   kind: SurveyKind;
   meeting_link?: Maybe<Scalars['String']['output']>;
   notes?: Maybe<Scalars['String']['output']>;
@@ -42508,13 +42623,17 @@ export type OnboardingMeeting = {
   /** Times the user has rescheduled (reschedule is one-time). */
   reschedule_count?: Maybe<Scalars['Int']['output']>;
   scheduled_at?: Maybe<Scalars['String']['output']>;
+  source: MeetingSource;
   status: MeetingStatus;
   sub_category_name?: Maybe<Scalars['String']['output']>;
   /** Taxonomy the applicant chose in the gate. */
   super_category_name?: Maybe<Scalars['String']['output']>;
   updated_at?: Maybe<Scalars['String']['output']>;
+  /** The account's email, or the email a website guest proved with a code. */
   user_email?: Maybe<Scalars['String']['output']>;
-  user_id: Scalars['ID']['output'];
+  /** The applicant's account. Null only for a website guest booking until approval links it to the account behind the guest's email. */
+  user_id?: Maybe<Scalars['ID']['output']>;
+  /** The account's name, or a website guest's typed name. */
   user_name?: Maybe<Scalars['String']['output']>;
 };
 
@@ -51506,7 +51625,7 @@ export type Query = {
   meetingAvailability: MeetingAvailability;
   /** Onboarding-team holidays / leave days (block slots; shown on the calendar). */
   meetingHolidays: Array<MeetingHoliday>;
-  /** Bookable slots (others' bookings disabled). Pass kind so the user's own other-flow bookings show unavailable; staff pass exclude_meeting_id to keep the meeting being scheduled selectable. */
+  /** Bookable slots (others' bookings disabled). Public: signed out (the Earn with Duncit website) every booked slot is disabled. Signed in, pass kind so the user's own other-flow bookings show unavailable; staff pass exclude_meeting_id to keep the meeting being scheduled selectable. */
   meetingSlots: Array<MeetingSlot>;
   /** Admin > Membership > Plans > Benefits. */
   membershipBenefits: Array<MembershipBenefit>;
@@ -72449,6 +72568,7 @@ export type SurveyAnswerInput = {
 export type SurveyKind =
   | 'CLUB_ADMIN'
   | 'ECOMM'
+  | 'FREELANCER'
   | 'HOST'
   | 'VENUE';
 

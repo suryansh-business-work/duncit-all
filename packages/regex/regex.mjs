@@ -221,35 +221,14 @@ export const isBankAccountNumber = (v) => BANK_ACCOUNT_NUMBER.test(v);
 export const isGstin = (v) => GSTIN.test(v);
 /** PAN shape check — uppercase, 10 characters. */
 export const isPan = (v) => PAN.test(v);
-/** Verhoeff multiplication and permutation tables — the checksum UIDAI puts in an Aadhaar number's last digit. */
-const VERHOEFF_D = [
-  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
-  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
-  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
-  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
-  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
-  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
-  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
-  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
-  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
-  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
-];
-const VERHOEFF_P = [
-  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
-  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
-  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
-  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
-  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
-  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
-  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
-  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
-];
-const verhoeffValid = (digits) => {
-  let c = 0;
-  const reversed = [...digits].reverse();
-  for (let i = 0; i < reversed.length; i++) c = VERHOEFF_D[c][VERHOEFF_P[i % 8][Number(reversed[i])]];
-  return c === 0;
-};
+/**
+ * Verhoeff check, the digit UIDAI puts last in an Aadhaar number. d is the
+ * dihedral group D5's multiplication; p applies the base permutation i times.
+ */
+const verhoeffD = (j, k) => (j < 5 ? (j + k) % 5 + (k < 5 ? 0 : 5) : (j - k + 5) % 5 + (k < 5 ? 5 : 0));
+const VERHOEFF_P1 = [1, 5, 7, 6, 2, 8, 3, 0, 9, 4];
+const verhoeffP = (i, n) => Array.from({ length: i % 8 }).reduce((x) => VERHOEFF_P1[x], n);
+const verhoeffValid = (digits) => [...digits].reverse().reduce((c, d, i) => verhoeffD(c, verhoeffP(i, Number(d))), 0) === 0;
 /** Aadhaar check — the 12-digit shape AND a valid Verhoeff checksum. Spaces are not stripped: clean first. */
 export const isAadhaar = (v) => AADHAAR.test(v) && verhoeffValid(v);
 /** UAN shape check — 12 digits. */

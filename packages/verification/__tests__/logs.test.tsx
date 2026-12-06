@@ -74,6 +74,15 @@ describe('trail vocabulary', () => {
     for (const review of ['MISMATCH', 'ERROR', 'IN_PROGRESS']) expect(logOutcomeTone(review)).toBe('pending');
     expect(logOutcomeTone('SENT')).toBe('neutral');
     expect(logOutcomeTone('CHANGED')).toBe('neutral');
+    // A newer server outcome this build does not know yet still draws, uncoloured.
+    expect(logOutcomeTone('SOMETHING_NEW')).toBe('neutral');
+    expect(logOutcomeTone('toString')).toBe('neutral');
+  });
+
+  it('lists the outcomes in the order the server’s VerificationLog model allows them', () => {
+    expect(VERIFICATION_LOG_OUTCOMES).toEqual([
+      'SENT', 'MATCHED', 'MISMATCH', 'INVALID', 'WRONG_OTP', 'ERROR', 'IN_PROGRESS', 'FAILED', 'APPROVED', 'REJECTED', 'CHANGED',
+    ]);
   });
 
   it('offers the four vendor modes and the caps the server holds to', () => {

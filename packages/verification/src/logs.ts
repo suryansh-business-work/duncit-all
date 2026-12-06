@@ -7,23 +7,31 @@ import type { VerificationTone, VerificationType } from './types';
  */
 export const VERIFICATION_LOG_VENDORS = ['SANDBOX', 'CASHFREE', 'SUREPASS', 'RAZORPAY', 'MANUAL'] as const;
 export const VERIFICATION_LOG_ACTIONS = ['PAN_CHECK', 'AADHAAR_OTP', 'AADHAAR_VERIFY', 'BANK_CHECK', 'REVIEW', 'SETTINGS'] as const;
-export const VERIFICATION_LOG_OUTCOMES = [
-  'SENT',
-  'MATCHED',
-  'MISMATCH',
-  'INVALID',
-  'WRONG_OTP',
-  'ERROR',
-  'IN_PROGRESS',
-  'FAILED',
-  'APPROVED',
-  'REJECTED',
-  'CHANGED',
-] as const;
 
 export type VerificationLogVendor = (typeof VERIFICATION_LOG_VENDORS)[number];
 export type VerificationLogAction = (typeof VERIFICATION_LOG_ACTIONS)[number];
-export type VerificationLogOutcome = (typeof VERIFICATION_LOG_OUTCOMES)[number];
+
+/**
+ * Every outcome the server's VerificationLog allows, in its order, with the chip
+ * colour it reads in: green for a pass, red for a refusal, amber for "an admin
+ * will look". One table, so a new outcome cannot get a name without a colour.
+ */
+const OUTCOME_TONES = {
+  SENT: 'neutral',
+  MATCHED: 'success',
+  MISMATCH: 'pending',
+  INVALID: 'error',
+  WRONG_OTP: 'error',
+  ERROR: 'pending',
+  IN_PROGRESS: 'pending',
+  FAILED: 'error',
+  APPROVED: 'success',
+  REJECTED: 'error',
+  CHANGED: 'neutral',
+} as const satisfies Record<string, VerificationTone>;
+
+export type VerificationLogOutcome = keyof typeof OUTCOME_TONES;
+export const VERIFICATION_LOG_OUTCOMES = Object.keys(OUTCOME_TONES) as readonly VerificationLogOutcome[];
 
 /** One line of the trail, as verificationLogsTable answers it. Never a full number or a key. */
 export interface VerificationLogRow {
@@ -47,12 +55,11 @@ export const logVendorKey = (vendor: string) => `verification.logs.vendors.${ven
 export const logActionKey = (action: string) => `verification.logs.actions.${action}`;
 export const logOutcomeKey = (outcome: string) => `verification.logs.outcomes.${outcome}`;
 
-/** The chip colour an outcome reads in: green for a pass, red for a refusal, amber for "an admin will look". */
+const isKnownOutcome = (outcome: string): outcome is VerificationLogOutcome => Object.hasOwn(OUTCOME_TONES, outcome);
+
+/** The chip colour an outcome reads in (see OUTCOME_TONES); an outcome newer than this table reads as neutral. */
 export function logOutcomeTone(outcome: string): VerificationTone {
-  if (outcome === 'MATCHED' || outcome === 'APPROVED') return 'success';
-  if (outcome === 'INVALID' || outcome === 'REJECTED' || outcome === 'FAILED' || outcome === 'WRONG_OTP') return 'error';
-  if (outcome === 'MISMATCH' || outcome === 'ERROR' || outcome === 'IN_PROGRESS') return 'pending';
-  return 'neutral';
+  return isKnownOutcome(outcome) ? OUTCOME_TONES[outcome] : 'neutral';
 }
 
 /** Onboarding › Verification › Settings: the vendor choices (one at a time) and the daily cap bounds the server holds to. */

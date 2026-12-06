@@ -18,6 +18,9 @@
       "date-fns/*": ["./node_modules/date-fns/*"],
       "date-fns-tz": ["./node_modules/date-fns-tz"],
       "date-fns-tz/*": ["./node_modules/date-fns-tz/*"],
+      // @duncit/verification's root reads the withdrawal methods from @duncit/forms/schemas,
+      // compiled from packages/verification/ — empty in CI: use this app's linked copy.
+      "@duncit/forms/schemas": ["./node_modules/@duncit/forms/src/schemas/index.ts"],
       "@duncit/regex": ["./node_modules/@duncit/regex"],
       "@duncit/utils": ["./node_modules/@duncit/utils"],
       "@duncit/datetime": ["./node_modules/@duncit/datetime"],

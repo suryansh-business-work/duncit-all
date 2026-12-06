@@ -35,6 +35,9 @@ module.exports = {
     // birth-year age rule, and jest walking up from packages/forms/ finds
     // nothing in CI, where only app/mobile-app is installed.
     '^@duncit/datetime$': '<rootDir>/../../packages/datetime/src/index.ts',
+    // @duncit/verification's root reads the withdrawal methods from @duncit/forms/schemas,
+    // and jest walking up from packages/verification/ finds nothing in CI.
+    '^@duncit/forms/schemas$': '<rootDir>/../../packages/forms/src/schemas/index.ts',
   },
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',

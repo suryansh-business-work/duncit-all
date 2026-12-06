@@ -17,6 +17,8 @@ config.resolver.extraNodeModules = {
   zod: path.resolve(__dirname, 'node_modules/zod'),
   'date-fns': path.resolve(__dirname, 'node_modules/date-fns'),
   'date-fns-tz': path.resolve(__dirname, 'node_modules/date-fns-tz'),
+  // @duncit/verification imports @duncit/forms/schemas from packages/verification/ (empty in CI).
+  '@duncit/forms': path.resolve(__dirname, 'node_modules/@duncit/forms'),
 };
 
 // graphql-request@6's ESM build trips Metro's ESM/CJS interop on cross-fetch;

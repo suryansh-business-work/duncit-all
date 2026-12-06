@@ -1138,6 +1138,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       finance: 'Finance',
       fragments: 'Fragments',
       freeArrangements: 'Free Arrangements',
+      freelancerMeetings: 'Freelancer Meetings',
       fulfilment: 'Fulfilment',
       funnelRetention: 'Funnel & Retention',
       generateCards: 'Generate Cards',

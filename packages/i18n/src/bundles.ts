@@ -29,6 +29,7 @@ import { FINANCE_BUNDLE } from './bundles/finance';
 import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
+import { EARN_ROLES_BUNDLE } from './bundles/earn-roles';
 import { HEALTH_APPEAL_BUNDLE } from './bundles/health-appeal';
 import { DISCOVER_NEARBY_BUNDLE } from './bundles/discover-nearby';
 import { ASK_DUNCIT_BUNDLE } from './bundles/ask-duncit';
@@ -172,6 +173,7 @@ export {
   FINANCE_BUNDLE,
   GRIEVANCE_BUNDLE,
   VENUE_KIT_BUNDLE,
+  EARN_ROLES_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
   DISCOVER_NEARBY_BUNDLE,
   ASK_DUNCIT_BUNDLE,
@@ -425,6 +427,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   finance: FINANCE_BUNDLE,
   grievance: GRIEVANCE_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
+  earnRoles: EARN_ROLES_BUNDLE,
   healthAppeal: HEALTH_APPEAL_BUNDLE,
   discoverNearby: DISCOVER_NEARBY_BUNDLE,
   askDuncit: ASK_DUNCIT_BUNDLE,

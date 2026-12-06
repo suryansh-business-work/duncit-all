@@ -49,6 +49,14 @@ export const appConfig = {
         { label: 'Onboarded Club Admins', labelKey: 'shell.nav.onboardedClubAdmins', to: '/club-admins', icon: 'groups' },
       ],
     },
+    {
+      label: 'Verification', labelKey: 'shell.nav.verification',
+      icon: 'verified-user',
+      children: [
+        { label: 'Logs', labelKey: 'shell.nav.logs', to: '/verification/logs', icon: 'timeline' },
+        { label: 'Settings', labelKey: 'shell.nav.settings', to: '/verification/settings', icon: 'settings' },
+      ],
+    },
     { label: 'Earn with Duncit', labelKey: 'shell.nav.earnWithDuncit', to: '/earn-config', icon: 'volunteer-activism' },
     { label: 'Settings', labelKey: 'shell.nav.settings', to: '/settings', icon: 'settings' },
   ],

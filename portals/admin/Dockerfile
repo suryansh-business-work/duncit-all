@@ -93,6 +93,7 @@ COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
 COPY packages/campaign-history/package.json ./packages/campaign-history/
 COPY packages/verification/package.json ./packages/verification/
+COPY packages/regex/package.json ./packages/regex/
 COPY packages/entity-consoles/package.json ./packages/entity-consoles/
 COPY packages/venue-food/package.json ./packages/venue-food/
 

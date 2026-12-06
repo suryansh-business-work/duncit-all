@@ -3,6 +3,7 @@ import { Link, Stack, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { StatusChip, type StatusColorMap } from '@duncit/ui';
 import { useTranslation } from '@duncit/shell';
+import { isKycReviewable, KYC_TYPES, KycDetail, kycDetailText, type KycFields } from './VerificationKycDetail';
 
 export interface VerificationAddress {
   line1?: string | null;
@@ -13,9 +14,9 @@ export interface VerificationAddress {
   country?: string | null;
 }
 
-export type VerificationType = 'IDENTITY' | 'ADDRESS' | 'EMAIL';
+export type VerificationType = 'IDENTITY' | 'ADDRESS' | 'EMAIL' | 'AADHAAR' | 'PAN' | 'BANK_ACCOUNT';
 
-export interface VerificationItem {
+export interface VerificationItem extends KycFields {
   type: VerificationType;
   status: string;
   document_url?: string | null;
@@ -27,6 +28,9 @@ export const TYPE_LABELS: Record<VerificationType, string> = {
   IDENTITY: 'Identity',
   ADDRESS: 'Address',
   EMAIL: 'Email',
+  AADHAAR: 'Aadhaar',
+  PAN: 'PAN',
+  BANK_ACCOUNT: 'Bank account / UPI',
 };
 
 const STATUS_LABEL: Record<string, string> = {
@@ -60,6 +64,7 @@ const addressLines = (address: VerificationAddress) =>
   ].filter((line) => Boolean(line?.trim()));
 
 export const detailValue = (item: VerificationItem) => {
+  if (KYC_TYPES.has(item.type)) return kycDetailText(item);
   if (item.type === 'ADDRESS') return item.address ? addressLines(item.address).join(', ') : '';
   return item.document_url ?? '';
 };
@@ -73,6 +78,7 @@ const EmptyDetail = () => (
 );
 
 export const renderDetailCell = (item: VerificationItem) => {
+  if (KYC_TYPES.has(item.type)) return <KycDetail item={item} />;
   if (item.type === 'ADDRESS') {
     const joined = item.address ? addressLines(item.address).join(', ') : '';
     if (!joined) return <EmptyDetail />;
@@ -111,7 +117,9 @@ const NoReview = () => (
 export function ReviewCell({ item, saving, onAct }: Readonly<ReviewCellProps>) {
   const { t } = useTranslation();
   const [reason, setReason] = useState('');
-  const reviewable = item.type === 'IDENTITY' || item.type === 'ADDRESS';
+  // Aadhaar, PAN and a bank account whose name the bank holds differently.
+  if (KYC_TYPES.has(item.type) && !isKycReviewable(item)) return <NoReview />;
+  const reviewable = item.type === 'IDENTITY' || item.type === 'ADDRESS' || KYC_TYPES.has(item.type);
   // EMAIL is verified by the app, so it was never ours to decide.
   if (!reviewable) return <NoReview />;
   // Already decided. Leaving Approve and Reject on a settled row invites a

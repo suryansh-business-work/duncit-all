@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef } from 'react';
-import { gql } from '@apollo/client';
 import { useApolloClient, useMutation } from '@apollo/client/react';
 import { Card, CardContent, Stack, Typography } from '@mui/material';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
@@ -23,47 +22,7 @@ import {
   type VerificationType,
 } from './VerificationCells';
 import { useTranslation } from '@duncit/shell';
-
-const USER_VERIFICATIONS_TABLE = gql`
-  query AdminUserVerificationsTable($user_id: ID!, $query: TableQueryInput) {
-    userVerificationsTable(user_id: $user_id, query: $query) {
-      total
-      rows {
-        type
-        status
-        document_url
-        address {
-          line1
-          line2
-          city
-          state
-          pincode
-          country
-        }
-        reject_reason
-      }
-    }
-  }
-`;
-
-const REVIEW = gql`
-  mutation AdminReviewVerification(
-    $user_id: ID!
-    $type: VerificationType!
-    $status: VerificationStatus!
-    $reject_reason: String
-  ) {
-    reviewVerification(
-      user_id: $user_id
-      type: $type
-      status: $status
-      reject_reason: $reject_reason
-    ) {
-      type
-      status
-    }
-  }
-`;
+import { REVIEW, USER_VERIFICATIONS_TABLE } from './verificationQueries';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
@@ -71,6 +30,9 @@ const typeOptions = (t: Translate) => [
   { value: 'IDENTITY', label: t('admin.verification.identity') },
   { value: 'ADDRESS', label: t('admin.profile.address') },
   { value: 'EMAIL', label: t('shell.common.email') },
+  { value: 'AADHAAR', label: t('admin.verification.aadhaar') },
+  { value: 'PAN', label: t('admin.verification.pan') },
+  { value: 'BANK_ACCOUNT', label: t('admin.verification.bankAccount') },
 ];
 
 const statusOptions = (t: Translate) => [
@@ -84,8 +46,10 @@ const statusOptions = (t: Translate) => [
 // One row per verification type, so the type doubles as the row id.
 const getVerificationRowId = (v: VerificationItem) => v.type;
 
-/** Admin review of a user's 3 verification types — Identity (document) and
- * Address (manual fields) are approve/reject; Email is verified by the app. */
+/** Admin review of a user's verifications — Identity (document), Address (manual
+ * fields), Aadhaar and PAN (number + card) are approve/reject; Email is verified
+ * by the app; a bank account is decided by Razorpay's ₹1 check, and comes here
+ * only when the bank holds it under a different name. */
 export default function UserVerificationsSection({ userId }: Readonly<{ userId: string }>) {
   const { t } = useTranslation();
   const client = useApolloClient();

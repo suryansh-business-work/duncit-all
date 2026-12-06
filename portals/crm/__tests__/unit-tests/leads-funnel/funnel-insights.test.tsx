@@ -14,7 +14,10 @@ describe('Funnel AI insights card', () => {
     expect(screen.queryByTestId('funnel-ai-result')).toBeNull();
 
     fireEvent.click(screen.getByTestId('funnel-ai-ask'));
-    expect(await screen.findByText('Reading the funnel…')).toBeInTheDocument();
+    // The mutation's loading state renders inside the click's act(), so read it
+    // synchronously: polling with findBy races the 30 ms reply on a busy runner.
+    expect(screen.getByText('Reading the funnel…')).toBeInTheDocument();
+    expect(screen.getByTestId('funnel-ai-ask')).toBeDisabled();
 
     const result = await screen.findByTestId('funnel-ai-result');
     expect(result).toHaveTextContent('Most leads stall between Contacted and Proposal.');

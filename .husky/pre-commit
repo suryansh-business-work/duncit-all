@@ -5,6 +5,7 @@
 npx --no-install lint-staged || exit 1
 
 # 2) App version bump — every commit picks major / minor / patch (no skip).
+#    The same kind moves the member app + mWeb AND the Duncit CRM app.
 #    Interactive terminals are prompted via /dev/tty; automated commits (CI,
 #    tooling) fall back to $VERSION_BUMP, then to `patch`, so they never hang.
 #    The deploy workflow then syncs app.json's version into the DB on push.
@@ -22,4 +23,5 @@ case "$BUMP" in
   *) echo "pre-commit: '$BUMP' is not major/minor/patch — defaulting to patch"; BUMP="patch" ;;
 esac
 node scripts/bump-version.mjs "$BUMP" || exit 1
-git add app/mobile-app/app.json app/mobile-app/package.json app/mobile-app/package-lock.json app/mweb/package.json
+git add app/mobile-app/app.json app/mobile-app/package.json app/mobile-app/package-lock.json app/mweb/package.json \
+  app/crm-app/app.json app/crm-app/package.json app/crm-app/package-lock.json

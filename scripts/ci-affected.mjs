@@ -70,6 +70,9 @@ const VERSION_STAMPED = new Set([
   'app/mobile-app/package.json',
   'app/mobile-app/package-lock.json',
   'app/mweb/package.json',
+  'app/crm-app/app.json',
+  'app/crm-app/package.json',
+  'app/crm-app/package-lock.json',
 ]);
 const VERSION_LINE = /^[ \t]*(?:"(?:version|buildNumber)": "[^"\n]*"|"versionCode": \d+),?$/;
 // Enough for every workspace a few hundred times over; older lines describe

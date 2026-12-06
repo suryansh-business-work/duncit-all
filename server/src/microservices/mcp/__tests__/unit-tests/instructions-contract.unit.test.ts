@@ -19,7 +19,7 @@ const tools = new Map(getCatalog().tools.map((tool) => [tool.name, tool]));
 
 /** Every tool-shaped word in a text: a category prefix followed by snake words. */
 const TOOL_WORD = new RegExp(`\\b(?:${MCP_CATEGORIES.map((category) => categoryPrefix(category.key)).join('|')})_[a-z0-9_]+\\b`, 'g');
-const NOT_TOOLS = new Set<string>([...META_PARAMS, 'social_media_ready', 'chat_label', 'chat_score', 'ai_reply_all_chats']);
+const NOT_TOOLS = new Set<string>([...META_PARAMS, 'social_media_ready', 'chat_label', 'chat_score', 'ai_reply_all_chats', 'account_email']);
 const toolsNamedIn = (text: string) => [...new Set(text.match(TOOL_WORD) ?? [])].filter((word) => !NOT_TOOLS.has(word));
 
 describe('the instructions each connector gives', () => {

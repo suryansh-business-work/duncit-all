@@ -80,9 +80,8 @@ describe('siteContent', () => {
     expect(getSiteTranslator).toHaveBeenCalledWith(siteUrls.graphqlUrl);
     expect(content.brand.name).toBe('website.earn.brand.name');
     expect(content.nav.links).toHaveLength(5);
-    // Five ways to earn: the four surveys, then Gig Jobs for freelancers.
-    expect(content.paths).toHaveLength(5);
-    expect(content.paths[4].href).toBe('https://mweb.duncit.com/earn/freelancer');
+    // Five ways to earn, each opening its own role page on this site.
+    expect(content.paths.map((path) => path.href)).toEqual(['/venue', '/host', '/club-admin', '/ecomm', '/freelancer']);
     expect(content.calculator.roles.map((r) => r.key)).toEqual(['host', 'club_admin']);
   });
 
@@ -93,7 +92,7 @@ describe('siteContent', () => {
 
     expect(content.nav.login.href).toBe('https://mweb.duncit.com/login');
     expect(content.nav.links[0].href).toBe('https://duncit.com/about');
-    expect(content.paths[0].href).toBe('https://mweb.duncit.com/survey/venue');
+    expect(content.platform.button.href).toBe('https://mweb.duncit.com/earn');
   });
 
   it('requests the catalogue ONCE however many components ask for it', async () => {

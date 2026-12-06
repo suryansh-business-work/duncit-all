@@ -1,0 +1,31 @@
+---
+/** The three steps from booking to earning, as a numbered column beside the booking. */
+interface Props {
+  heading: string;
+  text: string;
+  steps: { icon: string; title: string; text: string }[];
+}
+
+const { heading, text, steps } = Astro.props;
+---
+
+<div data-reveal>
+  <h2 class="text-4xl text-ink sm:text-5xl">{heading}</h2>
+  <p class="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">{text}</p>
+  <ol class="mt-10 grid gap-6" data-reveal-group>
+    {
+      steps.map((step, index) => (
+        <li class="flex gap-4" data-reveal="left">
+          <span class="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-fill text-on-primary shadow-soft">
+            <i class:list={['fa-solid', step.icon]} aria-hidden="true" />
+            <span class="absolute -top-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-accent font-head text-[0.65rem] font-extrabold text-on-accent">{index + 1}</span>
+          </span>
+          <span>
+            <span class="block font-head text-xl font-extrabold text-ink">{step.title}</span>
+            <span class="mt-1 block text-base leading-relaxed text-ink-soft">{step.text}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</div>

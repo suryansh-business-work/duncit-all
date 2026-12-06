@@ -1,0 +1,99 @@
+import { vi } from 'vitest';
+import { CAPTCHA_FALLBACK_COPY } from '@duncit/captcha';
+import { EARN_ROLES_BUNDLE } from '@duncit/i18n';
+import { bookingCopy } from '../copy';
+import type { ActiveSurvey, MeetingSlot, SignupPolicy } from '../operations';
+
+/** The shipped English, looked up the way the page's translator would; a missing key throws. */
+export const english = (key: string): string => {
+  let node: unknown = EARN_ROLES_BUNDLE;
+  for (const part of key.split('.')) node = (node as Record<string, unknown> | undefined)?.[part];
+  if (typeof node !== 'string') throw new Error(`No shipped copy for ${key}`);
+  return node;
+};
+
+export const copy = bookingCopy(english);
+export const captchaCopy = CAPTCHA_FALLBACK_COPY;
+export const URL = 'https://api.test/graphql';
+
+type Body = { data?: unknown; errors?: { message?: string; extensions?: { code?: string } }[] };
+type Handler = (variables: Record<string, unknown>) => Body | Promise<Body>;
+
+export const ok = (data: unknown): Body => ({ data });
+export const refused = (message: string, code?: string): Body => ({ errors: [{ message, extensions: code ? { code } : {} }] });
+
+/**
+ * Answers the island's POSTs by operation name, the way the API would, and
+ * records each call. An operation with no handler is recorded as unexpected
+ * (and answered with an error), so a test can assert nothing else was sent.
+ */
+export function mockApi(handlers: Record<string, Handler>) {
+  const calls: { op: string; variables: Record<string, unknown> }[] = [];
+  const unexpected: string[] = [];
+  const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+    const { query, variables = {} } = JSON.parse(String(init.body)) as { query: string; variables?: Record<string, unknown> };
+    const op = query.trim().split(' ')[1].split('(')[0];
+    calls.push({ op, variables });
+    const handler = handlers[op];
+    if (!handler) unexpected.push(op);
+    const body = handler ? await handler(variables) : refused(`No handler for ${op}`);
+    return Response.json(body);
+  });
+  vi.stubGlobal('fetch', fetchMock);
+  return { calls, unexpected, fetchMock, ops: () => calls.map((call) => call.op) };
+}
+
+export const CAPTCHA = { CaptchaChallenge: () => ok({ captchaChallenge: { token: 'cap-1', image: 'data:image/png;base64,AAA', expires_in: 300 } }) };
+
+export const SUPERS = [
+  { id: 's2', name: 'Sports', is_active: true, sort_order: 2 },
+  { id: 's1', name: 'Arts', is_active: true, sort_order: 1 },
+  { id: 'sx', name: 'Retired', is_active: false, sort_order: 0 },
+];
+export const CATS = [{ id: 'c1', name: 'Pottery', is_active: true, sort_order: null }];
+export const SUBS = [{ id: 'u1', name: 'Wheel throwing', is_active: null, sort_order: null }];
+
+export const SURVEY: ActiveSurvey = {
+  id: 'sv1',
+  title: 'Host survey',
+  questions: [
+    { qid: 'sec1', type: 'SECTION', label: 'Your experience', help: 'Tell us a little', required: false, multi: false, options: [] },
+    { qid: 'q1', type: 'MCQ', label: 'Have you hosted before?', help: 'Any group counts', required: true, multi: false, options: ['Yes', 'No'] },
+    { qid: 'q2', type: 'MCQ', label: 'Which days suit you?', help: null, required: true, multi: true, options: ['Sat', 'Sun'] },
+    { qid: 'sec2', type: 'SECTION', label: 'About you', help: null, required: false, multi: false, options: [] },
+    { qid: 'q3', type: 'TEXT', label: 'Instagram handle', help: null, required: false, multi: false, options: [] },
+    { qid: 'q4', type: 'TEXTAREA', label: 'Your idea', help: 'One or two lines', required: true, multi: false, options: [] },
+  ],
+};
+
+export const SLOTS: MeetingSlot[] = [
+  { start_at: '2030-01-07T06:00:00.000Z', end_at: '2030-01-07T06:30:00.000Z', available: true },
+  { start_at: '2030-01-07T06:30:00.000Z', end_at: '2030-01-07T07:00:00.000Z', available: false },
+  { start_at: '2030-01-08T09:00:00.000Z', end_at: '2030-01-08T09:30:00.000Z', available: true },
+  { start_at: '2030-01-09T09:00:00.000Z', end_at: '2030-01-09T09:30:00.000Z', available: false },
+];
+
+export const POLICIES: SignupPolicy[] = [
+  { id: 'p1', slug: 'terms', title: 'Terms of Service' },
+  { id: 'p2', slug: 'privacy', title: 'Privacy Policy' },
+];
+
+export const DETAILS = {
+  name: 'Asha Rao',
+  email: 'asha@example.com',
+  phone_extension: '+91',
+  phone_number: '9876543210',
+  notes: '',
+  create_account: false,
+  age_confirmed: false,
+  accepted_policy_ids: [] as string[],
+};
+
+/** A promise the test settles by hand, to hold a request in flight. */
+export function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((r) => {
+    resolve = r;
+  });
+  return { promise, resolve };
+}

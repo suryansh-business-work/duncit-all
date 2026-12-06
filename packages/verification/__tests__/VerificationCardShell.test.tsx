@@ -58,6 +58,37 @@ describe('VerificationCardShell', () => {
     expect(screen.queryByText('Blurred scan')).not.toBeInTheDocument();
   });
 
+  it('says a vendor matched the official record, with the name it holds', () => {
+    render(
+      <VerificationCardShell
+        item={row({ type: 'PAN', status: 'APPROVED', vendor_check: { state: 'MATCHED', registered_name: 'ASHA RAO' } })}
+      />,
+    );
+    expect(screen.getByTestId('verification-PAN-vendor-note')).toHaveTextContent('Verified with the official record.');
+    expect(screen.getByTestId('verification-PAN-record-name')).toHaveTextContent('Name on record: ASHA RAO');
+  });
+
+  it('says a name mismatch went to the team', () => {
+    render(
+      <VerificationCardShell
+        item={row({ type: 'AADHAAR', status: 'PENDING', vendor_check: { state: 'MISMATCH', registered_name: 'A RAO' } })}
+      />,
+    );
+    expect(screen.getByTestId('verification-AADHAAR-vendor-note')).toHaveTextContent('The official record has a different name. Our team will review it.');
+  });
+
+  it('shows the review note without a record name when the vendor gave none', () => {
+    render(<VerificationCardShell item={row({ type: 'PAN', status: 'PENDING', vendor_check: { state: 'ERROR', registered_name: null } })} />);
+    expect(screen.getByTestId('verification-PAN-vendor-note')).toHaveTextContent('Our team will review this shortly.');
+    expect(screen.queryByTestId('verification-PAN-record-name')).not.toBeInTheDocument();
+  });
+
+  it('shows no vendor line or name when the row has moved past the check', () => {
+    render(<VerificationCardShell item={row({ type: 'PAN', status: 'REJECTED', vendor_check: { state: 'MISMATCH', registered_name: 'A RAO' } })} />);
+    expect(screen.queryByTestId('verification-PAN-vendor-note')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('verification-PAN-record-name')).not.toBeInTheDocument();
+  });
+
   it('renders the action slot beneath the chip', () => {
     render(
       <VerificationCardShell item={row()}>

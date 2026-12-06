@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { ADDRESS_FIELDS, STATUS_META, VERIFICATION_LABEL_KEYS } from '../src';
+import { ADDRESS_FIELDS, BANK_METHOD_LABEL_KEYS, DOCUMENT_NUMBER_CONFIG, STATUS_META, VERIFICATION_LABEL_KEYS } from '../src';
 import { fallbackT, VERIFICATION_FALLBACK_FLAT } from '../src/mui/i18n';
 
 const RENDERED_KEYS = [
@@ -29,6 +29,26 @@ const RENDERED_KEYS = [
   'verification.cityRequired',
   'verification.stateRequired',
   'verification.pincodeRequired',
+  'verification.chooseCard',
+  'verification.cardChosen',
+  'verification.cardRequired',
+  'verification.kycFailed',
+  'verification.submitForReview',
+  'verification.payoutMethod',
+  'verification.bankNote',
+  'verification.verifyBank',
+  'verification.verifyingBank',
+  'verification.bankChecking',
+  'verification.checkStatus',
+  'verification.bankMatched',
+  'verification.bankMismatch',
+  'verification.bankRegisteredName',
+  'verification.bankOnFile',
+  'verification.bankAttemptsLeft',
+  'verification.bankNoAttempts',
+  'verification.bankFailed',
+  'verification.changeAccount',
+  'verification.cancel',
 ];
 
 describe('the shipped fallback bundle', () => {
@@ -51,6 +71,22 @@ describe('the shipped fallback bundle', () => {
     for (const field of ADDRESS_FIELDS) {
       expect(VERIFICATION_FALLBACK_FLAT[field.labelKey], field.labelKey).toBeTruthy();
       expect(VERIFICATION_FALLBACK_FLAT[field.placeholderKey], field.placeholderKey).toBeTruthy();
+    }
+  });
+});
+
+describe('the KYC copy', () => {
+  it('answers every Aadhaar and PAN label, placeholder, note and on-file line', () => {
+    for (const config of Object.values(DOCUMENT_NUMBER_CONFIG)) {
+      for (const key of [config.labelKey, config.placeholderKey, config.noteKey, config.onFileKey]) {
+        expect(VERIFICATION_FALLBACK_FLAT[key], key).toBeTruthy();
+      }
+    }
+  });
+
+  it('answers every bank method label', () => {
+    for (const key of Object.values(BANK_METHOD_LABEL_KEYS)) {
+      expect(VERIFICATION_FALLBACK_FLAT[key], key).toBeTruthy();
     }
   });
 });

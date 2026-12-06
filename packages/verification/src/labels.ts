@@ -1,7 +1,22 @@
-import type { VerificationStatus, VerificationTone, VerificationType } from './types';
+import type { Verification, VerificationStatus, VerificationTone, VerificationType } from './types';
 
 /**
- * Localization keys for the three verification types (CLAUDE.md rule 38).
+ * Every verification type, in the order the server returns them — what a
+ * surface that draws all six cards passes as `myVerifications(types:)`. Asking
+ * for none returns only IDENTITY, ADDRESS and EMAIL, for app versions released
+ * before the KYC types, which would not know how to draw them.
+ */
+export const ALL_VERIFICATION_TYPES: readonly VerificationType[] = [
+  'IDENTITY',
+  'ADDRESS',
+  'EMAIL',
+  'AADHAAR',
+  'PAN',
+  'BANK_ACCOUNT',
+];
+
+/**
+ * Localization keys for the verification types (CLAUDE.md rule 38).
  *
  * The package ships keys, never sentences: mWeb rendered `'Identity'` as a
  * literal while the partner console already resolved the same word through the
@@ -11,6 +26,9 @@ export const VERIFICATION_LABEL_KEYS: Record<VerificationType, string> = {
   IDENTITY: 'verification.typeIdentity',
   ADDRESS: 'verification.typeAddress',
   EMAIL: 'verification.typeEmail',
+  AADHAAR: 'verification.typeAadhaar',
+  PAN: 'verification.typePan',
+  BANK_ACCOUNT: 'verification.typeBankAccount',
 };
 
 /** Status chip copy and weight — one table, read by every surface. */
@@ -84,4 +102,45 @@ export function rejectReasonOf(
 export function uploadLabelKey(status: VerificationStatus): string {
   if (status === 'NOT_SUBMITTED') return 'verification.upload';
   return 'verification.reupload';
+}
+
+type BankRow = Readonly<Pick<Verification, 'status' | 'bank_check' | 'bank_attempts_left'>>;
+
+/** True while Razorpay has not answered the ₹1 check yet — the "Check status" moment. */
+export function isBankCheckInProgress(item: BankRow): boolean {
+  return item.status === 'PENDING' && item.bank_check?.state === 'IN_PROGRESS';
+}
+
+/**
+ * The note under a bank card's chip, or null. A failed check needs none: its
+ * reason is the reject reason the shell already shows.
+ */
+export function bankCheckNoteKey(item: BankRow): string | null {
+  if (isBankCheckInProgress(item)) return 'verification.bankChecking';
+  if (item.status === 'PENDING' && item.bank_check?.state === 'MISMATCH') return 'verification.bankMismatch';
+  if (item.status === 'APPROVED') return 'verification.bankMatched';
+  return null;
+}
+
+type VendorRow = Readonly<Pick<Verification, 'status' | 'vendor_check'>>;
+
+/**
+ * The note under an Aadhaar or PAN card's chip once a vendor has looked at it,
+ * or null. A PAN the records do not hold needs none: its reason is the reject
+ * reason the shell already shows.
+ */
+export function vendorCheckNoteKey(item: VendorRow): string | null {
+  const state = item.vendor_check?.state;
+  if (!state) return null;
+  if (item.status === 'APPROVED' && state === 'MATCHED') return 'verification.vendorMatched';
+  if (item.status !== 'PENDING') return null;
+  return state === 'MISMATCH' ? 'verification.vendorMismatch' : 'verification.vendorPending';
+}
+
+/**
+ * True when the daily cap is used up. An unknown count (an older selection that
+ * did not ask for it) is not treated as zero — the server refuses anyway.
+ */
+export function bankAttemptsExhausted(item: BankRow): boolean {
+  return item.bank_attempts_left === 0;
 }

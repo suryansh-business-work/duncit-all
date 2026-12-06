@@ -1,15 +1,34 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { VerificationScreen } from '@/screens/VerificationScreen';
 import { useVerifications } from '@/hooks/useVerifications';
+import { useKycActions } from '@/hooks/useKycActions';
+import { useVerificationOptions } from '@/hooks/useVerificationOptions';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useVerifications', () => ({ useVerifications: jest.fn() }));
+jest.mock('@/hooks/useKycActions', () => ({ useKycActions: jest.fn() }));
+jest.mock('@/hooks/useVerificationOptions', () => ({ useVerificationOptions: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ canGoBack: () => true, navigate: jest.fn(), goBack: jest.fn() }),
 }));
 
 const mockedVerifications = useVerifications as jest.Mock;
+const mockedKyc = useKycActions as jest.Mock;
+const mockedOptions = useVerificationOptions as jest.Mock;
+const kyc = {
+  busyType: null as string | null,
+  pickImage: jest
+    .fn()
+    .mockResolvedValue({ base64: 'abc', mimeType: 'image/jpeg', fileName: 'card.jpg', size: 10 }),
+  pickPdf: jest.fn().mockResolvedValue(null),
+  submitDocumentNumber: jest.fn().mockResolvedValue(undefined),
+  requestAadhaarOtp: jest.fn().mockResolvedValue(undefined),
+  verifyAadhaarOtp: jest.fn().mockResolvedValue(undefined),
+  submitBank: jest.fn().mockResolvedValue(undefined),
+  refreshBank: jest.fn().mockResolvedValue(undefined),
+};
+const reload = jest.fn().mockResolvedValue(undefined);
 const uploadIdentityImage = jest.fn().mockResolvedValue(undefined);
 const uploadIdentityPdf = jest.fn().mockResolvedValue(undefined);
 const submitAddress = jest.fn().mockResolvedValue(undefined);
@@ -47,13 +66,151 @@ function setup(over: Record<string, unknown> = {}) {
     uploadIdentityImage,
     uploadIdentityPdf,
     submitAddress,
+    reload,
     ...over,
   });
 }
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockedKyc.mockReturnValue(kyc);
+  mockedOptions.mockReturnValue(null);
   setup();
+});
+
+const kycRow = (type: string, over: Record<string, unknown> = {}) => ({
+  type,
+  status: 'NOT_SUBMITTED',
+  document_url: null,
+  address: null,
+  reject_reason: null,
+  ...over,
+});
+
+describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
+  it('gives each KYC type its card, wired to the actions, on the screen reload', async () => {
+    setup({
+      items: [
+        kycRow('AADHAAR'),
+        kycRow('PAN'),
+        kycRow('BANK_ACCOUNT', { status: 'PENDING', bank_check: { state: 'IN_PROGRESS' } }),
+      ],
+    });
+    renderWithProviders(<VerificationScreen />);
+    expect(mockedKyc).toHaveBeenCalledWith(reload);
+    expect(screen.getByText('Aadhaar')).toBeOnTheScreen();
+    expect(screen.getByText('PAN')).toBeOnTheScreen();
+    expect(screen.getByText('Bank account / UPI')).toBeOnTheScreen();
+
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-pan-photo'));
+    });
+    fireEvent.changeText(
+      within(screen.getByTestId('verification-PAN')).getByTestId('field-value'),
+      'ABCDE1234F',
+    );
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-pan-submit'));
+    });
+    await waitFor(() =>
+      expect(kyc.submitDocumentNumber).toHaveBeenCalledWith(
+        'PAN',
+        'ABCDE1234F',
+        expect.objectContaining({ fileName: 'card.jpg' }),
+      ),
+    );
+
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-bank-check-status'));
+    });
+    expect(kyc.refreshBank).toHaveBeenCalledTimes(1);
+  });
+
+  it('sends the Aadhaar number as AADHAAR', async () => {
+    setup({ items: [kycRow('AADHAAR')] });
+    renderWithProviders(<VerificationScreen />);
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-aadhaar-photo'));
+    });
+    fireEvent.changeText(screen.getByTestId('field-value'), '4991 1866 5246');
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-aadhaar-submit'));
+    });
+    await waitFor(() =>
+      expect(kyc.submitDocumentNumber).toHaveBeenCalledWith(
+        'AADHAAR',
+        '4991 1866 5246',
+        expect.anything(),
+      ),
+    );
+  });
+
+  it('offers the Aadhaar OTP when the vendor has it, wired to the OTP actions', async () => {
+    mockedOptions.mockReturnValue({ aadhaar_otp: true, pan_auto_check: false });
+    setup({ items: [kycRow('AADHAAR')] });
+    renderWithProviders(<VerificationScreen />);
+    fireEvent.changeText(screen.getByTestId('field-value'), '4991 1866 5246');
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-aadhaar-send-otp'));
+    });
+    await waitFor(() => expect(kyc.requestAadhaarOtp).toHaveBeenCalledWith('499118665246'));
+    fireEvent.changeText(screen.getByTestId('field-otp'), '123456');
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-aadhaar-verify-otp'));
+    });
+    await waitFor(() => expect(kyc.verifyAadhaarOtp).toHaveBeenCalledWith('123456'));
+  });
+
+  it('sends the Aadhaar card from the OTP card when the person switches to it', async () => {
+    mockedOptions.mockReturnValue({ aadhaar_otp: true, pan_auto_check: false });
+    setup({ items: [kycRow('AADHAAR')] });
+    renderWithProviders(<VerificationScreen />);
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-aadhaar-use-card'));
+    });
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-aadhaar-photo'));
+    });
+    fireEvent.changeText(screen.getByTestId('field-value'), '4991 1866 5246');
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-aadhaar-submit'));
+    });
+    await waitFor(() =>
+      expect(kyc.submitDocumentNumber).toHaveBeenCalledWith(
+        'AADHAAR',
+        '4991 1866 5246',
+        expect.objectContaining({ fileName: 'card.jpg' }),
+      ),
+    );
+  });
+
+  it('verifies the PAN without a card when the vendor checks it', async () => {
+    mockedOptions.mockReturnValue({ aadhaar_otp: false, pan_auto_check: true });
+    setup({ items: [kycRow('AADHAAR'), kycRow('PAN')] });
+    renderWithProviders(<VerificationScreen />);
+    expect(screen.getByTestId('verification-aadhaar-submit')).toHaveTextContent(
+      'Submit for review',
+    );
+    expect(screen.getByTestId('verification-pan-submit')).toHaveTextContent('Verify PAN');
+    fireEvent.changeText(
+      within(screen.getByTestId('verification-PAN')).getByTestId('field-value'),
+      'ABCDE1234F',
+    );
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-pan-submit'));
+    });
+    await waitFor(() =>
+      expect(kyc.submitDocumentNumber).toHaveBeenCalledWith('PAN', 'ABCDE1234F', null),
+    );
+  });
+
+  it('shows the busy card for the action that is running', () => {
+    mockedKyc.mockReturnValue({ ...kyc, busyType: 'AADHAAR' });
+    setup({ items: [kycRow('AADHAAR'), kycRow('PAN')] });
+    renderWithProviders(<VerificationScreen />);
+    expect(screen.getByTestId('verification-aadhaar-submit')).toHaveTextContent('Submitting…');
+    expect(screen.getByTestId('verification-pan-submit')).toHaveTextContent('Submit for review');
+  });
 });
 
 describe('VerificationScreen', () => {

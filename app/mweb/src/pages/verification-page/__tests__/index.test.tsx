@@ -1,0 +1,110 @@
+import '@testing-library/jest-dom/vitest';
+import type { MockedResponse } from '@apollo/client/testing';
+import { MockedProvider } from '@apollo/client/testing/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it, vi } from 'vitest';
+import { ALL_VERIFICATION_TYPES } from '@duncit/verification';
+import { MY_VERIFICATIONS, VERIFICATION_OPTIONS } from '@duncit/verification/mui';
+
+/**
+ * The cards are @duncit/verification's own (tested there). Stubbed here to show
+ * what the page hands them: the rows, and which checks the KYC vendor answers.
+ */
+vi.mock('@duncit/verification/mui', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  VerificationCards: ({
+    items,
+    options,
+    onChanged,
+    onError,
+  }: {
+    items: { type: string; status: string }[];
+    options?: { aadhaar_otp: boolean; pan_auto_check: boolean } | null;
+    onChanged: () => void;
+    onError: (message: string) => void;
+  }) => (
+    <section data-testid="cards">
+      <output data-testid="items">{items.map((item) => `${item.type}:${item.status}`).join(',')}</output>
+      <output data-testid="options">{options ? `otp:${options.aadhaar_otp},pan:${options.pan_auto_check}` : 'manual'}</output>
+      <button type="button" onClick={onChanged}>
+        card changed
+      </button>
+      <button type="button" onClick={() => onError('Document is too large')}>
+        card failed
+      </button>
+    </section>
+  ),
+}));
+
+const { default: VerificationPage } = await import('../index');
+
+const rowsMock = (rows: { type: string; status: string }[]): MockedResponse => ({
+  request: { query: MY_VERIFICATIONS, variables: { types: ALL_VERIFICATION_TYPES } },
+  result: {
+    data: {
+      myVerifications: rows.map((row) => ({
+        __typename: 'Verification',
+        ...row,
+        document_url: null,
+        reject_reason: null,
+        address: null,
+        aadhaar_last4: null,
+        pan_number: null,
+        bank: null,
+        bank_check: null,
+        bank_attempts_left: null,
+        vendor_check: null,
+      })),
+    },
+  },
+  maxUsageCount: 5,
+});
+
+const optionsMock = (aadhaar_otp: boolean, pan_auto_check: boolean): MockedResponse => ({
+  request: { query: VERIFICATION_OPTIONS },
+  result: { data: { myVerificationOptions: { __typename: 'VerificationOptions', aadhaar_otp, pan_auto_check } } },
+});
+
+const mount = (mocks: MockedResponse[]) =>
+  render(
+    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
+      <MemoryRouter>
+        <VerificationPage />
+      </MemoryRouter>
+    </MockedProvider>,
+  );
+
+describe('mWeb VerificationPage', () => {
+  it('shows a spinner, then hands the cards every row', async () => {
+    mount([rowsMock([{ type: 'PAN', status: 'NOT_SUBMITTED' }]), optionsMock(false, false)]);
+    expect(screen.getByTestId('verification-page-loading')).toBeInTheDocument();
+    expect((await screen.findByTestId('items')).textContent).toBe('PAN:NOT_SUBMITTED');
+  });
+
+  it('hands the cards what the active KYC vendor can check', async () => {
+    mount([rowsMock([]), optionsMock(true, true)]);
+    await waitFor(() => expect(screen.getByTestId('options').textContent).toBe('otp:true,pan:true'));
+  });
+
+  it('keeps the cards on manual review when the options cannot be read', async () => {
+    mount([rowsMock([]), { request: { query: VERIFICATION_OPTIONS }, error: new Error('down') }]);
+    expect((await screen.findByTestId('options')).textContent).toBe('manual');
+  });
+
+  it('shows the server message when the rows cannot be read', async () => {
+    mount([{ request: { query: MY_VERIFICATIONS, variables: { types: ALL_VERIFICATION_TYPES } }, error: new Error('Verification is down') }]);
+    expect(await screen.findByTestId('verification-page-error')).toHaveTextContent('Verification is down');
+  });
+
+  it('confirms a submission and shows a card failure, each dismissable', async () => {
+    mount([rowsMock([]), optionsMock(false, false)]);
+    fireEvent.click(await screen.findByRole('button', { name: 'card changed' }));
+    expect(await screen.findByTestId('verification-page-snack')).toHaveTextContent('Submitted for review.');
+
+    fireEvent.click(screen.getByRole('button', { name: 'card failed' }));
+    expect(screen.getByTestId('verification-page-snack')).toHaveTextContent('Document is too large');
+    fireEvent.click(screen.getByTestId('verification-page-snack').querySelector('button') as HTMLElement);
+    await waitFor(() => expect(screen.queryByTestId('verification-page-snack')).not.toBeInTheDocument());
+  });
+});

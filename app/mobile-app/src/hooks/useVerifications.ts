@@ -1,7 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import * as ImagePicker from 'expo-image-picker';
-import * as DocumentPicker from 'expo-document-picker';
-import * as FileSystem from 'expo-file-system/legacy';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { isDocumentTooLarge } from '@duncit/verification';
 
@@ -10,11 +7,17 @@ import {
   SubmitAddressVerificationDocument,
   SubmitVerificationDocument,
 } from '@/graphql/verification';
-import { UploadImageDocument } from '@/graphql/status';
 import { VerificationType } from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useRefreshRegistration } from '@/components/PullToRefresh';
+
+import {
+  pickVerificationImage,
+  pickVerificationPdf,
+  uploadVerificationDoc,
+  type PickedDoc,
+} from './verificationDocs';
 
 export type Verification = ResultOf<typeof MyVerificationsDocument>['myVerifications'][number];
 
@@ -35,16 +38,16 @@ export interface AddressInput {
  */
 export { MAX_DOC_BYTES } from '@duncit/verification';
 
-interface PickedDoc {
-  base64: string;
-  uri?: string;
-  mimeType: string;
-  fileName: string;
-  size?: number | null;
-}
+/**
+ * Every type this version draws. The server answers in its own order whatever
+ * order is asked, and without the list it answers only the three types older
+ * app versions know.
+ */
+const ALL_TYPES = Object.values(VerificationType);
 
-/** Loads the user's 3 verifications (Identity/Address/Email) and submits an
- * IDENTITY document (image or PDF, 4 MB cap) or a structured ADDRESS form. */
+/** Loads the user's verifications (Identity, Address, Email, Aadhaar, PAN, bank
+ * account) and submits an IDENTITY document (image or PDF, 4 MB cap) or a
+ * structured ADDRESS form. The KYC actions live in useKycActions. */
 export function useVerifications() {
   const { t } = useTranslation();
   const [items, setItems] = useState<Verification[]>([]);
@@ -54,7 +57,11 @@ export function useVerifications() {
   const [docError, setDocError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const data = await graphqlRequest(MyVerificationsDocument, undefined, { auth: true });
+    const data = await graphqlRequest(
+      MyVerificationsDocument,
+      { types: ALL_TYPES },
+      { auth: true },
+    );
     setItems(data.myVerifications);
   }, []);
 
@@ -70,44 +77,6 @@ export function useVerifications() {
 
   useRefreshRegistration(load);
 
-  const pickImage = useCallback(async (): Promise<PickedDoc | null> => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) throw new Error(t('verification.photoPermission'));
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'],
-      base64: true,
-      quality: 0.8,
-    });
-    const asset = result.canceled ? undefined : result.assets[0];
-    if (!asset?.base64) return null;
-    return {
-      base64: asset.base64,
-      uri: asset.uri,
-      mimeType: asset.mimeType ?? 'image/jpeg',
-      fileName: asset.fileName ?? `doc-${Date.now()}.jpg`,
-      size: asset.fileSize,
-    };
-  }, [t]);
-
-  const pickPdf = useCallback(async (): Promise<PickedDoc | null> => {
-    const result = await DocumentPicker.getDocumentAsync({
-      type: 'application/pdf',
-      copyToCacheDirectory: true,
-    });
-    const doc = result.canceled ? undefined : result.assets[0];
-    if (!doc) return null;
-    const base64 = await FileSystem.readAsStringAsync(doc.uri, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
-    return {
-      base64,
-      uri: doc.uri,
-      mimeType: doc.mimeType ?? 'application/pdf',
-      fileName: doc.name ?? `doc-${Date.now()}.pdf`,
-      size: doc.size,
-    };
-  }, []);
-
   const submitIdentity = useCallback(
     async (doc: PickedDoc) => {
       if (isDocumentTooLarge(doc)) {
@@ -117,20 +86,10 @@ export function useVerifications() {
       setDocError(null);
       setBusyType('IDENTITY');
       try {
-        const uploaded = await graphqlRequest(
-          UploadImageDocument,
-          {
-            fileBase64: `data:${doc.mimeType};base64,${doc.base64}`,
-            fileName: doc.fileName,
-            mimeType: doc.mimeType,
-            folder: '/verifications',
-            allowDocuments: true,
-          },
-          { auth: true },
-        );
+        const url = await uploadVerificationDoc(doc);
         await graphqlRequest(
           SubmitVerificationDocument,
-          { type: VerificationType.Identity, document_url: uploaded.uploadImageToImagekit.url },
+          { type: VerificationType.Identity, document_url: url },
           { auth: true },
         );
         await load();
@@ -142,14 +101,14 @@ export function useVerifications() {
   );
 
   const uploadIdentityImage = useCallback(async () => {
-    const doc = await pickImage();
+    const doc = await pickVerificationImage(t('verification.photoPermission'));
     if (doc) await submitIdentity(doc);
-  }, [pickImage, submitIdentity]);
+  }, [submitIdentity, t]);
 
   const uploadIdentityPdf = useCallback(async () => {
-    const doc = await pickPdf();
+    const doc = await pickVerificationPdf();
     if (doc) await submitIdentity(doc);
-  }, [pickPdf, submitIdentity]);
+  }, [submitIdentity]);
 
   const submitAddress = useCallback(
     async (values: AddressInput) => {
@@ -170,6 +129,7 @@ export function useVerifications() {
     error,
     busyType,
     docError,
+    reload: load,
     uploadIdentityImage,
     uploadIdentityPdf,
     submitAddress,

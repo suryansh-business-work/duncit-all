@@ -83,6 +83,25 @@ describe('useVerifications', () => {
     expect(result.current.items).toHaveLength(3);
   });
 
+  it('asks for every type, Aadhaar, PAN and the bank account included, and can re-read', async () => {
+    const { result } = await loaded();
+    const types = (mockRequest.mock.calls[0][1] as { types: string[] }).types;
+    expect([...types].sort()).toEqual([
+      'AADHAAR',
+      'ADDRESS',
+      'BANK_ACCOUNT',
+      'EMAIL',
+      'IDENTITY',
+      'PAN',
+    ]);
+    await act(async () => {
+      await result.current.reload();
+    });
+    expect(mockRequest.mock.calls.filter(([doc]) => doc === MyVerificationsDocument)).toHaveLength(
+      2,
+    );
+  });
+
   it('uploads an identity image and submits it', async () => {
     launch.mockResolvedValue({ canceled: false, assets: [{ base64: 'abc', fileSize: 100 }] });
     const { result } = await loaded();

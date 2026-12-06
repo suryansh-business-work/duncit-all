@@ -40,6 +40,9 @@ const items: Verification[] = [
     reject_reason: null,
     address: null,
   },
+  { type: 'AADHAAR', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null },
+  { type: 'PAN', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null },
+  { type: 'BANK_ACCOUNT', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null },
 ];
 
 describe('VerificationCards', () => {
@@ -56,6 +59,31 @@ describe('VerificationCards', () => {
     expect(
       screen.getByText('Your email is verified when you sign in — no action needed here.'),
     ).toBeInTheDocument();
+    // Aadhaar and PAN get a number with a card, the bank row gets the ₹1-check form.
+    expect(screen.getByTestId('verification-aadhaar-number')).toBeInTheDocument();
+    expect(screen.getByTestId('verification-pan-number')).toBeInTheDocument();
+    expect(screen.getByTestId('verification-bank-submit')).toBeInTheDocument();
+  });
+
+  it('offers the Aadhaar OTP and a card-optional PAN when a vendor answers them', () => {
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[]}>
+        <VerificationCards items={items} onChanged={vi.fn()} onError={vi.fn()} options={{ aadhaar_otp: true, pan_auto_check: true }} />
+      </MockedProvider>,
+    );
+    expect(screen.getByTestId('verification-aadhaar-send-otp')).toBeInTheDocument();
+    expect(screen.queryByTestId('verification-aadhaar-number')).not.toBeInTheDocument();
+    expect(screen.getByTestId('verification-pan-submit')).toHaveTextContent('Verify PAN');
+  });
+
+  it('keeps both on manual review when the vendor has no OTP flow and no PAN check', () => {
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[]}>
+        <VerificationCards items={items} onChanged={vi.fn()} onError={vi.fn()} options={{ aadhaar_otp: false, pan_auto_check: false }} />
+      </MockedProvider>,
+    );
+    expect(screen.getByTestId('verification-aadhaar-number')).toBeInTheDocument();
+    expect(screen.getByTestId('verification-pan-submit')).toHaveTextContent('Submit for review');
   });
 
   it('renders nothing for an empty roster', () => {

@@ -8,6 +8,7 @@ import {
   STATUS_META,
   TONE_CHIP_COLOR,
   VERIFICATION_LABEL_KEYS,
+  vendorCheckNoteKey,
 } from '../labels';
 import type { Verification } from '../types';
 import { useTranslation } from './i18n';
@@ -24,6 +25,8 @@ export default function VerificationCardShell({ item, children }: Readonly<Props
   const meta = STATUS_META[item.status];
   const settled = isVerificationSettled(item.status);
   const reason = rejectReasonOf(item);
+  const vendorNote = vendorCheckNoteKey(item);
+  const recordName = vendorNote ? item.vendor_check?.registered_name : null;
   const tickColor = settled ? 'success.main' : 'action.disabled';
 
   return (
@@ -49,6 +52,16 @@ export default function VerificationCardShell({ item, children }: Readonly<Props
                 sx={{ color: 'error.main', display: 'block', mt: 0.5 }}
               >
                 {reason}
+              </Typography>
+            )}
+            {vendorNote && (
+              <Typography variant="caption" data-testid={`verification-${item.type}-vendor-note`} sx={{ display: 'block', mt: 0.5, color: 'text.secondary' }}>
+                {t(vendorNote)}
+              </Typography>
+            )}
+            {recordName && (
+              <Typography variant="caption" data-testid={`verification-${item.type}-record-name`} sx={{ display: 'block', color: 'text.secondary' }}>
+                {t('verification.recordName')}: {recordName}
               </Typography>
             )}
             {children}

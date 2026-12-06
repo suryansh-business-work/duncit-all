@@ -10,5 +10,19 @@ export { default as VerificationCardShell } from './VerificationCardShell';
 export { default as IdentityCard } from './IdentityCard';
 export { default as AddressCard } from './AddressCard';
 export { default as EmailCard } from './EmailCard';
-export { MY_VERIFICATIONS, SUBMIT_ADDRESS_VERIFICATION, SUBMIT_VERIFICATION } from './queries';
+export { default as DocumentNumberCard } from './DocumentNumberCard';
+export { default as BankAccountCard } from './BankAccountCard';
+export { default as AadhaarOtpCard } from './AadhaarOtpCard';
+export {
+  MY_VERIFICATIONS,
+  REFRESH_BANK_VERIFICATION,
+  REQUEST_AADHAAR_OTP,
+  SUBMIT_AADHAAR_VERIFICATION,
+  SUBMIT_ADDRESS_VERIFICATION,
+  SUBMIT_BANK_VERIFICATION,
+  SUBMIT_PAN_VERIFICATION,
+  SUBMIT_VERIFICATION,
+  VERIFICATION_OPTIONS,
+  VERIFY_AADHAAR_OTP,
+} from './queries';
 export { fallbackT, useTranslation, VERIFICATION_FALLBACK_FLAT, type Translate } from './i18n';

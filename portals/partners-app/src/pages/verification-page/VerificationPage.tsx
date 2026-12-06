@@ -5,13 +5,15 @@ import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 import {
   MY_VERIFICATIONS,
   useTranslation,
+  VERIFICATION_OPTIONS,
   VerificationCards,
 } from '@duncit/verification/mui';
-import type { Verification } from '@duncit/verification';
+import { ALL_VERIFICATION_TYPES, type Verification, type VerificationOptions } from '@duncit/verification';
 
 /**
  * Verification — Identity (one document ≤4 MB), Address (manual residential
- * address) and Email (verified by the app). An admin approves/rejects Identity
+ * address), Email (verified by the app), Aadhaar and PAN (number + card), and
+ * the bank account / UPI (confirmed by Razorpay's ₹1 check). An admin approves/rejects Identity
  * & Address.
  *
  * The cards themselves come from @duncit/verification/mui, so this page, mWeb's
@@ -20,8 +22,12 @@ import type { Verification } from '@duncit/verification';
 export default function VerificationPage() {
   const { t } = useTranslation();
   const { data, loading, error, refetch } = useQuery<any>(MY_VERIFICATIONS, {
+    variables: { types: ALL_VERIFICATION_TYPES },
     fetchPolicy: 'cache-and-network',
   });
+  // Which checks the active KYC vendor answers at once. Until it lands (or if it
+  // fails) the cards stay on manual review, which always works.
+  const { data: optionsData } = useQuery<{ myVerificationOptions: VerificationOptions }>(VERIFICATION_OPTIONS);
   const [snack, setSnack] = useState<string | null>(null);
 
   const onChanged = () => {
@@ -54,7 +60,7 @@ export default function VerificationPage() {
         </Box>
       </Stack>
 
-      <VerificationCards items={verifications} onChanged={onChanged} onError={setSnack} />
+      <VerificationCards items={verifications} options={optionsData?.myVerificationOptions} onChanged={onChanged} onError={setSnack} />
 
       {snack && (
         <Alert severity="info" data-testid="verification-page-snack" onClose={() => setSnack(null)}>

@@ -9,6 +9,10 @@ consumers:
   - 'app/mweb'
   - 'app/mobile-app'
   - 'portals/partners-app'
+  - 'portals/admin'
+  - 'portals/onboarding'
+  - 'portals/crm'
+  - 'app/crm-app'
 exports:
   - 'STATUS_META'
   - 'TONE_CHIP_COLOR'
@@ -30,14 +34,54 @@ exports:
   - 'buildAddressInput'
   - 'isAddressComplete'
   - 'makeAddressSchema'
+  - 'ALL_VERIFICATION_TYPES'
+  - 'isBankCheckInProgress'
+  - 'bankCheckNoteKey'
+  - 'bankAttemptsExhausted'
+  - 'BANK_METHODS'
+  - 'BANK_METHOD_LABEL_KEYS'
+  - 'DOCUMENT_NUMBER_CONFIG'
+  - 'makeDocumentNumberSchema'
+  - 'makeBankSchema'
+  - 'bankValuesFrom'
+  - 'buildBankInput'
+  - 'bankSummary'
+  - 'normalizePan'
+  - 'vendorCheckNoteKey'
+  - 'blankOtpValues'
+  - 'makeOtpSchema'
+  - 'documentNumberCopy'
+  - 'verificationOnFile'
+  - 'VERIFICATION_LOG_VENDORS'
+  - 'VERIFICATION_LOG_ACTIONS'
+  - 'VERIFICATION_LOG_OUTCOMES'
+  - 'logVendorKey'
+  - 'logActionKey'
+  - 'logOutcomeKey'
+  - 'logOutcomeTone'
+  - 'KYC_VENDOR_MODES'
+  - 'DAILY_CHECKS_RANGE'
   - 'VerificationCards'
   - 'VerificationCardShell'
   - 'IdentityCard'
   - 'AddressCard'
   - 'EmailCard'
+  - 'DocumentNumberCard'
+  - 'BankAccountCard'
+  - 'AadhaarOtpCard'
+  - 'VERIFICATION_OPTIONS'
+  - 'REQUEST_AADHAAR_OTP'
+  - 'VERIFY_AADHAAR_OTP'
   - 'MY_VERIFICATIONS'
   - 'SUBMIT_VERIFICATION'
   - 'SUBMIT_ADDRESS_VERIFICATION'
+  - 'SUBMIT_AADHAAR_VERIFICATION'
+  - 'SUBMIT_PAN_VERIFICATION'
+  - 'SUBMIT_BANK_VERIFICATION'
+  - 'REFRESH_BANK_VERIFICATION'
+  - 'VerificationLogsTable'
+  - 'verificationLogColumns'
+  - 'VERIFICATION_LOGS_TABLE'
 ---
 
 ## Why this exists
@@ -66,6 +110,7 @@ accept a value on one surface that the next one rejected.
 | --- | --- | --- |
 | `@duncit/verification` | Types, the status table, the document cap, the address schema. No React, no toolkit. | everything, including Node and tests |
 | `@duncit/verification/mui` | `VerificationCards` and the three cards, on MUI | mWeb and the partner console |
+| `@duncit/verification/logs` | `VerificationLogsTable`: the verification trail on `@duncit/table` (a subpath of its own, because mWeb has no `@duncit/table`) | Onboarding › Verification › Logs, admin User Management |
 | — | the app renders the same rules through its own Tamagui view in `app/mobile-app/src/screens/VerificationScreen/` | the app |
 
 The Tamagui view stays in the app rather than moving here, for the same reason
@@ -173,6 +218,76 @@ isDocumentTooLarge({ base64 }); // native: the picker often reports no size
 The reported size wins when there is one; otherwise the base64 payload is measured at 3 bytes
 per 4 characters. A document with neither is let through — that is the picker failing, not the
 user.
+
+## Aadhaar, PAN and the bank account
+
+Three more rows sit beside the original three. Old app versions never see them: `myVerifications`
+with no `types` argument still answers only IDENTITY, ADDRESS and EMAIL, so a surface that draws
+the new cards asks for them by name.
+
+```ts
+useQuery(MY_VERIFICATIONS, { variables: { types: ALL_VERIFICATION_TYPES } });
+```
+
+| Row | How it is verified | What Duncit keeps |
+| --- | --- | --- |
+| AADHAAR | number + card photo/PDF, reviewed by an admin — or an OTP to the Aadhaar-linked phone when a vendor is on | the last 4 digits only |
+| PAN | number + card photo/PDF, reviewed by an admin — or checked with the Income Tax record at once when a vendor is on (card optional) | the PAN, shown masked to its last 4 |
+| BANK_ACCOUNT | Razorpay sends ₹1 (fund account validation); approved on its own when the bank's name matches the typed one, otherwise an admin decides | the account, masked; it becomes a withdrawal destination once approved |
+
+The rules are shared: `DOCUMENT_NUMBER_CONFIG` holds what differs between Aadhaar and PAN (the
+Verhoeff-checked Aadhaar rule from `@duncit/regex`, the PAN shape, labels, what is sent), and
+`makeBankSchema` asks for the UPI ID or the account number + IFSC depending on the method.
+`buildBankInput` sends only the half the method needs, and `bankValuesFrom` never seeds the
+masked account number back into the form: the server would refuse it.
+
+The bank card has four moments, all read from the row:
+
+```ts
+isBankCheckInProgress(row); // PENDING + IN_PROGRESS → "Check status" (refreshBankVerification)
+bankCheckNoteKey(row); // checking / name differs, team will review / confirmed / null
+bankAttemptsExhausted(row); // bank_attempts_left === 0 → the form explains and cannot send
+```
+
+The daily cap (3 by default) is set in Onboarding › Verification › Settings
+(`updateVerificationSettings`). A null count is never read as zero: the server refuses anyway.
+
+## Vendor checks (Sandbox, Cashfree, Surepass)
+
+Onboarding › Verification › Settings picks **one** KYC vendor, or none (manual review). The keys
+live in Tech › Environment › KYC verification. The page asks what the active vendor can do:
+
+```tsx
+const { data: opts } = useQuery(VERIFICATION_OPTIONS);
+<VerificationCards items={items} options={opts?.myVerificationOptions} onChanged={refetch} onError={toast} />;
+```
+
+| `myVerificationOptions` | Card |
+| --- | --- |
+| `aadhaar_otp: true` | `AadhaarOtpCard`: number → `requestAadhaarOtp` → six-digit OTP → `verifyAadhaarOtp`; "Upload Aadhaar card instead" falls back to `DocumentNumberCard` |
+| `pan_auto_check: true` | `DocumentNumberCard` with `autoCheck`: the card is optional and the button reads "Verify PAN" (`documentNumberCopy`) |
+| both false / no options | the manual cards, exactly as before |
+
+Cashfree has no Aadhaar OTP, so with Cashfree on `aadhaar_otp` stays false. A name the record
+holds that differs from the profile, or a vendor that fails, leaves the row PENDING for an admin;
+`vendorCheckNoteKey(row)` picks the line the card shows, and the shell prints the record name.
+
+## The verification trail and read-only views
+
+Every check, vendor call, admin decision and settings change is one row of
+`verificationLogsTable`. The trail table draws it, for everyone or for one person:
+
+```tsx
+import { VerificationLogsTable } from '@duncit/verification/logs';
+
+<VerificationLogsTable tableId="onboarding-verification-logs" />;
+<VerificationLogsTable tableId="admin-user-verification-logs" userId={user.id} />;
+```
+
+`logVendorKey` / `logActionKey` / `logOutcomeKey` name each cell from the bundle and
+`logOutcomeTone` colours the outcome. A read-only surface (the CRM portal's and the CRM app's
+lead Verification tab) shows the masked number with `verificationOnFile(row)`, which returns
+`{ labelKey, value }` for Aadhaar, PAN and the bank account and `null` for the rest.
 
 ## Gotchas
 

@@ -13,6 +13,7 @@ import {
   TONE_CHIP_COLOR,
   TONE_HEX,
   uploadLabelKey,
+  vendorCheckNoteKey,
   VERIFICATION_LABEL_KEYS,
   type VerificationStatus,
 } from '../src';
@@ -31,6 +32,9 @@ describe('label keys', () => {
       IDENTITY: 'verification.typeIdentity',
       ADDRESS: 'verification.typeAddress',
       EMAIL: 'verification.typeEmail',
+      AADHAAR: 'verification.typeAadhaar',
+      PAN: 'verification.typePan',
+      BANK_ACCOUNT: 'verification.typeBankAccount',
     });
   });
 
@@ -100,5 +104,27 @@ describe('uploadLabelKey', () => {
   it('reads as a replacement once a document exists', () => {
     expect(uploadLabelKey('REJECTED')).toBe('verification.reupload');
     expect(uploadLabelKey('APPROVED')).toBe('verification.reupload');
+  });
+});
+
+describe('vendorCheckNoteKey', () => {
+  it('has nothing to say before any vendor check', () => {
+    expect(vendorCheckNoteKey({ status: 'PENDING', vendor_check: null })).toBeNull();
+    expect(vendorCheckNoteKey({ status: 'PENDING' })).toBeNull();
+  });
+
+  it('says matched only on an approved, matched row', () => {
+    expect(vendorCheckNoteKey({ status: 'APPROVED', vendor_check: { state: 'MATCHED', registered_name: 'A' } })).toBe('verification.vendorMatched');
+  });
+
+  it('says the team will look at a pending mismatch, error or check in progress', () => {
+    expect(vendorCheckNoteKey({ status: 'PENDING', vendor_check: { state: 'MISMATCH', registered_name: 'A' } })).toBe('verification.vendorMismatch');
+    expect(vendorCheckNoteKey({ status: 'PENDING', vendor_check: { state: 'ERROR', registered_name: null } })).toBe('verification.vendorPending');
+    expect(vendorCheckNoteKey({ status: 'PENDING', vendor_check: { state: 'IN_PROGRESS', registered_name: null } })).toBe('verification.vendorPending');
+  });
+
+  it('goes quiet once an admin has decided', () => {
+    expect(vendorCheckNoteKey({ status: 'REJECTED', vendor_check: { state: 'MISMATCH', registered_name: 'A' } })).toBeNull();
+    expect(vendorCheckNoteKey({ status: 'APPROVED', vendor_check: { state: 'MISMATCH', registered_name: 'A' } })).toBeNull();
   });
 });

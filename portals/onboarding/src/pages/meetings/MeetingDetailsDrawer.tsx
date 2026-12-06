@@ -2,9 +2,11 @@ import { Box, Divider, Drawer, Link, Stack, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { InfoRow, StatusChip, type StatusColorMap } from '@duncit/ui';
-import { SurveyAnswers } from '../../components/survey-answers';
+import { onboardingKindLabel } from '../../utils/onboardingKinds';
 import { meetingStatusLabel } from './statusLabel';
-import type { OnboardingMeeting, SurveyKind } from './queries';
+import MeetingSourceChip from './MeetingSourceChip';
+import MeetingSurveyAnswers from './MeetingSurveyAnswers';
+import type { OnboardingMeeting } from './queries';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
 
 const STATUS_COLOR: StatusColorMap = {
@@ -13,7 +15,6 @@ const STATUS_COLOR: StatusColorMap = {
   DONE: 'success',
   CANCELLED: 'error',
 };
-const KIND_LABEL: Record<SurveyKind, string> = { VENUE: 'Venue', HOST: 'Host', ECOMM: 'E-Commerce Brand', CLUB_ADMIN: 'Club Admin' };
 const fmt = (iso?: string | null) => (iso ? formatDateTime(iso) : '—');
 
 interface Props {
@@ -57,7 +58,7 @@ export default function MeetingDetailsDrawer({ meeting, onClose, onEdit, onCance
                   color: "text.secondary",
                   fontWeight: 800
                 }}>
-                {KIND_LABEL[meeting.kind] ?? meeting.kind} meeting
+                {t('onboarding.meetings.kindMeeting', { vars: { kind: onboardingKindLabel(meeting.kind, t) } })}
               </Typography>
               <Typography variant="h6" component="h2" id="meeting-details-title" data-testid="meeting-details-title" sx={{
                 fontWeight: 900
@@ -68,7 +69,10 @@ export default function MeetingDetailsDrawer({ meeting, onClose, onEdit, onCance
             <DuncitIconButton size="small" onClick={onClose} aria-label={t('shell.common.close')}><CloseIcon /></DuncitIconButton>
           </Stack>
 
-          <StatusChip status={meeting.status} colorMap={STATUS_COLOR} label={meetingStatusLabel(meeting)} sx={{ alignSelf: 'flex-start', fontWeight: 800 }} />
+          <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
+            <StatusChip status={meeting.status} colorMap={STATUS_COLOR} label={meetingStatusLabel(meeting)} sx={{ alignSelf: 'flex-start', fontWeight: 800 }} />
+            <MeetingSourceChip meeting={meeting} />
+          </Stack>
 
           {catPath && <InfoRow label={t('onboarding.common.category')} value={catPath} />}
           <InfoRow label={t('onboarding.meetings.requestedFor')} value={fmt(meeting.requested_at)} />
@@ -92,7 +96,7 @@ export default function MeetingDetailsDrawer({ meeting, onClose, onEdit, onCance
           {meeting.status === 'CANCELLED' && meeting.cancel_reason && <InfoRow label={t('onboarding.meetings.cancelReason')} value={meeting.cancel_reason} />}
 
           <Divider />
-          {meeting.user_id && <SurveyAnswers userId={meeting.user_id} kind={meeting.kind} />}
+          <MeetingSurveyAnswers meeting={meeting} />
 
           {(showEdit || showCancel) && (
             <>

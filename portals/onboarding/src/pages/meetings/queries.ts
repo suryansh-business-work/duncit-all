@@ -1,8 +1,17 @@
 import { gql } from '@apollo/client';
+import type { OnboardingKind } from '../../utils/onboardingKinds';
+import type { SurveyAnswerItem } from '../../components/survey-answers/queries';
 
-export type SurveyKind = 'VENUE' | 'HOST' | 'ECOMM' | 'CLUB_ADMIN';
+export type SurveyKind = OnboardingKind;
 export type MeetingStatus = 'REQUESTED' | 'SCHEDULED' | 'DONE' | 'CANCELLED';
 export type MeetingApprovalStatus = 'NONE' | 'PENDING' | 'APPROVED' | 'DENIED';
+/** Where the request was raised: the in-app Earn gate, or an earnwith.duncit.com page. */
+export type MeetingSource = 'APP' | 'WEBSITE';
+
+/** A survey answer a website guest gave, snapshotted on the meeting — a guest has no user to read responses from. */
+export interface GuestSurveyAnswer extends SurveyAnswerItem {
+  qid: string;
+}
 
 export interface OnboardingMeeting {
   id: string;
@@ -27,6 +36,10 @@ export interface OnboardingMeeting {
   category_name?: string | null;
   sub_category_name?: string | null;
   reschedule_count?: number | null;
+  source?: MeetingSource | null;
+  /** A website booking with no Duncit account linked yet. */
+  is_guest?: boolean | null;
+  guest_survey_answers?: GuestSurveyAnswer[] | null;
 }
 
 export interface MeetingSlot {
@@ -61,6 +74,7 @@ export const HOLIDAY_TYPE_LABELS: Record<HolidayType, string> = {
 const FIELDS = `
   id request_no kind user_id user_name user_email requested_at scheduled_at meeting_link status cancel_reason cancelled_by_staff dismissed notes contact_name contact_phone approval_status feedback
   super_category_name category_name sub_category_name reschedule_count
+  source is_guest guest_survey_answers { qid label answer }
 `;
 
 export const ONBOARDING_MEETINGS = gql`

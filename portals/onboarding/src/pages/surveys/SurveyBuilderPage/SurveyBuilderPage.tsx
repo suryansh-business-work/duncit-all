@@ -23,7 +23,8 @@ import QuestionCard, { type DraftQuestion } from '../QuestionCard';
 import { emptyScope, type Scope } from '../ScopePicker';
 import { kindMetaByKind } from '../surveyKinds';
 import { useTranslation } from '@duncit/app-settings';
-import { KIND_LABELS, blankByType, initialKind } from './helpers';
+import { onboardingKindLabel } from '../../../utils/onboardingKinds';
+import { blankByType, initialKind } from './helpers';
 import SurveyMetaCard from './SurveyMetaCard';
 
 /** Create / edit a single onboarding survey scoped to a taxonomy slot. */
@@ -106,7 +107,7 @@ export default function SurveyBuilderPage() {
 
   const saving = creating || updating;
   const verb = isNew ? 'New' : 'Edit';
-  const heading = isDefaultMode ? `${verb} ${KIND_LABELS[kind]} default survey` : `${verb} survey`;
+  const heading = isDefaultMode ? `${verb} ${onboardingKindLabel(kind, t)} default survey` : `${verb} survey`;
   const subtitle = isDefaultMode
     ? 'The kind-level fallback survey, shown when no category-specific survey exists. No category needed.'
     : 'Scope a survey to a category slot. Leave categories empty for the kind-level default.';

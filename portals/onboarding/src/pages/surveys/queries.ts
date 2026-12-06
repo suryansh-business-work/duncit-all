@@ -1,7 +1,8 @@
 import { gql } from '@apollo/client';
+import type { OnboardingKind } from '../../utils/onboardingKinds';
 
 export type QuestionType = 'SECTION' | 'MCQ' | 'TEXT' | 'TEXTAREA';
-export type SurveyKind = 'VENUE' | 'HOST' | 'ECOMM' | 'CLUB_ADMIN';
+export type SurveyKind = OnboardingKind;
 
 export interface SurveyQuestion {
   qid: string;

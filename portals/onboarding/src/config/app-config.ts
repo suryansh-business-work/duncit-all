@@ -34,6 +34,7 @@ export const appConfig = {
         { label: 'Host Meetings', labelKey: 'shell.nav.hostMeetings', to: '/meetings/host', icon: 'people' },
         { label: 'E-Commerce Brand Meetings', labelKey: 'shell.nav.eCommerceBrandMeetings', to: '/meetings/ecomm', icon: 'inventory' },
         { label: 'Club Admin Meetings', labelKey: 'shell.nav.clubAdminMeetings', to: '/meetings/club_admin', icon: 'groups' },
+        { label: 'Freelancer Meetings', labelKey: 'shell.nav.freelancerMeetings', to: '/meetings/freelancer', icon: 'work' },
         { label: 'Meeting Availability', labelKey: 'shell.nav.meetingAvailability', to: '/meetings/availability', icon: 'settings' },
       ],
     },

@@ -1216,7 +1216,8 @@ const refused = await dictation.start(); // 'UNSUPPORTED' | 'PERMISSION' | null
 
 - `useDictation` measures the microphone through a Web Audio analyser every `DICTATION_TICK_MS` and keeps
   `DICTATION_BARS` levels (see `dictation` in `@duncit/utils`). `stop()` resolves to the words (or null),
-  and throws when `transcribe` throws, so the screen says why. `cancel()` throws the clip away. The
+  and throws when `transcribe` throws, so the screen says why. `cancel()` throws the clip away (`endDictation`
+  also uses it for Send with live words on screen, which sends `heard` at once instead of waiting). The
   microphone is released on unmount.
 - `DictationBar` announces "listening" / "reading" to screen readers; while reading, a spinner replaces
   the wave and the buttons wait. `heard` is written above the wave, at most three lines with the newest

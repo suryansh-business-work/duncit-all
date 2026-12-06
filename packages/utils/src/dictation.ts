@@ -64,6 +64,8 @@ export interface DictationVoice {
   stop: () => Promise<string | null>;
   /** Stop and throw the sound away. */
   cancel: () => Promise<void> | void;
+  /** The words heard so far, while it listens (empty when this device has no live engine). */
+  heard?: string;
 }
 
 /** What a chat box needs from a platform's recorder (useDictation on the web, useAskDuncitVoice on a phone). */
@@ -73,8 +75,6 @@ export interface DictationControls extends DictationVoice {
   levels: readonly number[];
   /** Start listening: resolves to why it could not, or null. */
   start: () => Promise<string | null>;
-  /** The words heard so far, while it listens (empty when this device has no live engine). */
-  heard?: string;
   /** How the words are made: live only, or live and then read again by the server. */
   mode?: DictationMode;
   /** Remembers a new choice on this device. */
@@ -93,24 +93,34 @@ export interface DictationBox {
 /** Dictated text goes after what is already typed. */
 export const appendHeard = (typed: string, heard: string): string => (typed ? `${typed} ${heard}` : heard);
 
+/** Emptied first: a box that cannot send right now puts the words back. */
+function sendNow(box: DictationBox, heard: string): void {
+  box.setText('');
+  box.send(appendHeard(box.typed, heard));
+}
+
 /**
  * Finish a dictation. Resolves to false when something should have been read
  * and nothing was heard, so the box can say so; a failure to read is thrown.
+ *
+ * Send with live words on screen sends those words at once and throws the
+ * sound away: nothing waits for the engine to wind down, or for the server to
+ * read the recording again, which could only change words already sent.
  */
 export async function endDictation(end: DictationEnd, voice: DictationVoice, box: DictationBox): Promise<boolean> {
   if (end === 'CANCEL') {
     await voice.cancel();
     return true;
   }
+  const live = voice.heard?.trim();
+  if (end === 'SEND' && live) {
+    sendNow(box, live);
+    await voice.cancel();
+    return true;
+  }
   const heard = await voice.stop();
   if (!heard) return false;
-  const text = appendHeard(box.typed, heard);
-  if (end === 'SEND') {
-    // Emptied first: a box that cannot send right now puts the words back.
-    box.setText('');
-    box.send(text);
-  } else {
-    box.setText(text);
-  }
+  if (end === 'SEND') sendNow(box, heard);
+  else box.setText(appendHeard(box.typed, heard));
   return true;
 }

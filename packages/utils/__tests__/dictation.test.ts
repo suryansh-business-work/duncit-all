@@ -90,6 +90,43 @@ describe('finishing', () => {
     expect(into.setText.mock.invocationCallOrder[0]).toBeLessThan(into.send.mock.invocationCallOrder[0]);
   });
 
+  it('send with live words on screen sends them at once and throws the sound away, reading nothing', async () => {
+    const into = box('Show my');
+    const voice = { stop: vi.fn(), cancel: vi.fn(), heard: ' kal ke pods ' };
+    expect(await endDictation('SEND', voice, into)).toBe(true);
+    expect(into.send).toHaveBeenCalledWith('Show my kal ke pods');
+    expect(into.setText).toHaveBeenCalledWith('');
+    expect(into.setText.mock.invocationCallOrder[0]).toBeLessThan(into.send.mock.invocationCallOrder[0]);
+    // Sent before the engine is let go, so nothing waits for it.
+    expect(into.send.mock.invocationCallOrder[0]).toBeLessThan(voice.cancel.mock.invocationCallOrder[0]);
+    expect(voice.stop).not.toHaveBeenCalled();
+  });
+
+  it('send with only blank live words still reads the recording', async () => {
+    const into = box();
+    const voice = { stop: vi.fn(async () => 'pods'), cancel: vi.fn(), heard: '   ' };
+    expect(await endDictation('SEND', voice, into)).toBe(true);
+    expect(voice.stop).toHaveBeenCalledTimes(1);
+    expect(voice.cancel).not.toHaveBeenCalled();
+    expect(into.send).toHaveBeenCalledWith('pods');
+  });
+
+  it('done still waits for the final words, live words or not', async () => {
+    const into = box();
+    const voice = { stop: vi.fn(async () => 'kal ke pods dikhao'), cancel: vi.fn(), heard: 'kal ke pods' };
+    expect(await endDictation('KEEP', voice, into)).toBe(true);
+    expect(voice.stop).toHaveBeenCalledTimes(1);
+    expect(into.setText).toHaveBeenCalledWith('kal ke pods dikhao');
+    expect(into.send).not.toHaveBeenCalled();
+  });
+
+  it('a failure to let go of the engine after sending is the caller’s to tell', async () => {
+    const into = box();
+    const voice = { stop: vi.fn(), cancel: vi.fn(async () => Promise.reject(new Error('busy'))), heard: 'pods' };
+    await expect(endDictation('SEND', voice, into)).rejects.toThrow('busy');
+    expect(into.send).toHaveBeenCalledWith('pods');
+  });
+
   it('nothing heard changes nothing and says so', async () => {
     const into = box('typed');
     expect(await endDictation('SEND', { stop: async () => null, cancel: vi.fn() }, into)).toBe(false);

@@ -8785,6 +8785,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "analytics.slice.onbDone": "Done",
   "analytics.slice.onbEcomm": "E-commerce brand",
   "analytics.slice.onbFeedbackSent": "Feedback sent",
+  "analytics.slice.onbFreelancer": "Freelancer",
   "analytics.slice.onbHost": "Host",
   "analytics.slice.onbHostAcknowledged": "Acknowledged",
   "analytics.slice.onbHostApproved": "Approved",

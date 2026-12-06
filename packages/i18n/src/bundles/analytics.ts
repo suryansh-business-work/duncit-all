@@ -3816,6 +3816,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
       onbHost: 'Host',
       onbEcomm: 'E-commerce brand',
       onbClubAdmin: 'Club admin',
+      onbFreelancer: 'Freelancer',
       onbNotDecided: 'Not decided',
       onbFeedbackSent: 'Feedback sent',
       onbApproved: 'Approved',

@@ -53,6 +53,7 @@ export const ONBOARDING_COPY: PageCopy = {
       HOST: 'analytics.slice.onbHost',
       ECOMM: 'analytics.slice.onbEcomm',
       CLUB_ADMIN: 'analytics.slice.onbClubAdmin',
+      FREELANCER: 'analytics.slice.onbFreelancer',
     },
     onb_approval_status: {
       NONE: 'analytics.slice.onbNotDecided',

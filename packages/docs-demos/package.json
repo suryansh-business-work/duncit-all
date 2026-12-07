@@ -60,6 +60,7 @@
     "@duncit/logs": "workspace:*",
     "@duncit/media-picker": "workspace:*",
     "@duncit/onboarding": "workspace:*",
+    "@duncit/onboarding-integrations": "workspace:*",
     "@duncit/pod-change-requests": "workspace:*",
     "@duncit/pod-details": "workspace:*",
     "@duncit/pod-form": "workspace:*",

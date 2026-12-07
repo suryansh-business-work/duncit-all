@@ -45,6 +45,7 @@ import { MEDIA_BUNDLE } from './bundles/media';
 import { AD_REQUEST_BUNDLE } from './bundles/ad-request';
 import { UI_BUNDLE } from './bundles/ui';
 import { VERIFICATION_BUNDLE } from './bundles/verification';
+import { ONBOARDING_INTEGRATIONS_BUNDLE } from './bundles/onboarding-integrations';
 import { WITHDRAW_BUNDLE } from './bundles/withdraw';
 import { AVAILABILITY_BUNDLE } from './bundles/availability';
 import { PUBLIC_PAGE_BUNDLE } from './bundles/public-page';
@@ -238,6 +239,7 @@ export {
   SIMULATOR_EDITOR_BUNDLE,
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
+  ONBOARDING_INTEGRATIONS_BUNDLE,
   WITHDRAW_BUNDLE,
   AVAILABILITY_BUNDLE,
   PUBLIC_PAGE_BUNDLE,
@@ -449,6 +451,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   adRequest: AD_REQUEST_BUNDLE,
   ui: UI_BUNDLE,
   verification: VERIFICATION_BUNDLE,
+  onboardingIntegrations: ONBOARDING_INTEGRATIONS_BUNDLE,
   withdraw: WITHDRAW_BUNDLE,
   availability: AVAILABILITY_BUNDLE,
   publicPage: PUBLIC_PAGE_BUNDLE,

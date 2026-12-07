@@ -126,7 +126,12 @@ const NO_E2E_SURFACE = new Map([
   ['@duncit/dashboard', 'library — the GridStack dashboard is rendered end-to-end by every portal home'],
   ['@duncit/dialogs-native', 'framework-free sheet sizing + keyboard contract, no DOM — consumed by the native app'],
   ['@duncit/docs-demos', 'library — the runnable package demos are rendered end-to-end by the tech portal'],
+  ['@duncit/earn-meeting', 'framework-free booking logic + hooks, no DOM of its own — driven end-to-end by the earnwith website and the onboarding portal booking pages'],
   ['@duncit/gig-jobs', 'library — the gig board, gig page and post form are rendered end-to-end by mWeb + partners-app'],
+  [
+    '@duncit/onboarding-integrations',
+    'library — the APIs & Integrations workspace and Integration Logs are rendered end-to-end by the onboarding and developers portals',
+  ],
   ['@duncit/pod-details', 'library — the pod detail view is rendered end-to-end by admin + partners-app'],
   ['@duncit/pod-product-picker', 'library — the Add a Product dialog is rendered end-to-end by mWeb Create a Pod'],
   ['@duncit/rich-text', 'library — the rich-text input is rendered end-to-end by the portal forms'],

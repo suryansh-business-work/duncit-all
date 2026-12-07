@@ -1,0 +1,98 @@
+---
+name: '@duncit/onboarding-integrations'
+summary: 'Onboarding APIs & Integrations for the portals: API docs with Test API, partner credentials, signed callback hooks, event channels, health checks and integration logs.'
+category: 'ui'
+zeroDeps: true
+frameworkFree: false
+coverageGate: true
+consumers:
+  - 'portals/onboarding'
+  - 'portals/developers'
+exports:
+  - 'OnboardingIntegrationsWorkspace'
+  - 'WORKSPACE_TABS'
+  - 'IntegrationLogsTable'
+  - 'CheckList'
+  - 'scopeLabel'
+  - 'eventLabel'
+  - 'kindLabel'
+  - 'logKindLabel'
+  - 'statusTone'
+  - 'prettyJson'
+  - 'LIMITS'
+  - 'MESSAGE_PLACEHOLDERS'
+  - 'makeApiClientSchema'
+  - 'API_CLIENT_DEFAULTS'
+  - 'makeCallbackHookSchema'
+  - 'hookValuesFrom'
+  - 'makeChannelMapSchema'
+  - 'channelValuesFrom'
+  - 'isJsonObject'
+  - 'paramsTemplate'
+  - 'useOnboardingIntegrationsTranslation'
+  - 'onboardingIntegrationsFallbackT'
+---
+
+## Why this exists
+
+The onboarding engine (types, surveys, dates and slots, applicant email codes, meeting booking,
+reschedule, cancel and status) serves the website, the OpenWA bot, partner APIs, the CRM and
+MCP from one place on the server. Two portals manage it:
+
+| Portal | Where | Tabs |
+| --- | --- | --- |
+| Onboarding | Settings › APIs & Integrations, and Integration Logs | every tab |
+| Developers | Onboarding API | every tab except **Event channels** — messaging applicants stays with the onboarding team |
+
+One package so the two screens never drift. The server enforces who may do what
+(`INTEGRATION_RW` for the API side, `ONBOARDING_RW` for channels); hiding a tab is only layout.
+
+## What each tab does
+
+| Tab | Reads / writes | Notes |
+| --- | --- | --- |
+| API & Test | `onboardingApiCatalogue`, `testOnboardingApi` | The catalogue is the server's own list of partner endpoints — internal admin operations are never in it. Only read endpoints are testable; the answer comes back masked. |
+| Integrations | `onboardingIntegrations`, `createOnboardingApiClient`, `updateOnboardingIntegration`, `rotateOnboardingApiKey`, `revokeOnboardingApiClient` | A partner key is shown **once** (create, rotate); the server keeps a hash. Rotate and revoke ask first. |
+| Callback hooks | `onboardingCallbackHooks`, `saveOnboardingCallbackHook`, `testOnboardingCallbackHook`, `deleteOnboardingCallbackHook`, `onboardingDeliveriesTable`, `retryOnboardingDelivery` | Each POST is HMAC-signed with an idempotency key; the signing secret is shown once. Failed deliveries retry with backoff, then go to a dead-letter state you can retry by hand. |
+| Event channels | `onboardingChannelSettings`, `saveOnboardingChannelSettings` | Email keeps its own templates. OpenWA is opt-in per event; where it replaces AiSensy, the AiSensy send stops so nobody gets two WhatsApp messages. The email code never goes on WhatsApp. |
+| Health & validation | `onboardingIntegrationHealth`, `validateOnboardingIntegration`, `runOnboardingSafeTests` | Safe tests call only read endpoints — nothing is booked, changed or emailed. |
+
+`IntegrationLogsTable` lists every API request, callback, WhatsApp message, email, meeting
+event and MCP call (`onboardingIntegrationLogsTable`), with a drawer for one row. Credentials,
+codes, tokens and contact details are masked **before** a row is stored.
+
+## Mounting it
+
+```tsx
+import { OnboardingIntegrationsWorkspace, IntegrationLogsTable } from '@duncit/onboarding-integrations';
+
+// Onboarding portal
+<OnboardingIntegrationsWorkspace title={t('onboardingIntegrations.title')} subtitle={t('onboardingIntegrations.subtitle')} />
+
+// Developers portal — same workspace, no applicant messaging
+<OnboardingIntegrationsWorkspace tabs={['api', 'integrations', 'hooks', 'health']} title={…} subtitle={…} />
+
+<IntegrationLogsTable tableId="onboarding-integration-logs" />
+```
+
+The selected tab lives in the URL (`?selectedtab=hooks`), and every panel sits behind its own
+`DuncitErrorBoundary`, so one failing panel never takes the page down.
+
+## Forms
+
+Each form keeps the `.form.tsx` / `.form.cy.tsx` / `.types.tsx` / `index.tsx` structure and
+checks the **same** rules the server applies, so a mistake shows on the field before anything
+is sent:
+
+| Form | Rules |
+| --- | --- |
+| API client | name 1–80 characters, at least one scope the server offers, a whole-number rate 1–600 a minute |
+| Callback hook | name 1–80, an `https://` address (`HTTPS_URL` from `@duncit/regex`; the server also refuses private addresses), at least one known event |
+| Event channels | an OpenWA number before any event uses it, a message (max 2000) for each event switched on |
+| Test API | one JSON object of parameters |
+
+## Copy
+
+All copy is `onboardingIntegrations.*` in `@duncit/i18n` (`ONBOARDING_INTEGRATIONS_BUNDLE`),
+layered over the host portal's bundle. A value the build has no copy for yet — a new event
+or scope from a newer server — shows as itself rather than as a raw key.

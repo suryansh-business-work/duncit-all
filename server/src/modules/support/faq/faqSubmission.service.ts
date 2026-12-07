@@ -6,6 +6,7 @@ import { settingsService } from '@modules/platform/settings/settings.service';
 import { getUrlConfigs } from '@config/url-configs';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { logs } from '@observability/log';
+import { announceFaqSubmission } from './faqSubmission.slack';
 import { email, filled, maxLen, minLen, obj, shape, str, summaryOf } from '@utils/zod-fields';
 
 // `loose`: keys beyond these ride through untouched, as they always have.
@@ -80,11 +81,12 @@ export const faqSubmissionService = {
       });
     }
     const payload = parsed.data;
-    await FaqSubmissionModel.create({
+    const doc = await FaqSubmissionModel.create({
       question: payload.question,
       email: payload.email || null,
       super_category_slug: payload.super_category_slug || null,
     });
+    announceFaqSubmission(doc);
     if (payload.email) {
       try {
         const branding = await settingsService.getBranding();

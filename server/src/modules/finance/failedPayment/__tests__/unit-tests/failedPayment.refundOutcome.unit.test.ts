@@ -143,6 +143,19 @@ describe('failRefund', () => {
     expect(alertStaff).toHaveBeenCalledWith(expect.objectContaining({ desk: 'FINANCE' }));
   });
 
+  it('hands the refused refund to the alert for the Finance Slack channel, linked to the case', async () => {
+    m(FailedPaymentCaseModel.findOneAndUpdate).mockResolvedValue({ ...(processedCase() as object), user_name: 'Asha' });
+    await failRefund(CASE_ID, 'Razorpay refund failed: balance', 'SERVER');
+    expect(m(alertStaff).mock.calls[0][0].refusedRefund).toEqual({
+      entityId: CASE_ID,
+      reference: 'PAY-1',
+      path: `/failed-payments/${CASE_ID}`,
+      amount: 499,
+      reason: 'Razorpay refund failed: balance',
+      name: 'Asha',
+    });
+  });
+
   it('does not alert again for a refund that is no longer pending', async () => {
     m(FailedPaymentCaseModel.findOneAndUpdate).mockResolvedValue(null);
     await failRefund(CASE_ID, 'late webhook', 'WEBHOOK');

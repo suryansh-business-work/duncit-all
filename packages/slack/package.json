@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Shared Slack message toolkit — Block Kit builders, message-input serializer and operation SDL. Zero runtime deps so UI, native and server can all consume it.",
+  "description": "Shared Slack message toolkit — Block Kit builders, message-input serializer and operation SDL. Zero runtime deps so UI, native and server can all consume it. The Slack alerts settings card (Support and Finance portals) is behind ./mui.",
   "main": "./src/index.ts",
   "module": "./src/index.ts",
   "react-native": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./mui": "./src/mui/index.ts"
   },
   "files": [
     "src"
@@ -21,9 +22,65 @@
     "test:coverage": "vitest run --coverage",
     "e2e": "node ../../scripts/e2e-no-surface.mjs @duncit/slack"
   },
+  "peerDependencies": {
+    "@apollo/client": ">=3",
+    "@duncit/app-settings": "workspace:*",
+    "@duncit/buttons": "workspace:*",
+    "@hookform/resolvers": ">=3",
+    "@mui/icons-material": ">=5",
+    "@mui/material": ">=5",
+    "react": ">=18",
+    "react-hook-form": ">=7",
+    "zod": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "@apollo/client": {
+      "optional": true
+    },
+    "@duncit/app-settings": {
+      "optional": true
+    },
+    "@duncit/buttons": {
+      "optional": true
+    },
+    "@hookform/resolvers": {
+      "optional": true
+    },
+    "@mui/icons-material": {
+      "optional": true
+    },
+    "@mui/material": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-hook-form": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@apollo/client": "4.3.8",
+    "@duncit/app-settings": "workspace:*",
+    "@duncit/buttons": "workspace:*",
+    "@hookform/resolvers": "^7.0.10",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
     "@vitest/coverage-v8": "^4.1.11",
+    "graphql": "^16.14.2",
+    "jsdom": "^30.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "zod": "^4.6.7"
   }
 }

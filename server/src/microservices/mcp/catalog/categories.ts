@@ -363,6 +363,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   waCampaignTypeDefs: 'communications',
   msg91TypeDefs: 'communications',
   slackTypeDefs: 'communications',
+  slackAlertTypeDefs: 'communications',
 
   marketingTypeDefs: 'marketing',
   crmAudienceTypeDefs: 'marketing',

@@ -231,7 +231,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'finance',
-    // Backout refunds, payroll runs and expense claims are paid from Finance.
+    // Backout refunds, payroll runs and expense claims are paid from Finance;
+    // Settings › Slack alerts picks where each money event is posted on Slack.
     new Set([
       'QUERY:backoutRefundRequest',
       'QUERY:backoutRefundRequests',
@@ -244,10 +245,13 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:hrPayrollRunsTable',
       'QUERY:hrPayrollSettings',
       'QUERY:rentalSettings',
+      'QUERY:slackAlertSettings',
       'MUTATION:processBackoutRefund',
       'MUTATION:returnHrPayrollRun',
+      'MUTATION:sendSlackAlertTest',
       'MUTATION:reviewEmployeeExpense',
       'MUTATION:updateRentalSettings',
+      'MUTATION:updateSlackAlertRoutes',
     ]),
   ],
   [
@@ -548,7 +552,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'support',
-    // Problem reports, bouncer calls and the mail automation Support works from.
+    // Problem reports, bouncer calls, the mail automation Support works from, and
+    // Slack alerts: which Slack channel each Support queue is posted to.
     new Set([
       'QUERY:bouncerCallbackRequest',
       'QUERY:bouncerCallbackRequests',
@@ -560,17 +565,18 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:mailAutomationPreview',
       'QUERY:mailAutomationThreads',
       'QUERY:reportProblemConfig',
-      'QUERY:reportProblemSlackSettings',
       'QUERY:reportedProblem',
       'QUERY:reportedProblemsTable',
+      'QUERY:slackAlertSettings',
       'MUTATION:acknowledgeBouncerSos',
       'MUTATION:closeBouncerCallback',
       'MUTATION:markBouncerCallbackContacted',
       'MUTATION:resolveBouncerSos',
       'MUTATION:setFeedbackReportStatus',
+      'MUTATION:sendSlackAlertTest',
       'MUTATION:updateMailAutomationRule',
       'MUTATION:updateReportProblemConfig',
-      'MUTATION:updateReportProblemSlack',
+      'MUTATION:updateSlackAlertRoutes',
     ]),
   ],
   [

@@ -54,6 +54,7 @@ import { podBookingClosed } from '@modules/pods/pod/pod.lifecycle';
 import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
 import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecycle.service';
 import type { ClubWaTrigger } from '@modules/clubs/clubWhatsapp/clubWa.constants';
+import { announceBackoutRefundDue } from '@modules/finance/finance/finance.slack';
 
 // Legacy display constant kept for schema compatibility (refund_threshold_pct).
 const REFUND_THRESHOLD_PCT = 80;
@@ -496,6 +497,8 @@ export async function markSpotFilled(pod: any, request: IBackoutRequest, replace
     // sweep told the same member their spot was filled all over again — free on
     // email, a second billed message on WhatsApp.
     if (member) await notifySpotFilled(pod, member, request);
+    // The refund is processed by hand in Finance > Backout refunds.
+    announceBackoutRefundDue(request, pod?.title);
   }
 }
 

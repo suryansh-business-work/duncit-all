@@ -11,6 +11,7 @@ import {
   type IWalletWithdrawal,
   type WithdrawalMethod,
 } from './wallet.model';
+import { announceWithdrawalRequested } from '@modules/finance/finance/finance.slack';
 import {
   getFinanceSettings,
   getMinWithdrawals,
@@ -516,6 +517,7 @@ export const walletService = {
       );
       return created;
     });
+    announceWithdrawalRequested(doc);
     return withdrawalPub(doc);
   },
 

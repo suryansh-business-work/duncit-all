@@ -1600,6 +1600,7 @@
         "server/src/modules/platform/appBuild/appBuild.apps.ts",
         "server/src/modules/platform/appBuild/appBuild.service.ts",
         "server/src/modules/platform/e2eRun/e2eRun.service.ts",
+        "server/src/modules/platform/slack/alerts/slackAlert.service.ts",
         "server/src/modules/platform/slack/slack.gateway.ts",
         "server/src/modules/platform/slack/slack.service.ts",
         "server/src/services/notify/staffAlert.ts"
@@ -1642,6 +1643,7 @@
             "type": "text"
           },
           "usedIn": [
+            "server/src/modules/platform/slack/alerts/slackAlert.service.ts",
             "server/src/modules/platform/slack/slack.service.ts",
             "server/src/services/notify/staffAlert.ts"
           ]
@@ -1656,6 +1658,7 @@
             "type": "text"
           },
           "usedIn": [
+            "server/src/modules/platform/slack/alerts/slackAlert.service.ts",
             "server/src/modules/platform/slack/slack.service.ts"
           ]
         },

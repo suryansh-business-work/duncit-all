@@ -7,7 +7,6 @@ import {
   makeProblemCategory,
   makeProblemConfig,
   makeProblemSlack,
-  makeSlackChannel,
   problemConfigErrorMock,
   problemConfigMock,
   problemSlackErrorMock,
@@ -206,153 +205,78 @@ describe('ReportProblemSettingsPage — the form the app shows', () => {
 });
 
 describe('ReportProblemSettingsPage — where it is announced', () => {
-  const channelField = () => screen.getByRole('combobox', { name: 'Channel' });
+  const channelField = () => screen.getByRole('combobox', { name: 'Slack channel' });
   const slackLoaded = () =>
     waitFor(() => expect(channelField()).toHaveTextContent('#support-alerts'));
 
-  it('shows the saved channel and lists the others, marking private ones', async () => {
+  it('shows only this queue on Slack, with its saved channel, and marks private channels', async () => {
     renderPage();
     await slackLoaded();
 
+    expect(screen.getByText('Reported Problems')).toBeInTheDocument();
+    // The other five queues live on Support › Slack alerts, not here.
+    expect(screen.queryByText('SOS Alerts')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('combobox', { name: 'Slack channel' })).toHaveLength(1);
     fireEvent.mouseDown(channelField());
     const listbox = await screen.findByRole('listbox');
-    expect(within(listbox).getByRole('option', { name: 'Use the default channel from Tech settings' })).toBeInTheDocument();
-    expect(within(listbox).getByRole('option', { name: '#support-alerts' })).toBeInTheDocument();
+    expect(within(listbox).getByRole('option', { name: 'Off (not posted)' })).toBeInTheDocument();
     expect(within(listbox).getByRole('option', { name: /#leadership/ })).toHaveTextContent('Private');
   });
 
-  it('saves the chosen channel with its name and the enabled switch', async () => {
+  it('saves the chosen channel for reported problems only', async () => {
     renderPage([
-      updateProblemSlackMock((variables) => {
-        const input = variables.input as Record<string, unknown>;
-        return input.enabled === true && input.channel_id === 'C0002' && input.channel_name === 'leadership';
-      }),
+      updateProblemSlackMock((variables) =>
+        JSON.stringify(variables) ===
+        JSON.stringify({ portal: 'SUPPORT', routes: [{ event: 'SUPPORT_REPORTED_PROBLEM', channel_id: 'C0LEADERS1' }] }),
+      ),
     ]);
     await slackLoaded();
     fireEvent.mouseDown(channelField());
     fireEvent.click(await screen.findByRole('option', { name: /#leadership/ }));
     fireEvent.click(saveSlack());
 
-    expect(await screen.findByText('Saved — new reports go to this channel from now on.')).toBeInTheDocument();
+    expect(await screen.findByText('Slack alerts saved.')).toBeInTheDocument();
   });
 
-  it('falls back to the default channel with an empty name', async () => {
+  it('turns the Slack post off with an empty channel', async () => {
     renderPage([
-      updateProblemSlackMock((variables) => {
-        const input = variables.input as Record<string, unknown>;
-        return input.channel_id === '' && input.channel_name === '';
-      }),
+      updateProblemSlackMock((variables) =>
+        JSON.stringify(variables) ===
+        JSON.stringify({ portal: 'SUPPORT', routes: [{ event: 'SUPPORT_REPORTED_PROBLEM', channel_id: '' }] }),
+      ),
     ]);
     await slackLoaded();
     fireEvent.mouseDown(channelField());
-    fireEvent.click(await screen.findByRole('option', { name: 'Use the default channel from Tech settings' }));
+    fireEvent.click(await screen.findByRole('option', { name: 'Off (not posted)' }));
     fireEvent.click(saveSlack());
 
-    expect(await screen.findByText('Saved — new reports go to this channel from now on.')).toBeInTheDocument();
+    expect(await screen.findByText('Slack alerts saved.')).toBeInTheDocument();
   });
 
-  it('disables the channel picker while announcing is switched off', async () => {
-    renderPage();
+  it("shows the server's reason when the save is refused, without claiming it saved", async () => {
+    renderPage([updateProblemSlackMock(() => true, 'Pick a channel the Duncit Slack bot can see.')]);
     await slackLoaded();
-    fireEvent.click(screen.getByRole('switch', { name: 'Announce new reports on Slack' }));
-
-    expect(channelField()).toHaveAttribute('aria-disabled', 'true');
-  });
-
-  it('keeps a saved channel the bot can no longer see, at the top of the list', async () => {
-    renderWithProviders(<ReportProblemSettingsPage />, {
-      mocks: [
-        problemConfigMock(),
-        problemSlackMock(
-          makeProblemSlack({ channel_id: 'C0999', channel_name: 'old-alerts', channels: [makeSlackChannel()] }),
-        ),
-      ],
-    });
-    await waitFor(() => expect(channelField()).toHaveTextContent('#old-alerts'));
-  });
-
-  it('names a saved channel by its id when no name was stored', async () => {
-    renderWithProviders(<ReportProblemSettingsPage />, {
-      mocks: [
-        problemConfigMock(),
-        problemSlackMock(makeProblemSlack({ channel_id: 'C0999', channel_name: '', channels: [] })),
-      ],
-    });
-    await waitFor(() => expect(channelField()).toHaveTextContent('#C0999'));
-  });
-
-  it('warns when Slack is not connected or cannot be reached', async () => {
-    renderWithProviders(<ReportProblemSettingsPage />, {
-      mocks: [
-        problemConfigMock(),
-        problemSlackMock(
-          makeProblemSlack({ slack_configured: false, error: 'invalid_auth', channels: [], channel_id: '' }),
-        ),
-      ],
-    });
-    expect(
-      await screen.findByText(/No Slack bot token is configured\. Connect Slack in the Tech portal/),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Slack could not be reached, so the channel list is empty\. invalid_auth/)).toBeInTheDocument();
-  });
-
-  it('warns when the bot is not a member of the chosen channel', async () => {
-    renderWithProviders(<ReportProblemSettingsPage />, {
-      mocks: [
-        problemConfigMock(),
-        problemSlackMock(
-          makeProblemSlack({
-            channel_id: 'C0003',
-            channel_name: 'ops',
-            channels: [makeSlackChannel({ id: 'C0003', name: 'ops', is_member: false })],
-          }),
-        ),
-      ],
-    });
-    expect(await screen.findByText(/The bot is not in this channel yet/)).toBeInTheDocument();
-  });
-
-  it("shows the server's reason when the routing save is refused", async () => {
-    renderPage([updateProblemSlackMock(() => true, 'Slack workspace is not linked')]);
-    await slackLoaded();
+    fireEvent.mouseDown(channelField());
+    fireEvent.click(await screen.findByRole('option', { name: /#leadership/ }));
     fireEvent.click(saveSlack());
 
-    expect(await screen.findByText('Slack workspace is not linked')).toBeInTheDocument();
-    expect(screen.queryByText('Saved — new reports go to this channel from now on.')).not.toBeInTheDocument();
+    expect(await screen.findByText('Pick a channel the Duncit Slack bot can see.')).toBeInTheDocument();
+    expect(screen.queryByText('Slack alerts saved.')).not.toBeInTheDocument();
   });
 
-  it('dismisses the saved notice when the agent clicks elsewhere', async () => {
-    renderPage([updateProblemSlackMock()]);
-    await slackLoaded();
-    fireEvent.click(saveSlack());
-    await screen.findByText('Saved — new reports go to this channel from now on.');
-    fireEvent.click(document.body);
-
-    await waitFor(() =>
-      expect(
-        screen.queryByText('Saved — new reports go to this channel from now on.'),
-      ).not.toBeInTheDocument(),
-    );
-  });
-
-  it("shows the server's reason when the routing cannot be read", async () => {
+  it("shows the server's reason when the Slack settings cannot be read", async () => {
     renderWithProviders(<ReportProblemSettingsPage />, {
       mocks: [problemConfigMock(), problemSlackErrorMock('Slack settings are unavailable')],
     });
     expect(await screen.findByText('Slack settings are unavailable')).toBeInTheDocument();
   });
 
-  it('closes the saved notice from its own button', async () => {
-    renderPage([updateProblemSlackMock()]);
-    await slackLoaded();
-    fireEvent.click(saveSlack());
-    const notice = await screen.findByText('Saved — new reports go to this channel from now on.');
-    fireEvent.click(within(notice.closest('[role="alert"]') as HTMLElement).getByRole('button', { name: /close/i }));
-
-    await waitFor(() =>
-      expect(
-        screen.queryByText('Saved — new reports go to this channel from now on.'),
-      ).not.toBeInTheDocument(),
-    );
+  it('keeps the form-fields card working when Slack is not connected', async () => {
+    renderWithProviders(<ReportProblemSettingsPage />, {
+      mocks: [problemConfigMock(), problemSlackMock(makeProblemSlack({ slack_configured: false, channels: [], routes: [] }))],
+    });
+    expect(await screen.findByText(/Slack is not connected yet/)).toBeInTheDocument();
+    await loaded();
+    expect(saveForm()).toBeEnabled();
   });
 });

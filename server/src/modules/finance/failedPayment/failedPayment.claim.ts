@@ -10,6 +10,7 @@ import { verifyInBackground } from './failedPayment.verify';
 import { recordPaymentEvent } from './paymentEvent.service';
 import { forPod } from './failedPayment.ticket';
 import type { SubmitClaimInput } from './failedPayment.validator';
+import { announcePaymentClaim } from '@modules/finance/finance/finance.slack';
 
 /**
  * "My payment was deducted but the booking was not completed."
@@ -141,5 +142,13 @@ export async function submitPaymentDeductionClaim(input: SubmitClaimInput, userI
     dedupeKey: `claim:${userId}:${input.client_request_id}`,
   });
   verifyInBackground(String(kase._id));
+  announcePaymentClaim({
+    caseId: String(kase._id),
+    ticketNo: ticket.ticket_no,
+    paymentId: payment.payment_id,
+    amount: payment.total,
+    name: payment.user_name,
+    evidence: input.evidence_type,
+  });
   return { case_id: String(kase._id), ticket_no: ticket.ticket_no, already_open: ticket.already_open };
 }

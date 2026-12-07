@@ -88,35 +88,37 @@ const FEEDBACK_TABLE_CONFIG: TableEntityConfig = {
  * outage that cost the reporter their report is the bug this whole order of
  * operations exists to prevent.
  */
-async function announce(
-  doc: IFeedbackReport,
-  report: {
-    category: string;
-    message: string;
-    who: string;
-    media_urls: string[];
-    blocks_json: string | null;
-    channel: string | null;
+async function announce(doc: IFeedbackReport) {
+  const { notifySlackAlert } = await import('@modules/platform/slack/alerts/slackAlert.notify');
+  const outcome = await notifySlackAlert({
+    event: 'SUPPORT_REPORTED_PROBLEM',
+    entityId: String(doc._id),
+    reference: doc.report_no,
+    path: `/reported-problems/${String(doc._id)}`,
+    summary: doc.message,
+    fields: [
+      { label: 'email.slackAlert.field.user', value: doc.user_name },
+      { label: 'email.slackAlert.field.email', value: doc.user_email },
+      { label: 'email.slackAlert.field.phone', value: doc.reporter_phone },
+      { label: 'email.slackAlert.field.category', value: doc.category },
+      { label: 'email.slackAlert.field.platform', value: [doc.platform, doc.app_version].filter(Boolean).join(' ') },
+      { label: 'email.slackAlert.field.source', value: doc.source_screen },
+    ],
+  });
+  // notifySlackAlert never throws; what it returns is written to the row.
+  if (!outcome.attempted) {
+    doc.slack_error = outcome.error ?? SLACK_OFF;
+    return;
   }
-) {
-  try {
-    const { slackService } = await import('@modules/platform/slack/slack.service');
-    const result = await slackService.announceFeedback({
-      ...report,
-      report_no: doc.report_no,
-      platform: doc.platform,
-    });
-    doc.slack_ts = result?.ts ?? null;
-    doc.slack_error = result?.skipped ?? null;
-  } catch (err) {
-    doc.slack_error = err instanceof Error ? err.message : 'Slack announcement failed';
-    logs.server.warn('feedback.service', 'submit', {
-      error: err,
-      msg: 'slack announcement failed; report still saved',
-      report_no: doc.report_no,
-    });
+  doc.slack_ts = outcome.ts ?? null;
+  doc.slack_error = outcome.error ?? null;
+  if (outcome.error) {
+    logs.server.warn('feedback.service', 'submit', { msg: 'slack announcement failed; report still saved', report_no: doc.report_no });
   }
 }
+
+/** The route row behind Reported Problems' Slack card (Support > Settings > Slack alerts). */
+const PROBLEM_EVENT = 'SUPPORT_REPORTED_PROBLEM' as const;
 
 export const feedbackService = {
   /**
@@ -179,18 +181,7 @@ export const feedbackService = {
     // Best effort from here. Anything that goes wrong is written to the row.
     // Switched off is not a failure, but it IS the answer to "why was this never
     // announced?", so Support reads it in the same place a failure is read.
-    if (settings.slack_enabled === false) {
-      doc.slack_error = SLACK_OFF;
-    } else {
-      await announce(doc, {
-        category,
-        message,
-        who: doc.user_email || doc.user_name || user.id,
-        media_urls: media,
-        blocks_json: input.blocks_json ?? null,
-        channel: settings.slack_channel_id || null,
-      });
-    }
+    await announce(doc);
     await doc.save();
 
     return toPub(doc);
@@ -292,43 +283,37 @@ export const feedbackService = {
    * cannot be reached answers with an empty list and the reason, so the page
    * still renders the switch and the channel already chosen.
    */
+  /**
+   * @deprecated Older Support builds read this card; the channel now lives on
+   * the shared Slack alert route (slackAlertSettings(portal: SUPPORT)), which is
+   * what this reads so both show the same choice. On = a channel is picked.
+   */
   async slackSettings() {
-    const doc = await this.configDoc();
-    const chosen = {
-      enabled: doc.slack_enabled !== false,
-      channel_id: doc.slack_channel_id ?? '',
-      channel_name: doc.slack_channel_name ?? '',
+    const { slackAlertService } = await import('@modules/platform/slack/alerts/slackAlert.service');
+    const settings = await slackAlertService.settings('SUPPORT');
+    const route = settings.routes.find((r) => r.event === PROBLEM_EVENT);
+    return {
+      enabled: !!route?.channel_id,
+      channel_id: route?.channel_id ?? '',
+      channel_name: route?.channel_name ?? '',
+      slack_configured: settings.slack_configured,
+      channels: settings.channels,
+      error: settings.error,
     };
-    const { slackService } = await import('@modules/platform/slack/slack.service');
-    if (!(await slackService.configured())) {
-      return { ...chosen, slack_configured: false, channels: [], error: '' };
-    }
-    try {
-      const channels = await slackService.channels();
-      return { ...chosen, slack_configured: true, channels, error: '' };
-    } catch (err) {
-      return {
-        ...chosen,
-        slack_configured: true,
-        channels: [],
-        error: err instanceof Error ? err.message : String(err),
-      };
-    }
   },
 
-  async updateSlack(input: {
-    enabled?: boolean | null;
-    channel_id?: string | null;
-    channel_name?: string | null;
-  }) {
-    const set: Record<string, unknown> = {};
-    if (typeof input?.enabled === 'boolean') set.slack_enabled = input.enabled;
-    if (typeof input?.channel_id === 'string') set.slack_channel_id = clean(input.channel_id);
-    if (typeof input?.channel_name === 'string') set.slack_channel_name = clean(input.channel_name);
-    await ReportProblemConfigModel.findOneAndUpdate(
-      { singleton_key: 'report_problem' },
-      { $set: set, $setOnInsert: { categories: DEFAULT_CATEGORIES } },
-      { new: true, upsert: true, setDefaultsOnInsert: true }
+  /** @deprecated Writes the shared route; switching off clears its channel. */
+  async updateSlack(
+    input: { enabled?: boolean | null; channel_id?: string | null; channel_name?: string | null },
+    actorId: string | null = null
+  ) {
+    const current = await this.slackSettings();
+    const channel = typeof input?.channel_id === 'string' ? clean(input.channel_id) : current.channel_id;
+    const { slackAlertService } = await import('@modules/platform/slack/alerts/slackAlert.service');
+    await slackAlertService.update(
+      'SUPPORT',
+      [{ event: PROBLEM_EVENT, channel_id: input?.enabled === false ? '' : channel }],
+      actorId
     );
     return this.slackSettings();
   },

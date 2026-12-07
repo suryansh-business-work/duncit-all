@@ -157,6 +157,14 @@ export async function issueRefund(target: Refundable, req: RefundRequest): Promi
           `Gateway said: ${target.refund.error}`,
           'Retry it from the order in the Finance console.',
         ],
+        refusedRefund: {
+          entityId: String(payment._id),
+          reference: req.receipt,
+          path: `/payment-logs/${String(payment._id)}`,
+          amount: target.refund.amount,
+          reason: target.refund.error,
+          name: payment.user_name,
+        },
       });
     }
   }

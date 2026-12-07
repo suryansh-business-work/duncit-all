@@ -1,8 +1,11 @@
 import { Stack } from '@mui/material';
 import { PageHeader } from '@duncit/ui';
 import { useTranslation } from '@duncit/shell';
+import { SlackAlertRouteCard } from '@duncit/slack/mui';
 import FormFieldsCard from './FormFieldsCard';
-import SlackRoutingCard from './SlackRoutingCard';
+
+/** This page's own event; the other five are on Support › Slack alerts. */
+const EVENTS = ['SUPPORT_REPORTED_PROBLEM'] as const;
 
 /** Everything Support decides about Report a Problem: what the app asks, and
  * who gets told when someone answers. */
@@ -15,7 +18,7 @@ export default function ReportProblemSettingsPage() {
         subtitle={t('support.problemSettings.subtitle')}
       />
       <FormFieldsCard />
-      <SlackRoutingCard />
+      <SlackAlertRouteCard portal="SUPPORT" events={EVENTS} />
     </Stack>
   );
 }

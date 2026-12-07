@@ -29,5 +29,6 @@ export { default as PodExpensePage } from './pod-expense-page';
 export { default as EmployeeExpensePage } from './employee-expense-page';
 export { default as ExpenseDashboardPage } from './expense-dashboard-page';
 export { default as ExpenseSettingsPage } from './expense-settings-page';
+export { default as SlackAlertsPage } from './slack-alerts-page';
 export { default as PayoutCyclesPage } from './PayoutCyclesPage';
 export { default as StartupDashboardPage } from './startup-dashboard';

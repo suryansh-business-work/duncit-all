@@ -138,7 +138,7 @@ export const feedbackTypeDefs = /* GraphQL */ `
     "The Report a Problem form config. Readable by any signed-in user — the app renders from it."
     reportProblemConfig: ReportProblemConfig!
     "Support portal: where reports are announced on Slack, and the channels to choose from."
-    reportProblemSlackSettings: ReportProblemSlackSettings!
+    reportProblemSlackSettings: ReportProblemSlackSettings! @deprecated(reason: "Use slackAlertSettings(portal: SUPPORT); event SUPPORT_REPORTED_PROBLEM.")
   }
 
   extend type Mutation {
@@ -147,6 +147,6 @@ export const feedbackTypeDefs = /* GraphQL */ `
     "Support portal: edit the chips and prompt the app renders."
     updateReportProblemConfig(input: UpdateReportProblemConfigInput!): ReportProblemConfig!
     "Support portal: choose whether reports are announced on Slack, and where."
-    updateReportProblemSlack(input: UpdateReportProblemSlackInput!): ReportProblemSlackSettings!
+    updateReportProblemSlack(input: UpdateReportProblemSlackInput!): ReportProblemSlackSettings! @deprecated(reason: "Use updateSlackAlertRoutes(portal: SUPPORT).")
   }
 `;

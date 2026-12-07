@@ -108,6 +108,7 @@ import { POD_FORM_BUNDLE } from './bundles/pod-form';
 import { CLUB_FORM_BUNDLE } from './bundles/club-form';
 import { POD_DETAILS_BUNDLE } from './bundles/pod-details';
 import { SUPPORT_BUNDLE } from './bundles/support';
+import { SLACK_ALERTS_BUNDLE } from './bundles/slack-alerts';
 import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
 import { SPEECH_BUNDLE } from './bundles/speech';
@@ -222,6 +223,7 @@ export {
   CLUB_FORM_BUNDLE,
   POD_DETAILS_BUNDLE,
   SUPPORT_BUNDLE,
+  SLACK_ALERTS_BUNDLE,
   TABS_BUNDLE,
   TECH_BUNDLE,
   SPEECH_BUNDLE,
@@ -509,6 +511,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   clubForm: CLUB_FORM_BUNDLE,
   podDetailsPanel: POD_DETAILS_BUNDLE,
   support: SUPPORT_BUNDLE,
+  slackAlerts: SLACK_ALERTS_BUNDLE,
   tabs: TABS_BUNDLE,
   tech: TECH_BUNDLE,
   techMobile: TECH_MOBILE_BUNDLE,

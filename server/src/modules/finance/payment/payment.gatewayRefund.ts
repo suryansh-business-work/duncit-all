@@ -35,6 +35,7 @@ import {
   type GatewayRefundStatus,
   type IPaymentGatewayRefund,
 } from './payment.gatewayRefund.model';
+import { announceRefundStuck } from '@modules/finance/finance/finance.slack';
 
 /** Sends before a refund is left to Finance (RECONCILIATION_REQUIRED). */
 export const GATEWAY_REFUND_MAX_ATTEMPTS = 5;
@@ -231,6 +232,8 @@ async function failSend(record: IPaymentGatewayRefund, error: unknown) {
     await mirrorOnPayment(failed);
     await recordStep(failed, 'SERVER');
     await followOnBooking(failed);
+    // Rentals tell Finance through their own desk alert (followOnBooking), so they are not posted twice.
+    if (failed.status === 'RECONCILIATION_REQUIRED' && failed.source !== 'RENTAL') announceRefundStuck(failed);
   }
   return failed;
 }

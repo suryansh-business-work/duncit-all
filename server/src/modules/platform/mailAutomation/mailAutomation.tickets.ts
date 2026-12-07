@@ -2,6 +2,7 @@ import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
 import { TicketModel } from '@modules/support/ticket/ticket.model';
 import { ticketNo } from '@microservices/chat/support/unifiedTickets.service';
+import { announceTicket } from '@modules/support/ticket/ticket.slack';
 import { GrievanceTicketModel } from '@modules/content/grievance/grievanceTicket.model';
 import {
   FeedbackReportModel,
@@ -101,6 +102,7 @@ async function openSupportTicket(input: InboundEmail): Promise<OpenedTicket> {
       },
     ],
   });
+  announceTicket(ticket);
   const id = ticket._id as Types.ObjectId;
   return { ticket_id: id, ticket_no: ticketNo('ST', id) };
 }

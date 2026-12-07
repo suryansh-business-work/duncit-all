@@ -3,18 +3,16 @@ import type {
   FeedbackReport,
   ReportProblemCategory,
   ReportProblemConfig,
-  ReportProblemSlackSettings,
-  SlackChannel,
 } from '@duncit/gql-types';
 import {
   REPORT_PROBLEM_CONFIG,
-  REPORT_PROBLEM_SLACK,
   REPORTED_PROBLEM,
   REPORTED_PROBLEMS_TABLE,
   SET_REPORT_STATUS,
   UPDATE_REPORT_PROBLEM_CONFIG,
-  UPDATE_REPORT_PROBLEM_SLACK,
 } from '../../src/graphql/reported-problems';
+import type { SlackAlertChannel, SlackAlertRoute, SlackAlertSettings } from '@duncit/slack';
+import { SLACK_ALERT_SETTINGS, UPDATE_SLACK_ALERT_ROUTES } from '@duncit/slack/mui';
 
 /**
  * Reported-problem mocks: the report rows and detail, the app's Report a
@@ -153,57 +151,57 @@ export const updateProblemConfigMock = (
       : { errors: [{ message: fail }] },
 });
 
-/* ---- Slack routing ---- */
+/* ---- Slack alerts (this page shows only SUPPORT_REPORTED_PROBLEM) ---- */
 
-export type SlackChannelMock = Pick<SlackChannel, 'id' | 'name' | 'is_private' | 'is_member'> & {
-  __typename: 'SlackChannel';
-};
+export type SlackChannelMock = SlackAlertChannel & { __typename: 'SlackChannel' };
 
 export const makeSlackChannel = (over: Partial<SlackChannelMock> = {}): SlackChannelMock => ({
   __typename: 'SlackChannel',
-  id: 'C0001',
+  id: 'C0SUPPORT1',
   name: 'support-alerts',
   is_private: false,
   is_member: true,
   ...over,
 });
 
-export type ProblemSlackMock = Pick<
-  ReportProblemSlackSettings,
-  'slack_configured' | 'enabled' | 'channel_id' | 'channel_name' | 'error'
-> & {
-  __typename: 'ReportProblemSlackSettings';
+export type ProblemSlackMock = Omit<SlackAlertSettings, 'channels' | 'routes'> & {
+  __typename: 'SlackAlertSettings';
   channels: SlackChannelMock[];
+  routes: Array<SlackAlertRoute & { __typename: 'SlackAlertRoute' }>;
 };
 
 export const makeProblemSlack = (over: Partial<ProblemSlackMock> = {}): ProblemSlackMock => ({
-  __typename: 'ReportProblemSlackSettings',
+  __typename: 'SlackAlertSettings',
+  portal: 'SUPPORT',
   slack_configured: true,
-  enabled: true,
-  channel_id: 'C0001',
-  channel_name: 'support-alerts',
   error: '',
-  channels: [
-    makeSlackChannel(),
-    makeSlackChannel({ id: 'C0002', name: 'leadership', is_private: true }),
+  channels: [makeSlackChannel(), makeSlackChannel({ id: 'C0LEADERS1', name: 'leadership', is_private: true })],
+  routes: [
+    {
+      __typename: 'SlackAlertRoute',
+      event: 'SUPPORT_REPORTED_PROBLEM',
+      channel_id: 'C0SUPPORT1',
+      channel_name: 'support-alerts',
+      updated_at: null,
+    },
   ],
   ...over,
 });
 
 export const problemSlackMock = (settings: ProblemSlackMock = makeProblemSlack()): MockedResponse => ({
-  request: { query: REPORT_PROBLEM_SLACK },
+  request: { query: SLACK_ALERT_SETTINGS, variables: { portal: 'SUPPORT' } },
   maxUsageCount: Number.POSITIVE_INFINITY,
-  result: { data: { reportProblemSlackSettings: settings } },
+  result: { data: { slackAlertSettings: settings } },
 });
 
 export const updateProblemSlackMock = (
   matches: Matches = () => true,
   fail?: string,
 ): MockedResponse => ({
-  request: { query: UPDATE_REPORT_PROBLEM_SLACK, variables: matches },
+  request: { query: UPDATE_SLACK_ALERT_ROUTES, variables: matches },
   result:
     fail === undefined
-      ? { data: { updateReportProblemSlack: makeProblemSlack() } }
+      ? { data: { updateSlackAlertRoutes: makeProblemSlack() } }
       : { errors: [{ message: fail }] },
 });
 
@@ -214,7 +212,7 @@ export const problemConfigErrorMock = (message: string): MockedResponse => ({
 });
 
 export const problemSlackErrorMock = (message: string): MockedResponse => ({
-  request: { query: REPORT_PROBLEM_SLACK },
+  request: { query: SLACK_ALERT_SETTINGS, variables: { portal: 'SUPPORT' } },
   maxUsageCount: Number.POSITIVE_INFINITY,
   result: { errors: [{ message }] },
 });

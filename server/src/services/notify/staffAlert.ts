@@ -2,6 +2,8 @@ import { logs } from '@observability/log';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { UserModel } from '@modules/access/user/user.model';
 import { slackService } from '@modules/platform/slack/slack.service';
+import { routeFor } from '@modules/platform/slack/alerts/slackAlert.notify';
+import { announceRefundRefused } from '@modules/finance/finance/finance.slack';
 import { sendEmail } from '@services/email/email.service';
 
 /**
@@ -29,6 +31,22 @@ export interface StaffAlert {
   title: string;
   /** The facts a manager needs to act, one per line. */
   lines: readonly string[];
+  /**
+   * A refund the gateway refused. When Finance has picked a channel for that
+   * alert (Finance > Settings > Slack alerts) it goes there as the full post with
+   * a link; otherwise it goes to the desk channel exactly as before.
+   */
+  refusedRefund?: RefusedRefund;
+}
+
+export interface RefusedRefund {
+  entityId: string;
+  reference: string;
+  /** The Finance page it is retried from. */
+  path: string;
+  amount: number;
+  reason: string;
+  name?: string | null;
 }
 
 async function mailManagers(alert: StaffAlert): Promise<void> {
@@ -59,6 +77,10 @@ async function mailManagers(alert: StaffAlert): Promise<void> {
 
 async function postToDesk(alert: StaffAlert): Promise<void> {
   if (!(await slackService.configured())) return;
+  if (alert.refusedRefund && (await routeFor('FINANCE_REFUND_REFUSED'))) {
+    announceRefundRefused(alert.refusedRefund);
+    return;
+  }
   const channel =
     (await getRuntimeEnvValue(DESKS[alert.desk].channelKey)) || (await getRuntimeEnvValue('SLACK_DEFAULT_CHANNEL'));
   if (!channel) return;

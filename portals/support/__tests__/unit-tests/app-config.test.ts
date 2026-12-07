@@ -19,7 +19,7 @@ describe('Duncit Support app config', () => {
     expect(appConfig.requiredRoles).toEqual(['SUPPORT_MANAGER', 'SUPPORT_USER']);
   });
 
-  it('exposes the support sections in order, groups last-but-one', () => {
+  it('exposes the support sections in order, then where they are posted on Slack', () => {
     // A group header carries no `to` — fall back to its label so the shape of
     // the whole sidebar is readable in one line.
     const targets = appConfig.nav.map((n) => n.to ?? n.label);
@@ -33,6 +33,7 @@ describe('Duncit Support app config', () => {
       'Learnings',
       '/mail-automation',
       'Reported Problems',
+      '/slack-alerts',
     ]);
     expect(appConfig.nav.find((n) => n.to === '/')?.label).toBe('Dashboard');
   });

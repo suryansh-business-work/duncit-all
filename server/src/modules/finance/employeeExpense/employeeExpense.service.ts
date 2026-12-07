@@ -31,6 +31,7 @@ import {
   type TableEntityConfig,
   type TableQueryInput,
 } from '@utils/table-query';
+import { announceExpenseClaim } from '@modules/finance/finance/finance.slack';
 
 /** `DUN-EXP-4F2A19` — the id shape the rest of the product already uses. */
 const claimId = () => `DUN-EXP-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
@@ -300,7 +301,9 @@ export const employeeExpenseService = {
       ...normalizeFields(input),
       status: 'PENDING',
     });
-    return publishOne(doc._id);
+    const claim = await publishOne(doc._id);
+    announceExpenseClaim(claim);
+    return claim;
   },
 
   async update(id: string, employeeId: string, input: unknown) {

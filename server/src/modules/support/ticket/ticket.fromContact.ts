@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
 import { TicketModel } from './ticket.model';
+import { announceTicket } from './ticket.slack';
 
 /**
  * Turn a message from the website's contact form into a support ticket.
@@ -60,6 +61,8 @@ export async function ticketFromContact(input: {
       },
     ],
   });
+
+  announceTicket(ticket);
 
   // Returned so the submission can record WHICH ticket it became. A message
   // that never reached the queue is then a null column rather than a log line.

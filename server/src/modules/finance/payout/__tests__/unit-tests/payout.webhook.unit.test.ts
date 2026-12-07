@@ -1,6 +1,14 @@
 const settle = jest.fn();
 const secrets = jest.fn();
 const applyValidation = jest.fn();
+const announcePayoutReversed = jest.fn();
+
+// Slack hooks: the webhook must only announce a reversal of money already PAID.
+jest.mock("@modules/finance/finance/finance.slack", () => ({
+  announcePayoutReversed: (...a: unknown[]) => announcePayoutReversed(...a),
+  announceTransferFailed: jest.fn(),
+  announceWithdrawalFailed: jest.fn(),
+}));
 
 jest.mock('@modules/access/verification/verification.bank', () => ({
   applyValidation: (...a: unknown[]) => applyValidation(...a),
@@ -21,6 +29,8 @@ import request from 'supertest';
 import { subjectOfReference } from '../../payout.settle';
 import { buildPayoutWebhookRouter, payoutEventOf } from '../../payout.webhook';
 import { verifyPayoutWebhookSignature } from '../../razorpayX.gateway';
+import { WalletWithdrawalModel } from '@modules/finance/wallet/wallet.model';
+import { SendMoneyTransferModel } from '../../payout.model';
 
 const SECRET = 'whsec_test_secret';
 const sign = (raw: string, secret = SECRET) => crypto.createHmac('sha256', secret).update(raw).digest('hex');
@@ -202,5 +212,69 @@ describe('POST /webhooks/razorpay-payouts', () => {
     settle.mockRejectedValue(new Error('database down'));
     const res = await post(processed, { eventId: 'evt_2' });
     expect(res.status).toBe(500);
+  });
+});
+
+describe('POST /webhooks/razorpay-payouts — a failure for a payout already settled', () => {
+  const failed = (reference: string, extra: Record<string, unknown> = {}) =>
+    payoutEvent('payout.reversed', { id: 'pout_9', reference_id: reference, status: 'reversed', failure_reason: 'Beneficiary bank reversed', ...extra });
+  const found = (row: unknown) => ({ select: () => ({ lean: async () => row }) }) as never;
+
+  beforeEach(() => {
+    settle.mockResolvedValue('IGNORED');
+    announcePayoutReversed.mockReset();
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it('announces a reversal of a withdrawal we had marked PAID', async () => {
+    const findOne = jest.spyOn(WalletWithdrawalModel, 'findOne').mockReturnValue(found({ status: 'PAID', amount: 500, beneficiary_name: 'Asha' }));
+    const res = await post(failed('wd_r1'), { eventId: 'evt_r1' });
+    expect(res.body).toEqual({ ok: true, applied: false });
+    expect(findOne).toHaveBeenCalledWith({ withdrawal_id: 'wd_r1' });
+    expect(announcePayoutReversed).toHaveBeenCalledWith('WITHDRAWAL', 'wd_r1', 'Beneficiary bank reversed', 'Asha', 500);
+  });
+
+  it('stays quiet for a duplicate failure of a withdrawal that already FAILED, or one not found', async () => {
+    jest.spyOn(WalletWithdrawalModel, 'findOne').mockReturnValueOnce(found({ status: 'FAILED', amount: 1, beneficiary_name: 'x' })).mockReturnValueOnce(found(null));
+    await post(failed('wd_r2'), { eventId: 'evt_r2' });
+    await post(failed('wd_r3'), { eventId: 'evt_r3' });
+    expect(announcePayoutReversed).not.toHaveBeenCalled();
+  });
+
+  it('announces a reversal of a PAID send-money transfer', async () => {
+    jest.spyOn(SendMoneyTransferModel, 'findOne').mockReturnValue(found({ payout: { status: 'PAID' }, amount: 75, recipient_name: 'Vendor' }));
+    await post(failed('sm_r1'), { eventId: 'evt_r4' });
+    expect(announcePayoutReversed).toHaveBeenCalledWith('SEND_MONEY', 'sm_r1', 'Beneficiary bank reversed', 'Vendor', 75);
+  });
+
+  it('stays quiet for a send-money transfer whose payout is not PAID or has no payout block', async () => {
+    jest.spyOn(SendMoneyTransferModel, 'findOne').mockReturnValueOnce(found({ payout: { status: 'FAILED' } })).mockReturnValueOnce(found({}));
+    await post(failed('sm_r2'), { eventId: 'evt_r5' });
+    await post(failed('sm_r3'), { eventId: 'evt_r6' });
+    expect(announcePayoutReversed).not.toHaveBeenCalled();
+  });
+
+  it('leaves payroll lines to the payroll notices', async () => {
+    const w = jest.spyOn(WalletWithdrawalModel, 'findOne');
+    const s = jest.spyOn(SendMoneyTransferModel, 'findOne');
+    await post(failed('pr_r1'), { eventId: 'evt_r7' });
+    expect(w).not.toHaveBeenCalled();
+    expect(s).not.toHaveBeenCalled();
+    expect(announcePayoutReversed).not.toHaveBeenCalled();
+  });
+
+  it('still answers 200 when the record lookup fails', async () => {
+    jest.spyOn(WalletWithdrawalModel, 'findOne').mockImplementation(() => {
+      throw new Error('db down');
+    });
+    const res = await post(failed('wd_r4'), { eventId: 'evt_r8' });
+    expect(res.status).toBe(200);
+    expect(announcePayoutReversed).not.toHaveBeenCalled();
+  });
+
+  it('does not look anything up for a PAID event that was ignored', async () => {
+    const w = jest.spyOn(WalletWithdrawalModel, 'findOne');
+    await post(payoutEvent('payout.processed', { id: 'pout_1', reference_id: 'wd_a', status: 'processed' }), { eventId: 'evt_r9' });
+    expect(w).not.toHaveBeenCalled();
   });
 });

@@ -13305,6 +13305,17 @@ export type CreateRoleInput = {
   name: Scalars['String']['input'];
 };
 
+export type CreateSlackChannelInput = {
+  /** Private channels are visible only to people invited. */
+  is_private?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Lowercase letters, numbers, hyphens and underscores, up to 80 characters. */
+  name: Scalars['String']['input'];
+  /** Up to 250 characters. */
+  purpose?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 250 characters. */
+  topic?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type CreateSlotTemplateInput = {
   category?: InputMaybe<Scalars['String']['input']>;
   config: SlotTemplateConfigInput;
@@ -24089,6 +24100,13 @@ export type InventoryVisibility =
   | 'INTERNAL'
   | 'PUBLIC';
 
+export type InviteToSlackChannelInput = {
+  /** Work emails; each must belong to someone in the workspace (needs users:read.email). */
+  emails?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Slack member ids (U0123ABCD). */
+  user_ids?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
 export type InvoiceTemplates = {
   __typename?: 'InvoiceTemplates';
   host: PartyInvoiceTemplate;
@@ -27963,6 +27981,8 @@ export type Mutation = {
   archiveInventoryProduct: InventoryProduct;
   /** Hide a look from the catalogue (or bring it back). The pinned live look cannot be archived. */
   archiveOccasionTheme: OccasionTheme;
+  /** Archive a channel. Alerts routed to it stop arriving until another channel is picked. */
+  archiveSlackChannel: Scalars['Boolean']['output'];
   archiveWebsiteCampaign: WebsiteCampaign;
   archiveWebsiteOccasion: WebsiteOccasion;
   /**
@@ -28483,6 +28503,8 @@ export type Mutation = {
   createSimulatorSession: SimulatorSession;
   /** Starts a video from one or more recordings. */
   createSimulatorVideoProject: SimulatorProject;
+  /** Create a Slack channel (needs channels:manage, or groups:write for private). The bot is in it. */
+  createSlackChannel: SlackChannel;
   createSlotTemplate: SlotTemplate;
   /** Add an auto-reply rule. Refused with BAD_USER_INPUT for a keyword that is a stop or start keyword, or an account that cannot message. */
   createSocialAutoReplyRule: SocialAutoReplyRule;
@@ -28779,6 +28801,8 @@ export type Mutation = {
   deleteScheduledSocialPost: Scalars['Boolean']['output'];
   deleteShortLink: Scalars['Boolean']['output'];
   deleteSimulatorRecording: Scalars['Boolean']['output'];
+  /** Delete a message the bot posted. */
+  deleteSlackMessage: Scalars['Boolean']['output'];
   deleteSlotTemplate: Scalars['Boolean']['output'];
   /** Delete a rule. The replies it already made stay in Activity. */
   deleteSocialAutoReplyRule: Scalars['Boolean']['output'];
@@ -29211,6 +29235,8 @@ export type Mutation = {
    * by the message log's unique slot.
    */
   inviteContacts: ContactInviteResult;
+  /** Add people to a channel by member id or work email. */
+  inviteToSlackChannel: SlackChannel;
   /**
    * Mint a CI credential for the caller, to paste into the GitHub repo secret.
    * Grants nothing the caller does not already hold — it re-signs their own
@@ -29708,6 +29734,8 @@ export type Mutation = {
   /** Take the lead out of the sequence; what was sent stays on record. */
   removeEnrollment: Scalars['Boolean']['output'];
   removeExpenseRefund: Expense;
+  /** Remove one person from a channel. */
+  removeFromSlackChannel: Scalars['Boolean']['output'];
   /** Takes one person's or link's access away. Never the owner's. */
   removeGoogleDrivePermission: Scalars['Boolean']['output'];
   /** Withdraw a pay revision that has not started yet. */
@@ -29739,6 +29767,8 @@ export type Mutation = {
   /** Rename in place. Purging the CDN copy costs a purge credit, so it is opt-in. */
   renameMediaFile: MediaItem;
   renameMyRegion: Region;
+  /** Rename a channel the bot is in. */
+  renameSlackChannel: SlackChannel;
   /** Queues a render of the saved timeline. Asked twice it is the same job. */
   renderSimulatorVideo: SimulatorRender;
   /** Hand a reviewed report back to the employee to correct; the review is cleared. */
@@ -30424,6 +30454,8 @@ export type Mutation = {
   sendReelMessage: ReelProject;
   /** Finance managers: send a rental refund that is waiting for review through Razorpay (never marks anything paid). note: why, at least 10 characters. */
   sendRentalRefund: RentalBookingDetail;
+  /** Post a sample alert for one event to its saved channel, to check where and how it lands. */
+  sendSlackAlertTest: SlackSendResult;
   /** Post a message to a Slack channel (full message surface). */
   sendSlackMessage: SlackSendResult;
   /** Send words, a file or a place into a chat. Refused with BAD_USER_INPUT for a file the network does not take, WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission. */
@@ -30649,6 +30681,10 @@ export type Mutation = {
   /** Changes the network conditions of an open session. */
   setSimulatorNetwork: SimulatorLiveState;
   setSimulatorScenarioArchived: SimulatorScenario;
+  /** Set a channel's purpose (up to 250 characters; empty clears it). */
+  setSlackChannelPurpose: SlackChannel;
+  /** Set a channel's topic (up to 250 characters; empty clears it). */
+  setSlackChannelTopic: SlackChannel;
   /** Who answers for the account. A null owner clears it; every id must be a real user. */
   setSocialAccountOwner: SocialAccount;
   /** Let the AI answer this chat by itself, or stop it. On writes to a real person without anyone pressing Send, from public facts only; it takes the chat off pause. options say what it goes by (the chat or a prompt) and its language; left out, what was chosen before stays. Refused with BAD_USER_INPUT while it is off for every chat. */
@@ -31458,7 +31494,10 @@ export type Mutation = {
   updateReportCategory: ReportCategory;
   /** Support portal: edit the chips and prompt the app renders. */
   updateReportProblemConfig: ReportProblemConfig;
-  /** Support portal: choose whether reports are announced on Slack, and where. */
+  /**
+   * Support portal: choose whether reports are announced on Slack, and where.
+   * @deprecated Use updateSlackAlertRoutes(portal: SUPPORT).
+   */
   updateReportProblemSlack: ReportProblemSlackSettings;
   updateRole: Role;
   updateScheduledSocialPost: SocialScheduledPost;
@@ -31474,6 +31513,14 @@ export type Mutation = {
   /** Changes only the parts you send (for example zooms, texts or blurs) and keeps the rest. */
   updateSimulatorTimeline: SimulatorProject;
   updateSimulatorVideoProject: SimulatorProject;
+  /**
+   * Pick the Slack channel each event is announced to; an empty channel turns
+   * that event off. Events left out keep their channel. Each channel must be one
+   * the Duncit bot can see. Support managers for SUPPORT, Finance managers for FINANCE.
+   */
+  updateSlackAlertRoutes: SlackAlertSettings;
+  /** Edit the text of a message the bot posted. */
+  updateSlackMessage: Scalars['Boolean']['output'];
   /** Loyalty: switch the programme, its delay and the biggest discount a host may offer. */
   updateSmartIncentiveSettings: SmartIncentiveSettings;
   updateSocialAutoReplyRule: SocialAutoReplyRule;
@@ -32369,6 +32416,11 @@ export type MutationArchiveInventoryProductArgs = {
 export type MutationArchiveOccasionThemeArgs = {
   archived: Scalars['Boolean']['input'];
   key: Scalars['String']['input'];
+};
+
+
+export type MutationArchiveSlackChannelArgs = {
+  channel: Scalars['ID']['input'];
 };
 
 
@@ -33608,6 +33660,11 @@ export type MutationCreateSimulatorVideoProjectArgs = {
 };
 
 
+export type MutationCreateSlackChannelArgs = {
+  input: CreateSlackChannelInput;
+};
+
+
 export type MutationCreateSlotTemplateArgs = {
   input: CreateSlotTemplateInput;
 };
@@ -34487,6 +34544,12 @@ export type MutationDeleteShortLinkArgs = {
 
 export type MutationDeleteSimulatorRecordingArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteSlackMessageArgs = {
+  channel: Scalars['ID']['input'];
+  ts: Scalars['String']['input'];
 };
 
 
@@ -35567,6 +35630,12 @@ export type MutationInviteContactsArgs = {
 };
 
 
+export type MutationInviteToSlackChannelArgs = {
+  channel: Scalars['ID']['input'];
+  input: InviteToSlackChannelInput;
+};
+
+
 export type MutationJoinFreePodArgs = {
   pod_doc_id: Scalars['ID']['input'];
   referral_token?: InputMaybe<Scalars['String']['input']>;
@@ -36589,6 +36658,12 @@ export type MutationRemoveExpenseRefundArgs = {
 };
 
 
+export type MutationRemoveFromSlackChannelArgs = {
+  channel: Scalars['ID']['input'];
+  user: Scalars['ID']['input'];
+};
+
+
 export type MutationRemoveGoogleDrivePermissionArgs = {
   file: Scalars['String']['input'];
   permission_id: Scalars['String']['input'];
@@ -36693,6 +36768,12 @@ export type MutationRenameMediaFileArgs = {
 
 export type MutationRenameMyRegionArgs = {
   region_name: Scalars['String']['input'];
+};
+
+
+export type MutationRenameSlackChannelArgs = {
+  channel: Scalars['ID']['input'];
+  name: Scalars['String']['input'];
 };
 
 
@@ -38067,6 +38148,12 @@ export type MutationSendRentalRefundArgs = {
 };
 
 
+export type MutationSendSlackAlertTestArgs = {
+  event: SlackAlertEvent;
+  portal: SlackAlertPortal;
+};
+
+
 export type MutationSendSlackMessageArgs = {
   input: SendSlackMessageInput;
 };
@@ -38669,6 +38756,18 @@ export type MutationSetSimulatorNetworkArgs = {
 export type MutationSetSimulatorScenarioArchivedArgs = {
   archived: Scalars['Boolean']['input'];
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetSlackChannelPurposeArgs = {
+  channel: Scalars['ID']['input'];
+  purpose: Scalars['String']['input'];
+};
+
+
+export type MutationSetSlackChannelTopicArgs = {
+  channel: Scalars['ID']['input'];
+  topic: Scalars['String']['input'];
 };
 
 
@@ -41087,6 +41186,19 @@ export type MutationUpdateSimulatorTimelineArgs = {
 export type MutationUpdateSimulatorVideoProjectArgs = {
   id: Scalars['ID']['input'];
   input: SimulatorProjectEditInput;
+};
+
+
+export type MutationUpdateSlackAlertRoutesArgs = {
+  portal: SlackAlertPortal;
+  routes: Array<SlackAlertRouteInput>;
+};
+
+
+export type MutationUpdateSlackMessageArgs = {
+  channel: Scalars['ID']['input'];
+  text: Scalars['String']['input'];
+  ts: Scalars['String']['input'];
 };
 
 
@@ -52722,7 +52834,10 @@ export type Query = {
   reportCategoriesTable: ReportCategoryTablePage;
   /** The Report a Problem form config. Readable by any signed-in user — the app renders from it. */
   reportProblemConfig: ReportProblemConfig;
-  /** Support portal: where reports are announced on Slack, and the channels to choose from. */
+  /**
+   * Support portal: where reports are announced on Slack, and the channels to choose from.
+   * @deprecated Use slackAlertSettings(portal: SUPPORT); event SUPPORT_REPORTED_PROBLEM.
+   */
   reportProblemSlackSettings: ReportProblemSlackSettings;
   reportedProblem?: Maybe<FeedbackReport>;
   /** Support portal: every reported problem, newest first. */
@@ -52902,6 +53017,12 @@ export type Query = {
   simulatorVideoProjectsTable: SimulatorProjectPage;
   /** Earlier timelines of a video. */
   simulatorVideoVersions: Array<SimulatorProjectVersion>;
+  /** Counts behind the Slack logs page. Communications staff. */
+  slackAlertLogSummary: SlackAlertLogSummary;
+  /** Every Slack alert posted or tried, newest first, with search, sort and filters. Communications staff. */
+  slackAlertLogs: SlackAlertLogPage;
+  /** One console's Slack alerts and the channels to pick from. Support staff for SUPPORT, Finance staff for FINANCE. */
+  slackAlertSettings: SlackAlertSettings;
   /**
    * Recent messages in one channel, OLDEST FIRST.
    *
@@ -52909,12 +53030,20 @@ export type Query = {
    * channel it was never invited to, however many scopes the token holds.
    */
   slackChannelHistory: Array<SlackMessage>;
+  /** One channel's details and link. Communications staff. */
+  slackChannelInfo: SlackChannel;
+  /** The people in a channel. Communications staff. */
+  slackChannelMembers: Array<SlackMember>;
   /** Channels the Slack bot can see, each with a copyable archive link. */
   slackChannels: Array<SlackChannel>;
   /** Whether a Slack bot token is configured (Tech portal). */
   slackConfigured: Scalars['Boolean']['output'];
+  /** The shareable link of one message. Communications staff. */
+  slackMessagePermalink: Scalars['String']['output'];
   /** What the bot token is allowed to do, and where to change it. */
   slackPermissions: SlackPermissions;
+  /** Everyone in the Slack workspace, people before bots. Communications staff. */
+  slackUsers: Array<SlackMember>;
   /** Loyalty > Smart Incentive > Dashboard. 'months' bounds the monthly series (default 12, max 36). */
   smartIncentiveAdminStats: SmartIncentiveAdminStats;
   /** The programme's settings. Any signed-in account reads them: a host's Create Pod form is capped by max_discount_pct. */
@@ -59181,9 +59310,35 @@ export type QuerySimulatorVideoVersionsArgs = {
 };
 
 
+export type QuerySlackAlertLogsArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySlackAlertSettingsArgs = {
+  portal: SlackAlertPortal;
+};
+
+
 export type QuerySlackChannelHistoryArgs = {
   channel: Scalars['ID']['input'];
   limit?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QuerySlackChannelInfoArgs = {
+  channel: Scalars['ID']['input'];
+};
+
+
+export type QuerySlackChannelMembersArgs = {
+  channel: Scalars['ID']['input'];
+};
+
+
+export type QuerySlackMessagePermalinkArgs = {
+  channel: Scalars['ID']['input'];
+  ts: Scalars['String']['input'];
 };
 
 
@@ -65857,6 +66012,110 @@ export type SimulatorWorkerLoad = {
   version: Scalars['String']['output'];
 };
 
+/**
+ * An event a console can announce on Slack. Support: SOS alerts, callback
+ * requests, tickets, Chat with Us, FAQ submissions and reported problems.
+ * Finance: withdrawals, failed payouts and transfers, reversed payouts, payment
+ * releases, payroll, stuck or refused refunds, payment claims, failed bookings,
+ * backout refunds and expense claims.
+ */
+export type SlackAlertEvent =
+  | 'FINANCE_BACKOUT_REFUND_DUE'
+  | 'FINANCE_BOOKING_FAILED'
+  | 'FINANCE_EXPENSE_CLAIM'
+  | 'FINANCE_PAYMENT_CLAIM'
+  | 'FINANCE_PAYMENT_RELEASE_SUBMITTED'
+  | 'FINANCE_PAYOUT_REVERSED'
+  | 'FINANCE_PAYROLL_APPROVED'
+  | 'FINANCE_PAYROLL_PAYOUT_FAILED'
+  | 'FINANCE_REFUND_REFUSED'
+  | 'FINANCE_REFUND_STUCK'
+  | 'FINANCE_SEND_MONEY_FAILED'
+  | 'FINANCE_WITHDRAWAL_FAILED'
+  | 'FINANCE_WITHDRAWAL_REQUESTED'
+  | 'SUPPORT_CALLBACK'
+  | 'SUPPORT_CHAT'
+  | 'SUPPORT_FAQ_SUBMISSION'
+  | 'SUPPORT_REPORTED_PROBLEM'
+  | 'SUPPORT_SOS'
+  | 'SUPPORT_TICKET';
+
+/** One Slack alert that was posted, or tried and failed. */
+export type SlackAlertLog = {
+  __typename?: 'SlackAlertLog';
+  channel_id: Scalars['String']['output'];
+  channel_name: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  entity_id: Scalars['String']['output'];
+  error: Scalars['String']['output'];
+  event: SlackAlertEvent;
+  id: Scalars['ID']['output'];
+  /** The Support or Finance portal page the post's button opens. */
+  link_url: Scalars['String']['output'];
+  /** The post's own Slack link. Empty when it failed. */
+  permalink: Scalars['String']['output'];
+  portal: SlackAlertPortal;
+  /** The record's reference, e.g. ST-4F2A19 or wd_... — what staff search by. */
+  reference: Scalars['String']['output'];
+  status: SlackAlertStatus;
+  summary: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  ts: Scalars['String']['output'];
+};
+
+export type SlackAlertLogPage = {
+  __typename?: 'SlackAlertLogPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SlackAlertLog>;
+  total: Scalars['Int']['output'];
+};
+
+export type SlackAlertLogSummary = {
+  __typename?: 'SlackAlertLogSummary';
+  failed: Scalars['Int']['output'];
+  finance: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  support: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** The console a Slack alert belongs to. */
+export type SlackAlertPortal =
+  | 'FINANCE'
+  | 'SUPPORT';
+
+/** Where one event is announced. An empty channel_id means it is not announced. */
+export type SlackAlertRoute = {
+  __typename?: 'SlackAlertRoute';
+  channel_id: Scalars['String']['output'];
+  /** The channel's name, kept even when the bot can no longer see it. */
+  channel_name: Scalars['String']['output'];
+  event: SlackAlertEvent;
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type SlackAlertRouteInput = {
+  /** A channel the Duncit bot can see (e.g. C0123ABCD). Empty turns this event's alert off. */
+  channel_id?: InputMaybe<Scalars['String']['input']>;
+  event: SlackAlertEvent;
+};
+
+/** A console's Slack alerts, with the channels the bot can see to pick from. */
+export type SlackAlertSettings = {
+  __typename?: 'SlackAlertSettings';
+  channels: Array<SlackChannel>;
+  /** Why the channel list could not be read, when it could not. Empty otherwise. */
+  error: Scalars['String']['output'];
+  portal: SlackAlertPortal;
+  routes: Array<SlackAlertRoute>;
+  slack_configured: Scalars['Boolean']['output'];
+};
+
+export type SlackAlertStatus =
+  | 'FAILED'
+  | 'SENT';
+
 export type SlackChannel = {
   __typename?: 'SlackChannel';
   id: Scalars['ID']['output'];
@@ -65867,6 +66126,15 @@ export type SlackChannel = {
   name: Scalars['String']['output'];
   num_members: Scalars['Int']['output'];
   topic: Scalars['String']['output'];
+};
+
+/** A person (or bot) in the Slack workspace. */
+export type SlackMember = {
+  __typename?: 'SlackMember';
+  avatar: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_bot: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
 };
 
 /**

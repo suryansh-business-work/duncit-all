@@ -16,6 +16,7 @@ import { useTranslation } from '@duncit/shell';
 import { useChatActions } from './useChatActions';
 import { useSessionList } from './useSessionList';
 import { useSessionMessages } from './useSessionMessages';
+import { useDeepLinkedSession } from './useDeepLinkedSession';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
@@ -100,6 +101,7 @@ export default function LiveChatPage() {
     }
     markRead({ variables: { session_id: id } }).then(() => sessionsQuery.refetch());
   };
+  useDeepLinkedSession(Boolean(sessionsQuery.data), selectSession);
 
   const send = async () => {
     /* v8 ignore next -- `!selectedId` is defensive: the composer (and its send/Enter handlers) only render once a session is selected */

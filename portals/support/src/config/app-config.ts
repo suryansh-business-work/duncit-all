@@ -68,6 +68,8 @@ export const appConfig = {
         { label: 'Settings', labelKey: 'shell.nav.settings', to: '/reported-problems/settings', icon: 'settings' },
       ],
     },
+    // Which Slack channel each queue above is posted to, with a link back here.
+    { label: 'Slack alerts', labelKey: 'shell.nav.slackAlerts', to: '/slack-alerts', icon: 'notifications' },
   ],
   modules: [],
 } satisfies AppConfig;

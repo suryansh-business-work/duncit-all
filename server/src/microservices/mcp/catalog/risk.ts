@@ -423,6 +423,14 @@ const CONFIRM_FIELDS = new Set([
   'setAllMyMailPreferences',
   'setAllMyWhatsappPreferences',
   // Siblings of approve, adjustHealth and setVenueActive: an approval turned down,
+  // Slack: a channel the whole workspace sees, a renamed one, people added to one, a
+  // bot post rewritten, and where a console's alerts land. (Archive, remove and delete
+  // are destructive by name.)
+  'createSlackChannel',
+  'renameSlackChannel',
+  'inviteToSlackChannel',
+  'updateSlackMessage',
+  'updateSlackAlertRoutes',
   // a person's standing edited, and a host shown or hidden for everyone.
   'denyRequest',
   'editAdjustment',
@@ -514,6 +522,18 @@ const OUTWARD_FIELDS = new Set([
   'rollbackWebsiteOccasion',
   'setWebsiteOccasionEnabled',
   'setWebsiteExperienceSwitch',
+  // Slack: every channel change happens in the Slack workspace.
+  'createSlackChannel',
+  'renameSlackChannel',
+  'setSlackChannelTopic',
+  'setSlackChannelPurpose',
+  'archiveSlackChannel',
+  'removeFromSlackChannel',
+  'updateSlackMessage',
+  'deleteSlackMessage',
+  // Onboarding: a test posts to the partner's URL; a retry posts or sends a WhatsApp message again.
+  'testOnboardingCallbackHook',
+  'retryOnboardingDelivery',
 ]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {

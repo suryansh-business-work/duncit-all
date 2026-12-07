@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, Stack, TextField } from '@mui/material';
+import { Alert, Box, Stack, TextField } from '@mui/material';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
-import SendIcon from '@mui/icons-material/Send';
 import { DuncitButton } from '@duncit/buttons';
-import { useTranslation } from '@duncit/shell';
+import { ChatMicButton, ChatSendButton, ChatVoiceStrip, formTextSetter, useChatVoice, useTranslation } from '@duncit/shell';
 import WaAiWriteDialog from '../../components/wa-shared/WaAiWriteDialog';
 import WaMediaField, { type WaMediaValue } from '../../components/wa-shared/WaMediaField';
 import { WA_FORM_LIMITS, waMessageDefaults, waMessageSchema } from './wa-message.schema';
@@ -21,6 +20,7 @@ export default function WaMessageForm({ disabled = false, sending = false, error
     handleSubmit,
     reset,
     setValue,
+    getValues,
     formState: { errors },
   } = useForm<WaMessageFormValues>({
     resolver: zodResolver(schema),
@@ -42,6 +42,13 @@ export default function WaMessageForm({ disabled = false, sending = false, error
     if (await onSubmit(values)) reset(waMessageDefaults);
   });
   const off = disabled || sending;
+  const putText = (next: string) => setValue('text', next, { shouldDirty: true });
+  /** Spoken words go out at once; while a message is on its way they wait in the box. */
+  const sendSpoken = (spoken: string) => {
+    putText(spoken);
+    if (!off) send().catch(() => undefined);
+  };
+  const voice = useChatVoice({ text, setText: formTextSetter(() => getValues('text'), putText), send: sendSpoken });
   const limit = kind === 'TEXT' ? WA_FORM_LIMITS.text : WA_FORM_LIMITS.caption;
   const label = kind === 'TEXT' ? t('crmWaGen.compose.message') : t('crmWaGen.compose.caption');
 
@@ -50,6 +57,9 @@ export default function WaMessageForm({ disabled = false, sending = false, error
       <form onSubmit={send} noValidate data-testid="wa-message-form">
         <Stack spacing={1.5}>
           {error ? <Alert severity="error">{error}</Alert> : null}
+          <ChatVoiceStrip voice={voice} />
+          {/* Hidden, not removed, while speaking: what was typed stays. */}
+          <Box sx={{ display: voice.speaking ? 'none' : 'block' }}>
           <Controller
             name="text"
             control={control}
@@ -70,6 +80,7 @@ export default function WaMessageForm({ disabled = false, sending = false, error
               />
             )}
           />
+          </Box>
           <WaMediaField value={{ kind, media_url, file_name, mime_type }} onChange={setMedia} error={errors.media_url?.message} disabled={off} />
           <Stack direction="row" spacing={1} useFlexGap sx={{ justifyContent: 'flex-end', flexWrap: 'wrap' }}>
             {leadId ? (
@@ -77,9 +88,8 @@ export default function WaMessageForm({ disabled = false, sending = false, error
                 {t('crmWaGen.compose.writeWithAi')}
               </DuncitButton>
             ) : null}
-            <DuncitButton type="submit" variant="contained" endIcon={<SendIcon />} loading={sending} disabled={off} data-testid="wa-message-send">
-              {t('crmWaGen.compose.send')}
-            </DuncitButton>
+            <ChatMicButton voice={voice} disabled={off || voice.speaking} />
+            <ChatSendButton canSend={!off && !voice.speaking} sending={sending} testId="wa-message-send" />
           </Stack>
         </Stack>
       </form>

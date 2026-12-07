@@ -117,10 +117,14 @@ it('waits for an answer before it takes the next message, and sends nothing blan
   expect(chat).not.toHaveBeenCalled();
   say('create a pod');
   expect(screen.getByTestId('chat-thinking')).toBeOnTheScreen();
-  say('and another');
+  // A spinner stands in for Send until the answer is in, so a second message cannot go.
+  fireEvent.changeText(screen.getByTestId('agent-composer'), 'and another');
+  expect(screen.queryByTestId('agent-composer-send')).toBeNull();
+  expect(screen.getByTestId('agent-composer-send-busy')).toBeOnTheScreen();
   expect(chat).toHaveBeenCalledTimes(1);
   await act(async () => answer(reply()));
   expect(screen.queryByTestId('chat-thinking')).toBeNull();
+  expect(screen.getByTestId('agent-composer-send')).toBeOnTheScreen();
 });
 
 it('keeps the request in the thread and says when the Agent could not be reached', async () => {

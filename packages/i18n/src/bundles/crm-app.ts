@@ -538,6 +538,13 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       permission: 'Allow the microphone to speak your note. You can still type it.',
       failed: 'Could not hear you. Try again, or type the note.',
     },
+    /** A chat box (Ask AI, the assistants, WhatsApp): its mic and its Send. */
+    composer: {
+      speak: 'Speak your message',
+      micPermission: 'Allow the microphone to speak your message. You can still type it.',
+      micFailed: 'Could not hear you. Try again, or type your message.',
+      sending: 'Sending…',
+    },
     calling: {
       title: 'Calling & recording',
       defaultDialer: 'Default phone app',

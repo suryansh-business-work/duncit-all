@@ -1,10 +1,10 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Box, Chip, CircularProgress, FormHelperText, InputBase, Stack } from '@mui/material';
+import { Box, Chip, CircularProgress, FormHelperText, InputBase, Stack, Typography } from '@mui/material';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
 import StopRoundedIcon from '@mui/icons-material/StopRounded';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import { DuncitIconButton } from '@duncit/buttons';
-import { aiSwitchedOffNotice, raiseAiLimit, startAskDuncitDictation, type AskDuncitAttachmentView, type DictationControls } from '@duncit/utils';
+import { aiSwitchedOffNotice, DICTATION_KEYS, raiseAiLimit, startAskDuncitDictation, type AskDuncitAttachmentView, type DictationControls } from '@duncit/utils';
 import { useImagekitUpload } from '../../utils/imagekit';
 import { useAttachmentGate } from '../../utils/uploadLimits';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -57,7 +57,9 @@ export default function Composer(props: Readonly<Props>) {
   const { upload, uploading } = useImagekitUpload();
   const gate = useAttachmentGate();
   const fileRef = useRef<HTMLInputElement | null>(null);
-  const speaking = dictation.phase !== 'IDLE';
+  const speaking = dictation.phase === 'LISTENING';
+  /** The words are still being read: the box is free, only the mic waits. */
+  const reading = dictation.phase === 'READING';
   const busy = sending || uploading || speaking;
   const tooLong = text.length > maxChars;
   const hasContent = Boolean(text.trim()) || files.length > 0;
@@ -113,6 +115,7 @@ export default function Composer(props: Readonly<Props>) {
 
   return (
     <Stack sx={{ px: 2, pt: 1, pb: 1, gap: 1 }} data-testid="ask-duncit-composer">
+      {reading && <Typography role="status" variant="caption" color="text.secondary" data-testid="ask-duncit-reading">{t(DICTATION_KEYS.reading)}</Typography>}
       {error && <Chip role="alert" size="small" color="error" label={error} onDelete={() => setError(null)} sx={{ alignSelf: 'flex-start', maxWidth: '100%' }} />}
       {files.length > 0 && (
         <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
@@ -164,7 +167,7 @@ export default function Composer(props: Readonly<Props>) {
               } as Record<string, unknown>,
             }}
           />
-          {voiceEnabled && <ComposerMic dictation={dictation} off={voiceOff} micSx={CONTROL_SX} onStart={() => { startMic().catch(() => undefined); }} />}
+          {voiceEnabled && <ComposerMic dictation={dictation} off={voiceOff} disabled={reading} micSx={CONTROL_SX} onStart={() => { startMic().catch(() => undefined); }} />}
           {streaming && (
             <DuncitIconButton data-testid="ask-duncit-stop" sx={{ ...CONTROL_SX, ...SEND_BUTTON_SX }} aria-label={t('askDuncit.composer.stop')} onClick={props.onStop}>
               <StopRoundedIcon />

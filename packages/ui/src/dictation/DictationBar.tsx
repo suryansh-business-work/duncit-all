@@ -20,8 +20,8 @@ export interface DictationBarLabels {
 export interface DictationBarProps {
   /** Loudness from 0 to 1, oldest first: one bar each. */
   levels: readonly number[];
-  /** The words are being read: the buttons wait. */
-  reading: boolean;
+  /** The words are being read: the buttons wait. Chat boxes leave it out: they close the bar and read behind the box. */
+  reading?: boolean;
   /** The words heard so far, written live above the wave. */
   heard?: string;
   labels: DictationBarLabels;
@@ -72,7 +72,7 @@ function Wave({ levels }: Readonly<{ levels: readonly number[] }>) {
  * live wave, put the words in the box, or send them at once. Native twin:
  * AskDictationBar.
  */
-export function DictationBar({ levels, reading, heard = '', labels, onEnd }: Readonly<DictationBarProps>) {
+export function DictationBar({ levels, reading = false, heard = '', labels, onEnd }: Readonly<DictationBarProps>) {
   return (
     <Stack sx={{ width: '100%', minWidth: 0 }}>
       {heard ? <Heard words={heard} /> : null}

@@ -18,7 +18,10 @@ export const DICTATION_TICK_MS = 80;
 /** How a dictation ends: thrown away, put in the box to edit, or sent at once. */
 export type DictationEnd = 'CANCEL' | 'KEEP' | 'SEND';
 
-/** Not listening, listening, or reading the words of what was said. */
+/**
+ * Not listening, listening, or reading the words of what was said. Reading
+ * happens behind the box: the box stays usable and only the mic waits.
+ */
 export type DictationPhase = 'IDLE' | 'LISTENING' | 'READING';
 
 /** The wave before anything is said: a flat line. */
@@ -86,7 +89,8 @@ export interface DictationControls extends DictationVoice {
 export interface DictationBox {
   /** What is typed in the box already: what was said goes after it. */
   typed: string;
-  setText: (text: string) => void;
+  /** The new text, or how to change the text the box holds by then (React's state setter takes both). */
+  setText: (text: string | ((now: string) => string)) => void;
   send: (text: string) => void;
 }
 
@@ -100,12 +104,34 @@ function sendNow(box: DictationBox, heard: string): void {
 }
 
 /**
- * Finish a dictation. Resolves to false when something should have been read
- * and nothing was heard, so the box can say so; a failure to read is thrown.
+ * Words read after the bar has closed. Stop's live words give way to better
+ * ones only while the box still holds them untouched: an edit made meanwhile
+ * wins. Without live words they go after whatever the box holds by then. A late
+ * Send sends what it meant when pressed, and empties the box only if untouched.
+ */
+function placeLate(end: DictationEnd, box: DictationBox, placed: string, heard: string): void {
+  if (end === 'SEND') {
+    box.setText((now) => (now.trim() === box.typed ? '' : now));
+    box.send(appendHeard(box.typed, heard));
+    return;
+  }
+  if (placed) {
+    const better = appendHeard(box.typed, heard);
+    box.setText((now) => (now === placed ? better : now));
+    return;
+  }
+  box.setText((now) => appendHeard(now.trim(), heard));
+}
+
+/**
+ * Finish a dictation. Resolves to false when nothing was heard at all, so the
+ * box can say so; a failure to read is thrown.
  *
- * Send with live words on screen sends those words at once and throws the
- * sound away: nothing waits for the engine to wind down, or for the server to
- * read the recording again, which could only change words already sent.
+ * Nothing blocks the box. Send with live words sends them at once and throws
+ * the sound away. Stop puts the live words in the box at once; what is still
+ * to come (the engine's last words, the server's accuracy read, or the only
+ * read on a device with no live engine) arrives behind it while the box is the
+ * person's to edit. Only the mic waits for it (the READING phase).
  */
 export async function endDictation(end: DictationEnd, voice: DictationVoice, box: DictationBox): Promise<boolean> {
   if (end === 'CANCEL') {
@@ -118,9 +144,9 @@ export async function endDictation(end: DictationEnd, voice: DictationVoice, box
     await voice.cancel();
     return true;
   }
+  const placed = live ? appendHeard(box.typed, live) : '';
+  if (placed) box.setText(placed);
   const heard = await voice.stop();
-  if (!heard) return false;
-  if (end === 'SEND') sendNow(box, heard);
-  else box.setText(appendHeard(box.typed, heard));
-  return true;
+  if (heard) placeLate(end, box, placed, heard);
+  return Boolean(heard || placed);
 }

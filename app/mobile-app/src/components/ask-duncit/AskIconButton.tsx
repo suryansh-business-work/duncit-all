@@ -44,6 +44,7 @@ export function AskIconButton({
       tabIndex={0}
       aria-label={label}
       aria-disabled={disabled || off}
+      aria-busy={busy}
       aria-pressed={active}
       flexShrink={0}
       width={44}

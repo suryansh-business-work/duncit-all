@@ -41,24 +41,43 @@ const props = () => ({
 const input = () => screen.getByTestId('ask-duncit-input');
 const type = (value: string) => fireEvent.changeText(input(), value);
 
-/** The composer with a recorder that listens when told and, like the real one, stops listening once it has read the words. */
+/**
+ * The composer with a recorder that listens when told and, like the real one,
+ * reads the words behind the box on stop (READING) and is idle once read.
+ * With `hold`, the read ends only when the test calls `finish`.
+ */
 function speaking({
   streaming = false,
   words = 'spoken words',
-}: { streaming?: boolean; words?: string } = {}) {
+  heard,
+  hold = false,
+}: { streaming?: boolean; words?: string; heard?: string; hold?: boolean } = {}) {
   const p = props();
+  const read = jest.fn();
   let listen = () => undefined as void;
+  let finish = () => undefined as void;
+  const done = hold ? new Promise<void>((resolve) => (finish = resolve)) : Promise.resolve();
   function Harness() {
     const [phase, setPhase] = useState<DictationPhase>('IDLE');
     listen = () => setPhase('LISTENING');
     const stop = async () => {
+      read();
+      setPhase('READING');
+      await done;
       setPhase('IDLE');
       return words;
     };
-    return <AskComposer {...p} streaming={streaming} dictation={{ ...p.dictation, phase, stop }} />;
+    const cancel = () => setPhase('IDLE');
+    return (
+      <AskComposer
+        {...p}
+        streaming={streaming}
+        dictation={{ ...p.dictation, phase, stop, cancel, heard }}
+      />
+    );
   }
   renderWithProviders(<Harness />);
-  return { p, listen: () => listen() };
+  return { p, read, listen: () => listen(), finish: () => finish() };
 }
 
 beforeEach(() =>
@@ -214,6 +233,38 @@ describe('AskComposer', () => {
     expect(p.onSend).not.toHaveBeenCalled();
   });
 
+  it('puts the live words in the box at once on stop and reads the rest behind it, only the mic waiting', async () => {
+    const { p, read, listen, finish } = speaking({
+      heard: 'is my host account approved',
+      words: 'is my host account approved?',
+      hold: true,
+    });
+    type('hi');
+    act(() => listen());
+    await act(async () => fireEvent.press(screen.getByLabelText('Stop and edit')));
+    expect(input().props.value).toBe('hi is my host account approved');
+    expect(read).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('ask-duncit-reading')).toHaveTextContent(
+      'Turning your voice into text…',
+    );
+    // Only the mic waits, and says so.
+    expect(screen.getByLabelText('Speak your message').props['aria-busy']).toBe(true);
+    await act(async () => finish());
+    // Untouched meanwhile: the better words replace the live ones.
+    expect(input().props.value).toBe('hi is my host account approved?');
+    expect(screen.queryByTestId('ask-duncit-reading')).toBeNull();
+    expect(p.onSend).not.toHaveBeenCalled();
+  });
+
+  it('keeps an edit made while the words are still being read', async () => {
+    const { listen, finish } = speaking({ heard: 'kal ke pod', words: 'kal ke pods', hold: true });
+    act(() => listen());
+    await act(async () => fireEvent.press(screen.getByLabelText('Stop and edit')));
+    type('kal ke pods please');
+    await act(async () => finish());
+    expect(input().props.value).toBe('kal ke pods please');
+  });
+
   it('sends what was said at once, and empties the box', async () => {
     const { p, listen } = speaking();
     act(() => listen());
@@ -270,15 +321,16 @@ describe('AskComposer', () => {
     ).toBeTruthy();
     view.unmount();
 
+    // Reading never blocks: no bar, the box takes typing and sends, and only the mic waits.
     const reading = { ...props(), dictation: dictation('READING') };
     renderWithProviders(<AskComposer {...reading} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Turning your voice into text…');
     expect(
-      screen.getByText('Turning your voice into text…', { includeHiddenElements: true }),
-    ).toBeTruthy();
-    expect(screen.queryByTestId('ask-duncit-wave', { includeHiddenElements: true })).toBeNull();
-    for (const label of ['Cancel', 'Stop and edit', 'Stop and send']) {
-      expect(screen.getByLabelText(label).props['aria-disabled']).toBe(true);
-    }
+      screen.queryByTestId('ask-duncit-dictation', { includeHiddenElements: true }),
+    ).toBeNull();
+    type('my pods');
+    fireEvent.press(screen.getByTestId('ask-duncit-send'));
+    expect(reading.onSend).toHaveBeenCalledWith('my pods', []);
   });
 
   it('picks a file from the attach button, marks the bar while typing, and lets an error be tapped away', async () => {

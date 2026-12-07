@@ -140,7 +140,9 @@ describe('the mic button', () => {
   it('puts what was heard in the box, or reports that nothing was or that reading failed', async () => {
     const box = { typed: 'kal ke', setText: vi.fn(), send: vi.fn() };
     expect(await endAskDuncitDictation('KEEP', { stop: async () => 'pods', cancel: vi.fn() }, box)).toBeNull();
-    expect(box.setText).toHaveBeenCalledWith('kal ke pods');
+    // Read behind the box: the words go after what it holds by then.
+    const change = box.setText.mock.calls[0][0] as (now: string) => string;
+    expect(change('kal ke')).toBe('kal ke pods');
     expect(await endAskDuncitDictation('SEND', { stop: async () => null, cancel: vi.fn() }, box)).toBe('askDuncit.voice.error.FAILED');
     expect(await endAskDuncitDictation('SEND', { stop: async () => Promise.reject(new Error('503')), cancel: vi.fn() }, box)).toBe('askDuncit.voice.error.FAILED');
     expect(box.send).not.toHaveBeenCalled();

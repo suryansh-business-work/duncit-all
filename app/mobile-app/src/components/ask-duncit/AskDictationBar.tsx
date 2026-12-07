@@ -8,7 +8,7 @@ interface Props {
   /** Loudness from 0 to 1, oldest first: one bar each. */
   levels: readonly number[];
   /** The words are being read: the buttons wait. */
-  reading: boolean;
+  reading?: boolean;
   /** The words heard so far, written live above the wave. */
   heard?: string;
   onEnd: (end: DictationEnd) => void;
@@ -27,7 +27,7 @@ const BAR_IDS = Array.from({ length: DICTATION_BARS }, (_unused, place) => `bar-
  * a live wave, put the words in the box, or send them at once. Web twin:
  * DictationBar in @duncit/ui.
  */
-export function AskDictationBar({ levels, reading, heard = '', onEnd }: Readonly<Props>) {
+export function AskDictationBar({ levels, reading = false, heard = '', onEnd }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <YStack flex={1} minWidth={0}>

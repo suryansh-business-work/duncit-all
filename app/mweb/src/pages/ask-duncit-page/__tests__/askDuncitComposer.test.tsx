@@ -105,6 +105,27 @@ describe('Composer', () => {
     expect(p.onSend).not.toHaveBeenCalled();
   });
 
+  it('puts the live words in the box at once on stop and reads the rest behind it, only the mic waiting', async () => {
+    let finish: (words: string) => void = () => undefined;
+    const stop = vi.fn(() => new Promise<string>((resolve) => (finish = resolve)));
+    const p = { ...props(), dictation: { ...dictation('LISTENING'), heard: 'kal ke pod', stop } };
+    const { rerender } = render(<Composer {...p} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('askDuncit.voice.done') }));
+    await waitFor(() => expect(input()).toHaveValue('kal ke pod'));
+    expect(stop).toHaveBeenCalledTimes(1);
+    // Still reading: no bar, the box is usable, and only the mic waits.
+    rerender(<Composer {...p} dictation={{ ...p.dictation, phase: 'READING', heard: '' }} />);
+    expect(screen.queryByTestId('dictation-wave')).toBeNull();
+    expect(input()).toBeVisible();
+    expect(screen.getByTestId('ask-duncit-reading')).toHaveTextContent(fallbackT('askDuncit.voice.reading'));
+    expect(screen.getByRole('button', { name: fallbackT('askDuncit.voice.start') })).toBeDisabled();
+    expect(screen.getByTestId('ask-duncit-send')).toBeEnabled();
+    finish('kal ke pods');
+    // Untouched meanwhile: the better words replace the live ones.
+    await waitFor(() => expect(input()).toHaveValue('kal ke pods'));
+    expect(p.onSend).not.toHaveBeenCalled();
+  });
+
   it('writes the words heard so far in the bar while somebody speaks', () => {
     render(<Composer {...props()} dictation={{ ...dictation('LISTENING'), heard: 'kal ke pods' }} />);
     expect(screen.getByTestId('dictation-heard')).toHaveTextContent('kal ke pods');

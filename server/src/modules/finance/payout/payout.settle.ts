@@ -4,6 +4,7 @@ import { SYSTEM_ACTOR, recordPayoutEvent } from './payout.audit';
 import { payoutPatch, settleFilter, type SettleArgs, type SettleResult } from './payout.patch';
 import { notifyMoneyOut } from './payout.notify';
 import { settlePayrollLine } from '@modules/hr/payroll/payroll.settle';
+import { announceTransferFailed, announceWithdrawalFailed } from '@modules/finance/finance/finance.slack';
 
 /**
  * The ONE place a payout becomes PAID or FAILED.
@@ -58,6 +59,8 @@ async function settleWithdrawal(args: SettleArgs): Promise<SettleResult> {
       email: row.beneficiary_email,
       vars: { amount: row.amount, reference: args.utr || args.razorpayPayoutId },
     });
+  } else {
+    announceWithdrawalFailed(row);
   }
   return 'APPLIED';
 }
@@ -93,6 +96,8 @@ async function settleTransfer(args: SettleArgs): Promise<SettleResult> {
       email: row.recipient_email,
       vars: { amount: row.amount, reason: row.reason, reference: args.utr || args.razorpayPayoutId },
     });
+  } else {
+    announceTransferFailed(row);
   }
   return 'APPLIED';
 }

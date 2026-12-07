@@ -199,6 +199,19 @@ export const automationTypeDefs = gql`
     email_templates: [AutomationEmailTemplate!]!
     email_categories: [String!]!
     mailboxes: [AutomationMailbox!]!
+    "The onboarding engine actions an OpenWA bot may use, with their exits and variable mapping. Empty elsewhere."
+    onboarding_actions: [AutomationOnboardingAction!]!
+  }
+
+  "One preconfigured onboarding action: it calls the onboarding engine, so a flow carries no URL or credential."
+  type AutomationOnboardingAction {
+    action: String!
+    "The exits the step offers, e.g. ok / invalid."
+    exits: [String!]!
+    "Variables it reads besides the reply."
+    reads: [String!]!
+    "Variables it writes, for later messages to use."
+    writes: [String!]!
   }
 
   input AutomationNodeInput {

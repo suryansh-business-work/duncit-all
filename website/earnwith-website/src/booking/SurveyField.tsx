@@ -1,6 +1,5 @@
 import { crmSurveyAnswer, crmToggleSurveyOption, type CrmSurveyAnswers, type CrmSurveyFieldAnswer } from '@duncit/utils';
-import type { BookingCopy } from './copy';
-import type { SurveyQuestion } from './operations';
+import type { BookingCopy, SurveyQuestion } from '@duncit/earn-meeting';
 import { FIELD, LABEL } from './ui';
 
 interface Props {

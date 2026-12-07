@@ -19,6 +19,7 @@ import {
 import { emitToSupportAgents, emitToSupportUser } from '@microservices/chat/support/supportChat.socket';
 import { reopenDeadline, reopenExpired } from '@modules/support/reopenWindow';
 import { ticketNo } from '@microservices/chat/support/unifiedTickets.service';
+import { announceTicket } from './ticket.slack';
 import { sendEmail, sendHtmlEmail } from '@services/email/email.service';
 import {
   buildTranscriptArtifact,
@@ -431,6 +432,7 @@ export const ticketService = {
 
     const pub = await toPub(doc);
     emitToSupportAgents('ticket:new', pub);
+    announceTicket(doc, { name: pub.user.name, phone: pub.user.phone });
     await notifyTicketRaiser('SUPPORT_TICKET_CREATED', doc);
     return pub;
   },

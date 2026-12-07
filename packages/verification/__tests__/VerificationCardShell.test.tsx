@@ -3,7 +3,7 @@
  * reads its title, chip and reject reason from the shared tables rather than
  * from literals — that is the drift the package exists to close.
  */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import VerificationCardShell from '../src/mui/VerificationCardShell';
@@ -25,9 +25,9 @@ describe('VerificationCardShell', () => {
     expect(screen.getByText('Not Verified')).toBeInTheDocument();
   });
 
-  it('titles the card as a heading so a screen reader can jump between rows', () => {
+  it('titles the card as a heading, read with its status, so a screen reader can jump between rows', () => {
     render(<VerificationCardShell item={row()} />);
-    expect(screen.getByRole('heading', { level: 3, name: 'Identity' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Identity Not Verified' })).toBeInTheDocument();
   });
 
   it('reads a settled row as verified', () => {
@@ -87,6 +87,24 @@ describe('VerificationCardShell', () => {
     render(<VerificationCardShell item={row({ type: 'PAN', status: 'REJECTED', vendor_check: { state: 'MISMATCH', registered_name: 'A RAO' } })} />);
     expect(screen.queryByTestId('verification-PAN-vendor-note')).not.toBeInTheDocument();
     expect(screen.queryByTestId('verification-PAN-record-name')).not.toBeInTheDocument();
+  });
+
+  it('is a green, closed accordion once verified, and opens on a tap', () => {
+    render(<VerificationCardShell item={row({ type: 'PHONE', status: 'VERIFIED_BY_APP' })} />);
+    expect(screen.getByTestId('verification-PHONE')).toHaveAttribute('data-state', 'verified');
+    const header = screen.getByRole('button', { name: /Phone number/ });
+    expect(header).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(header);
+    expect(header).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('is a yellow, open accordion while not verified — rejected and under review included', () => {
+    for (const status of ['NOT_SUBMITTED', 'PENDING', 'REJECTED'] as const) {
+      const { unmount } = render(<VerificationCardShell item={row({ status })} />);
+      expect(screen.getByTestId('verification-IDENTITY')).toHaveAttribute('data-state', 'unverified');
+      expect(screen.getByRole('button', { name: /Identity/ })).toHaveAttribute('aria-expanded', 'true');
+      unmount();
+    }
   });
 
   it('renders the action slot beneath the chip', () => {

@@ -1203,15 +1203,15 @@ const refused = await dictation.start(); // 'UNSUPPORTED' | 'PERMISSION' | null
   labels={{ open, title, unavailable, modes: { LIVE: { label, hint }, LIVE_ACCURATE: { label, hint } } }}
 />
 
-{dictation.phase !== 'IDLE' && (
+{dictation.phase === 'LISTENING' && (
   <DictationBar
     levels={dictation.levels}
-    reading={dictation.phase === 'READING'}
     heard={dictation.heard}
     labels={{ cancel, done, send, listening, reading }} // localized by the screen
-    onEnd={(end) => endDictation(end, dictation, { typed, setText, send })}
+    onEnd={(end) => endDictation(end, dictation, { typed, setText, send })} // setText: the React state setter
   />
 )}
+{dictation.phase === 'READING' && <Typography role="status">{reading}</Typography>} // the box stays usable; disable only the mic
 ```
 
 - `useDictation` measures the microphone through a Web Audio analyser every `DICTATION_TICK_MS` and keeps
@@ -1219,8 +1219,11 @@ const refused = await dictation.start(); // 'UNSUPPORTED' | 'PERMISSION' | null
   and throws when `transcribe` throws, so the screen says why. `cancel()` throws the clip away (`endDictation`
   also uses it for Send with live words on screen, which sends `heard` at once instead of waiting). The
   microphone is released on unmount.
-- `DictationBar` announces "listening" / "reading" to screen readers; while reading, a spinner replaces
-  the wave and the buttons wait. `heard` is written above the wave, at most three lines with the newest
+- Nothing blocks the box: the bar shows only while `LISTENING`. Stop puts the live words in the box at once and
+  `endDictation` finishes the read behind it (`READING`): better words replace the live ones only while the box
+  still holds them untouched, so an edit made meanwhile wins. Only the mic waits while reading.
+- `DictationBar` announces "listening" / "reading" to screen readers; given `reading`, a spinner replaces
+  the wave and the buttons wait (optional, off by default). `heard` is written above the wave, at most three lines with the newest
   in sight. It holds no copy of its own: pass the labels.
 - `DictationMicButton` is one pill holding the up arrow and the mic, as in a video call. The arrow opens a
   menu above it (`menuitemradio` items). Without `mode`/`onModeChange` it is only the mic. `off` keeps

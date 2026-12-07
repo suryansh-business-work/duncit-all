@@ -40,6 +40,7 @@ import {
   EmployeeExpensePage,
   ExpenseDashboardPage,
   ExpenseSettingsPage,
+  SlackAlertsPage,
   PayoutCyclesPage,
   StartupDashboardPage,
 } from './pages/finance';
@@ -113,6 +114,7 @@ export default function App() {
       <Route path="/employee-expenses" element={authed(<EmployeeExpensePage />)} />
       <Route path="/expenses/dashboard" element={authed(<ExpenseDashboardPage />)} />
       <Route path="/settings/expenses" element={authed(<ExpenseSettingsPage />)} />
+      <Route path="/settings/slack-alerts" element={authed(<SlackAlertsPage />)} />
       {MOVED_TO_LOYALTY.map(([from, to]) => (
         <Route key={from} path={from} element={<MovedToLoyalty to={to} />} />
       ))}

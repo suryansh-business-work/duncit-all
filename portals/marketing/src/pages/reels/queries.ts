@@ -113,68 +113,76 @@ export const REEL_SPEC_FIELDS = gql`
   }
 `;
 
-export const REEL_PROJECT = gql`
-  query ReelProject($id: ID!) {
-    reelProject(id: $id) {
+/** Everything the studio draws a reel from: the one selection both the query and a chat turn's answer use. */
+export const REEL_PROJECT_FIELDS = gql`
+  fragment ReelProjectFields on ReelProject {
+    id
+    name
+    drive_url
+    drive_folder_id
+    duration_ms
+    cover_at_ms
+    created_by
+    created_at
+    updated_at
+    assets {
       id
+      kind
+      source
       name
-      drive_url
-      drive_folder_id
+      mime_type
+      drive_file_id
+      url
+      thumbnail_url
       duration_ms
-      cover_at_ms
-      created_by
-      created_at
-      updated_at
-      assets {
-        id
-        kind
-        source
-        name
-        mime_type
-        drive_file_id
-        url
-        thumbnail_url
-        duration_ms
-        width
-        height
-        size_bytes
-        licence
-        attribution
-        provider_id
-      }
-      spec {
-        ...ReelSpecFields
-      }
-      messages {
-        id
-        role
-        text
-        asset_ids
-        restorable
-        failed
-        fix_url
-        at
-      }
-      variants {
-        platform
-        caption
-        hashtags
-        title
-      }
-      checks {
-        name
-        pass
-        detail
-      }
-      posts {
-        post_id
-        platform
-        permalink
-        published_at
-      }
+      width
+      height
+      size_bytes
+      licence
+      attribution
+      provider_id
+    }
+    spec {
+      ...ReelSpecFields
+    }
+    messages {
+      id
+      role
+      text
+      asset_ids
+      restorable
+      failed
+      fix_url
+      at
+    }
+    variants {
+      platform
+      caption
+      hashtags
+      title
+    }
+    checks {
+      name
+      pass
+      detail
+    }
+    posts {
+      post_id
+      platform
+      permalink
+      published_at
     }
   }
   ${REEL_SPEC_FIELDS}
+`;
+
+export const REEL_PROJECT = gql`
+  query ReelProject($id: ID!) {
+    reelProject(id: $id) {
+      ...ReelProjectFields
+    }
+  }
+  ${REEL_PROJECT_FIELDS}
 `;
 
 /** Stock from one library — Pexels or Pixabay footage, Jamendo music — one page at a time. */
@@ -353,12 +361,14 @@ export const REMOVE_REEL_ASSET = gql`
   }
 `;
 
+/** A chat turn answers with the whole reel, so the transcript and the player change without a second read. */
 export const SEND_REEL_MESSAGE = gql`
   mutation SendReelMessage($input: ReelMessageInput!) {
     sendReelMessage(input: $input) {
-      id
+      ...ReelProjectFields
     }
   }
+  ${REEL_PROJECT_FIELDS}
 `;
 
 export const RESTORE_REEL_VERSION = gql`

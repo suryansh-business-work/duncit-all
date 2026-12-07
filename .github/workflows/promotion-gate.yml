@@ -7,20 +7,22 @@ name: Promotion gate
 #      every page critical, and the API must be ready.
 # A build that compiles or a test suite at 100% coverage proves neither.
 #
-# Runs on every PR into main (so the PR shows it before anyone merges), and is
-# called by deploy.yml as the first job of a production deploy, so a merge
-# that skipped the PR check still cannot reach production.
+# Called by merge-ready.yml on every PR into main — AFTER the staging deploy of
+# the PR's commit passed, so it judges that deploy and not the one before it —
+# and by deploy.yml as the first job of a production deploy, so a merge that
+# skipped the PR check still cannot reach production.
 on:
-  pull_request:
-    branches: [main]
   workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Keyed by event as well as ref: merge-ready runs on pull_request_target, whose
+# github.ref is refs/heads/main — the same ref as a production deploy — and a
+# PR check must never cancel the gate in front of a production release.
 concurrency:
-  group: promotion-gate-${{ github.ref }}
+  group: promotion-gate-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

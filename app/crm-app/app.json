@@ -2,7 +2,7 @@
   "expo": {
     "name": "Duncit CRM",
     "slug": "duncit-crm",
-    "version": "1.0.20",
+    "version": "1.0.68",
     "orientation": "portrait",
     "scheme": "duncitcrm",
     "userInterfaceStyle": "automatic",
@@ -114,7 +114,19 @@
         {
           "photosPermission": "Duncit CRM opens your photo library when you attach photos or videos to a lead or an email template.",
           "cameraPermission": "Duncit CRM does not take photos. iOS asks for this note because the photo picker it uses can open the camera.",
-          "microphonePermission": "Duncit CRM does not record audio. It only plays back call recordings."
+          "microphonePermission": "Duncit CRM uses the microphone only when you tap the mic to speak a note, and turns what you say into text."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Duncit CRM uses the microphone only when you tap the mic to speak a note, and turns what you say into text.",
+          "speechRecognitionPermission": "Duncit CRM turns what you say into the note while you speak.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.as",
+            "com.google.android.tts"
+          ]
         }
       ]
     ],

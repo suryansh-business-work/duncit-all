@@ -3,10 +3,13 @@ import { DetailSkeleton } from '@/components/Skeleton';
 import { useVerifications, type Verification } from '@/hooks/useVerifications';
 import { useKycActions } from '@/hooks/useKycActions';
 import { useVerificationOptions } from '@/hooks/useVerificationOptions';
+import { useNumberVerification } from '@/hooks/useNumberVerification';
+import { isContactField } from '@duncit/verification';
 
 import { AadhaarOtpCard } from './AadhaarOtpCard';
 import { AddressCard } from './AddressCard';
 import { BankAccountCard } from './BankAccountCard';
+import { ContactNumberCard } from './ContactNumberCard';
 import { DocumentNumberCard } from './DocumentNumberCard';
 import { EmailCard } from './EmailCard';
 import { IdentityCard } from './IdentityCard';
@@ -14,7 +17,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /** Verification — Identity is a document upload, Address a structured form,
- * Email a terminal app chip, Aadhaar and PAN a number with the card, and the
+ * Email a terminal app chip, the phone and WhatsApp numbers a code by SMS /
+ * WhatsApp, Aadhaar and PAN a number with the card, and the
  * bank account / UPI Razorpay's ₹1 check. RN twin of mWeb's VerificationPage. */
 export function VerificationScreen() {
   const { t } = useTranslation();
@@ -30,6 +34,7 @@ export function VerificationScreen() {
   } = useVerifications();
   const kyc = useKycActions(reload);
   const options = useVerificationOptions();
+  const numbers = useNumberVerification(reload);
 
   if (isLoading && items.length === 0) {
     return (
@@ -94,6 +99,18 @@ export function VerificationScreen() {
           onPickImage={kyc.pickImage}
           onPickPdf={kyc.pickPdf}
           onSubmit={(value, doc) => kyc.submitDocumentNumber(kind, value, doc)}
+        />
+      );
+    }
+    if (isContactField(item.type)) {
+      return (
+        <ContactNumberCard
+          key={item.type}
+          item={item}
+          field={item.type}
+          busy={numbers.busyField === item.type}
+          onRequest={numbers.request}
+          onConfirm={numbers.confirm}
         />
       );
     }

@@ -26,6 +26,9 @@
     "test:coverage": "vitest run --coverage",
     "e2e": "node ../../scripts/e2e-no-surface.mjs @duncit/utils"
   },
+  "dependencies": {
+    "@duncit/gql-types": "workspace:*"
+  },
   "devDependencies": {
     "@duncit/i18n": "workspace:*",
     "typescript": "^7.0.2",

@@ -3,7 +3,7 @@ import { aiLimitRefusal } from '@modules/ai/aiLimits/aiLimits.guard';
 import { openAiUsageService } from '@modules/ai/openaiUsage/openaiUsage.service';
 import { OPENAI_TASKS, openAiTaskKind, type OpenAiTaskKey } from '@modules/ai/openaiUsage/openaiUsage.tasks';
 import { readError, resolveConfig } from '@services/openai/openai.client';
-import { ASK_DUNCIT_VOICE, INTEL_VOICE } from '@modules/ai/speech/integration/voice.integrations';
+import { ASK_DUNCIT_VOICE, CHAT_VOICE, INTEL_VOICE } from '@modules/ai/speech/integration/voice.integrations';
 import { transcribeVoice, type VoiceOutcome } from '@modules/ai/speech/speech.interactive';
 import { HARD_LIMITS } from '../askDuncit.constants';
 
@@ -73,6 +73,9 @@ function localOutcome(outcome: Extract<VoiceOutcome, { handled: true }>): VoiceR
   return { ok: false, code: outcome.code === 'NOTHING_HEARD' ? 'EMPTY' : 'UPSTREAM', message: outcome.message };
 }
 
+/** The self-hosted engine's integration each voice task is counted under; Ask Duncit's otherwise. */
+const VOICE_INTEGRATION: Partial<Record<OpenAiTaskKey, string>> = { 'intel.transcribe': INTEL_VOICE, 'chat.transcribe': CHAT_VOICE };
+
 export async function transcribe(audio: Buffer, mime: string, opts: { model: string; userId: string; language?: string; task?: OpenAiTaskKey }): Promise<VoiceResult<string>> {
   const startedAt = Date.now();
   // Duncit Intel reuses this under its own AI Features switch and usage label.
@@ -90,7 +93,7 @@ export async function transcribe(audio: Buffer, mime: string, opts: { model: str
     return { ok: false, code: 'LIMIT_REACHED', message: off.message };
   }
   // Our own engine first. It answers "not mine" while it is off, and OpenAI does it as before.
-  const integration = task === 'intel.transcribe' ? INTEL_VOICE : ASK_DUNCIT_VOICE;
+  const integration = VOICE_INTEGRATION[task] ?? ASK_DUNCIT_VOICE;
   const local = await transcribeVoice({ integration, audio, mimeType: mime, language: opts.language, userId: opts.userId });
   if (local.handled) return localOutcome(local);
   const gate = await ready(task, opts.model, opts.userId);

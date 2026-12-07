@@ -51,6 +51,7 @@ import { startShiprocketScheduler } from '@modules/commerce/shiprocket/shiprocke
 import { whatsappAdminService } from '@modules/platform/whatsapp/whatsapp.admin';
 import { startWhatsappScheduler } from '@modules/platform/whatsapp/whatsapp.scheduler';
 import { startMeetingReminderScheduler } from '@modules/survey/meeting.reminder';
+import { startOnboardingDeliveryScheduler } from '@modules/survey/integration/onboardingDelivery';
 import { startCheckoutNudgeScheduler } from '@modules/finance/payment/payment.checkoutNudge';
 import { startCoinExpiryReminderScheduler } from '@modules/finance/coin/coin.expiryReminder';
 import { startCommissionOfferScheduler } from '@modules/engagement/commissionOffer/commissionOffer.notify';
@@ -167,6 +168,7 @@ import { attachCallStreamServer } from '@modules/crm/call/realtime/realtime.serv
 import { buildShiprocketWebhookRouter } from '@modules/commerce/shiprocket/shiprocket.webhook';
 import { buildPayoutWebhookRouter } from '@modules/finance/payout/payout.webhook';
 import { buildVenueApiRouter } from '@modules/venues/publicApi/venueApi.router';
+import { buildOnboardingApiRouter } from '@modules/survey/integration/onboardingApi.router';
 import { buildCampaignTrackingRouter } from '@modules/crm/marketing/tracking.router';
 import { buildShortLinkRouter } from '@modules/crm/marketing/shortLink.router';
 import { buildWebsiteExperienceRouter } from '@modules/crm/marketing/websiteExperience/shared/wx.router';
@@ -944,6 +946,8 @@ async function bootstrap() {
   // Onboarding calls: a reminder to the applicant ahead of a scheduled meeting
   // (Onboarding > Meetings > Availability sets how far ahead).
   startMeetingReminderScheduler();
+  // Signed onboarding callbacks and OpenWA notices: retries with backoff, then dead-letter.
+  startOnboardingDeliveryScheduler();
   // One nudge to a member who left a pod checkout unpaid (Admin > Pods > Pod
   // Settings > Unfinished Booking Nudge).
   startCheckoutNudgeScheduler();
@@ -1187,6 +1191,8 @@ async function bootstrap() {
   // Public developer REST API — approved venues + slot booking, x-api-key auth
   // (parses its own JSON, carries its own CORS for the Developers portal).
   app.use('/api/v1', buildVenueApiRouter());
+  // Onboarding API (partner integrations): scoped API keys, per-integration switch and rate limit.
+  app.use('/onboarding-api/v1', buildOnboardingApiRouter());
 
   // Marketing-campaign open pixel + tracked link redirects. Hit by mail
   // clients, so: public, no CORS, and never an error page.

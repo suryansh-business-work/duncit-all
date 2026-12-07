@@ -35,7 +35,6 @@ export default defineConfig({
         'src/apollo.ts',
         // Runtime URL config — branches switch on the build-time `DEV` flag;
         // verified by the production build + e2e base URL, not reachable in units.
-        'src/config/url-configs.ts',
         // GraphQL document module: gql tags + the AiPrompt interface only, no logic.
         'src/pages/prompt-library/queries.ts',
         // Cypress component specs live beside their form; run by Cypress, not vitest.

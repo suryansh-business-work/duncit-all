@@ -31,6 +31,8 @@ interface Props<T extends FieldValues> {
   maxLength?: number;
   /** Marks the label, as the portal does; the schema is what enforces it. */
   required?: boolean;
+  /** A control beside the label (a boxed field's mic). */
+  labelAction?: ReactNode;
   /** A control inside the field's end, e.g. show/hide password. */
   trailing?: ReactNode;
   testID?: string;
@@ -68,6 +70,7 @@ export function TextField<T extends FieldValues>({
   variant = 'boxed',
   icon,
   trailing,
+  labelAction,
   numeric,
   maxLength,
   required = false,
@@ -120,9 +123,12 @@ export function TextField<T extends FieldValues>({
   return (
     <YStack gap="$1">
       {pill ? null : (
-        <Label htmlFor={id} fontWeight="600">
-          {required ? `${label} *` : label}
-        </Label>
+        <XStack alignItems="center" justifyContent="space-between" gap="$2">
+          <Label htmlFor={id} fontWeight="600" flexShrink={1}>
+            {required ? `${label} *` : label}
+          </Label>
+          {labelAction}
+        </XStack>
       )}
       {multiline && !pill ? (
         <TextArea {...shared} minHeight={110} borderColor={error ? '$danger' : '$inputBorder'} />

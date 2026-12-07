@@ -11,7 +11,7 @@ describe('developers-portal appConfig', () => {
     expect(appConfig.requiredRoles).toContain('DEVELOPERS_MANAGER');
   });
 
-  it('exposes Dashboard + API Keys + API Reference nav', () => {
-    expect(appConfig.nav.map((n) => n.to)).toEqual(['/', '/keys', '/docs']);
+  it('exposes Dashboard, API Keys, API Reference and the Onboarding API pages in the nav', () => {
+    expect(appConfig.nav.map((n) => n.to)).toEqual(['/', '/keys', '/docs', '/onboarding-api', '/onboarding-api/logs']);
   });
 });

@@ -20,6 +20,7 @@ export const CRM_LEAD_VERIFICATIONS = gql`
         status
         document_url
         reject_reason
+        contact_number
         address {
           line1
           line2

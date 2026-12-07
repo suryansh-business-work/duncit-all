@@ -1,11 +1,11 @@
 import { useState, type KeyboardEvent } from 'react';
-import { IconButton, InputBase, Paper, Stack, Tooltip } from '@mui/material';
+import { IconButton, InputBase, Paper, Stack, Tooltip, Typography } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import StopCircleIcon from '@mui/icons-material/StopCircle';
 import { useTranslation } from '@duncit/app-settings';
 import { notifyError } from '@duncit/dialogs';
 import { DictationBar, useDictation } from '@duncit/ui';
-import { dictationLanguage, endDictation, type DictationEnd } from '@duncit/utils';
+import { dictationLanguage, endDictation, type DictationBox, type DictationEnd } from '@duncit/utils';
 import { intelLog } from '../../../lib/logger';
 import { transcribeAudio } from '../../../lib/rest';
 import type { IntelModel } from '../../../graphql/chat';
@@ -27,7 +27,8 @@ interface Props {
   busy: boolean;
   streaming: boolean;
   draft: string;
-  onDraft: (text: string) => void;
+  /** The draft, or how to change it (the state setter): a late spoken word must not undo an edit. */
+  onDraft: DictationBox['setText'];
   /** The question and the ids of the images / PDFs attached to it. */
   onSend: (text: string, attachmentIds: string[]) => void;
   onStop: () => void;
@@ -83,7 +84,9 @@ export default function Composer(props: Readonly<Props>) {
     listening: t('intel.composer.micListening'),
     reading: t('intel.composer.micReading'),
   };
-  const speaking = dictation.phase !== 'IDLE';
+  const speaking = dictation.phase === 'LISTENING';
+  /** The words are still being read: the box is free, only the mic waits. */
+  const reading = dictation.phase === 'READING';
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
@@ -97,13 +100,17 @@ export default function Composer(props: Readonly<Props>) {
       {speaking ? (
         <DictationBar
           levels={dictation.levels}
-          reading={dictation.phase === 'READING'}
           heard={dictation.heard}
           labels={dictationLabels}
           onEnd={(end) => {
             endSpeaking(end).catch(() => undefined);
           }}
         />
+      ) : null}
+      {reading ? (
+        <Typography role="status" variant="caption" color="text.secondary" sx={{ px: 1 }} data-testid="intel-mic-reading">
+          {dictationLabels.reading}
+        </Typography>
       ) : null}
       {/* Hidden, not removed, while speaking: what was typed stays, with its caret. */}
       <Stack direction="row" spacing={0.5} sx={{ alignItems: 'flex-end', px: 0.5, display: speaking ? 'none' : 'flex' }}>
@@ -141,7 +148,7 @@ export default function Composer(props: Readonly<Props>) {
           </Tooltip>
         )}
       </Stack>
-      <ComposerControls value={settings} onChange={onSettings} models={models} defaultModel={defaultModel} deepThinkModel={deepThinkModel} environments={environments} allowedSources={allowedSources} mic={dictation} disabled={busy || streaming || speaking} />
+      <ComposerControls value={settings} onChange={onSettings} models={models} defaultModel={defaultModel} deepThinkModel={deepThinkModel} environments={environments} allowedSources={allowedSources} mic={dictation} disabled={busy || streaming || speaking} micBusy={reading} />
     </Paper>
   );
 }

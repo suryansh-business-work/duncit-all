@@ -9,6 +9,8 @@ import {
   CRM_FUNNEL_BUNDLE,
   CRM_LEADS_DASHBOARD_BUNDLE,
   CRM_WA_LEADS_BUNDLE,
+  EXTERNAL_SURVEYS_BUNDLE,
+  EXTERNAL_SURVEY_RECORDS_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   MARKETING_BUNDLE,
   MWEB_BUNDLE,
@@ -54,6 +56,11 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...UI_BUNDLE,
   // verification.*: the Verification tab's row names, statuses and vendor notes, as the portal's tab shows them.
   ...VERIFICATION_BUNDLE,
+  // externalSurveyRecords.* + the shared survey labels: the External Surveys tab, worded as the portal's tab.
+  ...EXTERNAL_SURVEY_RECORDS_BUNDLE,
+  externalSurveys: {
+    common: catalogueBranch(catalogueBranch(EXTERNAL_SURVEYS_BUNDLE, 'externalSurveys'), 'common'),
+  },
   // The profile screen's email and WhatsApp switches, and the mweb.* keys the shared
   // profile and password rules word their messages with (the portal's profile page ships the same).
   ...MAIL_PREFERENCE_BUNDLE,

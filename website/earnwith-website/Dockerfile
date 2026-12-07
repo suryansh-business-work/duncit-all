@@ -71,21 +71,17 @@ COPY packages/communication/package.json ./packages/communication/
 COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
 COPY packages/verification/package.json ./packages/verification/
+# @duncit/earn-meeting: the role pages' booking flow and policy drawer.
+COPY packages/earn-meeting/package.json ./packages/earn-meeting/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile
 
-# Cross-site/API URLs are baked into the Astro bundle at build time. Empty
-# defaults keep the in-code production fallbacks; the staging pipeline passes
-# staging.*.duncit.com values here.
+# The API URL is baked into the Astro bundle at build time. Every product
+# domain (mWeb, earnwith, …) comes from the server during the build: Tech →
+# Environment → Product Domains, via @duncit/brand/product-domains-build.
 ARG PUBLIC_GRAPHQL_URL=
-ARG PUBLIC_MWEB_URL=
-ARG PUBLIC_MAIN_SITE_URL=
-ARG PUBLIC_EARNWITH_URL=
-ENV PUBLIC_EARNWITH_URL=$PUBLIC_EARNWITH_URL
 ENV PUBLIC_GRAPHQL_URL=$PUBLIC_GRAPHQL_URL
-ENV PUBLIC_MWEB_URL=$PUBLIC_MWEB_URL
-ENV PUBLIC_MAIN_SITE_URL=$PUBLIC_MAIN_SITE_URL
 
 COPY website/earnwith-website ./website/earnwith-website
 COPY packages/logs ./packages/logs
@@ -101,6 +97,9 @@ COPY packages/regex ./packages/regex
 # renders the shared human check, and the check reads its copy from i18n.
 COPY packages/i18n ./packages/i18n
 COPY packages/captcha ./packages/captcha
+# @duncit/earn-meeting — the booking flow's logic, hooks and policy reader (SOURCE:
+# Astro bundles it). Its own dependencies (captcha, i18n, regex, utils) are above.
+COPY packages/earn-meeting ./packages/earn-meeting
 RUN pnpm --filter earnwith-website build
 
 # --- runner ---

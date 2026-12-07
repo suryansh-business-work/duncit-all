@@ -29,6 +29,7 @@ import {
 import { VerificationCards, fallbackT } from '@duncit/verification/mui';
 import { defineDemo, defineDemos } from '../types';
 import { ROSTER_ITEMS } from './verification-roster';
+import { contactNumberDemo } from './verification-contact';
 
 interface RosterMock {
   /** Exactly what `myVerifications` answers with. */
@@ -181,4 +182,6 @@ export default defineDemos('verification', [
       'Base64 fallback only': isDocumentTooLarge({ base64: mock.base64 }),
     }),
   }),
+
+  contactNumberDemo,
 ]);

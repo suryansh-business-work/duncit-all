@@ -555,6 +555,10 @@ export const reelTypeDefs = gql`
     project_id: ID!
     text: String!
     uploads: [ReelUploadInput!]
+    "The model that answers this turn, exactly as aiChatModelProviders lists it; the Reel Studio prompt's model when empty."
+    model: String
+    "The effort for that model, one aiChatModelProviders lists for it; the model's own when empty."
+    effort: String
   }
 
   input ReelConceptInput {

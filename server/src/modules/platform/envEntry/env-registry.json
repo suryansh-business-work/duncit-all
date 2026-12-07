@@ -104,8 +104,9 @@
     {
       "key": "DOMAINS",
       "label": "Domains & DNS",
-      "description": "Registrar and DNS providers",
+      "description": "Product domains, registrar and DNS providers",
       "categories": [
+        "PRODUCT_DOMAINS",
         "GODADDY",
         "CLOUDFLARE"
       ]
@@ -1600,6 +1601,7 @@
         "server/src/modules/platform/appBuild/appBuild.apps.ts",
         "server/src/modules/platform/appBuild/appBuild.service.ts",
         "server/src/modules/platform/e2eRun/e2eRun.service.ts",
+        "server/src/modules/platform/slack/alerts/slackAlert.service.ts",
         "server/src/modules/platform/slack/slack.gateway.ts",
         "server/src/modules/platform/slack/slack.service.ts",
         "server/src/services/notify/staffAlert.ts"
@@ -1642,6 +1644,7 @@
             "type": "text"
           },
           "usedIn": [
+            "server/src/modules/platform/slack/alerts/slackAlert.service.ts",
             "server/src/modules/platform/slack/slack.service.ts",
             "server/src/services/notify/staffAlert.ts"
           ]
@@ -1656,6 +1659,7 @@
             "type": "text"
           },
           "usedIn": [
+            "server/src/modules/platform/slack/alerts/slackAlert.service.ts",
             "server/src/modules/platform/slack/slack.service.ts"
           ]
         },
@@ -1756,6 +1760,32 @@
           "hint": "Channel ID staging Duncit CRM APKs announce to; blank uses the Duncit CRM production builds channel (CRM portal → Download CRM App → Settings, or Tech → Mobile Applications → Settings → Notifications)",
           "envKey": "SLACK_CRM_ANDROID_STAGING_BUILDS_CHANNEL",
           "description": "Channel the internal Duncit CRM app's staging CI builds announce to, so testers get each staging APK apart from production releases.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appBuild.apps.ts"
+          ]
+        },
+        {
+          "name": "venue_android_builds_channel",
+          "label": "Venue Studio Production Builds Channel (optional)",
+          "hint": "Channel ID production Venue Studio builds (Android and iOS) announce to; blank uses the member app builds channel of the platform (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_VENUE_ANDROID_BUILDS_CHANNEL",
+          "description": "Channel the public Venue Studio app's production CI builds and store releases announce to, so the venue team sees them without the member app's build noise.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appBuild.apps.ts"
+          ]
+        },
+        {
+          "name": "venue_android_staging_builds_channel",
+          "label": "Venue Studio Staging Builds Channel (optional)",
+          "hint": "Channel ID staging Venue Studio builds (Android and iOS) announce to; blank uses the Venue Studio production builds channel (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_VENUE_ANDROID_STAGING_BUILDS_CHANNEL",
+          "description": "Channel the public Venue Studio app's staging CI builds announce to, so venue-app testers get each staging build apart from production releases.",
           "validation": {
             "type": "text"
           },
@@ -2082,6 +2112,35 @@
           ]
         },
         {
+          "name": "venue_package_name",
+          "label": "Venue Studio Package Name",
+          "hint": "The Venue Studio app id on Google Play (app/venue-app/app.json → android.package), e.g. com.duncit.venuestudio. Must differ from the other package names above",
+          "envKey": "GOOGLE_PLAY_VENUE_PACKAGE_NAME",
+          "description": "App id of the public Venue Studio app for venue owners on Google Play. Venue Studio builds release under it, never under the member or CRM app.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
+          "name": "venue_service_account_json",
+          "label": "Venue Studio Service Account Key (JSON, optional)",
+          "hint": "Leave blank to release Venue Studio with the key above. Fill it when Venue Studio is in another Play Console account or needs a key of its own",
+          "secret": true,
+          "envKey": "GOOGLE_PLAY_VENUE_SERVICE_ACCOUNT_JSON",
+          "description": "Service account that releases the Venue Studio app, when it must not be the member app’s.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
           "name": "reports_bucket",
           "label": "Reports Cloud Storage Bucket (App Insights)",
           "hint": "Play Console → Download reports → Statistics → Copy Cloud Storage URI, e.g. gs://pubsite_prod_rev_01234567890123456789. Also grant the service account \"View app information and download bulk reports\" in Users and permissions",
@@ -2357,6 +2416,20 @@
           ]
         },
         {
+          "name": "venue_bundle_id",
+          "label": "Venue Studio Bundle ID",
+          "hint": "The Venue Studio app’s bundle identifier (app/venue-app/app.json → ios.bundleIdentifier), e.g. com.duncit.venuestudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Venue Studio iOS build",
+          "envKey": "APP_STORE_CONNECT_VENUE_BUNDLE_ID",
+          "description": "iOS bundle id of the public Venue Studio app. The venue-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
           "name": "crm_demo_server_url",
           "label": "Duncit CRM Demo Server URL (optional)",
           "hint": "The review server store reviewers sign in to. Leave blank until that server exists; blank hides the demo workspace in the app",
@@ -2523,6 +2596,267 @@
           },
           "usedIn": [
             "server/src/modules/platform/cloudflare/cloudflare.gateway.ts"
+          ]
+        }
+      ]
+    },
+    "PRODUCT_DOMAINS": {
+      "label": "Product Domains",
+      "description": "The address of every Duncit website, app and console that links, emails and canonicals point to",
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL",
+      "envFallback": true,
+      "usedIn": [
+        "server/src/config/url-configs.ts",
+        "server/src/modules/crm/marketing/campaigns/email/email.render.ts"
+      ],
+      "fields": [
+        {
+          "name": "main_site",
+          "label": "Main website",
+          "hint": "e.g. https://duncit.com (blank: the server's own setting, then https://duncit.com or its staging twin)",
+          "envKey": "PUBLIC_SITE_URL",
+          "description": "duncit.com: canonicals, sitemaps, footer and consent links on every surface.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts",
+            "server/src/modules/crm/marketing/campaigns/email/email.render.ts"
+          ]
+        },
+        {
+          "name": "mweb",
+          "label": "Mobile web (mWeb)",
+          "hint": "e.g. https://mweb.duncit.com (blank: the server's own setting, then https://mweb.duncit.com or its staging twin)",
+          "envKey": "MWEB_BASE_URL",
+          "description": "Where every \"open in Duncit\" link, booking deep link and signup button lands.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts",
+            "server/src/modules/crm/marketing/campaigns/email/email.render.ts"
+          ]
+        },
+        {
+          "name": "earnwith",
+          "label": "Earn With Duncit website",
+          "hint": "e.g. https://earnwith.duncit.com (blank: the server's own setting, then https://earnwith.duncit.com or its staging twin)",
+          "envKey": "EARNWITH_URL",
+          "description": "Onboarding-meeting links on every website, the store and the public meeting page.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "partners_site",
+          "label": "Partners website",
+          "hint": "e.g. https://partners.duncit.com (blank: the server's own setting, then https://partners.duncit.com or its staging twin)",
+          "envKey": "PARTNERS_SITE_URL",
+          "description": "The partners marketing site the other websites and campaigns link to.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "partners_app",
+          "label": "Partner app",
+          "hint": "e.g. https://partners-app.duncit.com (blank: the server's own setting, then https://partners-app.duncit.com or its staging twin)",
+          "envKey": "PARTNERS_APP_URL",
+          "description": "The partner console hosts, venues and brands sign in to; onboarding journeys send people here.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "ads_site",
+          "label": "Ads website",
+          "hint": "e.g. https://ads.duncit.com (blank: the server's own setting, then https://ads.duncit.com or its staging twin)",
+          "envKey": "ADS_SITE_URL",
+          "description": "The advertising marketing site the other websites link to.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "ads_portal",
+          "label": "Ads console",
+          "hint": "e.g. https://ads-portal.duncit.com (blank: the server's own setting, then https://ads-portal.duncit.com or its staging twin)",
+          "envKey": "ADS_URL",
+          "description": "Where an advertiser submits and tracks an ad; the ad decision emails link back here.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "ecomm_store",
+          "label": "Pet store",
+          "hint": "e.g. https://ecomm.duncit.com (blank: the server's own setting, then https://ecomm.duncit.com or its staging twin)",
+          "envKey": "ECOMM_URL",
+          "description": "The pet store: its canonicals, sitemap and order emails, and the store console's preview links.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "admin",
+          "label": "Admin console",
+          "hint": "e.g. https://admin.duncit.com (blank: the server's own setting, then https://admin.duncit.com or its staging twin)",
+          "envKey": "ADMIN_URL",
+          "description": "Links from Finance and the alert emails into the admin console.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "tech",
+          "label": "Tech console",
+          "hint": "e.g. https://tech.duncit.com (blank: the server's own setting, then https://tech.duncit.com or its staging twin)",
+          "envKey": "TECH_URL",
+          "description": "Where Google OAuth returns an operator to, and the CRM's links into Tech.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "marketing",
+          "label": "Marketing console",
+          "hint": "e.g. https://marketing.duncit.com (blank: the server's own setting, then https://marketing.duncit.com or its staging twin)",
+          "envKey": "MARKETING_URL",
+          "description": "Where a social network's OAuth returns the marketer to, and the AI console's links into Marketing.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "finance",
+          "label": "Finance console",
+          "hint": "e.g. https://finance.duncit.com (blank: the server's own setting, then https://finance.duncit.com or its staging twin)",
+          "envKey": "FINANCE_URL",
+          "description": "The Loyalty console's links into Finance.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "loyalty",
+          "label": "Loyalty console",
+          "hint": "e.g. https://loyalty.duncit.com (blank: the server's own setting, then https://loyalty.duncit.com or its staging twin)",
+          "envKey": "LOYALTY_URL",
+          "description": "Finance's links into the Loyalty console.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "support",
+          "label": "Support console",
+          "hint": "e.g. https://support.duncit.com (blank: the server's own setting, then https://support.duncit.com or its staging twin)",
+          "envKey": "SUPPORT_URL",
+          "description": "Where the store console sends a ticket to be worked.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "tests",
+          "label": "Tests console",
+          "hint": "e.g. https://tests.duncit.com (blank: the server's own setting, then https://tests.duncit.com or its staging twin)",
+          "envKey": "TESTS_URL",
+          "description": "Where an E2E run's Slack message links back to.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "products",
+          "label": "Products console",
+          "hint": "e.g. https://products.duncit.com (blank: the server's own setting, then https://products.duncit.com or its staging twin)",
+          "envKey": "PRODUCTS_URL",
+          "description": "Where a submitted brand is reviewed; its emails link here.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "intel",
+          "label": "Intel console",
+          "hint": "e.g. https://intel.duncit.com (blank: the server's own setting, then https://intel.duncit.com or its staging twin)",
+          "envKey": "INTEL_URL",
+          "description": "Where \"Connect with Google\" returns a person after Google's consent screen.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "uploads",
+          "label": "Uploads console",
+          "hint": "e.g. https://uploads.duncit.com (blank: the server's own setting, then https://uploads.duncit.com or its staging twin)",
+          "envKey": "UPLOADS_URL",
+          "description": "Where a link to an uploaded file's history points.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
+          "name": "pods",
+          "label": "Pods console",
+          "hint": "e.g. https://pods.duncit.com (blank: the server's own setting, then https://pods.duncit.com or its staging twin)",
+          "envKey": "PODS_URL",
+          "description": "Where the pod change-request queue lives; its alerts link here.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
           ]
         }
       ]
@@ -2965,6 +3299,7 @@
       "docUrl": "https://console.anthropic.com/settings/keys",
       "apiDocsUrl": "https://platform.claude.com/docs/en/api/overview",
       "usedIn": [
+        "server/src/modules/ai/chatModels/chatModels.anthropic.ts",
         "server/src/modules/crm/marketing/social/social.inbox.ai.ts",
         "server/src/services/anthropic/anthropic.client.ts",
         "server/src/services/openai/openai.client.ts"
@@ -2982,6 +3317,7 @@
             "required": true
           },
           "usedIn": [
+            "server/src/modules/ai/chatModels/chatModels.anthropic.ts",
             "server/src/modules/crm/marketing/social/social.inbox.ai.ts",
             "server/src/services/openai/openai.client.ts"
           ]
@@ -3755,7 +4091,9 @@
         ".github/workflows/e2e.yml",
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
-        ".github/workflows/stress-test.yml"
+        ".github/workflows/stress-test.yml",
+        ".github/workflows/venue-android-build.yml",
+        ".github/workflows/venue-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_TOKEN_STAGING": {
@@ -3773,7 +4111,9 @@
         ".github/workflows/e2e.yml",
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
-        ".github/workflows/stress-test.yml"
+        ".github/workflows/stress-test.yml",
+        ".github/workflows/venue-android-build.yml",
+        ".github/workflows/venue-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_EMAIL": {
@@ -3791,7 +4131,9 @@
         ".github/workflows/e2e.yml",
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
-        ".github/workflows/stress-test.yml"
+        ".github/workflows/stress-test.yml",
+        ".github/workflows/venue-android-build.yml",
+        ".github/workflows/venue-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_PASSWORD": {
@@ -3809,7 +4151,9 @@
         ".github/workflows/e2e.yml",
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
-        ".github/workflows/stress-test.yml"
+        ".github/workflows/stress-test.yml",
+        ".github/workflows/venue-android-build.yml",
+        ".github/workflows/venue-ios-build.yml"
       ]
     },
     "SONAR_HOST_URL": {
@@ -3865,7 +4209,8 @@
       },
       "usedIn": [
         ".github/workflows/android-build.yml",
-        ".github/workflows/crm-android-build.yml"
+        ".github/workflows/crm-android-build.yml",
+        ".github/workflows/venue-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_STORE_PASSWORD": {
@@ -3877,7 +4222,8 @@
       },
       "usedIn": [
         ".github/workflows/android-build.yml",
-        ".github/workflows/crm-android-build.yml"
+        ".github/workflows/crm-android-build.yml",
+        ".github/workflows/venue-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_KEY_ALIAS": {
@@ -3889,7 +4235,8 @@
       },
       "usedIn": [
         ".github/workflows/android-build.yml",
-        ".github/workflows/crm-android-build.yml"
+        ".github/workflows/crm-android-build.yml",
+        ".github/workflows/venue-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_KEY_PASSWORD": {
@@ -3901,7 +4248,8 @@
       },
       "usedIn": [
         ".github/workflows/android-build.yml",
-        ".github/workflows/crm-android-build.yml"
+        ".github/workflows/crm-android-build.yml",
+        ".github/workflows/venue-android-build.yml"
       ]
     },
     "MWEB_ANDROID_CERT_SHA256": {

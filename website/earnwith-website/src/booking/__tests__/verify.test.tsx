@@ -3,13 +3,12 @@ import { useState } from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BookingApiError } from '../api';
-import { fill } from '../copy';
+import { BookingApiError, fill } from '@duncit/earn-meeting';
 import { CaptchaField, type CaptchaValue } from '../verify/CaptchaField';
 import { CodeEntry } from '../verify/CodeEntry';
 import { EmailStep } from '../verify/EmailStep';
 import { WhatsAppStep } from '../verify/WhatsAppStep';
-import { CAPTCHA, captchaCopy, copy, deferred, mockApi, ok, refused, URL } from './fixtures';
+import { CAPTCHA, captchaCopy, copy, deferred, mockApi, ok, refused, URL } from '@duncit/earn-meeting/testing';
 
 afterEach(() => vi.unstubAllGlobals());
 

@@ -7,8 +7,9 @@ import { openaiChat, type OpenAiMessage } from '@services/openai/openai.client';
 import { openAiGraphQLError } from '@services/openai/openai.errors';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
 import { logs } from '@observability/log';
-import { ASK_BOTS, BOT_BY_KEY } from './askBot.bots';
-import { findPage, navigationMap } from './askBot.catalog';
+import { ASK_BOTS, BOT_BY_KEY, canUseBot } from './askBot.bots';
+import { botVariables } from './askBot.context';
+import { findPage } from './askBot.catalog';
 import { SURFACE_BY_KEY } from './askBot.surfaces';
 import { callerEnvironment, surfaceUrl, type RequestHeaders } from './askBot.links';
 
@@ -63,25 +64,26 @@ const badRequest = (message: string) =>
  */
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
+type UnavailableReason = 'NOT_CONFIGURED' | 'DISABLED' | null;
+
 /**
- * The bot list. Availability is one question — is there an OpenAI key — so it is
- * asked once rather than per bot.
+ * The bots this caller may use. The OpenAI key is one question, asked once; each
+ * bot then has its own AI Features switch, so one can be off while another
+ * answers. A bot kept to a team (`roles`) is not listed for anyone outside it.
  */
-export async function listBots() {
-  const [apiKey, enabled] = await Promise.all([
+export async function listBots(callerRoles: readonly string[] = []) {
+  const bots = ASK_BOTS.filter((bot) => canUseBot(bot, callerRoles));
+  const [apiKey, ...enabled] = await Promise.all([
     getRuntimeEnvValue('OPENAI_API_KEY'),
-    isAiFeatureEnabled('askbot.navigation'),
+    ...bots.map((bot) => isAiFeatureEnabled(bot.task)),
   ]);
   const configured = !!apiKey.trim();
-  let reason: 'NOT_CONFIGURED' | 'DISABLED' | null = null;
-  if (!configured) reason = 'NOT_CONFIGURED';
-  else if (!enabled) reason = 'DISABLED';
-  return ASK_BOTS.map((bot) => ({
-    key: bot.key,
-    icon: bot.icon,
-    is_available: reason === null,
-    unavailable_reason: reason,
-  }));
+  return bots.map((bot, index) => {
+    let reason: UnavailableReason = null;
+    if (!configured) reason = 'NOT_CONFIGURED';
+    else if (!enabled[index]) reason = 'DISABLED';
+    return { key: bot.key, icon: bot.icon, is_available: reason === null, unavailable_reason: reason };
+  });
 }
 
 /**
@@ -141,17 +143,36 @@ function toMessages(history: AskBotTurn[] | null | undefined, message: string): 
   return [...turns, { role: 'user', content: message }];
 }
 
-export async function chat(args: AskBotChatArgs, userId: string | null, req: RequestHeaders | null) {
+/** What the person has been asking about: this question plus their recent turns. */
+const searchQuery = (history: AskBotTurn[] | null | undefined, message: string): string =>
+  [
+    ...(history ?? [])
+      .filter((turn) => turn?.role === 'USER')
+      .slice(-HISTORY_TURNS)
+      .map((turn) => text(turn.content)),
+    message,
+  ].join(' ');
+
+export async function chat(
+  args: AskBotChatArgs,
+  userId: string | null,
+  req: RequestHeaders | null,
+  callerRoles: readonly string[] = []
+) {
   const bot = BOT_BY_KEY.get(args.bot_key);
   if (!bot) throw badRequest('Unknown bot');
+  // Server-side, not just a hidden row: a team bot answers from internal knowledge.
+  if (!canUseBot(bot, callerRoles)) {
+    throw new GraphQLError('Access Denied', { extensions: { code: 'FORBIDDEN' } });
+  }
   const message = text(args.message).slice(0, MAX_MESSAGE);
   if (!message) throw badRequest('A question is required');
 
   // Only a system turn is library-owned here: the user turn is the person's own
   // question, so there is no fixed wording for an operator to edit.
-  const system = await resolvePrompt(bot.prompt_key, { navigation_map: navigationMap() });
+  const system = await resolvePrompt(bot.prompt_key, await botVariables(bot, searchQuery(args.history, message)));
   const result = await openaiChat({
-    task: 'askbot.navigation',
+    task: bot.task,
     model: system.model,
     messages: [{ role: 'system', content: system.content }, ...toMessages(args.history, message)],
     // The reply is a contract the resolver parses, not a voice — near-zero

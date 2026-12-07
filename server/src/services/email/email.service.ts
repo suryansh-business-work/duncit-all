@@ -890,6 +890,17 @@ export function sendEarnMeetingOtpEmail(opts: { to: string; name: string; otp: s
   });
 }
 
+/** The code a respondent types at the end of an AUTH external survey on duncit.com. */
+export function sendSurveyOtpEmail(opts: { to: string; name: string; otp: string; expiresMinutes: string }) {
+  return sendEmail({
+    to: opts.to,
+    subject: 'Your Duncit survey verification code',
+    template: 'survey-email-otp',
+    category: 'authentication',
+    vars: opts,
+  });
+}
+
 /**
  * "Your password was changed" — the notice AFTER a password moves, whichever
  * door moved it.

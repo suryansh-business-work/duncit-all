@@ -4,11 +4,13 @@ import { BANK_PAYOUT_METHODS } from '@modules/finance/finance/bankAccount';
 /**
  * The verification kinds a user can submit (B22).
  *
- * AADHAAR, PAN and BANK_ACCOUNT came later; LEGACY_VERIFICATION_TYPES is the
- * list app versions released before them know how to draw, and what
- * `myVerifications` returns when a caller does not name the types it wants.
+ * AADHAAR, PAN and BANK_ACCOUNT came later, then PHONE and WHATSAPP (the
+ * account's own numbers, proved by a code over SMS and WhatsApp).
+ * LEGACY_VERIFICATION_TYPES is the list app versions released before them know
+ * how to draw, and what `myVerifications` returns when a caller does not name
+ * the types it wants.
  */
-export const VERIFICATION_TYPES = ['IDENTITY', 'ADDRESS', 'EMAIL', 'AADHAAR', 'PAN', 'BANK_ACCOUNT'] as const;
+export const VERIFICATION_TYPES = ['IDENTITY', 'ADDRESS', 'EMAIL', 'PHONE', 'WHATSAPP', 'AADHAAR', 'PAN', 'BANK_ACCOUNT'] as const;
 export type VerificationType = (typeof VERIFICATION_TYPES)[number];
 export const LEGACY_VERIFICATION_TYPES: readonly VerificationType[] = ['IDENTITY', 'ADDRESS', 'EMAIL'];
 

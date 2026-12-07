@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { z } from 'zod';
+import { logs } from '@observability/log';
 import { openToken, sealToken } from '@modules/crm/marketing/social/social.tokens';
 import { parseChatId, CHAT_ID_HELP } from '@modules/crm/whatsapp/whatsapp.chat-id';
 import { issuesText } from '@utils/zod-issues';
@@ -134,17 +135,35 @@ export async function updateOpenWaSettings(raw: unknown, by: { id: string; super
   return getOpenWaSettings();
 }
 
-/** The webhook HMAC key in the clear, minted and sealed on first use. */
+/**
+ * The stored secret in the clear; '' when there is none, or when it was sealed with another stack's key
+ * (staging's database is cloned from production's). The secret is this server's own and is pushed to the
+ * gateway on every webhook tick, so an unreadable one is replaced rather than left to fail every tick.
+ */
+function readableSecret(sealed: string | undefined): string {
+  if (!sealed) return '';
+  try {
+    return openToken(sealed);
+  } catch (error) {
+    logs.server.warn('platform.openwa', 'webhookSecret', { error, msg: 'the stored webhook secret could not be opened; minting a new one' });
+    return '';
+  }
+}
+
+/** The webhook HMAC key in the clear, minted and sealed on first use, and again when the stored one cannot be opened. */
 export async function webhookSecret(): Promise<string> {
   const row = await OpenWaSettingsModel.findOne({ key: OPENWA_SETTINGS_KEY }).select('webhook_secret').lean<OpenWaSettingsDoc>();
-  const stored = row?.webhook_secret ? openToken(row.webhook_secret) : '';
+  const stored = readableSecret(row?.webhook_secret);
   if (stored) return stored;
   const minted = randomBytes(32).toString('hex');
+  // Replace only what was read (nothing, or the exact unreadable value), so a secret another server
+  // saved meanwhile is kept.
+  const unreadable = row?.webhook_secret ? [{ webhook_secret: row.webhook_secret }] : [];
   // Only the first writer wins, so two servers starting together agree on one secret: the loser's
   // upsert collides on the unique key (11000) and it reads the winner's secret below.
   try {
     await OpenWaSettingsModel.updateOne(
-      { key: OPENWA_SETTINGS_KEY, $or: [{ webhook_secret: '' }, { webhook_secret: { $exists: false } }] },
+      { key: OPENWA_SETTINGS_KEY, $or: [{ webhook_secret: '' }, { webhook_secret: { $exists: false } }, ...unreadable] },
       { $set: { webhook_secret: sealToken(minted) }, $setOnInsert: { key: OPENWA_SETTINGS_KEY } },
       { upsert: true }
     );

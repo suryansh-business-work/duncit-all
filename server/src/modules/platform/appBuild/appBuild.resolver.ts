@@ -1,3 +1,4 @@
+import { GraphQLError } from 'graphql';
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import { appBuildService } from './appBuild.service';
@@ -11,7 +12,7 @@ import {
   iosSigningForBuild,
   type IosSigningFileKind,
 } from './iosSigning.service';
-import { crmIosSigningBundle, generateCrmIosSigning } from './iosSigning.crm';
+import { companionIosSigningBundle, crmIosSigningBundle, generateCompanionIosSigning, isCompanionApp } from './iosSigning.crm';
 import type { ReleaseConfirmation } from '@modules/platform/mobileApp/releasePolicy';
 import type { TableQueryInput } from '@utils/table-query';
 
@@ -117,11 +118,20 @@ export const appBuildResolvers = {
     generateIosSigning: (_p: unknown, args: { app?: AppBuildApp | null }, ctx: GraphQLContext) => {
       const user = requireRole(ctx, BUILDS_MANAGE);
       const by = user.email ?? user.id;
-      return args.app === 'CRM' ? generateCrmIosSigning(by) : generateIosSigning(by);
+      return isCompanionApp(args.app) ? generateCompanionIosSigning(args.app, by) : generateIosSigning(by);
     },
     crmIosSigningBundle: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const user = requireRole(ctx, BUILDS_MANAGE);
       return crmIosSigningBundle(user.email ?? user.id);
+    },
+    appIosSigningBundle: (_p: unknown, args: { app: AppBuildApp }, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, BUILDS_MANAGE);
+      if (!isCompanionApp(args.app)) {
+        throw new GraphQLError('The member app signs with its own identity: read iosSigningBundle.', {
+          extensions: { code: 'BAD_USER_INPUT' },
+        });
+      }
+      return companionIosSigningBundle(args.app, user.email ?? user.id);
     },
     downloadIosSigningFile: (
       _p: unknown,

@@ -71,6 +71,12 @@ describe('scope bookkeeping', () => {
     expect(new Set(SLACK_BOT_SCOPES).size).toBe(SLACK_BOT_SCOPES.length);
   });
 
+  it('keeps channel management optional, so a token without it still reads as healthy', () => {
+    expect(SLACK_OPTIONAL_SCOPES).toEqual(['channels:join', 'files:write', 'channels:manage', 'groups:write', 'users:read.email']);
+    // conversations.members rides on the read scopes every install already holds.
+    expect(missingBotScopes('channels:read,groups:read,team:read,chat:write,channels:history,groups:history,users:read')).toEqual([]);
+  });
+
   it('lists exactly the required scopes a token lacks, tolerating stray spaces', () => {
     const allButTwo = SLACK_BOT_SCOPES.filter((s) => s !== 'team:read' && s !== 'users:read');
     expect(missingBotScopes(` ${allButTwo.join(' , ')} ,`)).toEqual(['team:read', 'users:read']);

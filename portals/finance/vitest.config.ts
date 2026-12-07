@@ -49,7 +49,6 @@ export default defineConfig({
         'src/apollo.ts', // thin Apollo client factory
         'src/theme.ts', // pure re-export barrel of @duncit/theme
         'src/config/app-config.ts', // static per-portal config data
-        'src/config/url-configs.ts', // static URL config (build-time DEV branch)
         'src/pages/finance/invoice-management-page/types.ts', // type-only + empty-form constant
         'src/pages/finance/startup-dashboard/types.ts', // type-only declarations
         'src/**/*.types.{ts,tsx}', // type-only declarations

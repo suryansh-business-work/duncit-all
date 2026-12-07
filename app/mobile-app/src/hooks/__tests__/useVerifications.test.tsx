@@ -83,7 +83,7 @@ describe('useVerifications', () => {
     expect(result.current.items).toHaveLength(3);
   });
 
-  it('asks for every type, Aadhaar, PAN and the bank account included, and can re-read', async () => {
+  it('asks for every type, Aadhaar, PAN, the bank account, phone and WhatsApp included, and can re-read', async () => {
     const { result } = await loaded();
     const types = (mockRequest.mock.calls[0][1] as { types: string[] }).types;
     expect([...types].sort()).toEqual([
@@ -93,6 +93,8 @@ describe('useVerifications', () => {
       'EMAIL',
       'IDENTITY',
       'PAN',
+      'PHONE',
+      'WHATSAPP',
     ]);
     await act(async () => {
       await result.current.reload();

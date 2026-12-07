@@ -2,7 +2,8 @@ import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
 import type { AppBuildApp, AppBuildPlatform } from './appBuild.model';
-import { MOBILE_APPS, otherApp } from './appRegistry';
+import { appFilter } from './appBuild.apps';
+import { MOBILE_APPS, otherApps } from './appRegistry';
 import { StoreListingModel, type IStoreListing } from './storeListing.model';
 import { ascToken } from './appStoreConnect.gateway';
 import { listCategories } from './ascListing.gateway';
@@ -96,7 +97,7 @@ const copyOf = (doc: IStoreListing): Record<string, unknown> => {
  */
 export async function getStoreListing(app: AppBuildApp = 'DUNCIT', platform?: AppBuildPlatform | null): Promise<IStoreListing> {
   if (!platform) {
-    if (app === 'CRM') throw badInput('Name the platform: Duncit CRM has one listing for Android and one for iOS.');
+    if (app !== 'DUNCIT') throw badInput(`Name the platform: ${MOBILE_APPS[app].name} has one listing for Android and one for iOS.`);
     return upsertListing(LEGACY_KEY, {});
   }
   const key = listingKey(app, platform);
@@ -162,23 +163,26 @@ const imagesOf = (doc: IStoreListing): string[] =>
   [...LIST_FIELDS.flatMap((field) => doc[field] ?? []), doc.android_feature_graphic, doc.android_icon].filter(Boolean);
 
 /**
- * One app's listing must never carry the other's: the public app's screenshots
+ * One app's listing must never carry another's: the public app's screenshots
  * on the private one (or the reverse) is how an internal app ends up described
- * to strangers. The same image or the same description on both is refused.
+ * to strangers. The same image or the same description on two is refused.
+ * Website screens are the member app's alone: the public websites play them.
  */
 async function assertOwnContent(doc: IStoreListing, app: AppBuildApp): Promise<void> {
-  if (app === 'CRM' && doc.website_screenshots.length > 0) {
-    throw badInput('Duncit CRM has no website screens: they are shown on the public websites.');
+  if (app !== 'DUNCIT' && doc.website_screenshots.length > 0) {
+    throw badInput(`${MOBILE_APPS[app].name} has no website screens: they are shown on the public websites.`);
   }
-  const other = otherApp(app);
-  const theirs = await StoreListingModel.find(other === 'CRM' ? { app: 'CRM' } : { app: { $ne: 'CRM' } });
-  const taken = new Set(theirs.flatMap(imagesOf));
-  if (imagesOf(doc).some((url) => taken.has(url))) {
-    throw badInput(`An image here belongs to the ${MOBILE_APPS[other].name} listing. Upload this application’s own.`);
-  }
+  const images = imagesOf(doc);
   const description = doc.description.trim();
-  if (description && theirs.some((l) => l.description.trim() === description)) {
-    throw badInput(`This description is the ${MOBILE_APPS[other].name} listing’s. Write one for this application.`);
+  for (const other of otherApps(app)) {
+    const theirs = await StoreListingModel.find(appFilter(other));
+    const taken = new Set(theirs.flatMap(imagesOf));
+    if (images.some((url) => taken.has(url))) {
+      throw badInput(`An image here belongs to the ${MOBILE_APPS[other].name} listing. Upload this application’s own.`);
+    }
+    if (description && theirs.some((l) => l.description.trim() === description)) {
+      throw badInput(`This description is the ${MOBILE_APPS[other].name} listing’s. Write one for this application.`);
+    }
   }
 }
 

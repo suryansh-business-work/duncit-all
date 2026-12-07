@@ -28,6 +28,8 @@ export const appConfig = {
     { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
     { label: 'API Keys', labelKey: 'shell.nav.apiKeys', to: '/keys', icon: 'key' },
     { label: 'API Reference', labelKey: 'shell.nav.apiReference', to: '/docs', icon: 'docs' },
+    { label: 'Onboarding API', labelKey: 'shell.nav.onboardingApi', to: '/onboarding-api', icon: 'code' },
+    { label: 'Integration Logs', labelKey: 'shell.nav.integrationLogs', to: '/onboarding-api/logs', icon: 'hub' },
   ],
   modules: [],
 } satisfies AppConfig;

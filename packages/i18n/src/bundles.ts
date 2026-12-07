@@ -30,6 +30,10 @@ import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { EARN_ROLES_BUNDLE } from './bundles/earn-roles';
+import { ONBOARDING_MEETING_BUNDLE } from './bundles/onboarding-meeting';
+import { EXTERNAL_SURVEYS_BUNDLE } from './bundles/external-surveys';
+import { EXTERNAL_SURVEY_RECORDS_BUNDLE } from './bundles/external-survey-records';
+import { SURVEY_PUBLIC_BUNDLE } from './bundles/survey-public';
 import { HEALTH_APPEAL_BUNDLE } from './bundles/health-appeal';
 import { DISCOVER_NEARBY_BUNDLE } from './bundles/discover-nearby';
 import { ASK_DUNCIT_BUNDLE } from './bundles/ask-duncit';
@@ -44,12 +48,14 @@ import { MEDIA_BUNDLE } from './bundles/media';
 import { AD_REQUEST_BUNDLE } from './bundles/ad-request';
 import { UI_BUNDLE } from './bundles/ui';
 import { VERIFICATION_BUNDLE } from './bundles/verification';
+import { ONBOARDING_INTEGRATIONS_BUNDLE } from './bundles/onboarding-integrations';
 import { WITHDRAW_BUNDLE } from './bundles/withdraw';
 import { AVAILABILITY_BUNDLE } from './bundles/availability';
 import { PUBLIC_PAGE_BUNDLE } from './bundles/public-page';
 import { VENUE_SETTINGS_BUNDLE } from './bundles/venue-settings';
 import { VENUE_FOOD_OWNER_BUNDLE } from './bundles/venue-food-owner';
 import { VENUE_RENTALS_BUNDLE } from './bundles/venue-rentals';
+import { VENUE_APP_BUNDLE } from './bundles/venue-app';
 import { STUDIO_MENU_BUNDLE } from './bundles/studio-menu';
 import { VENUE_PRICING_BUNDLE } from './bundles/venue-pricing';
 import { GIG_JOBS_BUNDLE } from './bundles/gig-jobs';
@@ -107,6 +113,7 @@ import { POD_FORM_BUNDLE } from './bundles/pod-form';
 import { CLUB_FORM_BUNDLE } from './bundles/club-form';
 import { POD_DETAILS_BUNDLE } from './bundles/pod-details';
 import { SUPPORT_BUNDLE } from './bundles/support';
+import { SLACK_ALERTS_BUNDLE } from './bundles/slack-alerts';
 import { TABS_BUNDLE } from './bundles/tabs';
 import { TECH_BUNDLE } from './bundles/tech';
 import { SPEECH_BUNDLE } from './bundles/speech';
@@ -174,6 +181,10 @@ export {
   GRIEVANCE_BUNDLE,
   VENUE_KIT_BUNDLE,
   EARN_ROLES_BUNDLE,
+  ONBOARDING_MEETING_BUNDLE,
+  EXTERNAL_SURVEYS_BUNDLE,
+  EXTERNAL_SURVEY_RECORDS_BUNDLE,
+  SURVEY_PUBLIC_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
   DISCOVER_NEARBY_BUNDLE,
   ASK_DUNCIT_BUNDLE,
@@ -221,6 +232,7 @@ export {
   CLUB_FORM_BUNDLE,
   POD_DETAILS_BUNDLE,
   SUPPORT_BUNDLE,
+  SLACK_ALERTS_BUNDLE,
   TABS_BUNDLE,
   TECH_BUNDLE,
   SPEECH_BUNDLE,
@@ -233,12 +245,14 @@ export {
   SIMULATOR_EDITOR_BUNDLE,
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
+  ONBOARDING_INTEGRATIONS_BUNDLE,
   WITHDRAW_BUNDLE,
   AVAILABILITY_BUNDLE,
   PUBLIC_PAGE_BUNDLE,
   VENUE_SETTINGS_BUNDLE,
   VENUE_FOOD_OWNER_BUNDLE,
   VENUE_RENTALS_BUNDLE,
+  VENUE_APP_BUNDLE,
   STUDIO_MENU_BUNDLE,
   VENUE_PRICING_BUNDLE,
   GIG_JOBS_BUNDLE,
@@ -428,6 +442,10 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   grievance: GRIEVANCE_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
   earnRoles: EARN_ROLES_BUNDLE,
+  onboardingMeeting: ONBOARDING_MEETING_BUNDLE,
+  externalSurveys: EXTERNAL_SURVEYS_BUNDLE,
+  externalSurveyRecords: EXTERNAL_SURVEY_RECORDS_BUNDLE,
+  surveyPublic: SURVEY_PUBLIC_BUNDLE,
   healthAppeal: HEALTH_APPEAL_BUNDLE,
   discoverNearby: DISCOVER_NEARBY_BUNDLE,
   askDuncit: ASK_DUNCIT_BUNDLE,
@@ -442,12 +460,14 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   adRequest: AD_REQUEST_BUNDLE,
   ui: UI_BUNDLE,
   verification: VERIFICATION_BUNDLE,
+  onboardingIntegrations: ONBOARDING_INTEGRATIONS_BUNDLE,
   withdraw: WITHDRAW_BUNDLE,
   availability: AVAILABILITY_BUNDLE,
   publicPage: PUBLIC_PAGE_BUNDLE,
   venueSettings: VENUE_SETTINGS_BUNDLE,
   venueFoodOwner: VENUE_FOOD_OWNER_BUNDLE,
   venueRentals: VENUE_RENTALS_BUNDLE,
+  venueApp: VENUE_APP_BUNDLE,
   studioMenu: STUDIO_MENU_BUNDLE,
   venuePricing: VENUE_PRICING_BUNDLE,
   gigJobs: GIG_JOBS_BUNDLE,
@@ -506,6 +526,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   clubForm: CLUB_FORM_BUNDLE,
   podDetailsPanel: POD_DETAILS_BUNDLE,
   support: SUPPORT_BUNDLE,
+  slackAlerts: SLACK_ALERTS_BUNDLE,
   tabs: TABS_BUNDLE,
   tech: TECH_BUNDLE,
   techMobile: TECH_MOBILE_BUNDLE,

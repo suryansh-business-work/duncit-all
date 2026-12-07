@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { SurveyModel, SurveyResponseModel, type SurveyKind } from './survey.model';
+import { onAppSurveySubmitted } from './external/internalSurveyHooks';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 
@@ -276,7 +277,8 @@ export const surveyService = {
       { user_id: new Types.ObjectId(userId), survey_id: new Types.ObjectId(surveyId) },
       { $set: { kind: (survey as any).kind, answers: clean, submitted_at: new Date() } },
       { new: true, upsert: true, setDefaultsOnInsert: true }
-    );
+    ).orFail();
+    onAppSurveySubmitted(userId, surveyId, String(doc._id), clean.filter((a) => a.value || a.values.length > 0).length);
     return pubResponse(doc);
   },
 

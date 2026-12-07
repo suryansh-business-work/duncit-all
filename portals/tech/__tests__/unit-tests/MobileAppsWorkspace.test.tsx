@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Route, useLocation } from 'react-router';
 import { renderWithProviders } from '../testkit';
 import { ops, resetOps } from '../mocks/ops';
-import { crmApp, memberApp, mobilePlatform } from '../mocks/mobile-apps.mock';
+import { crmApp, memberApp, mobilePlatform, venueApp } from '../mocks/mobile-apps.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
@@ -18,7 +18,7 @@ vi.mock('../../src/pages/mobile-apps/settings/SettingsSectionView', () => ({
 import MobileAppsPage from '../../src/pages/mobile-apps';
 import AppWorkspacePage from '../../src/pages/mobile-apps/AppWorkspace';
 import MovedTo from '../../src/components/MovedTo';
-import { appPath, sectionsOf, switchAppPath } from '../../src/pages/mobile-apps/apps';
+import { APP_OF_SLUG, appPath, sectionsOf, SLUG_OF_APP, switchAppPath } from '../../src/pages/mobile-apps/apps';
 import EnvironmentSwitch from '../../src/pages/environment/EnvironmentSwitch';
 
 /** Tech → Mobile Applications: the overview of both apps, and each one's workspace. */
@@ -131,6 +131,20 @@ describe('an application’s workspace', () => {
     expect(screen.getByTestId('section')).toHaveTextContent('CRM ANDROID builds');
   });
 
+  it('opens Venue Studio as a public application of its own, and switches to it from either of the others', async () => {
+    seed([memberApp(), crmApp(), venueApp()]);
+    const { unmount } = mount('/mobile-apps/venue-studio/ios/testflight');
+    expect(await screen.findByTestId('mobile-app-name')).toHaveTextContent('Venue Studio by Duncit');
+    expect(screen.queryByTestId('mobile-app-private-notice')).not.toBeInTheDocument();
+    expect(screen.getByTestId('section')).toHaveTextContent('VENUE IOS testflight');
+    expect(screen.getByTestId('mobile-app-switch-venue-studio')).toHaveTextContent('Venue Studio');
+    unmount();
+    mount('/mobile-apps/duncit-crm/settings/signing');
+    fireEvent.click(await screen.findByTestId('mobile-app-switch-venue-studio'));
+    await waitFor(() => expect(where()).toBe('/mobile-apps/venue-studio/settings/signing'));
+    expect(screen.getByTestId('section')).toHaveTextContent('VENUE settings signing');
+  });
+
   it('opens each tab at its first page, and each page under it', async () => {
     mount('/mobile-apps/duncit/overview');
     fireEvent.click(await screen.findByTestId('mobile-app-tab-ios'));
@@ -208,6 +222,9 @@ describe('addresses', () => {
     expect(appPath('duncit')).toBe('/mobile-apps/duncit/overview');
     expect(appPath('duncit-crm', 'ios', 'releases')).toBe('/mobile-apps/duncit-crm/ios/releases');
     expect(switchAppPath('/mobile-apps/duncit/settings/signing', 'duncit-crm')).toBe('/mobile-apps/duncit-crm/settings/signing');
+    expect(appPath('venue-studio', 'android', 'builds')).toBe('/mobile-apps/venue-studio/android/builds');
+    expect(APP_OF_SLUG['venue-studio']).toBe('VENUE');
+    expect(SLUG_OF_APP.VENUE).toBe('venue-studio');
     expect(sectionsOf('overview')).toEqual([]);
     expect(sectionsOf('android')).toContain('testing');
   });

@@ -2,8 +2,11 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
+    // The root toolkit runs on the server too, so its tests stay in node; the
+    // ./mui tests opt into jsdom with a `@vitest-environment jsdom` docblock.
     environment: 'node',
     globals: false,
+    setupFiles: ['./vitest.setup.ts'],
     include: ['__tests__/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',

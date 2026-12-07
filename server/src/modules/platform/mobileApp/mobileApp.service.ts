@@ -68,7 +68,7 @@ async function latestRelease(app: AppBuildApp, platform: AppBuildPlatform) {
 }
 
 async function storeConnection(app: AppBuildApp, platform: AppBuildPlatform) {
-  if (platform === 'IOS') return { configured: (await readAscConfig(app)) !== null, shared: app === 'CRM' };
+  if (platform === 'IOS') return { configured: (await readAscConfig(app)) !== null, shared: app !== 'DUNCIT' };
   const [{ json, shared }, identifier] = await Promise.all([playAccountJson(app), configuredIdentifier(app, platform)]);
   return { configured: Boolean(json && identifier), shared };
 }

@@ -19,6 +19,7 @@ import {
   normalizeRatings,
   summarizeForPod,
 } from './bouncer.feedback';
+import { announceCallback, announceSos } from './bouncer.slack';
 import { UserModel } from '@modules/access/user/user.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { hasMarkedAttendance, markedPodIdsFor } from '@modules/pods/ticket/attendance.service';
@@ -301,6 +302,7 @@ export const bouncerService = {
 
     const pub = await toSosPub(doc);
     emit('bouncer:sos_new', pub, hostId ? String(hostId) : null);
+    announceSos(pub);
 
     // Fire-and-forget: the user needs an immediate ACK on their SOS button,
     // and push fan-out can take seconds. Failures are already swallowed inside.
@@ -426,6 +428,7 @@ export const bouncerService = {
 
     const pub = await toCallbackPub(doc);
     emit('bouncer:callback_new', pub);
+    announceCallback(pub);
     return pub;
   },
 

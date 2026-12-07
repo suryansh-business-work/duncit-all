@@ -5,7 +5,9 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "target": "es2022",
-    "lib": ["ES2022"],
+    // DOM: the server reads its own address through @duncit/utils (src/lib/site-url.ts),
+    // a browser-first package whose other modules name DOM types.
+    "lib": ["ES2022", "DOM"],
     "types": ["node"]
   },
   "include": ["server/**/*.ts", "src/lib/short-link.ts"]

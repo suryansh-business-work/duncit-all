@@ -1,4 +1,5 @@
-import { useController, useWatch } from 'react-hook-form';
+import { useController, useFormState, useWatch } from 'react-hook-form';
+import { crmEarlierStatuses } from '@duncit/utils';
 
 import { AssigneePicker } from '@/components/AssigneePicker';
 import { ChoiceField, type ChoiceOption } from '@/components/ChoiceField';
@@ -54,12 +55,17 @@ export function ChoiceControl({
   const value = useWatch({ control, name: field.name as never }) as unknown;
   const multiple = field.type === 'multi';
   const held = multiple ? listOf(value) : [textOf(value)];
+  const { defaultValues } = useFormState({ control });
+  const list = lists.config[field.list];
+  const saved = textOf((defaultValues as Record<string, unknown> | undefined)?.[field.name]);
+  const forwardOnly = field.type === 'choice' && field.forwardOnly === true;
   return (
     <ChoiceField
       control={control}
       name={field.name}
       label={t(field.labelKey)}
-      options={withHeld(lists.config[field.list], held)}
+      options={withHeld(list, held)}
+      disabledValues={forwardOnly ? crmEarlierStatuses(list, saved) : undefined}
       multiple={multiple}
       noneLabel={field.type === 'choice' && field.allowNone ? t('crmApp.editor.none') : undefined}
       searchLabel={t('crmApp.editor.search')}

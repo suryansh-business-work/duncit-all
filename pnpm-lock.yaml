@@ -2026,6 +2026,9 @@ importers:
       '@duncit/earn':
         specifier: workspace:*
         version: link:../earn
+      '@duncit/earn-meeting':
+        specifier: workspace:*
+        version: link:../earn-meeting
       '@duncit/entity-consoles':
         specifier: workspace:*
         version: link:../entity-consoles
@@ -2062,6 +2065,9 @@ importers:
       '@duncit/onboarding':
         specifier: workspace:*
         version: link:../onboarding
+      '@duncit/onboarding-integrations':
+        specifier: workspace:*
+        version: link:../onboarding-integrations
       '@duncit/pod-change-requests':
         specifier: workspace:*
         version: link:../pod-change-requests
@@ -2253,6 +2259,58 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/earn-meeting:
+    dependencies:
+      '@duncit/captcha':
+        specifier: workspace:*
+        version: link:../captcha
+      '@duncit/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../regex
+      '@duncit/utils':
+        specifier: workspace:*
+        version: link:../utils
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@testing-library/jest-dom':
+        specifier: ^7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitest/coverage-v8':
+        specifier: 3.2.4
+        version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      jsdom:
+        specifier: ^30.1.1
+        version: 30.1.1(@noble/hashes@2.4.0)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.92.0
+        version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 3.2.4
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
 
   packages/entity-consoles:
     dependencies:
@@ -2880,6 +2938,93 @@ importers:
         specifier: 3.2.4
         version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
 
+  packages/onboarding-integrations:
+    devDependencies:
+      '@apollo/client':
+        specifier: 4.3.8
+        version: 4.3.8(graphql-ws@6.4.3(crossws@0.3.5)(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@duncit/app-settings':
+        specifier: workspace:*
+        version: link:../app-settings
+      '@duncit/buttons':
+        specifier: workspace:*
+        version: link:../buttons
+      '@duncit/dialogs':
+        specifier: workspace:*
+        version: link:../dialogs
+      '@duncit/logs':
+        specifier: workspace:*
+        version: link:../logs
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../regex
+      '@duncit/table':
+        specifier: workspace:*
+        version: link:../table
+      '@duncit/tabs':
+        specifier: workspace:*
+        version: link:../tabs
+      '@duncit/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@hookform/resolvers':
+        specifier: ^7.0.10
+        version: 7.0.10(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(yup@1.7.1)(zod@4.6.7)
+      '@mui/icons-material':
+        specifier: ^9.6.0
+        version: 9.6.0(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+      '@mui/material':
+        specifier: ^9.6.0
+        version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
+      '@testing-library/jest-dom':
+        specifier: ^7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@testing-library/user-event':
+        specifier: ^14.6.13
+        version: 14.6.13(@testing-library/dom@10.4.2)
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitest/coverage-v8':
+        specifier: 3.2.4
+        version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      graphql:
+        specifier: 16.14.2
+        version: 16.14.2
+      jsdom:
+        specifier: ^30.1.1
+        version: 30.1.1(@noble/hashes@2.4.0)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.92.0
+        version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
+      react-router:
+        specifier: ^8.5.3
+        version: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 3.2.4
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+
   packages/pod-change-requests:
     dependencies:
       '@duncit/app-settings':
@@ -3505,15 +3650,63 @@ importers:
 
   packages/slack:
     devDependencies:
+      '@apollo/client':
+        specifier: 4.3.8
+        version: 4.3.8(graphql-ws@6.4.3(crossws@0.3.5)(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@duncit/app-settings':
+        specifier: workspace:*
+        version: link:../app-settings
+      '@duncit/buttons':
+        specifier: workspace:*
+        version: link:../buttons
+      '@hookform/resolvers':
+        specifier: ^7.0.10
+        version: 7.0.10(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(yup@1.7.1)(zod@4.6.7)
+      '@mui/icons-material':
+        specifier: ^9.6.0
+        version: 9.6.0(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+      '@mui/material':
+        specifier: ^9.6.0
+        version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
+      '@testing-library/jest-dom':
+        specifier: ^7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
       '@vitest/coverage-v8':
         specifier: 3.2.4
         version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      graphql:
+        specifier: 16.14.2
+        version: 16.14.2
+      jsdom:
+        specifier: ^30.1.1
+        version: 30.1.1(@noble/hashes@2.4.0)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.92.0
+        version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
       vitest:
         specifier: 3.2.4
         version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
 
   packages/slots:
     devDependencies:
@@ -3902,6 +4095,10 @@ importers:
         version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
 
   packages/utils:
+    dependencies:
+      '@duncit/gql-types':
+        specifier: workspace:*
+        version: link:../gql-types
     devDependencies:
       '@duncit/i18n':
         specifier: workspace:*
@@ -5860,6 +6057,9 @@ importers:
       '@duncit/logs':
         specifier: workspace:*
         version: link:../../packages/logs
+      '@duncit/onboarding-integrations':
+        specifier: workspace:*
+        version: link:../../packages/onboarding-integrations
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell
@@ -6392,6 +6592,9 @@ importers:
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell
+      '@duncit/slack':
+        specifier: workspace:*
+        version: link:../../packages/slack
       '@duncit/table':
         specifier: workspace:*
         version: link:../../packages/table
@@ -7852,6 +8055,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
+      '@duncit/captcha':
+        specifier: workspace:*
+        version: link:../../packages/captcha
       '@duncit/category':
         specifier: workspace:*
         version: link:../../packages/category
@@ -7861,6 +8067,9 @@ importers:
       '@duncit/dialogs':
         specifier: workspace:*
         version: link:../../packages/dialogs
+      '@duncit/earn-meeting':
+        specifier: workspace:*
+        version: link:../../packages/earn-meeting
       '@duncit/forms':
         specifier: workspace:*
         version: link:../../packages/forms
@@ -7873,6 +8082,9 @@ importers:
       '@duncit/media-picker':
         specifier: workspace:*
         version: link:../../packages/media-picker
+      '@duncit/onboarding-integrations':
+        specifier: workspace:*
+        version: link:../../packages/onboarding-integrations
       '@duncit/regex':
         specifier: workspace:*
         version: link:../../packages/regex
@@ -7882,6 +8094,9 @@ importers:
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell
+      '@duncit/slack':
+        specifier: workspace:*
+        version: link:../../packages/slack
       '@duncit/slots':
         specifier: workspace:*
         version: link:../../packages/slots
@@ -8679,6 +8894,9 @@ importers:
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell
+      '@duncit/slack':
+        specifier: workspace:*
+        version: link:../../packages/slack
       '@duncit/table':
         specifier: workspace:*
         version: link:../../packages/table
@@ -10187,6 +10405,9 @@ importers:
       '@duncit/captcha':
         specifier: workspace:*
         version: link:../../packages/captcha
+      '@duncit/earn-meeting':
+        specifier: workspace:*
+        version: link:../../packages/earn-meeting
       '@duncit/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
@@ -10369,6 +10590,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.0
         version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.49.0)(yaml@2.9.1))
+      '@vitest/coverage-v8':
+        specifier: 3.2.4
+        version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
@@ -10378,6 +10602,9 @@ importers:
       vite:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.49.0)(yaml@2.9.1)
+      vitest:
+        specifier: 3.2.4
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
 
   website/main-website:
     dependencies:
@@ -10393,6 +10620,9 @@ importers:
       '@duncit/logs':
         specifier: workspace:*
         version: link:../../packages/logs
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../../packages/regex
       '@duncit/user-core':
         specifier: workspace:*
         version: link:../../packages/user-core
@@ -10421,6 +10651,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: 3.2.4
         version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      jsdom:
+        specifier: ^30.1.1
+        version: 30.1.1(@noble/hashes@2.4.0)
       vite:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.49.0)(yaml@2.9.1)

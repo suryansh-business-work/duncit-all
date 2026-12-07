@@ -383,7 +383,7 @@ describe('the trail and the CRM tab', () => {
 
     const found = await crmLeadVerifications('HOST_LEAD', String(lead.insertedId));
     expect(found).toMatchObject({ user_id: userId, full_name: 'Asha Rao' });
-    expect(found.verifications).toHaveLength(6);
+    expect(found.verifications).toHaveLength(8);
     expect(found.verifications.find((v) => v.type === 'PAN')).toMatchObject({ status: 'PENDING', pan_number: '••••••234F' });
     await expect(crmLeadVerifications('HOST_LEAD', String(stranger.insertedId))).resolves.toEqual({ user_id: null, full_name: null, verifications: [] });
     await expect(crmLeadVerifications('HOST_LEAD', String(bare.insertedId))).resolves.toMatchObject({ user_id: null });

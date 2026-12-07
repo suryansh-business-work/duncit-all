@@ -227,6 +227,18 @@ export {
 } from './consent';
 export { startWebShortLinkAttribution } from './web-attribution';
 export {
+  PRODUCT_DOMAINS_TIMEOUT_MS,
+  PUBLIC_DOMAINS_QUERY,
+  environmentUrl,
+  fetchProductDomains,
+  isStagingGraphqlUrl,
+  productDomain,
+  productDomains,
+  setProductDomains,
+  type ProductDomainKey,
+  type ProductDomains,
+} from './product-domains';
+export {
   GENERIC_ERROR_MESSAGE,
   OFFLINE_MESSAGE,
   firstGraphQLError,
@@ -3526,6 +3538,7 @@ export {
   CRM_STAGE_PHASES,
   CRM_STAGE_TONES,
   crmBlankStage,
+  crmEarlierStatuses,
   crmFunnelPercent,
   crmFunnelPhaseGroups,
   crmFunnelSteps,
@@ -3567,3 +3580,14 @@ export {
   type CrmLeadsDashWordedGroup,
   type CrmLeadsDashWords,
 } from './crm-leads-dashboard';
+
+// External survey answers on the CRM lead page (portal + CRM app) and the Admin user page.
+export {
+  EXTERNAL_SURVEY_AUDIENCE_KEYS,
+  externalSurveyAnswerView,
+  externalSurveyAudienceKey,
+  externalSurveyDurationMs,
+  externalSurveyRespondedAt,
+  type ExternalSurveyAnswerLike,
+  type ExternalSurveyAnswerView,
+} from './external-survey-records';

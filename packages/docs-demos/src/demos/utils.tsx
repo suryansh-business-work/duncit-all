@@ -30,11 +30,13 @@ import { healthAppealDemos } from './utils/health-appeal';
 import { askDuncitDemos } from './utils/ask-duncit';
 import { venueKitDemos } from './utils/venue-kit';
 import { screenScrollDemos } from './utils/screen-scroll';
+import { productDomainsDemos } from './utils/product-domains';
 import { hrPayDemos } from './utils/hr-pay';
 import { aiLimitsDemos } from './utils/ai-limits';
 import { studioMenuDemos } from './utils/studio-menu';
 import { crmLeadFunnelDemos } from './utils/crm-lead-funnel';
 import { crmLeadsDashboardDemos } from './utils/crm-leads-dashboard';
+import { externalSurveyRecordsDemos } from './utils/external-survey-records';
 import { defineDemos } from '../types';
 
 export default defineDemos('utils', [
@@ -65,9 +67,11 @@ export default defineDemos('utils', [
   ...askDuncitDemos,
   ...venueKitDemos,
   ...screenScrollDemos,
+  ...productDomainsDemos,
   ...hrPayDemos,
   ...aiLimitsDemos,
   ...studioMenuDemos,
   ...crmLeadFunnelDemos,
   ...crmLeadsDashboardDemos,
+  ...externalSurveyRecordsDemos,
 ]);

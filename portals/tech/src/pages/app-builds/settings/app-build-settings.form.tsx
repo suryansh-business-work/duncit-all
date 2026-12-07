@@ -30,6 +30,8 @@ const FIELD_COPY: Record<ChannelField, { label: string; hint: string }> = {
   ios_staging_channel: { label: 'tech.appBuilds.iosStagingChannel', hint: 'tech.appBuilds.stagingChannelHint' },
   crm_channel: { label: 'tech.appBuilds.crmChannel', hint: 'tech.appBuilds.crmChannelHint' },
   crm_staging_channel: { label: 'tech.appBuilds.crmStagingChannel', hint: 'tech.appBuilds.crmStagingChannelHint' },
+  venue_channel: { label: 'tech.appBuilds.venueChannel', hint: 'tech.appBuilds.venueChannelHint' },
+  venue_staging_channel: { label: 'tech.appBuilds.venueStagingChannel', hint: 'tech.appBuilds.venueStagingChannelHint' },
 };
 
 /** The Slack channels one application's builds are announced in. */

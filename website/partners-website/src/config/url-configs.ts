@@ -1,34 +1,19 @@
-// `astro dev` is local by definition, so a dev server targets the local API
-// without anyone remembering a flag. PUBLIC_IS_DEVELOPMENT still forces the
-// dev targets for a built preview.
-const isDevelopment = import.meta.env.DEV || import.meta.env.PUBLIC_IS_DEVELOPMENT === 'true';
+// Where every link on the partner site goes. The addresses are the Tech
+// portal's Product Domains, fetched while the site is built
+// (@duncit/brand/product-domains-build); without that answer each falls back
+// to localhost under `astro dev` (or PUBLIC_IS_DEVELOPMENT=true), the staging
+// twin for a staging build, else production.
+import { siteDomains } from '@duncit/brand/site-domains';
 
-// Localhost targets in dev, production hosts otherwise. Every cross-site
-// link goes through this map so environments never leak into each other.
-const urls = isDevelopment
-  ? {
-      graphqlUrl: 'http://localhost:2001/graphql',
-      siteUrl: 'http://localhost:2004',
-      mainSiteUrl: 'http://localhost:2000',
-      partnersAppUrl: 'http://localhost:2005',
-      earnwithUrl: 'http://localhost:2025',
-      mwebUrl: 'http://localhost:2003',
-    }
-  : {
-      graphqlUrl: 'https://server.duncit.com/graphql',
-      siteUrl: 'https://partners.duncit.com',
-      mainSiteUrl: 'https://duncit.com',
-      partnersAppUrl: 'https://partners-app.duncit.com',
-      earnwithUrl: 'https://earnwith.duncit.com',
-      mwebUrl: 'https://mweb.duncit.com',
-    };
+const built = typeof __DUNCIT_PRODUCT_DOMAINS__ === 'undefined' ? undefined : __DUNCIT_PRODUCT_DOMAINS__;
+const { isDevelopment, graphqlUrl, domain } = siteDomains(import.meta.env, built);
 
 export const urlConfigs = {
   isDevelopment,
-  graphqlUrl: import.meta.env.PUBLIC_GRAPHQL_URL || urls.graphqlUrl,
-  siteUrl: import.meta.env.PUBLIC_PARTNERS_SITE_URL || urls.siteUrl,
-  mainSiteUrl: import.meta.env.PUBLIC_MAIN_SITE_URL || urls.mainSiteUrl,
-  partnersAppUrl: import.meta.env.PUBLIC_PARTNERS_APP_URL || urls.partnersAppUrl,
-  earnwithUrl: import.meta.env.PUBLIC_EARNWITH_URL || urls.earnwithUrl,
-  mwebUrl: import.meta.env.PUBLIC_MWEB_URL || urls.mwebUrl,
+  graphqlUrl,
+  siteUrl: domain('partners_site_url', 'http://localhost:2004', 'https://partners.duncit.com'),
+  mainSiteUrl: domain('main_site_url', 'http://localhost:2000', 'https://duncit.com'),
+  partnersAppUrl: domain('partners_app_url', 'http://localhost:2005', 'https://partners-app.duncit.com'),
+  earnwithUrl: domain('earnwith_url', 'http://localhost:2025', 'https://earnwith.duncit.com'),
+  mwebUrl: domain('mweb_url', 'http://localhost:2003', 'https://mweb.duncit.com'),
 };

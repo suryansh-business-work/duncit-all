@@ -57,3 +57,10 @@ export const handoverSchema = (t: Translate) =>
     note: z.string().max(NOTE_MAX),
   });
 export type HandoverValues = z.infer<ReturnType<typeof handoverSchema>>;
+
+/** The onboarding step: one of the actions the server offers — the same check as the server's "Pick an onboarding action". */
+export const onboardingActionSchema = (t: Translate, actions: readonly string[]) =>
+  z.object({
+    action: z.string().refine((value) => actions.includes(value), t('ai.automation.inspector.onboarding.actionRequired')),
+  });
+export type OnboardingActionValues = z.infer<ReturnType<typeof onboardingActionSchema>>;

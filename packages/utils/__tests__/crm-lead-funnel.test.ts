@@ -9,6 +9,7 @@ import {
   CRM_FUNNEL_MIN_WIDTH,
   CRM_STAGE_ISSUE_KEYS,
   crmBlankStage,
+  crmEarlierStatuses,
   crmFunnelPercent,
   crmFunnelPhaseGroups,
   crmFunnelSteps,
@@ -153,6 +154,30 @@ describe('crmStagesNeedingReassign', () => {
 
   it('ignores a blank row in the draft', () => {
     expect(crmStagesNeedingReassign(saved, [{ id: null, name: '  ' }]).map((s) => s.id)).toEqual(['s1', 's2', 's4']);
+  });
+});
+
+describe('crmEarlierStatuses', () => {
+  const statuses = ['New', 'Contacted', 'Follow-up', 'Won', 'Lost'];
+
+  it('lists every stage before the saved one, so a lead never moves back', () => {
+    expect(crmEarlierStatuses(statuses, 'Follow-up')).toEqual(['New', 'Contacted']);
+  });
+
+  it('matches the saved status in any case and spacing, as the server does', () => {
+    expect(crmEarlierStatuses(statuses, '  follow-UP ')).toEqual(['New', 'Contacted']);
+  });
+
+  it('blocks nothing at the first stage, for a new lead, or for a status that left the list', () => {
+    expect(crmEarlierStatuses(statuses, 'New')).toEqual([]);
+    expect(crmEarlierStatuses(statuses, '')).toEqual([]);
+    expect(crmEarlierStatuses(statuses, null)).toEqual([]);
+    expect(crmEarlierStatuses(statuses, undefined)).toEqual([]);
+    expect(crmEarlierStatuses(statuses, 'Archived')).toEqual([]);
+  });
+
+  it('leaves Lost open from Won: it sits after it', () => {
+    expect(crmEarlierStatuses(statuses, 'Lost')).toEqual(['New', 'Contacted', 'Follow-up', 'Won']);
   });
 });
 

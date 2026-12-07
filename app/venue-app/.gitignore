@@ -1,0 +1,27 @@
+# Standalone npm project (not in the pnpm workspace): keep its own lockfile.
+!package-lock.json
+
+node_modules/
+.expo/
+.codegen/
+dist/
+web-build/
+coverage/
+
+# Codegen output (npm run codegen) — regenerated in CI.
+src/generated/
+
+# Native build artefacts
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+
+# Env
+.env
+.env.local
+
+*.log
+.DS_Store
+expo-env.d.ts

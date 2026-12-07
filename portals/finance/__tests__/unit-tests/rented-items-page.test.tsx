@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import type { RentalDetailLinks } from '@duncit/venue-rentals';
+import { setProductDomains } from '@duncit/utils';
 import RentedItemsPage from '../../src/pages/finance/rented-items-page/RentedItemsPage';
 import { renderWithProviders } from '../testkit';
 
@@ -14,6 +15,8 @@ vi.mock('@duncit/venue-rentals', () => ({
     return <div data-testid="finance-rental-bookings" />;
   },
 }));
+
+afterEach(() => setProductDomains({}));
 
 describe('RentedItemsPage', () => {
   it('titles the page and mounts the platform-wide rental bookings under it', () => {
@@ -34,5 +37,14 @@ describe('RentedItemsPage', () => {
     const links = boardProps.current?.links;
     expect(links?.mwebUrl).toMatch(/^https?:\/\/[^/]+$/);
     expect(links?.profileUrl?.('u 1')).toMatch(/\/users\/u%201$/);
+  });
+
+  it('builds both links from the Tech portal addresses loaded at boot, not from a value fixed at import', () => {
+    renderWithProviders(<RentedItemsPage />);
+    setProductDomains({ mweb_url: 'https://app.duncit.in', admin_url: 'https://admin.duncit.in' });
+
+    const links = boardProps.current?.links;
+    expect(links?.mwebUrl).toBe('https://app.duncit.in');
+    expect(links?.profileUrl?.('u1')).toBe('https://admin.duncit.in/users/u1');
   });
 });

@@ -1,7 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MockedProvider } from '@apollo/client/testing/react';
+import { MY_AI_SWITCHED_OFF } from '@duncit/user-context';
 
-const m = vi.hoisted(() => ({ mutate: vi.fn(), loading: false, notifyError: vi.fn() }));
+const m = vi.hoisted(() => ({ mutate: vi.fn(), loading: false, notifyError: vi.fn(), speaking: false, spoken: null as null | ((text: string) => void) }));
+vi.mock('@duncit/shell', async (io) => {
+  const actual = await io<typeof import('@duncit/shell')>();
+  return {
+    ...actual,
+    useChatVoice: (box: Parameters<typeof actual.useChatVoice>[0]) => {
+      m.spoken = box.send;
+      const voice = actual.useChatVoice(box);
+      return m.speaking ? { ...voice, speaking: true } : voice;
+    },
+  };
+});
 vi.mock('@apollo/client/react', async (io) => {
   const actual = await io<typeof import('@apollo/client/react')>();
   return { ...actual, useMutation: () => [m.mutate, { loading: m.loading }] };
@@ -21,7 +34,12 @@ const typeMessage = (value: string) => fireEvent.change(input(), { target: { val
 
 const renderComposer = (channelId = 'C1') => {
   const onSent = vi.fn();
-  render(<SlackComposer channelId={channelId} onSent={onSent} />);
+  const switchedOn = { request: { query: MY_AI_SWITCHED_OFF }, result: { data: { myAiSwitchedOff: false } }, maxUsageCount: Number.POSITIVE_INFINITY };
+  render(
+    <MockedProvider mocks={[switchedOn]}>
+      <SlackComposer channelId={channelId} onSent={onSent} />
+    </MockedProvider>
+  );
   return onSent;
 };
 
@@ -29,6 +47,7 @@ beforeEach(() => {
   m.mutate.mockReset();
   m.notifyError.mockReset();
   m.loading = false;
+  m.speaking = false;
 });
 
 describe('SlackComposer', () => {
@@ -56,7 +75,7 @@ describe('SlackComposer', () => {
     m.loading = true;
     renderComposer();
     typeMessage('hi');
-    expect(sendButton()).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Sending…' })).toBeDisabled();
   });
 
   it('sends trimmed text to the channel, clears the box and reports it sent', async () => {
@@ -125,5 +144,37 @@ describe('SlackComposer', () => {
     typeMessage('x');
     fireEvent.click(sendButton());
     await waitFor(() => expect(m.notifyError).toHaveBeenCalledWith('boom'));
+  });
+
+  it('sends spoken words to the channel at once', async () => {
+    m.mutate.mockResolvedValue({});
+    const onSent = renderComposer();
+    act(() => m.spoken?.('  standup in five  '));
+    await waitFor(() => expect(onSent).toHaveBeenCalled());
+    expect(m.mutate).toHaveBeenCalledWith({ variables: { input: { channel: 'C1', text: 'standup in five', blocks_json: undefined } } });
+  });
+
+  it('keeps spoken words in the box while a send is in flight', () => {
+    m.loading = true;
+    renderComposer();
+    act(() => m.spoken?.('wait for me'));
+    expect(m.mutate).not.toHaveBeenCalled();
+    expect(input()).toHaveValue('wait for me');
+  });
+
+  it('puts spoken words back in the box when Slack refuses them', async () => {
+    m.mutate.mockRejectedValue(new Error('not_in_channel'));
+    renderComposer();
+    act(() => m.spoken?.('hello team'));
+    await waitFor(() => expect(m.notifyError).toHaveBeenCalledWith('not_in_channel'));
+    expect(input()).toHaveValue('hello team');
+  });
+
+  it('hides the box and holds Send while listening, keeping the draft', () => {
+    m.speaking = true;
+    renderComposer();
+    typeMessage('half typed');
+    expect(input()).not.toBeVisible();
+    expect(sendButton()).toBeDisabled();
   });
 });

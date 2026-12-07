@@ -85,7 +85,7 @@ interface PlatformRow {
 }
 
 interface AppRow {
-  app: 'DUNCIT' | 'CRM';
+  app: 'DUNCIT' | 'CRM' | 'VENUE';
   name: string;
   audience: string;
   android: PlatformRow;
@@ -102,7 +102,10 @@ interface Preflight {
 
 const schema = z
   .object({
-    app: z.enum(['DUNCIT', 'CRM']).optional().describe('Only this application: DUNCIT (public) or CRM (Duncit CRM, private). Left out, both.'),
+    app: z
+      .enum(['DUNCIT', 'CRM', 'VENUE'])
+      .optional()
+      .describe('Only this application: DUNCIT (public), CRM (Duncit CRM, private) or VENUE (Venue Studio, public). Left out, all three.'),
     platform: z.enum(['ANDROID', 'IOS']).optional().describe('Only this platform. Left out, both.'),
   })
   .strict();
@@ -146,7 +149,7 @@ export const mobileReleaseReadinessTool = defineTool({
   name: 'tech_mobile_release_readiness',
   title: 'Mobile release readiness',
   description:
-    '[Tech & infrastructure · Read-only] What can be released right now, and what stops the rest. For Duncit and Duncit CRM on Android and iOS it takes the newest successful production build and runs the portal’s own release check for every place it could go (Google Play internal, closed and production; TestFlight and App Review). Returns, per place: can_release, every blocker, every warning, the organizations and the release notes, with the store connection, private distribution state and open rejections. Releases nothing: a release still needs tech_release_preflight and a person’s yes. Tech/Super admin only.',
+    '[Tech & infrastructure · Read-only] What can be released right now, and what stops the rest. For Duncit, Duncit CRM and Venue Studio on Android and iOS it takes the newest successful production build and runs the portal’s own release check for every place it could go (Google Play internal, closed and production; TestFlight and App Review). Returns, per place: can_release, every blocker, every warning, the organizations and the release notes, with the store connection, private distribution state and open rejections. Releases nothing: a release still needs tech_release_preflight and a person’s yes. Tech/Super admin only.',
   category: 'tech',
   listedOn: [GATEWAY_ENDPOINT, 'tech'],
   schema,

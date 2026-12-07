@@ -40,8 +40,8 @@ export const MY_API_KEYS_TABLE = gql`
 `;
 
 export const CREATE_API_KEY = gql`
-  mutation CreateApiKey($name: String!) {
-    createApiKey(name: $name) {
+  mutation CreateApiKey($name: String!, $scopes: [String!]) {
+    createApiKey(name: $name, scopes: $scopes) {
       raw_key
       api_key {
         id
@@ -53,6 +53,13 @@ export const CREATE_API_KEY = gql`
         last_used_at
       }
     }
+  }
+`;
+
+/** Every scope a new key may carry: the venue API's and the Onboarding API's. */
+export const API_KEY_SCOPES = gql`
+  query ApiKeyScopes {
+    apiKeyScopes
   }
 `;
 

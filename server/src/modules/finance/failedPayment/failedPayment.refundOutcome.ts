@@ -128,6 +128,14 @@ export async function failRefund(caseId: string, message: string, source: Paymen
       `Gateway said: ${message}`,
       'Retry it from Finance › Failed Payments.',
     ],
+    refusedRefund: {
+      entityId: String(kase._id),
+      reference: kase.payment_id,
+      path: `/failed-payments/${String(kase._id)}`,
+      amount: kase.refund.amount_paise / 100,
+      reason: message,
+      name: kase.user_name,
+    },
   });
   return kase;
 }

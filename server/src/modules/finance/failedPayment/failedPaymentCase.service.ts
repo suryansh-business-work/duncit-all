@@ -6,6 +6,7 @@ import { FailedPaymentCaseModel, type ICaseError, type IFailedPaymentCase } from
 import { attachEventsToCase, recordPaymentEvent } from './paymentEvent.service';
 import { resolveCaseTicket, ticketText } from './failedPayment.ticket';
 import type { CaseSource } from './failedPayment.types';
+import { announceBookingFailed } from '@modules/finance/finance/finance.slack';
 
 /**
  * Creating and touching failed-payment cases.
@@ -128,6 +129,15 @@ export async function openCaseForFinalizeFailure(paymentDocId: string, message: 
       data: { message, razorpay_payment_id: String(payment.metadata?.razorpay_payment_id ?? '') },
       dedupeKey: `finalize-failed:${paymentDocId}`,
     });
+    if (kase) {
+      announceBookingFailed({
+        caseId: String(kase._id),
+        paymentId: payment.payment_id,
+        amount: payment.total,
+        name: payment.user_name,
+        error: message,
+      });
+    }
   } catch (error) {
     logs.server.warn('failedPayment', 'openCaseForFinalizeFailure', { error, paymentDocId });
   }

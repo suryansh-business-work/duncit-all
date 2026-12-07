@@ -8,7 +8,29 @@ import {
 } from './razorpayX.gateway';
 import { applyValidation } from '@modules/access/verification/verification.bank';
 import { settlePayout, subjectOfReference, type SettleOutcome } from './payout.settle';
-import type { PayoutSubjectKind } from './payout.model';
+import { SendMoneyTransferModel, type PayoutSubjectKind } from './payout.model';
+import { WalletWithdrawalModel } from '@modules/finance/wallet/wallet.model';
+import { announcePayoutReversed } from '@modules/finance/finance/finance.slack';
+
+/**
+ * A failure that arrived for a payout we already marked PAID is the bank taking
+ * the money back — the one case here that needs a person. A duplicate failure
+ * for a payout that already FAILED is not, so the record's own state decides.
+ * Payroll lines are left to the payroll run's own notices.
+ */
+async function reportReversal(kind: PayoutSubjectKind, recordId: string, reason: string): Promise<void> {
+  try {
+    if (kind === 'WITHDRAWAL') {
+      const row = await WalletWithdrawalModel.findOne({ withdrawal_id: recordId }).select('status amount beneficiary_name').lean();
+      if (row?.status === 'PAID') announcePayoutReversed(kind, recordId, reason, row.beneficiary_name, row.amount);
+    } else if (kind === 'SEND_MONEY') {
+      const row = await SendMoneyTransferModel.findOne({ transfer_id: recordId }).select('payout amount recipient_name').lean();
+      if (row?.payout?.status === 'PAID') announcePayoutReversed(kind, recordId, reason, row.recipient_name, row.amount);
+    }
+  } catch (error) {
+    logs.server.warn('payout', 'reversal-alert', { error, record_id: recordId });
+  }
+}
 
 /**
  * RazorpayX payout webhook: `POST /webhooks/razorpay-payouts`.
@@ -135,6 +157,7 @@ async function handle(req: Request, res: Response) {
     // A failure for a payout that already settled (or is not the current attempt):
     // nothing changes, but a REVERSAL of money we marked paid needs a person.
     logs.server.warn('payout', 'webhook', { msg: 'failure event did not apply', record_id: event.recordId, event_id: eventId });
+    await reportReversal(event.kind, event.recordId, event.failureReason);
   }
   return res.status(200).json({ ok: true, applied: result === 'APPLIED' });
 }

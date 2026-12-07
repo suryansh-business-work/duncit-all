@@ -52,6 +52,7 @@ export const APP_RELEASES_COPY: PageCopy = {
     app_builds_by_app: {
       DUNCIT: 'analytics.slice.appDuncit',
       CRM: 'analytics.slice.appDuncitCrm',
+      VENUE: 'analytics.slice.appVenueStudio',
     },
     app_builds_by_status: {
       SUCCESS: 'analytics.slice.appBuildSucceeded',

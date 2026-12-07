@@ -3,6 +3,15 @@ import { Schema, model, Types, type Document } from 'mongoose';
 /** Default scopes every new developer key gets — the full public venue API. */
 export const DEFAULT_API_KEY_SCOPES = ['venues:read', 'slots:read', 'bookings:write'];
 
+/** Every scope a key may carry: the venue API's and the Onboarding API's (onboardingIntegration.constants). */
+export const ALLOWED_API_KEY_SCOPES: readonly string[] = [
+  ...DEFAULT_API_KEY_SCOPES,
+  'onboarding:config:read',
+  'onboarding:availability:read',
+  'onboarding:applicant:write',
+  'onboarding:meeting:write',
+];
+
 export interface IApiKey extends Document {
   name: string;
   /** SHA-256 hex of the raw key — the raw key itself is never stored. */

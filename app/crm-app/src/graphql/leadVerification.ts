@@ -14,6 +14,7 @@ export const CrmAppLeadVerificationsDocument = gql(`
         type
         status
         reject_reason
+        contact_number
         aadhaar_last4
         pan_number
         bank { payout_method account_holder_name account_number ifsc_code upi_id }

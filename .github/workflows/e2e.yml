@@ -688,19 +688,8 @@ jobs:
         env:
           PUBLIC_GRAPHQL_URL: ${{ env.E2E_LIVE_GRAPHQL_URL }}
           PUBLIC_SERVER_URL: ${{ env.E2E_LIVE_API }}
-          PUBLIC_SITE_URL: https://staging.duncit.com
-          PUBLIC_MAIN_SITE_URL: https://staging.duncit.com
-          PUBLIC_MWEB_URL: https://staging.mweb.duncit.com
-          PUBLIC_ADS_SITE_URL: https://staging.ads.duncit.com
-          PUBLIC_ADS_PORTAL_URL: https://staging.ads-portal.duncit.com
-          PUBLIC_EARNWITH_URL: https://staging.earnwith.duncit.com
-          PUBLIC_PARTNERS_SITE_URL: https://staging.partners.duncit.com
-          PUBLIC_PARTNERS_APP_URL: https://staging.partners-app.duncit.com
           VITE_SERVER_URL: ${{ env.E2E_LIVE_API }}
           VITE_GRAPHQL_URL: ${{ env.E2E_LIVE_GRAPHQL_URL }}
-          VITE_MAIN_SITE_URL: https://staging.duncit.com
-          VITE_MWEB_URL: https://staging.mweb.duncit.com
-          VITE_SITE_URL: https://staging.ecomm.duncit.com
         run: |
           for site in main-website ads-website earnwith-website partners-website status-website ecomm-store cms-site; do
             echo "::group::$site"

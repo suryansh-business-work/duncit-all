@@ -12,6 +12,9 @@ export default defineConfig({
     setupFiles: ['./src/test-setup.ts'],
     // Slot days and times are grouped in the runner's own zone; one zone keeps them the same on every machine.
     env: { TZ: 'UTC' },
+    // The booking's full-flow tests click through every step (1-2 s alone); on a busy CI runner that
+    // crosses the 5 s default, so they get room. A real hang still fails.
+    testTimeout: 15_000,
     coverage: {
       provider: 'v8',
       // Vitest writes NO coverage report when a test fails (reportOnFailure defaults

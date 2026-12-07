@@ -397,6 +397,13 @@ export const OPENAI_TASKS = {
     description: 'The Ask Bot in the portal header that answers "where do I find…".',
     when_off: 'The bot is listed as unavailable and a question returns an error.',
   },
+  'askbot.onboarding': {
+    label: 'Onboarding AI answer',
+    module: 'Ask Bot',
+    description:
+      'The Onboarding AI on Onboarding › Onboarding Questions (and in the Ask Bot list for the onboarding team): answers from the questions and answers the team has written.',
+    when_off: 'The Onboarding AI is listed as unavailable and a question returns an error; the questions and answers stay searchable.',
+  },
   'ask_duncit.chat': {
     kind: 'VISION',
     label: 'Ask Duncit answer',
@@ -499,6 +506,13 @@ export const OPENAI_TASKS = {
     module: 'Speech Intelligence',
     description: 'Reads a finished transcript: summary, action items, coaching notes and the communication quality score.',
     when_off: 'The transcript is still made and kept; the analysis says it is switched off.',
+  },
+  'chat.transcribe': {
+    kind: 'TRANSCRIPTION',
+    label: 'Portal chat voice input',
+    module: 'Portal chats',
+    description: 'Turns words spoken into a staff portal chat microphone (Reel Studio, Direct Messages, CRM Ask AI, Support live chat, Slack, staff chat) into text, in the Live + accuracy check mode.',
+    when_off: 'The microphone still writes live words where the browser can; the accuracy check reports that voice input is unavailable.',
   },
   'intel.transcribe': {
     kind: 'TRANSCRIPTION',

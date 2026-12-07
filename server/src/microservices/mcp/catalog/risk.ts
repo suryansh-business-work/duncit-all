@@ -288,6 +288,9 @@ const CONFIRM_FIELDS = new Set([
   // Replaces a lead type's pipeline: removed stages' leads move to another stage
   // and every lead form, list and funnel changes with it.
   'saveCrmLeadStages',
+  // Moves one lead to a later stage. A lead only moves forward, so the move
+  // cannot be undone, by MCP or on any screen.
+  'setCrmLeadStatus',
   // Reel Studio's AI calls run on Duncit's own model and voice keys. A chat
   // with its own subscription can make the same reel without them (writing the
   // spec itself and saving it with saveReelSpec), so the person must choose
@@ -423,10 +426,26 @@ const CONFIRM_FIELDS = new Set([
   'setAllMyMailPreferences',
   'setAllMyWhatsappPreferences',
   // Siblings of approve, adjustHealth and setVenueActive: an approval turned down,
+  // Slack: a channel the whole workspace sees, a renamed one, people added to one, a
+  // bot post rewritten, and where a console's alerts land. (Archive, remove and delete
+  // are destructive by name.)
+  'createSlackChannel',
+  'renameSlackChannel',
+  'inviteToSlackChannel',
+  'updateSlackMessage',
+  'updateSlackAlertRoutes',
   // a person's standing edited, and a host shown or hidden for everyone.
   'denyRequest',
   'editAdjustment',
   'setHostActive',
+  // Onboarding integrations: switching one off stops applicants on that channel at once; the
+  // channel map moves applicant messages between AiSensy and OpenWA; a hook decides where
+  // applicant events are posted; a test or a retry posts or messages for real.
+  'updateOnboardingIntegration',
+  'saveOnboardingChannelSettings',
+  'saveOnboardingCallbackHook',
+  'testOnboardingCallbackHook',
+  'retryOnboardingDelivery',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */
@@ -514,6 +533,18 @@ const OUTWARD_FIELDS = new Set([
   'rollbackWebsiteOccasion',
   'setWebsiteOccasionEnabled',
   'setWebsiteExperienceSwitch',
+  // Slack: every channel change happens in the Slack workspace.
+  'createSlackChannel',
+  'renameSlackChannel',
+  'setSlackChannelTopic',
+  'setSlackChannelPurpose',
+  'archiveSlackChannel',
+  'removeFromSlackChannel',
+  'updateSlackMessage',
+  'deleteSlackMessage',
+  // Onboarding: a test posts to the partner's URL; a retry posts or sends a WhatsApp message again.
+  'testOnboardingCallbackHook',
+  'retryOnboardingDelivery',
 ]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {

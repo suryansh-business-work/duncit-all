@@ -12,6 +12,7 @@ export interface AppBuildSettingsMessages {
 export const APP_CHANNELS = {
   DUNCIT: ['android_channel', 'ios_channel', 'android_staging_channel', 'ios_staging_channel'],
   CRM: ['crm_channel', 'crm_staging_channel'],
+  VENUE: ['venue_channel', 'venue_staging_channel'],
 } as const satisfies Record<AppBuildApp, readonly (keyof AppBuildSettings)[]>;
 
 export type ChannelField = (typeof APP_CHANNELS)[AppBuildApp][number];

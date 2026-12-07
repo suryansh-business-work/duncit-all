@@ -34,6 +34,8 @@ export const ENV_CATEGORIES = [
   'SONARQUBE',
   'GODADDY',
   'CLOUDFLARE',
+  // Every website, app and console address: url-configs.ts and publicDomains.
+  'PRODUCT_DOMAINS',
   // One entry per network, never one shared Meta app: Marketing → Settings →
   // Integrations edits these, and each is tested against its own provider.
   'SOCIAL_INSTAGRAM',

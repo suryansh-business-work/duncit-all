@@ -42,6 +42,8 @@ export {
   type Crumb,
 } from '@duncit/breadcrumb';
 export { AppIcon } from './chrome/AppIcon';
+export { AskBotPanel } from './chrome/ask-bot/AskBotPanel';
+export { ASK_BOTS, ASK_BOT_CHAT } from './chrome/ask-bot/queries';
 // The console-wide request bar. `mountPortal` already mounts it; exported for
 // the surfaces that build their own root, and for the tests.
 export { GlobalProgress } from './chrome/GlobalProgress';
@@ -221,4 +223,23 @@ export {
   type ModelView,
   type OpenAiModelOptionsData,
   type RhfModelSelectProps,
+  ChatModelPicker,
+  AI_CHAT_MODEL_PROVIDERS,
+  DEFAULT_CHAT_MODEL_CHOICE,
+  useChatModelChoice,
+  type ChatModelPickerProps,
+  type ChatModelChoice,
+  type ChatModelOption,
+  type ChatProviderOption,
 } from './ai-models';
+export {
+  ChatMicButton,
+  ChatSendButton,
+  ChatVoiceStrip,
+  formTextSetter,
+  useChatTranscriber,
+  useChatVoice,
+  TRANSCRIBE_CHAT_AUDIO,
+  type ChatVoice,
+  type ChatVoiceBox,
+} from './chat-voice';

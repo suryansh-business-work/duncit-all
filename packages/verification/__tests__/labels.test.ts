@@ -6,6 +6,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  CONTACT_NUMBER_COPY,
+  isContactField,
   isVerificationLocked,
   isVerificationSettled,
   rejectReasonOf,
@@ -17,6 +19,7 @@ import {
   VERIFICATION_LABEL_KEYS,
   type VerificationStatus,
 } from '../src';
+import { fallbackT } from '../src/mui';
 
 const ALL_STATUSES: VerificationStatus[] = [
   'NOT_SUBMITTED',
@@ -32,10 +35,21 @@ describe('label keys', () => {
       IDENTITY: 'verification.typeIdentity',
       ADDRESS: 'verification.typeAddress',
       EMAIL: 'verification.typeEmail',
+      PHONE: 'verification.typePhone',
+      WHATSAPP: 'verification.typeWhatsapp',
       AADHAAR: 'verification.typeAadhaar',
       PAN: 'verification.typePan',
       BANK_ACCOUNT: 'verification.typeBankAccount',
     });
+  });
+
+  it('knows the two rows a code proves, and words each by its own channel', () => {
+    expect(isContactField('PHONE')).toBe(true);
+    expect(isContactField('WHATSAPP')).toBe(true);
+    expect(isContactField('EMAIL')).toBe(false);
+    expect(fallbackT(CONTACT_NUMBER_COPY.PHONE.sentKey)).toBe('Code sent by SMS to');
+    expect(fallbackT(CONTACT_NUMBER_COPY.WHATSAPP.sentKey)).toBe('Code sent on WhatsApp to');
+    expect(fallbackT(CONTACT_NUMBER_COPY.WHATSAPP.missingKey)).toBe('Add your WhatsApp number in your profile, then verify it here.');
   });
 
   it('gives every status a key and a tone both palettes can render', () => {

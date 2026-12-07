@@ -24,7 +24,17 @@ export const appConfig = {
   accent: { light: '#a5b4fc', main: '#6366f1', hover: '#4f46e5', active: '#4338ca' },
   nav: [
     { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
-    { label: 'Surveys', labelKey: 'shell.nav.surveys', to: '/surveys', icon: 'survey' },
+    {
+      label: 'Surveys', labelKey: 'shell.nav.surveys',
+      icon: 'survey',
+      children: [
+        { label: 'Survey Dashboard', labelKey: 'shell.nav.surveyDashboard', to: '/surveys/dashboard', icon: 'insights' },
+        { label: 'Internal Surveys', labelKey: 'shell.nav.internalSurveys', to: '/surveys', icon: 'survey' },
+        { label: 'External Surveys', labelKey: 'shell.nav.externalSurveys', to: '/surveys/external', icon: 'link' },
+        { label: 'Survey Logs', labelKey: 'shell.nav.surveyLogs', to: '/surveys/logs/external', icon: 'timeline' },
+        { label: 'Slack Alerts', labelKey: 'shell.nav.slackAlerts', to: '/surveys/slack-alerts', icon: 'notifications' },
+      ],
+    },
     {
       label: 'Meeting Schedule', labelKey: 'shell.nav.meetingSchedule',
       icon: 'calendar',
@@ -57,7 +67,10 @@ export const appConfig = {
         { label: 'Settings', labelKey: 'shell.nav.settings', to: '/verification/settings', icon: 'settings' },
       ],
     },
+    { label: 'Onboarding Questions', labelKey: 'shell.nav.onboardingQuestions', to: '/onboarding-questions', icon: 'quiz' },
     { label: 'Earn with Duncit', labelKey: 'shell.nav.earnWithDuncit', to: '/earn-config', icon: 'volunteer-activism' },
+    { label: 'Integration Logs', labelKey: 'shell.nav.integrationLogs', to: '/integration-logs', icon: 'hub' },
+    { label: 'APIs & Integrations', labelKey: 'shell.nav.apisIntegrations', to: '/settings/integrations', icon: 'code' },
     { label: 'Settings', labelKey: 'shell.nav.settings', to: '/settings', icon: 'settings' },
   ],
   modules: [],

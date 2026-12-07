@@ -12,12 +12,16 @@ jest.mock('@modules/ai/aiFeature/aiFeature.guard', () => ({ isAiFeatureEnabled: 
 jest.mock('@modules/ai/prompt/prompt.service', () => ({ resolvePrompt: jest.fn() }));
 jest.mock('@services/openai/openai.client', () => ({ openaiChat: jest.fn() }));
 jest.mock('@modules/access/user/effective-roles', () => ({ effectiveRoleKeys: jest.fn() }));
+jest.mock('@modules/survey/onboardingQuestion.service', () => ({
+  onboardingQuestionService: { knowledge: jest.fn() },
+}));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { isAiFeatureEnabled } from '@modules/ai/aiFeature/aiFeature.guard';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { openaiChat } from '@services/openai/openai.client';
 import { effectiveRoleKeys } from '@modules/access/user/effective-roles';
+import { onboardingQuestionService } from '@modules/survey/onboardingQuestion.service';
 import { logs } from '@observability/log';
 import { chat, listBots } from '../../askBot.service';
 import { ASK_BOTS } from '../../askBot.bots';
@@ -48,14 +52,33 @@ beforeEach(() => {
 });
 
 describe('listBots', () => {
-  it('lists every bot as available when a key is set and the feature is on', async () => {
+  it('lists only the open bots to someone outside every bot team', async () => {
     const bots = await listBots();
 
     expect(featureOn).toHaveBeenCalledWith('askbot.navigation');
-    expect(bots).toHaveLength(ASK_BOTS.length);
-    for (const bot of bots) {
-      expect(bot).toMatchObject({ is_available: true, unavailable_reason: null });
+    expect(featureOn).not.toHaveBeenCalledWith('askbot.onboarding');
+    expect(bots.map((bot) => bot.key)).toEqual(['navigation']);
+    expect(bots[0]).toMatchObject({ icon: 'hub', is_available: true, unavailable_reason: null });
+  });
+
+  it('adds the Onboarding AI for the onboarding team and a super admin', async () => {
+    for (const role of ['ONBOARDING_MANAGER', 'SUPER_ADMIN']) {
+      const bots = await listBots([role]);
+
+      expect(bots.map((bot) => bot.key)).toEqual(ASK_BOTS.map((bot) => bot.key));
+      expect(bots[1]).toMatchObject({ key: 'onboarding', icon: 'quiz', is_available: true });
     }
+  });
+
+  it('switches each bot off on its own AI Features switch', async () => {
+    featureOn.mockImplementation(async (task: string) => task !== 'askbot.onboarding');
+
+    const bots = await listBots(['ONBOARDING_MANAGER']);
+
+    expect(bots).toEqual([
+      expect.objectContaining({ key: 'navigation', is_available: true, unavailable_reason: null }),
+      expect.objectContaining({ key: 'onboarding', is_available: false, unavailable_reason: 'DISABLED' }),
+    ]);
   });
 
   it('says DISABLED when the feature is switched off in the AI portal', async () => {
@@ -297,5 +320,58 @@ describe('chat — links and follow-ups from the reply', () => {
 
     replies({ answer: { text: 'hidden in an object' } });
     expect((await thrown(ask())).extensions?.code).toBe('AI_EMPTY_RESPONSE');
+  });
+});
+
+describe('chat — the Onboarding AI', () => {
+  const knowledge = onboardingQuestionService.knowledge as jest.Mock;
+  const ask = (message: string, callerRoles: string[], history?: { role: 'USER' | 'BOT'; content: string }[]) =>
+    chat({ bot_key: 'onboarding', message, history }, 'u-9', null, callerRoles);
+
+  beforeEach(() => {
+    knowledge.mockResolvedValue([
+      { kind: 'VENUE', question: 'What commission does Duncit take?', answer: 'Ten percent.', tags: [] },
+    ]);
+  });
+
+  it('refuses someone outside the onboarding team before reading knowledge or calling OpenAI', async () => {
+    const error = await thrown(ask('Commission?', ['CITY_ADMIN']));
+
+    expect(error.extensions?.code).toBe('FORBIDDEN');
+    expect(knowledge).not.toHaveBeenCalled();
+    expect(openai).not.toHaveBeenCalled();
+  });
+
+  it('answers from the onboarding knowledge under its own prompt and task', async () => {
+    replies({ answer: 'Ten percent.', links: [], followups: ['And for hosts?'] });
+
+    const result = await ask('Venue commission kitna hai?', ['ONBOARDING_MANAGER']);
+
+    expect(prompt).toHaveBeenCalledWith('askbot.onboarding', {
+      knowledge: expect.stringContaining('[VENUE] Q: What commission does Duncit take?'),
+    });
+    expect(openai.mock.calls[0][0]).toMatchObject({ task: 'askbot.onboarding', detail: 'onboarding', user_id: 'u-9' });
+    expect(result).toEqual({ answer: 'Ten percent.', links: [], followups: ['And for hosts?'] });
+  });
+
+  it('ranks knowledge by the earlier user turns too, never by the bot replies', async () => {
+    replies({ answer: 'Ok.' });
+    // More than the prompt budget, so only the best matches go in.
+    const filler = Array.from({ length: 30 }, (_, i) => ({
+      kind: 'GENERAL',
+      question: i === 0 ? 'Shared replies policy' : `Filler ${i}`,
+      answer: 'x'.repeat(1000),
+      tags: [],
+    }));
+    knowledge.mockResolvedValue([...filler, { kind: 'VENUE', question: 'Venue commission', answer: 'Ten percent.', tags: [] }]);
+
+    await ask('and hosts?', ['SUPER_ADMIN'], [
+      { role: 'USER', content: 'venue commission' },
+      { role: 'BOT', content: 'shared replies' },
+    ]);
+
+    // Had the bot's "shared replies" counted, the first filler would tie the venue entry and win on order.
+    const [, vars] = prompt.mock.calls[0] as [string, { knowledge: string }];
+    expect(vars.knowledge.startsWith('[VENUE] Q: Venue commission')).toBe(true);
   });
 });

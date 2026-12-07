@@ -132,6 +132,36 @@ describe('webhookSecret', () => {
     expect(await webhookSecret()).toMatch(/^[0-9a-f]{64}$/);
   });
 
+  // A sealed value whose tag does not match this stack's key, like production's row cloned into staging.
+  const sealedElsewhere = () => {
+    const parts = sealToken('production-secret').split(':'); // enc, v1, iv, tag, ciphertext
+    parts[3] = Buffer.alloc(16).toString('base64');
+    return parts.join(':');
+  };
+
+  it('replaces a stored secret it cannot open with a new one, and keeps the other settings', async () => {
+    const foreign = sealedElsewhere();
+    expect(() => openToken(foreign)).toThrow('could not be opened');
+    await OpenWaSettingsModel.collection.insertOne({ key: OPENWA_SETTINGS_KEY, webhook_secret: foreign, writes_per_minute: 3 });
+    const secret = await webhookSecret();
+    expect(secret).toMatch(/^[0-9a-f]{64}$/);
+    const stored = await OpenWaSettingsModel.findOne({ key: OPENWA_SETTINGS_KEY }).lean();
+    expect(stored?.webhook_secret).not.toBe(foreign);
+    expect(openToken(stored?.webhook_secret)).toBe(secret);
+    expect(stored?.writes_per_minute).toBe(3);
+    expect(await webhookSecret()).toBe(secret);
+  });
+
+  it('keeps the secret another server saved while it was replacing an unreadable one', async () => {
+    await OpenWaSettingsModel.collection.insertOne({ key: OPENWA_SETTINGS_KEY, webhook_secret: sealedElsewhere() });
+    const realUpdate = OpenWaSettingsModel.updateOne.bind(OpenWaSettingsModel);
+    jest.spyOn(OpenWaSettingsModel, 'updateOne').mockImplementationOnce((async (filter: never, update: never) => {
+      await OpenWaSettingsModel.collection.updateOne({ key: OPENWA_SETTINGS_KEY }, { $set: { webhook_secret: sealToken('the-other-server') } });
+      return realUpdate(filter, update);
+    }) as never);
+    expect(await webhookSecret()).toBe('the-other-server');
+  });
+
   it('lets any other storage failure through', async () => {
     jest.spyOn(OpenWaSettingsModel, 'updateOne').mockImplementationOnce((async () => {
       throw new Error('disk full');

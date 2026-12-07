@@ -1,12 +1,12 @@
 import { DictationBar } from '@duncit/ui';
-import { DICTATION_KEYS, endAskDuncitDictation, type DictationControls } from '@duncit/utils';
+import { DICTATION_KEYS, endAskDuncitDictation, type DictationBox, type DictationControls } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
   dictation: DictationControls;
   /** What is typed already: what was said goes after it. */
   typed: string;
-  setText: (text: string) => void;
+  setText: DictationBox['setText'];
   send: (text: string) => void;
   onError: (message: string) => void;
 }
@@ -22,7 +22,6 @@ export default function ComposerDictation({ dictation, typed, setText, send, onE
   return (
     <DictationBar
       levels={dictation.levels}
-      reading={dictation.phase === 'READING'}
       heard={dictation.heard}
       labels={labels}
       onEnd={(how) => {

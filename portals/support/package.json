@@ -33,6 +33,7 @@
     "@duncit/regex": "workspace:*",
     "@duncit/rich-text": "workspace:*",
     "@duncit/shell": "workspace:*",
+    "@duncit/slack": "workspace:*",
     "@duncit/table": "workspace:*",
     "@duncit/tabs": "workspace:*",
     "@duncit/theme": "workspace:*",

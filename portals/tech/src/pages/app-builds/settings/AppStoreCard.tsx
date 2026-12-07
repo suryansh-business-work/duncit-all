@@ -10,12 +10,19 @@ import { parseApiError } from '@duncit/utils';
 import { GENERATE_IOS_SIGNING, type AppBuildApp, type AppBuildSettings } from '../queries';
 
 interface Props {
-  /** Whose signing: Duncit CRM signs with the same certificate and a profile of its own. */
+  /** Whose signing: Duncit CRM and Venue Studio sign with the same certificate and a profile of their own. */
   app: AppBuildApp;
   settings: AppBuildSettings;
   /** Re-reads the settings so the card shows the identity just made. */
   onGenerated: () => Promise<unknown>;
 }
+
+/** The notice for an app that signs with the member app's certificate; the member app has none. */
+const SHARED_CERTIFICATE_KEY: Record<AppBuildApp, string> = {
+  DUNCIT: '',
+  CRM: 'techMobile.signingSharedCertificate',
+  VENUE: 'techMobile.signingSharedCertificateVenue',
+};
 
 /** Where iOS signing stands: no key, a key but no identity yet, or the identity builds sign with. */
 function SigningStatus({ settings }: Readonly<{ settings: AppBuildSettings }>) {
@@ -85,7 +92,7 @@ export default function AppStoreCard({ app, settings, onGenerated }: Readonly<Pr
             </Typography>
           </Stack>
           <SigningStatus settings={settings} />
-          {app === 'CRM' && <Alert severity="info">{t('techMobile.signingSharedCertificate')}</Alert>}
+          {SHARED_CERTIFICATE_KEY[app] && <Alert severity="info">{t(SHARED_CERTIFICATE_KEY[app])}</Alert>}
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {t('tech.appBuilds.appStoreHint')}
           </Typography>

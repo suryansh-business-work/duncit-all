@@ -5,6 +5,8 @@ export interface BotCopy {
   description: string;
   greeting: string;
   starters: string[];
+  /** The composer's hint, which also names it for a screen reader. */
+  placeholder: string;
 }
 
 /**
@@ -31,6 +33,20 @@ export function useBotCopy(): (botKey: string) => BotCopy | null {
           t('shell.askBot.bots.navigation.suggestion2'),
           t('shell.askBot.bots.navigation.suggestion3'),
         ],
+        placeholder: t('shell.askBot.placeholder'),
+      };
+    }
+    if (botKey === 'onboarding') {
+      return {
+        name: t('shell.askBot.bots.onboarding.name'),
+        description: t('shell.askBot.bots.onboarding.description'),
+        greeting: t('shell.askBot.bots.onboarding.greeting'),
+        starters: [
+          t('shell.askBot.bots.onboarding.suggestion1'),
+          t('shell.askBot.bots.onboarding.suggestion2'),
+          t('shell.askBot.bots.onboarding.suggestion3'),
+        ],
+        placeholder: t('shell.askBot.bots.onboarding.placeholder'),
       };
     }
     return null;

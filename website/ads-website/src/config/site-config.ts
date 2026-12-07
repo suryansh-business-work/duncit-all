@@ -1,42 +1,26 @@
-// Single source of truth for the Duncit Ads marketing site. The URLs are
-// resolved from the environment so deployments stay dynamic without a code
-// change; the WORDS come from Admin > Localization, like every other surface
-// (rule 38); see `siteContent` below.
+// Single source of truth for the Duncit Ads marketing site. The site addresses
+// come from Tech → Environment → Product Domains, fetched while the site is
+// built (@duncit/brand/product-domains-build); the WORDS come from Admin >
+// Localization, like every other surface (rule 38); see `siteContent` below.
 //
 // `astro dev` is local by definition, so a dev server targets the local API
 // without anyone remembering a flag. PUBLIC_IS_DEVELOPMENT still forces the
 // dev targets for a built preview.
 import { getSiteTranslator, type SiteTranslate } from '@duncit/brand/site-i18n';
+import { siteDomains } from '@duncit/brand/site-domains';
 
-const isDevelopment = import.meta.env.DEV || import.meta.env.PUBLIC_IS_DEVELOPMENT === 'true';
+const built = typeof __DUNCIT_PRODUCT_DOMAINS__ === 'undefined' ? undefined : __DUNCIT_PRODUCT_DOMAINS__;
+const { isDevelopment, graphqlUrl, domain } = siteDomains(import.meta.env, built);
 
-// Localhost targets in dev, production hosts otherwise. Every cross-site
-// link goes through this map so environments never leak into each other.
-const portalUrl =
-  import.meta.env.PUBLIC_ADS_PORTAL_URL ||
-  (isDevelopment ? 'http://localhost:2006' : 'https://ads-portal.duncit.com');
-
-const graphqlUrl =
-  import.meta.env.PUBLIC_GRAPHQL_URL ||
-  (isDevelopment ? 'http://localhost:2001/graphql' : 'https://server.duncit.com/graphql');
-
-const mainSiteUrl =
-  import.meta.env.PUBLIC_MAIN_SITE_URL ||
-  (isDevelopment ? 'http://localhost:2000' : 'https://duncit.com');
-
+// Every cross-site link goes through these, so environments never leak into
+// each other: localhost in dev, the staging twin for a staging build.
+const portalUrl = domain('ads_portal_url', 'http://localhost:2006', 'https://ads-portal.duncit.com');
+const mainSiteUrl = domain('main_site_url', 'http://localhost:2000', 'https://duncit.com');
 // This site's OWN address. Every page's card names it as the canonical URL, so
 // a share and a search result both point at the page that was shared.
-const siteUrl =
-  import.meta.env.PUBLIC_ADS_SITE_URL ||
-  (isDevelopment ? 'http://localhost:2020' : 'https://ads.duncit.com');
-
-const earnwithUrl =
-  import.meta.env.PUBLIC_EARNWITH_URL ||
-  (isDevelopment ? 'http://localhost:2025' : 'https://earnwith.duncit.com');
-
-const mwebUrl =
-  import.meta.env.PUBLIC_MWEB_URL ||
-  (isDevelopment ? 'http://localhost:2003' : 'https://mweb.duncit.com');
+const siteUrl = domain('ads_site_url', 'http://localhost:2020', 'https://ads.duncit.com');
+const earnwithUrl = domain('earnwith_url', 'http://localhost:2025', 'https://earnwith.duncit.com');
+const mwebUrl = domain('mweb_url', 'http://localhost:2003', 'https://mweb.duncit.com');
 
 export interface Feature {
   icon: string;

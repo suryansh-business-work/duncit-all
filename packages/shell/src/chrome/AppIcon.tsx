@@ -43,6 +43,7 @@ import HandshakeIcon from '@mui/icons-material/Handshake';
 import HandymanIcon from '@mui/icons-material/Handyman';
 import HelpIcon from '@mui/icons-material/Help';
 import HubIcon from '@mui/icons-material/Hub';
+import QuizIcon from '@mui/icons-material/Quiz';
 import ImageIcon from '@mui/icons-material/Image';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import InsightsIcon from '@mui/icons-material/Insights';
@@ -140,6 +141,8 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   help: HelpIcon,
   'host-request': AssignmentIndIcon,
   hub: HubIcon,
+  // Onboarding › Onboarding Questions, and the Onboarding AI bot.
+  quiz: QuizIcon,
   image: ImageIcon,
   info: InfoOutlinedIcon,
   insights: InsightsIcon,

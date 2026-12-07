@@ -137,6 +137,64 @@ export const slackTypeDefs = gql`
     source_screen: String
   }
 
+  "A person (or bot) in the Slack workspace."
+  type SlackMember {
+    id: ID!
+    name: String!
+    avatar: String!
+    is_bot: Boolean!
+  }
+
+  input CreateSlackChannelInput {
+    "Lowercase letters, numbers, hyphens and underscores, up to 80 characters."
+    name: String!
+    "Private channels are visible only to people invited."
+    is_private: Boolean
+    "Up to 250 characters."
+    topic: String
+    "Up to 250 characters."
+    purpose: String
+  }
+
+  input InviteToSlackChannelInput {
+    "Slack member ids (U0123ABCD)."
+    user_ids: [String!]
+    "Work emails; each must belong to someone in the workspace (needs users:read.email)."
+    emails: [String!]
+  }
+
+  extend type Query {
+    "One channel's details and link. Communications staff."
+    slackChannelInfo(channel: ID!): SlackChannel!
+    "The people in a channel. Communications staff."
+    slackChannelMembers(channel: ID!): [SlackMember!]!
+    "Everyone in the Slack workspace, people before bots. Communications staff."
+    slackUsers: [SlackMember!]!
+    "The shareable link of one message. Communications staff."
+    slackMessagePermalink(channel: ID!, ts: String!): String!
+  }
+
+  extend type Mutation {
+    "Create a Slack channel (needs channels:manage, or groups:write for private). The bot is in it."
+    createSlackChannel(input: CreateSlackChannelInput!): SlackChannel!
+    "Rename a channel the bot is in."
+    renameSlackChannel(channel: ID!, name: String!): SlackChannel!
+    "Set a channel's topic (up to 250 characters; empty clears it)."
+    setSlackChannelTopic(channel: ID!, topic: String!): SlackChannel!
+    "Set a channel's purpose (up to 250 characters; empty clears it)."
+    setSlackChannelPurpose(channel: ID!, purpose: String!): SlackChannel!
+    "Archive a channel. Alerts routed to it stop arriving until another channel is picked."
+    archiveSlackChannel(channel: ID!): Boolean!
+    "Add people to a channel by member id or work email."
+    inviteToSlackChannel(channel: ID!, input: InviteToSlackChannelInput!): SlackChannel!
+    "Remove one person from a channel."
+    removeFromSlackChannel(channel: ID!, user: ID!): Boolean!
+    "Edit the text of a message the bot posted."
+    updateSlackMessage(channel: ID!, ts: String!, text: String!): Boolean!
+    "Delete a message the bot posted."
+    deleteSlackMessage(channel: ID!, ts: String!): Boolean!
+  }
+
   extend type Mutation {
     "Post a message to a Slack channel (full message surface)."
     sendSlackMessage(input: SendSlackMessageInput!): SlackSendResult!

@@ -4,11 +4,13 @@ import { VerificationScreen } from '@/screens/VerificationScreen';
 import { useVerifications } from '@/hooks/useVerifications';
 import { useKycActions } from '@/hooks/useKycActions';
 import { useVerificationOptions } from '@/hooks/useVerificationOptions';
+import { useNumberVerification } from '@/hooks/useNumberVerification';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useVerifications', () => ({ useVerifications: jest.fn() }));
 jest.mock('@/hooks/useKycActions', () => ({ useKycActions: jest.fn() }));
 jest.mock('@/hooks/useVerificationOptions', () => ({ useVerificationOptions: jest.fn() }));
+jest.mock('@/hooks/useNumberVerification', () => ({ useNumberVerification: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ canGoBack: () => true, navigate: jest.fn(), goBack: jest.fn() }),
 }));
@@ -16,6 +18,12 @@ jest.mock('@react-navigation/native', () => ({
 const mockedVerifications = useVerifications as jest.Mock;
 const mockedKyc = useKycActions as jest.Mock;
 const mockedOptions = useVerificationOptions as jest.Mock;
+const mockedNumbers = useNumberVerification as jest.Mock;
+const numbers = {
+  busyField: null as string | null,
+  request: jest.fn().mockResolvedValue(null),
+  confirm: jest.fn().mockResolvedValue(undefined),
+};
 const kyc = {
   busyType: null as string | null,
   pickImage: jest
@@ -75,6 +83,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockedKyc.mockReturnValue(kyc);
   mockedOptions.mockReturnValue(null);
+  mockedNumbers.mockReturnValue(numbers);
   setup();
 });
 
@@ -210,6 +219,19 @@ describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
     renderWithProviders(<VerificationScreen />);
     expect(screen.getByTestId('verification-aadhaar-submit')).toHaveTextContent('Submitting…');
     expect(screen.getByTestId('verification-pan-submit')).toHaveTextContent('Submit for review');
+  });
+
+  it('gives the phone and WhatsApp numbers their code cards, wired to the number actions', async () => {
+    mockedNumbers.mockReturnValue({ ...numbers, busyField: 'WHATSAPP' });
+    const contact = (type: string) => ({ ...kycRow(type), contact_number: '+91 ******5678' });
+    setup({ items: [contact('PHONE'), contact('WHATSAPP')] });
+    renderWithProviders(<VerificationScreen />);
+    expect(mockedNumbers).toHaveBeenCalledWith(reload);
+    expect(screen.getByTestId('verification-whatsapp-send-code')).toHaveTextContent('Sending…');
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-phone-send-code'));
+    });
+    expect(numbers.request).toHaveBeenCalledWith('PHONE');
   });
 });
 

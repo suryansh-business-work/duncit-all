@@ -9,6 +9,7 @@ import { AskAiTab } from './tabs/AskAiTab';
 import { CampaignsTab } from './tabs/CampaignsTab';
 import { ChatsTab } from './tabs/ChatsTab';
 import { CommsTab } from './tabs/CommsTab';
+import { ExternalSurveysTab } from './tabs/ExternalSurveysTab';
 import { LeadCommercialTab } from './tabs/LeadCommercialTab';
 import { LeadContactsTab } from './tabs/LeadContactsTab';
 import { LeadCustomFieldsTab } from './tabs/LeadCustomFieldsTab';
@@ -34,6 +35,7 @@ export type LeadPaneKey =
   | 'services'
   | 'media'
   | 'verification'
+  | 'external-surveys'
   | 'survey'
   | 'website'
   | 'reminders'
@@ -54,6 +56,7 @@ const PROSPECT_TABS: readonly LeadTabKey[] = [
   'services',
   'media',
   'verification',
+  'external-surveys',
   'custom-fields',
   'reminders',
   'manual-logs',
@@ -74,6 +77,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'services',
     'media',
     'verification',
+    'external-surveys',
     'survey',
     'website',
     'reminders',
@@ -94,6 +98,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'services',
     'media',
     'verification',
+    'external-surveys',
     'survey',
     'website',
     'reminders',
@@ -111,6 +116,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'services',
     'media',
     'verification',
+    'external-surveys',
     'survey',
     'custom-fields',
     'reminders',
@@ -140,6 +146,7 @@ const LABELS: Record<LeadTabKey, (t: Translate, lead: Lead) => string> = {
     t('crm.services.tabLabel', { vars: { count: lead.services_offered?.length ?? 0 } }),
   media: (t) => t('crm.media.tabLabel'),
   verification: (t) => t('crm.verification.tabLabel'),
+  'external-surveys': (t) => t('externalSurveyRecords.tabLabel'),
   survey: (t) => t('crm.common.survey'),
   website: (t) => t('crm.common.website'),
   reminders: (t) => t('shell.nav.reminders'),
@@ -165,6 +172,7 @@ const PANES: Record<LeadPaneKey, ComponentType<LeadTabProps>> = {
   services: LeadServicesTab,
   media: MediaTab,
   verification: LeadVerificationTab,
+  'external-surveys': ExternalSurveysTab,
   survey: SurveyTab,
   website: WebsitePagesTab,
   reminders: LeadReminders,

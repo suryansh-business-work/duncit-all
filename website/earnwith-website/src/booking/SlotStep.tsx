@@ -1,41 +1,16 @@
-import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import type { BookingCopy } from './copy';
+import { useSlotPicker, type SlotStepProps } from '@duncit/earn-meeting/react';
 import { LoadState } from './LoadState';
-import { MEETING_SLOTS, type MeetingKind, type MeetingSlot } from './operations';
-import { groupSlotsByDay } from './slots';
 import { CHOICE, ERROR, PRIMARY_BUTTON } from './ui';
-import { useGqlQuery } from './useGqlQuery';
-
-interface Props {
-  graphqlUrl: string;
-  kind: MeetingKind;
-  value: string;
-  /** Shown above the grid when the last pick was taken by someone else meanwhile. */
-  notice: string | null;
-  onPick: (startAt: string) => void;
-  copy: BookingCopy;
-}
 
 /** A day, then a time on it — the onboarding team's open 30-minute slots, the same ones the apps offer. */
-export function SlotStep({ graphqlUrl, kind, value, notice, onPick, copy }: Readonly<Props>) {
-  const query = useGqlQuery<{ meetingSlots: MeetingSlot[] }>(graphqlUrl, MEETING_SLOTS, { kind }, true, copy.loadFailed);
-  const days = useMemo(() => groupSlotsByDay(query.data?.meetingSlots ?? []), [query.data]);
-  const [dayKey, setDayKey] = useState<string | null>(null);
-  const [picked, setPicked] = useState(value);
-  const [error, setError] = useState<string | null>(null);
-  const day = days.find((d) => d.key === dayKey) ?? days.find((d) => d.open) ?? null;
+export function SlotStep({ graphqlUrl, kind, value, notice, onPick, copy }: Readonly<SlotStepProps>) {
+  const { query, days, day, picked, error, pickDay, pickSlot, submit } = useSlotPicker(graphqlUrl, kind, value, copy, onPick);
 
   if (query.loading || query.error) {
     return <LoadState loading={query.loading} error={query.error} onRetry={query.reload} loadingLabel={copy.loading} retryLabel={copy.retry} />;
   }
   if (!day) return <p className="rounded-2xl border border-line bg-surface p-4 text-ink-soft">{copy.noSlots}</p>;
-
-  const submit = () => {
-    const free = days.some((d) => d.slots.some((slot) => slot.start_at === picked && slot.available));
-    if (free) onPick(picked);
-    else setError(copy.pickSlot);
-  };
 
   return (
     <div className="grid gap-5">
@@ -52,10 +27,7 @@ export function SlotStep({ graphqlUrl, kind, value, notice, onPick, copy }: Read
             className={`${CHOICE} shrink-0`}
             aria-pressed={d.key === day.key}
             disabled={!d.open}
-            onClick={() => {
-              setDayKey(d.key);
-              setError(null);
-            }}
+            onClick={() => pickDay(d.key)}
           >
             {d.label}
           </button>
@@ -77,10 +49,7 @@ export function SlotStep({ graphqlUrl, kind, value, notice, onPick, copy }: Read
             className={`${CHOICE} text-center`}
             aria-pressed={slot.start_at === picked}
             disabled={!slot.available}
-            onClick={() => {
-              setPicked(slot.start_at);
-              setError(null);
-            }}
+            onClick={() => pickSlot(slot.start_at)}
           >
             {slot.label}
           </button>

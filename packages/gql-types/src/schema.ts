@@ -588,6 +588,38 @@ export type AgentTurnRole =
   | 'AGENT'
   | 'USER';
 
+/** One model a chat can be answered by. */
+export type AiChatModel = {
+  __typename?: 'AiChatModel';
+  /** What the provider uses when no effort is sent; empty when it does not say. */
+  default_effort: Scalars['String']['output'];
+  /** The efforts it accepts, least to most. Empty when it takes none. */
+  efforts: Array<Scalars['String']['output']>;
+  /** The provider's own model id, exactly as a chat sends it. */
+  id: Scalars['ID']['output'];
+  /** The provider's name for it. */
+  label: Scalars['String']['output'];
+};
+
+/** An AI provider a chat's model picker offers. */
+export type AiChatProvider =
+  | 'ANTHROPIC'
+  | 'OPENAI';
+
+/** One provider and the models it offers right now. */
+export type AiChatProviderOptions = {
+  __typename?: 'AiChatProviderOptions';
+  /** False when the provider's API key is not set in the Tech portal. */
+  configured: Scalars['Boolean']['output'];
+  /** The model a chat starts on when nothing is picked. */
+  default_model: Scalars['String']['output'];
+  /** Why the list could not be read; empty when it was. */
+  error: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  models: Array<AiChatModel>;
+  provider: AiChatProvider;
+};
+
 export type AiDummyEntity =
   | 'CLUB'
   | 'INVENTORY_PRODUCT'
@@ -2571,12 +2603,14 @@ export type AppBuild = {
   workflow_run_url: Scalars['String']['output'];
 };
 
-/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. Builds from before the CRM app existed are DUNCIT. */
+/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE is Venue Studio by Duncit, the public app for venue owners. Builds from before the CRM app existed are DUNCIT. */
 export type AppBuildApp =
   /** The internal Duncit CRM app (app/crm-app). */
   | 'CRM'
   /** The member app (app/mobile-app). */
-  | 'DUNCIT';
+  | 'DUNCIT'
+  /** Venue Studio by Duncit, the public app for venue owners (app/venue-app). */
+  | 'VENUE';
 
 /**
  * One push of a build's IPA to TestFlight or App Review. A build keeps every one,
@@ -2751,6 +2785,10 @@ export type AppBuildSettings = {
    * it, and the reason is what they say when pressed.
    */
   play_store_configured: Scalars['Boolean']['output'];
+  /** Where production Venue Studio builds are announced. Null sends them to the member app's builds channel. */
+  venue_channel?: Maybe<Scalars['String']['output']>;
+  /** Where staging Venue Studio builds are announced. Null sends them to the Venue Studio production channel. */
+  venue_staging_channel?: Maybe<Scalars['String']['output']>;
 };
 
 /**
@@ -5364,6 +5402,18 @@ export type AutomationNodeInput = {
   y?: InputMaybe<Scalars['Float']['input']>;
 };
 
+/** One preconfigured onboarding action: it calls the onboarding engine, so a flow carries no URL or credential. */
+export type AutomationOnboardingAction = {
+  __typename?: 'AutomationOnboardingAction';
+  action: Scalars['String']['output'];
+  /** The exits the step offers, e.g. ok / invalid. */
+  exits: Array<Scalars['String']['output']>;
+  /** Variables it reads besides the reply. */
+  reads: Array<Scalars['String']['output']>;
+  /** Variables it writes, for later messages to use. */
+  writes: Array<Scalars['String']['output']>;
+};
+
 /**
  * Everything the builder picks from, for one channel. The WhatsApp fields are
  * empty on an email flow and vice versa, so one query serves both builders.
@@ -5378,6 +5428,8 @@ export type AutomationOptions = {
   mailboxes: Array<AutomationMailbox>;
   /** The step kinds this channel (and, for WhatsApp, this provider) may use. */
   node_kinds: Array<Scalars['String']['output']>;
+  /** The onboarding engine actions an OpenWA bot may use, with their exits and variable mapping. Empty elsewhere. */
+  onboarding_actions: Array<AutomationOnboardingAction>;
   project_configured: Scalars['Boolean']['output'];
   prompts: Array<AutomationPromptOption>;
   saved_campaign_names: Array<WaCampaignNameOption>;
@@ -7635,6 +7687,22 @@ export type ChallengeWinnerRulesInput = {
 export type ChangePasswordInput = {
   new_password: Scalars['String']['input'];
   otp: Scalars['String']['input'];
+};
+
+/** A recording made in a staff portal chat, for the accuracy check. */
+export type ChatAudioInput = {
+  /** The recording, base64. At most 10 MB of audio. */
+  audio_base64: Scalars['String']['input'];
+  /** The language spoken, e.g. hi or en-IN; the reader guesses when empty. */
+  language?: InputMaybe<Scalars['String']['input']>;
+  /** Its audio type, e.g. audio/webm. */
+  mime: Scalars['String']['input'];
+};
+
+/** What was heard in a chat recording. */
+export type ChatAudioText = {
+  __typename?: 'ChatAudioText';
+  text: Scalars['String']['output'];
 };
 
 /** How long a chat stays muted. ALWAYS lasts until it is unmuted. */
@@ -13299,6 +13367,17 @@ export type CreateRoleInput = {
   name: Scalars['String']['input'];
 };
 
+export type CreateSlackChannelInput = {
+  /** Private channels are visible only to people invited. */
+  is_private?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Lowercase letters, numbers, hyphens and underscores, up to 80 characters. */
+  name: Scalars['String']['input'];
+  /** Up to 250 characters. */
+  purpose?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 250 characters. */
+  topic?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type CreateSlotTemplateInput = {
   category?: InputMaybe<Scalars['String']['input']>;
   config: SlotTemplateConfigInput;
@@ -15499,6 +15578,24 @@ export type CrmLeadStageTone =
   | 'SUCCESS'
   | 'WARNING';
 
+/** A stage of the lead's pipeline, and whether the lead may be moved to it. */
+export type CrmLeadStatusChoice = {
+  __typename?: 'CrmLeadStatusChoice';
+  /** False for a stage before the one the lead is in: a lead only moves forward. */
+  allowed: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  outcome: CrmLeadStageOutcome;
+};
+
+/** One lead's status and the stages of its pipeline, in funnel order. */
+export type CrmLeadStatusState = {
+  __typename?: 'CrmLeadStatusState';
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['output'];
+  lead_status: Scalars['String']['output'];
+  stages: Array<CrmLeadStatusChoice>;
+};
+
 /** A lead offered for moving: enough to pick it, and no contact details. */
 export type CrmLeadToMove = {
   __typename?: 'CrmLeadToMove';
@@ -17372,6 +17469,22 @@ export type EarnMeetingBooking = {
   meeting: OnboardingMeeting;
 };
 
+/** Why a website visitor cannot book this kind of call again. */
+export type EarnMeetingContactBlock =
+  /** A call is already booked and not yet held. */
+  | 'ACTIVE_REQUEST'
+  /** The call was held and the onboarding is still being decided or reviewed. */
+  | 'IN_PROCESS'
+  /** Onboarding for this kind is finished. */
+  | 'ONBOARDED';
+
+/** The Details step's live check. Each half is null when that contact was not asked about or is free to book with. */
+export type EarnMeetingContactCheck = {
+  __typename?: 'EarnMeetingContactCheck';
+  email_block?: Maybe<EarnMeetingContactBlock>;
+  phone_block?: Maybe<EarnMeetingContactBlock>;
+};
+
 export type EarnMeetingEmailOtpInput = {
   captcha_answer?: InputMaybe<Scalars['String']['input']>;
   /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
@@ -18426,6 +18539,7 @@ export type EnvCategory =
   | 'OPENAI'
   | 'PEXELS'
   | 'PIXABAY'
+  | 'PRODUCT_DOMAINS'
   | 'RAZORPAY'
   | 'REMOTION'
   | 'SANDBOX_KYC'
@@ -19006,6 +19120,282 @@ export type ExpenseTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<Expense>;
   total: Scalars['Int']['output'];
+};
+
+export type ExternalQuestionType =
+  | 'DATE'
+  | 'DROPDOWN'
+  | 'EMAIL'
+  | 'IMAGE_CHOICE'
+  | 'LONG_TEXT'
+  | 'MULTI_CHOICE'
+  | 'NPS'
+  | 'NUMBER'
+  | 'PHONE'
+  | 'RATING'
+  | 'SECTION'
+  | 'SHORT_TEXT'
+  | 'SINGLE_CHOICE'
+  | 'YES_NO';
+
+export type ExternalSurvey = {
+  __typename?: 'ExternalSurvey';
+  audience: ExternalSurveyAudience;
+  close_at?: Maybe<Scalars['String']['output']>;
+  code: Scalars['String']['output'];
+  cover_image_url?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  created_by?: Maybe<Scalars['String']['output']>;
+  cta_label?: Maybe<Scalars['String']['output']>;
+  cta_url?: Maybe<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  mode: ExternalSurveyMode;
+  path: Scalars['String']['output'];
+  published_at?: Maybe<Scalars['String']['output']>;
+  question_count: Scalars['Int']['output'];
+  questions: Array<ExternalSurveyQuestion>;
+  response_limit?: Maybe<Scalars['Int']['output']>;
+  show_progress: Scalars['Boolean']['output'];
+  status: ExternalSurveyStatus;
+  thank_you_message: Scalars['String']['output'];
+  thank_you_title: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  updated_by?: Maybe<Scalars['String']['output']>;
+  /** The public link on duncit.com. */
+  url: Scalars['String']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type ExternalSurveyAnswerInput = {
+  qid: Scalars['ID']['input'];
+  value?: InputMaybe<Scalars['String']['input']>;
+  values?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type ExternalSurveyAnswerItem = {
+  __typename?: 'ExternalSurveyAnswerItem';
+  /** The answer in words ('' when skipped). */
+  answer: Scalars['String']['output'];
+  qid: Scalars['ID']['output'];
+  title: Scalars['String']['output'];
+  type: ExternalQuestionType;
+};
+
+export type ExternalSurveyAudience =
+  | 'CLUB_ADMIN'
+  | 'COMMUNITY'
+  | 'CREATOR'
+  | 'ECOMM'
+  | 'FREELANCER'
+  | 'GENERAL'
+  | 'HOST'
+  | 'MEMBER'
+  | 'VENUE';
+
+export type ExternalSurveyInput = {
+  audience: ExternalSurveyAudience;
+  close_at?: InputMaybe<Scalars['String']['input']>;
+  cover_image_url?: InputMaybe<Scalars['String']['input']>;
+  cta_label?: InputMaybe<Scalars['String']['input']>;
+  cta_url?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  mode: ExternalSurveyMode;
+  questions: Array<ExternalSurveyQuestionInput>;
+  response_limit?: InputMaybe<Scalars['Int']['input']>;
+  show_progress?: InputMaybe<Scalars['Boolean']['input']>;
+  thank_you_message?: InputMaybe<Scalars['String']['input']>;
+  thank_you_title?: InputMaybe<Scalars['String']['input']>;
+  title: Scalars['String']['input'];
+};
+
+/** Rates are 0 to 1; null means not enough data, never 0. */
+export type ExternalSurveyInsights = {
+  __typename?: 'ExternalSurveyInsights';
+  avg_duration_seconds?: Maybe<Scalars['Int']['output']>;
+  completion_rate?: Maybe<Scalars['Float']['output']>;
+  completions: Scalars['Int']['output'];
+  daily: Array<SurveyDailyCount>;
+  in_progress: Scalars['Int']['output'];
+  questions: Array<SurveyQuestionInsight>;
+  start_rate?: Maybe<Scalars['Float']['output']>;
+  starts: Scalars['Int']['output'];
+  stopped_before_first: Scalars['Int']['output'];
+  survey_id: Scalars['ID']['output'];
+  verified: Scalars['Int']['output'];
+  verify_rate?: Maybe<Scalars['Float']['output']>;
+  views: Scalars['Int']['output'];
+};
+
+export type ExternalSurveyMatchedLead = {
+  __typename?: 'ExternalSurveyMatchedLead';
+  entity_type: CrmEntityType;
+  lead_id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+};
+
+/** AUTH asks for an email at the end and proves it with a code; UNAUTH is anonymous. */
+export type ExternalSurveyMode =
+  | 'AUTH'
+  | 'UNAUTH';
+
+export type ExternalSurveyOption = {
+  __typename?: 'ExternalSurveyOption';
+  image_url?: Maybe<Scalars['String']['output']>;
+  label: Scalars['String']['output'];
+  oid: Scalars['ID']['output'];
+};
+
+export type ExternalSurveyOptionInput = {
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  label: Scalars['String']['input'];
+  oid?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type ExternalSurveyOtp = {
+  __typename?: 'ExternalSurveyOtp';
+  error?: Maybe<Scalars['String']['output']>;
+  expires_at?: Maybe<Scalars['String']['output']>;
+  expires_in_minutes: Scalars['Int']['output'];
+  resend_after_seconds: Scalars['Int']['output'];
+  sent: Scalars['Boolean']['output'];
+  /** Only while no mail provider is configured. */
+  test_code?: Maybe<Scalars['String']['output']>;
+};
+
+export type ExternalSurveyOwnerInput = {
+  response_id: Scalars['ID']['input'];
+  token: Scalars['String']['input'];
+};
+
+export type ExternalSurveyProgress = {
+  __typename?: 'ExternalSurveyProgress';
+  answered_count: Scalars['Int']['output'];
+  progress: Scalars['Int']['output'];
+};
+
+export type ExternalSurveyQuestion = {
+  __typename?: 'ExternalSurveyQuestion';
+  description?: Maybe<Scalars['String']['output']>;
+  image_url?: Maybe<Scalars['String']['output']>;
+  max_value?: Maybe<Scalars['Float']['output']>;
+  min_value?: Maybe<Scalars['Float']['output']>;
+  options: Array<ExternalSurveyOption>;
+  placeholder?: Maybe<Scalars['String']['output']>;
+  qid: Scalars['ID']['output'];
+  required: Scalars['Boolean']['output'];
+  /** RATING only: how many stars (3 to 10). */
+  scale_max?: Maybe<Scalars['Int']['output']>;
+  title: Scalars['String']['output'];
+  type: ExternalQuestionType;
+};
+
+export type ExternalSurveyQuestionInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  max_value?: InputMaybe<Scalars['Float']['input']>;
+  min_value?: InputMaybe<Scalars['Float']['input']>;
+  options?: InputMaybe<Array<ExternalSurveyOptionInput>>;
+  placeholder?: InputMaybe<Scalars['String']['input']>;
+  qid?: InputMaybe<Scalars['ID']['input']>;
+  required?: InputMaybe<Scalars['Boolean']['input']>;
+  scale_max?: InputMaybe<Scalars['Int']['input']>;
+  title: Scalars['String']['input'];
+  type: ExternalQuestionType;
+};
+
+export type ExternalSurveyResponse = {
+  __typename?: 'ExternalSurveyResponse';
+  answered_count: Scalars['Int']['output'];
+  audience: ExternalSurveyAudience;
+  completed_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  duration_seconds?: Maybe<Scalars['Int']['output']>;
+  email?: Maybe<Scalars['String']['output']>;
+  email_verified: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  items: Array<ExternalSurveyAnswerItem>;
+  matched_leads: Array<ExternalSurveyMatchedLead>;
+  matched_user_id?: Maybe<Scalars['ID']['output']>;
+  mode: ExternalSurveyMode;
+  name?: Maybe<Scalars['String']['output']>;
+  progress: Scalars['Int']['output'];
+  question_count: Scalars['Int']['output'];
+  started_at?: Maybe<Scalars['String']['output']>;
+  status: ExternalSurveyResponseStatus;
+  survey_code: Scalars['String']['output'];
+  survey_id: Scalars['ID']['output'];
+  survey_title: Scalars['String']['output'];
+  tracking: ExternalSurveyTracking;
+  verified_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type ExternalSurveyResponseStatus =
+  | 'COMPLETED'
+  | 'IN_PROGRESS';
+
+export type ExternalSurveyResponseTablePage = {
+  __typename?: 'ExternalSurveyResponseTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ExternalSurveyResponse>;
+  total: Scalars['Int']['output'];
+};
+
+export type ExternalSurveySession = {
+  __typename?: 'ExternalSurveySession';
+  response_id: Scalars['ID']['output'];
+  /** Secret: every later call for this response must carry it. */
+  token: Scalars['String']['output'];
+};
+
+export type ExternalSurveyStatus =
+  | 'CLOSED'
+  | 'DRAFT'
+  | 'PUBLISHED';
+
+export type ExternalSurveySubmitResult = {
+  __typename?: 'ExternalSurveySubmitResult';
+  email?: Maybe<Scalars['String']['output']>;
+  needs_verification: Scalars['Boolean']['output'];
+  otp?: Maybe<ExternalSurveyOtp>;
+  status: ExternalSurveyResponseStatus;
+};
+
+export type ExternalSurveyTablePage = {
+  __typename?: 'ExternalSurveyTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ExternalSurvey>;
+  total: Scalars['Int']['output'];
+};
+
+export type ExternalSurveyTracking = {
+  __typename?: 'ExternalSurveyTracking';
+  device?: Maybe<Scalars['String']['output']>;
+  locale?: Maybe<Scalars['String']['output']>;
+  referrer?: Maybe<Scalars['String']['output']>;
+  utm_campaign?: Maybe<Scalars['String']['output']>;
+  utm_content?: Maybe<Scalars['String']['output']>;
+  utm_medium?: Maybe<Scalars['String']['output']>;
+  utm_source?: Maybe<Scalars['String']['output']>;
+};
+
+export type ExternalSurveyTrackingInput = {
+  device?: InputMaybe<Scalars['String']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  referrer?: InputMaybe<Scalars['String']['input']>;
+  utm_campaign?: InputMaybe<Scalars['String']['input']>;
+  utm_content?: InputMaybe<Scalars['String']['input']>;
+  utm_medium?: InputMaybe<Scalars['String']['input']>;
+  utm_source?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ExternalSurveyVerifyResult = {
+  __typename?: 'ExternalSurveyVerifyResult';
+  email?: Maybe<Scalars['String']['output']>;
+  verified: Scalars['Boolean']['output'];
 };
 
 /** What the AI note suggests. Advice only: the refund rules and Razorpay's live check decide. */
@@ -24065,6 +24455,13 @@ export type InventoryVisibility =
   | 'INTERNAL'
   | 'PUBLIC';
 
+export type InviteToSlackChannelInput = {
+  /** Work emails; each must belong to someone in the workspace (needs users:read.email). */
+  emails?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Slack member ids (U0123ABCD). */
+  user_ids?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
 export type InvoiceTemplates = {
   __typename?: 'InvoiceTemplates';
   host: PartyInvoiceTemplate;
@@ -27147,10 +27544,18 @@ export type MeetingSlot = {
 
 /** Where an onboarding meeting was requested. */
 export type MeetingSource =
+  /** A partner integration through the Onboarding API. */
+  | 'API'
   /** The apps' Earn gate (mWeb, Android, iOS). */
   | 'APP'
+  /** Booked by CRM staff for a lead. */
+  | 'CRM'
+  /** Booked through Duncit MCP. */
+  | 'MCP'
   /** The Earn with Duncit website. */
-  | 'WEBSITE';
+  | 'WEBSITE'
+  /** The Duncit Onboarding Assistant on WhatsApp (OpenWA). */
+  | 'WHATSAPP';
 
 export type MeetingStatus =
   | 'CANCELLED'
@@ -27869,6 +28274,16 @@ export type Mutation = {
   answerPodChallengeQuiz: PodChallenge;
   /** Authorise one build-artifact upload through the server. Tech/Super admin only. */
   appBuildUploadAuth: AppBuildUploadAuth;
+  /**
+   * Everything an app's own iOS workflow (crm-ios-build, venue-ios-build) signs
+   * and uploads with, for that app's bundle ID on the APP_STORE_CONNECT env
+   * entry. These apps sign with the member app's current Apple Distribution
+   * certificate; the first call after that certificate changes registers the
+   * bundle ID if Apple has not seen it and makes an App Store profile for it,
+   * which is why this is a mutation. Refused for DUNCIT, whose workflow reads
+   * iosSigningBundle. Tech/Super admin only.
+   */
+  appIosSigningBundle: IosSigningBundle;
   /**  Appeal a deduction on your own account or venue. Once per deduction.  */
   appealHealthAdjustment: HealthAppealReceipt;
   /** Employee console: ask for leave. Your reporting manager decides, or HR when you have none. */
@@ -27929,6 +28344,8 @@ export type Mutation = {
   archiveInventoryProduct: InventoryProduct;
   /** Hide a look from the catalogue (or bring it back). The pinned live look cannot be archived. */
   archiveOccasionTheme: OccasionTheme;
+  /** Archive a channel. Alerts routed to it stop arriving until another channel is picked. */
+  archiveSlackChannel: Scalars['Boolean']['output'];
   archiveWebsiteCampaign: WebsiteCampaign;
   archiveWebsiteOccasion: WebsiteOccasion;
   /**
@@ -28265,6 +28682,8 @@ export type Mutation = {
    * shows a public page. Tech/Super admin only.
    */
   confirmMobileDistribution: MobileDistribution;
+  /** Check the code from requestMyNumberVerificationOtp; the PHONE or WHATSAPP row comes back VERIFIED_BY_APP. */
+  confirmMyNumberVerificationOtp: Verification;
   /** After a person finished a code or second factor: asks the application who is signed in now. */
   confirmSimulatorAuthentication: SimulatorSession;
   /** Partner: save the brand's Razorpay keys and check them against Razorpay right away. */
@@ -28309,6 +28728,7 @@ export type Mutation = {
   createAisensyTemplate: AisensyTemplateDraft;
   createAnalyticsAlert: AnalyticsAlert;
   createAnalyticsMailSubscription: AnalyticsMailSubscription;
+  /** scopes defaults to the venue API scopes; pick from apiKeyScopes, e.g. onboarding:availability:read. */
   createApiKey: CreatedApiKey;
   createAppPopup: AppPopup;
   /** Adds custom context to the assistant's prompt for some roles, people, apps or pages. */
@@ -28369,6 +28789,7 @@ export type Mutation = {
   createEnvEntry: EnvEntry;
   createExpense: Expense;
   createExpenseOption: ExpenseOption;
+  createExternalSurvey: ExternalSurvey;
   createFaq: Faq;
   createFeatureFlag: FeatureFlag;
   /** Add a design. The first design ever added becomes the default. */
@@ -28401,6 +28822,9 @@ export type Mutation = {
   createMembershipPlan: MembershipPlan;
   createNotification: Notification;
   createOfficialStatus: OfficialStatus;
+  /** Creates a partner API client and its key. The key is returned once. */
+  createOnboardingApiClient: OnboardingIntegrationWithKey;
+  createOnboardingQuestion: OnboardingQuestion;
   createPartnerPod: Pod;
   createPaymentReleaseRequest: PaymentReleaseRequest;
   createPod: Pod;
@@ -28449,6 +28873,8 @@ export type Mutation = {
   createSimulatorSession: SimulatorSession;
   /** Starts a video from one or more recordings. */
   createSimulatorVideoProject: SimulatorProject;
+  /** Create a Slack channel (needs channels:manage, or groups:write for private). The bot is in it. */
+  createSlackChannel: SlackChannel;
   createSlotTemplate: SlotTemplate;
   /** Add an auto-reply rule. Refused with BAD_USER_INPUT for a keyword that is a stop or start keyword, or an account that cannot message. */
   createSocialAutoReplyRule: SocialAutoReplyRule;
@@ -28656,6 +29082,9 @@ export type Mutation = {
   /** Refused for a built-in option, and for any option an expense still uses. */
   deleteExpenseOption: Scalars['Boolean']['output'];
   deleteExpoPushToken: Scalars['Boolean']['output'];
+  /** Deletes a survey with no completed responses; one with completed responses must be closed instead. */
+  deleteExternalSurvey: Scalars['Boolean']['output'];
+  deleteExternalSurveyResponse: Scalars['Boolean']['output'];
   deleteFaq: Scalars['Boolean']['output'];
   deleteFeatureFlag: Scalars['Boolean']['output'];
   deleteGigCategory: Scalars['Boolean']['output'];
@@ -28714,6 +29143,8 @@ export type Mutation = {
   /** Delete a look someone made. Built-in looks are archived instead. */
   deleteOccasionTheme: Scalars['Boolean']['output'];
   deleteOfficialStatus: Scalars['Boolean']['output'];
+  deleteOnboardingCallbackHook: Scalars['Boolean']['output'];
+  deleteOnboardingQuestion: Scalars['Boolean']['output'];
   /** Partner: delete a saved connection. Refused while a brand uses it. */
   deletePartnerIntegration: Scalars['Boolean']['output'];
   deletePod: Scalars['Boolean']['output'];
@@ -28745,6 +29176,8 @@ export type Mutation = {
   deleteScheduledSocialPost: Scalars['Boolean']['output'];
   deleteShortLink: Scalars['Boolean']['output'];
   deleteSimulatorRecording: Scalars['Boolean']['output'];
+  /** Delete a message the bot posted. */
+  deleteSlackMessage: Scalars['Boolean']['output'];
   deleteSlotTemplate: Scalars['Boolean']['output'];
   /** Delete a rule. The replies it already made stay in Activity. */
   deleteSocialAutoReplyRule: Scalars['Boolean']['output'];
@@ -28898,6 +29331,8 @@ export type Mutation = {
   duplicateChallenge: Challenge;
   duplicateChallengeToolPreset: ChallengeToolPreset;
   duplicateCmsPage: CmsPage;
+  /** A copy as a new draft with its own link. Without a title the copy keeps the original's. */
+  duplicateExternalSurvey: ExternalSurvey;
   /** A new, separate calculation from another one's inputs, attributed to the caller. */
   duplicateGrowthCalculation: GrowthCalculation;
   duplicateInventoryProduct: InventoryProduct;
@@ -28981,9 +29416,9 @@ export type Mutation = {
    * Make a new iOS signing identity at Apple with the App Store Connect key:
    * registers the bundle ID and its capabilities if missing, then creates an
    * Apple Distribution certificate and an App Store profile. The previous
-   * identity is kept and not revoked. For Duncit CRM it makes a profile for the
-   * CRM bundle ID on the current certificate. app left out, the member app.
-   * Tech/Super admin only.
+   * identity is kept and not revoked. For Duncit CRM and Venue Studio it makes a
+   * profile for that app's bundle ID on the current certificate. app left out,
+   * the member app. Tech/Super admin only.
    */
   generateIosSigning: IosSigning;
   generateLeadSurveyLink: LeadSurveyEntry;
@@ -29177,6 +29612,8 @@ export type Mutation = {
    * by the message log's unique slot.
    */
   inviteContacts: ContactInviteResult;
+  /** Add people to a channel by member id or work email. */
+  inviteToSlackChannel: SlackChannel;
   /**
    * Mint a CI credential for the caller, to paste into the GitHub repo secret.
    * Grants nothing the caller does not already hold — it re-signs their own
@@ -29542,6 +29979,8 @@ export type Mutation = {
   recordAppEvents: Scalars['Int']['output'];
   /** Record evidence decisions on a lead's quality items, then rescore it. VERIFIED needs evidence; from MCP it also needs the public source link. */
   recordCrmLeadEvidence: CrmLeadQualityScoreResponse;
+  /** Public (duncit.com): count an open of the link. */
+  recordExternalSurveyView: Scalars['Boolean']['output'];
   recordInventoryStockMovement: InventoryProduct;
   /** Signed in. Marks one slide watched, so its ring stops showing as unseen. */
   recordOfficialStatusView: Scalars['Boolean']['output'];
@@ -29674,6 +30113,8 @@ export type Mutation = {
   /** Take the lead out of the sequence; what was sent stays on record. */
   removeEnrollment: Scalars['Boolean']['output'];
   removeExpenseRefund: Expense;
+  /** Remove one person from a channel. */
+  removeFromSlackChannel: Scalars['Boolean']['output'];
   /** Takes one person's or link's access away. Never the owner's. */
   removeGoogleDrivePermission: Scalars['Boolean']['output'];
   /** Withdraw a pay revision that has not started yet. */
@@ -29705,6 +30146,8 @@ export type Mutation = {
   /** Rename in place. Purging the CDN copy costs a purge credit, so it is opt-in. */
   renameMediaFile: MediaItem;
   renameMyRegion: Region;
+  /** Rename a channel the bot is in. */
+  renameSlackChannel: SlackChannel;
   /** Queues a render of the saved timeline. Asked twice it is the same job. */
   renderSimulatorVideo: SimulatorRender;
   /** Hand a reviewed report back to the employee to correct; the review is cleared. */
@@ -29866,6 +30309,8 @@ export type Mutation = {
   requestMoreAiUsage: AiLimitRequest;
   /** Employee console: ask HR to pay your salary into a different account. Nothing changes until HR approves it. */
   requestMyBankChange: HrBankChangeRequest;
+  /** Send a code to the signed-in account's own number: field PHONE by SMS (MSG91), WHATSAPP by WhatsApp (AiSensy). The number is read from the account, never typed here; refused when there is none, it is already verified, or another account holds it. */
+  requestMyNumberVerificationOtp: PhoneOtpRequestResult;
   /** Auth-required: verify the current password (when the account has one) and email a confirmation OTP. */
   requestPasswordChangeOtp: OtpRequestResult;
   /**
@@ -29960,6 +30405,8 @@ export type Mutation = {
   resealSimulatorVault: SimulatorVaultKeyStatus;
   /** Loyalty: send a member whichever of the offer's messages has not reached them. */
   resendCommissionOfferMessages: Scalars['Boolean']['output'];
+  /** Public (duncit.com): mail a new code for an AUTH response. */
+  resendExternalSurveyCode: ExternalSurveyOtp;
   /** Put one AI limit back to the default: its own limit, extra and block are removed. */
   resetAiLimit: AiLimitAllowance;
   /** Restore a code prompt's shipped default body. */
@@ -30074,6 +30521,8 @@ export type Mutation = {
   retryHrPayrollPayout: HrPayrollLine;
   /** Run a failed or partly completed run again, through its own workflow. */
   retryMarketingRun: MarketingRun;
+  /** Sends a FAILED or DEAD delivery again now. */
+  retryOnboardingDelivery: OnboardingDelivery;
   /**
    * Re-run the checkout work that did not land, and answer with the fresh audit.
    *
@@ -30153,6 +30602,8 @@ export type Mutation = {
   /** End a connection — your own, or anyone's for MCP managers. */
   revokeMcpConnection: McpConnection;
   revokeMyTableApiToken: TableApiAccess;
+  /** Revokes the client's key and switches it off. Its logs stay. */
+  revokeOnboardingApiClient: OnboardingIntegration;
   /**
    * Undo a cancellation: the pod becomes visible again, reclaiming the venue slot
    * and the product stock the cancellation released. Refunds already paid out are
@@ -30172,6 +30623,8 @@ export type Mutation = {
   rollbackWebsiteOccasion: WebsiteOccasion;
   /** Issues a new token; every URL built from the previous one stops working. */
   rotateMyTableApiToken: TableApiAccess;
+  /** Revokes the client's key and issues a new one, returned once. */
+  rotateOnboardingApiKey: OnboardingIntegrationWithKey;
   /**
    * Rotate the address-hash salt. The strongest erasure available: every hash
    * written before it stops being comparable to anything after, so a visitor
@@ -30206,6 +30659,8 @@ export type Mutation = {
   runDbBackup: DbBackup;
   /** Run one agent now, as the signed-in person. Answers with the marketing run's id; the work goes on in the background. */
   runMarketingAgent: Scalars['ID']['output'];
+  /** Runs every read-only endpoint once. Nothing is booked, changed or emailed. */
+  runOnboardingSafeTests: Array<OnboardingApiTestResult>;
   /** Run every safe read against the live gateway and keep each result as that capability's last test. */
   runOpenwaLiveChecks: Array<OpenWaLiveCheckResult>;
   /** Runs up to 40 steps in order and stops at the first that fails. Never types passwords, codes or cards. */
@@ -30254,6 +30709,8 @@ export type Mutation = {
   saveEmailCampaign: Campaign;
   /** Register a native (Expo) push token for the signed-in device. */
   saveExpoPushToken: Scalars['Boolean']['output'];
+  /** Public (duncit.com): autosave the answers so far. */
+  saveExternalSurveyProgress: ExternalSurveyProgress;
   /** Save a founder setting (constant / manual metric value). */
   saveFounderSetting: FounderSettingKv;
   saveFreelancerProfile: FreelancerProfile;
@@ -30277,6 +30734,8 @@ export type Mutation = {
   saveMyBrandPickupLocation: BrandPickupLocation;
   /** Design a look: no key creates one, a key changes that one (only the fields sent). An agent asked to design a festival sends a full OccasionThemeInput here. */
   saveOccasionTheme: OccasionTheme;
+  saveOnboardingCallbackHook: OnboardingSavedHook;
+  saveOnboardingChannelSettings: OnboardingChannelSettings;
   /** Create (no id) or edit a sequence. A Marketing Editor may only save one that is not active. */
   saveOutreachSequence: OutreachSequence;
   /** Partner: add (omit id) or update a saved connection and check it against the vendor right away. */
@@ -30390,6 +30849,8 @@ export type Mutation = {
   sendReelMessage: ReelProject;
   /** Finance managers: send a rental refund that is waiting for review through Razorpay (never marks anything paid). note: why, at least 10 characters. */
   sendRentalRefund: RentalBookingDetail;
+  /** Post a sample alert for one event to its saved channel, to check where and how it lands. */
+  sendSlackAlertTest: SlackSendResult;
   /** Post a message to a Slack channel (full message surface). */
   sendSlackMessage: SlackSendResult;
   /** Send words, a file or a place into a chat. Refused with BAD_USER_INPUT for a file the network does not take, WINDOW_CLOSED outside Meta's window, NOT_CONFIGURED without the messaging permission. */
@@ -30483,6 +30944,8 @@ export type Mutation = {
   setCrmEmailPrimaryLogo: CrmEmailSettings;
   /**  Record that a proposal was carried out or dismissed.  */
   setCrmLeadAiActionStatus: CrmLeadAiMessage;
+  /** Moves one lead to another stage of its pipeline. Forward only: a stage before the lead's own is refused. */
+  setCrmLeadStatus: CrmLeadStatusState;
   setDefaultBrandPickupLocation: BrandPickupLocation;
   setDefaultCommsProvider: CommsProvider;
   setDefaultEnvEntry: EnvEntry;
@@ -30495,6 +30958,8 @@ export type Mutation = {
   setDomainNameServers: Scalars['Boolean']['output'];
   /** Onboarding/admin: deactivate/reactivate a brand — hides it + its products from the marketplace and pod product picker (reversible). */
   setEcommBrandActive: EcommBrand;
+  /** Publish (needs at least one question), close (stops taking answers) or move back to draft. */
+  setExternalSurveyStatus: ExternalSurvey;
   setFeatureFlag: FeatureFlag;
   /** Support portal: move a report through triage. */
   setFeedbackReportStatus: FeedbackReport;
@@ -30613,6 +31078,10 @@ export type Mutation = {
   /** Changes the network conditions of an open session. */
   setSimulatorNetwork: SimulatorLiveState;
   setSimulatorScenarioArchived: SimulatorScenario;
+  /** Set a channel's purpose (up to 250 characters; empty clears it). */
+  setSlackChannelPurpose: SlackChannel;
+  /** Set a channel's topic (up to 250 characters; empty clears it). */
+  setSlackChannelTopic: SlackChannel;
   /** Who answers for the account. A null owner clears it; every id must be a real user. */
   setSocialAccountOwner: SocialAccount;
   /** Let the AI answer this chat by itself, or stop it. On writes to a real person without anyone pressing Send, from public facts only; it takes the chat off pause. options say what it goes by (the chat or a prompt) and its language; left out, what was chosen before stays. Refused with BAD_USER_INPUT while it is off for every chat. */
@@ -30763,6 +31232,8 @@ export type Mutation = {
    * password does not belong there.
    */
   startE2eRun: E2eRunStart;
+  /** Public (duncit.com): begin a response; returns its secret token. */
+  startExternalSurvey: ExternalSurveySession;
   /** Google's consent screen for connecting (or reconnecting) a Google account. Open the returned link in a browser and sign in; the browser comes back to Marketing › Google Drive. */
   startGoogleDriveConnect: Scalars['String']['output'];
   /** Start a lead search in the background; poll igLeadSearches for its progress. */
@@ -30959,6 +31430,8 @@ export type Mutation = {
   submitEcommChangeRequest: ApprovalRequest;
   /** Employee console: report your completion and achievements for a month. Allowed until it is reviewed. */
   submitEmployeeTarget: EmployeeTarget;
+  /** Public (duncit.com): finish a response. AUTH surveys mail a code to the email given. */
+  submitExternalSurvey: ExternalSurveySubmitResult;
   submitFaqQuestion: FaqSubmitResult;
   /**
    * Raise a grievance.
@@ -31122,6 +31595,10 @@ export type Mutation = {
   testEnvVobizCall: EnvTestRichResult;
   /** Ask the store whether this application's credentials reach this application's record, and keep the answer. Releases nothing. Tech/Super admin only. */
   testMobileConnection: MobileConnectionResult;
+  /** Runs one read-only endpoint, exactly as a partner's request would. */
+  testOnboardingApi: OnboardingApiTestResult;
+  /** Sends one signed sample event to the hook now. */
+  testOnboardingCallbackHook: OnboardingDelivery;
   /** Opens a browser, signs in, and closes it again. */
   testSimulatorAccount: SimulatorAccount;
   /** Places the steps neatly. */
@@ -31138,6 +31615,8 @@ export type Mutation = {
   toggleTutorialSave: TutorialSaveResult;
   /** Transcribe an uploaded sound file. Answers at once with the job; read it with transcriptionStatus. */
   transcribeAudio: SpeechJob;
+  /** Reads a staff portal chat recording again as text (the Live + accuracy check microphone mode). Rate-limited per person. */
+  transcribeChatAudio: ChatAudioText;
   /** Transcribe the sound of an uploaded video. Answers at once with the job. */
   transcribeVideo: SpeechJob;
   /** SCHEDULE, UNSCHEDULE, START, PAUSE, RESUME, COMPLETE, CANCEL or ARCHIVE. */
@@ -31314,6 +31793,7 @@ export type Mutation = {
   updateEventRequestStatus: EventRequest;
   updateExpense: Expense;
   updateExpenseOption: ExpenseOption;
+  updateExternalSurvey: ExternalSurvey;
   updateFaq: Faq;
   updateFaqSubmissionStatus: FaqSubmission;
   updateFeatureFlag: FeatureFlag;
@@ -31392,7 +31872,9 @@ export type Mutation = {
   /** Replace the occasional-icon windows (Marketing → Occasions → App icons). */
   updateOccasionalIcons: Array<OccasionalIcon>;
   updateOfficialStatus: OfficialStatus;
+  updateOnboardingIntegration: OnboardingIntegration;
   updateOnboardingIntro: OnboardingIntro;
+  updateOnboardingQuestion: OnboardingQuestion;
   /** When a model counts as high cost, and how early a shutdown is warned about. */
   updateOpenAiModelLimits: OpenAiModelCatalog;
   updateOpenwaSettings: OpenWaSettings;
@@ -31422,7 +31904,10 @@ export type Mutation = {
   updateReportCategory: ReportCategory;
   /** Support portal: edit the chips and prompt the app renders. */
   updateReportProblemConfig: ReportProblemConfig;
-  /** Support portal: choose whether reports are announced on Slack, and where. */
+  /**
+   * Support portal: choose whether reports are announced on Slack, and where.
+   * @deprecated Use updateSlackAlertRoutes(portal: SUPPORT).
+   */
   updateReportProblemSlack: ReportProblemSlackSettings;
   updateRole: Role;
   updateScheduledSocialPost: SocialScheduledPost;
@@ -31438,6 +31923,14 @@ export type Mutation = {
   /** Changes only the parts you send (for example zooms, texts or blurs) and keeps the rest. */
   updateSimulatorTimeline: SimulatorProject;
   updateSimulatorVideoProject: SimulatorProject;
+  /**
+   * Pick the Slack channel each event is announced to; an empty channel turns
+   * that event off. Events left out keep their channel. Each channel must be one
+   * the Duncit bot can see. Support managers for SUPPORT, Finance managers for FINANCE.
+   */
+  updateSlackAlertRoutes: SlackAlertSettings;
+  /** Edit the text of a message the bot posted. */
+  updateSlackMessage: Scalars['Boolean']['output'];
   /** Loyalty: switch the programme, its delay and the biggest discount a host may offer. */
   updateSmartIncentiveSettings: SmartIncentiveSettings;
   updateSocialAutoReplyRule: SocialAutoReplyRule;
@@ -31571,6 +32064,8 @@ export type Mutation = {
   verifyEmailVerificationOtp: User;
   verifyEnvAccessCode: EnvAccessStatus;
   verifyEventTicketQr: EventTicketVerifyResult;
+  /** Public (duncit.com): prove the email of an AUTH response; sends the thank-you and the answers. */
+  verifyExternalSurveyEmail: ExternalSurveyVerifyResult;
   /**
    * Step two: prove the code and get the grant that sets the password.
    *
@@ -32194,6 +32689,11 @@ export type MutationAnswerPodChallengeQuizArgs = {
 };
 
 
+export type MutationAppIosSigningBundleArgs = {
+  app: AppBuildApp;
+};
+
+
 export type MutationAppealHealthAdjustmentArgs = {
   input: AppealHealthAdjustmentInput;
 };
@@ -32328,6 +32828,11 @@ export type MutationArchiveInventoryProductArgs = {
 export type MutationArchiveOccasionThemeArgs = {
   archived: Scalars['Boolean']['input'];
   key: Scalars['String']['input'];
+};
+
+
+export type MutationArchiveSlackChannelArgs = {
+  channel: Scalars['ID']['input'];
 };
 
 
@@ -32963,6 +33468,12 @@ export type MutationConfirmMobileDistributionArgs = {
 };
 
 
+export type MutationConfirmMyNumberVerificationOtpArgs = {
+  field: ContactPhoneField;
+  otp: Scalars['String']['input'];
+};
+
+
 export type MutationConfirmSimulatorAuthenticationArgs = {
   session_id: Scalars['ID']['input'];
 };
@@ -33081,6 +33592,7 @@ export type MutationCreateAnalyticsMailSubscriptionArgs = {
 
 export type MutationCreateApiKeyArgs = {
   name: Scalars['String']['input'];
+  scopes?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 
@@ -33293,6 +33805,11 @@ export type MutationCreateExpenseOptionArgs = {
 };
 
 
+export type MutationCreateExternalSurveyArgs = {
+  input: ExternalSurveyInput;
+};
+
+
 export type MutationCreateFaqArgs = {
   input: CreateFaqInput;
 };
@@ -33406,6 +33923,16 @@ export type MutationCreateNotificationArgs = {
 
 export type MutationCreateOfficialStatusArgs = {
   input: OfficialStatusInput;
+};
+
+
+export type MutationCreateOnboardingApiClientArgs = {
+  input: OnboardingApiClientInput;
+};
+
+
+export type MutationCreateOnboardingQuestionArgs = {
+  input: OnboardingQuestionInput;
 };
 
 
@@ -33564,6 +34091,11 @@ export type MutationCreateSimulatorSessionArgs = {
 
 export type MutationCreateSimulatorVideoProjectArgs = {
   input: SimulatorProjectInput;
+};
+
+
+export type MutationCreateSlackChannelArgs = {
+  input: CreateSlackChannelInput;
 };
 
 
@@ -34157,6 +34689,16 @@ export type MutationDeleteExpoPushTokenArgs = {
 };
 
 
+export type MutationDeleteExternalSurveyArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteExternalSurveyResponseArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteFaqArgs = {
   faq_doc_id: Scalars['ID']['input'];
 };
@@ -34331,6 +34873,16 @@ export type MutationDeleteOfficialStatusArgs = {
 };
 
 
+export type MutationDeleteOnboardingCallbackHookArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteOnboardingQuestionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeletePartnerIntegrationArgs = {
   id: Scalars['ID']['input'];
 };
@@ -34446,6 +34998,12 @@ export type MutationDeleteShortLinkArgs = {
 
 export type MutationDeleteSimulatorRecordingArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteSlackMessageArgs = {
+  channel: Scalars['ID']['input'];
+  ts: Scalars['String']['input'];
 };
 
 
@@ -34827,6 +35385,12 @@ export type MutationDuplicateCmsPageArgs = {
   page_id: Scalars['ID']['input'];
   path: Scalars['String']['input'];
   title: Scalars['String']['input'];
+};
+
+
+export type MutationDuplicateExternalSurveyArgs = {
+  id: Scalars['ID']['input'];
+  title?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -35523,6 +36087,12 @@ export type MutationInviteCoHostArgs = {
 
 export type MutationInviteContactsArgs = {
   phone_keys?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
+export type MutationInviteToSlackChannelArgs = {
+  channel: Scalars['ID']['input'];
+  input: InviteToSlackChannelInput;
 };
 
 
@@ -36225,6 +36795,11 @@ export type MutationRecordCrmLeadEvidenceArgs = {
 };
 
 
+export type MutationRecordExternalSurveyViewArgs = {
+  code: Scalars['String']['input'];
+};
+
+
 export type MutationRecordInventoryStockMovementArgs = {
   input: StockMovementInput;
   product_doc_id: Scalars['ID']['input'];
@@ -36548,6 +37123,12 @@ export type MutationRemoveExpenseRefundArgs = {
 };
 
 
+export type MutationRemoveFromSlackChannelArgs = {
+  channel: Scalars['ID']['input'];
+  user: Scalars['ID']['input'];
+};
+
+
 export type MutationRemoveGoogleDrivePermissionArgs = {
   file: Scalars['String']['input'];
   permission_id: Scalars['String']['input'];
@@ -36652,6 +37233,12 @@ export type MutationRenameMediaFileArgs = {
 
 export type MutationRenameMyRegionArgs = {
   region_name: Scalars['String']['input'];
+};
+
+
+export type MutationRenameSlackChannelArgs = {
+  channel: Scalars['ID']['input'];
+  name: Scalars['String']['input'];
 };
 
 
@@ -36872,6 +37459,11 @@ export type MutationRequestMyBankChangeArgs = {
 };
 
 
+export type MutationRequestMyNumberVerificationOtpArgs = {
+  field: ContactPhoneField;
+};
+
+
 export type MutationRequestPasswordChangeOtpArgs = {
   input: RequestPasswordChangeInput;
 };
@@ -36990,6 +37582,11 @@ export type MutationRescheduleSocialPostsArgs = {
 
 export type MutationResendCommissionOfferMessagesArgs = {
   member_id: Scalars['ID']['input'];
+};
+
+
+export type MutationResendExternalSurveyCodeArgs = {
+  input: ExternalSurveyOwnerInput;
 };
 
 
@@ -37248,6 +37845,11 @@ export type MutationRetryMarketingRunArgs = {
 };
 
 
+export type MutationRetryOnboardingDeliveryArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationRetryPaymentStepsArgs = {
   payment_doc_id: Scalars['ID']['input'];
   step_keys?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -37492,6 +38094,11 @@ export type MutationRevokeMcpConnectionArgs = {
 };
 
 
+export type MutationRevokeOnboardingApiClientArgs = {
+  key: Scalars['ID']['input'];
+};
+
+
 export type MutationRevokePodCancellationArgs = {
   pod_doc_id: Scalars['ID']['input'];
 };
@@ -37537,6 +38144,11 @@ export type MutationRollbackWebsiteOccasionArgs = {
   expected_version: Scalars['Int']['input'];
   id: Scalars['ID']['input'];
   to_version: Scalars['Int']['input'];
+};
+
+
+export type MutationRotateOnboardingApiKeyArgs = {
+  key: Scalars['ID']['input'];
 };
 
 
@@ -37692,6 +38304,11 @@ export type MutationSaveExpoPushTokenArgs = {
 };
 
 
+export type MutationSaveExternalSurveyProgressArgs = {
+  input: SaveExternalSurveyInput;
+};
+
+
 export type MutationSaveFounderSettingArgs = {
   input: FounderSettingInput;
 };
@@ -37763,6 +38380,16 @@ export type MutationSaveMyBrandPickupLocationArgs = {
 export type MutationSaveOccasionThemeArgs = {
   input: OccasionThemeInput;
   key?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationSaveOnboardingCallbackHookArgs = {
+  input: OnboardingCallbackHookInput;
+};
+
+
+export type MutationSaveOnboardingChannelSettingsArgs = {
+  input: OnboardingChannelSettingsInput;
 };
 
 
@@ -38026,6 +38653,12 @@ export type MutationSendRentalRefundArgs = {
 };
 
 
+export type MutationSendSlackAlertTestArgs = {
+  event: SlackAlertEvent;
+  portal: SlackAlertPortal;
+};
+
+
 export type MutationSendSlackMessageArgs = {
   input: SendSlackMessageInput;
 };
@@ -38264,6 +38897,13 @@ export type MutationSetCrmLeadAiActionStatusArgs = {
 };
 
 
+export type MutationSetCrmLeadStatusArgs = {
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['input'];
+  lead_status: Scalars['String']['input'];
+};
+
+
 export type MutationSetDefaultBrandPickupLocationArgs = {
   id: Scalars['ID']['input'];
 };
@@ -38309,6 +38949,12 @@ export type MutationSetDomainNameServersArgs = {
 export type MutationSetEcommBrandActiveArgs = {
   active: Scalars['Boolean']['input'];
   brand_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetExternalSurveyStatusArgs = {
+  id: Scalars['ID']['input'];
+  status: ExternalSurveyStatus;
 };
 
 
@@ -38621,6 +39267,18 @@ export type MutationSetSimulatorNetworkArgs = {
 export type MutationSetSimulatorScenarioArchivedArgs = {
   archived: Scalars['Boolean']['input'];
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetSlackChannelPurposeArgs = {
+  channel: Scalars['ID']['input'];
+  purpose: Scalars['String']['input'];
+};
+
+
+export type MutationSetSlackChannelTopicArgs = {
+  channel: Scalars['ID']['input'];
+  topic: Scalars['String']['input'];
 };
 
 
@@ -38973,6 +39631,11 @@ export type MutationStartCrmPortalCallArgs = {
 
 export type MutationStartE2eRunArgs = {
   input: StartE2eRunInput;
+};
+
+
+export type MutationStartExternalSurveyArgs = {
+  input: StartExternalSurveyInput;
 };
 
 
@@ -39546,6 +40209,11 @@ export type MutationSubmitEmployeeTargetArgs = {
 };
 
 
+export type MutationSubmitExternalSurveyArgs = {
+  input: SubmitExternalSurveyInput;
+};
+
+
 export type MutationSubmitFaqQuestionArgs = {
   input: SubmitFaqQuestionInput;
 };
@@ -39894,6 +40562,18 @@ export type MutationTestMobileConnectionArgs = {
 };
 
 
+export type MutationTestOnboardingApiArgs = {
+  endpoint_id: Scalars['ID']['input'];
+  params?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationTestOnboardingCallbackHookArgs = {
+  event?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationTestSimulatorAccountArgs = {
   id: Scalars['ID']['input'];
 };
@@ -39952,6 +40632,11 @@ export type MutationToggleTutorialSaveArgs = {
 
 export type MutationTranscribeAudioArgs = {
   input: TranscribeFileInput;
+};
+
+
+export type MutationTranscribeChatAudioArgs = {
+  input: ChatAudioInput;
 };
 
 
@@ -40547,6 +41232,12 @@ export type MutationUpdateExpenseOptionArgs = {
 };
 
 
+export type MutationUpdateExternalSurveyArgs = {
+  id: Scalars['ID']['input'];
+  input: ExternalSurveyInput;
+};
+
+
 export type MutationUpdateFaqArgs = {
   faq_doc_id: Scalars['ID']['input'];
   input: UpdateFaqInput;
@@ -40844,8 +41535,20 @@ export type MutationUpdateOfficialStatusArgs = {
 };
 
 
+export type MutationUpdateOnboardingIntegrationArgs = {
+  input: OnboardingIntegrationUpdateInput;
+  key: Scalars['ID']['input'];
+};
+
+
 export type MutationUpdateOnboardingIntroArgs = {
   input: UpdateOnboardingIntroInput;
+};
+
+
+export type MutationUpdateOnboardingQuestionArgs = {
+  id: Scalars['ID']['input'];
+  input: OnboardingQuestionInput;
 };
 
 
@@ -41039,6 +41742,19 @@ export type MutationUpdateSimulatorTimelineArgs = {
 export type MutationUpdateSimulatorVideoProjectArgs = {
   id: Scalars['ID']['input'];
   input: SimulatorProjectEditInput;
+};
+
+
+export type MutationUpdateSlackAlertRoutesArgs = {
+  portal: SlackAlertPortal;
+  routes: Array<SlackAlertRouteInput>;
+};
+
+
+export type MutationUpdateSlackMessageArgs = {
+  channel: Scalars['ID']['input'];
+  text: Scalars['String']['input'];
+  ts: Scalars['String']['input'];
 };
 
 
@@ -41486,6 +42202,11 @@ export type MutationVerifyEnvAccessCodeArgs = {
 
 export type MutationVerifyEventTicketQrArgs = {
   token: Scalars['String']['input'];
+};
+
+
+export type MutationVerifyExternalSurveyEmailArgs = {
+  input: VerifyExternalSurveyInput;
 };
 
 
@@ -42683,6 +43404,290 @@ export type OfficialStatusTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type OnboardingApiCatalogue = {
+  __typename?: 'OnboardingApiCatalogue';
+  /** Header that carries the API key. */
+  auth_header: Scalars['String']['output'];
+  /** Path every endpoint sits under, relative to the API host. */
+  base_url: Scalars['String']['output'];
+  endpoints: Array<OnboardingApiEndpoint>;
+  events: Array<Scalars['String']['output']>;
+  scopes: Array<Scalars['String']['output']>;
+};
+
+export type OnboardingApiClientInput = {
+  /** What the partner is called, up to 80 characters. */
+  name: Scalars['String']['input'];
+  /** Requests per minute, 1 to 600. Defaults to 60. */
+  rate_limit_per_minute?: InputMaybe<Scalars['Int']['input']>;
+  /** Onboarding scopes the key may use; see onboardingApiCatalogue.scopes. */
+  scopes: Array<Scalars['String']['input']>;
+};
+
+/** One endpoint of the public Onboarding REST API, as the docs and Test API show it. */
+export type OnboardingApiEndpoint = {
+  __typename?: 'OnboardingApiEndpoint';
+  /** NONE, or EMAIL_CODE when the request must carry the applicant's email-code grant (email_token). */
+  applicant_proof: Scalars['String']['output'];
+  group: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  method: Scalars['String']['output'];
+  params: Array<OnboardingApiParam>;
+  /** Path under base_url, e.g. /availability/dates. */
+  path: Scalars['String']['output'];
+  request_example?: Maybe<Scalars['String']['output']>;
+  response_example: Scalars['String']['output'];
+  /** The API-key scope the endpoint needs. */
+  scope: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+  /** Read-only endpoints can be run from the Test API button; booking and changes cannot. */
+  testable: Scalars['Boolean']['output'];
+};
+
+/** One parameter of an Onboarding API endpoint. */
+export type OnboardingApiParam = {
+  __typename?: 'OnboardingApiParam';
+  description: Scalars['String']['output'];
+  /** query or body. */
+  in: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  required: Scalars['Boolean']['output'];
+  type: Scalars['String']['output'];
+};
+
+export type OnboardingApiTestResult = {
+  __typename?: 'OnboardingApiTestResult';
+  correlation_id: Scalars['String']['output'];
+  duration_ms: Scalars['Int']['output'];
+  endpoint_id: Scalars['ID']['output'];
+  error: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+  /** The response as JSON, masked. */
+  response: Scalars['String']['output'];
+};
+
+/** An applicant's onboarding meeting as staff and the bot see it. */
+export type OnboardingApplicantStatus = {
+  __typename?: 'OnboardingApplicantStatus';
+  approval_status: Scalars['String']['output'];
+  cancel_reason?: Maybe<Scalars['String']['output']>;
+  kind: Scalars['String']['output'];
+  kind_label: Scalars['String']['output'];
+  meeting_id: Scalars['ID']['output'];
+  meeting_link?: Maybe<Scalars['String']['output']>;
+  request_no?: Maybe<Scalars['String']['output']>;
+  reschedule_count: Scalars['Int']['output'];
+  slot_at?: Maybe<Scalars['String']['output']>;
+  slot_date: Scalars['String']['output'];
+  slot_time: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+};
+
+/** A partner endpoint that receives signed onboarding events. */
+export type OnboardingCallbackHook = {
+  __typename?: 'OnboardingCallbackHook';
+  enabled: Scalars['Boolean']['output'];
+  events: Array<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  last_failure_at?: Maybe<Scalars['String']['output']>;
+  last_success_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  /** Last four characters of the signing secret. */
+  secret_hint: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  url: Scalars['String']['output'];
+};
+
+export type OnboardingCallbackHookInput = {
+  /** Defaults to true. */
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Events the hook receives; see onboardingApiCatalogue.events. */
+  events: Array<Scalars['String']['input']>;
+  /** Leave out to create a hook; give it to edit one. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** What the hook is called, up to 80 characters. */
+  name: Scalars['String']['input'];
+  /** A public https URL. Private and local addresses are refused. */
+  url: Scalars['String']['input'];
+};
+
+export type OnboardingChannelSettings = {
+  __typename?: 'OnboardingChannelSettings';
+  events: Array<OnboardingEventChannel>;
+  /** The OpenWA account key onboarding messages go out from. */
+  openwa_account: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type OnboardingChannelSettingsInput = {
+  /** Only the events to change; the rest stay as they are. */
+  events?: InputMaybe<Array<OnboardingEventChannelInput>>;
+  /** OpenWA account key to send from; required once any event is on. */
+  openwa_account?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** One event sent on one channel (WEBHOOK or OPENWA) to one target, with its retries. */
+export type OnboardingDelivery = {
+  __typename?: 'OnboardingDelivery';
+  attempts: Scalars['Int']['output'];
+  channel: Scalars['String']['output'];
+  correlation_id: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  event: Scalars['String']['output'];
+  history: Array<OnboardingDeliveryAttempt>;
+  hook_id?: Maybe<Scalars['ID']['output']>;
+  id: Scalars['ID']['output'];
+  idempotency_key: Scalars['String']['output'];
+  last_error: Scalars['String']['output'];
+  meeting_id?: Maybe<Scalars['ID']['output']>;
+  next_attempt_at?: Maybe<Scalars['String']['output']>;
+  /** The body sent, as JSON, with the phone masked. */
+  payload: Scalars['String']['output'];
+  /** PENDING, SUCCESS, FAILED (a test) or DEAD (gave up after every retry). */
+  status: Scalars['String']['output'];
+  test: Scalars['Boolean']['output'];
+};
+
+export type OnboardingDeliveryAttempt = {
+  __typename?: 'OnboardingDeliveryAttempt';
+  at: Scalars['String']['output'];
+  duration_ms: Scalars['Int']['output'];
+  error: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+  status_code?: Maybe<Scalars['Int']['output']>;
+};
+
+export type OnboardingDeliveryTablePage = {
+  __typename?: 'OnboardingDeliveryTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<OnboardingDelivery>;
+  total: Scalars['Int']['output'];
+};
+
+/** Which channels carry one onboarding event. */
+export type OnboardingEventChannel = {
+  __typename?: 'OnboardingEventChannel';
+  /** Sent by the email system with its own templates and rules. */
+  email: Scalars['Boolean']['output'];
+  event: Scalars['String']['output'];
+  openwa: Scalars['Boolean']['output'];
+  /** False for an event OpenWA never carries (the email code). */
+  openwa_available: Scalars['Boolean']['output'];
+  openwa_text: Scalars['String']['output'];
+  /** True when switching OpenWA on moves this WhatsApp message off AiSensy. */
+  replaces_aisensy: Scalars['Boolean']['output'];
+};
+
+export type OnboardingEventChannelInput = {
+  /** An event from onboardingApiCatalogue.events. */
+  event: Scalars['String']['input'];
+  /** Send this event on OpenWA too. Moves it off AiSensy where replaces_aisensy is true. */
+  openwa: Scalars['Boolean']['input'];
+  /** The WhatsApp message. Placeholders: {{name}} {{kind}} {{date}} {{time}} {{link}} {{request_no}} {{reason}}. Up to 2000 characters. */
+  openwa_text?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A built-in channel (WEBSITE, OPENWA, EMAIL, MCP) or a partner API client. */
+export type OnboardingIntegration = {
+  __typename?: 'OnboardingIntegration';
+  enabled: Scalars['Boolean']['output'];
+  key: Scalars['ID']['output'];
+  key_last_used_at?: Maybe<Scalars['String']['output']>;
+  /** First characters of the client's live key; null when it has none. */
+  key_prefix?: Maybe<Scalars['String']['output']>;
+  kind: Scalars['String']['output'];
+  last_error: Scalars['String']['output'];
+  last_failure_at?: Maybe<Scalars['String']['output']>;
+  last_success_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  rate_limit_per_minute: Scalars['Int']['output'];
+  scopes: Array<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** One validation finding: PASS, WARN or FAIL. */
+export type OnboardingIntegrationCheck = {
+  __typename?: 'OnboardingIntegrationCheck';
+  detail: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+};
+
+export type OnboardingIntegrationHealth = {
+  __typename?: 'OnboardingIntegrationHealth';
+  deliveries_dead: Scalars['Int']['output'];
+  deliveries_failed: Scalars['Int']['output'];
+  deliveries_pending: Scalars['Int']['output'];
+  integrations: Array<OnboardingIntegrationHealthRow>;
+  openwa_connected_accounts: Array<Scalars['String']['output']>;
+};
+
+export type OnboardingIntegrationHealthRow = {
+  __typename?: 'OnboardingIntegrationHealthRow';
+  enabled: Scalars['Boolean']['output'];
+  healthy: Scalars['Boolean']['output'];
+  key: Scalars['ID']['output'];
+  kind: Scalars['String']['output'];
+  last_failure_at?: Maybe<Scalars['String']['output']>;
+  last_success_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+};
+
+/** One line of the Integration Logs. Credentials, codes, tokens, emails and phones are masked before they are stored. */
+export type OnboardingIntegrationLog = {
+  __typename?: 'OnboardingIntegrationLog';
+  applicant_id: Scalars['String']['output'];
+  correlation_id: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  crm_lead_id: Scalars['String']['output'];
+  delivery_id?: Maybe<Scalars['ID']['output']>;
+  duration_ms: Scalars['Int']['output'];
+  error: Scalars['String']['output'];
+  event_type: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  integration: Scalars['String']['output'];
+  /** API_REQUEST, CALLBACK, WHATSAPP_IN, WHATSAPP_OUT, EMAIL, MEETING, BOT_SESSION, MCP_TOOL or DELIVERY_RECEIPT. */
+  kind: Scalars['String']['output'];
+  meeting_id: Scalars['String']['output'];
+  request: Scalars['String']['output'];
+  request_no: Scalars['String']['output'];
+  response: Scalars['String']['output'];
+  retry_count: Scalars['Int']['output'];
+  source?: Maybe<Scalars['String']['output']>;
+  /** SUCCESS, FAILED, RETRYING or SKIPPED. */
+  status: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+};
+
+export type OnboardingIntegrationLogTablePage = {
+  __typename?: 'OnboardingIntegrationLogTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<OnboardingIntegrationLog>;
+  total: Scalars['Int']['output'];
+};
+
+export type OnboardingIntegrationUpdateInput = {
+  /** Switch the integration on or off. Off refuses its requests and messages at once. */
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** New name, up to 80 characters. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Requests per minute, 1 to 600. */
+  rate_limit_per_minute?: InputMaybe<Scalars['Int']['input']>;
+  /** API clients only: the scopes the key may use. */
+  scopes?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type OnboardingIntegrationWithKey = {
+  __typename?: 'OnboardingIntegrationWithKey';
+  integration: OnboardingIntegration;
+  /** The full API key, shown exactly once. It is never stored and cannot be shown again. */
+  raw_key: Scalars['String']['output'];
+};
+
 /** The rich-text intro shown first on each onboarding flow — blank fields skip straight to the category picker. */
 export type OnboardingIntro = {
   __typename?: 'OnboardingIntro';
@@ -42747,6 +43752,58 @@ export type OnboardingMeetingTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<OnboardingMeeting>;
   total: Scalars['Int']['output'];
+};
+
+/**
+ * A question the onboarding team hears (or asks) while talking to a would-be
+ * partner, with the answer the team gives. Internal to the Onboarding portal,
+ * and what the Onboarding AI answers from.
+ */
+export type OnboardingQuestion = {
+  __typename?: 'OnboardingQuestion';
+  answer: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_active: Scalars['Boolean']['output'];
+  kind: OnboardingQuestionKind;
+  question: Scalars['String']['output'];
+  sort_order: Scalars['Int']['output'];
+  tags: Array<Scalars['String']['output']>;
+  updated_at: Scalars['String']['output'];
+};
+
+export type OnboardingQuestionInput = {
+  answer: Scalars['String']['input'];
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  kind: OnboardingQuestionKind;
+  question: Scalars['String']['input'];
+  sort_order?: InputMaybe<Scalars['Int']['input']>;
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** Who an onboarding question is for: one of the five partner kinds, or GENERAL for every applicant. */
+export type OnboardingQuestionKind =
+  | 'CLUB_ADMIN'
+  | 'ECOMM'
+  | 'FREELANCER'
+  | 'GENERAL'
+  | 'HOST'
+  | 'VENUE';
+
+/** Server-side table page for the shared table engine (onboardingQuestionsTable). */
+export type OnboardingQuestionTablePage = {
+  __typename?: 'OnboardingQuestionTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<OnboardingQuestion>;
+  total: Scalars['Int']['output'];
+};
+
+export type OnboardingSavedHook = {
+  __typename?: 'OnboardingSavedHook';
+  hook: OnboardingCallbackHook;
+  /** The signing secret of a NEW hook, shown exactly once; null after an edit. */
+  secret?: Maybe<Scalars['String']['output']>;
 };
 
 /** Duncit's social links, shown with their icons on the onboarding survey pages — a blank link is hidden. */
@@ -49979,6 +51036,52 @@ export type PublicClientConfig = {
   truecaller_partner_name: Scalars['String']['output'];
 };
 
+/**
+ * Every Duncit website, app and console address this environment links to, no
+ * trailing slash: Tech → Environment → Product Domains, then the server's own
+ * setting, then the environment's default (staging twins on staging). mWeb,
+ * the portals, the pet store and the websites' builds read these instead of a
+ * domain baked into their bundle.
+ */
+export type PublicDomains = {
+  __typename?: 'PublicDomains';
+  admin_url: Scalars['String']['output'];
+  ads_portal_url: Scalars['String']['output'];
+  ads_site_url: Scalars['String']['output'];
+  earnwith_url: Scalars['String']['output'];
+  ecomm_url: Scalars['String']['output'];
+  finance_url: Scalars['String']['output'];
+  loyalty_url: Scalars['String']['output'];
+  main_site_url: Scalars['String']['output'];
+  marketing_url: Scalars['String']['output'];
+  mweb_url: Scalars['String']['output'];
+  partners_app_url: Scalars['String']['output'];
+  partners_site_url: Scalars['String']['output'];
+  support_url: Scalars['String']['output'];
+  tech_url: Scalars['String']['output'];
+};
+
+/** What the duncit.com survey page draws. */
+export type PublicExternalSurvey = {
+  __typename?: 'PublicExternalSurvey';
+  accepting: Scalars['Boolean']['output'];
+  audience: ExternalSurveyAudience;
+  /** CLOSED, EXPIRED (past its closing date) or FULL (response limit reached); null while open. */
+  closed_reason?: Maybe<Scalars['String']['output']>;
+  code: Scalars['String']['output'];
+  cover_image_url?: Maybe<Scalars['String']['output']>;
+  cta_label?: Maybe<Scalars['String']['output']>;
+  cta_url?: Maybe<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  mode: ExternalSurveyMode;
+  path: Scalars['String']['output'];
+  questions: Array<ExternalSurveyQuestion>;
+  show_progress: Scalars['Boolean']['output'];
+  thank_you_message: Scalars['String']['output'];
+  thank_you_title: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
 export type PublicFeatureFlag = {
   __typename?: 'PublicFeatureFlag';
   /** The effective state: this flag's own switch AND its group's. */
@@ -50246,6 +51349,8 @@ export type Query = {
   /** Onboarding/admin: all slots for any venue (role-gated, no owner check). */
   adminVenueSlots: Array<VenueSlot>;
   agentAvailability: AgentAvailability;
+  /** What a chat's model picker offers: Anthropic's live model list and the OpenAI models switched on in the Tech portal, each with the efforts it accepts. */
+  aiChatModelProviders: Array<AiChatProviderOptions>;
   aiFeature: AiFeature;
   /** Every AI feature with its switch and usage. range_days defaults to 30, max 90. */
   aiFeatures: Array<AiFeature>;
@@ -50319,6 +51424,8 @@ export type Query = {
   analyticsCities: Array<AnalyticsCity>;
   analyticsMailSettings: AnalyticsMailSettings;
   analyticsMailSubscriptions: Array<AnalyticsMailSubscription>;
+  /** Every scope a developer key may carry (venue API and Onboarding API). */
+  apiKeyScopes: Array<Scalars['String']['output']>;
   /** Where builds are announced, when CI last reported one, whether each store is connected and what the next iOS build signs with. Tech/Super admin only. */
   appBuildSettings: AppBuildSettings;
   /** Whether builds can be started from here (GitHub is connected), the repository, and the branch each environment builds from. Tech/Super admin only. */
@@ -50922,6 +52029,8 @@ export type Query = {
   crmLeadDiscoveryJobs: Array<CrmLeadDiscoveryJob>;
   /** Which of these phone numbers, emails or website already belong to a lead of any kind (the lead forms' live duplicate check). */
   crmLeadDuplicates: Array<CrmLeadDuplicateMatch>;
+  /** CRM lead page: verified external survey answers given with any of the lead's contact emails. */
+  crmLeadExternalSurveys: Array<ExternalSurveyResponse>;
   /** The CRM Leads Funnel: how far leads get through the stages, where they stall and where they are lost. */
   crmLeadFunnel: CrmLeadFunnel;
   /** Every logo and image of one lead: logos first, each kind in its upload order. */
@@ -50940,6 +52049,8 @@ export type Query = {
   crmLeadQualityVersions: Array<CrmLeadQualityConfig>;
   /** A lead type's stages in funnel order, with how many leads sit in each. */
   crmLeadStages: Array<CrmLeadStage>;
+  /** One lead's status and the stages it may move to (forward only). */
+  crmLeadStatus: CrmLeadStatusState;
   /** The verifications of the Duncit account matched to a CRM lead — CRM managers. */
   crmLeadVerifications: LeadVerifications;
   /** The CRM Leads Dashboard: total leads of every type (WhatsApp leads included) and how they break down. */
@@ -51049,6 +52160,8 @@ export type Query = {
    */
   e2eTrafficKey: Scalars['String']['output'];
   e2eTriggerConfig: E2eTriggerConfig;
+  /** Public. Asked while the website's Details step is typed: may this email / WhatsApp number book this kind of call? A hint for the form; bookEarnMeeting checks again. */
+  earnMeetingContactCheck: EarnMeetingContactCheck;
   /** Onboarding/admin: a single brand by id. */
   ecommBrand?: Maybe<EcommBrand>;
   /** Onboarding/admin: all brands, optionally filtered by status. */
@@ -51156,6 +52269,14 @@ export type Query = {
   /** A sanitized JSON report of the session (no content, no links). Needs Data Export. */
   exportClickstreamSessionReport: Scalars['String']['output'];
   exportTranscript: TranscriptExport;
+  externalSurvey?: Maybe<ExternalSurvey>;
+  /** Funnel, timing, drop-off and per-question answers of one survey; daily counts over the last `days` (default 30). */
+  externalSurveyInsights: ExternalSurveyInsights;
+  externalSurveyResponse?: Maybe<ExternalSurveyResponse>;
+  /** One survey's responses (finished and in progress). */
+  externalSurveyResponsesTable: ExternalSurveyResponseTablePage;
+  /** Onboarding: server-side table of external surveys. */
+  externalSurveysTable: ExternalSurveyTablePage;
   /** One failed-payment case with booking, user, Razorpay error, evidence, verification, review, refund and ticket. */
   failedPayment?: Maybe<FailedPaymentDetail>;
   /** The payment's event timeline (oldest first). */
@@ -52067,7 +53188,7 @@ export type Query = {
   myVenuesTable: VenueTablePage;
   /** What the signed-in person's verification page may offer now: vendor PAN check, Aadhaar OTP. */
   myVerificationOptions: VerificationOptions;
-  /** The signed-in user's verifications (NOT_SUBMITTED when absent). Without types: IDENTITY, ADDRESS and EMAIL only — what app versions before AADHAAR, PAN and BANK_ACCOUNT can draw. */
+  /** The signed-in user's verifications (NOT_SUBMITTED when absent). Without types: IDENTITY, ADDRESS and EMAIL only — what app versions before PHONE, WHATSAPP, AADHAAR, PAN and BANK_ACCOUNT can draw. PHONE and WHATSAPP read VERIFIED_BY_APP once a code proved the number. */
   myVerifications: Array<Verification>;
   myWallet: Wallet;
   /** The caller's own wallet statement. There is no user argument: nobody can ask for another account's. */
@@ -52101,12 +53222,30 @@ export type Query = {
   officialStatuses: Array<OfficialStatus>;
   /** Marketing > Status. Marketing/Super admin only. */
   officialStatusesTable: OfficialStatusTablePage;
+  /** The public Onboarding REST API: endpoints, parameters, scopes, examples and callback events. */
+  onboardingApiCatalogue: OnboardingApiCatalogue;
+  /** An applicant's meeting by its booking reference. */
+  onboardingApplicantStatus?: Maybe<OnboardingApplicantStatus>;
+  onboardingCallbackHooks: Array<OnboardingCallbackHook>;
+  /** Which events go by email, OpenWA or both, and the OpenWA messages. */
+  onboardingChannelSettings: OnboardingChannelSettings;
+  /** Callbacks and OpenWA messages sent, with each attempt. */
+  onboardingDeliveriesTable: OnboardingDeliveryTablePage;
+  onboardingIntegrationHealth: OnboardingIntegrationHealth;
+  onboardingIntegrationLog?: Maybe<OnboardingIntegrationLog>;
+  /** The Integration Logs, masked. */
+  onboardingIntegrationLogsTable: OnboardingIntegrationLogTablePage;
+  /** Every onboarding integration with its switch, scopes, rate limit and last success. */
+  onboardingIntegrations: Array<OnboardingIntegration>;
   /** Onboarding-intro copy for the four onboarding flows, read before the category picker. */
   onboardingIntro: OnboardingIntro;
   /** Onboarding list of meetings (calendar + tables). */
   onboardingMeetings: Array<OnboardingMeeting>;
   /** Server-side table page (search/filter/sort/paginate) over onboarding meetings. */
   onboardingMeetingsTable: OnboardingMeetingTablePage;
+  onboardingQuestion?: Maybe<OnboardingQuestion>;
+  /** Server-side table page (search/filter/sort/paginate) over the onboarding questions. Onboarding team only. */
+  onboardingQuestionsTable: OnboardingQuestionTablePage;
   /** The default OpenAI model of each kind of work and the model it runs on right now, the cost warning marks and when models and prices were last read. Reads OpenAI again first when the list is older than an hour. */
   openAiModelCatalog: OpenAiModelCatalog;
   /** What a model picker offers: the switched-on models of one kind with their price and warnings, and the default it starts on. */
@@ -52493,8 +53632,12 @@ export type Query = {
   publicAdRateCard: AdRateCard;
   publicAppSettings: PublicAppSettings;
   publicClientConfig: PublicClientConfig;
+  /** Every product domain this environment links to. Public, no sign-in. */
+  publicDomains: PublicDomains;
   /** Public brand card for the pod product-detail brand dialog (any signed-in user). Payout, tax, contact, commission and integration details come back blank. */
   publicEcommBrand?: Maybe<EcommBrand>;
+  /** Public (duncit.com): a published or closed survey by its code. Drafts are never served. */
+  publicExternalSurvey: PublicExternalSurvey;
   publicFaqGroups: Array<FaqGroup>;
   publicFeatureFlags: Array<PublicFeatureFlag>;
   publicFinanceSettings: PublicFinanceSettings;
@@ -52672,7 +53815,10 @@ export type Query = {
   reportCategoriesTable: ReportCategoryTablePage;
   /** The Report a Problem form config. Readable by any signed-in user — the app renders from it. */
   reportProblemConfig: ReportProblemConfig;
-  /** Support portal: where reports are announced on Slack, and the channels to choose from. */
+  /**
+   * Support portal: where reports are announced on Slack, and the channels to choose from.
+   * @deprecated Use slackAlertSettings(portal: SUPPORT); event SUPPORT_REPORTED_PROBLEM.
+   */
   reportProblemSlackSettings: ReportProblemSlackSettings;
   reportedProblem?: Maybe<FeedbackReport>;
   /** Support portal: every reported problem, newest first. */
@@ -52852,6 +53998,12 @@ export type Query = {
   simulatorVideoProjectsTable: SimulatorProjectPage;
   /** Earlier timelines of a video. */
   simulatorVideoVersions: Array<SimulatorProjectVersion>;
+  /** Counts behind the Slack logs page. Communications staff. */
+  slackAlertLogSummary: SlackAlertLogSummary;
+  /** Every Slack alert posted or tried, newest first, with search, sort and filters. Communications staff. */
+  slackAlertLogs: SlackAlertLogPage;
+  /** One console's Slack alerts and the channels to pick from. Support staff for SUPPORT, Finance staff for FINANCE. */
+  slackAlertSettings: SlackAlertSettings;
   /**
    * Recent messages in one channel, OLDEST FIRST.
    *
@@ -52859,12 +54011,20 @@ export type Query = {
    * channel it was never invited to, however many scopes the token holds.
    */
   slackChannelHistory: Array<SlackMessage>;
+  /** One channel's details and link. Communications staff. */
+  slackChannelInfo: SlackChannel;
+  /** The people in a channel. Communications staff. */
+  slackChannelMembers: Array<SlackMember>;
   /** Channels the Slack bot can see, each with a copyable archive link. */
   slackChannels: Array<SlackChannel>;
   /** Whether a Slack bot token is configured (Tech portal). */
   slackConfigured: Scalars['Boolean']['output'];
+  /** The shareable link of one message. Communications staff. */
+  slackMessagePermalink: Scalars['String']['output'];
   /** What the bot token is allowed to do, and where to change it. */
   slackPermissions: SlackPermissions;
+  /** Everyone in the Slack workspace, people before bots. Communications staff. */
+  slackUsers: Array<SlackMember>;
   /** Loyalty > Smart Incentive > Dashboard. 'months' bounds the monthly series (default 12, max 36). */
   smartIncentiveAdminStats: SmartIncentiveAdminStats;
   /** The programme's settings. Any signed-in account reads them: a host's Create Pod form is capped by max_discount_pct. */
@@ -53144,6 +54304,10 @@ export type Query = {
   supportChatTranscript: SupportChatTranscript;
   /** Builder read of a single survey by id. */
   surveyById?: Maybe<Survey>;
+  /** Survey Dashboard: external and internal survey activity over the last `days` (default 30). */
+  surveyDashboard: SurveyDashboard;
+  /** Survey Logs: every event of one channel (INTERNAL onboarding surveys, EXTERNAL duncit.com surveys). */
+  surveyLogsTable: SurveyLogTablePage;
   /** Onboarding list — surveys for a kind, optionally narrowed by taxonomy/search. */
   surveys: Array<Survey>;
   /** Server-side table page (search/filter/sort/paginate) over surveys. */
@@ -53294,6 +54458,8 @@ export type Query = {
   userClickstream: Array<AppAnalyticsEvent>;
   userContactActions: Array<UserContactAction>;
   userContactActionsTable: UserContactActionTablePage;
+  /** Admin user page: verified external survey answers given with the user's account email. */
+  userExternalSurveyResponses: Array<ExternalSurveyResponse>;
   /** Admin user page: what one account has paid, got refunded and holds in coins. */
   userFinanceSummary: UserFinanceSummary;
   /**
@@ -53324,6 +54490,8 @@ export type Query = {
   usersTable: UserTablePage;
   /** Check a scoring model without saving it. Empty when valid. PUBLISH mode needs exactly 100%. */
   validateCrmLeadQualityConfig: Array<CrmLeadQualityIssue>;
+  /** Everything that would stop an applicant booking on any channel, worst first. */
+  validateOnboardingIntegration: Array<OnboardingIntegrationCheck>;
   /**
    * Check a reel against the networks it is going to: length within each
    * network's reel limit, a portrait frame where the network wants one, sound,
@@ -53805,6 +54973,11 @@ export type QueryAdminVenueSlotsArgs = {
   from?: InputMaybe<Scalars['String']['input']>;
   to?: InputMaybe<Scalars['String']['input']>;
   venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryAiChatModelProvidersArgs = {
+  kind?: InputMaybe<OpenAiModelKind>;
 };
 
 
@@ -55298,6 +56471,12 @@ export type QueryCrmLeadDuplicatesArgs = {
 };
 
 
+export type QueryCrmLeadExternalSurveysArgs = {
+  entity_type: CrmEntityType;
+  lead_id: Scalars['ID']['input'];
+};
+
+
 export type QueryCrmLeadFunnelArgs = {
   input?: InputMaybe<CrmLeadFunnelInput>;
 };
@@ -55345,6 +56524,12 @@ export type QueryCrmLeadQualityVersionsArgs = {
 
 export type QueryCrmLeadStagesArgs = {
   entity_type: CrmEntityType;
+};
+
+
+export type QueryCrmLeadStatusArgs = {
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -55495,6 +56680,14 @@ export type QueryE2eScenarioResultsTableArgs = {
 
 export type QueryE2eTrafficKeyArgs = {
   stamp: Scalars['String']['input'];
+};
+
+
+export type QueryEarnMeetingContactCheckArgs = {
+  email?: InputMaybe<Scalars['String']['input']>;
+  kind: SurveyKind;
+  phone_extension?: InputMaybe<Scalars['String']['input']>;
+  phone_number?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -55738,6 +56931,33 @@ export type QueryExportClickstreamSessionReportArgs = {
 export type QueryExportTranscriptArgs = {
   format: TranscriptFormat;
   transcript_id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveyArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveyInsightsArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveyResponseArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveyResponsesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  survey_id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveysTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -57648,12 +58868,42 @@ export type QueryOfficialStatusesTableArgs = {
 };
 
 
+export type QueryOnboardingApplicantStatusArgs = {
+  request_no: Scalars['String']['input'];
+};
+
+
+export type QueryOnboardingDeliveriesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryOnboardingIntegrationLogArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryOnboardingIntegrationLogsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryOnboardingMeetingsArgs = {
   filter?: InputMaybe<MeetingFilter>;
 };
 
 
 export type QueryOnboardingMeetingsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryOnboardingQuestionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryOnboardingQuestionsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -58530,6 +59780,11 @@ export type QueryPublicEcommBrandArgs = {
 };
 
 
+export type QueryPublicExternalSurveyArgs = {
+  code: Scalars['String']['input'];
+};
+
+
 export type QueryPublicInventoryProductArgs = {
   product_doc_id: Scalars['ID']['input'];
 };
@@ -59125,9 +60380,35 @@ export type QuerySimulatorVideoVersionsArgs = {
 };
 
 
+export type QuerySlackAlertLogsArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySlackAlertSettingsArgs = {
+  portal: SlackAlertPortal;
+};
+
+
 export type QuerySlackChannelHistoryArgs = {
   channel: Scalars['ID']['input'];
   limit?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QuerySlackChannelInfoArgs = {
+  channel: Scalars['ID']['input'];
+};
+
+
+export type QuerySlackChannelMembersArgs = {
+  channel: Scalars['ID']['input'];
+};
+
+
+export type QuerySlackMessagePermalinkArgs = {
+  channel: Scalars['ID']['input'];
+  ts: Scalars['String']['input'];
 };
 
 
@@ -59713,6 +60994,17 @@ export type QuerySurveyByIdArgs = {
 };
 
 
+export type QuerySurveyDashboardArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QuerySurveyLogsTableArgs = {
+  channel: SurveyLogChannel;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QuerySurveysArgs = {
   category_id?: InputMaybe<Scalars['ID']['input']>;
   kind?: InputMaybe<SurveyKind>;
@@ -60037,6 +61329,11 @@ export type QueryUserContactActionsArgs = {
 
 export type QueryUserContactActionsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+  user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryUserExternalSurveyResponsesArgs = {
   user_id: Scalars['ID']['input'];
 };
 
@@ -61636,6 +62933,10 @@ export type ReelMessage = {
 };
 
 export type ReelMessageInput = {
+  /** The effort for that model, one aiChatModelProviders lists for it; the model's own when empty. */
+  effort?: InputMaybe<Scalars['String']['input']>;
+  /** The model that answers this turn, exactly as aiChatModelProviders lists it; the Reel Studio prompt's model when empty. */
+  model?: InputMaybe<Scalars['String']['input']>;
   project_id: Scalars['ID']['input'];
   text: Scalars['String']['input'];
   uploads?: InputMaybe<Array<ReelUploadInput>>;
@@ -63276,6 +64577,12 @@ export type SaveCrmLeadStagesInput = {
   reassign?: InputMaybe<Array<CrmLeadStageReassignInput>>;
   /** The whole list in funnel order; a stage left out is removed. */
   stages: Array<CrmLeadStageInput>;
+};
+
+export type SaveExternalSurveyInput = {
+  answers: Array<ExternalSurveyAnswerInput>;
+  response_id: Scalars['ID']['input'];
+  token: Scalars['String']['input'];
 };
 
 export type SaveGrievanceOfficerInput = {
@@ -65801,6 +67108,115 @@ export type SimulatorWorkerLoad = {
   version: Scalars['String']['output'];
 };
 
+/**
+ * An event a console can announce on Slack. Support: SOS alerts, callback
+ * requests, tickets, Chat with Us, FAQ submissions and reported problems.
+ * Finance: withdrawals, failed payouts and transfers, reversed payouts, payment
+ * releases, payroll, stuck or refused refunds, payment claims, failed bookings,
+ * backout refunds and expense claims. Onboarding: external (duncit.com) and
+ * internal (apps and CRM leads) survey responses.
+ */
+export type SlackAlertEvent =
+  | 'FINANCE_BACKOUT_REFUND_DUE'
+  | 'FINANCE_BOOKING_FAILED'
+  | 'FINANCE_EXPENSE_CLAIM'
+  | 'FINANCE_PAYMENT_CLAIM'
+  | 'FINANCE_PAYMENT_RELEASE_SUBMITTED'
+  | 'FINANCE_PAYOUT_REVERSED'
+  | 'FINANCE_PAYROLL_APPROVED'
+  | 'FINANCE_PAYROLL_PAYOUT_FAILED'
+  | 'FINANCE_REFUND_REFUSED'
+  | 'FINANCE_REFUND_STUCK'
+  | 'FINANCE_SEND_MONEY_FAILED'
+  | 'FINANCE_WITHDRAWAL_FAILED'
+  | 'FINANCE_WITHDRAWAL_REQUESTED'
+  | 'ONBOARDING_EXTERNAL_SURVEY_RESPONSE'
+  | 'ONBOARDING_INTERNAL_SURVEY_RESPONSE'
+  | 'SUPPORT_CALLBACK'
+  | 'SUPPORT_CHAT'
+  | 'SUPPORT_FAQ_SUBMISSION'
+  | 'SUPPORT_REPORTED_PROBLEM'
+  | 'SUPPORT_SOS'
+  | 'SUPPORT_TICKET';
+
+/** One Slack alert that was posted, or tried and failed. */
+export type SlackAlertLog = {
+  __typename?: 'SlackAlertLog';
+  channel_id: Scalars['String']['output'];
+  channel_name: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  entity_id: Scalars['String']['output'];
+  error: Scalars['String']['output'];
+  event: SlackAlertEvent;
+  id: Scalars['ID']['output'];
+  /** The Support or Finance portal page the post's button opens. */
+  link_url: Scalars['String']['output'];
+  /** The post's own Slack link. Empty when it failed. */
+  permalink: Scalars['String']['output'];
+  portal: SlackAlertPortal;
+  /** The record's reference, e.g. ST-4F2A19 or wd_... — what staff search by. */
+  reference: Scalars['String']['output'];
+  status: SlackAlertStatus;
+  summary: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  ts: Scalars['String']['output'];
+};
+
+export type SlackAlertLogPage = {
+  __typename?: 'SlackAlertLogPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SlackAlertLog>;
+  total: Scalars['Int']['output'];
+};
+
+export type SlackAlertLogSummary = {
+  __typename?: 'SlackAlertLogSummary';
+  failed: Scalars['Int']['output'];
+  finance: Scalars['Int']['output'];
+  onboarding: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  support: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** The console a Slack alert belongs to. */
+export type SlackAlertPortal =
+  | 'FINANCE'
+  | 'ONBOARDING'
+  | 'SUPPORT';
+
+/** Where one event is announced. An empty channel_id means it is not announced. */
+export type SlackAlertRoute = {
+  __typename?: 'SlackAlertRoute';
+  channel_id: Scalars['String']['output'];
+  /** The channel's name, kept even when the bot can no longer see it. */
+  channel_name: Scalars['String']['output'];
+  event: SlackAlertEvent;
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type SlackAlertRouteInput = {
+  /** A channel the Duncit bot can see (e.g. C0123ABCD). Empty turns this event's alert off. */
+  channel_id?: InputMaybe<Scalars['String']['input']>;
+  event: SlackAlertEvent;
+};
+
+/** A console's Slack alerts, with the channels the bot can see to pick from. */
+export type SlackAlertSettings = {
+  __typename?: 'SlackAlertSettings';
+  channels: Array<SlackChannel>;
+  /** Why the channel list could not be read, when it could not. Empty otherwise. */
+  error: Scalars['String']['output'];
+  portal: SlackAlertPortal;
+  routes: Array<SlackAlertRoute>;
+  slack_configured: Scalars['Boolean']['output'];
+};
+
+export type SlackAlertStatus =
+  | 'FAILED'
+  | 'SENT';
+
 export type SlackChannel = {
   __typename?: 'SlackChannel';
   id: Scalars['ID']['output'];
@@ -65811,6 +67227,15 @@ export type SlackChannel = {
   name: Scalars['String']['output'];
   num_members: Scalars['Int']['output'];
   topic: Scalars['String']['output'];
+};
+
+/** A person (or bot) in the Slack workspace. */
+export type SlackMember = {
+  __typename?: 'SlackMember';
+  avatar: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_bot: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
 };
 
 /**
@@ -69507,6 +70932,11 @@ export type StartE2eRunInput = {
   workflow_run_url?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type StartExternalSurveyInput = {
+  code: Scalars['String']['input'];
+  tracking?: InputMaybe<ExternalSurveyTrackingInput>;
+};
+
 export type StartRecordedUserCallInput = {
   notes?: InputMaybe<Scalars['String']['input']>;
   target: Scalars['String']['input'];
@@ -72463,6 +73893,17 @@ export type SubmitEmployeeTargetInput = {
   updates?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type SubmitExternalSurveyInput = {
+  answers: Array<ExternalSurveyAnswerInput>;
+  captcha_answer?: InputMaybe<Scalars['String']['input']>;
+  captcha_token?: InputMaybe<Scalars['String']['input']>;
+  /** AUTH surveys: required. */
+  email?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  response_id: Scalars['ID']['input'];
+  token: Scalars['String']['input'];
+};
+
 export type SubmitFaqQuestionInput = {
   captcha_answer?: InputMaybe<Scalars['String']['input']>;
   /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
@@ -72694,12 +74135,125 @@ export type SurveyAnswerInput = {
   values?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
+export type SurveyDailyCount = {
+  __typename?: 'SurveyDailyCount';
+  count: Scalars['Int']['output'];
+  date: Scalars['String']['output'];
+};
+
+export type SurveyDashboard = {
+  __typename?: 'SurveyDashboard';
+  by_audience: Array<SurveyKeyCount>;
+  by_device: Array<SurveyKeyCount>;
+  by_source: Array<SurveyKeyCount>;
+  daily: Array<SurveyDashboardDay>;
+  days: Scalars['Int']['output'];
+  external: SurveyDashboardExternal;
+  internal: SurveyDashboardInternal;
+  top_surveys: Array<SurveyDashboardTopSurvey>;
+};
+
+export type SurveyDashboardDay = {
+  __typename?: 'SurveyDashboardDay';
+  date: Scalars['String']['output'];
+  external: Scalars['Int']['output'];
+  internal: Scalars['Int']['output'];
+};
+
+export type SurveyDashboardExternal = {
+  __typename?: 'SurveyDashboardExternal';
+  avg_duration_seconds?: Maybe<Scalars['Int']['output']>;
+  closed: Scalars['Int']['output'];
+  completion_rate?: Maybe<Scalars['Float']['output']>;
+  completions: Scalars['Int']['output'];
+  drafts: Scalars['Int']['output'];
+  published: Scalars['Int']['output'];
+  starts: Scalars['Int']['output'];
+  surveys: Scalars['Int']['output'];
+  verified: Scalars['Int']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type SurveyDashboardInternal = {
+  __typename?: 'SurveyDashboardInternal';
+  app_responses: Scalars['Int']['output'];
+  by_kind: Array<SurveyKeyCount>;
+  lead_by_source: Array<SurveyKeyCount>;
+  lead_responses: Scalars['Int']['output'];
+  responses: Scalars['Int']['output'];
+};
+
+export type SurveyDashboardTopSurvey = {
+  __typename?: 'SurveyDashboardTopSurvey';
+  audience: Scalars['String']['output'];
+  completions: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  mode: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type SurveyKeyCount = {
+  __typename?: 'SurveyKeyCount';
+  count: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+};
+
 export type SurveyKind =
   | 'CLUB_ADMIN'
   | 'ECOMM'
   | 'FREELANCER'
   | 'HOST'
   | 'VENUE';
+
+export type SurveyLog = {
+  __typename?: 'SurveyLog';
+  actor_id?: Maybe<Scalars['ID']['output']>;
+  audience?: Maybe<Scalars['String']['output']>;
+  channel: SurveyLogChannel;
+  created_at: Scalars['String']['output'];
+  detail?: Maybe<Scalars['String']['output']>;
+  event: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  lead_entity?: Maybe<Scalars['String']['output']>;
+  lead_id?: Maybe<Scalars['ID']['output']>;
+  respondent_email?: Maybe<Scalars['String']['output']>;
+  respondent_name?: Maybe<Scalars['String']['output']>;
+  response_id?: Maybe<Scalars['ID']['output']>;
+  source: Scalars['String']['output'];
+  survey_id?: Maybe<Scalars['ID']['output']>;
+  survey_title: Scalars['String']['output'];
+  user_id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type SurveyLogChannel =
+  | 'EXTERNAL'
+  | 'INTERNAL';
+
+export type SurveyLogTablePage = {
+  __typename?: 'SurveyLogTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SurveyLog>;
+  total: Scalars['Int']['output'];
+};
+
+export type SurveyNps = {
+  __typename?: 'SurveyNps';
+  detractors: Scalars['Int']['output'];
+  passives: Scalars['Int']['output'];
+  promoters: Scalars['Int']['output'];
+  /** Promoters % minus detractors %, -100 to 100; null without answers. */
+  score?: Maybe<Scalars['Int']['output']>;
+};
+
+export type SurveyOptionCount = {
+  __typename?: 'SurveyOptionCount';
+  count: Scalars['Int']['output'];
+  id: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+};
 
 export type SurveyQuestion = {
   __typename?: 'SurveyQuestion';
@@ -72721,6 +74275,21 @@ export type SurveyQuestionInput = {
   qid?: InputMaybe<Scalars['ID']['input']>;
   required?: InputMaybe<Scalars['Boolean']['input']>;
   type: SurveyQuestionType;
+};
+
+export type SurveyQuestionInsight = {
+  __typename?: 'SurveyQuestionInsight';
+  answered: Scalars['Int']['output'];
+  average?: Maybe<Scalars['Float']['output']>;
+  nps?: Maybe<SurveyNps>;
+  options: Array<SurveyOptionCount>;
+  qid: Scalars['ID']['output'];
+  /** The latest few written answers. */
+  samples: Array<Scalars['String']['output']>;
+  /** Responses still in progress whose last answer was this question. */
+  stopped_after: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+  type: ExternalQuestionType;
 };
 
 export type SurveyQuestionType =
@@ -75276,6 +76845,10 @@ export type UpdateAppBuildSettingsInput = {
   ios_channel?: InputMaybe<Scalars['String']['input']>;
   /** Slack channel ID staging iOS builds announce to. Empty sends them to the production channel. */
   ios_staging_channel?: InputMaybe<Scalars['String']['input']>;
+  /** Slack channel ID production Venue Studio builds announce to. Empty falls back to the member app's builds channel. */
+  venue_channel?: InputMaybe<Scalars['String']['input']>;
+  /** Slack channel ID staging Venue Studio builds announce to. Empty falls back to the Venue Studio production channel. */
+  venue_staging_channel?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type UpdateAppSettingsInput = {
@@ -79030,6 +80603,8 @@ export type Verification = {
   /** BANK_ACCOUNT on myVerifications: ₹1 checks the person may still start in the next 24 hours. */
   bank_attempts_left?: Maybe<Scalars['Int']['output']>;
   bank_check?: Maybe<VerificationBankCheck>;
+  /** PHONE / WHATSAPP: the number on the account with its country code — masked to the last four for the person themselves, whole for staff. Null when the account has no such number. */
+  contact_number?: Maybe<Scalars['String']['output']>;
   document_url?: Maybe<Scalars['String']['output']>;
   /** PAN: masked to the last four for the person themselves, whole for staff. */
   pan_number?: Maybe<Scalars['String']['output']>;
@@ -79065,7 +80640,7 @@ export type VerificationBankCheck = {
 /** One line of the verification trail: a vendor call, a ₹1 bank check, an admin verdict or a settings change. Never a full number or a key. */
 export type VerificationLog = {
   __typename?: 'VerificationLog';
-  /** PAN_CHECK, AADHAAR_OTP, AADHAAR_VERIFY, BANK_CHECK, REVIEW or SETTINGS. */
+  /** PAN_CHECK, AADHAAR_OTP, AADHAAR_VERIFY, BANK_CHECK, REVIEW, SETTINGS, PHONE_OTP, PHONE_VERIFY, WHATSAPP_OTP or WHATSAPP_VERIFY. */
   action: Scalars['String']['output'];
   actor_id?: Maybe<Scalars['ID']['output']>;
   actor_name: Scalars['String']['output'];
@@ -79078,7 +80653,7 @@ export type VerificationLog = {
   type?: Maybe<VerificationType>;
   user_id?: Maybe<Scalars['ID']['output']>;
   user_name: Scalars['String']['output'];
-  /** SANDBOX, CASHFREE, SUREPASS, RAZORPAY or MANUAL. */
+  /** SANDBOX, CASHFREE, SUREPASS, RAZORPAY, MANUAL, MSG91 (phone SMS codes) or AISENSY (WhatsApp codes). */
   vendor: Scalars['String']['output'];
 };
 
@@ -79144,7 +80719,11 @@ export type VerificationType =
   | 'BANK_ACCOUNT'
   | 'EMAIL'
   | 'IDENTITY'
-  | 'PAN';
+  | 'PAN'
+  /** The account's contact number, proved by an SMS code (MSG91). */
+  | 'PHONE'
+  /** The account's WhatsApp number, proved by a WhatsApp code (AiSensy). */
+  | 'WHATSAPP';
 
 /** What the outside vendor said about a PAN or an Aadhaar. */
 export type VerificationVendorCheck = {
@@ -79171,6 +80750,12 @@ export type VerifiedBankAccount = {
   payout_method: WithdrawalMethod;
   source: Scalars['String']['output'];
   upi_id: Scalars['String']['output'];
+};
+
+export type VerifyExternalSurveyInput = {
+  code: Scalars['String']['input'];
+  response_id: Scalars['ID']['input'];
+  token: Scalars['String']['input'];
 };
 
 export type VerifyPasswordResetCodeInput = {

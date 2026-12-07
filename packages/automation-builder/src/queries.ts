@@ -61,6 +61,7 @@ export const AUTOMATION_OPTIONS = gql`
       email_templates { slug name subject variables }
       email_categories
       mailboxes { email display_name is_active }
+      onboarding_actions { action exits reads writes }
     }
   }
 `;

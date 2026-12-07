@@ -1,4 +1,5 @@
 import {
+  ONBOARDING_ACTION_LABEL_KEYS,
   exitsOf,
   paletteFor,
   renameExits,
@@ -24,6 +25,13 @@ interface RouterMock {
 interface PaletteMock {
   /** What `automationOptions(channel, provider)` answers in `node_kinds` for this bot. */
   node_kinds: string[];
+}
+
+interface OnboardingMock {
+  /** The action an OpenWA bot's onboarding step runs (one of automationOptions.onboarding_actions). */
+  action: string;
+  /** The exits the server gave that action, saved on the step when it was picked. */
+  exits: string[];
 }
 
 interface SaveMock {
@@ -66,10 +74,21 @@ export default defineDemos('automation-builder', [
     title: 'The palette is whatever the server says this bot can run',
     note: 'An OpenWA bot gets plain messages and media; an AiSensy bot gets template sends. Kinds the builder does not know are left out.',
     mock: {
-      node_kinds: ['send_text', 'send_media', 'keyword_router', 'wait_for_reply', 'condition', 'handover', 'ai_compose', 'not_a_kind'],
+      node_kinds: ['send_text', 'send_media', 'keyword_router', 'wait_for_reply', 'condition', 'handover', 'ai_compose', 'onboarding_action', 'not_a_kind'],
     },
     compute: ({ node_kinds }) => ({
       palette: paletteFor(node_kinds),
+    }),
+  }),
+  defineDemo<OnboardingMock>({
+    id: 'onboarding-step',
+    title: 'An onboarding step’s exits are its action’s',
+    note: 'OpenWA bots only. Picking an action saves the exits the server gives it (onboarding_actions), e.g. book → ok / failed; edit them and the step offers those; no action yet means a single Next.',
+    mock: { action: 'book', exits: ['ok', 'failed'] },
+    compute: ({ action, exits }) => ({
+      exits: exitsOf('onboarding_action', { action, exits }),
+      unpicked: exitsOf('onboarding_action', { action: '', exits }),
+      allActions: Object.keys(ONBOARDING_ACTION_LABEL_KEYS),
     }),
   }),
   defineDemo<SaveMock>({

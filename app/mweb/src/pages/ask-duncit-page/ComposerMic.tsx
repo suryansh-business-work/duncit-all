@@ -9,11 +9,13 @@ interface Props {
   /** AI is switched off for the person: the mic looks off, and pressing it says why. */
   off: boolean;
   micSx: SxProps<Theme>;
+  /** The last words are still being read: the mic waits for them. */
+  disabled?: boolean;
   onStart: () => void;
 }
 
 /** The composer's mic with its up arrow: Live, or Live + accuracy check. Native twin: AskMicButton. */
-export default function ComposerMic({ dictation, off, micSx, onStart }: Readonly<Props>) {
+export default function ComposerMic({ dictation, off, micSx, onStart, disabled = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const labels = {
     open: t(DICTATION_MODE_KEYS.open),
@@ -31,6 +33,7 @@ export default function ComposerMic({ dictation, off, micSx, onStart }: Readonly
       micSx={micSx}
       onStart={onStart}
       off={off}
+      disabled={disabled}
       mode={dictation.mode}
       onModeChange={dictation.setMode}
       liveSupported={dictation.liveSupported}

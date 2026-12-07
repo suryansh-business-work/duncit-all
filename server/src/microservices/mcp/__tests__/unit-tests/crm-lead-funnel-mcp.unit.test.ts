@@ -11,7 +11,7 @@ import { findPrompt } from '../../server/prompts';
 import type { GraphQLTool } from '../../tools/tool.types';
 
 /**
- * CRM › Leads › CRM Leads Funnel and Lead Stages on MCP: the five tools come
+ * CRM › Leads › CRM Leads Funnel and Lead Stages on MCP: the seven tools come
  * from the console's own GraphQL, sit in the CRM category, describe every
  * argument with the server's own limits, ask for a yes before a stage list is
  * replaced, and CRM clients are told how to use them.
@@ -49,7 +49,9 @@ describe('the funnel tools', () => {
       'crm_crm_lead_funnel',
       'crm_crm_lead_funnel_insights',
       'crm_crm_lead_stages',
+      'crm_crm_lead_status',
       'crm_save_crm_lead_stages',
+      'crm_set_crm_lead_status',
       'crm_suggest_crm_lead_stages',
     ]);
     expect(new Set(funnelTools.map((each) => each.category))).toEqual(new Set(['crm']));
@@ -59,12 +61,34 @@ describe('the funnel tools', () => {
     expect(undescribed(each.inputSchema)).toEqual([]);
   });
 
-  it('asks for a yes before a stage list is replaced, and never for a read or a suggestion', () => {
+  it('asks for a yes before a stage list is replaced or a lead is moved, and never for a read or a suggestion', () => {
     expect(needsConfirmation('MUTATION', 'saveCrmLeadStages')).toBe(true);
+    expect(needsConfirmation('MUTATION', 'setCrmLeadStatus')).toBe(true);
+    expect(needsConfirmation('QUERY', 'crmLeadStatus')).toBe(false);
     expect(needsConfirmation('QUERY', 'crmLeadStages')).toBe(false);
     expect(needsConfirmation('QUERY', 'crmLeadFunnel')).toBe(false);
     expect(needsConfirmation('MUTATION', 'suggestCrmLeadStages')).toBe(false);
     expect(needsConfirmation('MUTATION', 'crmLeadFunnelInsights')).toBe(false);
+  });
+});
+
+describe('moving a lead over MCP', () => {
+  const statusProblems = (lead_status: unknown) =>
+    checkArguments(
+      tool('crm_set_crm_lead_status').inputSchema,
+      { entity_type: 'VENUE_LEAD', id: '65f400000000000000000001', lead_status, mcp_reason: 'a test', mcp_confirm: true },
+      true
+    ).map(({ path }) => path);
+
+  it('accepts a stage name up to the longest a stage may have', () => {
+    expect(statusProblems('Qualified')).toEqual([]);
+    expect(statusProblems('n'.repeat(STAGE_LIMITS.name))).toEqual([]);
+  });
+
+  it('refuses an empty, missing or too-long stage name before it reaches the server', () => {
+    expect(statusProblems('')).toEqual(['lead_status']);
+    expect(statusProblems('n'.repeat(STAGE_LIMITS.name + 1))).toEqual(['lead_status']);
+    expect(statusProblems(undefined)).toEqual(['lead_status']);
   });
 });
 

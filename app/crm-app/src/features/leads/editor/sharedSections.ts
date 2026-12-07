@@ -153,6 +153,8 @@ export const trackingSection = ({
       list: statuses,
       allowNone: false,
       required: true,
+      // A lead only moves forward: the stages before its saved one are greyed out.
+      forwardOnly: true,
     },
     {
       name: 'priority',

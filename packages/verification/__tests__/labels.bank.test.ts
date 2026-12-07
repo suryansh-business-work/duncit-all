@@ -13,8 +13,8 @@ import {
 } from '../src';
 
 describe('ALL_VERIFICATION_TYPES', () => {
-  it('lists the three original types first, then the KYC ones, each with a label', () => {
-    expect([...ALL_VERIFICATION_TYPES]).toEqual(['IDENTITY', 'ADDRESS', 'EMAIL', 'AADHAAR', 'PAN', 'BANK_ACCOUNT']);
+  it('lists the three original types first, then the two numbers, then the KYC ones, each with a label', () => {
+    expect([...ALL_VERIFICATION_TYPES]).toEqual(['IDENTITY', 'ADDRESS', 'EMAIL', 'PHONE', 'WHATSAPP', 'AADHAAR', 'PAN', 'BANK_ACCOUNT']);
     for (const type of ALL_VERIFICATION_TYPES) expect(VERIFICATION_LABEL_KEYS[type]).toMatch(/^verification\.type/);
   });
 });

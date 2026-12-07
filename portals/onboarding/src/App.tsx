@@ -14,6 +14,13 @@ import ClubAdminsPage from './pages/club-admins-page/ClubAdminsPage';
 import SurveyBuilderPage from './pages/surveys/SurveyBuilderPage';
 import SurveysHubPage from './pages/surveys/SurveysHubPage';
 import SurveysListPage from './pages/surveys/SurveysListPage';
+import ExternalSurveysPage from './pages/external-surveys/list/ExternalSurveysPage';
+import ExternalSurveyBuilderPage from './pages/external-surveys/builder/ExternalSurveyBuilderPage';
+import ExternalSurveyResponsesPage from './pages/external-surveys/responses/ExternalSurveyResponsesPage';
+import ExternalSurveyInsightsPage from './pages/external-surveys/insights/ExternalSurveyInsightsPage';
+import SurveyDashboardPage from './pages/external-surveys/dashboard/SurveyDashboardPage';
+import SurveyLogsPage from './pages/external-surveys/logs/SurveyLogsPage';
+import SurveySlackAlertsPage from './pages/external-surveys/slack/SurveySlackAlertsPage';
 import MeetingCalendarPage from './pages/meetings/MeetingCalendarPage';
 import MeetingSchedulePage from './pages/meetings/MeetingSchedulePage';
 import MeetingAvailabilityPage from './pages/meetings/MeetingAvailabilityPage';
@@ -21,6 +28,10 @@ import OnboardingSettingsPage from './pages/settings/OnboardingSettingsPage';
 import EarnConfigPage from './pages/earn-config/EarnConfigPage';
 import VerificationLogsPage from './pages/verification/VerificationLogsPage';
 import VerificationSettingsPage from './pages/verification/VerificationSettingsPage';
+import OnboardingQuestionsPage from './pages/onboarding-questions/OnboardingQuestionsPage';
+import IntegrationsPage from './pages/integrations/IntegrationsPage';
+import { IntegrationLogsPage } from '@duncit/onboarding-integrations';
+import ExternalMeetingPage from './pages/external-meeting/ExternalMeetingPage';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -46,6 +57,7 @@ export default function App() {
     <Routes>
         <Route path="/profile" element={authed(<ProfilePage />)} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/external/meeting-schedule/:role" element={<ExternalMeetingPage />} />
       <Route path="/" element={authed(<DashboardPage />)} />
       <Route path="/host-requests" element={authed(<HostRequestsPage />)} />
       <Route path="/hosts" element={authed(<HostsPage />)} />
@@ -58,13 +70,25 @@ export default function App() {
       <Route path="/surveys/kind/:kind" element={authed(<SurveysListPage />)} />
       <Route path="/surveys/new" element={authed(<SurveyBuilderPage />)} />
       <Route path="/surveys/:id/edit" element={authed(<SurveyBuilderPage />)} />
+      <Route path="/surveys/dashboard" element={authed(<SurveyDashboardPage />)} />
+      <Route path="/surveys/external" element={authed(<ExternalSurveysPage />)} />
+      <Route path="/surveys/external/new" element={authed(<ExternalSurveyBuilderPage />)} />
+      <Route path="/surveys/external/:id/edit" element={authed(<ExternalSurveyBuilderPage />)} />
+      <Route path="/surveys/external/:id/responses" element={authed(<ExternalSurveyResponsesPage />)} />
+      <Route path="/surveys/external/:id/insights" element={authed(<ExternalSurveyInsightsPage />)} />
+      <Route path="/surveys/logs" element={<Navigate to="/surveys/logs/external" replace />} />
+      <Route path="/surveys/logs/:channel" element={authed(<SurveyLogsPage />)} />
+      <Route path="/surveys/slack-alerts" element={authed(<SurveySlackAlertsPage />)} />
       <Route path="/meetings/calendar" element={authed(<MeetingCalendarPage />)} />
       <Route path="/meetings/availability" element={authed(<MeetingAvailabilityPage />)} />
       <Route path="/meetings/:kind" element={authed(<MeetingSchedulePage />)} />
+      <Route path="/onboarding-questions" element={authed(<OnboardingQuestionsPage />)} />
       <Route path="/earn-config" element={authed(<EarnConfigPage />)} />
       <Route path="/verification/logs" element={authed(<VerificationLogsPage />)} />
       <Route path="/verification/settings" element={authed(<VerificationSettingsPage />)} />
       <Route path="/settings" element={authed(<OnboardingSettingsPage />)} />
+      <Route path="/settings/integrations" element={authed(<IntegrationsPage />)} />
+      <Route path="/integration-logs" element={authed(<IntegrationLogsPage tableId="onboarding-integration-logs" />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

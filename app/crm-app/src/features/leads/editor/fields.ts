@@ -55,7 +55,7 @@ export type EditorField = FieldBase &
     | Plain<'superCategory' | 'categories' | 'location' | 'contacts' | 'socialLinks'>
     | Plain<'dynamic' | 'assignee' | 'followUp' | 'linkedHosts'>
     | { type: 'services'; appliesTo: CrmServiceTargetKind }
-    | { type: 'choice'; list: ConfigList; allowNone: boolean }
+    | { type: 'choice'; list: ConfigList; allowNone: boolean; forwardOnly?: boolean }
     | { type: 'multi'; list: ConfigList }
     | { type: 'image'; folder: string; shape: 'circle' | 'square' }
     | { type: 'media'; folder: string; media: 'image' | 'video' }

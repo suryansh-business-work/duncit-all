@@ -14,6 +14,14 @@ export const HANDLE_LABEL_KEYS: Record<string, string> = {
   reply: 'ai.automation.handles.reply',
   timeout: 'ai.automation.handles.timeout',
   other: 'ai.automation.handles.other',
+  // The onboarding step's exits.
+  ok: 'ai.automation.handles.ok',
+  invalid: 'ai.automation.handles.invalid',
+  none: 'ai.automation.handles.none',
+  ask: 'ai.automation.handles.ask',
+  done: 'ai.automation.handles.done',
+  failed: 'ai.automation.handles.failed',
+  found: 'ai.automation.handles.found',
 };
 
 export const TRIGGER_LABEL_KEYS: Record<string, string> = {

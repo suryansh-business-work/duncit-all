@@ -141,6 +141,8 @@ export const appConfig = {
         // GST on venue food orders — what every venue without its own follows.
         { label: 'Food Menu Defaults', labelKey: 'shell.nav.foodMenuDefaults', to: '/food-menu-defaults', icon: 'menuBook' },
         { label: 'Expense Settings', labelKey: 'shell.nav.expenseSettings', to: '/settings/expenses', icon: 'tune' },
+        // Which Slack channel each money event is posted to, with a link back to it here.
+        { label: 'Slack alerts', labelKey: 'shell.nav.slackAlerts', to: '/settings/slack-alerts', icon: 'notifications' },
       ],
     },
     {

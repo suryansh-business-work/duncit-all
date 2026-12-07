@@ -43,7 +43,9 @@ export default defineConfig({
         'src/theme.ts',
         'src/duid.ts',
         'src/ColorModeContext.tsx',
-        'src/config/**',
+        // The nav and page lists; url-configs (the product domains) is tested.
+        'src/config/app-config.ts',
+        'src/config/ecomm-nav.ts',
         'src/utils/apolloErrorLink.ts',
         // Apollo data hooks (settings/branding) — exercised via the live client.
         'src/utils/dateFormat.ts',

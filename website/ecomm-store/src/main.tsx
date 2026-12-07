@@ -13,11 +13,21 @@ import { App } from './app/App';
 import { createStoreClient } from './app/apolloClient';
 import { preloadPage, storeRoutes } from './app/router';
 import { SSR_STATE_GLOBAL, type StoreSsrState } from './app/ssr-contract';
+import { bootProductDomains, type ProductDomainsWindow } from './app/product-domains-boot';
 import { beginHydration } from './lib/hydration';
 import { storeLog } from './lib/log';
 import { StoreErrorBoundary } from './components/StoreErrorBoundary';
-import { GRAPHQL_URL, MAIN_SITE_URL } from './config/env';
+import { GRAPHQL_URL, mainSiteUrl } from './config/env';
 import { captureInstallPrompt, registerServiceWorker } from './lib/pwa';
+
+declare global {
+  interface Window extends ProductDomainsWindow {
+    [SSR_STATE_GLOBAL]?: StoreSsrState;
+  }
+}
+
+// The Duncit addresses the server rendered with, before anything draws a link.
+bootProductDomains(globalThis.window, GRAPHQL_URL);
 
 configureLogs(httpTransport(GRAPHQL_URL.replace(/\/graphql$/, '/logs')), { platform: 'web', portal: 'ecomm' });
 // Errors no boundary caught: one scrubbed, flood-guarded row each.
@@ -27,17 +37,11 @@ installBrowserErrorCapture({ logger: storeLog, component: GLOBAL_ERROR_COMPONENT
 loadGoogleAnalytics(GRAPHQL_URL, 'ECOMM');
 
 // The tracking-consent banner. GA above waits for its answer.
-mountConsentBanner(consentBannerCopy(siteT), { policyUrl: `${MAIN_SITE_URL}/policies` });
+mountConsentBanner(consentBannerCopy(siteT), { policyUrl: `${mainSiteUrl()}/policies` });
 
 // Installable, and the shell opens offline (production builds only).
 captureInstallPrompt();
 registerServiceWorker();
-
-declare global {
-  interface Window {
-    [SSR_STATE_GLOBAL]?: StoreSsrState;
-  }
-}
 
 const root = document.getElementById('root');
 if (root) {

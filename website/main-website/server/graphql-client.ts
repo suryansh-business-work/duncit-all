@@ -26,7 +26,13 @@ const evictIfFull = (): void => {
 
 type Variables = Record<string, unknown>;
 
-async function request<T>(query: string, variables?: Variables): Promise<T | null> {
+/** A GraphQL answer as it came: its data, and the error codes it named. */
+export interface GqlOutcome<T> {
+  data: T | null;
+  codes: string[];
+}
+
+async function requestOutcome<T>(query: string, variables?: Variables): Promise<GqlOutcome<T> | null> {
   if (!GRAPHQL_URL) return null;
   const controller = new AbortController();
   const timer = globalThis.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -38,14 +44,19 @@ async function request<T>(query: string, variables?: Variables): Promise<T | nul
       signal: controller.signal,
     });
     if (!response.ok) return null;
-    const payload = (await response.json()) as { data?: T; errors?: unknown[] };
-    if (payload.errors?.length) return null;
-    return payload.data ?? null;
+    const payload = (await response.json()) as { data?: T | null; errors?: { extensions?: { code?: string } }[] };
+    return { data: payload.data ?? null, codes: (payload.errors ?? []).map((error) => error.extensions?.code ?? '') };
   } catch {
     return null;
   } finally {
     globalThis.clearTimeout(timer);
   }
+}
+
+async function request<T>(query: string, variables?: Variables): Promise<T | null> {
+  const outcome = await requestOutcome<T>(query, variables);
+  if (!outcome || outcome.codes.length > 0) return null;
+  return outcome.data;
 }
 
 /** Null answers are cached too; a deleted post would otherwise re-query on
@@ -66,6 +77,11 @@ export function cachedGql<T>(
 ): Promise<T | null> {
   const key = variables ? `${query}${JSON.stringify(variables)}` : query;
   return cached(key, ttlMs, () => request<T>(query, variables));
+}
+
+/** Like `cachedGql`, but keeps the error codes, for a caller that must tell "not there" from "not asked". */
+export function cachedGqlOutcome<T>(query: string, ttlMs: number, variables: Variables): Promise<GqlOutcome<T> | null> {
+  return cached(`outcome:${query}${JSON.stringify(variables)}`, ttlMs, () => requestOutcome<T>(query, variables));
 }
 
 /** What a plain address answered: its JSON, or no body when there is nothing there. */

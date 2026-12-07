@@ -2,9 +2,9 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { groupSlotsByDay } from '../slots';
+import { groupSlotsByDay } from '@duncit/earn-meeting';
 import { SlotStep } from '../SlotStep';
-import { copy, mockApi, ok, refused, SLOTS, URL } from './fixtures';
+import { copy, mockApi, ok, refused, SLOTS, URL } from '@duncit/earn-meeting/testing';
 
 afterEach(() => vi.unstubAllGlobals());
 

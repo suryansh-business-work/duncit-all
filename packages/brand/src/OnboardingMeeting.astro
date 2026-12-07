@@ -1,0 +1,289 @@
+---
+/**
+ * "Set an onboarding meeting with us" — five role cards (Venue, Host, Club
+ * Admin, Brand, Freelancer), each opening its Earn with Duncit role page at the
+ * booking section. Drawn on every Duncit website's home page; on Earn with
+ * Duncit itself the links are relative (leave `earnwithUrl` out).
+ *
+ * Solid colourways only (no gradients), built from the tokens every site
+ * declares, so it follows each site's palette and its dark theme.
+ */
+import { siteT, type SiteTranslate } from './site-i18n';
+import { onboardingMeetingCopy, onboardingMeetingRoles } from './onboarding-meeting';
+
+interface Props {
+  /** earnwith.duncit.com for this environment, from the site's URL config. Omit on Earn with Duncit. */
+  earnwithUrl?: string;
+  /** The site's build-time translator. Omit it and the shipped copy renders. */
+  t?: SiteTranslate;
+  id?: string;
+  class?: string;
+}
+
+const { earnwithUrl = '', t = siteT, id = 'onboarding-meeting', class: className = '' } = Astro.props;
+const copy = onboardingMeetingCopy(t);
+const roles = onboardingMeetingRoles(t, earnwithUrl);
+const headingId = `${id}-heading`;
+---
+
+<section id={id} class:list={['om', className]} aria-labelledby={headingId} data-onboarding-meeting>
+  <div class="om-card">
+    <div class="om-head">
+      <div class="om-intro">
+        <span class="om-eyebrow">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+          {copy.eyebrow}
+        </span>
+        <h2 id={headingId} class="om-heading">{copy.heading}</h2>
+        <p class="om-text">{copy.text}</p>
+      </div>
+      <ul class="om-points">
+        {copy.points.map((point) => (
+          <li>
+            <i class="fa-solid fa-circle-check" aria-hidden="true" />
+            {point}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <ul class="om-roles" aria-label={copy.listLabel}>
+      {roles.map((role, index) => (
+        <li class="om-slot">
+          <a class="om-role" href={role.href} data-look={index % 5} data-onboarding-role={role.slug}>
+            <span class="om-tile" aria-hidden="true">
+              <i class:list={['fa-solid', role.icon]} />
+            </span>
+            <span class="om-title">{role.title}</span>
+            <span class="om-role-text">{role.text}</span>
+            <span class="om-cta">
+              {copy.cta}
+              <span class="om-arrow" aria-hidden="true">
+                <i class="fa-solid fa-arrow-right" />
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .om {
+    padding: 4rem 1rem;
+    background: var(--color-cream);
+  }
+  .om-card {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 2rem 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 2rem;
+    background: var(--color-surface);
+  }
+  .om-head {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+  }
+  .om-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  .om-heading {
+    margin: 1rem 0 0;
+    max-width: 40rem;
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .om-text {
+    margin: 0.875rem 0 0;
+    max-width: 36rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+  .om-points {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .om-points li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .om-points i {
+    color: var(--color-primary);
+  }
+
+  .om-roles {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .om-slot {
+    display: flex;
+  }
+  /* Each card is a solid colourway with a hard offset shadow — a sticker, not a fade. */
+  .om-role {
+    --om-bg: var(--color-surface);
+    --om-fg: var(--color-ink);
+    --om-soft: var(--color-ink-soft);
+    --om-tile: var(--color-primary);
+    --om-tile-fg: var(--color-surface);
+    --om-arrow: var(--color-ink);
+    --om-arrow-fg: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 15rem;
+    padding: 1.375rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 1.5rem;
+    background: var(--om-bg);
+    box-shadow: 6px 6px 0 var(--color-ink);
+    color: var(--om-fg);
+    text-decoration: none;
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease;
+  }
+  .om-role[data-look='0'] {
+    --om-bg: color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+  }
+  .om-role[data-look='1'] {
+    --om-bg: var(--color-ink);
+    --om-fg: var(--color-surface);
+    --om-soft: color-mix(in srgb, var(--color-surface) 80%, var(--color-ink));
+    --om-tile-fg: var(--color-ink);
+    --om-arrow: var(--color-surface);
+    --om-arrow-fg: var(--color-ink);
+  }
+  .om-role[data-look='2'] {
+    --om-bg: var(--color-cream);
+  }
+  .om-role[data-look='3'] {
+    --om-bg: color-mix(in srgb, var(--color-primary) 28%, var(--color-surface));
+    --om-tile: var(--color-ink);
+  }
+  .om-role[data-look='4'] {
+    --om-tile: var(--color-ink);
+  }
+  .om-role:hover,
+  .om-role:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--color-ink);
+  }
+  .om-role:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+  .om-tile {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+    background: var(--om-tile);
+    font-size: 1.25rem;
+    color: var(--om-tile-fg);
+    transform: rotate(-6deg);
+    transition: transform 220ms ease;
+  }
+  .om-role:hover .om-tile,
+  .om-role:focus-visible .om-tile {
+    transform: rotate(0deg) scale(1.06);
+  }
+  .om-title {
+    margin-top: 1.25rem;
+    font-family: var(--font-head);
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .om-role-text {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--om-soft);
+  }
+  .om-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-family: var(--font-head);
+    font-weight: 800;
+  }
+  .om-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--om-arrow);
+    color: var(--om-arrow-fg);
+    transition: transform 220ms ease;
+  }
+  .om-role:hover .om-arrow,
+  .om-role:focus-visible .om-arrow {
+    transform: rotate(-45deg);
+  }
+
+  @media (min-width: 640px) {
+    .om-card {
+      padding: 2.5rem;
+    }
+    .om-roles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .om-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .om-roles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .om-roles {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .om-role,
+    .om-tile,
+    .om-arrow {
+      transition: none;
+    }
+    .om-role:hover,
+    .om-role:focus-visible {
+      transform: none;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import { driveAccountEmail, driveFile, driveFolder, driveIdentity, type DriveEnt
 import { ReelProjectModel } from '../../reel.model';
 import { reelService, type ReelUploadInput } from '../../reel.service';
 import { emptySpec } from '../../reel.edit';
+import { chatModelService } from '@modules/ai/chatModels/chatModels.service';
 
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn(), error: jest.fn() } } }));
 jest.mock('../../reel.director', () => ({ directReel: jest.fn() }));
@@ -274,6 +275,33 @@ describe('reelService — the conversation', () => {
     await expect(
       reelService.sendMessage({ project_id: reel.id, text: 'use this', uploads: [{ url: POSTER, name: 'p.png' }] }, ACTOR)
     ).rejects.toMatchObject(BAD_INPUT);
+  });
+
+  it('refuses a model or effort the picker would not offer, before saving anything', async () => {
+    const reel = await newReel();
+    const refusal = Object.assign(new Error('gpt-0 is not a model OpenAI offers here.'), { extensions: { code: 'BAD_USER_INPUT' } });
+    const checked = jest.spyOn(chatModelService, 'checked').mockRejectedValueOnce(refusal);
+    await expect(reelService.sendMessage({ project_id: reel.id, text: 'hi', model: 'gpt-0', effort: 'high' }, ACTOR)).rejects.toBe(refusal);
+    expect(checked).toHaveBeenCalledWith({ model: 'gpt-0', effort: 'high' });
+    expect(mockDirect).not.toHaveBeenCalled();
+    expect((await ReelProjectModel.findById(reel.id).lean())?.messages).toEqual([]);
+    checked.mockRestore();
+  });
+
+  it('asks the editor with the model and effort picked in the chat', async () => {
+    const reel = await newReel();
+    const checked = jest.spyOn(chatModelService, 'checked').mockResolvedValueOnce({ model: 'claude-opus-5-5', effort: 'high' });
+    mockDirect.mockResolvedValue(reply('Done.'));
+    await reelService.sendMessage({ project_id: reel.id, text: 'trim it', model: ' claude-opus-5-5 ', effort: 'high' }, ACTOR);
+    expect(mockDirect).toHaveBeenCalledWith(expect.objectContaining({ model: 'claude-opus-5-5', effort: 'high' }));
+    checked.mockRestore();
+  });
+
+  it('leaves the model and effort to the editor when none is picked', async () => {
+    const reel = await newReel();
+    mockDirect.mockResolvedValue(reply('Done.'));
+    await reelService.sendMessage({ project_id: reel.id, text: 'trim it' }, ACTOR);
+    expect(mockDirect).toHaveBeenCalledWith(expect.objectContaining({ model: '', effort: '' }));
   });
 
   it('refuses a picture that did not come from the media store', async () => {

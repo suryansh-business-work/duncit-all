@@ -5,6 +5,7 @@ import { leadFunnelAi } from './leadFunnel.ai';
 import { leadFunnelService, type FunnelInput } from './leadFunnel.service';
 import { saveLeadStages, type SaveStagesInput } from './leadStage.save';
 import { leadStageService } from './leadStage.service';
+import { leadStatusService } from './leadStage.status';
 
 const RW = [...CRM_RW];
 
@@ -19,8 +20,16 @@ export const leadStageResolvers = {
       requireRole(ctx, RW);
       return leadFunnelService.funnel(args.input ?? {});
     },
+    crmLeadStatus: (_p: unknown, args: { entity_type: CrmLeadEntityType; id: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, RW);
+      return leadStatusService.state(args.entity_type, args.id);
+    },
   },
   Mutation: {
+    setCrmLeadStatus: (_p: unknown, args: { entity_type: CrmLeadEntityType; id: string; lead_status: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, RW);
+      return leadStatusService.set(args.entity_type, args.id, args.lead_status);
+    },
     saveCrmLeadStages: async (_p: unknown, args: { input: SaveStagesInput }, ctx: GraphQLContext) => {
       const user = requireRole(ctx, RW);
       const stages = await saveLeadStages(args.input, user.id);

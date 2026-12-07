@@ -190,3 +190,32 @@ describe('LiveChatPage', () => {
     await waitFor(() => expect(screen.getByText(/email failed/i)).toBeInTheDocument());
   });
 });
+
+describe('LiveChatPage — opened from a Slack alert link', () => {
+  it('opens, joins and claims the chat named in ?session=, then lets the agent move on', async () => {
+    sockMock.ref.current.emit.mockClear();
+    const A = session('sess-a', 'Riya');
+    const B = session('sess-b', 'Aman');
+    renderWithProviders(<LiveChatPage />, {
+      initialEntries: ['/live-chat?session=sess-a'],
+      mocks: [
+        publicAppSettingsMock(),
+        sessionsMock([A, B]),
+        messagesMock('sess-a', [chatMessage('m1', 'sess-a', 'USER', 'I was charged twice')]),
+        messagesMock('sess-b', [chatMessage('m2', 'sess-b', 'USER', 'Where is my refund')]),
+        markReadMock('sess-a'),
+        markReadMock('sess-b'),
+        claimChatMock('sess-a'),
+        claimChatMock('sess-b'),
+      ],
+    });
+
+    expect(await screen.findByText('I was charged twice')).toBeInTheDocument();
+    expect(sockMock.ref.current.emit).toHaveBeenCalledWith('join_support_session', 'sess-a');
+
+    // The link opens the chat once; it does not pull the agent back afterwards.
+    fireEvent.click(screen.getAllByText('Aman')[0]);
+    expect(await screen.findByText('Where is my refund')).toBeInTheDocument();
+    expect(screen.queryByText('I was charged twice')).not.toBeInTheDocument();
+  });
+});

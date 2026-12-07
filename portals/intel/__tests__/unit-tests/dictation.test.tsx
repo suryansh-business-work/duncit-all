@@ -57,18 +57,21 @@ class FakeEngine {
 const boot = bootstrap();
 const MIC = 'intel.composer.mic';
 
+/** The composer over a real draft, as the chat page keeps it. */
 function draw({ draft = '' }: { draft?: string } = {}) {
   const onSend = vi.fn();
-  const onDraft = vi.fn();
   let startStreaming = () => undefined as void;
   function Harness() {
     const [streaming, setStreaming] = useState(false);
+    const [text, setText] = useState(draft);
     startStreaming = () => setStreaming(true);
-    return <Composer settings={{ model: 'gpt-4o', effort: '', environment: 'STAGING', sources: [] }} onSettings={vi.fn()} models={boot.models} defaultModel="gpt-4o" deepThinkModel="" environments={['STAGING']} allowedSources={[]} busy={false} streaming={streaming} draft={draft} onDraft={onDraft} onSend={onSend} onStop={vi.fn()} uploadMaxMb={5} uploadTypes={[]} />;
+    return <Composer settings={{ model: 'gpt-4o', effort: '', environment: 'STAGING', sources: [] }} onSettings={vi.fn()} models={boot.models} defaultModel="gpt-4o" deepThinkModel="" environments={['STAGING']} allowedSources={[]} busy={false} streaming={streaming} draft={text} onDraft={setText} onSend={onSend} onStop={vi.fn()} uploadMaxMb={5} uploadTypes={[]} />;
   }
   renderWithProviders(<Harness />);
-  return { onSend, onDraft, startStreaming: () => act(() => startStreaming()) };
+  return { onSend, startStreaming: () => act(() => startStreaming()) };
 }
+
+const box = () => screen.getByRole('textbox', { name: 'intel.composer.placeholder', hidden: true });
 
 const speak = async () => {
   fireEvent.click(screen.getByRole('button', { name: MIC }));
@@ -89,51 +92,68 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('speaking a question', () => {
   it('shows the wave in place of the box until it is put in the box after what was typed', async () => {
-    const { onDraft, onSend } = draw({ draft: 'Pods today ' });
+    const { onSend } = draw({ draft: 'Pods today ' });
     await speak();
     expect(screen.getByRole('status')).toHaveTextContent('intel.composer.micListening');
     expect(screen.getByRole('textbox', { name: 'intel.composer.placeholder', hidden: true })).not.toBeVisible();
     expect(screen.getByRole('button', { name: MIC })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micDone' }));
-    await waitFor(() => expect(onDraft).toHaveBeenCalledWith('Pods today kitna revenue hua'));
+    await waitFor(() => expect(box()).toHaveValue('Pods today kitna revenue hua'));
     expect(onSend).not.toHaveBeenCalled();
     expect(screen.queryByTestId('dictation-bar')).toBeNull();
     expect(track.stop).toHaveBeenCalledTimes(1);
   });
 
   it('sends at once, and empties the box', async () => {
-    const { onDraft, onSend } = draw();
+    const { onSend } = draw();
     await speak();
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micSend' }));
     await waitFor(() => expect(onSend).toHaveBeenCalledWith('kitna revenue hua', []));
-    expect(onDraft).toHaveBeenCalledWith('');
+    expect(box()).toHaveValue('');
   });
 
   it('waits in the box when an answer is still coming', async () => {
-    const { onDraft, onSend, startStreaming } = draw();
+    const { onSend, startStreaming } = draw();
     await speak();
     startStreaming();
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micSend' }));
-    await waitFor(() => expect(onDraft).toHaveBeenCalledWith('kitna revenue hua'));
+    await waitFor(() => expect(box()).toHaveValue('kitna revenue hua'));
     expect(onSend).not.toHaveBeenCalled();
   });
 
   it('waits in the box when it is longer than a question can be', async () => {
     rest.transcribe.mockResolvedValue('x'.repeat(12_001));
-    const { onDraft, onSend } = draw();
+    const { onSend } = draw();
     await speak();
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micSend' }));
-    await waitFor(() => expect(onDraft).toHaveBeenCalledWith('x'.repeat(12_001)));
+    await waitFor(() => expect(box()).toHaveValue('x'.repeat(12_001)));
     expect(onSend).not.toHaveBeenCalled();
   });
 
   it('cancel throws the sound away without reading it', async () => {
-    const { onDraft } = draw({ draft: 'kept' });
+    draw({ draft: 'kept' });
     await speak();
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micCancel' })));
     expect(screen.queryByTestId('dictation-bar')).toBeNull();
     expect(rest.transcribe).not.toHaveBeenCalled();
-    expect(onDraft).not.toHaveBeenCalled();
+    expect(box()).toHaveValue('kept');
+  });
+
+  it('reads behind an open box: the bar goes at once, the box is usable, and only the mic waits', async () => {
+    let read: (words: string) => void = () => undefined;
+    rest.transcribe.mockImplementationOnce(() => new Promise<string>((resolve) => (read = resolve)));
+    draw({ draft: 'Pods today' });
+    await speak();
+    fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micDone' }));
+    await waitFor(() => expect(screen.getByTestId('intel-mic-reading')).toHaveTextContent('intel.composer.micReading'));
+    expect(screen.queryByTestId('dictation-bar')).toBeNull();
+    expect(box()).toBeVisible();
+    expect(screen.getByRole('button', { name: MIC })).toBeDisabled();
+    fireEvent.change(box(), { target: { value: 'Pods today and' } });
+    await act(async () => read('kitna revenue hua'));
+    // What was typed meanwhile stays; the words go after it.
+    await waitFor(() => expect(box()).toHaveValue('Pods today and kitna revenue hua'));
+    expect(screen.queryByTestId('intel-mic-reading')).toBeNull();
   });
 
   it('says when nothing was heard, and when the words could not be read', async () => {
@@ -151,19 +171,19 @@ describe('speaking a question', () => {
 describe('live words', () => {
   it('are written while speaking in the app language, and are the words in Live, with no server call', async () => {
     vi.stubGlobal('SpeechRecognition', FakeEngine);
-    const { onDraft } = draw();
+    draw();
     await speak();
     expect(FakeEngine.last?.lang).toBe('en-IN');
     act(() => FakeEngine.last?.hear('aaj ke pods'));
     expect(screen.getByTestId('dictation-heard')).toHaveTextContent('aaj ke pods');
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micDone' }));
-    await waitFor(() => expect(onDraft).toHaveBeenCalledWith('aaj ke pods'));
+    await waitFor(() => expect(box()).toHaveValue('aaj ke pods'));
     expect(rest.transcribe).not.toHaveBeenCalled();
   });
 
   it('are read again on the server after picking Live + accuracy check from the arrow beside the mic', async () => {
     vi.stubGlobal('SpeechRecognition', FakeEngine);
-    const { onDraft } = draw();
+    draw();
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micModeOpen' }));
     expect(screen.getByText('intel.composer.micModeTitle')).toBeInTheDocument();
     const accurate = screen.getAllByRole('menuitemradio')[1];
@@ -172,7 +192,7 @@ describe('live words', () => {
     await speak();
     act(() => FakeEngine.last?.hear('aaj ke pod'));
     fireEvent.click(screen.getByRole('button', { name: 'intel.composer.micDone' }));
-    await waitFor(() => expect(onDraft).toHaveBeenCalledWith('kitna revenue hua'));
+    await waitFor(() => expect(box()).toHaveValue('kitna revenue hua'));
     expect(rest.transcribe).toHaveBeenCalledTimes(1);
   });
 

@@ -9,14 +9,17 @@
  *    app/mobile-app/package.json and app/mweb/package.json so every surface
  *    (login screens, sidebars) and the deploy's DB sync agree. The store build
  *    number (expo.android.versionCode = expo.ios.buildNumber) goes up by 1.
- * 2. Duncit CRM app (app/crm-app), its own version line, moved by the same
- *    kind. Its store build number is NOT stamped here: the CRM build workflows
- *    set it from the branch's commit count, which only ever grows.
+ * 2. Duncit CRM app (app/crm-app) and Venue Studio app (app/venue-app), each
+ *    its own version line, moved by the same kind. Their store build numbers
+ *    are NOT stamped here: their build workflows set them from the branch's
+ *    commit count, which only ever grows. An app whose app.json is not
+ *    committed yet is skipped.
  *
  * Called by the husky pre-commit hook (which asks major/minor/patch), and the
  * deploy workflow reads the member app's version into the DB on push.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -41,7 +44,39 @@ function writeVersion(pkgPaths, lockPath, version) {
     writeJson(pkgPath, pkg);
   }
   const name = readJson(pkgPaths[0]).name;
+  if (!existsSync(lockPath)) return;
   writeFileSync(lockPath, setLockfileVersion(readFileSync(lockPath, 'utf8'), name, version));
+}
+
+/**
+ * Whether git already tracks the file. An app still being written (its files
+ * not committed yet) keeps the version its author gave it until its first
+ * commit, and nobody else's commit picks its files up.
+ */
+function isTracked(path) {
+  try {
+    execFileSync('git', ['ls-files', '--error-unmatch', path], { cwd: ROOT, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** One app with its own version line (app.json + package.json + lockfile). Skipped while its app.json is not committed. */
+function bumpOwnLine(dir, label) {
+  const jsonPath = at(`app/${dir}/app.json`);
+  if (!existsSync(jsonPath) || !isTracked(jsonPath)) {
+    console.log(`${label}: app/${dir}/app.json is not committed yet, its version is left as it is`);
+    return;
+  }
+  const json = readJson(jsonPath);
+  const current = json.expo?.version ?? '0.0.0';
+  const next = bumpSemver(current, kind);
+  json.expo.version = next;
+  writeJson(jsonPath, json);
+  const pkgPath = at(`app/${dir}/package.json`);
+  if (existsSync(pkgPath)) writeVersion([pkgPath], at(`app/${dir}/package-lock.json`), next);
+  console.log(`${label} version bumped (${kind}): ${current} -> ${next}`);
 }
 
 try {
@@ -59,15 +94,9 @@ try {
   writeVersion([at('app/mobile-app/package.json'), at('app/mweb/package.json')], at('app/mobile-app/package-lock.json'), next);
   console.log(`Version bumped (${kind}): ${current} -> ${next}, build ${versionCode} -> ${nextCode}`);
 
-  // 2) Duncit CRM app.
-  const crmJsonPath = at('app/crm-app/app.json');
-  const crmJson = readJson(crmJsonPath);
-  const crmCurrent = crmJson.expo?.version ?? '0.0.0';
-  const crmNext = bumpSemver(crmCurrent, kind);
-  crmJson.expo.version = crmNext;
-  writeJson(crmJsonPath, crmJson);
-  writeVersion([at('app/crm-app/package.json')], at('app/crm-app/package-lock.json'), crmNext);
-  console.log(`CRM version bumped (${kind}): ${crmCurrent} -> ${crmNext}`);
+  // 2) Duncit CRM app and Venue Studio app.
+  bumpOwnLine('crm-app', 'CRM');
+  bumpOwnLine('venue-app', 'Venue Studio');
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);

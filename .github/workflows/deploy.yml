@@ -53,9 +53,7 @@ env:
   # Where Social Accounts' OAuth callback returns the marketer to.
   MARKETING_URL: ${{ github.ref_name == 'staging' && 'https://staging.marketing.duncit.com' || 'https://marketing.duncit.com' }}
   PARTNERS_SITE_URL: ${{ github.ref_name == 'staging' && 'https://staging.partners.duncit.com' || 'https://partners.duncit.com' }}
-  PARTNERS_APP_URL: ${{ github.ref_name == 'staging' && 'https://staging.partners-app.duncit.com' || 'https://partners-app.duncit.com' }}
   ADS_SITE_URL: ${{ github.ref_name == 'staging' && 'https://staging.ads.duncit.com' || 'https://ads.duncit.com' }}
-  ADS_PORTAL_URL: ${{ github.ref_name == 'staging' && 'https://staging.ads-portal.duncit.com' || 'https://ads-portal.duncit.com' }}
   EARNWITH_URL: ${{ github.ref_name == 'staging' && 'https://staging.earnwith.duncit.com' || 'https://earnwith.duncit.com' }}
   # The pet store: its storefront (canonical URLs, sitemap, email links) and
   # the console that runs it.
@@ -915,11 +913,6 @@ jobs:
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-website:${{ env.SHA_TAG }} \
               --build-arg PUBLIC_GRAPHQL_URL=${{ env.GRAPHQL_URL }} \
               --build-arg PUBLIC_SERVER_URL=${{ env.SERVER_URL }} \
-              --build-arg PUBLIC_SITE_URL=${{ env.MAIN_SITE_URL }} \
-              --build-arg PUBLIC_MWEB_URL=${{ env.MWEB_URL }} \
-              --build-arg PUBLIC_PARTNERS_SITE_URL=${{ env.PARTNERS_SITE_URL }} \
-              --build-arg PUBLIC_ADS_SITE_URL=${{ env.ADS_SITE_URL }} \
-              --build-arg PUBLIC_EARNWITH_URL=${{ env.EARNWITH_URL }} \
               --cache-from type=gha,scope=duncit-website${{ env.SCOPE_SUFFIX }} \
               --cache-to   type=gha,scope=duncit-website${{ env.SCOPE_SUFFIX }},mode=max \
               --push .
@@ -989,11 +982,6 @@ jobs:
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-partners-website:${{ env.IMAGE_TAG }} \
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-partners-website:${{ env.SHA_TAG }} \
               --build-arg PUBLIC_GRAPHQL_URL=${{ env.GRAPHQL_URL }} \
-              --build-arg PUBLIC_PARTNERS_SITE_URL=${{ env.PARTNERS_SITE_URL }} \
-              --build-arg PUBLIC_MAIN_SITE_URL=${{ env.MAIN_SITE_URL }} \
-              --build-arg PUBLIC_PARTNERS_APP_URL=${{ env.PARTNERS_APP_URL }} \
-              --build-arg PUBLIC_EARNWITH_URL=${{ env.EARNWITH_URL }} \
-              --build-arg PUBLIC_MWEB_URL=${{ env.MWEB_URL }} \
               --cache-from type=gha,scope=duncit-partners-website${{ env.SCOPE_SUFFIX }} \
               --cache-to   type=gha,scope=duncit-partners-website${{ env.SCOPE_SUFFIX }},mode=max \
               --push .
@@ -1064,11 +1052,6 @@ jobs:
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-ads-website:${{ env.IMAGE_TAG }} \
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-ads-website:${{ env.SHA_TAG }} \
               --build-arg PUBLIC_GRAPHQL_URL=${{ env.GRAPHQL_URL }} \
-              --build-arg PUBLIC_ADS_PORTAL_URL=${{ env.ADS_PORTAL_URL }} \
-              --build-arg PUBLIC_MAIN_SITE_URL=${{ env.MAIN_SITE_URL }} \
-              --build-arg PUBLIC_ADS_SITE_URL=${{ env.ADS_SITE_URL }} \
-              --build-arg PUBLIC_EARNWITH_URL=${{ env.EARNWITH_URL }} \
-              --build-arg PUBLIC_MWEB_URL=${{ env.MWEB_URL }} \
               --cache-from type=gha,scope=duncit-ads-website${{ env.SCOPE_SUFFIX }} \
               --cache-to   type=gha,scope=duncit-ads-website${{ env.SCOPE_SUFFIX }},mode=max \
               --push .
@@ -2454,7 +2437,6 @@ jobs:
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-ecomm-portal:${{ env.SHA_TAG }} \
               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }} \
               --build-arg VITE_REQUIRED_ROLES=ECOMM_STORE_MANAGER \
-              --build-arg VITE_STORE_URL=${{ env.ECOMM_URL }} \
               --cache-from type=gha,scope=duncit-ecomm-portal${{ env.SCOPE_SUFFIX }} \
               --cache-to   type=gha,scope=duncit-ecomm-portal${{ env.SCOPE_SUFFIX }},mode=max \
               --push .
@@ -2489,9 +2471,6 @@ jobs:
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-ecomm-store:${{ env.IMAGE_TAG }} \
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-ecomm-store:${{ env.SHA_TAG }} \
               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }} \
-              --build-arg VITE_MWEB_URL=${{ env.MWEB_URL }} \
-              --build-arg VITE_SITE_URL=${{ env.ECOMM_URL }} \
-              --build-arg VITE_EARNWITH_URL=${{ env.EARNWITH_URL }} \
               --cache-from type=gha,scope=duncit-ecomm-store${{ env.SCOPE_SUFFIX }} \
               --cache-to   type=gha,scope=duncit-ecomm-store${{ env.SCOPE_SUFFIX }},mode=max \
               --push .
@@ -2603,9 +2582,6 @@ jobs:
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-earnwith:${{ env.IMAGE_TAG }} \
               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-earnwith:${{ env.SHA_TAG }} \
               --build-arg PUBLIC_GRAPHQL_URL=${{ env.GRAPHQL_URL }} \
-              --build-arg PUBLIC_MWEB_URL=${{ env.MWEB_URL }} \
-              --build-arg PUBLIC_MAIN_SITE_URL=${{ env.MAIN_SITE_URL }} \
-              --build-arg PUBLIC_EARNWITH_URL=${{ env.EARNWITH_URL }} \
               --cache-from type=gha,scope=duncit-earnwith${{ env.SCOPE_SUFFIX }} \
               --cache-to   type=gha,scope=duncit-earnwith${{ env.SCOPE_SUFFIX }},mode=max \
               --push .
@@ -2643,10 +2619,16 @@ jobs:
   # -----------------------------------------------------------
   # Single deploy job runs after whichever build jobs ran. It only
   # restarts the services whose images were rebuilt.
+  #
+  # All or nothing: when ANY build (or crm-tests, which gates build-crm)
+  # failed or was cancelled, nothing is deployed. Deploying the builds that
+  # passed put a release half out — a new mWeb against the old server — on
+  # an environment nobody had tested in that mix. Re-running the failed job
+  # re-runs this one.
   # -----------------------------------------------------------
   deploy:
-    needs: [changes, build-server, build-admin, build-mweb, build-website, build-partners-app, build-partners-website, build-ads-portal, build-ads-website, build-native, build-crm, build-open-wa, build-whisper, build-finance, build-tech, build-support, build-website-app, build-legal, build-ai, build-products, build-marketing, build-onboarding, build-hr, build-employee, build-status, build-challenge, build-developers, build-regional-club-admin, build-venues, build-clubs, build-club-admins, build-hosts, build-pods, build-communications, build-logs, build-analytics, build-localization, build-targets, build-gig-jobs, build-mcp, build-loyalty, build-tests, build-intel, build-uploads, build-simulator, build-workflows, build-agents, build-engagement, build-ecomm-portal, build-ecomm-store, build-earnwith, build-lite, build-cms-site]
-    if: always() && (needs.build-server.result == 'success' || needs.build-simulator.result == 'success' || needs.build-admin.result == 'success' || needs.build-mweb.result == 'success' || needs.build-website.result == 'success' || needs.build-partners-app.result == 'success' || needs.build-partners-website.result == 'success' || needs.build-ads-portal.result == 'success' || needs.build-ads-website.result == 'success' || needs.build-native.result == 'success' || needs.build-crm.result == 'success' || needs.build-open-wa.result == 'success' || needs.build-whisper.result == 'success' || needs.build-finance.result == 'success' || needs.build-tech.result == 'success' || needs.build-support.result == 'success' || needs.build-website-app.result == 'success' || needs.build-legal.result == 'success' || needs.build-ai.result == 'success' || needs.build-products.result == 'success' || needs.build-marketing.result == 'success' || needs.build-onboarding.result == 'success' || needs.build-hr.result == 'success' || needs.build-employee.result == 'success' || needs.build-status.result == 'success' || needs.build-challenge.result == 'success' || needs.build-developers.result == 'success' || needs.build-regional-club-admin.result == 'success' || needs.build-venues.result == 'success' || needs.build-clubs.result == 'success' || needs.build-club-admins.result == 'success' || needs.build-hosts.result == 'success' || needs.build-pods.result == 'success' || needs.build-communications.result == 'success' || needs.build-logs.result == 'success' || needs.build-analytics.result == 'success' || needs.build-localization.result == 'success' || needs.build-targets.result == 'success' || needs.build-gig-jobs.result == 'success' || needs.build-mcp.result == 'success' || needs.build-loyalty.result == 'success' || needs.build-tests.result == 'success' || needs.build-intel.result == 'success' || needs.build-uploads.result == 'success' || needs.build-workflows.result == 'success' || needs.build-agents.result == 'success' || needs.build-engagement.result == 'success' || needs.build-ecomm-portal.result == 'success' || needs.build-ecomm-store.result == 'success' || needs.build-earnwith.result == 'success' || needs.build-lite.result == 'success' || needs.build-cms-site.result == 'success')
+    needs: [changes, crm-tests, build-server, build-admin, build-mweb, build-website, build-partners-app, build-partners-website, build-ads-portal, build-ads-website, build-native, build-crm, build-open-wa, build-whisper, build-finance, build-tech, build-support, build-website-app, build-legal, build-ai, build-products, build-marketing, build-onboarding, build-hr, build-employee, build-status, build-challenge, build-developers, build-regional-club-admin, build-venues, build-clubs, build-club-admins, build-hosts, build-pods, build-communications, build-logs, build-analytics, build-localization, build-targets, build-gig-jobs, build-mcp, build-loyalty, build-tests, build-intel, build-uploads, build-simulator, build-workflows, build-agents, build-engagement, build-ecomm-portal, build-ecomm-store, build-earnwith, build-lite, build-cms-site]
+    if: always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && (needs.build-server.result == 'success' || needs.build-simulator.result == 'success' || needs.build-admin.result == 'success' || needs.build-mweb.result == 'success' || needs.build-website.result == 'success' || needs.build-partners-app.result == 'success' || needs.build-partners-website.result == 'success' || needs.build-ads-portal.result == 'success' || needs.build-ads-website.result == 'success' || needs.build-native.result == 'success' || needs.build-crm.result == 'success' || needs.build-open-wa.result == 'success' || needs.build-whisper.result == 'success' || needs.build-finance.result == 'success' || needs.build-tech.result == 'success' || needs.build-support.result == 'success' || needs.build-website-app.result == 'success' || needs.build-legal.result == 'success' || needs.build-ai.result == 'success' || needs.build-products.result == 'success' || needs.build-marketing.result == 'success' || needs.build-onboarding.result == 'success' || needs.build-hr.result == 'success' || needs.build-employee.result == 'success' || needs.build-status.result == 'success' || needs.build-challenge.result == 'success' || needs.build-developers.result == 'success' || needs.build-regional-club-admin.result == 'success' || needs.build-venues.result == 'success' || needs.build-clubs.result == 'success' || needs.build-club-admins.result == 'success' || needs.build-hosts.result == 'success' || needs.build-pods.result == 'success' || needs.build-communications.result == 'success' || needs.build-logs.result == 'success' || needs.build-analytics.result == 'success' || needs.build-localization.result == 'success' || needs.build-targets.result == 'success' || needs.build-gig-jobs.result == 'success' || needs.build-mcp.result == 'success' || needs.build-loyalty.result == 'success' || needs.build-tests.result == 'success' || needs.build-intel.result == 'success' || needs.build-uploads.result == 'success' || needs.build-workflows.result == 'success' || needs.build-agents.result == 'success' || needs.build-engagement.result == 'success' || needs.build-ecomm-portal.result == 'success' || needs.build-ecomm-store.result == 'success' || needs.build-earnwith.result == 'success' || needs.build-lite.result == 'success' || needs.build-cms-site.result == 'success')
     runs-on: ubuntu-latest
     env:
       # Branch-aware deploy target: the staging stack lives side-by-side with

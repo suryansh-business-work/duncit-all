@@ -47,7 +47,6 @@ export default defineConfig({
         'src/main.tsx', // app bootstrap: mountPortal side-effect, no unit surface
         'src/runtime.ts', // createPortalRuntime wiring, no logic of its own
         'src/config/app-config.ts', // static per-portal config data
-        'src/config/url-configs.ts', // static URL config (build-time DEV branch)
         'src/**/*.types.{ts,tsx}', // type-only declarations
         'src/**/*.d.ts',
         'src/**/*.{cy,test,spec}.{ts,tsx}',

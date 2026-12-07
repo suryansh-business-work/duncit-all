@@ -33,6 +33,15 @@ function Harness({
   );
 }
 
+function Disabled() {
+  const methods = useForm<{ priority?: string }>({ defaultValues: { priority: 'Hot' } });
+  return (
+    <FormProvider {...methods}>
+      <SelectField name="priority" label="Priority" options={OPTIONS} allowEmpty={false} disabledOptions={['Warm']} />
+    </FormProvider>
+  );
+}
+
 const value = () => JSON.parse(screen.getByTestId('value').textContent ?? 'null') as string | null;
 const openMenu = () => fireEvent.mouseDown(screen.getByRole('combobox', { name: /priority/i }));
 
@@ -61,6 +70,14 @@ describe('SelectField', () => {
     openMenu();
     const options = within(screen.getByRole('listbox')).getAllByRole('option');
     expect(options.map((o) => o.textContent)).toEqual(['Hot', 'Warm', 'Cold']);
+  });
+
+  it('shows disabled options without letting them be picked', () => {
+    render(<Disabled />);
+    openMenu();
+    const options = within(screen.getByRole('listbox')).getAllByRole('option');
+    expect(options.map((o) => o.getAttribute('aria-disabled'))).toEqual([null, 'true', null]);
+    expect(options[1]).toHaveTextContent('Warm');
   });
 
   it('shows the validation error in place of the hint', () => {

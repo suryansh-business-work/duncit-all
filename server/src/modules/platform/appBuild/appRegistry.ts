@@ -10,7 +10,7 @@ import type {
 /**
  * The application registry: what each mobile app IS, in one place.
  *
- * Duncit builds two independent apps from one repository. Everything that must
+ * Duncit builds three independent apps from one repository. Everything that must
  * differ between them — who may install it, how each store distributes it,
  * which identifier it ships under, which credential releases it — is declared
  * here, and every release path reads it from here. The values themselves
@@ -43,6 +43,12 @@ export interface MobileAppDefinition {
   stagedRollout: boolean;
   /** Whether testers outside the organization (external TestFlight groups) may get it. */
   externalTesting: boolean;
+  /**
+   * Whether its App ID gets the member app's capabilities (push, Sign in with
+   * Apple, associated domains) when its signing profile is made. An app that
+   * ships the member app's screens needs them; the CRM app uses none.
+   */
+  iosCapabilities: boolean;
 }
 
 export const MOBILE_APPS: Record<AppBuildApp, MobileAppDefinition> = {
@@ -57,6 +63,7 @@ export const MOBILE_APPS: Record<AppBuildApp, MobileAppDefinition> = {
     supportsTablet: true,
     stagedRollout: true,
     externalTesting: true,
+    iosCapabilities: true,
   },
   CRM: {
     app: 'CRM',
@@ -69,16 +76,49 @@ export const MOBILE_APPS: Record<AppBuildApp, MobileAppDefinition> = {
     supportsTablet: false,
     stagedRollout: false,
     externalTesting: false,
+    iosCapabilities: false,
+  },
+  VENUE: {
+    app: 'VENUE',
+    name: 'Venue Studio',
+    audience: 'PUBLIC',
+    slug: 'venue-studio',
+    distribution: { ANDROID: 'PUBLIC', IOS: 'PUBLIC' },
+    identifierKey: { ANDROID: 'GOOGLE_PLAY_VENUE_PACKAGE_NAME', IOS: 'APP_STORE_CONNECT_VENUE_BUNDLE_ID' },
+    playAccountKeys: ['GOOGLE_PLAY_VENUE_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'],
+    supportsTablet: false,
+    stagedRollout: true,
+    externalTesting: true,
+    iosCapabilities: true,
   },
 };
 
-export const MOBILE_APP_LIST: readonly MobileAppDefinition[] = [MOBILE_APPS.DUNCIT, MOBILE_APPS.CRM];
+export const MOBILE_APP_LIST: readonly MobileAppDefinition[] = Object.values(MOBILE_APPS);
+
+/** Every app, in the registry's order. */
+export const MOBILE_APP_IDS: readonly AppBuildApp[] = MOBILE_APP_LIST.map((definition) => definition.app);
 
 /** One app's definition. A row from before the field existed is the member app's. */
 export const appDefinition = (app?: AppBuildApp | null): MobileAppDefinition => MOBILE_APPS[appOf(app)];
 
-/** The app this one must never be mistaken for. */
-export const otherApp = (app: AppBuildApp): AppBuildApp => (app === 'CRM' ? 'DUNCIT' : 'CRM');
+/** The apps this one must never be mistaken for. */
+export const otherApps = (app: AppBuildApp): AppBuildApp[] => MOBILE_APP_IDS.filter((other) => other !== app);
+
+/**
+ * The first other app whose identifier on this platform is `identifier`, or
+ * null. An empty identifier is nobody's.
+ */
+export async function appOwningIdentifier(
+  app: AppBuildApp,
+  platform: AppBuildPlatform,
+  identifier: string
+): Promise<AppBuildApp | null> {
+  if (!identifier) return null;
+  for (const other of otherApps(app)) {
+    if ((await configuredIdentifier(other, platform)) === identifier) return other;
+  }
+  return null;
+}
 
 /** Whether only named organizations may ever get this app on this platform. */
 export const isPrivateApp = (app: AppBuildApp, platform: AppBuildPlatform): boolean =>

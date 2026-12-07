@@ -2,7 +2,8 @@ import { Schema, model, type InferSchemaType } from 'mongoose';
 
 /**
  * One line of the verification trail (Onboarding > Verification > Logs): every
- * call to a KYC vendor, every ₹1 bank check started, every admin verdict and
+ * call to a KYC vendor, every ₹1 bank check started, every phone or WhatsApp code sent
+ * and checked, every admin verdict and
  * every change to the verification settings.
  *
  * It never holds a full Aadhaar number, a full account number or a vendor key:
@@ -11,8 +12,22 @@ import { Schema, model, type InferSchemaType } from 'mongoose';
  * returned by the API.
  */
 
-export const VERIFICATION_LOG_VENDORS = ['SANDBOX', 'CASHFREE', 'SUREPASS', 'RAZORPAY', 'MANUAL'] as const;
-export const VERIFICATION_LOG_ACTIONS = ['PAN_CHECK', 'AADHAAR_OTP', 'AADHAAR_VERIFY', 'BANK_CHECK', 'REVIEW', 'SETTINGS'] as const;
+export const VERIFICATION_LOG_VENDORS = ['SANDBOX', 'CASHFREE', 'SUREPASS', 'RAZORPAY', 'MANUAL', 'MSG91', 'AISENSY'] as const;
+export const VERIFICATION_LOG_ACTIONS = [
+  'PAN_CHECK',
+  'AADHAAR_OTP',
+  'AADHAAR_VERIFY',
+  'BANK_CHECK',
+  'REVIEW',
+  'SETTINGS',
+  'PHONE_OTP',
+  'PHONE_VERIFY',
+  'WHATSAPP_OTP',
+  'WHATSAPP_VERIFY',
+] as const;
+/** The documents a trail line can be about; null for a settings change. */
+export const VERIFICATION_LOG_TYPES = ['AADHAAR', 'PAN', 'BANK_ACCOUNT', 'PHONE', 'WHATSAPP'] as const;
+export type VerificationLogType = (typeof VERIFICATION_LOG_TYPES)[number];
 export const VERIFICATION_LOG_OUTCOMES = [
   'SENT',
   'MATCHED',
@@ -38,7 +53,7 @@ const verificationLogSchema = new Schema(
   {
     // Null for a settings change, which is about no one person.
     user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
-    type: { type: String, enum: ['AADHAAR', 'PAN', 'BANK_ACCOUNT', null], default: null },
+    type: { type: String, enum: [...VERIFICATION_LOG_TYPES, null], default: null },
     vendor: { type: String, enum: VERIFICATION_LOG_VENDORS, required: true },
     action: { type: String, enum: VERIFICATION_LOG_ACTIONS, required: true },
     outcome: { type: String, enum: VERIFICATION_LOG_OUTCOMES, required: true },

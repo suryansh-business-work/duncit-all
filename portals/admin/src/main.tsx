@@ -7,7 +7,7 @@ import '@fontsource/open-sans/700.css';
 import '@fontsource/open-sans/800.css';
 import { mountPortal } from '@duncit/shell';
 import { logs } from '@duncit/logs';
-import { ADMIN_BUNDLE, ANALYTICS_BUNDLE, CAMPAIGN_HISTORY_BUNDLE, HEALTH_APPEAL_BUNDLE, SOCIAL_CHATS_BUNDLE, flattenCatalogue } from '@duncit/app-settings';
+import { ADMIN_BUNDLE, ANALYTICS_BUNDLE, CAMPAIGN_HISTORY_BUNDLE, EXTERNAL_SURVEYS_BUNDLE, EXTERNAL_SURVEY_RECORDS_BUNDLE, HEALTH_APPEAL_BUNDLE, SOCIAL_CHATS_BUNDLE, flattenCatalogue } from '@duncit/app-settings';
 import { urlConfigs } from './config/url-configs';
 import { appConfig } from './config/app-config';
 import { apolloClient } from './apollo';
@@ -28,12 +28,15 @@ mountPortal({
   // CAMPAIGN_HISTORY_BUNDLE for a user's Campaigns tab (@duncit/campaign-history).
   // HEALTH_APPEAL_BUNDLE for the appeal status on a user's health history.
   // SOCIAL_CHATS_BUNDLE for a user's Chats tab, the CRM console's own section.
+  // EXTERNAL_SURVEY_RECORDS_BUNDLE + externalSurveys.common.* for the Surveys tab's external survey answers.
   i18nFallback: {
     ...flattenCatalogue(ADMIN_BUNDLE),
     ...flattenCatalogue(ANALYTICS_BUNDLE),
     ...flattenCatalogue(CAMPAIGN_HISTORY_BUNDLE),
     ...flattenCatalogue(HEALTH_APPEAL_BUNDLE),
     ...flattenCatalogue(SOCIAL_CHATS_BUNDLE),
+    ...flattenCatalogue(EXTERNAL_SURVEY_RECORDS_BUNDLE),
+    ...Object.fromEntries(Object.entries(flattenCatalogue(EXTERNAL_SURVEYS_BUNDLE)).filter(([key]) => key.startsWith('externalSurveys.common.'))),
   },
   loadUser,
   children: <App />,

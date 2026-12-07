@@ -3,6 +3,10 @@ export const verificationTypeDefs = /* GraphQL */ `
     IDENTITY
     ADDRESS
     EMAIL
+    "The account's contact number, proved by an SMS code (MSG91)."
+    PHONE
+    "The account's WhatsApp number, proved by a WhatsApp code (AiSensy)."
+    WHATSAPP
     AADHAAR
     PAN
     BANK_ACCOUNT
@@ -100,6 +104,8 @@ export const verificationTypeDefs = /* GraphQL */ `
     bank_check: VerificationBankCheck
     "AADHAAR / PAN checked by an outside vendor: what it found."
     vendor_check: VerificationVendorCheck
+    "PHONE / WHATSAPP: the number on the account with its country code — masked to the last four for the person themselves, whole for staff. Null when the account has no such number."
+    contact_number: String
     "BANK_ACCOUNT on myVerifications: ₹1 checks the person may still start in the next 24 hours."
     bank_attempts_left: Int
     reject_reason: String
@@ -177,9 +183,9 @@ export const verificationTypeDefs = /* GraphQL */ `
     actor_id: ID
     actor_name: String!
     type: VerificationType
-    "SANDBOX, CASHFREE, SUREPASS, RAZORPAY or MANUAL."
+    "SANDBOX, CASHFREE, SUREPASS, RAZORPAY, MANUAL, MSG91 (phone SMS codes) or AISENSY (WhatsApp codes)."
     vendor: String!
-    "PAN_CHECK, AADHAAR_OTP, AADHAAR_VERIFY, BANK_CHECK, REVIEW or SETTINGS."
+    "PAN_CHECK, AADHAAR_OTP, AADHAAR_VERIFY, BANK_CHECK, REVIEW, SETTINGS, PHONE_OTP, PHONE_VERIFY, WHATSAPP_OTP or WHATSAPP_VERIFY."
     action: String!
     outcome: String!
     message: String!
@@ -211,7 +217,7 @@ export const verificationTypeDefs = /* GraphQL */ `
     verificationLogsTable(user_id: ID, query: TableQueryInput): VerificationLogPage!
     "The verifications of the Duncit account matched to a CRM lead — CRM managers."
     crmLeadVerifications(entity_type: CrmEntityType!, lead_id: ID!): LeadVerifications!
-    "The signed-in user's verifications (NOT_SUBMITTED when absent). Without types: IDENTITY, ADDRESS and EMAIL only — what app versions before AADHAAR, PAN and BANK_ACCOUNT can draw."
+    "The signed-in user's verifications (NOT_SUBMITTED when absent). Without types: IDENTITY, ADDRESS and EMAIL only — what app versions before PHONE, WHATSAPP, AADHAAR, PAN and BANK_ACCOUNT can draw. PHONE and WHATSAPP read VERIFIED_BY_APP once a code proved the number."
     myVerifications(types: [VerificationType!]): [Verification!]!
     "A user's verifications — admin review (user details)."
     userVerifications(user_id: ID!, types: [VerificationType!]): [Verification!]!
@@ -243,6 +249,10 @@ export const verificationTypeDefs = /* GraphQL */ `
     updateVerificationSettings(input: VerificationSettingsInput!): VerificationSettings!
     "Verify a bank account or UPI ID with Razorpay's ₹1 check (a few per day, set in Onboarding > Verification > Settings). Approved at once when the bank's name matches; otherwise an admin reviews it."
     submitBankVerification(input: BankVerificationInput!): Verification!
+    "Send a code to the signed-in account's own number: field PHONE by SMS (MSG91), WHATSAPP by WhatsApp (AiSensy). The number is read from the account, never typed here; refused when there is none, it is already verified, or another account holds it."
+    requestMyNumberVerificationOtp(field: ContactPhoneField!): PhoneOtpRequestResult!
+    "Check the code from requestMyNumberVerificationOtp; the PHONE or WHATSAPP row comes back VERIFIED_BY_APP."
+    confirmMyNumberVerificationOtp(field: ContactPhoneField!, otp: String!): Verification!
     "Ask Razorpay for the answer to the signed-in user's ₹1 check still in progress."
     refreshBankVerification: Verification!
     "Approve or reject a user's verification under review — admin only. A BANK_ACCOUNT is reviewed only when its bank-held name did not match."

@@ -10,6 +10,7 @@ import { visuallyHidden } from '../../lib/a11y';
 import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
 import { HomeHeader } from './HomeHeader';
+import { OnboardingMeetingSection } from './sections/OnboardingMeetingSection';
 import { Section } from './sections';
 
 const TRUST_POINTS = 4;
@@ -39,6 +40,8 @@ export function HomePage() {
       {sections.map((section) => (
         <Section key={section.id} section={section} trust={trust} />
       ))}
+      {/* Every Duncit website ends its home page with the onboarding-meeting role cards. */}
+      <OnboardingMeetingSection />
     </Stack>
   );
 }

@@ -9,6 +9,7 @@ import MailAutomationPage from './pages/mail-automation';
 import MailPreferencesPage from './pages/mail-preferences-page';
 import { AisensyWhatsappPage, OpenwaWhatsappPage, WhatsappLegacyRedirect } from './pages/whatsapp-page';
 import SlackSettingsPage from './pages/slack/SlackSettingsPage';
+import SlackLogsPage from './pages/slack-logs';
 import Msg91LogsPage from './pages/msg91-otp/logs';
 import Msg91AnalyticsPage from './pages/msg91-otp/analytics';
 import Msg91SettingsPage from './pages/msg91-otp/settings';
@@ -42,6 +43,7 @@ export default function App() {
       <Route path="/whatsapp/aisensy" element={authed(<AisensyWhatsappPage />)} />
       <Route path="/whatsapp/openwa" element={authed(<OpenwaWhatsappPage />)} />
       <Route path="/slack" element={authed(<SlackSettingsPage />)} />
+      <Route path="/slack/logs" element={authed(<SlackLogsPage />)} />
       <Route path="/msg91-otp" element={<Navigate to="/msg91-otp/logs" replace />} />
       <Route path="/msg91-otp/logs" element={authed(<Msg91LogsPage />)} />
       <Route path="/msg91-otp/analytics" element={authed(<Msg91AnalyticsPage />)} />

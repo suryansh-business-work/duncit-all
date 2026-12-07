@@ -4,7 +4,7 @@
 // `earnRoles.*`, written out in full below so the shipped-key check can see
 // every key the pages use.
 import type { SiteTranslate } from '@duncit/brand/site-i18n';
-import type { MeetingKind } from '../booking/operations';
+import type { MeetingKind } from '@duncit/earn-meeting';
 import { photo } from './site-config';
 
 export type EarnRoleSlug = 'host' | 'venue' | 'club-admin' | 'ecomm' | 'freelancer';

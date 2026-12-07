@@ -3,10 +3,8 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import { Text } from 'tamagui';
 
 import { FormLayout } from '@/components/mobile/FormLayout';
-import { trackMessageLogged } from '@/features/analytics/crmEvents';
-import { CrmAppAddNoteDocument } from '@/graphql/leads';
-import { NoteForm, noteToHtml, type NoteValues } from '@/forms/note';
-import { gqlRequest } from '@/services/graphql.client';
+import { saveLeadNote } from '@/features/leads/saveLeadNote';
+import { NoteForm, type NoteValues } from '@/forms/note';
 import { haptics } from '@/services/haptics';
 import { useTranslation } from '@/hooks/useTranslation';
 import { errorMessage } from '@/utils/errors';
@@ -22,16 +20,7 @@ export function AddNoteScreen() {
   const submit = async ({ summary, body }: NoteValues) => {
     setError(null);
     try {
-      await gqlRequest(CrmAppAddNoteDocument, {
-        input: {
-          entity_type: params.kind,
-          entity_id: params.id,
-          summary: summary || null,
-          body_html: noteToHtml(body),
-          body_text: body,
-        },
-      });
-      trackMessageLogged(params.kind, params.id, 'note');
+      await saveLeadNote(params.kind, params.id, body, summary);
       haptics.success();
       navigation.goBack();
     } catch (err) {

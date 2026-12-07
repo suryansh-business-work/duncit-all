@@ -3658,6 +3658,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
       logBrandConsent: 'Brand consent',
       appDuncit: 'Duncit',
       appDuncitCrm: 'Duncit CRM',
+      appVenueStudio: 'Venue Studio',
       appTrackClosed: 'Google Play closed testing',
       appTrackTestflight: 'TestFlight',
       appTrackAppStore: 'App Store review',

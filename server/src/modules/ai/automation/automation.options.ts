@@ -16,6 +16,7 @@ import { aisensyCredentials, isDefaultAccount } from '@modules/platform/aisensy/
 import { connectedAccounts } from '@modules/crm/whatsapp/whatsapp.accounts';
 import { DEFAULT_PROVIDER, type AutomationChannel, type WhatsappProvider } from './automation.model';
 import { kindsFor } from './automation.graph';
+import { onboardingActionOptions } from './bot/bot.onboarding.actions';
 
 /**
  * Everything the builder's step settings pick from, in one read.
@@ -140,6 +141,7 @@ export async function automationOptions(
     email_templates: [],
     email_categories: [],
     mailboxes: [],
+    onboarding_actions: channel === 'WHATSAPP' && provider === 'OPENWA' ? onboardingActionOptions() : [],
     ...options,
   };
 }

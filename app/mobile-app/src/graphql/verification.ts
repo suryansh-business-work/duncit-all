@@ -39,6 +39,7 @@ export const MyVerificationsDocument = gql(`
         state
         registered_name
       }
+      contact_number
     }
   }
 `);
@@ -156,6 +157,27 @@ export const RequestAadhaarOtpDocument = gql(`
 export const VerifyAadhaarOtpDocument = gql(`
   mutation MobileVerifyAadhaarOtp($otp: String!) {
     verifyAadhaarOtp(otp: $otp) {
+      type
+      status
+    }
+  }
+`);
+
+/** Send a code to the account's own phone (SMS) or WhatsApp number; test_code only while no provider carries it. */
+export const RequestMyNumberVerificationOtpDocument = gql(`
+  mutation MobileRequestMyNumberVerificationOtp($field: ContactPhoneField!) {
+    requestMyNumberVerificationOtp(field: $field) {
+      expires_at
+      resend_after_seconds
+      test_code
+    }
+  }
+`);
+
+/** Check that code; the PHONE / WHATSAPP row comes back verified. */
+export const ConfirmMyNumberVerificationOtpDocument = gql(`
+  mutation MobileConfirmMyNumberVerificationOtp($field: ContactPhoneField!, $otp: String!) {
+    confirmMyNumberVerificationOtp(field: $field, otp: $otp) {
       type
       status
     }

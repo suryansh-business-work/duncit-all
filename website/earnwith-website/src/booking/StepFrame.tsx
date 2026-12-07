@@ -1,15 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'motion/react';
+import { useFocusOnMount, type StepFrameProps } from '@duncit/earn-meeting/react';
 import { GHOST_BUTTON } from './ui';
-
-interface Props {
-  heading: string;
-  text?: string;
-  /** Shown as a Back button when the step has one before it. */
-  onBack?: (() => void) | null;
-  backLabel: string;
-  children: ReactNode;
-}
 
 /**
  * One step of the booking: slides in from the side and fades, then moves focus
@@ -17,11 +8,8 @@ interface Props {
  * `MotionConfig reducedMotion="user"` above it turns the slide off for anyone
  * who asked their system for less motion.
  */
-export function StepFrame({ heading, text, onBack, backLabel, children }: Readonly<Props>) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    headingRef.current?.focus();
-  }, []);
+export function StepFrame({ heading, text, onBack, backLabel, children }: Readonly<StepFrameProps>) {
+  const headingRef = useFocusOnMount<HTMLHeadingElement>();
 
   return (
     <motion.div

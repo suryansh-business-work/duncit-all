@@ -1,8 +1,9 @@
 import { logs } from '@observability/log';
 import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
-import { configuredIdentifier } from './appRegistry';
+import type { AppBuildApp } from './appBuild.model';
+import { appOwningIdentifier, configuredIdentifier, MOBILE_APPS } from './appRegistry';
 import { IosSigningModel, type IIosSigning } from './iosSigning.model';
-import { createAppStoreProfile, ensureBundleId } from './appStoreConnect.gateway';
+import { createAppStoreProfile, ensureBundleId, ensureCapabilities } from './appStoreConnect.gateway';
 import {
   ascTokenOrThrow,
   badInput,
@@ -16,35 +17,47 @@ import {
 } from './iosSigning.service';
 
 /**
- * iOS signing for the Duncit CRM app (app/crm-app).
+ * iOS signing for the apps that ride on the member app's certificate: Duncit
+ * CRM (app/crm-app) and Venue Studio (app/venue-app).
  *
  * An Apple Distribution certificate signs every app of the team, and Apple
- * allows a team very few, so the CRM app does not get one of its own: it signs
- * with the member app's current certificate (made in Tech → App Builds →
- * Settings) and only needs an App Store profile for its own bundle ID. That
- * profile is made here the first time a CRM build asks, and again after the
- * member identity moves to a new certificate.
+ * allows a team very few, so these apps do not get one of their own: each signs
+ * with the member app's current certificate (made in Tech → Mobile
+ * Applications → Settings) and only needs an App Store profile for its own
+ * bundle ID. That profile is made here the first time a build asks, and again
+ * after the member identity moves to a new certificate.
  */
 
-/** The CRM bundle ID from the APP_STORE_CONNECT env entry, refused when missing or the member app's own. */
-async function crmBundleId(memberBundleId: string): Promise<string> {
-  const id = await configuredIdentifier('CRM', 'IOS');
+/** An app that signs with the member app's certificate. The member app makes its own identity. */
+export type CompanionApp = Exclude<AppBuildApp, 'DUNCIT'>;
+
+export const isCompanionApp = (app: AppBuildApp | null | undefined): app is CompanionApp =>
+  app === 'CRM' || app === 'VENUE';
+
+/** The app's bundle ID from the APP_STORE_CONNECT env entry, refused when missing or another app's. */
+async function companionBundleId(app: CompanionApp): Promise<string> {
+  const { name } = MOBILE_APPS[app];
+  const id = await configuredIdentifier(app, 'IOS');
   if (!id) {
-    throw badInput('Add the Duncit CRM bundle ID in Environment Variables → App Store Connect.');
+    throw badInput(`Add the ${name} bundle ID in Environment Variables → App Store Connect.`);
   }
-  if (id === memberBundleId) {
-    throw badInput('The Duncit CRM bundle ID must be different from the member app’s bundle ID.');
+  const owner = await appOwningIdentifier(app, 'IOS', id);
+  if (owner) {
+    const whose = owner === 'DUNCIT' ? 'the member app’s' : `the ${MOBILE_APPS[owner].name} app’s`;
+    throw badInput(`The ${name} bundle ID must be different from ${whose} bundle ID.`);
   }
   return id;
 }
 
 /**
- * Register the CRM bundle ID if Apple has not seen it, then make an App Store
+ * Register the app's bundle ID if Apple has not seen it, then make an App Store
  * profile for it on the member identity's certificate. The CRM app uses no
  * capability (no push, no associated domains, no Sign in with Apple), so none
- * is switched on.
+ * is switched on; an app that ships the member app's screens gets the member
+ * app's capabilities, so its profile carries the entitlements those screens use.
  */
-async function createCrmProfile(
+async function createCompanionProfile(
+  app: CompanionApp,
   token: string,
   bundleId: string,
   current: IIosSigning,
@@ -52,11 +65,12 @@ async function createCrmProfile(
 ): Promise<IIosSigning> {
   try {
     const bundleIdId = await ensureBundleId(token, bundleId);
+    if (MOBILE_APPS[app].iosCapabilities) await ensureCapabilities(token, bundleIdId);
     // Profile names must be unique on the team, and take letters, digits and spaces.
     const profileName = `${bundleId.replaceAll('.', ' ')} App Store ${Date.now()}`;
     const profile = await createAppStoreProfile(token, bundleIdId, current.certificate_id, profileName);
     const doc = await IosSigningModel.create({
-      app: 'CRM',
+      app,
       bundle_id: bundleId,
       team_id: current.team_id,
       certificate_id: current.certificate_id,
@@ -70,14 +84,14 @@ async function createCrmProfile(
       expires_at: current.expires_at,
       created_by: by,
     });
-    logs.server.warn('appBuild', 'crmIosSigningGenerated', {
+    logs.server.warn('appBuild', `${app.toLowerCase()}IosSigningGenerated`, {
       by,
       bundle_id: bundleId,
       certificate_serial: current.certificate_serial,
       profile_uuid: profile.uuid,
     });
     await recordMobileAudit({
-      app: 'CRM',
+      app,
       platform: 'IOS',
       action: 'SIGNING_GENERATED',
       summary: `${bundleId} · certificate ${current.certificate_serial}`,
@@ -90,36 +104,42 @@ async function createCrmProfile(
 }
 
 /**
- * The CRM app's profile on the current certificate, made if there is none yet.
- * Refuses when the CRM bundle ID is not set, when no member identity exists
- * yet, or when its certificate has expired.
+ * The app's profile on the current certificate, made if there is none yet.
+ * Refuses when its bundle ID is not set, when no member identity exists yet,
+ * or when its certificate has expired.
  */
-async function ensureCrmSigning(by: string) {
-  const { creds, bundleId: memberBundleId } = await requireAscConfig();
-  const bundleId = await crmBundleId(memberBundleId);
+async function ensureCompanionSigning(app: CompanionApp, by: string) {
+  const { creds } = await requireAscConfig();
+  const bundleId = await companionBundleId(app);
   const current = await newest().select('+private_key_pem');
   if (!current) throw noSigning();
   if (isExpired(current)) throw expiredSigning();
 
   const existing = await IosSigningModel.findOne({
-    app: 'CRM',
+    app,
     bundle_id: bundleId,
     certificate_id: current.certificate_id,
   })
     .sort({ created_at: -1 })
     .select('+private_key_pem');
-  const doc = existing ?? (await createCrmProfile(ascTokenOrThrow(creds), bundleId, current, by));
+  const doc = existing ?? (await createCompanionProfile(app, ascTokenOrThrow(creds), bundleId, current, by));
   return { doc, creds };
 }
 
-/** Make the CRM app's signing ready from the portal, without waiting for a build to ask. */
-export async function generateCrmIosSigning(by: string) {
-  return pubSigning((await ensureCrmSigning(by)).doc);
+/** Make one app's signing ready from the portal, without waiting for a build to ask. */
+export async function generateCompanionIosSigning(app: CompanionApp, by: string) {
+  return pubSigning((await ensureCompanionSigning(app, by)).doc);
 }
 
-/** Everything the crm-ios-build workflow signs and uploads with, refused before any build time is spent. */
-export async function crmIosSigningBundle(by: string) {
-  const { doc, creds } = await ensureCrmSigning(by);
-  logs.server.warn('appBuild', 'iosSigningBundle', { by, app: 'CRM', certificate_serial: doc.certificate_serial });
+/** Everything one app's iOS workflow signs and uploads with, refused before any build time is spent. */
+export async function companionIosSigningBundle(app: CompanionApp, by: string) {
+  const { doc, creds } = await ensureCompanionSigning(app, by);
+  logs.server.warn('appBuild', 'iosSigningBundle', { by, app, certificate_serial: doc.certificate_serial });
   return signingBundle(doc, creds);
 }
+
+/** Make the CRM app's signing ready from the portal, without waiting for a build to ask. */
+export const generateCrmIosSigning = (by: string) => generateCompanionIosSigning('CRM', by);
+
+/** Everything the crm-ios-build workflow signs and uploads with, refused before any build time is spent. */
+export const crmIosSigningBundle = (by: string) => companionIosSigningBundle('CRM', by);

@@ -189,6 +189,30 @@ export const settingsTypeDefs = gql`
     partners_url: String!
   }
 
+  """
+  Every Duncit website, app and console address this environment links to, no
+  trailing slash: Tech → Environment → Product Domains, then the server's own
+  setting, then the environment's default (staging twins on staging). mWeb,
+  the portals, the pet store and the websites' builds read these instead of a
+  domain baked into their bundle.
+  """
+  type PublicDomains {
+    main_site_url: String!
+    mweb_url: String!
+    earnwith_url: String!
+    partners_site_url: String!
+    partners_app_url: String!
+    ads_site_url: String!
+    ads_portal_url: String!
+    ecomm_url: String!
+    admin_url: String!
+    tech_url: String!
+    marketing_url: String!
+    finance_url: String!
+    loyalty_url: String!
+    support_url: String!
+  }
+
   input UpdateAppSettingsInput {
     jwt_expires_in: String
     jwt_no_expiry: Boolean
@@ -636,6 +660,8 @@ export const settingsTypeDefs = gql`
     appSettings: AppSettings!
     publicAppSettings: PublicAppSettings!
     publicClientConfig: PublicClientConfig!
+    "Every product domain this environment links to. Public, no sign-in."
+    publicDomains: PublicDomains!
     featureFlags: [FeatureFlag!]!
     featureFlagsTable(query: TableQueryInput): FeatureFlagTablePage!
     featureFlag(key: String!): FeatureFlag

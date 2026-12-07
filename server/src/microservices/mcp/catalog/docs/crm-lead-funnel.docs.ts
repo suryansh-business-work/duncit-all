@@ -5,6 +5,7 @@ import type { ArgDoc, FieldDocs } from '../field-docs';
 
 const LEAD_TYPE = 'The lead type: VENUE_LEAD, HOST_LEAD, ECOMM_LEAD, CREATOR_LEAD or COMMUNITY_LEAD.';
 const DAY = 'yyyy-MM-dd, read in the admin’s time zone.';
+const LEAD_ID = 'The lead’s id, from search_crm_leads or the lead list of that type.';
 
 export const FILTERS: Readonly<Record<string, string>> = {
   input: 'Which leads the funnel reads; every field is optional, and left out it reads every lead of every type.',
@@ -27,6 +28,20 @@ export const CRM_LEAD_FUNNEL_DOCS: FieldDocs = {
   'QUERY:crmLeadStages': {
     summary: 'CRM: a lead type’s stages in funnel order with how many leads sit in each now. Read this before saveCrmLeadStages: the save replaces the whole list.',
     args: { entity_type: LEAD_TYPE },
+  },
+  'QUERY:crmLeadStatus': {
+    summary:
+      'CRM: one lead’s status and every stage of its pipeline in funnel order; allowed is false for a stage before the lead’s own, because a lead only moves forward. Read this before setCrmLeadStatus.',
+    args: { entity_type: LEAD_TYPE, id: LEAD_ID },
+  },
+  'MUTATION:setCrmLeadStatus': {
+    summary:
+      'CRM: moves one lead to another stage. Forward only: a stage before the lead’s own is refused (EARLIER_STAGE). Only the status changes and it is saved in the lead’s history. Tell the user the old and the new stage.',
+    args: {
+      entity_type: LEAD_TYPE,
+      id: LEAD_ID,
+      lead_status: { text: 'The stage name to move the lead to, exactly as crmLeadStatus lists it with allowed true (any case).', minLength: 1, maxLength: L.name },
+    },
   },
   'QUERY:crmLeadFunnel': {
     summary:

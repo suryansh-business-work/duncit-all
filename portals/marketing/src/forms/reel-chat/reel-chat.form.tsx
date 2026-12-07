@@ -1,29 +1,23 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Avatar, Stack, Tooltip } from '@mui/material';
+import { Box, Stack, Tooltip } from '@mui/material';
 import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import BookmarkAddOutlinedIcon from '@mui/icons-material/BookmarkAddOutlined';
-import CloseIcon from '@mui/icons-material/Close';
-import SendIcon from '@mui/icons-material/Send';
 import type { AiPrompt } from '@duncit/ai-prompts';
-import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
+import { DuncitIconButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import MediaPickerDialog from '@duncit/media-picker';
-import { useTranslation } from '@duncit/shell';
+import { ChatMicButton, ChatSendButton, ChatVoiceStrip, formTextSetter, useChatVoice, useTranslation } from '@duncit/shell';
 import SavedPromptsMenu from '../../pages/reels/studio/chat/SavedPromptsMenu';
-import { MAX_ATTACHMENTS, REEL_UPLOAD_FOLDER } from '../../pages/reels/types';
+import { MAX_ATTACHMENTS, MAX_REQUEST_LENGTH, REEL_UPLOAD_FOLDER } from '../../pages/reels/types';
 import { ReelPromptForm, type ReelPromptFormValues } from '../reel-prompt';
-import {
-  buildReelChatSchema,
-  reelChatInitialValues,
-  type ReelChatFormProps,
-  type ReelChatFormValues,
-} from './reel-chat.types';
+import ReelChatAttachments from './ReelChatAttachments';
+import { buildReelChatSchema, reelChatInitialValues, type ReelChatFormProps, type ReelChatFormValues } from './reel-chat.types';
 
 /**
- * The chat composer: what to change, the pictures to change it with, and the
- * saved requests.
+ * The chat composer: what to change — typed or spoken — the pictures to change
+ * it with, and the saved requests.
  *
  * Pictures are uploaded when they are picked, not when the message is sent, so
  * a slow upload is waited for while the operator is still typing — and sending
@@ -32,7 +26,7 @@ import {
 export default function ReelChatForm({ busy, savedPrompts, onSend }: Readonly<ReelChatFormProps>) {
   const { t } = useTranslation();
   const schema = useMemo(() => buildReelChatSchema(t), [t]);
-  const { control, handleSubmit, reset, setValue, setFocus, formState } = useForm<ReelChatFormValues, unknown, ReelChatFormValues>({
+  const { control, handleSubmit, reset, setValue, getValues, setFocus, formState } = useForm<ReelChatFormValues, unknown, ReelChatFormValues>({
     defaultValues: reelChatInitialValues,
     resolver: zodResolver(schema) as unknown as Resolver<ReelChatFormValues, unknown, ReelChatFormValues>,
     mode: 'onChange',
@@ -42,15 +36,36 @@ export default function ReelChatForm({ busy, savedPrompts, onSend }: Readonly<Re
   const [pickerOpen, setPickerOpen] = useState(false);
   const [saveOpen, setSaveOpen] = useState(false);
   const room = MAX_ATTACHMENTS - images.length;
+  const putText = (next: string) => setValue('text', next, { shouldValidate: true, shouldDirty: true });
+
+  const deliver = async (message: string) => {
+    const sent = await onSend(message, images);
+    if (!sent) return false;
+    reset(reelChatInitialValues);
+    setImages([]);
+    return true;
+  };
 
   const submit = handleSubmit(async (values) => {
     // A turn already with the editor is not sent twice, whichever way submit was reached.
     if (busy) return;
-    const sent = await onSend(values.text, images);
-    if (!sent) return;
-    reset(reelChatInitialValues);
-    setImages([]);
+    await deliver(values.text);
   });
+
+  /** Spoken words go at once; while the editor is busy, or when too long, they wait in the box instead. */
+  const sendSpoken = (spoken: string) => {
+    const message = spoken.trim();
+    if (busy || message.length > MAX_REQUEST_LENGTH) {
+      putText(spoken);
+      return;
+    }
+    deliver(message)
+      .then((sent) => {
+        if (!sent) putText(spoken);
+      })
+      .catch(() => putText(spoken));
+  };
+  const voice = useChatVoice({ text, setText: formTextSetter(() => getValues('text'), putText), send: sendSpoken });
 
   // Enter sends, Shift+Enter breaks the line — what every chat box does.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -61,10 +76,8 @@ export default function ReelChatForm({ busy, savedPrompts, onSend }: Readonly<Re
 
   const attach = (urls: string[]) => setImages((held) => [...new Set([...held, ...urls])].slice(0, MAX_ATTACHMENTS));
 
-  const detach = (url: string) => setImages((held) => held.filter((item) => item !== url));
-
   const fillFromPrompt = (prompt: AiPrompt) => {
-    setValue('text', prompt.content, { shouldValidate: true, shouldDirty: true });
+    putText(prompt.content);
     setFocus('text');
   };
 
@@ -76,40 +89,24 @@ export default function ReelChatForm({ busy, savedPrompts, onSend }: Readonly<Re
     <>
       <form noValidate onSubmit={submit} data-testid="reel-chat-form">
         <Stack spacing={1} sx={{ p: 1.5 }}>
-          {images.length > 0 && (
-            <Stack direction="row" role="group" aria-label={t('ai.reels.chat.attachments')} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
-              {images.map((url, index) => (
-                <Stack
-                  key={url}
-                  direction="row"
-                  sx={{ alignItems: 'center', border: '1px solid', borderColor: 'divider', borderRadius: 2, pl: 0.5 }}
-                  data-testid={`reel-chat-attachment-${index + 1}`}
-                >
-                  <Avatar variant="rounded" src={url} alt="" sx={{ width: 32, height: 32 }} />
-                  <DuncitIconButton
-                    size="small"
-                    aria-label={t('ai.reels.chat.removeAttachment', { vars: { number: index + 1 } })}
-                    onClick={() => detach(url)}
-                  >
-                    <CloseIcon fontSize="small" />
-                  </DuncitIconButton>
-                </Stack>
-              ))}
-            </Stack>
-          )}
-          <RhfTextField
-            control={control}
-            name="text"
-            label={t('ai.reels.chat.composerLabel')}
-            placeholder={t('ai.reels.chat.composerPlaceholder')}
-            hint={t('ai.reels.chat.composerHint')}
-            multiline
-            minRows={2}
-            maxRows={8}
-            size="small"
-            onKeyDown={onKeyDown}
-            slotProps={{ htmlInput: { 'data-testid': 'reel-chat-text' } }}
-          />
+          <ReelChatAttachments images={images} onRemove={(url) => setImages((held) => held.filter((item) => item !== url))} />
+          <ChatVoiceStrip voice={voice} />
+          {/* Hidden, not removed, while speaking: what was typed stays, with its caret. */}
+          <Box sx={{ display: voice.speaking ? 'none' : 'block' }}>
+            <RhfTextField
+              control={control}
+              name="text"
+              label={t('ai.reels.chat.composerLabel')}
+              placeholder={t('ai.reels.chat.composerPlaceholder')}
+              hint={t('ai.reels.chat.composerHint')}
+              multiline
+              minRows={2}
+              maxRows={8}
+              size="small"
+              onKeyDown={onKeyDown}
+              slotProps={{ htmlInput: { 'data-testid': 'reel-chat-text' } }}
+            />
+          </Box>
           <Stack direction="row" sx={{ alignItems: 'center', gap: 0.5 }}>
             <Tooltip title={t('ai.reels.chat.attach')}>
               <span>
@@ -126,18 +123,10 @@ export default function ReelChatForm({ busy, savedPrompts, onSend }: Readonly<Re
                 </DuncitIconButton>
               </span>
             </Tooltip>
-            <DuncitButton
-              type="submit"
-              variant="contained"
-              size="small"
-              endIcon={<SendIcon />}
-              loading={busy}
-              disabled={!formState.isValid}
-              sx={{ ml: 'auto' }}
-              data-testid="reel-chat-send"
-            >
-              {t('ai.reels.chat.send')}
-            </DuncitButton>
+            <Stack direction="row" sx={{ ml: 'auto', alignItems: 'center', gap: 0.75 }}>
+              <ChatMicButton voice={voice} disabled={voice.speaking} />
+              <ChatSendButton canSend={formState.isValid && !voice.speaking} sending={busy} testId="reel-chat-send" />
+            </Stack>
           </Stack>
         </Stack>
       </form>

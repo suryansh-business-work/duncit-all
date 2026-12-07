@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Stack, TextField } from '@mui/material';
-import SendIcon from '@mui/icons-material/Send';
-import { DuncitIconButton } from '@duncit/buttons';
-import { useTranslation } from '@duncit/shell';
+import { Box, Stack, TextField } from '@mui/material';
+import { ChatMicButton, ChatSendButton, ChatVoiceStrip, useChatVoice, useTranslation } from '@duncit/shell';
 import { fireAndForget, logs } from '@duncit/logs';
 
 interface Props {
@@ -11,41 +9,57 @@ interface Props {
   onSend: (text: string) => Promise<boolean>;
 }
 
-/** The question box. Enter sends, Shift+Enter adds a line. */
+/** The question box, its mic and the round Send. Enter sends, Shift+Enter adds a line. */
 export default function AskAiComposer({ busy, onSend }: Readonly<Props>) {
   const { t } = useTranslation();
   const [input, setInput] = useState('');
 
-  const send = async () => {
-    const text = input.trim();
+  const deliver = async (raw: string) => {
+    const text = raw.trim();
     if (!text || busy) return;
     setInput('');
     const ok = await onSend(text);
     if (!ok) setInput(text);
   };
+  const send = () => fireAndForget(deliver(input), logs.portal.crm, 'AskAiComposer', 'send');
+
+  /** Spoken words are asked at once; while an answer is on its way they wait in the box. */
+  const sendSpoken = (spoken: string) => {
+    if (busy) {
+      setInput(spoken);
+      return;
+    }
+    fireAndForget(deliver(spoken), logs.portal.crm, 'AskAiComposer', 'send');
+  };
+  const voice = useChatVoice({ text: input, setText: setInput, send: sendSpoken });
 
   return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-end', flexShrink: 0, p: 1.5, borderTop: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
-      <TextField
-        size="small"
-        fullWidth
-        multiline
-        maxRows={4}
-        placeholder={t('crm.components.askAboutThisLead')}
-        slotProps={{ htmlInput: { 'aria-label': t('crm.components.askAboutThisLead'), maxLength: 4000 } }}
-        data-testid="crm-ask-ai-input"
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            fireAndForget(send(), logs.portal.crm, 'AskAiComposer', 'send');
-          }
-        }}
-      />
-      <DuncitIconButton color="primary" onClick={() => fireAndForget(send(), logs.portal.crm, 'AskAiComposer', 'send')} disabled={busy || !input.trim()} aria-label={t('crm.components.send')}>
-        <SendIcon />
-      </DuncitIconButton>
-    </Stack>
+    <Box sx={{ flexShrink: 0, p: 1.5, borderTop: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
+      <ChatVoiceStrip voice={voice} />
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-end' }}>
+        {/* Hidden, not removed, while speaking: what was typed stays. */}
+        <Box sx={{ flex: 1, minWidth: 0, display: voice.speaking ? 'none' : 'block' }}>
+          <TextField
+            size="small"
+            fullWidth
+            multiline
+            maxRows={4}
+            placeholder={t('crm.components.askAboutThisLead')}
+            slotProps={{ htmlInput: { 'aria-label': t('crm.components.askAboutThisLead'), maxLength: 4000 } }}
+            data-testid="crm-ask-ai-input"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                send();
+              }
+            }}
+          />
+        </Box>
+        <ChatMicButton voice={voice} disabled={voice.speaking} />
+        <ChatSendButton canSend={!busy && Boolean(input.trim()) && !voice.speaking} sending={busy} onClick={send} testId="crm-ask-ai-send" />
+      </Stack>
+    </Box>
   );
 }

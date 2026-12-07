@@ -138,6 +138,17 @@ export function crmStagesNeedingReassign(saved: readonly CrmSavedStageLike[], dr
   return saved.filter((s) => s.lead_count > 0 && !keptIds.has(s.id) && !draftNames.has(key(s.name)));
 }
 
+/**
+ * The statuses a lead may no longer be given: every stage before the one it is
+ * saved in. A lead only moves forward through its pipeline, and the server
+ * refuses an earlier stage too (leadStage.service.ts). Empty for a new lead, or
+ * when the saved status is not one of the list (a stage renamed away).
+ */
+export function crmEarlierStatuses(statuses: readonly string[], saved: string | null | undefined): string[] {
+  const at = saved ? statuses.findIndex((s) => key(s) === key(saved)) : -1;
+  return at > 0 ? statuses.slice(0, at) : [];
+}
+
 /** The issue codes the server answers a refused save with, and the copy key each is shown with. */
 export const CRM_STAGE_ISSUE_KEYS: Readonly<Record<string, string>> = {
   TOO_FEW: 'crmFunnel.stages.validation.tooFew',

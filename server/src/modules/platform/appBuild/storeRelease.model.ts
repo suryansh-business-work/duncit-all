@@ -153,7 +153,7 @@ export const STORE_RELEASE_SETTINGS_KEY = 'store_release_settings';
 
 /** Each app’s notices are its own; the member app keeps the document it has always had. */
 export const storeReleaseSettingsKey = (app: AppBuildApp): string =>
-  app === 'CRM' ? `${STORE_RELEASE_SETTINGS_KEY}:CRM` : STORE_RELEASE_SETTINGS_KEY;
+  app === 'DUNCIT' ? STORE_RELEASE_SETTINGS_KEY : `${STORE_RELEASE_SETTINGS_KEY}:${app}`;
 /** The address every rejection notice starts out going to. */
 export const DEFAULT_RELEASE_MAIL_TO = 'admin@duncit.com';
 export const DEFAULT_REMINDER_HOURS = 24;

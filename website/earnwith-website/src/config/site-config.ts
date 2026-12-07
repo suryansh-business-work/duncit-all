@@ -1,33 +1,24 @@
-// Single source of truth for the "Earn with Duncit" marketing site. The URLs
-// are resolved from the environment so deployments stay dynamic without a code
-// change; the WORDS come from Admin > Localization, like every other surface
-// (rule 38); see `siteContent` below.
+// Single source of truth for the "Earn with Duncit" marketing site. The site
+// addresses come from Tech → Environment → Product Domains, fetched while the
+// site is built (@duncit/brand/product-domains-build); the WORDS come from
+// Admin > Localization, like every other surface (rule 38); see `siteContent`
+// below.
 //
 // `astro dev` is local by definition, so a dev server targets the local API
 // without anyone remembering a flag. Running the site locally against the
 // production server is how a missing local change looks like a broken page.
 // PUBLIC_IS_DEVELOPMENT still forces the dev targets for a built preview.
 import { getSiteTranslator, type SiteTranslate } from '@duncit/brand/site-i18n';
+import { siteDomains } from '@duncit/brand/site-domains';
 
-const isDevelopment = import.meta.env.DEV || import.meta.env.PUBLIC_IS_DEVELOPMENT === 'true';
+const built = typeof __DUNCIT_PRODUCT_DOMAINS__ === 'undefined' ? undefined : __DUNCIT_PRODUCT_DOMAINS__;
+const { isDevelopment, graphqlUrl, domain } = siteDomains(import.meta.env, built);
 
-const mwebUrl =
-  import.meta.env.PUBLIC_MWEB_URL ||
-  (isDevelopment ? 'http://localhost:2003' : 'https://mweb.duncit.com');
-
-const graphqlUrl =
-  import.meta.env.PUBLIC_GRAPHQL_URL ||
-  (isDevelopment ? 'http://localhost:2001/graphql' : 'https://server.duncit.com/graphql');
-
-const mainSiteUrl =
-  import.meta.env.PUBLIC_MAIN_SITE_URL ||
-  (isDevelopment ? 'http://localhost:2000' : 'https://duncit.com');
-
+const mwebUrl = domain('mweb_url', 'http://localhost:2003', 'https://mweb.duncit.com');
+const mainSiteUrl = domain('main_site_url', 'http://localhost:2000', 'https://duncit.com');
 // This site's OWN address. Every page's card names it as the canonical URL, so
 // a share and a search result both point at the page that was shared.
-const siteUrl =
-  import.meta.env.PUBLIC_EARNWITH_URL ||
-  (isDevelopment ? 'http://localhost:2025' : 'https://earnwith.duncit.com');
+const siteUrl = domain('earnwith_url', 'http://localhost:2025', 'https://earnwith.duncit.com');
 
 /** Stock photography is served through Pexels' own resizer rather than at full
  * resolution, since the originals are several megabytes each. */

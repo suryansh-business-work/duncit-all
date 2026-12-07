@@ -1,6 +1,7 @@
 import { Stack } from '@mui/material';
 import { FormField } from '@duncit/forms';
 import SelectField from '../../fields/SelectField';
+import LeadStatusField from '../../fields/LeadStatusField';
 import MultiSelectField from '../../fields/MultiSelectField';
 import DateField from '../../fields/DateField';
 import FieldGrid from '../../fields/FieldGrid';
@@ -18,7 +19,7 @@ export default function HostTrackingSection({ config }: Readonly<{ config: CrmOp
         <AssigneeField />
       </FieldGrid>
       <FieldGrid cols={3}>
-        <SelectField name="lead_status" label={t('crm.forms.leadStatus')} options={config.host_lead_statuses} required allowEmpty={false} />
+        <LeadStatusField options={config.host_lead_statuses} />
         <SelectField name="priority" label={t('crm.common.priority')} options={config.priorities} required allowEmpty={false} />
         <DateField name="next_follow_up_date" label={t('crm.forms.nextFollowUpDate')} />
       </FieldGrid>

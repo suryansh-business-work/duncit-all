@@ -3,14 +3,19 @@ import { storeListingResolvers } from '../../storeListing.resolver';
 import { storeReleaseResolvers } from '../../storeRelease.resolver';
 import { appBuildService } from '../../appBuild.service';
 import { generateIosSigning, iosSigningBundle, iosSigningFile } from '../../iosSigning.service';
-import { crmIosSigningBundle, generateCrmIosSigning } from '../../iosSigning.crm';
+import { companionIosSigningBundle, crmIosSigningBundle, generateCompanionIosSigning } from '../../iosSigning.crm';
 import { appStoreCategories, getStoreListing, updateStoreListing, pubStoreListing } from '../../storeListing.service';
 import { getStoreReleaseSettings, pubSettings, storeReleases, submitLatestBuild, updateStoreReleaseSettings } from '../../storeRelease.service';
 import { makeContext } from '@test/harness';
 
 jest.mock('../../appBuild.service', () => ({ appBuildService: { report: jest.fn(), pushToPlayStore: jest.fn(), pushToAppStore: jest.fn(), settings: jest.fn(), remove: jest.fn() } }));
 jest.mock('../../iosSigning.service', () => ({ generateIosSigning: jest.fn(), iosSigningBundle: jest.fn(), iosSigningFile: jest.fn(), iosSigningForBuild: jest.fn() }));
-jest.mock('../../iosSigning.crm', () => ({ crmIosSigningBundle: jest.fn(), generateCrmIosSigning: jest.fn() }));
+jest.mock('../../iosSigning.crm', () => ({
+  isCompanionApp: jest.requireActual('../../iosSigning.crm').isCompanionApp,
+  crmIosSigningBundle: jest.fn(),
+  companionIosSigningBundle: jest.fn(),
+  generateCompanionIosSigning: jest.fn(),
+}));
 jest.mock('../../storeListing.service', () => ({ appStoreCategories: jest.fn(), getStoreListing: jest.fn(), updateStoreListing: jest.fn(), pubStoreListing: jest.fn((doc) => ({ pub: doc })) }));
 jest.mock('../../storeRelease.service', () => ({
   getStoreReleaseSettings: jest.fn(),
@@ -66,6 +71,28 @@ describe('the actor recorded by the build resolvers is the email, else the id', 
     expect(crmIosSigningBundle).toHaveBeenLastCalledWith(withoutEmail.user?.id);
     expect(() => M.crmIosSigningBundle({}, {}, outsider)).toThrow('Access Denied');
   });
+
+  it('appIosSigningBundle', () => {
+    M.appIosSigningBundle({}, { app: 'VENUE' }, withEmail);
+    expect(companionIosSigningBundle).toHaveBeenLastCalledWith('VENUE', 'ops@duncit.com');
+    M.appIosSigningBundle({}, { app: 'CRM' }, withoutEmail);
+    expect(companionIosSigningBundle).toHaveBeenLastCalledWith('CRM', withoutEmail.user?.id);
+    expect(() => M.appIosSigningBundle({}, { app: 'VENUE' }, outsider)).toThrow('Access Denied');
+  });
+
+  it('appIosSigningBundle refuses the member app, whose workflow reads iosSigningBundle', () => {
+    let thrown: unknown;
+    try {
+      M.appIosSigningBundle({}, { app: 'DUNCIT' }, withEmail);
+    } catch (err) {
+      thrown = err;
+    }
+    expect(thrown).toMatchObject({
+      message: 'The member app signs with its own identity: read iosSigningBundle.',
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+    expect(companionIosSigningBundle).not.toHaveBeenCalled();
+  });
 });
 
 describe('pushes and signing by application', () => {
@@ -82,7 +109,9 @@ describe('pushes and signing by application', () => {
 
   it('make the signing files of the application named, the member app’s otherwise', async () => {
     await M.generateIosSigning({}, { app: 'CRM' }, withEmail);
-    expect(generateCrmIosSigning).toHaveBeenCalledWith('ops@duncit.com');
+    expect(generateCompanionIosSigning).toHaveBeenCalledWith('CRM', 'ops@duncit.com');
+    await M.generateIosSigning({}, { app: 'VENUE' }, withEmail);
+    expect(generateCompanionIosSigning).toHaveBeenLastCalledWith('VENUE', 'ops@duncit.com');
     expect(generateIosSigning).not.toHaveBeenCalled();
     await M.generateIosSigning({}, {}, withEmail);
     expect(generateIosSigning).toHaveBeenCalledWith('ops@duncit.com');

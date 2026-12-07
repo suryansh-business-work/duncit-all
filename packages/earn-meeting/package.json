@@ -1,0 +1,62 @@
+{
+  "name": "@duncit/earn-meeting",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The no-sign-in onboarding meeting booking (Earn with Duncit and the onboarding portal's public links): its GraphQL operations, step rules, validation, policy-reading rules and React hooks. UI-free, so the Tailwind island and the MUI page book by exactly the same rules.",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react/index.ts",
+    "./testing": "./__tests__/fixtures.ts"
+  },
+  "files": [
+    "src",
+    "__tests__/fixtures.ts"
+  ],
+  "scripts": {
+    "deps:check": "node ../../scripts/deps.mjs check",
+    "deps:update": "node ../../scripts/deps.mjs update",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "e2e": "node ../../scripts/e2e-no-surface.mjs @duncit/earn-meeting"
+  },
+  "dependencies": {
+    "@duncit/captcha": "workspace:*",
+    "@duncit/i18n": "workspace:*",
+    "@duncit/regex": "workspace:*",
+    "@duncit/utils": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-hook-form": ">=7",
+    "vitest": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-hook-form": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "jsdom": "^30.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}

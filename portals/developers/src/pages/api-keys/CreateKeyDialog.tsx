@@ -13,6 +13,7 @@ import {
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
+import { CheckList, scopeLabel, useOnboardingIntegrationsTranslation } from '@duncit/onboarding-integrations';
 
 interface Props {
   open: boolean;
@@ -20,18 +21,23 @@ interface Props {
   /** Set once the key is created — shown exactly once, then gone forever. */
   rawKey: string | null;
   error: string | null;
-  onCreate: (name: string) => void;
+  /** Every scope the server allows (apiKeyScopes); none picked = the venue API defaults. */
+  scopeOptions: readonly string[];
+  onCreate: (name: string, scopes: string[]) => void;
   onClose: () => void;
 }
 
 /** Create-key dialog: name → create → one-time raw key reveal with copy. */
-export default function CreateKeyDialog({ open, busy, rawKey, error, onCreate, onClose }: Readonly<Props>) {
+export default function CreateKeyDialog({ open, busy, rawKey, error, scopeOptions, onCreate, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { t: tScope } = useOnboardingIntegrationsTranslation();
   const [name, setName] = useState('');
+  const [scopes, setScopes] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
 
   const close = () => {
     setName('');
+    setScopes([]);
     setCopied(false);
     onClose();
   };
@@ -104,6 +110,16 @@ export default function CreateKeyDialog({ open, busy, rawKey, error, onCreate, o
               autoFocus
               required
             />
+            {scopeOptions.length > 0 && (
+              <CheckList
+                id="create-key-scopes"
+                label={t('developers.createKey.scopesLabel')}
+                hint={t('developers.createKey.scopesHint')}
+                options={scopeOptions.map((scope) => ({ value: scope, label: scopeLabel(tScope, scope) }))}
+                value={scopes}
+                onChange={setScopes}
+              />
+            )}
             {error && <Alert severity="error">{error}</Alert>}
           </Stack>
         )}
@@ -114,7 +130,7 @@ export default function CreateKeyDialog({ open, busy, rawKey, error, onCreate, o
           <DuncitButton
             variant="contained"
             disabled={!name.trim() || busy}
-            onClick={() => onCreate(name.trim())}
+            onClick={() => onCreate(name.trim(), scopes)}
           >
             {submitLabel}
           </DuncitButton>

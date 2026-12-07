@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { initialFlow, type FlowState, type Step } from '../flow';
-import type { useBookingFlow as UseBookingFlow } from '../useBookingFlow';
-import { captchaCopy, copy, DETAILS, URL } from './fixtures';
+import { initialFlow, type FlowState, type Step } from '@duncit/earn-meeting';
+import type { useBookingFlow as UseBookingFlow } from '@duncit/earn-meeting/react';
+import { captchaCopy, copy, DETAILS, URL } from '@duncit/earn-meeting/testing';
 
 /**
  * The island draws whatever step the flow is on. These cases feed it a step
@@ -11,7 +11,7 @@ import { captchaCopy, copy, DETAILS, URL } from './fixtures';
  * draws nothing for that step rather than crashing the booking.
  */
 const flowHook = vi.hoisted(() => ({ useBookingFlow: vi.fn() }));
-vi.mock('../useBookingFlow', () => flowHook);
+vi.mock('@duncit/earn-meeting/react', async (importOriginal) => ({ ...(await importOriginal<object>()), ...flowHook }));
 
 const { default: MeetingBooking } = await import('../MeetingBooking');
 

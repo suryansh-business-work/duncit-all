@@ -1,11 +1,9 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { fill } from '../copy';
+import { fill, type Booking, describeSlot } from '@duncit/earn-meeting';
 import { DoneStep } from '../DoneStep';
-import type { Booking } from '../operations';
-import { describeSlot } from '../slots';
-import { copy } from './fixtures';
+import { copy } from '@duncit/earn-meeting/testing';
 
 const SLOT = '2030-01-07T06:00:00.000Z';
 const booking = (patch: Partial<Booking> = {}): Booking => ({

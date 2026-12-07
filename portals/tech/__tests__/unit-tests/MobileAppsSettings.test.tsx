@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Route, useLocation } from 'react-router';
 import { renderWithProviders } from '../testkit';
 import { mutation, ops, resetOps } from '../mocks/ops';
-import { configItem, crmApp, distribution, memberApp, mobilePlatform } from '../mocks/mobile-apps.mock';
+import { configItem, crmApp, distribution, memberApp, mobilePlatform, venueApp } from '../mocks/mobile-apps.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
@@ -325,6 +325,17 @@ describe('General', () => {
     mount('general', memberApp());
     expect(screen.getByTestId('website-screens')).toBeInTheDocument();
     expect(screen.getByTestId('ownership-card')).toBeInTheDocument();
+  });
+
+  it('keeps the member app’s website screens and record ownership out of Venue Studio, public as it is', () => {
+    ops.q.AppBuildSettings = { data: { appBuildSettings: settings } };
+    mount('general', venueApp());
+    const identity = screen.getByTestId('app-identity');
+    expect(identity).toHaveTextContent('Venue Studio by Duncit');
+    expect(identity).toHaveTextContent('Public application');
+    expect(identity).toHaveTextContent('test.example.venue');
+    expect(screen.queryByTestId('website-screens')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ownership-card')).not.toBeInTheDocument();
   });
 
   it('says why the settings could not be read', () => {

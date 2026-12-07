@@ -1,0 +1,48 @@
+---
+/** "Your tools in the Duncit app": four things the role does day to day, as a card grid. */
+interface Props {
+  heading: string;
+  text: string;
+  tools: { icon: string; title: string; text: string }[];
+}
+
+const { heading, text, tools } = Astro.props;
+---
+
+<section class="py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-5">
+    <h2 data-reveal class="text-4xl text-ink sm:text-5xl">{heading}</h2>
+    <p data-reveal class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{text}</p>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+      {
+        tools.map((tool) => (
+          <article class="tool rounded-card border border-line bg-surface p-6" data-reveal="scale">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-frame text-xl text-on-frame">
+              <i class:list={['fa-solid', tool.icon]} aria-hidden="true" />
+            </span>
+            <h3 class="mt-5 font-head text-xl font-extrabold tracking-tight text-ink">{tool.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-ink-soft">{tool.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .tool {
+    transition: transform 400ms var(--ease-smooth), box-shadow 400ms var(--ease-smooth);
+  }
+  .tool:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool {
+      transition: none;
+    }
+    .tool:hover {
+      transform: none;
+    }
+  }
+</style>

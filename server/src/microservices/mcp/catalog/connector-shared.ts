@@ -46,6 +46,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:userProductOrdersTable',
       'QUERY:userRefundsTable',
       'QUERY:userSurveyResponses',
+      'QUERY:userExternalSurveyResponses',
       'QUERY:userWhatsappMessageLogs',
       'MUTATION:aiFillLocationAreas',
       'MUTATION:createLiveDashboardLink',
@@ -200,6 +201,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:requestMoreAiUsage',
       // A lead's Verification tab: the matched account's verifications, masked (portal and CRM app).
       'QUERY:crmLeadVerifications',
+      // A lead's External Surveys tab: verified duncit.com survey answers matched by the lead's emails (portal and CRM app).
+      'QUERY:crmLeadExternalSurveys',
       // The AI Call dialog's model picker: the models Tech switched on.
       'QUERY:openAiModelOptions',
       // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).
@@ -231,7 +234,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'finance',
-    // Backout refunds, payroll runs and expense claims are paid from Finance.
+    // Backout refunds, payroll runs and expense claims are paid from Finance;
+    // Settings › Slack alerts picks where each money event is posted on Slack.
     new Set([
       'QUERY:backoutRefundRequest',
       'QUERY:backoutRefundRequests',
@@ -244,10 +248,13 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:hrPayrollRunsTable',
       'QUERY:hrPayrollSettings',
       'QUERY:rentalSettings',
+      'QUERY:slackAlertSettings',
       'MUTATION:processBackoutRefund',
       'MUTATION:returnHrPayrollRun',
+      'MUTATION:sendSlackAlertTest',
       'MUTATION:reviewEmployeeExpense',
       'MUTATION:updateRentalSettings',
+      'MUTATION:updateSlackAlertRoutes',
     ]),
   ],
   [
@@ -315,6 +322,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     'intel',
     // Duncit Intel (intel.duncit.com): its whole module is filed under AI.
     new Set([
+      // The chat's model picker (provider, model, effort); filed under AI.
+      'QUERY:aiChatModelProviders',
       'QUERY:intelApproval',
       'QUERY:intelApprovals',
       'QUERY:intelAudit',
@@ -548,7 +557,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'support',
-    // Problem reports, bouncer calls and the mail automation Support works from.
+    // Problem reports, bouncer calls, the mail automation Support works from, and
+    // Slack alerts: which Slack channel each Support queue is posted to.
     new Set([
       'QUERY:bouncerCallbackRequest',
       'QUERY:bouncerCallbackRequests',
@@ -560,23 +570,26 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:mailAutomationPreview',
       'QUERY:mailAutomationThreads',
       'QUERY:reportProblemConfig',
-      'QUERY:reportProblemSlackSettings',
       'QUERY:reportedProblem',
       'QUERY:reportedProblemsTable',
+      'QUERY:slackAlertSettings',
       'MUTATION:acknowledgeBouncerSos',
       'MUTATION:closeBouncerCallback',
       'MUTATION:markBouncerCallbackContacted',
       'MUTATION:resolveBouncerSos',
       'MUTATION:setFeedbackReportStatus',
+      'MUTATION:sendSlackAlertTest',
       'MUTATION:updateMailAutomationRule',
       'MUTATION:updateReportProblemConfig',
-      'MUTATION:updateReportProblemSlack',
+      'MUTATION:updateSlackAlertRoutes',
     ]),
   ],
   [
     'tech',
     // Environment > OpenAI > Models and account deletion.
     new Set([
+      // The chat's model picker (provider, model, effort); filed under AI.
+      'QUERY:aiChatModelProviders',
       // Speech Intelligence's own screens; its transcripts are filed under AI.
       'MUTATION:analyzeConversation',
       'MUTATION:cancelTranscription',
@@ -671,6 +684,10 @@ export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
       [
         'an Aadhaar OTP goes to the person’s own Aadhaar-linked phone, so only they can ask for and type it',
         ['MUTATION:requestAadhaarOtp', 'MUTATION:verifyAadhaarOtp'],
+      ],
+      [
+        'a phone or WhatsApp code goes to the person’s own number, so only they can ask for and type it',
+        ['MUTATION:confirmMyNumberVerificationOtp', 'MUTATION:requestMyNumberVerificationOtp'],
       ],
       ['leaving Duncit is asked for in the app', ['MUTATION:submitAccountDeletionRequest']],
       ['asking the admins for more AI usage is the person’s own choice', ['MUTATION:requestMoreAiUsage']],

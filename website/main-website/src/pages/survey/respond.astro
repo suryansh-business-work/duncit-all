@@ -1,0 +1,143 @@
+---
+// An external survey, fully dynamic: the HTML server (server/main.ts) serves
+// this one page at /survey/for-<audience>/<code> with that survey's card, and
+// scripts/survey/page.ts draws it one question at a time. Never indexed: a
+// survey is a form, open for a while.
+import { captchaCopy } from '@duncit/i18n';
+import Captcha from '@duncit/captcha/Captcha.astro';
+import Layout from '../../layouts/Layout.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import { getTranslator } from '../../lib/i18n';
+import { SURVEY_COPY_KEYS } from '../../lib/survey/copy';
+import { SURVEY_TEXT_LIMITS } from '../../lib/survey/answers';
+import { urlConfigs } from '../../config/url-configs';
+import '../../styles/widgets.css';
+import '../../styles/survey.css';
+
+const { t } = await getTranslator();
+const s = (key: string) => t(`surveyPublic.${key}`);
+const copy = Object.fromEntries(SURVEY_COPY_KEYS.map((key) => [key, s(key)]));
+---
+
+<Layout title={`${s('pageTitle')} | Duncit`} description={s('welcome.kicker')} noindex>
+  <div class="bg-frame p-2 sm:p-3">
+    <div class="sv-stage" id="surveyApp" data-copy={JSON.stringify(copy)} data-graphql={urlConfigs.graphqlUrl}>
+      <span class="sv-glow sv-glow--a" aria-hidden="true"></span>
+      <span class="sv-glow sv-glow--b" aria-hidden="true"></span>
+
+      <header class="sv-top">
+        <a href="/" class="sv-logo" data-survey-logo><BrandLogo height={44} /></a>
+        <div class="sv-progress" data-survey-progress hidden>
+          <div
+            class="sv-progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label={s('progress.label').replace('{percent}', '0')}
+            data-survey-progress-track
+          >
+            <div class="sv-progress-bar" data-survey-progress-bar></div>
+          </div>
+          <span class="sv-progress-label" aria-live="polite" data-survey-progress-label></span>
+        </div>
+      </header>
+
+      <main class="sv-main">
+        <section class="sv-card" id="surveyScreen" tabindex="-1" aria-live="polite">
+          <div class="skeleton h-64 w-full" role="status" aria-label={s('loading')}></div>
+        </section>
+
+        <form class="sv-card" id="surveyFinish" novalidate hidden>
+          <span class="sv-kicker"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> {s('finish.title')}</span>
+          <h2 class="sv-title" data-survey-finish-title tabindex="-1">{s('finish.title')}</h2>
+          <p class="sv-text" data-survey-finish-text></p>
+          <div class="mt-6 grid gap-5">
+            <div class="grid gap-5" data-survey-auth-fields hidden>
+              <label class="form-label">
+                {s('finish.nameLabel')}
+                <input name="name" type="text" maxlength={SURVEY_TEXT_LIMITS.name} autocomplete="name" class="form-field" />
+              </label>
+              <label class="form-label">
+                {s('finish.emailLabel')}
+                <input
+                  name="email"
+                  type="email"
+                  maxlength="254"
+                  autocomplete="email"
+                  inputmode="email"
+                  class="form-field"
+                  aria-describedby="survey-email-hint survey-email-error"
+                  placeholder={s('question.emailPlaceholder')}
+                />
+                <span id="survey-email-hint" class="form-hint">{s('finish.emailHint')}</span>
+                <span id="survey-email-error" class="form-error" role="alert" data-survey-email-error></span>
+              </label>
+            </div>
+            <Captcha graphqlUrl={urlConfigs.graphqlUrl} copy={captchaCopy(t)} />
+            <p class="form-error" role="alert" data-survey-finish-error></p>
+          </div>
+          <div class="sv-actions">
+            <button type="button" class="form-secondary" data-survey-finish-back>
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              {s('nav.back')}
+            </button>
+            <button type="submit" class="form-submit" data-survey-finish-submit>
+              <span data-label>{s('finish.submit')}</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+
+        <form class="sv-card" id="surveyCode" novalidate hidden>
+          <span class="sv-kicker"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> {s('code.label')}</span>
+          <h2 class="sv-title" tabindex="-1" data-survey-code-title>{s('code.title')}</h2>
+          <p class="sv-text" data-survey-code-text></p>
+          <p class="sv-note" data-survey-code-saved><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {s('code.saved')}</p>
+          <div class="mt-6 grid gap-3">
+            <label class="form-label">
+              {s('code.label')}
+              <input
+                name="code"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                autocomplete="one-time-code"
+                class="form-field max-w-56 text-center font-head text-2xl tracking-[0.4em]"
+                aria-describedby="survey-code-note survey-code-error"
+              />
+            </label>
+            <p id="survey-code-note" class="form-hint" aria-live="polite" data-survey-code-note></p>
+            <p id="survey-code-error" class="form-error" role="alert" data-survey-code-error></p>
+          </div>
+          <div class="sv-actions">
+            <button type="submit" class="form-submit" data-survey-code-verify>
+              <span data-label>{s('code.verify')}</span> <i class="fa-solid fa-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="form-secondary" data-survey-code-resend>{s('code.resend')}</button>
+            <button type="button" class="form-secondary" data-survey-code-later>{s('code.later')}</button>
+          </div>
+        </form>
+
+        <section class="sv-card sv-thanks" id="surveyThanks" tabindex="-1" hidden>
+          <div class="sv-confetti" aria-hidden="true" data-survey-confetti></div>
+          <svg class="sv-check" viewBox="0 0 88 88" aria-hidden="true" data-survey-check>
+            <circle cx="44" cy="44" r="40"></circle>
+            <path d="M27 45 l12 12 l23 -25" data-survey-check-path></path>
+          </svg>
+          <h2 class="sv-title" data-survey-thanks-title></h2>
+          <p class="sv-text" data-survey-thanks-text></p>
+          <p class="sv-note" data-survey-thanks-note hidden><i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i> <span></span></p>
+          <div class="sv-actions justify-center" data-survey-thanks-actions></div>
+        </section>
+      </main>
+
+      <p class="sv-foot">{s('brand')}</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { startSurveyPage } from '../../scripts/survey/page';
+
+  startSurveyPage().catch((error: unknown) => console.error('survey page crashed', error));
+</script>

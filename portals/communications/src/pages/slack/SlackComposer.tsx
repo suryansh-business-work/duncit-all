@@ -1,10 +1,9 @@
 import { useState, type KeyboardEvent } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Box, Stack, TextField, Tooltip } from '@mui/material';
-import SendIcon from '@mui/icons-material/Send';
 import CodeIcon from '@mui/icons-material/Code';
 import { DuncitIconButton } from '@duncit/buttons';
-import { useTranslation } from '@duncit/shell';
+import { ChatMicButton, ChatSendButton, ChatVoiceStrip, useChatVoice, useTranslation } from '@duncit/shell';
 import { notifyError } from '@duncit/dialogs';
 import { SEND_SLACK_MESSAGE } from './queries';
 
@@ -31,14 +30,16 @@ export default function SlackComposer({ channelId, onSent }: Readonly<Props>) {
 
   const canSend = Boolean(channelId) && !loading && (text.trim() !== '' || blocks.trim() !== '');
 
-  const onSend = async () => {
-    if (!canSend) return;
+  /** Sends the box, or the words just spoken when they are given. */
+  const onSend = async (spoken?: string) => {
+    const words = spoken ?? text;
+    if (!channelId || loading || (words.trim() === '' && blocks.trim() === '')) return;
     try {
       await send({
         variables: {
           input: {
             channel: channelId,
-            text: text.trim() || undefined,
+            text: words.trim() || undefined,
             blocks_json: blocks.trim() || undefined,
           },
         },
@@ -50,8 +51,19 @@ export default function SlackComposer({ channelId, onSent }: Readonly<Props>) {
       // The server names the Slack error and the missing scope, so the raw
       // message is the actionable text.
       notifyError(err instanceof Error ? err.message : String(err));
+      if (spoken !== undefined) setText(spoken);
     }
   };
+
+  /** Spoken words go out at once; while a message is on its way they wait in the box. */
+  const sendSpoken = (spoken: string) => {
+    if (loading) {
+      setText(spoken);
+      return;
+    }
+    onSend(spoken).catch(() => undefined);
+  };
+  const voice = useChatVoice({ text, setText, send: sendSpoken });
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'Enter' || e.shiftKey) return;
@@ -61,6 +73,7 @@ export default function SlackComposer({ channelId, onSent }: Readonly<Props>) {
 
   return (
     <Box sx={{ px: 2, py: 1.5, borderTop: 1, borderColor: 'divider' }}>
+      <ChatVoiceStrip voice={voice} />
       <Stack direction="row" spacing={1} sx={{
         alignItems: "flex-end"
       }}>
@@ -69,6 +82,7 @@ export default function SlackComposer({ channelId, onSent }: Readonly<Props>) {
           size="small"
           multiline
           maxRows={6}
+          sx={{ display: voice.speaking ? 'none' : undefined }}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={onKeyDown}
@@ -87,20 +101,8 @@ export default function SlackComposer({ channelId, onSent }: Readonly<Props>) {
             <CodeIcon fontSize="small" />
           </DuncitIconButton>
         </Tooltip>
-        <Tooltip title={t('tech.slack.send')}>
-          <span>
-            <DuncitIconButton
-              color="primary"
-              disabled={!canSend}
-              aria-label={t('tech.slack.send')}
-              onClick={() => {
-                onSend().catch(() => undefined);
-              }}
-            >
-              <SendIcon />
-            </DuncitIconButton>
-          </span>
-        </Tooltip>
+        <ChatMicButton voice={voice} disabled={voice.speaking} />
+        <ChatSendButton canSend={canSend && !voice.speaking} sending={loading} onClick={() => onSend().catch(() => undefined)} testId="slack-composer-send" />
       </Stack>
       {showBlocks && (
         <TextField

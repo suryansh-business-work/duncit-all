@@ -6,6 +6,7 @@ import { dayLabel } from '@modules/hr/leave/leave.notify';
 import { HrPayrollLineModel, type IPayrollLine, type IPayrollRun } from './payroll.model';
 import { PAYROLL_RELEASE_ROLES } from './payroll.history';
 import { PAYOUT_CURRENCY } from './payroll.rules';
+import { announcePayrollApproved, announcePayrollPayoutFailed } from '@modules/finance/finance/finance.slack';
 
 export const PAYROLL_AWAITING_RELEASE_TEMPLATE = 'hr-payroll-awaiting-release';
 export const PAYSLIP_READY_TEMPLATE = 'hr-payslip-ready';
@@ -43,6 +44,7 @@ export async function notifyRunDrafted(run: IPayrollRun): Promise<void> {
 }
 
 export async function notifyRunApproved(run: IPayrollRun): Promise<void> {
+  announcePayrollApproved(run);
   const link = hrLink('finance', `/payroll/${String(run._id)}`);
   await notifyHr(
     {
@@ -129,6 +131,7 @@ export async function notifySalaryPaid(line: IPayrollLine, reference: string): P
 }
 
 export async function notifyPayoutFailed(line: IPayrollLine, reason: string): Promise<void> {
+  announcePayrollPayoutFailed(line, reason);
   const [finance, hr] = await Promise.all([financeIds(), hrIds()]);
   await notifyHr(
     {

@@ -20,6 +20,7 @@ import { generatePayoutPdf } from '@services/payout/payout.pdf';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { releaseOffersQuietly, settleOffersOfPod } from '@modules/engagement/commissionOffer/commissionOffer.usage';
 import { appDate, appTime } from '@utils/app-time';
+import { announcePaymentReleases } from './finance.slack';
 
 const releaseId = () => `rel_${Date.now().toString(36)}${crypto.randomBytes(4).toString('hex')}`;
 /** One per Complete Pod submission — see `IPaymentRelease.batch_id`. Never a
@@ -569,6 +570,8 @@ async function notifyApproval(doc: IPaymentRelease) {
  * Best-effort: the releases are saved before anyone is told.
  */
 async function notifySubmitted(releases: readonly IPaymentRelease[]) {
+  // Finance hears about every release waiting for it, sellers' included.
+  announcePaymentReleases(releases);
   const told = releases.filter((doc) => doc.kind !== 'ECOMM_PAYMENT' && doc.beneficiary_email);
   if (told.length === 0) return;
   try {

@@ -35,6 +35,7 @@ export {
   type NodeInput,
 } from './graph-io';
 export { NODE_KINDS, NODE_KIND_LIST, isNodeKind, paletteFor, type NodeKind, type NodeKindMeta } from './node-kinds';
+export { ONBOARDING_ACTION_LABEL_KEYS, onboardingExitsOf } from './onboarding';
 export * from './limits';
 export { issuesFromError } from './errors';
 export type * from './types';

@@ -1,6 +1,6 @@
 import { logs } from '@observability/log';
-import { AppBuildModel, type AppBuildPlatform } from '@modules/platform/appBuild/appBuild.model';
-import { configuredIdentifier } from '@modules/platform/appBuild/appRegistry';
+import { AppBuildModel, type AppBuildApp, type AppBuildPlatform } from '@modules/platform/appBuild/appBuild.model';
+import { configuredIdentifier, MOBILE_APP_IDS, otherApps } from '@modules/platform/appBuild/appRegistry';
 import { StoreReleaseIssueModel } from '@modules/platform/appBuild/storeRelease.model';
 import { IosSigningModel } from '@modules/platform/appBuild/iosSigning.model';
 import { recordMobileAudit } from './mobileApp.audit';
@@ -31,7 +31,7 @@ export interface OwnershipReport {
   provable_builds: number;
   /** Builds with no app that cannot be shown to be anyone's, or that another app's identifier is on. */
   ambiguous_builds: number;
-  /** Builds that name an app but carry the other app's identifier. */
+  /** Builds that name an app but carry another app's identifier. */
   mismatched_builds: number;
   unowned_issues: number;
   unowned_signing: number;
@@ -39,14 +39,15 @@ export interface OwnershipReport {
   needs_review: OwnershipRecord[];
 }
 
-interface Identifiers {
-  DUNCIT: string;
-  CRM: string;
-}
+type Identifiers = Record<AppBuildApp, string>;
 
 async function identifiersOf(platform: AppBuildPlatform): Promise<Identifiers> {
-  const [member, crm] = await Promise.all([configuredIdentifier('DUNCIT', platform), configuredIdentifier('CRM', platform)]);
-  return { DUNCIT: member, CRM: crm };
+  const [DUNCIT, CRM, VENUE] = await Promise.all([
+    configuredIdentifier('DUNCIT', platform),
+    configuredIdentifier('CRM', platform),
+    configuredIdentifier('VENUE', platform),
+  ]);
+  return { DUNCIT, CRM, VENUE };
 }
 
 /** The builds of one platform that can be shown to be the member app's. Nothing, while its identifier is not set. */
@@ -65,8 +66,7 @@ const ambiguousFilter = (platform: AppBuildPlatform, ids: Identifiers) => ({
 const mismatchFilter = (platform: AppBuildPlatform, ids: Identifiers) => ({
   platform,
   $or: [
-    ...(ids.CRM ? [{ app: 'DUNCIT', bundle_id: ids.CRM }] : []),
-    ...(ids.DUNCIT ? [{ app: 'CRM', bundle_id: ids.DUNCIT }] : []),
+    ...MOBILE_APP_IDS.flatMap((app) => otherApps(app).flatMap((other) => (ids[other] ? [{ app, bundle_id: ids[other] }] : []))),
     // Keeps the list non-empty, which $or requires, and matches nothing.
     { _id: { $in: [] } },
   ],

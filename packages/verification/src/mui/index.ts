@@ -13,6 +13,7 @@ export { default as EmailCard } from './EmailCard';
 export { default as DocumentNumberCard } from './DocumentNumberCard';
 export { default as BankAccountCard } from './BankAccountCard';
 export { default as AadhaarOtpCard } from './AadhaarOtpCard';
+export { default as ContactNumberCard } from './ContactNumberCard';
 export {
   MY_VERIFICATIONS,
   REFRESH_BANK_VERIFICATION,
@@ -24,5 +25,7 @@ export {
   SUBMIT_VERIFICATION,
   VERIFICATION_OPTIONS,
   VERIFY_AADHAAR_OTP,
+  CONFIRM_NUMBER_VERIFICATION_OTP,
+  REQUEST_NUMBER_VERIFICATION_OTP,
 } from './queries';
 export { fallbackT, useTranslation, VERIFICATION_FALLBACK_FLAT, type Translate } from './i18n';

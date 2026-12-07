@@ -4,6 +4,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { ticketNo } from '@microservices/chat/support/unifiedTickets.service';
 import { isEmailAddress } from '@utils/email';
 import { TicketModel, type TicketCategory } from './ticket.model';
+import { announceTicket } from './ticket.slack';
 
 /**
  * Turn a message from the pet store's Contact page into a support ticket.
@@ -75,5 +76,6 @@ export async function ticketFromStore(userId: string | null, input: StoreTicketI
       },
     ],
   });
+  announceTicket(ticket, { phone });
   return { ticket_no: ticketNo('ST', ticket._id as Types.ObjectId) };
 }

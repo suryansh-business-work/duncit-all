@@ -4,11 +4,13 @@ import { userService } from '@modules/access/user/user.service';
 import { assertPoliciesAccepted } from '@modules/content/policyAcceptance/policyAcceptance.service';
 import { assertSignupAge } from '@utils/age';
 import { validate } from '@utils/validate';
+import { earnMeetingContact } from './earnMeeting.contact';
 import { earnMeetingOtp } from './earnMeeting.otp';
 import { bookEarnMeetingSchema, splitName, type BookEarnMeetingInput } from './earnMeeting.validator';
 import { meetingService, type GuestSurvey, type MeetingRequestInput } from './meeting.service';
 import { surveyService } from './survey.service';
 import type { SurveyKind } from './survey.model';
+import type { MeetingSource } from './meeting.model';
 
 /**
  * The Earn with Duncit website's meeting booking: one public mutation that
@@ -126,17 +128,23 @@ async function createAccount(values: BookEarnMeetingInput, email: string): Promi
 }
 
 /** The account's booking: its survey answers first (the CRM lead reads them), then the meeting. */
-async function bookForAccount(userId: string, kind: SurveyKind, request: MeetingRequestInput, survey: CheckedSurvey | null) {
+async function bookForAccount(userId: string, kind: SurveyKind, request: MeetingRequestInput, survey: CheckedSurvey | null, source: MeetingSource) {
   if (survey) await surveyService.submit(userId, survey.id, survey.answers);
-  return meetingService.request(userId, kind, request, { source: 'WEBSITE' });
+  return meetingService.request(userId, kind, request, { source });
 }
 
 export const earnMeetingService = {
-  async book(input: unknown): Promise<{ meeting: Awaited<ReturnType<typeof meetingService.request>>; booked_as: BookedAs }> {
+  async book(
+    input: unknown,
+    opts: { source?: MeetingSource } = {}
+  ): Promise<{ meeting: Awaited<ReturnType<typeof meetingService.request>>; booked_as: BookedAs }> {
+    const source = opts.source ?? 'WEBSITE';
     const values = await validate(bookEarnMeetingSchema, input);
     const kind = values.kind as SurveyKind;
     const proof = await earnMeetingOtp.redeem(values.email_token);
     const email = proof.email;
+    // The Details step asked this live; asked again here because it is only a hint there.
+    await earnMeetingContact.assertBookable({ kind, email, phone_extension: values.phone_extension, phone_number: values.phone_number });
     const survey = await checkedSurvey(kind, values);
     const request: MeetingRequestInput = {
       requested_at: await assertOfferedSlot(kind, values.requested_at),
@@ -153,7 +161,7 @@ export const earnMeetingService = {
       const userId = String(account._id);
       await meetingService.assertCanRequest({ userId }, kind, request.requested_at, request.contact_phone);
       await earnMeetingOtp.spend(proof);
-      return { meeting: await bookForAccount(userId, kind, request, survey), booked_as: 'ACCOUNT' };
+      return { meeting: await bookForAccount(userId, kind, request, survey, source), booked_as: 'ACCOUNT' };
     }
 
     await meetingService.assertCanRequest({ guestEmail: email }, kind, request.requested_at, request.contact_phone);
@@ -162,11 +170,11 @@ export const earnMeetingService = {
       // taken, policies unticked) leaves the visitor's code usable.
       const userId = await createAccount(values, email);
       await earnMeetingOtp.spend(proof);
-      return { meeting: await bookForAccount(userId, kind, request, survey), booked_as: 'NEW_ACCOUNT' };
+      return { meeting: await bookForAccount(userId, kind, request, survey, source), booked_as: 'NEW_ACCOUNT' };
     }
 
     await earnMeetingOtp.spend(proof);
     const guest = { name: values.name, email, phone_extension: values.phone_extension, phone_number: values.phone_number };
-    return { meeting: await meetingService.requestAsGuest(guest, kind, request, survey?.guest ?? null), booked_as: 'GUEST' };
+    return { meeting: await meetingService.requestAsGuest(guest, kind, request, survey?.guest ?? null, { source }), booked_as: 'GUEST' };
   },
 };

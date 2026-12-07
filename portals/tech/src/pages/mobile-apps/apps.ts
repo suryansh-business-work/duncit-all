@@ -3,7 +3,7 @@ import type { AppBuildApp, AppBuildPlatform } from '../app-builds/queries';
 /** Where the Mobile Applications workspace lives, and how its addresses are built. */
 export const MOBILE_APPS_PATH = '/mobile-apps';
 
-export type AppSlug = 'duncit' | 'duncit-crm';
+export type AppSlug = 'duncit' | 'duncit-crm' | 'venue-studio';
 export type AppTab = 'overview' | 'android' | 'ios' | 'settings';
 export type PlatformSection = 'builds' | 'testing' | 'testflight' | 'releases' | 'store-listing';
 export type SettingsSection =
@@ -15,8 +15,8 @@ export type SettingsSection =
   | 'notifications'
   | 'audit';
 
-export const APP_OF_SLUG: Record<AppSlug, AppBuildApp> = { duncit: 'DUNCIT', 'duncit-crm': 'CRM' };
-export const SLUG_OF_APP: Record<AppBuildApp, AppSlug> = { DUNCIT: 'duncit', CRM: 'duncit-crm' };
+export const APP_OF_SLUG: Record<AppSlug, AppBuildApp> = { duncit: 'DUNCIT', 'duncit-crm': 'CRM', 'venue-studio': 'VENUE' };
+export const SLUG_OF_APP: Record<AppBuildApp, AppSlug> = { DUNCIT: 'duncit', CRM: 'duncit-crm', VENUE: 'venue-studio' };
 
 export const APP_TABS: readonly AppTab[] = ['overview', 'android', 'ios', 'settings'];
 

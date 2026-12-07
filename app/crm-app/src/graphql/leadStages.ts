@@ -27,3 +27,22 @@ export const CrmAppSuggestLeadStagesDocument = gql(`
     }
   }
 `);
+
+/** One lead's status and the stages it may move to: forward only (the post-call screen's chips). */
+export const CrmAppLeadStatusDocument = gql(`
+  query CrmAppLeadStatus($entity_type: CrmEntityType!, $id: ID!) {
+    crmLeadStatus(entity_type: $entity_type, id: $id) {
+      lead_status
+      stages { name outcome allowed }
+    }
+  }
+`);
+
+/** Moves one lead to a later stage; only its status changes. */
+export const CrmAppSetLeadStatusDocument = gql(`
+  mutation CrmAppSetLeadStatus($entity_type: CrmEntityType!, $id: ID!, $lead_status: String!) {
+    setCrmLeadStatus(entity_type: $entity_type, id: $id, lead_status: $lead_status) {
+      lead_status
+    }
+  }
+`);

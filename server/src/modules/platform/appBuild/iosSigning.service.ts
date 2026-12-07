@@ -5,7 +5,7 @@ import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { applePrivateKeyPem } from '@modules/access/auth/auth.apple';
 import { AppBuildModel } from './appBuild.model';
 import type { AppBuildApp } from './appBuild.model';
-import { appFilter } from './appBuild.apps';
+import { appFilter, appOf } from './appBuild.apps';
 import { configuredIdentifier, MOBILE_APPS } from './appRegistry';
 import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
 import { IosSigningModel, type IIosSigning } from './iosSigning.model';
@@ -189,7 +189,7 @@ export async function iosSigningFile(id: string, kind: IosSigningFileKind, by: s
   if (!doc) throw badInput('Those signing files no longer exist.');
   logs.server.warn('appBuild', 'iosSigningDownload', { by, kind, certificate_serial: doc.certificate_serial });
   await recordMobileAudit({
-    app: doc.app === 'CRM' ? 'CRM' : 'DUNCIT',
+    app: appOf(doc.app),
     platform: 'IOS',
     action: 'SIGNING_DOWNLOADED',
     summary: `${kind} · certificate ${doc.certificate_serial}`,

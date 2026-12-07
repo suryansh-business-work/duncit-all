@@ -1,7 +1,7 @@
 import { openaiChat } from '@services/openai/openai.client';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { logs } from '@observability/log';
-import { directReel, type DirectorInput } from '../../reel.director';
+import { directReel, resetFrameCache, type DirectorInput } from '../../reel.director';
 import { driveThumbnail } from '../../reel.drive';
 import type { ReelAsset, ReelMessage } from '../../reel.model';
 import { emptySpec } from '../../reel.edit';
@@ -65,6 +65,7 @@ const promptVariables = () => mockPrompt.mock.calls.find(([key]) => key === 'ree
 const pictures = () => mockChat.mock.calls[0][0].messages[1].content.slice(1);
 
 beforeEach(() => {
+  resetFrameCache();
   mockPrompt.mockImplementation(async (key: string) => ({ content: `prompt:${key}`, model: '' }));
   mockChat.mockResolvedValue({ ok: true, content: '{}' });
 });
@@ -126,6 +127,17 @@ describe('directReel — what the model is sent', () => {
         ],
       })
     );
+  });
+
+  it("sends the model and effort picked in the chat over the prompt's own", async () => {
+    mockPrompt.mockImplementation(async (key: string) => ({ content: `prompt:${key}`, model: 'gpt-5.5' }));
+    await directReel(input({ model: 'claude-opus-5-5', effort: 'high' }));
+    expect(mockChat.mock.calls[0][0]).toEqual(expect.objectContaining({ model: 'claude-opus-5-5', effort: 'high' }));
+  });
+
+  it('sends no effort when none was picked, so the model keeps its own', async () => {
+    await directReel(input({ model: 'claude-opus-5-5', effort: '' }));
+    expect(mockChat.mock.calls[0][0]).not.toHaveProperty('effort');
   });
 
   it('leaves the model to the default when the prompt names none', async () => {
@@ -234,5 +246,64 @@ describe('directReel — the pictures', () => {
     );
     await directReel(input({ assets }));
     expect(pictures().filter((part: { type: string }) => part.type === 'image_url')).toHaveLength(16);
+  });
+});
+
+describe('directReel — remembered frames', () => {
+  const frameResponse = () => new Response(Buffer.from('png'), { headers: { 'content-type': 'image/png' } });
+  const frameUrl = `data:image/png;base64,${Buffer.from('png').toString('base64')}`;
+  let now = 0;
+  beforeEach(() => {
+    now = Date.parse('2026-12-07T10:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    mockThumbnail.mockReset();
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it("reads a clip's frame from Drive once, then from memory on the next turn", async () => {
+    mockThumbnail.mockImplementation(async () => frameResponse());
+    await directReel(input({ assets: [asset({})] }));
+    await directReel(input({ assets: [asset({})] }));
+    expect(mockThumbnail).toHaveBeenCalledTimes(1);
+    expect(mockChat.mock.calls[1][0].messages[1].content[2].image_url.url).toBe(frameUrl);
+  });
+
+  it('reads the frame again once half an hour has gone by', async () => {
+    mockThumbnail.mockImplementation(async () => frameResponse());
+    await directReel(input({ assets: [asset({})] }));
+    now += 29 * 60_000;
+    await directReel(input({ assets: [asset({})] }));
+    expect(mockThumbnail).toHaveBeenCalledTimes(1);
+    now += 2 * 60_000;
+    await directReel(input({ assets: [asset({})] }));
+    expect(mockThumbnail).toHaveBeenCalledTimes(2);
+  });
+
+  it('remembers a frame Drive could not give for five minutes only', async () => {
+    mockThumbnail.mockResolvedValueOnce(null).mockImplementation(async () => frameResponse());
+    await directReel(input({ assets: [asset({})] }));
+    now += 4 * 60_000;
+    await directReel(input({ assets: [asset({})] }));
+    expect(mockThumbnail).toHaveBeenCalledTimes(1);
+    expect(mockChat.mock.calls[1][0].messages[1].content).toHaveLength(1);
+    now += 2 * 60_000;
+    await directReel(input({ assets: [asset({})] }));
+    expect(mockThumbnail).toHaveBeenCalledTimes(2);
+    expect(mockChat.mock.calls[2][0].messages[1].content[2].image_url.url).toBe(frameUrl);
+  });
+
+  it('forgets the oldest frame once two hundred are remembered', async () => {
+    mockThumbnail.mockImplementation(async () => frameResponse());
+    for (let start = 0; start < 201; start += 16) {
+      const assets = Array.from({ length: Math.min(16, 201 - start) }, (_item, index) =>
+        asset({ id: `c${start + index}`, drive_file_id: `drive-${start + index}` })
+      );
+      await directReel(input({ assets }));
+    }
+    expect(mockThumbnail).toHaveBeenCalledTimes(201);
+    await directReel(input({ assets: [asset({ id: 'c1', drive_file_id: 'drive-1' })] }));
+    expect(mockThumbnail).toHaveBeenCalledTimes(201);
+    await directReel(input({ assets: [asset({ id: 'c0', drive_file_id: 'drive-0' })] }));
+    expect(mockThumbnail).toHaveBeenCalledTimes(202);
   });
 });

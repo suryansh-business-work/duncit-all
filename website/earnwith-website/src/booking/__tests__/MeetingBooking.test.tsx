@@ -2,11 +2,9 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fill } from '../copy';
+import { fill, type MeetingKind, groupSlotsByDay } from '@duncit/earn-meeting';
 import MeetingBooking from '../MeetingBooking';
-import type { MeetingKind } from '../operations';
-import { groupSlotsByDay } from '../slots';
-import { CAPTCHA, captchaCopy, copy, mockApi, ok, POLICIES, refused, SLOTS, SUPERS, SURVEY, URL } from './fixtures';
+import { CAPTCHA, CONTACT_FREE, captchaCopy, copy, mockApi, ok, POLICIES, refused, SLOTS, SUPERS, SURVEY, URL } from '@duncit/earn-meeting/testing';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -17,6 +15,7 @@ type User = ReturnType<typeof userEvent.setup>;
 function api(overrides: Record<string, () => ReturnType<typeof ok>> = {}) {
   return mockApi({
     ...CAPTCHA,
+    ...CONTACT_FREE,
     EarnRoleCategories: (variables) => ok({ categories: variables.level === 'SUPER' ? SUPERS : [] }),
     EarnRoleSurvey: () => ok({ activeSurveyFor: null }),
     EarnRoleSlots: () => ok({ meetingSlots: SLOTS }),
@@ -53,12 +52,16 @@ async function fillDetails(user: User, account = false) {
   await user.type(screen.getByLabelText(copy.phoneLabel), '9876543210');
   if (account) {
     await user.click(screen.getByRole('switch', { name: copy.accountSwitch }));
-    await screen.findAllByRole('link', { name: /Terms|Privacy/ });
-    const [ageBox, ...policyBoxes] = screen.getAllByRole('checkbox');
-    await user.click(ageBox);
-    await user.click(policyBoxes[0]);
-    await user.click(policyBoxes[1]);
+    await user.click(screen.getByRole('checkbox', { name: copy.ageLabel }));
+    // Every policy is read in the drawer and accepted in one go.
+    await user.click(await screen.findByRole('button', { name: copy.policyAcceptAll }));
+    const acceptAll = within(await screen.findByRole('dialog', { name: copy.policyDrawerAllTitle })).getByRole('button', { name: copy.policyAcceptAllClose });
+    await waitFor(() => expect(acceptAll).toBeEnabled());
+    await user.click(acceptAll);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   }
+  // Continue waits for the live email/number check.
+  await waitFor(() => expect(screen.getByRole('button', { name: copy.detailsSubmit })).toBeEnabled());
   await user.click(screen.getByRole('button', { name: copy.detailsSubmit }));
 }
 
@@ -123,6 +126,7 @@ describe('MeetingBooking', () => {
     // Changing their mind about the account keeps the email proof and books at once.
     expect(await screen.findByLabelText(copy.nameLabel)).toHaveValue('Asha Rao');
     await user.click(screen.getByRole('switch', { name: copy.accountSwitch }));
+    await waitFor(() => expect(screen.getByRole('button', { name: copy.detailsSubmit })).toBeEnabled());
     await user.click(screen.getByRole('button', { name: copy.detailsSubmit }));
     expect(await screen.findByRole('heading', { name: copy.doneHeading })).toBeInTheDocument();
     expect(bookedInput(calls)).toMatchObject({ create_account: false, email_token: 'email-proof', whatsapp_token: null });

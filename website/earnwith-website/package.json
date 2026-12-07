@@ -18,6 +18,7 @@
     "@astrojs/react": "^7.1.9",
     "@duncit/brand": "workspace:*",
     "@duncit/captcha": "workspace:*",
+    "@duncit/earn-meeting": "workspace:*",
     "@duncit/i18n": "workspace:*",
     "@duncit/logs": "workspace:*",
     "@duncit/regex": "workspace:*",

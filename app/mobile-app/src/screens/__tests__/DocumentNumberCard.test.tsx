@@ -146,8 +146,10 @@ describe('DocumentNumberCard', () => {
     expect(screen.getByTestId('verification-aadhaar-submit')).toHaveTextContent('Submitting…');
   });
 
-  it('shows only the last four once approved, with no form', () => {
+  it('shows only the last four once approved, with no form', async () => {
     setup(row('AADHAAR', { status: 'APPROVED', aadhaar_last4: '5246' }));
+    // A verified type starts closed: the person opens it to read it.
+    await press('verification-AADHAAR-toggle');
     expect(screen.getByTestId('verification-aadhaar-on-file')).toHaveTextContent(
       'Aadhaar on file: XXXX XXXX 5246',
     );
@@ -169,7 +171,7 @@ describe('DocumentNumberCard', () => {
     expect(screen.getByTestId('field-value')).toBeOnTheScreen();
   });
 
-  it('says the vendor matched the official record, with the name it holds', () => {
+  it('says the vendor matched the official record, with the name it holds', async () => {
     setup(
       row('PAN', {
         status: 'APPROVED',
@@ -177,6 +179,7 @@ describe('DocumentNumberCard', () => {
         vendor_check: { state: 'MATCHED', registered_name: 'ASHA RAO' },
       }),
     );
+    await press('verification-PAN-toggle');
     expect(screen.getByTestId('verification-PAN-vendor-note')).toHaveTextContent(
       'Verified with the official record.',
     );

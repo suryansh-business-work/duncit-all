@@ -13,6 +13,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ReelSlider from '@duncit/brand/ReelSlider.astro';
 import PodRail from '@duncit/brand/PodRail.astro';
 import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
+import OnboardingMeeting from '@duncit/brand/OnboardingMeeting.astro';
 import { getSiteTranslator } from '@duncit/brand/site-i18n';
 import { siteContent, siteUrls } from '../config/site-config';
 
@@ -36,6 +37,8 @@ const { t } = await getSiteTranslator(siteConfig.graphqlUrl);
     <ExperienceSlot name="INLINE_SECONDARY" />
     <EarningsShots />
     <DownloadApps />
+    <!-- Set an onboarding meeting: one card per role, each opening that role page's booking. -->
+    <OnboardingMeeting t={t} />
     <CtaBand />
   </main>
   <SiteFooter />

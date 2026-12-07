@@ -67,6 +67,7 @@ describe('the sidebar', () => {
       ['Overview', '/mobile-apps', undefined],
       ['Duncit', '/mobile-apps/duncit', 'Public application'],
       ['Duncit CRM', '/mobile-apps/duncit-crm', 'Organization only'],
+      ['Venue Studio', '/mobile-apps/venue-studio', 'Public application'],
     ]);
   });
 });

@@ -720,4 +720,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.mediaLibrary.addTitle": ["Add an image"],
   "marketing.mediaLibrary.editTitle": ["Change the image"],
   "marketing.mediaLibrary.imageRequired": ["Upload an image or paste a link to one."],
+  // Venue Studio by Duncit became the third mobile application.
+  "techMobile.subtitle": [
+    "Two independent applications. Each has its own builds, credentials, testing, releases and distribution.",
+  ],
 };

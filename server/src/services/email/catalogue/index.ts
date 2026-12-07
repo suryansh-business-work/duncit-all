@@ -25,6 +25,7 @@ import { RENTAL_EMAILS } from './catalogue.rentals';
 import { GIFT_CARD_ORDER_EMAILS } from './catalogue.giftCardOrders';
 import { COMMISSION_OFFER_EMAILS } from './catalogue.commissionOffers';
 import { AI_LIMIT_EMAILS } from './catalogue.aiLimits';
+import { SURVEY_EMAILS } from './catalogue.surveys';
 
 export * from './catalogue.types';
 export * from './mjml';
@@ -69,6 +70,7 @@ export const EMAIL_CATALOGUE: readonly EmailDef[] = [
   ...GIFT_CARD_ORDER_EMAILS,
   ...COMMISSION_OFFER_EMAILS,
   ...AI_LIMIT_EMAILS,
+  ...SURVEY_EMAILS,
   ...EXISTING_EMAILS,
 ];
 

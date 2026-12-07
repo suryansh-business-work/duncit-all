@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { logs } from '@observability/log';
 import { isTrustedMediaUrl } from '@utils/url';
 import type { SocialPlatform } from '@modules/crm/marketing/social/social.types';
+import { chatModelService } from '@modules/ai/chatModels/chatModels.service';
 import { directReel, type DirectorTurn } from './reel.director';
 import { driveAccountEmail, driveFile, driveIdentity, driveFolder, parseDriveFolderId, type DriveEntry } from './reel.drive';
 import { reelMediaLinks } from './reel.media';
@@ -35,6 +36,9 @@ export interface ReelMessageInput {
   project_id: string;
   text: string;
   uploads?: ReelUploadInput[] | null;
+  /** The model picked in the chat; the director prompt's own when empty. */
+  model?: string | null;
+  effort?: string | null;
 }
 
 /* --------------------------------- helpers ------------------------------- */
@@ -233,6 +237,8 @@ export const reelService = {
     if (uploads.length > MAX_UPLOADS_PER_MESSAGE) {
       throw badInput(`Attach at most ${MAX_UPLOADS_PER_MESSAGE} pictures to one message.`);
     }
+    // Checked before anything is stored: a refused pick leaves no unanswered request behind.
+    const pick = await chatModelService.checked({ model: input.model, effort: input.effort });
     const doc = await load(input.project_id);
     assertRoom(doc, uploads.length);
 
@@ -258,6 +264,8 @@ export const reelService = {
       history,
       request: text,
       userId: actor.id,
+      model: pick.model,
+      effort: pick.effort,
     }).catch((error: unknown): DirectorTurn => {
       // The request is already stored, so a throw here must still leave a reply
       // beside it — otherwise the transcript shows a question nobody answered.

@@ -3,7 +3,9 @@ import { defineConfig } from 'vitest/config';
 // Astro `.astro` files are declarative markup (globally coverage-excluded).
 // The only unit-testable logic on this site is the build-time data layer under
 // src/lib (GraphQL fetchers + fallback/grouping mappers), so coverage is scoped
-// to that; pages, markup and static config are excluded.
+// to that, plus the site's address config (src/config) and the survey page's
+// browser scripts (src/scripts/survey, tested under jsdom per file); pages, markup
+// and static config are excluded.
 export default defineConfig({
   test: {
     environment: 'node',
@@ -16,8 +18,8 @@ export default defineConfig({
       reportOnFailure: true,
       reporter: ['text-summary', 'lcov'],
       reportsDirectory: './coverage',
-      include: ['src/lib/**', 'src/utils/**'],
-      exclude: ['src/pages/**', '**/*.astro', '**/*.config.*', 'src/env.d.ts'],
+      include: ['src/lib/**', 'src/utils/**', 'src/config/**', 'src/scripts/survey/**'],
+      exclude: ['src/pages/**', '**/*.astro', '**/*.config.*', 'src/env.d.ts', '**/__tests__/**'],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
     },
   },

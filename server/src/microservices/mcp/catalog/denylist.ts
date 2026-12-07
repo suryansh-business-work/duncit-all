@@ -49,8 +49,21 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // Spends the code the visitor's own mailbox received; staff work the meeting
   // it books with the onboarding_* meeting tools.
   ['bookEarnMeeting', 'sent by a visitor who books a meeting on the Earn with Duncit website'],
+  ['earnMeetingContactCheck', 'asked by the Earn with Duncit website as a visitor types; staff read a person’s meetings with the onboarding_* tools'],
+  // A duncit.com survey visitor's own steps, held by the response's secret token;
+  // staff read surveys, responses and insights with the onboarding_* survey tools.
+  ['publicExternalSurvey', 'read by the duncit.com survey page; agents read externalSurvey'],
+  ['recordExternalSurveyView', 'counted by the duncit.com survey page as a visitor opens it'],
+  ['startExternalSurvey', 'sent by a visitor who starts a survey on duncit.com'],
+  ['saveExternalSurveyProgress', 'sent by a visitor’s browser as they answer a survey on duncit.com'],
+  ['submitExternalSurvey', 'sent by a visitor who finishes a survey on duncit.com'],
+  ['resendExternalSurveyCode', 'asked by a survey visitor for a new code to their own mailbox'],
+  ['verifyExternalSurveyEmail', 'spends the code the survey visitor’s own mailbox received'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],
+  // A partner's Onboarding API key is shown once to the person who mints it; it must never land in an AI's context.
+  ['createOnboardingApiClient', 'returns a new API key once: a person creates it in Onboarding › Settings › APIs & Integrations'],
+  ['rotateOnboardingApiKey', 'returns a new API key once: a person rotates it in Onboarding › Settings › APIs & Integrations'],
   ['createRecordingUpload', 'a browser upload of the Studio; an AI client sends files with uploads_upload_file'],
   ['staffCallIceServers', 'returns TURN relay credentials'],
   ['downloadIosSigningFile', 'returns an iOS signing certificate'],
@@ -58,6 +71,7 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // password and the App Store Connect key. CI fetches them; nobody else may.
   ['iosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   ['crmIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
+  ['appIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   // App builds: a build row is what a runner produced, and its artifact is what a
   // release sends. An agent that could write either could pass any file off as
   // a checked build of an application.

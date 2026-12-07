@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 import {
+  DICTATION_KEYS,
   endAskDuncitDictation,
   startAskDuncitDictation,
   type AskDuncitAttachmentView,
@@ -42,7 +43,9 @@ export function AskComposer(props: Readonly<Props>) {
   const [error, setError] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
   const files = useAskAttachments(maxAttachments, setError);
-  const speaking = dictation.phase !== 'IDLE';
+  const speaking = dictation.phase === 'LISTENING';
+  /** The words are still being read: the box is free, only the mic waits. */
+  const reading = dictation.phase === 'READING';
   const busy = sending || files.uploading || speaking;
   const tooLong = text.length > maxChars;
   const hasContent = Boolean(text.trim()) || files.items.length > 0;
@@ -89,6 +92,17 @@ export function AskComposer(props: Readonly<Props>) {
       gap={8}
       testID="ask-duncit-composer"
     >
+      {reading ? (
+        <Text
+          testID="ask-duncit-reading"
+          fontSize={12}
+          color="$muted"
+          role="status"
+          aria-live="polite"
+        >
+          {t(DICTATION_KEYS.reading)}
+        </Text>
+      ) : null}
       {error ? (
         <Text fontSize={12} color="$danger" role="alert" onPress={() => setError(null)}>
           {error}
@@ -105,12 +119,7 @@ export function AskComposer(props: Readonly<Props>) {
         backgroundColor="$surface"
       >
         {speaking ? (
-          <AskDictationBar
-            levels={dictation.levels}
-            reading={dictation.phase === 'READING'}
-            heard={dictation.heard}
-            onEnd={endMic}
-          />
+          <AskDictationBar levels={dictation.levels} heard={dictation.heard} onEnd={endMic} />
         ) : (
           <>
             {maxAttachments > 0 && (
@@ -131,6 +140,7 @@ export function AskComposer(props: Readonly<Props>) {
                 mode={dictation.mode}
                 onModeChange={dictation.setMode}
                 liveSupported={dictation.liveSupported}
+                busy={reading}
                 onStart={() => {
                   startMic().catch(() => undefined);
                 }}

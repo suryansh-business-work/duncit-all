@@ -10,6 +10,7 @@ import {
   type BrandAnalytics,
 } from '@duncit/shell';
 import { defineDemo, defineDemos } from '../types';
+import { askBotPanelDemo } from './shell/AskBotPanelDemo';
 import { floatingWindowDemo } from './shell/FloatingWindowDemo';
 import { modelNoticeDemo } from './shell/ModelNoticeDemo';
 import { SCROLL_UP_HISTORY_MOCK, ScrollUpHistoryDemo, type ScrollUpHistoryMock } from './shell/ScrollUpHistoryDemo';
@@ -192,6 +193,7 @@ export default defineDemos('shell', [
     mock: SCROLL_UP_HISTORY_MOCK,
     render: (mock) => <ScrollUpHistoryDemo {...mock} />,
   }),
+  askBotPanelDemo,
   floatingWindowDemo,
   modelNoticeDemo,
   screenControlsDemo,

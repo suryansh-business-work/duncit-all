@@ -160,3 +160,16 @@ export const testFlightPage = (over: Partial<TestFlightPage> = {}): TestFlightPa
   ],
   ...over,
 });
+
+/** The venue owners' public application: iPhone only, released like the member app. */
+export const venueApp = (over: Partial<MobileApp> = {}): MobileApp => ({
+  app: 'VENUE',
+  name: 'Venue Studio by Duncit',
+  audience: 'PUBLIC',
+  slug: 'venue-studio',
+  staged_rollout: true,
+  supports_tablet: false,
+  android: mobilePlatform({ identifier: 'test.example.venue' }),
+  ios: mobilePlatform({ platform: 'IOS', identifier: 'test.example.venue', release_targets: ['TESTFLIGHT', 'APP_REVIEW'] }),
+  ...over,
+});

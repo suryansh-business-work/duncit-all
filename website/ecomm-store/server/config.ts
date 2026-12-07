@@ -1,5 +1,6 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { environmentUrl, productDomain } from '@duncit/utils';
 
 /** Everything the HTML server reads from its environment, with production defaults. */
 const envOr = (name: string, fallback: string): string => {
@@ -18,7 +19,17 @@ const withoutTrailingSlashes = (url: string): string => {
   return url.slice(0, end);
 };
 
-export const SITE_URL = withoutTrailingSlashes(envOr('SITE_URL', 'https://ecomm.duncit.com'));
+/** This environment's store address when neither the Tech portal nor SITE_URL names one. */
+const defaultSiteUrl = (): string =>
+  environmentUrl({ graphqlUrl: GRAPHQL_URL, isDevelopment: GRAPHQL_URL.includes('://localhost'), dev: 'http://localhost:2039', prod: 'https://ecomm.duncit.com' });
+
+/**
+ * The store's own public address, for canonicals, JSON-LD, the sitemap and
+ * robots.txt: Tech → Environment → Product Domains (ecomm_url, refreshed by
+ * startProductDomainsRefresh), else the SITE_URL env, else this environment's
+ * default. Read per request, so a changed domain lands without a restart.
+ */
+export const siteUrl = (): string => productDomain('ecomm_url', withoutTrailingSlashes(envOr('SITE_URL', defaultSiteUrl())));
 
 /** The built SPA sits beside this bundle: dist-server/main.mjs, so ../dist. */
 export const DIST_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');

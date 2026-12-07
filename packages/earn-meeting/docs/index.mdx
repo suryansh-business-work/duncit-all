@@ -1,0 +1,129 @@
+---
+name: '@duncit/earn-meeting'
+summary: 'The Earn with Duncit onboarding-meeting booking, minus the UI: the GraphQL operations, the step machine, the details schema, slot and category rules, policy-reading rules and the React hooks that drive them. The earnwith website renders it in Tailwind, the onboarding portal in MUI.'
+category: 'domain'
+zeroDeps: false
+frameworkFree: false
+coverageGate: true
+consumers:
+  - 'website/earnwith-website'
+  - 'portals/onboarding'
+exports:
+  - 'bookingCopy'
+  - 'fill'
+  - 'gqlRequest'
+  - 'BookingApiError'
+  - 'errorText'
+  - 'errorsOf'
+  - 'initialFlow'
+  - 'progressSteps'
+  - 'progressIndex'
+  - 'previousStep'
+  - 'bookingInput'
+  - 'usesCategory'
+  - 'needsWhatsApp'
+  - 'EMPTY_SCOPE'
+  - 'EMPTY_DETAILS'
+  - 'detailsSchema'
+  - 'sortCategories'
+  - 'missingScope'
+  - 'pickScope'
+  - 'groupSlotsByDay'
+  - 'isSlotFree'
+  - 'visibleDay'
+  - 'describeSlot'
+  - 'policiesInView'
+  - 'isReadToEnd'
+  - 'activeSectionId'
+  - 'acceptPolicies'
+  - 'denyPolicies'
+  - 'progressLabel'
+  - 'progressPosition'
+  - 'doneSummary'
+  - 'verifyEmailCode'
+  - 'requestWhatsAppCode'
+  - 'verifyWhatsAppCode'
+  - 'useBookingFlow'
+  - 'useGqlQuery'
+  - 'useContactCheck'
+  - 'usePolicyReader'
+  - 'useFocusOnMount'
+  - 'useCategoryPicker'
+  - 'useSurveySections'
+  - 'useSlotPicker'
+  - 'usePolicyConsent'
+  - 'useWhatsAppProof'
+  - 'bookingView'
+  - 'renderBookingStep'
+  - 'WhatsAppProof'
+---
+
+## Why this exists
+
+The onboarding-meeting booking (category → survey → slot → details → email code → WhatsApp
+code → booked) first lived inside the earnwith website. The onboarding portal then needed the
+same booking on a no-sign-in link, `/external/meeting-schedule/<club-admin|venue|host|brand|freelancer>`.
+A second copy would have drifted on the first change, so everything that is not markup moved
+here. Both surfaces send the same GraphQL operations, run the same Zod rules and use the same
+`earnRoles.booking.*` copy, so the survey, emails and account creation behave identically.
+
+## Where each piece lives
+
+| Import | Contains | Used by |
+| --- | --- | --- |
+| `@duncit/earn-meeting` | Operations, types, step machine, `detailsSchema`, slot/category/policy rules, `bookingCopy`, progress/confirmation helpers (`progressPosition`, `doneSummary`), code checks (`verifyEmailCode`, `requestWhatsAppCode`, `verifyWhatsAppCode`). No React. | everything |
+| `@duncit/earn-meeting/react` | `useBookingFlow`, `useGqlQuery`, `useContactCheck`, `usePolicyReader`, the headless step hooks, `bookingView`, `renderBookingStep`, `WhatsAppProof` and the shared view prop types | earnwith (Tailwind), onboarding portal (MUI) |
+| `@duncit/earn-meeting/testing` | Fixtures and `mockApi` for the real operation names (`__tests__/fixtures.ts`, test code, not shipped logic) | both surfaces' tests |
+
+## Worked example
+
+```tsx
+import { bookingCopy, progressSteps, progressIndex } from '@duncit/earn-meeting';
+import { useBookingFlow } from '@duncit/earn-meeting/react';
+
+const copy = bookingCopy(t); // t = the surface's server-first translator
+const flow = useBookingFlow(graphqlUrl, 'VENUE', copy);
+const steps = progressSteps('VENUE', flow.flow);
+// render flow.step with your own toolkit; call flow.onCategory / onSlot / onDetails …
+```
+
+## Headless views
+
+Each surface draws the booking in its own toolkit (Tailwind on earnwith, MUI in the portal),
+but nothing about *what* a screen does is written twice. The package owns the behaviour; a
+surface only supplies markup.
+
+- **Step switch** — `renderBookingStep(step, ctx, views)` decides which step shows and with
+  what props; `views` is the surface's `{ Frame, Category, Survey, Slot, Details, Email, WhatsApp }`.
+- **Around the steps** — `bookingView(kind, flowApi, copy, inlineNoticeSteps)` gives the progress
+  (`steps`, `current`), `back(from)`, the confirmation (`done`), the `notice` (hidden on the steps
+  that show it inline: `['slot']` on earnwith, `['slot', 'details']` in the portal), `busyLabel`
+  and `hasAccountNote`. It is a plain function of `useBookingFlow`'s result, so tests can feed it
+  any flow state.
+- **Step state** — `useCategoryPicker`, `useSurveySections`, `useSlotPicker`, `usePolicyConsent`,
+  `useWhatsAppProof` (or `WhatsAppProof` with `{ Loading, Code }` views) and `useFocusOnMount`
+  for the heading that takes focus when a step opens.
+- **Props** — `StepFrameProps`, `ProgressProps`, `DoneStepProps`, `CategoryStepProps`,
+  `SurveyStepProps`, `SlotStepProps`, `DetailsStepProps`, `EmailStepProps`, `WhatsAppStepProps`,
+  `PolicyConsentProps`, `StepContext`, `BookingStepViews`.
+
+```tsx
+import { renderBookingStep, type BookingStepViews, type StepContext } from '@duncit/earn-meeting/react';
+
+const VIEWS: BookingStepViews = { Frame: StepFrame, Category: CategoryStep, Survey: SurveyStep, Slot: SlotStep, Details: DetailsForm, Email: EmailStep, WhatsApp: WhatsAppStep };
+export const renderStep = (step: Step, ctx: StepContext) => renderBookingStep(step, ctx, VIEWS);
+```
+
+## Policy reading
+
+Signup policies are read in a drawer before they count as accepted. `usePolicyReader(resetKey)`
+gives the drawer's scroll box a ref and reports `readToEnd` (Accept unlocks once the reader
+reaches the bottom, and stays unlocked) and `activeId` (the policy in view, for the side list).
+`acceptPolicies` / `denyPolicies` update the accepted ids without duplicates. Policy HTML is
+trusted Legal-portal content, rendered the same way mWeb's policy dialog renders it.
+
+## Errors
+
+`gqlRequest` throws `BookingApiError` carrying the server's GraphQL errors; `errorText` turns
+any thrown value into the sentence to show, falling back to the copy you pass. `useContactCheck`
+takes a `report` callback so each surface logs through its own `@duncit/logs` channel.

@@ -97,6 +97,8 @@ const APP_CHROME: ReadonlySet<string> = new Set([
  */
 /** The verification trail table both Onboarding and admin mount (@duncit/verification/logs). */
 const VERIFICATION_LOGS = 'packages/verification/src/logs-mui';
+/** The Slack alerts card Support and Finance mount (@duncit/slack/mui). */
+const SLACK_ALERTS = 'packages/slack/src/mui/queries.ts';
 
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   // A user's Chats tab is the CRM console's own section, mounted from its source.
@@ -115,7 +117,8 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src'], atLeast: 150, chrome: APP_CHROME },
   { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
   { connector: 'employee', sources: ['portals/employee/src'], atLeast: 12 },
-  { connector: 'finance', sources: ['portals/finance/src'], atLeast: 50 },
+  // Settings › Slack alerts mounts the card from @duncit/slack/mui.
+  { connector: 'finance', sources: ['portals/finance/src', SLACK_ALERTS], atLeast: 50 },
   { connector: 'gig-jobs', sources: ['portals/gig-jobs/src'], atLeast: 5 },
   { connector: 'hosts', sources: ['portals/hosts/src', `${ENTITY_CONSOLES}/hosts`, STUDIO_FLAGS], atLeast: 5 },
   { connector: 'hr', sources: ['portals/hr/src'], atLeast: 30 },
@@ -133,7 +136,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
   { connector: 'products', sources: ['portals/products/src', STUDIO_FLAGS], atLeast: 35 },
   { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },
-  { connector: 'support', sources: ['portals/support/src'], atLeast: 30 },
+  { connector: 'support', sources: ['portals/support/src', SLACK_ALERTS], atLeast: 30 },
   { connector: 'targets', sources: ['portals/targets/src'], atLeast: 7 },
   { connector: 'tech', sources: ['portals/tech/src', MODEL_PICKERS], atLeast: 70 },
   { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },

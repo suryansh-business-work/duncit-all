@@ -24,6 +24,7 @@ import DeleteUserDialog from './DeleteUserDialog';
 import UserHealthSection from './UserHealthSection';
 import UserVerificationTab from './UserVerificationTab';
 import UserSurveysSection from './UserSurveysSection';
+import UserExternalSurveysSection from './UserExternalSurveysSection';
 import UserCampaignsSection from './UserCampaignsSection';
 import UserWhatsappSection from './UserWhatsappSection';
 import UserChangeLogsSection from './UserChangeLogsSection';
@@ -106,7 +107,7 @@ export default function UserDetailsPage() {
           },
           { value: 'badges', label: t('admin.tabs.badges'), content: <UserBadgesSection userId={userId} /> },
           { value: 'verification', label: t('admin.tabs.verification'), content: <UserVerificationTab userId={userId} /> },
-          { value: 'surveys', label: t('admin.tabs.surveys'), content: <UserSurveysSection userId={userId} /> },
+          { value: 'surveys', label: t('admin.tabs.surveys'), content: <Stack spacing={3}><UserSurveysSection userId={userId} /><UserExternalSurveysSection userId={userId} /></Stack> },
           { value: 'health', label: t('admin.tabs.health'), content: <UserHealthSection userId={userId} /> },
           {
             value: 'activity',

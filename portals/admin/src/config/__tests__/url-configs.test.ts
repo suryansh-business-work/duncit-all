@@ -1,9 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-/** The module reads import.meta.env once at load, so each case imports it afresh. */
-const loadUrlConfigs = async () => {
+/** The module reads import.meta.env once at load, so each case imports it afresh,
+ *  together with the product-domain store that same module graph reads. */
+const load = async (env: { dev: boolean; graphqlUrl?: string }) => {
   vi.resetModules();
-  return (await import('../url-configs')).urlConfigs;
+  vi.stubEnv('DEV', env.dev);
+  vi.stubEnv('VITE_GRAPHQL_URL', env.graphqlUrl ?? '');
+  const { setProductDomains } = await import('@duncit/utils');
+  const { urlConfigs } = await import('../url-configs');
+  return { urlConfigs, setProductDomains };
 };
 
 afterEach(() => {
@@ -12,13 +17,9 @@ afterEach(() => {
 
 describe('urlConfigs', () => {
   it('points a production build at the production server and mWeb', async () => {
-    vi.stubEnv('DEV', false);
-    vi.stubEnv('VITE_GRAPHQL_URL', '');
-    vi.stubEnv('VITE_MWEB_URL', '');
+    const { urlConfigs } = await load({ dev: false });
 
-    const urls = await loadUrlConfigs();
-
-    expect(urls).toEqual({
+    expect({ ...urlConfigs }).toEqual({
       isDevelopment: false,
       graphqlUrl: 'https://server.duncit.com/graphql',
       mwebUrl: 'https://mweb.duncit.com',
@@ -27,13 +28,9 @@ describe('urlConfigs', () => {
   });
 
   it('points local development at localhost', async () => {
-    vi.stubEnv('DEV', true);
-    vi.stubEnv('VITE_GRAPHQL_URL', '');
-    vi.stubEnv('VITE_MWEB_URL', '');
+    const { urlConfigs } = await load({ dev: true });
 
-    const urls = await loadUrlConfigs();
-
-    expect(urls).toEqual({
+    expect({ ...urlConfigs }).toEqual({
       isDevelopment: true,
       graphqlUrl: 'http://localhost:2001/graphql',
       mwebUrl: 'http://localhost:2003',
@@ -41,16 +38,21 @@ describe('urlConfigs', () => {
     });
   });
 
-  it('lets VITE_GRAPHQL_URL / VITE_MWEB_URL override either default', async () => {
-    vi.stubEnv('DEV', false);
-    vi.stubEnv('VITE_GRAPHQL_URL', 'https://staging.server.duncit.com/graphql');
-    vi.stubEnv('VITE_MWEB_URL', 'https://staging.mweb.duncit.com');
+  it('keeps a staging build on staging siblings when nothing is loaded', async () => {
+    const { urlConfigs } = await load({ dev: false, graphqlUrl: 'https://staging.server.duncit.com/graphql' });
 
-    const urls = await loadUrlConfigs();
+    expect(urlConfigs.graphqlUrl).toBe('https://staging.server.duncit.com/graphql');
+    // Neither link may fall back to production.
+    expect(urlConfigs.mwebUrl).toBe('https://staging.mweb.duncit.com');
+    expect(urlConfigs.uploadsUrl).toBe('https://staging.uploads.duncit.com');
+  });
 
-    expect(urls.graphqlUrl).toBe('https://staging.server.duncit.com/graphql');
-    expect(urls.mwebUrl).toBe('https://staging.mweb.duncit.com');
-    // The sibling Uploads console follows the staging API, never production.
-    expect(urls.uploadsUrl).toBe('https://staging.uploads.duncit.com');
+  it('uses the mWeb address the Tech portal answered with, read when the link is built', async () => {
+    const { urlConfigs, setProductDomains } = await load({ dev: false });
+    expect(urlConfigs.mwebUrl).toBe('https://mweb.duncit.com');
+
+    setProductDomains({ mweb_url: 'https://app.duncit.in/' });
+
+    expect(urlConfigs.mwebUrl).toBe('https://app.duncit.in');
   });
 });

@@ -3,7 +3,9 @@ import { Stack } from '@mui/material';
 import type { Verification, VerificationOptions } from '../types';
 import AadhaarOtpCard from './AadhaarOtpCard';
 import AddressCard from './AddressCard';
+import { isContactField } from '../labels';
 import BankAccountCard from './BankAccountCard';
+import ContactNumberCard from './ContactNumberCard';
 import DocumentNumberCard from './DocumentNumberCard';
 import EmailCard from './EmailCard';
 import IdentityCard from './IdentityCard';
@@ -52,6 +54,9 @@ export default function VerificationCards({ items, onChanged, onError, options }
               onError={onError}
             />
           );
+        }
+        if (isContactField(item.type)) {
+          return <ContactNumberCard key={item.type} item={{ ...item, type: item.type }} onChanged={onChanged} onError={onError} />;
         }
         if (item.type === 'BANK_ACCOUNT') {
           return <BankAccountCard key={item.type} item={item} onChanged={onChanged} onError={onError} />;

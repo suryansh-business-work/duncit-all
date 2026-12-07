@@ -1,17 +1,15 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Controller, type Control, type FieldErrors } from 'react-hook-form';
-import { fill, type BookingCopy } from '../copy';
+import type { BookingCopy, SignupPolicy, DetailsValues } from '@duncit/earn-meeting';
 import { LoadState } from '../LoadState';
-import type { SignupPolicy } from '../operations';
+import { PolicyConsent } from '../policies/PolicyConsent';
 import { ERROR } from '../ui';
-import type { DetailsValues } from './details.schema';
 
 interface Props {
   control: Control<DetailsValues>;
   errors: FieldErrors<DetailsValues>;
   on: boolean;
   policies: { list: readonly SignupPolicy[]; loading: boolean; error: string | null; reload: () => void };
-  mainSiteUrl: string;
   copy: BookingCopy;
 }
 
@@ -22,7 +20,7 @@ const CHECK = 'flex items-start gap-3 text-sm text-ink';
  * When on, the same age and policy consent every signup door asks for slides
  * open under it, and the next step proves their WhatsApp number too.
  */
-export function AccountSection({ control, errors, on, policies, mainSiteUrl, copy }: Readonly<Props>) {
+export function AccountSection({ control, errors, on, policies, copy }: Readonly<Props>) {
   return (
     <div className="rounded-card border border-line bg-surface p-5">
       <Controller
@@ -60,10 +58,9 @@ export function AccountSection({ control, errors, on, policies, mainSiteUrl, cop
         {on ? (
           <motion.div
             key="consent"
-            className="overflow-hidden"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="grid gap-3 pt-5">
@@ -82,23 +79,7 @@ export function AccountSection({ control, errors, on, policies, mainSiteUrl, cop
               <Controller
                 control={control}
                 name="accepted_policy_ids"
-                render={({ field }) => (
-                  <>
-                    {policies.list.map((policy) => (
-                      <label key={policy.id} className={CHECK}>
-                        <input
-                          type="checkbox"
-                          className="mt-0.5 accent-primary-fill"
-                          checked={field.value.includes(policy.id)}
-                          onChange={(e) => field.onChange(e.target.checked ? [...field.value, policy.id] : field.value.filter((id) => id !== policy.id))}
-                        />
-                        <a className="underline decoration-primary underline-offset-4" href={`${mainSiteUrl}/policies/${policy.slug}`} target="_blank" rel="noopener noreferrer">
-                          {fill(copy.policyLabel, { title: policy.title })}
-                        </a>
-                      </label>
-                    ))}
-                  </>
-                )}
+                render={({ field }) => <PolicyConsent policies={policies.list} value={field.value} onChange={field.onChange} copy={copy} />}
               />
               {errors.accepted_policy_ids ? <p className={ERROR}>{errors.accepted_policy_ids.message}</p> : null}
             </div>

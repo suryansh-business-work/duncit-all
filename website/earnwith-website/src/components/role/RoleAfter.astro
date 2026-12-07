@@ -1,0 +1,55 @@
+---
+/** "What happens after the call": the four steps from the call to the first payout, as a timeline. */
+interface Props {
+  heading: string;
+  text: string;
+  steps: { icon: string; title: string; text: string }[];
+}
+
+const { heading, text, steps } = Astro.props;
+---
+
+<section class="py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-5">
+    <h2 data-reveal class="text-4xl text-ink sm:text-5xl">{heading}</h2>
+    <p data-reveal class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{text}</p>
+    <ol class="mt-12 grid gap-8 md:grid-cols-4 md:gap-6" data-reveal-group>
+      {
+        steps.map((step, index) => (
+          <li class="after-step relative" data-reveal>
+            <span class="relative z-10 grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink bg-surface text-xl text-ink shadow-soft">
+              <i class:list={['fa-solid', step.icon]} aria-hidden="true" />
+              <span class="absolute -top-2 -right-2 grid h-6 w-6 place-items-center rounded-full bg-primary-fill font-head text-xs font-extrabold text-on-primary" aria-hidden="true">
+                {index + 1}
+              </span>
+            </span>
+            <h3 class="mt-5 font-head text-xl font-extrabold tracking-tight text-ink">{step.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-ink-soft">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* The dashed line that joins the steps: down the side on a phone, across on a desktop. */
+  .after-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 3.5rem;
+    left: 1.75rem;
+    height: calc(100% - 1.5rem);
+    border-left: 2px dashed color-mix(in srgb, var(--color-ink) 25%, transparent);
+  }
+  @media (min-width: 768px) {
+    .after-step:not(:last-child)::after {
+      top: 1.75rem;
+      left: 3.5rem;
+      width: calc(100% - 2rem);
+      height: 0;
+      border-left: 0;
+      border-top: 2px dashed color-mix(in srgb, var(--color-ink) 25%, transparent);
+    }
+  }
+</style>

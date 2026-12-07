@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
+import { ChatVoiceStrip, useChatVoice } from '../chat-voice';
 import VoiceRecorderBar from './voice/VoiceRecorderBar';
 import { useVoiceNote } from './voice/useVoiceNote';
-import { useTranslation } from '../i18n/useTranslation';
+import ComposerFrame from './ComposerFrame';
 import ComposerRow from './ComposerRow';
 import SuggestionPopup from './SuggestionPopup';
 import { useComposerSuggestions } from './useComposerSuggestions';
@@ -29,6 +30,10 @@ interface Props {
  * Sticky to the bottom of the panel, grows with what you type up to a ceiling,
  * and takes a file dropped anywhere on it — the three things that make a chat
  * feel like a chat rather than a form.
+ *
+ * Two kinds of voice, kept apart: the waveform button records a voice NOTE (an
+ * audio message), the mic pill beside Send is DICTATION (speech typed into the
+ * box), the same as Duncit Intel.
  */
 export default function ChatComposer({
   sending,
@@ -41,10 +46,8 @@ export default function ChatComposer({
   onTyping,
   onShareLocation,
 }: Readonly<Props>) {
-  const { t } = useTranslation();
   const voice = useVoiceNote();
   const [draft, setDraft] = useState('');
-  const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   /** Move the caret after React has written the new value, not before. */
@@ -85,6 +88,16 @@ export default function ChatComposer({
     suggestions.close();
   };
 
+  /** Spoken words go at once; while a message is still going out they wait in the box instead. */
+  const sendSpoken = (spoken: string) => {
+    if (sending) {
+      setDraft(spoken);
+      return;
+    }
+    onSend(spoken.trim());
+  };
+  const dictation = useChatVoice({ text: draft, setText: setDraft, send: sendSpoken });
+
   /** Enter sends, or Ctrl/Cmd+Enter does — whichever this person chose. */
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (suggestions.handleKey(event, caretNow())) return;
@@ -99,35 +112,7 @@ export default function ChatComposer({
   };
 
   return (
-    <Box
-      // The drop target is a mouse shortcut; the attach button in the row below
-      // is the same action for everyone else, so this wrapper claims no role.
-      role="presentation"
-      onDragOver={(event) => {
-        event.preventDefault();
-        setDragging(true);
-      }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={(event) => {
-        event.preventDefault();
-        setDragging(false);
-        const file = event.dataTransfer.files?.[0];
-        if (file) onAttach(file);
-      }}
-      sx={{
-        p: 1,
-        borderTop: 1,
-        borderColor: 'divider',
-        // Sticky, so a long thread never scrolls the box you type in away.
-        // (Sticky is also positioned, which the drop hint below relies on.)
-        position: 'sticky',
-        bottom: 0,
-        bgcolor: 'background.paper',
-        outline: dragging ? '2px dashed' : 'none',
-        outlineColor: 'primary.main',
-        outlineOffset: -4,
-      }}
-    >
+    <ComposerFrame onAttach={onAttach}>
       <SuggestionPopup
         items={suggestions.items}
         active={suggestions.active}
@@ -140,16 +125,6 @@ export default function ChatComposer({
         </Typography>
       )}
 
-      {dragging && (
-        <Typography
-          variant="caption"
-          color="primary"
-          sx={{ position: 'absolute', top: 4, left: 0, right: 0, textAlign: 'center' }}
-        >
-          {t('shell.chat.composer.dropToAttach')}
-        </Typography>
-      )}
-
       {voice.recording ? (
         <VoiceRecorderBar
           seconds={voice.seconds}
@@ -158,24 +133,28 @@ export default function ChatComposer({
           onSend={sendVoiceNote}
         />
       ) : (
-        <ComposerRow
-          draft={draft}
-          sending={sending}
-          uploading={uploading}
-          inputRef={inputRef}
-          onDraft={(value, caret) => {
-            setDraft(value);
-            suggestions.read(value, caret);
-            onTyping();
-          }}
-          onKeyDown={onKeyDown}
-          onBlur={suggestions.close}
-          onSend={send}
-          onAttach={onAttach}
-          onRecord={() => voice.start().catch(() => undefined)}
-          onShareLocation={onShareLocation}
-        />
+        <>
+          <ChatVoiceStrip voice={dictation} />
+          <ComposerRow
+            draft={draft}
+            sending={sending}
+            uploading={uploading}
+            inputRef={inputRef}
+            dictation={dictation}
+            onDraft={(value, caret) => {
+              setDraft(value);
+              suggestions.read(value, caret);
+              onTyping();
+            }}
+            onKeyDown={onKeyDown}
+            onBlur={suggestions.close}
+            onSend={send}
+            onAttach={onAttach}
+            onRecord={() => voice.start().catch(() => undefined)}
+            onShareLocation={onShareLocation}
+          />
+        </>
       )}
-    </Box>
+    </ComposerFrame>
   );
 }

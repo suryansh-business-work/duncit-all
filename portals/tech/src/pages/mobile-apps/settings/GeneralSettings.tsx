@@ -10,14 +10,15 @@ import type { MobileApp } from '../queries';
 import OwnershipCard from './OwnershipCard';
 import WebsiteScreensCard from './WebsiteScreensCard';
 
-/** What the application is, the CI credential its builds report with, and what only the public app has. */
+/** What the application is, the CI credential its builds report with, and what only the member app has. */
 export default function GeneralSettings({ app }: Readonly<{ app: MobileApp }>) {
   const { t } = useTranslation();
   const { data, error } = useQuery<{ appBuildSettings: AppBuildSettings }>(APP_BUILD_SETTINGS, {
     variables: { app: app.app },
     fetchPolicy: 'cache-and-network',
   });
-  const isPublic = app.audience === 'PUBLIC';
+  // The website screens and old-record ownership are the member app's alone, public as Venue Studio is too.
+  const isMemberApp = app.app === 'DUNCIT';
   const none = t('techMobile.none');
   return (
     <Stack spacing={2}>
@@ -38,8 +39,8 @@ export default function GeneralSettings({ app }: Readonly<{ app: MobileApp }>) {
       </Card>
       {error && <Alert severity="error">{parseApiError(error)}</Alert>}
       {data && <CiCredentialsCard settings={data.appBuildSettings} />}
-      {isPublic && <WebsiteScreensCard />}
-      {isPublic && <OwnershipCard />}
+      {isMemberApp && <WebsiteScreensCard />}
+      {isMemberApp && <OwnershipCard />}
     </Stack>
   );
 }

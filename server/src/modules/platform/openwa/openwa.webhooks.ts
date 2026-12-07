@@ -76,12 +76,12 @@ async function ensureOn(client: WaClient, account: { key: string; session_id: st
   }
 }
 
-/** Register (or re-assert) the webhook on every account that has a gateway session. */
 /** The accounts with a gateway session (never a null or empty one: the query leaves those out). */
 const sessionRows = () => WaConnectionModel.find({ session_id: { $nin: [null, ''] } }).select('key session_id').lean<{ key: string; session_id: string }[]>();
 
-export async function ensureWebhooks(): Promise<WebhookState[]> {
-  const rows = await sessionRows();
+/** Register (or re-assert) the webhook on every account that has a gateway session, or only on the accounts named. */
+export async function ensureWebhooks(only?: readonly string[]): Promise<WebhookState[]> {
+  const rows = (await sessionRows()).filter((row) => !only || only.includes(row.key));
   const url = webhookTarget();
   if (!url) {
     const message = 'OPENWA_WEBHOOK_URL is not set on this server, so the gateway has nowhere to send events.';

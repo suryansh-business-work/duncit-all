@@ -20,7 +20,7 @@ import {
 import { useTranslation } from './i18n/useTranslation';
 import { DuncitThemeProvider } from '@duncit/theme';
 import { DuncitErrorBoundary } from '@duncit/ui';
-import { startWebShortLinkAttribution } from '@duncit/utils';
+import { fetchProductDomains, startWebShortLinkAttribution } from '@duncit/utils';
 import { AiLimitHost } from './ai-limits/AiLimitHost';
 import { PortalBranding } from './PortalBranding';
 import { GlobalProgress } from './chrome/GlobalProgress';
@@ -176,10 +176,13 @@ export function mountPortal(opts: MountPortalOptions): void {
     );
   };
 
-  // Resolve the runtime client id first (capped at 3s inside the loader), then
-  // render once. `googleClientId` is only the fallback for when the server has
-  // none; if resolution itself blows up, render with that fallback.
-  loadGoogleClientId(apolloClient, googleClientId)
-    .then(render)
+  // Resolve the runtime client id and the product domains (the Tech portal's
+  // addresses every `urlConfigs` getter reads) side by side, each capped at 3s,
+  // then render once, so boot never waits longer than it did for the id alone.
+  // `googleClientId` is only the fallback for when the server has none; a
+  // domains failure leaves the portal on its built-in addresses and never
+  // stops the render.
+  Promise.all([loadGoogleClientId(apolloClient, googleClientId), fetchProductDomains(graphqlUrl).catch(() => null)])
+    .then(([clientId]) => render(clientId))
     .catch(() => render(googleClientId));
 }

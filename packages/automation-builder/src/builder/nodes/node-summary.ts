@@ -2,6 +2,7 @@ import type { Translate } from '../../i18n';
 import { type NodeKind } from '../../node-kinds';
 import { CONDITION_OP_KEYS, DELAY_UNIT_KEYS, MEDIA_KIND_KEYS, TRIGGER_LABEL_KEYS } from '../../labels';
 import { routesOf } from '../../graph-io';
+import { ONBOARDING_ACTION_LABEL_KEYS } from '../../onboarding';
 import { DEFAULT_TAKEOVER_HOURS } from '../../limits';
 import type { NodeData } from '../../types';
 import { str as settingText } from '../inspector/schemas';
@@ -93,6 +94,10 @@ export function summaryOf(kind: NodeKind, config: NodeData, t: Translate): strin
       return t('ai.automation.summary.handover', { vars: { hours: str(config.hours) || String(DEFAULT_TAKEOVER_HOURS) } });
     case 'http_request':
       return str(config.url) || t('ai.automation.summary.url');
+    case 'onboarding_action': {
+      const action = str(config.action);
+      return Object.hasOwn(ONBOARDING_ACTION_LABEL_KEYS, action) ? t(ONBOARDING_ACTION_LABEL_KEYS[action]) : t('ai.automation.summary.pickOnboardingAction');
+    }
     default:
       return '';
   }

@@ -262,7 +262,7 @@ describe('documentNumberCopy', () => {
 });
 
 describe('verificationOnFile', () => {
-  const base = { aadhaar_last4: null, pan_number: null, bank: null };
+  const base = { aadhaar_last4: null, pan_number: null, bank: null, contact_number: null };
 
   it('prints the masked Aadhaar, the masked PAN and the account on file', () => {
     expect(verificationOnFile({ ...base, type: 'AADHAAR', aadhaar_last4: '5246' })).toEqual({
@@ -280,6 +280,15 @@ describe('verificationOnFile', () => {
         bank: { payout_method: 'UPI', account_holder_name: 'Asha Rao', account_number: '', ifsc_code: '', upi_id: 'asha@okhdfc' },
       }),
     ).toEqual({ labelKey: 'verification.bankOnFile', value: 'UPI · asha@okhdfc' });
+  });
+
+  it('prints the phone and WhatsApp number on file, and nothing for an account without one', () => {
+    expect(verificationOnFile({ ...base, type: 'PHONE', contact_number: '+91 ••••••3210' })).toEqual({
+      labelKey: 'verification.numberOnFile',
+      value: '+91 ••••••3210',
+    });
+    expect(verificationOnFile({ ...base, type: 'WHATSAPP', contact_number: '+971 •••••4567' })?.value).toBe('+971 •••••4567');
+    expect(verificationOnFile({ ...base, type: 'WHATSAPP' })).toBeNull();
   });
 
   it('prints nothing when nothing is on file, or for a type with no number', () => {

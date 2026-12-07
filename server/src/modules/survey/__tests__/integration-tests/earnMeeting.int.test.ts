@@ -368,6 +368,64 @@ describe('what the booking checks before the code is spent', () => {
   });
 });
 
+describe('the live contact check the Details step asks', () => {
+  const check = (args: Record<string, unknown>, kind: SurveyKind = 'HOST') => earnMeetingResolvers.Query.earnMeetingContactCheck(null, { kind, ...args });
+  const FREE = { email_block: null, phone_block: null };
+
+  it('answers null for a half not asked about, and for a contact free to book with', async () => {
+    await expect(check({})).resolves.toEqual(FREE);
+    await expect(check({ email: 'new@example.com', ...PHONE })).resolves.toEqual(FREE);
+  });
+
+  it("finds a guest's booked call by the email, and by the number when only the email changed, for that kind alone", async () => {
+    await Mutation.bookEarnMeeting(null, { input: await base() });
+    await expect(check({ email: ' ASHA@Example.com ' })).resolves.toEqual({ email_block: 'ACTIVE_REQUEST', phone_block: null });
+    await expect(check({ email: 'other@example.com', phone_extension: '91', phone_number: '98765 43210' })).resolves.toEqual({
+      email_block: null,
+      phone_block: 'ACTIVE_REQUEST',
+    });
+    await expect(check({ email: 'asha@example.com', ...PHONE }, 'VENUE')).resolves.toEqual(FREE);
+  });
+
+  it("reads an account's history through its email and its number: booked, then in process, then onboarded", async () => {
+    const user = await UserModel.create({
+      auth: { email: 'acc@example.com', phone: { number: '9000000001', extension: '+91' } },
+      profile: { first_name: 'Asha' },
+    });
+    const both = { email: 'acc@example.com', phone_extension: '+91', phone_number: '9000000001' };
+    const meeting = await meetingService.request(String(user._id), 'CLUB_ADMIN', { requested_at: (await freeSlots())[0], contact_phone: '9000000001' });
+    await expect(check(both, 'CLUB_ADMIN')).resolves.toEqual({ email_block: 'ACTIVE_REQUEST', phone_block: 'ACTIVE_REQUEST' });
+    const id = present(meeting, 'the meeting').id;
+    await meetingService.update(id, { status: 'DONE' });
+    await expect(check(both, 'CLUB_ADMIN')).resolves.toEqual({ email_block: 'IN_PROCESS', phone_block: 'IN_PROCESS' });
+    await meetingService.decide(id, 'APPROVED', 'Great call');
+    await expect(check(both, 'CLUB_ADMIN')).resolves.toEqual({ email_block: 'ONBOARDED', phone_block: 'ONBOARDED' });
+  });
+
+  it('falls through to the guest rows when the account holding the number has no call of its own', async () => {
+    await UserModel.create({ auth: { email: 'holder@example.com', phone: { number: PHONE.phone_number, extension: PHONE.phone_extension } }, profile: { first_name: 'Asha' } });
+    await Mutation.bookEarnMeeting(null, { input: await base({ email_token: await proveEmail('guest@example.com') }) });
+    await expect(check({ ...PHONE })).resolves.toEqual({ email_block: null, phone_block: 'ACTIVE_REQUEST' });
+  });
+
+  it('refuses a malformed email or number rather than calling it free', async () => {
+    await expect(check({ email: 'not-an-email' })).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
+    await expect(check({ phone_extension: '+91', phone_number: '12' })).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
+  });
+
+  it('is asked again by the booking, which names the field and keeps the email code unspent', async () => {
+    await Mutation.bookEarnMeeting(null, { input: await base() });
+    const sameNumber = await base({ email_token: await proveEmail('new@example.com'), requested_at: (await freeSlots())[1] });
+    await expect(Mutation.bookEarnMeeting(null, { input: sameNumber })).rejects.toMatchObject({
+      message: 'You already have an active meeting request — reschedule or cancel it first.',
+      extensions: { code: 'CONFLICT', field: 'phone_number', block: 'ACTIVE_REQUEST' },
+    });
+    const sameEmail = await base({ phone_number: '9000000007', requested_at: (await freeSlots())[1] });
+    await expect(Mutation.bookEarnMeeting(null, { input: sameEmail })).rejects.toMatchObject({ extensions: { code: 'CONFLICT', field: 'email' } });
+    await expect(Mutation.bookEarnMeeting(null, { input: { ...sameNumber, phone_number: '9000000008' } })).resolves.toMatchObject({ booked_as: 'GUEST' });
+  });
+});
+
 describe('a guest meeting downstream', () => {
   async function guestMeeting(kind: SurveyKind = 'HOST', email = 'asha@example.com') {
     const { meeting } = await Mutation.bookEarnMeeting(null, { input: await base({ kind, email_token: await proveEmail(email) }) });

@@ -1,4 +1,5 @@
 import { settingsService } from "./settings.service";
+import { getPublicDomains } from "./publicDomains";
 import type { GraphQLContext } from "@context";
 import { requireRole } from "@middleware/rbac";
 import { STUDIO_FLAG_ROLES, type StudioFlagStudio } from "./studioOptionFlags";
@@ -43,6 +44,7 @@ export const settingsResolvers = {
     },
     publicAppSettings: async () => settingsService.getPublicAppSettings(),
     publicClientConfig: async () => settingsService.getPublicClientConfig(),
+    publicDomains: () => getPublicDomains(),
     featureFlags: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_READ);
       return settingsService.listFlags();

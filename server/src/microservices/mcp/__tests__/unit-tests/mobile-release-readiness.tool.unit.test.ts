@@ -143,6 +143,12 @@ describe('what it reports', () => {
     expect((await run({ app: 'DUNCIT' })).platforms.map((p) => p.app)).toEqual(['DUNCIT', 'DUNCIT']);
     expect((await run({ platform: 'IOS' })).platforms.map((p) => p.app)).toEqual(['DUNCIT', 'CRM']);
   });
+
+  it('takes Venue Studio as an application of its own, and shows none of the others for it', async () => {
+    const report = await run({ app: 'VENUE' });
+    expect(report).toMatchObject({ ready: 0, blocked: 0, without_build: 0 });
+    expect(report.platforms).toEqual([]);
+  });
 });
 
 describe('when the API refuses', () => {

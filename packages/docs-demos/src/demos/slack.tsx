@@ -7,6 +7,10 @@ import {
   fields,
   header,
   section,
+  slackAlertChanges,
+  slackAlertChannelOptions,
+  slackAlertDraft,
+  slackAlertEventsOf,
 } from '@duncit/slack';
 import { defineDemo, defineDemos } from '../types';
 
@@ -18,6 +22,13 @@ interface AlertMock {
   seats: string;
   collected: string;
   pod_url: string;
+}
+
+interface AlertRoutesMock {
+  saved_sos: string;
+  picked_sos: string;
+  picked_ticket: string;
+  lost_channel: string;
 }
 
 export default defineDemos('slack', [
@@ -49,5 +60,32 @@ export default defineDemos('slack', [
         ],
       }),
     }),
+  }),
+  defineDemo<AlertRoutesMock>({
+    id: 'alert-routes',
+    title: 'Slack alerts: one channel per event, and only the changes saved',
+    note:
+      'What the Support and Finance settings card does under the hood. A saved channel the bot can no longer see stays in the picker instead of silently reading Off, and Save sends only the events whose channel changed, so two managers editing different events never overwrite each other.',
+    mock: {
+      saved_sos: 'C0SOSDESK1',
+      picked_sos: 'C0SOSDESK1',
+      picked_ticket: 'C0TICKETS1',
+      lost_channel: 'C0OLDDESK1',
+    },
+    compute: (mock) => {
+      const events = slackAlertEventsOf('SUPPORT');
+      const routes = [
+        { event: 'SUPPORT_SOS' as const, channel_id: mock.saved_sos, channel_name: 'sos-desk' },
+        { event: 'SUPPORT_CHAT' as const, channel_id: mock.lost_channel, channel_name: 'old-desk' },
+      ];
+      const saved = slackAlertDraft(events, routes);
+      const draft = { ...saved, SUPPORT_SOS: mock.picked_sos, SUPPORT_TICKET: mock.picked_ticket };
+      const visible = [{ id: mock.picked_ticket, name: 'tickets', is_private: false, is_member: true }];
+      return {
+        'Support events, in sidebar order': events,
+        'Chat with Us picker (its channel is gone)': slackAlertChannelOptions(visible, routes[1]),
+        'What Save sends': slackAlertChanges(events, draft, saved),
+      };
+    },
   }),
 ]);

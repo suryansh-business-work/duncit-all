@@ -680,6 +680,8 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
     description: 'Verify partner product brands before they go live — approve/reject with notes and tags, set the product commission percentage, edit brand details, or deactivate/hard-delete a brand (which hides its products from the marketplace).' },
   { surface: 'onboarding', path: '/club-admins', label: 'Onboarded Club Admins', group: 'Onboarding',
     description: 'Manage everyone approved through the Club Admin meeting flow — approve or reject with notes, set their commission percentage, assign which clubs they administer, edit their details, or deactivate/hard-delete them.' },
+  { surface: 'onboarding', path: '/onboarding-questions', label: 'Onboarding Questions',
+    description: 'The onboarding team\'s questions and answers for venues, hosts, club admins, e-commerce brands, freelancers and everyone: search them during a call, add, edit, hide or delete one, and ask the Onboarding AI, which answers only from these entries.' },
   { surface: 'onboarding', path: '/profile', label: 'Profile',
     description: 'Edit your first and last name, view your email, linked Google account and access-role chips, change your display language, and sign out of the Onboarding console.' },
 

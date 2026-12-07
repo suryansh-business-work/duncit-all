@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useController, useForm, useWatch } from 'react-hook-form';
-import { Spinner, Text, TextArea, XStack, YStack } from 'tamagui';
+import { Text, TextArea, XStack, YStack } from 'tamagui';
 
+import { ComposerMic } from '@/components/composer/ComposerMic';
+import { ComposerSend } from '@/components/composer/ComposerSend';
+import { ComposerVoiceStatus } from '@/components/composer/ComposerVoiceStatus';
 import { IconButton } from '@/components/mobile/IconButton';
 import { ProgressLine } from '@/components/ProgressLine';
+import { useComposerDictation } from '@/features/dictation/useComposerDictation';
 import { useWaAttach } from '@/features/wa/useWaAttach';
 import { NO_MEDIA, type WaMediaValue } from '@/features/wa/waMedia';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -32,7 +36,7 @@ interface Props {
   onSubmit: (values: WaMessageValues) => Promise<boolean>;
 }
 
-/** The composer of one message: text or a caption, one file, Write with AI, Send. */
+/** The composer of one message: text or a caption, one file, Write with AI, the mic, Send. */
 export function WaMessageForm({
   disabled,
   sending,
@@ -67,9 +71,14 @@ export function WaMessageForm({
     setValue('media_url', next.media_url);
   };
   const attach = useWaAttach(setMedia);
-  const send = handleSubmit(async (values) => {
+  const dictation = useComposerDictation(field.onChange, 'crm-app/WaMessageForm');
+  const submit = handleSubmit(async (values) => {
     if (await onSubmit(values)) reset(waMessageDefaults);
   });
+  const send = () => {
+    dictation.finish();
+    return submit();
+  };
   const off = disabled || sending;
   const limit = kind === 'TEXT' ? WA_FORM_LIMITS.text : WA_FORM_LIMITS.caption;
   const label = kind === 'TEXT' ? t('crmWaGen.compose.message') : t('crmWaGen.compose.caption');
@@ -126,19 +135,16 @@ export function WaMessageForm({
             testID="wa-message-ai"
           />
         ) : null}
-        {sending || attach.uploading ? (
-          <Spinner color="$accentText" margin="$3" testID="wa-message-busy" />
-        ) : (
-          <IconButton
-            icon={{ name: 'send' }}
-            label={t('crmWaGen.compose.send')}
-            onPress={send}
-            disabled={off}
-            variant="filled"
-            testID="wa-message-send"
-          />
-        )}
+        <ComposerMic dictation={dictation} typed={field.value} disabled={off} testID="wa-message" />
+        <ComposerSend
+          label={t('crmWaGen.compose.send')}
+          busy={sending || attach.uploading}
+          disabled={off}
+          onPress={send}
+          testID="wa-message-send"
+        />
       </XStack>
+      <ComposerVoiceStatus dictation={dictation} testID="wa-message" />
       {attach.uploading ? (
         <>
           <Text color="$muted" fontSize="$1">

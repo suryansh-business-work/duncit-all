@@ -1,46 +1,17 @@
-import { useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { crmFirstUnanswered, crmSplitSurveySections, type CrmSurveyAnswers } from '@duncit/utils';
-import { fill, type BookingCopy } from './copy';
-import type { ActiveSurvey } from './operations';
+import { fill } from '@duncit/earn-meeting';
+import { useSurveySections, type SurveyStepProps } from '@duncit/earn-meeting/react';
 import { StepFrame } from './StepFrame';
 import { SurveyField } from './SurveyField';
 import { ERROR, PRIMARY_BUTTON } from './ui';
-
-interface Props {
-  survey: ActiveSurvey;
-  answers: CrmSurveyAnswers;
-  onAnswers: (answers: CrmSurveyAnswers) => void;
-  onContinue: () => void;
-  /** Leaves the survey from its first section. */
-  onBack: (() => void) | null;
-  copy: BookingCopy;
-}
 
 /**
  * The survey the apps would show for this choice, one section per screen
  * (the same split and the same "first required blank" check the apps' stepper
  * runs, from @duncit/utils). The server checks the answers again.
  */
-export function SurveyStep({ survey, answers, onAnswers, onContinue, onBack, copy }: Readonly<Props>) {
-  const sections = crmSplitSurveySections(survey.questions, copy.surveyFallbackTitle);
-  const [index, setIndex] = useState(0);
-  const [missing, setMissing] = useState<string | null>(null);
-  const section = sections[index];
-
-  const next = () => {
-    const blank = crmFirstUnanswered(section.questions, answers);
-    if (blank) {
-      setMissing(blank.qid);
-      return;
-    }
-    setMissing(null);
-    if (index < sections.length - 1) setIndex(index + 1);
-    else onContinue();
-  };
-
-  const back = index > 0 ? () => setIndex(index - 1) : onBack;
-  const blankLabel = section.questions.find((q) => q.qid === missing)?.label;
+export function SurveyStep({ survey, answers, onAnswers, onContinue, onBack, copy }: Readonly<SurveyStepProps>) {
+  const { section, index, next, back, missing, answered, blankLabel } = useSurveySections(survey, answers, copy, onContinue, onBack);
 
   return (
     <AnimatePresence mode="wait">
@@ -54,7 +25,7 @@ export function SurveyStep({ survey, answers, onAnswers, onContinue, onBack, cop
               copy={copy}
               invalid={question.qid === missing}
               onChange={(qid, answer) => {
-                if (qid === missing) setMissing(null);
+                answered(qid);
                 onAnswers({ ...answers, [qid]: answer });
               }}
             />

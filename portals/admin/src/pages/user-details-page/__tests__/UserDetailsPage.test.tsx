@@ -14,6 +14,7 @@ import { USER, USER_ACTIVITY_YEAR, USER_HOST_PROFILE } from '../queries';
 import { USER_APP_TIME } from '../UserAppTimeSection/queries';
 import { USER_CAMPAIGN_SUMMARY, USER_CAMPAIGNS } from '../UserCampaignsSection/queries';
 import { USER_ACCOUNT_HEALTH } from '../UserHealthSection/queries';
+import { USER_EXTERNAL_SURVEYS } from '../UserExternalSurveysSection';
 import { SOCIAL_CHAT_HISTORY } from '../../../../../crm/src/components/social-chats/socialChats.gql';
 import { __setTableRows, tableFetchCalls } from './table-mock';
 
@@ -163,6 +164,12 @@ const surveysMock = (): MockedResponse => ({
   maxUsageCount: Number.POSITIVE_INFINITY,
 });
 
+const externalSurveysMock = (): MockedResponse => ({
+  request: { query: USER_EXTERNAL_SURVEYS, variables: { user_id: USER_ID } },
+  result: { data: { userExternalSurveyResponses: [] } },
+  maxUsageCount: Number.POSITIVE_INFINITY,
+});
+
 const healthMock = (): MockedResponse => ({
   request: { query: USER_ACCOUNT_HEALTH, variables: () => true },
   result: {
@@ -254,6 +261,7 @@ const fullMocks = () => [
   hostProfileMock(),
   badgesMock(),
   surveysMock(),
+  externalSurveysMock(),
   healthMock(),
   activityMock(),
   appTimeMock(),
@@ -423,6 +431,11 @@ describe('UserDetailsPage — tab switching', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Surveys' }));
     await waitFor(() =>
       expect(screen.getByText("This user hasn't submitted any onboarding survey yet.")).toBeInTheDocument(),
+    );
+    // Under the onboarding answers: the external surveys answered with the account's email.
+    expect(screen.getByRole('heading', { level: 2, name: 'External surveys' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByTestId('admin-user-external-surveys-empty')).toHaveTextContent('No verified survey answers for this account’s email yet.'),
     );
 
     fireEvent.click(screen.getByRole('tab', { name: 'Health' }));

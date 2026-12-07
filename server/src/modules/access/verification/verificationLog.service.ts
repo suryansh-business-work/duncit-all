@@ -7,6 +7,7 @@ import {
   VerificationLogModel,
   type VerificationLogAction,
   type VerificationLogOutcome,
+  type VerificationLogType,
   type VerificationLogVendor,
 } from './verificationLog.model';
 
@@ -22,7 +23,7 @@ export const AADHAAR_OTP_TTL_MS = 10 * 60 * 1000;
 
 export interface VerificationLogEntry {
   user_id: string | null;
-  type: 'AADHAAR' | 'PAN' | 'BANK_ACCOUNT' | null;
+  type: VerificationLogType | null;
   vendor: VerificationLogVendor;
   action: VerificationLogAction;
   outcome: VerificationLogOutcome;

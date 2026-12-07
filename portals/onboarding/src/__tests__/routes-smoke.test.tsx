@@ -58,6 +58,13 @@ vi.mock('../components/AppShell', () => ({
   default: ({ children }: { children: ReactNode }) => <div data-testid="app-shell">{children}</div>,
 }));
 
+/**
+ * Chart.js reads real layout (getComputedStyle on the canvas parent) that jsdom does not back, so
+ * react-chartjs-2 throws "reading 'ownerDocument'" on mount. The survey dashboard and insights line
+ * chart is stubbed, as admin does for its charts; DailyLineChart has its own test.
+ */
+vi.mock('../pages/external-surveys/charts/DailyLineChart', () => ({ default: () => <div data-testid="daily-chart-stub" /> }));
+
 import App from '../App';
 import { clearToken, setToken } from '../lib/session';
 
@@ -76,6 +83,15 @@ const ROUTES = [
   '/surveys/kind/smoke-id',
   '/surveys/new',
   '/surveys/smoke-id/edit',
+  '/surveys/dashboard',
+  '/surveys/external',
+  '/surveys/external/new',
+  '/surveys/external/smoke-id/edit',
+  '/surveys/external/smoke-id/responses',
+  '/surveys/external/smoke-id/insights',
+  '/surveys/logs',
+  '/surveys/logs/external',
+  '/surveys/slack-alerts',
   '/meetings/calendar',
   '/meetings/availability',
   '/meetings/smoke-id',

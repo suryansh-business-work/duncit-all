@@ -255,6 +255,14 @@ export async function notifyRentalRefundDelayed(booking: Booking, reason: string
         `Why: ${reason}`,
         'Open Finance › Rented Items to send it again through Razorpay.',
       ],
+      refusedRefund: {
+        entityId: String(booking._id),
+        reference: booking.payment_ref,
+        path: '/rented-items',
+        amount: booking.refund_due,
+        reason,
+        name: `${booking.name} × ${booking.quantity}`,
+      },
     });
   } catch (error) {
     logs.server.warn(LOG, 'notifyRentalRefundDelayed', { error, booking_id: String(booking._id) });

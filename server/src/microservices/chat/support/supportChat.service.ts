@@ -1,4 +1,5 @@
 import { GraphQLError } from 'graphql';
+import { announceChat } from './supportChat.slack';
 import { Types } from 'mongoose';
 import {
   SupportChatSessionModel,
@@ -184,6 +185,7 @@ export const supportChatService = {
       });
       const pub = await sessionPub(doc);
       emitToSupportAgents('support_chat:session_new', pub);
+      announceChat(pub, text);
       if (aiConfigured) {
         await this.appendBubble(doc, {
           senderId: AI_SENDER_ID,

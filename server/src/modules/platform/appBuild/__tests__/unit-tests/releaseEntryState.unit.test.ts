@@ -1,6 +1,18 @@
 import { appleEntryState, playEntryState, pubReleaseRecord } from '../../releaseEntryState';
 import { releaseStateOf, type StoreReleaseStatus } from '../../storeRelease.rows';
-import { appDefinition, appleTarget, isPrivateApp, isProductionTarget, otherApp, playTarget, targetPlatform } from '../../appRegistry';
+import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import {
+  appDefinition,
+  appleTarget,
+  appOwningIdentifier,
+  isPrivateApp,
+  isProductionTarget,
+  MOBILE_APP_IDS,
+  MOBILE_APP_LIST,
+  otherApps,
+  playTarget,
+  targetPlatform,
+} from '../../appRegistry';
 import { releaseChannelKeys } from '../../appBuild.apps';
 
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn(async () => '') }));
@@ -44,8 +56,37 @@ describe('the application registry', () => {
   it('reads a row with no app as the member app, and never confuses the two', () => {
     expect(appDefinition(undefined).name).toBe('Duncit');
     expect(appDefinition('CRM').name).toBe('Duncit CRM');
-    expect([otherApp('CRM'), otherApp('DUNCIT')]).toEqual(['DUNCIT', 'CRM']);
+    expect(otherApps('CRM')).toEqual(['DUNCIT', 'VENUE']);
+    expect(otherApps('DUNCIT')).toEqual(['CRM', 'VENUE']);
+    expect(otherApps('VENUE')).toEqual(['DUNCIT', 'CRM']);
     expect([isPrivateApp('CRM', 'IOS'), isPrivateApp('CRM', 'ANDROID'), isPrivateApp('DUNCIT', 'IOS')]).toEqual([true, true, false]);
+  });
+
+  it('declares Venue Studio as a public app of its own, with its own identifiers and Play key', () => {
+    expect(MOBILE_APP_IDS).toEqual(['DUNCIT', 'CRM', 'VENUE']);
+    expect(MOBILE_APP_LIST.map((definition) => definition.slug)).toEqual(['duncit', 'duncit-crm', 'venue-studio']);
+    expect(appDefinition('VENUE')).toMatchObject({
+      name: 'Venue Studio',
+      audience: 'PUBLIC',
+      distribution: { ANDROID: 'PUBLIC', IOS: 'PUBLIC' },
+      identifierKey: { ANDROID: 'GOOGLE_PLAY_VENUE_PACKAGE_NAME', IOS: 'APP_STORE_CONNECT_VENUE_BUNDLE_ID' },
+      playAccountKeys: ['GOOGLE_PLAY_VENUE_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'],
+      supportsTablet: false,
+      stagedRollout: true,
+      externalTesting: true,
+      iosCapabilities: true,
+    });
+    expect([isPrivateApp('VENUE', 'IOS'), isPrivateApp('VENUE', 'ANDROID')]).toEqual([false, false]);
+  });
+
+  it('names the other app an identifier belongs to, and nobody for an empty one', async () => {
+    const ids: Record<string, string> = { GOOGLE_PLAY_PACKAGE_NAME: 'com.duncit.mobile', GOOGLE_PLAY_CRM_PACKAGE_NAME: ' com.duncit.crm ' };
+    jest.mocked(getRuntimeEnvValue).mockImplementation(async (key: string) => ids[key] ?? '');
+    await expect(appOwningIdentifier('VENUE', 'ANDROID', 'com.duncit.crm')).resolves.toBe('CRM');
+    await expect(appOwningIdentifier('VENUE', 'ANDROID', 'com.duncit.mobile')).resolves.toBe('DUNCIT');
+    await expect(appOwningIdentifier('VENUE', 'ANDROID', 'com.duncit.venuestudio')).resolves.toBeNull();
+    await expect(appOwningIdentifier('DUNCIT', 'ANDROID', 'com.duncit.mobile')).resolves.toBeNull();
+    await expect(appOwningIdentifier('VENUE', 'ANDROID', '')).resolves.toBeNull();
   });
 
   it('knows which targets reach everyone, and on which platform', () => {

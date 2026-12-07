@@ -74,7 +74,6 @@ export default defineConfig({
         // Comms helpers tied to runtime URL config + DUID provisioning —
         // verified in e2e.
         'src/duid.ts',
-        'src/config/url-configs.ts',
         'src/components/CommsLogsSection/**',
       ],
       // Honest thresholds: 100% line coverage on a React + Apollo + MUI +

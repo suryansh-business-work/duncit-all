@@ -165,6 +165,20 @@ describe('issueRefund', () => {
     );
   });
 
+  it('hands the refused refund to the Finance Slack alert, linked to the payment log', async () => {
+    m(PaymentModel.findById).mockResolvedValue(payment({ user_name: 'Meera' }));
+    m(createRazorpayRefund).mockRejectedValue(new Error('Insufficient balance'));
+    await issueRefund(target(), req());
+    expect(m(alertStaff).mock.calls[0][0].refusedRefund).toEqual({
+      entityId: 'pay1',
+      reference: 'ORD-1',
+      path: '/payment-logs/pay1',
+      amount: 900,
+      reason: 'Insufficient balance',
+      name: 'Meera',
+    });
+  });
+
   it('looks up a refund that may already exist before sending a second one', async () => {
     m(listRazorpayRefunds).mockResolvedValue([{ id: 'rfnd_old', receipt: 'ORD-1' }]);
     const t = target({ status: 'PENDING', amount: 900, coins: 100, attempted_at: new Date() });

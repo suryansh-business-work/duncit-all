@@ -19,6 +19,7 @@ import HttpConfig from './HttpConfig';
 import { SendMediaConfig, SendTextConfig } from './MessageConfigs';
 import KeywordRouterConfig from './KeywordRouterConfig';
 import HandoverConfig from './HandoverConfig';
+import OnboardingActionConfig from './OnboardingActionConfig';
 import ExitConnections from './ExitConnections';
 import VariableChips from './VariableChips';
 
@@ -38,6 +39,7 @@ const CONFIG_BY_KIND: Record<NodeKind, ComponentType<ConfigProps>> = {
   http_request: HttpConfig,
   keyword_router: KeywordRouterConfig,
   handover: HandoverConfig,
+  onboarding_action: OnboardingActionConfig,
 };
 
 interface Props {

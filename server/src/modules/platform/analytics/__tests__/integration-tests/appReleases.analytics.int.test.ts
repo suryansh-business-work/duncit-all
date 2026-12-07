@@ -58,6 +58,8 @@ describe('appReleaseAnalytics', () => {
       // Duncit CRM, on the same version and released to its own private listing.
       build('ANDROID', 2, { app: 'CRM', play_releases: [pushed('INTERNAL', 1)] }),
       build('IOS', 2, { app: 'CRM', status: 'FAILED', app_store_releases: [pushed('TESTFLIGHT', 1)] }),
+      // Venue Studio, counted as an app of its own and never as the member app.
+      build('IOS', 2, { app: 'VENUE' }),
       // The period before.
       build('ANDROID', 40, { version: '1.8.0', play_releases: [pushed('INTERNAL', 38)] }),
       build('IOS', 41, { version: '1.8.0', app_store_releases: [pushed('TESTFLIGHT', 39)] }),
@@ -81,7 +83,7 @@ describe('appReleaseAnalytics', () => {
     // Four of the five finished builds; the CRM's failure is not this app's.
     expect(kpi(page, 'app_build_success_rate')?.value).toBe(80);
     expect(kpi(page, 'app_native_errors')?.value).toBe(1);
-    expect(slices(page, 'app_builds_by_app')).toEqual({ DUNCIT: 6, CRM: 2 });
+    expect(slices(page, 'app_builds_by_app')).toEqual({ DUNCIT: 6, CRM: 2, VENUE: 1 });
     expect(slices(page, 'app_builds_by_status')).toEqual({ SUCCESS: 4, FAILED: 1, IN_PROGRESS: 1 });
   });
 

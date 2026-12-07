@@ -1,22 +1,34 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fill } from '../copy';
+import { fill, type ContactDetails } from '@duncit/earn-meeting';
 import { DetailsForm } from '../details';
-import type { ContactDetails } from '../flow';
-import { copy, deferred, DETAILS, mockApi, ok, POLICIES, refused, URL } from './fixtures';
+import { CONTACT_FREE, copy, deferred, DETAILS, mockApi, ok, POLICIES, refused, URL } from '@duncit/earn-meeting/testing';
 
 afterEach(() => vi.unstubAllGlobals());
 
-const renderForm = (initial: ContactDetails | null = null) => {
+const renderForm = (initial: ContactDetails | null = null, notice: string | null = null) => {
   const onSubmit = vi.fn();
-  render(<DetailsForm graphqlUrl={URL} mainSiteUrl="https://duncit.test" copy={copy} initial={initial} onSubmit={onSubmit} />);
+  render(<DetailsForm graphqlUrl={URL} kind="HOST" copy={copy} initial={initial} notice={notice} onSubmit={onSubmit} />);
   return { onSubmit, user: userEvent.setup() };
 };
 
 const field = (label: string) => screen.getByLabelText(label);
-const submit = (user: ReturnType<typeof userEvent.setup>) => user.click(screen.getByRole('button', { name: copy.detailsSubmit }));
+const submitButton = () => screen.getByRole('button', { name: copy.detailsSubmit });
+/** Continue waits for the live email/number check, so a submit waits for it too. */
+async function submit(user: ReturnType<typeof userEvent.setup>) {
+  await waitFor(() => expect(submitButton()).toBeEnabled());
+  await user.click(submitButton());
+}
+
+/** Accepts the policy open in the drawer once its (short) text counts as read, and waits for the drawer to go. */
+async function acceptOpenPolicy(user: ReturnType<typeof userEvent.setup>, title: string) {
+  const accept = within(await screen.findByRole('dialog', { name: title })).getByRole('button', { name: copy.policyAccept });
+  await waitFor(() => expect(accept).toBeEnabled());
+  await user.click(accept);
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+}
 
 async function typeContact(user: ReturnType<typeof userEvent.setup>) {
   await user.type(field(copy.nameLabel), ' Asha Rao ');
@@ -26,7 +38,7 @@ async function typeContact(user: ReturnType<typeof userEvent.setup>) {
 
 describe('DetailsForm', () => {
   it('books as a guest by default: no account, no policies fetched, the email tidied', async () => {
-    const api = mockApi({});
+    const api = mockApi(CONTACT_FREE);
     const { onSubmit, user } = renderForm();
     expect(screen.getByRole('switch', { name: copy.accountSwitch })).toHaveAttribute('aria-checked', 'false');
     expect(field(copy.dialLabel)).toHaveValue('+91');
@@ -36,7 +48,14 @@ describe('DetailsForm', () => {
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit.mock.calls[0][0]).toEqual({ ...DETAILS, email: 'asha@example.com' });
-    expect(api.calls).toEqual([]);
+    // Only the live check went out: one ask for the email, one for the number, each with the kind.
+    expect(api.ops().every((op) => op === 'EarnRoleContactCheck')).toBe(true);
+    expect(api.calls.map((call) => call.variables)).toEqual(
+      expect.arrayContaining([
+        { kind: 'HOST', email: 'asha@example.com' },
+        { kind: 'HOST', phone_extension: '+91', phone_number: '9876543210' },
+      ]),
+    );
   });
 
   it('says what is wrong with each field, tied to it for screen readers', async () => {
@@ -63,29 +82,31 @@ describe('DetailsForm', () => {
   });
 
   it('asks for age and every signup policy once the account switch is on', async () => {
-    const api = mockApi({ EarnRolePolicies: () => ok({ signupPolicies: POLICIES }) });
+    const api = mockApi({ ...CONTACT_FREE, EarnRolePolicies: () => ok({ signupPolicies: POLICIES }) });
     const { onSubmit, user } = renderForm();
     await typeContact(user);
     await user.click(screen.getByRole('switch', { name: copy.accountSwitch }));
 
     expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
-    const terms = await screen.findByRole('link', { name: fill(copy.policyLabel, { title: 'Terms of Service' }) });
-    expect(terms).toHaveAttribute('href', 'https://duncit.test/policies/terms');
-    expect(terms).toHaveAttribute('target', '_blank');
-    expect(api.ops()).toEqual(['EarnRolePolicies']);
+    const termsLabel = fill(copy.policyLabel, { title: 'Terms of Service' });
+    // The policy is read here, never on another site: no link out, the row opens it in the drawer.
+    expect(await screen.findByRole('button', { name: termsLabel })).toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(api.ops().filter((op) => op !== 'EarnRoleContactCheck')).toEqual(['EarnRolePolicies']);
 
     await submit(user);
     expect(await screen.findByText(copy.ageRequired)).toBeInTheDocument();
     expect(screen.getByText(fill(copy.policyRequired, { title: 'Terms of Service' }))).toBeInTheDocument();
 
-    const [age, termsBox, privacyBox] = screen.getAllByRole('checkbox');
-    await user.click(age);
-    await user.click(termsBox);
-    await user.click(privacyBox);
-    await user.click(termsBox);
+    await user.click(screen.getByRole('checkbox', { name: copy.ageLabel }));
+    // Ticking Privacy opens it; Accept (its short text is read at once) ticks it.
+    await user.click(screen.getByRole('checkbox', { name: fill(copy.policyLabel, { title: 'Privacy Policy' }) }));
+    await acceptOpenPolicy(user, 'Privacy Policy');
     await submit(user);
     expect(await screen.findByText(fill(copy.policyRequired, { title: 'Terms of Service' }))).toBeInTheDocument();
-    await user.click(termsBox);
+
+    await user.click(screen.getByRole('button', { name: termsLabel }));
+    await acceptOpenPolicy(user, 'Terms of Service');
     await submit(user);
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
@@ -107,10 +128,11 @@ describe('DetailsForm', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Policies are down');
     expect(screen.getByRole('button', { name: copy.detailsSubmit })).toBeEnabled();
     await user.click(screen.getByRole('button', { name: copy.retry }));
-    expect(await screen.findAllByRole('link')).toHaveLength(2);
+    // The age box plus one box per policy.
+    await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(3));
 
     await user.click(screen.getByRole('switch', { name: copy.accountSwitch }));
-    await waitFor(() => expect(screen.queryByRole('link')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole('checkbox')).not.toBeInTheDocument());
   });
 
   it('opens with what the visitor typed before', () => {

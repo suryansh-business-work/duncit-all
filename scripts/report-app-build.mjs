@@ -33,8 +33,9 @@
  *                            no changelog, no diff stat, no upload.
  *   DISPATCH_ID              set by the Tech portal; claims the row it already
  *                            created instead of opening a second one.
- *   APP                      CRM for the Duncit CRM app (app/crm-app); unset for the
- *                            member app (app/mobile-app). Picks the app.json read and
+ *   APP                      CRM for the Duncit CRM app (app/crm-app), VENUE for the
+ *                            Venue Studio app (app/venue-app); unset for the member
+ *                            app (app/mobile-app). Picks the app.json read and
  *                            the server's app field, and so its table and Slack channel.
  *   SIGNING_FINGERPRINT      SHA-256 of the certificate an Android build was signed
  *                            with, read by the signing step. Empty on iOS.
@@ -173,17 +174,17 @@ const { gql, gqlOnce, withRetry, resolveToken } = createCiClient({
 async function lastReportedSha(token, platform) {
   try {
     // The member app keeps the query it has always sent (an older server has no
-    // `app` argument); the CRM app asks for its own builds only.
+    // `app` argument); every other app asks for its own builds only.
     const query =
-      APP === 'CRM'
+      APP === 'DUNCIT'
         ? `query($platform: AppBuildPlatform!){
-            appBuildsTable(platform: $platform, app: CRM, query: { page_size: 5 }) { rows { commit_sha workflow_run_id } }
-          }`
-        : `query($platform: AppBuildPlatform!){
         appBuildsTable(platform: $platform, query: { page_size: 5 }) {
           rows { commit_sha workflow_run_id }
         }
-      }`;
+      }`
+        : `query($platform: AppBuildPlatform!){
+            appBuildsTable(platform: $platform, app: ${APP}, query: { page_size: 5 }) { rows { commit_sha workflow_run_id } }
+          }`;
     const data = await gql(
       query,
       { platform },
@@ -303,13 +304,13 @@ class StagingNotRecordable extends Error {
 
 /**
  * The same refusal for the app dimension: a server that has never heard of
- * `app` would record a Duncit CRM build as the member app — listed in its
+ * `app` would record a Duncit CRM or Venue Studio build as the member app — listed in its
  * table, announced in its channel and offered to its store listing.
  */
 class AppNotRecordable extends Error {
-  constructor() {
+  constructor(name) {
     super(
-      'This server cannot tell Duncit CRM builds apart yet (it predates the app field), so this build was not recorded or announced. Its files are on this run as artifacts. Deploy the server, then build again.'
+      `This server cannot tell ${name} builds apart yet (it predates the app field), so this build was not recorded or announced. Its files are on this run as artifacts. Deploy the server, then build again.`
     );
   }
 }
@@ -343,7 +344,7 @@ async function reportBuild(input, token) {
     // it the row would say PRODUCTION, and a build that talks to the staging
     // database would be offered to the stores.
     if (unknown.includes('app_env') && input.app_env === 'STAGING') throw new StagingNotRecordable();
-    if (unknown.includes('app') && input.app === 'CRM') throw new AppNotRecordable();
+    if (unknown.includes('app') && input.app && input.app !== 'DUNCIT') throw new AppNotRecordable(APP_NAME[input.app]);
     console.warn(
       `⚠ server predates this commit — resending without: ${unknown.join(', ')}`
     );
@@ -355,10 +356,14 @@ async function reportBuild(input, token) {
 
 /**
  * Which app this run built: APP=CRM for the Duncit CRM app (app/crm-app),
- * anything else for the member app (app/mobile-app), as every run before it.
+ * APP=VENUE for the Venue Studio app (app/venue-app), anything else for the
+ * member app (app/mobile-app), as every run before it.
  */
-const APP = (process.env.APP || '').trim().toUpperCase() === 'CRM' ? 'CRM' : 'DUNCIT';
-const APP_DIR = APP === 'CRM' ? 'crm-app' : 'mobile-app';
+const APP_DIRS = { DUNCIT: 'mobile-app', CRM: 'crm-app', VENUE: 'venue-app' };
+const APP_NAME = { DUNCIT: 'Duncit', CRM: 'Duncit CRM', VENUE: 'Venue Studio' };
+const SAID_APP = (process.env.APP || '').trim().toUpperCase();
+const APP = SAID_APP in APP_DIRS ? SAID_APP : 'DUNCIT';
+const APP_DIR = APP_DIRS[APP];
 
 function readVersion() {
   try {
@@ -417,8 +422,8 @@ function appEnv() {
 function reportIdentity(platform) {
   return {
     platform,
-    // Sent only for the CRM app, so the member app's reports stay byte-for-byte what they were.
-    ...(APP === 'CRM' ? { app: 'CRM' } : {}),
+    // Sent only for the other apps, so the member app's reports stay byte-for-byte what they were.
+    ...(APP === 'DUNCIT' ? {} : { app: APP }),
     ...appEnv(),
     dispatch_id: (process.env.DISPATCH_ID || '').trim(),
     // Only a push build has a GitHub actor worth naming; a portal build already

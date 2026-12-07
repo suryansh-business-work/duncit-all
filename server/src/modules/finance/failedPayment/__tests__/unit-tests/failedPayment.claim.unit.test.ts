@@ -18,6 +18,7 @@ jest.mock('@modules/support/ticket/ticket.service', () => ({
 jest.mock('../../failedPayment.verify', () => ({ verifyInBackground: jest.fn() }));
 jest.mock('@modules/platform/upload/privateMedia', () => ({ signedPrivateUrl: jest.fn() }));
 jest.mock('../../paymentEvent.service', () => ({ recordPaymentEvent: jest.fn().mockResolvedValue(true) }));
+jest.mock('@modules/finance/finance/finance.slack', () => ({ announcePaymentClaim: jest.fn() }));
 
 import { SERVER_ENV } from '@observability/log';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
@@ -28,6 +29,7 @@ import { verifyInBackground } from '../../failedPayment.verify';
 import { recordPaymentEvent } from '../../paymentEvent.service';
 import { reportPaymentFailure } from '../../failedPayment.report';
 import { submitPaymentDeductionClaim } from '../../failedPayment.claim';
+import { announcePaymentClaim } from '@modules/finance/finance/finance.slack';
 
 const m = (fn: unknown) => fn as jest.Mock;
 const USER = '65aa00000000000000000001';
@@ -35,7 +37,16 @@ const PAYMENT_DOC = '65aa00000000000000000002';
 const CASE_ID = '65aa00000000000000000003';
 const TICKET_ID = '65aa00000000000000000004';
 
-const payment = { _id: PAYMENT_DOC, payment_id: 'PAY-1', gateway: 'RAZORPAY', target_type: 'POD', pod_id: null, metadata: { razorpay_order_id: 'order_1' } };
+const payment = {
+  _id: PAYMENT_DOC,
+  payment_id: 'PAY-1',
+  gateway: 'RAZORPAY',
+  target_type: 'POD',
+  pod_id: null,
+  total: 499,
+  user_name: 'Asha',
+  metadata: { razorpay_order_id: 'order_1' },
+};
 const kase = (over: Record<string, unknown> = {}) => ({
   _id: CASE_ID,
   payment_id: 'PAY-1',
@@ -141,6 +152,15 @@ describe('submitPaymentDeductionClaim', () => {
       expect.objectContaining({ category: 'PAYMENT', payment_id: PAYMENT_DOC, body_text: expect.stringContaining('Transaction ID given: pay_1') })
     );
     expect(verifyInBackground).toHaveBeenCalledWith(CASE_ID);
+    // Finance hears about the claim on Slack, linked to its case.
+    expect(announcePaymentClaim).toHaveBeenCalledWith({
+      caseId: CASE_ID,
+      ticketNo: 'ST-NEW001',
+      paymentId: 'PAY-1',
+      amount: 499,
+      name: 'Asha',
+      evidence: 'TRANSACTION_ID',
+    });
   });
 
   it('reuses the buyer’s open ticket already linked to the payment (the timeout ticket)', async () => {
@@ -174,6 +194,7 @@ describe('submitPaymentDeductionClaim', () => {
     await expect(submitPaymentDeductionClaim(claimInput(), USER)).resolves.toMatchObject({ already_open: true, ticket_no: 'ST-CASE01' });
     expect(ticketService.createTicket).not.toHaveBeenCalled();
     expect(verifyInBackground).not.toHaveBeenCalled();
+    expect(announcePaymentClaim).not.toHaveBeenCalled();
   });
 
   it('tells a second, simultaneous claim to retry instead of opening a second ticket', async () => {

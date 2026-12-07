@@ -8,10 +8,15 @@
  */
 
 /**
- * The things an account can verify. EMAIL is settled by signing in; AADHAAR and
- * PAN are reviewed by an admin; BANK_ACCOUNT is confirmed by Razorpay's ₹1 check.
+ * The things an account can verify. EMAIL is settled by signing in; PHONE and
+ * WHATSAPP by a code sent to the account's own number (SMS, WhatsApp); AADHAAR
+ * and PAN are reviewed by an admin; BANK_ACCOUNT is confirmed by Razorpay's ₹1
+ * check.
  */
-export type VerificationType = 'IDENTITY' | 'ADDRESS' | 'EMAIL' | 'AADHAAR' | 'PAN' | 'BANK_ACCOUNT';
+export type VerificationType = 'IDENTITY' | 'ADDRESS' | 'EMAIL' | 'PHONE' | 'WHATSAPP' | 'AADHAAR' | 'PAN' | 'BANK_ACCOUNT';
+
+/** The account numbers a code can prove — the server's ContactPhoneField. */
+export type ContactField = 'PHONE' | 'WHATSAPP';
 
 /** Where the ₹1 bank check stands — the server's BankCheckState. */
 export type BankCheckState = 'IN_PROGRESS' | 'MATCHED' | 'MISMATCH' | 'FAILED';
@@ -107,6 +112,8 @@ export interface Verification {
   vendor_check?: VerificationVendorCheck | null;
   /** BANK_ACCOUNT: ₹1 checks the person may still start in the next 24 hours. */
   bank_attempts_left?: number | null;
+  /** PHONE / WHATSAPP: the number on the account, masked to its last four. Null when there is none. */
+  contact_number?: string | null;
 }
 
 /** The Aadhaar or PAN form's state: the number as typed. */

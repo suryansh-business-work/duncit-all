@@ -71,12 +71,12 @@ describe('VerificationPage', () => {
     expect(screen.getByTestId('items').textContent).toBe('IDENTITY:PENDING,ADDRESS:APPROVED,EMAIL:APPROVED');
   });
 
-  it('asks for every type, Aadhaar, PAN and the bank account included', async () => {
+  it('asks for every type, the phone, WhatsApp, Aadhaar, PAN and the bank account included', async () => {
     const sent: SentOperation[] = [];
     mount({ MyVerifications: { myVerifications: [] } }, sent);
     await screen.findByTestId('items');
     expect(sent.find((op) => op.name === 'MyVerifications')?.variables).toEqual({
-      types: ['IDENTITY', 'ADDRESS', 'EMAIL', 'AADHAAR', 'PAN', 'BANK_ACCOUNT'],
+      types: ['IDENTITY', 'ADDRESS', 'EMAIL', 'PHONE', 'WHATSAPP', 'AADHAAR', 'PAN', 'BANK_ACCOUNT'],
     });
   });
 

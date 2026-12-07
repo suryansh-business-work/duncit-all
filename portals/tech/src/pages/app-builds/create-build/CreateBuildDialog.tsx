@@ -15,6 +15,7 @@ import { useTranslation } from '@duncit/shell';
 import { notifyError, notifySuccess } from '@duncit/dialogs';
 import {
   APP_BUILD_TRIGGER_CONFIG,
+  submitsToPlayStore,
   TRIGGER_APP_BUILD,
   type AppBuildApp,
   type AppBuildPlatform,
@@ -26,7 +27,7 @@ import type { CreateBuildValues } from './create-build.types';
 interface Props {
   open: boolean;
   platform: AppBuildPlatform;
-  /** The Duncit CRM app builds the same artifacts, but never for a store. */
+  /** Which application: only the member app's build can be submitted to a store from here. */
   app?: AppBuildApp;
   onClose: () => void;
   /** Called after a build is queued, so the table shows it without a reload. */
@@ -41,7 +42,8 @@ interface Props {
  * explanation is the same dead end as a missing feature.
  */
 export default function CreateBuildDialog({ open, platform, app = 'DUNCIT', onClose, onQueued }: Readonly<Props>) {
-  const crm = app === 'CRM';
+  // Duncit CRM and Venue Studio build the same artifacts, but their workflows take no store submission.
+  const crm = !submitsToPlayStore(app);
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const { data, loading } = useQuery<{ appBuildTriggerConfig: AppBuildTriggerConfig }>(

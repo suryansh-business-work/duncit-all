@@ -1,27 +1,17 @@
 import { useState } from 'react';
-import { captchaErrorCode, type CaptchaCopy } from '@duncit/captcha';
-import { errorsOf, errorText, gqlRequest } from '../api';
-import { fill, type BookingCopy } from '../copy';
-import { REQUEST_EMAIL_OTP, VERIFY_EMAIL_OTP, type EmailOtpSent, type EmailProof } from '../operations';
+import { captchaErrorCode } from '@duncit/captcha';
+import { errorsOf, errorText, gqlRequest, fill, REQUEST_EMAIL_OTP, verifyEmailCode, type EmailOtpSent } from '@duncit/earn-meeting';
+import type { EmailStepProps } from '@duncit/earn-meeting/react';
 import { ERROR, PRIMARY_BUTTON } from '../ui';
 import { CaptchaField, type CaptchaValue } from './CaptchaField';
 import { CodeEntry } from './CodeEntry';
-
-interface Props {
-  graphqlUrl: string;
-  name: string;
-  email: string;
-  copy: BookingCopy;
-  captchaCopy: CaptchaCopy;
-  onVerified: (proof: EmailProof) => void;
-}
 
 /**
  * The email proof every booking needs: pass the human check, receive a code,
  * type it. The proof it returns is what books the call — nothing is written
  * without it.
  */
-export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerified }: Readonly<Props>) {
+export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerified }: Readonly<EmailStepProps>) {
   const [captcha, setCaptcha] = useState<CaptchaValue>({ token: '', answer: '' });
   const [captchaKey, setCaptchaKey] = useState(0);
   const [captchaError, setCaptchaError] = useState<string | null>(null);
@@ -40,10 +30,10 @@ export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerifi
     const input = { name, email, captcha_token: captcha.token, captcha_answer: captcha.answer.trim() };
     gqlRequest<{ requestEarnMeetingEmailOtp: EmailOtpSent }>(graphqlUrl, REQUEST_EMAIL_OTP, { input }, copy.genericError)
       .then((data) => setSent(data.requestEarnMeetingEmailOtp))
-      .catch((failure: unknown) => {
-        const code = captchaErrorCode(errorsOf(failure));
+      .catch((error: unknown) => {
+        const code = captchaErrorCode(errorsOf(error));
         if (code) setCaptchaError(captchaCopy[code]);
-        else setSendError(errorText(failure, copy.genericError));
+        else setSendError(errorText(error, copy.genericError));
       })
       .finally(() => {
         // A captcha code is spent whether the answer was right or wrong.
@@ -53,8 +43,7 @@ export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerifi
   };
 
   const verify = async (code: string) => {
-    const data = await gqlRequest<{ verifyEarnMeetingEmailOtp: EmailProof }>(graphqlUrl, VERIFY_EMAIL_OTP, { input: { email, code } }, copy.genericError);
-    onVerified(data.verifyEarnMeetingEmailOtp);
+    onVerified(await verifyEmailCode(graphqlUrl, email, code, copy.genericError));
   };
 
   if (sent) {

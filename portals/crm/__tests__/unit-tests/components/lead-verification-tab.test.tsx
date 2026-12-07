@@ -23,6 +23,7 @@ const verification = (type: string, over: Record<string, unknown> = {}) => ({
   status: 'PENDING',
   document_url: null,
   reject_reason: null,
+  contact_number: null,
   address: null,
   aadhaar_last4: null,
   pan_number: null,
@@ -58,6 +59,7 @@ describe('a lead’s Verification tab', () => {
           verification('PAN', { pan_number: '••••••234F', vendor_check: { __typename: 'VerificationVendorCheck', state: 'MISMATCH', registered_name: 'A RAO' } }),
           verification('AADHAAR', { status: 'APPROVED', aadhaar_last4: '5246' }),
           verification('EMAIL', { status: 'VERIFIED_BY_APP' }),
+          verification('PHONE', { status: 'NOT_SUBMITTED', contact_number: '+91 ******5678' }),
         ],
       }),
     ]);
@@ -66,6 +68,10 @@ describe('a lead’s Verification tab', () => {
     expect(screen.getByTestId('verification-PAN-record-name')).toHaveTextContent('Name on record: A RAO');
     expect(screen.getByTestId('lead-verification-AADHAAR-on-file')).toHaveTextContent('XXXX XXXX 5246');
     expect(screen.queryByTestId('lead-verification-EMAIL-on-file')).not.toBeInTheDocument();
+    expect(screen.getByTestId('lead-verification-PHONE-on-file')).toHaveTextContent('Number on file: +91 ******5678');
+    // Green and closed once verified, yellow and open while not: the shared accordion.
+    expect(screen.getByTestId('verification-PHONE')).toHaveAttribute('data-state', 'unverified');
+    expect(screen.getByTestId('verification-EMAIL')).toHaveAttribute('data-state', 'verified');
   });
 
   it('names an account with no name yet, and says when it has no verifications', async () => {

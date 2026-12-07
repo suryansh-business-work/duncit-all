@@ -4,10 +4,9 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import type { CrmSurveyAnswers } from '@duncit/utils';
-import { fill } from '../copy';
-import type { ActiveSurvey } from '../operations';
+import { fill, type ActiveSurvey } from '@duncit/earn-meeting';
 import { SurveyStep } from '../SurveyStep';
-import { copy, SURVEY } from './fixtures';
+import { copy, SURVEY } from '@duncit/earn-meeting/testing';
 
 function Harness({ survey = SURVEY, onContinue, onBack }: Readonly<{ survey?: ActiveSurvey; onContinue: () => void; onBack: (() => void) | null }>) {
   const [answers, setAnswers] = useState<CrmSurveyAnswers>({});

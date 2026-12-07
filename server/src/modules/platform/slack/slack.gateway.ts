@@ -49,6 +49,17 @@ const REQUIRED_SCOPES = new Map<string, string[]>([
   ['files.getUploadURLExternal', ['files:write']],
   ['files.completeUploadExternal', ['files:write']],
   ['files.delete', ['files:write']],
+  // Channel management (slack.admin.gateway.ts) — what the Duncit MCP's Slack
+  // tools and the Communications console's channel actions call.
+  ['conversations.create', ['channels:manage', 'groups:write']],
+  ['conversations.rename', ['channels:manage', 'groups:write']],
+  ['conversations.setTopic', ['channels:manage', 'groups:write']],
+  ['conversations.setPurpose', ['channels:manage', 'groups:write']],
+  ['conversations.archive', ['channels:manage', 'groups:write']],
+  ['conversations.invite', ['channels:manage', 'groups:write']],
+  ['conversations.kick', ['channels:manage', 'groups:write']],
+  ['conversations.members', ['channels:read', 'groups:read']],
+  ['users.lookupByEmail', ['users:read.email']],
 ]);
 
 /**
@@ -65,7 +76,15 @@ const REQUIRED_SCOPES = new Map<string, string[]>([
  * other Slack feature and loses only the videos, which the run row then says so
  * about. Marking it required would report every existing install as broken.
  */
-export const SLACK_OPTIONAL_SCOPES: string[] = ['channels:join', 'files:write'];
+export const SLACK_OPTIONAL_SCOPES: string[] = [
+  'channels:join',
+  'files:write',
+  // Channel management is the MCP's and the channel-actions menu's alone; a
+  // token without these still posts every alert, so they cannot be required.
+  'channels:manage',
+  'groups:write',
+  'users:read.email',
+];
 
 /** Every scope this gateway needs to do its job, deduped. */
 export const SLACK_BOT_SCOPES: string[] = [
@@ -171,13 +190,15 @@ async function slackCall(
   return data;
 }
 
-async function slackGet(method: string, params: Record<string, string>): Promise<any> {
+/** Exported for slack.admin.gateway.ts only — every other caller goes through a named function here. */
+export async function slackGet(method: string, params: Record<string, string>): Promise<any> {
   const token = await botToken();
   const qs = new URLSearchParams(params).toString();
   return slackCall(method, qs ? `?${qs}` : '', { method: 'GET' }, token);
 }
 
-async function slackPost(method: string, body: Record<string, unknown>): Promise<any> {
+/** Exported for slack.admin.gateway.ts only. */
+export async function slackPost(method: string, body: Record<string, unknown>): Promise<any> {
   const token = await botToken();
   return slackCall(
     method,
@@ -200,7 +221,7 @@ export interface SlackChannel {
   topic: string;
 }
 
-const toChannel = (c: any): SlackChannel => ({
+export const toChannel = (c: any): SlackChannel => ({
   id: String(c.id ?? ''),
   name: String(c.name ?? ''),
   is_private: !!c.is_private,
@@ -524,6 +545,10 @@ const SCOPE_PURPOSE: Record<string, string> = {
   'channels:join': 'Let this page add the bot to a public channel, instead of typing /invite in Slack.',
   'files:write':
     'Carry the e2e run recordings into the results channel, and remove them again when the run history is trimmed.',
+  'channels:manage':
+    'Create, rename, archive and set the topic of public channels, and add or remove people — from the Duncit MCP or the channel menu.',
+  'groups:write': 'The same channel management for private channels the bot is in.',
+  'users:read.email': 'Find a teammate by their work email, so the MCP can invite them to a channel.',
 };
 
 export interface SlackScopeStatus {

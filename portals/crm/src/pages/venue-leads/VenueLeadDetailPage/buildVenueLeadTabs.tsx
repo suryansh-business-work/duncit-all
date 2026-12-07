@@ -17,6 +17,7 @@ import { leadServicesTab } from '../../../components/leadServicesTab';
 import { leadSocialTab } from '../../../components/leadSocialTab';
 import { leadMediaTab } from '../../../components/lead-media/leadMediaTab';
 import { leadVerificationTab } from '../../../components/lead-verification-tab/leadVerificationTab';
+import { leadExternalSurveysTab } from '../../../components/external-surveys/leadExternalSurveysTab';
 import CommsLogsSection from '../../../components/CommsLogsSection';
 import { socialChatsTab } from '../../../components/social-chats/socialChatsTab';
 import ManualLogsTab from '../../../components/ManualLogsTab';
@@ -76,6 +77,7 @@ export function buildVenueLeadTabs({ lead, t, navigate, followUpLabel }: BuildAr
     leadServicesTab(lead.services_offered, t),
     leadMediaTab('VENUE_LEAD', lead.id, t),
     leadVerificationTab('VENUE_LEAD', lead.id, t),
+    leadExternalSurveysTab('VENUE_LEAD', lead.id, t),
 
     {
       value: 'survey',

@@ -53,7 +53,16 @@ export const appConfig = {
         { label: 'AiSensy', labelKey: 'shell.nav.aisensy', to: '/whatsapp/aisensy', icon: 'whatsapp' },
       ],
     },
-    { label: 'Slack', labelKey: 'shell.nav.slack', to: '/slack', icon: 'chat' },
+    {
+      // A group header, not a link: the workspace (channels, messages, the bot)
+      // and what Support and Finance posted there.
+      label: 'Slack', labelKey: 'shell.nav.slack',
+      icon: 'chat',
+      children: [
+        { label: 'Workspace', labelKey: 'shell.nav.slackWorkspace', to: '/slack', icon: 'chat' },
+        { label: 'Slack logs', labelKey: 'shell.nav.slackLogs', to: '/slack/logs', icon: 'article' },
+      ],
+    },
     {
       // MSG91's own records of the OTP widget that carries every phone code —
       // read live from MSG91, never copied here. Settings is the keys behind

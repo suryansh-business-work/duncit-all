@@ -1,9 +1,11 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { extname } from 'node:path';
 import { buildSiteMetaTags, injectSiteMeta } from '@duncit/brand/site-meta';
+import { productDomains } from '@duncit/utils';
 
 import { PORT } from './config';
 import { escapeXml, robotsTxt, sitemapXml } from './crawl';
+import { startProductDomainsRefresh, withProductDomains } from './domains';
 import { distFile, indexHtml, sendBody, sendServiceWorker, sendStatic } from './files';
 import { manifestJson } from './manifest';
 import { isServerRenderedPath } from '../src/app/route-paths';
@@ -54,14 +56,16 @@ function withRootText(html: string, head: PageHead): string {
  * The plain shell (200) if the API cannot say.
  */
 async function renderPage(path: string, url: string): Promise<{ html: string; status: number }> {
-  const html = indexHtml();
+  // One snapshot per page: the server render and the browser's hydration draw the same links.
+  const domains = productDomains();
+  const html = withProductDomains(indexHtml(), domains);
   try {
     const head = await headFor(path);
     if (!head) return { html, status: 200 };
     const tags = [buildSiteMetaTags(head.meta), ...head.structured.map(jsonLdTag), faviconTag(head.favicon)].filter(Boolean).join('\n    ');
     const page = injectSiteMeta(html, tags);
     const status = head.notFound ? 404 : 200;
-    const rendered = !head.notFound && isServerRenderedPath(path) ? await renderStorePage(url) : null;
+    const rendered = !head.notFound && isServerRenderedPath(path) ? await renderStorePage(url, domains) : null;
     if (rendered) return { html: injectApp(page, rendered), status: Math.max(status, rendered.status) };
     return { html: withRootText(page, head), status };
   } catch {
@@ -96,6 +100,9 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   const page = await renderPage(path, req.url ?? path);
   sendBody(req, res, page.html, HTML_TYPE, NO_CACHE, {}, page.status);
 }
+
+// The Duncit addresses (Tech → Environment → Product Domains), loaded now and refreshed in the background.
+startProductDomainsRefresh();
 
 const server = createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {

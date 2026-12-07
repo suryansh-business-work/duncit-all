@@ -5,8 +5,8 @@ import type { VerificationTone, VerificationType } from './types';
  * VerificationLog model allows, with the copy each one reads as. Framework-free,
  * so a Tamagui twin can read it too.
  */
-export const VERIFICATION_LOG_VENDORS = ['SANDBOX', 'CASHFREE', 'SUREPASS', 'RAZORPAY', 'MANUAL'] as const;
-export const VERIFICATION_LOG_ACTIONS = ['PAN_CHECK', 'AADHAAR_OTP', 'AADHAAR_VERIFY', 'BANK_CHECK', 'REVIEW', 'SETTINGS'] as const;
+export const VERIFICATION_LOG_VENDORS = ['SANDBOX', 'CASHFREE', 'SUREPASS', 'RAZORPAY', 'MANUAL', 'MSG91', 'AISENSY'] as const;
+export const VERIFICATION_LOG_ACTIONS = ['PAN_CHECK', 'AADHAAR_OTP', 'AADHAAR_VERIFY', 'BANK_CHECK', 'REVIEW', 'SETTINGS', 'PHONE_OTP', 'PHONE_VERIFY', 'WHATSAPP_OTP', 'WHATSAPP_VERIFY'] as const;
 
 export type VerificationLogVendor = (typeof VERIFICATION_LOG_VENDORS)[number];
 export type VerificationLogAction = (typeof VERIFICATION_LOG_ACTIONS)[number];

@@ -32,7 +32,7 @@ export const chatOf = (run: Pick<IAutomationRun, 'provider' | 'account_key' | 'c
 
 type MediaKind = 'IMAGE' | 'VIDEO' | 'AUDIO' | 'DOCUMENT';
 
-interface Outgoing {
+export interface Outgoing {
   kind: 'TEXT' | MediaKind;
   text: string;
   media_url?: string;
@@ -62,16 +62,24 @@ export async function noteSend(run: IAutomationRun, ok: boolean, text: string, d
   });
 }
 
-async function viaOpenWa(run: IAutomationRun, out: Outgoing): Promise<string> {
-  const phone = run.contact.phone;
+/**
+ * One message out of a linked OpenWA number, under the same rules a person in
+ * the CRM is held to: opt-outs refused, the number's daily limit counted, the
+ * message shown in the CRM chat under `senderName`. Throws with the reason when
+ * the gateway refuses it.
+ */
+export async function sendOpenWaMessage(account: string, phone: string, out: Outgoing, senderName: string): Promise<string> {
   const content = checkContent({ kind: out.kind, text: out.text, media_url: out.media_url ?? null, file_name: out.file_name ?? null });
   await assertMayWrite(phone);
-  const conn = await whatsappService.getConnection(run.account_key || DEFAULT_NUMBER);
+  const conn = await whatsappService.getConnection(account || DEFAULT_NUMBER);
   await assertMaySend(conn);
-  const result = await deliver(conn, { ...content, phone }, { id: null, name: `${BOT_SENDER_PREFIX}${run.flow_name}`.slice(0, 120) });
+  const result = await deliver(conn, { ...content, phone }, { id: null, name: senderName.slice(0, 120) });
   if (!result.ok) throw new Error(result.reason);
   return `Sent from ${conn.phone ?? 'the linked number'}`;
 }
+
+const viaOpenWa = (run: IAutomationRun, out: Outgoing): Promise<string> =>
+  sendOpenWaMessage(run.account_key || DEFAULT_NUMBER, run.contact.phone, out, `${BOT_SENDER_PREFIX}${run.flow_name}`);
 
 async function viaAisensy(run: IAutomationRun, out: Outgoing): Promise<string> {
   if (out.kind !== 'TEXT') throw new Error('An AiSensy bot sends files only inside an approved template');

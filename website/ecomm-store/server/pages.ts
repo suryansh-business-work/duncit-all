@@ -6,7 +6,7 @@ import { isStorePath } from '../src/app/route-paths';
 import { firstFilled } from '../src/lib/text';
 
 import { askApi } from './api';
-import { SITE_URL } from './config';
+import { siteUrl } from './config';
 import {
   SEO_BRANDS,
   SEO_CATEGORY,
@@ -76,7 +76,7 @@ const faviconOf = (s: SeoSettings): string => s.active_occasion?.favicon_url || 
 /** The store home: its head, plus who runs the store and the site itself as JSON-LD. */
 function homeHead(s: SeoSettings): PageHead {
   const head = baseHead(s, '/');
-  const url = `${SITE_URL}/`;
+  const url = `${siteUrl()}/`;
   const organization = buildOrganizationJsonLd({
     name: s.store_name,
     url,
@@ -98,7 +98,7 @@ function baseHead(s: SeoSettings, path: string, title = ''): PageHead {
     meta: {
       title: firstFilled(title, s.seo_title, s.store_name),
       description: clip(firstFilled(s.seo_description, s.tagline)),
-      url: `${SITE_URL}${path}`,
+      url: `${siteUrl()}${path}`,
       siteName: s.store_name,
       imageUrl: s.og_image_url || null,
     },
@@ -111,11 +111,11 @@ async function productHead(s: SeoSettings, slug: string, path: string): Promise<
   const data = await askApi<{ storeProduct: SeoProduct | null }>(SEO_PRODUCT, { slug });
   const product = data?.storeProduct;
   if (!product) return null;
-  const url = `${SITE_URL}${path}`;
+  const url = `${siteUrl()}${path}`;
   const description = clip(firstFilled(product.seo_description, product.short_description, product.description, s.seo_description));
   const crumbs: Crumb[] = [
-    { name: s.store_name, url: `${SITE_URL}/` },
-    ...product.breadcrumbs.map((b) => ({ name: b.name, url: `${SITE_URL}/c/${encodeURIComponent(b.slug)}` })),
+    { name: s.store_name, url: `${siteUrl()}/` },
+    ...product.breadcrumbs.map((b) => ({ name: b.name, url: `${siteUrl()}/c/${encodeURIComponent(b.slug)}` })),
     { name: product.title, url },
   ];
   const structured: unknown[] = [productLd(product, url, description), breadcrumbList(crumbs)];
@@ -141,10 +141,10 @@ async function shelfHead(s: SeoSettings, kind: ShelfKind, slug: string, path: st
   const data = await askApi<Record<string, SeoShelf | null>>(query, { slug });
   const shelf = data?.[field];
   if (!shelf) return null;
-  const url = `${SITE_URL}${path}`;
+  const url = `${siteUrl()}${path}`;
   const image = firstFilled(shelf.banner_url, shelf.image_url);
-  const crumbs: Crumb[] = [{ name: s.store_name, url: `${SITE_URL}/` }];
-  if (shelf.parent) crumbs.push({ name: shelf.parent.name, url: `${SITE_URL}/c/${encodeURIComponent(shelf.parent.slug)}` });
+  const crumbs: Crumb[] = [{ name: s.store_name, url: `${siteUrl()}/` }];
+  if (shelf.parent) crumbs.push({ name: shelf.parent.name, url: `${siteUrl()}/c/${encodeURIComponent(shelf.parent.slug)}` });
   crumbs.push({ name: shelf.name, url });
   return {
     meta: {
@@ -165,10 +165,10 @@ async function brandHead(s: SeoSettings, slug: string, path: string): Promise<Pa
   const data = await askApi<{ storeBrands: SeoBrand[] }>(SEO_BRANDS);
   const brand = data?.storeBrands.find((b) => b.slug === slug);
   if (!brand) return null;
-  const url = `${SITE_URL}${path}`;
+  const url = `${siteUrl()}${path}`;
   const crumbs: Crumb[] = [
-    { name: s.store_name, url: `${SITE_URL}/` },
-    { name: copy('ecommStore.menu.brands'), url: `${SITE_URL}/brands` },
+    { name: s.store_name, url: `${siteUrl()}/` },
+    { name: copy('ecommStore.menu.brands'), url: `${siteUrl()}/brands` },
     { name: brand.name, url },
   ];
   return {
@@ -188,7 +188,7 @@ async function pageHead(s: SeoSettings, slug: string, path: string): Promise<Pag
     meta: {
       title: firstFilled(page.seo_title, page.title),
       description: clip(firstFilled(page.seo_description, s.seo_description)),
-      url: `${SITE_URL}${path}`,
+      url: `${siteUrl()}${path}`,
       siteName: s.store_name,
       imageUrl: s.og_image_url || null,
     },

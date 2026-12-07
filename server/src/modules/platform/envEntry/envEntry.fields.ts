@@ -65,6 +65,8 @@ interface EnvCategoryEntry {
   apiDocsUrl?: string;
   /** Files that read the category directly (generated). */
   usedIn: string[];
+  /** A blank field falls back to the server's process.env (Product Domains). */
+  envFallback?: true;
   fields: EnvFieldDef[];
 }
 
@@ -166,6 +168,7 @@ function readCategory(raw: unknown, category: string): EnvCategoryEntry {
     docUrl: text(raw, 'docUrl', category),
     ...(apiDocsUrl === undefined ? {} : { apiDocsUrl }),
     usedIn: textList(raw, 'usedIn', category),
+    ...(raw.envFallback === true ? { envFallback: true as const } : {}),
     fields: fields.map((field) => readField(field, category)),
   };
 }
@@ -273,10 +276,11 @@ export const SECRET_FIELDS: string[] = Array.from(
  * from (every field with an `envKey` in the registry). Anything not listed
  * falls through to process.env unchanged.
  */
-export const ENV_KEY_MAP: Record<string, { category: EnvCategory; field: string }> = Object.fromEntries(
-  ENV_CATEGORIES.flatMap((category) =>
-    CATEGORY_FIELDS[category].flatMap((field) => (field.envKey ? [[field.envKey, { category, field: field.name }]] : []))
-  )
+export const ENV_KEY_MAP: Record<string, { category: EnvCategory; field: string; envFallback?: true }> = Object.fromEntries(
+  ENV_CATEGORIES.flatMap((category) => {
+    const fallback = entryOf(category).envFallback ? { envFallback: true as const } : {};
+    return CATEGORY_FIELDS[category].flatMap((field) => (field.envKey ? [[field.envKey, { category, field: field.name, ...fallback }]] : []));
+  })
 );
 
 export function maskSecret(value: string) {

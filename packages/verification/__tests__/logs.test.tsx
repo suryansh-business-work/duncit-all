@@ -124,7 +124,7 @@ describe('verificationLogColumns', () => {
 
   it('filters only on what the server allows, with every option named', () => {
     const vendor = column('vendor') as { options?: { value: string; label: string }[] };
-    expect(vendor.options?.map((o) => o.label)).toEqual(['Sandbox', 'Cashfree', 'Surepass', 'Razorpay', 'Manual']);
+    expect(vendor.options?.map((o) => o.label)).toEqual(['Sandbox', 'Cashfree', 'Surepass', 'Razorpay', 'Manual', 'MSG91 (SMS)', 'AiSensy (WhatsApp)']);
     expect(column('message').filterable).toBe(false);
     expect(column('user_name').sortable).toBe(false);
   });

@@ -37,7 +37,7 @@ export default function ReleasesTable({ store, app, rows, onRowClick, ariaLabel 
   const fetchRows = useMemo(() => clientTableFetch(rows, searchOf, columns), [rows, columns]);
   const base = store === 'APP_STORE' ? 'tech-store-releases-apple' : 'tech-store-releases-play';
   // The member app's ids predate the split and keep saved column choices.
-  const tableId = app === 'CRM' ? `${base}-crm` : base;
+  const tableId = app === 'DUNCIT' ? base : `${base}-${app.toLowerCase()}`;
 
   return (
     <DuncitTable<StoreReleaseRow>

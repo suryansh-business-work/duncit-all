@@ -523,6 +523,27 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       retrying: 'Not saved yet. Duncit CRM tries again by itself when you are online.',
       loggingOff: 'Call logging is off. Turn on “Log calls with CRM contacts” in Settings.',
       unknown: 'Unknown number',
+      close: 'Close',
+      save: 'Save',
+      outcome: 'How did the call go?',
+      statusHint: 'Earlier stages are greyed out: a lead only moves forward.',
+      noteHint: 'Type it, or tap the mic and speak.',
+      statusLoading: 'Loading the lead’s stages…',
+      statusFailed: 'Could not load the lead’s stages.',
+    },
+    dictation: {
+      start: 'Speak the note',
+      stop: 'Stop listening',
+      listening: 'Listening… tap stop when you are done.',
+      permission: 'Allow the microphone to speak your note. You can still type it.',
+      failed: 'Could not hear you. Try again, or type the note.',
+    },
+    /** A chat box (Ask AI, the assistants, WhatsApp): its mic and its Send. */
+    composer: {
+      speak: 'Speak your message',
+      micPermission: 'Allow the microphone to speak your message. You can still type it.',
+      micFailed: 'Could not hear you. Try again, or type your message.',
+      sending: 'Sending…',
     },
     calling: {
       title: 'Calling & recording',

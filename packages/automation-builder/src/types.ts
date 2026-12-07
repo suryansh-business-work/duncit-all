@@ -169,6 +169,14 @@ export interface PromptOption {
   kind: string;
 }
 
+/** One onboarding engine action an OpenWA bot step may run: its exits and the {{onboarding.*}} values it reads and writes. */
+export interface OnboardingActionOption {
+  action: string;
+  exits: string[];
+  reads: string[];
+  writes: string[];
+}
+
 export interface AutomationOptions {
   channel: AutomationChannel;
   /** The step kinds this channel (and provider) may use — the palette offers exactly these. */
@@ -186,6 +194,8 @@ export interface AutomationOptions {
   email_templates: EmailTemplateOption[];
   email_categories: string[];
   mailboxes: MailboxOption[];
+  /** OpenWA bots only (empty elsewhere). Optional so a server that predates the onboarding step still loads the builder. */
+  onboarding_actions?: OnboardingActionOption[];
 }
 
 /** One row of the flows list — the list never needs the graph itself. */

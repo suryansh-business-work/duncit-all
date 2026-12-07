@@ -210,8 +210,11 @@ export function documentNumberCopy(kind: 'AADHAAR' | 'PAN', autoCheck: boolean) 
  * nothing is on file or the type carries no number.
  */
 export function verificationOnFile(
-  item: Readonly<Pick<Verification, 'type' | 'aadhaar_last4' | 'pan_number' | 'bank'>>,
+  item: Readonly<Pick<Verification, 'type' | 'aadhaar_last4' | 'pan_number' | 'bank' | 'contact_number'>>,
 ): { labelKey: string; value: string } | null {
+  if (item.type === 'PHONE' || item.type === 'WHATSAPP') {
+    return item.contact_number ? { labelKey: 'verification.numberOnFile', value: item.contact_number } : null;
+  }
   if (item.type === 'AADHAAR' || item.type === 'PAN') {
     const config = DOCUMENT_NUMBER_CONFIG[item.type];
     const value = config.onFile(item);

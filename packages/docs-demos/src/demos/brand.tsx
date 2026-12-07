@@ -33,6 +33,11 @@ export default defineDemos('brand', [
             'The "Earn with Duncit" drifting photo wall on every home page except earnwith\'s own; with graphqlUrl + site it follows Website portal > Earn with Duncit and carries the floating Earn pill.',
         },
         { name: 'EarnPill.astro', renders: 'The floating, dismissible "Earn with Duncit" pill that jumps to the section.' },
+        {
+          name: 'OnboardingMeeting.astro + onboarding-meeting',
+          renders:
+            '"Set an onboarding meeting with us" on every home page: five role cards (Venue, Host, Club Admin, Brand, Freelancer), each opening its Earn with Duncit role page at /<role>/#book; relative links on earnwith itself, and the e-commerce store reuses the same link builder.',
+        },
         { name: 'ThemeToggle.astro', renders: 'The always-visible light/dark button for a site top bar; every toggle on a page stays in step.' },
         { name: 'ScrollReveal.astro', renders: 'Arms data-reveal / data-reveal-group scroll animations; nothing hides for no-JS or reduced motion.' },
         {

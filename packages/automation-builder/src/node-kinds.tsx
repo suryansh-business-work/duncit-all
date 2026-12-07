@@ -13,6 +13,7 @@ import TextsmsIcon from '@mui/icons-material/Textsms';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
 import CallSplitIcon from '@mui/icons-material/CallSplit';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
+import HowToRegIcon from '@mui/icons-material/HowToReg';
 import { DEFAULT_TAKEOVER_HOURS } from './limits';
 import type { AutomationChannel, NodeData } from './types';
 
@@ -40,7 +41,8 @@ export type NodeKind =
   | 'delay'
   | 'set_variable'
   | 'http_request'
-  | 'handover';
+  | 'handover'
+  | 'onboarding_action';
 
 /** The palette colour family a card's edge strip and icon take. */
 export type NodeTone = 'primary' | 'info' | 'warning' | 'secondary' | 'neutral';
@@ -156,6 +158,14 @@ export const NODE_KINDS: Record<NodeKind, NodeKindMeta> = {
     icon: SupportAgentIcon,
     tone: 'primary',
     defaults: () => ({ hours: DEFAULT_TAKEOVER_HOURS, note: '' }),
+  },
+  // The server offers this kind on OpenWA bots only (node_kinds), so the palette shows it nowhere else.
+  onboarding_action: {
+    labelKey: 'ai.automation.kinds.onboarding_action',
+    hintKey: 'ai.automation.kindHints.onboarding_action',
+    icon: HowToRegIcon,
+    tone: 'secondary',
+    defaults: () => ({ action: '' }),
   },
 };
 

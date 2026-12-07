@@ -147,12 +147,15 @@ export const pubIssue = (doc: IStoreReleaseIssue) => ({
 });
 
 /** The member app's keys are the ones it has always had; Duncit CRM's carry its name. */
+/** Each named app's issues are told apart by a prefix; the member app's keys stay as they always were. */
+const appPrefix = (app: AppBuildApp): string => (app === 'DUNCIT' ? '' : `${app}:`);
+
 const dedupeKey = (
   app: AppBuildApp,
   store: ReleaseStore,
   kind: ReleaseIssueKind,
   row: Pick<StoreReleaseRow, 'version' | 'build_number' | 'state'>
-) => `${app === 'CRM' ? 'CRM:' : ''}${store}:${kind}:${row.version}:${row.build_number}:${row.state}`;
+) => `${appPrefix(app)}${store}:${kind}:${row.version}:${row.build_number}:${row.state}`;
 
 /** Advice, then the notices — in that order, so the mail carries the suggestion. */
 async function announceIssue(issue: IStoreReleaseIssue, userId?: string): Promise<void> {
@@ -377,7 +380,7 @@ export async function logRejection(input: LogRejectionInput, user: AuthUser): Pr
     state: 'MANUAL',
     reviewer_message: message,
     store_ref: version,
-    dedupe_key: `${app === 'CRM' ? 'CRM:' : ''}${input.store}:MANUAL:${version}:${Date.now()}`,
+    dedupe_key: `${appPrefix(app)}${input.store}:MANUAL:${version}:${Date.now()}`,
     detected_at: new Date(),
     detected_by: by,
   });

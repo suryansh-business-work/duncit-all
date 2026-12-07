@@ -39,10 +39,13 @@ import {
   channelKeysFor,
   CRM_CHANNEL_CONFIG_FIELDS,
   CRM_CHANNEL_ENV_KEYS,
-  CRM_WORKFLOW_FILES,
   MEMBER_CHANNEL_ENV_KEYS,
+  VENUE_CHANNEL_CONFIG_FIELDS,
+  VENUE_CHANNEL_ENV_KEYS,
+  workflowFileFor,
+  workflowSubmitsToPlay,
 } from './appBuild.apps';
-import { configuredIdentifier, MOBILE_APPS, otherApp } from './appRegistry';
+import { appOwningIdentifier, MOBILE_APPS } from './appRegistry';
 import { appleEntryState, playEntryState, pubReleaseRecord } from './releaseEntryState';
 import {
   dispatchWorkflow,
@@ -50,16 +53,6 @@ import {
   requireGithubRepoConfig,
   workflowRunsUrl,
 } from '@utils/github-actions';
-
-/**
- * Which workflow file builds each platform. Stays here rather than in the
- * gateway: the gateway dispatches ANY workflow, and E2E Tests dispatches a
- * different one through it.
- */
-const WORKFLOW_FILE: Record<AppBuildPlatform, string> = {
-  ANDROID: 'android-build.yml',
-  IOS: 'ios-build.yml',
-};
 
 /** Where CI build artifacts land on ImageKit (release-notify's folder). */
 export const APP_BUILDS_FOLDER = '/app-builds';
@@ -587,9 +580,9 @@ async function assertReportedIdentity(
   }
   const bundleId = optionalStr(input.bundle_id);
   if (!bundleId) return;
-  const theirs = await configuredIdentifier(otherApp(app), input.platform);
-  if (bundleId === theirs) {
-    throw badInput(`${bundleId} is ${MOBILE_APPS[otherApp(app)].name}; it cannot be recorded as ${MOBILE_APPS[app].name}.`);
+  const owner = await appOwningIdentifier(app, input.platform, bundleId);
+  if (owner) {
+    throw badInput(`${bundleId} is ${MOBILE_APPS[owner].name}; it cannot be recorded as ${MOBILE_APPS[app].name}.`);
   }
 }
 
@@ -860,13 +853,15 @@ export const appBuildService = {
     const platform: AppBuildPlatform = input.platform;
     const appEnv: AppBuildEnv = input.app_env;
     const app = appOf(input.app);
-    // The CRM app builds for both platforms (APK and AAB, or an IPA) but is
-    // never submitted to Google Play from here: its workflows declare no
-    // submission input.
+    // The CRM and Venue Studio apps build for both platforms (APK and AAB, or
+    // an IPA) but their workflows never submit to Google Play: they declare no
+    // submission input. Their AABs go to Play from the portal instead.
     const artifacts = requestedArtifacts(platform, input.artifacts);
-    const submitToPlayStore =
-      app === 'CRM' ? false : playStoreSubmission(input.submit_to_play_store, platform, appEnv, artifacts);
-    const workflow = app === 'CRM' ? CRM_WORKFLOW_FILES[platform] : WORKFLOW_FILE[platform];
+    const submitsToPlay = workflowSubmitsToPlay(app);
+    const submitToPlayStore = submitsToPlay
+      ? playStoreSubmission(input.submit_to_play_store, platform, appEnv, artifacts)
+      : false;
+    const workflow = workflowFileFor(app, platform);
     const ref = optionalStr(input.ref) || DEFAULT_REF[appEnv];
     const cfg = await requireGithubRepoConfig();
 
@@ -902,11 +897,11 @@ export const appBuildService = {
       // Only Android declares an artifacts input, because only Android has a
       // choice to make. The dispatch API refuses any input a workflow does not
       // declare — 422 "Unexpected inputs provided" — so sending it to iOS
-      // anyway would fail every iOS build before it started. The CRM Android
-      // workflow takes the artifact list but has no Play submission input.
+      // anyway would fail every iOS build before it started. The CRM and Venue
+      // Studio Android workflows take the artifact list but no Play submission.
       if (platform === 'ANDROID') {
         inputs.artifacts = artifacts.join(',');
-        if (app !== 'CRM') inputs.submit_to_play_store = String(submitToPlayStore);
+        if (submitsToPlay) inputs.submit_to_play_store = String(submitToPlayStore);
       }
       await dispatchWorkflow(cfg, workflow, ref, inputs);
     } catch (err) {
@@ -954,6 +949,8 @@ export const appBuildService = {
       ios_staging_channel: optionalStr(await getRuntimeEnvValue(STAGING_CHANNEL_ENV_KEY.IOS)) || null,
       crm_channel: optionalStr(await getRuntimeEnvValue(CRM_CHANNEL_ENV_KEYS.PRODUCTION)) || null,
       crm_staging_channel: optionalStr(await getRuntimeEnvValue(CRM_CHANNEL_ENV_KEYS.STAGING)) || null,
+      venue_channel: optionalStr(await getRuntimeEnvValue(VENUE_CHANNEL_ENV_KEYS.PRODUCTION)) || null,
+      venue_staging_channel: optionalStr(await getRuntimeEnvValue(VENUE_CHANNEL_ENV_KEYS.STAGING)) || null,
       last_reported_at: latest?.created_at?.toISOString() ?? null,
       last_reported_by: optionalStr(latest?.reported_by) || null,
       play_store_configured: play.configured,
@@ -1008,6 +1005,8 @@ export const appBuildService = {
     ios_staging_channel?: string | null;
     crm_channel?: string | null;
     crm_staging_channel?: string | null;
+    venue_channel?: string | null;
+    venue_staging_channel?: string | null;
   }) {
     const entry = await slackEntry();
     if (!entry) {
@@ -1033,6 +1032,12 @@ export const appBuildService = {
     }
     if (input.crm_staging_channel !== undefined) {
       set[CRM_CHANNEL_CONFIG_FIELDS.STAGING] = optionalStr(input.crm_staging_channel);
+    }
+    if (input.venue_channel !== undefined) {
+      set[VENUE_CHANNEL_CONFIG_FIELDS.PRODUCTION] = optionalStr(input.venue_channel);
+    }
+    if (input.venue_staging_channel !== undefined) {
+      set[VENUE_CHANNEL_CONFIG_FIELDS.STAGING] = optionalStr(input.venue_staging_channel);
     }
     if (Object.keys(set).length > 0) {
       await EnvEntryModel.updateOne({ _id: entry._id }, { $set: set });

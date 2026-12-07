@@ -31,6 +31,21 @@ jest.mock('expo-audio', () => ({
   useAudioPlayerStatus: jest.fn(() => ({ playing: false, currentTime: 0, duration: 0 })),
 }));
 
+// expo-speech-recognition reads its native module at import, which jest does not
+// have. The note mic uses it; by default the phone has no recognizer (no mic is
+// drawn). Dictation specs switch isRecognitionAvailable on and drive the events.
+jest.mock('expo-speech-recognition', () => ({
+  __esModule: true,
+  ExpoSpeechRecognitionModule: {
+    isRecognitionAvailable: jest.fn(() => false),
+    requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+    start: jest.fn(),
+    stop: jest.fn(),
+    abort: jest.fn(),
+  },
+  useSpeechRecognitionEvent: jest.fn(),
+}));
+
 jest.mock('expo-background-task', () => ({
   registerTaskAsync: jest.fn().mockResolvedValue(undefined),
   unregisterTaskAsync: jest.fn().mockResolvedValue(undefined),

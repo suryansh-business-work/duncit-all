@@ -44,7 +44,7 @@ export const MCP_CATEGORIES = [
   { key: 'support', label: 'Support', description: 'FAQs, tickets and support chats.' },
   { key: 'moderation', label: 'Moderation', description: 'Content moderation and user reports.' },
   { key: 'crm', label: 'CRM', description: 'Leads, communication logs, call prompts, email verification, reminders, surveys and WhatsApp leads.' },
-  { key: 'onboarding', label: 'Onboarding', description: 'Onboarding meetings, intros and lead surveys.' },
+  { key: 'onboarding', label: 'Onboarding', description: 'Onboarding meetings, intros, lead surveys, external (duncit.com) surveys with their responses, dashboard and logs, and the onboarding team questions and answers.' },
   { key: 'communications', label: 'Communications', description: 'Email templates and logs, mail automation, WhatsApp templates and campaigns, SMS, Slack, and CRM calls: every call with its carrier (Twilio or Vobiz), cost and recording, the AI agent latency, each call timeline, and the Vobiz balance and call records.' },
   { key: 'marketing', label: 'Marketing', description: 'Marketing, short links, social publishing, Reel Studio, Google Drive (connected accounts, My Drive, Shared with me, Shared Drives, search, folder trees, stats, duplicates, upload, rename, move, copy, share, trash, download, diagnostics and import into the Media Library) and Instagram lead search and outreach.' },
   { key: 'analytics', label: 'Analytics', description: 'Product and entity analytics, App Insights (Google Play and App Store statistics), analytics mails, alerts and Google Analytics.' },
@@ -56,7 +56,7 @@ export const MCP_CATEGORIES = [
   },
   { key: 'targets', label: 'Targets', description: 'The Growth Calculator (preview, save, edit, duplicate and delete growth and revenue target calculations) and monthly employee targets: assign goals, track and review submissions, and the month-end reminder settings, plus the dashboard summary (the current month targets by status, the review queue and the newest growth plan).' },
   { key: 'logs', label: 'Logs & monitoring', description: 'Telemetry, status reports and the GraphQL monitor.' },
-  { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the two mobile applications (Duncit and Duncit CRM): builds, testing, releases, store listings, signing and private distribution.' },
+  { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the three mobile applications (Duncit, Duncit CRM and Venue Studio): builds, testing, releases, store listings, signing and private distribution.' },
   {
     key: 'openwa',
     label: 'OpenWA (WhatsApp gateway)',
@@ -269,6 +269,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   aiPromptLibraryTypeDefs: 'ai',
   openAiUsageTypeDefs: 'ai',
   openAiModelTypeDefs: 'ai',
+  chatModelTypeDefs: 'ai',
+  // A live microphone recording from a portal chat: an agent never has one to send.
+  chatVoiceTypeDefs: null,
   speechTypeDefs: 'ai',
   aiFeatureTypeDefs: 'ai',
   aiLimitsTypeDefs: 'ai',
@@ -344,8 +347,11 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   meetingTypeDefs: 'onboarding',
   earnMeetingTypeDefs: 'onboarding',
+  onboardingIntegrationTypeDefs: 'onboarding',
   onboardingIntroTypeDefs: 'onboarding',
+  onboardingQuestionTypeDefs: 'onboarding',
   leadSurveyTypeDefs: 'onboarding',
+  externalSurveyTypeDefs: 'onboarding',
 
   emailFragmentTypeDefs: 'communications',
   emailLogTypeDefs: 'communications',
@@ -363,6 +369,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   waCampaignTypeDefs: 'communications',
   msg91TypeDefs: 'communications',
   slackTypeDefs: 'communications',
+  slackAlertTypeDefs: 'communications',
 
   marketingTypeDefs: 'marketing',
   crmAudienceTypeDefs: 'marketing',

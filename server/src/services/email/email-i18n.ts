@@ -13,6 +13,8 @@ import { RENTAL_EMAIL_FALLBACK } from "./catalogue/catalogue.rentals";
 import { GIFT_CARD_ORDER_EMAIL_FALLBACK } from "./catalogue/catalogue.giftCardOrders";
 import { COMMISSION_OFFER_EMAIL_FALLBACK } from "./catalogue/catalogue.commissionOffers";
 import { AI_LIMIT_EMAIL_FALLBACK } from "./catalogue/catalogue.aiLimits";
+import { SLACK_ALERT_FALLBACK } from "./catalogue/catalogue.slackAlerts";
+import { SURVEY_EMAIL_FALLBACK } from "./catalogue/catalogue.surveys";
 
 /**
  * Localized copy for MJML emails (CLAUDE.md rule 38).
@@ -49,6 +51,8 @@ export const EMAIL_FALLBACK: Record<string, string> = {
   ...GIFT_CARD_ORDER_EMAIL_FALLBACK,
   ...COMMISSION_OFFER_EMAIL_FALLBACK,
   ...AI_LIMIT_EMAIL_FALLBACK,
+  ...SLACK_ALERT_FALLBACK,
+  ...SURVEY_EMAIL_FALLBACK,
   "email.common.greeting": "Hi",
   "email.common.regards": "Thanks",
   "email.common.supportNote":

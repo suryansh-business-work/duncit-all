@@ -1,12 +1,23 @@
 import type { ReactNode } from 'react';
 import type { Control } from 'react-hook-form';
-import type { DocumentNumberValues, OtpValues } from '@duncit/verification';
+import {
+  otpStepCopy,
+  type DocumentNumberValues,
+  type OtpStepProps,
+  type OtpValues,
+} from '@duncit/verification';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { KycPill } from './KycPill';
+
+interface OtpStepViewProps extends OtpStepProps {
+  control: Control<OtpValues>;
+  /** A line under the "sent to" status, such as the test code. */
+  note?: ReactNode;
+}
 
 interface NumberStepProps {
   control: Control<DocumentNumberValues>;
@@ -45,29 +56,17 @@ export function AadhaarNumberStep({ control, busy, onSubmit, footer }: Readonly<
   );
 }
 
-interface OtpStepProps {
-  control: Control<OtpValues>;
-  busy: boolean;
-  /** The Aadhaar the OTP went to, as XXXX XXXX 1234. */
-  sentTo: string;
-  onSubmit: () => void;
-  onChangeNumber: () => void;
-}
-
-/** Step 2: the six-digit OTP, then Verify — or back to the number. */
-export function AadhaarOtpStep({
-  control,
-  busy,
-  sentTo,
-  onSubmit,
-  onChangeNumber,
-}: Readonly<OtpStepProps>) {
+/** Step 2: the six-digit OTP, then Verify — or back to the first step. */
+export function AadhaarOtpStep(props: Readonly<OtpStepViewProps>) {
+  const { control, busy, sentTo, onSubmit, onChangeNumber, note } = props;
+  const { testIdPrefix, sentKey, backKey } = otpStepCopy(props);
   const { t } = useTranslation();
   return (
-    <YStack gap={12} testID="verification-aadhaar-otp-step">
-      <Text testID="verification-aadhaar-otp-sent" role="status" fontSize={14} color="$color">
-        {t('verification.otpSent')} {sentTo}
+    <YStack gap={12} testID={`${testIdPrefix}-otp-step`}>
+      <Text testID={`${testIdPrefix}-otp-sent`} role="status" fontSize={14} color="$color">
+        {t(sentKey)} {sentTo}
       </Text>
+      {note}
       <FormTextField
         control={control}
         name="otp"
@@ -81,14 +80,14 @@ export function AadhaarOtpStep({
       />
       <XStack gap={10} flexWrap="wrap">
         <KycPill
-          testID="verification-aadhaar-verify-otp"
+          testID={`${testIdPrefix}-verify-otp`}
           label={busy ? t('verification.verifyingOtp') : t('verification.verifyOtp')}
           busy={busy}
           onPress={onSubmit}
         />
         <KycPill
-          testID="verification-aadhaar-change-number"
-          label={t('verification.changeNumber')}
+          testID={`${testIdPrefix}-change-number`}
+          label={t(backKey)}
           disabled={busy}
           onPress={onChangeNumber}
         />

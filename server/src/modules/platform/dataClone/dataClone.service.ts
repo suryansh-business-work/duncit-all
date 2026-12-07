@@ -18,6 +18,7 @@ import {
   describeCloneEndpoints,
   EXCLUDED_COLLECTIONS,
   resolveCloneEndpoints,
+  SCRUBBED_FIELDS,
   type CloneEndpoints,
 } from './dataClone.config';
 import { DataCloneJobModel, type DataCloneJobDoc } from './dataClone.model';
@@ -170,6 +171,16 @@ async function copyDocuments(
   return { copied, bytes };
 }
 
+/** Blank the sealed fields SCRUBBED_FIELDS names, on the documents that hold one. */
+export async function scrubSealedFields(target: mongo.Collection, name: string): Promise<void> {
+  const fields = SCRUBBED_FIELDS[name];
+  if (!fields) return;
+  await target.updateMany(
+    { $or: fields.map((field) => ({ [field]: { $ne: null } })) },
+    { $set: Object.fromEntries(fields.map((field) => [field, null])) },
+  );
+}
+
 /**
  * Copy exactly one collection. Returns false when it failed — the caller keeps
  * going, so one bad collection never costs the whole clone.
@@ -193,6 +204,7 @@ async function copyCollection(
     await dropTargetCollection(targetDb, name);
     const target = targetDb.collection(name);
     const { copied, bytes } = await copyDocuments(jobId, source, target, name);
+    await scrubSealedFields(target, name);
     await copyIndexes(source, target);
     await setCollectionFields(jobId, name, {
       status: 'DONE',

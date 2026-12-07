@@ -125,6 +125,19 @@ removed, the builder sends `routeRemovalMap(index, count)` with the change. The 
 is dropped, and each later arrow moves up one place, so it stays on the keywords it was drawn for.
 A handover has no exits, because the flow ends there.
 
+## The onboarding step (OpenWA only)
+
+OpenWA bots also get **Onboarding step** (`onboarding_action`), the Duncit Onboarding Assistant's
+building block. The step stores `{ action, exits }`. The actions it offers, with their exits and the
+`{{onboarding.*}}` values each one reads and writes, come from `automationOptions.onboarding_actions`.
+So an author picks "Book the meeting" and never types an endpoint, an API field or a key. The
+inspector shows the picked action's values as tokens, and every later text field offers the values
+it saves. Picking an action saves the exits the server gave it, and `onboardingExitsOf` draws the
+step from them, so the builder keeps no second copy: for example `book` → `ok` / `failed` and
+`status` → `found` / `none`. An unpicked action has a single `next`,
+and the server refuses to activate the flow until an action is picked. Changing the action drops the
+arrows of exits it no longer has. AiSensy bots and email flows never offer this step.
+
 ## Bot settings never send half-done canvas work
 
 Bot settings save through `saveAutomationFlow` like the canvas does, but they send the graph **as

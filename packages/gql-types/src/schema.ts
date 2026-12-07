@@ -5370,6 +5370,18 @@ export type AutomationNodeInput = {
   y?: InputMaybe<Scalars['Float']['input']>;
 };
 
+/** One preconfigured onboarding action: it calls the onboarding engine, so a flow carries no URL or credential. */
+export type AutomationOnboardingAction = {
+  __typename?: 'AutomationOnboardingAction';
+  action: Scalars['String']['output'];
+  /** The exits the step offers, e.g. ok / invalid. */
+  exits: Array<Scalars['String']['output']>;
+  /** Variables it reads besides the reply. */
+  reads: Array<Scalars['String']['output']>;
+  /** Variables it writes, for later messages to use. */
+  writes: Array<Scalars['String']['output']>;
+};
+
 /**
  * Everything the builder picks from, for one channel. The WhatsApp fields are
  * empty on an email flow and vice versa, so one query serves both builders.
@@ -5384,6 +5396,8 @@ export type AutomationOptions = {
   mailboxes: Array<AutomationMailbox>;
   /** The step kinds this channel (and, for WhatsApp, this provider) may use. */
   node_kinds: Array<Scalars['String']['output']>;
+  /** The onboarding engine actions an OpenWA bot may use, with their exits and variable mapping. Empty elsewhere. */
+  onboarding_actions: Array<AutomationOnboardingAction>;
   project_configured: Scalars['Boolean']['output'];
   prompts: Array<AutomationPromptOption>;
   saved_campaign_names: Array<WaCampaignNameOption>;
@@ -27205,10 +27219,18 @@ export type MeetingSlot = {
 
 /** Where an onboarding meeting was requested. */
 export type MeetingSource =
+  /** A partner integration through the Onboarding API. */
+  | 'API'
   /** The apps' Earn gate (mWeb, Android, iOS). */
   | 'APP'
+  /** Booked by CRM staff for a lead. */
+  | 'CRM'
+  /** Booked through Duncit MCP. */
+  | 'MCP'
   /** The Earn with Duncit website. */
-  | 'WEBSITE';
+  | 'WEBSITE'
+  /** The Duncit Onboarding Assistant on WhatsApp (OpenWA). */
+  | 'WHATSAPP';
 
 export type MeetingStatus =
   | 'CANCELLED'
@@ -28381,6 +28403,7 @@ export type Mutation = {
   createAisensyTemplate: AisensyTemplateDraft;
   createAnalyticsAlert: AnalyticsAlert;
   createAnalyticsMailSubscription: AnalyticsMailSubscription;
+  /** scopes defaults to the venue API scopes; pick from apiKeyScopes, e.g. onboarding:availability:read. */
   createApiKey: CreatedApiKey;
   createAppPopup: AppPopup;
   /** Adds custom context to the assistant's prompt for some roles, people, apps or pages. */
@@ -28473,6 +28496,8 @@ export type Mutation = {
   createMembershipPlan: MembershipPlan;
   createNotification: Notification;
   createOfficialStatus: OfficialStatus;
+  /** Creates a partner API client and its key. The key is returned once. */
+  createOnboardingApiClient: OnboardingIntegrationWithKey;
   createOnboardingQuestion: OnboardingQuestion;
   createPartnerPod: Pod;
   createPaymentReleaseRequest: PaymentReleaseRequest;
@@ -28789,6 +28814,7 @@ export type Mutation = {
   /** Delete a look someone made. Built-in looks are archived instead. */
   deleteOccasionTheme: Scalars['Boolean']['output'];
   deleteOfficialStatus: Scalars['Boolean']['output'];
+  deleteOnboardingCallbackHook: Scalars['Boolean']['output'];
   deleteOnboardingQuestion: Scalars['Boolean']['output'];
   /** Partner: delete a saved connection. Refused while a brand uses it. */
   deletePartnerIntegration: Scalars['Boolean']['output'];
@@ -30160,6 +30186,8 @@ export type Mutation = {
   retryHrPayrollPayout: HrPayrollLine;
   /** Run a failed or partly completed run again, through its own workflow. */
   retryMarketingRun: MarketingRun;
+  /** Sends a FAILED or DEAD delivery again now. */
+  retryOnboardingDelivery: OnboardingDelivery;
   /**
    * Re-run the checkout work that did not land, and answer with the fresh audit.
    *
@@ -30239,6 +30267,8 @@ export type Mutation = {
   /** End a connection — your own, or anyone's for MCP managers. */
   revokeMcpConnection: McpConnection;
   revokeMyTableApiToken: TableApiAccess;
+  /** Revokes the client's key and switches it off. Its logs stay. */
+  revokeOnboardingApiClient: OnboardingIntegration;
   /**
    * Undo a cancellation: the pod becomes visible again, reclaiming the venue slot
    * and the product stock the cancellation released. Refunds already paid out are
@@ -30258,6 +30288,8 @@ export type Mutation = {
   rollbackWebsiteOccasion: WebsiteOccasion;
   /** Issues a new token; every URL built from the previous one stops working. */
   rotateMyTableApiToken: TableApiAccess;
+  /** Revokes the client's key and issues a new one, returned once. */
+  rotateOnboardingApiKey: OnboardingIntegrationWithKey;
   /**
    * Rotate the address-hash salt. The strongest erasure available: every hash
    * written before it stops being comparable to anything after, so a visitor
@@ -30292,6 +30324,8 @@ export type Mutation = {
   runDbBackup: DbBackup;
   /** Run one agent now, as the signed-in person. Answers with the marketing run's id; the work goes on in the background. */
   runMarketingAgent: Scalars['ID']['output'];
+  /** Runs every read-only endpoint once. Nothing is booked, changed or emailed. */
+  runOnboardingSafeTests: Array<OnboardingApiTestResult>;
   /** Run every safe read against the live gateway and keep each result as that capability's last test. */
   runOpenwaLiveChecks: Array<OpenWaLiveCheckResult>;
   /** Runs up to 40 steps in order and stops at the first that fails. Never types passwords, codes or cards. */
@@ -30363,6 +30397,8 @@ export type Mutation = {
   saveMyBrandPickupLocation: BrandPickupLocation;
   /** Design a look: no key creates one, a key changes that one (only the fields sent). An agent asked to design a festival sends a full OccasionThemeInput here. */
   saveOccasionTheme: OccasionTheme;
+  saveOnboardingCallbackHook: OnboardingSavedHook;
+  saveOnboardingChannelSettings: OnboardingChannelSettings;
   /** Create (no id) or edit a sequence. A Marketing Editor may only save one that is not active. */
   saveOutreachSequence: OutreachSequence;
   /** Partner: add (omit id) or update a saved connection and check it against the vendor right away. */
@@ -31216,6 +31252,10 @@ export type Mutation = {
   testEnvVobizCall: EnvTestRichResult;
   /** Ask the store whether this application's credentials reach this application's record, and keep the answer. Releases nothing. Tech/Super admin only. */
   testMobileConnection: MobileConnectionResult;
+  /** Runs one read-only endpoint, exactly as a partner's request would. */
+  testOnboardingApi: OnboardingApiTestResult;
+  /** Sends one signed sample event to the hook now. */
+  testOnboardingCallbackHook: OnboardingDelivery;
   /** Opens a browser, signs in, and closes it again. */
   testSimulatorAccount: SimulatorAccount;
   /** Places the steps neatly. */
@@ -31486,6 +31526,7 @@ export type Mutation = {
   /** Replace the occasional-icon windows (Marketing → Occasions → App icons). */
   updateOccasionalIcons: Array<OccasionalIcon>;
   updateOfficialStatus: OfficialStatus;
+  updateOnboardingIntegration: OnboardingIntegration;
   updateOnboardingIntro: OnboardingIntro;
   updateOnboardingQuestion: OnboardingQuestion;
   /** When a model counts as high cost, and how early a shutdown is warned about. */
@@ -33203,6 +33244,7 @@ export type MutationCreateAnalyticsMailSubscriptionArgs = {
 
 export type MutationCreateApiKeyArgs = {
   name: Scalars['String']['input'];
+  scopes?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 
@@ -33528,6 +33570,11 @@ export type MutationCreateNotificationArgs = {
 
 export type MutationCreateOfficialStatusArgs = {
   input: OfficialStatusInput;
+};
+
+
+export type MutationCreateOnboardingApiClientArgs = {
+  input: OnboardingApiClientInput;
 };
 
 
@@ -34460,6 +34507,11 @@ export type MutationDeleteOccasionThemeArgs = {
 
 export type MutationDeleteOfficialStatusArgs = {
   status_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteOnboardingCallbackHookArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -37414,6 +37466,11 @@ export type MutationRetryMarketingRunArgs = {
 };
 
 
+export type MutationRetryOnboardingDeliveryArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationRetryPaymentStepsArgs = {
   payment_doc_id: Scalars['ID']['input'];
   step_keys?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -37658,6 +37715,11 @@ export type MutationRevokeMcpConnectionArgs = {
 };
 
 
+export type MutationRevokeOnboardingApiClientArgs = {
+  key: Scalars['ID']['input'];
+};
+
+
 export type MutationRevokePodCancellationArgs = {
   pod_doc_id: Scalars['ID']['input'];
 };
@@ -37703,6 +37765,11 @@ export type MutationRollbackWebsiteOccasionArgs = {
   expected_version: Scalars['Int']['input'];
   id: Scalars['ID']['input'];
   to_version: Scalars['Int']['input'];
+};
+
+
+export type MutationRotateOnboardingApiKeyArgs = {
+  key: Scalars['ID']['input'];
 };
 
 
@@ -37929,6 +37996,16 @@ export type MutationSaveMyBrandPickupLocationArgs = {
 export type MutationSaveOccasionThemeArgs = {
   input: OccasionThemeInput;
   key?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationSaveOnboardingCallbackHookArgs = {
+  input: OnboardingCallbackHookInput;
+};
+
+
+export type MutationSaveOnboardingChannelSettingsArgs = {
+  input: OnboardingChannelSettingsInput;
 };
 
 
@@ -40085,6 +40162,18 @@ export type MutationTestMobileConnectionArgs = {
 };
 
 
+export type MutationTestOnboardingApiArgs = {
+  endpoint_id: Scalars['ID']['input'];
+  params?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationTestOnboardingCallbackHookArgs = {
+  event?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationTestSimulatorAccountArgs = {
   id: Scalars['ID']['input'];
 };
@@ -41032,6 +41121,12 @@ export type MutationUpdateOccasionalIconsArgs = {
 export type MutationUpdateOfficialStatusArgs = {
   input: OfficialStatusInput;
   status_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateOnboardingIntegrationArgs = {
+  input: OnboardingIntegrationUpdateInput;
+  key: Scalars['ID']['input'];
 };
 
 
@@ -42893,6 +42988,290 @@ export type OfficialStatusTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type OnboardingApiCatalogue = {
+  __typename?: 'OnboardingApiCatalogue';
+  /** Header that carries the API key. */
+  auth_header: Scalars['String']['output'];
+  /** Path every endpoint sits under, relative to the API host. */
+  base_url: Scalars['String']['output'];
+  endpoints: Array<OnboardingApiEndpoint>;
+  events: Array<Scalars['String']['output']>;
+  scopes: Array<Scalars['String']['output']>;
+};
+
+export type OnboardingApiClientInput = {
+  /** What the partner is called, up to 80 characters. */
+  name: Scalars['String']['input'];
+  /** Requests per minute, 1 to 600. Defaults to 60. */
+  rate_limit_per_minute?: InputMaybe<Scalars['Int']['input']>;
+  /** Onboarding scopes the key may use; see onboardingApiCatalogue.scopes. */
+  scopes: Array<Scalars['String']['input']>;
+};
+
+/** One endpoint of the public Onboarding REST API, as the docs and Test API show it. */
+export type OnboardingApiEndpoint = {
+  __typename?: 'OnboardingApiEndpoint';
+  /** NONE, or EMAIL_CODE when the request must carry the applicant's email-code grant (email_token). */
+  applicant_proof: Scalars['String']['output'];
+  group: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  method: Scalars['String']['output'];
+  params: Array<OnboardingApiParam>;
+  /** Path under base_url, e.g. /availability/dates. */
+  path: Scalars['String']['output'];
+  request_example?: Maybe<Scalars['String']['output']>;
+  response_example: Scalars['String']['output'];
+  /** The API-key scope the endpoint needs. */
+  scope: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+  /** Read-only endpoints can be run from the Test API button; booking and changes cannot. */
+  testable: Scalars['Boolean']['output'];
+};
+
+/** One parameter of an Onboarding API endpoint. */
+export type OnboardingApiParam = {
+  __typename?: 'OnboardingApiParam';
+  description: Scalars['String']['output'];
+  /** query or body. */
+  in: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  required: Scalars['Boolean']['output'];
+  type: Scalars['String']['output'];
+};
+
+export type OnboardingApiTestResult = {
+  __typename?: 'OnboardingApiTestResult';
+  correlation_id: Scalars['String']['output'];
+  duration_ms: Scalars['Int']['output'];
+  endpoint_id: Scalars['ID']['output'];
+  error: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+  /** The response as JSON, masked. */
+  response: Scalars['String']['output'];
+};
+
+/** An applicant's onboarding meeting as staff and the bot see it. */
+export type OnboardingApplicantStatus = {
+  __typename?: 'OnboardingApplicantStatus';
+  approval_status: Scalars['String']['output'];
+  cancel_reason?: Maybe<Scalars['String']['output']>;
+  kind: Scalars['String']['output'];
+  kind_label: Scalars['String']['output'];
+  meeting_id: Scalars['ID']['output'];
+  meeting_link?: Maybe<Scalars['String']['output']>;
+  request_no?: Maybe<Scalars['String']['output']>;
+  reschedule_count: Scalars['Int']['output'];
+  slot_at?: Maybe<Scalars['String']['output']>;
+  slot_date: Scalars['String']['output'];
+  slot_time: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+};
+
+/** A partner endpoint that receives signed onboarding events. */
+export type OnboardingCallbackHook = {
+  __typename?: 'OnboardingCallbackHook';
+  enabled: Scalars['Boolean']['output'];
+  events: Array<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  last_failure_at?: Maybe<Scalars['String']['output']>;
+  last_success_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  /** Last four characters of the signing secret. */
+  secret_hint: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  url: Scalars['String']['output'];
+};
+
+export type OnboardingCallbackHookInput = {
+  /** Defaults to true. */
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Events the hook receives; see onboardingApiCatalogue.events. */
+  events: Array<Scalars['String']['input']>;
+  /** Leave out to create a hook; give it to edit one. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** What the hook is called, up to 80 characters. */
+  name: Scalars['String']['input'];
+  /** A public https URL. Private and local addresses are refused. */
+  url: Scalars['String']['input'];
+};
+
+export type OnboardingChannelSettings = {
+  __typename?: 'OnboardingChannelSettings';
+  events: Array<OnboardingEventChannel>;
+  /** The OpenWA account key onboarding messages go out from. */
+  openwa_account: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type OnboardingChannelSettingsInput = {
+  /** Only the events to change; the rest stay as they are. */
+  events?: InputMaybe<Array<OnboardingEventChannelInput>>;
+  /** OpenWA account key to send from; required once any event is on. */
+  openwa_account?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** One event sent on one channel (WEBHOOK or OPENWA) to one target, with its retries. */
+export type OnboardingDelivery = {
+  __typename?: 'OnboardingDelivery';
+  attempts: Scalars['Int']['output'];
+  channel: Scalars['String']['output'];
+  correlation_id: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  event: Scalars['String']['output'];
+  history: Array<OnboardingDeliveryAttempt>;
+  hook_id?: Maybe<Scalars['ID']['output']>;
+  id: Scalars['ID']['output'];
+  idempotency_key: Scalars['String']['output'];
+  last_error: Scalars['String']['output'];
+  meeting_id?: Maybe<Scalars['ID']['output']>;
+  next_attempt_at?: Maybe<Scalars['String']['output']>;
+  /** The body sent, as JSON, with the phone masked. */
+  payload: Scalars['String']['output'];
+  /** PENDING, SUCCESS, FAILED (a test) or DEAD (gave up after every retry). */
+  status: Scalars['String']['output'];
+  test: Scalars['Boolean']['output'];
+};
+
+export type OnboardingDeliveryAttempt = {
+  __typename?: 'OnboardingDeliveryAttempt';
+  at: Scalars['String']['output'];
+  duration_ms: Scalars['Int']['output'];
+  error: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+  status_code?: Maybe<Scalars['Int']['output']>;
+};
+
+export type OnboardingDeliveryTablePage = {
+  __typename?: 'OnboardingDeliveryTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<OnboardingDelivery>;
+  total: Scalars['Int']['output'];
+};
+
+/** Which channels carry one onboarding event. */
+export type OnboardingEventChannel = {
+  __typename?: 'OnboardingEventChannel';
+  /** Sent by the email system with its own templates and rules. */
+  email: Scalars['Boolean']['output'];
+  event: Scalars['String']['output'];
+  openwa: Scalars['Boolean']['output'];
+  /** False for an event OpenWA never carries (the email code). */
+  openwa_available: Scalars['Boolean']['output'];
+  openwa_text: Scalars['String']['output'];
+  /** True when switching OpenWA on moves this WhatsApp message off AiSensy. */
+  replaces_aisensy: Scalars['Boolean']['output'];
+};
+
+export type OnboardingEventChannelInput = {
+  /** An event from onboardingApiCatalogue.events. */
+  event: Scalars['String']['input'];
+  /** Send this event on OpenWA too. Moves it off AiSensy where replaces_aisensy is true. */
+  openwa: Scalars['Boolean']['input'];
+  /** The WhatsApp message. Placeholders: {{name}} {{kind}} {{date}} {{time}} {{link}} {{request_no}} {{reason}}. Up to 2000 characters. */
+  openwa_text?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A built-in channel (WEBSITE, OPENWA, EMAIL, MCP) or a partner API client. */
+export type OnboardingIntegration = {
+  __typename?: 'OnboardingIntegration';
+  enabled: Scalars['Boolean']['output'];
+  key: Scalars['ID']['output'];
+  key_last_used_at?: Maybe<Scalars['String']['output']>;
+  /** First characters of the client's live key; null when it has none. */
+  key_prefix?: Maybe<Scalars['String']['output']>;
+  kind: Scalars['String']['output'];
+  last_error: Scalars['String']['output'];
+  last_failure_at?: Maybe<Scalars['String']['output']>;
+  last_success_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  rate_limit_per_minute: Scalars['Int']['output'];
+  scopes: Array<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** One validation finding: PASS, WARN or FAIL. */
+export type OnboardingIntegrationCheck = {
+  __typename?: 'OnboardingIntegrationCheck';
+  detail: Scalars['String']['output'];
+  key: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+};
+
+export type OnboardingIntegrationHealth = {
+  __typename?: 'OnboardingIntegrationHealth';
+  deliveries_dead: Scalars['Int']['output'];
+  deliveries_failed: Scalars['Int']['output'];
+  deliveries_pending: Scalars['Int']['output'];
+  integrations: Array<OnboardingIntegrationHealthRow>;
+  openwa_connected_accounts: Array<Scalars['String']['output']>;
+};
+
+export type OnboardingIntegrationHealthRow = {
+  __typename?: 'OnboardingIntegrationHealthRow';
+  enabled: Scalars['Boolean']['output'];
+  healthy: Scalars['Boolean']['output'];
+  key: Scalars['ID']['output'];
+  kind: Scalars['String']['output'];
+  last_failure_at?: Maybe<Scalars['String']['output']>;
+  last_success_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+};
+
+/** One line of the Integration Logs. Credentials, codes, tokens, emails and phones are masked before they are stored. */
+export type OnboardingIntegrationLog = {
+  __typename?: 'OnboardingIntegrationLog';
+  applicant_id: Scalars['String']['output'];
+  correlation_id: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  crm_lead_id: Scalars['String']['output'];
+  delivery_id?: Maybe<Scalars['ID']['output']>;
+  duration_ms: Scalars['Int']['output'];
+  error: Scalars['String']['output'];
+  event_type: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  integration: Scalars['String']['output'];
+  /** API_REQUEST, CALLBACK, WHATSAPP_IN, WHATSAPP_OUT, EMAIL, MEETING, BOT_SESSION, MCP_TOOL or DELIVERY_RECEIPT. */
+  kind: Scalars['String']['output'];
+  meeting_id: Scalars['String']['output'];
+  request: Scalars['String']['output'];
+  request_no: Scalars['String']['output'];
+  response: Scalars['String']['output'];
+  retry_count: Scalars['Int']['output'];
+  source?: Maybe<Scalars['String']['output']>;
+  /** SUCCESS, FAILED, RETRYING or SKIPPED. */
+  status: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+};
+
+export type OnboardingIntegrationLogTablePage = {
+  __typename?: 'OnboardingIntegrationLogTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<OnboardingIntegrationLog>;
+  total: Scalars['Int']['output'];
+};
+
+export type OnboardingIntegrationUpdateInput = {
+  /** Switch the integration on or off. Off refuses its requests and messages at once. */
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** New name, up to 80 characters. */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Requests per minute, 1 to 600. */
+  rate_limit_per_minute?: InputMaybe<Scalars['Int']['input']>;
+  /** API clients only: the scopes the key may use. */
+  scopes?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type OnboardingIntegrationWithKey = {
+  __typename?: 'OnboardingIntegrationWithKey';
+  integration: OnboardingIntegration;
+  /** The full API key, shown exactly once. It is never stored and cannot be shown again. */
+  raw_key: Scalars['String']['output'];
+};
+
 /** The rich-text intro shown first on each onboarding flow — blank fields skip straight to the category picker. */
 export type OnboardingIntro = {
   __typename?: 'OnboardingIntro';
@@ -43002,6 +43381,13 @@ export type OnboardingQuestionTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<OnboardingQuestion>;
   total: Scalars['Int']['output'];
+};
+
+export type OnboardingSavedHook = {
+  __typename?: 'OnboardingSavedHook';
+  hook: OnboardingCallbackHook;
+  /** The signing secret of a NEW hook, shown exactly once; null after an edit. */
+  secret?: Maybe<Scalars['String']['output']>;
 };
 
 /** Duncit's social links, shown with their icons on the onboarding survey pages — a blank link is hidden. */
@@ -50574,6 +50960,8 @@ export type Query = {
   analyticsCities: Array<AnalyticsCity>;
   analyticsMailSettings: AnalyticsMailSettings;
   analyticsMailSubscriptions: Array<AnalyticsMailSubscription>;
+  /** Every scope a developer key may carry (venue API and Onboarding API). */
+  apiKeyScopes: Array<Scalars['String']['output']>;
   /** Where builds are announced, when CI last reported one, whether each store is connected and what the next iOS build signs with. Tech/Super admin only. */
   appBuildSettings: AppBuildSettings;
   /** Whether builds can be started from here (GitHub is connected), the repository, and the branch each environment builds from. Tech/Super admin only. */
@@ -52360,6 +52748,21 @@ export type Query = {
   officialStatuses: Array<OfficialStatus>;
   /** Marketing > Status. Marketing/Super admin only. */
   officialStatusesTable: OfficialStatusTablePage;
+  /** The public Onboarding REST API: endpoints, parameters, scopes, examples and callback events. */
+  onboardingApiCatalogue: OnboardingApiCatalogue;
+  /** An applicant's meeting by its booking reference. */
+  onboardingApplicantStatus?: Maybe<OnboardingApplicantStatus>;
+  onboardingCallbackHooks: Array<OnboardingCallbackHook>;
+  /** Which events go by email, OpenWA or both, and the OpenWA messages. */
+  onboardingChannelSettings: OnboardingChannelSettings;
+  /** Callbacks and OpenWA messages sent, with each attempt. */
+  onboardingDeliveriesTable: OnboardingDeliveryTablePage;
+  onboardingIntegrationHealth: OnboardingIntegrationHealth;
+  onboardingIntegrationLog?: Maybe<OnboardingIntegrationLog>;
+  /** The Integration Logs, masked. */
+  onboardingIntegrationLogsTable: OnboardingIntegrationLogTablePage;
+  /** Every onboarding integration with its switch, scopes, rate limit and last success. */
+  onboardingIntegrations: Array<OnboardingIntegration>;
   /** Onboarding-intro copy for the four onboarding flows, read before the category picker. */
   onboardingIntro: OnboardingIntro;
   /** Onboarding list of meetings (calendar + tables). */
@@ -53603,6 +54006,8 @@ export type Query = {
   usersTable: UserTablePage;
   /** Check a scoring model without saving it. Empty when valid. PUBLISH mode needs exactly 100%. */
   validateCrmLeadQualityConfig: Array<CrmLeadQualityIssue>;
+  /** Everything that would stop an applicant booking on any channel, worst first. */
+  validateOnboardingIntegration: Array<OnboardingIntegrationCheck>;
   /**
    * Check a reel against the networks it is going to: length within each
    * network's reel limit, a portrait frame where the network wants one, sound,
@@ -57937,6 +58342,26 @@ export type QueryOfficialStatusesArgs = {
 
 
 export type QueryOfficialStatusesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryOnboardingApplicantStatusArgs = {
+  request_no: Scalars['String']['input'];
+};
+
+
+export type QueryOnboardingDeliveriesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryOnboardingIntegrationLogArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryOnboardingIntegrationLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 

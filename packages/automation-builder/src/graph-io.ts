@@ -1,5 +1,6 @@
 import type { Edge, Node } from '@xyflow/react';
 import { isNodeKind, type NodeKind } from './node-kinds';
+import { onboardingExitsOf } from './onboarding';
 import type { FlowEdgeDto, FlowNodeDto, NodeData } from './types';
 
 /**
@@ -113,6 +114,8 @@ export function exitsOf(kind: NodeKind, config: NodeData): string[] {
       return [...routesOf(config).map((_route, index) => `route:${index}`), 'other'];
     case 'handover':
       return [];
+    case 'onboarding_action':
+      return onboardingExitsOf(config);
     default:
       return ['next'];
   }

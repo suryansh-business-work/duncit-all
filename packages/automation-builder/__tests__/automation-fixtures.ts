@@ -8,7 +8,15 @@ import type { NodeKind } from '../src/node-kinds';
 /** What the server offers an AiSensy bot (kindsFor in automation.graph.ts). */
 export const AISENSY_KINDS = ['trigger', 'send_text', 'ai_compose', 'ai_classify', 'keyword_router', 'condition', 'wait_for_reply', 'delay', 'set_variable', 'http_request', 'handover', 'send_whatsapp'];
 /** What the server offers an OpenWA bot. */
-export const OPENWA_KINDS = ['trigger', 'send_text', 'ai_compose', 'ai_classify', 'keyword_router', 'condition', 'wait_for_reply', 'delay', 'set_variable', 'http_request', 'handover', 'send_media'];
+export const OPENWA_KINDS = ['trigger', 'send_text', 'ai_compose', 'ai_classify', 'keyword_router', 'condition', 'wait_for_reply', 'delay', 'set_variable', 'http_request', 'handover', 'send_media', 'onboarding_action'];
+
+/** What the server offers an OpenWA bot's onboarding step (onboardingActionOptions), trimmed to four. */
+export const ONBOARDING_ACTIONS = [
+  { action: 'list_kinds', exits: ['next'], reads: [], writes: ['onboarding.kinds_menu'] },
+  { action: 'pick_kind', exits: ['ok', 'invalid'], reads: ['message.text'], writes: ['onboarding.kind', 'onboarding.kind_label', 'onboarding.error'] },
+  { action: 'book', exits: ['ok', 'failed'], reads: ['onboarding.kind', 'onboarding.requested_at', 'contact.phone'], writes: ['onboarding.request_no', 'onboarding.status'] },
+  { action: 'status', exits: ['found', 'none'], reads: ['contact.phone'], writes: ['onboarding.has_meeting'] },
+];
 /** What the server offers an email flow. */
 export const EMAIL_KINDS = ['trigger', 'send_email', 'ai_compose', 'ai_classify', 'condition', 'delay', 'set_variable', 'http_request'];
 

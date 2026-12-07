@@ -174,6 +174,10 @@ describe('node-kinds and types', () => {
     expect(paletteFor(AISENSY_KINDS)).not.toContain('send_media');
     expect(paletteFor(OPENWA_KINDS)).toContain('send_media');
     expect(paletteFor(OPENWA_KINDS)).not.toContain('send_whatsapp');
+    // The onboarding assistant runs only on OpenWA: an AiSensy bot or an email flow never offers it.
+    expect(paletteFor(OPENWA_KINDS)).toContain('onboarding_action');
+    expect(paletteFor(AISENSY_KINDS)).not.toContain('onboarding_action');
+    expect(paletteFor(EMAIL_KINDS)).not.toContain('onboarding_action');
     expect(paletteFor(EMAIL_KINDS)).toContain('send_email');
     expect(paletteFor(EMAIL_KINDS)).not.toContain('wait_for_reply');
     expect(paletteFor(EMAIL_KINDS)).not.toContain('trigger');

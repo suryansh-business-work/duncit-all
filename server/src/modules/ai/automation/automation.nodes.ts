@@ -6,6 +6,7 @@ import { list, str } from './automation.graph';
 import { sendEmailStep, sendWhatsappStep } from './automation.send';
 import { sendMediaStep, sendTextStep } from './bot/bot.send';
 import { handoverStep, keywordRouterStep } from './bot/bot.steps';
+import { onboardingActionStep } from './bot/bot.onboarding';
 import type { StepContext, StepResult } from './automation.types';
 
 /**
@@ -221,6 +222,7 @@ const EXECUTORS: Record<string, (ctx: StepContext) => StepResult | Promise<StepR
   send_media: sendMediaStep,
   keyword_router: keywordRouterStep,
   handover: handoverStep,
+  onboarding_action: onboardingActionStep,
 };
 
 /** Run one node. An unknown kind is a failed step, not a crashed run. */

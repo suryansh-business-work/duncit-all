@@ -45,6 +45,7 @@ describe('Automation builder — providers and bot settings', () => {
     await screen.findByTestId('automation-builder');
     expect(screen.getByTestId('automation-palette-send_media')).toBeInTheDocument();
     expect(screen.getByTestId('automation-palette-handover')).toBeInTheDocument();
+    expect(screen.getByTestId('automation-palette-onboarding_action')).toBeInTheDocument();
     expect(screen.queryByTestId('automation-palette-send_whatsapp')).not.toBeInTheDocument();
     expect(screen.queryByTestId('automation-palette-send_carousel')).not.toBeInTheDocument();
   });

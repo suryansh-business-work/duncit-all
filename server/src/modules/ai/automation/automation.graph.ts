@@ -6,6 +6,7 @@ import {
   type AutomationNode,
   type WhatsappProvider,
 } from './automation.model';
+import { ONBOARDING_ACTION_EXITS, isOnboardingAction } from './bot/bot.onboarding.actions';
 
 /**
  * The node contract — what each kind of step is, which channel offers it, and
@@ -31,6 +32,7 @@ export const NODE_KINDS = [
   'send_media',
   'keyword_router',
   'handover',
+  'onboarding_action',
 ] as const;
 export type NodeKind = (typeof NODE_KINDS)[number];
 
@@ -59,7 +61,8 @@ const WHATSAPP_COMMON: readonly NodeKind[] = [
  */
 const PROVIDER_KINDS: Record<WhatsappProvider, ReadonlySet<NodeKind>> = {
   AISENSY: new Set<NodeKind>([...WHATSAPP_COMMON, 'send_whatsapp']),
-  OPENWA: new Set<NodeKind>([...WHATSAPP_COMMON, 'send_media']),
+  // The onboarding engine's steps run only on OpenWA: the onboarding assistant never uses AiSensy.
+  OPENWA: new Set<NodeKind>([...WHATSAPP_COMMON, 'send_media', 'onboarding_action']),
 };
 
 const EMAIL_KINDS: ReadonlySet<NodeKind> = new Set<NodeKind>([
@@ -129,6 +132,10 @@ export function exitsOf(node: AutomationNode): string[] {
       return [...routesOf(node).map((_route, index) => `route:${index}`), 'other'];
     case 'handover':
       return [];
+    case 'onboarding_action': {
+      const action = str(node.data.action);
+      return isOnboardingAction(action) ? [...ONBOARDING_ACTION_EXITS[action]] : ['next'];
+    }
     default:
       return ['next'];
   }
@@ -253,6 +260,9 @@ const CHECKS: Record<NodeKind, (node: AutomationNode, channel: AutomationChannel
   send_media: (node, _channel, out) => checkSendMedia(node, out),
   keyword_router: (node, _channel, out) => checkRouter(node, out),
   handover: () => undefined,
+  onboarding_action: (node, _channel, out) => {
+    if (!isOnboardingAction(str(node.data.action))) out.push({ node_id: node.id, message: 'Pick an onboarding action' });
+  },
 };
 
 /** Every node an edge walk from the trigger can reach. */

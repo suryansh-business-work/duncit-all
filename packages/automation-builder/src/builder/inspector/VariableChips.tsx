@@ -3,6 +3,7 @@ import { Box, Chip, Stack, Tooltip, Typography } from '@mui/material';
 import { notifySuccess } from '@duncit/dialogs';
 import { useTranslation } from '../../i18n';
 import type { CanvasNode } from '../../graph-io';
+import { onboardingActionOf, onboardingOptionOf } from '../../onboarding';
 import type { AutomationChannel, AutomationOptions } from '../../types';
 
 interface Props {
@@ -45,10 +46,14 @@ export default function VariableChips({ channel, nodes, options }: Readonly<Prop
       if (kind === 'ai_classify') stored.push({ name: 'intent', description: t('ai.automation.variables.intent') });
       const name = String(config.name ?? '').trim();
       if (kind === 'set_variable' && name) stored.push({ name, description: t('ai.automation.kinds.set_variable') });
+      if (kind === 'onboarding_action') {
+        const option = onboardingOptionOf(options.onboarding_actions, onboardingActionOf(config));
+        for (const written of option?.writes ?? []) stored.push({ name: written, description: t('ai.automation.kinds.onboarding_action') });
+      }
     }
     const seen = new Set<string>();
     return [...base, ...stored, ...profile].filter((row) => (seen.has(row.name) ? false : seen.add(row.name)));
-  }, [channel, nodes, options.variables, t]);
+  }, [channel, nodes, options.variables, options.onboarding_actions, t]);
 
   const copy = (name: string) => {
     const token = `{{${name}}}`;

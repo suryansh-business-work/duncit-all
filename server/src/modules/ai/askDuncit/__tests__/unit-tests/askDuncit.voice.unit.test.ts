@@ -47,6 +47,9 @@ describe('transcribe', () => {
     ownEngine.mockResolvedValueOnce({ handled: true, ok: false, code: 'NOTHING_HEARD', message: 'silence' });
     await expect(transcribe(sound, 'audio/webm', { model: '', userId: 'u', task: 'intel.transcribe' })).resolves.toEqual({ ok: false, code: 'EMPTY', message: 'silence' });
     expect(ownEngine).toHaveBeenLastCalledWith(expect.objectContaining({ integration: 'intel_voice' }));
+    ownEngine.mockResolvedValueOnce({ handled: true, ok: true, text: 'hello' });
+    await expect(transcribe(sound, 'audio/webm', { model: '', userId: 'u', task: 'chat.transcribe' })).resolves.toEqual({ ok: true, value: 'hello' });
+    expect(ownEngine).toHaveBeenLastCalledWith(expect.objectContaining({ integration: 'chat_voice' }));
     ownEngine.mockResolvedValueOnce({ handled: true, ok: false, code: 'TIMED_OUT', message: 'slow' });
     await expect(transcribe(sound, 'audio/webm', { model: '', userId: 'u' })).resolves.toMatchObject({ code: 'UPSTREAM' });
     expect(fetchMock).not.toHaveBeenCalled();

@@ -95,6 +95,18 @@ describe('claudeMessages', () => {
     expect(result).toEqual({ ok: true, status: 200, content: 'Hello', usage: USAGE });
   });
 
+  it('sends a picked effort as output_config.effort, and leaves it out when none or an unknown one is given', async () => {
+    sdk.create.mockResolvedValue(reply());
+
+    await ask({ effort: 'xhigh' });
+    await ask({ effort: 'turbo' });
+    await ask({ effort: '' });
+    await ask();
+
+    expect(sdk.create.mock.calls[0][0]).toMatchObject({ output_config: { effort: 'xhigh' } });
+    for (const [request] of sdk.create.mock.calls.slice(1)) expect(request).not.toHaveProperty('output_config');
+  });
+
   it('asks for JSON in the system prompt, defaults max_tokens, keeps only the text blocks and strips the fences Claude sometimes adds', async () => {
     sdk.create.mockResolvedValue(reply({ content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: '```json\n{"a":1}\n```' }] }));
 

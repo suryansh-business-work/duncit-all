@@ -215,7 +215,7 @@ export function record(input: RecordInput): void {
 
 /** The same funnel on Claude's wire: the transport answers, the usage row is written here. */
 async function claudeChat(req: OpenAiChatRequest, apiKey: string, model: string, startedAt: number): Promise<OpenAiChatResult> {
-  const out = await claudeMessages({ apiKey, model, messages: req.messages, max_tokens: req.max_tokens, json: req.json });
+  const out = await claudeMessages({ apiKey, model, messages: req.messages, max_tokens: req.max_tokens, json: req.json, effort: req.effort });
   if (!out.ok) {
     record({ req, model, status: 'FAILED', httpStatus: out.status, usage: out.usage, error: out.message, startedAt });
     return { ok: false, code: out.code, status: out.status, message: out.message, model };

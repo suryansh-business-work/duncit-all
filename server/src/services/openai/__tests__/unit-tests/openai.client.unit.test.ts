@@ -280,7 +280,7 @@ describe('openaiChat — a claude- model', () => {
     configure({ OPENAI_API_KEY: 'sk-test', ANTHROPIC_API_KEY: ' sk-ant ' });
     claude.mockResolvedValue({ ok: true, status: 200, content: '{"ok":true}', usage: { prompt_tokens: 12, completion_tokens: 5, total_tokens: 17 } });
 
-    const result = await openaiChat(request({ model: 'claude-opus-5-5', json: true, max_tokens: 300, temperature: 0.2 }));
+    const result = await openaiChat(request({ model: 'claude-opus-5-5', json: true, max_tokens: 300, temperature: 0.2, effort: 'high' }));
 
     expect(result).toEqual({
       ok: true,
@@ -290,7 +290,7 @@ describe('openaiChat — a claude- model', () => {
     });
     expect(fetchMock).not.toHaveBeenCalled();
     // The temperature is not passed on: Claude's current models refuse sampling parameters.
-    expect(claude).toHaveBeenCalledWith({ apiKey: 'sk-ant', model: 'claude-opus-5-5', messages: request().messages, max_tokens: 300, json: true });
+    expect(claude).toHaveBeenCalledWith({ apiKey: 'sk-ant', model: 'claude-opus-5-5', messages: request().messages, max_tokens: 300, json: true, effort: 'high' });
     expect(recorded()).toMatchObject({
       task: 'moderation.pod',
       model: 'claude-opus-5-5',

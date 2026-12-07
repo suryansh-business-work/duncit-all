@@ -38,6 +38,10 @@ export interface DirectorInput {
   history: readonly ReelMessage[];
   request: string;
   userId: string;
+  /** The model picked in the chat; the prompt's own when empty. */
+  model?: string;
+  /** Its effort; the model's own when empty. */
+  effort?: string;
 }
 
 /** How much of the conversation the model re-reads. The edit itself carries the rest. */
@@ -68,6 +72,31 @@ function historyText(history: readonly ReelMessage[]): string {
   return recent.map((message) => `${message.role === 'USER' ? 'OPERATOR' : 'EDITOR'}: ${message.text}`).join('\n');
 }
 
+/**
+ * Drive preview frames already read, by file id. A clip's frame does not
+ * change between turns, and reading it costs two Drive calls, so every turn
+ * re-reading sixteen of them was most of the wait before the model was even
+ * asked. A frame that could not be read is remembered for a shorter while,
+ * so a broken clip does not cost the next turn a Drive timeout as well.
+ */
+const FRAME_TTL_MS = 30 * 60_000;
+const MISSING_FRAME_TTL_MS = 5 * 60_000;
+const MAX_CACHED_FRAMES = 200;
+const frames = new Map<string, { url: string; until: number }>();
+
+/** Forget every remembered frame (tests). */
+export function resetFrameCache(): void {
+  frames.clear();
+}
+
+function remember(fileId: string, url: string, now: number): string {
+  // Oldest first: a Map keeps insertion order, so the first key is the one to drop.
+  const oldest = frames.keys().next();
+  if (frames.size >= MAX_CACHED_FRAMES && !oldest.done) frames.delete(oldest.value);
+  frames.set(fileId, { url, until: now + (url ? FRAME_TTL_MS : MISSING_FRAME_TTL_MS) });
+  return url;
+}
+
 /** A Drive preview frame as a data URL — the model cannot fetch from Drive itself. */
 async function driveFrame(fileId: string): Promise<string> {
   const res = await driveThumbnail(fileId);
@@ -76,15 +105,24 @@ async function driveFrame(fileId: string): Promise<string> {
   return `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString('base64')}`;
 }
 
+/** The frame, from memory when it was read lately; '' when there is none. Never throws. */
+async function cachedDriveFrame(fileId: string, assetId: string, now = Date.now()): Promise<string> {
+  const known = frames.get(fileId);
+  if (known && known.until > now) return known.url;
+  // A frame that cannot be fetched costs the model a picture, not the operator a turn.
+  const url = await driveFrame(fileId).catch((error: unknown) => {
+    logs.server.warn('reel', 'frame', { error, asset_id: assetId });
+    return '';
+  });
+  return remember(fileId, url, now);
+}
+
 /** Where the model can look at this asset, or '' when there is nothing to show. */
 async function pictureOf(asset: ReelAsset): Promise<string> {
   if (asset.kind === 'AUDIO') return '';
   if (asset.source === 'UPLOAD') return asset.kind === 'IMAGE' ? asset.url : '';
-  // A frame that cannot be fetched costs the model a picture, not the operator a turn.
-  return driveFrame(asset.drive_file_id).catch((error) => {
-    logs.server.warn('reel', 'frame', { error, asset_id: asset.id });
-    return '';
-  });
+  if (!asset.drive_file_id) return '';
+  return cachedDriveFrame(asset.drive_file_id, asset.id);
 }
 
 /** The labelled pictures that follow the request. */
@@ -134,7 +172,8 @@ export async function directReel(input: DirectorInput): Promise<DirectorTurn> {
   const res = await openaiChat({
     task: 'reels.director',
     detail: `reel:${input.projectId}`,
-    model: system.model || undefined,
+    model: input.model || system.model || undefined,
+    ...(input.effort ? { effort: input.effort } : {}),
     temperature: 0.4,
     max_tokens: MAX_TOKENS,
     json: true,

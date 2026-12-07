@@ -322,6 +322,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     'intel',
     // Duncit Intel (intel.duncit.com): its whole module is filed under AI.
     new Set([
+      // The chat's model picker (provider, model, effort); filed under AI.
+      'QUERY:aiChatModelProviders',
       'QUERY:intelApproval',
       'QUERY:intelApprovals',
       'QUERY:intelAudit',
@@ -586,6 +588,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     'tech',
     // Environment > OpenAI > Models and account deletion.
     new Set([
+      // The chat's model picker (provider, model, effort); filed under AI.
+      'QUERY:aiChatModelProviders',
       // Speech Intelligence's own screens; its transcripts are filed under AI.
       'MUTATION:analyzeConversation',
       'MUTATION:cancelTranscription',

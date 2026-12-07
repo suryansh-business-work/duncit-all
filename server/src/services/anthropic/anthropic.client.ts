@@ -49,7 +49,13 @@ export interface ClaudeRequest {
   max_tokens?: number;
   /** Ask for one JSON object and strip any fences around the answer. */
   json?: boolean;
+  /** How hard the model thinks (`output_config.effort`); the model's own default when empty or not one of Claude's levels. */
+  effort?: string;
 }
+
+type ClaudeEffort = NonNullable<Anthropic.Beta.BetaOutputConfig['effort']>;
+const CLAUDE_EFFORT_LEVELS: readonly string[] = ['low', 'medium', 'high', 'xhigh', 'max'] satisfies ClaudeEffort[];
+const isClaudeEffort = (value: string | undefined): value is ClaudeEffort => CLAUDE_EFFORT_LEVELS.includes(value ?? '');
 
 /** OpenAI's names, so the funnel's usage row needs no translation. */
 export interface ClaudeUsage {
@@ -128,6 +134,7 @@ export async function claudeMessages(req: ClaudeRequest): Promise<ClaudeResult> 
       max_tokens: req.max_tokens ?? DEFAULT_MAX_TOKENS,
       ...(system ? { system } : {}),
       messages: turns,
+      ...(isClaudeEffort(req.effort) ? { output_config: { effort: req.effort } } : {}),
       betas: [...FALLBACK_BETAS],
       fallbacks: 'default',
     });

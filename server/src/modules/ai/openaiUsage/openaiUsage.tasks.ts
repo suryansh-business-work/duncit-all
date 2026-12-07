@@ -507,6 +507,13 @@ export const OPENAI_TASKS = {
     description: 'Reads a finished transcript: summary, action items, coaching notes and the communication quality score.',
     when_off: 'The transcript is still made and kept; the analysis says it is switched off.',
   },
+  'chat.transcribe': {
+    kind: 'TRANSCRIPTION',
+    label: 'Portal chat voice input',
+    module: 'Portal chats',
+    description: 'Turns words spoken into a staff portal chat microphone (Reel Studio, Direct Messages, CRM Ask AI, Support live chat, Slack, staff chat) into text, in the Live + accuracy check mode.',
+    when_off: 'The microphone still writes live words where the browser can; the accuracy check reports that voice input is unavailable.',
+  },
   'intel.transcribe': {
     kind: 'TRANSCRIPTION',
     label: 'Duncit Intel voice input',

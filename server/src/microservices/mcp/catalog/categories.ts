@@ -269,6 +269,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   aiPromptLibraryTypeDefs: 'ai',
   openAiUsageTypeDefs: 'ai',
   openAiModelTypeDefs: 'ai',
+  chatModelTypeDefs: 'ai',
+  // A live microphone recording from a portal chat: an agent never has one to send.
+  chatVoiceTypeDefs: null,
   speechTypeDefs: 'ai',
   aiFeatureTypeDefs: 'ai',
   aiLimitsTypeDefs: 'ai',

@@ -70,18 +70,13 @@ describe('the funnel tools', () => {
     expect(needsConfirmation('MUTATION', 'suggestCrmLeadStages')).toBe(false);
     expect(needsConfirmation('MUTATION', 'crmLeadFunnelInsights')).toBe(false);
   });
-
-  it('moves one lead forward without a yes, as one tap does in the portal and the app, and reads its status freely', () => {
-    expect(needsConfirmation('MUTATION', 'setCrmLeadStatus')).toBe(false);
-    expect(needsConfirmation('QUERY', 'crmLeadStatus')).toBe(false);
-  });
 });
 
 describe('moving a lead over MCP', () => {
   const statusProblems = (lead_status: unknown) =>
     checkArguments(
       tool('crm_set_crm_lead_status').inputSchema,
-      { entity_type: 'VENUE_LEAD', id: '65f400000000000000000001', lead_status, mcp_reason: 'a test' },
+      { entity_type: 'VENUE_LEAD', id: '65f400000000000000000001', lead_status, mcp_reason: 'a test', mcp_confirm: true },
       true
     ).map(({ path }) => path);
 

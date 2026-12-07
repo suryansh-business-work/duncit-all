@@ -1,6 +1,6 @@
 import { logs } from '@observability/log';
 import { OpenWaAuditModel, OpenWaEventModel } from '../../openwa.model';
-import { runPruneTick, runWebhookTick } from '../../openwa.schedulers';
+import { runPruneTick, runWebhookTick, webhookRetry } from '../../openwa.schedulers';
 import { updateOpenWaSettings, webhookSecret } from '../../openwa.settings';
 import { WEBHOOK_EVENTS, ensureWebhooks, webhookStates, webhookTarget } from '../../openwa.webhooks';
 import { linkOpenWaAccount, startFakeOpenWa, stopFakeOpenWa, type FakeOpenWa } from '../fakeOpenWa';
@@ -146,15 +146,45 @@ describe('runWebhookTick', () => {
     expect(fake.calls).toEqual([]);
   });
 
-  it('logs the accounts it could not register, and nothing when all went well', async () => {
+  const realDelays = webhookRetry.delaysMs;
+  beforeEach(() => {
+    webhookRetry.delaysMs = [0, 0];
+  });
+  afterEach(() => {
+    webhookRetry.delaysMs = realDelays;
+  });
+
+  it('waits fifteen seconds, then a minute, before its two retries', () => {
+    expect(realDelays).toEqual([15_000, 60_000]);
+  });
+
+  it('logs the accounts it could not register after every retry, and nothing when all went well', async () => {
     const warn = jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined);
     fake.on('GET', HOOKS, { json: [] });
     fake.on('POST', HOOKS, { status: 201, json: { id: 'wh1' } });
     await runWebhookTick();
     expect(warn).not.toHaveBeenCalledWith('platform.openwa', 'webhooks', expect.anything());
+    expect(fake.callsTo('POST', HOOKS)).toHaveLength(1);
     fake.on('POST', HOOKS, { status: 400, json: { message: 'bad url' } });
     await runWebhookTick();
+    expect(fake.callsTo('POST', HOOKS)).toHaveLength(4);
     expect(warn).toHaveBeenCalledWith('platform.openwa', 'webhooks', { failed: [{ account: 'default', message: 'bad url' }] });
+  });
+
+  it('retries only the account that failed, and logs nothing once the retry registers it', async () => {
+    const warn = jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined);
+    await linkOpenWaAccount({ key: 'second', session_id: 's2' });
+    let s2Posts = 0;
+    fake.on('GET', /\/sessions\/s[12]\/webhooks$/, { json: [] });
+    fake.on('POST', HOOKS, { status: 201, json: { id: 'wh1' } });
+    fake.on('POST', '/sessions/s2/webhooks', () => {
+      s2Posts += 1;
+      return s2Posts === 1 ? { status: 502, json: { message: 'gateway restarting' } } : { status: 201, json: { id: 'wh2' } };
+    });
+    await runWebhookTick();
+    expect(fake.callsTo('POST', HOOKS)).toHaveLength(1);
+    expect(s2Posts).toBe(2);
+    expect(warn).not.toHaveBeenCalledWith('platform.openwa', 'webhooks', expect.anything());
   });
 });
 

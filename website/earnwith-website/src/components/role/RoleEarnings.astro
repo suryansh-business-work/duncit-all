@@ -1,0 +1,44 @@
+---
+/**
+ * "How earnings work": the role's earning model in words, on the dark matte.
+ * Qualitative only: the amounts live in the app, never on this page.
+ */
+interface Props {
+  heading: string;
+  text: string;
+  points: string[];
+  note: string;
+}
+
+const { heading, text, points, note } = Astro.props;
+---
+
+<section class="px-2 sm:px-4">
+  <div class="frame-scope mx-auto max-w-6xl rounded-[2rem] bg-frame p-6 text-ink sm:rounded-panel sm:p-12 lg:p-16" data-reveal>
+    <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
+      <div>
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-primary-fill text-2xl text-on-primary">
+          <i class="fa-solid fa-coins" aria-hidden="true"></i>
+        </span>
+        <h2 class="mt-6 text-4xl sm:text-5xl">{heading}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-soft">{text}</p>
+      </div>
+      <div>
+        <ul class="grid gap-3">
+          {
+            points.map((point) => (
+              <li class="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-base font-semibold leading-relaxed">
+                <i class="fa-solid fa-check mt-1 text-primary-strong" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 flex gap-3 text-sm leading-relaxed text-ink-soft">
+          <i class="fa-solid fa-circle-info mt-0.5" aria-hidden="true"></i>
+          <span>{note}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

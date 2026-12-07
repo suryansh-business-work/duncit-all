@@ -13,8 +13,7 @@ import { CreateBuildDialog } from './create-build';
 import { useBuildRelease } from './useBuildRelease';
 import { appBuildsHeading } from './heading';
 import {
-  APP_BUILDS_TABLE,
-  APP_BUILDS_TABLE_CRM,
+  APP_BUILDS_TABLE_OF,
   DELETE_APP_BUILD,
   hasAppStorePushInFlight,
   hasPushInFlight,
@@ -44,7 +43,7 @@ const ENV_OF: Record<EnvFilter, 'PRODUCTION' | 'STAGING' | null> = {
 
 interface Props {
   platform: AppBuildPlatform;
-  /** Which app's builds — the member app unless this is the Duncit CRM table. */
+  /** Which app's builds — the member app unless this is another application's table. */
   app?: AppBuildApp;
 }
 
@@ -54,7 +53,6 @@ interface Props {
  * the VPS, announcement on Slack); this table is the store of record.
  */
 export default function AppBuildsPage({ platform, app = 'DUNCIT' }: Readonly<Props>) {
-  const crm = app === 'CRM';
   const { t } = useTranslation();
   const client = useApolloClient();
   const confirm = useConfirm();
@@ -75,10 +73,10 @@ export default function AppBuildsPage({ platform, app = 'DUNCIT' }: Readonly<Pro
   const appEnv = ENV_OF[envTabs.value];
   const baseFetch = useApolloTableFetch<AppBuildRow>(
     client,
-    crm ? APP_BUILDS_TABLE_CRM : APP_BUILDS_TABLE,
+    APP_BUILDS_TABLE_OF[app],
     'appBuildsTable',
     { extraVariables: { platform, app_env: appEnv } },
-    [platform, appEnv, crm]
+    [platform, appEnv, app]
   );
 
   // The page it just fetched is what decides whether to keep polling: no live

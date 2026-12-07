@@ -16,7 +16,7 @@ vi.mock('@duncit/utils', async (io) => ({
 import GeneralSettings from '../../src/pages/mobile-apps/settings/GeneralSettings';
 import NotificationSettings from '../../src/pages/mobile-apps/settings/NotificationSettings';
 import SigningSettings from '../../src/pages/mobile-apps/settings/SigningSettings';
-import { crmApp, memberApp } from '../mocks/mobile-apps.mock';
+import { crmApp, memberApp, venueApp } from '../mocks/mobile-apps.mock';
 import type { AppBuildSettings } from '../../src/pages/app-builds/queries';
 import { toAppBuildSettingsForm, appBuildSettingsSchema } from '../../src/pages/app-builds/settings/app-build-settings.types';
 import {
@@ -48,6 +48,8 @@ const appSettings = (over: Record<string, unknown> = {}) => ({
   ios_staging_channel: null,
   crm_channel: null,
   crm_staging_channel: 'C0CRMQA',
+  venue_channel: 'C0VENUE',
+  venue_staging_channel: null,
   last_reported_at: '2026-01-02T10:00:00.000Z',
   last_reported_by: 'ci@example.test',
   play_store_configured: true,
@@ -149,6 +151,18 @@ describe('App build settings page / channels', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Save' })[0]);
     await waitFor(() =>
       expect(mutation('UpdateAppBuildSettings')).toHaveBeenCalledWith({ variables: { input: { crm_channel: '', crm_staging_channel: 'C0CRMQA' } } }),
+    );
+  });
+
+  it('shows Venue Studio its own channels only, and saves only those', async () => {
+    mount(venueApp());
+    expect(screen.queryByRole('combobox', { name: 'Android builds channel' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Duncit CRM production builds channel' })).not.toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Venue Studio production builds channel' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Venue Studio staging builds channel' })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Save' })[0]);
+    await waitFor(() =>
+      expect(mutation('UpdateAppBuildSettings')).toHaveBeenCalledWith({ variables: { input: { venue_channel: 'C0VENUE', venue_staging_channel: '' } } }),
     );
   });
 
@@ -275,7 +289,13 @@ describe('App build settings page / stores', () => {
     expect(screen.queryByText(/a provisioning profile of its own/)).not.toBeInTheDocument();
     unmount();
     mount(crmApp());
-    expect(screen.getByText(/a provisioning profile of its own/)).toBeInTheDocument();
+    expect(screen.getByText(/^Duncit CRM signs with .*a provisioning profile of its own/)).toBeInTheDocument();
+  });
+
+  it('says Venue Studio signs with the team’s certificate too', () => {
+    mount(venueApp());
+    expect(screen.getByText(/^Venue Studio signs with .*a provisioning profile of its own/)).toBeInTheDocument();
+    expect(screen.queryByText(/^Duncit CRM signs with/)).not.toBeInTheDocument();
   });
 
   it('says App Store Connect is not connected and disables generating', () => {
@@ -417,6 +437,7 @@ describe('settings schemas and mappers', () => {
     const stored = appSettings() as unknown as AppBuildSettings;
     expect(toAppBuildSettingsForm('DUNCIT', stored)).toEqual({ android_channel: 'C0ANDROID', ios_channel: '', android_staging_channel: '', ios_staging_channel: '' });
     expect(toAppBuildSettingsForm('CRM', stored)).toEqual({ crm_channel: '', crm_staging_channel: 'C0CRMQA' });
+    expect(toAppBuildSettingsForm('VENUE', stored)).toEqual({ venue_channel: 'C0VENUE', venue_staging_channel: '' });
   });
 
   it('accepts an empty channel and a channel id, and refuses anything else', () => {

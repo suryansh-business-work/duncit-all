@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { renderWithProviders } from '../testkit';
 import { mutation, ops, resetOps } from '../mocks/ops';
 import { appBuild } from '../mocks/app-builds.mock';
-import { crmApp, historyEntry, memberApp, preflight, testFlightPage } from '../mocks/mobile-apps.mock';
+import { crmApp, historyEntry, memberApp, preflight, testFlightPage, venueApp } from '../mocks/mobile-apps.mock';
 import { releasePage, releaseRow } from '../mocks/releases.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
@@ -120,6 +120,17 @@ describe('the release check', () => {
     expect(screen.getByText('There is no build to submit.')).toBeInTheDocument();
   });
 
+  it('marks the dialog by how the store hands the application out, so Venue Studio reads as public', () => {
+    const venue = open(build('APP_REVIEW'), { target: 'APP_REVIEW', store: 'APP_STORE', app: 'VENUE', app_name: 'Venue Studio by Duncit', distribution: 'PUBLIC', production: true });
+    const title = screen.getByRole('heading', { name: /release/i });
+    expect(within(title).getByTestId('PhoneIphoneIcon')).toBeInTheDocument();
+    expect(within(title).queryByTestId('VerifiedUserIcon')).not.toBeInTheDocument();
+    expect(confirmButton()).toHaveTextContent('Submit for App Store review');
+    venue.unmount();
+    open(build('APP_REVIEW'), { target: 'APP_REVIEW', store: 'APP_STORE', app: 'CRM', distribution: 'APPLE_CUSTOM_APP', production: true });
+    expect(within(screen.getByRole('heading', { name: /release/i })).getByTestId('VerifiedUserIcon')).toBeInTheDocument();
+  });
+
   it('calls each target what it is for that application', () => {
     expect(targetKey('PLAY_PRODUCTION', true)).toBe('techMobile.targetPrivateProduction');
     expect(targetKey('PLAY_CLOSED', true)).toBe('techMobile.targetPlayClosed');
@@ -159,6 +170,17 @@ describe('Google Play testing', () => {
     await waitFor(() => expect(mutation('PushAppBuildToPlayStore')).toHaveBeenCalled());
     expect(mutation('PushAppBuildToPlayStore').mock.calls[0][0].variables).toMatchObject({ id: 'b8', track: 'INTERNAL' });
     await waitFor(() => expect(screen.queryByTestId('release-dialog')).not.toBeInTheDocument());
+  });
+
+  it('picks Venue Studio’s builds from its own table, in the public application’s words', async () => {
+    ops.q.VenueAppBuildsTable = {
+      data: { appBuildsTable: { rows: [appBuild({ id: 'v1', version: '1.0.0', build_no: 'DUN-BLD-31', artifacts: [{ kind: 'AAB', name: 'v.aab', url: 'https://x/v.aab', file_id: 'f', size_mb: 1, error: '' }] })] } },
+    };
+    ops.q.StoreReleases = { data: { storeReleases: page() } };
+    renderWithProviders(<PlayTesting app={venueApp()} />);
+    expect(await screen.findByTestId('push-play_internal')).toHaveTextContent('Push to internal testing');
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Build' }));
+    expect(await screen.findByRole('option', { name: 'v1.0.0 · DUN-BLD-31' })).toBeInTheDocument();
   });
 
   it('offers closed testing only when the store has that track, in the private application’s words', async () => {
@@ -338,6 +360,13 @@ describe('releases and their history', () => {
     fireEvent.change(screen.getByRole('textbox', { name: /search/i }), { target: { value: 'code reused' } });
     await waitFor(() => expect(screen.queryByText('LC0123abcd')).not.toBeInTheDocument());
     expect(screen.getByText('0.9.0')).toBeInTheDocument();
+  });
+
+  it('lists Venue Studio’s store releases in a table of its own', async () => {
+    ops.q.StoreReleases = { data: { storeReleases: releasePage() } };
+    renderWithProviders(<PlatformReleases app={venueApp()} platform="IOS" />);
+    const panel = await screen.findByTestId('releases-panel-app_store');
+    expect(within(panel).getByRole('grid')).toBeInTheDocument();
   });
 
   it('is empty until the first push, and says why it could not be read', async () => {

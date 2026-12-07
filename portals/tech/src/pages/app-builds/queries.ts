@@ -4,8 +4,8 @@ export type AppBuildPlatform = 'ANDROID' | 'IOS';
 export type AppBuildStatus = 'QUEUED' | 'RUNNING' | 'SUCCESS' | 'FAILED';
 export type AppBuildArtifactKind = 'APK' | 'AAB' | 'IPA';
 export type AppBuildEnv = 'PRODUCTION' | 'STAGING';
-/** The member app, or the internal Duncit CRM app (Android and iOS). */
-export type AppBuildApp = 'DUNCIT' | 'CRM';
+/** The member app, the internal Duncit CRM app, or Venue Studio by Duncit (each on Android and iOS). */
+export type AppBuildApp = 'DUNCIT' | 'CRM' | 'VENUE';
 export type AppBuildTrigger = 'PUSH' | 'PORTAL';
 
 /** A stage the runner entered, stamped when it got there. */
@@ -149,6 +149,9 @@ export interface AppBuildSettings {
   /** Where Duncit CRM builds are announced, per environment. */
   crm_channel: string | null;
   crm_staging_channel: string | null;
+  /** Where Venue Studio builds are announced, per environment. */
+  venue_channel: string | null;
+  venue_staging_channel: string | null;
   last_reported_at: string | null;
   last_reported_by: string | null;
   play_store_configured: boolean;
@@ -267,6 +270,26 @@ export const APP_BUILDS_TABLE_CRM = gql`
   }
 `;
 
+/** Venue Studio by Duncit's builds: a document of its own, for the same reason as the CRM one. */
+export const APP_BUILDS_TABLE_VENUE = gql`
+  query VenueAppBuildsTable($platform: AppBuildPlatform!, $query: TableQueryInput, $app_env: AppBuildEnv) {
+    appBuildsTable(platform: $platform, query: $query, app_env: $app_env, app: VENUE) {
+      total
+      rows { ${APP_BUILD_ROW_FIELDS} }
+    }
+  }
+`;
+
+/** Each application's builds document. */
+export const APP_BUILDS_TABLE_OF: Record<AppBuildApp, typeof APP_BUILDS_TABLE> = {
+  DUNCIT: APP_BUILDS_TABLE,
+  CRM: APP_BUILDS_TABLE_CRM,
+  VENUE: APP_BUILDS_TABLE_VENUE,
+};
+
+/** Only the member app's workflows submit to Google Play; the others build the same artifacts for the portal to release. */
+export const submitsToPlayStore = (app: AppBuildApp): boolean => app === 'DUNCIT';
+
 export const APP_BUILD_SETTINGS = gql`
   query AppBuildSettings($app: AppBuildApp) {
     appBuildSettings(app: $app) {
@@ -276,6 +299,8 @@ export const APP_BUILD_SETTINGS = gql`
       ios_staging_channel
       crm_channel
       crm_staging_channel
+      venue_channel
+      venue_staging_channel
       last_reported_at
       last_reported_by
       play_store_configured
@@ -305,6 +330,8 @@ export const UPDATE_APP_BUILD_SETTINGS = gql`
       ios_staging_channel
       crm_channel
       crm_staging_channel
+      venue_channel
+      venue_staging_channel
       last_reported_at
       last_reported_by
       play_store_configured

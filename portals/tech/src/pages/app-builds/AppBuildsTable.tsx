@@ -18,6 +18,13 @@ interface Props {
   ariaLabel: string;
 }
 
+/** Each table's id, which keeps its saved column choices. The CRM Android id predates the iOS table. */
+const TABLE_IDS: Record<AppBuildApp, Record<AppBuildPlatform, string>> = {
+  DUNCIT: { ANDROID: 'tech-app-builds-android', IOS: 'tech-app-builds-ios' },
+  CRM: { ANDROID: 'tech-app-builds-crm', IOS: 'tech-app-builds-crm-ios' },
+  VENUE: { ANDROID: 'tech-app-builds-venue', IOS: 'tech-app-builds-venue-ios' },
+};
+
 export default function AppBuildsTable({
   platform,
   app = 'DUNCIT',
@@ -30,9 +37,8 @@ export default function AppBuildsTable({
   ariaLabel,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  let tableId = platform === 'ANDROID' ? 'tech-app-builds-android' : 'tech-app-builds-ios';
-  // The CRM Android id predates the iOS table and keeps saved column choices.
-  if (app === 'CRM') tableId = platform === 'ANDROID' ? 'tech-app-builds-crm' : 'tech-app-builds-crm-ios';
+  const tableId = TABLE_IDS[app][platform];
+  // Only Duncit CRM is private; Venue Studio is public like the member app.
   const isPrivate = app === 'CRM';
   const columns = useMemo(
     () => makeAppBuildColumns(t, platform, onDelete, onPush, onPushAppStore, isPrivate),

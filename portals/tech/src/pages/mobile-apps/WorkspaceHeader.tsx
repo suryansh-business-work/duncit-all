@@ -7,7 +7,11 @@ import type { MobileApp } from './queries';
 
 const SLUGS = Object.keys(APP_OF_SLUG) as AppSlug[];
 
-const NAME_KEY: Record<AppSlug, string> = { duncit: 'techMobile.appDuncit', 'duncit-crm': 'techMobile.appDuncitCrm' };
+const NAME_KEY: Record<AppSlug, string> = {
+  duncit: 'techMobile.appDuncit',
+  'duncit-crm': 'techMobile.appDuncitCrm',
+  'venue-studio': 'techMobile.appVenueStudio',
+};
 
 interface Props {
   app: MobileApp;

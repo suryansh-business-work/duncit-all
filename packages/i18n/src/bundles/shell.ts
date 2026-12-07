@@ -3557,6 +3557,16 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       crmChannelHint: 'Pick a channel or paste its ID (e.g. C0123ABCD). Leave empty to announce them in the Android or iOS builds channel.',
       crmStagingChannel: 'Duncit CRM staging builds channel',
       crmStagingChannelHint: 'Pick a channel or paste its ID. Leave empty to announce staging builds in the Duncit CRM production channel.',
+      venueTitle: 'Venue Studio Android Builds',
+      venueSubtitle:
+        'Every APK and AAB of the Venue Studio by Duncit Android app for venue owners (venue-android-build workflow), staging and production.',
+      venueIosTitle: 'Venue Studio iOS Builds',
+      venueIosSubtitle:
+        'Every IPA of the Venue Studio by Duncit iPhone app for venue owners (venue-ios-build workflow), staging and production, signed for TestFlight and the App Store.',
+      venueChannel: 'Venue Studio production builds channel',
+      venueChannelHint: 'Pick a channel or paste its ID (e.g. C0123ABCD). Leave empty to announce them in the Android or iOS builds channel.',
+      venueStagingChannel: 'Venue Studio staging builds channel',
+      venueStagingChannelHint: 'Pick a channel or paste its ID. Leave empty to announce staging builds in the Venue Studio production channel.',
       stagingChannelHint:
         'Pick a channel or paste its ID (e.g. C0123ABCD). Leave empty to announce staging builds in the production channel above.',
       envAll: 'All builds',

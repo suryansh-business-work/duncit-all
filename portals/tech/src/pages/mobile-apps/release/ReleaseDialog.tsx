@@ -115,7 +115,7 @@ export default function ReleaseDialog({ request, onClose, onReleased }: Readonly
     <Dialog open onClose={busy ? undefined : onClose} maxWidth="sm" fullWidth data-testid="release-dialog">
       <DialogTitle>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          {preflight && <AppGlyph audience={preflight.app === 'CRM' ? 'ORGANIZATION' : 'PUBLIC'} />}
+          {preflight && <AppGlyph audience={preflight.distribution === 'PUBLIC' ? 'PUBLIC' : 'ORGANIZATION'} />}
           <span>{t('techMobile.releaseTitle')}</span>
         </Stack>
       </DialogTitle>

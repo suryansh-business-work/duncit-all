@@ -182,6 +182,11 @@ export const appConfig = {
           to: '/mobile-apps/duncit-crm', icon: 'shield', featured: true,
           caption: 'Organization only', captionKey: 'techMobile.audienceOrganization',
         },
+        {
+          label: 'Venue Studio', labelKey: 'techMobile.appVenueStudio',
+          to: '/mobile-apps/venue-studio', icon: 'storefront', featured: true,
+          caption: 'Public application', captionKey: 'techMobile.audiencePublic',
+        },
       ],
     },
     SIMULATOR_NAV,

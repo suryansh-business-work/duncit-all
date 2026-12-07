@@ -483,6 +483,8 @@ export const ADMIN_BUNDLE: NestedCatalogue = {
       aadhaar: 'Aadhaar',
       pan: 'PAN',
       bankAccount: 'Bank account / UPI',
+      phone: 'Phone number',
+      whatsapp: 'WhatsApp number',
       viewDocument: 'View card',
       registeredName: 'Name at the bank',
       checkInProgress: 'Bank is checking',

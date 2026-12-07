@@ -7,6 +7,7 @@ import { CRM_RW } from '@modules/crm/crm/crm.constants';
 import { crmLeadVerifications } from '@modules/crm/leadUserMatch/leadVerifications';
 import { getVerificationSettings, updateVerificationSettings, type VerificationSettingsInput } from './verification.settings';
 import { verificationLogsTable } from './verificationLog.service';
+import type { ContactField } from './verification.contact';
 
 const ADMIN_ROLES = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'SUPPORT_USER'];
 /** Onboarding > Verification: who picks the vendor and the caps. */
@@ -98,6 +99,14 @@ export const verificationResolvers = {
     submitBankVerification: (_p: unknown, args: { input: BankAccountInput }, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);
       return verificationService.submitBank(u.id, args.input);
+    },
+    requestMyNumberVerificationOtp: (_p: unknown, args: { field: ContactField }, ctx: GraphQLContext) => {
+      const u = requireAuth(ctx);
+      return verificationService.requestNumberOtp(u.id, args.field);
+    },
+    confirmMyNumberVerificationOtp: (_p: unknown, args: { field: ContactField; otp: string }, ctx: GraphQLContext) => {
+      const u = requireAuth(ctx);
+      return verificationService.confirmNumberOtp(u.id, args.field, args.otp);
     },
     refreshBankVerification: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);

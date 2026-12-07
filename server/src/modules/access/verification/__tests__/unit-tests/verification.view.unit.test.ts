@@ -56,7 +56,7 @@ describe('detailsOf', () => {
   });
 
   it('is empty when nothing was submitted', () => {
-    for (const type of ['AADHAAR', 'PAN', 'BANK_ACCOUNT', 'ADDRESS', 'IDENTITY'] as const) {
+    for (const type of ['AADHAAR', 'PAN', 'BANK_ACCOUNT', 'ADDRESS', 'IDENTITY', 'PHONE', 'WHATSAPP'] as const) {
       expect(detailsOf(toPub(type, null))).toBe('');
     }
   });

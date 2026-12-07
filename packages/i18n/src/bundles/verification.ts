@@ -22,6 +22,8 @@ export const VERIFICATION_BUNDLE: NestedCatalogue = {
     typeIdentity: 'Identity',
     typeAddress: 'Address',
     typeEmail: 'Email',
+    typePhone: 'Phone number',
+    typeWhatsapp: 'WhatsApp number',
 
     statusNotSubmitted: 'Not Verified',
     statusPending: 'Under review',
@@ -39,6 +41,18 @@ export const VERIFICATION_BUNDLE: NestedCatalogue = {
     photoPermission: 'Photo access is needed to upload a document.',
 
     emailNote: 'Your email is verified when you sign in — no action needed here.',
+
+    phoneNote: 'We text a code to this number to confirm it is yours.',
+    whatsappNote: 'We send a code on WhatsApp to this number to confirm it is yours.',
+    numberOnFile: 'Number on file',
+    noPhone: 'Add your phone number in your profile, then verify it here.',
+    noWhatsapp: 'Add your WhatsApp number in your profile, then verify it here.',
+    sendCode: 'Send code',
+    codeSentSms: 'Code sent by SMS to',
+    codeSentWhatsapp: 'Code sent on WhatsApp to',
+    testCode: 'Test code (no SMS or WhatsApp provider is set up yet): {code}',
+    sendNewCode: 'Send a new code',
+    numberFailed: 'Could not verify the number. Please try again.',
 
     line1: 'Address line 1',
     line2: 'Address line 2 (optional)',
@@ -169,6 +183,8 @@ export const VERIFICATION_BUNDLE: NestedCatalogue = {
         SUREPASS: 'Surepass',
         RAZORPAY: 'Razorpay',
         MANUAL: 'Manual',
+        MSG91: 'MSG91 (SMS)',
+        AISENSY: 'AiSensy (WhatsApp)',
       },
       actions: {
         PAN_CHECK: 'PAN check',
@@ -177,6 +193,10 @@ export const VERIFICATION_BUNDLE: NestedCatalogue = {
         BANK_CHECK: 'Bank ₹1 check',
         REVIEW: 'Admin review',
         SETTINGS: 'Settings change',
+        PHONE_OTP: 'Phone code sent',
+        PHONE_VERIFY: 'Phone code check',
+        WHATSAPP_OTP: 'WhatsApp code sent',
+        WHATSAPP_VERIFY: 'WhatsApp code check',
       },
       outcomes: {
         SENT: 'Sent',

@@ -18,6 +18,7 @@ export const USER_VERIFICATIONS_TABLE = gql`
           country
         }
         reject_reason
+        contact_number
         aadhaar_last4
         pan_number
         bank {

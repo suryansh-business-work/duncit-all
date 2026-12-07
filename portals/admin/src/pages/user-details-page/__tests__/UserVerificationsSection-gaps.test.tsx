@@ -108,3 +108,39 @@ describe('ReviewCell — a row that was rejected rather than approved', () => {
     expect(within(row('Address')).queryByPlaceholderText('Reject reason')).toBeNull();
   });
 });
+
+describe('phone and WhatsApp rows — proved by a code to the number, never reviewed', () => {
+  const contact = (type: 'PHONE' | 'WHATSAPP', over: Partial<VerificationItem> = {}): VerificationItem => ({
+    type,
+    status: 'NOT_SUBMITTED',
+    document_url: null,
+    address: null,
+    reject_reason: null,
+    ...over,
+  });
+
+  it('shows the full number on file and leaves the verdict to the app', async () => {
+    __setTableRows([
+      contact('PHONE', { status: 'VERIFIED_BY_APP', contact_number: '+91 9812345678' }),
+      contact('WHATSAPP', { contact_number: '+91 9898989898' }),
+    ]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('Phone number')).toBeInTheDocument());
+    expect(within(row('Phone number')).getByTestId('value-details')).toHaveTextContent('+91 9812345678');
+    expect(within(row('Phone number')).getByTestId('cell-details')).toHaveTextContent('+91 9812345678');
+    expect(within(row('Phone number')).getByTestId('value-status')).toHaveTextContent('Verified by the App');
+    expect(within(row('WhatsApp number')).getByTestId('cell-details')).toHaveTextContent('+91 9898989898');
+    expect(within(row('WhatsApp number')).getByText('No review needed')).toBeInTheDocument();
+    expect(within(row('WhatsApp number')).queryByRole('button', { name: 'Approve' })).toBeNull();
+  });
+
+  it('shows a dash when the person has no number on file', async () => {
+    __setTableRows([contact('WHATSAPP')]);
+    renderWithProviders(<UserVerificationsSection userId={USER_ID} />);
+
+    await waitFor(() => expect(row('WhatsApp number')).toBeInTheDocument());
+    expect(within(row('WhatsApp number')).getByTestId('value-details').textContent).toBe('');
+    expect(within(row('WhatsApp number')).getByTestId('cell-details')).toHaveTextContent('—');
+  });
+});

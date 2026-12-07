@@ -23,6 +23,8 @@ export const ROSTER_ITEMS: Verification[] = [
     reject_reason: null,
     address: null,
   },
+  { type: 'PHONE', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null, contact_number: '+91 ******5678' },
+  { type: 'WHATSAPP', status: 'VERIFIED_BY_APP', document_url: null, reject_reason: null, address: null, contact_number: '+91 ******9898' },
   { type: 'AADHAAR', status: 'PENDING', document_url: null, reject_reason: null, address: null, aadhaar_last4: '5246' },
   { type: 'PAN', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null, vendor_check: null },
   {

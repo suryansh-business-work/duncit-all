@@ -184,6 +184,8 @@ describe('BankAccountCard — the check', () => {
         bank_attempts_left: 2,
       }),
     );
+    // A verified type starts closed: the person opens it to read it.
+    await press('verification-BANK_ACCOUNT-toggle');
     expect(screen.getByTestId('verification-bank-note')).toHaveTextContent(
       'Confirmed by your bank.',
     );
@@ -209,6 +211,7 @@ describe('BankAccountCard — the check', () => {
     const { onSubmit } = setup(
       row({ status: 'APPROVED', bank: upi, bank_check: { state: 'MATCHED' } }),
     );
+    await press('verification-BANK_ACCOUNT-toggle');
     await press('verification-bank-change');
     await press('verification-bank-submit');
 

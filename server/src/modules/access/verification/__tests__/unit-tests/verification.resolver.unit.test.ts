@@ -11,6 +11,8 @@ const service = {
   options: jest.fn(),
   requestAadhaarOtp: jest.fn(),
   verifyAadhaarOtp: jest.fn(),
+  requestNumberOtp: jest.fn(),
+  confirmNumberOtp: jest.fn(),
 };
 const settings = { getVerificationSettings: jest.fn(), updateVerificationSettings: jest.fn() };
 const logTable = jest.fn();
@@ -97,6 +99,17 @@ describe('vendor KYC, settings, logs and the CRM tab — who may do what', () =>
     expect(service.verifyAadhaarOtp).toHaveBeenCalledWith(USER, '123456');
     await Mutation.submitPanVerification({}, { pan_number: 'ABCDE1234F' }, member);
     expect(service.submitPan).toHaveBeenLastCalledWith(USER, 'ABCDE1234F', undefined);
+  });
+
+  it('sends and checks a phone or WhatsApp code for the signed-in person’s own account only', async () => {
+    await Mutation.requestMyNumberVerificationOtp({}, { field: 'PHONE' }, member);
+    expect(service.requestNumberOtp).toHaveBeenCalledWith(USER, 'PHONE');
+    await Mutation.confirmMyNumberVerificationOtp({}, { field: 'WHATSAPP', otp: '123456' }, member);
+    expect(service.confirmNumberOtp).toHaveBeenCalledWith(USER, 'WHATSAPP', '123456');
+    service.requestNumberOtp.mockClear();
+    expect(() => Mutation.requestMyNumberVerificationOtp({}, { field: 'PHONE' }, anonymous)).toThrow();
+    expect(() => Mutation.confirmMyNumberVerificationOtp({}, { field: 'PHONE', otp: '1' }, anonymous)).toThrow();
+    expect(service.requestNumberOtp).not.toHaveBeenCalled();
   });
 
   it('refuses the self-service vendor calls without a signed-in person', () => {

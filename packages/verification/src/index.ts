@@ -7,6 +7,7 @@
  */
 export type {
   AddressInput,
+  ContactField,
   AddressValues,
   BankCheckState,
   BankInput,
@@ -31,7 +32,9 @@ export {
   ALL_VERIFICATION_TYPES,
   bankAttemptsExhausted,
   bankCheckNoteKey,
+  CONTACT_NUMBER_COPY,
   isBankCheckInProgress,
+  isContactField,
   isVerificationLocked,
   isVerificationSettled,
   rejectReasonOf,
@@ -93,3 +96,4 @@ export {
   type VerificationLogRow,
   type VerificationLogVendor,
 } from './logs';
+export { otpStepCopy, type OtpStepCopy, type OtpStepProps } from './otp-step';

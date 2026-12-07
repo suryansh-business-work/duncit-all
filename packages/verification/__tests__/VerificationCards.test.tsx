@@ -40,6 +40,8 @@ const items: Verification[] = [
     reject_reason: null,
     address: null,
   },
+  { type: 'PHONE', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null, contact_number: '+91 ••••••3210' },
+  { type: 'WHATSAPP', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null, contact_number: null },
   { type: 'AADHAAR', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null },
   { type: 'PAN', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null },
   { type: 'BANK_ACCOUNT', status: 'NOT_SUBMITTED', document_url: null, reject_reason: null, address: null },
@@ -63,6 +65,9 @@ describe('VerificationCards', () => {
     expect(screen.getByTestId('verification-aadhaar-number')).toBeInTheDocument();
     expect(screen.getByTestId('verification-pan-number')).toBeInTheDocument();
     expect(screen.getByTestId('verification-bank-submit')).toBeInTheDocument();
+    // The phone gets a code to the number on file; WhatsApp, with no number yet, asks for one.
+    expect(screen.getByTestId('verification-phone-send-code')).toBeInTheDocument();
+    expect(screen.getByTestId('verification-whatsapp-missing')).toBeInTheDocument();
   });
 
   it('offers the Aadhaar OTP and a card-optional PAN when a vendor answers them', () => {

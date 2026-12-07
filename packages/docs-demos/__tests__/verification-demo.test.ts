@@ -66,3 +66,34 @@ describe('verification demos — roster', () => {
     expect(rows.find((row) => row.type === 'IDENTITY')?.vendorNote).toBeNull();
   });
 });
+
+describe('verification demos — phone and WhatsApp', () => {
+  const contact = demos.find((demo) => demo.id === 'contact');
+  if (!contact) throw new Error('the contact demo is missing');
+  const rows = (contact.mock as { rows: Record<string, unknown>[] }).rows;
+  type Row = { type: string; accordion: string; onFile: string | null; offersCode: boolean; codeSentLine: string | null; noNumber: string | null };
+
+  it('offers an SMS code for an unproved phone and shows a verified WhatsApp green and closed', () => {
+    const [phone, whatsapp] = contact.compute(contact.mock).Rows as Row[];
+    expect(phone).toMatchObject({
+      type: 'PHONE',
+      accordion: 'yellow, open',
+      onFile: 'Number on file: +91 ******5678',
+      offersCode: true,
+      codeSentLine: 'Code sent by SMS to',
+    });
+    expect(whatsapp).toMatchObject({ type: 'WHATSAPP', accordion: 'green, closed', offersCode: false, codeSentLine: 'Code sent on WhatsApp to' });
+  });
+
+  it('offers no code when there is no number on file, and says where to add it', () => {
+    const [, whatsapp] = contact.compute({ rows: rows.map((row) => ({ ...row, status: 'NOT_SUBMITTED', contact_number: null })) }).Rows as Row[];
+    expect(whatsapp.offersCode).toBe(false);
+    expect(whatsapp.onFile).toBeNull();
+    expect(whatsapp.noNumber).toBe('Add your WhatsApp number in your profile, then verify it here.');
+  });
+
+  it('has no contact copy for a row that is not a number', () => {
+    const [row] = contact.compute({ rows: [{ ...rows[0], type: 'EMAIL', contact_number: null }] }).Rows as (Row & { note: string | null })[];
+    expect(row).toMatchObject({ offersCode: false, note: null, codeSentLine: null, noNumber: null });
+  });
+});

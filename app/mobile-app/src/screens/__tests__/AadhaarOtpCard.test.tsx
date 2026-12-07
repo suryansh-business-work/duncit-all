@@ -132,8 +132,10 @@ describe('AadhaarOtpCard (native)', () => {
     expect(screen.getByTestId('verification-aadhaar-verify-otp')).toHaveTextContent('Verifying…');
   });
 
-  it('shows the last four on file and no form once approved', () => {
+  it('shows the last four on file and no form once approved', async () => {
     setup(row({ status: 'APPROVED', aadhaar_last4: '5246' }));
+    // A verified type starts closed: the person opens it to read it.
+    await press('verification-AADHAAR-toggle');
     expect(screen.getByTestId('verification-aadhaar-on-file')).toHaveTextContent(
       'Aadhaar on file: XXXX XXXX 5246',
     );

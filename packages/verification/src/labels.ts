@@ -1,8 +1,8 @@
-import type { Verification, VerificationStatus, VerificationTone, VerificationType } from './types';
+import type { ContactField, Verification, VerificationStatus, VerificationTone, VerificationType } from './types';
 
 /**
  * Every verification type, in the order the server returns them — what a
- * surface that draws all six cards passes as `myVerifications(types:)`. Asking
+ * surface that draws every card passes as `myVerifications(types:)`. Asking
  * for none returns only IDENTITY, ADDRESS and EMAIL, for app versions released
  * before the KYC types, which would not know how to draw them.
  */
@@ -10,6 +10,8 @@ export const ALL_VERIFICATION_TYPES: readonly VerificationType[] = [
   'IDENTITY',
   'ADDRESS',
   'EMAIL',
+  'PHONE',
+  'WHATSAPP',
   'AADHAAR',
   'PAN',
   'BANK_ACCOUNT',
@@ -26,9 +28,20 @@ export const VERIFICATION_LABEL_KEYS: Record<VerificationType, string> = {
   IDENTITY: 'verification.typeIdentity',
   ADDRESS: 'verification.typeAddress',
   EMAIL: 'verification.typeEmail',
+  PHONE: 'verification.typePhone',
+  WHATSAPP: 'verification.typeWhatsapp',
   AADHAAR: 'verification.typeAadhaar',
   PAN: 'verification.typePan',
   BANK_ACCOUNT: 'verification.typeBankAccount',
+};
+
+/** True for the rows proved by a code to the account's own number. */
+export const isContactField = (type: VerificationType): type is ContactField => type === 'PHONE' || type === 'WHATSAPP';
+
+/** What the PHONE and WHATSAPP cards say, on every surface: the channel is the only difference. */
+export const CONTACT_NUMBER_COPY: Record<ContactField, { noteKey: string; missingKey: string; sentKey: string }> = {
+  PHONE: { noteKey: 'verification.phoneNote', missingKey: 'verification.noPhone', sentKey: 'verification.codeSentSms' },
+  WHATSAPP: { noteKey: 'verification.whatsappNote', missingKey: 'verification.noWhatsapp', sentKey: 'verification.codeSentWhatsapp' },
 };
 
 /** Status chip copy and weight — one table, read by every surface. */

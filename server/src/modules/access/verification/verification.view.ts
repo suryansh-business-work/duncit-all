@@ -89,6 +89,8 @@ export const toPub = (type: VerificationType, doc: Doc, options: ViewOptions = {
     bank: toBank(doc, reveal),
     bank_check: toBankCheck(doc),
     vendor_check: toVendorCheck(doc),
+    // PHONE / WHATSAPP only: the number on the account, filled in by contactRow.
+    contact_number: null as string | null,
     reject_reason: doc?.reject_reason ?? null,
     reviewed_at: iso(doc?.reviewed_at),
     updated_at: iso((doc as { updated_at?: Date } | null | undefined)?.updated_at),
@@ -122,6 +124,9 @@ export function detailsOf(row: VerificationPub): string {
       return row.pan_number ?? '';
     case 'BANK_ACCOUNT':
       return bankLine(row);
+    case 'PHONE':
+    case 'WHATSAPP':
+      return row.contact_number ?? '';
     default:
       return row.document_url ?? '';
   }

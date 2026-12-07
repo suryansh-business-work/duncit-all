@@ -69,6 +69,11 @@ exports:
   - 'DocumentNumberCard'
   - 'BankAccountCard'
   - 'AadhaarOtpCard'
+  - 'ContactNumberCard'
+  - 'CONTACT_NUMBER_COPY'
+  - 'isContactField'
+  - 'REQUEST_NUMBER_VERIFICATION_OTP'
+  - 'CONFIRM_NUMBER_VERIFICATION_OTP'
   - 'VERIFICATION_OPTIONS'
   - 'REQUEST_AADHAAR_OTP'
   - 'VERIFY_AADHAAR_OTP'
@@ -252,6 +257,26 @@ bankAttemptsExhausted(row); // bank_attempts_left === 0 → the form explains an
 The daily cap (3 by default) is set in Onboarding › Verification › Settings
 (`updateVerificationSettings`). A null count is never read as zero: the server refuses anyway.
 
+## Phone and WhatsApp numbers
+
+Two more rows prove the numbers already on the account: PHONE by an SMS code (MSG91) and
+WHATSAPP by a code on WhatsApp (AiSensy). `ContactNumberCard` sends
+`requestMyNumberVerificationOtp(field)`, then `confirmMyNumberVerificationOtp(field, otp)`;
+the server marks `auth.phone.is_verified` or `communication.whatsapp.verified_at` only if the
+number has not changed in between. The number itself is edited in the profile, never here, so
+a row with no `contact_number` shows `CONTACT_NUMBER_COPY[field].missingKey` instead of a
+button. With no MSG91 / AiSensy keys in Tech › Environment the server answers a `test_code`,
+which the card shows so the flow can be tried. Both mutations are person-only: no MCP tool can
+ask for or type a code. Each send and check is a `PHONE_OTP` / `PHONE_VERIFY` /
+`WHATSAPP_OTP` / `WHATSAPP_VERIFY` row in the verification trail.
+
+## Each row is an accordion
+
+`VerificationCardShell` is an MUI Accordion (the native apps draw the same thing in Tamagui):
+green and closed once `isVerificationSettled(status)`, yellow and open while the person still has
+something to do. The details stay mounted while closed, so a half-typed form survives a collapse.
+Tests can read `data-state="verified" | "unverified"` on `verification-${type}`.
+
 ## Vendor checks (Sandbox, Cashfree, Surepass)
 
 Onboarding › Verification › Settings picks **one** KYC vendor, or none (manual review). The keys
@@ -287,7 +312,8 @@ import { VerificationLogsTable } from '@duncit/verification/logs';
 `logVendorKey` / `logActionKey` / `logOutcomeKey` name each cell from the bundle and
 `logOutcomeTone` colours the outcome. A read-only surface (the CRM portal's and the CRM app's
 lead Verification tab) shows the masked number with `verificationOnFile(row)`, which returns
-`{ labelKey, value }` for Aadhaar, PAN and the bank account and `null` for the rest.
+`{ labelKey, value }` for Aadhaar, PAN, the bank account and the phone / WhatsApp number, and
+`null` for the rest.
 
 ## Gotchas
 

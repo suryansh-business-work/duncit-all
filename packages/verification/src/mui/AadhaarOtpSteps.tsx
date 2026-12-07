@@ -3,10 +3,17 @@ import { Controller, type Control } from 'react-hook-form';
 import { Stack, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 
+import { otpStepCopy, type OtpStepProps } from '../otp-step';
 import type { DocumentNumberValues, OtpValues } from '../types';
 import { useTranslation } from './i18n';
 
 const PILL = { borderRadius: 999, fontWeight: 700 } as const;
+
+interface OtpStepViewProps extends OtpStepProps {
+  control: Control<OtpValues>;
+  /** A line under the "sent to" status, such as the test code. */
+  note?: ReactNode;
+}
 
 interface NumberStepProps {
   control: Control<DocumentNumberValues>;
@@ -49,23 +56,17 @@ export function AadhaarNumberStep({ control, busy, onSubmit, footer }: Readonly<
   );
 }
 
-interface OtpStepProps {
-  control: Control<OtpValues>;
-  busy: boolean;
-  /** The Aadhaar the OTP went to, as XXXX XXXX 1234. */
-  sentTo: string;
-  onSubmit: () => void;
-  onChangeNumber: () => void;
-}
-
-/** Step 2: the six-digit OTP, then Verify — or back to the number. */
-export function AadhaarOtpStep({ control, busy, sentTo, onSubmit, onChangeNumber }: Readonly<OtpStepProps>) {
+/** Step 2: the six-digit OTP, then Verify — or back to the first step. */
+export function AadhaarOtpStep(props: Readonly<OtpStepViewProps>) {
+  const { control, busy, sentTo, onSubmit, onChangeNumber, note } = props;
+  const { testIdPrefix, sentKey, backKey } = otpStepCopy(props);
   const { t } = useTranslation();
   return (
-    <Stack component="form" noValidate spacing={1.25} sx={{ mt: 1.5 }} onSubmit={onSubmit} data-testid="verification-aadhaar-otp-step">
-      <Typography variant="body2" role="status" data-testid="verification-aadhaar-otp-sent">
-        {t('verification.otpSent')} {sentTo}
+    <Stack component="form" noValidate spacing={1.25} sx={{ mt: 1.5 }} onSubmit={onSubmit} data-testid={`${testIdPrefix}-otp-step`}>
+      <Typography variant="body2" role="status" data-testid={`${testIdPrefix}-otp-sent`}>
+        {t(sentKey)} {sentTo}
       </Typography>
+      {note}
       <Controller
         name="otp"
         control={control}
@@ -79,16 +80,16 @@ export function AadhaarOtpStep({ control, busy, sentTo, onSubmit, onChangeNumber
             helperText={fieldState.error?.message}
             autoComplete="one-time-code"
             fullWidth
-            slotProps={{ htmlInput: { 'data-testid': 'verification-aadhaar-otp', inputMode: 'numeric', maxLength: 6 } }}
+            slotProps={{ htmlInput: { 'data-testid': `${testIdPrefix}-otp`, inputMode: 'numeric', maxLength: 6 } }}
           />
         )}
       />
       <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
-        <DuncitButton type="submit" variant="contained" disabled={busy} data-testid="verification-aadhaar-verify-otp" sx={PILL}>
+        <DuncitButton type="submit" variant="contained" disabled={busy} data-testid={`${testIdPrefix}-verify-otp`} sx={PILL}>
           {busy ? t('verification.verifyingOtp') : t('verification.verifyOtp')}
         </DuncitButton>
-        <DuncitButton variant="text" disabled={busy} onClick={onChangeNumber} data-testid="verification-aadhaar-change-number" sx={PILL}>
-          {t('verification.changeNumber')}
+        <DuncitButton variant="text" disabled={busy} onClick={onChangeNumber} data-testid={`${testIdPrefix}-change-number`} sx={PILL}>
+          {t(backKey)}
         </DuncitButton>
       </Stack>
     </Stack>

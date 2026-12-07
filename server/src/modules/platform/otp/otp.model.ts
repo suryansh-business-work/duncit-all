@@ -52,6 +52,11 @@ export const OTP_PURPOSES = [
   // proves their mailbox. Its own purpose so the proof can only book a meeting,
   // never sign anybody in or register Venue Kit interest.
   'EARN_MEETING_EMAIL',
+  // Proving the number ALREADY on an account (Verification page), over SMS and
+  // over WhatsApp. Not PHONE_CHANGE / WHATSAPP_CHANGE: those store a new
+  // number, and a code minted to confirm one must never move it.
+  'PHONE_VERIFY',
+  'WHATSAPP_VERIFY',
 ] as const;
 export type OtpPurpose = (typeof OTP_PURPOSES)[number];
 

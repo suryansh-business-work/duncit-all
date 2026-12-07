@@ -28357,6 +28357,8 @@ export type Mutation = {
   /** Host: arm the buzzer for a fresh round, or disarm it. */
   controlPodChallengeBuzzer: PodChallenge;
   /** START, STOP or RESET a timer tool. */
+  /** Check the code from requestMyNumberVerificationOtp; the PHONE or WHATSAPP row comes back VERIFIED_BY_APP. */
+  confirmMyNumberVerificationOtp: Verification;
   controlPodChallengeClock: PodChallenge;
   /** Host: open one quiz question for answers, or close the open one (question_key null). */
   controlPodChallengeQuiz: PodChallenge;
@@ -29974,6 +29976,8 @@ export type Mutation = {
    * be open per pod per role.
    */
   requestPodChange: PodChangeRequest;
+  /** Send a code to the signed-in account's own number: field PHONE by SMS (MSG91), WHATSAPP by WhatsApp (AiSensy). The number is read from the account, never typed here; refused when there is none, it is already verified, or another account holds it. */
+  requestMyNumberVerificationOtp: PhoneOtpRequestResult;
   /**
    * Ask the pod's club admins for help, over email and WhatsApp. The caller must
    * be the pod's host (side HOST) or the owner of the venue it runs at (side VENUE).
@@ -33115,6 +33119,12 @@ export type MutationControlCrmCallArgs = {
   action: CrmCallAction;
   log_id: Scalars['ID']['input'];
 };
+
+export type MutationConfirmMyNumberVerificationOtpArgs = {
+  field: ContactPhoneField;
+  otp: Scalars['String']['input'];
+};
+
 
 
 export type MutationControlPodChallengeBuzzerArgs = {
@@ -37075,6 +37085,11 @@ export type MutationRequestPodShopReturnArgs = {
 export type MutationRequestPortalAccessArgs = {
   portal_key: Scalars['String']['input'];
 };
+export type MutationRequestMyNumberVerificationOtpArgs = {
+  field: ContactPhoneField;
+};
+
+
 
 
 export type MutationRequestPortalLoginOtpArgs = {
@@ -52311,7 +52326,7 @@ export type Query = {
   myVenuesTable: VenueTablePage;
   /** What the signed-in person's verification page may offer now: vendor PAN check, Aadhaar OTP. */
   myVerificationOptions: VerificationOptions;
-  /** The signed-in user's verifications (NOT_SUBMITTED when absent). Without types: IDENTITY, ADDRESS and EMAIL only — what app versions before AADHAAR, PAN and BANK_ACCOUNT can draw. */
+  /** The signed-in user's verifications (NOT_SUBMITTED when absent). Without types: IDENTITY, ADDRESS and EMAIL only — what app versions before PHONE, WHATSAPP, AADHAAR, PAN and BANK_ACCOUNT can draw. PHONE and WHATSAPP read VERIFIED_BY_APP once a code proved the number. */
   myVerifications: Array<Verification>;
   myWallet: Wallet;
   /** The caller's own wallet statement. There is no user argument: nobody can ask for another account's. */
@@ -79496,7 +79511,7 @@ export type VerificationBankCheck = {
 /** One line of the verification trail: a vendor call, a ₹1 bank check, an admin verdict or a settings change. Never a full number or a key. */
 export type VerificationLog = {
   __typename?: 'VerificationLog';
-  /** PAN_CHECK, AADHAAR_OTP, AADHAAR_VERIFY, BANK_CHECK, REVIEW or SETTINGS. */
+  /** PAN_CHECK, AADHAAR_OTP, AADHAAR_VERIFY, BANK_CHECK, REVIEW, SETTINGS, PHONE_OTP, PHONE_VERIFY, WHATSAPP_OTP or WHATSAPP_VERIFY. */
   action: Scalars['String']['output'];
   actor_id?: Maybe<Scalars['ID']['output']>;
   actor_name: Scalars['String']['output'];
@@ -79509,7 +79524,7 @@ export type VerificationLog = {
   type?: Maybe<VerificationType>;
   user_id?: Maybe<Scalars['ID']['output']>;
   user_name: Scalars['String']['output'];
-  /** SANDBOX, CASHFREE, SUREPASS, RAZORPAY or MANUAL. */
+  /** SANDBOX, CASHFREE, SUREPASS, RAZORPAY, MANUAL, MSG91 (phone SMS codes) or AISENSY (WhatsApp codes). */
   vendor: Scalars['String']['output'];
 };
 
@@ -79575,7 +79590,11 @@ export type VerificationType =
   | 'BANK_ACCOUNT'
   | 'EMAIL'
   | 'IDENTITY'
-  | 'PAN';
+  | 'PAN'
+  /** The account's contact number, proved by an SMS code (MSG91). */
+  | 'PHONE'
+  /** The account's WhatsApp number, proved by a WhatsApp code (AiSensy). */
+  | 'WHATSAPP';
 
 /** What the outside vendor said about a PAN or an Aadhaar. */
 export type VerificationVendorCheck = {
@@ -79886,6 +79905,8 @@ export type VideoGenProject = {
   plan_error: Scalars['String']['output'];
   plan_status: VideoGenPlanStatus;
   platform: VideoGenPlatform;
+  /** PHONE / WHATSAPP: the number on the account with its country code — masked to the last four for the person themselves, whole for staff. Null when the account has no such number. */
+  contact_number?: Maybe<Scalars['String']['output']>;
   /** The Reel Studio reel it is edited in; null until the edit is built. */
   reel_project_id?: Maybe<Scalars['ID']['output']>;
   /** Null until a plan has been reviewed. */

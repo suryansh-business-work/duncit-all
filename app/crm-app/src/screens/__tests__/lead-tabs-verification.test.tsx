@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import type { Lead } from '@/features/leads/useLead';
 import { CrmAppLeadVerificationsDocument } from '@/graphql/leadVerification';
@@ -30,6 +30,7 @@ const row = (type: string, over: Record<string, unknown> = {}) => ({
   type,
   status: 'PENDING',
   reject_reason: null,
+  contact_number: null,
   aadhaar_last4: null,
   pan_number: null,
   bank: null,
@@ -94,6 +95,12 @@ describe('LeadVerificationTab', () => {
     expect(screen.getByTestId('verification-PAN-record-name')).toHaveTextContent(
       'Name on record: A RAO',
     );
+    // A verified row starts closed, as the portal's accordion does: open it to read it.
+    expect(screen.getByTestId('verification-AADHAAR-toggle')).toHaveProp('aria-expanded', false);
+    expect(screen.queryByTestId('lead-verification-AADHAAR-on-file')).toBeNull();
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-AADHAAR-toggle'));
+    });
     expect(screen.getByTestId('lead-verification-AADHAAR-on-file')).toHaveTextContent(
       'Aadhaar on file: XXXX XXXX 5246',
     );
@@ -105,6 +112,37 @@ describe('LeadVerificationTab', () => {
       'Account on file: UPI · asha@okaxis',
     );
     expect(screen.queryByTestId('lead-verification-EMAIL-on-file')).toBeNull();
+  });
+
+  it('shows the phone and WhatsApp numbers on file, open while they still need a code', async () => {
+    answer({
+      user_id: 'u-3',
+      full_name: 'Ravi',
+      verifications: [
+        row('PHONE', { status: 'NOT_SUBMITTED', contact_number: '+91 ******5678' }),
+        row('WHATSAPP', { status: 'VERIFIED_BY_APP', contact_number: '+91 ******9898' }),
+        row('EMAIL', { status: 'NOT_SUBMITTED' }),
+      ],
+    });
+    renderTab();
+    expect(await screen.findByTestId('lead-verification-PHONE-on-file')).toHaveTextContent(
+      'Number on file: +91 ******5678',
+    );
+    expect(screen.getByLabelText('Phone number, Not Verified')).toHaveProp('aria-expanded', true);
+    expect(screen.queryByTestId('lead-verification-WHATSAPP-on-file')).toBeNull();
+    // An open row with nothing on file shows just its header and an empty body.
+    expect(screen.getByTestId('verification-EMAIL-body')).toBeOnTheScreen();
+    expect(screen.queryByTestId('lead-verification-EMAIL-on-file')).toBeNull();
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-WHATSAPP-toggle'));
+    });
+    expect(screen.getByTestId('lead-verification-WHATSAPP-on-file')).toHaveTextContent(
+      'Number on file: +91 ******9898',
+    );
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-PHONE-toggle'));
+    });
+    expect(screen.queryByTestId('lead-verification-PHONE-on-file')).toBeNull();
   });
 
   it('names an account with no name yet, and says when it has no verifications', async () => {

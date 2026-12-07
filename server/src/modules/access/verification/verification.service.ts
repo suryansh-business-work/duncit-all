@@ -19,6 +19,7 @@ import { checkPanWithVendor, panVendorFor, requestAadhaarOtp, verifyAadhaarOtp }
 import { activeKycVendor, kycVendorDailyAttempts } from './verification.settings';
 import { KYC_ADAPTERS } from './kycVendor/kycVendor.config';
 import { logVerification, vendorCallsToday } from './verificationLog.service';
+import { confirmNumberOtp, CONTACT_USER_FIELDS, contactRow, requestNumberOtp, type ContactField, type ContactUser } from './verification.contact';
 
 type AddressInput = {
   line1: string;
@@ -50,7 +51,7 @@ const VERIFICATION_TABLE_CONFIG: TableEntityConfig = {
   defaultSort: { type_rank: 1 },
 };
 
-/** The types an admin approves or rejects. EMAIL is settled by signing in. */
+/** The types an admin approves or rejects. EMAIL, PHONE and WHATSAPP are settled by a code. */
 const REVIEWABLE = new Set<VerificationType>(['IDENTITY', 'ADDRESS', 'AADHAAR', 'PAN', 'BANK_ACCOUNT']);
 
 /** The KYC types whose approval is final: an approved PAN or Aadhaar is not replaced. */
@@ -87,25 +88,26 @@ function typesWanted(types?: readonly string[] | null): VerificationType[] {
 }
 
 export const verificationService = {
-  // The type list for a user. Missing rows are NOT_SUBMITTED; EMAIL derives its
-  // terminal VERIFIED_BY_APP status from the login email's OTP verification.
+  // The type list for a user. Missing rows are NOT_SUBMITTED; EMAIL, PHONE and
+  // WHATSAPP derive their terminal VERIFIED_BY_APP status from the user document.
   async listForUser(userId: string, types?: readonly string[] | null, options: ViewOptions = {}) {
     if (!Types.ObjectId.isValid(userId)) return [];
     const oid = new Types.ObjectId(userId);
     const wanted = typesWanted(types);
     const [docs, user, attemptsLeft] = await Promise.all([
       UserVerificationModel.find({ user_id: oid, type: { $in: wanted } }),
-      UserModel.findById(oid).select('auth.is_email_verified'),
+      UserModel.findById(oid).select(`auth.is_email_verified ${CONTACT_USER_FIELDS}`).lean<ContactUser & { auth?: { is_email_verified?: boolean } }>(),
       wanted.includes('BANK_ACCOUNT') ? attemptsLeftToday(userId) : Promise.resolve(null),
     ]);
     const byType = new Map(docs.map((d) => [d.type as VerificationType, d as UserVerificationDoc]));
-    const emailVerified = !!(user as { auth?: { is_email_verified?: boolean } } | null)?.auth?.is_email_verified;
+    const emailVerified = Boolean(user?.auth?.is_email_verified);
 
     return wanted.map((type) => {
       // EMAIL is verified by the app at login — terminal, never a stored row.
       if (type === 'EMAIL') {
         return { ...toPub(type, null), status: emailVerified ? 'VERIFIED_BY_APP' : 'NOT_SUBMITTED' };
       }
+      if (type === 'PHONE' || type === 'WHATSAPP') return contactRow(type, user, options);
       const pub = toPub(type, byType.get(type), options);
       return type === 'BANK_ACCOUNT' ? { ...pub, bank_attempts_left: attemptsLeft } : pub;
     });
@@ -212,6 +214,16 @@ export const verificationService = {
     return this.mine(userId, 'BANK_ACCOUNT');
   },
 
+  /** Send a code to the account's own phone (SMS, MSG91) or WhatsApp (AiSensy) number. */
+  requestNumberOtp(userId: string, field: ContactField) {
+    return requestNumberOtp(userId, field);
+  },
+
+  /** Check that code; the PHONE / WHATSAPP row comes back verified. */
+  confirmNumberOtp(userId: string, field: ContactField, otp: string) {
+    return confirmNumberOtp(userId, field, otp);
+  },
+
   /** Ask Razorpay for the answer to a ₹1 check still in progress. */
   async refreshBank(userId: string) {
     await refreshBankCheck(userId);
@@ -221,7 +233,7 @@ export const verificationService = {
   async review(adminId: string, userId: string, type: string, status: string, rejectReason?: string | null) {
     assertType(type);
     if (!REVIEWABLE.has(type)) {
-      throw new GraphQLError('EMAIL is verified by the app and cannot be reviewed', {
+      throw new GraphQLError(`${type} is verified by the app and cannot be reviewed`, {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }

@@ -678,6 +678,10 @@ export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
         'an Aadhaar OTP goes to the person’s own Aadhaar-linked phone, so only they can ask for and type it',
         ['MUTATION:requestAadhaarOtp', 'MUTATION:verifyAadhaarOtp'],
       ],
+      [
+        'a phone or WhatsApp code goes to the person’s own number, so only they can ask for and type it',
+        ['MUTATION:confirmMyNumberVerificationOtp', 'MUTATION:requestMyNumberVerificationOtp'],
+      ],
       ['leaving Duncit is asked for in the app', ['MUTATION:submitAccountDeletionRequest']],
       ['asking the admins for more AI usage is the person’s own choice', ['MUTATION:requestMoreAiUsage']],
       [

@@ -30,6 +30,8 @@ const typeOptions = (t: Translate) => [
   { value: 'IDENTITY', label: t('admin.verification.identity') },
   { value: 'ADDRESS', label: t('admin.profile.address') },
   { value: 'EMAIL', label: t('shell.common.email') },
+  { value: 'PHONE', label: t('admin.verification.phone') },
+  { value: 'WHATSAPP', label: t('admin.verification.whatsapp') },
   { value: 'AADHAAR', label: t('admin.verification.aadhaar') },
   { value: 'PAN', label: t('admin.verification.pan') },
   { value: 'BANK_ACCOUNT', label: t('admin.verification.bankAccount') },
@@ -47,8 +49,8 @@ const statusOptions = (t: Translate) => [
 const getVerificationRowId = (v: VerificationItem) => v.type;
 
 /** Admin review of a user's verifications — Identity (document), Address (manual
- * fields), Aadhaar and PAN (number + card) are approve/reject; Email is verified
- * by the app; a bank account is decided by Razorpay's ₹1 check, and comes here
+ * fields), Aadhaar and PAN (number + card) are approve/reject; Email, the phone
+ * and the WhatsApp number are verified by the app (a code to the number); a bank account is decided by Razorpay's ₹1 check, and comes here
  * only when the bank holds it under a different name. */
 export default function UserVerificationsSection({ userId }: Readonly<{ userId: string }>) {
   const { t } = useTranslation();

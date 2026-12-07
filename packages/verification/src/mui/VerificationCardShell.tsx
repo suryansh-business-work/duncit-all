@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
-import { Box, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Box, Chip, Stack, Typography } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import PendingOutlinedIcon from '@mui/icons-material/PendingOutlined';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 import {
   isVerificationSettled,
@@ -19,23 +22,45 @@ interface Props {
   children?: ReactNode;
 }
 
-/** Card frame for one verification row — title, status chip, reject reason. */
+const CAPTION = { display: 'block', mt: 0.5 } as const;
+
+/**
+ * One verification row as an accordion: green once it is verified, yellow while
+ * it is not. A verified row starts closed — there is nothing left to do in it —
+ * and an unverified one starts open, so the step the person still owes is in
+ * view. The title and the status chip stay on the header either way.
+ */
 export default function VerificationCardShell({ item, children }: Readonly<Props>) {
   const { t } = useTranslation();
   const meta = STATUS_META[item.status];
   const settled = isVerificationSettled(item.status);
+  const palette = settled ? 'success' : 'warning';
   const reason = rejectReasonOf(item);
   const vendorNote = vendorCheckNoteKey(item);
   const recordName = vendorNote ? item.vendor_check?.registered_name : null;
-  const tickColor = settled ? 'success.main' : 'action.disabled';
+  const StateIcon = settled ? CheckCircleIcon : PendingOutlinedIcon;
+  const id = `verification-${item.type}`;
 
   return (
-    <Card variant="outlined" sx={{ borderRadius: '16px' }} data-testid={`verification-${item.type}`}>
-      <CardContent>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
-          <CheckCircleIcon sx={{ color: tickColor, mt: 0.25 }} aria-hidden />
-          <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
+    <Accordion
+      defaultExpanded={!settled}
+      disableGutters
+      variant="outlined"
+      data-testid={id}
+      data-state={settled ? 'verified' : 'unverified'}
+      sx={{
+        borderRadius: '16px',
+        overflow: 'hidden',
+        borderColor: `${palette}.main`,
+        bgcolor: (theme) => alpha(theme.palette[palette].main, 0.08),
+        '&::before': { display: 'none' },
+      }}
+    >
+      <AccordionSummary expandIcon={<ExpandMoreIcon />} id={`${id}-header`} aria-controls={`${id}-content`}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minWidth: 0 }}>
+          <StateIcon sx={{ color: `${palette}.main` }} aria-hidden />
+          <Box sx={{ minWidth: 0 }}>
+            <Typography variant="subtitle1" component="span" sx={{ fontWeight: 700, display: 'block' }}>
               {t(VERIFICATION_LABEL_KEYS[item.type])}
             </Typography>
             <Chip
@@ -45,29 +70,27 @@ export default function VerificationCardShell({ item, children }: Readonly<Props
               data-testid={`verification-status-${item.type}`}
               sx={{ mt: 0.5, fontWeight: 600 }}
             />
-            {reason && (
-              <Typography
-                variant="caption"
-                data-testid={`verification-${item.type}-reject-reason`}
-                sx={{ color: 'error.main', display: 'block', mt: 0.5 }}
-              >
-                {reason}
-              </Typography>
-            )}
-            {vendorNote && (
-              <Typography variant="caption" data-testid={`verification-${item.type}-vendor-note`} sx={{ display: 'block', mt: 0.5, color: 'text.secondary' }}>
-                {t(vendorNote)}
-              </Typography>
-            )}
-            {recordName && (
-              <Typography variant="caption" data-testid={`verification-${item.type}-record-name`} sx={{ display: 'block', color: 'text.secondary' }}>
-                {t('verification.recordName')}: {recordName}
-              </Typography>
-            )}
-            {children}
           </Box>
         </Stack>
-      </CardContent>
-    </Card>
+      </AccordionSummary>
+      <AccordionDetails id={`${id}-content`} aria-labelledby={`${id}-header`} sx={{ pt: 0 }}>
+        {reason && (
+          <Typography variant="caption" data-testid={`${id}-reject-reason`} sx={{ ...CAPTION, color: 'error.main' }}>
+            {reason}
+          </Typography>
+        )}
+        {vendorNote && (
+          <Typography variant="caption" data-testid={`${id}-vendor-note`} sx={{ ...CAPTION, color: 'text.secondary' }}>
+            {t(vendorNote)}
+          </Typography>
+        )}
+        {recordName && (
+          <Typography variant="caption" data-testid={`${id}-record-name`} sx={{ ...CAPTION, color: 'text.secondary' }}>
+            {t('verification.recordName')}: {recordName}
+          </Typography>
+        )}
+        {children}
+      </AccordionDetails>
+    </Accordion>
   );
 }

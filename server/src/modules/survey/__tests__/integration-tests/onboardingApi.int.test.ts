@@ -166,7 +166,11 @@ describe('the endpoints', () => {
       return (await post('/applicants/email-code/verify', key, { email, code: lastCode() }).expect(200)).body.token as string;
     };
 
-    const day = (await get('/dates?kind=CLUB_ADMIN', key)).body.dates[0].date;
+    // The journey books one slot and moves to another, so it needs a day with two left:
+    // late in the day the first date can be down to a single slot.
+    const dates = (await get('/dates?kind=CLUB_ADMIN', key)).body.dates as { date: string; available_slots: number }[];
+    const day = dates.find((d) => d.available_slots >= 2)?.date;
+    expect(day).toBeDefined();
     const slots = (await get(`/slots?kind=CLUB_ADMIN&date=${day}`, key)).body.slots;
     const booked = await post('/meetings', key, {
       kind: 'CLUB_ADMIN',

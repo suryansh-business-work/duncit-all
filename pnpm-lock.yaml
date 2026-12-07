@@ -7958,6 +7958,9 @@ importers:
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
+      '@duncit/captcha':
+        specifier: workspace:*
+        version: link:../../packages/captcha
       '@duncit/category':
         specifier: workspace:*
         version: link:../../packages/category
@@ -7967,6 +7970,9 @@ importers:
       '@duncit/dialogs':
         specifier: workspace:*
         version: link:../../packages/dialogs
+      '@duncit/earn-meeting':
+        specifier: workspace:*
+        version: link:../../packages/earn-meeting
       '@duncit/forms':
         specifier: workspace:*
         version: link:../../packages/forms

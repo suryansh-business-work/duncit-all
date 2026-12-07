@@ -9,14 +9,18 @@ const fallback = isDevelopment
   ? {
       graphqlUrl: 'http://localhost:2001/graphql',
       mwebUrl: 'http://localhost:2003',
+      earnwithUrl: 'http://localhost:2025',
     }
   : {
       graphqlUrl: 'https://server.duncit.com/graphql',
       mwebUrl: 'https://mweb.duncit.com',
+      earnwithUrl: 'https://earnwith.duncit.com',
     };
 
 export const urlConfigs = {
   isDevelopment,
   graphqlUrl: import.meta.env.VITE_GRAPHQL_URL || fallback.graphqlUrl,
   mwebUrl: import.meta.env.VITE_MWEB_URL || fallback.mwebUrl,
+  // Earn with Duncit: where the public meeting-booking page's "Back" link goes.
+  earnwithUrl: import.meta.env.VITE_EARNWITH_URL || fallback.earnwithUrl,
 };

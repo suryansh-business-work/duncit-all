@@ -22,6 +22,7 @@ import EarnConfigPage from './pages/earn-config/EarnConfigPage';
 import VerificationLogsPage from './pages/verification/VerificationLogsPage';
 import VerificationSettingsPage from './pages/verification/VerificationSettingsPage';
 import OnboardingQuestionsPage from './pages/onboarding-questions/OnboardingQuestionsPage';
+import ExternalMeetingPage from './pages/external-meeting/ExternalMeetingPage';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -47,6 +48,7 @@ export default function App() {
     <Routes>
         <Route path="/profile" element={authed(<ProfilePage />)} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/external/meeting-schedule/:role" element={<ExternalMeetingPage />} />
       <Route path="/" element={authed(<DashboardPage />)} />
       <Route path="/host-requests" element={authed(<HostRequestsPage />)} />
       <Route path="/hosts" element={authed(<HostsPage />)} />

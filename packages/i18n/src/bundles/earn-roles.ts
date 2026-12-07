@@ -358,6 +358,11 @@ export const EARN_ROLES_BUNDLE: NestedCatalogue = {
       boundaryReport: 'Report an issue',
       boundaryReported: 'Thanks. We have the report.',
       boundaryReference: 'Reference: {id}',
+      // The onboarding portal's public booking link (/external/meeting-schedule/:role).
+      external: {
+        invalidTitle: 'This booking link is not valid',
+        invalidText: 'The link may be mistyped or out of date. Ask the Duncit team for a new one, or pick how you want to earn on Earn with Duncit.',
+      },
     },
   },
 };

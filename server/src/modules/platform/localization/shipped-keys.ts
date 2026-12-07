@@ -15515,6 +15515,8 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "earnRoles.booking.emailInvalid": "Enter a valid email address",
   "earnRoles.booking.emailLabel": "Email",
   "earnRoles.booking.emailText": "We will send a 6-digit code to {email}.",
+  "earnRoles.booking.external.invalidText": "The link may be mistyped or out of date. Ask the Duncit team for a new one, or pick how you want to earn on Earn with Duncit.",
+  "earnRoles.booking.external.invalidTitle": "This booking link is not valid",
   "earnRoles.booking.genericError": "Something went wrong. Please try again.",
   "earnRoles.booking.hasAccount": "You already have a Duncit account with this email, so we will add the call to it.",
   "earnRoles.booking.loadFailed": "We could not load this step. Check your connection and try again.",

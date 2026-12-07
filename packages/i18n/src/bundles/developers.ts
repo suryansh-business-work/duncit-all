@@ -54,6 +54,8 @@ export const DEVELOPERS_BUNDLE: NestedCatalogue = {
       copied: 'Copied to clipboard',
       nameLabel: 'Key name',
       namePlaceholder: 'e.g. Staging integration',
+      scopesLabel: 'Scopes',
+      scopesHint: 'Give the key only what it needs. Pick none for the venue API scopes.',
       cancel: 'Cancel',
       done: 'Done',
       submit: 'Create key',

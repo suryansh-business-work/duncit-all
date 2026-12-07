@@ -8,6 +8,7 @@ const baseProps = {
   busy: false,
   rawKey: null as string | null,
   error: null as string | null,
+  scopeOptions: [] as string[],
   onCreate: vi.fn(),
   onClose: vi.fn(),
 };
@@ -39,7 +40,33 @@ describe('CreateKeyDialog', () => {
     render(<CreateKeyDialog {...baseProps} />);
     fireEvent.change(screen.getByLabelText(/^Key name/), { target: { value: '  Staging  ' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create key' }));
-    expect(baseProps.onCreate).toHaveBeenCalledWith('Staging');
+    expect(baseProps.onCreate).toHaveBeenCalledWith('Staging', []);
+  });
+
+  it('shows no scope picker until the allowed scopes have loaded', () => {
+    render(<CreateKeyDialog {...baseProps} />);
+    expect(screen.queryByRole('group', { name: 'Scopes' })).not.toBeInTheDocument();
+  });
+
+  it('lets the developer pick scopes in words and sends exactly the ticked ones', () => {
+    render(<CreateKeyDialog {...baseProps} scopeOptions={['venues:read', 'onboarding:availability:read', 'future:scope']} />);
+    expect(screen.getByText('Give the key only what it needs. Pick none for the venue API scopes.')).toBeInTheDocument();
+    // Known scopes read in words; one this build has no copy for shows as sent.
+    fireEvent.click(screen.getByLabelText('Read free dates and slots'));
+    fireEvent.click(screen.getByLabelText('Read venues'));
+    fireEvent.click(screen.getByLabelText('Read venues'));
+    expect(screen.getByLabelText('future:scope')).not.toBeChecked();
+    fireEvent.change(screen.getByLabelText(/^Key name/), { target: { value: 'Partner' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create key' }));
+    expect(baseProps.onCreate).toHaveBeenCalledWith('Partner', ['onboarding:availability:read']);
+  });
+
+  it('forgets the picked scopes when the dialog is cancelled', () => {
+    const { rerender } = render(<CreateKeyDialog {...baseProps} scopeOptions={['venues:read']} />);
+    fireEvent.click(screen.getByLabelText('Read venues'));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    rerender(<CreateKeyDialog {...baseProps} scopeOptions={['venues:read']} />);
+    expect(screen.getByLabelText('Read venues')).not.toBeChecked();
   });
 
   it('shows the busy label and disables Create while busy', () => {

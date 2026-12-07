@@ -4,6 +4,8 @@ import ApiKeysPage from '../../src/pages/api-keys/ApiKeysPage';
 import { renderWithProviders } from '../testkit';
 import {
   RAW_API_KEY,
+  apiKeyScopesMock,
+  createApiKeyWithMock,
   createApiKeyEmptyMock,
   createApiKeyMock,
   makeApiKeyRow,
@@ -94,5 +96,35 @@ describe('ApiKeysPage', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Revoke' }));
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/revoke failed/i));
+  });
+});
+
+describe('ApiKeysPage scopes', () => {
+  it('loads the allowed scopes when the dialog opens and creates the key with the ticked ones', async () => {
+    __setTableRows([]);
+    renderWithProviders(<ApiKeysPage />, {
+      mocks: [apiKeyScopesMock(), createApiKeyWithMock({ name: 'Partner', scopes: ['onboarding:meeting:write'] })],
+    });
+    const dialog = openCreateDialog();
+    fireEvent.click(await within(dialog).findByLabelText('Book, reschedule, cancel and check meetings'));
+    submitName(dialog, 'Partner');
+    await waitFor(() => expect(screen.getByText('API key created')).toBeInTheDocument());
+  });
+
+  it('sends no scopes when none are ticked, so the server gives the venue API defaults', async () => {
+    __setTableRows([]);
+    renderWithProviders(<ApiKeysPage />, { mocks: [apiKeyScopesMock(), createApiKeyWithMock({ name: 'Venue app' })] });
+    const dialog = openCreateDialog();
+    await within(dialog).findByLabelText('Read venues');
+    submitName(dialog, 'Venue app');
+    await waitFor(() => expect(screen.getByText('API key created')).toBeInTheDocument());
+  });
+
+  it('says so in the dialog when the scopes cannot be loaded', async () => {
+    __setTableRows([]);
+    renderWithProviders(<ApiKeysPage />, { mocks: [apiKeyScopesMock({ fail: true })] });
+    const dialog = openCreateDialog();
+    await waitFor(() => expect(within(dialog).getByRole('alert')).toHaveTextContent('scopes failed'));
+    expect(within(dialog).queryByRole('group')).not.toBeInTheDocument();
   });
 });

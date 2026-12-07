@@ -32,6 +32,7 @@
     "@duncit/location": "workspace:*",
     "@duncit/logs": "workspace:*",
     "@duncit/media-picker": "workspace:*",
+    "@duncit/onboarding-integrations": "workspace:*",
     "@duncit/regex": "workspace:*",
     "@duncit/rich-text": "workspace:*",
     "@duncit/shell": "workspace:*",

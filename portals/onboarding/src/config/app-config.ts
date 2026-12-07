@@ -59,6 +59,8 @@ export const appConfig = {
     },
     { label: 'Onboarding Questions', labelKey: 'shell.nav.onboardingQuestions', to: '/onboarding-questions', icon: 'quiz' },
     { label: 'Earn with Duncit', labelKey: 'shell.nav.earnWithDuncit', to: '/earn-config', icon: 'volunteer-activism' },
+    { label: 'Integration Logs', labelKey: 'shell.nav.integrationLogs', to: '/integration-logs', icon: 'hub' },
+    { label: 'APIs & Integrations', labelKey: 'shell.nav.apisIntegrations', to: '/settings/integrations', icon: 'code' },
     { label: 'Settings', labelKey: 'shell.nav.settings', to: '/settings', icon: 'settings' },
   ],
   modules: [],

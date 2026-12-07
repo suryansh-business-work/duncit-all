@@ -22,6 +22,8 @@ import EarnConfigPage from './pages/earn-config/EarnConfigPage';
 import VerificationLogsPage from './pages/verification/VerificationLogsPage';
 import VerificationSettingsPage from './pages/verification/VerificationSettingsPage';
 import OnboardingQuestionsPage from './pages/onboarding-questions/OnboardingQuestionsPage';
+import IntegrationsPage from './pages/integrations/IntegrationsPage';
+import { IntegrationLogsPage } from '@duncit/onboarding-integrations';
 import ExternalMeetingPage from './pages/external-meeting/ExternalMeetingPage';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
@@ -69,6 +71,8 @@ export default function App() {
       <Route path="/verification/logs" element={authed(<VerificationLogsPage />)} />
       <Route path="/verification/settings" element={authed(<VerificationSettingsPage />)} />
       <Route path="/settings" element={authed(<OnboardingSettingsPage />)} />
+      <Route path="/settings/integrations" element={authed(<IntegrationsPage />)} />
+      <Route path="/integration-logs" element={authed(<IntegrationLogsPage tableId="onboarding-integration-logs" />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

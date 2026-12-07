@@ -26,6 +26,7 @@
     "@duncit/buttons": "workspace:*",
     "@duncit/dashboard": "workspace:*",
     "@duncit/logs": "workspace:*",
+    "@duncit/onboarding-integrations": "workspace:*",
     "@duncit/shell": "workspace:*",
     "@duncit/table": "workspace:*",
     "@duncit/theme": "workspace:*",

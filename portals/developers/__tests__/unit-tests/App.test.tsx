@@ -20,6 +20,10 @@ vi.mock('../../src/pages/DashboardPage', () => ({ default: () => <div>dashboard-
 vi.mock('../../src/pages/LoginPage', () => ({ default: () => <div>login-page</div> }));
 vi.mock('../../src/pages/api-keys/ApiKeysPage', () => ({ default: () => <div>api-keys-page</div> }));
 vi.mock('../../src/pages/api-docs/ApiDocsPage', () => ({ default: () => <div>api-docs-page</div> }));
+vi.mock('../../src/pages/onboarding-api/OnboardingApiPage', () => ({ default: () => <div>onboarding-api-page</div> }));
+vi.mock('@duncit/onboarding-integrations', () => ({
+  IntegrationLogsPage: ({ tableId }: { tableId: string }) => <div>{`logs-page:${tableId}`}</div>,
+}));
 
 import App from '../../src/App';
 
@@ -46,6 +50,17 @@ describe('App routing', () => {
   it('renders API docs at /docs', () => {
     renderAt('/docs');
     expect(screen.getByText('api-docs-page')).toBeInTheDocument();
+  });
+
+  it('renders the Onboarding API workspace at /onboarding-api', () => {
+    renderAt('/onboarding-api');
+    expect(screen.getByText('onboarding-api-page')).toBeInTheDocument();
+    expect(screen.getByTestId('shell')).toBeInTheDocument();
+  });
+
+  it('renders the shared integration logs page under its own table id at /onboarding-api/logs', () => {
+    renderAt('/onboarding-api/logs');
+    expect(screen.getByText('logs-page:developers-onboarding-logs')).toBeInTheDocument();
   });
 
   it('renders the profile page at /profile', () => {

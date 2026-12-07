@@ -1,6 +1,7 @@
 import type { MockedResponse } from '@apollo/client/testing';
 import type { ApiKey, CreatedApiKey } from '@duncit/gql-types';
 import {
+  API_KEY_SCOPES,
   CREATE_API_KEY,
   MY_API_KEYS_TABLE,
   REVOKE_API_KEY,
@@ -96,4 +97,21 @@ export const revokeApiKeyMock = (
         data: { revokeApiKey: makeApiKey({ id: over.id ?? 'k1', revoked_at: '2026-03-03' }) },
       },
   maxUsageCount: 20,
+});
+
+/** apiKeyScopes: the scopes a new key may carry, or a failed load. */
+export const apiKeyScopesMock = (
+  over: { scopes?: string[]; fail?: boolean } = {},
+): MockedResponse => ({
+  request: { query: API_KEY_SCOPES },
+  result: over.fail
+    ? { errors: [{ message: 'scopes failed' }] }
+    : { data: { apiKeyScopes: over.scopes ?? ['venues:read', 'onboarding:meeting:write'] } },
+  maxUsageCount: 20,
+});
+
+/** Create that answers only when sent exactly these variables — proves what the page sends. */
+export const createApiKeyWithMock = (variables: Record<string, unknown>): MockedResponse => ({
+  request: { query: CREATE_API_KEY, variables },
+  result: { data: { createApiKey: makeCreatedApiKey() } },
 });

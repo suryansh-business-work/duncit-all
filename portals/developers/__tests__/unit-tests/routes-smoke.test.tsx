@@ -66,6 +66,8 @@ const ROUTES = [
   '/',
   '/keys',
   '/docs',
+  '/onboarding-api',
+  '/onboarding-api/logs',
 ];
 
 /** `link` swaps what answers the page: nothing, or the schema-shaped mock. */

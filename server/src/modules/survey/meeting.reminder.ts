@@ -5,6 +5,8 @@ import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { loadNotifyRecipients, recipientName } from '@services/notify/notify.recipients';
 import { MeetingAvailabilityModel, MeetingModel } from './meeting.model';
 import { DEFAULT_MEETING_REMINDER_LEAD_HOURS, slotPartsTz } from './meeting.service';
+import { openWaCarries } from './integration/onboardingChannels';
+import { emitMeetingEvent } from './integration/onboardingEvents';
 
 const HOUR_MS = 60 * 60_000;
 const SWEEP_INTERVAL_MS = 10 * 60_000;
@@ -71,11 +73,13 @@ export async function runMeetingReminders(now = Date.now()): Promise<void> {
     status: 'SCHEDULED',
     scheduled_at: { $gt: new Date(now), $gte: new Date(edge - WINDOW_MS), $lte: new Date(edge) },
   })
-    .select('kind user_id guest scheduled_at meeting_link reminded_for')
+    .select('kind user_id guest scheduled_at meeting_link reminded_for request_no status source contact_name contact_phone')
     .lean();
   if (meetings.length === 0) return;
   const users = await loadNotifyRecipients(meetings.map((meeting) => meeting.user_id));
   const offset = av?.timezone_offset_minutes ?? 330;
+  // OpenWA carrying the reminder keeps the AiSensy campaign quiet: one WhatsApp message, not two.
+  const aisensyOff = await openWaCarries('onboarding.meeting.reminder').catch(() => false);
   for (const meeting of meetings) {
     const scheduledAt = meeting.scheduled_at as Date;
     // eslint-disable-next-line no-await-in-loop -- one claim per meeting, sequential like every other sweep
@@ -97,15 +101,19 @@ export async function runMeetingReminders(now = Date.now()): Promise<void> {
             vars: { name, date: when.date, time: when.time, meeting_link: link },
           })
         : null,
-      whatsappService.send({
-        event: REMINDER_EVENT[meeting.kind] ?? REMINDER_EVENT.HOST,
-        entityId: `${String(meeting._id)}:${scheduledAt.getTime()}`,
-        user,
-        destination: guest?.destination ?? null,
-        name,
-        params: [name, when.date, when.time, link],
-      }),
+      aisensyOff
+        ? null
+        : whatsappService.send({
+            event: REMINDER_EVENT[meeting.kind] ?? REMINDER_EVENT.HOST,
+            entityId: `${String(meeting._id)}:${scheduledAt.getTime()}`,
+            user,
+            destination: guest?.destination ?? null,
+            name,
+            params: [name, when.date, when.time, link],
+          }),
     ]);
+    // eslint-disable-next-line no-await-in-loop -- sequential with the sends above
+    await emitMeetingEvent('onboarding.meeting.reminder', meeting);
   }
 }
 

@@ -52,6 +52,9 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['earnMeetingContactCheck', 'asked by the Earn with Duncit website as a visitor types; staff read a person’s meetings with the onboarding_* tools'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],
+  // A partner's Onboarding API key is shown once to the person who mints it; it must never land in an AI's context.
+  ['createOnboardingApiClient', 'returns a new API key once: a person creates it in Onboarding › Settings › APIs & Integrations'],
+  ['rotateOnboardingApiKey', 'returns a new API key once: a person rotates it in Onboarding › Settings › APIs & Integrations'],
   ['createRecordingUpload', 'a browser upload of the Studio; an AI client sends files with uploads_upload_file'],
   ['staffCallIceServers', 'returns TURN relay credentials'],
   ['downloadIosSigningFile', 'returns an iOS signing certificate'],

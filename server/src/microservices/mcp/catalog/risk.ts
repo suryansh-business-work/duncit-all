@@ -438,6 +438,14 @@ const CONFIRM_FIELDS = new Set([
   'denyRequest',
   'editAdjustment',
   'setHostActive',
+  // Onboarding integrations: switching one off stops applicants on that channel at once; the
+  // channel map moves applicant messages between AiSensy and OpenWA; a hook decides where
+  // applicant events are posted; a test or a retry posts or messages for real.
+  'updateOnboardingIntegration',
+  'saveOnboardingChannelSettings',
+  'saveOnboardingCallbackHook',
+  'testOnboardingCallbackHook',
+  'retryOnboardingDelivery',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */

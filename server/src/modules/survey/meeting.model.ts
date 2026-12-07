@@ -18,7 +18,8 @@ export type MeetingStatus = (typeof MEETING_STATUSES)[number];
 export const MEETING_APPROVAL_STATUSES = ['NONE', 'PENDING', 'APPROVED', 'DENIED'] as const;
 export type MeetingApprovalStatus = (typeof MEETING_APPROVAL_STATUSES)[number];
 
-export const MEETING_SOURCES = ['APP', 'WEBSITE'] as const;
+/** Where the request came from. WHATSAPP/API/CRM/MCP arrive through the onboarding engine. */
+export const MEETING_SOURCES = ['APP', 'WEBSITE', 'WHATSAPP', 'API', 'CRM', 'MCP'] as const;
 export type MeetingSource = (typeof MEETING_SOURCES)[number];
 
 /** A website booking made without an account. The email is always proved by a code. */

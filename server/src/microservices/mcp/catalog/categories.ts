@@ -344,6 +344,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   meetingTypeDefs: 'onboarding',
   earnMeetingTypeDefs: 'onboarding',
+  onboardingIntegrationTypeDefs: 'onboarding',
   onboardingIntroTypeDefs: 'onboarding',
   onboardingQuestionTypeDefs: 'onboarding',
   leadSurveyTypeDefs: 'onboarding',

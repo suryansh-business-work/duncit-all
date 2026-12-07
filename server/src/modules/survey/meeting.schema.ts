@@ -20,6 +20,14 @@ export const meetingTypeDefs = gql`
     APP
     "The Earn with Duncit website."
     WEBSITE
+    "The Duncit Onboarding Assistant on WhatsApp (OpenWA)."
+    WHATSAPP
+    "A partner integration through the Onboarding API."
+    API
+    "Booked by CRM staff for a lead."
+    CRM
+    "Booked through Duncit MCP."
+    MCP
   }
 
   "One answer a website guest gave, with the question as it read when they answered."

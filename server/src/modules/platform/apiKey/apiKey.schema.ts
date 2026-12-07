@@ -29,10 +29,13 @@ export const apiKeyTypeDefs = /* GraphQL */ `
   extend type Query {
     myApiKeys: [ApiKey!]!
     myApiKeysTable(query: TableQueryInput): ApiKeyTablePage!
+    "Every scope a developer key may carry (venue API and Onboarding API)."
+    apiKeyScopes: [String!]!
   }
 
   extend type Mutation {
-    createApiKey(name: String!): CreatedApiKey!
+    "scopes defaults to the venue API scopes; pick from apiKeyScopes, e.g. onboarding:availability:read."
+    createApiKey(name: String!, scopes: [String!]): CreatedApiKey!
     revokeApiKey(id: ID!): ApiKey!
   }
 `;

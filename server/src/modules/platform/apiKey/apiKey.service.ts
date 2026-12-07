@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { Types } from 'mongoose';
-import { ApiKeyModel, type IApiKey } from './apiKey.model';
+import { ALLOWED_API_KEY_SCOPES, ApiKeyModel, DEFAULT_API_KEY_SCOPES, type IApiKey } from './apiKey.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 
 function fail(code: string, msg: string): never {
@@ -55,18 +55,23 @@ export const apiKeyService = {
 
   /** Generates a `dk_live_…` key; only its SHA-256 hash is persisted. The raw
    * key is returned exactly once — it can never be recovered afterwards. */
-  async create(ownerId: string, name: string) {
+  async create(ownerId: string, name: string, scopes?: readonly string[] | null) {
     const trimmed = name.trim();
     if (!trimmed) fail('BAD_USER_INPUT', 'Key name is required');
     if (trimmed.length > MAX_NAME_LENGTH) {
       fail('BAD_USER_INPUT', `Key name must be ${MAX_NAME_LENGTH} characters or less`);
     }
+    // No scopes keeps the old behaviour: the full venue API.
+    const picked = scopes?.length ? [...new Set(scopes.map((scope) => scope.trim()))] : [...DEFAULT_API_KEY_SCOPES];
+    const unknown = picked.filter((scope) => !ALLOWED_API_KEY_SCOPES.includes(scope));
+    if (unknown.length) fail('BAD_USER_INPUT', `Unknown scope: ${unknown.join(', ')}`);
     const rawKey = `dk_live_${randomBytes(24).toString('hex')}`;
     const doc = await ApiKeyModel.create({
       name: trimmed,
       key_hash: sha256(rawKey),
       key_prefix: rawKey.slice(0, KEY_PREFIX_LENGTH),
       owner_user_id: new Types.ObjectId(ownerId),
+      scopes: picked,
     });
     return { raw_key: rawKey, pub: toPub(doc) };
   },

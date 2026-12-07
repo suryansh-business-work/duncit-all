@@ -24,6 +24,10 @@ import {
   sendMeetingRescheduledEmail,
   sendMeetingUpdatedEmail,
 } from '@services/email/email.service';
+import { openWaCarries } from './integration/onboardingChannels';
+import { withSlotLock } from './integration/onboardingSlotLock';
+import type { OnboardingEvent, OnboardingSource } from './integration/onboardingIntegration.constants';
+import type { MeetingLike } from './integration/onboardingEvents';
 
 /** Where a meeting notification deep-links to — the Earn surface holds the
  * meeting card with its full details on every client. */
@@ -46,11 +50,12 @@ const normalizeReason = (v: string) => v.trim().replaceAll(/\s+/g, ' ').toLowerC
  * genuine cancel/reschedule reason. The AI receives ONLY the reason text and
  * fails open, so an AI outage never blocks the action itself.
  */
-async function assertValidMeetingReason(userId: Types.ObjectId, reason?: string | null): Promise<string> {
+async function assertValidMeetingReason(who: MeetingApplicant, reason?: string | null): Promise<string> {
   const trimmed = reason?.trim() ?? '';
   if (!trimmed) throw invalidReason();
+  const owner = 'userId' in who ? { user_id: new Types.ObjectId(who.userId) } : { user_id: null, 'guest.email': who.guestEmail };
   const previous = await MeetingModel.find(
-    { user_id: userId, $or: [{ cancel_reason: { $ne: null } }, { reschedule_reason: { $ne: null } }] },
+    { ...owner, $or: [{ cancel_reason: { $ne: null } }, { reschedule_reason: { $ne: null } }] },
     { cancel_reason: 1, reschedule_reason: 1 },
   ).sort({ created_at: -1 }).limit(20).lean();
   const norm = normalizeReason(trimmed);
@@ -269,6 +274,39 @@ const MEETING_KIND_LABELS: Record<string, string> = {
   FREELANCER: 'Freelancer',
 };
 
+/** A kind's display name; Host is the fallback every notification already uses. */
+export const meetingKindLabel = (kind: string): string => MEETING_KIND_LABELS[kind] ?? 'Host';
+
+/**
+ * Tell the integration layer (callback hooks, OpenWA, Integration Logs) what
+ * just happened. Loaded lazily: that layer reads this file's helpers, and a
+ * static import both ways would be a cycle. Never throws.
+ */
+async function emitEvent(event: OnboardingEvent, doc: MeetingLike, opts: { reason?: string | null; source?: OnboardingSource | null } = {}) {
+  try {
+    const { emitMeetingEvent } = await import('./integration/onboardingEvents');
+    await emitMeetingEvent(event, doc, opts);
+  } catch (err) {
+    logs.server.error('meeting', 'emitEvent', { error: err, event });
+  }
+}
+
+/** A new request: the application exists and its slot is booked — two events, in that order. */
+async function emitBooked(doc: MeetingLike) {
+  await emitEvent('onboarding.application.created', doc);
+  await emitEvent('onboarding.meeting.booked', doc);
+}
+
+/** Whether OpenWA now carries this event, so the AiSensy leg must stay quiet. A lookup failure keeps AiSensy on. */
+async function aisensyOff(event: OnboardingEvent): Promise<boolean> {
+  try {
+    return await openWaCarries(event);
+  } catch (err) {
+    logs.server.warn('meeting', 'aisensyOff', { error: err, event });
+    return false;
+  }
+}
+
 interface MeetingWaEvents {
   booked: string;
   interview: string;
@@ -383,7 +421,8 @@ async function notifyMeetingEvent(doc: any, event: MeetingEvent) {
   // brand one. The generic `meeting-approved`/`meeting-rejected`/
   // `meeting-scheduled`/`meeting-booked` templates are what they replaced.
   const waEvents = waEventsFor(doc.kind);
-  const notify = (waEvent: string, params: readonly string[], vars?: Record<string, string>) =>
+  // When OpenWA carries the event, its AiSensy leg stays quiet: one WhatsApp message, not two.
+  const notify = async (waEvent: string, params: readonly string[], vars: Record<string, string> | undefined, carried: OnboardingEvent) =>
     notifyEvent({
       event: waEvent,
       entityId: String(doc._id),
@@ -393,6 +432,7 @@ async function notifyMeetingEvent(doc: any, event: MeetingEvent) {
       params,
       email: to,
       vars,
+      skip: { whatsapp: await aisensyOff(carried) },
     });
 
   if (event === 'scheduled') {
@@ -401,7 +441,7 @@ async function notifyMeetingEvent(doc: any, event: MeetingEvent) {
       await sendMeetingScheduledAdminEmail({ to: adminTo.join(','), name, email: to, kind: kindLabel, slot, link, notes });
     }
     const when = slotPartsTz(iso(doc.scheduled_at ?? doc.requested_at), offset);
-    await notify(waEvents.interview, [name, when.date, when.time, link], { notes });
+    await notify(waEvents.interview, [name, when.date, when.time, link], { notes }, 'onboarding.meeting.scheduled');
   } else if (event === 'rescheduled') {
     // A move reads as its own thing per party, exactly as booked/confirmed/
     // approved/rejected already do — `host-meeting-rescheduled` and its three
@@ -421,7 +461,7 @@ async function notifyMeetingEvent(doc: any, event: MeetingEvent) {
   } else if (event === 'updated') {
     await sendMeetingUpdatedEmail({ to, name, kind: kindLabel, slot, link, notes });
   } else if (event === 'rejected') {
-    await notify(waEvents.rejected, [name, doc.feedback ?? '']);
+    await notify(waEvents.rejected, [name, doc.feedback ?? ''], undefined, 'onboarding.application.rejected');
   }
   // `cleared` is in-app only, sent above: the applicant is told their interview
   // went well, and the "you are approved" message waits for Review.
@@ -612,6 +652,9 @@ async function notifyScheduleChange(doc: any, wasScheduled: boolean, prevSchedul
   } catch (err) {
     logs.server.error('meeting.update', 'notifyScheduleChange', { error: err, msg: 'notify failed', meetingId: String(doc?._id) });
   }
+  // A link or note edit is not a new date: callbacks and OpenWA hear only real schedule changes.
+  if (event === 'scheduled') await emitEvent('onboarding.meeting.scheduled', doc);
+  else if (event === 'rescheduled') await emitEvent('onboarding.meeting.rescheduled', doc);
 }
 
 /** Best-effort applicant notification for booking, reschedule and cancellation. */
@@ -651,6 +694,7 @@ async function notifyApplicant(doc: any, event: 'booked' | 'rescheduled' | 'canc
       params: [opts.name, when.date, when.time],
       email: event === 'booked' ? opts.to : '',
       vars: { notes: opts.notes },
+      skip: { whatsapp: await aisensyOff(event === 'booked' ? 'onboarding.meeting.booked' : 'onboarding.meeting.rescheduled') },
     });
     if (event === 'rescheduled') {
       await sendMeetingRescheduledEmail({
@@ -695,6 +739,7 @@ async function notifyRejectedByStaff(doc: any, reason: string) {
       name,
       params: [name, reason],
       email: '',
+      skip: { whatsapp: await aisensyOff('onboarding.application.rejected') },
     });
   } catch (err) {
     logs.server.error('meeting', 'notifyRejectedByStaff', {
@@ -1072,14 +1117,17 @@ export const meetingService = {
 
   /** User raises a NEW meeting request for a kind (a fresh history record). */
   async request(userId: string, kind: SurveyKind, input: MeetingRequestInput, opts: { source?: MeetingSource } = {}) {
-    await meetingService.assertCanRequest({ userId }, kind, input.requested_at, input.contact_phone);
-    // Every submission is a brand-new immutable record with a fresh request id —
-    // prior rows are kept forever for audit/history (never overwritten).
-    const doc = await MeetingModel.create({
-      ...requestFields(kind, input),
-      request_no: await nextMeetingRequestNo(kind),
-      user_id: new Types.ObjectId(userId),
-      source: opts.source ?? 'APP',
+    // The claim makes check-then-create atomic per slot, across every channel and instance.
+    const doc = await withSlotLock(input.requested_at, async () => {
+      await meetingService.assertCanRequest({ userId }, kind, input.requested_at, input.contact_phone);
+      // Every submission is a brand-new immutable record with a fresh request id —
+      // prior rows are kept forever for audit/history (never overwritten).
+      return MeetingModel.create({
+        ...requestFields(kind, input),
+        request_no: await nextMeetingRequestNo(kind),
+        user_id: new Types.ObjectId(userId),
+        source: opts.source ?? 'APP',
+      });
     });
     // Completing the gate (meeting requested) is what pushes the survey data
     // into CRM as a lead. Best-effort — a sync failure must not block the
@@ -1090,6 +1138,7 @@ export const meetingService = {
       logs.server.error('meeting.request', 'syncFromGate', { error: err, msg: 'syncFromGate failed', userId, kind });
     }
     await notifyApplicant(doc, 'booked');
+    await emitBooked(doc);
     return pub(doc);
   },
 
@@ -1099,15 +1148,23 @@ export const meetingService = {
    * question's label as it read), and the CRM lead is raised from both. The row
    * is linked to an account at approval — see `decide`.
    */
-  async requestAsGuest(guest: MeetingGuest, kind: SurveyKind, input: MeetingRequestInput, survey: GuestSurvey | null) {
-    await meetingService.assertCanRequest({ guestEmail: guest.email }, kind, input.requested_at, input.contact_phone);
-    const doc = await MeetingModel.create({
-      ...requestFields(kind, input),
-      request_no: await nextMeetingRequestNo(kind),
-      user_id: null,
-      source: 'WEBSITE',
-      guest,
-      guest_survey_answers: survey?.answers ?? [],
+  async requestAsGuest(
+    guest: MeetingGuest,
+    kind: SurveyKind,
+    input: MeetingRequestInput,
+    survey: GuestSurvey | null,
+    opts: { source?: MeetingSource } = {},
+  ) {
+    const doc = await withSlotLock(input.requested_at, async () => {
+      await meetingService.assertCanRequest({ guestEmail: guest.email }, kind, input.requested_at, input.contact_phone);
+      return MeetingModel.create({
+        ...requestFields(kind, input),
+        request_no: await nextMeetingRequestNo(kind),
+        user_id: null,
+        source: opts.source ?? 'WEBSITE',
+        guest,
+        guest_survey_answers: survey?.answers ?? [],
+      });
     });
     try {
       await leadSurveyService.syncFromGuest(guest, kind, input, survey);
@@ -1115,6 +1172,7 @@ export const meetingService = {
       logs.server.error('meeting.requestAsGuest', 'syncFromGuest', { error, msg: 'syncFromGuest failed', kind });
     }
     await notifyApplicant(doc, 'booked');
+    await emitBooked(doc);
     return pub(doc);
   },
 
@@ -1122,9 +1180,18 @@ export const meetingService = {
    * SUPERSEDES the current active row (kept as a Cancelled audit entry) and
    * raises a fresh REQUESTED record — contact details + taxonomy carry over. */
   async rescheduleMyMeeting(userId: string, kind: SurveyKind, requestedAt: string, reason?: string | null) {
+    return meetingService.rescheduleFor({ userId }, kind, requestedAt, reason);
+  },
+
+  /** The applicant's own move — an account's, or a guest's proved by their email or WhatsApp number. */
+  async rescheduleFor(who: MeetingApplicant, kind: SurveyKind, requestedAt: string, reason?: string | null) {
     if (!requestedAt) throw new GraphQLError('A new date & time is required', { extensions: { code: 'BAD_USER_INPUT' } });
-    const uid = new Types.ObjectId(userId);
-    const doc = await MeetingModel.findOne({ user_id: uid, kind, status: { $in: ['REQUESTED', 'SCHEDULED'] } }).sort({ created_at: -1 });
+    return withSlotLock(requestedAt, () => meetingService.moveActive(who, kind, requestedAt, reason));
+  },
+
+  /** The body of a reschedule, run while the new slot is claimed. */
+  async moveActive(who: MeetingApplicant, kind: SurveyKind, requestedAt: string, reason?: string | null) {
+    const doc = await MeetingModel.findOne({ ...latestRowFilter(who, kind), status: { $in: ['REQUESTED', 'SCHEDULED'] } }).sort({ created_at: -1 });
     if (!doc) throw notFound();
     // Block other users' slots and the user's own other-kind meetings (the row
     // being superseded is excluded so its current slot doesn't block itself).
@@ -1141,7 +1208,7 @@ export const meetingService = {
     if (await isHolidayInstant(requestedAt)) {
       throw new GraphQLError(HOLIDAY_BLOCKED, { extensions: { code: 'CONFLICT' } });
     }
-    const cleanReason = await assertValidMeetingReason(uid, reason);
+    const cleanReason = await assertValidMeetingReason(who, reason);
     // Supersede the current row (kept for audit), then raise a fresh request.
     doc.status = 'CANCELLED';
     doc.cancel_reason = 'Superseded by reschedule';
@@ -1150,7 +1217,11 @@ export const meetingService = {
     const fresh = await MeetingModel.create({
       request_no: await nextMeetingRequestNo(kind),
       kind,
-      user_id: uid,
+      user_id: doc.user_id ?? null,
+      // A guest's row stays a guest's, from the channel it came in on.
+      source: doc.source ?? 'APP',
+      guest: doc.guest ?? null,
+      guest_survey_answers: doc.guest_survey_answers ?? [],
       requested_at: new Date(requestedAt),
       notes: doc.notes ?? null,
       contact_name: doc.contact_name ?? null,
@@ -1163,21 +1234,27 @@ export const meetingService = {
       reschedule_reason: cleanReason,
     });
     await notifyApplicant(fresh, 'rescheduled');
+    await emitEvent('onboarding.meeting.rescheduled', fresh, { reason: cleanReason });
     return pub(fresh);
   },
 
   /** User cancels their own active meeting — frees the slot and unlocks the Earn
    * card (kept as a 'Cancelled' history row, distinct from a staff 'Rejected'). */
   async cancelMyMeeting(userId: string, kind: SurveyKind, reason?: string | null) {
-    const uid = new Types.ObjectId(userId);
-    const doc = await MeetingModel.findOne({ user_id: uid, kind, status: { $in: ['REQUESTED', 'SCHEDULED'] } }).sort({ created_at: -1 });
+    return meetingService.cancelFor({ userId }, kind, reason);
+  },
+
+  /** The applicant's own cancel — an account's, or a guest's proved by their email or WhatsApp number. */
+  async cancelFor(who: MeetingApplicant, kind: SurveyKind, reason?: string | null) {
+    const doc = await MeetingModel.findOne({ ...latestRowFilter(who, kind), status: { $in: ['REQUESTED', 'SCHEDULED'] } }).sort({ created_at: -1 });
     if (!doc) throw notFound();
-    const cleanReason = await assertValidMeetingReason(uid, reason);
+    const cleanReason = await assertValidMeetingReason(who, reason);
     doc.status = 'CANCELLED';
     doc.cancel_reason = cleanReason;
     doc.cancelled_by_staff = false;
     await doc.save();
     await notifyApplicant(doc, 'cancelled');
+    await emitEvent('onboarding.meeting.cancelled', doc, { reason: cleanReason });
     return pub(doc);
   },
 
@@ -1205,6 +1282,8 @@ export const meetingService = {
     // The same campaign Deny sends, because it is the same outcome — a reject
     // that only emailed left the WhatsApp half of the decision unsent.
     await notifyRejectedByStaff(doc, cleanReason);
+    await emitEvent('onboarding.meeting.cancelled', doc, { reason: cleanReason });
+    await emitEvent('onboarding.application.rejected', doc, { reason: cleanReason });
     await notifyUserInApp(
       doc.user_id,
       'Onboarding meeting cancelled',
@@ -1278,6 +1357,9 @@ export const meetingService = {
     } catch (err) {
       logs.server.error('meeting.decide', 'decide', { error: err, msg: 'notify failed', meetingId: id, decision });
     }
+    await emitEvent(decision === 'APPROVED' ? 'onboarding.application.approved' : 'onboarding.application.rejected', doc, {
+      reason: decision === 'DENIED' ? doc.feedback : null,
+    });
     return pubJoined(doc);
   },
 
@@ -1338,6 +1420,7 @@ export const meetingService = {
     }
     // Capture the prior schedule state so we can classify the event after save.
     const wasScheduled = doc.status === 'SCHEDULED';
+    const wasDone = doc.status === 'DONE';
     const prevScheduledMs = doc.scheduled_at?.getTime() ?? null;
     const touchedSchedule = touchesSchedule(input);
     applyStaffFields(doc, input, by);
@@ -1345,6 +1428,7 @@ export const meetingService = {
     if (doc.status === 'SCHEDULED' && touchedSchedule) {
       await notifyScheduleChange(doc, wasScheduled, prevScheduledMs);
     }
+    if (doc.status === 'DONE' && !wasDone) await emitEvent('onboarding.meeting.completed', doc);
     return pubJoined(doc);
   },
 };

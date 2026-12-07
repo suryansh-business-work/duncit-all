@@ -8,10 +8,12 @@ interface Props {
   hint?: string;
   required?: boolean;
   allowEmpty?: boolean;
+  /** Options shown but not pickable (a lead's stages before its own). */
+  disabledOptions?: readonly string[];
 }
 
 /** Single-select dropdown bound to react-hook-form. */
-export default function SelectField({ name, label, options, hint, required, allowEmpty = true }: Readonly<Props>) {
+export default function SelectField({ name, label, options, hint, required, allowEmpty = true, disabledOptions = [] }: Readonly<Props>) {
   const { control } = useFormContext();
   return (
     <Controller
@@ -35,7 +37,7 @@ export default function SelectField({ name, label, options, hint, required, allo
             </MenuItem>
           )}
           {options.map((option) => (
-            <MenuItem key={option} value={option}>
+            <MenuItem key={option} value={option} disabled={disabledOptions.includes(option)}>
               {option}
             </MenuItem>
           ))}

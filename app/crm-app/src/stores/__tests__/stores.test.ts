@@ -163,6 +163,21 @@ describe('post-call hand-off', () => {
     usePostCallStore.getState().dismiss();
     expect(usePostCallStore.getState().collect()).toBe(false);
   });
+
+  it('says there is no new call while one already shown is still open, so coming back to the app does not reopen it', () => {
+    usePostCallStore.setState({
+      pending: {
+        number: '9811000002',
+        direction: 'INBOUND',
+        answered: true,
+        startedAt: 1,
+        endedAt: 2,
+      },
+    });
+    mockPhone.takePendingPostCall.mockReturnValueOnce(null);
+    expect(usePostCallStore.getState().collect()).toBe(false);
+    expect(usePostCallStore.getState().pending?.number).toBe('9811000002');
+  });
 });
 
 describe('appearance', () => {

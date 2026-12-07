@@ -376,6 +376,23 @@ describe('choices, tags, switches and numbers', () => {
     expect(values().amenities).toEqual(['Parking', 'AC']);
   });
 
+  it('greys out the stages before the saved status, so a lead only moves forward', () => {
+    show('HOST_LEAD', ['lead_status', 'priority'], { lead_status: 'Two', priority: 'Two' });
+    expect(screen.getByTestId('lead-lead_status-One')).toHaveProp('aria-disabled', true);
+    fireEvent.press(screen.getByTestId('lead-lead_status-One'));
+    expect(values().lead_status).toBe('Two');
+    // Other choices are never limited this way.
+    expect(screen.getByTestId('lead-priority-One')).toHaveProp('aria-disabled', false);
+    fireEvent.press(screen.getByTestId('lead-priority-One'));
+    expect(values().priority).toBe('One');
+  });
+
+  it('leaves every stage open on a new lead', () => {
+    show('HOST_LEAD', ['lead_status'], { lead_status: '' });
+    expect(screen.getByTestId('lead-lead_status-One')).toHaveProp('aria-disabled', false);
+    expect(screen.getByTestId('lead-lead_status-Two')).toHaveProp('aria-disabled', false);
+  });
+
   it('switches yes/no fields and keeps typed tags', () => {
     show('HOST_LEAD', ['need_venue', 'tags']);
     fireEvent.press(screen.getByTestId('lead-need_venue'));

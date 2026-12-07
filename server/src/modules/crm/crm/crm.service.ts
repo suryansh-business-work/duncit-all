@@ -27,6 +27,7 @@ import { leadUpdate, type LeadGeoKind } from '@modules/crm/leadGeo/leadGeo.place
 import { nearbyLeadTable, type LeadNearInput } from '@modules/crm/leadGeo/leadGeo.nearby';
 import { leadQualityService } from '@modules/crm/leadQuality/leadQuality.service';
 import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
+import { leadStatusService } from '@modules/crm/leadStage/leadStage.status';
 import { leadPlatformFilter, splitPlatformFilter } from '@modules/crm/leadUserMatch/leadUserMatch';
 
 // Re-exported: leadMedia.service and older callers import LEAD_MODELS from here.
@@ -681,7 +682,7 @@ export const crmService = {
     return pub(created);
   },
   async updateVenueLead(id: string, input: any) {
-    const safe = await leadStageService.withStatus('VENUE_LEAD', await applyAssignee(normaliseLeadInput(input), { entity_type: 'VENUE_LEAD', id }), 'UPDATE');
+    const safe = await leadStatusService.withUpdateStatus('VENUE_LEAD', id, await applyAssignee(normaliseLeadInput(input), { entity_type: 'VENUE_LEAD', id }));
     await assertNoLeadDuplicates(safe, { entity_type: 'VENUE_LEAD', id });
     const updated = await VenueLeadModel.findByIdAndUpdate(
       id,
@@ -725,7 +726,7 @@ export const crmService = {
     return pub(created);
   },
   async updateHostLead(id: string, input: any) {
-    const safe = await leadStageService.withStatus('HOST_LEAD', await applyAssignee(normaliseLeadInput(input), { entity_type: 'HOST_LEAD', id }), 'UPDATE');
+    const safe = await leadStatusService.withUpdateStatus('HOST_LEAD', id, await applyAssignee(normaliseLeadInput(input), { entity_type: 'HOST_LEAD', id }));
     await assertNoLeadDuplicates(safe, { entity_type: 'HOST_LEAD', id });
     const updated = await HostLeadModel.findByIdAndUpdate(
       id,
@@ -772,7 +773,7 @@ export const crmService = {
     return pub(created);
   },
   async updateEcommLead(id: string, input: any) {
-    const safe = await leadStageService.withStatus('ECOMM_LEAD', await applyAssignee(normaliseLeadInput(input), { entity_type: 'ECOMM_LEAD', id }), 'UPDATE');
+    const safe = await leadStatusService.withUpdateStatus('ECOMM_LEAD', id, await applyAssignee(normaliseLeadInput(input), { entity_type: 'ECOMM_LEAD', id }));
     await assertNoLeadDuplicates(safe, { entity_type: 'ECOMM_LEAD', id });
     const updated = await EcommLeadModel.findByIdAndUpdate(
       id,

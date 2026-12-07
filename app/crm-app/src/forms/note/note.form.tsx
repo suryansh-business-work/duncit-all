@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { NoteBodyField } from '@/components/NoteBodyField';
 import { TextField } from '@/components/TextField';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '@/utils/form-resolver';
@@ -32,11 +33,10 @@ export function NoteForm({ onSubmit, error }: Readonly<Props>) {
         hint={t('crmApp.note.summaryHint')}
         testID="note-summary"
       />
-      <TextField
+      <NoteBodyField
         control={control}
         name="body"
         label={t('crmApp.note.body')}
-        multiline
         testID="note-body"
       />
       <DuncitButton

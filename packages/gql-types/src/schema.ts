@@ -15499,6 +15499,24 @@ export type CrmLeadStageTone =
   | 'SUCCESS'
   | 'WARNING';
 
+/** A stage of the lead's pipeline, and whether the lead may be moved to it. */
+export type CrmLeadStatusChoice = {
+  __typename?: 'CrmLeadStatusChoice';
+  /** False for a stage before the one the lead is in: a lead only moves forward. */
+  allowed: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  outcome: CrmLeadStageOutcome;
+};
+
+/** One lead's status and the stages of its pipeline, in funnel order. */
+export type CrmLeadStatusState = {
+  __typename?: 'CrmLeadStatusState';
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['output'];
+  lead_status: Scalars['String']['output'];
+  stages: Array<CrmLeadStatusChoice>;
+};
+
 /** A lead offered for moving: enough to pick it, and no contact details. */
 export type CrmLeadToMove = {
   __typename?: 'CrmLeadToMove';
@@ -30483,6 +30501,8 @@ export type Mutation = {
   setCrmEmailPrimaryLogo: CrmEmailSettings;
   /**  Record that a proposal was carried out or dismissed.  */
   setCrmLeadAiActionStatus: CrmLeadAiMessage;
+  /** Moves one lead to another stage of its pipeline. Forward only: a stage before the lead's own is refused. */
+  setCrmLeadStatus: CrmLeadStatusState;
   setDefaultBrandPickupLocation: BrandPickupLocation;
   setDefaultCommsProvider: CommsProvider;
   setDefaultEnvEntry: EnvEntry;
@@ -38261,6 +38281,13 @@ export type MutationSetCrmLeadAiActionStatusArgs = {
   message_id: Scalars['ID']['input'];
   result_message?: InputMaybe<Scalars['String']['input']>;
   status: CrmLeadAiActionStatus;
+};
+
+
+export type MutationSetCrmLeadStatusArgs = {
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['input'];
+  lead_status: Scalars['String']['input'];
 };
 
 
@@ -50940,6 +50967,8 @@ export type Query = {
   crmLeadQualityVersions: Array<CrmLeadQualityConfig>;
   /** A lead type's stages in funnel order, with how many leads sit in each. */
   crmLeadStages: Array<CrmLeadStage>;
+  /** One lead's status and the stages it may move to (forward only). */
+  crmLeadStatus: CrmLeadStatusState;
   /** The verifications of the Duncit account matched to a CRM lead — CRM managers. */
   crmLeadVerifications: LeadVerifications;
   /** The CRM Leads Dashboard: total leads of every type (WhatsApp leads included) and how they break down. */
@@ -55345,6 +55374,12 @@ export type QueryCrmLeadQualityVersionsArgs = {
 
 export type QueryCrmLeadStagesArgs = {
   entity_type: CrmEntityType;
+};
+
+
+export type QueryCrmLeadStatusArgs = {
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['input'];
 };
 
 

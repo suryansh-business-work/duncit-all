@@ -24,6 +24,8 @@ interface Props<T extends FieldValues> {
   required?: boolean;
   /** Long lists get a filter box. */
   searchLabel?: string;
+  /** Shown but not pickable (a lead's stages before its own). */
+  disabledValues?: readonly string[];
   /** Called with the picked option (single choice), e.g. to store its name beside its id. */
   onPick?: (option: ChoiceOption | null) => void;
   testID?: string;
@@ -42,6 +44,7 @@ export function ChoiceField<T extends FieldValues>({
   searchLabel,
   hint,
   required = false,
+  disabledValues = [],
   onPick,
   testID,
 }: Readonly<Props<T>>) {
@@ -56,6 +59,7 @@ export function ChoiceField<T extends FieldValues>({
   }, [filter, options]);
 
   const toggle = (option: ChoiceOption) => {
+    if (disabledValues.includes(option.value)) return;
     if (multiple) {
       field.onChange(
         picked.includes(option.value)
@@ -100,6 +104,7 @@ export function ChoiceField<T extends FieldValues>({
             label={option.label}
             onPress={() => toggle(option)}
             selected={picked.includes(option.value)}
+            disabled={disabledValues.includes(option.value)}
             testID={testID ? `${testID}-${option.value}` : undefined}
           />
         ))}

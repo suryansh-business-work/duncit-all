@@ -228,8 +228,17 @@ describe('PostCallScreen', () => {
     (syncDeviceCalls as jest.Mock).mockClear();
   });
 
-  it('saves the call and offers a note, a reminder and the lead', async () => {
+  it('saves the call and offers the lead’s stage, a note, a reminder and the lead', async () => {
     usePostCallStore.setState({ pending: ended });
+    request.mockResolvedValue({
+      crmLeadStatus: {
+        lead_status: 'New',
+        stages: [
+          { name: 'New', outcome: 'OPEN', allowed: true },
+          { name: 'Contacted', outcome: 'OPEN', allowed: true },
+        ],
+      },
+    });
     (syncDeviceCalls as jest.Mock).mockImplementation(async () => {
       loggedNow('9811000001', 5_000);
       return { failed: false, logged: 1 };
@@ -238,12 +247,8 @@ describe('PostCallScreen', () => {
     expect(screen.getByText('Call with Smash Arena')).toBeOnTheScreen();
     expect(screen.getByText('Lasted 2:14')).toBeOnTheScreen();
     expect(await screen.findByText('Call saved to the CRM')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('post-call-note'));
-    expect(mockNav.navigate).toHaveBeenCalledWith('AddNote', {
-      kind: 'VENUE_LEAD',
-      id: 'v1',
-      name: 'Smash Arena',
-    });
+    expect(await screen.findByTestId('post-call-status-Contacted')).toBeOnTheScreen();
+    expect(screen.getByTestId('post-call-note')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('post-call-reminder'));
     expect(mockNav.navigate).toHaveBeenCalledWith(
       'AddReminder',
@@ -251,7 +256,7 @@ describe('PostCallScreen', () => {
     );
   });
 
-  it('says when the call could not be saved, and Done clears it', async () => {
+  it('says when the call could not be saved, and Close clears it', async () => {
     usePostCallStore.setState({
       pending: {
         ...ended,
@@ -266,7 +271,7 @@ describe('PostCallScreen', () => {
     expect(screen.getByText('Not answered')).toBeOnTheScreen();
     expect(await screen.findByText(/tries again by itself/)).toBeOnTheScreen();
     expect(screen.queryByTestId('post-call-note')).toBeNull();
-    fireEvent.press(screen.getByTestId('post-call-done'));
+    fireEvent.press(screen.getByTestId('post-call-close'));
     expect(usePostCallStore.getState().pending).toBeNull();
     expect(mockNav.goBack).toHaveBeenCalled();
   });

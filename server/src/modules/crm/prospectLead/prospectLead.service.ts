@@ -15,6 +15,7 @@ import { applyAssignee } from '@modules/crm/crmUser/crmUser.service';
 import { assertNoLeadDuplicates } from '@modules/crm/leadDuplicate/leadDuplicate.service';
 import { leadQualityService } from '@modules/crm/leadQuality/leadQuality.service';
 import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
+import { leadStatusService } from '@modules/crm/leadStage/leadStage.status';
 import { NUMERIC_FIELDS, PROSPECT_CONFIG, type ProspectKind } from './prospectLead.config';
 
 type LeadInput = Record<string, unknown> & { next_follow_up_date?: string | null };
@@ -84,7 +85,7 @@ export const prospectLeadService = {
   },
 
   async update(kind: ProspectKind, id: string, input: LeadInput) {
-    const safe = await leadStageService.withStatus(kind, await applyAssignee(prepare(input), { entity_type: kind, id }), 'UPDATE');
+    const safe = await leadStatusService.withUpdateStatus(kind, id, await applyAssignee(prepare(input), { entity_type: kind, id }));
     await assertNoLeadDuplicates(safe, { entity_type: kind, id });
     const updated = await modelOf(kind).findByIdAndUpdate(
       id,

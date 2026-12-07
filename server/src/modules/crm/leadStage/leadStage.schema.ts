@@ -190,9 +190,27 @@ export const leadStageTypeDefs = gql`
     generated_at: String!
   }
 
+  "A stage of the lead's pipeline, and whether the lead may be moved to it."
+  type CrmLeadStatusChoice {
+    name: String!
+    outcome: CrmLeadStageOutcome!
+    "False for a stage before the one the lead is in: a lead only moves forward."
+    allowed: Boolean!
+  }
+
+  "One lead's status and the stages of its pipeline, in funnel order."
+  type CrmLeadStatusState {
+    entity_type: CrmEntityType!
+    id: ID!
+    lead_status: String!
+    stages: [CrmLeadStatusChoice!]!
+  }
+
   extend type Query {
     "A lead type's stages in funnel order, with how many leads sit in each."
     crmLeadStages(entity_type: CrmEntityType!): [CrmLeadStage!]!
+    "One lead's status and the stages it may move to (forward only)."
+    crmLeadStatus(entity_type: CrmEntityType!, id: ID!): CrmLeadStatusState!
     "The CRM Leads Funnel: how far leads get through the stages, where they stall and where they are lost."
     crmLeadFunnel(input: CrmLeadFunnelInput): CrmLeadFunnel!
   }
@@ -200,6 +218,8 @@ export const leadStageTypeDefs = gql`
   extend type Mutation {
     "Replaces a lead type's stage list; leads of renamed stages follow, leads of removed stages move as reassign says."
     saveCrmLeadStages(input: SaveCrmLeadStagesInput!): [CrmLeadStage!]!
+    "Moves one lead to another stage of its pipeline. Forward only: a stage before the lead's own is refused."
+    setCrmLeadStatus(entity_type: CrmEntityType!, id: ID!, lead_status: String!): CrmLeadStatusState!
     "AI reading of the funnel: summary, bottleneck and next actions. Nothing is changed."
     crmLeadFunnelInsights(input: CrmLeadFunnelInput): CrmLeadFunnelInsight!
     "AI-suggested stage list for a lead type. Nothing is saved; review it and save with saveCrmLeadStages."

@@ -3526,6 +3526,7 @@ export {
   CRM_STAGE_PHASES,
   CRM_STAGE_TONES,
   crmBlankStage,
+  crmEarlierStatuses,
   crmFunnelPercent,
   crmFunnelPhaseGroups,
   crmFunnelSteps,

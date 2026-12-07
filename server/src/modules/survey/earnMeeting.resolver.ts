@@ -1,5 +1,6 @@
 import type { GraphQLContext } from '@context';
 import { requireHuman, type CaptchaCarrier } from '@modules/platform/captcha/captcha.guard';
+import { earnMeetingContact, type EarnContactCheckInput } from './earnMeeting.contact';
 import { earnMeetingOtp } from './earnMeeting.otp';
 import { earnMeetingService } from './earnMeeting.service';
 
@@ -13,6 +14,9 @@ interface InputArgs<T = Record<string, unknown>> {
  * without the code that send carried.
  */
 export const earnMeetingResolvers = {
+  Query: {
+    earnMeetingContactCheck: (_p: unknown, args: EarnContactCheckInput) => earnMeetingContact.check(args),
+  },
   Mutation: {
     requestEarnMeetingEmailOtp: (_p: unknown, args: InputArgs<CaptchaCarrier>, ctx: GraphQLContext) => {
       requireHuman(ctx, args.input);

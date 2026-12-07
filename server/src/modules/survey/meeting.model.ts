@@ -105,6 +105,9 @@ meetingSchema.index({ user_id: 1, kind: 1, created_at: -1 });
 // A guest's latest row per kind, found by the proved email (re-apply guard and
 // linking the row to an account at approval). Sparse: app rows carry no guest.
 meetingSchema.index({ 'guest.email': 1, kind: 1, created_at: -1 }, { sparse: true });
+// The same, by the WhatsApp number a guest typed: the website's live check
+// refuses a returning guest who changed only their email.
+meetingSchema.index({ 'guest.phone_number': 1, 'guest.phone_extension': 1, kind: 1, created_at: -1 }, { sparse: true });
 
 export type MeetingDoc = InferSchemaType<typeof meetingSchema> & { _id: Types.ObjectId };
 export const MeetingModel = model('OnboardingMeeting', meetingSchema);

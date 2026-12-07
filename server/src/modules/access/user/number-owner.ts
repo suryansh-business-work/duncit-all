@@ -1,6 +1,14 @@
 import { Types } from 'mongoose';
 import { UserModel } from './user.model';
 
+/** The accounts a number reaches: BOTH fields it can live in (see below). */
+export const numberHolderFilter = (extension: string, number: string) => ({
+  $or: [
+    { 'auth.phone.number': number, 'auth.phone.extension': extension },
+    { 'communication.whatsapp.number': number, 'communication.whatsapp.extension': extension },
+  ],
+});
+
 /**
  * Whether a number already reaches an account other than this one.
  *
@@ -25,11 +33,7 @@ export async function numberHeldElsewhere(
   number: string,
   exclude_user_id?: string
 ): Promise<boolean> {
-  const held = [
-    { 'auth.phone.number': number, 'auth.phone.extension': extension },
-    { 'communication.whatsapp.number': number, 'communication.whatsapp.extension': extension },
-  ];
-  const filter: Record<string, unknown> = { $or: held };
+  const filter: Record<string, unknown> = numberHolderFilter(extension, number);
   if (exclude_user_id) filter._id = { $ne: new Types.ObjectId(exclude_user_id) };
   return Boolean(await UserModel.exists(filter));
 }

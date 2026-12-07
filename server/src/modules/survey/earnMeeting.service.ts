@@ -4,6 +4,7 @@ import { userService } from '@modules/access/user/user.service';
 import { assertPoliciesAccepted } from '@modules/content/policyAcceptance/policyAcceptance.service';
 import { assertSignupAge } from '@utils/age';
 import { validate } from '@utils/validate';
+import { earnMeetingContact } from './earnMeeting.contact';
 import { earnMeetingOtp } from './earnMeeting.otp';
 import { bookEarnMeetingSchema, splitName, type BookEarnMeetingInput } from './earnMeeting.validator';
 import { meetingService, type GuestSurvey, type MeetingRequestInput } from './meeting.service';
@@ -137,6 +138,8 @@ export const earnMeetingService = {
     const kind = values.kind as SurveyKind;
     const proof = await earnMeetingOtp.redeem(values.email_token);
     const email = proof.email;
+    // The Details step asked this live; asked again here because it is only a hint there.
+    await earnMeetingContact.assertBookable({ kind, email, phone_extension: values.phone_extension, phone_number: values.phone_number });
     const survey = await checkedSurvey(kind, values);
     const request: MeetingRequestInput = {
       requested_at: await assertOfferedSlot(kind, values.requested_at),

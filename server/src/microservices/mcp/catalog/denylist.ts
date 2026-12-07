@@ -49,6 +49,7 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // Spends the code the visitor's own mailbox received; staff work the meeting
   // it books with the onboarding_* meeting tools.
   ['bookEarnMeeting', 'sent by a visitor who books a meeting on the Earn with Duncit website'],
+  ['earnMeetingContactCheck', 'asked by the Earn with Duncit website as a visitor types; staff read a person’s meetings with the onboarding_* tools'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],
   ['createRecordingUpload', 'a browser upload of the Studio; an AI client sends files with uploads_upload_file'],

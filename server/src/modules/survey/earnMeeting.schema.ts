@@ -74,6 +74,27 @@ export const earnMeetingTypeDefs = gql`
     marketing_opt_in: Boolean
   }
 
+  "Why a website visitor cannot book this kind of call again."
+  enum EarnMeetingContactBlock {
+    "A call is already booked and not yet held."
+    ACTIVE_REQUEST
+    "The call was held and the onboarding is still being decided or reviewed."
+    IN_PROCESS
+    "Onboarding for this kind is finished."
+    ONBOARDED
+  }
+
+  "The Details step's live check. Each half is null when that contact was not asked about or is free to book with."
+  type EarnMeetingContactCheck {
+    email_block: EarnMeetingContactBlock
+    phone_block: EarnMeetingContactBlock
+  }
+
+  extend type Query {
+    "Public. Asked while the website's Details step is typed: may this email / WhatsApp number book this kind of call? A hint for the form; bookEarnMeeting checks again."
+    earnMeetingContactCheck(kind: SurveyKind!, email: String, phone_extension: String, phone_number: String): EarnMeetingContactCheck!
+  }
+
   extend type Mutation {
     "Public, captcha-gated when signed out. Emails a 6-digit code before an Earn with Duncit meeting is booked."
     requestEarnMeetingEmailOtp(input: EarnMeetingEmailOtpInput!): EarnMeetingOtpRequest!

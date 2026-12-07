@@ -841,6 +841,15 @@ export interface GuestSurvey {
 /** Whose history decides a re-application: an account's, or a guest's by email. */
 export type MeetingApplicant = { userId: string } | { guestEmail: string };
 
+/** Why a new request is refused: a live request, an undecided onboarding, or a finished one. */
+export type ReapplyBlock = 'ACTIVE_REQUEST' | 'IN_PROCESS' | 'ONBOARDED';
+
+export const REAPPLY_BLOCK_MESSAGES: Record<ReapplyBlock, string> = {
+  ACTIVE_REQUEST: 'You already have an active meeting request — reschedule or cancel it first.',
+  IN_PROCESS: 'Onboarding in process.',
+  ONBOARDED: 'You are already onboarded.',
+};
+
 /** The applicant's own rows for a kind. A guest's are the account-less rows on
  * that email; once approval links one to an account it counts as the account's. */
 const latestRowFilter = (who: MeetingApplicant, kind: SurveyKind) =>
@@ -993,27 +1002,44 @@ export const meetingService = {
     return null;
   },
 
-  /** Whether the user may raise a NEW request for this kind, given their LATEST
-   * row. Returns a block message, or null when re-application is allowed. */
-  async reapplyBlockReason(latest: any, kind: SurveyKind): Promise<string | null> {
+  /** Why the user may NOT raise a new request for this kind, given their LATEST
+   * row — as a code, so the website can say it in the visitor's language beside
+   * the field that tripped it. Null when re-application is allowed. */
+  async reapplyBlock(latest: any, kind: SurveyKind): Promise<ReapplyBlock | null> {
     if (!latest) return null;
-    if (latest.status === 'REQUESTED' || latest.status === 'SCHEDULED') {
-      return 'You already have an active meeting request — reschedule or cancel it first.';
-    }
+    if (latest.status === 'REQUESTED' || latest.status === 'SCHEDULED') return 'ACTIVE_REQUEST';
     if (latest.status !== 'DONE') return null; // CANCELLED → re-apply allowed
-    if (latest.approval_status === 'NONE' || latest.approval_status === 'PENDING') {
-      return 'Onboarding in process.';
-    }
+    if (latest.approval_status === 'NONE' || latest.approval_status === 'PENDING') return 'IN_PROCESS';
     if (latest.approval_status !== 'APPROVED') return null; // DENIED → re-apply allowed
     // Meeting approved: check the onboarded record — under review, live, or rejected.
     // Approval always links a guest row to an account, so user_id is set here.
     const onboarded = await meetingService.onboardedStatusFor(String(latest.user_id), kind);
-    if (onboarded === 'DRAFT' || onboarded === 'SUBMITTED') return 'Onboarding in process.';
-    if (onboarded === 'APPROVED') return 'You are already onboarded.';
+    if (onboarded === 'DRAFT' || onboarded === 'SUBMITTED') return 'IN_PROCESS';
+    if (onboarded === 'APPROVED') return 'ONBOARDED';
     // No drafted record behind these: the approval itself is the onboarding
     // (CLUB_ADMIN is granted its role; a FREELANCER's interview is cleared).
-    if (kind === 'CLUB_ADMIN' || kind === 'FREELANCER') return 'You are already onboarded.';
+    if (kind === 'CLUB_ADMIN' || kind === 'FREELANCER') return 'ONBOARDED';
     return null; // REJECTED (or missing) → re-apply allowed
+  },
+
+  /** `reapplyBlock` as the sentence the booking doors refuse with. */
+  async reapplyBlockReason(latest: any, kind: SurveyKind): Promise<string | null> {
+    const block = await meetingService.reapplyBlock(latest, kind);
+    return block ? REAPPLY_BLOCK_MESSAGES[block] : null;
+  },
+
+  /** The applicant's LATEST row for a kind — the one `reapplyBlock` reads. */
+  latestRow(who: MeetingApplicant, kind: SurveyKind) {
+    return MeetingModel.findOne(latestRowFilter(who, kind)).sort({ created_at: -1 });
+  },
+
+  /** The latest account-less row booked with this WhatsApp number, for the
+   * website's live check: a guest who comes back with a new email but the same
+   * number is still the same applicant. */
+  latestGuestRowByPhone(phoneExtension: string, phoneNumber: string, kind: SurveyKind) {
+    return MeetingModel.findOne({ user_id: null, 'guest.phone_number': phoneNumber, 'guest.phone_extension': phoneExtension, kind }).sort({
+      created_at: -1,
+    });
   },
 
   /**
@@ -1030,7 +1056,7 @@ export const meetingService = {
     // whether a NEW request is allowed — never overwrite. An active request, an
     // undecided DONE meeting, or an onboarded record still under review all
     // block re-application (Item 2); a Cancelled/Denied/Rejected chain re-opens.
-    const latest = await MeetingModel.findOne(latestRowFilter(who, kind)).sort({ created_at: -1 });
+    const latest = await meetingService.latestRow(who, kind);
     const blocked = await meetingService.reapplyBlockReason(latest, kind);
     if (blocked) throw new GraphQLError(blocked, { extensions: { code: 'CONFLICT' } });
     // Slot race: block instants held by any other active meeting (this applicant

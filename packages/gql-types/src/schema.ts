@@ -17407,6 +17407,22 @@ export type EarnMeetingBooking = {
   meeting: OnboardingMeeting;
 };
 
+/** Why a website visitor cannot book this kind of call again. */
+export type EarnMeetingContactBlock =
+  /** A call is already booked and not yet held. */
+  | 'ACTIVE_REQUEST'
+  /** The call was held and the onboarding is still being decided or reviewed. */
+  | 'IN_PROCESS'
+  /** Onboarding for this kind is finished. */
+  | 'ONBOARDED';
+
+/** The Details step's live check. Each half is null when that contact was not asked about or is free to book with. */
+export type EarnMeetingContactCheck = {
+  __typename?: 'EarnMeetingContactCheck';
+  email_block?: Maybe<EarnMeetingContactBlock>;
+  phone_block?: Maybe<EarnMeetingContactBlock>;
+};
+
 export type EarnMeetingEmailOtpInput = {
   captcha_answer?: InputMaybe<Scalars['String']['input']>;
   /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
@@ -51275,6 +51291,8 @@ export type Query = {
    */
   e2eTrafficKey: Scalars['String']['output'];
   e2eTriggerConfig: E2eTriggerConfig;
+  /** Public. Asked while the website's Details step is typed: may this email / WhatsApp number book this kind of call? A hint for the form; bookEarnMeeting checks again. */
+  earnMeetingContactCheck: EarnMeetingContactCheck;
   /** Onboarding/admin: a single brand by id. */
   ecommBrand?: Maybe<EcommBrand>;
   /** Onboarding/admin: all brands, optionally filtered by status. */
@@ -55747,6 +55765,14 @@ export type QueryE2eScenarioResultsTableArgs = {
 
 export type QueryE2eTrafficKeyArgs = {
   stamp: Scalars['String']['input'];
+};
+
+
+export type QueryEarnMeetingContactCheckArgs = {
+  email?: InputMaybe<Scalars['String']['input']>;
+  kind: SurveyKind;
+  phone_extension?: InputMaybe<Scalars['String']['input']>;
+  phone_number?: InputMaybe<Scalars['String']['input']>;
 };
 
 

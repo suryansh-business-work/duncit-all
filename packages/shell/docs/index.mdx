@@ -38,6 +38,9 @@ exports:
   - 'AppSidebar'
   - 'HeaderSearch'
   - 'AppIcon'
+  - 'AskBotPanel'
+  - 'ASK_BOTS'
+  - 'ASK_BOT_CHAT'
   - 'UserMenu'
   - 'ProfilePage'
   - 'AuthSplitLayout'
@@ -1056,6 +1059,23 @@ takes none. `ModelNotice` is the price and the warnings on their own.
 
 ```tsx
 <RhfModelSelect control={control} name="vision_model" kind="VISION" label={t('intel.settings.media.visionModel')} />
+```
+
+## Ask Bot in a page — `AskBotPanel`
+
+The apps drawer's Ask Bot lists every bot the signed-in person may use (`askBots`). The server decides
+who sees which: a bot kept to a team (the Onboarding AI is `SUPER_ADMIN` and `ONBOARDING_MANAGER`) is
+neither listed nor answered for anyone else. Each bot has its own AI Features switch, so one can be
+off while another answers.
+
+`AskBotPanel` puts one of those conversations on a page that is about what the bot knows. It reads
+the same list, so a bot that is switched off, unconfigured or not offered to this person shows why
+instead of a composer that would fail. Inside a page the composer does not take focus. A bot's name,
+greeting, starter questions and composer hint come from `shell.askBot.bots.<key>` (`useBotCopy`).
+
+```tsx
+// Onboarding › Onboarding Questions
+<AskBotPanel botKey="onboarding" height={600} />
 ```
 
 ## When AI is stopped by a limit

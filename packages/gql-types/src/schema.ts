@@ -28455,6 +28455,7 @@ export type Mutation = {
   createMembershipPlan: MembershipPlan;
   createNotification: Notification;
   createOfficialStatus: OfficialStatus;
+  createOnboardingQuestion: OnboardingQuestion;
   createPartnerPod: Pod;
   createPaymentReleaseRequest: PaymentReleaseRequest;
   createPod: Pod;
@@ -28770,6 +28771,7 @@ export type Mutation = {
   /** Delete a look someone made. Built-in looks are archived instead. */
   deleteOccasionTheme: Scalars['Boolean']['output'];
   deleteOfficialStatus: Scalars['Boolean']['output'];
+  deleteOnboardingQuestion: Scalars['Boolean']['output'];
   /** Partner: delete a saved connection. Refused while a brand uses it. */
   deletePartnerIntegration: Scalars['Boolean']['output'];
   deletePod: Scalars['Boolean']['output'];
@@ -31465,6 +31467,7 @@ export type Mutation = {
   updateOccasionalIcons: Array<OccasionalIcon>;
   updateOfficialStatus: OfficialStatus;
   updateOnboardingIntro: OnboardingIntro;
+  updateOnboardingQuestion: OnboardingQuestion;
   /** When a model counts as high cost, and how early a shutdown is warned about. */
   updateOpenAiModelLimits: OpenAiModelCatalog;
   updateOpenwaSettings: OpenWaSettings;
@@ -33502,6 +33505,11 @@ export type MutationCreateOfficialStatusArgs = {
 };
 
 
+export type MutationCreateOnboardingQuestionArgs = {
+  input: OnboardingQuestionInput;
+};
+
+
 export type MutationCreatePartnerPodArgs = {
   input: CreatePodInput;
 };
@@ -34426,6 +34434,11 @@ export type MutationDeleteOccasionThemeArgs = {
 
 export type MutationDeleteOfficialStatusArgs = {
   status_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteOnboardingQuestionArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -40996,6 +41009,12 @@ export type MutationUpdateOnboardingIntroArgs = {
 };
 
 
+export type MutationUpdateOnboardingQuestionArgs = {
+  id: Scalars['ID']['input'];
+  input: OnboardingQuestionInput;
+};
+
+
 export type MutationUpdateOpenAiModelLimitsArgs = {
   input: OpenAiModelLimitsInput;
 };
@@ -42906,6 +42925,51 @@ export type OnboardingMeetingTablePage = {
   page: Scalars['Int']['output'];
   page_size: Scalars['Int']['output'];
   rows: Array<OnboardingMeeting>;
+  total: Scalars['Int']['output'];
+};
+
+/**
+ * A question the onboarding team hears (or asks) while talking to a would-be
+ * partner, with the answer the team gives. Internal to the Onboarding portal,
+ * and what the Onboarding AI answers from.
+ */
+export type OnboardingQuestion = {
+  __typename?: 'OnboardingQuestion';
+  answer: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_active: Scalars['Boolean']['output'];
+  kind: OnboardingQuestionKind;
+  question: Scalars['String']['output'];
+  sort_order: Scalars['Int']['output'];
+  tags: Array<Scalars['String']['output']>;
+  updated_at: Scalars['String']['output'];
+};
+
+export type OnboardingQuestionInput = {
+  answer: Scalars['String']['input'];
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  kind: OnboardingQuestionKind;
+  question: Scalars['String']['input'];
+  sort_order?: InputMaybe<Scalars['Int']['input']>;
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** Who an onboarding question is for: one of the five partner kinds, or GENERAL for every applicant. */
+export type OnboardingQuestionKind =
+  | 'CLUB_ADMIN'
+  | 'ECOMM'
+  | 'FREELANCER'
+  | 'GENERAL'
+  | 'HOST'
+  | 'VENUE';
+
+/** Server-side table page for the shared table engine (onboardingQuestionsTable). */
+export type OnboardingQuestionTablePage = {
+  __typename?: 'OnboardingQuestionTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<OnboardingQuestion>;
   total: Scalars['Int']['output'];
 };
 
@@ -52269,6 +52333,9 @@ export type Query = {
   onboardingMeetings: Array<OnboardingMeeting>;
   /** Server-side table page (search/filter/sort/paginate) over onboarding meetings. */
   onboardingMeetingsTable: OnboardingMeetingTablePage;
+  onboardingQuestion?: Maybe<OnboardingQuestion>;
+  /** Server-side table page (search/filter/sort/paginate) over the onboarding questions. Onboarding team only. */
+  onboardingQuestionsTable: OnboardingQuestionTablePage;
   /** The default OpenAI model of each kind of work and the model it runs on right now, the cost warning marks and when models and prices were last read. Reads OpenAI again first when the list is older than an hour. */
   openAiModelCatalog: OpenAiModelCatalog;
   /** What a model picker offers: the switched-on models of one kind with their price and warnings, and the default it starts on. */
@@ -57839,6 +57906,16 @@ export type QueryOnboardingMeetingsArgs = {
 
 
 export type QueryOnboardingMeetingsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryOnboardingQuestionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryOnboardingQuestionsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 

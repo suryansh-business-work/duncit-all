@@ -57,6 +57,7 @@ export const appConfig = {
         { label: 'Settings', labelKey: 'shell.nav.settings', to: '/verification/settings', icon: 'settings' },
       ],
     },
+    { label: 'Onboarding Questions', labelKey: 'shell.nav.onboardingQuestions', to: '/onboarding-questions', icon: 'quiz' },
     { label: 'Earn with Duncit', labelKey: 'shell.nav.earnWithDuncit', to: '/earn-config', icon: 'volunteer-activism' },
     { label: 'Settings', labelKey: 'shell.nav.settings', to: '/settings', icon: 'settings' },
   ],

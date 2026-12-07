@@ -19,8 +19,13 @@ import { useAskBot } from './useAskBot';
 interface Props {
   botKey: string;
   copy: BotCopy;
-  /** Raised so the dialog header can offer "Start over" beside the back button. */
-  onRegisterRestart: (restart: () => void) => void;
+  /** Raised so the header can offer "Start over" beside the back button. */
+  onRegisterRestart?: (restart: () => void) => void;
+  /**
+   * Focus the composer on open: right inside the dialog the person just opened
+   * (WCAG 2.4.3), wrong on a page, where it would pull focus away from the page.
+   */
+  focusOnOpen?: boolean;
 }
 
 /**
@@ -29,14 +34,14 @@ interface Props {
  * Nothing is persisted. Someone asks where a screen is, opens it and is gone —
  * a transcript would only be one more thing to clear.
  */
-export function BotChat({ botKey, copy, onRegisterRestart }: Readonly<Props>) {
+export function BotChat({ botKey, copy, onRegisterRestart, focusOnOpen = true }: Readonly<Props>) {
   const { t } = useTranslation();
   const { messages, followups, error, loading, send, restart, dismissError } = useAskBot(botKey);
   const [draft, setDraft] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    onRegisterRestart(restart);
+    onRegisterRestart?.(restart);
   }, [onRegisterRestart, restart]);
 
   useEffect(() => {
@@ -122,13 +127,13 @@ export function BotChat({ botKey, copy, onRegisterRestart }: Readonly<Props>) {
         <TextField
           fullWidth
           size="small"
-          // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves into the dialog the user just opened (WCAG 2.4.3)
-          autoFocus
+          // eslint-disable-next-line jsx-a11y/no-autofocus -- only inside the dialog the user just opened (WCAG 2.4.3)
+          autoFocus={focusOnOpen}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder={t('shell.askBot.placeholder')}
+          placeholder={copy.placeholder}
           slotProps={{
-            htmlInput: { 'aria-label': t('shell.askBot.placeholder'), 'data-testid': 'ask-bot-composer' },
+            htmlInput: { 'aria-label': copy.placeholder, 'data-testid': 'ask-bot-composer' },
             input: {
               endAdornment: (
                 <InputAdornment position="end">

@@ -22,7 +22,7 @@ interface Props {
 type Translate = ReturnType<typeof useTranslation>['t'];
 
 /** The row's second line: its blurb, or why it cannot answer right now. */
-function unavailableText(bot: AskBotEntry, description: string, t: Translate): string {
+export function unavailableText(bot: AskBotEntry, description: string, t: Translate): string {
   if (bot.is_available) return description;
   if (bot.unavailable_reason === 'DISABLED') return t('shell.askBot.disabled');
   return t('shell.askBot.notConfigured');

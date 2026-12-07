@@ -11,7 +11,8 @@ import { named, perDay, tallyOf, whenTrue, type PeriodDayKey, type Tally } from 
  * own, so their use is read from the calls they made.
  */
 
-const ASK_BOT_TASK: OpenAiTaskKey = 'askbot.navigation';
+/** Every Ask Bot answer, whichever bot gave it. */
+const ASK_BOT_TASKS: OpenAiTaskKey[] = ['askbot.navigation', 'askbot.onboarding'];
 const AGENT_TASK: OpenAiTaskKey = 'agent.console';
 
 /**
@@ -52,7 +53,7 @@ export const loadUsageDays = (window: AnalyticsWindow) =>
       output_tokens: { $sum: '$completion_tokens' },
       cents: { $sum: CENTS },
       answer_ms: whenTrue(ANSWERED, '$duration_ms'),
-      ask_bot: whenTrue({ $eq: ['$task', ASK_BOT_TASK] }, 1),
+      ask_bot: whenTrue({ $in: ['$task', ASK_BOT_TASKS] }, 1),
       agent: whenTrue({ $eq: ['$task', AGENT_TASK] }, 1),
       unpriced: whenTrue({ $and: [ANSWERED, { $or: [{ $ne: ['$priced', true] }, NO_TOKENS] }] }, 1),
     })

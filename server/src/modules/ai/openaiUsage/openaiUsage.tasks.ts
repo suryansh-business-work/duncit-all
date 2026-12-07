@@ -397,6 +397,13 @@ export const OPENAI_TASKS = {
     description: 'The Ask Bot in the portal header that answers "where do I find…".',
     when_off: 'The bot is listed as unavailable and a question returns an error.',
   },
+  'askbot.onboarding': {
+    label: 'Onboarding AI answer',
+    module: 'Ask Bot',
+    description:
+      'The Onboarding AI on Onboarding › Onboarding Questions (and in the Ask Bot list for the onboarding team): answers from the questions and answers the team has written.',
+    when_off: 'The Onboarding AI is listed as unavailable and a question returns an error; the questions and answers stay searchable.',
+  },
   'ask_duncit.chat': {
     kind: 'VISION',
     label: 'Ask Duncit answer',

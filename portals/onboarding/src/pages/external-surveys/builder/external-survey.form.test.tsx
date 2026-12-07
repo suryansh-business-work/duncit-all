@@ -308,10 +308,10 @@ describe('ExternalSurveyForm', () => {
     expect(titles()).toHaveLength(SURVEY_LIMITS.questions + 1);
 
     fireEvent.click(screen.getByTestId('survey-save'));
-    expect(await screen.findByText(`A survey can have at most ${SURVEY_LIMITS.questions} questions`, {}, { timeout: 15_000 })).toBeInTheDocument();
+    expect(await screen.findByText(`A survey can have at most ${SURVEY_LIMITS.questions} questions`, {}, { timeout: 60_000 })).toBeInTheDocument();
     expect(onSave).not.toHaveBeenCalled();
-    // A hundred cards is a heavy render, slower still under coverage.
-  }, 30_000);
+    // A hundred cards is a heavy render: about 10 s alone, past 30 s on a busy CI runner under coverage.
+  }, 90_000);
 
   it('never stars a section in the preview, even one saved as required', async () => {
     renderForm({ ...emptySurveyForm(), title: 'Walk-in', questions: [{ ...newQuestion('SECTION'), title: 'Part 2', required: true }, { ...newQuestion('SHORT_TEXT'), title: '' }] });

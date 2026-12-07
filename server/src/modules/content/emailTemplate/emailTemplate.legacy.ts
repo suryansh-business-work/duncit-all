@@ -313,4 +313,8 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   'freelancer-onboarding-interview',
   'freelancer-meeting-rescheduled',
   'freelancer-onboarding-rejected',
+  // External surveys: the email code, the thank-you mail and the results mail, first shipped 2026-12-07.
+  'survey-email-otp',
+  'survey-thank-you',
+  'survey-results',
 ]);

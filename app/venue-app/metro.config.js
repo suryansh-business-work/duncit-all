@@ -1,0 +1,78 @@
+const path = require('node:path');
+const { getDefaultConfig } = require('expo/metro-config');
+
+/**
+ * Venue Studio is its own Expo project, but its screens ARE the member app's:
+ * it imports them from ../mobile-app/src instead of copying them, so a fix in
+ * the member app reaches both apps and the member app itself never changes.
+ *
+ * Three rules make that safe:
+ *  - `@/…` is the member app's src (its own files import each other that way)
+ *    and `@venue/…` is this app's src.
+ *  - `@/generated/…` is THIS app's codegen output, which covers the member
+ *    app's operations too (codegen.ts reads both trees).
+ *  - Every bare import resolves from THIS app's node_modules only. A member
+ *    file walking up to ../mobile-app/node_modules would load a second React.
+ */
+const MEMBER_APP = path.resolve(__dirname, '../mobile-app');
+const MEMBER_SRC = path.join(MEMBER_APP, 'src');
+const OWN_SRC = path.resolve(__dirname, 'src');
+const OWN_MODULES = path.resolve(__dirname, 'node_modules');
+
+const config = getDefaultConfig(__dirname);
+
+// The member app's src, its tamagui.config.ts and the assets its src requires
+// (../../assets/…) — but none of its installs or build output.
+config.watchFolders = [path.resolve(__dirname, '../../packages'), MEMBER_APP];
+const escape = (dir) => dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const memberOutputs = [
+  'node_modules',
+  'android',
+  'ios',
+  'dist',
+  'coverage',
+  'coverage-measure',
+  '.expo',
+  'cypress-artifacts',
+  '__tests__',
+];
+config.resolver.blockList = [
+  ...[].concat(config.resolver.blockList ?? []),
+  ...memberOutputs.map((dir) => new RegExp(`^${escape(path.join(MEMBER_APP, dir))}[\\\\/].*`)),
+  new RegExp(`^${escape(path.join(MEMBER_SRC, 'generated'))}[\\\\/].*`),
+];
+config.resolver.nodeModulesPaths = [OWN_MODULES];
+config.resolver.disableHierarchicalLookup = true;
+config.resolver.extraNodeModules = {
+  ...config.resolver.extraNodeModules,
+  'date-fns': path.join(OWN_MODULES, 'date-fns'),
+  'date-fns-tz': path.join(OWN_MODULES, 'date-fns-tz'),
+  '@duncit/forms': path.join(OWN_MODULES, '@duncit/forms'),
+};
+
+// The member app pins these to their CommonJS builds for Metro's ESM interop.
+const cjsPins = {
+  'graphql-request': 'graphql-request/build/cjs/index.js',
+  'socket.io-client': 'socket.io-client/build/cjs/index.js',
+  'engine.io-client': 'engine.io-client/build/cjs/index.js',
+};
+
+/** Where an aliased specifier points, or null for an ordinary import. */
+function aliasTarget(moduleName) {
+  if (moduleName.startsWith('@/generated/')) return path.join(OWN_SRC, moduleName.slice(2));
+  if (moduleName.startsWith('@/')) return path.join(MEMBER_SRC, moduleName.slice(2));
+  if (moduleName.startsWith('@venue/')) return path.join(OWN_SRC, moduleName.slice(7));
+  return null;
+}
+
+const baseResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  const resolve = baseResolveRequest ?? context.resolveRequest;
+  if (cjsPins[moduleName]) {
+    return { type: 'sourceFile', filePath: path.join(OWN_MODULES, cjsPins[moduleName]) };
+  }
+  const target = aliasTarget(moduleName);
+  return resolve(context, target ?? moduleName, platform);
+};
+
+module.exports = config;

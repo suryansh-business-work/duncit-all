@@ -442,6 +442,70 @@ jobs:
             app/crm-app/jest-coverage.log
           key: coverage-crm-app-${{ steps.key.outputs.hash }}
 
+  # Venue Studio: standalone (npm) like the CRM app, over the member app's venue
+  # screens imported from app/mobile-app/src — so its key hashes both. apps-ci.yml
+  # holds its 100% threshold; here only the report matters.
+  coverage-venue-app:
+    name: Coverage — Venue Studio app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: probe
+    if: ${{ !inputs.skip_coverage }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Coverage key
+        id: key
+        run: echo "hash=$(node scripts/ci-affected.mjs hash app/venue-app app/mobile-app/src app/mobile-app/jest.setup.js app/mobile-app/tamagui.config.ts packages server scripts .github/workflows/sonar.yml)" >> "$GITHUB_OUTPUT"
+      - name: Reuse coverage of unchanged code
+        id: reuse
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            app/venue-app/coverage/lcov.info
+            app/venue-app/jest-coverage.log
+          key: coverage-venue-app-${{ steps.key.outputs.hash }}
+      - uses: actions/setup-node@v5
+        if: steps.reuse.outputs.cache-hit != 'true'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/venue-app/package-lock.json
+      - name: Run coverage
+        if: steps.reuse.outputs.cache-hit != 'true'
+        continue-on-error: true
+        working-directory: app/venue-app
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          npm ci
+          # The member app's files resolve their packages from app/mobile-app/.
+          ln -s ../venue-app/node_modules ../mobile-app/node_modules
+          # src/generated/ is gitignored, as in the member app.
+          npm run codegen
+          npx jest --coverage --ci --maxWorkers=2 --workerIdleMemoryLimit=1536MB 2>&1 | tee jest-coverage.log | tail -120
+      - name: Upload Venue Studio app test log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: testlog-venue-app
+          path: app/venue-app/jest-coverage.log
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        with:
+          name: venue-app-lcov
+          path: app/venue-app/coverage/lcov.info
+          if-no-files-found: warn
+      - name: Test failure ratchet
+        run: node scripts/verify-test-baseline.mjs venue-app=app/venue-app/jest-coverage.log
+      - name: Save coverage for the next unchanged run
+        if: steps.reuse.outputs.cache-hit != 'true' && hashFiles('app/venue-app/coverage/lcov.info') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            app/venue-app/coverage/lcov.info
+            app/venue-app/jest-coverage.log
+          key: coverage-venue-app-${{ steps.key.outputs.hash }}
+
   # ---------------------------------------------------------------------------
   # The scan itself. Needs the full history (fetch-depth: 0) for accurate
   # new-code / blame attribution.
@@ -456,7 +520,7 @@ jobs:
     # inside 90 minutes, so anything past that is hung, not slow: fail it and
     # let the next queued commit have the runner.
     timeout-minutes: 90
-    needs: [probe, coverage-workspaces, coverage-mobile, coverage-crm-app, coverage-simulator]
+    needs: [probe, coverage-workspaces, coverage-mobile, coverage-crm-app, coverage-venue-app, coverage-simulator]
     # This job's conclusion IS the quality-gate verdict, so it must never be
     # skipped — a skipped job reads as passed. `!cancelled()` runs it after a
     # failed coverage job (the scan still publishes) and after a failed probe
@@ -543,6 +607,13 @@ jobs:
         with:
           name: crm-app-lcov
           path: app/crm-app/coverage
+
+      - name: Download Venue Studio app lcov
+        continue-on-error: true
+        uses: actions/download-artifact@v6
+        with:
+          name: venue-app-lcov
+          path: app/venue-app/coverage
 
       # Put each lcov back where sonar.javascript.lcov.reportPaths expects it.
       - name: Restore lcov layout
@@ -697,9 +768,10 @@ jobs:
           WORKSPACES: ${{ needs.coverage-workspaces.result }}
           MOBILE: ${{ needs.coverage-mobile.result }}
           CRM_APP: ${{ needs.coverage-crm-app.result }}
+          VENUE_APP: ${{ needs.coverage-venue-app.result }}
         run: |
-          echo "coverage-workspaces: $WORKSPACES, coverage-mobile: $MOBILE, coverage-crm-app: $CRM_APP"
-          if [ "$WORKSPACES" = "failure" ] || [ "$MOBILE" = "failure" ] || [ "$CRM_APP" = "failure" ]; then
+          echo "coverage-workspaces: $WORKSPACES, coverage-mobile: $MOBILE, coverage-crm-app: $CRM_APP, coverage-venue-app: $VENUE_APP"
+          if [ "$WORKSPACES" = "failure" ] || [ "$MOBILE" = "failure" ] || [ "$CRM_APP" = "failure" ] || [ "$VENUE_APP" = "failure" ]; then
             echo "::error::A coverage job failed — open its 'Test failure ratchet' step for the test files that newly fail."
             exit 1
           fi

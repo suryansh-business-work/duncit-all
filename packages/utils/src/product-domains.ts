@@ -11,11 +11,12 @@
  * fallback is environment-aware (`environmentUrl`) so a staging page never
  * links to production.
  */
-import type { PublicDomains } from '@duncit/gql-types';
 
-export type ProductDomainKey = Exclude<keyof PublicDomains, '__typename'>;
-export type ProductDomains = Partial<Record<ProductDomainKey, string>>;
-
+/**
+ * The fields of the server's `PublicDomains` type. Listed here rather than
+ * imported from @duncit/gql-types: the native apps also compile this package
+ * and do not install gql-types, so the import broke their typecheck.
+ */
 const DOMAIN_KEYS = [
   'main_site_url',
   'mweb_url',
@@ -31,7 +32,10 @@ const DOMAIN_KEYS = [
   'finance_url',
   'loyalty_url',
   'support_url',
-] as const satisfies readonly ProductDomainKey[];
+] as const;
+
+export type ProductDomainKey = (typeof DOMAIN_KEYS)[number];
+export type ProductDomains = Partial<Record<ProductDomainKey, string>>;
 
 /** The query every surface sends; plain text so a build script can post it without Apollo. */
 export const PUBLIC_DOMAINS_QUERY = `query PublicDomains { publicDomains { ${DOMAIN_KEYS.join(' ')} } }`;

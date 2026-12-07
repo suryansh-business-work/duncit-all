@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { fill, type BookingCopy } from './copy';
-import type { Booking } from './operations';
-import { describeSlot } from './slots';
+import { fill, type BookingCopy, type Booking, describeSlot } from '@duncit/earn-meeting';
 import { GHOST_BUTTON, PRIMARY_BUTTON } from './ui';
 
 interface Props {

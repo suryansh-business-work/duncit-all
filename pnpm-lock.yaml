@@ -2026,6 +2026,9 @@ importers:
       '@duncit/earn':
         specifier: workspace:*
         version: link:../earn
+      '@duncit/earn-meeting':
+        specifier: workspace:*
+        version: link:../earn-meeting
       '@duncit/entity-consoles':
         specifier: workspace:*
         version: link:../entity-consoles
@@ -2253,6 +2256,58 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/earn-meeting:
+    dependencies:
+      '@duncit/captcha':
+        specifier: workspace:*
+        version: link:../captcha
+      '@duncit/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../regex
+      '@duncit/utils':
+        specifier: workspace:*
+        version: link:../utils
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@testing-library/jest-dom':
+        specifier: ^7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitest/coverage-v8':
+        specifier: 3.2.4
+        version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1))
+      jsdom:
+        specifier: ^30.1.1
+        version: 30.1.1(@noble/hashes@2.4.0)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.92.0
+        version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 3.2.4
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.49.0)(yaml@2.9.1)
 
   packages/entity-consoles:
     dependencies:
@@ -10241,6 +10296,9 @@ importers:
       '@duncit/captcha':
         specifier: workspace:*
         version: link:../../packages/captcha
+      '@duncit/earn-meeting':
+        specifier: workspace:*
+        version: link:../../packages/earn-meeting
       '@duncit/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n

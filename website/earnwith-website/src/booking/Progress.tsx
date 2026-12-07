@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
-import { fill, type BookingCopy } from './copy';
-import type { Step } from './flow';
+import { fill, type BookingCopy, type Step } from '@duncit/earn-meeting';
 
 interface Props {
   steps: readonly Step[];

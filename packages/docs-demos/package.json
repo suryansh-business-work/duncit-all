@@ -47,6 +47,7 @@
     "@duncit/dialogs": "workspace:*",
     "@duncit/dialogs-native": "workspace:*",
     "@duncit/earn": "workspace:*",
+    "@duncit/earn-meeting": "workspace:*",
     "@duncit/entity-consoles": "workspace:*",
     "@duncit/errors": "workspace:*",
     "@duncit/fallback-icons": "workspace:*",

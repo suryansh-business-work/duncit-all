@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bookingCopy, fill } from '../copy';
-import { copy, english } from './fixtures';
+import { bookingCopy, fill } from '../src/copy';
+import { copy, english } from '../src/testing';
 
 describe('bookingCopy', () => {
   it('reads every booking key from the earnRoles.booking catalogue', () => {

@@ -1,7 +1,6 @@
 import { useId, useState, type FormEvent } from 'react';
 import { OTP_6, toDigits } from '@duncit/regex';
-import { errorText } from '../api';
-import { fill, type BookingCopy } from '../copy';
+import { errorText, fill, type BookingCopy } from '@duncit/earn-meeting';
 import { ERROR, FIELD, GHOST_BUTTON, LABEL, PRIMARY_BUTTON } from '../ui';
 
 interface Props {
@@ -30,8 +29,8 @@ export function CodeEntry({ copy, destination, testCode, onVerify, onResend }: R
     }
     setBusy(true);
     setError(null);
-    onVerify(typed).catch((failure: unknown) => {
-      setError(errorText(failure, copy.genericError));
+    onVerify(typed).catch((error_: unknown) => {
+      setError(errorText(error_, copy.genericError));
       setBusy(false);
     });
   };

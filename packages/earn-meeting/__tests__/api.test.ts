@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BookingApiError, errorsOf, errorText, gqlRequest } from '../api';
+import { BookingApiError, errorsOf, errorText, gqlRequest } from '../src/api';
 
 const respond = (body: unknown) => vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(Response.json(body))));
 
@@ -23,8 +23,13 @@ describe('gqlRequest', () => {
     const failure = await gqlRequest('u', 'q', {}, 'fallback').catch((error: unknown) => error);
 
     expect(failure).toBeInstanceOf(BookingApiError);
-    expect(failure).toMatchObject({ message: 'That slot was just taken', code: 'CONFLICT', name: 'BookingApiError' });
+    expect(failure).toMatchObject({ message: 'That slot was just taken', code: 'CONFLICT', field: null, name: 'BookingApiError' });
     expect((failure as BookingApiError).errors).toHaveLength(1);
+  });
+
+  it('carries the field a refusal names, so the page can go back to that box', async () => {
+    respond({ errors: [{ message: 'You are already onboarded.', extensions: { code: 'CONFLICT', field: 'phone_number' } }] });
+    await expect(gqlRequest('u', 'q', {}, 'fallback')).rejects.toMatchObject({ code: 'CONFLICT', field: 'phone_number' });
   });
 
   it('falls back to its own sentence when the error has none, and keeps a missing code null', async () => {

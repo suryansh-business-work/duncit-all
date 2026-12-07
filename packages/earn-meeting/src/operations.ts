@@ -40,6 +40,8 @@ export interface SignupPolicy {
   id: string;
   slug: string;
   title: string;
+  /** The live wording, HTML from the Legal portal's editor (admin-only authoring). */
+  content: string;
 }
 
 export interface EmailOtpSent {
@@ -75,7 +77,7 @@ export const MEETING_SLOTS = `query EarnRoleSlots($kind: SurveyKind) {
   meetingSlots(kind: $kind) { start_at end_at available }
 }`;
 
-export const SIGNUP_POLICIES = `query EarnRolePolicies { signupPolicies { id slug title } }`;
+export const SIGNUP_POLICIES = `query EarnRolePolicies { signupPolicies { id slug title content } }`;
 
 export const REQUEST_EMAIL_OTP = `mutation RequestEarnMeetingEmailOtp($input: EarnMeetingEmailOtpInput!) {
   requestEarnMeetingEmailOtp(input: $input) { expires_in_minutes resend_after_seconds sent test_code }
@@ -93,6 +95,19 @@ export const VERIFY_WHATSAPP_OTP = `mutation EarnRoleWhatsAppVerify($phone_exten
   verifySignupWhatsAppOtp(phone_extension: $phone_extension, phone_number: $phone_number, otp: $otp) { whatsapp_token }
 }`;
 
-export const BOOK_EARN_MEETING = `mutation BookEarnMeeting($input: BookEarnMeetingInput!) {
+/** Why this email or number cannot book this kind of call again. */
+export type ContactBlock = 'ACTIVE_REQUEST' | 'IN_PROCESS' | 'ONBOARDED';
+
+export interface ContactCheck {
+  email_block: ContactBlock | null;
+  phone_block: ContactBlock | null;
+}
+
+/** Asked as the Details step is typed; one half per ask, so a keystroke drags nothing else with it. */
+export const EARN_CONTACT_CHECK = `query EarnRoleContactCheck($kind: SurveyKind!, $email: String, $phone_extension: String, $phone_number: String) {
+  earnMeetingContactCheck(kind: $kind, email: $email, phone_extension: $phone_extension, phone_number: $phone_number) { email_block phone_block }
+}`;
+
+export const BOOK_EARN_MEETING =`mutation BookEarnMeeting($input: BookEarnMeetingInput!) {
   bookEarnMeeting(input: $input) { booked_as meeting { id request_no requested_at } }
 }`;

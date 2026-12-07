@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { errorText, gqlRequest } from '../api';
-import { type BookingCopy } from '../copy';
+import { errorText, gqlRequest, type BookingCopy, REQUEST_WHATSAPP_OTP, VERIFY_WHATSAPP_OTP } from '@duncit/earn-meeting';
 import { LoadState } from '../LoadState';
-import { REQUEST_WHATSAPP_OTP, VERIFY_WHATSAPP_OTP } from '../operations';
 import { CodeEntry } from './CodeEntry';
 
 interface Props {
@@ -28,7 +26,7 @@ export function WhatsAppStep({ graphqlUrl, phoneExtension, phoneNumber, email, c
     setState({ sending: true, error: null, testCode: null });
     gqlRequest<{ requestSignupWhatsAppOtp: { dev_otp: string | null } }>(graphqlUrl, REQUEST_WHATSAPP_OTP, { phone_extension: phoneExtension, phone_number: phoneNumber, email }, copy.genericError)
       .then((data) => setState({ sending: false, error: null, testCode: data.requestSignupWhatsAppOtp.dev_otp }))
-      .catch((failure: unknown) => setState({ sending: false, error: errorText(failure, copy.genericError), testCode: null }));
+      .catch((error: unknown) => setState({ sending: false, error: errorText(error, copy.genericError), testCode: null }));
   }, [graphqlUrl, phoneExtension, phoneNumber, email, copy.genericError]);
 
   useEffect(send, [send]);

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { crmFirstUnanswered, crmSplitSurveySections, type CrmSurveyAnswers } from '@duncit/utils';
-import { fill, type BookingCopy } from './copy';
-import type { ActiveSurvey } from './operations';
+import { fill, type BookingCopy, type ActiveSurvey } from '@duncit/earn-meeting';
 import { StepFrame } from './StepFrame';
 import { SurveyField } from './SurveyField';
 import { ERROR, PRIMARY_BUTTON } from './ui';

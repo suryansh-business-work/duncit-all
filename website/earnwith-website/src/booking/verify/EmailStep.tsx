@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { captchaErrorCode, type CaptchaCopy } from '@duncit/captcha';
-import { errorsOf, errorText, gqlRequest } from '../api';
-import { fill, type BookingCopy } from '../copy';
-import { REQUEST_EMAIL_OTP, VERIFY_EMAIL_OTP, type EmailOtpSent, type EmailProof } from '../operations';
+import { errorsOf, errorText, gqlRequest, fill, type BookingCopy, REQUEST_EMAIL_OTP, VERIFY_EMAIL_OTP, type EmailOtpSent, type EmailProof } from '@duncit/earn-meeting';
 import { ERROR, PRIMARY_BUTTON } from '../ui';
 import { CaptchaField, type CaptchaValue } from './CaptchaField';
 import { CodeEntry } from './CodeEntry';
@@ -40,10 +38,10 @@ export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerifi
     const input = { name, email, captcha_token: captcha.token, captcha_answer: captcha.answer.trim() };
     gqlRequest<{ requestEarnMeetingEmailOtp: EmailOtpSent }>(graphqlUrl, REQUEST_EMAIL_OTP, { input }, copy.genericError)
       .then((data) => setSent(data.requestEarnMeetingEmailOtp))
-      .catch((failure: unknown) => {
-        const code = captchaErrorCode(errorsOf(failure));
+      .catch((error: unknown) => {
+        const code = captchaErrorCode(errorsOf(error));
         if (code) setCaptchaError(captchaCopy[code]);
-        else setSendError(errorText(failure, copy.genericError));
+        else setSendError(errorText(error, copy.genericError));
       })
       .finally(() => {
         // A captcha code is spent whether the answer was right or wrong.

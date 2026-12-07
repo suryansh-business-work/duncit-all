@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { EMPTY_SCOPE } from '../flow';
-import { useBookingFlow } from '../useBookingFlow';
-import { copy, DETAILS, mockApi, ok, refused, SURVEY, URL } from './fixtures';
+import { EMPTY_SCOPE } from '../src/flow';
+import { useBookingFlow } from '../src/react/useBookingFlow';
+import { copy, DETAILS, mockApi, ok, refused, SURVEY, URL } from '../src/testing';
 
 const BOOKED = { bookEarnMeeting: { booked_as: 'GUEST', meeting: { id: 'm1', request_no: 'DUN-HOST-1', requested_at: '2030-01-07T06:00:00.000Z' } } };
 const SCOPE = { super_category_id: 's1', category_id: 'c1', sub_category_id: '' };
@@ -133,6 +133,19 @@ describe('details, proofs and the booking', () => {
     act(() => result.current.onSlot('2030-01-08T09:00:00.000Z'));
     await waitFor(() => expect(result.current.step).toBe('done'));
     expect(api.calls.at(-1)?.variables.input).toMatchObject({ requested_at: '2030-01-08T09:00:00.000Z', email_token: 'email-proof' });
+  });
+
+  it('sends the visitor back to their details, proof kept, when the email or number cannot book this call', async () => {
+    mockApi({ EarnRoleSurvey: () => ok({ activeSurveyFor: null }), BookEarnMeeting: () => refused('You are already onboarded.', 'CONFLICT', 'email') });
+    const { result } = await atEmailStep();
+    act(() => result.current.onEmailVerified({ token: 'email-proof', has_account: false }));
+    await waitFor(() => expect(result.current.step).toBe('details'));
+    expect(result.current.notice).toBe('You are already onboarded.');
+    expect(result.current.flow.emailToken).toBe('email-proof');
+
+    // Their next Continue starts clean: the old reason does not linger on the next step.
+    act(() => result.current.onDetails({ ...DETAILS, email: 'new@example.com' }));
+    expect(result.current).toMatchObject({ step: 'email', notice: null });
   });
 
   it('keeps the visitor where they are with the reason for any other refusal', async () => {

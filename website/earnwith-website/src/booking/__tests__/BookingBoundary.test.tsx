@@ -3,8 +3,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BOUNDARY_LOG_COMPONENT } from '@duncit/utils';
-import { fill } from '../copy';
-import { copy } from './fixtures';
+import { fill } from '@duncit/earn-meeting';
+import { copy } from '@duncit/earn-meeting/testing';
 
 const log = vi.hoisted(() => ({ error: vi.fn(), warn: vi.fn() }));
 vi.mock('@duncit/logs', () => ({ logs: { website: { earnwith: log } } }));

@@ -1,24 +1,14 @@
-import { DEFAULT_DIAL_CODE } from '@duncit/utils';
-import type { BookingCopy } from '../copy';
-import type { ContactDetails } from '../flow';
+import type { BookingCopy, ContactDetails, MeetingKind } from '@duncit/earn-meeting';
 
 export interface DetailsFormProps {
   graphqlUrl: string;
-  /** The main site, where each signup policy is published at /policies/<slug>. */
-  mainSiteUrl: string;
+  /** The call being booked: whether an email or number may book again depends on it. */
+  kind: MeetingKind;
   copy: BookingCopy;
   /** What the visitor typed before, when they come back to this step. */
   initial: ContactDetails | null;
+  /** Why the booking sent the visitor back here, when it did. */
+  notice?: string | null;
   onSubmit: (details: ContactDetails) => void;
 }
 
-export const EMPTY_DETAILS: ContactDetails = {
-  name: '',
-  email: '',
-  phone_extension: DEFAULT_DIAL_CODE,
-  phone_number: '',
-  notes: '',
-  create_account: false,
-  age_confirmed: false,
-  accepted_policy_ids: [],
-};

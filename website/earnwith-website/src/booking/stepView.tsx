@@ -1,21 +1,18 @@
 import type { ReactNode } from 'react';
 import type { CaptchaCopy } from '@duncit/captcha';
 import { CategoryStep } from './CategoryStep';
-import { fill, type BookingCopy } from './copy';
+import { fill, type BookingCopy, type Step, type MeetingKind } from '@duncit/earn-meeting';
 import { DetailsForm } from './details';
-import type { Step } from './flow';
-import type { MeetingKind } from './operations';
 import { SlotStep } from './SlotStep';
 import { StepFrame } from './StepFrame';
 import { SurveyStep } from './SurveyStep';
-import type { BookingFlowApi } from './useBookingFlow';
+import type { BookingFlowApi } from '@duncit/earn-meeting/react';
 import { EmailStep } from './verify/EmailStep';
 import { WhatsAppStep } from './verify/WhatsAppStep';
 
 export interface StepContext {
   kind: MeetingKind;
   graphqlUrl: string;
-  mainSiteUrl: string;
   copy: BookingCopy;
   captchaCopy: CaptchaCopy;
   flowApi: BookingFlowApi;
@@ -29,7 +26,7 @@ export interface StepContext {
  * so does `done`, which the booking renders on its own.
  */
 export function renderStep(step: Step, ctx: StepContext): ReactNode {
-  const { kind, graphqlUrl, mainSiteUrl, copy, captchaCopy, flowApi, back } = ctx;
+  const { kind, graphqlUrl, copy, captchaCopy, flowApi, back } = ctx;
   const { flow, busy, notice } = flowApi;
   const details = flow.details;
   const frame = (heading: string, text: string | undefined, body: ReactNode) => (
@@ -48,7 +45,7 @@ export function renderStep(step: Step, ctx: StepContext): ReactNode {
     case 'slot':
       return frame(copy.slotHeading, copy.slotText, <SlotStep graphqlUrl={graphqlUrl} kind={kind} value={flow.slot} notice={notice} onPick={flowApi.onSlot} copy={copy} />);
     case 'details':
-      return frame(copy.detailsHeading, undefined, <DetailsForm graphqlUrl={graphqlUrl} mainSiteUrl={mainSiteUrl} copy={copy} initial={details} onSubmit={flowApi.onDetails} />);
+      return frame(copy.detailsHeading, undefined, <DetailsForm graphqlUrl={graphqlUrl} kind={kind} copy={copy} initial={details} notice={notice} onSubmit={flowApi.onDetails} />);
     case 'email':
       return details
         ? frame(copy.emailHeading, undefined, <EmailStep graphqlUrl={graphqlUrl} name={details.name} email={details.email} copy={copy} captchaCopy={captchaCopy} onVerified={flowApi.onEmailVerified} />)

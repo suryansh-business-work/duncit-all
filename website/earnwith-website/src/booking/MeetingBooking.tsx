@@ -1,13 +1,11 @@
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import type { CaptchaCopy } from '@duncit/captcha';
 import { BookingBoundary } from './BookingBoundary';
-import type { BookingCopy } from './copy';
+import { type BookingCopy, previousStep, progressIndex, progressSteps, type Step, type MeetingKind } from '@duncit/earn-meeting';
 import { DoneStep } from './DoneStep';
-import { previousStep, progressIndex, progressSteps, type Step } from './flow';
-import type { MeetingKind } from './operations';
 import { Progress } from './Progress';
 import { renderStep } from './stepView';
-import { useBookingFlow } from './useBookingFlow';
+import { useBookingFlow } from '@duncit/earn-meeting/react';
 
 export interface MeetingBookingProps {
   kind: MeetingKind;
@@ -20,7 +18,7 @@ export interface MeetingBookingProps {
   captchaCopy: CaptchaCopy;
 }
 
-function Booking({ kind, graphqlUrl, mainSiteUrl, appUrl, homeUrl, copy, captchaCopy }: Readonly<MeetingBookingProps>) {
+function Booking({ kind, graphqlUrl, appUrl, homeUrl, copy, captchaCopy }: Readonly<MeetingBookingProps>) {
   const flowApi = useBookingFlow(graphqlUrl, kind, copy);
   const { flow, step, busy, notice, booking } = flowApi;
   const steps = progressSteps(kind, flow);
@@ -56,7 +54,7 @@ function Booking({ kind, graphqlUrl, mainSiteUrl, appUrl, homeUrl, copy, captcha
           {resolving ? copy.loading : copy.booking}
         </p>
       ) : null}
-      <AnimatePresence mode="wait">{resolving ? null : renderStep(step, { kind, graphqlUrl, mainSiteUrl, copy, captchaCopy, flowApi, back })}</AnimatePresence>
+      <AnimatePresence mode="wait">{resolving ? null : renderStep(step, { kind, graphqlUrl, copy, captchaCopy, flowApi, back })}</AnimatePresence>
     </div>
   );
 }

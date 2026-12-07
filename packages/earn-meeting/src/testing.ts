@@ -1,8 +1,8 @@
 import { vi } from 'vitest';
 import { CAPTCHA_FALLBACK_COPY } from '@duncit/captcha';
 import { EARN_ROLES_BUNDLE } from '@duncit/i18n';
-import { bookingCopy } from '../copy';
-import type { ActiveSurvey, MeetingSlot, SignupPolicy } from '../operations';
+import { bookingCopy } from './copy';
+import type { ActiveSurvey, MeetingSlot, SignupPolicy } from './operations';
 
 /** The shipped English, looked up the way the page's translator would; a missing key throws. */
 export const english = (key: string): string => {
@@ -16,11 +16,11 @@ export const copy = bookingCopy(english);
 export const captchaCopy = CAPTCHA_FALLBACK_COPY;
 export const URL = 'https://api.test/graphql';
 
-type Body = { data?: unknown; errors?: { message?: string; extensions?: { code?: string } }[] };
+type Body = { data?: unknown; errors?: { message?: string; extensions?: { code?: string; field?: string } }[] };
 type Handler = (variables: Record<string, unknown>) => Body | Promise<Body>;
 
 export const ok = (data: unknown): Body => ({ data });
-export const refused = (message: string, code?: string): Body => ({ errors: [{ message, extensions: code ? { code } : {} }] });
+export const refused = (message: string, code?: string, field?: string): Body => ({ errors: [{ message, extensions: code ? { code, ...(field ? { field } : {}) } : {} }] });
 
 /**
  * Answers the island's POSTs by operation name, the way the API would, and
@@ -42,6 +42,9 @@ export function mockApi(handlers: Record<string, Handler>) {
   vi.stubGlobal('fetch', fetchMock);
   return { calls, unexpected, fetchMock, ops: () => calls.map((call) => call.op) };
 }
+
+/** The Details step's live check, answering that the email and number are free to book with. */
+export const CONTACT_FREE = { EarnRoleContactCheck: () => ok({ earnMeetingContactCheck: { email_block: null, phone_block: null } }) };
 
 export const CAPTCHA = { CaptchaChallenge: () => ok({ captchaChallenge: { token: 'cap-1', image: 'data:image/png;base64,AAA', expires_in: 300 } }) };
 
@@ -74,8 +77,8 @@ export const SLOTS: MeetingSlot[] = [
 ];
 
 export const POLICIES: SignupPolicy[] = [
-  { id: 'p1', slug: 'terms', title: 'Terms of Service' },
-  { id: 'p2', slug: 'privacy', title: 'Privacy Policy' },
+  { id: 'p1', slug: 'terms', title: 'Terms of Service', content: '<h2>Using Duncit</h2><p>Be kind to every member.</p>' },
+  { id: 'p2', slug: 'privacy', title: 'Privacy Policy', content: '<p>We keep your data safe.</p>' },
 ];
 
 export const DETAILS = {

@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import type { BookingCopy } from './copy';
+import { type BookingCopy, MEETING_SLOTS, type MeetingKind, type MeetingSlot, groupSlotsByDay, isSlotFree, visibleDay } from '@duncit/earn-meeting';
 import { LoadState } from './LoadState';
-import { MEETING_SLOTS, type MeetingKind, type MeetingSlot } from './operations';
-import { groupSlotsByDay } from './slots';
 import { CHOICE, ERROR, PRIMARY_BUTTON } from './ui';
-import { useGqlQuery } from './useGqlQuery';
+import { useGqlQuery } from '@duncit/earn-meeting/react';
 
 interface Props {
   graphqlUrl: string;
@@ -24,7 +22,7 @@ export function SlotStep({ graphqlUrl, kind, value, notice, onPick, copy }: Read
   const [dayKey, setDayKey] = useState<string | null>(null);
   const [picked, setPicked] = useState(value);
   const [error, setError] = useState<string | null>(null);
-  const day = days.find((d) => d.key === dayKey) ?? days.find((d) => d.open) ?? null;
+  const day = visibleDay(days, dayKey);
 
   if (query.loading || query.error) {
     return <LoadState loading={query.loading} error={query.error} onRetry={query.reload} loadingLabel={copy.loading} retryLabel={copy.retry} />;
@@ -32,8 +30,7 @@ export function SlotStep({ graphqlUrl, kind, value, notice, onPick, copy }: Read
   if (!day) return <p className="rounded-2xl border border-line bg-surface p-4 text-ink-soft">{copy.noSlots}</p>;
 
   const submit = () => {
-    const free = days.some((d) => d.slots.some((slot) => slot.start_at === picked && slot.available));
-    if (free) onPick(picked);
+    if (isSlotFree(days, picked)) onPick(picked);
     else setError(copy.pickSlot);
   };
 

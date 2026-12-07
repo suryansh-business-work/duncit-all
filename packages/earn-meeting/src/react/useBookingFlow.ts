@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { CrmSurveyAnswers } from '@duncit/utils';
-import { BookingApiError, errorText, gqlRequest } from './api';
-import type { BookingCopy } from './copy';
-import { bookingInput, EMPTY_SCOPE, initialFlow, needsWhatsApp, usesCategory, type CategoryScope, type ContactDetails, type FlowState, type Step } from './flow';
-import { ACTIVE_SURVEY_FOR, BOOK_EARN_MEETING, type ActiveSurvey, type Booking, type EmailProof, type MeetingKind } from './operations';
+import { BookingApiError, errorText, gqlRequest } from '../api';
+import type { BookingCopy } from '../copy';
+import { bookingInput, EMPTY_SCOPE, initialFlow, needsWhatsApp, usesCategory, type CategoryScope, type ContactDetails, type FlowState, type Step } from '../flow';
+import { ACTIVE_SURVEY_FOR, BOOK_EARN_MEETING, type ActiveSurvey, type Booking, type EmailProof, type MeetingKind } from '../operations';
 
 /**
  * The booking's state and every move between its steps. The components only
@@ -35,7 +35,7 @@ export function useBookingFlow(graphqlUrl: string, kind: MeetingKind, copy: Book
           setFlow((current) => ({ ...current, scope, survey, answers: survey?.id === current.survey?.id ? current.answers : {} }));
           setStep(survey ? 'survey' : 'slot');
         })
-        .catch((failure: unknown) => setNotice(errorText(failure, copy.loadFailed)))
+        .catch((error: unknown) => setNotice(errorText(error, copy.loadFailed)))
         .finally(() => setBusy(false));
     },
     [graphqlUrl, kind, copy.loadFailed],
@@ -53,10 +53,12 @@ export function useBookingFlow(graphqlUrl: string, kind: MeetingKind, copy: Book
         setBooking(data.bookEarnMeeting);
         setStep('done');
       })
-      .catch((failure: unknown) => {
-        setNotice(errorText(failure, copy.genericError));
-        // The slot went to someone else meanwhile: every proof is still good, so only the slot is asked again.
-        if (failure instanceof BookingApiError && failure.code === 'CONFLICT') setStep('slot');
+      .catch((error: unknown) => {
+        setNotice(errorText(error, copy.genericError));
+        if (!(error instanceof BookingApiError) || error.code !== 'CONFLICT') return;
+        // The email or number cannot book this call (the server names which): back to the box that holds it.
+        // Otherwise the slot went to someone else meanwhile: every proof is still good, so only the slot is asked again.
+        setStep(error.field ? 'details' : 'slot');
       })
       .finally(() => setBusy(false));
   };
@@ -74,6 +76,7 @@ export function useBookingFlow(graphqlUrl: string, kind: MeetingKind, copy: Book
     const sameEmail = flow.details?.email === details.email && !!flow.emailToken;
     const next: FlowState = { ...flow, details, emailToken: sameEmail ? flow.emailToken : '', whatsappToken: '' };
     setFlow(next);
+    setNotice(null);
     if (!sameEmail) setStep('email');
     else if (needsWhatsApp(next)) setStep('whatsapp');
     else book(next, details);

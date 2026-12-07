@@ -10,20 +10,25 @@ import type { GraphqlErrorLike } from '@duncit/captcha';
 /** A refusal the page can explain: the server's own sentence and its code. */
 export class BookingApiError extends Error {
   readonly code: string | null;
+  /** The form field the refusal is about, when the server named one. */
+  readonly field: string | null;
   readonly errors: readonly GraphqlErrorLike[];
 
-  constructor(message: string, errors: readonly GraphqlErrorLike[] = []) {
+  constructor(message: string, errors: readonly BookingGraphqlError[] = []) {
     super(message);
     this.name = 'BookingApiError';
     this.errors = errors;
-    const code = errors[0]?.extensions?.code;
+    const { code, field } = errors[0]?.extensions ?? {};
     this.code = typeof code === 'string' ? code : null;
+    this.field = typeof field === 'string' ? field : null;
   }
 }
 
+type BookingGraphqlError = GraphqlErrorLike & { message?: string; extensions?: { code?: unknown; field?: unknown } };
+
 interface GraphqlBody<T> {
   data?: T | null;
-  errors?: (GraphqlErrorLike & { message?: string })[];
+  errors?: BookingGraphqlError[];
 }
 
 /**

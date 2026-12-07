@@ -152,6 +152,34 @@
   }
 }
 
+/* A policy's text from the Legal portal's editor, read in the booking's policy drawer. */
+@layer components {
+  .policy-body {
+    @apply text-base leading-relaxed text-ink-soft;
+  }
+  .policy-body :where(h1, h2, h3, h4) {
+    @apply mt-6 mb-3 text-xl text-ink;
+  }
+  .policy-body :where(p, ul, ol) {
+    @apply mb-4;
+  }
+  .policy-body :where(ul) {
+    @apply list-disc pl-6;
+  }
+  .policy-body :where(ol) {
+    @apply list-decimal pl-6;
+  }
+  .policy-body :where(li) {
+    @apply mb-1;
+  }
+  .policy-body :where(a) {
+    @apply text-primary-strong underline underline-offset-4;
+  }
+  .policy-body :where(strong, b) {
+    @apply font-bold text-ink;
+  }
+}
+
 /* Soft colour blobs that drift behind a panel. Decorative only. */
 @utility blob {
   position: absolute;

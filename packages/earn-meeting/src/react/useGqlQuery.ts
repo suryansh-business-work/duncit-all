@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { errorText, gqlRequest } from './api';
+import { errorText, gqlRequest } from '../api';
 
 export interface QueryState<T> {
   data: T | null;
@@ -33,8 +33,8 @@ export function useGqlQuery<T>(url: string, query: string, variables: Record<str
       .then((result) => {
         if (live) setData(result);
       })
-      .catch((failure: unknown) => {
-        if (live) setError(errorText(failure, fallback));
+      .catch((error_: unknown) => {
+        if (live) setError(errorText(error_, fallback));
       })
       .finally(() => {
         if (live) setLoading(false);

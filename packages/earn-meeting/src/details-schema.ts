@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { DIAL_CODE, EMAIL, PERSON_NAME, PHONE_INTL } from '@duncit/regex';
-import { fill, type BookingCopy } from '../copy';
-import type { SignupPolicy } from '../operations';
+import { fill, type BookingCopy } from './copy';
+import type { SignupPolicy } from './operations';
 
 /**
  * The details the booking needs, checked here before anything is sent and

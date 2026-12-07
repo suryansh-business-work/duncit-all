@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { logs } from '@duncit/logs';
 import { BOUNDARY_LOG_COMPONENT, buildCrashReport, crashLogData, crashLogError, type CrashReport } from '@duncit/utils';
-import { fill, type BookingCopy } from './copy';
+import { fill, type BookingCopy } from '@duncit/earn-meeting';
 import { GHOST_BUTTON, PRIMARY_BUTTON } from './ui';
 
 interface Props {

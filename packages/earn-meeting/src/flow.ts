@@ -1,4 +1,4 @@
-import { crmSurveyAnswerInput, type CrmSurveyAnswers } from '@duncit/utils';
+import { crmSurveyAnswerInput, DEFAULT_DIAL_CODE, type CrmSurveyAnswers } from '@duncit/utils';
 import type { ActiveSurvey, MeetingKind } from './operations';
 
 /**
@@ -26,6 +26,18 @@ export interface ContactDetails {
   age_confirmed: boolean;
   accepted_policy_ids: string[];
 }
+
+/** The Details form before anything is typed: the default country code, no account, nothing accepted. */
+export const EMPTY_DETAILS: ContactDetails = {
+  name: '',
+  email: '',
+  phone_extension: DEFAULT_DIAL_CODE,
+  phone_number: '',
+  notes: '',
+  create_account: false,
+  age_confirmed: false,
+  accepted_policy_ids: [],
+};
 
 export interface FlowState {
   scope: CategoryScope;

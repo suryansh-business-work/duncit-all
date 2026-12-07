@@ -2,9 +2,9 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CategoryStep, sortCategories } from '../CategoryStep';
-import { EMPTY_SCOPE } from '../flow';
-import { CATS, copy, mockApi, ok, refused, SUBS, SUPERS, URL } from './fixtures';
+import { CategoryStep } from '../CategoryStep';
+import { EMPTY_SCOPE } from '@duncit/earn-meeting';
+import { CATS, copy, mockApi, ok, refused, SUBS, SUPERS, URL } from '@duncit/earn-meeting/testing';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -21,18 +21,6 @@ const renderStep = (submitting = false) => {
   render(<CategoryStep graphqlUrl={URL} copy={copy} initial={EMPTY_SCOPE} submitting={submitting} onContinue={onContinue} />);
   return { onContinue, user: userEvent.setup() };
 };
-
-describe('sortCategories', () => {
-  it("hides retired options and orders by the admin's sort, then by name", () => {
-    expect(sortCategories([...SUPERS, { id: 's3', name: 'Books', sort_order: 1 }, { id: 's4', name: 'Zines', sort_order: null }, { id: 's5', name: 'Yarn' }]).map((c) => c.name)).toEqual([
-      'Yarn',
-      'Zines',
-      'Arts',
-      'Books',
-      'Sports',
-    ]);
-  });
-});
 
 describe('CategoryStep', () => {
   it('walks super, category and sub, asking for each level that has options', async () => {

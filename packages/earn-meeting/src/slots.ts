@@ -31,6 +31,14 @@ export function groupSlotsByDay(slots: readonly MeetingSlot[], locale?: string):
   return [...days.values()];
 }
 
+/** Whether the picked start time is one of the slots still free (a taken or unknown one is not). */
+export const isSlotFree = (days: readonly SlotDay[], startAt: string): boolean =>
+  days.some((day) => day.slots.some((slot) => slot.start_at === startAt && slot.available));
+
+/** The day to show first: the one the visitor chose, else the first with a free time, else none. */
+export const visibleDay = (days: readonly SlotDay[], chosenKey: string | null): SlotDay | null =>
+  days.find((day) => day.key === chosenKey) ?? days.find((day) => day.open) ?? null;
+
 /** The slot's full date and time, for the confirmation. */
 export const describeSlot = (startAt: string, locale?: string): string =>
   new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeStyle: 'short' }).format(new Date(startAt));

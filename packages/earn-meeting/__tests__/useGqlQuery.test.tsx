@@ -2,8 +2,8 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { vi } from 'vitest';
-import { useGqlQuery } from '../useGqlQuery';
-import { deferred, mockApi, ok, refused, URL } from './fixtures';
+import { useGqlQuery } from '../src/react/useGqlQuery';
+import { deferred, mockApi, ok, refused, URL } from '../src/testing';
 
 const QUERY = 'query EarnRoleCategories($level: CategoryLevel!) { categories { id } }';
 

@@ -1,16 +1,8 @@
 import { useId, useState } from 'react';
-import type { BookingCopy } from './copy';
-import { EMPTY_SCOPE, type CategoryScope } from './flow';
+import { type BookingCopy, type CategoryScope, missingScope, pickScope, sortCategories, CATEGORIES, type CategoryLevel, type CategoryOption } from '@duncit/earn-meeting';
 import { LoadState } from './LoadState';
-import { CATEGORIES, type CategoryLevel, type CategoryOption } from './operations';
 import { ERROR, FIELD, LABEL, PRIMARY_BUTTON } from './ui';
-import { useGqlQuery } from './useGqlQuery';
-
-/** Active options for display: the admin's sort order, then by name — the order the apps' picker shows. */
-export const sortCategories = (options: readonly CategoryOption[]): CategoryOption[] =>
-  options
-    .filter((option) => option.is_active !== false)
-    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.name.localeCompare(b.name));
+import { useGqlQuery } from '@duncit/earn-meeting/react';
 
 function useLevel(url: string, level: CategoryLevel, parentId: string, copy: BookingCopy) {
   const enabled = level === 'SUPER' || !!parentId;
@@ -40,20 +32,11 @@ export function CategoryStep({ graphqlUrl, copy, initial, submitting, onContinue
 
   const pick = (level: keyof CategoryScope, id: string) => {
     setError(null);
-    if (level === 'super_category_id') setScope({ ...EMPTY_SCOPE, super_category_id: id });
-    else if (level === 'category_id') setScope((s) => ({ ...s, category_id: id, sub_category_id: '' }));
-    else setScope((s) => ({ ...s, sub_category_id: id }));
-  };
-
-  const firstMissing = (): string | null => {
-    if (!scope.super_category_id) return copy.pickSuper;
-    if (cats.options.length > 0 && !scope.category_id) return copy.pickCategory;
-    if (subs.options.length > 0 && !scope.sub_category_id) return copy.pickSub;
-    return null;
+    setScope((s) => pickScope(s, level, id));
   };
 
   const submit = () => {
-    const missing = firstMissing();
+    const missing = missingScope(scope, cats.options.length, subs.options.length, copy);
     if (missing) setError(missing);
     else onContinue(scope);
   };
@@ -82,7 +65,9 @@ export function CategoryStep({ graphqlUrl, copy, initial, submitting, onContinue
 
   const failed = supers.error ?? cats.error ?? subs.error;
   const loading = supers.loading || cats.loading || subs.loading;
-  const reload = () => [supers, cats, subs].forEach((level) => level.reload());
+  const reload = () => {
+    for (const level of [supers, cats, subs]) level.reload();
+  };
 
   return (
     <div className="grid gap-5">

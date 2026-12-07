@@ -33,6 +33,8 @@ exports:
   - 'consent-banner'
   - 'cms-block'
   - 'cms-design'
+  - 'OnboardingMeeting.astro'
+  - 'onboarding-meeting'
   - 'CareersApply.astro'
   - 'ApplyButton.astro'
   - 'widgets/careers-apply'
@@ -403,6 +405,41 @@ on screen, jumps to the section, and stays closed for the visit once dismissed
 (`sessionStorage`). Copy: `website.brand.earnShowcase.floating` / `floatingClose`, or the
 portal's `floating_label`. Don't put a transform on the section itself — it would trap the
 fixed pill.
+
+### `OnboardingMeeting.astro` and `onboarding-meeting`
+
+"Set an onboarding meeting with us": one card per role (Venue, Host, Club Admin, Brand,
+Freelancer), each opening that role's Earn with Duncit page at its booking section
+(`/venue/#book`, `/host/#book`, `/club-admin/#book`, `/ecomm/#book`, `/freelancer/#book`).
+On every site's home page, including earnwith's own (relative links there) and the
+e-commerce store (React, which reuses the same link builder).
+
+```astro
+---
+import OnboardingMeeting from '@duncit/brand/OnboardingMeeting.astro';
+---
+
+<OnboardingMeeting earnwithUrl={urlConfigs.earnwithUrl} t={t} />
+<!-- On earnwith.duncit.com itself: relative links -->
+<OnboardingMeeting t={t} />
+```
+
+| Prop | Type | Meaning |
+| --- | --- | --- |
+| `earnwithUrl` | `string` | earnwith for this environment, from the site's URL config. Omit on Earn with Duncit for relative links. |
+| `t` | `SiteTranslate` | The site's build-time translator (`onboardingMeeting.*`, its own small bundle so the store can ship it). |
+| `id` / `class` | `string` | Anchor id (default `onboarding-meeting`) and extra classes for the section. |
+
+Solid colourways only (no gradients), from the tokens every site declares (`surface`, `ink`,
+`ink-soft`, `cream`, `line`, `primary`, `font-head`), so it follows each palette and dark
+theme. Each card is one link with a hard offset shadow that lifts on hover and focus; reduced
+motion keeps it still.
+
+Framework-free helpers (`onboarding-meeting.ts`): `onboardingBookingHref(slug, earnwithUrl?)`
+always keeps the slash before `#book` (the slash-less form redirects and loses the host) and
+strips a trailing slash on the base; `onboardingMeetingRoles(t, earnwithUrl?)` answers the five
+roles in order with their Font Awesome glyph, copy and link; `onboardingMeetingCopy(t)` the
+section's words.
 
 ### Website campaigns and occasions (`SiteExperience.astro`)
 

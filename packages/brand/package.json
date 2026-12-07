@@ -16,6 +16,8 @@
     "./app-screenshots": "./src/app-screenshots.ts",
     "./EarnShowcase.astro": "./src/EarnShowcase.astro",
     "./earn-section": "./src/earn-section.ts",
+    "./OnboardingMeeting.astro": "./src/OnboardingMeeting.astro",
+    "./onboarding-meeting": "./src/onboarding-meeting.ts",
     "./ThemeToggle.astro": "./src/ThemeToggle.astro",
     "./ScrollReveal.astro": "./src/ScrollReveal.astro",
     "./reveal": "./src/reveal.ts",

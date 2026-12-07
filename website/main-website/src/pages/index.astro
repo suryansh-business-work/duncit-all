@@ -10,6 +10,7 @@ import ActivityMarquee from '../components/home/ActivityMarquee.astro';
 import RealVibes from '../components/home/RealVibes.astro';
 import FlowStrip from '../components/home/FlowStrip.astro';
 import EarnShowcase from '@duncit/brand/EarnShowcase.astro';
+import OnboardingMeeting from '@duncit/brand/OnboardingMeeting.astro';
 import ReelSlider from '@duncit/brand/ReelSlider.astro';
 import PodRail from '@duncit/brand/PodRail.astro';
 import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
@@ -38,6 +39,9 @@ const { t } = await getTranslator();
       <!-- Website portal > Earn with Duncit. Renders here (AFTER_REELS); the
            portal can move it into a slot below. -->
       <EarnShowcase href={urlConfigs.earnwithUrl} graphqlUrl={urlConfigs.graphqlUrl} site="MAIN" t={t} />
+
+      <!-- Set an onboarding meeting: one card per role, each opening its Earn with Duncit booking. -->
+      <OnboardingMeeting earnwithUrl={urlConfigs.earnwithUrl} t={t} class="mt-3 overflow-hidden rounded-panel" />
 
       <DownloadApps />
       <div data-earn-slot="AFTER_DOWNLOAD"></div>

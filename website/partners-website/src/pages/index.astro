@@ -9,6 +9,7 @@ import PartnerSteps from '../components/home/PartnerSteps.astro';
 import ReelSlider from '@duncit/brand/ReelSlider.astro';
 import PodRail from '@duncit/brand/PodRail.astro';
 import EarnShowcase from '@duncit/brand/EarnShowcase.astro';
+import OnboardingMeeting from '@duncit/brand/OnboardingMeeting.astro';
 import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 import { urlConfigs } from '../config/url-configs';
 import { getSiteTranslator } from '@duncit/brand/site-i18n';
@@ -29,6 +30,8 @@ const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
            then the Earn section the Website portal can move into a slot below. -->
       <ReelSlider graphqlUrl={urlConfigs.graphqlUrl} site="PARTNERS" t={t} />
       <EarnShowcase href={urlConfigs.earnwithUrl} graphqlUrl={urlConfigs.graphqlUrl} site="PARTNERS" t={t} class="rounded-3xl mt-3" />
+      <!-- Set an onboarding meeting: one card per role, each opening its Earn with Duncit booking. -->
+      <OnboardingMeeting earnwithUrl={urlConfigs.earnwithUrl} t={t} class="rounded-3xl mt-3" />
 
       <ExperienceSlot name="INLINE_PRIMARY" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />
       <PartnerPaths />

@@ -14,6 +14,13 @@ import ClubAdminsPage from './pages/club-admins-page/ClubAdminsPage';
 import SurveyBuilderPage from './pages/surveys/SurveyBuilderPage';
 import SurveysHubPage from './pages/surveys/SurveysHubPage';
 import SurveysListPage from './pages/surveys/SurveysListPage';
+import ExternalSurveysPage from './pages/external-surveys/list/ExternalSurveysPage';
+import ExternalSurveyBuilderPage from './pages/external-surveys/builder/ExternalSurveyBuilderPage';
+import ExternalSurveyResponsesPage from './pages/external-surveys/responses/ExternalSurveyResponsesPage';
+import ExternalSurveyInsightsPage from './pages/external-surveys/insights/ExternalSurveyInsightsPage';
+import SurveyDashboardPage from './pages/external-surveys/dashboard/SurveyDashboardPage';
+import SurveyLogsPage from './pages/external-surveys/logs/SurveyLogsPage';
+import SurveySlackAlertsPage from './pages/external-surveys/slack/SurveySlackAlertsPage';
 import MeetingCalendarPage from './pages/meetings/MeetingCalendarPage';
 import MeetingSchedulePage from './pages/meetings/MeetingSchedulePage';
 import MeetingAvailabilityPage from './pages/meetings/MeetingAvailabilityPage';
@@ -63,6 +70,15 @@ export default function App() {
       <Route path="/surveys/kind/:kind" element={authed(<SurveysListPage />)} />
       <Route path="/surveys/new" element={authed(<SurveyBuilderPage />)} />
       <Route path="/surveys/:id/edit" element={authed(<SurveyBuilderPage />)} />
+      <Route path="/surveys/dashboard" element={authed(<SurveyDashboardPage />)} />
+      <Route path="/surveys/external" element={authed(<ExternalSurveysPage />)} />
+      <Route path="/surveys/external/new" element={authed(<ExternalSurveyBuilderPage />)} />
+      <Route path="/surveys/external/:id/edit" element={authed(<ExternalSurveyBuilderPage />)} />
+      <Route path="/surveys/external/:id/responses" element={authed(<ExternalSurveyResponsesPage />)} />
+      <Route path="/surveys/external/:id/insights" element={authed(<ExternalSurveyInsightsPage />)} />
+      <Route path="/surveys/logs" element={<Navigate to="/surveys/logs/external" replace />} />
+      <Route path="/surveys/logs/:channel" element={authed(<SurveyLogsPage />)} />
+      <Route path="/surveys/slack-alerts" element={authed(<SurveySlackAlertsPage />)} />
       <Route path="/meetings/calendar" element={authed(<MeetingCalendarPage />)} />
       <Route path="/meetings/availability" element={authed(<MeetingAvailabilityPage />)} />
       <Route path="/meetings/:kind" element={authed(<MeetingSchedulePage />)} />

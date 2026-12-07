@@ -48,6 +48,16 @@ export const EXCLUDED_COLLECTIONS: readonly string[] = [
   'waconnections',
   // CRM provider credentials and webhook secrets.
   'commsproviders',
+  // Tokens and keys sealed with production's SOCIAL_TOKEN_KEY: staging's own key
+  // cannot open them, and each is a login to a real production account (social
+  // networks, AiSensy, Google Drive, Gmail). OpenWA settings hold the gateway's
+  // webhook secret and who may use the gateway, both this stack's own.
+  'socialaccounts',
+  'socialpendingconnects',
+  'aisensy_accounts',
+  'google_drive_accounts',
+  'intel_gmail_accounts',
+  'openwasettings',
 
   // App Web Simulator. Accounts are sealed sign-in details; sessions, recordings
   // and their files belong to the stack whose browsers and disk made them.

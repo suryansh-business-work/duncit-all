@@ -55,8 +55,10 @@ async function proveEmail(email = 'asha@example.com', name = 'Asha Rao') {
 }
 
 async function freeSlotStarts(kind = 'CLUB_ADMIN') {
-  const [first] = await onboardingEngine.dates(kind);
-  const day = present(first, 'a free day');
+  // A reschedule needs a second free slot on the same day: late in the day the
+  // first listed date can be down to one, so take the first day with two.
+  const dates = await onboardingEngine.dates(kind);
+  const day = present(dates.find((row) => row.available_slots >= 2), 'a day with two free slots');
   return (await onboardingEngine.slots(kind, day.date)).map((slot) => slot.start_at);
 }
 

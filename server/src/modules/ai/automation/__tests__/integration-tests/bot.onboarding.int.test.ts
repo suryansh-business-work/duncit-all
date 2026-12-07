@@ -203,8 +203,10 @@ describe('a whole WhatsApp application', () => {
     expect(fresh.state()).toMatchObject({ has_meeting: 'yes', status: 'REQUESTED', kind: 'CLUB_ADMIN' });
     expect(await conversation('919000000000').step('status')).toMatchObject({ handle: 'none' });
 
-    const day = (await onboardingEngine.dates('CLUB_ADMIN'))[0].date;
-    const slots = await onboardingEngine.slots('CLUB_ADMIN', day);
+    // Late in the day the first listed date can be down to one slot: take a day with two.
+    const day = (await onboardingEngine.dates('CLUB_ADMIN')).find((row) => row.available_slots >= 2)?.date;
+    expect(day).toBeDefined();
+    const slots = await onboardingEngine.slots('CLUB_ADMIN', String(day));
     fresh.set({ requested_at: slots[1].start_at, reason: 'My office meeting moved' });
     expect(await fresh.step('reschedule')).toMatchObject({ handle: 'ok', detail: expect.stringMatching(/^Moved to /) });
     // A reason already given is refused, so the cancel reads its own reason from the reply.

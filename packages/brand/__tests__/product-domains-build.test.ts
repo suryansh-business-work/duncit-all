@@ -101,7 +101,10 @@ describe('productDomainsPlugin', () => {
     const result = await plugin.config({ root: dir }, { mode: 'production', command: 'build' });
 
     expect(built(result)).toEqual({});
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('http://127.0.0.1:9/graphql'));
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('[product-domains]'),
+      expect.objectContaining({ graphqlUrl: 'http://127.0.0.1:9/graphql', error: expect.stringContaining('ECONNREFUSED') }),
+    );
     vi.unstubAllGlobals();
   });
 });

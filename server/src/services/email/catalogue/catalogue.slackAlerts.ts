@@ -9,6 +9,7 @@ export const SLACK_ALERT_FALLBACK: Record<string, string> = {
   'email.slackAlert.open': 'Open in {portal}',
   'email.slackAlert.portal.SUPPORT': 'Support Portal',
   'email.slackAlert.portal.FINANCE': 'Finance Portal',
+  'email.slackAlert.portal.ONBOARDING': 'Onboarding Portal',
   'email.slackAlert.testReference': 'TEST',
   'email.slackAlert.testSummary':
     'This is a test post from Duncit. Real alerts for this event will land in this channel with the full details and a link.',
@@ -32,6 +33,8 @@ export const SLACK_ALERT_FALLBACK: Record<string, string> = {
   'email.slackAlert.event.FINANCE_BOOKING_FAILED': 'Payment captured but booking failed',
   'email.slackAlert.event.FINANCE_BACKOUT_REFUND_DUE': 'Backout refund due',
   'email.slackAlert.event.FINANCE_EXPENSE_CLAIM': 'Expense claim submitted',
+  'email.slackAlert.event.ONBOARDING_EXTERNAL_SURVEY_RESPONSE': 'External survey answered',
+  'email.slackAlert.event.ONBOARDING_INTERNAL_SURVEY_RESPONSE': 'Internal survey answered',
 
   'email.slackAlert.field.user': 'Member',
   'email.slackAlert.field.phone': 'Phone',
@@ -61,4 +64,11 @@ export const SLACK_ALERT_FALLBACK: Record<string, string> = {
   'email.slackAlert.field.paymentId': 'Payment',
   'email.slackAlert.field.ticket': 'Ticket',
   'email.slackAlert.field.employee': 'Employee',
+  'email.slackAlert.field.survey': 'Survey',
+  'email.slackAlert.field.audience': 'For',
+  'email.slackAlert.field.mode': 'Mode',
+  'email.slackAlert.field.verified': 'Email verified',
+  'email.slackAlert.field.matched': 'Matched to',
+  'email.slackAlert.field.answers': 'Answers',
+  'email.slackAlert.field.duration': 'Time taken',
 };

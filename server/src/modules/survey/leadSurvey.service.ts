@@ -7,6 +7,7 @@ import { CategoryModel } from '@modules/pods/category/category.model';
 import { surveyService } from './survey.service';
 import { SurveyModel, SurveyResponseModel, type SurveyKind } from './survey.model';
 import { LeadSurveyEntryModel, type LeadSurveyEntity } from './leadSurveyEntry.model';
+import { onLeadSurveyFilled, onLeadSurveyLinkGenerated } from './external/internalSurveyHooks';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import type { CacheCarrier } from '@utils/request-cache';
 import { matchedUserForLead } from '@modules/crm/leadUserMatch/leadUserMatch';
@@ -138,6 +139,7 @@ export const leadSurveyService = {
       source: 'MANUAL', generated_by: by ?? null, answers: cleanAnswers(answers),
       filled: true, submitted_at: new Date(), submitted_by: by ?? null,
     });
+    onLeadSurveyFilled(e.toObject(), 'CRM_MANUAL', by ?? null);
     return pubEntry(e.toObject());
   },
 
@@ -150,6 +152,7 @@ export const leadSurveyService = {
       entity, lead_id: new Types.ObjectId(leadId), survey_id: new Types.ObjectId(surveyId),
       source: 'LINK', token: crypto.randomUUID(), generated_by: by ?? null, filled: false,
     });
+    onLeadSurveyLinkGenerated(e.toObject(), by ?? null);
     return pubEntry(e.toObject());
   },
 
@@ -182,6 +185,7 @@ export const leadSurveyService = {
       { new: true }
     );
     if (!entry) throw new GraphQLError('This survey link is invalid or has been revoked', { extensions: { code: 'NOT_FOUND' } });
+    onLeadSurveyFilled(entry.toObject(), 'CRM_LINK', null);
     return true;
   },
 

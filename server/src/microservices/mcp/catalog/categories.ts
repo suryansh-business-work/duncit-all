@@ -44,7 +44,7 @@ export const MCP_CATEGORIES = [
   { key: 'support', label: 'Support', description: 'FAQs, tickets and support chats.' },
   { key: 'moderation', label: 'Moderation', description: 'Content moderation and user reports.' },
   { key: 'crm', label: 'CRM', description: 'Leads, communication logs, call prompts, email verification, reminders, surveys and WhatsApp leads.' },
-  { key: 'onboarding', label: 'Onboarding', description: 'Onboarding meetings, intros, lead surveys and the onboarding team questions and answers.' },
+  { key: 'onboarding', label: 'Onboarding', description: 'Onboarding meetings, intros, lead surveys, external (duncit.com) surveys with their responses, dashboard and logs, and the onboarding team questions and answers.' },
   { key: 'communications', label: 'Communications', description: 'Email templates and logs, mail automation, WhatsApp templates and campaigns, SMS, Slack, and CRM calls: every call with its carrier (Twilio or Vobiz), cost and recording, the AI agent latency, each call timeline, and the Vobiz balance and call records.' },
   { key: 'marketing', label: 'Marketing', description: 'Marketing, short links, social publishing, Reel Studio, Google Drive (connected accounts, My Drive, Shared with me, Shared Drives, search, folder trees, stats, duplicates, upload, rename, move, copy, share, trash, download, diagnostics and import into the Media Library) and Instagram lead search and outreach.' },
   { key: 'analytics', label: 'Analytics', description: 'Product and entity analytics, App Insights (Google Play and App Store statistics), analytics mails, alerts and Google Analytics.' },
@@ -348,6 +348,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   onboardingIntroTypeDefs: 'onboarding',
   onboardingQuestionTypeDefs: 'onboarding',
   leadSurveyTypeDefs: 'onboarding',
+  externalSurveyTypeDefs: 'onboarding',
 
   emailFragmentTypeDefs: 'communications',
   emailLogTypeDefs: 'communications',

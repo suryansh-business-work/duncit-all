@@ -9,8 +9,8 @@
  * Titles and the button label are copy (`email.slackAlert.*`), never typed here;
  * `samplePath` is where a test post's button lands.
  */
-export type SlackAlertPortal = 'SUPPORT' | 'FINANCE';
-export const SLACK_ALERT_PORTALS: readonly SlackAlertPortal[] = ['SUPPORT', 'FINANCE'];
+export type SlackAlertPortal = 'SUPPORT' | 'FINANCE' | 'ONBOARDING';
+export const SLACK_ALERT_PORTALS: readonly SlackAlertPortal[] = ['SUPPORT', 'FINANCE', 'ONBOARDING'];
 
 interface SlackAlertEventDef {
   portal: SlackAlertPortal;
@@ -21,6 +21,7 @@ interface SlackAlertEventDef {
 
 const support = (emoji: string, samplePath: string): SlackAlertEventDef => ({ portal: 'SUPPORT', emoji, samplePath });
 const finance = (emoji: string, samplePath: string): SlackAlertEventDef => ({ portal: 'FINANCE', emoji, samplePath });
+const onboarding = (emoji: string, samplePath: string): SlackAlertEventDef => ({ portal: 'ONBOARDING', emoji, samplePath });
 
 export const SLACK_ALERT_EVENTS = {
   SUPPORT_SOS: support(':rotating_light:', '/sos'),
@@ -43,6 +44,11 @@ export const SLACK_ALERT_EVENTS = {
   FINANCE_BOOKING_FAILED: finance(':credit_card:', '/failed-payments'),
   FINANCE_BACKOUT_REFUND_DUE: finance(':repeat:', '/backout-refunds'),
   FINANCE_EXPENSE_CLAIM: finance(':page_facing_up:', '/employee-expenses'),
+
+  // Onboarding's two survey channels: a duncit.com survey answered, and an
+  // onboarding survey answered in the apps or from a CRM lead.
+  ONBOARDING_EXTERNAL_SURVEY_RESPONSE: onboarding(':clipboard:', '/surveys/logs/external'),
+  ONBOARDING_INTERNAL_SURVEY_RESPONSE: onboarding(':memo:', '/surveys/logs/internal'),
 } as const satisfies Record<string, SlackAlertEventDef>;
 
 export type SlackAlertEventKey = keyof typeof SLACK_ALERT_EVENTS;

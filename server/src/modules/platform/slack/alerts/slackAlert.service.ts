@@ -217,10 +217,11 @@ export const slackAlertService = {
       rows.find((r) => r._id.portal === portal && r._id.status === status)?.count ?? 0;
     return {
       total: rows.reduce((sum, r) => sum + r.count, 0),
-      sent: count('SUPPORT', 'SENT') + count('FINANCE', 'SENT'),
-      failed: count('SUPPORT', 'FAILED') + count('FINANCE', 'FAILED'),
+      sent: rows.filter((r) => r._id.status === 'SENT').reduce((sum, r) => sum + r.count, 0),
+      failed: rows.filter((r) => r._id.status === 'FAILED').reduce((sum, r) => sum + r.count, 0),
       support: count('SUPPORT', 'SENT') + count('SUPPORT', 'FAILED'),
       finance: count('FINANCE', 'SENT') + count('FINANCE', 'FAILED'),
+      onboarding: count('ONBOARDING', 'SENT') + count('ONBOARDING', 'FAILED'),
     };
   },
 };

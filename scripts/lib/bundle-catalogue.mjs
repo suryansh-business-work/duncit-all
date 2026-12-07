@@ -153,6 +153,7 @@ const EMAIL_SPREAD_FILES = {
   COMMISSION_OFFER_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.commissionOffers.ts",
   AI_LIMIT_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.aiLimits.ts",
   SLACK_ALERT_FALLBACK: "server/src/services/email/catalogue/catalogue.slackAlerts.ts",
+  SURVEY_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.surveys.ts",
 };
 
 /** Turns a backslash escape into the character it stands for. */

@@ -52,6 +52,9 @@ export const OTP_PURPOSES = [
   // proves their mailbox. Its own purpose so the proof can only book a meeting,
   // never sign anybody in or register Venue Kit interest.
   'EARN_MEETING_EMAIL',
+  // A respondent proving their email at the end of an AUTH external survey on
+  // duncit.com. Its own purpose so the proof only verifies a survey response.
+  'EXTERNAL_SURVEY_EMAIL',
   // Proving the number ALREADY on an account (Verification page), over SMS and
   // over WhatsApp. Not PHONE_CHANGE / WHATSAPP_CHANGE: those store a new
   // number, and a code minted to confirm one must never move it.

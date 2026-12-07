@@ -46,6 +46,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:userProductOrdersTable',
       'QUERY:userRefundsTable',
       'QUERY:userSurveyResponses',
+      'QUERY:userExternalSurveyResponses',
       'QUERY:userWhatsappMessageLogs',
       'MUTATION:aiFillLocationAreas',
       'MUTATION:createLiveDashboardLink',
@@ -200,6 +201,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:requestMoreAiUsage',
       // A lead's Verification tab: the matched account's verifications, masked (portal and CRM app).
       'QUERY:crmLeadVerifications',
+      // A lead's External Surveys tab: verified duncit.com survey answers matched by the lead's emails (portal and CRM app).
+      'QUERY:crmLeadExternalSurveys',
       // The AI Call dialog's model picker: the models Tech switched on.
       'QUERY:openAiModelOptions',
       // The CRM app's Nearby leads cities and lead images (the portal's pickers live in shared packages).

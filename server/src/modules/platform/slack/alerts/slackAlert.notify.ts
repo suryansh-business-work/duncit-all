@@ -4,7 +4,7 @@ import { consoleUrl } from '@modules/platform/portalMode/portalMode.links';
 import { reportCopy } from '@modules/platform/analytics/mail/analyticsMail.copy';
 import { isSlackConfigured, postMessage } from '../slack.gateway';
 import { messagePermalink } from '../slack.admin.gateway';
-import { SLACK_ALERT_EVENTS, type SlackAlertEventKey } from './slackAlert.events';
+import { SLACK_ALERT_EVENTS, type SlackAlertEventKey, type SlackAlertPortal } from './slackAlert.events';
 import { buildSlackAlertMessage, type SlackAlertField } from './slackAlert.message';
 import { SlackAlertLogModel, SlackAlertRouteModel } from './slackAlert.model';
 
@@ -38,9 +38,12 @@ export interface SlackAlertOutcome {
 
 const SUMMARY_LOG_MAX = 500;
 
+/** The PORTAL_REGISTRY key of each console a post links into. */
+const CONSOLE_KEY: Readonly<Record<SlackAlertPortal, string>> = { SUPPORT: 'support', FINANCE: 'finance', ONBOARDING: 'onboarding' };
+
 /** The full portal URL a post links to. Exported for the tests and the logs page. */
 export function alertLink(notice: Pick<SlackAlertNotice, 'event' | 'path' | 'query'>): string {
-  const portal = SLACK_ALERT_EVENTS[notice.event].portal === 'FINANCE' ? 'finance' : 'support';
+  const portal = CONSOLE_KEY[SLACK_ALERT_EVENTS[notice.event].portal];
   const base = consoleUrl(portal, notice.path);
   // Both consoles are in PORTAL_REGISTRY; an unregistered one gets the bare path rather than a guessed host.
   if (!base) return notice.path;

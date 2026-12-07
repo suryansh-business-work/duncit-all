@@ -16,10 +16,12 @@ const COMMS = ['SUPER_ADMIN', 'COMMUNICATIONS_MANAGER'];
 const READ: Record<SlackAlertPortal, readonly string[]> = {
   SUPPORT: [...COMMS, 'SUPPORT_MANAGER', 'SUPPORT_USER'],
   FINANCE: [...COMMS, 'FINANCE_MANAGER', FINANCE_READER],
+  ONBOARDING: [...COMMS, 'ONBOARDING_MANAGER'],
 };
 const WRITE: Record<SlackAlertPortal, readonly string[]> = {
   SUPPORT: [...COMMS, 'SUPPORT_MANAGER', 'SUPPORT_USER'],
   FINANCE: [...COMMS, 'FINANCE_MANAGER'],
+  ONBOARDING: [...COMMS, 'ONBOARDING_MANAGER'],
 };
 
 export const slackAlertResolvers = {

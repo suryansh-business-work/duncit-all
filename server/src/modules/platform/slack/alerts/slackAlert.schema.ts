@@ -5,6 +5,7 @@ export const slackAlertTypeDefs = gql`
   enum SlackAlertPortal {
     SUPPORT
     FINANCE
+    ONBOARDING
   }
 
   """
@@ -12,7 +13,8 @@ export const slackAlertTypeDefs = gql`
   requests, tickets, Chat with Us, FAQ submissions and reported problems.
   Finance: withdrawals, failed payouts and transfers, reversed payouts, payment
   releases, payroll, stuck or refused refunds, payment claims, failed bookings,
-  backout refunds and expense claims.
+  backout refunds and expense claims. Onboarding: external (duncit.com) and
+  internal (apps and CRM leads) survey responses.
   """
   enum SlackAlertEvent {
     SUPPORT_SOS
@@ -34,6 +36,8 @@ export const slackAlertTypeDefs = gql`
     FINANCE_BOOKING_FAILED
     FINANCE_BACKOUT_REFUND_DUE
     FINANCE_EXPENSE_CLAIM
+    ONBOARDING_EXTERNAL_SURVEY_RESPONSE
+    ONBOARDING_INTERNAL_SURVEY_RESPONSE
   }
 
   enum SlackAlertStatus {
@@ -101,6 +105,7 @@ export const slackAlertTypeDefs = gql`
     failed: Int!
     support: Int!
     finance: Int!
+    onboarding: Int!
   }
 
   extend type Query {

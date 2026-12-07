@@ -50,6 +50,15 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // it books with the onboarding_* meeting tools.
   ['bookEarnMeeting', 'sent by a visitor who books a meeting on the Earn with Duncit website'],
   ['earnMeetingContactCheck', 'asked by the Earn with Duncit website as a visitor types; staff read a person’s meetings with the onboarding_* tools'],
+  // A duncit.com survey visitor's own steps, held by the response's secret token;
+  // staff read surveys, responses and insights with the onboarding_* survey tools.
+  ['publicExternalSurvey', 'read by the duncit.com survey page; agents read externalSurvey'],
+  ['recordExternalSurveyView', 'counted by the duncit.com survey page as a visitor opens it'],
+  ['startExternalSurvey', 'sent by a visitor who starts a survey on duncit.com'],
+  ['saveExternalSurveyProgress', 'sent by a visitor’s browser as they answer a survey on duncit.com'],
+  ['submitExternalSurvey', 'sent by a visitor who finishes a survey on duncit.com'],
+  ['resendExternalSurveyCode', 'asked by a survey visitor for a new code to their own mailbox'],
+  ['verifyExternalSurveyEmail', 'spends the code the survey visitor’s own mailbox received'],
   ['campaignRecipientsCsv', 'returns everybody of a campaign with their addresses at once — a console download'],
   ['rotateWhisperKey', 'replaces a credential: only a person does that, in Speech Intelligence › Settings'],
   // A partner's Onboarding API key is shown once to the person who mints it; it must never land in an AI's context.

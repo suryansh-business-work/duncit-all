@@ -14,6 +14,7 @@ import {
   sendPasswordResetOtpEmail,
   sendVenueKitOtpEmail,
   sendEarnMeetingOtpEmail,
+  sendSurveyOtpEmail,
 } from '@services/email/email.service';
 import {
   msg91Identifier,
@@ -182,6 +183,7 @@ const EMAIL_SENDERS: Partial<Record<OtpPurpose, typeof sendPasswordResetOtpEmail
   ENV_ACCESS: sendEnvAccessOtpEmail,
   VENUE_KIT_EMAIL: sendVenueKitOtpEmail,
   EARN_MEETING_EMAIL: sendEarnMeetingOtpEmail,
+  EXTERNAL_SURVEY_EMAIL: sendSurveyOtpEmail,
 };
 
 /**

@@ -2,6 +2,8 @@ import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import type { ProductDomains } from '@duncit/utils';
+
 import { SSR_END, SSR_START, SSR_STATE_GLOBAL, serializeState, type StoreSsrModule, type StoreSsrOutput } from '../src/app/ssr-contract';
 import { GRAPHQL_URL } from './config';
 
@@ -29,14 +31,14 @@ function loadSsr(): Promise<StoreSsrModule | null> {
   return ssrModule;
 }
 
-/** The page rendered on the server, or null (no bundle, an error, too slow) to serve the shell. */
-export async function renderStorePage(url: string): Promise<StoreSsrOutput | null> {
+/** The page rendered on the server with these product domains, or null (no bundle, an error, too slow) to serve the shell. */
+export async function renderStorePage(url: string, domains: ProductDomains): Promise<StoreSsrOutput | null> {
   const ssr = await loadSsr();
   if (!ssr) return null;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), SSR_TIMEOUT_MS);
   try {
-    return await ssr.render({ url, graphqlUrl: GRAPHQL_URL, signal: controller.signal });
+    return await ssr.render({ url, graphqlUrl: GRAPHQL_URL, domains, signal: controller.signal });
   } catch (error) {
     logError(url, error);
     return null;

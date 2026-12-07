@@ -26,6 +26,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
 });
 
 describe('the environment the site talks to', () => {
@@ -58,16 +59,33 @@ describe('the environment the site talks to', () => {
     expect(siteUrls.portalUrl).toBe('http://localhost:2006');
   });
 
-  it('lets an explicit env var win over both defaults', async () => {
-    vi.stubEnv('DEV', true);
-    vi.stubEnv('PUBLIC_ADS_PORTAL_URL', 'https://staging.ads-portal.duncit.com');
+  it('lets an explicit PUBLIC_GRAPHQL_URL win, and falls back to the staging twins for it', async () => {
+    vi.stubEnv('DEV', false);
     vi.stubEnv('PUBLIC_GRAPHQL_URL', 'https://staging.server.duncit.com/graphql');
-    vi.stubEnv('PUBLIC_MAIN_SITE_URL', 'https://staging.duncit.com');
     const { siteUrls } = await import('./site-config');
 
-    expect(siteUrls.portalUrl).toBe('https://staging.ads-portal.duncit.com');
     expect(siteUrls.graphqlUrl).toBe('https://staging.server.duncit.com/graphql');
+    expect(siteUrls.portalUrl).toBe('https://staging.ads-portal.duncit.com');
     expect(siteUrls.mainSiteUrl).toBe('https://staging.duncit.com');
+    expect(siteUrls.siteUrl).toBe('https://staging.ads.duncit.com');
+  });
+
+  it('links to the product domains the build fetched from the Tech portal', async () => {
+    vi.stubEnv('DEV', false);
+    vi.stubGlobal('__DUNCIT_PRODUCT_DOMAINS__', {
+      ads_portal_url: 'https://ads-portal.example.com',
+      main_site_url: 'https://example.com',
+      ads_site_url: 'https://ads.example.com/',
+      earnwith_url: 'https://earn.example.com',
+      mweb_url: 'https://app.example.com',
+    });
+    const { siteUrls } = await import('./site-config');
+
+    expect(siteUrls.portalUrl).toBe('https://ads-portal.example.com');
+    expect(siteUrls.mainSiteUrl).toBe('https://example.com');
+    expect(siteUrls.siteUrl).toBe('https://ads.example.com');
+    expect(siteUrls.earnwithUrl).toBe('https://earn.example.com');
+    expect(siteUrls.mwebUrl).toBe('https://app.example.com');
   });
 });
 

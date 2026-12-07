@@ -10,7 +10,12 @@ import VenueStudioBody from '../../components/venue/VenueStudioBody';
 import { urlConfigs } from '../../config/url-configs';
 
 /** A rental's pod opens on mWeb. A venue sees no guest profile link: that view is Finance's. */
-const RENTAL_LINKS: RentalDetailLinks = { mwebUrl: urlConfigs.mwebUrl };
+const RENTAL_LINKS: RentalDetailLinks = {
+  // Read when a link is built, after boot has loaded the Tech portal's product domains.
+  get mwebUrl() {
+    return urlConfigs.mwebUrl;
+  },
+};
 
 /**
  * Rented Items — what the selected venue rents out with a pod booking, its

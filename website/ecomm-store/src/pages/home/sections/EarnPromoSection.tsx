@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 
 import { StoreImage } from '../../../components/StoreImage';
-import { EARNWITH_URL } from '../../../config/env';
+import { earnwithUrl } from '../../../config/env';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { CtaPill } from './CtaPill';
@@ -47,7 +47,7 @@ export function EarnPromoSection({ section }: Readonly<SectionProps>) {
         </Typography>
         <Typography sx={{ color: 'inherit', maxWidth: 560 }}>{subtitle}</Typography>
         <Box sx={{ pt: 1 }}>
-          <CtaPill label={cta} link={item?.link || EARNWITH_URL} inverse />
+          <CtaPill label={cta} link={item?.link || earnwithUrl()} inverse />
         </Box>
       </Stack>
       {image ? (

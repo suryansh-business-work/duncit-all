@@ -2,7 +2,7 @@ import { List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui
 import PaidOutlinedIcon from '@mui/icons-material/PaidOutlined';
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 
-import { EARNWITH_URL } from '../../../config/env';
+import { earnwithUrl } from '../../../config/env';
 import { useStoreT } from '../../../i18n';
 import { NewTabHint } from '../../footer/NewTabHint';
 import { usePreferencesDrawer } from '../../preferences';
@@ -32,7 +32,7 @@ export function ExtrasSection({ onNavigate }: Readonly<{ onNavigate: () => void 
         </ListItemButton>
       </ListItem>
       <ListItem disablePadding>
-        <ListItemButton component="a" href={EARNWITH_URL} target="_blank" rel="noopener noreferrer" sx={ROW_SX} data-testid="mobile-menu-earn">
+        <ListItemButton component="a" href={earnwithUrl()} target="_blank" rel="noopener noreferrer" sx={ROW_SX} data-testid="mobile-menu-earn">
           <ListItemIcon>
             <PaidOutlinedIcon />
           </ListItemIcon>

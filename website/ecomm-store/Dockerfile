@@ -3,13 +3,7 @@ FROM node:24-alpine AS builder
 WORKDIR /repo
 
 ARG VITE_GRAPHQL_URL
-ARG VITE_MWEB_URL
-ARG VITE_SITE_URL
-ARG VITE_EARNWITH_URL
 ENV VITE_GRAPHQL_URL=${VITE_GRAPHQL_URL}
-ENV VITE_MWEB_URL=${VITE_MWEB_URL}
-ENV VITE_SITE_URL=${VITE_SITE_URL}
-ENV VITE_EARNWITH_URL=${VITE_EARNWITH_URL}
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY server/package.json ./server/
@@ -114,9 +108,7 @@ RUN pnpm --filter ecomm-store build
 FROM node:24-alpine AS runner
 WORKDIR /app
 ARG VITE_GRAPHQL_URL
-ARG VITE_SITE_URL
 ENV GRAPHQL_URL=${VITE_GRAPHQL_URL}
-ENV SITE_URL=${VITE_SITE_URL}
 ENV NODE_ENV=production
 # Non-root (S6471) — which also means no port 80; compose maps the host port
 # onto 8080 instead.

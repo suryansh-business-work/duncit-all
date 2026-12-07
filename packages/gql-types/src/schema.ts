@@ -18491,6 +18491,7 @@ export type EnvCategory =
   | 'OPENAI'
   | 'PEXELS'
   | 'PIXABAY'
+  | 'PRODUCT_DOMAINS'
   | 'RAZORPAY'
   | 'REMOTION'
   | 'SANDBOX_KYC'
@@ -50620,6 +50621,31 @@ export type PublicClientConfig = {
   truecaller_partner_name: Scalars['String']['output'];
 };
 
+/**
+ * Every Duncit website, app and console address this environment links to, no
+ * trailing slash: Tech → Environment → Product Domains, then the server's own
+ * setting, then the environment's default (staging twins on staging). mWeb,
+ * the portals, the pet store and the websites' builds read these instead of a
+ * domain baked into their bundle.
+ */
+export type PublicDomains = {
+  __typename?: 'PublicDomains';
+  admin_url: Scalars['String']['output'];
+  ads_portal_url: Scalars['String']['output'];
+  ads_site_url: Scalars['String']['output'];
+  earnwith_url: Scalars['String']['output'];
+  ecomm_url: Scalars['String']['output'];
+  finance_url: Scalars['String']['output'];
+  loyalty_url: Scalars['String']['output'];
+  main_site_url: Scalars['String']['output'];
+  marketing_url: Scalars['String']['output'];
+  mweb_url: Scalars['String']['output'];
+  partners_app_url: Scalars['String']['output'];
+  partners_site_url: Scalars['String']['output'];
+  support_url: Scalars['String']['output'];
+  tech_url: Scalars['String']['output'];
+};
+
 export type PublicFeatureFlag = {
   __typename?: 'PublicFeatureFlag';
   /** The effective state: this flag's own switch AND its group's. */
@@ -53158,6 +53184,8 @@ export type Query = {
   publicAdRateCard: AdRateCard;
   publicAppSettings: PublicAppSettings;
   publicClientConfig: PublicClientConfig;
+  /** Every product domain this environment links to. Public, no sign-in. */
+  publicDomains: PublicDomains;
   /** Public brand card for the pod product-detail brand dialog (any signed-in user). Payout, tax, contact, commission and integration details come back blank. */
   publicEcommBrand?: Maybe<EcommBrand>;
   publicFaqGroups: Array<FaqGroup>;

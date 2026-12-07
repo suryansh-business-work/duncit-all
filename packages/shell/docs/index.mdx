@@ -699,6 +699,14 @@ Two escape hatches exist so you don't have to: `wrap` (wraps the routed tree) an
 rendered next to it). `themeExtend` layers on the shared theme. `rootId` defaults to `root` and
 `mountPortal` **throws** if that node is missing, rather than silently rendering nothing.
 
+Before the first render `mountPortal` fetches two things from the portal's own `graphqlUrl` side by
+side, each capped at 3 s, so boot never waits longer than it did for one: the Google client id and
+the product domains (`fetchProductDomains` from `@duncit/utils`, the Tech portal's addresses for
+mWeb, earnwith, Admin, Finance and the rest). A portal's `urlConfigs` reads those through getters
+(`productDomain(key, fallback)`), so a link is built from the Tech portal value at render time. When
+the domains request fails, the render still happens and each getter falls back to its built-in
+dev / staging / production address — never a `VITE_*_URL`.
+
 Nunito is imported here from `@fontsource/nunito`, self-hosted — do not add a Google Fonts `<link>`
 back into a portal's `index.html`.
 

@@ -8,7 +8,7 @@ import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
 import WorkRoundedIcon from '@mui/icons-material/WorkRounded';
 import { onboardingMeetingCopy, onboardingMeetingRoles, type OnboardingRoleSlug } from '@duncit/brand/onboarding-meeting';
 
-import { EARNWITH_URL } from '../../../config/env';
+import { earnwithUrl } from '../../../config/env';
 import { visuallyHidden } from '../../../lib/a11y';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T, tintAt } from '../../../theme/tokens';
@@ -50,7 +50,7 @@ const CARD_SX = {
 export function OnboardingMeetingSection() {
   const { t } = useStoreT();
   const copy = onboardingMeetingCopy(t);
-  const roles = onboardingMeetingRoles(t, EARNWITH_URL);
+  const roles = onboardingMeetingRoles(t, earnwithUrl());
   return (
     <Box
       component="section"

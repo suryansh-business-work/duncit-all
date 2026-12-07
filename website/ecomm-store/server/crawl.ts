@@ -1,5 +1,5 @@
 import { askApi } from './api';
-import { SITE_URL } from './config';
+import { siteUrl } from './config';
 import { SEO_SITEMAP, type SitemapKind } from './documents';
 import { seoSettings } from './pages';
 
@@ -28,9 +28,9 @@ const entry = (loc: string, lastmod?: string | null): string => {
 /** Every shelf, brand, page and product the API lists, after the fixed pages. */
 async function storeEntries(): Promise<string[]> {
   const data = await askApi<{ storeSitemap: { kind: SitemapKind; slug: string; updated_at: string | null }[] }>(SEO_SITEMAP);
-  const fixed = FIXED_PATHS.map((path) => entry(`${SITE_URL}${path}`));
+  const fixed = FIXED_PATHS.map((path) => entry(`${siteUrl()}${path}`));
   const catalogue = (data?.storeSitemap ?? []).map((row) =>
-    entry(`${SITE_URL}${PREFIX[row.kind]}${encodeURIComponent(row.slug)}`, row.updated_at),
+    entry(`${siteUrl()}${PREFIX[row.kind]}${encodeURIComponent(row.slug)}`, row.updated_at),
   );
   return [...fixed, ...catalogue];
 }
@@ -49,6 +49,6 @@ export async function sitemapXml(): Promise<string> {
 
 /** /robots.txt: crawl the shop but not the private pages, and find the sitemap here. */
 export function robotsTxt(): string {
-  const sitemap = ['Sitemap:', `${SITE_URL}/sitemap.xml`].join(' ');
+  const sitemap = ['Sitemap:', `${siteUrl()}/sitemap.xml`].join(' ');
   return ['User-agent: *', 'Allow: /', 'Disallow: /account', 'Disallow: /checkout', 'Disallow: /cart', 'Disallow: /track', sitemap, ''].join('\n');
 }

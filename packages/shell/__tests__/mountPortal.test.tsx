@@ -33,6 +33,14 @@ vi.mock('@duncit/user-context', async (importOriginal) => ({
 const ioSpy = vi.hoisted(() => vi.fn(() => 'socket-instance'));
 vi.mock('socket.io-client', () => ({ io: ioSpy }));
 
+// The product domains request is the network edge; everything else in
+// @duncit/utils stays real.
+const fetchProductDomainsSpy = vi.hoisted(() => vi.fn<(url: string) => Promise<unknown>>());
+vi.mock('@duncit/utils', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/utils')>()),
+  fetchProductDomains: fetchProductDomainsSpy,
+}));
+
 import { mountPortal } from '../src/mountPortal';
 import { getGoogleClientId, setGoogleClientId } from '../src/lib/google-client-id';
 import type { MountPortalOptions } from '../src/types';
@@ -83,6 +91,8 @@ describe('mountPortal', () => {
     logs.installBrowserErrorCapture.mockClear();
     localStorage.clear();
     setGoogleClientId('');
+    fetchProductDomainsSpy.mockReset();
+    fetchProductDomainsSpy.mockResolvedValue({ mweb_url: 'https://mweb.test' });
   });
 
   it('configures logging and mounts the provider tree on #root', async () => {
@@ -246,5 +256,69 @@ describe('mountPortal', () => {
       auth: { token: 'jwt' },
       transports: ['websocket', 'polling'],
     });
+  });
+
+  describe('product domains', () => {
+    const mountOnRoot = (over: Partial<MountPortalOptions> = {}) => {
+      const root = document.createElement('div');
+      root.id = 'root';
+      document.body.appendChild(root);
+      mountPortal(baseOpts(over));
+    };
+
+    it("asks the portal's own server for them, alongside the Google client id", () => {
+      const apolloClient = apolloWith('runtime-id');
+      mountOnRoot({ apolloClient, graphqlUrl: 'https://staging.server.duncit.com/graphql' });
+
+      // Both requests leave before either answers: the waits overlap, they do not add up.
+      expect(fetchProductDomainsSpy).toHaveBeenCalledTimes(1);
+      expect(fetchProductDomainsSpy).toHaveBeenCalledWith('https://staging.server.duncit.com/graphql');
+      expect(apolloClient.query).toHaveBeenCalledTimes(1);
+    });
+
+    it('holds the first render until the domains have answered', async () => {
+      let answer: (value: unknown) => void = () => undefined;
+      fetchProductDomainsSpy.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+      mountOnRoot({ apolloClient: apolloWith('runtime-id') });
+
+      // The client id is in, the domains are not: nothing may render with stale links yet.
+      await vi.waitFor(() => expect(getGoogleClientId()).toBe('runtime-id'));
+      expect(renderSpy).not.toHaveBeenCalled();
+
+      answer({ mweb_url: 'https://mweb.test' });
+      await mounted();
+      expect(findClientId(renderSpy.mock.calls[0][0])).toBe('runtime-id');
+    });
+
+    it('still renders, with the server client id, when the domains could not be fetched', async () => {
+      fetchProductDomainsSpy.mockResolvedValue(null);
+      mountOnRoot({ apolloClient: apolloWith('runtime-id') });
+
+      await mounted();
+      expect(findClientId(renderSpy.mock.calls[0][0])).toBe('runtime-id');
+    });
+
+    it('still renders, with the server client id, even if the domains request rejects', async () => {
+      fetchProductDomainsSpy.mockRejectedValue(new Error('network down'));
+      mountOnRoot({ apolloClient: apolloWith('runtime-id') });
+
+      await mounted();
+      expect(findClientId(renderSpy.mock.calls[0][0])).toBe('runtime-id');
+    });
+  });
+
+  it('renders again with the built-in client id when the first render throws', async () => {
+    const root = document.createElement('div');
+    root.id = 'root';
+    document.body.appendChild(root);
+    renderSpy.mockImplementationOnce(() => {
+      throw new Error('render failed');
+    });
+
+    mountPortal(baseOpts({ apolloClient: apolloWith('runtime-id'), googleClientId: 'built-in' }));
+
+    await vi.waitFor(() => expect(renderSpy).toHaveBeenCalledTimes(2));
+    expect(findClientId(renderSpy.mock.calls[0][0])).toBe('runtime-id');
+    expect(findClientId(renderSpy.mock.calls[1][0])).toBe('built-in');
   });
 });

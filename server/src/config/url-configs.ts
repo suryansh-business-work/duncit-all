@@ -24,6 +24,9 @@ const developmentUrls = {
   intelUrl: 'http://localhost:2049',
   uploadsUrl: 'http://localhost:2050',
   podsUrl: 'http://localhost:2034',
+  financeUrl: 'http://localhost:2008',
+  loyaltyUrl: 'http://localhost:2047',
+  supportUrl: 'http://localhost:2010',
   supportEmail: 'support@duncit.local',
   fromEmail: 'Duncit <noreply@duncit.local>',
 };
@@ -34,7 +37,7 @@ const productionUrls = {
   adminUrl: 'https://admin.duncit.com',
   mwebUrl: 'https://mweb.duncit.com',
   partnersUrl: 'https://partners-app.duncit.com',
-  adsUrl: 'https://ads.duncit.com',
+  adsUrl: 'https://ads-portal.duncit.com',
   websiteUrl: 'https://duncit.com',
   earnwithUrl: 'https://earnwith.duncit.com',
   adsSiteUrl: 'https://ads.duncit.com',
@@ -50,6 +53,9 @@ const productionUrls = {
   intelUrl: 'https://intel.duncit.com',
   uploadsUrl: 'https://uploads.duncit.com',
   podsUrl: 'https://pods.duncit.com',
+  financeUrl: 'https://finance.duncit.com',
+  loyaltyUrl: 'https://loyalty.duncit.com',
+  supportUrl: 'https://support.duncit.com',
   supportEmail: 'support@duncit.com',
   fromEmail: 'Duncit <noreply@duncit.com>',
 };
@@ -60,9 +66,39 @@ async function configValue(key: string, fallback: string) {
   return (await getRuntimeEnvValue(key)) || fallback;
 }
 
+type ProductionUrls = typeof productionUrls;
+
+/** The product domains (Tech → Product Domains) that have a staging twin. */
+const STAGING_TWINS = [
+  'adminUrl', 'mwebUrl', 'partnersUrl', 'adsUrl', 'websiteUrl', 'earnwithUrl', 'adsSiteUrl', 'partnersSiteUrl',
+  'techUrl', 'testsUrl', 'marketingUrl', 'ecommUrl', 'productsUrl', 'intelUrl', 'uploadsUrl', 'podsUrl',
+  'financeUrl', 'loyaltyUrl', 'supportUrl',
+] as const satisfies readonly (keyof ProductionUrls)[];
+
+/** https://admin.duncit.com → https://staging.admin.duncit.com. */
+export const stagingTwin = (url: string) => url.replace('://', '://staging.');
+
+/**
+ * The defaults a staging server falls back to: every product domain's staging
+ * twin, so a staging email or link never points at production when neither the
+ * Tech portal nor the deploy names the address. The server, GraphQL, MCP and
+ * Lite addresses keep their own values — they are not product domains.
+ */
+export function stagingUrls(): ProductionUrls {
+  const out = { ...productionUrls };
+  for (const key of STAGING_TWINS) out[key] = stagingTwin(productionUrls[key]);
+  return out;
+}
+
+/** Development, staging (the server's own address is a staging one) or production defaults. */
+async function defaultUrls(isDevelopment: boolean): Promise<ProductionUrls> {
+  if (isDevelopment) return developmentUrls;
+  return (await getRuntimeEnvValue('SERVER_URL')).includes('://staging.') ? stagingUrls() : productionUrls;
+}
+
 export async function getUrlConfigs() {
   const isDevelopment = isTrue(await getRuntimeEnvValue('IS_DEVELOPMENT'));
-  const defaults = isDevelopment ? developmentUrls : productionUrls;
+  const defaults = await defaultUrls(isDevelopment);
   const mwebUrl =
     (await getRuntimeEnvValue('MWEB_BASE_URL')) ||
     (await getRuntimeEnvValue('PUBLIC_APP_URL')) ||
@@ -114,6 +150,10 @@ export async function getUrlConfigs() {
     uploadsUrl: await configValue('UPLOADS_URL', defaults.uploadsUrl),
     // The Pods console (pods.duncit.com) — where the change-request queue lives.
     podsUrl: await configValue('PODS_URL', defaults.podsUrl),
+    // The Finance, Loyalty and Support consoles — the other consoles' links into them.
+    financeUrl: await configValue('FINANCE_URL', defaults.financeUrl),
+    loyaltyUrl: await configValue('LOYALTY_URL', defaults.loyaltyUrl),
+    supportUrl: await configValue('SUPPORT_URL', defaults.supportUrl),
     supportEmail: await configValue('SUPPORT_EMAIL', defaults.supportEmail),
     mail: {
       host: await getRuntimeEnvValue('SMTP_HOST'),

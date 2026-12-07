@@ -2,7 +2,7 @@ import { Link as RouterLink } from 'react-router';
 import { Link } from '@mui/material';
 
 import { useStoreSettings } from '../../app/providers/StoreSettingsProvider';
-import { EARNWITH_URL } from '../../config/env';
+import { earnwithUrl } from '../../config/env';
 import { isInternalLink, paths } from '../../lib/paths';
 import { useStoreT } from '../../i18n';
 import { useNavigationData } from '../header/navigation';
@@ -73,7 +73,7 @@ export function AboutColumn() {
       </Link>
       {email ? <Link href={`mailto:${email}`}>{email}</Link> : null}
       {phone ? <Link href={`tel:${phone}`}>{phone}</Link> : null}
-      <Link href={EARNWITH_URL} target="_blank" rel="noopener noreferrer" data-testid="footer-earn">
+      <Link href={earnwithUrl()} target="_blank" rel="noopener noreferrer" data-testid="footer-earn">
         {t('ecommStore.menu.earnWith')}
         <NewTabHint />
       </Link>

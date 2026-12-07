@@ -176,6 +176,39 @@ buttons in CMS blocks when their URLs are empty. Explicit Admin or CMS URLs take
 The `DUNCIT_ANDROID_APP_URL` and `DUNCIT_IOS_APP_URL` constants, `SiteBranding` and
 `SiteBrandingData` types come with it.
 
+### Product domains are fetched once, at build time
+
+Every link to another Duncit product (duncit.com, mweb, partners, ads, earnwith, …) comes
+from Tech > Environment > Product Domains, not from `PUBLIC_*_URL` build args. Each
+site's `astro.config.mjs` lists the Vite plugin, which asks the public `publicDomains`
+query on the site's own GraphQL endpoint (`PUBLIC_GRAPHQL_URL` from the process or the
+mode's `.env` file, else localhost under `astro dev`, else production) and writes the
+answer into every module as `__DUNCIT_PRODUCT_DOMAINS__`, so the addresses land in the
+static HTML and in the browser islands alike:
+
+```js
+import { productDomainsPlugin } from '@duncit/brand/product-domains-build';
+
+export default defineConfig({ vite: { plugins: [tailwindcss(), productDomainsPlugin()] } });
+```
+
+The site's config module hands that constant to `siteDomains` from
+`@duncit/brand/site-domains` (browser-safe) and reads each address with `domain()`:
+
+```ts
+import { siteDomains } from '@duncit/brand/site-domains';
+
+const built = typeof __DUNCIT_PRODUCT_DOMAINS__ === 'undefined' ? undefined : __DUNCIT_PRODUCT_DOMAINS__;
+const { isDevelopment, graphqlUrl, domain } = siteDomains(import.meta.env, built);
+const mwebUrl = domain('mweb_url', 'http://localhost:2003', 'https://mweb.duncit.com');
+```
+
+A server that does not answer never fails the build: it prints one
+`[product-domains] using built-in addresses` warning, the constant is
+`{}`, and `domain()` falls back to localhost in dev, the `staging.` twin when the GraphQL
+endpoint is a staging one, else production. Declare the constant in the site's
+`src/env.d.ts` (`declare const __DUNCIT_PRODUCT_DOMAINS__: Readonly<Record<string, unknown>> | undefined;`).
+
 ## API
 
 ### `BrandLogo.astro`

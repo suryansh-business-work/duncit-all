@@ -3,7 +3,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import { PageHeader, SectionCard } from '@duncit/ui';
-import { STORE_URL, SUPPORT_URL } from '../../runtime';
+import { storeUrl, supportUrl } from '../../runtime';
 
 interface ExternalLinkButtonProps {
   label: string;
@@ -45,7 +45,7 @@ export default function SupportPage() {
           <Typography variant="body2">{t('ecommPortal.support.tagExplain')}</Typography>
           <ExternalLinkButton
             label={t('ecommPortal.support.openConsole')}
-            href={`${SUPPORT_URL}/tickets?source=STORE`}
+            href={`${supportUrl()}/tickets?source=STORE`}
             testId="support-open-console"
           />
         </Stack>
@@ -53,7 +53,7 @@ export default function SupportPage() {
       <SectionCard title={t('ecommPortal.support.contactPage')}>
         <Stack spacing={2}>
           <Typography variant="body2">{t('ecommPortal.support.contactExplain')}</Typography>
-          <ExternalLinkButton label={t('ecommPortal.support.openContact')} href={`${STORE_URL}/contact`} testId="support-open-contact" />
+          <ExternalLinkButton label={t('ecommPortal.support.openContact')} href={`${storeUrl()}/contact`} testId="support-open-contact" />
         </Stack>
       </SectionCard>
     </Stack>

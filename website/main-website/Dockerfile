@@ -75,23 +75,13 @@ COPY packages/verification/package.json ./packages/verification/
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile
 
-# Cross-site/API URLs are baked into the Astro bundle at build time. Empty
-# defaults keep the in-code production fallbacks; the staging pipeline passes
-# staging.*.duncit.com values here.
+# The API URL is baked into the Astro bundle at build time. Every product
+# domain (mWeb, earnwith, …) comes from the server during the build: Tech →
+# Environment → Product Domains, via @duncit/brand/product-domains-build.
 ARG PUBLIC_GRAPHQL_URL=
 ARG PUBLIC_SERVER_URL=
-ARG PUBLIC_SITE_URL=
-ARG PUBLIC_MWEB_URL=
-ARG PUBLIC_PARTNERS_SITE_URL=
-ARG PUBLIC_ADS_SITE_URL=
-ARG PUBLIC_EARNWITH_URL=
 ENV PUBLIC_GRAPHQL_URL=$PUBLIC_GRAPHQL_URL \
-    PUBLIC_SERVER_URL=$PUBLIC_SERVER_URL \
-    PUBLIC_SITE_URL=$PUBLIC_SITE_URL \
-    PUBLIC_MWEB_URL=$PUBLIC_MWEB_URL \
-    PUBLIC_PARTNERS_SITE_URL=$PUBLIC_PARTNERS_SITE_URL \
-    PUBLIC_ADS_SITE_URL=$PUBLIC_ADS_SITE_URL \
-    PUBLIC_EARNWITH_URL=$PUBLIC_EARNWITH_URL
+    PUBLIC_SERVER_URL=$PUBLIC_SERVER_URL
 
 COPY website/main-website ./website/main-website
 COPY packages/logs ./packages/logs
@@ -124,10 +114,8 @@ WORKDIR /app
 # were built for; a staging image then points at staging.
 ARG PUBLIC_GRAPHQL_URL=
 ARG PUBLIC_SERVER_URL=
-ARG PUBLIC_SITE_URL=
 ENV GRAPHQL_URL=${PUBLIC_GRAPHQL_URL}
 ENV SERVER_URL=${PUBLIC_SERVER_URL}
-ENV SITE_URL=${PUBLIC_SITE_URL}
 ENV NODE_ENV=production
 # Non-root (S6471) — which also means no port 80; compose maps the host port
 # onto 8080 instead.

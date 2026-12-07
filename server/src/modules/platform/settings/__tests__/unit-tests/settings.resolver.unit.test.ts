@@ -1,6 +1,9 @@
 import { settingsResolvers } from '../../settings.resolver';
 import { settingsService } from '../../settings.service';
 import { makeContext } from '@test/harness';
+import { getPublicDomains } from '../../publicDomains';
+
+jest.mock('../../publicDomains', () => ({ getPublicDomains: jest.fn().mockResolvedValue({ mweb_url: 'https://mweb.duncit.com' }) }));
 
 jest.mock('../../settings.service', () => ({
   settingsService: {
@@ -25,6 +28,8 @@ describe('reads', () => {
   it('serve the public ones to anyone', async () => {
     await Q.publicAppSettings();
     await Q.publicClientConfig();
+    await expect(Q.publicDomains()).resolves.toEqual({ mweb_url: 'https://mweb.duncit.com' });
+    expect(getPublicDomains).toHaveBeenCalledTimes(1);
     await Q.publicFeatureFlags();
     await Q.branding();
     await Q.appVersionInfo();

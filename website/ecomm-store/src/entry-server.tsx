@@ -1,6 +1,7 @@
 import { prerender } from 'react-dom/static';
 import { StaticRouterProvider, createStaticHandler, createStaticRouter } from 'react-router';
 import { prerenderStatic } from '@apollo/client/react/ssr';
+import { setProductDomains } from '@duncit/utils';
 
 import { App } from './app/App';
 import { createStoreClient } from './app/apolloClient';
@@ -19,6 +20,8 @@ const handler = createStaticHandler(storeRoutes);
  * hydrating render draws exactly this.
  */
 export async function render(input: StoreSsrInput): Promise<StoreSsrOutput> {
+  // This bundle keeps its own copy of the domain store: draw with the ones the HTML server hands the browser.
+  setProductDomains(input.domains);
   const client = createStoreClient({ ssrUri: input.graphqlUrl });
   // The page's code before the first pass: a page that suspends while the HTML
   // is written goes out as a boundary the browser hydrates separately, after

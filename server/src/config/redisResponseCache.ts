@@ -56,6 +56,8 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   'appVersionInfo',
   'publicAppSettings',
   'publicClientConfig',
+  // Every product domain: the same for everybody, read on every portal boot.
+  'publicDomains',
   'publicFeatureFlags',
   'publicLocales',
   'publicTranslations',

@@ -5726,3 +5726,32 @@ isTabEntry(1, { index: 1, routes }, routes[1].key); // false: same tab (Back fro
 
 Renderers: member app `components/ScreenScroll` (every `RefreshScrollView` registers with its screen;
 tab entry and wizard steps scroll it), CRM app `hooks/useScrollTopOnTabEntry`.
+
+## Product domains from the Tech portal — `product-domains`
+
+Every Duncit website, app and console address (mWeb, earnwith, the store, admin, finance, …) is set in
+**Tech → Environment → Product Domains** and read at runtime from the public `publicDomains` query, so no
+bundle bakes a `VITE_*` / `PUBLIC_*` domain in. A field left blank there falls back to the server's own
+setting, then to the environment's default (the `staging.` twin on staging).
+
+```ts
+import { environmentUrl, fetchProductDomains, productDomain } from '@duncit/utils';
+
+await fetchProductDomains(graphqlUrl); // once per page; never throws (warns and answers null)
+const fallback = environmentUrl({ graphqlUrl, isDevelopment, dev: 'http://localhost:2003', prod: 'https://mweb.duncit.com' });
+productDomain('mweb_url', fallback); // the Tech portal value, else the fallback, no trailing slash
+```
+
+| Export | What it is |
+| --- | --- |
+| `fetchProductDomains(graphqlUrl, { fetchImpl?, timeoutMs? })` | Posts `PUBLIC_DOMAINS_QUERY`, loads the answer into the page's store and returns it; `null` (with a warning) on a timeout, HTTP or GraphQL failure. |
+| `productDomain(key, fallback)` | One domain: the loaded value, else `fallback`, trailing slash removed. |
+| `setProductDomains(domains)` / `productDomains()` | Replace the store (only well-formed http(s) addresses for known keys are kept) / a copy of it, which a server hands its page. |
+| `environmentUrl({ graphqlUrl, isDevelopment, dev, prod })` | A fallback for this environment: `dev` in development, the staging twin of `prod` on a staging GraphQL endpoint, else `prod`. |
+| `isStagingGraphqlUrl(url)` | Whether the endpoint is a staging one. |
+| `PUBLIC_DOMAINS_QUERY` / `PRODUCT_DOMAINS_TIMEOUT_MS` | The query text (no Apollo needed, so a build script can post it) / the 3 s wait before fallbacks apply. |
+| `ProductDomainKey` / `ProductDomains` | The 14 keys (`main_site_url`, `mweb_url`, `earnwith_url`, …), typed from `@duncit/gql-types`. |
+
+Loaders: portals `mountPortal` (before first render), mWeb `main.tsx`, the pet store's server (handed to the
+page before hydration), the Astro websites' `astro.config.mjs` (at build). Readers: every `urlConfigs`
+domain getter.

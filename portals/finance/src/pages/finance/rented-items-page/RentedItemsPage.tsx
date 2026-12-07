@@ -4,9 +4,12 @@ import { useTranslation } from '@duncit/app-settings';
 import { FinanceRentalBookings, type RentalDetailLinks } from '@duncit/venue-rentals';
 import { urlConfigs } from '../../../config/url-configs';
 
-/** A rental's pod opens on mWeb; its guest's profile is the Admin console's user page. */
+/** A rental's pod opens on mWeb; its guest's profile is the Admin console's user page. Both are
+ * read when a link is built, after boot has loaded the Tech portal's product domains. */
 const RENTAL_LINKS: RentalDetailLinks = {
-  mwebUrl: urlConfigs.mwebUrl,
+  get mwebUrl() {
+    return urlConfigs.mwebUrl;
+  },
   profileUrl: (userId) => `${urlConfigs.adminUrl}/users/${encodeURIComponent(userId)}`,
 };
 

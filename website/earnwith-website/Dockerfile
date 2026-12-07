@@ -77,17 +77,11 @@ COPY packages/earn-meeting/package.json ./packages/earn-meeting/
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile
 
-# Cross-site/API URLs are baked into the Astro bundle at build time. Empty
-# defaults keep the in-code production fallbacks; the staging pipeline passes
-# staging.*.duncit.com values here.
+# The API URL is baked into the Astro bundle at build time. Every product
+# domain (mWeb, earnwith, …) comes from the server during the build: Tech →
+# Environment → Product Domains, via @duncit/brand/product-domains-build.
 ARG PUBLIC_GRAPHQL_URL=
-ARG PUBLIC_MWEB_URL=
-ARG PUBLIC_MAIN_SITE_URL=
-ARG PUBLIC_EARNWITH_URL=
-ENV PUBLIC_EARNWITH_URL=$PUBLIC_EARNWITH_URL
 ENV PUBLIC_GRAPHQL_URL=$PUBLIC_GRAPHQL_URL
-ENV PUBLIC_MWEB_URL=$PUBLIC_MWEB_URL
-ENV PUBLIC_MAIN_SITE_URL=$PUBLIC_MAIN_SITE_URL
 
 COPY website/earnwith-website ./website/earnwith-website
 COPY packages/logs ./packages/logs

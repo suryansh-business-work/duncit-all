@@ -3,7 +3,7 @@ import EditRoundedIcon from '@mui/icons-material/EditRounded';
 import { DuncitButton } from '@duncit/buttons';
 
 import { useStoreSession } from '../../app/providers/SessionProvider';
-import { MWEB_URL } from '../../config/env';
+import { mwebUrl } from '../../config/env';
 import { firstFilled } from '../../lib/text';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
@@ -24,7 +24,7 @@ function ProfileCard() {
       </Typography>
       {pet ? <Typography color="text.secondary">{t('ecommStore.account.petParent', { vars: { pet } })}</Typography> : null}
       <DuncitButton
-        href={`${MWEB_URL}/profile`}
+        href={`${mwebUrl()}/profile`}
         target="_blank"
         rel="noopener noreferrer"
         variant="contained"

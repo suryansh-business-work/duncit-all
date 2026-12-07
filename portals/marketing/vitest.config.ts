@@ -27,7 +27,6 @@ export default defineConfig({
         'src/**/*.{test,spec,cy}.{ts,tsx}', // test files, not product code
         'src/main.tsx', // bootstrap entry: side-effect mountPortal call
         'src/apollo.ts', // thin Apollo client factory (createApolloClient wiring)
-        'src/config/url-configs.ts', // static, env-driven URL config data
         'src/config/app-config.ts', // static per-portal config data
         'src/**/queries.ts', // gql-document-only (gql tags + type interfaces, no logic)
         'src/pages/notifications-page/notification/notification.types.ts', // pure type re-export

@@ -2424,6 +2424,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
     path: "packages/utils/package.json",
     private: true,
     dependencies: [
+      { name: "@duncit/gql-types", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/i18n", range: "workspace:*", kind: "devDependencies" },
       { name: "@vitest/coverage-v8", range: "^4.1.11", kind: "devDependencies" },
       { name: "jsdom", range: "^30.1.1", kind: "devDependencies" },
@@ -4922,9 +4923,11 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@types/react", range: "^19.3.3", kind: "devDependencies" },
       { name: "@types/react-dom", range: "^19.3.0", kind: "devDependencies" },
       { name: "@vitejs/plugin-react", range: "^6.3.0", kind: "devDependencies" },
+      { name: "@vitest/coverage-v8", range: "^4.1.11", kind: "devDependencies" },
       { name: "cross-env", range: "^10.1.0", kind: "devDependencies" },
       { name: "typescript", range: "^7.0.2", kind: "devDependencies" },
       { name: "vite", range: "^8.4.0", kind: "devDependencies" },
+      { name: "vitest", range: "^4.1.11", kind: "devDependencies" },
     ],
   },
   {

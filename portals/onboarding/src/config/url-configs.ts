@@ -1,3 +1,5 @@
+import { environmentUrl, productDomain } from '@duncit/utils';
+
 // Vite sets `import.meta.env.DEV` automatically: true during `vite dev`,
 // false during `vite build`. This means local development always points at
 // localhost and production builds always point at the production server,
@@ -5,22 +7,20 @@
 // VITE_GRAPHQL_URL for special setups.
 const isDevelopment = import.meta.env.DEV;
 
-const fallback = isDevelopment
-  ? {
-      graphqlUrl: 'http://localhost:2001/graphql',
-      mwebUrl: 'http://localhost:2003',
-      earnwithUrl: 'http://localhost:2025',
-    }
-  : {
-      graphqlUrl: 'https://server.duncit.com/graphql',
-      mwebUrl: 'https://mweb.duncit.com',
-      earnwithUrl: 'https://earnwith.duncit.com',
-    };
+const graphqlUrl: string = import.meta.env.VITE_GRAPHQL_URL || (isDevelopment ? 'http://localhost:2001/graphql' : 'https://server.duncit.com/graphql');
+
+/** A product's Tech › Product Domains address (loaded before the first render), else this environment's built-in one. */
+const productUrl = (key: 'mweb_url' | 'earnwith_url', dev: string, prod: string): string =>
+  productDomain(key, environmentUrl({ graphqlUrl, isDevelopment, dev, prod }));
 
 export const urlConfigs = {
   isDevelopment,
-  graphqlUrl: import.meta.env.VITE_GRAPHQL_URL || fallback.graphqlUrl,
-  mwebUrl: import.meta.env.VITE_MWEB_URL || fallback.mwebUrl,
-  // Earn with Duncit: where the public meeting-booking page's "Back" link goes.
-  earnwithUrl: import.meta.env.VITE_EARNWITH_URL || fallback.earnwithUrl,
+  graphqlUrl,
+  get mwebUrl(): string {
+    return productUrl('mweb_url', 'http://localhost:2003', 'https://mweb.duncit.com');
+  },
+  /** Earn with Duncit: where the public meeting-booking page's "Back" link goes. */
+  get earnwithUrl(): string {
+    return productUrl('earnwith_url', 'http://localhost:2025', 'https://earnwith.duncit.com');
+  },
 };

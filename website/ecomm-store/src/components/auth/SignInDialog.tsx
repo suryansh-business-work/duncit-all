@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogTitle, Divider, Link, Stack, ToggleButton,
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitIconButton } from '@duncit/buttons';
 
-import { SIGNUP_URL } from '../../config/env';
+import { signupUrl } from '../../config/env';
 import { GOOGLE_SIGN_IN_CONFIG } from '../../graphql/settings';
 import { useStoreSession } from '../../app/providers/SessionProvider';
 import { useStoreT } from '../../i18n';
@@ -63,7 +63,7 @@ export function SignInDialog() {
           ) : null}
           <Typography variant="body2" sx={{ textAlign: 'center' }}>
             {t('ecommStore.auth.newHere')}{' '}
-            <Link href={SIGNUP_URL} target="_blank" rel="noopener noreferrer">
+            <Link href={signupUrl()} target="_blank" rel="noopener noreferrer">
               {t('ecommStore.auth.createAccount')}
             </Link>
           </Typography>

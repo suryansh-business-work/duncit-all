@@ -51,6 +51,20 @@ describe('the env registry (env-registry.json)', () => {
     return { groups: [{ key: 'ALL', label: 'All', description: 'd', categories: [...ENV_CATEGORIES] }], categories, ...over };
   };
 
+  it('reads envFallback only when it is literally true', () => {
+    const doc = minimal();
+    (doc.categories as any).EMAIL.envFallback = true;
+    (doc.categories as any).PEXELS.envFallback = 'yes';
+    const parsed = parseEnvRegistry(doc);
+    expect(parsed.categories.get('EMAIL')?.envFallback).toBe(true);
+    expect(parsed.categories.get('PEXELS')).not.toHaveProperty('envFallback');
+  });
+
+  it('marks only the Product Domains keys as falling back to process.env', () => {
+    expect(ENV_KEY_MAP.EARNWITH_URL).toEqual({ category: 'PRODUCT_DOMAINS', field: 'earnwith', envFallback: true });
+    expect(ENV_KEY_MAP.SMTP_HOST).not.toHaveProperty('envFallback');
+  });
+
   it('parses a well-formed document', () => {
     const parsed = parseEnvRegistry(minimal());
     expect(parsed.categories.size).toBe(ENV_CATEGORIES.length);
@@ -98,7 +112,8 @@ describe('the env registry (env-registry.json)', () => {
       for (const field of CATEGORY_FIELDS[category]) {
         expect(field.description.trim()).not.toBe('');
         expect(field.validation.type).toBeTruthy();
-        if (field.envKey) expect(ENV_KEY_MAP[field.envKey]).toEqual({ category, field: field.name });
+        const fallback = category === 'PRODUCT_DOMAINS' ? { envFallback: true } : {};
+        if (field.envKey) expect(ENV_KEY_MAP[field.envKey]).toEqual({ category, field: field.name, ...fallback });
       }
     }
   });

@@ -25,6 +25,7 @@ import { POLICY_PAGE_PATTERN, POLICY_READER_PATH, policyPagePath } from '../src/
 import { BLOG_POST_SHELL, blogPostPath, blogSlugFromPath, isBlogPostShell } from '../src/lib/blog-path';
 import { WATCH_SHELL, isWatchShell, watchPath, watchSlugFromPath } from '../src/lib/watch-path';
 import { isPreviewRequest, previewFrameAncestors } from '../src/lib/experience-path';
+import { currentSiteUrl, keepSiteUrlFresh } from '../src/lib/site-url';
 import { experienceAnswer } from './experience-page';
 import { blogPostMeta, fetchLivePolicy, policyMeta, siteBranding, watchMeta } from './page-meta';
 import { acceptsGzip, resolveDistFile, sendFile, setCacheControl, setSecurityHeaders } from './static-files';
@@ -33,9 +34,9 @@ const PORT = Number.parseInt(process.env.PORT ?? '8080', 10);
 const DIST_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 
 /** Baked in by the Dockerfile from the same values the Astro bundle was built
- * with, so a staging image resolves against staging. */
+ * with, so a staging image resolves against staging. The site's own address is
+ * the Tech portal's, read per request (src/lib/site-url.ts). */
 const SERVER_URL = (process.env.SERVER_URL || 'https://server.duncit.com').replace(/\/+$/, '');
-const SITE_URL = (process.env.SITE_URL || 'https://duncit.com').replace(/\/+$/, '');
 const PREVIEW_FRAMING = previewFrameAncestors(process.env.NODE_ENV === 'production');
 
 const redirect = (res: ServerResponse, status: number, location: string): void => {
@@ -123,7 +124,7 @@ async function handlePolicyPage(
     return true;
   }
   const html = readFileSync(filePath, 'utf8');
-  const pageUrl = `${SITE_URL}${policyPagePath(slug)}`;
+  const pageUrl = `${currentSiteUrl()}${policyPagePath(slug)}`;
   const block = policy ? await policyMeta(policy, pageUrl, builtDescription(html)) : null;
   sendHtml(req, res, block ? injectSiteMeta(html, block) : html);
   return true;
@@ -176,7 +177,7 @@ async function handleBlogPost(
     return true;
   }
   const html = readFileSync(shell, 'utf8');
-  const block = await blogPostMeta(slug, `${SITE_URL}${blogPostPath(slug)}`, builtDescription(html)).catch(() => null);
+  const block = await blogPostMeta(slug, `${currentSiteUrl()}${blogPostPath(slug)}`, builtDescription(html)).catch(() => null);
   if (block === 'missing') notFound(req, res);
   else sendHtml(req, res, block ? injectSiteMeta(html, block) : html);
   return true;
@@ -196,7 +197,7 @@ async function handleWatch(req: IncomingMessage, res: ServerResponse, path: stri
   if (!slug) return false;
   const shell = resolveDistFile(DIST_DIR, WATCH_SHELL);
   const html = shell ? readFileSync(shell, 'utf8') : '';
-  const block = html ? await watchMeta(slug, `${SITE_URL}${watchPath(slug)}`, builtDescription(html)).catch(() => null) : 'missing';
+  const block = html ? await watchMeta(slug, `${currentSiteUrl()}${watchPath(slug)}`, builtDescription(html)).catch(() => null) : 'missing';
   if (block === 'missing') notFound(req, res);
   else sendHtml(req, res, block ? injectSiteMeta(html, block) : html);
   return true;
@@ -208,7 +209,7 @@ async function handleWatch(req: IncomingMessage, res: ServerResponse, path: stri
  * the shell whatever is live.
  */
 async function handleExperiencePage(req: IncomingMessage, res: ServerResponse, path: string, search: string): Promise<boolean> {
-  const answer = await experienceAnswer(path, isPreviewRequest(search), { serverUrl: SERVER_URL, siteUrl: SITE_URL, branding: siteBranding });
+  const answer = await experienceAnswer(path, isPreviewRequest(search), { serverUrl: SERVER_URL, siteUrl: currentSiteUrl(), branding: siteBranding });
   if (answer === 'NONE') return false;
   const shell = answer === 'MISSING' ? null : resolveDistFile(DIST_DIR, answer.shell);
   if (answer === 'MISSING' || !shell) {
@@ -269,6 +270,9 @@ const server = createServer((req, res) => {
     res.end();
   });
 });
+
+// duncit.com's own address comes from the Tech portal, refreshed in the background.
+keepSiteUrlFresh();
 
 server.listen(PORT, () => {
   console.log(`duncit.com html server listening on :${PORT}`);

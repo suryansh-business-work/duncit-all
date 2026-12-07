@@ -30,6 +30,7 @@ import { healthAppealDemos } from './utils/health-appeal';
 import { askDuncitDemos } from './utils/ask-duncit';
 import { venueKitDemos } from './utils/venue-kit';
 import { screenScrollDemos } from './utils/screen-scroll';
+import { productDomainsDemos } from './utils/product-domains';
 import { hrPayDemos } from './utils/hr-pay';
 import { aiLimitsDemos } from './utils/ai-limits';
 import { studioMenuDemos } from './utils/studio-menu';
@@ -65,6 +66,7 @@ export default defineDemos('utils', [
   ...askDuncitDemos,
   ...venueKitDemos,
   ...screenScrollDemos,
+  ...productDomainsDemos,
   ...hrPayDemos,
   ...aiLimitsDemos,
   ...studioMenuDemos,

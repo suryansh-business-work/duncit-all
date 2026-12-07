@@ -44,6 +44,7 @@ export const envEntryTypeDefs = gql`
     SONARQUBE
     GODADDY
     CLOUDFLARE
+    PRODUCT_DOMAINS
     SOCIAL_INSTAGRAM
     SOCIAL_FACEBOOK
     SOCIAL_THREADS

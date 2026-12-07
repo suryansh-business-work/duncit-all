@@ -22,6 +22,7 @@ import { captureShortLinkClick } from './lib/short-link-journey';
 import { requireAuthForShortLinkLanding } from './lib/session-guard';
 import { loadUserInfo } from './user-info/load';
 import { urlConfigs } from './config/url-configs';
+import './config/load-product-domains'; // Tech-portal product domains, fetched at boot without blocking
 import { configureLogs, httpTransport, logs } from '@duncit/logs';
 import './lib/global-error-capture';
 import { getOrCreateDuid } from '@duncit/user-core';
@@ -128,8 +129,7 @@ function LocalizedPortalModeGate(props: Readonly<Omit<PortalModeGateProps, 't'>>
   return <PortalModeGate {...props} t={t} />;
 }
 
-// Pull the public client config for the Tech-portal Google client id + Maps key.
-// A failure keeps the build-time values (see runtimeConfig).
+// Public client config (Google client id + Maps key); a failure keeps the build-time values.
 const configReady = apolloClient
   .query<any>({ query: PUBLIC_CLIENT_CONFIG, fetchPolicy: 'network-only' })
   .then(({ data }) => {

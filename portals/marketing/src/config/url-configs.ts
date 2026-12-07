@@ -1,3 +1,5 @@
+import { environmentUrl, productDomain } from '@duncit/utils';
+
 // Vite sets `import.meta.env.DEV` automatically: true during `vite dev`,
 // false during `vite build`. Local development points at localhost and
 // production builds point at the production server. Override via
@@ -14,19 +16,6 @@ const graphqlUrl: string = import.meta.env.VITE_GRAPHQL_URL || fallback.graphqlU
 // that: a staging Marketing must never preview a look on production mWeb.
 const isStagingApi = graphqlUrl.includes('://staging.');
 
-/** Drops trailing slashes with a linear scan, so a long run of `/` can never backtrack. */
-const withoutTrailingSlash = (url: string): string => {
-  let end = url.length;
-  while (end > 0 && url[end - 1] === '/') end -= 1;
-  return url.slice(0, end);
-};
-
-/** mWeb wears the occasion looks; Occasions opens a look there to preview it. */
-const mwebFallback = (): string => {
-  if (isDevelopment) return 'http://localhost:2003';
-  return isStagingApi ? 'https://staging.mweb.duncit.com' : 'https://mweb.duncit.com';
-};
-
 /** A sibling console, following the API this build talks to: a staging Marketing never sends anyone to production. */
 const consoleUrl = (key: string, devPort: number): string => {
   if (isDevelopment) return `http://localhost:${devPort}`;
@@ -40,8 +29,15 @@ export const urlConfigs = {
   loyaltyUrl: consoleUrl('loyalty', 2047),
   /** Mail Preferences moved to the Communications console. */
   communicationsUrl: consoleUrl('communications', 2035),
-  /** The member web app — where Occasions previews a look (`/?occasion=<key>`). */
-  mwebUrl: withoutTrailingSlash(import.meta.env.VITE_MWEB_URL || mwebFallback()),
-  /** The ecomm storefront (it has no staging host) — where the Ecomm Store tab previews its looks. */
-  storeUrl: withoutTrailingSlash(import.meta.env.VITE_STORE_URL || 'https://ecomm.duncit.com'),
+  /** The member web app — where Occasions previews a look (`/?occasion=<key>`): Tech › Product Domains, else this environment's built-in address. */
+  get mwebUrl(): string {
+    return productDomain('mweb_url', environmentUrl({ graphqlUrl, isDevelopment, dev: 'http://localhost:2003', prod: 'https://mweb.duncit.com' }));
+  },
+  /**
+   * The ecomm storefront — where the Ecomm Store tab previews its looks: Tech › Product Domains, else the
+   * live store (local development has no store of its own) or, for a staging build, its staging twin.
+   */
+  get storeUrl(): string {
+    return productDomain('ecomm_url', environmentUrl({ graphqlUrl, isDevelopment, dev: 'https://ecomm.duncit.com', prod: 'https://ecomm.duncit.com' }));
+  },
 };

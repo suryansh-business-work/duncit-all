@@ -22,6 +22,8 @@
     "./ScrollReveal.astro": "./src/ScrollReveal.astro",
     "./reveal": "./src/reveal.ts",
     "./site-i18n": "./src/site-i18n.ts",
+    "./product-domains-build": "./src/product-domains-build.ts",
+    "./site-domains": "./src/site-domains.ts",
     "./site-branding": "./src/site-branding.ts",
     "./SiteExperience.astro": "./src/SiteExperience.astro",
     "./ExperienceSlot.astro": "./src/ExperienceSlot.astro",

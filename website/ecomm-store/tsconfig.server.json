@@ -5,7 +5,8 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "target": "es2022",
-    "lib": ["ES2022"],
+    // DOM types only: @duncit/utils (product domains) is one entry whose other helpers name browser types; nothing here runs them.
+    "lib": ["ES2022", "DOM"],
     "types": ["node"]
   },
   "include": ["server/**/*.ts"]

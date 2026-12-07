@@ -227,6 +227,18 @@ export {
 } from './consent';
 export { startWebShortLinkAttribution } from './web-attribution';
 export {
+  PRODUCT_DOMAINS_TIMEOUT_MS,
+  PUBLIC_DOMAINS_QUERY,
+  environmentUrl,
+  fetchProductDomains,
+  isStagingGraphqlUrl,
+  productDomain,
+  productDomains,
+  setProductDomains,
+  type ProductDomainKey,
+  type ProductDomains,
+} from './product-domains';
+export {
   GENERIC_ERROR_MESSAGE,
   OFFLINE_MESSAGE,
   firstGraphQLError,

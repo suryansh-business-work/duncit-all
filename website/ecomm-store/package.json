@@ -14,6 +14,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit && tsc --noEmit -p tsconfig.server.json",
     "start": "node dist-server/main.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "e2e": "node ../../scripts/e2e-no-surface.mjs ecomm-store"
   },
   "dependencies": {
@@ -56,8 +58,10 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^4.1.11",
     "cross-env": "^10.1.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^4.1.11"
   }
 }

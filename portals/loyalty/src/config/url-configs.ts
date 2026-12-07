@@ -1,28 +1,26 @@
 import { resolvePortalGraphqlUrl } from '@duncit/shell';
+import { environmentUrl, productDomain } from '@duncit/utils';
 
 /** The API this console talks to: the URL the build baked in, else the local
  * server under `vite dev`, else production. */
 const graphqlUrl = resolvePortalGraphqlUrl(import.meta.env);
 
-// A staging build only bakes in its API URL, so the sibling console it links to
-// follows that: a staging Loyalty must never send someone to production Finance.
-const isStagingApi = graphqlUrl.includes('://staging.');
-
-const financeFallback = (): string => {
-  if (import.meta.env.DEV) return 'http://localhost:2008';
-  return isStagingApi ? 'https://staging.finance.duncit.com' : 'https://finance.duncit.com';
-};
-
-/** mWeb hosts signup, so a referral link points there. */
-const mwebFallback = (): string => {
-  if (import.meta.env.DEV) return 'http://localhost:2003';
-  return isStagingApi ? 'https://staging.mweb.duncit.com' : 'https://mweb.duncit.com';
-};
+/**
+ * A sibling surface: its Tech › Product Domains address (loaded before the
+ * first render), else this environment's built-in one, following the API this
+ * build talks to, so a staging Loyalty never sends someone to production.
+ */
+const siblingUrl = (key: 'finance_url' | 'mweb_url', dev: string, prod: string): string =>
+  productDomain(key, environmentUrl({ graphqlUrl, isDevelopment: import.meta.env.DEV, dev, prod }));
 
 export const urlConfigs = {
   graphqlUrl,
   /** The Finance console — where the payment behind a virtual gift card lives. */
-  financeUrl: import.meta.env.VITE_FINANCE_URL || financeFallback(),
-  /** Where a member's referral link lands — the share-message preview shows that URL. */
-  mwebUrl: import.meta.env.VITE_MWEB_URL || mwebFallback(),
+  get financeUrl(): string {
+    return siblingUrl('finance_url', 'http://localhost:2008', 'https://finance.duncit.com');
+  },
+  /** Where a member's referral link lands (mWeb hosts signup) — the share-message preview shows that URL. */
+  get mwebUrl(): string {
+    return siblingUrl('mweb_url', 'http://localhost:2003', 'https://mweb.duncit.com');
+  },
 };

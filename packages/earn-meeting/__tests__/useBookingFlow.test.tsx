@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EMPTY_SCOPE } from '../src/flow';
 import { useBookingFlow } from '../src/react/useBookingFlow';
-import { copy, DETAILS, mockApi, ok, refused, SURVEY, URL } from '../src/testing';
+import { copy, DETAILS, mockApi, ok, refused, SURVEY, URL } from './fixtures';
 
 const BOOKED = { bookEarnMeeting: { booked_as: 'GUEST', meeting: { id: 'm1', request_no: 'DUN-HOST-1', requested_at: '2030-01-07T06:00:00.000Z' } } };
 const SCOPE = { super_category_id: 's1', category_id: 'c1', sub_category_id: '' };

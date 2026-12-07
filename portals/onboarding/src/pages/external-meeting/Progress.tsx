@@ -1,27 +1,10 @@
 import { Box, LinearProgress, Stack, Typography } from '@mui/material';
-import { fill, type BookingCopy, type Step } from '@duncit/earn-meeting';
-
-interface Props {
-  steps: readonly Step[];
-  current: number;
-  copy: BookingCopy;
-}
-
-/** The label each counted step carries on the bar. */
-function labelOf(step: Step, copy: BookingCopy): string {
-  const labels: Partial<Record<Step, string>> = {
-    category: copy.stepCategory,
-    survey: copy.stepSurvey,
-    slot: copy.stepSlot,
-    details: copy.stepDetails,
-  };
-  return labels[step] ?? copy.stepVerify;
-}
+import { fill, progressPosition } from '@duncit/earn-meeting';
+import type { ProgressProps } from '@duncit/earn-meeting/react';
 
 /** Where the visitor is: "Step 2 of 4" and the step's name in words, and a filling bar for everyone. */
-export function Progress({ steps, current, copy }: Readonly<Props>) {
-  const total = steps.length;
-  const position = Math.min(current + 1, total);
+export function Progress({ steps, current, copy }: Readonly<ProgressProps>) {
+  const { position, total, label } = progressPosition(steps, current, copy);
   return (
     <Box>
       <Stack direction="row" spacing={1} aria-live="polite" sx={{ alignItems: 'baseline', flexWrap: 'wrap' }}>
@@ -29,7 +12,7 @@ export function Progress({ steps, current, copy }: Readonly<Props>) {
           {fill(copy.progress, { current: position, total })}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {labelOf(steps[position - 1], copy)}
+          {label}
         </Typography>
       </Stack>
       <Stack direction="row" spacing={1} aria-hidden sx={{ mt: 1 }}>

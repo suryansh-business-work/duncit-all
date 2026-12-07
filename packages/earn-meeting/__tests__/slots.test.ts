@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { describeSlot, groupSlotsByDay, isSlotFree, visibleDay } from '../src/slots';
-import { SLOTS } from '../src/testing';
+import { SLOTS } from './fixtures';
 
 describe('groupSlotsByDay', () => {
   it("groups slots by the visitor's day, labels them in their locale and marks days with nothing free", () => {

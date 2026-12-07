@@ -1,8 +1,8 @@
 import { vi } from 'vitest';
 import { CAPTCHA_FALLBACK_COPY } from '@duncit/captcha';
 import { EARN_ROLES_BUNDLE } from '@duncit/i18n';
-import { bookingCopy } from './copy';
-import type { ActiveSurvey, MeetingSlot, SignupPolicy } from './operations';
+import { bookingCopy } from '../src/copy';
+import type { ActiveSurvey, MeetingSlot, SignupPolicy } from '../src/operations';
 
 /** The shipped English, looked up the way the page's translator would; a missing key throws. */
 export const english = (key: string): string => {

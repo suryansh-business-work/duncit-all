@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CAPTCHA, CONTACT_FREE, english, mockApi, ok, refused } from '../src/testing';
+import { CAPTCHA, CONTACT_FREE, english, mockApi, ok, refused } from './fixtures';
 
 afterEach(() => vi.unstubAllGlobals());
 

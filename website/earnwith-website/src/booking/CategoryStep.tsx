@@ -1,45 +1,16 @@
-import { useId, useState } from 'react';
-import { type BookingCopy, type CategoryScope, missingScope, pickScope, sortCategories, CATEGORIES, type CategoryLevel, type CategoryOption } from '@duncit/earn-meeting';
+import { useId } from 'react';
+import type { CategoryOption, CategoryScope } from '@duncit/earn-meeting';
+import { useCategoryPicker, type CategoryStepProps } from '@duncit/earn-meeting/react';
 import { LoadState } from './LoadState';
 import { ERROR, FIELD, LABEL, PRIMARY_BUTTON } from './ui';
-import { useGqlQuery } from '@duncit/earn-meeting/react';
-
-function useLevel(url: string, level: CategoryLevel, parentId: string, copy: BookingCopy) {
-  const enabled = level === 'SUPER' || !!parentId;
-  const query = useGqlQuery<{ categories: CategoryOption[] }>(url, CATEGORIES, { level, parent_id: parentId || null }, enabled, copy.loadFailed);
-  return { ...query, options: sortCategories(query.data?.categories ?? []) };
-}
-
-interface Props {
-  graphqlUrl: string;
-  copy: BookingCopy;
-  initial: CategoryScope;
-  submitting: boolean;
-  onContinue: (scope: CategoryScope) => void;
-}
 
 /**
  * Super → Category → Sub, the picker the apps' Earn gate opens with. A level is
  * required only when it has options, so a leaf category never dead-ends.
  */
-export function CategoryStep({ graphqlUrl, copy, initial, submitting, onContinue }: Readonly<Props>) {
-  const [scope, setScope] = useState<CategoryScope>(initial);
-  const [error, setError] = useState<string | null>(null);
-  const supers = useLevel(graphqlUrl, 'SUPER', '', copy);
-  const cats = useLevel(graphqlUrl, 'CATEGORY', scope.super_category_id, copy);
-  const subs = useLevel(graphqlUrl, 'SUB', scope.category_id, copy);
+export function CategoryStep({ graphqlUrl, copy, initial, submitting, onContinue }: Readonly<CategoryStepProps>) {
+  const { scope, error, supers, cats, subs, pick, submit, failed, loading, reload } = useCategoryPicker(graphqlUrl, copy, initial, onContinue);
   const errorId = useId();
-
-  const pick = (level: keyof CategoryScope, id: string) => {
-    setError(null);
-    setScope((s) => pickScope(s, level, id));
-  };
-
-  const submit = () => {
-    const missing = missingScope(scope, cats.options.length, subs.options.length, copy);
-    if (missing) setError(missing);
-    else onContinue(scope);
-  };
 
   const field = (label: string, level: keyof CategoryScope, options: CategoryOption[]) => (
     <div>
@@ -63,17 +34,11 @@ export function CategoryStep({ graphqlUrl, copy, initial, submitting, onContinue
     </div>
   );
 
-  const failed = supers.error ?? cats.error ?? subs.error;
-  const loading = supers.loading || cats.loading || subs.loading;
-  const reload = () => {
-    for (const level of [supers, cats, subs]) level.reload();
-  };
-
   return (
     <div className="grid gap-5">
-      {field(copy.superLabel, 'super_category_id', supers.options)}
-      {cats.options.length > 0 ? field(copy.categoryLabel, 'category_id', cats.options) : null}
-      {subs.options.length > 0 ? field(copy.subLabel, 'sub_category_id', subs.options) : null}
+      {field(copy.superLabel, 'super_category_id', supers)}
+      {cats.length > 0 ? field(copy.categoryLabel, 'category_id', cats) : null}
+      {subs.length > 0 ? field(copy.subLabel, 'sub_category_id', subs) : null}
       <LoadState loading={loading} error={failed} onRetry={reload} loadingLabel={copy.loading} retryLabel={copy.retry} />
       {error ? (
         <p id={errorId} role="alert" className={ERROR}>

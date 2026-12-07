@@ -37,10 +37,25 @@ exports:
   - 'activeSectionId'
   - 'acceptPolicies'
   - 'denyPolicies'
+  - 'progressLabel'
+  - 'progressPosition'
+  - 'doneSummary'
+  - 'verifyEmailCode'
+  - 'requestWhatsAppCode'
+  - 'verifyWhatsAppCode'
   - 'useBookingFlow'
   - 'useGqlQuery'
   - 'useContactCheck'
   - 'usePolicyReader'
+  - 'useFocusOnMount'
+  - 'useCategoryPicker'
+  - 'useSurveySections'
+  - 'useSlotPicker'
+  - 'usePolicyConsent'
+  - 'useWhatsAppProof'
+  - 'bookingView'
+  - 'renderBookingStep'
+  - 'WhatsAppProof'
 ---
 
 ## Why this exists
@@ -56,9 +71,9 @@ here. Both surfaces send the same GraphQL operations, run the same Zod rules and
 
 | Import | Contains | Used by |
 | --- | --- | --- |
-| `@duncit/earn-meeting` | Operations, types, step machine, `detailsSchema`, slot/category/policy rules, `bookingCopy`. No React. | everything |
-| `@duncit/earn-meeting/react` | `useBookingFlow`, `useGqlQuery`, `useContactCheck`, `usePolicyReader` | earnwith (Tailwind), onboarding portal (MUI) |
-| `@duncit/earn-meeting/testing` | Fixtures and `mockApi` for the real operation names | both surfaces' tests |
+| `@duncit/earn-meeting` | Operations, types, step machine, `detailsSchema`, slot/category/policy rules, `bookingCopy`, progress/confirmation helpers (`progressPosition`, `doneSummary`), code checks (`verifyEmailCode`, `requestWhatsAppCode`, `verifyWhatsAppCode`). No React. | everything |
+| `@duncit/earn-meeting/react` | `useBookingFlow`, `useGqlQuery`, `useContactCheck`, `usePolicyReader`, the headless step hooks, `bookingView`, `renderBookingStep`, `WhatsAppProof` and the shared view prop types | earnwith (Tailwind), onboarding portal (MUI) |
+| `@duncit/earn-meeting/testing` | Fixtures and `mockApi` for the real operation names (`__tests__/fixtures.ts`, test code, not shipped logic) | both surfaces' tests |
 
 ## Worked example
 
@@ -70,6 +85,33 @@ const copy = bookingCopy(t); // t = the surface's server-first translator
 const flow = useBookingFlow(graphqlUrl, 'VENUE', copy);
 const steps = progressSteps('VENUE', flow.flow);
 // render flow.step with your own toolkit; call flow.onCategory / onSlot / onDetails …
+```
+
+## Headless views
+
+Each surface draws the booking in its own toolkit (Tailwind on earnwith, MUI in the portal),
+but nothing about *what* a screen does is written twice. The package owns the behaviour; a
+surface only supplies markup.
+
+- **Step switch** — `renderBookingStep(step, ctx, views)` decides which step shows and with
+  what props; `views` is the surface's `{ Frame, Category, Survey, Slot, Details, Email, WhatsApp }`.
+- **Around the steps** — `bookingView(kind, flowApi, copy, inlineNoticeSteps)` gives the progress
+  (`steps`, `current`), `back(from)`, the confirmation (`done`), the `notice` (hidden on the steps
+  that show it inline: `['slot']` on earnwith, `['slot', 'details']` in the portal), `busyLabel`
+  and `hasAccountNote`. It is a plain function of `useBookingFlow`'s result, so tests can feed it
+  any flow state.
+- **Step state** — `useCategoryPicker`, `useSurveySections`, `useSlotPicker`, `usePolicyConsent`,
+  `useWhatsAppProof` (or `WhatsAppProof` with `{ Loading, Code }` views) and `useFocusOnMount`
+  for the heading that takes focus when a step opens.
+- **Props** — `StepFrameProps`, `ProgressProps`, `DoneStepProps`, `CategoryStepProps`,
+  `SurveyStepProps`, `SlotStepProps`, `DetailsStepProps`, `EmailStepProps`, `WhatsAppStepProps`,
+  `PolicyConsentProps`, `StepContext`, `BookingStepViews`.
+
+```tsx
+import { renderBookingStep, type BookingStepViews, type StepContext } from '@duncit/earn-meeting/react';
+
+const VIEWS: BookingStepViews = { Frame: StepFrame, Category: CategoryStep, Survey: SurveyStep, Slot: SlotStep, Details: DetailsForm, Email: EmailStep, WhatsApp: WhatsAppStep };
+export const renderStep = (step: Step, ctx: StepContext) => renderBookingStep(step, ctx, VIEWS);
 ```
 
 ## Policy reading

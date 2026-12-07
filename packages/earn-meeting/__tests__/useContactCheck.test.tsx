@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { DetailsValues } from '../src/details-schema';
 import type { ContactCheck } from '../src/operations';
 import { blockMessage, useContactCheck, type ContactCheckReporter } from '../src/react/useContactCheck';
-import { copy, DETAILS, mockApi, ok, refused, URL } from '../src/testing';
+import { copy, DETAILS, mockApi, ok, refused, URL } from './fixtures';
 
 afterEach(() => vi.unstubAllGlobals());
 

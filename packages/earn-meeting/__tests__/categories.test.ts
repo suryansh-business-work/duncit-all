@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { missingScope, pickScope, sortCategories } from '../src/categories';
 import { EMPTY_SCOPE } from '../src/flow';
-import { copy, SUPERS } from '../src/testing';
+import { copy, SUPERS } from './fixtures';
 
 describe('sortCategories', () => {
   it("hides retired options and orders by the admin's sort, then by name", () => {

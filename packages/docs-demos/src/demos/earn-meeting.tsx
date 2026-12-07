@@ -8,6 +8,8 @@ import {
   isSlotFree,
   missingScope,
   previousStep,
+  progressIndex,
+  progressPosition,
   progressSteps,
   sortCategories,
   visibleDay,
@@ -58,7 +60,8 @@ export default defineDemos('earn-meeting', [
         details: { ...EMPTY_DETAILS, name: 'Riya Sharma', email: 'riya@cafe-mocha.in', phone_number: '9876543210', create_account: mock.create_account },
       };
       const steps = progressSteps(mock.kind, flow);
-      return { Steps: steps, 'Back from details goes to': previousStep(mock.kind, flow, 'details') };
+      const { position, total, label } = progressPosition(steps, progressIndex(steps, 'details'), copy);
+      return { Steps: steps, 'Back from details goes to': previousStep(mock.kind, flow, 'details'), 'Progress bar on details': `${position} / ${total} · ${label}` };
     },
   }),
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bookingInput, initialFlow, needsWhatsApp, previousStep, progressIndex, progressSteps, usesCategory, type FlowState } from '../src/flow';
-import { DETAILS, SURVEY } from '../src/testing';
+import { DETAILS, SURVEY } from './fixtures';
 
 const withDetails = (patch: Partial<FlowState> = {}, details: Partial<typeof DETAILS> = {}): FlowState => ({
   ...initialFlow(),

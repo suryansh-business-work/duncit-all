@@ -8,3 +8,5 @@ export * from './flow';
 export * from './operations';
 export * from './policy-reading';
 export * from './slots';
+export * from './verification';
+export * from './views';

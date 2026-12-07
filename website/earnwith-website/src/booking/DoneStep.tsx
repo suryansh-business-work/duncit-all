@@ -1,24 +1,12 @@
-import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { fill, type BookingCopy, type Booking, describeSlot } from '@duncit/earn-meeting';
+import { doneSummary, fill } from '@duncit/earn-meeting';
+import { useFocusOnMount, type DoneStepProps } from '@duncit/earn-meeting/react';
 import { GHOST_BUTTON, PRIMARY_BUTTON } from './ui';
 
-interface Props {
-  booking: Booking;
-  slot: string;
-  email: string;
-  copy: BookingCopy;
-  /** The Duncit web app, where an account that exists now can sign in. */
-  appUrl: string;
-  homeUrl: string;
-}
-
 /** The booking, confirmed: when, the request number to quote, and what to do next. */
-export function DoneStep({ booking, slot, email, copy, appUrl, homeUrl }: Readonly<Props>) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => headingRef.current?.focus(), []);
-  const when = describeSlot(booking.meeting.requested_at ?? slot);
-  const withAccount = booking.booked_as !== 'GUEST';
+export function DoneStep({ booking, slot, email, copy, appUrl, homeUrl }: Readonly<DoneStepProps>) {
+  const headingRef = useFocusOnMount<HTMLHeadingElement>();
+  const { when, withAccount } = doneSummary(booking, slot);
 
   return (
     <motion.div className="text-center" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>

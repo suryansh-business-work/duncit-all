@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { detailsSchema } from '../src/details-schema';
 import { EMPTY_DETAILS } from '../src/flow';
 import { fill } from '../src/copy';
-import { copy, DETAILS, POLICIES } from '../src/testing';
+import { copy, DETAILS, POLICIES } from './fixtures';
 
 const schema = detailsSchema(copy, POLICIES);
 /** The first message each field gets, the one the form shows under it. */

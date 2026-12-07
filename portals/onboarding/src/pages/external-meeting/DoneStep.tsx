@@ -1,26 +1,14 @@
-import { useEffect, useRef } from 'react';
 import { Avatar, Chip, Stack, Typography } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { DuncitButton } from '@duncit/buttons';
-import { describeSlot, fill, type Booking, type BookingCopy } from '@duncit/earn-meeting';
-
-interface Props {
-  booking: Booking;
-  slot: string;
-  email: string;
-  copy: BookingCopy;
-  /** The Duncit web app, where an account that exists now can sign in. */
-  appUrl: string;
-  homeUrl: string;
-}
+import { doneSummary, fill } from '@duncit/earn-meeting';
+import { useFocusOnMount, type DoneStepProps } from '@duncit/earn-meeting/react';
 
 /** The booking, confirmed: when, the request number to quote, and what to do next. */
-export function DoneStep({ booking, slot, email, copy, appUrl, homeUrl }: Readonly<Props>) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => headingRef.current?.focus(), []);
-  const when = describeSlot(booking.meeting.requested_at ?? slot);
-  const withAccount = booking.booked_as !== 'GUEST';
+export function DoneStep({ booking, slot, email, copy, appUrl, homeUrl }: Readonly<DoneStepProps>) {
+  const headingRef = useFocusOnMount<HTMLHeadingElement>();
+  const { when, withAccount } = doneSummary(booking, slot);
 
   return (
     <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center' }}>

@@ -1,6 +1,6 @@
 import { Alert, Stack } from '@mui/material';
-import { previousStep, progressIndex, progressSteps, type MeetingKind, type Step } from '@duncit/earn-meeting';
-import { useBookingFlow } from '@duncit/earn-meeting/react';
+import type { MeetingKind, Step } from '@duncit/earn-meeting';
+import { bookingView, useBookingFlow } from '@duncit/earn-meeting/react';
 import { DoneStep } from './DoneStep';
 import { BusyLine } from './LoadState';
 import { Progress } from './Progress';
@@ -15,6 +15,9 @@ export interface MeetingBookingProps {
   homeUrl: string;
 }
 
+/** The slot and details steps show the notice beside the box it is about. */
+const INLINE_NOTICE: readonly Step[] = ['slot', 'details'];
+
 /**
  * The onboarding-call booking, step by step — the same flow, operations,
  * survey, codes and policies as the Earn with Duncit booking, from the shared
@@ -23,33 +26,21 @@ export interface MeetingBookingProps {
 export function MeetingBooking({ kind, graphqlUrl, appUrl, homeUrl }: Readonly<MeetingBookingProps>) {
   const { copy, captcha } = useBookingCopy();
   const flowApi = useBookingFlow(graphqlUrl, kind, copy);
-  const { flow, step, busy, notice, booking } = flowApi;
-  const steps = progressSteps(kind, flow);
-  const back = (from: Step) => {
-    const target = previousStep(kind, flow, from);
-    return target ? () => flowApi.goTo(target) : null;
-  };
+  const view = bookingView(kind, flowApi, copy, INLINE_NOTICE);
 
-  if (step === 'done' && booking && flow.details) {
-    return <DoneStep booking={booking} slot={flow.slot} email={flow.details.email} copy={copy} appUrl={appUrl} homeUrl={homeUrl} />;
-  }
-
-  // A freelancer's survey is looked up before anything else shows.
-  const resolving = busy && step === 'slot' && !flow.emailToken;
-  // The slot and details steps show the notice beside the box it is about.
-  const showNotice = notice && step !== 'slot' && step !== 'details';
+  if (view.done) return <DoneStep {...view.done} copy={copy} appUrl={appUrl} homeUrl={homeUrl} />;
 
   return (
     <Stack spacing={3}>
-      <Progress steps={steps} current={progressIndex(steps, step)} copy={copy} />
-      {flow.hasAccount && flow.details?.create_account ? (
+      <Progress steps={view.steps} current={view.current} copy={copy} />
+      {view.hasAccountNote ? (
         <Alert severity="info" role="status">
           {copy.hasAccount}
         </Alert>
       ) : null}
-      {showNotice ? <Alert severity="error">{notice}</Alert> : null}
-      {busy && step !== 'category' ? <BusyLine label={resolving ? copy.loading : copy.booking} /> : null}
-      {resolving ? null : renderStep(step, { kind, graphqlUrl, copy, captchaCopy: captcha, flowApi, back })}
+      {view.notice ? <Alert severity="error">{view.notice}</Alert> : null}
+      {view.busyLabel ? <BusyLine label={view.busyLabel} /> : null}
+      {view.resolving ? null : renderStep(flowApi.step, { kind, graphqlUrl, copy, captchaCopy: captcha, flowApi, back: view.back })}
     </Stack>
   );
 }

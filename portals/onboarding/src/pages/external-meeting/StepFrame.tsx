@@ -1,27 +1,15 @@
-import { useEffect, useRef, type ReactNode } from 'react';
 import { Box, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { DuncitButton } from '@duncit/buttons';
-
-interface Props {
-  heading: string;
-  text?: string;
-  /** Shown as a Back button when the step has one before it. */
-  onBack?: (() => void) | null;
-  backLabel: string;
-  children: ReactNode;
-}
+import { useFocusOnMount, type StepFrameProps } from '@duncit/earn-meeting/react';
 
 /**
  * One step of the booking: its heading takes focus when it opens, so a screen
  * reader announces where the visitor now is (WCAG 2.4.3), then the body and the
  * way back.
  */
-export function StepFrame({ heading, text, onBack, backLabel, children }: Readonly<Props>) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    headingRef.current?.focus();
-  }, []);
+export function StepFrame({ heading, text, onBack, backLabel, children }: Readonly<StepFrameProps>) {
+  const headingRef = useFocusOnMount<HTMLHeadingElement>();
 
   return (
     <Box>

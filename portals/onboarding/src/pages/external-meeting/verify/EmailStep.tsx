@@ -4,19 +4,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Alert, Box, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { captchaErrorCode, type CaptchaCopy } from '@duncit/captcha';
+import { captchaErrorCode } from '@duncit/captcha';
 import { CaptchaField, useCaptcha } from '@duncit/captcha/mui';
-import { errorsOf, errorText, fill, gqlRequest, REQUEST_EMAIL_OTP, VERIFY_EMAIL_OTP, type BookingCopy, type EmailOtpSent, type EmailProof } from '@duncit/earn-meeting';
+import { errorsOf, errorText, fill, gqlRequest, REQUEST_EMAIL_OTP, verifyEmailCode, type EmailOtpSent } from '@duncit/earn-meeting';
+import type { EmailStepProps } from '@duncit/earn-meeting/react';
 import { CodeEntry } from './CodeEntry';
-
-interface Props {
-  graphqlUrl: string;
-  name: string;
-  email: string;
-  copy: BookingCopy;
-  captchaCopy: CaptchaCopy;
-  onVerified: (proof: EmailProof) => void;
-}
 
 interface CaptchaValues {
   answer: string;
@@ -27,7 +19,7 @@ interface CaptchaValues {
  * type it. The proof it returns is what books the call — nothing is written
  * without it.
  */
-export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerified }: Readonly<Props>) {
+export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerified }: Readonly<EmailStepProps>) {
   const captcha = useCaptcha(graphqlUrl);
   const schema = useMemo(() => z.object({ answer: z.string().trim().min(1, captchaCopy.required) }), [captchaCopy.required]);
   const { control, handleSubmit, setError, setValue } = useForm<CaptchaValues>({ resolver: zodResolver(schema), defaultValues: { answer: '' } });
@@ -55,8 +47,7 @@ export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerifi
   });
 
   const verify = async (code: string) => {
-    const data = await gqlRequest<{ verifyEarnMeetingEmailOtp: EmailProof }>(graphqlUrl, VERIFY_EMAIL_OTP, { input: { email, code } }, copy.genericError);
-    onVerified(data.verifyEarnMeetingEmailOtp);
+    onVerified(await verifyEmailCode(graphqlUrl, email, code, copy.genericError));
   };
 
   if (sent) {

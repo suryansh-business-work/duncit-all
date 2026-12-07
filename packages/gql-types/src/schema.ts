@@ -28357,6 +28357,8 @@ export type Mutation = {
    * shows a public page. Tech/Super admin only.
    */
   confirmMobileDistribution: MobileDistribution;
+  /** Check the code from requestMyNumberVerificationOtp; the PHONE or WHATSAPP row comes back VERIFIED_BY_APP. */
+  confirmMyNumberVerificationOtp: Verification;
   /** After a person finished a code or second factor: asks the application who is signed in now. */
   confirmSimulatorAuthentication: SimulatorSession;
   /** Partner: save the brand's Razorpay keys and check them against Razorpay right away. */
@@ -28379,8 +28381,6 @@ export type Mutation = {
   /** Host: arm the buzzer for a fresh round, or disarm it. */
   controlPodChallengeBuzzer: PodChallenge;
   /** START, STOP or RESET a timer tool. */
-  /** Check the code from requestMyNumberVerificationOtp; the PHONE or WHATSAPP row comes back VERIFIED_BY_APP. */
-  confirmMyNumberVerificationOtp: Verification;
   controlPodChallengeClock: PodChallenge;
   /** Host: open one quiz question for answers, or close the open one (question_key null). */
   controlPodChallengeQuiz: PodChallenge;
@@ -29976,6 +29976,8 @@ export type Mutation = {
   requestMoreAiUsage: AiLimitRequest;
   /** Employee console: ask HR to pay your salary into a different account. Nothing changes until HR approves it. */
   requestMyBankChange: HrBankChangeRequest;
+  /** Send a code to the signed-in account's own number: field PHONE by SMS (MSG91), WHATSAPP by WhatsApp (AiSensy). The number is read from the account, never typed here; refused when there is none, it is already verified, or another account holds it. */
+  requestMyNumberVerificationOtp: PhoneOtpRequestResult;
   /** Auth-required: verify the current password (when the account has one) and email a confirmation OTP. */
   requestPasswordChangeOtp: OtpRequestResult;
   /**
@@ -30002,8 +30004,6 @@ export type Mutation = {
    * be open per pod per role.
    */
   requestPodChange: PodChangeRequest;
-  /** Send a code to the signed-in account's own number: field PHONE by SMS (MSG91), WHATSAPP by WhatsApp (AiSensy). The number is read from the account, never typed here; refused when there is none, it is already verified, or another account holds it. */
-  requestMyNumberVerificationOtp: PhoneOtpRequestResult;
   /**
    * Ask the pod's club admins for help, over email and WhatsApp. The caller must
    * be the pod's host (side HOST) or the owner of the venue it runs at (side VENUE).
@@ -33120,6 +33120,12 @@ export type MutationConfirmMobileDistributionArgs = {
 };
 
 
+export type MutationConfirmMyNumberVerificationOtpArgs = {
+  field: ContactPhoneField;
+  otp: Scalars['String']['input'];
+};
+
+
 export type MutationConfirmSimulatorAuthenticationArgs = {
   session_id: Scalars['ID']['input'];
 };
@@ -33160,12 +33166,6 @@ export type MutationControlCrmCallArgs = {
   action: CrmCallAction;
   log_id: Scalars['ID']['input'];
 };
-
-export type MutationConfirmMyNumberVerificationOtpArgs = {
-  field: ContactPhoneField;
-  otp: Scalars['String']['input'];
-};
-
 
 
 export type MutationControlPodChallengeBuzzerArgs = {
@@ -37085,6 +37085,11 @@ export type MutationRequestMyBankChangeArgs = {
 };
 
 
+export type MutationRequestMyNumberVerificationOtpArgs = {
+  field: ContactPhoneField;
+};
+
+
 export type MutationRequestPasswordChangeOtpArgs = {
   input: RequestPasswordChangeInput;
 };
@@ -37137,11 +37142,6 @@ export type MutationRequestPodShopReturnArgs = {
 export type MutationRequestPortalAccessArgs = {
   portal_key: Scalars['String']['input'];
 };
-export type MutationRequestMyNumberVerificationOtpArgs = {
-  field: ContactPhoneField;
-};
-
-
 
 
 export type MutationRequestPortalLoginOtpArgs = {
@@ -79901,6 +79901,8 @@ export type Verification = {
   /** BANK_ACCOUNT on myVerifications: ₹1 checks the person may still start in the next 24 hours. */
   bank_attempts_left?: Maybe<Scalars['Int']['output']>;
   bank_check?: Maybe<VerificationBankCheck>;
+  /** PHONE / WHATSAPP: the number on the account with its country code — masked to the last four for the person themselves, whole for staff. Null when the account has no such number. */
+  contact_number?: Maybe<Scalars['String']['output']>;
   document_url?: Maybe<Scalars['String']['output']>;
   /** PAN: masked to the last four for the person themselves, whole for staff. */
   pan_number?: Maybe<Scalars['String']['output']>;
@@ -80330,8 +80332,6 @@ export type VideoGenProject = {
   plan_error: Scalars['String']['output'];
   plan_status: VideoGenPlanStatus;
   platform: VideoGenPlatform;
-  /** PHONE / WHATSAPP: the number on the account with its country code — masked to the last four for the person themselves, whole for staff. Null when the account has no such number. */
-  contact_number?: Maybe<Scalars['String']['output']>;
   /** The Reel Studio reel it is edited in; null until the edit is built. */
   reel_project_id?: Maybe<Scalars['ID']['output']>;
   /** Null until a plan has been reviewed. */

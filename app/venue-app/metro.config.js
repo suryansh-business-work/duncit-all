@@ -13,6 +13,7 @@ const { getDefaultConfig } = require('expo/metro-config');
  *    app's operations too (codegen.ts reads both trees).
  *  - Every bare import resolves from THIS app's node_modules only. A member
  *    file walking up to ../mobile-app/node_modules would load a second React.
+ *    Files inside this app's node_modules still see their nested installs.
  */
 const MEMBER_APP = path.resolve(__dirname, '../mobile-app');
 const MEMBER_SRC = path.join(MEMBER_APP, 'src');
@@ -72,7 +73,12 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
     return { type: 'sourceFile', filePath: path.join(OWN_MODULES, cjsPins[moduleName]) };
   }
   const target = aliasTarget(moduleName);
-  return resolve(context, target ?? moduleName, platform);
+  // A package installed here may keep its own copy of a dependency in a nested
+  // node_modules (npm does that on a version clash), so imports made from inside
+  // this app's node_modules walk up as Node would; they still end at OWN_MODULES.
+  const fromOwnModules = context.originModulePath.startsWith(OWN_MODULES + path.sep);
+  const lookup = fromOwnModules ? { ...context, disableHierarchicalLookup: false } : context;
+  return resolve(lookup, target ?? moduleName, platform);
 };
 
 module.exports = config;

@@ -26,7 +26,9 @@ import { BLOG_POST_SHELL, blogPostPath, blogSlugFromPath, isBlogPostShell } from
 import { WATCH_SHELL, isWatchShell, watchPath, watchSlugFromPath } from '../src/lib/watch-path';
 import { isPreviewRequest, previewFrameAncestors } from '../src/lib/experience-path';
 import { currentSiteUrl, keepSiteUrlFresh } from '../src/lib/site-url';
+import { SURVEY_SHELL, isSurveyArea } from '../src/lib/survey-path';
 import { experienceAnswer } from './experience-page';
+import { surveyAnswer } from './survey-page';
 import { blogPostMeta, fetchLivePolicy, policyMeta, siteBranding, watchMeta } from './page-meta';
 import { acceptsGzip, resolveDistFile, sendFile, setCacheControl, setSecurityHeaders } from './static-files';
 
@@ -221,6 +223,27 @@ async function handleExperiencePage(req: IncomingMessage, res: ServerResponse, p
   return true;
 }
 
+/**
+ * An external survey at its own address, /survey/for-<audience>/<code>: the
+ * one built survey page with that survey's card, a redirect to the survey's own
+ * address when the audience part is another's, and a 404 for a code the API
+ * does not serve. Nothing else under /survey is a page, the shell included.
+ */
+async function handleSurvey(req: IncomingMessage, res: ServerResponse, path: string): Promise<boolean> {
+  if (!isSurveyArea(path)) return false;
+  const shell = resolveDistFile(DIST_DIR, SURVEY_SHELL);
+  const html = shell ? readFileSync(shell, 'utf8') : '';
+  const answer = await surveyAnswer(path, builtDescription(html), { siteUrl: currentSiteUrl(), branding: siteBranding }).catch(() => null);
+  if (answer && typeof answer === 'object' && 'redirect' in answer) {
+    // 302, not 301: a survey's audience can be changed again.
+    redirect(res, 302, answer.redirect);
+    return true;
+  }
+  if (!html || answer === 'MISSING' || answer === 'NONE') notFound(req, res);
+  else sendHtml(req, res, answer?.block ? injectSiteMeta(html, answer.block) : html);
+  return true;
+}
+
 /** Astro builds the 404 page as a file at the root, not a directory. Serving it
  * with a real 404 is a change from the nginx runner, which answered every
  * unknown path with the home page at 200 (the shape the short-link hop needed
@@ -252,6 +275,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   if (await handlePolicyPage(req, res, path)) return;
   if (await handleBlogPost(req, res, url.pathname, url.search)) return;
   if (await handleWatch(req, res, path)) return;
+  if (await handleSurvey(req, res, path)) return;
   if (await handleExperiencePage(req, res, path, url.search)) return;
 
   const filePath = resolveDistFile(DIST_DIR, path);

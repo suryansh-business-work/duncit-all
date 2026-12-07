@@ -121,6 +121,11 @@ jobs:
       - name: Runtime smoke, deployment ledger and rollback rules
         run: node --test scripts/lib/runtime-smoke.test.mjs scripts/lib/deployment-report.test.mjs scripts/lib/rollback.test.mjs
 
+      # merge-ready (the check main requires): what it waits for on staging,
+      # what counts as passed, and that it refuses anything but staging.
+      - name: Merge readiness rules
+        run: node --test scripts/lib/merge-ready.test.mjs
+
       # One SigNoz dashboard per app and per portal, generated from the APPS and
       # PORTALS lists in @duncit/logs. A portal added there without regenerating
       # would log into SigNoz with no dashboard of its own.

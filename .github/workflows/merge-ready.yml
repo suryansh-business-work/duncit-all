@@ -1,0 +1,75 @@
+name: Merge ready
+
+# The one check `main` requires. A PR into main is the staging tip, and it is
+# ready when that commit passed everything on staging:
+#   1. `wait`: the commit's staging push runs passed — Shared Gates, every test
+#      suite (the SonarQube workflow's `Tests passed` job, not its scan), the
+#      staging deploy with its smoke test, and Server/Portals/Apps/Websites CI
+#      when the push touched them (scripts/lib/merge-ready.mjs);
+#   2. `promotion`: staging is healthy now (promotion-gate.yml), checked only
+#      after that deploy, so it judges this commit's release.
+# The SonarQube quality gate is advisory and never holds a merge; the scan
+# still runs on every staging push.
+#
+# pull_request_target, not pull_request: the workflow and the scripts come from
+# main, never from the PR, so a PR cannot edit this check into passing. Nothing
+# here checks out or runs the PR's code — it only reads the runs of its commit
+# through the API, and a PR that is not this repository's staging branch fails.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: merge-ready-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  wait:
+    name: Staging checks passed
+    runs-on: ubuntu-latest
+    # Covers the staging deploy waiting behind an earlier one.
+    timeout-minutes: 150
+    steps:
+      # main's scripts (pull_request_target checks out the base branch).
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+      - name: Wait for this commit's staging runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: node scripts/merge-ready.mjs
+
+  promotion:
+    name: Staging runtime
+    needs: wait
+    uses: ./.github/workflows/promotion-gate.yml
+    secrets: inherit
+
+  # The required check. `always()` so it reports red, never skipped, when a job
+  # above failed: a skipped required check would let the merge through.
+  merge-ready:
+    name: merge-ready
+    needs: [wait, promotion]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Everything above passed
+        env:
+          WAIT: ${{ needs.wait.result }}
+          PROMOTION: ${{ needs.promotion.result }}
+        run: |
+          echo "staging checks: $WAIT, staging runtime: $PROMOTION"
+          if [ "$WAIT" != "success" ] || [ "$PROMOTION" != "success" ]; then
+            echo "::error::Not ready to merge. Re-run the failed job above (or this workflow) once it is fixed."
+            exit 1
+          fi

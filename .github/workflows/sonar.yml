@@ -36,16 +36,19 @@ on:
         type: boolean
         default: false
 
-# A scan takes ~30 minutes; staging takes a push every few minutes. Cancelling
-# the run in flight meant EVERY scan died before it could publish — of one
-# afternoon's 15 runs, 11 read `cancelled` and none succeeded, so the gate kept
-# serving a stale analysis and no fix could ever be seen by it. Queue instead:
-# GitHub holds at most ONE pending run per group and cancels the older pending
-# one, so a burst of pushes still costs one running + one queued scan — but the
-# run already half-way through is allowed to finish and publish.
-concurrency:
-  group: sonar-${{ github.ref }}
-  cancel-in-progress: false
+# No workflow-level concurrency: the tests and the scan queue separately.
+#
+# The scan (`analyze`) queues in its own group: a scan takes ~30 minutes and
+# staging takes a push every few minutes, and cancelling the run in flight meant
+# EVERY scan died before it could publish. GitHub holds at most ONE pending job
+# per group and cancels the older pending one, so a burst of pushes still costs
+# one running + one queued scan, and the scan half-way through finishes.
+#
+# The tests (the coverage jobs) are what merge-ready waits for, so they must
+# never sit behind a scan: when the whole workflow queued as one group, a push's
+# tests waited 17-75 minutes for the previous commit's scan to finish. Each
+# coverage job now has a group of its own that a newer push cancels — only the
+# tip of the branch can be merged, so an older commit's tests are wasted work.
 
 jobs:
   # ---------------------------------------------------------------------------
@@ -99,6 +102,9 @@ jobs:
     timeout-minutes: 75
     needs: probe
     if: ${{ !inputs.skip_coverage }}
+    concurrency:
+      group: coverage-${{ github.ref }}-${{ matrix.group.name }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
@@ -106,12 +112,18 @@ jobs:
           # Big suites: a runner each. Filters are pnpm --filter selectors.
           # The server's jest run is serial (one shared in-memory MongoDB) and
           # passed 60 minutes on 2026-11-22 and 85 on 2026-12-01, so it runs as
-          # four jest shards, each on a runner and a MongoDB of its own. Every
-          # test file is in exactly one shard; SonarQube adds up the four reports.
-          - { name: server-1, filters: './server', shard: 1/4 }
-          - { name: server-2, filters: './server', shard: 2/4 }
-          - { name: server-3, filters: './server', shard: 3/4 }
-          - { name: server-4, filters: './server', shard: 4/4 }
+          # jest shards, each on a runner and a MongoDB of its own. Four shards
+          # still took 24-41 minutes each on 2026-12-07 — the longest pole of a
+          # merge — so there are eight. Every test file is in exactly one shard;
+          # SonarQube and the Tests console add up the eight reports.
+          - { name: server-1, filters: './server', shard: 1/8 }
+          - { name: server-2, filters: './server', shard: 2/8 }
+          - { name: server-3, filters: './server', shard: 3/8 }
+          - { name: server-4, filters: './server', shard: 4/8 }
+          - { name: server-5, filters: './server', shard: 5/8 }
+          - { name: server-6, filters: './server', shard: 6/8 }
+          - { name: server-7, filters: './server', shard: 7/8 }
+          - { name: server-8, filters: './server', shard: 8/8 }
           - { name: mweb, filters: './app/mweb' }
           - { name: admin, filters: './portals/admin' }
           - { name: crm, filters: './portals/crm' }
@@ -124,8 +136,12 @@ jobs:
           - { name: products, filters: './portals/products' }
           # Everything else, grouped. Listed explicitly (not "./portals/**")
           # so a big portal is never accidentally run twice or squeezed in here.
+          # The small portals took 39-49 minutes as one group, so they are three
+          # groups; a new small portal goes into whichever group is shortest.
           - { name: packages, filters: './packages/**' }
-          - { name: small-portals, filters: './portals/support ./portals/ads-portal ./portals/ai ./portals/challenge-portal ./portals/developers ./portals/employee ./portals/hr ./portals/legal ./portals/website-app ./portals/regional-club-admin ./portals/venues ./portals/clubs ./portals/club-admins ./portals/hosts ./portals/pods ./portals/communications ./portals/logs ./portals/analytics ./portals/ecomm-portal ./portals/localization ./portals/targets ./portals/mcp ./portals/loyalty ./portals/intel ./portals/uploads ./portals/workflows ./portals/agents ./portals/engagement' }
+          - { name: small-portals-1, filters: './portals/support ./portals/ads-portal ./portals/ai ./portals/challenge-portal ./portals/developers ./portals/employee ./portals/hr ./portals/legal ./portals/website-app ./portals/regional-club-admin' }
+          - { name: small-portals-2, filters: './portals/venues ./portals/clubs ./portals/club-admins ./portals/hosts ./portals/pods ./portals/communications ./portals/logs ./portals/analytics ./portals/ecomm-portal' }
+          - { name: small-portals-3, filters: './portals/localization ./portals/targets ./portals/mcp ./portals/loyalty ./portals/intel ./portals/uploads ./portals/workflows ./portals/agents ./portals/engagement' }
           - { name: websites, filters: './website/**' }
           - { name: lite, filters: './lite' }
     steps:
@@ -229,6 +245,9 @@ jobs:
   coverage-simulator:
     needs: probe
     if: ${{ !inputs.skip_coverage }}
+    concurrency:
+      group: coverage-${{ github.ref }}-simulator
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -257,6 +276,9 @@ jobs:
     timeout-minutes: 75
     needs: probe
     if: ${{ !inputs.skip_coverage }}
+    concurrency:
+      group: coverage-${{ github.ref }}-mobile
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
       # Same reuse as the workspace groups. The app links @duncit/* packages and
@@ -385,6 +407,9 @@ jobs:
     timeout-minutes: 45
     needs: probe
     if: ${{ !inputs.skip_coverage }}
+    concurrency:
+      group: coverage-${{ github.ref }}-crm-app
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
       # Its tests read the linked packages, the server's schema (codegen) and the
@@ -451,6 +476,9 @@ jobs:
     timeout-minutes: 45
     needs: probe
     if: ${{ !inputs.skip_coverage }}
+    concurrency:
+      group: coverage-${{ github.ref }}-venue-app
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
       - name: Coverage key
@@ -521,12 +549,17 @@ jobs:
     # let the next queued commit have the runner.
     timeout-minutes: 90
     needs: [probe, coverage-workspaces, coverage-mobile, coverage-crm-app, coverage-venue-app, coverage-simulator]
-    # This job's conclusion IS the quality-gate verdict, so it must never be
-    # skipped — a skipped job reads as passed. `!cancelled()` runs it after a
-    # failed coverage job (the scan still publishes) and after a failed probe
-    # (the availability step below then fails it with the reason). Not
-    # `always()`, which kept the job running through a cancelled run.
-    if: ${{ !cancelled() }}
+    # The scan queues on its own (see the note above `jobs:`).
+    concurrency:
+      group: sonar-${{ github.ref }}
+      cancel-in-progress: false
+    # `!cancelled()` runs it after a failed coverage job (the scan still
+    # publishes) and after a failed probe (the availability step below then
+    # fails it with the reason). Not `always()`, which kept the job running
+    # through a cancelled run. A coverage job cancelled by a newer push means
+    # this commit is no longer the tip: the newer run scans that one instead.
+    # Merges wait for the `tests` job below, never for this one.
+    if: ${{ !cancelled() && !contains(needs.*.result, 'cancelled') }}
     steps:
       # The probe ran before the coverage jobs — forty-odd minutes ago — and a
       # manually-managed VPS can die inside that window. Ask again at the one
@@ -760,9 +793,9 @@ jobs:
           echo "::warning::SonarQube quality gate failed (advisory, does not block the merge). This job's summary lists the failed conditions and new issues."
           node scripts/sonar-gate-report.mjs
 
-      # This job is the required check, so a coverage job that went red — today
-      # that means its test-failure ratchet caught a NEW failing test file —
-      # must fail it too. Last, so the scan above has already published.
+      # A coverage job that went red — its test-failure ratchet caught a NEW
+      # failing test file — fails this job too, so the scan's run reads red.
+      # Last, so the scan above has already published.
       - name: Coverage jobs held the test ratchet
         env:
           WORKSPACES: ${{ needs.coverage-workspaces.result }}
@@ -775,6 +808,36 @@ jobs:
             echo "::error::A coverage job failed — open its 'Test failure ratchet' step for the test files that newly fail."
             exit 1
           fi
+
+  # ---------------------------------------------------------------------------
+  # The test verdict merge-ready waits for (scripts/lib/merge-ready.mjs reads
+  # this job by its name). Green only when every coverage job held its test
+  # ratchet; it does not wait for the scan, whose quality gate is advisory.
+  # A cancelled coverage job (a newer push took over) fails it: a commit whose
+  # tests did not finish is not proven.
+  # ---------------------------------------------------------------------------
+  tests:
+    name: Tests passed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [coverage-workspaces, coverage-mobile, coverage-crm-app, coverage-venue-app, coverage-simulator]
+    if: ${{ !cancelled() && !inputs.skip_coverage }}
+    steps:
+      - name: Every coverage job held its tests
+        env:
+          WORKSPACES: ${{ needs.coverage-workspaces.result }}
+          MOBILE: ${{ needs.coverage-mobile.result }}
+          CRM_APP: ${{ needs.coverage-crm-app.result }}
+          VENUE_APP: ${{ needs.coverage-venue-app.result }}
+          SIMULATOR: ${{ needs.coverage-simulator.result }}
+        run: |
+          echo "coverage-workspaces: $WORKSPACES, coverage-mobile: $MOBILE, coverage-crm-app: $CRM_APP, coverage-venue-app: $VENUE_APP, coverage-simulator: $SIMULATOR"
+          for result in "$WORKSPACES" "$MOBILE" "$CRM_APP" "$VENUE_APP" "$SIMULATOR"; do
+            if [ "$result" != "success" ]; then
+              echo "::error::A coverage job did not pass ($result) — open its 'Test failure ratchet' step for the test files that newly fail."
+              exit 1
+            fi
+          done
 
   # ---------------------------------------------------------------------------
   # The Tests console (tests.duncit.com) — Unit Testing.
@@ -851,9 +914,11 @@ jobs:
         with:
           pattern: unit-results-*
           path: unit-artifacts
+      # A coverage job cancelled by a newer push leaves a partial set of results:
+      # close the row as cancelled instead of reporting it as a finished run.
       - name: Report the run
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && needs.coverage-workspaces.result != 'cancelled' && needs.coverage-mobile.result != 'cancelled' }}
         run: node scripts/report-unit-run.mjs report --artifacts unit-artifacts
       - name: Close the cancelled run
-        if: ${{ cancelled() }}
+        if: ${{ cancelled() || needs.coverage-workspaces.result == 'cancelled' || needs.coverage-mobile.result == 'cancelled' }}
         run: node scripts/report-unit-run.mjs cancel

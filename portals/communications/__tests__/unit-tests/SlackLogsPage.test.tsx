@@ -64,7 +64,7 @@ const refused = () =>
 beforeEach(() => {
   m.rows = [log(), refused()];
   m.variables = [];
-  m.summary = { __typename: 'SlackAlertLogSummary', total: 2, sent: 1, failed: 1, support: 1, finance: 1 };
+  m.summary = { __typename: 'SlackAlertLogSummary', total: 3, sent: 2, failed: 1, support: 1, finance: 1, onboarding: 1 };
   m.summaryError = undefined;
 });
 
@@ -72,7 +72,7 @@ describe('Communications › Slack logs', () => {
   it('shows the counts above the table', async () => {
     renderWithProviders(<SlackLogsPage />);
     expect(screen.getByRole('heading', { name: 'Slack logs' })).toBeInTheDocument();
-    for (const label of ['Total: 2', 'Sent: 1', 'Failed: 1', 'Support: 1', 'Finance: 1']) {
+    for (const label of ['Total: 3', 'Sent: 2', 'Failed: 1', 'Support: 1', 'Finance: 1', 'Onboarding: 1']) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
     await screen.findByTestId('row-log-1');
@@ -122,10 +122,18 @@ describe('Communications › Slack logs', () => {
       { value: 'SENT', label: 'Sent' },
       { value: 'FAILED', label: 'Failed' },
     ]);
-    expect(options('portal').map((o) => o.value)).toEqual(['SUPPORT', 'FINANCE']);
-    // All six Support and thirteen Finance events can be picked.
-    expect(options('event')).toHaveLength(19);
+    expect(options('portal').map((o) => o.value)).toEqual(['SUPPORT', 'FINANCE', 'ONBOARDING']);
+    // All six Support, thirteen Finance and two Onboarding events can be picked.
+    expect(options('event')).toHaveLength(21);
+    expect(options('event').map((o) => o.value)).toContain('ONBOARDING_EXTERNAL_SURVEY_RESPONSE');
     expect(options('event')).toContainEqual({ value: 'FINANCE_EXPENSE_CLAIM', label: 'Expense claim' });
+  });
+
+  it('reads an older server without an Onboarding count as zero', async () => {
+    m.summary = { __typename: 'SlackAlertLogSummary', total: 2, sent: 1, failed: 1, support: 1, finance: 1 };
+    renderWithProviders(<SlackLogsPage />);
+    expect(screen.getByText('Onboarding: 0')).toBeInTheDocument();
+    await screen.findByTestId('row-log-1');
   });
 
   it('says why the counts are missing instead of showing none', async () => {

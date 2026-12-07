@@ -13,9 +13,10 @@ const TILES = [
   { key: 'failed', color: 'error' },
   { key: 'support', color: 'default' },
   { key: 'finance', color: 'default' },
+  { key: 'onboarding', color: 'default' },
 ] as const;
 
-/** Communications › Slack › Logs: what Support and Finance posted on Slack, filterable. */
+/** Communications › Slack › Logs: what Support, Finance and Onboarding posted on Slack, filterable. */
 export default function SlackLogsPage() {
   const { t } = useSlackAlertsTranslation();
   const client = useApolloClient();
@@ -32,7 +33,7 @@ export default function SlackLogsPage() {
       {summary && (
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {TILES.map(({ key, color }) => (
-            <Chip key={key} color={color} variant="outlined" label={[t(`slackAlerts.logs.${key}`), summary[key]].join(': ')} />
+            <Chip key={key} color={color} variant="outlined" label={[t(`slackAlerts.logs.${key}`), summary[key] ?? 0].join(': ')} />
           ))}
         </Stack>
       )}

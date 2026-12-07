@@ -1,6 +1,6 @@
 import { gql } from '@apollo/client';
 
-/** Every Slack alert Support and Finance posted or tried to, as a server-side table page. */
+/** Every Slack alert Support, Finance and Onboarding posted or tried to, as a server-side table page. */
 export const SLACK_ALERT_LOGS = gql`
   query SlackAlertLogs($query: TableQueryInput) {
     slackAlertLogs(query: $query) {
@@ -34,6 +34,7 @@ export const SLACK_ALERT_LOG_SUMMARY = gql`
       failed
       support
       finance
+      onboarding
     }
   }
 `;

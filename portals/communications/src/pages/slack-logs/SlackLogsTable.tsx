@@ -3,7 +3,7 @@ import { Box, Chip, IconButton, Stack, Tooltip, Typography } from '@mui/material
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ForumIcon from '@mui/icons-material/Forum';
 import { DuncitTable, dateColumn, type DuncitColumn, type TableFetch } from '@duncit/table';
-import { FINANCE_ALERT_EVENTS, SUPPORT_ALERT_EVENTS, type SlackAlertLog } from '@duncit/slack';
+import { FINANCE_ALERT_EVENTS, ONBOARDING_ALERT_EVENTS, SUPPORT_ALERT_EVENTS, type SlackAlertLog } from '@duncit/slack';
 import { useSlackAlertsTranslation } from '@duncit/slack/mui';
 
 interface Props {
@@ -42,7 +42,7 @@ function LinksCell({ row, openRecord, openSlack }: Readonly<{ row: SlackAlertLog
 export default function SlackLogsTable({ fetchRows }: Readonly<Props>) {
   const { t } = useSlackAlertsTranslation();
   const columns = useMemo<DuncitColumn<SlackAlertLog>[]>(() => {
-    const events = [...SUPPORT_ALERT_EVENTS, ...FINANCE_ALERT_EVENTS].map((value) => ({
+    const events = [...SUPPORT_ALERT_EVENTS, ...FINANCE_ALERT_EVENTS, ...ONBOARDING_ALERT_EVENTS].map((value) => ({
       value,
       label: t(`slackAlerts.event.${value}.label`),
     }));
@@ -55,7 +55,7 @@ export default function SlackLogsTable({ fetchRows }: Readonly<Props>) {
         headerName: t('slackAlerts.logs.portal'),
         width: 115,
         type: 'enum',
-        options: (['SUPPORT', 'FINANCE'] as const).map((value) => ({ value, label: t(`slackAlerts.portal.${value}`) })),
+        options: (['SUPPORT', 'FINANCE', 'ONBOARDING'] as const).map((value) => ({ value, label: t(`slackAlerts.portal.${value}`) })),
         valueGetter: (row) => t(`slackAlerts.portal.${row.portal}`),
       },
       {

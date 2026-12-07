@@ -3580,3 +3580,14 @@ export {
   type CrmLeadsDashWordedGroup,
   type CrmLeadsDashWords,
 } from './crm-leads-dashboard';
+
+// External survey answers on the CRM lead page (portal + CRM app) and the Admin user page.
+export {
+  EXTERNAL_SURVEY_AUDIENCE_KEYS,
+  externalSurveyAnswerView,
+  externalSurveyAudienceKey,
+  externalSurveyDurationMs,
+  externalSurveyRespondedAt,
+  type ExternalSurveyAnswerLike,
+  type ExternalSurveyAnswerView,
+} from './external-survey-records';

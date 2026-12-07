@@ -14,6 +14,7 @@ import { leadCampaignsTab } from '../../components/leadCampaignsTab';
 import { leadServicesTab } from '../../components/leadServicesTab';
 import { leadMediaTab } from '../../components/lead-media/leadMediaTab';
 import { leadVerificationTab } from '../../components/lead-verification-tab/leadVerificationTab';
+import { leadExternalSurveysTab } from '../../components/external-surveys/leadExternalSurveysTab';
 import CommsLogsSection from '../../components/CommsLogsSection';
 import { socialChatsTab } from '../../components/social-chats/socialChatsTab';
 import ManualLogsTab from '../../components/ManualLogsTab';
@@ -139,6 +140,7 @@ export function buildEcommLeadTabs(lead: EcommLead, t: Translate): LeadTab[] {
     leadServicesTab(lead.services_offered, t),
     leadMediaTab('ECOMM_LEAD', lead.id, t),
     leadVerificationTab('ECOMM_LEAD', lead.id, t),
+    leadExternalSurveysTab('ECOMM_LEAD', lead.id, t),
     {
       value: 'survey',
       label: t('crm.common.survey'),

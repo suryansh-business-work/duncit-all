@@ -15,6 +15,7 @@ import { leadServicesTab } from '../../../components/leadServicesTab';
 import { leadSocialTab } from '../../../components/leadSocialTab';
 import { leadMediaTab } from '../../../components/lead-media/leadMediaTab';
 import { leadVerificationTab } from '../../../components/lead-verification-tab/leadVerificationTab';
+import { leadExternalSurveysTab } from '../../../components/external-surveys/leadExternalSurveysTab';
 import CommsLogsSection from '../../../components/CommsLogsSection';
 import { socialChatsTab } from '../../../components/social-chats/socialChatsTab';
 import ManualLogsTab from '../../../components/ManualLogsTab';
@@ -75,6 +76,7 @@ export function buildHostLeadTabs({ lead, t, followUpLabel, preferredDate }: Bui
     leadServicesTab(lead.services_offered, t),
     leadMediaTab('HOST_LEAD', lead.id, t),
     leadVerificationTab('HOST_LEAD', lead.id, t),
+    leadExternalSurveysTab('HOST_LEAD', lead.id, t),
 
     {
       value: 'survey',

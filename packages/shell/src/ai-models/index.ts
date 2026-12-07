@@ -4,3 +4,6 @@ export { ModelNotice } from './ModelNotice';
 export { EffortSelect, type EffortSelectProps } from './EffortSelect';
 export { ModelSelect, type ModelSelectProps } from './ModelSelect';
 export { RhfModelSelect, type RhfModelSelectProps } from './RhfModelSelect';
+export { ChatModelPicker, type ChatModelPickerProps } from './ChatModelPicker';
+export { AI_CHAT_MODEL_PROVIDERS, type ChatModelOption, type ChatProviderOption } from './chatModelQueries';
+export { DEFAULT_CHAT_MODEL_CHOICE, readChoice, useChatModelChoice, type ChatModelChoice } from './useChatModelChoice';

@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { notifyError } from '@duncit/dialogs';
-import { useTranslation } from '@duncit/shell';
+import { useTranslation, type ChatModelChoice } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
-import { REEL_PROJECT, SEND_REEL_MESSAGE } from '../../queries';
+import { SEND_REEL_MESSAGE } from '../../queries';
 
 /** A request on its way to the editor: shown in the transcript before the server has it. */
 export interface PendingTurn {
@@ -24,27 +24,26 @@ function fileNameOf(url: string): string {
 /**
  * One chat turn with the editor.
  *
- * A turn takes as long as the model does — several seconds — so the request is
- * drawn at once and the reply's place is held by a "working" line. When the
- * server answers, the reel is refetched and the real transcript replaces both;
- * the same refetch is what swaps the new edit into the player.
+ * A turn takes as long as the model does — a few seconds — so the request is
+ * drawn at once and the reply's place is held by a "working" line. The server
+ * answers with the whole reel, which Apollo writes over the cached one: the
+ * real transcript replaces both, and the new edit reaches the player, with no
+ * second read of the reel in between.
  */
 export function useReelChat(projectId: string) {
   const { t } = useTranslation();
   const [pending, setPending] = useState<PendingTurn | null>(null);
-  const [sendMutation] = useMutation(SEND_REEL_MESSAGE, {
-    refetchQueries: [{ query: REEL_PROJECT, variables: { id: projectId } }],
-    awaitRefetchQueries: true,
-  });
+  const [sendMutation] = useMutation(SEND_REEL_MESSAGE);
 
   /** Answers true when the turn went through, so the composer knows to clear. */
   const send = useCallback(
-    async (text: string, imageUrls: string[]): Promise<boolean> => {
+    async (text: string, imageUrls: string[], choice?: ChatModelChoice): Promise<boolean> => {
       setPending({ text, imageUrls });
       let sent = true;
       try {
         const uploads = imageUrls.map((url) => ({ url, name: fileNameOf(url) }));
-        await sendMutation({ variables: { input: { project_id: projectId, text, uploads } } });
+        const pick = choice?.model ? { model: choice.model, effort: choice.effort || null } : {};
+        await sendMutation({ variables: { input: { project_id: projectId, text, uploads, ...pick } } });
       } catch (error) {
         notifyError(parseApiError(error, t('ai.reels.chat.sendFailed')));
         sent = false;

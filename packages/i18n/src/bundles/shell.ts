@@ -9,6 +9,36 @@ export const SHELL_BUNDLE: NestedCatalogue = {
     },
   },
   shell: {
+    /** The mic, voice typing modes and round send every staff portal chat shares (@duncit/shell chat-voice). */
+    chatVoice: {
+      mic: 'Speak your message',
+      micUnsupported: 'Voice input is not supported in this browser.',
+      micDenied: 'Microphone access was refused. Allow it in the browser to speak a message.',
+      micFailed: 'Your voice message could not be transcribed. Try again or type it.',
+      micNothing: 'Nothing could be heard. Try again closer to the microphone.',
+      micCancel: 'Cancel',
+      micDone: 'Stop and edit',
+      micSend: 'Stop and send',
+      micListening: 'Listening…',
+      micReading: 'Turning your voice into text…',
+      micModeOpen: 'Voice typing options',
+      micModeTitle: 'Voice typing',
+      micModeUnavailable: 'Live words are not available in this browser. Your words will appear after you stop.',
+      micModeLive: 'Live',
+      micModeLiveHint: 'Words appear as you speak.',
+      micModeAccurate: 'Live + accuracy check',
+      micModeAccurateHint: 'Words appear as you speak, then your voice is read again when you stop for a more accurate result.',
+      send: 'Send',
+      sending: 'Sending…',
+    },
+    /** A chat's provider → model → effort picker (@duncit/shell ChatModelPicker). */
+    chatModel: {
+      provider: 'Provider',
+      model: 'Model',
+      notConfigured: '{provider} is not set up. Add its API key in the Tech portal.',
+      noModels: '{provider} offers no models here yet.',
+      loadFailed: 'The model list could not be loaded: {reason}',
+    },
     /**
      * The OpenAI model picker (@duncit/shell ModelSelect) wherever a console
      * chooses a model: the Tech portal, the AI portal and Duncit Intel.

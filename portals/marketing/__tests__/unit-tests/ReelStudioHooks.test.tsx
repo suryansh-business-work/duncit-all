@@ -205,6 +205,20 @@ describe('useReelChat', () => {
     expect(result.current.pending).toBeNull();
   });
 
+  it('sends the model and effort picked in the chat, and leaves them out when no model is picked', async () => {
+    const { result } = renderHook(() => useReelChat(PROJECT_ID));
+    await act(() => result.current.send('trim it', [], { provider: 'ANTHROPIC', model: 'claude-opus-5-5', effort: 'high' }));
+    expect(mutationOf(SEND_REEL_MESSAGE)).toHaveBeenLastCalledWith({
+      variables: { input: { project_id: PROJECT_ID, text: 'trim it', uploads: [], model: 'claude-opus-5-5', effort: 'high' } },
+    });
+    await act(() => result.current.send('trim it', [], { provider: 'OPENAI', model: 'gpt-5.5', effort: '' }));
+    expect(mutationOf(SEND_REEL_MESSAGE)).toHaveBeenLastCalledWith({
+      variables: { input: { project_id: PROJECT_ID, text: 'trim it', uploads: [], model: 'gpt-5.5', effort: null } },
+    });
+    await act(() => result.current.send('trim it', [], { provider: 'ANTHROPIC', model: '', effort: '' }));
+    expect(mutationOf(SEND_REEL_MESSAGE)).toHaveBeenLastCalledWith({ variables: { input: { project_id: PROJECT_ID, text: 'trim it', uploads: [] } } });
+  });
+
   it('names each picture by its own file name, and falls back when the address has none', async () => {
     const { result } = renderHook(() => useReelChat(PROJECT_ID));
     await act(() =>

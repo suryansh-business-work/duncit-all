@@ -588,6 +588,38 @@ export type AgentTurnRole =
   | 'AGENT'
   | 'USER';
 
+/** One model a chat can be answered by. */
+export type AiChatModel = {
+  __typename?: 'AiChatModel';
+  /** What the provider uses when no effort is sent; empty when it does not say. */
+  default_effort: Scalars['String']['output'];
+  /** The efforts it accepts, least to most. Empty when it takes none. */
+  efforts: Array<Scalars['String']['output']>;
+  /** The provider's own model id, exactly as a chat sends it. */
+  id: Scalars['ID']['output'];
+  /** The provider's name for it. */
+  label: Scalars['String']['output'];
+};
+
+/** An AI provider a chat's model picker offers. */
+export type AiChatProvider =
+  | 'ANTHROPIC'
+  | 'OPENAI';
+
+/** One provider and the models it offers right now. */
+export type AiChatProviderOptions = {
+  __typename?: 'AiChatProviderOptions';
+  /** False when the provider's API key is not set in the Tech portal. */
+  configured: Scalars['Boolean']['output'];
+  /** The model a chat starts on when nothing is picked. */
+  default_model: Scalars['String']['output'];
+  /** Why the list could not be read; empty when it was. */
+  error: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  models: Array<AiChatModel>;
+  provider: AiChatProvider;
+};
+
 export type AiDummyEntity =
   | 'CLUB'
   | 'INVENTORY_PRODUCT'
@@ -7655,6 +7687,22 @@ export type ChallengeWinnerRulesInput = {
 export type ChangePasswordInput = {
   new_password: Scalars['String']['input'];
   otp: Scalars['String']['input'];
+};
+
+/** A recording made in a staff portal chat, for the accuracy check. */
+export type ChatAudioInput = {
+  /** The recording, base64. At most 10 MB of audio. */
+  audio_base64: Scalars['String']['input'];
+  /** The language spoken, e.g. hi or en-IN; the reader guesses when empty. */
+  language?: InputMaybe<Scalars['String']['input']>;
+  /** Its audio type, e.g. audio/webm. */
+  mime: Scalars['String']['input'];
+};
+
+/** What was heard in a chat recording. */
+export type ChatAudioText = {
+  __typename?: 'ChatAudioText';
+  text: Scalars['String']['output'];
 };
 
 /** How long a chat stays muted. ALWAYS lasts until it is unmuted. */
@@ -31567,6 +31615,8 @@ export type Mutation = {
   toggleTutorialSave: TutorialSaveResult;
   /** Transcribe an uploaded sound file. Answers at once with the job; read it with transcriptionStatus. */
   transcribeAudio: SpeechJob;
+  /** Reads a staff portal chat recording again as text (the Live + accuracy check microphone mode). Rate-limited per person. */
+  transcribeChatAudio: ChatAudioText;
   /** Transcribe the sound of an uploaded video. Answers at once with the job. */
   transcribeVideo: SpeechJob;
   /** SCHEDULE, UNSCHEDULE, START, PAUSE, RESUME, COMPLETE, CANCEL or ARCHIVE. */
@@ -40582,6 +40632,11 @@ export type MutationToggleTutorialSaveArgs = {
 
 export type MutationTranscribeAudioArgs = {
   input: TranscribeFileInput;
+};
+
+
+export type MutationTranscribeChatAudioArgs = {
+  input: ChatAudioInput;
 };
 
 
@@ -51294,6 +51349,8 @@ export type Query = {
   /** Onboarding/admin: all slots for any venue (role-gated, no owner check). */
   adminVenueSlots: Array<VenueSlot>;
   agentAvailability: AgentAvailability;
+  /** What a chat's model picker offers: Anthropic's live model list and the OpenAI models switched on in the Tech portal, each with the efforts it accepts. */
+  aiChatModelProviders: Array<AiChatProviderOptions>;
   aiFeature: AiFeature;
   /** Every AI feature with its switch and usage. range_days defaults to 30, max 90. */
   aiFeatures: Array<AiFeature>;
@@ -54916,6 +54973,11 @@ export type QueryAdminVenueSlotsArgs = {
   from?: InputMaybe<Scalars['String']['input']>;
   to?: InputMaybe<Scalars['String']['input']>;
   venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryAiChatModelProvidersArgs = {
+  kind?: InputMaybe<OpenAiModelKind>;
 };
 
 
@@ -62871,6 +62933,10 @@ export type ReelMessage = {
 };
 
 export type ReelMessageInput = {
+  /** The effort for that model, one aiChatModelProviders lists for it; the model's own when empty. */
+  effort?: InputMaybe<Scalars['String']['input']>;
+  /** The model that answers this turn, exactly as aiChatModelProviders lists it; the Reel Studio prompt's model when empty. */
+  model?: InputMaybe<Scalars['String']['input']>;
   project_id: Scalars['ID']['input'];
   text: Scalars['String']['input'];
   uploads?: InputMaybe<Array<ReelUploadInput>>;

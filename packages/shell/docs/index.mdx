@@ -1086,6 +1086,12 @@ greeting, starter questions and composer hint come from `shell.askBot.bots.<key>
 <AskBotPanel botKey="onboarding" height={600} />
 ```
 
+The Ask Bot composer (dialog and panel) and the staff chat composer use the `chat-voice` kit, like Duncit
+Intel: `ChatMicButton` (dictation, with the Live / Live + accuracy check choice) sits right before the round
+`ChatSendButton`, and `ChatVoiceStrip` shows above the box, which is hidden (not removed) while listening.
+Spoken words are sent at once, or wait in the box while an answer or message is still on its way. In the
+staff chat the voice NOTE (an audio message) keeps its own waveform button, shown while nothing is typed.
+
 ## When AI is stopped by a limit
 
 `mountPortal` adds `aiLimitLink` to the console's Apollo client and mounts `AiLimitHost`, so any AI call a limit

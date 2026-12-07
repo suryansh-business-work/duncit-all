@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import type { ChatVoiceBox } from '@duncit/shell';
 import { renderWithProviders } from '../../../../__tests__/testkit';
 import { makeChannel } from '../../../../__tests__/mocks';
 
@@ -7,6 +8,18 @@ const dialogsMock = vi.hoisted(() => ({ notify: vi.fn() }));
 vi.mock('@duncit/dialogs', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/dialogs')>()), notify: dialogsMock.notify }));
 const uploader = vi.hoisted(() => ({ upload: vi.fn(), uploading: false }));
 vi.mock('@duncit/media-picker', () => ({ useImagekitDirectUpload: () => uploader }));
+// The microphone is the shared kit's own business: here it only says whether it is listening and hands over words.
+const voiceKit = vi.hoisted(() => ({ speaking: false, box: null as ChatVoiceBox | null }));
+vi.mock('@duncit/shell', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/shell')>()),
+  useChatVoice: (box: ChatVoiceBox) => {
+    voiceKit.box = box;
+    const dictation = { phase: voiceKit.speaking ? 'LISTENING' : 'IDLE', levels: [0, 0.5], heard: '', mode: 'LIVE', setMode: vi.fn(), liveSupported: true, start: vi.fn(async () => null) };
+    return { dictation, end: vi.fn(), speaking: voiceKit.speaking, reading: false };
+  },
+}));
+vi.mock('@duncit/user-context', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/user-context')>()), useAiSwitchedOff: () => false }));
+const speak = (words: string) => act(() => voiceKit.box?.send(words));
 
 import { ChatComposerForm, type ChatComposerFormProps } from '.';
 import { acceptOf, ruleFor } from './attachments';
@@ -28,6 +41,7 @@ const pick = (file: File) => fireEvent.change(screen.getByTestId('chat-file'), {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  voiceKit.speaking = false;
   uploader.uploading = false;
   uploader.upload.mockImplementation(async (_file: File, _folder: string, onProgress: (pct: number) => void) => {
     onProgress(40);
@@ -47,11 +61,82 @@ describe('ChatComposerForm', () => {
     await waitFor(() => expect(box()).toHaveValue(''));
   });
 
-  it('refuses an empty message and one the network would not take, counting an emoji as one', async () => {
-    const { onSend } = renderForm();
-    fireEvent.click(screen.getByTestId('chat-send'));
+  it('holds Send while there is nothing to send, and says why on Enter', async () => {
+    renderForm();
+    expect(screen.getByTestId('chat-send')).toBeDisabled();
+    fireEvent.change(box(), { target: { value: '   ' } });
+    expect(screen.getByTestId('chat-send')).toBeDisabled();
+    fireEvent.keyDown(box(), { key: 'Enter' });
     expect(await screen.findByText('Write a message, or attach a file or a location.')).toBeInTheDocument();
+    fireEvent.change(box(), { target: { value: 'Hi' } });
+    expect(screen.getByTestId('chat-send')).toBeEnabled();
+  });
+
+  it('shows a spinner in Send, and says it is busy, while a message goes out', () => {
+    renderForm({ busy: true });
+    fireEvent.change(box(), { target: { value: 'Hi' } });
+    const send = screen.getByTestId('chat-send');
+    expect(send).toBeDisabled();
+    expect(send).toHaveAttribute('aria-busy', 'true');
+    expect(send).toHaveAccessibleName('Sending…');
+    expect(within(send).getByRole('progressbar')).toBeInTheDocument();
+  });
+
+  it('puts the microphone beside Send, and swaps the box for the voice bar while listening', () => {
+    voiceKit.speaking = true;
+    renderForm();
+    expect(screen.getByRole('button', { name: 'Speak your message' })).toBeDisabled();
+    expect(screen.getByTestId('dictation-wave')).toBeInTheDocument();
+    // Hidden, not removed: what was typed is still there for after.
+    expect(screen.queryByRole('textbox', { name: 'Message' })).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'Message', hidden: true })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message', hidden: true }), { target: { value: 'Hi' } });
+    expect(screen.getByTestId('chat-send')).toBeDisabled();
+  });
+
+  it('sends spoken words at once, and gives the box what was typed for the voice to add to', async () => {
+    const { onSend } = renderForm({ max: 100 });
+    expect(screen.getByRole('button', { name: 'Speak your message' })).toBeEnabled();
+    fireEvent.change(box(), { target: { value: 'Hey' } });
+    expect(voiceKit.box?.text).toBe('Hey');
+    act(() => voiceKit.box?.setText((now) => `${now} there`));
+    expect(box()).toHaveValue('Hey there');
+    speak('See you Sunday');
+    await waitFor(() => expect(onSend).toHaveBeenCalledWith({ text: 'See you Sunday' }));
+    await waitFor(() => expect(box()).toHaveValue(''));
+  });
+
+  it('keeps spoken words in the box while a send is out', () => {
+    const onSend = vi.fn(async () => false);
+    renderForm({ busy: true, onSend });
+    speak('Busy now');
+    expect(box()).toHaveValue('Busy now');
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('keeps spoken words that are too long, or that did not go out, in the box', async () => {
+    const onSend = vi.fn(async () => false);
+    renderForm({ onSend });
+    speak('x'.repeat(11));
+    expect(await screen.findByText('A message here is at most 10 characters.')).toBeInTheDocument();
+    expect(onSend).not.toHaveBeenCalled();
+    speak('Short');
+    await waitFor(() => expect(onSend).toHaveBeenCalledWith({ text: 'Short' }));
+    expect(box()).toHaveValue('Short');
+  });
+
+  it('keeps spoken words in the box while a file goes up', () => {
+    uploader.uploading = true;
+    const { onSend } = renderForm();
+    speak('Wait');
+    expect(box()).toHaveValue('Wait');
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('refuses a message the network would not take, counting an emoji as one', async () => {
+    const { onSend } = renderForm();
     fireEvent.change(box(), { target: { value: 'x'.repeat(11) } });
+    fireEvent.click(screen.getByTestId('chat-send'));
     expect(await screen.findByText('A message here is at most 10 characters.')).toBeInTheDocument();
     fireEvent.change(box(), { target: { value: '🙂'.repeat(10) } });
     fireEvent.click(screen.getByTestId('chat-send'));

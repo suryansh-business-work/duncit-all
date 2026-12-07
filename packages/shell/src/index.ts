@@ -223,4 +223,23 @@ export {
   type ModelView,
   type OpenAiModelOptionsData,
   type RhfModelSelectProps,
+  ChatModelPicker,
+  AI_CHAT_MODEL_PROVIDERS,
+  DEFAULT_CHAT_MODEL_CHOICE,
+  useChatModelChoice,
+  type ChatModelPickerProps,
+  type ChatModelChoice,
+  type ChatModelOption,
+  type ChatProviderOption,
 } from './ai-models';
+export {
+  ChatMicButton,
+  ChatSendButton,
+  ChatVoiceStrip,
+  formTextSetter,
+  useChatTranscriber,
+  useChatVoice,
+  TRANSCRIBE_CHAT_AUDIO,
+  type ChatVoice,
+  type ChatVoiceBox,
+} from './chat-voice';

@@ -39,6 +39,25 @@ vi.mock('../src/staff-chat/voice/useVoiceNote', () => ({
   useVoiceNote: () => voiceState,
 }));
 
+// Dictation (speech typed into the box) without a real microphone: the phase
+// and the live words are set per test, the browser recorder never runs.
+const dictationState = vi.hoisted(() => ({
+  phase: 'IDLE' as 'IDLE' | 'LISTENING' | 'READING',
+  heard: '',
+  start: vi.fn(async () => null),
+  stop: vi.fn(async () => null as string | null),
+  cancel: vi.fn(async () => undefined),
+}));
+vi.mock('@duncit/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/ui')>()),
+  useDictation: () => ({ ...dictationState, levels: [0, 0, 0], mode: 'LIVE', setMode: vi.fn(), liveSupported: true }),
+}));
+// The schema mock answers every Boolean true, which would read as AI switched off.
+vi.mock('@duncit/user-context', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/user-context')>()),
+  useAiSwitchedOff: () => false,
+}));
+
 const testTheme = createTheme();
 
 const formats: ChatFormats = {
@@ -74,6 +93,8 @@ const wrap = (ui: React.ReactNode) =>
   );
 
 beforeEach(() => {
+  dictationState.phase = 'IDLE';
+  dictationState.heard = '';
   voiceState.recording = false;
   voiceState.seconds = 0;
   voiceState.level = 0;
@@ -344,6 +365,79 @@ describe('ChatComposer', () => {
 
     expect(voiceState.stop).toHaveBeenCalledWith(false);
     expect(spies.onVoiceNote).not.toHaveBeenCalled();
+  });
+});
+
+describe('ChatComposer — dictation and the round send', () => {
+  const composer = (over: Partial<Parameters<typeof ChatComposer>[0]> = {}) => {
+    const spies = { onSend: vi.fn(), onAttach: vi.fn(), onVoiceNote: vi.fn(), onTyping: vi.fn(), onShareLocation: vi.fn() };
+    const result = wrap(<ChatComposer sending={false} uploading={false} mentionNames={[]} enterToSend {...spies} {...over} />);
+    return { ...result, spies, box: result.container.querySelector('textarea') as HTMLTextAreaElement };
+  };
+
+  it('keeps send unpressable on an empty box and sends what was typed through it', () => {
+    const { box, spies, getByTestId } = composer();
+    expect(getByTestId('staff-chat-send')).toBeDisabled();
+
+    fireEvent.change(box, { target: { value: 'Court 2 at seven.' } });
+    fireEvent.click(getByTestId('staff-chat-send'));
+
+    expect(spies.onSend).toHaveBeenCalledWith('Court 2 at seven.');
+    expect(box.value).toBe('');
+  });
+
+  it('starts dictation from the mic beside send, apart from the voice-note button', () => {
+    const { getByRole } = composer();
+
+    fireEvent.click(getByRole('button', { name: 'Speak your message' }));
+
+    expect(dictationState.start).toHaveBeenCalledTimes(1);
+    expect(voiceState.start).not.toHaveBeenCalled();
+  });
+
+  it('hides the box (keeping what was typed) and shows the live strip while listening', () => {
+    const { box, getByText, getByRole } = composer();
+    fireEvent.change(box, { target: { value: 'Half typed' } });
+    dictationState.phase = 'LISTENING';
+    fireEvent.change(box, { target: { value: 'Half typed.' } });
+
+    expect(box).toBeInTheDocument();
+    expect(box).not.toBeVisible();
+    expect(box.value).toBe('Half typed.');
+    expect(getByText('Listening…')).toBeInTheDocument();
+    expect(getByRole('button', { name: 'Stop and send' })).toBeInTheDocument();
+  });
+
+  it('sends the spoken words at once when nothing is going out', async () => {
+    dictationState.phase = 'LISTENING';
+    dictationState.heard = 'See you at the court';
+    const { getByRole, spies, box } = composer();
+
+    fireEvent.click(getByRole('button', { name: 'Stop and send' }));
+    await settle();
+
+    expect(spies.onSend).toHaveBeenCalledWith('See you at the court');
+    expect(dictationState.cancel).toHaveBeenCalledTimes(1);
+    expect(box.value).toBe('');
+  });
+
+  it('puts the spoken words back in the box while a message is still going out', async () => {
+    dictationState.phase = 'LISTENING';
+    dictationState.heard = 'See you at the court';
+    const { getByRole, spies, box } = composer({ sending: true });
+
+    fireEvent.click(getByRole('button', { name: 'Stop and send' }));
+    await settle();
+
+    expect(spies.onSend).not.toHaveBeenCalled();
+    expect(box.value).toBe('See you at the court');
+  });
+
+  it('says the words are being read while the accuracy check runs', () => {
+    dictationState.phase = 'READING';
+    const { getByTestId } = composer();
+
+    expect(getByTestId('chat-voice-reading')).toHaveTextContent('Turning your voice into text…');
   });
 });
 

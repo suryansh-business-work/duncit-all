@@ -2,6 +2,7 @@ import { Box } from '@mui/material';
 import { MockedProvider } from '@apollo/client/testing/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { ASK_BOTS, ASK_BOT_CHAT, AskBotPanel } from '@duncit/shell';
+import { MY_AI_SWITCHED_OFF } from '@duncit/user-context';
 import { defineDemo } from '../../types';
 
 export interface AskBotPanelMock {
@@ -35,6 +36,8 @@ const mocksFor = (mock: AskBotPanelMock): MockedResponse[] => [
     result: { data: { askBotChat: { __typename: 'AskBotReply', answer: mock.answer, links: [], followups: mock.followups } } },
     maxUsageCount: Number.POSITIVE_INFINITY,
   },
+  // The composer's microphone asks whether AI is switched off for this person.
+  { request: { query: MY_AI_SWITCHED_OFF }, result: { data: { myAiSwitchedOff: false } }, maxUsageCount: Number.POSITIVE_INFINITY },
 ];
 
 export const askBotPanelDemo = defineDemo<AskBotPanelMock>({

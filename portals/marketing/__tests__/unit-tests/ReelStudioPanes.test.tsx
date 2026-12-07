@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { AI_PROMPTS } from '@duncit/ai-prompts';
-import { REEL_DRIVE_FOLDER, REEL_DRIVE_STATUS } from '../../src/pages/reels/queries';
+import { REEL_DRIVE_FOLDER, REEL_DRIVE_STATUS, SEND_REEL_MESSAGE } from '../../src/pages/reels/queries';
 import ChatBubble, { type BubbleTone } from '../../src/pages/reels/studio/chat/ChatBubble';
-import ChatPanel from '../../src/pages/reels/studio/chat/ChatPanel';
+import ChatPanel, { REEL_CHAT_MODEL_KEY } from '../../src/pages/reels/studio/chat/ChatPanel';
 import ChatTranscript from '../../src/pages/reels/studio/chat/ChatTranscript';
 import ExportDialog from '../../src/pages/reels/studio/export/ExportDialog';
 import type { ReelExport } from '../../src/pages/reels/studio/export/useReelExport';
@@ -19,7 +19,7 @@ import StudioToolbar from '../../src/pages/reels/studio/StudioToolbar';
 import type { ReelActions } from '../../src/pages/reels/studio/useReelActions';
 import type { ReelAsset, ReelDriveEntry, ReelMessage, ReelProject, ReelScene } from '../../src/pages/reels/types';
 import { renderWithProviders } from '../testkit';
-import { answerQuery, reelMessage, resetApollo } from '../mocks/reel-apollo-mock';
+import { answerQuery, mutationOf, reelMessage, resetApollo } from '../mocks/reel-apollo-mock';
 
 const confirm = vi.hoisted(() => vi.fn());
 const player = vi.hoisted(() => ({ seekTo: vi.fn(), props: {} as Record<string, unknown> }));
@@ -445,6 +445,21 @@ describe('ChatPanel', () => {
     expect(screen.getByTestId('reel-chat-form')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('reel-chat-restore-m2'));
     expect(studio.restoreVersion).toHaveBeenCalledWith('m2');
+  });
+
+  it('sends each request with the model and effort last picked on this browser', async () => {
+    globalThis.localStorage.setItem(REEL_CHAT_MODEL_KEY, JSON.stringify({ provider: 'ANTHROPIC', model: 'claude-opus-5-5', effort: 'high' }));
+    answerQuery(AI_PROMPTS, { data: { aiPrompts: [] } });
+    renderWithProviders(<ChatPanel project={project({})} actions={actions()} />);
+    fireEvent.change(screen.getByTestId('reel-chat-text'), { target: { value: 'trim it' } });
+    await waitFor(() => expect(screen.getByTestId('reel-chat-send')).toBeEnabled());
+    fireEvent.click(screen.getByTestId('reel-chat-send'));
+    await waitFor(() =>
+      expect(mutationOf(SEND_REEL_MESSAGE)).toHaveBeenCalledWith({
+        variables: { input: expect.objectContaining({ text: 'trim it', model: 'claude-opus-5-5', effort: 'high' }) },
+      })
+    );
+    globalThis.localStorage.removeItem(REEL_CHAT_MODEL_KEY);
   });
 });
 

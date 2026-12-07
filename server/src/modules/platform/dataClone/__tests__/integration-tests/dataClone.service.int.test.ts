@@ -238,6 +238,40 @@ describe('dataCloneService.start', () => {
     expect(await DataCloneJobModel.countDocuments()).toBe(1);
   });
 
+  it('copies sealed bank, PAN, address and location fields as null and keeps the rest of each record', async () => {
+    const sealed = 'enc:v1:aXY=:dGFn:Y3Q=';
+    await source.collection('hr_employees').insertMany([
+      { _id: 'e1', name: 'Asha', bank: { account_number_sealed: sealed, account_last4: '1234', pan_sealed: sealed, pan_last4: '567F', ifsc: 'HDFC0001' } },
+      { _id: 'e2', name: 'Ravi', bank: { account_number_sealed: null, pan_sealed: null } },
+    ]);
+    await source.collection('hr_payroll_lines').insertMany([
+      { _id: 'l1', net_paise: 5_000_00, bank: { account_number_sealed: sealed, account_last4: '1234', ifsc: 'HDFC0001' } },
+      { _id: 'l2', net_paise: 4_000_00, bank: null },
+    ]);
+    await source.collection('portalsecurityverifications').insertOne({ _id: 'v1', portal: 'admin', ip_sealed: sealed, location_sealed: sealed, ip_hash: 'h' });
+    await source.collection('hr_bank_change_requests').insertOne({ _id: 'r1', account_number_sealed: sealed });
+
+    const job = await settled((await dataCloneService.start(OPERATOR)).id);
+
+    expect(job.status).toBe('SUCCEEDED');
+    expect(await target.collection('hr_employees').find().sort({ _id: 1 }).toArray()).toEqual([
+      { _id: 'e1', name: 'Asha', bank: { account_number_sealed: null, account_last4: '1234', pan_sealed: null, pan_last4: '567F', ifsc: 'HDFC0001' } },
+      { _id: 'e2', name: 'Ravi', bank: { account_number_sealed: null, pan_sealed: null } },
+    ]);
+    expect(await target.collection('hr_payroll_lines').find().sort({ _id: 1 }).toArray()).toEqual([
+      { _id: 'l1', net_paise: 5_000_00, bank: null },
+      { _id: 'l2', net_paise: 4_000_00, bank: null },
+    ]);
+    expect(await target.collection('portalsecurityverifications').findOne({ _id: 'v1' })).toEqual({
+      _id: 'v1',
+      portal: 'admin',
+      ip_sealed: null,
+      location_sealed: null,
+      ip_hash: 'h',
+    });
+    expect(await target.collection('hr_bank_change_requests').countDocuments()).toBe(0);
+  });
+
   it('copies every cloneable collection with its indexes, replacing what staging had', async () => {
     const alphas = [
       { _id: 'a1', code: 'A-1', n: 1 },

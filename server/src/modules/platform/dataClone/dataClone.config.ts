@@ -58,6 +58,9 @@ export const EXCLUDED_COLLECTIONS: readonly string[] = [
   'google_drive_accounts',
   'intel_gmail_accounts',
   'openwasettings',
+  // Bank change requests: the requested account number is sealed and required,
+  // so it cannot be blanked like the fields in SCRUBBED_FIELDS below.
+  'hr_bank_change_requests',
 
   // App Web Simulator. Accounts are sealed sign-in details; sessions, recordings
   // and their files belong to the stack whose browsers and disk made them.
@@ -124,6 +127,19 @@ export const EXCLUDED_COLLECTIONS: readonly string[] = [
   // server running the clone, mid-clone.
   'datacloneconnections',
 ];
+
+/**
+ * Fields the clone copies as null. Each is sealed with production's
+ * SOCIAL_TOKEN_KEY, which staging cannot open, and holds a real person's bank
+ * account, PAN, address or location. Every field here is nullable, and its
+ * readers already treat null as "not given" (a payroll line without a bank is
+ * never paid out), so staging keeps the rest of each record.
+ */
+export const SCRUBBED_FIELDS: Readonly<Record<string, readonly string[]>> = {
+  hr_employees: ['bank.account_number_sealed', 'bank.pan_sealed'],
+  hr_payroll_lines: ['bank'],
+  portalsecurityverifications: ['ip_sealed', 'location_sealed'],
+};
 
 const CONFIG_ERROR_CODE = 'BAD_USER_INPUT';
 

@@ -5,8 +5,8 @@ import {
   configuredIdentifier,
   isPrivateApp,
   isProductionTarget,
+  appOwningIdentifier,
   MOBILE_APPS,
-  otherApp,
   targetPlatform,
   type MobileReleaseTarget,
 } from '@modules/platform/appBuild/appRegistry';
@@ -36,23 +36,21 @@ type ReleasableBuild = Pick<IAppBuild, 'app' | 'bundle_id'>;
 
 /**
  * The artifact is this app's own: it was built under the identifier set for its
- * app, and that identifier is not the other app's. An old member build that
- * never reported an identifier is let through with a warning; a CRM build is not.
+ * app, and that identifier is no other app's. An old member build that never
+ * reported an identifier is let through with a warning; any other app's is not.
  */
 async function identityCheck(build: ReleasableBuild, target: MobileReleaseTarget): Promise<ReleaseCheck> {
   const app = appOf(build.app);
   const platform = targetPlatform(target);
-  const [identifier, other] = await Promise.all([
-    configuredIdentifier(app, platform),
-    configuredIdentifier(otherApp(app), platform),
-  ]);
+  const identifier = await configuredIdentifier(app, platform);
   const { name } = MOBILE_APPS[app];
   if (!identifier) return block('identity', `No identifier is set for ${name}. Add it in Environment Variables → Builds & releases.`);
-  if (identifier === other) return block('identity', `${name} and ${MOBILE_APPS[otherApp(app)].name} have the same identifier (${identifier}). Each needs its own.`);
+  const other = await appOwningIdentifier(app, platform, identifier);
+  if (other) return block('identity', `${name} and ${MOBILE_APPS[other].name} have the same identifier (${identifier}). Each needs its own.`);
   if (!build.bundle_id) {
-    return app === 'CRM'
-      ? block('identity', `This build did not report its identifier, so it cannot be shown to be ${name}.`)
-      : warn('identity', 'This build is from before builds reported their identifier.');
+    return app === 'DUNCIT'
+      ? warn('identity', 'This build is from before builds reported their identifier.')
+      : block('identity', `This build did not report its identifier, so it cannot be shown to be ${name}.`);
   }
   if (build.bundle_id !== identifier) {
     return block('identity', `This build is ${build.bundle_id}, but ${name} is released as ${identifier}.`);

@@ -515,12 +515,12 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
   {
     name: 'mobile_apps_status',
     title: 'Where the mobile apps stand',
-    description: 'Duncit and Duncit CRM on Android and iOS: latest builds and releases, what can go out, open rejections and unfinished setup.',
-    arguments: [{ name: 'app', description: 'DUNCIT or CRM. Leave empty for both.' }],
+    description: 'Duncit, Duncit CRM and Venue Studio on Android and iOS: latest builds and releases, what can go out, open rejections and unfinished setup.',
+    arguments: [{ name: 'app', description: 'DUNCIT, CRM or VENUE. Leave empty for all three.' }],
     tools: ['tech_mobile_apps', 'tech_mobile_release_readiness', 'tech_store_releases', 'tech_mobile_app_config'],
     render: (args) =>
       lines(
-        `Tell me where ${promptValue(args.app) ?? 'both mobile applications'} stand today. Keep Duncit (DUNCIT) and Duncit CRM (CRM) apart throughout.`,
+        `Tell me where ${promptValue(args.app) ?? 'all three mobile applications'} stand today. Keep Duncit (DUNCIT), Duncit CRM (CRM) and Venue Studio (VENUE) apart throughout.`,
         '1. Call tech_mobile_apps: for each platform give the latest build and its status, the latest release, whether the store is connected, and open issues.',
         '2. Call tech_mobile_release_readiness: say what can go out now, and for the rest every blocker in plain words.',
         '3. Call tech_store_releases for each store that is configured: give each version and its release_state exactly as the store reports it. A submission is not a release.',
@@ -532,9 +532,9 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
   {
     name: 'release_mobile_app',
     title: 'Release a mobile app',
-    description: 'Send a build of Duncit or Duncit CRM to testing or production, with the release check read and agreed first.',
+    description: 'Send a build of Duncit, Duncit CRM or Venue Studio to testing or production, with the release check read and agreed first.',
     arguments: [
-      { name: 'app', description: 'DUNCIT or CRM.' },
+      { name: 'app', description: 'DUNCIT, CRM or VENUE.' },
       { name: 'target', description: 'PLAY_INTERNAL, PLAY_CLOSED, PLAY_PRODUCTION, TESTFLIGHT or APP_REVIEW.' },
       { name: 'build', description: 'Which build (DUN-BLD number or version). Leave empty for the newest.' },
     ],
@@ -547,12 +547,12 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
     ],
     render: (args) =>
       lines(
-        `Help me release ${promptValue(args.build) ?? 'the newest build'} of ${promptValue(args.app) ?? 'an application I name (DUNCIT or CRM)'} to ${promptValue(args.target) ?? 'a target I name'}.`,
+        `Help me release ${promptValue(args.build) ?? 'the newest build'} of ${promptValue(args.app) ?? 'an application I name (DUNCIT, CRM or VENUE)'} to ${promptValue(args.target) ?? 'a target I name'}.`,
         '1. If the application or the target is missing, ask me. Never guess which application.',
         '2. Find the build with tech_app_builds_table (app, platform, app_env PRODUCTION) and confirm it with me.',
         '3. Call tech_release_preflight. Show me the application, identifier, version, build number, organizations, release notes and every check that is not PASS. If anything is BLOCK, stop and tell me how to fix it.',
         `4. Ask me to say yes. Only then push: tech_push_app_build_to_play_store (INTERNAL, CLOSED or PRODUCTION) for Android, tech_push_app_build_to_app_store (TESTFLIGHT or APP_STORE) for iOS, with ${META_REASON} and ${META_CONFIRM}: true. A production release also needs confirm with the app, identifier and version exactly as the preflight gave them and a new idempotency_key.`,
-        '5. For Duncit on Google Play production, ask me whether to start a staged rollout and at what percentage. Duncit CRM has none.',
+        '5. For Duncit or Venue Studio on Google Play production, ask me whether to start a staged rollout and at what percentage. Duncit CRM has none.',
         '6. Read tech_mobile_release_history until it is no longer uploading or processing, and report the state it gives, never a better one. If it failed, give me its error and do not push again without my yes.',
         DATA_RULE
       ),
@@ -562,7 +562,7 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
     title: 'Handle a store rejection',
     description: 'Read the open App Store and Google Play rejections, what the advice says, and prepare the next submission.',
     arguments: [
-      { name: 'app', description: 'DUNCIT or CRM. Leave empty for both.' },
+      { name: 'app', description: 'DUNCIT, CRM or VENUE. Leave empty for all three.' },
       { name: 'store', description: 'APP_STORE or GOOGLE_PLAY. Leave empty for both.' },
     ],
     tools: [
@@ -576,7 +576,7 @@ export const MCP_PROMPTS: readonly McpPrompt[] = [
     ],
     render: (args) =>
       lines(
-        `Help me with the rejections of ${promptValue(args.app) ?? 'both mobile applications'} on ${promptValue(args.store) ?? 'both stores'}.`,
+        `Help me with the rejections of ${promptValue(args.app) ?? 'all three mobile applications'} on ${promptValue(args.store) ?? 'both stores'}.`,
         '1. Call tech_store_releases for each application and store. List every open issue: version, state, the reviewer’s message and the advice.',
         '2. Google Play never reports a rejection, and Apple never sends the reviewer’s message. If I have one, ask me to paste it, and keep it word for word with tech_log_store_rejection (a new issue) or tech_set_store_issue_reviewer_message (an open one).',
         '3. Compare the advice with tech_store_listing of that application and platform. Suggest changes; save them with tech_update_store_listing only after I say yes, never with the other application’s text or images.',

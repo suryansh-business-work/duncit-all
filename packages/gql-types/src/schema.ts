@@ -2571,12 +2571,14 @@ export type AppBuild = {
   workflow_run_url: Scalars['String']['output'];
 };
 
-/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. Builds from before the CRM app existed are DUNCIT. */
+/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE is Venue Studio by Duncit, the public app for venue owners. Builds from before the CRM app existed are DUNCIT. */
 export type AppBuildApp =
   /** The internal Duncit CRM app (app/crm-app). */
   | 'CRM'
   /** The member app (app/mobile-app). */
-  | 'DUNCIT';
+  | 'DUNCIT'
+  /** Venue Studio by Duncit, the public app for venue owners (app/venue-app). */
+  | 'VENUE';
 
 /**
  * One push of a build's IPA to TestFlight or App Review. A build keeps every one,
@@ -2751,6 +2753,10 @@ export type AppBuildSettings = {
    * it, and the reason is what they say when pressed.
    */
   play_store_configured: Scalars['Boolean']['output'];
+  /** Where production Venue Studio builds are announced. Null sends them to the member app's builds channel. */
+  venue_channel?: Maybe<Scalars['String']['output']>;
+  /** Where staging Venue Studio builds are announced. Null sends them to the Venue Studio production channel. */
+  venue_staging_channel?: Maybe<Scalars['String']['output']>;
 };
 
 /**
@@ -27887,6 +27893,16 @@ export type Mutation = {
   answerPodChallengeQuiz: PodChallenge;
   /** Authorise one build-artifact upload through the server. Tech/Super admin only. */
   appBuildUploadAuth: AppBuildUploadAuth;
+  /**
+   * Everything an app's own iOS workflow (crm-ios-build, venue-ios-build) signs
+   * and uploads with, for that app's bundle ID on the APP_STORE_CONNECT env
+   * entry. These apps sign with the member app's current Apple Distribution
+   * certificate; the first call after that certificate changes registers the
+   * bundle ID if Apple has not seen it and makes an App Store profile for it,
+   * which is why this is a mutation. Refused for DUNCIT, whose workflow reads
+   * iosSigningBundle. Tech/Super admin only.
+   */
+  appIosSigningBundle: IosSigningBundle;
   /**  Appeal a deduction on your own account or venue. Once per deduction.  */
   appealHealthAdjustment: HealthAppealReceipt;
   /** Employee console: ask for leave. Your reporting manager decides, or HR when you have none. */
@@ -28999,9 +29015,9 @@ export type Mutation = {
    * Make a new iOS signing identity at Apple with the App Store Connect key:
    * registers the bundle ID and its capabilities if missing, then creates an
    * Apple Distribution certificate and an App Store profile. The previous
-   * identity is kept and not revoked. For Duncit CRM it makes a profile for the
-   * CRM bundle ID on the current certificate. app left out, the member app.
-   * Tech/Super admin only.
+   * identity is kept and not revoked. For Duncit CRM and Venue Studio it makes a
+   * profile for that app's bundle ID on the current certificate. app left out,
+   * the member app. Tech/Super admin only.
    */
   generateIosSigning: IosSigning;
   generateLeadSurveyLink: LeadSurveyEntry;
@@ -32211,6 +32227,11 @@ export type MutationAnswerPodChallengeQuizArgs = {
   id: Scalars['ID']['input'];
   option_index: Scalars['Int']['input'];
   tool_instance_id: Scalars['String']['input'];
+};
+
+
+export type MutationAppIosSigningBundleArgs = {
+  app: AppBuildApp;
 };
 
 
@@ -75311,6 +75332,10 @@ export type UpdateAppBuildSettingsInput = {
   ios_channel?: InputMaybe<Scalars['String']['input']>;
   /** Slack channel ID staging iOS builds announce to. Empty sends them to the production channel. */
   ios_staging_channel?: InputMaybe<Scalars['String']['input']>;
+  /** Slack channel ID production Venue Studio builds announce to. Empty falls back to the member app's builds channel. */
+  venue_channel?: InputMaybe<Scalars['String']['input']>;
+  /** Slack channel ID staging Venue Studio builds announce to. Empty falls back to the Venue Studio production channel. */
+  venue_staging_channel?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type UpdateAppSettingsInput = {

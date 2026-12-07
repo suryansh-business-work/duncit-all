@@ -49,6 +49,8 @@ const secrets = registry.githubSecrets as unknown as Record<string, { label: str
 const RUNTIME_SECTIONS: Record<AppBuildApp, readonly EnvCategory[]> = {
   DUNCIT: ['GOOGLE_OAUTH', 'APPLE_SIGNIN', 'TRUECALLER', 'MSG91', 'GOOGLE_MAPS', 'RAZORPAY'],
   CRM: ['TWILIO', 'EMAIL'],
+  // Venue Studio ships the member app's sign-in and venue screens, minus Truecaller.
+  VENUE: ['GOOGLE_OAUTH', 'APPLE_SIGNIN', 'MSG91', 'GOOGLE_MAPS', 'RAZORPAY'],
 };
 
 /** The environment sections that hold the stores' own credentials. */
@@ -78,9 +80,22 @@ const STORE_FIELDS: Record<AppBuildApp, Record<(typeof STORE_SECTIONS)[number], 
       'APP_STORE_CONNECT_CRM_BUNDLE_ID',
     ],
   },
+  VENUE: {
+    GOOGLE_PLAY: [
+      'GOOGLE_PLAY_VENUE_SERVICE_ACCOUNT_JSON',
+      'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON',
+      'GOOGLE_PLAY_VENUE_PACKAGE_NAME',
+    ],
+    APP_STORE_CONNECT: [
+      'APP_STORE_CONNECT_ISSUER_ID',
+      'APP_STORE_CONNECT_KEY_ID',
+      'APP_STORE_CONNECT_PRIVATE_KEY',
+      'APP_STORE_CONNECT_VENUE_BUNDLE_ID',
+    ],
+  },
 };
 
-/** The GitHub secrets an Android build is signed with on the runner. Both apps use the same upload key. */
+/** The GitHub secrets an Android build is signed with on the runner. Every app uses the same upload key. */
 const ANDROID_SIGNING_SECRETS = [
   'ANDROID_UPLOAD_KEYSTORE_BASE64',
   'ANDROID_UPLOAD_STORE_PASSWORD',

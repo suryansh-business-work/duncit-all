@@ -191,7 +191,7 @@ describe('iosSigningForBuild', () => {
     await expect(iosSigningForBuild('b1')).resolves.toMatchObject({ id: 'sig1' });
     expect(AppBuildModel.findById).toHaveBeenCalledWith('b1', { platform: 1, created_at: 1, app: 1 });
     // A Duncit CRM profile made later on the same certificate must not stand in for it.
-    expect(IosSigningModel.findOne).toHaveBeenCalledWith({ created_at: { $lte: created }, app: { $ne: 'CRM' } });
+    expect(IosSigningModel.findOne).toHaveBeenCalledWith({ created_at: { $lte: created }, app: { $nin: ['CRM', 'VENUE'] } });
   });
 
   it('finds the Duncit CRM profile for a Duncit CRM iOS build', async () => {
@@ -274,7 +274,7 @@ describe('iosSigningBundle', () => {
     expect(out.asc_private_key).toBe('-----BEGIN PRIVATE KEY-----\nAAAABBBB\n-----END PRIVATE KEY-----');
     expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'iosSigningBundle', { by: 'ci', certificate_serial: 'S1' });
     // The member app's newest identity: a Duncit CRM profile is never picked up here.
-    expect(IosSigningModel.findOne).toHaveBeenCalledWith({ app: { $ne: 'CRM' } });
+    expect(IosSigningModel.findOne).toHaveBeenCalledWith({ app: { $nin: ['CRM', 'VENUE'] } });
   });
 
   it('accepts an identity that never expires', async () => {

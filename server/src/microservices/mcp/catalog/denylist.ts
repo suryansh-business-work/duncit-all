@@ -58,6 +58,7 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // password and the App Store Connect key. CI fetches them; nobody else may.
   ['iosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   ['crmIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
+  ['appIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   // App builds: a build row is what a runner produced, and its artifact is what a
   // release sends. An agent that could write either could pass any file off as
   // a checked build of an application.

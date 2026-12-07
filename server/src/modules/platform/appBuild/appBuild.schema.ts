@@ -25,12 +25,14 @@ export const appBuildTypeDefs = gql`
     FAILED
   }
 
-  "DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. Builds from before the CRM app existed are DUNCIT."
+  "DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE is Venue Studio by Duncit, the public app for venue owners. Builds from before the CRM app existed are DUNCIT."
   enum AppBuildApp {
     "The member app (app/mobile-app)."
     DUNCIT
     "The internal Duncit CRM app (app/crm-app)."
     CRM
+    "Venue Studio by Duncit, the public app for venue owners (app/venue-app)."
+    VENUE
   }
 
   "Which server and database the built app talks to."
@@ -338,6 +340,10 @@ export const appBuildTypeDefs = gql`
     crm_channel: String
     "Where staging Duncit CRM builds are announced. Null sends them to the CRM production channel."
     crm_staging_channel: String
+    "Where production Venue Studio builds are announced. Null sends them to the member app's builds channel."
+    venue_channel: String
+    "Where staging Venue Studio builds are announced. Null sends them to the Venue Studio production channel."
+    venue_staging_channel: String
     "When CI last reported any build. Null means the workflows have never reached us."
     last_reported_at: String
     "Which account the last report authenticated as."
@@ -558,6 +564,10 @@ export const appBuildTypeDefs = gql`
     crm_channel: String
     "Slack channel ID staging Duncit CRM builds announce to. Empty falls back to the CRM production channel."
     crm_staging_channel: String
+    "Slack channel ID production Venue Studio builds announce to. Empty falls back to the member app's builds channel."
+    venue_channel: String
+    "Slack channel ID staging Venue Studio builds announce to. Empty falls back to the Venue Studio production channel."
+    venue_staging_channel: String
   }
 
   "Whether the portal can start builds, and what it would build from."
@@ -646,7 +656,7 @@ export const appBuildTypeDefs = gql`
       query: TableQueryInput
       "Only builds that talk to this server. Left out, both."
       app_env: AppBuildEnv
-      "Whose builds: DUNCIT or CRM. Left out, DUNCIT."
+      "Whose builds: DUNCIT, CRM or VENUE. Left out, DUNCIT."
       app: AppBuildApp
     ): AppBuildTablePage!
     "The newest downloadable Duncit CRM Android and iOS builds per environment, for the CRM portal's Download app page. CRM staff only."
@@ -655,7 +665,7 @@ export const appBuildTypeDefs = gql`
     crmAppBuildSettings: CrmAppBuildSettings!
     "Where builds are announced, when CI last reported one, whether each store is connected and what the next iOS build signs with. Tech/Super admin only."
     appBuildSettings(
-      "Narrows the last report and the store status to one application: DUNCIT or CRM. Left out, the newest report of either and the member app's stores."
+      "Narrows the last report and the store status to one application: DUNCIT, CRM or VENUE. Left out, the newest report of any and the member app's stores."
       app: AppBuildApp
     ): AppBuildSettings!
     "Whether builds can be started from here (GitHub is connected), the repository, and the branch each environment builds from. Tech/Super admin only."
@@ -758,12 +768,12 @@ export const appBuildTypeDefs = gql`
     Make a new iOS signing identity at Apple with the App Store Connect key:
     registers the bundle ID and its capabilities if missing, then creates an
     Apple Distribution certificate and an App Store profile. The previous
-    identity is kept and not revoked. For Duncit CRM it makes a profile for the
-    CRM bundle ID on the current certificate. app left out, the member app.
-    Tech/Super admin only.
+    identity is kept and not revoked. For Duncit CRM and Venue Studio it makes a
+    profile for that app's bundle ID on the current certificate. app left out,
+    the member app. Tech/Super admin only.
     """
     generateIosSigning(
-      "Whose signing files: DUNCIT or CRM. Left out, DUNCIT."
+      "Whose signing files: DUNCIT, CRM or VENUE. Left out, DUNCIT."
       app: AppBuildApp
     ): IosSigning!
     """
@@ -775,6 +785,19 @@ export const appBuildTypeDefs = gql`
     mutation. Tech/Super admin only.
     """
     crmIosSigningBundle: IosSigningBundle!
+    """
+    Everything an app's own iOS workflow (crm-ios-build, venue-ios-build) signs
+    and uploads with, for that app's bundle ID on the APP_STORE_CONNECT env
+    entry. These apps sign with the member app's current Apple Distribution
+    certificate; the first call after that certificate changes registers the
+    bundle ID if Apple has not seen it and makes an App Store profile for it,
+    which is why this is a mutation. Refused for DUNCIT, whose workflow reads
+    iosSigningBundle. Tech/Super admin only.
+    """
+    appIosSigningBundle(
+      "Whose signing files: CRM or VENUE."
+      app: AppBuildApp!
+    ): IosSigningBundle!
     """
     One file of an iOS signing identity, for download. A mutation rather than a
     query so private keys never sit in a client cache; every call is logged.

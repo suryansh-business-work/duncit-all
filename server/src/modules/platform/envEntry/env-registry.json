@@ -1764,6 +1764,32 @@
           ]
         },
         {
+          "name": "venue_android_builds_channel",
+          "label": "Venue Studio Production Builds Channel (optional)",
+          "hint": "Channel ID production Venue Studio builds (Android and iOS) announce to; blank uses the member app builds channel of the platform (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_VENUE_ANDROID_BUILDS_CHANNEL",
+          "description": "Channel the public Venue Studio app's production CI builds and store releases announce to, so the venue team sees them without the member app's build noise.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appBuild.apps.ts"
+          ]
+        },
+        {
+          "name": "venue_android_staging_builds_channel",
+          "label": "Venue Studio Staging Builds Channel (optional)",
+          "hint": "Channel ID staging Venue Studio builds (Android and iOS) announce to; blank uses the Venue Studio production builds channel (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_VENUE_ANDROID_STAGING_BUILDS_CHANNEL",
+          "description": "Channel the public Venue Studio app's staging CI builds announce to, so venue-app testers get each staging build apart from production releases.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appBuild.apps.ts"
+          ]
+        },
+        {
           "name": "e2e_channel",
           "label": "E2E Results Channel (optional)",
           "hint": "Channel ID e2e run results announce to (Tech → E2E Tests → Settings)",
@@ -2082,6 +2108,35 @@
           ]
         },
         {
+          "name": "venue_package_name",
+          "label": "Venue Studio Package Name",
+          "hint": "The Venue Studio app id on Google Play (app/venue-app/app.json → android.package), e.g. com.duncit.venuestudio. Must differ from the other package names above",
+          "envKey": "GOOGLE_PLAY_VENUE_PACKAGE_NAME",
+          "description": "App id of the public Venue Studio app for venue owners on Google Play. Venue Studio builds release under it, never under the member or CRM app.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
+          "name": "venue_service_account_json",
+          "label": "Venue Studio Service Account Key (JSON, optional)",
+          "hint": "Leave blank to release Venue Studio with the key above. Fill it when Venue Studio is in another Play Console account or needs a key of its own",
+          "secret": true,
+          "envKey": "GOOGLE_PLAY_VENUE_SERVICE_ACCOUNT_JSON",
+          "description": "Service account that releases the Venue Studio app, when it must not be the member app’s.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
           "name": "reports_bucket",
           "label": "Reports Cloud Storage Bucket (App Insights)",
           "hint": "Play Console → Download reports → Statistics → Copy Cloud Storage URI, e.g. gs://pubsite_prod_rev_01234567890123456789. Also grant the service account \"View app information and download bulk reports\" in Users and permissions",
@@ -2348,6 +2403,20 @@
           "hint": "The Duncit CRM app’s bundle identifier (app/crm-app/app.json → ios.bundleIdentifier), e.g. com.duncit.crm. Must differ from the Bundle ID above. Registered and given an App Store profile on the first Duncit CRM iOS build",
           "envKey": "APP_STORE_CONNECT_CRM_BUNDLE_ID",
           "description": "iOS bundle id of the internal Duncit CRM app. The crm-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts",
+            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+          ]
+        },
+        {
+          "name": "venue_bundle_id",
+          "label": "Venue Studio Bundle ID",
+          "hint": "The Venue Studio app’s bundle identifier (app/venue-app/app.json → ios.bundleIdentifier), e.g. com.duncit.venuestudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Venue Studio iOS build",
+          "envKey": "APP_STORE_CONNECT_VENUE_BUNDLE_ID",
+          "description": "iOS bundle id of the public Venue Studio app. The venue-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
           "validation": {
             "type": "text"
           },
@@ -3755,7 +3824,9 @@
         ".github/workflows/e2e.yml",
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
-        ".github/workflows/stress-test.yml"
+        ".github/workflows/stress-test.yml",
+        ".github/workflows/venue-android-build.yml",
+        ".github/workflows/venue-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_TOKEN_STAGING": {
@@ -3773,7 +3844,9 @@
         ".github/workflows/e2e.yml",
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
-        ".github/workflows/stress-test.yml"
+        ".github/workflows/stress-test.yml",
+        ".github/workflows/venue-android-build.yml",
+        ".github/workflows/venue-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_EMAIL": {
@@ -3791,7 +3864,9 @@
         ".github/workflows/e2e.yml",
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
-        ".github/workflows/stress-test.yml"
+        ".github/workflows/stress-test.yml",
+        ".github/workflows/venue-android-build.yml",
+        ".github/workflows/venue-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_PASSWORD": {
@@ -3809,7 +3884,9 @@
         ".github/workflows/e2e.yml",
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
-        ".github/workflows/stress-test.yml"
+        ".github/workflows/stress-test.yml",
+        ".github/workflows/venue-android-build.yml",
+        ".github/workflows/venue-ios-build.yml"
       ]
     },
     "SONAR_HOST_URL": {
@@ -3865,7 +3942,8 @@
       },
       "usedIn": [
         ".github/workflows/android-build.yml",
-        ".github/workflows/crm-android-build.yml"
+        ".github/workflows/crm-android-build.yml",
+        ".github/workflows/venue-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_STORE_PASSWORD": {
@@ -3877,7 +3955,8 @@
       },
       "usedIn": [
         ".github/workflows/android-build.yml",
-        ".github/workflows/crm-android-build.yml"
+        ".github/workflows/crm-android-build.yml",
+        ".github/workflows/venue-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_KEY_ALIAS": {
@@ -3889,7 +3968,8 @@
       },
       "usedIn": [
         ".github/workflows/android-build.yml",
-        ".github/workflows/crm-android-build.yml"
+        ".github/workflows/crm-android-build.yml",
+        ".github/workflows/venue-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_KEY_PASSWORD": {
@@ -3901,7 +3981,8 @@
       },
       "usedIn": [
         ".github/workflows/android-build.yml",
-        ".github/workflows/crm-android-build.yml"
+        ".github/workflows/crm-android-build.yml",
+        ".github/workflows/venue-android-build.yml"
       ]
     },
     "MWEB_ANDROID_CERT_SHA256": {

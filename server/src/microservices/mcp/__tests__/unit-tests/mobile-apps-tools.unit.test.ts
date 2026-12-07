@@ -253,7 +253,7 @@ describe('what agents are told', () => {
     for (const phrase of [
       'tech_release_preflight', 'tech_latest_release_preflight', 'release only after they say yes', 'must never be released publicly',
       'tech_mobile_release_readiness', 'idempotency_key', 'there is no tool for it', 'never say it is done', 'never that it is private',
-      'never reworded', 'Never ask for or repeat a key',
+      'never reworded', 'Never ask for or repeat a key', 'there are three', 'VENUE is Venue Studio, the public app for venue owners',
     ]) {
       expect(MOBILE_APPS_RULE).toContain(phrase);
     }
@@ -288,8 +288,10 @@ describe('the ready-made prompts', () => {
     expect(text).not.toMatch(/(ask|give) me (for )?(the|your|a) (key|password|token|certificate)/i);
   });
 
-  it('mobile_apps_status reads and changes nothing, for one application or both', () => {
-    expect(prompt('mobile_apps_status').render({})).toContain('where both mobile applications stand');
+  it('mobile_apps_status reads and changes nothing, for one application or all three', () => {
+    const all = prompt('mobile_apps_status').render({});
+    expect(all).toContain('where all three mobile applications stand');
+    expect(all).toContain('Keep Duncit (DUNCIT), Duncit CRM (CRM) and Venue Studio (VENUE) apart throughout.');
     const text = prompt('mobile_apps_status').render({ app: 'CRM' });
     expect(text).toContain('where CRM stand');
     expect(text).toContain('Change nothing.');
@@ -298,18 +300,19 @@ describe('the ready-made prompts', () => {
 
   it('release_mobile_app reads the check, stops on a blocker, and pushes only on a yes', () => {
     const asked = prompt('release_mobile_app').render({});
-    expect(asked).toContain('the newest build of an application I name (DUNCIT or CRM) to a target I name');
+    expect(asked).toContain('the newest build of an application I name (DUNCIT, CRM or VENUE) to a target I name');
     const text = prompt('release_mobile_app').render({ app: 'CRM', target: 'PLAY_PRODUCTION', build: 'DUN-BLD-000412' });
     expect(text).toContain('DUN-BLD-000412 of CRM to PLAY_PRODUCTION');
     expect(text.indexOf('tech_release_preflight')).toBeLessThan(text.indexOf('tech_push_app_build_to_play_store'));
     expect(text).toContain('If anything is BLOCK, stop');
     expect(text).toContain('Ask me to say yes. Only then push');
     expect(text).toContain('a new idempotency_key');
+    expect(text).toContain('For Duncit or Venue Studio on Google Play production, ask me whether to start a staged rollout');
     expect(text).toContain('Duncit CRM has none');
   });
 
   it('handle_store_rejection keeps the reviewer’s words and the applications apart', () => {
-    expect(prompt('handle_store_rejection').render({})).toContain('both mobile applications on both stores');
+    expect(prompt('handle_store_rejection').render({})).toContain('all three mobile applications on both stores');
     const text = prompt('handle_store_rejection').render({ app: 'DUNCIT', store: 'APP_STORE' });
     expect(text).toContain('the rejections of DUNCIT on APP_STORE');
     expect(text).toContain('word for word');

@@ -361,7 +361,7 @@ export const mobileAppTypeDefs = gql`
     mobileApps: [MobileApp!]!
     "One mobile application, as mobileApps shows it. Tech/Super admin only."
     mobileApp(
-      "Which application: DUNCIT or CRM."
+      "Which application: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
     ): MobileApp!
     """
@@ -369,7 +369,7 @@ export const mobileAppTypeDefs = gql`
     and runtime sections. Names, where each lives and whether it is set. Never a value. Tech/Super admin only.
     """
     mobileAppConfig(
-      "Whose settings: DUNCIT or CRM."
+      "Whose settings: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
     ): [MobileConfigItem!]!
     """
@@ -377,7 +377,7 @@ export const mobileAppTypeDefs = gql`
     person confirmed and whether the store shows a public page. NOT_REQUIRED for the public app. Tech/Super admin only.
     """
     mobileDistribution(
-      "Whose access: CRM. DUNCIT is public and has none."
+      "Whose access: CRM. DUNCIT and VENUE are public and have none."
       app: AppBuildApp!
       platform: AppBuildPlatform!
     ): MobileDistribution!
@@ -393,24 +393,24 @@ export const mobileAppTypeDefs = gql`
     ): ReleasePreflight!
     "The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only."
     latestReleasePreflight(
-      "Whose build: DUNCIT or CRM."
+      "Whose build: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
       store: ReleaseStore!
     ): ReleasePreflight!
     "Every push this server made of one application on one platform, newest first: what was sent, for whom, by whom and how it ended. Tech/Super admin only."
     mobileReleaseHistory(
-      "Whose pushes: DUNCIT or CRM."
+      "Whose pushes: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
       platform: AppBuildPlatform!
     ): [MobileReleaseEntry!]!
     "An application's TestFlight builds and tester groups, live from Apple, and which groups it may use. Tech/Super admin only."
     testFlight(
-      "Whose TestFlight: DUNCIT or CRM."
+      "Whose TestFlight: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
     ): TestFlightPage!
     "One application's audit trail, newest first: builds, releases, rollouts, testing, listings, distribution, connections, signing and settings. Tech/Super admin only."
     mobileAppAuditTable(
-      "Whose trail: DUNCIT or CRM."
+      "Whose trail: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
       "Searches the summary, the person and the action. Sorts by created_at (newest first), action, actor, platform or summary. Filters on action, platform, actor, summary or created_at."
       query: TableQueryInput
@@ -426,7 +426,7 @@ export const mobileAppTypeDefs = gql`
     done. Changing the organizations clears the confirmation. Tech/Super admin only.
     """
     updateMobileDistribution(
-      "Whose access: CRM. Refused for DUNCIT, which is public."
+      "Whose access: CRM. Refused for DUNCIT and VENUE, which are public."
       app: AppBuildApp!
       platform: AppBuildPlatform!
       input: MobileDistributionInput!
@@ -445,19 +445,19 @@ export const mobileAppTypeDefs = gql`
     ): MobileDistribution!
     "Read the store's public page for the application and keep the answer: YES is proof that it is public, NO is not proof that it is private. Tech/Super admin only."
     checkMobileVisibility(
-      "Which application: DUNCIT or CRM."
+      "Which application: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
       platform: AppBuildPlatform!
     ): MobileDistribution!
     "Ask the store whether this application's credentials reach this application's record, and keep the answer. Releases nothing. Tech/Super admin only."
     testMobileConnection(
-      "Whose credentials: DUNCIT or CRM."
+      "Whose credentials: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
       platform: AppBuildPlatform!
     ): MobileConnectionResult!
     "Halt, resume, widen or finish a staged Google Play rollout (member app only). Returns the version codes. Tech/Super admin only."
     changePlayRollout(
-      "DUNCIT. Refused for CRM, which has no staged rollout."
+      "DUNCIT or VENUE. Refused for CRM, which has no staged rollout."
       app: AppBuildApp!
       action: PlayRolloutAction!
       "The new share of users for SET, a whole percentage from 1 to 99. Left out for the others."
@@ -465,7 +465,7 @@ export const mobileAppTypeDefs = gql`
     ): [String!]!
     "Give a processed TestFlight build to a tester group: its testers can install it from then on. An external group is refused for Duncit CRM. Tech/Super admin only."
     addTestFlightBuildToGroup(
-      "Whose TestFlight: DUNCIT or CRM."
+      "Whose TestFlight: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
       "Apple's build id, from testFlight builds. Not a DUN-BLD build."
       build_id: ID!
@@ -474,7 +474,7 @@ export const mobileAppTypeDefs = gql`
     ): TestFlightPage!
     "Turn a tester group's public invitation link off: nobody can join by it any more. Tech/Super admin only."
     disableTestFlightPublicLink(
-      "Whose TestFlight: DUNCIT or CRM."
+      "Whose TestFlight: DUNCIT, CRM or VENUE."
       app: AppBuildApp!
       "Apple's group id, from testFlight groups."
       group_id: ID!

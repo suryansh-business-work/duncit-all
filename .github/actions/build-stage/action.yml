@@ -48,7 +48,7 @@ inputs:
     description: This workflow run's URL.
     required: true
   app:
-    description: CRM for the Duncit CRM app; empty for the member app.
+    description: CRM for the Duncit CRM app, VENUE for the Venue Studio app; empty for the member app.
     required: false
     default: ''
 

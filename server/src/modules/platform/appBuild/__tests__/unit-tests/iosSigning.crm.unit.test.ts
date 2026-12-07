@@ -1,7 +1,13 @@
-import { crmIosSigningBundle, generateCrmIosSigning } from '../../iosSigning.crm';
+import {
+  companionIosSigningBundle,
+  crmIosSigningBundle,
+  generateCompanionIosSigning,
+  generateCrmIosSigning,
+  isCompanionApp,
+} from '../../iosSigning.crm';
 import { IosSigningModel } from '../../iosSigning.model';
 import { buildP12 } from '../../iosSigning.crypto';
-import { ascToken, createAppStoreProfile, ensureBundleId } from '../../appStoreConnect.gateway';
+import { ascToken, createAppStoreProfile, ensureBundleId, ensureCapabilities } from '../../appStoreConnect.gateway';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
 
@@ -26,6 +32,7 @@ const ENV: Record<string, string> = {
   APP_STORE_CONNECT_PRIVATE_KEY: '-----BEGIN PRIVATE KEY----- AAAA -----END PRIVATE KEY-----',
   APP_STORE_CONNECT_BUNDLE_ID: 'com.duncit.mobile',
   APP_STORE_CONNECT_CRM_BUNDLE_ID: ' com.duncit.crm ',
+  APP_STORE_CONNECT_VENUE_BUNDLE_ID: 'com.duncit.venuestudio',
 };
 const setEnv = (over: Record<string, string> = {}) =>
   (getRuntimeEnvValue as jest.Mock).mockImplementation(async (key: string) => ({ ...ENV, ...over })[key] ?? '');
@@ -87,7 +94,7 @@ describe('crmIosSigningBundle', () => {
     });
     expect(out.p12_password).toMatch(/^[0-9a-f]{32}$/);
     expect(buildP12).toHaveBeenCalledWith('PEM', 'Q0VSVA==', out.p12_password);
-    expect(IosSigningModel.findOne).toHaveBeenNthCalledWith(1, { app: { $ne: 'CRM' } });
+    expect(IosSigningModel.findOne).toHaveBeenNthCalledWith(1, { app: { $nin: ['CRM', 'VENUE'] } });
     expect(IosSigningModel.findOne).toHaveBeenNthCalledWith(2, { app: 'CRM', bundle_id: 'com.duncit.crm', certificate_id: 'cert1' });
     expect(ensureBundleId).not.toHaveBeenCalled();
     expect(createAppStoreProfile).not.toHaveBeenCalled();
@@ -114,6 +121,8 @@ describe('crmIosSigningBundle', () => {
     expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'crmIosSigningGenerated', {
       by: 'ci@duncit.com', bundle_id: 'com.duncit.crm', certificate_serial: 'S1', profile_uuid: 'U9',
     });
+    // The CRM app uses no capability, so its App ID is left as it is.
+    expect(ensureCapabilities).not.toHaveBeenCalled();
   });
 
   it('reports an Apple refusal as bad input and stores nothing', async () => {
@@ -124,6 +133,14 @@ describe('crmIosSigningBundle', () => {
       message: 'A profile could not be created',
       extensions: { code: 'BAD_USER_INPUT' },
     });
+    expect(IosSigningModel.create).not.toHaveBeenCalled();
+  });
+
+  it('reports a refusal that is not an Error by its text', async () => {
+    lookups(member(), null);
+    (ensureBundleId as jest.Mock).mockResolvedValue('bid-crm');
+    (createAppStoreProfile as jest.Mock).mockRejectedValue('Apple is down');
+    await expect(crmIosSigningBundle('ci')).rejects.toMatchObject({ message: 'Apple is down', extensions: { code: 'BAD_USER_INPUT' } });
     expect(IosSigningModel.create).not.toHaveBeenCalled();
   });
 
@@ -166,5 +183,67 @@ describe('crmIosSigningBundle', () => {
       message: 'The iOS signing certificate has expired. Generate new signing files.',
     });
     expect(createAppStoreProfile).not.toHaveBeenCalled();
+  });
+});
+
+describe('isCompanionApp', () => {
+  it('names the apps that ride on the member certificate, and never the member app itself', () => {
+    expect([isCompanionApp('CRM'), isCompanionApp('VENUE')]).toEqual([true, true]);
+    expect([isCompanionApp('DUNCIT'), isCompanionApp(null), isCompanionApp(undefined)]).toEqual([false, false, false]);
+  });
+});
+
+describe('Venue Studio signing', () => {
+  const venue = (over: Record<string, unknown> = {}) =>
+    member({ _id: 'ven1', app: 'VENUE', bundle_id: 'com.duncit.venuestudio', profile_uuid: 'U3', profile_name: 'Venue', profile_base64: 'VkVO', ...over });
+
+  it('registers the Venue Studio bundle ID with the member capabilities and makes its profile on the member certificate', async () => {
+    lookups(member(), null);
+    (ensureBundleId as jest.Mock).mockResolvedValue('bid-venue');
+    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p7', uuid: 'U7', name: 'com duncit venuestudio App Store 1', contentBase64: 'VjI=' });
+    (IosSigningModel.create as jest.Mock).mockImplementation(async (fields) => fields);
+
+    const out = await companionIosSigningBundle('VENUE', 'ci@duncit.com');
+
+    expect(ensureBundleId).toHaveBeenCalledWith('token', 'com.duncit.venuestudio');
+    expect(ensureCapabilities).toHaveBeenCalledWith('token', 'bid-venue');
+    expect(createAppStoreProfile).toHaveBeenCalledWith('token', 'bid-venue', 'cert1', expect.stringMatching(/^com duncit venuestudio App Store \d+$/));
+    expect(IosSigningModel.findOne).toHaveBeenNthCalledWith(2, { app: 'VENUE', bundle_id: 'com.duncit.venuestudio', certificate_id: 'cert1' });
+    expect(IosSigningModel.create).toHaveBeenCalledWith(expect.objectContaining({ app: 'VENUE', bundle_id: 'com.duncit.venuestudio', certificate_id: 'cert1' }));
+    expect(out).toMatchObject({ bundle_id: 'com.duncit.venuestudio', profile_uuid: 'U7', profile_base64: 'VjI=', p12_base64: 'P12DATA' });
+    expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'venueIosSigningGenerated', {
+      by: 'ci@duncit.com', bundle_id: 'com.duncit.venuestudio', certificate_serial: 'S1', profile_uuid: 'U7',
+    });
+    expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'iosSigningBundle', { by: 'ci@duncit.com', app: 'VENUE', certificate_serial: 'S1' });
+  });
+
+  it('keeps the Venue Studio profile that already fits, without calling Apple', async () => {
+    lookups(member(), venue({ created_by: 'ops', created_at: new Date('2026-12-01T00:00:00Z') }));
+    await expect(generateCompanionIosSigning('VENUE', 'ops')).resolves.toMatchObject({ id: 'ven1', bundle_id: 'com.duncit.venuestudio' });
+    expect(ensureBundleId).not.toHaveBeenCalled();
+    expect(ensureCapabilities).not.toHaveBeenCalled();
+  });
+
+  it('refuses when the Venue Studio bundle ID is not set', async () => {
+    setEnv({ APP_STORE_CONNECT_VENUE_BUNDLE_ID: '' });
+    await expect(companionIosSigningBundle('VENUE', 'ci')).rejects.toMatchObject({
+      message: 'Add the Venue Studio bundle ID in Environment Variables → App Store Connect.',
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+  });
+
+  it('refuses a Venue Studio bundle ID that is the member app’s', async () => {
+    setEnv({ APP_STORE_CONNECT_VENUE_BUNDLE_ID: 'com.duncit.mobile' });
+    await expect(companionIosSigningBundle('VENUE', 'ci')).rejects.toMatchObject({
+      message: 'The Venue Studio bundle ID must be different from the member app’s bundle ID.',
+    });
+  });
+
+  it('refuses a Venue Studio bundle ID that is the Duncit CRM app’s', async () => {
+    setEnv({ APP_STORE_CONNECT_VENUE_BUNDLE_ID: 'com.duncit.crm' });
+    await expect(companionIosSigningBundle('VENUE', 'ci')).rejects.toMatchObject({
+      message: 'The Venue Studio bundle ID must be different from the Duncit CRM app’s bundle ID.',
+    });
+    expect(IosSigningModel.findOne).not.toHaveBeenCalled();
   });
 });

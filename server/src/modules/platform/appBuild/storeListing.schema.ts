@@ -113,7 +113,7 @@ export const storeListingTypeDefs = gql`
     platform. Tech/Super admin only.
     """
     storeListing(
-      "Whose listing: DUNCIT or CRM. Left out, DUNCIT."
+      "Whose listing: DUNCIT, CRM or VENUE. Left out, DUNCIT."
       app: AppBuildApp
       "ANDROID for Google Play, IOS for the App Store. Required for CRM."
       platform: AppBuildPlatform
@@ -124,7 +124,7 @@ export const storeListingTypeDefs = gql`
     configured. Tech/Super admin only.
     """
     appStoreCategories(
-      "Whose App Store Connect key reads them: DUNCIT or CRM. Left out, DUNCIT."
+      "Whose App Store Connect key reads them: DUNCIT, CRM or VENUE. Left out, DUNCIT."
       app: AppBuildApp
     ): [String!]!
     """
@@ -145,7 +145,7 @@ export const storeListingTypeDefs = gql`
     updateStoreListing(
       "Only the fields to change."
       input: StoreListingInput!
-      "Whose listing: DUNCIT or CRM. Left out, DUNCIT."
+      "Whose listing: DUNCIT, CRM or VENUE. Left out, DUNCIT."
       app: AppBuildApp
       "ANDROID for Google Play, IOS for the App Store. Required for CRM; left out, both of the member app's listings."
       platform: AppBuildPlatform

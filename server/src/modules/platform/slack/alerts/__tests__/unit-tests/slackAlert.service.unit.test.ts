@@ -366,12 +366,14 @@ describe('logSummary', () => {
       { _id: { portal: 'SUPPORT', status: 'SENT' }, count: 5 },
       { _id: { portal: 'SUPPORT', status: 'FAILED' }, count: 1 },
       { _id: { portal: 'FINANCE', status: 'SENT' }, count: 3 },
+      { _id: { portal: 'ONBOARDING', status: 'SENT' }, count: 2 },
+      { _id: { portal: 'ONBOARDING', status: 'FAILED' }, count: 1 },
     ]);
-    await expect(slackAlertService.logSummary()).resolves.toEqual({ total: 9, sent: 8, failed: 1, support: 6, finance: 3 });
+    await expect(slackAlertService.logSummary()).resolves.toEqual({ total: 12, sent: 10, failed: 2, support: 6, finance: 3, onboarding: 3 });
   });
 
   it('is all zeros with no logs', async () => {
     m(SlackAlertLogModel.aggregate).mockResolvedValue([]);
-    await expect(slackAlertService.logSummary()).resolves.toEqual({ total: 0, sent: 0, failed: 0, support: 0, finance: 0 });
+    await expect(slackAlertService.logSummary()).resolves.toEqual({ total: 0, sent: 0, failed: 0, support: 0, finance: 0, onboarding: 0 });
   });
 });

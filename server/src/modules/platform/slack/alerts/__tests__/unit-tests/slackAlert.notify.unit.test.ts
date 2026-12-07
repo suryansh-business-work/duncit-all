@@ -71,6 +71,11 @@ describe('alertLink', () => {
     expect(link).toBe('https://finance.duncit.com/withdrawals/logs?id=w+1&tab=failed');
   });
 
+  it('links an Onboarding survey event into the onboarding console', () => {
+    alertLink({ event: 'ONBOARDING_EXTERNAL_SURVEY_RESPONSE', path: '/surveys/external/s1/responses', query: { response: 'r1' } });
+    expect(consoleUrl).toHaveBeenCalledWith('onboarding', '/surveys/external/s1/responses');
+  });
+
   it('falls back to the bare path when the console is not registered', () => {
     m(consoleUrl).mockReturnValue(null);
     expect(alertLink({ event: 'SUPPORT_TICKET', path: '/tickets/1', query: { a: 'b' } })).toBe('/tickets/1');

@@ -11,6 +11,7 @@ import { communicationsMuted, MUTED_REASON } from '@modules/platform/e2eRun/e2eR
 jest.mock('@services/email/email.service', () => ({
   sendLoginOtpEmail: jest.fn(),
   sendPasswordResetOtpEmail: jest.fn(),
+  sendSurveyOtpEmail: jest.fn(),
 }));
 
 /*
@@ -131,6 +132,15 @@ describe('deliverOtp — EMAIL', () => {
     A purpose with no mail behind it cannot ask for EMAIL: the copy in a code's
     mail says what typing it will DO, so there is no generic one to fall back on.
   */
+  it('mails an external survey code with the survey template', async () => {
+    const { sendSurveyOtpEmail } = jest.requireMock('@services/email/email.service') as { sendSurveyOtpEmail: jest.Mock };
+    sendSurveyOtpEmail.mockResolvedValue(delivered());
+
+    await expect(deliverOtp({ ...input, purpose: 'EXTERNAL_SURVEY_EMAIL' })).resolves.toMatchObject({ medium: 'EMAIL', status: 'SENT' });
+    expect(sendSurveyOtpEmail).toHaveBeenCalledWith(expect.objectContaining({ to: input.email }));
+    expect(mockedSend).not.toHaveBeenCalled();
+  });
+
   it('refuses a purpose with no email template wired', async () => {
     await expect(deliverOtp({ ...input, purpose: 'ATTENDANCE' })).resolves.toMatchObject({
       status: 'FAILED',

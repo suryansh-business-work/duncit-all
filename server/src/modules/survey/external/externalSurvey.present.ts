@@ -16,6 +16,21 @@ const iso = (d: Date | null | undefined) => (d ? d.toISOString() : null);
 
 export const answerableCount = (s: Pick<IExternalSurvey, 'questions'>) => s.questions.filter((q) => q.type !== 'SECTION').length;
 
+/** One question as the builder and the public page read it. */
+export const toQuestionPub = (q: IExternalSurvey['questions'][number]) => ({
+  qid: q.qid,
+  type: q.type,
+  title: q.title,
+  description: q.description ?? null,
+  required: q.required,
+  image_url: q.image_url ?? null,
+  placeholder: q.placeholder ?? null,
+  options: q.options.map((o) => ({ oid: o.oid, label: o.label, image_url: o.image_url ?? null })),
+  min_value: q.min_value ?? null,
+  max_value: q.max_value ?? null,
+  scale_max: q.scale_max ?? null,
+});
+
 /** A survey as the builder and the list read it. */
 export function toSurveyPub(s: IExternalSurvey, url: string) {
   return {
@@ -29,19 +44,7 @@ export function toSurveyPub(s: IExternalSurvey, url: string) {
     mode: s.mode,
     status: s.status,
     cover_image_url: s.cover_image_url ?? null,
-    questions: s.questions.map((q) => ({
-      qid: q.qid,
-      type: q.type,
-      title: q.title,
-      description: q.description ?? null,
-      required: q.required,
-      image_url: q.image_url ?? null,
-      placeholder: q.placeholder ?? null,
-      options: q.options.map((o) => ({ oid: o.oid, label: o.label, image_url: o.image_url ?? null })),
-      min_value: q.min_value ?? null,
-      max_value: q.max_value ?? null,
-      scale_max: q.scale_max ?? null,
-    })),
+    questions: s.questions.map(toQuestionPub),
     question_count: answerableCount(s),
     thank_you_title: s.thank_you_title ?? '',
     thank_you_message: s.thank_you_message ?? '',

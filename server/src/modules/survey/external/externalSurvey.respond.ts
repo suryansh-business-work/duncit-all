@@ -11,7 +11,7 @@ import { normalizeAnswers } from './externalSurvey.answers';
 import { matchRespondent } from './externalSurvey.match';
 import { ExternalSurveyModel, ExternalSurveyResponseModel, type IExternalSurvey, type IExternalSurveyResponse, type StoredAnswer } from './externalSurvey.model';
 import { announceExternalResponse, greetingName, sendRespondentEmails } from './externalSurvey.notify';
-import { surveyPath } from './externalSurvey.present';
+import { surveyPath, toQuestionPub } from './externalSurvey.present';
 import { trackingInputSchema } from './externalSurvey.validator';
 import { surveyLogService } from './surveyLog.service';
 
@@ -145,19 +145,7 @@ export const externalSurveyRespond = {
       cta_url: s.cta_url,
       accepting: reason === null,
       closed_reason: reason,
-      questions: s.questions.map((q) => ({
-        qid: q.qid,
-        type: q.type,
-        title: q.title,
-        description: q.description ?? null,
-        required: q.required,
-        image_url: q.image_url ?? null,
-        placeholder: q.placeholder ?? null,
-        options: q.options.map((o) => ({ oid: o.oid, label: o.label, image_url: o.image_url ?? null })),
-        min_value: q.min_value ?? null,
-        max_value: q.max_value ?? null,
-        scale_max: q.scale_max ?? null,
-      })),
+      questions: s.questions.map(toQuestionPub),
     };
   },
 

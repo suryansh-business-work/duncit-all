@@ -69,6 +69,9 @@ COPY packages/communication/package.json ./packages/communication/
 COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
 COPY packages/verification/package.json ./packages/verification/
+# The public meeting-booking page and the APIs & Integrations workspace.
+COPY packages/earn-meeting/package.json ./packages/earn-meeting/
+COPY packages/onboarding-integrations/package.json ./packages/onboarding-integrations/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile

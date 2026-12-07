@@ -288,6 +288,9 @@ const CONFIRM_FIELDS = new Set([
   // Replaces a lead type's pipeline: removed stages' leads move to another stage
   // and every lead form, list and funnel changes with it.
   'saveCrmLeadStages',
+  // Moves one lead to a later stage. A lead only moves forward, so the move
+  // cannot be undone, by MCP or on any screen.
+  'setCrmLeadStatus',
   // Reel Studio's AI calls run on Duncit's own model and voice keys. A chat
   // with its own subscription can make the same reel without them (writing the
   // spec itself and saving it with saveReelSpec), so the person must choose

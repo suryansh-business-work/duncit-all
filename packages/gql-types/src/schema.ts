@@ -19074,6 +19074,282 @@ export type ExpenseTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type ExternalQuestionType =
+  | 'DATE'
+  | 'DROPDOWN'
+  | 'EMAIL'
+  | 'IMAGE_CHOICE'
+  | 'LONG_TEXT'
+  | 'MULTI_CHOICE'
+  | 'NPS'
+  | 'NUMBER'
+  | 'PHONE'
+  | 'RATING'
+  | 'SECTION'
+  | 'SHORT_TEXT'
+  | 'SINGLE_CHOICE'
+  | 'YES_NO';
+
+export type ExternalSurvey = {
+  __typename?: 'ExternalSurvey';
+  audience: ExternalSurveyAudience;
+  close_at?: Maybe<Scalars['String']['output']>;
+  code: Scalars['String']['output'];
+  cover_image_url?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  created_by?: Maybe<Scalars['String']['output']>;
+  cta_label?: Maybe<Scalars['String']['output']>;
+  cta_url?: Maybe<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  mode: ExternalSurveyMode;
+  path: Scalars['String']['output'];
+  published_at?: Maybe<Scalars['String']['output']>;
+  question_count: Scalars['Int']['output'];
+  questions: Array<ExternalSurveyQuestion>;
+  response_limit?: Maybe<Scalars['Int']['output']>;
+  show_progress: Scalars['Boolean']['output'];
+  status: ExternalSurveyStatus;
+  thank_you_message: Scalars['String']['output'];
+  thank_you_title: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  updated_by?: Maybe<Scalars['String']['output']>;
+  /** The public link on duncit.com. */
+  url: Scalars['String']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type ExternalSurveyAnswerInput = {
+  qid: Scalars['ID']['input'];
+  value?: InputMaybe<Scalars['String']['input']>;
+  values?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type ExternalSurveyAnswerItem = {
+  __typename?: 'ExternalSurveyAnswerItem';
+  /** The answer in words ('' when skipped). */
+  answer: Scalars['String']['output'];
+  qid: Scalars['ID']['output'];
+  title: Scalars['String']['output'];
+  type: ExternalQuestionType;
+};
+
+export type ExternalSurveyAudience =
+  | 'CLUB_ADMIN'
+  | 'COMMUNITY'
+  | 'CREATOR'
+  | 'ECOMM'
+  | 'FREELANCER'
+  | 'GENERAL'
+  | 'HOST'
+  | 'MEMBER'
+  | 'VENUE';
+
+export type ExternalSurveyInput = {
+  audience: ExternalSurveyAudience;
+  close_at?: InputMaybe<Scalars['String']['input']>;
+  cover_image_url?: InputMaybe<Scalars['String']['input']>;
+  cta_label?: InputMaybe<Scalars['String']['input']>;
+  cta_url?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  mode: ExternalSurveyMode;
+  questions: Array<ExternalSurveyQuestionInput>;
+  response_limit?: InputMaybe<Scalars['Int']['input']>;
+  show_progress?: InputMaybe<Scalars['Boolean']['input']>;
+  thank_you_message?: InputMaybe<Scalars['String']['input']>;
+  thank_you_title?: InputMaybe<Scalars['String']['input']>;
+  title: Scalars['String']['input'];
+};
+
+/** Rates are 0 to 1; null means not enough data, never 0. */
+export type ExternalSurveyInsights = {
+  __typename?: 'ExternalSurveyInsights';
+  avg_duration_seconds?: Maybe<Scalars['Int']['output']>;
+  completion_rate?: Maybe<Scalars['Float']['output']>;
+  completions: Scalars['Int']['output'];
+  daily: Array<SurveyDailyCount>;
+  in_progress: Scalars['Int']['output'];
+  questions: Array<SurveyQuestionInsight>;
+  start_rate?: Maybe<Scalars['Float']['output']>;
+  starts: Scalars['Int']['output'];
+  stopped_before_first: Scalars['Int']['output'];
+  survey_id: Scalars['ID']['output'];
+  verified: Scalars['Int']['output'];
+  verify_rate?: Maybe<Scalars['Float']['output']>;
+  views: Scalars['Int']['output'];
+};
+
+export type ExternalSurveyMatchedLead = {
+  __typename?: 'ExternalSurveyMatchedLead';
+  entity_type: CrmEntityType;
+  lead_id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+};
+
+/** AUTH asks for an email at the end and proves it with a code; UNAUTH is anonymous. */
+export type ExternalSurveyMode =
+  | 'AUTH'
+  | 'UNAUTH';
+
+export type ExternalSurveyOption = {
+  __typename?: 'ExternalSurveyOption';
+  image_url?: Maybe<Scalars['String']['output']>;
+  label: Scalars['String']['output'];
+  oid: Scalars['ID']['output'];
+};
+
+export type ExternalSurveyOptionInput = {
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  label: Scalars['String']['input'];
+  oid?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type ExternalSurveyOtp = {
+  __typename?: 'ExternalSurveyOtp';
+  error?: Maybe<Scalars['String']['output']>;
+  expires_at?: Maybe<Scalars['String']['output']>;
+  expires_in_minutes: Scalars['Int']['output'];
+  resend_after_seconds: Scalars['Int']['output'];
+  sent: Scalars['Boolean']['output'];
+  /** Only while no mail provider is configured. */
+  test_code?: Maybe<Scalars['String']['output']>;
+};
+
+export type ExternalSurveyOwnerInput = {
+  response_id: Scalars['ID']['input'];
+  token: Scalars['String']['input'];
+};
+
+export type ExternalSurveyProgress = {
+  __typename?: 'ExternalSurveyProgress';
+  answered_count: Scalars['Int']['output'];
+  progress: Scalars['Int']['output'];
+};
+
+export type ExternalSurveyQuestion = {
+  __typename?: 'ExternalSurveyQuestion';
+  description?: Maybe<Scalars['String']['output']>;
+  image_url?: Maybe<Scalars['String']['output']>;
+  max_value?: Maybe<Scalars['Float']['output']>;
+  min_value?: Maybe<Scalars['Float']['output']>;
+  options: Array<ExternalSurveyOption>;
+  placeholder?: Maybe<Scalars['String']['output']>;
+  qid: Scalars['ID']['output'];
+  required: Scalars['Boolean']['output'];
+  /** RATING only: how many stars (3 to 10). */
+  scale_max?: Maybe<Scalars['Int']['output']>;
+  title: Scalars['String']['output'];
+  type: ExternalQuestionType;
+};
+
+export type ExternalSurveyQuestionInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  max_value?: InputMaybe<Scalars['Float']['input']>;
+  min_value?: InputMaybe<Scalars['Float']['input']>;
+  options?: InputMaybe<Array<ExternalSurveyOptionInput>>;
+  placeholder?: InputMaybe<Scalars['String']['input']>;
+  qid?: InputMaybe<Scalars['ID']['input']>;
+  required?: InputMaybe<Scalars['Boolean']['input']>;
+  scale_max?: InputMaybe<Scalars['Int']['input']>;
+  title: Scalars['String']['input'];
+  type: ExternalQuestionType;
+};
+
+export type ExternalSurveyResponse = {
+  __typename?: 'ExternalSurveyResponse';
+  answered_count: Scalars['Int']['output'];
+  audience: ExternalSurveyAudience;
+  completed_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  duration_seconds?: Maybe<Scalars['Int']['output']>;
+  email?: Maybe<Scalars['String']['output']>;
+  email_verified: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  items: Array<ExternalSurveyAnswerItem>;
+  matched_leads: Array<ExternalSurveyMatchedLead>;
+  matched_user_id?: Maybe<Scalars['ID']['output']>;
+  mode: ExternalSurveyMode;
+  name?: Maybe<Scalars['String']['output']>;
+  progress: Scalars['Int']['output'];
+  question_count: Scalars['Int']['output'];
+  started_at?: Maybe<Scalars['String']['output']>;
+  status: ExternalSurveyResponseStatus;
+  survey_code: Scalars['String']['output'];
+  survey_id: Scalars['ID']['output'];
+  survey_title: Scalars['String']['output'];
+  tracking: ExternalSurveyTracking;
+  verified_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type ExternalSurveyResponseStatus =
+  | 'COMPLETED'
+  | 'IN_PROGRESS';
+
+export type ExternalSurveyResponseTablePage = {
+  __typename?: 'ExternalSurveyResponseTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ExternalSurveyResponse>;
+  total: Scalars['Int']['output'];
+};
+
+export type ExternalSurveySession = {
+  __typename?: 'ExternalSurveySession';
+  response_id: Scalars['ID']['output'];
+  /** Secret: every later call for this response must carry it. */
+  token: Scalars['String']['output'];
+};
+
+export type ExternalSurveyStatus =
+  | 'CLOSED'
+  | 'DRAFT'
+  | 'PUBLISHED';
+
+export type ExternalSurveySubmitResult = {
+  __typename?: 'ExternalSurveySubmitResult';
+  email?: Maybe<Scalars['String']['output']>;
+  needs_verification: Scalars['Boolean']['output'];
+  otp?: Maybe<ExternalSurveyOtp>;
+  status: ExternalSurveyResponseStatus;
+};
+
+export type ExternalSurveyTablePage = {
+  __typename?: 'ExternalSurveyTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ExternalSurvey>;
+  total: Scalars['Int']['output'];
+};
+
+export type ExternalSurveyTracking = {
+  __typename?: 'ExternalSurveyTracking';
+  device?: Maybe<Scalars['String']['output']>;
+  locale?: Maybe<Scalars['String']['output']>;
+  referrer?: Maybe<Scalars['String']['output']>;
+  utm_campaign?: Maybe<Scalars['String']['output']>;
+  utm_content?: Maybe<Scalars['String']['output']>;
+  utm_medium?: Maybe<Scalars['String']['output']>;
+  utm_source?: Maybe<Scalars['String']['output']>;
+};
+
+export type ExternalSurveyTrackingInput = {
+  device?: InputMaybe<Scalars['String']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  referrer?: InputMaybe<Scalars['String']['input']>;
+  utm_campaign?: InputMaybe<Scalars['String']['input']>;
+  utm_content?: InputMaybe<Scalars['String']['input']>;
+  utm_medium?: InputMaybe<Scalars['String']['input']>;
+  utm_source?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ExternalSurveyVerifyResult = {
+  __typename?: 'ExternalSurveyVerifyResult';
+  email?: Maybe<Scalars['String']['output']>;
+  verified: Scalars['Boolean']['output'];
+};
+
 /** What the AI note suggests. Advice only: the refund rules and Razorpay's live check decide. */
 export type FailedPaymentAiRecommendation =
   | 'DO_NOT_REFUND'
@@ -28465,6 +28741,7 @@ export type Mutation = {
   createEnvEntry: EnvEntry;
   createExpense: Expense;
   createExpenseOption: ExpenseOption;
+  createExternalSurvey: ExternalSurvey;
   createFaq: Faq;
   createFeatureFlag: FeatureFlag;
   /** Add a design. The first design ever added becomes the default. */
@@ -28757,6 +29034,9 @@ export type Mutation = {
   /** Refused for a built-in option, and for any option an expense still uses. */
   deleteExpenseOption: Scalars['Boolean']['output'];
   deleteExpoPushToken: Scalars['Boolean']['output'];
+  /** Deletes a survey with no completed responses; one with completed responses must be closed instead. */
+  deleteExternalSurvey: Scalars['Boolean']['output'];
+  deleteExternalSurveyResponse: Scalars['Boolean']['output'];
   deleteFaq: Scalars['Boolean']['output'];
   deleteFeatureFlag: Scalars['Boolean']['output'];
   deleteGigCategory: Scalars['Boolean']['output'];
@@ -29003,6 +29283,8 @@ export type Mutation = {
   duplicateChallenge: Challenge;
   duplicateChallengeToolPreset: ChallengeToolPreset;
   duplicateCmsPage: CmsPage;
+  /** A copy as a new draft with its own link. Without a title the copy keeps the original's. */
+  duplicateExternalSurvey: ExternalSurvey;
   /** A new, separate calculation from another one's inputs, attributed to the caller. */
   duplicateGrowthCalculation: GrowthCalculation;
   duplicateInventoryProduct: InventoryProduct;
@@ -29649,6 +29931,8 @@ export type Mutation = {
   recordAppEvents: Scalars['Int']['output'];
   /** Record evidence decisions on a lead's quality items, then rescore it. VERIFIED needs evidence; from MCP it also needs the public source link. */
   recordCrmLeadEvidence: CrmLeadQualityScoreResponse;
+  /** Public (duncit.com): count an open of the link. */
+  recordExternalSurveyView: Scalars['Boolean']['output'];
   recordInventoryStockMovement: InventoryProduct;
   /** Signed in. Marks one slide watched, so its ring stops showing as unseen. */
   recordOfficialStatusView: Scalars['Boolean']['output'];
@@ -30073,6 +30357,8 @@ export type Mutation = {
   resealSimulatorVault: SimulatorVaultKeyStatus;
   /** Loyalty: send a member whichever of the offer's messages has not reached them. */
   resendCommissionOfferMessages: Scalars['Boolean']['output'];
+  /** Public (duncit.com): mail a new code for an AUTH response. */
+  resendExternalSurveyCode: ExternalSurveyOtp;
   /** Put one AI limit back to the default: its own limit, extra and block are removed. */
   resetAiLimit: AiLimitAllowance;
   /** Restore a code prompt's shipped default body. */
@@ -30375,6 +30661,8 @@ export type Mutation = {
   saveEmailCampaign: Campaign;
   /** Register a native (Expo) push token for the signed-in device. */
   saveExpoPushToken: Scalars['Boolean']['output'];
+  /** Public (duncit.com): autosave the answers so far. */
+  saveExternalSurveyProgress: ExternalSurveyProgress;
   /** Save a founder setting (constant / manual metric value). */
   saveFounderSetting: FounderSettingKv;
   saveFreelancerProfile: FreelancerProfile;
@@ -30622,6 +30910,8 @@ export type Mutation = {
   setDomainNameServers: Scalars['Boolean']['output'];
   /** Onboarding/admin: deactivate/reactivate a brand — hides it + its products from the marketplace and pod product picker (reversible). */
   setEcommBrandActive: EcommBrand;
+  /** Publish (needs at least one question), close (stops taking answers) or move back to draft. */
+  setExternalSurveyStatus: ExternalSurvey;
   setFeatureFlag: FeatureFlag;
   /** Support portal: move a report through triage. */
   setFeedbackReportStatus: FeedbackReport;
@@ -30894,6 +31184,8 @@ export type Mutation = {
    * password does not belong there.
    */
   startE2eRun: E2eRunStart;
+  /** Public (duncit.com): begin a response; returns its secret token. */
+  startExternalSurvey: ExternalSurveySession;
   /** Google's consent screen for connecting (or reconnecting) a Google account. Open the returned link in a browser and sign in; the browser comes back to Marketing › Google Drive. */
   startGoogleDriveConnect: Scalars['String']['output'];
   /** Start a lead search in the background; poll igLeadSearches for its progress. */
@@ -31090,6 +31382,8 @@ export type Mutation = {
   submitEcommChangeRequest: ApprovalRequest;
   /** Employee console: report your completion and achievements for a month. Allowed until it is reviewed. */
   submitEmployeeTarget: EmployeeTarget;
+  /** Public (duncit.com): finish a response. AUTH surveys mail a code to the email given. */
+  submitExternalSurvey: ExternalSurveySubmitResult;
   submitFaqQuestion: FaqSubmitResult;
   /**
    * Raise a grievance.
@@ -31449,6 +31743,7 @@ export type Mutation = {
   updateEventRequestStatus: EventRequest;
   updateExpense: Expense;
   updateExpenseOption: ExpenseOption;
+  updateExternalSurvey: ExternalSurvey;
   updateFaq: Faq;
   updateFaqSubmissionStatus: FaqSubmission;
   updateFeatureFlag: FeatureFlag;
@@ -31719,6 +32014,8 @@ export type Mutation = {
   verifyEmailVerificationOtp: User;
   verifyEnvAccessCode: EnvAccessStatus;
   verifyEventTicketQr: EventTicketVerifyResult;
+  /** Public (duncit.com): prove the email of an AUTH response; sends the thank-you and the answers. */
+  verifyExternalSurveyEmail: ExternalSurveyVerifyResult;
   /**
    * Step two: prove the code and get the grant that sets the password.
    *
@@ -33458,6 +33755,11 @@ export type MutationCreateExpenseOptionArgs = {
 };
 
 
+export type MutationCreateExternalSurveyArgs = {
+  input: ExternalSurveyInput;
+};
+
+
 export type MutationCreateFaqArgs = {
   input: CreateFaqInput;
 };
@@ -34337,6 +34639,16 @@ export type MutationDeleteExpoPushTokenArgs = {
 };
 
 
+export type MutationDeleteExternalSurveyArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteExternalSurveyResponseArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteFaqArgs = {
   faq_doc_id: Scalars['ID']['input'];
 };
@@ -35023,6 +35335,12 @@ export type MutationDuplicateCmsPageArgs = {
   page_id: Scalars['ID']['input'];
   path: Scalars['String']['input'];
   title: Scalars['String']['input'];
+};
+
+
+export type MutationDuplicateExternalSurveyArgs = {
+  id: Scalars['ID']['input'];
+  title?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -36427,6 +36745,11 @@ export type MutationRecordCrmLeadEvidenceArgs = {
 };
 
 
+export type MutationRecordExternalSurveyViewArgs = {
+  code: Scalars['String']['input'];
+};
+
+
 export type MutationRecordInventoryStockMovementArgs = {
   input: StockMovementInput;
   product_doc_id: Scalars['ID']['input'];
@@ -37212,6 +37535,11 @@ export type MutationResendCommissionOfferMessagesArgs = {
 };
 
 
+export type MutationResendExternalSurveyCodeArgs = {
+  input: ExternalSurveyOwnerInput;
+};
+
+
 export type MutationResetAiLimitArgs = {
   key: Scalars['String']['input'];
   scope: AiLimitScope;
@@ -37926,6 +38254,11 @@ export type MutationSaveExpoPushTokenArgs = {
 };
 
 
+export type MutationSaveExternalSurveyProgressArgs = {
+  input: SaveExternalSurveyInput;
+};
+
+
 export type MutationSaveFounderSettingArgs = {
   input: FounderSettingInput;
 };
@@ -38566,6 +38899,12 @@ export type MutationSetDomainNameServersArgs = {
 export type MutationSetEcommBrandActiveArgs = {
   active: Scalars['Boolean']['input'];
   brand_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetExternalSurveyStatusArgs = {
+  id: Scalars['ID']['input'];
+  status: ExternalSurveyStatus;
 };
 
 
@@ -39245,6 +39584,11 @@ export type MutationStartE2eRunArgs = {
 };
 
 
+export type MutationStartExternalSurveyArgs = {
+  input: StartExternalSurveyInput;
+};
+
+
 export type MutationStartGoogleDriveConnectArgs = {
   login_hint?: InputMaybe<Scalars['String']['input']>;
 };
@@ -39812,6 +40156,11 @@ export type MutationSubmitEcommChangeRequestArgs = {
 export type MutationSubmitEmployeeTargetArgs = {
   id: Scalars['ID']['input'];
   input: SubmitEmployeeTargetInput;
+};
+
+
+export type MutationSubmitExternalSurveyArgs = {
+  input: SubmitExternalSurveyInput;
 };
 
 
@@ -40828,6 +41177,12 @@ export type MutationUpdateExpenseOptionArgs = {
 };
 
 
+export type MutationUpdateExternalSurveyArgs = {
+  id: Scalars['ID']['input'];
+  input: ExternalSurveyInput;
+};
+
+
 export type MutationUpdateFaqArgs = {
   faq_doc_id: Scalars['ID']['input'];
   input: UpdateFaqInput;
@@ -41792,6 +42147,11 @@ export type MutationVerifyEnvAccessCodeArgs = {
 
 export type MutationVerifyEventTicketQrArgs = {
   token: Scalars['String']['input'];
+};
+
+
+export type MutationVerifyExternalSurveyEmailArgs = {
+  input: VerifyExternalSurveyInput;
 };
 
 
@@ -50646,6 +51006,27 @@ export type PublicDomains = {
   tech_url: Scalars['String']['output'];
 };
 
+/** What the duncit.com survey page draws. */
+export type PublicExternalSurvey = {
+  __typename?: 'PublicExternalSurvey';
+  accepting: Scalars['Boolean']['output'];
+  audience: ExternalSurveyAudience;
+  /** CLOSED, EXPIRED (past its closing date) or FULL (response limit reached); null while open. */
+  closed_reason?: Maybe<Scalars['String']['output']>;
+  code: Scalars['String']['output'];
+  cover_image_url?: Maybe<Scalars['String']['output']>;
+  cta_label?: Maybe<Scalars['String']['output']>;
+  cta_url?: Maybe<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  mode: ExternalSurveyMode;
+  path: Scalars['String']['output'];
+  questions: Array<ExternalSurveyQuestion>;
+  show_progress: Scalars['Boolean']['output'];
+  thank_you_message: Scalars['String']['output'];
+  thank_you_title: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
 export type PublicFeatureFlag = {
   __typename?: 'PublicFeatureFlag';
   /** The effective state: this flag's own switch AND its group's. */
@@ -51591,6 +51972,8 @@ export type Query = {
   crmLeadDiscoveryJobs: Array<CrmLeadDiscoveryJob>;
   /** Which of these phone numbers, emails or website already belong to a lead of any kind (the lead forms' live duplicate check). */
   crmLeadDuplicates: Array<CrmLeadDuplicateMatch>;
+  /** CRM lead page: verified external survey answers given with any of the lead's contact emails. */
+  crmLeadExternalSurveys: Array<ExternalSurveyResponse>;
   /** The CRM Leads Funnel: how far leads get through the stages, where they stall and where they are lost. */
   crmLeadFunnel: CrmLeadFunnel;
   /** Every logo and image of one lead: logos first, each kind in its upload order. */
@@ -51829,6 +52212,14 @@ export type Query = {
   /** A sanitized JSON report of the session (no content, no links). Needs Data Export. */
   exportClickstreamSessionReport: Scalars['String']['output'];
   exportTranscript: TranscriptExport;
+  externalSurvey?: Maybe<ExternalSurvey>;
+  /** Funnel, timing, drop-off and per-question answers of one survey; daily counts over the last `days` (default 30). */
+  externalSurveyInsights: ExternalSurveyInsights;
+  externalSurveyResponse?: Maybe<ExternalSurveyResponse>;
+  /** One survey's responses (finished and in progress). */
+  externalSurveyResponsesTable: ExternalSurveyResponseTablePage;
+  /** Onboarding: server-side table of external surveys. */
+  externalSurveysTable: ExternalSurveyTablePage;
   /** One failed-payment case with booking, user, Razorpay error, evidence, verification, review, refund and ticket. */
   failedPayment?: Maybe<FailedPaymentDetail>;
   /** The payment's event timeline (oldest first). */
@@ -53188,6 +53579,8 @@ export type Query = {
   publicDomains: PublicDomains;
   /** Public brand card for the pod product-detail brand dialog (any signed-in user). Payout, tax, contact, commission and integration details come back blank. */
   publicEcommBrand?: Maybe<EcommBrand>;
+  /** Public (duncit.com): a published or closed survey by its code. Drafts are never served. */
+  publicExternalSurvey: PublicExternalSurvey;
   publicFaqGroups: Array<FaqGroup>;
   publicFeatureFlags: Array<PublicFeatureFlag>;
   publicFinanceSettings: PublicFinanceSettings;
@@ -53854,6 +54247,10 @@ export type Query = {
   supportChatTranscript: SupportChatTranscript;
   /** Builder read of a single survey by id. */
   surveyById?: Maybe<Survey>;
+  /** Survey Dashboard: external and internal survey activity over the last `days` (default 30). */
+  surveyDashboard: SurveyDashboard;
+  /** Survey Logs: every event of one channel (INTERNAL onboarding surveys, EXTERNAL duncit.com surveys). */
+  surveyLogsTable: SurveyLogTablePage;
   /** Onboarding list — surveys for a kind, optionally narrowed by taxonomy/search. */
   surveys: Array<Survey>;
   /** Server-side table page (search/filter/sort/paginate) over surveys. */
@@ -54004,6 +54401,8 @@ export type Query = {
   userClickstream: Array<AppAnalyticsEvent>;
   userContactActions: Array<UserContactAction>;
   userContactActionsTable: UserContactActionTablePage;
+  /** Admin user page: verified external survey answers given with the user's account email. */
+  userExternalSurveyResponses: Array<ExternalSurveyResponse>;
   /** Admin user page: what one account has paid, got refunded and holds in coins. */
   userFinanceSummary: UserFinanceSummary;
   /**
@@ -56010,6 +56409,12 @@ export type QueryCrmLeadDuplicatesArgs = {
 };
 
 
+export type QueryCrmLeadExternalSurveysArgs = {
+  entity_type: CrmEntityType;
+  lead_id: Scalars['ID']['input'];
+};
+
+
 export type QueryCrmLeadFunnelArgs = {
   input?: InputMaybe<CrmLeadFunnelInput>;
 };
@@ -56464,6 +56869,33 @@ export type QueryExportClickstreamSessionReportArgs = {
 export type QueryExportTranscriptArgs = {
   format: TranscriptFormat;
   transcript_id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveyArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveyInsightsArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveyResponseArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveyResponsesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  survey_id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalSurveysTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -59286,6 +59718,11 @@ export type QueryPublicEcommBrandArgs = {
 };
 
 
+export type QueryPublicExternalSurveyArgs = {
+  code: Scalars['String']['input'];
+};
+
+
 export type QueryPublicInventoryProductArgs = {
   product_doc_id: Scalars['ID']['input'];
 };
@@ -60495,6 +60932,17 @@ export type QuerySurveyByIdArgs = {
 };
 
 
+export type QuerySurveyDashboardArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QuerySurveyLogsTableArgs = {
+  channel: SurveyLogChannel;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QuerySurveysArgs = {
   category_id?: InputMaybe<Scalars['ID']['input']>;
   kind?: InputMaybe<SurveyKind>;
@@ -60819,6 +61267,11 @@ export type QueryUserContactActionsArgs = {
 
 export type QueryUserContactActionsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+  user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryUserExternalSurveyResponsesArgs = {
   user_id: Scalars['ID']['input'];
 };
 
@@ -64060,6 +64513,12 @@ export type SaveCrmLeadStagesInput = {
   stages: Array<CrmLeadStageInput>;
 };
 
+export type SaveExternalSurveyInput = {
+  answers: Array<ExternalSurveyAnswerInput>;
+  response_id: Scalars['ID']['input'];
+  token: Scalars['String']['input'];
+};
+
 export type SaveGrievanceOfficerInput = {
   address?: InputMaybe<Scalars['String']['input']>;
   email: Scalars['String']['input'];
@@ -66588,7 +67047,8 @@ export type SimulatorWorkerLoad = {
  * requests, tickets, Chat with Us, FAQ submissions and reported problems.
  * Finance: withdrawals, failed payouts and transfers, reversed payouts, payment
  * releases, payroll, stuck or refused refunds, payment claims, failed bookings,
- * backout refunds and expense claims.
+ * backout refunds and expense claims. Onboarding: external (duncit.com) and
+ * internal (apps and CRM leads) survey responses.
  */
 export type SlackAlertEvent =
   | 'FINANCE_BACKOUT_REFUND_DUE'
@@ -66604,6 +67064,8 @@ export type SlackAlertEvent =
   | 'FINANCE_SEND_MONEY_FAILED'
   | 'FINANCE_WITHDRAWAL_FAILED'
   | 'FINANCE_WITHDRAWAL_REQUESTED'
+  | 'ONBOARDING_EXTERNAL_SURVEY_RESPONSE'
+  | 'ONBOARDING_INTERNAL_SURVEY_RESPONSE'
   | 'SUPPORT_CALLBACK'
   | 'SUPPORT_CHAT'
   | 'SUPPORT_FAQ_SUBMISSION'
@@ -66646,6 +67108,7 @@ export type SlackAlertLogSummary = {
   __typename?: 'SlackAlertLogSummary';
   failed: Scalars['Int']['output'];
   finance: Scalars['Int']['output'];
+  onboarding: Scalars['Int']['output'];
   sent: Scalars['Int']['output'];
   support: Scalars['Int']['output'];
   total: Scalars['Int']['output'];
@@ -66654,6 +67117,7 @@ export type SlackAlertLogSummary = {
 /** The console a Slack alert belongs to. */
 export type SlackAlertPortal =
   | 'FINANCE'
+  | 'ONBOARDING'
   | 'SUPPORT';
 
 /** Where one event is announced. An empty channel_id means it is not announced. */
@@ -70402,6 +70866,11 @@ export type StartE2eRunInput = {
   workflow_run_url?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type StartExternalSurveyInput = {
+  code: Scalars['String']['input'];
+  tracking?: InputMaybe<ExternalSurveyTrackingInput>;
+};
+
 export type StartRecordedUserCallInput = {
   notes?: InputMaybe<Scalars['String']['input']>;
   target: Scalars['String']['input'];
@@ -73358,6 +73827,17 @@ export type SubmitEmployeeTargetInput = {
   updates?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type SubmitExternalSurveyInput = {
+  answers: Array<ExternalSurveyAnswerInput>;
+  captcha_answer?: InputMaybe<Scalars['String']['input']>;
+  captcha_token?: InputMaybe<Scalars['String']['input']>;
+  /** AUTH surveys: required. */
+  email?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  response_id: Scalars['ID']['input'];
+  token: Scalars['String']['input'];
+};
+
 export type SubmitFaqQuestionInput = {
   captcha_answer?: InputMaybe<Scalars['String']['input']>;
   /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
@@ -73589,12 +74069,125 @@ export type SurveyAnswerInput = {
   values?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
+export type SurveyDailyCount = {
+  __typename?: 'SurveyDailyCount';
+  count: Scalars['Int']['output'];
+  date: Scalars['String']['output'];
+};
+
+export type SurveyDashboard = {
+  __typename?: 'SurveyDashboard';
+  by_audience: Array<SurveyKeyCount>;
+  by_device: Array<SurveyKeyCount>;
+  by_source: Array<SurveyKeyCount>;
+  daily: Array<SurveyDashboardDay>;
+  days: Scalars['Int']['output'];
+  external: SurveyDashboardExternal;
+  internal: SurveyDashboardInternal;
+  top_surveys: Array<SurveyDashboardTopSurvey>;
+};
+
+export type SurveyDashboardDay = {
+  __typename?: 'SurveyDashboardDay';
+  date: Scalars['String']['output'];
+  external: Scalars['Int']['output'];
+  internal: Scalars['Int']['output'];
+};
+
+export type SurveyDashboardExternal = {
+  __typename?: 'SurveyDashboardExternal';
+  avg_duration_seconds?: Maybe<Scalars['Int']['output']>;
+  closed: Scalars['Int']['output'];
+  completion_rate?: Maybe<Scalars['Float']['output']>;
+  completions: Scalars['Int']['output'];
+  drafts: Scalars['Int']['output'];
+  published: Scalars['Int']['output'];
+  starts: Scalars['Int']['output'];
+  surveys: Scalars['Int']['output'];
+  verified: Scalars['Int']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type SurveyDashboardInternal = {
+  __typename?: 'SurveyDashboardInternal';
+  app_responses: Scalars['Int']['output'];
+  by_kind: Array<SurveyKeyCount>;
+  lead_by_source: Array<SurveyKeyCount>;
+  lead_responses: Scalars['Int']['output'];
+  responses: Scalars['Int']['output'];
+};
+
+export type SurveyDashboardTopSurvey = {
+  __typename?: 'SurveyDashboardTopSurvey';
+  audience: Scalars['String']['output'];
+  completions: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  mode: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type SurveyKeyCount = {
+  __typename?: 'SurveyKeyCount';
+  count: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+};
+
 export type SurveyKind =
   | 'CLUB_ADMIN'
   | 'ECOMM'
   | 'FREELANCER'
   | 'HOST'
   | 'VENUE';
+
+export type SurveyLog = {
+  __typename?: 'SurveyLog';
+  actor_id?: Maybe<Scalars['ID']['output']>;
+  audience?: Maybe<Scalars['String']['output']>;
+  channel: SurveyLogChannel;
+  created_at: Scalars['String']['output'];
+  detail?: Maybe<Scalars['String']['output']>;
+  event: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  lead_entity?: Maybe<Scalars['String']['output']>;
+  lead_id?: Maybe<Scalars['ID']['output']>;
+  respondent_email?: Maybe<Scalars['String']['output']>;
+  respondent_name?: Maybe<Scalars['String']['output']>;
+  response_id?: Maybe<Scalars['ID']['output']>;
+  source: Scalars['String']['output'];
+  survey_id?: Maybe<Scalars['ID']['output']>;
+  survey_title: Scalars['String']['output'];
+  user_id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type SurveyLogChannel =
+  | 'EXTERNAL'
+  | 'INTERNAL';
+
+export type SurveyLogTablePage = {
+  __typename?: 'SurveyLogTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SurveyLog>;
+  total: Scalars['Int']['output'];
+};
+
+export type SurveyNps = {
+  __typename?: 'SurveyNps';
+  detractors: Scalars['Int']['output'];
+  passives: Scalars['Int']['output'];
+  promoters: Scalars['Int']['output'];
+  /** Promoters % minus detractors %, -100 to 100; null without answers. */
+  score?: Maybe<Scalars['Int']['output']>;
+};
+
+export type SurveyOptionCount = {
+  __typename?: 'SurveyOptionCount';
+  count: Scalars['Int']['output'];
+  id: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+};
 
 export type SurveyQuestion = {
   __typename?: 'SurveyQuestion';
@@ -73616,6 +74209,21 @@ export type SurveyQuestionInput = {
   qid?: InputMaybe<Scalars['ID']['input']>;
   required?: InputMaybe<Scalars['Boolean']['input']>;
   type: SurveyQuestionType;
+};
+
+export type SurveyQuestionInsight = {
+  __typename?: 'SurveyQuestionInsight';
+  answered: Scalars['Int']['output'];
+  average?: Maybe<Scalars['Float']['output']>;
+  nps?: Maybe<SurveyNps>;
+  options: Array<SurveyOptionCount>;
+  qid: Scalars['ID']['output'];
+  /** The latest few written answers. */
+  samples: Array<Scalars['String']['output']>;
+  /** Responses still in progress whose last answer was this question. */
+  stopped_after: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+  type: ExternalQuestionType;
 };
 
 export type SurveyQuestionType =
@@ -80076,6 +80684,12 @@ export type VerifiedBankAccount = {
   payout_method: WithdrawalMethod;
   source: Scalars['String']['output'];
   upi_id: Scalars['String']['output'];
+};
+
+export type VerifyExternalSurveyInput = {
+  code: Scalars['String']['input'];
+  response_id: Scalars['ID']['input'];
+  token: Scalars['String']['input'];
 };
 
 export type VerifyPasswordResetCodeInput = {

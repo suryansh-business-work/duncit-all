@@ -345,7 +345,7 @@ The root exports the framework-free half:
 
 | Export | What it is |
 | --- | --- |
-| `SUPPORT_ALERT_EVENTS`, `FINANCE_ALERT_EVENTS`, `slackAlertEventsOf(portal)` | The six Support and thirteen Finance events, in the order the settings list them. They mirror the GraphQL enum `SlackAlertEvent`. |
+| `SUPPORT_ALERT_EVENTS`, `FINANCE_ALERT_EVENTS`, `ONBOARDING_ALERT_EVENTS`, `slackAlertEventsOf(portal)` | The six Support, thirteen Finance and two Onboarding (external and internal survey responses) events, in the order the settings list them. They mirror the GraphQL enum `SlackAlertEvent`. |
 | `slackAlertChannelOptions(channels, savedRoute)` | The picker's channels. A saved channel the bot can no longer see stays at the top, so the picker never silently reads Off. |
 | `slackAlertDraft(events, routes)` | The saved channel of each event (`''` = Off): the form's starting values. |
 | `slackAlertChanges(events, draft, saved)` | Only the events whose channel changed, as the `updateSlackAlertRoutes` input. |

@@ -31,6 +31,9 @@ import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { EARN_ROLES_BUNDLE } from './bundles/earn-roles';
 import { ONBOARDING_MEETING_BUNDLE } from './bundles/onboarding-meeting';
+import { EXTERNAL_SURVEYS_BUNDLE } from './bundles/external-surveys';
+import { EXTERNAL_SURVEY_RECORDS_BUNDLE } from './bundles/external-survey-records';
+import { SURVEY_PUBLIC_BUNDLE } from './bundles/survey-public';
 import { HEALTH_APPEAL_BUNDLE } from './bundles/health-appeal';
 import { DISCOVER_NEARBY_BUNDLE } from './bundles/discover-nearby';
 import { ASK_DUNCIT_BUNDLE } from './bundles/ask-duncit';
@@ -179,6 +182,9 @@ export {
   VENUE_KIT_BUNDLE,
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
+  EXTERNAL_SURVEYS_BUNDLE,
+  EXTERNAL_SURVEY_RECORDS_BUNDLE,
+  SURVEY_PUBLIC_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
   DISCOVER_NEARBY_BUNDLE,
   ASK_DUNCIT_BUNDLE,
@@ -437,6 +443,9 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   venueKit: VENUE_KIT_BUNDLE,
   earnRoles: EARN_ROLES_BUNDLE,
   onboardingMeeting: ONBOARDING_MEETING_BUNDLE,
+  externalSurveys: EXTERNAL_SURVEYS_BUNDLE,
+  externalSurveyRecords: EXTERNAL_SURVEY_RECORDS_BUNDLE,
+  surveyPublic: SURVEY_PUBLIC_BUNDLE,
   healthAppeal: HEALTH_APPEAL_BUNDLE,
   discoverNearby: DISCOVER_NEARBY_BUNDLE,
   askDuncit: ASK_DUNCIT_BUNDLE,

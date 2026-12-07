@@ -94,13 +94,21 @@ export const SLACK_ALERTS_BUNDLE: NestedCatalogue = {
         label: 'Expense claim',
         hint: 'An employee submits an expense claim.',
       },
+      ONBOARDING_EXTERNAL_SURVEY_RESPONSE: {
+        label: 'External survey answered',
+        hint: 'Somebody finishes a survey on duncit.com.',
+      },
+      ONBOARDING_INTERNAL_SURVEY_RESPONSE: {
+        label: 'Internal survey answered',
+        hint: 'An onboarding survey is answered in the app, by staff on a CRM lead, or from a CRM survey link.',
+      },
     },
-    portal: { SUPPORT: 'Support', FINANCE: 'Finance' },
+    portal: { SUPPORT: 'Support', FINANCE: 'Finance', ONBOARDING: 'Onboarding' },
     status: { SENT: 'Sent', FAILED: 'Failed' },
     logs: {
       title: 'Slack logs',
       subtitle:
-        'Every Slack alert Support and Finance posted, or tried to post and could not, with a link to the record and to the Slack message.',
+        'Every Slack alert Support, Finance and Onboarding posted, or tried to post and could not, with a link to the record and to the Slack message.',
       search: 'Search reference, title, channel or error',
       empty: 'No Slack alerts yet.',
       when: 'When',
@@ -119,6 +127,7 @@ export const SLACK_ALERTS_BUNDLE: NestedCatalogue = {
       failed: 'Failed',
       support: 'Support',
       finance: 'Finance',
+      onboarding: 'Onboarding',
     },
   },
 };

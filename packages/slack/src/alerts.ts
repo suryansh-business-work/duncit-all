@@ -7,7 +7,7 @@ import type { SlackChannel } from './types';
  * slack/alerts/slackAlert.events.ts) because it imports no @duncit package; the
  * GraphQL enum `SlackAlertEvent` is the contract both sides answer to.
  */
-export type SlackAlertPortal = 'SUPPORT' | 'FINANCE';
+export type SlackAlertPortal = 'SUPPORT' | 'FINANCE' | 'ONBOARDING';
 
 /** Support's six, in the order the Support sidebar lists its queues. */
 export const SUPPORT_ALERT_EVENTS = [
@@ -36,15 +36,27 @@ export const FINANCE_ALERT_EVENTS = [
   'FINANCE_EXPENSE_CLAIM',
 ] as const;
 
+/** Onboarding's two survey channels: external (duncit.com) and internal (apps, CRM leads). */
+export const ONBOARDING_ALERT_EVENTS = [
+  'ONBOARDING_EXTERNAL_SURVEY_RESPONSE',
+  'ONBOARDING_INTERNAL_SURVEY_RESPONSE',
+] as const;
+
 export type SlackAlertEvent =
   | (typeof SUPPORT_ALERT_EVENTS)[number]
-  | (typeof FINANCE_ALERT_EVENTS)[number];
+  | (typeof FINANCE_ALERT_EVENTS)[number]
+  | (typeof ONBOARDING_ALERT_EVENTS)[number];
+
+const EVENTS_BY_PORTAL: Readonly<Record<SlackAlertPortal, readonly SlackAlertEvent[]>> = {
+  SUPPORT: SUPPORT_ALERT_EVENTS,
+  FINANCE: FINANCE_ALERT_EVENTS,
+  ONBOARDING: ONBOARDING_ALERT_EVENTS,
+};
 
 export type SlackAlertStatus = 'SENT' | 'FAILED';
 
 /** One console's events, in the order its settings page lists them. */
-export const slackAlertEventsOf = (portal: SlackAlertPortal): readonly SlackAlertEvent[] =>
-  portal === 'SUPPORT' ? SUPPORT_ALERT_EVENTS : FINANCE_ALERT_EVENTS;
+export const slackAlertEventsOf = (portal: SlackAlertPortal): readonly SlackAlertEvent[] => EVENTS_BY_PORTAL[portal];
 
 /** A channel as the alert settings list it (a subset of {@link SlackChannel}). */
 export type SlackAlertChannel = Pick<SlackChannel, 'id' | 'name' | 'is_private' | 'is_member'>;
@@ -92,6 +104,8 @@ export interface SlackAlertLogSummary {
   failed: number;
   support: number;
   finance: number;
+  /** Older servers do not send it. */
+  onboarding?: number;
 }
 
 /**

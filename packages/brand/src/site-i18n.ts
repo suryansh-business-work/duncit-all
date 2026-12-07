@@ -7,6 +7,7 @@ import {
   VENUE_KIT_BUNDLE,
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
+  SURVEY_PUBLIC_BUNDLE,
   WEBSITE_BUNDLE,
   type NestedCatalogue,
   type Translator,
@@ -49,6 +50,8 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
   ...EARN_ROLES_BUNDLE,
   // The "Set an onboarding meeting with us" role cards every site draws.
   ...ONBOARDING_MEETING_BUNDLE,
+  // The duncit.com survey page: questions, steps, the email code and the thank-you.
+  ...SURVEY_PUBLIC_BUNDLE,
 };
 
 export const WEBSITE_FALLBACK_FLAT = flattenCatalogue(WEBSITE_FALLBACK);

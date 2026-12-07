@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   FINANCE_ALERT_EVENTS,
+  ONBOARDING_ALERT_EVENTS,
   SUPPORT_ALERT_EVENTS,
   slackAlertChanges,
   slackAlertChannelOptions,
@@ -30,6 +31,11 @@ describe('slackAlertEventsOf', () => {
     expect(finance).toHaveLength(13);
     expect(finance.every((e) => e.startsWith('FINANCE_'))).toBe(true);
     expect(finance.some((e) => (SUPPORT_ALERT_EVENTS as readonly string[]).includes(e))).toBe(false);
+  });
+
+  it('gives Onboarding its two survey channels, external then internal', () => {
+    expect(slackAlertEventsOf('ONBOARDING')).toBe(ONBOARDING_ALERT_EVENTS);
+    expect(ONBOARDING_ALERT_EVENTS).toEqual(['ONBOARDING_EXTERNAL_SURVEY_RESPONSE', 'ONBOARDING_INTERNAL_SURVEY_RESPONSE']);
   });
 });
 

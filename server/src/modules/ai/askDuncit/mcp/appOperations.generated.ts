@@ -424,6 +424,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:gigJobInterests',
   'QUERY:gigJobs',
   'QUERY:gigViewer',
+  'QUERY:hostAcceptQuote',
   'QUERY:hostAgainPrefill',
   'QUERY:hostAutoPods',
   'QUERY:hostCounterQuote',

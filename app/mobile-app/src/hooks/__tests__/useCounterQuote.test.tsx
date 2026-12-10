@@ -54,6 +54,18 @@ describe('useCounterQuote', () => {
     );
   });
 
+  it("sends the host's changed pod terms with their counter-back, so the payout matches them", async () => {
+    mockRequest.mockResolvedValue({ hostCounterQuote: priced });
+    const podTerms = { ticket_price: 600, min_paid_guests: 8 };
+    const { result } = renderHook(() => useCounterQuote(HOST, FLAT, 'failed', podTerms));
+    await waitFor(() => expect(result.current.result).toEqual(priced));
+    expect(mockRequest).toHaveBeenCalledWith(
+      HostCounterQuoteDocument,
+      { pod_id: 'p1', terms: FLAT, pod_terms: podTerms },
+      { auth: true },
+    );
+  });
+
   it("prices either side's edit of its own counter on the pod — a different target from the host's counter-back", async () => {
     mockRequest.mockImplementation((document: unknown) =>
       Promise.resolve(

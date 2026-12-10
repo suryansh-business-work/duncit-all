@@ -11,6 +11,7 @@ import { useExploreStore } from '@/stores/explore.store';
 import { useStudioModeStore } from '@/stores/studio-mode.store';
 import { ApiError } from '@/utils/errors';
 import { renderWithProviders } from '@/utils/test-utils';
+import { agreementView } from '@/utils/venue-offer-fixture';
 
 // The network is offline by default (a share falls back to the plain pod
 // link); a test that needs a mutation to succeed resolves it per document.
@@ -365,12 +366,30 @@ describe('PodDetailsScreen', () => {
     expect(screen.getByText('People in')).toBeOnTheScreen();
     // No products listed → the Pod Shop section is not rendered at all (bug 12).
     expect(screen.queryByTestId('pod-shop')).toBeNull();
+    // No agreement with a venue to show this reader.
+    expect(screen.queryByTestId('venue-agreement-card')).toBeNull();
     expect(screen.getByTestId('pod-save')).toBeOnTheScreen();
     expect(screen.getByTestId('accordion-about')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('pod-expand-all'));
     fireEvent.press(screen.getByTestId('pod-view-club'));
     fireEvent.press(screen.getByTestId('detail-back'));
     expect(mockGoBack).toHaveBeenCalled();
+  });
+
+  it("shows the reader's side of the venue agreement under the schedule once both sides agreed", () => {
+    mockedPod.mockReturnValue({
+      ...podData,
+      pod: { ...pod, my_venue_agreement: agreementView() },
+      savedInitially: false,
+      isLoading: false,
+    });
+    renderWithProviders(<PodDetailsScreen />);
+    expect(screen.getByTestId('venue-agreement-card')).toBeOnTheScreen();
+    expect(screen.getByText('Agreement AGR-000042')).toBeOnTheScreen();
+    expect(screen.getByTestId('venue-agreement-card-payout-range')).toHaveProp(
+      'aria-label',
+      '₹916 min / ₹2,136 max',
+    );
   });
 
   it('shows the Pod Shop when the pod has products', () => {

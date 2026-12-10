@@ -140,4 +140,41 @@ describe('usePodVenueOffer', () => {
       { auth: true },
     );
   });
+
+  it('sends the ticket price and minimum paid guests the host changed beside an accept or a counter', async () => {
+    const { result } = renderHook(() => usePodVenueOffer('pod-1'));
+    await act(async () => {
+      await result.current.host.accept(2, { ticket_price: 600, min_paid_guests: 8 });
+    });
+    expect(mockRequest).toHaveBeenCalledWith(
+      AcceptVenueCounterOfferDocument,
+      { pod_id: 'pod-1', round: 2, pod_terms: { ticket_price: 600, min_paid_guests: 8 } },
+      { auth: true },
+    );
+    await act(async () => {
+      await result.current.host.counter({ model: 'FLAT', rate: 6000, offerings: [] }, '', 3, {
+        min_paid_guests: 6,
+      });
+    });
+    expect(mockRequest).toHaveBeenCalledWith(
+      CounterVenueOfferAsHostDocument,
+      {
+        pod_id: 'pod-1',
+        terms: { model: VenueOfferModel.Flat, rate: 6000, offerings: [] },
+        note: null,
+        round: 3,
+        pod_terms: { min_paid_guests: 6 },
+      },
+      { auth: true },
+    );
+    // Nothing changed (null): the pod keeps its own terms and none are sent.
+    await act(async () => {
+      await result.current.host.accept(2, null);
+    });
+    expect(mockRequest).toHaveBeenCalledWith(
+      AcceptVenueCounterOfferDocument,
+      { pod_id: 'pod-1', round: 2 },
+      { auth: true },
+    );
+  });
 });

@@ -128,6 +128,32 @@ describe('VenueOfferActions', () => {
     await waitFor(() => expect(screen.queryByTestId('venue-offer-counter')).toBeNull());
   });
 
+  it('answers for the round read when its sheet opened, not one the host moved to meanwhile', async () => {
+    const answers = venueAnswersApi();
+    const actions = (round: number) => (
+      <VenueOfferActions
+        slotId="slot-1"
+        offer={offerTerms({ round })}
+        subject={subject}
+        answers={answers}
+        testIDPrefix="req"
+      />
+    );
+    const view = renderWithProviders(actions(1));
+    fireEvent.press(screen.getByTestId('req-reject'));
+    view.rerender(actions(2));
+    await confirm();
+    expect(answers.reject).toHaveBeenCalledWith('slot-1', '', 1);
+    await waitFor(() => expect(screen.queryByTestId('offer-answer-sheet')).toBeNull());
+    // The counter sheet, opened on round 2, keeps it after the terms moved to 3.
+    fireEvent.press(screen.getByTestId('req-counter'));
+    view.rerender(actions(3));
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('venue-offer-counter-send'));
+    });
+    expect(answers.counter).toHaveBeenCalledWith('slot-1', expect.any(Object), '', 2);
+  });
+
   it('changes its own counter while the host decides — it cannot accept then', () => {
     mount(counteredOffer());
     expect(screen.queryByTestId('req-accept')).toBeNull();

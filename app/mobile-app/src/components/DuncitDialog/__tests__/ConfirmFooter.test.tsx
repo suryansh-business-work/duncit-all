@@ -1,0 +1,52 @@
+import { fireEvent, screen } from '@testing-library/react-native';
+
+import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
+import { renderWithProviders } from '@/utils/test-utils';
+
+const mount = (over: { busy?: boolean; disabled?: boolean } = {}) => {
+  const onCancel = jest.fn();
+  const onConfirm = jest.fn();
+  renderWithProviders(
+    <ConfirmFooter
+      cancelLabel="Cancel"
+      confirmLabel="Accept"
+      busy={over.busy ?? false}
+      disabled={over.disabled}
+      destructive={false}
+      cancelTestID="footer-cancel"
+      confirmTestID="footer-confirm"
+      onCancel={onCancel}
+      onConfirm={onConfirm}
+    />,
+  );
+  return { onCancel, onConfirm };
+};
+
+describe('ConfirmFooter', () => {
+  it('confirms and cancels when nothing holds it', () => {
+    const { onCancel, onConfirm } = mount();
+    expect(screen.getByTestId('footer-confirm')).not.toBeDisabled();
+    fireEvent.press(screen.getByTestId('footer-confirm'));
+    fireEvent.press(screen.getByTestId('footer-cancel'));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('holds the confirm while it cannot be pressed yet, leaving Cancel free', () => {
+    const { onCancel, onConfirm } = mount({ disabled: true });
+    expect(screen.getByTestId('footer-confirm')).toBeDisabled();
+    fireEvent.press(screen.getByTestId('footer-confirm'));
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(screen.getByTestId('footer-cancel')).not.toBeDisabled();
+    fireEvent.press(screen.getByTestId('footer-cancel'));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('takes no press on either pill while busy', () => {
+    const { onCancel, onConfirm } = mount({ busy: true });
+    fireEvent.press(screen.getByTestId('footer-confirm'));
+    fireEvent.press(screen.getByTestId('footer-cancel'));
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(onCancel).not.toHaveBeenCalled();
+  });
+});

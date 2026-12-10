@@ -67582,7 +67582,10 @@ export type SocialAnalytics = {
   sentiment: SocialSentimentSummary;
   shares: Scalars['Int']['output'];
   top_posts: Array<SocialTopPost>;
+  /** Views of the posts that have a view count; read with views_counted, since a post without one adds nothing. */
   views: Scalars['Int']['output'];
+  /** How many of the period's posts have a view count. 0 means the period's views are unknown, not zero. */
+  views_counted: Scalars['Int']['output'];
 };
 
 export type SocialAnalyticsInput = {

@@ -142,6 +142,8 @@ export interface SocialAnalytics {
   comments: number;
   shares: number;
   views: number;
+  /** Posts with a view count; 0 means the period's views are unknown. */
+  views_counted: number;
   engagement: number;
   engagement_rate: number;
   engagement_series: SocialSeries[];
@@ -304,6 +306,7 @@ export const SOCIAL_ANALYTICS = gql`
       comments
       shares
       views
+      views_counted
       engagement
       engagement_rate
       engagement_series {

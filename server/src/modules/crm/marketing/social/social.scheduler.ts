@@ -23,6 +23,7 @@ import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
 import { runCommentAutomation } from './social.comment.automation';
 import { syncDueAccounts } from './social.sync';
+import { backfillPostViews } from './social.postViews';
 import { publishDue, recoverStuckPosts } from './social.publisher';
 import { runHealthChecks } from './social.health';
 import { sealLegacyTokens } from './social.tokens';
@@ -47,9 +48,14 @@ async function publishPass(): Promise<void> {
   await publishDue();
 }
 
-/** Sealing runs once per process, before the first sync; a failed attempt is retried on the next tick and never blocks the sync. */
+/**
+ * Sealing, and filling posts' views from their snapshots, run once per process
+ * before the first sync; a failed attempt is retried on the next tick and
+ * never blocks the sync.
+ */
 function syncPassWithSealing(): () => Promise<void> {
   let sealed = false;
+  let backfilled = false;
   return async () => {
     if (!sealed) {
       try {
@@ -57,6 +63,15 @@ function syncPassWithSealing(): () => Promise<void> {
         sealed = true;
       } catch (error) {
         logs.server.error(COMPONENT, 'sealLegacyTokens', { error, msg: 'sealing stored social tokens failed' });
+      }
+    }
+    if (!backfilled) {
+      try {
+        const filled = await backfillPostViews();
+        backfilled = true;
+        if (filled > 0) logs.server.info(COMPONENT, 'backfillPostViews', { filled, msg: 'filled synced posts’ views from their insights' });
+      } catch (error) {
+        logs.server.error(COMPONENT, 'backfillPostViews', { error, msg: 'filling synced posts’ views failed' });
       }
     }
     await syncDueAccounts();

@@ -138,6 +138,8 @@ export async function socialAnalytics(input: SocialAnalyticsInput) {
     comments,
     shares,
     views: sumOf(posts, (p) => p.views ?? 0),
+    // How many of the period's posts have a view count at all: none means the total is unknown, not 0.
+    views_counted: posts.filter((p) => typeof p.views === 'number').length,
     engagement,
     // Average engagement per post as a share of the audience — the number that
     // stays comparable between a 500-follower page and a 50,000-follower one.

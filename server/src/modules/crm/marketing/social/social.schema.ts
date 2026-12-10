@@ -284,7 +284,10 @@ export const socialTypeDefs = gql`
     likes: Int!
     comments: Int!
     shares: Int!
+    "Views of the posts that have a view count; read with views_counted, since a post without one adds nothing."
     views: Int!
+    "How many of the period's posts have a view count. 0 means the period's views are unknown, not zero."
+    views_counted: Int!
     engagement: Int!
     "Average engagement per post as a percentage of followers."
     engagement_rate: Float!

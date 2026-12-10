@@ -285,6 +285,15 @@ describe('a post read back from a network', () => {
     expect(figure(insight, 'VIEWS')?.value).toBe(60);
   });
 
+  it('puts the views it read on the synced post, where the posts table and Analytics read them', async () => {
+    const account = await onX();
+    const id = await synced(account, '33');
+    expect((await SocialPostModel.findById(id).lean())?.views).toBeNull();
+    tells('33', 60);
+    await socialPostInsights({ kind: 'PUBLISHED', id }, NOW);
+    expect((await SocialPostModel.findById(id).lean())?.views).toBe(60);
+  });
+
   it('need not have an address', async () => {
     const account = await onX();
     const id = await synced(account, '33');

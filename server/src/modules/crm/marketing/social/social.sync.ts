@@ -17,6 +17,7 @@ import { syncConversations } from './social.dm.sync';
 import { loadSocialSettings } from './social.settings';
 import { scorePendingChats } from './social.chat.score';
 import { DM_PERMISSION } from './social.window';
+import { readRecentViews } from './social.postViews';
 import type {
   FetchedComment,
   FetchedPost,
@@ -87,14 +88,17 @@ export async function freshHandle(doc: AccountWithTokens, reader: SocialReader, 
   return { ...handle, access_token: tokens.access_token, refresh_token: tokens.refresh_token };
 }
 
-/** Upsert the posts and return each one's stored id by its network id. */
+/**
+ * Upsert the posts and return each one's stored id by its network id. A list
+ * without views (Instagram's) leaves the ones its insights gave (social.postViews.ts).
+ */
 async function savePosts(accountId: string, platform: SocialPlatform, posts: FetchedPost[]): Promise<Map<string, string>> {
   if (posts.length === 0) return new Map();
   await SocialPostModel.bulkWrite(
-    posts.map((post) => ({
+    posts.map(({ views, ...post }) => ({
       updateOne: {
         filter: { account_id: accountId, external_id: post.external_id },
-        update: { $set: { ...post, platform, engagement: post.likes + post.comments + post.shares } },
+        update: { $set: { ...post, ...(views === null ? {} : { views }), platform, engagement: post.likes + post.comments + post.shares } },
         upsert: true,
       },
     }))
@@ -182,6 +186,7 @@ export async function syncSocialAccount(accountId: string): Promise<void> {
     const posts = await reader.posts(handle, creds);
     const postIds = await savePosts(accountId, doc.platform, posts);
     await syncComments(reader, handle, creds, accountId, posts, postIds);
+    await readRecentViews(accountId, doc.platform, { handle, scopes: doc.scopes ?? [], creds }, posts);
     await syncDms(doc, handle, creds);
     await Promise.all([
       SocialAccountModel.updateOne(

@@ -191,6 +191,7 @@ export const makeSocialScheduledPost = (over: Partial<SocialScheduledPost> = {})
   post_type: 'FEED',
   captions: [],
   first_comment: '',
+  instagram: null,
   campaign: null,
   labels: [],
   quality: null,

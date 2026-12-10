@@ -118,6 +118,6 @@ describe('the options between the form and the API', () => {
 
   it('opens a saved post’s type, captions and first comment in the form', () => {
     const post = makeSocialScheduledPost({ post_type: 'STORY', captions: [{ platform: 'THREADS', text: 'T' }], first_comment: 'C' });
-    expect(postOptionsOf(post)).toEqual({ post_type: 'STORY', captions: { THREADS: 'T' }, first_comment: 'C' });
+    expect(postOptionsOf(post)).toEqual({ post_type: 'STORY', captions: { THREADS: 'T' }, first_comment: 'C', instagram: blankSocialPostValues().instagram });
   });
 });

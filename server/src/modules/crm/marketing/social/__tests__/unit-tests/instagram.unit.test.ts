@@ -497,3 +497,83 @@ describe('instagramPublisher — post types and the first comment', () => {
     expect(out.first_comment_error).toContain('Comments are turned off for this media');
   });
 });
+
+describe('instagramPublisher — Instagram settings', () => {
+  const IMAGE = 'https://ik.imagekit.io/duncit/posts/a.png';
+  const IMAGE_2 = 'https://ik.imagekit.io/duncit/posts/b.png';
+  const VIDEO = 'https://ik.imagekit.io/duncit/posts/reel.mp4';
+  const COVER = 'https://ik.imagekit.io/duncit/posts/cover.png';
+
+  const arrange = () => {
+    let made = 0;
+    mockFetch.mockImplementation(async (_service: string, url: string) => {
+      const { pathname } = new URL(url);
+      if (pathname.endsWith('/media')) return reply({ id: `c-${++made}` });
+      if (/\/c-\d+$/.test(pathname)) return reply({ status_code: 'FINISHED' });
+      if (pathname.endsWith('/media_publish')) return reply({ id: 'media-9' });
+      return reply({ permalink: 'https://www.instagram.com/p/abc/' });
+    });
+  };
+  const containerForms = () =>
+    mockFetch.mock.calls.flatMap((call, index) => (new URL(call[1]).pathname.endsWith('/media') ? [formOf(index)] : []));
+
+  it('sends a reel its cover picture (as a JPEG), cover frame, grid choice, audio name and trial', async () => {
+    arrange();
+    const content = {
+      ...publishContent('Reel', [{ url: VIDEO, type: 'VIDEO' as const }]),
+      post_type: 'REEL' as const,
+      instagram: { cover_url: COVER, thumb_offset_ms: 2500, share_to_feed: false as const, audio_name: 'Duncit beats', trial: 'SS_PERFORMANCE' as const, alt_text: 'Not on a reel' },
+    };
+    await instagramPublisher.publish(viaFacebook, content, CREDS);
+    expect(containerForms()).toEqual([
+      {
+        media_type: 'REELS',
+        video_url: `${VIDEO}?tr=orig-true`,
+        cover_url: `${COVER}?tr=f-jpg`,
+        thumb_offset: '2500',
+        share_to_feed: 'false',
+        audio_name: 'Duncit beats',
+        trial_params: '{"graduation_strategy":"SS_PERFORMANCE"}',
+        caption: 'Reel',
+        access_token: 'facebook-tok',
+      },
+    ]);
+  });
+
+  it('sends a feed video, which goes out as a reel, its reel settings too — and a cover frame of 0', async () => {
+    arrange();
+    const content = { ...publishContent('Clip', [{ url: VIDEO, type: 'VIDEO' as const }]), instagram: { thumb_offset_ms: 0 } };
+    await instagramPublisher.publish(viaFacebook, content, CREDS);
+    expect(containerForms()[0]).toEqual({ media_type: 'REELS', video_url: `${VIDEO}?tr=orig-true`, thumb_offset: '0', caption: 'Clip', access_token: 'facebook-tok' });
+  });
+
+  it('puts the alt text on a single picture and on every carousel picture, never on a carousel video', async () => {
+    arrange();
+    const single = { ...publishContent('One', [{ url: IMAGE, type: 'IMAGE' as const }]), instagram: { alt_text: 'Two people painting' } };
+    await instagramPublisher.publish(viaFacebook, single, CREDS);
+    expect(containerForms()[0]).toEqual({ image_url: `${IMAGE}?tr=f-jpg`, alt_text: 'Two people painting', caption: 'One', access_token: 'facebook-tok' });
+
+    mockFetch.mockReset();
+    arrange();
+    const many = {
+      ...publishContent('Many', [
+        { url: IMAGE, type: 'IMAGE' as const },
+        { url: VIDEO, type: 'VIDEO' as const },
+        { url: IMAGE_2, type: 'IMAGE' as const },
+      ]),
+      instagram: { alt_text: 'A workshop' },
+    };
+    await instagramPublisher.publish(viaFacebook, many, CREDS);
+    const [first, second, third] = containerForms();
+    expect(first).toMatchObject({ alt_text: 'A workshop' });
+    expect(second).not.toHaveProperty('alt_text');
+    expect(third).toMatchObject({ alt_text: 'A workshop' });
+  });
+
+  it('sends a story none of them', async () => {
+    arrange();
+    const content = { ...publishContent('', [{ url: VIDEO, type: 'VIDEO' as const }]), post_type: 'STORY' as const, instagram: { alt_text: 'x', audio_name: 'y' } };
+    await instagramPublisher.publish(viaFacebook, content, CREDS);
+    expect(containerForms()[0]).toEqual({ media_type: 'STORIES', video_url: `${VIDEO}?tr=orig-true`, access_token: 'facebook-tok' });
+  });
+});

@@ -44,6 +44,7 @@ export default function CampaignPostForm({ channel, initial, onCancel, onKeep }:
           platforms={platforms}
           textHint={t('marketing.campaigns.social.posts.textHint')}
           withOptions={hasPostTypes(channel)}
+          withInstagramSettings={false}
         />
         <Controller
           control={control}

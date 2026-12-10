@@ -656,3 +656,36 @@ describe('the reel a post carries', () => {
     await expect(SocialScheduledPostModel.countDocuments()).resolves.toBe(0);
   });
 });
+
+describe('Instagram settings', () => {
+  const COVER = 'https://ik.imagekit.io/duncit/cover.jpg';
+  const settings = { alt_text: ' Two dogs ', cover_url: COVER, thumb_offset_ms: 0, share_to_feed: false, audio_name: 'Beats', trial: 'MANUAL' as const };
+
+  it('stores a post’s Instagram settings with an Instagram account, shows them back, and keeps them through an edit', async () => {
+    const ig = await account('INSTAGRAM');
+    const out = await svc.create(input({ account_ids: [String(ig._id)], media: [CLIP], post_type: 'REEL', instagram: settings }), USER);
+    const shown = { alt_text: 'Two dogs', cover_url: COVER, thumb_offset_ms: 0, share_to_feed: false, audio_name: 'Beats', trial: 'MANUAL' };
+    expect(out.instagram).toEqual(shown);
+    const saved = await SocialScheduledPostModel.findById(out.id).lean();
+    expect(saved?.instagram).toEqual({ alt_text: 'Two dogs', cover_url: COVER, thumb_offset_ms: 0, share_to_feed: false, audio_name: 'Beats', trial: 'MANUAL' });
+
+    const edited = await svc.update(out.id, input({ account_ids: [String(ig._id)], media: [CLIP], instagram: { alt_text: 'Three dogs' } }), USER);
+    expect(edited.instagram).toEqual({ alt_text: 'Three dogs', cover_url: '', thumb_offset_ms: null, share_to_feed: true, audio_name: '', trial: null });
+  });
+
+  it('drops them when no Instagram account is picked, and shows null for a post without any', async () => {
+    const fb = await account('FACEBOOK');
+    const out = await svc.create(input({ account_ids: [String(fb._id)], instagram: settings }), USER);
+    expect(out.instagram).toBeNull();
+    expect((await SocialScheduledPostModel.findById(out.id).lean())?.instagram).toBeUndefined();
+  });
+
+  it('refuses settings Instagram would not take, before anything is saved', async () => {
+    const ig = await account('INSTAGRAM');
+    const before = await SocialScheduledPostModel.countDocuments();
+    await expect(svc.create(input({ account_ids: [String(ig._id)], instagram: { cover_url: 'https://example.com/c.jpg' } }), USER)).rejects.toMatchObject({
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+    expect(await SocialScheduledPostModel.countDocuments()).toBe(before);
+  });
+});

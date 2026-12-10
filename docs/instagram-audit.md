@@ -19,8 +19,8 @@ connector already serves.
 | Area | Exists | Where | Gap |
 |---|---|---|---|
 | Accounts, OAuth | Facebook Login for Business and legacy Instagram Login, several accounts, sealed tokens, renewal, reconnect, daily health check with expiry reminder | `social.oauth.ts`, `social.tokens.ts`, `social.health.ts`, `providers/instagram.auth.ts` | No per-account permission diagnostics screen (scopes are stored on the account) |
-| Profile | Name, username, avatar and followers read on each sync | `providers/instagram.ts` | Bio, website and category are not read; editing them has no official API (manual only) |
-| Feed, carousel, Reels, Stories publishing | Image, video, carousel, Reel, Story; scheduling, collaborators (≤3), first comment; failed-post recovery | `providers/instagram.publish.ts`, `social.publisher.ts`, `social.publish.*` | No user tags, location, alt text, Reel cover/thumb offset, share-to-feed or trial Reels |
+| Profile | Name, username, avatar, followers, following, post count, bio and website read on each sync and shown on the account row | `providers/instagram.ts`, `AccountProfile.tsx` | Category is not read; editing the profile has no official API (manual only) |
+| Feed, carousel, Reels, Stories publishing | Image, video, carousel, Reel, Story; scheduling, collaborators (≤3), first comment; failed-post recovery | `providers/instagram.publish.ts`, `social.publisher.ts`, `social.publish.*` | Alt text, Reel cover, cover moment, share-to-feed, audio name and trial Reels are built (composer, API, MCP). No user tags or location yet; campaign posts do not carry these settings yet |
 | Published media | List, detail, delete | `social.sync.ts`, `providers/post.delete.ts` | Comments on/off for a post not exposed |
 | Comments | Read, reply, delete or hide, AI sentiment, automation with approvals, private reply (comment to DM) | `social.comment.*`, `social.replies.ts`, `social.privateReply.ts` | — |
 | DMs | Inbox, send, start conversation, 24 h window, AI replies, lead mapping, export | `social.dm.*`, `social.chat.*`, `social.window.ts` | No icebreakers, persistent menu or quick replies |
@@ -64,10 +64,10 @@ field, so all three are fixed together. MCP's `socialAnalytics` tool gains
 
 ## Recommended next steps, in order
 
-1. Profile read (bio, website, category) and Instagram `mentions` webhook:
+1. Instagram `mentions` webhook (profile read is done):
    small, official API, no new permissions.
-2. Publishing extras: user tags, location, alt text, Reel cover and thumb offset,
-   share-to-feed. All are container fields on the existing publisher.
+2. Publishing extras still left: user tags and location (alt text, Reel cover,
+   cover moment, share-to-feed, audio name and trial Reels are done).
 3. Hashtag search and tagged media for Creator Discovery (30 hashtags a week
    per account).
 4. Manual-assisted tasks for Highlights and other native-only actions, built on

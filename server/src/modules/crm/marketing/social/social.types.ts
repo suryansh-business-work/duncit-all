@@ -262,6 +262,30 @@ export interface PublishContent {
   captions?: Partial<Record<SocialPlatform, string>>;
   /** Posted as the first comment under an Instagram feed post or reel, once it is out. */
   first_comment?: string;
+  /** Instagram-only settings (picture alt text, a reel's cover, audio name, trial); absent when none were set. */
+  instagram?: InstagramExtras;
+}
+
+/** How a trial reel graduates to the followers: by hand, or by Instagram once it does well with non-followers. */
+export const REEL_TRIALS = ['MANUAL', 'SS_PERFORMANCE'] as const;
+export type ReelTrial = (typeof REEL_TRIALS)[number];
+
+/**
+ * What only Instagram takes. Alt text goes on every picture of a feed post or
+ * carousel; the rest only on a post that goes out as a reel. A setting at its
+ * default is absent, so a post without any reads exactly as before.
+ */
+export interface InstagramExtras {
+  alt_text?: string;
+  /** A picture of our own shown as the reel cover; Instagram prefers it to thumb_offset_ms. */
+  cover_url?: string;
+  /** The frame, in milliseconds from the start, used as the cover when there is no cover picture. */
+  thumb_offset_ms?: number;
+  /** Present only as false: the reel then shows on the Reels tab and not on the profile grid. */
+  share_to_feed?: false;
+  audio_name?: string;
+  /** Shown to non-followers first; how it graduates. */
+  trial?: ReelTrial;
 }
 
 export interface PublishResult {

@@ -69237,6 +69237,38 @@ export type SocialInsights = {
   what_works: Array<Scalars['String']['output']>;
 };
 
+/** Settings only Instagram takes. */
+export type SocialInstagramPostOptions = {
+  __typename?: 'SocialInstagramPostOptions';
+  /** Read out by screen readers for every picture of a feed post or carousel. */
+  alt_text: Scalars['String']['output'];
+  /** The name the reel's original audio goes by; empty for Instagram's default. */
+  audio_name: Scalars['String']['output'];
+  /** The reel's cover picture; empty when Instagram picks a frame. */
+  cover_url: Scalars['String']['output'];
+  /** False when the reel shows on the Reels tab only, not on the profile grid. */
+  share_to_feed: Scalars['Boolean']['output'];
+  /** The frame used as the reel cover, in milliseconds from the start; null for Instagram's choice. */
+  thumb_offset_ms?: Maybe<Scalars['Int']['output']>;
+  /** Set when the reel goes out as a trial, shown to non-followers first. */
+  trial?: Maybe<SocialReelTrial>;
+};
+
+/** Settings only Instagram takes. Alt text goes on every picture of a feed post or carousel (at most 1000 characters); the rest applies only when the post goes out as a reel (post_type REEL, or FEED with one video). Kept only when an Instagram account is picked. */
+export type SocialInstagramPostOptionsInput = {
+  alt_text?: InputMaybe<Scalars['String']['input']>;
+  /** A name for the reel's original audio, at most 100 characters. */
+  audio_name?: InputMaybe<Scalars['String']['input']>;
+  /** A picture from Duncit's media (the media picker) shown as the reel cover; it wins over thumb_offset_ms. */
+  cover_url?: InputMaybe<Scalars['String']['input']>;
+  /** False to keep the reel off the profile grid; true when omitted. */
+  share_to_feed?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The frame used as the cover, in milliseconds from the start, 0 to 900000. */
+  thumb_offset_ms?: InputMaybe<Scalars['Int']['input']>;
+  /** Post as a trial reel, shown to non-followers first. */
+  trial?: InputMaybe<SocialReelTrial>;
+};
+
 export type SocialIntelAccountHealth = {
   __typename?: 'SocialIntelAccountHealth';
   handle: Scalars['String']['output'];
@@ -69943,6 +69975,11 @@ export type SocialQueueView =
   | 'QUEUE'
   | 'SENT';
 
+/** How a trial reel reaches the followers: MANUAL (you share it) or SS_PERFORMANCE (Instagram shares it once it does well with non-followers). */
+export type SocialReelTrial =
+  | 'MANUAL'
+  | 'SS_PERFORMANCE';
+
 /** What an AI reply goes by: the chat itself, or a prompt the marketer writes. */
 export type SocialReplyBasis =
   | 'HISTORY'
@@ -70026,6 +70063,8 @@ export type SocialScheduledPost = {
   first_comment: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   idea_id?: Maybe<Scalars['String']['output']>;
+  /** Picture alt text and reel settings for Instagram; null when none were set. */
+  instagram?: Maybe<SocialInstagramPostOptions>;
   /** What the team files the post under on the calendar. */
   labels: Array<Scalars['String']['output']>;
   /** Every piece of media in order; two or more make a carousel. */
@@ -70064,6 +70103,8 @@ export type SocialScheduledPostInput = {
   first_comment?: InputMaybe<Scalars['String']['input']>;
   /** The idea this post was written from; it is marked USED. */
   idea_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Picture alt text and reel settings for Instagram. */
+  instagram?: InputMaybe<SocialInstagramPostOptionsInput>;
   /** What the team files it under, at most 10. An edit that leaves them out keeps the ones it had. */
   labels?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Every piece of media in order; when given it replaces media_url/media_type. */

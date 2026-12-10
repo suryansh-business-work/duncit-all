@@ -1,5 +1,5 @@
 import { jpegSourceUrl, videoSourceUrl } from '@utils/url';
-import type { PublishContent, PublishMedia, SocialPublisher } from '../social.types';
+import type { InstagramExtras, PublishContent, PublishMedia, SocialPublisher } from '../social.types';
 import { SocialApiError } from './http';
 import { graphBase } from './instagram';
 import { INSTAGRAM_SERVICE, carouselContainer, graphGet, graphPost } from './meta';
@@ -17,6 +17,10 @@ import { INSTAGRAM_SERVICE, carouselContainer, graphGet, graphPost } from './met
  * also goes out as a reel (Instagram's only video format now). A first
  * comment is posted under a feed post or reel once it is out; if only that
  * fails, the post still counts as published and the reason is kept.
+ *
+ * The post's Instagram settings ride on the containers: alt text on every
+ * feed or carousel picture, and a reel's cover, cover frame, grid sharing,
+ * audio name and trial on a REELS container. Unset ones are not sent at all.
  */
 const POLL_MS = 5_000;
 /** Five minutes — a Reel of a few hundred MB can take most of that. */
@@ -57,6 +61,21 @@ async function container(graph: Graph, fields: Record<string, string>): Promise<
   return made.id;
 }
 
+/** A feed or carousel picture's alt text, when the post has one. */
+const altFields = (extras: InstagramExtras | undefined): Record<string, string> => (extras?.alt_text ? { alt_text: extras.alt_text } : {});
+
+/** A REELS container's settings: only those the post set, so a plain reel is sent exactly as before. */
+export function reelFields(extras: InstagramExtras | undefined): Record<string, string> {
+  if (!extras) return {};
+  return {
+    ...(extras.cover_url ? { cover_url: jpegSourceUrl(extras.cover_url) } : {}),
+    ...(extras.thumb_offset_ms === undefined ? {} : { thumb_offset: String(extras.thumb_offset_ms) }),
+    ...(extras.share_to_feed === false ? { share_to_feed: 'false' } : {}),
+    ...(extras.audio_name ? { audio_name: extras.audio_name } : {}),
+    ...(extras.trial ? { trial_params: JSON.stringify({ graduation_strategy: extras.trial }) } : {}),
+  };
+}
+
 /** A post of one piece: a story of either kind, else a Reel for a video and the JPEG rendition of a picture. */
 function singleFields(content: PublishContent): Record<string, string> {
   const video = content.media_type === 'VIDEO';
@@ -65,7 +84,9 @@ function singleFields(content: PublishContent): Record<string, string> {
       ? { media_type: 'STORIES', video_url: videoSourceUrl(content.media_url) }
       : { media_type: 'STORIES', image_url: jpegSourceUrl(content.media_url) };
   }
-  return video ? { media_type: 'REELS', video_url: videoSourceUrl(content.media_url) } : { image_url: jpegSourceUrl(content.media_url) };
+  return video
+    ? { media_type: 'REELS', video_url: videoSourceUrl(content.media_url), ...reelFields(content.instagram) }
+    : { image_url: jpegSourceUrl(content.media_url), ...altFields(content.instagram) };
 }
 
 /** What a feed post or reel says: its caption and collaborators. A story carries neither. */
@@ -84,11 +105,11 @@ async function firstComment(graph: Graph, mediaId: string, content: PublishConte
   }
 }
 
-/** One piece inside a carousel: a video is a VIDEO there, not a Reel. */
-function itemFields(item: PublishMedia): Record<string, string> {
+/** One piece inside a carousel: a video is a VIDEO there, not a Reel; a picture carries the post's alt text. */
+function itemFields(item: PublishMedia, extras: InstagramExtras | undefined): Record<string, string> {
   return item.type === 'VIDEO'
     ? { media_type: 'VIDEO', video_url: videoSourceUrl(item.url) }
-    : { image_url: jpegSourceUrl(item.url) };
+    : { image_url: jpegSourceUrl(item.url), ...altFields(extras) };
 }
 
 /**
@@ -107,7 +128,7 @@ export const instagramPublisher: SocialPublisher = {
     const make = (fields: Record<string, string>) => container(graph, fields);
     const creation =
       content.media.length > 1
-        ? await carouselContainer(content.media.map(itemFields), wordsOf(content), make)
+        ? await carouselContainer(content.media.map((item) => itemFields(item, content.instagram)), wordsOf(content), make)
         : await make({ ...singleFields(content), ...wordsOf(content) });
     const published = await graphPost<{ id: string }>(graph.version, `/${graph.ig}/media_publish`, graph.token, { creation_id: creation }, graph.base);
     const post = await graphGet<{ permalink?: string }>(graph.version, `/${published.id}`, graph.token, { fields: 'permalink' }, graph.base);

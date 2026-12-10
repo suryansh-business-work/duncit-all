@@ -137,6 +137,8 @@ export const socialPublishTypeDefs = gql`
     captions: [SocialPostCaption!]!
     "Posted under the Instagram feed post or reel once it is out; empty when there is none."
     first_comment: String!
+    "Picture alt text and reel settings for Instagram; null when none were set."
+    instagram: SocialInstagramPostOptions
     "A reviewer must say yes before it goes out."
     needs_approval: Boolean!
     "Why the reviewer sent it back; shown to the author on the draft."
@@ -397,6 +399,43 @@ export const socialPublishTypeDefs = gql`
     created_at: String
   }
 
+  "How a trial reel reaches the followers: MANUAL (you share it) or SS_PERFORMANCE (Instagram shares it once it does well with non-followers)."
+  enum SocialReelTrial {
+    MANUAL
+    SS_PERFORMANCE
+  }
+
+  "Settings only Instagram takes."
+  type SocialInstagramPostOptions {
+    "Read out by screen readers for every picture of a feed post or carousel."
+    alt_text: String!
+    "The reel's cover picture; empty when Instagram picks a frame."
+    cover_url: String!
+    "The frame used as the reel cover, in milliseconds from the start; null for Instagram's choice."
+    thumb_offset_ms: Int
+    "False when the reel shows on the Reels tab only, not on the profile grid."
+    share_to_feed: Boolean!
+    "The name the reel's original audio goes by; empty for Instagram's default."
+    audio_name: String!
+    "Set when the reel goes out as a trial, shown to non-followers first."
+    trial: SocialReelTrial
+  }
+
+  "Settings only Instagram takes. Alt text goes on every picture of a feed post or carousel (at most 1000 characters); the rest applies only when the post goes out as a reel (post_type REEL, or FEED with one video). Kept only when an Instagram account is picked."
+  input SocialInstagramPostOptionsInput {
+    alt_text: String
+    "A picture from Duncit's media (the media picker) shown as the reel cover; it wins over thumb_offset_ms."
+    cover_url: String
+    "The frame used as the cover, in milliseconds from the start, 0 to 900000."
+    thumb_offset_ms: Int
+    "False to keep the reel off the profile grid; true when omitted."
+    share_to_feed: Boolean
+    "A name for the reel's original audio, at most 100 characters."
+    audio_name: String
+    "Post as a trial reel, shown to non-followers first."
+    trial: SocialReelTrial
+  }
+
   input SocialPostMediaInput {
     url: String!
     type: SocialMediaType!
@@ -435,6 +474,8 @@ export const socialPublishTypeDefs = gql`
     captions: [SocialPostCaptionInput!]
     "Posted under the Instagram feed post or reel once it is out; kept only when an Instagram account is picked."
     first_comment: String
+    "Picture alt text and reel settings for Instagram."
+    instagram: SocialInstagramPostOptionsInput
     "What the team files it under, at most 10. An edit that leaves them out keeps the ones it had."
     labels: [String!]
   }

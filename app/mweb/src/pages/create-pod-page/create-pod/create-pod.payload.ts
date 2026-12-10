@@ -5,6 +5,7 @@ import {
   smartIncentiveInput,
   venueOfferInput,
 } from '@duncit/utils';
+import { minPaidGuestsInput } from './create-pod.min-paid-guests';
 import { isFreePodType, type CreatePodFormValues } from './create-pod.types';
 
 const splitLines = (text: string) =>
@@ -61,6 +62,8 @@ export function buildCreatePodInput(values: CreatePodFormValues, { smartIncentiv
     // accepts, rejects or counters (the pod waits for it).
     venue_slot_id: virtual ? null : values.venue_slot_id || null,
     venue_offer: virtual || values.venue_slot_id ? null : venueOfferOf(values),
+    // The fewest paid guests a paid pod's offer goes ahead with — sent only when typed.
+    ...minPaidGuestsInput(values),
     location_id: values.location_id || null,
     zone_name: virtual ? null : values.locality || null,
     meeting_platform: virtual ? values.meeting_platform.trim() || null : null,

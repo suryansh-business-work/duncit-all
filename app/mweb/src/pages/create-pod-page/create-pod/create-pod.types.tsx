@@ -83,6 +83,8 @@ export interface CreatePodFormValues extends FreeJustificationValues {
   venue_offer_offerings: string;
   /** Venue offer: the request note to the venue (optional). */
   venue_offer_note: string;
+  /** Venue offer for a paid pod: the fewest paid guests it goes ahead with, typed ('' for none). */
+  min_paid_guests: string;
   meeting_platform: string;
   meeting_url: string;
   meeting_notes: string;
@@ -129,6 +131,7 @@ export const blankCreatePodForm: CreatePodFormValues = {
   venue_offer_rate: '',
   venue_offer_offerings: '',
   venue_offer_note: '',
+  min_paid_guests: '',
   meeting_platform: '',
   meeting_url: '',
   meeting_notes: '',

@@ -9,6 +9,7 @@ import CategoryIcon from '@mui/icons-material/CategoryOutlined';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineRounded';
 import { useNavigate } from 'react-router';
 import { DuncitButton } from '@duncit/buttons';
+import { VenueAgreementCard } from '@duncit/availability-calendar';
 import HostStatusAction from './HostStatusAction';
 import PodQuickStats from './PodQuickStats';
 import CategoryBreadcrumb from '../../components/CategoryBreadcrumb';
@@ -78,7 +79,9 @@ function TimeChip({ iso, endIso }: Readonly<{ iso?: string | null; endIso?: stri
 /**
  * The pod's title block: the title, who hosts it, what kind of pod it is, the
  * facts the tour's first step names (price · mode · when) and how full it is.
- * Sits on the page ground rather than in a card. Native twin: details/PodInfo.
+ * Sits on the page ground rather than in a card. A host whose venue booking
+ * was agreed also sees the agreed terms (their own payout only) and the contract.
+ * Native twin: details/PodInfo.
  */
 export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddStatus, categoryCrumbs = [], isExpired = false }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -117,6 +120,7 @@ export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddSta
           </DuncitButton>
         </Box>
       )}
+      {isHost && pod.my_venue_agreement && <VenueAgreementCard agreement={pod.my_venue_agreement} />}
       {categoryCrumbs.length > 0 && (
         <PodMetaRow icon={<CategoryIcon />}>
           <CategoryBreadcrumb crumbs={categoryCrumbs} />

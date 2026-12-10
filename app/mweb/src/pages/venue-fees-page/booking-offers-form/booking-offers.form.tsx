@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Stack, Typography } from '@mui/material';
-import { FreeBookingField, MinBusinessFields, MinSpendField } from '@duncit/availability-calendar';
+import { AutoAcceptField, FreeBookingField, MinBusinessFields, MinSpendField } from '@duncit/availability-calendar';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { BOOKING_OFFER_LIMITS, makeBookingOffersSchema, type BookingOffersValues, type VenueOfferSettings } from './booking-offers.types';
@@ -66,6 +66,7 @@ export default function BookingOffersForm({ initialValues, effective, saving, er
       <MinBusinessFields control={form.control} idPrefix="booking-offers" disabled={saving} />
       <MinSpendField control={form.control} idPrefix="booking-offers" disabled={saving} />
       <FreeBookingField control={form.control} idPrefix="booking-offers" disabled={saving} />
+      <AutoAcceptField control={form.control} idPrefix="booking-offers" disabled={saving} />
       {error &&<Alert severity="error" data-testid="booking-offers-error">{error}</Alert>}
       <DuncitButton type="submit" variant="contained" size="large" fullWidth disabled={saving} data-testid="booking-offers-save">
         {saving ? t('venueSettings.saving') : t('venueSettings.offers.save')}

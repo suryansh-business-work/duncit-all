@@ -29,7 +29,7 @@ const offers = (over: Partial<BookingOffersValues> = {}): BookingOffersValues =>
   response_hours: '24',
   min_business: PER_GUEST_200,
   min_spend: '0',
-  free_booking: false,
+  free_booking: false, auto_accept: false,
   ...over,
 });
 
@@ -104,8 +104,8 @@ describe('booking offers mappers', () => {
   it('reads the stored numbers and amounts, and nothing stored as 0 with one empty amount to fill', () => {
     expect(
       toBookingOffersValues({ min_guests: 12, response_hours: 48, min_business: [{ model: 'PER_HOUR', amount: 400 }] }),
-    ).toEqual({ min_guests: '12', response_hours: '48', min_business: [{ model: 'PER_HOUR', amount: '400' }], min_spend: '0', free_booking: false });
-    const blank = { min_guests: '0', response_hours: '0', min_business: [{ model: 'PER_GUEST', amount: '' }], min_spend: '0', free_booking: false };
+    ).toEqual({ min_guests: '12', response_hours: '48', min_business: [{ model: 'PER_HOUR', amount: '400' }], min_spend: '0', free_booking: false, auto_accept: false });
+    const blank = { min_guests: '0', response_hours: '0', min_business: [{ model: 'PER_GUEST', amount: '' }], min_spend: '0', free_booking: false, auto_accept: false };
     expect(toBookingOffersValues(null)).toEqual(blank);
     // A record saved before the amounts existed.
     expect(toBookingOffersValues({ min_guests: 0, response_hours: 0, min_business: null })).toEqual(blank);
@@ -117,16 +117,16 @@ describe('booking offers mappers', () => {
       response_hours: 48,
       min_business: [{ model: 'FLAT', amount: 5000.5 }],
       min_spend: 0,
-      free_booking: false,
+      free_booking: false, auto_accept: false,
     });
     expect(toBookingOffersInput(offers({ min_guests: '', response_hours: '' }))).toEqual({
       min_guests: 0,
       response_hours: 0,
       min_business: [{ model: 'PER_GUEST', amount: 200 }],
       min_spend: 0,
-      free_booking: false,
+      free_booking: false, auto_accept: false,
     });
-    expect(toBookingOffersInput(offers({ free_booking: true })).free_booking).toBe(true);
+    expect(toBookingOffersInput(offers({ free_booking: true, auto_accept: false })).free_booking).toBe(true);
   });
 });
 
@@ -135,7 +135,7 @@ describe('BookingOffersForm', () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);
     render(
       <BookingOffersForm
-        initialValues={{ min_guests: '0', response_hours: '0', min_business: PER_GUEST_200, min_spend: '0', free_booking: false }}
+        initialValues={{ min_guests: '0', response_hours: '0', min_business: PER_GUEST_200, min_spend: '0', free_booking: false, auto_accept: false }}
         effective={{ min_guests: 8, response_hours: 24 }}
         saving={false}
         error={null}
@@ -176,7 +176,7 @@ describe('BookingOffersForm', () => {
       response_hours: '48',
       min_business: [{ model: 'PER_GUEST', amount: '250' }],
       min_spend: '1500',
-      free_booking: false,
+      free_booking: false, auto_accept: false,
     });
   });
 
@@ -224,7 +224,7 @@ describe('BookingOffersForm', () => {
   });
 
   it('refuses a missing amount and does not submit', async () => {
-    const onSubmit = renderForm({ initialValues: { min_guests: '0', response_hours: '0', min_business: [{ model: 'PER_GUEST', amount: '' }], min_spend: '0', free_booking: false } });
+    const onSubmit = renderForm({ initialValues: { min_guests: '0', response_hours: '0', min_business: [{ model: 'PER_GUEST', amount: '' }], min_spend: '0', free_booking: false, auto_accept: false } });
     save();
     expect(await screen.findByText(/^Enter an amount above 0, up to/)).toBeInTheDocument();
     expect(onSubmit).not.toHaveBeenCalled();

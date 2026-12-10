@@ -6,8 +6,11 @@ import { VENUE_OFFER_ASK_LIMITS, formatStatementMoney, isFreeVenueOfferModel } f
 import { requiredLabel } from '../../../../forms/components/requiredLabel';
 import { usePricing } from '../../../../hooks/usePricing';
 import { useTranslation } from '../../../../i18n/useTranslation';
+import { useUserInfo } from '../../../../user-info/useUserInfo';
+import { asksMinPaidGuests } from '../create-pod.min-paid-guests';
 import { FREE_JUSTIFICATION_NAMES, type CreatePodForm, type CreatePodVenue } from '../create-pod.types';
 import { useOfferQuote } from '../useOfferQuote';
+import OfferMinPaidGuests from './OfferMinPaidGuests';
 import OfferTermsFields from './OfferTermsFields';
 import VenueQuoteCard from './VenueQuoteCard';
 
@@ -26,7 +29,10 @@ interface Props {
  * guests. The venue accepts, rejects or counters it once the pod is sent.
  * Free is offered only at a venue open to free bookings for initiatives; a Free
  * picked for another venue (or kept in a draft) is dropped once the venue reads
- * as closed to it. Native twin: VenueOfferStep.
+ * as closed to it. A paid pod's priced offer to a venue that is not the host's
+ * own also names the fewest paid guests it goes ahead with (optional), with the
+ * host's private payout (OfferMinPaidGuests); a minimum typed before the host
+ * picked their own venue is dropped. Native twin: VenueOfferStep.
  */
 export default function VenueOfferStep({ form, venues }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -41,6 +47,15 @@ export default function VenueOfferStep({ form, venues }: Readonly<Props>) {
   useEffect(() => {
     if (closedToFree && freeVenue) form.setValue('venue_offer_model', '', { shouldDirty: true, shouldValidate: true });
   }, [closedToFree, freeVenue, form]);
+  // The host's own venue has no other side to agree a minimum with.
+  const me = useUserInfo().me?.user_id;
+  const ownVenue = !!venue?.owner_user_id && venue.owner_user_id === me;
+  form.watch('pod_type');
+  const asksMin = !ownVenue && asksMinPaidGuests(form.getValues());
+  const typedMin = form.watch('min_paid_guests');
+  useEffect(() => {
+    if (ownVenue && typedMin) form.setValue('min_paid_guests', '', { shouldDirty: true, shouldValidate: true });
+  }, [ownVenue, typedMin, form]);
 
   return (
     <Stack spacing={2} data-testid="create-pod-offer-step">
@@ -75,6 +90,7 @@ export default function VenueOfferStep({ form, venues }: Readonly<Props>) {
         error={quote.error}
         free={freeVenue}
       />
+      {asksMin && <OfferMinPaidGuests form={form} />}
     </Stack>
   );
 }

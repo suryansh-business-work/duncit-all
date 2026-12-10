@@ -67463,6 +67463,8 @@ export type SocialAccount = {
   /** The app (environment entry) the account was connected through and keeps using; null when it was connected through the default before apps could be chosen. */
   app_id?: Maybe<Scalars['ID']['output']>;
   avatar_url?: Maybe<Scalars['String']['output']>;
+  /** The profile's own bio, on networks that give it (Instagram); empty otherwise. */
+  bio?: Maybe<Scalars['String']['output']>;
   /** What taking a comment down does on this account's network. */
   comment_removal: SocialCommentRemoval;
   /** The permission this connection lacks to take a comment down; null when it has it. */
@@ -67475,6 +67477,8 @@ export type SocialAccount = {
   /** Comments the AI flagged that nobody has reviewed yet. */
   flagged_open: Scalars['Int']['output'];
   followers: Scalars['Int']['output'];
+  /** Accounts it follows; null when the network does not say. */
+  following?: Maybe<Scalars['Int']['output']>;
   handle?: Maybe<Scalars['String']['output']>;
   /** The daily health check: when it last ran, whether the token still worked, and what the network said when it did not. */
   health_checked_at?: Maybe<Scalars['String']['output']>;
@@ -67484,6 +67488,8 @@ export type SocialAccount = {
   /** Why the last sync failed; empty when it did not. */
   last_error?: Maybe<Scalars['String']['output']>;
   last_synced_at?: Maybe<Scalars['String']['output']>;
+  /** Posts on the profile; null when the network does not say. */
+  media_count?: Maybe<Scalars['Int']['output']>;
   /** The messaging permission this connection lacks (Instagram and Facebook); null when it has it or the network has no DMs here. */
   messaging_missing_permission?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
@@ -67505,6 +67511,8 @@ export type SocialAccount = {
   webhook_fields: Array<Scalars['String']['output']>;
   /** When Meta last accepted the Page's webhook subscription (its own, or its linked Page's for Instagram); null when it never did. */
   webhook_subscribed_at?: Maybe<Scalars['String']['output']>;
+  /** The website on the profile, as the network gives it; empty when there is none. */
+  website?: Maybe<Scalars['String']['output']>;
 };
 
 export type SocialAccountEngagement = {

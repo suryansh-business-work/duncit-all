@@ -36,6 +36,12 @@ export interface SocialAccount {
   avatar_url: string | null;
   profile_url: string | null;
   followers: number;
+  /** What the profile says about itself (Instagram); empty or null on other networks. */
+  bio?: string | null;
+  website?: string | null;
+  /** Null: the network does not say. */
+  following?: number | null;
+  media_count?: number | null;
   status: SocialAccountStatus;
   last_error: string | null;
   last_synced_at: string | null;
@@ -174,6 +180,10 @@ const ACCOUNT_FIELDS = gql`
     avatar_url
     profile_url
     followers
+    bio
+    website
+    following
+    media_count
     status
     last_error
     last_synced_at

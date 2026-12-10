@@ -18,14 +18,21 @@ export const usesFacebookGraph = (account: { provider: SocialProvider; meta?: Re
 
 export const graphBase = (account: SocialAccountHandle): string => (usesFacebookGraph(account) ? FACEBOOK_GRAPH : INSTAGRAM_GRAPH);
 
-const PROFILE_FIELDS = 'username,name,profile_picture_url,followers_count';
+const PROFILE_FIELDS = 'username,name,profile_picture_url,followers_count,follows_count,media_count,biography,website';
 
 interface InstagramProfile {
   username?: string;
   name?: string;
   profile_picture_url?: string;
   followers_count?: number;
+  follows_count?: number;
+  media_count?: number;
+  biography?: string;
+  website?: string;
 }
+
+/** A count Instagram gave, or null when it left it out: never a zero it did not say. */
+const given = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
 
 interface InstagramMedia {
   id: string;
@@ -67,6 +74,10 @@ export const instagramReader: SocialReader = {
       handle: username,
       avatar_url: profile.profile_picture_url ?? '',
       followers: count(profile.followers_count),
+      bio: profile.biography ?? '',
+      website: profile.website?.trim() ?? '',
+      following: given(profile.follows_count),
+      media_count: given(profile.media_count),
     };
   },
 

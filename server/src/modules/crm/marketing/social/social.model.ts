@@ -36,6 +36,11 @@ const accountSchema = new Schema(
     avatar_url: { type: String, default: '' },
     profile_url: { type: String, default: '' },
     followers: { type: Number, default: 0 },
+    // What the profile says about itself, on networks that give it (Instagram); null counts were never given.
+    bio: { type: String, default: '' },
+    website: { type: String, default: '' },
+    following: { type: Number, default: null },
+    media_count: { type: Number, default: null },
     access_token: { type: String, default: '', select: false },
     refresh_token: { type: String, default: '', select: false },
     token_expires_at: { type: Date, default: null },

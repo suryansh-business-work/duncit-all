@@ -106,6 +106,26 @@ describe('syncSocialAccount and views', () => {
     expect((await SocialAccountModel.findById(id).lean())?.status).toBe('CONNECTED');
   });
 
+  it('stores what the profile says about itself', async () => {
+    const id = await instagram();
+    reader.profile.mockResolvedValueOnce({ name: 'Duncit', handle: 'duncit', avatar_url: '', followers: 120, bio: 'Real people.', website: 'https://duncit.com', following: 7, media_count: 37 });
+    reader.posts.mockResolvedValue([]);
+
+    await syncSocialAccount(id);
+
+    expect(await SocialAccountModel.findById(id).lean()).toMatchObject({ followers: 120, bio: 'Real people.', website: 'https://duncit.com', following: 7, media_count: 37 });
+  });
+
+  it('keeps the stored profile words when a profile read leaves them out', async () => {
+    const id = await instagram();
+    await SocialAccountModel.updateOne({ _id: id }, { $set: { bio: 'Kept.', media_count: 5 } });
+    reader.posts.mockResolvedValue([]);
+
+    await syncSocialAccount(id);
+
+    expect(await SocialAccountModel.findById(id).lean()).toMatchObject({ bio: 'Kept.', media_count: 5, following: null });
+  });
+
   it('asks for none when reading the posts failed', async () => {
     const id = await instagram();
     reader.posts.mockRejectedValue(new Error('rate limited'));

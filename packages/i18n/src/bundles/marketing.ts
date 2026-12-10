@@ -861,6 +861,10 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       appRemoved: 'The app this account was connected through was removed or switched off. Use Connect to bring it back through another app.',
       noAccountYet: 'No account connected yet.',
       followers: 'Followers',
+      // What an Instagram profile says about itself, under the account's name.
+      following: { one: 'Follows 1 account', other: 'Follows {total} accounts' },
+      profilePosts: { one: '1 post on the profile', other: '{total} posts on the profile' },
+      profileWebsite: 'Website: {url}',
       statusConnected: 'Connected',
       statusExpired: 'Reconnect needed',
       statusError: 'Sync failed',

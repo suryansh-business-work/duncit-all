@@ -181,6 +181,12 @@ export interface FetchedProfile {
   handle: string;
   avatar_url: string;
   followers: number;
+  /** What the profile says about itself; only networks that give it (Instagram) set these, the rest leave what is stored. */
+  bio?: string;
+  website?: string;
+  /** Null when the network did not say. */
+  following?: number | null;
+  media_count?: number | null;
 }
 
 export interface FetchedPost {

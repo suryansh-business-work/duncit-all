@@ -122,16 +122,29 @@ const HOSTS: Array<[string, SocialAccountHandle, string, string]> = [
 
 describe.each(HOSTS)('instagramReader for an account connected through %s', (_via, acct, host, profilePath) => {
   it('reads the profile from the host that honours its token', async () => {
-    queue({ username: 'duncit', name: 'Duncit', profile_picture_url: 'https://cdn/a.jpg', followers_count: 42 });
+    queue({
+      username: 'duncit',
+      name: 'Duncit',
+      profile_picture_url: 'https://cdn/a.jpg',
+      followers_count: 42,
+      follows_count: 7,
+      media_count: 37,
+      biography: 'Real people, real places.',
+      website: ' https://duncit.com ',
+    });
     await expect(instagramReader.profile(acct, CREDS)).resolves.toEqual({
       name: 'Duncit',
       handle: 'duncit',
       avatar_url: 'https://cdn/a.jpg',
       followers: 42,
+      bio: 'Real people, real places.',
+      website: 'https://duncit.com',
+      following: 7,
+      media_count: 37,
     });
     expect(at(0)).toEqual({
       endpoint: `${host}/v21.0${profilePath}`,
-      params: { fields: 'username,name,profile_picture_url,followers_count', access_token: acct.access_token },
+      params: { fields: 'username,name,profile_picture_url,followers_count,follows_count,media_count,biography,website', access_token: acct.access_token },
     });
   });
 
@@ -161,7 +174,22 @@ describe.each(HOSTS)('instagramReader for an account connected through %s', (_vi
 describe('instagramReader mapping', () => {
   it('falls back to the stored handle when the profile names nothing', async () => {
     queue({});
-    await expect(instagramReader.profile(viaInstagram, CREDS)).resolves.toEqual({ name: 'duncit', handle: 'duncit', avatar_url: '', followers: 0 });
+    // Counts Instagram left out are unknown (null), never a made-up zero.
+    await expect(instagramReader.profile(viaInstagram, CREDS)).resolves.toEqual({
+      name: 'duncit',
+      handle: 'duncit',
+      avatar_url: '',
+      followers: 0,
+      bio: '',
+      website: '',
+      following: null,
+      media_count: null,
+    });
+  });
+
+  it('keeps a counted zero, and leaves out a count that is not a number', async () => {
+    queue({ username: 'duncit', follows_count: 0, media_count: 'many' });
+    await expect(instagramReader.profile(viaInstagram, CREDS)).resolves.toMatchObject({ following: 0, media_count: null });
   });
 
   it("shows a video by its thumbnail and an image by itself, and copes with Graph's gaps", async () => {

@@ -200,6 +200,10 @@ describe('accounts', () => {
       avatar_url: '',
       profile_url: '',
       followers: 0,
+      bio: '',
+      website: '',
+      following: null,
+      media_count: null,
       last_error: '',
       created_at: null,
       owner_user_id: null,
@@ -208,6 +212,12 @@ describe('accounts', () => {
       health_ok: null,
       health_message: '',
     });
+  });
+
+  it('shows what an Instagram profile says about itself, a counted zero included', async () => {
+    await account('INSTAGRAM', { bio: 'Real people, real places.', website: 'https://duncit.com', following: 0, media_count: 37 });
+    const [row] = await svc.accounts();
+    expect(row).toMatchObject({ bio: 'Real people, real places.', website: 'https://duncit.com', following: 0, media_count: 37 });
   });
 
   it('names each owner in one lookup, and counts the days a token has left', async () => {

@@ -10,6 +10,7 @@ import { venueService } from '../../venue.service';
 import { venueResolvers } from '../../venue.resolver';
 import { VenueModel } from '../../venue.model';
 import { settingsService } from '@modules/platform/settings/settings.service';
+import { EntityChangeLogModel } from '@modules/platform/entityAudit/entityAudit.model';
 
 const ownerId = new Types.ObjectId().toString();
 
@@ -24,6 +25,7 @@ const {
   offer_min_business: minBusiness,
   offer_min_spend: minSpend,
   offer_free_booking: freeBooking,
+  offer_auto_accept: autoAccept,
 } = venueResolvers.Venue;
 
 describe('saving the minimum spend (Fees & Minimum Spend)', () => {
@@ -49,6 +51,58 @@ describe('saving the minimum spend (Fees & Minimum Spend)', () => {
   it('resolves on a Venue for Create Pod, and as none for a venue that set none', () => {
     expect(minSpend({ settings: { offers: { min_spend: 3200 } } })).toBe(3200);
     expect(minSpend({})).toBe(0);
+  });
+});
+
+describe('auto-accepting offers that meet the minimums (Fees & Minimum Spend)', () => {
+  const amounts = [{ model: 'PER_GUEST', amount: 200 }];
+  const changeLog = (id: string) => EntityChangeLogModel.find({ entity_id: id, action: 'UPDATE', field: 'settings.offers.auto_accept' }).sort({ created_at: 1 }).lean();
+
+  it('starts off, turns on and off, survives an edit that leaves it out, and logs every switch', async () => {
+    const id = await seedVenue({ offers: { min_business: amounts } });
+    expect((await venueService.updateSettings(ownerId, false, id, {})).settings.offers.auto_accept).toBe(false);
+    // Nothing switched: nothing logged.
+    expect(await changeLog(id)).toHaveLength(0);
+
+    const on = await venueService.updateSettings(ownerId, false, id, { offers: { auto_accept: true } });
+    expect(on.settings.offers.auto_accept).toBe(true);
+    // An app from before the switch saves the rest and leaves it alone.
+    const other = await venueService.updateSettings(ownerId, false, id, { offers: { min_guests: 6 } });
+    expect(other.settings.offers).toMatchObject({ min_guests: 6, auto_accept: true });
+    expect((await VenueModel.findById(id).lean())?.settings?.offers?.auto_accept).toBe(true);
+    const off = await venueService.updateSettings(ownerId, false, id, { offers: { auto_accept: false } });
+    expect(off.settings.offers.auto_accept).toBe(false);
+
+    // Who switched it, and both ways, stays in the venue's change log — and only that.
+    const log = await changeLog(id);
+    expect(log.map((row) => [row.field, row.old_value, row.new_value])).toEqual([
+      ['settings.offers.auto_accept', 'false', 'true'],
+      ['settings.offers.auto_accept', 'true', 'false'],
+    ]);
+  });
+
+  it('refuses a switch that is not a true or false, and keeps the stored one', async () => {
+    const id = await seedVenue({ offers: { min_business: amounts, auto_accept: true } });
+    await expect(venueService.updateSettings(ownerId, false, id, { offers: { auto_accept: 'yes' } })).rejects.toMatchObject({
+      extensions: { code: 'BAD_USER_INPUT', field: 'auto_accept' },
+    });
+    expect((await VenueModel.findById(id).lean())?.settings?.offers?.auto_accept).toBe(true);
+  });
+
+  it('can be changed by the owner or staff, never by anyone else', async () => {
+    const id = await seedVenue();
+    const staff = await venueService.updateSettings(String(new Types.ObjectId()), true, id, { offers: { auto_accept: true } });
+    expect(staff.settings.offers.auto_accept).toBe(true);
+    await expect(
+      venueService.updateSettings(String(new Types.ObjectId()), false, id, { offers: { auto_accept: false } })
+    ).rejects.toThrow();
+    expect((await VenueModel.findById(id).lean())?.settings?.offers?.auto_accept).toBe(true);
+  });
+
+  it('resolves on a Venue, and as off for a venue that never turned it on', () => {
+    expect(autoAccept({ settings: { offers: { auto_accept: true } } })).toBe(true);
+    expect(autoAccept({ settings: { offers: { auto_accept: false } } })).toBe(false);
+    expect(autoAccept({})).toBe(false);
   });
 });
 
@@ -95,20 +149,20 @@ describe('saving booking-offer settings', () => {
   it('starts every venue on the platform defaults (0), with no business amounts', async () => {
     const id = await seedVenue();
     const venue = await venueService.updateSettings(ownerId, false, id, {});
-    expect(venue.settings.offers).toEqual({ min_guests: 0, response_hours: 0, min_business: [], min_spend: 0, free_booking: false });
+    expect(venue.settings.offers).toEqual({ min_guests: 0, response_hours: 0, min_business: [], min_spend: 0, free_booking: false, auto_accept: false });
   });
 
   it("saves the owner's minimum and response time, clamped, leaving the rest of the settings as they were", async () => {
     const id = await seedVenue({ weekly_off_days: [1] });
     const venue = await venueService.updateSettings(ownerId, false, id, { offers: { min_guests: 10, response_hours: 6 } });
-    expect(venue.settings.offers).toEqual({ min_guests: 10, response_hours: 6, min_business: [], min_spend: 0, free_booking: false });
+    expect(venue.settings.offers).toEqual({ min_guests: 10, response_hours: 6, min_business: [], min_spend: 0, free_booking: false, auto_accept: false });
     expect(venue.settings.weekly_off_days).toEqual([1]);
 
     const clamped = await venueService.updateSettings(ownerId, false, id, { offers: { min_guests: 99_999, response_hours: -5 } });
-    expect(clamped.settings.offers).toEqual({ min_guests: 1000, response_hours: 0, min_business: [], min_spend: 0, free_booking: false });
+    expect(clamped.settings.offers).toEqual({ min_guests: 1000, response_hours: 0, min_business: [], min_spend: 0, free_booking: false, auto_accept: false });
 
     const partial = await venueService.updateSettings(ownerId, false, id, { offers: { response_hours: 48 } });
-    expect(partial.settings.offers).toEqual({ min_guests: 1000, response_hours: 48, min_business: [], min_spend: 0, free_booking: false });
+    expect(partial.settings.offers).toEqual({ min_guests: 1000, response_hours: 48, min_business: [], min_spend: 0, free_booking: false, auto_accept: false });
   });
 
   it('saves the business the venue hopes for, keeps it through an edit that leaves it out, and reads it back', async () => {
@@ -123,7 +177,7 @@ describe('saving booking-offer settings', () => {
     expect(saved.settings.offers.min_business).toEqual(amounts);
 
     const edited = await venueService.updateSettings(ownerId, false, id, { offers: { min_guests: 5 } });
-    expect(edited.settings.offers).toEqual({ min_guests: 5, response_hours: 0, min_business: amounts, min_spend: 0, free_booking: false });
+    expect(edited.settings.offers).toEqual({ min_guests: 5, response_hours: 0, min_business: amounts, min_spend: 0, free_booking: false, auto_accept: false });
     const stored = await VenueModel.findById(id).lean();
     expect(stored?.settings?.offers?.min_business).toEqual(amounts);
   });

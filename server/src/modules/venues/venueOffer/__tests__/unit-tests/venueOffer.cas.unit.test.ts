@@ -5,7 +5,7 @@
  */
 import { Types } from 'mongoose';
 import type { GraphQLError } from 'graphql';
-import { asRead, assertRound, nextMove, staleOffer } from '../../venueOffer.cas';
+import { asRead, assertOfferOpen, assertRound, nextMove, staleOffer } from '../../venueOffer.cas';
 import type { IVenueSlot } from '../../../venueSlot/venueSlot.model';
 import type { VenueOffer } from '../../venueOffer.types';
 
@@ -64,5 +64,29 @@ describe('assertRound', () => {
 describe('staleOffer', () => {
   it('names the conflict so a sweep can tell it from a real failure', () => {
     expect(staleOffer().extensions).toEqual({ code: 'CONFLICT', reason: 'OFFER_CHANGED' });
+  });
+});
+
+describe('assertOfferOpen', () => {
+  const now = Date.parse('2027-03-01T10:00:00Z');
+
+  it('lets a move through while the answer time runs, and on terms with no deadline', () => {
+    expect(() => assertOfferOpen({ expires_at: new Date(now + 60_000) }, now)).not.toThrow();
+    expect(() => assertOfferOpen({ expires_at: null }, now)).not.toThrow();
+    // Judged against the clock when no time is given.
+    expect(() => assertOfferOpen({ expires_at: new Date(Date.now() + 60_000) })).not.toThrow();
+    expect(() => assertOfferOpen({ expires_at: new Date(Date.now() - 60_000) })).toThrow('The time to answer this offer has run out');
+  });
+
+  it('refuses a move made once the answer time has run out, the expiry sweep not yet run', () => {
+    for (const expires of [new Date(now), new Date(now - 1)]) {
+      try {
+        assertOfferOpen({ expires_at: expires }, now);
+        throw new Error('not refused');
+      } catch (error) {
+        expect((error as GraphQLError).message).toBe('The time to answer this offer has run out');
+        expect((error as GraphQLError).extensions).toMatchObject({ code: 'BAD_REQUEST', reason: 'OFFER_EXPIRED' });
+      }
+    }
   });
 });

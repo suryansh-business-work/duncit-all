@@ -106,7 +106,7 @@ async function seedWorld(over: { offers?: Record<string, number>; ownerIsHost?: 
     pod_description: 'Acoustic evening under the stars',
     pod_date_time: START(),
     pod_type: 'PAID',
-    pod_amount: 800,
+    pod_amount: 1500,
     no_of_spots: 20,
     pod_images_and_videos: [{ url: 'https://img.example/pod.jpg', type: 'IMAGE' }],
     venue_id: venue._id,
@@ -234,6 +234,7 @@ describe('a host’s offer', () => {
       reason: null,
       quote: null,
       quote_min: null,
+      payout: null,
     });
     const ok = await venueOfferService.preview(w.venueId, request());
     expect(ok).toMatchObject({ ok: true, message: null, quote: { pax: 20, confirmed_at: null }, quote_min: { pax: 6, confirmed_at: null } });
@@ -457,6 +458,7 @@ describe('bargaining', () => {
       reason: null,
       quote: null,
       quote_min: null,
+      payout: null,
     });
     await expect(venueOfferService.hostCounterPreview(w.hostId, w.podId, { model: 'FLAT', rate: 100 })).resolves.toMatchObject({
       ok: false,

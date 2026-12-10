@@ -90,7 +90,7 @@ export async function seedWorld(): Promise<World> {
     pod_description: 'Acoustic evening under the stars',
     pod_date_time: at(3, '18:00'),
     pod_type: 'PAID',
-    pod_amount: 800,
+    pod_amount: 1500,
     no_of_spots: 20,
     venue_id: venue._id,
     is_active: false,

@@ -202,6 +202,7 @@ describe('editPreview', () => {
       reason: null,
       quote: null,
       quote_min: null,
+      payout: null,
     });
     await expect(revise.editPreview(w.ownerId, w.podId, { model: 'PER_GUEST', rate: 0 })).resolves.toMatchObject({
       ok: false,

@@ -44,6 +44,7 @@ describe("Create Pod's opening offer", () => {
       message: "This venue's minimum spend is 5000 per booking — your offer comes to 3000, 2000 short. Raise your offer",
       quote: null,
       quote_min: null,
+      payout: null,
     });
     await expect(venueOfferService.prepare(w.venueId, request(), undefined, { hostTerms: true })).rejects.toMatchObject({
       extensions: { reason: 'BELOW_MIN_SPEND', min: 5000, offered: 3000, shortfall: 2000 },

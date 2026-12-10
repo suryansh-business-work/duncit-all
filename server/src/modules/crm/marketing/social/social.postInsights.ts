@@ -9,7 +9,6 @@ import { MarketingSocialCampaignModel, type SocialCampaignDoc } from '../campaig
 import { SocialPostInsightModel, type SocialPostInsightDoc } from '../campaigns/social/socialPostInsight.model';
 import { SocialAccountModel, SocialPostModel } from './social.model';
 import { SocialScheduledPostModel } from './social.publish.model';
-import { recordPostViews } from './social.postViews';
 import type { SocialPlatform } from './social.types';
 
 /**
@@ -101,7 +100,6 @@ async function keep({ account_id, external_id, platform, campaign_id }: OutPost,
     { $set: { platform, figures, gaps, read_at: now }, $setOnInsert: { campaign_id } },
     { upsert: true }
   );
-  await recordPostViews(account_id, external_id, figures);
 }
 
 interface Latest {

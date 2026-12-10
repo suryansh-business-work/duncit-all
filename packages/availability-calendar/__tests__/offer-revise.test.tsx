@@ -73,7 +73,7 @@ function renderCard(move: VenueChatOfferMove, { viewer, live, mocks = [], seen }
 const editQuote = (seen: Vars[]) =>
   mockOf(
     EDIT_COUNTER_QUOTE,
-    () => ({ data: { editCounterQuote: { __typename: 'VenueOfferQuoteResult', ok: true, message: null, quote: flatQuote, quote_min: flatQuote } } }),
+    () => ({ data: { editCounterQuote: { __typename: 'VenueOfferQuoteResult', ok: true, message: null, quote: flatQuote, quote_min: flatQuote, payout: null } } }),
     seen,
   );
 /** The offer as a saved change answers it: the round has moved on. */

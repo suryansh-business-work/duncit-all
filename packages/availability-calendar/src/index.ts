@@ -118,7 +118,24 @@ export {
 // Reject / Counter back on the venue's counter (mWeb's pending page, the chat).
 export { default as HostOfferActions, type OfferSubject } from './offers/host/HostOfferActions';
 export { useChatVenueOffer, usePodVenueOffer } from './offers/host/usePodVenueOffer';
-export { POD_VENUE_OFFER_TERMS, type PodOffer } from './offers/host/queries';
+export { HOST_ACCEPT_QUOTE, POD_VENUE_OFFER_TERMS, type HostAcceptQuoteResult, type PodOffer } from './offers/host/queries';
+// The host's own pod terms beside a move (ticket, minimum paid guests), the
+// reader's private payout, and the agreed terms once both sides agreed (mWeb,
+// the Partners console; the native app has Tamagui twins).
+export { default as PodTermsFields } from './offers/pod-terms/PodTermsFields';
+export {
+  POD_TICKET_PRICE_MAX,
+  makePodTermsSchema,
+  minPaidGuestsOk,
+  podTermsDefaults,
+  podTermsFields,
+  podTermsInputOf,
+  podTermsSourceOf,
+  type PodTermsSource,
+  type PodTermsValues,
+} from './offers/pod-terms/pod-terms';
+export { default as OfferPayoutView } from './offers/payout/OfferPayoutView';
+export { default as VenueAgreementCard } from './offers/agreement/VenueAgreementCard';
 export type { OfferSide } from './offers/offer-target';
 // Every move of an offer as a card in the pod's venue chat (mWeb, the Partners
 // console, Duncit staff).
@@ -140,6 +157,7 @@ export { default as OfferImages } from './offers/OfferImages';
 export { default as MinBusinessFields } from './offers/settings/MinBusinessFields';
 export { default as MinSpendField } from './offers/settings/MinSpendField';
 export { default as FreeBookingField } from './offers/settings/FreeBookingField';
+export { default as AutoAcceptField } from './offers/settings/AutoAcceptField';
 export { default as VenueMinBusinessNote } from './offers/settings/VenueMinBusinessNote';
 // Venue-offer pricing switches: does an offered price include the venue's GST and
 // Duncit's commission? Finance's defaults, a venue's own and a host's own.

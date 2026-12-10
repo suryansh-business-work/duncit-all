@@ -8,8 +8,11 @@ import { makeVenueOfferCounterSchema } from '@duncit/forms/schemas';
 import OfferQuoteView from '../OfferQuoteView';
 import OfferTermsFields from '../OfferTermsFields';
 import type { OfferSide } from '../offer-target';
+import OfferPayoutView from '../payout/OfferPayoutView';
+import { makePodTermsSchema, podTermsDefaults, podTermsFields, podTermsInputOf, type PodTermsSource } from '../pod-terms/pod-terms';
+import PodTermsFields from '../pod-terms/PodTermsFields';
 import { useCounterQuote, type CounterQuoteSource } from '../useCounterQuote';
-import { asksMinGuests, counterQuoteTermsOf, type CounterOfferValues } from './counter-offer.types';
+import { asksMinGuests, counterQuoteTermsOf, type CounterOfferFormValues, type CounterOfferValues } from './counter-offer.types';
 import OfferImagesField from './OfferImagesField';
 
 interface Props {
@@ -21,22 +24,34 @@ interface Props {
   /** The booking's guests: a minimum may not pass them. */
   maxGuests: number;
   defaultValues: CounterOfferValues;
-  onSubmit: (values: CounterOfferValues) => Promise<void>;
+  /** A host countering back may change the pod's ticket and minimum paid guests beside it; null or left out asks neither. */
+  podTerms?: PodTermsSource | null;
+  onSubmit: (values: CounterOfferFormValues) => Promise<void>;
 }
 
 /**
  * Either side's counter: a pricing option and the amount, the fewest guests
  * paid for (a per-guest price only), what the venue provides, a note and photos
- * from the device — with the server's price of those terms as they are typed.
- * The points, the note and the photos never ask for a new price.
+ * from the device — and, for a host's counter back, the pod's ticket and
+ * minimum paid guests — with the server's price of those terms as they are
+ * typed and the reader's own payout on them. The points, the note and the
+ * photos never ask for a new price; pod terms that are not valid yet ask nothing.
  */
-export default function CounterOfferForm({ formId, side, quote, maxGuests, defaultValues, onSubmit }: Readonly<Props>) {
+export default function CounterOfferForm({ formId, side, quote, maxGuests, defaultValues, podTerms = null, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
-  const schema = useMemo(() => makeVenueOfferCounterSchema(t, maxGuests), [t, maxGuests]);
-  const { control, handleSubmit, watch, setValue } = useForm<CounterOfferValues>({ resolver: zodResolver(schema), defaultValues });
-  const [model, rate, minGuests] = watch(['model', 'rate', 'min_guests']);
+  const schema = useMemo(() => makeVenueOfferCounterSchema(t, maxGuests).extend(podTermsFields(t, podTerms)), [t, maxGuests, podTerms]);
+  const podSchema = useMemo(() => makePodTermsSchema(t, podTerms), [t, podTerms]);
+  const { control, handleSubmit, watch, setValue } = useForm<CounterOfferFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { ...defaultValues, ...podTermsDefaults(podTerms) },
+  });
+  const [model, rate, minGuests, ticket, minPaid] = watch(['model', 'rate', 'min_guests', 'ticket_price', 'min_paid_guests']);
   const perGuest = asksMinGuests(model);
-  const priced = useCounterQuote(quote, counterQuoteTermsOf({ model, rate, min_guests: minGuests }));
+  const typedPod = { ticket_price: ticket, min_paid_guests: minPaid };
+  const podOk = podSchema.safeParse(typedPod).success;
+  const podInput = podOk ? podTermsInputOf(podTerms, typedPod) : null;
+  const priced = useCounterQuote(quote, podOk ? counterQuoteTermsOf({ model, rate, min_guests: minGuests }) : null, podInput);
+  const goAheadAt = podInput?.min_paid_guests ?? podTerms?.min_paid_guests ?? null;
 
   // A hidden minimum is never sent, so it never blocks the counter either.
   useEffect(() => {
@@ -59,6 +74,7 @@ export default function CounterOfferForm({ formId, side, quote, maxGuests, defau
             />
           </Grid>
         )}
+        {podTerms && <PodTermsFields control={control} spots={podTerms.pax} />}
         <Grid size={12}>
           <RhfTextField
             control={control}
@@ -89,6 +105,7 @@ export default function CounterOfferForm({ formId, side, quote, maxGuests, defau
         {priced.loading && <LinearProgress aria-label={t('availability.offers.quoteLoading')} />}
         {priced.error && <Alert severity="error">{t('availability.offers.quoteFailed')}</Alert>}
         {priced.result && !priced.result.ok && <Alert severity="warning">{priced.result.message}</Alert>}
+        <OfferPayoutView payout={priced.result?.payout} minPaidGuests={side === 'HOST' ? goAheadAt : null} />
         {priced.result?.quote && <OfferQuoteView side={side} quote={priced.result.quote} quoteMin={priced.result.quote_min} />}
       </Stack>
     </form>

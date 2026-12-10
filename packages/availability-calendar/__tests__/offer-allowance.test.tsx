@@ -10,7 +10,7 @@ vi.mock('@duncit/dialogs', async (importOriginal) => ({ ...(await importOriginal
 vi.mock('@duncit/media-picker', async () => ({ MediaPickerDialog: (await import('./media-picker-stub')).MediaPickerStub }));
 
 const subject = { pod_id: 'pod-1', pod_title: 'Pottery night', venue_name: 'Skyline Banquets' };
-const priced = (field: string) => () => ({ data: { [field]: { __typename: 'VenueOfferQuoteResult', ok: true, message: null, quote: flatQuote, quote_min: flatQuote } } });
+const priced = (field: string) => () => ({ data: { [field]: { __typename: 'VenueOfferQuoteResult', ok: true, message: null, quote: flatQuote, quote_min: flatQuote, payout: null } } });
 
 const renderVenue = (offer: BookingOffer) =>
   withApollo(

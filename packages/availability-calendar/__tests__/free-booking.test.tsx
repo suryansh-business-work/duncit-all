@@ -13,7 +13,7 @@ function FreeBookingForm({ open, disabled, onSubmit }: Readonly<{ open: boolean;
   const schema = useMemo(() => makeBookingOffersSchema(t), [t]);
   const { control, handleSubmit } = useForm<BookingOffersValues>({
     resolver: zodResolver(schema),
-    defaultValues: { min_guests: '', response_hours: '', min_business: [{ model: 'FLAT', amount: '900' }], min_spend: '0', free_booking: open },
+    defaultValues: { min_guests: '', response_hours: '', min_business: [{ model: 'FLAT', amount: '900' }], min_spend: '0', free_booking: open, auto_accept: false },
   });
   return (
     <form noValidate onSubmit={handleSubmit((values) => onSubmit(values))}>

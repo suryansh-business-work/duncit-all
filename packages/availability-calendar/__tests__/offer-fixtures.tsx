@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import { GraphQLError } from 'graphql';
 import type { MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
-import type { VenueChatOfferMove } from '@duncit/utils';
+import type { OfferPayout, VenueAgreementView, VenueChatOfferMove } from '@duncit/utils';
 import type { PodOffer } from '../src/offers/host/queries';
 import type { BookingOffer, BookingRequestRow, OfferCounter } from '../src/offers/queries';
 import { breakdownResult, makeBreakdown } from './pricing-fixtures';
@@ -67,6 +67,10 @@ export function makeOffer(over: Partial<BookingOffer> = {}): BookingOffer {
     // A priced offer on a paid pod: countered freely, no free justification.
     free_pod: false,
     free_justification: null,
+    // A pod whose ticket the host has not touched, no minimum paid guests, not agreed yet.
+    ticket_price: null,
+    min_paid_guests: null,
+    agreement: null,
     quote,
     quote_min: quoteMin,
     counter: null,
@@ -201,3 +205,39 @@ export const withApollo = (mocks: MockedResponse[], ui: ReactNode) =>
       {ui}
     </MockedProvider>,
   );
+
+/** A host's own payout: ₹916 when the pod goes ahead at 8 paid guests, ₹2,136 with all 19 paying seats sold. */
+export function makePayout(over: Partial<OfferPayout> = {}): OfferPayout {
+  return {
+    __typename: 'VenueOfferPayout',
+    side: 'HOST',
+    min: { __typename: 'VenueOfferPayoutPoint', paid_guests: 8, amount: 916 },
+    max: { __typename: 'VenueOfferPayoutPoint', paid_guests: 19, amount: 2136 },
+    ...over,
+  } as OfferPayout;
+}
+
+/** The agreement as the host reads it: a flat ₹7,000 venue, ₹500 tickets, going ahead at 8 paid guests, cutoff not reached yet. */
+export function makeAgreement(over: Partial<VenueAgreementView> = {}): VenueAgreementView {
+  return {
+    __typename: 'VenueAgreementView',
+    agreement_no: 'DA-2026-00042',
+    agreed_at: '2026-12-02T06:30:00.000Z',
+    auto_accepted: false,
+    side: 'HOST',
+    model: 'FLAT',
+    rate: 7000,
+    venue_min_guests: 0,
+    venue_total: 7700,
+    ticket_price: 500,
+    min_paid_guests: 8,
+    confirm_at_paid_guests: 8,
+    max_paid_guests: 19,
+    booking_cutoff_at: '2026-12-04T12:30:00.000Z',
+    payout_min: 916,
+    payout_max: 2136,
+    outcome: null,
+    pdf_url: 'https://api.duncit.com/agreements/DA-2026-00042.pdf?sig=abc',
+    ...over,
+  } as VenueAgreementView;
+}

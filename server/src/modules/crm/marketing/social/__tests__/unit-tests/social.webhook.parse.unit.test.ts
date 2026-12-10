@@ -113,6 +113,44 @@ describe('parseMetaWebhook — Instagram', () => {
     expect(event).toMatchObject({ kind: 'COMMENT', external_id: 'lc-1', post_external_id: 'live-1', author_handle: 'meera', text: 'Hello live' });
   });
 
+  it('reads a mention in a caption and in a comment, one id each', () => {
+    const events = parseMetaWebhook({
+      object: 'instagram',
+      entry: [
+        {
+          id: IG,
+          time: 1_764_000_000,
+          changes: [
+            { field: 'mentions', value: { media_id: '17900000000000001' } },
+            { field: 'mentions', value: { media_id: '17900000000000002', comment_id: '17800000000000003' } },
+          ],
+        },
+      ],
+    });
+    expect(events).toEqual([
+      { kind: 'MENTION', platform: 'INSTAGRAM', account_external_id: IG, external_id: '17900000000000001', media_id: '17900000000000001', comment_id: '', mentioned_at: new Date(1_764_000_000_000) },
+      { kind: 'MENTION', platform: 'INSTAGRAM', account_external_id: IG, external_id: '17800000000000003', media_id: '17900000000000002', comment_id: '17800000000000003', mentioned_at: new Date(1_764_000_000_000) },
+    ]);
+  });
+
+  it('drops a mention without a media id, or with ids that are not Graph ids', () => {
+    const events = parseMetaWebhook({
+      object: 'instagram',
+      entry: [
+        {
+          id: IG,
+          changes: [
+            { field: 'mentions', value: {} },
+            { field: 'mentions', value: { media_id: '1}{caption' } },
+            { field: 'mentions', value: { media_id: '17900000000000002', comment_id: 'x,y' } },
+            { field: 'story_insights', value: { media_id: '17900000000000002' } },
+          ],
+        },
+      ],
+    });
+    expect(events).toEqual([]);
+  });
+
   it('keeps the story a DM answers as an attachment, so a reply with no text is not blank', () => {
     const [event] = parseMetaWebhook({
       object: 'instagram',

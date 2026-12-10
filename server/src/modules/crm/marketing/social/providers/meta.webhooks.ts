@@ -15,7 +15,7 @@ export const WEBHOOK_OBJECTS = ['instagram', 'page'] as const;
 export type WebhookObject = (typeof WEBHOOK_OBJECTS)[number];
 
 export const APP_WEBHOOK_FIELDS: Readonly<Record<WebhookObject, readonly string[]>> = {
-  instagram: ['messages', 'messaging_postbacks', 'message_reactions', 'comments', 'live_comments'],
+  instagram: ['messages', 'messaging_postbacks', 'message_reactions', 'comments', 'live_comments', 'mentions'],
   page: ['messages', 'messaging_postbacks', 'message_reactions', 'feed'],
 };
 

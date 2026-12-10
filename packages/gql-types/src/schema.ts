@@ -54099,6 +54099,8 @@ export type Query = {
   socialInboxSummary: SocialInboxSummary;
   /** Every comment from every connected account, newest first; view pins a summary card's slice. */
   socialInboxTable: SocialCommentTablePage;
+  /** Who @mentioned our accounts, newest first: of one account, or all when account_id is left out (50 by default, at most 200). */
+  socialMentions: Array<SocialMention>;
   /** The next posting times nothing is waiting for, soonest first; at most 20. With platforms, the times and posts of those networks. */
   socialNextFreeTimes: Array<Scalars['String']['output']>;
   /** What a grant found, held for 30 minutes for the person who started it to pick from. Nothing is created until completeSocialConnection. */
@@ -60558,6 +60560,12 @@ export type QuerySocialInboxTableArgs = {
   channel?: InputMaybe<SocialInboxChannel>;
   query?: InputMaybe<TableQueryInput>;
   view?: InputMaybe<SocialInboxView>;
+};
+
+
+export type QuerySocialMentionsArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -69461,6 +69469,33 @@ export type SocialIntelViaAccount = {
 export type SocialMediaType =
   | 'IMAGE'
   | 'VIDEO';
+
+/** Someone @mentioned one of our accounts (Instagram's mentions webhook). */
+export type SocialMention = {
+  __typename?: 'SocialMention';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  kind: SocialMentionKind;
+  /** IMAGE, VIDEO or CAROUSEL_ALBUM; empty when it could not be read. */
+  media_type: Scalars['String']['output'];
+  mentioned_at: Scalars['String']['output'];
+  /** Their post on the network; empty when it could not be read. */
+  permalink: Scalars['String']['output'];
+  platform: SocialPlatform;
+  /** Why what they wrote could not be read; empty when it was. */
+  read_error: Scalars['String']['output'];
+  /** Their caption or comment; empty when it could not be read. */
+  text: Scalars['String']['output'];
+  /** Who mentioned us; empty when it could not be read. */
+  username: Scalars['String']['output'];
+};
+
+export type SocialMentionKind =
+  /** In the caption of their own post. */
+  | 'CAPTION'
+  /** In a comment. */
+  | 'COMMENT';
 
 export type SocialMessage = {
   __typename?: 'SocialMessage';

@@ -37,6 +37,9 @@ vi.mock('../../src/pages/social-accounts-page/posts/PostsTab', () => ({
 vi.mock('../../src/pages/social-accounts-page/analytics/AnalyticsTab', () => ({
   default: () => <div data-testid="tab-analytics" />,
 }));
+vi.mock('../../src/pages/social-accounts-page/mentions/MentionsTab', () => ({
+  default: () => <div data-testid="tab-mentions" />,
+}));
 vi.mock('../../src/pages/social-accounts-page/monitoring/MonitoringTab', () => ({
   default: () => <div data-testid="tab-monitoring" />,
 }));
@@ -126,6 +129,8 @@ describe('SocialAccountsPage', () => {
     expect(await screen.findByTestId('tab-analytics')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Monitoring' }));
     expect(await screen.findByTestId('tab-monitoring')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Mentions' }));
+    expect(await screen.findByTestId('tab-mentions')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Settings' }));
     expect(await screen.findByTestId('tab-settings')).toBeInTheDocument();
   });

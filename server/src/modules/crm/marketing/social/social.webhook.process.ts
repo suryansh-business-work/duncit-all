@@ -11,9 +11,10 @@ import { socialCredentials } from './social.credentials';
 import { linkDmToLeads, recordDm } from './social.dm.ingest';
 import { SocialAccountModel, SocialCommentModel, SocialPostModel } from './social.model';
 import { loadCommentSettings } from './social.comment.settings';
+import { recordMention } from './social.mentions';
 import { loadSocialSettings } from './social.settings';
 import { freshHandle, type AccountWithTokens } from './social.sync';
-import { parseMetaWebhook, type CommentEvent, type DmEvent } from './social.webhook.parse';
+import { parseMetaWebhook, type CommentEvent, type DmEvent, type MentionEvent, type WebhookEvent } from './social.webhook.parse';
 
 /**
  * What the Meta webhook route hands off after it has answered 200: every DM
@@ -124,6 +125,19 @@ async function handleComment(event: CommentEvent): Promise<EventOutcome> {
   return 'STORED';
 }
 
+/** Someone @mentioned one of our Instagram accounts: kept under Mentions. */
+async function handleMention(event: MentionEvent): Promise<EventOutcome> {
+  const account = await accountFor(event.platform, event.account_external_id);
+  if (!account) return 'UNKNOWN_ACCOUNT';
+  return recordMention(account, event);
+}
+
+function handleEvent(event: WebhookEvent): Promise<EventOutcome> {
+  if (event.kind === 'DM') return handleDm(event);
+  if (event.kind === 'COMMENT') return handleComment(event);
+  return handleMention(event);
+}
+
 /** One AI pass at a time per process: a burst of webhooks leaves the rest to the pass already running. */
 let triaging = false;
 async function triage(): Promise<void> {
@@ -178,7 +192,7 @@ export async function processMetaWebhookOutcome(payload: unknown): Promise<Deliv
   // In the order Meta sent them: two messages from one person in one delivery must be stored oldest first.
   const outcomes = await inSequence(parseMetaWebhook(payload), async (event) => {
     try {
-      const outcome = event.kind === 'DM' ? await handleDm(event) : await handleComment(event);
+      const outcome = await handleEvent(event);
       return { kind: event.kind, outcome };
     } catch (error) {
       logs.server.error(COMPONENT, 'event', { error, kind: event.kind, platform: event.platform, external_id: event.external_id });

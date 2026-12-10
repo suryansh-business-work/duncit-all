@@ -1,3 +1,4 @@
+import { isGraphId } from './providers/meta.media';
 import type { SocialPlatform } from './social.types';
 
 /**
@@ -7,7 +8,8 @@ import type { SocialPlatform } from './social.types';
  * - `object: "instagram"` — the entry id is the Instagram account's id;
  *   `messaging[]` are DMs (our own sends come back with `is_echo`), and
  *   `changes[field=comments]` (and `live_comments`, on a live video) are
- *   comments on its media.
+ *   comments on its media, and `changes[field=mentions]` is someone
+ *   @mentioning the account in a caption (media_id) or a comment (comment_id).
  * - `object: "page"` — the entry id is the Page's id; `messaging[]` are
  *   Messenger DMs, `changes[field=feed]` with `item: comment` are comments.
  *
@@ -39,7 +41,20 @@ export interface CommentEvent {
   published_at: Date;
 }
 
-export type WebhookEvent = DmEvent | CommentEvent;
+/** Someone @mentioned the account: in their post's caption, or (comment_id set) in a comment. */
+export interface MentionEvent {
+  kind: 'MENTION';
+  platform: SocialPlatform;
+  account_external_id: string;
+  /** The comment's id for a comment mention, else the media's — one mention, one id. */
+  external_id: string;
+  media_id: string;
+  /** '' for a caption mention. */
+  comment_id: string;
+  mentioned_at: Date;
+}
+
+export type WebhookEvent = DmEvent | CommentEvent | MentionEvent;
 
 interface RawMessaging {
   sender?: { id?: string };
@@ -126,6 +141,28 @@ function instagramComment(accountId: string, change: RawChange, entryTime: unkno
   };
 }
 
+function instagramMention(accountId: string, change: RawChange, entryTime: unknown): MentionEvent | null {
+  if (change.field !== 'mentions') return null;
+  const value = record(change.value);
+  const media = str(value.media_id);
+  const comment = str(value.comment_id);
+  // The ids go into a Graph field expression when the mention is read back: digits only.
+  if (!isGraphId(media) || (comment && !isGraphId(comment))) return null;
+  return {
+    kind: 'MENTION',
+    platform: 'INSTAGRAM',
+    account_external_id: accountId,
+    external_id: comment || media,
+    media_id: media,
+    comment_id: comment,
+    mentioned_at: webhookTime(entryTime),
+  };
+}
+
+/** One Instagram change: a comment on our media, or a mention of the account elsewhere. */
+const instagramChange = (accountId: string, change: RawChange, entryTime: unknown): WebhookEvent | null =>
+  instagramComment(accountId, change, entryTime) ?? instagramMention(accountId, change, entryTime);
+
 function pageComment(accountId: string, change: RawChange): CommentEvent | null {
   const value = record(change.value);
   if (change.field !== 'feed' || value.item !== 'comment' || value.verb === 'remove') return null;
@@ -150,15 +187,15 @@ function pageComment(accountId: string, change: RawChange): CommentEvent | null 
 /** The webhook object each platform's events come under. */
 const OBJECT_PLATFORM: Readonly<Record<string, SocialPlatform>> = { instagram: 'INSTAGRAM', page: 'FACEBOOK' };
 
-/** The DMs and comments one entry (one account) carries, DMs first as Meta lists them. */
+/** The DMs, comments and mentions one entry (one account) carries, DMs first as Meta lists them. */
 function entryEvents(platform: SocialPlatform, raw: RawEntry): WebhookEvent[] {
   const accountId = str(raw?.id);
   if (!accountId) return [];
   const dms = (raw.messaging ?? []).map((item) => dmOf(platform, accountId, item));
-  const comments = (raw.changes ?? []).map((change) =>
-    platform === 'INSTAGRAM' ? instagramComment(accountId, change, raw.time) : pageComment(accountId, change)
+  const changes = (raw.changes ?? []).map((change) =>
+    platform === 'INSTAGRAM' ? instagramChange(accountId, change, raw.time) : pageComment(accountId, change)
   );
-  return [...dms, ...comments].filter((event): event is WebhookEvent => event !== null);
+  return [...dms, ...changes].filter((event): event is WebhookEvent => event !== null);
 }
 
 export function parseMetaWebhook(payload: unknown): WebhookEvent[] {

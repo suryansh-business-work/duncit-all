@@ -53,7 +53,7 @@ describe('registerAppSubscription', () => {
     expect(formOf(0)).toEqual({
       object: 'instagram',
       callback_url: 'https://server/social/webhook',
-      fields: 'messages,messaging_postbacks,message_reactions,comments,live_comments',
+      fields: 'messages,messaging_postbacks,message_reactions,comments,live_comments,mentions',
       verify_token: 'tok',
       include_values: 'true',
       access_token: '2706|shh',

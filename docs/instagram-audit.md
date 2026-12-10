@@ -27,7 +27,7 @@ connector already serves.
 | Webhooks | Signature checks, queued and retried deliveries, Instagram `messages`, `messaging_postbacks`, `message_reactions`, `comments`, `live_comments` | `social.webhook.*`, `providers/meta.webhooks.ts` | No `mentions` or `story_insights` fields |
 | Insights | Per post (views, reach, shares, saves, watch time…) and per account per day; missing figures carry a reason, never a zero | `campaigns/social/insights/instagram.insights.ts`, `social.postInsights.ts` | Audience demographics not read |
 | Followers | Known followers from DMs and comments, sending to them | `social/followers/` | Instagram has no full follower-list API, so the list is partial by design |
-| Discovery | Business Discovery for creators, competitors and CRM leads | `igLeads/`, `socialIntel/`, `competitors/` | Hashtag search and tagged/mentioned media not built |
+| Discovery | Business Discovery for creators, competitors and CRM leads | `igLeads/`, `socialIntel/`, `competitors/` | Mentions are built (webhook, Social Accounts › Mentions, MCP). Hashtag search and tagged media not built |
 | Reel Studio, Media Library, quality score | Exist | `modules/ai/reel/`, `mediaAsset/`, `social.quality*.ts` | — |
 | Meta Ads (Marketing API) | **Not built.** `modules/ads` is Duncit's own in-app ads | — | Needs an ad account, `ads_management` permission and Meta app review |
 | Commerce catalog | **Not built** | — | Needs `catalog_management` and a Commerce-approved account |
@@ -64,8 +64,8 @@ field, so all three are fixed together. MCP's `socialAnalytics` tool gains
 
 ## Recommended next steps, in order
 
-1. Instagram `mentions` webhook (profile read is done):
-   small, official API, no new permissions.
+1. Done: profile read and the Instagram `mentions` webhook (each app picks the
+   new field up when Webhooks › Register is pressed again).
 2. Publishing extras still left: user tags and location (alt text, Reel cover,
    cover moment, share-to-feed, audio name and trial Reels are done).
 3. Hashtag search and tagged media for Creator Discovery (30 hashtags a week

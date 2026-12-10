@@ -817,6 +817,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       tabAccounts: 'Accounts',
       tabAnalytics: 'Analytics',
       tabMonitoring: 'Monitoring',
+      tabMentions: 'Mentions',
       tabIntelligence: 'Social Intelligence',
       tabSettings: 'Settings',
       tabAutoReplies: 'Auto-replies',
@@ -2357,6 +2358,24 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       nothingOther: '{provider} gave Duncit access to no account. Check that you manage a Page, channel or profile there, then press Connect again and allow access to it.',
     },
     // Marketing → Social → Webhooks: whether Meta calls us, and every delivery it made.
+    socialMentions: {
+      intro: 'Everyone who @mentioned one of our Instagram accounts in a post or a comment, newest first. Open one to reply on Instagram.',
+      title: 'Mentions',
+      refresh: 'Refresh',
+      search: 'Search mentions',
+      loading: 'Loading mentions…',
+      empty: 'No mentions yet. They appear here as Instagram reports them.',
+      colWhen: 'When',
+      colAccount: 'Our account',
+      colWho: 'Who',
+      colWhere: 'Where',
+      colText: 'What they wrote',
+      colOpen: 'Open',
+      open: 'Open on Instagram',
+      kindCaption: 'In their post',
+      kindComment: 'In a comment',
+      unread: 'Could not be read: {reason}',
+    },
     socialWebhooks: {
       intro:
         'Meta delivers DMs and comments here within seconds, but only when the app’s webhook is registered with Meta. Each app below shows what Meta has registered; Register points it at Duncit. The deliveries list shows every event that arrived and what became of it.',

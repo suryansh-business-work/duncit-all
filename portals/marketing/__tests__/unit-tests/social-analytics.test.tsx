@@ -75,6 +75,7 @@ const makeAnalytics = (overrides: Partial<SocialAnalytics> = {}): SocialAnalytic
   comments: 20,
   shares: 5,
   views: 9000,
+  views_counted: 30,
   engagement: 125,
   engagement_rate: 3.456,
   engagement_series: [
@@ -239,6 +240,20 @@ describe('SocialKpis', () => {
     const { container } = render(<SocialKpis data={makeAnalytics()} loading />);
     expect(container.querySelectorAll('.MuiSkeleton-root')).toHaveLength(0);
     expect(tileValues()).toContain('12,34,567');
+  });
+
+  it('shows views as unknown, not zero, when no post of the period has a view count', () => {
+    render(<SocialKpis data={makeAnalytics({ views: 0, views_counted: 0 })} loading={false} />);
+    const kpis = screen.getByTestId('social-kpis');
+    expect(within(kpis).getByText('—')).toBeInTheDocument();
+    expect(within(kpis).queryByText('9,000')).not.toBeInTheDocument();
+  });
+
+  it('shows a counted zero as zero', () => {
+    render(<SocialKpis data={makeAnalytics({ views: 0, views_counted: 4 })} loading={false} />);
+    const kpis = screen.getByTestId('social-kpis');
+    expect(within(kpis).queryByText('—')).not.toBeInTheDocument();
+    expect(within(kpis).getByText('0')).toBeInTheDocument();
   });
 
   it('reads zero everywhere when there is no data and nothing loading', () => {

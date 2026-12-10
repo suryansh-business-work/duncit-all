@@ -135,6 +135,7 @@ describe('VenueFeesScreen — booking offers & minimum spend', () => {
               min_spend: 5000,
               // The venue has not opted in to free bookings for initiatives, so it saves as off.
               free_booking: false,
+              auto_accept: false,
             },
           },
         },

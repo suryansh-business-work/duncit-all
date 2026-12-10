@@ -11,6 +11,7 @@ import PlatformIcon from '../PlatformIcon';
 import { STATUS_COLORS, STATUS_LABEL, VIA_LABEL } from '../copy';
 import type { SocialAccount } from '../queries';
 import { ExpiryChip, HealthLine, MessagingLine } from './AccountHealth';
+import AccountProfile from './AccountProfile';
 
 /** The app the account posts and messages through, as its row names it; `missing` when that app was removed or switched off. */
 export interface AccountApp {
@@ -77,6 +78,7 @@ export default function AccountRow({ account, app, onSync, onReconnect, onSetOwn
         <Typography variant="caption" component="p" sx={{ color: 'text.secondary' }}>
           {facts.join(' · ')}
         </Typography>
+        <AccountProfile account={account} />
         <Typography variant="caption" component="p" sx={{ color: 'text.secondary' }} data-testid={`social-via-${account.id}`}>
           {t(VIA_LABEL[account.provider])}
         </Typography>

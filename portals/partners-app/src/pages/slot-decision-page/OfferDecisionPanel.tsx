@@ -1,6 +1,12 @@
 import { Stack, Typography } from '@mui/material';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
-import { OfferDecisionActions, OfferHistory, OfferTermsPanel, type BookingOffer } from '@duncit/availability-calendar';
+import {
+  OfferDecisionActions,
+  OfferHistory,
+  OfferTermsPanel,
+  VenueAgreementCard,
+  type BookingOffer,
+} from '@duncit/availability-calendar';
 import { currentOfferTerms, offerGuestsText } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
 import type { SlotDecisionRow } from './queries';
@@ -25,6 +31,8 @@ function guestsLine(t: Translate, offer: BookingOffer): string {
  * the pod's spots, what the venue is asked to provide, the note and when to
  * answer by), how it went so far, and the venue's answers — each of which
  * carries the round it read, and re-reads the request if the host moved first.
+ * Once both sides agreed, the agreed terms with the venue's own payout and the
+ * contract PDF (VenueAgreementCard).
  */
 export default function OfferDecisionPanel({ request, offer, onDone }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -37,6 +45,7 @@ export default function OfferDecisionPanel({ request, offer, onDone }: Readonly<
         </Typography>
       </Stack>
       <OfferTermsPanel offer={offer} podIsFree={request.pod_is_free} />
+      {offer.agreement && <VenueAgreementCard agreement={offer.agreement} />}
       <OfferHistory history={offer.history} />
       <OfferDecisionActions request={request} offer={offer} onDone={onDone} />
     </Stack>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import type { CounterQuoteResult } from '@/components/venue-offer/offer-format';
-import type { VenueOfferTermsInput } from '@/generated/graphql/graphql';
+import type { VenueOfferPodTermsInput, VenueOfferTermsInput } from '@/generated/graphql/graphql';
 import { EditCounterQuoteDocument, HostCounterQuoteDocument } from '@/graphql/venue-offer';
 import { VenueCounterQuoteDocument } from '@/graphql/venue-slot-requests';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -29,9 +29,15 @@ interface QuoteState {
 
 const IDLE: QuoteState = { result: null, error: null, isLoading: false };
 
+/** What a counter is priced with: its terms and, for the host, any pod terms changed beside it. */
+interface CounterQuoteInput {
+  terms: VenueOfferTermsInput;
+  podTerms: VenueOfferPodTermsInput | null;
+}
+
 async function askQuote(
   target: CounterQuoteTarget,
-  terms: VenueOfferTermsInput,
+  { terms, podTerms }: CounterQuoteInput,
 ): Promise<CounterQuoteResult> {
   if (target.side === 'VENUE') {
     const data = await graphqlRequest(
@@ -51,7 +57,7 @@ async function askQuote(
   }
   const data = await graphqlRequest(
     HostCounterQuoteDocument,
-    { pod_id: target.podId, terms },
+    { pod_id: target.podId, terms, ...(podTerms ? { pod_terms: podTerms } : {}) },
     { auth: true },
   );
   return data.hostCounterQuote;
@@ -61,14 +67,18 @@ async function askQuote(
  * The server's price for a counter as it is typed, for the booking's own
  * window, at the most and the fewest guests — the only place a price is
  * computed. Debounced, and a late answer for older terms is dropped. `terms`
- * null = nothing to price yet (the form is not valid). mWeb twin: useCounterQuote.
+ * null = nothing to price yet (the form is not valid). `podTerms` — the
+ * host's changed ticket price or minimum paid guests — reprices the host's own
+ * payout; only a host's counter (`side: HOST`) sends them. mWeb twin: useCounterQuote.
  */
 export function useCounterQuote(
   target: CounterQuoteTarget,
   terms: VenueOfferTermsInput | null,
   failedText: string,
+  podTerms: VenueOfferPodTermsInput | null = null,
 ): QuoteState {
-  const settled = useDebouncedValue(JSON.stringify(terms), QUOTE_DEBOUNCE_MS);
+  const asked: CounterQuoteInput | null = terms ? { terms, podTerms } : null;
+  const settled = useDebouncedValue(JSON.stringify(asked), QUOTE_DEBOUNCE_MS);
   const [state, setState] = useState<QuoteState>(IDLE);
   // The latest target, read when the terms settle: `targetKey` already says when it changed.
   const targetRef = useRef(target);
@@ -77,7 +87,7 @@ export function useCounterQuote(
     target.side === 'VENUE' ? `VENUE:${target.slotId}` : `${target.side}:${target.podId}`;
 
   useEffect(() => {
-    const input: VenueOfferTermsInput | null = JSON.parse(settled);
+    const input: CounterQuoteInput | null = JSON.parse(settled);
     if (!input) {
       setState(IDLE);
       return undefined;

@@ -13,6 +13,7 @@ import ApprovalSwitch from './ApprovalSwitch';
 import ComposerQuality from './ComposerQuality';
 import ComposerTools from './ComposerTools';
 import PostContentFields from './PostContentFields';
+import { BLANK_INSTAGRAM } from './instagram-options';
 import { socialPostSchema, type SocialPostFormProps, type SocialPostFormValues } from './social-post.types';
 
 /**
@@ -35,7 +36,7 @@ export default function SocialPostForm({ accounts, initial, errorMessage, review
     return [...new Set(accounts.filter((account) => ids.has(account.id)).map((account) => account.platform))];
   }, [accounts, chosen]);
 
-  // Only Instagram takes collaborators and a first comment: they are sent only when it is picked.
+  // Only Instagram takes collaborators, a first comment and its own settings: they are sent only when it is picked.
   const toInstagram = platforms.includes('INSTAGRAM');
 
   const submitAs = async (mode: SocialPublishMode) => {
@@ -43,6 +44,7 @@ export default function SocialPostForm({ accounts, initial, errorMessage, review
     if (!toInstagram) {
       setValue('collaborators', []);
       setValue('first_comment', '');
+      setValue('instagram', BLANK_INSTAGRAM);
     }
     await handleSubmit(onSubmit)();
   };

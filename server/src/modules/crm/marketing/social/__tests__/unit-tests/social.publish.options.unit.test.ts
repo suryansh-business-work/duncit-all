@@ -54,11 +54,31 @@ describe('reading a stored post back', () => {
   it('turns its options into content for the publisher, and into what the API shows', () => {
     const doc = { post_type: 'REEL' as const, captions: [{ platform: 'THREADS' as const, text: 'T' }], first_comment: 'C' };
     expect(optionsOfDoc(doc)).toEqual({ post_type: 'REEL', captions: { THREADS: 'T' }, first_comment: 'C' });
-    expect(pubOptions(doc)).toEqual({ post_type: 'REEL', captions: [{ platform: 'THREADS', text: 'T' }], first_comment: 'C' });
+    expect(pubOptions(doc)).toEqual({ post_type: 'REEL', captions: [{ platform: 'THREADS', text: 'T' }], first_comment: 'C', instagram: null });
   });
 
   it('reads a post stored before these options as a plain feed post', () => {
     expect(optionsOfDoc({})).toEqual({});
-    expect(pubOptions({ post_type: null, captions: null, first_comment: null })).toEqual({ post_type: 'FEED', captions: [], first_comment: '' });
+    expect(pubOptions({ post_type: null, captions: null, first_comment: null })).toEqual({ post_type: 'FEED', captions: [], first_comment: '', instagram: null });
+  });
+
+  it('carries the Instagram settings to the publisher and to the API', () => {
+    const doc = { post_type: 'REEL' as const, instagram: { audio_name: 'Beats', share_to_feed: false as const } };
+    expect(optionsOfDoc(doc)).toEqual({ post_type: 'REEL', instagram: { audio_name: 'Beats', share_to_feed: false } });
+    expect(pubOptions(doc).instagram).toEqual({ alt_text: '', cover_url: '', thumb_offset_ms: null, share_to_feed: false, audio_name: 'Beats', trial: null });
+  });
+});
+
+describe('Instagram settings', () => {
+  const instagram = { alt_text: ' A workshop ', trial: 'MANUAL' as const };
+
+  it('go into the content checked and trimmed, and are left out when all at their defaults', () => {
+    expect(contentOptions({ instagram })).toEqual({ instagram: { alt_text: 'A workshop', trial: 'MANUAL' } });
+    expect(contentOptions({ instagram: { alt_text: ' ', share_to_feed: true } })).toEqual({});
+  });
+
+  it('are stored only when an Instagram account is picked', () => {
+    expect(storedOptions({ instagram }, ['INSTAGRAM']).instagram).toEqual({ alt_text: 'A workshop', trial: 'MANUAL' });
+    expect(storedOptions({ instagram }, ['FACEBOOK']).instagram).toBeUndefined();
   });
 });

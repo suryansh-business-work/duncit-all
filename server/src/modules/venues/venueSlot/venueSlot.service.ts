@@ -21,7 +21,8 @@ import { getUrlConfigs } from '@config/url-configs';
 import { appDate, appDateTime, appTime } from '@utils/app-time';
 import { currentTerms, offerView } from '@modules/venues/venueOffer/venueOffer.view';
 import { freezeAgreedTerms } from '@modules/venues/venueOffer/venueOffer.hold';
-import { asRead, assertRound, nextMove, staleOffer } from '@modules/venues/venueOffer/venueOffer.cas';
+import { agreedMinimumsOf } from '@modules/venues/venue/venue.offerSettings';
+import { asRead, assertOfferOpen, assertRound, nextMove, staleOffer } from '@modules/venues/venueOffer/venueOffer.cas';
 import { postOfferLine } from '@modules/venues/venueOffer/venueOffer.chat';
 import type { VenueOfferAction, VenueOfferParty } from '@modules/venues/venueOffer/venueOffer.types';
 
@@ -1047,8 +1048,12 @@ export async function applyApproval(slot: IVenueSlot, actor: ApproveActor) {
   const by: VenueOfferParty = actor.source === 'HOST' ? 'HOST' : 'VENUE';
   // The agreed terms become the booking's price; extra hours at completion are
   // priced at the hourly rate the two sides agreed, and a per-guest booking
-  // keeps the basis it is priced again on for the people who came.
-  freezeAgreedTerms(slot, by);
+  // keeps the basis it is priced again on for the people who came. The venue's
+  // minimums freeze with them: a later change of settings never moves this booking.
+  const minimums = slot.offer
+    ? agreedMinimumsOf((await VenueModel.findById(slot.venue_id).select('settings.offers').lean())?.settings?.offers)
+    : null;
+  freezeAgreedTerms(slot, by, new Date(), minimums);
   if (slot.offer) slot.offer.move = nextMove(slot.offer);
   slot.status = 'BOOKED';
   slot.decision = 'APPROVED';
@@ -1075,6 +1080,11 @@ export async function applyApproval(slot: IVenueSlot, actor: ApproveActor) {
     { new: true }
   );
   if (!pod) return;
+  // Both sides agreed an offer: the contract is written on the pod and each side is sent its copy.
+  if (agreed) {
+    const { finaliseVenueAgreement } = await import('@modules/venues/venueOffer/venueOffer.agreement');
+    await finaliseVenueAgreement(String(pod._id), { closedBy: by });
+  }
   // The host accepting the venue's own counter: the venue hears it in-app,
   // never the "you approved" WhatsApp — the owner did not press approve.
   await notifySlotDecision(pod, slot, true, null, actor.source === 'VENUE_OWNER');
@@ -1498,8 +1508,11 @@ export const venueSlotService = {
     if (slot.offer && slot.offer.status !== 'SENT') {
       fail('BAD_REQUEST', 'The host is answering your counter offer');
     }
-    // The terms the owner read are still the ones on the table.
-    if (slot.offer) assertRound(slot.offer, round);
+    // The terms the owner read are still the ones on the table, and still open.
+    if (slot.offer) {
+      assertRound(slot.offer, round);
+      assertOfferOpen(slot.offer);
+    }
     await applyApproval(slot, {
       source: 'VENUE_OWNER',
       actorUserId: userId,

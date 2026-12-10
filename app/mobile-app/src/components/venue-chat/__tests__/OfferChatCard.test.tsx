@@ -4,9 +4,12 @@ import type { VenueChatOfferMove } from '@duncit/utils';
 
 import { OfferChatCard } from '@/components/venue-chat/OfferChatCard';
 import type { OfferChatAnswering } from '@/components/venue-chat/OfferChatActions';
-import type { OfferTerms } from '@/components/venue-offer/offer-format';
+import { OfferReviseActions } from '@/components/venue-chat/OfferReviseActions';
+import { VenueOfferStatus } from '@/generated/graphql/graphql';
+import type { PodVenueOffer } from '@/hooks/usePodVenueOffer';
 import { renderWithProviders } from '@/utils/test-utils';
 import {
+  agreementView,
   counteredOffer,
   freeVenueOffer,
   hostAnswersApi,
@@ -29,7 +32,7 @@ const room = {
 
 const answeringAs = (
   side: 'HOST' | 'VENUE',
-  live: OfferTerms | null,
+  live: PodVenueOffer | null,
   over: Partial<OfferChatAnswering> = {},
 ): OfferChatAnswering => ({
   side,
@@ -173,6 +176,30 @@ describe('OfferChatCard — the host reading the venue', () => {
   });
 });
 
+describe('OfferChatCard — once both sides agreed', () => {
+  const accepted = offerMove({ event: 'ACCEPTED', by: 'VENUE', round: 2 });
+  const agreed = offerTerms({
+    status: VenueOfferStatus.Accepted,
+    awaiting: null,
+    agreement: agreementView(),
+  });
+
+  it("shows the agreement, the reader's own side, on the booking's newest line", () => {
+    mount(accepted, answeringAs('HOST', agreed));
+    expect(screen.getByTestId('chat-venue-agreement')).toBeOnTheScreen();
+    expect(screen.getByText('Terms agreed')).toBeOnTheScreen();
+    expect(screen.getByText('Agreement AGR-000042')).toBeOnTheScreen();
+  });
+
+  it("keeps older lines, and another booking's line, as records without it", () => {
+    const older = mount(accepted, answeringAs('HOST', agreed), false);
+    expect(screen.queryByTestId('chat-venue-agreement')).toBeNull();
+    older.unmount();
+    mount(offerMove({ ...accepted, slot_id: 'slot-0' }), answeringAs('HOST', agreed));
+    expect(screen.queryByTestId('chat-venue-agreement')).toBeNull();
+  });
+});
+
 describe('OfferChatCard — every line has its foot, its photos and its menu', () => {
   it("shows the line's foot, the photos attached to the move, and opens the line's menu on a long press", () => {
     const onLongPress = jest.fn();
@@ -274,5 +301,31 @@ describe('OfferChatCard — revising the reader’s own unseen counter', () => {
     expect(screen.getByText('The other side has already seen this counter')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('offer-withdraw-cancel'));
     expect(revise.clearError).toHaveBeenCalled();
+  });
+
+  it('withdraws for the round read when the confirmation opened, even if the live round moved since', async () => {
+    const revise = reviseAnswersApi();
+    const actions = (round: number) => (
+      <OfferReviseActions
+        podId="pod-1"
+        live={counteredOffer({ round })}
+        move={ownCounter}
+        side="VENUE"
+        revise={revise}
+      />
+    );
+    const view = renderWithProviders(actions(2));
+    fireEvent.press(screen.getByTestId('offer-revise-withdraw'));
+    view.rerender(actions(3));
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('offer-withdraw-confirm-btn'));
+    });
+    expect(revise.withdraw).toHaveBeenCalledWith(2);
+    // Opened again, it reads the round now live.
+    fireEvent.press(screen.getByTestId('offer-revise-withdraw'));
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('offer-withdraw-confirm-btn'));
+    });
+    expect(revise.withdraw).toHaveBeenLastCalledWith(3);
   });
 });

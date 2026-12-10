@@ -113,6 +113,9 @@ export const toPub = (d: any, clubSlugById?: Map<string, string>) => {
     venue_approval_status: d.venue_approval_status ?? 'NONE',
     // Carried raw for the host-gated `Pod.venue_decline_reason` field resolver.
     venue_decline_reason: d.venue_decline_reason ?? null,
+    min_paid_guests: d.min_paid_guests ?? null,
+    // Carried raw for the reader-gated `Pod.my_venue_agreement` field resolver.
+    venue_agreement: d.venue_agreement ?? null,
     auto_pod_id: d.source_auto_pod_id ? String(d.source_auto_pod_id) : null,
     // Carried raw for the admin-gated `Pod.cancellation_risk` field resolver,
     // which is what decides whether a viewer may read it.

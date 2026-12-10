@@ -7,6 +7,7 @@ jest.mock('../../venueOffer.service', () => ({
     preview: jest.fn().mockResolvedValue('preview'),
     counterPreview: jest.fn().mockResolvedValue('counterPreview'),
     hostCounterPreview: jest.fn().mockResolvedValue('hostCounterPreview'),
+    hostAcceptPreview: jest.fn().mockResolvedValue('hostAcceptPreview'),
     forPod: jest.fn().mockResolvedValue('forPod'),
     counter: jest.fn().mockResolvedValue('counter'),
     hostAccept: jest.fn().mockResolvedValue('hostAccept'),
@@ -46,12 +47,36 @@ describe('venue offer resolvers', () => {
     // Opening offers may be FREE, are priced at the venue's minimum and held to
     // the host's terms: the preview is asked for all three. No host named (an
     // older app build): the venue's own pricing switches, then Finance's.
+    // No pod terms sent (an older build): no payout is worked out; it would be the caller's own.
     expect(venueOfferService.preview).toHaveBeenCalledWith('venue-1', offer, undefined, {
       atVenueMinimum: true,
       allowFree: true,
       hostTerms: true,
       hostUserId: null,
+      podTerms: null,
+      payoutHostId: 'user-1',
     });
+  });
+
+  it("works out the payout for the pod's host from Create Pod's ticket price and minimum paid guests", async () => {
+    const offer = { start_at: 's', end_at: 'e', pax: 20, model: 'PER_GUEST', rate: 500 };
+    const pod_terms = { ticket_price: 700, min_paid_guests: 8 };
+    await query('venueOfferQuote')({}, { venue_id: 'venue-1', offer, pod_terms }, ctx);
+    expect(venueOfferService.preview).toHaveBeenLastCalledWith(
+      'venue-1',
+      offer,
+      undefined,
+      expect.objectContaining({ podTerms: { ...pod_terms, pod_type: 'PAID' }, payoutHostId: 'user-1' })
+    );
+    // Staff pricing a host's pod: the payout is that host's. A free ask makes a free pod.
+    const staff = makeContext({ id: 'staff-1', roles: ['SUPER_ADMIN'] });
+    await query('venueOfferQuote')({}, { venue_id: 'venue-1', offer: { ...offer, model: 'FREE' }, host_user_id: 'host-2', pod_terms }, staff);
+    expect(venueOfferService.preview).toHaveBeenLastCalledWith(
+      'venue-1',
+      { ...offer, model: 'FREE' },
+      undefined,
+      expect.objectContaining({ podTerms: { ...pod_terms, pod_type: 'FREE' }, payoutHostId: 'host-2' })
+    );
   });
 
   describe("pricing Create Pod's offer with a host's switches (host_user_id)", () => {
@@ -91,16 +116,34 @@ describe('venue offer resolvers', () => {
 
   it('price a host’s counter-back for its pod', async () => {
     await expect(query('hostCounterQuote')({}, { pod_id: 'pod-1', terms }, ctx)).resolves.toBe('hostCounterPreview');
-    expect(venueOfferService.hostCounterPreview).toHaveBeenCalledWith('user-1', 'pod-1', terms);
+    expect(venueOfferService.hostCounterPreview).toHaveBeenCalledWith('user-1', 'pod-1', terms, undefined);
+    const pod_terms = { ticket_price: 650 };
+    await query('hostCounterQuote')({}, { pod_id: 'pod-1', terms, pod_terms }, ctx);
+    expect(venueOfferService.hostCounterPreview).toHaveBeenLastCalledWith('user-1', 'pod-1', terms, pod_terms);
+  });
+
+  it('checks whether the host can accept the venue’s counter with their pod terms, for the caller', async () => {
+    const pod_terms = { min_paid_guests: 6 };
+    await expect(query('hostAcceptQuote')({}, { pod_id: 'pod-1', pod_terms }, ctx)).resolves.toBe('hostAcceptPreview');
+    expect(venueOfferService.hostAcceptPreview).toHaveBeenCalledWith('user-1', 'pod-1', pod_terms);
+    expect(() => query('hostAcceptQuote')({}, { pod_id: 'pod-1' }, makeContext(null))).toThrow(
+      expect.objectContaining({ extensions: expect.objectContaining({ code: 'UNAUTHENTICATED' }) })
+    );
   });
 
   it('send each move with the round that was read', async () => {
     await mutation('counterVenueOffer')({}, { slot_id: 'slot-1', terms, note: 'Veg only', round: 1 }, ctx);
     expect(venueOfferService.counter).toHaveBeenCalledWith('user-1', 'slot-1', terms, 'Veg only', 1);
     await mutation('counterVenueOfferAsHost')({}, { pod_id: 'pod-1', terms, note: 'Halfway?', round: 2 }, ctx);
-    expect(venueOfferService.hostCounter).toHaveBeenCalledWith('user-1', 'pod-1', terms, 'Halfway?', 2);
+    expect(venueOfferService.hostCounter).toHaveBeenCalledWith('user-1', 'pod-1', terms, 'Halfway?', 2, undefined);
     await mutation('acceptVenueCounterOffer')({}, { pod_id: 'pod-1', round: 3 }, ctx);
-    expect(venueOfferService.hostAccept).toHaveBeenCalledWith('user-1', 'pod-1', 3);
+    expect(venueOfferService.hostAccept).toHaveBeenCalledWith('user-1', 'pod-1', 3, undefined);
+    // The host's pod terms ride along with the move.
+    const pod_terms = { ticket_price: 900, min_paid_guests: 10 };
+    await mutation('counterVenueOfferAsHost')({}, { pod_id: 'pod-1', terms, note: null, round: 4, pod_terms }, ctx);
+    expect(venueOfferService.hostCounter).toHaveBeenLastCalledWith('user-1', 'pod-1', terms, null, 4, pod_terms);
+    await mutation('acceptVenueCounterOffer')({}, { pod_id: 'pod-1', round: 5, pod_terms }, ctx);
+    expect(venueOfferService.hostAccept).toHaveBeenLastCalledWith('user-1', 'pod-1', 5, pod_terms);
     await mutation('rejectVenueCounterOffer')({}, { pod_id: 'pod-1', reason: 'No', round: 3 }, ctx);
     expect(venueOfferService.hostReject).toHaveBeenCalledWith('user-1', 'pod-1', 'No', 3);
   });

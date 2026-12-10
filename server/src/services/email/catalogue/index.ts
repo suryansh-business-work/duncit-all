@@ -16,6 +16,7 @@ import { AUTOMATION_EMAILS } from './catalogue.automation';
 import { APP_BUILD_EMAILS } from './catalogue.appBuilds';
 import { LIFECYCLE_EMAILS } from './catalogue.lifecycle';
 import { VENUE_OFFER_EMAILS } from './catalogue.offers';
+import { VENUE_AGREEMENT_EMAILS } from './catalogue.agreements';
 import { HOST_PERFORMANCE_EMAILS } from './catalogue.hostPerformance';
 import { TARGETS_EMAILS } from './catalogue.targets';
 import { HR_EMAILS } from './catalogue.hr';
@@ -46,6 +47,7 @@ export const EMAIL_CATALOGUE: readonly EmailDef[] = [
   ...HOST_EMAILS,
   ...VENUE_EMAILS,
   ...VENUE_OFFER_EMAILS,
+  ...VENUE_AGREEMENT_EMAILS,
   ...ECOMM_EMAILS,
   ...CLUB_ADMIN_EMAILS,
   ...HOST_PERFORMANCE_EMAILS,

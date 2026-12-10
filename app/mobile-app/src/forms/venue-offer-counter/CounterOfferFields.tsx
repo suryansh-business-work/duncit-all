@@ -8,11 +8,11 @@ import { SelectChip } from '@/components/venue-availability/SelectChip';
 import type { OfferSide } from '@/components/venue-offer/offer-format';
 import { useTranslation } from '@/hooks/useTranslation';
 import { CounterImagesField } from './CounterImagesField';
-import { asksMinGuests, type CounterOfferValues } from './counter-offer.types';
+import { asksMinGuests, type CounterFormValues } from './counter-offer.types';
 
 interface Props {
-  control: Control<CounterOfferValues>;
-  setValue: UseFormSetValue<CounterOfferValues>;
+  control: Control<CounterFormValues>;
+  setValue: UseFormSetValue<CounterFormValues>;
   /** The option picked so far — a per-guest price also names the fewest guests. */
   model: string;
   /** Who counters: the note goes to the other side. */

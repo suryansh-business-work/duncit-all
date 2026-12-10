@@ -9,6 +9,7 @@ import {
   type CreatePodFormValues,
   type CreatePodVenue,
 } from '@/components/create-pod/create-pod.types';
+import { useOfferPayout } from '@/hooks/useOfferPayout';
 import { useOfferQuote } from '@/hooks/useOfferQuote';
 import { useVenueSlots } from '@/hooks/useVenueSlots';
 import { useMeStore, type MeData } from '@/stores/me.store';
@@ -16,6 +17,8 @@ import { appFormatter } from '@/utils/app-formatter';
 
 jest.mock('@/hooks/useOfferQuote', () => ({ useOfferQuote: jest.fn() }));
 jest.mock('@/hooks/useVenueSlots', () => ({ useVenueSlots: jest.fn() }));
+jest.mock('@/hooks/useOfferPayout', () => ({ useOfferPayout: jest.fn() }));
+const mockPayout = useOfferPayout as jest.Mock;
 const mockQuote = useOfferQuote as jest.Mock;
 const mockSlots = useVenueSlots as jest.Mock;
 
@@ -65,16 +68,19 @@ const offerValues: Partial<CreatePodFormValues> = {
 
 const idle = { quote: null, quoteMin: null, message: null, loading: false, error: null };
 
-function useHarness(values: Partial<CreatePodFormValues>) {
+function useHarness(values: Partial<CreatePodFormValues>, venues: CreatePodVenue[] = [venue]) {
   const form = useForm<CreatePodFormValues>({
     defaultValues: { ...blankCreatePodForm, ...values },
   });
-  return useVenueCost(form, [venue]);
+  return useVenueCost(form, venues);
 }
+
+const payoutState = { result: null, error: null, isLoading: true };
 
 beforeEach(() => {
   mockQuote.mockReset().mockReturnValue(idle);
   mockSlots.mockReset().mockReturnValue({ slots: [], isLoading: false });
+  mockPayout.mockReset().mockReturnValue(payoutState);
   useMeStore.setState({ data: undefined });
 });
 
@@ -200,6 +206,57 @@ describe('useVenueCost', () => {
     const virtual = renderHook(() => useHarness({ ...offerValues, pod_mode: 'VIRTUAL' }));
     expect(virtual.result.current.offerMinGuests).toBe(0);
     expect(mockQuote).toHaveBeenLastCalledWith('', null, null);
+  });
+
+  it("asks the host's own payout with the ticket price and the minimum paid guests typed", () => {
+    useMeStore.setState({ data: { me: { user_id: 'host-1' } as unknown as MeData['me'] } });
+    const paid = { ...offerValues, pod_amount_text: '500', min_paid_guests_text: ' 8 ' };
+    const { result } = renderHook(() => useHarness(paid));
+    expect(mockPayout).toHaveBeenLastCalledWith(
+      {
+        venue_id: 'v1',
+        offer: venueOfferPriceOf({ ...blankCreatePodForm, ...paid }),
+        host_user_id: 'host-1',
+        pod_terms: { ticket_price: 500, min_paid_guests: 8 },
+      },
+      expect.any(String),
+    );
+    expect(result.current.venueQuote).toEqual(expect.objectContaining({ payout: payoutState }));
+  });
+
+  it('asks it with the ticket price alone while no minimum is typed', () => {
+    renderHook(() => useHarness({ ...offerValues, pod_amount_text: '500' }));
+    const [vars] = mockPayout.mock.calls.at(-1) ?? [];
+    expect(vars.pod_terms).toEqual({ ticket_price: 500 });
+  });
+
+  it.each<[string, Partial<CreatePodFormValues>]>([
+    ['no ticket price yet', {}],
+    ['a minimum out of range', { pod_amount_text: '500', min_paid_guests_text: '20' }],
+    ['a free pod', { pod_amount_text: '500', pod_type: 'FREE' }],
+    ['a free venue', { pod_amount_text: '500', venue_offer_model: 'FREE', venue_offer_rate: '' }],
+    ['an incomplete offer', { pod_amount_text: '500', venue_offer_rate: '' }],
+    ['a Pod Request', { pod_amount_text: '500', partner_request_id: 'r1' }],
+  ])('asks no payout for %s', (_name, over) => {
+    renderHook(() => useHarness({ ...offerValues, ...over }));
+    expect(mockPayout).toHaveBeenLastCalledWith(null, expect.any(String));
+  });
+
+  it("still asks it for a venue missing from the list, which it cannot read as the host's own", () => {
+    useMeStore.setState({ data: { me: { user_id: 'host-1' } as unknown as MeData['me'] } });
+    renderHook(() => useHarness({ ...offerValues, pod_amount_text: '500', venue_id: 'gone' }));
+    const [vars] = mockPayout.mock.calls.at(-1) ?? [];
+    expect(vars).toEqual(expect.objectContaining({ venue_id: 'gone', host_user_id: 'host-1' }));
+  });
+
+  it("asks no payout at the host's own venue — there is no other side to agree with", () => {
+    useMeStore.setState({ data: { me: { user_id: 'host-1' } as unknown as MeData['me'] } });
+    renderHook(() =>
+      useHarness({ ...offerValues, pod_amount_text: '500' }, [
+        { ...venue, owner_user_id: 'host-1' },
+      ]),
+    );
+    expect(mockPayout).toHaveBeenLastCalledWith(null, expect.any(String));
   });
 
   it("prices the offer with the signed-in host's own pricing switches", () => {

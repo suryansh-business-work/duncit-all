@@ -112,6 +112,17 @@ exports:
   - 'usePodVenueOffer'
   - 'useChatVenueOffer'
   - 'POD_VENUE_OFFER_TERMS'
+  - 'HOST_ACCEPT_QUOTE'
+  - 'PodTermsFields'
+  - 'podTermsFields'
+  - 'makePodTermsSchema'
+  - 'podTermsDefaults'
+  - 'minPaidGuestsOk'
+  - 'podTermsInputOf'
+  - 'podTermsSourceOf'
+  - 'POD_TICKET_PRICE_MAX'
+  - 'OfferPayoutView'
+  - 'VenueAgreementCard'
   - 'OfferChatCard'
   - 'isOfferChatLine'
   - 'VenueOfferPinnedBar'
@@ -767,6 +778,46 @@ leaves it out and shows no button.
   venueId={venueId}
   chat={{ label: t('mweb.venueChat.chatWithHost'), onOpen: (podId) => navigate(venueChatPath(podId)) }}
 />
+```
+
+### Pod terms, the private payout and the agreed terms
+
+Beside a move the host may change their pod's **ticket price** and **minimum paid guests** — the
+fewest PAID guests it runs with (their own seat never counts: 1 … spots − 1). Below it at the
+booking cutoff the pod is cancelled with a full refund to every guest and the venue's time is
+freed. `PodTermsFields` draws the two (the minimum with its ⓘ, `availability.agreement.minPaidGuestsInfo`);
+`podTermsFields(t, source)` is the Zod rule to `.extend()` a form with — a null source (the venue,
+a free pod) asks neither; once the pod has a minimum it cannot be emptied, because the server keeps
+it (both optional = unchanged). `podTermsSourceOf(offer)` reads a paid pod's terms off its offer
+(`ticket_price`, `min_paid_guests`, `pax` — `OFFER_TERMS_FIELDS` selects them), and
+`podTermsInputOf(source, values)` is the `pod_terms` to send: only what changed, or null.
+`minPaidGuestsOk(text, spots)` is the rule for a NEW pod's minimum (mWeb Create Pod): empty for
+none, or a whole number from 1 to spots − 1.
+
+- **Counter back** — `CounterOfferDialog` asks them on a host's counter (not an edit, not the
+  venue), prices with `hostCounterQuote(pod_id, terms, pod_terms)` and sends `pod_terms` with
+  `counterVenueOfferAsHost`. Pod terms that are not valid yet ask no price.
+- **Accept** — `HostOfferActions` passes them to `AnswerOfferDialog`, which asks
+  `hostAcceptQuote(pod_id, pod_terms)` (`HOST_ACCEPT_QUOTE`, debounced) and shows the host's payout
+  or the server's refusal (e.g. `HOST_PAYOUT_NOT_POSITIVE`) before they press; a refused accept is
+  not offered. `acceptVenueCounterOffer` carries `pod_terms` only when something changed.
+
+Every counter preview — the host's and the venue's — shows `OfferPayoutView`: the reader's OWN
+payout only (`VenueOfferPayout`; the server never returns the other side's), "₹916 min / ₹2,136
+max", the least at the go-ahead point and the most with every seat sold, the go-ahead line for a
+host, and the capacity ("11 paid guests + you").
+
+Once both sides agreed, `VenueBookingOffer.agreement` and `Pod.my_venue_agreement` carry the
+reader's side of the contract (`VENUE_AGREEMENT_FIELDS`). `VenueAgreementCard` draws it: ✓ Host
+agreed ✓ Venue agreed, the venue cost, the ticket, the paid guests, the cutoff and the go-ahead rule,
+the private payout, where it stands (`agreementStateKey`) and **View contract (PDF)** — the signed
+`pdf_url` in a new tab (`rel="noopener noreferrer"`). `OfferChatCard` puts it under the accept
+that closed the bargain; mWeb's pending card and pod page, and the Partners request page, show it
+too. The PDF, email and WhatsApp are the server's.
+
+```tsx
+{offer.agreement && <VenueAgreementCard agreement={offer.agreement} />}
+<OfferPayoutView payout={quote.payout} minPaidGuests={pod.min_paid_guests} />
 ```
 
 ## Venue offer pricing switches

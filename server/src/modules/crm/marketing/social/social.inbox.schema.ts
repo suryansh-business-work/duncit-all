@@ -471,6 +471,33 @@ export const socialInboxTypeDefs = gql`
     failed: Int!
   }
 
+  enum SocialMentionKind {
+    "In the caption of their own post."
+    CAPTION
+    "In a comment."
+    COMMENT
+  }
+
+  "Someone @mentioned one of our accounts (Instagram's mentions webhook)."
+  type SocialMention {
+    id: ID!
+    account_id: ID!
+    account_name: String!
+    platform: SocialPlatform!
+    kind: SocialMentionKind!
+    "Who mentioned us; empty when it could not be read."
+    username: String!
+    "Their caption or comment; empty when it could not be read."
+    text: String!
+    "Their post on the network; empty when it could not be read."
+    permalink: String!
+    "IMAGE, VIDEO or CAROUSEL_ALBUM; empty when it could not be read."
+    media_type: String!
+    mentioned_at: String!
+    "Why what they wrote could not be read; empty when it was."
+    read_error: String!
+  }
+
   "One signed delivery from Meta's webhook, kept for 14 days."
   type SocialWebhookDelivery {
     id: ID!
@@ -592,6 +619,8 @@ export const socialInboxTypeDefs = gql`
     socialSettings: SocialSettings!
     "The URL Meta delivers webhooks to, for the app's Webhooks setup."
     socialWebhookUrl: String!
+    "Who @mentioned our accounts, newest first: of one account, or all when account_id is left out (50 by default, at most 200)."
+    socialMentions(account_id: ID, limit: Int): [SocialMention!]!
     "The latest Meta webhook deliveries, newest first (at most 50)."
     socialWebhookDeliveries(limit: Int): [SocialWebhookDelivery!]!
     "Every Meta app's webhook registration at Meta, beside the URL and fields we expect."

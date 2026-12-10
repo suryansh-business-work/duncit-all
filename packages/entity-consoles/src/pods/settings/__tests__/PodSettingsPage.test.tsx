@@ -43,6 +43,7 @@ const POD_SETTINGS = gql`
       host_change_request_health_penalty
       club_admin_change_request_health_penalty
       venue_offer_max_counters
+      pod_booking_cutoff_hours
       pod_min_advance_days
       host_inactivity_days
       host_monthly_pod_target
@@ -87,6 +88,7 @@ const UPDATE_POD_SETTINGS = gql`
       host_change_request_health_penalty
       club_admin_change_request_health_penalty
       venue_offer_max_counters
+      pod_booking_cutoff_hours
       pod_min_advance_days
       host_inactivity_days
       host_monthly_pod_target
@@ -131,6 +133,7 @@ const SAVED: SavedPodSettings = {
   host_change_request_health_penalty: 5,
   club_admin_change_request_health_penalty: 5,
   venue_offer_max_counters: 6,
+  pod_booking_cutoff_hours: 24,
   pod_min_advance_days: 2,
   host_inactivity_days: 14,
   host_monthly_pod_target: 8,

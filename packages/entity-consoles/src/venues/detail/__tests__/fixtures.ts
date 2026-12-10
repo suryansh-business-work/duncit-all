@@ -155,7 +155,7 @@ export const makeVenue = (over: Partial<AdminVenueDetail> = {}): AdminVenueDetai
 export const venuePayload = (venue: AdminVenueDetail) => {
   const { settings } = venue;
   // The server always answers every field: a partial read would be asked again on the next cache write.
-  const offers = { min_guests: 0, response_hours: 0, min_spend: 0, free_booking: false, ...settings.offers };
+  const offers = { min_guests: 0, response_hours: 0, min_spend: 0, free_booking: false, auto_accept: false, ...settings.offers };
   return {
     ...venue,
     __typename: 'Venue',

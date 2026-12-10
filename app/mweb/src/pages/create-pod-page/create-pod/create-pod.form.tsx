@@ -10,6 +10,7 @@ import {
   type OfferFloorOf,
   type OfferShortfallOf,
 } from './create-pod.refine';
+import { refineMinPaidGuests } from './create-pod.min-paid-guests';
 import { refineSmartIncentive } from './create-pod.smart-incentive';
 
 export { hasImageLine, buildCreatePodInput, buildModerationInput, MODERATION_FIELD_MAP } from './create-pod.payload';
@@ -93,6 +94,8 @@ export function makeCreatePodSchema(
       // pod or a held slot asks the venue nothing).
       venue_offer_offerings: z.string(),
       venue_offer_note: z.string(),
+      // Shape only — checked in refineMinPaidGuests (a paid pod's priced offer).
+      min_paid_guests: z.string(),
       no_of_spots: z
         .number({ error: t('mweb.createPod.validation.spotsNumber') })
         .min(0)
@@ -139,6 +142,7 @@ export function makeCreatePodSchema(
     })
     .superRefine((values, ctx) => {
       refineVenueOrMeeting(values, ctx, t, { floor: offerFloor, shortfall: offerShortfall });
+      refineMinPaidGuests(values, ctx, t);
       refineFreeJustification(values, ctx, t);
       refinePodWindow(values, ctx, t, minAdvance);
       refinePublish(values, ctx, t);

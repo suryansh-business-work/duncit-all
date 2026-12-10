@@ -1,19 +1,16 @@
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { Text, YStack } from 'tamagui';
 import {
   makeVenueOfferRejectSchema,
   venueOfferRejectDefaults,
   type VenueOfferRejectValues,
 } from '@duncit/forms/schemas';
 
-import { DuncitDialog } from '@/components/DuncitDialog';
-import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
-import { fireAndForget } from '@/utils/fire-and-forget';
 import { formResolver } from '@/utils/form-resolver';
 import type { AnswerChoice, AnswerCopy } from './answer-copy';
+import { AnswerSheetFrame } from './AnswerSheetFrame';
 
 interface Props {
   /** The answer being confirmed. Mounted per answer, so every one starts blank. */
@@ -56,47 +53,25 @@ export function OfferAnswerSheet({
   const submit = handleSubmit((values) => onConfirm(accept ? '' : values.reason.trim()));
 
   return (
-    <DuncitDialog
-      open
-      onClose={onClose}
+    <AnswerSheetFrame
       testID="offer-answer-sheet"
-      title={copy.title}
-      closeLabel={t('availability.offers.cancel')}
-      variant="center"
-      dismissOnBackdrop={!busy}
-      showCloseButton={false}
-      footer={
-        <ConfirmFooter
-          cancelLabel={t('availability.offers.cancel')}
-          confirmLabel={accept ? t('availability.offers.accept') : t('availability.offers.reject')}
-          busy={busy}
-          destructive={!accept}
-          cancelTestID="offer-answer-cancel"
-          confirmTestID="offer-answer-confirm"
-          onCancel={onClose}
-          onConfirm={() => fireAndForget(submit())}
-        />
-      }
+      copy={copy}
+      confirmLabel={accept ? t('availability.offers.accept') : t('availability.offers.reject')}
+      destructive={!accept}
+      busy={busy}
+      error={error}
+      onClose={onClose}
+      onSubmit={submit}
     >
-      <YStack gap={12}>
-        {error ? (
-          <Text testID="offer-answer-error" role="alert" fontSize={13} color="$danger">
-            {error}
-          </Text>
-        ) : null}
-        <Text fontSize={14} color="$muted">
-          {copy.message}
-        </Text>
-        {accept ? null : (
-          <FormTextField
-            control={control}
-            name="reason"
-            label={copy.reasonLabel}
-            multiline
-            numberOfLines={3}
-          />
-        )}
-      </YStack>
-    </DuncitDialog>
+      {accept ? null : (
+        <FormTextField
+          control={control}
+          name="reason"
+          label={copy.reasonLabel}
+          multiline
+          numberOfLines={3}
+        />
+      )}
+    </AnswerSheetFrame>
   );
 }

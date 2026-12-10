@@ -16,6 +16,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { ToggleRow } from '@/components/ToggleRow';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '@/utils/form-resolver';
+import { AutoAcceptToggle } from './AutoAcceptToggle';
 import { MinBusinessRows } from './MinBusinessRows';
 
 export interface BookingOffersFormProps {
@@ -35,7 +36,9 @@ export interface BookingOffersFormProps {
  * the least it takes on each basis (at least one amount) and the minimum spend
  * one booking's offer must reach — Create Pod refuses an offer below either —
  * and whether the venue is open to free bookings for initiatives (only then may
- * a host offer it Free: ₹0, no commission or earnings, and a free pod).
+ * a host offer it Free: ₹0, no commission or earnings, and a free pod), and
+ * the highlighted Auto-accept switch (an offer that meets the minimums is booked
+ * at once; a warning comes first).
  * 0 leaves a number to Duncit's default; each hint says what is in effect now. The
  * Tamagui twin of mWeb's and the Partners console's Booking offers card — the
  * same rules and the same `venueSettings.offers.*` copy (rule 27).
@@ -118,6 +121,7 @@ export function BookingOffersForm({
           />
         )}
       />
+      <AutoAcceptToggle control={control} disabled={saving} />
       {error ? (
         <Text testID="venue-offer-settings-error" role="alert" fontSize={13} color="$danger">
           {error}

@@ -160,6 +160,12 @@ export const venueOfferTypeDefs = /* GraphQL */ `
     free_pod: Boolean!
     "Why a FREE offer is free; null on a priced offer."
     free_justification: FreeJustification
+    "The pod's ticket price, which the host may still change while the offer is open."
+    ticket_price: Int
+    "The fewest paid guests the pod runs with (the host's seat never counts); null when the host set none."
+    min_paid_guests: Int
+    "Once both sides agreed: the agreement as the CALLER's side reads it (only their payout). Null before, and for anyone but the pod's hosts and the venue's owner."
+    agreement: VenueAgreementView
   }
 
   "A live price for an offer or a counter, at the most and the fewest guests. ok = false: why it cannot be sent (message)."
@@ -170,6 +176,69 @@ export const venueOfferTypeDefs = /* GraphQL */ `
     reason: String
     quote: VenuePriceBreakdown
     quote_min: VenuePriceBreakdown
+    "The caller's OWN net payout on these terms, at the pod's minimum paid guests and with every seat sold. Null when there is nothing to pay out (a free booking, or no ticket price yet). The other side's payout is never returned."
+    payout: VenueOfferPayout
+  }
+
+  "One end of a payout: how many paid guests (the host's seat never counts) and the take-home in rupees, after GST, fees and commission."
+  type VenueOfferPayoutPoint {
+    paid_guests: Int!
+    amount: Float!
+  }
+
+  "One side's own net payout on a booking: when the pod just goes ahead, and when every seat sells."
+  type VenueOfferPayout {
+    side: VenueOfferParty!
+    min: VenueOfferPayoutPoint!
+    max: VenueOfferPayoutPoint!
+  }
+
+  "What the host may change about the pod beside a move in the venue chat, while the pod is not yet live. Either left out = unchanged."
+  input VenueOfferPodTermsInput {
+    "The ticket price in whole rupees (1-1999). Not for a free pod."
+    ticket_price: Int
+    "The fewest paid guests the pod runs with (1 up to the spots less the host's own). Checked at the booking cutoff: fewer, and the pod is cancelled with a full refund to every guest."
+    min_paid_guests: Int
+  }
+
+  "Whether the host can accept the venue's counter, and what it pays them."
+  type VenueOfferAcceptQuote {
+    ok: Boolean!
+    message: String
+    "Why it cannot be accepted, when the server names it: HOST_PAYOUT_NOT_POSITIVE, VENUE_NOT_COVERED, NO_EARNINGS, …"
+    reason: String
+    payout: VenueOfferPayout
+  }
+
+  "A booking's agreement (the contract both sides were sent), as ONE side reads it: only that side's payout."
+  type VenueAgreementView {
+    agreement_no: String!
+    agreed_at: String!
+    "The reader's side: HOST or VENUE."
+    side: VenueOfferParty!
+    "The venue's auto-accept took it; nobody pressed accept."
+    auto_accepted: Boolean!
+    model: String!
+    rate: Float!
+    "The fewest people the venue is paid for (0 = whoever comes)."
+    venue_min_guests: Int!
+    "What the booking costs the pod with every seat sold."
+    venue_total: Float!
+    ticket_price: Float!
+    "The host's minimum paid guests; null when the pod has no go-ahead check."
+    min_paid_guests: Int
+    "The paid guests the MIN payout is worked out at."
+    confirm_at_paid_guests: Int!
+    max_paid_guests: Int!
+    "When paid guests are counted against min_paid_guests (ISO); null without one."
+    booking_cutoff_at: String
+    "The reader's own take-home when the pod goes ahead, and with every seat sold."
+    payout_min: Float!
+    payout_max: Float!
+    "CONFIRMED or CANCELLED once the cutoff is checked; null before."
+    outcome: String
+    "The reader's copy as a PDF, behind a signed link that lasts seven days."
+    pdf_url: String!
   }
 
   extend type VenueSlotRequest {
@@ -231,11 +300,15 @@ export const venueOfferTypeDefs = /* GraphQL */ `
       offer: VenueOfferInput!
       "The pod's lead host, whose venue-offer pricing switches (GST and Duncit commission inclusive or on top) win over the venue's. The caller themself, or any host for pod staff and club admins. Omitted = the venue's own switches, then Finance's default."
       host_user_id: ID
+      "Create Pod's ticket price and minimum paid guests: with them the result also carries the host's payout."
+      pod_terms: VenueOfferPodTermsInput
     ): VenueOfferQuoteResult!
     "Venue owner: a counter to a pending offer, priced for that booking's own window before it is sent."
     venueCounterQuote(slot_id: ID!, terms: VenueOfferTermsInput!): VenueOfferQuoteResult!
     "Pod host: a counter-back to the venue's counter, priced before it is sent."
-    hostCounterQuote(pod_id: ID!, terms: VenueOfferTermsInput!): VenueOfferQuoteResult!
+    hostCounterQuote(pod_id: ID!, terms: VenueOfferTermsInput!, pod_terms: VenueOfferPodTermsInput): VenueOfferQuoteResult!
+    "Pod host: whether the venue's counter can be accepted with this ticket price and minimum, and what it pays them."
+    hostAcceptQuote(pod_id: ID!, pod_terms: VenueOfferPodTermsInput): VenueOfferAcceptQuote!
     "Either side: an edit of its own latest counter, priced before it is saved."
     editCounterQuote(pod_id: ID!, terms: VenueOfferTermsInput!): VenueOfferQuoteResult!
     "Open hours, closed days and busy windows between two dates (YYYY-MM-DD, at most 62 days)."
@@ -248,11 +321,18 @@ export const venueOfferTypeDefs = /* GraphQL */ `
     "Venue owner answers a host's offer with its own terms (accept / reject: approveVenueSlotRequest / declineVenueSlotRequest). round: the round read."
     counterVenueOffer(slot_id: ID!, terms: VenueOfferTermsInput!, note: String, round: Int): VenueBookingOffer!
     "Host accepts the venue's counter: the booking is confirmed and the pod goes live."
-    acceptVenueCounterOffer(pod_id: ID!, round: Int): VenueBookingOffer!
+    acceptVenueCounterOffer(pod_id: ID!, round: Int, pod_terms: VenueOfferPodTermsInput): VenueBookingOffer!
     "Host declines the venue's counter: the hold is released and the pod is venue-declined."
     rejectVenueCounterOffer(pod_id: ID!, reason: String, round: Int): Boolean!
     "Host answers the venue's counter with terms of their own; the venue answers next."
-    counterVenueOfferAsHost(pod_id: ID!, terms: VenueOfferTermsInput!, note: String, round: Int): VenueBookingOffer!
+    counterVenueOfferAsHost(
+      pod_id: ID!
+      terms: VenueOfferTermsInput!
+      note: String
+      round: Int
+      "The ticket price and minimum paid guests the host sends their terms with."
+      pod_terms: VenueOfferPodTermsInput
+    ): VenueBookingOffer!
     "Either side changes its own latest counter before the other side has seen it in the chat (else OFFER_SEEN). Priced again; the round moves on."
     editVenueOfferCounter(pod_id: ID!, terms: VenueOfferTermsInput!, note: String, round: Int!): VenueBookingOffer!
     "Either side takes back its own latest counter before the other side has seen it: the terms before it are back on the table."

@@ -62,7 +62,8 @@ function actionsFor(offer: OfferTerms | null | undefined, free: boolean) {
  * fresh offer; change or withdraw its counter while the host decides — from its
  * booking requests and from the pod's venue chat. A free booking (a free venue
  * or a free pod) is only accepted or declined, and its accept names no amount.
- * Each opens its own sheet and answers the round it read. mWeb twin:
+ * Each opens its own sheet and answers the round it read when it opened; the
+ * counter shows the venue's own payout (only the venue sees it). mWeb twin:
  * OfferDecisionActions.
  */
 export function VenueOfferActions({
@@ -76,7 +77,13 @@ export function VenueOfferActions({
   const fmt = useDateFormat();
   const [choice, setChoice] = useState<AnswerChoice | null>(null);
   const [countering, setCountering] = useState(false);
-  const round = offer ? offer.round : null;
+  // The round read when a sheet opened: the answer is sent for it, so terms
+  // that moved meanwhile are refused (OFFER_CHANGED) rather than answered unseen.
+  const [round, setRound] = useState<number | null>(null);
+  const opening = (open: () => void) => () => {
+    setRound(offer ? offer.round : null);
+    open();
+  };
   const free = subject.pod_is_free || isFreeArrangement(offer);
   const close = () => {
     answers.clearError();
@@ -112,9 +119,9 @@ export function VenueOfferActions({
         allowance={offer ? offerCounterAllowance(offer, 'VENUE') : null}
         free={!!offer && free}
         busy={answers.busy}
-        onAccept={() => setChoice('accept')}
-        onReject={() => setChoice('reject')}
-        onCounter={() => setCountering(true)}
+        onAccept={opening(() => setChoice('accept'))}
+        onReject={opening(() => setChoice('reject'))}
+        onCounter={opening(() => setCountering(true))}
       />
       {choice ? (
         <OfferAnswerSheet

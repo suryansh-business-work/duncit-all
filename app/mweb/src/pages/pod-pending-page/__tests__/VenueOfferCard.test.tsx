@@ -138,6 +138,34 @@ describe('VenueOfferCard (pod pending)', () => {
     await waitFor(() => expect(seen.length).toBeGreaterThanOrEqual(2));
   });
 
+  it('shows the agreed terms once both sides agreed, with the host’s own payout and the contract', async () => {
+    const agreement = {
+      __typename: 'VenueAgreementView',
+      agreement_no: 'DA-2026-00042',
+      agreed_at: '2026-12-02T06:30:00.000Z',
+      auto_accepted: false,
+      side: 'HOST',
+      model: 'FLAT',
+      rate: 7000,
+      venue_min_guests: 0,
+      venue_total: 7700,
+      ticket_price: 500,
+      min_paid_guests: 8,
+      confirm_at_paid_guests: 8,
+      max_paid_guests: 19,
+      booking_cutoff_at: '2026-12-04T12:30:00.000Z',
+      payout_min: 916,
+      payout_max: 2136,
+      outcome: null,
+      pdf_url: 'https://api.duncit.com/agreements/DA-2026-00042.pdf?sig=abc',
+    };
+    renderCard([offerMock(offer({ ...countered, status: 'ACCEPTED', awaiting: null, ticket_price: 500, min_paid_guests: 8, agreement }))]);
+    const card = within(await screen.findByRole('region', { name: 'Terms agreed' }));
+    expect(card.getByTestId('venue-agreement-state')).toHaveTextContent('Waiting for the booking cutoff');
+    expect(card.getByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
+    expect(card.getByRole('link', { name: 'View contract (PDF)' })).toHaveAttribute('target', '_blank');
+  });
+
   it('quotes no money on a free pod', async () => {
     renderCard([offerMock(offer())], true);
     expect(await screen.findByText(/Free pod: you settle the venue's charges/)).toBeInTheDocument();

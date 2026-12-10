@@ -286,6 +286,18 @@ export {
   type VenueOfferSettings,
 } from './venue-offer-settings';
 
+export {
+  POD_TICKET_PRICE_MAX,
+  makePodTermsShape,
+  minPaidGuestsOk,
+  podTermsDefaults,
+  podTermsInputOf,
+  podTermsValid,
+  ticketPriceOk,
+  type PodTermsSource,
+  type PodTermsValues,
+} from './venue-pod-terms';
+
 export { VENUE_CHAT_TEXT_MAX, makeVenueChatEditSchema, type VenueChatEditValues } from './venue-chat-line';
 
 export {

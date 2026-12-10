@@ -54,7 +54,7 @@ const SECTIONS: Section[] = [
   {
     name: 'VenueOfferCounterSettings',
     Component: VenueOfferCounterSettings,
-    keys: ['venue_offer_max_counters'],
+    keys: ['venue_offer_max_counters', 'pod_booking_cutoff_hours'],
   },
   {
     name: 'PodCreationSettings',
@@ -119,6 +119,8 @@ describe.each(SECTIONS)('$name', ({ Component, keys }) => {
 // number that would never apply.
 describe('VenueOfferCounterSettings / its own bounds', () => {
   const INVALID = 'Enter an even number from 2 to 20 — it is split equally between the host and the venue.';
+  // The group holds two cards, each with its own Save: press the one beside the box.
+  const saveOf = (box: HTMLElement) => within(box.closest('.MuiCard-root') as HTMLElement).getByRole('button', { name: 'Save' });
   const renderCounters = (onSave = vi.fn(async () => undefined)) => {
     render(<VenueOfferCounterSettings settings={{ venue_offer_max_counters: 6 }} loading={false} onSave={onSave} />);
     return { onSave, box: screen.getByRole('spinbutton', { name: 'Counters per booking (host + venue)' }) };
@@ -138,7 +140,7 @@ describe('VenueOfferCounterSettings / its own bounds', () => {
   it.each(['5', '0', '22', '1'])('refuses %s and saves nothing', (value) => {
     const { box, onSave } = renderCounters();
     fireEvent.change(box, { target: { value } });
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(saveOf(box)).toBeDisabled();
     expect(screen.getByText(INVALID)).toBeInTheDocument();
     expect(onSave).not.toHaveBeenCalled();
   });
@@ -147,13 +149,55 @@ describe('VenueOfferCounterSettings / its own bounds', () => {
     const { box, onSave } = renderCounters();
     fireEvent.change(box, { target: { value: '2' } });
     expect(screen.queryByText(INVALID)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    fireEvent.click(saveOf(box));
     await waitFor(() => expect(onSave).toHaveBeenLastCalledWith({ venue_offer_max_counters: 2 }));
 
     fireEvent.change(box, { target: { value: '20' } });
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled());
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(saveOf(box)).toBeEnabled());
+    fireEvent.click(saveOf(box));
     await waitFor(() => expect(onSave).toHaveBeenLastCalledWith({ venue_offer_max_counters: 20 }));
+  });
+});
+
+describe('VenueOfferCounterSettings / booking cutoff', () => {
+  const INVALID = 'Enter a whole number of hours from 1 to 168.';
+  const renderCutoff = (onSave = vi.fn(async () => undefined), hours: number | null = 24) => {
+    render(<VenueOfferCounterSettings settings={{ venue_offer_max_counters: 6, pod_booking_cutoff_hours: hours }} loading={false} onSave={onSave} />);
+    return { onSave, card: screen.getByTestId('pod-settings-booking-cutoff-hours'), box: screen.getByTestId('pod-settings-booking-cutoff-hours-input') };
+  };
+
+  it('says what the cutoff does and states the range on the box', () => {
+    const { card, box } = renderCutoff();
+    expect(within(card).getByText('Booking cutoff')).toBeInTheDocument();
+    expect(within(card).getByText(/every guest gets a full refund/)).toBeInTheDocument();
+    expect(within(card).getByText('From 1 to 168 hours (a week). Default 24.')).toBeInTheDocument();
+    expect(box).toHaveValue(24);
+    expect(box).toHaveAttribute('min', '1');
+    expect(box).toHaveAttribute('max', '168');
+  });
+
+  it.each(['0', '169', '2.5'])('refuses %s and saves nothing', (value) => {
+    const { card, box, onSave } = renderCutoff();
+    fireEvent.change(box, { target: { value } });
+    expect(screen.getByTestId('pod-settings-booking-cutoff-hours-save')).toBeDisabled();
+    expect(within(card).getByText(INVALID)).toBeInTheDocument();
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
+  it('saves the shortest and the longest cutoff it allows, and only that setting', async () => {
+    const { box, onSave } = renderCutoff();
+    fireEvent.change(box, { target: { value: '1' } });
+    fireEvent.click(screen.getByTestId('pod-settings-booking-cutoff-hours-save'));
+    await waitFor(() => expect(onSave).toHaveBeenLastCalledWith({ pod_booking_cutoff_hours: 1 }));
+    fireEvent.change(box, { target: { value: '168' } });
+    await waitFor(() => expect(screen.getByTestId('pod-settings-booking-cutoff-hours-save')).toBeEnabled());
+    fireEvent.click(screen.getByTestId('pod-settings-booking-cutoff-hours-save'));
+    await waitFor(() => expect(onSave).toHaveBeenLastCalledWith({ pod_booking_cutoff_hours: 168 }));
+  });
+
+  it('shows an empty box before the settings arrive', () => {
+    const { box } = renderCutoff(undefined, null);
+    expect(box).not.toHaveValue();
   });
 });
 

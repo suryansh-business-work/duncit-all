@@ -36,12 +36,22 @@ import {
 } from '@modules/venues/venuePricing/venuePricing.service';
 import { checkBookable } from '@modules/venues/venuePricing/venuePricing.availability';
 import { cleanMinGuests, cleanOfferImages, cleanOfferNote, cleanOfferings, openingMinGuests } from './venueOffer.ask';
-import { asRead, assertRound, nextMove, staleOffer } from './venueOffer.cas';
+import { asRead, assertOfferOpen, assertRound, nextMove, staleOffer } from './venueOffer.cas';
 import { postOfferLine } from './venueOffer.chat';
 import { answerDeadline, holdWindow, type PricedOffer } from './venueOffer.hold';
 import { assertCounterLeft } from './venueOffer.limits';
+import {
+  holdHostTerms,
+  loadTermsPod,
+  payoutView,
+  podTermsAfter,
+  previewPayout,
+  savePodTerms,
+  type PayoutView,
+  type PodTermsInput,
+} from './venueOffer.hostTerms';
 import { inAppOfferNote, tellHostsOfCounter, tellVenueOfOffer } from './venueOffer.notify';
-import { assertHostMinGuestsMeetVenue, assertHostPriceMeetsVenue } from './venueOffer.minimums';
+import { assertHostMinGuestsMeetVenue, assertHostPriceMeetsVenue, assertVenueStillAutoAccepts } from './venueOffer.minimums';
 import { frozenCharges, quoteProposal, termsProblem } from './venueOffer.quote';
 import { inclusionOf, type PriceInclusion } from '@modules/venues/venuePricing/venuePricing.split';
 import { currentTerms, offerView } from './venueOffer.view';
@@ -89,6 +99,12 @@ export interface OfferCheckOptions {
    * switches win over the venue's (finance/pricingInclusion).
    */
   hostUserId?: string | null;
+  /**
+   * Create Pod's own money terms: with them the preview also says what the
+   * host (`payoutHostId`) takes home at the pod's minimum and full.
+   */
+  podTerms?: { ticket_price?: number | null; min_paid_guests?: number | null; pod_type?: string | null } | null;
+  payoutHostId?: string | null;
 }
 
 /**
@@ -253,6 +269,7 @@ export function pendingOffer(slot: IVenueSlot, statuses: readonly VenueOffer['st
   if (slot.start_at.getTime() <= Date.now()) {
     throw refuse('BAD_REQUEST', 'This booking has already started and can no longer be answered');
   }
+  assertOfferOpen(offer);
   return Object.assign(slot, { offer });
 }
 
@@ -387,6 +404,29 @@ async function announceVenueCounter(slot: IVenueSlot, terms: VenueOfferProposal)
   await tellHostsOfCounter({ slot, podId: pod.podId, terms, round: slot.offer.round });
 }
 
+/**
+ * A host's offer the venue accepted by itself (auto-accept): the offer and the
+ * venue's acceptance in the chat, and both sides told in the app — the venue
+ * that nobody had to press accept, the host that their pod is live.
+ */
+async function announceAutoAccepted(slot: IVenueSlot) {
+  const pod = await podOf(slot);
+  if (!pod || !slot.offer) return;
+  const terms = currentTerms(slot.offer);
+  const round = slot.offer.round;
+  await postOfferLine({ podId: pod.podId, slot, terms, side: 'HOST', hostId: pod.leadHostId, move: { event: 'OFFER', by: 'HOST', round, expiresAt: null } });
+  const text = await postOfferLine({
+    podId: pod.podId,
+    slot,
+    terms,
+    side: 'VENUE',
+    hostId: pod.leadHostId,
+    move: { event: 'ACCEPTED', by: 'VENUE', round, expiresAt: null },
+  });
+  await inAppOfferNote([slot.owner_user_id], 'Offer accepted automatically', text, pod.podId);
+  await inAppOfferNote(pod.hostIds, 'The venue accepted your offer — your pod is live', text, pod.podId);
+}
+
 /** After a host's offer or counter landed: the line in the chat and the venue told. */
 async function announceHostTerms(slot: IVenueSlot, terms: VenueOfferProposal, event: 'OFFER' | 'COUNTER', hostId?: string | null) {
   const pod = await podOf(slot);
@@ -422,8 +462,16 @@ export const venueOfferService = {
   /** Create Pod's live price: the breakdown at both ends of the guests, or why the offer cannot be sent (never throws for that). */
   async preview(venueId: string, req: VenueOfferRequest, ignore?: string | HoldRef, opts: OfferCheckOptions = {}) {
     try {
-      const { quote, quote_min } = await this.prepare(venueId, req, ignore, opts);
-      return { ok: true, message: null, reason: null, quote: { ...quote, confirmed_at: null }, quote_min: { ...quote_min, confirmed_at: null } };
+      const prepared = await this.prepare(venueId, req, ignore, opts);
+      const { quote, quote_min } = prepared;
+      return {
+        ok: true,
+        message: null,
+        reason: null,
+        quote: { ...quote, confirmed_at: null },
+        quote_min: { ...quote_min, confirmed_at: null },
+        payout: await createPodPayout(venueId, req, prepared, opts),
+      };
     } catch (error) {
       if (error instanceof GraphQLError) return refusalOf(error);
       throw error;
@@ -434,35 +482,44 @@ export const venueOfferService = {
    * Holds the window for the pod, atomically — the same lock-row transaction
    * the venue's calendar has always been guarded by, so two pods can never
    * hold one time. Another partner's venue gets a PENDING offer; the host's
-   * own venue is confirmed at once with the quote frozen. A FREE offer needs
-   * its checked justification; on a free pod (`freePod`) neither side counters.
+   * own venue is confirmed at once with the quote frozen, and so is a venue
+   * that accepts offers meeting its minimums by itself (`autoAccept`, checked
+   * again inside the lock). A FREE offer needs its checked justification; on a
+   * free pod (`freePod`) neither side counters.
    */
   async place(
     podId: string,
     venueId: string,
     req: VenueOfferRequest,
     own: boolean,
-    free: { freePod?: boolean; justification?: FreeJustification | null; hostUserId?: string | null } = {}
+    free: { freePod?: boolean; justification?: FreeJustification | null; hostUserId?: string | null; autoAccept?: boolean } = {}
   ): Promise<IVenueSlot> {
     const request = freeRateFixed(req);
     const allowFree = !!free.justification;
     const hostUserId = free.hostUserId ?? null;
+    const autoAccept = !own && !!free.autoAccept;
+    const agreed = own || autoAccept;
     const slot = await holdWindow({
       venueId,
       req: request,
       holder: { field: 'booked_by_pod_id', id: podId },
-      status: own ? 'BOOKED' : 'PENDING',
-      offerStatus: own ? 'ACCEPTED' : 'SENT',
+      status: agreed ? 'BOOKED' : 'PENDING',
+      offerStatus: agreed ? 'ACCEPTED' : 'SENT',
       proposedBy: 'HOST',
-      agreed: own,
+      agreed,
       freePod: !!free.freePod,
       freeJustification: request.model === FREE_OFFER_MODEL ? (free.justification ?? null) : null,
-      priceInLock: (venue, session) => checkAndPrice(venue, venueId, request, { session, ignore: podId, allowFree, hostUserId }),
+      priceInLock: async (venue, session) => {
+        const priced = await checkAndPrice(venue, venueId, request, { session, ignore: podId, allowFree, hostUserId });
+        if (autoAccept) assertVenueStillAutoAccepts(venue, request, priced.quote_min);
+        return priced;
+      },
     });
     logs.server.info('venueOffer', 'place', {
       pod_id: podId,
       venue_id: venueId,
       own,
+      auto_accept: autoAccept,
       model: request.model,
       free_pod: !!free.freePod,
       total: slot.offer?.quote.total ?? null,
@@ -476,17 +533,47 @@ export const venueOfferService = {
    */
   announcePlaced(slot: IVenueSlot) {
     if (!slot.offer) return;
+    if (slot.offer.status === 'ACCEPTED') {
+      announceAutoAccepted(slot).catch(announceFailed('announceAutoAccepted'));
+      return;
+    }
     announceHostTerms(slot, currentTerms(slot.offer), 'OFFER').catch(announceFailed('announcePlaced'));
   },
 
   /** The venue's counter priced before it is sent — exactly what `counter` would freeze. Never throws for a refusal. */
   async counterPreview(userId: string, slotId: string, terms: VenueOfferMoveTerms) {
-    return previewOf(async () => pricedMove(await venueAnswering(userId, slotId), terms, '', 'VENUE'));
+    const answering = () => venueAnswering(userId, slotId);
+    return previewOf(
+      async () => pricedMove(await answering(), terms, '', 'VENUE'),
+      async (priced) => payoutOn(await answering(), priced, 'VENUE', null)
+    );
   },
 
-  /** A host's counter-back priced before it is sent. Never throws for a refusal. */
-  async hostCounterPreview(userId: string, podId: string, terms: VenueOfferMoveTerms) {
-    return previewOf(async () => pricedMove(await countered(userId, podId), terms, '', 'HOST'));
+  /** A host's counter-back priced before it is sent, with the host's payout on it. Never throws for a refusal. */
+  async hostCounterPreview(userId: string, podId: string, terms: VenueOfferMoveTerms, podTerms?: PodTermsInput | null) {
+    const answering = () => countered(userId, podId);
+    return previewOf(
+      async () => pricedMove(await answering(), terms, '', 'HOST'),
+      async (priced) => payoutOn(await answering(), priced, 'HOST', podTerms)
+    );
+  },
+
+  /**
+   * What accepting the venue's counter pays the host, with the ticket and
+   * minimum they would accept it on — or why it cannot be accepted (the same
+   * rules the accept holds). Never throws for a refusal.
+   */
+  async hostAcceptPreview(userId: string, podId: string, podTerms?: PodTermsInput | null) {
+    try {
+      const slot = await countered(userId, podId);
+      const pod = await loadTermsPod(podId);
+      const terms = currentTerms(slot.offer);
+      const payout = await holdHostTerms(pod, slot, terms, podTermsAfter(pod, podTerms), { minBusiness: false });
+      return { ok: true, message: null, reason: null, payout: payout ? payoutView(payout, 'HOST') : null };
+    } catch (error) {
+      if (error instanceof GraphQLError) return { ...refusalOf(error), payout: null };
+      throw error;
+    }
   },
 
   /** The venue answers the host's terms with its own; the host then accepts, rejects or counters back. */
@@ -519,12 +606,23 @@ export const venueOfferService = {
   },
 
   /** The host answers the venue's counter with terms of their own; the venue answers next. */
-  async hostCounter(userId: string, podId: string, terms: VenueOfferMoveTerms, note?: string | null, round?: number | null) {
+  async hostCounter(
+    userId: string,
+    podId: string,
+    terms: VenueOfferMoveTerms,
+    note?: string | null,
+    round?: number | null,
+    podTerms?: PodTermsInput | null
+  ) {
     const slot = await countered(userId, podId);
     const offer = slot.offer;
     assertRound(offer, round);
     await assertCounterLeft(offer, 'HOST');
     const proposal = await pricedMove(slot, terms, note, 'HOST');
+    // The host's own terms, with the ticket and minimum they send them on, hold like Create Pod's.
+    const pod = await loadTermsPod(podId);
+    const after = podTermsAfter(pod, podTerms);
+    await holdHostTerms(pod, slot, proposal, after, { minBusiness: true });
     const at = new Date();
     const updated = await VenueSlotModel.findOneAndUpdate(
       asRead(slot),
@@ -544,15 +642,21 @@ export const venueOfferService = {
       { new: true }
     );
     if (!updated) throw staleOffer();
+    await savePodTerms(podId, after.set);
     announceHostTerms(updated, proposal, 'COUNTER', String(userId)).catch(announceFailed('announceHostCounter'));
     logs.server.info('venueOffer', 'hostCounter', { pod_id: podId, round: updated.offer?.round, total: proposal.quote.total });
     return viewOf(updated);
   },
 
   /** The host takes the venue's counter: the booking is confirmed at those terms and the pod goes live. */
-  async hostAccept(userId: string, podId: string, round?: number | null) {
+  async hostAccept(userId: string, podId: string, round?: number | null, podTerms?: PodTermsInput | null) {
     const slot = await countered(userId, podId);
     assertRound(slot.offer, round);
+    // Never accepted into a loss: a full pod covers the venue's counter and the host earns at the minimum.
+    const pod = await loadTermsPod(podId);
+    const after = podTermsAfter(pod, podTerms);
+    await holdHostTerms(pod, slot, currentTerms(slot.offer), after, { minBusiness: false });
+    await savePodTerms(podId, after.set);
     await applyApproval(slot, { source: 'HOST', actorUserId: String(userId), note: "Host accepted the venue's counter offer" });
     return viewOf(slot);
   },
@@ -585,6 +689,42 @@ export const venueOfferService = {
   },
 };
 
+/** Create Pod's payout preview for the host: at the pod's minimum and full, on the offer as priced. Null without pod terms or for a free booking. */
+async function createPodPayout(
+  venueId: string,
+  req: VenueOfferRequest,
+  prepared: PricedOffer,
+  opts: OfferCheckOptions
+): Promise<PayoutView | null> {
+  const ticket = Math.max(0, Number(opts.podTerms?.ticket_price) || 0);
+  if (!opts.podTerms || ticket <= 0 || req.model === FREE_OFFER_MODEL || opts.podTerms.pod_type === 'FREE') return null;
+  const { bookingPayout, cleanMinPaidGuests } = await import('./venueOffer.payout');
+  const { discountForNextPod } = await import('@modules/engagement/commissionOffer/commissionOffer.live');
+  const hostUserId = opts.payoutHostId ?? opts.hostUserId ?? null;
+  const payout = await bookingPayout(
+    { model: req.model, rate: Number(req.rate), min_guests: prepared.min_guests, charges: prepared.charges, quote: prepared.quote },
+    {
+      hostUserId,
+      venueId,
+      window: { start: prepared.start, end: prepared.end },
+      pets: !!req.pets,
+      spots: prepared.pax,
+      discount: await discountForNextPod({ hostUserIds: hostUserId ? [hostUserId] : [], venueId }),
+    },
+    { ticket_price: ticket, min_paid_guests: cleanMinPaidGuests(opts.podTerms.min_paid_guests, prepared.pax) ?? 0 }
+  );
+  return payoutView(payout, 'HOST');
+}
+
+/** One side's payout on priced terms, with the host's pod terms laid over the stored ones. */
+async function payoutOn(slot: OfferSlot, terms: VenueOfferProposal, side: VenueOfferParty, podTerms: PodTermsInput | null | undefined) {
+  const podId = slot.booked_by_pod_id ?? slot.decided_pod_id;
+  if (!podId) return null;
+  const pod = await loadTermsPod(String(podId));
+  const payout = await previewPayout(pod, slot, terms, podTermsAfter(pod, podTerms));
+  return payout ? payoutView(payout, side) : null;
+}
+
 /** A booking's offer view, for a mutation that promises one. */
 export function viewOf(slot: IVenueSlot) {
   const view = offerView(slot);
@@ -593,7 +733,7 @@ export function viewOf(slot: IVenueSlot) {
 }
 
 /** A move priced for its preview: the breakdown at both ends, or why it cannot be sent. Never throws for a refusal. */
-export async function previewOf(price: () => Promise<PricedProposal>) {
+export async function previewOf(price: () => Promise<PricedProposal>, payout?: (priced: PricedProposal) => Promise<PayoutView | null>) {
   try {
     const priced = await price();
     return {
@@ -602,6 +742,8 @@ export async function previewOf(price: () => Promise<PricedProposal>) {
       reason: null,
       quote: { ...priced.quote, confirmed_at: null },
       quote_min: { ...priced.quote_min, confirmed_at: null },
+      // The caller's own take-home on these terms, at the pod's minimum and full; the other side's never leaves.
+      payout: payout ? await payout(priced) : null,
     };
   } catch (error) {
     if (error instanceof GraphQLError) return refusalOf(error);
@@ -612,5 +754,5 @@ export async function previewOf(price: () => Promise<PricedProposal>) {
 /** A refused preview: the message, and the reason when the server names one (BELOW_MIN_SPEND, …). */
 function refusalOf(error: GraphQLError) {
   const reason = error.extensions?.reason;
-  return { ok: false, message: error.message, reason: typeof reason === 'string' ? reason : null, quote: null, quote_min: null };
+  return { ok: false, message: error.message, reason: typeof reason === 'string' ? reason : null, quote: null, quote_min: null, payout: null };
 }

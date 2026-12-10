@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { ResultOf } from '@graphql-typed-document-node/core';
 import { logs } from '@duncit/logs';
 import type { VenueOfferTerms } from '@duncit/forms/schemas';
 
-import type { OfferTerms } from '@/components/venue-offer/offer-format';
 import { offerTermsInput } from '@/components/venue-offer/offer-terms-input';
+import type { VenueOfferPodTermsInput } from '@/generated/graphql/graphql';
 import {
   AcceptVenueCounterOfferDocument,
   CounterVenueOfferAsHostDocument,
@@ -15,13 +16,27 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
-export type PodVenueOffer = OfferTerms;
+/** The live offer with the pod's own ticket price and minimum paid guests and, once agreed, the agreement. */
+export type PodVenueOffer = NonNullable<ResultOf<typeof PodVenueOfferDocument>['podVenueOffer']>;
 
-/** The host's three answers to the venue's counter, each sent for the round they read. */
+/** The pod terms an answer carries: only what the host changed (null/absent = the pod's own). */
+type PodTerms = VenueOfferPodTermsInput | null | undefined;
+const podTermsVar = (podTerms: PodTerms) => (podTerms ? { pod_terms: podTerms } : {});
+
+/**
+ * The host's three answers to the venue's counter, each sent for the round
+ * they read; an accept or a counter may carry pod terms the host changed
+ * beside it (ticket price, minimum paid guests).
+ */
 export interface HostOfferAnswers extends OfferAnswerState {
-  accept: (round: number) => Promise<boolean>;
+  accept: (round: number, podTerms?: PodTerms) => Promise<boolean>;
   reject: (reason: string, round: number) => Promise<boolean>;
-  counter: (terms: VenueOfferTerms, note: string, round: number) => Promise<boolean>;
+  counter: (
+    terms: VenueOfferTerms,
+    note: string,
+    round: number,
+    podTerms?: PodTerms,
+  ) => Promise<boolean>;
 }
 
 /**
@@ -60,10 +75,14 @@ export function usePodVenueOffer(podId: string, onAnswered?: () => unknown) {
 
   const host: HostOfferAnswers = {
     ...state,
-    accept: (round) =>
+    accept: (round, podTerms) =>
       run(
         () =>
-          graphqlRequest(AcceptVenueCounterOfferDocument, { pod_id: podId, round }, { auth: true }),
+          graphqlRequest(
+            AcceptVenueCounterOfferDocument,
+            { pod_id: podId, round, ...podTermsVar(podTerms) },
+            { auth: true },
+          ),
         t('availability.offers.hostAnswer.accepted'),
       ),
     reject: (reason, round) =>
@@ -76,12 +95,18 @@ export function usePodVenueOffer(podId: string, onAnswered?: () => unknown) {
           ),
         t('availability.offers.hostAnswer.rejected'),
       ),
-    counter: (terms, note, round) =>
+    counter: (terms, note, round, podTerms) =>
       run(
         () =>
           graphqlRequest(
             CounterVenueOfferAsHostDocument,
-            { pod_id: podId, terms: offerTermsInput(terms), note: note || null, round },
+            {
+              pod_id: podId,
+              terms: offerTermsInput(terms),
+              note: note || null,
+              round,
+              ...podTermsVar(podTerms),
+            },
             { auth: true },
           ),
         t('availability.offers.hostAnswer.countered'),

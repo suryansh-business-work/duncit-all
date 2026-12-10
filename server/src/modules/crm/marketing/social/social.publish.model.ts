@@ -7,6 +7,7 @@ import {
   SOCIAL_POST_TYPES,
   SOCIAL_PUBLISH_STATUSES,
   SOCIAL_TARGET_STATUSES,
+  REEL_TRIALS,
 } from './social.types';
 
 const timestamps = { createdAt: 'created_at', updatedAt: 'updated_at' } as const;
@@ -34,6 +35,19 @@ const captionSchema = new Schema(
   {
     platform: { type: String, enum: SOCIAL_PLATFORMS, required: true },
     text: { type: String, required: true },
+  },
+  { _id: false }
+);
+
+/** Instagram's own settings of a post; only those set are stored (see social.publish.instagram). */
+const instagramSchema = new Schema(
+  {
+    alt_text: { type: String },
+    cover_url: { type: String },
+    thumb_offset_ms: { type: Number },
+    share_to_feed: { type: Boolean },
+    audio_name: { type: String },
+    trial: { type: String, enum: REEL_TRIALS },
   },
   { _id: false }
 );
@@ -88,6 +102,8 @@ const scheduledPostSchema = new Schema(
     captions: { type: [captionSchema], default: undefined },
     /** Posted under the Instagram feed post or reel once it is out; absent when there is none. */
     first_comment: { type: String },
+    /** Picture alt text and reel settings for Instagram; absent when none were set or no Instagram account is picked. */
+    instagram: { type: instagramSchema, default: undefined },
     /** A reviewer must say yes before it goes out; once they have, it stays true as the record of that. */
     needs_approval: { type: Boolean, default: false },
     /** Why the reviewer sent it back; shown to the author on the draft. */

@@ -10,6 +10,8 @@ interface Props {
   /** What the confirm button reads — `confirmLabel` unless it says "…ing". */
   confirmText?: string;
   busy: boolean;
+  /** The confirm cannot be pressed yet (Cancel still can) — say why in the dialog's body. */
+  disabled?: boolean;
   destructive: boolean;
   cancelTestID: string;
   confirmTestID: string;
@@ -30,6 +32,7 @@ export function ConfirmFooter({
   confirmLabel,
   confirmText,
   busy,
+  disabled = false,
   destructive,
   cancelTestID,
   confirmTestID,
@@ -37,6 +40,7 @@ export function ConfirmFooter({
   onConfirm,
 }: Readonly<Props>) {
   const { onPrimary } = useThemeColors();
+  const blocked = busy || disabled;
   return (
     <XStack gap={12}>
       <XStack
@@ -64,10 +68,10 @@ export function ConfirmFooter({
         testID={confirmTestID}
         role="button"
         aria-label={confirmLabel}
-        aria-disabled={busy}
+        aria-disabled={blocked}
         aria-busy={busy}
         tabIndex={0}
-        onPress={busy ? undefined : onConfirm}
+        onPress={blocked ? undefined : onConfirm}
         flex={1}
         height={PILL_HEIGHT}
         gap={8}
@@ -75,7 +79,7 @@ export function ConfirmFooter({
         justifyContent="center"
         borderRadius={999}
         backgroundColor={destructive ? '$danger' : '$primary'}
-        opacity={busy ? 0.7 : 1}
+        opacity={blocked ? 0.7 : 1}
         pressStyle={PRESS_STYLE.solid}
       >
         {busy ? <Spinner size="small" color={onPrimary} /> : null}

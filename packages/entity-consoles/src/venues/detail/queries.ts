@@ -153,6 +153,7 @@ export const VENUE_DETAIL = gql`
           }
           min_spend
           free_booking
+          auto_accept
         }
       }
       documents {
@@ -272,6 +273,8 @@ export interface VenueOfferSettings {
   min_spend?: number | null;
   /** Open to free bookings for initiatives; absent on an older record (off). */
   free_booking?: boolean | null;
+  /** Accepts at once a host offer that meets the minimums; absent on an older record (off). */
+  auto_accept?: boolean | null;
 }
 
 export interface VenueDocument {

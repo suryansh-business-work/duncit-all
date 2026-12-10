@@ -13,6 +13,7 @@ import PostsTab from './posts/PostsTab';
 import PostDetailDrawer from './posts/PostDetailDrawer';
 import AnalyticsTab from './analytics/AnalyticsTab';
 import MonitoringTab from './monitoring/MonitoringTab';
+import MentionsTab from './mentions/MentionsTab';
 import IdeasTab from './ideas/IdeasTab';
 import SocialSettingsTab from './settings/SocialSettingsTab';
 import AutoRepliesTab from './auto-replies/AutoRepliesTab';
@@ -21,7 +22,7 @@ import IntelligenceTab from './intelligence/IntelligenceTab';
 import ConnectPicker from './accounts/ConnectPicker';
 import { ideaText } from './ideas/idea-text';
 
-type Tab = 'accounts' | 'publish' | 'posts' | 'analytics' | 'monitoring' | 'intelligence' | 'ideas' | 'auto-replies' | 'webhooks' | 'settings';
+type Tab = 'accounts' | 'publish' | 'posts' | 'analytics' | 'monitoring' | 'mentions' | 'intelligence' | 'ideas' | 'auto-replies' | 'webhooks' | 'settings';
 type Translate = ReturnType<typeof useTranslation>['t'];
 
 /** Connect, then plan and post, then read how it went, then listen — ideas for what next, the rules that answer, whether Meta's events arrive, and the module's settings. */
@@ -31,6 +32,7 @@ const socialTabs = (t: Translate): DuncitTabItem<Tab>[] => [
   { value: 'posts', label: t('marketing.social.tabPosts') },
   { value: 'analytics', label: t('marketing.social.tabAnalytics') },
   { value: 'monitoring', label: t('marketing.social.tabMonitoring') },
+  { value: 'mentions', label: t('marketing.social.tabMentions') },
   { value: 'intelligence', label: t('marketing.social.tabIntelligence') },
   { value: 'ideas', label: t('marketing.social.tabIdeas') },
   { value: 'auto-replies', label: t('marketing.social.tabAutoReplies') },
@@ -73,6 +75,7 @@ export default function SocialAccountsPage() {
         {tabs.value === 'posts' && <PostsTab accounts={accounts} onOpenPost={setOpenPostId} />}
         {tabs.value === 'analytics' && <AnalyticsTab accounts={accounts} />}
         {tabs.value === 'monitoring' && <MonitoringTab accounts={accounts} onChanged={reload} />}
+        {tabs.value === 'mentions' && <MentionsTab />}
         {tabs.value === 'intelligence' && <IntelligenceTab />}
         {tabs.value === 'ideas' && <IdeasTab onUse={pickIdea} />}
         {tabs.value === 'auto-replies' && <AutoRepliesTab accounts={accounts} />}

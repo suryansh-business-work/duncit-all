@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { VENUE_AGREEMENT_FIELDS } from '@duncit/utils';
 export { default as PodDetailsSkeleton } from './PodDetailsSkeleton';
 
 export const POD_ID_BY_SLUGS = gql`
@@ -89,6 +90,10 @@ export const POD_DETAILS = gql`
       like_count
       liked_by_me
       comment_count
+      # The venue booking's agreed terms, as THIS reader's side reads them (only
+      # their payout): null for everyone but the pod's hosts and the venue's owner.
+      my_venue_agreement {${VENUE_AGREEMENT_FIELDS}
+      }
     }
     podMembershipState(pod_doc_id: $id) {
       pod_id

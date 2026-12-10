@@ -33,7 +33,7 @@ const renderActions = (offer: PodOffer, mocks: Parameters<typeof withApollo>[0] 
 const hostQuote = (seen: Vars[]) =>
   mockOf(
     HOST_COUNTER_OFFER_QUOTE,
-    () => ({ data: { hostCounterQuote: { __typename: 'VenueOfferQuoteResult', ok: true, message: null, quote, quote_min: quoteMin } } }),
+    () => ({ data: { hostCounterQuote: { __typename: 'VenueOfferQuoteResult', ok: true, message: null, quote, quote_min: quoteMin, payout: null } } }),
     seen,
   );
 

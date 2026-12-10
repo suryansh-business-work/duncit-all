@@ -9,7 +9,7 @@ import {
 } from 'mongoose';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { freeJustificationSchema } from '@modules/venues/venueOffer/venueOffer.schema.model';
-import type { FreeJustification } from '@modules/venues/venueOffer/venueOffer.types';
+import type { FreeJustification, VenueAgreement } from '@modules/venues/venueOffer/venueOffer.types';
 import { podCommissionOfferSchema } from '@modules/engagement/commissionOffer/commissionOffer.snapshot.model';
 import type { PodCommissionOffer } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 
@@ -247,6 +247,15 @@ export interface IPod extends Document {
    * on its own. Written by the club's hide/show and by the save hook below. */
   hidden_by_club: boolean;
   venue_approval_status: PodVenueApproval;
+  /**
+   * The fewest PAID guests (the host's own seat never counts) the host runs a
+   * venue-booked pod with. Checked at the booking cutoff: fewer, and the pod is
+   * cancelled with a full refund to every guest (pod.minPaidGuests). Null on
+   * pods from before the rule and on pods with no venue offer.
+   */
+  min_paid_guests?: number | null;
+  /** What the host and the venue agreed, once both did — the contract both were sent. Null until then. */
+  venue_agreement?: VenueAgreement | null;
   /** The venue's words when it turned the pod down (Requested Pods › Rejected); cleared once the host sends it again. */
   venue_decline_reason?: string | null;
   /** The Auto Pod offer this pod materialized from (null for ordinary pods). */
@@ -415,6 +424,9 @@ const podSchema = new Schema<IPod>(
       default: 'NONE',
     },
     venue_decline_reason: { type: String, default: null, trim: true, maxlength: 1000 },
+    min_paid_guests: { type: Number, default: null, min: 1 },
+    // The agreed terms (VenueAgreement): written once per booking by venueOffer.agreement.
+    venue_agreement: { type: Schema.Types.Mixed, default: null },
     source_auto_pod_id: { type: Schema.Types.ObjectId, ref: 'AutoPod', default: null, index: true },
     series_id: { type: Schema.Types.ObjectId, ref: 'PodSeries', default: null, index: true },
     series_role: { type: String, enum: ['PARENT', 'DATE'], default: null },
@@ -428,6 +440,8 @@ podSchema.index({ club_id: 1, pod_id: 1 }, { unique: true });
 podSchema.index({ club_id: 1, pod_date_time: -1 });
 podSchema.index({ location_id: 1, zone_name: 1, pod_date_time: -1 });
 podSchema.index({ venue_id: 1, pod_date_time: -1 });
+// The booking-cutoff sweep reads only pods whose cutoff has come and whose minimum is unanswered.
+podSchema.index({ 'venue_agreement.booking_cutoff_at': 1 }, { sparse: true });
 // "Pods I'm co-hosting" / "my pods that have co-hosts" both look up by co-host
 // user, so keep that a covered index rather than a collection scan.
 podSchema.index({ 'co_hosts.user_id': 1, 'co_hosts.status': 1 });

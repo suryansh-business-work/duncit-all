@@ -258,6 +258,9 @@ export const LEGACY_FRAGMENT_FINGERPRINTS: Readonly<
 export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   // env-access-otp and the two venue-offer mails left this list on 2026-10-27:
   // they shipped a body before the phone layout, so they have fingerprints now.
+  // Each side's venue booking contract, first shipped 2026-12-10.
+  'host-venue-agreement',
+  'venue-booking-agreement',
   // The account health appeal answers, first shipped 2026-10-29.
   'health-appeal-accepted',
   'health-appeal-denied',

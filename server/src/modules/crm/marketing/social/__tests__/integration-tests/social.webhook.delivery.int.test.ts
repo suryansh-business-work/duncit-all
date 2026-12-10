@@ -252,7 +252,7 @@ describe('the Meta app webhook setup', () => {
     const duncit = setup.find((app) => app.app_id === '2706');
     expect(duncit).toMatchObject({ entry_id: String(ig._id), secret_set: true, verify_token_set: true, callback_url: 'https://server.duncit.test/social/webhook', error: '' });
     expect(duncit?.objects).toEqual([
-      { object: 'instagram', registered: false, active: false, callback_url: '', callback_matches: false, fields: [], missing_fields: ['messages', 'messaging_postbacks', 'message_reactions', 'comments', 'live_comments'] },
+      { object: 'instagram', registered: false, active: false, callback_url: '', callback_matches: false, fields: [], missing_fields: ['messages', 'messaging_postbacks', 'message_reactions', 'comments', 'live_comments', 'mentions'] },
       { object: 'page', registered: true, active: true, callback_url: 'https://server.duncit.test/social/webhook/', callback_matches: true, fields: ['messages', 'feed'], missing_fields: ['messaging_postbacks', 'message_reactions'] },
     ]);
     expect(setup.find((app) => app.app_id === '99')).toMatchObject({ verify_token_set: false, error: 'Facebook: (#100) bad app' });

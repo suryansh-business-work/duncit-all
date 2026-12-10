@@ -71,6 +71,7 @@ describe('BookingOffersForm', () => {
         min_business: [{ model: 'FLAT', amount: '5000' }],
         min_spend: '3000',
         free_booking: false,
+        auto_accept: false,
       }),
     );
   });
@@ -100,6 +101,59 @@ describe('BookingOffersForm', () => {
     const toggle = screen.getByTestId('venue-offer-settings-free-booking-switch');
     expect(toggle.props.value).toBe(true);
     expect(toggle.props.disabled).toBe(true);
+  });
+
+  it('warns before turning auto-accept on, and stays off when the owner keeps it off', async () => {
+    const onSubmit = mount();
+    const toggle = screen.getByTestId('venue-offer-settings-auto-accept-switch');
+    expect(toggle.props.value).toBe(false);
+    expect(screen.getByText(/the pod is booked and goes live at once/)).toBeOnTheScreen();
+    fireEvent(toggle, 'valueChange', true);
+    expect(await screen.findByText('Turn on auto-accept?')).toBeOnTheScreen();
+    expect(screen.getByText(/booked straight away/)).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('venue-offer-settings-auto-accept-warn-cancel'));
+    await waitFor(() => expect(screen.queryByText('Turn on auto-accept?')).toBeNull());
+    expect(screen.getByTestId('venue-offer-settings-auto-accept-switch').props.value).toBe(false);
+    fireEvent.press(screen.getByTestId('venue-offer-settings-save'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0][0].auto_accept).toBe(false);
+  });
+
+  it('turns auto-accept on once the warning is confirmed, and explains it behind its ⓘ', async () => {
+    const onSubmit = mount();
+    fireEvent.press(screen.getByTestId('venue-offer-settings-auto-accept-info'));
+    expect(await screen.findByText(/counter-offers still wait for you/)).toBeOnTheScreen();
+    fireEvent(screen.getByTestId('venue-offer-settings-auto-accept-switch'), 'valueChange', true);
+    fireEvent.press(await screen.findByTestId('venue-offer-settings-auto-accept-warn-confirm'));
+    await waitFor(() =>
+      expect(screen.getByTestId('venue-offer-settings-auto-accept-switch').props.value).toBe(true),
+    );
+    fireEvent.press(screen.getByTestId('venue-offer-settings-save'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0][0].auto_accept).toBe(true);
+  });
+
+  it('turns auto-accept off at once with no warning', async () => {
+    const onSubmit = mount({
+      stored: {
+        min_guests: 0,
+        response_hours: 0,
+        min_business: [{ model: 'FLAT', amount: 5000 }],
+        auto_accept: true,
+      },
+    });
+    const toggle = screen.getByTestId('venue-offer-settings-auto-accept-switch');
+    expect(toggle.props.value).toBe(true);
+    fireEvent(toggle, 'valueChange', false);
+    expect(screen.queryByText('Turn on auto-accept?')).toBeNull();
+    fireEvent.press(screen.getByTestId('venue-offer-settings-save'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0][0].auto_accept).toBe(false);
+  });
+
+  it('locks the auto-accept switch while saving', () => {
+    mount({ saving: true });
+    expect(screen.getByTestId('venue-offer-settings-auto-accept-switch').props.disabled).toBe(true);
   });
 
   // The boxes keep digits only, so what can still be wrong is a number past the server's bound.

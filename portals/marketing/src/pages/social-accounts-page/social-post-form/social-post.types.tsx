@@ -7,6 +7,7 @@ import type { SocialPostMedia, SocialPostType, SocialPublishMode, SocialSchedule
 import { collaboratorsSchema } from '../../../components/collaborators';
 import { labelsSchema } from '../planner/labels';
 import { PUBLISH_RULES, platformProblems } from './publish-rules';
+import { BLANK_INSTAGRAM, instagramInput, instagramSchema, instagramValues, type InstagramFormValues } from './instagram-options';
 
 /** A minute of grace, matching the server, so "now-ish" is not refused as the past. */
 const PAST_GRACE_MS = 60_000;
@@ -32,6 +33,8 @@ export interface SocialPostFormValues {
   first_comment: string;
   /** What the team files it under. */
   labels: string[];
+  /** Picture alt text and reel settings; only sent when an Instagram account is picked. */
+  instagram: InstagramFormValues;
 }
 
 export const blankSocialPostValues = (initial?: Partial<SocialPostFormValues>): SocialPostFormValues => ({
@@ -46,6 +49,7 @@ export const blankSocialPostValues = (initial?: Partial<SocialPostFormValues>): 
   captions: {},
   first_comment: '',
   labels: [],
+  instagram: BLANK_INSTAGRAM,
   ...initial,
 });
 
@@ -62,10 +66,11 @@ export const keepMeasured = (item: SocialPostMedia): SocialPostMedia => ({
 });
 
 /** A saved post's type, captions and first comment as the form holds them. */
-export const postOptionsOf = (post: Pick<SocialScheduledPost, 'post_type' | 'captions' | 'first_comment'>) => ({
+export const postOptionsOf = (post: Pick<SocialScheduledPost, 'post_type' | 'captions' | 'first_comment' | 'instagram'>) => ({
   post_type: post.post_type,
   captions: Object.fromEntries(post.captions.map((caption) => [caption.platform, caption.text])),
   first_comment: post.first_comment,
+  instagram: instagramValues(post.instagram),
 });
 
 /** A media item for a URL nobody typed a kind for — the kind is read off the address. */
@@ -138,6 +143,7 @@ export const socialPostSchema = (t: Translate, accounts: readonly PostAccount[])
       captions: z.record(z.string(), z.string().optional()),
       first_comment: z.string(),
       labels: labelsSchema(t),
+      instagram: instagramSchema(t),
     })
     .superRefine((values, ctx) => {
       if (!values.text.trim() && values.media.length === 0) {
@@ -172,6 +178,7 @@ export function toSocialPostInput(values: SocialPostFormValues, ideaId: string |
     post_type: values.post_type,
     captions: captionList(values.captions),
     first_comment: values.first_comment.trim(),
+    instagram: instagramInput(values.instagram),
     labels: values.labels,
   };
 }

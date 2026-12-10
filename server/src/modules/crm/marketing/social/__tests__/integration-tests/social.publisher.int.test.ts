@@ -580,6 +580,14 @@ describe('per-network captions, the post type and the first comment', () => {
     expect(sent?.targets[1]).not.toHaveProperty('first_comment_error');
   });
 
+  it('hands Instagram the stored Instagram settings of a due post', async () => {
+    const ig = await account('INSTAGRAM', 'Duncit Pune');
+    igPublish.mockResolvedValue({ external_id: 'ig-2', permalink: 'https://instagram.com/p/2' });
+    await duePost([{ account_id: String(ig._id), platform: 'INSTAGRAM' }], { instagram: { alt_text: 'Two dogs', share_to_feed: false } });
+    await publishDue();
+    expect(igPublish.mock.calls[0][1]).toMatchObject({ instagram: { alt_text: 'Two dogs', share_to_feed: false } });
+  });
+
   it('holds a story bound for a network that has none, and says why', async () => {
     const th = await account('THREADS', 'Duncit Threads');
     const post = await duePost([{ account_id: String(th._id), platform: 'THREADS' }], { post_type: 'STORY' });

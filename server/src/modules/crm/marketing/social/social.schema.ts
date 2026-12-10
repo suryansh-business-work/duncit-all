@@ -123,6 +123,14 @@ export const socialTypeDefs = gql`
     avatar_url: String
     profile_url: String
     followers: Int!
+    "The profile's own bio, on networks that give it (Instagram); empty otherwise."
+    bio: String
+    "The website on the profile, as the network gives it; empty when there is none."
+    website: String
+    "Accounts it follows; null when the network does not say."
+    following: Int
+    "Posts on the profile; null when the network does not say."
+    media_count: Int
     status: SocialAccountStatus!
     "Why the last sync failed; empty when it did not."
     last_error: String
@@ -284,7 +292,10 @@ export const socialTypeDefs = gql`
     likes: Int!
     comments: Int!
     shares: Int!
+    "Views of the posts that have a view count; read with views_counted, since a post without one adds nothing."
     views: Int!
+    "How many of the period's posts have a view count. 0 means the period's views are unknown, not zero."
+    views_counted: Int!
     engagement: Int!
     "Average engagement per post as a percentage of followers."
     engagement_rate: Float!

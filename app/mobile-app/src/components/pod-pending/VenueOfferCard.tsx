@@ -4,6 +4,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { HostOfferActions } from '@/components/venue-offer/HostOfferActions';
 import { OfferNoticeText } from '@/components/venue-offer/OfferNoticeText';
 import { OfferTermsPanel } from '@/components/venue-offer/OfferTermsPanel';
+import { VenueAgreementCard } from '@/components/venue-offer/VenueAgreementCard';
 import { usePodVenueOffer } from '@/hooks/usePodVenueOffer';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -23,7 +24,8 @@ interface Props {
  * venue's counter — where it stands, what it costs the pod and what the venue
  * receives from its minimum guests to the pod's spots, what the venue is asked
  * to provide, the notes, until when it may be answered, and — while the
- * venue's counter waits on the host — Accept, Reject or Counter back. Nothing
+ * venue's counter waits on the host — Accept, Reject or Counter back. Once
+ * both sides agreed, the agreement (the host's own side) under it. Nothing
  * for a pod with no live offer. mWeb twin: VenueOfferCard.
  */
 export function VenueOfferCard({
@@ -55,6 +57,7 @@ export function VenueOfferCard({
         onDismiss={host.clearNotice}
         testID="venue-offer-notice"
       />
+      {offer.agreement ? <VenueAgreementCard agreement={offer.agreement} /> : null}
     </SurfaceCard>
   );
 }

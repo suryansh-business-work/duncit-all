@@ -89,6 +89,7 @@ const VENUE_FIELDS: readonly DiffField[] = [
   { path: 'kitchen_screens.CHEF', label: 'Chef Screen Login' },
   { path: 'kitchen_screens.KITCHEN', label: 'Kitchen Screen Login' },
   { path: 'offers_rentals', label: 'Offers Rented Items' },
+  { path: 'settings.offers.auto_accept', label: 'Auto-Accept Offers That Meet Minimums' },
   { path: 'rental_items', label: 'Rented Items', ordered: true },
   { path: 'rental_terms_html', label: 'Rental Terms' },
   { path: 'rental_deposit_gst', label: 'GST on Rental Deposits' },

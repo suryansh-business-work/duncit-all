@@ -4,7 +4,9 @@ import { formatStatementMoney, parseApiError, venueQuoteLines } from '@duncit/ut
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { IncludedLines } from '@/components/venue-pricing/IncludedLines';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { OfferPayoutAnswer } from '@/hooks/useOfferPayout';
 import type { HostVenueQuote } from '@/hooks/useOfferQuote';
+import type { SettledQueryState } from '@/hooks/useSettledQuery';
 import { QuoteRangeRows } from './QuoteRangeRows';
 
 export interface VenueQuoteState {
@@ -15,6 +17,8 @@ export interface VenueQuoteState {
   message?: string | null;
   loading: boolean;
   error: unknown;
+  /** Create Pod's offer: the host's own payout with the ticket price and minimum paid guests typed. */
+  payout?: SettledQueryState<OfferPayoutAnswer> | null;
 }
 
 interface Props extends VenueQuoteState {

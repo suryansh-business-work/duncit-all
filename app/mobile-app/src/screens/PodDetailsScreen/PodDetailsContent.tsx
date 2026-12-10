@@ -12,6 +12,7 @@ import { PodInfo } from '@/components/details/PodInfo';
 import { PodSchedule } from '@/components/details/PodSchedule';
 import { PodSocialBar } from '@/components/details/PodSocialBar';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { VenueAgreementCard } from '@/components/venue-offer/VenueAgreementCard';
 import type { PodDetail, usePodDetails } from '@/hooks/useDetails';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { usePublicFinance } from '@/hooks/usePublicFinance';
@@ -61,8 +62,9 @@ interface PodDetailsContentProps extends Pick<
   openClub: (clubSlug?: string | null) => void;
 }
 
-/** The loaded pod — hero gallery, overview, schedule/map, social bar, pod shop
- * and the accordion stack. */
+/** The loaded pod — hero gallery, overview, schedule/map, the venue agreement
+ * (its host and the venue's owner only), social bar, pod shop and the accordion
+ * stack. */
 export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
   const { pod, navigation, actions, saved } = props;
   const { t } = useTranslation();
@@ -107,6 +109,12 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
           onJoinMeeting={() => actions.onJoinMeeting(pod.id)}
         />
       </Reveal>
+      {/* The venue booking's agreement — only its host and the venue's owner get one. */}
+      {pod.my_venue_agreement ? (
+        <YStack paddingHorizontal={16} paddingTop={16}>
+          <VenueAgreementCard agreement={pod.my_venue_agreement} />
+        </YStack>
+      ) : null}
       <YStack height={20} />
       <Reveal index={2}>
         <PodSocialBar

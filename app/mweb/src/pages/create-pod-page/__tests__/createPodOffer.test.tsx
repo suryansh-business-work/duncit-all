@@ -18,6 +18,11 @@ const h = vi.hoisted(() => ({
 
 vi.mock('../create-pod/steps/useOfferCalendar', () => ({ useOfferCalendar: () => h.calendar }));
 vi.mock('../create-pod/useOfferQuote', () => ({ useOfferQuote: () => h.quote }));
+// The minimum paid guests and its payout have their own tests (OfferMinPaidGuests.test).
+vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: undefined }) }));
+vi.mock('../create-pod/useOfferPayout', () => ({
+  useOfferPayout: () => ({ payout: null, refused: false, message: null, loading: false, error: null }),
+}));
 vi.mock('../create-pod/steps/BookingGuestFields', () => ({ default: () => <div data-testid="guest-fields" /> }));
 vi.mock('../create-pod/steps/VenueQuoteCard', () => ({ default: () => <div data-testid="quote-card" /> }));
 vi.mock('../create-pod/steps/OfferTermsFields', () => ({ default: () => <div data-testid="terms-fields" /> }));

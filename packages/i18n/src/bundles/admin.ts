@@ -1082,6 +1082,14 @@ changeRequests: {
       maxCountersLabel: 'Counters per booking (host + venue)',
       maxCountersMin: 'An even number from 2 to 20. Default 6 (3 each).',
       maxCountersInvalid: 'Enter an even number from 2 to 20 — it is split equally between the host and the venue.',
+      // The booking cutoff: when a venue-booked pod's paid guests are counted
+      // against the host's minimum paid guests (fewer = cancelled, full refund).
+      bookingCutoffTitle: 'Booking cutoff',
+      bookingCutoffDesc:
+        'How many hours before a venue-booked pod starts its paid guests are counted. If the host set a minimum and fewer guests have paid, the pod is cancelled, every guest gets a full refund and the venue’s time is freed. The cutoff is written into each booking’s contract when it is agreed.',
+      bookingCutoffLabel: 'Hours before the pod starts',
+      bookingCutoffMin: 'From 1 to 168 hours (a week). Default 24.',
+      bookingCutoffInvalid: 'Enter a whole number of hours from 1 to 168.',
       // How far ahead a host's new pod must be scheduled (1–30 days, default 2).
       podCreationGroupTitle: 'Pod creation',
       podCreationGroupDesc:

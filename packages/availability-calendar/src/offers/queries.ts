@@ -1,6 +1,6 @@
 import { gql } from '@apollo/client';
 import type { FreeJustification } from '@duncit/gql-types';
-import { FREE_JUSTIFICATION_FIELDS } from '@duncit/utils';
+import { FREE_JUSTIFICATION_FIELDS, OFFER_PAYOUT_FIELDS, VENUE_AGREEMENT_FIELDS, type OfferPayout, type VenueAgreementView } from '@duncit/utils';
 import { BREAKDOWN_FIELDS } from '../pricing/queries';
 import type { PriceBreakdown } from '../pricing/types';
 
@@ -12,7 +12,9 @@ import type { PriceBreakdown } from '../pricing/types';
  * whose move it is and until when, the venue's counter while there is one, the
  * photos each side attached, how many counters each side has used of its share,
  * and whether it is free (a free pod, or a free venue with the host's reason) —
- * accepted or declined, never countered.
+ * accepted or declined, never countered. Also the pod's own ticket and minimum
+ * paid guests (the host may change both beside a move) and, once both sides
+ * agreed, the agreement as the reader's side reads it (only their payout).
  */
 export const OFFER_TERMS_FIELDS = `
   slot_id
@@ -33,6 +35,9 @@ export const OFFER_TERMS_FIELDS = `
   host_counters_used
   venue_counters_used
   free_pod${FREE_JUSTIFICATION_FIELDS}
+  ticket_price
+  min_paid_guests
+  agreement {${VENUE_AGREEMENT_FIELDS} }
   quote { ${BREAKDOWN_FIELDS} }
   quote_min { ${BREAKDOWN_FIELDS} }
   counter { model rate min_guests offerings note images at quote { ${BREAKDOWN_FIELDS} } quote_min { ${BREAKDOWN_FIELDS} } }
@@ -102,7 +107,7 @@ export const VENUE_COUNTER_QUOTE = gql`
       ok
       message
       quote { ${BREAKDOWN_FIELDS} }
-      quote_min { ${BREAKDOWN_FIELDS} }
+      quote_min { ${BREAKDOWN_FIELDS} }${OFFER_PAYOUT_FIELDS}
     }
   }
 `;
@@ -139,7 +144,7 @@ export const EDIT_COUNTER_QUOTE = gql`
       ok
       message
       quote { ${BREAKDOWN_FIELDS} }
-      quote_min { ${BREAKDOWN_FIELDS} }
+      quote_min { ${BREAKDOWN_FIELDS} }${OFFER_PAYOUT_FIELDS}
     }
   }
 `;
@@ -201,6 +206,12 @@ export interface OfferTerms {
   free_pod?: boolean;
   /** Why a free venue (model FREE) is free; null on a priced offer, absent from older servers. */
   free_justification?: OfferFreeJustification | null;
+  /** The pod's ticket price, which the host may change beside a move; absent from older servers. */
+  ticket_price?: number | null;
+  /** The fewest paid guests the pod runs with (the host's seat never counts); null when none, absent from older servers. */
+  min_paid_guests?: number | null;
+  /** Once both sides agreed: the agreement as the reader's side reads it; null before, absent from older servers. */
+  agreement?: VenueAgreementView | null;
   quote: PriceBreakdown;
   quote_min: PriceBreakdown;
   counter: OfferCounter | null;
@@ -240,4 +251,6 @@ export interface CounterQuoteResult {
   quote: PriceBreakdown | null;
   /** Priced for the fewest guests; absent from the older window quotes. */
   quote_min?: PriceBreakdown | null;
+  /** The reader's OWN payout on these terms; null when there is nothing to pay out, absent from the window quotes. */
+  payout?: OfferPayout | null;
 }

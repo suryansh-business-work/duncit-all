@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { FreeBookingField, MinBusinessFields, MinSpendField } from '@duncit/availability-calendar';
+import { AutoAcceptField, FreeBookingField, MinBusinessFields, MinSpendField } from '@duncit/availability-calendar';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
@@ -75,6 +75,7 @@ export default function BookingOffersForm({
       <MinBusinessFields control={control} idPrefix="booking-offers" disabled={saving} />
       <MinSpendField control={control} idPrefix="booking-offers" disabled={saving} />
       <FreeBookingField control={control} idPrefix="booking-offers" disabled={saving} />
+      <AutoAcceptField control={control} idPrefix="booking-offers" disabled={saving} />
       {error ? <Alert severity="error">{error}</Alert> : null}
       <DuncitButton type="submit" variant="contained" disabled={saving} sx={{ alignSelf: 'flex-start' }}>
         {saving ? t('venueSettings.saving') : t('venueSettings.offers.save')}

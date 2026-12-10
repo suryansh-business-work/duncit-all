@@ -719,16 +719,30 @@ const BREAKDOWN_FIELDS = `
  * fewest (`quote_min`), as an SDL string (mWeb wraps it with `gql`; the native
  * app re-declares it for its codegen). `host_user_id` is the pod's lead host,
  * whose venue-offer pricing switches price it (venue-pricing-inclusion). */
+/** One side's own net payout (`VenueOfferPayout`): when the pod just goes ahead, and with every seat sold. */
+export const OFFER_PAYOUT_FIELDS = `
+      payout {
+        side
+        min {
+          paid_guests
+          amount
+        }
+        max {
+          paid_guests
+          amount
+        }
+      }`;
+
 export const VENUE_OFFER_QUOTE_SDL = `
-  query VenueOfferQuote($venue_id: ID!, $offer: VenueOfferInput!, $host_user_id: ID) {
-    venueOfferQuote(venue_id: $venue_id, offer: $offer, host_user_id: $host_user_id) {
+  query VenueOfferQuote($venue_id: ID!, $offer: VenueOfferInput!, $host_user_id: ID, $pod_terms: VenueOfferPodTermsInput) {
+    venueOfferQuote(venue_id: $venue_id, offer: $offer, host_user_id: $host_user_id, pod_terms: $pod_terms) {
       ok
       message
       reason
       quote {${BREAKDOWN_FIELDS}
       }
       quote_min {${BREAKDOWN_FIELDS}
-      }
+      }${OFFER_PAYOUT_FIELDS}
     }
   }
 `;
@@ -759,6 +773,26 @@ export const VENUE_OFFER_CALENDAR_SDL = `
   }
 `;
 
+/** A booking's agreement (`VenueAgreementView`) as the reader's side reads it: only their own payout. */
+export const VENUE_AGREEMENT_FIELDS = `
+        agreement_no
+        agreed_at
+        auto_accepted
+        side
+        model
+        rate
+        venue_min_guests
+        venue_total
+        ticket_price
+        min_paid_guests
+        confirm_at_paid_guests
+        max_paid_guests
+        booking_cutoff_at
+        payout_min
+        payout_max
+        outcome
+        pdf_url`;
+
 const OFFER_FIELDS = `
       slot_id
       venue_id
@@ -781,6 +815,10 @@ const OFFER_FIELDS = `
       host_counters_used
       venue_counters_used
       free_pod${FREE_JUSTIFICATION_FIELDS}
+      ticket_price
+      min_paid_guests
+      agreement {${VENUE_AGREEMENT_FIELDS}
+      }
       quote {${BREAKDOWN_FIELDS}
       }
       quote_min {${BREAKDOWN_FIELDS}
@@ -811,8 +849,8 @@ export const POD_VENUE_OFFER_SDL = `
  * the round the host read — refused (OFFER_CHANGED) when the terms moved since.
  */
 export const ACCEPT_VENUE_COUNTER_OFFER_SDL = `
-  mutation AcceptVenueCounterOffer($pod_id: ID!, $round: Int) {
-    acceptVenueCounterOffer(pod_id: $pod_id, round: $round) {${OFFER_FIELDS}
+  mutation AcceptVenueCounterOffer($pod_id: ID!, $round: Int, $pod_terms: VenueOfferPodTermsInput) {
+    acceptVenueCounterOffer(pod_id: $pod_id, round: $round, pod_terms: $pod_terms) {${OFFER_FIELDS}
     }
   }
 `;
@@ -826,23 +864,39 @@ export const REJECT_VENUE_COUNTER_OFFER_SDL = `
 
 /** The host answers the venue's counter with terms of their own; the venue answers next. `round` as above. */
 export const COUNTER_VENUE_OFFER_AS_HOST_SDL = `
-  mutation CounterVenueOfferAsHost($pod_id: ID!, $terms: VenueOfferTermsInput!, $note: String, $round: Int) {
-    counterVenueOfferAsHost(pod_id: $pod_id, terms: $terms, note: $note, round: $round) {${OFFER_FIELDS}
+  mutation CounterVenueOfferAsHost($pod_id: ID!, $terms: VenueOfferTermsInput!, $note: String, $round: Int, $pod_terms: VenueOfferPodTermsInput) {
+    counterVenueOfferAsHost(pod_id: $pod_id, terms: $terms, note: $note, round: $round, pod_terms: $pod_terms) {${OFFER_FIELDS}
     }
   }
 `;
 
 /** The host's counter-back priced before it is sent, at the most and the fewest guests. */
 export const HOST_COUNTER_QUOTE_SDL = `
-  query HostCounterQuote($pod_id: ID!, $terms: VenueOfferTermsInput!) {
-    hostCounterQuote(pod_id: $pod_id, terms: $terms) {
+  query HostCounterQuote($pod_id: ID!, $terms: VenueOfferTermsInput!, $pod_terms: VenueOfferPodTermsInput) {
+    hostCounterQuote(pod_id: $pod_id, terms: $terms, pod_terms: $pod_terms) {
       ok
       message
       reason
       quote {${BREAKDOWN_FIELDS}
       }
       quote_min {${BREAKDOWN_FIELDS}
-      }
+      }${OFFER_PAYOUT_FIELDS}
+    }
+  }
+`;
+
+/**
+ * Whether the host can accept the venue's counter with this ticket price and
+ * minimum paid guests (both optional: left out = the pod's own), and what it
+ * pays them at the minimum and with every seat sold. Asked before the Accept
+ * dialog's confirm, so a loss is refused with its reason before anyone presses.
+ */
+export const HOST_ACCEPT_QUOTE_SDL = `
+  query HostAcceptQuote($pod_id: ID!, $pod_terms: VenueOfferPodTermsInput) {
+    hostAcceptQuote(pod_id: $pod_id, pod_terms: $pod_terms) {
+      ok
+      message
+      reason${OFFER_PAYOUT_FIELDS}
     }
   }
 `;

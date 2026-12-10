@@ -21,12 +21,13 @@ export interface LiveQuoteSource<I> {
  * The server's price for terms as they are typed — debounced, so a typed amount
  * asks once rather than per keystroke. A null input (the form is not ready)
  * asks nothing; only the variables decide whether a new price is asked for, so
- * fields the source leaves out never re-price.
+ * fields the source leaves out never re-price. `R` is the answer's shape, for a
+ * flow that answers something other than a price (the host's accept check).
  */
-export function useLiveQuote<I>(source: LiveQuoteSource<I>, input: I | null) {
+export function useLiveQuote<I, R = CounterQuoteResult>(source: LiveQuoteSource<I>, input: I | null) {
   const typed = input ? JSON.stringify(source.variables(input)) : '';
   const settled = useDebouncedValue(typed, DEBOUNCE_MS);
-  const query = useQuery<Record<string, CounterQuoteResult | undefined>>(source.document, {
+  const query = useQuery<Record<string, R | undefined>>(source.document, {
     variables: settled ? JSON.parse(settled) : undefined,
     skip: !settled,
     fetchPolicy: 'network-only',

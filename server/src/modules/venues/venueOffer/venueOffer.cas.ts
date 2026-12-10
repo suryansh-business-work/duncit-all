@@ -38,3 +38,16 @@ export const staleOffer = () =>
 export function assertRound(offer: Pick<VenueOffer, 'round'>, round?: number | null) {
   if (round !== undefined && round !== null && Number(round) !== offer.round) throw staleOffer();
 }
+
+/**
+ * The answer time on the terms has run out. The expiry sweep only runs every
+ * few minutes, so a page left open past the deadline must not land a move the
+ * sweep is about to expire — the deadline is checked when the move is made.
+ */
+export function assertOfferOpen(offer: Pick<VenueOffer, 'expires_at'>, now = Date.now()) {
+  if (offer.expires_at && new Date(offer.expires_at).getTime() <= now) {
+    throw new GraphQLError('The time to answer this offer has run out', {
+      extensions: { code: 'BAD_REQUEST', reason: 'OFFER_EXPIRED' },
+    });
+  }
+}

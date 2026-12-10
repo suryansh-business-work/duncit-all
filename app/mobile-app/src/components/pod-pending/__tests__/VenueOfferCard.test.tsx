@@ -3,7 +3,13 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { VenueOfferCard } from '@/components/pod-pending';
 import { usePodVenueOffer } from '@/hooks/usePodVenueOffer';
 import { renderWithProviders } from '@/utils/test-utils';
-import { counteredOffer, hostAnswersApi } from '@/utils/venue-offer-fixture';
+import { VenueOfferStatus } from '@/generated/graphql/graphql';
+import {
+  agreementView,
+  counteredOffer,
+  hostAnswersApi,
+  offerTerms,
+} from '@/utils/venue-offer-fixture';
 
 jest.mock('@/hooks/usePodVenueOffer', () => ({ usePodVenueOffer: jest.fn() }));
 jest.mock('@/hooks/useCounterQuote', () => ({
@@ -46,6 +52,32 @@ describe('VenueOfferCard', () => {
     expect(screen.getByText("The venue's counter")).toBeOnTheScreen();
     expect(screen.getByTestId('host-offer-accept')).toBeOnTheScreen();
     expect(screen.queryByTestId('venue-offer-notice')).toBeNull();
+  });
+
+  it("shows the agreement once both sides agreed, the host's own side, and no answers", () => {
+    mockUse.mockReturnValue({
+      offer: offerTerms({
+        status: VenueOfferStatus.Accepted,
+        awaiting: null,
+        agreement: agreementView(),
+      }),
+      refresh: jest.fn(),
+      host: hostAnswersApi(),
+    });
+    mount();
+    expect(screen.getByTestId('venue-agreement-card')).toBeOnTheScreen();
+    expect(screen.getByText('Agreement AGR-000042')).toBeOnTheScreen();
+    expect(screen.queryByTestId('host-offer-accept')).toBeNull();
+  });
+
+  it('shows no agreement while the terms are still being agreed', () => {
+    mockUse.mockReturnValue({
+      offer: counteredOffer(),
+      refresh: jest.fn(),
+      host: hostAnswersApi(),
+    });
+    mount();
+    expect(screen.queryByTestId('venue-agreement-card')).toBeNull();
   });
 
   it('says what the last answer came to, and a tap dismisses it', () => {

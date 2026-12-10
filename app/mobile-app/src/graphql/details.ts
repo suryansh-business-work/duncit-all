@@ -105,6 +105,11 @@ export const PodDetailsDocument = gql(`
       like_count
       liked_by_me
       comment_count
+      # The venue booking's agreement for the pod's hosts and the venue's owner
+      # (their own side only); null for everyone else.
+      my_venue_agreement {
+        ...MobileVenueAgreementFields
+      }
     }
     podMembershipState(pod_doc_id: $podId) {
       pod_id

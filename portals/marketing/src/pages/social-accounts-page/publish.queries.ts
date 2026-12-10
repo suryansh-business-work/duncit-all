@@ -17,6 +17,19 @@ export interface SocialPostCaption {
   text: string;
 }
 
+/** How a trial reel reaches the followers: shared by hand, or by Instagram once it does well. */
+export type SocialReelTrial = 'MANUAL' | 'SS_PERFORMANCE';
+
+/** Settings only Instagram takes; a null post field means none were set. */
+export interface SocialInstagramPostOptions {
+  alt_text: string;
+  cover_url: string;
+  thumb_offset_ms: number | null;
+  share_to_feed: boolean;
+  audio_name: string;
+  trial: SocialReelTrial | null;
+}
+
 /** One item of a post's media, in the order it is shown — a carousel is several. */
 export interface SocialPostMedia {
   url: string;
@@ -75,6 +88,8 @@ export interface SocialScheduledPost {
   post_type: SocialPostType;
   captions: SocialPostCaption[];
   first_comment: string;
+  /** Picture alt text and reel settings; null (or absent on an older row) when none were set. */
+  instagram?: SocialInstagramPostOptions | null;
   /** Null for a post of no campaign. */
   campaign: SocialPostCampaign | null;
   labels: string[];
@@ -130,6 +145,8 @@ export interface SocialScheduledPostInput {
   /** Only networks with a caption of their own; the server keeps those the post goes to. */
   captions: SocialPostCaption[];
   first_comment: string;
+  /** Null when every Instagram setting is at its default. */
+  instagram?: SocialInstagramPostOptions | null;
   labels: string[];
 }
 
@@ -160,6 +177,14 @@ export const SCHEDULED_POST_FIELDS = gql`
       text
     }
     first_comment
+    instagram {
+      alt_text
+      cover_url
+      thumb_offset_ms
+      share_to_feed
+      audio_name
+      trial
+    }
     campaign {
       id
       channel

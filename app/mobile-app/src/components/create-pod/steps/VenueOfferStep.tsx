@@ -2,7 +2,11 @@ import { useEffect } from 'react';
 import { Text, YStack } from 'tamagui';
 import { isFreeVenueOfferModel } from '@duncit/utils';
 
+import { MinPaidGuestsField } from '@/components/venue-offer/MinPaidGuestsField';
+import { OfferPayoutAnswer } from '@/components/venue-offer/OfferPayoutAnswer';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useMeStore } from '@/stores/me.store';
+import { asksMinPaidGuests } from '../create-pod.form';
 import type { CreatePodForm, CreatePodVenue } from '../create-pod.types';
 import { FREE_JUSTIFICATION_NAMES, FreeArrangementFields } from '../free-arrangement';
 import { OfferAskFields } from './VenueSlotStep/OfferAskFields';
@@ -27,7 +31,11 @@ interface Props {
  * guests. The venue accepts, rejects or counters it once the pod is sent.
  * Free is offered only at a venue open to free bookings for initiatives; a Free
  * picked for another venue (or kept in a draft) is dropped once the venue reads
- * as closed to it. mWeb twin: VenueOfferStep.
+ * as closed to it. A paid pod's priced offer to a venue that is not the host's
+ * own also names the fewest paid guests it goes ahead with (optional), with
+ * the host's own payout at that minimum and with every seat sold, worked out
+ * by the server as the ticket price and the minimum are typed. mWeb twin:
+ * VenueOfferStep.
  */
 export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -35,7 +43,21 @@ export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly
   const venue = venues.find((entry) => entry.id === venueId) ?? null;
   const allowFree = venue?.offer_free_booking === true;
   // A free venue asks no amount: the host says why it is free instead.
-  const freeVenue = isFreeVenueOfferModel(form.watch('venue_offer_model'));
+  const model = form.watch('venue_offer_model');
+  const freeVenue = isFreeVenueOfferModel(model);
+  // The host's own venue has no other side to agree a minimum with.
+  const me = useMeStore((s) => s.data?.me?.user_id) ?? null;
+  const ownVenue = !!venue?.owner_user_id && venue.owner_user_id === me;
+  const asksMin =
+    !ownVenue && asksMinPaidGuests({ pod_type: form.watch('pod_type'), venue_offer_model: model });
+  // A minimum typed (or drafted) before the host picked their own venue is dropped, as on mWeb:
+  // the field is hidden there, so it must never hold the step back or be sent.
+  const typedMin = form.watch('min_paid_guests_text');
+  useEffect(() => {
+    if (ownVenue && typedMin) {
+      form.setValue('min_paid_guests_text', '', { shouldDirty: true, shouldValidate: true });
+    }
+  }, [ownVenue, typedMin, form]);
   // Only once the venue is known: a venue list still loading must not drop a draft's Free.
   const closedToFree = venue !== null && !allowFree;
   useEffect(() => {
@@ -64,6 +86,17 @@ export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly
         noteName="venue_offer_note"
       />
       <VenueQuoteCard {...quote} currencySymbol={currencySymbol} free={freeVenue} />
+      {asksMin ? (
+        <YStack gap={10}>
+          <MinPaidGuestsField
+            control={form.control}
+            name="min_paid_guests_text"
+            spots={Number(form.watch('no_of_spots_text')) || 0}
+            value={form.watch('min_paid_guests_text')}
+          />
+          <OfferPayoutAnswer state={quote.payout} testID="create-pod-payout" />
+        </YStack>
+      ) : null}
     </YStack>
   );
 }

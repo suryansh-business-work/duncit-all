@@ -156,6 +156,7 @@ describe('blankSocialPostValues', () => {
       post_type: 'FEED',
       captions: {},
       first_comment: '',
+      instagram: { alt_text: '', cover_url: '', cover_frame_s: '', share_to_feed: true, audio_name: '', trial: '' },
       labels: [],
     });
   });
@@ -172,6 +173,7 @@ describe('blankSocialPostValues', () => {
       post_type: 'FEED',
       captions: {},
       first_comment: '',
+      instagram: { alt_text: '', cover_url: '', cover_frame_s: '', share_to_feed: true, audio_name: '', trial: '' },
       labels: [],
     });
   });
@@ -353,6 +355,7 @@ describe('toSocialPostInput', () => {
       post_type: 'FEED',
       captions: [],
       first_comment: '',
+      instagram: null,
       labels: ['Event'],
     });
   });
@@ -371,6 +374,7 @@ describe('toSocialPostInput', () => {
       post_type: 'FEED',
       captions: [],
       first_comment: '',
+      instagram: null,
       labels: [],
     });
   });
@@ -416,6 +420,7 @@ describe('SocialPostForm', () => {
       post_type: 'FEED',
       captions: {},
       first_comment: '',
+      instagram: { alt_text: '', cover_url: '', cover_frame_s: '', share_to_feed: true, audio_name: '', trial: '' },
       labels: [],
     });
   });
@@ -577,6 +582,7 @@ describe('SocialPostForm', () => {
       post_type: 'FEED',
       captions: {},
       first_comment: '',
+      instagram: { alt_text: '', cover_url: '', cover_frame_s: '', share_to_feed: true, audio_name: '', trial: '' },
       labels: [],
     });
   });

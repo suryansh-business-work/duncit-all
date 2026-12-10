@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Controller, type Control } from 'react-hook-form';
+import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
 import { Box, FormHelperText, IconButton, Stack, Typography } from '@mui/material';
 import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
@@ -7,24 +7,24 @@ import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { VENUE_OFFER_IMAGES_MAX } from '@duncit/forms/schemas';
 import { MediaPickerDialog } from '@duncit/media-picker';
-import type { CounterOfferValues } from './counter-offer.types';
 
 /**
  * Photos attached to a counter — the set-up, the menu, the space — picked one
  * at a time from the device: images only, never a stock library or a video
  * (the server refuses anything but an upload of ours). Up to
- * `VENUE_OFFER_IMAGES_MAX`; each can be taken back before sending.
+ * `VENUE_OFFER_IMAGES_MAX`; each can be taken back before sending. Any form
+ * with an `images` list (the counter, with or without the pod terms beside it).
  */
-export default function OfferImagesField({ control }: Readonly<{ control: Control<CounterOfferValues> }>) {
+export default function OfferImagesField<T extends FieldValues & { images: string[] }>({ control }: Readonly<{ control: Control<T> }>) {
   const { t } = useTranslation();
   const [picking, setPicking] = useState(false);
 
   return (
     <Controller
       control={control}
-      name="images"
+      name={'images' as Path<T>}
       render={({ field, fieldState }) => {
-        const images = field.value ?? [];
+        const images: string[] = field.value ?? [];
         return (
           <Stack spacing={1} data-testid="offer-images-field">
             <Typography variant="body2" sx={{ fontWeight: 700 }}>

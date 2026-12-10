@@ -114,7 +114,15 @@ describe('trackingInputSchema', () => {
     expect(trackingInputSchema.parse({ utm_source: ' ', device: 'MOBILE', locale: 'en-IN' })).toMatchObject({ utm_source: null, device: 'MOBILE', locale: 'en-IN' });
   });
 
+  it('takes the device class in any case, as the pages already open send it lower-cased', () => {
+    expect(trackingInputSchema.parse({ device: 'desktop' })).toMatchObject({ device: 'DESKTOP' });
+    expect(trackingInputSchema.parse({ device: 'Tablet' })).toMatchObject({ device: 'TABLET' });
+    expect(trackingInputSchema.parse({ device: null })).toMatchObject({ device: null });
+  });
+
   it('refuses an unknown device class', () => {
+    expect(trackingInputSchema.safeParse({ device: 'fridge' }).success).toBe(false);
+    expect(trackingInputSchema.safeParse({ device: 42 }).success).toBe(false);
     expect(trackingInputSchema.safeParse({ device: 'FRIDGE' }).success).toBe(false);
     expect(trackingInputSchema.parse({ utm_source: 'mail' })).toMatchObject({ utm_source: 'mail', device: null });
   });

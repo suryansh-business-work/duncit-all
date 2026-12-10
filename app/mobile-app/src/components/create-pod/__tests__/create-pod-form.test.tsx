@@ -4,6 +4,7 @@ import { CREATE_POD_STEPPER_VERSION, resumeCreatePodStep } from '@duncit/utils';
 import {
   STEP_FIELDS,
   STEP_TITLES,
+  asksMinPaidGuests,
   buildCreatePodInput,
   createPodSchema,
   hydrateDraft,
@@ -702,6 +703,65 @@ describe('buildCreatePodInput fallbacks', () => {
     expect(input.location_id).toBeNull();
     // No reel picked → the optional field travels as null, not ''.
     expect(input.reel_url).toBeNull();
+  });
+});
+
+describe('minimum paid guests beside the offer', () => {
+  // A paid pod for 20 spots offering the venue ₹5,000 for the window.
+  const offering = (over: Partial<CreatePodFormValues> = {}) =>
+    valid({
+      venue_slot_id: '',
+      pod_end_date_time_text: futureEndText,
+      venue_offer_model: 'FLAT',
+      venue_offer_rate: '5000',
+      venue_offer_offerings: 'A projector',
+      no_of_spots_text: '20',
+      ...over,
+    });
+  const minIssues = (values: CreatePodFormValues) =>
+    (createPodSchema.safeParse(values).error?.issues ?? [])
+      .filter((issue) => issue.path[0] === 'min_paid_guests_text')
+      .map((issue) => issue.message);
+
+  it('is asked only of a paid pod on a priced offer', () => {
+    expect(asksMinPaidGuests({ pod_type: 'PAID', venue_offer_model: 'FLAT' })).toBe(true);
+    expect(asksMinPaidGuests({ pod_type: 'FREE', venue_offer_model: 'FLAT' })).toBe(false);
+    expect(asksMinPaidGuests({ pod_type: 'PAID', venue_offer_model: 'FREE' })).toBe(false);
+  });
+
+  it("takes none, or 1 up to the spots less the host's own seat", () => {
+    expect(minIssues(offering())).toEqual([]);
+    expect(minIssues(offering({ min_paid_guests_text: '19' }))).toEqual([]);
+    expect(minIssues(offering({ min_paid_guests_text: '20' }))).toEqual([
+      'Enter a whole number from 1 to 19',
+    ]);
+    expect(minIssues(offering({ min_paid_guests_text: '0' }))).toHaveLength(1);
+  });
+
+  it('is not checked for a free pod, which has no paid guests', () => {
+    expect(
+      minIssues(offering({ ...freeVenueOffer, ...justified, min_paid_guests_text: '99' })),
+    ).toEqual([]);
+  });
+
+  it('is checked on the Money step', () => {
+    expect(STEP_FIELDS.some((fields) => fields.includes('min_paid_guests_text'))).toBe(true);
+  });
+
+  it('is sent with the offer only when typed', () => {
+    expect(buildCreatePodInput(offering({ min_paid_guests_text: ' 8 ' })).min_paid_guests).toBe(8);
+    expect(buildCreatePodInput(offering())).not.toHaveProperty('min_paid_guests');
+  });
+
+  it('is never sent for a held slot, a virtual pod or a free pod', () => {
+    const typed = { min_paid_guests_text: '8' };
+    expect(buildCreatePodInput(valid(typed))).not.toHaveProperty('min_paid_guests');
+    expect(buildCreatePodInput(valid({ ...virtualPod, ...typed }))).not.toHaveProperty(
+      'min_paid_guests',
+    );
+    expect(
+      buildCreatePodInput(offering({ ...freeVenueOffer, ...justified, ...typed })),
+    ).not.toHaveProperty('min_paid_guests');
   });
 });
 

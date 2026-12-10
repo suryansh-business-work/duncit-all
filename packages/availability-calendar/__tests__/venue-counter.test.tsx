@@ -33,9 +33,10 @@ interface QuoteAnswer {
   message: string | null;
   quote: unknown;
   quote_min: unknown;
+  payout?: unknown;
 }
 const quoted = (answer: QuoteAnswer) => () => ({
-  data: { venueCounterQuote: { __typename: 'VenueOfferQuoteResult', ...answer } },
+  data: { venueCounterQuote: { __typename: 'VenueOfferQuoteResult', payout: null, ...answer } },
 });
 const quoteMock = (seen: Vars[] = [], answer: QuoteAnswer = { ok: true, message: null, quote: flatQuote, quote_min: flatQuote }) =>
   mockOf(VENUE_COUNTER_QUOTE, quoted(answer), seen);

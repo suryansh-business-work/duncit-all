@@ -15,12 +15,13 @@ const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as 
 const PHONE_MAX = 640;
 const TABLET_MAX = 1024;
 
-export type DeviceClass = 'mobile' | 'tablet' | 'desktop';
+/** As the API takes it (trackingInputSchema) and the survey dashboard groups by it. */
+export type DeviceClass = 'MOBILE' | 'TABLET' | 'DESKTOP';
 
 export function deviceClass(width: number, userAgent: string): DeviceClass {
-  if (/iPad|Tablet/i.test(userAgent)) return 'tablet';
-  if (/Mobi|Android|iPhone/i.test(userAgent) || width < PHONE_MAX) return 'mobile';
-  return width < TABLET_MAX ? 'tablet' : 'desktop';
+  if (/iPad|Tablet/i.test(userAgent)) return 'TABLET';
+  if (/Mobi|Android|iPhone/i.test(userAgent) || width < PHONE_MAX) return 'MOBILE';
+  return width < TABLET_MAX ? 'TABLET' : 'DESKTOP';
 }
 
 const clip = (value: string): string => value.trim().slice(0, MAX_VALUE);

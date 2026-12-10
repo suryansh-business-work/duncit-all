@@ -13,6 +13,8 @@ import {
   assertOfferMeetsMinBusiness,
   assertOfferMeetsMinSpend,
   assertVenueTakesFreeBookings,
+  agreedMinimumsOf,
+  cleanAutoAccept,
   cleanFreeBooking,
   cleanMinBusiness,
   cleanMinSpend,
@@ -20,6 +22,7 @@ import {
   normalizeOfferSettingsInput,
   requestOfferDefaults,
   toOfferSettingsPub,
+  venueAutoAccepts,
   venueOfferSettingsOf,
 } from '../../venue.offerSettings';
 
@@ -31,20 +34,21 @@ beforeEach(() => {
 
 describe('toOfferSettingsPub', () => {
   it('reads a venue that never set them as the defaults (0)', () => {
-    const none = { min_guests: 0, response_hours: 0, min_business: [], min_spend: 0, free_booking: false };
+    const none = { min_guests: 0, response_hours: 0, min_business: [], min_spend: 0, free_booking: false, auto_accept: false };
     expect(toOfferSettingsPub(undefined)).toEqual(none);
     expect(toOfferSettingsPub(null)).toEqual(none);
     expect(toOfferSettingsPub({})).toEqual(none);
   });
 
   it('keeps whole values and clamps the out-of-range ones', () => {
-    expect(toOfferSettingsPub({ min_guests: 12.6, response_hours: 48 })).toEqual({ min_guests: 12, response_hours: 48, min_business: [], min_spend: 0, free_booking: false });
+    expect(toOfferSettingsPub({ min_guests: 12.6, response_hours: 48 })).toEqual({ min_guests: 12, response_hours: 48, min_business: [], min_spend: 0, free_booking: false, auto_accept: false });
     expect(toOfferSettingsPub({ min_guests: -5, response_hours: 99_999 })).toEqual({
       min_guests: 0,
       response_hours: VENUE_OFFER_SETTINGS_MAX.responseHours,
       min_business: [],
       min_spend: 0,
       free_booking: false,
+      auto_accept: false,
     });
   });
 
@@ -327,5 +331,71 @@ describe('free bookings for initiatives', () => {
         expect.objectContaining({ extensions: expect.objectContaining({ reason: 'FREE_BOOKING_OFF', field: 'venue_offer_model' }) })
       );
     }
+  });
+});
+
+describe('auto-accept of offers that meet the venue minimums', () => {
+  const base = { min_guests: 10, response_hours: 6, min_business: [{ model: 'FLAT' as const, amount: 900 }], min_spend: 3000, free_booking: false, auto_accept: false };
+
+  it('reads only a stored true as on; anything else, or a venue that never saved it, is off', () => {
+    expect(toOfferSettingsPub({ auto_accept: true }).auto_accept).toBe(true);
+    for (const stored of [false, undefined, null, 'true' as never, 1 as never]) {
+      expect(toOfferSettingsPub({ auto_accept: stored as never }).auto_accept).toBe(false);
+    }
+  });
+
+  it('turns the switch on and off, and keeps it when an edit (or an older app) leaves it out', () => {
+    expect(normalizeOfferSettingsInput(base, { auto_accept: true })).toEqual({ ...base, auto_accept: true });
+    const on = { ...base, auto_accept: true };
+    expect(normalizeOfferSettingsInput(on, { auto_accept: false }).auto_accept).toBe(false);
+    expect(normalizeOfferSettingsInput(on, { min_guests: 4 }).auto_accept).toBe(true);
+    expect(normalizeOfferSettingsInput(on, { auto_accept: null }).auto_accept).toBe(true);
+  });
+
+  it('refuses a switch that is not a true or false, naming the field', () => {
+    for (const raw of ['yes', 1, {}, []]) {
+      expect(() => cleanAutoAccept(raw)).toThrow('Turn auto-accept on or off');
+      expect(() => normalizeOfferSettingsInput(base, { auto_accept: raw })).toThrow(
+        expect.objectContaining({ extensions: expect.objectContaining({ code: 'BAD_USER_INPUT', field: 'auto_accept' }) })
+      );
+    }
+    expect(cleanAutoAccept(true)).toBe(true);
+    expect(cleanAutoAccept(false)).toBe(false);
+  });
+
+  it('accepts by itself only with the switch on AND an amount named for the offer basis', () => {
+    const on = { auto_accept: true, min_business: [{ model: 'PER_GUEST' as const, amount: 200 }] };
+    expect(venueAutoAccepts(on, 'PER_GUEST')).toBe(true);
+    // A basis the venue named no amount for: nothing was measured, so the owner answers.
+    expect(venueAutoAccepts(on, 'FLAT')).toBe(false);
+    expect(venueAutoAccepts(on, 'PER_HOUR')).toBe(false);
+    // A free ask, or anything that is not a basis, is never accepted for the owner.
+    expect(venueAutoAccepts(on, 'FREE')).toBe(false);
+    expect(venueAutoAccepts(on, undefined)).toBe(false);
+    // Switch off, or a venue that never saved settings.
+    expect(venueAutoAccepts({ ...on, auto_accept: false }, 'PER_GUEST')).toBe(false);
+    expect(venueAutoAccepts(null, 'PER_GUEST')).toBe(false);
+    expect(venueAutoAccepts(undefined, 'PER_GUEST')).toBe(false);
+  });
+
+  it('freezes the minimum business and minimum spend as they stand, cleaned like every other read', () => {
+    expect(
+      agreedMinimumsOf({
+        min_business: [
+          { model: 'FLAT' as const, amount: 1500.456 },
+          { model: 'PER_HOUR' as const, amount: 0 },
+          { model: 'PER_GUEST' as const, amount: 200 },
+        ],
+        min_spend: 4999.996,
+        auto_accept: true,
+      })
+    ).toEqual({
+      min_business: [
+        { model: 'PER_GUEST', amount: 200 },
+        { model: 'FLAT', amount: 1500.46 },
+      ],
+      min_spend: 5000,
+    });
+    expect(agreedMinimumsOf(null)).toEqual({ min_business: [], min_spend: 0 });
   });
 });

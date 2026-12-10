@@ -1,5 +1,6 @@
 import { Box } from '@mui/material';
 import { StatCard } from '@duncit/ui';
+import { EM_DASH } from '@duncit/table';
 import { useTranslation } from '@duncit/app-settings';
 import type { SocialAnalytics } from '../queries';
 
@@ -27,7 +28,13 @@ export default function SocialKpis({ data, loading }: Readonly<Props>) {
       value: `${(data?.engagement_rate ?? 0).toLocaleString(locale, { maximumFractionDigits: 2 })}%`,
       hint: t('marketing.social.kpiEngagementRateHint'),
     },
-    { key: 'views', label: t('marketing.social.kpiViews'), value: number(data?.views), hint: t('marketing.social.kpiViewsHint') },
+    {
+      key: 'views',
+      label: t('marketing.social.kpiViews'),
+      // No post with a view count is an unknown total, never a zero.
+      value: data && data.views_counted === 0 ? EM_DASH : number(data?.views),
+      hint: t('marketing.social.kpiViewsHint'),
+    },
     {
       key: 'flagged',
       label: t('marketing.social.kpiFlagged'),

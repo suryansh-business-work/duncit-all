@@ -164,7 +164,10 @@ export const trackingInputSchema = z
     utm_campaign: optionalText(L.trackingValue, 'utm_campaign'),
     utm_content: optionalText(L.trackingValue, 'utm_content'),
     referrer: optionalText(L.url, 'referrer'),
-    device: z.enum(['MOBILE', 'TABLET', 'DESKTOP']).nullish().transform((value) => value ?? null),
+    // Upper-cased first: the first duncit.com survey page sent `desktop`, and a copy of it may still be open or cached.
+    device: z
+      .preprocess((value) => (typeof value === 'string' ? value.toUpperCase() : value), z.enum(['MOBILE', 'TABLET', 'DESKTOP']).nullish())
+      .transform((value) => value ?? null),
     locale: optionalText(20, 'locale'),
   })
   .nullish()

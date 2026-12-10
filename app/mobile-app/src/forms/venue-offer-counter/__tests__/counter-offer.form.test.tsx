@@ -86,12 +86,14 @@ describe('VenueOfferCounterForm', () => {
       VENUE,
       { model: VenueOfferModel.PerGuest, rate: 300, min_guests: 8 },
       "We couldn't price these terms.",
+      null,
     );
     fireEvent.changeText(screen.getByTestId('field-offerings'), 'Just the hall');
     expect(mockQuote).toHaveBeenLastCalledWith(
       VENUE,
       { model: VenueOfferModel.PerGuest, rate: 300, min_guests: 8 },
       "We couldn't price these terms.",
+      null,
     );
     // The price at both ends of the guests, the breakdown at the most.
     expect(screen.getByText('You receive ₹2,400 – ₹6,000')).toBeOnTheScreen();
@@ -109,6 +111,7 @@ describe('VenueOfferCounterForm', () => {
     expect(spies.onSend).toHaveBeenCalledWith(
       { model: 'PER_GUEST', rate: 350, min_guests: 10, offerings: ['A projector', '10 chairs'] },
       'Weekend rate',
+      null,
     );
   });
 
@@ -122,11 +125,13 @@ describe('VenueOfferCounterForm', () => {
       VENUE,
       { model: VenueOfferModel.Flat, rate: 7000 },
       "We couldn't price these terms.",
+      null,
     );
     await send();
     expect(spies.onSend).toHaveBeenCalledWith(
       { model: 'FLAT', rate: 7000, offerings: ['A projector', '10 chairs'] },
       '',
+      null,
     );
     // Back on a per-guest price, an empty minimum keeps the one on the table.
     fireEvent.press(screen.getByTestId('venue-offer-counter-model-PER_GUEST'));
@@ -144,7 +149,7 @@ describe('VenueOfferCounterForm', () => {
     expect(screen.getByText('Enter an amount above 0')).toBeOnTheScreen();
     expect(spies.onSend).not.toHaveBeenCalled();
     // Nothing usable is priced.
-    expect(mockQuote).toHaveBeenLastCalledWith(VENUE, null, "We couldn't price these terms.");
+    expect(mockQuote).toHaveBeenLastCalledWith(VENUE, null, "We couldn't price these terms.", null);
   });
 
   it("words the host's counter-back and shows the server's refusal", () => {
@@ -211,7 +216,11 @@ describe('VenueOfferCounterForm — photos', () => {
       ).toBeOnTheScreen(),
     );
     await send();
-    expect(spies.onSend).toHaveBeenCalledWith(expect.objectContaining({ images: [PHOTO] }), '');
+    expect(spies.onSend).toHaveBeenCalledWith(
+      expect.objectContaining({ images: [PHOTO] }),
+      '',
+      null,
+    );
   });
 
   it('removes a photo, and says when photo access is refused', async () => {
@@ -276,6 +285,7 @@ describe('VenueOfferCounterForm — editing one’s own counter', () => {
       EDIT,
       { model: VenueOfferModel.PerGuest, rate: 300, min_guests: 8 },
       "We couldn't price these terms.",
+      null,
     );
     await send();
     expect(spies.onSend).toHaveBeenCalledWith(
@@ -287,6 +297,7 @@ describe('VenueOfferCounterForm — editing one’s own counter', () => {
         images: [PHOTO],
       },
       'Weekend rate',
+      null,
     );
   });
 });

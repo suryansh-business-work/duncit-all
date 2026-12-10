@@ -157,6 +157,10 @@ export interface IAppSettings extends Document {
    * days ahead of today a host's new pod must start, 1-30. A host's own
    * override in the Hosts console wins over it. */
   pod_min_advance_days: number;
+  /** Booking cutoff (Pod Settings): hours before a venue-booked pod starts when
+   * its paid guests are counted against the host's minimum — below it the pod
+   * is cancelled and every guest refunded in full, 1-168. */
+  pod_booking_cutoff_hours: number;
   /** ₹1 bank checks one person may start in 24 hours (Account verification), 1-10.
    * Each check costs Razorpay's validation fee plus the ₹1 it deposits. */
   bank_verification_daily_attempts: number;
@@ -235,6 +239,7 @@ const appSettingsSchema = new Schema<IAppSettings>(
     venue_offer_response_hours_default: { type: Number, default: 24, min: 1, max: 720 },
     venue_offer_max_counters: { type: Number, default: 6, min: 2, max: 20 },
     pod_min_advance_days: { type: Number, default: 2, min: 1, max: 30 },
+    pod_booking_cutoff_hours: { type: Number, default: 24, min: 1, max: 168 },
     bank_verification_daily_attempts: { type: Number, default: 3, min: 1, max: 10 },
     kyc_vendor: { type: String, enum: ['NONE', 'SANDBOX', 'CASHFREE', 'SUREPASS'], default: 'NONE' },
     kyc_vendor_daily_attempts: { type: Number, default: 3, min: 1, max: 10 },

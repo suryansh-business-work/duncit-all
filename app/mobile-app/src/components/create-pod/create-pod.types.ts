@@ -57,6 +57,12 @@ export interface CreatePodFormValues extends FreeJustificationValues {
   venue_offer_offerings: string;
   /** Venue offer: the request note to the venue (optional). */
   venue_offer_note: string;
+  /**
+   * Venue offer: the fewest PAID guests the pod goes ahead with (the host's own
+   * seat never counts), '' = no minimum. Fewer by the booking cutoff and the
+   * pod is cancelled with a full refund to every guest.
+   */
+  min_paid_guests_text: string;
   /** Hidden: the Pod Request whose confirmed slot this pod books ('' = none). */
   partner_request_id: string;
   meeting_platform: string;
@@ -104,6 +110,7 @@ export const blankCreatePodForm: CreatePodFormValues = {
   venue_offer_rate: '',
   venue_offer_offerings: '',
   venue_offer_note: '',
+  min_paid_guests_text: '',
   partner_request_id: '',
   meeting_platform: '',
   meeting_url: '',

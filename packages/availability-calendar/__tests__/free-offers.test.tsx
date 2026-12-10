@@ -159,7 +159,7 @@ describe('a free venue in the venue chat', () => {
 
 describe('a counter the server refuses because the booking is free', () => {
   it('says the booking can only be accepted or declined, and keeps the dialog open', async () => {
-    const quoted = () => ({ data: { venueCounterQuote: { __typename: 'VenueOfferQuoteResult', ok: true, message: null, quote: flatQuote, quote_min: flatQuote } } });
+    const quoted = () => ({ data: { venueCounterQuote: { __typename: 'VenueOfferQuoteResult', ok: true, message: null, quote: flatQuote, quote_min: flatQuote, payout: null } } });
     const refused = () => ({
       errors: [new GraphQLError('This booking is free — the venue can only accept or decline it', { extensions: { code: 'BAD_REQUEST', reason: 'FREE_NO_COUNTER' } })],
     });

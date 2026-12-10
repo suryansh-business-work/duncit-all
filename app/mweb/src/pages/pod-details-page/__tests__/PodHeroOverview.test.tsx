@@ -17,7 +17,8 @@
  * their own extra action rather than a member's.
  */
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { fireEvent, render } from '@testing-library/react';
+import { MockedProvider } from '@apollo/client/testing/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -207,6 +208,52 @@ describe('PodOverview', () => {
     }
 
     expect(onAddStatus).toHaveBeenCalled();
+  });
+
+  describe('the venue booking agreed for the pod', () => {
+    /** The agreement as the pod's host reads it: their own payout only (`Pod.my_venue_agreement`). */
+    const agreement = {
+      __typename: 'VenueAgreementView',
+      agreement_no: 'DA-2026-00042',
+      agreed_at: '2026-12-02T06:30:00.000Z',
+      auto_accepted: false,
+      side: 'HOST',
+      model: 'FLAT',
+      rate: 7000,
+      venue_min_guests: 0,
+      venue_total: 7700,
+      ticket_price: 500,
+      min_paid_guests: 8,
+      confirm_at_paid_guests: 8,
+      max_paid_guests: 19,
+      booking_cutoff_at: '2026-12-04T12:30:00.000Z',
+      payout_min: 916,
+      payout_max: 2136,
+      outcome: null,
+      pdf_url: 'https://api.duncit.com/agreements/DA-2026-00042.pdf?sig=abc',
+    };
+    const withAgreement = (isHost: boolean) =>
+      render(
+        <MockedProvider mocks={[]}>
+          <ThemeProvider theme={testTheme}>
+            <MemoryRouter>
+              <PodOverview pod={pod({ my_venue_agreement: agreement })} isFree={false} isHost={isHost} priceFormat={(amount: number) => `₹${amount}`} onAddStatus={vi.fn()} />
+            </MemoryRouter>
+          </ThemeProvider>
+        </MockedProvider>
+      );
+
+    it('shows the host the agreed terms, their own payout and the contract', () => {
+      withAgreement(true);
+      const card = within(screen.getByRole('region', { name: 'Terms agreed' }));
+      expect(card.getByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
+      expect(card.getByRole('link', { name: 'View contract (PDF)' })).toHaveAttribute('href', agreement.pdf_url);
+    });
+
+    it('shows a member nothing of it, even if a value were there', () => {
+      withAgreement(false);
+      expect(screen.queryByRole('region', { name: 'Terms agreed' })).not.toBeInTheDocument();
+    });
   });
 
   it('renders a pod with no end time on it', () => {

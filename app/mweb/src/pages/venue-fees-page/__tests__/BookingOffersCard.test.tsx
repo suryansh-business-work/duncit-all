@@ -111,7 +111,7 @@ describe('BookingOffersCard', () => {
     expect(sent).toEqual([
       {
         venue_doc_id: 'v1',
-        input: { offers: { min_guests: 12, response_hours: 48, min_business: [{ model: 'PER_GUEST', amount: 250 }], min_spend: 4000, free_booking: false } },
+        input: { offers: { min_guests: 12, response_hours: 48, min_business: [{ model: 'PER_GUEST', amount: 250 }], min_spend: 4000, free_booking: false, auto_accept: false } },
       },
     ]);
     expect(toast.success).toHaveBeenCalledWith('Booking offers saved.');
@@ -120,7 +120,7 @@ describe('BookingOffersCard', () => {
   it('opens on the stored free-bookings switch and saves it with the offers', async () => {
     const { mock, sent } = saveMock();
     const { onSaved } = mount([mock], {
-      settings: { offers: { min_guests: 0, response_hours: 0, min_business: [{ model: 'PER_GUEST', amount: 200 }], min_spend: 0, free_booking: true } },
+      settings: { offers: { min_guests: 0, response_hours: 0, min_business: [{ model: 'PER_GUEST', amount: 200 }], min_spend: 0, free_booking: true, auto_accept: false } },
     });
     const toggle = screen.getByRole('switch', { name: 'Your venue is open for free venue booking for initiatives' });
     expect(toggle).toBeChecked();
@@ -128,7 +128,21 @@ describe('BookingOffersCard', () => {
     fireEvent.click(screen.getByTestId('booking-offers-save'));
 
     await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
-    expect(sent[0]).toMatchObject({ input: { offers: { free_booking: false } } });
+    expect(sent[0]).toMatchObject({ input: { offers: { free_booking: false, auto_accept: false } } });
+  });
+
+  it('turns auto-accept on only after its warning is confirmed, and saves it with the offers', async () => {
+    const { mock, sent } = saveMock();
+    const { onSaved } = mount([mock], {
+      settings: { offers: { min_guests: 0, response_hours: 0, min_business: [{ model: 'PER_GUEST', amount: 200 }], min_spend: 0, free_booking: false, auto_accept: false } },
+    });
+    fireEvent.click(screen.getByRole('switch', { name: 'Auto-accept offers that meet your minimums' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Yes, turn it on' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('booking-offers-save'));
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect(sent[0]).toMatchObject({ input: { offers: { auto_accept: true } } });
   });
 
   it('holds the save until the venue names an amount', async () => {

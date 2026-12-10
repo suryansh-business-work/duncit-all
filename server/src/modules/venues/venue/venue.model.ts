@@ -433,6 +433,8 @@ const venueOfferSettingsSchema = new Schema<IVenueOfferSettings>(
     min_spend: { type: Number, min: 0 },
     // Open to free bookings for initiatives: only then may a host ask for the venue free. Off until the venue turns it on.
     free_booking: { type: Boolean, default: false },
+    // A host's opening offer that meets every minimum is accepted at once and the pod goes live. Off until the owner turns it on.
+    auto_accept: { type: Boolean, default: false },
   },
   { _id: false }
 );

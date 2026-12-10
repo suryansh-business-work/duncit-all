@@ -1,12 +1,14 @@
+import { useMemo } from 'react';
 import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { venueOfferCounterDefaults, venueOfferEditDefaults } from '@duncit/forms/schemas';
 import { currentOfferTerms, offerCounterAllowance } from '@duncit/utils';
 import { counterCopy, editCopy } from './answer-copy';
-import { CounterOfferForm, counterTermsOf, type CounterOfferValues } from './counter-offer';
+import { CounterOfferForm, counterTermsOf, type CounterOfferFormValues, type CounterOfferValues } from './counter-offer';
 import { COUNTER_AS_HOST } from './host/queries';
 import { roundVariables, type OfferTarget } from './offer-target';
+import { podTermsInputOf, podTermsSourceOf, type PodTermsSource } from './pod-terms/pod-terms';
 import { COUNTER_VENUE_OFFER, EDIT_VENUE_OFFER_COUNTER, type OfferTerms } from './queries';
 import { editCounterQuoteSource, hostCounterQuoteSource, venueCounterQuoteSource } from './useCounterQuote';
 import { useOfferMutation } from './useOfferMutation';
@@ -45,11 +47,16 @@ function startingValues(offer: OfferTerms, edit: boolean): CounterOfferValues {
   });
 }
 
+/** A host's counter back may change the pod's ticket and minimum paid guests beside it — a paid pod's only (a free one has no ticket). */
+const hostPodTerms = (offer: OfferTerms, side: OfferTarget['side'], edit: boolean): PodTermsSource | null =>
+  !edit && side === 'HOST' ? podTermsSourceOf(offer) : null;
+
 /**
  * One side's own terms for a booking, sent for the round it read; the other
  * side then accepts, rejects or counters. A new counter starts from the terms on
  * the table and says how many counters the side has left; an edit starts from
- * the side's own counter and replaces it.
+ * the side's own counter and replaces it. A host's counter back also carries
+ * the pod terms they changed beside it (`pod_terms`, only what changed).
  */
 export default function CounterOfferDialog({ open, offer, target, mode = 'counter', onClose, onDone }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -58,13 +65,16 @@ export default function CounterOfferDialog({ open, offer, target, mode = 'counte
   const mutation = useOfferMutation(document, target, onClose, onDone);
   const copy = edit ? editCopy(t) : counterCopy(t, target.side);
   const allowance = edit ? null : offerCounterAllowance(offer, target.side);
+  const podTerms = useMemo(() => hostPodTerms(offer, target.side, edit), [offer, target.side, edit]);
   const formId = `counter-offer-${offer.slot_id}`;
   const close = () => {
     mutation.clearError();
     onClose();
   };
-  const submit = async (values: CounterOfferValues) => {
-    await mutation.run({ terms: counterTermsOf(values), note: values.note.trim() || null, ...roundVariables(offer.round) }, copy.done);
+  const submit = async (values: CounterOfferFormValues) => {
+    const podTermsInput = podTermsInputOf(podTerms, values);
+    const changed = podTermsInput ? { pod_terms: podTermsInput } : {};
+    await mutation.run({ terms: counterTermsOf(values), note: values.note.trim() || null, ...roundVariables(offer.round), ...changed }, copy.done);
   };
 
   return (
@@ -91,6 +101,7 @@ export default function CounterOfferDialog({ open, offer, target, mode = 'counte
             quote={quote}
             maxGuests={offer.pax}
             defaultValues={startingValues(offer, edit)}
+            podTerms={podTerms}
             onSubmit={submit}
           />
         )}

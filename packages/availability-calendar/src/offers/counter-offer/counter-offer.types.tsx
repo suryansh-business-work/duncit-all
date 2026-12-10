@@ -1,7 +1,11 @@
 import { venueOfferCounterTermsOf, type VenueOfferCounterValues } from '@duncit/forms/schemas';
+import type { PodTermsValues } from '../pod-terms/pod-terms';
 import type { CounterTerms } from '../useCounterQuote';
 
 export type CounterOfferValues = VenueOfferCounterValues;
+
+/** The counter form's values: the counter, and the pod terms a host may change beside it ('' when not asked). */
+export type CounterOfferFormValues = CounterOfferValues & PodTermsValues;
 
 /** The minimum goes only with a per-guest price; the rule is shared with the native app (@duncit/forms). */
 export {

@@ -18,6 +18,10 @@ export const MIN_POD_MIN_ADVANCE_DAYS = 1;
 /** The most days an admin may set. */
 export const MAX_POD_MIN_ADVANCE_DAYS = 30;
 
+/** The booking cutoff's bounds in hours (Admin > Pods > Pod Settings), exactly as the server keeps them. */
+export const MIN_POD_BOOKING_CUTOFF_HOURS = 1;
+export const MAX_POD_BOOKING_CUTOFF_HOURS = 168;
+
 /** A whole number of days inside the admin's range, or `null` when it is not one. */
 export function podMinAdvanceDaysOrNull(value: unknown): number | null {
   if (typeof value === 'string' && value.trim() === '') return null;

@@ -266,6 +266,10 @@ export const podTypeDefs = /* GraphQL */ `
     venue_approval_status: PodVenueApproval!
     "What the venue said when it turned this pod down. Only the pod's hosts and staff read it; everyone else, and every pod that was not declined, reads null."
     venue_decline_reason: String
+    "The fewest paid guests (the host's seat never counts) the host runs this venue-booked pod with: fewer by the booking cutoff and it is cancelled with a full refund. Null when the pod has no such check."
+    min_paid_guests: Int
+    "The venue booking's agreement (contract) as the caller's side reads it — the pod's hosts the HOST side, the venue's owner the VENUE side, each with only their own payout. Null for everyone else and before both sides agreed."
+    my_venue_agreement: VenueAgreementView
     "The Auto Pod offer this pod materialized from — null for ordinary pods."
     auto_pod_id: ID
     """
@@ -453,6 +457,8 @@ export const podTypeDefs = /* GraphQL */ `
     pod_amount: Int
     pod_occurrence: PodOccurrence
     no_of_spots: Int
+    "Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check."
+    min_paid_guests: Int
     pod_info: String
     what_this_pod_offers: [String!]
     available_perks: [String!]
@@ -598,6 +604,8 @@ export const podTypeDefs = /* GraphQL */ `
     pod_amount: Int
     pod_occurrence: PodOccurrence
     no_of_spots: Int
+    "Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check."
+    min_paid_guests: Int
     pod_info: String
     what_this_pod_offers: [String!]
     available_perks: [String!]

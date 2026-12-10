@@ -3,6 +3,7 @@ import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
 import CollaboratorsField from '../../../components/CollaboratorsField';
 import type { SocialPlatform } from '../queries';
+import InstagramOptionsFields from './InstagramOptionsFields';
 import PlatformChecks from './PlatformChecks';
 import PostMediaField from './PostMediaField';
 import PostOptionsFields from './PostOptionsFields';
@@ -17,6 +18,8 @@ interface Props {
   textHint: string;
   /** The post's type and its captions per network; left out for a post to one network that has neither. */
   withOptions?: boolean;
+  /** Instagram's alt text and reel settings; left out where the post does not carry them (a campaign's posts). */
+  withInstagramSettings?: boolean;
 }
 
 /**
@@ -24,7 +27,7 @@ interface Props {
  * limit, its media, how it shows, and Instagram's own extras. Shared by the
  * composer and a campaign's posts, so both are held to the same rules.
  */
-export default function PostContentFields({ control, setValue, platforms, textHint, withOptions = true }: Readonly<Props>) {
+export default function PostContentFields({ control, setValue, platforms, textHint, withOptions = true, withInstagramSettings = true }: Readonly<Props>) {
   const { t } = useTranslation();
   const [text, media, collaborators, postType, captions] = useWatch({ control, name: ['text', 'media', 'collaborators', 'post_type', 'captions'] });
   // Only Instagram takes collaborators; the field shows, and is sent, only when it is picked.
@@ -66,6 +69,7 @@ export default function PostContentFields({ control, setValue, platforms, textHi
           )}
         />
       )}
+      {toInstagram && withInstagramSettings && <InstagramOptionsFields control={control} postType={postType} media={media} />}
     </>
   );
 }

@@ -11,9 +11,10 @@ import { VenueSlotModel, type IVenueSlot } from '@modules/venues/venueSlot/venue
 import { withTransaction } from '@utils/mongoTransaction';
 import { VenueBookingLockModel } from '@modules/venues/venuePricing/venueBookingLock.model';
 import { loadVenue, spaceCapacity, type HoldRef } from '@modules/venues/venuePricing/venuePricing.service';
-import { venueOfferSettingsOf } from '@modules/venues/venue/venue.offerSettings';
+import { agreedMinimumsOf, venueOfferSettingsOf } from '@modules/venues/venue/venue.offerSettings';
 import { currentTerms } from './venueOffer.view';
 import type {
+  AgreedMinimums,
   FreeJustification,
   OfferCharges,
   OfferQuote,
@@ -130,6 +131,8 @@ export async function holdWindow(opts: WindowHoldOptions): Promise<IVenueSlot> {
       move: 0,
       free_pod: !!opts.freePod,
       free_justification: opts.freeJustification ?? null,
+      // Agreed as it is placed (the venue's own pod, an auto-accepted offer): judged on today's minimums from now on.
+      agreed_minimums: opts.agreed ? agreedMinimumsOf(venue.settings?.offers) : null,
     };
     const [slot] = await VenueSlotModel.create(
       [
@@ -177,9 +180,11 @@ export function basisOf(slot: { offer: VenueOffer | null }): IVenueSlot['price_b
 /**
  * Both sides agreed the terms on the table: freeze them as the booking's price
  * (what settlement reads), record who closed it, and price extra hours at the
- * agreed hourly rate. Saving is the caller's.
+ * agreed hourly rate. `minimums` are the venue's minimums as they stand now,
+ * frozen with the terms so a later change of settings never moves this
+ * booking; left out on windows the venue named itself. Saving is the caller's.
  */
-export function freezeAgreedTerms(slot: IVenueSlot, by: VenueOfferParty, at = new Date()) {
+export function freezeAgreedTerms(slot: IVenueSlot, by: VenueOfferParty, at = new Date(), minimums: AgreedMinimums | null = null) {
   const offer = slot.offer;
   if (!offer) return;
   const terms = currentTerms(offer);
@@ -196,6 +201,7 @@ export function freezeAgreedTerms(slot: IVenueSlot, by: VenueOfferParty, at = ne
   slot.price_basis = basisOf(slot);
   offer.status = 'ACCEPTED';
   offer.expires_at = null;
+  offer.agreed_minimums = minimums;
   slot.price_snapshot = { ...terms.quote, confirmed_at: at };
   slot.price = terms.quote.venue_payout;
   slot.overtime_rate = terms.model === 'PER_HOUR' ? terms.rate : 0;

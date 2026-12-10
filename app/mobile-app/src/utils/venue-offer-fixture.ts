@@ -1,4 +1,5 @@
-import type { OfferQuote, OfferTerms } from '@/components/venue-offer/offer-format';
+import type { OfferQuote } from '@/components/venue-offer/offer-format';
+import type { VenueAgreement } from '@/components/venue-offer/VenueAgreementCard';
 import {
   FreeArrangementReason,
   PodMessageType,
@@ -9,7 +10,7 @@ import {
   VenuePricingModel,
 } from '@/generated/graphql/graphql';
 import type { OfferReviseAnswers } from '@/hooks/useOfferRevise';
-import type { HostOfferAnswers } from '@/hooks/usePodVenueOffer';
+import type { HostOfferAnswers, PodVenueOffer } from '@/hooks/usePodVenueOffer';
 import type { VenueChatMessage, VenueChatRoom } from '@/hooks/useVenueChat';
 import type { VenueOfferAnswers } from '@/hooks/useVenueOfferAnswers';
 
@@ -42,10 +43,14 @@ export const offerQuote = (venuePayout: number, total: number, pax = 20): OfferQ
   deposit: 0,
 });
 
+/** The live offer as `podVenueOffer` reads it (the terms, the pod's own ticket and minimum, the agreement). */
+type OfferTerms = PodVenueOffer;
+
 /**
  * A host's per-guest offer for 20 guests, at least 8 paid for, waiting on the
  * venue (round 1) — three counters a side, none used yet; a priced booking for
- * a paid pod, so no free reason.
+ * a paid pod (₹500 a ticket, no minimum paid guests yet), so no free reason,
+ * and nothing agreed.
  */
 export const offerTerms = (over: Partial<OfferTerms> = {}): OfferTerms => ({
   slot_id: 'slot-1',
@@ -74,6 +79,30 @@ export const offerTerms = (over: Partial<OfferTerms> = {}): OfferTerms => ({
   quote: offerQuote(6000, 6600, 20),
   quote_min: offerQuote(2400, 2640, 8),
   counter: null,
+  ticket_price: 500,
+  min_paid_guests: null,
+  agreement: null,
+  ...over,
+});
+
+/**
+ * A booking both sides agreed, as the host reads it: ₹6,600 for the venue,
+ * ₹500 a ticket, going ahead at 8 paid guests (up to 19) by the cutoff — the
+ * host takes home ₹916 to ₹2,136 — still waiting for the cutoff.
+ */
+export const agreementView = (over: Partial<VenueAgreement> = {}): VenueAgreement => ({
+  agreement_no: 'AGR-000042',
+  auto_accepted: false,
+  venue_total: 6600,
+  ticket_price: 500,
+  min_paid_guests: 8,
+  confirm_at_paid_guests: 8,
+  max_paid_guests: 19,
+  booking_cutoff_at: '2026-09-01T10:00:00.000Z',
+  payout_min: 916,
+  payout_max: 2136,
+  outcome: null,
+  pdf_url: 'https://api.duncit.com/agreements/AGR-000042.pdf?sig=abc',
   ...over,
 });
 

@@ -855,5 +855,52 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       loadFailed: "We couldn't load the upcoming bookings. Please try again.",
       payout: 'You receive {amount}',
     },
+    // A venue booking's money and its contract, kept short so anyone can read
+    // it at a glance. The payout is private: each side only ever sees its own.
+    // Shared by Create Pod, the venue chat, Your pods and the venue's bookings
+    // on mWeb, the Partners console and the native apps.
+    agreement: {
+      // The host's own pod terms beside an offer or an answer.
+      ticketPrice: 'Ticket price (₹)',
+      ticketPriceHint: 'What each guest pays.',
+      minPaidGuests: 'Minimum paid guests',
+      minPaidGuestsHint: 'Your seat does not count. From 1 to {max}.',
+      minPaidGuestsInfo:
+        'If fewer guests have paid by the booking cutoff, the pod is cancelled, every guest gets a full refund and the venue’s time is freed. Leave it empty to run the pod with any number of guests.',
+      minPaidGuestsInvalid: 'Enter a whole number from 1 to {max}',
+      ticketPriceInvalid: 'Enter a whole amount from 1 to {max}',
+      capacity: 'Capacity: {paid} paid guests + you',
+      // The private payout under an offer.
+      payoutTitle: 'Your payout',
+      payoutPrivate: 'Only you can see this.',
+      payoutMin: 'Least',
+      payoutMinAt: 'at {count} paid guests',
+      payoutMax: 'Most',
+      payoutMaxAt: 'when all {count} seats sell',
+      payoutRange: '{min} min / {max} max',
+      payoutLoading: 'Working out your payout…',
+      confirmsAt: 'Pod goes ahead at {count} paid guests. Your seat does not count.',
+      // The Agreed card.
+      title: 'Terms agreed',
+      hostAgreed: 'Host agreed',
+      venueAgreed: 'Venue agreed',
+      autoAccepted: 'Booked automatically — the offer met the venue’s minimums.',
+      number: 'Agreement {no}',
+      venueCost: 'Venue cost',
+      ticket: 'Ticket',
+      guests: 'Paid guests',
+      guestsRange: '{min} to {max}',
+      cutoff: 'Booking cutoff',
+      rule: 'Fewer than {count} paid guests by {cutoff}: the pod is cancelled and every guest gets a full refund.',
+      noRule: 'No minimum — the pod runs with any number of guests.',
+      viewPdf: 'View contract (PDF)',
+      sent: 'A copy was sent to your email and WhatsApp.',
+      state: {
+        booked: 'Booked',
+        waiting: 'Waiting for the booking cutoff',
+        confirmed: 'Going ahead',
+        cancelled: 'Cancelled — guests refunded',
+      },
+    },
   },
 };

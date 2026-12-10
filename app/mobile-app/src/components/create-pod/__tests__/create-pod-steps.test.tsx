@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { useForm, type UseFormReturn } from 'react-hook-form';
 import { format } from 'date-fns';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Text } from 'tamagui';
@@ -19,9 +19,10 @@ import {
   type CreatePodVenue,
 } from '@/components/create-pod/create-pod.types';
 import type { VenueQuoteState } from '@/components/create-pod/steps/VenueSlotStep/VenueQuoteCard';
-import { VenuePricingModel } from '@/generated/graphql/graphql';
+import { VenueOfferParty, VenuePricingModel } from '@/generated/graphql/graphql';
 import { usePotentialEarnings } from '@/hooks/usePotentialEarnings';
 import { startOfDayInZone } from '@duncit/utils';
+import { useMeStore, type MeData } from '@/stores/me.store';
 import { appFormatter } from '@/utils/app-formatter';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -150,14 +151,17 @@ function OfferHarness({
   initial = {},
   venues = [venue],
   quote = noQuote,
+  onForm,
 }: Readonly<{
   initial?: Partial<CreatePodFormValues>;
   venues?: CreatePodVenue[];
   quote?: VenueQuoteState;
+  onForm?: (form: UseFormReturn<CreatePodFormValues, any, CreatePodFormValues>) => void;
 }>) {
   const form = useForm<CreatePodFormValues, any, CreatePodFormValues>({
     defaultValues: { ...blankCreatePodForm, ...instantVenue, ...initial },
   });
+  onForm?.(form);
   return <VenueOfferStep form={form} venues={venues} quote={quote} currencySymbol="₹" />;
 }
 
@@ -688,6 +692,85 @@ describe('VenueOfferStep', () => {
     );
     expect(screen.getByTestId('create-pod-quote-error')).toBeOnTheScreen();
     expect(screen.queryByTestId('create-pod-venue-quote')).toBeNull();
+  });
+
+  describe('minimum paid guests and the host payout', () => {
+    const paid = { venue_offer_model: 'FLAT', no_of_spots_text: '20', pod_type: 'PAID' };
+    const payout = {
+      result: {
+        ok: true,
+        message: null,
+        payout: {
+          side: VenueOfferParty.Host,
+          min: { paid_guests: 8, amount: 916 },
+          max: { paid_guests: 19, amount: 2136 },
+        },
+      },
+      error: null,
+      isLoading: false,
+    };
+
+    afterEach(() => useMeStore.setState({ data: undefined }));
+
+    it("asks a paid pod's minimum beside its offer, with the host's own payout", () => {
+      renderWithProviders(<OfferHarness initial={paid} quote={{ ...noQuote, payout }} />);
+      expect(screen.getByTestId('field-min_paid_guests_text')).toBeOnTheScreen();
+      expect(screen.getByTestId('min_paid_guests_text-capacity')).toHaveTextContent(
+        'Capacity: 19 paid guests + you',
+      );
+      fireEvent.changeText(screen.getByTestId('field-min_paid_guests_text'), '8');
+      expect(screen.getByTestId('min_paid_guests_text-rule')).toHaveTextContent(
+        'Pod goes ahead at 8 paid guests. Your seat does not count.',
+      );
+      expect(screen.getByTestId('create-pod-payout-range')).toHaveProp(
+        'aria-label',
+        '₹916 min / ₹2,136 max',
+      );
+    });
+
+    it('asks none for a free pod or a free venue', () => {
+      const { unmount } = renderWithProviders(
+        <OfferHarness initial={{ ...paid, pod_type: 'FREE' }} />,
+      );
+      expect(screen.queryByTestId('field-min_paid_guests_text')).toBeNull();
+      unmount();
+      renderWithProviders(
+        <OfferHarness
+          initial={{ ...paid, venue_offer_model: 'FREE' }}
+          venues={[{ ...venue, offer_free_booking: true }]}
+        />,
+      );
+      expect(screen.queryByTestId('field-min_paid_guests_text')).toBeNull();
+    });
+
+    it("asks none at the host's own venue", () => {
+      useMeStore.setState({ data: { me: { user_id: 'me-1' } as unknown as MeData['me'] } });
+      renderWithProviders(<OfferHarness initial={paid} />);
+      expect(screen.queryByTestId('field-min_paid_guests_text')).toBeNull();
+    });
+
+    it("drops a drafted minimum once the host's own venue is picked, so a hidden field never holds the step", async () => {
+      useMeStore.setState({ data: { me: { user_id: 'me-1' } as unknown as MeData['me'] } });
+      let form: UseFormReturn<CreatePodFormValues, any, CreatePodFormValues> | undefined;
+      renderWithProviders(
+        <OfferHarness
+          initial={{ ...paid, min_paid_guests_text: '25' }}
+          onForm={(f) => (form = f)}
+        />,
+      );
+      await waitFor(() => expect(form?.getValues('min_paid_guests_text')).toBe(''));
+    });
+
+    it('keeps a minimum typed at another partner’s venue', () => {
+      let form: UseFormReturn<CreatePodFormValues, any, CreatePodFormValues> | undefined;
+      renderWithProviders(
+        <OfferHarness
+          initial={{ ...paid, min_paid_guests_text: '8' }}
+          onForm={(f) => (form = f)}
+        />,
+      );
+      expect(form?.getValues('min_paid_guests_text')).toBe('8');
+    });
   });
 });
 

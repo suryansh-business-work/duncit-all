@@ -1,5 +1,5 @@
 import { Card, Stack, Typography } from '@mui/material';
-import { HostOfferActions, OfferTermsPanel, usePodVenueOffer } from '@duncit/availability-calendar';
+import { HostOfferActions, OfferTermsPanel, VenueAgreementCard, usePodVenueOffer } from '@duncit/availability-calendar';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
@@ -19,8 +19,9 @@ interface Props {
  * receives from its minimum guests to the pod's spots, what the venue is asked
  * to provide, the notes, until when it may be answered, and — while the
  * venue's counter waits on the host — Accept, Reject or Counter back (a free
- * pod or a free venue is only accepted or declined). Nothing for a pod with no
- * live offer. Native twin: VenueOfferCard.
+ * pod or a free venue is only accepted or declined) — and once both sides agreed,
+ * the agreed terms with the host's own payout and the contract. Nothing for a pod
+ * with no live offer. Native twin: VenueOfferCard.
  */
 export default function VenueOfferCard({ podId, podTitle, venueName, podIsFree, onAnswered }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -38,6 +39,7 @@ export default function VenueOfferCard({ podId, podTitle, venueName, podIsFree, 
           {t('mweb.venueOffer.title')}
         </Typography>
         <OfferTermsPanel offer={offer} podIsFree={free} side="HOST" />
+        {offer.agreement && <VenueAgreementCard agreement={offer.agreement} />}
         <HostOfferActions
           offer={offer}
           subject={{ pod_id: podId, pod_title: podTitle, venue_name: venueName }}

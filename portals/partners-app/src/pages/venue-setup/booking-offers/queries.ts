@@ -27,6 +27,7 @@ export const MY_VENUES_OFFERS = gql`
           }
           min_spend
           free_booking
+          auto_accept
         }
       }
     }

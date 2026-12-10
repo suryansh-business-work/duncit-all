@@ -89,6 +89,8 @@ export const settingsTypeDefs = gql`
     venue_offer_max_counters: Int!
     "Minimum Advance Days for Pod Creation: a host's new pod must start at least this many calendar days after today (1-30). A host's own override wins over it."
     pod_min_advance_days: Int!
+    "Booking cutoff: hours before a venue-booked pod starts when its paid guests are counted against the host's minimum paid guests. Fewer, and the pod is cancelled with a full refund to every guest and the venue's time freed (1-168, default 24)."
+    pod_booking_cutoff_hours: Int!
     "Club Admin host engagement: days without a completed pod before a host is flagged inactive (1-90, default 14)."
     host_inactivity_days: Int!
     "Completed pods per calendar month (admin time zone) that score a host 100%; fewer scores proportionally less (1-100, default 8)."
@@ -287,6 +289,8 @@ export const settingsTypeDefs = gql`
     venue_offer_max_counters: Int
     "Minimum Advance Days for Pod Creation, 1-30 (an out-of-range number is held to the nearest end)."
     pod_min_advance_days: Int
+    "Booking cutoff in hours before the pod starts, 1-168 (an out-of-range number is held to the nearest end)."
+    pod_booking_cutoff_hours: Int
     "Days without a completed pod before a host is inactive, 1-90 (held to the nearest end)."
     host_inactivity_days: Int
     "Monthly completed-pod target per host, 1-100 (held to the nearest end)."

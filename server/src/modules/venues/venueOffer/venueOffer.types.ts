@@ -187,6 +187,19 @@ export interface VenueOffer extends VenueOfferProposal {
   free_pod?: boolean;
   /** Why a FREE offer is free; null on priced offers and older rows. */
   free_justification?: FreeJustification | null;
+  /**
+   * The venue's minimums (Fees & Minimum Spend) as they stood when both sides
+   * agreed: the booking is judged on these afterwards, so a venue changing its
+   * settings later never moves a booking it already accepted. Null before
+   * accept and on bookings agreed before minimums were frozen.
+   */
+  agreed_minimums?: AgreedMinimums | null;
+}
+
+/** A venue's minimum business and minimum spend, frozen with an agreed booking. */
+export interface AgreedMinimums {
+  min_business: Array<{ model: VenueOfferModel; amount: number }>;
+  min_spend: number;
 }
 
 /** A free venue or a free pod: the venue may only accept or decline, and neither side counters. */
@@ -204,3 +217,45 @@ export interface VenuePriceBasis {
 
 /** The largest per-unit or flat amount an offer may name, in rupees. */
 export const MAX_OFFER_RATE = 10_000_000;
+
+/** How a pod's minimum paid guests stood at its booking cutoff. */
+export type VenueAgreementOutcome = 'CONFIRMED' | 'CANCELLED';
+
+/**
+ * What a host and a venue agreed for one booking — written on the pod once
+ * both did (the venue accepting, the host accepting the venue's counter, or a
+ * venue that accepts offers meeting its minimums by itself), and sent to both
+ * as a PDF by email and on WhatsApp. Each side only ever reads its own payout.
+ */
+export interface VenueAgreement {
+  agreement_no: string;
+  agreed_at: Date;
+  /** Who accepted the last terms. */
+  closed_by: VenueOfferParty;
+  /** The venue's auto-accept took it: nobody pressed accept. */
+  auto_accepted: boolean;
+  venue_slot_id: unknown;
+  venue_id: unknown;
+  venue_owner_user_id: unknown;
+  round: number;
+  model: OfferModel;
+  rate: number;
+  /** The fewest people the venue is paid for (0 = whoever comes). */
+  venue_min_guests: number;
+  /** What the booking costs the pod at a full pod, Duncit's commission included. */
+  venue_total: number;
+  ticket_price: number;
+  /** The host's own minimum paid guests; null = no cutoff check (a pod from before the rule). */
+  min_paid_guests: number | null;
+  /** The paid guests the payouts' MIN is worked out at. */
+  confirm_at_paid_guests: number;
+  max_paid_guests: number;
+  /** When paid guests are counted against `min_paid_guests`; null without one. */
+  booking_cutoff_at: Date | null;
+  host_payout_min: number;
+  host_payout_max: number;
+  venue_payout_min: number;
+  venue_payout_max: number;
+  outcome: VenueAgreementOutcome | null;
+  outcome_at: Date | null;
+}

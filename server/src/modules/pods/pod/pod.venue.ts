@@ -13,6 +13,7 @@ import { LocationModel } from '@modules/platform/location/location.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { venueService } from '@modules/venues/venue/venue.service';
 import { venueSuitsCategories } from '@modules/venues/venue/venue.categories';
+import { venueAutoAccepts } from '@modules/venues/venue/venue.offerSettings';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { notifyFreeSlotBooked, venueSlotService } from '@modules/venues/venueSlot/venueSlot.service';
 import { transferPartnerRequestHold } from '@modules/venues/venueSlot/venueSlot.partnerHold';
@@ -28,6 +29,7 @@ import type { IVenueSlot } from '@modules/venues/venueSlot/venueSlot.model';
 import {
   FREE_OFFER_MODEL,
   type FreeJustification,
+  type OfferCharges,
   type OfferQuote,
   type VenueOfferRequest,
 } from '@modules/venues/venueOffer/venueOffer.types';
@@ -55,6 +57,10 @@ export interface ResolvedVenueOffer {
   quote: OfferQuote;
   own: boolean;
   freeJustification?: FreeJustification | null;
+  /** The venue accepts it by itself (Fees & Minimum Spend › auto-accept): the pod goes live once it is placed. */
+  autoAccepted?: boolean;
+  /** What the price was worked out from, for the payout: the venue's charges, the fewest people it is paid for and the window. */
+  priced?: { charges: OfferCharges | null; min_guests: number; start: Date; end: Date };
 }
 
 /** The pod fields a venue booking reads, notifies with, and writes back. */
@@ -484,9 +490,12 @@ async function openingAsk(venueId: string, offer: VenueOfferRequest, pax: number
     import('@modules/venues/venueOffer/venueOffer.ask'),
   ]);
   return {
-    min_guests: await openingMinimum(venue, { space_label: offer.space_label, pax }),
-    offerings: offer.offerings == null ? [] : ask.cleanOfferings(offer.offerings, true),
-    note: ask.cleanOfferNote(offer.note),
+    ask: {
+      min_guests: await openingMinimum(venue, { space_label: offer.space_label, pax }),
+      offerings: offer.offerings == null ? [] : ask.cleanOfferings(offer.offerings, true),
+      note: ask.cleanOfferNote(offer.note),
+    },
+    offers: venue.settings?.offers ?? null,
   };
 }
 
@@ -520,12 +529,13 @@ export async function resolveVenueOfferForCreate(
   const spots = Math.floor(Number(input.no_of_spots) || 0);
   const pax = spots > 0 ? spots : Math.floor(Number(input.venue_offer.pax) || 0);
   const freeJustification = await freeOfferJustification(input.venue_offer, input.pod_type, actorUserId);
+  const opening = await openingAsk(input.venue_id, input.venue_offer, pax);
   // The raw justification stops here; the checked one travels beside the request.
   const request: VenueOfferRequest = {
     ...input.venue_offer,
     free_justification: null,
     pax,
-    ...(await openingAsk(input.venue_id, input.venue_offer, pax)),
+    ...opening.ask,
   };
   // The venue's business amount and minimum spend hold here — for create, edit and resubmit alike.
   const prepared = await venueOfferService.prepare(input.venue_id, request, input.reroute_pod_id ?? undefined, {
@@ -536,7 +546,18 @@ export async function resolveVenueOfferForCreate(
   input.pod_date_time = prepared.start.toISOString();
   input.pod_end_date_time = prepared.end.toISOString();
   const own = (input.pod_hosts_id ?? []).map(String).includes(prepared.ownerUserId);
-  return { request, quote: prepared.quote, own, freeJustification };
+  // Met every minimum (`prepare` refuses it otherwise) on a basis the venue named an amount for, for a paid pod:
+  // the venue that turned auto-accept on takes it now. Never a free ask, a free pod or the host's own venue.
+  const autoAccepted =
+    !own && !freeJustification && !isFreePod({ pod_type: input.pod_type }) && venueAutoAccepts(opening.offers, request.model);
+  return {
+    request,
+    quote: prepared.quote,
+    own,
+    freeJustification,
+    autoAccepted,
+    priced: { charges: prepared.charges, min_guests: prepared.min_guests, start: prepared.start, end: prepared.end },
+  };
 }
 
 /**
@@ -603,6 +624,7 @@ export async function placeVenueOfferForPod(
       freePod: isFreePod(doc),
       justification: offer.freeJustification ?? null,
       hostUserId: leadHostOf(doc.pod_hosts_id),
+      autoAccept: !!offer.autoAccepted,
     });
   } catch (e) {
     if (opts.deleteOnConflict) await doc.deleteOne();
@@ -614,8 +636,13 @@ export async function placeVenueOfferForPod(
   await doc.save();
   // The host's own venue hears nothing (the owner is the host); every other
   // venue gets the offer in its chat, its app, its inbox and on WhatsApp — with
-  // the whole of it, not just that a slot was asked for.
+  // the whole of it, not just that a slot was asked for. An offer the venue
+  // accepted by itself is announced as accepted, and both sides get the contract.
   if (!offer.own) venueOfferService.announcePlaced(slot);
+  if (offer.autoAccepted) {
+    const { finaliseVenueAgreement } = await import('@modules/venues/venueOffer/venueOffer.agreement');
+    await finaliseVenueAgreement(String(doc._id), { closedBy: 'VENUE', autoAccepted: true });
+  }
   return slot;
 }
 

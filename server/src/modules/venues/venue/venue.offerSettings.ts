@@ -37,6 +37,12 @@ export interface IVenueOfferSettings {
   min_spend: number;
   /** The venue is open to free bookings for initiatives: hosts may then ask for it free (offer model FREE). */
   free_booking: boolean;
+  /**
+   * A host's opening offer that meets every amount here is accepted at once and
+   * the pod goes live, without the owner answering it. Only on a basis the
+   * venue named an amount for, never for a free ask or a free pod.
+   */
+  auto_accept: boolean;
 }
 
 export const VENUE_OFFER_SETTINGS_MAX = { minGuests: 1000, responseHours: 720 } as const;
@@ -72,7 +78,30 @@ export const toOfferSettingsPub = (s?: Partial<IVenueOfferSettings> | null): IVe
   min_spend: toMinSpendPub(s?.min_spend),
   // Only an explicit yes opens it: a venue that never saved the switch takes no free bookings.
   free_booking: s?.free_booking === true,
+  // Same: only an owner who turned it on (and saw the warning) has offers accepted for them.
+  auto_accept: s?.auto_accept === true,
 });
+
+/**
+ * Whether this venue accepts a host's opening offer on this basis by itself:
+ * its switch is on and it named an amount for the basis — a basis with no
+ * amount has nothing the offer was measured against, so the owner answers it.
+ * Free asks are never accepted for the owner. The offer must already have met
+ * the venue's minimums (assertHostPriceMeetsVenue / assertHostMinGuestsMeetVenue).
+ */
+export function venueAutoAccepts(offers: Partial<IVenueOfferSettings> | null | undefined, model: unknown): boolean {
+  const pub = toOfferSettingsPub(offers);
+  return pub.auto_accept && isModel(model) && pub.min_business.some((row) => row.model === model);
+}
+
+/** The venue's minimum business and minimum spend as they stand, to freeze with an agreed booking. */
+export function agreedMinimumsOf(offers: Partial<IVenueOfferSettings> | null | undefined): {
+  min_business: IVenueMinBusiness[];
+  min_spend: number;
+} {
+  const pub = toOfferSettingsPub(offers);
+  return { min_business: pub.min_business, min_spend: pub.min_spend };
+}
 
 /**
  * A host may ask this venue for the window free only while it is open to free
@@ -207,12 +236,19 @@ export function normalizeOfferSettingsInput(
     min_business: given(input.min_business) ? cleanMinBusiness(input.min_business) : base.min_business,
     min_spend: given(input.min_spend) ? cleanMinSpend(input.min_spend) : base.min_spend,
     free_booking: given(input.free_booking) ? cleanFreeBooking(input.free_booking) : base.free_booking,
+    auto_accept: given(input.auto_accept) ? cleanAutoAccept(input.auto_accept) : base.auto_accept,
   };
 }
 
 /** The free-bookings switch an owner (or staff) sends: a true/false, nothing else. */
 export function cleanFreeBooking(raw: unknown): boolean {
   if (typeof raw !== 'boolean') throw refuse('Turn free bookings on or off', 'free_booking');
+  return raw;
+}
+
+/** The auto-accept switch an owner (or staff) sends: a true/false, nothing else. */
+export function cleanAutoAccept(raw: unknown): boolean {
+  if (typeof raw !== 'boolean') throw refuse('Turn auto-accept on or off', 'auto_accept');
   return raw;
 }
 

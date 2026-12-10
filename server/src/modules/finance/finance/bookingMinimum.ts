@@ -18,12 +18,25 @@ const HOUR_MS = 3_600_000;
 /** A slot's pricing mode as the offer basis the venue's amounts are keyed on. */
 const BASIS_OF_MODE: Record<string, string> = { PER_PAX: 'PER_GUEST', HOURLY: 'PER_HOUR', FLAT: 'FLAT' };
 
-/** The basis a slot pays the venue on: its agreed basis when it has one, else its pricing mode. */
+/** The terms an offer was agreed on: the venue's counter when it had the last word, else the host's. */
+type AgreedOffer = { status?: string | null; model?: string | null; counter?: { model?: string | null } | null };
+
+/**
+ * The basis a slot pays the venue on: its agreed per-guest basis when it has
+ * one, else the model of the offer both sides accepted (a held offer is
+ * written with a FLAT pricing mode whatever it was agreed on), else its
+ * pricing mode.
+ */
 export function slotBasisOf(
-  slot: { price_basis?: { model?: string | null } | null; pricing_mode?: string | null } | null | undefined
+  slot:
+    | { price_basis?: { model?: string | null } | null; pricing_mode?: string | null; offer?: AgreedOffer | null }
+    | null
+    | undefined
 ): string | null {
   if (!slot) return null;
-  return slot.price_basis?.model ?? BASIS_OF_MODE[slot.pricing_mode ?? ''] ?? null;
+  const offer = slot.offer?.status === 'ACCEPTED' ? slot.offer : null;
+  const agreedModel = offer ? (offer.counter?.model ?? offer.model ?? null) : null;
+  return slot.price_basis?.model ?? agreedModel ?? BASIS_OF_MODE[slot.pricing_mode ?? ''] ?? null;
 }
 
 /** Whole and part hours between two instants; 0 when either is missing or they are out of order. */
@@ -53,15 +66,21 @@ export async function bookedPodMinimum(
   if (!pod.venue_id || pod.source_auto_pod_id) return 0;
   const slot = pod.venue_slot_id
     ? await VenueSlotModel.findById(pod.venue_slot_id)
-        .select('price_basis pricing_mode start_at end_at booked_by_partner_request_id')
+        .select(
+          'price_basis pricing_mode start_at end_at booked_by_partner_request_id offer.status offer.model offer.counter.model offer.agreed_minimums'
+        )
         .lean()
     : null;
   if (slot?.booked_by_partner_request_id) return 0;
-  return venueMinimumFor(pod.venue_id, {
+  const shape = {
     model: slotBasisOf(slot),
     guests,
     hours: hoursBetween(slot?.start_at ?? pod.pod_date_time, slot?.end_at ?? pod.pod_end_date_time),
-  });
+  };
+  // Agreed with the venue's minimums frozen: judged on those, never on settings changed since.
+  const frozen = slot?.offer?.status === 'ACCEPTED' ? slot.offer.agreed_minimums : null;
+  if (frozen) return venueBookingMinimum(frozen, shape);
+  return venueMinimumFor(pod.venue_id, shape);
 }
 
 /** The venue's minimum business for a booking of this shape, in rupees; 0 when

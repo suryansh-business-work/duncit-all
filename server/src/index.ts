@@ -15,6 +15,7 @@ import { startPodDraftCleanupScheduler } from '@modules/pods/pod-draft/pod-draft
 import { startRentalScheduler } from '@modules/venues/venueRental/rentalPayout.service';
 import { startAutoPodSweepScheduler } from '@modules/pods/autoPod/autoPod.recovery';
 import { startPodAutoCancelScheduler } from '@modules/pods/pod/pod.autoCancel';
+import { startMinPaidGuestsScheduler } from '@modules/pods/pod/pod.minPaidGuests';
 import { startHostPerformanceScheduler } from '@modules/clubs/clubAdmin/hosts/hostPerformance.job';
 import { startRefundHoldReleaseScheduler } from '@modules/pods/pod/pod.refundHold';
 import { startSlotRequestExpiryScheduler } from '@modules/venues/venueSlot/venueSlot.expiry';
@@ -75,6 +76,7 @@ import { startSessionSealRefresh } from '@modules/access/auth/session-seal';
 import { startPolicyVersionRefresh } from '@modules/portals/portalSecurity/portalSecurity.policy';
 import { buildDbBackupRouter } from '@modules/platform/dbBackup/dbBackup.router';
 import { buildTicketRouter } from '@modules/pods/ticket/ticket.router';
+import { buildAgreementRouter } from '@modules/venues/venueOffer/venueOffer.agreement.document';
 import { buildEmailAssetsRouter } from '@services/email/emailAssets.router';
 import { EMAIL_ASSETS_PATH } from '@services/email/catalogue/icons';
 import { buildGmailOAuthRouter } from '@modules/platform/mailAutomation/mailAutomation.router';
@@ -764,6 +766,7 @@ async function bootstrap() {
   // settlement would leave the host side negative, refunding attendees under
   // each venue's cancellation policy. Off until an admin enables it.
   startPodAutoCancelScheduler();
+  startMinPaidGuestsScheduler();
 
   // Club Admin host performance: once Pod Settings' day of the month arrives,
   // snapshot every host's month in each club and (when switched on) send the
@@ -1272,6 +1275,11 @@ async function bootstrap() {
   // reachable with no session — behind a signed link that names one ticket and
   // lives for half an hour. See ticket.router.ts.
   app.use('/tickets', buildTicketRouter());
+
+  // A venue booking's agreement PDF, one side's copy: WhatsApp fetches it from
+  // AiSensy with no session, so the signed link is the credential (seven days).
+  // See venueOffer.agreement.document.ts.
+  app.use('/agreements', buildAgreementRouter());
 
   // The icons every email is drawn with. A mail client fetches them with no
   // session, so they are public; the folder holds nothing but those PNGs.

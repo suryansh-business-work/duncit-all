@@ -11,6 +11,7 @@ import { podMediaService } from './podMedia.service';
 import { loadClub } from '@modules/clubs/club/club.loaders';
 import { loadPodAttendance } from './pod.attendance.loader';
 import type { GraphQLContext } from '@context';
+import type { VenueAgreement } from '@modules/venues/venueOffer/venueOffer.types';
 import { requireRole, requireAuth } from '@middleware/rbac';
 import { loadUserActors } from '@modules/access/user/user.loaders';
 import { userService } from '@modules/access/user/user.service';
@@ -117,6 +118,17 @@ export const podResolvers = {
       return isHost || isAdminCtx(ctx) ? parent.venue_decline_reason : null;
     },
     reel_has_audio: (parent: any): Promise<boolean | null> => reelHasAudio(parent),
+    // The contract as the caller's side reads it: the pod type is served to
+    // every audience, so the reader's side (host / venue owner) is decided here.
+    my_venue_agreement: async (
+      parent: { id?: string; pod_hosts_id?: unknown[]; venue_agreement?: VenueAgreement | null },
+      _a: unknown,
+      ctx: GraphQLContext
+    ) => {
+      if (!parent.venue_agreement || !parent.id) return null;
+      const { agreementViewFor } = await import('@modules/venues/venueOffer/venueOffer.agreement.view');
+      return agreementViewFor({ _id: parent.id, pod_hosts_id: parent.pod_hosts_id, venue_agreement: parent.venue_agreement }, ctx.user?.id);
+    },
     /**
      * The stored risk flag, for admins only. Mapped here rather than in the
      * public mapper because the pod type is served to every audience — a

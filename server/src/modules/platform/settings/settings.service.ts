@@ -257,6 +257,17 @@ const cleanVenueOfferMaxCounters = (value: unknown) => {
 
 /** Minimum Advance Days for Pod Creation, held to 1 – 30. An unset value is
  * the default, not the minimum (`Number(null)` is 0). */
+export const DEFAULT_POD_BOOKING_CUTOFF_HOURS = 24;
+export const POD_BOOKING_CUTOFF_HOURS_RANGE = { min: 1, max: 168 } as const;
+
+/** Booking cutoff hours, held to 1 – 168. An unset value is the default, not the minimum. */
+export const cleanPodBookingCutoffHours = (value: unknown) => {
+  if (value === null || value === undefined || value === "") return DEFAULT_POD_BOOKING_CUTOFF_HOURS;
+  const n = Math.floor(Number(value));
+  if (!Number.isFinite(n)) return DEFAULT_POD_BOOKING_CUTOFF_HOURS;
+  return Math.min(POD_BOOKING_CUTOFF_HOURS_RANGE.max, Math.max(POD_BOOKING_CUTOFF_HOURS_RANGE.min, n));
+};
+
 export const cleanPodMinAdvanceDays = (value: unknown) => {
   if (value === null || value === undefined || value === "") return DEFAULT_POD_MIN_ADVANCE_DAYS;
   const n = Math.floor(Number(value));
@@ -344,6 +355,7 @@ const toAppPub = (d: any) => ({
   ),
   venue_offer_max_counters: cleanVenueOfferMaxCounters(d?.venue_offer_max_counters),
   pod_min_advance_days: cleanPodMinAdvanceDays(d?.pod_min_advance_days),
+  pod_booking_cutoff_hours: cleanPodBookingCutoffHours(d?.pod_booking_cutoff_hours),
   ...hostEngagementPub(d),
   updated_at: d?.updated_at?.toISOString?.() ?? "",
 });
@@ -780,6 +792,7 @@ type AppSettingsUpdateInput = {
   venue_offer_response_hours_default?: number;
   venue_offer_max_counters?: number;
   pod_min_advance_days?: number;
+  pod_booking_cutoff_hours?: number;
   host_inactivity_days?: number;
   host_monthly_pod_target?: number;
   host_engagement_statuses?: HostEngagementStatusInput[] | null;
@@ -845,6 +858,7 @@ const APP_SETTING_CLEANED_FIELDS: ReadonlyArray<
   ["venue_offer_response_hours_default", cleanVenueOfferResponseHours],
   ["venue_offer_max_counters", cleanVenueOfferMaxCounters],
   ["pod_min_advance_days", cleanPodMinAdvanceDays],
+  ["pod_booking_cutoff_hours", cleanPodBookingCutoffHours],
   ...HOST_ENGAGEMENT_CLEANED_FIELDS,
 ];
 
@@ -922,6 +936,12 @@ export const settingsService = {
   async getPodMinAdvanceDays(): Promise<number> {
     const doc = await AppSettingsModel.findOne({ singleton_key: "app" }).select("pod_min_advance_days").lean();
     return cleanPodMinAdvanceDays(doc?.pod_min_advance_days);
+  },
+
+  /** Booking cutoff hours (Pod Settings): when a venue-booked pod's paid guests are counted against its minimum. */
+  async getPodBookingCutoffHours(): Promise<number> {
+    const doc = await AppSettingsModel.findOne({ singleton_key: "app" }).select("pod_booking_cutoff_hours").lean();
+    return cleanPodBookingCutoffHours(doc?.pod_booking_cutoff_hours);
   },
 
   /** ₹1 bank checks one person may start in 24 hours (Account verification). */

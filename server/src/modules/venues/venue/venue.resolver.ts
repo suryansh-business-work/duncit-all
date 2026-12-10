@@ -77,6 +77,7 @@ export const venueResolvers = {
     offer_min_business: (parent: VenueOfferParent) => toOfferSettingsPub(parent.settings?.offers).min_business,
     offer_min_spend: (parent: VenueOfferParent) => toOfferSettingsPub(parent.settings?.offers).min_spend,
     offer_free_booking: (parent: VenueOfferParent) => toOfferSettingsPub(parent.settings?.offers).free_booking,
+    offer_auto_accept: (parent: VenueOfferParent) => toOfferSettingsPub(parent.settings?.offers).auto_accept,
     // Live pods hosted at this venue. `.exec()` returns a real Promise so the
     // GraphQL executor never adopts a bare Mongoose Query twice.
     pod_count: (parent: { id?: string }) => {

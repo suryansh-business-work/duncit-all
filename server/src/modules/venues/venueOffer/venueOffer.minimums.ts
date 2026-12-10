@@ -20,6 +20,7 @@ import {
   assertOfferMeetsMinBusiness,
   assertOfferMeetsMinSpend,
   assertVenueTakesFreeBookings,
+  venueAutoAccepts,
   venueOfferSettingsOf,
   type IVenueOfferSettings,
 } from '@modules/venues/venue/venue.offerSettings';
@@ -66,4 +67,24 @@ export async function assertHostMinGuestsMeetVenue(
   throw new GraphQLError(`This venue takes bookings for at least ${floor} guests — ask for ${floor} or more`, {
     extensions: { code: 'BAD_USER_INPUT', reason: 'BELOW_VENUE_MINIMUM', field: 'min_guests', min_guests: floor },
   });
+}
+
+/**
+ * Inside the booking lock, a host's opening offer the venue accepts by itself
+ * is checked once more against the venue as it is now: its switch is still on
+ * and the offer still meets its minimums. A venue that turned the switch off
+ * (or raised a minimum) a moment ago is never committed to the old terms: the
+ * pod is not created (CONFLICT) and the host sends it again, now to be answered.
+ */
+export function assertVenueStillAutoAccepts(
+  venue: MinimumsVenue,
+  terms: Pick<VenueOfferTerms, 'model' | 'rate'>,
+  quoteMin: Pick<VenuePriceBreakdown, 'base'>
+): void {
+  if (!venueAutoAccepts(venue.settings?.offers, terms.model)) {
+    throw new GraphQLError('The venue just changed how it takes offers — send your offer again', {
+      extensions: { code: 'CONFLICT', reason: 'AUTO_ACCEPT_CHANGED' },
+    });
+  }
+  assertHostPriceMeetsVenue(venue, terms, quoteMin);
 }

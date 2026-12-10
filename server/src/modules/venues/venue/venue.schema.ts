@@ -336,6 +336,8 @@ export const venueTypeDefs = /* GraphQL */ `
     min_spend: Float!
     "The venue is open to free bookings for initiatives: hosts may ask for it free (offer model FREE), which makes the pod free too. Off by default."
     free_booking: Boolean!
+    "A host's opening offer that meets every amount here (on a basis the venue named an amount for) is accepted at once and the pod goes live, without the owner answering it. Never a free ask or a free pod. Off by default."
+    auto_accept: Boolean!
   }
 
   input VenueOfferSettingsInput {
@@ -349,6 +351,8 @@ export const venueTypeDefs = /* GraphQL */ `
     min_spend: Float
     "Open to free bookings for initiatives. Left out: unchanged."
     free_booking: Boolean
+    "Accept a host's opening offer that meets every minimum by itself. Left out: unchanged."
+    auto_accept: Boolean
   }
 
   type VenueSettings {
@@ -429,6 +433,8 @@ export const venueTypeDefs = /* GraphQL */ `
     offer_min_spend: Float!
     "The venue takes free bookings for initiatives: Create Pod offers it the Free option, and a free venue makes the pod free."
     offer_free_booking: Boolean!
+    "The venue accepts a host's opening offer that meets its minimums by itself: the pod goes live without the owner answering."
+    offer_auto_accept: Boolean!
     capacity_items: [VenueCapacityItem!]!
     "The venue serves food. On publicVenue the menu is empty unless this is on."
     offers_food: Boolean!

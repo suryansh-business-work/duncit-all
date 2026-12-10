@@ -8,6 +8,8 @@ import { requestCountersPerSide } from './venueOffer.limits';
 import { venueOfferReviseService } from './venueOffer.revise';
 import { venueOfferStaffService } from './venueOffer.staff';
 import { isFreeArrangement, type VenueOfferRequest } from './venueOffer.types';
+import type { PodTermsInput } from './venueOffer.hostTerms';
+import { agreementPod, agreementViewFor } from './venueOffer.agreement.view';
 
 const iso = (d: Date | null | undefined) => (d ? d.toISOString() : null);
 
@@ -19,12 +21,13 @@ const QUOTE_FOR_HOST = [...consoleEditors('POD'), 'CLUB_ADMIN'];
 
 type CalendarArgs = { venue_id: string; from: string; to: string; space_label?: string | null };
 type MoveArgs = { terms: VenueOfferMoveTerms; note?: string | null; round?: number | null };
+type PodTermsArgs = { pod_terms?: PodTermsInput | null };
 
 export const venueOfferResolvers = {
   Query: {
     venueOfferQuote: (
       _p: unknown,
-      args: { venue_id: string; offer: VenueOfferRequest; host_user_id?: string | null },
+      args: { venue_id: string; offer: VenueOfferRequest; host_user_id?: string | null } & PodTermsArgs,
       ctx: GraphQLContext
     ) => {
       const user = requireAuth(ctx);
@@ -43,12 +46,17 @@ export const venueOfferResolvers = {
         allowFree: true,
         hostTerms: true,
         hostUserId,
+        // The payout is the pod's host's: the one priced for, else the caller creating their own pod.
+        podTerms: args.pod_terms ? { ...args.pod_terms, pod_type: args.offer.model === 'FREE' ? 'FREE' : 'PAID' } : null,
+        payoutHostId: hostUserId ?? user.id,
       });
     },
     venueCounterQuote: (_p: unknown, args: { slot_id: string; terms: VenueOfferMoveTerms }, ctx: GraphQLContext) =>
       venueOfferService.counterPreview(requireAuth(ctx).id, args.slot_id, args.terms),
-    hostCounterQuote: (_p: unknown, args: { pod_id: string; terms: VenueOfferMoveTerms }, ctx: GraphQLContext) =>
-      venueOfferService.hostCounterPreview(requireAuth(ctx).id, args.pod_id, args.terms),
+    hostCounterQuote: (_p: unknown, args: { pod_id: string; terms: VenueOfferMoveTerms } & PodTermsArgs, ctx: GraphQLContext) =>
+      venueOfferService.hostCounterPreview(requireAuth(ctx).id, args.pod_id, args.terms, args.pod_terms),
+    hostAcceptQuote: (_p: unknown, args: { pod_id: string } & PodTermsArgs, ctx: GraphQLContext) =>
+      venueOfferService.hostAcceptPreview(requireAuth(ctx).id, args.pod_id, args.pod_terms),
     editCounterQuote: (_p: unknown, args: { pod_id: string; terms: VenueOfferMoveTerms }, ctx: GraphQLContext) =>
       venueOfferReviseService.editPreview(requireAuth(ctx).id, args.pod_id, args.terms),
     venueOfferCalendar: async (_p: unknown, args: CalendarArgs, ctx: GraphQLContext) => {
@@ -83,15 +91,15 @@ export const venueOfferResolvers = {
   Mutation: {
     counterVenueOffer: (_p: unknown, args: MoveArgs & { slot_id: string }, ctx: GraphQLContext) =>
       venueOfferService.counter(requireAuth(ctx).id, args.slot_id, args.terms, args.note, args.round),
-    acceptVenueCounterOffer: (_p: unknown, args: { pod_id: string; round?: number | null }, ctx: GraphQLContext) =>
-      venueOfferService.hostAccept(requireAuth(ctx).id, args.pod_id, args.round),
+    acceptVenueCounterOffer: (_p: unknown, args: { pod_id: string; round?: number | null } & PodTermsArgs, ctx: GraphQLContext) =>
+      venueOfferService.hostAccept(requireAuth(ctx).id, args.pod_id, args.round, args.pod_terms),
     rejectVenueCounterOffer: (
       _p: unknown,
       args: { pod_id: string; reason?: string | null; round?: number | null },
       ctx: GraphQLContext
     ) => venueOfferService.hostReject(requireAuth(ctx).id, args.pod_id, args.reason, args.round),
-    counterVenueOfferAsHost: (_p: unknown, args: MoveArgs & { pod_id: string }, ctx: GraphQLContext) =>
-      venueOfferService.hostCounter(requireAuth(ctx).id, args.pod_id, args.terms, args.note, args.round),
+    counterVenueOfferAsHost: (_p: unknown, args: MoveArgs & PodTermsArgs & { pod_id: string }, ctx: GraphQLContext) =>
+      venueOfferService.hostCounter(requireAuth(ctx).id, args.pod_id, args.terms, args.note, args.round, args.pod_terms),
     editVenueOfferCounter: (_p: unknown, args: MoveArgs & { pod_id: string; round: number }, ctx: GraphQLContext) =>
       venueOfferReviseService.editCounter(requireAuth(ctx).id, args.pod_id, args.terms, args.note, args.round),
     withdrawVenueOfferCounter: (_p: unknown, args: { pod_id: string; round: number }, ctx: GraphQLContext) =>
@@ -102,5 +110,12 @@ export const venueOfferResolvers = {
     // venue or a free pod is accepted or declined, never countered: none for either side.
     counters_per_side: (parent: { model?: string | null; free_pod?: boolean | null }, _a: unknown, ctx: GraphQLContext) =>
       isFreeArrangement(parent) ? Promise.resolve(0) : requestCountersPerSide(ctx),
+    // The pod's own terms beside the venue's, and — once agreed — the contract as the caller's side reads it.
+    ticket_price: async (parent: { pod_id?: string | null }, _a: unknown, ctx: GraphQLContext) =>
+      (await agreementPod(ctx, parent.pod_id))?.pod_amount ?? null,
+    min_paid_guests: async (parent: { pod_id?: string | null }, _a: unknown, ctx: GraphQLContext) =>
+      (await agreementPod(ctx, parent.pod_id))?.min_paid_guests ?? null,
+    agreement: async (parent: { pod_id?: string | null }, _a: unknown, ctx: GraphQLContext) =>
+      agreementViewFor(await agreementPod(ctx, parent.pod_id), ctx.user?.id),
   },
 };

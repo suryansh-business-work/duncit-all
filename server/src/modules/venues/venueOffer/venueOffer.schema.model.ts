@@ -88,6 +88,8 @@ export const venueOfferSchema = new Schema<VenueOffer>(
     free_pod: { type: Boolean, default: false },
     // Why a FREE offer is free; null on priced offers.
     free_justification: { type: freeJustificationSchema, default: null },
+    // The venue's minimums when both sides agreed (AgreedMinimums): what the booking is judged on after accept.
+    agreed_minimums: { type: Schema.Types.Mixed, default: null },
     ...askFields,
   },
   { _id: false }

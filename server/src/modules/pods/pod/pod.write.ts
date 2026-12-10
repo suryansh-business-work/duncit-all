@@ -44,6 +44,7 @@ import {
   resolveVenueLocation,
   venueApprovalForCreate,
 } from './pod.venue';
+import { hostTermsForOffer } from './pod.venueTerms';
 import {
   applyProductDeltas,
   assertMeetsMinPax,
@@ -91,13 +92,20 @@ function startMoves(next: unknown, current: Date | null | undefined): boolean {
   return new Date(next as string | Date).getTime() !== current?.getTime();
 }
 
-/** A new pod's venue state: a slot or an offer the venue must answer keeps it offline until it does. */
+/**
+ * A new pod's venue state: a slot or an offer the venue must answer keeps it
+ * offline until it does. An offer to the host's own venue, or one the venue
+ * accepts by itself (auto-accept), is agreed already: the pod is live.
+ */
 function venueStateForCreate(
   slot: { slotDoc: unknown; needsVenueApproval: boolean },
-  offer: { own: boolean } | null,
+  offer: { own: boolean; autoAccepted?: boolean } | null,
   preApprovedSlot: { slotId: string } | null
 ): { pending: boolean; approval: 'NONE' | 'PENDING' | 'APPROVED' } {
-  if (offer) return { pending: !offer.own, approval: offer.own ? 'APPROVED' : 'PENDING' };
+  if (offer) {
+    const agreed = offer.own || !!offer.autoAccepted;
+    return { pending: !agreed, approval: agreed ? 'APPROVED' : 'PENDING' };
+  }
   if (slot.slotDoc) return { pending: slot.needsVenueApproval, approval: slot.needsVenueApproval ? 'PENDING' : 'APPROVED' };
   return { pending: false, approval: venueApprovalForCreate(preApprovedSlot, false) };
 }
@@ -210,6 +218,8 @@ export const podWriteMethods = {
               input.no_of_spots ?? 0
             ),
     });
+    // ...and, booked by an offer, still pay the host something at the fewest paid guests they run it with.
+    const minPaidGuests = await hostTermsForOffer(input, offer, venueLocation.venue_id, commissionDiscount);
     const clubCategory = await resolveClubCategory(input.club_id);
     await assertMeetsMinPax(clubCategory, input.no_of_spots ?? 0);
     const productRequests = await buildProductRequests(
@@ -290,6 +300,7 @@ export const podWriteMethods = {
         // A pod awaiting the venue's answer stays offline until it is accepted.
         is_active: venueState.pending ? false : input.is_active ?? true,
         venue_approval_status: venueState.approval,
+        min_paid_guests: minPaidGuests,
         source_auto_pod_id: autoPodId ? new Types.ObjectId(autoPodId) : null,
       },
       input.club_id,
@@ -530,6 +541,19 @@ export const podWriteMethods = {
         input.no_of_spots ?? doc.no_of_spots ?? 0
       ),
     });
+    const minPaidGuests = await hostTermsForOffer(
+      {
+        pod_type: input.pod_type ?? doc.pod_type,
+        pod_amount: input.pod_amount ?? doc.pod_amount,
+        no_of_spots: input.no_of_spots ?? doc.no_of_spots,
+        min_paid_guests: input.min_paid_guests ?? doc.min_paid_guests,
+        pod_hosts_id: doc.pod_hosts_id,
+      },
+      offer,
+      resubmitVenueId,
+      resubmitDiscount
+    );
+    delete input.min_paid_guests;
     // A pod resubmitted free says why (again, if it had no justification yet).
     const freeJustification = freePodJustification(
       input.pod_type ?? doc.pod_type,
@@ -542,6 +566,7 @@ export const podWriteMethods = {
     const before = snapshotPod(doc);
     doc.free_justification = freeJustification;
     await applyPodEditCore(doc, input);
+    doc.min_paid_guests = minPaidGuests;
     // Resubmission state: a slot books instantly (confirmed, live); a
     // virtual / no-venue resubmission needs no venue at all.
     doc.venue_slot_id = slotDoc ? slotDoc._id : null;

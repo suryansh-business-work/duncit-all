@@ -231,6 +231,9 @@ const offer = (over: Record<string, unknown> = {}) => ({
   quote: quote(20, 6000, 6600),
   quote_min: quote(8, 2400, 2640),
   counter: null,
+  ticket_price: 500,
+  min_paid_guests: null,
+  agreement: null,
   history: [
     {
       __typename: 'VenueOfferHistoryEntry',
@@ -287,6 +290,43 @@ describe('SlotDecisionPage offer', () => {
     expect(screen.getByTestId('offer-answer-by')).toBeTruthy();
     // An offer is answered with its own Accept / Counter / Reject, not the one-tap approve.
     expect(screen.queryByRole('button', { name: 'Approve booking' })).toBeNull();
+    // Nothing is agreed yet.
+    expect(screen.queryByTestId('venue-agreement')).toBeNull();
+  });
+
+  it('shows the agreed terms with the venue’s own payout and the contract once both sides agreed', async () => {
+    const agreement = {
+      __typename: 'VenueAgreementView',
+      agreement_no: 'DA-2026-00042',
+      agreed_at: '2026-07-21T10:00:00.000Z',
+      auto_accepted: false,
+      side: 'VENUE',
+      model: 'PER_GUEST',
+      rate: 300,
+      venue_min_guests: 8,
+      venue_total: 6000,
+      ticket_price: 500,
+      min_paid_guests: 8,
+      confirm_at_paid_guests: 8,
+      max_paid_guests: 19,
+      booking_cutoff_at: '2026-08-01T10:00:00.000Z',
+      payout_min: 2400,
+      payout_max: 5700,
+      outcome: null,
+      pdf_url: 'https://api.duncit.com/agreements/DA-2026-00042.pdf?sig=abc',
+    };
+    mount({ VenueSlotDecision: decision(offerRequest({ status: 'ACCEPTED', awaiting: null, min_paid_guests: 8, agreement })) });
+
+    const card = await screen.findByTestId('venue-agreement');
+    expect(within(card).getByText('Terms agreed')).toBeTruthy();
+    expect(within(card).getByTestId('venue-agreement-state').textContent).toBe('Waiting for the booking cutoff');
+    expect(within(card).getByTestId('offer-payout-headline').textContent).toBe('₹2,400 min / ₹5,700 max');
+    // When the pod goes ahead is the host's line, not the venue's.
+    expect(within(card).queryByTestId('offer-payout-confirms')).toBeNull();
+    const pdf = within(card).getByTestId('venue-agreement-pdf');
+    expect(pdf.getAttribute('href')).toBe(agreement.pdf_url);
+    expect(pdf.getAttribute('target')).toBe('_blank');
+    expect(pdf.getAttribute('rel')).toBe('noopener noreferrer');
   });
 
   it('reads one guest count, and says pets are coming, when there is no smaller minimum', async () => {

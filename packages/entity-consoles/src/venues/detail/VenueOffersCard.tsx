@@ -61,6 +61,10 @@ export default function VenueOffersCard({ own, effective }: Readonly<Props>) {
           label={t('venueSettings.offers.freeBooking')}
           value={own?.free_booking ? t('venueSettings.offers.freeBookingOn') : t('venueSettings.offers.freeBookingOff')}
         />
+        <InfoRow
+          label={t('venueSettings.offers.autoAccept')}
+          value={own?.auto_accept ? t('venueSettings.offers.freeBookingOn') : t('venueSettings.offers.freeBookingOff')}
+        />
       </Stack>
     </SectionCard>
   );

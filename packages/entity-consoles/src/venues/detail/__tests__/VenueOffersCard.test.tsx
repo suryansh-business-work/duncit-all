@@ -31,13 +31,21 @@ describe('VenueOffersCard', () => {
     expect(screen.getAllByText('Not set yet')).toHaveLength(2);
     // Nor free bookings, which stay off until the venue turns them on.
     expect(screen.getByText('Your venue is open for free venue booking for initiatives')).toBeInTheDocument();
-    expect(screen.getByText('Off')).toBeInTheDocument();
+    // Nor auto-accept: both switches read Off.
+    expect(screen.getByText('Auto-accept offers that meet your minimums')).toBeInTheDocument();
+    expect(screen.getAllByText('Off')).toHaveLength(2);
   });
 
   it('says when the venue is open to free bookings for initiatives', () => {
     render(<VenueOffersCard own={{ ...EFFECTIVE, free_booking: true }} effective={EFFECTIVE} />);
-    expect(screen.getByText('On')).toBeInTheDocument();
-    expect(screen.queryByText('Off')).not.toBeInTheDocument();
+    expect(screen.getByText('Your venue is open for free venue booking for initiatives').parentElement).toHaveTextContent('On');
+    expect(screen.getByText('Auto-accept offers that meet your minimums').parentElement).toHaveTextContent('Off');
+  });
+
+  it('says when the venue accepts offers that meet its minimums at once', () => {
+    render(<VenueOffersCard own={{ ...EFFECTIVE, auto_accept: true }} effective={EFFECTIVE} />);
+    expect(screen.getByText('Auto-accept offers that meet your minimums').parentElement).toHaveTextContent('On');
+    expect(screen.getByText('Your venue is open for free venue booking for initiatives').parentElement).toHaveTextContent('Off');
   });
 });
 

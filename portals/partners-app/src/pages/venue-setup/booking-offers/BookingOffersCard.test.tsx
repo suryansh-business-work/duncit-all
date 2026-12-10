@@ -13,7 +13,7 @@ const venue = (min_business: Business = [{ model: 'PER_GUEST', amount: 200 }], m
   id: 'v1',
   offer_min_guests: 8,
   offer_response_hours: 24,
-  settings: { offers: { min_guests: 0, response_hours: 0, min_business, min_spend, free_booking } },
+  settings: { offers: { min_guests: 0, response_hours: 0, min_business, min_spend, free_booking, auto_accept: false } },
 });
 
 const SAVED = { updateVenueSettings: { __typename: 'Venue', id: 'v1', offer_min_guests: 8, offer_response_hours: 24 } };
@@ -99,7 +99,7 @@ describe('BookingOffersCard — the business the venue hopes for', () => {
             { model: 'PER_HOUR', amount: 400.5 },
           ],
           min_spend: 0,
-          free_booking: false,
+          free_booking: false, auto_accept: false,
         },
       },
     });
@@ -129,7 +129,21 @@ describe('BookingOffersCard — the business the venue hopes for', () => {
 
     await waitFor(() => expect(onSaved).toHaveBeenCalledWith('Booking offers saved.'));
     expect(sent.find((op) => op.name === 'UpdateVenueOfferSettings')?.variables).toMatchObject({
-      input: { offers: { free_booking: false } },
+      input: { offers: { free_booking: false, auto_accept: false } },
+    });
+  });
+
+  it('turns auto-accept on only after its warning is confirmed, and saves it', async () => {
+    const sent: SentOperation[] = [];
+    const { onSaved } = mount(venue(), { UpdateVenueOfferSettings: SAVED }, sent);
+    fireEvent.click(screen.getByRole('switch', { name: 'Auto-accept offers that meet your minimums' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Yes, turn it on' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await save();
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalledWith('Booking offers saved.'));
+    expect(sent.find((op) => op.name === 'UpdateVenueOfferSettings')?.variables).toMatchObject({
+      input: { offers: { auto_accept: true } },
     });
   });
 

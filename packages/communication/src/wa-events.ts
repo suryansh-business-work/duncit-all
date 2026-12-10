@@ -466,6 +466,22 @@ export const WA_EVENTS: readonly WaEvent[] = [
     params: ['Recipient name', 'Pod title', 'Pod', 'Date', 'Time', 'Host', 'Venue Studio Link'],
   },
   {
+    key: 'HOST_VENUE_AGREEMENT',
+    campaign: 'host_venue_agreement',
+    audience: 'HOST',
+    category: 'transactional',
+    fires: 'The host and the venue agree a booking: the host’s copy of the contract, as a PDF',
+    params: ['Recipient name', 'Pod', 'Venue', 'Date', 'Time', 'Agreement number', 'Your payout range', 'Agreement link'],
+  },
+  {
+    key: 'VENUE_BOOKING_AGREEMENT',
+    campaign: 'venue_booking_agreement',
+    audience: 'VENUE',
+    category: 'transactional',
+    fires: 'The host and the venue agree a booking: the venue’s copy of the contract, as a PDF',
+    params: ['Recipient name', 'Pod', 'Venue', 'Date', 'Time', 'Agreement number', 'Your payout range', 'Agreement link'],
+  },
+  {
     key: 'VENUE_SLOT_REJECTED',
     campaign: 'venue_slotapproval_reject',
     audience: 'VENUE',

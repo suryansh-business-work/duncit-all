@@ -70,6 +70,20 @@ export const VENUE_SETTINGS_BUNDLE: NestedCatalogue = {
       freeBookingInfo:
         'Hosts can then pick Free as their offer on Create Pod. A free booking is ₹0: no venue charges, no Duncit commission and no earnings, and the pod is free for its guests. You still accept or decline each request.',
       freeBookingOn: 'On',
+      // The highlighted switch: a host offer that meets the venue's own minimums
+      // is accepted at once, and the pod goes live with no reply from the venue.
+      autoAccept: 'Auto-accept offers that meet your minimums',
+      autoAcceptHint: 'When a host offers at least your minimum business and minimum spend, the pod is booked and goes live at once — you do not need to reply.',
+      // The ⓘ beside the switch.
+      autoAcceptInfo:
+        'Only works for a basis you set a minimum business amount for (per guest, per hour or per booking). Free requests, free pods and counter-offers still wait for you. You get the booking contract by email and WhatsApp as soon as it is booked.',
+      autoAcceptOnBadge: 'Auto-accept is on',
+      // The warning shown before the switch can be turned on.
+      autoAcceptWarnTitle: 'Turn on auto-accept?',
+      autoAcceptWarnBody:
+        'Every host offer that meets your minimum business and minimum spend will be booked straight away, and the pod will go live without asking you. You cannot decline such a booking afterwards without cancelling it. Make sure your minimums and your calendar are right.',
+      autoAcceptWarnConfirm: 'Yes, turn it on',
+      autoAcceptWarnCancel: 'Keep it off',
       freeBookingOff: 'Off',
       minGuests: 'Minimum guests',
       minGuestsHint: '0 uses Duncit’s default. In effect now: {count} guests.',

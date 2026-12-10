@@ -3378,6 +3378,8 @@ export type AppSettings = {
   pod_auto_cancel_enabled: Scalars['Boolean']['output'];
   /** How many hours before a pod's start the auto-cancel finance check runs. */
   pod_auto_cancel_lead_hours: Scalars['Int']['output'];
+  /** Booking cutoff: hours before a venue-booked pod starts when its paid guests are counted against the host's minimum paid guests. Fewer, and the pod is cancelled with a full refund to every guest and the venue's time freed (1-168, default 24). */
+  pod_booking_cutoff_hours: Scalars['Int']['output'];
   /** Whether a cancellation holds its refunds until the pod's start time instead of paying them out at once. Revoking before the start cancels a held refund; the release sweep pays it once the start passes. */
   pod_cancel_refund_hold: Scalars['Boolean']['output'];
   /** How often, in hours, the host and club admins of an at-risk pod are re-alerted while the risk stands. */
@@ -13292,6 +13294,8 @@ export type CreatePodInput = {
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
   meeting_platform?: InputMaybe<Scalars['String']['input']>;
   meeting_url?: InputMaybe<Scalars['String']['input']>;
+  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check. */
+  min_paid_guests?: InputMaybe<Scalars['Int']['input']>;
   no_of_spots?: InputMaybe<Scalars['Int']['input']>;
   /** The Pod Request whose confirmed slot this pod books (host only; the slot is adopted, no second venue approval). */
   partner_request_id?: InputMaybe<Scalars['ID']['input']>;
@@ -22407,6 +22411,8 @@ export type HostResubmitPodInput = {
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
   meeting_platform?: InputMaybe<Scalars['String']['input']>;
   meeting_url?: InputMaybe<Scalars['String']['input']>;
+  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check. */
+  min_paid_guests?: InputMaybe<Scalars['Int']['input']>;
   no_of_spots?: InputMaybe<Scalars['Int']['input']>;
   payment_terms?: InputMaybe<Scalars['String']['input']>;
   place_charges?: InputMaybe<Array<PodPlaceChargeInput>>;
@@ -32243,6 +32249,7 @@ export type MutationAcceptPoliciesArgs = {
 
 export type MutationAcceptVenueCounterOfferArgs = {
   pod_id: Scalars['ID']['input'];
+  pod_terms?: InputMaybe<VenueOfferPodTermsInput>;
   round?: InputMaybe<Scalars['Int']['input']>;
 };
 
@@ -33560,6 +33567,7 @@ export type MutationCounterVenueOfferArgs = {
 export type MutationCounterVenueOfferAsHostArgs = {
   note?: InputMaybe<Scalars['String']['input']>;
   pod_id: Scalars['ID']['input'];
+  pod_terms?: InputMaybe<VenueOfferPodTermsInput>;
   round?: InputMaybe<Scalars['Int']['input']>;
   terms: VenueOfferTermsInput;
 };
@@ -46473,6 +46481,10 @@ export type Pod = {
   meeting_notes?: Maybe<Scalars['String']['output']>;
   meeting_platform?: Maybe<Scalars['String']['output']>;
   meeting_url?: Maybe<Scalars['String']['output']>;
+  /** The fewest paid guests (the host's seat never counts) the host runs this venue-booked pod with: fewer by the booking cutoff and it is cancelled with a full refund. Null when the pod has no such check. */
+  min_paid_guests?: Maybe<Scalars['Int']['output']>;
+  /** The venue booking's agreement (contract) as the caller's side reads it — the pod's hosts the HOST side, the venue's owner the VENUE side, each with only their own payout. Null for everyone else and before both sides agreed. */
+  my_venue_agreement?: Maybe<VenueAgreementView>;
   no_of_spots: Scalars['Int']['output'];
   payment_terms?: Maybe<Scalars['String']['output']>;
   place_charges: Array<PodPlaceCharge>;
@@ -52488,6 +52500,8 @@ export type Query = {
   /**  Legal-only: every appeal against a health deduction (DUNCIT TABLE CONTRACT v1).  */
   healthAppealsTable: HealthAppealTablePage;
   host?: Maybe<Host>;
+  /** Pod host: whether the venue's counter can be accepted with this ticket price and minimum, and what it pays them. */
+  hostAcceptQuote: VenueOfferAcceptQuote;
   hostAgainPrefill: HostAgainPrefill;
   /**
    * Offers this host may still take (in a sub-category they are approved in),
@@ -57543,6 +57557,12 @@ export type QueryHostArgs = {
 };
 
 
+export type QueryHostAcceptQuoteArgs = {
+  pod_id: Scalars['ID']['input'];
+  pod_terms?: InputMaybe<VenueOfferPodTermsInput>;
+};
+
+
 export type QueryHostAgainPrefillArgs = {
   pod_doc_id: Scalars['ID']['input'];
 };
@@ -57561,6 +57581,7 @@ export type QueryHostByUserArgs = {
 
 export type QueryHostCounterQuoteArgs = {
   pod_id: Scalars['ID']['input'];
+  pod_terms?: InputMaybe<VenueOfferPodTermsInput>;
   terms: VenueOfferTermsInput;
 };
 
@@ -61565,6 +61586,7 @@ export type QueryVenueOfferCalendarArgs = {
 export type QueryVenueOfferQuoteArgs = {
   host_user_id?: InputMaybe<Scalars['ID']['input']>;
   offer: VenueOfferInput;
+  pod_terms?: InputMaybe<VenueOfferPodTermsInput>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -76902,6 +76924,8 @@ export type UpdateAppSettingsInput = {
   pod_auto_cancel_enabled?: InputMaybe<Scalars['Boolean']['input']>;
   /** How many hours before a pod's start the auto-cancel finance check runs (1-8760). */
   pod_auto_cancel_lead_hours?: InputMaybe<Scalars['Int']['input']>;
+  /** Booking cutoff in hours before the pod starts, 1-168 (an out-of-range number is held to the nearest end). */
+  pod_booking_cutoff_hours?: InputMaybe<Scalars['Int']['input']>;
   /** Whether a cancellation holds its refunds until the pod's start time instead of paying them out at once. */
   pod_cancel_refund_hold?: InputMaybe<Scalars['Boolean']['input']>;
   /** How often, in hours, the host and club admins of an at-risk pod are re-alerted (1-168). */
@@ -78619,6 +78643,8 @@ export type Venue = {
   lng?: Maybe<Scalars['Float']['output']>;
   locality: Scalars['String']['output'];
   location_id?: Maybe<Scalars['ID']['output']>;
+  /** The venue accepts a host's opening offer that meets its minimums by itself: the pod goes live without the owner answering. */
+  offer_auto_accept: Scalars['Boolean']['output'];
   /** The venue takes free bookings for initiatives: Create Pod offers it the Free option, and a free venue makes the pod free. */
   offer_free_booking: Scalars['Boolean']['output'];
   /** The least the venue takes per booking on each pricing basis (Create Pod's offer step shows it; an offer below it is refused). */
@@ -78677,6 +78703,38 @@ export type Venue = {
   venue_type: Scalars['String']['output'];
   /** Venue videos: uploaded clips or YouTube video links. */
   videos: Array<Scalars['String']['output']>;
+};
+
+/** A booking's agreement (the contract both sides were sent), as ONE side reads it: only that side's payout. */
+export type VenueAgreementView = {
+  __typename?: 'VenueAgreementView';
+  agreed_at: Scalars['String']['output'];
+  agreement_no: Scalars['String']['output'];
+  /** The venue's auto-accept took it; nobody pressed accept. */
+  auto_accepted: Scalars['Boolean']['output'];
+  /** When paid guests are counted against min_paid_guests (ISO); null without one. */
+  booking_cutoff_at?: Maybe<Scalars['String']['output']>;
+  /** The paid guests the MIN payout is worked out at. */
+  confirm_at_paid_guests: Scalars['Int']['output'];
+  max_paid_guests: Scalars['Int']['output'];
+  /** The host's minimum paid guests; null when the pod has no go-ahead check. */
+  min_paid_guests?: Maybe<Scalars['Int']['output']>;
+  model: Scalars['String']['output'];
+  /** CONFIRMED or CANCELLED once the cutoff is checked; null before. */
+  outcome?: Maybe<Scalars['String']['output']>;
+  payout_max: Scalars['Float']['output'];
+  /** The reader's own take-home when the pod goes ahead, and with every seat sold. */
+  payout_min: Scalars['Float']['output'];
+  /** The reader's copy as a PDF, behind a signed link that lasts seven days. */
+  pdf_url: Scalars['String']['output'];
+  rate: Scalars['Float']['output'];
+  /** The reader's side: HOST or VENUE. */
+  side: VenueOfferParty;
+  ticket_price: Scalars['Float']['output'];
+  /** The fewest people the venue is paid for (0 = whoever comes). */
+  venue_min_guests: Scalars['Int']['output'];
+  /** What the booking costs the pod with every seat sold. */
+  venue_total: Scalars['Float']['output'];
 };
 
 export type VenueAutoExtend = {
@@ -78739,6 +78797,8 @@ export type VenueBookingDay = {
 /** A venue booking negotiated by offer, as the venue's inbox, the chat and the host's pod show it. */
 export type VenueBookingOffer = {
   __typename?: 'VenueBookingOffer';
+  /** Once both sides agreed: the agreement as the CALLER's side reads it (only their payout). Null before, and for anyone but the pod's hosts and the venue's owner. */
+  agreement?: Maybe<VenueAgreementView>;
   /** Whose move it is; null once closed. */
   awaiting?: Maybe<VenueOfferParty>;
   /** The venue's counter, while it is the terms on the table. */
@@ -78759,6 +78819,8 @@ export type VenueBookingOffer = {
   images: Array<Scalars['String']['output']>;
   /** The fewest guests the venue is paid for on the host's terms. */
   min_guests: Scalars['Int']['output'];
+  /** The fewest paid guests the pod runs with (the host's seat never counts); null when the host set none. */
+  min_paid_guests?: Maybe<Scalars['Int']['output']>;
   /** The host's terms (their offer, or their latest counter). */
   model: VenueOfferModel;
   /** The host's note to the venue. */
@@ -78780,6 +78842,8 @@ export type VenueBookingOffer = {
   space_label: Scalars['String']['output'];
   start_at: Scalars['String']['output'];
   status: VenueOfferStatus;
+  /** The pod's ticket price, which the host may still change while the offer is open. */
+  ticket_price?: Maybe<Scalars['Int']['output']>;
   /** Counters the venue has made so far. */
   venue_counters_used: Scalars['Int']['output'];
   venue_id: Scalars['ID']['output'];
@@ -79876,6 +79940,16 @@ export type VenueMinBusinessInput = {
   model: VenueOfferModel;
 };
 
+/** Whether the host can accept the venue's counter, and what it pays them. */
+export type VenueOfferAcceptQuote = {
+  __typename?: 'VenueOfferAcceptQuote';
+  message?: Maybe<Scalars['String']['output']>;
+  ok: Scalars['Boolean']['output'];
+  payout?: Maybe<VenueOfferPayout>;
+  /** Why it cannot be accepted, when the server names it: HOST_PAYOUT_NOT_POSITIVE, VENUE_NOT_COVERED, NO_EARNINGS, … */
+  reason?: Maybe<Scalars['String']['output']>;
+};
+
 export type VenueOfferAction =
   | 'ACCEPT'
   | 'COUNTER'
@@ -79945,11 +80019,36 @@ export type VenueOfferParty =
   | 'HOST'
   | 'VENUE';
 
+/** One side's own net payout on a booking: when the pod just goes ahead, and when every seat sells. */
+export type VenueOfferPayout = {
+  __typename?: 'VenueOfferPayout';
+  max: VenueOfferPayoutPoint;
+  min: VenueOfferPayoutPoint;
+  side: VenueOfferParty;
+};
+
+/** One end of a payout: how many paid guests (the host's seat never counts) and the take-home in rupees, after GST, fees and commission. */
+export type VenueOfferPayoutPoint = {
+  __typename?: 'VenueOfferPayoutPoint';
+  amount: Scalars['Float']['output'];
+  paid_guests: Scalars['Int']['output'];
+};
+
+/** What the host may change about the pod beside a move in the venue chat, while the pod is not yet live. Either left out = unchanged. */
+export type VenueOfferPodTermsInput = {
+  /** The fewest paid guests the pod runs with (1 up to the spots less the host's own). Checked at the booking cutoff: fewer, and the pod is cancelled with a full refund to every guest. */
+  min_paid_guests?: InputMaybe<Scalars['Int']['input']>;
+  /** The ticket price in whole rupees (1-1999). Not for a free pod. */
+  ticket_price?: InputMaybe<Scalars['Int']['input']>;
+};
+
 /** A live price for an offer or a counter, at the most and the fewest guests. ok = false: why it cannot be sent (message). */
 export type VenueOfferQuoteResult = {
   __typename?: 'VenueOfferQuoteResult';
   message?: Maybe<Scalars['String']['output']>;
   ok: Scalars['Boolean']['output'];
+  /** The caller's OWN net payout on these terms, at the pod's minimum paid guests and with every seat sold. Null when there is nothing to pay out (a free booking, or no ticket price yet). The other side's payout is never returned. */
+  payout?: Maybe<VenueOfferPayout>;
   quote?: Maybe<VenuePriceBreakdown>;
   quote_min?: Maybe<VenuePriceBreakdown>;
   /** Why the terms cannot be sent, when the server names it: BELOW_MIN_SPEND, BELOW_MIN_BUSINESS, BELOW_VENUE_MINIMUM, … */
@@ -79959,6 +80058,8 @@ export type VenueOfferQuoteResult = {
 /** A venue's own terms for hosts' booking offers. 0 = the platform's default (Admin settings). */
 export type VenueOfferSettings = {
   __typename?: 'VenueOfferSettings';
+  /** A host's opening offer that meets every amount here (on a basis the venue named an amount for) is accepted at once and the pod goes live, without the owner answering it. Never a free ask or a free pod. Off by default. */
+  auto_accept: Scalars['Boolean']['output'];
   /** The venue is open to free bookings for initiatives: hosts may ask for it free (offer model FREE), which makes the pod free too. Off by default. */
   free_booking: Scalars['Boolean']['output'];
   /** The least the venue takes, one per pricing basis (per guest, per hour, per booking). */
@@ -79972,6 +80073,8 @@ export type VenueOfferSettings = {
 };
 
 export type VenueOfferSettingsInput = {
+  /** Accept a host's opening offer that meets every minimum by itself. Left out: unchanged. */
+  auto_accept?: InputMaybe<Scalars['Boolean']['input']>;
   /** Open to free bookings for initiatives. Left out: unchanged. */
   free_booking?: InputMaybe<Scalars['Boolean']['input']>;
   /** At least one, one per pricing basis. Left out: unchanged. */

@@ -154,6 +154,7 @@ const EMAIL_SPREAD_FILES = {
   AI_LIMIT_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.aiLimits.ts",
   SLACK_ALERT_FALLBACK: "server/src/services/email/catalogue/catalogue.slackAlerts.ts",
   SURVEY_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.surveys.ts",
+  VENUE_AGREEMENT_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.agreements.ts",
 };
 
 /** Turns a backslash escape into the character it stands for. */

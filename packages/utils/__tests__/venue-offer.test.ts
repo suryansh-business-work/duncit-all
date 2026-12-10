@@ -16,6 +16,7 @@ import {
   isHostOfferModel,
   venueOfferHelpKey,
   HOST_COUNTER_QUOTE_SDL,
+  HOST_ACCEPT_QUOTE_SDL,
   POD_VENUE_OFFER_SDL,
   REJECT_VENUE_COUNTER_OFFER_SDL,
   VENUE_OFFER_ASK_LIMITS,
@@ -790,8 +791,12 @@ describe('offerCalendarPicks', () => {
 describe('offer documents', () => {
   it('carries each host-side operation, asking for the full price breakdown at both ends of the guests', () => {
     // The lead host's own pricing switches price the preview; older callers omit it.
-    expect(VENUE_OFFER_QUOTE_SDL).toContain('$host_user_id: ID)');
-    expect(VENUE_OFFER_QUOTE_SDL).toContain('venueOfferQuote(venue_id: $venue_id, offer: $offer, host_user_id: $host_user_id)');
+    expect(VENUE_OFFER_QUOTE_SDL).toContain('$host_user_id: ID,');
+    // With the ticket price and minimum paid guests, the preview also carries the host's own payout.
+    expect(VENUE_OFFER_QUOTE_SDL).toContain(
+      'venueOfferQuote(venue_id: $venue_id, offer: $offer, host_user_id: $host_user_id, pod_terms: $pod_terms)'
+    );
+    expect(VENUE_OFFER_QUOTE_SDL).toContain('payout {');
     expect(VENUE_OFFER_QUOTE_SDL).toContain('platform_fee');
     expect(VENUE_OFFER_QUOTE_SDL).toContain('quote_min {');
     // Each quote says whether its GST and Duncit's fee sit inside the quoted price.
@@ -809,16 +814,25 @@ describe('offer documents', () => {
     for (const field of ['counters_per_side', 'host_counters_used', 'free_pod', 'free_justification {']) {
       expect(POD_VENUE_OFFER_SDL).toContain(field);
     }
+    // The pod's own terms and, once agreed, the reader's agreement with its PDF.
+    for (const field of ['ticket_price', 'min_paid_guests', 'agreement {', 'payout_min', 'payout_max', 'pdf_url']) {
+      expect(POD_VENUE_OFFER_SDL).toContain(field);
+    }
   });
 
   it('answers with the round the host read, so a move made meanwhile is refused instead of overwritten', () => {
-    expect(ACCEPT_VENUE_COUNTER_OFFER_SDL).toContain('acceptVenueCounterOffer(pod_id: $pod_id, round: $round)');
+    expect(ACCEPT_VENUE_COUNTER_OFFER_SDL).toContain('acceptVenueCounterOffer(pod_id: $pod_id, round: $round, pod_terms: $pod_terms)');
     expect(REJECT_VENUE_COUNTER_OFFER_SDL).toContain('rejectVenueCounterOffer(pod_id: $pod_id, reason: $reason, round: $round)');
     expect(COUNTER_VENUE_OFFER_AS_HOST_SDL).toContain(
-      'counterVenueOfferAsHost(pod_id: $pod_id, terms: $terms, note: $note, round: $round)'
+      'counterVenueOfferAsHost(pod_id: $pod_id, terms: $terms, note: $note, round: $round, pod_terms: $pod_terms)'
     );
-    expect(HOST_COUNTER_QUOTE_SDL).toContain('hostCounterQuote(pod_id: $pod_id, terms: $terms)');
+    expect(HOST_COUNTER_QUOTE_SDL).toContain('hostCounterQuote(pod_id: $pod_id, terms: $terms, pod_terms: $pod_terms)');
     expect(HOST_COUNTER_QUOTE_SDL).toContain('quote_min {');
+    expect(HOST_COUNTER_QUOTE_SDL).toContain('payout {');
+    // Accepting is checked first: whether it is possible with these terms, and what it pays.
+    expect(HOST_ACCEPT_QUOTE_SDL).toContain('hostAcceptQuote(pod_id: $pod_id, pod_terms: $pod_terms)');
+    expect(HOST_ACCEPT_QUOTE_SDL).toContain('reason');
+    expect(HOST_ACCEPT_QUOTE_SDL).toContain('paid_guests');
   });
 });
 

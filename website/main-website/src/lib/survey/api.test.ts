@@ -49,8 +49,8 @@ describe('loading the survey', () => {
 describe('answering', () => {
   it('starts a response with where it came from', async () => {
     const { api, calls } = fakeApi({ data: { startExternalSurvey: session } });
-    await expect(api.start('Ab12Cd34Ef', { device: 'mobile' })).resolves.toEqual(session);
-    expect(calls[0].variables).toEqual({ input: { code: 'Ab12Cd34Ef', tracking: { device: 'mobile' } } });
+    await expect(api.start('Ab12Cd34Ef', { device: 'MOBILE' })).resolves.toEqual(session);
+    expect(calls[0].variables).toEqual({ input: { code: 'Ab12Cd34Ef', tracking: { device: 'MOBILE' } } });
   });
 
   it('counts a view, saves progress, submits, resends and verifies with the token', async () => {

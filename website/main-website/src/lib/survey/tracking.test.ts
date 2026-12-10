@@ -5,11 +5,11 @@ const DESKTOP_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)';
 
 describe('the kind of device', () => {
   it('reads the browser first, then the width', () => {
-    expect(deviceClass(1400, 'Mozilla/5.0 (iPad; CPU OS 17_0)')).toBe('tablet');
-    expect(deviceClass(1400, 'Mozilla/5.0 (Linux; Android 14) Mobile')).toBe('mobile');
-    expect(deviceClass(390, DESKTOP_UA)).toBe('mobile');
-    expect(deviceClass(800, DESKTOP_UA)).toBe('tablet');
-    expect(deviceClass(1280, DESKTOP_UA)).toBe('desktop');
+    expect(deviceClass(1400, 'Mozilla/5.0 (iPad; CPU OS 17_0)')).toBe('TABLET');
+    expect(deviceClass(1400, 'Mozilla/5.0 (Linux; Android 14) Mobile')).toBe('MOBILE');
+    expect(deviceClass(390, DESKTOP_UA)).toBe('MOBILE');
+    expect(deviceClass(800, DESKTOP_UA)).toBe('TABLET');
+    expect(deviceClass(1280, DESKTOP_UA)).toBe('DESKTOP');
   });
 });
 
@@ -30,14 +30,14 @@ describe('where a response came from', () => {
       utm_campaign: 'winter',
       utm_content: 'reel-1',
       referrer: 'https://www.instagram.com/',
-      device: 'desktop',
+      device: 'DESKTOP',
       locale: 'en-IN',
     });
   });
 
   it('leaves out what is empty, this site itself, and a referrer that is not an address', () => {
-    expect(trackingFrom({ ...base, referrer: 'https://duncit.com/survey/for-venue/Ab12Cd34Ef' })).toEqual({ device: 'desktop' });
-    expect(trackingFrom({ ...base, referrer: 'not a url' })).toEqual({ device: 'desktop' });
+    expect(trackingFrom({ ...base, referrer: 'https://duncit.com/survey/for-venue/Ab12Cd34Ef' })).toEqual({ device: 'DESKTOP' });
+    expect(trackingFrom({ ...base, referrer: 'not a url' })).toEqual({ device: 'DESKTOP' });
   });
 
   it('clips every value to what the API keeps', () => {

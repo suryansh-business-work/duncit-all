@@ -124,7 +124,7 @@ describe('an anonymous survey, start to thanks', () => {
     // The answers so far are saved once typing rests, on a response started for them.
     await vi.advanceTimersByTimeAsync(800);
     await settle();
-    expect(api.of('StartExternalSurvey')).toEqual([{ input: { code: 'Ab12Cd34Ef', tracking: expect.objectContaining({ utm_source: 'newsletter', device: 'desktop' }) } }]);
+    expect(api.of('StartExternalSurvey')).toEqual([{ input: { code: 'Ab12Cd34Ef', tracking: expect.objectContaining({ utm_source: 'newsletter', device: 'DESKTOP' }) } }]);
     expect(api.of('SaveExternalSurveyProgress')).toEqual([{ input: { ...SESSION, answers: [{ qid: 'q1', value: 'b' }] } }]);
     expect(resume()).toMatchObject({ step: 2, answers: { q1: { value: 'b' } }, session: SESSION });
 

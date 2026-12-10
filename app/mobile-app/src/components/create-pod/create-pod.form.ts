@@ -16,6 +16,7 @@ import {
   isHostOfferModel,
   isMeetingPlatform,
   isVideoUrl,
+  minPaidGuestsBounds,
   offerBelowFloor,
   offerRateOf,
   smartIncentiveInput,
@@ -29,6 +30,7 @@ import {
 } from '@duncit/utils';
 
 import { appFreeJustification, hostOfferInput } from '@/components/venue-offer/offer-terms-input';
+import { minPaidGuestsOk } from '@/components/venue-offer/pod-terms';
 import { CategoryMediaType, type PodMode, type PodType } from '@/generated/graphql/graphql';
 import { fallbackT, type Translate } from '@/i18n/fallback';
 import { appFormatter } from '@/utils/app-formatter';
@@ -130,9 +132,30 @@ function refineOfferAsk(values: CreatePodFormValues, ctx: z.RefinementCtx, t: Tr
   }
 }
 
+/** Whether the pod names a minimum paid guests beside its offer: a paid pod on
+ * a priced offer (a free pod, or a free venue, has no paid guests). mWeb twin. */
+export const asksMinPaidGuests = (
+  values: Pick<CreatePodFormValues, 'pod_type' | 'venue_offer_model'>,
+): boolean => !isFreePod(values.pod_type) && !isFreeVenueOfferModel(values.venue_offer_model);
+
+/** The minimum paid guests, when one is asked: empty, or 1 up to the spots less
+ * the host's own seat (server: cleanMinPaidGuests, MIN_PAID_GUESTS_RANGE). */
+function refineMinPaidGuests(values: CreatePodFormValues, ctx: z.RefinementCtx, t: Translate) {
+  const spots = Number(values.no_of_spots_text) || 0;
+  if (!asksMinPaidGuests(values) || minPaidGuestsOk(values.min_paid_guests_text, spots)) return;
+  ctx.addIssue({
+    code: 'custom',
+    path: ['min_paid_guests_text'],
+    message: t('availability.agreement.minPaidGuestsInvalid', {
+      vars: { max: minPaidGuestsBounds(spots).max },
+    }),
+  });
+}
+
 /** The host's offer to the venue: how they pay it (or that it is free), how
- * much — never below the venue's own amount on that basis — and what they ask
- * of it. A free venue asks no amount. mWeb twin. */
+ * much — never below the venue's own amount on that basis — what they ask of
+ * it, and the fewest paid guests the pod goes ahead with. A free venue asks no
+ * amount. mWeb twin. */
 function refineVenueOffer(
   values: CreatePodFormValues,
   ctx: z.RefinementCtx,
@@ -167,6 +190,7 @@ function refineVenueOffer(
     ctx.addIssue({ code: 'custom', path: ['venue_offer_rate'], message: shortfall });
   }
   refineOfferAsk(values, ctx, t);
+  refineMinPaidGuests(values, ctx, t);
 }
 
 /** A held slot books as before; a Pod Request must keep its slot; every other
@@ -440,6 +464,8 @@ export function makeCreatePodSchema(
       // pod or a held slot asks the venue nothing).
       venue_offer_offerings: z.string().default(''),
       venue_offer_note: z.string().default(''),
+      // Shape only — checked in refineMinPaidGuests beside a priced offer for a paid pod.
+      min_paid_guests_text: z.string().default(''),
       no_of_spots_text: z
         .string()
         .refine(intIn(0, 10000), t('mweb.createPod.validation.spotsRange')),
@@ -528,6 +554,7 @@ export const STEP_FIELDS: (keyof CreatePodFormValues)[][] = [
     'venue_offer_rate',
     'venue_offer_offerings',
     'venue_offer_note',
+    'min_paid_guests_text',
     'pod_type',
     'pod_amount_text',
     'place_charges',
@@ -648,6 +675,15 @@ export function venueOfferPriceOf(values: CreatePodFormValues) {
   return offer ? hostOfferInput(venueOfferPriceInput(offer)) : null;
 }
 
+/** The pod's minimum paid guests, as CreatePodInput takes it — only beside an
+ * offer for a paid pod, and only when one is typed (none: the pod runs with any
+ * number of guests). */
+function minPaidGuestsInput(values: CreatePodFormValues) {
+  const text = values.min_paid_guests_text.trim();
+  const offering = values.pod_mode === 'PHYSICAL' && !values.venue_slot_id;
+  return offering && text && asksMinPaidGuests(values) ? { min_paid_guests: Number(text) } : {};
+}
+
 /** A free pod's justification, as CreatePodInput takes it — nothing for a paid
  * pod, or until the host has given a complete, accepted one. */
 const podFreeJustificationOf = (values: CreatePodFormValues) => {
@@ -683,6 +719,7 @@ export function buildCreatePodInput(values: CreatePodFormValues, { smartIncentiv
     // counters (the pod waits for it). mWeb twin.
     venue_slot_id: virtual ? null : values.venue_slot_id || null,
     venue_offer: virtual || values.venue_slot_id ? null : venueOfferOf(values),
+    ...minPaidGuestsInput(values),
     // A Pod Request's confirmed slot is adopted as-is (no second venue approval).
     partner_request_id: values.partner_request_id || null,
     location_id: values.location_id || null,

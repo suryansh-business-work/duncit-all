@@ -12,13 +12,22 @@ import {
 import { DuncitButton } from '@/components/DuncitButton';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import type { OfferSide } from '@/components/venue-offer/offer-format';
+import {
+  podTermsDefaults,
+  podTermsInputOf,
+  podTermsShape,
+  podTermsValid,
+  type PodTermsSource,
+} from '@/components/venue-offer/pod-terms';
+import { PodTermsFields } from '@/components/venue-offer/PodTermsFields';
+import type { VenueOfferPodTermsInput } from '@/generated/graphql/graphql';
 import type { CounterQuoteTarget } from '@/hooks/useCounterQuote';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { formResolver } from '@/utils/form-resolver';
 import { CounterOfferFields } from './CounterOfferFields';
 import { CounterQuotePreview } from './CounterQuotePreview';
-import { counterTermsOf, type CounterOfferValues } from './counter-offer.types';
+import { counterTermsOf, type CounterFormValues } from './counter-offer.types';
 
 interface Props {
   /** Who counters: the venue on its booking, or the host countering back on their pod. */
@@ -38,8 +47,15 @@ interface Props {
   busy: boolean;
   /** Why the server refused the counter; the sheet stays open to show it. */
   error: string | null;
+  /**
+   * A paid pod's host countering back may change the pod's ticket price and
+   * minimum paid guests beside it: the pod's own terms and its places. Absent:
+   * no pod terms (the venue, an edit, a free pod).
+   */
+  podTerms?: { pod: PodTermsSource; spots: number } | null;
   onClose: () => void;
-  onSend: (terms: VenueOfferTerms, note: string) => void;
+  /** `podTerms`: only what the host changed, or null. */
+  onSend: (terms: VenueOfferTerms, note: string, podTerms: VenueOfferPodTermsInput | null) => void;
 }
 
 /** The sheet's words, as each side reads them, and for an edit of one's own counter. */
@@ -77,24 +93,44 @@ export function VenueOfferCounterForm({
   maxGuests,
   busy,
   error,
+  podTerms = null,
   onClose,
   onSend,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const schema = useMemo(() => makeVenueOfferCounterSchema(t, maxGuests), [t, maxGuests]);
+  const spots = podTerms?.spots ?? 0;
+  const schema = useMemo(() => {
+    const base = makeVenueOfferCounterSchema(t, maxGuests);
+    return podTerms ? base.extend(podTermsShape(t, spots)) : base;
+  }, [t, maxGuests, podTerms, spots]);
   const { control, handleSubmit, watch, setValue } = useForm<
-    CounterOfferValues,
+    CounterFormValues,
     unknown,
-    CounterOfferValues
+    CounterFormValues
   >({
-    resolver: formResolver<CounterOfferValues>(schema),
-    defaultValues: edit ? venueOfferEditDefaults(terms) : venueOfferCounterDefaults(terms),
+    resolver: formResolver<CounterFormValues>(schema),
+    defaultValues: {
+      ...(edit ? venueOfferEditDefaults(terms) : venueOfferCounterDefaults(terms)),
+      ...podTermsDefaults(podTerms?.pod ?? {}),
+    },
   });
-  const [model, rate, minGuests, offerings] = watch(['model', 'rate', 'min_guests', 'offerings']);
-  const typed = counterTermsOf({ model, rate, min_guests: minGuests, offerings });
+  const [model, rate, minGuests, offerings, ticket, minPaid] = watch([
+    'model',
+    'rate',
+    'min_guests',
+    'offerings',
+    'ticket_price',
+    'min_paid_guests',
+  ]);
+  const podValues = { ticket_price: ticket, min_paid_guests: minPaid };
+  // Unusable pod terms price nothing, as unusable counter terms do.
+  const podReady = !podTerms || podTermsValid(podValues, spots);
+  const typed = podReady ? counterTermsOf({ model, rate, min_guests: minGuests, offerings }) : null;
+  const podInput = podTerms ? podTermsInputOf(podTerms.pod, podValues) : null;
   const send = handleSubmit((valid) => {
     const next = counterTermsOf(valid);
-    if (next) onSend(next, valid.note.trim());
+    if (next)
+      onSend(next, valid.note.trim(), podTerms ? podTermsInputOf(podTerms.pod, valid) : null);
   });
   const copy = COPY[edit ? 'EDIT' : side];
 
@@ -148,7 +184,16 @@ export function VenueOfferCounterForm({
           side={side}
           maxGuests={maxGuests}
         />
-        <CounterQuotePreview target={target} side={side} terms={typed} />
+        {podTerms ? (
+          <PodTermsFields
+            control={control}
+            ticketName="ticket_price"
+            minName="min_paid_guests"
+            spots={spots}
+            minValue={minPaid}
+          />
+        ) : null}
+        <CounterQuotePreview target={target} side={side} terms={typed} podTerms={podInput} />
       </YStack>
     </DuncitDialog>
   );

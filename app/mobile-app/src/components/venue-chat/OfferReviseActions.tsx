@@ -34,6 +34,12 @@ export function OfferReviseActions({ podId, live, move, side, revise }: Readonly
   const { danger, primary } = useThemeColors();
   const [editing, setEditing] = useState(false);
   const [withdrawing, setWithdrawing] = useState(false);
+  // The round read when a sheet opened: the change is sent for it, not for one that moved meanwhile.
+  const [round, setRound] = useState(live.round);
+  const opening = (open: () => void) => () => {
+    setRound(live.round);
+    open();
+  };
   const close = () => {
     revise.clearError();
     setEditing(false);
@@ -61,7 +67,7 @@ export function OfferReviseActions({ podId, live, move, side, revise }: Readonly
         <DuncitButton
           testID="offer-revise-edit"
           label={t('availability.offers.revise.edit')}
-          onPress={() => setEditing(true)}
+          onPress={opening(() => setEditing(true))}
           variant="outline"
           size="sm"
           disabled={revise.busy}
@@ -70,7 +76,7 @@ export function OfferReviseActions({ podId, live, move, side, revise }: Readonly
         <DuncitButton
           testID="offer-revise-withdraw"
           label={t('availability.offers.revise.withdraw')}
-          onPress={() => setWithdrawing(true)}
+          onPress={opening(() => setWithdrawing(true))}
           variant="outline"
           tone="danger"
           size="sm"
@@ -88,7 +94,7 @@ export function OfferReviseActions({ podId, live, move, side, revise }: Readonly
           busy={revise.busy}
           error={revise.error}
           onClose={close}
-          onSend={(terms, note) => settle(revise.edit(terms, note, live.round))}
+          onSend={(terms, note) => settle(revise.edit(terms, note, round))}
         />
       ) : null}
       <ConfirmSheet
@@ -102,7 +108,7 @@ export function OfferReviseActions({ podId, live, move, side, revise }: Readonly
         busyLabel={withdrawLabel}
         error={revise.error}
         onCancel={close}
-        onConfirm={() => settle(revise.withdraw(live.round))}
+        onConfirm={() => settle(revise.withdraw(round))}
       />
     </YStack>
   );

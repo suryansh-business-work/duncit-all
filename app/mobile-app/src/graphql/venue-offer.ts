@@ -104,7 +104,75 @@ export const VenueOfferQuoteDocument = gql(`
   }
 `);
 
-/** A counter priced before it is sent, at the most and the fewest guests — either side's. */
+/**
+ * The reader's OWN net payout (`VenueOfferPayout`): the least they take home
+ * when the pod just goes ahead, and the most with every seat sold. The server
+ * never returns the other side's (`OFFER_PAYOUT_FIELDS`).
+ */
+export const OfferPayoutFieldsFragment = gql(`
+  fragment MobileOfferPayoutFields on VenueOfferPayout {
+    side
+    min {
+      paid_guests
+      amount
+    }
+    max {
+      paid_guests
+      amount
+    }
+  }
+`);
+
+/**
+ * Create Pod's payout for the host's offer with the ticket price and minimum
+ * paid guests typed so far (`pod_terms`) — only the payout, so the ticket
+ * price never re-prices the venue's quote (`VenueOfferQuoteDocument`).
+ */
+export const VenueOfferPayoutDocument = gql(`
+  query MobileVenueOfferPayout(
+    $venue_id: ID!
+    $offer: VenueOfferInput!
+    $host_user_id: ID
+    $pod_terms: VenueOfferPodTermsInput
+  ) {
+    venueOfferQuote(
+      venue_id: $venue_id
+      offer: $offer
+      host_user_id: $host_user_id
+      pod_terms: $pod_terms
+    ) {
+      ok
+      message
+      payout {
+        ...MobileOfferPayoutFields
+      }
+    }
+  }
+`);
+
+/**
+ * A booking's agreement as the reader's side reads it — only the fields the
+ * "Terms agreed" card draws (`VENUE_AGREEMENT_FIELDS`), with only their own
+ * payout.
+ */
+export const VenueAgreementFieldsFragment = gql(`
+  fragment MobileVenueAgreementFields on VenueAgreementView {
+    agreement_no
+    auto_accepted
+    venue_total
+    ticket_price
+    min_paid_guests
+    confirm_at_paid_guests
+    max_paid_guests
+    booking_cutoff_at
+    payout_min
+    payout_max
+    outcome
+    pdf_url
+  }
+`);
+
+/** A counter priced before it is sent, at the most and the fewest guests — either side's — with the reader's own payout. */
 export const CounterQuoteResultFragment = gql(`
   fragment MobileCounterQuoteResult on VenueOfferQuoteResult {
     ok
@@ -114,6 +182,9 @@ export const CounterQuoteResultFragment = gql(`
     }
     quote_min {
       ...MobileVenueQuoteFields
+    }
+    payout {
+      ...MobileOfferPayoutFields
     }
   }
 `);
@@ -180,21 +251,58 @@ export const VenueOfferTermsFragment = gql(`
   }
 `);
 
-/** A pod's live offer to its venue — the host's pending screen and the venue chat. */
+/**
+ * A pod's live offer to its venue — the host's pending screen and the venue
+ * chat — with the pod's own ticket price and minimum paid guests (what the
+ * host's answers start from) and, once both sides agreed, the agreement as the
+ * reader's side reads it.
+ */
 export const PodVenueOfferDocument = gql(`
   query MobilePodVenueOffer($pod_id: ID!) {
     podVenueOffer(pod_id: $pod_id) {
       ...MobileVenueOfferTerms
+      ticket_price
+      min_paid_guests
+      agreement {
+        ...MobileVenueAgreementFields
+      }
     }
   }
 `);
 
-/** The host takes the venue's counter for the round they read: the booking is confirmed. */
+/**
+ * The host takes the venue's counter for the round they read: the booking is
+ * confirmed. `pod_terms` carries any ticket price or minimum paid guests they
+ * changed beside it (left out: the pod's own).
+ */
 export const AcceptVenueCounterOfferDocument = gql(`
-  mutation MobileAcceptVenueCounterOffer($pod_id: ID!, $round: Int) {
-    acceptVenueCounterOffer(pod_id: $pod_id, round: $round) {
+  mutation MobileAcceptVenueCounterOffer(
+    $pod_id: ID!
+    $round: Int
+    $pod_terms: VenueOfferPodTermsInput
+  ) {
+    acceptVenueCounterOffer(pod_id: $pod_id, round: $round, pod_terms: $pod_terms) {
       slot_id
       status
+    }
+  }
+`);
+
+/**
+ * Whether the host can accept the venue's counter with these pod terms, and
+ * what it pays them at the minimum paid guests and with every seat sold —
+ * asked before the accept is confirmed, so a loss is refused with its reason
+ * first (`HOST_ACCEPT_QUOTE_SDL`).
+ */
+export const HostAcceptQuoteDocument = gql(`
+  query MobileHostAcceptQuote($pod_id: ID!, $pod_terms: VenueOfferPodTermsInput) {
+    hostAcceptQuote(pod_id: $pod_id, pod_terms: $pod_terms) {
+      ok
+      message
+      reason
+      payout {
+        ...MobileOfferPayoutFields
+      }
     }
   }
 `);
@@ -213,8 +321,15 @@ export const CounterVenueOfferAsHostDocument = gql(`
     $terms: VenueOfferTermsInput!
     $note: String
     $round: Int
+    $pod_terms: VenueOfferPodTermsInput
   ) {
-    counterVenueOfferAsHost(pod_id: $pod_id, terms: $terms, note: $note, round: $round) {
+    counterVenueOfferAsHost(
+      pod_id: $pod_id
+      terms: $terms
+      note: $note
+      round: $round
+      pod_terms: $pod_terms
+    ) {
       slot_id
       status
       round
@@ -222,10 +337,14 @@ export const CounterVenueOfferAsHostDocument = gql(`
   }
 `);
 
-/** The host's counter-back priced for the pod's own window before it is sent. */
+/** The host's counter-back priced for the pod's own window before it is sent, with any pod terms they changed beside it. */
 export const HostCounterQuoteDocument = gql(`
-  query MobileHostCounterQuote($pod_id: ID!, $terms: VenueOfferTermsInput!) {
-    hostCounterQuote(pod_id: $pod_id, terms: $terms) {
+  query MobileHostCounterQuote(
+    $pod_id: ID!
+    $terms: VenueOfferTermsInput!
+    $pod_terms: VenueOfferPodTermsInput
+  ) {
+    hostCounterQuote(pod_id: $pod_id, terms: $terms, pod_terms: $pod_terms) {
       ...MobileCounterQuoteResult
     }
   }

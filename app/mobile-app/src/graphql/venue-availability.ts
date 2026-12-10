@@ -37,6 +37,8 @@ export const MyVenuesWithSettingsDocument = gql(`
           }
           min_spend
           free_booking
+
+          auto_accept
         }
         operating_hours {
           open

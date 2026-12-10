@@ -10,7 +10,7 @@ import { useOfferPhotos } from '@/hooks/useOfferPhotos';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import type { CounterOfferValues } from './counter-offer.types';
+import type { CounterFormValues } from './counter-offer.types';
 
 /** One attached photo's remove control, under its thumbnail. */
 function RemovePhoto({ index, onRemove }: Readonly<{ index: number; onRemove: () => void }>) {
@@ -40,9 +40,7 @@ function RemovePhoto({ index, onRemove }: Readonly<{ index: number; onRemove: ()
  * remove control, and an add tile until the four are there. The hint names
  * the limit; an upload or access failure, or the schema's limit, replaces it.
  */
-export function CounterImagesField({
-  control,
-}: Readonly<{ control: Control<CounterOfferValues> }>) {
+export function CounterImagesField({ control }: Readonly<{ control: Control<CounterFormValues> }>) {
   const { t } = useTranslation();
   const { accent } = useThemeColors();
   const { field, fieldState } = useController({ control, name: 'images' });

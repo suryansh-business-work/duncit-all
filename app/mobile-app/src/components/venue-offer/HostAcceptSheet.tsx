@@ -1,17 +1,14 @@
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { Text, YStack } from 'tamagui';
 import { z } from 'zod';
 
-import { DuncitDialog } from '@/components/DuncitDialog';
-import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import type { VenueOfferPodTermsInput } from '@/generated/graphql/graphql';
 import { useHostAcceptQuote } from '@/hooks/useHostAcceptQuote';
 import type { PodVenueOffer } from '@/hooks/usePodVenueOffer';
 import { useTranslation } from '@/hooks/useTranslation';
-import { fireAndForget } from '@/utils/fire-and-forget';
 import { formResolver } from '@/utils/form-resolver';
 import type { AnswerCopy } from './answer-copy';
+import { AnswerSheetFrame } from './AnswerSheetFrame';
 import { OfferPayoutAnswer, payoutRefused } from './OfferPayoutAnswer';
 import {
   podTermsDefaults,
@@ -77,49 +74,27 @@ export function HostAcceptSheet({
   const submit = handleSubmit((valid) => onConfirm(paid ? podTermsInputOf(pod, valid) : null));
 
   return (
-    <DuncitDialog
-      open
-      onClose={onClose}
+    <AnswerSheetFrame
       testID="host-accept-sheet"
-      title={copy.title}
-      closeLabel={t('availability.offers.cancel')}
-      variant="center"
-      dismissOnBackdrop={!busy}
-      showCloseButton={false}
-      footer={
-        <ConfirmFooter
-          cancelLabel={t('availability.offers.cancel')}
-          confirmLabel={t('availability.offers.accept')}
-          busy={busy}
-          disabled={quote.isLoading || payoutRefused(quote)}
-          destructive={false}
-          cancelTestID="offer-answer-cancel"
-          confirmTestID="offer-answer-confirm"
-          onCancel={onClose}
-          onConfirm={() => fireAndForget(submit())}
-        />
-      }
+      copy={copy}
+      confirmLabel={t('availability.offers.accept')}
+      destructive={false}
+      disabled={quote.isLoading || payoutRefused(quote)}
+      busy={busy}
+      error={error}
+      onClose={onClose}
+      onSubmit={submit}
     >
-      <YStack gap={12}>
-        {error ? (
-          <Text testID="offer-answer-error" role="alert" fontSize={13} color="$danger">
-            {error}
-          </Text>
-        ) : null}
-        <Text fontSize={14} color="$muted">
-          {copy.message}
-        </Text>
-        {paid ? (
-          <PodTermsFields
-            control={control}
-            ticketName="ticket_price"
-            minName="min_paid_guests"
-            spots={spots}
-            minValue={minPaid}
-          />
-        ) : null}
-        <OfferPayoutAnswer state={quote} testID="host-accept-payout" />
-      </YStack>
-    </DuncitDialog>
+      {paid ? (
+        <PodTermsFields
+          control={control}
+          ticketName="ticket_price"
+          minName="min_paid_guests"
+          spots={spots}
+          minValue={minPaid}
+        />
+      ) : null}
+      <OfferPayoutAnswer state={quote} testID="host-accept-payout" />
+    </AnswerSheetFrame>
   );
 }

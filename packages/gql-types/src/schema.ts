@@ -3448,6 +3448,37 @@ export type AppStoreTrack =
   /** Uploaded to App Store Connect and processed for TestFlight testers. */
   | 'TESTFLIGHT';
 
+/** One update notice sent to everybody on an older version. */
+export type AppUpdateNotice = {
+  __typename?: 'AppUpdateNotice';
+  app: AppBuildApp;
+  created_at: Scalars['String']['output'];
+  /** Pushes the phones took, and pushes refused. */
+  delivered: Scalars['Int']['output'];
+  error: Scalars['String']['output'];
+  failed: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  /** The store version people were asked to update to. */
+  live_version: Scalars['String']['output'];
+  platform: AppBuildPlatform;
+  sent_by: Scalars['String']['output'];
+  /** SENDING, SENT or FAILED. */
+  status: Scalars['String']['output'];
+  /** Accounts it was for. */
+  users: Scalars['Int']['output'];
+};
+
+export type AppUpdateNoticeInput = {
+  /** Count devices seen within this many days, 1–365. Left out, 30. */
+  active_days?: InputMaybe<Scalars['Int']['input']>;
+  /** The push text, 1–240 characters. */
+  body: Scalars['String']['input'];
+  /** A fresh key per press (8–100 letters, digits, - or _): the same key sends once. */
+  idempotency_key: Scalars['String']['input'];
+  /** The push title, 1–65 characters. */
+  title: Scalars['String']['input'];
+};
+
 export type AppVersionInfo = {
   __typename?: 'AppVersionInfo';
   android_store_url: Scalars['String']['output'];
@@ -23668,6 +23699,50 @@ export type ImportSocialFollowersInput = {
   whole_list: Scalars['Boolean']['input'];
 };
 
+/** One version and how many signed-in devices and accounts run it. */
+export type InstalledVersionRow = {
+  __typename?: 'InstalledVersionRow';
+  devices: Scalars['Int']['output'];
+  last_seen_at: Scalars['String']['output'];
+  state: InstalledVersionState;
+  users: Scalars['Int']['output'];
+  /** Empty for NOT_REPORTED. */
+  version: Scalars['String']['output'];
+};
+
+/**
+ * Where an installed version stands against the store's live version. NOT_REPORTED: a build from before
+ * versions were sent. UNCOMPARED: the live version is not known.
+ */
+export type InstalledVersionState =
+  | 'LIVE'
+  | 'NEWER'
+  | 'NOT_REPORTED'
+  | 'OUTDATED'
+  | 'UNCOMPARED';
+
+/** Which versions of one application people run on one platform, against the version its store hands out now. */
+export type InstalledVersions = {
+  __typename?: 'InstalledVersions';
+  /** Only devices seen within this many days are counted. */
+  active_days: Scalars['Int']['output'];
+  app: AppBuildApp;
+  /** Whether this application's phones can be sent an update notice. False for Duncit CRM, which has no push. */
+  can_notify: Scalars['Boolean']['output'];
+  devices: Scalars['Int']['output'];
+  not_reported_devices: Scalars['Int']['output'];
+  outdated_devices: Scalars['Int']['output'];
+  /** Accounts on an older version and on none at the live one: whom notifyOutdatedAppUsers would reach. */
+  outdated_users: Scalars['Int']['output'];
+  platform: AppBuildPlatform;
+  /** The latest update notices for this application and platform, newest first. */
+  recent_notices: Array<AppUpdateNotice>;
+  /** Newest version first; NOT_REPORTED last. */
+  rows: Array<InstalledVersionRow>;
+  store: MobileStorePresence;
+  users: Scalars['Int']['output'];
+};
+
 /** The window a host books; the server prices it, never the client. */
 export type InstantBookingInput = {
   end_at: Scalars['String']['input'];
@@ -28004,6 +28079,40 @@ export type MobileSetupStatus =
   | 'IN_PROGRESS'
   | 'NOT_STARTED';
 
+/** One build a store hands out now. */
+export type MobileStoreBuild = {
+  __typename?: 'MobileStoreBuild';
+  /** Our build with the same build number (DUN-BLD-…); empty when none matches. */
+  build_no: Scalars['String']['output'];
+  /** CFBundleVersion on Apple, the version code on Google Play. */
+  build_number: Scalars['String']['output'];
+  /** A staged Google Play rollout, 0–100. Null when not staged. */
+  rollout_pct?: Maybe<Scalars['Int']['output']>;
+  /** Google Play's track (production, internal, alpha, beta…), testflight, or app_store. */
+  track: Scalars['String']['output'];
+  version: Scalars['String']['output'];
+};
+
+/** What one store hands out now for one application, read live from Google Play or App Store Connect and kept five minutes. */
+export type MobileStorePresence = {
+  __typename?: 'MobileStorePresence';
+  app: AppBuildApp;
+  /** False when the store is not connected for this application. */
+  configured: Scalars['Boolean']['output'];
+  /** Why the store could not be read; empty when it was. */
+  error: Scalars['String']['output'];
+  fetched_at: Scalars['String']['output'];
+  /** Live in production: the version on sale on the App Store; on Google Play a completed release and any staged rollout beside it. */
+  live: Array<MobileStoreBuild>;
+  /** The newest version everyone can update to. Null when the store has none live or could not be read. */
+  live_version?: Maybe<Scalars['String']['output']>;
+  platform: AppBuildPlatform;
+  /** The public store page, which an update notice opens. */
+  store_url: Scalars['String']['output'];
+  /** With testers and not live: Google Play testing tracks, or valid TestFlight builds. */
+  testing: Array<MobileStoreBuild>;
+};
+
 export type ModeratePodContentInput = {
   /** Uploaded cover-image URLs, screened by GPT-4o for nudity / unwanted imagery. */
   image_urls?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -29838,6 +29947,12 @@ export type Mutation = {
    * opt-outs they made in the last half hour; false when there is none.
    */
   noteMyWhatsappOptOutReason: Scalars['Boolean']['output'];
+  /**
+   * Send everybody on an older version of one application and platform an update notice: an inbox row and a push to
+   * that application's phones, opening its store page. Once per live version a day; refused for Duncit CRM, which has no
+   * push. Tech/Super admin only.
+   */
+  notifyOutdatedAppUsers: AppUpdateNotice;
   /**
    * Send the change notice on its own, without editing anything.
    *
@@ -36455,6 +36570,13 @@ export type MutationNoteMyMailOptOutReasonArgs = {
 
 export type MutationNoteMyWhatsappOptOutReasonArgs = {
   reason: PreferenceOptOutReason;
+};
+
+
+export type MutationNotifyOutdatedAppUsersArgs = {
+  app: AppBuildApp;
+  input: AppUpdateNoticeInput;
+  platform: AppBuildPlatform;
 };
 
 
@@ -52638,6 +52760,11 @@ export type Query = {
   igLeadSettings: IgLeadSettings;
   /** Instagram leads, server-paged. due: true keeps only those with a follow-up due now. */
   igLeadsTable: IgLeadTablePage;
+  /**
+   * Which versions of one application signed-in people run on one platform, counted by device and account, each
+   * against the store's live version. Read-only. Tech/Super admin only.
+   */
+  installedAppVersions: InstalledVersions;
   intelApproval: IntelApproval;
   intelApprovals: Array<IntelApproval>;
   intelAudit: IntelAuditPage;
@@ -52958,6 +53085,8 @@ export type Query = {
   mobileOwnershipReport: MobileOwnershipReport;
   /** Every push this server made of one application on one platform, newest first: what was sent, for whom, by whom and how it ended. Tech/Super admin only. */
   mobileReleaseHistory: Array<MobileReleaseEntry>;
+  /** Which builds of one application each store hands out now: live and with testers. Read-only. Tech/Super admin only. */
+  mobileStorePresence: MobileStorePresence;
   /** Whether the default MSG91 entry holds both a widget ID and an auth key. */
   msg91Configured: Scalars['Boolean']['output'];
   /** Per-day OTP widget traffic between two dates (yyyy-MM-dd, at most 5 days). */
@@ -57810,6 +57939,14 @@ export type QueryIgLeadsTableArgs = {
 };
 
 
+export type QueryInstalledAppVersionsArgs = {
+  active_days?: InputMaybe<Scalars['Int']['input']>;
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type QueryIntelApprovalArgs = {
   id: Scalars['ID']['input'];
 };
@@ -58499,6 +58636,13 @@ export type QueryMobileDistributionArgs = {
 export type QueryMobileReleaseHistoryArgs = {
   app: AppBuildApp;
   platform: AppBuildPlatform;
+};
+
+
+export type QueryMobileStorePresenceArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 

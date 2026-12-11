@@ -31,6 +31,7 @@ import { POD_WRITE_DOCS } from './docs/pods-writes.docs';
 import { PARTNER_ONBOARDING_DOCS } from './docs/partners-onboarding.docs';
 import { ACCESS_FINANCE_HR_DOCS } from './docs/access-finance-hr.docs';
 import { WHATSAPP_BOT_DOCS } from './docs/whatsapp-bots.docs';
+import { FINANCE_READ_DOCS } from './docs/finance-reads.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -101,6 +102,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...PARTNER_ONBOARDING_DOCS,
     ...ACCESS_FINANCE_HR_DOCS,
     ...WHATSAPP_BOT_DOCS,
+    ...FINANCE_READ_DOCS,
   })
 );
 

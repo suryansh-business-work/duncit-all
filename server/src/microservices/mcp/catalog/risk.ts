@@ -450,6 +450,25 @@ const CONFIRM_FIELDS = new Set([
   'saveOnboardingCallbackHook',
   'testOnboardingCallbackHook',
   'retryOnboardingDelivery',
+  // MCP coverage audit (2026-12-11): each of these reaches a real person outside Duncit or moves
+  // value, yet asked nobody. A lead's call or email dials or mails that person for real (an AI
+  // call puts an AI voice on the line); a notification can push to every member's phone at once;
+  // a WhatsApp campaign retry messages its failed recipients again; and the coin settings and
+  // withdrawal floors decide what every member's coins are worth and when anyone can be paid.
+  'callVenueLeadContact',
+  'callHostLeadContact',
+  'callEcommLeadContact',
+  'callCrmLeadContact',
+  'emailVenueLeadContact',
+  'emailHostLeadContact',
+  'emailEcommLeadContact',
+  'emailCrmLeadContact',
+  'startCrmAiCall',
+  'startCrmPortalCall',
+  'createNotification',
+  'retryWaCampaign',
+  'updateCoinSettings',
+  'updateWithdrawalMinimums',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */
@@ -482,6 +501,8 @@ const OUTWARD_WORDS = new Set([
  * notifies everybody on it.
  */
 const OUTWARD_FIELDS = new Set([
+  // An in-app notice that is also pushed to people's phones (scope GLOBAL: every active member).
+  'createNotification',
   // Google Drive: every change is made in Google's Drive, and a share can email the person.
   'createGoogleDriveFolder',
   'renameGoogleDriveFile',

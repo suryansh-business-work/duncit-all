@@ -20,7 +20,7 @@ import numpy as np
 from .config import RuntimeConfig
 from .errors import SpeechError
 from .models import ModelLibrary
-from .options import HINGLISH, JobOptions
+from .options import HINGLISH, MIXED, JobOptions
 
 DETECT_WINDOWS = 3
 DETECT_SECONDS = 30
@@ -166,6 +166,11 @@ class Engine:
                 self._drop()
 
 
+def fallback_language(candidates: tuple[str, ...]) -> str:
+    """The language assumed when there is no evidence: Hindi when Duncit works in it."""
+    return "hi" if "hi" in candidates else next(iter(candidates), "en")
+
+
 def detect_language(model: Any, windows: Iterable[np.ndarray], candidates: tuple[str, ...]) -> Detected:
     """The language with the most evidence across the windows, among ``candidates`` when given.
 
@@ -180,15 +185,19 @@ def detect_language(model: Any, windows: Iterable[np.ndarray], candidates: tuple
             totals[language] = totals.get(language, 0.0) + float(probability)
     allowed = {language: score for language, score in totals.items() if not candidates or language in candidates}
     if not allowed:
-        return Detected("hi" if "hi" in candidates else next(iter(candidates), "en"), 0.0)
+        return Detected(fallback_language(candidates), 0.0)
     best = max(allowed, key=lambda language: allowed[language])
     total = sum(totals.values()) or 1.0
     return Detected(best, round(allowed[best] / total, 4))
 
 
-def prompt_for(options: JobOptions) -> str | None:
+def prompt_for(options: JobOptions, language: str | None = None) -> str | None:
+    """The text Whisper is primed with. A Hindi stretch of a mixed call is written the
+    Hinglish way too: it is the one script in which the English words of that stretch
+    stay English."""
     hint = options.prompt.strip()
-    parts = [HINGLISH_PROMPT if options.language == HINGLISH else "", hint]
+    hinglish = options.language == HINGLISH or (options.language == MIXED and language == "hi")
+    parts = [HINGLISH_PROMPT if hinglish else "", hint]
     joined = " ".join(part for part in parts if part)
     return joined or None
 
@@ -205,7 +214,7 @@ def transcribe_samples(model: Any, samples: np.ndarray, *, language: str, option
         word_timestamps=options.word_timestamps or options.diarize,
         # A line carried forward is how one misheard phrase becomes ten repeats of it.
         condition_on_previous_text=False,
-        initial_prompt=prompt_for(options),
+        initial_prompt=prompt_for(options, language),
         hallucination_silence_threshold=2.0 if options.word_timestamps else None,
     )
     for raw in found:

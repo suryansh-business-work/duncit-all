@@ -41,6 +41,7 @@ const request = (over: Partial<TranscribeRequest> = {}): TranscribeRequest => ({
 describe('Sarvam', () => {
   it.each([
     ['auto', null],
+    ['mixed', null],
     ['hinglish', 'hi-IN'],
     ['ta', 'ta-IN'],
     ['en-GB', 'en-GB'],
@@ -120,6 +121,12 @@ describe('OpenAI', () => {
     fetchMock.mockResolvedValue(Response.json({ text: 'hello' }));
     expect(await openAiProvider.transcribe(request({ language: 'en' }))).toMatchObject({ timed: false, segments: [{ text: 'hello' }] });
     expect((fetchMock.mock.calls[0][1].body as FormData).get('response_format')).toBe('json');
+  });
+
+  it('is not told a language for a mixed call: it works the language out itself', async () => {
+    fetchMock.mockResolvedValue(Response.json({ text: 'hello', language: 'english', duration: 1, segments: [] }));
+    await openAiProvider.transcribe(request({ language: 'mixed' }));
+    expect((fetchMock.mock.calls[0][1].body as FormData).has('language')).toBe(false);
   });
 
   it.each([

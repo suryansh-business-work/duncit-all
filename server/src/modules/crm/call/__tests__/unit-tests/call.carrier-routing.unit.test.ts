@@ -124,4 +124,9 @@ describe('carrier status words and recordings', () => {
     await requestCallTranscript({ log_id: 'L1', recording_url: 'https://api.twilio.com/rec/1.mp3', mode: 'PORTAL', requested_by: 'u1' });
     expect(enqueueTranscription).toHaveBeenLastCalledWith(expect.objectContaining({ media: { kind: 'TWILIO', value: 'https://api.twilio.com/rec/1.mp3' } }));
   });
+
+  it('asks for every call recording language by language, for calls that switch between Hindi and English', async () => {
+    await requestCallTranscript({ log_id: 'L2', recording_url: 'https://server.test/upload/rec.m4a', mode: 'DEVICE', requested_by: 'u1' });
+    expect(enqueueTranscription).toHaveBeenLastCalledWith(expect.objectContaining({ integration: 'crm_device_call', options: { language: 'mixed' } }));
+  });
 });

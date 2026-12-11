@@ -25,7 +25,8 @@ describe('exposureClassOf', () => {
     expect(exposureClassOf({ module: 'mcpTypeDefs', reason: 'only the person may approve a connection' })).toBe('HUMAN_ONLY');
     expect(exposureClassOf({ module: 'unitTestRunTypeDefs', reason: 'called by CI, not a person' })).toBe('SYSTEM_ONLY');
     expect(exposureClassOf({ module: 'mcpTypeDefs', reason: 'served by mcp_audit_tools, which reports the same coverage' })).toBe('SERVED_BY_OTHER_TOOL');
-    expect(exposureClassOf({ module: 'paymentTypeDefs', reason: 'whole files do not belong in a chat context' })).toBe('OPTIONAL');
+    expect(exposureClassOf({ module: 'paymentTypeDefs', reason: 'served by uploads_download_file as a private link that saves the file for 10 minutes' })).toBe('SERVED_BY_OTHER_TOOL');
+    expect(exposureClassOf({ module: 'giftCardOrderTypeDefs', reason: 'returns a shipping label PDF as base64 — a console download' })).toBe('OPTIONAL');
   });
 
   it('answers null for a reason nobody has filed, so the gate can name it', () => {

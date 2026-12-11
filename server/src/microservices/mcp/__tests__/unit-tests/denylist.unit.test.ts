@@ -74,8 +74,8 @@ describe('deniedReason — fields named one by one', () => {
     expect(deniedReason(field)).toMatch(/human decision$/);
   });
 
-  it('keeps the wallet statement file out, and leaves its rows readable', () => {
-    expect(deniedReason('myWalletStatementFile')).toMatch(/base64/);
+  it('keeps the wallet statement file out (uploads_download_file hands it over as a link), and leaves its rows readable', () => {
+    expect(deniedReason('myWalletStatementFile')).toBe('served by uploads_download_file as a private link that saves the file for 10 minutes');
     expect(deniedReason('myWalletStatement')).toBeNull();
   });
 
@@ -122,7 +122,7 @@ describe('deniedReason — word rules', () => {
     ['impersonateUser', 'acting as someone else is not delegated'],
     ['rotateWebhookSecret', 'secrets never leave the server'],
     ['saveSmtpCredentials', 'credentials never leave the server'],
-    ['uploadBase64Image', 'whole files do not belong in a chat context'],
+    ['uploadBase64Image', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   ])('refuses %s (%s)', (field, reason) => {
     expect(deniedReason(field)).toBe(reason);
   });

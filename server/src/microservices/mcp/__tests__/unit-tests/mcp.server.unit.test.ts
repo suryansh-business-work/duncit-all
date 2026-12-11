@@ -278,7 +278,7 @@ describe('tools/list', () => {
 
   it('lists only the curated tools on the gateway', async () => {
     const { result } = await rpc('tools/list', {}, session({ endpoint: GATEWAY_ENDPOINT }));
-    expect((result?.tools as Array<{ name: string }>).every((tool) => tool.name.startsWith('mcp_') || ['pods_audit_timings', 'pods_page_state'].includes(tool.name) || /^pods_(\w+_)?money_split$/.test(tool.name))).toBe(true);
+    expect((result?.tools as Array<{ name: string }>).every((tool) => tool.name.startsWith('mcp_') || ['pods_audit_timings', 'pods_page_state', 'uploads_download_file'].includes(tool.name) || /^pods_(\w+_)?money_split$/.test(tool.name))).toBe(true);
   });
 });
 

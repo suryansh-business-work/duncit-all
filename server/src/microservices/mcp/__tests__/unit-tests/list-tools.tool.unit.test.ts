@@ -36,7 +36,8 @@ describe('mcp_list_tools', () => {
 
   it('lists every usable tool across all consoles for endpoint "gateway"', async () => {
     const listing = await list({ endpoint: GATEWAY_ENDPOINT });
-    expect(listing.total).toBe(24);
+    // + uploads_download_file, which every signed-in person can use.
+    expect(listing.total).toBe(25);
     expect(names(listing)).toEqual(expect.arrayContaining(['mcp_call_tool', 'clubs_clubs_table', 'venues_venue', 'chat_pod_chat_messages']));
     expect(names(listing)).not.toContain('finance_payout_summary');
   });

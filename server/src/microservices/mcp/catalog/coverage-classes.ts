@@ -16,8 +16,8 @@
  *    an agent calling it would only make the figures up.
  *  - SERVED_BY_OTHER_TOOL: covered, by a tool built for it (a curated tool
  *    that sends the picture itself, one openwa_* tool per capability, …).
- *  - OPTIONAL: a whole file as base64 — a download a person saves; it could be
- *    offered later as a file tool, but no business operation needs it.
+ *  - OPTIONAL: could be offered later, but no business operation needs it.
+ *    Whole-file reads are links now (uploads_download_file); what is left writes.
  */
 
 export const EXPOSURE_CLASSES = ['SECURITY_RESTRICTED', 'HUMAN_ONLY', 'SYSTEM_ONLY', 'SERVED_BY_OTHER_TOOL', 'OPTIONAL'] as const;
@@ -146,14 +146,9 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
     'served by openwa_capabilities, openwa_coverage, openwa_gaps and openwa_unsupported, a page at a time',
     'simulator_screenshot sends the picture itself',
     'what an app collects, asked by the app itself; clickstream_get_effective_config is the preview',
+    'served by uploads_download_file as a private link that saves the file for 10 minutes',
   ],
-  OPTIONAL: [
-    'a whole log file is a download',
-    'returns a shipping label PDF as base64 — a console download',
-    'returns a whole received WhatsApp file as base64 — opened in the CRM',
-    'returns a whole statement file as base64 — a download',
-    'whole files do not belong in a chat context',
-  ],
+  OPTIONAL: ['returns a shipping label PDF as base64 — a console download'],
 };
 
 export const REASON_CLASS: ReadonlyMap<string, ExposureClass> = new Map(

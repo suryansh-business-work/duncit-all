@@ -52,12 +52,13 @@ describe('mcp_audit_tools — the catalog', () => {
     // pods_page_state and simulator_screenshot, both reads, are two of them.
     // + tech_runtime_health and tech_runtime_error_details (Tech › Runtime Health, read-only).
     // + tech_status_summary, tech_status_history and tech_status_incidents (the public status page, read-only).
+    // + uploads_download_file (a console download as a private link, read-only).
     // + the OpenWA tools (the registry's).
     // + 24 AiSensy delivery tools: 19 reads, 4 writes (sync, reconcile, replay, retry) and delete_template.
     expect(OPENWA.total).toBeGreaterThan(100);
-    expect(report.total_tools).toBe(80 + OPENWA.total);
-    expect(report.by_kind).toEqual({ CURATED: 67 + OPENWA.total, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 59 + OPENWA.read, WRITE: 17 + OPENWA.write, DESTRUCTIVE: 4 + OPENWA.destructive });
+    expect(report.total_tools).toBe(81 + OPENWA.total);
+    expect(report.by_kind).toEqual({ CURATED: 68 + OPENWA.total, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 60 + OPENWA.read, WRITE: 17 + OPENWA.write, DESTRUCTIVE: 4 + OPENWA.destructive });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
@@ -186,7 +187,7 @@ describe('mcp_audit_tools — scope "mine"', () => {
 
   it('says how many tools the person can use and why each of the rest is hidden', async () => {
     const { mine } = await audit();
-    expect(mine?.usable_tools).toBe(24);
+    expect(mine?.usable_tools).toBe(25);
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
     // The OpenWA tools, the 2 Runtime Health tools and the 3 status page tools need the Tech console,

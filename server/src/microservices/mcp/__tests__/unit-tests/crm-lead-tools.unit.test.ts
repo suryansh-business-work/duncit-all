@@ -219,8 +219,8 @@ describe('prompts and instructions', () => {
     expect(WHATSAPP_LEADS_RULE).toContain('Never raise the sending limits');
   });
 
-  it('keeps a received WhatsApp file out of the chat context', () => {
-    expect(deniedReason('waMessageMedia')).toContain('base64');
+  it('keeps a received WhatsApp file out of the chat context: uploads_download_file hands it over as a link', () => {
+    expect(deniedReason('waMessageMedia')).toBe('served by uploads_download_file as a private link that saves the file for 10 minutes');
     expect(deniedReason('waMessages')).toBeNull();
   });
 

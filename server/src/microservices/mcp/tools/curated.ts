@@ -31,6 +31,7 @@ import { runtimeErrorDetailsTool, runtimeHealthTool } from './tech/runtime-healt
 import { statusHistoryTool, statusIncidentsTool, statusSummaryTool } from './tech/status-page.tools';
 import { simulatorScreenshotTool } from './simulator/screenshot.tool';
 import { uploadFileTool } from './uploads/upload-file.tool';
+import { downloadFileTool } from './uploads/download-file.tool';
 import { OPENWA_CAPABILITY_TOOLS } from './openwa/capability.tools';
 import { OPENWA_REGISTRY_TOOLS } from './openwa/registry.tools';
 import { AISENSY_CATALOG_TOOLS } from './aisensy/aisensy.catalog.tools';
@@ -91,6 +92,8 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   simulatorScreenshotTool,
   // Uploads: one file from this chat, a link or base64, into the store the person chose.
   uploadFileTool,
+  // A console download (invoice, ticket, payslip, statement, label…) as a private 10-minute link.
+  downloadFileTool,
   // Tech › OpenWA: the capability registry, coverage, gaps and what is not offered (read-only)…
   ...OPENWA_REGISTRY_TOOLS,
   // …and one tool per gateway capability Duncit runs, generated from the registry.

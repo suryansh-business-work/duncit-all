@@ -102,6 +102,17 @@ describe('a short link in a post', () => {
     expect(text).toBe(`Scan ${await shortUrl(mine?.code ?? '')}`);
   });
 
+  it('with a path of its own leads where that leads, like any other short link', async () => {
+    const other = await shortLinkService.create(
+      { label: 'Diwali', destination_url: PODS, source: 'QR_CODE', medium: 'QR_CODE', code: 'diwali-sale' },
+      USER,
+    );
+    const doc = await campaignOf();
+    await trackedInput(input(`Join ${other.short_url}`), doc.campaign_id, USER);
+    const mine = await ShortLinkModel.findOne({ campaign_id: doc.campaign_id }).lean();
+    expect(mine).toMatchObject({ destination_url: PODS });
+  });
+
   it('that does not exist is a page like any other', async () => {
     const doc = await campaignOf();
     const unknown = await shortUrl('Zz9Zz9Zz');

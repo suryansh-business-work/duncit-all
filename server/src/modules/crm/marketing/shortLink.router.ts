@@ -3,7 +3,7 @@ import { Router, type Request, type Response } from 'express';
 import { shortLinkService } from './shortLink.service';
 import { shortLinkClickService } from './shortLinkClick.service';
 import { shortLinkJourneyService } from './shortLinkJourney.service';
-import { SHORT_CODE_PATTERN } from './shortLink.codes';
+import { isLinkCode } from './shortLink.codes';
 import { cardForLink } from './shortLink.preview';
 import { isLinkPreviewCrawler, renderCardHtml } from './shortLink.crawler';
 import { getUrlConfigs } from '@config/url-configs';
@@ -132,7 +132,7 @@ export function buildShortLinkRouter() {
         res.json({ click_id: dlc });
         return;
       }
-      if (dl && SHORT_CODE_PATTERN.test(dl)) {
+      if (dl && isLinkCode(dl)) {
         const clickId = await shortLinkService.visit(dl, {
           referrer,
           userAgent: req.get('user-agent'),
@@ -153,7 +153,7 @@ export function buildShortLinkRouter() {
     const code = String(req.params.code);
     // Reject anything that is not code-shaped before touching the database:
     // the apex sends real traffic here and a scanner will try every path.
-    if (!SHORT_CODE_PATTERN.test(code)) {
+    if (!isLinkCode(code)) {
       res.status(404).type('text/plain').send('Link not found.');
       return;
     }

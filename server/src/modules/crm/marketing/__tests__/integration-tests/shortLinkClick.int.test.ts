@@ -243,6 +243,13 @@ describe('the public /r/v landing report', () => {
     expect((await shortLinkService.byId(link.id)).click_count).toBe(1);
   });
 
+  it('mints a click from a path of your own too', async () => {
+    const link = await shortLinkService.create({ ...base, code: 'diwali-sale' }, null);
+    const res = await request(app).get('/r/v').query({ dl: 'diwali-sale' });
+    expect(res.body.click_id).toBeTruthy();
+    expect((await shortLinkService.byId(link.id)).click_count).toBe(1);
+  });
+
   // Resilient to a stored id that no longer resolves (a wiped collection):
   // the code still lands somewhere real.
   it('falls back from an unknown click id to the code', async () => {
@@ -256,7 +263,7 @@ describe('the public /r/v landing report', () => {
     expect((await request(app).get('/r/v').query({ dl: 'zzzzzzzz' })).body).toEqual({
       click_id: null,
     });
-    expect((await request(app).get('/r/v').query({ dl: 'not-code-shaped' })).body).toEqual({
+    expect((await request(app).get('/r/v').query({ dl: 'Not code-shaped!' })).body).toEqual({
       click_id: null,
     });
     expect((await request(app).get('/r/v')).body).toEqual({ click_id: null });

@@ -132,6 +132,106 @@ describe('shortLinkService.create', () => {
   });
 });
 
+describe('shortLinkService.create with a path of your own', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('uses the path, stored lowercase, as the code everywhere the link goes', async () => {
+    const link = await shortLinkService.create({ ...base, code: ' Diwali-Sale ' }, null);
+    expect(link.code).toBe('diwali-sale');
+    expect(link.short_url.endsWith('/diwali-sale')).toBe(true);
+    expect(link.tagged_url).toContain('dl=diwali-sale');
+  });
+
+  it('works the same for an external link', async () => {
+    const link = await shortLinkService.create(
+      { ...base, destination_url: 'https://partner.example.com/offer', code: 'partner-offer' },
+      null,
+    );
+    expect(link.is_external).toBe(true);
+    expect(link.code).toBe('partner-offer');
+  });
+
+  it('refuses a path another link already uses, and creates nothing', async () => {
+    await shortLinkService.create({ ...base, code: 'diwali-sale' }, null);
+    await expect(shortLinkService.create({ ...base, code: 'DIWALI-SALE' }, null)).rejects.toThrow(/already used/i);
+    expect(await ShortLinkModel.countDocuments({ code: 'diwali-sale' })).toBe(1);
+  });
+
+  it('refuses a malformed path and a page of the website', async () => {
+    await expect(shortLinkService.create({ ...base, code: 'diwali sale' }, null)).rejects.toThrow(/lowercase letters/i);
+    await expect(shortLinkService.create({ ...base, code: 'about' }, null)).rejects.toThrow(/page on the Duncit website/i);
+    expect(await ShortLinkModel.countDocuments()).toBe(0);
+  });
+
+  it('treats a blank path as no path, and mints a random code', async () => {
+    const link = await shortLinkService.create({ ...base, code: '   ' }, null);
+    expect(link.code).toMatch(/^(?=.*\d)(?=.*[A-Z])[A-Za-z\d]{8}$/);
+  });
+
+  // Two marketers pass the check for the same path at once: the unique index
+  // decides, and the loser hears the same thing the check would have said.
+  it('answers a lost race for the path as already used', async () => {
+    await ShortLinkModel.create({ ...base, code: 'diwali-sale', utm_source: 'instagram', utm_medium: 'social' });
+    jest.spyOn(ShortLinkModel, 'exists').mockResolvedValueOnce(null as never);
+    await expect(shortLinkService.create({ ...base, code: 'diwali-sale' }, null)).rejects.toMatchObject({
+      extensions: { code: 'BAD_USER_INPUT', reason: 'TAKEN' },
+    });
+  });
+
+  it('lets any other write failure through as it is', async () => {
+    jest.spyOn(ShortLinkModel, 'create').mockRejectedValueOnce(new Error('disk full') as never);
+    await expect(shortLinkService.create({ ...base, code: 'diwali-sale' }, null)).rejects.toThrow('disk full');
+  });
+
+  it('lets a duplicate on a random code through as it is', async () => {
+    const duplicate = Object.assign(new Error('E11000 duplicate key'), { code: 11000 });
+    jest.spyOn(ShortLinkModel, 'create').mockRejectedValueOnce(duplicate as never);
+    await expect(shortLinkService.create(base, null)).rejects.toThrow('E11000');
+  });
+});
+
+describe('shortLinkService.checkCode', () => {
+  it('says a free path is available and shows the link it would make', async () => {
+    const check = await shortLinkService.checkCode('Diwali-Sale');
+    expect(check).toMatchObject({ code: 'diwali-sale', available: true, problem: null });
+    expect(check.short_url.endsWith('/diwali-sale')).toBe(true);
+  });
+
+  it('names what is wrong with a path that cannot be used', async () => {
+    await shortLinkService.create({ ...base, code: 'diwali-sale' }, null);
+    expect(await shortLinkService.checkCode('diwali-sale')).toMatchObject({ available: false, problem: 'TAKEN' });
+    expect(await shortLinkService.checkCode('blog')).toMatchObject({ available: false, problem: 'RESERVED' });
+    expect(await shortLinkService.checkCode('no')).toMatchObject({ available: false, problem: 'INVALID' });
+  });
+});
+
+describe('shortLinkService.isLive', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('is true only while an active link has the code, of either kind', async () => {
+    const custom = await shortLinkService.create({ ...base, code: 'diwali-sale' }, null);
+    const random = await shortLinkService.create(base, null);
+    expect(await shortLinkService.isLive('diwali-sale')).toBe(true);
+    expect(await shortLinkService.isLive(random.code)).toBe(true);
+    await shortLinkService.setActive(custom.id, false);
+    expect(await shortLinkService.isLive('diwali-sale')).toBe(false);
+    expect(await shortLinkService.isLive('nobody-made-this')).toBe(false);
+  });
+
+  // duncit.com asks on every unknown path; garbage must not cost a lookup.
+  it('answers false for anything that is not code-shaped, without asking the database', async () => {
+    const exists = jest.spyOn(ShortLinkModel, 'exists');
+    expect(await shortLinkService.isLive('Not A Path!')).toBe(false);
+    expect(exists).not.toHaveBeenCalled();
+  });
+
+  it('is answered to anyone, signed in or not', async () => {
+    await shortLinkService.create({ ...base, code: 'diwali-sale' }, null);
+    const Q = shortLinkResolvers.Query as any;
+    expect(await Q.shortLinkLive({}, { code: 'diwali-sale' })).toBe(true);
+  });
+});
+
 describe('shortLinkService.update', () => {
   const forced = {
     meta_override_enabled: true,
@@ -319,6 +419,11 @@ describe('shortLink resolvers', () => {
     const created = await M.createShortLink({}, { input: base }, ctx);
     expect(created.code).toHaveLength(8);
 
+    expect((await Q.shortLinkCodeCheck({}, { code: 'diwali-sale' }, ctx)).available).toBe(true);
+    expect((await M.createShortLink({}, { input: { ...base, code: 'diwali-sale' } }, ctx)).code).toBe('diwali-sale');
+    expect((await Q.shortLinkCodeCheck({}, { code: 'diwali-sale' }, ctx)).problem).toBe('TAKEN');
+    await M.deleteShortLink({}, { id: (await ShortLinkModel.findOne({ code: 'diwali-sale' }))?.id }, ctx);
+
     expect((await Q.shortLinksTable({}, { query: null }, ctx)).total).toBe(1);
     expect((await Q.shortLink({}, { id: created.id }, ctx)).code).toBe(created.code);
     expect(await Q.shortLinkQr({}, { id: created.id }, ctx)).toContain('data:image/png');
@@ -408,11 +513,19 @@ describe('the public /r/:code route', () => {
     expect(res.text).toMatch(/no longer active/i);
   });
 
+  it('302s a path of your own the same way', async () => {
+    await shortLinkService.create({ ...base, code: 'diwali-sale' }, null);
+    const res = await request(app).get('/r/diwali-sale');
+    expect(res.status).toBe(302);
+    expect(res.headers.location).toContain('dl=diwali-sale');
+  });
+
   // The apex sends real traffic here and scanners try every path — anything
-  // that is not code-shaped is rejected before it costs a database lookup.
+  // that is neither a code nor a path of your own is rejected before it costs
+  // a database lookup.
   it('404s a path that is not code-shaped, without touching the database', async () => {
     const find = jest.spyOn(ShortLinkModel, 'findOne');
-    for (const path of ['/r/about', '/r/lowercase', '/r/TOOLONGCODE']) {
+    for (const path of ['/r/ab', '/r/Not_A_Path', '/r/TOOLONGCODE', '/r/double--hyphen']) {
       const res = await request(app).get(path);
       expect(res.status).toBe(404);
       expect(res.text).toMatch(/not found/i);

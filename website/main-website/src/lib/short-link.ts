@@ -1,3 +1,5 @@
+import { URL_SLUG } from '@duncit/regex';
+
 /**
  * Short-link handling for the apex.
  *
@@ -22,6 +24,26 @@
  * rule is deliberately stated on both sides. Change one, change the other.
  */
 export const SHORT_CODE_PATTERN = /^(?=[^/]*\d)(?=[^/]*[A-Z])[A-Za-z\d]{8}$/;
+
+/** How long a marketer's own link path may be, e.g. duncit.com/diwali-sale. */
+const CUSTOM_PATH_MIN = 3;
+const CUSTOM_PATH_MAX = 40;
+
+/**
+ * The link path a request names when it is a marketer's own (duncit.com/diwali-sale),
+ * read lowercase so /Diwali-Sale opens it too; null for anything else.
+ *
+ * Unlike a generated code this shape CAN be a page of this site, so the HTML
+ * server asks it only after no page answered, and then hops only when the API
+ * says a live link has the path — a mistyped page still gets the site's 404.
+ *
+ * TWIN: isCustomCode in server/src/modules/crm/marketing/shortLink.codes.ts.
+ */
+export function customLinkPath(pathname: string): string | null {
+  const path = trimSlashes(pathname).toLowerCase();
+  if (path.length < CUSTOM_PATH_MIN || path.length > CUSTOM_PATH_MAX) return null;
+  return URL_SLUG.test(path) ? path : null;
+}
 
 /**
  * A path without its leading and trailing slashes, walked rather than matched.

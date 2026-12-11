@@ -2,6 +2,8 @@ import {
   SHORT_CODE_PATTERN,
   buildDestination,
   generateShortCode,
+  isCustomCode,
+  isLinkCode,
   utmSlug,
 } from '../../shortLink.codes';
 import { mediumUtm, shortLinkOptions, sourceUtm } from '../../shortLink.options';
@@ -31,6 +33,36 @@ describe('generateShortCode', () => {
   it('rejects anything a real website path looks like', () => {
     for (const path of ['about', 'contact', 'careers', 'partners', 'aboutus1', 'ABOUTUS']) {
       expect(SHORT_CODE_PATTERN.test(path)).toBe(false);
+    }
+  });
+});
+
+describe('isCustomCode and isLinkCode', () => {
+  it('accepts a marketer path of lowercase words, digits and single hyphens', () => {
+    for (const code of ['abc', 'diwali-sale', 'lucknow-pods-2026', 'a1b', 'x'.repeat(40)]) {
+      expect(isCustomCode(code)).toBe(true);
+      expect(isLinkCode(code)).toBe(true);
+    }
+  });
+
+  it('refuses a path that is too short, too long or not slug-shaped', () => {
+    for (const code of ['ab', 'x'.repeat(41), 'Diwali-Sale', 'diwali--sale', '-diwali', 'diwali-', 'diwali sale', 'diwali_sale', 'a/b', '']) {
+      expect(isCustomCode(code)).toBe(false);
+    }
+  });
+
+  // Lowercase only, so the two kinds of code can never be the same string.
+  it('never takes a generated code for a custom path, but still routes both', () => {
+    for (let i = 0; i < 200; i += 1) {
+      const code = generateShortCode();
+      expect(isCustomCode(code)).toBe(false);
+      expect(isLinkCode(code)).toBe(true);
+    }
+  });
+
+  it('routes nothing that is neither', () => {
+    for (const code of ['ab', 'Not_A_Path', 'TOOLONGCODE', 'a--b', '../etc']) {
+      expect(isLinkCode(code)).toBe(false);
     }
   });
 });

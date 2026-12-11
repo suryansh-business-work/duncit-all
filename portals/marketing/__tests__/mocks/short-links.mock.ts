@@ -1,4 +1,5 @@
 import type { MockedResponse } from '@apollo/client/testing';
+import type { ShortLinkCodeProblem } from '@duncit/gql-types';
 import {
   CAMPAIGNS_FOR_SHORT_LINK,
   SHORT_LINK,
@@ -12,6 +13,7 @@ import {
   UPDATE_SHORT_LINK,
   SHORT_LINK_OPTIONS,
   SHORT_LINK_QR,
+  SHORT_LINK_CODE_CHECK,
   type ShortLinkClickRow,
   type ShortLinkFunnel,
   type ShortLinkJourneyRow,
@@ -317,4 +319,31 @@ export const makeShortLinkJourneyRow = (
   ],
   conversions: [{ payment_id: 'p1', amount: 1500, at: '2026-07-31T09:09:00.000Z' }],
   ...over,
+});
+
+/**
+ * The server's answer on a path typed for a new link. `problem` null means it
+ * is free; `failWith` is the check itself failing.
+ */
+export const shortLinkCodeCheckMock = (
+  code: string,
+  opts: { problem?: ShortLinkCodeProblem | null; failWith?: string } = {},
+): MockedResponse => ({
+  request: { query: SHORT_LINK_CODE_CHECK, variables: { code } },
+  ...(opts.failWith
+    ? { result: { errors: [{ message: opts.failWith }] } }
+    : {
+        result: {
+          data: {
+            shortLinkCodeCheck: {
+              __typename: 'ShortLinkCodeCheck',
+              code,
+              available: !opts.problem,
+              problem: opts.problem ?? null,
+              short_url: `https://duncit.com/${code}`,
+            },
+          },
+        },
+      }),
+  maxUsageCount: 20,
 });

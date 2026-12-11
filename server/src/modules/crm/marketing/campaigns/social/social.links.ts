@@ -2,7 +2,7 @@ import { GraphQLError } from 'graphql';
 import { getUrlConfigs } from '@config/url-configs';
 import { inSequence } from '@utils/in-sequence';
 import { trimTrailingSlash } from '@utils/url';
-import { SHORT_CODE_PATTERN } from '../../shortLink.codes';
+import { isLinkCode } from '../../shortLink.codes';
 import { ShortLinkModel, type ShortLinkSource } from '../../shortLink.model';
 import { shortLinkService } from '../../shortLink.service';
 import type { ScheduledPostInput } from '../../social/social.publish.service';
@@ -35,7 +35,7 @@ const hostOf = (url: URL): string => url.host.replace(/^www\./, '');
 function codeIn(address: string, websiteUrl: string): string {
   const url = new URL(address);
   const code = trimTrailingSlash(url.pathname).slice(1);
-  return hostOf(url) === hostOf(new URL(websiteUrl)) && SHORT_CODE_PATTERN.test(code) ? code : '';
+  return hostOf(url) === hostOf(new URL(websiteUrl)) && isLinkCode(code) ? code : '';
 }
 
 /** Where an address leads. A short link leads where it stands for, and may already be this campaign's. */

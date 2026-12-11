@@ -120,6 +120,18 @@ export const SHORT_LINK_DESTINATION_META = gql`
   }
 `;
 
+/** Whether a path the marketer typed for a new link is free, and the link it makes. */
+export const SHORT_LINK_CODE_CHECK = gql`
+  query ShortLinkCodeCheck($code: String!) {
+    shortLinkCodeCheck(code: $code) {
+      code
+      available
+      problem
+      short_url
+    }
+  }
+`;
+
 export interface ShortLinkDestinationMeta {
   title?: string | null;
   description?: string | null;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SHORT_CODE_PATTERN, trimSlashes } from './short-link';
+import { SHORT_CODE_PATTERN, customLinkPath, trimSlashes } from './short-link';
 
 /** The REAL trim the HTML server uses, not a copy of it. A second definition
  * here would let the two drift on exactly the input this pair exists to read. */
@@ -75,5 +75,24 @@ describe('SHORT_CODE_PATTERN', () => {
     expect(isCode('/pods/aB3xY9Zq')).toBe(false);
     // punctuation is not base62
     expect(isCode('/aB3-Y9Zq')).toBe(false);
+  });
+});
+
+describe('customLinkPath', () => {
+  it('reads a marketer path, lowercase and without its slashes', () => {
+    expect(customLinkPath('/diwali-sale')).toBe('diwali-sale');
+    expect(customLinkPath('/Diwali-Sale/')).toBe('diwali-sale');
+    expect(customLinkPath('/lko-2026')).toBe('lko-2026');
+  });
+
+  it('takes the shortest and longest paths a marketer may pick', () => {
+    expect(customLinkPath('/abc')).toBe('abc');
+    expect(customLinkPath(`/${'x'.repeat(40)}`)).toBe('x'.repeat(40));
+  });
+
+  it('is null for a path no marketer could have picked', () => {
+    for (const path of ['/', '/ab', `/${'x'.repeat(41)}`, '/blog/post', '/diwali--sale', '/-diwali', '/diwali_sale', '/favicon.svg', '/diwali sale']) {
+      expect(customLinkPath(path)).toBeNull();
+    }
   });
 });

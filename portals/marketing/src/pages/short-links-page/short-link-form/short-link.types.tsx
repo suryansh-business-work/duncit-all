@@ -3,6 +3,7 @@ import { requiredText } from '@duncit/forms';
 import type { CampaignChoice, ShortLinkOptions, ShortLinkRow } from '../queries';
 import { fallbackT, type Translate } from '@duncit/shell';
 import { isAllowedDestination, isAllowedExternalDestination } from './short-link-destination';
+import { isCustomPath, normaliseCustomPath } from './short-link-path';
 import {
   blankMetaOverride,
   metaOverrideShape,
@@ -33,6 +34,12 @@ export const shortLinkSchema = (t: Translate = fallbackT, external = false) =>
     medium: z.string().min(1, 'Pick a medium'),
     medium_other: z.string().trim().default(''),
     campaign_id: z.string().trim().default(''),
+    // Optional: blank means a random code. Whether it is free is asked of the server.
+    code: z
+      .string()
+      .transform(normaliseCustomPath)
+      .refine((path) => path === '' || isCustomPath(path), t('marketing.shortLinks.customPathInvalid'))
+      .default(''),
     ...metaOverrideShape,
   })
   .superRefine((values, ctx) => {
@@ -66,6 +73,7 @@ export function blankShortLinkValues(): ShortLinkFormValues {
     medium: '',
     medium_other: '',
     campaign_id: '',
+    code: '',
     ...blankMetaOverride(),
   };
 }
@@ -80,6 +88,8 @@ export function shortLinkValuesFrom(link: ShortLinkRow): ShortLinkFormValues {
     medium: link.medium,
     medium_other: link.medium_other ?? '',
     campaign_id: link.campaign_id ?? '',
+    // A link keeps the path it went out with, so an edit never sends one.
+    code: '',
     meta_override_enabled: link.meta_override_enabled,
     meta_title: link.meta_title ?? '',
     meta_description: link.meta_description ?? '',
@@ -100,6 +110,7 @@ export function toShortLinkInput(values: ShortLinkFormValues, external = false) 
     medium: cast.medium,
     medium_other: cast.medium === 'OTHER' ? cast.medium_other : undefined,
     campaign_id: cast.campaign_id || undefined,
+    code: cast.code || undefined,
     ...toMetaOverrideInput(cast),
   };
 }
@@ -129,6 +140,8 @@ export interface ShortLinkFormProps {
   errorMessage?: string | null;
   /** Validate and describe the destination as a non-Duncit URL. */
   external?: boolean;
+  /** Offer a path of the link's own (duncit.com/diwali-sale). Only when creating: a path never changes. */
+  customPath?: boolean;
   onCancel: () => void;
   onSubmit: (values: ShortLinkFormValues) => Promise<void> | void;
 }

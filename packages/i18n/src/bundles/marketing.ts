@@ -387,6 +387,16 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       couldNotUpdate: 'Could not update the link',
       shareDestinationLocked:
         'A shared link always opens the thing it was made for, so its destination cannot be changed.',
+      customPath: 'Custom link path',
+      customPathPlaceholder: 'diwali-sale',
+      customPathHint:
+        'Optional. Leave it blank for a random code. Use lowercase letters, digits and hyphens. It cannot be changed later.',
+      customPathChecking: 'Checking whether this path is free…',
+      customPathAvailable: 'Available: {url}',
+      customPathInvalid: 'Use 3 to 40 lowercase letters, digits and single hyphens',
+      customPathReserved: 'This path is a page on the Duncit website, pick another',
+      customPathTaken: 'This path is already used by another link',
+      customPathCheckFailed: 'Could not check whether this path is free. Try again.',
       linkPreview: 'Link preview',
       linkPreviewHint:
         'What WhatsApp, Slack and other apps show when this link is shared. It is read live from the destination, so it changes whenever the destination does.',

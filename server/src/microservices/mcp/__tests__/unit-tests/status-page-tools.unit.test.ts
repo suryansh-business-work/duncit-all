@@ -1,15 +1,15 @@
 /**
- * tech_status_summary and tech_status_incidents: the public status page for an
+ * tech_status_summary, tech_status_history and tech_status_incidents: the public status page for an
  * AI client. The real loaders and uptime maths run; only the store that reads
  * the StatusCheck and Incident collections is replaced.
  */
-import { modelStatusHistoryStore, type IncidentRecord, type LatestCheck } from '@observability/statusRoutes';
+import { modelStatusHistoryStore, type HistoryPoint, type IncidentRecord, type LatestCheck } from '@observability/statusRoutes';
 import { listStatusServices } from '@observability/statusServices';
 import { isListedOn } from '../../catalog/visibility';
 import { ToolInputError } from '../../execute/validate';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import { CURATED_TOOLS } from '../../tools/curated';
-import { statusIncidentsTool, statusSummaryTool } from '../../tools/tech/status-page.tools';
+import { statusHistoryTool, statusIncidentsTool, statusSummaryTool } from '../../tools/tech/status-page.tools';
 import { toolContext } from './fixtures';
 
 jest.mock('@observability/statusRoutes', () => ({
@@ -36,24 +36,25 @@ const incident = (id: string, serviceKey: string, resolved: boolean): IncidentRe
   resolved_at: resolved ? new Date() : null,
 });
 
-const run = (tool: typeof statusSummaryTool | typeof statusIncidentsTool, args: Record<string, unknown>) =>
+const run = (tool: typeof statusSummaryTool | typeof statusIncidentsTool | typeof statusHistoryTool, args: Record<string, unknown>) =>
   tool.run(toolContext({ endpoint: 'tech' }), args) as Promise<Record<string, unknown>>;
 
 beforeEach(() => {
   store.probeDailyByService.mockResolvedValue(new Map([[up.key, new Map([[today, { ok: 10, total: 10 }]])]]));
   store.latestByService.mockResolvedValue(new Map([[up.key, check(true)], [down.key, check(false)]]));
   store.incidents.mockResolvedValue([]);
+  store.points.mockResolvedValue([]);
 });
 
 describe('both tools', () => {
-  it.each([statusSummaryTool, statusIncidentsTool])('$name is read-only, unconfirmed, and on the gateway and the Tech connector only', (tool) => {
+  it.each([statusSummaryTool, statusHistoryTool, statusIncidentsTool])('$name is read-only, unconfirmed, and on the gateway and the Tech connector only', (tool) => {
     expect(tool).toMatchObject({ risk: 'READ', confirm: false, outward: false, category: 'tech', listedOn: [GATEWAY_ENDPOINT, 'tech'] });
     expect(isListedOn(tool, 'tech')).toBe(true);
     expect(isListedOn(tool, 'crm')).toBe(false);
     expect(CURATED_TOOLS).toContain(tool);
   });
 
-  it.each([statusSummaryTool, statusIncidentsTool])('$name refuses a service the status page does not watch and names the real ones', async (tool) => {
+  it.each([statusSummaryTool, statusHistoryTool, statusIncidentsTool])('$name refuses a service the status page does not watch and names the real ones', async (tool) => {
     const refusal = run(tool, { service: 'no-such-app' });
     await expect(refusal).rejects.toBeInstanceOf(ToolInputError);
     await expect(refusal).rejects.toThrow(new RegExp(`Unknown service "no-such-app".*${up.key}`));
@@ -138,5 +139,55 @@ describe('tech_status_incidents', () => {
   it('answers an empty list when nothing happened', async () => {
     store.incidents.mockResolvedValue([]);
     expect(await run(statusIncidentsTool, {})).toMatchObject({ count: 0, open: 0, incidents: [] });
+  });
+});
+
+describe('tech_status_history', () => {
+  const point = (minute: number, ok: boolean, latency: number | null): HistoryPoint => ({
+    t: `${today}T00:${String(minute).padStart(2, '0')}:00.000Z`,
+    ok,
+    status_code: ok ? 200 : 503,
+    latency_ms: latency,
+  });
+
+  it('gives one service its probes, the failed count, average latency and daily uptime, as the history view does', async () => {
+    const points = [point(1, true, 100), point(2, false, null), point(3, true, 300)];
+    store.points.mockResolvedValue(points);
+    const result = await run(statusHistoryTool, { service: up.key });
+    expect(result).toMatchObject({
+      service: up.key,
+      name: up.name,
+      hours: 24,
+      checks: { total: 3, ok: 2, failed: 1, avg_latency_ms: 200 },
+      capped: false,
+      points,
+    });
+    const [key, since, limit] = store.points.mock.calls[0];
+    expect(key).toBe(up.key);
+    expect(Math.round((Date.now() - (since as Date).getTime()) / 3_600_000)).toBe(24);
+    expect(limit).toBe(500);
+    const daily = result.daily as Array<{ date: string; uptime: number; incidents: number }>;
+    expect(daily).toHaveLength(7);
+    expect(daily.at(-1)).toMatchObject({ date: today, uptime: 100, incidents: 0 });
+  });
+
+  it('reads the hours and days asked for, up to 90 days', async () => {
+    const result = await run(statusHistoryTool, { service: up.key, hours: 2160, days: 90 });
+    expect(Math.round((Date.now() - (store.points.mock.calls[0][1] as Date).getTime()) / 86_400_000)).toBe(90);
+    expect(result).toMatchObject({ hours: 2160, checks: { total: 0, ok: 0, failed: 0, avg_latency_ms: null } });
+    expect(result.daily as unknown[]).toHaveLength(90);
+  });
+
+  it('says the list is capped when the window held the 500 probes the page keeps', async () => {
+    store.points.mockResolvedValue(Array.from({ length: 500 }, (_, index) => point(index % 60, true, 50)));
+    const result = await run(statusHistoryTool, { service: up.key });
+    expect(result).toMatchObject({ capped: true, checks: { total: 500, failed: 0, avg_latency_ms: 50 } });
+  });
+
+  it('refuses no service and hours outside 1 to 2160, before reading anything', async () => {
+    await expect(run(statusHistoryTool, {})).rejects.toBeInstanceOf(ToolInputError);
+    await expect(run(statusHistoryTool, { service: up.key, hours: 0 })).rejects.toBeInstanceOf(ToolInputError);
+    await expect(run(statusHistoryTool, { service: up.key, hours: 2161 })).rejects.toBeInstanceOf(ToolInputError);
+    expect(store.points).not.toHaveBeenCalled();
   });
 });

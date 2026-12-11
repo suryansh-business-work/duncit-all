@@ -1,6 +1,15 @@
 import { z } from 'zod';
 import { findStatusService, getStatusEnvironment, listStatusServices } from '@observability/statusServices';
-import { loadStatusIncidents, loadStatusSummary, modelStatusHistoryStore, type StatusSummary } from '@observability/statusRoutes';
+import {
+  DEFAULT_HISTORY_HOURS,
+  MAX_HISTORY_HOURS,
+  MAX_HISTORY_POINTS,
+  loadStatusHistory,
+  loadStatusIncidents,
+  loadStatusSummary,
+  modelStatusHistoryStore,
+  type StatusSummary,
+} from '@observability/statusRoutes';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import { ToolInputError } from '../../execute/validate';
 import { defineTool } from '../define';
@@ -8,8 +17,9 @@ import { defineTool } from '../define';
 /**
  * The public status page (status.duncit.com) for an AI client: is every Duncit
  * app up right now, how much was it up over 24 hours, 7 and 90 days, and which
- * incidents were recorded. The page itself reads GET /status/summary and
- * /status/incidents; these tools read the same loaders, so a tool and the page
+ * incidents were recorded, and one service's probe by probe history. The page
+ * itself reads GET /status/summary, /status/history and /status/incidents;
+ * these tools read the same loaders, so a tool and the page
  * never disagree. The data is public, so nothing here is narrowed per person;
  * the tools sit in Tech for the Tech console's agents. Read-only.
  */
@@ -108,5 +118,48 @@ export const statusIncidentsTool = defineTool({
         (args.service === undefined || incident.service_key === args.service) && (!args.open_only || incident.resolved_at === null)
     );
     return { generated_at, count: shown.length, open: shown.filter((incident) => incident.resolved_at === null).length, incidents: shown };
+  },
+});
+
+export const statusHistoryTool = defineTool({
+  name: 'tech_status_history',
+  title: 'Status page history',
+  description:
+    `[Tech & infrastructure · Read-only] One service's probe history from the public status page, as its history view shows it: every probe of the last hours (default ${DEFAULT_HISTORY_HOURS}, at most ${MAX_HISTORY_HOURS}, which is 90 days) with its time, ok, HTTP status and latency in ms, oldest first; how many of them failed and their average latency; and the service's daily uptime in percent, state and incident count for the last days (default ${DEFAULT_DAYS}, at most ${MAX_DAYS}). Only the newest ${MAX_HISTORY_POINTS} probes come back: capped is true when the window may hold more, so ask for fewer hours. For what happened in an incident use tech_status_incidents.`,
+  category: 'tech',
+  listedOn: [GATEWAY_ENDPOINT, 'tech'],
+  schema: z
+    .object({
+      service: z.string().trim().min(1).max(60).describe('The service key, as the status page names it (e.g. "mweb", "crm", "api"). tech_status_summary lists them.'),
+      hours: z
+        .number()
+        .int()
+        .min(1)
+        .max(MAX_HISTORY_HOURS)
+        .optional()
+        .describe(`Hours of probes to return, 1 to ${MAX_HISTORY_HOURS}. Left out, ${DEFAULT_HISTORY_HOURS}.`),
+      days: z.number().int().min(1).max(MAX_DAYS).optional().describe(`Days of daily uptime to return, 1 to ${MAX_DAYS}. Left out, ${DEFAULT_DAYS}.`),
+    })
+    .strict(),
+  async run(_context, args) {
+    checkService(args.service);
+    const hours = args.hours ?? DEFAULT_HISTORY_HOURS;
+    const history = await loadStatusHistory(modelStatusHistoryStore, args.service, hours);
+    const latencies = history.points.flatMap((point) => (point.latency_ms === null ? [] : [point.latency_ms]));
+    const failed = history.points.filter((point) => !point.ok).length;
+    return {
+      service: history.service,
+      name: findStatusService(args.service)?.name,
+      hours,
+      checks: {
+        total: history.points.length,
+        ok: history.points.length - failed,
+        failed,
+        avg_latency_ms: latencies.length ? Math.round(latencies.reduce((sum, ms) => sum + ms, 0) / latencies.length) : null,
+      },
+      capped: history.points.length >= MAX_HISTORY_POINTS,
+      points: history.points,
+      daily: history.daily.slice(-(args.days ?? DEFAULT_DAYS)),
+    };
   },
 });

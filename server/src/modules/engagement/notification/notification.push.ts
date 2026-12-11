@@ -1,6 +1,7 @@
 import webpush from 'web-push';
 import { Types } from 'mongoose';
 import type { UserPlatform } from '@modules/access/user/user.activity';
+import type { AppBuildApp } from '@modules/platform/appBuild/appBuild.model';
 import { chunks } from '@utils/chunks';
 import { inSequence } from '@utils/in-sequence';
 import { outboundFetch } from '@utils/outboundFetch';
@@ -215,6 +216,26 @@ async function sendToPhones(message: PushMessage, phones: readonly PhoneRow[]): 
 /** Push to every phone these people registered. */
 export const pushToPhones = async (message: PushMessage, userIds: readonly string[]): Promise<PushOutcome[]> =>
   sendToPhones(message, await phonesOf(userIds));
+
+/**
+ * Push to the phones these people registered for ONE app on ONE platform: a
+ * notice about Venue Studio never lands in the member app. A token registered
+ * before tokens were stamped with their app is the member app's, the only app
+ * that registered then.
+ */
+export async function pushToAppPhones(
+  message: PushMessage,
+  userIds: readonly string[],
+  app: AppBuildApp,
+  platform: 'ANDROID' | 'IOS'
+): Promise<PushOutcome[]> {
+  const phones = await ExpoPushTokenModel.find({
+    user_id: { $in: asIds(userIds) },
+    app: app === 'DUNCIT' ? { $in: [null, 'DUNCIT'] } : app,
+    platform: { $in: [platform, platform.toLowerCase()] },
+  }).lean<PhoneRow[]>();
+  return sendToPhones(message, phones);
+}
 
 /** Whether a phone is one of the chosen devices. One that never said which kind it is counts only when both kinds are. */
 function isChosen(phone: PhoneRow, devices: readonly UserPlatform[]): boolean {

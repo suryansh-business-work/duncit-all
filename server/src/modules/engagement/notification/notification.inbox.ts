@@ -3,9 +3,10 @@ import type { UserPlatform } from '@modules/access/user/user.activity';
 import { emitNotifyForUsers } from './notification.events';
 import { UserNotificationModel } from './notification.model';
 
-/** What a campaign adds to the inbox rows it writes. */
+/** What a campaign (or another sender that limits its devices) adds to the inbox rows it writes. */
 export interface CampaignInbox {
-  campaign_id: string;
+  /** Left out by a sender that is not a campaign. */
+  campaign_id?: string;
   /** The devices it is for; left out when it is for all of them. */
   devices?: readonly UserPlatform[];
 }

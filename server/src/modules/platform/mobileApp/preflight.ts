@@ -14,6 +14,7 @@ import { iosSigningForBuild, isExpired, readAscConfig } from '@modules/platform/
 import { appleListingGaps, getStoreListing, playListingGaps } from '@modules/platform/appBuild/storeListing.service';
 import type { ReleaseStore } from '@modules/platform/appBuild/storeRelease.model';
 import { latestReleasableBuild } from '@modules/platform/appBuild/storeRelease.service';
+import { storePresence } from './installs/storePresence';
 import { mobileAppState } from './mobileApp.state';
 import { isReleaseLocked } from './releaseLock';
 import { block, pass, policyChecks, warn, type ReleaseCheck } from './releasePolicy';
@@ -104,13 +105,26 @@ async function listingChecks(app: AppBuildApp, target: MobileReleaseTarget): Pro
   return { checks: [complete, notes], notes: listing.whats_new };
 }
 
-function testingCheck(build: IAppBuild, target: MobileReleaseTarget): ReleaseCheck[] {
+export const TESTING_OPTIONAL_IOS = 'Optional: App Review does not need a TestFlight build first.';
+export const TESTING_OPTIONAL_PLAY = 'Optional: this app already has a production release on Google Play, so it does not need testers first.';
+
+/**
+ * Testers are a good idea, never a store rule here. App Review takes a build
+ * that never went to TestFlight. Google Play asks for closed testing only before
+ * a new personal developer account's first production release; once the app has
+ * one live (an organisation account never needed it), testing is optional. Until
+ * Play shows that release, the old warning stays.
+ */
+async function testingCheck(build: IAppBuild, target: MobileReleaseTarget): Promise<ReleaseCheck[]> {
   if (!isProductionTarget(target)) return [];
-  const tested =
-    build.platform === 'IOS'
-      ? build.app_store_releases.some((r) => r.track === 'TESTFLIGHT' && r.status === 'RELEASED')
-      : build.play_releases.some((r) => r.track !== 'PRODUCTION' && r.status === 'RELEASED');
-  return [tested ? pass('testing') : warn('testing', 'This build has not been to testers.')];
+  const ios = build.platform === 'IOS';
+  const tested = ios
+    ? build.app_store_releases.some((r) => r.track === 'TESTFLIGHT' && r.status === 'RELEASED')
+    : build.play_releases.some((r) => r.track !== 'PRODUCTION' && r.status === 'RELEASED');
+  if (tested) return [pass('testing')];
+  if (ios) return [pass('testing', TESTING_OPTIONAL_IOS)];
+  const play = await storePresence(appOf(build.app), 'ANDROID');
+  return [play.live.length ? pass('testing', TESTING_OPTIONAL_PLAY) : warn('testing', 'This build has not been to testers.')];
 }
 
 /** Anything of this app and platform still on its way to the store. */
@@ -160,12 +174,13 @@ export async function releasePreflight(buildId: string, target: MobileReleaseTar
   const definition = MOBILE_APPS[app];
   const signing = await signingCheck(build);
   const listing = await listingChecks(app, target);
-  const [artifact, credentials, policy, conflict, identifier] = await Promise.all([
+  const [artifact, credentials, policy, conflict, identifier, testing] = await Promise.all([
     artifactCheck(build, target),
     credentialCheck(app, target),
     policyChecks(build, target),
     conflictCheck(build, target),
     configuredIdentifier(app, platform),
+    testingCheck(build, target),
   ]);
   const checks = [
     buildCheck(build, target),
@@ -176,7 +191,7 @@ export async function releasePreflight(buildId: string, target: MobileReleaseTar
     credentials,
     signing.check,
     ...listing.checks,
-    ...testingCheck(build, target),
+    ...testing,
     conflict,
   ];
   const organizations = isPrivateApp(app, platform) ? (await mobileAppState(app, platform)).organizations : [];

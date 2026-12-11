@@ -1,13 +1,11 @@
 import type { AuthUser, GraphQLContext } from '@context';
 import { hasRole, requireRole } from '@middleware/rbac';
 import { socialCalendarResolvers } from './social.calendar.resolver';
-import { PUBLISH_ROLES } from './social.publish.roles';
+import { EDITOR_ROLES, PUBLISH_ROLES } from './social.publish.roles';
+import { publishGuardMutations, publishGuardQueries } from './social.publishGuard.resolver';
 import { socialPublishService, type ScheduledPostInput, type SocialQueueView } from './social.publish.service';
 import { socialIdeasService, type SocialIdeasInput } from './social.ideas';
 import type { SocialIdeaStatus, SocialPlatform } from './social.types';
-
-/** An editor writes, schedules and retries posts too — each send goes through approval. */
-const EDITOR_ROLES = [...PUBLISH_ROLES, 'MARKETING_EDITOR'];
 
 /** An editor's post always waits for a manager; a manager's waits only when they asked. */
 const asSubmitted = (user: AuthUser, input: ScheduledPostInput): ScheduledPostInput =>
@@ -21,6 +19,7 @@ type PlatformArgs = { platform?: SocialPlatform | null };
 export const socialPublishResolvers = {
   Query: {
     ...socialCalendarResolvers.Query,
+    ...publishGuardQueries,
     socialScheduledPosts: (_p: unknown, args: { view: SocialQueueView } & PlatformArgs, ctx: Ctx) => {
       requireRole(ctx, EDITOR_ROLES);
       return socialPublishService.list(args.view, args.platform);
@@ -40,6 +39,7 @@ export const socialPublishResolvers = {
   },
   Mutation: {
     ...socialCalendarResolvers.Mutation,
+    ...publishGuardMutations,
     createScheduledSocialPost: (_p: unknown, args: { input: ScheduledPostInput }, ctx: Ctx) => {
       const user = requireRole(ctx, EDITOR_ROLES);
       return socialPublishService.create(asSubmitted(user, args.input), user.id);

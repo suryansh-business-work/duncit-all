@@ -3,6 +3,7 @@ import type { PublishMedia, SocialPlatform, SocialPostType } from '../../social/
 import { SocialScheduledPostModel } from '../../social/social.publish.model';
 import { socialPublishService, type ScheduledPostInput } from '../../social/social.publish.service';
 import { bad } from '../campaign.input';
+import type { GuardPost } from '../../social/social.publishGuard';
 import type { WrittenPost } from './social.input';
 import { isOut, type CampaignPost } from './social.state';
 import type { PlannedPost, SocialCampaignDoc } from './socialCampaign.model';
@@ -120,9 +121,16 @@ export async function launchesOf(doc: SocialCampaignDoc, campaignAt: Date | null
   return [...planned, ...loose].map(({ post, at }, index) => launchOf(doc, post, timeFor(at, campaignAt, index, now), needsApproval));
 }
 
-/** Everything wrong with any of them is found before the first goes out. */
+/**
+ * Everything wrong with any of them is found before the first goes out —
+ * including the Publishing Guard's limits between them, so a launch is
+ * refused whole rather than stopped half-way.
+ */
 export async function checkLaunches(launches: readonly Launch[], userId: string): Promise<void> {
-  await inSequence(launches, (launch) => socialPublishService.check(launch.input, userId));
+  const before: GuardPost[] = [];
+  await inSequence(launches, async (launch) => {
+    before.push(...(await socialPublishService.check(launch.input, userId, { id: launch.post_id, before })));
+  });
 }
 
 export async function sendLaunches(launches: readonly Launch[], userId: string): Promise<void> {

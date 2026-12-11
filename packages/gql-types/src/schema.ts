@@ -31046,6 +31046,8 @@ export type Mutation = {
   saveSocialCalendarSettings: SocialCalendarSettings;
   /** Save a campaign of posts on one network, and publish it now, schedule it or keep it as a draft. A marketing editor's posts wait for approval. */
   saveSocialCampaign: Campaign;
+  /** A manager changes the Publishing Guard's limits; only the limits given change. */
+  saveSocialPublishGuard: SocialPublishGuard;
   /** Save part of your chat setup. Anything omitted is left as it was. */
   saveStaffChatState: StaffChatState;
   saveTeamStructure: TeamStructure;
@@ -31365,6 +31367,8 @@ export type Mutation = {
   setSocialIdeaStatus: SocialIdea;
   /** Mark a manual task DONE or SKIPPED (with an optional note, up to 500 characters) once it was done by hand, or OPEN to reopen it. Nothing is done on Instagram. */
   setSocialManualTaskStatus: SocialManualTask;
+  /** A manager stops all publishing at once (a reason is required) or starts it again. Posts due while stopped wait in the queue and go out, oldest first, once it starts again. */
+  setSocialPublishingStopped: SocialPublishGuard;
   /** Keep the reviewer's message on an issue and write the advice again with it. Tech/Super admin only. */
   setStoreIssueReviewerMessage: StoreReleaseIssue;
   /**
@@ -38760,6 +38764,11 @@ export type MutationSaveSocialCampaignArgs = {
 };
 
 
+export type MutationSaveSocialPublishGuardArgs = {
+  input: SocialPublishGuardInput;
+};
+
+
 export type MutationSaveStaffChatStateArgs = {
   input: StaffChatStateInput;
 };
@@ -39624,6 +39633,12 @@ export type MutationSetSocialManualTaskStatusArgs = {
   id: Scalars['ID']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
   status: SocialManualTaskStatus;
+};
+
+
+export type MutationSetSocialPublishingStoppedArgs = {
+  reason?: InputMaybe<Scalars['String']['input']>;
+  stopped: Scalars['Boolean']['input'];
 };
 
 
@@ -54448,6 +54463,10 @@ export type Query = {
   socialPostsMedia: Array<SocialPublishedMedia>;
   socialPostsTable: SocialPostTablePage;
   socialProviders: Array<SocialProviderStatus>;
+  /** A dry run: every network rule and guard limit the post would be refused for, without saving or sending anything. id is the post being changed, so it is not compared with itself. */
+  socialPublishCheck: SocialPublishCheck;
+  /** The Publishing Guard's limits and whether publishing is stopped. */
+  socialPublishGuard: SocialPublishGuard;
   /** How good the posts dated in [from, to) are, from the checks already made; with platform, only that network's. */
   socialQualityReport: SocialQualityReport;
   /** The one redirect (callback) URL every network's app must list — shown on the settings page. */
@@ -60967,6 +60986,12 @@ export type QuerySocialPostsMediaArgs = {
 
 export type QuerySocialPostsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySocialPublishCheckArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: SocialScheduledPostInput;
 };
 
 
@@ -70306,6 +70331,46 @@ export type SocialProviderStatus = {
   provider: SocialProvider;
 };
 
+/** What a dry run of a post found. */
+export type SocialPublishCheck = {
+  __typename?: 'SocialPublishCheck';
+  /** True when the post could be saved as given. */
+  ok: Scalars['Boolean']['output'];
+  /** Each thing that would keep it from being scheduled or sent; empty when ok. */
+  problems: Array<Scalars['String']['output']>;
+};
+
+/** Social Accounts › Guard: the limits every post must keep before it may be scheduled or sent (from the composer, MCP, campaigns, Pod promotion or agents), and the emergency stop. */
+export type SocialPublishGuard = {
+  __typename?: 'SocialPublishGuard';
+  /** How alike two captions may be, in percent (50-100), before the second is refused. Captions under 6 words are never compared. */
+  caption_similarity: Scalars['Int']['output'];
+  /** At most this many posts to one account in any 24 hours (1-50). */
+  daily_limit: Scalars['Int']['output'];
+  /** Days back and ahead a post is compared for the same picture or video and almost the same text (0-90); 0 turns both checks off. */
+  duplicate_window_days: Scalars['Int']['output'];
+  /** Minutes that must lie between two posts to one account (0-1440); 0 lets them share a minute. */
+  min_interval_minutes: Scalars['Int']['output'];
+  /** Why publishing was stopped; empty when it runs. */
+  stop_reason: Scalars['String']['output'];
+  /** The emergency stop. While true nothing is sent: due posts wait in the queue, and posting now, sharing now and retrying are refused. */
+  stopped: Scalars['Boolean']['output'];
+  stopped_at?: Maybe<Scalars['String']['output']>;
+  /** Who stopped it; empty when it runs. */
+  stopped_by_name: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  /** Who last changed the guard; empty when nobody has. */
+  updated_by_name: Scalars['String']['output'];
+};
+
+/** The guard's limits to change; one left out or null keeps its value. */
+export type SocialPublishGuardInput = {
+  caption_similarity?: InputMaybe<Scalars['Int']['input']>;
+  daily_limit?: InputMaybe<Scalars['Int']['input']>;
+  duplicate_window_days?: InputMaybe<Scalars['Int']['input']>;
+  min_interval_minutes?: InputMaybe<Scalars['Int']['input']>;
+};
+
 /** DRAFT saves it, SCHEDULE sends it at scheduled_at, NOW sends it straight away. */
 export type SocialPublishMode =
   | 'DRAFT'
@@ -70593,6 +70658,8 @@ export type SocialScheduledPostInput = {
   first_comment?: InputMaybe<Scalars['String']['input']>;
   /** The idea this post was written from; it is marked USED. */
   idea_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Optional, on create: 8-100 letters, digits, dots, colons, dashes or underscores. The same person sending the same key again gets the post the first call made, not a second one; send a new key for each new post. */
+  idempotency_key?: InputMaybe<Scalars['String']['input']>;
   /** Picture alt text and reel settings for Instagram. */
   instagram?: InputMaybe<SocialInstagramPostOptionsInput>;
   /** What the team files it under, at most 10. An edit that leaves them out keeps the ones it had. */

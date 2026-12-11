@@ -14,6 +14,9 @@ export const indexesBuilt = () => Promise.all(Object.values(mongoose.models).map
 
 export const IMAGE = { url: 'https://ik.imagekit.io/duncit/post.jpg', type: 'IMAGE' as const };
 export const CLIP = { url: 'https://ik.imagekit.io/duncit/clip.mp4', type: 'VIDEO' as const };
+/** Other pictures, for a campaign's other posts: the Publishing Guard refuses one picture twice to an account. */
+export const PHOTO = { url: 'https://ik.imagekit.io/duncit/photo.jpg', type: 'IMAGE' as const };
+export const POSTER = { url: 'https://ik.imagekit.io/duncit/poster.jpg', type: 'IMAGE' as const };
 
 export const person = (...roles: string[]): AuthUser => ({ id: new Types.ObjectId().toHexString(), email: 'm@duncit.com', roles, assigned_city: null, assigned_zones: [] });
 export const manager = () => person('MARKETING_MANAGER');

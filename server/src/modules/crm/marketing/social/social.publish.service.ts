@@ -1,5 +1,5 @@
 import { GraphQLError } from 'graphql';
-import { isValidObjectId } from 'mongoose';
+import { isValidObjectId, mongo } from 'mongoose';
 import { logs } from '@observability/log';
 import { isTrustedMediaUrl } from '@utils/url';
 import { SocialAccountModel, SocialPostModel } from './social.model';
@@ -16,6 +16,8 @@ import { mediaReachProblems } from './social.media.check';
 import { contentOptions, pubOptions, storedOptions, type PostOptionsInput } from './social.publish.options';
 import { autoCheckInBackground, forgetQuality, qualityMarks, type QualityMark } from './social.quality';
 import { plannedContent, publishedContent, type PlannedPostFacts } from './social.quality.content';
+import { guardProblems, stoppedProblem, type GuardPost } from './social.publishGuard';
+import { loadPublishGuard } from './social.publishGuard.model';
 
 /**
  * The composer's side of publishing: create, edit, delete, retry, and the
@@ -53,6 +55,14 @@ export interface ScheduledPostInput extends PostOptionsInput {
   needs_approval?: boolean | null;
   /** What the team files it under; an edit that leaves them out keeps the ones it had. */
   labels?: string[] | null;
+  /** Sent again with the same key by the same person, the first post is answered instead of a second one made. */
+  idempotency_key?: string | null;
+}
+
+/** What a dry run of a post finds: everything that would keep it from being scheduled or sent. */
+export interface PublishCheck {
+  ok: boolean;
+  problems: string[];
 }
 
 type PostDoc = InstanceType<typeof SocialScheduledPostModel>;
@@ -64,6 +74,8 @@ const CALENDAR_LIMIT = 1000;
 const EDITABLE = new Set<string>(['DRAFT', 'PENDING_APPROVAL', 'SCHEDULED']);
 const WAITING = new Set<string>(['PENDING_APPROVAL', 'SCHEDULED']);
 const RETRYABLE = new Set<string>(['FAILED', 'PARTIAL']);
+const IDEMPOTENCY_KEY = /^[\w.:-]{8,100}$/u;
+const DUPLICATE_KEY = 11000;
 
 const VIEWS: Record<SocialQueueView, { filter: Record<string, unknown>; sort: Record<string, 1 | -1> }> = {
   QUEUE: { filter: { status: { $in: ['SCHEDULED', 'PUBLISHING'] } }, sort: { scheduled_at: 1 } },
@@ -142,6 +154,40 @@ async function buildTargets(input: ScheduledPostInput, content: PublishContent) 
   }
   return accounts.map((account) => ({ account_id: String(account._id), platform: account.platform, status: 'PENDING' as const }));
 }
+
+/** The key a caller sent to make a retried create safe; empty when none. */
+function idempotencyKeyOf(input: ScheduledPostInput): string {
+  const key = (input.idempotency_key ?? '').trim();
+  if (key && !IDEMPOTENCY_KEY.test(key)) badInput('The idempotency key must be 8 to 100 letters, digits, dots, colons, dashes or underscores.');
+  return key;
+}
+
+/** The post as the Publishing Guard sees it; null for a draft, which the guard never holds up. */
+function guardPostOf(input: ScheduledPostInput, content: PublishContent, at: Date | null, podId: string, id?: string): GuardPost | null {
+  if (input.mode === 'DRAFT' || !at) return null;
+  const account_ids = [...new Set(input.account_ids)];
+  return { id, text: content.text, media: content.media, post_type: content.post_type ?? 'FEED', account_ids, at, now: input.mode === 'NOW', pod_id: podId };
+}
+
+/** Refuse the post with every reason the guard has: one message to read, and the list for a caller to show one by one. */
+async function assertGuarded(post: GuardPost | null, siblings: readonly GuardPost[] = []): Promise<void> {
+  if (!post) return;
+  const problems = await guardProblems(post, siblings);
+  if (problems.length > 0) throw new GraphQLError(problems.join(' '), { extensions: { code: 'BAD_USER_INPUT', problems } });
+}
+
+/** The guard's own list when it refused; any other refusal is one problem. */
+const problemsOf = (error: GraphQLError): string[] => {
+  const listed = error.extensions.problems;
+  return Array.isArray(listed) ? listed.map(String) : [error.message];
+};
+
+async function assertNotStopped(): Promise<void> {
+  const guard = await loadPublishGuard();
+  if (guard.stopped) badInput(stoppedProblem(guard.stop_reason));
+}
+
+const isDuplicateKey = (error: unknown) => error instanceof mongo.MongoServerError && error.code === DUPLICATE_KEY;
 
 function timingFor(input: ScheduledPostInput): { status: SocialPublishStatus; scheduled_at: Date | null } {
   const at = input.scheduled_at ? new Date(input.scheduled_at) : null;
@@ -296,28 +342,42 @@ export const socialPublishService = {
   },
 
   async create(raw: ScheduledPostInput, userId: string) {
+    const idempotency_key = idempotencyKeyOf(raw);
+    const earlier = idempotency_key ? await SocialScheduledPostModel.findOne({ created_by: userId, idempotency_key }).lean() : null;
+    if (earlier) return (await pubMany([earlier]))[0];
     const campaign_id = await campaignLinkOf(raw);
     const input = await trackedInput(raw, campaign_id, userId);
     const content = toContent(input);
     const reel_project_id = reelLinkOf(input);
+    const pod_id = podLinkOf(input);
     const targets = await buildTargets(input, content);
     const timing = timingFor(input);
+    await assertGuarded(guardPostOf(input, content, timing.scheduled_at, pod_id));
+    let raced = false;
     const doc = await SocialScheduledPostModel.create({
       ...content,
       ...timing,
       targets,
       idea_id: input.idea_id ?? '',
       reel_project_id,
-      pod_id: podLinkOf(input),
+      pod_id,
       campaign_id,
       collaborators: collaboratorsFor(input, targets),
       ...storedOptions(input, targets.map((target) => target.platform)),
       labels: checkedLabels(input.labels),
       needs_approval: !!input.needs_approval,
       review_note: '',
+      ...(idempotency_key ? { idempotency_key } : {}),
       created_by: userId,
       updated_by: userId,
+    }).catch(async (error: unknown) => {
+      // The same key sent twice at once: the other request made the post, and this one answers it.
+      const made = idempotency_key && isDuplicateKey(error) ? await SocialScheduledPostModel.findOne({ created_by: userId, idempotency_key }) : null;
+      if (!made) throw error;
+      raced = true;
+      return made;
     });
+    if (raced) return (await pubMany([doc.toObject()]))[0];
     await markIdeaUsed(input.idea_id);
     await dispatch(doc, input, userId);
     autoCheckInBackground(doc.id, userId);
@@ -338,8 +398,11 @@ export const socialPublishService = {
     const input = await trackedInput(raw, campaign_id, userId);
     const content = toContent(input);
     const reel_project_id = reelLinkOf(input);
+    // An edit from the composer does not carry the pod link; it keeps the one it had.
+    const pod_id = input.pod_id === undefined ? doc.pod_id : podLinkOf(input);
     const targets = await buildTargets(input, content);
     const timing = timingFor(input);
+    await assertGuarded(guardPostOf(input, content, timing.scheduled_at, pod_id, id));
     const waiting = doc.status === 'PENDING_APPROVAL';
     if (waiting) await closeApproval(doc.approval_run_id, id);
     doc.set({
@@ -347,8 +410,7 @@ export const socialPublishService = {
       ...timing,
       targets,
       reel_project_id,
-      // An edit from the composer does not carry the pod link; it keeps the one it had.
-      pod_id: input.pod_id === undefined ? doc.pod_id : podLinkOf(input),
+      pod_id,
       campaign_id,
       collaborators: collaboratorsFor(input, targets),
       ...storedOptions(input, targets.map((target) => target.platform)),
@@ -364,13 +426,34 @@ export const socialPublishService = {
     return (await pubMany([doc.toObject()]))[0];
   },
 
-  /** Everything a save would refuse, found without saving: a campaign checks each of its posts before the first goes out. */
-  async check(raw: ScheduledPostInput, userId: string): Promise<void> {
+  /**
+   * Everything a save would refuse, found without saving: a campaign checks
+   * each of its posts before the first goes out. `id` is the post being
+   * changed; `before` are posts of the same batch already checked, which the
+   * guard counts as if they were queued. Answers the post as the guard saw it
+   * (none for a draft, which it never holds up), for the next one's `before`.
+   */
+  async check(raw: ScheduledPostInput, userId: string, batch: { id?: string; before?: readonly GuardPost[] } = {}): Promise<GuardPost[]> {
     const input = await trackedInput(raw, await campaignLinkOf(raw), userId);
+    const content = toContent(input);
     reelLinkOf(input);
-    podLinkOf(input);
-    timingFor(input);
-    await buildTargets(input, toContent(input));
+    const pod_id = podLinkOf(input);
+    const timing = timingFor(input);
+    await buildTargets(input, content);
+    const post = guardPostOf(input, content, timing.scheduled_at, pod_id, batch.id);
+    await assertGuarded(post, batch.before);
+    return post ? [post] : [];
+  },
+
+  /** A dry run: the problems a save would refuse with, without saving or sending anything. */
+  async preview(raw: ScheduledPostInput, userId: string, id?: string | null): Promise<PublishCheck> {
+    try {
+      await this.check(raw, userId, { id: id ?? undefined });
+      return { ok: true, problems: [] };
+    } catch (error) {
+      if (error instanceof GraphQLError && error.extensions.code === 'BAD_USER_INPUT') return { ok: false, problems: problemsOf(error) };
+      throw error;
+    }
   },
 
   /** A social campaign's posts, oldest first. */
@@ -415,6 +498,7 @@ export const socialPublishService = {
   async shareNow(id: string, userId: string) {
     const doc = await loadPost(id);
     if (doc.status !== 'SCHEDULED') badInput('Only a scheduled post can be shared now.');
+    await assertNotStopped();
     doc.scheduled_at = new Date();
     await doc.save();
     sendInBackground(id, userId);
@@ -425,6 +509,7 @@ export const socialPublishService = {
   async retry(id: string, userId: string) {
     const doc = await loadPost(id);
     if (!RETRYABLE.has(doc.status)) badInput('Only a post that failed somewhere can be retried.');
+    await assertNotStopped();
     await requeueFailed(id);
     sendInBackground(id, userId);
     return (await pubMany([(await loadPost(id)).toObject()]))[0];

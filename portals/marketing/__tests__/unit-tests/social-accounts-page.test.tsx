@@ -46,6 +46,9 @@ vi.mock('../../src/pages/social-accounts-page/hashtags/HashtagsTab', () => ({
 vi.mock('../../src/pages/social-accounts-page/manual-tasks/ManualTasksTab', () => ({
   default: () => <div data-testid="tab-tasks" />,
 }));
+vi.mock('../../src/pages/social-accounts-page/publish-guard/PublishGuardTab', () => ({
+  default: () => <div data-testid="tab-guard" />,
+}));
 vi.mock('../../src/pages/social-accounts-page/monitoring/MonitoringTab', () => ({
   default: () => <div data-testid="tab-monitoring" />,
 }));
@@ -144,6 +147,8 @@ describe('SocialAccountsPage', () => {
     expect(await screen.findByTestId('tab-hashtags')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Tasks' }));
     expect(await screen.findByTestId('tab-tasks')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Guard' }));
+    expect(await screen.findByTestId('tab-guard')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Profile Links' }));
     expect(await screen.findByTestId('tab-profile-links')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Settings' }));

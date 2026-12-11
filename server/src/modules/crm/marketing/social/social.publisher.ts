@@ -9,6 +9,7 @@ import { freshHandle, syncSocialAccount, type AccountWithTokens } from './social
 import { GraphQLError } from 'graphql';
 import { contentFor, publishContent, publishProblems } from './social.rules';
 import { optionsOfDoc, type PostOptionsDoc } from './social.publish.options';
+import { isPublishingStopped } from './social.publishGuard.model';
 import type { PublishContent, PublishMedia, SocialMediaType, SocialPublishStatus, SocialTargetStatus } from './social.types';
 import type { MarketingRunDecision, MarketingRunDoc } from '../runs/marketingRun.model';
 import { continueRun, finishRun, registerRunHandlers, userActor, withRun, type RunActor, type RunContext } from '../runs/marketingRun.service';
@@ -262,8 +263,9 @@ async function publishAsRun(post: ClaimedPost, trigger: 'SCHEDULE' | 'USER', act
   ).catch((error: unknown) => recordCrash(post, error));
 }
 
-/** The scheduler's pass: every post whose time has come, oldest first. */
+/** The scheduler's pass: every post whose time has come, oldest first. Nothing goes while the emergency stop is on; it waits in the queue. */
 export async function publishDue(): Promise<void> {
+  if (await isPublishingStopped()) return;
   for (let sent = 0; sent < MAX_PER_TICK; sent += 1) {
     const post = await claim({ scheduled_at: { $lte: new Date() } });
     if (!post) return;
@@ -271,8 +273,9 @@ export async function publishDue(): Promise<void> {
   }
 }
 
-/** Send one post now, if it is still waiting, on behalf of whoever asked. Never throws. */
+/** Send one post now, if it is still waiting and publishing is not stopped, on behalf of whoever asked. Never throws. */
 export async function publishNow(id: string, userId?: string): Promise<void> {
+  if (await isPublishingStopped()) return;
   const post = await claim({ _id: id });
   if (!post) return;
   await publishAsRun(post, 'USER', userId ? await userActor({ id: userId }) : undefined);
@@ -295,6 +298,7 @@ export async function requeueFailed(id: string): Promise<boolean> {
 
 /** Retry from the Activity page: the same run carries on, so its history stays in one row. */
 async function retry(run: MarketingRunDoc): Promise<void> {
+  if (await isPublishingStopped()) throw new Error('Publishing is stopped. Turn it back on in Social Accounts › Guard first.');
   const id = run.links?.post_id ?? '';
   if (!(await requeueFailed(id))) throw new Error('The post has nothing left to retry.');
   const post = await claim({ _id: id });

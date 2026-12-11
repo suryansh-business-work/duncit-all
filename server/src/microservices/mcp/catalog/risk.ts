@@ -105,6 +105,9 @@ const CONFIRM_FIELDS = new Set([
   'compareClickstreamSession',
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
+  // The Publishing Guard: one switch stops every post from going out, and its limits decide what may be scheduled at all.
+  'setSocialPublishingStopped',
+  'saveSocialPublishGuard',
   // Duncit's own social profiles: a save changes every website, app and portal at once.
   'saveBrandSocialLinks',
   // Which outside vendor receives people's PAN and Aadhaar numbers (and bills per check), and the daily caps.

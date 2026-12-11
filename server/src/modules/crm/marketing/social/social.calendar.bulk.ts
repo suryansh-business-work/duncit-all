@@ -7,6 +7,7 @@ import { SocialScheduledPostModel, type SocialScheduledPostDoc } from './social.
 import { checkedLabels, labelsOf } from './social.calendar.settings';
 import { takeDownPlanned, takeDownPublished } from './social.network.delete';
 import { socialPublishService } from './social.publish.service';
+import { guardProblems, storedGuardPost } from './social.publishGuard';
 import { postTitle } from './social.publisher';
 import { forgetQuality } from './social.quality';
 import type { CalendarRef } from './social.quality.model';
@@ -143,6 +144,11 @@ async function rescheduleOne(id: string, input: RescheduleInput, actor: BulkActo
   if (post.status === 'SCHEDULED' && !actor.publisher) badInput('Only a manager can move a post that is already cleared to go out.');
   const at = newTime(post.scheduled_at, input);
   if (at.getTime() < Date.now() - PAST_GRACE_MS) badInput('Pick a time in the future for this post.');
+  // A draft is never held up; anything meant to go out must still keep the Publishing Guard's limits at its new time.
+  if (post.status !== 'DRAFT') {
+    const problems = await guardProblems(storedGuardPost(post, at));
+    if (problems.length > 0) badInput(problems.join(' '));
+  }
   // Filtered by how it stood when it was read: one the publisher has claimed since is left to it.
   const moved = await SocialScheduledPostModel.updateOne({ _id: post._id, status: post.status }, { $set: { scheduled_at: at, updated_by: actor.id } });
   if (moved.matchedCount === 0) badInput('This post changed while it was being moved. Look at it and try again.');

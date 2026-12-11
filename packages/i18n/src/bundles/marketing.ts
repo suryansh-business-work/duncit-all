@@ -820,6 +820,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       tabMentions: 'Mentions',
       tabHashtags: 'Hashtags',
       tabTasks: 'Tasks',
+      tabGuard: 'Guard',
       tabIntelligence: 'Social Intelligence',
       tabSettings: 'Settings',
       tabProfileLinks: 'Profile Links',
@@ -2479,6 +2480,42 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       colStatus: 'Status',
       colBy: 'Written by',
       colCreated: 'Written',
+    },
+    // Marketing → Social → Guard: the limits every post keeps, and the emergency stop.
+    socialGuard: {
+      intro:
+        'Every post is checked against these limits before it can be scheduled or sent, whether it is written here, by a campaign, a Pod promotion, an agent or through MCP. Drafts are never held up.',
+      stopHeading: 'Emergency stop',
+      running: 'Publishing is running. Scheduled posts go out at their time.',
+      reason: 'Why stop publishing?',
+      reasonHint: 'The team sees this while publishing is stopped. Up to 300 characters.',
+      reasonRequired: 'Say why publishing is being stopped.',
+      stop: 'Stop publishing',
+      stopTitle: 'Stop all publishing?',
+      stopBody:
+        'Nothing will be sent to any network until a manager starts publishing again. Posts that fall due wait in the queue, and posting now, sharing now and retrying are refused.',
+      stoppedDone: 'Publishing is stopped.',
+      stoppedTitle: 'Publishing is stopped',
+      stoppedBody: 'Reason: {reason}.',
+      stoppedBy: 'Stopped by {by}.',
+      start: 'Start publishing again',
+      startTitle: 'Start publishing again?',
+      startBody: 'Every post that fell due while publishing was stopped goes out now, oldest first. Look through the Queue first if any of them should not.',
+      startedDone: 'Publishing is running again.',
+      limitsHeading: 'Limits',
+      readOnly: 'Only a marketing manager or an admin can change the guard.',
+      dailyLimit: 'Posts per account in any 24 hours',
+      dailyLimitHint: 'A post that would give one account more than this in 24 hours is refused. 1 to 50.',
+      minInterval: 'Minutes between two posts',
+      minIntervalHint:
+        'How far apart two posts to one account must be. 0 lets them go out in the same minute. Pod promotion posts every pod of a day at the same hour, so a gap above 0 refuses all but the first of them. 0 to 1440.',
+      duplicateWindow: 'Days to look for copies',
+      duplicateWindowHint:
+        'How many days before and after a post to look for the same picture or video, or almost the same text, on the same account. Posts are only compared with posts of their own type, so a Story of a feed picture is fine. 0 turns this off. 0 to 90.',
+      captionSimilarity: 'How alike two captions may be (%)',
+      captionSimilarityHint: 'Two captions at least this alike count as the same text. Captions under 6 words are never compared. 50 to 100.',
+      save: 'Save limits',
+      saved: 'Guard limits saved.',
     },
     // Marketing → Social → Webhooks: whether Meta calls us, and every delivery it made.
     socialWebhooks: {

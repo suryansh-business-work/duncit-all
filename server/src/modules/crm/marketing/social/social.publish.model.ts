@@ -110,6 +110,8 @@ const scheduledPostSchema = new Schema(
     review_note: { type: String, default: '' },
     /** The marketing run that waited for the decision; the publish run hangs under it. */
     approval_run_id: { type: String, default: '' },
+    /** The key its creator sent so a retried create answers this post instead of making a second; absent when none. */
+    idempotency_key: { type: String },
     created_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     updated_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
   },
@@ -121,6 +123,8 @@ scheduledPostSchema.index({ status: 1, scheduled_at: 1 });
 scheduledPostSchema.index({ status: 1, published_at: -1 });
 // Social campaigns follow whichever of their posts changed last, every minute.
 scheduledPostSchema.index({ updated_at: -1 });
+// One post per creator and key: the same create sent twice makes one post. Posts without a key are not in it.
+scheduledPostSchema.index({ created_by: 1, idempotency_key: 1 }, { unique: true, partialFilterExpression: { idempotency_key: { $type: 'string' } } });
 
 /** An AI-suggested post, kept so the team can pick it up later — Buffer's Ideas board. */
 const ideaSchema = new Schema(

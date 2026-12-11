@@ -21,6 +21,7 @@ connector already serves.
 | Accounts, OAuth | Facebook Login for Business and legacy Instagram Login, several accounts, sealed tokens, renewal, reconnect, daily health check with expiry reminder | `social.oauth.ts`, `social.tokens.ts`, `social.health.ts`, `providers/instagram.auth.ts` | No per-account permission diagnostics screen (scopes are stored on the account) |
 | Profile | Name, username, avatar, followers, following, post count, bio and website read on each sync and shown on the account row | `providers/instagram.ts`, `AccountProfile.tsx` | Category is not read; editing the profile has no official API (manual only) |
 | Feed, carousel, Reels, Stories publishing | Image, video, carousel, Reel, Story; scheduling, collaborators (≤3), first comment; failed-post recovery | `providers/instagram.publish.ts`, `social.publisher.ts`, `social.publish.*` | Alt text, Reel cover, cover moment, share-to-feed, audio name and trial Reels are built (composer, API, MCP). No user tags or location yet; campaign posts do not carry these settings yet |
+| Publishing Guard | Every post that is scheduled or sent (composer, MCP, campaigns, Pod promotion, agents, the calendar's move) is checked first: posts per account in any 24 hours, minimum gap, same picture or video and almost the same caption within a window (compared only with posts of the same type), and the pod it promotes must be live, visible and not yet started. Emergency stop, dry run (`socialPublishCheck`), idempotency key on create, a campaign's launch checked whole | `social.publishGuard*.ts`, Social Accounts › Guard | Media is matched by its address, not its pixels; Meta's own `content_publishing_limit` is not read (the daily limit stays below it); the AI quality score is not a gate |
 | Published media | List, detail, delete | `social.sync.ts`, `providers/post.delete.ts` | Comments on/off for a post not exposed |
 | Comments | Read, reply, delete or hide, AI sentiment, automation with approvals, private reply (comment to DM) | `social.comment.*`, `social.replies.ts`, `social.privateReply.ts` | — |
 | DMs | Inbox, send, start conversation, 24 h window, AI replies, lead mapping, export | `social.dm.*`, `social.chat.*`, `social.window.ts` | No icebreakers, persistent menu or quick replies |
@@ -76,6 +77,11 @@ field, so all three are fixed together. MCP's `socialAnalytics` tool gains
    MCP from the schema). Not built on Approvals after all: that module is the
    admin approve/deny inbox for change requests, and a task here is work a
    marketer does on the phone and marks done or skipped, with who and why.
-5. Meta Ads and Commerce: product decisions first (ad account, spend approval
+5. Done: the Publishing Guard (Social Accounts › Guard, `socialPublishGuard`,
+   `socialPublishCheck`, `saveSocialPublishGuard`, `setSocialPublishingStopped`;
+   MCP from the schema, the two changes need `mcp_confirm`). Defaults: 25 posts
+   per account a day, no minimum gap (Pod promotion posts a day's pods at one
+   hour), copies looked for 14 days either side, captions 90 % alike.
+6. Meta Ads and Commerce: product decisions first (ad account, spend approval
    flow, budget owner), then Meta app review for `ads_management` /
    `catalog_management`.

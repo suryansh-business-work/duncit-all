@@ -20,7 +20,7 @@ import { campaignSlug } from '../../../campaignUtm';
 import type { SocialCampaignInput } from '../../social.input';
 import { cancelSocialCampaign, launchSocialCampaign, removeSocialCampaign, retrySocialCampaign, saveSocialCampaign, socialCampaignById } from '../../social.service';
 import { MarketingSocialCampaignModel } from '../../socialCampaign.model';
-import { CLIP, IMAGE, campaignOf, connected, editor, indexesBuilt, inHours, manager, postsIn, publish, queued, stored } from '../fixtures';
+import { CLIP, IMAGE, PHOTO, POSTER, campaignOf, connected, editor, indexesBuilt, inHours, manager, postsIn, publish, queued, stored } from '../fixtures';
 
 beforeAll(indexesBuilt, 60_000);
 
@@ -33,7 +33,7 @@ const input = (over: Partial<SocialCampaignInput> = {}): SocialCampaignInput => 
   channel: 'INSTAGRAM',
   name: 'Diwali dogs',
   account_ids: [account],
-  posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [IMAGE], scheduled_at: null }],
+  posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [PHOTO], scheduled_at: null }],
   ...over,
 });
 
@@ -84,9 +84,9 @@ describe('saving', () => {
   });
 
   it('changes a saved one: posts edited, added, put in order and left out', async () => {
-    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [IMAGE] }, { text: 'Three', media: [IMAGE] }] }), boss);
+    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [PHOTO] }, { text: 'Three', media: [POSTER] }] }), boss);
     const [one, two, three] = doc.plan.map((post) => post.post_id);
-    const again = await saveSocialCampaign(input({ id: doc.campaign_id, name: 'Diwali cats', posts: [{ id: three, text: 'Three!', media: [IMAGE] }, { text: 'Four', media: [IMAGE] }, { id: one, text: 'One', media: [IMAGE] }] }), boss);
+    const again = await saveSocialCampaign(input({ id: doc.campaign_id, name: 'Diwali cats', posts: [{ id: three, text: 'Three!', media: [POSTER] }, { text: 'Four', media: [CLIP] }, { id: one, text: 'One', media: [IMAGE] }] }), boss);
     const posts = await postsIn(doc.campaign_id);
     const text = new Map(posts.map((post) => [String(post._id), post.text]));
     expect(again).toMatchObject({ campaign_id: doc.campaign_id, name: 'Diwali cats' });
@@ -164,7 +164,7 @@ describe('saving', () => {
 
 describe('launching', () => {
   it('sends every post now, its links the campaign’s own, and keeps who it went to', async () => {
-    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One https://duncit.com/pods', media: [IMAGE] }, { text: 'Two', media: [IMAGE] }] }), boss);
+    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One https://duncit.com/pods', media: [IMAGE] }, { text: 'Two', media: [PHOTO] }] }), boss);
     await launchSocialCampaign(doc.campaign_id, null, boss);
     const launched = await stored(doc.campaign_id);
     const posts = await postsIn(doc.campaign_id);
@@ -178,7 +178,7 @@ describe('launching', () => {
 
   it('schedules the ones without a time for the campaign’s, and the others for their own', async () => {
     const [campaignAt, ownAt] = [inHours(10), inHours(3)];
-    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [IMAGE], scheduled_at: ownAt.toISOString() }] }), boss);
+    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [PHOTO], scheduled_at: ownAt.toISOString() }] }), boss);
     await launchSocialCampaign(doc.campaign_id, campaignAt, boss);
     expect((await postsIn(doc.campaign_id)).map((post) => [post.status, post.scheduled_at])).toEqual([['SCHEDULED', campaignAt], ['SCHEDULED', ownAt]]);
     // It is for when its first post goes.
@@ -188,7 +188,7 @@ describe('launching', () => {
 
   it('sends now what has no time, and leaves the rest for its own', async () => {
     const ownAt = inHours(3);
-    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [IMAGE], scheduled_at: ownAt.toISOString() }] }), boss);
+    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [PHOTO], scheduled_at: ownAt.toISOString() }] }), boss);
     await launchSocialCampaign(doc.campaign_id, null, boss);
     expect(send).toHaveBeenCalledTimes(1);
     expect(await stored(doc.campaign_id)).toMatchObject({ status: 'SENDING', scheduled_at: null });
@@ -207,8 +207,8 @@ describe('launching', () => {
   it('takes along a draft added from the calendar, and leaves one already in the queue', async () => {
     const doc = await saveSocialCampaign(input({ posts: [{ text: 'One', media: [IMAGE] }] }), boss);
     const target = { account_id: account, platform: 'INSTAGRAM' };
-    const draft = await queued(doc.campaign_id, { text: 'Loose' });
-    const waiting = await queued(doc.campaign_id, { text: 'Waiting', status: 'SCHEDULED', scheduled_at: inHours(50), targets: [target] });
+    const draft = await queued(doc.campaign_id, { text: 'Loose', media: [PHOTO], media_url: PHOTO.url });
+    const waiting = await queued(doc.campaign_id, { text: 'Waiting', media: [POSTER], media_url: POSTER.url, status: 'SCHEDULED', scheduled_at: inHours(50), targets: [target] });
     const at = inHours(2);
     await launchSocialCampaign(doc.campaign_id, at, boss);
     const byId = new Map((await postsIn(doc.campaign_id)).map((post) => [String(post._id), post]));
@@ -251,7 +251,7 @@ describe('launching', () => {
   it.each([
     ['without an account', { account_ids: [] }, 'Pick at least one account', 'account_ids'],
     ['without a post', { posts: [] }, 'Write at least one post', 'posts'],
-    ['with a time that has passed', { posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [IMAGE], scheduled_at: inHours(-1).toISOString() }] }, 'The time of post 2 has passed', 'posts'],
+    ['with a time that has passed', { posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [PHOTO], scheduled_at: inHours(-1).toISOString() }] }, 'The time of post 2 has passed', 'posts'],
   ])('is refused %s', async (_what, over, message, field) => {
     const doc = await saveSocialCampaign(input(over), boss);
     const error = await refusal(launchSocialCampaign(doc.campaign_id, null, boss));
@@ -267,6 +267,16 @@ describe('launching', () => {
     expect((await refusal(launchSocialCampaign(doc.campaign_id, null, boss))).message).toBe('Pick connected Instagram accounts only');
   });
 
+  it('is refused whole, before any post is queued, when two of its posts carry the same picture', async () => {
+    const doc = await saveSocialCampaign(input({ posts: [{ text: 'One', media: [IMAGE] }, { text: 'Two', media: [IMAGE] }] }), boss);
+    const before = (await stored(doc.campaign_id)).status;
+    const error = await refusal(launchSocialCampaign(doc.campaign_id, inHours(2), boss));
+    expect(error).toMatchObject({ message: expect.stringMatching(/^Duncit INSTAGRAM already gets the same picture or video on \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC\.$/), extensions: { code: 'BAD_USER_INPUT' } });
+    expect((await postsIn(doc.campaign_id)).map((post) => post.status)).toEqual(['DRAFT', 'DRAFT']);
+    expect((await stored(doc.campaign_id)).status).toBe(before);
+    expect(send).not.toHaveBeenCalled();
+  });
+
   it('is refused when any of it is out, has started, or is launched by somebody else meanwhile', async () => {
     const doc = await saveSocialCampaign(input(), boss);
     await launchSocialCampaign(doc.campaign_id, inHours(1), boss);
@@ -276,7 +286,8 @@ describe('launching', () => {
     await MarketingSocialCampaignModel.updateOne({ campaign_id: doc.campaign_id }, { $set: { status: 'SENT' } });
     expect((await refusal(launchSocialCampaign(doc.campaign_id, null, boss))).message).toBe('That campaign has already started');
 
-    const raced = await saveSocialCampaign(input(), boss);
+    // Its own picture: the first campaign's are already queued for the account, and the guard would refuse them first.
+    const raced = await saveSocialCampaign(input({ posts: [{ text: 'Three', media: [POSTER] }] }), boss);
     const spy = jest.spyOn(MarketingSocialCampaignModel, 'findOneAndUpdate').mockResolvedValueOnce(null as never);
     expect((await refusal(launchSocialCampaign(raced.campaign_id, null, boss))).message).toBe('That campaign has already started');
     spy.mockRestore();

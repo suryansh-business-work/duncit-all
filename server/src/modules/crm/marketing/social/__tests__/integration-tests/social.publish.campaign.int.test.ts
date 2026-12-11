@@ -110,9 +110,17 @@ describe('its links', () => {
 });
 
 describe('check', () => {
-  it('passes what could be saved, and saves nothing', async () => {
-    await expect(svc.check(input({ campaign_id: campaign }), USER)).resolves.toBeUndefined();
+  it('passes what could be saved, saves nothing, and answers the post as the Publishing Guard saw it', async () => {
+    const at = input().scheduled_at ?? '';
+    const [checked, ...more] = await svc.check(input({ campaign_id: campaign, scheduled_at: at }), USER);
+    expect(more).toEqual([]);
+    expect(checked).toMatchObject({ account_ids: [account], at: new Date(at), now: false, pod_id: '', media: [], post_type: 'FEED' });
+    expect(checked.text).toMatch(/^Book: https:\/\//);
     expect(await SocialScheduledPostModel.countDocuments()).toBe(0);
+  });
+
+  it('answers nothing for a draft, which the guard never holds up', async () => {
+    await expect(svc.check(input({ mode: 'DRAFT' }), USER)).resolves.toEqual([]);
   });
 
   it.each([

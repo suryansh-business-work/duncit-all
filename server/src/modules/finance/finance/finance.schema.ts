@@ -133,9 +133,34 @@ export const financeTypeDefs = /* GraphQL */ `
     gst_pct: Int!
   }
 
+  "Whether Duncit is GST-registered. Off: no GST is charged on any bill and invoices are plain invoices."
+  type GstRegistration {
+    registered: Boolean!
+    "Duncit's GSTIN, printed on tax invoices. Empty when none is on file."
+    gstin: String!
+    "The configured GST percent on tickets, kept while registration is off."
+    gst_pct: Float!
+    "What new bills are charged at: gst_pct when registered, else 0."
+    effective_gst_pct: Float!
+    "GST is being charged but no valid GSTIN is on file."
+    collecting_without_gstin: Boolean!
+    updated_at: String!
+  }
+
+  input GstRegistrationInput {
+    registered: Boolean!
+    "Required (15 characters) to turn registration on. Left out: the stored GSTIN is kept."
+    gstin: String
+    "GST percent on tickets, 0 to 50, charged while registered. Left out: the stored rate is kept."
+    gst_pct: Float
+  }
+
   type PublicFinanceSettings {
     platform_fee_pct: Float!
+    "The GST percent new bills are charged at: 0 while Duncit is not GST-registered."
     gst_pct: Float!
+    "Duncit is GST-registered, so a buyer may ask for a GSTIN on their invoice."
+    gst_registered: Boolean!
     "Global backout deduction % applied to a refund when a replacement fills the spot (Default Deductions → Backouts)."
     default_backout_deduction_pct: Float!
     currency_symbol: String!
@@ -800,6 +825,8 @@ export const financeTypeDefs = /* GraphQL */ `
     publicFinanceSettings: PublicFinanceSettings!
     "Finance roles: the default GST on venue food orders (Finance → Food Menu Defaults)."
     foodTaxDefaults: FoodTaxDefaults!
+    "Finance roles: whether Duncit is GST-registered, its GSTIN and the GST rate bills are charged at."
+    gstRegistration: GstRegistration!
     """
     Just the global default host commission % (Finance → Default Deductions).
     Split out of financeSettings because the Onboarding console's Review Host
@@ -957,6 +984,8 @@ export const financeTypeDefs = /* GraphQL */ `
     updateFinanceSettings(input: UpdateFinanceSettingsInput!): FinanceSettings!
     "Finance roles: set the default GST on venue food orders. Venues that override it keep their own."
     updateFoodTaxDefaults(input: FoodTaxDefaultsInput!): FoodTaxDefaults!
+    "Finance admins: switch GST registration on (needs a valid GSTIN) or off. Applies to new bills only."
+    updateGstRegistration(input: GstRegistrationInput!): GstRegistration!
     createPaymentReleaseRequest(input: CreatePaymentReleaseInput!): PaymentReleaseRequest!
     reviewPaymentReleaseRequest(request_id: ID!, input: ReviewPaymentReleaseInput!): PaymentReleaseRequest!
     """

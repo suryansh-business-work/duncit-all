@@ -169,6 +169,8 @@ const CONFIRM_FIELDS = new Set([
   'reviewEmployeeExpense',
   'addHrCompensation',
   'updateFinanceSettings',
+  // Whether any GST is charged at all on every new bill.
+  'updateGstRegistration',
   'setHostDeductions',
   'setVenueDeductions',
   'setClubAdminCommission',

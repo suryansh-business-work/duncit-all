@@ -1140,6 +1140,25 @@ import { FoodTaxFields } from '@duncit/forms';
 <FoodTaxFields control={control} t={t} prefix="food_ordering" idPrefix="register-venue-food" />
 ```
 
+### Duncit's GST registration — `gst-registration`
+
+Finance → Default Deductions → GST: whether Duncit is GST-registered, its GSTIN and the GST
+percent on tickets. The rules are the server's (`updateGstRegistration`): turning registration on
+needs a valid 15-character GSTIN (`GSTIN` from @duncit/regex), a GSTIN typed while it is off must
+still be valid, and the percent runs from 0 to `GST_REGISTRATION_PCT_MAX` (50). The GSTIN comes
+back trimmed and upper-cased; the percent is coerced from its text field.
+
+```ts
+import { makeGstRegistrationSchema } from '@duncit/forms/schemas';
+
+makeGstRegistrationSchema(t).parse({ registered: true, gstin: '27aaaaa0000a1z5', gst_pct: '18' });
+// { registered: true, gstin: '27AAAAA0000A1Z5', gst_pct: 18 }
+makeGstRegistrationSchema(t).safeParse({ registered: true, gstin: '', gst_pct: 18 });
+// gstin: finance.gstRegistration.gstinRequired
+```
+
+`GstRegistrationValues` is what the form holds and `GstRegistrationOutput` what it submits.
+
 ### A venue's food menu — `food-menu`
 
 The dishes, QR ordering and the invoice GST number, checked ONE way by the menu editor

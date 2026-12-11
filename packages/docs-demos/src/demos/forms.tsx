@@ -29,6 +29,7 @@ import { rowRangeDemo } from './forms/RowRangeDemo';
 import { aiUsageDemo } from './forms/AiUsageDemo';
 import { waPairingDemo } from './forms/WaPairingDemo';
 import { crmLeadStagesDemo } from './forms/crm-lead-stages-demo';
+import { gstRegistrationDemo } from './forms/gst-registration-demo';
 import { WalletStatementDemo, type WalletStatementMock } from './forms/WalletStatementDemo';
 
 interface FoodTaxMock {
@@ -72,6 +73,7 @@ export default defineDemos('forms', [
   aiUsageDemo,
   waPairingDemo,
   crmLeadStagesDemo,
+  gstRegistrationDemo,
 
   defineDemo<FoodTaxMock>({
     id: 'food-tax',

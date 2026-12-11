@@ -288,13 +288,26 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
   },
 
   // ---------------------------------------------------------------- finance settings and releases
+  'MUTATION:updateGstRegistration': {
+    summary:
+      'Super Admin or Finance Manager (not a City Admin): switch GST registration on or off. Off: no GST is charged on any new bill and invoices are plain invoices. On: needs a valid 15-character GSTIN and charges the configured GST percent. Affects new bookings only; ask the user before changing it.',
+    args: {
+      input: 'The switch and, to turn it on, the GSTIN.',
+      'input.registered': 'true once Duncit has a GSTIN; false while it is not GST-registered.',
+      'input.gstin': 'The 15-character GSTIN. Required to turn registration on; left out, the stored one is kept.',
+      'input.gst_pct': pct('GST percent on tickets, 0 to 50, charged while registered. Left out, the stored rate is kept.', 50),
+    },
+  },
   'MUTATION:updateFinanceSettings': {
     summary:
       'Super Admin or Finance Manager (not a City Admin): change the platform-wide finance settings: fees, GST, default commissions, payout cycle, refund days, invoice identity and templates. Only the fields sent change. They apply from the next checkout, settlement or payout; settled pods keep theirs.',
     args: {
       input: 'Only the fields sent change; null is ignored.',
       'input.platform_fee_pct': pct("Duncit's platform fee percent on every ticket, 0 to 50.", 50),
-      'input.gst_pct': pct('GST percent on tickets, 0 to 50. Government tax, never Duncit revenue.', 50),
+      'input.gst_pct': pct(
+        'GST percent on tickets, 0 to 50. Government tax, never Duncit revenue. Charged only while GST registration is on (updateGstRegistration).',
+        50
+      ),
       'input.default_host_share_pct': pct('Legacy, unused by settlement. 0 to 100.'),
       'input.default_host_commission_pct': pct("Duncit's commission percent on a host who has none of their own, 0 to 100."),
       'input.default_venue_share_pct': pct('Legacy, unused by settlement. 0 to 100.'),
@@ -318,7 +331,7 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       'input.dummy_mode': 'true lets members check out through the test gateway WITHOUT paying. Change it only when the user explicitly asks.',
       'input.business_name': 'Legal business name on invoices.',
       'input.business_address': 'Business address on invoices.',
-      'input.business_gstin': 'GSTIN on invoices.',
+      'input.business_gstin': 'GSTIN on tax invoices: 15 characters, or blank. Cannot be blanked while GST registration is on.',
       'input.invoice_label': 'Title printed on member invoices.',
       'input.invoice_support_email': 'Support email printed on invoices.',
       'input.invoice_support_phone': 'Support phone printed on invoices.',

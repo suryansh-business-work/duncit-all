@@ -9,6 +9,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { loadNotifyRecipients, recipientName } from '@services/notify/notify.recipients';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
+import { effectiveGstPct } from '@modules/finance/finance/gstRegistration';
 import { invoiceDataForPayment } from './payment.invoice';
 import { generateInvoicePdf } from '@services/invoice/invoice.pdf';
 import { paymentFinalizer } from './payment.finalize';
@@ -192,9 +193,11 @@ export async function computeQuote(
   const taxable = value - untaxed;
   // Mirror the settlement engine (breakdown.math.ts): GST is extracted inclusive
   // from the total (P × g/(100+g)); the taxable value is the net-of-GST amount.
+  // 0 while Duncit is not GST-registered: an unregistered business charges no GST.
+  const gstPct = effectiveGstPct(fs);
   const gst_amount = inclusive
-    ? round2((taxable * fs.gst_pct) / (100 + fs.gst_pct))
-    : round2(taxable * (fs.gst_pct / 100));
+    ? round2((taxable * gstPct) / (100 + gstPct))
+    : round2(taxable * (gstPct / 100));
   const subtotal = inclusive ? round2(value - gst_amount) : round2(value);
   const total = inclusive ? round2(value) : round2(subtotal + gst_amount);
   // Platform fee is Duncit's revenue taken FROM the net (fee = net × f) — a memo
@@ -205,7 +208,7 @@ export async function computeQuote(
     subtotal,
     platform_fee_pct: fs.platform_fee_pct,
     platform_fee_amount,
-    gst_pct: fs.gst_pct,
+    gst_pct: gstPct,
     gst_amount,
     total,
     round_off: 0,

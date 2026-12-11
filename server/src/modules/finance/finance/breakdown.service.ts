@@ -398,12 +398,19 @@ async function venueCostReducer(opts: {
 }): Promise<(cost: VenueCost) => VenueCost> {
   const reduces = opts.discount.VENUE_COMMISSION > 0;
   if (!opts.venueId || !reduces) return (cost) => cost;
-  const inclusion = await resolvePricingInclusion({ hostUserId: opts.hostUserId, venueId: opts.venueId });
+  const [inclusion, fs] = await Promise.all([
+    resolvePricingInclusion({ hostUserId: opts.hostUserId, venueId: opts.venueId }),
+    getFinanceSettings(),
+  ]);
+  // An offer's GST is the VENUE's, inside its agreed price — the same configured
+  // rate its quote used (venuePricing moneyRates), whatever Duncit's own GST
+  // registration says about the ticket.
+  const offerGstPct = Number(fs.gst_pct) || 0;
   return (cost) =>
     discountedVenueCost(cost, {
       discountPct: opts.discount.VENUE_COMMISSION,
       feePct: opts.standardRates.venue_commission_percent,
-      gstPct: opts.isOffer ? opts.standardRates.gst_percent : 0,
+      gstPct: opts.isOffer ? offerGstPct : 0,
       inclusion,
     });
 }

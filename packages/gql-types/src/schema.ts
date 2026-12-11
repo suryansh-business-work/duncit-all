@@ -21908,6 +21908,29 @@ export type GrowthTotals = {
   venues: Scalars['Float']['output'];
 };
 
+/** Whether Duncit is GST-registered. Off: no GST is charged on any bill and invoices are plain invoices. */
+export type GstRegistration = {
+  __typename?: 'GstRegistration';
+  /** GST is being charged but no valid GSTIN is on file. */
+  collecting_without_gstin: Scalars['Boolean']['output'];
+  /** What new bills are charged at: gst_pct when registered, else 0. */
+  effective_gst_pct: Scalars['Float']['output'];
+  /** The configured GST percent on tickets, kept while registration is off. */
+  gst_pct: Scalars['Float']['output'];
+  /** Duncit's GSTIN, printed on tax invoices. Empty when none is on file. */
+  gstin: Scalars['String']['output'];
+  registered: Scalars['Boolean']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+export type GstRegistrationInput = {
+  /** GST percent on tickets, 0 to 50, charged while registered. Left out: the stored rate is kept. */
+  gst_pct?: InputMaybe<Scalars['Float']['input']>;
+  /** Required (15 characters) to turn registration on. Left out: the stored GSTIN is kept. */
+  gstin?: InputMaybe<Scalars['String']['input']>;
+  registered: Scalars['Boolean']['input'];
+};
+
 /** One answer a website guest gave, with the question as it read when they answered. */
 export type GuestSurveyAnswer = {
   __typename?: 'GuestSurveyAnswer';
@@ -31817,6 +31840,8 @@ export type Mutation = {
   updateGrievanceStatus: GrievanceTicket;
   /** Edit a calculation (creator or super admin). Creator and creation date are kept. */
   updateGrowthCalculation: GrowthCalculation;
+  /** Finance admins: switch GST registration on (needs a valid GSTIN) or off. Applies to new bills only. */
+  updateGstRegistration: GstRegistration;
   /** Save a host's banner kit: the host themself, or a Hosts console editor. */
   updateHostBannerKit: Host;
   updateHostLead: HostLead;
@@ -41318,6 +41343,11 @@ export type MutationUpdateGrievanceStatusArgs = {
 export type MutationUpdateGrowthCalculationArgs = {
   id: Scalars['ID']['input'];
   input: UpdateGrowthCalculationInput;
+};
+
+
+export type MutationUpdateGstRegistrationArgs = {
+  input: GstRegistrationInput;
 };
 
 
@@ -51109,7 +51139,10 @@ export type PublicFinanceSettings = {
   /** Global backout deduction % applied to a refund when a replacement fills the spot (Default Deductions → Backouts). */
   default_backout_deduction_pct: Scalars['Float']['output'];
   dummy_mode: Scalars['Boolean']['output'];
+  /** The GST percent new bills are charged at: 0 while Duncit is not GST-registered. */
   gst_pct: Scalars['Float']['output'];
+  /** Duncit is GST-registered, so a buyer may ask for a GSTIN on their invoice. */
+  gst_registered: Scalars['Boolean']['output'];
   platform_fee_pct: Scalars['Float']['output'];
   razorpay_enabled: Scalars['Boolean']['output'];
 };
@@ -52497,6 +52530,8 @@ export type Query = {
   growthCalculationPreview: GrowthOutputs;
   /** Targets console: every saved calculation (DUNCIT TABLE CONTRACT v1), newest first. */
   growthCalculationsTable: GrowthCalculationTablePage;
+  /** Finance roles: whether Duncit is GST-registered, its GSTIN and the GST rate bills are charged at. */
+  gstRegistration: GstRegistration;
   /**  Legal-only: every appeal against a health deduction (DUNCIT TABLE CONTRACT v1).  */
   healthAppealsTable: HealthAppealTablePage;
   host?: Maybe<Host>;

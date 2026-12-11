@@ -55,6 +55,11 @@ export interface IFinanceSettings extends Document {
   business_name: string;
   business_address: string;
   business_gstin: string;
+  // Whether Duncit is GST-registered (finance/gstRegistration). Off = no GST is
+  // charged on any bill. null on a document saved before the switch existed:
+  // it reads ON when it already charges GST or holds a valid GSTIN, so no
+  // deploy changes a bill on its own.
+  gst_registered?: boolean | null;
   // Invoice / ticket branding — all configurable from the Finance portal's
   // Invoice Management page; never hardcode these in the PDF generators.
   invoice_label: string;
@@ -236,6 +241,7 @@ const financeSettingsSchema = new Schema<IFinanceSettings>(
     business_name: { type: String, default: 'Duncit' },
     business_address: { type: String, default: '' },
     business_gstin: { type: String, default: '' },
+    gst_registered: { type: Boolean, default: null },
     invoice_label: { type: String, default: 'TAX INVOICE' },
     invoice_support_email: { type: String, default: '' },
     invoice_support_phone: { type: String, default: '' },

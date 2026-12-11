@@ -11,6 +11,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { roundOffOf } from '@modules/finance/payment/payment.roundoff';
 import { getFinanceSettings } from './finance.model';
+import { effectiveGstPct } from './gstRegistration';
 import { podCompleteDeadline } from '@modules/pods/ticket/attendance.service';
 import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
 import {
@@ -267,7 +268,28 @@ export interface PodAttendanceRoster {
   /** Ticket money from every successful payment on the pod, attended or not
    * (net of product add-ons and partial-backout refunds). */
   collected_total: number;
+  /** The GST percent every one of the pod's payments was charged at, or null
+   * when they differ, there are none, or one predates the stored rate. */
+  charged_gst_pct: number | null;
 }
+
+/**
+ * The one GST percent a pod's bills were charged at. Each payment freezes the
+ * rate it was billed with; settlement reuses it so the GST it settles is the
+ * GST on the invoices. Mixed or missing rates give null: the current rate then
+ * applies, as before.
+ */
+export function chargedGstPct(payments: readonly { gst_pct?: unknown }[]): number | null {
+  const pcts = payments.map((p) => p.gst_pct);
+  if (pcts.length === 0 || !pcts.every((pct): pct is number => typeof pct === 'number' && Number.isFinite(pct))) {
+    return null;
+  }
+  return pcts.every((pct) => pct === pcts[0]) ? pcts[0] : null;
+}
+
+/** Rates with GST replaced by the rate the bills were charged at, when there is one. */
+export const withChargedGst = (rates: BreakdownRates, pct: number | null): BreakdownRates =>
+  pct === null ? rates : { ...rates, gst_percent: pct };
 
 /**
  * Who turned up, and what their bookings paid.
@@ -297,7 +319,7 @@ export async function podAttendanceRoster(podDocId: string): Promise<PodAttendan
     TicketModel.find({ membership_id: { $in: memberIds }, status: 'CHECKED_IN' })
       .select('membership_id checked_in_at')
       .lean(),
-    PaymentModel.find({ pod_id: podId, status: 'SUCCESS' }).select('_id total round_off metadata').lean(),
+    PaymentModel.find({ pod_id: podId, status: 'SUCCESS' }).select('_id total round_off metadata gst_pct').lean(),
     UserModel.find({ _id: { $in: members.map((m: any) => m.user_id) } })
       .select('_id profile.first_name profile.last_name')
       .lean(),
@@ -354,6 +376,7 @@ export async function podAttendanceRoster(podDocId: string): Promise<PodAttendan
     booked_seats: bookedSeats,
     attended_total: round2(attendedTotal),
     collected_total: round2(payments.reduce((sum: number, p: any) => sum + ticketMoneyOf(p), 0)),
+    charged_gst_pct: chargedGstPct(payments),
   };
 }
 
@@ -379,7 +402,8 @@ export async function resolveEffectiveRates(options: {
     : null;
 
   const standard: BreakdownRates = {
-    gst_percent: clampPct(fs.gst_pct),
+    // 0 while Duncit is not GST-registered (finance/gstRegistration).
+    gst_percent: clampPct(effectiveGstPct(fs)),
     platform_fee_percent: clampPct(fs.platform_fee_pct),
     host_commission_percent: clampPct(
       hostUser?.finance?.host_commission_pct || fs.default_host_commission_pct
@@ -865,11 +889,16 @@ export async function computePodSettlement(
   // bill is asked for), an all-zero waterfall and a zero host payout.
   const free = isFreePod(pod);
   const hasVenue = !free && !!pod.venue_id;
-  const { commissionOffers, discount, standardRates, rates } = await settlementRates(pod, {
+  const offerRates = await settlementRates(pod, {
     free,
     hostUserId: hostUserId ?? pod.pod_hosts_id?.[0] ?? null,
     venueId: hasVenue ? pod.venue_id : null,
   });
+  const { commissionOffers, discount } = offerRates;
+  // GST settles at the rate the pod's own bills were charged, so a change to
+  // GST registration mid-sale never settles tax nobody was invoiced for.
+  const standardRates = withChargedGst(offerRates.standardRates, roster.charged_gst_pct);
+  const rates = withChargedGst(offerRates.rates, roster.charged_gst_pct);
   // An agreed per-guest venue booking is paid for the people who actually came
   // (never fewer than its minimum) — counted here, from the roster, never taken
   // from whoever completes the pod.

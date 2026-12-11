@@ -431,3 +431,31 @@ describe('MCP coverage audit: writes that reach a real person or move value', ()
     expect(reachesOutside('MUTATION', 'markNotificationRead')).toBe(false);
   });
 });
+
+describe('MCP coverage audit against the CA tax review pack: settings that decide what buyers pay, get back or are taxed', () => {
+  it.each(['updateFoodTaxDefaults', 'setVenueRentalDepositGst', 'updateGiftCardSettings', 'storeSaveSettings'])(
+    '%s asks the person first, without sending anything itself',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+      expect(reachesOutside('MUTATION', field)).toBe(false);
+      expect(riskOf('MUTATION', field)).toBe('WRITE');
+    }
+  );
+
+  it('asks before a venue’s cancellation refund tiers change, which it also tells the venue’s people about', () => {
+    expect(needsConfirmation('MUTATION', 'setVenueCancellationTrigger')).toBe(true);
+    expect(reachesOutside('MUTATION', 'setVenueCancellationTrigger')).toBe(true);
+  });
+
+  it('saves a commission offer draft without asking, asks before it changes, and before the Finance test switch', () => {
+    expect(needsConfirmation('MUTATION', 'createCommissionOffer')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'updateCommissionOffer')).toBe(true);
+    expect(needsConfirmation('MUTATION', 'updateFinanceSettings')).toBe(true);
+  });
+
+  it('leaves the reads of those settings unconfirmed', () => {
+    for (const field of ['foodTaxDefaults', 'storeSettings', 'giftCardSettings', 'financeSettings']) {
+      expect(needsConfirmation('QUERY', field)).toBe(false);
+    }
+  });
+});

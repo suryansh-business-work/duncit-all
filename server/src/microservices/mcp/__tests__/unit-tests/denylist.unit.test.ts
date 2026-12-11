@@ -157,3 +157,35 @@ describe('deniedReason — the everyday API stays exposed', () => {
     }
   );
 });
+
+describe('deniedReason — operations an AI could only run by holding a credential (MCP coverage audit)', () => {
+  it.each([
+    ['deleteVenue', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+    ['deleteHost', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+    ['deleteEcommBrand', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+    ['deleteClubAdminProfile', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+    ['confirmEmailChange', 'one-time codes are for the person to receive'],
+    ['confirmContactPhoneChange', 'one-time codes are for the person to receive'],
+    ['redeemPhysicalGiftCard', 'a gift card passcode is the value of the card'],
+    ['connectBrandRazorpay', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+    ['connectBrandShiprocket', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+    ['savePartnerIntegration', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+    ['createCommsProvider', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+    ['updateCommsProvider', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+    ['updateE2eRunSettings', "takes the E2E test account's password: a person enters it in the Tests console"],
+  ])('keeps %s out: %s', (field, reason) => {
+    expect(deniedReason(field)).toBe(reason);
+  });
+
+  it.each(['usersTable', 'commsProviders', 'aisensyNumbers', 'e2eRunSettings', 'physicalGiftCardsTable', 'foodTaxDefaults', 'storeSettings'])(
+    'still lets an agent read %s, which carries no credential',
+    (field) => {
+      expect(deniedReason(field)).toBeNull();
+    }
+  );
+
+  it('keeps the tools whose credential the server refuses over MCP, or that are decided elsewhere', () => {
+    // saveAisensyNumber refuses its keys over MCP in the resolver; a first password and leaving Duncit keep their own rules.
+    for (const field of ['saveAisensyNumber', 'createUser', 'supportCreateUser', 'submitAccountDeletionRequest']) expect(deniedReason(field)).toBeNull();
+  });
+});

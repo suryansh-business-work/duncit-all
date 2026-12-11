@@ -761,7 +761,7 @@ an upload's `fileBase64` argument is fine), TURN credentials, iOS
 signing files, DB backup downloads, CI hand-offs, the MCP console's own
 consent and settings mutations, and the Security Verification operations that
 carry a person's IP address, GPS coordinates or sign-in token (or decide an
-alternative verification) — only the masked login-verification tables are tools. Result selections never include a field whose
+alternative verification) — only the masked login-verification tables are tools. Nor any operation an AI could run only by holding a credential: a delete approved with the person's own password, a one-time-code confirmation, a gift card's passcode, or an integration screen that takes a payment, courier, messaging or test account's secret (the activity log would redact it, but it would still pass through the AI's chat). Result selections never include a field whose
 name is a credential. `mcp_audit_tools` lists every skipped field with its reason.
 
 ## Coverage (`catalog/coverage.ts`, MCP console → Coverage)

@@ -21,6 +21,22 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // The MCP console's Coverage page. Agents read the same report with mcp_audit_tools, whose
   // answer is sized for a chat (this one lists every module, exemption and undescribed tool).
   ['mcpCoverage', 'served by mcp_audit_tools, which reports the same coverage'],
+  // MCP coverage audit (2026-12-11): operations an AI could only run by holding a credential. The
+  // activity log redacts such arguments, but the value would still pass through the AI's chat.
+  // (saveAisensyNumber stays a tool: its resolver refuses the keys over MCP.)
+  ['deleteVenue', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+  ['deleteHost', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+  ['deleteEcommBrand', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+  ['deleteClubAdminProfile', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+  ['confirmEmailChange', 'one-time codes are for the person to receive'],
+  ['confirmContactPhoneChange', 'one-time codes are for the person to receive'],
+  ['redeemPhysicalGiftCard', 'a gift card passcode is the value of the card'],
+  ['connectBrandRazorpay', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['connectBrandShiprocket', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['savePartnerIntegration', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['createCommsProvider', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['updateCommsProvider', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['updateE2eRunSettings', "takes the E2E test account's password: a person enters it in the Tests console"],
   ['giftCardOrderLabelFile', 'returns a shipping label PDF as base64 — a console download'],
   // Campaigns. The apps report what a member saw and tapped, and an agent calling
   // it would make the figures up; a campaign's people are read a page at a time.

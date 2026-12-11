@@ -469,6 +469,15 @@ const CONFIRM_FIELDS = new Set([
   'retryWaCampaign',
   'updateCoinSettings',
   'updateWithdrawalMinimums',
+  // The same audit against the CA tax review pack (2026-12-07): settings that decide what every
+  // buyer is charged or refunded, and the tax on it — the GST rate on venue food, GST on rental
+  // deposits, a venue's cancellation refund tiers, gift card amounts and fees, and the pet store's
+  // shipping and cash-on-delivery fees. (A commission offer is saved as a draft; going live asks.)
+  'updateFoodTaxDefaults',
+  'setVenueRentalDepositGst',
+  'setVenueCancellationTrigger',
+  'updateGiftCardSettings',
+  'storeSaveSettings',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */

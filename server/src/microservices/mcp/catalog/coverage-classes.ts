@@ -38,6 +38,7 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
   SECURITY_RESTRICTED: [
     'MCP safety settings are changed in the console',
     'a gift card passcode is the value of the card',
+    "asks for the person's own password to approve a delete: only that person types it, in the console",
     'acting as someone else is not delegated',
     'credentials never leave the server',
     'hands the E2E workflow its test credentials; CI only',
@@ -65,6 +66,8 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
     'returns everybody of a campaign with their addresses at once — a console download',
     'returns the iOS signing key and the App Store Connect key; CI only',
     'secrets never leave the server',
+    "takes a payment, courier or messaging account's secret: a person enters it in the console",
+    "takes the E2E test account's password: a person enters it in the Tests console",
     'service credentials stay in the Lite console',
     'takes the WhatsApp gateway key: the server mints and keeps it by itself',
     'takes the WhatsApp gateway master key: the server mints and keeps its key by itself',

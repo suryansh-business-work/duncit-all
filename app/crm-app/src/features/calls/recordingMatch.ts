@@ -43,8 +43,16 @@ export function inRecordingWindow(
 
 const simplify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-/** How strongly a file looks like this call's recording; 0 means "no sign at all". */
-export function recordingScore(file: RecordingFile, call: PlannedCall): number {
+/**
+ * How strongly a file looks like this call's recording; 0 means "no sign at all".
+ * A file in the phone recorder's own folder (the picked folder, or the make's)
+ * is a call recording whatever it is named: that counts like "call" in its path.
+ */
+export function recordingScore(
+  file: RecordingFile,
+  call: PlannedCall,
+  inCallFolder = false,
+): number {
   let score = 0;
   const name = simplify(file.name);
   const where = simplify(`${file.relativePath} ${file.name}`);
@@ -52,7 +60,7 @@ export function recordingScore(file: RecordingFile, call: PlannedCall): number {
   if (key && name.includes(key.slice(-7))) score += 3;
   const contact = simplify(call.lead.contactName || call.entry.cachedName);
   if (contact.length >= 3 && name.includes(contact)) score += 2;
-  if (where.includes('call')) score += 2;
+  if (inCallFolder || where.includes('call')) score += 2;
   if (
     file.durationMs > 0 &&
     Math.abs(file.durationMs - call.entry.durationSeconds * 1000) <= DURATION_SLACK_MS
@@ -65,6 +73,7 @@ export function recordingScore(file: RecordingFile, call: PlannedCall): number {
 export function pickRecording(
   call: PlannedCall,
   files: readonly RecordingFile[],
+  inCallFolder: (file: RecordingFile) => boolean = () => false,
 ): RecordingFile | null {
   if (call.outcome !== 'COMPLETED') return null;
   const span = recordingWindow(call);
@@ -73,7 +82,7 @@ export function pickRecording(
   for (const file of files) {
     if (file.sizeBytes <= 0 || file.sizeBytes > MAX_RECORDING_BYTES) continue;
     if (!inRecordingWindow(file, span)) continue;
-    const score = recordingScore(file, call);
+    const score = recordingScore(file, call, inCallFolder(file));
     if (score > bestScore) {
       best = file;
       bestScore = score;

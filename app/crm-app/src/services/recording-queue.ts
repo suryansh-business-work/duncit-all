@@ -1,9 +1,10 @@
 import { logs } from '@duncit/logs';
-import type { CrmTelephonyModule } from 'crm-telephony';
+import type { CrmTelephonyModule, RecordingFile } from 'crm-telephony';
 
 import { CrmAppAttachRecordingDocument } from '@/graphql/comms';
 import type { PlannedCall } from '@/features/calls/callPlan';
 import { audioContentType, pickRecording, recordingWindow } from '@/features/calls/recordingMatch';
+import { inRecorderFolder, type RecordingSource } from '@/features/calls/recordingSource';
 import { gqlRequest } from '@/services/graphql.client';
 import { readValue, STORAGE_KEYS, writeValue } from '@/services/secure-storage';
 import { failureCode, isPermanentSyncError, updateSyncStatus } from '@/services/sync-status';
@@ -54,14 +55,59 @@ export async function queueRecording(item: PendingRecording): Promise<void> {
   await writeQueue([...queue, item]);
 }
 
+/**
+ * Where a run looks for recordings: the source picked in Settings, the folders
+ * the phone's make records into, and whether the media index may be read at all.
+ */
+export interface RecordingLook {
+  source: RecordingSource;
+  folders: readonly string[];
+  mediaAccess: boolean;
+}
+
+interface Found {
+  files: RecordingFile[];
+  inCallFolder: (file: RecordingFile) => boolean;
+}
+
+/**
+ * The phone's audio files saved around the call. A picked folder is read
+ * directly (it may be hidden from the media index); when its access is gone
+ * the media index is still searched, and Settings says the folder needs picking again.
+ */
+async function findFiles(
+  phone: CrmTelephonyModule,
+  look: RecordingLook,
+  fromMs: number,
+  toMs: number,
+): Promise<Found> {
+  const media = look.mediaAccess ? await phone.findRecordings(fromMs, toMs) : [];
+  if (look.source.mode !== 'FOLDER') {
+    return { files: media, inCallFolder: (file) => inRecorderFolder(file, look.folders) };
+  }
+  let picked: RecordingFile[] = [];
+  try {
+    picked = await phone.findRecordingsInFolder(look.source.uri, fromMs, toMs);
+  } catch (error) {
+    logs.crmApp.warn('crm-app/recording-queue', 'folder', {
+      error,
+      msg: 'The picked recording folder could not be read; only the media index was searched',
+    });
+  }
+  const fromFolder = new Set(picked.map((file) => file.uri));
+  return { files: [...picked, ...media], inCallFolder: (file) => fromFolder.has(file.uri) };
+}
+
 /** Find, upload and attach one call's recording. False when the phone has no file for it yet. */
 export async function attachRecording(
   phone: CrmTelephonyModule,
   call: PlannedCall,
   logId: string,
+  look: RecordingLook,
 ): Promise<boolean> {
   const { fromMs, toMs } = recordingWindow(call);
-  const file = pickRecording(call, await phone.findRecordings(fromMs, toMs));
+  const { files, inCallFolder } = await findFiles(phone, look, fromMs, toMs);
+  const file = pickRecording(call, files, inCallFolder);
   if (!file) return false;
   const cached = await phone.copyRecordingToCache(file.uri, file.name);
   try {
@@ -87,11 +133,12 @@ type Outcome = 'attached' | 'keep' | 'drop' | 'retry';
 async function attempt(
   phone: CrmTelephonyModule,
   item: PendingRecording,
+  look: RecordingLook,
   now: number,
 ): Promise<Outcome> {
   const age = now - callEnd(item.call);
   try {
-    if (await attachRecording(phone, item.call, item.logId)) return 'attached';
+    if (await attachRecording(phone, item.call, item.logId, look)) return 'attached';
     return age < FIND_WINDOW_MS ? 'keep' : 'drop';
   } catch (error) {
     if (isPermanentSyncError(error) || age >= GIVE_UP_MS) {
@@ -112,6 +159,7 @@ async function attempt(
 /** Try every queued recording once; keep what may still arrive or may still upload. */
 export async function attachQueuedRecordings(
   phone: CrmTelephonyModule,
+  look: RecordingLook,
   now = Date.now(),
 ): Promise<QueueResult> {
   const queue = await readQueue();
@@ -119,7 +167,7 @@ export async function attachQueuedRecordings(
   if (queue.length === 0) return result;
   const keep: PendingRecording[] = [];
   for (const item of queue) {
-    const outcome = await attempt(phone, item, now);
+    const outcome = await attempt(phone, item, look, now);
     if (outcome === 'attached') result.attached += 1;
     if (outcome === 'keep' || outcome === 'retry') keep.push(item);
     if (outcome === 'retry') result.failed = true;

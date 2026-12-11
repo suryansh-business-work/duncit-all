@@ -89,6 +89,12 @@ export interface RecordingFolder {
   latestMs: number;
 }
 
+/** A folder picked with Android's folder picker; `label` is its path, e.g. "Recordings/Call". */
+export interface PickedFolder {
+  uri: string;
+  label: string;
+}
+
 /** What Settings › Calling & recording shows about this phone (CallingDiagnostics.kt). */
 export interface CallingDiagnostics {
   manufacturer: string;
@@ -100,6 +106,8 @@ export interface CallingDiagnostics {
   notifications: boolean;
   /** The default dialer's name, e.g. "Phone" (Samsung). */
   defaultDialer: string;
+  /** The default dialer's package, e.g. com.google.android.dialer; missing from builds before it was read. */
+  dialerPackage?: string;
   dialerIsDuncit: boolean;
   /** Outgoing caller ID for calls placed from any dialer needs this role. */
   redirectionAvailable: boolean;
@@ -120,6 +128,13 @@ export interface CrmTelephonyModule {
   getCallLog(sinceMs: number, limit: number): Promise<CallLogEntry[]>;
   findRecordings(fromMs: number, toMs: number): Promise<RecordingFile[]>;
   recordingFolders(sinceMs: number): Promise<RecordingFolder[]>;
+  /** Android's folder picker, opened at `initialPath` when given; null when the person backs out. */
+  pickRecordingFolder(initialPath: string | null): Promise<PickedFolder | null>;
+  /** Whether the app may still read a picked folder. */
+  recordingFolderAccess(uri: string): boolean;
+  releaseRecordingFolder(uri: string): boolean;
+  /** Audio files in a picked folder last written between the two times (ERR_FOLDER_ACCESS when access is gone). */
+  findRecordingsInFolder(uri: string, fromMs: number, toMs: number): Promise<RecordingFile[]>;
   diagnostics(): CallingDiagnostics;
   /** False when Android cannot offer the role on this phone. */
   requestRedirectionRole(): boolean;

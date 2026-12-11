@@ -53,6 +53,7 @@ internal object CallingDiagnostics {
       "overlay" to Settings.canDrawOverlays(context),
       "notifications" to NotificationManagerCompat.from(context).areNotificationsEnabled(),
       "defaultDialer" to (if (dialer.isEmpty()) "" else appLabel(context, dialer)),
+      "dialerPackage" to dialer,
       "dialerIsDuncit" to (dialer == context.packageName),
       "redirectionAvailable" to (roleManager?.isRoleAvailable(RoleManager.ROLE_CALL_REDIRECTION) == true),
       "redirectionHeld" to (roleManager?.isRoleHeld(RoleManager.ROLE_CALL_REDIRECTION) == true),

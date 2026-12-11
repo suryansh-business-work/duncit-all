@@ -12,6 +12,7 @@ import { AppUpdateCard } from './AppUpdateCard';
 import { BuildChannelsCard } from './BuildChannelsCard';
 import { CallLineCard } from './CallLineCard';
 import { CallingCard } from './calling/CallingCard';
+import { RecordingSourceCard } from './calling/RecordingSourceCard';
 import { HomeScreenCard } from './HomeScreenCard';
 import { PermissionsCard } from './PermissionsCard';
 import { SyncCard } from './SyncCard';
@@ -82,6 +83,7 @@ export function SettingsScreen() {
           <HomeScreenCard />
           <PermissionsCard />
           <CallingCard />
+          <RecordingSourceCard />
           <SyncCard />
         </>
       ) : null}

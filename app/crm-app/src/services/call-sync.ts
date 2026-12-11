@@ -10,7 +10,9 @@ import {
 import { CrmAppLogDeviceCallDocument } from '@/graphql/comms';
 import { trackCallLogged } from '@/features/analytics/crmEvents';
 import { callKey, planCall } from '@/features/calls/callPlan';
+import { brandFolders, sourceBrand } from '@/features/calls/recordingSource';
 import { readDirectoryStatus, syncDirectory } from '@/services/directory-sync';
+import { readRecordingSource } from '@/services/recording-source';
 import { gqlRequest } from '@/services/graphql.client';
 import { hasAudioAccess } from '@/services/permissions';
 import {
@@ -60,8 +62,9 @@ export interface CallSyncResult {
   /** Logged calls still waiting for their recording. */
   pendingRecordings: number;
   /**
-   * Recordings are on but the app may not see audio files: nothing can be
-   * found, so the waiting calls are kept (not aged out) until access is given.
+   * Recordings are on but the app may not see audio files (and no folder was
+   * picked): nothing can be found, so the waiting calls are kept (not aged
+   * out) until access is given.
    */
   recordingsBlocked: boolean;
   failed: boolean;
@@ -189,13 +192,17 @@ async function run(): Promise<CallSyncResult> {
     return result;
   }
   // Without audio access the media store answers with nothing, which used to
-  // age every waiting call out of the queue unseen: hold them instead.
-  if (!(await hasAudioAccess())) {
+  // age every waiting call out of the queue unseen: hold them instead. A
+  // picked folder is read through its own grant and needs no audio access.
+  const source = await readRecordingSource();
+  const mediaAccess = await hasAudioAccess();
+  if (!mediaAccess && source.mode !== 'FOLDER') {
     result.recordingsBlocked = true;
     result.pendingRecordings = (await readQueue()).length;
     return result;
   }
-  const queue = await attachQueuedRecordings(phone);
+  const folders = brandFolders(sourceBrand(source, phone.diagnostics()));
+  const queue = await attachQueuedRecordings(phone, { source, folders, mediaAccess });
   result.recordings = queue.attached;
   result.pendingRecordings = queue.pending;
   return result;

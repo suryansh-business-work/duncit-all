@@ -4,6 +4,7 @@ import { listMentions } from './social.mentions';
 import { searchHashtag, type HashtagSearchInput } from './social.hashtags';
 import type { TableQueryInput } from '@utils/table-query';
 import { autoReplyMutations, autoReplyQueries } from './social.autoReply.resolver';
+import { manualTaskMutations, manualTaskQueries } from './social.manualTask.resolver';
 import { commentAutomationStats } from './social.comment.automation';
 import { deleteComment } from './social.comment.remove';
 import { loadCommentSettings, saveCommentSettings, type CommentSettings } from './social.comment.settings';
@@ -65,6 +66,7 @@ export const socialInboxResolvers = {
     // Direct messages and Social Settings (social.conversation.resolver.ts).
     ...socialConversationQueries,
     ...autoReplyQueries,
+    ...manualTaskQueries,
     // Meta webhook deliveries and registration (social.webhook.resolver.ts).
     ...socialWebhookQueries,
   },
@@ -100,6 +102,7 @@ export const socialInboxResolvers = {
     },
     ...socialConversationMutations,
     ...autoReplyMutations,
+    ...manualTaskMutations,
     ...socialWebhookMutations,
   },
 };

@@ -31,7 +31,7 @@ connector already serves.
 | Reel Studio, Media Library, quality score | Exist | `modules/ai/reel/`, `mediaAsset/`, `social.quality*.ts` | — |
 | Meta Ads (Marketing API) | **Not built.** `modules/ads` is Duncit's own in-app ads | — | Needs an ad account, `ads_management` permission and Meta app review |
 | Commerce catalog | **Not built** | — | Needs `catalog_management` and a Commerce-approved account |
-| Highlights, pinning, profile edits, interactive stickers, Notes, Broadcast Channels, Close Friends | No official API | — | Manual task with verification only; no automation is possible within Meta's terms |
+| Highlights, pinning, profile edits, interactive stickers, Notes, Broadcast Channels, Close Friends | No official API | `social.manualTasks.ts` | Built as Social Accounts › Tasks: written, done by hand in the app, marked done or skipped with who and why; no automation is possible within Meta’s terms |
 
 ## Fixed in this change: aggregate views showed 0
 
@@ -71,8 +71,11 @@ field, so all three are fixed together. MCP's `socialAnalytics` tool gains
 3. Done: hashtag search (top and last-24-hours posts, through an account
    connected through Facebook, 30 different hashtags per account in 7 days).
    Tagged media is still left.
-4. Manual-assisted tasks for Highlights and other native-only actions, built on
-   the existing Approvals module rather than a new engine.
+4. Done: manual tasks for Highlights and other app-only actions (Social
+   Accounts › Tasks, `socialManualTasksTable`, create, set status, delete;
+   MCP from the schema). Not built on Approvals after all: that module is the
+   admin approve/deny inbox for change requests, and a task here is work a
+   marketer does on the phone and marks done or skipped, with who and why.
 5. Meta Ads and Commerce: product decisions first (ad account, spend approval
    flow, budget owner), then Meta app review for `ads_management` /
    `catalog_management`.

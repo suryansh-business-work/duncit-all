@@ -28909,6 +28909,8 @@ export type Mutation = {
   createSocialAutoReplyRule: SocialAutoReplyRule;
   /** Ask the AI to review the chats of a period. Refused with NOTHING_TO_REVIEW when there are no messages. */
   createSocialChatSummary: SocialChatSummary;
+  /** Write down a job to do by hand in the Instagram app. Refused with BAD_USER_INPUT without a Highlight name for a Highlight action, without instructions for OTHER, for a link that is not on instagram.com, or an account that is not one of our Instagram accounts. Nothing is done on Instagram. */
+  createSocialManualTask: SocialManualTask;
   createSomethingForYouItem: SomethingForYouItem;
   createSurvey: Survey;
   createTeamStructureShare: TeamStructureShare;
@@ -29215,6 +29217,8 @@ export type Mutation = {
   /** Take the comment down on its network: deleted on Instagram, Facebook and LinkedIn, hidden on Threads and X, rejected on YouTube. It cannot be undone from here; our copy stays as the record. Refused with NOT_CONFIGURED, naming the permission, where the connection cannot, and CONFLICT when it is already down. */
   deleteSocialComment: SocialComment;
   deleteSocialIdea: Scalars['Boolean']['output'];
+  /** Delete a manual task (managers). It cannot be undone. */
+  deleteSocialManualTask: Scalars['Boolean']['output'];
   /** Delete a message we sent, on a network whose API allows it (X: the account's own copy). Refused with NOT_SUPPORTED elsewhere. */
   deleteSocialMessage: SocialConversationThread;
   deleteSomethingForYouItem: Scalars['Boolean']['output'];
@@ -31120,6 +31124,8 @@ export type Mutation = {
   /** Mark up to 200 followers Do not message, or take the mark off; how many changed. */
   setSocialFollowersDoNotMessage: Scalars['Int']['output'];
   setSocialIdeaStatus: SocialIdea;
+  /** Mark a manual task DONE or SKIPPED (with an optional note, up to 500 characters) once it was done by hand, or OPEN to reopen it. Nothing is done on Instagram. */
+  setSocialManualTaskStatus: SocialManualTask;
   /** Keep the reviewer's message on an issue and write the advice again with it. Tech/Super admin only. */
   setStoreIssueReviewerMessage: StoreReleaseIssue;
   /**
@@ -34147,6 +34153,11 @@ export type MutationCreateSocialChatSummaryArgs = {
 };
 
 
+export type MutationCreateSocialManualTaskArgs = {
+  input: SocialManualTaskInput;
+};
+
+
 export type MutationCreateSomethingForYouItemArgs = {
   input: SomethingForYouInput;
 };
@@ -35062,6 +35073,11 @@ export type MutationDeleteSocialCommentArgs = {
 
 
 export type MutationDeleteSocialIdeaArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteSocialManualTaskArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -39350,6 +39366,13 @@ export type MutationSetSocialFollowersDoNotMessageArgs = {
 export type MutationSetSocialIdeaStatusArgs = {
   id: Scalars['ID']['input'];
   status: SocialIdeaStatus;
+};
+
+
+export type MutationSetSocialManualTaskStatusArgs = {
+  id: Scalars['ID']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  status: SocialManualTaskStatus;
 };
 
 
@@ -54136,6 +54159,8 @@ export type Query = {
   socialInboxSummary: SocialInboxSummary;
   /** Every comment from every connected account, newest first; view pins a summary card's slice. */
   socialInboxTable: SocialCommentTablePage;
+  /** Manual Instagram tasks (Highlights and other things the API cannot do), newest first; filter by status, action or account_id. */
+  socialManualTasksTable: SocialManualTaskTablePage;
   /** Who @mentioned our accounts, newest first: of one account, or all when account_id is left out (50 by default, at most 200). */
   socialMentions: Array<SocialMention>;
   /** The next posting times nothing is waiting for, soonest first; at most 20. With platforms, the times and posts of those networks. */
@@ -60604,6 +60629,11 @@ export type QuerySocialInboxTableArgs = {
   channel?: InputMaybe<SocialInboxChannel>;
   query?: InputMaybe<TableQueryInput>;
   view?: InputMaybe<SocialInboxView>;
+};
+
+
+export type QuerySocialManualTasksTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -69544,6 +69574,64 @@ export type SocialIntelViaAccount = {
   __typename?: 'SocialIntelViaAccount';
   handle: Scalars['String']['output'];
   provider: Scalars['String']['output'];
+};
+
+/** A job someone does by hand in the Instagram app, then marks done or skipped. */
+export type SocialManualTask = {
+  __typename?: 'SocialManualTask';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  action: SocialManualTaskAction;
+  closed_at?: Maybe<Scalars['String']['output']>;
+  /** Who marked it done or skipped; empty while open. */
+  closed_by_name: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by_name: Scalars['String']['output'];
+  /** The Highlight's name; empty for OTHER. */
+  highlight: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  instructions: Scalars['String']['output'];
+  /** What they said when they closed it. */
+  note: Scalars['String']['output'];
+  /** The story or post on Instagram; empty when there is none. */
+  permalink: Scalars['String']['output'];
+  status: SocialManualTaskStatus;
+};
+
+/** What has to be done by hand in the Instagram app, because Meta's API cannot do it. */
+export type SocialManualTaskAction =
+  /** Add a story to an existing Highlight. */
+  | 'ADD_TO_HIGHLIGHT'
+  /** Change a Highlight's cover. */
+  | 'CHANGE_HIGHLIGHT_COVER'
+  /** Make a new Highlight. */
+  | 'CREATE_HIGHLIGHT'
+  /** Anything else; the instructions say what. */
+  | 'OTHER';
+
+export type SocialManualTaskInput = {
+  /** One of our Instagram accounts. */
+  account_id: Scalars['ID']['input'];
+  action: SocialManualTaskAction;
+  /** The Highlight's name (up to 50 characters); needed for the Highlight actions. */
+  highlight?: InputMaybe<Scalars['String']['input']>;
+  /** What exactly to do (up to 1000 characters); needed for OTHER. */
+  instructions?: InputMaybe<Scalars['String']['input']>;
+  /** A link to the story or post on instagram.com. */
+  permalink?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SocialManualTaskStatus =
+  | 'DONE'
+  | 'OPEN'
+  | 'SKIPPED';
+
+export type SocialManualTaskTablePage = {
+  __typename?: 'SocialManualTaskTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SocialManualTask>;
+  total: Scalars['Int']['output'];
 };
 
 export type SocialMediaType =

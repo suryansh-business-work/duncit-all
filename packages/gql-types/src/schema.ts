@@ -54126,6 +54126,8 @@ export type Query = {
   socialFollowerSettings: SocialFollowerSettings;
   /** The followers of every account or of one network, newest on the list first. Those who left are listed only when filtered by state. */
   socialFollowersTable: SocialFollowerPage;
+  /** Public Instagram posts with a hashtag (without or with the #): TOP (default) or RECENT (last 24 hours), up to 25. Goes through account_id, or the first Instagram account connected through Facebook. A new hashtag uses one of the account's 30 per 7 days (Meta's limit); repeating one this week is free. */
+  socialHashtagSearch: SocialHashtagSearch;
   socialIdeas: Array<SocialIdea>;
   /** One comment as the Inbox shows it, for opening a row of the All tab. */
   socialInboxComment: SocialComment;
@@ -60572,6 +60574,13 @@ export type QuerySocialFollowersTableArgs = {
   platform?: InputMaybe<SocialPlatform>;
   query?: InputMaybe<TableQueryInput>;
   reachable?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QuerySocialHashtagSearchArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+  edge?: InputMaybe<SocialHashtagEdge>;
+  hashtag: Scalars['String']['input'];
 };
 
 
@@ -69151,6 +69160,12 @@ export type SocialGoalProgress = {
   published: Scalars['Int']['output'];
 };
 
+export type SocialHashtagEdge =
+  /** Its posts of the last 24 hours, newest first. */
+  | 'RECENT'
+  /** The posts Instagram ranks top for the hashtag. */
+  | 'TOP';
+
 /** Hashtags kept under a name, to put into a post at once. */
 export type SocialHashtagGroup = {
   __typename?: 'SocialHashtagGroup';
@@ -69164,6 +69179,36 @@ export type SocialHashtagGroupInput = {
   hashtags: Array<Scalars['String']['input']>;
   /** The group's own name. */
   name: Scalars['String']['input'];
+};
+
+/** A public Instagram post that carries the hashtag. */
+export type SocialHashtagPost = {
+  __typename?: 'SocialHashtagPost';
+  caption: Scalars['String']['output'];
+  comments?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  /** Null when the owner hides likes — never 0 for not given. */
+  likes?: Maybe<Scalars['Int']['output']>;
+  /** IMAGE, VIDEO or CAROUSEL_ALBUM. */
+  media_type: Scalars['String']['output'];
+  /** The post on Instagram. */
+  permalink: Scalars['String']['output'];
+  posted_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** A hashtag search, and how much of the account's weekly allowance (30 different hashtags in 7 days) is used. */
+export type SocialHashtagSearch = {
+  __typename?: 'SocialHashtagSearch';
+  /** The Instagram account the search went through. */
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  edge: SocialHashtagEdge;
+  /** Lower case, without the #. */
+  hashtag: Scalars['String']['output'];
+  hashtag_id: Scalars['ID']['output'];
+  posts: Array<SocialHashtagPost>;
+  used_this_week: Scalars['Int']['output'];
+  weekly_limit: Scalars['Int']['output'];
 };
 
 export type SocialIdea = {

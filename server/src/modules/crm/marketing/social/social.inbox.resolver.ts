@@ -1,6 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import { listMentions } from './social.mentions';
+import { searchHashtag, type HashtagSearchInput } from './social.hashtags';
 import type { TableQueryInput } from '@utils/table-query';
 import { autoReplyMutations, autoReplyQueries } from './social.autoReply.resolver';
 import { commentAutomationStats } from './social.comment.automation';
@@ -56,6 +57,10 @@ export const socialInboxResolvers = {
     socialMentions: (_p: unknown, args: { account_id?: string | null; limit?: number | null }, ctx: Ctx) => {
       requireRole(ctx, INBOX_ROLES);
       return listMentions(args.account_id, args.limit);
+    },
+    socialHashtagSearch: (_p: unknown, args: HashtagSearchInput, ctx: Ctx) => {
+      requireRole(ctx, INBOX_ROLES);
+      return searchHashtag(args);
     },
     // Direct messages and Social Settings (social.conversation.resolver.ts).
     ...socialConversationQueries,

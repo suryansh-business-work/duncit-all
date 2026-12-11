@@ -818,6 +818,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       tabAnalytics: 'Analytics',
       tabMonitoring: 'Monitoring',
       tabMentions: 'Mentions',
+      tabHashtags: 'Hashtags',
       tabIntelligence: 'Social Intelligence',
       tabSettings: 'Settings',
       tabAutoReplies: 'Auto-replies',
@@ -2357,7 +2358,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       tryAgain: 'Fix it in Meta, then press Connect again.',
       nothingOther: '{provider} gave Duncit access to no account. Check that you manage a Page, channel or profile there, then press Connect again and allow access to it.',
     },
-    // Marketing → Social → Webhooks: whether Meta calls us, and every delivery it made.
+    // Marketing → Social → Mentions: who @mentioned our accounts.
     socialMentions: {
       intro: 'Everyone who @mentioned one of our Instagram accounts in a post or a comment, newest first. Open one to reply on Instagram.',
       title: 'Mentions',
@@ -2376,6 +2377,35 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       kindComment: 'In a comment',
       unread: 'Could not be read: {reason}',
     },
+    // Marketing → Social → Hashtags: public Instagram posts with a hashtag.
+    socialHashtags: {
+      intro:
+        'Public Instagram posts that carry a hashtag: its top posts, or those of the last 24 hours. Searches go through an Instagram account connected through Facebook, and Instagram allows each account 30 different hashtags in 7 days.',
+      hashtag: 'Hashtag',
+      hashtagHint: 'One hashtag, with or without the #, such as runclub.',
+      hashtagRequired: 'Type a hashtag.',
+      hashtagInvalid: 'Use one hashtag: letters, numbers and _ only, no spaces, not only numbers, up to 100 characters.',
+      edge: 'Posts',
+      edgeTop: 'Top posts',
+      edgeRecent: 'Last 24 hours',
+      account: 'Search through',
+      accountAuto: 'First account connected through Facebook',
+      search: 'Search',
+      resultTitle: '#{hashtag}: {count} posts',
+      allowance: 'Through {account}. {used} of {limit} hashtags used this week; searching one of them again is free.',
+      resultAria: 'Posts with #{hashtag}',
+      filter: 'Filter these posts',
+      empty: 'Instagram returned no posts for this hashtag.',
+      colWhen: 'Posted',
+      colType: 'Type',
+      colCaption: 'Caption',
+      colLikes: 'Likes',
+      colComments: 'Comments',
+      colOpen: 'Open',
+      open: 'Open on Instagram',
+      hidden: 'Hidden',
+    },
+    // Marketing → Social → Webhooks: whether Meta calls us, and every delivery it made.
     socialWebhooks: {
       intro:
         'Meta delivers DMs and comments here within seconds, but only when the app’s webhook is registered with Meta. Each app below shows what Meta has registered; Register points it at Duncit. The deliveries list shows every event that arrived and what became of it.',

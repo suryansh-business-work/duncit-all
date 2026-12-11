@@ -20,6 +20,7 @@ import {
   toDigits,
 } from '@duncit/regex';
 import { defineDemo, defineDemos } from '../types';
+import { instagramHashtagDemo } from './regex/instagram-hashtag-demo';
 
 interface CandidateMock {
   phone: string;
@@ -191,4 +192,6 @@ export default defineDemos('regex', [
       'isHostname(domain)': isHostname(mock.domain),
     }),
   }),
+
+  instagramHashtagDemo,
 ]);

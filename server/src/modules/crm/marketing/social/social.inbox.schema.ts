@@ -471,6 +471,41 @@ export const socialInboxTypeDefs = gql`
     failed: Int!
   }
 
+  enum SocialHashtagEdge {
+    "The posts Instagram ranks top for the hashtag."
+    TOP
+    "Its posts of the last 24 hours, newest first."
+    RECENT
+  }
+
+  "A public Instagram post that carries the hashtag."
+  type SocialHashtagPost {
+    id: ID!
+    caption: String!
+    "IMAGE, VIDEO or CAROUSEL_ALBUM."
+    media_type: String!
+    "The post on Instagram."
+    permalink: String!
+    posted_at: String
+    "Null when the owner hides likes — never 0 for not given."
+    likes: Int
+    comments: Int
+  }
+
+  "A hashtag search, and how much of the account's weekly allowance (30 different hashtags in 7 days) is used."
+  type SocialHashtagSearch {
+    "Lower case, without the #."
+    hashtag: String!
+    hashtag_id: ID!
+    edge: SocialHashtagEdge!
+    "The Instagram account the search went through."
+    account_id: ID!
+    account_name: String!
+    used_this_week: Int!
+    weekly_limit: Int!
+    posts: [SocialHashtagPost!]!
+  }
+
   enum SocialMentionKind {
     "In the caption of their own post."
     CAPTION
@@ -621,6 +656,8 @@ export const socialInboxTypeDefs = gql`
     socialWebhookUrl: String!
     "Who @mentioned our accounts, newest first: of one account, or all when account_id is left out (50 by default, at most 200)."
     socialMentions(account_id: ID, limit: Int): [SocialMention!]!
+    "Public Instagram posts with a hashtag (without or with the #): TOP (default) or RECENT (last 24 hours), up to 25. Goes through account_id, or the first Instagram account connected through Facebook. A new hashtag uses one of the account's 30 per 7 days (Meta's limit); repeating one this week is free."
+    socialHashtagSearch(hashtag: String!, edge: SocialHashtagEdge, account_id: ID): SocialHashtagSearch!
     "The latest Meta webhook deliveries, newest first (at most 50)."
     socialWebhookDeliveries(limit: Int): [SocialWebhookDelivery!]!
     "Every Meta app's webhook registration at Meta, beside the URL and fields we expect."

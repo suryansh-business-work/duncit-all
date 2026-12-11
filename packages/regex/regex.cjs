@@ -193,6 +193,9 @@ const SOCIAL_HANDLE = /^[A-Za-z0-9._-]{1,100}$/;
 /** An Instagram username without the `@` — 1–30 letters, digits, `_` and inner single dots. See regex.mjs. */
 const INSTAGRAM_HANDLE = /^[A-Za-z0-9_](?:[A-Za-z0-9_]|\.(?=[A-Za-z0-9_])){0,29}$/;
 
+/** An Instagram hashtag without the `#` — letters of any script, digits and `_`, 1–100, not digits alone. See regex.mjs. */
+const INSTAGRAM_HASHTAG = /^(?=[\p{L}\p{M}\p{N}_]*[\p{L}\p{M}_])[\p{L}\p{M}\p{N}_]{1,100}$/u;
+
 /** A 3–30 character handle of lowercase letters, digits and inner underscores — `run_club`. See regex.mjs. */
 const UNDERSCORE_HANDLE = /^[a-z0-9][a-z0-9_]{1,28}[a-z0-9]$/;
 
@@ -302,6 +305,7 @@ module.exports = {
   SVG_PATH_DATA,
   SOCIAL_HANDLE,
   INSTAGRAM_HANDLE,
+  INSTAGRAM_HASHTAG,
   UNDERSCORE_HANDLE,
   SITE_PATH,
   CSS_VARIABLE,
@@ -355,6 +359,7 @@ module.exports = {
   isSvgPathData: (v) => SVG_PATH_DATA.test(v),
   isSocialHandle: (v) => SOCIAL_HANDLE.test(v),
   isInstagramHandle: (v) => INSTAGRAM_HANDLE.test(v),
+  isInstagramHashtag: (v) => INSTAGRAM_HASHTAG.test(v),
   isUnderscoreHandle: (v) => UNDERSCORE_HANDLE.test(v),
   isSitePath: (v) => SITE_PATH.test(v),
   isCssVariable: (v) => CSS_VARIABLE.test(v),

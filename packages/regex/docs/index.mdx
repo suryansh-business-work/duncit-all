@@ -47,6 +47,7 @@ exports:
   - 'SVG_PATH_DATA'
   - 'SOCIAL_HANDLE'
   - 'INSTAGRAM_HANDLE'
+  - 'INSTAGRAM_HASHTAG'
   - 'UNDERSCORE_HANDLE'
   - 'SITE_PATH'
   - 'CSS_VARIABLE'
@@ -78,6 +79,7 @@ exports:
   - 'isSvgPathData'
   - 'isSocialHandle'
   - 'isInstagramHandle'
+  - 'isInstagramHashtag'
   - 'isUnderscoreHandle'
   - 'isSitePath'
   - 'isCssVariable'
@@ -248,6 +250,7 @@ above holds for everything you can import.
 | `SVG_PATH_DATA` | `/^[MmLlHhVvCcSsQqTtAaZz\d\s.,eE+-]+$/` | `isSvgPathData` | an SVG path's `d` — `M12 2l2.2 7.8z`; a custom festive mark or flyer layer |
 | `SOCIAL_HANDLE` | `/^[A-Za-z0-9._-]{1,100}$/` | `isSocialHandle` | a social-network handle without the `@` — `duncit.events`; a pasted link is refused |
 | `INSTAGRAM_HANDLE` | `/^[A-Za-z0-9_](?:[A-Za-z0-9_]\|\.(?=[A-Za-z0-9_])){0,29}$/` | `isInstagramHandle` | an Instagram username without the `@` — `duncit.events`; no hyphen, no edge or doubled dot (Marketing composer collaborators, Pod promotions) |
+| `INSTAGRAM_HASHTAG` | `/^(?=[\p{L}\p{M}\p{N}_]*[\p{L}\p{M}_])[\p{L}\p{M}\p{N}_]{1,100}$/u` | `isInstagramHashtag` | an Instagram hashtag without the `#` — `runclub`, `लखनऊ`; letters of any script, digits and `_`, not digits alone (Social Intelligence hashtag search) |
 | `UNDERSCORE_HANDLE` | `/^[a-z0-9][a-z0-9_]{1,28}[a-z0-9]$/` | `isUnderscoreHandle` | a 3–30 character handle with inner underscores — `run_club` (Duncit Lite) |
 | `SITE_PATH` | `/^\/(?:[a-z0-9]+(?:[-/][a-z0-9]+)*)?$/` | `isSitePath` | a website page path — `/`, `/safety/tools`; no trailing slash |
 | `CSS_VARIABLE` | `/^--[a-z0-9-]{1,60}$/` | `isCssVariable` | a design token name — `--color-primary` |

@@ -57,6 +57,8 @@ import {
   isSocialHandle,
   INSTAGRAM_HANDLE,
   isInstagramHandle,
+  INSTAGRAM_HASHTAG,
+  isInstagramHashtag,
   UNDERSCORE_HANDLE,
   isUnderscoreHandle,
   SITE_PATH,
@@ -636,6 +638,25 @@ describe('INSTAGRAM_HANDLE / isInstagramHandle', () => {
 
   it('answers a long run of dots and letters without backtracking blow-up', () => {
     expect(isInstagramHandle(`${'a.'.repeat(5000)}!`)).toBe(false);
+  });
+});
+
+describe('INSTAGRAM_HASHTAG / isInstagramHashtag', () => {
+  it('accepts letters of any script, digits and underscores, 1 to 100 long, with one non-digit', () => {
+    for (const tag of ['runclub', 'RunClub', 'dog_walks_2026', '_', 'a', '2026lucknow', 'लखनऊ', 'café', 'x'.repeat(100)]) {
+      expect(isInstagramHashtag(tag)).toBe(true);
+      expect(INSTAGRAM_HASHTAG.test(tag)).toBe(true);
+    }
+  });
+
+  it('rejects an empty value, a #, digits alone, spaces, dots, hyphens, emoji and anything over 100', () => {
+    for (const tag of ['', '#runclub', '2026', 'run club', 'run.club', 'run-club', 'run🏃', 'x'.repeat(101)]) {
+      expect(isInstagramHashtag(tag)).toBe(false);
+    }
+  });
+
+  it('answers a long run of digits without backtracking blow-up', () => {
+    expect(isInstagramHashtag('1'.repeat(5000))).toBe(false);
   });
 });
 

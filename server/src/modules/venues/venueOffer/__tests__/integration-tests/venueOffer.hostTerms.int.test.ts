@@ -377,6 +377,35 @@ describe('edges of the host’s terms', () => {
     expect(pod?.venue_agreement ?? null).toBeNull();
   });
 
+  it('Create Pod with no minimum (an older build) still gets a booking cutoff: the venue’s own minimum, the one its least payout was shown at', async () => {
+    const w = await seedWorld();
+    const created = await podService.create({
+      pod_title: 'Sunset Jam',
+      club_id: String(new Types.ObjectId()),
+      pod_hosts_id: [w.hostId],
+      pod_mode: 'PHYSICAL',
+      pod_description: 'An evening of acoustic music',
+      pod_type: 'PAID',
+      pod_amount: 1500,
+      no_of_spots: 20,
+      pod_date_time: request().start_at,
+      pod_end_date_time: request().end_at,
+      pod_images_and_videos: [{ url: 'https://cdn.example.com/pod.jpg', type: 'IMAGE' }],
+      venue_id: w.venueId,
+      venue_offer: request(),
+    } as never);
+    const pod = await PodModel.findById(created.id).lean();
+    // The venue is paid for at least 6 people: 5 paid guests and the host.
+    expect(pod).toMatchObject({ venue_approval_status: 'PENDING', min_paid_guests: 5 });
+
+    const { venueSlotService } = await import('../../../venueSlot/venueSlot.service');
+    await venueSlotService.approveRequest(w.ownerId, String(pod?.venue_slot_id), 1);
+    const agreed = (await PodModel.findById(created.id).select('venue_agreement').lean())?.venue_agreement;
+    expect(agreed).toMatchObject({ min_paid_guests: 5, confirm_at_paid_guests: 5 });
+    // The cutoff that cancels the pod below that minimum is set, so the least payout is the one that holds.
+    expect(agreed?.booking_cutoff_at).toBeInstanceOf(Date);
+  });
+
   it('a venue with no offer settings at all takes no offer by itself', async () => {
     const w = await seedWorld();
     await VenueModel.collection.updateOne({ _id: new Types.ObjectId(w.venueId) }, { $unset: { settings: '' } });
@@ -416,9 +445,19 @@ describe('edges of the host’s terms', () => {
       await expect(hostTermsForOffer({ pod_type: 'PAID', no_of_spots: 20 }, priced(), w.venueId, discount)).resolves.toBeNull();
     });
 
-    it('a paid pod with no minimum is held at the venue’s own; one with no spots cannot name one', async () => {
+    it('a paid pod with no minimum stores the venue’s own less the host’s seat; one with no spots cannot name one', async () => {
       const w = await seedWorld();
-      await expect(hostTermsForOffer({ pod_type: 'PAID', pod_amount: 1500, no_of_spots: 20, pod_hosts_id: [w.hostId] }, priced(), w.venueId, discount)).resolves.toBeNull();
+      // The venue is paid for at least 6 people: 5 paid guests and the host — the number the least payout is worked out at.
+      await expect(hostTermsForOffer({ pod_type: 'PAID', pod_amount: 1500, no_of_spots: 20, pod_hosts_id: [w.hostId] }, priced(), w.venueId, discount)).resolves.toBe(5);
+      // A minimum the host names wins over the venue's own.
+      await expect(
+        hostTermsForOffer({ pod_type: 'PAID', pod_amount: 1500, no_of_spots: 20, min_paid_guests: 9, pod_hosts_id: [w.hostId] }, priced(), w.venueId, discount)
+      ).resolves.toBe(9);
+      // A one-spot pod sells no paid seat (the host fills it), so no venue minimum is stored: its payout is
+      // held at no paid guests, and with the venue still to pay the host would take home less than nothing.
+      await expect(
+        hostTermsForOffer({ pod_type: 'PAID', pod_amount: 1500, no_of_spots: 1, pod_hosts_id: [w.hostId] }, priced(), w.venueId, discount)
+      ).rejects.toMatchObject({ extensions: { reason: 'HOST_PAYOUT_NOT_POSITIVE' } });
       await expect(hostTermsForOffer({ pod_type: 'PAID', pod_amount: 1500, min_paid_guests: 1 }, priced(), w.venueId, discount)).rejects.toMatchObject({
         extensions: { reason: 'MIN_PAID_GUESTS_RANGE', max: 0 },
       });

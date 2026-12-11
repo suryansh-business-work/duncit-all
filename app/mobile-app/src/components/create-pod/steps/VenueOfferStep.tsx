@@ -32,10 +32,10 @@ interface Props {
  * Free is offered only at a venue open to free bookings for initiatives; a Free
  * picked for another venue (or kept in a draft) is dropped once the venue reads
  * as closed to it. A paid pod's priced offer to a venue that is not the host's
- * own also names the fewest paid guests it goes ahead with (optional), with
- * the host's own payout at that minimum and with every seat sold, worked out
- * by the server as the ticket price and the minimum are typed. mWeb twin:
- * VenueOfferStep.
+ * own also names the fewest paid guests it goes ahead with (required; it starts
+ * at the venue's own minimum), with the host's own payout at that minimum and
+ * with every seat sold, worked out by the server as the ticket price and the
+ * minimum are typed. mWeb twin: VenueOfferStep.
  */
 export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -58,6 +58,17 @@ export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly
       form.setValue('min_paid_guests_text', '', { shouldDirty: true, shouldValidate: true });
     }
   }, [ownVenue, typedMin, form]);
+  // An empty minimum takes the venue's own once the server's payout names it,
+  // so the least payout shown is the one the booking cutoff enforces.
+  const suggested = asksMin ? (quote.payout?.result?.payout?.min.paid_guests ?? null) : null;
+  useEffect(() => {
+    if (suggested && !form.getValues('min_paid_guests_text').trim()) {
+      form.setValue('min_paid_guests_text', String(suggested), {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    }
+  }, [suggested, form]);
   // Only once the venue is known: a venue list still loading must not drop a draft's Free.
   const closedToFree = venue !== null && !allowFree;
   useEffect(() => {

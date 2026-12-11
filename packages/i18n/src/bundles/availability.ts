@@ -866,7 +866,7 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       minPaidGuests: 'Minimum paid guests',
       minPaidGuestsHint: 'Your seat does not count. From 1 to {max}.',
       minPaidGuestsInfo:
-        'If fewer guests have paid by the booking cutoff, the pod is cancelled, every guest gets a full refund and the venue’s time is freed. Leave it empty to run the pod with any number of guests.',
+        'If fewer guests have paid by the booking cutoff, the pod is cancelled, every guest gets a full refund and the venue’s time is freed. It starts at the venue’s own minimum, less your seat.',
       minPaidGuestsInvalid: 'Enter a whole number from 1 to {max}',
       ticketPriceInvalid: 'Enter a whole amount from 1 to {max}',
       capacity: 'Capacity: {paid} paid guests + you',

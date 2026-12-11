@@ -83,6 +83,8 @@ export type OfferShortfallOf = (values: CreatePodFormValues) => string | null;
 export interface OfferRules {
   floor: OfferFloorOf;
   shortfall: OfferShortfallOf;
+  /** Whether the picked venue is the host's own: no minimum paid guests is asked there. */
+  ownVenue: (values: CreatePodFormValues) => boolean;
 }
 
 /** A host's Minimum Advance Days: the days, and the instant their first allowed day begins. */
@@ -138,16 +140,28 @@ export const asksMinPaidGuests = (
   values: Pick<CreatePodFormValues, 'pod_type' | 'venue_offer_model'>,
 ): boolean => !isFreePod(values.pod_type) && !isFreeVenueOfferModel(values.venue_offer_model);
 
-/** The minimum paid guests, when one is asked: empty, or 1 up to the spots less
- * the host's own seat (server: cleanMinPaidGuests, MIN_PAID_GUESTS_RANGE). */
-function refineMinPaidGuests(values: CreatePodFormValues, ctx: z.RefinementCtx, t: Translate) {
+/** The minimum paid guests, when one is asked: required, 1 up to the spots less
+ * the host's own seat (server: cleanMinPaidGuests, MIN_PAID_GUESTS_RANGE). The
+ * step fills it with the venue's own minimum, so the least payout shown is the
+ * one the booking cutoff enforces. It may stay empty at the host's own venue
+ * and while the pod sells no paid seat; a number typed is still checked. mWeb twin. */
+function refineMinPaidGuests(
+  values: CreatePodFormValues,
+  ctx: z.RefinementCtx,
+  t: Translate,
+  ownVenue: boolean,
+) {
   const spots = Number(values.no_of_spots_text) || 0;
-  if (!asksMinPaidGuests(values) || minPaidGuestsOk(values.min_paid_guests_text, spots)) return;
+  const { max } = minPaidGuestsBounds(spots);
+  if (!asksMinPaidGuests(values)) return;
+  const typed = values.min_paid_guests_text.trim();
+  const required = !ownVenue && max >= 1;
+  if (typed === '' ? !required : minPaidGuestsOk(typed, spots)) return;
   ctx.addIssue({
     code: 'custom',
     path: ['min_paid_guests_text'],
     message: t('availability.agreement.minPaidGuestsInvalid', {
-      vars: { max: minPaidGuestsBounds(spots).max },
+      vars: { max },
     }),
   });
 }
@@ -190,7 +204,7 @@ function refineVenueOffer(
     ctx.addIssue({ code: 'custom', path: ['venue_offer_rate'], message: shortfall });
   }
   refineOfferAsk(values, ctx, t);
-  refineMinPaidGuests(values, ctx, t);
+  refineMinPaidGuests(values, ctx, t, offer.ownVenue(values));
 }
 
 /** A held slot books as before; a Pod Request must keep its slot; every other
@@ -406,13 +420,15 @@ function refinePublish(values: CreatePodFormValues, ctx: z.RefinementCtx, t: Tra
  * `offerFloor` is the picked venue's business amount on the offer's basis: an
  * offer below it cannot leave the offer step, nor can one short of the venue's
  * minimum spend (`offerShortfall`). `minAdvance` is a host's Minimum
- * Advance Days (null while unknown, and for a Club Admin's pod). */
+ * Advance Days (null while unknown, and for a Club Admin's pod). `ownVenueOf`
+ * says whether the picked venue is the host's own (no minimum paid guests there). */
 export function makeCreatePodSchema(
   t: Translate = fallbackT,
   smartIncentiveMaxPct: number | null = DEFAULT_SMART_INCENTIVE_MAX_PCT,
   offerFloor: OfferFloorOf = () => null,
   minAdvance: MinAdvanceRule | null = null,
   offerShortfall: OfferShortfallOf = () => null,
+  ownVenueOf: OfferRules['ownVenue'] = () => false,
 ) {
   return z
     .object({
@@ -507,7 +523,11 @@ export function makeCreatePodSchema(
       ...freeJustificationFields,
     })
     .superRefine((values, ctx) => {
-      refineVenue(values, ctx, t, { floor: offerFloor, shortfall: offerShortfall });
+      refineVenue(values, ctx, t, {
+        floor: offerFloor,
+        shortfall: offerShortfall,
+        ownVenue: ownVenueOf,
+      });
       refineMeeting(values, ctx, t);
       refineSchedule(values, ctx, t, minAdvance);
       refinePodType(values, ctx, t);
@@ -676,8 +696,8 @@ export function venueOfferPriceOf(values: CreatePodFormValues) {
 }
 
 /** The pod's minimum paid guests, as CreatePodInput takes it — only beside an
- * offer for a paid pod, and only when one is typed (none: the pod runs with any
- * number of guests). */
+ * offer for a paid pod, and only when one is typed (none: the server stores the
+ * venue's own minimum). */
 function minPaidGuestsInput(values: CreatePodFormValues) {
   const text = values.min_paid_guests_text.trim();
   const offering = values.pod_mode === 'PHYSICAL' && !values.venue_slot_id;

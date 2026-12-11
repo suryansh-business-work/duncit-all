@@ -457,7 +457,7 @@ export const podTypeDefs = /* GraphQL */ `
     pod_amount: Int
     pod_occurrence: PodOccurrence
     no_of_spots: Int
-    "Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check."
+    "Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out on a paid pod: the venue's own minimum less the host's seat, the same number the least payout is worked out at."
     min_paid_guests: Int
     pod_info: String
     what_this_pod_offers: [String!]
@@ -604,7 +604,7 @@ export const podTypeDefs = /* GraphQL */ `
     pod_amount: Int
     pod_occurrence: PodOccurrence
     no_of_spots: Int
-    "Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check."
+    "Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out on a paid pod: the venue's own minimum less the host's seat, the same number the least payout is worked out at."
     min_paid_guests: Int
     pod_info: String
     what_this_pod_offers: [String!]

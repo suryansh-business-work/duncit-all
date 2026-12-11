@@ -13377,7 +13377,7 @@ export type CreatePodInput = {
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
   meeting_platform?: InputMaybe<Scalars['String']['input']>;
   meeting_url?: InputMaybe<Scalars['String']['input']>;
-  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check. */
+  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out on a paid pod: the venue's own minimum less the host's seat, the same number the least payout is worked out at. */
   min_paid_guests?: InputMaybe<Scalars['Int']['input']>;
   no_of_spots?: InputMaybe<Scalars['Int']['input']>;
   /** The Pod Request whose confirmed slot this pod books (host only; the slot is adopted, no second venue approval). */
@@ -22517,7 +22517,7 @@ export type HostResubmitPodInput = {
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
   meeting_platform?: InputMaybe<Scalars['String']['input']>;
   meeting_url?: InputMaybe<Scalars['String']['input']>;
-  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check. */
+  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out on a paid pod: the venue's own minimum less the host's seat, the same number the least payout is worked out at. */
   min_paid_guests?: InputMaybe<Scalars['Int']['input']>;
   no_of_spots?: InputMaybe<Scalars['Int']['input']>;
   payment_terms?: InputMaybe<Scalars['String']['input']>;

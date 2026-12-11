@@ -115,6 +115,16 @@ export function effectiveMinPaidGuests(minPaid: number | null | undefined, venue
 }
 
 /**
+ * The minimum a paid pod gets when the host names none: the venue's own
+ * minimum less the host's seat (effectiveMinPaidGuests' fallback), so the
+ * least payout a host is shown is the one the booking cutoff enforces. Null
+ * when the pod sells no paid seat at all.
+ */
+export function defaultMinPaidGuests(venueMinGuests: number, spots: number): number | null {
+  return maxPaidGuests(spots) >= 1 ? effectiveMinPaidGuests(null, venueMinGuests, spots) : null;
+}
+
+/**
  * The host's min paid guests as sent, or BAD_USER_INPUT: a whole number from
  * one up to the paid guests the pod sells. Left out (null) by builds from
  * before the field.

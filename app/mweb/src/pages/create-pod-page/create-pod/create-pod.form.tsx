@@ -10,7 +10,7 @@ import {
   type OfferFloorOf,
   type OfferShortfallOf,
 } from './create-pod.refine';
-import { refineMinPaidGuests } from './create-pod.min-paid-guests';
+import { refineMinPaidGuests, type OwnVenueOf } from './create-pod.min-paid-guests';
 import { refineSmartIncentive } from './create-pod.smart-incentive';
 
 export { hasImageLine, buildCreatePodInput, buildModerationInput, MODERATION_FIELD_MAP } from './create-pod.payload';
@@ -42,13 +42,15 @@ export { MIN_POD_DURATION_MINUTES } from './create-pod.refine';
  * offer below it cannot leave the offer step, nor can one short of the venue's
  * minimum spend (`offerShortfall`). `minAdvance` is the host's
  * Minimum Advance Days (null until known): a start before its first day is
- * refused, as the server refuses it. */
+ * refused, as the server refuses it. `ownVenueOf` says whether the picked
+ * venue is the host's own: no minimum paid guests is asked there. */
 export function makeCreatePodSchema(
   t: Translate = fallbackT,
   smartIncentiveMaxPct: number | null = DEFAULT_SMART_INCENTIVE_MAX_PCT,
   offerFloor: OfferFloorOf = () => null,
   minAdvance: { days: number; startMs: number } | null = null,
   offerShortfall: OfferShortfallOf = () => null,
+  ownVenueOf: OwnVenueOf = () => false,
 ) {
   return z
     .object({
@@ -142,7 +144,7 @@ export function makeCreatePodSchema(
     })
     .superRefine((values, ctx) => {
       refineVenueOrMeeting(values, ctx, t, { floor: offerFloor, shortfall: offerShortfall });
-      refineMinPaidGuests(values, ctx, t);
+      refineMinPaidGuests(values, ctx, t, ownVenueOf(values));
       refineFreeJustification(values, ctx, t);
       refinePodWindow(values, ctx, t, minAdvance);
       refinePublish(values, ctx, t);

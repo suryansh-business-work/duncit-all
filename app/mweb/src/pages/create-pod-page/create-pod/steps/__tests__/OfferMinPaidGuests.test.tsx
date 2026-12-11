@@ -1,8 +1,9 @@
 /**
  * Money's minimum paid guests (VenueOfferStep → OfferMinPaidGuests): asked
- * beside a paid pod's priced offer to a venue that is not the host's own, with
- * the host's private payout priced by the server from the ticket price and the
- * minimum typed — or the server's refusal, or a failure.
+ * beside a paid pod's priced offer to a venue that is not the host's own and
+ * filled with the venue's own minimum while empty, with the host's private
+ * payout priced by the server from the ticket price and the minimum — or the
+ * server's refusal, or a failure.
  */
 import '@testing-library/jest-dom/vitest';
 import { type MockedResponse } from '@apollo/client/testing';
@@ -144,6 +145,24 @@ describe('OfferMinPaidGuests', () => {
     });
     expect(screen.getByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
     expect(screen.getByTestId('offer-payout-confirms')).toHaveTextContent('Pod goes ahead at 8 paid guests.');
+  });
+
+  it('fills an empty minimum with the venue’s own once the server’s payout names it, and prices that', async () => {
+    const sent: Record<string, unknown>[] = [];
+    renderStep([quoteMock, payoutMock(sent, { payout: PAYOUT })]);
+    expect(minInput().value).toBe('');
+    await debounce();
+    await debounce();
+
+    expect(minInput().value).toBe('8');
+    expect(sent.map((vars) => vars.pod_terms)).toEqual([{ ticket_price: 500 }, { ticket_price: 500, min_paid_guests: 8 }]);
+  });
+
+  it('never replaces a minimum the host typed with the venue’s own', async () => {
+    renderStep([quoteMock, payoutMock([], { payout: PAYOUT })], { min_paid_guests: '5' });
+    await debounce();
+
+    expect(minInput().value).toBe('5');
   });
 
   it('asks nothing while the minimum is out of range, and says why', async () => {

@@ -1400,9 +1400,15 @@ describe('CreatePodStepper — a venue minimum', () => {
       venue_amount_at_min: 2400,
       venue_commission_on_top_at_min: 120,
     });
+    // No payout priced here, so nothing fills the minimum: Money holds until the host names one.
+    press('create-pod-submit');
+    expect(await screen.findByText('Enter a whole number from 1 to 19')).toBeOnTheScreen();
+    expect(screen.getByTestId('create-pod-offer-step')).toBeOnTheScreen();
+    fireEvent.changeText(screen.getByTestId('field-min_paid_guests_text'), '8');
     await fillDetails();
     press('create-pod-submit');
     await waitFor(() => expect(onPublish).toHaveBeenCalled());
+    expect(onPublish.mock.calls[0]?.[1].min_paid_guests).toBe(8);
     expect(onPublish.mock.calls[0]?.[1].venue_offer).toEqual(
       expect.objectContaining({
         pax: 20,

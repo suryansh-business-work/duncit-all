@@ -744,7 +744,8 @@ after the person says yes. The gateway and `crm` connector instructions carry th
 bookings for initiatives (`offer_free_booking`, set on Fees & Minimum Spend), and it makes the pod free —
 the server refuses anything else (`FREE_BOOKING_OFF`, `FREE_VENUE_NEEDS_FREE_POD`); `review_free_arrangements` audits them with
 `pods_admin_free_arrangements_table` (the Pods console's Free Arrangements page), read-only.
-It also asks a paid pod's `min_paid_guests` for an offer to another partner's venue: fewer paid guests by the
+It also asks a paid pod's `min_paid_guests` for an offer to another partner's venue (left out, the server stores the
+venue's own minimum less the host's seat, the number the least payout is worked out at): fewer paid guests by the
 booking cutoff (Pod Settings `pod_booking_cutoff_hours`, default 24) cancels the pod with a 100% refund, and the
 server refuses a minimum that leaves the host ₹0 or less (`HOST_PAYOUT_NOT_POSITIVE`). A venue with
 `offer_auto_accept` takes an offer meeting its minimums at once: the pod goes live and both sides are sent the

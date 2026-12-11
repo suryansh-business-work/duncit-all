@@ -9874,7 +9874,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "availability.agreement.hostAgreed": "Host agreed",
   "availability.agreement.minPaidGuests": "Minimum paid guests",
   "availability.agreement.minPaidGuestsHint": "Your seat does not count. From 1 to {max}.",
-  "availability.agreement.minPaidGuestsInfo": "If fewer guests have paid by the booking cutoff, the pod is cancelled, every guest gets a full refund and the venue’s time is freed. Leave it empty to run the pod with any number of guests.",
+  "availability.agreement.minPaidGuestsInfo": "If fewer guests have paid by the booking cutoff, the pod is cancelled, every guest gets a full refund and the venue’s time is freed. It starts at the venue’s own minimum, less your seat.",
   "availability.agreement.minPaidGuestsInvalid": "Enter a whole number from 1 to {max}",
   "availability.agreement.noRule": "No minimum — the pod runs with any number of guests.",
   "availability.agreement.number": "Agreement {no}",

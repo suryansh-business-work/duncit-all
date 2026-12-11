@@ -27204,6 +27204,76 @@ export type McpConnector = {
   url: Scalars['String']['output'];
 };
 
+/** MCP coverage of the API: what an AI client can reach, what it is told, and why the rest stays out. */
+export type McpCoverage = {
+  __typename?: 'McpCoverage';
+  by_class: Array<McpCoverageClassCount>;
+  coverage_pct: Scalars['Float']['output'];
+  /** Eligible operations at least one connector lists. */
+  covered: Scalars['Int']['output'];
+  /** Hand-written tools beside them (meta, OpenWA, Lite, CRM…). */
+  curated_tools: Scalars['Int']['output'];
+  /** Tools that say more than their field's name. */
+  documented: Scalars['Int']['output'];
+  documented_pct: Scalars['Float']['output'];
+  eligible: Scalars['Int']['output'];
+  exemptions: Array<McpCoverageExemption>;
+  modules: Array<McpCoverageModule>;
+  needing_confirmation: Scalars['Int']['output'];
+  /** Every Query and Mutation the API serves (Duncit Lite's included). */
+  operations: Scalars['Int']['output'];
+  /** Operations that are MCP tools — the eligible ones. */
+  tools: Scalars['Int']['output'];
+  /** Exemptions whose reason has no class yet; CI fails while this is not empty. */
+  unclassified: Array<McpCoverageExemption>;
+  undocumented: Array<McpCoverageGap>;
+  /** Tool names no connector lists. */
+  unlisted: Array<Scalars['String']['output']>;
+};
+
+export type McpCoverageClassCount = {
+  __typename?: 'McpCoverageClassCount';
+  exposure: Scalars['String']['output'];
+  operations: Scalars['Int']['output'];
+};
+
+/** An API operation that is not an MCP tool, and why. */
+export type McpCoverageExemption = {
+  __typename?: 'McpCoverageExemption';
+  /** SECURITY_RESTRICTED, HUMAN_ONLY, SYSTEM_ONLY, SERVED_BY_OTHER_TOOL or OPTIONAL; null when nobody has classified the reason yet. */
+  exposure?: Maybe<Scalars['String']['output']>;
+  field: Scalars['String']['output'];
+  /** QUERY or MUTATION. */
+  kind: Scalars['String']['output'];
+  module: Scalars['String']['output'];
+  reason: Scalars['String']['output'];
+};
+
+/** A tool whose description is only its field's name: an AI client cannot tell what it does. */
+export type McpCoverageGap = {
+  __typename?: 'McpCoverageGap';
+  category: Scalars['String']['output'];
+  category_label: Scalars['String']['output'];
+  field: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  module: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  risk: Scalars['String']['output'];
+};
+
+/** How many operations of one API module are tools, say what they do, or stay out. */
+export type McpCoverageModule = {
+  __typename?: 'McpCoverageModule';
+  /** Its MCP category; null when the whole module is kept out. */
+  category?: Maybe<Scalars['String']['output']>;
+  category_label?: Maybe<Scalars['String']['output']>;
+  documented: Scalars['Int']['output'];
+  exempt: Scalars['Int']['output'];
+  module: Scalars['String']['output'];
+  operations: Scalars['Int']['output'];
+  tools: Scalars['Int']['output'];
+};
+
 export type McpSettings = {
   __typename?: 'McpSettings';
   allow_untrusted_clients: Scalars['Boolean']['output'];
@@ -53005,6 +53075,8 @@ export type Query = {
   mcpConnectionsTable: McpConnectionTablePage;
   /** Every MCP connector URL, and which of them the signed-in person can open. */
   mcpConnectors: Array<McpConnector>;
+  /** MCP coverage: every API operation, whether it is a tool, whether it says what it does, and why the rest stay out. */
+  mcpCoverage: McpCoverage;
   /** MCP managers only. */
   mcpSettings: McpSettings;
   mcpToolCall?: Maybe<McpToolCall>;

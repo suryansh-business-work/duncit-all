@@ -370,6 +370,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:branding',
   'QUERY:brandProductOrder',
   'QUERY:brandProductOrdersTable',
+  'QUERY:brandSocialLinks',
   'QUERY:catalogDeletionPreview',
   'QUERY:categories',
   'QUERY:categoryTree',

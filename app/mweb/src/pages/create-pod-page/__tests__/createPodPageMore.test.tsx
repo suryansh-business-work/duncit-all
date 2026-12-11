@@ -18,6 +18,7 @@ const h = vi.hoisted(() => ({
   publish: vi.fn(),
   locationId: 'loc1',
   navigate: vi.fn(),
+  gate: { fresh: undefined as boolean | undefined, category: null as string | null },
 }));
 
 vi.mock('react-router', async (orig) => ({ ...(await orig<object>()), useNavigate: () => h.navigate }));
@@ -37,6 +38,13 @@ vi.mock('../useHostAgainPrefill', () => ({ useHostAgainPrefill: () => h.hostAgai
 vi.mock('../usePartnerRequestPrefill', () => ({ usePartnerRequestPrefill: () => h.partner }));
 vi.mock('../useCreatePodPublish', () => ({ useCreatePodPublish: () => h.publish }));
 vi.mock('../../../app/AppLocationContext', () => ({ useAppLocation: () => ({ locationId: h.locationId }) }));
+// The Start screen gate: records whether the pod is fresh and opens the stepper with the category it is set to.
+vi.mock('../start/CreatePodStartGate', () => ({
+  default: (p: { fresh: boolean; children: (category: string | null) => React.ReactNode }) => {
+    h.gate.fresh = p.fresh;
+    return p.children(h.gate.category);
+  },
+}));
 vi.mock('../HostAgainNotice', () => ({
   default: (p: { otherCityName: string | null; prefill: { source_title: string } }) => (
     <div data-testid="host-again" data-city={p.otherCityName ?? ''} data-title={p.prefill.source_title} />
@@ -75,6 +83,7 @@ beforeEach(() => {
   h.partner = { values: {}, pinnedVenueId: null, loading: false, error: null };
   h.locationId = 'loc1';
   h.stepper = undefined;
+  h.gate = { fresh: undefined, category: null };
 });
 
 describe('CreatePodPage Host Again', () => {
@@ -110,6 +119,30 @@ describe('CreatePodPage Host Again', () => {
   it('shows no notice for a plain new pod', () => {
     page();
     expect(screen.queryByTestId('host-again')).not.toBeInTheDocument();
+  });
+
+  it('opens a plain new pod on the Start screen, and a Host Again copy straight on the stepper', () => {
+    h.partner = { values: null as unknown as object, pinnedVenueId: null, loading: false, error: null };
+    const { unmount } = page();
+    expect(h.gate.fresh).toBe(true);
+    unmount();
+    h.hostAgain = { prefill: prefill('loc1'), loading: false, failed: false };
+    page();
+    expect(h.gate.fresh).toBe(false);
+  });
+
+  it('hands the stepper the category picked on the Start screen, over the fresh form', () => {
+    h.partner = { values: null as unknown as object, pinnedVenueId: null, loading: false, error: null };
+    h.gate.category = 's1|u1';
+    page();
+    expect(h.stepper?.initialValues).toMatchObject({ host_category_key: 's1|u1', location_id: 'loc1' });
+  });
+
+  it('opens a resumed draft straight on the stepper', () => {
+    h.partner = { values: null as unknown as object, pinnedVenueId: null, loading: false, error: null };
+    h.draft = { data: { myPodDraft: { id: DRAFT_ID, payload: JSON.stringify({ location_id: 'loc1' }), step: 2 } }, loading: false };
+    page();
+    expect(h.gate.fresh).toBe(false);
   });
 
   it('opens nothing but an error when the copy could not be read', () => {
@@ -230,6 +263,8 @@ describe('CreatePodPage from "Pick This Venue for Pod"', () => {
     expect(h.stepper?.pickedVenueId).toBe('v1');
     expect(h.stepper?.pinnedVenueId).toBe('v1');
     expect(h.stepper?.hostCategories).toEqual([padel, yoga]);
+    // A picked venue has already chosen where: no Start screen.
+    expect(h.gate.fresh).toBe(false);
   });
 
   it('offers only the host categories the venue hosts, and picks a lone one', () => {

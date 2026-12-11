@@ -133,6 +133,8 @@ export function useCreatePod(
   const [pinnedVenueId, setPinnedVenueId] = useState<string | undefined>(undefined);
   const [pickedVenueId, setPickedVenueId] = useState<string | undefined>(undefined);
   const [hostAgain, setHostAgain] = useState<HostAgainPrefill | 'failed' | null>(null);
+  // A new pod with nothing chosen for it yet opens on the Start screen.
+  const [fresh, setFresh] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -174,6 +176,7 @@ export function useCreatePod(
           grantedCategories(result.options),
         );
         setPickedVenueId(picked?.id);
+        setFresh(!result.draft && !result.hostAgain && !picked && !result.prefill);
         if (result.draft) {
           applyStored(result.draft, preferred, picked?.id);
         } else if (result.hostAgain && result.hostAgain !== 'failed') {
@@ -258,6 +261,8 @@ export function useCreatePod(
     loadFailed,
     retry: () => setAttempt((count) => count + 1),
     hostAgain,
+    /** No draft, Host Again copy, Pod Request or picked venue: the Start screen comes first. */
+    fresh,
     /** The header's city — a Host Again copy in another city says so. */
     selectedLocationId: data?.me?.selected_location_id ?? '',
     pinnedVenueId,

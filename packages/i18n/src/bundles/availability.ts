@@ -873,9 +873,9 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
       // The private payout under an offer.
       payoutTitle: 'Your payout',
       payoutPrivate: 'Only you can see this.',
-      payoutMin: 'Least',
+      payoutMin: 'Sure payout',
       payoutMinAt: 'at {count} paid guests',
-      payoutMax: 'Most',
+      payoutMax: 'Max payout',
       payoutMaxAt: 'when all {count} seats sell',
       payoutRange: '{min} min / {max} max',
       payoutLoading: 'Working out your payout…',

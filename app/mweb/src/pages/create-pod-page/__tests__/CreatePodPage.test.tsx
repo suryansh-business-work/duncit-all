@@ -16,6 +16,15 @@ vi.mock('react-router', async (importOriginal) => {
 /** What the stepper last handed the page through onAutosave. */
 const stepperProps = vi.hoisted(() => ({ current: {} as Record<string, any> }));
 
+// The Start screen gate opens the stepper at once here; its own suite covers the screen.
+const gate = vi.hoisted(() => ({ fresh: undefined as boolean | undefined }));
+vi.mock('../start/CreatePodStartGate', () => ({
+  default: (p: { fresh: boolean; children: (category: string | null) => React.ReactNode }) => {
+    gate.fresh = p.fresh;
+    return p.children(null);
+  },
+}));
+
 // Stub the heavy stepper + helpers so the page is exercised in isolation.
 vi.mock('../create-pod', () => ({
   blankCreatePodForm: { location_id: '', name: 'blank' },
@@ -111,6 +120,7 @@ import Page from '../index';
 
 beforeEach(() => {
   stepperProps.current = {};
+  gate.fresh = undefined;
 });
 
 afterEach(() => {
@@ -152,6 +162,8 @@ describe('CreatePodPage', () => {
     expect(screen.getByTestId('step')).toHaveTextContent('0');
     expect(screen.getByTestId('where')).toHaveTextContent(screen.getByTestId('draft-id').textContent ?? 'missing');
     expect(isPodDraftId(screen.getByTestId('draft-id').textContent)).toBe(true);
+    // Nothing is chosen for it yet, so it opens on the Start screen.
+    expect(gate.fresh).toBe(true);
   });
 
   it('grants host access via an approved active host profile without the HOST role', async () => {
@@ -181,6 +193,8 @@ describe('CreatePodPage', () => {
     renderPage([optionsMock(baseOptions()), draftMock(DRAFT_ID)], `/create-pod/${DRAFT_ID}`);
     expect(await screen.findByTestId('stepper')).toBeInTheDocument();
     expect(screen.getByTestId('draft-id')).toHaveTextContent(DRAFT_ID);
+    // A resumed draft skips the Start screen.
+    expect(gate.fresh).toBe(false);
     // A draft with no stepper version is a five-step one: its Venue & Slot (2)
     // now lives on Where & when (1).
     expect(screen.getByTestId('step')).toHaveTextContent('1');

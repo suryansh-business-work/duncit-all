@@ -17,18 +17,33 @@ interface Props {
   testID?: string;
 }
 
-/** One big amount with its label above and when it applies below. */
-function PayoutEnd({
-  label,
-  amount,
-  caption,
-}: Readonly<{ label: string; amount: number; caption: string }>) {
+interface CardProps {
+  label: string;
+  amount: number;
+  caption: string;
+  /** The sure payout is tinted: green when it pays, red when it is a loss. The max payout sits on a plain card. */
+  sure: boolean;
+  testID: string;
+}
+
+/** One payout card: its name, the amount big, and when it is paid. */
+function PayoutCard({ label, amount, caption, sure, testID }: Readonly<CardProps>) {
+  const paid = amount > 0;
+  const ink = paid ? '$success' : '$danger';
+  const tint = paid ? '$successSoft' : '$dangerSoft';
   return (
-    <YStack flex={1} gap={2}>
-      <Text fontSize={12} color="$muted">
+    <YStack
+      flex={1}
+      gap={2}
+      padding={10}
+      borderRadius={12}
+      backgroundColor={sure ? tint : '$surface'}
+      testID={testID}
+    >
+      <Text fontSize={12} fontWeight="700" color={sure ? ink : '$muted'}>
         {label}
       </Text>
-      <Text fontSize={22} fontWeight="800" color={amount > 0 ? '$success' : '$danger'}>
+      <Text fontSize={22} fontWeight="800" color={sure ? ink : '$color'}>
         {offerMoney(amount)}
       </Text>
       <Text fontSize={12} color="$muted">
@@ -39,10 +54,11 @@ function PayoutEnd({
 }
 
 /**
- * "Your payout — Only you can see this": the least the reader takes home when
- * the pod just goes ahead and the most when every seat sells, big and plain.
- * The server only ever returns the reader's own side. A loss reads in the
- * danger colour. mWeb twin: OfferPayoutView.
+ * "Your payout — Only you can see this": the Sure payout, what the reader
+ * takes home when the pod just goes ahead, and the Max payout when every seat
+ * sells, as two cards — one card when both are the same money. The server
+ * only ever returns the reader's own side. A loss reads in the danger colour.
+ * mWeb twin: OfferPayoutView.
  */
 export function OfferPayoutView({
   payout,
@@ -85,21 +101,27 @@ export function OfferPayoutView({
       <Text fontSize={12} color="$muted">
         {t('availability.agreement.payoutPrivate')}
       </Text>
-      <XStack gap={12} aria-label={range} testID={`${testID}-range`}>
-        <PayoutEnd
+      <XStack gap={8} aria-label={range} testID={`${testID}-range`}>
+        <PayoutCard
+          sure
+          testID={`${testID}-min`}
           label={t('availability.agreement.payoutMin')}
           amount={payout.min.amount}
           caption={t('availability.agreement.payoutMinAt', {
             vars: { count: payout.min.paid_guests },
           })}
         />
-        <PayoutEnd
-          label={t('availability.agreement.payoutMax')}
-          amount={payout.max.amount}
-          caption={t('availability.agreement.payoutMaxAt', {
-            vars: { count: payout.max.paid_guests },
-          })}
-        />
+        {payout.min.amount === payout.max.amount ? null : (
+          <PayoutCard
+            sure={false}
+            testID={`${testID}-max`}
+            label={t('availability.agreement.payoutMax')}
+            amount={payout.max.amount}
+            caption={t('availability.agreement.payoutMaxAt', {
+              vars: { count: payout.max.paid_guests },
+            })}
+          />
+        )}
       </XStack>
     </YStack>
   );

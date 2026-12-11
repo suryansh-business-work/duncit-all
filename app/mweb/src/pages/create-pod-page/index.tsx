@@ -29,6 +29,7 @@ import CommissionOfferBanner from '../../components/commission-offer/CommissionO
 import CreatePodNotHost from './CreatePodNotHost';
 import { usePickedVenue } from './usePickedVenue';
 import CreatePodHeader from './CreatePodHeader';
+import CreatePodStartGate from './start/CreatePodStartGate';
 import { createPodSeed } from './createPodSeed';
 import { useCreatePodPublish } from './useCreatePodPublish';
 import type { CreatePodHostCategory, CreatePodLocation } from './create-pod/create-pod.types';
@@ -99,6 +100,7 @@ export default function CreatePodPage() {
   const seed = createPodSeed(draft ?? hostAgain.prefill, fresh, picked.seed?.step);
   const copiedCityId = hostAgain.prefill && seed.values.location_id !== globalLocationId ? seed.values.location_id : '';
   const otherCity = locations.find((item: CreatePodLocation) => copiedCityId && item.id === copiedCityId);
+  const opensOnStart = isNew && !hostAgain.prefill && !prefill.values && !picked.seed;
 
   const saveDraft = async (id: string, payload: DraftPayload, saveOptions?: DraftSaveOptions) => {
     const res = await saveMut({
@@ -160,25 +162,29 @@ export default function CreatePodPage() {
         {hostAgain.prefill && (
           <HostAgainNotice prefill={hostAgain.prefill} otherCityName={otherCity ? clubCityName(otherCity) : null} />
         )}
-        <CreatePodStepper
-          initialValues={seed.values}
-          initialStep={seed.step}
-          initialDraftId={validId}
-          clubs={clubs}
-          locations={locations}
-          venues={venues}
-          products={products}
-          subCategories={subCategories}
-          categoryIcons={categoryIcons}
-          hostCategories={picked.hostCategories}
-          viewerUserId={viewerUserId}
-          pinnedVenueId={prefill.pinnedVenueId ?? picked.venueId}
-          pickedVenueId={picked.venueId}
-          onSaveDraft={saveDraft}
-          onModerate={moderate}
-          onPublish={publish}
-          onAutosave={setAutosave}
-        />
+        <CreatePodStartGate fresh={opensOnStart} hostCategories={picked.hostCategories}>
+          {(category) => (
+            <CreatePodStepper
+              initialValues={category ? { ...seed.values, host_category_key: category } : seed.values}
+              initialStep={seed.step}
+              initialDraftId={validId}
+              clubs={clubs}
+              locations={locations}
+              venues={venues}
+              products={products}
+              subCategories={subCategories}
+              categoryIcons={categoryIcons}
+              hostCategories={picked.hostCategories}
+              viewerUserId={viewerUserId}
+              pinnedVenueId={prefill.pinnedVenueId ?? picked.venueId}
+              pickedVenueId={picked.venueId}
+              onSaveDraft={saveDraft}
+              onModerate={moderate}
+              onPublish={publish}
+              onAutosave={setAutosave}
+            />
+          )}
+        </CreatePodStartGate>
       </>
     );
   } else {

@@ -143,7 +143,7 @@ describe('OfferMinPaidGuests', () => {
       pod_terms: { ticket_price: 500, min_paid_guests: 8 },
       offer: { model: 'PER_GUEST', rate: 300, pax: 20 },
     });
-    expect(screen.getByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
+    expect(screen.getByTestId('offer-payout-cards')).toHaveAttribute('aria-label', '₹916 min / ₹2,136 max');
     expect(screen.getByTestId('offer-payout-confirms')).toHaveTextContent('Pod goes ahead at 8 paid guests.');
   });
 

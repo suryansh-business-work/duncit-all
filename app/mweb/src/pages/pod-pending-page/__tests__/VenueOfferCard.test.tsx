@@ -162,7 +162,7 @@ describe('VenueOfferCard (pod pending)', () => {
     renderCard([offerMock(offer({ ...countered, status: 'ACCEPTED', awaiting: null, ticket_price: 500, min_paid_guests: 8, agreement }))]);
     const card = within(await screen.findByRole('region', { name: 'Terms agreed' }));
     expect(card.getByTestId('venue-agreement-state')).toHaveTextContent('Waiting for the booking cutoff');
-    expect(card.getByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
+    expect(card.getByTestId('offer-payout-cards')).toHaveAttribute('aria-label', '₹916 min / ₹2,136 max');
     expect(card.getByRole('link', { name: 'View contract (PDF)' })).toHaveAttribute('target', '_blank');
   });
 

@@ -7,21 +7,19 @@ import { Reveal } from '@/animations/Reveal';
 import { clubCityName, type DraftAutosaveHandle } from '@duncit/utils';
 
 import { CreatePodStepper } from '@/components/create-pod';
+import { CreatePodStartGate } from '@/components/create-pod/start/CreatePodStartGate';
 import { CommissionOfferBanner } from '@/components/commission-offer/CommissionOfferBanner';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DraftSaveIndicator } from '@/components/create-pod/DraftSaveIndicator';
 import { HostAgainNotice } from '@/components/create-pod/HostAgainNotice';
 import { useCreatePodDraftId } from '@/hooks/useCreatePodDraftId';
 import { useDraftLeaveGuard } from '@/hooks/useDraftLeaveGuard';
-import { PodVenueApproval } from '@/generated/graphql/graphql';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { StackScreen } from '@/components/StackScreen';
 import { useCreatePod } from '@/hooks/useCreatePod';
+import { useCreatePodLanding } from '@/hooks/useCreatePodLanding';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useHomeStore } from '@/stores/home.store';
 import type { RootStackParamList } from '@/navigation/types';
-import { challengeRequired } from '@/services/challenge-setup';
-import { fireAndForget } from '@/utils/fire-and-forget';
 
 /** Host-only Create Pod screen — reached from the Home "+" button, by resuming
  * a draft from Host Management, or by "Host again" on one of the host's pods.
@@ -54,6 +52,7 @@ export function CreatePodScreen() {
     initialStep,
     initialDraftId,
     hostAgain,
+    fresh,
     selectedLocationId,
     pinnedVenueId,
     pickedVenueId,
@@ -68,6 +67,7 @@ export function CreatePodScreen() {
     route.params?.hostAgainPodId,
     route.params?.pickVenueId,
   );
+  const publishAndLand = useCreatePodLanding(publish);
   const ready = !isLoading && !loadFailed;
   const copied = hostAgain === 'failed' ? null : hostAgain;
   // A copy keeps its own city; when that is not the header's, the notice names it.
@@ -129,54 +129,50 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {ready && isHost && hostAgain !== 'failed' ? (
-        <CreatePodStepper
-          header={
-            <Reveal>
-              <CommissionOfferBanner kind="HOST" inset />
-              {copied ? (
-                <YStack paddingHorizontal={16} paddingTop={12}>
-                  <HostAgainNotice
-                    sourceTitle={copied.source_title}
-                    notices={copied.notices}
-                    otherCityName={otherCity ? clubCityName(otherCity) : null}
-                  />
-                </YStack>
-              ) : null}
-            </Reveal>
-          }
-          initialValues={initialValues}
-          initialStep={initialStep}
-          initialDraftId={initialDraftId}
-          clubs={clubs}
-          locations={locations}
-          venues={venues}
-          products={products}
-          subCategories={subCategories}
-          categoryIcons={categoryIcons}
+        <CreatePodStartGate
+          fresh={fresh}
           hostCategories={hostCategories}
-          viewerUserId={viewerUserId}
-          pinnedVenueId={pinnedVenueId}
-          pickedVenueId={pickedVenueId}
-          finance={finance}
-          onSaveDraft={saveDraft}
-          onAutosave={setAutosave}
-          onModerate={moderate}
-          onPublish={async (id, input) => {
-            const created = await publish(id, input);
-            fireAndForget(useHomeStore.getState().fetch(true));
-            // Venue bookings are instant, so a new pod comes back APPROVED
-            // and lands where a live pod lands. PENDING is kept only for
-            // older pods still waiting on a venue (mWeb twin).
-            if (created.venue_approval_status === PodVenueApproval.Pending) {
-              navigation.replace('PodPending', { podId: created.id });
-            } else if (await challengeRequired(created.id)) {
-              // The pod's category requires a challenge: take the host to set it up.
-              navigation.replace('HostPodChallenges', { podId: created.id });
-            } else {
-              navigation.replace('HostManage');
-            }
-          }}
-        />
+          currencySymbol={finance.currency_symbol}
+        >
+          {(category) => (
+            <CreatePodStepper
+              header={
+                <Reveal>
+                  <CommissionOfferBanner kind="HOST" inset />
+                  {copied ? (
+                    <YStack paddingHorizontal={16} paddingTop={12}>
+                      <HostAgainNotice
+                        sourceTitle={copied.source_title}
+                        notices={copied.notices}
+                        otherCityName={otherCity ? clubCityName(otherCity) : null}
+                      />
+                    </YStack>
+                  ) : null}
+                </Reveal>
+              }
+              initialValues={
+                category ? { ...initialValues, host_category_key: category } : initialValues
+              }
+              initialStep={initialStep}
+              initialDraftId={initialDraftId}
+              clubs={clubs}
+              locations={locations}
+              venues={venues}
+              products={products}
+              subCategories={subCategories}
+              categoryIcons={categoryIcons}
+              hostCategories={hostCategories}
+              viewerUserId={viewerUserId}
+              pinnedVenueId={pinnedVenueId}
+              pickedVenueId={pickedVenueId}
+              finance={finance}
+              onSaveDraft={saveDraft}
+              onAutosave={setAutosave}
+              onModerate={moderate}
+              onPublish={publishAndLand}
+            />
+          )}
+        </CreatePodStartGate>
       ) : null}
       <ConfirmDialog
         open={leaveGuard.prompt}

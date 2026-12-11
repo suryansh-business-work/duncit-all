@@ -2560,6 +2560,18 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       summaryGuests: '{count} guests',
       summaryFree: 'Free',
       summaryEdit: 'Edit',
+      // The Start screen a new pod opens on: repeat a past pod, start from a
+      // category, or start from scratch.
+      start: {
+        title: 'How do you want to start?',
+        subtitle: 'Pick one. You can change anything later.',
+        repeatTitle: 'Repeat a pod you hosted',
+        repeatHint: 'Everything is copied from that pod. You pick a new date.',
+        categoriesTitle: 'Or start from a category',
+        scratch: 'Start from scratch',
+        recentFailed: 'Your past pods could not be loaded. You can still start a new pod.',
+        spots: { one: '1 spot', other: '{count} spots' },
+      },
       back: 'Back',
       next: 'Next',
       createPod: 'Create Pod',

@@ -51,7 +51,7 @@ describe("the host's accept, with the pod's own terms beside it", () => {
     fireEvent.click(screen.getByTestId('host-offer-accept'));
     expect(dialog().getByLabelText('Ticket price (₹)')).toHaveValue(500);
     expect(dialog().getByLabelText('Minimum paid guests')).toHaveValue(8);
-    expect(await dialog().findByTestId('offer-payout-headline', {}, SETTLED)).toHaveTextContent('₹916 min / ₹2,136 max');
+    expect(await dialog().findByTestId('offer-payout-cards', {}, SETTLED)).toHaveAttribute('aria-label', '₹916 min / ₹2,136 max');
     expect(dialog().getByTestId('offer-payout-confirms')).toHaveTextContent('Pod goes ahead at 8 paid guests.');
     expect(seen).toEqual([{ pod_id: 'pod-1' }]);
     await waitFor(() => expect(dialog().getByTestId('answer-offer-submit')).toBeEnabled(), SETTLED);
@@ -119,7 +119,7 @@ describe("the host's accept, with the pod's own terms beside it", () => {
     renderActions(paidCounter({ min_paid_guests: null }), [acceptQuote(seen)]);
     fireEvent.click(screen.getByTestId('host-offer-accept'));
     expect(dialog().getByLabelText('Minimum paid guests')).toHaveValue(null);
-    expect(await dialog().findByTestId('offer-payout-headline', {}, SETTLED)).toBeInTheDocument();
+    expect(await dialog().findByTestId('offer-payout-cards', {}, SETTLED)).toBeInTheDocument();
     expect(dialog().queryByTestId('offer-payout-confirms')).not.toBeInTheDocument();
     fireEvent.change(dialog().getByLabelText('Minimum paid guests'), { target: { value: '5' } });
     await waitFor(() => expect(seen).toContainEqual({ pod_id: 'pod-1', pod_terms: { min_paid_guests: 5 } }), SETTLED);
@@ -166,7 +166,7 @@ describe("the host's counter back, with the pod's own terms beside it", () => {
     expect(form.getByLabelText('Ticket price (₹)')).toHaveValue(500);
     expect(form.getByLabelText('Minimum paid guests')).toHaveValue(null);
     await waitFor(() => expect(seen).toContainEqual({ pod_id: 'pod-1', terms: { model: 'FLAT', rate: 7000 } }), SETTLED);
-    expect(await form.findByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
+    expect(await form.findByTestId('offer-payout-cards')).toHaveAttribute('aria-label', '₹916 min / ₹2,136 max');
     expect(form.queryByTestId('offer-payout-confirms')).not.toBeInTheDocument();
 
     fireEvent.change(form.getByLabelText('Minimum paid guests'), { target: { value: '6' } });
@@ -206,7 +206,7 @@ describe("the venue's counter", () => {
     );
     fireEvent.click(screen.getByTestId('offer-counter-slot-1'));
     expect(dialog().queryByLabelText('Ticket price (₹)')).not.toBeInTheDocument();
-    expect(await dialog().findByTestId('offer-payout-headline', {}, SETTLED)).toHaveTextContent(/^₹7,000$/);
+    expect(await dialog().findByTestId('offer-payout-min-amount', {}, SETTLED)).toHaveTextContent(/^₹7,000$/);
     expect(dialog().queryByTestId('offer-payout-confirms')).not.toBeInTheDocument();
   });
 });

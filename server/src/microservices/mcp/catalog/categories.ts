@@ -445,6 +445,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   techTypeDefs: 'tech',
   // Tech > Runtime Health: errors, crashes, failing pages and API calls, deploys (read-only).
   runtimeHealthTypeDefs: 'tech',
+  // Scheduled jobs: every timer job's last runs (read-only).
+  scheduledJobTypeDefs: 'tech',
   whisperTypeDefs: 'tech',
   simulatorTypeDefs: 'simulator',
   simulatorStudioTypeDefs: 'simulator',

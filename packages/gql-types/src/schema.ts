@@ -54189,6 +54189,8 @@ export type Query = {
   runtimeHealthOverview: RuntimeHealthOverview;
   /** The latest 20 errors one app logged on one page in the last hours (default 24). */
   runtimeHealthRouteErrors: Array<RuntimeHealthErrorSample>;
+  /** Every timer job and how its runs went, by component and operation. failing_only: only the jobs whose last run failed or that are overdue. */
+  scheduledJobs: Array<ScheduledJob>;
   /** Search existing CRM leads of every type by name, city and quality score, sorted by score. */
   searchCrmLeads: CrmLeadSearchPage;
   /** Club-centric discovery search grouped by upcoming-pod availability. */
@@ -60479,6 +60481,11 @@ export type QueryRuntimeHealthRouteErrorsArgs = {
 };
 
 
+export type QueryScheduledJobsArgs = {
+  failing_only?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type QuerySearchCrmLeadsArgs = {
   input: CrmLeadSearchInput;
 };
@@ -65061,6 +65068,49 @@ export type ScannedAttendee = {
   profile_photo: Scalars['String']['output'];
   user_id: Scalars['ID']['output'];
   whatsapp: Scalars['String']['output'];
+};
+
+/**
+ * A background job the server runs on a timer (coin expiry, WhatsApp sends,
+ * app store syncs and the rest), and how its runs went. Written by the
+ * scheduler leader after every run; a job that has not run for 30 days drops off.
+ */
+export type ScheduledJob = {
+  __typename?: 'ScheduledJob';
+  /** The part of Duncit it belongs to, as its logs name it, e.g. coin-expiry. */
+  component: Scalars['String']['output'];
+  /** Failed runs in a row up to the last one; 0 when the last run worked. */
+  consecutive_failures: Scalars['Int']['output'];
+  failures: Scalars['Int']['output'];
+  /** How often it runs, in milliseconds. */
+  interval_ms: Scalars['Float']['output'];
+  last_duration_ms: Scalars['Float']['output'];
+  /** Why the last failed run failed, masked like error. */
+  last_error?: Maybe<Scalars['String']['output']>;
+  /** When a run last failed; null if none has. */
+  last_failed_at?: Maybe<Scalars['String']['output']>;
+  last_finished_at: Scalars['String']['output'];
+  last_ok: Scalars['Boolean']['output'];
+  /** When a run last worked; null if none has. */
+  last_ok_at?: Maybe<Scalars['String']['output']>;
+  last_started_at: Scalars['String']['output'];
+  /** What it does there, e.g. sweep. */
+  operation: Scalars['String']['output'];
+  /** No run has finished in twice its interval: stopped, stuck, or slower than its interval. */
+  overdue: Scalars['Boolean']['output'];
+  /** Its last 20 runs, oldest first. */
+  recent: Array<ScheduledJobRunEntry>;
+  runs: Scalars['Int']['output'];
+};
+
+/** One run of a scheduled background job. */
+export type ScheduledJobRunEntry = {
+  __typename?: 'ScheduledJobRunEntry';
+  duration_ms: Scalars['Float']['output'];
+  /** Why it failed, with emails, phone numbers, card numbers and secrets masked. Null when it worked. */
+  error?: Maybe<Scalars['String']['output']>;
+  ok: Scalars['Boolean']['output'];
+  started_at: Scalars['String']['output'];
 };
 
 /** A club surfaced by search, with its next-7-day pods and the viewer's follow state. */

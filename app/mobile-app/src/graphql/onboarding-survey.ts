@@ -5,6 +5,7 @@ import type {
   EarnCardImages,
   SocialHandles,
 } from '@duncit/onboarding';
+import type { BrandSocialLink } from '@duncit/utils';
 
 /**
  * Venue/Host onboarding survey shown before "Be a host" / "Register a venue".
@@ -93,6 +94,9 @@ export interface OnboardingIntro {
 }
 export interface OnboardingIntroResult {
   onboardingIntro: OnboardingIntro;
+  /** Duncit's own profiles (Marketing › Social Accounts › Profile Links), read
+   * with the intro so the survey stays one request. */
+  brandSocialLinks?: Partial<BrandSocialLink>[] | null;
 }
 
 export const CategoriesDocument = parse(`
@@ -187,6 +191,11 @@ export const OnboardingIntroDocument = parse(`
         facebook_url
         website_url
       }
+    }
+    brandSocialLinks {
+      platform
+      url
+      tooltip
     }
   }
 `);

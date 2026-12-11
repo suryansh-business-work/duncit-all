@@ -10,6 +10,7 @@ import {
   SUBMIT_SURVEY_RESPONSE,
   type ActiveSurvey,
   type OnboardingIntro,
+  type OnboardingIntroResult,
   type SurveyKind,
 } from './queries';
 import { gateHeading, introFieldFor, taxonomyOf, type Step } from './gateSteps';
@@ -42,7 +43,7 @@ export default function SurveyGatePage() {
   // journey does not exist, so the gate treats ECOMM as an unknown kind rather
   // than booking an onboarding meeting for a feature nobody can reach.
   const { pending: productsPending, visible: productsVisible } = useProductVisibility();
-  const { data: introData, loading: introPending } = useQuery<{ onboardingIntro: OnboardingIntro }>(
+  const { data: introData, loading: introPending } = useQuery<OnboardingIntroResult>(
     ONBOARDING_INTRO,
   );
   const knownKind = kind === 'VENUE' || kind === 'HOST' || kind === 'ECOMM' || kind === 'CLUB_ADMIN';
@@ -190,7 +191,7 @@ export default function SurveyGatePage() {
         </>
       )}
       {step === 'thanks' && <GateThanks slotLabel={slotLabel} />}
-      {step !== 'thanks' && <SocialHandlesSection handles={introData?.onboardingIntro.social_handles} />}
+      {step !== 'thanks' && <SocialHandlesSection handles={introData?.onboardingIntro.social_handles} brandLinks={introData?.brandSocialLinks} />}
     </Box>
   );
 }

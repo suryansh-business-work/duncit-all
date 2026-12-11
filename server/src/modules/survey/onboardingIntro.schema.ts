@@ -1,7 +1,11 @@
 import gql from 'graphql-tag';
 
 export const onboardingIntroTypeDefs = gql`
-  "Duncit's social links, shown with their icons on the onboarding survey pages — a blank link is hidden."
+  """
+  Duncit's social links, shown with their icons on the onboarding survey pages — a blank link is hidden.
+  X, Instagram, YouTube and Facebook come from Marketing › Social Accounts › Profile Links (blank when
+  switched off there); newer clients read brandSocialLinks, which also has Threads, Snapchat and the rest.
+  """
   type OnboardingSocialHandles {
     x_url: String!
     instagram_url: String!
@@ -31,10 +35,10 @@ export const onboardingIntroTypeDefs = gql`
 
   "Each link must be a full https:// address, or empty to hide it."
   input OnboardingSocialHandlesInput {
-    x_url: String
-    instagram_url: String
-    youtube_url: String
-    facebook_url: String
+    x_url: String @deprecated(reason: "Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown.")
+    instagram_url: String @deprecated(reason: "Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown.")
+    youtube_url: String @deprecated(reason: "Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown.")
+    facebook_url: String @deprecated(reason: "Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown.")
     website_url: String
   }
 

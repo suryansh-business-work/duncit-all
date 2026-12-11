@@ -13,10 +13,11 @@ describe('cmsBlockProps', () => {
     });
   });
 
-  it('leaves out the translator, graphqlUrl, functions and Astro scope props', () => {
+  it('leaves out the translator, graphqlUrl, server-read links, functions and Astro scope props', () => {
     const props = {
       t: () => 'x',
       graphqlUrl: 'https://api.test',
+      links: [{ platform: 'INSTAGRAM', url: 'https://www.instagram.com/duncit_app/', tooltip: '' }],
       onClick: () => undefined,
       'data-astro-cid-abc': '',
       label: 'kept',

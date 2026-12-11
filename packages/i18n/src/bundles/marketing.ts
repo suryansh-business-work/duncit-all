@@ -822,6 +822,7 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       tabTasks: 'Tasks',
       tabIntelligence: 'Social Intelligence',
       tabSettings: 'Settings',
+      tabProfileLinks: 'Profile Links',
       tabAutoReplies: 'Auto-replies',
       tabWebhooks: 'Webhooks',
       messagingMissing: 'Reconnect to enable messaging (needs {permission}).',
@@ -2277,6 +2278,29 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       wordLength: 'Each one needs {min} to {max} characters.',
       saveSettings: 'Save settings',
       settingsSaved: 'Social Intelligence settings saved.',
+    },
+    // Marketing → Social Accounts → Profile Links: Duncit's own profile on each
+    // network — the one place it is set; every website, app and portal shows it.
+    profileLinks: {
+      intro: 'Duncit’s own profile on each network. Switch a network on and its icon shows on every Duncit website, in the apps and in the portals, within a minute.',
+      readOnly: 'Only a Super Admin or a Marketing Manager can change these links.',
+      previewTitle: 'What visitors see',
+      previewHint: 'Point at an icon to see its hover text.',
+      previewEmpty: 'Every network is switched off, so no icons show anywhere.',
+      show: 'Show {name}',
+      showHint: 'Shows the {name} icon on the websites, the apps and the portals.',
+      url: '{name} link',
+      urlHint: 'Duncit’s profile, as a full link on {sites}.',
+      tooltip: 'Hover text',
+      tooltipHint: 'Shown when someone points at the icon, up to {max} characters. Leave it empty for “{fallback}”.',
+      urlRequired: 'Add the {name} link before switching it on.',
+      notHttps: 'Use the full link, starting with https://',
+      wrongSite: 'This must be a {name} link, on {sites}.',
+      urlTooLong: 'Keep the link within {max} characters.',
+      tooltipTooLong: 'Keep the hover text within {max} characters.',
+      lastSaved: 'Last saved {when}',
+      save: 'Save links',
+      saved: 'Profile links saved. Every website, app and portal shows them within a minute.',
     },
     // Marketing → Social → Settings: the social module's own settings, each with
     // what it does. Meta's rules (24 h window, 7-day human agent, no cold DMs) are not settings.

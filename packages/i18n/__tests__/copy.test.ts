@@ -10,6 +10,8 @@ import { mailCategoryCopy } from '../src/mail-preference';
 import { policyAcceptanceMethodLabel } from '../src/policy-acceptance';
 import { whatsappCategoryCopy } from '../src/whatsapp';
 import { colorModeName, colorThemeName } from '../src/appearance';
+import { brandSocialLinkLabel, brandSocialName, brandSocialTitle, brandSocialTooltip } from '../src/brand-social';
+import { createTranslator } from '../src/translator';
 import { allFallbackEntries } from '../src/bundles';
 
 /** Answers `t:<key>`, so a test can tell a resolved label from a hard-coded one. */
@@ -221,5 +223,43 @@ describe('colorThemeName / colorModeName', () => {
   it('shows an unknown theme or mode as given rather than a raw key', () => {
     expect(colorThemeName(t, 'rose')).toBe('rose');
     expect(colorModeName(t, 'sepia')).toBe('sepia');
+  });
+});
+
+describe('brandSocialName / brandSocialTooltip / brandSocialLinkLabel', () => {
+  const PLATFORMS = ['FACEBOOK', 'INSTAGRAM', 'YOUTUBE', 'THREADS', 'X', 'SNAPCHAT', 'LINKEDIN', 'WHATSAPP', 'TELEGRAM', 'PINTEREST'];
+  const english = createTranslator({ locale: 'en', fallback: shipped }).t;
+
+  it('names every platform through its own literal key, backed by shipped English', () => {
+    for (const platform of PLATFORMS) {
+      const key = `ui.brandSocial.platforms.${platform.toLowerCase()}`;
+      expect(brandSocialName(t, platform)).toBe(`t:${key}`);
+      expect(shipped[key], platform).toBeTruthy();
+    }
+    expect(brandSocialName(english, 'YOUTUBE')).toBe('YouTube');
+    expect(brandSocialName(english, 'X')).toBe('X');
+  });
+
+  it('shows an unknown platform as its id rather than a raw key', () => {
+    expect(brandSocialName(t, 'MASTODON')).toBe('MASTODON');
+  });
+
+  it("keeps Marketing's own hover text, trimmed", () => {
+    expect(brandSocialTooltip(english, 'INSTAGRAM', '  Reels every Friday ')).toBe('Reels every Friday');
+  });
+
+  it('falls back to "Follow Duncit on <name>" when Marketing left it blank', () => {
+    expect(brandSocialTooltip(english, 'THREADS', '')).toBe('Follow Duncit on Threads');
+    expect(brandSocialTooltip(english, 'SNAPCHAT', '   ')).toBe('Follow Duncit on Snapchat');
+    expect(brandSocialTooltip(english, 'LINKEDIN', null)).toBe('Follow Duncit on LinkedIn');
+    expect(brandSocialTooltip(english, 'PINTEREST')).toBe('Follow Duncit on Pinterest');
+  });
+
+  it('names the link and says it leaves the page', () => {
+    expect(brandSocialLinkLabel(english, 'FACEBOOK')).toBe('Facebook (opens in a new tab)');
+  });
+
+  it('titles the row', () => {
+    expect(brandSocialTitle(english)).toBe('Follow Duncit');
   });
 });

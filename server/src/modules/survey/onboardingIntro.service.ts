@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import { validate } from '@utils/validate';
+import { publicBrandSocialLinks, type BrandSocialPublicLink } from '@modules/crm/marketing/social/social.profileLinks';
 import { OnboardingIntroModel } from './onboardingIntro.model';
 import {
   earnCardImagesSchema,
@@ -52,13 +53,21 @@ export interface UpdateOnboardingIntroInput {
 type StoredSocialHandles = Partial<Record<SocialKey, string | null>> | null;
 type StoredEarnCardImages = Partial<Record<EarnCardKey, string | null>> | null;
 
-const socialHandlesPub = (stored?: StoredSocialHandles): OnboardingSocialHandlesPub => ({
-  x_url: stored?.x_url ?? '',
-  instagram_url: stored?.instagram_url ?? '',
-  youtube_url: stored?.youtube_url ?? '',
-  facebook_url: stored?.facebook_url ?? '',
-  website_url: stored?.website_url ?? '',
-});
+/**
+ * The four networks come from Marketing › Social Accounts › Profile Links,
+ * which owns Duncit's profiles everywhere (an older app still reads them here);
+ * only the website link is Onboarding Intro's own.
+ */
+const socialHandlesPub = (stored: StoredSocialHandles | undefined, brand: readonly BrandSocialPublicLink[]): OnboardingSocialHandlesPub => {
+  const linkOf = (platform: BrandSocialPublicLink['platform']) => brand.find((link) => link.platform === platform)?.url ?? '';
+  return {
+    x_url: linkOf('X'),
+    instagram_url: linkOf('INSTAGRAM'),
+    youtube_url: linkOf('YOUTUBE'),
+    facebook_url: linkOf('FACEBOOK'),
+    website_url: stored?.website_url ?? '',
+  };
+};
 
 /** Each card's own image, or Duncit's default when none is set. */
 const earnCardImagesPub = (stored?: StoredEarnCardImages): EarnCardImagesPub => {
@@ -70,19 +79,21 @@ const earnCardImagesPub = (stored?: StoredEarnCardImages): EarnCardImagesPub => 
   return pub;
 };
 
-const toPub = (doc: {
+interface StoredIntro {
   host_intro_html?: string | null;
   venue_intro_html?: string | null;
   ecomm_intro_html?: string | null;
   club_admin_intro_html?: string | null;
   social_handles?: StoredSocialHandles;
   earn_card_images?: StoredEarnCardImages;
-}): OnboardingIntroPub => ({
+}
+
+const toPub = (doc: StoredIntro, brand: readonly BrandSocialPublicLink[]): OnboardingIntroPub => ({
   host_intro_html: doc.host_intro_html ?? '',
   venue_intro_html: doc.venue_intro_html ?? '',
   ecomm_intro_html: doc.ecomm_intro_html ?? '',
   club_admin_intro_html: doc.club_admin_intro_html ?? '',
-  social_handles: socialHandlesPub(doc.social_handles),
+  social_handles: socialHandlesPub(doc.social_handles, brand),
   earn_card_images: earnCardImagesPub(doc.earn_card_images),
 });
 
@@ -109,7 +120,7 @@ export const onboardingIntroService = {
   async get(): Promise<OnboardingIntroPub> {
     let doc = await OnboardingIntroModel.findOne({ singleton_key: SINGLETON_KEY });
     if (!doc) doc = await OnboardingIntroModel.create({ singleton_key: SINGLETON_KEY });
-    return toPub(doc);
+    return toPub(doc, await publicBrandSocialLinks());
   },
 
   async update(input: UpdateOnboardingIntroInput): Promise<OnboardingIntroPub> {
@@ -126,6 +137,6 @@ export const onboardingIntroService = {
       { $set: update },
       { new: true, upsert: true },
     );
-    return toPub(doc);
+    return toPub(doc, await publicBrandSocialLinks());
   },
 };

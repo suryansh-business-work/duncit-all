@@ -1100,6 +1100,14 @@ refuses opens one dialog: what was used, when it starts again, **Request more us
 raises it with `raiseAiLimit(aiLimitFromCode(code))` from `@duncit/utils`. Every request also carries the
 console's key and surface (`APP_HEADER`, `SURFACE_HEADER`), which is how usage is counted per portal.
 
+## Follow Duncit on the profile page
+
+The Profile tab of the shared `ProfilePage` (every portal, the Partners app included) ends with a
+"Follow Duncit" card: `FollowDuncitSection` reads the public `brandSocialLinks` query and draws
+`BrandSocialLinks` from `@duncit/ui`. The links are set in Marketing → Social Accounts → Profile Links.
+It draws nothing while loading, when every network is off, or when the query fails (logged through the
+portal logger). mWeb's account page and the apps' Account / More screens show the same links.
+
 ## Coverage gate
 
 100% statements / functions / lines, with `branches: -3`. That negative threshold caps the number of

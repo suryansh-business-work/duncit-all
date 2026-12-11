@@ -19,6 +19,8 @@ export { InfoRow } from './InfoRow';
 export { PlatformIcons, USER_PLATFORMS, orderedPlatforms, platformLabel, usePlatformText } from './platform-icons';
 export type { PlatformIconsProps, PlatformText, UserPlatformKey } from './platform-icons';
 export { IntegrationLogo } from './IntegrationLogo';
+export { BrandSocialLinks, BRAND_SOCIAL_ICONS } from './brand-social';
+export type { BrandSocialLinksProps } from './brand-social';
 export type { IntegrationLogoProps, IntegrationVendor } from './IntegrationLogo';
 export type { InfoRowProps, InfoRowVariant } from './InfoRow';
 export { ImagePreview } from './ImagePreview';

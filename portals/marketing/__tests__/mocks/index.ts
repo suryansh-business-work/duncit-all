@@ -30,3 +30,4 @@ export * from './chats.mock';
 export * from './analytics.mock';
 export * from './podPromo.mock';
 export * from './auto-reply.mock';
+export * from './profile-links.mock';

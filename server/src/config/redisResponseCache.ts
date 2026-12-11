@@ -58,6 +58,9 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   'publicClientConfig',
   // Every product domain: the same for everybody, read on every portal boot.
   'publicDomains',
+  // Duncit's own social profiles (Marketing › Profile Links). No arguments, no
+  // ctx: the same switched-on list for every website, app and portal.
+  'brandSocialLinks',
   'publicFeatureFlags',
   'publicLocales',
   'publicTranslations',

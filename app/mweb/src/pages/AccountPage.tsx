@@ -19,6 +19,7 @@ import { toDobInput } from './account-page/account-edit';
 import PrivacyToggleCard from './account-page/PrivacyToggleCard';
 import AttendeeNameCard from './account-page/AttendeeNameCard';
 import SecuritySection from './account-page/SecuritySection';
+import BrandSocialSection from './account-page/BrandSocialSection';
 import ConnectedAccountsSection from './account-page/ConnectedAccountsSection';
 import LanguageSection from './account-page/LanguageSection';
 import CommPreferenceEntryCard from './account-page/comm-preference';
@@ -94,6 +95,7 @@ export default function AccountPage() {
       <PrivacyDataEntryCard />
       <ConnectedAccountsSection />
       <SecuritySection />
+      <BrandSocialSection />
       <EditAccountDialog
         open={editOpen}
         onClose={() => setEditOpen(false)}

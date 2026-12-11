@@ -21,7 +21,11 @@ export default defineDemos('brand', [
           renders: 'The email capture block — captcha-gated, because it is a public mutation.',
         },
         { name: 'PolicyStrip.astro', renders: 'The legal links row above the copyright line.' },
-        { name: 'SocialLinks.astro', renders: 'The social icon row, from admin-configured URLs.' },
+        {
+          name: 'SocialLinks.astro + brand-social-build',
+          renders:
+            'The "Follow Duncit" row and the Organization sameAs: Marketing → Social Accounts → Profile Links, baked in at build (brandSocialLinksPlugin), refreshed in the browser, hidden when none are switched on; offline builds use the one documented fallback.',
+        },
         {
           name: 'AppDownload.astro',
           renders: 'The store badges, pointed at the live listings (blank = "Coming soon"), plus an optional webUrl door to the mWeb app.',

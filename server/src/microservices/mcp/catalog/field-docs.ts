@@ -15,6 +15,7 @@ import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
 import { SIGNOZ_DOCS } from './docs/signoz.docs';
 import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
+import { SOCIAL_PROFILE_LINKS_DOCS } from './docs/social-profile-links.docs';
 import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
 import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
 import { SOCIAL_COMMENT_DOCS } from './docs/social-comments.docs';
@@ -82,6 +83,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...OPENAI_MODEL_DOCS,
     ...SIGNOZ_DOCS,
     ...SOCIAL_CALENDAR_DOCS,
+    ...SOCIAL_PROFILE_LINKS_DOCS,
     ...SOCIAL_CHAT_DOCS,
     ...SOCIAL_FOLLOWER_DOCS,
     ...SOCIAL_COMMENT_DOCS,

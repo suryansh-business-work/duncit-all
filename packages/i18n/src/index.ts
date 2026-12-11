@@ -174,6 +174,13 @@ export {
 } from './mail-preference';
 export { colorModeName, colorThemeName, type AppearanceTranslate } from './appearance';
 export {
+  brandSocialLinkLabel,
+  brandSocialName,
+  brandSocialTitle,
+  brandSocialTooltip,
+  type BrandSocialTranslate,
+} from './brand-social';
+export {
   policyAcceptanceMethodLabel,
   type PolicyMethodTranslate,
 } from './policy-acceptance';

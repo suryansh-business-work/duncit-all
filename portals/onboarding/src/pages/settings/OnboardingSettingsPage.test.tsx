@@ -39,13 +39,7 @@ const saved: OnboardingIntroSettingsValues = {
   venue_intro_html: '',
   ecomm_intro_html: '',
   club_admin_intro_html: '<p>Run a club</p>',
-  social_handles: {
-    x_url: 'https://x.com/duncit',
-    instagram_url: 'https://instagram.com/duncit',
-    youtube_url: '',
-    facebook_url: '',
-    website_url: 'https://duncit.com',
-  },
+  social_handles: { website_url: 'https://duncit.com' },
 };
 const edited: OnboardingIntroSettingsValues = { ...saved, venue_intro_html: '<p>List your venue</p>' };
 
@@ -103,7 +97,7 @@ describe('OnboardingSettingsPage', () => {
     expect(screen.getByRole('status')).toBeInTheDocument();
     expect(await screen.findByLabelText('Host intro')).toHaveValue('<p>Host with Duncit</p>');
     expect(screen.getByLabelText('Club Admin intro')).toHaveValue('<p>Run a club</p>');
-    expect(screen.getByRole('textbox', { name: 'X' })).toHaveValue('https://x.com/duncit');
+    expect(screen.getByRole('textbox', { name: 'Duncit Website' })).toHaveValue('https://duncit.com');
     expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
 
     await editVenueIntro();
@@ -169,14 +163,23 @@ describe('OnboardingSettingsPage', () => {
     await waitFor(() => expect(dialogsMock.notifySuccess).toHaveBeenCalledWith('Onboarding intro saved.'));
   });
 
-  it('refuses a social link that is not an http(s) address, naming the problem, and sends nothing', async () => {
+  it('sets only the website here and says where the network profiles are kept now', async () => {
+    renderPage([introMock()]);
+
+    expect(await screen.findByRole('textbox', { name: 'Duncit Website' })).toHaveValue('https://duncit.com');
+    expect(screen.getByTestId('social-profiles-moved')).toHaveTextContent('Marketing › Social Accounts › Profile Links');
+    expect(screen.queryByRole('textbox', { name: 'X' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Instagram' })).not.toBeInTheDocument();
+  });
+
+  it('refuses a website link that is not an http(s) address, naming the problem, and sends nothing', async () => {
     renderPage([introMock(), updateMock()]);
 
-    fireEvent.change(await screen.findByRole('textbox', { name: 'X' }), { target: { value: 'ftp://files.example/duncit' } });
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Duncit Website' }), { target: { value: 'ftp://files.example/duncit' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByText('Enter a full link starting with https://')).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'X' })).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('textbox', { name: 'Duncit Website' })).toHaveAttribute('aria-invalid', 'true');
     expect(dialogsMock.notifySuccess).not.toHaveBeenCalled();
   });
 });

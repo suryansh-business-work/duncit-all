@@ -125,6 +125,46 @@ describe('useOnboardingFlow stepBack', () => {
   });
 });
 
+describe('useOnboardingFlow intro', () => {
+  it('keeps the intro, the handles and the Marketing profiles from the one intro request', async () => {
+    const handles = {
+      x_url: '',
+      instagram_url: '',
+      youtube_url: '',
+      facebook_url: '',
+      website_url: 'https://duncit.com',
+    };
+    mockRequest.mockImplementation((doc: never) =>
+      opName(doc) === 'OnboardingIntro'
+        ? Promise.resolve({
+            onboardingIntro: {
+              host_intro_html: '<p>Host with us</p>',
+              venue_intro_html: '',
+              ecomm_intro_html: '',
+              club_admin_intro_html: '',
+              social_handles: handles,
+            },
+            brandSocialLinks: [
+              { platform: 'X', url: 'https://x.com/duncit', tooltip: '' },
+              { platform: 'GEOCITIES', url: 'https://geocities.com/duncit', tooltip: '' },
+              { platform: 'FACEBOOK', url: 'https://facebook.com/duncit', tooltip: 'Say hi' },
+            ],
+          })
+        : Promise.resolve({}),
+    );
+    const { result } = renderHook(() => useOnboardingFlow('HOST'));
+    expect(result.current.brandLinks).toEqual([]);
+    await waitFor(() => expect(result.current.introLoading).toBe(false));
+    expect(result.current.introHtml).toBe('<p>Host with us</p>');
+    expect(result.current.phase).toBe('intro');
+    expect(result.current.socialHandles).toEqual(handles);
+    expect(result.current.brandLinks).toEqual([
+      { platform: 'FACEBOOK', url: 'https://facebook.com/duncit', tooltip: 'Say hi' },
+      { platform: 'X', url: 'https://x.com/duncit', tooltip: '' },
+    ]);
+  });
+});
+
 describe('useOnboardingFlow', () => {
   it('prefills name, phone and extension from the signed-in profile', async () => {
     route({ meeting: null, survey: null });

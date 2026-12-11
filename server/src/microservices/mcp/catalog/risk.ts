@@ -105,6 +105,8 @@ const CONFIRM_FIELDS = new Set([
   'compareClickstreamSession',
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
+  // Duncit's own social profiles: a save changes every website, app and portal at once.
+  'saveBrandSocialLinks',
   // Which outside vendor receives people's PAN and Aadhaar numbers (and bills per check), and the daily caps.
   'updateVerificationSettings',
   // What every recording is read with, where recordings may be sent, and how long words are kept.

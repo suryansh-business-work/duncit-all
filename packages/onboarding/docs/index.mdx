@@ -117,11 +117,17 @@ re-applies after being turned down.
 
 ## Social media handles
 
-Onboarding Portal > Onboarding Intro holds Duncit's own links beside the intro
-copy: X, Instagram, YouTube, Facebook and the Duncit website. The survey pages
-behind each "Tell me more" (mWeb `SurveyGatePage`, native `OnboardingSurvey`)
-show the filled ones with their icons. `socialHandleLinks` decides which, and in
-what order; each surface maps `key` to its own icon, as with `iconKey` above.
+Duncit's network profiles are set in **Marketing > Social Accounts > Profile Links**
+(see `brand-social-links` in `@duncit/utils`); Onboarding Portal > Onboarding Intro
+now sets only the Duncit website. The survey pages behind each "Tell me more"
+(mWeb `SurveyGatePage`, native `OnboardingSurvey`) read `brandSocialLinks` with the
+intro and show those profiles, then the website.
+
+`OnboardingSocialHandles` keeps its X, Instagram, YouTube and Facebook fields for
+apps already installed: the server fills them from Profile Links, and the same
+input fields are deprecated (a value sent there is stored but no longer shown).
+`socialHandleLinks` still decides which handles are filled, and in what order;
+the current surfaces only draw its `website_url`.
 
 ```js
 socialHandleLinks({

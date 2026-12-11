@@ -383,6 +383,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   shortLinkTypeDefs: 'marketing',
   socialTypeDefs: 'marketing',
   socialPublishTypeDefs: 'marketing',
+  // Social Accounts › Profile Links: Duncit's own profile on each network, shown on every website and app.
+  socialProfileLinksTypeDefs: 'marketing',
   // Social Calendar: what the networks say of a post once it is out.
   socialPostInsightsTypeDefs: 'marketing',
   // Social › Inbox: triage, assign and answer comments where the network allows.

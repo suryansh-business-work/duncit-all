@@ -27,6 +27,13 @@ jest.mock('@/components/account/ConnectedAccountsSection', () => {
   const { View } = require('react-native');
   return { ConnectedAccountsSection: () => <View testID="connected-accounts" /> };
 });
+// Duncit's profiles come from their own public query; the row itself is covered in BrandSocialRow.test.
+jest.mock('@/hooks/useBrandSocialLinks', () => ({
+  useBrandSocialLinks: () => ({
+    links: [{ platform: 'INSTAGRAM', url: 'https://instagram.com/duncit', tooltip: '' }],
+    loading: false,
+  }),
+}));
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ canGoBack: () => true, navigate: mockNavigate, goBack: jest.fn() }),
@@ -123,6 +130,12 @@ describe('AccountScreen', () => {
     await waitFor(() => expect(screen.getByTestId('account-edit-submit')).toBeOnTheScreen());
     fireEvent.press(screen.getByTestId('edit-account-close'));
     await waitFor(() => expect(screen.queryByTestId('account-edit-submit')).toBeNull());
+  });
+
+  it('ends Profile Settings on the Follow Duncit row', () => {
+    renderWithProviders(<AccountScreen />);
+    expect(screen.getByTestId('account-brand-social')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Instagram (opens in a new tab)')).toBeOnTheScreen();
   });
 
   it('hides the health card when there is no score', () => {

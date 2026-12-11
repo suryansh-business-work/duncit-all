@@ -24,7 +24,7 @@ import { isSiteDevelopment, siteGraphqlUrl } from './site-domains';
 /** The compile-time constant the sites read; declared in each site's env.d.ts. */
 export const PRODUCT_DOMAINS_DEFINE = '__DUNCIT_PRODUCT_DOMAINS__';
 
-type BuildEnv = Readonly<Record<string, string | undefined>>;
+export type BuildEnv = Readonly<Record<string, string | undefined>>;
 
 function readEnvFile(path: string): BuildEnv {
   return existsSync(path) ? parseEnv(readFileSync(path, 'utf8')) : {};
@@ -55,29 +55,53 @@ interface ProductDomainsPluginOptions {
   processEnv?: BuildEnv;
 }
 
+interface BuildDataPluginOptions<T> {
+  /** The Vite plugin's name. */
+  name: string;
+  /** The compile-time constant the answer is written to. */
+  define: string;
+  /** Ask the server; null when it could not be reached. Must never throw. */
+  fetchData: (graphqlUrl: string) => Promise<T | null>;
+  /** The constant's JavaScript source for the answer (null included). */
+  serialize: (data: T | null) => string;
+  processEnv?: BuildEnv;
+}
+
 /**
- * The Vite plugin. Astro starts several Vite instances per build (server
- * render, browser bundle), so each endpoint is asked once and the answer is
- * shared between them.
+ * A Vite plugin that asks the site's GraphQL endpoint once while the site is
+ * built and hands the answer to every module as a compile-time constant.
+ * Astro starts several Vite instances per build (server render, browser
+ * bundle), so each endpoint is asked once and the answer is shared between
+ * them. The product domains and Duncit's social profiles both ride on it.
  */
-export function productDomainsPlugin(options: ProductDomainsPluginOptions = {}) {
-  const fetchDomains = options.fetchDomains ?? fetchProductDomains;
-  const answers = new Map<string, Promise<ProductDomains | null>>();
+export function buildDataPlugin<T>(options: BuildDataPluginOptions<T>) {
+  const answers = new Map<string, Promise<T | null>>();
   const answerFor = (graphqlUrl: string) => {
     const known = answers.get(graphqlUrl);
     if (known) return known;
-    const answer = fetchDomains(graphqlUrl);
+    const answer = options.fetchData(graphqlUrl);
     answers.set(graphqlUrl, answer);
     return answer;
   };
   return {
-    name: 'duncit-product-domains',
+    name: options.name,
     async config(userConfig: ViteUserConfig, { mode, command }: ViteConfigEnv) {
       const envDir = typeof userConfig.envDir === 'string' ? userConfig.envDir : (userConfig.root ?? process.cwd());
       const env = buildEnv(envDir, mode, options.processEnv);
       const graphqlUrl = siteGraphqlUrl(env, isSiteDevelopment(env, command === 'serve'));
-      const domains = await answerFor(graphqlUrl);
-      return { define: { [PRODUCT_DOMAINS_DEFINE]: JSON.stringify(domains ?? {}) } };
+      const data = await answerFor(graphqlUrl);
+      return { define: { [options.define]: options.serialize(data) } };
     },
   };
+}
+
+/** The product domains, as `__DUNCIT_PRODUCT_DOMAINS__` (`{}` when the server did not answer). */
+export function productDomainsPlugin(options: ProductDomainsPluginOptions = {}) {
+  return buildDataPlugin<ProductDomains>({
+    name: 'duncit-product-domains',
+    define: PRODUCT_DOMAINS_DEFINE,
+    fetchData: options.fetchDomains ?? fetchProductDomains,
+    serialize: (domains) => JSON.stringify(domains ?? {}),
+    processEnv: options.processEnv,
+  });
 }

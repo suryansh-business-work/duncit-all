@@ -1,6 +1,7 @@
 import { gql } from '@apollo/client';
 import type { SocialHandles } from '@duncit/onboarding';
 import type { SurveyKind } from '@duncit/earn';
+import type { BrandSocialLink } from '@duncit/utils';
 
 // The category picker's and survey lookup's documents and types moved to
 // @duncit/earn with the components that send them (the host-apply flow shares
@@ -20,7 +21,15 @@ export interface OnboardingIntro {
   venue_intro_html: string;
   ecomm_intro_html: string;
   club_admin_intro_html: string;
-  social_handles: SocialHandles;
+  /** Only the website is asked for: the network profiles come from `brandSocialLinks`. */
+  social_handles: Pick<SocialHandles, 'website_url'>;
+}
+
+export interface OnboardingIntroResult {
+  onboardingIntro: OnboardingIntro;
+  /** Duncit's own profiles (Marketing › Social Accounts › Profile Links), read
+   * with the intro so the survey stays one request. */
+  brandSocialLinks?: Partial<BrandSocialLink>[] | null;
 }
 
 export const ONBOARDING_INTRO = gql`
@@ -31,12 +40,13 @@ export const ONBOARDING_INTRO = gql`
       ecomm_intro_html
       club_admin_intro_html
       social_handles {
-        x_url
-        instagram_url
-        youtube_url
-        facebook_url
         website_url
       }
+    }
+    brandSocialLinks {
+      platform
+      url
+      tooltip
     }
   }
 `;

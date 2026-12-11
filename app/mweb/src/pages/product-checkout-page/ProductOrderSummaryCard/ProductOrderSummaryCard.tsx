@@ -56,14 +56,19 @@ export default function ProductOrderSummaryCard({ lines, breakup, subtotal, quot
             {t('mweb.checkout.deliveryEstimatedNote')}
           </Typography>
         )}
-        <Typography variant="caption" sx={{ color: 'text.secondary', pt: 0.5 }}>
-          {t('mweb.checkout.inclusiveOf')}
-        </Typography>
-        <Row
-          testId="product-order-summary-card-gst"
-          label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })}
-          value={fmt(breakup.gst)}
-        />
+        {/* No GST is charged while Duncit is not GST-registered: no tax line then. */}
+        {breakup.gstPct > 0 && (
+          <>
+            <Typography variant="caption" sx={{ color: 'text.secondary', pt: 0.5 }}>
+              {t('mweb.checkout.inclusiveOf')}
+            </Typography>
+            <Row
+              testId="product-order-summary-card-gst"
+              label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })}
+              value={fmt(breakup.gst)}
+            />
+          </>
+        )}
         {roundOff > 0 && (
           <Row testId="product-order-summary-card-round-off" label={t('mweb.checkout.roundOff')} value={`+ ${fmt(roundOff)}`} />
         )}

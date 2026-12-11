@@ -63,6 +63,7 @@ export function CheckoutPayForm({ s, actions, breakup }: Readonly<CheckoutPayFor
         loading={s.submitting}
         errorMessage={s.error}
         dummyMode={s.dummyMode}
+        gstCharged={breakup.gstPct > 0}
         // The number goes ON the button. On a multi-seat booking the summary
         // has usually scrolled away by the time the buyer reaches it, and the
         // last thing they read before paying should be what they will pay.

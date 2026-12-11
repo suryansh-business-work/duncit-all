@@ -43,6 +43,8 @@ export interface CheckoutFormProps {
   payLabel?: string;
   /** Show required markers on the invoice-address fields. */
   addressRequired?: boolean;
+  /** Whether the bill carries GST; without it the buyer's GSTIN is not asked for (mWeb twin). */
+  gstCharged?: boolean;
   /** Notified with the live delivery pincode — the product checkout uses it to
    * fetch a live shipping quote. Omitted by the pod (membership) checkout. */
   onPincodeChange?: (pincode: string) => void;
@@ -66,6 +68,7 @@ export function CheckoutForm({
   dummyMode = true,
   payLabel,
   addressRequired = true,
+  gstCharged = true,
   onPincodeChange,
   deliveryStatus = 'READY',
   onRetryDelivery,
@@ -103,6 +106,7 @@ export function CheckoutForm({
         control={control}
         mainAddress={mainAddress}
         addressRequired={addressRequired}
+        gstCharged={gstCharged}
       />
 
       {dummyMode ? (

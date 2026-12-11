@@ -20,16 +20,20 @@ export function PaymentDetails({
     );
   }
   const money = (v: number) => `${currency}${v.toFixed(2)}`;
+  // No GST is charged while Duncit is not GST-registered: no tax line, no "inclusive of GST".
+  const taxed = gstPct > 0;
   return (
     <YStack gap={6}>
-      <XStack justifyContent="space-between">
-        <Text fontSize={13.5} color="$muted">
-          {t('mweb.checkout.gst', { vars: { pct: gstPct } })}
-        </Text>
-        <Text fontSize={13.5} color="$color">
-          {money(inclusiveGst(amount, gstPct))}
-        </Text>
-      </XStack>
+      {taxed ? (
+        <XStack testID="pod-payment-gst-row" justifyContent="space-between">
+          <Text fontSize={13.5} color="$muted">
+            {t('mweb.checkout.gst', { vars: { pct: gstPct } })}
+          </Text>
+          <Text fontSize={13.5} color="$color">
+            {money(inclusiveGst(amount, gstPct))}
+          </Text>
+        </XStack>
+      ) : null}
       <XStack justifyContent="space-between">
         {/*
           Per SEAT, and it has to say so. This prices one ticket, while the bar
@@ -44,9 +48,11 @@ export function PaymentDetails({
           {money(amount)}
         </Text>
       </XStack>
-      <Text fontSize={11.5} color="$muted">
-        {t('mweb.podDetails.inclusiveOfGst')}
-      </Text>
+      {taxed ? (
+        <Text fontSize={11.5} color="$muted">
+          {t('mweb.podDetails.inclusiveOfGst')}
+        </Text>
+      ) : null}
     </YStack>
   );
 }

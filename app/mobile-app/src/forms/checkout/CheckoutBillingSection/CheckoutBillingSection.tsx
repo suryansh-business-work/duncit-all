@@ -24,6 +24,8 @@ export interface CheckoutBillingSectionProps {
   control: Control<CheckoutFormValues>;
   mainAddress: CheckoutMainAddress | null;
   addressRequired?: boolean;
+  /** Whether the bill carries GST. Without it the buyer's GSTIN goes on no invoice, so it is not asked for. */
+  gstCharged?: boolean;
 }
 
 /** Billing + GST as two accordions: "Billing address" (default open, red when its
@@ -32,6 +34,7 @@ export function CheckoutBillingSection({
   control,
   mainAddress,
   addressRequired = false,
+  gstCharged = true,
 }: Readonly<CheckoutBillingSectionProps>) {
   const { t } = useTranslation();
   const sameAsMain = useWatch({ control, name: 'same_as_main' });
@@ -57,15 +60,17 @@ export function CheckoutBillingSection({
           addressRequired={addressRequired}
         />
       </Accordion>
-      <Accordion
-        testID="gst-accordion"
-        title={t('mweb.checkout.gstDetails')}
-        icon="receipt-long"
-        open={gstOpen}
-        onToggle={() => setGstOpen((open) => !open)}
-      >
-        <GstBody control={control} />
-      </Accordion>
+      {gstCharged ? (
+        <Accordion
+          testID="gst-accordion"
+          title={t('mweb.checkout.gstDetails')}
+          icon="receipt-long"
+          open={gstOpen}
+          onToggle={() => setGstOpen((open) => !open)}
+        >
+          <GstBody control={control} />
+        </Accordion>
+      ) : null}
     </YStack>
   );
 }

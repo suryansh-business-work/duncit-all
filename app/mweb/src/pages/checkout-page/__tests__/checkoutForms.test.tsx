@@ -288,3 +288,33 @@ describe('useCheckoutBillingForm', () => {
     expect(membership.result.current.getValues()).toEqual(checkoutDefaults);
   });
 });
+
+describe('CheckoutContactFields — GST details', () => {
+  const contactFields = (control: Control<CheckoutForm>, gstCharged?: boolean) => (
+    <CheckoutFields
+      control={control}
+      fieldSx={{}}
+      dummyMode={false}
+      selectMenuProps={{}}
+      mainAddress={null}
+      hasMainAddress={false}
+      contact={null}
+      contactLoading={false}
+      addressRequired
+      gstCharged={gstCharged}
+    />
+  );
+
+  it('asks for the buyer\'s GSTIN when the bill carries GST, and by default', () => {
+    const { rerender } = render(<Harness>{(control) => contactFields(control)}</Harness>);
+    expect(screen.getByTestId('billing-has-gstin')).toBeInTheDocument();
+    rerender(<Harness>{(control) => contactFields(control, true)}</Harness>);
+    expect(screen.getByTestId('billing-has-gstin')).toBeInTheDocument();
+  });
+
+  it('does not ask for a GSTIN when no GST is charged: no invoice would carry it', () => {
+    render(<Harness>{(control) => contactFields(control, false)}</Harness>);
+    expect(screen.queryByTestId('billing-has-gstin')).not.toBeInTheDocument();
+    expect(screen.getByTestId('checkout-contact-fields')).toBeInTheDocument();
+  });
+});

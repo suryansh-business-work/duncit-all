@@ -142,6 +142,7 @@ export default function ProductCheckoutPage() {
             total={breakup.total}
             effectiveTotal={coins.effectiveTotal}
             currency={breakup.currency}
+            gstCharged={breakup.gstPct > 0}
             dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
             mainAddress={session.mainAddress}
             hasMainAddress={session.hasMainAddress}

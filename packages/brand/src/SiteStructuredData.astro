@@ -7,7 +7,7 @@
  * Placed on each site's home page only; Google reads the organization from there.
  */
 import { buildOrganizationJsonLd, buildWebSiteJsonLd, serializeJsonLd } from './seo';
-import { DUNCIT_SOCIAL_URLS } from './social-accounts';
+import { brandSocialSameAs } from './social-accounts';
 import type { SiteBranding } from './site-branding';
 
 interface Props {
@@ -29,7 +29,8 @@ const json = serializeJsonLd([
     logoUrl: branding.website_header_logo_url || null,
     email: branding.support_email || null,
     phone: branding.support_phone || null,
-    sameAs: Object.values(DUNCIT_SOCIAL_URLS),
+    // Marketing's switched-on profiles, as the build baked them.
+    sameAs: brandSocialSameAs(),
   }),
   buildWebSiteJsonLd({ name: siteName, url: siteUrl, organizationUrl }),
 ]);

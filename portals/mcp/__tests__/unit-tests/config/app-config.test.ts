@@ -34,12 +34,13 @@ describe('MCP app config', () => {
     expect((await loadConfig()).managerRoles).toEqual(['SUPER_ADMIN', 'MCP_LEAD']);
   });
 
-  it('lists the seven screens, Settings among them at its own path', async () => {
+  it('lists the eight screens, Settings among them at its own path', async () => {
     const { appConfig, SETTINGS_PATH } = await loadConfig();
     expect(appConfig.nav.map((item) => item.to)).toEqual([
       '/',
       '/activity',
       '/tools',
+      '/coverage',
       '/connect',
       '/connections',
       '/settings',

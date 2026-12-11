@@ -2,6 +2,7 @@ import { notificationService } from './notification.service';
 import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole } from '@middleware/rbac';
 import { deviceOf } from '@modules/crm/marketing/campaigns/app/app.viewer';
+import { installIdentity } from '@modules/platform/mobileApp/installs/installIdentity';
 
 const ADMIN_WRITE = ['SUPER_ADMIN', 'CITY_ADMIN', 'MARKETING_MANAGER'];
 
@@ -151,7 +152,9 @@ export const notificationResolvers = {
     },
     saveExpoPushToken: async (_p: unknown, args: { token: string; platform?: string | null }, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);
-      return notificationService.saveExpoPushToken(u.id, args.token, args.platform ?? null);
+      // Which app the token is for, from the build's own headers: a push about one app never lands in another.
+      const install = await installIdentity(ctx.req);
+      return notificationService.saveExpoPushToken(u.id, args.token, args.platform ?? null, install?.app ?? null);
     },
     deleteExpoPushToken: async (_p: unknown, args: { token: string }, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);

@@ -3448,6 +3448,37 @@ export type AppStoreTrack =
   /** Uploaded to App Store Connect and processed for TestFlight testers. */
   | 'TESTFLIGHT';
 
+/** One update notice sent to everybody on an older version. */
+export type AppUpdateNotice = {
+  __typename?: 'AppUpdateNotice';
+  app: AppBuildApp;
+  created_at: Scalars['String']['output'];
+  /** Pushes the phones took, and pushes refused. */
+  delivered: Scalars['Int']['output'];
+  error: Scalars['String']['output'];
+  failed: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  /** The store version people were asked to update to. */
+  live_version: Scalars['String']['output'];
+  platform: AppBuildPlatform;
+  sent_by: Scalars['String']['output'];
+  /** SENDING, SENT or FAILED. */
+  status: Scalars['String']['output'];
+  /** Accounts it was for. */
+  users: Scalars['Int']['output'];
+};
+
+export type AppUpdateNoticeInput = {
+  /** Count devices seen within this many days, 1–365. Left out, 30. */
+  active_days?: InputMaybe<Scalars['Int']['input']>;
+  /** The push text, 1–240 characters. */
+  body: Scalars['String']['input'];
+  /** A fresh key per press (8–100 letters, digits, - or _): the same key sends once. */
+  idempotency_key: Scalars['String']['input'];
+  /** The push title, 1–65 characters. */
+  title: Scalars['String']['input'];
+};
+
 export type AppVersionInfo = {
   __typename?: 'AppVersionInfo';
   android_store_url: Scalars['String']['output'];
@@ -6333,6 +6364,58 @@ export type BrandShiprocketInput = {
   /** Omitted or blank keeps the one on file. */
   webhook_secret?: InputMaybe<Scalars['String']['input']>;
 };
+
+/** One of Duncit's own profiles that is switched on: what the websites, apps and portals show. */
+export type BrandSocialLink = {
+  __typename?: 'BrandSocialLink';
+  platform: BrandSocialPlatform;
+  /** The words shown on hover. Empty: the surface shows its own 'Follow Duncit on …'. */
+  tooltip: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type BrandSocialLinkInput = {
+  enabled: Scalars['Boolean']['input'];
+  platform: BrandSocialPlatform;
+  /** At most 80 characters. Leave it empty for 'Follow Duncit on …'. */
+  tooltip?: InputMaybe<Scalars['String']['input']>;
+  /** A full https:// link on the network's own site; required while enabled, at most 300 characters. */
+  url: Scalars['String']['input'];
+};
+
+/** One network's row in Marketing › Social Accounts › Profile Links, switched on or off. */
+export type BrandSocialLinkSetting = {
+  __typename?: 'BrandSocialLinkSetting';
+  /** Shown everywhere while true. Only a row with a link can be on. */
+  enabled: Scalars['Boolean']['output'];
+  platform: BrandSocialPlatform;
+  tooltip: Scalars['String']['output'];
+  /** The full https:// link to Duncit's profile on this network. May be blank while switched off. */
+  url: Scalars['String']['output'];
+};
+
+/** Every network's row, in display order. */
+export type BrandSocialLinkSettings = {
+  __typename?: 'BrandSocialLinkSettings';
+  /** Whether the person asking may change the rows (Super Admin and Marketing Manager). */
+  can_edit: Scalars['Boolean']['output'];
+  links: Array<BrandSocialLinkSetting>;
+  /** When the rows were last saved; null when nobody has saved them yet. */
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** A network Duncit keeps its own profile on, in the order every surface shows them. */
+export type BrandSocialPlatform =
+  | 'FACEBOOK'
+  | 'INSTAGRAM'
+  | 'LINKEDIN'
+  | 'PINTEREST'
+  | 'SNAPCHAT'
+  | 'TELEGRAM'
+  | 'THREADS'
+  | 'WHATSAPP'
+  | 'X'
+  | 'YOUTUBE';
 
 export type BrandStepState = {
   __typename?: 'BrandStepState';
@@ -13294,7 +13377,7 @@ export type CreatePodInput = {
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
   meeting_platform?: InputMaybe<Scalars['String']['input']>;
   meeting_url?: InputMaybe<Scalars['String']['input']>;
-  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check. */
+  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out on a paid pod: the venue's own minimum less the host's seat, the same number the least payout is worked out at. */
   min_paid_guests?: InputMaybe<Scalars['Int']['input']>;
   no_of_spots?: InputMaybe<Scalars['Int']['input']>;
   /** The Pod Request whose confirmed slot this pod books (host only; the slot is adopted, no second venue approval). */
@@ -21908,6 +21991,29 @@ export type GrowthTotals = {
   venues: Scalars['Float']['output'];
 };
 
+/** Whether Duncit is GST-registered. Off: no GST is charged on any bill and invoices are plain invoices. */
+export type GstRegistration = {
+  __typename?: 'GstRegistration';
+  /** GST is being charged but no valid GSTIN is on file. */
+  collecting_without_gstin: Scalars['Boolean']['output'];
+  /** What new bills are charged at: gst_pct when registered, else 0. */
+  effective_gst_pct: Scalars['Float']['output'];
+  /** The configured GST percent on tickets, kept while registration is off. */
+  gst_pct: Scalars['Float']['output'];
+  /** Duncit's GSTIN, printed on tax invoices. Empty when none is on file. */
+  gstin: Scalars['String']['output'];
+  registered: Scalars['Boolean']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+export type GstRegistrationInput = {
+  /** GST percent on tickets, 0 to 50, charged while registered. Left out: the stored rate is kept. */
+  gst_pct?: InputMaybe<Scalars['Float']['input']>;
+  /** Required (15 characters) to turn registration on. Left out: the stored GSTIN is kept. */
+  gstin?: InputMaybe<Scalars['String']['input']>;
+  registered: Scalars['Boolean']['input'];
+};
+
 /** One answer a website guest gave, with the question as it read when they answered. */
 export type GuestSurveyAnswer = {
   __typename?: 'GuestSurveyAnswer';
@@ -22411,7 +22517,7 @@ export type HostResubmitPodInput = {
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
   meeting_platform?: InputMaybe<Scalars['String']['input']>;
   meeting_url?: InputMaybe<Scalars['String']['input']>;
-  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out: no check. */
+  /** Booked by an offer to a venue: the fewest paid guests (the host's seat never counts) the pod runs with. Checked at the booking cutoff — fewer, and the pod is cancelled with a full refund to every guest. 1 up to the spots less the host. Left out on a paid pod: the venue's own minimum less the host's seat, the same number the least payout is worked out at. */
   min_paid_guests?: InputMaybe<Scalars['Int']['input']>;
   no_of_spots?: InputMaybe<Scalars['Int']['input']>;
   payment_terms?: InputMaybe<Scalars['String']['input']>;
@@ -23643,6 +23749,50 @@ export type ImportSocialFollowersInput = {
   rows: Array<SocialFollowerFileRow>;
   /** True when the file is every follower of the account: whoever is not in it is then taken to have left. Ignored when a line had to be left out. */
   whole_list: Scalars['Boolean']['input'];
+};
+
+/** One version and how many signed-in devices and accounts run it. */
+export type InstalledVersionRow = {
+  __typename?: 'InstalledVersionRow';
+  devices: Scalars['Int']['output'];
+  last_seen_at: Scalars['String']['output'];
+  state: InstalledVersionState;
+  users: Scalars['Int']['output'];
+  /** Empty for NOT_REPORTED. */
+  version: Scalars['String']['output'];
+};
+
+/**
+ * Where an installed version stands against the store's live version. NOT_REPORTED: a build from before
+ * versions were sent. UNCOMPARED: the live version is not known.
+ */
+export type InstalledVersionState =
+  | 'LIVE'
+  | 'NEWER'
+  | 'NOT_REPORTED'
+  | 'OUTDATED'
+  | 'UNCOMPARED';
+
+/** Which versions of one application people run on one platform, against the version its store hands out now. */
+export type InstalledVersions = {
+  __typename?: 'InstalledVersions';
+  /** Only devices seen within this many days are counted. */
+  active_days: Scalars['Int']['output'];
+  app: AppBuildApp;
+  /** Whether this application's phones can be sent an update notice. False for Duncit CRM, which has no push. */
+  can_notify: Scalars['Boolean']['output'];
+  devices: Scalars['Int']['output'];
+  not_reported_devices: Scalars['Int']['output'];
+  outdated_devices: Scalars['Int']['output'];
+  /** Accounts on an older version and on none at the live one: whom notifyOutdatedAppUsers would reach. */
+  outdated_users: Scalars['Int']['output'];
+  platform: AppBuildPlatform;
+  /** The latest update notices for this application and platform, newest first. */
+  recent_notices: Array<AppUpdateNotice>;
+  /** Newest version first; NOT_REPORTED last. */
+  rows: Array<InstalledVersionRow>;
+  store: MobileStorePresence;
+  users: Scalars['Int']['output'];
 };
 
 /** The window a host books; the server prices it, never the client. */
@@ -27106,6 +27256,76 @@ export type McpConnector = {
   url: Scalars['String']['output'];
 };
 
+/** MCP coverage of the API: what an AI client can reach, what it is told, and why the rest stays out. */
+export type McpCoverage = {
+  __typename?: 'McpCoverage';
+  by_class: Array<McpCoverageClassCount>;
+  coverage_pct: Scalars['Float']['output'];
+  /** Eligible operations at least one connector lists. */
+  covered: Scalars['Int']['output'];
+  /** Hand-written tools beside them (meta, OpenWA, Lite, CRM…). */
+  curated_tools: Scalars['Int']['output'];
+  /** Tools that say more than their field's name. */
+  documented: Scalars['Int']['output'];
+  documented_pct: Scalars['Float']['output'];
+  eligible: Scalars['Int']['output'];
+  exemptions: Array<McpCoverageExemption>;
+  modules: Array<McpCoverageModule>;
+  needing_confirmation: Scalars['Int']['output'];
+  /** Every Query and Mutation the API serves (Duncit Lite's included). */
+  operations: Scalars['Int']['output'];
+  /** Operations that are MCP tools — the eligible ones. */
+  tools: Scalars['Int']['output'];
+  /** Exemptions whose reason has no class yet; CI fails while this is not empty. */
+  unclassified: Array<McpCoverageExemption>;
+  undocumented: Array<McpCoverageGap>;
+  /** Tool names no connector lists. */
+  unlisted: Array<Scalars['String']['output']>;
+};
+
+export type McpCoverageClassCount = {
+  __typename?: 'McpCoverageClassCount';
+  exposure: Scalars['String']['output'];
+  operations: Scalars['Int']['output'];
+};
+
+/** An API operation that is not an MCP tool, and why. */
+export type McpCoverageExemption = {
+  __typename?: 'McpCoverageExemption';
+  /** SECURITY_RESTRICTED, HUMAN_ONLY, SYSTEM_ONLY, SERVED_BY_OTHER_TOOL or OPTIONAL; null when nobody has classified the reason yet. */
+  exposure?: Maybe<Scalars['String']['output']>;
+  field: Scalars['String']['output'];
+  /** QUERY or MUTATION. */
+  kind: Scalars['String']['output'];
+  module: Scalars['String']['output'];
+  reason: Scalars['String']['output'];
+};
+
+/** A tool whose description is only its field's name: an AI client cannot tell what it does. */
+export type McpCoverageGap = {
+  __typename?: 'McpCoverageGap';
+  category: Scalars['String']['output'];
+  category_label: Scalars['String']['output'];
+  field: Scalars['String']['output'];
+  kind: Scalars['String']['output'];
+  module: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  risk: Scalars['String']['output'];
+};
+
+/** How many operations of one API module are tools, say what they do, or stay out. */
+export type McpCoverageModule = {
+  __typename?: 'McpCoverageModule';
+  /** Its MCP category; null when the whole module is kept out. */
+  category?: Maybe<Scalars['String']['output']>;
+  category_label?: Maybe<Scalars['String']['output']>;
+  documented: Scalars['Int']['output'];
+  exempt: Scalars['Int']['output'];
+  module: Scalars['String']['output'];
+  operations: Scalars['Int']['output'];
+  tools: Scalars['Int']['output'];
+};
+
 export type McpSettings = {
   __typename?: 'McpSettings';
   allow_untrusted_clients: Scalars['Boolean']['output'];
@@ -27980,6 +28200,40 @@ export type MobileSetupStatus =
   | 'CONFIRMED'
   | 'IN_PROGRESS'
   | 'NOT_STARTED';
+
+/** One build a store hands out now. */
+export type MobileStoreBuild = {
+  __typename?: 'MobileStoreBuild';
+  /** Our build with the same build number (DUN-BLD-…); empty when none matches. */
+  build_no: Scalars['String']['output'];
+  /** CFBundleVersion on Apple, the version code on Google Play. */
+  build_number: Scalars['String']['output'];
+  /** A staged Google Play rollout, 0–100. Null when not staged. */
+  rollout_pct?: Maybe<Scalars['Int']['output']>;
+  /** Google Play's track (production, internal, alpha, beta…), testflight, or app_store. */
+  track: Scalars['String']['output'];
+  version: Scalars['String']['output'];
+};
+
+/** What one store hands out now for one application, read live from Google Play or App Store Connect and kept five minutes. */
+export type MobileStorePresence = {
+  __typename?: 'MobileStorePresence';
+  app: AppBuildApp;
+  /** False when the store is not connected for this application. */
+  configured: Scalars['Boolean']['output'];
+  /** Why the store could not be read; empty when it was. */
+  error: Scalars['String']['output'];
+  fetched_at: Scalars['String']['output'];
+  /** Live in production: the version on sale on the App Store; on Google Play a completed release and any staged rollout beside it. */
+  live: Array<MobileStoreBuild>;
+  /** The newest version everyone can update to. Null when the store has none live or could not be read. */
+  live_version?: Maybe<Scalars['String']['output']>;
+  platform: AppBuildPlatform;
+  /** The public store page, which an update notice opens. */
+  store_url: Scalars['String']['output'];
+  /** With testers and not live: Google Play testing tracks, or valid TestFlight builds. */
+  testing: Array<MobileStoreBuild>;
+};
 
 export type ModeratePodContentInput = {
   /** Uploaded cover-image URLs, screened by GPT-4o for nudity / unwanted imagery. */
@@ -28886,6 +29140,8 @@ export type Mutation = {
   createSocialAutoReplyRule: SocialAutoReplyRule;
   /** Ask the AI to review the chats of a period. Refused with NOTHING_TO_REVIEW when there are no messages. */
   createSocialChatSummary: SocialChatSummary;
+  /** Write down a job to do by hand in the Instagram app. Refused with BAD_USER_INPUT without a Highlight name for a Highlight action, without instructions for OTHER, for a link that is not on instagram.com, or an account that is not one of our Instagram accounts. Nothing is done on Instagram. */
+  createSocialManualTask: SocialManualTask;
   createSomethingForYouItem: SomethingForYouItem;
   createSurvey: Survey;
   createTeamStructureShare: TeamStructureShare;
@@ -29192,6 +29448,8 @@ export type Mutation = {
   /** Take the comment down on its network: deleted on Instagram, Facebook and LinkedIn, hidden on Threads and X, rejected on YouTube. It cannot be undone from here; our copy stays as the record. Refused with NOT_CONFIGURED, naming the permission, where the connection cannot, and CONFLICT when it is already down. */
   deleteSocialComment: SocialComment;
   deleteSocialIdea: Scalars['Boolean']['output'];
+  /** Delete a manual task (managers). It cannot be undone. */
+  deleteSocialManualTask: Scalars['Boolean']['output'];
   /** Delete a message we sent, on a network whose API allows it (X: the account's own copy). Refused with NOT_SUPPORTED elsewhere. */
   deleteSocialMessage: SocialConversationThread;
   deleteSomethingForYouItem: Scalars['Boolean']['output'];
@@ -29811,6 +30069,12 @@ export type Mutation = {
    * opt-outs they made in the last half hour; false when there is none.
    */
   noteMyWhatsappOptOutReason: Scalars['Boolean']['output'];
+  /**
+   * Send everybody on an older version of one application and platform an update notice: an inbox row and a push to
+   * that application's phones, opening its store page. Once per live version a day; refused for Duncit CRM, which has no
+   * push. Tech/Super admin only.
+   */
+  notifyOutdatedAppUsers: AppUpdateNotice;
   /**
    * Send the change notice on its own, without editing anything.
    *
@@ -30680,6 +30944,8 @@ export type Mutation = {
   /** Create or update a flow. A draft may be incomplete; the returned issues say what is left. */
   saveAutomationFlow: AutomationFlow;
   saveBrandPickupLocation: BrandPickupLocation;
+  /** Save the rows given; a network left out keeps what it had. Read brandSocialLinkSettings first. */
+  saveBrandSocialLinks: BrandSocialLinkSettings;
   /** Save the caller's own chat theme, for every chat and device. It changes nobody else's. */
   saveChatTheme: ChatTheme;
   saveClickstreamAccess: ClickstreamPersonAccess;
@@ -30780,6 +31046,8 @@ export type Mutation = {
   saveSocialCalendarSettings: SocialCalendarSettings;
   /** Save a campaign of posts on one network, and publish it now, schedule it or keep it as a draft. A marketing editor's posts wait for approval. */
   saveSocialCampaign: Campaign;
+  /** A manager changes the Publishing Guard's limits; only the limits given change. */
+  saveSocialPublishGuard: SocialPublishGuard;
   /** Save part of your chat setup. Anything omitted is left as it was. */
   saveStaffChatState: StaffChatState;
   saveTeamStructure: TeamStructure;
@@ -31097,6 +31365,10 @@ export type Mutation = {
   /** Mark up to 200 followers Do not message, or take the mark off; how many changed. */
   setSocialFollowersDoNotMessage: Scalars['Int']['output'];
   setSocialIdeaStatus: SocialIdea;
+  /** Mark a manual task DONE or SKIPPED (with an optional note, up to 500 characters) once it was done by hand, or OPEN to reopen it. Nothing is done on Instagram. */
+  setSocialManualTaskStatus: SocialManualTask;
+  /** A manager stops all publishing at once (a reason is required) or starts it again. Posts due while stopped wait in the queue and go out, oldest first, once it starts again. */
+  setSocialPublishingStopped: SocialPublishGuard;
   /** Keep the reviewer's message on an issue and write the advice again with it. Tech/Super admin only. */
   setStoreIssueReviewerMessage: StoreReleaseIssue;
   /**
@@ -31817,6 +32089,8 @@ export type Mutation = {
   updateGrievanceStatus: GrievanceTicket;
   /** Edit a calculation (creator or super admin). Creator and creation date are kept. */
   updateGrowthCalculation: GrowthCalculation;
+  /** Finance admins: switch GST registration on (needs a valid GSTIN) or off. Applies to new bills only. */
+  updateGstRegistration: GstRegistration;
   /** Save a host's banner kit: the host themself, or a Hosts console editor. */
   updateHostBannerKit: Host;
   updateHostLead: HostLead;
@@ -34122,6 +34396,11 @@ export type MutationCreateSocialChatSummaryArgs = {
 };
 
 
+export type MutationCreateSocialManualTaskArgs = {
+  input: SocialManualTaskInput;
+};
+
+
 export type MutationCreateSomethingForYouItemArgs = {
   input: SomethingForYouInput;
 };
@@ -35037,6 +35316,11 @@ export type MutationDeleteSocialCommentArgs = {
 
 
 export type MutationDeleteSocialIdeaArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteSocialManualTaskArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -36414,6 +36698,13 @@ export type MutationNoteMyMailOptOutReasonArgs = {
 
 export type MutationNoteMyWhatsappOptOutReasonArgs = {
   reason: PreferenceOptOutReason;
+};
+
+
+export type MutationNotifyOutdatedAppUsersArgs = {
+  app: AppBuildApp;
+  input: AppUpdateNoticeInput;
+  platform: AppBuildPlatform;
 };
 
 
@@ -38219,6 +38510,11 @@ export type MutationSaveBrandPickupLocationArgs = {
 };
 
 
+export type MutationSaveBrandSocialLinksArgs = {
+  links: Array<BrandSocialLinkInput>;
+};
+
+
 export type MutationSaveChatThemeArgs = {
   theme: ChatTheme;
 };
@@ -38465,6 +38761,11 @@ export type MutationSaveSocialCalendarSettingsArgs = {
 
 export type MutationSaveSocialCampaignArgs = {
   input: SocialCampaignInput;
+};
+
+
+export type MutationSaveSocialPublishGuardArgs = {
+  input: SocialPublishGuardInput;
 };
 
 
@@ -39325,6 +39626,19 @@ export type MutationSetSocialFollowersDoNotMessageArgs = {
 export type MutationSetSocialIdeaStatusArgs = {
   id: Scalars['ID']['input'];
   status: SocialIdeaStatus;
+};
+
+
+export type MutationSetSocialManualTaskStatusArgs = {
+  id: Scalars['ID']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  status: SocialManualTaskStatus;
+};
+
+
+export type MutationSetSocialPublishingStoppedArgs = {
+  reason?: InputMaybe<Scalars['String']['input']>;
+  stopped: Scalars['Boolean']['input'];
 };
 
 
@@ -41318,6 +41632,11 @@ export type MutationUpdateGrievanceStatusArgs = {
 export type MutationUpdateGrowthCalculationArgs = {
   id: Scalars['ID']['input'];
   input: UpdateGrowthCalculationInput;
+};
+
+
+export type MutationUpdateGstRegistrationArgs = {
+  input: GstRegistrationInput;
 };
 
 
@@ -43814,7 +44133,11 @@ export type OnboardingSavedHook = {
   secret?: Maybe<Scalars['String']['output']>;
 };
 
-/** Duncit's social links, shown with their icons on the onboarding survey pages — a blank link is hidden. */
+/**
+ * Duncit's social links, shown with their icons on the onboarding survey pages — a blank link is hidden.
+ * X, Instagram, YouTube and Facebook come from Marketing › Social Accounts › Profile Links (blank when
+ * switched off there); newer clients read brandSocialLinks, which also has Threads, Snapchat and the rest.
+ */
 export type OnboardingSocialHandles = {
   __typename?: 'OnboardingSocialHandles';
   facebook_url: Scalars['String']['output'];
@@ -43826,10 +44149,14 @@ export type OnboardingSocialHandles = {
 
 /** Each link must be a full https:// address, or empty to hide it. */
 export type OnboardingSocialHandlesInput = {
+  /** @deprecated Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown. */
   facebook_url?: InputMaybe<Scalars['String']['input']>;
+  /** @deprecated Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown. */
   instagram_url?: InputMaybe<Scalars['String']['input']>;
   website_url?: InputMaybe<Scalars['String']['input']>;
+  /** @deprecated Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown. */
   x_url?: InputMaybe<Scalars['String']['input']>;
+  /** @deprecated Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown. */
   youtube_url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -51109,7 +51436,10 @@ export type PublicFinanceSettings = {
   /** Global backout deduction % applied to a refund when a replacement fills the spot (Default Deductions → Backouts). */
   default_backout_deduction_pct: Scalars['Float']['output'];
   dummy_mode: Scalars['Boolean']['output'];
+  /** The GST percent new bills are charged at: 0 while Duncit is not GST-registered. */
   gst_pct: Scalars['Float']['output'];
+  /** Duncit is GST-registered, so a buyer may ask for a GSTIN on their invoice. */
+  gst_registered: Scalars['Boolean']['output'];
   platform_fee_pct: Scalars['Float']['output'];
   razorpay_enabled: Scalars['Boolean']['output'];
 };
@@ -51623,6 +51953,10 @@ export type Query = {
   brandProductOrder?: Maybe<ProductOrder>;
   /** Partner: pod-shop orders of the caller's own brands (one brand when brand_id is given). */
   brandProductOrdersTable: ProductOrderTablePage;
+  /** Every network's row, on or off: Marketing › Social Accounts › Profile Links. */
+  brandSocialLinkSettings: BrandSocialLinkSettings;
+  /** Duncit's own social profiles that are switched on, in display order. Public: every website, app and portal draws them. */
+  brandSocialLinks: Array<BrandSocialLink>;
   branding: Branding;
   bug?: Maybe<Bug>;
   /** Recent persisted error logs that roll up into this bug (same fingerprint). */
@@ -52497,6 +52831,8 @@ export type Query = {
   growthCalculationPreview: GrowthOutputs;
   /** Targets console: every saved calculation (DUNCIT TABLE CONTRACT v1), newest first. */
   growthCalculationsTable: GrowthCalculationTablePage;
+  /** Finance roles: whether Duncit is GST-registered, its GSTIN and the GST rate bills are charged at. */
+  gstRegistration: GstRegistration;
   /**  Legal-only: every appeal against a health deduction (DUNCIT TABLE CONTRACT v1).  */
   healthAppealsTable: HealthAppealTablePage;
   host?: Maybe<Host>;
@@ -52580,6 +52916,11 @@ export type Query = {
   igLeadSettings: IgLeadSettings;
   /** Instagram leads, server-paged. due: true keeps only those with a follow-up due now. */
   igLeadsTable: IgLeadTablePage;
+  /**
+   * Which versions of one application signed-in people run on one platform, counted by device and account, each
+   * against the store's live version. Read-only. Tech/Super admin only.
+   */
+  installedAppVersions: InstalledVersions;
   intelApproval: IntelApproval;
   intelApprovals: Array<IntelApproval>;
   intelAudit: IntelAuditPage;
@@ -52820,6 +53161,8 @@ export type Query = {
   mcpConnectionsTable: McpConnectionTablePage;
   /** Every MCP connector URL, and which of them the signed-in person can open. */
   mcpConnectors: Array<McpConnector>;
+  /** MCP coverage: every API operation, whether it is a tool, whether it says what it does, and why the rest stay out. */
+  mcpCoverage: McpCoverage;
   /** MCP managers only. */
   mcpSettings: McpSettings;
   mcpToolCall?: Maybe<McpToolCall>;
@@ -52900,6 +53243,8 @@ export type Query = {
   mobileOwnershipReport: MobileOwnershipReport;
   /** Every push this server made of one application on one platform, newest first: what was sent, for whom, by whom and how it ended. Tech/Super admin only. */
   mobileReleaseHistory: Array<MobileReleaseEntry>;
+  /** Which builds of one application each store hands out now: live and with testers. Read-only. Tech/Super admin only. */
+  mobileStorePresence: MobileStorePresence;
   /** Whether the default MSG91 entry holds both a widget ID and an auth key. */
   msg91Configured: Scalars['Boolean']['output'];
   /** Per-day OTP widget traffic between two dates (yyyy-MM-dd, at most 5 days). */
@@ -53844,6 +54189,8 @@ export type Query = {
   runtimeHealthOverview: RuntimeHealthOverview;
   /** The latest 20 errors one app logged on one page in the last hours (default 24). */
   runtimeHealthRouteErrors: Array<RuntimeHealthErrorSample>;
+  /** Every timer job and how its runs went, by component and operation. failing_only: only the jobs whose last run failed or that are overdue. */
+  scheduledJobs: Array<ScheduledJob>;
   /** Search existing CRM leads of every type by name, city and quality score, sorted by score. */
   searchCrmLeads: CrmLeadSearchPage;
   /** Club-centric discovery search grouped by upcoming-pod availability. */
@@ -54091,6 +54438,8 @@ export type Query = {
   socialFollowerSettings: SocialFollowerSettings;
   /** The followers of every account or of one network, newest on the list first. Those who left are listed only when filtered by state. */
   socialFollowersTable: SocialFollowerPage;
+  /** Public Instagram posts with a hashtag (without or with the #): TOP (default) or RECENT (last 24 hours), up to 25. Goes through account_id, or the first Instagram account connected through Facebook. A new hashtag uses one of the account's 30 per 7 days (Meta's limit); repeating one this week is free. */
+  socialHashtagSearch: SocialHashtagSearch;
   socialIdeas: Array<SocialIdea>;
   /** One comment as the Inbox shows it, for opening a row of the All tab. */
   socialInboxComment: SocialComment;
@@ -54099,6 +54448,8 @@ export type Query = {
   socialInboxSummary: SocialInboxSummary;
   /** Every comment from every connected account, newest first; view pins a summary card's slice. */
   socialInboxTable: SocialCommentTablePage;
+  /** Manual Instagram tasks (Highlights and other things the API cannot do), newest first; filter by status, action or account_id. */
+  socialManualTasksTable: SocialManualTaskTablePage;
   /** Who @mentioned our accounts, newest first: of one account, or all when account_id is left out (50 by default, at most 200). */
   socialMentions: Array<SocialMention>;
   /** The next posting times nothing is waiting for, soonest first; at most 20. With platforms, the times and posts of those networks. */
@@ -54114,6 +54465,10 @@ export type Query = {
   socialPostsMedia: Array<SocialPublishedMedia>;
   socialPostsTable: SocialPostTablePage;
   socialProviders: Array<SocialProviderStatus>;
+  /** A dry run: every network rule and guard limit the post would be refused for, without saving or sending anything. id is the post being changed, so it is not compared with itself. */
+  socialPublishCheck: SocialPublishCheck;
+  /** The Publishing Guard's limits and whether publishing is stopped. */
+  socialPublishGuard: SocialPublishGuard;
   /** How good the posts dated in [from, to) are, from the checks already made; with platform, only that network's. */
   socialQualityReport: SocialQualityReport;
   /** The one redirect (callback) URL every network's app must list — shown on the settings page. */
@@ -57748,6 +58103,14 @@ export type QueryIgLeadsTableArgs = {
 };
 
 
+export type QueryInstalledAppVersionsArgs = {
+  active_days?: InputMaybe<Scalars['Int']['input']>;
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type QueryIntelApprovalArgs = {
   id: Scalars['ID']['input'];
 };
@@ -58437,6 +58800,13 @@ export type QueryMobileDistributionArgs = {
 export type QueryMobileReleaseHistoryArgs = {
   app: AppBuildApp;
   platform: AppBuildPlatform;
+};
+
+
+export type QueryMobileStorePresenceArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -60111,6 +60481,11 @@ export type QueryRuntimeHealthRouteErrorsArgs = {
 };
 
 
+export type QueryScheduledJobsArgs = {
+  failing_only?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type QuerySearchCrmLeadsArgs = {
   input: CrmLeadSearchInput;
 };
@@ -60540,6 +60915,13 @@ export type QuerySocialFollowersTableArgs = {
 };
 
 
+export type QuerySocialHashtagSearchArgs = {
+  account_id?: InputMaybe<Scalars['ID']['input']>;
+  edge?: InputMaybe<SocialHashtagEdge>;
+  hashtag: Scalars['String']['input'];
+};
+
+
 export type QuerySocialIdeasArgs = {
   status?: InputMaybe<SocialIdeaStatus>;
 };
@@ -60560,6 +60942,11 @@ export type QuerySocialInboxTableArgs = {
   channel?: InputMaybe<SocialInboxChannel>;
   query?: InputMaybe<TableQueryInput>;
   view?: InputMaybe<SocialInboxView>;
+};
+
+
+export type QuerySocialManualTasksTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -60606,6 +60993,12 @@ export type QuerySocialPostsMediaArgs = {
 
 export type QuerySocialPostsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySocialPublishCheckArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: SocialScheduledPostInput;
 };
 
 
@@ -64675,6 +65068,49 @@ export type ScannedAttendee = {
   profile_photo: Scalars['String']['output'];
   user_id: Scalars['ID']['output'];
   whatsapp: Scalars['String']['output'];
+};
+
+/**
+ * A background job the server runs on a timer (coin expiry, WhatsApp sends,
+ * app store syncs and the rest), and how its runs went. Written by the
+ * scheduler leader after every run; a job that has not run for 30 days drops off.
+ */
+export type ScheduledJob = {
+  __typename?: 'ScheduledJob';
+  /** The part of Duncit it belongs to, as its logs name it, e.g. coin-expiry. */
+  component: Scalars['String']['output'];
+  /** Failed runs in a row up to the last one; 0 when the last run worked. */
+  consecutive_failures: Scalars['Int']['output'];
+  failures: Scalars['Int']['output'];
+  /** How often it runs, in milliseconds. */
+  interval_ms: Scalars['Float']['output'];
+  last_duration_ms: Scalars['Float']['output'];
+  /** Why the last failed run failed, masked like error. */
+  last_error?: Maybe<Scalars['String']['output']>;
+  /** When a run last failed; null if none has. */
+  last_failed_at?: Maybe<Scalars['String']['output']>;
+  last_finished_at: Scalars['String']['output'];
+  last_ok: Scalars['Boolean']['output'];
+  /** When a run last worked; null if none has. */
+  last_ok_at?: Maybe<Scalars['String']['output']>;
+  last_started_at: Scalars['String']['output'];
+  /** What it does there, e.g. sweep. */
+  operation: Scalars['String']['output'];
+  /** No run has finished in twice its interval: stopped, stuck, or slower than its interval. */
+  overdue: Scalars['Boolean']['output'];
+  /** Its last 20 runs, oldest first. */
+  recent: Array<ScheduledJobRunEntry>;
+  runs: Scalars['Int']['output'];
+};
+
+/** One run of a scheduled background job. */
+export type ScheduledJobRunEntry = {
+  __typename?: 'ScheduledJobRunEntry';
+  duration_ms: Scalars['Float']['output'];
+  /** Why it failed, with emails, phone numbers, card numbers and secrets masked. Null when it worked. */
+  error?: Maybe<Scalars['String']['output']>;
+  ok: Scalars['Boolean']['output'];
+  started_at: Scalars['String']['output'];
 };
 
 /** A club surfaced by search, with its next-7-day pods and the viewer's follow state. */
@@ -69116,6 +69552,12 @@ export type SocialGoalProgress = {
   published: Scalars['Int']['output'];
 };
 
+export type SocialHashtagEdge =
+  /** Its posts of the last 24 hours, newest first. */
+  | 'RECENT'
+  /** The posts Instagram ranks top for the hashtag. */
+  | 'TOP';
+
 /** Hashtags kept under a name, to put into a post at once. */
 export type SocialHashtagGroup = {
   __typename?: 'SocialHashtagGroup';
@@ -69129,6 +69571,36 @@ export type SocialHashtagGroupInput = {
   hashtags: Array<Scalars['String']['input']>;
   /** The group's own name. */
   name: Scalars['String']['input'];
+};
+
+/** A public Instagram post that carries the hashtag. */
+export type SocialHashtagPost = {
+  __typename?: 'SocialHashtagPost';
+  caption: Scalars['String']['output'];
+  comments?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  /** Null when the owner hides likes — never 0 for not given. */
+  likes?: Maybe<Scalars['Int']['output']>;
+  /** IMAGE, VIDEO or CAROUSEL_ALBUM. */
+  media_type: Scalars['String']['output'];
+  /** The post on Instagram. */
+  permalink: Scalars['String']['output'];
+  posted_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** A hashtag search, and how much of the account's weekly allowance (30 different hashtags in 7 days) is used. */
+export type SocialHashtagSearch = {
+  __typename?: 'SocialHashtagSearch';
+  /** The Instagram account the search went through. */
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  edge: SocialHashtagEdge;
+  /** Lower case, without the #. */
+  hashtag: Scalars['String']['output'];
+  hashtag_id: Scalars['ID']['output'];
+  posts: Array<SocialHashtagPost>;
+  used_this_week: Scalars['Int']['output'];
+  weekly_limit: Scalars['Int']['output'];
 };
 
 export type SocialIdea = {
@@ -69464,6 +69936,64 @@ export type SocialIntelViaAccount = {
   __typename?: 'SocialIntelViaAccount';
   handle: Scalars['String']['output'];
   provider: Scalars['String']['output'];
+};
+
+/** A job someone does by hand in the Instagram app, then marks done or skipped. */
+export type SocialManualTask = {
+  __typename?: 'SocialManualTask';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  action: SocialManualTaskAction;
+  closed_at?: Maybe<Scalars['String']['output']>;
+  /** Who marked it done or skipped; empty while open. */
+  closed_by_name: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by_name: Scalars['String']['output'];
+  /** The Highlight's name; empty for OTHER. */
+  highlight: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  instructions: Scalars['String']['output'];
+  /** What they said when they closed it. */
+  note: Scalars['String']['output'];
+  /** The story or post on Instagram; empty when there is none. */
+  permalink: Scalars['String']['output'];
+  status: SocialManualTaskStatus;
+};
+
+/** What has to be done by hand in the Instagram app, because Meta's API cannot do it. */
+export type SocialManualTaskAction =
+  /** Add a story to an existing Highlight. */
+  | 'ADD_TO_HIGHLIGHT'
+  /** Change a Highlight's cover. */
+  | 'CHANGE_HIGHLIGHT_COVER'
+  /** Make a new Highlight. */
+  | 'CREATE_HIGHLIGHT'
+  /** Anything else; the instructions say what. */
+  | 'OTHER';
+
+export type SocialManualTaskInput = {
+  /** One of our Instagram accounts. */
+  account_id: Scalars['ID']['input'];
+  action: SocialManualTaskAction;
+  /** The Highlight's name (up to 50 characters); needed for the Highlight actions. */
+  highlight?: InputMaybe<Scalars['String']['input']>;
+  /** What exactly to do (up to 1000 characters); needed for OTHER. */
+  instructions?: InputMaybe<Scalars['String']['input']>;
+  /** A link to the story or post on instagram.com. */
+  permalink?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SocialManualTaskStatus =
+  | 'DONE'
+  | 'OPEN'
+  | 'SKIPPED';
+
+export type SocialManualTaskTablePage = {
+  __typename?: 'SocialManualTaskTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SocialManualTask>;
+  total: Scalars['Int']['output'];
 };
 
 export type SocialMediaType =
@@ -69851,6 +70381,46 @@ export type SocialProviderStatus = {
   provider: SocialProvider;
 };
 
+/** What a dry run of a post found. */
+export type SocialPublishCheck = {
+  __typename?: 'SocialPublishCheck';
+  /** True when the post could be saved as given. */
+  ok: Scalars['Boolean']['output'];
+  /** Each thing that would keep it from being scheduled or sent; empty when ok. */
+  problems: Array<Scalars['String']['output']>;
+};
+
+/** Social Accounts › Guard: the limits every post must keep before it may be scheduled or sent (from the composer, MCP, campaigns, Pod promotion or agents), and the emergency stop. */
+export type SocialPublishGuard = {
+  __typename?: 'SocialPublishGuard';
+  /** How alike two captions may be, in percent (50-100), before the second is refused. Captions under 6 words are never compared. */
+  caption_similarity: Scalars['Int']['output'];
+  /** At most this many posts to one account in any 24 hours (1-50). */
+  daily_limit: Scalars['Int']['output'];
+  /** Days back and ahead a post is compared for the same picture or video and almost the same text (0-90); 0 turns both checks off. */
+  duplicate_window_days: Scalars['Int']['output'];
+  /** Minutes that must lie between two posts to one account (0-1440); 0 lets them share a minute. */
+  min_interval_minutes: Scalars['Int']['output'];
+  /** Why publishing was stopped; empty when it runs. */
+  stop_reason: Scalars['String']['output'];
+  /** The emergency stop. While true nothing is sent: due posts wait in the queue, and posting now, sharing now and retrying are refused. */
+  stopped: Scalars['Boolean']['output'];
+  stopped_at?: Maybe<Scalars['String']['output']>;
+  /** Who stopped it; empty when it runs. */
+  stopped_by_name: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  /** Who last changed the guard; empty when nobody has. */
+  updated_by_name: Scalars['String']['output'];
+};
+
+/** The guard's limits to change; one left out or null keeps its value. */
+export type SocialPublishGuardInput = {
+  caption_similarity?: InputMaybe<Scalars['Int']['input']>;
+  daily_limit?: InputMaybe<Scalars['Int']['input']>;
+  duplicate_window_days?: InputMaybe<Scalars['Int']['input']>;
+  min_interval_minutes?: InputMaybe<Scalars['Int']['input']>;
+};
+
 /** DRAFT saves it, SCHEDULE sends it at scheduled_at, NOW sends it straight away. */
 export type SocialPublishMode =
   | 'DRAFT'
@@ -70138,6 +70708,8 @@ export type SocialScheduledPostInput = {
   first_comment?: InputMaybe<Scalars['String']['input']>;
   /** The idea this post was written from; it is marked USED. */
   idea_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Optional, on create: 8-100 letters, digits, dots, colons, dashes or underscores. The same person sending the same key again gets the post the first call made, not a second one; send a new key for each new post. */
+  idempotency_key?: InputMaybe<Scalars['String']['input']>;
   /** Picture alt text and reel settings for Instagram. */
   instagram?: InputMaybe<SocialInstagramPostOptionsInput>;
   /** What the team files it under, at most 10. An edit that leaves them out keeps the ones it had. */

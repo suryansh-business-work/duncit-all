@@ -68,6 +68,9 @@ vi.mock('../account-page/SecuritySection', () => ({
   default: () => <div>stub-security</div>,
 }));
 
+// Its own suite covers it (account-page/__tests__/BrandSocialSection.test.tsx).
+vi.mock('../account-page/BrandSocialSection', () => ({ default: () => <div>stub-brand-social</div> }));
+
 vi.mock('../account-page/LanguageSection', () => ({ default: () => <div>stub-language</div> }));
 vi.mock('../account-page/comm-preference', () => ({ default: () => <div>stub-comm-pref</div> }));
 vi.mock('../account-page/PrivacyDataEntryCard', () => ({
@@ -194,6 +197,7 @@ describe('AccountPage', () => {
     expect(screen.getByText('Date of birth: fmt(1990-01-01)')).toBeInTheDocument();
     expect(screen.getByText('stub-completion')).toBeInTheDocument();
     expect(screen.getByText('stub-security')).toBeInTheDocument();
+    expect(screen.getByText('stub-brand-social')).toBeInTheDocument();
   });
 
   it('renders em-dashes for missing phone/location/dob', async () => {

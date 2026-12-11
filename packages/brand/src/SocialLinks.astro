@@ -2,51 +2,59 @@
 /**
  * Where to find Duncit. One row of brand marks, the same on every site.
  *
- * The accounts are the company's, not any one site's, so the list lives here
- * rather than in four site-configs that could drift apart the day a handle
- * changes. A site can still override it — pass `accounts` — but nothing has to.
+ * The profiles are Marketing's (Marketing → Social Accounts → Profile Links):
+ * baked in while the site is built (brandSocialLinksPlugin, so search engines
+ * and no-JS visitors see them), then refreshed in the browser when
+ * `graphqlUrl` is given, so a Marketing change shows without a redeploy. A
+ * renderer that read the list itself (the CMS site, per request) passes it as
+ * `links`. No profiles switched on: the row stays hidden, heading and all.
  *
- * Every one of these leaves the site, so each opens in a new tab and says so to
- * a screen reader. No external-link glyph: beside a brand mark it reads as
- * clutter, and the new tab is already announced.
+ * Every one of these leaves the site, so each opens in a new tab and says so
+ * in its accessible name; the hover text is Marketing's, else "Follow Duncit
+ * on …". No external-link glyph: beside a brand mark it reads as clutter.
  *
  * Plain CSS, not Tailwind utilities: this package is outside every site's
- * Tailwind source scan, so utilities written here compile to nothing.
+ * Tailwind source scan, so utilities written here compile to nothing. Global
+ * (class-prefixed) because the browser refresh draws rows Astro never scoped.
  */
+import type { BrandSocialLink } from '@duncit/utils';
 import { cmsBlockProps } from './cms-block';
-import { DUNCIT_SOCIAL_URLS } from './social-accounts';
-
-interface Account {
-  /** Font Awesome brand class, e.g. `fa-instagram`. */
-  icon: string;
-  label: string;
-  href: string;
-}
-
-const DUNCIT_SOCIAL: Account[] = [
-  { icon: 'fa-instagram', label: 'Instagram', href: DUNCIT_SOCIAL_URLS.instagram },
-  { icon: 'fa-linkedin-in', label: 'LinkedIn', href: DUNCIT_SOCIAL_URLS.linkedin },
-  { icon: 'fa-facebook-f', label: 'Facebook', href: DUNCIT_SOCIAL_URLS.facebook },
-];
+import { siteT, type SiteTranslate } from './site-i18n';
+import { bakedBrandSocialLinks, socialLinksCopy } from './social-accounts';
+import { socialLinkView } from './social-links-view';
 
 interface Props {
-  accounts?: Account[];
   heading?: string | null;
   class?: string;
+  /** The browser's GraphQL endpoint; when given, the row refreshes after load. */
+  graphqlUrl?: string;
+  /** Profiles the renderer already read; defaults to the build's. */
+  links?: BrandSocialLink[];
+  t?: SiteTranslate;
 }
 
-const { accounts = DUNCIT_SOCIAL, heading = null, class: className = '' } = Astro.props;
+const { heading = null, class: className = '', graphqlUrl, links = bakedBrandSocialLinks(), t = siteT } = Astro.props;
+const copy = socialLinksCopy(t);
+const views = links.map((link) => socialLinkView(link, copy));
 ---
 
-<div class:list={['social-links', className]} data-cms-block="social-links" data-cms-props={cmsBlockProps(Astro.props)}>
+<div
+  class:list={['social-links', className]}
+  data-social-links
+  data-graphql={graphqlUrl}
+  data-copy={JSON.stringify(copy)}
+  data-cms-block="social-links"
+  data-cms-props={cmsBlockProps(Astro.props)}
+  hidden={views.length === 0}
+>
   {heading && <h3 class="social-links-heading">{heading}</h3>}
-  <ul class="social-links-list">
+  <ul class="social-links-list" data-social-links-list>
     {
-      accounts.map((account) => (
+      views.map((view) => (
         <li>
-          <a href={account.href} target="_blank" rel="noopener noreferrer">
-            <i class={`fa-brands ${account.icon}`} aria-hidden="true" />
-            <span class="social-links-sr">{account.label} — opens in a new tab</span>
+          <a href={view.href} target="_blank" rel="noopener noreferrer" title={view.title}>
+            <i class={view.icon} aria-hidden="true" />
+            <span class="social-links-sr">{view.label}</span>
           </a>
         </li>
       ))
@@ -54,7 +62,17 @@ const { accounts = DUNCIT_SOCIAL, heading = null, class: className = '' } = Astr
   </ul>
 </div>
 
-<style>
+<script>
+  import { refreshSocialLinks } from './social-links-dom';
+
+  void refreshSocialLinks();
+</script>
+
+<style is:global>
+  .social-links[hidden] {
+    display: none;
+  }
+
   .social-links-heading {
     margin: 0 0 0.75rem;
     font-family: var(--font-head, system-ui, sans-serif);
@@ -67,6 +85,7 @@ const { accounts = DUNCIT_SOCIAL, heading = null, class: className = '' } = Astr
 
   .social-links-list {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
     margin: 0;
@@ -89,6 +108,12 @@ const { accounts = DUNCIT_SOCIAL, heading = null, class: className = '' } = Astr
   .social-links-list a:hover {
     color: var(--color-primary, #ff5757);
     border-color: var(--color-primary, #ff5757);
+  }
+  .social-links-list a:focus-visible {
+    color: var(--color-primary, #ff5757);
+    border-color: var(--color-primary, #ff5757);
+    outline: 2px solid var(--color-primary, #ff5757);
+    outline-offset: 2px;
   }
 
   /* The accessible name, kept out of the layout. */

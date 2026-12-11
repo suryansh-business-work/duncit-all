@@ -78,6 +78,8 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // Pushes a notice to every phone on an older version of an app: real people, at once.
+  'notifyOutdatedAppUsers',
   // An order a staff member places for a shopper (it can spend coins), a repeat order that
   // charges again on its own, and a table's food order: each is money the person agreed to.
   'storePlaceOrder',
@@ -103,6 +105,11 @@ const CONFIRM_FIELDS = new Set([
   'compareClickstreamSession',
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
+  // The Publishing Guard: one switch stops every post from going out, and its limits decide what may be scheduled at all.
+  'setSocialPublishingStopped',
+  'saveSocialPublishGuard',
+  // Duncit's own social profiles: a save changes every website, app and portal at once.
+  'saveBrandSocialLinks',
   // Which outside vendor receives people's PAN and Aadhaar numbers (and bills per check), and the daily caps.
   'updateVerificationSettings',
   // What every recording is read with, where recordings may be sent, and how long words are kept.
@@ -169,6 +176,8 @@ const CONFIRM_FIELDS = new Set([
   'reviewEmployeeExpense',
   'addHrCompensation',
   'updateFinanceSettings',
+  // Whether any GST is charged at all on every new bill.
+  'updateGstRegistration',
   'setHostDeductions',
   'setVenueDeductions',
   'setClubAdminCommission',
@@ -446,6 +455,34 @@ const CONFIRM_FIELDS = new Set([
   'saveOnboardingCallbackHook',
   'testOnboardingCallbackHook',
   'retryOnboardingDelivery',
+  // MCP coverage audit (2026-12-11): each of these reaches a real person outside Duncit or moves
+  // value, yet asked nobody. A lead's call or email dials or mails that person for real (an AI
+  // call puts an AI voice on the line); a notification can push to every member's phone at once;
+  // a WhatsApp campaign retry messages its failed recipients again; and the coin settings and
+  // withdrawal floors decide what every member's coins are worth and when anyone can be paid.
+  'callVenueLeadContact',
+  'callHostLeadContact',
+  'callEcommLeadContact',
+  'callCrmLeadContact',
+  'emailVenueLeadContact',
+  'emailHostLeadContact',
+  'emailEcommLeadContact',
+  'emailCrmLeadContact',
+  'startCrmAiCall',
+  'startCrmPortalCall',
+  'createNotification',
+  'retryWaCampaign',
+  'updateCoinSettings',
+  'updateWithdrawalMinimums',
+  // The same audit against the CA tax review pack (2026-12-07): settings that decide what every
+  // buyer is charged or refunded, and the tax on it — the GST rate on venue food, GST on rental
+  // deposits, a venue's cancellation refund tiers, gift card amounts and fees, and the pet store's
+  // shipping and cash-on-delivery fees. (A commission offer is saved as a draft; going live asks.)
+  'updateFoodTaxDefaults',
+  'setVenueRentalDepositGst',
+  'setVenueCancellationTrigger',
+  'updateGiftCardSettings',
+  'storeSaveSettings',
 ]);
 
 /** Words that mean a mutation reaches people or systems outside Duncit. */
@@ -478,6 +515,8 @@ const OUTWARD_WORDS = new Set([
  * notifies everybody on it.
  */
 const OUTWARD_FIELDS = new Set([
+  // An in-app notice that is also pushed to people's phones (scope GLOBAL: every active member).
+  'createNotification',
   // Google Drive: every change is made in Google's Drive, and a share can email the person.
   'createGoogleDriveFolder',
   'renameGoogleDriveFile',

@@ -145,13 +145,18 @@ export async function invoiceDataForPayment(
   options: { paymentMethod: string; currencySymbol?: string }
 ): Promise<InvoiceData> {
   const [fs, photos] = await Promise.all([getFinanceSettings(), invoiceLinePhotos(doc)]);
+  // Read off the payment, never the current switch: a bill charged no GST is a
+  // plain invoice with no GSTIN, and one that was charged GST stays a tax invoice.
+  const taxed = (Number(doc.gst_pct) || 0) > 0;
   return {
     invoice_no: doc.invoice_no ?? '',
     invoice_date: doc.paid_at ?? doc.created_at,
     ...invoiceBillTo(doc),
+    // A buyer's GSTIN only means something on a tax invoice.
+    ...(taxed ? {} : { customer_gstin: undefined }),
     business_name: fs.business_name,
     business_address: fs.business_address,
-    business_gstin: fs.business_gstin,
+    business_gstin: taxed ? fs.business_gstin : '',
     currency_symbol: options.currencySymbol ?? fs.currency_symbol,
     items: buildInvoiceItems(doc, photos),
     subtotal: doc.subtotal,
@@ -171,7 +176,7 @@ export async function invoiceDataForPayment(
     // Frozen on the payment, never re-derived: the offer's % and what it took off.
     smart_incentive_pct: doc.smart_incentive_pct ?? 0,
     smart_incentive_amount: doc.smart_incentive_amount ?? 0,
-    invoice_label: fs.invoice_label,
+    invoice_label: taxed ? fs.invoice_label : 'INVOICE',
     invoice_support_email: fs.invoice_support_email,
     invoice_support_phone: fs.invoice_support_phone,
     invoice_footer_note: fs.invoice_footer_note,

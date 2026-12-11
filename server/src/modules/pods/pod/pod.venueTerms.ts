@@ -21,9 +21,11 @@ export interface VenueTermsInput {
 }
 
 /**
- * The pod's min paid guests to store (null without an offer, at the host's own
- * venue and from builds that do not send it), after holding the host's payout
- * at that minimum above ₹0.
+ * The pod's min paid guests to store (null without an offer and at the host's
+ * own venue), after holding the host's payout at that minimum above ₹0. A paid
+ * pod whose host names none — older builds never send it — stores the venue's
+ * minimum less the host's seat: the same number its least payout is worked out
+ * at, so the booking cutoff always checks what the host was shown.
  */
 export async function hostTermsForOffer(
   input: VenueTermsInput,
@@ -32,13 +34,14 @@ export async function hostTermsForOffer(
   discount: Readonly<CommissionDiscount>
 ): Promise<number | null> {
   if (!offer || offer.own || !offer.priced || !venueId) return null;
-  const { assertHostEarnsAtMinimum, bookingPayout, cleanMinPaidGuests } = await import(
+  const { assertHostEarnsAtMinimum, bookingPayout, cleanMinPaidGuests, defaultMinPaidGuests } = await import(
     '@modules/venues/venueOffer/venueOffer.payout'
   );
   const spots = Math.max(0, Math.floor(Number(input.no_of_spots) || 0));
-  const minPaid = cleanMinPaidGuests(input.min_paid_guests, spots);
+  const named = cleanMinPaidGuests(input.min_paid_guests, spots);
   const ticket = Math.max(0, Number(input.pod_amount) || 0);
-  if (isFreePod({ pod_type: input.pod_type }) || offer.request.model === FREE_OFFER_MODEL || ticket <= 0) return minPaid;
+  if (isFreePod({ pod_type: input.pod_type }) || offer.request.model === FREE_OFFER_MODEL || ticket <= 0) return named;
+  const minPaid = named ?? defaultMinPaidGuests(offer.priced.min_guests, spots);
   const payout = await bookingPayout(
     {
       model: offer.request.model,

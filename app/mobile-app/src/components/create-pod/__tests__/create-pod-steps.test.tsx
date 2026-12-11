@@ -761,6 +761,36 @@ describe('VenueOfferStep', () => {
       await waitFor(() => expect(form?.getValues('min_paid_guests_text')).toBe(''));
     });
 
+    it("fills an empty minimum with the venue's own once the server's payout names it", async () => {
+      let form: UseFormReturn<CreatePodFormValues, any, CreatePodFormValues> | undefined;
+      renderWithProviders(
+        <OfferHarness initial={paid} quote={{ ...noQuote, payout }} onForm={(f) => (form = f)} />,
+      );
+      await waitFor(() => expect(form?.getValues('min_paid_guests_text')).toBe('8'));
+      expect(screen.getByTestId('field-min_paid_guests_text')).toHaveProp('value', '8');
+    });
+
+    it("never replaces a minimum the host typed with the venue's own", () => {
+      let form: UseFormReturn<CreatePodFormValues, any, CreatePodFormValues> | undefined;
+      renderWithProviders(
+        <OfferHarness
+          initial={{ ...paid, min_paid_guests_text: '5' }}
+          quote={{ ...noQuote, payout }}
+          onForm={(f) => (form = f)}
+        />,
+      );
+      expect(form?.getValues('min_paid_guests_text')).toBe('5');
+    });
+
+    it("fills no minimum at the host's own venue, even when a payout names one", () => {
+      useMeStore.setState({ data: { me: { user_id: 'me-1' } as unknown as MeData['me'] } });
+      let form: UseFormReturn<CreatePodFormValues, any, CreatePodFormValues> | undefined;
+      renderWithProviders(
+        <OfferHarness initial={paid} quote={{ ...noQuote, payout }} onForm={(f) => (form = f)} />,
+      );
+      expect(form?.getValues('min_paid_guests_text')).toBe('');
+    });
+
     it('keeps a minimum typed at another partner’s venue', () => {
       let form: UseFormReturn<CreatePodFormValues, any, CreatePodFormValues> | undefined;
       renderWithProviders(

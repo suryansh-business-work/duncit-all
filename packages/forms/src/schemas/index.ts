@@ -200,6 +200,12 @@ export {
   type FoodTaxDefaultsValues,
   type VenueFoodTaxValues,
 } from './food-tax';
+export {
+  GST_REGISTRATION_PCT_MAX,
+  makeGstRegistrationSchema,
+  type GstRegistrationOutput,
+  type GstRegistrationValues,
+} from './gst-registration';
 export { makeRentalItemsSchema, type RentalItemsOutput } from './rental-items';
 export { makeMarkRentalSchema, type MarkRentalOutput, type MarkRentalValues } from './mark-rental';
 export { makeRentalProofSchema, type RentalProofFormValues, type RentalProofOutput } from './rental-proof';

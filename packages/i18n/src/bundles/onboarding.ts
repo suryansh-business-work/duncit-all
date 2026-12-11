@@ -333,6 +333,8 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
       socialYoutube: 'YouTube',
       socialFacebook: 'Facebook',
       socialWebsite: 'Duncit Website',
+      socialProfilesMoved:
+        'Duncit’s Facebook, Instagram, YouTube, X and other profiles are now set in Marketing › Social Accounts › Profile Links, and these pages show them from there. Only the website link is set here.',
       socialLinkInvalid: 'Enter a full link starting with https://',
       saved: 'Onboarding intro saved.',
       saveFailed: 'Could not save the onboarding intro.',

@@ -57,6 +57,20 @@ describe('makeOfferRules', () => {
     expect(rules.floor(values())).toMatchObject({ min: 200 });
     expect(rules.floor(values({ venue_offer_model: 'FLAT' }))).toBeNull();
   });
+
+  it('names the venue as the host’s own only when the signed-in host owns it', () => {
+    const owned = [
+      { ...venue, owner_user_id: 'host-1' },
+      { ...venue, id: 'v2', owner_user_id: null },
+    ];
+    const mine = makeOfferRules(owned, t, 'host-1');
+    expect(mine.ownVenue(values())).toBe(true);
+    expect(mine.ownVenue(values({ venue_id: 'v2' }))).toBe(false);
+    expect(mine.ownVenue(values({ venue_id: 'other' }))).toBe(false);
+    expect(makeOfferRules(owned, t, 'host-2').ownVenue(values())).toBe(false);
+    // Before the account loads nobody owns anything.
+    expect(makeOfferRules(owned, t).ownVenue(values())).toBe(false);
+  });
 });
 
 describe('Create Pod schema with the venue minimums', () => {

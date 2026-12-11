@@ -8,6 +8,7 @@ import { GraphQLError } from 'graphql';
 import {
   assertHostEarnsAtMinimum,
   cleanMinPaidGuests,
+  defaultMinPaidGuests,
   effectiveMinPaidGuests,
   maxPaidGuests,
   payoutInputsOf,
@@ -51,6 +52,19 @@ describe('paid guests', () => {
     expect(effectiveMinPaidGuests(null, 30, 12)).toBe(11);
     // A one-spot pod still needs one guest.
     expect(effectiveMinPaidGuests(null, 6, 1)).toBe(1);
+  });
+
+  it('the minimum stored when the host names none: the venue’s own less the host’s seat, the same number its least payout is worked out at', () => {
+    expect(defaultMinPaidGuests(6, 12)).toBe(5);
+    expect(defaultMinPaidGuests(6, 12)).toBe(effectiveMinPaidGuests(null, 6, 12));
+    // A venue paid for whoever comes still needs one paying guest; one asking more than the pod sells is held to what it sells.
+    expect(defaultMinPaidGuests(0, 12)).toBe(1);
+    expect(defaultMinPaidGuests(30, 12)).toBe(11);
+  });
+
+  it('no minimum at all for a pod that sells no paid seat', () => {
+    expect(defaultMinPaidGuests(6, 1)).toBeNull();
+    expect(defaultMinPaidGuests(6, 0)).toBeNull();
   });
 });
 

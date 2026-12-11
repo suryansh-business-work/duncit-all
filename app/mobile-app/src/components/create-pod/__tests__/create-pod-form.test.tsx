@@ -718,8 +718,8 @@ describe('minimum paid guests beside the offer', () => {
       no_of_spots_text: '20',
       ...over,
     });
-  const minIssues = (values: CreatePodFormValues) =>
-    (createPodSchema.safeParse(values).error?.issues ?? [])
+  const minIssues = (values: CreatePodFormValues, schema = createPodSchema) =>
+    (schema.safeParse(values).error?.issues ?? [])
       .filter((issue) => issue.path[0] === 'min_paid_guests_text')
       .map((issue) => issue.message);
 
@@ -729,13 +729,41 @@ describe('minimum paid guests beside the offer', () => {
     expect(asksMinPaidGuests({ pod_type: 'PAID', venue_offer_model: 'FREE' })).toBe(false);
   });
 
-  it("takes none, or 1 up to the spots less the host's own seat", () => {
-    expect(minIssues(offering())).toEqual([]);
+  it("takes 1 up to the spots less the host's own seat", () => {
+    expect(minIssues(offering({ min_paid_guests_text: '1' }))).toEqual([]);
     expect(minIssues(offering({ min_paid_guests_text: '19' }))).toEqual([]);
     expect(minIssues(offering({ min_paid_guests_text: '20' }))).toEqual([
       'Enter a whole number from 1 to 19',
     ]);
     expect(minIssues(offering({ min_paid_guests_text: '0' }))).toHaveLength(1);
+  });
+
+  it.each(['', '   '])('is required beside a priced offer (%j)', (typed) => {
+    expect(minIssues(offering({ min_paid_guests_text: typed }))).toEqual([
+      'Enter a whole number from 1 to 19',
+    ]);
+  });
+
+  it("may stay empty at the host's own venue, where a number typed is still checked", () => {
+    const ownVenue = makeCreatePodSchema(
+      undefined,
+      undefined,
+      undefined,
+      null,
+      undefined,
+      () => true,
+    );
+    expect(minIssues(offering(), ownVenue)).toEqual([]);
+    expect(minIssues(offering({ min_paid_guests_text: '20' }), ownVenue)).toEqual([
+      'Enter a whole number from 1 to 19',
+    ]);
+  });
+
+  it('may stay empty while the pod sells no paid seat, but refuses any number then', () => {
+    expect(minIssues(offering({ no_of_spots_text: '1' }))).toEqual([]);
+    expect(minIssues(offering({ no_of_spots_text: '1', min_paid_guests_text: '1' }))).toEqual([
+      'Enter a whole number from 1 to 0',
+    ]);
   });
 
   it('is not checked for a free pod, which has no paid guests', () => {

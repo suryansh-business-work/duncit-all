@@ -31,6 +31,7 @@ import { askDuncitDemos } from './utils/ask-duncit';
 import { venueKitDemos } from './utils/venue-kit';
 import { screenScrollDemos } from './utils/screen-scroll';
 import { productDomainsDemos } from './utils/product-domains';
+import { brandSocialLinksDemos } from './utils/brand-social-links';
 import { hrPayDemos } from './utils/hr-pay';
 import { aiLimitsDemos } from './utils/ai-limits';
 import { studioMenuDemos } from './utils/studio-menu';
@@ -68,6 +69,7 @@ export default defineDemos('utils', [
   ...venueKitDemos,
   ...screenScrollDemos,
   ...productDomainsDemos,
+  ...brandSocialLinksDemos,
   ...hrPayDemos,
   ...aiLimitsDemos,
   ...studioMenuDemos,

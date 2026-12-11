@@ -36,6 +36,15 @@ export const TOOL_KIND: Readonly<Record<string, Vocabulary>> = {
   CURATED: { key: 'mcp.kind.curated', color: 'default' },
 };
 
+/** Why an API operation is not an MCP tool (catalog/coverage-classes.ts on the server). */
+export const EXPOSURE_CLASS: Readonly<Record<string, Vocabulary>> = {
+  SECURITY_RESTRICTED: { key: 'mcp.exposure.securityRestricted', color: 'error' },
+  HUMAN_ONLY: { key: 'mcp.exposure.humanOnly', color: 'warning' },
+  SYSTEM_ONLY: { key: 'mcp.exposure.systemOnly', color: 'default' },
+  SERVED_BY_OTHER_TOOL: { key: 'mcp.exposure.servedByOtherTool', color: 'success' },
+  OPTIONAL: { key: 'mcp.exposure.optional', color: 'info' },
+};
+
 /** A connection's state: ACTIVE, REVOKED or EXPIRED. */
 export const CONNECTION_STATUS: Readonly<Record<string, Vocabulary>> = {
   ACTIVE: { key: 'mcp.connectionStatus.active', color: 'success' },

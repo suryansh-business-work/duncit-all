@@ -15,12 +15,14 @@ import {
   TextField,
 } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
 import { AppGlyph } from '../AppIdentity';
 import { targetKey } from '../labels';
 import { LATEST_RELEASE_PREFLIGHT, RELEASE_PREFLIGHT, type ReleasePreflight } from '../queries';
 import { PreflightChecks, PreflightFacts } from './PreflightFacts';
+import { ReleaseNotesEditor } from './release-notes';
 import { useReleaseAction, type ReleaseRequest } from './useReleaseAction';
 
 /** The shares a staged rollout can start at; everyone is the default. */
@@ -48,6 +50,8 @@ function usePreflight(request: ReleaseRequest) {
   return {
     preflight: one.data?.releasePreflight ?? latest.data?.latestReleasePreflight ?? null,
     error: one.error ?? latest.error,
+    // Only the query this request runs is not skipped; reading it again shows the checks as they now stand.
+    refetch: () => fireAndForget(request.kind === 'build' ? one.refetch() : latest.refetch(), logs.portal.tech, 'ReleaseDialog', 'recheck'),
   };
 }
 
@@ -57,14 +61,16 @@ interface BodyProps {
   onRollout: (pct: number) => void;
   acknowledged: boolean;
   onAcknowledge: (value: boolean) => void;
+  onNotesSaved: () => void;
 }
 
-function ReleaseBody({ preflight, rolloutPct, onRollout, acknowledged, onAcknowledge }: Readonly<BodyProps>) {
+function ReleaseBody({ preflight, rolloutPct, onRollout, acknowledged, onAcknowledge, onNotesSaved }: Readonly<BodyProps>) {
   const { t } = useTranslation();
   return (
     <Stack spacing={2}>
       {!preflight.can_release && <Alert severity="error">{t('techMobile.releaseBlocked')}</Alert>}
       <PreflightFacts preflight={preflight} />
+      {preflight.production && <ReleaseNotesEditor preflight={preflight} onSaved={onNotesSaved} />}
       <Divider />
       <PreflightChecks checks={preflight.checks} />
       {preflight.staged_rollout && (
@@ -101,7 +107,7 @@ function ReleaseBody({ preflight, rolloutPct, onRollout, acknowledged, onAcknowl
  */
 export default function ReleaseDialog({ request, onClose, onReleased }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { preflight, error } = usePreflight(request);
+  const { preflight, error, refetch } = usePreflight(request);
   const { release, busy } = useReleaseAction(() => {
     onReleased();
     onClose();
@@ -129,6 +135,7 @@ export default function ReleaseDialog({ request, onClose, onReleased }: Readonly
             onRollout={setRolloutPct}
             acknowledged={acknowledged}
             onAcknowledge={setAcknowledged}
+            onNotesSaved={refetch}
           />
         )}
       </DialogContent>

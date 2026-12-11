@@ -1,5 +1,6 @@
 import { Schema, model, type Document, Types } from 'mongoose';
 import type { UserPlatform } from '@modules/access/user/user.activity';
+import { APP_BUILD_APPS, type AppBuildApp } from '@modules/platform/appBuild/appBuild.model';
 
 export type NotificationScope = 'GLOBAL' | 'LOCATION' | 'ZONE' | 'USER' | 'AUDIENCE_LIST';
 
@@ -135,6 +136,12 @@ export interface IExpoPushToken extends Document {
   user_id: Types.ObjectId;
   token: string;
   platform?: string | null;
+  /**
+   * Which of Duncit's apps registered it (DUNCIT, CRM or VENUE), read from the
+   * build's own headers. Null on a token from before it was stamped: those all
+   * came from the member app, the only one that registered.
+   */
+  app?: AppBuildApp | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -144,6 +151,7 @@ const expoPushTokenSchema = new Schema<IExpoPushToken>(
     user_id: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     token: { type: String, required: true, unique: true },
     platform: { type: String, default: null },
+    app: { type: String, enum: [...APP_BUILD_APPS, null], default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

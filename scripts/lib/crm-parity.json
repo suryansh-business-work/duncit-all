@@ -7,6 +7,7 @@
     "aiImproveRichText": "Improve with AI. The portal calls it through the shared @duncit/rich-text package.",
     "aiMonitoringConfig": "The AI Monitoring notice. The portal reads it through the shared @duncit/ai-monitoring package.",
     "attachCrmDeviceCallRecording": "The phone's own call log: a SIM call's recording is attached to the lead. A browser has no call log.",
+    "brandSocialLinks": "Follow Duncit (the More tab). The portal shows the same links on the shared shell's Profile page, whose query lives in @duncit/utils (BRAND_SOCIAL_LINKS_QUERY).",
     "clickstreamClientConfig": "Usage analytics (Clickstream & Behaviour): the app collects its own screens, taps and timings under these switches, as the member app and mWeb do. The portal has no clickstream capture of its own.",
     "completeTwoFactorLogin": "Sign-in. The portal signs in through the shared shell's login page.",
     "createEnvEntry": "Twilio and Vobiz settings inside the app. The portal's Configure Twilio / Configure Vobiz link opens the Tech portal instead.",

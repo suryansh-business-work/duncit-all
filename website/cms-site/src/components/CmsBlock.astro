@@ -13,6 +13,7 @@ import AppDownload from '@duncit/brand/AppDownload.astro';
 import SocialLinks from '@duncit/brand/SocialLinks.astro';
 import PolicyStrip from '@duncit/brand/PolicyStrip.astro';
 import ApplyButton from '@duncit/brand/ApplyButton.astro';
+import { readBrandSocialLinks } from '@duncit/brand/social-accounts';
 import type { SiteTranslate } from '@duncit/brand/site-i18n';
 import { list, record, text } from '../lib/props';
 // The internal address the server reads with; the `graphqlUrl` prop is the browser's.
@@ -38,7 +39,8 @@ const stores = list(props.stores).map(record).map((s) => ({
   url: text(s.url) || null,
 }));
 const policies = list(props.policies).map(record).map((p) => ({ slug: text(p.slug), title: text(p.title) }));
-const accounts = list(props.accounts).map(record).map((a) => ({ icon: text(a.icon), label: text(a.label), href: text(a.href) }));
+// Marketing's profiles, read per request like the page itself (offline: the documented fallback).
+const socialLinks = block === 'social-links' ? await readBrandSocialLinks(serverGraphqlUrl()) : [];
 ---
 
 {block === 'newsletter' && (
@@ -83,7 +85,7 @@ const accounts = list(props.accounts).map(record).map((a) => ({ icon: text(a.ico
     t={t}
   />
 )}
-{block === 'social-links' && <SocialLinks accounts={accounts.length ? accounts : undefined} heading={text(props.heading) || null} />}
+{block === 'social-links' && <SocialLinks links={socialLinks} heading={text(props.heading) || null} graphqlUrl={graphqlUrl} t={t} />}
 {block === 'policy-strip' && policies.length > 0 && (
   <PolicyStrip policies={policies} baseUrl={text(props.baseUrl) || undefined} heading={text(props.heading) || undefined} t={t} />
 )}

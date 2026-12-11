@@ -14,13 +14,15 @@ interface Props {
   contact: CheckoutContact | null;
   contactLoading: boolean;
   addressRequired: boolean;
+  /** Whether this bill carries GST. Without it the buyer's GSTIN goes on no invoice, so it is not asked for. */
+  gstCharged?: boolean;
 }
 
 /**
  * Checkout contact + billing block: a read-only contact summary (edited from the
  * profile, not here) over the Billing address and GST details accordions.
  */
-export default function CheckoutContactFields({ control, fieldSx, mainAddress, hasMainAddress, contact, contactLoading, addressRequired }: Readonly<Props>) {
+export default function CheckoutContactFields({ control, fieldSx, mainAddress, hasMainAddress, contact, contactLoading, addressRequired, gstCharged = true }: Readonly<Props>) {
   return (
     <Stack spacing={1.5} data-testid="checkout-contact-fields">
       <ContactSummaryCard control={control} contact={contact} loading={contactLoading} />
@@ -31,7 +33,7 @@ export default function CheckoutContactFields({ control, fieldSx, mainAddress, h
         hasMainAddress={hasMainAddress}
         addressRequired={addressRequired}
       />
-      <GstSection control={control} fieldSx={fieldSx} />
+      {gstCharged && <GstSection control={control} fieldSx={fieldSx} />}
     </Stack>
   );
 }

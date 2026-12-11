@@ -344,3 +344,15 @@ Coverage is 100/100/100/100 on `src/**` with the barrels excluded (`src/index.ts
 reports its bundle through the `serverTranslationSeed` query, so "Import app keys" seeds client
 and email keys together. MJML templates read copy as `{{t:<key>}}` and `sendEmail` resolves the
 recipient's language from `profile.locale` — no call site passes a locale.
+
+## Duncit's social profiles — `brand-social`
+
+The words around `brandSocialLinks`, so every surface says the same thing. Each takes the surface's `t` and
+reads `ui.brandSocial.*` with literal keys (the gate sees them).
+
+| Export | Says |
+| --- | --- |
+| `brandSocialTitle(t)` | "Follow Duncit" |
+| `brandSocialName(t, platform)` | "Instagram", "X", … (an unknown network answers its own id) |
+| `brandSocialTooltip(t, platform, tooltip)` | Marketing's hover text, trimmed, else "Follow Duncit on Instagram" |
+| `brandSocialLinkLabel(t, platform)` | "Instagram (opens in a new tab)": the link's accessible name |

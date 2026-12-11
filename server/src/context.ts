@@ -6,6 +6,8 @@ import { isSessionSealed } from '@modules/access/auth/session-seal';
 import { effectiveRoles } from '@modules/access/auth/current-roles';
 import { consentFromRequest, type TrackingConsent } from '@utils/consent';
 import { platformFromRequest, trackUserActivity } from '@modules/access/user/user.activity';
+import { trackInstalledVersion } from '@modules/platform/mobileApp/installs/installTracker';
+import { logs } from '@observability/log';
 import {
   isPortalSessionPending,
   type PortalSessionClaim,
@@ -182,6 +184,11 @@ export async function buildContext({
     typeof rawDuid === 'string' && rawDuid.trim()
       ? rawDuid.trim().slice(0, 100)
       : duidFromArray;
+  // Tech > Mobile Applications > Installed versions: throttled, never awaited, never throws.
+  // Never awaited: the request does not wait on it. It logs its own failures; this catches anything it missed.
+  if (user) {
+    trackInstalledVersion(req, user.id, device_id).catch((error: unknown) => logs.server.warn('mobileApp', 'installVersion', { error }));
+  }
   const rawNoRedis = req.headers['x-no-redis'];
   const noRedis = (Array.isArray(rawNoRedis) ? rawNoRedis[0] : rawNoRedis) === 'true';
   return {

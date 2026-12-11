@@ -239,6 +239,22 @@ export {
   type ProductDomains,
 } from './product-domains';
 export {
+  BRAND_SOCIAL_HOSTS,
+  BRAND_SOCIAL_LIMITS,
+  BRAND_SOCIAL_LINKS_QUERY,
+  BRAND_SOCIAL_LINKS_TIMEOUT_MS,
+  BRAND_SOCIAL_PLATFORMS,
+  brandSocialUrlIssue,
+  fetchBrandSocialLinks,
+  isBrandSocialHost,
+  isBrandSocialPlatform,
+  visibleBrandSocialLinks,
+  type BrandSocialLink,
+  type BrandSocialLinkSetting,
+  type BrandSocialPlatform,
+  type BrandSocialUrlIssue,
+} from './brand-social-links';
+export {
   GENERIC_ERROR_MESSAGE,
   OFFLINE_MESSAGE,
   firstGraphQLError,

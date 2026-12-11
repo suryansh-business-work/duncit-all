@@ -36,6 +36,9 @@ vi.mock('@duncit/media-picker', async (importOriginal) => ({
   ),
 }));
 
+// Its own suite covers it (FollowDuncitSection.test.tsx).
+vi.mock('../src/chrome/ProfilePage/details/FollowDuncitSection', () => ({ FollowDuncitSection: () => <div data-testid="stub-follow-duncit" /> }));
+
 import { DetailsTab } from '../src/chrome/ProfilePage/details/DetailsTab';
 import {
   MY_PROFILE_DETAILS,
@@ -101,6 +104,7 @@ describe('DetailsTab — reading', () => {
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument();
     expect(privateSwitch()).toBeChecked();
     expect(screen.getByTestId('profile-role-SUPER_ADMIN')).toHaveTextContent('Super Admin');
+    expect(screen.getByTestId('stub-follow-duncit')).toBeInTheDocument();
     expect(screen.queryByTestId('profile-details-error')).not.toBeInTheDocument();
   });
 

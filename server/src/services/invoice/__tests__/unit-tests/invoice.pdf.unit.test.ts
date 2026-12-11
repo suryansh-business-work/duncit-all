@@ -225,6 +225,21 @@ describe('generateInvoicePdf totals block', () => {
     expect(without).not.toContain('Round off');
   });
 
+  it('prints the taxable value and the GST row on a bill that was charged GST', async () => {
+    const text = await texts(base);
+
+    expect(text).toEqual(expect.arrayContaining(['Taxable value', 'GST (18%)', 'INR 152.54']));
+    expect(text).not.toContain('Subtotal');
+  });
+
+  it('prints a plain subtotal and no tax lines on a bill charged no GST', async () => {
+    const text = await texts({ ...base, subtotal: 1000, gst_amount: 0, gst_pct: 0 });
+
+    expect(text).toEqual(expect.arrayContaining(['Subtotal', 'INR 1000.00']));
+    expect(text).not.toContain('Taxable value');
+    expect(text.some((t) => t.startsWith('GST ('))).toBe(false);
+  });
+
   it('prints both coin rows, flooring fractional coins', async () => {
     const text = await texts({ ...base, coins_redeemed: 40.9, coins_earned: 12 });
 

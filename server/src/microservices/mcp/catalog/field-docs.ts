@@ -14,7 +14,9 @@ import { MARKETING_ALERT_DOCS } from './docs/marketing-alerts.docs';
 import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
 import { SIGNOZ_DOCS } from './docs/signoz.docs';
+import { SCHEDULED_JOB_DOCS } from './docs/scheduled-jobs.docs';
 import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
+import { SOCIAL_PROFILE_LINKS_DOCS } from './docs/social-profile-links.docs';
 import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
 import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
 import { SOCIAL_COMMENT_DOCS } from './docs/social-comments.docs';
@@ -29,6 +31,7 @@ import { POD_WRITE_DOCS } from './docs/pods-writes.docs';
 import { PARTNER_ONBOARDING_DOCS } from './docs/partners-onboarding.docs';
 import { ACCESS_FINANCE_HR_DOCS } from './docs/access-finance-hr.docs';
 import { WHATSAPP_BOT_DOCS } from './docs/whatsapp-bots.docs';
+import { FINANCE_READ_DOCS } from './docs/finance-reads.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -81,7 +84,9 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...MOBILE_APP_DOCS,
     ...OPENAI_MODEL_DOCS,
     ...SIGNOZ_DOCS,
+    ...SCHEDULED_JOB_DOCS,
     ...SOCIAL_CALENDAR_DOCS,
+    ...SOCIAL_PROFILE_LINKS_DOCS,
     ...SOCIAL_CHAT_DOCS,
     ...SOCIAL_FOLLOWER_DOCS,
     ...SOCIAL_COMMENT_DOCS,
@@ -97,6 +102,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...PARTNER_ONBOARDING_DOCS,
     ...ACCESS_FINANCE_HR_DOCS,
     ...WHATSAPP_BOT_DOCS,
+    ...FINANCE_READ_DOCS,
   })
 );
 

@@ -4,6 +4,7 @@ import {
   accessLabel,
   CALL_STATUS,
   CONNECTION_STATUS,
+  EXPOSURE_CLASS,
   GUARD_MODES,
   guardModeLabel,
   SCOPE_WRITE,
@@ -23,6 +24,7 @@ describe('MCP vocabularies', () => {
     expect(Object.keys(TOOL_RISK)).toEqual(['READ', 'WRITE', 'DESTRUCTIVE']);
     expect(Object.keys(TOOL_KIND)).toEqual(['QUERY', 'MUTATION', 'CURATED']);
     expect(Object.keys(CONNECTION_STATUS)).toEqual(['ACTIVE', 'REVOKED', 'EXPIRED']);
+    expect(Object.keys(EXPOSURE_CLASS)).toEqual(['SECURITY_RESTRICTED', 'HUMAN_ONLY', 'SYSTEM_ONLY', 'SERVED_BY_OTHER_TOOL', 'OPTIONAL']);
     expect(GUARD_MODES).toEqual(['block', 'warn']);
     expect(SCOPE_WRITE).toBe('mcp:write');
   });
@@ -33,6 +35,9 @@ describe('MCP vocabularies', () => {
     expect(vocabularyLabel(TOOL_RISK, 'DESTRUCTIVE', fallbackT)).toBe('Destructive');
     expect(vocabularyLabel(TOOL_KIND, 'CURATED', fallbackT)).toBe('Built-in');
     expect(vocabularyLabel(CONNECTION_STATUS, 'EXPIRED', fallbackT)).toBe('Expired');
+    expect(vocabularyLabel(EXPOSURE_CLASS, 'SECURITY_RESTRICTED', fallbackT)).toBe('Security restricted');
+    expect(vocabularyLabel(EXPOSURE_CLASS, 'SERVED_BY_OTHER_TOOL', fallbackT)).toBe('Served by another tool');
+    expect(vocabularyLabel(EXPOSURE_CLASS, 'HUMAN_ONLY', keyT)).toBe('<mcp.exposure.humanOnly>');
   });
 
   it('show a value the console does not know yet as it came, never a blank', () => {
@@ -48,6 +53,13 @@ describe('MCP vocabularies', () => {
       INVALID: 'error',
     });
     expect(vocabularyColors(TOOL_RISK).DESTRUCTIVE).toBe('error');
+    expect(vocabularyColors(EXPOSURE_CLASS)).toEqual({
+      SECURITY_RESTRICTED: 'error',
+      HUMAN_ONLY: 'warning',
+      SYSTEM_ONLY: 'default',
+      SERVED_BY_OTHER_TOOL: 'success',
+      OPTIONAL: 'info',
+    });
     expect(vocabularyColors(CONNECTION_STATUS).ACTIVE).toBe('success');
   });
 

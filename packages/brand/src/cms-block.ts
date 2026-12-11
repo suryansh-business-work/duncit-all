@@ -3,8 +3,9 @@
  *
  * Each block's root carries `data-cms-block="<key>"` and `data-cms-props` — the
  * JSON of the props a renderer needs to draw that block again. Functions (the
- * translator) and the environment's `graphqlUrl` are left out: a renderer
- * supplies its own. Astro escapes the attribute value, so the JSON reads back
+ * translator), the environment's `graphqlUrl` and server-read data (`links`)
+ * are left out: a renderer supplies its own. Astro escapes the attribute
+ * value, so the JSON reads back
  * intact with `JSON.parse(el.dataset.cmsProps)`.
  */
 
@@ -21,7 +22,7 @@ export const CMS_BLOCKS = {
 export type CmsBlockKey = keyof typeof CMS_BLOCKS;
 
 /** Props never serialised: the renderer brings its own. */
-const OMITTED = new Set(['t', 'graphqlUrl']);
+const OMITTED = new Set(['t', 'graphqlUrl', 'links']);
 
 /** Astro hands a parent's style scope down as a `data-astro-cid-*` prop; it is
  * build output, not something the page chose. */

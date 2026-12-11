@@ -19,6 +19,12 @@ describe('notification expo push', () => {
     const rows = await ExpoPushTokenModel.find({ token: 'ExponentPushToken[abc]' });
     expect(rows).toHaveLength(1);
     expect(String(rows[0].user_id)).toBe(b);
+    // A token saved without saying which app it is for counts as the member app's.
+    expect(rows[0].app).toBeNull();
+
+    // A build that says which app it is stamps the token with it, so a push about one app never reaches another.
+    await notificationService.saveExpoPushToken(b, 'ExponentPushToken[abc]', 'ios', 'VENUE');
+    expect((await ExpoPushTokenModel.findOne({ token: 'ExponentPushToken[abc]' }).lean())?.app).toBe('VENUE');
 
     await expect(notificationService.saveExpoPushToken(a, '  ')).rejects.toThrow(/required/i);
   });

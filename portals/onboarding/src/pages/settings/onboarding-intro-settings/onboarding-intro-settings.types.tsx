@@ -8,11 +8,8 @@ export const webLink = z
   .trim()
   .refine((value) => value === '' || WEB_LINK.test(value), { message: 'onboarding.settingsPage.socialLinkInvalid' });
 
+/** Only the website is set here: Duncit's network profiles are kept in Marketing › Social Accounts › Profile Links. */
 export const socialHandlesSchema = z.object({
-  x_url: webLink,
-  instagram_url: webLink,
-  youtube_url: webLink,
-  facebook_url: webLink,
   website_url: webLink,
 });
 
@@ -33,5 +30,5 @@ export const BLANK_ONBOARDING_INTRO: OnboardingIntroSettingsValues = {
   venue_intro_html: '',
   ecomm_intro_html: '',
   club_admin_intro_html: '',
-  social_handles: { x_url: '', instagram_url: '', youtube_url: '', facebook_url: '', website_url: '' },
+  social_handles: { website_url: '' },
 };

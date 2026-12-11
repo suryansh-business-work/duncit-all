@@ -25,6 +25,7 @@ exports:
   - 'site-meta'
   - 'seo'
   - 'social-accounts'
+  - 'brand-social-build'
   - 'SiteStructuredData.astro'
   - 'site-branding'
   - 'GoogleAnalytics.astro'
@@ -90,7 +91,7 @@ import SocialLinks from '@duncit/brand/SocialLinks.astro';
 ---
 
 <NewsletterSignup graphqlUrl={graphqlUrl} source="ADS_WEBSITE_FOOTER" variant="card" />
-<SocialLinks class="mt-5" />
+<SocialLinks class="mt-5" graphqlUrl={graphqlUrl} t={t} />
 <PolicyStrip policies={policies} baseUrl={mainSiteUrl} />
 ```
 
@@ -98,7 +99,8 @@ import SocialLinks from '@duncit/brand/SocialLinks.astro';
 `variant="inline"`. Pass `consent` to require a ticked box before the address is sent.
 `PolicyStrip` renders every policy on one wrapping row separated by pipes, and nothing at
 all when the list is empty — a build that could not reach the API shows no empty heading.
-`SocialLinks` defaults to Duncit's own accounts, so no site has to carry the handles.
+`SocialLinks` draws Duncit's own profiles from Marketing → Social Accounts → Profile Links; no
+site carries a handle. See [Duncit's social profiles](#duncits-social-profiles).
 
 ### The mobile menu
 
@@ -209,6 +211,40 @@ A server that does not answer never fails the build: it prints one
 endpoint is a staging one, else production. Declare the constant in the site's
 `src/env.d.ts` (`declare const __DUNCIT_PRODUCT_DOMAINS__: Readonly<Record<string, unknown>> | undefined;`).
 
+### Duncit's social profiles
+
+Which networks the footers show, their links and their hover text are set in
+Marketing → Social Accounts → Profile Links (the public `brandSocialLinks` query). Both
+plugins ride on the same `buildDataPlugin`; list the second beside the first:
+
+```js
+import { productDomainsPlugin } from '@duncit/brand/product-domains-build';
+import { brandSocialLinksPlugin } from '@duncit/brand/brand-social-build';
+
+export default defineConfig({ vite: { plugins: [tailwindcss(), productDomainsPlugin(), brandSocialLinksPlugin()] } });
+```
+
+1. **Build** — the plugin asks once and bakes the switched-on profiles in as
+   `__DUNCIT_BRAND_SOCIAL_LINKS__` (no `env.d.ts` entry needed; `social-accounts`
+   declares it). `SocialLinks.astro` and `SiteStructuredData.astro` (`sameAs`) render
+   them into the static HTML, so search engines and no-JS visitors see them.
+2. **Browser** — with `graphqlUrl`, `SocialLinks` asks again as the page opens
+   (`refreshSocialLinks` in `social-links-dom`) and redraws the row with the same markup,
+   so a Marketing change shows without a redeploy. No answer keeps the built row.
+3. **Offline** — a build that cannot reach the server bakes `null` and renders
+   `BRAND_SOCIAL_OFFLINE_FALLBACK` from `social-accounts`: the only handles written down
+   anywhere in the websites, equal to what the server seeds Marketing's setting with.
+   Change handles in Marketing, not there.
+
+None switched on: the row is `hidden`, heading and all. Each link opens in a new tab
+(`rel="noopener noreferrer"`); its accessible name is `brandSocialLinkLabel` ("Instagram
+(opens in a new tab)") and its `title` is Marketing's hover text, else `brandSocialTooltip`'s
+"Follow Duncit on Instagram" (`ui.brandSocial.*`, in `WEBSITE_FALLBACK` and from the
+server). Icons: Font Awesome 6.5.2 brand marks (`BRAND_SOCIAL_ICONS` in
+`social-links-view`) for all ten networks. A renderer that draws per request (the CMS
+site) reads the list itself with `readBrandSocialLinks(graphqlUrl)` and passes it as
+`links`.
+
 ## API
 
 ### `BrandLogo.astro`
@@ -309,8 +345,8 @@ export const GET: APIRoute = () => {
 <SiteStructuredData branding={branding} siteUrl={siteUrl} organizationUrl={mainSiteUrl} siteName="Duncit Ads" />
 ```
 
-The organization's `sameAs` profiles are `DUNCIT_SOCIAL_URLS` from `social-accounts` — the
-same list `SocialLinks.astro` draws.
+The organization's `sameAs` profiles are `brandSocialSameAs()` from `social-accounts`: the
+switched-on profiles the build baked in, the same list `SocialLinks.astro` draws.
 
 ### `GoogleAnalytics.astro`
 
@@ -666,7 +702,7 @@ so a migration can swap the snapshot back for the live block. `cmsBlockProps` (f
 | `reel-slider` | `ReelSlider.astro` | `{ site, eyebrow?, heading?, class? }` |
 | `earn-showcase` | `EarnShowcase.astro` | `{ href, eyebrow?, heading?, headingMuted?, text?, cta?, id?, class? }` |
 | `app-download` | `AppDownload.astro` | `{ eyebrow?, heading, headingAccent?, text?, perks?, stores: { icon, eyebrow, name, url? }[], webUrl?, screenshot?, id?, class? }` — `graphqlUrl` (omitted) turns on the real-screenshot slider |
-| `social-links` | `SocialLinks.astro` | `{ accounts?: { icon, label, href }[], heading?, class? }` |
+| `social-links` | `SocialLinks.astro` | `{ heading?, class? }` — the profiles (`links`, omitted) are read by the renderer; the old `accounts` prop is ignored |
 | `policy-strip` | `PolicyStrip.astro` (only when it has policies) | `{ policies: { slug, title }[], baseUrl?, heading?, allLabel?, class? }` |
 
 A prop the page did not pass is absent, and the component's default applies on redraw.

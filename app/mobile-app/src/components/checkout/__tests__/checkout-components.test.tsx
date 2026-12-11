@@ -315,3 +315,37 @@ describe('CheckoutSuccess', () => {
     });
   });
 });
+
+describe('OrderSummary — GST rows', () => {
+  const pod = { id: 'p1', pod_title: 'Sunset Pod', pod_images_and_videos: [] } as never;
+  const coupon = [{ key: 'coupon', label: 'Coupon SAVE10', amount: 10 }];
+
+  it('shows no tax rows at all while no GST is charged, only the discount and the total (mWeb twin)', () => {
+    const untaxed: CheckoutBreakup = {
+      subtotal: 120,
+      fee: 0,
+      gst: 0,
+      total: 120,
+      currency: '₹',
+      feePct: 0,
+      gstPct: 0,
+    };
+    renderWithProviders(
+      <OrderSummary pod={pod} breakup={untaxed} grossTotal={130} discounts={coupon} />,
+    );
+    expect(screen.queryByTestId('order-summary-gst')).toBeNull();
+    expect(screen.queryByText(/GST/)).toBeNull();
+    expect(screen.queryByText('Taxable value')).toBeNull();
+    expect(screen.getByText('Coupon SAVE10')).toBeOnTheScreen();
+    expect(screen.getByText('₹120.00')).toBeOnTheScreen();
+  });
+
+  it('with GST charged, a discount comes off the value before tax and the taxable value is shown', () => {
+    renderWithProviders(
+      <OrderSummary pod={pod} breakup={breakup} grossTotal={142} discounts={coupon} />,
+    );
+    expect(screen.getByText('Subtotal (excl. GST)')).toBeOnTheScreen();
+    expect(screen.getByText('Taxable value')).toBeOnTheScreen();
+    expect(screen.getByTestId('order-summary-gst')).toBeOnTheScreen();
+  });
+});

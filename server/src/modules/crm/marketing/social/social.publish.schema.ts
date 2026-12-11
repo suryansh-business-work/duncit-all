@@ -478,6 +478,46 @@ export const socialPublishTypeDefs = gql`
     instagram: SocialInstagramPostOptionsInput
     "What the team files it under, at most 10. An edit that leaves them out keeps the ones it had."
     labels: [String!]
+    "Optional, on create: 8-100 letters, digits, dots, colons, dashes or underscores. The same person sending the same key again gets the post the first call made, not a second one; send a new key for each new post."
+    idempotency_key: String
+  }
+
+  "Social Accounts › Guard: the limits every post must keep before it may be scheduled or sent (from the composer, MCP, campaigns, Pod promotion or agents), and the emergency stop."
+  type SocialPublishGuard {
+    "The emergency stop. While true nothing is sent: due posts wait in the queue, and posting now, sharing now and retrying are refused."
+    stopped: Boolean!
+    "Why publishing was stopped; empty when it runs."
+    stop_reason: String!
+    "Who stopped it; empty when it runs."
+    stopped_by_name: String!
+    stopped_at: String
+    "At most this many posts to one account in any 24 hours (1-50)."
+    daily_limit: Int!
+    "Minutes that must lie between two posts to one account (0-1440); 0 lets them share a minute."
+    min_interval_minutes: Int!
+    "Days back and ahead a post is compared for the same picture or video and almost the same text (0-90); 0 turns both checks off."
+    duplicate_window_days: Int!
+    "How alike two captions may be, in percent (50-100), before the second is refused. Captions under 6 words are never compared."
+    caption_similarity: Int!
+    "Who last changed the guard; empty when nobody has."
+    updated_by_name: String!
+    updated_at: String
+  }
+
+  "The guard's limits to change; one left out or null keeps its value."
+  input SocialPublishGuardInput {
+    daily_limit: Int
+    min_interval_minutes: Int
+    duplicate_window_days: Int
+    caption_similarity: Int
+  }
+
+  "What a dry run of a post found."
+  type SocialPublishCheck {
+    "True when the post could be saved as given."
+    ok: Boolean!
+    "Each thing that would keep it from being scheduled or sent; empty when ok."
+    problems: [String!]!
   }
 
   input SocialIdeasInput {
@@ -508,6 +548,10 @@ export const socialPublishTypeDefs = gql`
     socialSuggestedTimes(platform: SocialPlatform): [SocialSuggestedTime!]!
     "This week against each network's goal; empty without goals."
     socialWeeklyGoals: [SocialGoalProgress!]!
+    "The Publishing Guard's limits and whether publishing is stopped."
+    socialPublishGuard: SocialPublishGuard!
+    "A dry run: every network rule and guard limit the post would be refused for, without saving or sending anything. id is the post being changed, so it is not compared with itself."
+    socialPublishCheck(input: SocialScheduledPostInput!, id: ID): SocialPublishCheck!
   }
 
   extend type Mutation {
@@ -535,5 +579,9 @@ export const socialPublishTypeDefs = gql`
     moveSocialPostsToDrafts(ids: [ID!]!): SocialBulkResult!
     "Add labels to up to 100 posts and take others off."
     labelSocialPosts(ids: [ID!]!, add: [String!], remove: [String!]): SocialBulkResult!
+    "A manager changes the Publishing Guard's limits; only the limits given change."
+    saveSocialPublishGuard(input: SocialPublishGuardInput!): SocialPublishGuard!
+    "A manager stops all publishing at once (a reason is required) or starts it again. Posts due while stopped wait in the queue and go out, oldest first, once it starts again."
+    setSocialPublishingStopped(stopped: Boolean!, reason: String): SocialPublishGuard!
   }
 `;

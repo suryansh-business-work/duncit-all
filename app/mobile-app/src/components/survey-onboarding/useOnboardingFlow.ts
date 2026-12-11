@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { SocialHandles } from '@duncit/onboarding';
+import { visibleBrandSocialLinks, type BrandSocialLink } from '@duncit/utils';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useMe } from '@/hooks/useMe';
 import { toErrorMessage } from '@/utils/errors';
@@ -60,6 +61,7 @@ export function useOnboardingFlow(kind: SurveyKind) {
   const [introHtml, setIntroHtml] = useState('');
   const [introLoading, setIntroLoading] = useState(true);
   const [socialHandles, setSocialHandles] = useState<SocialHandles | null>(null);
+  const [brandLinks, setBrandLinks] = useState<BrandSocialLink[]>([]);
   const [scope, setScope] = useState<Scope>(
     savedDraft?.scope ?? {
       super_category_id: '',
@@ -108,7 +110,8 @@ export function useOnboardingFlow(kind: SurveyKind) {
 
   // Fetch the admin-authored intro once; a blank field for this kind skips
   // straight to the category picker instead of showing an empty screen. The
-  // same row carries the social handles every phase shows at its foot.
+  // same request carries the social links every phase shows at its foot:
+  // Duncit's profiles from Marketing, then Onboarding's own website.
   useEffect(() => {
     let alive = true;
     graphqlRequest<OnboardingIntroResult>(OnboardingIntroDocument, undefined, { auth: true })
@@ -117,6 +120,7 @@ export function useOnboardingFlow(kind: SurveyKind) {
         const html = introFieldFor(kind, res.onboardingIntro);
         setIntroHtml(html);
         setSocialHandles(res.onboardingIntro.social_handles);
+        setBrandLinks(visibleBrandSocialLinks(res.brandSocialLinks));
         if (!html) setPhase((p) => (p === 'intro' ? 'category' : p));
       })
       .catch(() => {
@@ -283,6 +287,7 @@ export function useOnboardingFlow(kind: SurveyKind) {
     introHtml,
     introLoading,
     socialHandles,
+    brandLinks,
     startCategory,
     scope,
     labels,

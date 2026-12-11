@@ -272,8 +272,13 @@ export function drawInvoice(
   // before GST was worked out, so the block reads discount → taxable → GST → paid.
   const incentiveRow = smartIncentiveRow(data, fmt);
   if (incentiveRow) totalsRow(incentiveRow.label, incentiveRow.value);
-  totalsRow('Taxable value', fmt(data.subtotal));
-  totalsRow(`GST (${data.gst_pct}%)`, fmt(data.gst_amount));
+  // A bill charged no GST (Duncit not GST-registered) has no tax lines to show.
+  if (data.gst_pct > 0) {
+    totalsRow('Taxable value', fmt(data.subtotal));
+    totalsRow(`GST (${data.gst_pct}%)`, fmt(data.gst_amount));
+  } else {
+    totalsRow('Subtotal', fmt(data.subtotal));
+  }
   // After the taxes, before the total: taxable + GST + round off = total paid.
   const roundOff = Math.max(0, Number(data.round_off) || 0);
   if (roundOff > 0) totalsRow('Round off', `+ ${fmt(roundOff)}`);

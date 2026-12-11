@@ -8,6 +8,7 @@ import {
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
   SURVEY_PUBLIC_BUNDLE,
+  UI_BUNDLE,
   WEBSITE_BUNDLE,
   type NestedCatalogue,
   type Translator,
@@ -52,6 +53,9 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
   ...ONBOARDING_MEETING_BUNDLE,
   // The duncit.com survey page: questions, steps, the email code and the thank-you.
   ...SURVEY_PUBLIC_BUNDLE,
+  // The shared component words, among them the "Follow Duncit" row's network
+  // names and hover text (ui.brandSocial.*), as every other surface says them.
+  ...UI_BUNDLE,
 };
 
 export const WEBSITE_FALLBACK_FLAT = flattenCatalogue(WEBSITE_FALLBACK);

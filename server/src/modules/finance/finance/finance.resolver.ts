@@ -10,6 +10,13 @@ import {
   type IFinanceSettings,
 } from './finance.model';
 import { getFoodTaxDefaults, updateFoodTaxDefaults } from './foodTaxDefaults';
+import {
+  assertBusinessGstin,
+  effectiveGstPct,
+  getGstRegistration,
+  isGstRegistered,
+  updateGstRegistration,
+} from './gstRegistration';
 import { paymentReleaseService } from './paymentRelease.service';
 import { paymentReleaseGroupService } from './paymentReleaseGroup.service';
 import { computePodSettlement, venueUsageOf } from './settlement.service';
@@ -206,11 +213,18 @@ export const financeResolvers = {
       requireRole(ctx, FINANCE_READ);
       return getFoodTaxDefaults();
     },
+    gstRegistration: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, FINANCE_READ);
+      return getGstRegistration();
+    },
     publicFinanceSettings: async () => {
       const doc = await getFinanceSettings();
       return {
         platform_fee_pct: doc.platform_fee_pct,
-        gst_pct: doc.gst_pct,
+        // What a bill is charged at now: 0 while Duncit is not GST-registered,
+        // so every client, older app versions too, previews what the server charges.
+        gst_pct: effectiveGstPct(doc),
+        gst_registered: isGstRegistered(doc),
         default_backout_deduction_pct: doc.default_backout_deduction_pct ?? 0,
         currency_symbol: doc.currency_symbol,
         dummy_mode: doc.dummy_mode,
@@ -399,6 +413,9 @@ export const financeResolvers = {
       const input = withoutNulls(args.input);
       validatePctInputs(input);
       validatePayoutInputs(input);
+      if (input.business_gstin !== undefined) {
+        input.business_gstin = assertBusinessGstin(input.business_gstin, await getFinanceSettings());
+      }
       // Flatten nested invoice templates to dotted paths — one per FIELD, not
       // per party. Setting a party's whole subdocument REPLACED it, and every
       // field of PartyInvoiceTemplateInput is optional, so saving one field
@@ -430,6 +447,15 @@ export const financeResolvers = {
       const user = requireRole(ctx, ADMIN_RW);
       assertPlatformFinanceWrite(ctx, ADMIN_RW);
       return updateFoodTaxDefaults(args.input, user.id);
+    },
+    updateGstRegistration: async (
+      _p: unknown,
+      args: { input: { registered: unknown; gstin?: unknown; gst_pct?: unknown } },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireRole(ctx, ADMIN_RW);
+      assertPlatformFinanceWrite(ctx, ADMIN_RW);
+      return updateGstRegistration(args.input, user.id);
     },
     createPaymentReleaseRequest: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_POD);

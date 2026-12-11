@@ -74,6 +74,8 @@ export function OrderSummary({
   // Read like a GST invoice: the discounts come off the value BEFORE tax, so
   // subtotal and discounts are excl. GST and the GST row is the tax charged.
   const bill = exclusiveOfGstBill(gross, discounts, breakup.subtotal, breakup.gstPct);
+  // No GST is charged while Duncit is not GST-registered: the bill then has no tax rows at all.
+  const taxed = breakup.gstPct > 0;
   // Venue charges are paid at the venue — shown for transparency, never added to
   // the online "Total payable".
   const venueCharges = pod?.place_charges ?? [];
@@ -130,7 +132,9 @@ export function OrderSummary({
         {discounts.length > 0 && !showsGross ? (
           <Row label={t('mweb.checkout.ticketPrice')} value={fmt(gross)} />
         ) : null}
-        <Row label={t('mweb.checkout.subtotalExclGst')} value={fmt(bill.subtotal)} />
+        {taxed ? (
+          <Row label={t('mweb.checkout.subtotalExclGst')} value={fmt(bill.subtotal)} />
+        ) : null}
         {bill.discounts.map((discount) => (
           <Row
             key={discount.key}
@@ -140,13 +144,16 @@ export function OrderSummary({
             tone="$success"
           />
         ))}
-        {bill.discounts.length > 0 ? (
+        {taxed && bill.discounts.length > 0 ? (
           <Row label={t('mweb.checkout.taxableValue')} value={fmt(breakup.subtotal)} />
         ) : null}
-        <Row
-          label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })}
-          value={fmt(breakup.gst)}
-        />
+        {taxed ? (
+          <Row
+            testID="order-summary-gst"
+            label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })}
+            value={fmt(breakup.gst)}
+          />
+        ) : null}
         {roundOff > 0 ? (
           <Row label={t('mweb.checkout.roundOff')} value={`+ ${fmt(roundOff)}`} />
         ) : null}

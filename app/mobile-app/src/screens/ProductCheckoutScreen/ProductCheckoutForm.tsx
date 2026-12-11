@@ -57,6 +57,7 @@ export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductChe
         loading={s.submitting}
         errorMessage={s.error}
         dummyMode={s.dummyMode}
+        gstCharged={breakup.gstPct > 0}
         // The number goes ON the button — a cart summary has usually scrolled
         // away by the time the buyer reaches it.
         payLabel={t('mweb.checkout.pay', {

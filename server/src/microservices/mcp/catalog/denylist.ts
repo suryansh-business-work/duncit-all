@@ -10,7 +10,7 @@ import { wordsOf } from './naming';
 
 /** Named one by one, each with its reason. */
 const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
-  ['waMessageMedia', 'returns a whole received WhatsApp file as base64 — opened in the CRM'],
+  ['waMessageMedia', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   ['waSaveConfig', 'takes the WhatsApp gateway key: the server mints and keeps it by itself'],
   ['waGenerateApiKey', 'takes the WhatsApp gateway master key: the server mints and keeps its key by itself'],
   // OpenWA: one generic field per mode runs a registry capability; each capability is its own openwa_* tool
@@ -18,6 +18,26 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['openwaRead', 'served by one openwa_* tool per READ capability, each with its own schema'],
   ['openwaWrite', 'served by one openwa_* tool per WRITE or DESTRUCTIVE capability, each with its own schema and confirmation'],
   ['openwaCoverage', 'served by openwa_capabilities, openwa_coverage, openwa_gaps and openwa_unsupported, a page at a time'],
+  // The MCP console's Coverage page. Agents read the same report with mcp_audit_tools, whose
+  // answer is sized for a chat (this one lists every module, exemption and undescribed tool).
+  ['mcpCoverage', 'served by mcp_audit_tools, which reports the same coverage'],
+  // MCP coverage audit (2026-12-11): operations an AI could only run by holding a credential. The
+  // activity log redacts such arguments, but the value would still pass through the AI's chat.
+  // (saveAisensyNumber stays a tool: its resolver refuses the keys over MCP.)
+  ['deleteVenue', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+  ['deleteHost', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+  ['deleteEcommBrand', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+  ['deleteClubAdminProfile', "asks for the person's own password to approve a delete: only that person types it, in the console"],
+  ['confirmEmailChange', 'one-time codes are for the person to receive'],
+  ['confirmContactPhoneChange', 'one-time codes are for the person to receive'],
+  ['redeemPhysicalGiftCard', 'a gift card passcode is the value of the card'],
+  ['connectBrandRazorpay', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['connectBrandShiprocket', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['savePartnerIntegration', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['createCommsProvider', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['updateCommsProvider', "takes a payment, courier or messaging account's secret: a person enters it in the console"],
+  ['updateE2eRunSettings', "takes the E2E test account's password: a person enters it in the Tests console"],
+  // A mutation: making the label can book it at ShipRocket and saves its link, so no read-only download runs it.
   ['giftCardOrderLabelFile', 'returns a shipping label PDF as base64 — a console download'],
   // Campaigns. The apps report what a member saw and tapped, and an agent calling
   // it would make the figures up; a campaign's people are read a page at a time.
@@ -142,7 +162,7 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['updateWorkflowSafety', 'workflow safety settings are changed in the console'],
   ['decideAskDuncitAction', 'approving a change Ask Duncit proposed is a human decision'],
   // The statement's rows are myWalletStatement; this is the file a person saves.
-  ['myWalletStatementFile', 'returns a whole statement file as base64 — a download'],
+  ['myWalletStatementFile', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   // Reel Studio's browser tab keeps the record of an export it is rendering in
   // these four steps. An agent renders nothing in a browser, so it could only
   // write a record of a render that never happened; it exports with
@@ -160,7 +180,7 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['saveSimulatorAccess', 'who may do what is decided by a person'],
   ['removeSimulatorAccess', 'who may do what is decided by a person'],
   ['setSimulatorEmergencyStop', 'the emergency stop is a person’s switch'],
-  ['simulatorLogsCsv', 'a whole log file is a download'],
+  ['simulatorLogsCsv', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   // A pairing code is typed into the bridge by the person whose computer it is.
   ['startVideoGenPairing', 'a pairing code is for the person at that computer'],
   // A watch page's own calls: an agent watches nothing, and its "views" would be made up.
@@ -187,7 +207,8 @@ const DENIED_WORDS: ReadonlyMap<string, string> = new Map([
   ['secret', 'secrets never leave the server'],
   ['credential', 'credentials never leave the server'],
   ['credentials', 'credentials never leave the server'],
-  ['base64', 'whole files do not belong in a chat context'],
+  // A whole file never comes back in the chat: uploads_download_file hands over a link.
+  ['base64', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   // A printed gift card's passcode IS its coins: reading one belongs to a person
   // in the Loyalty console, where every read is written to the card's history.
   ['passcode', 'a gift card passcode is the value of the card'],

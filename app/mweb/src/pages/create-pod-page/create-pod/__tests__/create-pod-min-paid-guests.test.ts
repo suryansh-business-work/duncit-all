@@ -1,12 +1,13 @@
 /**
  * Create Pod's minimum paid guests: asked beside a paid pod's priced offer
- * only, empty or 1 to the spots less the host's own seat, sent with the pod
- * only when typed, and the pod terms the host's payout is priced with.
+ * only, required (1 to the spots less the host's own seat) except at the
+ * host's own venue, sent with the pod only when typed, and the pod terms the
+ * host's payout is priced with.
  */
 import { describe, expect, it } from 'vitest';
 import { CREATE_POD_MONEY_STEP } from '@duncit/utils';
 
-import { createPodSchema, stepForField } from '../create-pod.form';
+import { createPodSchema, makeCreatePodSchema, stepForField } from '../create-pod.form';
 import { asksMinPaidGuests, minPaidGuestsInput, payoutPodTermsOf } from '../create-pod.min-paid-guests';
 import { buildCreatePodInput } from '../create-pod.payload';
 import { blankCreatePodForm, type CreatePodFormValues } from '../create-pod.types';
@@ -23,8 +24,11 @@ const OFFER: CreatePodFormValues = {
   venue_offer_rate: '300',
 };
 
-const minIssue = (values: CreatePodFormValues) =>
-  createPodSchema.safeParse(values).error?.issues.find((issue) => issue.path[0] === 'min_paid_guests')?.message;
+const minIssue = (values: CreatePodFormValues, schema = createPodSchema) =>
+  schema.safeParse(values).error?.issues.find((issue) => issue.path[0] === 'min_paid_guests')?.message;
+
+/** The schema as the hook builds it when the picked venue is the host's own. */
+const ownVenueSchema = makeCreatePodSchema(undefined, undefined, undefined, null, undefined, (values) => values.venue_id === 'venue-1');
 
 describe('asksMinPaidGuests', () => {
   it('asks a paid pod sending a priced offer', () => {
@@ -43,10 +47,19 @@ describe('asksMinPaidGuests', () => {
 });
 
 describe('the schema rule', () => {
-  it('lets an empty minimum and one up to the spots less the host’s seat through', () => {
-    expect(minIssue(OFFER)).toBeUndefined();
+  it('lets one up to the spots less the host’s seat through', () => {
     expect(minIssue({ ...OFFER, min_paid_guests: '1' })).toBeUndefined();
     expect(minIssue({ ...OFFER, min_paid_guests: '19' })).toBeUndefined();
+  });
+
+  it.each(['', '   '])('requires a minimum beside a priced offer (%j)', (typed) => {
+    expect(minIssue({ ...OFFER, min_paid_guests: typed })).toBe('Enter a whole number from 1 to 19');
+  });
+
+  it('lets the host’s own venue leave it empty, but still checks a number typed there', () => {
+    expect(minIssue(OFFER, ownVenueSchema)).toBeUndefined();
+    expect(minIssue({ ...OFFER, min_paid_guests: '20' }, ownVenueSchema)).toBe('Enter a whole number from 1 to 19');
+    expect(minIssue({ ...OFFER, venue_id: 'venue-2' }, ownVenueSchema)).toBe('Enter a whole number from 1 to 19');
   });
 
   it.each(['0', '20', '2.5', 'abc'])('refuses %s with the bounds named', (typed) => {

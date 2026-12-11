@@ -4,6 +4,7 @@ import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Text } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
+import { BrandSocialRow } from '@/components/BrandSocialRow';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { ListRow } from '@/components/mobile/ListRow';
 import { ListSection } from '@/components/mobile/ListSection';
@@ -100,6 +101,8 @@ export function MoreScreen() {
               testID="more-sign-out"
             />
           </ListSection>
+          {/* The portal's profile menu ends on the same "Follow Duncit" row. */}
+          <BrandSocialRow testID="more-brand-social" />
           <Text color="$muted" textAlign="center" fontSize="$2">
             {t('crmApp.settings.version', { vars: { version: appVersion() } })}
           </Text>

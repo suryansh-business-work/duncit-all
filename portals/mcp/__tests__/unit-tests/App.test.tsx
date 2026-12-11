@@ -28,6 +28,7 @@ function page(name: string) {
 vi.mock('../../src/pages/dashboard/DashboardPage', () => page('dashboard'));
 vi.mock('../../src/pages/activity/ActivityPage', () => page('activity'));
 vi.mock('../../src/pages/tools/ToolsPage', () => page('tools'));
+vi.mock('../../src/pages/api-coverage/CoveragePage', () => page('coverage'));
 vi.mock('../../src/pages/connect/ConnectPage', () => ({
   default: () => {
     const location = useLocation();
@@ -56,6 +57,7 @@ describe('App routes', () => {
     ['/', 'dashboard'],
     ['/activity', 'activity'],
     ['/tools', 'tools'],
+    ['/coverage', 'coverage'],
     ['/connections', 'connections'],
     ['/settings', 'settings'],
   ])('opens %s inside the console chrome', (path, name) => {

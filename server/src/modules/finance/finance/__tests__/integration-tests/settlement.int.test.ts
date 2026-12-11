@@ -19,6 +19,8 @@ import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
+import { getFinanceSettings } from '../../finance.model';
+import { effectiveGstPct } from '../../gstRegistration';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
 import { TicketModel } from '@modules/pods/ticket/ticket.model';
 
@@ -86,6 +88,8 @@ async function seedPayment(podId: Types.ObjectId, total: number, attended = true
     user_email: 'buyer@x.com',
     subtotal: total,
     total,
+    // A real booking freezes the GST rate its quote was charged at.
+    gst_pct: effectiveGstPct(await getFinanceSettings()),
     status: 'SUCCESS',
     pod_id: podId,
   });

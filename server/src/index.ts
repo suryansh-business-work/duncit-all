@@ -40,6 +40,7 @@ import { startAnalyticsRetentionScheduler } from '@modules/platform/analytics/an
 import { startClickstreamScheduler } from '@modules/platform/analytics/clickstream/scheduler/clickstreamScheduler.service';
 import { startContactInviteRetentionScheduler } from '@modules/access/contacts/contacts.retention';
 import { startUploadSessionSweeper } from '@modules/platform/uploadedFile/uploadSession.service';
+import { startMcpDownloadSweeper } from '@microservices/mcp/tools/uploads/download-file.store';
 import { startPaymentReconciler } from '@modules/finance/payment/payment.reconciler';
 import { startFailedPaymentRefundPoller } from '@modules/finance/failedPayment/failedPayment.refundPoller';
 import { startGatewayRefundSweep } from '@modules/finance/payment/payment.gatewayRefund';
@@ -868,6 +869,8 @@ async function bootstrap() {
 
   // Uploads: close links and chunked uploads nobody finished, and remove their parts.
   startUploadSessionSweeper();
+  // MCP downloads (uploads_download_file): remove each file soon after its 10-minute link dies.
+  startMcpDownloadSweeper();
 
   // Payments: adopt captures Razorpay took while the client was gone, and
   // re-run finalization side effects that failed the first time round.

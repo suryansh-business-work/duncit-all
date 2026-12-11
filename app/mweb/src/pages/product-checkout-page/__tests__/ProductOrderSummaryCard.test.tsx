@@ -167,4 +167,11 @@ describe('ProductOrderSummaryCard', () => {
     renderCard({ shippingLoading: true, quote: null });
     expect(screen.getByText('Calculating…')).toBeInTheDocument();
   });
+
+  it('shows no GST line while no GST is charged', () => {
+    renderCard({ breakup: { currency: '₹', total: 280, gst: 0, gstPct: 0, subtotal: 280, fee: 0, feePct: 0 } });
+    expect(screen.queryByTestId('product-order-summary-card-gst')).not.toBeInTheDocument();
+    expect(screen.queryByText('Inclusive of:')).not.toBeInTheDocument();
+    expect(screen.getByTestId('product-order-summary-card-total')).toBeInTheDocument();
+  });
 });

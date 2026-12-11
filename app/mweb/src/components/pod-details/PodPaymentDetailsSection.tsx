@@ -31,26 +31,32 @@ export default function PodPaymentDetailsSection({
     );
   }
   const p = priceCompute(amount);
+  // No GST is charged while Duncit is not GST-registered: no tax line, no "inclusive of GST".
+  const taxed = p.gstPct > 0;
   return (
     <Box data-testid="pod-payment-details-section">
-      <Stack
-        direction="row"
-        sx={{
-          justifyContent: "space-between",
-          py: 0.5
-        }}>
-        <Typography variant="body2" sx={{
-          color: "text.secondary"
-        }}>
-          {t('mweb.checkout.gst', { vars: { pct: p.gstPct } })}
-        </Typography>
-        <Typography data-testid="pod-payment-gst" variant="body2" sx={{
-          fontWeight: 500
-        }}>
-          {`${p.currency}${p.gst.toFixed(2)}`}
-        </Typography>
-      </Stack>
-      <Divider sx={{ my: 1 }} />
+      {taxed && (
+        <>
+          <Stack
+            direction="row"
+            sx={{
+              justifyContent: "space-between",
+              py: 0.5
+            }}>
+            <Typography variant="body2" sx={{
+              color: "text.secondary"
+            }}>
+              {t('mweb.checkout.gst', { vars: { pct: p.gstPct } })}
+            </Typography>
+            <Typography data-testid="pod-payment-gst" variant="body2" sx={{
+              fontWeight: 500
+            }}>
+              {`${p.currency}${p.gst.toFixed(2)}`}
+            </Typography>
+          </Stack>
+          <Divider sx={{ my: 1 }} />
+        </>
+      )}
       <Stack
         direction="row"
         sx={{
@@ -75,15 +81,17 @@ export default function PodPaymentDetailsSection({
           {p.total.toFixed(2)}
         </Typography>
       </Stack>
-      <Typography
-        variant="caption"
-        sx={{
-          color: "text.secondary",
-          display: 'block',
-          mt: 1
-        }}>
-        {t('mweb.podDetails.inclusiveOfGst')}
-      </Typography>
+      {taxed && (
+        <Typography
+          variant="caption"
+          sx={{
+            color: "text.secondary",
+            display: 'block',
+            mt: 1
+          }}>
+          {t('mweb.podDetails.inclusiveOfGst')}
+        </Typography>
+      )}
     </Box>
   );
 }

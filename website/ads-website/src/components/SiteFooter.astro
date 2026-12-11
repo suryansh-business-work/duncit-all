@@ -12,8 +12,11 @@ import PolicyStrip from '@duncit/brand/PolicyStrip.astro';
 import SocialLinks from '@duncit/brand/SocialLinks.astro';
 import FooterLogo from '@duncit/brand/FooterLogo.astro';
 import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
+import { getSiteTranslator } from '@duncit/brand/site-i18n';
 
 const { brand, footer, mainSiteUrl } = siteConfig;
+// The "Follow Duncit" row's words (Admin > Localization, bundled fallback behind).
+const { t } = await getSiteTranslator(siteConfig.graphqlUrl);
 
 const FALLBACK_GROUPS: SiteNavGroup[] = footer.groups.map((group) => ({
   label: group.label,
@@ -70,7 +73,7 @@ const year = new Date().getFullYear();
         {supportEmail}
       </a>
 
-      <SocialLinks class="mt-5" />
+      <SocialLinks class="mt-5" graphqlUrl={siteConfig.graphqlUrl} t={t} />
     </div>
     <NewsletterSignup />
   </div>

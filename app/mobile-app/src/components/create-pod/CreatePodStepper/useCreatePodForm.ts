@@ -8,6 +8,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { useSmartIncentiveSettings } from '@/hooks/useSmartIncentiveSettings';
 import { usePodMinAdvance } from '@/hooks/usePodMinAdvance';
+import { useMeStore } from '@/stores/me.store';
 import { hostCategoryKeyOf, makeCreatePodSchema, serializeDraft } from '../create-pod.form';
 import type { CreatePodFormValues, PodHostOption } from '../create-pod.types';
 import type { BlockedViolation } from '../ModerationBlockedDialog';
@@ -51,10 +52,19 @@ export function useCreatePodForm({
   // reader's own catalogue — the validation messages are copy like any other.
   // An offer below the picked venue's business amount on its basis, or short of
   // its minimum spend, is held on Money (makeOfferRules); the server refuses both.
+  // No minimum paid guests is asked at the host's own venue (makeOfferRules).
+  const me = useMeStore((s) => s.data?.me?.user_id) ?? null;
   const schema = useMemo(() => {
-    const offer = makeOfferRules(venues, t);
-    return makeCreatePodSchema(t, smartIncentiveMaxPct, offer.floor, minAdvance, offer.shortfall);
-  }, [t, smartIncentiveMaxPct, venues, minAdvance]);
+    const offer = makeOfferRules(venues, t, me);
+    return makeCreatePodSchema(
+      t,
+      smartIncentiveMaxPct,
+      offer.floor,
+      minAdvance,
+      offer.shortfall,
+      offer.ownVenue,
+    );
+  }, [t, smartIncentiveMaxPct, venues, minAdvance, me]);
   const form = useForm<CreatePodFormValues, any, CreatePodFormValues>({
     resolver: formResolver<CreatePodFormValues>(schema),
     defaultValues: initialValues,

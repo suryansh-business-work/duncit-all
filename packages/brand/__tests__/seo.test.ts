@@ -11,7 +11,7 @@ import {
   routesFromPageFiles,
   serializeJsonLd,
 } from '../src/seo';
-import { DUNCIT_SOCIAL_URLS } from '../src/social-accounts';
+import { BRAND_SOCIAL_OFFLINE_FALLBACK, brandSocialSameAs } from '../src/social-accounts';
 
 describe('buildRobotsTxt', () => {
   it('opens the site to every crawler and names its sitemap, without a doubled slash', () => {
@@ -102,7 +102,7 @@ describe('buildOrganizationJsonLd', () => {
         logoUrl: 'https://cdn.example/logo.png',
         email: 'help@duncit.com',
         phone: '+91 00000 00000',
-        sameAs: Object.values(DUNCIT_SOCIAL_URLS),
+        sameAs: brandSocialSameAs(BRAND_SOCIAL_OFFLINE_FALLBACK),
       })
     ).toEqual({
       '@context': 'https://schema.org',
@@ -111,7 +111,7 @@ describe('buildOrganizationJsonLd', () => {
       name: 'Duncit',
       url: 'https://duncit.com/',
       logo: 'https://cdn.example/logo.png',
-      sameAs: Object.values(DUNCIT_SOCIAL_URLS),
+      sameAs: ['https://facebook.com/duncitapp', 'https://www.instagram.com/duncit_app/', 'https://linkedin.com/company/duncit'],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer support',
@@ -164,13 +164,5 @@ describe('serializeJsonLd', () => {
 
   it('serialises a list of nodes', () => {
     expect(JSON.parse(serializeJsonLd([{ a: 1 }, { b: 2 }]))).toEqual([{ a: 1 }, { b: 2 }]);
-  });
-});
-
-describe('DUNCIT_SOCIAL_URLS', () => {
-  it('lists only https profile addresses', () => {
-    const urls = Object.values(DUNCIT_SOCIAL_URLS);
-    expect(urls.length).toBeGreaterThan(0);
-    expect(urls.every((url) => url.startsWith('https://'))).toBe(true);
   });
 });

@@ -5756,3 +5756,29 @@ productDomain('mweb_url', fallback); // the Tech portal value, else the fallback
 Loaders: portals `mountPortal` (before first render), mWeb `main.tsx`, the pet store's server (handed to the
 page before hydration), the Astro websites' `astro.config.mjs` (at build). Readers: every `urlConfigs`
 domain getter.
+
+## Duncit's own social profiles — `brand-social-links`
+
+Duncit's Facebook, Instagram, YouTube, Threads, X, Snapchat, LinkedIn, WhatsApp, Telegram and Pinterest pages
+are kept in one place: **Marketing → Social Accounts → Profile Links** (a switch, a link and hover text per
+network). The public `brandSocialLinks` query answers the switched-on ones; the websites, mWeb, the apps, the
+portals and the onboarding survey pages all draw from it. The server applies the same rules (it keeps a mirror
+in `social.profileLinks.rules.ts`).
+
+```ts
+import { brandSocialUrlIssue, fetchBrandSocialLinks, visibleBrandSocialLinks } from '@duncit/utils';
+
+brandSocialUrlIssue('X', 'https://instagram.com/duncit', true); // 'WRONG_SITE'
+const links = visibleBrandSocialLinks(await fetchBrandSocialLinks(graphqlUrl)); // never throws; [] when unreachable
+```
+
+| Export | What it is |
+| --- | --- |
+| `BRAND_SOCIAL_PLATFORMS` | The ten networks, in the order every surface draws them. |
+| `BRAND_SOCIAL_HOSTS` | The sites each network's link may be on (`x.com` / `twitter.com`, `youtube.com` / `youtu.be`, …). |
+| `BRAND_SOCIAL_LIMITS` | `url` 300, `tooltip` 80 characters. |
+| `brandSocialUrlIssue(platform, url, enabled)` | `null`, or why the link is refused: `URL_REQUIRED` (switched on, no link), `NOT_HTTPS`, `WRONG_SITE`, `URL_TOO_LONG`. An empty link on a network that is off is fine. |
+| `visibleBrandSocialLinks(links)` | What a client may draw: unknown networks, refused links and second copies dropped, display order. |
+| `isBrandSocialPlatform(value)` / `isBrandSocialHost(platform, host)` | The two checks above, on their own. |
+| `fetchBrandSocialLinks(graphqlUrl, { fetchImpl?, timeoutMs? })` | Posts `BRAND_SOCIAL_LINKS_QUERY` with no Apollo (build scripts, Astro); `null` with a warning on a timeout (`BRAND_SOCIAL_LINKS_TIMEOUT_MS`, 3 s), HTTP or GraphQL failure. |
+| `BrandSocialLink` / `BrandSocialLinkSetting` / `BrandSocialPlatform` / `BrandSocialUrlIssue` | The types. |

@@ -7,10 +7,10 @@ import { notifySuccess } from '@duncit/dialogs';
 import { DEDUCTION_SETTINGS, UPDATE_DEDUCTIONS } from './queries';
 import DeductionSlider from './DeductionSlider';
 import VenuePricingDefaultsCard from './VenuePricingDefaultsCard';
+import GstRegistrationCard from './GstRegistrationCard';
 import { useTranslation } from '@duncit/app-settings';
 
 interface Deductions {
-  gst_pct: number;
   platform_fee_pct: number;
   default_host_commission_pct: number;
   default_venue_commission_pct: number;
@@ -20,7 +20,6 @@ interface Deductions {
 }
 
 const BLANK: Deductions = {
-  gst_pct: 0,
   platform_fee_pct: 0,
   default_host_commission_pct: 0,
   default_venue_commission_pct: 0,
@@ -70,7 +69,6 @@ export default function DefaultDeductionsPage() {
     // Map only the deduction fields — never spread the raw result, which carries
     // __typename + updated_at that the UpdateFinanceSettingsInput rejects.
     setForm({
-      gst_pct: fs.gst_pct ?? 0,
       platform_fee_pct: fs.platform_fee_pct ?? 0,
       default_host_commission_pct: fs.default_host_commission_pct ?? 0,
       default_venue_commission_pct: fs.default_venue_commission_pct ?? 0,
@@ -128,9 +126,7 @@ export default function DefaultDeductionsPage() {
       <Stack spacing={2}>
         <Alert severity="info">{t('finance.defaultDeductions.moneyFlowInfo')}</Alert>
 
-        <DeductionCard title="GST" subtitle={t('finance.defaultDeductions.taxExtractedFromTheGstInclusive')}>
-          <DeductionSlider testId="deduction-gst_pct" label="GST" value={form.gst_pct} onChange={set('gst_pct')} max={28} />
-        </DeductionCard>
+        <GstRegistrationCard />
 
         <DeductionCard title={t('finance.defaultDeductions.platformFees')} subtitle="Duncit's platform fee on the net (post-GST) amount.">
           <DeductionSlider testId="deduction-platform_fee_pct" label={t('finance.common.platformFee')} value={form.platform_fee_pct} onChange={set('platform_fee_pct')} max={30} />

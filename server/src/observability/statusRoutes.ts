@@ -34,9 +34,9 @@ import {
 
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
-const MAX_HISTORY_HOURS = 2160; // 90 days
-const DEFAULT_HISTORY_HOURS = 24;
-const MAX_HISTORY_POINTS = 500;
+export const MAX_HISTORY_HOURS = 2160; // 90 days
+export const DEFAULT_HISTORY_HOURS = 24;
+export const MAX_HISTORY_POINTS = 500;
 const DAILY_WINDOW_DAYS = 90;
 
 export interface LatestCheck {
@@ -294,18 +294,23 @@ async function handleSummary(store: StatusHistoryStore, res: Response): Promise<
   res.json(await loadStatusSummary(store));
 }
 
-async function handleHistory(store: StatusHistoryStore, req: Request, res: Response): Promise<void> {
-  const key = String(req.query.service ?? '');
-  if (!findStatusService(key)) {
-    res.status(404).json({ error: 'Unknown service' });
-    return;
-  }
-  const hours = parseHistoryHours(req.query.hours);
-  if (hours === null) {
-    res.status(400).json({ error: `hours must be an integer between 1 and ${MAX_HISTORY_HOURS}` });
-    return;
-  }
-  const now = new Date();
+export interface StatusHistory {
+  service: string;
+  points: HistoryPoint[];
+  daily: DailyPoint[];
+}
+
+/**
+ * What GET /status/history answers for a known service: its raw probe points of
+ * the last `hours` (the newest MAX_HISTORY_POINTS) and its 90-day daily series.
+ * Also read by the MCP tool tech_status_history.
+ */
+export async function loadStatusHistory(
+  store: StatusHistoryStore,
+  key: string,
+  hours: number,
+  now: Date = new Date()
+): Promise<StatusHistory> {
   const since90d = new Date(now.getTime() - DAILY_WINDOW_DAYS * DAY_MS);
   const [points, probeByService, incidents] = await Promise.all([
     store.points(key, new Date(now.getTime() - hours * HOUR_MS), MAX_HISTORY_POINTS),
@@ -319,7 +324,21 @@ async function handleHistory(store: StatusHistoryStore, req: Request, res: Respo
     days: DAILY_WINDOW_DAYS,
     now,
   });
-  res.json({ service: key, points, daily });
+  return { service: key, points, daily };
+}
+
+async function handleHistory(store: StatusHistoryStore, req: Request, res: Response): Promise<void> {
+  const key = String(req.query.service ?? '');
+  if (!findStatusService(key)) {
+    res.status(404).json({ error: 'Unknown service' });
+    return;
+  }
+  const hours = parseHistoryHours(req.query.hours);
+  if (hours === null) {
+    res.status(400).json({ error: `hours must be an integer between 1 and ${MAX_HISTORY_HOURS}` });
+    return;
+  }
+  res.json(await loadStatusHistory(store, key, hours));
 }
 
 export interface StatusIncident {

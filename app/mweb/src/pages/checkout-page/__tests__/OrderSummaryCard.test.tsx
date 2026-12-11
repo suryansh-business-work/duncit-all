@@ -78,4 +78,31 @@ describe('OrderSummaryCard', () => {
     render(<OrderSummaryCard pod={{ pod_title: 'Pod Z', place_charges: [] }} breakup={breakup} />);
     expect(screen.queryByText('Venue Charges')).not.toBeInTheDocument();
   });
+
+  it('shows no tax rows at all while no GST is charged, only the discount and the total', () => {
+    const untaxed = { currency: '₹', total: 1000, gst: 0, gstPct: 0, subtotal: 1000, fee: 0, feePct: 0 };
+    render(
+      <OrderSummaryCard
+        pod={{ pod_title: 'Pod Z' }}
+        breakup={untaxed}
+        grossTotal={1100}
+        discounts={[{ key: 'coupon', label: 'Coupon SAVE100', amount: 100 }]}
+      />,
+    );
+    expect(screen.queryByTestId('order-summary-gst')).not.toBeInTheDocument();
+    expect(screen.queryByText(/GST/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Taxable value')).not.toBeInTheDocument();
+    expect(screen.getByText('Coupon SAVE100')).toBeInTheDocument();
+    expect(screen.getByText('− ₹100.00')).toBeInTheDocument();
+    expect(screen.getByTestId('order-summary-total')).toHaveTextContent('₹1000.00');
+  });
+
+  it('with GST charged, a discount comes off the value before tax and the taxable value is shown', () => {
+    const taxed = { currency: '₹', total: 1062, gst: 162, gstPct: 18, subtotal: 900, fee: 0, feePct: 0 };
+    render(<OrderSummaryCard pod={{ pod_title: 'Pod T' }} breakup={taxed} grossTotal={1180} discounts={[{ key: 'coupon', label: 'Coupon', amount: 118 }]} />);
+    expect(screen.getByText('Subtotal (excl. GST)')).toBeInTheDocument();
+    expect(screen.getByText('Taxable value')).toBeInTheDocument();
+    expect(screen.getByTestId('order-summary-gst')).toHaveTextContent('GST (18%)');
+    expect(screen.getByTestId('order-summary-gst')).toHaveTextContent('₹162.00');
+  });
 });

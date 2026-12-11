@@ -40,8 +40,20 @@ vi.mock('../../src/pages/social-accounts-page/analytics/AnalyticsTab', () => ({
 vi.mock('../../src/pages/social-accounts-page/mentions/MentionsTab', () => ({
   default: () => <div data-testid="tab-mentions" />,
 }));
+vi.mock('../../src/pages/social-accounts-page/hashtags/HashtagsTab', () => ({
+  default: () => <div data-testid="tab-hashtags" />,
+}));
+vi.mock('../../src/pages/social-accounts-page/manual-tasks/ManualTasksTab', () => ({
+  default: () => <div data-testid="tab-tasks" />,
+}));
+vi.mock('../../src/pages/social-accounts-page/publish-guard/PublishGuardTab', () => ({
+  default: () => <div data-testid="tab-guard" />,
+}));
 vi.mock('../../src/pages/social-accounts-page/monitoring/MonitoringTab', () => ({
   default: () => <div data-testid="tab-monitoring" />,
+}));
+vi.mock('../../src/pages/social-accounts-page/profile-links/ProfileLinksTab', () => ({
+  default: () => <div data-testid="tab-profile-links" />,
 }));
 vi.mock('../../src/pages/social-accounts-page/settings/SocialSettingsTab', () => ({
   default: () => <div data-testid="tab-settings" />,
@@ -131,6 +143,14 @@ describe('SocialAccountsPage', () => {
     expect(await screen.findByTestId('tab-monitoring')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Mentions' }));
     expect(await screen.findByTestId('tab-mentions')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Hashtags' }));
+    expect(await screen.findByTestId('tab-hashtags')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Tasks' }));
+    expect(await screen.findByTestId('tab-tasks')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Guard' }));
+    expect(await screen.findByTestId('tab-guard')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Profile Links' }));
+    expect(await screen.findByTestId('tab-profile-links')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Settings' }));
     expect(await screen.findByTestId('tab-settings')).toBeInTheDocument();
   });

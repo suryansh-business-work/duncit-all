@@ -92,3 +92,23 @@ it('times each call by its operation name for the clickstream, and marks calls t
     expect.objectContaining({ failed: true, network: true }),
   );
 });
+
+it('names this build by its store identifier and version, for Tech > Installed versions', () => {
+  jest.isolateModules(() => {
+    jest.doMock('expo-constants', () => ({
+      __esModule: true,
+      default: {
+        expoConfig: {
+          version: '1.0.90',
+          ios: { bundleIdentifier: 'com.duncit.crm' },
+          android: { package: 'com.duncit.crm' },
+        },
+      },
+    }));
+    const { CLIENT_HEADERS } =
+      jest.requireActual<typeof import('../graphql.client')>('../graphql.client');
+    expect(CLIENT_HEADERS['x-duncit-app-id']).toBe('com.duncit.crm');
+    expect(CLIENT_HEADERS['x-duncit-app-version']).toBe('1.0.90');
+    expect(CLIENT_HEADERS['x-duncit-app']).toBe('crm-app');
+  });
+});

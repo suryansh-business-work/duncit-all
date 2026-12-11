@@ -16,6 +16,7 @@ import {
   AttendeeNameCard,
   SecuritySection,
 } from '@/components/account';
+import { BrandSocialRow } from '@/components/BrandSocialRow';
 import { CommPreferenceEntryCard } from '@/components/comm-preference';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -116,6 +117,7 @@ export function AccountScreen() {
         <PrivacyDataEntryCard onPress={() => navigation.navigate('Privacy')} />
         <ConnectedAccountsSection />
         <SecuritySection />
+        <BrandSocialRow testID="account-brand-social" />
       </RefreshScrollView>
     );
 

@@ -5,6 +5,13 @@ import { useAuthStore } from '@/stores/auth.store';
 import { MoreScreen } from '../more/MoreScreen';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
+// The row reads its own public query; BrandSocialRow is covered in brand-social.test.
+jest.mock('@/features/brand-social/useBrandSocialLinks', () => ({
+  useBrandSocialLinks: () => ({
+    links: [{ platform: 'YOUTUBE', url: 'https://youtube.com/@duncit', tooltip: '' }],
+    loading: false,
+  }),
+}));
 const mockNav = {
   navigate: jest.fn(),
   goBack: jest.fn(),
@@ -32,6 +39,12 @@ beforeEach(() => {
 });
 
 describe('MoreScreen', () => {
+  it('ends on the Follow Duncit row, as the portal’s profile menu does', () => {
+    renderWithTheme(<MoreScreen />);
+    expect(screen.getByTestId('more-brand-social')).toBeOnTheScreen();
+    expect(screen.getByLabelText('YouTube (opens in a new tab)')).toBeOnTheScreen();
+  });
+
   it('shows who is signed in, then the portal’s groups as sections of their pages', () => {
     renderWithTheme(<MoreScreen />);
     expect(screen.getByText('Asha Rao')).toBeOnTheScreen();

@@ -94,8 +94,8 @@ export function OnboardingSurvey({ kind, title, subtitle, icon }: Readonly<Props
 
   const nonSurveyTitle = flow.phase === 'meeting' ? 'Book your onboarding meeting' : title;
   const headerTitle = flow.phase === 'survey' ? flow.survey?.title || title : nonSurveyTitle;
-  // Every phase ends on Duncit's social media handles (Onboarding > Onboarding Intro).
-  const footer = <SocialHandlesSection handles={flow.socialHandles} />;
+  // Every phase ends on Duncit's social links (Marketing profiles, then Onboarding's website).
+  const footer = <SocialHandlesSection handles={flow.socialHandles} brandLinks={flow.brandLinks} />;
 
   return (
     <YStack flex={1} testID="onboarding-survey">

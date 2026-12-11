@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Controller } from 'react-hook-form';
 import { Alert, Stack, TextField } from '@mui/material';
 import { OfferPayoutView } from '@duncit/availability-calendar';
@@ -14,15 +15,23 @@ interface Props {
 
 /**
  * A paid pod's offer to a venue that is not the host's own: the fewest paid
- * guests it goes ahead with (optional, 1 to the spots less the host's own seat;
+ * guests it goes ahead with (required, 1 to the spots less the host's own seat;
  * what happens below it sits behind the info button), then the host's private
  * payout at that minimum and with every seat sold, worked out by the server as
- * the ticket price and the minimum are typed. Native twin: MinPaidGuestsField +
- * OfferPayoutAnswer.
+ * the ticket price and the minimum are typed. An empty field takes the venue's
+ * own minimum once the server's payout names it, so the least payout shown is
+ * the one the booking cutoff enforces. Native twin: MinPaidGuestsField +
+ * OfferPayoutAnswer in VenueOfferStep.
  */
 export default function OfferMinPaidGuests({ form }: Readonly<Props>) {
   const { t } = useTranslation();
   const answer = useOfferPayout(form);
+  const suggested = answer.payout?.min.paid_guests ?? null;
+  useEffect(() => {
+    if (suggested && !form.getValues('min_paid_guests').trim()) {
+      form.setValue('min_paid_guests', String(suggested), { shouldDirty: true, shouldValidate: true });
+    }
+  }, [suggested, form]);
   const { max } = minPaidGuestsBounds(form.watch('no_of_spots'));
   const typed = Number(form.watch('min_paid_guests')) || null;
   const label = t('availability.agreement.minPaidGuests');

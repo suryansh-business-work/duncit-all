@@ -1,38 +1,55 @@
 import type { ReactElement } from 'react';
-import { Card, Stack, Typography } from '@mui/material';
-import XIcon from '@mui/icons-material/X';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import YouTubeIcon from '@mui/icons-material/YouTube';
-import FacebookIcon from '@mui/icons-material/Facebook';
+import { Card, Stack, Tooltip, Typography } from '@mui/material';
 import LanguageIcon from '@mui/icons-material/Language';
 import { DuncitButton } from '@duncit/buttons';
-import { socialHandleLinks, type SocialHandleKey, type SocialHandles } from '@duncit/onboarding';
+import { brandSocialLinkLabel, brandSocialName, brandSocialTooltip } from '@duncit/i18n';
+import { socialHandleLinks, type SocialHandles } from '@duncit/onboarding';
+import { BRAND_SOCIAL_ICONS } from '@duncit/ui';
+import { visibleBrandSocialLinks, type BrandSocialLink } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
-  /** `onboardingIntro.social_handles` — null until the intro query answers. */
-  handles?: SocialHandles | null;
+  /** `onboardingIntro.social_handles` — null until the intro query answers. Only its website is drawn. */
+  handles?: Partial<SocialHandles> | null;
+  /** `brandSocialLinks`, read with the intro. */
+  brandLinks?: readonly Partial<BrandSocialLink>[] | null;
 }
 
-/** Keys are written out in full: the translation gate only sees literal keys. */
-const PLATFORMS: Record<SocialHandleKey, { labelKey: string; icon: ReactElement }> = {
-  x_url: { labelKey: 'mweb.socialHandles.x', icon: <XIcon /> },
-  instagram_url: { labelKey: 'mweb.socialHandles.instagram', icon: <InstagramIcon /> },
-  youtube_url: { labelKey: 'mweb.socialHandles.youtube', icon: <YouTubeIcon /> },
-  facebook_url: { labelKey: 'mweb.socialHandles.facebook', icon: <FacebookIcon /> },
-  website_url: { labelKey: 'mweb.socialHandles.website', icon: <LanguageIcon /> },
-};
+interface Chip {
+  key: string;
+  url: string;
+  name: string;
+  label: string;
+  hint: string;
+  icon: ReactElement;
+}
 
 /**
  * "Social Media Handles" on the survey pages behind each "Tell me more":
- * Duncit's links, set in Onboarding > Onboarding Intro, each with its icon.
- * Renders nothing when no link is set. Native twin:
+ * Duncit's profiles switched on in Marketing › Social Accounts › Profile Links,
+ * in display order, then the website set in Onboarding > Onboarding Intro.
+ * Renders nothing when there is no link. Native twin:
  * components/survey-onboarding/SocialHandlesSection.
  */
-export default function SocialHandlesSection({ handles }: Readonly<Props>) {
+export default function SocialHandlesSection({ handles, brandLinks }: Readonly<Props>) {
   const { t } = useTranslation();
-  const links = socialHandleLinks(handles);
-  if (links.length === 0) return null;
+  const chips: Chip[] = visibleBrandSocialLinks(brandLinks ?? []).map((link) => {
+    const Icon = BRAND_SOCIAL_ICONS[link.platform];
+    return {
+      key: link.platform.toLowerCase(),
+      url: link.url,
+      name: brandSocialName(t, link.platform),
+      label: brandSocialLinkLabel(t, link.platform),
+      hint: brandSocialTooltip(t, link.platform, link.tooltip),
+      icon: <Icon />,
+    };
+  });
+  const website = socialHandleLinks(handles).find((link) => link.key === 'website_url');
+  if (website) {
+    const name = t('mweb.socialHandles.website');
+    chips.push({ key: website.key, url: website.url, name, label: t('mweb.socialHandles.opensInNewTab', { vars: { name } }), hint: '', icon: <LanguageIcon /> });
+  }
+  if (chips.length === 0) return null;
 
   return (
     <Card
@@ -45,23 +62,21 @@ export default function SocialHandlesSection({ handles }: Readonly<Props>) {
         {t('mweb.socialHandles.title')}
       </Typography>
       <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1 }}>
-        {links.map((link) => {
-          const name = t(PLATFORMS[link.key].labelKey);
-          return (
+        {chips.map((chip) => (
+          <Tooltip key={chip.key} title={chip.hint} describeChild>
             <DuncitButton
-              key={link.key}
-              data-testid={`survey-gate-social-${link.key}`}
-              href={link.url}
+              data-testid={`survey-gate-social-${chip.key}`}
+              href={chip.url}
               target="_blank"
               rel="noopener noreferrer"
               variant="outlined"
-              startIcon={PLATFORMS[link.key].icon}
-              aria-label={t('mweb.socialHandles.opensInNewTab', { vars: { name } })}
+              startIcon={chip.icon}
+              aria-label={chip.label}
             >
-              {name}
+              {chip.name}
             </DuncitButton>
-          );
-        })}
+          </Tooltip>
+        ))}
       </Stack>
     </Card>
   );

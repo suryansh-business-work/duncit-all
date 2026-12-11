@@ -6,6 +6,7 @@ import { useSetBreadcrumbs, useTranslation } from '@duncit/shell';
 import { DuncitTabs, tabPanelProps, type DuncitTabItem } from '@duncit/tabs';
 import { QueryGuard } from '@duncit/ui';
 import WorkspaceHeader from './WorkspaceHeader';
+import InstalledVersions from './installs';
 import AppOverview from './overview/AppOverview';
 import PlatformSectionView from './platform/PlatformSectionView';
 import SettingsSectionView from './settings/SettingsSectionView';
@@ -27,6 +28,7 @@ const TAB_KEY: Record<AppTab, string> = {
   overview: 'techMobile.tabOverview',
   android: 'techMobile.android',
   ios: 'techMobile.ios',
+  installs: 'techMobile.tabInstalls',
   settings: 'techMobile.tabSettings',
 };
 
@@ -53,6 +55,7 @@ interface Place {
 
 function SectionBody({ app, place }: Readonly<{ app: MobileApp; place: Place }>) {
   if (place.tab === 'overview') return <AppOverview app={app} />;
+  if (place.tab === 'installs') return <InstalledVersions key={place.slug} app={app} />;
   // Keyed by application and section: the two apps render the same shapes, so
   // without a key one app's rows and form state would carry into the other's.
   if (place.tab === 'settings') {
@@ -131,7 +134,7 @@ function usePlace(): Place | string {
 }
 
 /**
- * One application's workspace: Overview, Android, iOS and Settings. The same
+ * One application's workspace: Overview, Android, iOS, Installed versions and Settings. The same
  * layout for both, addressed by path so every page can be linked and reloaded.
  * Route: /mobile-apps/:slug/:tab?/:section?
  */

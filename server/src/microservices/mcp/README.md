@@ -95,7 +95,7 @@ Gemini expect from a remote MCP server. Discovery: `/.well-known/oauth-protected
 |---|---|
 | `mcp_reason` | Why the call is made (3–500 chars). **Required** for anything that writes. Saved in the activity log. |
 | `mcp_guard` | `block` (default from Settings) refuses arguments that look like injected instructions; `warn` lets them through and flags them. |
-| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do, content take-downs, account health, venue, host and brand switches, a denied approval, pod challenge moves, results and notices, a payment deduction claim, and switching every mail or WhatsApp preference at once): must be `true`, after the person agreed. Member checkout (Razorpay orders, payment verification, dummy checkout, payment failure reports) is no tool on any connector, staff ones included: `denylist.ts` refuses every operation `APP_PERSON_ONLY` files under `PAYMENT_SHEET_REASON`. The pet store's and table ordering's payment signature checks (`storeVerifyPayment`, `verifyVenueFoodOrderPayment`) are refused the same way; E-commerce staff may still place an order for a shopper (`storePlaceOrder`, `storeCreateSubscription`) and a table order may be placed (`placeVenueFoodOrder`), each only with `mcp_confirm`. |
+| `mcp_confirm` | Only on destructive / consequential tools (delete, cancel, refund, approve, pay…, and the ones named in `CONFIRM_FIELDS`: coins, commissions, roles, campaigns, server commands, what an AI may do, content take-downs, account health, venue, host and brand switches, a denied approval, pod challenge moves, results and notices, a payment deduction claim, switching every mail or WhatsApp preference at once, and the social Publishing Guard's limits and emergency stop): must be `true`, after the person agreed. Member checkout (Razorpay orders, payment verification, dummy checkout, payment failure reports) is no tool on any connector, staff ones included: `denylist.ts` refuses every operation `APP_PERSON_ONLY` files under `PAYMENT_SHEET_REASON`. The pet store's and table ordering's payment signature checks (`storeVerifyPayment`, `verifyVenueFoodOrderPayment`) are refused the same way; E-commerce staff may still place an order for a shopper (`storePlaceOrder`, `storeCreateSubscription`) and a table order may be placed (`placeVenueFoodOrder`), each only with `mcp_confirm`. |
 
 ## Validation — a tool is held to its form's rules
 
@@ -296,6 +296,7 @@ UPLOADS_MANAGER, the backfill SUPER_ADMIN).
 | `uploads_uploaded_files_table` | `uploadedFilesTable` | Paged table; filters store, kind, status, source, surface, folder, uploaded_by, created_at. |
 | `uploads_uploaded_file` | `uploadedFile` | One file: record, AI scan and every event. |
 | `uploads_upload_file` | curated (`tools/uploads/upload-file.tool.ts`) | Put one file up from inside the call: `file` (ChatGPT's file parameter), `file_url` or `file_base64`; `signed_url: true` is deprecated, kept for callers that already send it and refused in ChatGPT. Listed on the gateway itself (and on Uploads, Admin, Tech and Marketing), because a client passes a file only to a tool it sees directly. `_meta` carries `openai/fileParams` and the `openai/toolInvocation/invoking` / `invoked` status lines. `file` must declare `download_url`, `file_id`, `mime_type` and `file_name` and require exactly the first two, or OpenAI does not treat it as a file. Runs `importUploadFromUrl` / `uploadFileContent` / `createUploadLink` as the person. |
+| `uploads_download_file` | curated (`tools/uploads/download-file.tool.ts`) | A console download as a link instead of a whole file in the chat: one of the 16 queries that answer a file (invoices, tickets, payslips, contracts, legal documents, policies, posters, table labels and stickers, the Payment Logs PDF, the wallet statement, a received WhatsApp file, the simulator logs CSV) runs as the person, so its own resolver decides whose file it is. The food-order invoice takes no device `access_key`. The file goes to the VPS private store under `mcp-download-`, with a safe extension (anything else is `.bin`), and the answer is a signed link with `download=1` that saves it for 10 minutes; the `mcp-downloads` scheduled job removes it 5 minutes later. Filed under My account and also offered under Legal, Pods, HR, Employee, Finance, Venues, Loyalty, Simulator and CRM. The 16 stay out as tools of their own (`SERVED_BY_OTHER_TOOL`); the gift card label is a mutation (it can book the label at ShipRocket), so it stays `OPTIONAL`. |
 | `uploads_start_chunked_upload`, `uploads_upload_file_chunk`, `uploads_complete_chunked_upload`, `uploads_cancel_chunked_upload` | `startChunkedUpload`, … | A file in parts, up to 300 MB in 2 hours. Parts in any order; completing twice answers with the same file. |
 | `uploads_upload_session` | `uploadSession` | Your own link or chunked upload: status, missing parts and, once done, the stored file. |
 | `uploads_create_upload_link` | `createUploadLink` | A signed one-time link (10 min) to POST one file as multipart field `file`; for a person, a script or a coding agent with internet. ChatGPT is refused (`execute/upload-link.ts`). Any signed-in person (like `getImagekitAuth`) for AUTO + PUBLIC; choosing a store or PRIVATE needs the write roles. |
@@ -744,7 +745,8 @@ after the person says yes. The gateway and `crm` connector instructions carry th
 bookings for initiatives (`offer_free_booking`, set on Fees & Minimum Spend), and it makes the pod free —
 the server refuses anything else (`FREE_BOOKING_OFF`, `FREE_VENUE_NEEDS_FREE_POD`); `review_free_arrangements` audits them with
 `pods_admin_free_arrangements_table` (the Pods console's Free Arrangements page), read-only.
-It also asks a paid pod's `min_paid_guests` for an offer to another partner's venue: fewer paid guests by the
+It also asks a paid pod's `min_paid_guests` for an offer to another partner's venue (left out, the server stores the
+venue's own minimum less the host's seat, the number the least payout is worked out at): fewer paid guests by the
 booking cutoff (Pod Settings `pod_booking_cutoff_hours`, default 24) cancels the pod with a 100% refund, and the
 server refuses a minimum that leaves the host ₹0 or less (`HOST_PAYOUT_NOT_POSITIVE`). A venue with
 `offer_auto_accept` takes an offer meeting its minimums at once: the pod goes live and both sides are sent the
@@ -761,8 +763,43 @@ an upload's `fileBase64` argument is fine), TURN credentials, iOS
 signing files, DB backup downloads, CI hand-offs, the MCP console's own
 consent and settings mutations, and the Security Verification operations that
 carry a person's IP address, GPS coordinates or sign-in token (or decide an
-alternative verification) — only the masked login-verification tables are tools. Result selections never include a field whose
+alternative verification) — only the masked login-verification tables are tools. Nor any operation an AI could run only by holding a credential: a delete approved with the person's own password, a one-time-code confirmation, a gift card's passcode, or an integration screen that takes a payment, courier, messaging or test account's secret (the activity log would redact it, but it would still pass through the AI's chat). Result selections never include a field whose
 name is a credential. `mcp_audit_tools` lists every skipped field with its reason.
+
+## Coverage (`catalog/coverage.ts`, MCP console → Coverage)
+
+Every Query and Mutation field is either a tool or stays out with a reason, and
+every reason belongs to one class (`catalog/coverage-classes.ts`):
+
+| Class | What it covers |
+|---|---|
+| `SECURITY_RESTRICTED` | Credentials, one-time codes, tokens, signing keys, paying (each payment sheet), full bank or identity numbers, signed links to private files, and whole modules kept out (sign-in, env vars, API keys, table tokens, captcha, Truecaller, the simulator vault) |
+| `HUMAN_ONLY` | What only the person may do or decide: signing in, up or out, two-factor setup, consent, approvals, who may do what, the emergency stop, voice chat |
+| `SYSTEM_ONLY` | Reported by CI, an app, a website or a device as it happens (build rows, watch and view beacons, call reports), and schema placeholders |
+| `SERVED_BY_OTHER_TOOL` | An operation a curated tool already answers, e.g. `mcpCoverage` by `mcp_audit_tools` |
+| `OPTIONAL` | Could become a tool later, but no business operation needs it (today only the gift card label, a mutation) |
+
+`coverageReport(catalog)` turns the catalog into the numbers the console's
+Coverage page shows (`mcpCoverage` query) and `mcp_audit_tools` returns under
+`coverage`: eligible operations, how many are on at least one connector,
+how many tools say more than their field's name, every module's counts,
+every exemption with its class, and the undescribed tools.
+
+**CI gate** (Shared Gates → *MCP coverage gate*, no path filter, so a portal or
+app change counts too). It runs `coverage-gate.unit.test.ts` with the
+catalog, parity, risk and denylist suites, and fails when:
+
+- an operation stays out for a reason no class lists → add the reason to `coverage-classes.ts`;
+- a tool is on no connector → file its module in `categories.ts` or lend it in `connector-shared.ts`;
+- a new tool has no description → describe it in `field-docs.ts` (or `docs/*.docs.ts`) or in the SDL;
+- a tool you described is still in `__tests__/mcp-undocumented-baseline.json` → rerun
+  `UPDATE_MCP_COVERAGE_BASELINE=1 jest coverage-gate` and commit the smaller baseline;
+- a portal, mWeb, the native app or the CRM app sends an operation its connector cannot reach
+  (`portal-parity.unit.test.ts`; every `portals/*` and `app/*` with a `package.json` is read or listed in
+  `UNREAD_FRONTENDS` with its reason).
+
+The baseline only shrinks: it lists the tools that were undescribed when the gate
+arrived, so the backlog is visible on the Coverage page's *Undescribed tools* tab.
 
 ## Testing
 

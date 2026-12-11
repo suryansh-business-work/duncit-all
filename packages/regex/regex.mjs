@@ -323,6 +323,18 @@ export const INSTAGRAM_HANDLE = /^[A-Za-z0-9_](?:[A-Za-z0-9_]|\.(?=[A-Za-z0-9_])
 export const isInstagramHandle = (v) => INSTAGRAM_HANDLE.test(v);
 
 /**
+ * An Instagram hashtag without the `#` — `runclub`, `लखनऊ`, `dog_walks_2026`:
+ * letters of any script (with their marks), digits and `_`, 1–100
+ * characters, and at least one that is not a digit (Instagram makes no tag of
+ * `2026` alone). No spaces, dots, hyphens or emoji — Instagram ends a hashtag
+ * at any of them. What the hashtag search of Social Intelligence accepts.
+ */
+export const INSTAGRAM_HASHTAG = /^(?=[\p{L}\p{M}\p{N}_]*[\p{L}\p{M}_])[\p{L}\p{M}\p{N}_]{1,100}$/u;
+
+/** Instagram hashtag check. Strip a leading `#` first. */
+export const isInstagramHashtag = (v) => INSTAGRAM_HASHTAG.test(v);
+
+/**
  * A handle made of lowercase letters, digits and inner underscores, 3–30
  * characters — `run_club`, `asha_rao2` — for products whose handles use `_`
  * where {@link USERNAME} uses `-` (Duncit Lite). It starts and ends with a

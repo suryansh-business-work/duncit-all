@@ -77,6 +77,8 @@ export default function OrderSummaryCard({
   // Read like a GST invoice: the discounts come off the value BEFORE tax, so
   // subtotal and discounts are excl. GST and the GST row is the tax charged.
   const bill = exclusiveOfGstBill(ticketTotal, discounts, breakup.subtotal, breakup.gstPct);
+  // No GST is charged while Duncit is not GST-registered: the bill then has no tax rows at all.
+  const taxed = breakup.gstPct > 0;
   // The ticket line says what the total multiplies: seats.
   const ticketLine = (() => {
     if (unitAmount > 0 && seats > 1) {
@@ -113,7 +115,7 @@ export default function OrderSummaryCard({
         <Divider sx={{ my: 1.5 }} />
         <Stack spacing={0.75}>
           <Row label={ticketLine.label} value={ticketLine.value} />
-          <Row label={t('mweb.checkout.subtotalExclGst')} value={fmt(bill.subtotal)} />
+          {taxed && <Row label={t('mweb.checkout.subtotalExclGst')} value={fmt(bill.subtotal)} />}
           {bill.discounts.map((discount) => (
             <Row
               key={discount.key}
@@ -123,10 +125,10 @@ export default function OrderSummaryCard({
               tone="success.main"
             />
           ))}
-          {bill.discounts.length > 0 && (
+          {taxed && bill.discounts.length > 0 && (
             <Row label={t('mweb.checkout.taxableValue')} value={fmt(breakup.subtotal)} />
           )}
-          <Row label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })} value={fmt(breakup.gst)} />
+          {taxed && <Row testId="order-summary-gst" label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })} value={fmt(breakup.gst)} />}
           {roundOff > 0 && (
             <Row testId="order-summary-round-off" label={t('mweb.checkout.roundOff')} value={`+ ${fmt(roundOff)}`} />
           )}

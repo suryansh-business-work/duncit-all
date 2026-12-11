@@ -28,12 +28,16 @@ export {
 } from './no-redis';
 export {
   APP_HEADER,
+  APP_ID_HEADER,
+  APP_VERSION_HEADER,
   PLATFORM_HEADER,
   SURFACE_HEADER,
   clientIdentityHeaders,
+  nativeBuildHeaders,
+  nativeBuildIdentity,
   nativePlatformHeaders,
 } from './surface';
-export type { ClientSurface, ClientSurfaceName, NativePlatformName } from './surface';
+export type { ClientSurface, ClientSurfaceName, ExpoBuildConfig, NativeBuildIdentity, NativePlatformName } from './surface';
 export {
   ACCOUNT_DELETION_REVOKE_REASON,
   SESSION_REVOKED_EVENT,

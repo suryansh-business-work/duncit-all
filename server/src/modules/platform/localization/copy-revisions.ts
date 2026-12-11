@@ -720,6 +720,10 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.mediaLibrary.addTitle": ["Add an image"],
   "marketing.mediaLibrary.editTitle": ["Change the image"],
   "marketing.mediaLibrary.imageRequired": ["Upload an image or paste a link to one."],
+  // Every paid venue-offer pod now has a minimum paid guests (the venue's own when the host names none).
+  "availability.agreement.minPaidGuestsInfo": [
+    "If fewer guests have paid by the booking cutoff, the pod is cancelled, every guest gets a full refund and the venue’s time is freed. Leave it empty to run the pod with any number of guests.",
+  ],
   // Venue Studio by Duncit became the third mobile application.
   "techMobile.subtitle": [
     "Two independent applications. Each has its own builds, credentials, testing, releases and distribution.",

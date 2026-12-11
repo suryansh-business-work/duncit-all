@@ -36,7 +36,7 @@ async function visitorsByClick(linkId: string): Promise<Map<string, Visitor>> {
 }
 
 /** Names only: the chats’ roles are not shown a member’s email or phone here. */
-async function memberNames(ids: readonly string[]): Promise<Map<string, string>> {
+export async function memberNames(ids: readonly string[]): Promise<Map<string, string>> {
   if (ids.length === 0) return new Map();
   const users = await UserModel.find({ _id: { $in: ids } }).select('profile.first_name profile.last_name').lean();
   return new Map(users.map((user) => [String(user._id), [user.profile?.first_name, user.profile?.last_name].filter(Boolean).join(' ')]));

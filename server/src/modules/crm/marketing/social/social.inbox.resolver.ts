@@ -1,8 +1,10 @@
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import { listMentions } from './social.mentions';
+import { searchHashtag, type HashtagSearchInput } from './social.hashtags';
 import type { TableQueryInput } from '@utils/table-query';
 import { autoReplyMutations, autoReplyQueries } from './social.autoReply.resolver';
+import { manualTaskMutations, manualTaskQueries } from './social.manualTask.resolver';
 import { commentAutomationStats } from './social.comment.automation';
 import { deleteComment } from './social.comment.remove';
 import { loadCommentSettings, saveCommentSettings, type CommentSettings } from './social.comment.settings';
@@ -57,9 +59,14 @@ export const socialInboxResolvers = {
       requireRole(ctx, INBOX_ROLES);
       return listMentions(args.account_id, args.limit);
     },
+    socialHashtagSearch: (_p: unknown, args: HashtagSearchInput, ctx: Ctx) => {
+      requireRole(ctx, INBOX_ROLES);
+      return searchHashtag(args);
+    },
     // Direct messages and Social Settings (social.conversation.resolver.ts).
     ...socialConversationQueries,
     ...autoReplyQueries,
+    ...manualTaskQueries,
     // Meta webhook deliveries and registration (social.webhook.resolver.ts).
     ...socialWebhookQueries,
   },
@@ -95,6 +102,7 @@ export const socialInboxResolvers = {
     },
     ...socialConversationMutations,
     ...autoReplyMutations,
+    ...manualTaskMutations,
     ...socialWebhookMutations,
   },
 };

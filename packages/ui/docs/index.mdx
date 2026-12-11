@@ -1426,3 +1426,24 @@ const tour = useFirstRunTour('finance.payouts', me.user_id);
 
 The kit's own words are `ui.guide.*`; the step counter is `ui.guide.stepOf` with `{current}` and
 `{total}`. Everything you pass in is yours to localize.
+
+## `BrandSocialLinks` — "Follow Duncit"
+
+Duncit's own profiles as a row of icon links, from `brandSocialLinks` (set in Marketing → Social Accounts →
+Profile Links). It runs the links through `visibleBrandSocialLinks`, so a refused link or a second copy of a
+network never shows, and draws nothing when none is left.
+
+```tsx
+import { BrandSocialLinks } from '@duncit/ui';
+
+<BrandSocialLinks links={data?.brandSocialLinks ?? []} showTitle size="small" />
+```
+
+- A `nav` landmark named "Follow Duncit" (`showTitle` also prints it as a heading), holding a list.
+- Each icon is a link that opens a new tab (`rel="noopener noreferrer"`), named "Instagram (opens in a new
+  tab)". Its hover text is Marketing's own, else "Follow Duncit on Instagram"; it opens on hover and on
+  keyboard focus, and is the link's description (`describeChild`), never its name.
+- `BRAND_SOCIAL_ICONS` maps each network to its icon: `@mui/icons-material` where one exists, and the
+  Font Awesome Free (CC BY 4.0) marks for Threads and Snapchat.
+- Used by the shell's profile page (every portal and the Partners app), mWeb's account page and the
+  Marketing Profile Links preview. The apps draw the same row in Tamagui (`BrandSocialRow`).

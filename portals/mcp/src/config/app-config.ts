@@ -28,6 +28,7 @@ export const appConfig = {
     { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
     { label: 'Activity', labelKey: 'shell.nav.mcpActivity', to: '/activity', icon: 'timeline' },
     { label: 'Tools', labelKey: 'shell.nav.tools', to: '/tools', icon: 'tools' },
+    { label: 'Coverage', labelKey: 'shell.nav.mcpCoverage', to: '/coverage', icon: 'rule' },
     { label: 'Connect', labelKey: 'shell.nav.mcpConnect', to: '/connect', icon: 'link' },
     { label: 'Connections', labelKey: 'shell.nav.mcpConnections', to: '/connections', icon: 'hub' },
     { label: 'Settings', labelKey: 'shell.nav.settings', to: '/settings', icon: 'settings' },

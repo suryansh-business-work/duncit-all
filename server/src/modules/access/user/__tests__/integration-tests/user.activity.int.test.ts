@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
 import { buildContext } from '@context';
 import { makeContext, signToken } from '@test/harness';
+import { AppInstallVersionModel } from '@modules/platform/mobileApp/installs/appInstallVersion.model';
 import { UserModel } from '../../user.model';
 import { userResolvers } from '../../user.resolver';
 import { flushUserActivity, trackUserActivity } from '../../user.activity';
@@ -87,11 +88,35 @@ describe('buildContext records the signed-in caller', () => {
     expect(doc.activity?.last_at).toBeInstanceOf(Date);
   });
 
+  it('keeps the installed app version of a signed-in native request, per device', async () => {
+    const id = await member('esha@example.com');
+    const req = {
+      headers: {
+        authorization: `Bearer ${signToken({ id, roles: ['USER'] })}`,
+        'x-duncit-surface': 'NATIVE',
+        'x-duncit-platform': 'IOS',
+        'x-duncit-app-version': '1.87.1591',
+        'x-duid': 'phone-1',
+      },
+    } as never;
+
+    await buildContext({ req, res: response });
+    // The write is never awaited by the request; wait for it here.
+    let row = null;
+    for (let tries = 0; tries < 100 && !row; tries += 1) {
+      row = await AppInstallVersionModel.findOne({ device_key: 'duid:phone-1' }).lean();
+      if (!row) await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    expect(row).toMatchObject({ app: 'DUNCIT', platform: 'IOS', version: '1.87.1591' });
+    expect(String(row?.user_id)).toBe(id);
+  });
+
   it('records nothing for a signed-out request', async () => {
     const id = await member('dev@example.com');
-    await buildContext({ req: { headers: { 'x-duncit-surface': 'MWEB' } } as never, res: response });
+    await buildContext({ req: { headers: { 'x-duncit-surface': 'NATIVE', 'x-duncit-platform': 'ANDROID', 'x-duncit-app-version': '1.0.0' } } as never, res: response });
     await flushUserActivity();
     expect((await stored(id)).activity).toBeUndefined();
+    expect(await AppInstallVersionModel.countDocuments()).toBe(0);
   });
 });
 

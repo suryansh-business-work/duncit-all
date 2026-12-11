@@ -14,6 +14,7 @@ import { fieldInvocation, selectionOf, type SdlSource } from '@modules/platform/
 import type { GraphQLTool, SkippedField } from '../tools/tool.types';
 import { categoryLabel, MODULE_CATEGORY, type McpCategoryKey, type ModuleName } from './categories';
 import { alsoOnFor } from './connector-shared';
+import { MODULE_NOT_EXPOSED } from './coverage-classes';
 import { deniedReason } from './denylist';
 import { fieldDocOf, withFieldDoc } from './field-docs';
 import { clip, objectSchema } from './json-schema';
@@ -53,7 +54,6 @@ const ROOTS: ReadonlyArray<readonly [OperationKind, 'Query' | 'Mutation', 'query
 ];
 
 const SELECTION_DEPTH = 3;
-const NOT_EXPOSED = 'its module is not exposed to MCP';
 
 const toDocument = (sdl: SdlSource): DocumentNode => (typeof sdl === 'string' ? parse(sdl) : sdl);
 
@@ -195,7 +195,7 @@ export function buildGraphQLTools({ typeDefsByModule, resolvers }: CatalogSource
       const module = owners.get(`${kind}:${field.name}`) ?? 'unknown';
       const category = MODULE_CATEGORY[module as ModuleName] ?? null;
       if (!category) {
-        skipped.push({ field: field.name, kind, module, reason: NOT_EXPOSED });
+        skipped.push({ field: field.name, kind, module, reason: MODULE_NOT_EXPOSED });
         continue;
       }
       const denied = deniedReason(field.name);

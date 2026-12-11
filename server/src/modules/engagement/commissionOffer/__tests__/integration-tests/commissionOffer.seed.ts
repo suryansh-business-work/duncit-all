@@ -4,6 +4,8 @@
  */
 import { Types } from 'mongoose';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
+import { getFinanceSettings } from '@modules/finance/finance/finance.model';
+import { effectiveGstPct } from '@modules/finance/finance/gstRegistration';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
 import { TicketModel } from '@modules/pods/ticket/ticket.model';
@@ -89,6 +91,8 @@ export async function seedPayment(podId: Types.ObjectId, total: number) {
     user_email: 'buyer@x.com',
     subtotal: total,
     total,
+    // A real booking freezes the GST rate its quote was charged at.
+    gst_pct: effectiveGstPct(await getFinanceSettings()),
     status: 'SUCCESS',
     pod_id: podId,
   });

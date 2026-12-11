@@ -100,10 +100,13 @@ export function ProductOrderSummary({
           {t('mweb.checkout.deliveryEstimatedNote')}
         </Text>
       ) : null}
-      <Row
-        label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })}
-        value={fmt(breakup.gst)}
-      />
+      {/* No GST is charged while Duncit is not GST-registered: no tax line then. */}
+      {breakup.gstPct > 0 ? (
+        <Row
+          label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })}
+          value={fmt(breakup.gst)}
+        />
+      ) : null}
       {roundOff > 0 ? (
         <Row label={t('mweb.checkout.roundOff')} value={`+ ${fmt(roundOff)}`} />
       ) : null}

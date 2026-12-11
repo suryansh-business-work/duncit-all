@@ -36,7 +36,7 @@ const pick = (map: Record<string, unknown>, names: string[]): [string, Field][] 
 /** Every read the Finance console makes that a role gates. */
 const consoleReads: [string, Field][] = [
   ...pick(financeResolvers.Query, [
-    'financeSettings', 'foodTaxDefaults', 'paymentReleaseRequests', 'paymentReleaseRequestsTable',
+    'financeSettings', 'foodTaxDefaults', 'gstRegistration', 'paymentReleaseRequests', 'paymentReleaseRequestsTable',
     'podPaymentReleasesTable', 'financeDashboardStats', 'podCancellations', 'podCancellationStats',
   ]),
   ...pick(paymentResolvers.Query, [
@@ -60,7 +60,7 @@ const loyaltyReads: [string, Field][] = pick(couponResolvers.Query, ['coupons', 
 /** Every write behind those screens — none of them is the analyst's. */
 const consoleWrites: [string, Field][] = [
   ...pick(financeResolvers.Mutation, [
-    'updateFinanceSettings', 'updateFoodTaxDefaults', 'createPaymentReleaseRequest', 'reviewPaymentReleaseRequest',
+    'updateFinanceSettings', 'updateFoodTaxDefaults', 'updateGstRegistration', 'createPaymentReleaseRequest', 'reviewPaymentReleaseRequest',
     'approvePodPaymentRelease', 'setHostDeductions', 'setHostPricingInclusion',
   ]),
   ...pick(paymentResolvers.Mutation, ['refundPayment', 'retryPaymentSteps']),

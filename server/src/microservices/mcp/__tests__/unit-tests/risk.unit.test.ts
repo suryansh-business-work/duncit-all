@@ -383,3 +383,79 @@ describe('venue-offer pricing switches', () => {
     }
   });
 });
+
+describe('MCP coverage audit: writes that reach a real person or move value', () => {
+  it.each([
+    'callVenueLeadContact',
+    'callHostLeadContact',
+    'callEcommLeadContact',
+    'callCrmLeadContact',
+    'emailVenueLeadContact',
+    'emailHostLeadContact',
+    'emailEcommLeadContact',
+    'emailCrmLeadContact',
+    'startCrmAiCall',
+    'startCrmPortalCall',
+  ])('%s dials or mails a lead for real, so the person must say yes first', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+    expect(reachesOutside('MUTATION', field)).toBe(true);
+    expect(riskOf('MUTATION', field)).toBe('WRITE');
+  });
+
+  it('asks before a notification is pushed, and says it leaves Duncit for people’s phones', () => {
+    expect(needsConfirmation('MUTATION', 'createNotification')).toBe(true);
+    expect(reachesOutside('MUTATION', 'createNotification')).toBe(true);
+    expect(riskOf('MUTATION', 'createNotification')).toBe('WRITE');
+  });
+
+  it('asks before a WhatsApp campaign messages its failed recipients again', () => {
+    expect(needsConfirmation('MUTATION', 'retryWaCampaign')).toBe(true);
+    expect(reachesOutside('MUTATION', 'retryWaCampaign')).toBe(true);
+  });
+
+  it.each(['updateCoinSettings', 'updateWithdrawalMinimums'])('%s changes what every member’s money is worth or when it can be paid out', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+    // Settings only: nothing is sent or paid out by the change itself.
+    expect(reachesOutside('MUTATION', field)).toBe(false);
+    expect(riskOf('MUTATION', field)).toBe('WRITE');
+  });
+
+  it('leaves the lead edits, a notification being read and the settings reads beside them unconfirmed', () => {
+    for (const field of ['updateVenueLead', 'createCrmReminder', 'markNotificationRead', 'markAllNotificationsRead']) {
+      expect(needsConfirmation('MUTATION', field)).toBe(false);
+    }
+    for (const field of ['coinSettings', 'withdrawalMinimums', 'notificationsTable']) {
+      expect(needsConfirmation('QUERY', field)).toBe(false);
+      expect(reachesOutside('QUERY', field)).toBe(false);
+    }
+    expect(reachesOutside('MUTATION', 'markNotificationRead')).toBe(false);
+  });
+});
+
+describe('MCP coverage audit against the CA tax review pack: settings that decide what buyers pay, get back or are taxed', () => {
+  it.each(['updateFoodTaxDefaults', 'setVenueRentalDepositGst', 'updateGiftCardSettings', 'storeSaveSettings'])(
+    '%s asks the person first, without sending anything itself',
+    (field) => {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+      expect(reachesOutside('MUTATION', field)).toBe(false);
+      expect(riskOf('MUTATION', field)).toBe('WRITE');
+    }
+  );
+
+  it('asks before a venue’s cancellation refund tiers change, which it also tells the venue’s people about', () => {
+    expect(needsConfirmation('MUTATION', 'setVenueCancellationTrigger')).toBe(true);
+    expect(reachesOutside('MUTATION', 'setVenueCancellationTrigger')).toBe(true);
+  });
+
+  it('saves a commission offer draft without asking, asks before it changes, and before the Finance test switch', () => {
+    expect(needsConfirmation('MUTATION', 'createCommissionOffer')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'updateCommissionOffer')).toBe(true);
+    expect(needsConfirmation('MUTATION', 'updateFinanceSettings')).toBe(true);
+  });
+
+  it('leaves the reads of those settings unconfirmed', () => {
+    for (const field of ['foodTaxDefaults', 'storeSettings', 'giftCardSettings', 'financeSettings']) {
+      expect(needsConfirmation('QUERY', field)).toBe(false);
+    }
+  });
+});

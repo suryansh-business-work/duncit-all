@@ -98,6 +98,7 @@ export default function CheckoutView({
             total={breakup.total + rentals.totals.total}
             effectiveTotal={coins.effectiveTotal + rentals.totals.total}
             currency={breakup.currency}
+            gstCharged={breakup.gstPct > 0}
             dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
             mainAddress={session.mainAddress}
             hasMainAddress={session.hasMainAddress}

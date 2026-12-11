@@ -34,7 +34,7 @@ describe('McpAppShell', () => {
     m.manager = true;
     render(<McpAppShell>page</McpAppShell>);
     expect(paths()).toContain('/settings');
-    expect(paths()).toHaveLength(7);
+    expect(paths()).toHaveLength(8);
     expect(screen.getByTestId('chrome')).toHaveTextContent('page');
   });
 
@@ -42,7 +42,7 @@ describe('McpAppShell', () => {
     m.manager = false;
     render(<McpAppShell>page</McpAppShell>);
     expect(paths()).not.toContain('/settings');
-    expect(paths()).toEqual(['/', '/activity', '/tools', '/connect', '/connections', '/guide']);
+    expect(paths()).toEqual(['/', '/activity', '/tools', '/coverage', '/connect', '/connections', '/guide']);
   });
 
   it('wires the console’s own role gate and profile page into the chrome', () => {

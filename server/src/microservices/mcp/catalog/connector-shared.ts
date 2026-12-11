@@ -186,6 +186,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // Chats tabs (Marketing), lead surveys (Onboarding), website page scraping (Website), the CRM app’s builds (Tech) and lookups.
     new Set([
       'QUERY:branding',
+      // The CRM app's More › Follow Duncit row: Duncit's own social profiles (kept in Marketing › Profile Links).
+      'QUERY:brandSocialLinks',
       'QUERY:categories',
       'QUERY:crmAppBuildSettings',
       'QUERY:crmAppDownload',
@@ -463,10 +465,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:approveVenue',
       'MUTATION:assignClubAdminClubs',
       'MUTATION:createSurvey',
-      'MUTATION:deleteClubAdminProfile',
-      'MUTATION:deleteEcommBrand',
       'MUTATION:deleteSurvey',
-      'MUTATION:deleteVenue',
       'MUTATION:rejectClubAdminProfile',
       'MUTATION:rejectEcommBrand',
       'MUTATION:rejectVenue',
@@ -726,6 +725,7 @@ export const APP_PERSON_ONLY: ReadonlyMap<string, string> = new Map(
           'QUERY:activeAppPopup',
           'QUERY:aiMonitoringConfig',
           'QUERY:appVersionInfo',
+          'QUERY:brandSocialLinks',
           'QUERY:branding',
           'QUERY:occasionLive',
           'QUERY:onboardingIntro',

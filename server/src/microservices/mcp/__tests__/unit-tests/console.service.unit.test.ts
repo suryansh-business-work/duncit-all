@@ -21,8 +21,8 @@ describe('connectorsFor', () => {
     expect(gateway).toMatchObject({ label: 'Gateway — every console you have', portal: '', accessible: true });
     expect(gateway?.categories).toContain('pods');
     expect(gateway?.categories).not.toContain('finance');
-    // 14 curated (4 pod money tools) + 7 pods tools + clubs table + venue + chat messages (finance is not theirs).
-    expect(gateway?.tool_count).toBe(24);
+    // 15 curated (4 pod money tools, uploads_download_file) + 7 pods tools + clubs table + venue + chat messages (finance is not theirs).
+    expect(gateway?.tool_count).toBe(25);
   });
 
   it('marks the endpoints the person cannot open and counts no tools for them', () => {

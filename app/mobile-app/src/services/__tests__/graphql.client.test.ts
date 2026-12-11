@@ -1,6 +1,7 @@
 import { parse } from 'graphql';
 import { ClientError } from 'graphql-request';
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 
 import { config } from '@/constants/config';
 import { getAuthToken } from '@/services/auth-token';
@@ -263,6 +264,42 @@ describe('graphqlRequest', () => {
     },
   );
 
+  it.each([
+    ['android', 'com.duncit.mobile'],
+    ['ios', 'com.duncit.venuestudio'],
+  ] as const)(
+    'names the %s build by its store identifier and version for Tech > Installed versions',
+    async (os, appId) => {
+      const originalOS = Platform.OS;
+      Platform.OS = os;
+      // expoConfig is a read-only getter, so the build is described through a fresh module registry.
+      let clientHeaders: typeof import('@/services/graphql.client').clientHeaders = jest.fn();
+      jest.isolateModules(() => {
+        jest.doMock('expo-constants', () => ({
+          __esModule: true,
+          default: {
+            expoConfig: {
+              ...Constants.expoConfig,
+              version: '1.87.1600',
+              android: { package: 'com.duncit.mobile' },
+              ios: { bundleIdentifier: 'com.duncit.venuestudio' },
+            },
+          },
+        }));
+        ({ clientHeaders } = jest.requireActual<typeof import('@/services/graphql.client')>(
+          '@/services/graphql.client',
+        ));
+      });
+      try {
+        const headers = await clientHeaders();
+        expect(headers['x-duncit-app-id']).toBe(appId);
+        expect(headers['x-duncit-app-version']).toBe('1.87.1600');
+      } finally {
+        Platform.OS = originalOS;
+      }
+    },
+  );
+
   it('leaves the platform header off the web build, which a browser would preflight', async () => {
     const originalOS = Platform.OS;
     Platform.OS = 'web';
@@ -270,6 +307,8 @@ describe('graphqlRequest', () => {
       mockRequest.mockResolvedValue({});
       await graphqlRequest(DOC);
       expect(ctorCalls[0]?.[1].headers).not.toHaveProperty('x-duncit-platform');
+      expect(ctorCalls[0]?.[1].headers).not.toHaveProperty('x-duncit-app-id');
+      expect(ctorCalls[0]?.[1].headers).not.toHaveProperty('x-duncit-app-version');
     } finally {
       Platform.OS = originalOS;
     }

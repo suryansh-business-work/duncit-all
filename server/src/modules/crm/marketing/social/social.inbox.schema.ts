@@ -471,6 +471,99 @@ export const socialInboxTypeDefs = gql`
     failed: Int!
   }
 
+  "What has to be done by hand in the Instagram app, because Meta's API cannot do it."
+  enum SocialManualTaskAction {
+    "Add a story to an existing Highlight."
+    ADD_TO_HIGHLIGHT
+    "Make a new Highlight."
+    CREATE_HIGHLIGHT
+    "Change a Highlight's cover."
+    CHANGE_HIGHLIGHT_COVER
+    "Anything else; the instructions say what."
+    OTHER
+  }
+
+  enum SocialManualTaskStatus {
+    OPEN
+    DONE
+    SKIPPED
+  }
+
+  "A job someone does by hand in the Instagram app, then marks done or skipped."
+  type SocialManualTask {
+    id: ID!
+    account_id: ID!
+    account_name: String!
+    action: SocialManualTaskAction!
+    "The Highlight's name; empty for OTHER."
+    highlight: String!
+    "The story or post on Instagram; empty when there is none."
+    permalink: String!
+    instructions: String!
+    status: SocialManualTaskStatus!
+    created_by_name: String!
+    created_at: String
+    "Who marked it done or skipped; empty while open."
+    closed_by_name: String!
+    closed_at: String
+    "What they said when they closed it."
+    note: String!
+  }
+
+  type SocialManualTaskTablePage {
+    rows: [SocialManualTask!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  input SocialManualTaskInput {
+    "One of our Instagram accounts."
+    account_id: ID!
+    action: SocialManualTaskAction!
+    "The Highlight's name (up to 50 characters); needed for the Highlight actions."
+    highlight: String
+    "A link to the story or post on instagram.com."
+    permalink: String
+    "What exactly to do (up to 1000 characters); needed for OTHER."
+    instructions: String
+  }
+
+  enum SocialHashtagEdge {
+    "The posts Instagram ranks top for the hashtag."
+    TOP
+    "Its posts of the last 24 hours, newest first."
+    RECENT
+  }
+
+  "A public Instagram post that carries the hashtag."
+  type SocialHashtagPost {
+    id: ID!
+    caption: String!
+    "IMAGE, VIDEO or CAROUSEL_ALBUM."
+    media_type: String!
+    "The post on Instagram."
+    permalink: String!
+    posted_at: String
+    "Null when the owner hides likes — never 0 for not given."
+    likes: Int
+    comments: Int
+  }
+
+  "A hashtag search, and how much of the account's weekly allowance (30 different hashtags in 7 days) is used."
+  type SocialHashtagSearch {
+    "Lower case, without the #."
+    hashtag: String!
+    hashtag_id: ID!
+    edge: SocialHashtagEdge!
+    "The Instagram account the search went through."
+    account_id: ID!
+    account_name: String!
+    used_this_week: Int!
+    weekly_limit: Int!
+    posts: [SocialHashtagPost!]!
+  }
+
   enum SocialMentionKind {
     "In the caption of their own post."
     CAPTION
@@ -621,12 +714,16 @@ export const socialInboxTypeDefs = gql`
     socialWebhookUrl: String!
     "Who @mentioned our accounts, newest first: of one account, or all when account_id is left out (50 by default, at most 200)."
     socialMentions(account_id: ID, limit: Int): [SocialMention!]!
+    "Public Instagram posts with a hashtag (without or with the #): TOP (default) or RECENT (last 24 hours), up to 25. Goes through account_id, or the first Instagram account connected through Facebook. A new hashtag uses one of the account's 30 per 7 days (Meta's limit); repeating one this week is free."
+    socialHashtagSearch(hashtag: String!, edge: SocialHashtagEdge, account_id: ID): SocialHashtagSearch!
     "The latest Meta webhook deliveries, newest first (at most 50)."
     socialWebhookDeliveries(limit: Int): [SocialWebhookDelivery!]!
     "Every Meta app's webhook registration at Meta, beside the URL and fields we expect."
     socialWebhookSetup: [SocialWebhookAppStatus!]!
     "The auto-reply rules, most recently changed first."
     socialAutoReplyRulesTable(query: TableQueryInput): SocialAutoReplyRuleTablePage!
+    "Manual Instagram tasks (Highlights and other things the API cannot do), newest first; filter by status, action or account_id."
+    socialManualTasksTable(query: TableQueryInput): SocialManualTaskTablePage!
   }
 
   extend type Mutation {
@@ -660,6 +757,12 @@ export const socialInboxTypeDefs = gql`
     updateSocialAutoReplyRule(id: ID!, input: SocialAutoReplyRuleInput!): SocialAutoReplyRule!
     "Delete a rule. The replies it already made stay in Activity."
     deleteSocialAutoReplyRule(id: ID!): Boolean!
+    "Write down a job to do by hand in the Instagram app. Refused with BAD_USER_INPUT without a Highlight name for a Highlight action, without instructions for OTHER, for a link that is not on instagram.com, or an account that is not one of our Instagram accounts. Nothing is done on Instagram."
+    createSocialManualTask(input: SocialManualTaskInput!): SocialManualTask!
+    "Mark a manual task DONE or SKIPPED (with an optional note, up to 500 characters) once it was done by hand, or OPEN to reopen it. Nothing is done on Instagram."
+    setSocialManualTaskStatus(id: ID!, status: SocialManualTaskStatus!, note: String): SocialManualTask!
+    "Delete a manual task (managers). It cannot be undone."
+    deleteSocialManualTask(id: ID!): Boolean!
     "Point the Meta app's webhook (Instagram and Page events) at our URL with the entry's verify token. Meta checks the URL there and then. Refused with NOT_CONFIGURED when the entry lacks a key or the verify token."
     registerSocialWebhook(entry_id: ID!): SocialWebhookAppStatus!
   }

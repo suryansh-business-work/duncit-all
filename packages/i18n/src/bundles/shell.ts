@@ -1054,6 +1054,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       mcpConnect: 'Connect',
       mcpConnections: 'Connections',
       mcpGuide: 'Guide',
+      mcpCoverage: 'Coverage',
       // The Tests console's own entries (Runs, Flows, Settings, the Telemetry
       // and GraphQL Monitor pages and SonarQube are shared with Tech).
       automatedTesting: 'Automated Testing',

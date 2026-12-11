@@ -46,4 +46,24 @@ export const SOCIAL_CALENDAR_DOCS: FieldDocs = {
       'input.weekly_goals[].posts': { minimum: 1, maximum: 100 },
     },
   },
+  'QUERY:socialPublishCheck': {
+    summary:
+      'Marketing: a dry run of a post before it is created or changed. Answers every network rule and Publishing Guard limit it would be refused for (daily limit, minimum gap, same picture or video, almost the same text, the pod it promotes, the emergency stop) without saving or sending anything. Run it first and show the user each problem; never work around one.',
+    args: { id: 'The post being changed, so it is not compared with itself; left out for a new post.' },
+  },
+  'MUTATION:saveSocialPublishGuard': {
+    summary:
+      'Marketing (managers): change the Publishing Guard limits every post must keep. Read marketing_social_publish_guard first and show the user the old and new value of each limit; change only what they asked for. Loosening a limit lets posts through that it refused before.',
+    args: {
+      'input.daily_limit': { text: 'Posts to one account in any 24 hours.', minimum: 1, maximum: 50 },
+      'input.min_interval_minutes': { text: 'Minutes between two posts to one account; 0 lets them share a minute.', minimum: 0, maximum: 1440 },
+      'input.duplicate_window_days': { text: 'Days back and ahead a post is compared for the same media or text; 0 turns both checks off.', minimum: 0, maximum: 90 },
+      'input.caption_similarity': { text: 'How alike two captions may be, in percent, before the second is refused.', minimum: 50, maximum: 100 },
+    },
+  },
+  'MUTATION:setSocialPublishingStopped': {
+    summary:
+      'Marketing (managers): the emergency stop. stopped true sends nothing from then on (due posts wait in the queue); false starts publishing again, and every post that fell due meanwhile goes out, oldest first. Only on the user’s explicit word, with their reason.',
+    args: { reason: 'Why publishing is stopped, in the user’s words; required when stopped is true, at most 300 characters.' },
+  },
 };

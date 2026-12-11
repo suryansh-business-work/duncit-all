@@ -220,3 +220,11 @@ describe('ProductOrderSummary', () => {
     expect(screen.getByText('₹0.00')).toBeOnTheScreen();
   });
 });
+
+describe('ProductOrderSummary — no GST charged', () => {
+  it('shows no GST line while no GST is charged (mWeb twin)', () => {
+    render({ breakup: { ...breakup, gst: 0, gstPct: 0, subtotal: 130 } });
+    expect(screen.queryByText(/GST/)).toBeNull();
+    expect(screen.getByText('Total payable')).toBeOnTheScreen();
+  });
+});

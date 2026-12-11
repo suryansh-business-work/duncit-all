@@ -10,6 +10,7 @@ import { shortLinkJourneyService } from '@modules/crm/marketing/shortLinkJourney
 import { resolveShareDestination, type HostPageAccount, type ShareLinkTarget } from '@modules/crm/marketing/shortLink.share';
 import { renderPublicPagePoster, type PosterCopy } from './publicPage.poster';
 import { renderVenueTableLabel, renderVenueTableStickers } from './publicPage.tableLabel';
+import { POSTER_COPY_MAX, TABLE_HEADING_MAX } from './publicPage.limits';
 
 /**
  * Public pages — a venue owner (or a host) publishes a page anyone can open
@@ -100,11 +101,6 @@ const subjectFor = (kind: PublicPageKind, user: AuthUser, refId?: string | null)
   kind === 'VENUE' ? venueSubject(user, refId) : hostSubject(user);
 
 const qrDataUrl = (url: string) => QRCode.toDataURL(url, { width: 512, margin: 1 });
-
-const POSTER_COPY_MAX = 120;
-
-/** The word printed before a numeric table label ("Table" 5). */
-const TABLE_HEADING_MAX = 30;
 
 /**
  * The query parameter a per-table QR carries. Mirrors `FOOD_TABLE_PARAM` in

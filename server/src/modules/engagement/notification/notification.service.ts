@@ -12,6 +12,7 @@ import {
 } from './notification.model';
 import { UserModel } from '@modules/access/user/user.model';
 import type { UserPlatform } from '@modules/access/user/user.activity';
+import type { AppBuildApp } from '@modules/platform/appBuild/appBuild.model';
 import { noteNotificationsOpened } from '@modules/crm/marketing/campaigns/app/app.tracking';
 import { emitNotifyForUsers } from './notification.events';
 import { shownOn, writeInbox } from './notification.inbox';
@@ -295,12 +296,12 @@ export const notificationService = {
   },
 
   /** Register/rebind a native Expo push token to the signed-in user. */
-  async saveExpoPushToken(userId: string, token: string, platform?: string | null) {
+  async saveExpoPushToken(userId: string, token: string, platform?: string | null, app?: AppBuildApp | null) {
     const clean = (token || '').trim();
     if (!clean) throw new GraphQLError('Push token is required', { extensions: { code: 'BAD_USER_INPUT' } });
     await ExpoPushTokenModel.updateOne(
       { token: clean },
-      { $set: { user_id: new Types.ObjectId(userId), token: clean, platform: platform ?? null } },
+      { $set: { user_id: new Types.ObjectId(userId), token: clean, platform: platform ?? null, app: app ?? null } },
       { upsert: true }
     );
     return true;

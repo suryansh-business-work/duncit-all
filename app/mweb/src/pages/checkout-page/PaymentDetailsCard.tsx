@@ -46,6 +46,8 @@ interface Props {
   onRetryDelivery?: () => void;
   /** Shown right above Pay — the rental-terms agreement, so it is the last thing read before paying. */
   beforePay?: ReactNode;
+  /** Whether the bill carries GST; without it the buyer's GSTIN is not asked for. */
+  gstCharged?: boolean;
 }
 
 export default function PaymentDetailsCard({
@@ -74,6 +76,7 @@ export default function PaymentDetailsCard({
   deliveryStatus = 'READY',
   onRetryDelivery,
   beforePay = null,
+  gstCharged = true,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const discounted = effectiveTotal < total;
@@ -107,6 +110,7 @@ export default function PaymentDetailsCard({
             contact={contact}
             contactLoading={contactLoading}
             addressRequired={addressRequired}
+            gstCharged={gstCharged}
           />
           <Divider />
           <CouponField

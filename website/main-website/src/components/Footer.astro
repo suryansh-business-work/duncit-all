@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
           graphqlUrl={urlConfigs.graphqlUrl}
         />
         <p class="mt-5 max-w-sm leading-relaxed text-ink-soft">{t('website.main.layout.siteDescription')}</p>
-        <SocialLinks heading={t('website.footer.followUs')} class="mt-6" />
+        <SocialLinks heading={t('website.footer.followUs')} class="mt-6" graphqlUrl={urlConfigs.graphqlUrl} t={t} />
       </div>
       <!-- The same form the other Duncit sites use; the copy is this site's
            (Admin > Localization), the mechanism is shared. -->

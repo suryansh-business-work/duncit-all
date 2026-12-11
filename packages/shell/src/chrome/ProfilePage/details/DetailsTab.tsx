@@ -5,9 +5,10 @@ import { ProfileLanguage } from '../../ProfileLanguage';
 import { ProfileRoles } from '../ProfileRoles';
 import { MY_PROFILE_DETAILS, type ProfileDetails } from '../queries';
 import { AboutSection } from './AboutSection';
+import { FollowDuncitSection } from './FollowDuncitSection';
 import { VisibilitySection } from './VisibilitySection';
 
-/** The Profile tab: about (photo, name, bio, links), privacy, language, roles. */
+/** The Profile tab: about (photo, name, bio, links), privacy, language, roles, and Duncit's own profiles to follow. */
 export function DetailsTab({ roles }: Readonly<{ roles: readonly string[] }>) {
   const { t } = useTranslation();
   const { data, error, refetch } = useQuery<{ me: ProfileDetails | null }>(MY_PROFILE_DETAILS, {
@@ -26,6 +27,7 @@ export function DetailsTab({ roles }: Readonly<{ roles: readonly string[] }>) {
       <VisibilitySection visibility={details?.profile_visibility ?? null} onChanged={refetch} />
       <ProfileLanguage />
       <ProfileRoles roles={roles} />
+      <FollowDuncitSection />
     </Stack>
   );
 }

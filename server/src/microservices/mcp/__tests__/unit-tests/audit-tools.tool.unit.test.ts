@@ -1,4 +1,5 @@
 import { MCP_CATEGORIES } from '../../catalog/categories';
+import { coverageReport } from '../../catalog/coverage';
 import { endpointsForCategory, MCP_ENDPOINTS } from '../../catalog/endpoints';
 import { ToolInputError } from '../../execute/validate';
 import { auditToolsTool } from '../../tools/meta/audit.tool';
@@ -14,6 +15,7 @@ interface CatalogAudit {
   categories: Array<{ category: string; label: string; tools: number; by_risk: Record<string, number>; served_on: string[] }>;
   connectors: Array<{ key: string; label: string; url: string; categories: readonly string[]; tools: number; curated_tools: number; listed_tools: number }>;
   not_exposed: { total: number; by_reason: Array<{ reason: string; count: number; examples: string[] }> };
+  coverage: Record<string, unknown>;
 }
 interface Report {
   catalog: CatalogAudit;
@@ -49,13 +51,14 @@ describe('mcp_audit_tools — the catalog', () => {
     // + tech_mobile_release_readiness + uploads_upload_file (a write that can fetch a link) are curated.
     // pods_page_state and simulator_screenshot, both reads, are two of them.
     // + tech_runtime_health and tech_runtime_error_details (Tech › Runtime Health, read-only).
-    // + tech_status_summary and tech_status_incidents (the public status page, read-only).
+    // + tech_status_summary, tech_status_history and tech_status_incidents (the public status page, read-only).
+    // + uploads_download_file (a console download as a private link, read-only).
     // + the OpenWA tools (the registry's).
     // + 24 AiSensy delivery tools: 19 reads, 4 writes (sync, reconcile, replay, retry) and delete_template.
     expect(OPENWA.total).toBeGreaterThan(100);
-    expect(report.total_tools).toBe(79 + OPENWA.total);
-    expect(report.by_kind).toEqual({ CURATED: 66 + OPENWA.total, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 58 + OPENWA.read, WRITE: 17 + OPENWA.write, DESTRUCTIVE: 4 + OPENWA.destructive });
+    expect(report.total_tools).toBe(81 + OPENWA.total);
+    expect(report.by_kind).toEqual({ CURATED: 68 + OPENWA.total, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 60 + OPENWA.read, WRITE: 17 + OPENWA.write, DESTRUCTIVE: 4 + OPENWA.destructive });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
@@ -135,6 +138,35 @@ describe('mcp_audit_tools — the catalog', () => {
     ]);
   });
 
+  it('summarises the coverage of the whole API: the figures, and only the names that need a person', async () => {
+    const { catalog: report } = await audit({ scope: 'catalog' });
+    const full = coverageReport(catalog);
+    expect(report.coverage).toEqual({
+      operations: full.operations,
+      eligible: full.eligible,
+      covered: full.covered,
+      coverage_pct: 100,
+      documented_pct: full.documented_pct,
+      by_class: full.by_class,
+      unlisted: [],
+      unclassified: [],
+      undocumented: { total: full.undocumented.length, writes: full.undocumented.filter((gap) => gap.risk !== 'READ').length },
+    });
+    // pod, podCount, joinFreePod and sendPodReminder say nothing beyond their names; two of them write.
+    expect(report.coverage.undocumented).toEqual({ total: expect.any(Number), writes: expect.any(Number) });
+    expect(full.undocumented.filter((gap) => gap.risk !== 'READ').map((gap) => gap.field)).toEqual(expect.arrayContaining(['joinFreePod', 'sendPodReminder']));
+  });
+
+  it('names an operation kept out for a reason nobody has classified, so the person sees what CI will fail on', async () => {
+    const unfiled: McpCatalog = {
+      ...catalog,
+      skipped: [...catalog.skipped, { field: 'brandNewExport', kind: 'QUERY' as const, module: 'podTypeDefs', reason: 'a reason nobody has filed yet' }],
+    };
+    const { catalog: report } = await audit({ scope: 'catalog' }, { catalog: unfiled });
+    expect(report.coverage.unclassified).toEqual(['brandNewExport']);
+    expect(report.coverage.operations).toBe(coverageReport(catalog).operations + 1);
+  });
+
   it('shows the switches an MCP manager has thrown', async () => {
     const report = await audit(
       { scope: 'catalog' },
@@ -155,19 +187,19 @@ describe('mcp_audit_tools — scope "mine"', () => {
 
   it('says how many tools the person can use and why each of the rest is hidden', async () => {
     const { mine } = await audit();
-    expect(mine?.usable_tools).toBe(24);
+    expect(mine?.usable_tools).toBe(25);
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
-    // The OpenWA tools, the 2 Runtime Health tools and the 2 status page tools need the Tech console,
+    // The OpenWA tools, the 2 Runtime Health tools and the 3 status page tools need the Tech console,
     // and the 24 AiSensy delivery tools need the Communications console.
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 55 + OPENWA.total });
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 56 + OPENWA.total });
   });
 
   it('accounts for every tool on a read-only connection', async () => {
     const { mine } = await audit({}, { scopes: READ_ONLY });
     // A write is refused for the connection before its console is asked about (move_crm_leads included).
     const openwaWrites = OPENWA.write + OPENWA.destructive;
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 21 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 38 + OPENWA.read });
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 21 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 39 + OPENWA.read });
     expect((mine?.usable_tools ?? 0) + Object.values(mine?.hidden_tools ?? {}).reduce((a, b) => a + b, 0)).toBe(catalog.tools.length);
   });
 

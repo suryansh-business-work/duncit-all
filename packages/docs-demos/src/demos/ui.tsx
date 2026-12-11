@@ -27,6 +27,7 @@ import { LoaderDemo, type LoaderMock } from './ui/LoaderDemo';
 import { MuiIconPickerDemo, type MuiIconPickerMock } from './ui/MuiIconPickerDemo';
 import { CHRISTMAS_MOCK, OccasionDemo, type OccasionMock } from './ui/OccasionDemo';
 import { guideKitDemo } from './ui/GuideKitDemo';
+import { brandSocialDemo } from './ui/BrandSocialDemo';
 import { actionsMenuDemo } from './ui/ActionsMenuDemo';
 import { DictationDemo, type DictationMock } from './ui/DictationDemo';
 
@@ -254,4 +255,5 @@ export default defineDemos('ui', [
     render: (mock) => <DictationDemo mock={mock} />,
   }),
   guideKitDemo,
+  brandSocialDemo,
 ]);

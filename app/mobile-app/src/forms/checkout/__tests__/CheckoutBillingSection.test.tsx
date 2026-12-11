@@ -13,11 +13,18 @@ import { renderWithProviders } from '@/utils/test-utils';
 function Harness({
   mainAddress,
   sameAsMain = false,
-}: Readonly<{ mainAddress: CheckoutMainAddress | null; sameAsMain?: boolean }>) {
+  gstCharged,
+}: Readonly<{
+  mainAddress: CheckoutMainAddress | null;
+  sameAsMain?: boolean;
+  gstCharged?: boolean;
+}>) {
   const { control } = useForm<CheckoutFormValues, any, CheckoutFormValues>({
     defaultValues: { ...checkoutDefaults, same_as_main: sameAsMain },
   });
-  return <CheckoutBillingSection control={control} mainAddress={mainAddress} />;
+  return (
+    <CheckoutBillingSection control={control} mainAddress={mainAddress} gstCharged={gstCharged} />
+  );
 }
 
 /** Harness that forces a billing-field error so the accordion turns red + stays open. */
@@ -120,5 +127,19 @@ describe('CheckoutBillingSection', () => {
     // The error keeps it open even after a collapse tap.
     fireEvent.press(screen.getByTestId('billing-accordion-header'));
     expect(screen.getByTestId('field-line1')).toBeOnTheScreen();
+  });
+});
+
+describe('CheckoutBillingSection — GST details', () => {
+  it('offers GST details when the bill carries GST', () => {
+    renderWithProviders(<Harness mainAddress={null} gstCharged />);
+    expect(screen.getByTestId('gst-accordion-header')).toBeOnTheScreen();
+  });
+
+  it('does not ask for a GSTIN when no GST is charged: no invoice would carry it (mWeb twin)', () => {
+    renderWithProviders(<Harness mainAddress={null} gstCharged={false} />);
+    expect(screen.queryByTestId('gst-accordion-header')).toBeNull();
+    expect(screen.queryByTestId('billing-has-gstin')).toBeNull();
+    expect(screen.getByTestId('billing-accordion-header')).toBeOnTheScreen();
   });
 });

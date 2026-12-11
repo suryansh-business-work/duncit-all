@@ -9,6 +9,7 @@ jest.mock('@modules/platform/appBuild/releaseGuards', () => ({
   ...jest.requireActual('@modules/platform/appBuild/releaseGuards'),
   storedArtifactPath: jest.fn(),
 }));
+jest.mock('../../installs/storePresence', () => ({ storePresence: jest.fn() }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { AppBuildModel } from '@modules/platform/appBuild/appBuild.model';
@@ -18,7 +19,8 @@ import { StoreListingModel } from '@modules/platform/appBuild/storeListing.model
 import { getStoreListing, updateStoreListing } from '@modules/platform/appBuild/storeListing.service';
 import { MobileAppStateModel } from '../../mobileApp.model';
 import { readPublicVisibility } from '../../mobileApp.visibility';
-import { latestReleasePreflight, releasePreflight } from '../../preflight';
+import { storePresence } from '../../installs/storePresence';
+import { latestReleasePreflight, releasePreflight, TESTING_OPTIONAL_IOS, TESTING_OPTIONAL_PLAY } from '../../preflight';
 import { acquireReleaseLock } from '../../releaseLock';
 
 const VALUES: Record<string, string> = {
@@ -72,6 +74,7 @@ beforeEach(() => {
   env();
   (storedArtifactPath as jest.Mock).mockResolvedValue('/store/a.aab');
   (readPublicVisibility as jest.Mock).mockResolvedValue({ visible: 'NO', detail: '' });
+  (storePresence as jest.Mock).mockResolvedValue({ live: [], testing: [] });
 });
 
 describe('releasePreflight', () => {
@@ -92,6 +95,20 @@ describe('releasePreflight', () => {
     const preflight = await releasePreflight(doc.id, 'PLAY_PRODUCTION');
     expect(statuses(preflight.checks)).toMatchObject({ signing: 'WARN', version: 'WARN', notes: 'WARN', testing: 'WARN', conflict: 'PASS' });
     expect(preflight.can_release).toBe(true);
+  });
+
+  it('makes testers optional once Play already has a production release of the app', async () => {
+    await updateStoreListing(PLAY_LISTING, 'ops', 'DUNCIT', 'ANDROID');
+    (storePresence as jest.Mock).mockResolvedValue({ live: [{ version: '1.1.0' }], testing: [] });
+    const preflight = await releasePreflight((await build()).id, 'PLAY_PRODUCTION');
+    expect(preflight.checks.find((c) => c.key === 'testing')).toEqual({ key: 'testing', status: 'PASS', detail: TESTING_OPTIONAL_PLAY });
+    expect(storePresence).toHaveBeenCalledWith('DUNCIT', 'ANDROID');
+  });
+
+  it('never asks Play when the build already went to testers', async () => {
+    const doc = await build({ play_releases: [{ track: 'INTERNAL', status: 'RELEASED', started_at: new Date() }] });
+    expect(detailOf((await releasePreflight(doc.id, 'PLAY_PRODUCTION')).checks, 'testing')).toBe('');
+    expect(storePresence).not.toHaveBeenCalled();
   });
 
   it('asks less of a testing push: no listing, no release notes, no earlier testing', async () => {
@@ -156,7 +173,9 @@ describe('Duncit CRM', () => {
 
   it('is blocked from production without its private setup', async () => {
     const preflight = await releasePreflight((await crmIos()).id, 'APP_REVIEW');
-    expect(statuses(preflight.checks)).toMatchObject({ distribution: 'BLOCK', signing: 'WARN' });
+    expect(statuses(preflight.checks)).toMatchObject({ distribution: 'BLOCK', signing: 'WARN', testing: 'PASS' });
+    expect(detailOf(preflight.checks, 'testing')).toBe(TESTING_OPTIONAL_IOS);
+    expect(storePresence).not.toHaveBeenCalled();
     expect(preflight.can_release).toBe(false);
   });
 

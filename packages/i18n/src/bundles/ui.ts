@@ -181,6 +181,27 @@ export const UI_BUNDLE: NestedCatalogue = {
       resetTo: 'Reset to {name}',
       lockedByOccasion: 'A festive look sets the mode right now.',
     },
+    /**
+     * Duncit's own social profiles, set in Marketing → Social Accounts →
+     * Profile Links: the websites, the portal chrome, mWeb and the apps.
+     */
+    brandSocial: {
+      title: 'Follow Duncit',
+      followOn: 'Follow Duncit on {name}',
+      opensInNewTab: '{name} (opens in a new tab)',
+      platforms: {
+        facebook: 'Facebook',
+        instagram: 'Instagram',
+        youtube: 'YouTube',
+        threads: 'Threads',
+        x: 'X',
+        snapchat: 'Snapchat',
+        linkedin: 'LinkedIn',
+        whatsapp: 'WhatsApp',
+        telegram: 'Telegram',
+        pinterest: 'Pinterest',
+      },
+    },
     /** The colour themes' names, keyed by their `@duncit/auth-tokens` id. */
     colorTheme: {
       violet: 'Violet',

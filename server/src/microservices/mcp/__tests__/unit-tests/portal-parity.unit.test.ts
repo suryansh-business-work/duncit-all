@@ -420,3 +420,54 @@ describe('a console-shared operation', () => {
     expect(popups && isListedOn(popups, 'finance')).toBe(false);
   });
 });
+
+/**
+ * The front ends read nowhere above, each with why it lends no connector anything. The checks
+ * below hold every reason to the code, so a screen that starts sending an operation of its own
+ * fails here and gets a console entry (and a connector) instead of being missed by the agents.
+ */
+const UNREAD_FRONTENDS: Readonly<Record<string, string>> = {
+  'portals/developers': 'manages a person’s own API keys; apiKeyTypeDefs is kept out of MCP whole',
+  'portals/engagement': 'has no screens yet, so it sends no GraphQL operation',
+  'app/venue-app': 'Venue Studio mounts the member app’s screens and documents (its @/ alias is app/mobile-app/src), read under the member apps',
+};
+
+const operationsOf = (source: string): string[] => [
+  ...new Set(sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf))),
+];
+
+describe('every front end in the repository', () => {
+  const read = new Set([...CONSOLES.flatMap((entry) => entry.sources), 'app/mweb/src', 'app/mobile-app/src']);
+  const frontends = ['portals', 'app'].flatMap((root) =>
+    fs
+      .readdirSync(path.join(REPO_ROOT, root), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(REPO_ROOT, root, entry.name, 'package.json')))
+      .map((entry) => `${root}/${entry.name}`)
+  );
+
+  it('found the portals and apps', () => {
+    expect(frontends.length).toBeGreaterThanOrEqual(CONSOLES.length);
+  });
+
+  it.each(frontends)('%s is read for its operations, or says why it lends no connector anything', (frontend) => {
+    expect(read.has(`${frontend}/src`) || frontend in UNREAD_FRONTENDS).toBe(true);
+  });
+
+  it('exempts only front ends that exist and are not read', () => {
+    for (const frontend of Object.keys(UNREAD_FRONTENDS)) {
+      expect(frontends).toContain(frontend);
+      expect(read.has(`${frontend}/src`)).toBe(false);
+    }
+  });
+
+  it('the Developers portal sends only operations kept out of MCP on purpose', () => {
+    const operations = operationsOf('portals/developers/src');
+    expect(operations.length).toBeGreaterThan(0);
+    expect(operations.filter((operation) => !skipped.has(operation))).toEqual([]);
+  });
+
+  it('the Engagement portal and Venue Studio send no GraphQL document of their own', () => {
+    expect(operationsOf('portals/engagement/src')).toEqual([]);
+    expect(operationsOf('app/venue-app/src')).toEqual([]);
+  });
+});

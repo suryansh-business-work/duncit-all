@@ -75,6 +75,8 @@ describe('mcp_search_tools', () => {
       ['pods_potential_money_split', 1],
       ['pods_risk_money_split', 1],
       ['pods_settlement_money_split', 1],
+      // Its description names the venue table labels and stickers.
+      ['uploads_download_file', 1],
     ]);
   });
 

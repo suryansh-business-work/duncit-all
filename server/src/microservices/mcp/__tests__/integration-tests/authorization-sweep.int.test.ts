@@ -118,7 +118,6 @@ const OWN_ACCOUNT = [
   'submitVerification',
   'requestPortalAccess',
   'redeemGiftCard',
-  'redeemPhysicalGiftCard',
   'requestWithdrawal',
   'setAllMyMailPreferences',
   'setAllMyWhatsappPreferences',

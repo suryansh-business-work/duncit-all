@@ -164,6 +164,13 @@ export const INSTAGRAM_HANDLE: RegExp;
 /** Instagram username check. Strip a leading `@` first. */
 export function isInstagramHandle(value: string): boolean;
 /**
+ * An Instagram hashtag without the `#`: letters of any script, digits and
+ * `_`, 1–100 characters, not digits alone.
+ */
+export const INSTAGRAM_HASHTAG: RegExp;
+/** Instagram hashtag check. Strip a leading `#` first. */
+export function isInstagramHashtag(value: string): boolean;
+/**
  * A handle of lowercase letters, digits and inner underscores, 3–30 characters,
  * starting and ending with a letter or digit — `run_club`.
  */

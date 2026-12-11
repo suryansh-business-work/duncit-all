@@ -1,6 +1,8 @@
 import {
   ACCOUNT_DELETION_REVOKE_REASON,
   APP_HEADER,
+  APP_ID_HEADER,
+  APP_VERSION_HEADER,
   PLATFORM_HEADER,
   SURFACE_HEADER,
   accountEmail,
@@ -10,6 +12,7 @@ import {
   hasAppAccess,
   holdSessionRevoked,
   initials,
+  nativeBuildHeaders,
   nativePlatformHeaders,
   normalizeMe,
   parseUserChangedFrame,
@@ -45,6 +48,10 @@ interface IdentityMock {
   app: string;
   /** React Native's `Platform.OS` (android, ios, web); read only when the surface is NATIVE. */
   os: string;
+  /** The store identifier the native build ships under; read only when the surface is NATIVE. */
+  app_id: string;
+  /** The installed native build's version; read only when the surface is NATIVE. */
+  version: string;
 }
 
 /**
@@ -162,22 +169,26 @@ export default defineDemos('user-core', [
     id: 'headers',
     title: 'Identity headers, so the server knows who is calling',
     note:
-      "Blank out app and the caller becomes unidentified: the Tech portal's Rate Limiting console files it under UNKNOWN / -, and only surface-wide rules can reach it. Switch surface to PORTAL and leave app as 'tech' to see the pair a console sends — PORTAL alone covers all seventeen, which is why a per-console ceiling needs the second header. Switch surface to NATIVE to see the third: os 'android' or 'ios' adds the platform header Admin > Users reads as Platforms Used, and 'web' adds nothing, because the native web build runs in a browser.",
+      "Blank out app and the caller becomes unidentified: the Tech portal's Rate Limiting console files it under UNKNOWN / -, and only surface-wide rules can reach it. Switch surface to PORTAL and leave app as 'tech' to see the pair a console sends — PORTAL alone covers all seventeen, which is why a per-console ceiling needs the second header. Switch surface to NATIVE to see the third: os 'android' or 'ios' adds the platform header Admin > Users reads as Platforms Used, and 'web' adds nothing, because the native web build runs in a browser. A store build also names its store identifier and version (app_id, version), which Tech > Mobile Applications > Installed versions counts; blank either one and that header is left out.",
     mock: {
       surface: 'PORTAL',
       app: 'tech',
       os: 'android',
+      app_id: 'com.duncit.mobile',
+      version: '1.87.1591',
     },
     compute: (mock) => {
       const app = mock.app.trim();
+      const native = mock.surface === 'NATIVE';
       const headers: Record<string, string> = {
         [SURFACE_HEADER]: mock.surface,
         ...(app ? { [APP_HEADER]: app } : {}),
-        // Only a store build names its OS; the web build would trip a browser preflight.
-        ...(mock.surface === 'NATIVE' ? nativePlatformHeaders(mock.os) : {}),
+        // Only a store build names its OS and build; the web build would trip a browser preflight.
+        ...(native ? nativePlatformHeaders(mock.os) : {}),
+        ...(native ? nativeBuildHeaders(mock.os, { appId: mock.app_id, version: mock.version }) : {}),
       };
       return {
-        'Header names': [SURFACE_HEADER, APP_HEADER, PLATFORM_HEADER],
+        'Header names': [SURFACE_HEADER, APP_HEADER, PLATFORM_HEADER, APP_ID_HEADER, APP_VERSION_HEADER],
         'Sent on every request': headers,
         'Rate limiter files this as': `${mock.surface} / ${app || '-'}`,
         'Reachable by a per-app rule': Boolean(app),

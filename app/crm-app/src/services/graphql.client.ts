@@ -1,8 +1,15 @@
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 import { ClientError, GraphQLClient, type Variables } from 'graphql-request';
 import type { DocumentNode } from 'graphql';
 import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
-import { APP_HEADER, SURFACE_HEADER, nativePlatformHeaders } from '@duncit/user-core';
+import {
+  APP_HEADER,
+  SURFACE_HEADER,
+  nativeBuildHeaders,
+  nativeBuildIdentity,
+  nativePlatformHeaders,
+} from '@duncit/user-core';
 import { CONSENT_HEADER, aiLimitInError, consentHeaderValue } from '@duncit/utils';
 
 import { config } from '@/constants/config';
@@ -29,6 +36,8 @@ export const CLIENT_HEADERS: Record<string, string> = {
   [SURFACE_HEADER]: 'NATIVE',
   [APP_HEADER]: 'crm-app',
   ...nativePlatformHeaders(Platform.OS),
+  // This build's store identifier and version, for Tech > Installed versions.
+  ...nativeBuildHeaders(Platform.OS, nativeBuildIdentity(Platform.OS, Constants.expoConfig)),
 };
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

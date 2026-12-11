@@ -42,6 +42,10 @@ exports:
   - 'APP_HEADER'
   - 'PLATFORM_HEADER'
   - 'nativePlatformHeaders'
+  - 'APP_ID_HEADER'
+  - 'APP_VERSION_HEADER'
+  - 'nativeBuildHeaders'
+  - 'nativeBuildIdentity'
   - 'PRODUCT_EVENTS'
   - 'SESSION_TIMEOUT_MS'
   - 'createProductTracker'
@@ -293,6 +297,24 @@ store build never makes a browser preflight, so it needs no allowlist entry.
 That is why the helper returns nothing for `web` — the native web build runs in
 a browser and must not send it. Store builds from before the header are told
 apart on the server by their HTTP stack's user agent (OkHttp, CFNetwork).
+
+### Installed build (native store builds only)
+
+```ts
+import Constants from 'expo-constants';
+import { nativeBuildHeaders, nativeBuildIdentity } from '@duncit/user-core';
+import { Platform } from 'react-native';
+
+Object.assign(headers, nativeBuildHeaders(Platform.OS, nativeBuildIdentity(Platform.OS, Constants.expoConfig)));
+// android -> { 'x-duncit-app-id': 'com.duncit.mobile', 'x-duncit-app-version': '1.87.1591' }
+```
+
+Tech > Mobile Applications > Installed versions counts which version each
+signed-in device runs. `APP_ID_HEADER` tells the member app and Venue Studio
+apart (they share one request client and one `x-duncit-app` key); the server
+matches it against each app's configured store identifier. Like the platform
+header, both are sent by store builds only and need no nginx allowlist entry;
+a part the build does not know is left out rather than sent empty.
 
 ## Real time
 

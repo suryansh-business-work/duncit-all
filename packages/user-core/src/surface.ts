@@ -60,6 +60,54 @@ export function nativePlatformHeaders(os: string): Record<string, string> {
   return {};
 }
 
+/**
+ * The store identifier a native build ships under: the Android package or the
+ * iOS bundle ID. The member app and Venue Studio share one request client and
+ * one `x-duncit-app` key, so this is what tells the server which of them is
+ * calling. Store builds only, for the same preflight reason as the platform
+ * header.
+ */
+export const APP_ID_HEADER = 'x-duncit-app-id';
+
+/** The version of the installed native build (`1.87.1591`): Tech › Installed versions counts it. */
+export const APP_VERSION_HEADER = 'x-duncit-app-version';
+
+/** What a native build knows about itself; either part may be unknown. */
+export interface NativeBuildIdentity {
+  appId?: string | null;
+  version?: string | null;
+}
+
+/** The parts of an Expo app config (`Constants.expoConfig`) a build's identity is read from. */
+export interface ExpoBuildConfig {
+  version?: string | null;
+  ios?: { bundleIdentifier?: string | null } | null;
+  android?: { package?: string | null } | null;
+}
+
+/** A native build's identity from its Expo config: the identifier of the store it runs on, and its version. */
+export function nativeBuildIdentity(os: string, config: ExpoBuildConfig | null | undefined): NativeBuildIdentity {
+  return {
+    appId: os === 'ios' ? config?.ios?.bundleIdentifier : config?.android?.package,
+    version: config?.version,
+  };
+}
+
+/**
+ * The app identifier and version headers of a store build, or nothing at all
+ * for the web build. A part the build does not know is left out, never sent
+ * empty.
+ */
+export function nativeBuildHeaders(os: string, build: NativeBuildIdentity): Record<string, string> {
+  if (os !== 'android' && os !== 'ios') return {};
+  const appId = (build.appId ?? '').trim();
+  const version = (build.version ?? '').trim();
+  return {
+    ...(appId ? { [APP_ID_HEADER]: appId } : {}),
+    ...(version ? { [APP_VERSION_HEADER]: version } : {}),
+  };
+}
+
 /** The surfaces that can edit a user profile. */
 export type ClientSurface = 'NATIVE' | 'MWEB' | 'ADMIN_PORTAL' | 'PORTAL';
 

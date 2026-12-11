@@ -1,9 +1,16 @@
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 import { ClientError, GraphQLClient, type Variables } from 'graphql-request';
 import type { DocumentNode } from 'graphql';
 import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
 
-import { APP_HEADER, SURFACE_HEADER, nativePlatformHeaders } from '@duncit/user-core';
+import {
+  APP_HEADER,
+  SURFACE_HEADER,
+  nativeBuildHeaders,
+  nativeBuildIdentity,
+  nativePlatformHeaders,
+} from '@duncit/user-core';
 import { CONSENT_HEADER, aiLimitInError, consentHeaderValue } from '@duncit/utils';
 
 import { config } from '@/constants/config';
@@ -147,6 +154,12 @@ export async function clientHeaders(
   // Android or iOS, for Admin > Users "Platforms Used". Store builds only: the
   // web build sends nothing, so no browser preflight ever meets the header.
   Object.assign(headers, nativePlatformHeaders(Platform.OS));
+  // Which app (the member app or Venue Studio, which share this client) and
+  // which version of it, for Tech > Installed versions. Store builds only.
+  Object.assign(
+    headers,
+    nativeBuildHeaders(Platform.OS, nativeBuildIdentity(Platform.OS, Constants.expoConfig)),
+  );
   // The device's tracking choice, on every request — the server refuses to
   // store analytics or attribution unless the category is named here, so a
   // call that forgot to check consent still cannot write it (twin of mWeb's

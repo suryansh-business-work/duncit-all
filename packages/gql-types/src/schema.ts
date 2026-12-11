@@ -6365,6 +6365,58 @@ export type BrandShiprocketInput = {
   webhook_secret?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** One of Duncit's own profiles that is switched on: what the websites, apps and portals show. */
+export type BrandSocialLink = {
+  __typename?: 'BrandSocialLink';
+  platform: BrandSocialPlatform;
+  /** The words shown on hover. Empty: the surface shows its own 'Follow Duncit on …'. */
+  tooltip: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type BrandSocialLinkInput = {
+  enabled: Scalars['Boolean']['input'];
+  platform: BrandSocialPlatform;
+  /** At most 80 characters. Leave it empty for 'Follow Duncit on …'. */
+  tooltip?: InputMaybe<Scalars['String']['input']>;
+  /** A full https:// link on the network's own site; required while enabled, at most 300 characters. */
+  url: Scalars['String']['input'];
+};
+
+/** One network's row in Marketing › Social Accounts › Profile Links, switched on or off. */
+export type BrandSocialLinkSetting = {
+  __typename?: 'BrandSocialLinkSetting';
+  /** Shown everywhere while true. Only a row with a link can be on. */
+  enabled: Scalars['Boolean']['output'];
+  platform: BrandSocialPlatform;
+  tooltip: Scalars['String']['output'];
+  /** The full https:// link to Duncit's profile on this network. May be blank while switched off. */
+  url: Scalars['String']['output'];
+};
+
+/** Every network's row, in display order. */
+export type BrandSocialLinkSettings = {
+  __typename?: 'BrandSocialLinkSettings';
+  /** Whether the person asking may change the rows (Super Admin and Marketing Manager). */
+  can_edit: Scalars['Boolean']['output'];
+  links: Array<BrandSocialLinkSetting>;
+  /** When the rows were last saved; null when nobody has saved them yet. */
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** A network Duncit keeps its own profile on, in the order every surface shows them. */
+export type BrandSocialPlatform =
+  | 'FACEBOOK'
+  | 'INSTAGRAM'
+  | 'LINKEDIN'
+  | 'PINTEREST'
+  | 'SNAPCHAT'
+  | 'TELEGRAM'
+  | 'THREADS'
+  | 'WHATSAPP'
+  | 'X'
+  | 'YOUTUBE';
+
 export type BrandStepState = {
   __typename?: 'BrandStepState';
   complete: Scalars['Boolean']['output'];
@@ -30892,6 +30944,8 @@ export type Mutation = {
   /** Create or update a flow. A draft may be incomplete; the returned issues say what is left. */
   saveAutomationFlow: AutomationFlow;
   saveBrandPickupLocation: BrandPickupLocation;
+  /** Save the rows given; a network left out keeps what it had. Read brandSocialLinkSettings first. */
+  saveBrandSocialLinks: BrandSocialLinkSettings;
   /** Save the caller's own chat theme, for every chat and device. It changes nobody else's. */
   saveChatTheme: ChatTheme;
   saveClickstreamAccess: ClickstreamPersonAccess;
@@ -38452,6 +38506,11 @@ export type MutationSaveBrandPickupLocationArgs = {
 };
 
 
+export type MutationSaveBrandSocialLinksArgs = {
+  links: Array<BrandSocialLinkInput>;
+};
+
+
 export type MutationSaveChatThemeArgs = {
   theme: ChatTheme;
 };
@@ -44059,7 +44118,11 @@ export type OnboardingSavedHook = {
   secret?: Maybe<Scalars['String']['output']>;
 };
 
-/** Duncit's social links, shown with their icons on the onboarding survey pages — a blank link is hidden. */
+/**
+ * Duncit's social links, shown with their icons on the onboarding survey pages — a blank link is hidden.
+ * X, Instagram, YouTube and Facebook come from Marketing › Social Accounts › Profile Links (blank when
+ * switched off there); newer clients read brandSocialLinks, which also has Threads, Snapchat and the rest.
+ */
 export type OnboardingSocialHandles = {
   __typename?: 'OnboardingSocialHandles';
   facebook_url: Scalars['String']['output'];
@@ -44071,10 +44134,14 @@ export type OnboardingSocialHandles = {
 
 /** Each link must be a full https:// address, or empty to hide it. */
 export type OnboardingSocialHandlesInput = {
+  /** @deprecated Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown. */
   facebook_url?: InputMaybe<Scalars['String']['input']>;
+  /** @deprecated Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown. */
   instagram_url?: InputMaybe<Scalars['String']['input']>;
   website_url?: InputMaybe<Scalars['String']['input']>;
+  /** @deprecated Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown. */
   x_url?: InputMaybe<Scalars['String']['input']>;
+  /** @deprecated Set in Marketing › Social Accounts › Profile Links (saveBrandSocialLinks); a value sent here is kept but no longer shown. */
   youtube_url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -51871,6 +51938,10 @@ export type Query = {
   brandProductOrder?: Maybe<ProductOrder>;
   /** Partner: pod-shop orders of the caller's own brands (one brand when brand_id is given). */
   brandProductOrdersTable: ProductOrderTablePage;
+  /** Every network's row, on or off: Marketing › Social Accounts › Profile Links. */
+  brandSocialLinkSettings: BrandSocialLinkSettings;
+  /** Duncit's own social profiles that are switched on, in display order. Public: every website, app and portal draws them. */
+  brandSocialLinks: Array<BrandSocialLink>;
   branding: Branding;
   bug?: Maybe<Bug>;
   /** Recent persisted error logs that roll up into this bug (same fingerprint). */

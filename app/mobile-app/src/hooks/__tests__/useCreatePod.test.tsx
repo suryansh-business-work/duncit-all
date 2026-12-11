@@ -69,6 +69,8 @@ describe('useCreatePod', () => {
     // Fresh pods start in the host's selected location.
     expect(result.current.initialValues.location_id).toBe('l2');
     expect(result.current.initialDraftId).toBeNull();
+    // Nothing chosen for it yet: the Start screen comes first.
+    expect(result.current.fresh).toBe(true);
   });
 
   it('falls back to the first location when the selected one is unknown', async () => {
@@ -118,6 +120,7 @@ describe('useCreatePod', () => {
     expect(result.current.initialDraftId).toBe('aaaaaaaaaaaaaaaaaaaaaaaa');
     expect(result.current.initialValues.location_id).toBe('l2');
     expect(result.current.initialStep).toBe(0);
+    expect(result.current.fresh).toBe(true);
   });
 
   it('opens no form when the draft cannot be read, and loads it on retry', async () => {
@@ -174,6 +177,29 @@ describe('useCreatePod', () => {
     // No stepper version in the payload: a five-step draft, held to its last screen (Pricing), which is Money now.
     expect(result.current.initialStep).toBe(2);
     expect(result.current.initialDraftId).toBe('d9');
+    // A resumed draft opens straight on its step.
+    expect(result.current.fresh).toBe(false);
+  });
+
+  it('opens a Host Again copy straight on the stepper, and a copy that cannot be read too', async () => {
+    mockRequest.mockResolvedValueOnce(options).mockResolvedValueOnce({
+      hostAgainPrefill: {
+        source_pod_id: 'p1',
+        source_title: 'Run',
+        payload: JSON.stringify({ pod_title: 'Run' }),
+        step: 1,
+        notices: [],
+      },
+    });
+    const { result } = renderHook(() => useCreatePod(undefined, '', 'p1'));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.initialValues.pod_title).toBe('Run');
+    expect(result.current.fresh).toBe(false);
+    mockRequest.mockResolvedValueOnce(options).mockRejectedValueOnce(new Error('gone'));
+    const { result: failed } = renderHook(() => useCreatePod(undefined, '', 'p2'));
+    await waitFor(() => expect(failed.current.isLoading).toBe(false));
+    expect(failed.current.hostAgain).toBe('failed');
+    expect(failed.current.fresh).toBe(false);
   });
 
   it('clamps a draft this stepper saved to the last of its four steps', async () => {
@@ -270,6 +296,8 @@ describe('useCreatePod from "Pick This Venue for Pod"', () => {
     expect(result.current.initialStep).toBe(1);
     expect(result.current.pickedVenueId).toBe('v1');
     expect(result.current.pinnedVenueId).toBe('v1');
+    // The venue is already chosen: no Start screen.
+    expect(result.current.fresh).toBe(false);
   });
 
   it('ignores a venue that hosts none of the host categories, and keeps every category on offer', async () => {

@@ -1,4 +1,4 @@
-import { useForm, type Resolver } from 'react-hook-form';
+import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Grid } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
@@ -12,6 +12,8 @@ import {
 } from './short-link.types';
 import ShortLinkUtmFields from './ShortLinkUtmFields';
 import LinkPreviewSection from './LinkPreviewSection';
+import CustomPathField from './CustomPathField';
+import { useCustomPathCheck } from './useCustomPathCheck';
 
 export {
   blankShortLinkValues,
@@ -36,6 +38,7 @@ export default function ShortLinkForm({
   busy,
   errorMessage,
   external = false,
+  customPath = false,
   onCancel,
   onSubmit,
 }: Readonly<ShortLinkFormProps>) {
@@ -45,6 +48,8 @@ export default function ShortLinkForm({
     resolver: zodResolver(shortLinkSchema(t, external)) as unknown as Resolver<ShortLinkFormValues, any, ShortLinkFormValues>,
     mode: 'onChange',
   });
+  const code = useWatch({ control, name: 'code' });
+  const pathCheck = useCustomPathCheck(customPath ? code : '');
 
   const typedHint = external ? EXTERNAL_HINT : DUNCIT_HINT;
   const destinationHint = lockDestination ? t('marketing.shortLinks.shareDestinationLocked') : typedHint;
@@ -74,6 +79,8 @@ export default function ShortLinkForm({
           />
         </Grid>
 
+        {customPath && <CustomPathField control={control} state={pathCheck} />}
+
         {utm && <ShortLinkUtmFields control={control} options={utm.options} campaigns={utm.campaigns} />}
 
         <LinkPreviewSection control={control} setValue={setValue} external={external} />
@@ -81,7 +88,7 @@ export default function ShortLinkForm({
         <FormActionsRow
           errorMessage={errorMessage}
           busy={busy}
-          disabled={!formState.isValid}
+          disabled={!formState.isValid || !!pathCheck.check?.problem}
           submitLabel={submitLabel}
           secondaryAction={
             <DuncitButton onClick={onCancel} disabled={busy}>

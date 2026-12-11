@@ -76,6 +76,7 @@ export function StepPage({ props, state, scope }: Readonly<Props>) {
           currencySymbol={finance.currency_symbol}
           onEditWhen={() => state.goTo(CREATE_POD_WHERE_STEP)}
           showTerms={!clubAdmin}
+          payout={scope.venueQuote.payout}
           assignHosts={
             clubAdmin ? (
               <AssignHostsField hosts={hosts} onChange={setHosts} search={clubAdmin.searchHosts} />

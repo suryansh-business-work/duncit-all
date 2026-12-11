@@ -139,6 +139,11 @@ describe('SettingsScreen', () => {
     expect(mockPhone.setFeatures).toHaveBeenLastCalledWith(false, true);
   });
 
+  it('offers the call recording source with the other call features', async () => {
+    renderWithTheme(<SettingsScreen />);
+    expect(await screen.findByTestId('recording-source-card')).toBeOnTheScreen();
+  });
+
   it('puts the dialer icon on the home screen, or explains why it cannot', () => {
     mockPhone.canPinShortcut.mockReturnValueOnce(true).mockReturnValueOnce(false);
     mockPhone.pinDialerShortcut.mockReturnValue(true);
@@ -163,5 +168,6 @@ describe('SettingsScreen', () => {
     expect(screen.queryByTestId('perm-phone')).toBeNull();
     expect(screen.queryByTestId('perm-phone-ok')).toBeNull();
     expect(screen.queryByTestId('settings-sync')).toBeNull();
+    expect(screen.queryByTestId('recording-source-card')).toBeNull();
   });
 });

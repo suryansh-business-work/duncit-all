@@ -10,18 +10,34 @@ const payout = {
 };
 
 describe('OfferPayoutView', () => {
-  it("shows the reader's own least and most, privately, with the range as its label", () => {
+  it("shows the reader's own Sure payout and Max payout as two cards, privately, with the range as its label", () => {
     renderWithProviders(<OfferPayoutView payout={payout} />);
     expect(screen.getByText('Your payout')).toBeOnTheScreen();
     expect(screen.getByText('Only you can see this.')).toBeOnTheScreen();
-    const range = screen.getByTestId('offer-payout-range');
-    expect(range).toHaveProp('aria-label', '₹916 min / ₹2,136 max');
-    expect(within(range).getByText('Least')).toBeOnTheScreen();
-    expect(within(range).getByText('₹916')).toBeOnTheScreen();
-    expect(within(range).getByText('at 8 paid guests')).toBeOnTheScreen();
-    expect(within(range).getByText('Most')).toBeOnTheScreen();
-    expect(within(range).getByText('₹2,136')).toBeOnTheScreen();
-    expect(within(range).getByText('when all 19 seats sell')).toBeOnTheScreen();
+    expect(screen.getByTestId('offer-payout-range')).toHaveProp(
+      'aria-label',
+      '₹916 min / ₹2,136 max',
+    );
+    const sure = screen.getByTestId('offer-payout-min');
+    expect(within(sure).getByText('Sure payout')).toBeOnTheScreen();
+    expect(within(sure).getByText('₹916')).toBeOnTheScreen();
+    expect(within(sure).getByText('at 8 paid guests')).toBeOnTheScreen();
+    const most = screen.getByTestId('offer-payout-max');
+    expect(within(most).getByText('Max payout')).toBeOnTheScreen();
+    expect(within(most).getByText('₹2,136')).toBeOnTheScreen();
+    expect(within(most).getByText('when all 19 seats sell')).toBeOnTheScreen();
+    // The sure card is tinted, the max card plain.
+    expect(sure.props.style).not.toEqual(most.props.style);
+  });
+
+  it('shows one Sure payout card when both ends are the same money', () => {
+    renderWithProviders(
+      <OfferPayoutView
+        payout={{ min: { paid_guests: 4, amount: 7000 }, max: { paid_guests: 19, amount: 7000 } }}
+      />,
+    );
+    expect(within(screen.getByTestId('offer-payout-min')).getByText('₹7,000')).toBeOnTheScreen();
+    expect(screen.queryByTestId('offer-payout-max')).toBeNull();
   });
 
   it('says it is working the payout out while it has none', () => {
@@ -42,10 +58,15 @@ describe('OfferPayoutView', () => {
     );
     const range = screen.getByTestId('offer-payout-range');
     expect(range).toHaveProp('aria-label', '₹-400 min / ₹2,136 max');
-    // A loss reads in the danger colour, the payout in the success one.
-    const loss = within(range).getByText('₹-400');
-    const most = within(range).getByText('₹2,136');
-    expect(loss.props.style).not.toEqual(most.props.style);
+    // A loss reads in the danger colour on a danger tint, unlike a sure payout that pays.
+    const lossText = within(range).getByText('₹-400').props.style;
+    const lossCard = screen.getByTestId('offer-payout-min').props.style;
+    screen.unmount();
+    renderWithProviders(<OfferPayoutView payout={payout} />);
+    expect(
+      within(screen.getByTestId('offer-payout-min')).getByText('₹916').props.style,
+    ).not.toEqual(lossText);
+    expect(screen.getByTestId('offer-payout-min').props.style).not.toEqual(lossCard);
   });
 });
 

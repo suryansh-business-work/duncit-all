@@ -96,6 +96,10 @@ describe('recordingScore', () => {
   it('gives an unrelated voice note nothing', () => {
     expect(recordingScore(file({ name: 'Voice 012.m4a' }), call())).toBe(0);
   });
+  it('counts the recorder’s own folder like "call" in the path, never twice', () => {
+    expect(recordingScore(file({ name: 'Voice 012.m4a' }), call(), true)).toBe(2);
+    expect(recordingScore(file({ relativePath: 'Recordings/Call/' }), call(), true)).toBe(2);
+  });
 });
 
 describe('pickRecording', () => {
@@ -107,6 +111,14 @@ describe('pickRecording', () => {
       relativePath: 'Recordings/Call/',
     });
     expect(pickRecording(call(), [weak, strong])?.uri).toBe('content://strong');
+  });
+
+  it('attaches a time-named file from the recorder’s own folder, on time alone', () => {
+    const bare = file({ name: '20261124103200.amr', relativePath: 'Record/PhoneRecord/' });
+    expect(pickRecording(call(), [bare], (f) => f.relativePath === 'Record/PhoneRecord/')).toBe(
+      bare,
+    );
+    expect(pickRecording(call(), [bare])).toBeNull();
   });
 
   it('never attaches a file with no sign it belongs to this call, nor one matching only by length', () => {

@@ -147,6 +147,8 @@ describe('useCreatePod with a Pod Request', () => {
       pod_date_time_text: '05/01/2030 18:30',
       partner_request_id: 'req1',
     });
+    // The request has chosen the venue and slot: no Start screen.
+    expect(result.current.fresh).toBe(false);
   });
 
   it('only offers active venues to the prefill', async () => {

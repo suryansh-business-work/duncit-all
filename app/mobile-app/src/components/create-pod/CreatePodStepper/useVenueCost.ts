@@ -68,7 +68,8 @@ export function useVenueCost(form: CreatePodForm, venues: readonly CreatePodVenu
     const selectedSlot = slots.find((slot) => slot.id === slotId) ?? null;
     return {
       selectedVenue,
-      venueQuote,
+      // A booked slot sends no offer, so no payout is asked for it.
+      venueQuote: { ...venueQuote, payout: null },
       amount: selectedSlot?.price ?? null,
       bookedCapacity: selectedSlot?.capacity,
       offerMinGuests: 0,

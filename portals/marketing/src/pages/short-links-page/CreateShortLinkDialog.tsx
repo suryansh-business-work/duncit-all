@@ -75,6 +75,7 @@ export default function CreateShortLinkDialog({
           utm={{ options, campaigns: campaignsData?.shortLinkCampaigns ?? [] }}
           submitLabel={t('marketing.shortLinks.createLink')}
           external={external}
+          customPath
           busy={loading}
           errorMessage={error}
           onCancel={onClose}

@@ -6,7 +6,7 @@ import { readError, resolveConfig } from '@services/openai/openai.client';
 import { MAX_TRANSCRIBE_BYTES, servamService, type ServamCue } from '@services/servam/servam.service';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { describeFetchFailure } from '@utils/outboundFetch';
-import { AUTO_LANGUAGE, HINGLISH } from '../speech.constants';
+import { AUTO_LANGUAGE, HINGLISH, MIXED_LANGUAGE } from '../speech.constants';
 import { SpeechFailure, type ProviderTranscript, type SpeechProvider, type TranscribeRequest, type TranscriptSegment } from '../speech.types';
 
 /**
@@ -28,9 +28,12 @@ const segmentOf = (cue: ServamCue): TranscriptSegment => ({ start_ms: cue.start_
 /** The text as one untimed line, for a provider that sent no times. */
 const untimed = (text: string): TranscriptSegment[] => [{ start_ms: 0, end_ms: 0, text, speaker: null, confidence: null, words: [] }];
 
+/** A language the engine has to work out itself: one guess for the file, or one per phrase (our own engine only). */
+const unknownLanguage = (language: string): boolean => language === AUTO_LANGUAGE || language === MIXED_LANGUAGE;
+
 /** Sarvam takes a BCP-47 tag; Hinglish is Hindi to it, and it keeps the mix itself. */
 function sarvamLanguage(language: string): string | null {
-  if (language === AUTO_LANGUAGE) return null;
+  if (unknownLanguage(language)) return null;
   if (language === HINGLISH) return 'hi-IN';
   return language.includes('-') ? language : `${language}-IN`;
 }
@@ -93,7 +96,7 @@ async function openAiForm(request: TranscribeRequest, model: string): Promise<Fo
   form.append('file', new Blob([new Uint8Array(await fsp.readFile(request.filePath))], { type: request.mimeType || 'application/octet-stream' }), request.fileName || 'audio');
   form.append('model', model);
   form.append('response_format', givesTimes(model) ? 'verbose_json' : 'json');
-  if (request.language !== AUTO_LANGUAGE) form.append('language', request.language === HINGLISH ? 'hi' : request.language.split('-')[0]);
+  if (!unknownLanguage(request.language)) form.append('language', request.language === HINGLISH ? 'hi' : request.language.split('-')[0]);
   if (request.prompt) form.append('prompt', request.prompt);
   return form;
 }

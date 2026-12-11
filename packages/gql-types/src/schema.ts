@@ -54231,6 +54231,8 @@ export type Query = {
   shortLinkCampaigns: Array<ShortLinkCampaign>;
   /** Individual clicks on one link. */
   shortLinkClicks: ShortLinkClickTablePage;
+  /** Whether a path you want for a new link is free, and the link it would make. Read-only. */
+  shortLinkCodeCheck: ShortLinkCodeCheck;
   /**
    * The link-preview card a destination publishes right now, read the same way
    * an unfurler reads it. What the console shows before anything is forced.
@@ -54240,6 +54242,12 @@ export type Query = {
   shortLinkFunnel: ShortLinkFunnel;
   /** One row per click, with the person it became and how far they got. */
   shortLinkJourneys: ShortLinkJourneyTablePage;
+  /**
+   * Whether duncit.com/<code> opens a link right now (an active link has that
+   * code). Public: duncit.com asks before it sends a path that is none of its
+   * pages to the link resolver, so a mistyped address gets the site's own 404.
+   */
+  shortLinkLive: Scalars['Boolean']['output'];
   /** The channel and medium dropdowns, so no client keeps its own copy. */
   shortLinkOptions: ShortLinkOptions;
   /** Destination rules and click-data retention, for the privacy console. */
@@ -60554,6 +60562,11 @@ export type QueryShortLinkClicksArgs = {
 };
 
 
+export type QueryShortLinkCodeCheckArgs = {
+  code: Scalars['String']['input'];
+};
+
+
 export type QueryShortLinkDestinationMetaArgs = {
   destination_url: Scalars['String']['input'];
 };
@@ -60567,6 +60580,11 @@ export type QueryShortLinkFunnelArgs = {
 export type QueryShortLinkJourneysArgs = {
   id: Scalars['ID']['input'];
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryShortLinkLiveArgs = {
+  code: Scalars['String']['input'];
 };
 
 
@@ -65695,6 +65713,27 @@ export type ShortLinkClickTablePage = {
   total: Scalars['Int']['output'];
 };
 
+/** Whether a chosen link path is free. */
+export type ShortLinkCodeCheck = {
+  __typename?: 'ShortLinkCodeCheck';
+  available: Scalars['Boolean']['output'];
+  /** The path as it would be stored: trimmed and lowercase. */
+  code: Scalars['String']['output'];
+  /** Null when available. */
+  problem?: Maybe<ShortLinkCodeProblem>;
+  /** The link this path would make, e.g. https://duncit.com/diwali-sale */
+  short_url: Scalars['String']['output'];
+};
+
+/** Why a chosen link path cannot be used. */
+export type ShortLinkCodeProblem =
+  /** Not 3 to 40 lowercase letters, digits and single hyphens. */
+  | 'INVALID'
+  /** A page of the Duncit website already lives at this path. */
+  | 'RESERVED'
+  /** Another link already uses this path. */
+  | 'TAKEN';
+
 /** One payment credited to a click. */
 export type ShortLinkConversion = {
   __typename?: 'ShortLinkConversion';
@@ -65735,6 +65774,12 @@ export type ShortLinkFunnelStep = {
 
 export type ShortLinkInput = {
   campaign_id?: InputMaybe<Scalars['ID']['input']>;
+  /**
+   * Your own path after duncit.com/, e.g. diwali-sale: 3 to 40 lowercase
+   * letters, digits and single hyphens, not a page of the website and not used
+   * by another link. Omit for a random code. Cannot be changed later.
+   */
+  code?: InputMaybe<Scalars['String']['input']>;
   destination_url: Scalars['String']['input'];
   label: Scalars['String']['input'];
   medium: ShortLinkMedium;

@@ -17,6 +17,7 @@ import { SIGNOZ_DOCS } from './docs/signoz.docs';
 import { SCHEDULED_JOB_DOCS } from './docs/scheduled-jobs.docs';
 import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
 import { SOCIAL_PROFILE_LINKS_DOCS } from './docs/social-profile-links.docs';
+import { SHORT_LINK_DOCS } from './docs/short-links.docs';
 import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
 import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
 import { SOCIAL_COMMENT_DOCS } from './docs/social-comments.docs';
@@ -87,6 +88,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...SCHEDULED_JOB_DOCS,
     ...SOCIAL_CALENDAR_DOCS,
     ...SOCIAL_PROFILE_LINKS_DOCS,
+    ...SHORT_LINK_DOCS,
     ...SOCIAL_CHAT_DOCS,
     ...SOCIAL_FOLLOWER_DOCS,
     ...SOCIAL_COMMENT_DOCS,

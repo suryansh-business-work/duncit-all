@@ -246,7 +246,7 @@ describe('PodOverview', () => {
     it('shows the host the agreed terms, their own payout and the contract', () => {
       withAgreement(true);
       const card = within(screen.getByRole('region', { name: 'Terms agreed' }));
-      expect(card.getByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
+      expect(card.getByTestId('offer-payout-cards')).toHaveAttribute('aria-label', '₹916 min / ₹2,136 max');
       expect(card.getByRole('link', { name: 'View contract (PDF)' })).toHaveAttribute('href', agreement.pdf_url);
     });
 

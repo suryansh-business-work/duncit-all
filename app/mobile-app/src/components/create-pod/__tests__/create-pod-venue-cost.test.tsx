@@ -192,6 +192,8 @@ describe('useVenueCost', () => {
         offerEarnings: null,
       }),
     );
+    // A held slot sends no offer, so no payout is asked for it.
+    expect(result.current.venueQuote.payout).toBeNull();
   });
 
   it('reads no price for a held slot that is no longer listed', () => {

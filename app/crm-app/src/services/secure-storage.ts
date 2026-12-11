@@ -13,6 +13,7 @@ export const STORAGE_KEYS = {
   syncStatus: 'duncit_crm_sync_status',
   pendingRecordings: 'duncit_crm_pending_recordings',
   features: 'duncit_crm_features',
+  recordingSource: 'duncit_crm_recording_source',
   locale: 'duncit_crm_locale',
   colorMode: 'duncit_crm_color_mode',
   colorTheme: 'duncit_crm_color_theme',
@@ -37,6 +38,8 @@ const PREFERENCE_KEYS: ReadonlySet<StorageKey> = new Set([
   STORAGE_KEYS.moveLeadsIntro,
   STORAGE_KEYS.dateSettings,
   STORAGE_KEYS.duid,
+  // Where this phone's recorder saves its files: about the phone, not the person.
+  STORAGE_KEYS.recordingSource,
   // Per person (it names who answered), so the next one to sign in is asked again.
   STORAGE_KEYS.analyticsConsent,
 ]);

@@ -57,6 +57,22 @@ const mockFetch = jest.fn().mockResolvedValue(undefined);
 jest.mock('@/stores/home.store', () => ({
   useHomeStore: { getState: () => ({ fetch: mockFetch }) },
 }));
+// The Start screen gate has its own suite: here it records what it was told and
+// opens the stepper with the category a test sets.
+const mockGate: { fresh?: boolean; currency?: string; category: string | null } = {
+  category: null,
+};
+jest.mock('@/components/create-pod/start/CreatePodStartGate', () => ({
+  CreatePodStartGate: (p: {
+    fresh: boolean;
+    currencySymbol: string;
+    children: (category: string | null) => React.ReactNode;
+  }) => {
+    mockGate.fresh = p.fresh;
+    mockGate.currency = p.currencySymbol;
+    return p.children(mockGate.category);
+  },
+}));
 // The stepper is covered in its own spec; stub it to drive the screen's publish flow.
 jest.mock('@/components/create-pod', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -66,12 +82,15 @@ jest.mock('@/components/create-pod', () => {
       onPublish,
       onAutosave,
       header,
+      initialValues,
     }: {
       onPublish: (id: string, input: unknown) => Promise<void>;
       onAutosave: (handle: DraftAutosaveHandle) => void;
       header?: unknown;
+      initialValues: Record<string, unknown>;
     }) => {
       mockStepper.onAutosave = onAutosave;
+      mockStepper.initialValues = initialValues;
       return (
         <>
           {header}
@@ -83,7 +102,10 @@ jest.mock('@/components/create-pod', () => {
     },
   };
 });
-const mockStepper: { onAutosave: (handle: DraftAutosaveHandle) => void } = {
+const mockStepper: {
+  onAutosave: (handle: DraftAutosaveHandle) => void;
+  initialValues?: Record<string, unknown>;
+} = {
   onAutosave: () => undefined,
 };
 const report = (handle: DraftAutosaveHandle) =>
@@ -103,6 +125,8 @@ const api = (over: Record<string, unknown> = {}) => ({
   initialValues: {},
   initialStep: 0,
   initialDraftId: 'd1',
+  finance: { currency_symbol: '₹' },
+  fresh: false,
   saveDraft: jest.fn().mockResolvedValue('d1'),
   moderate: jest.fn().mockResolvedValue({ allowed: true, violations: [] }),
   publish: jest.fn().mockResolvedValue({ id: 'pod-1', venue_approval_status: 'NONE' }),
@@ -112,6 +136,9 @@ const api = (over: Record<string, unknown> = {}) => ({
 beforeEach(() => {
   jest.clearAllMocks();
   mockRoute.params = { draftId: DRAFT_ID };
+  mockGate.fresh = undefined;
+  mockGate.category = null;
+  mockStepper.initialValues = undefined;
 });
 
 describe('CreatePodScreen', () => {
@@ -133,6 +160,82 @@ describe('CreatePodScreen', () => {
     mockedUse.mockReturnValue(api());
     renderWithProviders(<CreatePodScreen />);
     expect(screen.getByTestId('offer-banner-HOST')).toBeOnTheScreen();
+  });
+
+  it('opens a fresh pod on the Start screen with the pod currency, and a draft straight on the stepper', () => {
+    mockedUse.mockReturnValue(api({ fresh: true }));
+    const { unmount } = renderWithProviders(<CreatePodScreen />);
+    expect(mockGate).toMatchObject({ fresh: true, currency: '₹' });
+    unmount();
+    mockedUse.mockReturnValue(api({ fresh: false }));
+    renderWithProviders(<CreatePodScreen />);
+    expect(mockGate.fresh).toBe(false);
+  });
+
+  it('hands the stepper the category picked on the Start screen, over the fresh form', () => {
+    mockGate.category = 's1|u1';
+    mockedUse.mockReturnValue(api({ fresh: true, initialValues: { location_id: 'loc-1' } }));
+    renderWithProviders(<CreatePodScreen />);
+    expect(mockStepper.initialValues).toEqual({ location_id: 'loc-1', host_category_key: 's1|u1' });
+  });
+
+  describe('Host Again', () => {
+    const copied = { source_title: 'Sunday Pottery Jam', notices: [] };
+    const locations = [
+      { id: 'loc-1', location_name: 'Lucknow', city: 'Lucknow' },
+      { id: 'loc-2', location_name: 'Kanpur Central', city: '' },
+    ];
+
+    it('names the copied pod above the steps, and no city while the copy keeps the header city', () => {
+      mockedUse.mockReturnValue(
+        api({
+          hostAgain: copied,
+          locations,
+          selectedLocationId: 'loc-1',
+          initialValues: { location_id: 'loc-1' },
+        }),
+      );
+      renderWithProviders(<CreatePodScreen />);
+      expect(screen.getByTestId('create-pod-host-again-source')).toHaveTextContent(
+        /Sunday Pottery Jam/,
+      );
+      expect(screen.queryByTestId('create-pod-host-again-city')).toBeNull();
+    });
+
+    it('names the copy’s own city when it is not the header city', () => {
+      mockedUse.mockReturnValue(
+        api({
+          hostAgain: copied,
+          locations,
+          selectedLocationId: 'loc-1',
+          initialValues: { location_id: 'loc-2' },
+        }),
+      );
+      renderWithProviders(<CreatePodScreen />);
+      expect(screen.getByTestId('create-pod-host-again-city')).toHaveTextContent(/Kanpur Central/);
+    });
+
+    it('names no city when the copy’s city is not one the host can pick', () => {
+      mockedUse.mockReturnValue(
+        api({
+          hostAgain: copied,
+          locations,
+          selectedLocationId: 'loc-1',
+          initialValues: { location_id: 'loc-9' },
+        }),
+      );
+      renderWithProviders(<CreatePodScreen />);
+      expect(screen.getByTestId('create-pod-host-again')).toBeOnTheScreen();
+      expect(screen.queryByTestId('create-pod-host-again-city')).toBeNull();
+    });
+
+    it('says the copy failed and opens neither the Start screen nor the steps', () => {
+      mockedUse.mockReturnValue(api({ hostAgain: 'failed', fresh: true }));
+      renderWithProviders(<CreatePodScreen />);
+      expect(screen.getByTestId('create-pod-host-again-failed')).toBeOnTheScreen();
+      expect(mockGate.fresh).toBeUndefined();
+      expect(screen.queryByTestId('mock-publish')).toBeNull();
+    });
   });
 
   it('offers no header city switch — the pod sets its own city in step 1', () => {

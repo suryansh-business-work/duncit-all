@@ -8,6 +8,7 @@ import {
   createShortLinkMock,
   deleteShortLinkMock,
   makeShortLinkRow,
+  shortLinkCodeCheckMock,
   shortLinkOptionsMock,
 } from '../mocks';
 import { DuncitTable, __setTableRows, fetchRowsFrom } from './table-mock';
@@ -315,6 +316,46 @@ describe('ShortLinksPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create link' }));
 
     expect(await screen.findByText('link-detail')).toBeInTheDocument();
+  });
+
+  it('creates a link under a path of its own, and shows the server refusing a path taken meanwhile', async () => {
+    const sent: unknown[] = [];
+    const created = createShortLinkMock({ code: 'diwali-sale' });
+    renderPage([
+      ...pageMocks(),
+      shortLinkCodeCheckMock('diwali-sale'),
+      createShortLinkMock({}, { failWith: 'This link path is already used by another link' }),
+      {
+        ...created,
+        request: {
+          ...created.request,
+          variables: (v: { input: unknown }) => {
+            sent.push(v.input);
+            return true;
+          },
+        },
+      },
+    ]);
+    fireEvent.click(await screen.findByRole('button', { name: 'New short link' }));
+    fireEvent.change(screen.getByLabelText(/^Label/), { target: { value: 'Diwali pod push' } });
+    fireEvent.change(screen.getByLabelText(/^Destination/), {
+      target: { value: 'https://mweb.duncit.com/club/c1/pod/p1' },
+    });
+    fireEvent.mouseDown(screen.getByLabelText(/Link creating for/));
+    fireEvent.click(await screen.findByRole('option', { name: 'Instagram' }));
+    fireEvent.mouseDown(screen.getByLabelText(/^Medium/));
+    fireEvent.click(await screen.findByRole('option', { name: 'Social' }));
+    fireEvent.change(screen.getByLabelText(/^Custom link path/), { target: { value: 'diwali-sale' } });
+    expect(await screen.findByText('Available: https://duncit.com/diwali-sale', {}, { timeout: 3000 })).toBeInTheDocument();
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Create link' })).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: 'Create link' }));
+    expect(await screen.findByText('This link path is already used by another link')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Create link' }));
+    expect(await screen.findByText('link-detail')).toBeInTheDocument();
+    expect(sent.length).toBeGreaterThan(0);
+    expect(sent).toEqual(sent.map(() => expect.objectContaining({ code: 'diwali-sale' })));
   });
 
   it('asks what Other means before it will create the link', async () => {

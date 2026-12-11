@@ -3,7 +3,7 @@ import { act, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import type { MockedResponse } from '@apollo/client/testing';
 import { allFallbackEntries, createTranslator } from '@duncit/app-settings';
 import { renderWithProviders } from '../testkit';
-import { makeShortLinkRow } from '../mocks';
+import { makeShortLinkRow, shortLinkCodeCheckMock } from '../mocks';
 
 // The ImageKit round-trip is swapped for a plain input that still shows the
 // value, error flag and helper text the form hands the field.
@@ -182,6 +182,8 @@ describe('shortLinkValuesFrom', () => {
       medium: 'SOCIAL',
       medium_other: '',
       campaign_id: '',
+      // A link keeps the path it went out with: an edit never sends one.
+      code: '',
       meta_override_enabled: false,
       meta_title: '',
       meta_description: '',
@@ -250,6 +252,71 @@ describe('LinkPreviewCard', () => {
     show({ card: { title: 'Only a title', description: null, image_url: null, site_name: null } });
     expect(card().querySelector('img')).toBeNull();
     expect(card()).toHaveTextContent(/^Only a title$/);
+  });
+});
+
+// ===========================================================================
+describe('ShortLinkForm — a path of the link’s own', () => {
+  const pathInput = () => screen.getByRole('textbox', { name: t('marketing.shortLinks.customPath') });
+  const submit = () => screen.getByTestId('form-actions-row-submit');
+  const typePath = (value: string) => fireEvent.change(pathInput(), { target: { value } });
+
+  it('is offered only when creating a link', async () => {
+    renderForm();
+    await saveEnabled();
+    expect(screen.queryByRole('textbox', { name: t('marketing.shortLinks.customPath') })).toBeNull();
+  });
+
+  it('leaves a blank path to a random code, and says so', async () => {
+    const onSubmit = renderForm({ customPath: true });
+    expect(screen.getByText(t('marketing.shortLinks.customPathHint'))).toBeInTheDocument();
+    await saveEnabled();
+    fireEvent.click(submit());
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled());
+    expect(onSubmit.mock.calls[0][0].code).toBe('');
+  });
+
+  it('checks a path while it is typed, then shows the link it makes and saves it lowercase', async () => {
+    const onSubmit = renderForm({ customPath: true }, [metaMock(), shortLinkCodeCheckMock('diwali-sale')]);
+    typePath('Diwali-Sale');
+    expect(screen.getByText(t('marketing.shortLinks.customPathChecking'))).toBeInTheDocument();
+    const available = 'Available: https://duncit.com/diwali-sale';
+    expect(await screen.findByText(available, {}, SETTLE)).toBeInTheDocument();
+    expect(pathInput()).toHaveAttribute('aria-invalid', 'false');
+    await saveEnabled();
+    fireEvent.click(submit());
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled());
+    expect(onSubmit.mock.calls[0][0].code).toBe('diwali-sale');
+  });
+
+  it.each([
+    ['TAKEN' as const, 'marketing.shortLinks.customPathTaken'],
+    ['RESERVED' as const, 'marketing.shortLinks.customPathReserved'],
+    ['INVALID' as const, 'marketing.shortLinks.customPathInvalid'],
+  ])('says why a %s path cannot be used, and will not save it', async (problem, key) => {
+    renderForm({ customPath: true }, [metaMock(), shortLinkCodeCheckMock('diwali-sale', { problem })]);
+    await saveEnabled();
+    typePath('diwali-sale');
+    expect(await screen.findByText(t(key), {}, SETTLE)).toBeInTheDocument();
+    expect(pathInput()).toHaveAttribute('aria-invalid', 'true');
+    expect(submit()).toBeDisabled();
+  });
+
+  it('refuses a malformed path itself, without asking the server', async () => {
+    // No check mock: a query here would fail and say so instead.
+    renderForm({ customPath: true }, [metaMock()]);
+    typePath('diwali sale');
+    expect(await screen.findByText(t('marketing.shortLinks.customPathInvalid'))).toBeInTheDocument();
+    await waitFor(() => expect(submit()).toBeDisabled());
+    await act(() => new Promise((resolve) => setTimeout(resolve, 600)));
+    expect(screen.queryByText(t('marketing.shortLinks.customPathChecking'))).toBeNull();
+  });
+
+  it('says so when the check itself fails, and leaves the decision to the server on save', async () => {
+    renderForm({ customPath: true }, [metaMock(), shortLinkCodeCheckMock('diwali-sale', { failWith: 'Network down' })]);
+    typePath('diwali-sale');
+    expect(await screen.findByText('Network down', {}, SETTLE)).toBeInTheDocument();
+    await saveEnabled();
   });
 });
 

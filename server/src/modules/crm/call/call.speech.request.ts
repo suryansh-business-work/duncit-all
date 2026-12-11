@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { enqueueTranscription } from '@modules/ai/speech/job/speech.jobs';
+import { MIXED_LANGUAGE } from '@modules/ai/speech/speech.constants';
 import type { SpeechMediaRef } from '@modules/ai/speech/speech.types';
 
 /** Asking for a call's transcript. Apart from call.speech.ts, which owns what happens when it is ready, so the log service can ask without importing itself. */
@@ -36,7 +37,11 @@ export interface CallTranscriptRequest {
   force?: boolean;
 }
 
-/** Queue the recording. Returns why it was not, for the log to show; '' when it was. */
+/**
+ * Queue the recording. Returns why it was not, for the log to show; '' when it was.
+ * A sales call moves between Hindi and English, often inside one sentence, so
+ * its language is worked out phrase by phrase (MIXED) instead of once.
+ */
 export async function requestCallTranscript(request: CallTranscriptRequest): Promise<string> {
   try {
     await enqueueTranscription({
@@ -48,6 +53,7 @@ export async function requestCallTranscript(request: CallTranscriptRequest): Pro
       mime_type: request.content_type ?? undefined,
       priority: 'HIGH',
       force: request.force,
+      options: { language: MIXED_LANGUAGE },
     });
     return '';
   } catch (error) {

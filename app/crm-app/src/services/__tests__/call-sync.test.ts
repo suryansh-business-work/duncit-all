@@ -14,6 +14,8 @@ const mockPhone = {
   getCallLog: jest.fn(),
   lookupNumber: jest.fn(),
   findRecordings: jest.fn(),
+  findRecordingsInFolder: jest.fn(),
+  diagnostics: jest.fn(() => ({ manufacturer: 'Lava', dialerPackage: '' })),
   copyRecordingToCache: jest.fn(),
   deleteCachedRecording: jest.fn(),
   setFeatures: jest.fn(),
@@ -234,6 +236,60 @@ it('holds waiting recordings while the phone hides audio files, and attaches the
 
   expect(allowed).toMatchObject({ recordings: 1, pendingRecordings: 0, recordingsBlocked: false });
   expect(await readQueue()).toEqual([]);
+});
+
+it('reads a picked recorder folder without audio access, so nothing waits on that permission', async () => {
+  mockAudioAccess.mockResolvedValue(false);
+  store.set(
+    STORAGE_KEYS.recordingSource,
+    JSON.stringify({ mode: 'FOLDER', uri: 'content://tree/rec', label: 'Recorder' }),
+  );
+  mockPhone.getCallLog.mockResolvedValueOnce([crmCall]).mockResolvedValue([]);
+  mockPhone.findRecordingsInFolder.mockResolvedValue([
+    {
+      uri: 'content://tree/rec/1',
+      name: '20261124100000.amr',
+      sizeBytes: 900,
+      addedAtMs: START + 92_000,
+      modifiedAtMs: START + 92_000,
+      durationMs: 90_000,
+      mimeType: 'audio/amr',
+      relativePath: 'Recorder/',
+    },
+  ]);
+  mockPhone.copyRecordingToCache.mockResolvedValue('file:///cache/recordings/r.amr');
+  upload.mockResolvedValue('https://ik.imagekit.io/r.amr');
+
+  const result = await syncDeviceCalls();
+
+  expect(result).toMatchObject({ logged: 1, recordings: 1, recordingsBlocked: false });
+  expect(mockPhone.findRecordings).not.toHaveBeenCalled();
+  expect(mockPhone.copyRecordingToCache).toHaveBeenCalledWith(
+    'content://tree/rec/1',
+    '20261124100000.amr',
+  );
+});
+
+it('counts the phone make’s recorder folder as a call recording folder under Automatic', async () => {
+  mockAudioAccess.mockResolvedValue(true);
+  mockPhone.diagnostics.mockReturnValue({ manufacturer: 'realme', dialerPackage: '' });
+  mockPhone.getCallLog.mockResolvedValueOnce([crmCall]).mockResolvedValue([]);
+  mockPhone.findRecordings.mockResolvedValue([
+    {
+      uri: 'content://media/8',
+      name: '20261124100000.m4a',
+      sizeBytes: 900,
+      addedAtMs: START + 92_000,
+      modifiedAtMs: START + 92_000,
+      durationMs: 0,
+      mimeType: 'audio/mp4',
+      relativePath: 'Record/PhoneRecord/',
+    },
+  ]);
+  mockPhone.copyRecordingToCache.mockResolvedValue('file:///cache/recordings/r.m4a');
+  upload.mockResolvedValue('https://ik.imagekit.io/r.m4a');
+
+  expect(await syncDeviceCalls()).toMatchObject({ recordings: 1, pendingRecordings: 0 });
 });
 
 it('drops what was waiting when recordings are switched off', async () => {

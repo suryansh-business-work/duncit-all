@@ -35,6 +35,12 @@ export const shortLinkResolvers = {
       requireRole(ctx, ADMIN_ROLES);
       return shortLinkService.previewDestination(args.destination_url);
     },
+    shortLinkCodeCheck: (_p: unknown, args: { code: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, ADMIN_ROLES);
+      return shortLinkService.checkCode(args.code);
+    },
+    // Public: what duncit.com/<code> already answers to anyone who opens it.
+    shortLinkLive: (_p: unknown, args: { code: string }) => shortLinkService.isLive(args.code),
     shortLinkQr: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_ROLES);
       return shortLinkService.qrDataUrl(args.id);

@@ -6,7 +6,7 @@ import { speechIntegration, type SpeechIntegration } from '../integration/speech
 import { providersFor } from '../provider/provider.registry';
 import { whisperConfig } from '../provider/whisper.config';
 import { effectiveIntegration, speechSettingsService } from '../settings/speechSettings.service';
-import { AUTO_LANGUAGE, HINGLISH, SPEECH_PRIORITIES, WHISPER_MODELS, type SpeechPriority } from '../speech.constants';
+import { AUTO_LANGUAGE, HINGLISH, MIXED_LANGUAGE, SPEECH_PRIORITIES, WHISPER_MODELS, type SpeechPriority } from '../speech.constants';
 import type { SpeechMediaRef } from '../speech.types';
 import { TranscriptModel } from '../transcript/transcript.model';
 import { kickSpeechWorker } from './speech.kick';
@@ -33,8 +33,8 @@ const LANGUAGE = /^[a-z]{2,3}$/;
 
 export function assertLanguage(language: string): string {
   const value = language.trim().toLowerCase();
-  if (value === AUTO_LANGUAGE || value === HINGLISH || LANGUAGE.test(value)) return value;
-  throw refuse('BAD_USER_INPUT', 'language must be auto, hinglish or a language code such as hi or en.');
+  if (value === AUTO_LANGUAGE || value === HINGLISH || value === MIXED_LANGUAGE || LANGUAGE.test(value)) return value;
+  throw refuse('BAD_USER_INPUT', 'language must be auto, mixed, hinglish or a language code such as hi or en.');
 }
 
 export function assertModel(model: string): string {

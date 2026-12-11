@@ -125,6 +125,26 @@ describe('toShortLinkInput', () => {
     expect(toShortLinkInput({ ...valid, campaign_id: 'camp-1' }).campaign_id).toBe('camp-1');
     expect(toShortLinkInput(valid).campaign_id).toBeUndefined();
   });
+
+  it('sends a path of the link’s own as stored, and none when it was left blank', () => {
+    expect(toShortLinkInput({ ...valid, code: ' Diwali-Sale ' }).code).toBe('diwali-sale');
+    expect(toShortLinkInput({ ...valid, code: '   ' }).code).toBeUndefined();
+    expect(toShortLinkInput(valid).code).toBeUndefined();
+  });
+});
+
+describe('the link’s own path', () => {
+  it('accepts lowercase words, digits and single hyphens, 3 to 40 long', () => {
+    for (const code of ['abc', 'diwali-sale', 'lko-2026', 'x'.repeat(40)]) {
+      expect(schema.safeParse({ ...valid, code }).success).toBe(true);
+    }
+  });
+
+  it('refuses any other shape, saying what a path may hold', () => {
+    for (const code of ['ab', 'x'.repeat(41), 'diwali sale', 'diwali--sale', '-diwali', 'diwali_sale']) {
+      expect(messages(schema.safeParse({ ...valid, code }))).toMatch(/3 to 40 lowercase letters/i);
+    }
+  });
 });
 
 describe('the link-preview override', () => {

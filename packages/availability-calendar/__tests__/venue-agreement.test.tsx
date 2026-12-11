@@ -135,9 +135,9 @@ describe('OfferPayoutView', () => {
     render(<OfferPayoutView payout={makePayout()} minPaidGuests={8} />);
     const payout = within(screen.getByRole('group', { name: 'Your payout' }));
     expect(payout.getByText('Only you can see this.')).toBeInTheDocument();
-    expect(payout.getByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
-    expect(payout.getByTestId('offer-payout-min')).toHaveTextContent('Least ₹916 · at 8 paid guests');
-    expect(payout.getByTestId('offer-payout-max')).toHaveTextContent('Most ₹2,136 · when all 19 seats sell');
+    expect(payout.getByTestId('offer-payout-cards')).toHaveAttribute('aria-label', '₹916 min / ₹2,136 max');
+    expect(payout.getByTestId('offer-payout-min')).toHaveTextContent('Sure payout₹916at 8 paid guests');
+    expect(payout.getByTestId('offer-payout-max')).toHaveTextContent('Max payout₹2,136when all 19 seats sell');
     expect(payout.getByTestId('offer-payout-confirms')).toHaveTextContent('Pod goes ahead at 8 paid guests. Your seat does not count.');
     expect(payout.getByTestId('offer-payout-capacity')).toHaveTextContent('Capacity: 19 paid guests + you');
   });
@@ -145,16 +145,19 @@ describe('OfferPayoutView', () => {
   it('reads one amount when both ends pay the same, without the go-ahead line for the venue', () => {
     const flat = makePayout({ side: 'VENUE', min: { paid_guests: 19, amount: 7000 }, max: { paid_guests: 19, amount: 7000 } });
     render(<OfferPayoutView payout={flat} />);
-    expect(screen.getByTestId('offer-payout-headline')).toHaveTextContent(/^₹7,000$/);
+    expect(screen.getByTestId('offer-payout-min-amount')).toHaveTextContent(/^₹7,000$/);
+    expect(screen.queryByTestId('offer-payout-max')).not.toBeInTheDocument();
     expect(screen.queryByTestId('offer-payout-confirms')).not.toBeInTheDocument();
   });
 
-  it('marks a least amount at or below ₹0 in the error colour', () => {
+  it('marks a sure payout at or below ₹0 in the error colour, and one that pays in the success colour', () => {
     const theme = createTheme();
     const { rerender } = render(<OfferPayoutView payout={makePayout({ min: { paid_guests: 2, amount: -150 } })} />);
-    expect(screen.getByTestId('offer-payout-headline')).toHaveStyle({ color: theme.palette.error.main });
+    expect(screen.getByTestId('offer-payout-min-amount')).toHaveStyle({ color: theme.palette.error.dark });
     rerender(<OfferPayoutView payout={makePayout()} />);
-    expect(screen.getByTestId('offer-payout-headline')).not.toHaveStyle({ color: theme.palette.error.main });
+    expect(screen.getByTestId('offer-payout-min-amount')).toHaveStyle({ color: theme.palette.success.dark });
+    // The max payout is plain text on a plain card.
+    expect(screen.getByTestId('offer-payout-max-amount')).toHaveStyle({ color: theme.palette.text.primary });
   });
 });
 
@@ -171,7 +174,7 @@ describe('VenueAgreementCard', () => {
     expect(card.getByText('Paid guests').nextElementSibling).toHaveTextContent('8 to 19');
     expect(card.getByText('Booking cutoff')).toBeInTheDocument();
     expect(card.getByTestId('venue-agreement-rule')).toHaveTextContent(/^Fewer than 8 paid guests by .+: the pod is cancelled and every guest gets a full refund\.$/);
-    expect(card.getByTestId('offer-payout-headline')).toHaveTextContent('₹916 min / ₹2,136 max');
+    expect(card.getByTestId('offer-payout-cards')).toHaveAttribute('aria-label', '₹916 min / ₹2,136 max');
     expect(card.getByTestId('offer-payout-confirms')).toHaveTextContent('Pod goes ahead at 8 paid guests.');
     const pdf = card.getByRole('link', { name: 'View contract (PDF)' });
     expect(pdf).toHaveAttribute('href', 'https://api.duncit.com/agreements/DA-2026-00042.pdf?sig=abc');

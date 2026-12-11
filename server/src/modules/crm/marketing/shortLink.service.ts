@@ -5,7 +5,7 @@ import type { Types } from 'mongoose';
 import QRCode from 'qrcode';
 import { ShortLinkModel, SHORT_LINK_MEDIUMS, SHORT_LINK_SOURCES, type IShortLink } from './shortLink.model';
 import { MarketingCampaignModel } from './marketing.model';
-import { buildDestination, generateShortCode, utmSlug } from './shortLink.codes';
+import { buildDestination, generateShortCode, isLinkCode, utmSlug } from './shortLink.codes';
 import { mediumUtm, shortLinkOptions, sourceUtm } from './shortLink.options';
 import {
   resolveShareDestination,
@@ -23,6 +23,7 @@ import { classifyDestination, isDuncitHost } from './shortLink.destination';
 import { shortLinkPolicyService } from './shortLinkPolicy.service';
 import { metaOverrideFrom, NO_META_OVERRIDE, type StoredMetaOverride } from './shortLink.meta';
 import { destinationMeta, type DestinationMeta, type MetaOverride } from './shortLink.preview';
+import { checkCustomCode, claimCustomCode, customCodeError } from './shortLink.customCode';
 
 /** The ShortLinkUpdateInput GraphQL input. */
 export interface ShortLinkUpdateInput extends MetaOverride {
@@ -47,6 +48,8 @@ const inputSchema = obj(
     medium: mixed(z.enum(SHORT_LINK_MEDIUMS), { oneOf: SHORT_LINK_MEDIUMS, required: true }),
     medium_other: optionalTrimmed(maxLen(60)),
     campaign_id: optionalTrimmed(),
+    // Checked by claimCustomCode, which owns the rule and its messages.
+    code: optionalTrimmed(),
   })
 );
 
@@ -148,6 +151,9 @@ async function countClick(id: Types.ObjectId, now: Date) {
     { $set: { first_clicked_at: now } },
   ).exec();
 }
+
+const isDuplicateKey = (error: unknown): boolean =>
+  error instanceof Error && 'code' in error && error.code === 11000;
 
 async function uniqueCode(attempts = 5): Promise<string> {
   for (let i = 0; i < attempts; i += 1) {
@@ -325,6 +331,19 @@ async function createShareLink(
 export const shortLinkService = {
   options: shortLinkOptions,
 
+  /** Whether a code opens a link right now. Anything not code-shaped never does, unasked. */
+  async isLive(code: string): Promise<boolean> {
+    if (!isLinkCode(code)) return false;
+    return !!(await ShortLinkModel.exists({ code, is_active: true }));
+  },
+
+  /** Whether a marketer's own path is free, and the link it would make. */
+  async checkCode(raw: string) {
+    const check = await checkCustomCode(raw);
+    const { websiteUrl } = await getUrlConfigs();
+    return { ...check, short_url: shortUrlFor(websiteUrl, check.code) };
+  },
+
   async create(input: any, userId?: string | null) {
     const parsed = await inputSchema.safeParseAsync(input);
     if (!parsed.success) {
@@ -338,9 +357,11 @@ export const shortLinkService = {
     const utm_source = requireText(sourceUtm(payload.source, payload.source_other), 'source');
     const utm_medium = requireText(mediumUtm(payload.medium, payload.medium_other), 'medium');
     const campaign = await campaignUtm(payload.campaign_id);
+    // A marketer's own path, or a random code when none was given.
+    const code = payload.code ? await claimCustomCode(payload.code) : await uniqueCode();
 
     const doc = await ShortLinkModel.create({
-      code: await uniqueCode(),
+      code,
       label: payload.label,
       destination_url: destination.url,
       is_external: destination.is_external,
@@ -353,6 +374,10 @@ export const shortLinkService = {
       utm_medium,
       ...metaOverrideFrom(input),
       created_by: userId ?? null,
+    }).catch((error: unknown) => {
+      // Someone took the same path between the check and this write: the
+      // unique index decides, and the marketer gets the same answer as the check.
+      throw payload.code && isDuplicateKey(error) ? customCodeError('TAKEN') : error;
     });
     return toPub(doc);
   },

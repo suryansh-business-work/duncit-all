@@ -349,3 +349,13 @@ export const CreatePodClubDetailsDocument = gql(`
     }
   }
 `);
+
+/** The Start screen's "Repeat a pod you hosted": the host's latest pods, a few
+ * fields each — tapping one opens Host Again on it. mWeb twin: CREATE_POD_RECENT_PODS. */
+export const CreatePodRecentPodsDocument = gql(`
+  query MobileCreatePodRecentPods {
+    myHostPodsTable(query: { page_size: 3 }) {
+      rows { id pod_title no_of_spots pod_amount pod_type }
+    }
+  }
+`);

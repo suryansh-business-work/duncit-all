@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import expo.modules.kotlin.Promise
 import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -34,6 +35,17 @@ class CrmTelephonyModule : Module() {
     "status" to entry.status,
     "city" to entry.city,
     "assignee" to entry.assignee,
+  )
+
+  private fun recordingMap(file: RecordingFile): Map<String, Any> = mapOf(
+    "uri" to file.uri,
+    "name" to file.name,
+    "sizeBytes" to file.sizeBytes.toDouble(),
+    "addedAtMs" to file.addedAtMs.toDouble(),
+    "modifiedAtMs" to file.modifiedAtMs.toDouble(),
+    "durationMs" to file.durationMs.toDouble(),
+    "mimeType" to file.mimeType,
+    "relativePath" to file.relativePath,
   )
 
   private val context: Context
@@ -71,18 +83,24 @@ class CrmTelephonyModule : Module() {
     }
 
     AsyncFunction("findRecordings") { fromMs: Double, toMs: Double ->
-      RecordingFinder.between(context, fromMs.toLong(), toMs.toLong()).map {
-        mapOf(
-          "uri" to it.uri,
-          "name" to it.name,
-          "sizeBytes" to it.sizeBytes.toDouble(),
-          "addedAtMs" to it.addedAtMs.toDouble(),
-          "modifiedAtMs" to it.modifiedAtMs.toDouble(),
-          "durationMs" to it.durationMs.toDouble(),
-          "mimeType" to it.mimeType,
-          "relativePath" to it.relativePath,
-        )
-      }
+      RecordingFinder.between(context, fromMs.toLong(), toMs.toLong()).map { recordingMap(it) }
+    }
+
+    /** The folder picker for a recorder app's own folder; null when the person backs out. */
+    AsyncFunction("pickRecordingFolder") { initialPath: String?, promise: Promise ->
+      RecordingFolder.pick(appContext.currentActivity, initialPath, promise)
+    }
+
+    OnActivityResult { _, payload ->
+      RecordingFolder.onResult(context, payload.requestCode, payload.resultCode, payload.data)
+    }
+
+    Function("recordingFolderAccess") { uri: String -> RecordingFolder.hasAccess(context, uri) }
+
+    Function("releaseRecordingFolder") { uri: String -> RecordingFolder.release(context, uri) }
+
+    AsyncFunction("findRecordingsInFolder") { uri: String, fromMs: Double, toMs: Double ->
+      RecordingFolder.between(context, uri, fromMs.toLong(), toMs.toLong()).map { recordingMap(it) }
     }
 
     AsyncFunction("recordingFolders") { sinceMs: Double ->

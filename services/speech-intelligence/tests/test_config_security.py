@@ -120,6 +120,10 @@ class TestOptions:
         assert parse_options(encoded({"language": "hinglish"})).whisper_language == "hi"
         assert parse_options(encoded({"language": "en"})).whisper_language == "en"
 
+    def test_a_mixed_call_has_no_single_language_for_whisper(self):
+        options = parse_options(encoded({"language": "mixed"}))
+        assert (options.language, options.whisper_language) == ("mixed", None)
+
     def test_candidate_languages_come_through(self):
         assert parse_options(encoded({"candidate_languages": ["hi", "en"]})).candidate_languages == ("hi", "en")
 

@@ -13,6 +13,8 @@ from .models import MODEL_NAMES
 
 HINGLISH = "hinglish"
 AUTO = "auto"
+# Worked out phrase by phrase: one call where people switch between Hindi and English.
+MIXED = "mixed"
 LANES = ("batch", "interactive")
 TASKS = ("transcribe", "translate")
 LANGUAGE = re.compile(r"^[a-z]{2,3}$")
@@ -42,7 +44,7 @@ class JobOptions:
         """The code Whisper takes; None when the language has to be worked out."""
         if self.language == HINGLISH:
             return "hi"
-        return None if self.language == AUTO else self.language
+        return None if self.language in (AUTO, MIXED) else self.language
 
 
 _TEXT = ("client_job_id", "model", "language", "task", "lane", "prompt")
@@ -66,8 +68,8 @@ def _checked(values: dict[str, object]) -> JobOptions:
     options = JobOptions(**values, candidate_languages=tuple(languages))  # type: ignore[arg-type]
     if options.model and options.model not in MODEL_NAMES:
         raise _refuse(f"model must be one of {', '.join(MODEL_NAMES)}.")
-    if options.language not in (AUTO, HINGLISH) and not _is_language(options.language):
-        raise _refuse("language must be auto, hinglish or a language code such as hi or en.")
+    if options.language not in (AUTO, HINGLISH, MIXED) and not _is_language(options.language):
+        raise _refuse("language must be auto, mixed, hinglish or a language code such as hi or en.")
     if options.task not in TASKS:
         raise _refuse(f"task must be one of {', '.join(TASKS)}.")
     if options.lane not in LANES:

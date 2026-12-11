@@ -320,7 +320,7 @@ describe('SlotDecisionPage offer', () => {
     const card = await screen.findByTestId('venue-agreement');
     expect(within(card).getByText('Terms agreed')).toBeTruthy();
     expect(within(card).getByTestId('venue-agreement-state').textContent).toBe('Waiting for the booking cutoff');
-    expect(within(card).getByTestId('offer-payout-headline').textContent).toBe('₹2,400 min / ₹5,700 max');
+    expect(within(card).getByTestId('offer-payout-cards').getAttribute('aria-label')).toBe('₹2,400 min / ₹5,700 max');
     // When the pod goes ahead is the host's line, not the venue's.
     expect(within(card).queryByTestId('offer-payout-confirms')).toBeNull();
     const pdf = within(card).getByTestId('venue-agreement-pdf');

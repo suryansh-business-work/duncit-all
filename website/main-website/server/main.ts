@@ -20,7 +20,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { injectSiteMeta } from '@duncit/brand/site-meta';
-import { SHORT_CODE_PATTERN, trimSlashes } from '../src/lib/short-link';
+import { SHORT_CODE_PATTERN, customLinkPath, trimSlashes } from '../src/lib/short-link';
+import { cachedGql } from './graphql-client';
 import { POLICY_PAGE_PATTERN, POLICY_READER_PATH, policyPagePath } from '../src/lib/policy-page';
 import { BLOG_POST_SHELL, blogPostPath, blogSlugFromPath, isBlogPostShell } from '../src/lib/blog-path';
 import { WATCH_SHELL, isWatchShell, watchPath, watchSlugFromPath } from '../src/lib/watch-path';
@@ -53,6 +54,15 @@ const redirect = (res: ServerResponse, status: number, location: string): void =
  * one would see duncit.com, and every click would be recorded as having come
  * from our own site instead of from Instagram, a post or a chat.
  */
+function hopToResolver(req: IncomingMessage, res: ServerResponse, code: string, search: string): void {
+  const params = new URLSearchParams(search);
+  const referrer = req.headers.referer;
+  if (referrer && !params.has('dr')) params.set('dr', referrer);
+  const query = params.toString();
+  const suffix = query ? `?${query}` : '';
+  redirect(res, 302, `${SERVER_URL}/r/${code}${suffix}`);
+}
+
 function handleShortLink(
   req: IncomingMessage,
   res: ServerResponse,
@@ -61,12 +71,37 @@ function handleShortLink(
 ): boolean {
   const code = trimSlashes(path);
   if (!SHORT_CODE_PATTERN.test(code)) return false;
-  const params = new URLSearchParams(search);
-  const referrer = req.headers.referer;
-  if (referrer && !params.has('dr')) params.set('dr', referrer);
-  const query = params.toString();
-  const suffix = query ? `?${query}` : '';
-  redirect(res, 302, `${SERVER_URL}/r/${code}${suffix}`);
+  hopToResolver(req, res, code, search);
+  return true;
+}
+
+/** Short, because a link a marketer has just made must not 404 for long. */
+const LINK_LIVE_TTL = 15 * 1000;
+
+const LINK_LIVE_QUERY = /* GraphQL */ `
+  query SiteServerShortLinkLive($code: String!) {
+    shortLinkLive(code: $code)
+  }
+`;
+
+/**
+ * A marketer's own path, duncit.com/diwali-sale, asked only after no page of
+ * the site answered. It hops only when the API says a live link has the path,
+ * so a mistyped page still gets the branded 404. When the API cannot be asked
+ * it hops anyway: the resolver is the authority on links, and a printed link
+ * must not 404 because one lookup was slow.
+ */
+async function handleCustomLink(
+  req: IncomingMessage,
+  res: ServerResponse,
+  path: string,
+  search: string
+): Promise<boolean> {
+  const code = customLinkPath(path);
+  if (!code) return false;
+  const answer = await cachedGql<{ shortLinkLive: boolean }>(LINK_LIVE_QUERY, LINK_LIVE_TTL, { code });
+  if (answer && !answer.shortLinkLive) return false;
+  hopToResolver(req, res, code, search);
   return true;
 }
 
@@ -280,6 +315,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
   const filePath = resolveDistFile(DIST_DIR, path);
   if (!filePath) {
+    if (await handleCustomLink(req, res, path, url.search)) return;
     notFound(req, res);
     return;
   }

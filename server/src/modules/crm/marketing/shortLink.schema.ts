@@ -298,6 +298,12 @@ export const shortLinkTypeDefs = /* GraphQL */ `
     "Required when medium is OTHER."
     medium_other: String
     campaign_id: ID
+    """
+    Your own path after duncit.com/, e.g. diwali-sale: 3 to 40 lowercase
+    letters, digits and single hyphens, not a page of the website and not used
+    by another link. Omit for a random code. Cannot be changed later.
+    """
+    code: String
     "Force the link-preview card. Off or omitted, it is read from the destination."
     meta_override_enabled: Boolean
     "Required while the override is on."
@@ -324,6 +330,27 @@ export const shortLinkTypeDefs = /* GraphQL */ `
     meta_image_url: String
   }
 
+  "Why a chosen link path cannot be used."
+  enum ShortLinkCodeProblem {
+    "Not 3 to 40 lowercase letters, digits and single hyphens."
+    INVALID
+    "A page of the Duncit website already lives at this path."
+    RESERVED
+    "Another link already uses this path."
+    TAKEN
+  }
+
+  "Whether a chosen link path is free."
+  type ShortLinkCodeCheck {
+    "The path as it would be stored: trimmed and lowercase."
+    code: String!
+    available: Boolean!
+    "Null when available."
+    problem: ShortLinkCodeProblem
+    "The link this path would make, e.g. https://duncit.com/diwali-sale"
+    short_url: String!
+  }
+
   "What a destination says about itself — the card an unfurler would show."
   type ShortLinkDestinationMeta {
     title: String
@@ -344,6 +371,14 @@ export const shortLinkTypeDefs = /* GraphQL */ `
     an unfurler reads it. What the console shows before anything is forced.
     """
     shortLinkDestinationMeta(destination_url: String!): ShortLinkDestinationMeta!
+    "Whether a path you want for a new link is free, and the link it would make. Read-only."
+    shortLinkCodeCheck(code: String!): ShortLinkCodeCheck!
+    """
+    Whether duncit.com/<code> opens a link right now (an active link has that
+    code). Public: duncit.com asks before it sends a path that is none of its
+    pages to the link resolver, so a mistyped address gets the site's own 404.
+    """
+    shortLinkLive(code: String!): Boolean!
     "A PNG data URL of the short link, rendered server-side."
     shortLinkQr(id: ID!): String!
     """

@@ -16,7 +16,7 @@ import threading
 import time
 import uuid
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -25,10 +25,11 @@ from . import media
 from .chunking import plan
 from .config import ConfigStore, RuntimeConfig
 from .diarize import Diarizer, name_speakers
-from .engine import Engine, Segment, detect_language, detection_windows, transcribe_samples
+from .engine import Engine, Segment, detect_language, detection_windows, fallback_language, transcribe_samples
 from .errors import JobCancelled, SpeechError, job_not_found, queue_full
+from .mixed import dominant, language_runs, transcribe_runs
 from .models import spec_of
-from .options import JobOptions
+from .options import MIXED, JobOptions
 from .resources import pressure_of, snapshot
 
 logger = logging.getLogger("speech.jobs")
@@ -286,7 +287,35 @@ class JobManager:
             self._diarize(job, work, segments)
         self._save(job, segments)
 
+    def _keep(self, job: Job, segments: list[Segment], found: Iterable[Segment]) -> None:
+        for segment in found:
+            job.check()
+            segments.append(segment)
+            job.progress = min(99, round(segment.end_ms * 100 / max(1, job.audio_ms)))
+        job.check()
+
+    def _transcribe_mixed(self, job: Job, model: Any, work: Path, config: RuntimeConfig) -> list[Segment]:
+        """Language phrase by phrase (mixed.py); the job reports the one most of the call was in."""
+        candidates = job.options.candidate_languages
+        fallback = fallback_language(candidates)
+        spoken: dict[str, int] = {}
+        segments: list[Segment] = []
+        for chunk in plan(work, config.chunk_minutes):
+            samples = media.read_samples(work, chunk.start_frame, chunk.frames)
+            runs = language_runs(model, samples, candidates=candidates, sample_rate=media.SAMPLE_RATE, fallback=fallback)
+            for run in runs:
+                spoken[run.language] = spoken.get(run.language, 0) + run.end - run.start
+            # The next piece carries on in the language this one ended in.
+            fallback = runs[-1].language if runs else fallback
+            found = transcribe_runs(model, samples, runs, options=job.options, config=config, offset_ms=chunk.start_ms, sample_rate=media.SAMPLE_RATE)
+            self._keep(job, segments, found)
+        detected = dominant(spoken, fallback)
+        job.detected_language, job.language_probability = detected.language, detected.probability
+        return segments
+
     def _transcribe(self, job: Job, model: Any, work: Path, config: RuntimeConfig) -> list[Segment]:
+        if job.options.language == MIXED:
+            return self._transcribe_mixed(job, model, work, config)
         total_frames = round(job.audio_ms * media.SAMPLE_RATE / 1000)
         language = job.options.whisper_language
         if language is None:
@@ -299,11 +328,7 @@ class JobManager:
         segments: list[Segment] = []
         for chunk in plan(work, config.chunk_minutes):
             samples = media.read_samples(work, chunk.start_frame, chunk.frames)
-            for segment in transcribe_samples(model, samples, language=language, options=job.options, config=config, offset_ms=chunk.start_ms):
-                job.check()
-                segments.append(segment)
-                job.progress = min(99, round(segment.end_ms * 100 / max(1, job.audio_ms)))
-            job.check()
+            self._keep(job, segments, transcribe_samples(model, samples, language=language, options=job.options, config=config, offset_ms=chunk.start_ms))
         return segments
 
     def _diarize(self, job: Job, work: Path, segments: list[Segment]) -> None:

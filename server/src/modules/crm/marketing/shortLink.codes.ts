@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { URL_SLUG } from '@utils/regex';
 
 const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const LOWER = 'abcdefghijklmnopqrstuvwxyz';
@@ -21,6 +22,28 @@ export const SHORT_CODE_LENGTH = 8;
  * page of the website.
  */
 export const SHORT_CODE_PATTERN = /^(?=.*\d)(?=.*[A-Z])[A-Za-z\d]{8}$/;
+
+/** How long a marketer's own path may be, e.g. `diwali-sale`. */
+export const CUSTOM_CODE_MIN = 3;
+export const CUSTOM_CODE_MAX = 40;
+
+/**
+ * A path a marketer chose instead of a random code: lowercase words and digits
+ * joined by single hyphens. Lowercase only, so it can never equal a generated
+ * code (which always has an uppercase letter) — the two sets stay apart.
+ *
+ * It CAN look like a page of the website, which is why the website serves its
+ * own pages first and only then treats a path as a link, and why a path that
+ * is a page today is refused at creation (shortLink.customCode.ts).
+ *
+ * TWIN: website/main-website/src/lib/short-link.ts states the same rule.
+ */
+export function isCustomCode(code: string): boolean {
+  return code.length >= CUSTOM_CODE_MIN && code.length <= CUSTOM_CODE_MAX && URL_SLUG.test(code);
+}
+
+/** A generated code or a marketer's own path: what `/r/<code>` may look up. */
+export const isLinkCode = (code: string): boolean => SHORT_CODE_PATTERN.test(code) || isCustomCode(code);
 
 const pick = (chars: string) => chars[crypto.randomInt(chars.length)];
 

@@ -29,9 +29,15 @@ export type SpeechLane = (typeof SPEECH_LANES)[number];
 export const SPEECH_PRIORITIES = { HIGH: 0, NORMAL: 5, LOW: 9 } as const;
 export type SpeechPriority = keyof typeof SPEECH_PRIORITIES;
 
-/** AUTO lets the engine work it out; HINGLISH is Hindi and English mixed, written as people type it. */
+/**
+ * AUTO lets the engine work it out once for the whole recording; HINGLISH is
+ * Hindi and English mixed, written as people type it; MIXED works the language
+ * out phrase by phrase, for a call where people switch between languages
+ * (each Hindi stretch is written the Hinglish way).
+ */
 export const AUTO_LANGUAGE = 'auto';
 export const HINGLISH = 'hinglish';
+export const MIXED_LANGUAGE = 'mixed';
 
 export const SUBTITLE_FORMATS = ['SRT', 'VTT'] as const;
 export const EXPORT_FORMATS = ['TXT', 'TIMESTAMPED', 'WORDS', 'JSON', ...SUBTITLE_FORMATS] as const;

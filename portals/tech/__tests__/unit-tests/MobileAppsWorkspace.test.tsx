@@ -11,6 +11,9 @@ vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsO
 vi.mock('../../src/pages/mobile-apps/platform/PlatformSectionView', () => ({
   default: (p: { app: { app: string }; platform: string; section: string }) => <p data-testid="section">{`${p.app.app} ${p.platform} ${p.section}`}</p>,
 }));
+vi.mock('../../src/pages/mobile-apps/installs', () => ({
+  default: (p: { app: { app: string } }) => <p data-testid="section">{`${p.app.app} installs`}</p>,
+}));
 vi.mock('../../src/pages/mobile-apps/settings/SettingsSectionView', () => ({
   default: (p: { app: { app: string }; section: string }) => <p data-testid="section">{`${p.app.app} settings ${p.section}`}</p>,
 }));
@@ -151,6 +154,10 @@ describe('an application’s workspace', () => {
     await waitFor(() => expect(where()).toBe('/mobile-apps/duncit/ios/builds'));
     fireEvent.click(screen.getByTestId('mobile-app-section-releases'));
     await waitFor(() => expect(where()).toBe('/mobile-apps/duncit/ios/releases'));
+    fireEvent.click(screen.getByTestId('mobile-app-tab-installs'));
+    await waitFor(() => expect(where()).toBe('/mobile-apps/duncit/installs'));
+    expect(screen.getByTestId('section')).toHaveTextContent('DUNCIT installs');
+    expect(screen.queryByTestId('mobile-app-section-builds')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('mobile-app-tab-settings'));
     await waitFor(() => expect(where()).toBe('/mobile-apps/duncit/settings/general'));
     fireEvent.click(screen.getByTestId('mobile-app-tab-overview'));
@@ -163,6 +170,7 @@ describe('an application’s workspace', () => {
     ['/mobile-apps/duncit', '/mobile-apps/duncit/overview'],
     ['/mobile-apps/duncit/nowhere', '/mobile-apps/duncit/overview'],
     ['/mobile-apps/duncit/overview/extra', '/mobile-apps/duncit/overview'],
+    ['/mobile-apps/duncit/installs/extra', '/mobile-apps/duncit/overview'],
     ['/mobile-apps/duncit/android', '/mobile-apps/duncit/android/builds'],
     ['/mobile-apps/duncit/ios/testing', '/mobile-apps/duncit/ios/builds'],
     ['/mobile-apps/duncit-crm/settings/nowhere', '/mobile-apps/duncit-crm/settings/general'],
@@ -226,6 +234,8 @@ describe('addresses', () => {
     expect(APP_OF_SLUG['venue-studio']).toBe('VENUE');
     expect(SLUG_OF_APP.VENUE).toBe('venue-studio');
     expect(sectionsOf('overview')).toEqual([]);
+    expect(sectionsOf('installs')).toEqual([]);
+    expect(appPath('venue-studio', 'installs')).toBe('/mobile-apps/venue-studio/installs');
     expect(sectionsOf('android')).toContain('testing');
   });
 

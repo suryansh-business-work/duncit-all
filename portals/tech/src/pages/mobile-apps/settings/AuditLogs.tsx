@@ -21,6 +21,7 @@ const ACTIONS = [
   ['SIGNING_DOWNLOADED', 'techMobile.auditSigningDownloaded'],
   ['SETTINGS_SAVED', 'techMobile.auditSettingsSaved'],
   ['OWNERSHIP_APPLIED', 'techMobile.auditOwnershipApplied'],
+  ['USERS_NOTIFIED', 'techMobile.auditUsersNotified'],
 ] as const;
 
 const ACTION_KEY = new Map<string, string>(ACTIONS);

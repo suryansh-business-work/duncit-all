@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { MCP_CATEGORIES } from '../../catalog/categories';
+import { coverageReport } from '../../catalog/coverage';
 import { accessibleEndpoints, endpointsForCategory, MCP_ENDPOINTS } from '../../catalog/endpoints';
 import { isListedOn, listTools, reachableCategories, refusalFor, type ToolRefusal } from '../../catalog/visibility';
 import { defineTool } from '../define';
@@ -9,7 +10,8 @@ import { connectorUrl, viewerOf } from './shared';
 /**
  * mcp_audit_tools — "audit which tools exist": the whole catalog counted by
  * kind, risk, category and connector, every API field deliberately left out
- * and why, the switches an MCP manager has thrown — and, for scope "mine",
+ * and why, the coverage of the whole API (catalog/coverage.ts), the switches
+ * an MCP manager has thrown — and, for scope "mine",
  * exactly which tools this person can use and why the rest are hidden.
  */
 
@@ -19,6 +21,22 @@ function countBy<T>(items: readonly T[], keyOf: (item: T) => string): Record<str
   const counts: Record<string, number> = {};
   for (const item of items) counts[keyOf(item)] = (counts[keyOf(item)] ?? 0) + 1;
   return counts;
+}
+
+/** The coverage report sized for a chat: the figures, and only the names of what needs a person's attention. */
+function coverageSummary(catalog: McpCatalog) {
+  const report = coverageReport(catalog);
+  return {
+    operations: report.operations,
+    eligible: report.eligible,
+    covered: report.covered,
+    coverage_pct: report.coverage_pct,
+    documented_pct: report.documented_pct,
+    by_class: report.by_class,
+    unlisted: report.unlisted,
+    unclassified: report.unclassified.map((row) => row.field),
+    undocumented: { total: report.undocumented.length, writes: report.undocumented.filter((gap) => gap.risk !== 'READ').length },
+  };
 }
 
 function catalogAudit(catalog: McpCatalog, publicUrl: string) {
@@ -56,6 +74,7 @@ function catalogAudit(catalog: McpCatalog, publicUrl: string) {
         listed_tools: listed.length,
       };
     }),
+    coverage: coverageSummary(catalog),
     not_exposed: {
       total: skipped.length,
       by_reason: [...skippedByReason.entries()]
@@ -69,7 +88,7 @@ export const auditToolsTool = defineTool({
   name: 'mcp_audit_tools',
   title: 'Audit tools',
   description:
-    '[MCP · Read-only] Audits the MCP tool catalog: how many tools exist by kind, risk, category and connector; which API operations are deliberately not exposed and why; what an MCP manager has switched off; and (scope "mine", the default) exactly which tools you can use on each of your connectors and why the others are hidden.',
+    '[MCP · Read-only] Audits the MCP tool catalog: how many tools exist by kind, risk, category and connector; which API operations are deliberately not exposed and why, each filed as security-restricted, human-only, system-only, served by another tool or optional; the coverage of the whole API (eligible operations reachable, tools that say what they do); what an MCP manager has switched off; and (scope "mine", the default) exactly which tools you can use on each of your connectors and why the others are hidden.',
   category: 'mcp',
   listedOn: ['*'],
   schema: z.object({ scope: z.enum(['mine', 'catalog']).default('mine').describe('"mine" adds your own access; "catalog" is the catalog alone.') }).strict(),

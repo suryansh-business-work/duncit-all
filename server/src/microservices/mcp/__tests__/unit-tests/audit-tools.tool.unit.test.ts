@@ -1,4 +1,5 @@
 import { MCP_CATEGORIES } from '../../catalog/categories';
+import { coverageReport } from '../../catalog/coverage';
 import { endpointsForCategory, MCP_ENDPOINTS } from '../../catalog/endpoints';
 import { ToolInputError } from '../../execute/validate';
 import { auditToolsTool } from '../../tools/meta/audit.tool';
@@ -14,6 +15,7 @@ interface CatalogAudit {
   categories: Array<{ category: string; label: string; tools: number; by_risk: Record<string, number>; served_on: string[] }>;
   connectors: Array<{ key: string; label: string; url: string; categories: readonly string[]; tools: number; curated_tools: number; listed_tools: number }>;
   not_exposed: { total: number; by_reason: Array<{ reason: string; count: number; examples: string[] }> };
+  coverage: Record<string, unknown>;
 }
 interface Report {
   catalog: CatalogAudit;
@@ -133,6 +135,35 @@ describe('mcp_audit_tools — the catalog', () => {
     expect(report.not_exposed.by_reason).toEqual([
       { reason: 'its module is not exposed to MCP', count: 7, examples: ['field0', 'field1', 'field2', 'field3', 'field4'] },
     ]);
+  });
+
+  it('summarises the coverage of the whole API: the figures, and only the names that need a person', async () => {
+    const { catalog: report } = await audit({ scope: 'catalog' });
+    const full = coverageReport(catalog);
+    expect(report.coverage).toEqual({
+      operations: full.operations,
+      eligible: full.eligible,
+      covered: full.covered,
+      coverage_pct: 100,
+      documented_pct: full.documented_pct,
+      by_class: full.by_class,
+      unlisted: [],
+      unclassified: [],
+      undocumented: { total: full.undocumented.length, writes: full.undocumented.filter((gap) => gap.risk !== 'READ').length },
+    });
+    // pod, podCount, joinFreePod and sendPodReminder say nothing beyond their names; two of them write.
+    expect(report.coverage.undocumented).toEqual({ total: expect.any(Number), writes: expect.any(Number) });
+    expect(full.undocumented.filter((gap) => gap.risk !== 'READ').map((gap) => gap.field)).toEqual(expect.arrayContaining(['joinFreePod', 'sendPodReminder']));
+  });
+
+  it('names an operation kept out for a reason nobody has classified, so the person sees what CI will fail on', async () => {
+    const unfiled: McpCatalog = {
+      ...catalog,
+      skipped: [...catalog.skipped, { field: 'brandNewExport', kind: 'QUERY' as const, module: 'podTypeDefs', reason: 'a reason nobody has filed yet' }],
+    };
+    const { catalog: report } = await audit({ scope: 'catalog' }, { catalog: unfiled });
+    expect(report.coverage.unclassified).toEqual(['brandNewExport']);
+    expect(report.coverage.operations).toBe(coverageReport(catalog).operations + 1);
   });
 
   it('shows the switches an MCP manager has thrown', async () => {

@@ -190,6 +190,48 @@ jobs:
           node scripts/audit-crm-parity.mjs
 
   # ---------------------------------------------------------------------------
+  # MCP coverage: every API operation must be an MCP tool or stay out with a
+  # classified reason (SECURITY_RESTRICTED, HUMAN_ONLY, SYSTEM_ONLY,
+  # SERVED_BY_OTHER_TOOL, OPTIONAL), every tool must be on a connector, no new
+  # tool may ship without saying what it does, writes that reach a person or
+  # move value must ask first, and every GraphQL operation a portal, mWeb, the
+  # native apps or the CRM app sends must be reachable from its console's
+  # connector. A change anywhere (server, portals, apps) can break one of these,
+  # so the job has no path filter. These suites otherwise ran only in the
+  # advisory coverage job.
+  # Fix: classify the reason in server/src/microservices/mcp/catalog/coverage-classes.ts,
+  # describe the tool (catalog/field-docs.ts or the SDL), or, when a tool you
+  # described leaves the baseline, rerun the gate with UPDATE_MCP_COVERAGE_BASELINE=1.
+  # ---------------------------------------------------------------------------
+  mcp-coverage:
+    name: MCP coverage gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4.4.0
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Coverage, classification, confirmation and console parity
+        working-directory: server
+        run: >-
+          node --experimental-vm-modules node_modules/jest/bin/jest.js --selectProjects unit
+          --testPathPatterns "microservices/mcp/__tests__/unit-tests/(coverage|coverage-gate|portal-parity|catalog-contract|instructions-contract|risk|denylist|categories|visibility|field-docs)\.unit\.test\.ts$"
+
+  # ---------------------------------------------------------------------------
   # The shared packages hold the code every surface depends on, and until now no
   # CI job ran their suites at all — apps-ci, portals-ci and websites-ci are each
   # scoped to their own matrix, and sonar.yml's recursive run fires on `main`

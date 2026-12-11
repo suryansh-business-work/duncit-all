@@ -47,6 +47,71 @@ export const mcpTypeDefs = /* GraphQL */ `
     tools: [McpToolInfo!]!
   }
 
+  "How many operations of one API module are tools, say what they do, or stay out."
+  type McpCoverageModule {
+    module: String!
+    "Its MCP category; null when the whole module is kept out."
+    category: String
+    category_label: String
+    operations: Int!
+    tools: Int!
+    documented: Int!
+    exempt: Int!
+  }
+
+  "An API operation that is not an MCP tool, and why."
+  type McpCoverageExemption {
+    field: String!
+    "QUERY or MUTATION."
+    kind: String!
+    module: String!
+    reason: String!
+    "SECURITY_RESTRICTED, HUMAN_ONLY, SYSTEM_ONLY, SERVED_BY_OTHER_TOOL or OPTIONAL; null when nobody has classified the reason yet."
+    exposure: String
+  }
+
+  "A tool whose description is only its field's name: an AI client cannot tell what it does."
+  type McpCoverageGap {
+    name: String!
+    field: String!
+    kind: String!
+    module: String!
+    category: String!
+    category_label: String!
+    risk: String!
+  }
+
+  type McpCoverageClassCount {
+    exposure: String!
+    operations: Int!
+  }
+
+  "MCP coverage of the API: what an AI client can reach, what it is told, and why the rest stays out."
+  type McpCoverage {
+    "Every Query and Mutation the API serves (Duncit Lite's included)."
+    operations: Int!
+    "Operations that are MCP tools — the eligible ones."
+    tools: Int!
+    "Hand-written tools beside them (meta, OpenWA, Lite, CRM…)."
+    curated_tools: Int!
+    eligible: Int!
+    "Eligible operations at least one connector lists."
+    covered: Int!
+    coverage_pct: Float!
+    "Tools that say more than their field's name."
+    documented: Int!
+    documented_pct: Float!
+    needing_confirmation: Int!
+    "Tool names no connector lists."
+    unlisted: [String!]!
+    by_class: [McpCoverageClassCount!]!
+    modules: [McpCoverageModule!]!
+    exemptions: [McpCoverageExemption!]!
+    undocumented: [McpCoverageGap!]!
+    "Exemptions whose reason has no class yet; CI fails while this is not empty."
+    unclassified: [McpCoverageExemption!]!
+  }
+
   "One bucket of the usage dashboard — a tool, a category, an app, a connector, a day or a person."
   type McpUsageBucket {
     key: String!
@@ -208,6 +273,8 @@ export const mcpTypeDefs = /* GraphQL */ `
     mcpConnectors: [McpConnector!]!
     "The tool catalog, optionally for one connector or category, or matching a word."
     mcpCatalog(endpoint: String, category: String, search: String): McpCatalog!
+    "MCP coverage: every API operation, whether it is a tool, whether it says what it does, and why the rest stay out."
+    mcpCoverage: McpCoverage!
     "The usage dashboard. Everyone sees their own; MCP managers see everyone (or one person)."
     mcpUsageSummary(from: String, to: String, user_id: ID): McpUsageSummary!
     "Activity — every tool call, newest first (own calls, or everyone's for MCP managers)."

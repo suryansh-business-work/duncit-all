@@ -6,6 +6,7 @@ import { mcpConnectionService } from '../auth/connections.service';
 import { mcpConsentService } from '../auth/consent.service';
 import { getCatalog } from '../catalog/catalog';
 import { catalogFor, connectorLabel, connectorsFor, type CatalogFilter } from '../catalog/console.service';
+import { coverageReport } from '../catalog/coverage';
 import { requireMcpManager, requireMcpUser } from '../mcp.access';
 import { mcpSettingsService } from '../settings/settings.service';
 import type { McpSettingsInput } from '../settings/settings.types';
@@ -45,6 +46,10 @@ export const mcpResolvers = {
     },
     mcpCatalog: async (_p: unknown, args: CatalogFilter, ctx: GraphQLContext) =>
       catalogFor(getCatalog(), requireMcpUser(ctx), await mcpSettingsService.get(), args),
+    mcpCoverage: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireMcpUser(ctx);
+      return coverageReport(getCatalog());
+    },
     mcpUsageSummary: (_p: unknown, args: UsageArgs, ctx: GraphQLContext) =>
       mcpUsageService.summary(requireMcpUser(ctx), args),
     mcpToolCallsTable: (_p: unknown, args: TableArgs, ctx: GraphQLContext) =>

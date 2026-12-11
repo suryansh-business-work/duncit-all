@@ -18,6 +18,9 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['openwaRead', 'served by one openwa_* tool per READ capability, each with its own schema'],
   ['openwaWrite', 'served by one openwa_* tool per WRITE or DESTRUCTIVE capability, each with its own schema and confirmation'],
   ['openwaCoverage', 'served by openwa_capabilities, openwa_coverage, openwa_gaps and openwa_unsupported, a page at a time'],
+  // The MCP console's Coverage page. Agents read the same report with mcp_audit_tools, whose
+  // answer is sized for a chat (this one lists every module, exemption and undescribed tool).
+  ['mcpCoverage', 'served by mcp_audit_tools, which reports the same coverage'],
   ['giftCardOrderLabelFile', 'returns a shipping label PDF as base64 — a console download'],
   // Campaigns. The apps report what a member saw and tapped, and an agent calling
   // it would make the figures up; a campaign's people are read a page at a time.

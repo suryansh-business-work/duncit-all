@@ -764,6 +764,41 @@ carry a person's IP address, GPS coordinates or sign-in token (or decide an
 alternative verification) — only the masked login-verification tables are tools. Result selections never include a field whose
 name is a credential. `mcp_audit_tools` lists every skipped field with its reason.
 
+## Coverage (`catalog/coverage.ts`, MCP console → Coverage)
+
+Every Query and Mutation field is either a tool or stays out with a reason, and
+every reason belongs to one class (`catalog/coverage-classes.ts`):
+
+| Class | What it covers |
+|---|---|
+| `SECURITY_RESTRICTED` | Credentials, one-time codes, tokens, signing keys, paying (each payment sheet), full bank or identity numbers, signed links to private files, and whole modules kept out (sign-in, env vars, API keys, table tokens, captcha, Truecaller, the simulator vault) |
+| `HUMAN_ONLY` | What only the person may do or decide: signing in, up or out, two-factor setup, consent, approvals, who may do what, the emergency stop, voice chat |
+| `SYSTEM_ONLY` | Reported by CI, an app, a website or a device as it happens (build rows, watch and view beacons, call reports), and schema placeholders |
+| `SERVED_BY_OTHER_TOOL` | An operation a curated tool already answers, e.g. `mcpCoverage` by `mcp_audit_tools` |
+| `OPTIONAL` | A whole file as base64, a download a person saves; could become a tool later |
+
+`coverageReport(catalog)` turns the catalog into the numbers the console's
+Coverage page shows (`mcpCoverage` query) and `mcp_audit_tools` returns under
+`coverage`: eligible operations, how many are on at least one connector,
+how many tools say more than their field's name, every module's counts,
+every exemption with its class, and the undescribed tools.
+
+**CI gate** (Shared Gates → *MCP coverage gate*, no path filter, so a portal or
+app change counts too). It runs `coverage-gate.unit.test.ts` with the
+catalog, parity, risk and denylist suites, and fails when:
+
+- an operation stays out for a reason no class lists → add the reason to `coverage-classes.ts`;
+- a tool is on no connector → file its module in `categories.ts` or lend it in `connector-shared.ts`;
+- a new tool has no description → describe it in `field-docs.ts` (or `docs/*.docs.ts`) or in the SDL;
+- a tool you described is still in `__tests__/mcp-undocumented-baseline.json` → rerun
+  `UPDATE_MCP_COVERAGE_BASELINE=1 jest coverage-gate` and commit the smaller baseline;
+- a portal, mWeb, the native app or the CRM app sends an operation its connector cannot reach
+  (`portal-parity.unit.test.ts`; every `portals/*` and `app/*` with a `package.json` is read or listed in
+  `UNREAD_FRONTENDS` with its reason).
+
+The baseline only shrinks: it lists the tools that were undescribed when the gate
+arrived, so the backlog is visible on the Coverage page's *Undescribed tools* tab.
+
 ## Testing
 
 - Unit and integration suites under `__tests__/` (CI — Sonar "Coverage — server").

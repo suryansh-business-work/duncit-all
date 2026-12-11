@@ -110,6 +110,7 @@ describe('who may call what', () => {
   const operations: Record<string, { query: string; variables?: Record<string, unknown> }> = {
     mcpConnectors: { query: 'query { mcpConnectors { key } }' },
     mcpCatalog: { query: 'query { mcpCatalog(search: "no tool is called this") { total } }' },
+    mcpCoverage: { query: 'query { mcpCoverage { coverage_pct } }' },
     mcpUsageSummary: { query: 'query { mcpUsageSummary { scope } }' },
     mcpToolCallsTable: { query: 'query { mcpToolCallsTable { total } }' },
     mcpToolCall: { query: 'query ($id: ID!) { mcpToolCall(id: $id) { id } }', variables: { id: unknownId } },
@@ -142,6 +143,7 @@ describe('who may call what', () => {
     // operation               anonymous          finance only   MCP user      MCP manager
     ['mcpConnectors', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
     ['mcpCatalog', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
+    ['mcpCoverage', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
     ['mcpUsageSummary', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
     ['mcpToolCallsTable', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
     ['mcpToolCall', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
@@ -180,6 +182,37 @@ describe('who may call what', () => {
     for (const operation of ['mcpConnectors', 'mcpSettings', 'updateMcpSettings', 'mcpUsageSummary']) {
       expect(await outcomeOf(admin, operation)).toBe('OK');
     }
+  });
+});
+
+describe('mcpCoverage', () => {
+  type Coverage = {
+    operations: number;
+    tools: number;
+    eligible: number;
+    covered: number;
+    coverage_pct: number;
+    unlisted: string[];
+    unclassified: unknown[];
+    exemptions: Array<{ field: string; module: string; exposure: string | null }>;
+    by_class: Array<{ exposure: string; operations: number }>;
+  };
+  const COVERAGE =
+    'query { mcpCoverage { operations tools eligible covered coverage_pct unlisted unclassified { field } exemptions { field module exposure } by_class { exposure operations } } }';
+
+  it('reports the whole API to any MCP user: every eligible operation on a connector, every other one classified', async () => {
+    const { mcpCoverage } = await read<{ mcpCoverage: Coverage }>(person(['MCP_USER']), COVERAGE);
+
+    expect(mcpCoverage.coverage_pct).toBe(100);
+    expect(mcpCoverage.covered).toBe(mcpCoverage.eligible);
+    expect(mcpCoverage.unlisted).toEqual([]);
+    expect(mcpCoverage.unclassified).toEqual([]);
+    expect(mcpCoverage.operations).toBe(mcpCoverage.tools + mcpCoverage.exemptions.length);
+    // Sign-in is kept out whole, as security restricted: an AI never signs anyone in.
+    const signIn = mcpCoverage.exemptions.filter((row) => row.module === 'authTypeDefs');
+    expect(signIn.length).toBeGreaterThan(0);
+    expect(new Set(signIn.map((row) => row.exposure))).toEqual(new Set(['SECURITY_RESTRICTED']));
+    expect(mcpCoverage.by_class.reduce((sum, row) => sum + row.operations, 0)).toBe(mcpCoverage.exemptions.length);
   });
 });
 

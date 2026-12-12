@@ -13,6 +13,7 @@ import { isCustomCode } from './shortLink.codes';
 export const RESERVED_LINK_PATHS: ReadonlySet<string> = new Set([
   '404',
   'about',
+  'apps',
   'blog',
   'campaign',
   'careers',

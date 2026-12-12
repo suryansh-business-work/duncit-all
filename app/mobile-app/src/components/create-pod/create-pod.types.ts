@@ -282,4 +282,6 @@ export interface ClubAdminStepperMode {
   busyLabel: string;
   /** The secondary action on the last step. */
   draftLabel: string;
+  /** Editing an existing pod: mark every field its host cannot change themselves. */
+  lockNotes?: boolean;
 }

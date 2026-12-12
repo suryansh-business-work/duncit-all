@@ -12,6 +12,7 @@ import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
 import { DuncitButton } from '@duncit/buttons';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import DateTimeField from '../components/DateTimeField';
+import HostLockedNote from '../components/HostLockedNote';
 import { usePodFormData } from '../context';
 import type { PodFormValues } from '../types';
 import { useTranslation } from '../i18n/useTranslation';
@@ -66,6 +67,7 @@ export default function MeetingSection() {
           )}
         </Stack>
       </Stack>
+      <HostLockedNote kind="schedule" />
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
         {meetingPlatforms ? (
           <TextField
@@ -136,6 +138,7 @@ export default function MeetingSection() {
         helperText={errors.meeting_notes?.message || 'Password, agenda, joining instructions, or moderator notes.'}
         {...register('meeting_notes')}
       />
+      <HostLockedNote />
     </Stack>
   );
 }

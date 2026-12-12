@@ -233,6 +233,8 @@ describe('AdminPodEditorPage / new pod', () => {
       showIsActive: true,
       // Pod staff price the venue quote with the picked lead host's pricing switches.
       quoteWithLeadHost: true,
+      // Fields a host cannot change on a live pod carry a warning for Pods staff.
+      showHostLockedNotes: true,
     });
     expect(screen.getByTestId('editing')).toHaveTextContent('false');
     expect(screen.getByTestId('eyebrow')).toHaveTextContent('Admin · Pods');

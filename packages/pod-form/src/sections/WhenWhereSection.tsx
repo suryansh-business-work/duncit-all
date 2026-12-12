@@ -3,6 +3,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import DateTimeField from '../components/DateTimeField';
 import GoogleMapPreview from '../components/GoogleMapPreview';
 import FreePodVenueNote from '../slots/FreePodVenueNote';
+import HostLockedNote from '../components/HostLockedNote';
 import OfferTermsField from '../slots/OfferTermsField';
 import VenueOfferField from '../slots/VenueOfferField';
 import { usePodFormData } from '../context';
@@ -75,6 +76,7 @@ export default function WhenWhereSection() {
           </MenuItem>
         ))}
       </TextField>
+      <HostLockedNote kind="schedule" />
 
       {config.showVenueSlot ? (
         <>
@@ -84,6 +86,7 @@ export default function WhenWhereSection() {
             </Typography>
           )}
           <VenueOfferField venueId={venueId} start={slotId ? null : startDateTime} end={slotId ? null : endDateTime} onWindow={handleWindow} />
+          <HostLockedNote kind="schedule" />
           {errors.venue_slot_id && <Alert severity="error">{String(errors.venue_slot_id.message)}</Alert>}
           {venueId && !slotId && <OfferTermsField venueId={venueId} />}
           <FreePodVenueNote />
@@ -110,6 +113,7 @@ export default function WhenWhereSection() {
             <DateTimeField control={control} name="pod_date_time" label={t('podForm.common.startDateAndTime')} minDateTime={now} required />
             <DateTimeField control={control} name="pod_end_date_time" label={t('podForm.common.endDateAndTime')} minDateTime={endMin} />
           </Stack>
+          <HostLockedNote kind="schedule" />
         </>
       )}
     </Stack>

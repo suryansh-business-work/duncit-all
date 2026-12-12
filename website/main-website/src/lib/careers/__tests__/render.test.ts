@@ -26,7 +26,7 @@ const org: JobOrganization = {
 
 describe('careers copy', () => {
   it('has shipped wording for every line, so no key is printed to a visitor', () => {
-    const lines = Object.values(copy).flatMap((value) => (typeof value === 'string' ? [value] : Object.values(value)));
+    const lines = Object.values(copy).flatMap((value) => (typeof value === 'string' ? [value] : Object.values(value as Record<string, string>)));
     expect(lines.filter((line) => line.startsWith('website.'))).toEqual([]);
   });
 });

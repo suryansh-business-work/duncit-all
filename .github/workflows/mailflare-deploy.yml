@@ -1,0 +1,82 @@
+name: Mailflare Deploy
+
+# Builds and runs Duncit's self-hosted Mailflare (mail.duncit.com) from the upstream
+# GitHub repo, on the production VPS, via infra/mailflare/scripts/deploy.sh.
+# - Run workflow (manual): pick a release tag, "latest" or "current".
+# - Push to main that touches infra/mailflare/**: syncs the files and keeps the live version.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Mailflare version: a tag such as v0.6.0, "latest" (newest release) or "current" (keep the live one)'
+        required: true
+        default: current
+  push:
+    branches: [main]
+    paths:
+      - infra/mailflare/**
+      - .github/workflows/mailflare-deploy.yml
+
+concurrency:
+  group: mailflare-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      REF: ${{ inputs.ref || 'current' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: infra/mailflare
+
+      - name: Check the version input
+        run: |
+          if ! printf '%s' "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$'; then
+            echo "::error::ref may only contain letters, digits and . _ / -"; exit 1
+          fi
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          PORT="${{ secrets.SSH_PORT }}"
+          PORT="${PORT:-22}"
+          echo "SSH_PORT=$PORT" >> "$GITHUB_ENV"
+          for i in 1 2 3; do
+            ssh-keyscan -p "$PORT" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null && break
+            sleep 5
+          done
+          printf 'Host *\n  StrictHostKeyChecking accept-new\n  ServerAliveInterval 30\n' >> ~/.ssh/config
+          chmod 600 ~/.ssh/config
+
+      - name: Sync deploy files
+        env:
+          TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        run: |
+          cd infra/mailflare
+          ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 "$TARGET" 'mkdir -p /opt/mailflare/scripts'
+          scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 docker-compose.yml mailflare.env.example "$TARGET:/opt/mailflare/"
+          scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 scripts/deploy.sh "$TARGET:/opt/mailflare/scripts/deploy.sh"
+          ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 "$TARGET" 'chmod 700 /opt/mailflare/scripts/deploy.sh'
+
+      - name: Build and deploy
+        env:
+          TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        run: ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 "$TARGET" "/opt/mailflare/scripts/deploy.sh '$REF'"
+
+      - name: Check https://mail.duncit.com
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://mail.duncit.com/login || true)
+            echo "attempt $i: HTTP $code"
+            case "$code" in 2*|3*) exit 0 ;; esac
+            sleep 10
+          done
+          echo "::error::mail.duncit.com did not answer"; exit 1

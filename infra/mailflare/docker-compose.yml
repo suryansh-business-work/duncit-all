@@ -1,0 +1,42 @@
+# Duncit's self-hosted Mailflare, built from the upstream GitHub repo
+# (https://github.com/hieunc229/mailflare) checked out in ./src.
+# Lives on the server in /opt/mailflare. Deploy and update with scripts/deploy.sh,
+# which checks out a release tag, builds this image and writes MAILFLARE_REF to .env.
+name: mailflare
+
+services:
+  mailflare:
+    build:
+      context: ./src
+    image: duncit-mailflare:${MAILFLARE_REF:?run scripts/deploy.sh}
+    container_name: duncit-mailflare
+    restart: unless-stopped
+    env_file: mailflare.env
+    # Web app, JMAP and /mcp: reachable only from this host (nginx proxies mail.duncit.com here).
+    # Inbound SMTP (25) is NOT published yet: that needs the DNS + firewall phase.
+    ports:
+      - "127.0.0.1:2061:3000"
+    volumes:
+      - ./data:/data
+    networks:
+      - mailflare
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    sysctls:
+      # Lets the non-root process bind port 25 inside the container without any capability.
+      net.ipv4.ip_unprivileged_port_start: 0
+    mem_limit: 1536m
+    cpus: 2
+    pids_limit: 512
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+
+networks:
+  mailflare:
+    name: mailflare

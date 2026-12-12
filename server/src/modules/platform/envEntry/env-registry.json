@@ -4317,7 +4317,8 @@
         "type": "hostname"
       },
       "usedIn": [
-        ".github/workflows/deploy.yml"
+        ".github/workflows/deploy.yml",
+        ".github/workflows/mailflare-deploy.yml"
       ]
     },
     "SSH_PORT": {
@@ -4328,7 +4329,8 @@
         "type": "number"
       },
       "usedIn": [
-        ".github/workflows/deploy.yml"
+        ".github/workflows/deploy.yml",
+        ".github/workflows/mailflare-deploy.yml"
       ]
     },
     "SSH_USER": {
@@ -4339,7 +4341,8 @@
         "type": "text"
       },
       "usedIn": [
-        ".github/workflows/deploy.yml"
+        ".github/workflows/deploy.yml",
+        ".github/workflows/mailflare-deploy.yml"
       ]
     },
     "SSH_PRIVATE_KEY": {
@@ -4350,7 +4353,8 @@
         "type": "pem"
       },
       "usedIn": [
-        ".github/workflows/deploy.yml"
+        ".github/workflows/deploy.yml",
+        ".github/workflows/mailflare-deploy.yml"
       ]
     },
     "DUNCIT_RELEASE_TOKEN": {

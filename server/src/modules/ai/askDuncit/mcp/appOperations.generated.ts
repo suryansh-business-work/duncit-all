@@ -621,6 +621,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:socialSignupStatus',
   'QUERY:stories',
   'QUERY:storyViewers',
+  'QUERY:studioApps',
   'QUERY:suggestedTicketPrices',
   'QUERY:supportChatMessages',
   'QUERY:supportChatTranscript',

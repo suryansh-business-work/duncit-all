@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Route, useLocation } from 'react-router';
 import { renderWithProviders } from '../testkit';
 import { mutation, ops, resetOps } from '../mocks/ops';
-import { configItem, crmApp, distribution, memberApp, mobilePlatform, venueApp } from '../mocks/mobile-apps.mock';
+import { configItem, crmApp, distribution, memberApp, mobilePlatform, studioApp, venueApp } from '../mocks/mobile-apps.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
@@ -338,6 +338,25 @@ describe('General', () => {
     expect(screen.queryByTestId('ownership-card')).not.toBeInTheDocument();
   });
 
+  it.each([
+    ['HOST', 'host-studio', 'Host Studio by Duncit'],
+    ['CLUB', 'club-studio', 'Club Admin Studio by Duncit'],
+    ['BRAND', 'brand-studio', 'Brand Studio by Duncit'],
+    ['GIG', 'gig-jobs', 'Gig Jobs by Duncit'],
+  ])('reads %s’s own settings and environment, public like Venue Studio', (app, slug, name) => {
+    ops.q.AppBuildSettings = { data: { appBuildSettings: settings } };
+    ops.q.MobileAppConfig = { data: { mobileAppConfig: [] } };
+    const { unmount } = mount('general', studioApp(app, slug, name));
+    const identity = screen.getByTestId('app-identity');
+    expect(identity).toHaveTextContent(name);
+    expect(identity).toHaveTextContent('Public application');
+    expect(ops.queryVars.AppBuildSettings).toEqual({ app });
+    expect(screen.queryByTestId('website-screens')).not.toBeInTheDocument();
+    unmount();
+    mount('environment', studioApp(app, slug, name));
+    expect(ops.queryVars.MobileAppConfig).toEqual({ app });
+  });
+
   it('says why the settings could not be read', () => {
     ops.q.AppBuildSettings = { error: new Error('settings offline') };
     mount('general');
@@ -407,11 +426,13 @@ describe('Notifications and Audit Logs', () => {
     ops.tableRows = [
       { id: 'a1', app: 'CRM', platform: 'IOS', action: 'DISTRIBUTION_CONFIRMED', summary: 'LC0123abcd', actor: 'ops@example.test', created_at: '2026-01-02T10:00:00.000Z' },
       { id: 'a2', app: 'CRM', platform: null, action: 'SOMETHING_NEW', summary: '', actor: '', created_at: '2026-01-01T10:00:00.000Z' },
+      { id: 'a3', app: 'CRM', platform: 'ANDROID', action: 'LISTING_PUBLISHED', summary: 'listing sent to Google Play', actor: 'ops@example.test', created_at: '2026-01-03T10:00:00.000Z' },
     ];
     mount('audit');
     expect(await screen.findByText('Distribution confirmed')).toBeInTheDocument();
     expect(screen.getByText('LC0123abcd')).toBeInTheDocument();
-    expect(screen.getByText('ops@example.test')).toBeInTheDocument();
+    expect(screen.getByText('Store listing sent to the store')).toBeInTheDocument();
+    expect(screen.getAllByText('ops@example.test')).toHaveLength(2);
     expect(screen.getByText('SOMETHING_NEW')).toBeInTheDocument();
     expect(screen.getAllByText('—').length).toBeGreaterThanOrEqual(3);
   });

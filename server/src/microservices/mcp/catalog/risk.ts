@@ -80,6 +80,8 @@ const CONFIRM_WORDS = new Set([
 const CONFIRM_FIELDS = new Set([
   // Pushes a notice to every phone on an older version of an app: real people, at once.
   'notifyOutdatedAppUsers',
+  // Rewrites an app's public page on Google Play or the App Store: what everyone browsing the store sees.
+  'publishStoreListing',
   // An order a staff member places for a shopper (it can spend coins), a repeat order that
   // charges again on its own, and a table's food order: each is money the person agreed to.
   'storePlaceOrder',

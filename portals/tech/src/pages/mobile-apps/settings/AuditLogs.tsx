@@ -13,6 +13,7 @@ const ACTIONS = [
   ['ROLLOUT_CHANGED', 'techMobile.auditRolloutChanged'],
   ['TESTING_CHANGED', 'techMobile.auditTestingChanged'],
   ['LISTING_SAVED', 'techMobile.auditListingSaved'],
+  ['LISTING_PUBLISHED', 'techMobile.auditListingPublished'],
   ['DISTRIBUTION_SAVED', 'techMobile.auditDistributionSaved'],
   ['DISTRIBUTION_CONFIRMED', 'techMobile.auditDistributionConfirmed'],
   ['VISIBILITY_CHECKED', 'techMobile.auditVisibilityChecked'],

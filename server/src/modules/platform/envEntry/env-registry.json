@@ -2173,6 +2173,7 @@
         {
           "name": "package_name",
           "label": "Package Name",
+          "tab": "Duncit",
           "hint": "The app id on Google Play, e.g. com.duncit.mobile",
           "envKey": "GOOGLE_PLAY_PACKAGE_NAME",
           "description": "App id on Google Play that releases and reports target.",
@@ -2187,6 +2188,7 @@
         {
           "name": "crm_package_name",
           "label": "Duncit CRM Package Name",
+          "tab": "Duncit CRM",
           "hint": "The Duncit CRM app id on Google Play (app/crm-app/app.json → android.package), e.g. com.duncit.crm. Must differ from the Package Name above",
           "envKey": "GOOGLE_PLAY_CRM_PACKAGE_NAME",
           "description": "App id of the internal Duncit CRM app on Google Play. CRM builds release under it as a private app, never under the member app.",
@@ -2200,6 +2202,7 @@
         {
           "name": "crm_service_account_json",
           "label": "Duncit CRM Service Account Key (JSON, optional)",
+          "tab": "Duncit CRM",
           "hint": "Leave blank to release Duncit CRM with the key above. Fill it when the CRM app is in another Play Console account or needs a key of its own",
           "secret": true,
           "envKey": "GOOGLE_PLAY_CRM_SERVICE_ACCOUNT_JSON",
@@ -2214,6 +2217,7 @@
         {
           "name": "venue_package_name",
           "label": "Venue Studio Package Name",
+          "tab": "Venue Studio",
           "hint": "The Venue Studio app id on Google Play (app/studio-app built with STUDIO_APP=venue), e.g. com.duncit.venuestudio. Must differ from the other package names above",
           "envKey": "GOOGLE_PLAY_VENUE_PACKAGE_NAME",
           "description": "App id of the public Venue Studio app for venue owners on Google Play. Venue Studio builds release under it, never under the member or CRM app.",
@@ -2227,6 +2231,7 @@
         {
           "name": "venue_service_account_json",
           "label": "Venue Studio Service Account Key (JSON, optional)",
+          "tab": "Venue Studio",
           "hint": "Leave blank to release Venue Studio with the key above. Fill it when Venue Studio is in another Play Console account or needs a key of its own",
           "secret": true,
           "envKey": "GOOGLE_PLAY_VENUE_SERVICE_ACCOUNT_JSON",
@@ -2241,6 +2246,7 @@
         {
           "name": "host_package_name",
           "label": "Host Studio Package Name",
+          "tab": "Host Studio",
           "hint": "The Host Studio app id on Google Play (app/studio-app built with STUDIO_APP=host), e.g. com.duncit.hoststudio. Must differ from the other package names above",
           "envKey": "GOOGLE_PLAY_HOST_PACKAGE_NAME",
           "description": "App id of the public Host Studio app for hosts on Google Play. Host Studio builds release under it, never under another app's, and the public studioApps list links its Play page only while it is set and live.",
@@ -2254,6 +2260,7 @@
         {
           "name": "host_service_account_json",
           "label": "Host Studio Service Account Key (JSON, optional)",
+          "tab": "Host Studio",
           "hint": "Leave blank to release Host Studio with the member app's key above. Fill it when Host Studio is in another Play Console account or needs a key of its own",
           "secret": true,
           "envKey": "GOOGLE_PLAY_HOST_SERVICE_ACCOUNT_JSON",
@@ -2268,6 +2275,7 @@
         {
           "name": "club_package_name",
           "label": "Club Admin Studio Package Name",
+          "tab": "Club Admin Studio",
           "hint": "The Club Admin Studio app id on Google Play (app/studio-app built with STUDIO_APP=club), e.g. com.duncit.clubstudio. Must differ from the other package names above",
           "envKey": "GOOGLE_PLAY_CLUB_PACKAGE_NAME",
           "description": "App id of the public Club Admin Studio app for club admins on Google Play. Club Admin Studio builds release under it, never under another app's, and the public studioApps list links its Play page only while it is set and live.",
@@ -2281,6 +2289,7 @@
         {
           "name": "club_service_account_json",
           "label": "Club Admin Studio Service Account Key (JSON, optional)",
+          "tab": "Club Admin Studio",
           "hint": "Leave blank to release Club Admin Studio with the member app's key above. Fill it when Club Admin Studio is in another Play Console account or needs a key of its own",
           "secret": true,
           "envKey": "GOOGLE_PLAY_CLUB_SERVICE_ACCOUNT_JSON",
@@ -2295,6 +2304,7 @@
         {
           "name": "brand_package_name",
           "label": "Brand Studio Package Name",
+          "tab": "Brand Studio",
           "hint": "The Brand Studio app id on Google Play (app/studio-app built with STUDIO_APP=brand), e.g. com.duncit.brandstudio. Must differ from the other package names above",
           "envKey": "GOOGLE_PLAY_BRAND_PACKAGE_NAME",
           "description": "App id of the public Brand Studio app for partner brand managers on Google Play. Brand Studio builds release under it, never under another app's, and the public studioApps list links its Play page only while it is set and live.",
@@ -2308,6 +2318,7 @@
         {
           "name": "brand_service_account_json",
           "label": "Brand Studio Service Account Key (JSON, optional)",
+          "tab": "Brand Studio",
           "hint": "Leave blank to release Brand Studio with the member app's key above. Fill it when Brand Studio is in another Play Console account or needs a key of its own",
           "secret": true,
           "envKey": "GOOGLE_PLAY_BRAND_SERVICE_ACCOUNT_JSON",
@@ -2322,6 +2333,7 @@
         {
           "name": "gig_package_name",
           "label": "Gig Jobs Package Name",
+          "tab": "Gig Jobs",
           "hint": "The Gig Jobs app id on Google Play (app/studio-app built with STUDIO_APP=gig), e.g. com.duncit.gigjobs. Must differ from the other package names above",
           "envKey": "GOOGLE_PLAY_GIG_PACKAGE_NAME",
           "description": "App id of the public Gig Jobs app for gig workers and posters on Google Play. Gig Jobs builds release under it, never under another app's, and the public studioApps list links its Play page only while it is set and live.",
@@ -2335,6 +2347,7 @@
         {
           "name": "gig_service_account_json",
           "label": "Gig Jobs Service Account Key (JSON, optional)",
+          "tab": "Gig Jobs",
           "hint": "Leave blank to release Gig Jobs with the member app's key above. Fill it when Gig Jobs is in another Play Console account or needs a key of its own",
           "secret": true,
           "envKey": "GOOGLE_PLAY_GIG_SERVICE_ACCOUNT_JSON",
@@ -2362,6 +2375,7 @@
         {
           "name": "app_links_sha256",
           "label": "App Links SHA-256 fingerprints",
+          "tab": "Duncit",
           "hint": "Play Console → Test and release → App integrity → App signing: the SHA-256 of the app signing key AND the upload key, comma separated (AA:BB:…). mWeb redeploy after changing it",
           "envKey": "GOOGLE_PLAY_APP_LINKS_SHA256",
           "description": "SHA-256 fingerprints of the Play app-signing and upload certificates; mWeb's build writes them into /.well-known/assetlinks.json so Android opens mWeb links in the app. Public by nature, served through publicClientConfig.",
@@ -2595,6 +2609,7 @@
         {
           "name": "bundle_id",
           "label": "Bundle ID",
+          "tab": "Duncit",
           "hint": "The iOS app’s bundle identifier (app.json → ios.bundleIdentifier), e.g. com.duncit.mobile. Registered with its capabilities on Generate if Apple has not seen it",
           "envKey": "APP_STORE_CONNECT_BUNDLE_ID",
           "description": "iOS bundle id signing files are generated for.",
@@ -2609,6 +2624,7 @@
         {
           "name": "crm_bundle_id",
           "label": "Duncit CRM Bundle ID",
+          "tab": "Duncit CRM",
           "hint": "The Duncit CRM app’s bundle identifier (app/crm-app/app.json → ios.bundleIdentifier), e.g. com.duncit.crm. Must differ from the Bundle ID above. Registered and given an App Store profile on the first Duncit CRM iOS build",
           "envKey": "APP_STORE_CONNECT_CRM_BUNDLE_ID",
           "description": "iOS bundle id of the internal Duncit CRM app. The crm-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
@@ -2622,6 +2638,7 @@
         {
           "name": "venue_bundle_id",
           "label": "Venue Studio Bundle ID",
+          "tab": "Venue Studio",
           "hint": "The Venue Studio app’s bundle identifier (app/studio-app built with STUDIO_APP=venue), e.g. com.duncit.venuestudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Venue Studio iOS build",
           "envKey": "APP_STORE_CONNECT_VENUE_BUNDLE_ID",
           "description": "iOS bundle id of the public Venue Studio app. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
@@ -2635,6 +2652,7 @@
         {
           "name": "host_bundle_id",
           "label": "Host Studio Bundle ID",
+          "tab": "Host Studio",
           "hint": "The Host Studio app’s bundle identifier (app/studio-app built with STUDIO_APP=host), e.g. com.duncit.hoststudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Host Studio iOS build",
           "envKey": "APP_STORE_CONNECT_HOST_BUNDLE_ID",
           "description": "iOS bundle id of the public Host Studio app for hosts. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
@@ -2648,6 +2666,7 @@
         {
           "name": "club_bundle_id",
           "label": "Club Admin Studio Bundle ID",
+          "tab": "Club Admin Studio",
           "hint": "The Club Admin Studio app’s bundle identifier (app/studio-app built with STUDIO_APP=club), e.g. com.duncit.clubstudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Club Admin Studio iOS build",
           "envKey": "APP_STORE_CONNECT_CLUB_BUNDLE_ID",
           "description": "iOS bundle id of the public Club Admin Studio app for club admins. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
@@ -2661,6 +2680,7 @@
         {
           "name": "brand_bundle_id",
           "label": "Brand Studio Bundle ID",
+          "tab": "Brand Studio",
           "hint": "The Brand Studio app’s bundle identifier (app/studio-app built with STUDIO_APP=brand), e.g. com.duncit.brandstudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Brand Studio iOS build",
           "envKey": "APP_STORE_CONNECT_BRAND_BUNDLE_ID",
           "description": "iOS bundle id of the public Brand Studio app for partner brand managers. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
@@ -2674,6 +2694,7 @@
         {
           "name": "gig_bundle_id",
           "label": "Gig Jobs Bundle ID",
+          "tab": "Gig Jobs",
           "hint": "The Gig Jobs app’s bundle identifier (app/studio-app built with STUDIO_APP=gig), e.g. com.duncit.gigjobs. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Gig Jobs iOS build",
           "envKey": "APP_STORE_CONNECT_GIG_BUNDLE_ID",
           "description": "iOS bundle id of the public Gig Jobs app for gig workers and posters. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
@@ -2687,6 +2708,7 @@
         {
           "name": "crm_demo_server_url",
           "label": "Duncit CRM Demo Server URL (optional)",
+          "tab": "Duncit CRM",
           "hint": "The review server store reviewers sign in to. Leave blank until that server exists; blank hides the demo workspace in the app",
           "envKey": "CRM_DEMO_SERVER_URL",
           "description": "Server behind the Duncit CRM app's demo workspace, which holds sample data only. The app accepts an https Duncit host that is not production or staging; served through publicClientConfig.",

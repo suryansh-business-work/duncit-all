@@ -1353,6 +1353,8 @@ export const TECH_BUNDLE: NestedCatalogue = {
       active: 'Active',
       allCategories: 'All categories',
       apiDocs: 'API documentation',
+      appTabsLabel: 'Settings for each app',
+      appTabError: 'Something on this tab needs fixing',
       envNameRequired: 'Name is required',
       envFieldRequired: '{label} is required',
       envFieldUrl: '{label} must be a full URL, e.g. https://example.com',

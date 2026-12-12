@@ -25,6 +25,7 @@ import {
   type EnvEntryFormValues,
 } from './env-entry.types';
 import ConfigField from './ConfigField';
+import EnvConfigFields from './EnvConfigFields';
 import { isRequiredOnCreate } from './env-validation';
 import { useEnvEntryMessages } from './useEnvEntryMessages';
 import { useTranslation } from '@duncit/app-settings';
@@ -149,7 +150,7 @@ export default function EnvEntryForm({ open, def, initial, busy, testing, onClos
                 color: "text.secondary",
                 pt: 1
               }}>{def.label} config</Typography>
-            {def.fields.map((field) => (
+            <EnvConfigFields fields={def.fields} control={control} renderField={(field) => (
               <Controller
                 key={field.name}
                 control={control}
@@ -171,7 +172,7 @@ export default function EnvEntryForm({ open, def, initial, busy, testing, onClos
                   />
                 )}
               />
-            ))}
+            )} />
           </Stack>
         </DialogContent>
         <DialogActions sx={{ justifyContent: 'space-between' }}>

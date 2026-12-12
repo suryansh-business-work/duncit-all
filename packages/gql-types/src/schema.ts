@@ -18826,6 +18826,8 @@ export type EnvFieldDef = {
   number: Scalars['Boolean']['output'];
   phone: Scalars['Boolean']['output'];
   secret: Scalars['Boolean']['output'];
+  /** The app tab the Tech portal shows it under, e.g. Duncit CRM. Null for a field every app shares, shown above the tabs. */
+  tab?: Maybe<Scalars['String']['output']>;
   /** Repo files that read this field through its env key. */
   usedIn: Array<Scalars['String']['output']>;
   /** How the value is checked when it is saved. */

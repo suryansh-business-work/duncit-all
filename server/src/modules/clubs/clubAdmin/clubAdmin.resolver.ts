@@ -63,6 +63,11 @@ export const clubAdminResolvers = {
       clubAdminService.podAuditLogs(actorOf(ctx), args.pod_doc_id),
     clubAdminPodAttendees: (_p: unknown, args: { pod_doc_id: string }, ctx: GraphQLContext) =>
       clubAdminService.podAttendees(actorOf(ctx), args.pod_doc_id),
+    clubAdminPodViewers: (
+      _p: unknown,
+      args: { pod_doc_id: string; page?: number | null; page_size?: number | null },
+      ctx: GraphQLContext
+    ) => clubAdminService.podViewers(actorOf(ctx), args.pod_doc_id, args.page, args.page_size),
     clubAdminPodPayments: (
       _p: unknown,
       args: { pod_doc_id: string; query?: any },

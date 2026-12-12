@@ -46810,6 +46810,10 @@ export type Pod = {
   meeting_url?: Maybe<Scalars['String']['output']>;
   /** The fewest paid guests (the host's seat never counts) the host runs this venue-booked pod with: fewer by the booking cutoff and it is cancelled with a full refund. Null when the pod has no such check. */
   min_paid_guests?: Maybe<Scalars['Int']['output']>;
+  /** The fewest people (the host's seat counted) this pod needs: the highest of the activity's minimum, the venue's minimum guests and the pod's own minimum paid guests plus the host. 0 = no minimum. */
+  min_people: Scalars['Int']['output'];
+  /** Which rule sets min_people. Null when no rule does. */
+  min_people_source?: Maybe<PodMinPeopleSource>;
   /** The venue booking's agreement (contract) as the caller's side reads it — the pod's hosts the HOST side, the venue's owner the VENUE side, each with only their own payout. Null for everyone else and before both sides agreed. */
   my_venue_agreement?: Maybe<VenueAgreementView>;
   no_of_spots: Scalars['Int']['output'];
@@ -48078,17 +48082,43 @@ export type PodCompanionInput = {
 
 export type PodDashboard = {
   __typename?: 'PodDashboard';
+  attention: PodDashboardAttention;
+  /** Upcoming pods below their minimum people, soonest first. */
+  below_minimum: Array<PodDashboardPod>;
+  /** The activities with the most pods in the window (top 8). */
+  by_category: Array<PodDashboardSlice>;
+  by_mode: Array<PodDashboardSlice>;
+  by_type: Array<PodDashboardSlice>;
   created_trend: Array<PodDashboardDay>;
   /** The window the money, ratings and trend cover. Counts are always live. */
   days: Scalars['Int']['output'];
   money: PodDashboardMoney;
+  /** Pods dated in the window that were opened most. */
+  most_viewed: Array<PodDashboardPod>;
   /** Rated pods that scored below four — what to look at first. */
   needs_attention: Array<PodDashboardPod>;
   ratings: PodDashboardRatings;
+  revenue_trend: Array<PodDashboardAmountDay>;
   seats: PodDashboardSeats;
   top_rated: Array<PodDashboardPod>;
   totals: PodDashboardTotals;
   upcoming: Array<PodDashboardPod>;
+};
+
+/** Money pods took on one day (successful payments). */
+export type PodDashboardAmountDay = {
+  __typename?: 'PodDashboardAmountDay';
+  amount: Scalars['Float']['output'];
+  date: Scalars['String']['output'];
+};
+
+/** Live counts of upcoming pods that need someone to act. */
+export type PodDashboardAttention = {
+  __typename?: 'PodDashboardAttention';
+  /** Flagged by the cancellation-risk sweep. */
+  at_risk: Scalars['Int']['output'];
+  /** Fewer people booked than the pod's minimum (Pod.min_people). */
+  below_minimum: Scalars['Int']['output'];
 };
 
 export type PodDashboardDay = {
@@ -48109,12 +48139,16 @@ export type PodDashboardPod = {
   __typename?: 'PodDashboardPod';
   filled: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
+  /** The fewest people it needs (Pod.min_people). Only the below_minimum list fills it; 0 elsewhere. */
+  min_people: Scalars['Int']['output'];
   pod_id: Scalars['String']['output'];
   rating_average?: Maybe<Scalars['Float']['output']>;
   rating_count: Scalars['Int']['output'];
   spots: Scalars['Int']['output'];
   starts_at?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
+  /** How many times it was opened (pod_hits). */
+  views: Scalars['Int']['output'];
 };
 
 /** What guests scored pods on in the window — reuses the rating aspects. */
@@ -48131,6 +48165,16 @@ export type PodDashboardSeats = {
   occupancy_pct: Scalars['Float']['output'];
   seats_filled: Scalars['Int']['output'];
   spots_total: Scalars['Int']['output'];
+};
+
+/** One slice of the pods dated in the window: by type (PAID / FREE), mode (PHYSICAL / VIRTUAL) or activity (a sub-category id, its name as label). */
+export type PodDashboardSlice = {
+  __typename?: 'PodDashboardSlice';
+  count: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  /** Seats booked across those pods. */
+  seats: Scalars['Int']['output'];
 };
 
 /** How many pods there are and what state they are in, right now. */
@@ -48835,6 +48879,15 @@ export type PodMessageType =
   | 'STICKER'
   | 'SYSTEM'
   | 'TEXT';
+
+/** Which rule sets a pod's minimum people (Pod.min_people). */
+export type PodMinPeopleSource =
+  /** The club's sub-category minimum (min_pax). */
+  | 'ACTIVITY'
+  /** The pod's own minimum paid guests, plus the host's seat. */
+  | 'POD'
+  /** The venue's minimum guests (its own setting, else the platform default). */
+  | 'VENUE';
 
 export type PodMode =
   | 'PHYSICAL'
@@ -49842,6 +49895,39 @@ export type PodViabilityReason =
   | 'NO_EARNINGS'
   /** Ticket money is less than what the venue costs. */
   | 'VENUE_NOT_COVERED';
+
+/** One person who opened a pod, or everyone who opened it without signing in (anonymous). */
+export type PodViewer = {
+  __typename?: 'PodViewer';
+  /** Views made without signing in, all on this one row. */
+  anonymous: Scalars['Boolean']['output'];
+  first_viewed_at: Scalars['String']['output'];
+  last_viewed_at: Scalars['String']['output'];
+  name?: Maybe<Scalars['String']['output']>;
+  photo?: Maybe<Scalars['String']['output']>;
+  /** Null for the anonymous row. */
+  user_id?: Maybe<Scalars['ID']['output']>;
+  username?: Maybe<Scalars['String']['output']>;
+  /** How many times they opened the pod. */
+  views: Scalars['Int']['output'];
+};
+
+/** Who opened a pod (its views / hits), newest first. */
+export type PodViewersPage = {
+  __typename?: 'PodViewersPage';
+  anonymous_views: Scalars['Int']['output'];
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PodViewer>;
+  signed_in_views: Scalars['Int']['output'];
+  total_rows: Scalars['Int']['output'];
+  /** Every view counted (pod_hits). */
+  total_views: Scalars['Int']['output'];
+  /** Views counted before viewers were recorded: nobody is known for them. */
+  untracked_views: Scalars['Int']['output'];
+  /** Distinct signed-in people who opened it. */
+  viewers: Scalars['Int']['output'];
+};
 
 /** One pod somebody has withdrawn against — a row of the Withdrawal Payments list. */
 export type PodWithdrawalGroup = {
@@ -52106,6 +52192,8 @@ export type Query = {
    * filter is applied server-side and cannot be overridden by the caller.
    */
   clubAdminPodPayments: PaymentTablePage;
+  /** Who opened one pod in the caller's clubs — the club-admin twin of podViewers, gated on assertClubAdminForPod. */
+  clubAdminPodViewers: PodViewersPage;
   /**
    * Pods across the signed-in Club Admin's clubs, scoped server-side. Shows
    * EVERY stage — including pods awaiting the venue owner's approval and
@@ -53865,6 +53953,8 @@ export type Query = {
   podSpotLimits: PodSpotLimits;
   /** A pod's venue offer, for its hosts and the venue's owner. Null when the pod has none. */
   podVenueOffer?: Maybe<VenueBookingOffer>;
+  /** Pods console: who opened a pod (page from 1, page_size up to 100). */
+  podViewers: PodViewersPage;
   /**
    * Withdrawal Payments, grouped by pod.
    *
@@ -54140,6 +54230,8 @@ export type Query = {
    * The pod filter is applied server-side and cannot be widened by the caller.
    */
   regionPodPayments: PaymentTablePage;
+  /** Who opened one pod in the caller's region — the region twin of podViewers, gated on the pod belonging to the region. */
+  regionPodViewers: PodViewersPage;
   regressionReport?: Maybe<RegressionReport>;
   /** A report's tests or E2E scenarios, one bucket at a time (filter on bucket). */
   regressionReportItemsTable: RegressionItemTablePage;
@@ -56191,6 +56283,13 @@ export type QueryClubAdminPodHostArgs = {
 export type QueryClubAdminPodPaymentsArgs = {
   pod_doc_id: Scalars['ID']['input'];
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryClubAdminPodViewersArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  pod_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -59866,6 +59965,13 @@ export type QueryPodVenueOfferArgs = {
 };
 
 
+export type QueryPodViewersArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  pod_doc_id: Scalars['ID']['input'];
+};
+
+
 export type QueryPodWithdrawalGroupsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
@@ -60387,6 +60493,13 @@ export type QueryRegionPodHostArgs = {
 export type QueryRegionPodPaymentsArgs = {
   pod_doc_id: Scalars['ID']['input'];
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryRegionPodViewersArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  pod_doc_id: Scalars['ID']['input'];
 };
 
 

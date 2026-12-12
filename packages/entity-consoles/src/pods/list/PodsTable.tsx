@@ -26,7 +26,6 @@ export default function PodsTable({
   clubLocation,
   venueName,
   locName,
-  minPax,
   onEdit,
   onQuickEdit,
   onDelete,
@@ -43,10 +42,10 @@ export default function PodsTable({
   // whole row, not just a chip in one cell.
   const getRowStyle = useCallback(
     (p: PodRow) =>
-      (p.cancellation_risk?.at_risk && !p.is_deleted) || isBelowMinPax(p, minPax(p.club_id))
+      (p.cancellation_risk?.at_risk && !p.is_deleted) || isBelowMinPax(p)
         ? { backgroundColor: alpha(theme.palette.error.main, 0.14) }
         : undefined,
-    [theme, minPax],
+    [theme],
   );
   const columns = useMemo(
     () =>
@@ -56,7 +55,6 @@ export default function PodsTable({
         clubLocation,
         venueName,
         locName,
-        minPax,
         onEdit,
         onQuickEdit,
         onDelete,
@@ -71,7 +69,6 @@ export default function PodsTable({
       clubLocation,
       venueName,
       locName,
-      minPax,
       onEdit,
       onQuickEdit,
       onDelete,

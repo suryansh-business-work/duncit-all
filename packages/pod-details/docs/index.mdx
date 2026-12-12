@@ -192,3 +192,25 @@ It used to be a bare **Mark present** link in the Status cell that fired
 pays the host on, and a forced mark has no scan behind it — so it now sits behind a
 warning that names who is about to be marked, in the same view the host reads. One
 document, one set of preconditions.
+
+## Who viewed a pod
+
+The **Views** row on the overview card is `<PodViewsValue>`: past zero it is a button that opens
+`<PodViewersDialog>`, the people who opened the pod, newest first, 25 to a page. The Pods
+portal's list uses the same value in its Hits column (`compact` drops the "see who" words):
+
+```tsx
+import { PodViewsValue } from '@duncit/pod-details';
+
+<PodViewsValue podDocId={pod.id} podTitle={pod.pod_title} views={pod.pod_hits} />
+<PodViewsValue podDocId={p.id} podTitle={p.pod_title} views={p.pod_hits} compact />   // a table cell
+```
+
+The dialog reads through the page's scope, like every other section: `podViewers` (admin),
+`clubAdminPodViewers` (the caller's own clubs) and `regionPodViewers` (the caller's region),
+each aliased to the admin field, so one selection serves all three. The server keeps one row
+per person in `pod_views`; a view made without signing in has no person and is listed once as
+**Anonymous** with its count. Views counted before the list existed have no row at all: the
+dialog says how many as *untracked* rather than pretending they were anonymous. Names go through
+`podViewerName` from `@duncit/utils` (name, then `@username`, then "Deleted account"), which the
+native Club Admin pod screen uses too.

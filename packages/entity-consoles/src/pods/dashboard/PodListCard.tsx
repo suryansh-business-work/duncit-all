@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { Card, CardContent, Chip, Link, Rating, Stack, Typography } from '@mui/material';
 import type { DashboardPod } from './queries';
@@ -10,6 +11,8 @@ interface Props {
   emptyText: string;
   /** Show stars instead of the start time — the rated lists lead with a score. */
   showRating?: boolean;
+  /** The number this list is about, in place of the seats chip (views, booked of minimum). */
+  badge?: (pod: DashboardPod) => ReactNode;
 }
 
 const when = (iso: string | null) => formatDateTime(iso) || '—';
@@ -25,6 +28,7 @@ export default function PodListCard({
   pods,
   emptyText,
   showRating = false,
+  badge,
 }: Readonly<Props>) {
   return (
     <Card variant="outlined" sx={{ borderRadius: 3, height: '100%' }}>
@@ -91,9 +95,7 @@ export default function PodListCard({
                     </Typography>
                   </>
                 )}
-                {!showRating && (
-                  <Chip size="small" variant="outlined" label={`${pod.filled}/${pod.spots}`} />
-                )}
+                {!showRating && (badge ? badge(pod) : <Chip size="small" variant="outlined" label={`${pod.filled}/${pod.spots}`} />)}
               </Stack>
             </Stack>
           ))}

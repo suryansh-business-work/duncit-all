@@ -3,6 +3,15 @@ import { PodModel } from './pod.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { BouncerFeedbackModel, type IBouncerAspectRating } from '@modules/support/bouncer/bouncer.model';
 import { summarize } from '@modules/support/bouncer/bouncer.feedback';
+import {
+  atRiskCount,
+  belowMinimumUpcoming,
+  categoriesSince,
+  fillDays,
+  mixSince,
+  mostViewedSince,
+  revenueTrendSince,
+} from './pod.dashboard.insights';
 
 /**
  * The Pods dashboard: one read that answers "how are pods doing right now?" —
@@ -25,6 +34,9 @@ interface DashboardPod {
   filled: number;
   rating_average: number | null;
   rating_count: number;
+  views: number;
+  /** The fewest people it needs — only the below-minimum list reads it; 0 elsewhere. */
+  min_people: number;
 }
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
@@ -44,6 +56,8 @@ function toDashboardPod(
     filled: seatsOf(pod),
     rating_average: rating ? round1(rating.average) : null,
     rating_count: rating?.count ?? 0,
+    views: pod.pod_hits ?? 0,
+    min_people: pod.min_people ?? 0,
   };
 }
 
@@ -126,14 +140,7 @@ async function trendSince(from: Date, days: number) {
     },
   ]);
   const byDate = new Map(rows.map((row) => [row._id, row.count]));
-  const out: Array<{ date: string; count: number }> = [];
-  for (let offset = 0; offset < days; offset += 1) {
-    const day = new Date(from);
-    day.setDate(day.getDate() + offset);
-    const date = day.toISOString().slice(0, 10);
-    out.push({ date, count: byDate.get(date) ?? 0 });
-  }
-  return out;
+  return fillDays(days, byDate, 0).map(({ date, value }) => ({ date, count: value }));
 }
 
 /** Every pod that has been rated, best and worst first. */
@@ -160,7 +167,7 @@ async function ratedPods() {
 
   const ids = [...best, ...worst].map((row) => row._id);
   const pods = await PodModel.find({ _id: { $in: ids } })
-    .select('pod_id pod_title pod_date_time no_of_spots pod_attendees extra_seats')
+    .select('pod_id pod_title pod_date_time no_of_spots pod_attendees extra_seats pod_hits')
     .lean();
   const byId = new Map(pods.map((pod) => [String(pod._id), pod]));
   const build = (list: typeof rows) =>
@@ -192,7 +199,7 @@ async function nextPods(now: Date) {
   const pods = await PodModel.find({ ...LIVE, pod_date_time: { $gte: now } })
     .sort({ pod_date_time: 1 })
     .limit(6)
-    .select('pod_id pod_title pod_date_time no_of_spots pod_attendees extra_seats')
+    .select('pod_id pod_title pod_date_time no_of_spots pod_attendees extra_seats pod_hits')
     .lean();
   return pods.map((pod) => toDashboardPod(pod));
 }
@@ -204,15 +211,22 @@ export const podDashboardService = {
     const from = new Date(now.getTime() - (window - 1) * 24 * 60 * 60 * 1000);
     from.setHours(0, 0, 0, 0);
 
-    const [totals, seats, money, ratings, rated, upcoming, created_trend] = await Promise.all([
-      countsNow(now),
-      seatsSince(from),
-      moneySince(from),
-      ratingsSince(from),
-      ratedPods(),
-      nextPods(now),
-      trendSince(from, window),
-    ]);
+    const [totals, seats, money, ratings, rated, upcoming, created_trend, mix, by_category, revenue_trend, viewed, short, at_risk] =
+      await Promise.all([
+        countsNow(now),
+        seatsSince(from),
+        moneySince(from),
+        ratingsSince(from),
+        ratedPods(),
+        nextPods(now),
+        trendSince(from, window),
+        mixSince(from),
+        categoriesSince(from),
+        revenueTrendSince(from, window),
+        mostViewedSince(from),
+        belowMinimumUpcoming(now),
+        atRiskCount(),
+      ]);
 
     return {
       days: window,
@@ -224,6 +238,13 @@ export const podDashboardService = {
       needs_attention: rated.attention,
       upcoming,
       created_trend,
+      by_type: mix.by_type,
+      by_mode: mix.by_mode,
+      by_category,
+      revenue_trend,
+      most_viewed: viewed.map((pod) => toDashboardPod(pod)),
+      below_minimum: short.pods.map((pod) => toDashboardPod(pod)),
+      attention: { at_risk, below_minimum: short.count },
     };
   },
 };

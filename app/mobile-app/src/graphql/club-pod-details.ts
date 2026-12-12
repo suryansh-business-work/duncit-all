@@ -175,3 +175,28 @@ export const ClubAdminPodFeedbackDocument = gql(`
     }
   }
 `);
+
+/** Who opened the pod, newest first — the club-scoped twin of the portals'
+ * `podViewers` (the server checks the caller admins this pod's club). */
+export const ClubAdminPodViewersDocument = gql(`
+  query MobileClubAdminPodViewers($pod_doc_id: ID!, $page: Int, $page_size: Int) {
+    clubAdminPodViewers(pod_doc_id: $pod_doc_id, page: $page, page_size: $page_size) {
+      total_views
+      anonymous_views
+      untracked_views
+      viewers
+      total_rows
+      page
+      page_size
+      rows {
+        user_id
+        name
+        username
+        photo
+        anonymous
+        views
+        last_viewed_at
+      }
+    }
+  }
+`);

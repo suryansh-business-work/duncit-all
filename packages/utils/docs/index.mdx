@@ -5782,3 +5782,22 @@ const links = visibleBrandSocialLinks(await fetchBrandSocialLinks(graphqlUrl)); 
 | `isBrandSocialPlatform(value)` / `isBrandSocialHost(platform, host)` | The two checks above, on their own. |
 | `fetchBrandSocialLinks(graphqlUrl, { fetchImpl?, timeoutMs? })` | Posts `BRAND_SOCIAL_LINKS_QUERY` with no Apollo (build scripts, Astro); `null` with a warning on a timeout (`BRAND_SOCIAL_LINKS_TIMEOUT_MS`, 3 s), HTTP or GraphQL failure. |
 | `BrandSocialLink` / `BrandSocialLinkSetting` / `BrandSocialPlatform` / `BrandSocialUrlIssue` | The types. |
+
+## Who viewed a pod — `pod-viewers`
+
+A pod's views (hits) open a list of who viewed it: in the Pods list, on the pod details page (admin, Club Admin
+and regional portals) and in the app's Club Admin pod details. Every surface names a row the same way.
+
+```ts
+import { podViewerName } from '@duncit/utils';
+
+podViewerName({ anonymous: true }, t); // 'Anonymous (not signed in)' — every view made without signing in shares this row
+podViewerName({ anonymous: false, name: null, username: 'ravi_k' }, t); // '@ravi_k'
+podViewerName({ anonymous: false }, t); // 'Deleted account'
+```
+
+| Export | What it is |
+| --- | --- |
+| `podViewerName(row, t)` | The anonymous row's label; else the person's name, else `@handle`, else "Deleted account". |
+| `POD_VIEWER_LABEL_KEY` | The `podDetailsPanel.podViewers.*` keys it reads. |
+| `PodViewerIdentity` | `{ anonymous, name?, username? }` — any `PodViewer` row fits. |

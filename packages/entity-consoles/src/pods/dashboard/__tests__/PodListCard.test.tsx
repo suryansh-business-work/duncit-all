@@ -14,6 +14,8 @@ const makePod = (over: Partial<DashboardPod> = {}): DashboardPod => ({
   filled: 9,
   rating_average: 4.62,
   rating_count: 18,
+  views: 0,
+  min_people: 0,
   ...over,
 });
 
@@ -86,5 +88,22 @@ describe('PodListCard', () => {
     expect(screen.getByText('0 ratings')).toBeInTheDocument();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.queryByText('9/12')).not.toBeInTheDocument();
+  });
+});
+
+describe('PodListCard badge', () => {
+  it('puts the list\'s own number (views, booked of minimum) where the seats chip goes', () => {
+    renderWithProviders(
+      <PodListCard
+        title="Below minimum people"
+        subtitle="Upcoming pods short of people"
+        pods={[makePod({ filled: 5, min_people: 8 })]}
+        emptyText="Every upcoming pod has its minimum people."
+        badge={(pod) => <span>{`${pod.filled} of ${pod.min_people} needed`}</span>}
+      />,
+    );
+    expect(screen.getByText('5 of 8 needed')).toBeInTheDocument();
+    expect(screen.queryByText('9/12')).not.toBeInTheDocument();
+    expect(screen.queryByText('5/12')).not.toBeInTheDocument();
   });
 });

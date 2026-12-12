@@ -6,6 +6,7 @@ import {
   POD_FEEDBACK_SUMMARY,
   POD_HOST_PROFILE,
   POD_PAYMENTS_TABLE,
+  POD_VIEWERS,
 } from './queries';
 import {
   CLUB_ADMIN_POD_ATTENDEES,
@@ -13,6 +14,7 @@ import {
   CLUB_ADMIN_POD_FEEDBACK,
   CLUB_ADMIN_POD_HOST,
   CLUB_ADMIN_POD_PAYMENTS,
+  CLUB_ADMIN_POD_VIEWERS,
 } from './queries.club-admin';
 import {
   REGION_POD_ATTENDEES,
@@ -20,6 +22,7 @@ import {
   REGION_POD_FEEDBACK,
   REGION_POD_HOST,
   REGION_POD_PAYMENTS,
+  REGION_POD_VIEWERS,
 } from './queries.regional';
 
 /**
@@ -41,6 +44,7 @@ interface ScopeDocuments {
   feedback: DocumentNode;
   hostProfile: DocumentNode;
   payments: DocumentNode;
+  viewers: DocumentNode;
 }
 
 const ADMIN_DOCS: ScopeDocuments = {
@@ -50,6 +54,7 @@ const ADMIN_DOCS: ScopeDocuments = {
   feedback: POD_FEEDBACK_SUMMARY,
   hostProfile: POD_HOST_PROFILE,
   payments: POD_PAYMENTS_TABLE,
+  viewers: POD_VIEWERS,
 };
 
 const CLUB_ADMIN_DOCS: ScopeDocuments = {
@@ -59,6 +64,7 @@ const CLUB_ADMIN_DOCS: ScopeDocuments = {
   feedback: CLUB_ADMIN_POD_FEEDBACK,
   hostProfile: CLUB_ADMIN_POD_HOST,
   payments: CLUB_ADMIN_POD_PAYMENTS,
+  viewers: CLUB_ADMIN_POD_VIEWERS,
 };
 
 const REGIONAL_DOCS: ScopeDocuments = {
@@ -68,6 +74,7 @@ const REGIONAL_DOCS: ScopeDocuments = {
   feedback: REGION_POD_FEEDBACK,
   hostProfile: REGION_POD_HOST,
   payments: REGION_POD_PAYMENTS,
+  viewers: REGION_POD_VIEWERS,
 };
 
 /** Scope -> the document set that scope is actually allowed to run. A lookup

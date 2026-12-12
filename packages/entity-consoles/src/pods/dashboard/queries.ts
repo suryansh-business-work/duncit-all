@@ -46,7 +46,37 @@ export const POD_DASHBOARD = gql`
         date
         count
       }
+      by_type {
+        ...DashboardSliceFields
+      }
+      by_mode {
+        ...DashboardSliceFields
+      }
+      by_category {
+        ...DashboardSliceFields
+      }
+      revenue_trend {
+        date
+        amount
+      }
+      most_viewed {
+        ...DashboardPodFields
+      }
+      below_minimum {
+        ...DashboardPodFields
+      }
+      attention {
+        at_risk
+        below_minimum
+      }
     }
+  }
+
+  fragment DashboardSliceFields on PodDashboardSlice {
+    key
+    label
+    count
+    seats
   }
 
   fragment DashboardPodFields on PodDashboardPod {
@@ -58,6 +88,8 @@ export const POD_DASHBOARD = gql`
     filled
     rating_average
     rating_count
+    views
+    min_people
   }
 `;
 
@@ -70,6 +102,18 @@ export interface DashboardPod {
   filled: number;
   rating_average: number | null;
   rating_count: number;
+  /** Times it was opened (pod_hits). */
+  views: number;
+  /** The fewest people it needs — filled on the below-minimum list only. */
+  min_people: number;
+}
+
+/** One slice of the window's pods: a type, a mode or an activity. */
+export interface DashboardSlice {
+  key: string;
+  label: string;
+  count: number;
+  seats: number;
 }
 
 export interface DashboardAspect {

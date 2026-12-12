@@ -395,6 +395,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:clubAdminPodHost',
   'QUERY:clubAdminPodPayments',
   'QUERY:clubAdminPodsTable',
+  'QUERY:clubAdminPodViewers',
   'QUERY:clubBySlug',
   'QUERY:clubChatMembers',
   'QUERY:clubChatRoom',

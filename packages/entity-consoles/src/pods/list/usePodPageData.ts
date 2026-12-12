@@ -51,14 +51,6 @@ export default function usePodPageData() {
     (id: string) => (venuesData?.venues ?? []).find((v: any) => v.id === id)?.venue_name ?? '—',
     [venuesData],
   );
-  /** The club's activity floor: its sub-category's `min_pax` (0 = none). */
-  const minPax = useCallback(
-    (clubId: string) => {
-      const subId = (clubsData?.clubs ?? []).find((c: any) => c.id === clubId)?.category_id;
-      return (categoriesData?.categories ?? []).find((c) => c.id === subId)?.min_pax ?? 0;
-    },
-    [clubsData, categoriesData],
-  );
 
   return {
     clubs,
@@ -76,6 +68,5 @@ export default function usePodPageData() {
     clubLocation,
     locName,
     venueName,
-    minPax,
   };
 }

@@ -1,5 +1,4 @@
 import { Avatar, Box, Chip, Stack, Tooltip, Typography } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import type { Translate } from '@duncit/shell';
 import type { PodRow } from '../queries';
 import { modeLabel, productLines } from '../podsColumns.values';
@@ -48,15 +47,6 @@ export const renderType = (p: PodRow) => (
       label={p.pod_type.replaceAll('_', ' ')}
       color={p.pod_type.includes('FREE') ? 'default' : 'primary'}
     />
-  </Stack>
-);
-
-export const renderHits = (p: PodRow) => (
-  <Stack direction="row" spacing={0.5} component="span" sx={{
-    alignItems: "center"
-  }}>
-    <VisibilityIcon fontSize="inherit" color="action" />
-    <Typography variant="caption">{p.pod_hits}</Typography>
   </Stack>
 );
 

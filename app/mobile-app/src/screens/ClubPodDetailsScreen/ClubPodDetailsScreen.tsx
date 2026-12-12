@@ -16,6 +16,7 @@ import {
   PodDetailPayments,
   PodDetailSection,
   PodDetailTimeline,
+  PodDetailViewers,
 } from '@/components/club-admin/pod-details';
 import { useClubPodDetail } from '@/hooks/useClubPodDetail';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -85,6 +86,7 @@ export function ClubPodDetailsScreen() {
               <PodDetailHosts hosts={detail.hosts} />
               <PodDetailClub club={pod.club ?? null} />
               <PodDetailFeedback podId={pod.id} />
+              <PodDetailViewers podId={pod.id} views={pod.pod_hits} />
               <PodDetailAttendees
                 rows={detail.attendees}
                 podDateTime={pod.pod_date_time}

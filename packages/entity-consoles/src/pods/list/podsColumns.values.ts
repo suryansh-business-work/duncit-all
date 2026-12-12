@@ -66,12 +66,18 @@ export const podSpotCounts = (p: PodRow): PodSpotCounts => {
 };
 
 /**
- * Fewer seats held than the activity needs — `minPax` is the club's
- * sub-category floor (Admin > Categories > Edit Sub Category), 0 meaning none.
- * A cancelled pod will never run, so it is never short.
+ * Fewer seats held than the pod needs. `min_people` is the server's answer —
+ * the highest of the activity's floor (Admin > Categories), the venue's minimum
+ * guests (Venues > Offers) and the pod's own paid-guest floor — so the list,
+ * the dashboard and every portal flag the same pods. 0 means none. A cancelled
+ * pod will never run, so it is never short.
  */
-export const isBelowMinPax = (p: PodRow, minPax: number) =>
-  !p.is_deleted && minPax > 0 && podSeatsTaken(p) < minPax;
+export const podMinPeople = (p: PodRow) => p.min_people ?? 0;
+
+export const isBelowMinPax = (p: PodRow) => {
+  const min = podMinPeople(p);
+  return !p.is_deleted && min > 0 && podSeatsTaken(p) < min;
+};
 
 export const spotsValue = (p: PodRow) => {
   const { seats, total } = podSpotCounts(p);

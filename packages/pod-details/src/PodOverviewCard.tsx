@@ -4,6 +4,7 @@ import { InfoRow } from '@duncit/ui';
 import SectionCard from './SectionCard';
 import { fmtDateTime } from './format';
 import { useTranslation } from './i18n/useTranslation';
+import PodViewsValue from './PodViewers/PodViewsValue';
 
 function Row({ label, value }: Readonly<{ label: string; value: React.ReactNode }>) {
   return <InfoRow variant="split" label={label} value={value} sx={{ py: 0.75 }} />;
@@ -34,7 +35,7 @@ export default function PodOverviewCard({ pod, showProducts }: Readonly<Props>) 
       )}
       <Row label={t('podDetailsPanel.podOverviewCard.peopleIn')} value={attendees} />
       <Row label={t('podDetailsPanel.podOverviewCard.spotsLeft')} value={Math.max((pod.no_of_spots ?? 0) - attendees, 0)} />
-      <Row label={t('podDetailsPanel.podOverviewCard.views')} value={pod.pod_hits ?? 0} />
+      <Row label={t('podDetailsPanel.podOverviewCard.views')} value={<PodViewsValue podDocId={pod.id} podTitle={pod.pod_title} views={pod.pod_hits} />} />
       <Row label={t('podDetailsPanel.podOverviewCard.likesComments')} value={`${pod.like_count ?? 0} · ${pod.comment_count ?? 0}`} />
       {showProducts && <Row label={t('podDetailsPanel.podOverviewCard.products')} value={pod.products_enabled ? 'Enabled' : 'Off'} />}
       <Row label={t('podDetailsPanel.common.created')} value={fmtDateTime(pod.created_at)} />

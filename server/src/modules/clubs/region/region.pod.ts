@@ -205,6 +205,12 @@ export const regionPodService = {
    * so the three audiences can never be shown three different answers about
    * one pod.
    */
+  async podViewers(userId: string, podDocId: string, page?: number | null, pageSize?: number | null) {
+    await assertRegionPod(userId, podDocId);
+    const { listPodViewers } = await import('@modules/pods/pod/pod.views');
+    return listPodViewers(podDocId, page, pageSize);
+  },
+
   async podAttendees(userId: string, podDocId: string) {
     await assertRegionPod(userId, podDocId);
     const { podMemberService } = await import('@modules/pods/podMember/podMember.service');

@@ -3,6 +3,8 @@ import { render } from '@testing-library/react';
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Routes } from 'react-router';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { ColorModeProvider } from '@duncit/shell';
 import { ConfirmProvider } from '@duncit/dialogs';
 import { appSettingsMock, brandingMock } from './mocks';
@@ -17,7 +19,7 @@ interface Options {
 /**
  * Renders a component inside the providers every Website-portal screen relies
  * on: Apollo (mocked), the color-mode/theme provider, the confirm-dialog
- * provider, and an in-memory router.
+ * provider, the date-picker adapter, and an in-memory router.
  *
  * `MockedProvider` runs with its default `addTypename: true`, so every mocked
  * response MUST carry `__typename` on each object — which the typed factories in
@@ -33,9 +35,11 @@ export function renderWithProviders(ui: ReactElement, options: Options = {}) {
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[brandingMock(), appSettingsMock(), ...mocks]}>
       <ColorModeProvider>
         <ConfirmProvider>
-          <MemoryRouter initialEntries={initialEntries}>
-            {routes ? <Routes>{routes}</Routes> : ui}
-          </MemoryRouter>
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <MemoryRouter initialEntries={initialEntries}>
+              {routes ? <Routes>{routes}</Routes> : ui}
+            </MemoryRouter>
+          </LocalizationProvider>
         </ConfirmProvider>
       </ColorModeProvider>
     </MockedProvider>,

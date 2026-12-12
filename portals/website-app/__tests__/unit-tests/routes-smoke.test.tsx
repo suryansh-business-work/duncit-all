@@ -66,6 +66,8 @@ const ROUTES = [
   '/login',
   '/',
   '/careers',
+  '/careers/new',
+  '/careers/job-1',
   '/newsroom',
   '/blog',
   '/newsletter',

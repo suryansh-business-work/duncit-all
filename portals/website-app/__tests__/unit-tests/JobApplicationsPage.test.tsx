@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { screen, fireEvent, waitFor, within } from '@testing-library/react';
 import JobApplicationsPage from '../../src/pages/website/job-applications';
 import { renderWithProviders } from '../testkit';
+import { en } from '../en';
 import {
   jobApplicationsTableMock,
   makeJobApplication,
@@ -45,5 +46,24 @@ describe('JobApplicationsPage', () => {
     const dialog = await screen.findByRole('dialog');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+});
+
+describe('JobApplicationsPage for one job', () => {
+  it('asks for that job only, and can go back to every application', async () => {
+    const seen: string[] = [];
+    const table = jobApplicationsTableMock(rows);
+    renderWithProviders(<JobApplicationsPage />, {
+      mocks: [{ ...table, request: { query: table.request.query, variables: (variables) => seen.push(JSON.stringify(variables)) > 0 } }],
+      initialEntries: ['/job-applications?job=job-1'],
+    });
+    await waitFor(() => expect(screen.getByText('Nia')).toBeInTheDocument());
+    expect(screen.getByText(en('websiteApp.jobs.oneJob'))).toBeInTheDocument();
+    expect(seen.at(-1)).toContain('"field":"role_content_id"');
+    expect(seen.at(-1)).toContain('job-1');
+
+    fireEvent.click(screen.getByRole('button', { name: en('websiteApp.jobs.showAll') }));
+    await waitFor(() => expect(seen.at(-1)).not.toContain('role_content_id'));
+    expect(screen.queryByText(en('websiteApp.jobs.oneJob'))).not.toBeInTheDocument();
   });
 });

@@ -28,7 +28,8 @@ const storePage = (url: string | null): string | null => (url?.startsWith('https
  */
 export function siteStudioApps(apps: readonly SiteStudioApp[] | null | undefined, site: string): SiteStudioApp[] {
   if (!apps) {
-    console.warn(`[${site}] the studio apps could not be read; this build leaves their section out`);
+    // A build-log line for whoever reads the deploy log, not copy on the page.
+    console.warn('[' + site + '] the studio apps could not be read; this build leaves their section out');
     return [];
   }
   return apps.map((app) => ({

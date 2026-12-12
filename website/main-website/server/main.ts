@@ -28,6 +28,10 @@ import { WATCH_SHELL, isWatchShell, watchPath, watchSlugFromPath } from '../src/
 import { isPreviewRequest, previewFrameAncestors } from '../src/lib/experience-path';
 import { currentSiteUrl, keepSiteUrlFresh } from '../src/lib/site-url';
 import { SURVEY_SHELL, isSurveyArea } from '../src/lib/survey-path';
+import { careersAnswer } from '../src/lib/careers/route';
+import { JOB_LIST_QUERY } from '../src/lib/careers/queries';
+import { withJobUrls } from '../src/lib/careers/sitemap';
+import type { JobListData } from '../src/lib/careers/queries';
 import { experienceAnswer } from './experience-page';
 import { surveyAnswer } from './survey-page';
 import { blogPostMeta, fetchLivePolicy, policyMeta, siteBranding, watchMeta } from './page-meta';
@@ -174,9 +178,9 @@ function builtDescription(html: string): string {
   return match?.[1] ?? '';
 }
 
-function sendHtml(req: IncomingMessage, res: ServerResponse, html: string): void {
+function sendHtml(req: IncomingMessage, res: ServerResponse, html: string, contentType = 'text/html; charset=utf-8'): void {
   const gzip = acceptsGzip(req);
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Content-Type', contentType);
   setCacheControl(res, 'no-cache');
   res.setHeader('Vary', 'Accept-Encoding');
   if (gzip) res.setHeader('Content-Encoding', 'gzip');
@@ -279,6 +283,34 @@ async function handleSurvey(req: IncomingMessage, res: ServerResponse, path: str
   return true;
 }
 
+/** Short, so a job that was just posted, edited or closed shows it soon after. */
+const JOBS_TTL = 15 * 1000;
+
+const askJobs = <T,>(query: string, variables?: Record<string, unknown>): Promise<T | null> => cachedGql<T>(query, JOBS_TTL, variables);
+
+const readPage = (urlPath: string): string | null => {
+  const filePath = resolveDistFile(DIST_DIR, urlPath);
+  return filePath ? readFileSync(filePath, 'utf8') : null;
+};
+
+/** /careers and /careers/<slug>, filled with the live jobs (src/lib/careers/route.ts). */
+async function handleCareers(req: IncomingMessage, res: ServerResponse, path: string): Promise<boolean> {
+  const answer = await careersAnswer(path, { siteUrl: currentSiteUrl(), readPage, ask: askJobs, branding: siteBranding });
+  if (answer === 'NONE') return false;
+  if (answer === 'MISSING') notFound(req, res);
+  else sendHtml(req, res, answer.html);
+  return true;
+}
+
+/** The built sitemap with the jobs open right now added to it. */
+async function handleSitemap(req: IncomingMessage, res: ServerResponse, path: string): Promise<boolean> {
+  const xml = path === '/sitemap.xml' ? readPage(path) : null;
+  if (!xml) return false;
+  const jobs = await askJobs<JobListData>(JOB_LIST_QUERY);
+  sendHtml(req, res, withJobUrls(xml, jobs, currentSiteUrl()), 'application/xml');
+  return true;
+}
+
 /** Astro builds the 404 page as a file at the root, not a directory. Serving it
  * with a real 404 is a change from the nginx runner, which answered every
  * unknown path with the home page at 200 (the shape the short-link hop needed
@@ -309,6 +341,8 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   if (handlePolicyAlias(res, path, url.search)) return;
   if (await handlePolicyPage(req, res, path)) return;
   if (await handleBlogPost(req, res, url.pathname, url.search)) return;
+  if (await handleCareers(req, res, url.pathname)) return;
+  if (await handleSitemap(req, res, path)) return;
   if (await handleWatch(req, res, path)) return;
   if (await handleSurvey(req, res, path)) return;
   if (await handleExperiencePage(req, res, path, url.search)) return;

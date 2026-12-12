@@ -162,20 +162,21 @@ export async function ensureBundleId(token: string, identifier: string): Promise
   return String(created.data.id);
 }
 
-/** Switch on whichever required capabilities the App ID does not have yet. */
+/**
+ * Switch on whichever required capabilities the App ID does not have yet, one
+ * at a time: sent together to a just-registered App ID, Apple answered every
+ * call yet kept only some of them, and the profiles made next lacked push.
+ */
 export async function ensureCapabilities(token: string, bundleIdId: string): Promise<void> {
   const current = await call(token, `/bundleIds/${bundleIdId}/bundleIdCapabilities`);
   const have = new Set((current.data ?? []).map((c: any) => String(c.attributes?.capabilityType)));
-  const missing = REQUIRED_CAPABILITIES.filter((c) => !have.has(c.type));
-  await Promise.all(
-    missing.map((c) =>
-      post(token, '/bundleIdCapabilities', {
-        type: 'bundleIdCapabilities',
-        attributes: { capabilityType: c.type, settings: c.settings },
-        relationships: { bundleId: { data: { type: 'bundleIds', id: bundleIdId } } },
-      })
-    )
-  );
+  for (const c of REQUIRED_CAPABILITIES.filter((r) => !have.has(r.type))) {
+    await post(token, '/bundleIdCapabilities', {
+      type: 'bundleIdCapabilities',
+      attributes: { capabilityType: c.type, settings: c.settings },
+      relationships: { bundleId: { data: { type: 'bundleIds', id: bundleIdId } } },
+    });
+  }
 }
 
 /** Have Apple sign a CSR as an Apple Distribution certificate. */

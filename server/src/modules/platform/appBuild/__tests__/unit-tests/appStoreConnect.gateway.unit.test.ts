@@ -180,6 +180,24 @@ describe('certificates and App IDs', () => {
     expect(posts[0].relationships).toEqual({ bundleId: { data: { type: 'bundleIds', id: 'b1' } } });
   });
 
+  it('switches capabilities on one at a time, each after Apple answered the one before', async () => {
+    const answers: Array<() => void> = [];
+    fetchMock.mockImplementation((_l: string, _u: string, init: RequestInit) =>
+      init.method === 'POST'
+        ? new Promise((resolve) => answers.push(() => resolve({ status: 201, ok: true, json: async () => ({}) })))
+        : Promise.resolve({ status: 200, ok: true, json: async () => ({ data: [] }) })
+    );
+    const done = ensureCapabilities('t', 'b1');
+    const posted = () => fetchMock.mock.calls.filter((c) => c[2].method === 'POST').length;
+    for (const expected of [1, 2, 3]) {
+      await new Promise((r) => setImmediate(r));
+      expect(posted()).toBe(expected);
+      answers[expected - 1]();
+    }
+    await done;
+    expect(posted()).toBe(3);
+  });
+
   it('adds every capability when none is listed, and none when all are present', async () => {
     fetchMock.mockImplementation(async (_l: string, _u: string, init: RequestInit) => ({ status: 200, ok: true, json: async () => (init.method === 'POST' ? {} : {}) }));
     await ensureCapabilities('t', 'b1');

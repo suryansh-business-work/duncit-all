@@ -50,6 +50,14 @@ async function companionBundleId(app: CompanionApp): Promise<string> {
 }
 
 /**
+ * Whether a profile can sign an app that gets the member app's capabilities:
+ * its entitlements carry push. A .mobileprovision is a signed XML plist, so the
+ * entitlement's key is plain text inside it.
+ */
+const carriesPush = (profileBase64: string) =>
+  Buffer.from(profileBase64, 'base64').toString('latin1').includes('<key>aps-environment</key>');
+
+/**
  * Register the app's bundle ID if Apple has not seen it, then make an App Store
  * profile for it on the member identity's certificate. The CRM app uses no
  * capability (no push, no associated domains, no Sign in with Apple), so none
@@ -69,6 +77,10 @@ async function createCompanionProfile(
     // Profile names must be unique on the team, and take letters, digits and spaces.
     const profileName = `${bundleId.replaceAll('.', ' ')} App Store ${Date.now()}`;
     const profile = await createAppStoreProfile(token, bundleIdId, current.certificate_id, profileName);
+    // Never keep a profile the archive would refuse: the next build asks again.
+    if (MOBILE_APPS[app].iosCapabilities && !carriesPush(profile.contentBase64)) {
+      throw new Error(`Apple made the ${MOBILE_APPS[app].name} profile without push notifications. Run the build again in a few minutes.`);
+    }
     const doc = await IosSigningModel.create({
       app,
       bundle_id: bundleId,
@@ -122,7 +134,9 @@ async function ensureCompanionSigning(app: CompanionApp, by: string) {
   })
     .sort({ created_at: -1 })
     .select('+private_key_pem');
-  const doc = existing ?? (await createCompanionProfile(app, ascTokenOrThrow(creds), bundleId, current, by));
+  // A profile made while its App ID lacked push cannot sign the app: make it again.
+  const usable = existing && (!MOBILE_APPS[app].iosCapabilities || carriesPush(existing.profile_base64));
+  const doc = usable ? existing : await createCompanionProfile(app, ascTokenOrThrow(creds), bundleId, current, by);
   return { doc, creds };
 }
 

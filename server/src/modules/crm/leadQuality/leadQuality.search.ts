@@ -37,7 +37,8 @@ const FIELDS = 'city area lead_status instagram_link website contacts.mobile_num
 const SORTS: Record<SearchSort, Record<string, 1 | -1>> = {
   SCORE_DESC: { 'quality.score': -1, _id: 1 },
   SCORE_ASC: { 'quality.score': 1, _id: 1 },
-  NEWEST: { created_at: -1, _id: 1 },
+  // Two leads made in the same millisecond: the later one (higher _id) is the newer.
+  NEWEST: { created_at: -1, _id: -1 },
 };
 
 function rangeFilter(min?: number | null, max?: number | null): Record<string, number> | null {
@@ -98,7 +99,7 @@ type Row = ReturnType<typeof toRow>;
 
 function compare(sort: SearchSort) {
   return (a: Row, b: Row): number => {
-    if (sort === 'NEWEST') return String(b.created_at ?? '').localeCompare(String(a.created_at ?? ''));
+    if (sort === 'NEWEST') return String(b.created_at ?? '').localeCompare(String(a.created_at ?? '')) || b.id.localeCompare(a.id);
     const sa = typeof a.quality?.score === 'number' ? a.quality.score : -1;
     const sb = typeof b.quality?.score === 'number' ? b.quality.score : -1;
     return sort === 'SCORE_DESC' ? sb - sa : sa - sb;

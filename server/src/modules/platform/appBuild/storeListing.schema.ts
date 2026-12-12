@@ -46,6 +46,15 @@ export const storeListingTypeDefs = gql`
     updated_at: String
   }
 
+  "What publishStoreListing sent."
+  type StoreListingPublishResult {
+    platform: AppBuildPlatform!
+    "Google Play: the whole listing. App Store: name, subtitle, privacy policy and category; false when the app has no draft on App Store Connect, so they go with its next version."
+    app_details_sent: Boolean!
+    "Google Play: the whole listing. App Store: description, keywords, URLs, screenshots and review contact; false when no App Store version is open, so they go with the next release."
+    version_details_sent: Boolean!
+  }
+
   "Every field is optional: what is sent replaces what was stored, what is left out stays."
   input StoreListingInput {
     "The listing's language, such as en-US. Left empty, en-US."
@@ -113,7 +122,7 @@ export const storeListingTypeDefs = gql`
     platform. Tech/Super admin only.
     """
     storeListing(
-      "Whose listing: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose listing: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
       "ANDROID for Google Play, IOS for the App Store. Required for CRM."
       platform: AppBuildPlatform
@@ -124,7 +133,7 @@ export const storeListingTypeDefs = gql`
     configured. Tech/Super admin only.
     """
     appStoreCategories(
-      "Whose App Store Connect key reads them: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose App Store Connect key reads them: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
     ): [String!]!
     """
@@ -145,10 +154,23 @@ export const storeListingTypeDefs = gql`
     updateStoreListing(
       "Only the fields to change."
       input: StoreListingInput!
-      "Whose listing: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose listing: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
       "ANDROID for Google Play, IOS for the App Store. Required for CRM; left out, both of the member app's listings."
       platform: AppBuildPlatform
     ): StoreListing!
+    """
+    Send one app's saved store listing to its store now, without a release.
+    Google Play takes the whole listing; the App Store takes what can still be
+    edited there (see StoreListingPublishResult). Refused while a production
+    release of the app is running, and when the listing misses what the store
+    needs. Tech/Super admin only.
+    """
+    publishStoreListing(
+      "Whose listing: any AppBuildApp."
+      app: AppBuildApp!
+      "ANDROID for Google Play, IOS for the App Store."
+      platform: AppBuildPlatform!
+    ): StoreListingPublishResult!
   }
 `;

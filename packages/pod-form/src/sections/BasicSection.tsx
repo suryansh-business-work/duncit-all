@@ -4,6 +4,7 @@ import { clubOptionLabel, clubPlaceLabel } from '@duncit/utils';
 import { useFormContext, useWatch } from 'react-hook-form';
 import HostSelectField from '../components/HostSelectField';
 import HostsField from '../components/HostsField';
+import HostLockedNote from '../components/HostLockedNote';
 import PodModeToggle from '../components/PodModeToggle';
 import RhfTextField from '../components/RhfTextField';
 import { usePodFormData } from '../context';
@@ -78,6 +79,7 @@ export default function BasicSection() {
     <Stack spacing={2}>
       <TitleField />
       <PodModeToggle />
+      <HostLockedNote kind="schedule" />
       <TextField
         select
         label={t('podForm.basicSection.club')}
@@ -107,9 +109,12 @@ export default function BasicSection() {
           );
         })}
       </TextField>
+      <HostLockedNote />
       {config.showHosts && searchHosts && <HostsField />}
       {config.showHosts && !searchHosts && <HostSelectField />}
+      {config.showHosts && <HostLockedNote />}
       <HashtagsField />
+      <HostLockedNote />
     </Stack>
   );
 }

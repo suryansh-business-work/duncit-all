@@ -208,6 +208,7 @@ describe('configuration surfaces', () => {
       crm_staging_channel: null,
       venue_channel: null,
       venue_staging_channel: null,
+      app_channels: ['CRM', 'VENUE', 'HOST', 'CLUB', 'BRAND', 'GIG'].map((app) => ({ app, channel: null, staging_channel: null })),
       last_reported_at: null,
       last_reported_by: null,
       play_store_configured: true,

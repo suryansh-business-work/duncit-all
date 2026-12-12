@@ -1,7 +1,8 @@
 import { Linking } from 'react-native';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS } from '@duncit/utils';
 
+import { MobileStudioAppsDocument } from '@/graphql/studio-apps';
 import { useFeatureFlag, usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useMe } from '@/hooks/useMe';
 import { useMyVenues } from '@/hooks/useMyVenues';
@@ -11,6 +12,7 @@ import {
   HostOptionsScreen,
   VenueOptionsScreen,
 } from '@/screens/StudioOptionsScreen';
+import { graphqlRequest } from '@/services/graphql.client';
 import { useStudioModeStore } from '@/stores/studio-mode.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -356,5 +358,51 @@ describe('Studio menu groups, search and info', () => {
     expect(screen.getByTestId('studio-search-empty')).toHaveTextContent('Nothing matches “zzzz”');
     fireEvent.press(screen.getByTestId('studio-search-clear'));
     expect(screen.queryByTestId('studio-search-empty')).toBeNull();
+  });
+});
+
+describe('Studio Options — the studio app card', () => {
+  const answerStudioApps = () =>
+    jest.mocked(graphqlRequest).mockImplementation(((document: unknown) =>
+      document === MobileStudioAppsDocument
+        ? Promise.resolve({
+            studioApps: [
+              {
+                studio: 'host',
+                name: 'Host Studio',
+                mode: 'HOST',
+                play_store_url: 'https://play.google.com/store/apps/details?id=com.duncit.host',
+                app_store_url: null,
+              },
+              {
+                studio: 'venue',
+                name: 'Venue Studio',
+                mode: 'VENUE',
+                play_store_url: null,
+                app_store_url: null,
+              },
+            ],
+          })
+        : new Promise(() => undefined)) as never);
+  // Back to reads that never answer, as the rest of this file expects.
+  afterEach(() =>
+    jest.mocked(graphqlRequest).mockImplementation(() => new Promise(() => undefined)),
+  );
+
+  it("ends the screen with the open studio's app and its live store", async () => {
+    answerStudioApps();
+    signedIn(['HOST']);
+    renderWithProviders(<HostOptionsScreen />);
+    expect(await screen.findByText('Get the Host Studio app')).toBeOnTheScreen();
+    expect(screen.getByTestId('studio-app-card-play')).toBeOnTheScreen();
+    expect(screen.queryByTestId('studio-app-card-app_store')).toBeNull();
+  });
+
+  it('shows no card for a studio whose app is on no store yet', async () => {
+    answerStudioApps();
+    signedIn(['VENUE_OWNER']);
+    renderWithProviders(<VenueOptionsScreen />);
+    await waitFor(() => expect(graphqlRequest).toHaveBeenCalledWith(MobileStudioAppsDocument));
+    expect(screen.queryByTestId('studio-app-card')).toBeNull();
   });
 });

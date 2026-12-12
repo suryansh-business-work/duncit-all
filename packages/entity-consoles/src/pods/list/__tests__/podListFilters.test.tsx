@@ -129,20 +129,35 @@ describe('PodSpotsCell', () => {
   const row = (over: Partial<PodRow>) =>
     ({ id: 'p1', pod_attendees: ['a'], seats_taken: 3, no_of_spots: 8, ...over }) as PodRow;
 
-  it('shows seats, bookings and capacity from the shared cell', () => {
-    render(<PodSpotsCell pod={row({})} minPax={0} t={t} />);
+  it('shows seats, bookings and capacity from the shared cell, unflagged with no minimum', () => {
+    render(<PodSpotsCell pod={row({ min_people: 0 })} t={t} />);
     expect(screen.getByTestId('seats')).toHaveTextContent('3/1/8');
     expect(screen.queryByTestId('pods-below-min-pax-p1')).not.toBeInTheDocument();
   });
 
   it('flags a pod short of its activity minimum with a named reason', () => {
-    render(<PodSpotsCell pod={row({})} minPax={5} t={t} />);
+    render(<PodSpotsCell pod={row({ min_people: 5, min_people_source: 'ACTIVITY' })} t={t} />);
     expect(screen.getByTestId('pods-below-min-pax-p1')).toBeInTheDocument();
     expect(screen.getByTitle('admin.pods.belowMinPax:5')).toBeInTheDocument();
   });
 
+  it('names the venue when the venue set the higher minimum (venue 8 over activity 3)', () => {
+    render(<PodSpotsCell pod={row({ min_people: 8, min_people_source: 'VENUE' })} t={t} />);
+    expect(screen.getByTitle('admin.pods.belowMinPaxVenue:8')).toBeInTheDocument();
+  });
+
+  it('names the pod\'s own paid-guest floor when that is the highest', () => {
+    render(<PodSpotsCell pod={row({ min_people: 6, min_people_source: 'POD' })} t={t} />);
+    expect(screen.getByTitle('admin.pods.belowMinPaxPod:6')).toBeInTheDocument();
+  });
+
+  it('reads an unsourced minimum as the activity\'s', () => {
+    render(<PodSpotsCell pod={row({ min_people: 4, min_people_source: null })} t={t} />);
+    expect(screen.getByTitle('admin.pods.belowMinPax:4')).toBeInTheDocument();
+  });
+
   it('does not flag a pod that has reached the minimum', () => {
-    render(<PodSpotsCell pod={row({ seats_taken: 5 })} minPax={5} t={t} />);
+    render(<PodSpotsCell pod={row({ seats_taken: 5, min_people: 5, min_people_source: 'VENUE' })} t={t} />);
     expect(screen.queryByTestId('pods-below-min-pax-p1')).not.toBeInTheDocument();
   });
 });

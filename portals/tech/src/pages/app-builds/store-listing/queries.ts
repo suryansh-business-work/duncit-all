@@ -62,3 +62,14 @@ export const APP_STORE_CATEGORIES = gql`
     appStoreCategories(app: $app)
   }
 `;
+
+/** Send the saved listing to its store now, without a release. */
+export const PUBLISH_STORE_LISTING = gql`
+  mutation PublishStoreListing($app: AppBuildApp!, $platform: AppBuildPlatform!) {
+    publishStoreListing(app: $app, platform: $platform) {
+      platform
+      app_details_sent
+      version_details_sent
+    }
+  }
+`;

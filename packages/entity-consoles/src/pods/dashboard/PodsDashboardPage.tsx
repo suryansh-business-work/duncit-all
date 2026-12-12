@@ -8,12 +8,14 @@ import PodDashboardTiles from './PodDashboardTiles';
 import PodRatingsCard from './PodRatingsCard';
 import PodListCard from './PodListCard';
 import PodTrendChart from './PodTrendChart';
+import { podInsightWidgets } from './podInsightWidgets';
 import { useTranslation } from '@duncit/shell';
 
 /**
  * Pods > Dashboard — how pods are doing, in one screen.
  *
- * The counts at the top are live; the money, the ratings and the trend cover
+ * The counts at the top are live (so are the at-risk and below-minimum lists);
+ * the money, the ratings, the trends and the splits cover
  * the window chosen here, because "collected ₹4L" only means something with a
  * period attached to it.
  *
@@ -31,12 +33,12 @@ export default function PodsDashboardPage() {
   });
 
   const board = data?.podDashboard;
-  const topRated: DashboardPod[] = board?.top_rated ?? [];
-  const needsAttention: DashboardPod[] = board?.needs_attention ?? [];
-  const upcoming: DashboardPod[] = board?.upcoming ?? [];
 
-  const widgets = useMemo<DashboardWidget[]>(
-    () => [
+  const widgets = useMemo<DashboardWidget[]>(() => {
+    const topRated: DashboardPod[] = board?.top_rated ?? [];
+    const needsAttention: DashboardPod[] = board?.needs_attention ?? [];
+    const upcoming: DashboardPod[] = board?.upcoming ?? [];
+    return [
       {
         id: 'tiles',
         bare: true,
@@ -50,6 +52,7 @@ export default function PodsDashboardPage() {
             seats={board?.seats ?? null}
             money={board?.money ?? null}
             ratings={board?.ratings ?? null}
+            attention={board?.attention ?? null}
             loading={loading}
           />
         ),
@@ -57,7 +60,7 @@ export default function PodsDashboardPage() {
       {
         id: 'trend',
         bare: true,
-        defaultLayout: { x: 0, y: 3, w: 12, h: 5 },
+        defaultLayout: { x: 0, y: 3, w: 6, h: 5 },
         minW: 4,
         minH: 4,
         content: <PodTrendChart trend={board?.created_trend ?? []} loading={loading} />,
@@ -66,7 +69,7 @@ export default function PodsDashboardPage() {
         id: 'ratings',
         bare: true,
         fitContent: true,
-        defaultLayout: { x: 0, y: 8, w: 4, h: 6 },
+        defaultLayout: { x: 0, y: 14, w: 4, h: 6 },
         minW: 3,
         // minH floors the measured height — keep it low or empty states pin a void.
         minH: 2,
@@ -82,7 +85,7 @@ export default function PodsDashboardPage() {
         id: 'best-rated',
         bare: true,
         fitContent: true,
-        defaultLayout: { x: 4, y: 8, w: 4, h: 6 },
+        defaultLayout: { x: 4, y: 14, w: 4, h: 6 },
         minW: 3,
         minH: 2,
         content: (
@@ -99,7 +102,7 @@ export default function PodsDashboardPage() {
         id: 'needs-attention',
         bare: true,
         fitContent: true,
-        defaultLayout: { x: 8, y: 8, w: 4, h: 6 },
+        defaultLayout: { x: 8, y: 14, w: 4, h: 6 },
         minW: 3,
         minH: 2,
         content: (
@@ -116,7 +119,7 @@ export default function PodsDashboardPage() {
         id: 'starting-next',
         bare: true,
         fitContent: true,
-        defaultLayout: { x: 0, y: 14, w: 12, h: 6 },
+        defaultLayout: { x: 0, y: 26, w: 12, h: 6 },
         minW: 4,
         minH: 2,
         content: (
@@ -128,9 +131,9 @@ export default function PodsDashboardPage() {
           />
         ),
       },
-    ],
-    [board, loading, days, topRated, needsAttention, upcoming],
-  );
+      ...podInsightWidgets(board, loading, t),
+    ];
+  }, [board, loading, days, t]);
 
   return (
     <DuncitDashboard

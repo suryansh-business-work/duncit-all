@@ -109,7 +109,7 @@ export const mobileInstallTypeDefs = gql`
   extend type Query {
     "Which builds of one application each store hands out now: live and with testers. Read-only. Tech/Super admin only."
     mobileStorePresence(
-      "Which application: DUNCIT, CRM or VENUE."
+      "Which application: any AppBuildApp."
       app: AppBuildApp!
       platform: AppBuildPlatform!
       "Read the store again now instead of the answer kept for five minutes."
@@ -120,7 +120,7 @@ export const mobileInstallTypeDefs = gql`
     against the store's live version. Read-only. Tech/Super admin only.
     """
     installedAppVersions(
-      "Which application: DUNCIT, CRM or VENUE."
+      "Which application: any AppBuildApp."
       app: AppBuildApp!
       platform: AppBuildPlatform!
       "Count devices seen within this many days, 1–365. Left out, 30."
@@ -137,7 +137,7 @@ export const mobileInstallTypeDefs = gql`
     push. Tech/Super admin only.
     """
     notifyOutdatedAppUsers(
-      "DUNCIT or VENUE."
+      "Any app but CRM: every public app has push."
       app: AppBuildApp!
       platform: AppBuildPlatform!
       input: AppUpdateNoticeInput!

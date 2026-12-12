@@ -42,12 +42,8 @@ export interface OwnershipReport {
 type Identifiers = Record<AppBuildApp, string>;
 
 async function identifiersOf(platform: AppBuildPlatform): Promise<Identifiers> {
-  const [DUNCIT, CRM, VENUE] = await Promise.all([
-    configuredIdentifier('DUNCIT', platform),
-    configuredIdentifier('CRM', platform),
-    configuredIdentifier('VENUE', platform),
-  ]);
-  return { DUNCIT, CRM, VENUE };
+  const ids = await Promise.all(MOBILE_APP_IDS.map((app) => configuredIdentifier(app, platform)));
+  return Object.fromEntries(MOBILE_APP_IDS.map((app, index) => [app, ids[index]])) as Identifiers;
 }
 
 /** The builds of one platform that can be shown to be the member app's. Nothing, while its identifier is not set. */

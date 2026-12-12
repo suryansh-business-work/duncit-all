@@ -7,9 +7,10 @@ import { useTranslation } from '@duncit/shell';
 import SlackChannelField from '../../../components/SlackChannelField';
 import type { SlackChannel } from '../../../lib/slack-queries';
 import type { AppBuildApp, AppBuildSettings } from '../queries';
+import { appEntry } from '../../mobile-apps/apps';
 import {
-  APP_CHANNELS,
   appBuildSettingsSchema,
+  channelFieldsOf,
   toAppBuildSettingsForm,
   type AppBuildSettingsValues,
   type ChannelField,
@@ -30,14 +31,16 @@ const FIELD_COPY: Record<ChannelField, { label: string; hint: string }> = {
   ios_staging_channel: { label: 'tech.appBuilds.iosStagingChannel', hint: 'tech.appBuilds.stagingChannelHint' },
   crm_channel: { label: 'tech.appBuilds.crmChannel', hint: 'tech.appBuilds.crmChannelHint' },
   crm_staging_channel: { label: 'tech.appBuilds.crmStagingChannel', hint: 'tech.appBuilds.crmStagingChannelHint' },
-  venue_channel: { label: 'tech.appBuilds.venueChannel', hint: 'tech.appBuilds.venueChannelHint' },
-  venue_staging_channel: { label: 'tech.appBuilds.venueStagingChannel', hint: 'tech.appBuilds.venueStagingChannelHint' },
+  // A studio app's pair: the shared studio copy, with the app's name in it.
+  channel: { label: 'tech.appBuilds.studioChannel', hint: 'tech.appBuilds.studioChannelHint' },
+  staging_channel: { label: 'tech.appBuilds.studioStagingChannel', hint: 'tech.appBuilds.studioStagingChannelHint' },
 };
 
 /** The Slack channels one application's builds are announced in. */
 export default function AppBuildSettingsForm({ app, settings, channels, busy, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
   const messages = { channelFormat: t('tech.appBuilds.channelFormat') };
+  const vars = { app: t(appEntry(app).labelKey) };
   const { control, handleSubmit, reset } = useForm<AppBuildSettingsValues, any, AppBuildSettingsValues>({
     defaultValues: toAppBuildSettingsForm(app, settings),
     resolver: zodResolver(appBuildSettingsSchema(app, messages)) as unknown as Resolver<AppBuildSettingsValues, any, AppBuildSettingsValues>,
@@ -52,13 +55,13 @@ export default function AppBuildSettingsForm({ app, settings, channels, busy, on
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <Stack spacing={2.5}>
-        {APP_CHANNELS[app].map((field) => (
+        {channelFieldsOf(app).map((field) => (
           <SlackChannelField
             key={field}
             control={control}
             name={field}
-            label={t(FIELD_COPY[field].label)}
-            hint={t(FIELD_COPY[field].hint)}
+            label={t(FIELD_COPY[field].label, { vars })}
+            hint={t(FIELD_COPY[field].hint, { vars })}
             channels={channels}
             unknownHint={t('tech.appBuilds.channelUnknown')}
           />

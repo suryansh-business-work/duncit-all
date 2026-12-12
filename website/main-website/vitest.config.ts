@@ -18,7 +18,7 @@ export default defineConfig({
       reportOnFailure: true,
       reporter: ['text-summary', 'lcov'],
       reportsDirectory: './coverage',
-      include: ['src/lib/**', 'src/utils/**', 'src/config/**', 'src/scripts/survey/**'],
+      include: ['src/lib/**', 'src/utils/**', 'src/config/**', 'src/scripts/survey/**', 'src/scripts/careers/**'],
       exclude: ['src/pages/**', '**/*.astro', '**/*.config.*', 'src/env.d.ts', '**/__tests__/**'],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
     },

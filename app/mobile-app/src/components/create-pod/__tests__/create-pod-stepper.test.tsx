@@ -1564,5 +1564,33 @@ describe('CreatePodStepper — Club Admin', () => {
     expect(screen.getByTestId('create-pod-host-chip-h1')).toBeOnTheScreen();
     expect(screen.getByTestId('create-pod-save-draft')).toBeOnTheScreen();
     expect(screen.getByTestId('create-pod-submit')).toHaveTextContent('Schedule pod');
+    // A new pod has no host's view yet: nothing is marked.
+    expect(screen.queryByTestId('create-pod-host-locked-details')).toBeNull();
   });
+
+  const editing = () => ({
+    club: clubs[0],
+    initialHosts: [{ user_id: 'h1', full_name: 'Asha Rao' }],
+    searchHosts: jest.fn().mockResolvedValue([]),
+    submit: jest.fn().mockResolvedValue(undefined),
+    submitLabel: 'Save changes',
+    busyLabel: 'Saving…',
+    draftLabel: 'Save as draft',
+    lockNotes: true,
+  });
+
+  it.each([
+    [0, ['schedule']],
+    [1, ['locked', 'schedule', 'spotsUpOnly']],
+    [2, ['locked']],
+    [3, ['details', 'locked']],
+  ] as const)(
+    'marks what the host cannot change on step %i of an existing pod',
+    (initialStep, kinds) => {
+      setup({ initialStep, clubAdmin: editing() });
+      for (const kind of kinds) {
+        expect(screen.getAllByTestId(`create-pod-host-locked-${kind}`).length).toBeGreaterThan(0);
+      }
+    },
+  );
 });

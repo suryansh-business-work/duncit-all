@@ -1,5 +1,5 @@
 export { DashboardPage } from './dashboard';
-export { CareersPage } from './careers';
+export { CareersPage, JobPostEditorPage } from './careers';
 export { NewsroomPage } from './newsroom';
 export { BlogPage } from './blog';
 export { SolutionsPage } from './solutions';

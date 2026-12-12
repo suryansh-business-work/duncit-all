@@ -99,6 +99,10 @@ describe('queries: roles and category scope', () => {
     expect(out.some((c: any) => typeof c.apiDocsUrl === 'string')).toBe(true);
     expect(out.flatMap((c: any) => c.fields).some((f: any) => f.phone === true)).toBe(true);
     expect(out.flatMap((c: any) => c.fields).some((f: any) => f.hint === null)).toBe(true);
+    // Shared fields carry no app tab; app-specific ones name theirs.
+    expect(host.tab).toBeNull();
+    const ios = out.find((c: any) => c.category === 'APP_STORE_CONNECT');
+    expect(ios.fields.find((f: any) => f.name === 'host_bundle_id').tab).toBe('Host Studio');
   });
 
   it('describes only MSG91 for a channel manager', async () => {

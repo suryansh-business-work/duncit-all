@@ -46,6 +46,7 @@ import {
   workflowSubmitsToPlay,
 } from './appBuild.apps';
 import { appOwningIdentifier, MOBILE_APPS } from './appRegistry';
+import { appChannels, appChannelsSet, type AppChannelsInput } from './appBuild.appChannels';
 import { appleEntryState, playEntryState, pubReleaseRecord } from './releaseEntryState';
 import {
   dispatchWorkflow,
@@ -551,6 +552,11 @@ function changelogFields(input: any) {
  * order. A portal build has a row BEFORE it has a run — the dispatch answers
  * with no run id — so `dispatch_id` is the only thing that can claim it on the
  * first report. Everything after that (and every push build) joins on the run.
+ *
+ * One run can build several apps (the studio workflow's matrix builds all five
+ * studio apps under one run id), so a report that names its app joins only
+ * that app's row of the run. A report that names none (an older reporter of a
+ * one-app workflow) joins the run's row as before.
  */
 async function openRowFor(input: any, runId: string): Promise<IAppBuild | null> {
   const dispatchId = optionalStr(input.dispatch_id);
@@ -561,7 +567,8 @@ async function openRowFor(input: any, runId: string): Promise<IAppBuild | null> 
   // A hand-made report has no run id, and every one of those would otherwise
   // look like the same run and overwrite the last.
   if (!runId) return null;
-  return AppBuildModel.findOne({ platform: input.platform, workflow_run_id: runId });
+  const said = optionalStr(input.app);
+  return AppBuildModel.findOne({ platform: input.platform, workflow_run_id: runId, ...(said ? appFilter(appOf(said)) : {}) });
 }
 
 /**
@@ -853,8 +860,8 @@ export const appBuildService = {
     const platform: AppBuildPlatform = input.platform;
     const appEnv: AppBuildEnv = input.app_env;
     const app = appOf(input.app);
-    // The CRM and Venue Studio apps build for both platforms (APK and AAB, or
-    // an IPA) but their workflows never submit to Google Play: they declare no
+    // The CRM and studio apps build for both platforms (APK and AAB, or an
+    // IPA) but their workflows never submit to Google Play: they declare no
     // submission input. Their AABs go to Play from the portal instead.
     const artifacts = requestedArtifacts(platform, input.artifacts);
     const submitsToPlay = workflowSubmitsToPlay(app);
@@ -897,12 +904,16 @@ export const appBuildService = {
       // Only Android declares an artifacts input, because only Android has a
       // choice to make. The dispatch API refuses any input a workflow does not
       // declare — 422 "Unexpected inputs provided" — so sending it to iOS
-      // anyway would fail every iOS build before it started. The CRM and Venue
-      // Studio Android workflows take the artifact list but no Play submission.
+      // anyway would fail every iOS build before it started. The CRM and studio
+      // Android workflows take the artifact list but no Play submission.
       if (platform === 'ANDROID') {
         inputs.artifacts = artifacts.join(',');
         if (submitsToPlay) inputs.submit_to_play_store = String(submitToPlayStore);
       }
+      // The two studio workflows build every studio app; this says which one.
+      // No other workflow declares the input, so no other app is sent it.
+      const { studio } = MOBILE_APPS[app];
+      if (studio) inputs.studio = studio;
       await dispatchWorkflow(cfg, workflow, ref, inputs);
     } catch (err) {
       // The build never started, so its row must not survive to look queued
@@ -951,6 +962,7 @@ export const appBuildService = {
       crm_staging_channel: optionalStr(await getRuntimeEnvValue(CRM_CHANNEL_ENV_KEYS.STAGING)) || null,
       venue_channel: optionalStr(await getRuntimeEnvValue(VENUE_CHANNEL_ENV_KEYS.PRODUCTION)) || null,
       venue_staging_channel: optionalStr(await getRuntimeEnvValue(VENUE_CHANNEL_ENV_KEYS.STAGING)) || null,
+      app_channels: await appChannels(),
       last_reported_at: latest?.created_at?.toISOString() ?? null,
       last_reported_by: optionalStr(latest?.reported_by) || null,
       play_store_configured: play.configured,
@@ -1007,6 +1019,7 @@ export const appBuildService = {
     crm_staging_channel?: string | null;
     venue_channel?: string | null;
     venue_staging_channel?: string | null;
+    app_channel?: AppChannelsInput | null;
   }) {
     const entry = await slackEntry();
     if (!entry) {
@@ -1039,6 +1052,8 @@ export const appBuildService = {
     if (input.venue_staging_channel !== undefined) {
       set[VENUE_CHANNEL_CONFIG_FIELDS.STAGING] = optionalStr(input.venue_staging_channel);
     }
+    // Applied last, so one app's pair wins over an older per-app field naming the same channel.
+    if (input.app_channel) Object.assign(set, appChannelsSet(input.app_channel));
     if (Object.keys(set).length > 0) {
       await EnvEntryModel.updateOne({ _id: entry._id }, { $set: set });
     }

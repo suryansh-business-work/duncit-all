@@ -97,7 +97,8 @@ describe('siteContent', () => {
 
     expect(getSiteTranslator).toHaveBeenCalledWith(siteUrls.graphqlUrl);
     expect(content.brand.name).toBe('website.ads.brand.name');
-    expect(content.nav.links).toHaveLength(5);
+    expect(content.nav.links).toHaveLength(6);
+    expect(content.nav.links.at(-1)).toEqual({ label: 'website.nav.apps', href: 'https://duncit.com/apps' });
   });
 
   it('sends every advertiser CTA to the resolved portal', async () => {

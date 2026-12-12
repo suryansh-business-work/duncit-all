@@ -6,6 +6,7 @@ import { ReviewPayout } from '../ReviewPayout';
 import { TermsAgreement } from '../TermsAgreement';
 import type { CreatePodForm, CreatePodHostCategory, CreatePodVenue } from '../create-pod.types';
 import type { VenueQuoteState } from './VenueSlotStep/VenueQuoteCard';
+import { HostLockedNote } from '../HostLockedNote';
 import { BasicsStep } from './BasicsStep';
 
 interface Props {
@@ -45,7 +46,9 @@ export function DetailsStep({
       />
       <ReviewPayout payout={payout} />
       <BasicsStep form={form} hostCategories={hostCategories} />
+      <HostLockedNote kind="details" />
       {assignHosts}
+      {assignHosts ? <HostLockedNote /> : null}
       {showTerms ? <TermsAgreement form={form} /> : null}
     </YStack>
   );

@@ -128,14 +128,15 @@ describe('spots', () => {
 });
 
 describe('isBelowMinPax', () => {
-  it('is true only for a live pod holding fewer seats than the floor', () => {
-    expect(isBelowMinPax(pod({ seats_taken: 2 }), 5)).toBe(true);
-    expect(isBelowMinPax(pod({ seats_taken: 5 }), 5)).toBe(false);
+  it('is true only for a live pod holding fewer seats than its minimum people', () => {
+    expect(isBelowMinPax(pod({ seats_taken: 2, min_people: 5 }))).toBe(true);
+    expect(isBelowMinPax(pod({ seats_taken: 5, min_people: 5 }))).toBe(false);
   });
 
-  it('never flags a cancelled pod, nor a club with no floor', () => {
-    expect(isBelowMinPax(pod({ seats_taken: 0, is_deleted: true }), 5)).toBe(false);
-    expect(isBelowMinPax(pod({ seats_taken: 0 }), 0)).toBe(false);
+  it('never flags a cancelled pod, nor a pod with no minimum', () => {
+    expect(isBelowMinPax(pod({ seats_taken: 0, is_deleted: true, min_people: 5 }))).toBe(false);
+    expect(isBelowMinPax(pod({ seats_taken: 0, min_people: 0 }))).toBe(false);
+    expect(isBelowMinPax(pod({ seats_taken: 0, min_people: null }))).toBe(false);
   });
 });
 

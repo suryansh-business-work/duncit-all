@@ -66,6 +66,8 @@ export default function AdminPodEditorPage({
       showIsActive: true,
       // Pod staff price the venue offer with the lead host's own pricing switches.
       quoteWithLeadHost: true,
+      // Staff can change what the host cannot: say so under each such field.
+      showHostLockedNotes: true,
     }),
     [productsFlag],
   );

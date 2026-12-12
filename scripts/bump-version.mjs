@@ -9,8 +9,10 @@
  *    app/mobile-app/package.json and app/mweb/package.json so every surface
  *    (login screens, sidebars) and the deploy's DB sync agree. The store build
  *    number (expo.android.versionCode = expo.ios.buildNumber) goes up by 1.
- * 2. Duncit CRM app (app/crm-app) and Venue Studio app (app/venue-app), each
- *    its own version line, moved by the same kind. Their store build numbers
+ * 2. Duncit CRM app (app/crm-app) and the studio apps (app/studio-app: Venue
+ *    Studio, Host Studio, Club Admin Studio, Brand Studio and Gig Jobs share it,
+ *    on the version line Venue Studio started), each its own version line,
+ *    moved by the same kind. Their store build numbers
  *    are NOT stamped here: their build workflows set them from the branch's
  *    commit count, which only ever grows. An app whose app.json is not
  *    committed yet is skipped.
@@ -94,9 +96,9 @@ try {
   writeVersion([at('app/mobile-app/package.json'), at('app/mweb/package.json')], at('app/mobile-app/package-lock.json'), next);
   console.log(`Version bumped (${kind}): ${current} -> ${next}, build ${versionCode} -> ${nextCode}`);
 
-  // 2) Duncit CRM app and Venue Studio app.
+  // 2) Duncit CRM app and the studio apps (one version for all five).
   bumpOwnLine('crm-app', 'CRM');
-  bumpOwnLine('venue-app', 'Venue Studio');
+  bumpOwnLine('studio-app', 'Studio apps');
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);

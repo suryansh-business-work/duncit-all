@@ -93,7 +93,7 @@ describe('siteContent', () => {
 
     expect(getSiteTranslator).toHaveBeenCalledWith(siteUrls.graphqlUrl);
     expect(content.brand.name).toBe('website.earn.brand.name');
-    expect(content.nav.links).toHaveLength(5);
+    expect(content.nav.links).toHaveLength(6);
     // Five ways to earn, each opening its own role page on this site.
     expect(content.paths.map((path) => path.href)).toEqual(['/venue', '/host', '/club-admin', '/ecomm', '/freelancer']);
     expect(content.calculator.roles.map((r) => r.key)).toEqual(['host', 'club_admin']);
@@ -106,6 +106,7 @@ describe('siteContent', () => {
 
     expect(content.nav.login.href).toBe('https://mweb.duncit.com/login');
     expect(content.nav.links[0].href).toBe('https://duncit.com/about');
+    expect(content.nav.links.at(-1)).toEqual({ label: 'website.nav.apps', href: 'https://duncit.com/apps' });
     expect(content.platform.button.href).toBe('https://mweb.duncit.com/earn');
   });
 

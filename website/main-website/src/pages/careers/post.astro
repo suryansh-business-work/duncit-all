@@ -1,0 +1,21 @@
+---
+// The one built page every job is drawn by, served at /careers/<slug>: the
+// site server puts that job's title, card, structured data and content into it
+// (lib/careers/route.ts). Its own address is a 404 and is never indexed.
+import CareersSlot from '../../components/CareersSlot.astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getTranslator } from '../../lib/i18n';
+
+const { t } = await getTranslator();
+---
+
+<PageLayout
+  title={t('website.main.careers.title')}
+  eyebrow={t('website.main.careers.eyebrow')}
+  heading={t('website.main.careers.roleHeading')}
+  accent="tertiary"
+  heroImage="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80&auto=format&fit=crop"
+  wide
+>
+  <CareersSlot mode="detail" />
+</PageLayout>

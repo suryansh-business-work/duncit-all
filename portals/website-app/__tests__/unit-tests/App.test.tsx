@@ -12,6 +12,7 @@ vi.mock('../../src/pages/LoginPage', () => ({ default: () => <div>LOGIN PAGE</di
 vi.mock('../../src/pages/website', () => ({
   DashboardPage: () => <div>DASHBOARD PAGE</div>,
   CareersPage: () => <div>CAREERS PAGE</div>,
+  JobPostEditorPage: () => <div>JOB EDITOR PAGE</div>,
   NewsroomPage: () => <div>NEWSROOM PAGE</div>,
   BlogPage: () => <div>BLOG PAGE</div>,
   NewsletterPage: () => <div>NEWSLETTER PAGE</div>,
@@ -45,6 +46,8 @@ describe('App routing', () => {
 
   it.each([
     ['/careers', 'CAREERS PAGE'],
+    ['/careers/new', 'JOB EDITOR PAGE'],
+    ['/careers/job-1', 'JOB EDITOR PAGE'],
     ['/newsroom', 'NEWSROOM PAGE'],
     ['/blog', 'BLOG PAGE'],
     ['/newsletter', 'NEWSLETTER PAGE'],

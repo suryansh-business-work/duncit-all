@@ -44,7 +44,11 @@ const pod = (id: string, title: string, rating: number | null) => ({
   filled: 9,
   rating_average: rating,
   rating_count: rating === null ? 0 : 18,
+  views: 0,
+  min_people: 0,
 });
+
+const slice = (key: string, label: string, count: number, seats: number) => ({ __typename: 'PodDashboardSlice', key, label, count, seats });
 
 const board = (days: number, over: Record<string, unknown> = {}) => ({
   __typename: 'PodDashboard',
@@ -76,6 +80,16 @@ const board = (days: number, over: Record<string, unknown> = {}) => ({
   needs_attention: [pod('2', 'Rooftop salsa', 2.9)],
   upcoming: [pod('3', 'Lakeside run club', null)],
   created_trend: [{ __typename: 'PodDashboardTrendDay', date: '2026-09-13T12:00:00.000Z', count: 4 }],
+  by_type: [slice('NATIVE_PAID', 'NATIVE_PAID', 7, 40), slice('NATIVE_FREE', 'NATIVE_FREE', 2, 9)],
+  by_mode: [slice('PHYSICAL', 'PHYSICAL', 8, 45), slice('VIRTUAL', 'VIRTUAL', 1, 4), slice('HYBRID', 'HYBRID', 1, 0)],
+  by_category: [slice('cat-1', 'Badminton', 3, 20), slice('NONE', 'NONE', 1, 2)],
+  revenue_trend: [
+    { __typename: 'PodDashboardAmountDay', date: '2026-09-12T12:00:00.000Z', amount: 0 },
+    { __typename: 'PodDashboardAmountDay', date: '2026-09-13T12:00:00.000Z', amount: 2500 },
+  ],
+  most_viewed: [{ ...pod('4', 'Open mic night', null), views: 120 }],
+  below_minimum: [{ ...pod('5', 'Sunday Social Meetup', null), filled: 5, min_people: 8 }],
+  attention: { __typename: 'PodDashboardAttention', at_risk: 1, below_minimum: 1 },
   ...over,
 });
 
@@ -90,8 +104,10 @@ describe('PodsDashboardPage', () => {
 
     expect(screen.getByText('Pods dashboard')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '30 days' })).toHaveAttribute('aria-pressed', 'true');
-    expect(within(screen.getByTestId('widget-tiles')).getAllByText('…')).toHaveLength(10);
-    expect(screen.getByText('Loading pod activity…')).toBeInTheDocument();
+    expect(within(screen.getByTestId('widget-tiles')).getAllByText('…')).toHaveLength(12);
+    expect(within(screen.getByTestId('widget-trend')).getByText('Loading…')).toBeInTheDocument();
+    expect(within(screen.getByTestId('widget-revenue-trend')).getByText('Loading…')).toBeInTheDocument();
+    expect(screen.getByText('Every upcoming pod has its minimum people.')).toBeInTheDocument();
     expect(screen.getByText('No ratings in the last 30 days')).toBeInTheDocument();
     expect(screen.getByText('No pod has been rated yet.')).toBeInTheDocument();
     expect(screen.getByText('Nothing is scoring badly.')).toBeInTheDocument();
@@ -99,7 +115,23 @@ describe('PodsDashboardPage', () => {
 
     expect(await screen.findByText('64 ratings in the last 30 days')).toBeInTheDocument();
     expect(within(screen.getByTestId('widget-tiles')).getByText('42')).toBeInTheDocument();
-    expect(screen.getByTestId('chart')).toHaveTextContent('1 bars');
+    expect(within(screen.getByTestId('widget-trend')).getByTestId('chart')).toHaveTextContent('1 bars');
+    expect(within(screen.getByTestId('widget-revenue-trend')).getByTestId('chart')).toHaveTextContent('2 bars');
+    const activity = screen.getByTestId('widget-by-activity');
+    expect(within(activity).getByText('Badminton')).toBeInTheDocument();
+    expect(within(activity).getByText('3 pods · 20 seats booked')).toBeInTheDocument();
+    expect(within(activity).getByText('No activity set')).toBeInTheDocument();
+    expect(within(screen.getByTestId('widget-by-type')).getByText('NATIVE PAID')).toBeInTheDocument();
+    const mode = screen.getByTestId('widget-by-mode');
+    expect(within(mode).getByText('Physical')).toBeInTheDocument();
+    expect(within(mode).getByText('Virtual')).toBeInTheDocument();
+    // A mode this build does not know is shown as stored, never dropped.
+    expect(within(mode).getByText('HYBRID')).toBeInTheDocument();
+    const short = screen.getByTestId('widget-below-minimum');
+    expect(within(short).getByRole('link')).toHaveTextContent('Sunday Social Meetup');
+    expect(within(short).getByText('5 of 8 needed')).toBeInTheDocument();
+    expect(within(screen.getByTestId('widget-most-viewed')).getByText('120 views')).toBeInTheDocument();
+    expect(within(screen.getByTestId('widget-tiles')).getByText('Below minimum people')).toBeInTheDocument();
     expect(screen.getByText('PARKING')).toBeInTheDocument();
     expect(within(screen.getByTestId('widget-best-rated')).getByRole('link')).toHaveTextContent(
       'Sunday board games',
@@ -112,7 +144,10 @@ describe('PodsDashboardPage', () => {
 
   it('re-reads the board for the period picked and ignores a click on the period already selected', async () => {
     renderWithProviders(<PodsDashboardPage />, {
-      mocks: [dashboardMock(30, board(30)), dashboardMock(7, board(7, { ratings: null }))],
+      mocks: [
+        dashboardMock(30, board(30)),
+        dashboardMock(7, board(7, { ratings: null, by_category: [], revenue_trend: [], most_viewed: [], below_minimum: [] })),
+      ],
     });
     await screen.findByText('64 ratings in the last 30 days');
 
@@ -123,6 +158,10 @@ describe('PodsDashboardPage', () => {
     expect(screen.getByRole('button', { name: '7 days' })).toHaveAttribute('aria-pressed', 'true');
     expect(await screen.findByText('No ratings in the last 7 days')).toBeInTheDocument();
     expect(screen.queryByText('PARKING')).not.toBeInTheDocument();
+    expect(within(screen.getByTestId('widget-by-activity')).getByText('No pods are dated in this period.')).toBeInTheDocument();
+    expect(screen.getByText('No pod payments in this period.')).toBeInTheDocument();
+    expect(screen.getByText('No pod in this period has been opened yet.')).toBeInTheDocument();
+    expect(screen.getByText('Every upcoming pod has its minimum people.')).toBeInTheDocument();
   });
 
   it('shows the error message above the widgets when the board cannot be read', async () => {

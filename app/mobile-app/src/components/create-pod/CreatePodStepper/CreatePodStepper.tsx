@@ -15,6 +15,7 @@ import { PodMinAdvanceContext } from '../PodMinAdvance';
 import { StepTransition } from '../motion';
 import { buildStepperSubmit } from './stepperSubmit';
 import { StepPage } from './StepPage';
+import { HostLockNotesContext } from '../HostLockedNote';
 import type { CreatePodStepperProps } from './types';
 import { useCreatePodForm } from './useCreatePodForm';
 import { useCreatePodScope } from './useCreatePodScope';
@@ -120,9 +121,11 @@ export function CreatePodStepper(props: Readonly<CreatePodStepperProps>) {
             <StepHeader step={step} podMode={podMode} sendsOffer={sendsOffer} onJump={state.goTo} />
           </TourAnchor>
           <PodMinAdvanceContext.Provider value={state.minAdvance}>
-            <StepTransition step={step}>
-              <StepPage props={props} state={state} scope={scope} />
-            </StepTransition>
+            <HostLockNotesContext.Provider value={!!clubAdmin?.lockNotes}>
+              <StepTransition step={step}>
+                <StepPage props={props} state={state} scope={scope} />
+              </StepTransition>
+            </HostLockNotesContext.Provider>
           </PodMinAdvanceContext.Provider>
           {error ? (
             <Text role="alert" testID="create-pod-error" fontSize={12.5} color="$danger">

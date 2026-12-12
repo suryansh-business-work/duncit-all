@@ -6,7 +6,7 @@ npx --no-install lint-staged || exit 1
 
 # 2) App version bump — every commit picks major / minor / patch (no skip).
 #    The same kind moves the member app + mWeb, the Duncit CRM app and, once
-#    its files are committed, the Venue Studio app.
+#    its files are committed, the studio apps (app/studio-app).
 #    Interactive terminals are prompted via /dev/tty; automated commits (CI,
 #    tooling) fall back to $VERSION_BUMP, then to `patch`, so they never hang.
 #    The deploy workflow then syncs app.json's version into the DB on push.
@@ -26,7 +26,7 @@ esac
 node scripts/bump-version.mjs "$BUMP" || exit 1
 git add app/mobile-app/app.json app/mobile-app/package.json app/mobile-app/package-lock.json app/mweb/package.json \
   app/crm-app/app.json app/crm-app/package.json app/crm-app/package-lock.json
-# Venue Studio's files only once they are tracked: never sweep in an app still being written.
-for f in app/venue-app/app.json app/venue-app/package.json app/venue-app/package-lock.json; do
+# The studio apps' files only once they are tracked: never sweep in an app still being written.
+for f in app/studio-app/app.json app/studio-app/package.json app/studio-app/package-lock.json; do
   if git ls-files --error-unmatch "$f" > /dev/null 2>&1; then git add "$f"; fi
 done

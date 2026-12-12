@@ -7,3 +7,4 @@ export { PodDetailOverview } from './PodDetailOverview';
 export { PodDetailPayments } from './PodDetailPayments';
 export { PodDetailSection } from './PodDetailSection';
 export { PodDetailTimeline } from './PodDetailTimeline';
+export { PodDetailViewers } from './PodDetailViewers';

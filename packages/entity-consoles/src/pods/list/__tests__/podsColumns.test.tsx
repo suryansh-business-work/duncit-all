@@ -34,7 +34,6 @@ const makeDeps = (over: Partial<PodsColumnDeps> = {}): PodsColumnDeps => ({
   clubLocation: () => '',
   venueName: (id) => `Venue<${id}>`,
   locName: (id) => `Loc<${id}>`,
-  minPax: () => 0,
   onEdit: vi.fn(),
   onQuickEdit: vi.fn(),
   onDelete: vi.fn(),
@@ -268,9 +267,15 @@ describe('buildPodsColumns / cell renderers', () => {
     expect(paid.getByText('NATIVE PAID').parentElement).toHaveClass('MuiChip-colorPrimary');
   });
 
-  it('renders the hit counter', () => {
+  it('renders the hit counter as the button that opens who viewed the pod', () => {
     renderCell('pod_hits', makePod({ pod_hits: 137 }));
-    expect(screen.getByText('137')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-views-open-doc1')).toHaveTextContent('137');
+  });
+
+  it('shows a pod nobody opened as a plain 0, with nothing to open', () => {
+    renderCell('pod_hits', makePod({ pod_hits: 0 }));
+    expect(screen.getByText('0')).toBeInTheDocument();
+    expect(screen.queryByTestId('pod-views-open-doc1')).not.toBeInTheDocument();
   });
 
   it('renders Completed / Active / Draft status chips', () => {
@@ -360,10 +365,13 @@ describe('buildPodsColumns / cell renderers', () => {
     expect(renderCell('club_id', pod).container).toHaveTextContent(/^Club<club1>$/);
   });
 
-  it('flags a short pod in the Spots cell using the club\'s own minimum', () => {
-    const short = makePod({ seats_taken: 1, pod_attendees: ['u1'] });
-    renderCell('no_of_spots', short, { minPax: (clubId) => (clubId === 'club1' ? 4 : 0) });
+  it('flags a short pod in the Spots cell using the server\'s minimum people', () => {
+    const short = makePod({ seats_taken: 1, pod_attendees: ['u1'], min_people: 4, min_people_source: 'VENUE' });
+    renderCell('no_of_spots', short);
     expect(screen.getByTestId('pods-below-min-pax-doc1')).toBeInTheDocument();
+    const enough = makePod({ id: 'doc2', seats_taken: 4, min_people: 4 });
+    renderCell('no_of_spots', enough);
+    expect(screen.queryByTestId('pods-below-min-pax-doc2')).not.toBeInTheDocument();
   });
 
   it('prints scanned over booked seats, and nothing before any seat was booked', () => {

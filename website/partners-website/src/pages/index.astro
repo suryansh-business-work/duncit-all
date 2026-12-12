@@ -6,6 +6,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import Hero from '../components/home/Hero.astro';
 import PartnerPaths from '../components/home/PartnerPaths.astro';
 import PartnerSteps from '../components/home/PartnerSteps.astro';
+import StudioApps from '../components/home/StudioApps.astro';
 import ReelSlider from '@duncit/brand/ReelSlider.astro';
 import PodRail from '@duncit/brand/PodRail.astro';
 import EarnShowcase from '@duncit/brand/EarnShowcase.astro';
@@ -35,6 +36,8 @@ const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
 
       <ExperienceSlot name="INLINE_PRIMARY" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />
       <PartnerPaths />
+      <!-- One app per partner path, with the stores each one is live on. -->
+      <StudioApps />
       <PartnerSteps />
 
       <ExperienceSlot name="INLINE_SECONDARY" class="[--wx-flow-inline:0px] [--wx-flow-max:none]" />

@@ -12,7 +12,8 @@
  *   - the role's title in `[data-apply-role-title]`, a close button
  *     `[data-apply-close]` OUTSIDE the form (submitForm drives the form's first
  *     button) and an error line `[data-form-error]`.
- * Each opener carries `data-role-title` and, optionally, `data-role-id`.
+ * Each opener carries `data-role-title` and, optionally, `data-role-id`, and
+ * `data-require-phone` / `data-require-resume` ("true") when the job asks for them.
  */
 import { claimRoot, detach, formText, readJson, showError } from './dom';
 import { submitForm, type SubmitCopy } from './form-submit';
@@ -29,6 +30,14 @@ interface ApplyCopy {
   send: string;
   failed: string;
   failedRetry: string;
+}
+
+/** Makes a field mandatory for this job, and shows or hides its asterisk. */
+function setRequired(form: HTMLFormElement, name: string, required: boolean): void {
+  const field = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+  if (field) field.required = required;
+  const mark = form.querySelector<HTMLElement>(`[data-required-mark="${name}"]`);
+  if (mark) mark.hidden = !required;
 }
 
 export function mount(root: HTMLElement): void {
@@ -54,6 +63,8 @@ export function mount(root: HTMLElement): void {
       role = { id: opener.dataset.roleId || null, title: opener.dataset.roleTitle ?? '' };
       if (titleEl) titleEl.textContent = role.title;
       form.reset();
+      setRequired(form, 'phone', opener.dataset.requirePhone === 'true');
+      setRequired(form, 'resume_url', opener.dataset.requireResume === 'true');
       showError(errBox, null);
       if (submitBtn) {
         submitBtn.disabled = false;

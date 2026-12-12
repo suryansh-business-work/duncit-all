@@ -17,3 +17,8 @@ export { default as SectionCard } from './SectionCard';
 // Every way to reach someone (mailto / tel / wa.me chips) — the club admins
 // card's own chips, shared with the Partners Club Admin host pages.
 export { default as ContactChips, contactLinks, type ContactDetails, type ContactLink } from './ContactChips';
+// Who opened a pod (its views / hits) — the Pods list opens the same dialog.
+export { default as PodViewersDialog } from './PodViewers/PodViewersDialog';
+export { default as PodViewsValue } from './PodViewers/PodViewsValue';
+export type { PodViewerRow, PodViewersPage } from './PodViewers/types';
+export { POD_VIEWERS } from './queries';

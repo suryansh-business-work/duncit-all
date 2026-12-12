@@ -5,6 +5,7 @@ import { appBuildService } from '../../appBuild.service';
 import { generateIosSigning, iosSigningBundle, iosSigningFile } from '../../iosSigning.service';
 import { companionIosSigningBundle, crmIosSigningBundle, generateCompanionIosSigning } from '../../iosSigning.crm';
 import { appStoreCategories, getStoreListing, updateStoreListing, pubStoreListing } from '../../storeListing.service';
+import { publishStoreListing } from '../../storeListing.publish';
 import { getStoreReleaseSettings, pubSettings, storeReleases, submitLatestBuild, updateStoreReleaseSettings } from '../../storeRelease.service';
 import { makeContext } from '@test/harness';
 
@@ -17,6 +18,7 @@ jest.mock('../../iosSigning.crm', () => ({
   generateCompanionIosSigning: jest.fn(),
 }));
 jest.mock('../../storeListing.service', () => ({ appStoreCategories: jest.fn(), getStoreListing: jest.fn(), updateStoreListing: jest.fn(), pubStoreListing: jest.fn((doc) => ({ pub: doc })) }));
+jest.mock('../../storeListing.publish', () => ({ publishStoreListing: jest.fn() }));
 jest.mock('../../storeRelease.service', () => ({
   getStoreReleaseSettings: jest.fn(),
   storeReleases: jest.fn(),
@@ -137,6 +139,21 @@ describe('storeListing.updateStoreListing', () => {
     expect(updateStoreListing).toHaveBeenLastCalledWith({}, withoutEmail.user?.id, 'CRM', 'IOS');
     await expect(M.updateStoreListing({}, { input: {} }, outsider)).rejects.toThrow('Access Denied');
     expect(pubStoreListing).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('storeListing.publishStoreListing', () => {
+  const M = storeListingResolvers.Mutation as Resolver;
+
+  it('sends as the email, else the id, and refuses anyone outside Tech', async () => {
+    const sent = { platform: 'ANDROID', app_details_sent: true, version_details_sent: true };
+    (publishStoreListing as jest.Mock).mockResolvedValue(sent);
+    await expect(M.publishStoreListing({}, { app: 'HOST', platform: 'ANDROID' }, withEmail)).resolves.toEqual(sent);
+    expect(publishStoreListing).toHaveBeenLastCalledWith('HOST', 'ANDROID', 'ops@duncit.com');
+    await M.publishStoreListing({}, { app: 'CRM', platform: 'IOS' }, withoutEmail);
+    expect(publishStoreListing).toHaveBeenLastCalledWith('CRM', 'IOS', withoutEmail.user?.id);
+    expect(() => M.publishStoreListing({}, { app: 'HOST', platform: 'ANDROID' }, outsider)).toThrow('Access Denied');
+    expect(publishStoreListing).toHaveBeenCalledTimes(2);
   });
 });
 

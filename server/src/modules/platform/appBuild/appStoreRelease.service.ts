@@ -23,12 +23,9 @@ import { ascToken, findApp, isTransientAscError } from './appStoreConnect.gatewa
 import { requireAscConfig } from './iosSigning.service';
 import * as uploads from './ascBuildUpload.gateway';
 import * as listings from './ascListing.gateway';
-import { syncScreenshotSet } from './ascScreenshots.gateway';
 import { addVersionToSubmission, openReviewSubmission, submitForReview } from './ascReview.gateway';
-import { openDemoPassword } from './storeListing.secret';
+import { appleListingOf, writeAppleAppInfo, writeAppleVersionListing } from './appleListing';
 import { getStoreListing, requireAppleListing } from './storeListing.service';
-import type { IStoreListing } from './storeListing.model';
-import { fetchStoreAssets } from './storeAssets';
 import { announceRelease, badInput, releasableBuild, storedArtifactPath } from './releaseGuards';
 
 /**
@@ -75,33 +72,6 @@ async function patch(buildId: string, index: number, fields: Record<string, unkn
   const $set: Record<string, unknown> = { [`app_store_releases.${index}.heartbeat_at`]: new Date() };
   for (const [key, value] of Object.entries(fields)) $set[`app_store_releases.${index}.${key}`] = value;
   await AppBuildModel.updateOne({ _id: buildId }, { $set });
-}
-
-/** The Store Listing in the shape the App Store Connect gateways take. */
-function appleListingOf(doc: IStoreListing): listings.AppleListing {
-  return {
-    locale: doc.locale || 'en-US',
-    name: doc.name,
-    subtitle: doc.subtitle,
-    privacyPolicyUrl: doc.privacy_policy_url,
-    primaryCategory: doc.primary_category,
-    copyright: doc.copyright,
-    description: doc.description,
-    keywords: doc.keywords,
-    whatsNew: doc.whats_new,
-    supportUrl: doc.support_url,
-    marketingUrl: doc.marketing_url,
-    review: {
-      contactFirstName: doc.review_first_name,
-      contactLastName: doc.review_last_name,
-      contactEmail: doc.contact_email,
-      contactPhone: doc.contact_phone,
-      demoAccountName: doc.demo_account_name,
-      demoAccountPassword: openDemoPassword(doc.demo_account_password),
-      demoAccountRequired: doc.demo_account_required,
-      notes: doc.review_notes,
-    },
-  };
 }
 
 function outcomeText(build: IAppBuild, entry: IAppBuildAppStoreRelease, error: string): string {
@@ -194,22 +164,13 @@ async function stepListing(build: IAppBuild, index: number, entry: IAppBuildAppS
   const app = appOf(build.app);
   const doc = requireAppleListing(await getStoreListing(app, 'IOS'), MOBILE_APPS[app].supportsTablet);
   const listing = appleListingOf(doc);
-  const appInfoId = await listings.editableAppInfo(token, entry.asc_app_id);
-  await listings.upsertAppInfoLocalization(token, appInfoId, listing);
-  await listings.setPrimaryCategory(token, appInfoId, listing.primaryCategory);
+  await writeAppleAppInfo(token, await listings.editableAppInfo(token, entry.asc_app_id), listing);
   // A private app waits for a person after approval: they check in App Store
   // Connect who it reaches, then release it. The member app goes out by itself.
   const releaseType = app === 'CRM' ? 'MANUAL' : 'AFTER_APPROVAL';
   const version = await listings.ensureAppStoreVersion(token, entry.asc_app_id, build.version, listing.copyright, releaseType);
   await patch(build.id, index, { version_id: version.id });
-  // Apple refuses "What's New" on an app's first version; the field stays on the listing for the next one.
-  const copy = version.first ? { ...listing, whatsNew: '' } : listing;
-  const localizationId = await listings.upsertVersionLocalization(token, version.id, copy);
-  await syncScreenshotSet(token, localizationId, 'APP_IPHONE_67', await fetchStoreAssets(doc.iphone_screenshots));
-  if (doc.ipad_screenshots.length > 0) {
-    await syncScreenshotSet(token, localizationId, 'APP_IPAD_PRO_3GEN_129', await fetchStoreAssets(doc.ipad_screenshots));
-  }
-  await listings.upsertReviewDetail(token, version.id, listing.review);
+  await writeAppleVersionListing(token, version, doc, listing);
   await listings.attachBuild(token, version.id, entry.asc_build_id);
   return 'SUBMIT';
 }

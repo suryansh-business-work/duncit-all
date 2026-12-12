@@ -83,7 +83,7 @@ describe('appReleaseAnalytics', () => {
     // Four of the five finished builds; the CRM's failure is not this app's.
     expect(kpi(page, 'app_build_success_rate')?.value).toBe(80);
     expect(kpi(page, 'app_native_errors')?.value).toBe(1);
-    expect(slices(page, 'app_builds_by_app')).toEqual({ DUNCIT: 6, CRM: 2, VENUE: 1 });
+    expect(slices(page, 'app_builds_by_app')).toEqual({ DUNCIT: 6, CRM: 2, VENUE: 1, HOST: 0, CLUB: 0, BRAND: 0, GIG: 0 });
     expect(slices(page, 'app_builds_by_status')).toEqual({ SUCCESS: 4, FAILED: 1, IN_PROGRESS: 1 });
   });
 

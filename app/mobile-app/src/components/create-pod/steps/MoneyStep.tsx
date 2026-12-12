@@ -9,6 +9,7 @@ import type {
   CreatePodProduct,
   CreatePodVenue,
 } from '../create-pod.types';
+import { HostLockedNote } from '../HostLockedNote';
 import { PricingStep } from './PricingStep';
 import { VenueOfferStep } from './VenueOfferStep';
 import type { VenueQuoteState } from './VenueSlotStep/VenueQuoteCard';
@@ -62,6 +63,7 @@ export function MoneyStep({
         venueNotice={venueNotice}
         forClubAdmin={forClubAdmin}
       />
+      <HostLockedNote />
     </YStack>
   );
 }

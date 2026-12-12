@@ -56,6 +56,7 @@ import { VENUE_SETTINGS_BUNDLE } from './bundles/venue-settings';
 import { VENUE_FOOD_OWNER_BUNDLE } from './bundles/venue-food-owner';
 import { VENUE_RENTALS_BUNDLE } from './bundles/venue-rentals';
 import { VENUE_APP_BUNDLE } from './bundles/venue-app';
+import { STUDIO_APP_BUNDLE } from './bundles/studio-app';
 import { STUDIO_MENU_BUNDLE } from './bundles/studio-menu';
 import { VENUE_PRICING_BUNDLE } from './bundles/venue-pricing';
 import { GIG_JOBS_BUNDLE } from './bundles/gig-jobs';
@@ -253,6 +254,7 @@ export {
   VENUE_FOOD_OWNER_BUNDLE,
   VENUE_RENTALS_BUNDLE,
   VENUE_APP_BUNDLE,
+  STUDIO_APP_BUNDLE,
   STUDIO_MENU_BUNDLE,
   VENUE_PRICING_BUNDLE,
   GIG_JOBS_BUNDLE,
@@ -468,6 +470,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   venueFoodOwner: VENUE_FOOD_OWNER_BUNDLE,
   venueRentals: VENUE_RENTALS_BUNDLE,
   venueApp: VENUE_APP_BUNDLE,
+  studioApp: STUDIO_APP_BUNDLE,
   studioMenu: STUDIO_MENU_BUNDLE,
   venuePricing: VENUE_PRICING_BUNDLE,
   gigJobs: GIG_JOBS_BUNDLE,

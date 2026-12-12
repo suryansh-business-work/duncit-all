@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { createTheme } from '@mui/material/styles';
 import { format, parseISO } from 'date-fns';
 import PodTrendChart from '../PodTrendChart';
 
@@ -8,12 +9,22 @@ import PodTrendChart from '../PodTrendChart';
 // primitive so the REAL data transformation in PodTrendChart (the day labels
 // and per-day counts built from `trend`) still runs and can be asserted on,
 // without ever touching chart.js's canvas path.
+// The last options object is kept whole so the formatter callbacks (dropped by
+// JSON) can be called the way chart.js calls them.
+interface Formatters {
+  scales: { y: { ticks: { callback: (value: number) => string } } };
+  plugins: { tooltip: { callbacks: { label: (item: { raw: unknown }) => string } } };
+}
+const last = {} as { options: Formatters };
 vi.mock('react-chartjs-2', () => ({
-  Bar: (props: { data: unknown; options: unknown }) => (
-    <div data-testid="chart">
-      <pre data-testid="chart-props">{JSON.stringify({ data: props.data, options: props.options })}</pre>
-    </div>
-  ),
+  Bar: (props: { data: unknown; options: unknown }) => {
+    last.options = props.options as Formatters;
+    return (
+      <div data-testid="chart">
+        <pre data-testid="chart-props">{JSON.stringify({ data: props.data, options: props.options })}</pre>
+      </div>
+    );
+  },
 }));
 
 interface ChartProps {
@@ -45,7 +56,8 @@ describe('PodTrendChart', () => {
     const { data } = chartProps();
     expect(data.labels).toEqual([label('2026-03-04'), label('2026-03-05')]);
     expect(data.datasets[0].data).toEqual([5, 0]);
-    expect(data.datasets[0].backgroundColor).toBe('#7c3aed');
+    // The theme's secondary colour (a design token), not a hex of its own.
+    expect(data.datasets[0].backgroundColor).toBe(createTheme().palette.secondary.main);
   });
 
   it('labels the dataset with the podsCreated translation key, used again as the card title', () => {
@@ -58,7 +70,7 @@ describe('PodTrendChart', () => {
   it('shows a loading placeholder instead of the chart while loading with no data yet', () => {
     render(<PodTrendChart trend={[]} loading />);
     expect(screen.queryByTestId('chart')).not.toBeInTheDocument();
-    expect(screen.getByText('Loading pod activity…')).toBeInTheDocument();
+    expect(screen.getByText('Loading…')).toBeInTheDocument();
   });
 
   it('shows a no-data placeholder once loading finishes with every day at zero', () => {
@@ -87,6 +99,38 @@ describe('PodTrendChart', () => {
     // Both days stay in the chart — a quiet day is still a bar, not filtered out.
     expect(data.labels).toHaveLength(2);
     expect(data.datasets[0].data).toEqual([0, 2]);
+  });
+
+  it('reads raw counts on the axis and in the tooltip when no formatter is given', () => {
+    render(<PodTrendChart trend={[{ date: day('2026-03-04'), count: 3 }]} loading={false} />);
+    expect(last.options.scales.y.ticks.callback(3)).toBe('3');
+    expect(last.options.plugins.tooltip.callbacks.label({ raw: 3 })).toBe('Pods created: 3');
+  });
+
+  it('draws another daily series (money) with its own title, hint, tone, empty text and formatter', () => {
+    const rupees = (value: number) => `₹${value}`;
+    const { unmount } = render(
+      <PodTrendChart
+        trend={[{ date: day('2026-03-04'), count: 2500 }]}
+        loading={false}
+        title="Money collected"
+        hint="Successful pod payments per day"
+        emptyText="No pod payments in this period."
+        formatValue={rupees}
+        tone="success"
+      />,
+    );
+    expect(screen.getByText('Money collected')).toBeInTheDocument();
+    expect(screen.getByText('Successful pod payments per day')).toBeInTheDocument();
+    const { data } = chartProps();
+    expect(data.datasets[0].label).toBe('Money collected');
+    expect(data.datasets[0].backgroundColor).toBe(createTheme().palette.success.main);
+    expect(last.options.scales.y.ticks.callback(2500)).toBe('₹2500');
+    expect(last.options.plugins.tooltip.callbacks.label({ raw: 2500 })).toBe('Money collected: ₹2500');
+    unmount();
+
+    render(<PodTrendChart trend={[]} loading={false} emptyText="No pod payments in this period." />);
+    expect(screen.getByText('No pod payments in this period.')).toBeInTheDocument();
   });
 
   it('sets the axis/tooltip options that keep a year of daily bars readable', () => {

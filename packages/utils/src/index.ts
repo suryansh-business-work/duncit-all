@@ -1577,6 +1577,19 @@ export {
   type StudioOptionsEntry,
   type StudioSharedGroupKey,
 } from './studio-options';
+// The "Get the <app> app" card on each studio's Options screen and on Gig Jobs (mWeb + native).
+export {
+  GIG_STUDIO_APP,
+  STUDIO_APPS_QUERY,
+  hasStudioAppStoreLink,
+  studioAppPromo,
+  studioAppStoreLinks,
+  type StudioAppListing,
+  type StudioAppPromo,
+  type StudioAppStore,
+  type StudioAppStoreLink,
+  type StudioAppTarget,
+} from './studio-apps';
 export {
   DEFAULT_HOST_POD_FILTERS,
   HOST_POD_PAGE_SIZE,
@@ -3621,3 +3634,4 @@ export {
   type ExternalSurveyAnswerLike,
   type ExternalSurveyAnswerView,
 } from './external-survey-records';
+export { POD_VIEWER_LABEL_KEY, podViewerName, type PodViewerIdentity } from './pod-viewers';

@@ -1,10 +1,10 @@
 /**
  * WebsiteContentList's runtime: fetch one type of Website-portal content
- * (blog, newsroom, careers) live, so a published item is on the site without a
+ * (blog, newsroom) live, so a published item is on the site without a
  * redeploy, and draw it with the variant the markup asks for.
  */
 import type { ContentItem } from './content-format';
-import { renderCards, renderJobs, renderNews, renderNotice, type ListCopy } from './content-cards';
+import { renderCards, renderNews, renderNotice, type ListCopy } from './content-cards';
 
 const QUERY = `
   query PublicWebsiteContent($type: WebsitePageType!) {
@@ -26,7 +26,6 @@ const QUERY = `
 type Renderer = (items: ContentItem[], copy: ListCopy) => string;
 
 const RENDERERS: Record<string, Renderer> = {
-  jobs: renderJobs,
   news: renderNews,
   cards: renderCards,
 };

@@ -350,6 +350,16 @@ exports:
   - 'StudioOptionItem'
   - 'StudioOptionIcon'
   - 'StudioOptionsEntry'
+  - 'GIG_STUDIO_APP'
+  - 'STUDIO_APPS_QUERY'
+  - 'studioAppPromo'
+  - 'studioAppStoreLinks'
+  - 'hasStudioAppStoreLink'
+  - 'StudioAppListing'
+  - 'StudioAppPromo'
+  - 'StudioAppStore'
+  - 'StudioAppStoreLink'
+  - 'StudioAppTarget'
   - 'STUDIO_ROLE_LABEL_KEY'
   - 'heldStudioModes'
   - 'studioModeFor'
@@ -2184,6 +2194,35 @@ resolveMode('ECOMM', roles)                    // 'ECOMM'
 resolveMode('ECOMM', roles, { products: false })  // 'USER' — the saved studio is gone
 resolveMode('VENUE', roles)                    // 'USER' — never held the role
 ```
+
+### "Get the app" cards — `studio-apps`
+
+Each studio's Options screen (mWeb + native) ends with a card for that studio's own app, and the
+Gig Jobs screen with one for the Gig Jobs app. The apps come from the public `studioApps` query
+(`STUDIO_APPS_QUERY` — only the fields the card reads); a store URL is null until the app is live
+there. Which app, which buttons and whether to draw anything is decided here, so mWeb and native
+cannot disagree. The native app also hides the card inside a studio app build.
+
+| Export | Signature | Meaning |
+| --- | --- | --- |
+| `studioAppPromo` | `(apps, { mode } \| { studio: 'gig' }) => StudioAppPromo \| null` | The app whose `mode` matches (or the Gig Jobs app), its name, its one-line copy key (`studioMenu.getApp.<studio>`) and its store buttons. `null` with no such app, no store link, or a studio this client has no copy for. |
+| `studioAppStoreLinks` | `(app) => StudioAppStoreLink[]` | Google Play then App Store — trimmed `https://` URLs only, each with its label key. |
+| `hasStudioAppStoreLink` | `(app) => boolean` | Live on at least one store. |
+
+```ts
+const apps = [
+  { studio: 'venue', name: 'Venue Studio', mode: 'VENUE', play_store_url: 'https://play.google.com/…', app_store_url: null },
+  { studio: 'host', name: 'Host Studio', mode: 'HOST', play_store_url: null, app_store_url: null },
+];
+
+studioAppPromo(apps, { mode: 'VENUE' })
+// { studio: 'venue', name: 'Venue Studio', aboutKey: 'studioMenu.getApp.venue',
+//   links: [{ store: 'PLAY', url: 'https://play.google.com/…', labelKey: 'studioMenu.getApp.googlePlay' }] }
+studioAppPromo(apps, { mode: 'HOST' })      // null — on no store yet
+studioAppPromo(apps, { studio: 'gig' })     // null — the server lists no Gig Jobs app
+```
+
+Demo: **utils › studio-app-card**.
 
 ### Which venue the Venue Studio is showing
 
@@ -5782,3 +5821,22 @@ const links = visibleBrandSocialLinks(await fetchBrandSocialLinks(graphqlUrl)); 
 | `isBrandSocialPlatform(value)` / `isBrandSocialHost(platform, host)` | The two checks above, on their own. |
 | `fetchBrandSocialLinks(graphqlUrl, { fetchImpl?, timeoutMs? })` | Posts `BRAND_SOCIAL_LINKS_QUERY` with no Apollo (build scripts, Astro); `null` with a warning on a timeout (`BRAND_SOCIAL_LINKS_TIMEOUT_MS`, 3 s), HTTP or GraphQL failure. |
 | `BrandSocialLink` / `BrandSocialLinkSetting` / `BrandSocialPlatform` / `BrandSocialUrlIssue` | The types. |
+
+## Who viewed a pod — `pod-viewers`
+
+A pod's views (hits) open a list of who viewed it: in the Pods list, on the pod details page (admin, Club Admin
+and regional portals) and in the app's Club Admin pod details. Every surface names a row the same way.
+
+```ts
+import { podViewerName } from '@duncit/utils';
+
+podViewerName({ anonymous: true }, t); // 'Anonymous (not signed in)' — every view made without signing in shares this row
+podViewerName({ anonymous: false, name: null, username: 'ravi_k' }, t); // '@ravi_k'
+podViewerName({ anonymous: false }, t); // 'Deleted account'
+```
+
+| Export | What it is |
+| --- | --- |
+| `podViewerName(row, t)` | The anonymous row's label; else the person's name, else `@handle`, else "Deleted account". |
+| `POD_VIEWER_LABEL_KEY` | The `podDetailsPanel.podViewers.*` keys it reads. |
+| `PodViewerIdentity` | `{ anonymous, name?, username? }` — any `PodViewer` row fits. |

@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Route, useLocation } from 'react-router';
 import { renderWithProviders } from '../testkit';
 import { ops, resetOps } from '../mocks/ops';
-import { crmApp, memberApp, mobilePlatform, venueApp } from '../mocks/mobile-apps.mock';
+import { crmApp, memberApp, mobilePlatform, studioApp, venueApp } from '../mocks/mobile-apps.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
 vi.mock('@duncit/dialogs', async (io) => (await import('../mocks/ops')).dialogsOpsFactory(io));
@@ -21,7 +21,7 @@ vi.mock('../../src/pages/mobile-apps/settings/SettingsSectionView', () => ({
 import MobileAppsPage from '../../src/pages/mobile-apps';
 import AppWorkspacePage from '../../src/pages/mobile-apps/AppWorkspace';
 import MovedTo from '../../src/components/MovedTo';
-import { APP_OF_SLUG, appPath, sectionsOf, SLUG_OF_APP, switchAppPath } from '../../src/pages/mobile-apps/apps';
+import { APP_OF_SLUG, appEntry, appPath, sectionsOf, SLUG_OF_APP, switchAppPath } from '../../src/pages/mobile-apps/apps';
 import EnvironmentSwitch from '../../src/pages/environment/EnvironmentSwitch';
 
 /** Tech → Mobile Applications: the overview of both apps, and each one's workspace. */
@@ -125,13 +125,49 @@ describe('an application’s workspace', () => {
     expect(screen.getByTestId('section')).toHaveTextContent('DUNCIT IOS testflight');
   });
 
-  it('switches to the same page of the other application, and ignores a press on the one already open', async () => {
+  it('offers every application in one dropdown at the top, the open one picked', async () => {
     mount('/mobile-apps/duncit/android/builds');
+    const picker = await screen.findByRole('combobox', { name: 'Switch application' });
+    expect(picker).toHaveTextContent('Duncit');
+    fireEvent.mouseDown(picker);
+    const options = within(await screen.findByRole('listbox')).getAllByRole('option');
+    expect(options.map((option) => option.textContent)).toEqual([
+      'Duncit',
+      'Duncit CRM',
+      'Venue Studio',
+      'Host Studio',
+      'Club Admin Studio',
+      'Brand Studio',
+      'Gig Jobs',
+    ]);
+    expect(screen.getByRole('option', { name: 'Duncit' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('option', { name: 'Gig Jobs' })).toHaveAttribute('aria-selected', 'false');
+  });
+
+  it('switches to the same page of the other application, and ignores a pick of the one already open', async () => {
+    mount('/mobile-apps/duncit/android/builds');
+    fireEvent.mouseDown(await screen.findByRole('combobox', { name: 'Switch application' }));
     fireEvent.click(await screen.findByTestId('mobile-app-switch-duncit'));
     expect(where()).toBe('/mobile-apps/duncit/android/builds');
-    fireEvent.click(screen.getByTestId('mobile-app-switch-duncit-crm'));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Switch application' }));
+    fireEvent.click(await screen.findByTestId('mobile-app-switch-duncit-crm'));
     await waitFor(() => expect(where()).toBe('/mobile-apps/duncit-crm/android/builds'));
     expect(screen.getByTestId('section')).toHaveTextContent('CRM ANDROID builds');
+    expect(screen.getByRole('combobox', { name: 'Switch application' })).toHaveTextContent('Duncit CRM');
+  });
+
+  it('is worked from the keyboard alone', async () => {
+    mount('/mobile-apps/duncit/settings/notifications');
+    const picker = await screen.findByRole('combobox', { name: 'Switch application' });
+    picker.focus();
+    fireEvent.keyDown(picker, { key: 'ArrowDown' });
+    const listbox = await screen.findByRole('listbox');
+    await waitFor(() => expect(within(listbox).getByRole('option', { name: 'Duncit' })).toHaveFocus());
+    fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowDown' });
+    expect(within(listbox).getByRole('option', { name: 'Duncit CRM' })).toHaveFocus();
+    fireEvent.keyDown(document.activeElement as Element, { key: 'Enter' });
+    await waitFor(() => expect(where()).toBe('/mobile-apps/duncit-crm/settings/notifications'));
+    expect(screen.getByTestId('section')).toHaveTextContent('CRM settings notifications');
   });
 
   it('opens Venue Studio as a public application of its own, and switches to it from either of the others', async () => {
@@ -140,12 +176,47 @@ describe('an application’s workspace', () => {
     expect(await screen.findByTestId('mobile-app-name')).toHaveTextContent('Venue Studio by Duncit');
     expect(screen.queryByTestId('mobile-app-private-notice')).not.toBeInTheDocument();
     expect(screen.getByTestId('section')).toHaveTextContent('VENUE IOS testflight');
-    expect(screen.getByTestId('mobile-app-switch-venue-studio')).toHaveTextContent('Venue Studio');
+    expect(screen.getByRole('combobox', { name: 'Switch application' })).toHaveTextContent('Venue Studio');
     unmount();
     mount('/mobile-apps/duncit-crm/settings/signing');
+    fireEvent.mouseDown(await screen.findByRole('combobox', { name: 'Switch application' }));
     fireEvent.click(await screen.findByTestId('mobile-app-switch-venue-studio'));
     await waitFor(() => expect(where()).toBe('/mobile-apps/venue-studio/settings/signing'));
     expect(screen.getByTestId('section')).toHaveTextContent('VENUE settings signing');
+  });
+
+  it.each([
+    ['host-studio', 'HOST', 'Host Studio by Duncit'],
+    ['club-studio', 'CLUB', 'Club Admin Studio by Duncit'],
+    ['brand-studio', 'BRAND', 'Brand Studio by Duncit'],
+    ['gig-jobs', 'GIG', 'Gig Jobs by Duncit'],
+  ])('opens %s as a public application with every page of its own', async (slug, app, name) => {
+    seed([memberApp(), crmApp(), venueApp(), studioApp(app, slug, name)]);
+    mount(`/mobile-apps/${slug}/android/builds`);
+    expect(await screen.findByTestId('mobile-app-name')).toHaveTextContent(name);
+    expect(screen.getByTestId(`mobile-app-${slug}`)).toBeInTheDocument();
+    expect(screen.queryByTestId('mobile-app-private-notice')).not.toBeInTheDocument();
+    expect(screen.getByTestId('section')).toHaveTextContent(`${app} ANDROID builds`);
+    fireEvent.click(screen.getByTestId('mobile-app-tab-ios'));
+    await waitFor(() => expect(where()).toBe(`/mobile-apps/${slug}/ios/builds`));
+    fireEvent.click(screen.getByTestId('mobile-app-section-testflight'));
+    await waitFor(() => expect(screen.getByTestId('section')).toHaveTextContent(`${app} IOS testflight`));
+    fireEvent.click(screen.getByTestId('mobile-app-tab-installs'));
+    await waitFor(() => expect(screen.getByTestId('section')).toHaveTextContent(`${app} installs`));
+    fireEvent.click(screen.getByTestId('mobile-app-tab-settings'));
+    fireEvent.click(await screen.findByTestId('mobile-app-section-notifications'));
+    await waitFor(() => expect(screen.getByTestId('section')).toHaveTextContent(`${app} settings notifications`));
+    fireEvent.click(screen.getByTestId('mobile-app-tab-overview'));
+    expect(await screen.findByTestId('mobile-app-overview')).toBeInTheDocument();
+  });
+
+  it('switches between two studio apps without losing the page', async () => {
+    seed([memberApp(), crmApp(), venueApp(), studioApp('GIG', 'gig-jobs', 'Gig Jobs by Duncit')]);
+    mount('/mobile-apps/venue-studio/android/store-listing');
+    fireEvent.mouseDown(await screen.findByRole('combobox', { name: 'Switch application' }));
+    fireEvent.click(await screen.findByTestId('mobile-app-switch-gig-jobs'));
+    await waitFor(() => expect(where()).toBe('/mobile-apps/gig-jobs/android/store-listing'));
+    expect(screen.getByTestId('section')).toHaveTextContent('GIG ANDROID store-listing');
   });
 
   it('opens each tab at its first page, and each page under it', async () => {
@@ -233,6 +304,19 @@ describe('addresses', () => {
     expect(appPath('venue-studio', 'android', 'builds')).toBe('/mobile-apps/venue-studio/android/builds');
     expect(APP_OF_SLUG['venue-studio']).toBe('VENUE');
     expect(SLUG_OF_APP.VENUE).toBe('venue-studio');
+    expect(APP_OF_SLUG).toEqual({
+      duncit: 'DUNCIT',
+      'duncit-crm': 'CRM',
+      'venue-studio': 'VENUE',
+      'host-studio': 'HOST',
+      'club-studio': 'CLUB',
+      'brand-studio': 'BRAND',
+      'gig-jobs': 'GIG',
+    });
+    expect(SLUG_OF_APP.BRAND).toBe('brand-studio');
+    expect(appEntry('GIG')).toMatchObject({ audience: 'PUBLIC', studio: true, labelKey: 'techMobile.appGigJobs' });
+    expect(appEntry('CRM')).toMatchObject({ audience: 'ORGANIZATION', studio: false });
+    expect(switchAppPath('/mobile-apps/venue-studio/settings/notifications', 'host-studio')).toBe('/mobile-apps/host-studio/settings/notifications');
     expect(sectionsOf('overview')).toEqual([]);
     expect(sectionsOf('installs')).toEqual([]);
     expect(appPath('venue-studio', 'installs')).toBe('/mobile-apps/venue-studio/installs');

@@ -9,15 +9,18 @@ import { UserModel } from '@modules/access/user/user.model';
 import { notifySocialActivity } from '@modules/engagement/notification/social-notify';
 import { logs } from '@observability/log';
 import { loadClubSlugMap, notFound, podNotificationLink, podOwnerId, toPub } from './pod.shared';
+import { recordPodViewSafely } from './pod.views';
 
 export const podEngagementMethods = {
-  async incrementHits(id: string) {
+  /** One view. `viewerId` null = a view made without signing in (pod.views). */
+  async incrementHits(id: string, viewerId: string | null = null) {
     const doc = await PodModel.findByIdAndUpdate(
       id,
       { $inc: { pod_hits: 1 } },
       { new: true }
     );
     if (!doc) return null;
+    await recordPodViewSafely(String(doc._id), viewerId);
     const slugMap = await loadClubSlugMap([doc]);
     return toPub(doc, slugMap);
   },

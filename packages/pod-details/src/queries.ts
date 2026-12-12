@@ -347,3 +347,24 @@ export const POD_FINANCE_BREAKDOWN = gql`
     }
   }
 `;
+
+/** One page of who opened a pod — the same selection for every scope. */
+export const VIEWERS_SELECTION = `
+  total_views
+  signed_in_views
+  anonymous_views
+  untracked_views
+  viewers
+  total_rows
+  page
+  page_size
+  rows { user_id name username photo anonymous views first_viewed_at last_viewed_at }
+`;
+
+export const POD_VIEWERS = gql`
+  query PodViewersDetail($id: ID!, $page: Int, $pageSize: Int) {
+    podViewers(pod_doc_id: $id, page: $page, page_size: $pageSize) {
+      ${VIEWERS_SELECTION}
+    }
+  }
+`;

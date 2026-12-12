@@ -140,7 +140,6 @@ export default function PodsPage() {
         clubLocation={lookups.clubLocation}
         venueName={lookups.venueName}
         locName={lookups.locName}
-        minPax={lookups.minPax}
         onEdit={(p) => navigate(`/pods/${p.id}/edit${editorSuffix}`)}
         onQuickEdit={setQuickPod}
         onDelete={remove}

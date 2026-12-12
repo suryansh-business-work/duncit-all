@@ -68,7 +68,16 @@ describe('the sidebar', () => {
       ['Duncit', '/mobile-apps/duncit', 'Public application'],
       ['Duncit CRM', '/mobile-apps/duncit-crm', 'Organization only'],
       ['Venue Studio', '/mobile-apps/venue-studio', 'Public application'],
+      ['Host Studio', '/mobile-apps/host-studio', 'Public application'],
+      ['Club Admin Studio', '/mobile-apps/club-studio', 'Public application'],
+      ['Brand Studio', '/mobile-apps/brand-studio', 'Public application'],
+      ['Gig Jobs', '/mobile-apps/gig-jobs', 'Public application'],
     ]);
+    // Each entry's English fallback is the copy its key ships with.
+    const { TECH_MOBILE_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
+    const shipped = flattenCatalogue(TECH_MOBILE_BUNDLE);
+    const apps = children.slice(1);
+    expect(apps.map((child) => shipped[child.labelKey])).toEqual(apps.map((child) => child.label));
   });
 });
 

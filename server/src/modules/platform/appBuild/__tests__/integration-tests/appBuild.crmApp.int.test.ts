@@ -58,12 +58,40 @@ describe('the app a build belongs to', () => {
     expect(legacy.app).toBe('DUNCIT');
   });
 
-  it('cannot be moved to the other app by a later report of the same run', async () => {
-    await report({ app: 'CRM', workflow_run_id: '900', status: 'RUNNING' });
-    await expect(report({ app: 'DUNCIT', workflow_run_id: '900' })).rejects.toThrow('This report is for Duncit, but');
-    // A report that names no app (an older reporter) still lands on the row it belongs to.
+  it('cannot be moved to the other app by a later report of the same dispatch', async () => {
+    await report({ app: 'CRM', dispatch_id: 'd-900', status: 'RUNNING' });
+    await expect(report({ app: 'DUNCIT', dispatch_id: 'd-900' })).rejects.toThrow('This report is for Duncit, but');
+    expect(await AppBuildModel.countDocuments({ dispatch_id: 'd-900' })).toBe(1);
+  });
+
+  it('lands a report that names no app (an older reporter) on the row of its run', async () => {
+    const started = await report({ app: 'CRM', workflow_run_id: '900', status: 'RUNNING' });
     const finished = await report({ app: undefined, workflow_run_id: '900' });
+    expect(finished.build_no).toBe(started.build_no);
     expect(finished.app).toBe('CRM');
+  });
+
+  it('gives each app its own row when one run builds several (the studio matrix)', async () => {
+    const studios = ['VENUE', 'HOST', 'CLUB', 'BRAND', 'GIG'];
+    // Every job reports its start under the same run id, in whatever order the runners get to it.
+    const started = await Promise.all(studios.map((app) => report({ app, workflow_run_id: '901', status: 'RUNNING' })));
+    const finished = [];
+    for (const app of [...studios].reverse()) finished.push(await report({ app, workflow_run_id: '901' }));
+
+    expect(new Set(started.map((row) => row.build_no)).size).toBe(5);
+    for (const row of finished) {
+      expect(row.build_no).toBe(started[studios.indexOf(row.app)].build_no);
+      expect(row.status).toBe('SUCCESS');
+    }
+    expect(await AppBuildModel.countDocuments({ workflow_run_id: '901' })).toBe(5);
+  });
+
+  it('keeps a member-app report of a run apart from the CRM row of that run', async () => {
+    const crm = await report({ app: 'CRM', workflow_run_id: '902', status: 'RUNNING' });
+    const member = await report({ app: 'DUNCIT', workflow_run_id: '902' });
+    expect(member.build_no).not.toBe(crm.build_no);
+    expect(member.app).toBe('DUNCIT');
+    expect((await AppBuildModel.findOne({ build_no: crm.build_no }))?.app).toBe('CRM');
   });
 
   it('keeps each app to its own table; rows from before the field count as the member app', async () => {

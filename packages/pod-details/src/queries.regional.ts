@@ -5,6 +5,7 @@ import {
   FEEDBACK_SELECTION,
   HOST_SELECTION,
   PAYMENTS_SELECTION,
+  VIEWERS_SELECTION,
 } from './queries';
 
 /**
@@ -57,6 +58,14 @@ export const REGION_POD_FEEDBACK = gql`
   query RegionPodFeedbackDetail($pod_id: ID!) {
     podFeedbackSummary: regionPodFeedback(pod_doc_id: $pod_id) {
       ${FEEDBACK_SELECTION}
+    }
+  }
+`;
+
+export const REGION_POD_VIEWERS = gql`
+  query RegionPodViewersDetail($id: ID!, $page: Int, $pageSize: Int) {
+    podViewers: regionPodViewers(pod_doc_id: $id, page: $page, page_size: $pageSize) {
+      ${VIEWERS_SELECTION}
     }
   }
 `;

@@ -342,8 +342,8 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
     ],
   },
   {
-    name: "duncit-venue-studio",
-    path: "app/venue-app/package.json",
+    name: "duncit-studio-apps",
+    path: "app/studio-app/package.json",
     private: true,
     dependencies: [
       { name: "@ajitpatel28/react-native-truecaller", range: "^1.1.0", kind: "dependencies" },

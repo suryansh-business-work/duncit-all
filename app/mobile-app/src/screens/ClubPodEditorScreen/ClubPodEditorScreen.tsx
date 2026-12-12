@@ -46,6 +46,8 @@ export function ClubPodEditorScreen() {
         submitLabel: podId ? t('mweb.hostManage.saveChanges') : t('mweb.createPod.createPod'),
         busyLabel: podId ? t('mweb.hostPodActions.saving') : t('mweb.createPod.creating'),
         draftLabel: t('clubAdmin.editor.saveDraft'),
+        // An existing pod has a host who sees it: mark what they cannot change.
+        lockNotes: !!podId,
         submit: async (input, hostIds, options) => {
           const notice = await editor.submit(input, hostIds, options);
           navigation.popTo('ClubPods', { clubId, notice: options?.draft ? 'draft' : notice });

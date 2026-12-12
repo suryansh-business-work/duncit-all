@@ -1,4 +1,5 @@
 import { AttendanceChip } from '@duncit/ui';
+import { PodViewsValue } from '@duncit/pod-details';
 import type { DuncitColumn } from '@duncit/table';
 import ClubLocationLabel from '../ClubLocationLabel';
 import PodActionButtons from '../PodActionButtons';
@@ -16,7 +17,6 @@ import {
 } from '../podsColumns.values';
 import {
   renderCover,
-  renderHits,
   renderProducts,
   renderStatus,
   renderTitle,
@@ -28,7 +28,7 @@ import { PodHiddenChip, podVisibilityValue } from '../../../shared/visibility/Vi
 export type { PodsColumnDeps } from './types';
 
 export function buildPodsColumns(deps: Readonly<PodsColumnDeps>): DuncitColumn<PodRow>[] {
-  const { showProducts, clubName, clubLocation, venueName, locName, minPax } = deps;
+  const { showProducts, clubName, clubLocation, venueName, locName } = deps;
   const { onEdit, onQuickEdit, onDelete, onComplete, onMonitor, onToggleHidden, t } = deps;
   const clubValue = (p: PodRow) => {
     const location = clubLocation(p.club_id);
@@ -118,7 +118,7 @@ export function buildPodsColumns(deps: Readonly<PodsColumnDeps>): DuncitColumn<P
       headerName: t('admin.pods.colSpots'),
       type: 'number',
       width: 120,
-      cellRenderer: (p: PodRow) => <PodSpotsCell pod={p} minPax={minPax(p.club_id)} t={t} />,
+      cellRenderer: (p: PodRow) => <PodSpotsCell pod={p} t={t} />,
       valueGetter: spotsValue,
     },
     {
@@ -137,7 +137,15 @@ export function buildPodsColumns(deps: Readonly<PodsColumnDeps>): DuncitColumn<P
           ? `${p.attendance.attended_seats}/${p.attendance.booked_seats}`
           : '',
     },
-    { field: 'pod_hits', headerName: t('admin.pods.colHits'), type: 'number', width: 90, cellRenderer: renderHits, valueGetter: (p) => p.pod_hits },
+    {
+      field: 'pod_hits',
+      headerName: t('admin.pods.colHits'),
+      type: 'number',
+      width: 90,
+      // Opens who viewed the pod; anonymous views share one "Anonymous" row.
+      cellRenderer: (p: PodRow) => <PodViewsValue podDocId={p.id} podTitle={p.pod_title} views={p.pod_hits} compact />,
+      valueGetter: (p) => p.pod_hits,
+    },
     {
       field: 'is_active',
       headerName: t('shell.common.status'),

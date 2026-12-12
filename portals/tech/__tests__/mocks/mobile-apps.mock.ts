@@ -173,3 +173,10 @@ export const venueApp = (over: Partial<MobileApp> = {}): MobileApp => ({
   ios: mobilePlatform({ platform: 'IOS', identifier: 'test.example.venue', release_targets: ['TESTFLIGHT', 'APP_REVIEW'] }),
   ...over,
 });
+
+/**
+ * Another studio app (Host Studio, Club Admin Studio, Brand Studio, Gig Jobs): public and built like
+ * Venue Studio, under its own name and address.
+ */
+export const studioApp = (app: string, slug: string, name: string, over: Partial<MobileApp> = {}): MobileApp =>
+  venueApp({ app: app as MobileApp['app'], slug, name, ...over });

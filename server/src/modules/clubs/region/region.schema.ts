@@ -135,6 +135,8 @@ export const regionTypeDefs = /* GraphQL */ `
     region, which is what keeps a manager inside their own patch.
     """
     regionPodAttendees(pod_doc_id: ID!): [AdminPodAttendee!]!
+    "Who opened one pod in the caller's region — the region twin of podViewers, gated on the pod belonging to the region."
+    regionPodViewers(pod_doc_id: ID!, page: Int, page_size: Int): PodViewersPage!
     "Full action trail of one pod in the caller's region, newest first."
     regionPodAuditLogs(pod_doc_id: ID!): [PodAuditLog!]!
     """

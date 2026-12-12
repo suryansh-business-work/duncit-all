@@ -7,22 +7,25 @@ import { useTranslation } from '@duncit/shell';
 import { useConfirm, notifyError, notifySuccess } from '@duncit/dialogs';
 import { formatDateTime } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
+import { appEntry } from '../../mobile-apps/apps';
 import { GENERATE_IOS_SIGNING, type AppBuildApp, type AppBuildSettings } from '../queries';
 
 interface Props {
-  /** Whose signing: Duncit CRM and Venue Studio sign with the same certificate and a profile of their own. */
+  /** Whose signing: Duncit CRM and every studio app sign with the same certificate and a profile of their own. */
   app: AppBuildApp;
   settings: AppBuildSettings;
   /** Re-reads the settings so the card shows the identity just made. */
   onGenerated: () => Promise<unknown>;
 }
 
+type Translate = ReturnType<typeof useTranslation>['t'];
+
 /** The notice for an app that signs with the member app's certificate; the member app has none. */
-const SHARED_CERTIFICATE_KEY: Record<AppBuildApp, string> = {
-  DUNCIT: '',
-  CRM: 'techMobile.signingSharedCertificate',
-  VENUE: 'techMobile.signingSharedCertificateVenue',
-};
+function sharedCertificateNotice(t: Translate, app: AppBuildApp): string {
+  if (app === 'DUNCIT') return '';
+  if (app === 'CRM') return t('techMobile.signingSharedCertificate');
+  return t('techMobile.signingSharedCertificateStudio', { vars: { app: t(appEntry(app).labelKey) } });
+}
 
 /** Where iOS signing stands: no key, a key but no identity yet, or the identity builds sign with. */
 function SigningStatus({ settings }: Readonly<{ settings: AppBuildSettings }>) {
@@ -63,6 +66,7 @@ export default function AppStoreCard({ app, settings, onGenerated }: Readonly<Pr
   const navigate = useNavigate();
   const confirm = useConfirm();
   const [generate, { loading }] = useMutation(GENERATE_IOS_SIGNING);
+  const notice = sharedCertificateNotice(t, app);
   const actionKey = settings.ios_signing ? 'tech.appBuilds.iosSigningRegenerate' : 'tech.appBuilds.iosSigningGenerate';
 
   const onGenerate = async () => {
@@ -92,7 +96,7 @@ export default function AppStoreCard({ app, settings, onGenerated }: Readonly<Pr
             </Typography>
           </Stack>
           <SigningStatus settings={settings} />
-          {SHARED_CERTIFICATE_KEY[app] && <Alert severity="info">{t(SHARED_CERTIFICATE_KEY[app])}</Alert>}
+          {notice && <Alert severity="info">{notice}</Alert>}
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {t('tech.appBuilds.appStoreHint')}
           </Typography>

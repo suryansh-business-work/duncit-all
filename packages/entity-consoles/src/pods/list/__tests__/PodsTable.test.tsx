@@ -86,7 +86,6 @@ const makeProps = (rows: PodRow[]) => ({
   clubLocation: () => '',
   venueName: (id: string) => `Venue<${id}>`,
   locName: (id: string) => `Loc<${id}>`,
-  minPax: () => 0,
   onEdit: vi.fn(),
   onQuickEdit: vi.fn(),
   onDelete: vi.fn(),
@@ -135,6 +134,15 @@ describe('PodsTable', () => {
     expect(screen.getByTestId('row-safe').style.backgroundColor).toBe('');
     expect(screen.getByTestId('row-none').style.backgroundColor).toBe('');
     expect(screen.getByTestId('row-gone').style.backgroundColor).toBe('');
+  });
+
+  it('tints a live pod below its minimum people (the venue\'s 8, not the activity\'s 3)', async () => {
+    const short = makePod({ id: 'short', seats_taken: 5, min_people: 8, min_people_source: 'VENUE' });
+    const full = makePod({ id: 'full', seats_taken: 8, min_people: 8, min_people_source: 'VENUE' });
+    render(<PodsTable {...makeProps([short, full])} />);
+
+    expect((await screen.findByTestId('row-short')).style.backgroundColor).not.toBe('');
+    expect(screen.getByTestId('row-full').style.backgroundColor).toBe('');
   });
 
   it('leaves the products column out while the products flag is off', async () => {

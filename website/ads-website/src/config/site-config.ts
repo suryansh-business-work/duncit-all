@@ -56,6 +56,8 @@ const build = (t: SiteTranslate) => ({
       { label: t('website.ads.nav.design'), href: '#design' },
       { label: t('website.ads.nav.how'), href: '#how' },
       { label: t('website.ads.nav.why'), href: '#why' },
+      // Every Duncit app, on the main site.
+      { label: t('website.nav.apps'), href: `${mainSiteUrl}/apps` },
     ],
     login: { label: t('website.ads.nav.login'), href: portalUrl },
     signup: { label: t('website.ads.nav.signup'), href: portalUrl },

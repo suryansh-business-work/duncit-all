@@ -621,6 +621,12 @@ export const clubAdminService = {
     return paymentService.tableForPod(podDocId, query);
   },
 
+  async podViewers(actor: Actor, podDocId: string, page?: number | null, pageSize?: number | null) {
+    await this.assertClubAdminForPod(actor, podDocId);
+    const { listPodViewers } = await import('@modules/pods/pod/pod.views');
+    return listPodViewers(podDocId, page, pageSize);
+  },
+
   async podFeedback(actor: Actor, podDocId: string, limit?: number | null) {
     await this.assertClubAdminForPod(actor, podDocId);
     const { bouncerService } = await import('@modules/support/bouncer/bouncer.service');

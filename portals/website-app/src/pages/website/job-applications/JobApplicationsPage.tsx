@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { useApolloClient, useMutation } from '@apollo/client/react';
-import { Stack } from '@mui/material';
+import { useSearchParams } from 'react-router';
+import { Alert, Stack } from '@mui/material';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { DuncitIconButton } from '@duncit/buttons';
+import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { DuncitTable, useApolloTableFetch, type DuncitColumn } from '@duncit/table';
 import { PageHeader, StatusChip } from '@duncit/ui';
 import { useDateFormat } from '@duncit/app-settings';
@@ -38,7 +39,16 @@ export default function JobApplicationsPage() {
   const { formatDateTime } = useDateFormat();
   const [open, setOpen] = useState<JobApplication | null>(null);
 
-  const fetchRows = useApolloTableFetch<JobApplication>(client, JOB_APPLICATIONS_TABLE, 'jobApplicationsTable');
+  // `?job=<id>` is how Careers links to one opening's applications.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const jobId = searchParams.get('job');
+  const fetchRows = useApolloTableFetch<JobApplication>(
+    client,
+    JOB_APPLICATIONS_TABLE,
+    'jobApplicationsTable',
+    { extraFilters: jobId ? [{ field: 'role_content_id', op: 'eq', value: jobId }] : [] },
+    [jobId],
+  );
 
   const columns = useMemo<DuncitColumn<JobApplication>[]>(() => {
     const renderActions = (row: JobApplication) => (
@@ -85,7 +95,20 @@ export default function JobApplicationsPage() {
   return (
     <Stack spacing={2}>
       <PageHeader title="Job Applications" titleWeight={700} />
+      {jobId && (
+        <Alert
+          severity="info"
+          action={
+            <DuncitButton size="small" color="inherit" onClick={() => setSearchParams({})}>
+              {t('websiteApp.jobs.showAll')}
+            </DuncitButton>
+          }
+        >
+          {t('websiteApp.jobs.oneJob')}
+        </Alert>
+      )}
       <DuncitTable<JobApplication>
+        key={jobId ?? 'all'}
         tableId="website-job-applications"
         columns={columns}
         fetchRows={fetchRows}

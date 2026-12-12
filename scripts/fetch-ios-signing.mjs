@@ -18,10 +18,11 @@
  * DUNCIT_RELEASE_EMAIL + DUNCIT_RELEASE_PASSWORD, RUNNER_TEMP, GITHUB_ENV.
  * APP=CRM (crm-ios-build) asks for the Duncit CRM app's identity instead: the
  * same certificate with the CRM bundle ID's own App Store profile, which the
- * server makes on first use — so that one is a mutation. APP=VENUE
- * (venue-ios-build) does the same for Venue Studio through appIosSigningBundle.
+ * server makes on first use — so that one is a mutation. APP=VENUE, HOST,
+ * CLUB, BRAND or GIG (studio-ios-build) does the same for that studio app
+ * through appIosSigningBundle.
  *
- * `--check` (the CRM and Venue preflights) writes no file and moves no key: it
+ * `--check` (the CRM and studio preflights) writes no file and moves no key: it
  * sets the step outputs `ready` (true/false) and `reason`. A signing server
  * that is not set up for the app yet is ready=false with exit 0, so a
  * push can skip the macOS build instead of failing it; anything else (no
@@ -36,11 +37,20 @@ import { createCiClient, describeError, MISSING_CREDENTIALS } from './lib/ci-rep
 const GRAPHQL_URL = process.env.DUNCIT_GRAPHQL_URL || 'https://server.duncit.com/graphql';
 const APP = (process.env.APP || '').trim().toUpperCase();
 const CRM = APP === 'CRM';
-const VENUE = APP === 'VENUE';
+/** The studio apps, by the name their signing is announced under. */
+const STUDIO_NAMES = {
+  VENUE: 'Venue Studio',
+  HOST: 'Host Studio',
+  CLUB: 'Club Admin Studio',
+  BRAND: 'Brand Studio',
+  GIG: 'Gig Jobs',
+};
+const STUDIO = Object.hasOwn(STUDIO_NAMES, APP) ? APP : '';
+const APP_NAME = STUDIO ? STUDIO_NAMES[STUDIO] : 'Duncit CRM';
 const CHECK = process.argv.includes('--check');
 
 /**
- * What a signing server answers while it is not set up for the CRM or Venue app yet,
+ * What a signing server answers while it is not set up for the CRM or a studio app yet,
  * each a step a person has to take — never a code fault worth a red build.
  */
 const NOT_SET_UP = [
@@ -50,10 +60,15 @@ const NOT_SET_UP = [
   },
   {
     match: /Cannot query field "appIosSigningBundle"/,
-    reason: 'The signing server does not have Venue Studio iOS signing yet: it arrives with the next production deploy (merge staging into main).',
+    reason: `The signing server does not have ${APP_NAME} iOS signing yet: it arrives with the next production deploy (merge staging into main).`,
+  },
+  {
+    // A server from before this app was registered does not know its name.
+    match: /does not exist in "AppBuildApp" enum/,
+    reason: `The signing server does not know ${APP_NAME} yet: it arrives with the next production deploy (merge staging into main).`,
   },
   { match: /Duncit CRM bundle ID/ },
-  { match: /Venue Studio bundle ID/ },
+  { match: new RegExp(`${APP_NAME} bundle ID`) },
   { match: /No iOS signing files yet/ },
   { match: /App Store Connect is not connected/ },
 ];
@@ -86,9 +101,9 @@ function signingQuery() {
   crmIosSigningBundle {${FIELDS}  }
 }`;
   }
-  if (VENUE) {
-    return `mutation VenueIosSigningBundle {
-  appIosSigningBundle(app: VENUE) {${FIELDS}  }
+  if (STUDIO) {
+    return `mutation StudioIosSigningBundle {
+  appIosSigningBundle(app: ${STUDIO}) {${FIELDS}  }
 }`;
   }
   return `query IosSigningBundle {
@@ -148,7 +163,7 @@ try {
   if (notSetUp) {
     const reason = notSetUp.reason ?? message;
     writeOutputs({ ready: false, reason });
-    console.log(`::warning title=${VENUE ? 'Venue Studio' : 'Duncit CRM'} iOS signing is not set up::${reason}`);
+    console.log(`::warning title=${APP_NAME} iOS signing is not set up::${reason}`);
     process.exit(0);
   }
   console.error(`✗ fetch-ios-signing: ${message}`);

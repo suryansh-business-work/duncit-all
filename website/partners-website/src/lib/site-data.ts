@@ -1,3 +1,4 @@
+import { WEBSITE_STUDIO_APPS_QUERY, siteStudioApps, type SiteStudioApp } from '@duncit/brand/studio-apps';
 import {
   SITE_BRANDING_QUERY,
   resolveSiteBranding,
@@ -105,6 +106,14 @@ export async function fetchPolicies(): Promise<SitePolicy[]> {
     }
   `);
   return data?.publicPolicies ?? [];
+}
+
+export type { SiteStudioApp };
+
+/** The studio apps and their live store pages; empty, with a build-log line, when the read fails (@duncit/brand/studio-apps). */
+export async function fetchStudioApps(): Promise<SiteStudioApp[]> {
+  const data = await gqlFetch<{ studioApps: SiteStudioApp[] | null }>(WEBSITE_STUDIO_APPS_QUERY);
+  return siteStudioApps(data?.studioApps, 'partners.duncit.com');
 }
 
 export interface SiteNavLink {

@@ -17,21 +17,37 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 interface Props {
   trend: Array<{ date: string; count: number }>;
   loading: boolean;
+  /** Another daily series on the same chart (money collected); pods created when omitted. */
+  title?: string;
+  hint?: string;
+  emptyText?: string;
+  /** How a value reads on the axis and in the tooltip (₹ for money). */
+  formatValue?: (value: number) => string;
+  tone?: 'secondary' | 'success';
 }
 
-/** How many pods were created each day — is the supply growing or stalling? */
-export default function PodTrendChart({ trend, loading }: Readonly<Props>) {
+/** One bar per day — how many pods were created (is supply growing or stalling?), or what they took. */
+export default function PodTrendChart({
+  trend,
+  loading,
+  title,
+  hint,
+  emptyText,
+  formatValue = String,
+  tone = 'secondary',
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const hasData = trend.some((day) => day.count > 0);
+  const heading = title ?? t('admin.podsDashboard.podsCreated');
 
   const data = {
     labels: trend.map((day) => format(parseISO(day.date), 'd MMM')),
     datasets: [
       {
-        label: t('admin.podsDashboard.podsCreated'),
+        label: heading,
         data: trend.map((day) => day.count),
-        backgroundColor: '#7c3aed',
+        backgroundColor: theme.palette[tone].main,
         borderRadius: 6,
         maxBarThickness: 18,
       },
@@ -49,6 +65,7 @@ export default function PodTrendChart({ trend, loading }: Readonly<Props>) {
         bodyColor: theme.palette.text.primary,
         borderColor: theme.palette.divider,
         borderWidth: 1,
+        callbacks: { label: (item) => `${heading}: ${formatValue(Number(item.raw))}` },
       },
     },
     scales: {
@@ -61,7 +78,7 @@ export default function PodTrendChart({ trend, loading }: Readonly<Props>) {
       y: {
         beginAtZero: true,
         grid: { color: theme.palette.divider },
-        ticks: { color: theme.palette.text.secondary, precision: 0 },
+        ticks: { color: theme.palette.text.secondary, precision: 0, callback: (value) => formatValue(Number(value)) },
       },
     },
   };
@@ -70,23 +87,23 @@ export default function PodTrendChart({ trend, loading }: Readonly<Props>) {
     <Card variant="outlined" sx={{ borderRadius: 3 }}>
       <CardContent>
         <Typography variant="subtitle1" sx={{ fontWeight: 900 }}>
-          {t('admin.podsDashboard.podsCreated')}
+          {heading}
         </Typography>
         <Typography variant="caption" sx={{
           color: "text.secondary"
         }}>
-          {t('admin.podsDashboard.trendHint')}
+          {hint ?? t('admin.podsDashboard.trendHint')}
         </Typography>
         <Box sx={{ height: 260, mt: 2 }}>
           {hasData ? (
-            <Bar data={data} options={options} role="img" aria-label={t('admin.podsDashboard.podsCreated')} />
+            <Bar data={data} options={options} role="img" aria-label={heading} />
           ) : (
             <Typography
               sx={{
                 color: "text.secondary",
                 pt: 4
               }}>
-              {loading ? 'Loading pod activity…' : 'No pods were created in this period.'}
+              {loading ? t('admin.podsDashboard.loadingTrend') : (emptyText ?? t('admin.podsDashboard.noneCreated'))}
             </Typography>
           )}
         </Box>

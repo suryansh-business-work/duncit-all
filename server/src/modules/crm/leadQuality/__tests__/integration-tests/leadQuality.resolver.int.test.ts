@@ -9,6 +9,7 @@ import { crmService } from '@modules/crm/crm/crm.service';
 import { leadQualityResolvers as Q } from '../../leadQuality.resolver';
 import { leadResearchResolvers as R } from '@modules/crm/leadResearch/leadResearch.resolver';
 import { LeadQualityModel } from '../../leadQuality.model';
+import { LEAD_MODELS } from '@modules/crm/crm/leadModels';
 
 /**
  * The API every surface uses: CRM staff only, MCP calls attributed as MCP,
@@ -124,6 +125,23 @@ describe('search and analytics', () => {
     expect(analytics.trend[0]).toMatchObject({ leads: 3 });
     const one = await Q.Query.crmLeadQualityAnalytics({}, { entity_type: 'HOST_LEAD' }, crm);
     expect(one.by_type.map((t) => t.entity_type)).toEqual(['HOST_LEAD']);
+  });
+
+  it('lists the newest first, and of leads made in the same millisecond the one made last', async () => {
+    await venue('First Venue', 'firstvenue');
+    await venue('Second Venue', 'secondvenue');
+    await crmService.createHostLead({ host_name: 'Third Host', city: 'Lucknow', instagram_link: 'https://www.instagram.com/thirdhost/' });
+    await venue('Latest Venue', 'latestvenue');
+    // Same instant for the first three (written past Mongoose, which keeps created_at immutable); the last stays newer.
+    const same = new Date('2026-12-01T10:00:00.000Z');
+    await LEAD_MODELS.VENUE_LEAD.collection.updateMany({ venue_name: { $in: ['First Venue', 'Second Venue'] } }, { $set: { created_at: same } });
+    await LEAD_MODELS.HOST_LEAD.collection.updateMany({ host_name: 'Third Host' }, { $set: { created_at: same } });
+
+    const page = await Q.Query.searchCrmLeads({}, { input: { sort: 'NEWEST', page_size: 10 } }, crm);
+    expect(page.rows.map((r) => r.name)).toEqual(['Latest Venue', 'Third Host', 'Second Venue', 'First Venue']);
+    // The database's own order decides which two of three venues fill a page of two.
+    const venues = await Q.Query.searchCrmLeads({}, { input: { sort: 'NEWEST', entity_types: ['VENUE_LEAD'], page_size: 2 } }, crm);
+    expect(venues.rows.map((r) => r.name)).toEqual(['Latest Venue', 'Second Venue']);
   });
 });
 

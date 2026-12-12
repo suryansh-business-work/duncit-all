@@ -9,6 +9,7 @@ import type {
   CreatePodHostCategory,
   CreatePodVenue,
 } from '../create-pod.types';
+import { HostLockedNote } from '../HostLockedNote';
 import { PickedVenueNote, usePickedVenueLock } from '../PickedVenueNote';
 import { HostCategoryField } from './HostCategoryField';
 import { PodModeField } from './PodModeField';
@@ -54,6 +55,7 @@ export function WhatStep({
         </TourAnchor>
       )}
       {venueLocked ? null : <PodModeField form={form} pinnedClub={pinnedClub} />}
+      <HostLockedNote kind="schedule" />
     </YStack>
   );
 }

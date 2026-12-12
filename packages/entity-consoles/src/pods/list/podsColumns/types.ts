@@ -11,8 +11,6 @@ export interface PodsColumnDeps {
   clubLocation: (id: string) => string;
   venueName: (id: string) => string;
   locName: (id: string) => string;
-  /** The club's sub-category minimum people (0 = none). */
-  minPax: (clubId: string) => number;
   onEdit: (p: PodRow) => void;
   onQuickEdit: (p: PodRow) => void;
   onDelete: (p: PodRow) => void;

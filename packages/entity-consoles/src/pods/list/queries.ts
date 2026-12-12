@@ -25,6 +25,8 @@ export const PODS = gql`
       pod_hits
       pod_attendees
       seats_taken
+      min_people
+      min_people_source
       attendance { attended_seats booked_seats recorded }
       pod_description
       pod_date_time
@@ -72,6 +74,11 @@ export interface PodRow extends PodVisibilityFields {
   pod_attendees?: string[] | null;
   /** Seats held — attendees plus every extra seat a multi-seat booking bought. */
   seats_taken?: number | null;
+  /** The fewest people this pod needs: the highest of its activity's, its venue's
+   * and its own paid-guest floor (host included). 0 = none. Server-computed. */
+  min_people?: number | null;
+  /** Which of the three set `min_people`. */
+  min_people_source?: 'ACTIVITY' | 'VENUE' | 'POD' | null;
   /** Seats scanned in at the door — what a completed pod settles on. */
   attendance?: { attended_seats: number; booked_seats: number; recorded: boolean } | null;
   pod_date_time?: string | null;
@@ -123,6 +130,8 @@ const POD_ROW_FIELDS = gql`
     pod_hits
     pod_attendees
     seats_taken
+    min_people
+    min_people_source
     attendance { attended_seats booked_seats recorded }
     pod_description
     pod_date_time

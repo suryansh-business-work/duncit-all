@@ -4,7 +4,7 @@ import { Alert, Card, CardContent, MenuItem, Stack, TextField, Typography } from
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
-import { APP_BUILDS_TABLE_OF, type AppBuildPlatform, type AppBuildRow } from '../../app-builds/queries';
+import { appBuildsTableOf, type AppBuildPlatform, type AppBuildRow } from '../../app-builds/queries';
 import { targetKey } from '../labels';
 import type { MobileApp, ReleasePreflight } from '../queries';
 import { useReleaseDialog } from '../release/useReleaseDialog';
@@ -28,9 +28,13 @@ const isPushable = (row: AppBuildRow): boolean =>
 export default function PushToTesting({ app, platform, targets, onPushed }: Readonly<Props>) {
   const { t } = useTranslation();
   const isPrivate = app.audience === 'ORGANIZATION';
+  const tableOf = appBuildsTableOf(app.app);
   const { data, error } = useQuery<{ appBuildsTable: { rows: AppBuildRow[] } }>(
-    APP_BUILDS_TABLE_OF[app.app],
-    { variables: { platform, app_env: 'PRODUCTION', query: { page: 1, page_size: PICKER_SIZE } }, fetchPolicy: 'cache-and-network' }
+    tableOf.document,
+    {
+      variables: { platform, app_env: 'PRODUCTION', query: { page: 1, page_size: PICKER_SIZE }, ...tableOf.variables },
+      fetchPolicy: 'cache-and-network',
+    }
   );
   const builds = (data?.appBuildsTable.rows ?? []).filter(isPushable);
   const [chosen, setChosen] = useState('');

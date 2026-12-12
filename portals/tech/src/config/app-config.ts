@@ -1,5 +1,12 @@
 import { parseEnvRoles, type AppConfig } from '@duncit/shell';
 import { SIMULATOR_NAV } from './simulator-nav';
+import { MOBILE_APP_LIST, MOBILE_APPS_PATH, type MobileAppAudience } from '../pages/mobile-apps/apps';
+
+/** Who each mobile application is for, as its sidebar entry says. */
+const AUDIENCE_CAPTION: Record<MobileAppAudience, { caption: string; captionKey: string }> = {
+  PUBLIC: { caption: 'Public application', captionKey: 'techMobile.audiencePublic' },
+  ORGANIZATION: { caption: 'Organization only', captionKey: 'techMobile.audienceOrganization' },
+};
 
 /**
  * Per-app configuration. Single source of truth for the shared shell
@@ -166,27 +173,17 @@ export const appConfig = {
       ],
     },
     {
-      // The two applications this repository builds. One entry each: builds,
-      // testing, releases, listing and settings are tabs inside.
+      // The applications this repository builds (MOBILE_APP_LIST). One entry each:
+      // builds, testing, releases, listing and settings are tabs inside.
       label: 'Mobile Applications', labelKey: 'techMobile.navTitle',
       icon: 'installMobile',
       children: [
         { label: 'Overview', labelKey: 'shell.nav.overview', to: '/mobile-apps', icon: 'dashboard' },
-        {
-          label: 'Duncit', labelKey: 'techMobile.appDuncit',
-          to: '/mobile-apps/duncit', icon: 'installMobile', featured: true,
-          caption: 'Public application', captionKey: 'techMobile.audiencePublic',
-        },
-        {
-          label: 'Duncit CRM', labelKey: 'techMobile.appDuncitCrm',
-          to: '/mobile-apps/duncit-crm', icon: 'shield', featured: true,
-          caption: 'Organization only', captionKey: 'techMobile.audienceOrganization',
-        },
-        {
-          label: 'Venue Studio', labelKey: 'techMobile.appVenueStudio',
-          to: '/mobile-apps/venue-studio', icon: 'storefront', featured: true,
-          caption: 'Public application', captionKey: 'techMobile.audiencePublic',
-        },
+        ...MOBILE_APP_LIST.map((entry) => ({
+          label: entry.label, labelKey: entry.labelKey,
+          to: `${MOBILE_APPS_PATH}/${entry.slug}`, icon: entry.icon, featured: true,
+          ...AUDIENCE_CAPTION[entry.audience],
+        })),
       ],
     },
     SIMULATOR_NAV,

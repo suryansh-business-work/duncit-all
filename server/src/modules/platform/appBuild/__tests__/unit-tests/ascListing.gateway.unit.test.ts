@@ -1,8 +1,10 @@
 import {
   attachBuild,
+  draftAppInfo,
   editableAppInfo,
   ensureAppStoreVersion,
   listCategories,
+  openAppStoreVersion,
   setPrimaryCategory,
   upsertAppInfoLocalization,
   upsertReviewDetail,
@@ -53,6 +55,21 @@ describe('editableAppInfo', () => {
     await expect(editableAppInfo('t', 'app1')).rejects.toThrow('App Store Connect has no app information record for this app yet.');
     get.mockResolvedValue({});
     await expect(editableAppInfo('t', 'app1')).rejects.toThrow('no app information record');
+  });
+});
+
+describe('draftAppInfo', () => {
+  it('is the record still open for edits', async () => {
+    get.mockResolvedValue({ data: [{ id: 'live', attributes: { state: 'READY_FOR_SALE' } }, { id: 'draft', attributes: { state: 'PREPARE_FOR_SUBMISSION' } }] });
+    await expect(draftAppInfo('t', 'app1')).resolves.toBe('draft');
+    expect(get).toHaveBeenCalledWith('t', '/apps/app1/appInfos?limit=10');
+  });
+
+  it('is null for a live app with no draft, never the live record', async () => {
+    get.mockResolvedValue({ data: [{ id: 'live', attributes: { state: 'READY_FOR_SALE' } }] });
+    await expect(draftAppInfo('t', 'app1')).resolves.toBeNull();
+    get.mockResolvedValue({});
+    await expect(draftAppInfo('t', 'app1')).resolves.toBeNull();
   });
 });
 
@@ -124,6 +141,28 @@ describe('ensureAppStoreVersion', () => {
     post.mockResolvedValue({ data: { id: 'v1' } });
     await expect(ensureAppStoreVersion('t', 'app1', '1.0.0', 'c')).resolves.toEqual({ id: 'v1', first: true });
     expect(get.mock.calls[0][1]).toContain('/apps/app1/appStoreVersions?');
+  });
+});
+
+describe('openAppStoreVersion', () => {
+  it('is the open version, left as it is, and whether it is the app’s first', async () => {
+    get.mockResolvedValue({ data: [{ id: 'v1', attributes: { appStoreState: 'READY_FOR_SALE' } }, { id: 'v2', attributes: { appStoreState: 'PREPARE_FOR_SUBMISSION' } }] });
+    await expect(openAppStoreVersion('t', 'app1')).resolves.toEqual({ id: 'v2', first: false });
+    expect(get).toHaveBeenCalledWith('t', '/apps/app1/appStoreVersions?filter%5Bplatform%5D=IOS&limit=10');
+    expect(patch).not.toHaveBeenCalled();
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('marks the only version as the first', async () => {
+    get.mockResolvedValue({ data: [{ id: 'v1', attributes: { appStoreState: 'PREPARE_FOR_SUBMISSION' } }] });
+    await expect(openAppStoreVersion('t', 'app1')).resolves.toEqual({ id: 'v1', first: true });
+  });
+
+  it('is null when every version is live or in review', async () => {
+    get.mockResolvedValue({ data: [{ id: 'v1', attributes: { appStoreState: 'READY_FOR_SALE' } }, { id: 'v2', attributes: { appStoreState: 'WAITING_FOR_REVIEW' } }] });
+    await expect(openAppStoreVersion('t', 'app1')).resolves.toBeNull();
+    get.mockResolvedValue({});
+    await expect(openAppStoreVersion('t', 'app1')).resolves.toBeNull();
   });
 });
 

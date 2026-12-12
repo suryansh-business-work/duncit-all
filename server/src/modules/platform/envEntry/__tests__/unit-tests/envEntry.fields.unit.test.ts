@@ -78,6 +78,36 @@ describe('the env registry (env-registry.json)', () => {
     });
   });
 
+  it('keeps the app tab a field is shown under, and refuses a blank one', () => {
+    const doc = minimal();
+    (doc.categories as any).GOOGLE_PLAY.fields[0].tab = 'Duncit CRM';
+    const parsed = parseEnvRegistry(doc);
+    expect(parsed.categories.get('GOOGLE_PLAY')?.fields[0].tab).toBe('Duncit CRM');
+    expect(parsed.categories.get('EMAIL')?.fields[0]).not.toHaveProperty('tab');
+    (doc.categories as any).GOOGLE_PLAY.fields[0].tab = ' ';
+    expect(() => parseEnvRegistry(doc)).toThrow('GOOGLE_PLAY.api_key needs a non-empty "tab"');
+  });
+
+  it('puts each app-specific Play and App Store field under its app tab, the shared ones above the tabs', () => {
+    const tabs = (category: 'GOOGLE_PLAY' | 'APP_STORE_CONNECT') =>
+      Object.fromEntries(CATEGORY_FIELDS[category].map((field) => [field.name, field.tab ?? null]));
+    expect(tabs('GOOGLE_PLAY')).toMatchObject({
+      service_account_json: null,
+      reports_bucket: null,
+      package_name: 'Duncit',
+      app_links_sha256: 'Duncit',
+      crm_service_account_json: 'Duncit CRM',
+      gig_package_name: 'Gig Jobs',
+    });
+    expect(tabs('APP_STORE_CONNECT')).toMatchObject({
+      issuer_id: null,
+      private_key: null,
+      bundle_id: 'Duncit',
+      crm_demo_server_url: 'Duncit CRM',
+      club_bundle_id: 'Club Admin Studio',
+    });
+  });
+
   it('refuses a document missing a category, naming it', () => {
     const doc = minimal();
     delete (doc.categories as Record<string, unknown>).EMAIL;

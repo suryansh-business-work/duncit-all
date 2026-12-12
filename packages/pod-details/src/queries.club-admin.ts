@@ -5,6 +5,7 @@ import {
   FEEDBACK_SELECTION,
   HOST_SELECTION,
   PAYMENTS_SELECTION,
+  VIEWERS_SELECTION,
 } from './queries';
 
 /**
@@ -70,3 +71,11 @@ export const CLUB_ADMIN_POD_FEEDBACK = gql`
 // `@duncit/host-pod-actions`' attendance view — behind a warning, beside the
 // host's own marking path — so there is ONE document for that mutation and one
 // place that decides what has to be true before it runs (rule 34).
+
+export const CLUB_ADMIN_POD_VIEWERS = gql`
+  query ClubAdminPodViewersDetail($id: ID!, $page: Int, $pageSize: Int) {
+    podViewers: clubAdminPodViewers(pod_doc_id: $id, page: $page, page_size: $pageSize) {
+      ${VIEWERS_SELECTION}
+    }
+  }
+`;

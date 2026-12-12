@@ -19,7 +19,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useRefetchOnFocus } from '@/hooks/useRefetchOnFocus';
-import { useMirrorLikeToExplore } from './podDetailsEffects';
+import { useCountPodView, useMirrorLikeToExplore } from './podDetailsEffects';
 import { PodDetailsContent } from './PodDetailsContent';
 import { PodDetailsOverlays } from './PodDetailsOverlays';
 import { usePodDetailActions } from './usePodDetailActions';
@@ -53,6 +53,7 @@ export function PodDetailsScreen() {
     savedInitially,
   );
   const actions = usePodDetailActions(pod, refetch);
+  useCountPodView(podId);
   // A virtual pod is joined from anywhere, so its listing city is not a place
   // the viewer has to be in. Mirrors mWeb.
   const locationPrompt = useLocationMismatch(

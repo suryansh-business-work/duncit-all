@@ -9,12 +9,14 @@ import Block from '../../components/page/Block.astro';
 import CtaBand from '../../components/page/CtaBand.astro';
 import PillLink from '../../components/page/PillLink.astro';
 import SolutionCard from '../../components/solutions/SolutionCard.astro';
-import { fetchSolutions } from '../../lib/site-data';
+import StudioApps from '../../components/solutions/StudioApps.astro';
+import { fetchSolutions, fetchStudioApps } from '../../lib/site-data';
 import { getTranslator } from '../../lib/i18n';
 
 const { t } = await getTranslator();
 const s = (key: string) => t(`website.main.solutions.${key}`);
 const groups = groupSolutions(await fetchSolutions());
+const studioApps = await fetchStudioApps();
 ---
 
 <PageLayout
@@ -65,6 +67,9 @@ const groups = groupSolutions(await fetchSolutions());
       </Block>
     ))
   }
+
+  <!-- The partner apps and the stores each one is live on; left out when the build could not read them. -->
+  <StudioApps apps={studioApps} />
 
   <CtaBand kicker={s('ctaKicker')} title={s('ctaHeading')} icon="fa-compass">
     {s('ctaText')}

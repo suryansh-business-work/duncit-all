@@ -25,6 +25,8 @@ import { reelHasAudio } from './pod.reelAudio';
 import { podVisibleTo } from './pod.visibility';
 import { websiteUpcomingPods } from './pod.websiteRail';
 import { podMinAdvanceDaysFor } from './pod.minAdvance';
+import { podMinPeople, type MinPeoplePod } from './pod.minPeople';
+import { listPodViewers } from './pod.views';
 import { websitePodPage, websitePodSitemap } from './pod.websitePage';
 import { canSeeHidden } from '@utils/hidden';
 import { consoleReaders } from '@modules/portals/console-access';
@@ -118,6 +120,11 @@ export const podResolvers = {
       return isHost || isAdminCtx(ctx) ? parent.venue_decline_reason : null;
     },
     reel_has_audio: (parent: any): Promise<boolean | null> => reelHasAudio(parent),
+    // One answer for every console (see pod.minPeople); both fields share one read.
+    min_people: async (parent: MinPeoplePod, _a: unknown, ctx: GraphQLContext): Promise<number> =>
+      (await podMinPeople(ctx, parent)).min_people,
+    min_people_source: async (parent: MinPeoplePod, _a: unknown, ctx: GraphQLContext): Promise<string | null> =>
+      (await podMinPeople(ctx, parent)).source,
     // The contract as the caller's side reads it: the pod type is served to
     // every audience, so the reader's side (host / venue owner) is decided here.
     my_venue_agreement: async (
@@ -265,6 +272,14 @@ export const podResolvers = {
     podCancellationRisk: (_p: unknown, args: { pod_doc_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, POD_READ);
       return podCancellationRisk(args.pod_doc_id);
+    },
+    podViewers: (
+      _p: unknown,
+      args: { pod_doc_id: string; page?: number | null; page_size?: number | null },
+      ctx: GraphQLContext
+    ) => {
+      requireRole(ctx, POD_READ);
+      return listPodViewers(args.pod_doc_id, args.page, args.page_size);
     },
     podDashboard: (_p: unknown, args: { days?: number | null }, ctx: GraphQLContext) => {
       requireRole(ctx, POD_READ);
@@ -532,8 +547,10 @@ export const podResolvers = {
       const user = requireRole(ctx, ADMIN_WRITE);
       return podService.setHidden(args.pod_doc_id, args.hidden, args.reason, user.id);
     },
-    incrementPodHits: async (_p: unknown, args: { pod_doc_id: string }) =>
-      podService.incrementHits(args.pod_doc_id),
+    // Open to everyone: a signed-in view is counted against its viewer, any
+    // other one against the pod's anonymous row (pod.views).
+    incrementPodHits: async (_p: unknown, args: { pod_doc_id: string }, ctx: GraphQLContext) =>
+      podService.incrementHits(args.pod_doc_id, ctx.user?.id ?? null),
     togglePodLike: async (
       _p: unknown,
       args: { pod_doc_id: string },

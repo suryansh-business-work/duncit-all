@@ -44,6 +44,8 @@ export interface EnvFieldValidation {
 export interface EnvFieldDef {
   name: string;
   label: string;
+  /** The app tab the Tech portal shows it under; absent means the category's shared fields, shown above the tabs. */
+  tab?: string;
   secret?: boolean;
   number?: boolean;
   bool?: boolean;
@@ -145,9 +147,11 @@ function readField(raw: unknown, where: string): EnvFieldDef {
   const at = `${where}.${name}`;
   const hint = optionalText(raw, 'hint', at);
   const envKey = optionalText(raw, 'envKey', at);
+  const tab = optionalText(raw, 'tab', at);
   return {
     name,
     label: text(raw, 'label', at),
+    ...(tab === undefined ? {} : { tab }),
     ...(hint === undefined ? {} : { hint }),
     ...flags(raw),
     ...(envKey === undefined ? {} : { envKey }),

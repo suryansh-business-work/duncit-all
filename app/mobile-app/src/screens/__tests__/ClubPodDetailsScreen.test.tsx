@@ -62,6 +62,7 @@ jest.mock('@/components/club-admin/pod-details', () => {
     PodDetailFeedback: stub('feedback'),
     PodDetailAttendees: stub('attendees'),
     PodDetailPayments: stub('payments'),
+    PodDetailViewers: stub('viewers'),
     PodDetailSection: ({
       title,
       testID,
@@ -86,6 +87,7 @@ const POD = {
   pod_title: 'Sunday Smash',
   pod_date_time: '2030-01-06T10:00:00Z',
   club: { club_id: 'smash' },
+  pod_hits: 12,
 };
 
 const mount = (patch: Record<string, unknown> = {}) => {
@@ -133,6 +135,7 @@ describe('ClubPodDetailsScreen', () => {
       'feedback',
       'attendees',
       'payments',
+      'viewers',
     ]) {
       expect(screen.getByTestId(`stub-${name}`)).toBeOnTheScreen();
     }
@@ -141,6 +144,8 @@ describe('ClubPodDetailsScreen', () => {
     expect(mockSeen.club?.club).toBe(POD.club);
     expect(mockSeen.feedback?.podId).toBe('p1');
     expect(mockSeen.payments?.podId).toBe('p1');
+    // Who viewed it — the people behind the Views count.
+    expect(mockSeen.viewers).toMatchObject({ podId: 'p1', views: 12 });
     expect(mockSeen.attendees).toMatchObject({
       rows: state.attendees,
       podDateTime: '2030-01-06T10:00:00Z',

@@ -88,6 +88,19 @@ export const POD_FORM_BUNDLE: NestedCatalogue = {
       reviewReel: 'Pod reel',
       reviewNone: '—',
     },
+    /**
+     * Under every field a host cannot change on their own live pod (the
+     * server's HostUpdatePodInput), in the staff and club-admin editors only.
+     */
+    hostLock: {
+      locked: 'Hosts can’t change this themselves. Your change goes live for the host and every guest as soon as you save.',
+      schedule:
+        'Hosts can’t move the date, time or place themselves: they ask through a change request. Saving a change here moves the pod, and every booked guest is told.',
+      spotsUpOnly:
+        'Hosts can only raise the spots, never lower them or go past the space’s capacity. Lowering them is a change only you can make.',
+      details:
+        'Hosts can change the title, description, photos and reel themselves. The rest of this page only you can change, and it goes live for the host and every guest as soon as you save.',
+    },
     aboutSection: {
       logisticsWhatToBringParkingNotes: 'Logistics, what to bring, parking notes, etc.',
       podInfoAdditionalNotes: 'Pod info / additional notes',

@@ -49,6 +49,10 @@ import {
   HSN_CODE,
   URL_SLUG,
   isUrlSlug,
+  ISO_COUNTRY_CODE,
+  isIsoCountryCode,
+  ISO_CURRENCY_CODE,
+  isIsoCurrencyCode,
   HEX_COLOR,
   isHexColor,
   SVG_PATH_DATA,
@@ -922,6 +926,28 @@ describe('YOUTUBE_URL', () => {
       '',
     ]) {
       expect(isYoutubeUrl(url)).toBe(false);
+    }
+  });
+});
+
+describe('ISO_COUNTRY_CODE / ISO_CURRENCY_CODE', () => {
+  it('accepts two upper-case letters as a country and nothing else', () => {
+    for (const code of ['IN', 'US', 'AE']) {
+      expect(isIsoCountryCode(code)).toBe(true);
+      expect(ISO_COUNTRY_CODE.test(code)).toBe(true);
+    }
+    for (const code of ['', 'I', 'IND', 'in', 'I1', ' IN']) {
+      expect(isIsoCountryCode(code)).toBe(false);
+    }
+  });
+
+  it('accepts three upper-case letters as a currency and nothing else', () => {
+    for (const code of ['INR', 'USD', 'AED']) {
+      expect(isIsoCurrencyCode(code)).toBe(true);
+      expect(ISO_CURRENCY_CODE.test(code)).toBe(true);
+    }
+    for (const code of ['', 'IN', 'INRS', 'inr', 'IN1', 'INR ']) {
+      expect(isIsoCurrencyCode(code)).toBe(false);
     }
   });
 });

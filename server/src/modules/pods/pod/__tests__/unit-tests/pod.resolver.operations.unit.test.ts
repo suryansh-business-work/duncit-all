@@ -33,6 +33,7 @@ const primePodRelations = jest.fn(async () => undefined);
 const throwIfClientGone = jest.fn();
 const podCancellationRisk = jest.fn();
 const dashboardLoad = jest.fn();
+const listPodViewers = jest.fn();
 const seesHidden = jest.fn(() => false);
 
 jest.mock('../../pod.service', () => ({
@@ -44,6 +45,7 @@ jest.mock('../../coHost.service', () => ({ coHostService: coHost }));
 jest.mock('../../podMedia.service', () => ({ podMediaService: media }));
 jest.mock('../../pod.cancellationRisk', () => ({ podCancellationRisk: (...a: unknown[]) => podCancellationRisk(...a) }));
 jest.mock('../../pod.dashboard', () => ({ podDashboardService: { load: (...a: unknown[]) => dashboardLoad(...a) } }));
+jest.mock('../../pod.views', () => ({ listPodViewers: (...a: unknown[]) => listPodViewers(...a) }));
 jest.mock('../../pod.loaders', () => ({ primePodRelations: (...a: unknown[]) => primePodRelations(...(a as [])) }));
 jest.mock('@utils/clientPresence', () => ({ throwIfClientGone: (...a: unknown[]) => throwIfClientGone(...a) }));
 jest.mock('@utils/hidden', () => ({ ...jest.requireActual('@utils/hidden'), canSeeHidden: () => seesHidden() }));
@@ -71,6 +73,7 @@ describe('admin-only pod operations', () => {
     ['podRevokePreview', 'Q', { pod_doc_id: 'p' }, podService.revokePreview],
     ['podCancellationRisk', 'Q', { pod_doc_id: 'p' }, podCancellationRisk],
     ['podDashboard', 'Q', { days: 7 }, dashboardLoad],
+    ['podViewers', 'Q', { pod_doc_id: 'p' }, listPodViewers],
     ['createPod', 'M', { input: {} }, podService.create],
     ['updatePod', 'M', { pod_doc_id: 'p', input: {} }, podService.update],
     ['revokePodCancellation', 'M', { pod_doc_id: 'p' }, podService.revokeCancellation],
@@ -90,6 +93,8 @@ describe('admin-only pod operations', () => {
     expect(podService.revokePreview).toHaveBeenCalledWith('p');
     await Q.podCancellationRisk({}, { pod_doc_id: 'p' }, admin());
     expect(podCancellationRisk).toHaveBeenCalledWith('p');
+    await Q.podViewers({}, { pod_doc_id: 'p', page: 2, page_size: 10 }, admin());
+    expect(listPodViewers).toHaveBeenLastCalledWith('p', 2, 10);
     await Q.podDashboard({}, {}, admin());
     expect(dashboardLoad).toHaveBeenLastCalledWith(30);
     await Q.podDashboard({}, { days: 7 }, admin());
@@ -233,7 +238,11 @@ describe('pod reads', () => {
     expect(await Q.podComments({}, { pod_doc_id: 'p' })).toEqual([1]);
     expect(await Q.activePodLocationIds()).toEqual(['l']);
     podService.incrementHits.mockResolvedValue(4);
-    expect(await M.incrementPodHits({}, { pod_doc_id: 'p' })).toBe(4);
+    // A signed-in view is counted against its viewer; any other one is anonymous.
+    expect(await M.incrementPodHits({}, { pod_doc_id: 'p' }, user())).toBe(4);
+    expect(podService.incrementHits).toHaveBeenLastCalledWith('p', 'u1');
+    await M.incrementPodHits({}, { pod_doc_id: 'p' }, anon());
+    expect(podService.incrementHits).toHaveBeenLastCalledWith('p', null);
   });
 });
 

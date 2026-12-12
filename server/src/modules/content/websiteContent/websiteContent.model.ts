@@ -1,4 +1,5 @@
 import { Schema, model, type Document } from 'mongoose';
+import { jobDetailsSchema, type IJobDetails } from '@modules/content/careers/jobDetails.model';
 
 export const WEBSITE_PAGE_TYPES = ['CAREERS', 'NEWSROOM', 'BLOG', 'SOLUTIONS'] as const;
 export type WebsitePageType = (typeof WEBSITE_PAGE_TYPES)[number];
@@ -27,6 +28,8 @@ export interface IWebsiteContent extends Document {
   audience: SolutionAudience | '';
   /** SOLUTIONS only: announced, not on sale yet — the listing marks it. */
   coming_soon: boolean;
+  /** CAREERS only, written by the careers module; absent on a role never edited there. */
+  job?: IJobDetails;
   created_at: Date;
   updated_at: Date;
 }
@@ -47,6 +50,7 @@ const websiteContentSchema = new Schema<IWebsiteContent>(
     sort_order: { type: Number, default: 0 },
     audience: { type: String, enum: [...SOLUTION_AUDIENCES, ''], default: '' },
     coming_soon: { type: Boolean, default: false },
+    job: { type: jobDetailsSchema, default: undefined },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

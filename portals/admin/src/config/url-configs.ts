@@ -28,4 +28,8 @@ export const urlConfigs = {
     return productDomain('mweb_url', environmentUrl({ graphqlUrl, isDevelopment, dev: 'http://localhost:2003', prod: 'https://mweb.duncit.com' }));
   },
   uploadsUrl: siblingUploadsUrl(),
+  /** The Tech console (builds, releases and store listings), as set in Tech › Product Domains; else this environment's own. */
+  get techUrl(): string {
+    return productDomain('tech_url', environmentUrl({ graphqlUrl, isDevelopment, dev: 'http://localhost:2009', prod: 'https://tech.duncit.com' }));
+  },
 };

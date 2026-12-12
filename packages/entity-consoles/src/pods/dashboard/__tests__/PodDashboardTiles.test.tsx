@@ -18,6 +18,7 @@ describe('PodDashboardTiles', () => {
         seats={seats}
         money={money}
         ratings={{ total: 64, overall_average: 4.26 }}
+        attention={{ at_risk: 4, below_minimum: 7 }}
         loading={false}
       />,
     );
@@ -34,11 +35,14 @@ describe('PodDashboardTiles', () => {
     expect(tileText('Average payment')).toContain('₹1,297');
     expect(tileText('Rated')).toContain('4.3');
     expect(tileText('Rated')).toContain('64 ratings');
+    expect(tileText('Cancellation risk')).toContain('4');
+    expect(tileText('Below minimum people')).toContain('7');
+    expect(tileText('Below minimum people')).toContain('Upcoming, fewer booked than needed');
   });
 
   it('links the All pods tile to the pods list and leaves the others unlinked', () => {
     renderWithProviders(
-      <PodDashboardTiles totals={totals} seats={seats} money={money} ratings={null} loading={false} />,
+      <PodDashboardTiles totals={totals} seats={seats} money={money} ratings={null} attention={null} loading={false} />,
     );
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(1);
@@ -53,6 +57,7 @@ describe('PodDashboardTiles', () => {
         seats={null}
         money={null}
         ratings={{ total: 0, overall_average: 0 }}
+        attention={null}
         loading={false}
       />,
     );
@@ -64,11 +69,13 @@ describe('PodDashboardTiles', () => {
     expect(tileText('Average payment')).toContain('₹0');
     expect(tileText('Rated')).toContain('—');
     expect(tileText('Rated')).toContain('0 ratings');
+    expect(tileText('Cancellation risk')).toContain('0');
+    expect(tileText('Below minimum people')).toContain('0');
   });
 
   it('shows a dash and zero ratings when the ratings section is absent', () => {
     renderWithProviders(
-      <PodDashboardTiles totals={totals} seats={seats} money={money} ratings={null} loading={false} />,
+      <PodDashboardTiles totals={totals} seats={seats} money={money} ratings={null} attention={null} loading={false} />,
     );
     expect(tileText('Rated')).toContain('—');
     expect(tileText('Rated')).toContain('0 ratings');
@@ -76,14 +83,14 @@ describe('PodDashboardTiles', () => {
 
   it('shows an ellipsis on every tile while the first read is still loading', () => {
     renderWithProviders(
-      <PodDashboardTiles totals={null} seats={null} money={null} ratings={null} loading />,
+      <PodDashboardTiles totals={null} seats={null} money={null} ratings={null} attention={null} loading />,
     );
-    expect(screen.getAllByText('…')).toHaveLength(10);
+    expect(screen.getAllByText('…')).toHaveLength(12);
   });
 
   it('keeps the last numbers on screen while a refetch is loading', () => {
     renderWithProviders(
-      <PodDashboardTiles totals={totals} seats={seats} money={money} ratings={null} loading />,
+      <PodDashboardTiles totals={totals} seats={seats} money={money} ratings={null} attention={null} loading />,
     );
     expect(screen.queryByText('…')).not.toBeInTheDocument();
     expect(tileText('All pods')).toContain('42');

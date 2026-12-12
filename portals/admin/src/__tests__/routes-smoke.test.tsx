@@ -100,6 +100,7 @@ const ROUTES = [
   '/membership/subscribers',
   '/approvals',
   '/portal-access',
+  '/studio-apps',
   '/upload-settings/portals',
   '/upload-settings/mobile',
   '/upload-settings/mweb',

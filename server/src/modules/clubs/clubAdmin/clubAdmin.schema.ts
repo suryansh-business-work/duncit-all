@@ -295,6 +295,8 @@ export const clubAdminTypeDefs = /* GraphQL */ `
     their own club.
     """
     clubAdminPodAttendees(pod_doc_id: ID!): [AdminPodAttendee!]!
+    "Who opened one pod in the caller's clubs — the club-admin twin of podViewers, gated on assertClubAdminForPod."
+    clubAdminPodViewers(pod_doc_id: ID!, page: Int, page_size: Int): PodViewersPage!
     """
     Payments for ONE pod in the caller's clubs.
 

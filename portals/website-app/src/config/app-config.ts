@@ -23,13 +23,15 @@ export const appConfig = {
   tokenKey: 'website_app_token',
   colorModeKey: 'website_app_color_mode',
   accent: { light: '#93c5fd', main: '#2563eb', hover: '#1d4ed8', active: '#1e40af' },
-  // Blog, Careers, Newsroom and the Reel Slider are managed inside each website
-  // (Websites → a site's tabs); the inboxes stay here.
+  // Blog, Careers, Newsroom and the Reel Slider of a CMS site are managed inside
+  // that website (Websites → a site's tabs); the inboxes and duncit.com's job
+  // posts stay here.
   nav: [
     { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
     { label: 'Websites', labelKey: 'shell.nav.websites', to: '/sites', icon: 'language' },
     { label: 'Newsletter Submission', labelKey: 'shell.nav.newsletterSubmission', to: '/newsletter', icon: 'email' },
     { label: 'Contact Submission', labelKey: 'shell.nav.contactSubmission', to: '/contact-submissions', icon: 'contactMail' },
+    { label: 'Careers', labelKey: 'shell.nav.careers', to: '/careers', icon: 'work' },
     { label: 'Job Applications', labelKey: 'shell.nav.jobApplications', to: '/job-applications', icon: 'personSearch' },
     { label: 'Navigation', labelKey: 'shell.nav.navigation', to: '/navigation', icon: 'accountTree' },
     { label: 'Solutions', labelKey: 'shell.nav.solutions', to: '/solutions', icon: 'widgets' },

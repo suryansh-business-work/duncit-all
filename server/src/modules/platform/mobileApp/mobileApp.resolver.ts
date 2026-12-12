@@ -15,6 +15,7 @@ import {
 import { mobileApp, mobileApps, testMobileConnection } from './mobileApp.service';
 import { mobileAppState, pubMobileAppState } from './mobileApp.state';
 import { applyMobileOwnership, mobileOwnershipReport } from './ownership';
+import { studioApps } from './studioApps';
 import { latestReleasePreflight, releasePreflight } from './preflight';
 import { changePlayRollout, mobileReleaseHistory, type RolloutInput } from './releaseHistory';
 import { addTestFlightBuildToGroup, disableTestFlightPublicLink, testFlight } from './testflight';
@@ -38,6 +39,8 @@ function actor(ctx: GraphQLContext): string {
 
 export const mobileAppResolvers = {
   Query: {
+    // Public: the store pages the apps and websites link to, nothing more.
+    studioApps: () => studioApps(),
     mobileApps: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       actor(ctx);
       return mobileApps();

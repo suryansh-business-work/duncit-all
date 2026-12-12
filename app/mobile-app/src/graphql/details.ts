@@ -584,3 +584,14 @@ export const MobileClubFollowersDocument = gql(`
     }
   }
 `);
+
+/** Count this open of the pod (its views / hits) and record who opened it —
+ * signed in or anonymous — for the staff's "who viewed" list. mWeb does the same. */
+export const IncrementPodHitsDocument = gql(`
+  mutation MobileIncrementPodHits($id: ID!) {
+    incrementPodHits(pod_doc_id: $id) {
+      id
+      pod_hits
+    }
+  }
+`);

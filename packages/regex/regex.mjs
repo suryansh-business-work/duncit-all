@@ -592,3 +592,13 @@ export const isHostname = (v) => {
   const labels = name.split('.');
   return name.length <= MAX_HOSTNAME && labels.length >= 2 && labels.every((label) => HOSTNAME_LABEL.test(label));
 };
+
+/** An ISO 3166-1 alpha-2 country code, upper case (`IN`). Upper-case before calling it. */
+export const ISO_COUNTRY_CODE = /^[A-Z]{2}$/;
+/** Country-code shape check. */
+export const isIsoCountryCode = (v) => ISO_COUNTRY_CODE.test(v);
+
+/** An ISO 4217 currency code, upper case (`INR`). Upper-case before calling it. */
+export const ISO_CURRENCY_CODE = /^[A-Z]{3}$/;
+/** Currency-code shape check. */
+export const isIsoCurrencyCode = (v) => ISO_CURRENCY_CODE.test(v);

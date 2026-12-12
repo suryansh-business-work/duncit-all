@@ -1,4 +1,6 @@
+import { Stack } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
+import HostLockedNote from '../components/HostLockedNote';
 import { PodProductsField } from '@duncit/pod-product-picker';
 import { usePodFormData } from '../context';
 import { filterProductsForClub } from '../product-category';
@@ -22,17 +24,20 @@ export default function ProductsSection() {
   const available = filterProductsForClub(products, club);
 
   return (
-    <Controller
-      control={control}
-      name="product_requests"
-      render={({ field, fieldState }) => (
-        <PodProductsField
-          value={field.value}
-          onChange={field.onChange}
-          products={available}
-          error={fieldState.error?.message}
-        />
-      )}
-    />
+    <Stack spacing={2}>
+      <Controller
+        control={control}
+        name="product_requests"
+        render={({ field, fieldState }) => (
+          <PodProductsField
+            value={field.value}
+            onChange={field.onChange}
+            products={available}
+            error={fieldState.error?.message}
+          />
+        )}
+      />
+      <HostLockedNote />
+    </Stack>
   );
 }

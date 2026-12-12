@@ -150,6 +150,7 @@ export const envEntryResolvers = {
         fields: CATEGORY_FIELDS[category].map((f) => ({
           name: f.name,
           label: f.label,
+          tab: f.tab ?? null,
           secret: !!f.secret,
           number: !!f.number,
           bool: !!f.bool,

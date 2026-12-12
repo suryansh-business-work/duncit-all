@@ -34,9 +34,9 @@ const env = (over: Record<string, string> = {}) =>
 beforeEach(() => env());
 
 describe('Venue Studio in the application list', () => {
-  it('is listed third as a public, phone-only app with staged rollout', async () => {
+  it('is listed third, before the other studio apps, as a public, phone-only app with staged rollout', async () => {
     const apps = await mobileApps();
-    expect(apps.map((a) => a.app)).toEqual(['DUNCIT', 'CRM', 'VENUE']);
+    expect(apps.map((a) => a.app)).toEqual(['DUNCIT', 'CRM', 'VENUE', 'HOST', 'CLUB', 'BRAND', 'GIG']);
     const venue = apps[2];
     expect(venue).toMatchObject({ app: 'VENUE', name: 'Venue Studio', audience: 'PUBLIC', slug: 'venue-studio', staged_rollout: true, supports_tablet: false });
     expect(venue.android).toMatchObject({ identifier: 'com.duncit.venuestudio', distribution: 'PUBLIC', distribution_state: 'NOT_REQUIRED', store_configured: true, shared_account: true });
@@ -102,6 +102,33 @@ describe('ownership with three applications', () => {
   it('flags a Venue Studio row carrying another app’s identifier', async () => {
     await AppBuildModel.create({ build_no: 'V-2', platform: 'ANDROID', app: 'VENUE', status: 'SUCCESS', app_env: 'PRODUCTION', version: '1.0.0', build_number: '9', bundle_id: 'com.duncit.mobile' });
     await AppBuildModel.create({ build_no: 'V-3', platform: 'ANDROID', app: 'VENUE', status: 'SUCCESS', app_env: 'PRODUCTION', version: '1.0.0', build_number: '10', bundle_id: 'com.duncit.venuestudio' });
+    expect(await mobileOwnershipReport()).toMatchObject({ mismatched_builds: 1 });
+  });
+});
+
+describe('the other studio apps', () => {
+  it('read their own store keys, the shared App Store key and the runtime sections Venue Studio reads', async () => {
+    const host = await mobileAppConfig('HOST');
+    const store = host.filter((item) => item.kind === 'STORE_CREDENTIAL').map((item) => item.key);
+    expect(store).toEqual(
+      expect.arrayContaining([
+        'GOOGLE_PLAY_HOST_PACKAGE_NAME',
+        'GOOGLE_PLAY_HOST_SERVICE_ACCOUNT_JSON',
+        'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON',
+        'APP_STORE_CONNECT_HOST_BUNDLE_ID',
+        'APP_STORE_CONNECT_ISSUER_ID',
+      ])
+    );
+    expect(store).not.toContain('GOOGLE_PLAY_VENUE_PACKAGE_NAME');
+    const runtime = (items: typeof host) => items.filter((item) => item.kind === 'RUNTIME').map((item) => item.key);
+    expect(runtime(host)).toEqual(runtime(await mobileAppConfig('VENUE')));
+    expect(runtime(await mobileAppConfig('GIG'))).toEqual(['GOOGLE_OAUTH', 'APPLE_SIGNIN', 'MSG91', 'GOOGLE_MAPS', 'RAZORPAY']);
+  });
+
+  it('flag a Host Studio row carrying Venue Studio’s identifier', async () => {
+    env({ GOOGLE_PLAY_HOST_PACKAGE_NAME: 'com.duncit.hoststudio' });
+    await AppBuildModel.create({ build_no: 'H-1', platform: 'ANDROID', app: 'HOST', status: 'SUCCESS', app_env: 'PRODUCTION', version: '1.0.0', build_number: '1', bundle_id: 'com.duncit.venuestudio' });
+    await AppBuildModel.create({ build_no: 'H-2', platform: 'ANDROID', app: 'HOST', status: 'SUCCESS', app_env: 'PRODUCTION', version: '1.0.0', build_number: '2', bundle_id: 'com.duncit.hoststudio' });
     expect(await mobileOwnershipReport()).toMatchObject({ mismatched_builds: 1 });
   });
 });

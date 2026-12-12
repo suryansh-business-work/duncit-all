@@ -234,6 +234,18 @@ export const STUDIO_MENU_BUNDLE: NestedCatalogue = {
       deleteDraftFailed: 'Could not delete the draft. Try again.',
       reset: 'Reset',
     },
+    // "Get the <app> app" on each studio's Options screen and on Gig Jobs
+    // (@duncit/utils studio-apps). {name} is the app's store name from the server.
+    getApp: {
+      title: 'Get the {name} app',
+      venue: 'Run your venue, bookings and food orders from one app.',
+      host: 'Run your pods, requests and payouts from one app.',
+      club: 'Look after your clubs, hosts and pods from one app.',
+      brand: 'Manage your products, orders and payouts from one app.',
+      gig: 'Find paid gigs near you, or post one, from one app.',
+      googlePlay: 'Get it on Google Play',
+      appStore: 'Download on the App Store',
+    },
     infoButton: 'About {label}',
     infoClose: 'Close',
     allOptions: 'All options',

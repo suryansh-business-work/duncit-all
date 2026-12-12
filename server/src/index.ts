@@ -298,6 +298,15 @@ async function bootstrap() {
     const result = await repairWipedAddresses();
     if (result.users > 0) logs.server.info('bootstrap', 'wipedAddressRepair', result);
   });
+  // Studio apps' package names and bundle IDs into this database's Tech portal
+  // entries. Only fills blanks, so it is safe on every boot.
+  await safeSeed('studioIdentifiers', async () => {
+    const { fillStudioIdentifiers } = await import('@modules/platform/appBuild/studioIdentifiers.seed');
+    const result = await fillStudioIdentifiers();
+    if (result.filled.length + result.taken.length + result.noEntry.length > 0) {
+      logs.server.info('bootstrap', 'studioIdentifiers', result);
+    }
+  });
   // Catalogue repair: brand names copied from the brand record. Only fills
   // empty values, so it is safe on every boot.
   await safeSeed('storeCatalogue', async () => {

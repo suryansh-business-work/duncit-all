@@ -16,6 +16,7 @@ import { COMMISSION_OFFER_EMAIL_FALLBACK } from "./catalogue/catalogue.commissio
 import { AI_LIMIT_EMAIL_FALLBACK } from "./catalogue/catalogue.aiLimits";
 import { SLACK_ALERT_FALLBACK } from "./catalogue/catalogue.slackAlerts";
 import { SURVEY_EMAIL_FALLBACK } from "./catalogue/catalogue.surveys";
+import { CAREERS_EMAIL_FALLBACK } from "./catalogue/catalogue.careers";
 
 /**
  * Localized copy for MJML emails (CLAUDE.md rule 38).
@@ -55,6 +56,7 @@ export const EMAIL_FALLBACK: Record<string, string> = {
   ...AI_LIMIT_EMAIL_FALLBACK,
   ...SLACK_ALERT_FALLBACK,
   ...SURVEY_EMAIL_FALLBACK,
+  ...CAREERS_EMAIL_FALLBACK,
   "email.common.greeting": "Hi",
   "email.common.regards": "Thanks",
   "email.common.supportNote":

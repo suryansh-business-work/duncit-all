@@ -12,6 +12,7 @@ import {
   type PartnerStudioMode,
 } from '@duncit/utils';
 import { useStudioMode } from '../../StudioModeContext';
+import StudioAppCard from '../../components/StudioAppCard';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useFeatureFlag, usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
 import { useStudioEmailGate } from '../../hooks/useStudioEmailGate';
@@ -129,6 +130,7 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
       )}
       {mode === 'VENUE' && !locked && !menu.searching && <VenueOptionsPicker />}
       {body}
+      <StudioAppCard target={{ mode }} sx={{ mx: 2 }} />
     </Stack>
   );
 }

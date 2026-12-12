@@ -1,6 +1,6 @@
 /**
- * The three ways WebsiteContentList draws Website-portal content: blog cards,
- * newsroom cards and open roles. Every author string is escaped; the copy
+ * The two ways WebsiteContentList draws Website-portal content: blog cards and
+ * newsroom cards. Every author string is escaped; the copy
  * comes from the page's own catalogue through `data-copy`.
  */
 import { escapeHtml, formatDate, postLink, safeUrl, type ContentItem } from './content-format';
@@ -9,7 +9,6 @@ export interface ListCopy {
   empty: string;
   error: string;
   readMore: string;
-  apply: string;
 }
 
 const CARD =
@@ -80,32 +79,6 @@ export const renderNews = (items: ContentItem[], copy: ListCopy): string => `
           ${summary(item)}
           ${arrowRow(item.cta_label || copy.readMore)}
         </a>
-      </li>`
-      )
-      .join('')}
-  </ul>`;
-
-/** Open roles: Apply opens the shared CareersApply dialog for that role. */
-export const renderJobs = (items: ContentItem[], copy: ListCopy): string => `
-  <ul class="grid gap-5 lg:grid-cols-2">
-    ${items
-      .map(
-        (item) => `
-      <li class="list-none">
-        <div class="${CARD} gap-4 p-6 sm:p-8">
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-light text-lg text-primary-ink" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
-            <div class="min-w-0">
-              <h3 class="font-head text-xl leading-snug font-extrabold tracking-tight text-ink">${escapeHtml(item.title)}</h3>
-              ${item.category || item.summary ? `<p class="mt-1 text-sm font-bold text-ink-soft">${escapeHtml(item.category || item.summary)}</p>` : ''}
-            </div>
-          </div>
-          ${item.body ? `<p class="text-[0.95rem] leading-relaxed text-ink-soft">${escapeHtml(item.body)}</p>` : ''}
-          <button type="button" data-apply-role data-role-id="${escapeHtml(item.id)}" data-role-title="${escapeHtml(item.title)}" aria-haspopup="dialog"
-            class="mt-auto inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-primary-dark px-6 font-head text-sm font-bold text-white shadow-soft transition duration-300 ease-soft hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-lift">
-            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> ${escapeHtml(copy.apply)}
-          </button>
-        </div>
       </li>`
       )
       .join('')}

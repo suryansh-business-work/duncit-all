@@ -13,7 +13,7 @@ import { CreateBuildDialog } from './create-build';
 import { useBuildRelease } from './useBuildRelease';
 import { appBuildsHeading } from './heading';
 import {
-  APP_BUILDS_TABLE_OF,
+  appBuildsTableOf,
   DELETE_APP_BUILD,
   hasAppStorePushInFlight,
   hasPushInFlight,
@@ -71,11 +71,12 @@ export default function AppBuildsPage({ platform, app = 'DUNCIT' }: Readonly<Pro
   );
   const envTabs = useTabParam<EnvFilter>({ items: envItems, fallback: 'all', param: ENV_PARAM });
   const appEnv = ENV_OF[envTabs.value];
+  const tableOf = appBuildsTableOf(app);
   const baseFetch = useApolloTableFetch<AppBuildRow>(
     client,
-    APP_BUILDS_TABLE_OF[app],
+    tableOf.document,
     'appBuildsTable',
-    { extraVariables: { platform, app_env: appEnv } },
+    { extraVariables: { platform, app_env: appEnv, ...tableOf.variables } },
     [platform, appEnv, app]
   );
 

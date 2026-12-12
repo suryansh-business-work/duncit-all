@@ -43,6 +43,16 @@ export const podTypeDefs = /* GraphQL */ `
     DECLINED
   }
 
+  "Which rule sets a pod's minimum people (Pod.min_people)."
+  enum PodMinPeopleSource {
+    "The club's sub-category minimum (min_pax)."
+    ACTIVITY
+    "The venue's minimum guests (its own setting, else the platform default)."
+    VENUE
+    "The pod's own minimum paid guests, plus the host's seat."
+    POD
+  }
+
   type PodMedia {
     url: String!
     type: CategoryMediaType!
@@ -268,6 +278,10 @@ export const podTypeDefs = /* GraphQL */ `
     venue_decline_reason: String
     "The fewest paid guests (the host's seat never counts) the host runs this venue-booked pod with: fewer by the booking cutoff and it is cancelled with a full refund. Null when the pod has no such check."
     min_paid_guests: Int
+    "The fewest people (the host's seat counted) this pod needs: the highest of the activity's minimum, the venue's minimum guests and the pod's own minimum paid guests plus the host. 0 = no minimum."
+    min_people: Int!
+    "Which rule sets min_people. Null when no rule does."
+    min_people_source: PodMinPeopleSource
     "The venue booking's agreement (contract) as the caller's side reads it — the pod's hosts the HOST side, the venue's owner the VENUE side, each with only their own payout. Null for everyone else and before both sides agreed."
     my_venue_agreement: VenueAgreementView
     "The Auto Pod offer this pod materialized from — null for ordinary pods."
@@ -918,11 +932,38 @@ export const podTypeDefs = /* GraphQL */ `
     filled: Int!
     rating_average: Float
     rating_count: Int!
+    "How many times it was opened (pod_hits)."
+    views: Int!
+    "The fewest people it needs (Pod.min_people). Only the below_minimum list fills it; 0 elsewhere."
+    min_people: Int!
   }
 
   type PodDashboardDay {
     date: String!
     count: Int!
+  }
+
+  "One slice of the pods dated in the window: by type (PAID / FREE), mode (PHYSICAL / VIRTUAL) or activity (a sub-category id, its name as label)."
+  type PodDashboardSlice {
+    key: String!
+    label: String!
+    count: Int!
+    "Seats booked across those pods."
+    seats: Int!
+  }
+
+  "Money pods took on one day (successful payments)."
+  type PodDashboardAmountDay {
+    date: String!
+    amount: Float!
+  }
+
+  "Live counts of upcoming pods that need someone to act."
+  type PodDashboardAttention {
+    "Flagged by the cancellation-risk sweep."
+    at_risk: Int!
+    "Fewer people booked than the pod's minimum (Pod.min_people)."
+    below_minimum: Int!
   }
 
   type PodDashboard {
@@ -937,9 +978,52 @@ export const podTypeDefs = /* GraphQL */ `
     needs_attention: [PodDashboardPod!]!
     upcoming: [PodDashboardPod!]!
     created_trend: [PodDashboardDay!]!
+    by_type: [PodDashboardSlice!]!
+    by_mode: [PodDashboardSlice!]!
+    "The activities with the most pods in the window (top 8)."
+    by_category: [PodDashboardSlice!]!
+    revenue_trend: [PodDashboardAmountDay!]!
+    "Pods dated in the window that were opened most."
+    most_viewed: [PodDashboardPod!]!
+    "Upcoming pods below their minimum people, soonest first."
+    below_minimum: [PodDashboardPod!]!
+    attention: PodDashboardAttention!
+  }
+
+  "One person who opened a pod, or everyone who opened it without signing in (anonymous)."
+  type PodViewer {
+    "Null for the anonymous row."
+    user_id: ID
+    name: String
+    username: String
+    photo: String
+    "Views made without signing in, all on this one row."
+    anonymous: Boolean!
+    "How many times they opened the pod."
+    views: Int!
+    first_viewed_at: String!
+    last_viewed_at: String!
+  }
+
+  "Who opened a pod (its views / hits), newest first."
+  type PodViewersPage {
+    "Every view counted (pod_hits)."
+    total_views: Int!
+    signed_in_views: Int!
+    anonymous_views: Int!
+    "Views counted before viewers were recorded: nobody is known for them."
+    untracked_views: Int!
+    "Distinct signed-in people who opened it."
+    viewers: Int!
+    rows: [PodViewer!]!
+    total_rows: Int!
+    page: Int!
+    page_size: Int!
   }
 
   extend type Query {
+    "Pods console: who opened a pod (page from 1, page_size up to 100)."
+    podViewers(pod_doc_id: ID!, page: Int, page_size: Int): PodViewersPage!
     "The Admin panel's Pods dashboard, in one read."
     podDashboard(days: Int): PodDashboard!
     "The caller's Minimum Advance Days for Pod Creation: their own host override from the Hosts console, else the Pod Settings value. A new pod must start on or after the day this many calendar days from today."

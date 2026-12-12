@@ -8,6 +8,7 @@ import {
   pubStoreListing,
   updateStoreListing,
 } from './storeListing.service';
+import { publishStoreListing } from './storeListing.publish';
 
 // The listing feeds the store pushes, which are a Tech-portal capability.
 const LISTING_MANAGE = ['SUPER_ADMIN', 'TECH_MANAGER'];
@@ -41,6 +42,14 @@ export const storeListingResolvers = {
       return pubStoreListing(
         await updateStoreListing(args.input, user.email ?? user.id, args.app ?? 'DUNCIT', args.platform)
       );
+    },
+    publishStoreListing: (
+      _p: unknown,
+      args: { app: AppBuildApp; platform: AppBuildPlatform },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireRole(ctx, LISTING_MANAGE);
+      return publishStoreListing(args.app, args.platform, user.email ?? user.id);
     },
   },
 };

@@ -110,6 +110,13 @@ describe('ClubPodEditorScreen', () => {
     expect(screen.getByTestId('screen-title')).toHaveTextContent('clubAdmin.pods.editPod');
   });
 
+  it('marks the fields a host cannot change only when editing an existing pod', () => {
+    mount(baseEditor(), { clubId: 'c1', podId: 'p9' });
+    expect(mode().lockNotes).toBe(true);
+    mount();
+    expect(mode().lockNotes).toBe(false);
+  });
+
   it('shows a spinner while the editor loads, and no form yet', () => {
     mount(baseEditor({ isLoading: true, club: null, options: null }));
     expect(screen.getByTestId('club-pod-editor-loading')).toBeOnTheScreen();

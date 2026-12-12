@@ -26,15 +26,16 @@ describe('Duncit Website app config', () => {
 
   it('exposes the dashboard, the websites, the inboxes and the Earn section', () => {
     const targets = appConfig.nav.flatMap((n) => ('children' in n ? n.children.map((c) => c.to) : [n.to]));
-    expect(targets).toEqual(['/', '/sites', '/newsletter', '/contact-submissions', '/job-applications', '/navigation', '/solutions', '/earn']);
+    expect(targets).toEqual(['/', '/sites', '/newsletter', '/contact-submissions', '/careers', '/job-applications', '/navigation', '/solutions', '/earn']);
+    expect(appConfig.nav.find((n) => 'to' in n && n.to === '/careers')?.labelKey).toBe('shell.nav.careers');
     expect(appConfig.nav.find((n) => 'to' in n && n.to === '/earn')?.labelKey).toBe('shell.nav.earnWithDuncit');
     expect(appConfig.nav.find((n) => 'to' in n && n.to === '/')?.label).toBe('Dashboard');
     expect(appConfig.nav.find((n) => 'to' in n && n.to === '/sites')?.labelKey).toBe('shell.nav.websites');
   });
 
-  it('leaves blog, careers, newsroom and reels to each website, not the sidebar', () => {
+  it('leaves blog, newsroom and reels to each website, not the sidebar', () => {
     const targets = appConfig.nav.flatMap((n) => ('children' in n ? n.children.map((c) => c.to) : [n.to]));
-    for (const managedInWebsite of ['/blog', '/careers', '/newsroom', '/reels', '/reels/settings']) {
+    for (const managedInWebsite of ['/blog', '/newsroom', '/reels', '/reels/settings']) {
       expect(targets).not.toContain(managedInWebsite);
     }
     expect(appConfig.nav.some((n) => n.label === 'Reel Slider')).toBe(false);

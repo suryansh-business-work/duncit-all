@@ -6,7 +6,7 @@ import { notifyError, notifySuccess } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 import { SLACK_CHANNELS, SLACK_CONFIGURED, type SlackChannel } from '../../../lib/slack-queries';
 import { APP_BUILD_SETTINGS, UPDATE_APP_BUILD_SETTINGS, type AppBuildSettings } from '../../app-builds/queries';
-import { AppBuildSettingsForm, ReleaseNoticesCard, type AppBuildSettingsValues } from '../../app-builds/settings';
+import { AppBuildSettingsForm, ReleaseNoticesCard, savesStudioChannels, type AppBuildSettingsValues } from '../../app-builds/settings';
 import type { MobileApp } from '../queries';
 
 /** Where this application's builds are announced, and where its release notices go. */
@@ -20,18 +20,20 @@ export default function NotificationSettings({ app }: Readonly<{ app: MobileApp 
     fetchPolicy: 'cache-and-network',
   });
   const [save, saving] = useMutation(UPDATE_APP_BUILD_SETTINGS);
+  // A studio app saves its one pair (app_channel); the member app and Duncit CRM their own settings fields.
+  const studio = savesStudioChannels(app.app);
 
   const onSubmit = useCallback(
     async (values: AppBuildSettingsValues) => {
       try {
-        await save({ variables: { input: values } });
+        await save({ variables: { input: studio ? { app_channel: { app: app.app, ...values } } : values } });
         notifySuccess(t('tech.appBuilds.saved'));
         await settingsQuery.refetch();
       } catch (err) {
         notifyError(parseApiError(err));
       }
     },
-    [save, settingsQuery, t]
+    [save, settingsQuery, t, studio, app.app]
   );
 
   const settings = settingsQuery.data?.appBuildSettings;

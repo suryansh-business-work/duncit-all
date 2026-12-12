@@ -261,6 +261,8 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   // Each side's venue booking contract, first shipped 2026-12-10.
   'host-venue-agreement',
   'venue-booking-agreement',
+  // A new career application, told to the job's HR address, first shipped 2026-12-12.
+  'careers-new-application',
   // The account health appeal answers, first shipped 2026-10-29.
   'health-appeal-accepted',
   'health-appeal-denied',

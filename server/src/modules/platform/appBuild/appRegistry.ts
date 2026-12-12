@@ -1,7 +1,7 @@
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
-import { appOf } from './appBuild.apps';
 import type {
   AppBuildApp,
+  AppBuildEnv,
   AppBuildPlatform,
   AppStoreTrack,
   PlayStoreTrack,
@@ -10,12 +10,15 @@ import type {
 /**
  * The application registry: what each mobile app IS, in one place.
  *
- * Duncit builds three independent apps from one repository. Everything that must
- * differ between them — who may install it, how each store distributes it,
- * which identifier it ships under, which credential releases it — is declared
- * here, and every release path reads it from here. The values themselves
- * (package names, bundle IDs, keys) stay in the Tech portal's environment
- * store; this file only names the keys.
+ * Duncit builds seven independent apps from one repository: the member app,
+ * the internal Duncit CRM app, and five studio apps that one Expo project
+ * (app/studio-app) is built as — Venue Studio, Host Studio, Club Admin Studio,
+ * Brand Studio and Gig Jobs. Everything that must differ between them — who may
+ * install it, how each store distributes it, which identifier it ships under,
+ * which credential releases it, where its builds are announced and which
+ * workflow builds it — is declared here, and every release path reads it from
+ * here. The values themselves (package names, bundle IDs, keys) stay in the
+ * Tech portal's environment store; this file only names the keys.
  */
 
 /** How a store hands the app out. A production build does not mean a public one. */
@@ -25,6 +28,47 @@ export type MobileAppAudience = 'PUBLIC' | 'ORGANIZATION';
 
 /** Where a stored artifact can be sent, across both stores. Open testing is deliberately not one of them. */
 export type MobileReleaseTarget = 'PLAY_INTERNAL' | 'PLAY_CLOSED' | 'PLAY_PRODUCTION' | 'TESTFLIGHT' | 'APP_REVIEW';
+
+/** The studio app/studio-app is built as: the studio workflows' `studio` input. */
+export type StudioId = 'venue' | 'host' | 'club' | 'brand' | 'gig';
+
+/** The studio screen a studio app opens on. */
+export type StudioAppMode = 'VENUE' | 'HOST' | 'CLUB' | 'ECOMM';
+
+/**
+ * Where Duncit CRM builds are announced, one channel per environment, both
+ * platforms. The keys keep their original ANDROID names because deployed env
+ * entries are stored under them, and every app with channels of its own is
+ * named the same way.
+ */
+export const CRM_CHANNEL_ENV_KEYS: Record<AppBuildEnv, string> = {
+  PRODUCTION: 'SLACK_CRM_ANDROID_BUILDS_CHANNEL',
+  STAGING: 'SLACK_CRM_ANDROID_STAGING_BUILDS_CHANNEL',
+};
+
+/** Where Venue Studio builds are announced, one channel per environment, both platforms. */
+export const VENUE_CHANNEL_ENV_KEYS: Record<AppBuildEnv, string> = {
+  PRODUCTION: 'SLACK_VENUE_ANDROID_BUILDS_CHANNEL',
+  STAGING: 'SLACK_VENUE_ANDROID_STAGING_BUILDS_CHANNEL',
+};
+
+/** The workflow that builds the member app, per platform. */
+export const MEMBER_WORKFLOW_FILES: Record<AppBuildPlatform, string> = {
+  ANDROID: 'android-build.yml',
+  IOS: 'ios-build.yml',
+};
+
+/** The workflow that builds the CRM app, per platform. */
+export const CRM_WORKFLOW_FILES: Record<AppBuildPlatform, string> = {
+  ANDROID: 'crm-android-build.yml',
+  IOS: 'crm-ios-build.yml',
+};
+
+/** The workflow that builds every studio app, per platform. Its `studio` input says which one. */
+export const STUDIO_WORKFLOW_FILES: Record<AppBuildPlatform, string> = {
+  ANDROID: 'studio-android-build.yml',
+  IOS: 'studio-ios-build.yml',
+};
 
 export interface MobileAppDefinition {
   app: AppBuildApp;
@@ -49,7 +93,26 @@ export interface MobileAppDefinition {
    * ships the member app's screens needs them; the CRM app uses none.
    */
   iosCapabilities: boolean;
+  /** Env keys of the Slack channels its builds are announced in, per environment. Null for the member app, which has one per platform. */
+  channelKeys: Record<AppBuildEnv, string> | null;
+  /** The workflow that builds it, per platform. */
+  workflowFiles: Record<AppBuildPlatform, string>;
+  /** The studio app/studio-app is built as for it. Null for an app with a project of its own. */
+  studio: StudioId | null;
+  /** The studio screen it opens on. Null when it opens on none (Gig Jobs) or is no studio app. */
+  studioMode: StudioAppMode | null;
 }
+
+/** What every studio app shares: public on both stores, phones only, staged rollouts, outside testers, one workflow. */
+const STUDIO_APP = {
+  audience: 'PUBLIC',
+  distribution: { ANDROID: 'PUBLIC', IOS: 'PUBLIC' },
+  supportsTablet: false,
+  stagedRollout: true,
+  externalTesting: true,
+  iosCapabilities: true,
+  workflowFiles: STUDIO_WORKFLOW_FILES,
+} as const;
 
 export const MOBILE_APPS: Record<AppBuildApp, MobileAppDefinition> = {
   DUNCIT: {
@@ -64,6 +127,10 @@ export const MOBILE_APPS: Record<AppBuildApp, MobileAppDefinition> = {
     stagedRollout: true,
     externalTesting: true,
     iosCapabilities: true,
+    channelKeys: null,
+    workflowFiles: MEMBER_WORKFLOW_FILES,
+    studio: null,
+    studioMode: null,
   },
   CRM: {
     app: 'CRM',
@@ -77,19 +144,65 @@ export const MOBILE_APPS: Record<AppBuildApp, MobileAppDefinition> = {
     stagedRollout: false,
     externalTesting: false,
     iosCapabilities: false,
+    channelKeys: CRM_CHANNEL_ENV_KEYS,
+    workflowFiles: CRM_WORKFLOW_FILES,
+    studio: null,
+    studioMode: null,
   },
   VENUE: {
+    ...STUDIO_APP,
     app: 'VENUE',
     name: 'Venue Studio',
-    audience: 'PUBLIC',
     slug: 'venue-studio',
-    distribution: { ANDROID: 'PUBLIC', IOS: 'PUBLIC' },
     identifierKey: { ANDROID: 'GOOGLE_PLAY_VENUE_PACKAGE_NAME', IOS: 'APP_STORE_CONNECT_VENUE_BUNDLE_ID' },
     playAccountKeys: ['GOOGLE_PLAY_VENUE_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'],
-    supportsTablet: false,
-    stagedRollout: true,
-    externalTesting: true,
-    iosCapabilities: true,
+    channelKeys: VENUE_CHANNEL_ENV_KEYS,
+    studio: 'venue',
+    studioMode: 'VENUE',
+  },
+  HOST: {
+    ...STUDIO_APP,
+    app: 'HOST',
+    name: 'Host Studio',
+    slug: 'host-studio',
+    identifierKey: { ANDROID: 'GOOGLE_PLAY_HOST_PACKAGE_NAME', IOS: 'APP_STORE_CONNECT_HOST_BUNDLE_ID' },
+    playAccountKeys: ['GOOGLE_PLAY_HOST_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'],
+    channelKeys: { PRODUCTION: 'SLACK_HOST_ANDROID_BUILDS_CHANNEL', STAGING: 'SLACK_HOST_ANDROID_STAGING_BUILDS_CHANNEL' },
+    studio: 'host',
+    studioMode: 'HOST',
+  },
+  CLUB: {
+    ...STUDIO_APP,
+    app: 'CLUB',
+    name: 'Club Admin Studio',
+    slug: 'club-studio',
+    identifierKey: { ANDROID: 'GOOGLE_PLAY_CLUB_PACKAGE_NAME', IOS: 'APP_STORE_CONNECT_CLUB_BUNDLE_ID' },
+    playAccountKeys: ['GOOGLE_PLAY_CLUB_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'],
+    channelKeys: { PRODUCTION: 'SLACK_CLUB_ANDROID_BUILDS_CHANNEL', STAGING: 'SLACK_CLUB_ANDROID_STAGING_BUILDS_CHANNEL' },
+    studio: 'club',
+    studioMode: 'CLUB',
+  },
+  BRAND: {
+    ...STUDIO_APP,
+    app: 'BRAND',
+    name: 'Brand Studio',
+    slug: 'brand-studio',
+    identifierKey: { ANDROID: 'GOOGLE_PLAY_BRAND_PACKAGE_NAME', IOS: 'APP_STORE_CONNECT_BRAND_BUNDLE_ID' },
+    playAccountKeys: ['GOOGLE_PLAY_BRAND_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'],
+    channelKeys: { PRODUCTION: 'SLACK_BRAND_ANDROID_BUILDS_CHANNEL', STAGING: 'SLACK_BRAND_ANDROID_STAGING_BUILDS_CHANNEL' },
+    studio: 'brand',
+    studioMode: 'ECOMM',
+  },
+  GIG: {
+    ...STUDIO_APP,
+    app: 'GIG',
+    name: 'Gig Jobs',
+    slug: 'gig-jobs',
+    identifierKey: { ANDROID: 'GOOGLE_PLAY_GIG_PACKAGE_NAME', IOS: 'APP_STORE_CONNECT_GIG_BUNDLE_ID' },
+    playAccountKeys: ['GOOGLE_PLAY_GIG_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'],
+    channelKeys: { PRODUCTION: 'SLACK_GIG_ANDROID_BUILDS_CHANNEL', STAGING: 'SLACK_GIG_ANDROID_STAGING_BUILDS_CHANNEL' },
+    studio: 'gig',
+    studioMode: null,
   },
 };
 
@@ -98,8 +211,16 @@ export const MOBILE_APP_LIST: readonly MobileAppDefinition[] = Object.values(MOB
 /** Every app, in the registry's order. */
 export const MOBILE_APP_IDS: readonly AppBuildApp[] = MOBILE_APP_LIST.map((definition) => definition.app);
 
-/** One app's definition. A row from before the field existed is the member app's. */
-export const appDefinition = (app?: AppBuildApp | null): MobileAppDefinition => MOBILE_APPS[appOf(app)];
+/** A studio app's definition: one built from app/studio-app. */
+export type StudioAppDefinition = MobileAppDefinition & { studio: StudioId };
+
+/** The apps built from app/studio-app, in the registry's order. */
+export const STUDIO_APP_LIST: readonly StudioAppDefinition[] = MOBILE_APP_LIST.filter(
+  (definition): definition is StudioAppDefinition => definition.studio !== null
+);
+
+/** One app's definition. A row from before the field existed, or one naming an app this server does not know, is the member app's. */
+export const appDefinition = (app?: AppBuildApp | null): MobileAppDefinition => (app && MOBILE_APPS[app]) || MOBILE_APPS.DUNCIT;
 
 /** The apps this one must never be mistaken for. */
 export const otherApps = (app: AppBuildApp): AppBuildApp[] => MOBILE_APP_IDS.filter((other) => other !== app);

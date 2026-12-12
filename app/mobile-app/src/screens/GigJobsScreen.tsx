@@ -2,7 +2,13 @@ import { useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
-import { canPostGigs, gigBoardFilter, type GigJobFilter } from '@duncit/utils';
+import {
+  GIG_STUDIO_APP,
+  canPostGigs,
+  gigBoardFilter,
+  type GigJobFilter,
+  type StudioAppTarget,
+} from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { GigFilters } from '@/components/gigs/GigFilters';
@@ -12,9 +18,13 @@ import { useGigContext } from '@/components/gigs/useGigContext';
 import { usePagedGigs } from '@/components/gigs/usePagedGigs';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
+import { StudioAppCard } from '@/components/StudioAppCard';
 import { useLocations } from '@/hooks/useLocations';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+
+/** Gig Jobs advertises the Gig Jobs app (hidden inside it — see useStudioAppPromo). */
+const GIG_APP_TARGET: StudioAppTarget = { studio: GIG_STUDIO_APP };
 
 /**
  * Gig Jobs (mWeb /gigs): every open gig, newest first. Hosts, venue owners and
@@ -87,6 +97,7 @@ export function GigJobsScreen() {
             onOpen={(id) => navigation.navigate('GigJobDetail', { id })}
           />
         </YStack>
+        <StudioAppCard target={GIG_APP_TARGET} />
       </RefreshScrollView>
     </StackScreen>
   );

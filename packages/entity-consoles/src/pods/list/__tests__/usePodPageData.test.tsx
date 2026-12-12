@@ -155,13 +155,10 @@ describe('usePodPageData / club location and activity floor', () => {
     expect(result.current.clubLocation('club2')).toBe('');
   });
 
-  it('reads a club\'s minimum pax off its sub-category, and 0 when it has none', async () => {
+  it('hands the category filter the admin category tree', async () => {
     const { result } = renderHook(() => usePodPageData(), { wrapper: wrapperWith(mocks()) });
 
-    expect(result.current.minPax('club1')).toBe(0); // nothing loaded yet
-    await waitFor(() => expect(result.current.categories).toHaveLength(1));
-    await waitFor(() => expect(result.current.minPax('club1')).toBe(6));
-    expect(result.current.minPax('club2')).toBe(0);
-    expect(result.current.minPax('club-missing')).toBe(0);
+    expect(result.current.categories).toEqual([]); // nothing loaded yet
+    await waitFor(() => expect(result.current.categories.map((c) => c.id)).toEqual([subCategory.id]));
   });
 });

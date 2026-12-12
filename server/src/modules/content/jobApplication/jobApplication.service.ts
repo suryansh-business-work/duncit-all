@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { JobApplicationModel, type IJobApplication, type JobApplicationStatus } from './jobApplication.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { assertCanApply, notifyHrOfApplication } from '@modules/content/careers/careers.apply';
 
 const toPub = (a: IJobApplication) => ({
   id: String(a._id),
@@ -30,6 +31,7 @@ const JOB_APPLICATION_TABLE_CONFIG: TableEntityConfig = {
     updated_at: 'updated_at',
   },
   filterFields: {
+    role_content_id: { type: 'enum' },
     status: { type: 'enum' },
     role_title: { type: 'string' },
     name: { type: 'string' },
@@ -47,9 +49,12 @@ export const jobApplicationService = {
       input.role_content_id && Types.ObjectId.isValid(input.role_content_id)
         ? new Types.ObjectId(input.role_content_id)
         : null;
+    // Refuses a closed or expired opening, and names the role as the opening does.
+    const job = await assertCanApply(roleId, input);
+    const roleTitle = job?.title ?? input.role_title;
     const recent = await JobApplicationModel.findOne({
       email: input.email,
-      role_title: input.role_title,
+      role_title: roleTitle,
       created_at: { $gte: new Date(Date.now() - 60_000) },
     });
     if (recent) {
@@ -57,7 +62,7 @@ export const jobApplicationService = {
     }
     await JobApplicationModel.create({
       role_content_id: roleId,
-      role_title: input.role_title,
+      role_title: roleTitle,
       name: input.name,
       email: input.email,
       phone: input.phone ?? '',
@@ -65,6 +70,8 @@ export const jobApplicationService = {
       portfolio_url: input.portfolio_url ?? '',
       cover_note: input.cover_note ?? '',
     });
+    // Not awaited: the applicant does not wait on HR's mail, and it never throws.
+    notifyHrOfApplication(job, input).catch(() => undefined);
     return { ok: true, message: "Application received — the team will reach out if it's a match." };
   },
 

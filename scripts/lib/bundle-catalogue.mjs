@@ -143,6 +143,7 @@ const EMAIL_SPREAD_FILES = {
   CORE_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.bundle.core.ts",
   LIFECYCLE_FALLBACK: "server/src/services/email/catalogue/catalogue.lifecycle.bundle.ts",
   VENUE_OFFER_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.offers.ts",
+  CAREERS_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.careers.ts",
   HOST_PERFORMANCE_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.hostPerformance.ts",
   TARGETS_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.targets.ts",
   HR_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.hr.ts",

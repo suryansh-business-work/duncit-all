@@ -112,6 +112,7 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
     'called by CI, not a person: returns a one-shot upload ticket for a build artifact',
     'called by the call recorder, not a person',
     'counted by the duncit.com survey page as a visitor opens it',
+    'counted by the duncit.com job page as a visitor opens it',
     'moved by a signed-in screen with its own session',
     'page views are counted by the event page itself',
     'read by a signed-in screen with its own session',

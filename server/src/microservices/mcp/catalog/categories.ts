@@ -294,6 +294,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   contactTypeDefs: 'website',
 
   jobApplicationTypeDefs: 'hr',
+  careersTypeDefs: 'website',
   teamStructureTypeDefs: 'hr',
   hrEmployeeTypeDefs: 'hr',
   hrSettingsTypeDefs: 'hr',

@@ -85,6 +85,8 @@ export const BULK_DELETE_TARGETS: Readonly<Record<string, BulkDeleteTarget>> = {
   policiesTable: { mutation: 'deletePolicy', idArg: 'policy_doc_id', roles: LEGAL },
   // Website
   jobApplicationsTable: { mutation: 'deleteJobApplication', idArg: 'application_id', roles: WEBSITE },
+  // A job post is a CAREERS content row, deleted the same way.
+  jobPostsTable: { mutation: 'deleteWebsiteContent', idArg: 'content_id', roles: WEBSITE },
   websiteNavTable: { mutation: 'deleteWebsiteNavItem', idArg: 'item_id', roles: WEBSITE },
   websiteReelsTable: { mutation: 'deleteWebsiteReel', idArg: 'reel_id', roles: WEBSITE },
   websiteContentTable: { mutation: 'deleteWebsiteContent', idArg: 'content_id', roles: WEBSITE },

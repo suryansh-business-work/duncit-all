@@ -7349,6 +7349,34 @@ export type CaptchaChallenge = {
   token: Scalars['String']['output'];
 };
 
+export type CareerSettings = {
+  __typename?: 'CareerSettings';
+  /** Two-letter country the openings are in, for the job structured data. */
+  country_code: Scalars['String']['output'];
+  default_expiry_days: Scalars['Int']['output'];
+  hr_email: Scalars['String']['output'];
+  hr_name: Scalars['String']['output'];
+  hr_phone: Scalars['String']['output'];
+  notify_hr_on_application: Scalars['Boolean']['output'];
+  require_phone: Scalars['Boolean']['output'];
+  require_resume: Scalars['Boolean']['output'];
+  show_applicant_count: Scalars['Boolean']['output'];
+  show_closed_jobs: Scalars['Boolean']['output'];
+};
+
+export type CareerSettingsInput = {
+  country_code?: InputMaybe<Scalars['String']['input']>;
+  default_expiry_days?: InputMaybe<Scalars['Int']['input']>;
+  hr_email: Scalars['String']['input'];
+  hr_name?: InputMaybe<Scalars['String']['input']>;
+  hr_phone?: InputMaybe<Scalars['String']['input']>;
+  notify_hr_on_application?: InputMaybe<Scalars['Boolean']['input']>;
+  require_phone?: InputMaybe<Scalars['Boolean']['input']>;
+  require_resume?: InputMaybe<Scalars['Boolean']['input']>;
+  show_applicant_count?: InputMaybe<Scalars['Boolean']['input']>;
+  show_closed_jobs?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
 export type CatalogDeletionDetail = {
   __typename?: 'CatalogDeletionDetail';
   impact: CatalogDeletionImpact;
@@ -24727,6 +24755,142 @@ export type JobApplicationTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type JobEmploymentType =
+  | 'CONTRACT'
+  | 'FREELANCE'
+  | 'FULL_TIME'
+  | 'INTERNSHIP'
+  | 'PART_TIME'
+  | 'TEMPORARY';
+
+/** One careers opening, as duncit.com/careers/<slug> prints it. */
+export type JobPost = {
+  __typename?: 'JobPost';
+  /** People who applied; null to the public unless Careers Settings shows it. */
+  applicant_count?: Maybe<Scalars['Int']['output']>;
+  apply_by?: Maybe<Scalars['String']['output']>;
+  /** apply_by in the admin's date format and time zone; empty when open-ended. */
+  apply_by_label: Scalars['String']['output'];
+  benefits: Array<Scalars['String']['output']>;
+  department: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  education: Scalars['String']['output'];
+  employment_type?: Maybe<JobEmploymentType>;
+  experience_max?: Maybe<Scalars['Int']['output']>;
+  experience_min?: Maybe<Scalars['Int']['output']>;
+  hr_email: Scalars['String']['output'];
+  hr_name: Scalars['String']['output'];
+  hr_phone: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  image_url: Scalars['String']['output'];
+  location: Scalars['String']['output'];
+  nice_to_have: Array<Scalars['String']['output']>;
+  openings?: Maybe<Scalars['Int']['output']>;
+  posted_at: Scalars['String']['output'];
+  posted_label: Scalars['String']['output'];
+  require_phone: Scalars['Boolean']['output'];
+  require_resume: Scalars['Boolean']['output'];
+  requirements: Array<Scalars['String']['output']>;
+  responsibilities: Array<Scalars['String']['output']>;
+  salary_currency: Scalars['String']['output'];
+  /** Null to the public while the salary is hidden. */
+  salary_max?: Maybe<Scalars['Float']['output']>;
+  /** Null to the public while the salary is hidden. */
+  salary_min?: Maybe<Scalars['Float']['output']>;
+  salary_period: JobSalaryPeriod;
+  seo_description: Scalars['String']['output'];
+  seo_title: Scalars['String']['output'];
+  show_salary: Scalars['Boolean']['output'];
+  skills: Array<Scalars['String']['output']>;
+  slug: Scalars['String']['output'];
+  status: JobPostStatus;
+  summary: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  work_mode?: Maybe<JobWorkMode>;
+};
+
+/** A job post with what only the Website portal sees. */
+export type JobPostAdmin = {
+  __typename?: 'JobPostAdmin';
+  /** Distinct email addresses among the applications. */
+  applicants: Scalars['Int']['output'];
+  applications: Scalars['Int']['output'];
+  applications_closed: Scalars['Boolean']['output'];
+  is_published: Scalars['Boolean']['output'];
+  last_viewed_at?: Maybe<Scalars['String']['output']>;
+  /** Applications still marked NEW. */
+  new_applications: Scalars['Int']['output'];
+  /** This job's own HR email; blank uses Careers Settings. */
+  own_hr_email: Scalars['String']['output'];
+  own_hr_phone: Scalars['String']['output'];
+  post: JobPost;
+  published_at?: Maybe<Scalars['String']['output']>;
+  sort_order: Scalars['Int']['output'];
+  unique_view_count: Scalars['Int']['output'];
+  view_count: Scalars['Int']['output'];
+};
+
+export type JobPostInput = {
+  applications_closed?: InputMaybe<Scalars['Boolean']['input']>;
+  apply_by?: InputMaybe<Scalars['String']['input']>;
+  benefits?: InputMaybe<Array<Scalars['String']['input']>>;
+  department: Scalars['String']['input'];
+  description: Scalars['String']['input'];
+  education?: InputMaybe<Scalars['String']['input']>;
+  employment_type: JobEmploymentType;
+  experience_max?: InputMaybe<Scalars['Int']['input']>;
+  experience_min?: InputMaybe<Scalars['Int']['input']>;
+  hr_email?: InputMaybe<Scalars['String']['input']>;
+  hr_phone?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  is_published?: InputMaybe<Scalars['Boolean']['input']>;
+  location: Scalars['String']['input'];
+  nice_to_have?: InputMaybe<Array<Scalars['String']['input']>>;
+  openings?: InputMaybe<Scalars['Int']['input']>;
+  published_at?: InputMaybe<Scalars['String']['input']>;
+  requirements?: InputMaybe<Array<Scalars['String']['input']>>;
+  responsibilities?: InputMaybe<Array<Scalars['String']['input']>>;
+  salary_currency?: InputMaybe<Scalars['String']['input']>;
+  salary_max?: InputMaybe<Scalars['Float']['input']>;
+  salary_min?: InputMaybe<Scalars['Float']['input']>;
+  salary_period?: InputMaybe<JobSalaryPeriod>;
+  seo_description?: InputMaybe<Scalars['String']['input']>;
+  seo_title?: InputMaybe<Scalars['String']['input']>;
+  show_salary?: InputMaybe<Scalars['Boolean']['input']>;
+  skills?: InputMaybe<Array<Scalars['String']['input']>>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  sort_order?: InputMaybe<Scalars['Int']['input']>;
+  summary: Scalars['String']['input'];
+  title: Scalars['String']['input'];
+  work_mode: JobWorkMode;
+};
+
+export type JobPostStatus =
+  /** Closed by hand. */
+  | 'CLOSED'
+  | 'DRAFT'
+  /** Its apply-by moment has passed. */
+  | 'EXPIRED'
+  | 'OPEN';
+
+export type JobPostTablePage = {
+  __typename?: 'JobPostTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<JobPostAdmin>;
+  total: Scalars['Int']['output'];
+};
+
+export type JobSalaryPeriod =
+  | 'MONTH'
+  | 'YEAR';
+
+export type JobWorkMode =
+  | 'HYBRID'
+  | 'ON_SITE'
+  | 'REMOTE';
+
 export type JoinSource =
   | 'DIRECT'
   | 'FREE'
@@ -29063,6 +29227,8 @@ export type Mutation = {
   createHrPayrollRun: HrPayrollRun;
   createInterview: Interview;
   createInventoryProduct: InventoryProduct;
+  /** Adds a job post; unless is_published is false it goes live on duncit.com/careers. Its slug is made from the title when none is given. */
+  createJobPost: JobPostAdmin;
   /** Put the person into the Marketing pipeline (matched by Instagram handle) and link the conversation to the lead. */
   createLeadFromSocialConversation: SocialConversationLead;
   createLegalDocument: LegalDocument;
@@ -30252,6 +30418,8 @@ export type Mutation = {
   /** Public (duncit.com): count an open of the link. */
   recordExternalSurveyView: Scalars['Boolean']['output'];
   recordInventoryStockMovement: InventoryProduct;
+  /** Public: a visitor opened a job page. first_view marks the first time this browser session. */
+  recordJobPostView: Scalars['Boolean']['output'];
   /** Signed in. Marks one slide watched, so its ring stops showing as unseen. */
   recordOfficialStatusView: Scalars['Boolean']['output'];
   recordPodChallengeScore: PodChallenge;
@@ -31995,6 +32163,8 @@ export type Mutation = {
   updateBugStatus: Bug;
   /** Change how campaigns run. */
   updateCampaignSettings: CampaignSettings;
+  /** Saves Careers Settings. hr_email is required; fields left out keep their value. */
+  updateCareerSettings: CareerSettings;
   /** Products team: change the notice window (whole days, 1–365, min ≤ max). */
   updateCatalogDeletionWindow: CatalogDeletionWindow;
   updateCategory: Category;
@@ -32106,6 +32276,8 @@ export type Mutation = {
   updateInterview: Interview;
   updateInventoryProduct: InventoryProduct;
   updateJobApplicationStatus: JobApplication;
+  /** Edits a job post. Fields left out keep their value; the required ones must be sent again. */
+  updateJobPost: JobPostAdmin;
   updateLeaderboardSettings: LeaderboardSettings;
   updateLegalDocument: LegalDocument;
   updateLocation: Location;
@@ -34140,6 +34312,11 @@ export type MutationCreateInterviewArgs = {
 
 export type MutationCreateInventoryProductArgs = {
   input: InventoryProductInput;
+};
+
+
+export type MutationCreateJobPostArgs = {
+  input: JobPostInput;
 };
 
 
@@ -37102,6 +37279,12 @@ export type MutationRecordExternalSurveyViewArgs = {
 export type MutationRecordInventoryStockMovementArgs = {
   input: StockMovementInput;
   product_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRecordJobPostViewArgs = {
+  first_view?: InputMaybe<Scalars['Boolean']['input']>;
+  job_id: Scalars['ID']['input'];
 };
 
 
@@ -41222,6 +41405,11 @@ export type MutationUpdateCampaignSettingsArgs = {
 };
 
 
+export type MutationUpdateCareerSettingsArgs = {
+  input: CareerSettingsInput;
+};
+
+
 export type MutationUpdateCatalogDeletionWindowArgs = {
   input: UpdateCatalogDeletionWindowInput;
 };
@@ -41701,6 +41889,12 @@ export type MutationUpdateInventoryProductArgs = {
 export type MutationUpdateJobApplicationStatusArgs = {
   application_id: Scalars['ID']['input'];
   status: JobApplicationStatus;
+};
+
+
+export type MutationUpdateJobPostArgs = {
+  input: JobPostInput;
+  job_id: Scalars['ID']['input'];
 };
 
 
@@ -51425,6 +51619,15 @@ export type PublicAppSettings = {
   venue_cancel_health_penalty: Scalars['Int']['output'];
 };
 
+/** The HR contact the careers pages print. */
+export type PublicCareerSettings = {
+  __typename?: 'PublicCareerSettings';
+  country_code: Scalars['String']['output'];
+  hr_email: Scalars['String']['output'];
+  hr_name: Scalars['String']['output'];
+  hr_phone: Scalars['String']['output'];
+};
+
 export type PublicClientConfig = {
   __typename?: 'PublicClientConfig';
   /** SHA-256 fingerprints of the Android app's signing certificates, comma separated (Tech → Google Play → App Links SHA-256 fingerprints); blank when unset. mWeb's build writes them into /.well-known/assetlinks.json so Android opens mWeb links in the app. */
@@ -52075,6 +52278,8 @@ export type Query = {
    * first, so this cannot itself require a session.
    */
   captchaChallenge: CaptchaChallenge;
+  /** HR contact and the rules every job post follows: expiry prefill, what applicants must give, HR mail. */
+  careerSettings: CareerSettings;
   /** Partner: the warning shown before deleting — running orders, open returns, the date window. */
   catalogDeletionPreview: CatalogDeletionPreview;
   catalogDeletionRequest: CatalogDeletionDetail;
@@ -53063,6 +53268,10 @@ export type Query = {
   iosSigningForBuild?: Maybe<IosSigning>;
   jobApplications: Array<JobApplication>;
   jobApplicationsTable: JobApplicationTablePage;
+  /** One job post with everything the Website portal edits, its views and its application counts. */
+  jobPost: JobPostAdmin;
+  /** Website portal > Careers: every job post, drafts and closed ones included, with its views and application counts. */
+  jobPostsTable: JobPostTablePage;
   /** The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only. */
   latestReleasePreflight: ReleasePreflight;
   /** Everything a CRM lead did with one campaign of theirs, oldest first. recipient_id is the id of its row in leadCampaigns. */
@@ -54080,6 +54289,8 @@ export type Query = {
   /** The same prices, public, for the advertising site's cost calculator. */
   publicAdRateCard: AdRateCard;
   publicAppSettings: PublicAppSettings;
+  /** Public: the HR name, email and phone the careers pages print. */
+  publicCareerSettings: PublicCareerSettings;
   publicClientConfig: PublicClientConfig;
   /** Every product domain this environment links to. Public, no sign-in. */
   publicDomains: PublicDomains;
@@ -54095,6 +54306,10 @@ export type Query = {
   publicHosts: Array<Host>;
   /** Public read of a single product (any signed-in user) — powers the product-detail view on a pod's shop. */
   publicInventoryProduct?: Maybe<InventoryProduct>;
+  /** Public: one published opening by slug; null when there is none. */
+  publicJobPost?: Maybe<JobPost>;
+  /** Public: the openings duncit.com/careers lists. */
+  publicJobPosts: Array<JobPost>;
   /** Active locales only — the language switcher on every surface. */
   publicLocales: Array<Locale>;
   publicPartnerFaqs: Array<Faq>;
@@ -58414,6 +58629,16 @@ export type QueryJobApplicationsTableArgs = {
 };
 
 
+export type QueryJobPostArgs = {
+  job_id: Scalars['ID']['input'];
+};
+
+
+export type QueryJobPostsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryLatestReleasePreflightArgs = {
   app: AppBuildApp;
   store: ReleaseStore;
@@ -60294,6 +60519,11 @@ export type QueryPublicExternalSurveyArgs = {
 
 export type QueryPublicInventoryProductArgs = {
   product_doc_id: Scalars['ID']['input'];
+};
+
+
+export type QueryPublicJobPostArgs = {
+  slug: Scalars['String']['input'];
 };
 
 

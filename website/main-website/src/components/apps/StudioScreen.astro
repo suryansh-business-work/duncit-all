@@ -1,0 +1,61 @@
+---
+// A studio app's dashboard, drawn in a phone: its name and icon, four
+// highlight tiles and two activity rows, in the site's own tokens. The tiles
+// carry no numbers on purpose (a bar where the figure goes), so the drawing
+// never reads as somebody's real data. Like @duncit/brand's AppPhone, nothing
+// here claims to be a screenshot.
+import type { Translator } from '@duncit/i18n';
+import type { AppScreenKeys } from '../../lib/apps-page';
+
+interface Props {
+  name: string;
+  icon: string;
+  keys: AppScreenKeys;
+  label: string;
+  t: Translator['t'];
+}
+
+const { name, icon, keys, label, t } = Astro.props;
+---
+
+<div role="img" aria-label={label} class="w-[17.5rem] shrink-0 rounded-panel border-8 border-ink bg-ink shadow-lift">
+  <div aria-hidden="true" class="relative overflow-hidden rounded-3xl bg-cream px-4 pt-9 pb-5">
+    <span class="absolute top-2.5 left-1/2 h-5 w-24 -translate-x-1/2 rounded-full bg-ink"></span>
+    <div class="flex items-center gap-2.5">
+      <img src={icon} alt="" width="36" height="36" class="h-9 w-9 rounded-xl" loading="lazy" />
+      <div class="min-w-0">
+        <p class="truncate font-head text-sm font-extrabold text-ink">{name}</p>
+        <p class="text-xs font-semibold text-ink-soft">{t(keys.title)}</p>
+      </div>
+    </div>
+
+    <ul class="mt-5 grid grid-cols-2 gap-2.5">
+      {
+        keys.tiles.map((tile, index) => (
+          <li class={`rounded-2xl border border-line p-3 ${index === 0 ? 'bg-primary-light' : 'bg-surface'}`}>
+            <p class="text-[0.7rem] font-bold text-ink-soft">{t(tile)}</p>
+            <span class={`mt-2 block h-3 rounded-full ${index === 0 ? 'w-10 bg-primary' : 'w-8 bg-line'}`}></span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="mt-4 flex flex-col gap-2">
+      {
+        keys.rows.map((row) => (
+          <li class="flex items-center gap-2.5 rounded-2xl border border-line bg-surface p-2.5">
+            <span class="h-7 w-7 shrink-0 rounded-full bg-lilac"></span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-xs font-bold text-ink">{t(row)}</span>
+              <span class="mt-1 block h-1.5 w-16 rounded-full bg-line"></span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-5 flex justify-around border-t border-line pt-3">
+      {[0, 1, 2, 3].map((index) => <span class={`h-2 w-6 rounded-full ${index === 0 ? 'bg-primary' : 'bg-line'}`}></span>)}
+    </div>
+  </div>
+</div>

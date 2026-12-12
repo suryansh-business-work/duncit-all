@@ -38,6 +38,7 @@ describe('urlConfigs', () => {
     expect(urlConfigs.partnersSiteUrl).toBe('https://partners.duncit.com');
     expect(urlConfigs.adsSiteUrl).toBe('https://ads.duncit.com');
     expect(urlConfigs.earnwithUrl).toBe('https://earnwith.duncit.com');
+    expect(urlConfigs.partnersAppUrl).toBe('https://partners-app.duncit.com');
   });
 
   it('falls back to the staging twins for a staging build, with its own server URL', async () => {
@@ -60,6 +61,7 @@ describe('urlConfigs', () => {
       partners_site_url: 'https://partners.example.com',
       ads_site_url: 'https://ads.example.com',
       earnwith_url: 'https://earn.example.com',
+      partners_app_url: 'https://partners-app.example.com',
     });
     const { urlConfigs } = await import('./url-configs');
 
@@ -68,5 +70,6 @@ describe('urlConfigs', () => {
     expect(urlConfigs.partnersSiteUrl).toBe('https://partners.example.com');
     expect(urlConfigs.adsSiteUrl).toBe('https://ads.example.com');
     expect(urlConfigs.earnwithUrl).toBe('https://earn.example.com');
+    expect(urlConfigs.partnersAppUrl).toBe('https://partners-app.example.com');
   });
 });

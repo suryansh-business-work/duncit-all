@@ -1,0 +1,51 @@
+---
+// duncit.com/apps — every Duncit app on one page: the Duncit app for members,
+// then the studio apps for venues, hosts, club admins, brands and gig work.
+// Which apps, their names and their store pages come from the server
+// (lib/apps-page.ts); a studio app that is not out yet says so per platform
+// and points to the Duncit app and the Partner app meanwhile.
+import { fetchAppScreenshots } from '@duncit/brand/app-screenshots';
+import PageLayout from '../layouts/PageLayout.astro';
+import AppSection from '../components/apps/AppSection.astro';
+import { appsPageEntries } from '../lib/apps-page';
+import { fetchBranding, fetchStudioApps } from '../lib/site-data';
+import { getTranslator } from '../lib/i18n';
+import { urlConfigs } from '../config/url-configs';
+
+const { t } = await getTranslator();
+const [branding, studioApps, screens] = await Promise.all([
+  fetchBranding(),
+  fetchStudioApps(),
+  fetchAppScreenshots(urlConfigs.graphqlUrl),
+]);
+const entries = appsPageEntries(
+  { android: branding.android_app_url, ios: branding.ios_app_url, web: urlConfigs.mwebUrl },
+  studioApps,
+);
+---
+
+<PageLayout
+  heading={t('website.main.apps.heading')}
+  description={t('website.main.apps.metaDescription')}
+  eyebrow={t('website.main.apps.eyebrow')}
+  intro={t('website.main.apps.intro')}
+  heroImage="https://images.pexels.com/photos/4920851/pexels-photo-4920851.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  wide
+>
+  <nav aria-label={t('website.main.apps.jump')} class="not-prose mb-16 flex flex-wrap items-center gap-2">
+    <span class="mr-1 font-head text-sm font-extrabold text-ink-soft">{t('website.main.apps.jump')}</span>
+    {
+      entries.map((entry) => (
+        <a
+          href={`#${entry.id}`}
+          class="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pr-4 pl-1.5 font-head text-sm font-bold text-ink transition hover:border-primary focus-visible:outline-3 focus-visible:outline-primary"
+        >
+          <img src={entry.icon} alt="" width="28" height="28" class="h-7 w-7 rounded-lg" loading="lazy" />
+          {entry.serverName ?? t(entry.copy.name)}
+        </a>
+      ))
+    }
+  </nav>
+
+  {entries.map((entry, index) => <AppSection entry={entry} screens={screens} first={index === 0} t={t} />)}
+</PageLayout>

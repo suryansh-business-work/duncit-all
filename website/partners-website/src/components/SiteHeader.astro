@@ -13,12 +13,14 @@ const branding = await fetchBranding();
 const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
 
 // Every one of these goes somewhere that exists: the partner paths on this
-// page, the two real destinations in the partner app, and the download band.
+// page, the two real destinations in the partner app, the download band and
+// every Duncit app on the main site.
 const links = [
   { label: t('website.partners.nav.how'), href: '/#ways' },
   { label: t('website.partners.nav.listVenue'), href: `${urlConfigs.partnersAppUrl}/register-venue` },
   { label: t('website.partners.nav.becomeHost'), href: `${urlConfigs.partnersAppUrl}/become-host` },
   { label: t('website.partners.nav.getApp'), href: '/#download' },
+  { label: t('website.nav.apps'), href: `${urlConfigs.mainSiteUrl}/apps` },
 ];
 const login = { label: t('website.partners.nav.login'), href: urlConfigs.partnersAppUrl };
 const join = {

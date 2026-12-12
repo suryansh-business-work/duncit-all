@@ -22,6 +22,8 @@ export const urlConfigs = {
   partnersSiteUrl: domain('partners_site_url', 'http://localhost:2004', 'https://partners.duncit.com'),
   adsSiteUrl: domain('ads_site_url', 'http://localhost:2020', 'https://ads.duncit.com'),
   earnwithUrl: domain('earnwith_url', 'http://localhost:2025', 'https://earnwith.duncit.com'),
+  // The Partner app (partners-app), where /apps sends a studio app's users until it launches.
+  partnersAppUrl: domain('partners_app_url', 'http://localhost:2005', 'https://partners-app.duncit.com'),
   emails: {
     support: 'support@duncit.com',
   },

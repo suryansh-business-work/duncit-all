@@ -97,6 +97,11 @@ const iconButton = 'inline-flex h-11 w-11 items-center justify-center rounded-fu
       <span class="relative mt-1 block text-sm font-semibold">{t('website.main.nav.promoText')}</span>
     </a>
 
+    <a href="/apps" class={`${chip} -mt-3 mb-6 w-full justify-center gap-2 border-line bg-surface text-ink`}>
+      <i class="fa-solid fa-grip text-sm" aria-hidden="true"></i>
+      {t('website.nav.apps')}
+    </a>
+
     {
       sections.map((section, index) => (
         <div

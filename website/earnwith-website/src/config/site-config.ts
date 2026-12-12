@@ -77,6 +77,8 @@ const build = (t: SiteTranslate) => ({
       { label: t('website.earn.nav.earnWithDuncit'), href: '/#paths' },
       { label: t('website.earn.nav.resources'), href: `${mainSiteUrl}/safety/resources` },
       { label: t('website.earn.nav.blog'), href: `${mainSiteUrl}/blog` },
+      // Every Duncit app, on the main site.
+      { label: t('website.nav.apps'), href: `${mainSiteUrl}/apps` },
     ],
     login: { label: t('website.earn.nav.login'), href: `${mwebUrl}/login` },
     signup: { label: t('website.earn.nav.signup'), href: `${mwebUrl}/register` },

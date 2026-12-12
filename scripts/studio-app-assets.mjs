@@ -153,14 +153,14 @@ function balancedWrap(line, max) {
 const escapeXml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 /** The app's photo filling the right of the banner, fading into the cream on its left edge. */
-async function photoPanel(id) {
+async function photoPanel(photoFile) {
   const width = 1024 - PHOTO_X;
   const fade = svg(
     width,
     500,
     `<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.3" stop-color="#fff"/></linearGradient></defs><rect width="${width}" height="500" fill="url(#f)"/>`,
   );
-  return sharp(join(APP, 'store', id, 'photo.jpg'))
+  return sharp(photoFile)
     .resize(width, 500, { fit: 'cover', position: 'attention' })
     .ensureAlpha()
     .composite([{ input: fade, blend: 'dest-in' }])
@@ -168,14 +168,12 @@ async function photoPanel(id) {
     .toBuffer();
 }
 
-/** The Play icon (512, no alpha) and the Play feature graphic (1024×500, no alpha) of one app. */
-async function drawStoreGraphics(id) {
-  const { name } = STUDIO_APPS[id];
-  const out = join(APP, 'store', id);
-  mkdirSync(out, { recursive: true });
-  const iconFile = join(APP, STUDIO_APPS[id].assets, 'icon.png');
-  await sharp(iconFile).resize(512, 512).flatten().png().toFile(join(out, 'icon-512.png'));
-
+/**
+ * A Play feature graphic (1024×500, no alpha): the name, a tagline and the
+ * icon on cream, the photo on the right. Also draws the Duncit app's own
+ * (scripts/apps-page-assets.mjs).
+ */
+export async function drawFeatureGraphic({ name, tagline: line, photoFile, iconFile, outFile, byline = true }) {
   const tile = await sharp(iconFile)
     .resize(112, 112)
     .composite([{ input: svg(112, 112, '<rect width="112" height="112" rx="26" fill="#fff"/>'), blend: 'dest-in' }])
@@ -183,7 +181,7 @@ async function drawStoreGraphics(id) {
     .toBuffer();
   // The name fits the text column (about 0.58 em per letter), never more than 54 px tall.
   const nameSize = Math.min(54, Math.floor(TEXT_WIDTH / (0.58 * name.length)));
-  const tagline = balancedWrap(TAGLINE[id], 32)
+  const tagline = balancedWrap(line, 32)
     .map((line, index) => `<tspan x="${TEXT_X}" dy="${index === 0 ? 0 : 34}">${escapeXml(line)}</tspan>`)
     .join('');
   const body = `<rect width="1024" height="500" fill="${CREAM}"/>
@@ -193,22 +191,40 @@ async function drawStoreGraphics(id) {
     <text x="${TEXT_X}" y="250" font-family="${FONT}" font-size="${nameSize}" font-weight="700" fill="${INK}">${escapeXml(name)}</text>
     <rect x="${TEXT_X}" y="272" width="56" height="6" rx="3" fill="${BRAND}"/>
     <text x="${TEXT_X}" y="320" font-family="${FONT}" font-size="25" fill="${INK_SOFT}">${tagline}</text>
-    <text x="${TEXT_X}" y="446" font-family="${FONT}" font-size="20" font-weight="700" fill="${BRAND}" letter-spacing="1">BY DUNCIT</text>`;
+    ${byline ? `<text x="${TEXT_X}" y="446" font-family="${FONT}" font-size="20" font-weight="700" fill="${BRAND}" letter-spacing="1">BY DUNCIT</text>` : ""}`;
   await sharp(svg(1024, 500, body))
     .composite([
-      { input: await photoPanel(id), left: PHOTO_X, top: 0 },
+      { input: await photoPanel(photoFile), left: PHOTO_X, top: 0 },
       { input: tile, left: TEXT_X, top: 66 },
     ])
     .flatten({ background: CREAM })
     .png()
-    .toFile(join(out, 'feature-graphic.png'));
+    .toFile(outFile);
 }
 
-const wanted = process.argv.slice(2);
-const ids = wanted.length ? wanted : STUDIO_APP_IDS;
-for (const id of ids) {
-  if (!STUDIO_APPS[id]) throw new Error(`Unknown studio app "${id}" (one of ${STUDIO_APP_IDS.join(', ')})`);
-  if (id !== 'venue') await drawAppIcons(id);
-  await drawStoreGraphics(id);
-  console.log(`${id}: icons${id === 'venue' ? ' kept' : ' drawn'}, store graphics drawn`);
+/** The Play icon (512, no alpha) and the Play feature graphic of one studio app. */
+async function drawStoreGraphics(id) {
+  const out = join(APP, 'store', id);
+  mkdirSync(out, { recursive: true });
+  const iconFile = join(APP, STUDIO_APPS[id].assets, 'icon.png');
+  await sharp(iconFile).resize(512, 512).flatten().png().toFile(join(out, 'icon-512.png'));
+  await drawFeatureGraphic({
+    name: STUDIO_APPS[id].name,
+    tagline: TAGLINE[id],
+    photoFile: join(out, 'photo.jpg'),
+    iconFile,
+    outFile: join(out, 'feature-graphic.png'),
+  });
+}
+
+// Run by hand; imported (drawFeatureGraphic) it draws nothing on its own.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const wanted = process.argv.slice(2);
+  const ids = wanted.length ? wanted : STUDIO_APP_IDS;
+  for (const id of ids) {
+    if (!STUDIO_APPS[id]) throw new Error(`Unknown studio app "${id}" (one of ${STUDIO_APP_IDS.join(', ')})`);
+    if (id !== 'venue') await drawAppIcons(id);
+    await drawStoreGraphics(id);
+    console.log(`${id}: icons${id === 'venue' ? ' kept' : ' drawn'}, store graphics drawn`);
+  }
 }

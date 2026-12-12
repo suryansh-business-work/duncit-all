@@ -79,6 +79,14 @@ export const regionResolvers = {
       const user = requireRole(ctx, REGIONAL_RW);
       return regionPodService.podAttendees(user.id, args.pod_doc_id);
     },
+    regionPodViewers: async (
+      _p: unknown,
+      args: { pod_doc_id: string; page?: number | null; page_size?: number | null },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireRole(ctx, REGIONAL_RW);
+      return regionPodService.podViewers(user.id, args.pod_doc_id, args.page, args.page_size);
+    },
     regionPodAuditLogs: async (
       _p: unknown,
       args: { pod_doc_id: string },

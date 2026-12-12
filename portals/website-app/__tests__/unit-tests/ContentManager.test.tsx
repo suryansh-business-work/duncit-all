@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockedResponse } from '@apollo/client/testing';
 import { screen, fireEvent, waitFor, within } from '@testing-library/react';
-import { BlogPage, CareersPage, NewsroomPage, SolutionsPage } from '../../src/pages/website';
+import { BlogPage, NewsroomPage, SolutionsPage } from '../../src/pages/website';
 import ContentManager from '../../src/pages/website/content/ContentManager';
 import { renderWithProviders } from '../testkit';
 import {
@@ -147,11 +147,6 @@ describe('content page wrappers', () => {
   it('renders the Blog manager', async () => {
     renderWithProviders(<BlogPage />, { mocks: emptyTable() });
     expect(await screen.findByRole('heading', { name: 'Blog' })).toBeInTheDocument();
-  });
-
-  it('renders the Career manager', async () => {
-    renderWithProviders(<CareersPage />, { mocks: emptyTable() });
-    expect(await screen.findByRole('heading', { name: 'Career' })).toBeInTheDocument();
   });
 
   it('renders the Newsroom manager', async () => {

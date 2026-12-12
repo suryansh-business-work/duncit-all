@@ -1,8 +1,9 @@
 import { GraphQLError } from 'graphql';
 import { WebsiteContentModel, type IWebsiteContent, type WebsitePageType } from './websiteContent.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { openJobsFilter } from '@modules/content/careers/jobStatus';
 
-const slugify = (value: string) =>
+export const slugify = (value: string) =>
   value
     .toLowerCase()
     .trim()
@@ -151,6 +152,8 @@ export const websiteContentService = {
     const query: any = {};
     if (type) query.type = type;
     if (publicOnly) query.is_published = true;
+    // Older careers pages list from here and have no closed state, so they are given open roles only.
+    if (publicOnly && type === 'CAREERS') Object.assign(query, openJobsFilter());
     const docs = await WebsiteContentModel.find(query).sort({ sort_order: 1, published_at: -1, created_at: -1 });
     return docs.map(toPub);
   },

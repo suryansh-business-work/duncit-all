@@ -285,3 +285,11 @@ export function hasPlaceholder(value: string): boolean;
  * root) is accepted. Case-insensitive, as DNS is.
  */
 export function isHostname(value: string): boolean;
+/** An ISO 3166-1 alpha-2 country code, upper case (`IN`). Upper-case before calling it. */
+export const ISO_COUNTRY_CODE: RegExp;
+/** Country-code shape check. */
+export function isIsoCountryCode(value: string): boolean;
+/** An ISO 4217 currency code, upper case (`INR`). Upper-case before calling it. */
+export const ISO_CURRENCY_CODE: RegExp;
+/** Currency-code shape check. */
+export function isIsoCurrencyCode(value: string): boolean;

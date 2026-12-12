@@ -251,3 +251,60 @@ describe('fetchSolutions', () => {
     ]);
   });
 });
+
+describe('fetchStudioApps', () => {
+  const VENUE = {
+    studio: 'venue',
+    name: 'Venue Studio',
+    play_store_url: 'https://play.google.com/store/apps/details?id=com.duncit.venuestudio',
+    app_store_url: null,
+  };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('returns each app with the store pages it is live on', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fetchMock.mockResolvedValue(ok({ studioApps: [VENUE] }));
+
+    await expect(siteData.fetchStudioApps()).resolves.toEqual([VENUE]);
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string) as { query: string };
+    expect(body.query).toContain('studioApps');
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('puts no link behind a store page that is not https', async () => {
+    fetchMock.mockResolvedValue(
+      ok({ studioApps: [{ ...VENUE, play_store_url: 'javascript:alert(1)', app_store_url: 'http://apps.apple.com/app/id1' }] }),
+    );
+
+    const [app] = await siteData.fetchStudioApps();
+    expect(app.play_store_url).toBeNull();
+    expect(app.app_store_url).toBeNull();
+  });
+
+  it('respects an empty list from a reachable API without warning', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fetchMock.mockResolvedValue(ok({ studioApps: [] }));
+
+    await expect(siteData.fetchStudioApps()).resolves.toEqual([]);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('leaves the section out and warns in the build log when the read fails', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fetchMock.mockRejectedValue(new Error('offline'));
+
+    await expect(siteData.fetchStudioApps()).resolves.toEqual([]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('studio apps could not be read'));
+  });
+
+  it('treats a GraphQL error the same as an unreachable API', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fetchMock.mockResolvedValue(ok(null, [{ message: 'boom' }]));
+
+    await expect(siteData.fetchStudioApps()).resolves.toEqual([]);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+});

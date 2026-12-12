@@ -4,6 +4,7 @@ import LoginPage from './pages/LoginPage';
 import {
   DashboardPage,
   CareersPage,
+  JobPostEditorPage,
   NewsroomPage,
   BlogPage,
   SolutionsPage,
@@ -28,6 +29,8 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/" element={authed(<DashboardPage />)} />
       <Route path="/careers" element={authed(<CareersPage />)} />
+      <Route path="/careers/new" element={authed(<JobPostEditorPage />)} />
+      <Route path="/careers/:jobId" element={authed(<JobPostEditorPage />)} />
       <Route path="/newsroom" element={authed(<NewsroomPage />)} />
       <Route path="/blog" element={authed(<BlogPage />)} />
       <Route path="/solutions" element={authed(<SolutionsPage />)} />

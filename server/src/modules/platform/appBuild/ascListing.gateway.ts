@@ -58,13 +58,31 @@ const compact = (attributes: Record<string, string | boolean>): Record<string, s
 const findByLocale = (records: unknown, locale: string): any =>
   (Array.isArray(records) ? records : []).find((r: any) => r.attributes?.locale === locale);
 
+/** One App Store Connect record, as far as these lookups read it. */
+interface AscRecord {
+  id: string | number;
+  attributes?: Record<string, unknown>;
+}
+
+const recordsOf = (data: unknown): AscRecord[] => (Array.isArray(data) ? data : []);
+
+async function appInfos(token: string, appId: string): Promise<AscRecord[]> {
+  const res = await asc.get(token, `/apps/${appId}/appInfos?limit=10`);
+  return recordsOf(res.data);
+}
+
 /** The app-info record that can be edited — the draft when there is one, else the only one. */
 export async function editableAppInfo(token: string, appId: string): Promise<string> {
-  const res = await asc.get(token, `/apps/${appId}/appInfos?limit=10`);
-  const infos: any[] = Array.isArray(res.data) ? res.data : [];
+  const infos = await appInfos(token, appId);
   const editable = infos.find((i) => EDITABLE_STATES.has(stateOf(i))) ?? infos[0];
   if (!editable) throw new Error('App Store Connect has no app information record for this app yet.');
   return String(editable.id);
+}
+
+/** The draft app-info record, or null when the live one is all there is (a live app's name changes with its next version). */
+export async function draftAppInfo(token: string, appId: string): Promise<string | null> {
+  const draft = (await appInfos(token, appId)).find((i) => EDITABLE_STATES.has(stateOf(i)));
+  return draft ? String(draft.id) : null;
 }
 
 /** Name, subtitle and privacy policy for the listing's locale. */
@@ -112,6 +130,21 @@ export interface EnsuredVersion {
   first: boolean;
 }
 
+/** The app's iOS versions: the one still open for edits, and whether no other exists. */
+async function iosVersions(token: string, appId: string): Promise<{ editable: AscRecord | undefined; first: boolean }> {
+  const query = new URLSearchParams({ 'filter[platform]': 'IOS', limit: '10' });
+  const res = await asc.get(token, `/apps/${appId}/appStoreVersions?${query}`);
+  const versions = recordsOf(res.data);
+  const editable = versions.find((v) => EDITABLE_STATES.has(stateOf(v)));
+  return { editable, first: versions.filter((v) => v !== editable).length === 0 };
+}
+
+/** The version still open for edits, left as it is, or null when every version is live or in review. */
+export async function openAppStoreVersion(token: string, appId: string): Promise<EnsuredVersion | null> {
+  const { editable, first } = await iosVersions(token, appId);
+  return editable ? { id: String(editable.id), first } : null;
+}
+
 /**
  * The App Store version this build goes out as: the editable one, renamed to
  * this version string if it differs, or a new one. Released after approval,
@@ -124,11 +157,7 @@ export async function ensureAppStoreVersion(
   copyright: string,
   releaseType: AppleReleaseType = 'AFTER_APPROVAL'
 ): Promise<EnsuredVersion> {
-  const query = new URLSearchParams({ 'filter[platform]': 'IOS', limit: '10' });
-  const res = await asc.get(token, `/apps/${appId}/appStoreVersions?${query}`);
-  const versions: any[] = Array.isArray(res.data) ? res.data : [];
-  const editable = versions.find((v) => EDITABLE_STATES.has(stateOf(v)));
-  const first = versions.filter((v) => v !== editable).length === 0;
+  const { editable, first } = await iosVersions(token, appId);
   const attributes = { versionString, copyright, releaseType };
   if (editable) {
     await asc.patch(token, `/appStoreVersions/${editable.id}`, {

@@ -6,6 +6,7 @@ import { notifyError, notifySuccess } from '@duncit/dialogs';
 import { formatDateTime } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
 import StoreListingForm from './store-listing.form';
+import PublishListingCard from './PublishListingCard';
 import { APP_STORE_CATEGORIES, STORE_LISTING, UPDATE_STORE_LISTING } from './queries';
 import type { AppBuildPlatform } from '../queries';
 import { DISTRIBUTION_KEY } from '../../mobile-apps/labels';
@@ -21,7 +22,7 @@ interface Props {
  * Store Listing — what one store asks for when one application is listed, kept
  * once here. Push to App Store applies it to the App Store version before
  * submitting; Push to Google Play production writes it into the same edit that
- * releases the bundle. The private application's metadata is its own document.
+ * releases the bundle, and Send to the store sends it on its own. The private application's metadata is its own document.
  */
 export default function StoreListingPage({ app, platform }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -88,6 +89,7 @@ export default function StoreListingPage({ app, platform }: Readonly<Props>) {
           )}
         </CardContent>
       </Card>
+      {listing && <PublishListingCard app={app} platform={platform} />}
     </Box>
   );
 }

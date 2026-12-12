@@ -2,6 +2,7 @@ import { useMemo, type MutableRefObject } from 'react';
 import { useTheme } from '@mui/material/styles';
 import { useTranslation } from '@duncit/shell';
 import { DuncitTable, type TableFetch } from '@duncit/table';
+import { appEntry } from '../mobile-apps/apps';
 import { getRowId } from './cells';
 import { makeAppBuildColumns } from './appBuildColumns';
 import StorePresenceBar from './store-presence/StorePresenceBar';
@@ -23,11 +24,14 @@ interface Props {
   ariaLabel: string;
 }
 
-/** Each table's id, which keeps its saved column choices. The CRM Android id predates the iOS table. */
-const TABLE_IDS: Record<AppBuildApp, Record<AppBuildPlatform, string>> = {
-  DUNCIT: { ANDROID: 'tech-app-builds-android', IOS: 'tech-app-builds-ios' },
-  CRM: { ANDROID: 'tech-app-builds-crm', IOS: 'tech-app-builds-crm-ios' },
-  VENUE: { ANDROID: 'tech-app-builds-venue', IOS: 'tech-app-builds-venue-ios' },
+/**
+ * Each table's id, which keeps its saved column choices: the member app's predate the split, every
+ * other application's is its own name (Duncit CRM's Android one predates its iOS table).
+ */
+const appBuildsTableId = (app: AppBuildApp, platform: AppBuildPlatform): string => {
+  if (app === 'DUNCIT') return platform === 'ANDROID' ? 'tech-app-builds-android' : 'tech-app-builds-ios';
+  const suffix = platform === 'IOS' ? '-ios' : '';
+  return `tech-app-builds-${app.toLowerCase()}${suffix}`;
 };
 
 export default function AppBuildsTable({
@@ -44,9 +48,8 @@ export default function AppBuildsTable({
   const { t } = useTranslation();
   const theme = useTheme();
   const { presence, loading, refresh } = useStorePresence(app, platform);
-  const tableId = TABLE_IDS[app][platform];
-  // Only Duncit CRM is private; Venue Studio is public like the member app.
-  const isPrivate = app === 'CRM';
+  const tableId = appBuildsTableId(app, platform);
+  const isPrivate = appEntry(app).audience === 'ORGANIZATION';
   const columns = useMemo(
     () =>
       withStoreState(makeAppBuildColumns(t, platform, onDelete, onPush, onPushAppStore, isPrivate), (row) => storeStateOf(row, presence), {

@@ -1,4 +1,5 @@
 import { Grid } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 import { StatCard } from '@duncit/ui';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import UpcomingIcon from '@mui/icons-material/Upcoming';
@@ -10,6 +11,8 @@ import EventSeatIcon from '@mui/icons-material/EventSeat';
 import PaidIcon from '@mui/icons-material/Paid';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import StarRateIcon from '@mui/icons-material/StarRate';
+import ReportProblemIcon from '@mui/icons-material/ReportProblem';
+import GroupRemoveIcon from '@mui/icons-material/GroupRemove';
 import { useTranslation } from '@duncit/shell';
 
 interface Totals {
@@ -26,18 +29,21 @@ interface Props {
   seats: { spots_total: number; seats_filled: number; occupancy_pct: number } | null;
   money: { revenue_total: number; payments_count: number; average_ticket: number } | null;
   ratings: { total: number; overall_average: number } | null;
+  /** Upcoming pods someone must act on — live, like the counts. */
+  attention: { at_risk: number; below_minimum: number } | null;
   loading: boolean;
 }
 
-const rupees = (value: number) => `₹${Math.round(value).toLocaleString('en-IN')}`;
+export const rupees = (value: number) => `₹${Math.round(value).toLocaleString('en-IN')}`;
 
 /**
  * The row of numbers the page opens with. The counts are live — a pod is
  * upcoming or it is not — while the money and ratings cover the chosen window,
  * which is why they carry a hint saying so.
  */
-export default function PodDashboardTiles({ totals, seats, money, ratings, loading }: Readonly<Props>) {
+export default function PodDashboardTiles({ totals, seats, money, ratings, attention, loading }: Readonly<Props>) {
   const { t } = useTranslation();
+  const theme = useTheme();
   const tiles = [
     { key: 'total', label: t('admin.podsDashboard.allPods'), value: totals?.total ?? 0, icon: <EventAvailableIcon fontSize="small" />, color: '#7c3aed', to: '/pods' },
     { key: 'upcoming', label: t('admin.podsDashboard.upcoming'), value: totals?.upcoming ?? 0, icon: <UpcomingIcon fontSize="small" />, color: '#2563eb' },
@@ -76,6 +82,22 @@ export default function PodDashboardTiles({ totals, seats, money, ratings, loadi
       icon: <StarRateIcon fontSize="small" />,
       color: '#f59e0b',
     },
+    {
+      key: 'at-risk',
+      label: t('admin.pods.cancellationRisk'),
+      value: attention?.at_risk ?? 0,
+      hint: t('admin.podsDashboard.atRiskHint'),
+      icon: <ReportProblemIcon fontSize="small" />,
+      color: theme.palette.error.main,
+    },
+    {
+      key: 'below-minimum',
+      label: t('admin.podsDashboard.belowMinimum'),
+      value: attention?.below_minimum ?? 0,
+      hint: t('admin.podsDashboard.belowMinimumTileHint'),
+      icon: <GroupRemoveIcon fontSize="small" />,
+      color: theme.palette.warning.main,
+    },
   ];
 
   return (
@@ -86,7 +108,7 @@ export default function PodDashboardTiles({ totals, seats, money, ratings, loadi
           size={{
             xs: 6,
             sm: 4,
-            md: 2.4
+            md: 2
           }}>
           <StatCard
             layout="split"

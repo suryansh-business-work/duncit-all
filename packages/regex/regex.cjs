@@ -175,6 +175,8 @@ const USERNAME = /^(?=.{3,30}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** A URL slug such as `summer-meetups-2026`. See regex.mjs for the full note. */
 const URL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ISO_COUNTRY_CODE = /^[A-Z]{2}$/;
+const ISO_CURRENCY_CODE = /^[A-Z]{3}$/;
 /**
  * A hex colour as design data stores it: `#rgb` or `#rrggbb` (case-insensitive).
  * No alpha form — a festive look fades colours itself — and no named colours.
@@ -301,6 +303,8 @@ module.exports = {
   HOSTNAME_LABEL,
   USERNAME,
   URL_SLUG,
+  ISO_COUNTRY_CODE,
+  ISO_CURRENCY_CODE,
   HEX_COLOR,
   SVG_PATH_DATA,
   SOCIAL_HANDLE,
@@ -355,6 +359,8 @@ module.exports = {
   isPhysicalGiftCardPasscode: (v) => PHYSICAL_GIFT_CARD_PASSCODE.test(toDigits(v)),
   isUsername: (v) => USERNAME.test(v),
   isUrlSlug: (v) => URL_SLUG.test(v),
+  isIsoCountryCode: (v) => ISO_COUNTRY_CODE.test(v),
+  isIsoCurrencyCode: (v) => ISO_CURRENCY_CODE.test(v),
   isHexColor: (v) => HEX_COLOR.test(v),
   isSvgPathData: (v) => SVG_PATH_DATA.test(v),
   isSocialHandle: (v) => SOCIAL_HANDLE.test(v),

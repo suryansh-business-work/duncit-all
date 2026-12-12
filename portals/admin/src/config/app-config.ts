@@ -52,6 +52,8 @@ export const appConfig = {
       ],
     },
     { label: 'Partners', labelKey: 'shell.nav.partners', to: '/partners', icon: 'handshake' },
+    // Read-only: the partner apps and their store state. Builds live in Tech › Mobile Applications.
+    { label: 'Studio apps', labelKey: 'admin.studioApps.title', to: '/studio-apps', icon: 'installMobile' },
     {
       label: 'Membership', labelKey: 'shell.nav.membership',
       icon: 'ticket',
@@ -122,6 +124,12 @@ export const appConfig = {
     },
     { label: 'Roles', labelKey: 'shell.nav.roles', to: '/rbac/roles', section: 'User Management', sectionKey: 'shell.nav.userManagement', keywords: ['rbac', 'permissions', 'access'] },
     { label: 'Partners', labelKey: 'shell.nav.partners', to: '/partners', section: 'Partners', sectionKey: 'shell.nav.partners', keywords: ['host', 'venue partner', 'seller', 'club admin'] },
+    {
+      label: 'Studio apps', labelKey: 'admin.studioApps.title',
+      to: '/studio-apps',
+      section: 'Partners', sectionKey: 'shell.nav.partners',
+      keywords: ['venue studio', 'host studio', 'club admin studio', 'brand studio', 'gig jobs', 'play store', 'app store', 'android', 'ios'],
+    },
     {
       label: 'Plans', labelKey: 'shell.nav.plans',
       to: '/membership/plans',

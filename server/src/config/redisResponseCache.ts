@@ -61,6 +61,9 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // Duncit's own social profiles (Marketing › Profile Links). No arguments, no
   // ctx: the same switched-on list for every website, app and portal.
   'brandSocialLinks',
+  // The five studio apps and their live store pages. No arguments, no ctx: the
+  // same list for everybody; the store answers behind it are kept five minutes anyway.
+  'studioApps',
   'publicFeatureFlags',
   'publicLocales',
   'publicTranslations',
@@ -77,6 +80,11 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // reaches them all within the TTL.
   'aiMonitoringConfig',
   'publicWebsiteContent',
+  // duncit.com/careers. No auth, no ctx, argument-keyed; a portal edit lands within the TTL.
+  // Applications are refused server-side, so a stale list never lets a closed role be applied for.
+  'publicJobPosts',
+  'publicJobPost',
+  'publicCareerSettings',
   'publicWebsiteNav',
   // Every website's home-page Reel Slider. Argument-keyed (site), no auth, no
   // ctx; a Website portal edit reaches the sliders within the TTL.

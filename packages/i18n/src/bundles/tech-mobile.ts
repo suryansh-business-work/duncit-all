@@ -1,7 +1,7 @@
 import type { NestedCatalogue } from '../catalogue';
 
 /**
- * Tech > Mobile Applications: the three apps this repository builds, each with
+ * Tech > Mobile Applications: every app this repository builds, each with
  * its own builds, testing, releases, store listing and settings.
  *
  * A namespace of its own because nothing else renders this copy; what the
@@ -12,10 +12,14 @@ export const TECH_MOBILE_BUNDLE: NestedCatalogue = {
     navInfrastructure: 'Infrastructure',
     navTitle: 'Mobile Applications',
     title: 'Mobile Applications',
-    subtitle: 'Three independent applications. Each has its own builds, credentials, testing, releases and distribution.',
+    subtitle: 'Every application Duncit builds. Each has its own builds, credentials, testing, releases and distribution.',
     appDuncit: 'Duncit',
     appDuncitCrm: 'Duncit CRM',
     appVenueStudio: 'Venue Studio',
+    appHostStudio: 'Host Studio',
+    appClubStudio: 'Club Admin Studio',
+    appBrandStudio: 'Brand Studio',
+    appGigJobs: 'Gig Jobs',
     audience: 'Audience',
     audiencePublic: 'Public application',
     audienceOrganization: 'Organization only',
@@ -218,7 +222,7 @@ export const TECH_MOBILE_BUNDLE: NestedCatalogue = {
     playAppSigning: 'Play App Signing',
     playAppSigningHint: 'Google’s API does not report it. See App integrity in the Play Console.',
     signingSharedCertificate: 'Duncit CRM signs with the team’s Apple Distribution certificate and a provisioning profile of its own.',
-    signingSharedCertificateVenue: 'Venue Studio signs with the team’s Apple Distribution certificate and a provisioning profile of its own.',
+    signingSharedCertificateStudio: '{app} signs with the team’s Apple Distribution certificate and a provisioning profile of its own.',
     buildChannels: 'Build announcements',
     identityTitle: 'Application identity',
     androidDistribution: 'Android distribution',
@@ -321,6 +325,7 @@ export const TECH_MOBILE_BUNDLE: NestedCatalogue = {
     auditRolloutChanged: 'Rollout changed',
     auditTestingChanged: 'Testing changed',
     auditListingSaved: 'Store listing saved',
+    auditListingPublished: 'Store listing sent to the store',
     auditDistributionSaved: 'Distribution saved',
     auditDistributionConfirmed: 'Distribution confirmed',
     auditVisibilityChecked: 'Public page checked',

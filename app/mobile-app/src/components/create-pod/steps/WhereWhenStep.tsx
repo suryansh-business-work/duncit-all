@@ -8,6 +8,7 @@ import type {
   CreatePodLocation,
   CreatePodVenue,
 } from '../create-pod.types';
+import { HostLockedNote } from '../HostLockedNote';
 import { PickedVenueNote, usePickedVenueLock } from '../PickedVenueNote';
 import { LocationClubStep } from './LocationClubStep';
 import { PodSpotsField } from './PodSpotsField';
@@ -89,6 +90,7 @@ export function WhereWhenStep({
         locations={locations}
         pinnedClub={pinnedClub}
       />
+      <HostLockedNote />
       {hasClub || !physical ? (
         <VenueSlotStep
           form={form}
@@ -102,7 +104,9 @@ export function WhereWhenStep({
           offerMinGuests={offerMinGuests}
         />
       ) : null}
+      <HostLockedNote kind="schedule" />
       {guestsWithOffer ? null : <PodSpotsField form={form} spots={spots} />}
+      <HostLockedNote kind="spotsUpOnly" />
     </YStack>
   );
 }

@@ -1,10 +1,11 @@
 import type { ComponentProps } from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { gql } from '@apollo/client';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfirmProvider } from '@duncit/dialogs';
-import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS, type PartnerStudioMode } from '@duncit/utils';
+import { STUDIO_APPS_QUERY, STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS, type PartnerStudioMode } from '@duncit/utils';
 import StudioOptionsPage from '..';
 import { MY_VENUES_SWITCHER } from '../../venue-manage-page/queries';
 import { SELECTED_VENUE_KEY } from '../../../hooks/useSelectedVenue';
@@ -377,5 +378,32 @@ describe('StudioOptionsPage', () => {
     fireEvent.click(await screen.findByRole('option', { name: /Hall/ }));
     expect(localStorage.getItem(SELECTED_VENUE_KEY)).toBe('v-hall');
     expect(within(picker).getByRole('combobox')).toHaveTextContent('Hall');
+  });
+});
+
+describe('StudioOptionsPage — the studio app card', () => {
+  const studioAppsMock = {
+    request: { query: gql(STUDIO_APPS_QUERY) },
+    result: {
+      data: {
+        studioApps: [
+          { __typename: 'StudioApp', studio: 'club', name: 'Club Admin Studio', mode: 'CLUB', play_store_url: 'https://play.google.com/store/apps/details?id=com.duncit.club', app_store_url: null },
+          { __typename: 'StudioApp', studio: 'host', name: 'Host Studio', mode: 'HOST', play_store_url: null, app_store_url: null },
+        ],
+      },
+    },
+  };
+
+  it("ends the page with the open studio's app and its store", async () => {
+    renderPage('CLUB', ['CLUB_ADMIN'], true, [venuesMock, studioAppsMock]);
+    expect(await screen.findByRole('heading', { name: 'Get the Club Admin Studio app' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Get it on Google Play, opens in a new tab' })).toBeInTheDocument();
+  });
+
+  it('shows no card for a studio whose app is on no store yet', async () => {
+    renderPage('HOST', ['HOST'], true, [venuesMock, studioAppsMock]);
+    expect(await screen.findByTestId('studio-options-host')).toBeInTheDocument();
+    await act(async () => undefined);
+    expect(screen.queryByTestId('studio-app-card')).not.toBeInTheDocument();
   });
 });

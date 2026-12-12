@@ -48,11 +48,11 @@ const titleId = `apply-title-${Math.random().toString(36).slice(2, 9)}`;
       <input name="email" type="email" required maxlength="254" autocomplete="email" />
     </label>
     <label class="apply-field">
-      <span>{t('website.brand.apply.phone')}</span>
+      <span>{t('website.brand.apply.phone')}<span data-required-mark="phone" aria-hidden="true" hidden> *</span></span>
       <input name="phone" type="tel" pattern={phonePattern} autocomplete="tel" />
     </label>
     <label class="apply-field">
-      <span>{t('website.brand.apply.resume')}</span>
+      <span>{t('website.brand.apply.resume')}<span data-required-mark="resume_url" aria-hidden="true" hidden> *</span></span>
       <input name="resume_url" type="url" />
     </label>
     <label class="apply-field">

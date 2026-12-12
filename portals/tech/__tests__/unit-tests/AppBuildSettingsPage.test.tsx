@@ -16,9 +16,14 @@ vi.mock('@duncit/utils', async (io) => ({
 import GeneralSettings from '../../src/pages/mobile-apps/settings/GeneralSettings';
 import NotificationSettings from '../../src/pages/mobile-apps/settings/NotificationSettings';
 import SigningSettings from '../../src/pages/mobile-apps/settings/SigningSettings';
-import { crmApp, memberApp, venueApp } from '../mocks/mobile-apps.mock';
-import type { AppBuildSettings } from '../../src/pages/app-builds/queries';
-import { toAppBuildSettingsForm, appBuildSettingsSchema } from '../../src/pages/app-builds/settings/app-build-settings.types';
+import { crmApp, memberApp, studioApp, venueApp } from '../mocks/mobile-apps.mock';
+import type { AppBuildApp, AppBuildSettings } from '../../src/pages/app-builds/queries';
+import {
+  appBuildSettingsSchema,
+  channelFieldsOf,
+  savesStudioChannels,
+  toAppBuildSettingsForm,
+} from '../../src/pages/app-builds/settings/app-build-settings.types';
 import {
   MAX_REMINDER_HOURS,
   MIN_REMINDER_HOURS,
@@ -48,8 +53,11 @@ const appSettings = (over: Record<string, unknown> = {}) => ({
   ios_staging_channel: null,
   crm_channel: null,
   crm_staging_channel: 'C0CRMQA',
-  venue_channel: 'C0VENUE',
-  venue_staging_channel: null,
+  app_channels: [
+    { __typename: 'AppBuildAppChannels', app: 'CRM', channel: null, staging_channel: 'C0CRMQA' },
+    { __typename: 'AppBuildAppChannels', app: 'VENUE', channel: 'C0VENUE', staging_channel: null },
+    { __typename: 'AppBuildAppChannels', app: 'HOST', channel: null, staging_channel: 'C0HOSTQA' },
+  ],
   last_reported_at: '2026-01-02T10:00:00.000Z',
   last_reported_by: 'ci@example.test',
   play_store_configured: true,
@@ -154,16 +162,48 @@ describe('App build settings page / channels', () => {
     );
   });
 
-  it('shows Venue Studio its own channels only, and saves only those', async () => {
+  it('shows Venue Studio its own pair only, and saves it as its app channel', async () => {
     mount(venueApp());
     expect(screen.queryByRole('combobox', { name: 'Android builds channel' })).not.toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: 'Duncit CRM production builds channel' })).not.toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Venue Studio production builds channel' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Venue Studio staging builds channel' })).toBeInTheDocument();
+    expect(screen.getByText('Leave empty to announce staging builds in the Venue Studio production channel.', { exact: false })).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: 'Save' })[0]);
     await waitFor(() =>
-      expect(mutation('UpdateAppBuildSettings')).toHaveBeenCalledWith({ variables: { input: { venue_channel: 'C0VENUE', venue_staging_channel: '' } } }),
+      expect(mutation('UpdateAppBuildSettings')).toHaveBeenCalledWith({
+        variables: { input: { app_channel: { app: 'VENUE', channel: 'C0VENUE', staging_channel: '' } } },
+      }),
     );
+  });
+
+  it.each([
+    ['HOST', 'host-studio', 'Host Studio', 'C0HOSTQA'],
+    ['CLUB', 'club-studio', 'Club Admin Studio', ''],
+    ['BRAND', 'brand-studio', 'Brand Studio', ''],
+    ['GIG', 'gig-jobs', 'Gig Jobs', ''],
+  ])('shows %s its own pair under its own name, and saves only that app’s channels', async (app, slug, name, staging) => {
+    ops.mut.UpdateAppBuildSettings = vi.fn().mockResolvedValue({ data: {} });
+    mount(studioApp(app, slug, `${name} by Duncit`));
+    expect(screen.queryByRole('combobox', { name: 'Venue Studio production builds channel' })).not.toBeInTheDocument();
+    const production = screen.getByRole('combobox', { name: `${name} production builds channel` });
+    expect(screen.getByRole('combobox', { name: `${name} staging builds channel` })).toHaveValue(staging);
+    fireEvent.change(production, { target: { value: 'C0PROD1234' } });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Save' })[0]);
+    await waitFor(() =>
+      expect(mutation('UpdateAppBuildSettings')).toHaveBeenCalledWith({
+        variables: { input: { app_channel: { app, channel: 'C0PROD1234', staging_channel: staging } } },
+      }),
+    );
+    await waitFor(() => expect(ops.notifySuccess).toHaveBeenCalledWith('Build channels saved.'));
+  });
+
+  it('refuses a malformed studio channel and sends nothing', async () => {
+    mount(studioApp('BRAND', 'brand-studio', 'Brand Studio by Duncit'));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Brand Studio staging builds channel' }), { target: { value: 'brand-qa' } });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Save' })[0]);
+    expect(await screen.findByText('A Slack channel ID looks like C0123ABCD.')).toBeInTheDocument();
+    expect(mutation('UpdateAppBuildSettings')).not.toHaveBeenCalled();
   });
 
   it('refuses a malformed channel id and sends nothing', async () => {
@@ -292,10 +332,13 @@ describe('App build settings page / stores', () => {
     expect(screen.getByText(/^Duncit CRM signs with .*a provisioning profile of its own/)).toBeInTheDocument();
   });
 
-  it('says Venue Studio signs with the team’s certificate too', () => {
-    mount(venueApp());
+  it('says every studio app signs with the team’s certificate too, each under its own name', () => {
+    const { unmount } = mount(venueApp());
     expect(screen.getByText(/^Venue Studio signs with .*a provisioning profile of its own/)).toBeInTheDocument();
     expect(screen.queryByText(/^Duncit CRM signs with/)).not.toBeInTheDocument();
+    unmount();
+    mount(studioApp('CLUB', 'club-studio', 'Club Admin Studio by Duncit'));
+    expect(screen.getByText(/^Club Admin Studio signs with .*a provisioning profile of its own/)).toBeInTheDocument();
   });
 
   it('says App Store Connect is not connected and disables generating', () => {
@@ -437,7 +480,22 @@ describe('settings schemas and mappers', () => {
     const stored = appSettings() as unknown as AppBuildSettings;
     expect(toAppBuildSettingsForm('DUNCIT', stored)).toEqual({ android_channel: 'C0ANDROID', ios_channel: '', android_staging_channel: '', ios_staging_channel: '' });
     expect(toAppBuildSettingsForm('CRM', stored)).toEqual({ crm_channel: '', crm_staging_channel: 'C0CRMQA' });
-    expect(toAppBuildSettingsForm('VENUE', stored)).toEqual({ venue_channel: 'C0VENUE', venue_staging_channel: '' });
+    expect(toAppBuildSettingsForm('VENUE', stored)).toEqual({ channel: 'C0VENUE', staging_channel: '' });
+    expect(toAppBuildSettingsForm('HOST', stored)).toEqual({ channel: '', staging_channel: 'C0HOSTQA' });
+    // An app the server has no entry for yet opens empty.
+    expect(toAppBuildSettingsForm('GIG', stored)).toEqual({ channel: '', staging_channel: '' });
+  });
+
+  it('saves the member app and Duncit CRM as settings fields, every studio app as its one pair', () => {
+    expect(channelFieldsOf('DUNCIT')).toEqual(['android_channel', 'ios_channel', 'android_staging_channel', 'ios_staging_channel']);
+    expect(channelFieldsOf('CRM')).toEqual(['crm_channel', 'crm_staging_channel']);
+    expect(['DUNCIT', 'CRM'].map((app) => savesStudioChannels(app as AppBuildApp))).toEqual([false, false]);
+    for (const app of ['VENUE', 'HOST', 'CLUB', 'BRAND', 'GIG'] as const) {
+      expect(channelFieldsOf(app)).toEqual(['channel', 'staging_channel']);
+      expect(savesStudioChannels(app)).toBe(true);
+    }
+    expect(appBuildSettingsSchema('GIG', { channelFormat: 'bad' }).safeParse({ channel: 'C0GIG1234', staging_channel: '' }).success).toBe(true);
+    expect(appBuildSettingsSchema('GIG', { channelFormat: 'bad' }).safeParse({ channel: 'gig', staging_channel: '' }).success).toBe(false);
   });
 
   it('accepts an empty channel and a channel id, and refuses anything else', () => {

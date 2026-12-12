@@ -178,6 +178,18 @@ buttons in CMS blocks when their URLs are empty. Explicit Admin or CMS URLs take
 The `DUNCIT_ANDROID_APP_URL` and `DUNCIT_IOS_APP_URL` constants, `SiteBranding` and
 `SiteBrandingData` types come with it.
 
+`studio-apps` works the same way for the studio apps (Venue Studio, Host Studio, …) that
+duncit.com and the partner site list: each site sends `WEBSITE_STUDIO_APPS_QUERY` through
+its own client and hands the list to `siteStudioApps(apps, site)`. It keeps only https
+store pages (a store page stays `null` until a version is live there), and when the read
+failed it returns an empty list and writes one build-log line naming the site, so the
+section is left out instead of the build failing.
+
+```ts
+const data = await gqlFetch<{ studioApps: SiteStudioApp[] | null }>(WEBSITE_STUDIO_APPS_QUERY);
+const apps = siteStudioApps(data?.studioApps, 'duncit.com');
+```
+
 ### Product domains are fetched once, at build time
 
 Every link to another Duncit product (duncit.com, mweb, partners, ads, earnwith, …) comes
@@ -726,6 +738,11 @@ import { PHONE_INTL_PLUS } from '@duncit/regex';
 
 `phonePattern` is the field's HTML `pattern`; pass it from `@duncit/regex` (the server's
 own rule) — this package keeps no regex of its own.
+
+Phone and resume are optional unless the button that opens the dialog says otherwise:
+`data-require-phone="true"` and `data-require-resume="true"` make the field required and
+show its asterisk (`[data-required-mark]`) for that opening only. The server refuses the
+same application, so a site that sets neither still cannot skip the rule.
 
 ### Design system CSS (`cms-design`)
 

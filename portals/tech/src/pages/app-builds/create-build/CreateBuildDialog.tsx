@@ -42,7 +42,7 @@ interface Props {
  * explanation is the same dead end as a missing feature.
  */
 export default function CreateBuildDialog({ open, platform, app = 'DUNCIT', onClose, onQueued }: Readonly<Props>) {
-  // Duncit CRM and Venue Studio build the same artifacts, but their workflows take no store submission.
+  // Every app but the member app builds the same artifacts, but its workflows take no store submission.
   const crm = !submitsToPlayStore(app);
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);

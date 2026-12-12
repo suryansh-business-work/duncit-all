@@ -5,6 +5,7 @@ import { payableSpots } from '@duncit/utils';
 import { useSpotsBounds, useSpotsFloor } from '../useSpotsBounds';
 import EarningsProjection from '../components/EarningsProjection';
 import FreeJustificationField from '../components/FreeJustificationField';
+import HostLockedNote from '../components/HostLockedNote';
 import PlaceChargesField from '../components/PlaceChargesField';
 import { getProductRequestTotal } from '../build-input';
 import { usePodFormData } from '../context';
@@ -75,6 +76,7 @@ export default function PaymentSection() {
           ))}
         </TextField>
       </Stack>
+      <HostLockedNote />
       <FreeJustificationField place="pod" />
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{
         alignItems: "flex-start"
@@ -149,19 +151,24 @@ export default function PaymentSection() {
           </Stack>
         )}
       </Stack>
+      {!isFree && <HostLockedNote />}
+      <HostLockedNote kind="spotsUpOnly" />
       {config.showFinance && !isFree && Number(podAmount) > 0 && finance && (
         <EarningsProjection productCost={productCost} />
       )}
       {/* Payment terms describe refunds and charges a free pod does not have. */}
       {!isFree && (
-        <TextField
-          label={t('podForm.common.paymentTerms')}
-          fullWidth
-          multiline
-          minRows={3}
-          helperText={t('podForm.paymentSection.refundPolicyCancellationTaxInfo')}
-          {...register('payment_terms')}
-        />
+        <>
+          <TextField
+            label={t('podForm.common.paymentTerms')}
+            fullWidth
+            multiline
+            minRows={3}
+            helperText={t('podForm.paymentSection.refundPolicyCancellationTaxInfo')}
+            {...register('payment_terms')}
+          />
+          <HostLockedNote />
+        </>
       )}
       {config.showPlaceCharges && podMode === 'PHYSICAL' && (
         <Controller
@@ -176,6 +183,7 @@ export default function PaymentSection() {
           )}
         />
       )}
+      {config.showPlaceCharges && podMode === 'PHYSICAL' && <HostLockedNote />}
     </Stack>
   );
 }

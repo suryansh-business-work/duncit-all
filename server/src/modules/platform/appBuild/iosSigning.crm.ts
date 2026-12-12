@@ -18,7 +18,7 @@ import {
 
 /**
  * iOS signing for the apps that ride on the member app's certificate: Duncit
- * CRM (app/crm-app) and Venue Studio (app/venue-app).
+ * CRM (app/crm-app) and the five studio apps (app/studio-app).
  *
  * An Apple Distribution certificate signs every app of the team, and Apple
  * allows a team very few, so these apps do not get one of their own: each signs
@@ -32,7 +32,7 @@ import {
 export type CompanionApp = Exclude<AppBuildApp, 'DUNCIT'>;
 
 export const isCompanionApp = (app: AppBuildApp | null | undefined): app is CompanionApp =>
-  app === 'CRM' || app === 'VENUE';
+  Boolean(app) && app !== 'DUNCIT';
 
 /** The app's bundle ID from the APP_STORE_CONNECT env entry, refused when missing or another app's. */
 async function companionBundleId(app: CompanionApp): Promise<string> {

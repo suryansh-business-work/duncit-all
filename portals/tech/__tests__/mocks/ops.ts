@@ -21,6 +21,8 @@ export const ops = {
   notifySuccess: vi.fn(),
   notify: vi.fn(),
   tableRows: [] as unknown[],
+  /** The variables each query was last read with, by operation name. */
+  queryVars: {} as Record<string, unknown>,
 };
 
 type Doc = { definitions: Array<{ name?: { value: string } }> };
@@ -34,6 +36,7 @@ export function resetOps() {
   ops.mut = {};
   ops.mutLoading = {};
   ops.tableRows = [];
+  ops.queryVars = {};
   ops.confirm.mockReset();
   ops.notifyError.mockReset();
   ops.notifySuccess.mockReset();
@@ -45,7 +48,10 @@ export async function apolloOpsFactory(io: () => Promise<typeof import('@apollo/
   return {
     ...actual,
     useApolloClient: () => ({}),
-    useQuery: (doc: Doc) => ({ loading: false, refetch: () => Promise.resolve({}), ...ops.q[nameOf(doc)] }),
+    useQuery: (doc: Doc, options?: { variables?: unknown }) => {
+      ops.queryVars[nameOf(doc)] = options?.variables;
+      return { loading: false, refetch: () => Promise.resolve({}), ...ops.q[nameOf(doc)] };
+    },
     useMutation: (doc: Doc) => [mutation(nameOf(doc)), { loading: ops.mutLoading[nameOf(doc)] ?? false }],
   };
 }

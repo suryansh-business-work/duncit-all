@@ -74,6 +74,7 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // staff read surveys, responses and insights with the onboarding_* survey tools.
   ['publicExternalSurvey', 'read by the duncit.com survey page; agents read externalSurvey'],
   ['recordExternalSurveyView', 'counted by the duncit.com survey page as a visitor opens it'],
+  ['recordJobPostView', 'counted by the duncit.com job page as a visitor opens it'],
   ['startExternalSurvey', 'sent by a visitor who starts a survey on duncit.com'],
   ['saveExternalSurveyProgress', 'sent by a visitor’s browser as they answer a survey on duncit.com'],
   ['submitExternalSurvey', 'sent by a visitor who finishes a survey on duncit.com'],

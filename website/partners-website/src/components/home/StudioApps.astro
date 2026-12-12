@@ -1,0 +1,85 @@
+---
+// The studio apps, under the partner paths: one card per partner app, a link
+// for each store it is live on, and Coming soon while it is live on neither.
+// Nothing at all when the build could not read the list (fetchStudioApps warns
+// in the build log), so a failed read never leaves an empty band behind.
+import SectionHead from './SectionHead.astro';
+import { fetchStudioApps } from '../../lib/site-data';
+import { urlConfigs } from '../../config/url-configs';
+import { getSiteTranslator } from '@duncit/brand/site-i18n';
+
+const apps = await fetchStudioApps();
+const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
+
+/** Who each studio is for, by the server's `studio` id. A studio this build does not know shows no line. */
+const AUDIENCE_KEYS: Record<string, string> = {
+  venue: 'website.partners.studioApps.audiences.venue',
+  host: 'website.partners.studioApps.audiences.host',
+  club: 'website.partners.studioApps.audiences.club',
+  brand: 'website.partners.studioApps.audiences.brand',
+  gig: 'website.partners.studioApps.audiences.gig',
+};
+
+const cards = apps.map((app) => ({
+  ...app,
+  audience: AUDIENCE_KEYS[app.studio] ? t(AUDIENCE_KEYS[app.studio]) : '',
+  getApp: t('website.partners.studioApps.getApp', { vars: { name: app.name } }),
+  stores: [
+    { url: app.play_store_url, icon: 'fa-google-play', label: t('website.partners.studioApps.googlePlay') },
+    { url: app.app_store_url, icon: 'fa-apple', label: t('website.partners.studioApps.appStore') },
+  ].filter((store) => store.url),
+}));
+---
+
+{
+  cards.length > 0 && (
+    <section
+      id="studio-apps"
+      class="mt-3 scroll-mt-24 rounded-[2rem] bg-cream px-5 py-20 sm:rounded-[2.75rem] sm:px-8 lg:py-32"
+      aria-labelledby="studio-apps-heading"
+    >
+      <div class="mx-auto max-w-6xl">
+        <SectionHead
+          id="studio-apps-heading"
+          kicker={t('website.partners.studioApps.kicker')}
+          title={t('website.partners.studioApps.title')}
+          lead={t('website.partners.studioApps.lead')}
+        />
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+          {cards.map((card) => (
+            <li data-reveal class="flex h-full list-none flex-col gap-4 rounded-[2rem] border border-line bg-surface p-7">
+              <span class="grid h-14 w-14 place-items-center rounded-2xl bg-lilac text-xl text-secondary" aria-hidden="true">
+                <i class="fa-solid fa-mobile-screen" />
+              </span>
+              <div>
+                <h3 class="text-2xl text-ink">{card.name}</h3>
+                {card.audience && <p class="mt-2 text-[0.9375rem] font-semibold leading-relaxed text-ink-soft">{card.audience}</p>}
+              </div>
+              <div class="mt-auto flex flex-wrap gap-2 pt-2">
+                {card.stores.length > 0 ? (
+                  card.stores.map((store) => (
+                    <a
+                      href={store.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 py-2 font-head text-sm font-extrabold text-cream transition duration-300 ease-soft hover:bg-primary-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary"
+                    >
+                      <i class={`fa-brands ${store.icon}`} aria-hidden="true" />
+                      <span class="sr-only">{`${card.getApp} `}</span>
+                      {store.label}
+                    </a>
+                  ))
+                ) : (
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-3 py-1 font-head text-xs font-extrabold tracking-[0.08em] text-on-accent uppercase">
+                    <i class="fa-solid fa-hourglass-half" aria-hidden="true" />
+                    {t('website.partners.studioApps.comingSoon')}
+                  </span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

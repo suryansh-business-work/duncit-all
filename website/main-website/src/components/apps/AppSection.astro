@@ -1,0 +1,94 @@
+---
+// One app on /apps: its feature graphic, icon, name, what it is for, what it
+// does, where to get it, and a look at it. The Duncit app shows its real
+// screens (Tech > Store Listing > Websites) in the shared phone; a studio app
+// shows its drawn dashboard.
+import AppPhone from '@duncit/brand/AppPhone.astro';
+import type { Translator } from '@duncit/i18n';
+import type { AppsPageEntry } from '../../lib/apps-page';
+import AppAvailability from './AppAvailability.astro';
+import StudioScreen from './StudioScreen.astro';
+
+interface Props {
+  entry: AppsPageEntry;
+  /** The Duncit app's real screens; empty draws its phone instead. */
+  screens: readonly string[];
+  first: boolean;
+  t: Translator['t'];
+}
+
+const { entry, screens, first, t } = Astro.props;
+const name = entry.serverName ?? t(entry.copy.name);
+const description = t(entry.copy.description);
+const status = entry.live ? t('website.main.apps.available') : t('website.main.apps.comingSoon');
+---
+
+<section id={entry.id} class="not-prose mt-20 scroll-mt-28 first:mt-0 sm:mt-24">
+  <img
+    src={entry.feature}
+    alt={t('website.main.apps.featureAlt', { vars: { name, description } })}
+    width="1024"
+    height="500"
+    loading={first ? 'eager' : 'lazy'}
+    class="aspect-[1024/500] w-full rounded-panel border border-line object-cover shadow-soft"
+  />
+
+  <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+    <div data-reveal>
+      <div class="flex items-center gap-4">
+        <img
+          src={entry.icon}
+          alt={t('website.main.apps.iconAlt', { vars: { name } })}
+          width="72"
+          height="72"
+          loading="lazy"
+          class="h-18 w-18 shrink-0 rounded-3xl shadow-soft"
+        />
+        <div>
+          <h2 class="headline text-[2rem] text-ink sm:text-[2.4rem]">{name}</h2>
+          <span
+            class:list={[
+              'mt-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-head text-xs font-extrabold tracking-[0.08em] uppercase',
+              entry.live ? 'bg-primary-light text-primary-ink' : 'bg-tertiary text-on-accent',
+            ]}
+          >
+            <i class={`fa-solid ${entry.live ? 'fa-circle-check' : 'fa-hourglass-half'}`} aria-hidden="true"></i>
+            {status}
+          </span>
+        </div>
+      </div>
+
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">{description}</p>
+
+      <h3 class="mt-6 font-head text-sm font-extrabold tracking-[0.14em] text-ink-soft uppercase">{t('website.main.apps.whatYouCanDo')}</h3>
+      <ul class="mt-3 flex flex-col gap-2.5">
+        {
+          entry.copy.features.map((feature) => (
+            <li class="flex items-start gap-3 text-[0.975rem] font-semibold text-ink">
+              <i class="fa-solid fa-check mt-1 text-primary-ink" aria-hidden="true" />
+              {t(feature)}
+            </li>
+          ))
+        }
+      </ul>
+
+      <AppAvailability entry={entry} name={name} t={t} />
+    </div>
+
+    <div class="flex justify-center">
+      {
+        entry.copy.screen ? (
+          <StudioScreen
+            name={name}
+            icon={entry.icon}
+            keys={entry.copy.screen}
+            label={t('website.main.apps.screenLabel', { vars: { name } })}
+            t={t}
+          />
+        ) : (
+          <AppPhone slides={screens} alt={t('website.main.apps.screenLabel', { vars: { name } })} t={t} />
+        )
+      }
+    </div>
+  </div>
+</section>

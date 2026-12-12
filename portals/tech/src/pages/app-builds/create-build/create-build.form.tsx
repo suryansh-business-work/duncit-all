@@ -23,7 +23,7 @@ import ArtifactField from './ArtifactField';
 
 interface Props {
   platform: AppBuildPlatform;
-  /** An app other than the member app (Duncit CRM, Venue Studio): the platform's artifacts, but never a store submission. */
+  /** An app other than the member app (Duncit CRM, a studio app): the platform's artifacts, but never a store submission. */
   crm?: boolean;
   config: AppBuildTriggerConfig;
   onSubmit: (values: CreateBuildValues) => void;

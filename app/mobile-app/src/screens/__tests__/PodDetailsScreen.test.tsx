@@ -2,7 +2,7 @@ import { Share } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { PodDetailsScreen } from '@/screens/PodDetailsScreen';
-import { JoinFreePodDocument } from '@/graphql/details';
+import { IncrementPodHitsDocument, JoinFreePodDocument } from '@/graphql/details';
 import { MyBookingClashesDocument } from '@/graphql/pod-booking-clash';
 import { usePodDetails, useResolvedPodId } from '@/hooks/useDetails';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -248,6 +248,35 @@ describe('PodDetailsScreen', () => {
     });
     renderWithProviders(<PodDetailsScreen />);
     expect(screen.getByTestId('pod-details-loading')).toBeOnTheScreen();
+  });
+
+  it('counts one view of the pod it opens, with the token when there is one (same as mWeb)', () => {
+    mockedPod.mockReturnValue({
+      pod: null,
+      viewerId: 'me',
+      savedInitially: false,
+      isLoading: true,
+      refetch: jest.fn().mockResolvedValue(undefined),
+    });
+    renderWithProviders(<PodDetailsScreen />);
+    const counted = mockGraphql.mock.calls.filter(([doc]) => doc === IncrementPodHitsDocument);
+    expect(counted).toEqual([[IncrementPodHitsDocument, { id: 'p1' }, { auth: true }]]);
+  });
+
+  it('counts nothing while a shared link has not resolved to a pod yet', () => {
+    mockedResolvedPodId.mockReturnValue({ podId: '', resolving: true });
+    mockedPod.mockReturnValue({
+      pod: null,
+      savedInitially: false,
+      isLoading: false,
+      refetch: jest.fn().mockResolvedValue(undefined),
+    });
+    renderWithProviders(<PodDetailsScreen />);
+    expect(mockGraphql).not.toHaveBeenCalledWith(
+      IncrementPodHitsDocument,
+      expect.anything(),
+      expect.anything(),
+    );
   });
 
   it('shows the loader while a shared slug link is still resolving', () => {

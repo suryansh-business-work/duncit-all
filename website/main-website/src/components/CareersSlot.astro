@@ -1,0 +1,48 @@
+---
+// Where the careers pages keep their jobs. The site server fills the marked
+// slot with the live jobs before the page leaves (lib/careers/route.ts); the
+// script below draws them itself only when it could not. Apply opens the
+// shared @duncit/brand CareersApply dialog, whose `careers-apply` widget posts
+// to the Website portal's Job Applications inbox.
+import CareersApply from '@duncit/brand/CareersApply.astro';
+import { urlConfigs } from '../config/url-configs';
+import { careersCopy } from '../lib/careers/copy';
+import { SLOT_END, SLOT_START } from '../lib/careers/route';
+import { getTranslator } from '../lib/i18n';
+
+const { t } = await getTranslator();
+
+interface Props {
+  mode: 'list' | 'detail';
+}
+
+const { mode } = Astro.props;
+const copy = JSON.stringify(careersCopy(t)).replaceAll('<', String.raw`\u003c`);
+// The rule this site has always applied to the optional phone field. It
+// belongs in @duncit/regex (PHONE_INTL_PLUS) once this site depends on it.
+const phonePattern = String.raw`\+?\d{6,15}`;
+---
+
+<div class="not-prose" data-careers data-mode={mode} data-graphql-url={urlConfigs.graphqlUrl}>
+  <Fragment set:html={SLOT_START} />
+  <div class:list={['grid gap-5', mode === 'list' && 'lg:grid-cols-2']} aria-hidden="true">
+    <div class="skeleton h-56 rounded-card"></div>
+    <div class="skeleton h-56 rounded-card"></div>
+  </div>
+  <Fragment set:html={SLOT_END} />
+</div>
+<script type="application/json" id="careers-copy" is:inline set:html={copy}></script>
+
+<CareersApply graphqlUrl={urlConfigs.graphqlUrl} phonePattern={phonePattern} t={t} />
+
+<script>
+  import { mount } from '@duncit/brand/widgets/careers-apply';
+  import type { CareersCopy } from '../lib/careers/copy';
+  import { bootCareers } from '../scripts/careers/boot';
+
+  for (const widget of document.querySelectorAll<HTMLElement>('[data-cms-widget="careers-apply"]')) mount(widget);
+  for (const root of document.querySelectorAll<HTMLElement>('[data-careers]')) {
+    const copy = JSON.parse(document.getElementById('careers-copy')?.textContent ?? '{}') as CareersCopy;
+    bootCareers(root, copy).catch((error: unknown) => console.error('careers page crashed', error));
+  }
+</script>

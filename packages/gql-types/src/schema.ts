@@ -2603,14 +2603,42 @@ export type AppBuild = {
   workflow_run_url: Scalars['String']['output'];
 };
 
-/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE is Venue Studio by Duncit, the public app for venue owners. Builds from before the CRM app existed are DUNCIT. */
+/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE, HOST, CLUB, BRAND and GIG are the five public studio apps, all built from app/studio-app. Builds from before the CRM app existed are DUNCIT. */
 export type AppBuildApp =
+  /** Brand Studio, the public app for partner brand managers (app/studio-app, studio brand). */
+  | 'BRAND'
+  /** Club Admin Studio, the public app for club admins (app/studio-app, studio club). */
+  | 'CLUB'
   /** The internal Duncit CRM app (app/crm-app). */
   | 'CRM'
   /** The member app (app/mobile-app). */
   | 'DUNCIT'
-  /** Venue Studio by Duncit, the public app for venue owners (app/venue-app). */
+  /** Gig Jobs, the public app for gig workers and the people who post gigs (app/studio-app, studio gig). */
+  | 'GIG'
+  /** Host Studio, the public app for hosts (app/studio-app, studio host). */
+  | 'HOST'
+  /** Venue Studio by Duncit, the public app for venue owners (app/studio-app, studio venue). */
   | 'VENUE';
+
+/** One app's own build channels: production and staging, both platforms. */
+export type AppBuildAppChannels = {
+  __typename?: 'AppBuildAppChannels';
+  app: AppBuildApp;
+  /** Where its production builds and store releases are announced. Null sends them to the member app's builds channel of the platform. */
+  channel?: Maybe<Scalars['String']['output']>;
+  /** Where its staging builds are announced. Null sends them to its production channel. */
+  staging_channel?: Maybe<Scalars['String']['output']>;
+};
+
+/** One app's own build channels. A side left out stays as it is; an empty one clears it. */
+export type AppBuildAppChannelsInput = {
+  /** Any app but DUNCIT, which announces per platform (android_channel, ios_channel). */
+  app: AppBuildApp;
+  /** Slack channel ID its production builds and store releases announce to. Empty falls back to the member app's builds channel. */
+  channel?: InputMaybe<Scalars['String']['input']>;
+  /** Slack channel ID its staging builds announce to. Empty falls back to its production channel. */
+  staging_channel?: InputMaybe<Scalars['String']['input']>;
+};
 
 /**
  * One push of a build's IPA to TestFlight or App Review. A build keeps every one,
@@ -2755,6 +2783,8 @@ export type AppBuildSettings = {
   android_channel?: Maybe<Scalars['String']['output']>;
   /** Where staging Android builds are announced. Null sends them to the production channel. */
   android_staging_channel?: Maybe<Scalars['String']['output']>;
+  /** Where each app with channels of its own (every app but the member app) is announced, in the registry's order. Duncit CRM's and Venue Studio's entries are crm_channel and venue_channel. */
+  app_channels: Array<AppBuildAppChannels>;
   /** The bundle ID iOS signing files are made for. Empty when not configured. */
   app_store_bundle_id: Scalars['String']['output'];
   /**
@@ -2785,9 +2815,15 @@ export type AppBuildSettings = {
    * it, and the reason is what they say when pressed.
    */
   play_store_configured: Scalars['Boolean']['output'];
-  /** Where production Venue Studio builds are announced. Null sends them to the member app's builds channel. */
+  /**
+   * Where production Venue Studio builds are announced. Null sends them to the member app's builds channel.
+   * @deprecated Read the VENUE entry of app_channels.
+   */
   venue_channel?: Maybe<Scalars['String']['output']>;
-  /** Where staging Venue Studio builds are announced. Null sends them to the Venue Studio production channel. */
+  /**
+   * Where staging Venue Studio builds are announced. Null sends them to the Venue Studio production channel.
+   * @deprecated Read the VENUE entry of app_channels.
+   */
   venue_staging_channel?: Maybe<Scalars['String']['output']>;
 };
 
@@ -7347,6 +7383,34 @@ export type CaptchaChallenge = {
   image: Scalars['String']['output'];
   /** Send this back with the form, beside the answer the visitor typed. */
   token: Scalars['String']['output'];
+};
+
+export type CareerSettings = {
+  __typename?: 'CareerSettings';
+  /** Two-letter country the openings are in, for the job structured data. */
+  country_code: Scalars['String']['output'];
+  default_expiry_days: Scalars['Int']['output'];
+  hr_email: Scalars['String']['output'];
+  hr_name: Scalars['String']['output'];
+  hr_phone: Scalars['String']['output'];
+  notify_hr_on_application: Scalars['Boolean']['output'];
+  require_phone: Scalars['Boolean']['output'];
+  require_resume: Scalars['Boolean']['output'];
+  show_applicant_count: Scalars['Boolean']['output'];
+  show_closed_jobs: Scalars['Boolean']['output'];
+};
+
+export type CareerSettingsInput = {
+  country_code?: InputMaybe<Scalars['String']['input']>;
+  default_expiry_days?: InputMaybe<Scalars['Int']['input']>;
+  hr_email: Scalars['String']['input'];
+  hr_name?: InputMaybe<Scalars['String']['input']>;
+  hr_phone?: InputMaybe<Scalars['String']['input']>;
+  notify_hr_on_application?: InputMaybe<Scalars['Boolean']['input']>;
+  require_phone?: InputMaybe<Scalars['Boolean']['input']>;
+  require_resume?: InputMaybe<Scalars['Boolean']['input']>;
+  show_applicant_count?: InputMaybe<Scalars['Boolean']['input']>;
+  show_closed_jobs?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type CatalogDeletionDetail = {
@@ -24727,6 +24791,142 @@ export type JobApplicationTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type JobEmploymentType =
+  | 'CONTRACT'
+  | 'FREELANCE'
+  | 'FULL_TIME'
+  | 'INTERNSHIP'
+  | 'PART_TIME'
+  | 'TEMPORARY';
+
+/** One careers opening, as duncit.com/careers/<slug> prints it. */
+export type JobPost = {
+  __typename?: 'JobPost';
+  /** People who applied; null to the public unless Careers Settings shows it. */
+  applicant_count?: Maybe<Scalars['Int']['output']>;
+  apply_by?: Maybe<Scalars['String']['output']>;
+  /** apply_by in the admin's date format and time zone; empty when open-ended. */
+  apply_by_label: Scalars['String']['output'];
+  benefits: Array<Scalars['String']['output']>;
+  department: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  education: Scalars['String']['output'];
+  employment_type?: Maybe<JobEmploymentType>;
+  experience_max?: Maybe<Scalars['Int']['output']>;
+  experience_min?: Maybe<Scalars['Int']['output']>;
+  hr_email: Scalars['String']['output'];
+  hr_name: Scalars['String']['output'];
+  hr_phone: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  image_url: Scalars['String']['output'];
+  location: Scalars['String']['output'];
+  nice_to_have: Array<Scalars['String']['output']>;
+  openings?: Maybe<Scalars['Int']['output']>;
+  posted_at: Scalars['String']['output'];
+  posted_label: Scalars['String']['output'];
+  require_phone: Scalars['Boolean']['output'];
+  require_resume: Scalars['Boolean']['output'];
+  requirements: Array<Scalars['String']['output']>;
+  responsibilities: Array<Scalars['String']['output']>;
+  salary_currency: Scalars['String']['output'];
+  /** Null to the public while the salary is hidden. */
+  salary_max?: Maybe<Scalars['Float']['output']>;
+  /** Null to the public while the salary is hidden. */
+  salary_min?: Maybe<Scalars['Float']['output']>;
+  salary_period: JobSalaryPeriod;
+  seo_description: Scalars['String']['output'];
+  seo_title: Scalars['String']['output'];
+  show_salary: Scalars['Boolean']['output'];
+  skills: Array<Scalars['String']['output']>;
+  slug: Scalars['String']['output'];
+  status: JobPostStatus;
+  summary: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  work_mode?: Maybe<JobWorkMode>;
+};
+
+/** A job post with what only the Website portal sees. */
+export type JobPostAdmin = {
+  __typename?: 'JobPostAdmin';
+  /** Distinct email addresses among the applications. */
+  applicants: Scalars['Int']['output'];
+  applications: Scalars['Int']['output'];
+  applications_closed: Scalars['Boolean']['output'];
+  is_published: Scalars['Boolean']['output'];
+  last_viewed_at?: Maybe<Scalars['String']['output']>;
+  /** Applications still marked NEW. */
+  new_applications: Scalars['Int']['output'];
+  /** This job's own HR email; blank uses Careers Settings. */
+  own_hr_email: Scalars['String']['output'];
+  own_hr_phone: Scalars['String']['output'];
+  post: JobPost;
+  published_at?: Maybe<Scalars['String']['output']>;
+  sort_order: Scalars['Int']['output'];
+  unique_view_count: Scalars['Int']['output'];
+  view_count: Scalars['Int']['output'];
+};
+
+export type JobPostInput = {
+  applications_closed?: InputMaybe<Scalars['Boolean']['input']>;
+  apply_by?: InputMaybe<Scalars['String']['input']>;
+  benefits?: InputMaybe<Array<Scalars['String']['input']>>;
+  department: Scalars['String']['input'];
+  description: Scalars['String']['input'];
+  education?: InputMaybe<Scalars['String']['input']>;
+  employment_type: JobEmploymentType;
+  experience_max?: InputMaybe<Scalars['Int']['input']>;
+  experience_min?: InputMaybe<Scalars['Int']['input']>;
+  hr_email?: InputMaybe<Scalars['String']['input']>;
+  hr_phone?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  is_published?: InputMaybe<Scalars['Boolean']['input']>;
+  location: Scalars['String']['input'];
+  nice_to_have?: InputMaybe<Array<Scalars['String']['input']>>;
+  openings?: InputMaybe<Scalars['Int']['input']>;
+  published_at?: InputMaybe<Scalars['String']['input']>;
+  requirements?: InputMaybe<Array<Scalars['String']['input']>>;
+  responsibilities?: InputMaybe<Array<Scalars['String']['input']>>;
+  salary_currency?: InputMaybe<Scalars['String']['input']>;
+  salary_max?: InputMaybe<Scalars['Float']['input']>;
+  salary_min?: InputMaybe<Scalars['Float']['input']>;
+  salary_period?: InputMaybe<JobSalaryPeriod>;
+  seo_description?: InputMaybe<Scalars['String']['input']>;
+  seo_title?: InputMaybe<Scalars['String']['input']>;
+  show_salary?: InputMaybe<Scalars['Boolean']['input']>;
+  skills?: InputMaybe<Array<Scalars['String']['input']>>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  sort_order?: InputMaybe<Scalars['Int']['input']>;
+  summary: Scalars['String']['input'];
+  title: Scalars['String']['input'];
+  work_mode: JobWorkMode;
+};
+
+export type JobPostStatus =
+  /** Closed by hand. */
+  | 'CLOSED'
+  | 'DRAFT'
+  /** Its apply-by moment has passed. */
+  | 'EXPIRED'
+  | 'OPEN';
+
+export type JobPostTablePage = {
+  __typename?: 'JobPostTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<JobPostAdmin>;
+  total: Scalars['Int']['output'];
+};
+
+export type JobSalaryPeriod =
+  | 'MONTH'
+  | 'YEAR';
+
+export type JobWorkMode =
+  | 'HYBRID'
+  | 'ON_SITE'
+  | 'REMOTE';
+
 export type JoinSource =
   | 'DIRECT'
   | 'FREE'
@@ -28535,7 +28735,7 @@ export type Mutation = {
   /** Authorise one build-artifact upload through the server. Tech/Super admin only. */
   appBuildUploadAuth: AppBuildUploadAuth;
   /**
-   * Everything an app's own iOS workflow (crm-ios-build, venue-ios-build) signs
+   * Everything an app's own iOS workflow (crm-ios-build, studio-ios-build) signs
    * and uploads with, for that app's bundle ID on the APP_STORE_CONNECT env
    * entry. These apps sign with the member app's current Apple Distribution
    * certificate; the first call after that certificate changes registers the
@@ -29063,6 +29263,8 @@ export type Mutation = {
   createHrPayrollRun: HrPayrollRun;
   createInterview: Interview;
   createInventoryProduct: InventoryProduct;
+  /** Adds a job post; unless is_published is false it goes live on duncit.com/careers. Its slug is made from the title when none is given. */
+  createJobPost: JobPostAdmin;
   /** Put the person into the Marketing pipeline (matched by Instagram handle) and link the conversation to the lead. */
   createLeadFromSocialConversation: SocialConversationLead;
   createLegalDocument: LegalDocument;
@@ -29680,8 +29882,8 @@ export type Mutation = {
    * Make a new iOS signing identity at Apple with the App Store Connect key:
    * registers the bundle ID and its capabilities if missing, then creates an
    * Apple Distribution certificate and an App Store profile. The previous
-   * identity is kept and not revoked. For Duncit CRM and Venue Studio it makes a
-   * profile for that app's bundle ID on the current certificate. app left out,
+   * identity is kept and not revoked. For Duncit CRM and the studio apps it makes
+   * a profile for that app's bundle ID on the current certificate. app left out,
    * the member app. Tech/Super admin only.
    */
   generateIosSigning: IosSigning;
@@ -30149,6 +30351,14 @@ export type Mutation = {
   publishPublicPage: PublicPageLink;
   /** Publishes an approved video. PUBLISHED only once the destination confirmed it. */
   publishSimulatorVideo: SimulatorPublication;
+  /**
+   * Send one app's saved store listing to its store now, without a release.
+   * Google Play takes the whole listing; the App Store takes what can still be
+   * edited there (see StoreListingPublishResult). Refused while a production
+   * release of the app is running, and when the listing misses what the store
+   * needs. Tech/Super admin only.
+   */
+  publishStoreListing: StoreListingPublishResult;
   /** Puts the saved version on the websites, at its start. Warnings about other campaigns must be accepted. */
   publishWebsiteCampaign: WebsiteCampaign;
   /** Puts the saved version on the websites for its dates. */
@@ -30252,6 +30462,8 @@ export type Mutation = {
   /** Public (duncit.com): count an open of the link. */
   recordExternalSurveyView: Scalars['Boolean']['output'];
   recordInventoryStockMovement: InventoryProduct;
+  /** Public: a visitor opened a job page. first_view marks the first time this browser session. */
+  recordJobPostView: Scalars['Boolean']['output'];
   /** Signed in. Marks one slide watched, so its ring stops showing as unseen. */
   recordOfficialStatusView: Scalars['Boolean']['output'];
   recordPodChallengeScore: PodChallenge;
@@ -31966,7 +32178,7 @@ export type Mutation = {
   updateAnalyticsAlert: AnalyticsAlert;
   updateAnalyticsMailSettings: AnalyticsMailSettings;
   updateAnalyticsMailSubscription: AnalyticsMailSubscription;
-  /** Choose the Slack channels builds of both applications are announced on. A field left out stays as it is. Needs a default Slack entry in Environment Variables. Tech/Super admin only. */
+  /** Choose the Slack channels builds of every application are announced on. A field left out stays as it is. Needs a default Slack entry in Environment Variables. Tech/Super admin only. */
   updateAppBuildSettings: AppBuildSettings;
   updateAppPopup: AppPopup;
   updateAppSettings: AppSettings;
@@ -31995,6 +32207,8 @@ export type Mutation = {
   updateBugStatus: Bug;
   /** Change how campaigns run. */
   updateCampaignSettings: CampaignSettings;
+  /** Saves Careers Settings. hr_email is required; fields left out keep their value. */
+  updateCareerSettings: CareerSettings;
   /** Products team: change the notice window (whole days, 1–365, min ≤ max). */
   updateCatalogDeletionWindow: CatalogDeletionWindow;
   updateCategory: Category;
@@ -32106,6 +32320,8 @@ export type Mutation = {
   updateInterview: Interview;
   updateInventoryProduct: InventoryProduct;
   updateJobApplicationStatus: JobApplication;
+  /** Edits a job post. Fields left out keep their value; the required ones must be sent again. */
+  updateJobPost: JobPostAdmin;
   updateLeaderboardSettings: LeaderboardSettings;
   updateLegalDocument: LegalDocument;
   updateLocation: Location;
@@ -34140,6 +34356,11 @@ export type MutationCreateInterviewArgs = {
 
 export type MutationCreateInventoryProductArgs = {
   input: InventoryProductInput;
+};
+
+
+export type MutationCreateJobPostArgs = {
+  input: JobPostInput;
 };
 
 
@@ -36902,6 +37123,12 @@ export type MutationPublishSimulatorVideoArgs = {
 };
 
 
+export type MutationPublishStoreListingArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+};
+
+
 export type MutationPublishWebsiteCampaignArgs = {
   accept_conflicts?: InputMaybe<Scalars['Boolean']['input']>;
   expected_version: Scalars['Int']['input'];
@@ -37102,6 +37329,12 @@ export type MutationRecordExternalSurveyViewArgs = {
 export type MutationRecordInventoryStockMovementArgs = {
   input: StockMovementInput;
   product_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRecordJobPostViewArgs = {
+  first_view?: InputMaybe<Scalars['Boolean']['input']>;
+  job_id: Scalars['ID']['input'];
 };
 
 
@@ -41222,6 +41455,11 @@ export type MutationUpdateCampaignSettingsArgs = {
 };
 
 
+export type MutationUpdateCareerSettingsArgs = {
+  input: CareerSettingsInput;
+};
+
+
 export type MutationUpdateCatalogDeletionWindowArgs = {
   input: UpdateCatalogDeletionWindowInput;
 };
@@ -41701,6 +41939,12 @@ export type MutationUpdateInventoryProductArgs = {
 export type MutationUpdateJobApplicationStatusArgs = {
   application_id: Scalars['ID']['input'];
   status: JobApplicationStatus;
+};
+
+
+export type MutationUpdateJobPostArgs = {
+  input: JobPostInput;
+  job_id: Scalars['ID']['input'];
 };
 
 
@@ -46810,6 +47054,10 @@ export type Pod = {
   meeting_url?: Maybe<Scalars['String']['output']>;
   /** The fewest paid guests (the host's seat never counts) the host runs this venue-booked pod with: fewer by the booking cutoff and it is cancelled with a full refund. Null when the pod has no such check. */
   min_paid_guests?: Maybe<Scalars['Int']['output']>;
+  /** The fewest people (the host's seat counted) this pod needs: the highest of the activity's minimum, the venue's minimum guests and the pod's own minimum paid guests plus the host. 0 = no minimum. */
+  min_people: Scalars['Int']['output'];
+  /** Which rule sets min_people. Null when no rule does. */
+  min_people_source?: Maybe<PodMinPeopleSource>;
   /** The venue booking's agreement (contract) as the caller's side reads it — the pod's hosts the HOST side, the venue's owner the VENUE side, each with only their own payout. Null for everyone else and before both sides agreed. */
   my_venue_agreement?: Maybe<VenueAgreementView>;
   no_of_spots: Scalars['Int']['output'];
@@ -48078,17 +48326,43 @@ export type PodCompanionInput = {
 
 export type PodDashboard = {
   __typename?: 'PodDashboard';
+  attention: PodDashboardAttention;
+  /** Upcoming pods below their minimum people, soonest first. */
+  below_minimum: Array<PodDashboardPod>;
+  /** The activities with the most pods in the window (top 8). */
+  by_category: Array<PodDashboardSlice>;
+  by_mode: Array<PodDashboardSlice>;
+  by_type: Array<PodDashboardSlice>;
   created_trend: Array<PodDashboardDay>;
   /** The window the money, ratings and trend cover. Counts are always live. */
   days: Scalars['Int']['output'];
   money: PodDashboardMoney;
+  /** Pods dated in the window that were opened most. */
+  most_viewed: Array<PodDashboardPod>;
   /** Rated pods that scored below four — what to look at first. */
   needs_attention: Array<PodDashboardPod>;
   ratings: PodDashboardRatings;
+  revenue_trend: Array<PodDashboardAmountDay>;
   seats: PodDashboardSeats;
   top_rated: Array<PodDashboardPod>;
   totals: PodDashboardTotals;
   upcoming: Array<PodDashboardPod>;
+};
+
+/** Money pods took on one day (successful payments). */
+export type PodDashboardAmountDay = {
+  __typename?: 'PodDashboardAmountDay';
+  amount: Scalars['Float']['output'];
+  date: Scalars['String']['output'];
+};
+
+/** Live counts of upcoming pods that need someone to act. */
+export type PodDashboardAttention = {
+  __typename?: 'PodDashboardAttention';
+  /** Flagged by the cancellation-risk sweep. */
+  at_risk: Scalars['Int']['output'];
+  /** Fewer people booked than the pod's minimum (Pod.min_people). */
+  below_minimum: Scalars['Int']['output'];
 };
 
 export type PodDashboardDay = {
@@ -48109,12 +48383,16 @@ export type PodDashboardPod = {
   __typename?: 'PodDashboardPod';
   filled: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
+  /** The fewest people it needs (Pod.min_people). Only the below_minimum list fills it; 0 elsewhere. */
+  min_people: Scalars['Int']['output'];
   pod_id: Scalars['String']['output'];
   rating_average?: Maybe<Scalars['Float']['output']>;
   rating_count: Scalars['Int']['output'];
   spots: Scalars['Int']['output'];
   starts_at?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
+  /** How many times it was opened (pod_hits). */
+  views: Scalars['Int']['output'];
 };
 
 /** What guests scored pods on in the window — reuses the rating aspects. */
@@ -48131,6 +48409,16 @@ export type PodDashboardSeats = {
   occupancy_pct: Scalars['Float']['output'];
   seats_filled: Scalars['Int']['output'];
   spots_total: Scalars['Int']['output'];
+};
+
+/** One slice of the pods dated in the window: by type (PAID / FREE), mode (PHYSICAL / VIRTUAL) or activity (a sub-category id, its name as label). */
+export type PodDashboardSlice = {
+  __typename?: 'PodDashboardSlice';
+  count: Scalars['Int']['output'];
+  key: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  /** Seats booked across those pods. */
+  seats: Scalars['Int']['output'];
 };
 
 /** How many pods there are and what state they are in, right now. */
@@ -48835,6 +49123,15 @@ export type PodMessageType =
   | 'STICKER'
   | 'SYSTEM'
   | 'TEXT';
+
+/** Which rule sets a pod's minimum people (Pod.min_people). */
+export type PodMinPeopleSource =
+  /** The club's sub-category minimum (min_pax). */
+  | 'ACTIVITY'
+  /** The pod's own minimum paid guests, plus the host's seat. */
+  | 'POD'
+  /** The venue's minimum guests (its own setting, else the platform default). */
+  | 'VENUE';
 
 export type PodMode =
   | 'PHYSICAL'
@@ -49842,6 +50139,39 @@ export type PodViabilityReason =
   | 'NO_EARNINGS'
   /** Ticket money is less than what the venue costs. */
   | 'VENUE_NOT_COVERED';
+
+/** One person who opened a pod, or everyone who opened it without signing in (anonymous). */
+export type PodViewer = {
+  __typename?: 'PodViewer';
+  /** Views made without signing in, all on this one row. */
+  anonymous: Scalars['Boolean']['output'];
+  first_viewed_at: Scalars['String']['output'];
+  last_viewed_at: Scalars['String']['output'];
+  name?: Maybe<Scalars['String']['output']>;
+  photo?: Maybe<Scalars['String']['output']>;
+  /** Null for the anonymous row. */
+  user_id?: Maybe<Scalars['ID']['output']>;
+  username?: Maybe<Scalars['String']['output']>;
+  /** How many times they opened the pod. */
+  views: Scalars['Int']['output'];
+};
+
+/** Who opened a pod (its views / hits), newest first. */
+export type PodViewersPage = {
+  __typename?: 'PodViewersPage';
+  anonymous_views: Scalars['Int']['output'];
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PodViewer>;
+  signed_in_views: Scalars['Int']['output'];
+  total_rows: Scalars['Int']['output'];
+  /** Every view counted (pod_hits). */
+  total_views: Scalars['Int']['output'];
+  /** Views counted before viewers were recorded: nobody is known for them. */
+  untracked_views: Scalars['Int']['output'];
+  /** Distinct signed-in people who opened it. */
+  viewers: Scalars['Int']['output'];
+};
 
 /** One pod somebody has withdrawn against — a row of the Withdrawal Payments list. */
 export type PodWithdrawalGroup = {
@@ -51339,6 +51669,15 @@ export type PublicAppSettings = {
   venue_cancel_health_penalty: Scalars['Int']['output'];
 };
 
+/** The HR contact the careers pages print. */
+export type PublicCareerSettings = {
+  __typename?: 'PublicCareerSettings';
+  country_code: Scalars['String']['output'];
+  hr_email: Scalars['String']['output'];
+  hr_name: Scalars['String']['output'];
+  hr_phone: Scalars['String']['output'];
+};
+
 export type PublicClientConfig = {
   __typename?: 'PublicClientConfig';
   /** SHA-256 fingerprints of the Android app's signing certificates, comma separated (Tech → Google Play → App Links SHA-256 fingerprints); blank when unset. mWeb's build writes them into /.well-known/assetlinks.json so Android opens mWeb links in the app. */
@@ -51989,6 +52328,8 @@ export type Query = {
    * first, so this cannot itself require a session.
    */
   captchaChallenge: CaptchaChallenge;
+  /** HR contact and the rules every job post follows: expiry prefill, what applicants must give, HR mail. */
+  careerSettings: CareerSettings;
   /** Partner: the warning shown before deleting — running orders, open returns, the date window. */
   catalogDeletionPreview: CatalogDeletionPreview;
   catalogDeletionRequest: CatalogDeletionDetail;
@@ -52106,6 +52447,8 @@ export type Query = {
    * filter is applied server-side and cannot be overridden by the caller.
    */
   clubAdminPodPayments: PaymentTablePage;
+  /** Who opened one pod in the caller's clubs — the club-admin twin of podViewers, gated on assertClubAdminForPod. */
+  clubAdminPodViewers: PodViewersPage;
   /**
    * Pods across the signed-in Club Admin's clubs, scoped server-side. Shows
    * EVERY stage — including pods awaiting the venue owner's approval and
@@ -52975,6 +53318,10 @@ export type Query = {
   iosSigningForBuild?: Maybe<IosSigning>;
   jobApplications: Array<JobApplication>;
   jobApplicationsTable: JobApplicationTablePage;
+  /** One job post with everything the Website portal edits, its views and its application counts. */
+  jobPost: JobPostAdmin;
+  /** Website portal > Careers: every job post, drafts and closed ones included, with its views and application counts. */
+  jobPostsTable: JobPostTablePage;
   /** The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only. */
   latestReleasePreflight: ReleasePreflight;
   /** Everything a CRM lead did with one campaign of theirs, oldest first. recipient_id is the id of its row in leadCampaigns. */
@@ -53230,7 +53577,7 @@ export type Query = {
    */
   mobileAppConfig: Array<MobileConfigItem>;
   /**
-   * Both mobile applications. For each platform: its identifier, distribution, whether the store is set up and what the
+   * Every mobile application. For each platform: its identifier, distribution, whether the store is set up and what the
    * last connection test answered, the latest build and release, open rejections and signing. Tech/Super admin only.
    */
   mobileApps: Array<MobileApp>;
@@ -53865,6 +54212,8 @@ export type Query = {
   podSpotLimits: PodSpotLimits;
   /** A pod's venue offer, for its hosts and the venue's owner. Null when the pod has none. */
   podVenueOffer?: Maybe<VenueBookingOffer>;
+  /** Pods console: who opened a pod (page from 1, page_size up to 100). */
+  podViewers: PodViewersPage;
   /**
    * Withdrawal Payments, grouped by pod.
    *
@@ -53990,6 +54339,8 @@ export type Query = {
   /** The same prices, public, for the advertising site's cost calculator. */
   publicAdRateCard: AdRateCard;
   publicAppSettings: PublicAppSettings;
+  /** Public: the HR name, email and phone the careers pages print. */
+  publicCareerSettings: PublicCareerSettings;
   publicClientConfig: PublicClientConfig;
   /** Every product domain this environment links to. Public, no sign-in. */
   publicDomains: PublicDomains;
@@ -54005,6 +54356,10 @@ export type Query = {
   publicHosts: Array<Host>;
   /** Public read of a single product (any signed-in user) — powers the product-detail view on a pod's shop. */
   publicInventoryProduct?: Maybe<InventoryProduct>;
+  /** Public: one published opening by slug; null when there is none. */
+  publicJobPost?: Maybe<JobPost>;
+  /** Public: the openings duncit.com/careers lists. */
+  publicJobPosts: Array<JobPost>;
   /** Active locales only — the language switcher on every surface. */
   publicLocales: Array<Locale>;
   publicPartnerFaqs: Array<Faq>;
@@ -54140,6 +54495,8 @@ export type Query = {
    * The pod filter is applied server-side and cannot be widened by the caller.
    */
   regionPodPayments: PaymentTablePage;
+  /** Who opened one pod in the caller's region — the region twin of podViewers, gated on the pod belonging to the region. */
+  regionPodViewers: PodViewersPage;
   regressionReport?: Maybe<RegressionReport>;
   /** A report's tests or E2E scenarios, one bucket at a time (filter on bucket). */
   regressionReportItemsTable: RegressionItemTablePage;
@@ -54663,6 +55020,8 @@ export type Query = {
   stressRunsTable: StressRunTablePage;
   stressSettings: StressSettings;
   stressTriggerConfig: StressTriggerConfig;
+  /** The five studio apps in the registry's order, each with its store pages once it is live there. Public: no sign-in needed. */
+  studioApps: Array<StudioApp>;
   /**
    * One studio's option flags in Studio menu order: each shows or hides that
    * option in the Partner app, mobile web and the mobile app. Read from the
@@ -56191,6 +56550,13 @@ export type QueryClubAdminPodHostArgs = {
 export type QueryClubAdminPodPaymentsArgs = {
   pod_doc_id: Scalars['ID']['input'];
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryClubAdminPodViewersArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  pod_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -58315,6 +58681,16 @@ export type QueryJobApplicationsTableArgs = {
 };
 
 
+export type QueryJobPostArgs = {
+  job_id: Scalars['ID']['input'];
+};
+
+
+export type QueryJobPostsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryLatestReleasePreflightArgs = {
   app: AppBuildApp;
   store: ReleaseStore;
@@ -59866,6 +60242,13 @@ export type QueryPodVenueOfferArgs = {
 };
 
 
+export type QueryPodViewersArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  pod_doc_id: Scalars['ID']['input'];
+};
+
+
 export type QueryPodWithdrawalGroupsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
@@ -60191,6 +60574,11 @@ export type QueryPublicInventoryProductArgs = {
 };
 
 
+export type QueryPublicJobPostArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
 export type QueryPublicPartnerFaqsArgs = {
   topic?: InputMaybe<PartnerFaqTopic>;
 };
@@ -60387,6 +60775,13 @@ export type QueryRegionPodHostArgs = {
 export type QueryRegionPodPaymentsArgs = {
   pod_doc_id: Scalars['ID']['input'];
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryRegionPodViewersArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  pod_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -72797,6 +73192,16 @@ export type StoreListingInput = {
   whats_new?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** What publishStoreListing sent. */
+export type StoreListingPublishResult = {
+  __typename?: 'StoreListingPublishResult';
+  /** Google Play: the whole listing. App Store: name, subtitle, privacy policy and category; false when the app has no draft on App Store Connect, so they go with its next version. */
+  app_details_sent: Scalars['Boolean']['output'];
+  platform: AppBuildPlatform;
+  /** Google Play: the whole listing. App Store: description, keywords, URLs, screenshots and review contact; false when no App Store version is open, so they go with the next release. */
+  version_details_sent: Scalars['Boolean']['output'];
+};
+
 /** A header or footer link: a same-site path or an https URL. */
 export type StoreNavLink = {
   __typename?: 'StoreNavLink';
@@ -74549,6 +74954,22 @@ export type StressVerdictItem = {
   detail: Scalars['String']['output'];
   level: StressLevel;
   title: Scalars['String']['output'];
+};
+
+/** One of the five public studio apps built from app/studio-app, as the apps and websites offer it. */
+export type StudioApp = {
+  __typename?: 'StudioApp';
+  app: AppBuildApp;
+  /** Its App Store page. Null until a version is live on the App Store. */
+  app_store_url?: Maybe<Scalars['String']['output']>;
+  /** The studio screen it opens on: VENUE, HOST, CLUB or ECOMM. Null for Gig Jobs, which opens on none. */
+  mode?: Maybe<Scalars['String']['output']>;
+  /** Its name on the stores. */
+  name: Scalars['String']['output'];
+  /** Its Google Play page. Null until its package is set and a version is live on Google Play production. */
+  play_store_url?: Maybe<Scalars['String']['output']>;
+  /** The studio it is built as: venue, host, club, brand or gig. */
+  studio: Scalars['String']['output'];
 };
 
 /** A partner studio whose Studio options each have a feature flag (Brand Studio is ECOMM). */
@@ -77563,6 +77984,8 @@ export type UpdateAppBuildSettingsInput = {
   android_channel?: InputMaybe<Scalars['String']['input']>;
   /** Slack channel ID staging Android builds announce to. Empty sends them to the production channel. */
   android_staging_channel?: InputMaybe<Scalars['String']['input']>;
+  /** One app's own channels (any app but DUNCIT). Saved after the fields above, so it wins over crm_channel or venue_channel naming the same app. */
+  app_channel?: InputMaybe<AppBuildAppChannelsInput>;
   /** Slack channel ID production Duncit CRM builds announce to. Empty falls back to the Android builds channel. */
   crm_channel?: InputMaybe<Scalars['String']['input']>;
   /** Slack channel ID staging Duncit CRM builds announce to. Empty falls back to the CRM production channel. */
@@ -77571,9 +77994,15 @@ export type UpdateAppBuildSettingsInput = {
   ios_channel?: InputMaybe<Scalars['String']['input']>;
   /** Slack channel ID staging iOS builds announce to. Empty sends them to the production channel. */
   ios_staging_channel?: InputMaybe<Scalars['String']['input']>;
-  /** Slack channel ID production Venue Studio builds announce to. Empty falls back to the member app's builds channel. */
+  /**
+   * Slack channel ID production Venue Studio builds announce to. Empty falls back to the member app's builds channel.
+   * @deprecated Send app_channel with app VENUE.
+   */
   venue_channel?: InputMaybe<Scalars['String']['input']>;
-  /** Slack channel ID staging Venue Studio builds announce to. Empty falls back to the Venue Studio production channel. */
+  /**
+   * Slack channel ID staging Venue Studio builds announce to. Empty falls back to the Venue Studio production channel.
+   * @deprecated Send app_channel with app VENUE.
+   */
   venue_staging_channel?: InputMaybe<Scalars['String']['input']>;
 };
 

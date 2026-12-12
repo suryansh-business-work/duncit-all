@@ -1,12 +1,13 @@
 ---
-// Careers: open roles come live from the Website portal (CAREERS content)
-// and applications land in its Job Applications inbox.
+// Careers: open roles come live from the Website portal (CAREERS content),
+// drawn into this page by the site server, and applications land in its Job
+// Applications inbox. Each role has its own page at /careers/<slug>.
 import PageLayout from '../layouts/PageLayout.astro';
 import Block from '../components/page/Block.astro';
 import IconCard from '../components/page/IconCard.astro';
 import CtaBand from '../components/page/CtaBand.astro';
 import PillLink from '../components/page/PillLink.astro';
-import WebsiteContentList from '../components/WebsiteContentList.astro';
+import CareersSlot from '../components/CareersSlot.astro';
 import { fetchBranding } from '../lib/site-data';
 import { getTranslator } from '../lib/i18n';
 
@@ -24,6 +25,7 @@ const reasons = [
 
 <PageLayout
   title={t('website.main.careers.title')}
+  description={t('website.main.careers.intro')}
   eyebrow={t('website.main.careers.eyebrow')}
   heading={t('website.main.careers.heading')}
   intro={t('website.main.careers.intro')}
@@ -38,7 +40,7 @@ const reasons = [
   </Block>
 
   <Block kicker={t('website.main.careers.openKicker')} title={t('website.main.careers.openHeading')}>
-    <WebsiteContentList type="CAREERS" variant="jobs" />
+    <CareersSlot mode="list" />
   </Block>
 
   <CtaBand title={t('website.main.careers.noRoleHeading')}>

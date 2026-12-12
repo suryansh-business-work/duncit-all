@@ -153,6 +153,14 @@ export interface PodFormConfig {
    * default.
    */
   quoteWithLeadHost?: boolean;
+  /**
+   * Staff and club-admin editors: while editing an existing pod, put a warning
+   * under every field the pod's host cannot change themselves (anything outside
+   * the server's HostUpdatePodInput), so whoever edits knows the change is
+   * theirs alone and goes live for the host and the guests. Off when omitted —
+   * the host's own forms never show it.
+   */
+  showHostLockedNotes?: boolean;
 }
 
 /** A host option in the assign-host pickers. */

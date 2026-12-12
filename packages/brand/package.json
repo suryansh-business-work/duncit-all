@@ -14,6 +14,7 @@
     "./AppDownload.astro": "./src/AppDownload.astro",
     "./AppPhone.astro": "./src/AppPhone.astro",
     "./app-screenshots": "./src/app-screenshots.ts",
+    "./studio-apps": "./src/studio-apps.ts",
     "./EarnShowcase.astro": "./src/EarnShowcase.astro",
     "./earn-section": "./src/earn-section.ts",
     "./OnboardingMeeting.astro": "./src/OnboardingMeeting.astro",

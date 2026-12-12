@@ -73,9 +73,9 @@ const VERSION_STAMPED = new Set([
   'app/crm-app/app.json',
   'app/crm-app/package.json',
   'app/crm-app/package-lock.json',
-  'app/venue-app/app.json',
-  'app/venue-app/package.json',
-  'app/venue-app/package-lock.json',
+  'app/studio-app/app.json',
+  'app/studio-app/package.json',
+  'app/studio-app/package-lock.json',
 ]);
 const VERSION_LINE = /^[ \t]*(?:"(?:version|buildNumber)": "[^"\n]*"|"versionCode": \d+),?$/;
 // Enough for every workspace a few hundred times over; older lines describe

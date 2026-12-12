@@ -33,10 +33,15 @@
  *                            no changelog, no diff stat, no upload.
  *   DISPATCH_ID              set by the Tech portal; claims the row it already
  *                            created instead of opening a second one.
- *   APP                      CRM for the Duncit CRM app (app/crm-app), VENUE for the
- *                            Venue Studio app (app/venue-app); unset for the member
- *                            app (app/mobile-app). Picks the app.json read and
- *                            the server's app field, and so its table and Slack channel.
+ *   APP                      CRM for the Duncit CRM app (app/crm-app); VENUE, HOST,
+ *                            CLUB, BRAND or GIG for a studio app (app/studio-app);
+ *                            unset for the member app (app/mobile-app). Picks the
+ *                            app.json read and the server's app field, and so its
+ *                            table and Slack channel.
+ *   APP_IDENTIFIER           the package (Android) or bundle ID (iOS) this run built
+ *                            under, when it is not the one in app.json: every studio
+ *                            app shares app/studio-app/app.json and gets its own
+ *                            identifier at build time. Unset, app.json's.
  *   SIGNING_FINGERPRINT      SHA-256 of the certificate an Android build was signed
  *                            with, read by the signing step. Empty on iOS.
  *   APP_ENV                  production | staging — which server the built app
@@ -304,7 +309,7 @@ class StagingNotRecordable extends Error {
 
 /**
  * The same refusal for the app dimension: a server that has never heard of
- * `app` would record a Duncit CRM or Venue Studio build as the member app — listed in its
+ * `app` would record a Duncit CRM or studio app build as the member app — listed in its
  * table, announced in its channel and offered to its store listing.
  */
 class AppNotRecordable extends Error {
@@ -355,12 +360,28 @@ async function reportBuild(input, token) {
 }
 
 /**
- * Which app this run built: APP=CRM for the Duncit CRM app (app/crm-app),
- * APP=VENUE for the Venue Studio app (app/venue-app), anything else for the
- * member app (app/mobile-app), as every run before it.
+ * Which app this run built: APP=CRM for the Duncit CRM app (app/crm-app), a
+ * studio app (VENUE, HOST, CLUB, BRAND, GIG) for app/studio-app, anything else
+ * for the member app (app/mobile-app), as every run before it.
  */
-const APP_DIRS = { DUNCIT: 'mobile-app', CRM: 'crm-app', VENUE: 'venue-app' };
-const APP_NAME = { DUNCIT: 'Duncit', CRM: 'Duncit CRM', VENUE: 'Venue Studio' };
+const APP_DIRS = {
+  DUNCIT: 'mobile-app',
+  CRM: 'crm-app',
+  VENUE: 'studio-app',
+  HOST: 'studio-app',
+  CLUB: 'studio-app',
+  BRAND: 'studio-app',
+  GIG: 'studio-app',
+};
+const APP_NAME = {
+  DUNCIT: 'Duncit',
+  CRM: 'Duncit CRM',
+  VENUE: 'Venue Studio',
+  HOST: 'Host Studio',
+  CLUB: 'Club Admin Studio',
+  BRAND: 'Brand Studio',
+  GIG: 'Gig Jobs',
+};
 const SAID_APP = (process.env.APP || '').trim().toUpperCase();
 const APP = SAID_APP in APP_DIRS ? SAID_APP : 'DUNCIT';
 const APP_DIR = APP_DIRS[APP];
@@ -385,8 +406,11 @@ function buildNumber() {
 }
 
 /** The identifier the store lists this build under — `ios.bundleIdentifier`
- * on iOS, `android.package` on Android. */
+ * on iOS, `android.package` on Android — unless the run says it built another
+ * (APP_IDENTIFIER: a studio app's own, set at build time). */
 function readBundleId(platform) {
+  const said = (process.env.APP_IDENTIFIER || '').trim();
+  if (said) return said;
   try {
     const appJson = path.join('app', APP_DIR, 'app.json');
     const { expo } = JSON.parse(fs.readFileSync(appJson, 'utf8'));

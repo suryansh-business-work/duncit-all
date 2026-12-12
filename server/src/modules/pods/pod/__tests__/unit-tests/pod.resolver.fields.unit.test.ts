@@ -3,6 +3,7 @@ const loadUserActors = jest.fn();
 const resolvePodPlace = jest.fn();
 const reelHasAudio = jest.fn();
 const loadPodAttendance = jest.fn();
+const podMinPeople = jest.fn();
 const coHost = { invite: jest.fn(), remove: jest.fn(), respond: jest.fn() };
 const podService = { hostUpdate: jest.fn(), addStatus: jest.fn(), remove: jest.fn() };
 const mapPodToPublic = jest.fn((doc: unknown) => ({ mapped: doc }));
@@ -19,6 +20,7 @@ jest.mock('@utils/hidden', () => ({
   canSeeHidden: (ctx: { user?: { roles?: string[] } | null }) => !!ctx.user?.roles?.includes('SUPER_ADMIN'),
 }));
 jest.mock('../../coHost.service', () => ({ coHostService: coHost }));
+jest.mock('../../pod.minPeople', () => ({ podMinPeople: (...a: unknown[]) => podMinPeople(...a) }));
 jest.mock('../../pod.service', () => ({
   podService,
   mapPodToPublic: (...a: unknown[]) => mapPodToPublic(...(a as [unknown])),
@@ -85,6 +87,15 @@ describe('Pod simple fields', () => {
     reelHasAudio.mockResolvedValue(true);
     expect(await Pod.reel_has_audio({ id: 'p' })).toBe(true);
     expect(reelHasAudio).toHaveBeenCalledWith({ id: 'p' });
+  });
+
+  it('min_people and min_people_source both read the one shared minimum', async () => {
+    podMinPeople.mockResolvedValue({ min_people: 8, source: 'VENUE' });
+    const parent = { id: 'p', venue_id: 'v' };
+    const ctx = admin();
+    expect(await Pod.min_people(parent, {}, ctx)).toBe(8);
+    expect(await Pod.min_people_source(parent, {}, ctx)).toBe('VENUE');
+    expect(podMinPeople).toHaveBeenCalledWith(ctx, parent);
   });
 
   it('liked_by_me needs a signed-in reader whose id is in the list', () => {

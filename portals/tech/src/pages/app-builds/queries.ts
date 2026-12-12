@@ -4,8 +4,11 @@ export type AppBuildPlatform = 'ANDROID' | 'IOS';
 export type AppBuildStatus = 'QUEUED' | 'RUNNING' | 'SUCCESS' | 'FAILED';
 export type AppBuildArtifactKind = 'APK' | 'AAB' | 'IPA';
 export type AppBuildEnv = 'PRODUCTION' | 'STAGING';
-/** The member app, the internal Duncit CRM app, or Venue Studio by Duncit (each on Android and iOS). */
-export type AppBuildApp = 'DUNCIT' | 'CRM' | 'VENUE';
+/**
+ * The member app, the internal Duncit CRM app, or one of the studio apps (Venue Studio, Host Studio,
+ * Club Admin Studio, Brand Studio, Gig Jobs), each on Android and iOS.
+ */
+export type AppBuildApp = 'DUNCIT' | 'CRM' | 'VENUE' | 'HOST' | 'CLUB' | 'BRAND' | 'GIG';
 export type AppBuildTrigger = 'PUSH' | 'PORTAL';
 
 /** A stage the runner entered, stamped when it got there. */
@@ -149,9 +152,8 @@ export interface AppBuildSettings {
   /** Where Duncit CRM builds are announced, per environment. */
   crm_channel: string | null;
   crm_staging_channel: string | null;
-  /** Where Venue Studio builds are announced, per environment. */
-  venue_channel: string | null;
-  venue_staging_channel: string | null;
+  /** Where each studio app's builds are announced, per environment: one pair per app. */
+  app_channels: AppBuildAppChannels[];
   last_reported_at: string | null;
   last_reported_by: string | null;
   play_store_configured: boolean;
@@ -161,6 +163,13 @@ export interface AppBuildSettings {
   app_store_bundle_id: string;
   /** What the next iOS build signs with. Null until one is generated. */
   ios_signing: IosSigning | null;
+}
+
+/** One studio app's Slack channels; null sends its builds to the fallback channel. */
+export interface AppBuildAppChannels {
+  app: AppBuildApp;
+  channel: string | null;
+  staging_channel: string | null;
 }
 
 export interface AppBuildCiToken {
@@ -270,21 +279,24 @@ export const APP_BUILDS_TABLE_CRM = gql`
   }
 `;
 
-/** Venue Studio by Duncit's builds: a document of its own, for the same reason as the CRM one. */
-export const APP_BUILDS_TABLE_VENUE = gql`
-  query VenueAppBuildsTable($platform: AppBuildPlatform!, $query: TableQueryInput, $app_env: AppBuildEnv) {
-    appBuildsTable(platform: $platform, query: $query, app_env: $app_env, app: VENUE) {
+/**
+ * Every studio app's builds: one document, the application named in its variables. The member
+ * app's and Duncit CRM's keep the documents they have always sent.
+ */
+export const APP_BUILDS_TABLE_STUDIO = gql`
+  query StudioAppBuildsTable($platform: AppBuildPlatform!, $query: TableQueryInput, $app_env: AppBuildEnv, $app: AppBuildApp) {
+    appBuildsTable(platform: $platform, query: $query, app_env: $app_env, app: $app) {
       total
       rows { ${APP_BUILD_ROW_FIELDS} }
     }
   }
 `;
 
-/** Each application's builds document. */
-export const APP_BUILDS_TABLE_OF: Record<AppBuildApp, typeof APP_BUILDS_TABLE> = {
-  DUNCIT: APP_BUILDS_TABLE,
-  CRM: APP_BUILDS_TABLE_CRM,
-  VENUE: APP_BUILDS_TABLE_VENUE,
+/** An application's builds document, and the variables that name the application in it. */
+export const appBuildsTableOf = (app: AppBuildApp): { document: typeof APP_BUILDS_TABLE; variables: { app?: AppBuildApp } } => {
+  if (app === 'DUNCIT') return { document: APP_BUILDS_TABLE, variables: {} };
+  if (app === 'CRM') return { document: APP_BUILDS_TABLE_CRM, variables: {} };
+  return { document: APP_BUILDS_TABLE_STUDIO, variables: { app } };
 };
 
 /** Only the member app's workflows submit to Google Play; the others build the same artifacts for the portal to release. */
@@ -299,8 +311,7 @@ export const APP_BUILD_SETTINGS = gql`
       ios_staging_channel
       crm_channel
       crm_staging_channel
-      venue_channel
-      venue_staging_channel
+      app_channels { app channel staging_channel }
       last_reported_at
       last_reported_by
       play_store_configured
@@ -330,8 +341,7 @@ export const UPDATE_APP_BUILD_SETTINGS = gql`
       ios_staging_channel
       crm_channel
       crm_staging_channel
-      venue_channel
-      venue_staging_channel
+      app_channels { app channel staging_channel }
       last_reported_at
       last_reported_by
       play_store_configured

@@ -3,6 +3,7 @@ import { ttlCache } from '@utils/ttlCache';
 import { compareVersions } from '@modules/platform/analytics/clickstream/config/versionMatch';
 import { appFilter } from '@modules/platform/appBuild/appBuild.apps';
 import { AppBuildModel, type AppBuildApp, type AppBuildPlatform } from '@modules/platform/appBuild/appBuild.model';
+import { MOBILE_APP_IDS } from '@modules/platform/appBuild/appRegistry';
 import { readAscConfig } from '@modules/platform/appBuild/iosSigning.service';
 import { playStoreSettings, requirePlayConfig } from '@modules/platform/appBuild/playRelease.service';
 import { listAppleReleases } from '@modules/platform/appBuild/storeRelease.apple';
@@ -47,7 +48,8 @@ export interface StorePresence {
 }
 
 export const PRESENCE_TTL_MS = 5 * 60_000;
-const cache = ttlCache<StorePresence>(PRESENCE_TTL_MS, 12);
+// One answer per app and platform, so the public studio list and the Tech pages never push each other out.
+const cache = ttlCache<StorePresence>(PRESENCE_TTL_MS, MOBILE_APP_IDS.length * 2);
 
 const PLAY_PAGE = 'https://play.google.com/store/apps/details?id=';
 const APP_STORE_PAGE = 'https://apps.apple.com/app/id';

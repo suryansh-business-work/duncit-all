@@ -106,21 +106,46 @@ describe('starting a Venue Studio build from the portal', () => {
     expect(res.build).toMatchObject({ app: 'VENUE', requested_artifacts: ['APK', 'AAB'], submit_to_play_store: false });
     expect(dispatch).toHaveBeenCalledWith(
       { token: 'gh-test-token', owner: 'acme', repo: 'app' },
-      'venue-android-build.yml',
+      'studio-android-build.yml',
       'main',
-      { app_env: 'production', dispatch_id: res.build.dispatch_id, report_url: 'https://api.example.test/graphql', artifacts: 'APK,AAB' }
+      { app_env: 'production', dispatch_id: res.build.dispatch_id, report_url: 'https://api.example.test/graphql', artifacts: 'APK,AAB', studio: 'venue' }
     );
-    expect(res.actions_url).toBe('https://github.com/acme/app/actions/workflows/venue-android-build.yml?query=branch%3Amain');
+    expect(res.actions_url).toBe('https://github.com/acme/app/actions/workflows/studio-android-build.yml?query=branch%3Amain');
   });
 
   it('dispatches the Venue Studio iOS workflow from the staging branch', async () => {
     const res = await appBuildService.trigger({ platform: 'IOS', app_env: 'STAGING', app: 'VENUE', artifacts: ['IPA'] }, user);
     expect(res.build).toMatchObject({ app: 'VENUE', platform: 'IOS', branch: 'staging', submit_to_play_store: false });
-    expect(dispatch).toHaveBeenCalledWith(expect.anything(), 'venue-ios-build.yml', 'staging', {
+    expect(dispatch).toHaveBeenCalledWith(expect.anything(), 'studio-ios-build.yml', 'staging', {
       app_env: 'staging',
       dispatch_id: res.build.dispatch_id,
       report_url: 'https://api.example.test/graphql',
+      studio: 'venue',
     });
+  });
+
+  it.each([
+    ['HOST', 'host'],
+    ['CLUB', 'club'],
+    ['BRAND', 'brand'],
+    ['GIG', 'gig'],
+  ] as const)('dispatches the shared studio workflow for %s, naming the studio it builds', async (app, studio) => {
+    const res = await appBuildService.trigger({ platform: 'ANDROID', app_env: 'STAGING', app, artifacts: ['APK'] }, user);
+    expect(res.build).toMatchObject({ app, submit_to_play_store: false });
+    expect(dispatch).toHaveBeenCalledWith(expect.anything(), 'studio-android-build.yml', 'staging', {
+      app_env: 'staging',
+      dispatch_id: res.build.dispatch_id,
+      report_url: 'https://api.example.test/graphql',
+      artifacts: 'APK',
+      studio,
+    });
+  });
+
+  it('never names a studio for the member app or Duncit CRM', async () => {
+    await appBuildService.trigger({ platform: 'IOS', app_env: 'STAGING', artifacts: ['IPA'] }, user);
+    await appBuildService.trigger({ platform: 'IOS', app_env: 'STAGING', app: 'CRM', artifacts: ['IPA'] }, user);
+    expect(dispatch.mock.calls.map((call) => call[1])).toEqual(['ios-build.yml', 'crm-ios-build.yml']);
+    for (const call of dispatch.mock.calls) expect(call[3]).not.toHaveProperty('studio');
   });
 });
 
@@ -143,5 +168,66 @@ describe('the Venue Studio channels on the settings page', () => {
     await appBuildService.updateSettings({ venue_channel: null });
     stored = await EnvEntryModel.findById(entry._id).lean<any>();
     expect(stored.config.venue_android_builds_channel).toBe('');
+  });
+});
+
+describe('every app’s own channels on the settings page', () => {
+  it('lists each app with channels of its own, in the registry’s order, trimmed and blank as null', async () => {
+    Object.assign(mockEnv, {
+      SLACK_CRM_ANDROID_BUILDS_CHANNEL: 'C-CRM',
+      SLACK_VENUE_ANDROID_BUILDS_CHANNEL: ' C-VENUE ',
+      SLACK_HOST_ANDROID_BUILDS_CHANNEL: 'C-HOST',
+      SLACK_HOST_ANDROID_STAGING_BUILDS_CHANNEL: 'C-HOST-QA',
+      SLACK_GIG_ANDROID_STAGING_BUILDS_CHANNEL: '   ',
+    });
+    const settings = await appBuildService.settings(null);
+    expect(settings.app_channels).toEqual([
+      { app: 'CRM', channel: 'C-CRM', staging_channel: null },
+      { app: 'VENUE', channel: 'C-VENUE', staging_channel: null },
+      { app: 'HOST', channel: 'C-HOST', staging_channel: 'C-HOST-QA' },
+      { app: 'CLUB', channel: null, staging_channel: null },
+      { app: 'BRAND', channel: null, staging_channel: null },
+      { app: 'GIG', channel: null, staging_channel: null },
+    ]);
+    // The deprecated venue fields read the very same values.
+    expect(settings).toMatchObject({ venue_channel: 'C-VENUE', venue_staging_channel: null });
+  });
+
+  it('saves one app’s pair in its own fields, leaving out what it was not given', async () => {
+    const entry = await EnvEntryModel.create({
+      name: 'Slack',
+      category: 'SLACK',
+      is_default: true,
+      is_active: true,
+      config: { host_android_staging_builds_channel: 'C-KEEP', venue_android_builds_channel: 'C-VENUE' },
+    });
+    await appBuildService.updateSettings({ app_channel: { app: 'HOST', channel: ' C-HOST ' } });
+    let stored = await EnvEntryModel.findById(entry._id).lean<any>();
+    expect(stored.config).toMatchObject({
+      host_android_builds_channel: 'C-HOST',
+      host_android_staging_builds_channel: 'C-KEEP',
+      venue_android_builds_channel: 'C-VENUE',
+    });
+
+    await appBuildService.updateSettings({ app_channel: { app: 'HOST', staging_channel: null } });
+    stored = await EnvEntryModel.findById(entry._id).lean<any>();
+    expect(stored.config).toMatchObject({ host_android_builds_channel: 'C-HOST', host_android_staging_builds_channel: '' });
+  });
+
+  it('writes Venue Studio’s entry to the fields venue_channel uses', async () => {
+    const entry = await EnvEntryModel.create({ name: 'Slack', category: 'SLACK', is_default: true, is_active: true, config: {} });
+    await appBuildService.updateSettings({ app_channel: { app: 'VENUE', channel: 'C-V', staging_channel: 'C-VQ' } });
+    const stored = await EnvEntryModel.findById(entry._id).lean<any>();
+    expect(stored.config).toMatchObject({ venue_android_builds_channel: 'C-V', venue_android_staging_builds_channel: 'C-VQ' });
+  });
+
+  it('refuses the member app, which announces per platform, and saves nothing', async () => {
+    const entry = await EnvEntryModel.create({ name: 'Slack', category: 'SLACK', is_default: true, is_active: true, config: { android_builds_channel: 'C-A' } });
+    await expect(appBuildService.updateSettings({ app_channel: { app: 'DUNCIT', channel: 'C-X' } })).rejects.toMatchObject({
+      message: 'The member app announces per platform: set android_channel and ios_channel instead.',
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+    const stored = await EnvEntryModel.findById(entry._id).lean<any>();
+    expect(stored.config).toEqual({ android_builds_channel: 'C-A' });
   });
 });

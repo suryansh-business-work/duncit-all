@@ -24,7 +24,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   [
     'admin',
     // User (its Chats tab included), location and Something For You pages read and write other consoles’ modules;
-    // the Real-Time Dashboard reads Analytics' live users and makes its share links.
+    // the Real-Time Dashboard reads Analytics' live users and makes its share links; Studio apps lists Tech's store apps.
     new Set([
       'QUERY:coinTransactionsTable',
       'QUERY:contactSubmissions',
@@ -36,6 +36,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:socialChatHistory',
       'QUERY:socialChatHistoryThread',
       'QUERY:somethingForYouItems',
+      'QUERY:studioApps',
       'QUERY:userActivityYear',
       'QUERY:userAppTime',
       'QUERY:userCampaignEvents',
@@ -64,7 +65,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // What the member app and mWeb send that no connector of a plain member
     // reached: pod challenges, a host's previews, message preferences, uploads,
     // the member's own bookings, onboarding meetings and lookups, and the
-    // studio's banner kit, a brand's change log and Discover nearby's location.
+    // studio's banner kit, a brand's change log, Discover nearby's location and the
+    // studio apps' store links (Get the app).
     new Set([
       'QUERY:accountDeletionSettings',
       'QUERY:activeSurveyFor',
@@ -94,6 +96,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:publicFinanceSettings',
       'QUERY:publicSomethingForYou',
       'QUERY:smartIncentiveSettings',
+      'QUERY:studioApps',
       'QUERY:suggestedTicketPrices',
       'QUERY:videoCompressionJob',
       'MUTATION:answerPodChallengeQuiz',

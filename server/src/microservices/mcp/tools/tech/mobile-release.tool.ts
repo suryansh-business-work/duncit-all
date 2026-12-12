@@ -1,5 +1,6 @@
 import { parse } from 'graphql';
 import { z } from 'zod';
+import type { AppBuildApp } from '@modules/platform/appBuild/appBuild.model';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import { runCrm as runOperation } from '../crm/lead-tools.shared';
 import { defineTool } from '../define';
@@ -85,7 +86,7 @@ interface PlatformRow {
 }
 
 interface AppRow {
-  app: 'DUNCIT' | 'CRM' | 'VENUE';
+  app: AppBuildApp;
   name: string;
   audience: string;
   android: PlatformRow;
@@ -103,9 +104,11 @@ interface Preflight {
 const schema = z
   .object({
     app: z
-      .enum(['DUNCIT', 'CRM', 'VENUE'])
+      .enum(['DUNCIT', 'CRM', 'VENUE', 'HOST', 'CLUB', 'BRAND', 'GIG'])
       .optional()
-      .describe('Only this application: DUNCIT (public), CRM (Duncit CRM, private) or VENUE (Venue Studio, public). Left out, all three.'),
+      .describe(
+        'Only this application: DUNCIT (public), CRM (Duncit CRM, private), or a public studio app: VENUE (Venue Studio), HOST (Host Studio), CLUB (Club Admin Studio), BRAND (Brand Studio) or GIG (Gig Jobs). Left out, all seven.'
+      ),
     platform: z.enum(['ANDROID', 'IOS']).optional().describe('Only this platform. Left out, both.'),
   })
   .strict();
@@ -149,7 +152,7 @@ export const mobileReleaseReadinessTool = defineTool({
   name: 'tech_mobile_release_readiness',
   title: 'Mobile release readiness',
   description:
-    '[Tech & infrastructure · Read-only] What can be released right now, and what stops the rest. For Duncit, Duncit CRM and Venue Studio on Android and iOS it takes the newest successful production build and runs the portal’s own release check for every place it could go (Google Play internal, closed and production; TestFlight and App Review). Returns, per place: can_release, every blocker, every warning, the organizations and the release notes, with the store connection, private distribution state and open rejections. Releases nothing: a release still needs tech_release_preflight and a person’s yes. Tech/Super admin only.',
+    '[Tech & infrastructure · Read-only] What can be released right now, and what stops the rest. For Duncit, Duncit CRM and the five studio apps (Venue Studio, Host Studio, Club Admin Studio, Brand Studio, Gig Jobs) on Android and iOS it takes the newest successful production build and runs the portal’s own release check for every place it could go (Google Play internal, closed and production; TestFlight and App Review). Returns, per place: can_release, every blocker, every warning, the organizations and the release notes, with the store connection, private distribution state and open rejections. Releases nothing: a release still needs tech_release_preflight and a person’s yes. Tech/Super admin only.',
   category: 'tech',
   listedOn: [GATEWAY_ENDPOINT, 'tech'],
   schema,

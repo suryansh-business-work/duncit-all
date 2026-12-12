@@ -33,6 +33,7 @@ const ENV: Record<string, string> = {
   APP_STORE_CONNECT_BUNDLE_ID: 'com.duncit.mobile',
   APP_STORE_CONNECT_CRM_BUNDLE_ID: ' com.duncit.crm ',
   APP_STORE_CONNECT_VENUE_BUNDLE_ID: 'com.duncit.venuestudio',
+  APP_STORE_CONNECT_HOST_BUNDLE_ID: 'com.duncit.hoststudio',
 };
 const setEnv = (over: Record<string, string> = {}) =>
   (getRuntimeEnvValue as jest.Mock).mockImplementation(async (key: string) => ({ ...ENV, ...over })[key] ?? '');
@@ -94,7 +95,7 @@ describe('crmIosSigningBundle', () => {
     });
     expect(out.p12_password).toMatch(/^[0-9a-f]{32}$/);
     expect(buildP12).toHaveBeenCalledWith('PEM', 'Q0VSVA==', out.p12_password);
-    expect(IosSigningModel.findOne).toHaveBeenNthCalledWith(1, { app: { $nin: ['CRM', 'VENUE'] } });
+    expect(IosSigningModel.findOne).toHaveBeenNthCalledWith(1, { app: { $nin: ['CRM', 'VENUE', 'HOST', 'CLUB', 'BRAND', 'GIG'] } });
     expect(IosSigningModel.findOne).toHaveBeenNthCalledWith(2, { app: 'CRM', bundle_id: 'com.duncit.crm', certificate_id: 'cert1' });
     expect(ensureBundleId).not.toHaveBeenCalled();
     expect(createAppStoreProfile).not.toHaveBeenCalled();
@@ -188,7 +189,7 @@ describe('crmIosSigningBundle', () => {
 
 describe('isCompanionApp', () => {
   it('names the apps that ride on the member certificate, and never the member app itself', () => {
-    expect([isCompanionApp('CRM'), isCompanionApp('VENUE')]).toEqual([true, true]);
+    expect(['CRM', 'VENUE', 'HOST', 'CLUB', 'BRAND', 'GIG'].map((app) => isCompanionApp(app as never))).toEqual([true, true, true, true, true, true]);
     expect([isCompanionApp('DUNCIT'), isCompanionApp(null), isCompanionApp(undefined)]).toEqual([false, false, false]);
   });
 });
@@ -243,6 +244,38 @@ describe('Venue Studio signing', () => {
     setEnv({ APP_STORE_CONNECT_VENUE_BUNDLE_ID: 'com.duncit.crm' });
     await expect(companionIosSigningBundle('VENUE', 'ci')).rejects.toMatchObject({
       message: 'The Venue Studio bundle ID must be different from the Duncit CRM app’s bundle ID.',
+    });
+    expect(IosSigningModel.findOne).not.toHaveBeenCalled();
+  });
+});
+
+describe('a new studio app’s signing', () => {
+  it('makes the Host Studio profile on the member certificate, with the member capabilities, under its own name', async () => {
+    lookups(member(), null);
+    (ensureBundleId as jest.Mock).mockResolvedValue('bid-host');
+    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p8', uuid: 'U8', name: 'com duncit hoststudio App Store 1', contentBase64: 'SE8=' });
+    (IosSigningModel.create as jest.Mock).mockImplementation(async (fields) => fields);
+
+    const out = await companionIosSigningBundle('HOST', 'ci@duncit.com');
+
+    expect(ensureBundleId).toHaveBeenCalledWith('token', 'com.duncit.hoststudio');
+    expect(ensureCapabilities).toHaveBeenCalledWith('token', 'bid-host');
+    expect(IosSigningModel.create).toHaveBeenCalledWith(expect.objectContaining({ app: 'HOST', bundle_id: 'com.duncit.hoststudio', certificate_id: 'cert1' }));
+    expect(out).toMatchObject({ bundle_id: 'com.duncit.hoststudio', profile_uuid: 'U8', p12_base64: 'P12DATA' });
+    expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'hostIosSigningGenerated', expect.objectContaining({ bundle_id: 'com.duncit.hoststudio' }));
+  });
+
+  it('names the app in the refusal when its bundle ID is not set', async () => {
+    await expect(companionIosSigningBundle('GIG', 'ci')).rejects.toMatchObject({
+      message: 'Add the Gig Jobs bundle ID in Environment Variables → App Store Connect.',
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+  });
+
+  it('refuses a studio bundle ID another studio app already uses', async () => {
+    setEnv({ APP_STORE_CONNECT_CLUB_BUNDLE_ID: 'com.duncit.venuestudio' });
+    await expect(companionIosSigningBundle('CLUB', 'ci')).rejects.toMatchObject({
+      message: 'The Club Admin Studio bundle ID must be different from the Venue Studio app’s bundle ID.',
     });
     expect(IosSigningModel.findOne).not.toHaveBeenCalled();
   });

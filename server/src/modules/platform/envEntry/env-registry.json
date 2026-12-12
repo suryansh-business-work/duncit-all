@@ -1600,6 +1600,7 @@
       "usedIn": [
         "server/src/modules/platform/appBuild/appBuild.apps.ts",
         "server/src/modules/platform/appBuild/appBuild.service.ts",
+        "server/src/modules/platform/appBuild/appRegistry.ts",
         "server/src/modules/platform/e2eRun/e2eRun.service.ts",
         "server/src/modules/platform/slack/alerts/slackAlert.service.ts",
         "server/src/modules/platform/slack/slack.gateway.ts",
@@ -1751,7 +1752,7 @@
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appBuild.apps.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -1764,7 +1765,7 @@
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appBuild.apps.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -1777,7 +1778,7 @@
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appBuild.apps.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -1785,12 +1786,116 @@
           "label": "Venue Studio Staging Builds Channel (optional)",
           "hint": "Channel ID staging Venue Studio builds (Android and iOS) announce to; blank uses the Venue Studio production builds channel (Tech → Mobile Applications → Settings → Notifications)",
           "envKey": "SLACK_VENUE_ANDROID_STAGING_BUILDS_CHANNEL",
-          "description": "Channel the public Venue Studio app's staging CI builds announce to, so venue-app testers get each staging build apart from production releases.",
+          "description": "Channel the public Venue Studio app's staging CI builds announce to, so Venue Studio testers get each staging build apart from production releases.",
           "validation": {
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appBuild.apps.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "host_android_builds_channel",
+          "label": "Host Studio Production Builds Channel (optional)",
+          "hint": "Channel ID production Host Studio builds (Android and iOS) announce to; blank uses the member app builds channel of the platform (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_HOST_ANDROID_BUILDS_CHANNEL",
+          "description": "Channel the public Host Studio app for hosts's production CI builds and store releases announce to, so the host team sees them without the member app's build noise.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "host_android_staging_builds_channel",
+          "label": "Host Studio Staging Builds Channel (optional)",
+          "hint": "Channel ID staging Host Studio builds (Android and iOS) announce to; blank uses the Host Studio production builds channel (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_HOST_ANDROID_STAGING_BUILDS_CHANNEL",
+          "description": "Channel the public Host Studio app for hosts's staging CI builds announce to, so its testers get each staging build apart from production releases.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "club_android_builds_channel",
+          "label": "Club Admin Studio Production Builds Channel (optional)",
+          "hint": "Channel ID production Club Admin Studio builds (Android and iOS) announce to; blank uses the member app builds channel of the platform (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_CLUB_ANDROID_BUILDS_CHANNEL",
+          "description": "Channel the public Club Admin Studio app for club admins's production CI builds and store releases announce to, so the clubs team sees them without the member app's build noise.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "club_android_staging_builds_channel",
+          "label": "Club Admin Studio Staging Builds Channel (optional)",
+          "hint": "Channel ID staging Club Admin Studio builds (Android and iOS) announce to; blank uses the Club Admin Studio production builds channel (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_CLUB_ANDROID_STAGING_BUILDS_CHANNEL",
+          "description": "Channel the public Club Admin Studio app for club admins's staging CI builds announce to, so its testers get each staging build apart from production releases.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "brand_android_builds_channel",
+          "label": "Brand Studio Production Builds Channel (optional)",
+          "hint": "Channel ID production Brand Studio builds (Android and iOS) announce to; blank uses the member app builds channel of the platform (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_BRAND_ANDROID_BUILDS_CHANNEL",
+          "description": "Channel the public Brand Studio app for partner brand managers's production CI builds and store releases announce to, so the partner brands team sees them without the member app's build noise.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "brand_android_staging_builds_channel",
+          "label": "Brand Studio Staging Builds Channel (optional)",
+          "hint": "Channel ID staging Brand Studio builds (Android and iOS) announce to; blank uses the Brand Studio production builds channel (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_BRAND_ANDROID_STAGING_BUILDS_CHANNEL",
+          "description": "Channel the public Brand Studio app for partner brand managers's staging CI builds announce to, so its testers get each staging build apart from production releases.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "gig_android_builds_channel",
+          "label": "Gig Jobs Production Builds Channel (optional)",
+          "hint": "Channel ID production Gig Jobs builds (Android and iOS) announce to; blank uses the member app builds channel of the platform (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_GIG_ANDROID_BUILDS_CHANNEL",
+          "description": "Channel the public Gig Jobs app for gig workers and posters's production CI builds and store releases announce to, so the gig jobs team sees them without the member app's build noise.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "gig_android_staging_builds_channel",
+          "label": "Gig Jobs Staging Builds Channel (optional)",
+          "hint": "Channel ID staging Gig Jobs builds (Android and iOS) announce to; blank uses the Gig Jobs production builds channel (Tech → Mobile Applications → Settings → Notifications)",
+          "envKey": "SLACK_GIG_ANDROID_STAGING_BUILDS_CHANNEL",
+          "description": "Channel the public Gig Jobs app for gig workers and posters's staging CI builds announce to, so its testers get each staging build apart from production releases.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -2046,7 +2151,6 @@
       "usedIn": [
         "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
         "server/src/modules/platform/appBuild/appRegistry.ts",
-        "server/src/modules/platform/mobileApp/mobileApp.config.ts",
         "server/src/modules/platform/settings/settings.service.ts"
       ],
       "fields": [
@@ -2063,8 +2167,7 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -2078,8 +2181,7 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -2092,8 +2194,7 @@
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -2107,22 +2208,20 @@
             "type": "json"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
           "name": "venue_package_name",
           "label": "Venue Studio Package Name",
-          "hint": "The Venue Studio app id on Google Play (app/venue-app/app.json → android.package), e.g. com.duncit.venuestudio. Must differ from the other package names above",
+          "hint": "The Venue Studio app id on Google Play (app/studio-app built with STUDIO_APP=venue), e.g. com.duncit.venuestudio. Must differ from the other package names above",
           "envKey": "GOOGLE_PLAY_VENUE_PACKAGE_NAME",
           "description": "App id of the public Venue Studio app for venue owners on Google Play. Venue Studio builds release under it, never under the member or CRM app.",
           "validation": {
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -2136,8 +2235,115 @@
             "type": "json"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "host_package_name",
+          "label": "Host Studio Package Name",
+          "hint": "The Host Studio app id on Google Play (app/studio-app built with STUDIO_APP=host), e.g. com.duncit.hoststudio. Must differ from the other package names above",
+          "envKey": "GOOGLE_PLAY_HOST_PACKAGE_NAME",
+          "description": "App id of the public Host Studio app for hosts on Google Play. Host Studio builds release under it, never under another app's, and the public studioApps list links its Play page only while it is set and live.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "host_service_account_json",
+          "label": "Host Studio Service Account Key (JSON, optional)",
+          "hint": "Leave blank to release Host Studio with the member app's key above. Fill it when Host Studio is in another Play Console account or needs a key of its own",
+          "secret": true,
+          "envKey": "GOOGLE_PLAY_HOST_SERVICE_ACCOUNT_JSON",
+          "description": "Service account that releases the Host Studio app, when it must not be the member app’s.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "club_package_name",
+          "label": "Club Admin Studio Package Name",
+          "hint": "The Club Admin Studio app id on Google Play (app/studio-app built with STUDIO_APP=club), e.g. com.duncit.clubstudio. Must differ from the other package names above",
+          "envKey": "GOOGLE_PLAY_CLUB_PACKAGE_NAME",
+          "description": "App id of the public Club Admin Studio app for club admins on Google Play. Club Admin Studio builds release under it, never under another app's, and the public studioApps list links its Play page only while it is set and live.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "club_service_account_json",
+          "label": "Club Admin Studio Service Account Key (JSON, optional)",
+          "hint": "Leave blank to release Club Admin Studio with the member app's key above. Fill it when Club Admin Studio is in another Play Console account or needs a key of its own",
+          "secret": true,
+          "envKey": "GOOGLE_PLAY_CLUB_SERVICE_ACCOUNT_JSON",
+          "description": "Service account that releases the Club Admin Studio app, when it must not be the member app’s.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "brand_package_name",
+          "label": "Brand Studio Package Name",
+          "hint": "The Brand Studio app id on Google Play (app/studio-app built with STUDIO_APP=brand), e.g. com.duncit.brandstudio. Must differ from the other package names above",
+          "envKey": "GOOGLE_PLAY_BRAND_PACKAGE_NAME",
+          "description": "App id of the public Brand Studio app for partner brand managers on Google Play. Brand Studio builds release under it, never under another app's, and the public studioApps list links its Play page only while it is set and live.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "brand_service_account_json",
+          "label": "Brand Studio Service Account Key (JSON, optional)",
+          "hint": "Leave blank to release Brand Studio with the member app's key above. Fill it when Brand Studio is in another Play Console account or needs a key of its own",
+          "secret": true,
+          "envKey": "GOOGLE_PLAY_BRAND_SERVICE_ACCOUNT_JSON",
+          "description": "Service account that releases the Brand Studio app, when it must not be the member app’s.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "gig_package_name",
+          "label": "Gig Jobs Package Name",
+          "hint": "The Gig Jobs app id on Google Play (app/studio-app built with STUDIO_APP=gig), e.g. com.duncit.gigjobs. Must differ from the other package names above",
+          "envKey": "GOOGLE_PLAY_GIG_PACKAGE_NAME",
+          "description": "App id of the public Gig Jobs app for gig workers and posters on Google Play. Gig Jobs builds release under it, never under another app's, and the public studioApps list links its Play page only while it is set and live.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "gig_service_account_json",
+          "label": "Gig Jobs Service Account Key (JSON, optional)",
+          "hint": "Leave blank to release Gig Jobs with the member app's key above. Fill it when Gig Jobs is in another Play Console account or needs a key of its own",
+          "secret": true,
+          "envKey": "GOOGLE_PLAY_GIG_SERVICE_ACCOUNT_JSON",
+          "description": "Service account that releases the Gig Jobs app, when it must not be the member app’s.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -2397,8 +2603,7 @@
           },
           "usedIn": [
             "server/src/modules/platform/analytics/appInsights/appInsights.config.ts",
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -2411,22 +2616,72 @@
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
           "name": "venue_bundle_id",
           "label": "Venue Studio Bundle ID",
-          "hint": "The Venue Studio app’s bundle identifier (app/venue-app/app.json → ios.bundleIdentifier), e.g. com.duncit.venuestudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Venue Studio iOS build",
+          "hint": "The Venue Studio app’s bundle identifier (app/studio-app built with STUDIO_APP=venue), e.g. com.duncit.venuestudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Venue Studio iOS build",
           "envKey": "APP_STORE_CONNECT_VENUE_BUNDLE_ID",
-          "description": "iOS bundle id of the public Venue Studio app. The venue-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
+          "description": "iOS bundle id of the public Venue Studio app. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
           "validation": {
             "type": "text"
           },
           "usedIn": [
-            "server/src/modules/platform/appBuild/appRegistry.ts",
-            "server/src/modules/platform/mobileApp/mobileApp.config.ts"
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "host_bundle_id",
+          "label": "Host Studio Bundle ID",
+          "hint": "The Host Studio app’s bundle identifier (app/studio-app built with STUDIO_APP=host), e.g. com.duncit.hoststudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Host Studio iOS build",
+          "envKey": "APP_STORE_CONNECT_HOST_BUNDLE_ID",
+          "description": "iOS bundle id of the public Host Studio app for hosts. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "club_bundle_id",
+          "label": "Club Admin Studio Bundle ID",
+          "hint": "The Club Admin Studio app’s bundle identifier (app/studio-app built with STUDIO_APP=club), e.g. com.duncit.clubstudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Club Admin Studio iOS build",
+          "envKey": "APP_STORE_CONNECT_CLUB_BUNDLE_ID",
+          "description": "iOS bundle id of the public Club Admin Studio app for club admins. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "brand_bundle_id",
+          "label": "Brand Studio Bundle ID",
+          "hint": "The Brand Studio app’s bundle identifier (app/studio-app built with STUDIO_APP=brand), e.g. com.duncit.brandstudio. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Brand Studio iOS build",
+          "envKey": "APP_STORE_CONNECT_BRAND_BUNDLE_ID",
+          "description": "iOS bundle id of the public Brand Studio app for partner brand managers. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
+          ]
+        },
+        {
+          "name": "gig_bundle_id",
+          "label": "Gig Jobs Bundle ID",
+          "hint": "The Gig Jobs app’s bundle identifier (app/studio-app built with STUDIO_APP=gig), e.g. com.duncit.gigjobs. Must differ from the other bundle IDs above. Registered and given an App Store profile on the first Gig Jobs iOS build",
+          "envKey": "APP_STORE_CONNECT_GIG_BUNDLE_ID",
+          "description": "iOS bundle id of the public Gig Jobs app for gig workers and posters. The studio-ios-build workflow signs it with the member app's Apple Distribution certificate and an App Store profile made for this id.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/platform/appBuild/appRegistry.ts"
           ]
         },
         {
@@ -4092,8 +4347,8 @@
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
         ".github/workflows/stress-test.yml",
-        ".github/workflows/venue-android-build.yml",
-        ".github/workflows/venue-ios-build.yml"
+        ".github/workflows/studio-android-build.yml",
+        ".github/workflows/studio-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_TOKEN_STAGING": {
@@ -4112,8 +4367,8 @@
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
         ".github/workflows/stress-test.yml",
-        ".github/workflows/venue-android-build.yml",
-        ".github/workflows/venue-ios-build.yml"
+        ".github/workflows/studio-android-build.yml",
+        ".github/workflows/studio-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_EMAIL": {
@@ -4132,8 +4387,8 @@
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
         ".github/workflows/stress-test.yml",
-        ".github/workflows/venue-android-build.yml",
-        ".github/workflows/venue-ios-build.yml"
+        ".github/workflows/studio-android-build.yml",
+        ".github/workflows/studio-ios-build.yml"
       ]
     },
     "DUNCIT_RELEASE_PASSWORD": {
@@ -4152,8 +4407,8 @@
         ".github/workflows/ios-build.yml",
         ".github/workflows/sonar.yml",
         ".github/workflows/stress-test.yml",
-        ".github/workflows/venue-android-build.yml",
-        ".github/workflows/venue-ios-build.yml"
+        ".github/workflows/studio-android-build.yml",
+        ".github/workflows/studio-ios-build.yml"
       ]
     },
     "SONAR_HOST_URL": {
@@ -4210,7 +4465,7 @@
       "usedIn": [
         ".github/workflows/android-build.yml",
         ".github/workflows/crm-android-build.yml",
-        ".github/workflows/venue-android-build.yml"
+        ".github/workflows/studio-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_STORE_PASSWORD": {
@@ -4223,7 +4478,7 @@
       "usedIn": [
         ".github/workflows/android-build.yml",
         ".github/workflows/crm-android-build.yml",
-        ".github/workflows/venue-android-build.yml"
+        ".github/workflows/studio-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_KEY_ALIAS": {
@@ -4236,7 +4491,7 @@
       "usedIn": [
         ".github/workflows/android-build.yml",
         ".github/workflows/crm-android-build.yml",
-        ".github/workflows/venue-android-build.yml"
+        ".github/workflows/studio-android-build.yml"
       ]
     },
     "ANDROID_UPLOAD_KEY_PASSWORD": {
@@ -4249,7 +4504,7 @@
       "usedIn": [
         ".github/workflows/android-build.yml",
         ".github/workflows/crm-android-build.yml",
-        ".github/workflows/venue-android-build.yml"
+        ".github/workflows/studio-android-build.yml"
       ]
     },
     "MWEB_ANDROID_CERT_SHA256": {

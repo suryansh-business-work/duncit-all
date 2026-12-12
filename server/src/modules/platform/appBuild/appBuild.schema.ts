@@ -25,14 +25,22 @@ export const appBuildTypeDefs = gql`
     FAILED
   }
 
-  "DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE is Venue Studio by Duncit, the public app for venue owners. Builds from before the CRM app existed are DUNCIT."
+  "DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE, HOST, CLUB, BRAND and GIG are the five public studio apps, all built from app/studio-app. Builds from before the CRM app existed are DUNCIT."
   enum AppBuildApp {
     "The member app (app/mobile-app)."
     DUNCIT
     "The internal Duncit CRM app (app/crm-app)."
     CRM
-    "Venue Studio by Duncit, the public app for venue owners (app/venue-app)."
+    "Venue Studio by Duncit, the public app for venue owners (app/studio-app, studio venue)."
     VENUE
+    "Host Studio, the public app for hosts (app/studio-app, studio host)."
+    HOST
+    "Club Admin Studio, the public app for club admins (app/studio-app, studio club)."
+    CLUB
+    "Brand Studio, the public app for partner brand managers (app/studio-app, studio brand)."
+    BRAND
+    "Gig Jobs, the public app for gig workers and the people who post gigs (app/studio-app, studio gig)."
+    GIG
   }
 
   "Which server and database the built app talks to."
@@ -326,6 +334,15 @@ export const appBuildTypeDefs = gql`
     folder: String!
   }
 
+  "One app's own build channels: production and staging, both platforms."
+  type AppBuildAppChannels {
+    app: AppBuildApp!
+    "Where its production builds and store releases are announced. Null sends them to the member app's builds channel of the platform."
+    channel: String
+    "Where its staging builds are announced. Null sends them to its production channel."
+    staging_channel: String
+  }
+
   "Which Slack channels build announcements post to (stored on the SLACK env entry)."
   type AppBuildSettings {
     "Where production Android builds are announced."
@@ -341,9 +358,11 @@ export const appBuildTypeDefs = gql`
     "Where staging Duncit CRM builds are announced. Null sends them to the CRM production channel."
     crm_staging_channel: String
     "Where production Venue Studio builds are announced. Null sends them to the member app's builds channel."
-    venue_channel: String
+    venue_channel: String @deprecated(reason: "Read the VENUE entry of app_channels.")
     "Where staging Venue Studio builds are announced. Null sends them to the Venue Studio production channel."
-    venue_staging_channel: String
+    venue_staging_channel: String @deprecated(reason: "Read the VENUE entry of app_channels.")
+    "Where each app with channels of its own (every app but the member app) is announced, in the registry's order. Duncit CRM's and Venue Studio's entries are crm_channel and venue_channel."
+    app_channels: [AppBuildAppChannels!]!
     "When CI last reported any build. Null means the workflows have never reached us."
     last_reported_at: String
     "Which account the last report authenticated as."
@@ -565,9 +584,21 @@ export const appBuildTypeDefs = gql`
     "Slack channel ID staging Duncit CRM builds announce to. Empty falls back to the CRM production channel."
     crm_staging_channel: String
     "Slack channel ID production Venue Studio builds announce to. Empty falls back to the member app's builds channel."
-    venue_channel: String
+    venue_channel: String @deprecated(reason: "Send app_channel with app VENUE.")
     "Slack channel ID staging Venue Studio builds announce to. Empty falls back to the Venue Studio production channel."
-    venue_staging_channel: String
+    venue_staging_channel: String @deprecated(reason: "Send app_channel with app VENUE.")
+    "One app's own channels (any app but DUNCIT). Saved after the fields above, so it wins over crm_channel or venue_channel naming the same app."
+    app_channel: AppBuildAppChannelsInput
+  }
+
+  "One app's own build channels. A side left out stays as it is; an empty one clears it."
+  input AppBuildAppChannelsInput {
+    "Any app but DUNCIT, which announces per platform (android_channel, ios_channel)."
+    app: AppBuildApp!
+    "Slack channel ID its production builds and store releases announce to. Empty falls back to the member app's builds channel."
+    channel: String
+    "Slack channel ID its staging builds announce to. Empty falls back to its production channel."
+    staging_channel: String
   }
 
   "Whether the portal can start builds, and what it would build from."
@@ -656,7 +687,7 @@ export const appBuildTypeDefs = gql`
       query: TableQueryInput
       "Only builds that talk to this server. Left out, both."
       app_env: AppBuildEnv
-      "Whose builds: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose builds: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
     ): AppBuildTablePage!
     "The newest downloadable Duncit CRM Android and iOS builds per environment, for the CRM portal's Download app page. CRM staff only."
@@ -665,7 +696,7 @@ export const appBuildTypeDefs = gql`
     crmAppBuildSettings: CrmAppBuildSettings!
     "Where builds are announced, when CI last reported one, whether each store is connected and what the next iOS build signs with. Tech/Super admin only."
     appBuildSettings(
-      "Narrows the last report and the store status to one application: DUNCIT, CRM or VENUE. Left out, the newest report of any and the member app's stores."
+      "Narrows the last report and the store status to one application (any AppBuildApp). Left out, the newest report of any and the member app's stores."
       app: AppBuildApp
     ): AppBuildSettings!
     "Whether builds can be started from here (GitHub is connected), the repository, and the branch each environment builds from. Tech/Super admin only."
@@ -718,7 +749,7 @@ export const appBuildTypeDefs = gql`
     knowing the origin of. Tech/Super admin only.
     """
     issueAppBuildCiToken: AppBuildCiToken!
-    "Choose the Slack channels builds of both applications are announced on. A field left out stays as it is. Needs a default Slack entry in Environment Variables. Tech/Super admin only."
+    "Choose the Slack channels builds of every application are announced on. A field left out stays as it is. Needs a default Slack entry in Environment Variables. Tech/Super admin only."
     updateAppBuildSettings(
       "The channels to change."
       input: UpdateAppBuildSettingsInput!
@@ -768,12 +799,12 @@ export const appBuildTypeDefs = gql`
     Make a new iOS signing identity at Apple with the App Store Connect key:
     registers the bundle ID and its capabilities if missing, then creates an
     Apple Distribution certificate and an App Store profile. The previous
-    identity is kept and not revoked. For Duncit CRM and Venue Studio it makes a
-    profile for that app's bundle ID on the current certificate. app left out,
+    identity is kept and not revoked. For Duncit CRM and the studio apps it makes
+    a profile for that app's bundle ID on the current certificate. app left out,
     the member app. Tech/Super admin only.
     """
     generateIosSigning(
-      "Whose signing files: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose signing files: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
     ): IosSigning!
     """
@@ -786,7 +817,7 @@ export const appBuildTypeDefs = gql`
     """
     crmIosSigningBundle: IosSigningBundle!
     """
-    Everything an app's own iOS workflow (crm-ios-build, venue-ios-build) signs
+    Everything an app's own iOS workflow (crm-ios-build, studio-ios-build) signs
     and uploads with, for that app's bundle ID on the APP_STORE_CONNECT env
     entry. These apps sign with the member app's current Apple Distribution
     certificate; the first call after that certificate changes registers the
@@ -795,7 +826,7 @@ export const appBuildTypeDefs = gql`
     iosSigningBundle. Tech/Super admin only.
     """
     appIosSigningBundle(
-      "Whose signing files: CRM or VENUE."
+      "Whose signing files: CRM or a studio app (VENUE, HOST, CLUB, BRAND, GIG)."
       app: AppBuildApp!
     ): IosSigningBundle!
     """

@@ -2603,14 +2603,42 @@ export type AppBuild = {
   workflow_run_url: Scalars['String']['output'];
 };
 
-/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE is Venue Studio by Duncit, the public app for venue owners. Builds from before the CRM app existed are DUNCIT. */
+/** DUNCIT is the public member app. CRM is Duncit CRM, private to its organizations. VENUE, HOST, CLUB, BRAND and GIG are the five public studio apps, all built from app/studio-app. Builds from before the CRM app existed are DUNCIT. */
 export type AppBuildApp =
+  /** Brand Studio, the public app for partner brand managers (app/studio-app, studio brand). */
+  | 'BRAND'
+  /** Club Admin Studio, the public app for club admins (app/studio-app, studio club). */
+  | 'CLUB'
   /** The internal Duncit CRM app (app/crm-app). */
   | 'CRM'
   /** The member app (app/mobile-app). */
   | 'DUNCIT'
-  /** Venue Studio by Duncit, the public app for venue owners (app/venue-app). */
+  /** Gig Jobs, the public app for gig workers and the people who post gigs (app/studio-app, studio gig). */
+  | 'GIG'
+  /** Host Studio, the public app for hosts (app/studio-app, studio host). */
+  | 'HOST'
+  /** Venue Studio by Duncit, the public app for venue owners (app/studio-app, studio venue). */
   | 'VENUE';
+
+/** One app's own build channels: production and staging, both platforms. */
+export type AppBuildAppChannels = {
+  __typename?: 'AppBuildAppChannels';
+  app: AppBuildApp;
+  /** Where its production builds and store releases are announced. Null sends them to the member app's builds channel of the platform. */
+  channel?: Maybe<Scalars['String']['output']>;
+  /** Where its staging builds are announced. Null sends them to its production channel. */
+  staging_channel?: Maybe<Scalars['String']['output']>;
+};
+
+/** One app's own build channels. A side left out stays as it is; an empty one clears it. */
+export type AppBuildAppChannelsInput = {
+  /** Any app but DUNCIT, which announces per platform (android_channel, ios_channel). */
+  app: AppBuildApp;
+  /** Slack channel ID its production builds and store releases announce to. Empty falls back to the member app's builds channel. */
+  channel?: InputMaybe<Scalars['String']['input']>;
+  /** Slack channel ID its staging builds announce to. Empty falls back to its production channel. */
+  staging_channel?: InputMaybe<Scalars['String']['input']>;
+};
 
 /**
  * One push of a build's IPA to TestFlight or App Review. A build keeps every one,
@@ -2755,6 +2783,8 @@ export type AppBuildSettings = {
   android_channel?: Maybe<Scalars['String']['output']>;
   /** Where staging Android builds are announced. Null sends them to the production channel. */
   android_staging_channel?: Maybe<Scalars['String']['output']>;
+  /** Where each app with channels of its own (every app but the member app) is announced, in the registry's order. Duncit CRM's and Venue Studio's entries are crm_channel and venue_channel. */
+  app_channels: Array<AppBuildAppChannels>;
   /** The bundle ID iOS signing files are made for. Empty when not configured. */
   app_store_bundle_id: Scalars['String']['output'];
   /**
@@ -2785,9 +2815,15 @@ export type AppBuildSettings = {
    * it, and the reason is what they say when pressed.
    */
   play_store_configured: Scalars['Boolean']['output'];
-  /** Where production Venue Studio builds are announced. Null sends them to the member app's builds channel. */
+  /**
+   * Where production Venue Studio builds are announced. Null sends them to the member app's builds channel.
+   * @deprecated Read the VENUE entry of app_channels.
+   */
   venue_channel?: Maybe<Scalars['String']['output']>;
-  /** Where staging Venue Studio builds are announced. Null sends them to the Venue Studio production channel. */
+  /**
+   * Where staging Venue Studio builds are announced. Null sends them to the Venue Studio production channel.
+   * @deprecated Read the VENUE entry of app_channels.
+   */
   venue_staging_channel?: Maybe<Scalars['String']['output']>;
 };
 
@@ -28699,7 +28735,7 @@ export type Mutation = {
   /** Authorise one build-artifact upload through the server. Tech/Super admin only. */
   appBuildUploadAuth: AppBuildUploadAuth;
   /**
-   * Everything an app's own iOS workflow (crm-ios-build, venue-ios-build) signs
+   * Everything an app's own iOS workflow (crm-ios-build, studio-ios-build) signs
    * and uploads with, for that app's bundle ID on the APP_STORE_CONNECT env
    * entry. These apps sign with the member app's current Apple Distribution
    * certificate; the first call after that certificate changes registers the
@@ -29846,8 +29882,8 @@ export type Mutation = {
    * Make a new iOS signing identity at Apple with the App Store Connect key:
    * registers the bundle ID and its capabilities if missing, then creates an
    * Apple Distribution certificate and an App Store profile. The previous
-   * identity is kept and not revoked. For Duncit CRM and Venue Studio it makes a
-   * profile for that app's bundle ID on the current certificate. app left out,
+   * identity is kept and not revoked. For Duncit CRM and the studio apps it makes
+   * a profile for that app's bundle ID on the current certificate. app left out,
    * the member app. Tech/Super admin only.
    */
   generateIosSigning: IosSigning;
@@ -30315,6 +30351,14 @@ export type Mutation = {
   publishPublicPage: PublicPageLink;
   /** Publishes an approved video. PUBLISHED only once the destination confirmed it. */
   publishSimulatorVideo: SimulatorPublication;
+  /**
+   * Send one app's saved store listing to its store now, without a release.
+   * Google Play takes the whole listing; the App Store takes what can still be
+   * edited there (see StoreListingPublishResult). Refused while a production
+   * release of the app is running, and when the listing misses what the store
+   * needs. Tech/Super admin only.
+   */
+  publishStoreListing: StoreListingPublishResult;
   /** Puts the saved version on the websites, at its start. Warnings about other campaigns must be accepted. */
   publishWebsiteCampaign: WebsiteCampaign;
   /** Puts the saved version on the websites for its dates. */
@@ -32134,7 +32178,7 @@ export type Mutation = {
   updateAnalyticsAlert: AnalyticsAlert;
   updateAnalyticsMailSettings: AnalyticsMailSettings;
   updateAnalyticsMailSubscription: AnalyticsMailSubscription;
-  /** Choose the Slack channels builds of both applications are announced on. A field left out stays as it is. Needs a default Slack entry in Environment Variables. Tech/Super admin only. */
+  /** Choose the Slack channels builds of every application are announced on. A field left out stays as it is. Needs a default Slack entry in Environment Variables. Tech/Super admin only. */
   updateAppBuildSettings: AppBuildSettings;
   updateAppPopup: AppPopup;
   updateAppSettings: AppSettings;
@@ -37076,6 +37120,12 @@ export type MutationPublishPublicPageArgs = {
 
 export type MutationPublishSimulatorVideoArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationPublishStoreListingArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
 };
 
 
@@ -53527,7 +53577,7 @@ export type Query = {
    */
   mobileAppConfig: Array<MobileConfigItem>;
   /**
-   * Both mobile applications. For each platform: its identifier, distribution, whether the store is set up and what the
+   * Every mobile application. For each platform: its identifier, distribution, whether the store is set up and what the
    * last connection test answered, the latest build and release, open rejections and signing. Tech/Super admin only.
    */
   mobileApps: Array<MobileApp>;
@@ -54970,6 +55020,8 @@ export type Query = {
   stressRunsTable: StressRunTablePage;
   stressSettings: StressSettings;
   stressTriggerConfig: StressTriggerConfig;
+  /** The five studio apps in the registry's order, each with its store pages once it is live there. Public: no sign-in needed. */
+  studioApps: Array<StudioApp>;
   /**
    * One studio's option flags in Studio menu order: each shows or hides that
    * option in the Partner app, mobile web and the mobile app. Read from the
@@ -73140,6 +73192,16 @@ export type StoreListingInput = {
   whats_new?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** What publishStoreListing sent. */
+export type StoreListingPublishResult = {
+  __typename?: 'StoreListingPublishResult';
+  /** Google Play: the whole listing. App Store: name, subtitle, privacy policy and category; false when the app has no draft on App Store Connect, so they go with its next version. */
+  app_details_sent: Scalars['Boolean']['output'];
+  platform: AppBuildPlatform;
+  /** Google Play: the whole listing. App Store: description, keywords, URLs, screenshots and review contact; false when no App Store version is open, so they go with the next release. */
+  version_details_sent: Scalars['Boolean']['output'];
+};
+
 /** A header or footer link: a same-site path or an https URL. */
 export type StoreNavLink = {
   __typename?: 'StoreNavLink';
@@ -74892,6 +74954,22 @@ export type StressVerdictItem = {
   detail: Scalars['String']['output'];
   level: StressLevel;
   title: Scalars['String']['output'];
+};
+
+/** One of the five public studio apps built from app/studio-app, as the apps and websites offer it. */
+export type StudioApp = {
+  __typename?: 'StudioApp';
+  app: AppBuildApp;
+  /** Its App Store page. Null until a version is live on the App Store. */
+  app_store_url?: Maybe<Scalars['String']['output']>;
+  /** The studio screen it opens on: VENUE, HOST, CLUB or ECOMM. Null for Gig Jobs, which opens on none. */
+  mode?: Maybe<Scalars['String']['output']>;
+  /** Its name on the stores. */
+  name: Scalars['String']['output'];
+  /** Its Google Play page. Null until its package is set and a version is live on Google Play production. */
+  play_store_url?: Maybe<Scalars['String']['output']>;
+  /** The studio it is built as: venue, host, club, brand or gig. */
+  studio: Scalars['String']['output'];
 };
 
 /** A partner studio whose Studio options each have a feature flag (Brand Studio is ECOMM). */
@@ -77906,6 +77984,8 @@ export type UpdateAppBuildSettingsInput = {
   android_channel?: InputMaybe<Scalars['String']['input']>;
   /** Slack channel ID staging Android builds announce to. Empty sends them to the production channel. */
   android_staging_channel?: InputMaybe<Scalars['String']['input']>;
+  /** One app's own channels (any app but DUNCIT). Saved after the fields above, so it wins over crm_channel or venue_channel naming the same app. */
+  app_channel?: InputMaybe<AppBuildAppChannelsInput>;
   /** Slack channel ID production Duncit CRM builds announce to. Empty falls back to the Android builds channel. */
   crm_channel?: InputMaybe<Scalars['String']['input']>;
   /** Slack channel ID staging Duncit CRM builds announce to. Empty falls back to the CRM production channel. */
@@ -77914,9 +77994,15 @@ export type UpdateAppBuildSettingsInput = {
   ios_channel?: InputMaybe<Scalars['String']['input']>;
   /** Slack channel ID staging iOS builds announce to. Empty sends them to the production channel. */
   ios_staging_channel?: InputMaybe<Scalars['String']['input']>;
-  /** Slack channel ID production Venue Studio builds announce to. Empty falls back to the member app's builds channel. */
+  /**
+   * Slack channel ID production Venue Studio builds announce to. Empty falls back to the member app's builds channel.
+   * @deprecated Send app_channel with app VENUE.
+   */
   venue_channel?: InputMaybe<Scalars['String']['input']>;
-  /** Slack channel ID staging Venue Studio builds announce to. Empty falls back to the Venue Studio production channel. */
+  /**
+   * Slack channel ID staging Venue Studio builds announce to. Empty falls back to the Venue Studio production channel.
+   * @deprecated Send app_channel with app VENUE.
+   */
   venue_staging_channel?: InputMaybe<Scalars['String']['input']>;
 };
 

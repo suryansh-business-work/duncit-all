@@ -8,6 +8,7 @@ import { mobileAppState } from '../../mobileApp.state';
 import { applyMobileOwnership, mobileOwnershipReport } from '../../ownership';
 import { latestReleasePreflight, releasePreflight } from '../../preflight';
 import { changePlayRollout, mobileReleaseHistory } from '../../releaseHistory';
+import { studioApps } from '../../studioApps';
 import { addTestFlightBuildToGroup, disableTestFlightPublicLink, testFlight } from '../../testflight';
 
 jest.mock('../../mobileApp.audit', () => ({ mobileAppAuditTable: jest.fn() }));
@@ -19,6 +20,7 @@ jest.mock('../../ownership', () => ({ applyMobileOwnership: jest.fn(), mobileOwn
 jest.mock('../../preflight', () => ({ latestReleasePreflight: jest.fn(), releasePreflight: jest.fn() }));
 jest.mock('../../releaseHistory', () => ({ changePlayRollout: jest.fn(), mobileReleaseHistory: jest.fn() }));
 jest.mock('../../testflight', () => ({ addTestFlightBuildToGroup: jest.fn(), disableTestFlightPublicLink: jest.fn(), testFlight: jest.fn() }));
+jest.mock('../../studioApps', () => ({ studioApps: jest.fn(async () => [{ app: 'HOST' }]) }));
 
 const ctx = (roles: string[], email: string | null = 'ops@duncit.com') => ({ user: { id: 'u1', email, roles } }) as unknown as GraphQLContext;
 const tech = ctx(['TECH_MANAGER']);
@@ -32,7 +34,11 @@ const ARGS = {
 };
 
 describe('who may manage the mobile applications', () => {
-  const operations = [...Object.entries(Q), ...Object.entries(M)] as [string, (p: unknown, a: typeof ARGS, c: GraphQLContext) => unknown][];
+  // studioApps is the one public read: the studio apps' store pages, for anyone.
+  const operations = [...Object.entries(Q), ...Object.entries(M)].filter(([name]) => name !== 'studioApps') as [
+    string,
+    (p: unknown, a: typeof ARGS, c: GraphQLContext) => unknown,
+  ][];
 
   it.each(operations)('%s refuses anyone but the Tech and Super admins', async (_name, resolve) => {
     for (const outsider of [ctx(['CRM_MANAGER']), ctx(['USER']), { user: null } as unknown as GraphQLContext]) {
@@ -94,5 +100,13 @@ describe('what each operation passes on', () => {
     expect(addTestFlightBuildToGroup).toHaveBeenCalledWith('CRM', 'b1', 'g1', 'ops@duncit.com');
     expect(disableTestFlightPublicLink).toHaveBeenCalledWith('CRM', 'g1', 'ops@duncit.com');
     expect(applyMobileOwnership).toHaveBeenCalledWith('ops@duncit.com');
+  });
+});
+
+describe('the studio apps’ store pages', () => {
+  it('answers without asking who is signed in: it reads no context, so a visitor gets the same list as staff', async () => {
+    expect(Q.studioApps.length).toBe(0);
+    await expect(Q.studioApps()).resolves.toEqual([{ app: 'HOST' }]);
+    expect(studioApps).toHaveBeenCalledTimes(1);
   });
 });

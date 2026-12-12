@@ -727,6 +727,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // Venue Studio by Duncit became the third mobile application.
   "techMobile.subtitle": [
     "Two independent applications. Each has its own builds, credentials, testing, releases and distribution.",
+    // Venue Studio joined as the third; Host, Club Admin, Brand Studio and Gig Jobs followed.
+    "Three independent applications. Each has its own builds, credentials, testing, releases and distribution.",
   ],
   // The payout reads as two cards, Sure payout and Max payout (the new Create Pod design).
   "availability.agreement.payoutMin": ["Least"],

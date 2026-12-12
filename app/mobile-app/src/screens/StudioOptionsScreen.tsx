@@ -16,6 +16,7 @@ import { StudioEmailGateNotice } from '@/components/studio-options/StudioEmailGa
 import { StudioOptionsList } from '@/components/studio-options/StudioOptionsList';
 import { StudioRoleSwitcher } from '@/components/studio-options/StudioRoleSwitcher';
 import { StudioSearchField } from '@/components/studio-options/StudioSearchField';
+import { StudioAppCard } from '@/components/StudioAppCard';
 import { useFeatureFlag, usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useMe } from '@/hooks/useMe';
 import { useMyVenues } from '@/hooks/useMyVenues';
@@ -129,6 +130,7 @@ function StudioOptionsScreen({
               }
             />
           )}
+          <StudioAppCard target={{ mode }} />
         </YStack>
       </RefreshScrollView>
       {emailGate.dialog}

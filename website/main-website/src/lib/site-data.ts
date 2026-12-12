@@ -191,6 +191,45 @@ export async function fetchSolutions(): Promise<SolutionItem[]> {
   ];
 }
 
+/** One studio app (Venue Studio, Host Studio, …) as the site offers it. A store page stays null until a version is live there. */
+export interface SiteStudioApp {
+  studio: string;
+  name: string;
+  play_store_url: string | null;
+  app_store_url: string | null;
+}
+
+/** A store page is always https; anything else is not put behind a link. */
+const storePage = (url: string | null): string | null => (url?.startsWith('https://') ? url : null);
+
+/**
+ * The studio apps and their live store pages, from the server's public list.
+ * A read that fails leaves the section out of this build rather than the build
+ * failing, and says so in the build log; an empty list from a reachable API is
+ * respected the same way, without the warning.
+ */
+export async function fetchStudioApps(): Promise<SiteStudioApp[]> {
+  const data = await gqlFetch<{ studioApps: SiteStudioApp[] | null }>(`
+    query WebsiteStudioApps {
+      studioApps {
+        studio
+        name
+        play_store_url
+        app_store_url
+      }
+    }
+  `);
+  if (!data?.studioApps) {
+    console.warn('[duncit.com] the studio apps could not be read; this build leaves their section out');
+    return [];
+  }
+  return data.studioApps.map((app) => ({
+    ...app,
+    play_store_url: storePage(app.play_store_url),
+    app_store_url: storePage(app.app_store_url),
+  }));
+}
+
 /** The Grievance Officer the Legal portal publishes. Blank until they fill it in. */
 export interface SiteGrievanceOfficer {
   name: string;

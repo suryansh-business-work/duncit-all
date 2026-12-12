@@ -94,6 +94,9 @@ jest.mock('@/components/gigs/GigContactReveal', () => ({
 jest.mock('@/components/gigs/GigInterestsList', () => ({
   GigInterestsList: (p: Record<string, unknown>) => mockStub('interests')(p),
 }));
+jest.mock('@/components/StudioAppCard', () => ({
+  StudioAppCard: (p: Record<string, unknown>) => mockStub('studio-app')(p),
+}));
 
 const contextMock = jest.mocked(useGigContext);
 const jobMock = jest.mocked(useGigJob);
@@ -186,6 +189,12 @@ describe('GigJobsScreen', () => {
     mount({ poster_roles: [], is_freelancer: false });
     expect(screen.getByText('gigJobs.board.joinAsFreelancer')).toBeOnTheScreen();
     expect(screen.getByTestId('gig-freelancer-hint')).toBeOnTheScreen();
+  });
+
+  it('ends with the card for the Gig Jobs app', () => {
+    mount(null);
+    expect(screen.getByTestId('stub-studio-app')).toBeOnTheScreen();
+    expect(mockSeen['studio-app']).toEqual({ target: { studio: 'gig' } });
   });
 });
 

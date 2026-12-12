@@ -14,9 +14,13 @@ export type AppBuildArtifactKind = 'APK' | 'AAB' | 'IPA';
 /** Which stack the built app talks to — NOT where this row is recorded. */
 export type AppBuildEnv = 'PRODUCTION' | 'STAGING';
 
-/** Which app a build is of: the member app, the internal Duncit CRM app or the public Venue Studio app. */
-export type AppBuildApp = 'DUNCIT' | 'CRM' | 'VENUE';
-export const APP_BUILD_APPS: readonly AppBuildApp[] = ['DUNCIT', 'CRM', 'VENUE'];
+/**
+ * Which app a build is of: the member app, the internal Duncit CRM app, or one
+ * of the five public studio apps built from app/studio-app (Venue Studio, Host
+ * Studio, Club Admin Studio, Brand Studio, Gig Jobs).
+ */
+export type AppBuildApp = 'DUNCIT' | 'CRM' | 'VENUE' | 'HOST' | 'CLUB' | 'BRAND' | 'GIG';
+export const APP_BUILD_APPS: readonly AppBuildApp[] = ['DUNCIT', 'CRM', 'VENUE', 'HOST', 'CLUB', 'BRAND', 'GIG'];
 
 /** What started the build. */
 export type AppBuildTrigger = 'PUSH' | 'PORTAL';

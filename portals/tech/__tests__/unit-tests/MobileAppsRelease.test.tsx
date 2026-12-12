@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { renderWithProviders } from '../testkit';
 import { mutation, ops, resetOps } from '../mocks/ops';
 import { appBuild } from '../mocks/app-builds.mock';
-import { crmApp, historyEntry, memberApp, preflight, testFlightPage, venueApp } from '../mocks/mobile-apps.mock';
+import { crmApp, historyEntry, memberApp, preflight, studioApp, testFlightPage, venueApp } from '../mocks/mobile-apps.mock';
 import { releasePage, releaseRow } from '../mocks/releases.mock';
 
 vi.mock('@apollo/client/react', async (io) => (await import('../mocks/ops')).apolloOpsFactory(io));
@@ -173,7 +173,7 @@ describe('Google Play testing', () => {
   });
 
   it('picks Venue Studio’s builds from its own table, in the public application’s words', async () => {
-    ops.q.VenueAppBuildsTable = {
+    ops.q.StudioAppBuildsTable = {
       data: { appBuildsTable: { rows: [appBuild({ id: 'v1', version: '1.0.0', build_no: 'DUN-BLD-31', artifacts: [{ kind: 'AAB', name: 'v.aab', url: 'https://x/v.aab', file_id: 'f', size_mb: 1, error: '' }] })] } },
     };
     ops.q.StoreReleases = { data: { storeReleases: page() } };
@@ -181,6 +181,20 @@ describe('Google Play testing', () => {
     expect(await screen.findByTestId('push-play_internal')).toHaveTextContent('Push to internal testing');
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Build' }));
     expect(await screen.findByRole('option', { name: 'v1.0.0 · DUN-BLD-31' })).toBeInTheDocument();
+    expect(ops.queryVars.StudioAppBuildsTable).toMatchObject({ platform: 'ANDROID', app_env: 'PRODUCTION', app: 'VENUE' });
+  });
+
+  it('picks Host Studio’s builds from the studio table, naming Host Studio', async () => {
+    ops.q.StudioAppBuildsTable = {
+      data: { appBuildsTable: { rows: [appBuild({ id: 'h1', version: '1.0.0', build_no: 'DUN-BLD-41', artifacts: [{ kind: 'AAB', name: 'h.aab', url: 'https://x/h.aab', file_id: 'f', size_mb: 1, error: '' }] })] } },
+    };
+    ops.q.StoreReleases = { data: { storeReleases: page() } };
+    renderWithProviders(<PlayTesting app={studioApp('HOST', 'host-studio', 'Host Studio by Duncit')} />);
+    expect(await screen.findByTestId('push-play_internal')).toHaveTextContent('Push to internal testing');
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Build' }));
+    expect(await screen.findByRole('option', { name: 'v1.0.0 · DUN-BLD-41' })).toBeInTheDocument();
+    expect(ops.queryVars.StudioAppBuildsTable).toMatchObject({ app: 'HOST' });
+    expect(ops.queryVars.AppBuildsTable).toBeUndefined();
   });
 
   it('offers closed testing only when the store has that track, in the private application’s words', async () => {

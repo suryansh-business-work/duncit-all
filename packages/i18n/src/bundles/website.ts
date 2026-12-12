@@ -154,6 +154,23 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         perkOps: 'Clean operations',
         perkTrust: "Duncit's trust layer",
       },
+      /** The studio apps band under the partner paths: one card per partner app and the stores it is live on. */
+      studioApps: {
+        kicker: 'Studio apps',
+        title: 'Run your side of Duncit from your phone.',
+        lead: 'One app for each kind of partner. Get the one that fits what you run.',
+        comingSoon: 'Coming soon',
+        getApp: 'Get {name} on',
+        googlePlay: 'Google Play',
+        appStore: 'App Store',
+        audiences: {
+          venue: 'For venue owners: slot requests, bookings and payouts.',
+          host: 'For hosts: create pods, check people in and track earnings.',
+          club: 'For club admins: run your club, its hosts and its events.',
+          brand: 'For brand owners: products, orders and shipping.',
+          gig: 'For gig work: post a gig or find one at an event near you.',
+        },
+      },
       footer: {
         duncitGroup: 'Duncit',
         newsletterHeading: 'Partner updates',
@@ -736,6 +753,23 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
           clubAdmin: { title: 'For club admins', text: 'Admins who run a club and its hosts in a city.' },
           creator: { title: 'For creators', text: 'Creators who bring their audience together in person.' },
           community: { title: 'For communities', text: 'Groups and communities that meet offline.' },
+        },
+      },
+      /** duncit.com/solutions — the studio apps, one card each, with the stores each one is live on. */
+      studioApps: {
+        kicker: 'Studio apps',
+        title: 'Run it from your phone',
+        text: 'Every partner gets an app of their own. Download the one that fits what you run.',
+        comingSoon: 'Coming soon',
+        getApp: 'Get {name} on',
+        googlePlay: 'Google Play',
+        appStore: 'App Store',
+        audiences: {
+          venue: 'For venue owners: slot requests, bookings and payouts.',
+          host: 'For hosts: create pods, check people in and track earnings.',
+          club: 'For club admins: run your club, its hosts and its events.',
+          brand: 'For brand owners: products, orders and shipping.',
+          gig: 'For gig work: post a gig or find one at an event near you.',
         },
       },
       layout: {

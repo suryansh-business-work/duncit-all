@@ -56,7 +56,7 @@ export const MCP_CATEGORIES = [
   },
   { key: 'targets', label: 'Targets', description: 'The Growth Calculator (preview, save, edit, duplicate and delete growth and revenue target calculations) and monthly employee targets: assign goals, track and review submissions, and the month-end reminder settings, plus the dashboard summary (the current month targets by status, the review queue and the newest growth plan).' },
   { key: 'logs', label: 'Logs & monitoring', description: 'Telemetry, status reports and the GraphQL monitor.' },
-  { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the three mobile applications (Duncit, Duncit CRM and Venue Studio): builds, testing, releases, store listings, signing and private distribution.' },
+  { key: 'tech', label: 'Tech & infrastructure', description: 'Server info, packages, backups, DNS, SSL, ports, Cloudflare, rate limits and the seven mobile applications (Duncit, Duncit CRM and the five studio apps: Venue Studio, Host Studio, Club Admin Studio, Brand Studio and Gig Jobs): builds, testing, releases, store listings, signing and private distribution.' },
   {
     key: 'openwa',
     label: 'OpenWA (WhatsApp gateway)',

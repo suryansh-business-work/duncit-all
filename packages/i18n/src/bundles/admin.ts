@@ -1417,6 +1417,31 @@ changeRequests: {
       aiFillFailed: 'Could not fill localities with AI.',
     },
 
+    // Admin > Studio apps — the five partner apps and the stores each one is live on (read-only).
+    studioApps: {
+      title: 'Studio apps',
+      subtitle: "Duncit's partner apps and the stores each one is live on. A store shows as live only once a version is out there.",
+      manageBuilds: 'Manage builds in Tech',
+      manageBuildsHint: 'Builds, releases and store listings live in Tech › Mobile Applications.',
+      loading: 'Loading studio apps…',
+      empty: 'No studio apps yet.',
+      search: 'Search apps',
+      name: 'App',
+      studio: 'Studio',
+      googlePlay: 'Google Play',
+      appStore: 'App Store',
+      live: 'Live',
+      notLive: 'Not live yet',
+      openOn: 'Open {name} on {store}',
+      studios: {
+        venue: 'Venues',
+        host: 'Hosts',
+        club: 'Club admins',
+        brand: 'Brands',
+        gig: 'Gig jobs',
+      },
+    },
+
     // Admin > Catalog > Subscribe for location — the waitlists of cities that are not launched yet.
     locationSubscriptions: {
       title: 'Subscribe for location',

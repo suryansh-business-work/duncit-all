@@ -24,6 +24,7 @@ describe('urlConfigs', () => {
       graphqlUrl: 'https://server.duncit.com/graphql',
       mwebUrl: 'https://mweb.duncit.com',
       uploadsUrl: 'https://uploads.duncit.com',
+      techUrl: 'https://tech.duncit.com',
     });
   });
 
@@ -35,6 +36,7 @@ describe('urlConfigs', () => {
       graphqlUrl: 'http://localhost:2001/graphql',
       mwebUrl: 'http://localhost:2003',
       uploadsUrl: 'http://localhost:2050',
+      techUrl: 'http://localhost:2009',
     });
   });
 
@@ -45,6 +47,15 @@ describe('urlConfigs', () => {
     // Neither link may fall back to production.
     expect(urlConfigs.mwebUrl).toBe('https://staging.mweb.duncit.com');
     expect(urlConfigs.uploadsUrl).toBe('https://staging.uploads.duncit.com');
+    expect(urlConfigs.techUrl).toBe('https://staging.tech.duncit.com');
+  });
+
+  it('uses the Tech address the Tech portal answered with', async () => {
+    const { urlConfigs, setProductDomains } = await load({ dev: false });
+
+    setProductDomains({ tech_url: 'https://tech.duncit.in/' });
+
+    expect(urlConfigs.techUrl).toBe('https://tech.duncit.in');
   });
 
   it('uses the mWeb address the Tech portal answered with, read when the link is built', async () => {

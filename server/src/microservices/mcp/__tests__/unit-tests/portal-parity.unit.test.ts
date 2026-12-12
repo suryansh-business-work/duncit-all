@@ -429,7 +429,7 @@ describe('a console-shared operation', () => {
 const UNREAD_FRONTENDS: Readonly<Record<string, string>> = {
   'portals/developers': 'manages a person’s own API keys; apiKeyTypeDefs is kept out of MCP whole',
   'portals/engagement': 'has no screens yet, so it sends no GraphQL operation',
-  'app/venue-app': 'Venue Studio mounts the member app’s screens and documents (its @/ alias is app/mobile-app/src), read under the member apps',
+  'app/studio-app': 'the five studio apps mount the member app’s screens and documents (its @/ alias is app/mobile-app/src), read under the member apps',
 };
 
 const operationsOf = (source: string): string[] => [
@@ -466,8 +466,8 @@ describe('every front end in the repository', () => {
     expect(operations.filter((operation) => !skipped.has(operation))).toEqual([]);
   });
 
-  it('the Engagement portal and Venue Studio send no GraphQL document of their own', () => {
+  it('the Engagement portal and the studio apps send no GraphQL document of their own', () => {
     expect(operationsOf('portals/engagement/src')).toEqual([]);
-    expect(operationsOf('app/venue-app/src')).toEqual([]);
+    expect(operationsOf('app/studio-app/src')).toEqual([]);
   });
 });

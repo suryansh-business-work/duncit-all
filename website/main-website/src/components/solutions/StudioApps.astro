@@ -1,0 +1,80 @@
+---
+// The studio apps on /solutions: one card per partner app, a link for each
+// store it is live on, and Coming soon while it is live on neither. Nothing at
+// all when the build could not read the list (fetchStudioApps warns in the log).
+import Block from '../page/Block.astro';
+import type { SiteStudioApp } from '../../lib/site-data';
+import { getTranslator } from '../../lib/i18n';
+
+interface Props {
+  apps: SiteStudioApp[];
+}
+
+const { apps } = Astro.props;
+const { t } = await getTranslator();
+
+/** Who each studio is for, by the server's `studio` id. A studio this build does not know shows no line. */
+const AUDIENCE_KEYS: Record<string, string> = {
+  venue: 'website.main.studioApps.audiences.venue',
+  host: 'website.main.studioApps.audiences.host',
+  club: 'website.main.studioApps.audiences.club',
+  brand: 'website.main.studioApps.audiences.brand',
+  gig: 'website.main.studioApps.audiences.gig',
+};
+
+const cards = apps.map((app) => ({
+  ...app,
+  audience: AUDIENCE_KEYS[app.studio] ? t(AUDIENCE_KEYS[app.studio]) : '',
+  getApp: t('website.main.studioApps.getApp', { vars: { name: app.name } }),
+  stores: [
+    { url: app.play_store_url, icon: 'fa-google-play', label: t('website.main.studioApps.googlePlay') },
+    { url: app.app_store_url, icon: 'fa-apple', label: t('website.main.studioApps.appStore') },
+  ].filter((store) => store.url),
+}));
+---
+
+{
+  cards.length > 0 && (
+    <Block
+      id="studio-apps"
+      kicker={t('website.main.studioApps.kicker')}
+      title={t('website.main.studioApps.title')}
+      text={t('website.main.studioApps.text')}
+    >
+      <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {cards.map((card) => (
+          <li data-reveal class="flex h-full list-none flex-col gap-4 rounded-card border border-line bg-surface p-6 shadow-soft">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lilac text-lg text-secondary" aria-hidden="true">
+              <i class="fa-solid fa-mobile-screen" />
+            </span>
+            <div>
+              <h3 class="font-head text-xl font-extrabold tracking-tight text-ink">{card.name}</h3>
+              {card.audience && <p class="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{card.audience}</p>}
+            </div>
+            <div class="mt-auto flex flex-wrap gap-2 pt-2">
+              {card.stores.length > 0 ? (
+                card.stores.map((store) => (
+                  <a
+                    href={store.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 py-2 font-head text-sm font-extrabold text-cream transition duration-300 ease-soft hover:bg-primary-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary"
+                  >
+                    <i class={`fa-brands ${store.icon}`} aria-hidden="true" />
+                    <span class="sr-only">{`${card.getApp} `}</span>
+                    {store.label}
+                  </a>
+                ))
+              ) : (
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-3 py-1 font-head text-xs font-extrabold tracking-[0.08em] text-on-accent uppercase">
+                  <i class="fa-solid fa-hourglass-half" aria-hidden="true" />
+                  {t('website.main.studioApps.comingSoon')}
+                </span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Block>
+  )
+}

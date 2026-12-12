@@ -35,6 +35,7 @@ import { brandSocialLinksDemos } from './utils/brand-social-links';
 import { hrPayDemos } from './utils/hr-pay';
 import { aiLimitsDemos } from './utils/ai-limits';
 import { studioMenuDemos } from './utils/studio-menu';
+import { studioAppsDemos } from './utils/studio-apps';
 import { crmLeadFunnelDemos } from './utils/crm-lead-funnel';
 import { crmLeadsDashboardDemos } from './utils/crm-leads-dashboard';
 import { externalSurveyRecordsDemos } from './utils/external-survey-records';
@@ -74,6 +75,7 @@ export default defineDemos('utils', [
   ...hrPayDemos,
   ...aiLimitsDemos,
   ...studioMenuDemos,
+  ...studioAppsDemos,
   ...crmLeadFunnelDemos,
   ...crmLeadsDashboardDemos,
   ...externalSurveyRecordsDemos,

@@ -45,54 +45,30 @@ export interface MobileConfigItem {
 
 const secrets = registry.githubSecrets as unknown as Record<string, { label: string; description: string }>;
 
-/** The environment sections each app reads while it runs, beyond its store credentials. */
-const RUNTIME_SECTIONS: Record<AppBuildApp, readonly EnvCategory[]> = {
+/** The environment sections an app with a project of its own reads while it runs, beyond its store credentials. */
+const OWN_RUNTIME_SECTIONS: Partial<Record<AppBuildApp, readonly EnvCategory[]>> = {
   DUNCIT: ['GOOGLE_OAUTH', 'APPLE_SIGNIN', 'TRUECALLER', 'MSG91', 'GOOGLE_MAPS', 'RAZORPAY'],
   CRM: ['TWILIO', 'EMAIL'],
-  // Venue Studio ships the member app's sign-in and venue screens, minus Truecaller.
-  VENUE: ['GOOGLE_OAUTH', 'APPLE_SIGNIN', 'MSG91', 'GOOGLE_MAPS', 'RAZORPAY'],
 };
+
+/** Every studio app ships the member app's sign-in and studio screens, minus Truecaller. */
+const STUDIO_RUNTIME_SECTIONS: readonly EnvCategory[] = ['GOOGLE_OAUTH', 'APPLE_SIGNIN', 'MSG91', 'GOOGLE_MAPS', 'RAZORPAY'];
+
+const runtimeSectionsOf = (app: AppBuildApp): readonly EnvCategory[] => OWN_RUNTIME_SECTIONS[app] ?? STUDIO_RUNTIME_SECTIONS;
 
 /** The environment sections that hold the stores' own credentials. */
 const STORE_SECTIONS = ['GOOGLE_PLAY', 'APP_STORE_CONNECT'] as const;
 
-/** Each app's own store credential fields, by environment section. */
-const STORE_FIELDS: Record<AppBuildApp, Record<(typeof STORE_SECTIONS)[number], readonly string[]>> = {
-  DUNCIT: {
-    GOOGLE_PLAY: ['GOOGLE_PLAY_SERVICE_ACCOUNT_JSON', 'GOOGLE_PLAY_PACKAGE_NAME'],
-    APP_STORE_CONNECT: [
-      'APP_STORE_CONNECT_ISSUER_ID',
-      'APP_STORE_CONNECT_KEY_ID',
-      'APP_STORE_CONNECT_PRIVATE_KEY',
-      'APP_STORE_CONNECT_BUNDLE_ID',
-    ],
-  },
-  CRM: {
-    GOOGLE_PLAY: [
-      'GOOGLE_PLAY_CRM_SERVICE_ACCOUNT_JSON',
-      'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON',
-      'GOOGLE_PLAY_CRM_PACKAGE_NAME',
-    ],
-    APP_STORE_CONNECT: [
-      'APP_STORE_CONNECT_ISSUER_ID',
-      'APP_STORE_CONNECT_KEY_ID',
-      'APP_STORE_CONNECT_PRIVATE_KEY',
-      'APP_STORE_CONNECT_CRM_BUNDLE_ID',
-    ],
-  },
-  VENUE: {
-    GOOGLE_PLAY: [
-      'GOOGLE_PLAY_VENUE_SERVICE_ACCOUNT_JSON',
-      'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON',
-      'GOOGLE_PLAY_VENUE_PACKAGE_NAME',
-    ],
-    APP_STORE_CONNECT: [
-      'APP_STORE_CONNECT_ISSUER_ID',
-      'APP_STORE_CONNECT_KEY_ID',
-      'APP_STORE_CONNECT_PRIVATE_KEY',
-      'APP_STORE_CONNECT_VENUE_BUNDLE_ID',
-    ],
-  },
+/** The App Store Connect key every app releases with: one per team. */
+const ASC_KEY_FIELDS = ['APP_STORE_CONNECT_ISSUER_ID', 'APP_STORE_CONNECT_KEY_ID', 'APP_STORE_CONNECT_PRIVATE_KEY'];
+
+/** One app's own store credential fields, by environment section, as its registry entry names them. */
+const storeFieldsOf = (app: AppBuildApp): Record<(typeof STORE_SECTIONS)[number], readonly string[]> => {
+  const { playAccountKeys, identifierKey } = MOBILE_APPS[app];
+  return {
+    GOOGLE_PLAY: [...playAccountKeys, identifierKey.ANDROID],
+    APP_STORE_CONNECT: [...ASC_KEY_FIELDS, identifierKey.IOS],
+  };
 };
 
 /** The GitHub secrets an Android build is signed with on the runner. Every app uses the same upload key. */
@@ -116,9 +92,10 @@ const keyedFields = (section: EnvCategory): Array<EnvFieldDef & { envKey: string
   CATEGORY_FIELDS[section].flatMap((field) => (field.envKey ? [{ ...field, envKey: field.envKey }] : []));
 
 async function storeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
+  const own = storeFieldsOf(app);
   const items = STORE_SECTIONS.flatMap((section) =>
     keyedFields(section)
-      .filter((field) => STORE_FIELDS[app][section].includes(field.envKey))
+      .filter((field) => own[section].includes(field.envKey))
       .map((field) => ({ section, field }))
   );
   return Promise.all(
@@ -137,7 +114,7 @@ async function storeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
 
 async function runtimeItems(app: AppBuildApp): Promise<MobileConfigItem[]> {
   return Promise.all(
-    RUNTIME_SECTIONS[app].map(async (section) => ({
+    runtimeSectionsOf(app).map(async (section) => ({
       key: section,
       label: CATEGORY_LABELS[section],
       description: CATEGORY_DESCRIPTIONS[section],

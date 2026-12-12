@@ -189,12 +189,12 @@ export const storeReleaseTypeDefs = gql`
     "One app's releases on one store, live. Reading Apple also opens an issue for any newly rejected or awaiting version. app left out, the member app. Tech/Super admin only."
     storeReleases(
       store: ReleaseStore!
-      "Whose releases: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose releases: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
     ): StoreReleasePage!
     "Who is told about one app's rejections and approvals, and how often an open one is raised again. Tech/Super admin only."
     storeReleaseSettings(
-      "Whose notices: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose notices: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
     ): StoreReleaseSettings!
   }
@@ -203,7 +203,7 @@ export const storeReleaseTypeDefs = gql`
     "Choose who is told about one app's rejections and approvals, and how often an open one is raised again. Tech/Super admin only."
     updateStoreReleaseSettings(
       input: UpdateStoreReleaseSettingsInput!
-      "Whose notices: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose notices: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
     ): StoreReleaseSettings!
     """
@@ -235,7 +235,7 @@ export const storeReleaseTypeDefs = gql`
     """
     submitLatestBuildToStore(
       store: ReleaseStore!
-      "Whose build: DUNCIT, CRM or VENUE. Left out, DUNCIT."
+      "Whose build: any AppBuildApp. Left out, DUNCIT."
       app: AppBuildApp
       "Required: what latestReleasePreflight gave and a person agreed to."
       confirm: ReleaseConfirmationInput

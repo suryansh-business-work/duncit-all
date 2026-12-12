@@ -727,6 +727,11 @@ import { PHONE_INTL_PLUS } from '@duncit/regex';
 `phonePattern` is the field's HTML `pattern`; pass it from `@duncit/regex` (the server's
 own rule) — this package keeps no regex of its own.
 
+Phone and resume are optional unless the button that opens the dialog says otherwise:
+`data-require-phone="true"` and `data-require-resume="true"` make the field required and
+show its asterisk (`[data-required-mark]`) for that opening only. The server refuses the
+same application, so a site that sets neither still cannot skip the rule.
+
 ### Design system CSS (`cms-design`)
 
 Each CMS website has its own design system — tokens and fonts edited in the Website

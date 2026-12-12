@@ -203,6 +203,37 @@ describe('careers-apply mount', () => {
     expect(showModal).toHaveBeenCalled();
   });
 
+  it('asks for the phone and resume only for a job that requires them', () => {
+    const dialog = build();
+    dialog.querySelector('form')?.insertAdjacentHTML('afterbegin', '<span data-required-mark="phone" hidden>*</span><span data-required-mark="resume_url" hidden>*</span>');
+    el('open2').dataset.requirePhone = 'true';
+    el('open2').dataset.requireResume = 'true';
+    mount(dialog);
+    const field = (name: string) => dialog.querySelector(`input[name=${name}]`) as HTMLInputElement;
+    const mark = (name: string) => dialog.querySelector(`[data-required-mark=${name}]`) as HTMLElement;
+
+    el('open2').click();
+    expect([field('phone').required, field('resume_url').required]).toEqual([true, true]);
+    expect([mark('phone').hidden, mark('resume_url').hidden]).toEqual([false, false]);
+
+    // The next job asks for neither, so what the last one set is taken back.
+    el('open').click();
+    expect([field('phone').required, field('resume_url').required]).toEqual([false, false]);
+    expect([mark('phone').hidden, mark('resume_url').hidden]).toEqual([true, true]);
+  });
+
+  it('does not send a required phone left empty', async () => {
+    const dialog = build();
+    const fetchMock = stubFetch({});
+    el('open').dataset.requirePhone = 'true';
+    mount(dialog);
+    el('open').click();
+    (dialog.querySelector('input[name=phone]') as HTMLInputElement).value = '';
+    submit(dialog);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('ignores non-element click targets', () => {
     const dialog = build();
     mount(dialog);

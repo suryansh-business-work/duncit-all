@@ -1200,6 +1200,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       integrations: 'Integrations',
       invoices: 'Invoices',
       ios: 'iOS',
+      careers: 'Careers',
       jobApplications: 'Job Applications',
       leaderboard: 'Leaderboard',
       leads: 'Leads',

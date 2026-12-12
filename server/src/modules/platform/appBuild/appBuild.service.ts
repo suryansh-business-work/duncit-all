@@ -552,6 +552,11 @@ function changelogFields(input: any) {
  * order. A portal build has a row BEFORE it has a run — the dispatch answers
  * with no run id — so `dispatch_id` is the only thing that can claim it on the
  * first report. Everything after that (and every push build) joins on the run.
+ *
+ * One run can build several apps (the studio workflow's matrix builds all five
+ * studio apps under one run id), so a report that names its app joins only
+ * that app's row of the run. A report that names none (an older reporter of a
+ * one-app workflow) joins the run's row as before.
  */
 async function openRowFor(input: any, runId: string): Promise<IAppBuild | null> {
   const dispatchId = optionalStr(input.dispatch_id);
@@ -562,7 +567,8 @@ async function openRowFor(input: any, runId: string): Promise<IAppBuild | null> 
   // A hand-made report has no run id, and every one of those would otherwise
   // look like the same run and overwrite the last.
   if (!runId) return null;
-  return AppBuildModel.findOne({ platform: input.platform, workflow_run_id: runId });
+  const said = optionalStr(input.app);
+  return AppBuildModel.findOne({ platform: input.platform, workflow_run_id: runId, ...(said ? appFilter(appOf(said)) : {}) });
 }
 
 /**

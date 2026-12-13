@@ -16,6 +16,7 @@ import {
   resolveNoRedisFlag,
   type ClientSurface,
 } from '@duncit/user-core';
+import { replaceErrorMessage } from '@duncit/utils';
 import { aiLimitLink } from '../ai-limits/aiLimitLink';
 import { createPortalSecurityRecheckLink } from '../security-verification/recheckLink';
 import { trackingFetch } from './request-progress';
@@ -31,7 +32,7 @@ const FRIENDLY_NETWORK_MESSAGE = 'Unable to connect to server. Please check your
  */
 export const apolloErrorLink = onError(({ error }) => {
   if (error && NETWORK_FAILURE_PATTERN.test(error.message)) {
-    error.message = FRIENDLY_NETWORK_MESSAGE;
+    replaceErrorMessage(error, FRIENDLY_NETWORK_MESSAGE);
   }
 });
 

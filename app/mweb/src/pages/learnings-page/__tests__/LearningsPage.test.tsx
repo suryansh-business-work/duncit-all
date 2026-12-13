@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { gql } from '@apollo/client';
-import { card, feedErrorMock, feedMock, optionsMock, page, renderLearnings, topicsMock } from './testkit';
+import { captionsMock, card, feedErrorMock, feedMock, optionsMock, page, renderLearnings, topicsMock } from './testkit';
 
 const where = () => screen.getByTestId('where').textContent;
 
@@ -54,7 +54,7 @@ describe('the toolbar', () => {
 
   it('keeps the search shut until asked for, and drops it when it is shut again', async () => {
     const asked: Record<string, unknown>[] = [];
-    renderLearnings([feedMock([card()], asked), topicsMock(), optionsMock()]);
+    renderLearnings([feedMock([card()], asked), topicsMock(), optionsMock(), captionsMock()]);
     const open = await screen.findByTestId('learnings-open-search');
     expect(screen.queryByTestId('learnings-search-input')).toBeNull();
     expect(open).toHaveAttribute('aria-expanded', 'false');
@@ -87,7 +87,7 @@ describe('the toolbar', () => {
   });
 
   it('shows no topic row when Support has no topics', async () => {
-    renderLearnings([feedMock([card()]), topicsMock([]), optionsMock()]);
+    renderLearnings([feedMock([card()]), topicsMock([]), optionsMock(), captionsMock()]);
     await screen.findByTestId('learnings-feed');
     expect(screen.queryByTestId('learnings-topic-all')).toBeNull();
   });
@@ -96,7 +96,7 @@ describe('the toolbar', () => {
 describe('the filter sheet', () => {
   it('sets language and what to show, counts them on its button and clears them', async () => {
     const asked: Record<string, unknown>[] = [];
-    renderLearnings([feedMock([card()], asked), topicsMock(), optionsMock()]);
+    renderLearnings([feedMock([card()], asked), topicsMock(), optionsMock(), captionsMock()]);
     fireEvent.click(await screen.findByRole('button', { name: 'Filters' }));
     fireEvent.click(await screen.findByTestId('learnings-lang-hi'));
     await waitFor(() => expect(where()).toBe('/learnings?lang=hi'));
@@ -116,7 +116,7 @@ describe('the filter sheet', () => {
 describe('a filter change', () => {
   it('asks the server once, even when the answer is immediate', async () => {
     const asked: Record<string, unknown>[] = [];
-    renderLearnings([feedMock([card()], asked), topicsMock(), optionsMock()]);
+    renderLearnings([feedMock([card()], asked), topicsMock(), optionsMock(), captionsMock()]);
     const chip = await screen.findByTestId('learnings-topic-joining');
     const before = asked.length;
     // Outside act, as a browser does it: the URL's transition is free to interleave with the answer.
@@ -146,7 +146,7 @@ describe('what the page shows', () => {
   });
 
   it('can be tried again after a failure', async () => {
-    renderLearnings([feedErrorMock(), feedMock([card()]), topicsMock(), optionsMock()]);
+    renderLearnings([feedErrorMock(), feedMock([card()]), topicsMock(), optionsMock(), captionsMock()]);
     const failure = await screen.findByTestId('learnings-error');
     fireEvent.click(within(failure).getByRole('button'));
     expect(await screen.findByTestId('learning-card-t1')).toBeInTheDocument();
@@ -154,7 +154,7 @@ describe('what the page shows', () => {
 
   it('asks the server to lead with the video a shared link names', async () => {
     const asked: Record<string, unknown>[] = [];
-    renderLearnings([feedMock([card(), card({ id: 't2', title: 'Host a pod' })], asked), topicsMock(), optionsMock()], '/learnings?v=t2');
+    renderLearnings([feedMock([card(), card({ id: 't2', title: 'Host a pod' })], asked), topicsMock(), optionsMock(), captionsMock()], '/learnings?v=t2');
     await screen.findByTestId('learning-card-t2');
     expect(asked[0]).toMatchObject({ focus: 't2', page: 1 });
     const cards = screen.getAllByTestId(/^learning-card-/).map((node) => node.dataset.testid);
@@ -200,7 +200,7 @@ describe('the reel', () => {
 
   it('loads more as the end comes near', async () => {
     const asked: Record<string, unknown>[] = [];
-    renderLearnings([feedMock(three(), asked, true), topicsMock(), optionsMock()]);
+    renderLearnings([feedMock(three(), asked, true), topicsMock(), optionsMock(), captionsMock()]);
     await screen.findByTestId('learnings-feed');
     scrollTo(1);
     await waitFor(() => expect(asked.at(-1)).toMatchObject({ page: 2, focus: null }));
@@ -209,7 +209,7 @@ describe('the reel', () => {
   it('keeps the videos it has when the next page cannot be read, and stops asking', async () => {
     const asked: Record<string, unknown>[] = [];
     const first = { ...feedMock(three(), asked, true), maxUsageCount: 1 };
-    renderLearnings([first, feedErrorMock(), topicsMock(), optionsMock()]);
+    renderLearnings([first, feedErrorMock(), topicsMock(), optionsMock(), captionsMock()]);
     await screen.findByTestId('learnings-feed');
     scrollTo(1);
     await waitFor(() => expect(screen.queryByLabelText('Loading more learnings')).toBeNull());

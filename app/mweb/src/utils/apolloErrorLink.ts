@@ -1,4 +1,5 @@
 import { onError } from '@apollo/client/link/error';
+import { replaceErrorMessage } from '@duncit/utils';
 import { fallbackT } from '../i18n/fallback';
 
 const NETWORK_FAILURE_PATTERN = /failed to fetch|network request failed|load failed/i;
@@ -15,10 +16,11 @@ export const apolloErrorLink = onError(({ error }) => {
   // Translated outside React: a link has no component tree around it, so it
   // reads the bundled copy the same way the module-level Zod schemas do.
   if (error.name === ABORT_ERROR_NAME) {
-    error.message = fallbackT('mweb.common.requestTimedOut');
+    // An aborted fetch is a DOMException, whose message cannot be assigned.
+    replaceErrorMessage(error, fallbackT('mweb.common.requestTimedOut'));
     return;
   }
   if (NETWORK_FAILURE_PATTERN.test(error.message)) {
-    error.message = fallbackT('mweb.common.networkUnavailable');
+    replaceErrorMessage(error, fallbackT('mweb.common.networkUnavailable'));
   }
 });

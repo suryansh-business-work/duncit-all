@@ -1,4 +1,5 @@
 import type { MockedResponse } from '@apollo/client/testing';
+import { TUTORIAL_STUDIO_APPS } from '@duncit/tutorial-form';
 import type { TutorialInsights, TutorialSettings } from '@duncit/gql-types';
 import {
   CREATE_TUTORIAL,
@@ -56,6 +57,7 @@ export const makeLearning = (over: Partial<TutorialRow> = {}): TutorialRow => ({
   download_count: 1,
   helpful_count: 6,
   not_helpful_count: 1,
+  apps: [],
   created_at: '2026-11-30T10:00:00.000Z',
   ...over,
 });
@@ -218,5 +220,12 @@ export const insightsMock = (asked: Record<string, unknown>[] = [], report = mak
 export const insightsErrorMock = (): MockedResponse => ({
   request: { query: TUTORIAL_INSIGHTS, variables: () => true },
   error: new Error('down'),
+  ...many,
+});
+
+/** The studio apps' names, for the Learning editor's app pages select. */
+export const studioAppsMock = (): MockedResponse => ({
+  request: { query: TUTORIAL_STUDIO_APPS },
+  result: { data: { studioApps: [{ __typename: 'StudioApp', app: 'VENUE', studio: 'venue', name: 'Duncit Venue' }] } },
   ...many,
 });

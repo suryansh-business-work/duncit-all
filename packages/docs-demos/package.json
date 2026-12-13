@@ -76,6 +76,7 @@
     "@duncit/tabs": "workspace:*",
     "@duncit/theme": "workspace:*",
     "@duncit/tours": "workspace:*",
+    "@duncit/tutorial-form": "workspace:*",
     "@duncit/ui": "workspace:*",
     "@duncit/user-context": "workspace:*",
     "@duncit/user-core": "workspace:*",

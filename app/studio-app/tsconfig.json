@@ -10,6 +10,11 @@
     "paths": {
       // This app's codegen covers the member app's operations as well.
       "@/generated/*": ["./src/generated/*"],
+      // The member sign-in screens' hero is this app's slider (metro and jest agree).
+      "@/components/AuthBackground": ["./src/login/index.ts"],
+      // Member modules a studio app answers with its own (metro.config.js OVERRIDES).
+      "@/components/AppHeader": ["./src/overrides/AppHeader.tsx"],
+      "@/hooks/useTranslation": ["./src/overrides/useTranslation.ts"],
       // The member app's own alias — its files import each other this way.
       "@/*": ["../mobile-app/src/*"],
       // This app's code.

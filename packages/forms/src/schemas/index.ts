@@ -906,3 +906,28 @@ export {
   toSaveCrmLeadStagesInput,
   type CrmLeadStagesValues,
 } from './crm-lead-stages';
+// Admin › Login Pages: a studio app's login slider pictures (server twin: settings/studioLoginSlides.ts).
+export {
+  STUDIO_LOGIN_SLIDES_MAX,
+  fromStudioLoginSlideUrls,
+  makeStudioLoginSlidesSchema,
+  studioLoginSlidesDefaults,
+  toStudioLoginSlideUrls,
+  type StudioLoginSlidesValues,
+} from './studio-login-slides';
+// Website › Apps: an app's page on duncit.com/apps (server twin: content/appPage/appPage.validator.ts).
+export {
+  APP_PAGE_ABOUT_MAX,
+  APP_PAGE_HIGHLIGHTS_MAX,
+  APP_PAGE_HIGHLIGHT_MAX,
+  APP_PAGE_PROMO_MAX_SEC,
+  APP_PAGE_SCREENSHOTS_MAX,
+  APP_PAGE_TAGLINE_MAX,
+  appPageDefaults,
+  appPageMessages,
+  makeAppPageSchema,
+  type AppPageMessages,
+  type AppPageValues,
+} from './app-page';
+// Website › Apps › Subtitles: one caption track's cues (server twin: content/videoCaption/videoCaption.validator.ts).
+export { captionCueMessages, makeCaptionCuesSchema, type CaptionCueMessages, type CaptionCuesValues } from './video-captions';

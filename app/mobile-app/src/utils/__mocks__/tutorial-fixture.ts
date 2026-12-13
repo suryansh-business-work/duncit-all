@@ -35,6 +35,7 @@ export function fakePlayer() {
     playing: false,
     currentTime: 0,
     duration: 0,
+    playbackRate: 1,
     timeUpdateEventInterval: 0,
     play: jest.fn(),
     pause: jest.fn(),

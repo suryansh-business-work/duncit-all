@@ -113,3 +113,23 @@ export function isUnknownFieldError(err: unknown, field: string): boolean {
   const messages = [e.message, ...(e.graphQLErrors ?? []).map((g) => g.message), ...(e.errors ?? []).map((g) => g.message)];
   return messages.some((message) => typeof message === 'string' && message.includes(needle));
 }
+
+/**
+ * Gives a thrown error a friendlier `message` without breaking on errors whose
+ * message cannot be assigned. An aborted `fetch` rejects with a DOMException,
+ * and DOMException's `message` is a getter on its prototype with no setter, so
+ * `error.message = '…'` throws "Cannot set property message … which has only
+ * a getter" — from inside an Apollo error link, which turned a timed-out
+ * request into a page crash. Defining an own property shadows that getter and
+ * keeps the error's name, stack and class. A frozen or sealed error refuses
+ * even that; it then keeps its original message, which is still the real
+ * error, and `false` says so.
+ */
+export function replaceErrorMessage(error: { message: string }, message: string): boolean {
+  try {
+    Object.defineProperty(error, 'message', { value: message, writable: true, configurable: true, enumerable: false });
+    return true;
+  } catch {
+    return false;
+  }
+}

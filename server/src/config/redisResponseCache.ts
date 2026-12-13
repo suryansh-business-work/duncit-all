@@ -64,6 +64,9 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // The five studio apps and their live store pages. No arguments, no ctx: the
   // same list for everybody; the store answers behind it are kept five minutes anyway.
   'studioApps',
+  // A studio app's login pictures. Argument-keyed (app), no auth, no ctx: the
+  // same list for everybody; an Admin > Login Pages save lands within the TTL.
+  'studioLoginSlides',
   'publicFeatureFlags',
   'publicLocales',
   'publicTranslations',
@@ -89,6 +92,9 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // Every website's home-page Reel Slider. Argument-keyed (site), no auth, no
   // ctx; a Website portal edit reaches the sliders within the TTL.
   'publicWebsiteReels',
+  // duncit.com/apps/<slug>: one app's page (tagline, about, promo). Argument-keyed
+  // (app_id), no auth, no ctx; a Website portal save lands within the TTL.
+  'publicAppPage',
   // Every website's home-page Earn with Duncit section and floating pill. Same
   // shape: argument-keyed (site), no auth, no ctx; a portal save lands within the TTL.
   'publicWebsiteEarnSection',

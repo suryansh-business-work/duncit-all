@@ -92,6 +92,19 @@ export const appConfig = {
     // Upload Settings moved to the Uploads console (uploads.duncit.com); this
     // entry opens the page that says so and links there.
     { label: 'Upload Settings', labelKey: 'shell.nav.uploadSettings', to: '/upload-settings/portals', icon: 'upload' },
+    // One sign-in screen per app: the member app's backdrop and each studio's picture slider.
+    {
+      label: 'Login Pages', labelKey: 'shell.nav.loginPages',
+      icon: 'image',
+      children: [
+        { label: 'Duncit App', labelKey: 'shell.nav.loginPagesDuncit', to: '/login-pages/duncit', icon: 'installMobile' },
+        { label: 'Venue Studio', labelKey: 'shell.nav.loginPagesVenue', to: '/login-pages/venue', icon: 'storefront' },
+        { label: 'Host Studio', labelKey: 'shell.nav.loginPagesHost', to: '/login-pages/host', icon: 'celebration' },
+        { label: 'Club Admin Studio', labelKey: 'shell.nav.loginPagesClub', to: '/login-pages/club', icon: 'groups' },
+        { label: 'Brand Studio', labelKey: 'shell.nav.loginPagesBrand', to: '/login-pages/brand', icon: 'product' },
+        { label: 'Gig Jobs', labelKey: 'shell.nav.loginPagesGig', to: '/login-pages/gig', icon: 'work' },
+      ],
+    },
     {
       label: 'System', labelKey: 'shell.nav.system',
       icon: 'settings',
@@ -184,6 +197,42 @@ export const appConfig = {
       to: '/portal-app-settings',
       section: 'System', sectionKey: 'shell.nav.system',
       keywords: ['portal', 'header', 'chat', 'coworker', 'apps', 'drawer', 'console'],
+    },
+    {
+      label: 'Duncit App', labelKey: 'shell.nav.loginPagesDuncit',
+      to: '/login-pages/duncit',
+      section: 'Login Pages', sectionKey: 'shell.nav.loginPages',
+      keywords: ['login', 'sign in', 'slider', 'background'],
+    },
+    {
+      label: 'Venue Studio', labelKey: 'shell.nav.loginPagesVenue',
+      to: '/login-pages/venue',
+      section: 'Login Pages', sectionKey: 'shell.nav.loginPages',
+      keywords: ['login', 'sign in', 'slider', 'background'],
+    },
+    {
+      label: 'Host Studio', labelKey: 'shell.nav.loginPagesHost',
+      to: '/login-pages/host',
+      section: 'Login Pages', sectionKey: 'shell.nav.loginPages',
+      keywords: ['login', 'sign in', 'slider', 'background'],
+    },
+    {
+      label: 'Club Admin Studio', labelKey: 'shell.nav.loginPagesClub',
+      to: '/login-pages/club',
+      section: 'Login Pages', sectionKey: 'shell.nav.loginPages',
+      keywords: ['login', 'sign in', 'slider', 'background'],
+    },
+    {
+      label: 'Brand Studio', labelKey: 'shell.nav.loginPagesBrand',
+      to: '/login-pages/brand',
+      section: 'Login Pages', sectionKey: 'shell.nav.loginPages',
+      keywords: ['login', 'sign in', 'slider', 'background'],
+    },
+    {
+      label: 'Gig Jobs', labelKey: 'shell.nav.loginPagesGig',
+      to: '/login-pages/gig',
+      section: 'Login Pages', sectionKey: 'shell.nav.loginPages',
+      keywords: ['login', 'sign in', 'slider', 'background'],
     },
   ],
 } satisfies AppConfig;

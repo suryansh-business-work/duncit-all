@@ -21,6 +21,8 @@ interface Props {
   wide?: boolean;
   /** Kept out of search engines. */
   noindex?: boolean;
+  /** No photo hero, only room for the top bar: the page draws its own <h1> (an app's store header). */
+  compact?: boolean;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   accent = 'primary',
   wide = false,
   noindex = false,
+  compact = false,
 } = Astro.props;
 
 // The accent word sits on the photo's fixed-dark scrim, so the bright tones
@@ -60,31 +63,37 @@ const last = words[words.length - 1];
   <div class="bg-frame p-2 sm:p-3">
     <TopBar />
 
-    <section class="relative isolate flex min-h-[26rem] items-end overflow-hidden rounded-panel bg-frame px-5 pt-32 pb-14 sm:min-h-[30rem] sm:px-10 sm:pb-16">
-      <div class="absolute inset-0 -z-10" aria-hidden="true">
-        <img src={heroImage} alt="" class="h-full w-full object-cover" />
-        <!-- The heading over this scrim is always white, so the scrim must stay
-             dark in both themes: `frame` never inverts, `ink` does. -->
-        <div class="absolute inset-0 bg-linear-to-r from-frame/85 via-frame/55 to-frame/25"></div>
-        <div class="absolute inset-0 bg-linear-to-t from-frame/80 to-transparent to-60%"></div>
-      </div>
+    {
+      compact ? (
+        <div class="h-20 sm:h-24" aria-hidden="true" />
+      ) : (
+      <section class="relative isolate flex min-h-[26rem] items-end overflow-hidden rounded-panel bg-frame px-5 pt-32 pb-14 sm:min-h-[30rem] sm:px-10 sm:pb-16">
+        <div class="absolute inset-0 -z-10" aria-hidden="true">
+          <img src={heroImage} alt="" class="h-full w-full object-cover" />
+          <!-- The heading over this scrim is always white, so the scrim must stay
+               dark in both themes: `frame` never inverts, `ink` does. -->
+          <div class="absolute inset-0 bg-linear-to-r from-frame/85 via-frame/55 to-frame/25"></div>
+          <div class="absolute inset-0 bg-linear-to-t from-frame/80 to-transparent to-60%"></div>
+        </div>
 
-      <div data-reveal-group class="mx-auto w-full max-w-6xl">
-        {
-          eyebrow && (
-            <span data-reveal class={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-head text-xs font-extrabold tracking-[0.12em] uppercase ${badgeClass}`}>
-              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> {eyebrow}
-            </span>
-          )
-        }
-        <h1 data-reveal data-page-heading class="headline mt-5 max-w-4xl text-[2.75rem] text-white sm:text-6xl lg:text-[5.25rem]">
-          {lead && <Fragment>{lead}{' '}</Fragment>}<span class={accentClass}>{last}</span>
-        </h1>
-        {intro && <p data-reveal class="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{intro}</p>}
-      </div>
-    </section>
+        <div data-reveal-group class="mx-auto w-full max-w-6xl">
+          {
+            eyebrow && (
+              <span data-reveal class={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-head text-xs font-extrabold tracking-[0.12em] uppercase ${badgeClass}`}>
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> {eyebrow}
+              </span>
+            )
+          }
+          <h1 data-reveal data-page-heading class="headline mt-5 max-w-4xl text-[2.75rem] text-white sm:text-6xl lg:text-[5.25rem]">
+            {lead && <Fragment>{lead}{' '}</Fragment>}<span class={accentClass}>{last}</span>
+          </h1>
+          {intro && <p data-reveal class="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{intro}</p>}
+        </div>
+      </section>
+      )
+    }
 
-    <main class="mt-3 rounded-panel bg-cream px-5 py-14 sm:px-10 lg:py-24">
+    <main class:list={['mt-3 rounded-panel bg-cream px-5 sm:px-10', compact ? 'py-8 lg:py-12' : 'py-14 lg:py-24']}>
       <article class:list={['prose-page mx-auto text-[1.05rem] leading-relaxed text-ink-soft', wide ? 'max-w-6xl' : 'max-w-3xl']}>
         <slot />
       </article>

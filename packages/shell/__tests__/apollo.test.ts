@@ -80,6 +80,12 @@ describe('apolloErrorLink', () => {
     expect(net.message).toBe('Some GraphQL error');
     expect(() => cap.onErrorCb?.({ error: null })).not.toThrow();
   });
+
+  it('rewrites a failure whose message is a getter with no setter, instead of throwing inside the link', () => {
+    const net = Object.create({ get message() { return 'Failed to fetch'; } }) as { message: string };
+    expect(() => cap.onErrorCb?.({ error: net })).not.toThrow();
+    expect(net.message).toMatch(/Unable to connect to server/);
+  });
 });
 
 describe('createApolloClient', () => {

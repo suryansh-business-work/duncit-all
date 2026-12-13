@@ -23,6 +23,7 @@ import { fitScaleDemos } from './utils/fit-scale';
 import { gigJobsDemos } from './utils/gig-jobs';
 import { profileMenuDemos } from './utils/profile-menu';
 import { tutorialsDemos } from './utils/tutorials';
+import { videoPlayerDemos } from './utils/video-player';
 import { chatRoomDemos } from './utils/chat-rooms';
 import { venuePriceRulesDemos } from './utils/venue-price-rules';
 import { venueBookingDemos } from './utils/venue-booking';
@@ -64,6 +65,7 @@ export default defineDemos('utils', [
   ...gigJobsDemos,
   ...profileMenuDemos,
   ...tutorialsDemos,
+  ...videoPlayerDemos,
   ...chatRoomDemos,
   ...venuePriceRulesDemos,
   ...venueBookingDemos,

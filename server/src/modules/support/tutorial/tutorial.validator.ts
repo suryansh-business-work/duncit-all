@@ -1,10 +1,11 @@
 import { z } from 'zod';
-import { bool, filled, finite, gte, int, lte, matches, maxLen, num, obj, shape, str, trim, lowercase } from '@utils/zod-fields';
+import { arr, bool, filled, finite, gte, int, lte, matches, maxLen, num, obj, shape, str, trim, lowercase } from '@utils/zod-fields';
 // The server mirrors @duncit/regex URL_SLUG rather than importing it (see username.ts).
 import { CMS_SLUG_PATTERN as URL_SLUG } from '@modules/content/cms/cms.constants';
+import { isAppPageAppId } from '@modules/content/appPage/appPage.apps';
 import { TUTORIAL_LANGUAGES, TUTORIAL_STATUSES } from './tutorial.model';
 
-const isHttpsUrl = (value: string) => {
+export const isHttpsUrl = (value: string) => {
   try {
     return new URL(value).protocol === 'https:';
   } catch {
@@ -12,7 +13,18 @@ const isHttpsUrl = (value: string) => {
   }
 };
 
-const optionalHttpsUrl = (value: string) => value === '' || isHttpsUrl(value);
+export const optionalHttpsUrl = (value: string) => value === '' || isHttpsUrl(value);
+
+/**
+ * The duncit.com/apps ids a learning is listed under, each named once. Left out,
+ * an edit keeps what is stored: Support portal builds from before the field send none.
+ */
+const appIds = arr(
+  z
+    .array(str(z.string().refine(isAppPageAppId, 'Pick the apps from the list'), { transforms: [trim, lowercase] }))
+    .transform((ids) => [...new Set(ids)])
+    .optional()
+);
 
 /** Longest tutorial the feed accepts — the format is "2–3 minutes", with room. */
 export const TUTORIAL_MAX_DURATION_SEC = 15 * 60;
@@ -41,6 +53,7 @@ export const tutorialInputSchema = obj(
     duration_sec: num(finite().check(int(), gte(0), lte(TUTORIAL_MAX_DURATION_SEC)), { default: 0 }),
     status: str(z.enum(TUTORIAL_STATUSES), { oneOf: TUTORIAL_STATUSES, default: 'DRAFT' }),
     sort_order: num(finite().check(int(), gte(0), lte(9999)), { default: 0 }),
+    apps: appIds,
   })
 );
 

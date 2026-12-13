@@ -1635,3 +1635,52 @@ import { kitchenLoginDefaults, makeKitchenLoginSchema } from '@duncit/forms/sche
 makeKitchenLoginSchema(t).safeParse({ email: ' tv@cafe.in ', new_password: 'tandoor-42', confirm_password: 'tandoor-42' });
 // { success: true, data: { email: 'tv@cafe.in', new_password: 'tandoor-42', confirm_password: 'tandoor-42' } }
 ```
+
+### A studio app's login slider — `makeStudioLoginSlidesSchema`
+
+The pictures across the top of a studio app's sign-in screen (Admin › Login Pages › Venue Studio,
+Host Studio, Club Admin Studio, Brand Studio, Gig Jobs), in order: at most
+`STUDIO_LOGIN_SLIDES_MAX` = 8 rows, each a picked `https://` address (`@duncit/regex` `HTTPS_URL`,
+`admin.loginPages.*` messages). An empty list is valid: the app then shows the pictures it ships
+with. `toStudioLoginSlideUrls` turns the rows into the `updateStudioLoginSlides(app, image_urls)`
+list and `fromStudioLoginSlideUrls` turns `studioLoginSlides(app).image_urls` back into rows. The
+server (`settings/studioLoginSlides.ts`) trims, drops duplicates and checks the same limit and shape.
+
+```ts
+import { fromStudioLoginSlideUrls, makeStudioLoginSlidesSchema, toStudioLoginSlideUrls } from '@duncit/forms/schemas';
+
+const values = fromStudioLoginSlideUrls(['https://images.pexels.com/a.jpg']);
+makeStudioLoginSlidesSchema(t).safeParse(values).success; // true
+toStudioLoginSlideUrls(values); // ['https://images.pexels.com/a.jpg']
+```
+
+### An app's page on duncit.com/apps — `makeAppPageSchema`
+
+The Details tab of Website › Apps › an app: tagline (≤ `APP_PAGE_TAGLINE_MAX` = 120), about
+(≤ `APP_PAGE_ABOUT_MAX` = 4000), up to `APP_PAGE_HIGHLIGHTS_MAX` = 6 highlights of 1 to
+`APP_PAGE_HIGHLIGHT_MAX` = 120 characters, up to `APP_PAGE_SCREENSHOTS_MAX` = 8 `https://`
+screenshots (`@duncit/regex` `HTTPS_URL`), the promo video and cover (empty or `https://`), its
+length (0 to `APP_PAGE_PROMO_MAX_SEC` = 900 whole seconds), the language it is spoken in (`en` /
+`hi`) and whether the page is published. `appPageMessages(t)` reads `websiteApp.apps.page.*`;
+`appPageDefaults` is the page of an app nobody has written yet. The server
+(`content/appPage/appPage.validator.ts`) checks the same limits on `saveAppPage`.
+
+```ts
+import { appPageDefaults, appPageMessages, makeAppPageSchema } from '@duncit/forms/schemas';
+
+makeAppPageSchema(appPageMessages(t)).safeParse({ ...appPageDefaults, tagline: 'Run your venue' }).success; // true
+```
+
+### One subtitle track — `makeCaptionCuesSchema`
+
+The cues of one language of a video's subtitles, as Website › Apps › Subtitles saves them: at most
+`CAPTION_MAX_CUES` (`@duncit/utils`) lines, each a whole-millisecond start ≥ 0, an end after it and
+1 to `CAPTION_CUE_MAX_CHARS` characters of text, in start order with no two on screen at once.
+`captionCueMessages(t)` reads `websiteApp.apps.captions.*`. The server's `saveVideoCaptions`
+checks the same rules.
+
+```ts
+import { captionCueMessages, makeCaptionCuesSchema } from '@duncit/forms/schemas';
+
+makeCaptionCuesSchema(captionCueMessages(t)).safeParse([{ start_ms: 0, end_ms: 1500, text: 'Welcome' }]).success; // true
+```

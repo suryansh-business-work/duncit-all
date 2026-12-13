@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_COPY, MEMBER_APP, PLATFORM_KEYS, appsPageEntries } from './apps-page';
+import { APP_COPY, APPS_IMAGES, MEMBER_APP, PLATFORM_KEYS, appDetailPath, appSlug, appSlugFromPath, appsManifest, appsPageEntries, namedApps } from './apps-page';
 import type { SiteStudioApp } from './site-data';
 
 const studio = (overrides: Partial<SiteStudioApp> & { studio: string }): SiteStudioApp => ({
@@ -91,5 +91,46 @@ describe('copy keys', () => {
   it('names every platform in page order', () => {
     expect(Object.keys(PLATFORM_KEYS)).toEqual(['android', 'ios', 'web']);
     expect(PLATFORM_KEYS.ios.open).toBe('website.main.apps.open.ios');
+  });
+});
+
+describe('app page addresses', () => {
+  it('slugs a display name, falling back to the id when it has no Latin letter or digit', () => {
+    expect(appSlug('venue', 'Venue Studio')).toBe('venue-studio');
+    expect(appSlug('club', '  Club Admin — Studio! ')).toBe('club-admin-studio');
+    expect(appSlug('host', 'होस्ट')).toBe('host');
+  });
+
+  it('builds /apps/<slug> and reads the slug back from an address', () => {
+    expect(appDetailPath('gig-jobs')).toBe('/apps/gig-jobs');
+    expect(appSlugFromPath('/apps/gig-jobs')).toBe('gig-jobs');
+    expect(appSlugFromPath('/apps/gig-jobs/')).toBe('gig-jobs');
+    expect(appSlugFromPath('/apps')).toBe('');
+    expect(appSlugFromPath('/apps/duncit/icon.webp')).toBe('');
+    expect(appSlugFromPath('/apps/Bad_Slug')).toBe('');
+    expect(appSlugFromPath('/apps/a--b')).toBe('');
+  });
+
+  it('names each app by its server name or its copy, and keeps every slug unique', () => {
+    const entries = appsPageEntries(member, [studio({ studio: 'venue', name: 'Venue Studio' }), studio({ studio: 'host', name: 'Venue Studio' }), studio({ studio: 'gig', name: ' ' })]);
+    const t = (key: string) => (key === APP_COPY.duncit.name ? 'Duncit' : key === APP_COPY.gig.name ? 'Gig Jobs' : key);
+    const apps = namedApps(entries, t);
+    expect(apps.map((app) => [app.entry.id, app.name, app.slug])).toEqual([
+      ['duncit', 'Duncit', 'duncit'],
+      ['venue', 'Venue Studio', 'venue-studio'],
+      ['host', 'Venue Studio', 'venue-studio-host'],
+      ['gig', 'Gig Jobs', 'gig-jobs'],
+    ]);
+    expect(appsManifest(apps)).toEqual([
+      { id: 'duncit', slug: 'duncit' },
+      { id: 'venue', slug: 'venue-studio' },
+      { id: 'host', slug: 'venue-studio-host' },
+      { id: 'gig', slug: 'gig-jobs' },
+    ]);
+  });
+
+  it('dresses the pages in compressed Pexels photos only', () => {
+    for (const url of Object.values(APPS_IMAGES)) expect(url).toMatch(/^https:\/\/images\.pexels\.com\/photos\/\d+\/pexels-photo-\d+\.jpeg\?auto=compress&cs=tinysrgb&w=\d+$/);
+    expect(APPS_IMAGES.hero).toContain('w=1600');
   });
 });

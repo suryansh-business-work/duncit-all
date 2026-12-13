@@ -15,6 +15,7 @@ describe('AppIcon', () => {
     ['youtube', 'YouTubeIcon'],
     ['linkedin', 'LinkedInIcon'],
     ['x', 'XIcon'],
+    ['apps', 'AppsIcon'],
   ])('draws the mark of %s', (name, testId) => {
     render(<AppIcon name={name} />);
     expect(screen.getByTestId(testId)).toBeInTheDocument();

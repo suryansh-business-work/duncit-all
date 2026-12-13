@@ -18,6 +18,13 @@ export const TUTORIAL_LANGUAGE_OPTIONS: readonly { value: TutorialLanguageCode; 
   { value: 'hi', labelKey: 'mweb.tutorials.languageHindi' },
 ];
 
+/** The subtitles button's label for each choice (a CaptionChoice from video-player) — each a translation key. */
+export const TUTORIAL_CAPTION_LABEL_KEYS: Readonly<Record<TutorialLanguageCode | 'off', string>> = {
+  en: 'mweb.tutorials.captionsEn',
+  hi: 'mweb.tutorials.captionsHi',
+  off: 'mweb.tutorials.captionsOff',
+};
+
 /** "Show" in the filter sheet: everything, what the member saved, or what is left to watch. */
 export const TUTORIAL_SHOWS = ['saved', 'unwatched'] as const;
 export type TutorialShow = (typeof TUTORIAL_SHOWS)[number];

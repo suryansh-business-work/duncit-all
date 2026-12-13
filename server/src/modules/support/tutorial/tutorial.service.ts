@@ -19,6 +19,8 @@ import {
 import { isDuplicateKey, notFound, toObjectId, toTopicPub, toTutorialPub } from './tutorial.mappers';
 import { assertTutorialRules } from './tutorial.rules';
 import { tutorialSettingsService } from './tutorialSettings.service';
+import { requestVideoCaptions } from '@modules/content/videoCaption/videoCaption.service';
+import { VideoCaptionModel } from '@modules/content/videoCaption/videoCaption.model';
 import type { TutorialInput, TutorialTopicInput } from './tutorial.validator';
 
 /** Allowlists for the shared table engine (tutorialsTable — DUNCIT TABLE CONTRACT v1). */
@@ -46,6 +48,7 @@ const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
     topic: { type: 'enum' },
     language: { type: 'enum' },
     status: { type: 'enum' },
+    apps: { type: 'enum' },
     sort_order: { type: 'number' },
     view_count: { type: 'number' },
     like_count: { type: 'number' },
@@ -87,7 +90,13 @@ const tutorialFields = (input: TutorialInput) => ({
   duration_sec: input.duration_sec ?? 0,
   status: input.status ?? 'DRAFT',
   sort_order: input.sort_order ?? 0,
+  // Left out, an edit keeps the stored apps (Support portal builds from before the field send none).
+  ...(input.apps ? { apps: input.apps } : {}),
 });
+
+/** A new video has its subtitles made; a refused request never fails the save. */
+const captionVideo = (doc: ITutorial, actorId: string) =>
+  requestVideoCaptions({ owner_kind: 'TUTORIAL', owner_id: String(doc._id), video_url: doc.video_url, spoken: doc.language, actorId });
 
 /** Support-portal side: authoring tutorials and topics, the table and the dashboard. */
 export const tutorialService = {
@@ -103,10 +112,11 @@ export const tutorialService = {
       ...tutorialFields(input),
       created_by: Types.ObjectId.isValid(actorId) ? new Types.ObjectId(actorId) : null,
     });
+    await captionVideo(doc, actorId);
     return toTutorialPub(doc);
   },
 
-  async update(id: string, input: TutorialInput) {
+  async update(id: string, input: TutorialInput, actorId = '') {
     const _id = toObjectId(id, 'tutorial_id');
     await assertTopicExists(input.topic);
     const current = await TutorialModel.findById(_id).select('video_url').lean();
@@ -114,6 +124,7 @@ export const tutorialService = {
     await assertTutorialRules(input, await tutorialSettingsService.get(), current.video_url);
     const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: tutorialFields(input) }, { new: true });
     if (!doc) throw notFound('Tutorial');
+    if (doc.video_url !== current.video_url) await captionVideo(doc, actorId);
     return toTutorialPub(doc);
   },
 
@@ -137,6 +148,7 @@ export const tutorialService = {
       TutorialSaveModel.deleteMany({ tutorial_id: _id }),
       TutorialRatingModel.deleteMany({ tutorial_id: _id }),
       TutorialActivityModel.deleteMany({ tutorial_id: _id }),
+      VideoCaptionModel.deleteMany({ owner_kind: 'TUTORIAL', owner_id: String(_id) }),
     ]);
     return true;
   },

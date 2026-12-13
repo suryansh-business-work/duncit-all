@@ -1,9 +1,9 @@
 import { useMemo, type MutableRefObject, type ReactNode } from 'react';
-import { Avatar, Box, Chip, Stack, Typography } from '@mui/material';
-import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
+import { Chip } from '@mui/material';
 import { DuncitTable, actionsColumn, dateColumn, type DuncitColumn, type TableFetch } from '@duncit/table';
 import { formatTutorialDuration } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
+import { TutorialTitleCell } from '@duncit/tutorial-form';
 import TutorialRowMenu, { type TutorialRowHandlers } from './TutorialRowMenu';
 import type { TutorialRow } from './queries';
 import type { TopicOption } from './useTutorialTopics';
@@ -20,21 +20,7 @@ interface Props extends TutorialRowHandlers {
 
 const getRowId = (row: TutorialRow) => row.id;
 
-const renderTitle = (row: TutorialRow) => (
-  <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minWidth: 0 }}>
-    <Avatar variant="rounded" src={row.thumbnail_url || undefined} alt="" sx={{ width: 36, height: 48 }}>
-      <OndemandVideoIcon fontSize="small" />
-    </Avatar>
-    <Box sx={{ minWidth: 0, lineHeight: 1.2 }}>
-      <Typography variant="body2" noWrap component="div" sx={{ fontWeight: 600 }}>
-        {row.title}
-      </Typography>
-      <Typography variant="caption" noWrap component="div" sx={{ color: 'text.secondary' }}>
-        {row.description}
-      </Typography>
-    </Box>
-  </Stack>
-);
+const renderTitle = (row: TutorialRow) => <TutorialTitleCell row={row} />;
 
 /** Every tutorial, with its reach (views, likes, comments) beside the authoring fields. */
 export default function TutorialsTable({

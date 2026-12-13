@@ -14,6 +14,7 @@ import {
   settingsMock,
   shareLinkMock,
   statsMock,
+  studioAppsMock,
   tableMock,
   topicsMock,
 } from '../mocks/learnings.mock';
@@ -25,7 +26,7 @@ vi.mock('@duncit/dialogs', async (original) => ({
   notifyError: notify.error,
 }));
 
-const base = () => [settingsMock(), statsMock(), topicsMock()];
+const base = () => [settingsMock(), statsMock(), topicsMock(), studioAppsMock()];
 const renderPage = (mocks: ReturnType<typeof base>) =>
   renderWithProviders(<TutorialsPage />, {
     mocks,

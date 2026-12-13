@@ -3274,6 +3274,46 @@ export type AppInsightSyncTrigger =
   | 'MANUAL'
   | 'SCHEDULE';
 
+/** What duncit.com/apps/<app_id> says about one app, written in the Website portal (Apps). */
+export type AppPage = {
+  __typename?: 'AppPage';
+  about: Scalars['String']['output'];
+  /** duncit (the member app), venue, host, club, brand or gig. */
+  app_id: Scalars['String']['output'];
+  highlights: Array<Scalars['String']['output']>;
+  /** Shown on duncit.com only when true. */
+  is_published: Scalars['Boolean']['output'];
+  promo_duration_sec: Scalars['Int']['output'];
+  /** The language the promo video is spoken in; its subtitles are made from it. */
+  promo_language: TutorialLanguage;
+  promo_thumbnail_url: Scalars['String']['output'];
+  promo_video_url: Scalars['String']['output'];
+  screenshots: Array<Scalars['String']['output']>;
+  tagline: Scalars['String']['output'];
+  /** Null for an app whose page was never saved. */
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** Fields left out keep what is stored. */
+export type AppPageInput = {
+  /** At most 4000 characters. */
+  about?: InputMaybe<Scalars['String']['input']>;
+  /** At most 6, each 1 to 120 characters. */
+  highlights?: InputMaybe<Array<Scalars['String']['input']>>;
+  is_published?: InputMaybe<Scalars['Boolean']['input']>;
+  /** 0 to 900. */
+  promo_duration_sec?: InputMaybe<Scalars['Int']['input']>;
+  promo_language?: InputMaybe<TutorialLanguage>;
+  /** An https link, or empty for none. */
+  promo_thumbnail_url?: InputMaybe<Scalars['String']['input']>;
+  /** An https link, or empty for none. A new video has its English and Hindi subtitles made. */
+  promo_video_url?: InputMaybe<Scalars['String']['input']>;
+  /** At most 8 https links. */
+  screenshots?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** At most 120 characters. */
+  tagline?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type AppPopup = {
   __typename?: 'AppPopup';
   /** Set only for AUDIENCE_LIST — membership is recomputed on every app open. */
@@ -30534,6 +30574,11 @@ export type Mutation = {
   regeneratePodBannerSlide: PodBannerSlide;
   /** Render a fresh carousel from the pod as it is now and put it on the waiting post (managers). */
   regeneratePodPromoBanner: PodPromo;
+  /**
+   * Make a video's subtitles again from the video itself: both languages go
+   * PENDING and replace hand-written ones once the new run finishes.
+   */
+  regenerateVideoCaptions: Array<VideoCaptionTrack>;
   register: AuthPayload;
   /** Register the location with ShipRocket so SHIP orders can pick up from it. */
   registerBrandPickupWithShiprocket: BrandPickupLocation;
@@ -31155,6 +31200,8 @@ export type Mutation = {
   saveAisensyNumber: AisensyNumber;
   /** Save a notification, popup or status campaign, and start it now, schedule it or keep it as a draft. It reaches only people with a Duncit account, on the devices chosen. */
   saveAppCampaign: Campaign;
+  /** Create or change an app's page on duncit.com/apps. A new promo video has its subtitles made automatically. */
+  saveAppPage: AppPage;
   /** Create or update a flow. A draft may be incomplete; the returned issues say what is left. */
   saveAutomationFlow: AutomationFlow;
   saveBrandPickupLocation: BrandPickupLocation;
@@ -31265,6 +31312,12 @@ export type Mutation = {
   /** Save part of your chat setup. Anything omitted is left as it was. */
   saveStaffChatState: StaffChatState;
   saveTeamStructure: TeamStructure;
+  /**
+   * Replace one language's subtitles with cues written by hand (in time order,
+   * not overlapping, at most 2000). The track becomes READY and EDITED, and is
+   * kept when the same video is captioned automatically again.
+   */
+  saveVideoCaptions: VideoCaptionTrack;
   /** Save edited scenes. They are stretched or cut evenly to the video's length. */
   saveVideoGenScenes: VideoGenProject;
   /** Saves one site's Earn section and pill. */
@@ -32456,6 +32509,12 @@ export type Mutation = {
   /** Choose who is told about one app's rejections and approvals, and how often an open one is raised again. Tech/Super admin only. */
   updateStoreReleaseSettings: StoreReleaseSettings;
   updateStressSettings: StressSettings;
+  /**
+   * Replace a studio app's login pictures (Admin > Login Pages), in the order
+   * given: at most 8, each an https:// address. An empty list puts back the
+   * pictures the app ships with.
+   */
+  updateStudioLoginSlides: StudioLoginSlides;
   updateSurvey: Survey;
   updateTelemetrySettings: TelemetrySettings;
   updateTestsSettings: TestsSettings;
@@ -37483,6 +37542,12 @@ export type MutationRegeneratePodPromoBannerArgs = {
 };
 
 
+export type MutationRegenerateVideoCaptionsArgs = {
+  owner_id: Scalars['ID']['input'];
+  owner_kind: VideoCaptionOwner;
+};
+
+
 export type MutationRegisterArgs = {
   input: RegisterInput;
 };
@@ -38734,6 +38799,12 @@ export type MutationSaveAppCampaignArgs = {
 };
 
 
+export type MutationSaveAppPageArgs = {
+  app_id: Scalars['String']['input'];
+  input: AppPageInput;
+};
+
+
 export type MutationSaveAutomationFlowArgs = {
   input: SaveAutomationFlowInput;
 };
@@ -39014,6 +39085,14 @@ export type MutationSaveTeamStructureArgs = {
   description?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
+};
+
+
+export type MutationSaveVideoCaptionsArgs = {
+  cues: Array<VideoCaptionCueInput>;
+  language: TutorialLanguage;
+  owner_id: Scalars['ID']['input'];
+  owner_kind: VideoCaptionOwner;
 };
 
 
@@ -42407,6 +42486,12 @@ export type MutationUpdateStressSettingsArgs = {
 };
 
 
+export type MutationUpdateStudioLoginSlidesArgs = {
+  app: AppBuildApp;
+  image_urls: Array<Scalars['String']['input']>;
+};
+
+
 export type MutationUpdateSurveyArgs = {
   id: Scalars['ID']['input'];
   input: UpdateSurveyInput;
@@ -45512,6 +45597,8 @@ export type PartnerContact = {
 
 export type PartnerDashboard = {
   __typename?: 'PartnerDashboard';
+  /** The caller as a club admin: their approved CLUB_ADMIN payouts (in host_earning) on pods in the range. Not part of summary. */
+  club: PartnerDashboardMetrics;
   from: Scalars['String']['output'];
   host: PartnerDashboardMetrics;
   products: PartnerDashboardMetrics;
@@ -45529,8 +45616,29 @@ export type PartnerDashboardMetrics = {
   pods_earning: Scalars['Float']['output'];
   product_earning: Scalars['Float']['output'];
   total_earning: Scalars['Float']['output'];
+  /** The section earnings, bar by bar, over the asked range. The bars add up to total_earning. */
+  trend: Array<PartnerEarningPoint>;
   venue_earning: Scalars['Float']['output'];
 };
+
+/** One bar of a partner earnings chart: a week (ranges up to 62 days) or a calendar month, cut in the admin time zone and clipped to the range. */
+export type PartnerEarningPoint = {
+  __typename?: 'PartnerEarningPoint';
+  /** What the partner earned on pods (or orders) that fall in the bar, on the same basis as the section total. */
+  earning: Scalars['Float']['output'];
+  /** Orders placed in the bar, each counted once (0 on the pod charts). */
+  orders: Scalars['Int']['output'];
+  /** Pods that fall in the bar (0 on the e-commerce chart). */
+  pods: Scalars['Int']['output'];
+  /** First instant of the bar (ISO). */
+  start: Scalars['String']['output'];
+  unit: PartnerEarningUnit;
+};
+
+/** How long one bar of a partner earnings chart is. */
+export type PartnerEarningUnit =
+  | 'MONTH'
+  | 'WEEK';
 
 /** Owner-scoped e-commerce KPIs. brand_doc_id narrows to one owned brand; omitted = all owned brands. */
 export type PartnerEcommStats = {
@@ -45549,6 +45657,8 @@ export type PartnerEcommStats = {
   total_orders: Scalars['Int']['output'];
   total_products: Scalars['Int']['output'];
   total_warehouses: Scalars['Int']['output'];
+  /** Net earnings bar by bar over from..to; empty when no range was asked. */
+  trend: Array<PartnerEarningPoint>;
 };
 
 export type PartnerFaqTopic =
@@ -51671,6 +51781,15 @@ export type PublicAppSettings = {
   venue_cancel_health_penalty: Scalars['Int']['output'];
 };
 
+/** One app's published Learning videos for duncit.com/apps/<app_id>. */
+export type PublicAppVideos = {
+  __typename?: 'PublicAppVideos';
+  rows: Array<Tutorial>;
+  total: Scalars['Int']['output'];
+  /** Unique viewers summed over every listed video. */
+  total_views: Scalars['Int']['output'];
+};
+
 /** The HR contact the careers pages print. */
 export type PublicCareerSettings = {
   __typename?: 'PublicCareerSettings';
@@ -52124,6 +52243,8 @@ export type Query = {
   appInsightsStatus: Array<AppInsightIntegration>;
   /** Recent syncs, newest first (at most 200). */
   appInsightsSyncLogs: Array<AppInsightSyncLog>;
+  /** Website portal > Apps: every app's page, saved or not (an unsaved one is empty and unpublished). */
+  appPages: Array<AppPage>;
   appPopupsTable: AppPopupTablePage;
   /**
    * The raw app screens kept for the websites' app phone (Store Listing >
@@ -53989,7 +54110,9 @@ export type Query = {
   outreachTasks: Array<OutreachTask>;
   /** The WhatsApp campaigns a step may pick, approved ones first. */
   outreachWaTemplates: Array<OutreachWaTemplate>;
+  /** venue_id narrows the venue section (only) to one of the caller's venues. */
   partnerDashboard: PartnerDashboard;
+  /** from/to (both or neither) narrow the sales to orders placed in that range. */
   partnerEcommStats: PartnerEcommStats;
   /** Admin Partners list — users holding a partner-portal role (Host / Venue Partner / Product Seller / Club Admin). */
   partnersTable: UserTablePage;
@@ -54340,7 +54463,15 @@ export type Query = {
   productUserTimeline: Array<ProductTimelineEntry>;
   /** The same prices, public, for the advertising site's cost calculator. */
   publicAdRateCard: AdRateCard;
+  /** Public: an app's page for duncit.com/apps/<app_id>; null for an unknown app or one not published. */
+  publicAppPage?: Maybe<AppPage>;
   publicAppSettings: PublicAppSettings;
+  /**
+   * Public: an app's published Learning videos in curated order. A signed-in
+   * member's liked/watched/saved/helpful flags are their own; a visitor's are
+   * off. Empty while Learnings is switched off.
+   */
+  publicAppVideos: PublicAppVideos;
   /** Public: the HR name, email and phone the careers pages print. */
   publicCareerSettings: PublicCareerSettings;
   publicClientConfig: PublicClientConfig;
@@ -55025,6 +55156,13 @@ export type Query = {
   /** The five studio apps in the registry's order, each with its store pages once it is live there. Public: no sign-in needed. */
   studioApps: Array<StudioApp>;
   /**
+   * The pictures across the top of a studio app's login screen (Admin > Login
+   * Pages), in order. Public: the login screen asks before anyone signs in. An
+   * empty list means the app shows the pictures it ships with. Only the studio
+   * apps (VENUE, HOST, CLUB, BRAND, GIG) have one.
+   */
+  studioLoginSlides: StudioLoginSlides;
+  /**
    * One studio's option flags in Studio menu order: each shows or hides that
    * option in the Partner app, mobile web and the mobile app. Read from the
    * studio's staff console (Venues, Hosts, Club Admins, Products) and Tech.
@@ -55127,7 +55265,7 @@ export type Query = {
   translationsTable: TranslationTablePage;
   /** Mobile web: has Truecaller answered the request this page started? Public. */
   truecallerWebState: TruecallerWebState;
-  /** A tutorial's comments, newest first. */
+  /** A published tutorial's comments, newest first. No sign-in needed; is_mine is false for a visitor. */
   tutorialComments: TutorialCommentPage;
   /** Views, plays, likes, comments, saves, shares, downloads, ratings and tracked link clicks from one day to another (yyyy-MM-dd, both included), for every video or one. */
   tutorialInsights: TutorialInsights;
@@ -55338,6 +55476,12 @@ export type Query = {
   verificationLogsTable: VerificationLogPage;
   /** Onboarding > Verification > Settings — onboarding managers and super admins. */
   verificationSettings: VerificationSettings;
+  /**
+   * A video's subtitle tracks, English first. Anyone may read the finished
+   * (READY) tracks of a published Learning or a published app page; the staff
+   * who edit the video see every track in every status.
+   */
+  videoCaptions: Array<VideoCaptionTrack>;
   /** Poll a running FFmpeg compression job for its real progress percentage. */
   videoCompressionJob: VideoCompressionJob;
   /** How each scene would be rendered on the paired computer, and how long it should take. */
@@ -59773,11 +59917,14 @@ export type QueryOutreachSequenceArgs = {
 export type QueryPartnerDashboardArgs = {
   from: Scalars['String']['input'];
   to: Scalars['String']['input'];
+  venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
 export type QueryPartnerEcommStatsArgs = {
   brand_doc_id?: InputMaybe<Scalars['ID']['input']>;
+  from?: InputMaybe<Scalars['String']['input']>;
+  to?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -60558,6 +60705,18 @@ export type QueryProductUserTimelineArgs = {
   from?: InputMaybe<Scalars['String']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryPublicAppPageArgs = {
+  app_id: Scalars['String']['input'];
+};
+
+
+export type QueryPublicAppVideosArgs = {
+  app_id: Scalars['String']['input'];
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -61791,6 +61950,11 @@ export type QueryStressRunsTableArgs = {
 };
 
 
+export type QueryStudioLoginSlidesArgs = {
+  app: AppBuildApp;
+};
+
+
 export type QueryStudioOptionFlagsArgs = {
   studio: StudioFlagStudio;
 };
@@ -62005,6 +62169,7 @@ export type QueryTutorialTopicsTableArgs = {
 
 
 export type QueryTutorialsArgs = {
+  app?: InputMaybe<Scalars['String']['input']>;
   focus?: InputMaybe<Scalars['ID']['input']>;
   language?: InputMaybe<TutorialLanguage>;
   page?: InputMaybe<Scalars['Int']['input']>;
@@ -62480,6 +62645,12 @@ export type QueryVenuesTableArgs = {
 export type QueryVerificationLogsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   user_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryVideoCaptionsArgs = {
+  owner_id: Scalars['ID']['input'];
+  owner_kind: VideoCaptionOwner;
 };
 
 
@@ -74981,6 +75152,14 @@ export type StudioFlagStudio =
   | 'HOST'
   | 'VENUE';
 
+/** One studio app's login slider. */
+export type StudioLoginSlides = {
+  __typename?: 'StudioLoginSlides';
+  app: AppBuildApp;
+  /** https:// picture addresses, in slider order. Empty = the app's own pictures. */
+  image_urls: Array<Scalars['String']['output']>;
+};
+
 export type SubmitAccountDeletionRequestInput = {
   /** The 6-digit code from requestAccountDeletionOtp. */
   otp: Scalars['String']['input'];
@@ -77176,6 +77355,8 @@ export type TruecallerWebState =
 /** A short how-to video members watch from the app's Tutorials menu. */
 export type Tutorial = {
   __typename?: 'Tutorial';
+  /** The duncit.com/apps ids (duncit, venue, host, club, brand, gig) it is listed under. */
+  apps: Array<Scalars['String']['output']>;
   comment_count: Scalars['Int']['output'];
   created_at: Scalars['String']['output'];
   description: Scalars['String']['output'];
@@ -77251,6 +77432,8 @@ export type TutorialDownload = {
 };
 
 export type TutorialInput = {
+  /** duncit.com/apps ids to list it under; left out, an edit keeps the stored ones. */
+  apps?: InputMaybe<Array<Scalars['String']['input']>>;
   description?: InputMaybe<Scalars['String']['input']>;
   duration_sec?: InputMaybe<Scalars['Int']['input']>;
   language: TutorialLanguage;
@@ -82017,6 +82200,52 @@ export type VerifyVenueFoodOrderInput = {
   razorpay_order_id: Scalars['String']['input'];
   razorpay_payment_id: Scalars['String']['input'];
   razorpay_signature: Scalars['String']['input'];
+};
+
+/** One subtitle line, shown from start_ms up to end_ms. */
+export type VideoCaptionCue = {
+  __typename?: 'VideoCaptionCue';
+  end_ms: Scalars['Int']['output'];
+  start_ms: Scalars['Int']['output'];
+  text: Scalars['String']['output'];
+};
+
+export type VideoCaptionCueInput = {
+  /** After start_ms, and no later than the next cue's start. */
+  end_ms: Scalars['Int']['input'];
+  /** Whole milliseconds from the start of the video, 0 or more. */
+  start_ms: Scalars['Int']['input'];
+  /** 1 to 200 characters. */
+  text: Scalars['String']['input'];
+};
+
+/** The video a caption track belongs to: a Learning (its id) or an app page's promo video (the app id). */
+export type VideoCaptionOwner =
+  | 'APP_PROMO'
+  | 'TUTORIAL';
+
+export type VideoCaptionSource =
+  /** Made automatically (transcribed or translated). */
+  | 'AUTO'
+  /** Written or corrected by a person; an automatic run for the same video never overwrites it. */
+  | 'EDITED';
+
+export type VideoCaptionStatus =
+  /** The automatic run failed; error says why. Staff can write the cues by hand or regenerate. */
+  | 'FAILED'
+  /** Being made by Speech Intelligence and AI translation. */
+  | 'PENDING'
+  | 'READY';
+
+/** A video's subtitles in one language. */
+export type VideoCaptionTrack = {
+  __typename?: 'VideoCaptionTrack';
+  cues: Array<VideoCaptionCue>;
+  error?: Maybe<Scalars['String']['output']>;
+  language: TutorialLanguage;
+  source: VideoCaptionSource;
+  status: VideoCaptionStatus;
+  updated_at?: Maybe<Scalars['String']['output']>;
 };
 
 export type VideoCompressionJob = {

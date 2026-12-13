@@ -8,7 +8,11 @@ jest.mock('@modules/platform/appBuild/playRelease.service', () => ({
   playStoreSettings: jest.fn(),
   requirePlayConfig: jest.fn(),
 }));
-jest.mock('@modules/platform/appBuild/storeRelease.apple', () => ({ listAppleReleases: jest.fn() }));
+jest.mock('@modules/platform/appBuild/storeRelease.apple', () => ({
+  // The real error class: the scheduler tells "not on App Store Connect yet" apart by it.
+  AppleAppMissingError: jest.requireActual('@modules/platform/appBuild/storeRelease.apple').AppleAppMissingError,
+  listAppleReleases: jest.fn(),
+}));
 jest.mock('@modules/platform/appBuild/storeRelease.play', () => ({ listPlayReleases: jest.fn() }));
 jest.mock('@modules/platform/appBuild/storeRelease.advice', () => ({ adviseIssue: jest.fn() }));
 jest.mock('@modules/platform/appBuild/storeRelease.notice', () => ({ notifyIssue: jest.fn() }));
@@ -22,7 +26,7 @@ import type { AuthUser } from '@context';
 import { AppBuildModel } from '../../appBuild.model';
 import { appBuildService } from '../../appBuild.service';
 import { readAscConfig } from '../../iosSigning.service';
-import { listAppleReleases } from '../../storeRelease.apple';
+import { AppleAppMissingError, listAppleReleases } from '../../storeRelease.apple';
 import { adviseIssue } from '../../storeRelease.advice';
 import { notifyIssue } from '../../storeRelease.notice';
 import { StoreReleaseIssueModel } from '../../storeRelease.model';
@@ -336,5 +340,84 @@ describe('pollStoreReleases', () => {
     expect(error).toHaveBeenCalledWith('appBuild', 'releasePoll', { app: 'DUNCIT', error: expect.any(Error) });
     expect(m(notifyIssue).mock.calls.map((c) => c[2])).toEqual(['REMINDER']);
     error.mockRestore();
+  });
+
+  describe('an app App Store Connect does not have yet', () => {
+    const NO_ROWS = { appId: '1', appName: 'App', url: 'u', rows: [] };
+    let now: number;
+    let clock: jest.SpyInstance;
+    let warn: jest.SpyInstance;
+    let error: jest.SpyInstance;
+    /** HOST is still being set up on App Store Connect; every other app reads fine. */
+    const hostMissing = () =>
+      m(listAppleReleases).mockImplementation(async (app: string) => {
+        if (app === 'HOST') throw new AppleAppMissingError('com.duncit.hoststudio');
+        return NO_ROWS;
+      });
+    const hostReads = () => m(listAppleReleases).mock.calls.filter(([app]) => app === 'HOST').length;
+
+    beforeEach(() => {
+      now = Date.parse('2026-12-13T00:00:00Z');
+      clock = jest.spyOn(Date, 'now').mockImplementation(() => now);
+      warn = jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined as never);
+      error = jest.spyOn(logs.server, 'error').mockImplementation(() => undefined as never);
+      m(readAscConfig).mockResolvedValue({ keyId: 'k' });
+    });
+    afterEach(() => {
+      clock.mockRestore();
+      warn.mockRestore();
+      error.mockRestore();
+    });
+
+    it('is a warning said once, is not asked about for six hours, and holds back no other app or reminder', async () => {
+      hostMissing();
+      await issueDoc({ app: 'HOST', detected_at: new Date(now - 48 * HOUR) });
+
+      await pollStoreReleases();
+      expect(error).not.toHaveBeenCalled();
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn).toHaveBeenCalledWith('appBuild', 'releasePoll', {
+        app: 'HOST',
+        reason: 'App Store Connect has no app with bundle ID com.duncit.hoststudio.',
+      });
+      expect(hostReads()).toBe(1);
+      expect(m(listAppleReleases)).toHaveBeenCalledWith('GIG');
+      expect(m(notifyIssue).mock.calls.map((c) => c[2])).toEqual(['REMINDER']);
+
+      // The next half-hour tick, and one just short of six hours: Apple is not asked about HOST.
+      now += 30 * 60_000;
+      await pollStoreReleases();
+      now += 5 * HOUR;
+      await pollStoreReleases();
+      expect(hostReads()).toBe(1);
+      expect(m(listAppleReleases).mock.calls.filter(([app]) => app === 'DUNCIT')).toHaveLength(3);
+
+      // Six hours on it looks again — still missing, and still no second warning.
+      now += 31 * 60_000;
+      await pollStoreReleases();
+      expect(hostReads()).toBe(2);
+      expect(warn).toHaveBeenCalledTimes(1);
+
+      // Created on App Store Connect since: found, synced, and read every tick again.
+      m(listAppleReleases).mockResolvedValue(NO_ROWS);
+      now += 6 * HOUR;
+      await pollStoreReleases();
+      now += 30 * 60_000;
+      await pollStoreReleases();
+      expect(hostReads()).toBe(4);
+      expect(error).not.toHaveBeenCalled();
+    });
+
+    it('still logs every other Apple failure as an error, every tick', async () => {
+      m(listAppleReleases).mockImplementation(async (app: string) => {
+        if (app === 'HOST') throw new Error('ASC timeout');
+        return NO_ROWS;
+      });
+      await pollStoreReleases();
+      now += 30 * 60_000;
+      await pollStoreReleases();
+      expect(error.mock.calls.filter(([, , data]) => data.app === 'HOST')).toHaveLength(2);
+      expect(warn).not.toHaveBeenCalled();
+    });
   });
 });

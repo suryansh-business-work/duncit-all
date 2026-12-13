@@ -35,19 +35,26 @@ describe('AttendeeNameCard', () => {
     await waitFor(() => expect(checked('ANONYMOUS')).toBe(true));
   });
 
-  it('saves a new choice in the server’s own words', async () => {
+  it('reads and saves as the signed-in person, in the server’s own words', async () => {
+    // Production logged "Not authenticated" on every read and save: both calls
+    // went out without the token. They must ask the client to attach it.
     serve('FIRST_NAME');
     renderWithProviders(<AttendeeNameCard />);
-    await waitFor(() => expect(mockRequest).toHaveBeenCalledWith(MyAttendeeNameDisplayDocument));
+    await waitFor(() =>
+      expect(mockRequest).toHaveBeenCalledWith(MyAttendeeNameDisplayDocument, undefined, {
+        auth: true,
+      }),
+    );
     fireEvent.press(screen.getByTestId('attendee-name-FULL_NAME'));
     await waitFor(() =>
-      expect(mockRequest).toHaveBeenCalledWith(SetMyAttendeeNameDisplayDocument, {
-        display: 'FULL_NAME',
-      }),
+      expect(mockRequest).toHaveBeenCalledWith(
+        SetMyAttendeeNameDisplayDocument,
+        { display: 'FULL_NAME' },
+        { auth: true },
+      ),
     );
     expect(checked('FULL_NAME')).toBe(true);
   });
-
   it('goes back to what was saved, and says so, when the save fails', async () => {
     const error = jest.spyOn(logs.mobileApp, 'error').mockImplementation(() => undefined);
     serve('FIRST_NAME', () => Promise.reject(new Error('offline')));

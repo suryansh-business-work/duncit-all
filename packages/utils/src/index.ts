@@ -261,6 +261,7 @@ export {
   isNetworkFailureMessage,
   isUnknownFieldError,
   parseApiError,
+  replaceErrorMessage,
   type GraphQLErrorLike,
 } from './parse-api-error';
 export { formatINR, formatMoney, type FormatMoneyOptions } from './format-money';
@@ -1338,6 +1339,7 @@ export {
   hasWatchedEnough,
   nextTutorialRating,
   parseTutorialFilters,
+  TUTORIAL_CAPTION_LABEL_KEYS,
   TUTORIAL_COMMENT_MAX,
   TUTORIAL_FILTER_PARAMS,
   TUTORIAL_LANGUAGE_OPTIONS,
@@ -3635,3 +3637,30 @@ export {
   type ExternalSurveyAnswerView,
 } from './external-survey-records';
 export { POD_VIEWER_LABEL_KEY, podViewerName, type PodViewerIdentity } from './pod-viewers';
+export {
+  activeCue,
+  bufferedFraction,
+  CAPTION_CUE_MAX_CHARS,
+  CAPTION_LANGUAGES,
+  CAPTION_MAX_CUES,
+  captionState,
+  clampTime,
+  cuesToVtt,
+  nextCaptionChoice,
+  nextPlaybackRate,
+  parseVtt,
+  pickCaptionLanguage,
+  PLAYBACK_RATES,
+  playerKeyAction,
+  playlistProgress,
+  seekBy,
+  stepPlaybackRate,
+  toCaptionChoice,
+  type CaptionChoice,
+  type CaptionCue,
+  type CaptionLanguage,
+  type CaptionState,
+  type CaptionTrackLike,
+  type PlayerKeyAction,
+  type PlaylistProgress,
+} from './video-player';

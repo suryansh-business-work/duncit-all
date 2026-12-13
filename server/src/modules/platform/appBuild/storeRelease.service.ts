@@ -9,7 +9,7 @@ import { APP_BUILD_APPS, AppBuildModel, type AppBuildApp, type AppBuildArtifactK
 import { appBuildService } from './appBuild.service';
 import { readAscConfig } from './iosSigning.service';
 import { playStoreSettings, requirePlayConfig } from './playRelease.service';
-import { listAppleReleases } from './storeRelease.apple';
+import { AppleAppMissingError, listAppleReleases } from './storeRelease.apple';
 import { listPlayReleases } from './storeRelease.play';
 import { adviseIssue } from './storeRelease.advice';
 import { notifyIssue } from './storeRelease.notice';
@@ -467,16 +467,39 @@ async function sendDueReminders(app: AppBuildApp): Promise<void> {
   }
 }
 
+/**
+ * How long an app App Store Connect does not have yet is left alone before the
+ * poll asks again. A new studio app sits in that state for days while it is
+ * being set up; asking Apple every half hour only to log the same error each
+ * time told nobody anything. An app with no versions yet has no review to miss.
+ */
+const MISSING_APP_RECHECK_MS = 6 * HOUR_MS;
+
+/** When each app was last found missing from App Store Connect; cleared once it is found. */
+const lastFoundMissing = new Map<AppBuildApp, number>();
+
+/** Read Apple and sync the issues, unless the app was found missing from App Store Connect a moment ago. */
+async function pollApple(app: AppBuildApp): Promise<void> {
+  const missingAt = lastFoundMissing.get(app);
+  if (missingAt !== undefined && Date.now() - missingAt < MISSING_APP_RECHECK_MS) return;
+  try {
+    const apple = await listAppleReleases(app);
+    lastFoundMissing.delete(app);
+    await syncAppleIssues(app, apple.rows);
+  } catch (err) {
+    if (!(err instanceof AppleAppMissingError)) {
+      logs.server.error('appBuild', 'releasePoll', { error: err, app });
+      return;
+    }
+    // Said once when the app is first found missing, not on every look after.
+    if (missingAt === undefined) logs.server.warn('appBuild', 'releasePoll', { app, reason: err.message });
+    lastFoundMissing.set(app, Date.now());
+  }
+}
+
 /** One app's tick: read Apple if it is connected, sync the issues, then remind. */
 async function pollApp(app: AppBuildApp): Promise<void> {
-  if (await readAscConfig(app)) {
-    try {
-      const apple = await listAppleReleases(app);
-      await syncAppleIssues(app, apple.rows);
-    } catch (err) {
-      logs.server.error('appBuild', 'releasePoll', { error: err, app });
-    }
-  }
+  if (await readAscConfig(app)) await pollApple(app);
   await sendDueReminders(app);
 }
 

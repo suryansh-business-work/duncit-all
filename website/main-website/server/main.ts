@@ -29,6 +29,7 @@ import { isPreviewRequest, previewFrameAncestors } from '../src/lib/experience-p
 import { currentSiteUrl, keepSiteUrlFresh } from '../src/lib/site-url';
 import { SURVEY_SHELL, isSurveyArea } from '../src/lib/survey-path';
 import { careersAnswer } from '../src/lib/careers/route';
+import { appsAnswer } from '../src/lib/apps-route';
 import { JOB_LIST_QUERY } from '../src/lib/careers/queries';
 import { withJobUrls } from '../src/lib/careers/sitemap';
 import type { JobListData } from '../src/lib/careers/queries';
@@ -302,6 +303,21 @@ async function handleCareers(req: IncomingMessage, res: ServerResponse, path: st
   return true;
 }
 
+/** Short: an app's page shows a video or a change from the Website portal soon after it is published. */
+const APPS_TTL = 60 * 1000;
+
+const askApps = <T,>(query: string, variables?: Record<string, unknown>): Promise<T | null> => cachedGql<T>(query, APPS_TTL, variables);
+
+/** /apps/<slug>, filled with the app's live page and videos (src/lib/apps-route.ts); /apps/<id> and an old name move for good. */
+async function handleApps(req: IncomingMessage, res: ServerResponse, path: string, search: string): Promise<boolean> {
+  const answer = await appsAnswer(path, search, { siteUrl: currentSiteUrl(), readPage, ask: askApps, branding: siteBranding });
+  if (answer === 'NONE') return false;
+  if (answer === 'MISSING') notFound(req, res);
+  else if ('redirect' in answer) redirect(res, 301, answer.redirect);
+  else sendHtml(req, res, answer.html);
+  return true;
+}
+
 /** The built sitemap with the jobs open right now added to it. */
 async function handleSitemap(req: IncomingMessage, res: ServerResponse, path: string): Promise<boolean> {
   const xml = path === '/sitemap.xml' ? readPage(path) : null;
@@ -342,6 +358,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   if (await handlePolicyPage(req, res, path)) return;
   if (await handleBlogPost(req, res, url.pathname, url.search)) return;
   if (await handleCareers(req, res, url.pathname)) return;
+  if (await handleApps(req, res, url.pathname, url.search)) return;
   if (await handleSitemap(req, res, path)) return;
   if (await handleWatch(req, res, path)) return;
   if (await handleSurvey(req, res, path)) return;

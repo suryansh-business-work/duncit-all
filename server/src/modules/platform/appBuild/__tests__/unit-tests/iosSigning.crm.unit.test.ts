@@ -44,6 +44,9 @@ const member = (over: Record<string, unknown> = {}) => ({
   certificate_base64: 'Q0VSVA==', private_key_pem: 'PEM', profile_uuid: 'U1', profile_name: 'Member', profile_base64: 'TUVN',
   expires_at: new Date('2030-01-01T00:00:00Z'), ...over,
 });
+/** A .mobileprovision whose entitlements carry push, base64 as Apple hands it over. */
+const withPush = (name: string) => Buffer.from(`${name}<key>aps-environment</key><string>production</string>`).toString('base64');
+
 const crm = (over: Record<string, unknown> = {}) =>
   member({ _id: 'crm1', app: 'CRM', bundle_id: 'com.duncit.crm', profile_uuid: 'U2', profile_name: 'CRM', profile_base64: 'Q1JN', ...over });
 
@@ -196,12 +199,12 @@ describe('isCompanionApp', () => {
 
 describe('Venue Studio signing', () => {
   const venue = (over: Record<string, unknown> = {}) =>
-    member({ _id: 'ven1', app: 'VENUE', bundle_id: 'com.duncit.venuestudio', profile_uuid: 'U3', profile_name: 'Venue', profile_base64: 'VkVO', ...over });
+    member({ _id: 'ven1', app: 'VENUE', bundle_id: 'com.duncit.venuestudio', profile_uuid: 'U3', profile_name: 'Venue', profile_base64: withPush('VEN'), ...over });
 
   it('registers the Venue Studio bundle ID with the member capabilities and makes its profile on the member certificate', async () => {
     lookups(member(), null);
     (ensureBundleId as jest.Mock).mockResolvedValue('bid-venue');
-    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p7', uuid: 'U7', name: 'com duncit venuestudio App Store 1', contentBase64: 'VjI=' });
+    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p7', uuid: 'U7', name: 'com duncit venuestudio App Store 1', contentBase64: withPush('V2') });
     (IosSigningModel.create as jest.Mock).mockImplementation(async (fields) => fields);
 
     const out = await companionIosSigningBundle('VENUE', 'ci@duncit.com');
@@ -211,7 +214,7 @@ describe('Venue Studio signing', () => {
     expect(createAppStoreProfile).toHaveBeenCalledWith('token', 'bid-venue', 'cert1', expect.stringMatching(/^com duncit venuestudio App Store \d+$/));
     expect(IosSigningModel.findOne).toHaveBeenNthCalledWith(2, { app: 'VENUE', bundle_id: 'com.duncit.venuestudio', certificate_id: 'cert1' });
     expect(IosSigningModel.create).toHaveBeenCalledWith(expect.objectContaining({ app: 'VENUE', bundle_id: 'com.duncit.venuestudio', certificate_id: 'cert1' }));
-    expect(out).toMatchObject({ bundle_id: 'com.duncit.venuestudio', profile_uuid: 'U7', profile_base64: 'VjI=', p12_base64: 'P12DATA' });
+    expect(out).toMatchObject({ bundle_id: 'com.duncit.venuestudio', profile_uuid: 'U7', profile_base64: withPush('V2'), p12_base64: 'P12DATA' });
     expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'venueIosSigningGenerated', {
       by: 'ci@duncit.com', bundle_id: 'com.duncit.venuestudio', certificate_serial: 'S1', profile_uuid: 'U7',
     });
@@ -253,7 +256,7 @@ describe('a new studio app’s signing', () => {
   it('makes the Host Studio profile on the member certificate, with the member capabilities, under its own name', async () => {
     lookups(member(), null);
     (ensureBundleId as jest.Mock).mockResolvedValue('bid-host');
-    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p8', uuid: 'U8', name: 'com duncit hoststudio App Store 1', contentBase64: 'SE8=' });
+    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p8', uuid: 'U8', name: 'com duncit hoststudio App Store 1', contentBase64: withPush('HO') });
     (IosSigningModel.create as jest.Mock).mockImplementation(async (fields) => fields);
 
     const out = await companionIosSigningBundle('HOST', 'ci@duncit.com');
@@ -263,6 +266,33 @@ describe('a new studio app’s signing', () => {
     expect(IosSigningModel.create).toHaveBeenCalledWith(expect.objectContaining({ app: 'HOST', bundle_id: 'com.duncit.hoststudio', certificate_id: 'cert1' }));
     expect(out).toMatchObject({ bundle_id: 'com.duncit.hoststudio', profile_uuid: 'U8', p12_base64: 'P12DATA' });
     expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'hostIosSigningGenerated', expect.objectContaining({ bundle_id: 'com.duncit.hoststudio' }));
+  });
+
+  it('makes the profile again when the one on the current certificate lacks push', async () => {
+    const stale = member({ _id: 'club1', app: 'CLUB', bundle_id: 'com.duncit.clubstudio', profile_base64: Buffer.from('<key>get-task-allow</key>').toString('base64') });
+    setEnv({ APP_STORE_CONNECT_CLUB_BUNDLE_ID: 'com.duncit.clubstudio' });
+    lookups(member(), stale);
+    (ensureBundleId as jest.Mock).mockResolvedValue('bid-club');
+    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p6', uuid: 'U6', name: 'com duncit clubstudio App Store 2', contentBase64: withPush('CL') });
+    (IosSigningModel.create as jest.Mock).mockImplementation(async (fields) => fields);
+
+    const out = await companionIosSigningBundle('CLUB', 'ci@duncit.com');
+
+    expect(ensureCapabilities).toHaveBeenCalledWith('token', 'bid-club');
+    expect(out).toMatchObject({ bundle_id: 'com.duncit.clubstudio', profile_uuid: 'U6', profile_base64: withPush('CL') });
+  });
+
+  it('refuses, and keeps nothing, when Apple makes the profile without push', async () => {
+    setEnv({ APP_STORE_CONNECT_GIG_BUNDLE_ID: 'com.duncit.gigjobs' });
+    lookups(member(), null);
+    (ensureBundleId as jest.Mock).mockResolvedValue('bid-gig');
+    (createAppStoreProfile as jest.Mock).mockResolvedValue({ id: 'p5', uuid: 'U5', name: 'com duncit gigjobs App Store 1', contentBase64: 'R0lH' });
+
+    await expect(companionIosSigningBundle('GIG', 'ci')).rejects.toMatchObject({
+      message: 'Apple made the Gig Jobs profile without push notifications. Run the build again in a few minutes.',
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+    expect(IosSigningModel.create).not.toHaveBeenCalled();
   });
 
   it('names the app in the refusal when its bundle ID is not set', async () => {

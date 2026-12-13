@@ -17,6 +17,7 @@ import LocationSubscriptionsPage from './pages/location-subscriptions';
 import PartnersPage from './pages/PartnersPage';
 import UploadSettingsMovedPage from './pages/upload-settings/UploadSettingsMovedPage';
 import BrandingPage from './pages/BrandingPage';
+import LoginPagesPage from './pages/login-pages';
 import BadgesPage from './pages/BadgesPage';
 import SomethingForYouPage from './pages/something-for-you/SomethingForYouPage';
 import { MembershipPlansPage, MembershipSubscribersPage } from './pages/membership';
@@ -72,6 +73,8 @@ export default function App() {
                   <Route path="/upload-settings/mobile" element={<UploadSettingsMovedPage to="/settings/mobile" />} />
                   <Route path="/upload-settings/mweb" element={<UploadSettingsMovedPage to="/settings/mweb" />} />
                   <Route path="/branding" element={<BrandingPage />} />
+                  <Route path="/login-pages/:app" element={<LoginPagesPage />} />
+                  <Route path="/login-pages" element={<Navigate to="/login-pages/duncit" replace />} />
                   <Route path="/rbac/roles" element={<RolesPage />} />
                   <Route path="/profile" element={<ProfilePage />} />
                   <Route path="/settings" element={<SettingsPage />} />

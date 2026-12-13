@@ -1,0 +1,57 @@
+import { GraphQLError } from "graphql";
+import type { AppBuildApp } from "@modules/platform/appBuild/appBuild.model";
+import { STUDIO_APP_LIST } from "@modules/platform/appBuild/appRegistry";
+import { BrandingModel } from "./settings.model";
+
+/**
+ * The pictures across the top of a studio app's login screen (Admin > Login
+ * Pages). Kept on the Branding document beside the member app's own login
+ * backdrop; read by the studio apps on their own query, so a server without it
+ * costs them only the slider (they then show the pictures they ship with),
+ * never the branding query.
+ *
+ * The client twin of these rules is `@duncit/forms/schemas` `studio-login-slides.ts`.
+ */
+export const STUDIO_LOGIN_SLIDES_MAX = 8;
+const HTTPS_URL = /^https:\/\/\S+$/i;
+
+export interface StudioLoginSlides {
+  app: AppBuildApp;
+  image_urls: string[];
+}
+
+const badInput = (message: string) => new GraphQLError(message, { extensions: { code: "BAD_USER_INPUT" } });
+
+/** The app, if it is a studio app; anything else (the member app, the CRM) has no slider here. */
+function studioApp(app: AppBuildApp): AppBuildApp {
+  if (STUDIO_APP_LIST.some((definition) => definition.app === app)) return app;
+  throw badInput(`${app} is not a studio app`);
+}
+
+/** The pictures as stored: trimmed, blanks and repeats dropped, every one https, at most the limit. */
+function cleanUrls(urls: readonly string[]): string[] {
+  const clean = [...new Set(urls.map((url) => url.trim()).filter(Boolean))];
+  if (clean.length > STUDIO_LOGIN_SLIDES_MAX) throw badInput(`A login slider takes at most ${STUDIO_LOGIN_SLIDES_MAX} pictures`);
+  const insecure = clean.find((url) => !HTTPS_URL.test(url));
+  if (insecure) throw badInput("Every login picture must be an https:// address");
+  return clean;
+}
+
+export const studioLoginSlidesService = {
+  /** One studio app's login pictures; none set = an empty list (the app then shows its own). */
+  async get(app: AppBuildApp): Promise<StudioLoginSlides> {
+    studioApp(app);
+    const doc = await BrandingModel.findOne({ singleton_key: "branding" }, { studio_login_slides: 1 }).lean<{
+      studio_login_slides?: Record<string, string[]>;
+    }>();
+    return { app, image_urls: [...(doc?.studio_login_slides?.[app] ?? [])] };
+  },
+
+  /** Replace one studio app's login pictures, in the order given. An empty list puts back the app's own. */
+  async update(app: AppBuildApp, imageUrls: readonly string[]): Promise<StudioLoginSlides> {
+    studioApp(app);
+    const urls = cleanUrls(imageUrls);
+    await BrandingModel.updateOne({ singleton_key: "branding" }, { $set: { [`studio_login_slides.${app}`]: urls } }, { upsert: true });
+    return { app, image_urls: urls };
+  },
+};

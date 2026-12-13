@@ -17,7 +17,7 @@ export interface AttentionItem {
 /**
  * What is waiting on the partner right now — the options carrying a red count
  * in the Studio menu (requests, Auto Pods to review), each opening
- * its own screen. A calm line when nothing is waiting.
+ * its own screen. The dashboard shows it only while something is waiting.
  */
 export function AttentionCard({
   waiting,
@@ -29,50 +29,44 @@ export function AttentionCard({
     <YStack gap={12}>
       <SectionHeader title={t('studioApp.dashboard.attention')} />
       <SurfaceCard>
-        {waiting.length === 0 ? (
-          <Text testID="attention-none" fontSize={14} color="$muted">
-            {t('studioApp.dashboard.attentionNone')}
-          </Text>
-        ) : (
-          <YStack gap={4}>
-            {waiting.map(({ item, count }) => {
-              const label = t(item.labelKey);
-              return (
-                <XStack
-                  key={item.key}
-                  testID={`attention-${item.key}`}
-                  role="button"
-                  aria-label={`${label}, ${count}`}
-                  tabIndex={0}
-                  onPress={() => onOpen(item)}
-                  pressStyle={PRESS_STYLE.row}
+        <YStack gap={4}>
+          {waiting.map(({ item, count }) => {
+            const label = t(item.labelKey);
+            return (
+              <XStack
+                key={item.key}
+                testID={`attention-${item.key}`}
+                role="button"
+                aria-label={`${label}, ${count}`}
+                tabIndex={0}
+                onPress={() => onOpen(item)}
+                pressStyle={PRESS_STYLE.row}
+                alignItems="center"
+                gap={12}
+                paddingVertical={10}
+              >
+                <MaterialIcons name={STUDIO_OPTION_ICON[item.icon]} size={22} color={accent} />
+                <Text flex={1} fontSize={15} fontWeight="600" color="$color">
+                  {label}
+                </Text>
+                <YStack
+                  minWidth={28}
+                  height={24}
+                  paddingHorizontal={8}
+                  borderRadius={999}
+                  backgroundColor="$accent"
                   alignItems="center"
-                  gap={12}
-                  paddingVertical={10}
+                  justifyContent="center"
                 >
-                  <MaterialIcons name={STUDIO_OPTION_ICON[item.icon]} size={22} color={accent} />
-                  <Text flex={1} fontSize={15} fontWeight="600" color="$color">
-                    {label}
+                  <Text fontSize={12} fontWeight="700" color="$onPrimary">
+                    {count}
                   </Text>
-                  <YStack
-                    minWidth={28}
-                    height={24}
-                    paddingHorizontal={8}
-                    borderRadius={999}
-                    backgroundColor="$accent"
-                    alignItems="center"
-                    justifyContent="center"
-                  >
-                    <Text fontSize={12} fontWeight="700" color="$onPrimary">
-                      {count}
-                    </Text>
-                  </YStack>
-                  <MaterialIcons name="chevron-right" size={20} color={muted} />
-                </XStack>
-              );
-            })}
-          </YStack>
-        )}
+                </YStack>
+                <MaterialIcons name="chevron-right" size={20} color={muted} />
+              </XStack>
+            );
+          })}
+        </YStack>
       </SurfaceCard>
     </YStack>
   );

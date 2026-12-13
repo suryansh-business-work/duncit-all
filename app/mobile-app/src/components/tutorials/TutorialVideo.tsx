@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { StyleSheet } from 'react-native';
 import { VideoView } from 'expo-video';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -13,6 +14,11 @@ interface Props {
   title: string;
   thumbnailUrl: string;
   player: ReturnType<typeof useTutorialPlayer>;
+  /** For full screen (VideoView.enterFullscreen). */
+  viewRef: RefObject<VideoView | null>;
+  /** In full screen the system controls take over — the only way out on iOS. */
+  fullscreen: boolean;
+  onFullscreenExit: () => void;
 }
 
 /** The big button in the middle: play while paused, again at the end or after a failure, nothing while it plays. */
@@ -28,7 +34,15 @@ function CenterIcon({ player }: Readonly<{ player: Props['player'] }>) {
  * screen — never cropped — with its own cover blurred behind whatever the
  * video's shape leaves free. mWeb twin: LearningStage.
  */
-export function TutorialVideo({ id, title, thumbnailUrl, player }: Readonly<Props>) {
+export function TutorialVideo({
+  id,
+  title,
+  thumbnailUrl,
+  player,
+  viewRef,
+  fullscreen,
+  onFullscreenExit,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   let label = player.playing ? t('mweb.tutorials.pause') : t('mweb.tutorials.play');
   if (player.ended) label = t('mweb.tutorials.replay');
@@ -43,12 +57,14 @@ export function TutorialVideo({ id, title, thumbnailUrl, player }: Readonly<Prop
         />
       ) : null}
       <VideoView
+        ref={viewRef}
         testID={`tutorial-video-${id}`}
         accessibilityLabel={t('mweb.tutorials.videoLabel', { vars: { title } })}
         player={player.player}
         style={{ ...StyleSheet.absoluteFill, width: '100%', height: '100%' }}
         contentFit="contain"
-        nativeControls={false}
+        nativeControls={fullscreen}
+        onFullscreenExit={onFullscreenExit}
       />
       <YStack
         testID={`tutorial-toggle-${id}`}

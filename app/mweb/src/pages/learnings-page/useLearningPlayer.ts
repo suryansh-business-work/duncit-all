@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { logs } from '@duncit/logs';
+import { bufferedFraction } from '@duncit/utils';
 
 interface Args {
   /** The card on screen — the only one that plays. */
   active: boolean;
   muted: boolean;
+  /** Playback speed (PLAYBACK_RATES). */
+  rate: number;
   /** The browser refused to play with sound (no tap on the page yet). */
   onSoundBlocked: () => void;
   onProgress: (position: number, duration: number) => void;
@@ -16,12 +19,19 @@ const isSoundRefusal = (error: unknown, video: HTMLVideoElement) =>
 
 const finite = (value: number) => (Number.isFinite(value) && value > 0 ? value : 0);
 
+/** How much of the bar is loaded around the playhead (0..1), from the element's buffered ranges. */
+const loadedShare = (video: HTMLVideoElement) => {
+  const { buffered } = video;
+  const ranges = Array.from({ length: buffered.length }, (_, index) => ({ start: buffered.start(index), end: buffered.end(index) }));
+  return bufferedFraction(ranges, video.duration, video.currentTime);
+};
+
 /**
  * One Learnings video's playback: it plays while its card is on screen, pauses
  * on a tap and stays paused until the next one, and reports where it is.
  * Native twin: useTutorialPlayer.
  */
-export function useLearningPlayer({ active, muted, onSoundBlocked, onProgress, onEnded }: Args) {
+export function useLearningPlayer({ active, muted, rate, onSoundBlocked, onProgress, onEnded }: Args) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [buffering, setBuffering] = useState(false);
@@ -30,11 +40,21 @@ export function useLearningPlayer({ active, muted, onSoundBlocked, onProgress, o
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [portrait, setPortrait] = useState(true);
+  const [buffered, setBuffered] = useState(0);
 
   // React only writes `muted` as the initial attribute, so a later toggle is set on the element.
   useEffect(() => {
     if (ref.current) ref.current.muted = muted;
   }, [muted]);
+
+  // The default rate too: a reload (a retry, a new src) resets playbackRate to it.
+  useEffect(() => {
+    const video = ref.current;
+    if (video) {
+      video.defaultPlaybackRate = rate;
+      video.playbackRate = rate;
+    }
+  }, [rate]);
 
   const play = useCallback(async () => {
     const video = ref.current;
@@ -97,8 +117,10 @@ export function useLearningPlayer({ active, muted, onSoundBlocked, onProgress, o
     onTimeUpdate: (event: SyntheticEvent<HTMLVideoElement>) => {
       const video = event.currentTarget;
       setPosition(video.currentTime);
+      setBuffered(loadedShare(video));
       onProgress(video.currentTime, video.duration);
     },
+    onProgress: (event: SyntheticEvent<HTMLVideoElement>) => setBuffered(loadedShare(event.currentTarget)),
     onPlay: () => {
       setPlaying(true);
       setEnded(false);
@@ -118,5 +140,5 @@ export function useLearningPlayer({ active, muted, onSoundBlocked, onProgress, o
     },
   };
 
-  return { ref, handlers, playing, buffering, ended, failed, position, duration, portrait, toggle, seek };
+  return { ref, handlers, playing, buffering, ended, failed, position, duration, buffered, portrait, toggle, seek };
 }

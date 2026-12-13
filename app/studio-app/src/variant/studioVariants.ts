@@ -45,6 +45,11 @@ export interface StudioAppCopy {
   noAccessTitle: string;
   noAccessBody: string;
   cta: string;
+  /** Its sign-in screen's line under the welcome, and the three labels under that. */
+  loginSubtitle: string;
+  loginChipEvents: string;
+  loginChipPeople: string;
+  loginChipPlace: string;
 }
 
 export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
@@ -62,6 +67,10 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       noAccessTitle: 'studioApp.apps.venue.noAccessTitle',
       noAccessBody: 'studioApp.apps.venue.noAccessBody',
       cta: 'studioApp.apps.venue.cta',
+      loginSubtitle: 'studioApp.apps.venue.loginSubtitle',
+      loginChipEvents: 'studioApp.apps.venue.loginChipEvents',
+      loginChipPeople: 'studioApp.apps.venue.loginChipPeople',
+      loginChipPlace: 'studioApp.apps.venue.loginChipPlace',
     },
   },
   host: {
@@ -78,6 +87,10 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       noAccessTitle: 'studioApp.apps.host.noAccessTitle',
       noAccessBody: 'studioApp.apps.host.noAccessBody',
       cta: 'studioApp.apps.host.cta',
+      loginSubtitle: 'studioApp.apps.host.loginSubtitle',
+      loginChipEvents: 'studioApp.apps.host.loginChipEvents',
+      loginChipPeople: 'studioApp.apps.host.loginChipPeople',
+      loginChipPlace: 'studioApp.apps.host.loginChipPlace',
     },
   },
   club: {
@@ -94,6 +107,10 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       noAccessTitle: 'studioApp.apps.club.noAccessTitle',
       noAccessBody: 'studioApp.apps.club.noAccessBody',
       cta: 'studioApp.apps.club.cta',
+      loginSubtitle: 'studioApp.apps.club.loginSubtitle',
+      loginChipEvents: 'studioApp.apps.club.loginChipEvents',
+      loginChipPeople: 'studioApp.apps.club.loginChipPeople',
+      loginChipPlace: 'studioApp.apps.club.loginChipPlace',
     },
   },
   brand: {
@@ -110,6 +127,10 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       noAccessTitle: 'studioApp.apps.brand.noAccessTitle',
       noAccessBody: 'studioApp.apps.brand.noAccessBody',
       cta: 'studioApp.apps.brand.cta',
+      loginSubtitle: 'studioApp.apps.brand.loginSubtitle',
+      loginChipEvents: 'studioApp.apps.brand.loginChipEvents',
+      loginChipPeople: 'studioApp.apps.brand.loginChipPeople',
+      loginChipPlace: 'studioApp.apps.brand.loginChipPlace',
     },
   },
   gig: {
@@ -126,6 +147,10 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       noAccessTitle: 'studioApp.apps.gig.noAccessTitle',
       noAccessBody: 'studioApp.apps.gig.noAccessBody',
       cta: 'studioApp.apps.gig.cta',
+      loginSubtitle: 'studioApp.apps.gig.loginSubtitle',
+      loginChipEvents: 'studioApp.apps.gig.loginChipEvents',
+      loginChipPeople: 'studioApp.apps.gig.loginChipPeople',
+      loginChipPlace: 'studioApp.apps.gig.loginChipPlace',
     },
   },
 };

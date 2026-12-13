@@ -31,6 +31,7 @@ export const toTutorialPub = (doc: ITutorial, flags: ViewerFlags = NO_FLAGS) => 
     thumbnail_url: doc.thumbnail_url ?? '',
     duration_sec: doc.duration_sec ?? 0,
     status: doc.status,
+    apps: doc.apps ?? [],
     sort_order: doc.sort_order ?? 0,
     like_count: count(doc.like_count),
     comment_count: count(doc.comment_count),

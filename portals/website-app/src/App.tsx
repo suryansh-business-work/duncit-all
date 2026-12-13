@@ -15,6 +15,8 @@ import {
   ReelsPage,
   ReelSettingsPage,
   EarnPage,
+  AppsPage,
+  AppDetailPage,
 } from './pages/website';
 import { CmsEditorPage, EntryEditorPage, SitesPage, SiteWorkspacePage } from './pages/cms';
 import AppShell from './components/AppShell';
@@ -41,6 +43,8 @@ export default function App() {
       <Route path="/reels" element={authed(<ReelsPage />)} />
       <Route path="/reels/settings" element={authed(<ReelSettingsPage />)} />
       <Route path="/earn" element={authed(<EarnPage />)} />
+      <Route path="/apps" element={authed(<AppsPage />)} />
+      <Route path="/apps/:appId" element={authed(<AppDetailPage />)} />
       <Route path="/sites" element={authed(<SitesPage />)} />
       <Route path="/sites/:siteId" element={authed(<SiteWorkspacePage />)} />
       <Route path="/sites/:siteId/:target/:docId/design" element={authed(<CmsEditorPage />)} />

@@ -1,0 +1,62 @@
+---
+name: '@duncit/tutorial-form'
+summary: 'The Learning editor (title, topic, language, video, cover, order, and the duncit.com/apps pages it is listed on) written once for the Support console''s Learnings and the Website console''s Apps › Learning videos, with the studio app names its app select is filled from.'
+category: 'domain'
+zeroDeps: false
+coverageGate: true
+consumers:
+  - 'portals/support'
+  - 'portals/website-app'
+exports:
+  - 'TutorialForm'
+  - 'TutorialAppsField'
+  - 'toAppList'
+  - 'TUTORIAL_TITLE_MAX'
+  - 'TUTORIAL_DESCRIPTION_MAX'
+  - 'tutorialSchema'
+  - 'blankTutorialValues'
+  - 'toTutorialFormValues'
+  - 'toTutorialInput'
+  - 'MEMBER_APP_ID'
+  - 'TUTORIAL_STUDIO_APPS'
+  - 'useTutorialAppOptions'
+  - 'saveErrorMessage'
+  - 'TutorialTitleCell'
+  - 'useTutorialTranslation'
+---
+
+# @duncit/tutorial-form
+
+One Learning editor for two consoles. Support › Learnings (`portals/support`) writes every Learning; Website › Apps › Learning videos (`portals/website-app`) writes the ones listed on one app's page on duncit.com/apps. Both send the same `createTutorial` / `updateTutorial` input and read the same rules, so a Learning saved from either console is the same record.
+
+## The form
+
+```tsx
+import { TutorialForm, blankTutorialValues, useTutorialAppOptions } from '@duncit/tutorial-form';
+
+const apps = useTutorialAppOptions();
+
+<TutorialForm
+  initialValues={blankTutorialValues(topics[0]?.value, ['venue'])}
+  topicOptions={topics}
+  appOptions={apps.options}
+  settings={settings} // Learnings › Settings, or null where the console cannot read them
+  topicsHref="/learnings/topics" // optional: links shown only where the console has those pages
+  settingsHref="/learnings/settings"
+  submitting={saving}
+  errorMessage={error}
+  onSubmit={(values) => save(toTutorialInput(values))}
+  onCancel={close}
+/>;
+```
+
+- `tutorialSchema(t, settings, savedVideoUrl)` is the shared Zod schema. With `settings` it also checks the video length and the required cover and description; without them the server still applies the limits and says why it refuses.
+- `apps` lists the duncit.com/apps pages the Learning plays on: `MEMBER_APP_ID` (`duncit`) for the member app, then the studio app ids (`venue`, `host`, `club`, `brand`, `gig`). Duplicates are dropped before saving.
+- `useTutorialAppOptions()` reads the studio app names from the public `studioApps` query (`TUTORIAL_STUDIO_APPS`) and puts the member app first. `labelOf(id)` falls back to the id while the names load.
+- The video goes through `@duncit/media-picker`'s upload dialog (device only), and its length is read off the preview.
+
+## Other exports
+
+- `TutorialTitleCell` draws a Learning in a table row: its cover (or a video icon), its title and its description.
+- `saveErrorMessage(cause, fallback)` turns a refused save into one sentence. A server message that explains itself (bad input, a duplicate) is shown as it is; anything else shows the fallback.
+- `useTutorialTranslation()` reads the `support.tutorials.*` copy from the server first and the bundled English second, so the form reads the same in both consoles.

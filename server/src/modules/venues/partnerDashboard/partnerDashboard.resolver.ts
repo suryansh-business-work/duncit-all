@@ -4,7 +4,7 @@ import { partnerDashboardService } from './partnerDashboard.service';
 
 export const partnerDashboardResolvers = {
   Query: {
-    partnerDashboard: async (_p: unknown, args: { from: string; to: string }, ctx: GraphQLContext) => {
+    partnerDashboard: async (_p: unknown, args: { from: string; to: string; venue_id?: string | null }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
       return partnerDashboardService.get(user.id, args);
     },
@@ -12,9 +12,9 @@ export const partnerDashboardResolvers = {
       const user = requireAuth(ctx);
       return partnerDashboardService.venueStats(user.id, args.venue_id);
     },
-    partnerEcommStats: async (_p: unknown, args: { brand_doc_id?: string | null }, ctx: GraphQLContext) => {
+    partnerEcommStats: async (_p: unknown, args: { brand_doc_id?: string | null; from?: string | null; to?: string | null }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
-      return partnerDashboardService.ecommStats(user.id, args.brand_doc_id);
+      return partnerDashboardService.ecommStats(user.id, args.brand_doc_id, args);
     },
   },
 };

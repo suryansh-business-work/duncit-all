@@ -1,4 +1,4 @@
-import { listAppleReleases } from '../../storeRelease.apple';
+import { AppleAppMissingError, listAppleReleases } from '../../storeRelease.apple';
 import { asc, ascToken, findApp } from '../../appStoreConnect.gateway';
 import { requireAscConfig } from '../../iosSigning.service';
 
@@ -18,7 +18,11 @@ describe('listAppleReleases', () => {
   it('fails with Apple-style words when the app is not on App Store Connect', async () => {
     arrange({}, {});
     (findApp as jest.Mock).mockResolvedValue(null);
-    await expect(listAppleReleases()).rejects.toThrow('App Store Connect has no app with bundle ID com.duncit.app.');
+    const failure = listAppleReleases();
+    await expect(failure).rejects.toThrow('App Store Connect has no app with bundle ID com.duncit.app.');
+    // Typed, so the scheduler can tell "not set up yet" from a failed read.
+    await expect(failure).rejects.toBeInstanceOf(AppleAppMissingError);
+    await expect(failure).rejects.toMatchObject({ name: 'AppleAppMissingError', bundleId: 'com.duncit.app' });
     expect(findApp).toHaveBeenCalledWith('jwt', 'com.duncit.app');
   });
 

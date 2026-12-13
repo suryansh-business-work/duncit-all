@@ -6,6 +6,7 @@ import { fakePlayer, tutorialItem } from '@/utils/__mocks__/tutorial-fixture';
 import {
   MobileMarkTutorialWatchedDocument,
   MobileRecordTutorialPlayDocument,
+  MobileTutorialCaptionsDocument,
   MobileTutorialOptionsDocument,
   MobileTutorialsDocument,
   MobileTutorialTopicsDocument,
@@ -82,6 +83,8 @@ let topics: { id: string; key: string; label: string }[];
 
 const answer = async (document: unknown, variables: Record<string, unknown>) => {
   if (document === MobileTutorialTopicsDocument) return { tutorialTopics: topics };
+  // Subtitles never arrive here (TutorialPlayerControls.test covers them).
+  if (document === MobileTutorialCaptionsDocument) return new Promise(() => undefined);
   if (document === MobileTutorialOptionsDocument) {
     return { tutorialOptions: { ...DEFAULT_TUTORIAL_OPTIONS, allow_download: true } };
   }

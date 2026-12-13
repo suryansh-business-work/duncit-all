@@ -6,6 +6,7 @@ import AlternateEmailIcon from '@mui/icons-material/AlternateEmail';
 import AnalyticsIcon from '@mui/icons-material/Analytics';
 import AndroidIcon from '@mui/icons-material/Android';
 import AppleIcon from '@mui/icons-material/Apple';
+import AppsIcon from '@mui/icons-material/Apps';
 import InstallMobileIcon from '@mui/icons-material/InstallMobile';
 import ArticleIcon from '@mui/icons-material/Article';
 import BackupIcon from '@mui/icons-material/Backup';
@@ -100,6 +101,7 @@ const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   analytics: AnalyticsIcon,
   android: AndroidIcon,
   apple: AppleIcon,
+  apps: AppsIcon,
   installMobile: InstallMobileIcon,
   hearing: HearingIcon,
   article: ArticleIcon,

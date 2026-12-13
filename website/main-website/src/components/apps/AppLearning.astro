@@ -1,0 +1,23 @@
+---
+// "Learning videos" on an app's page, laid out like a course (player left,
+// playlist right, details under the player). The body is a slot: built as a
+// skeleton, filled by the site server from the API (lib/apps-route.ts), or by
+// scripts/apps/page.ts when the server could not.
+import type { Translator } from '@duncit/i18n';
+import type { LearningCopy } from '../../lib/apps-copy';
+import { learningHtml, slotHtml } from '../../lib/apps-render';
+
+interface Props {
+  name: string;
+  copy: LearningCopy;
+  t: Translator['t'];
+}
+
+const { name, copy, t } = Astro.props;
+---
+
+<section data-app-learning class="not-prose mt-12" aria-labelledby="appLearningHeading">
+  <h2 id="appLearningHeading" class="headline text-[1.5rem] text-ink sm:text-[1.8rem]">{t('website.main.apps.learning.heading')}</h2>
+  <p class="mt-1 max-w-2xl text-sm text-ink-soft">{t('website.main.apps.learning.intro', { vars: { name } })}</p>
+  <div data-app-slot="learning"><Fragment set:html={slotHtml('learning', learningHtml('loading', copy))} /></div>
+</section>

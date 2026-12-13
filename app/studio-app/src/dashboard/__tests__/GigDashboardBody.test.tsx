@@ -47,3 +47,11 @@ it('shows only the app’s own quick actions, in its order', () => {
   expect(screen.getByTestId('quick-action-gigs-browse')).toBeTruthy();
   expect(screen.queryByTestId('quick-action-not-a-gig-action')).toBeNull();
 });
+
+it('says under each way in what it does', () => {
+  mockOptions = gigOptions(['gigs-browse', { route: 'GigJobs' }]);
+  renderWithProviders(<GigDashboardBody studio={STUDIO_VARIANTS.gig} />);
+  const row = screen.getByTestId('quick-action-gigs-browse');
+  expect(row.props.accessibilityHint).toBeTruthy();
+  expect(screen.getByText(row.props.accessibilityHint)).toBeTruthy();
+});

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_TUTORIAL_OPTIONS,
   NO_TUTORIAL_FILTERS,
+  TUTORIAL_CAPTION_LABEL_KEYS,
   TUTORIAL_FILTER_PARAMS,
   TUTORIAL_LANGUAGE_OPTIONS,
   TUTORIAL_PAGE_SIZE,
@@ -191,6 +192,16 @@ describe('TUTORIAL_LANGUAGE_OPTIONS', () => {
       { value: 'en', labelKey: 'mweb.tutorials.languageEnglish' },
       { value: 'hi', labelKey: 'mweb.tutorials.languageHindi' },
     ]);
+  });
+});
+
+describe('TUTORIAL_CAPTION_LABEL_KEYS', () => {
+  it('names every subtitles choice, off included, with a literal key', () => {
+    expect(TUTORIAL_CAPTION_LABEL_KEYS).toEqual({
+      en: 'mweb.tutorials.captionsEn',
+      hi: 'mweb.tutorials.captionsHi',
+      off: 'mweb.tutorials.captionsOff',
+    });
   });
 });
 

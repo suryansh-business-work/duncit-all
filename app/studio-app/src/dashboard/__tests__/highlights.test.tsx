@@ -1,32 +1,56 @@
-import { render, screen } from '@testing-library/react-native';
+import { screen } from '@testing-library/react-native';
 
+import type { DashboardVenue } from '@/hooks/useStudioDashboards';
+import { VenueStatus } from '@/generated/graphql/graphql';
 import { renderWithProviders } from '@/utils/test-utils';
 import { STUDIO_APP_IDS } from '@studio/variant/studioVariants';
+
+import type { StudioEarnings } from '../earnings/useStudioEarnings';
 import { HIGHLIGHTS } from '../highlights';
 import { BrandHighlights } from '../highlights/BrandHighlights';
 import { ClubHighlights } from '../highlights/ClubHighlights';
+import type { HighlightsProps } from '../highlights/HighlightsSection';
 import { HostHighlights } from '../highlights/HostHighlights';
 import { VenueHighlights } from '../highlights/VenueHighlights';
+import type { DashboardWindow } from '../period/dashboardPeriod';
 
 let mockHost: {
-  stats: { total: number; upcoming: number; paid: number };
-  earnings: { total: number } | null;
+  stats: { upcoming: number };
+  wallet: { balance: number; currency_symbol: string } | null;
+  earnings: { pending_amount: number; currency_symbol: string } | null;
 };
+let mockVenueStats = { pending_requests: 2, booked_slots: 6, booked_earning: 4500 };
+let mockKpis: {
+  total_pods: number;
+  total_bookings: number;
+  fill_rate: number;
+  new_followers: number;
+} | null;
 let mockProductsVisible = true;
 let mockProducts: { available_count: number }[] = [];
+const mockVenueStatsFor = jest.fn();
+const mockKpisFor = jest.fn();
 const mockEcommDashboard = jest.fn();
-const mockClubDashboard = jest.fn();
 
 jest.mock('@/hooks/useHostDashboard', () => ({ useHostDashboard: () => mockHost }));
-jest.mock('@/hooks/useClubAdminDashboard', () => ({
-  useClubAdminDashboard: (range: string) => {
-    mockClubDashboard(range);
-    return {
-      data: {
-        clubs: [{ id: 'c1' }, { id: 'c2' }, { id: 'c3' }],
-        kpis: { total_pods: 14, total_bookings: 120, total_attendees: 96 },
-      },
-    };
+jest.mock('@/hooks/useVenueOwnerStats', () => ({
+  useVenueOwnerStats: (venueId: string | null) => {
+    mockVenueStatsFor(venueId);
+    return { stats: mockVenueStats };
+  },
+}));
+jest.mock('@/components/venue-pricing/UpcomingBookingsCard', () => {
+  const { Text } = jest.requireActual('react-native');
+  return {
+    UpcomingBookingsCard: ({ venueId }: { venueId: string }) => (
+      <Text testID="upcoming-bookings">{venueId}</Text>
+    ),
+  };
+});
+jest.mock('../highlights/useClubKpis', () => ({
+  useClubKpis: (window: unknown) => {
+    mockKpisFor(window);
+    return mockKpis;
   },
 }));
 jest.mock('@/hooks/useProductVisibility', () => ({
@@ -38,94 +62,157 @@ jest.mock('@/hooks/useStudioDashboards', () => ({
     return { products: mockProducts };
   },
 }));
-jest.mock('@/components/studio/StatTile', () => {
-  const { Text } = jest.requireActual('react-native');
-  return {
-    StatTile: ({ label, value }: { label: string; value: number }) => (
-      <Text testID={`stat-${label}`}>{String(value)}</Text>
-    ),
-  };
+
+const WINDOW: DashboardWindow = {
+  from: 'a',
+  to: 'b',
+  days: { from: '2026-09-01', to: '2026-11-30' },
+};
+const EARNED: StudioEarnings = { currency: '₹', total: 9000, bars: [], pods: 4 };
+const VENUE = { id: 'v1', status: 'APPROVED' } as DashboardVenue;
+const props = (over: Partial<HighlightsProps> = {}): HighlightsProps => ({
+  window: WINDOW,
+  earnings: EARNED,
+  venue: null,
+  ...over,
 });
-jest.mock('@/components/earnings/EarningsSummaryTiles', () => {
-  const { Text } = jest.requireActual('react-native');
-  return {
-    EarningsSummaryTiles: ({ summary }: { summary: { total: number } }) => (
-      <Text testID="earnings-summary">{String(summary.total)}</Text>
-    ),
-  };
-});
+const value = (id: string) => screen.getByTestId(`${id}-value`);
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockHost = { stats: { total: 9, upcoming: 3, paid: 5 }, earnings: { total: 4200 } };
+  mockHost = {
+    stats: { upcoming: 3 },
+    wallet: { balance: 1250, currency_symbol: '₹' },
+    earnings: { pending_amount: 800, currency_symbol: '₹' },
+  };
+  mockVenueStats = { pending_requests: 2, booked_slots: 6, booked_earning: 4500 };
+  mockKpis = { total_pods: 14, total_bookings: 120, fill_rate: 0.756, new_followers: 9 };
   mockProductsVisible = true;
   mockProducts = [{ available_count: 4 }, { available_count: 0 }, { available_count: 1 }];
 });
 
 describe('HIGHLIGHTS', () => {
-  it('gives every studio its own block', () => {
-    expect(Object.keys(HIGHLIGHTS).sort()).toEqual([...STUDIO_APP_IDS].sort());
-    expect(HIGHLIGHTS).toMatchObject({
+  it('gives every studio but Gig Jobs its own block', () => {
+    expect(Object.keys(HIGHLIGHTS).sort()).toEqual(
+      STUDIO_APP_IDS.filter((id) => id !== 'gig').sort(),
+    );
+    expect(HIGHLIGHTS).toEqual({
       venue: VenueHighlights,
       host: HostHighlights,
       club: ClubHighlights,
       brand: BrandHighlights,
     });
   });
+});
 
-  it('shows no figures in Gig Jobs', () => {
-    expect(render(<HIGHLIGHTS.gig />).toJSON()).toBeNull();
+describe('VenueHighlights', () => {
+  it('shows the picked venue’s pods, requests, booked slots and their value, with a hint under each', () => {
+    renderWithProviders(<VenueHighlights {...props({ venue: VENUE })} />);
+    expect(mockVenueStatsFor).toHaveBeenCalledWith('v1');
+    expect(screen.getByText('Key numbers')).toBeTruthy();
+    expect(value('venue-pods')).toHaveTextContent('4');
+    expect(value('venue-requests')).toHaveTextContent('2');
+    expect(value('venue-booked')).toHaveTextContent('6');
+    expect(value('venue-booked-amount')).toHaveTextContent('₹4,500');
+    expect(screen.getByText('Booking requests waiting for your reply')).toBeTruthy();
+    expect(screen.getByTestId('upcoming-bookings')).toHaveTextContent('v1');
+    expect(screen.queryByTestId('venue-not-live')).toBeNull();
+  });
+
+  it('says a venue is not live until Duncit approves it', () => {
+    renderWithProviders(
+      <VenueHighlights
+        {...props({ venue: { ...VENUE, status: VenueStatus.Submitted } as DashboardVenue })}
+      />,
+    );
+    expect(screen.getByTestId('venue-not-live')).toHaveTextContent(/not live yet/);
+  });
+
+  it('holds the period figures as a dash until the earnings arrive', () => {
+    renderWithProviders(<VenueHighlights {...props({ venue: VENUE, earnings: null })} />);
+    expect(value('venue-pods')).toHaveTextContent('–');
+    expect(value('venue-booked-amount')).toHaveTextContent('–');
+    expect(value('venue-requests')).toHaveTextContent('2');
+  });
+
+  it('shows nothing before a venue is picked', () => {
+    renderWithProviders(<VenueHighlights {...props()} />);
+    expect(mockVenueStatsFor).toHaveBeenCalledWith(null);
+    expect(screen.queryByTestId('studio-highlights')).toBeNull();
   });
 });
 
 describe('HostHighlights', () => {
-  it('shows all, upcoming and paid pods under "At a glance", then the earnings', () => {
-    renderWithProviders(<HostHighlights />);
-    expect(screen.getByTestId('studio-highlights')).toBeTruthy();
-    expect(screen.getByText('At a glance')).toBeTruthy();
-    expect(screen.getByTestId('stat-Pods')).toHaveTextContent('9');
-    expect(screen.getByTestId('stat-Upcoming')).toHaveTextContent('3');
-    expect(screen.getByTestId('stat-Paid pods')).toHaveTextContent('5');
-    expect(screen.getByTestId('earnings-summary')).toHaveTextContent('4200');
+  it('shows pods in the period, pods ahead, the payout waiting and the wallet', () => {
+    renderWithProviders(<HostHighlights {...props()} />);
+    expect(value('host-pods')).toHaveTextContent('4');
+    expect(value('host-upcoming')).toHaveTextContent('3');
+    expect(value('host-pending')).toHaveTextContent('₹800');
+    expect(value('host-wallet')).toHaveTextContent('₹1,250');
+    expect(screen.getByText('What you can withdraw now')).toBeTruthy();
   });
 
-  it('leaves the earnings out until they have loaded', () => {
-    mockHost = { ...mockHost, earnings: null };
-    renderWithProviders(<HostHighlights />);
-    expect(screen.getByTestId('stat-Pods')).toHaveTextContent('9');
-    expect(screen.queryByTestId('earnings-summary')).toBeNull();
+  it('holds each figure as a dash until it arrives', () => {
+    mockHost = { ...mockHost, wallet: null, earnings: null };
+    renderWithProviders(<HostHighlights {...props({ earnings: null })} />);
+    expect(value('host-pods')).toHaveTextContent('–');
+    expect(value('host-pending')).toHaveTextContent('–');
+    expect(value('host-wallet')).toHaveTextContent('–');
   });
 });
 
 describe('ClubHighlights', () => {
-  it('shows the last 30 days across the admin’s clubs', () => {
-    renderWithProviders(<ClubHighlights />);
-    expect(mockClubDashboard).toHaveBeenCalledWith('30d');
-    expect(screen.getByTestId('stat-Clubs')).toHaveTextContent('3');
-    expect(screen.getByTestId('stat-Pods')).toHaveTextContent('14');
-    expect(screen.getByTestId('stat-Bookings')).toHaveTextContent('120');
-    expect(screen.getByTestId('stat-Attendees')).toHaveTextContent('96');
+  it('reads the admin’s clubs over the dashboard period, fill as a whole percent', () => {
+    renderWithProviders(<ClubHighlights {...props()} />);
+    expect(mockKpisFor).toHaveBeenCalledWith(WINDOW);
+    expect(value('club-pods')).toHaveTextContent('14');
+    expect(value('club-bookings')).toHaveTextContent('120');
+    expect(value('club-fill')).toHaveTextContent('76%');
+    expect(value('club-followers')).toHaveTextContent('9');
+  });
+
+  it('holds the figures as a dash until they arrive', () => {
+    mockKpis = null;
+    renderWithProviders(<ClubHighlights {...props()} />);
+    for (const id of ['club-pods', 'club-bookings', 'club-fill', 'club-followers']) {
+      expect(value(id)).toHaveTextContent('–');
+    }
   });
 });
 
 describe('BrandHighlights', () => {
-  it('counts the products listed and the ones in stock', () => {
-    renderWithProviders(<BrandHighlights />);
+  const brand: StudioEarnings = {
+    currency: '₹',
+    total: 900,
+    bars: [],
+    orders: 7,
+    items: 11,
+    gross: 1000,
+  };
+
+  it('shows orders, items and sales for the period, and the products in stock now', () => {
+    renderWithProviders(<BrandHighlights {...props({ earnings: brand })} />);
     expect(mockEcommDashboard).toHaveBeenCalledWith(true);
-    expect(screen.getByTestId('stat-Products')).toHaveTextContent('3');
-    expect(screen.getByTestId('stat-In stock')).toHaveTextContent('2');
+    expect(value('brand-orders')).toHaveTextContent('7');
+    expect(value('brand-items')).toHaveTextContent('11');
+    expect(value('brand-gross')).toHaveTextContent('₹1,000');
+    expect(value('brand-stock')).toHaveTextContent('2/3');
   });
 
-  it('shows zero in stock when every product has sold out', () => {
-    mockProducts = [{ available_count: 0 }];
-    renderWithProviders(<BrandHighlights />);
-    expect(screen.getByTestId('stat-Products')).toHaveTextContent('1');
-    expect(screen.getByTestId('stat-In stock')).toHaveTextContent('0');
+  it('reads missing sales as nothing, and dashes until the earnings arrive', () => {
+    renderWithProviders(
+      <BrandHighlights {...props({ earnings: { ...brand, gross: undefined } })} />,
+    );
+    expect(value('brand-gross')).toHaveTextContent('₹0');
+    screen.unmount();
+    renderWithProviders(<BrandHighlights {...props({ earnings: null })} />);
+    expect(value('brand-orders')).toHaveTextContent('–');
+    expect(value('brand-gross')).toHaveTextContent('–');
   });
 
   it('asks for nothing and shows nothing while products are off in Admin', () => {
     mockProductsVisible = false;
-    renderWithProviders(<BrandHighlights />);
+    renderWithProviders(<BrandHighlights {...props({ earnings: brand })} />);
     expect(mockEcommDashboard).toHaveBeenCalledWith(false);
     expect(screen.queryByTestId('studio-highlights')).toBeNull();
   });

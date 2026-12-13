@@ -595,6 +595,13 @@ export const OPENAI_TASKS = {
     description: 'Translates the captions of a simulator video.',
     when_off: TECH_ERROR,
   },
+  'video_captions.translate': {
+    label: 'Video captions translation',
+    module: 'Website',
+    description:
+      'Translates the auto-made subtitles of a Learning or an app promo video into the other language (English ↔ Hindi) for duncit.com/apps and the apps’ Learnings players.',
+    when_off: 'Only the spoken language gets subtitles; the other language’s track is marked failed and can be written by hand in the Website portal.',
+  },
 } as const satisfies Record<string, OpenAiTaskMeta>;
 
 export type OpenAiTaskKey = keyof typeof OPENAI_TASKS;

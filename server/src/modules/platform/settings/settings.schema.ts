@@ -677,7 +677,21 @@ export const settingsTypeDefs = gql`
     """
     studioOptionFlags(studio: StudioFlagStudio!): [FeatureFlag!]!
     branding: Branding!
+    """
+    The pictures across the top of a studio app's login screen (Admin > Login
+    Pages), in order. Public: the login screen asks before anyone signs in. An
+    empty list means the app shows the pictures it ships with. Only the studio
+    apps (VENUE, HOST, CLUB, BRAND, GIG) have one.
+    """
+    studioLoginSlides(app: AppBuildApp!): StudioLoginSlides!
     appVersionInfo: AppVersionInfo!
+  }
+
+  "One studio app's login slider."
+  type StudioLoginSlides {
+    app: AppBuildApp!
+    "https:// picture addresses, in slider order. Empty = the app's own pictures."
+    image_urls: [String!]!
   }
 
   extend type Mutation {
@@ -709,6 +723,12 @@ export const settingsTypeDefs = gql`
     updateBranding(input: UpdateBrandingInput!): Branding!
     "Replace the global Pod Shop slider media (managed from the products portal)."
     updatePodShopSlider(input: [PodShopSliderMediaInput!]!): [PodShopSliderMedia!]!
+    """
+    Replace a studio app's login pictures (Admin > Login Pages), in the order
+    given: at most 8, each an https:// address. An empty list puts back the
+    pictures the app ships with.
+    """
+    updateStudioLoginSlides(app: AppBuildApp!, image_urls: [String!]!): StudioLoginSlides!
     "Replace the occasional-icon windows (Marketing → Occasions → App icons)."
     updateOccasionalIcons(input: [OccasionalIconInput!]!): [OccasionalIcon!]!
   }

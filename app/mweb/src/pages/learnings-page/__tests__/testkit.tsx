@@ -5,7 +5,7 @@ import { ConfirmProvider } from '@duncit/dialogs';
 import { DEFAULT_TUTORIAL_OPTIONS, type TutorialOptionFlags } from '@duncit/utils';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import LearningsPage from '..';
-import { LEARNINGS_FEED, LEARNING_OPTIONS, LEARNING_TOPICS, type LearningCard } from '../queries';
+import { LEARNINGS_FEED, LEARNING_CAPTIONS, LEARNING_OPTIONS, LEARNING_TOPICS, type LearningCard, type LearningCaptionsData } from '../queries';
 
 /** A feed row as the server sends it — typename included, so the mock cache behaves like the real one. */
 export const card = (over: Partial<LearningCard> = {}): LearningCard & { __typename: 'Tutorial' } => ({
@@ -66,6 +66,19 @@ export const optionsMock = (over: Partial<TutorialOptionFlags> = {}): MockedResp
   maxUsageCount: 5,
 });
 
+/** Answers every subtitles request with these tracks (none by default), and remembers which video asked. */
+export const captionsMock = (tracks: LearningCaptionsData['videoCaptions'] = [], asked: string[] = []): MockedResponse => ({
+  request: {
+    query: LEARNING_CAPTIONS,
+    variables: (variables) => {
+      asked.push(String(variables.owner_id));
+      return true;
+    },
+  },
+  result: { data: { videoCaptions: tracks.map((track) => ({ __typename: 'VideoCaptionTrack', ...track, cues: track.cues.map((cue) => ({ __typename: 'VideoCaptionCue', ...cue })) })) } },
+  maxUsageCount: 30,
+});
+
 const Where = () => {
   const { pathname, search } = useLocation();
   return <p data-testid="where">{pathname + search}</p>;
@@ -91,4 +104,5 @@ export const page = (rows: LearningCard[] = [card()], options: Partial<TutorialO
   feedMock(rows),
   topicsMock(),
   optionsMock(options),
+  captionsMock(),
 ];

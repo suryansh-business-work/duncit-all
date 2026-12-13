@@ -58,8 +58,19 @@ const cjsPins = {
   'engine.io-client': 'engine.io-client/build/cjs/index.js',
 };
 
+/** Member imports a studio app replaces, by the exact specifier member files use. */
+const OVERRIDES = {
+  '@/components/AppHeader': path.join(OWN_SRC, 'overrides/AppHeader.tsx'),
+  // The member translator, with the sign-in screen's words in this app's own voice.
+  '@/hooks/useTranslation': path.join(OWN_SRC, 'overrides/useTranslation.ts'),
+  // The member sign-in screens' hero: this app's picture slider (src/login).
+  '@/components/AuthBackground': path.join(OWN_SRC, 'login/index.ts'),
+};
+
 /** Where an aliased specifier points, or null for an ordinary import. */
 function aliasTarget(moduleName) {
+  // Member modules a studio app answers with its own (see src/overrides).
+  if (OVERRIDES[moduleName]) return OVERRIDES[moduleName];
   if (moduleName.startsWith('@/generated/')) return path.join(OWN_SRC, moduleName.slice(2));
   if (moduleName.startsWith('@/')) return path.join(MEMBER_SRC, moduleName.slice(2));
   if (moduleName.startsWith('@studio/')) return path.join(OWN_SRC, moduleName.slice(8));

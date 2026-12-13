@@ -434,6 +434,12 @@ export interface IBranding extends Document {
     cta_label: string;
     cta_url: string;
   }[];
+  /**
+   * Each studio app's login slider (Admin > Login Pages): its pictures in
+   * order, keyed by the app (VENUE, HOST, CLUB, BRAND, GIG). An app with no
+   * entry, or an empty one, shows the pictures its build ships with.
+   */
+  studio_login_slides: Map<string, string[]>;
   /** Festive icon windows; the active one swaps the apps' icons by date. */
   occasional_icons: {
     slug: string;
@@ -590,6 +596,7 @@ const brandingSchema = new Schema<IBranding>(
     home_host_cta_image_url: { type: String, default: "" },
     home_discover_card_image_url: { type: String, default: "" },
     pod_shop_slider: { type: [podShopSliderMediaSchema], default: [] },
+    studio_login_slides: { type: Map, of: [String], default: () => new Map() },
     occasional_icons: { type: [occasionalIconSchema], default: [] },
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } },

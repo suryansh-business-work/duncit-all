@@ -10,6 +10,7 @@ import { PodModel } from '@modules/pods/pod/pod.model';
 import { payingSeats } from '@modules/finance/finance/breakdown.math';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
+import { earningBuckets, earningTrend, type EarningBucket } from './partnerDashboard.trend';
 
 /** Order states that never count toward a partner's e-commerce sales. */
 export const EXCLUDED_ORDER_STATUSES = ['CANCELLED', 'FAILED', 'RTO'];
@@ -21,6 +22,8 @@ const PERFORMANCE_ROWS = 12;
 interface DashboardRange {
   from: string;
   to: string;
+  /** Narrows the venue section to one of the caller's venues. */
+  venue_id?: string | null;
 }
 
 interface EarningsParts {
@@ -41,6 +44,28 @@ function parseRange(range: DashboardRange) {
   return { from, to };
 }
 
+/** A payout release, as the dashboard reads it. */
+interface ReleaseRow {
+  pod_id?: unknown;
+  venue_id?: unknown;
+  approved_amount?: number | null;
+  amount_requested?: number | null;
+}
+
+/** A pod, as the earnings chart reads it. */
+interface PodRow {
+  _id: unknown;
+  pod_date_time?: Date | null;
+}
+
+/** One sold order line, for the brand's earnings chart. */
+interface SaleLine {
+  at: Date;
+  order_id: unknown;
+  product_id: unknown;
+  gross: number;
+}
+
 const money = (value: number) => Math.round((Number(value) || 0) * 100) / 100;
 
 function podGross(pods: any[]) {
@@ -58,8 +83,10 @@ function podGross(pods: any[]) {
   );
 }
 
+const releaseAmount = (doc: ReleaseRow) => Number(doc.approved_amount ?? doc.amount_requested ?? 0);
+
 function releaseTotal(docs: any[]) {
-  return money(docs.reduce((sum, doc) => sum + Number(doc.approved_amount ?? doc.amount_requested ?? 0), 0));
+  return money(docs.reduce((sum, doc) => sum + releaseAmount(doc), 0));
 }
 
 const clampPct = (n: number) => Math.min(100, Math.max(0, Number(n) || 0));
@@ -98,12 +125,19 @@ function commissionPctFor(product: any, brandPctById: Map<string, number>, defau
  * money split per product, so the KPI cards and the performance chart can never
  * disagree about what sold.
  */
-async function ecommSales(brandIds: any[]) {
-  const empty = { items: 0, revenue: 0, orders: [] as any[], byProduct: [] as any[] };
+async function ecommSales(brandIds: any[], window?: { from: Date; to: Date } | null) {
+  const empty = { items: 0, revenue: 0, orders: [] as any[], byProduct: [] as any[], byDate: [] as SaleLine[] };
   if (brandIds.length === 0) return empty;
   const mine = { 'line_items.brand_id': { $in: brandIds } };
   const rows = await ProductOrderModel.aggregate([
-    { $match: { ...mine, fulfilment_status: { $nin: EXCLUDED_ORDER_STATUSES } } },
+    {
+      $match: {
+        ...mine,
+        fulfilment_status: { $nin: EXCLUDED_ORDER_STATUSES },
+        // An order belongs to the range of the day it was placed.
+        ...(window ? { created_at: { $gte: window.from, $lte: window.to } } : {}),
+      },
+    },
     { $unwind: '$line_items' },
     { $match: mine },
     {
@@ -129,12 +163,16 @@ async function ecommSales(brandIds: any[]) {
           },
           { $sort: { gross: -1 } },
         ],
+        // Per order line, for the chart: when it sold and which product it was.
+        ...(window
+          ? { byDate: [{ $project: { _id: 0, at: '$created_at', order_id: '$_id', product_id: '$line_items.product_id', gross: '$line_items.gross' } }] }
+          : {}),
       },
     },
   ]);
   const facet = rows[0] ?? {};
   const totals = facet.totals?.[0] ?? empty;
-  return { ...empty, ...totals, byProduct: facet.byProduct ?? [] };
+  return { ...empty, ...totals, byProduct: facet.byProduct ?? [], byDate: facet.byDate ?? [] };
 }
 
 /** Duncit's cut per sold product, keyed by product id. */
@@ -197,6 +235,44 @@ function metrics(pods: any[], earnings: EarningsParts, addedSlots = 0) {
   };
 }
 
+/** What one dashboard section is made of, so its chart can be drawn from the same rows as its totals. */
+interface SectionRows {
+  pods: PodRow[];
+  releases: ReleaseRow[];
+  /** The section's product earning on one pod (0 when the section has none). */
+  productOf: (pod: PodRow) => number;
+}
+
+/**
+ * A section's bars: each pod adds itself and its product earning on its date,
+ * each payout release adds its amount on its POD's date — the same pod-date
+ * basis the totals use, so the bars add up to the section's total earning.
+ */
+function sectionTrend(buckets: EarningBucket[], rows: SectionRows, podDate: Map<string, Date>) {
+  const items = [
+    ...rows.pods.map((pod) => ({ at: pod.pod_date_time, earning: rows.productOf(pod), pods: 1 })),
+    ...rows.releases.map((release) => ({
+      at: podDate.get(String(release.pod_id)),
+      earning: releaseAmount(release),
+      pods: 0,
+    })),
+  ];
+  return earningTrend(buckets, items, (item) => item);
+}
+
+/** The venues the venue section covers: all the caller's, or the one `venueId` names (refused when it is not theirs). */
+function scopeVenues<T extends { _id: unknown }>(venues: T[], venueId?: string | null): T[] {
+  if (!venueId) return venues;
+  if (!Types.ObjectId.isValid(venueId)) {
+    throw new GraphQLError('Invalid venue id', { extensions: { code: 'BAD_USER_INPUT' } });
+  }
+  const scoped = venues.filter((venue) => String(venue._id) === venueId);
+  if (scoped.length === 0) {
+    throw new GraphQLError('Venue not found or not yours', { extensions: { code: 'NOT_FOUND' } });
+  }
+  return scoped;
+}
+
 export const partnerDashboardService = {
   /** Venue KPI cards for the partner portal's Venue Dashboard. Scope = one of
    * the owner's venues (venue_id) or all of them. Potential earning = the value
@@ -256,7 +332,7 @@ export const partnerDashboardService = {
    * one of the owner's brands (brand_doc_id) or all of them. Sales figures come
    * from ProductOrder line items only (pod product_requests earnings are a
    * separate stream on the main dashboard). */
-  async ecommStats(userId: string, brandDocId?: string | null) {
+  async ecommStats(userId: string, brandDocId?: string | null, range?: { from?: string | null; to?: string | null }) {
     if (!Types.ObjectId.isValid(userId)) {
       throw new GraphQLError('Authentication required', { extensions: { code: 'UNAUTHENTICATED' } });
     }
@@ -282,9 +358,20 @@ export const partnerDashboardService = {
         ])
       : [0, 0, 0];
 
-    const sales = await ecommSales(brandIds);
+    // Both ends or neither: a range narrows the sales to orders placed in it.
+    const window = range?.from || range?.to ? parseRange({ from: range.from ?? '', to: range.to ?? '' }) : null;
+    const sales = await ecommSales(brandIds, window);
     const pctById = await soldCommissionPcts(sales.byProduct.map((row: any) => row._id));
     const performance = performanceRows(sales.byProduct, pctById);
+    // The chart: each sold line, netted like the totals, on the day it sold.
+    const trend = window
+      ? earningTrend(earningBuckets(window.from, window.to), sales.byDate, (line: SaleLine) => ({
+          at: line.at,
+          earning: Number(line.gross || 0) * (1 - (pctById.get(String(line.product_id)) ?? 0) / 100),
+          pods: 0,
+          order: line.order_id,
+        }))
+      : [];
 
     return {
       total_brands: brands.length,
@@ -299,6 +386,7 @@ export const partnerDashboardService = {
       // not what the shopper paid.
       net_earnings: money(performance.reduce((sum, row) => sum + row.net_earnings, 0)),
       product_performance: performance.slice(0, PERFORMANCE_ROWS),
+      trend,
     };
   },
 
@@ -316,6 +404,10 @@ export const partnerDashboardService = {
         .select('_id listing_review_status commission_pct brand_id')
         .lean(),
     ]);
+    // The venue SECTION can follow one venue (the app's venue picker); the
+    // summary always covers every venue, so its figures never depend on it.
+    const sectionVenueIds = new Set(scopeVenues(venues, range.venue_id).map((venue) => String(venue._id)));
+    const inSection = (venueId: unknown) => sectionVenueIds.has(String(venueId));
     const venueIds = venues.map((venue) => venue._id);
     const productIds = products.map((product) => product._id);
     const productIdSet = new Set(productIds.map(String));
@@ -334,6 +426,7 @@ export const partnerDashboardService = {
         commissionPctFor(p, brandPctById, fs.default_product_commission_pct),
       ]),
     );
+    const productsOf = (pods: PodRow[]) => productTotal(pods, productIdSet, commissionByProduct);
 
     // Pods drive pod counts + product earning (current membership, in range).
     const [hostPods, venuePods, productPods] = await Promise.all([
@@ -342,14 +435,15 @@ export const partnerDashboardService = {
       productIds.length ? PodModel.find({ 'product_requests.product_id': { $in: productIds }, ...podDateFilter }).lean() : [],
     ]);
 
-    // Venue/host earning = APPROVED payout releases whose IMMUTABLE beneficiary
-    // (venue_id / host_user_id, stamped when the pod settled) is this partner,
-    // AND whose pod falls in the selected range. Keying on the release's own
-    // beneficiary + pod date — not the pod's CURRENT venue/host membership —
-    // puts all three streams on the same pod-date basis as the displayed
-    // activity WITHOUT dropping a real settled earning when a pod is later
-    // reassigned to a different host/venue.
-    const [venueReleasesAll, hostReleasesAll] = await Promise.all([
+    // Venue / host / club-admin earning = APPROVED payout releases whose
+    // IMMUTABLE beneficiary (venue_id / host_user_id, stamped when the pod
+    // settled) is this partner, AND whose pod falls in the selected range.
+    // Keying on the release's own beneficiary + pod date — not the pod's
+    // CURRENT venue/host membership — puts every stream on the same pod-date
+    // basis as the displayed activity WITHOUT dropping a real settled earning
+    // when a pod is later reassigned to a different host/venue.
+    const releaseFields = 'approved_amount amount_requested pod_id venue_id';
+    const [venueReleasesAll, hostReleasesAll, clubReleasesAll] = await Promise.all([
       venueIds.length
         ? PaymentReleaseModel.find({
             // Rented-item payouts are venue earnings too.
@@ -357,44 +451,81 @@ export const partnerDashboardService = {
             status: 'APPROVED',
             venue_id: { $in: venueIds },
           })
-            .select('approved_amount amount_requested pod_id')
+            .select(releaseFields)
             .lean()
         : [],
       PaymentReleaseModel.find({ kind: 'HOST_PAYMENT', status: 'APPROVED', host_user_id: userObjectId })
-        .select('approved_amount amount_requested pod_id')
+        .select(releaseFields)
+        .lean(),
+      // A club admin's cut is released to them as the beneficiary user.
+      PaymentReleaseModel.find({ kind: 'CLUB_ADMIN', status: 'APPROVED', host_user_id: userObjectId })
+        .select(releaseFields)
         .lean(),
     ]);
     const releasePodIds = [
-      ...new Set([...venueReleasesAll, ...hostReleasesAll].map((r) => String(r.pod_id))),
+      ...new Set([...venueReleasesAll, ...hostReleasesAll, ...clubReleasesAll].map((r) => String(r.pod_id))),
     ];
     const inRangeReleasePods = releasePodIds.length
-      ? await PodModel.find({ _id: { $in: releasePodIds }, ...podDateFilter }).select('_id').lean()
+      ? await PodModel.find({ _id: { $in: releasePodIds }, ...podDateFilter })
+          .select('_id pod_date_time pod_amount pod_attendees pod_hosts_id extra_seats')
+          .lean()
       : [];
-    const inRangeReleasePodSet = new Set(inRangeReleasePods.map((p) => String(p._id)));
-    const venueReleases = venueReleasesAll.filter((r) => inRangeReleasePodSet.has(String(r.pod_id)));
-    const hostReleases = hostReleasesAll.filter((r) => inRangeReleasePodSet.has(String(r.pod_id)));
+    const podDate = new Map<string, Date>(inRangeReleasePods.map((p) => [String(p._id), p.pod_date_time]));
+    const inRange = (r: ReleaseRow) => podDate.has(String(r.pod_id));
+    const venueReleases = venueReleasesAll.filter(inRange);
+    const hostReleases = hostReleasesAll.filter(inRange);
+    const clubReleases = clubReleasesAll.filter(inRange);
+    const clubPodIds = new Set(clubReleases.map((r) => String(r.pod_id)));
+    const clubPods = inRangeReleasePods.filter((p) => clubPodIds.has(String(p._id)));
+    const sectionVenuePods = venuePods.filter((pod) => inSection(pod.venue_id));
+    const sectionVenueReleases = venueReleases.filter((r) => inSection(r.venue_id));
 
     const summaryPods = uniquePods([hostPods, venuePods, productPods]);
     const venueEarning = releaseTotal(venueReleases);
     const hostEarning = releaseTotal(hostReleases);
-    const summaryProductEarning = productTotal(productPods, productIdSet, commissionByProduct);
+    const summaryProductEarning = productsOf(productPods);
 
-    // Upcoming, still-available slots the owner has published across their venues.
-    const addedSlots = venueIds.length
-      ? await VenueSlotModel.countDocuments({
-          venue_id: { $in: venueIds },
-          status: 'AVAILABLE',
-          start_at: { $gte: new Date() },
-        })
-      : 0;
+    // Upcoming, still-available slots the owner has published: across every
+    // venue for the summary, across the section's venues for the venue section.
+    const countSlots = (ids: unknown[]) =>
+      ids.length
+        ? VenueSlotModel.countDocuments({ venue_id: { $in: ids }, status: 'AVAILABLE', start_at: { $gte: new Date() } })
+        : Promise.resolve(0);
+    const addedSlots = await countSlots(venueIds);
+    const sectionSlots = range.venue_id ? await countSlots(venueIds.filter((id) => inSection(id))) : addedSlots;
+
+    const buckets = earningBuckets(from, to);
+    const productOf = (pod: PodRow) => productsOf([pod]);
+    const trend = (rows: SectionRows) => sectionTrend(buckets, rows, podDate);
 
     return {
       from: from.toISOString(),
       to: to.toISOString(),
-      summary: metrics(summaryPods, { venue: venueEarning, host: hostEarning, product: summaryProductEarning }, addedSlots),
-      venue: metrics(venuePods, { venue: venueEarning, product: productTotal(venuePods, productIdSet, commissionByProduct) }, addedSlots),
-      host: metrics(hostPods, { host: hostEarning, product: productTotal(hostPods, productIdSet, commissionByProduct) }),
-      products: metrics(productPods, { product: summaryProductEarning }),
+      summary: {
+        ...metrics(summaryPods, { venue: venueEarning, host: hostEarning, product: summaryProductEarning }, addedSlots),
+        trend: trend({ pods: summaryPods, releases: [...venueReleases, ...hostReleases], productOf }),
+      },
+      venue: {
+        ...metrics(
+          sectionVenuePods,
+          { venue: releaseTotal(sectionVenueReleases), product: productsOf(sectionVenuePods) },
+          sectionSlots,
+        ),
+        trend: trend({ pods: sectionVenuePods, releases: sectionVenueReleases, productOf }),
+      },
+      host: {
+        ...metrics(hostPods, { host: hostEarning, product: productsOf(hostPods) }),
+        trend: trend({ pods: hostPods, releases: hostReleases, productOf }),
+      },
+      products: {
+        ...metrics(productPods, { product: summaryProductEarning }),
+        trend: trend({ pods: productPods, releases: [], productOf }),
+      },
+      // A club admin earns their cut only; the pods are the ones it was paid on.
+      club: {
+        ...metrics(clubPods, { host: releaseTotal(clubReleases) }),
+        trend: trend({ pods: clubPods, releases: clubReleases, productOf: () => 0 }),
+      },
     };
   },
 };

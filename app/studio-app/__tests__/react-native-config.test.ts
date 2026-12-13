@@ -2,10 +2,10 @@
 const config = require('../react-native.config.js') as { dependencies: Record<string, unknown> };
 
 describe('react-native.config', () => {
-  it('keeps Truecaller out of the Android build only, which has no Java 21 setup for it', () => {
-    // Exact match: Android unlinked, iOS left to autolinking, nothing else touched.
+  it('keeps Truecaller out of both native builds, which have no setup for it', () => {
+    // Exact match: Android and iOS unlinked, nothing else touched.
     expect(config.dependencies).toEqual({
-      '@ajitpatel28/react-native-truecaller': { platforms: { android: null } },
+      '@ajitpatel28/react-native-truecaller': { platforms: { android: null, ios: null } },
     });
   });
 });

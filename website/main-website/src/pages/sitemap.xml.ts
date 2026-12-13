@@ -2,7 +2,10 @@ import type { APIRoute } from 'astro';
 import { buildSitemapXml, EXPERIENCE_SHELLS, routesFromPageFiles, SITEMAP_HEADERS } from '@duncit/brand/seo';
 import { urlConfigs } from '../config/url-configs';
 import { isListableSolution, solutionPath } from '@duncit/utils';
-import { fetchBlogPosts, fetchPolicies, fetchSolutions } from '../lib/site-data';
+import { fetchBlogPosts, fetchBranding, fetchPolicies, fetchSolutions, fetchStudioApps } from '../lib/site-data';
+import { appDetailPath, appsPageEntries, namedApps } from '../lib/apps-page';
+import { getTranslator } from '../lib/i18n';
+import { WATCH_SHELL } from '../lib/watch-path';
 import { policyPagePath } from '../lib/policy-page';
 import { blogPostPath } from '../lib/blog-path';
 import { CAREERS_SHELL } from '../lib/careers/path';
@@ -15,13 +18,18 @@ import { SURVEY_SHELL } from '../lib/survey-path';
  * and `/blog/post/` is the empty post shell, as the campaign and occasion
  * shells are empty. The survey shell is nobody's survey, and surveys are never listed.
  * The job shell is nobody's job: the open jobs are added as the sitemap is served.
+ * The watch shell is nobody's video (its own address is a 404). Each app's page
+ * (/apps/<slug>) is built from a dynamic route, so it is listed from the same apps /apps shows.
  */
 export const GET: APIRoute = async () => {
   const origin = urlConfigs.siteUrl.replace(/\/+$/, '');
-  const pages = routesFromPageFiles(Object.keys(import.meta.glob('./**/*.astro')), ['/policy/', '/blog/post/', '/venue-kit/', `${SURVEY_SHELL}/`, `${CAREERS_SHELL}/`, ...EXPERIENCE_SHELLS]);
-  const [policies, posts, solutions] = await Promise.all([fetchPolicies(), fetchBlogPosts(), fetchSolutions()]);
+  const pages = routesFromPageFiles(Object.keys(import.meta.glob('./**/*.astro')), ['/policy/', '/blog/post/', '/venue-kit/', `${SURVEY_SHELL}/`, `${CAREERS_SHELL}/`, `${WATCH_SHELL}/`, ...EXPERIENCE_SHELLS]);
+  const [policies, posts, solutions, branding, studioApps] = await Promise.all([fetchPolicies(), fetchBlogPosts(), fetchSolutions(), fetchBranding(), fetchStudioApps()]);
+  const { t } = await getTranslator();
+  const apps = namedApps(appsPageEntries({ android: branding.android_app_url, ios: branding.ios_app_url, web: urlConfigs.mwebUrl }, studioApps), t);
   const entries = [
     ...pages.map((path) => ({ loc: `${origin}${path}` })),
+    ...apps.map((app) => ({ loc: `${origin}${appDetailPath(app.slug)}` })),
     ...policies.map((policy) => ({ loc: `${origin}${policyPagePath(policy.slug)}` })),
     ...posts.map((post) => ({
       loc: `${origin}${blogPostPath(post.slug)}`,

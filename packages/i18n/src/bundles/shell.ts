@@ -913,6 +913,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       brand: 'Duncit red',
     },
     nav: {
+      apps: 'Apps',
       appInsights: 'App Insights',
       appInsightsDashboard: 'Store Dashboard',
       ads: 'Ads',

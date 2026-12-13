@@ -28,6 +28,7 @@ const TUTORIAL_ROW_FIELDS = gql`
     download_count
     helpful_count
     not_helpful_count
+    apps
     created_at
   }
 `;

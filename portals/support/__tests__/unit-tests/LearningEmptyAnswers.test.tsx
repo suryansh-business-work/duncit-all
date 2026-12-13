@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { screen, waitFor } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import TutorialStatsCard from '../../src/pages/tutorials/TutorialStatsCard';
 import TutorialSettingsPage from '../../src/pages/tutorials/settings/TutorialSettingsPage';
 import TutorialInsightsPage from '../../src/pages/tutorials/insights/TutorialInsightsPage';
-import VideoRulesLine from '../../src/pages/tutorials/tutorial-form/VideoRulesLine';
 import { TUTORIAL_INSIGHTS, TUTORIAL_SETTINGS, TUTORIAL_STATS } from '../../src/pages/tutorials/queries';
 import { renderWithProviders } from '../testkit';
 import { optionsMock, statsMock } from '../mocks/learnings.mock';
@@ -53,15 +51,5 @@ describe('Learnings screens given an empty answer', () => {
     await settled();
     expect(screen.queryByTestId('tutorial-insights-kpis')).toBeNull();
     expect(screen.queryByText("Couldn't load the insights.")).toBeNull();
-  });
-
-  it('the video rules line states no limits before the settings are known', () => {
-    const { container } = render(
-      <MemoryRouter>
-        <VideoRulesLine settings={null} />
-      </MemoryRouter>,
-    );
-    expect(container).toBeEmptyDOMElement();
-    expect(screen.queryByTestId('tutorial-video-rules')).toBeNull();
   });
 });

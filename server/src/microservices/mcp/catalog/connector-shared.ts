@@ -66,7 +66,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // reached: pod challenges, a host's previews, message preferences, uploads,
     // the member's own bookings, onboarding meetings and lookups, and the
     // studio's banner kit, a brand's change log, Discover nearby's location and the
-    // studio apps' store links (Get the app).
+    // studio apps' store links (Get the app), and a Learnings video's subtitles.
     new Set([
       'QUERY:accountDeletionSettings',
       'QUERY:activeSurveyFor',
@@ -98,6 +98,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:smartIncentiveSettings',
       'QUERY:studioApps',
       'QUERY:suggestedTicketPrices',
+      'QUERY:videoCaptions',
       'QUERY:videoCompressionJob',
       'MUTATION:answerPodChallengeQuiz',
       'MUTATION:buzzPodChallenge',
@@ -561,6 +562,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     'support',
     // Problem reports, bouncer calls, the mail automation Support works from, and
     // Slack alerts: which Slack channel each Support queue is posted to.
+    // Learnings names the duncit.com/apps pages a Learning is listed on from Tech's store apps.
     new Set([
       'QUERY:bouncerCallbackRequest',
       'QUERY:bouncerCallbackRequests',
@@ -575,6 +577,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:reportedProblem',
       'QUERY:reportedProblemsTable',
       'QUERY:slackAlertSettings',
+      'QUERY:studioApps',
       'MUTATION:acknowledgeBouncerSos',
       'MUTATION:closeBouncerCallback',
       'MUTATION:markBouncerCallbackContacted',
@@ -632,11 +635,19 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'website-app',
-    // Job applications.
+    // Job applications; Apps › Learning videos writes Support's Learnings listed on an app's page,
+    // and names the apps from Tech's store apps.
     new Set([
       'QUERY:jobApplications',
       'QUERY:jobApplicationsTable',
+      'QUERY:studioApps',
+      'QUERY:tutorialTopics',
+      'QUERY:tutorialsTable',
+      'MUTATION:createTutorial',
+      'MUTATION:deleteTutorial',
+      'MUTATION:setTutorialStatus',
       'MUTATION:updateJobApplicationStatus',
+      'MUTATION:updateTutorial',
     ]),
   ],
 ]);

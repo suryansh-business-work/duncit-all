@@ -7,6 +7,7 @@ import { isReelPreloaded, shouldExtendReelFeed, type TutorialOptionFlags } from 
 import { useTranslation } from '../../i18n/useTranslation';
 import LearningReelCard, { type LearningCardHandlers } from './LearningReelCard';
 import type { LearningCard } from './queries';
+import { useLearningPlayerPrefs } from './useLearningPlayerPrefs';
 
 interface Props extends LearningCardHandlers {
   cards: LearningCard[];
@@ -35,6 +36,7 @@ export default function LearningReels({ cards, topicLabels, options, onNearEnd, 
   const [soundOn, setSoundOn] = useState(false);
   const toggleSound = useCallback(() => setSoundOn((on) => !on), []);
   const soundBlocked = useCallback(() => setSoundOn(false), []);
+  const prefs = useLearningPlayerPrefs();
 
   const onScroll = () => {
     const node = feed.current;
@@ -62,6 +64,7 @@ export default function LearningReels({ cards, topicLabels, options, onNearEnd, 
               active={index === activeIndex}
               preload={isReelPreloaded(index, activeIndex)}
               soundOn={soundOn}
+              prefs={prefs}
               onToggleSound={toggleSound}
               onSoundBlocked={soundBlocked}
               {...handlers}

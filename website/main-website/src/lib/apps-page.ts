@@ -12,7 +12,8 @@
  * The keys below are written out in full on purpose: the translation-key check
  * only counts a key it can find as a literal.
  */
-import type { SiteStudioApp } from './site-data';
+import { crmEmailTemplateSlug } from '@duncit/utils';
+import type { SiteStudioApp } from '@duncit/brand/studio-apps';
 
 export type AppPlatform = 'android' | 'ios' | 'web';
 
@@ -203,3 +204,58 @@ export function appsPageEntries(member: MemberAppLinks, studios: readonly SiteSt
       : STUDIO_IDS.map((id) => entry(id, null, { android: null, ios: null, web: null }));
   return [memberEntry, ...studioEntries];
 }
+
+/** The base of every app's own page. */
+export const APPS_PAGE = '/apps';
+
+/**
+ * An app's address word: its display name, lower case, other characters one
+ * dash ("Venue Studio" → venue-studio), with the shared slug rule. A name with
+ * no Latin letter or digit falls back to the app's id.
+ */
+export const appSlug = (id: string, name: string): string => crmEmailTemplateSlug(name) || id;
+
+/** An app's own page: /apps/<slug>. */
+export const appDetailPath = (slug: string): string => `${APPS_PAGE}/${slug}`;
+
+/** The slug an /apps/<slug> address names; '' for any other address. */
+export function appSlugFromPath(pathname: string): string {
+  return /^\/apps\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)?.[1] ?? '';
+}
+
+export interface NamedApp {
+  entry: AppsPageEntry;
+  name: string;
+  slug: string;
+}
+
+/** Each app with its display name and a slug no other app has (a clash keeps the second app's id on the end). */
+export function namedApps(entries: readonly AppsPageEntry[], t: (key: string) => string): NamedApp[] {
+  const taken = new Set<string>();
+  return entries.map((entry) => {
+    const name = entry.serverName ?? t(entry.copy.name);
+    const base = appSlug(entry.id, name);
+    const slug = taken.has(base) ? `${base}-${entry.id}` : base;
+    taken.add(slug);
+    return { entry, name, slug };
+  });
+}
+
+/** What the HTML server needs to find an app's built page: its id, and the slug it was built under. */
+export interface AppsManifestItem {
+  id: string;
+  slug: string;
+}
+
+export const APPS_MANIFEST = '/apps-manifest.json';
+
+export const appsManifest = (apps: readonly NamedApp[]): AppsManifestItem[] => apps.map(({ entry, slug }) => ({ id: entry.id, slug }));
+
+/** Pexels photos the apps pages are dressed in (compressed by Pexels' own CDN at the width asked for). */
+const pexels = (id: number, width: number): string =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
+
+export const APPS_IMAGES = {
+  /** /apps: people with their phones. */
+  hero: pexels(4920851, 1600),
+} as const;

@@ -13,6 +13,8 @@ import type {
   TutorialTopic,
   TutorialWatchResult,
   User,
+  VideoCaptionCue,
+  VideoCaptionTrack,
 } from '@duncit/gql-types';
 
 /** The Learnings feed (server name: tutorials). Only what the card draws. */
@@ -192,6 +194,24 @@ export const DELETE_LEARNING_COMMENT = gql`
     deleteMyTutorialComment(comment_id: $comment_id)
   }
 `;
+
+/** A learning's ready subtitle tracks (EN / HI). Native twin: MobileTutorialCaptions. */
+export const LEARNING_CAPTIONS = gql`
+  query MwebLearningCaptions($owner_id: ID!) {
+    videoCaptions(owner_kind: TUTORIAL, owner_id: $owner_id) {
+      language
+      cues {
+        start_ms
+        end_ms
+        text
+      }
+    }
+  }
+`;
+
+export interface LearningCaptionsData {
+  videoCaptions: (Pick<VideoCaptionTrack, 'language'> & { cues: Pick<VideoCaptionCue, 'start_ms' | 'end_ms' | 'text'>[] })[];
+}
 
 export type LearningCard = Pick<
   Tutorial,

@@ -92,6 +92,9 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // Every website's home-page Reel Slider. Argument-keyed (site), no auth, no
   // ctx; a Website portal edit reaches the sliders within the TTL.
   'publicWebsiteReels',
+  // duncit.com/apps/<slug>: one app's page (tagline, about, promo). Argument-keyed
+  // (app_id), no auth, no ctx; a Website portal save lands within the TTL.
+  'publicAppPage',
   // Every website's home-page Earn with Duncit section and floating pill. Same
   // shape: argument-keyed (site), no auth, no ctx; a portal save lands within the TTL.
   'publicWebsiteEarnSection',

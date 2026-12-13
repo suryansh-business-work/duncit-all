@@ -101,6 +101,8 @@ const APP_CHROME: ReadonlySet<string> = new Set([
 const VERIFICATION_LOGS = 'packages/verification/src/logs-mui';
 /** The Slack alerts card Support and Finance mount (@duncit/slack/mui). */
 const SLACK_ALERTS = 'packages/slack/src/mui/queries.ts';
+/** The Learning editor Support's Learnings and the Website console's Apps › Learning videos both render. */
+const TUTORIAL_FORM = 'packages/tutorial-form/src';
 
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   // A user's Chats tab is the CRM console's own section, mounted from its source.
@@ -138,14 +140,14 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
   { connector: 'products', sources: ['portals/products/src', STUDIO_FLAGS], atLeast: 35 },
   { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },
-  { connector: 'support', sources: ['portals/support/src', SLACK_ALERTS], atLeast: 30 },
+  { connector: 'support', sources: ['portals/support/src', SLACK_ALERTS, TUTORIAL_FORM], atLeast: 30 },
   { connector: 'targets', sources: ['portals/targets/src'], atLeast: 7 },
   { connector: 'tech', sources: ['portals/tech/src', MODEL_PICKERS], atLeast: 70 },
   { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },
   { connector: 'uploads', sources: ['portals/uploads/src'], atLeast: 8 },
   { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`, STUDIO_FLAGS], atLeast: 10 },
   { connector: 'workflows', sources: ['portals/workflows/src'], atLeast: 35 },
-  { connector: 'website-app', sources: ['portals/website-app/src'], atLeast: 30 },
+  { connector: 'website-app', sources: ['portals/website-app/src', TUTORIAL_FORM], atLeast: 30 },
 ];
 
 type RootKind = 'QUERY' | 'MUTATION';

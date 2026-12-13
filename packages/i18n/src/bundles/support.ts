@@ -341,6 +341,9 @@ export const SUPPORT_BUNDLE: NestedCatalogue = {
       errTooShort: 'The video is too short. It must be at least {min}.',
       errTooLong: 'The video is too long. It can be at most {max}.',
       formReset: 'Reset',
+      fieldApps: 'Show on app pages',
+      fieldAppsHint: 'It plays under Learning videos on duncit.com/apps for each app you pick.',
+      appMember: 'Duncit',
     },
 
     tutorialInsights: {

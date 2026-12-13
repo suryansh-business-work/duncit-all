@@ -24,6 +24,8 @@ export interface ITutorial extends Document {
   duration_sec: number;
   status: TutorialStatus;
   sort_order: number;
+  /** The duncit.com/apps ids this learning is listed under; [] for none. */
+  apps: string[];
   created_by: Types.ObjectId | null;
   like_count: number;
   comment_count: number;
@@ -51,6 +53,7 @@ const tutorialSchema = new Schema<ITutorial>(
     duration_sec: { type: Number, default: 0, min: 0 },
     status: { type: String, enum: TUTORIAL_STATUSES, default: 'DRAFT' },
     sort_order: { type: Number, default: 0 },
+    apps: { type: [String], default: [] },
     created_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     like_count: { type: Number, default: 0, min: 0 },
     comment_count: { type: Number, default: 0, min: 0 },
@@ -67,6 +70,8 @@ const tutorialSchema = new Schema<ITutorial>(
 
 // The member feed: published, narrowed by language and topic, in curated order.
 tutorialSchema.index({ status: 1, language: 1, topic: 1, sort_order: 1, created_at: -1 });
+// An app's Learning videos on duncit.com/apps/<id>, in the same curated order.
+tutorialSchema.index({ status: 1, apps: 1, sort_order: 1, created_at: -1 });
 
 export const TutorialModel = model<ITutorial>('Tutorial', tutorialSchema);
 

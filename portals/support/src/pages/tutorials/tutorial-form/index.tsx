@@ -1,3 +1,3 @@
-export { default as TutorialForm } from './tutorial.form';
-export { blankTutorialValues, toTutorialFormValues, toTutorialInput, tutorialSchema } from './tutorial.types';
-export type { TutorialFormOutput, TutorialFormValues, TutorialOption } from './tutorial.types';
+// The Learning editor lives in @duncit/tutorial-form, shared with the Website console's Apps › Learning videos.
+export { TutorialForm, blankTutorialValues, toTutorialFormValues, toTutorialInput, tutorialSchema } from '@duncit/tutorial-form';
+export type { TutorialFormOutput, TutorialFormValues, TutorialOption } from '@duncit/tutorial-form';

@@ -36,6 +36,7 @@ export const appConfig = {
     { label: 'Navigation', labelKey: 'shell.nav.navigation', to: '/navigation', icon: 'accountTree' },
     { label: 'Solutions', labelKey: 'shell.nav.solutions', to: '/solutions', icon: 'widgets' },
     { label: 'Earn with Duncit', labelKey: 'shell.nav.earnWithDuncit', to: '/earn', icon: 'volunteer-activism' },
+    { label: 'Apps', labelKey: 'shell.nav.apps', to: '/apps', icon: 'apps' },
   ],
   modules: [],
 } satisfies AppConfig;

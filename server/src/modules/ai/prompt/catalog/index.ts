@@ -26,6 +26,7 @@ import { FINANCE_PROMPTS } from './finance.prompts';
 import { INTEL_PROMPTS } from './intel.prompts';
 import { SPEECH_PROMPTS } from './speech.prompts';
 import { WORKFLOW_PROMPTS } from './workflow.prompts';
+import { VIDEO_CAPTION_PROMPTS } from './videoCaptions.prompts';
 
 /**
  * Every CODE prompt the product runs on — the "Code Inside Prompt" half of the
@@ -56,6 +57,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...COMPETITOR_PROMPTS,
   ...REELS_PROMPTS,
   ...SIMULATOR_PROMPTS,
+  ...VIDEO_CAPTION_PROMPTS,
   ...VIDEO_GEN_PROMPTS,
   ...AGENT_PROMPTS,
   ...OUTREACH_PROMPTS,

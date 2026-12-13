@@ -1,11 +1,12 @@
 ---
-// Where to get one app: a button for each platform it is on, "coming soon"
-// for each it is not. A studio app that is not on every platform yet points
-// to the two apps that already do its work: the Duncit app (its own section
-// on this page) and the Partner app.
+// Where to get one app, as one row of actions: a store button for each
+// platform it is on, and, for a studio app not on every platform yet, the two
+// apps that already do its work (the Duncit app and the Partner app), with
+// one "Coming soon · …" line for the rest.
 import type { Translator } from '@duncit/i18n';
-import { PLATFORM_KEYS, type AppsPageEntry } from '../../lib/apps-page';
+import { appDetailPath, MEMBER_APP, PLATFORM_KEYS, type AppsPageEntry } from '../../lib/apps-page';
 import { urlConfigs } from '../../config/url-configs';
+import AppSoonLine from './AppSoonLine.astro';
 
 interface Props {
   entry: AppsPageEntry;
@@ -14,55 +15,53 @@ interface Props {
 }
 
 const { entry, name, t } = Astro.props;
-const links = entry.links.map((link) => ({
-  ...link,
-  icon: PLATFORM_KEYS[link.platform].icon,
-  open: t(PLATFORM_KEYS[link.platform].open),
-  notYet: t('website.main.apps.notYet', { vars: { platform: t(PLATFORM_KEYS[link.platform].label) } }),
-}));
-const meanwhile = !entry.member && links.some((link) => link.url === null);
+const live = entry.links.filter((link) => link.url !== null);
+const meanwhile = !entry.member && live.length < entry.links.length;
 const button =
   'inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 font-head text-sm font-extrabold transition duration-300 ease-soft focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary';
 ---
 
-<ul class="mt-6 flex flex-wrap gap-2.5" aria-label={name}>
-  {
-    links.map((link) => (
-      <li>
-        {link.url ? (
+<div class="mt-4">
+  <ul class="flex flex-wrap gap-2" aria-label={name}>
+    {
+      live.map((link) => (
+        <li>
           <a href={link.url} target="_blank" rel="noopener noreferrer" class={`${button} bg-ink text-cream hover:bg-primary-dark`}>
-            <i class={link.icon} aria-hidden="true" />
-            {link.open}
+            <i class={PLATFORM_KEYS[link.platform].icon} aria-hidden="true" />
+            {t(PLATFORM_KEYS[link.platform].open)}
           </a>
-        ) : (
-          <span class={`${button} border border-dashed border-line text-ink-soft`}>
-            <i class={link.icon} aria-hidden="true" />
-            {link.notYet}
-          </span>
-        )}
-      </li>
-    ))
-  }
-</ul>
-
-{
-  meanwhile && (
-    <div class="mt-5 rounded-card border border-line bg-surface p-5">
-      <p class="flex items-center gap-2 font-head text-base font-extrabold text-ink">
-        <i class="fa-solid fa-hourglass-half text-primary-ink" aria-hidden="true" />
-        {t('website.main.apps.meanwhileTitle')}
-      </p>
-      <p class="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{t('website.main.apps.meanwhileText')}</p>
-      <div class="mt-3 flex flex-wrap gap-2">
-        <a href="#duncit" class={`${button} bg-primary-dark text-white hover:-translate-y-0.5`}>
-          <i class="fa-solid fa-mobile-screen-button" aria-hidden="true" />
-          {t('website.main.apps.meanwhileMember')}
-        </a>
-        <a href={urlConfigs.partnersAppUrl} class={`${button} border border-line text-ink hover:border-ink`}>
-          <i class="fa-solid fa-handshake" aria-hidden="true" />
-          {t('website.main.apps.meanwhilePartner')}
-        </a>
-      </div>
-    </div>
-  )
-}
+        </li>
+      ))
+    }
+    {
+      meanwhile && (
+        <li>
+          <a href={appDetailPath(MEMBER_APP)} class={`${button} bg-primary-dark text-white hover:bg-ink`}>
+            <i class="fa-solid fa-mobile-screen-button" aria-hidden="true" />
+            {t('website.main.apps.meanwhileMember')}
+          </a>
+        </li>
+      )
+    }
+    {
+      meanwhile && (
+        <li>
+          <a href={urlConfigs.partnersAppUrl} class={`${button} border border-line bg-surface text-ink hover:border-ink`}>
+            <i class="fa-solid fa-handshake" aria-hidden="true" />
+            {t('website.main.apps.meanwhilePartner')}
+          </a>
+        </li>
+      )
+    }
+  </ul>
+  <div class="mt-2.5 flex flex-col gap-1">
+    <AppSoonLine entry={entry} t={t} />
+    {
+      meanwhile && (
+        <p class="text-xs text-ink-soft">
+          <span class="font-bold text-ink">{t('website.main.apps.meanwhileTitle')}:</span> {t('website.main.apps.meanwhileText')}
+        </p>
+      )
+    }
+  </div>
+</div>

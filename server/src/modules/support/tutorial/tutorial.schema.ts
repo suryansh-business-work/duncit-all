@@ -33,6 +33,8 @@ export const tutorialTypeDefs = /* GraphQL */ `
     duration_sec: Int!
     status: TutorialStatus!
     sort_order: Int!
+    "The duncit.com/apps ids (duncit, venue, host, club, brand, gig) it is listed under."
+    apps: [String!]!
     like_count: Int!
     comment_count: Int!
     "Unique members who watched it."
@@ -305,6 +307,8 @@ export const tutorialTypeDefs = /* GraphQL */ `
     duration_sec: Int
     status: TutorialStatus
     sort_order: Int
+    "duncit.com/apps ids to list it under; left out, an edit keeps the stored ones."
+    apps: [String!]
   }
 
   input TutorialTopicInput {
@@ -323,6 +327,8 @@ export const tutorialTypeDefs = /* GraphQL */ `
     tutorials(
       search: String
       topic: String
+      "Only the ones listed under this duncit.com/apps id."
+      app: String
       language: TutorialLanguage
       saved: Boolean
       unwatched: Boolean
@@ -338,7 +344,7 @@ export const tutorialTypeDefs = /* GraphQL */ `
     tutorialInsights(from: String!, to: String!, tutorial_id: ID): TutorialInsights!
     "Active topics (Support staff may ask for inactive ones too)."
     tutorialTopics(include_inactive: Boolean): [TutorialTopic!]!
-    "A tutorial's comments, newest first."
+    "A published tutorial's comments, newest first. No sign-in needed; is_mine is false for a visitor."
     tutorialComments(tutorial_id: ID!, page: Int, page_size: Int): TutorialCommentPage!
     "Server-side table page (search/filter/sort/paginate) over every tutorial."
     tutorialsTable(query: TableQueryInput): TutorialTablePage!

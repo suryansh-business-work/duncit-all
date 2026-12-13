@@ -17,6 +17,7 @@ import { useTutorialCrud } from './useTutorialCrud';
 import { useTutorialRowActions } from './useTutorialRowActions';
 import { useTutorialSettings } from './useTutorialSettings';
 import { useTutorialTopics } from './useTutorialTopics';
+import { useTutorialAppOptions } from '@duncit/tutorial-form';
 import { TutorialForm, blankTutorialValues, toTutorialFormValues } from './tutorial-form';
 
 /** Support → Tutorials → Videos: the short how-to videos members watch from the app menu. */
@@ -24,6 +25,7 @@ export default function TutorialsPage() {
   const { t } = useTranslation();
   const client = useApolloClient();
   const topics = useTutorialTopics();
+  const apps = useTutorialAppOptions();
   const crud = useTutorialCrud();
   const { settings, videoRules } = useTutorialSettings();
   const { refetchRef, remove } = crud;
@@ -103,8 +105,11 @@ export default function TutorialsPage() {
             key={crud.editing?.id ?? 'new'}
             initialValues={initialValues}
             topicOptions={topics.options}
+            appOptions={apps.options}
             settings={settings}
             videoRules={videoRules}
+            topicsHref="/learnings/topics"
+            settingsHref="/learnings/settings"
             submitting={crud.saving}
             errorMessage={crud.error}
             onSubmit={(values) => {

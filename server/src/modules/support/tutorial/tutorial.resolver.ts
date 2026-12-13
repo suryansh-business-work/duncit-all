@@ -14,10 +14,9 @@ import { tutorialSettingsService } from './tutorialSettings.service';
 import { tutorialSettingsInputSchema } from './tutorialSettings.validator';
 import type { TutorialStatus } from './tutorial.model';
 import { tutorialInputSchema, tutorialTopicInputSchema } from './tutorial.validator';
+import { TUTORIAL_ADMIN, TUTORIAL_RW } from './tutorial.access';
 
-// Tutorials are authored in the Support portal by the same seats that write
-// its FAQs (see faq.resolver FAQ_RW) — the server is the gate, not the nav.
-const TUTORIAL_RW = ['SUPER_ADMIN', 'CITY_ADMIN', 'SUPPORT_MANAGER'];
+// Who may do what: tutorial.access (TUTORIAL_RW writes the videos, TUTORIAL_ADMIN runs Learnings).
 
 const resolvers = {
   TutorialComment: {
@@ -33,17 +32,18 @@ const resolvers = {
       if (args.include_inactive) requireRole(ctx, TUTORIAL_RW);
       return tutorialService.topics(!!args.include_inactive);
     },
+    // Anyone may read a published video's comments (duncit.com/apps); is_mine marks the signed-in member's own.
     tutorialComments: (
       _p: unknown,
       args: { tutorial_id: string; page?: number | null; page_size?: number | null },
       ctx: GraphQLContext
-    ) => tutorialEngagementService.comments(requireAuth(ctx).id, args.tutorial_id, args.page, args.page_size),
+    ) => tutorialEngagementService.comments(ctx.user?.id ?? '', args.tutorial_id, args.page, args.page_size),
     tutorialsTable: (_p: unknown, args: { query?: TableQueryInput | null }, ctx: GraphQLContext) => {
       requireRole(ctx, TUTORIAL_RW);
       return tutorialService.table(args.query);
     },
     tutorialTopicsTable: (_p: unknown, args: { query?: TableQueryInput | null }, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
+      requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialService.topicsTable(args.query);
     },
     tutorialOptions: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
@@ -51,15 +51,15 @@ const resolvers = {
       return tutorialSettingsService.get();
     },
     tutorialSettings: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
+      requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialSettingsService.get();
     },
     tutorialInsights: (_p: unknown, args: TutorialInsightsArgs, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
+      requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialInsightsService.report(args);
     },
     tutorialStats: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
+      requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialService.stats();
     },
   },
@@ -69,8 +69,8 @@ const resolvers = {
       return tutorialService.create(await validate(tutorialInputSchema, args.input), actor.id);
     },
     updateTutorial: async (_p: unknown, args: { tutorial_id: string; input: unknown }, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
-      return tutorialService.update(args.tutorial_id, await validate(tutorialInputSchema, args.input));
+      const actor = requireRole(ctx, TUTORIAL_RW);
+      return tutorialService.update(args.tutorial_id, await validate(tutorialInputSchema, args.input), actor.id);
     },
     setTutorialStatus: (
       _p: unknown,
@@ -81,7 +81,7 @@ const resolvers = {
       return tutorialService.setStatus(args.tutorial_id, args.status);
     },
     updateTutorialSettings: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
-      const actor = requireRole(ctx, TUTORIAL_RW);
+      const actor = requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialSettingsService.update(await validate(tutorialSettingsInputSchema, args.input), actor.id);
     },
     deleteTutorial: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
@@ -89,15 +89,15 @@ const resolvers = {
       return tutorialService.remove(args.tutorial_id);
     },
     createTutorialTopic: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
+      requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialService.createTopic(await validate(tutorialTopicInputSchema, args.input));
     },
     updateTutorialTopic: async (_p: unknown, args: { topic_id: string; input: unknown }, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
+      requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialService.updateTopic(args.topic_id, await validate(tutorialTopicInputSchema, args.input));
     },
     deleteTutorialTopic: (_p: unknown, args: { topic_id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
+      requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialService.removeTopic(args.topic_id);
     },
     toggleTutorialLike: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>

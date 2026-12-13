@@ -82,6 +82,20 @@ export const MobileTutorialCommentsDocument = gql(`
   }
 `);
 
+/** A tutorial's ready subtitle tracks (EN / HI). mWeb twin: MwebLearningCaptions. */
+export const MobileTutorialCaptionsDocument = gql(`
+  query MobileTutorialCaptions($owner_id: ID!) {
+    videoCaptions(owner_kind: TUTORIAL, owner_id: $owner_id) {
+      language
+      cues {
+        start_ms
+        end_ms
+        text
+      }
+    }
+  }
+`);
+
 export const MobileToggleTutorialLikeDocument = gql(`
   mutation MobileToggleTutorialLike($tutorial_id: ID!) {
     toggleTutorialLike(tutorial_id: $tutorial_id) {

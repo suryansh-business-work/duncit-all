@@ -6,6 +6,11 @@ import { TutorialReel } from '@/components/tutorials/TutorialReel';
 import { renderWithProviders } from '@/utils/test-utils';
 import { fakePlayer, tutorialItem } from '@/utils/__mocks__/tutorial-fixture';
 
+// Subtitles never arrive here (TutorialPlayerControls.test covers them), so nothing updates after a test ends.
+jest.mock('@/services/graphql.client', () => ({
+  graphqlRequest: jest.fn(() => new Promise(() => undefined)),
+}));
+
 const mockUsePlayer = useVideoPlayer as jest.Mock;
 let player: ReturnType<typeof fakePlayer>;
 
@@ -42,6 +47,7 @@ function setup(
       height={600}
       isActive
       soundOn={look.soundOn ?? false}
+      prefs={{ captions: null, setCaptions: jest.fn(), rate: 1, setRate: jest.fn() }}
       {...on}
     />,
   );

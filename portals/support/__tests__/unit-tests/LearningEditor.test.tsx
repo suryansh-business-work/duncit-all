@@ -5,7 +5,7 @@ import { ConfirmProvider } from '@duncit/dialogs';
 import TutorialsPage from '../../src/pages/tutorials/TutorialsPage';
 import { CREATE_TUTORIAL, DELETE_TUTORIAL, SET_TUTORIAL_STATUS, TUTORIAL_STATS, TUTORIAL_TOPICS, UPDATE_TUTORIAL } from '../../src/pages/tutorials/queries';
 import { renderWithProviders } from '../testkit';
-import { makeLearning, settingsMock, statsMock, tableMock, topicsMock } from '../mocks/learnings.mock';
+import { makeLearning, settingsMock, statsMock, studioAppsMock, tableMock, topicsMock } from '../mocks/learnings.mock';
 
 const h = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), picker: vi.fn() }));
 vi.mock('@duncit/dialogs', async (original) => ({
@@ -36,7 +36,7 @@ const renderPage = (mocks: MockedResponse[], rows = [makeLearning()]) =>
     <ConfirmProvider>
       <TutorialsPage />
     </ConfirmProvider>,
-    { mocks: [settingsMock(), statsMock(), topicsMock(), tableMock(rows), ...mocks] },
+    { mocks: [settingsMock(), statsMock(), topicsMock(), studioAppsMock(), tableMock(rows), ...mocks] },
   );
 
 type Variables = { tutorial_id?: string; input: Record<string, unknown> };
@@ -97,8 +97,24 @@ describe('a new learning', () => {
       duration_sec: 65,
       status: 'DRAFT',
       sort_order: 0,
+      apps: [],
     });
     await waitFor(() => expect(screen.queryByTestId('tutorial-form')).toBeNull());
+  });
+
+  it('is listed on the app pages picked by name', async () => {
+    const sent: Variables[] = [];
+    renderPage([writes(CREATE_TUTORIAL, 'createTutorial', sent)]);
+    await openNew();
+    await pickFile('Choose video');
+    fireEvent.change(screen.getByLabelText(/^Title/), { target: { value: 'Join' } });
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Show on app pages' }));
+    fireEvent.click(await screen.findByRole('option', { name: 'Duncit Venue' }));
+    fireEvent.click(screen.getByRole('option', { name: 'Duncit' }));
+    fireEvent.keyDown(screen.getByRole('listbox'), { key: 'Escape' });
+    fireEvent.click(screen.getByTestId('tutorial-form-save'));
+    await waitFor(() => expect(h.success).toHaveBeenCalledWith('Learning created'));
+    expect(sent[0].input.apps).toEqual(['venue', 'duncit']);
   });
 
   it('hands the upload dialog the Learnings limits and the device only', async () => {
@@ -166,7 +182,7 @@ describe('a new learning', () => {
 describe('an existing learning', () => {
   it('opens with what it holds, and saves the change', async () => {
     const sent: Variables[] = [];
-    renderPage([writes(UPDATE_TUTORIAL, 'updateTutorial', sent)], [makeLearning({ thumbnail_url: 'https://ik.imagekit.io/duncit/old.jpg', language: 'hi' })]);
+    renderPage([writes(UPDATE_TUTORIAL, 'updateTutorial', sent)], [makeLearning({ thumbnail_url: 'https://ik.imagekit.io/duncit/old.jpg', language: 'hi', apps: ['host'] })]);
     fireEvent.click(await screen.findByTestId('row-action-edit'));
     await screen.findByTestId('tutorial-form');
     expect(screen.getByLabelText(/^Title/)).toHaveValue('Join a pod');
@@ -177,7 +193,7 @@ describe('an existing learning', () => {
     await waitFor(() => expect(h.success).toHaveBeenCalledWith('Learning updated'));
     expect(sent[0]).toMatchObject({
       tutorial_id: 't1',
-      input: { title: 'Join any pod', thumbnail_url: '', language: 'hi', duration_sec: 60, status: 'PUBLISHED' },
+      input: { title: 'Join any pod', thumbnail_url: '', language: 'hi', duration_sec: 60, status: 'PUBLISHED', apps: ['host'] },
     });
   });
 

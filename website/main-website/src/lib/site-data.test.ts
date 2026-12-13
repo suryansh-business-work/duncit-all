@@ -308,3 +308,21 @@ describe('fetchStudioApps', () => {
     expect(warn).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('fetchBlogPosts', () => {
+  it('lists the published posts the sitemap needs', async () => {
+    const posts = [{ slug: 'first-post', published_at: '2026-12-01T00:00:00.000Z' }];
+    fetchMock.mockResolvedValue(ok({ publicWebsiteContent: posts }));
+    await expect(siteData.fetchBlogPosts()).resolves.toEqual(posts);
+  });
+
+  it('is empty when the API sends no list', async () => {
+    fetchMock.mockResolvedValue(ok({ publicWebsiteContent: null }));
+    await expect(siteData.fetchBlogPosts()).resolves.toEqual([]);
+  });
+
+  it('is empty when the API cannot be reached', async () => {
+    fetchMock.mockRejectedValue(new Error('offline'));
+    await expect(siteData.fetchBlogPosts()).resolves.toEqual([]);
+  });
+});

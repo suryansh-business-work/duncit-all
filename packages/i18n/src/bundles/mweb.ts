@@ -6406,6 +6406,16 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       showUnwatched: 'Not watched yet',
       showResults: 'Show learnings',
       // The player.
+      // Subtitles (EN / HI / off), speed and full screen — the same controls on mWeb and native.
+      captions: 'Subtitles',
+      captionsState: 'Subtitles: {language}',
+      captionsOff: 'Off',
+      captionsEn: 'English',
+      captionsHi: 'हिन्दी',
+      speedState: 'Playback speed: {rate}×',
+      speedValue: '{rate}×',
+      fullscreen: 'Full screen',
+      exitFullscreen: 'Exit full screen',
       seekLabel: 'Position in the video',
       seekValue: '{position} of {duration}',
       replay: 'Watch again',

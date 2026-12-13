@@ -212,6 +212,7 @@ exports:
   - 'TUTORIALS_PATH'
   - 'TUTORIAL_LANGUAGES'
   - 'TUTORIAL_LANGUAGE_OPTIONS'
+  - 'TUTORIAL_CAPTION_LABEL_KEYS'
   - 'TUTORIAL_WATCHED_RATIO'
   - 'TUTORIAL_COMMENT_MAX'
   - 'TUTORIAL_PAGE_SIZE'
@@ -226,6 +227,31 @@ exports:
   - 'tutorialShareUrl'
   - 'formatTutorialDuration'
   - 'withFocusedFirst'
+  - 'CaptionCue'
+  - 'CaptionLanguage'
+  - 'CaptionChoice'
+  - 'CAPTION_LANGUAGES'
+  - 'CAPTION_CUE_MAX_CHARS'
+  - 'CAPTION_MAX_CUES'
+  - 'parseVtt'
+  - 'cuesToVtt'
+  - 'activeCue'
+  - 'PLAYBACK_RATES'
+  - 'nextPlaybackRate'
+  - 'stepPlaybackRate'
+  - 'clampTime'
+  - 'seekBy'
+  - 'bufferedFraction'
+  - 'PlayerKeyAction'
+  - 'playerKeyAction'
+  - 'pickCaptionLanguage'
+  - 'nextCaptionChoice'
+  - 'toCaptionChoice'
+  - 'CaptionTrackLike'
+  - 'CaptionState'
+  - 'captionState'
+  - 'PlaylistProgress'
+  - 'playlistProgress'
   - 'coverImageUrl'
   - 'podPhase'
   - 'canCompletePod'
@@ -1736,7 +1762,46 @@ if (hasWatchedEnough(video.currentTime, video.duration)) markWatched();
 | `withFocusedFirst` | `(rows, focusId) => rows` | — | Moves the shared tutorial to the front of its page. |
 | `TUTORIAL_SHOW_OPTIONS` | `{ value, labelKey }[]` | — | Saved / Not watched yet in the filter sheet. |
 | `TUTORIAL_LANGUAGE_OPTIONS` | `{ value, labelKey }[]` | — | The English / Hindi toggle; labels are `mweb.tutorials.*` keys. |
+| `TUTORIAL_CAPTION_LABEL_KEYS` | `Record<'en' \| 'hi' \| 'off', string>` | — | The Learnings subtitles button's label per choice (`mweb.tutorials.captions*` keys), the same on mWeb and native. |
 | `TUTORIAL_COMMENT_MAX` | `500` | — | Same limit the server enforces. |
+
+### Common video player — `video-player`
+
+The core every Duncit video player is built on: the website's app pages
+(duncit.com/apps), mWeb Learnings and the native Learnings screen. Captions,
+speed, seeking, the loaded part of the bar, keyboard shortcuts and the playlist
+"Done / Remaining / Total" all come from here, so the three players behave the
+same. Time labels use `formatTutorialDuration` and the back / forward step is
+`TUTORIAL_SEEK_STEP` from the tutorials helpers above, not a second copy.
+
+```ts
+const cues = parseVtt(file); // WebVTT or SRT
+const line = activeCue(cues, video.currentTime * 1000)?.text;
+const action = playerKeyAction(event.key); // 'toggle', 'forward', …
+if (action === 'forward') video.currentTime = seekBy(video.currentTime, TUTORIAL_SEEK_STEP, video.duration);
+const captions = pickCaptionLanguage(readyLanguages, toCaptionChoice(localStorage.getItem(KEY)), i18n.language);
+const afterTap = nextCaptionChoice(readyLanguages, captions); // en → hi → off → en
+```
+
+| Export | Signature | Returns | Notes |
+| --- | --- | --- | --- |
+| `parseVtt` | `(source: string) => CaptionCue[]` | — | WebVTT and SRT (comma or dot milliseconds); skips the header, NOTE / STYLE / REGION blocks, cue ids and settings; strips tags; sorted by start. |
+| `cuesToVtt` | `(cues) => string` | — | A WebVTT file for a `track` element, cues numbered from 1, markup escaped. |
+| `activeCue` | `(cues, ms) => CaptionCue \| null` | — | Binary search over cues sorted by start; the end time is exclusive. |
+| `PLAYBACK_RATES` | `[0.5, 0.75, 1, 1.25, 1.5, 2]` | — | The speed menu, slowest first. |
+| `nextPlaybackRate` | `(rate) => number` | — | The speed button: next faster, wrapping to 0.5 after 2. |
+| `stepPlaybackRate` | `(rate, 1 \| -1) => number` | — | The slower / faster keys: one step, stopping at the ends. |
+| `clampTime` | `(sec, duration) => number` | — | Inside the video; before the length is known only the zero floor applies. |
+| `seekBy` | `(current, delta, duration) => number` | — | Where a back / forward jump lands. |
+| `bufferedFraction` | `(ranges, duration, at) => number` | — | End of the loaded range the playhead is in, as 0..1. |
+| `playerKeyAction` | `(key) => PlayerKeyAction \| null` | — | Space / K play-pause, J / Left back, L / Right forward, Up / Down volume, M mute, F fullscreen, C captions, `<` / `>` speed, 0 / Home restart. Letters ignore case. |
+| `pickCaptionLanguage` | `(available, preferred, uiLanguage) => CaptionChoice` | — | The saved choice if that track is ready (or `off`), else the UI language's track, else `off`. |
+| `nextCaptionChoice` | `(available, current) => CaptionChoice` | — | The one-button CC control (and the C key): each ready track in turn, then `off`, then the first again. |
+| `captionState` | `(tracks, preferred, uiLanguage, ms) => CaptionState` | — | From the `videoCaptions` tracks: the languages to offer (empty / unknown tracks left out), the choice (`pickCaptionLanguage`) and the line at the playhead. mWeb and native Learnings both draw from it. |
+| `toCaptionChoice` | `(value: unknown) => CaptionChoice \| null` | — | A stored captions choice read back safely: `en`, `hi` or `off`, anything else null. |
+| `playlistProgress` | `(ids, watched, currentId) => PlaylistProgress` | — | Index, total, done, remaining, next and previous ids; with nothing playing, next is the first video. |
+| `CAPTION_LANGUAGES` | `['en', 'hi']` | — | The same tuple as `TUTORIAL_LANGUAGES`. |
+| `CAPTION_CUE_MAX_CHARS` / `CAPTION_MAX_CUES` | `200` / `2000` | — | The limits the caption editor and the server check. |
 
 ### Pod phase — the Home rails
 

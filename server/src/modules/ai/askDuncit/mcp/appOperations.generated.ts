@@ -657,5 +657,6 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:venueSlotRequestCount',
   'QUERY:venueSlotRequests',
   'QUERY:venueSlots',
+  'QUERY:videoCaptions',
   'QUERY:videoCompressionJob',
 ]);

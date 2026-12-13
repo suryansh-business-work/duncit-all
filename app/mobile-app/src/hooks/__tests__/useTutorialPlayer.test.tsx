@@ -18,6 +18,7 @@ beforeEach(() => {
 interface Props {
   isActive: boolean;
   muted: boolean;
+  rate?: number;
 }
 
 const ACTIVE: Props = { isActive: true, muted: true };
@@ -27,7 +28,13 @@ function setup(initial: Props = ACTIVE) {
   const onWatched = jest.fn();
   const view = renderHook(
     (props: Props) =>
-      useTutorialPlayer({ url: 'https://ik.imagekit.io/d/a.mp4', onStarted, onWatched, ...props }),
+      useTutorialPlayer({
+        url: 'https://ik.imagekit.io/d/a.mp4',
+        onStarted,
+        onWatched,
+        rate: 1,
+        ...props,
+      }),
     { initialProps: initial },
   );
   return { ...view, onStarted, onWatched };
@@ -46,6 +53,22 @@ describe('useTutorialPlayer', () => {
     const { rerender } = setup();
     rerender({ isActive: true, muted: false });
     expect(player.muted).toBe(false);
+  });
+
+  it('plays at the chosen speed, and changes it on the fly', () => {
+    const { rerender } = setup({ ...ACTIVE, rate: 0.75 });
+    expect(player.playbackRate).toBe(0.75);
+    rerender({ ...ACTIVE, rate: 1.5 });
+    expect(player.playbackRate).toBe(1.5);
+  });
+
+  it('reports how much past the playhead has loaded, and none when the player does not say', () => {
+    const { result } = setup();
+    player.duration = 100;
+    act(() => player.emit('timeUpdate', { currentTime: 10, bufferedPosition: 40 }));
+    expect(result.current.buffered).toBe(0.4);
+    act(() => player.emit('timeUpdate', { currentTime: 20 }));
+    expect(result.current.buffered).toBe(0);
   });
 
   it('pauses and stops listening when its card leaves the screen', () => {

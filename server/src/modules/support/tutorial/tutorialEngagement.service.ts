@@ -19,11 +19,15 @@ const FEED_PAGE_SIZE = 10;
 const FEED_MAX_PAGE_SIZE = 30;
 const COMMENT_PAGE_SIZE = 20;
 const COMMENT_MAX_PAGE_SIZE = 50;
+const APP_VIDEOS_PAGE_SIZE = 20;
+const APP_VIDEOS_MAX_PAGE_SIZE = 50;
 
 export interface TutorialFeedArgs {
   search?: string | null;
   topic?: string | null;
   language?: TutorialLanguage | null;
+  /** Only the learnings listed under this duncit.com/apps id. */
+  app?: string | null;
   /** Only what this member saved. */
   saved?: boolean | null;
   /** Only what this member has not watched yet. */
@@ -93,6 +97,7 @@ export const tutorialEngagementService = {
     if (ids) filter._id = ids;
     if (args.language) filter.language = args.language;
     if (args.topic?.trim()) filter.topic = args.topic.trim();
+    if (args.app?.trim()) filter.apps = args.app.trim();
     const search = args.search?.trim();
     if (search) {
       const regex = escapedSearchRegex(search);
@@ -112,6 +117,23 @@ export const tutorialEngagementService = {
       page_size: pageSize,
       has_more: skip + docs.length < total,
     };
+  },
+
+  /**
+   * One app's published learnings for duncit.com/apps/<id>, in curated order,
+   * with how often they were watched. Nobody needs to be signed in: a visitor's
+   * flags are all off, a signed-in member's are their own.
+   */
+  async appVideos(viewerId: string | null, appId: string, pageArg?: number | null, pageSizeArg?: number | null) {
+    const { pageSize, skip } = clampPaging(pageArg, pageSizeArg, APP_VIDEOS_PAGE_SIZE, APP_VIDEOS_MAX_PAGE_SIZE);
+    const filter = { status: 'PUBLISHED', apps: appId };
+    const [docs, total, [views]] = await Promise.all([
+      TutorialModel.find(filter).sort({ sort_order: 1, created_at: -1, _id: 1 }).skip(skip).limit(pageSize),
+      TutorialModel.countDocuments(filter),
+      TutorialModel.aggregate<{ views: number }>([{ $match: filter }, { $group: { _id: null, views: { $sum: '$view_count' } } }]),
+    ]);
+    const flags = viewerId ? await viewerFlags(toObjectId(viewerId, 'user'), docs.map((doc) => doc._id as Types.ObjectId)) : undefined;
+    return { rows: docs.map((doc) => toTutorialPub(doc, flags)), total, total_views: views?.views ?? 0 };
   },
 
   /**

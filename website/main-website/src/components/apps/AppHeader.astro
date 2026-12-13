@@ -1,0 +1,51 @@
+---
+// An app's store header, the top of its page: icon, name, "by Duncit", its
+// status, one line on what it is for, where to get it, and a strip of numbers
+// (Learning videos and their views, filled from the API, then languages and
+// platforms). The tagline and the two video numbers are slots the API's data
+// replaces (lib/apps-render.ts).
+import type { Translator } from '@duncit/i18n';
+import { PLATFORM_KEYS, type AppsPageEntry } from '../../lib/apps-page';
+import { slotHtml, statHtml } from '../../lib/apps-render';
+import { escapeHtml } from '../../scripts/content-format';
+import AppAvailability from './AppAvailability.astro';
+
+interface Props {
+  entry: AppsPageEntry;
+  name: string;
+  description: string;
+  t: Translator['t'];
+}
+
+const { entry, name, description, t } = Astro.props;
+const live = entry.links.filter((link) => link.url !== null).map((link) => t(PLATFORM_KEYS[link.platform].label));
+const languages = [t('website.main.apps.player.captionsEn'), t('website.main.apps.player.captionsHi')].join(' · ');
+const platforms = live.length > 0 ? live.join(' · ') : t('website.main.apps.comingSoon');
+const fixedStats = statHtml(t('website.main.apps.stats.languages'), languages) + statHtml(t('website.main.apps.stats.platforms'), platforms);
+---
+
+<header class="not-prose">
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+    <img src={entry.icon} alt={t('website.main.apps.iconAlt', { vars: { name } })} width="112" height="112" class="h-24 w-24 shrink-0 rounded-3xl shadow-soft sm:h-28 sm:w-28" />
+    <div class="min-w-0 flex-1">
+      <h1 data-page-heading class="headline text-[2rem] text-ink sm:text-[2.6rem]">{name}</h1>
+      <div class="mt-1 flex flex-wrap items-center gap-2">
+        <span class="font-head text-sm font-extrabold text-primary-ink">{t('website.main.apps.byDuncit')}</span>
+        <span
+          class:list={[
+            'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-head text-[0.7rem] font-extrabold tracking-[0.08em] uppercase',
+            entry.live ? 'bg-primary-light text-primary-ink' : 'bg-tertiary text-on-accent',
+          ]}
+        >
+          <i class={`fa-solid ${entry.live ? 'fa-circle-check' : 'fa-hourglass-half'}`} aria-hidden="true"></i>
+          {entry.live ? t('website.main.apps.available') : t('website.main.apps.comingSoon')}
+        </span>
+      </div>
+      <p data-app-slot="tagline" class="mt-2 max-w-2xl text-[1.05rem] leading-relaxed text-ink-soft"><Fragment set:html={slotHtml('tagline', escapeHtml(description))} /></p>
+      <AppAvailability entry={entry} name={name} t={t} />
+    </div>
+  </div>
+  <dl class="mt-5 flex flex-wrap divide-x divide-line rounded-2xl border border-line bg-surface">
+    <Fragment set:html={slotHtml('stats') + fixedStats} />
+  </dl>
+</header>

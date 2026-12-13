@@ -2,6 +2,16 @@ import type { Types } from 'mongoose';
 import { TutorialModel } from './tutorial.model';
 import { notFound, toObjectId } from './tutorial.mappers';
 
+/**
+ * Tutorials are authored in the Support portal by the same seats that write its
+ * FAQs (see faq.resolver FAQ_RW) — the server is the gate, not the nav. Support
+ * alone runs Learnings itself: topics, settings, insights and the dashboard.
+ */
+export const TUTORIAL_ADMIN: readonly string[] = ['SUPER_ADMIN', 'CITY_ADMIN', 'SUPPORT_MANAGER'];
+
+/** Writing the videos: Support, and the Website portal, which lists them under duncit.com/apps. */
+export const TUTORIAL_RW: readonly string[] = [...TUTORIAL_ADMIN, 'WEBSITE_MANAGER'];
+
 /** The denormalised counters on a tutorial. */
 export type TutorialCounter =
   | 'like_count'

@@ -1,0 +1,112 @@
+---
+// duncit.com/apps/<slug> — one app's page, laid out like its store listing:
+// the store header (icon, name, status, tagline, where to get it, numbers),
+// the promo video, the Learning videos, about and what you can do, real
+// screenshots, then the comments. Built once per app under its name's slug;
+// the site server (lib/apps-route.ts) fills each request's slots with the
+// live data, title, canonical and structured data, and the page script
+// (scripts/apps/page.ts) starts the players and sign-in on that markup.
+import type { GetStaticPaths } from 'astro';
+import { fetchAppScreenshots } from '@duncit/brand/app-screenshots';
+import PageLayout from '../../layouts/PageLayout.astro';
+import AppHeader from '../../components/apps/AppHeader.astro';
+import AppLearning from '../../components/apps/AppLearning.astro';
+import StudioScreen from '../../components/apps/StudioScreen.astro';
+import OtpDialog from '../../components/apps/OtpDialog.astro';
+import { APPS_PAGE, appsPageEntries, namedApps, type NamedApp } from '../../lib/apps-page';
+import { appPageCopy } from '../../lib/apps-copy';
+import { APP_ID, COPY_ID, DATA_ID, KICKER, screensHtml, slotEnd, slotHtml, slotStart } from '../../lib/apps-render';
+import type { BuiltApp } from '../../lib/apps-seo';
+import { scriptJson } from '../../lib/apps-route';
+import { fetchBranding, fetchStudioApps } from '../../lib/site-data';
+import { getTranslator } from '../../lib/i18n';
+import { urlConfigs } from '../../config/url-configs';
+
+export const getStaticPaths = (async () => {
+  const [{ t }, branding, studioApps] = await Promise.all([getTranslator(), fetchBranding(), fetchStudioApps()]);
+  const entries = appsPageEntries({ android: branding.android_app_url, ios: branding.ios_app_url, web: urlConfigs.mwebUrl }, studioApps);
+  return namedApps(entries, t).map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  app: NamedApp;
+}
+
+const { app } = Astro.props;
+const { entry, name, slug } = app;
+const { t } = await getTranslator();
+const screens = entry.member ? await fetchAppScreenshots(urlConfigs.graphqlUrl) : [];
+const description = t(entry.copy.description);
+const copy = appPageCopy(t);
+const title = t('website.main.apps.detailTitle', { vars: { name } });
+const built: BuiltApp = { id: entry.id, name, title, description, member: entry.member, icon: entry.icon, feature: entry.feature, links: entry.links };
+// A studio app with no promo video and no screenshots yet shows its drawn dashboard; the API's video or screens replace it.
+const drawn = entry.copy.screen && screens.length === 0 ? entry.copy.screen : null;
+---
+
+<PageLayout title={title} heading={title} description={t('website.main.apps.detailMeta', { vars: { name, description } })} wide compact>
+  <div
+    data-app-page
+    data-app-id={entry.id}
+    data-app-slug={slug}
+    data-app-name={name}
+    data-app-feature={entry.feature}
+    data-graphql-url={urlConfigs.graphqlUrl}
+    data-origin={urlConfigs.siteUrl}
+  >
+    <a href={APPS_PAGE} class="not-prose mb-5 inline-flex items-center gap-2 font-head text-sm font-extrabold text-primary-ink focus-visible:outline-3 focus-visible:outline-primary">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>{t('website.main.apps.allApps')}
+    </a>
+    <AppHeader entry={entry} name={name} description={description} t={t} />
+
+    <div data-app-slot="promo" class="not-prose">
+      <Fragment set:html={slotStart('promo')} />
+      {
+        drawn && (
+          <div class="mt-8 flex justify-center">
+            <StudioScreen name={name} icon={entry.icon} keys={drawn} label={t('website.main.apps.screenLabel', { vars: { name } })} t={t} />
+          </div>
+        )
+      }
+      <Fragment set:html={slotEnd('promo')} />
+    </div>
+
+    <AppLearning name={name} copy={copy.learning} t={t} />
+
+    <section class="not-prose mt-12 flex flex-col gap-8 md:flex-row" aria-label={t('website.main.apps.aboutHeading')}>
+      <div data-app-slot="about" class="empty:hidden md:flex-1"><Fragment set:html={slotHtml('about')} /></div>
+      <div class="md:flex-1">
+        <h2 class={KICKER}>{t('website.main.apps.whatYouCanDo')}</h2>
+        <ul data-app-slot="highlights" class="mt-3 flex flex-col gap-2">
+          <Fragment set:html={slotStart('highlights')} />
+          {
+            entry.copy.features.map((feature) => (
+              <li class="flex items-start gap-2.5 text-[0.95rem] font-semibold text-ink">
+                <i class="fa-solid fa-check mt-1 text-primary-ink" aria-hidden="true" />
+                {t(feature)}
+              </li>
+            ))
+          }
+          <Fragment set:html={slotEnd('highlights')} />
+        </ul>
+      </div>
+    </section>
+
+    <div data-app-slot="screens" class="not-prose"><Fragment set:html={slotHtml('screens', screensHtml(screens, name, copy))} /></div>
+
+    <section data-app-comments hidden class="not-prose mt-12" aria-label={copy.comments.heading}>
+      <div data-learning-comments class="rounded-card border border-line bg-surface p-5 sm:p-6"></div>
+    </section>
+    <OtpDialog t={t} />
+  </div>
+  <script type="application/json" id={COPY_ID} is:inline set:html={scriptJson(copy)} />
+  <script type="application/json" id={APP_ID} is:inline set:html={scriptJson(built)} />
+  <script type="application/json" id={DATA_ID} is:inline set:html="null" />
+</PageLayout>
+
+<script>
+  import { bootAppPage } from '../../scripts/apps/page';
+
+  const root = document.querySelector<HTMLElement>('[data-app-page]');
+  if (root) bootAppPage(root).catch((error: unknown) => console.error('app page crashed', error));
+</script>

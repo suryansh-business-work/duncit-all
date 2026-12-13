@@ -1,0 +1,32 @@
+---
+// One line for the platforms an app is not on yet: "Coming soon · Android ·
+// iOS · Web", each with its icon. Nothing when it is everywhere already.
+import type { Translator } from '@duncit/i18n';
+import { PLATFORM_KEYS, type AppsPageEntry } from '../../lib/apps-page';
+
+interface Props {
+  entry: AppsPageEntry;
+  t: Translator['t'];
+}
+
+const { entry, t } = Astro.props;
+const soon = entry.links.filter((link) => link.url === null);
+---
+
+{
+  soon.length > 0 && (
+    <p class="relative flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-ink-soft">
+      <span class="inline-flex items-center gap-1.5 text-ink">
+        <i class="fa-solid fa-hourglass-half" aria-hidden="true" />
+        {t('website.main.apps.comingSoon')}
+      </span>
+      {soon.map((link) => (
+        <span class="inline-flex items-center gap-1.5">
+          <span aria-hidden="true">·</span>
+          <i class={PLATFORM_KEYS[link.platform].icon} aria-hidden="true" />
+          {t(PLATFORM_KEYS[link.platform].label)}
+        </span>
+      ))}
+    </p>
+  )
+}

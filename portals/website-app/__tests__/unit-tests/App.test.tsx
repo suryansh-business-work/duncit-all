@@ -22,6 +22,8 @@ vi.mock('../../src/pages/website', () => ({
   ReelsPage: () => <div>REELS PAGE</div>,
   ReelSettingsPage: () => <div>REEL SETTINGS PAGE</div>,
   EarnPage: () => <div>EARN PAGE</div>,
+  AppsPage: () => <div>APPS PAGE</div>,
+  AppDetailPage: () => <div>APP DETAIL PAGE</div>,
   SolutionsPage: () => <div>SOLUTIONS PAGE</div>,
 }));
 vi.mock('@duncit/shell', async (importOriginal) => ({
@@ -58,6 +60,8 @@ describe('App routing', () => {
     // The more specific route must win over /reels.
     ['/reels/settings', 'REEL SETTINGS PAGE'],
     ['/earn', 'EARN PAGE'],
+    ['/apps', 'APPS PAGE'],
+    ['/apps/venue', 'APP DETAIL PAGE'],
     ['/solutions', 'SOLUTIONS PAGE'],
     ['/profile', 'PROFILE PAGE'],
   ])('renders %s behind auth', (path, text) => {

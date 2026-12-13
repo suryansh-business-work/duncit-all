@@ -10,6 +10,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { REEL_PRELOAD_DISTANCE, withFocusedFirst, type TutorialOptionFlags } from '@duncit/utils';
 
 import type { TutorialItem, TutorialTopic } from '@/hooks/useTutorialFeed';
+import { useTutorialPlayerPrefs } from '@/hooks/useTutorialPlayerPrefs';
 import { TutorialReel } from './TutorialReel';
 
 interface Props {
@@ -50,6 +51,7 @@ export function TutorialFeed({
   const [height, setHeight] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [soundOn, setSoundOn] = useState(true);
+  const prefs = useTutorialPlayerPrefs();
   const focused = useIsFocused();
   const ordered = useMemo(() => withFocusedFirst(rows, focusId), [rows, focusId]);
   const topicLabels = useMemo(
@@ -94,6 +96,7 @@ export function TutorialFeed({
               height={height}
               isActive={focused && index === activeIndex}
               soundOn={soundOn}
+              prefs={prefs}
               onToggleSound={() => setSoundOn((on) => !on)}
               onLike={() => onLike(item)}
               onComment={() => onComment(item)}

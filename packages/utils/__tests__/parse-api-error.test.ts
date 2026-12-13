@@ -6,6 +6,7 @@ import {
   isNetworkFailureMessage,
   isUnknownFieldError,
   parseApiError,
+  replaceErrorMessage,
 } from '../src/parse-api-error';
 
 describe('parseApiError', () => {
@@ -150,5 +151,33 @@ describe('isUnknownFieldError', () => {
     expect(isUnknownFieldError(new Error('Failed to fetch'), 'nearbyPods')).toBe(false);
     expect(isUnknownFieldError({ errors: [{ message: 'lat must be between -90 and 90' }] }, 'nearbyPods')).toBe(false);
     expect(isUnknownFieldError(null, 'nearbyPods')).toBe(false);
+  });
+});
+
+describe('replaceErrorMessage', () => {
+  it('rewrites the message of an aborted fetch, whose message is a getter with no setter', () => {
+    const aborted = new DOMException('signal is aborted without reason', 'AbortError');
+    // The production crash: plain assignment throws in strict-mode code.
+    expect(() => {
+      (aborted as { message: string }).message = 'x';
+    }).toThrow(TypeError);
+    expect(replaceErrorMessage(aborted, 'The request is taking longer than usual.')).toBe(true);
+    expect(aborted.message).toBe('The request is taking longer than usual.');
+    expect(aborted.name).toBe('AbortError');
+    expect(aborted).toBeInstanceOf(DOMException);
+  });
+
+  it('rewrites an ordinary error and keeps the message out of its enumerable keys, like Error does', () => {
+    const failed = new TypeError('Failed to fetch');
+    expect(replaceErrorMessage(failed, OFFLINE_MESSAGE)).toBe(true);
+    expect(failed.message).toBe(OFFLINE_MESSAGE);
+    expect(Object.keys(failed)).not.toContain('message');
+    expect(String(failed)).toBe(`TypeError: ${OFFLINE_MESSAGE}`);
+  });
+
+  it('leaves a frozen error with its real message and says it could not change it', () => {
+    const frozen = Object.freeze(new Error('Failed to fetch'));
+    expect(replaceErrorMessage(frozen, OFFLINE_MESSAGE)).toBe(false);
+    expect(frozen.message).toBe('Failed to fetch');
   });
 });

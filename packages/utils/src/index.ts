@@ -261,6 +261,7 @@ export {
   isNetworkFailureMessage,
   isUnknownFieldError,
   parseApiError,
+  replaceErrorMessage,
   type GraphQLErrorLike,
 } from './parse-api-error';
 export { formatINR, formatMoney, type FormatMoneyOptions } from './format-money';

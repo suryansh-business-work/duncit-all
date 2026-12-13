@@ -178,6 +178,7 @@ exports:
   - 'insightSummaryItems'
   - 'parseApiError'
   - 'isNetworkFailureMessage'
+  - 'replaceErrorMessage'
   - 'OFFLINE_MESSAGE'
   - 'GENERIC_ERROR_MESSAGE'
   - 'formatMoney'
@@ -1144,6 +1145,15 @@ parseApiError(null)
 
 parseApiError({}, 'Could not load your pods.')
 // 'Could not load your pods.'
+
+// An aborted fetch rejects with a DOMException, whose `message` has no setter:
+// `aborted.message = '…'` throws. Rewrite it in an Apollo error link with this instead.
+const aborted = new DOMException('signal is aborted without reason', 'AbortError');
+replaceErrorMessage(aborted, 'This is taking longer than usual.')   // true
+aborted.message                                                     // 'This is taking longer than usual.'
+aborted.name                                                        // 'AbortError' (class and stack kept)
+replaceErrorMessage(Object.freeze(new Error('Failed to fetch')), OFFLINE_MESSAGE)
+// false — a frozen error keeps its real message
 ```
 
 ### Cart entry point
@@ -1663,6 +1673,7 @@ offerBookingArgs({ model: 'PER_HOUR', start_at: '…T18:00Z', end_at: '…T19:20
 | --- | --- | --- | --- |
 | `parseApiError` | `(err: unknown, fallback?: string) => string` | `GENERIC_ERROR_MESSAGE` | Apollo/network error → user-facing message. |
 | `isNetworkFailureMessage` | `(message: string) => boolean` | — | True for "Failed to fetch" / "Network request failed" / "Load failed". |
+| `replaceErrorMessage` | `(error: { message: string }, message: string) => boolean` | — | Gives an error a friendlier message, including a DOMException whose `message` is read-only; `false` when the error is frozen and keeps its own. |
 | `OFFLINE_MESSAGE` | `string` | — | Connectivity copy. |
 | `GENERIC_ERROR_MESSAGE` | `string` | — | Catch-all copy. |
 

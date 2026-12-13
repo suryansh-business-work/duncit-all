@@ -1635,3 +1635,21 @@ import { kitchenLoginDefaults, makeKitchenLoginSchema } from '@duncit/forms/sche
 makeKitchenLoginSchema(t).safeParse({ email: ' tv@cafe.in ', new_password: 'tandoor-42', confirm_password: 'tandoor-42' });
 // { success: true, data: { email: 'tv@cafe.in', new_password: 'tandoor-42', confirm_password: 'tandoor-42' } }
 ```
+
+### A studio app's login slider — `makeStudioLoginSlidesSchema`
+
+The pictures across the top of a studio app's sign-in screen (Admin › Login Pages › Venue Studio,
+Host Studio, Club Admin Studio, Brand Studio, Gig Jobs), in order: at most
+`STUDIO_LOGIN_SLIDES_MAX` = 8 rows, each a picked `https://` address (`@duncit/regex` `HTTPS_URL`,
+`admin.loginPages.*` messages). An empty list is valid: the app then shows the pictures it ships
+with. `toStudioLoginSlideUrls` turns the rows into the `updateStudioLoginSlides(app, image_urls)`
+list and `fromStudioLoginSlideUrls` turns `studioLoginSlides(app).image_urls` back into rows. The
+server (`settings/studioLoginSlides.ts`) trims, drops duplicates and checks the same limit and shape.
+
+```ts
+import { fromStudioLoginSlideUrls, makeStudioLoginSlidesSchema, toStudioLoginSlideUrls } from '@duncit/forms/schemas';
+
+const values = fromStudioLoginSlideUrls(['https://images.pexels.com/a.jpg']);
+makeStudioLoginSlidesSchema(t).safeParse(values).success; // true
+toStudioLoginSlideUrls(values); // ['https://images.pexels.com/a.jpg']
+```

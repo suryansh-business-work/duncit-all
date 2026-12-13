@@ -24,6 +24,18 @@ export interface AppleReleases {
   rows: StoreReleaseRow[];
 }
 
+/**
+ * The bundle ID has no app on App Store Connect yet — a step of setting a new
+ * app up, not a broken read. Typed so the scheduler can tell it from a real
+ * failure; the message is the one the Releases page has always shown.
+ */
+export class AppleAppMissingError extends Error {
+  constructor(readonly bundleId: string) {
+    super(`App Store Connect has no app with bundle ID ${bundleId}.`);
+    this.name = 'AppleAppMissingError';
+  }
+}
+
 interface Submission {
   state: string;
   submittedAt: string | null;
@@ -99,7 +111,7 @@ export async function listAppleReleases(appKey: AppBuildApp = 'DUNCIT'): Promise
   const { creds, bundleId } = await requireAscConfig(appKey);
   const token = ascToken(creds);
   const app = await findApp(token, bundleId);
-  if (!app) throw new Error(`App Store Connect has no app with bundle ID ${bundleId}.`);
+  if (!app) throw new AppleAppMissingError(bundleId);
   const query = new URLSearchParams({
     'filter[platform]': 'IOS',
     include: 'build',

@@ -1,4 +1,4 @@
-import { Readable } from 'node:stream';
+import { pipeline, Readable } from 'node:stream';
 import { createGunzip } from 'node:zlib';
 import { logs } from '@observability/log';
 import { inSequence } from '@utils/in-sequence';
@@ -83,7 +83,11 @@ async function fullFiles(ctx: SyncContext, r: RepoConfig, progress: ProgressSlic
   if (!res.ok || !res.body) throw new ProviderError(`Could not download ${repoKey(r)}@${r.branch} (HTTP ${res.status})`, res.status);
   const queue: TarEntry[] = [];
   const reader = new TarReader(INTEL_LIMITS.maxIndexedFileBytes, (e) => queue.push(e));
-  const gunzip = Readable.fromWeb(res.body as never).pipe(createGunzip());
+  // pipeline, not .pipe(): .pipe() does not forward the download's error, so the
+  // 10-minute timeout firing mid-body was an uncaught exception that restarted the
+  // server. pipeline destroys gunzip with that error and the loop below rethrows it.
+  // The callback has nothing to add: the same error reaches the caller through the loop.
+  const gunzip = pipeline(Readable.fromWeb(res.body as never), createGunzip(), () => undefined);
   let files = 0;
   for await (const chunk of gunzip) {
     reader.push(chunk as Buffer);

@@ -224,6 +224,27 @@ describe('GitHub', () => {
     await githubDriver.sync(run.ctx);
     expect(run.emitted).toHaveLength(2);
   });
+
+  it('fails the run, instead of crashing the server, when the download times out half way', async () => {
+    // What AbortSignal.timeout does to a body still arriving: the stream errors with a TimeoutError.
+    const timedOut = new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+    const whole = tarball(files);
+    const halfTarball = () =>
+      new Response(
+        new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(new Uint8Array(whole.subarray(0, whole.length >> 1)));
+            setTimeout(() => controller.error(timedOut), 5);
+          },
+        }),
+      );
+    fetchMock.mockImplementation((url: string) => Promise.resolve(String(url).includes('/tarball/') ? halfTarball() : answer(String(url))));
+    const run = context({ kind: 'GITHUB', config: { repos: [{ ...repo, issues: false, prs: false, commits: false }] }, entry });
+    await expect(githubDriver.sync(run.ctx)).rejects.toBe(timedOut);
+    // The repository is not marked read, so the next run reads it again.
+    expect(run.ctx.cursor.shas).toBeUndefined();
+    expect(run.logged).toEqual([]);
+  });
 });
 
 describe('MCP', () => {

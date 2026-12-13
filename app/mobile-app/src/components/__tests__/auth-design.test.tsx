@@ -1,5 +1,6 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Dimensions, Linking } from 'react-native';
+import { logs } from '@duncit/logs';
 import { Text } from 'tamagui';
 
 import { AuthAvatarsStrip } from '@/components/AuthAvatarsStrip';
@@ -190,6 +191,20 @@ describe('LegalLinks', () => {
     expect(open).toHaveBeenCalledTimes(2);
     expect(open.mock.calls[0]?.[0]).toMatch(/terms/);
     expect(open.mock.calls[1]?.[0]).toMatch(/privacy/);
+    open.mockRestore();
+  });
+
+  it('reports a link the phone refuses to open, instead of leaving the rejection unhandled', async () => {
+    // iOS production: "Unable to open URL: …/terms-and-conditions" escaped as an unhandledrejection on Login.
+    const refused = new Error('Unable to open URL: https://duncit.com/policy/terms-and-conditions');
+    const open = jest.spyOn(Linking, 'openURL').mockRejectedValue(refused);
+    const error = jest.spyOn(logs.mobileApp, 'error').mockImplementation(() => undefined);
+    renderWithProviders(<LegalLinks />);
+    fireEvent.press(screen.getByTestId('legal-terms'));
+    fireEvent.press(screen.getByTestId('legal-privacy'));
+    await waitFor(() => expect(error).toHaveBeenCalledTimes(2));
+    expect(error).toHaveBeenCalledWith('fire-and-forget', 'fireAndForget', { error: refused });
+    error.mockRestore();
     open.mockRestore();
   });
 });

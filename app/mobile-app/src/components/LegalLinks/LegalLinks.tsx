@@ -3,6 +3,7 @@ import { Text } from 'tamagui';
 
 import { useLegalUrls } from '@/hooks/useLegalUrls';
 import { useTranslation } from '@/hooks/useTranslation';
+import { fireAndForget } from '@/utils/fire-and-forget';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 /**
@@ -29,7 +30,7 @@ export function LegalLinks({ prefix }: Readonly<{ prefix?: string }>) {
         role="link"
         color="$primary"
         fontWeight="600"
-        onPress={() => Linking.openURL(termsUrl)}
+        onPress={() => fireAndForget(Linking.openURL(termsUrl))}
       >
         {t('mweb.auth.terms')}
       </Text>{' '}
@@ -40,7 +41,7 @@ export function LegalLinks({ prefix }: Readonly<{ prefix?: string }>) {
         role="link"
         color="$primary"
         fontWeight="600"
-        onPress={() => Linking.openURL(privacyUrl)}
+        onPress={() => fireAndForget(Linking.openURL(privacyUrl))}
       >
         {t('mweb.auth.privacy')}
       </Text>

@@ -79,15 +79,26 @@ describe('earningTrend', () => {
       { at: ist('2026-12-25'), earning: 999, pods: 1 },
     ];
     expect(earningTrend(buckets, items, (item) => item)).toEqual([
-      { start: '2026-10-31T18:30:00.000Z', unit: 'WEEK', earning: 150.11, pods: 1 },
-      { start: '2026-11-07T18:30:00.000Z', unit: 'WEEK', earning: 25, pods: 1 },
+      { start: '2026-10-31T18:30:00.000Z', unit: 'WEEK', earning: 150.11, pods: 1, orders: 0 },
+      { start: '2026-11-07T18:30:00.000Z', unit: 'WEEK', earning: 25, pods: 1, orders: 0 },
     ]);
+  });
+
+  it('counts each order once per bar, and an item with no order as none', () => {
+    const items = [
+      { at: ist('2026-11-02'), earning: 10, pods: 0, order: 'A' },
+      { at: ist('2026-11-03'), earning: 20, pods: 0, order: 'A' },
+      { at: ist('2026-11-04'), earning: 30, pods: 0, order: 'B' },
+      { at: ist('2026-11-05'), earning: 5, pods: 0, order: null },
+      { at: ist('2026-11-09'), earning: 40, pods: 0, order: 'A' },
+    ];
+    expect(earningTrend(buckets, items, (item) => item).map((point) => point.orders)).toEqual([2, 1]);
   });
 
   it('returns a zero bar for every bucket when nothing falls in the range', () => {
     expect(earningTrend(buckets, [], () => ({ at: null, earning: 0, pods: 0 }))).toEqual([
-      { start: '2026-10-31T18:30:00.000Z', unit: 'WEEK', earning: 0, pods: 0 },
-      { start: '2026-11-07T18:30:00.000Z', unit: 'WEEK', earning: 0, pods: 0 },
+      { start: '2026-10-31T18:30:00.000Z', unit: 'WEEK', earning: 0, pods: 0, orders: 0 },
+      { start: '2026-11-07T18:30:00.000Z', unit: 'WEEK', earning: 0, pods: 0, orders: 0 },
     ]);
   });
 });

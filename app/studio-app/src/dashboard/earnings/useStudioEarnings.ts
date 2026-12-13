@@ -13,6 +13,10 @@ export interface EarningBar {
   start: string;
   unit: 'WEEK' | 'MONTH';
   earning: number;
+  /** Pods in the bar (venue, host, club); 0 on the brand chart. */
+  pods: number;
+  /** Orders placed in the bar (brand); 0 on the pod charts. */
+  orders: number;
 }
 
 /** What a studio earned over a period, in one shape for every app. */
@@ -31,12 +35,20 @@ export interface StudioEarnings {
 /** The studios whose earnings the dashboard shows; Gig Jobs has none. */
 export type EarningStudio = Exclude<StudioAppId, 'gig'>;
 
-type Section = { total_earning: number; number_of_pods: number; trend: readonly EarningBar[] };
+type ServerBar = Omit<EarningBar, 'pods' | 'orders'> & { pods?: number; orders?: number };
+type Section = { total_earning: number; number_of_pods: number; trend: readonly ServerBar[] };
+
+/** A server bar with the figure the query did not ask for read as 0. */
+const toBar = (bar: ServerBar): EarningBar => ({
+  ...bar,
+  pods: bar.pods ?? 0,
+  orders: bar.orders ?? 0,
+});
 
 const fromSection = (currency: string, section: Section | null | undefined): StudioEarnings => ({
   currency,
   total: section?.total_earning ?? 0,
-  bars: section?.trend ?? [],
+  bars: (section?.trend ?? []).map(toBar),
   pods: section?.number_of_pods ?? 0,
 });
 
@@ -53,7 +65,7 @@ async function loadEarnings(
     return {
       currency: data.publicFinanceSettings.currency_symbol,
       total: stats.net_earnings,
-      bars: stats.trend,
+      bars: stats.trend.map(toBar),
       orders: stats.total_orders,
       items: stats.total_items_sold,
       gross: stats.gross_revenue,

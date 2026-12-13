@@ -14,6 +14,8 @@ export const partnerDashboardTypeDefs = /* GraphQL */ `
     earning: Float!
     "Pods that fall in the bar (0 on the e-commerce chart)."
     pods: Int!
+    "Orders placed in the bar, each counted once (0 on the pod charts)."
+    orders: Int!
   }
 
   type PartnerDashboardMetrics {

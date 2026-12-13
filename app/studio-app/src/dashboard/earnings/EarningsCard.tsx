@@ -1,5 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
-import { formatMoney } from '@duncit/utils';
+import { compactAmount, formatMoney } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { InfoTip } from '@/components/InfoTip';
@@ -8,7 +8,7 @@ import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
 import { PeriodPicker } from '../period/PeriodPicker';
 import type { DashboardPeriodChoice, DashboardWindow } from '../period/dashboardPeriod';
-import { EarningsBars } from './EarningsBars';
+import { TrendBars } from './TrendBars';
 import type { EarningStudio, StudioEarnings } from './useStudioEarnings';
 
 /** What each studio's figure counts, in a line under it and at length behind the ⓘ. Keys in full for the key check. */
@@ -78,7 +78,15 @@ function EarningsBody({ state }: Readonly<{ state: EarningsState }>) {
         {total}
       </Text>
       {earnings.total > 0 ? (
-        <EarningsBars bars={earnings.bars} currency={earnings.currency} />
+        <TrendBars
+          testID="earnings"
+          bars={earnings.bars.map((bar) => ({
+            start: bar.start,
+            unit: bar.unit,
+            value: bar.earning,
+          }))}
+          format={(value) => `${earnings.currency}${compactAmount(value)}`}
+        />
       ) : (
         <Text testID="earnings-empty" fontSize={14} color="$muted">
           {t('studioApp.dashboard.earnings.empty')}

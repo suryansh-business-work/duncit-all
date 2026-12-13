@@ -26,8 +26,10 @@ const WINDOW: DashboardWindow = {
   to: '2026-11-30T23:59:59.999Z',
   days: { from: '2026-09-01', to: '2026-11-30' },
 };
-const BARS = [{ start: '2026-09-01', unit: 'MONTH' as const, earning: 1200 }];
-const section = { total_earning: 1200, number_of_pods: 4, trend: BARS };
+// The pod sections ask each bar for its pods; the brand chart for its orders.
+const POD_BARS = [{ start: '2026-09-01', unit: 'MONTH' as const, earning: 1200, pods: 4 }];
+const ORDER_BARS = [{ start: '2026-09-01', unit: 'MONTH' as const, earning: 900, orders: 3 }];
+const section = { total_earning: 1200, number_of_pods: 4, trend: POD_BARS };
 const dashboard = (part: Record<string, unknown>) => ({
   publicFinanceSettings: { currency_symbol: '₹' },
   partnerDashboard: part,
@@ -68,7 +70,13 @@ describe('useStudioEarnings', () => {
         },
         { auth: true },
       );
-      expect(result.current.earnings).toEqual({ currency: '₹', total: 1200, bars: BARS, pods: 4 });
+      // The figure a section's bars were not asked for reads as none.
+      expect(result.current.earnings).toEqual({
+        currency: '₹',
+        total: 1200,
+        bars: [{ ...POD_BARS[0], orders: 0 }],
+        pods: 4,
+      });
       expect(result.current.failed).toBe(false);
     },
   );
@@ -108,7 +116,7 @@ describe('useStudioEarnings', () => {
         gross_revenue: 1000,
         total_orders: 7,
         total_items_sold: 11,
-        trend: BARS,
+        trend: ORDER_BARS,
       },
     });
     const { result } = renderHook(() => useStudioEarnings('brand', WINDOW, null));
@@ -117,7 +125,7 @@ describe('useStudioEarnings', () => {
     expect(result.current.earnings).toEqual({
       currency: '$',
       total: 900,
-      bars: BARS,
+      bars: [{ ...ORDER_BARS[0], pods: 0 }],
       orders: 7,
       items: 11,
       gross: 1000,

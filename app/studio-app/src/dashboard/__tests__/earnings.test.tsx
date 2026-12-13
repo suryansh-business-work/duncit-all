@@ -3,8 +3,8 @@ import { fireEvent, renderHook, screen } from '@testing-library/react-native';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { renderWithProviders } from '@/utils/test-utils';
 
-import { EarningsBars } from '../earnings/EarningsBars';
 import { EarningsCard, type EarningsState } from '../earnings/EarningsCard';
+import { TrendBars, type TrendBar } from '../earnings/TrendBars';
 import type { EarningBar, StudioEarnings } from '../earnings/useStudioEarnings';
 import type { DashboardWindow } from '../period/dashboardPeriod';
 
@@ -14,10 +14,16 @@ const WINDOW: DashboardWindow = {
   days: { from: '2026-09-01', to: '2026-11-30' },
 };
 const MONTHS: EarningBar[] = [
-  { start: '2026-09-01', unit: 'MONTH', earning: 2000 },
-  { start: '2026-10-01', unit: 'MONTH', earning: 0 },
-  { start: '2026-11-01', unit: 'MONTH', earning: 50 },
+  { start: '2026-09-01', unit: 'MONTH', earning: 2000, pods: 2, orders: 0 },
+  { start: '2026-10-01', unit: 'MONTH', earning: 0, pods: 0, orders: 0 },
+  { start: '2026-11-01', unit: 'MONTH', earning: 50, pods: 1, orders: 0 },
 ];
+const VALUES: TrendBar[] = MONTHS.map(({ start, unit, earning }) => ({
+  start,
+  unit,
+  value: earning,
+}));
+const rupees = (value: number) => `₹${value}`;
 const EARNED: StudioEarnings = { currency: '₹', total: 2050, bars: MONTHS, pods: 3 };
 
 const state = (over: Partial<EarningsState> = {}): EarningsState => ({
@@ -38,36 +44,40 @@ const renderCard = (studio: 'venue' | 'host' | 'club' | 'brand', earningsState =
     />,
   );
 
-describe('EarningsBars', () => {
+describe('TrendBars', () => {
   it('draws a bar per month, tallest for the best one, and names the series for a screen reader', () => {
     const fmt = renderHook(() => useDateFormat()).result.current;
-    renderWithProviders(<EarningsBars bars={MONTHS} currency="₹" />);
+    renderWithProviders(<TrendBars testID="earnings" bars={VALUES} format={rupees} />);
     const sep = fmt.formatPattern('2026-09-01', 'MMM');
     expect(screen.getByTestId('earnings-bars').props['aria-label']).toBe(
-      `${sep} ₹2k, ${fmt.formatPattern('2026-10-01', 'MMM')} ₹0, ${fmt.formatPattern('2026-11-01', 'MMM')} ₹50`,
+      `${sep} ₹2000, ${fmt.formatPattern('2026-10-01', 'MMM')} ₹0, ${fmt.formatPattern('2026-11-01', 'MMM')} ₹50`,
     );
     expect(screen.getByTestId('earnings-bar-2026-09-01')).toHaveStyle({ height: '100%' });
     // A month with nothing earned draws no bar; a small one still shows a sliver.
     expect(screen.getByTestId('earnings-bar-2026-10-01')).toHaveStyle({ height: 0 });
     expect(screen.getByTestId('earnings-bar-2026-11-01')).toHaveStyle({ height: '4%' });
-    expect(screen.getByText('₹2k')).toBeTruthy();
+    expect(screen.getByText('₹2000')).toBeTruthy();
     expect(screen.getByText(sep)).toBeTruthy();
   });
 
   it('names a week by the day it starts', () => {
     const fmt = renderHook(() => useDateFormat()).result.current;
-    const weeks: EarningBar[] = [
-      { start: '2026-11-02', unit: 'WEEK', earning: 300 },
-      { start: '2026-11-09', unit: 'WEEK', earning: 600 },
+    const weeks: TrendBar[] = [
+      { start: '2026-11-02', unit: 'WEEK', value: 300 },
+      { start: '2026-11-09', unit: 'WEEK', value: 600 },
     ];
-    renderWithProviders(<EarningsBars bars={weeks} currency="₹" />);
+    renderWithProviders(<TrendBars testID="earnings" bars={weeks} format={rupees} />);
     expect(screen.getByText(fmt.formatPattern('2026-11-02', 'd MMM'))).toBeTruthy();
     expect(screen.getByTestId('earnings-bar-2026-11-02')).toHaveStyle({ height: '50%' });
   });
 
-  it('draws only empty tracks when nothing was earned', () => {
+  it('draws only empty tracks when the figure is nothing', () => {
     renderWithProviders(
-      <EarningsBars bars={[{ start: '2026-11-02', unit: 'WEEK', earning: 0 }]} currency="₹" />,
+      <TrendBars
+        testID="earnings"
+        bars={[{ start: '2026-11-02', unit: 'WEEK', value: 0 }]}
+        format={rupees}
+      />,
     );
     expect(screen.getByTestId('earnings-bar-2026-11-02')).toHaveStyle({ height: 0 });
   });
@@ -78,7 +88,8 @@ describe('EarningsCard', () => {
     renderCard('host');
     expect(screen.getByText('Earnings')).toBeTruthy();
     expect(screen.getByTestId('earnings-total')).toHaveTextContent('₹2,050');
-    expect(screen.getByTestId('earnings-bars')).toBeTruthy();
+    // Each bar's money, short and in the platform currency.
+    expect(screen.getByTestId('earnings-bars').props['aria-label']).toMatch(/₹2k, .* ₹0, .* ₹50$/);
     expect(screen.getByTestId('earnings-caption')).toHaveTextContent(
       'What you earned from pods you hosted in these dates.',
     );

@@ -61,6 +61,7 @@ interface PodRow {
 /** One sold order line, for the brand's earnings chart. */
 interface SaleLine {
   at: Date;
+  order_id: unknown;
   product_id: unknown;
   gross: number;
 }
@@ -164,7 +165,7 @@ async function ecommSales(brandIds: any[], window?: { from: Date; to: Date } | n
         ],
         // Per order line, for the chart: when it sold and which product it was.
         ...(window
-          ? { byDate: [{ $project: { _id: 0, at: '$created_at', product_id: '$line_items.product_id', gross: '$line_items.gross' } }] }
+          ? { byDate: [{ $project: { _id: 0, at: '$created_at', order_id: '$_id', product_id: '$line_items.product_id', gross: '$line_items.gross' } }] }
           : {}),
       },
     },
@@ -368,6 +369,7 @@ export const partnerDashboardService = {
           at: line.at,
           earning: Number(line.gross || 0) * (1 - (pctById.get(String(line.product_id)) ?? 0) / 100),
           pods: 0,
+          order: line.order_id,
         }))
       : [];
 

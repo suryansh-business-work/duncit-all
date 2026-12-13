@@ -15,6 +15,7 @@ import { studioEntry, useStudioAppMenu } from '@studio/studio/useStudioAppMenu';
 import type { StudioVariant } from '@studio/variant/studioVariants';
 
 import { AttentionCard, type AttentionItem } from './AttentionCard';
+import { ActivityCard } from './earnings/ActivityCard';
 import { EarningsCard } from './earnings/EarningsCard';
 import { useStudioEarnings, type EarningStudio } from './earnings/useStudioEarnings';
 import { HIGHLIGHTS } from './highlights';
@@ -34,7 +35,7 @@ interface Props {
 /**
  * A studio's home, below the greeting, in the order a partner reads it: what
  * is waiting on them (only when something is), what they earned over the
- * period they pick and how it moved, the figures behind it, the everyday
+ * period they pick and how it moved, how busy it was, the figures behind it, the everyday
  * actions, and the detailed dashboard one tap away. Every figure is the
  * Partner console's own.
  */
@@ -73,6 +74,7 @@ export function StudioDashboardBody({ studio, studioId, mode, venue = null }: Re
         onPeriodChange={setChoice}
         state={earnings}
       />
+      <ActivityCard studio={studioId} earnings={earnings.earnings} />
       <Highlights window={window} earnings={earnings.earnings} venue={venue} />
       <QuickActions actions={quickActions(menu.items, studio.quickActions)} onOpen={open} />
       {fullDashboard ? (

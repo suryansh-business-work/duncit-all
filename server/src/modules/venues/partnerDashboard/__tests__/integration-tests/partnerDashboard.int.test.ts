@@ -267,6 +267,7 @@ describe('partnerDashboardService trend, venue scope and club section', () => {
     expect(trend.map((point) => point.unit)).toEqual(['WEEK', 'WEEK', 'WEEK', 'WEEK', 'WEEK']);
     expect(trend.map((point) => point.earning)).toEqual([400, 0, 250, 0, 0]);
     expect(trend.map((point) => point.pods)).toEqual([1, 0, 1, 0, 0]);
+    expect(trend.every((point) => point.orders === 0)).toBe(true);
     expect(trend.reduce((sum, point) => sum + point.earning, 0)).toBe(result.host.total_earning);
     expect(result.summary.trend.map((point) => point.earning)).toEqual([400, 0, 250, 0, 0]);
     // No venue, product or club money: their bars are all zero.
@@ -414,6 +415,8 @@ describe('partnerDashboardService.ecommStats with odd sales rows', () => {
       to: inDays(1).toISOString(),
     });
     expect(stats.trend.reduce((sum, point) => sum + point.earning, 0)).toBe(150);
+    // Two lines of one order: one order on the chart.
+    expect(stats.trend.reduce((sum, point) => sum + point.orders, 0)).toBe(1);
   });
 
   it('reads an empty answer from the sales query as no sales', async () => {

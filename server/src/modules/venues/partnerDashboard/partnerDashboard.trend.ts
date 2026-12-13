@@ -76,19 +76,29 @@ export interface EarningPoint {
   unit: EarningUnit;
   earning: number;
   pods: number;
+  orders: number;
+}
+
+/** What one item adds to its bar. `order` names the order it belongs to (brand sales), counted once per bar. */
+export interface TrendItem {
+  at: Date | string | null | undefined;
+  earning: number;
+  pods: number;
+  order?: unknown;
 }
 
 const money = (value: number) => Math.round((Number(value) || 0) * 100) / 100;
 
 /**
  * Sums `items` into the bars: each item lands in the bar of its date and adds
- * its amount (and one pod, when it is a pod). Items outside every bar are left
- * out — they are outside the range too.
+ * its amount (and one pod, when it is a pod; its order, once per bar, when it
+ * is an order line). Items outside every bar are left out — they are outside
+ * the range too.
  */
 export function earningTrend<T>(
   buckets: readonly EarningBucket[],
   items: readonly T[],
-  read: (item: T) => { at: Date | string | null | undefined; earning: number; pods: number },
+  read: (item: T) => TrendItem,
 ): EarningPoint[] {
   const points = buckets.map((bucket) => ({
     start: bucket.start.toISOString(),
@@ -96,12 +106,14 @@ export function earningTrend<T>(
     earning: 0,
     pods: 0,
   }));
+  const orders = buckets.map(() => new Set<string>());
   items.forEach((item) => {
-    const { at, earning, pods } = read(item);
+    const { at, earning, pods, order } = read(item);
     const index = bucketIndex(buckets, at);
     if (index < 0) return;
     points[index].earning += earning;
     points[index].pods += pods;
+    if (order !== undefined && order !== null) orders[index].add(String(order));
   });
-  return points.map((point) => ({ ...point, earning: money(point.earning) }));
+  return points.map((point, index) => ({ ...point, earning: money(point.earning), orders: orders[index].size }));
 }

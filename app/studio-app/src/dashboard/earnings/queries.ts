@@ -37,6 +37,7 @@ export const StudioEarningsDocument = gql(`
       start
       unit
       earning
+      pods
     }
   }
 `);
@@ -56,6 +57,7 @@ export const StudioBrandEarningsDocument = gql(`
         start
         unit
         earning
+        orders
       }
     }
   }

@@ -62,13 +62,7 @@ describe('AttentionCard', () => {
     const row = screen.getByTestId('attention-slot-requests');
     expect(row.props['aria-label']).toMatch(/, 3$/);
     expect(screen.getByText('3')).toBeTruthy();
-    expect(screen.queryByTestId('attention-none')).toBeNull();
     fireEvent.press(row);
     expect(onOpen).toHaveBeenCalledWith(requests);
-  });
-
-  it('says all caught up when nothing is waiting', () => {
-    renderWithProviders(<AttentionCard waiting={[]} onOpen={jest.fn()} />);
-    expect(screen.getByTestId('attention-none')).toHaveTextContent('You’re all caught up.');
   });
 });

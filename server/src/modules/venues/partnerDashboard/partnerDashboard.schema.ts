@@ -1,4 +1,21 @@
 export const partnerDashboardTypeDefs = /* GraphQL */ `
+  "How long one bar of a partner earnings chart is."
+  enum PartnerEarningUnit {
+    WEEK
+    MONTH
+  }
+
+  "One bar of a partner earnings chart: a week (ranges up to 62 days) or a calendar month, cut in the admin time zone and clipped to the range."
+  type PartnerEarningPoint {
+    "First instant of the bar (ISO)."
+    start: String!
+    unit: PartnerEarningUnit!
+    "What the partner earned on pods (or orders) that fall in the bar, on the same basis as the section total."
+    earning: Float!
+    "Pods that fall in the bar (0 on the e-commerce chart)."
+    pods: Int!
+  }
+
   type PartnerDashboardMetrics {
     total_earning: Float!
     number_of_pods: Int!
@@ -8,6 +25,8 @@ export const partnerDashboardTypeDefs = /* GraphQL */ `
     product_earning: Float!
     "Count of upcoming availability slots the venue owner has published (venue section)."
     added_slots: Int!
+    "The section earnings, bar by bar, over the asked range. The bars add up to total_earning."
+    trend: [PartnerEarningPoint!]!
   }
 
   type PartnerDashboard {
@@ -17,6 +36,8 @@ export const partnerDashboardTypeDefs = /* GraphQL */ `
     venue: PartnerDashboardMetrics!
     host: PartnerDashboardMetrics!
     products: PartnerDashboardMetrics!
+    "The caller as a club admin: their approved CLUB_ADMIN payouts (in host_earning) on pods in the range. Not part of summary."
+    club: PartnerDashboardMetrics!
   }
 
   "Owner-scoped venue KPIs. venue_id narrows to one venue; omitted = all venues."
@@ -61,11 +82,15 @@ export const partnerDashboardTypeDefs = /* GraphQL */ `
     net_earnings: Float!
     "Every sold product, best-selling first, for the performance chart. Empty until something sells."
     product_performance: [PartnerProductPerformance!]!
+    "Net earnings bar by bar over from..to; empty when no range was asked."
+    trend: [PartnerEarningPoint!]!
   }
 
   extend type Query {
-    partnerDashboard(from: String!, to: String!): PartnerDashboard!
+    "venue_id narrows the venue section (only) to one of the caller's venues."
+    partnerDashboard(from: String!, to: String!, venue_id: ID): PartnerDashboard!
     venueOwnerStats(venue_id: ID): VenueOwnerStats!
-    partnerEcommStats(brand_doc_id: ID): PartnerEcommStats!
+    "from/to (both or neither) narrow the sales to orders placed in that range."
+    partnerEcommStats(brand_doc_id: ID, from: String, to: String): PartnerEcommStats!
   }
 `;

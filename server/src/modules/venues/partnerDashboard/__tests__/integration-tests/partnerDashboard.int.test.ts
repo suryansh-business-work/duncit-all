@@ -168,6 +168,8 @@ describe('partnerDashboardService.ecommStats', () => {
       // a tile that quietly stops rendering.
       net_earnings: 0,
       product_performance: [],
+      // No range asked, so no chart.
+      trend: [],
     });
   });
 
@@ -222,5 +224,206 @@ describe('partnerDashboardService.ecommStats', () => {
     const narrowed = await partnerDashboardService.ecommStats(ownerId, String(approved._id));
     expect(narrowed.total_brands).toBe(1);
     expect(narrowed.total_orders).toBe(2);
+  });
+});
+
+describe('partnerDashboardService trend, venue scope and club section', () => {
+  const release = (over: Record<string, unknown>) => ({
+    release_id: `REL-${Math.random().toString(36).slice(2)}`,
+    status: 'APPROVED',
+    pod_title: 'Pod',
+    beneficiary_name: 'B',
+    beneficiary_email: 'b@x.io',
+    ...over,
+  });
+  const pod = (date: string, over: Record<string, unknown> = {}) => ({
+    _id: new Types.ObjectId(),
+    club_id: new Types.ObjectId(),
+    pod_title: 'Pod',
+    pod_date_time: new Date(date),
+    ...over,
+  });
+  const NOV = { from: '2026-10-31T18:30:00.000Z', to: '2026-11-30T18:29:59.999Z' };
+
+  it('draws each section week by week over a month and the bars add up to its total', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const owner = new Types.ObjectId(ownerId);
+    const early = pod('2026-11-02T10:00:00Z', { pod_hosts_id: [owner] });
+    const late = pod('2026-11-20T10:00:00Z', { pod_hosts_id: [owner] });
+    const outside = pod('2026-12-05T10:00:00Z', { pod_hosts_id: [owner] });
+    await PodModel.collection.insertMany([early, late, outside] as never);
+    await PaymentReleaseModel.create([
+      release({ kind: 'HOST_PAYMENT', host_user_id: owner, pod_id: early._id, amount_requested: 400, approved_amount: 400 }),
+      release({ kind: 'HOST_PAYMENT', host_user_id: owner, pod_id: late._id, amount_requested: 250, approved_amount: 250 }),
+      release({ kind: 'HOST_PAYMENT', host_user_id: owner, pod_id: outside._id, amount_requested: 999, approved_amount: 999 }),
+      // Not approved yet: never an earning.
+      release({ kind: 'HOST_PAYMENT', status: 'PENDING', host_user_id: owner, pod_id: late._id, amount_requested: 77 }),
+    ]);
+
+    const result = await partnerDashboardService.get(ownerId, NOV);
+    expect(result.host.host_earning).toBe(650);
+    expect(result.host.number_of_pods).toBe(2);
+    const { trend } = result.host;
+    expect(trend.map((point) => point.unit)).toEqual(['WEEK', 'WEEK', 'WEEK', 'WEEK', 'WEEK']);
+    expect(trend.map((point) => point.earning)).toEqual([400, 0, 250, 0, 0]);
+    expect(trend.map((point) => point.pods)).toEqual([1, 0, 1, 0, 0]);
+    expect(trend.reduce((sum, point) => sum + point.earning, 0)).toBe(result.host.total_earning);
+    expect(result.summary.trend.map((point) => point.earning)).toEqual([400, 0, 250, 0, 0]);
+    // No venue, product or club money: their bars are all zero.
+    expect(result.venue.trend.every((point) => point.earning === 0)).toBe(true);
+    expect(result.club.trend.every((point) => point.earning === 0)).toBe(true);
+  });
+
+  it('reads a release without an approved amount at its requested amount, and one with neither as nothing', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const owner = new Types.ObjectId(ownerId);
+    const requested = pod('2026-11-03T10:00:00Z', { pod_hosts_id: [owner] });
+    const blank = pod('2026-11-04T10:00:00Z', { pod_hosts_id: [owner] });
+    await PodModel.collection.insertMany([requested, blank] as never);
+    // Older rows, written before the amounts were required.
+    await PaymentReleaseModel.collection.insertMany([
+      release({ kind: 'HOST_PAYMENT', host_user_id: owner, pod_id: requested._id, amount_requested: 310 }),
+      release({ kind: 'HOST_PAYMENT', host_user_id: owner, pod_id: blank._id }),
+    ] as never);
+
+    const result = await partnerDashboardService.get(ownerId, NOV);
+    expect(result.host.host_earning).toBe(310);
+    expect(result.host.trend.reduce((sum, point) => sum + point.earning, 0)).toBe(310);
+  });
+
+  it('narrows only the venue section to the picked venue and refuses one that is not the caller\'s', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const [first, second] = await VenueModel.create([
+      { owner_user_id: ownerId, status: 'APPROVED', is_active: true, venue_name: 'First' },
+      { owner_user_id: ownerId, status: 'APPROVED', is_active: true, venue_name: 'Second' },
+    ]);
+    const atFirst = pod('2026-11-10T10:00:00Z', { venue_id: first._id });
+    const atSecond = pod('2026-11-12T10:00:00Z', { venue_id: second._id });
+    await PodModel.collection.insertMany([atFirst, atSecond] as never);
+    await PaymentReleaseModel.create([
+      release({ kind: 'VENUE_BILLING', venue_id: first._id, pod_id: atFirst._id, amount_requested: 300, approved_amount: 300 }),
+      release({ kind: 'VENUE_RENTAL', venue_id: second._id, pod_id: atSecond._id, amount_requested: 120, approved_amount: 120 }),
+    ]);
+    await VenueSlotModel.create([
+      { venue_id: first._id, owner_user_id: ownerId, start_at: inDays(2), end_at: inDays(2.1), status: 'AVAILABLE' },
+      { venue_id: second._id, owner_user_id: ownerId, start_at: inDays(3), end_at: inDays(3.1), status: 'AVAILABLE' },
+    ]);
+
+    const all = await partnerDashboardService.get(ownerId, NOV);
+    expect(all.venue.venue_earning).toBe(420);
+    expect(all.venue.number_of_pods).toBe(2);
+    expect(all.venue.added_slots).toBe(2);
+
+    const one = await partnerDashboardService.get(ownerId, { ...NOV, venue_id: String(second._id) });
+    expect(one.venue.venue_earning).toBe(120);
+    expect(one.venue.number_of_pods).toBe(1);
+    expect(one.venue.added_slots).toBe(1);
+    expect(one.venue.trend.reduce((sum, point) => sum + point.earning, 0)).toBe(120);
+    // The summary still covers every venue, slots included.
+    expect(one.summary.venue_earning).toBe(420);
+    expect(one.summary.added_slots).toBe(2);
+
+    await expect(partnerDashboardService.get(ownerId, { ...NOV, venue_id: 'nope' })).rejects.toThrow(/invalid venue/i);
+    const foreign = await VenueModel.create({ owner_user_id: new Types.ObjectId(), status: 'APPROVED', venue_name: 'Theirs' });
+    await expect(
+      partnerDashboardService.get(ownerId, { ...NOV, venue_id: String(foreign._id) }),
+    ).rejects.toThrow(/not yours/i);
+  });
+
+  it('counts the caller\'s own approved club-admin payouts on pods in the range, outside the summary', async () => {
+    const adminId = new Types.ObjectId().toString();
+    const admin = new Types.ObjectId(adminId);
+    const paid = pod('2026-11-15T10:00:00Z', { pod_amount: 200, pod_attendees: [] });
+    const later = pod('2027-01-15T10:00:00Z');
+    const someoneElses = pod('2026-11-16T10:00:00Z');
+    await PodModel.collection.insertMany([paid, later, someoneElses] as never);
+    await PaymentReleaseModel.create([
+      release({ kind: 'CLUB_ADMIN', host_user_id: admin, pod_id: paid._id, amount_requested: 90, approved_amount: 80 }),
+      release({ kind: 'CLUB_ADMIN', host_user_id: admin, pod_id: later._id, amount_requested: 60, approved_amount: 60 }),
+      release({ kind: 'CLUB_ADMIN', host_user_id: new Types.ObjectId(), pod_id: someoneElses._id, amount_requested: 70, approved_amount: 70 }),
+    ]);
+
+    const result = await partnerDashboardService.get(adminId, NOV);
+    expect(result.club.total_earning).toBe(80);
+    expect(result.club.number_of_pods).toBe(1);
+    expect(result.club.trend.map((point) => point.earning)).toEqual([0, 0, 80, 0, 0]);
+    expect(result.club.trend.map((point) => point.pods)).toEqual([0, 0, 1, 0, 0]);
+    expect(result.summary.total_earning).toBe(0);
+  });
+});
+
+describe('partnerDashboardService.ecommStats over a range', () => {
+  it('narrows sales to orders placed in the range and draws them net', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const brand = await EcommBrandModel.create({ owner_user_id: new Types.ObjectId(ownerId), brand_name: 'Ranged Co', status: 'APPROVED' });
+    const productId = new Types.ObjectId();
+    await InventoryProductModel.collection.insertOne({ _id: productId, brand_id: brand._id, ownership: 'BRAND', commission_pct: 10 } as never);
+    await ProductOrderModel.create({
+      order_no: `eco-${Math.random().toString(36).slice(2)}`,
+      buyer_id: new Types.ObjectId(),
+      payment_id: new Types.ObjectId(),
+      items_total: 0,
+      total: 0,
+      fulfilment_method: 'SHIP',
+      line_items: [{ product_id: productId, name: 'Mug', qty: 2, unit_cost: 100, gross: 200, ownership: 'BRAND', brand_id: brand._id }],
+    });
+
+    const thisWeek = await partnerDashboardService.ecommStats(ownerId, null, {
+      from: inDays(-3).toISOString(),
+      to: inDays(1).toISOString(),
+    });
+    expect(thisWeek.total_orders).toBe(1);
+    expect(thisWeek.net_earnings).toBe(180);
+    expect(thisWeek.trend.map((point) => point.unit)).toEqual(['WEEK']);
+    expect(thisWeek.trend.reduce((sum, point) => sum + point.earning, 0)).toBe(180);
+
+    const longAgo = await partnerDashboardService.ecommStats(ownerId, null, { from: '2020-01-01', to: '2020-12-31' });
+    expect(longAgo.total_orders).toBe(0);
+    expect(longAgo.net_earnings).toBe(0);
+    expect(longAgo.trend.every((point) => point.earning === 0)).toBe(true);
+
+    // No range: everything, and no chart.
+    const allTime = await partnerDashboardService.ecommStats(ownerId);
+    expect(allTime.total_orders).toBe(1);
+    expect(allTime.trend).toEqual([]);
+
+    // One end alone is not a range.
+    await expect(partnerDashboardService.ecommStats(ownerId, null, { from: '2026-01-01' })).rejects.toThrow(/valid dashboard date range/i);
+    await expect(partnerDashboardService.ecommStats(ownerId, null, { to: '2026-01-01' })).rejects.toThrow(/valid dashboard date range/i);
+  });
+});
+
+describe('partnerDashboardService.ecommStats with odd sales rows', () => {
+  it('draws a line of a product since deleted at its full price, and a line with no amount as nothing', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const brand = await EcommBrandModel.create({ owner_user_id: new Types.ObjectId(ownerId), brand_name: 'Odd Co', status: 'APPROVED' });
+    const gone = new Types.ObjectId();
+    await ProductOrderModel.collection.insertOne({
+      order_no: `eco-${Math.random().toString(36).slice(2)}`,
+      buyer_id: new Types.ObjectId(),
+      fulfilment_status: 'PLACED',
+      created_at: new Date(),
+      line_items: [
+        { product_id: gone, name: 'Gone', qty: 1, gross: 150, brand_id: brand._id },
+        { product_id: gone, name: 'Free', qty: 1, brand_id: brand._id },
+      ],
+    } as never);
+
+    const stats = await partnerDashboardService.ecommStats(ownerId, null, {
+      from: inDays(-3).toISOString(),
+      to: inDays(1).toISOString(),
+    });
+    expect(stats.trend.reduce((sum, point) => sum + point.earning, 0)).toBe(150);
+  });
+
+  it('reads an empty answer from the sales query as no sales', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    await EcommBrandModel.create({ owner_user_id: new Types.ObjectId(ownerId), brand_name: 'Quiet Co', status: 'APPROVED' });
+    const aggregate = jest.spyOn(ProductOrderModel, 'aggregate').mockResolvedValueOnce([] as never);
+    const stats = await partnerDashboardService.ecommStats(ownerId, null, { from: '2026-11-01T00:00:00Z', to: '2026-11-30T00:00:00Z' });
+    expect(stats.total_orders).toBe(0);
+    expect(stats.product_performance).toEqual([]);
+    expect(stats.trend.every((point) => point.earning === 0)).toBe(true);
+    aggregate.mockRestore();
   });
 });

@@ -1,24 +1,45 @@
 import { XStack } from 'tamagui';
 
-import { StatTile } from '@/components/studio/StatTile';
-import { useClubAdminDashboard } from '@/hooks/useClubAdminDashboard';
 import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
-import { HighlightsSection } from './HighlightsSection';
+import { HighlightsSection, type HighlightsProps } from './HighlightsSection';
+import { InsightTile, PENDING_VALUE } from './InsightTile';
+import { useClubKpis } from './useClubKpis';
 
-/** The last 30 days across the admin's clubs, from the Club Admin dashboard's own query. */
-export function ClubHighlights() {
+/** The admin's clubs over the period: pods, seats booked, how full they were, and new followers. */
+export function ClubHighlights({ window }: Readonly<HighlightsProps>) {
   const { t } = useStudioCopy();
-  const { data } = useClubAdminDashboard('30d');
+  const kpis = useClubKpis(window);
+  const fill = kpis ? `${Math.round(kpis.fill_rate * 100)}%` : PENDING_VALUE;
   return (
     <HighlightsSection>
       <XStack gap={10}>
-        <StatTile label={t('studioApp.dashboard.clubs')} value={data.clubs.length} size="lg" />
-        <StatTile label={t('studioApp.dashboard.pods')} value={data.kpis.total_pods} size="lg" />
+        <InsightTile
+          testID="club-pods"
+          label={t('studioApp.dashboard.club.pods')}
+          value={kpis?.total_pods ?? PENDING_VALUE}
+          hint={t('studioApp.dashboard.club.podsHint')}
+        />
+        <InsightTile
+          testID="club-bookings"
+          label={t('studioApp.dashboard.club.bookings')}
+          value={kpis?.total_bookings ?? PENDING_VALUE}
+          hint={t('studioApp.dashboard.club.bookingsHint')}
+        />
       </XStack>
       <XStack gap={10}>
-        <StatTile label={t('studioApp.dashboard.bookings')} value={data.kpis.total_bookings} />
-        <StatTile label={t('studioApp.dashboard.attendees')} value={data.kpis.total_attendees} />
+        <InsightTile
+          testID="club-fill"
+          label={t('studioApp.dashboard.club.fill')}
+          value={fill}
+          hint={t('studioApp.dashboard.club.fillHint')}
+        />
+        <InsightTile
+          testID="club-followers"
+          label={t('studioApp.dashboard.club.followers')}
+          value={kpis?.new_followers ?? PENDING_VALUE}
+          hint={t('studioApp.dashboard.club.followersHint')}
+        />
       </XStack>
     </HighlightsSection>
   );

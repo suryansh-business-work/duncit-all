@@ -29,4 +29,18 @@ describe('partnerDashboard unit', () => {
       (partnerDashboardResolvers.Query as any).partnerDashboard({}, { from: '2020-01-01', to: '2020-02-01' }, makeContext(null))
     ).rejects.toThrow(/not authenticated/i);
   });
+
+  it('partnerEcommStats query requires authentication', async () => {
+    await expect(
+      (partnerDashboardResolvers.Query as any).partnerEcommStats({}, { from: '2020-01-01', to: '2020-02-01' }, makeContext(null))
+    ).rejects.toThrow(/not authenticated/i);
+  });
+
+  it('partnerEcommStats passes the brand and the range through as the signed-in user', async () => {
+    const ecommStats = jest.spyOn(partnerDashboardService, 'ecommStats').mockResolvedValueOnce({} as never);
+    const args = { brand_doc_id: 'b1', from: '2020-01-01', to: '2020-02-01' };
+    await (partnerDashboardResolvers.Query as any).partnerEcommStats({}, args, makeContext({ id: validId, roles: ['USER'] }));
+    expect(ecommStats).toHaveBeenCalledWith(validId, 'b1', args);
+    ecommStats.mockRestore();
+  });
 });

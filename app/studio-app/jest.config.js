@@ -15,7 +15,8 @@ module.exports = {
   ],
   moduleNameMapper: {
     '^@/generated/(.*)$': '<rootDir>/src/generated/$1',
-    // The member sign-in screens' hero is this app's slider (metro.config.js does the same).
+    // Member modules a studio app answers with its own (metro.config.js OVERRIDES).
+    '^@/components/AppHeader$': '<rootDir>/src/overrides/AppHeader.tsx',
     '^@/components/AuthBackground$': '<rootDir>/src/login/index.ts',
     '^@/(.*)$': `${MEMBER}/src/$1`,
     '^@studio/(.*)$': '<rootDir>/src/$1',

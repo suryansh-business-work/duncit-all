@@ -45524,6 +45524,8 @@ export type PartnerContact = {
 
 export type PartnerDashboard = {
   __typename?: 'PartnerDashboard';
+  /** The caller as a club admin: their approved CLUB_ADMIN payouts (in host_earning) on pods in the range. Not part of summary. */
+  club: PartnerDashboardMetrics;
   from: Scalars['String']['output'];
   host: PartnerDashboardMetrics;
   products: PartnerDashboardMetrics;
@@ -45541,8 +45543,27 @@ export type PartnerDashboardMetrics = {
   pods_earning: Scalars['Float']['output'];
   product_earning: Scalars['Float']['output'];
   total_earning: Scalars['Float']['output'];
+  /** The section earnings, bar by bar, over the asked range. The bars add up to total_earning. */
+  trend: Array<PartnerEarningPoint>;
   venue_earning: Scalars['Float']['output'];
 };
+
+/** One bar of a partner earnings chart: a week (ranges up to 62 days) or a calendar month, cut in the admin time zone and clipped to the range. */
+export type PartnerEarningPoint = {
+  __typename?: 'PartnerEarningPoint';
+  /** What the partner earned on pods (or orders) that fall in the bar, on the same basis as the section total. */
+  earning: Scalars['Float']['output'];
+  /** Pods that fall in the bar (0 on the e-commerce chart). */
+  pods: Scalars['Int']['output'];
+  /** First instant of the bar (ISO). */
+  start: Scalars['String']['output'];
+  unit: PartnerEarningUnit;
+};
+
+/** How long one bar of a partner earnings chart is. */
+export type PartnerEarningUnit =
+  | 'MONTH'
+  | 'WEEK';
 
 /** Owner-scoped e-commerce KPIs. brand_doc_id narrows to one owned brand; omitted = all owned brands. */
 export type PartnerEcommStats = {
@@ -45561,6 +45582,8 @@ export type PartnerEcommStats = {
   total_orders: Scalars['Int']['output'];
   total_products: Scalars['Int']['output'];
   total_warehouses: Scalars['Int']['output'];
+  /** Net earnings bar by bar over from..to; empty when no range was asked. */
+  trend: Array<PartnerEarningPoint>;
 };
 
 export type PartnerFaqTopic =
@@ -54001,7 +54024,9 @@ export type Query = {
   outreachTasks: Array<OutreachTask>;
   /** The WhatsApp campaigns a step may pick, approved ones first. */
   outreachWaTemplates: Array<OutreachWaTemplate>;
+  /** venue_id narrows the venue section (only) to one of the caller's venues. */
   partnerDashboard: PartnerDashboard;
+  /** from/to (both or neither) narrow the sales to orders placed in that range. */
   partnerEcommStats: PartnerEcommStats;
   /** Admin Partners list — users holding a partner-portal role (Host / Venue Partner / Product Seller / Club Admin). */
   partnersTable: UserTablePage;
@@ -59792,11 +59817,14 @@ export type QueryOutreachSequenceArgs = {
 export type QueryPartnerDashboardArgs = {
   from: Scalars['String']['input'];
   to: Scalars['String']['input'];
+  venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
 export type QueryPartnerEcommStatsArgs = {
   brand_doc_id?: InputMaybe<Scalars['ID']['input']>;
+  from?: InputMaybe<Scalars['String']['input']>;
+  to?: InputMaybe<Scalars['String']['input']>;
 };
 
 

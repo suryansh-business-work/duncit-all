@@ -15,6 +15,7 @@ const mockGuard = jest.fn((_mode: string, open: () => void) => open());
 let mockFirstName: string | undefined;
 let mockVenue: { id: string; capacity?: number | null; status?: string | null } | null;
 let mockCounts: Record<string, number>;
+const mockEarningsFor = jest.fn();
 
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
@@ -34,32 +35,31 @@ jest.mock('@/hooks/useMyVenues', () => ({
     venueId: mockVenue?.id ?? null,
   }),
 }));
-jest.mock('@/hooks/useVenueOwnerStats', () => ({
-  useVenueOwnerStats: (id: string | null) => ({ stats: { id } }),
-}));
 jest.mock('@/hooks/useStudioEmailGate', () => {
   const { Text: RNText } = jest.requireActual('react-native');
   return {
     useStudioEmailGate: () => ({ guard: mockGuard, dialog: <RNText testID="email-gate-dialog" /> }),
   };
 });
-jest.mock('@/components/studio', () => {
+jest.mock('@studio/dashboard/earnings/useStudioEarnings', () => ({
+  useStudioEarnings: (studio: string, window: unknown, venueId: string | null) => {
+    mockEarningsFor(studio, window, venueId);
+    return { earnings: null, failed: false, retry: jest.fn() };
+  },
+}));
+jest.mock('@studio/dashboard/highlights', () => {
   const { Text: RNText } = jest.requireActual('react-native');
+  const block = (studio: string) =>
+    function Highlights({ venue }: { venue: { id: string } | null }) {
+      return <RNText testID={`highlights-${studio}`}>{venue?.id ?? 'none'}</RNText>;
+    };
   return {
-    StatTile: ({ label, value }: { label: string; value: string | number }) => (
-      <RNText testID={`stat-${label}`}>{String(value)}</RNText>
-    ),
-    VenueSlotEarningsTiles: ({ stats }: { stats: { id: string } }) => (
-      <RNText testID="slot-earnings">{stats.id}</RNText>
-    ),
-  };
-});
-jest.mock('@/components/venue-pricing/UpcomingBookingsCard', () => {
-  const { Text: RNText } = jest.requireActual('react-native');
-  return {
-    UpcomingBookingsCard: ({ venueId }: { venueId: string }) => (
-      <RNText testID="upcoming">{venueId}</RNText>
-    ),
+    HIGHLIGHTS: {
+      venue: block('venue'),
+      host: block('host'),
+      club: block('club'),
+      brand: block('brand'),
+    },
   };
 });
 jest.mock('@studio/studio/useStudioAppMenu', () => ({
@@ -106,42 +106,63 @@ it('opens an option through the verified-email gate', () => {
   expect(screen.getByTestId('email-gate-dialog')).toBeTruthy();
 });
 
-it('shows the picked venue figures, earnings and bookings', () => {
+it('says in one line what the dashboard shows', () => {
   renderWithProviders(<DashboardScreen />);
-  expect(screen.getByTestId('stat-Listed')).toHaveTextContent('2');
-  expect(screen.getByTestId('slot-earnings')).toHaveTextContent('v1');
-  expect(screen.getByTestId('upcoming')).toHaveTextContent('v1');
-  expect(screen.getAllByText('40')).toHaveLength(1);
-  expect(screen.getAllByText('APPROVED')).toHaveLength(1);
+  expect(screen.getByTestId('studio-dashboard-lead')).toHaveTextContent(
+    'Your earnings and key numbers for the dates you pick.',
+  );
 });
 
-it('shows dashes and no venue cards before a venue exists', () => {
+it('reads the picked venue’s earnings and figures over the last 3 months', () => {
+  renderWithProviders(<DashboardScreen />);
+  const [studio, window, venueId] = mockEarningsFor.mock.calls[0];
+  expect([studio, venueId]).toEqual(['venue', 'v1']);
+  expect(screen.getByTestId('dashboard-period-LAST_3_MONTHS').props['aria-checked']).toBe(true);
+  expect(Date.parse(window.to) - Date.parse(window.from)).toBeGreaterThan(80 * 86_400_000);
+  expect(screen.getByTestId('highlights-venue')).toHaveTextContent('v1');
+  expect(screen.getByTestId('studio-earnings')).toBeTruthy();
+});
+
+it('waits with no venue before one exists', () => {
   mockVenue = null;
   renderWithProviders(<DashboardScreen />);
-  expect(screen.getAllByText('-')).toHaveLength(2);
-  expect(screen.queryByTestId('slot-earnings')).toBeNull();
-  expect(screen.queryByTestId('upcoming')).toBeNull();
+  expect(mockEarningsFor).toHaveBeenCalledWith('venue', expect.anything(), null);
+  expect(screen.getByTestId('highlights-venue')).toHaveTextContent('none');
 });
 
-it('shows a dash for a venue with no capacity set', () => {
-  mockVenue = { id: 'v1', capacity: 0, status: null };
+it('re-reads the dashboard when another period is picked', () => {
   renderWithProviders(<DashboardScreen />);
-  expect(screen.getAllByText('-')).toHaveLength(2);
+  const before = mockEarningsFor.mock.calls.at(-1)?.[1];
+  fireEvent.press(screen.getByTestId('dashboard-period-LAST_MONTH'));
+  const after = mockEarningsFor.mock.calls.at(-1)?.[1];
+  expect(after).not.toEqual(before);
+  expect(Date.parse(after.to) - Date.parse(after.from)).toBeLessThan(32 * 86_400_000);
 });
 
-it('opens the full dashboard and the Studio tab', () => {
+it.each(['host', 'club', 'brand'] as const)('%s: reads its own earnings, with no venue', (id) => {
+  mockStudio = STUDIO_VARIANTS[id];
   renderWithProviders(<DashboardScreen />);
+  expect(mockEarningsFor).toHaveBeenCalledWith(id, expect.anything(), null);
+  expect(screen.getByTestId(`highlights-${id}`)).toHaveTextContent('none');
+});
+
+it('shows the waiting card only while something waits', () => {
+  mockCounts = {};
+  renderWithProviders(<DashboardScreen />);
+  expect(screen.queryByText('Needs your attention')).toBeNull();
+});
+
+it('opens the full dashboard from More details', () => {
+  renderWithProviders(<DashboardScreen />);
+  expect(screen.getByText('More details')).toBeTruthy();
   fireEvent.press(screen.getByTestId('studio-dashboard-full-open'));
   expect(mockNavigate).toHaveBeenCalledWith('VenueManage');
-  fireEvent.press(screen.getByTestId('studio-dashboard-options-open'));
-  expect(mockNavigate).toHaveBeenCalledWith('StudioTab');
 });
 
-it('leaves the full-dashboard row out for a studio without one', () => {
+it('leaves the details row out for a studio without a full dashboard', () => {
   mockStudio = { ...STUDIO_VARIANTS.venue, fullDashboard: null };
   renderWithProviders(<DashboardScreen />);
   expect(screen.queryByTestId('studio-dashboard-full')).toBeNull();
-  expect(screen.getByTestId('studio-dashboard-options')).toBeTruthy();
 });
 
 describe('Gig Jobs', () => {
@@ -158,10 +179,11 @@ describe('Gig Jobs', () => {
     expect(screen.getByTestId('quick-action-gigs-mine')).toBeTruthy();
   });
 
-  it('has no studio blocks: nothing waiting, no figures, no options tab', () => {
+  it('has no studio blocks: no lead line, no earnings, no figures', () => {
     renderWithProviders(<DashboardScreen />);
-    expect(screen.queryByTestId('studio-highlights')).toBeNull();
-    expect(screen.queryByTestId('studio-dashboard-options')).toBeNull();
+    expect(screen.queryByTestId('studio-dashboard-lead')).toBeNull();
+    expect(screen.queryByTestId('studio-earnings')).toBeNull();
+    expect(mockEarningsFor).not.toHaveBeenCalled();
     expect(mockGuard).not.toHaveBeenCalled();
   });
 

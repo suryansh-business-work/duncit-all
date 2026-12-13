@@ -91,7 +91,7 @@ export function createSignIn(dialog: HTMLDialogElement, url: string, copy: OtpCo
     const done = work().finally(() => {
       submit.disabled = false;
     });
-    fireAndForget(done, logs, 'apps', 'otp');
+    fireAndForget(done, logs.website.duncit, 'apps', 'otp');
   };
 
   phoneInput.addEventListener('input', () => {

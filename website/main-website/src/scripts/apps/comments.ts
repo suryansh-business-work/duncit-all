@@ -196,7 +196,7 @@ export function createComments(root: HTMLElement, deps: CommentsDeps): CommentsP
 
   more.addEventListener('click', () => {
     page += 1;
-    fireAndForget(load(false), logs, 'apps', 'comments');
+    fireAndForget(load(false), logs.website.duncit, 'apps', 'comments');
   });
 
   const show = (id: string) => {
@@ -205,7 +205,7 @@ export function createComments(root: HTMLElement, deps: CommentsDeps): CommentsP
     list.replaceChildren();
     more.hidden = true;
     status.textContent = '';
-    fireAndForget(load(true), logs, 'apps', 'comments');
+    fireAndForget(load(true), logs.website.duncit, 'apps', 'comments');
   };
 
   drawAuth();

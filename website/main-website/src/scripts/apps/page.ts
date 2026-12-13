@@ -44,7 +44,7 @@ function startPromo(ctx: PageContext, page: AppPageData | null): void {
   if (!mount || !page?.promo_video_url) return;
   const player = createPlayer(mount, ctx.copy.player, { loadCaptions: (id) => loadCaptions(ctx.url, 'APP_PROMO', id) });
   player.load({ id: page.app_id, src: page.promo_video_url, poster: page.promo_thumbnail_url || ctx.feature, title: ctx.name });
-  player.setShare(() => fireAndForget(shareLink(`${ctx.origin}${appDetailPath(ctx.slug)}`, ctx.name, ctx.copy), logs, 'apps', 'share'));
+  player.setShare(() => fireAndForget(shareLink(`${ctx.origin}${appDetailPath(ctx.slug)}`, ctx.name, ctx.copy), logs.website.duncit, 'apps', 'share'));
 }
 
 /** Draws over each built slot (`data-app-slot`) the page has, with what the API gave. */

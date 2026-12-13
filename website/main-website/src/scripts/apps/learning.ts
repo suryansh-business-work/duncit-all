@@ -61,7 +61,7 @@ export function startLearning(section: HTMLElement, videos: readonly AppVideo[],
   // The comments sit at the foot of the page, after the app's details; they show once there is a video to talk about.
   const commentsBox = document.querySelector<HTMLElement>('[data-app-comments]') as HTMLElement;
   commentsBox.hidden = false;
-  const comments = createComments(pick(commentsBox, 'comments'), { url, copy: copy.comments, signIn: deps.signIn, onAuthChange: () => fireAndForget(applyAuth(true, true), logs, 'apps', 'learning') });
+  const comments = createComments(pick(commentsBox, 'comments'), { url, copy: copy.comments, signIn: deps.signIn, onAuthChange: () => fireAndForget(applyAuth(true, true), logs.website.duncit, 'apps', 'learning') });
 
   const drawSave = () => {
     const on = saved.has(currentId);
@@ -170,5 +170,5 @@ export function startLearning(section: HTMLElement, videos: readonly AppVideo[],
 
   select(selectedVideoId(videos, new URLSearchParams(location.search).get('v')), false);
   // The server draws the list as a visitor sees it; a member signed in from before gets their own saved / watched marks.
-  fireAndForget(applyAuth(isSignedIn(), false), logs, 'apps', 'learning');
+  fireAndForget(applyAuth(isSignedIn(), false), logs.website.duncit, 'apps', 'learning');
 }

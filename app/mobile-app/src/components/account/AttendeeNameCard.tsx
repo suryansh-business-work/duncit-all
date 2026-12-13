@@ -38,8 +38,10 @@ export function AttendeeNameCard() {
   const [failed, setFailed] = useState(false);
   const title = t('mweb.account.attendeeName.title');
 
+  // Both calls are the signed-in person's own setting: without `auth` the client
+  // sends no token and the server can only answer "Not authenticated".
   useEffect(() => {
-    graphqlRequest(MyAttendeeNameDisplayDocument)
+    graphqlRequest(MyAttendeeNameDisplayDocument, undefined, { auth: true })
       .then((data) => setCurrent(attendeeNameDisplayOf(data.myAttendeeNameDisplay)))
       .catch((error: unknown) => logs.mobileApp.error('AttendeeNameCard', 'load', { error }));
   }, []);
@@ -51,7 +53,11 @@ export function AttendeeNameCard() {
     setFailed(false);
     setCurrent(choice);
     try {
-      await graphqlRequest(SetMyAttendeeNameDisplayDocument, { display: TO_SERVER[choice] });
+      await graphqlRequest(
+        SetMyAttendeeNameDisplayDocument,
+        { display: TO_SERVER[choice] },
+        { auth: true },
+      );
     } catch (error) {
       setCurrent(before);
       setFailed(true);

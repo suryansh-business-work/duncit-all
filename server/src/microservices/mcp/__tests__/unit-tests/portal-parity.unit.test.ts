@@ -37,6 +37,8 @@ const MODEL_PICKERS = 'packages/shell/src/ai-models';
 const STUDIO_FLAGS = 'packages/shell/src/studio-flags';
 /** The Earn journeys, host apply flow and survey gate mWeb mounts (@duncit/earn). */
 const EARN = 'packages/earn/src';
+/** The five studio apps (Venue, Host, Club Admin, Brand, Gig Jobs): the member app's screens plus their own few documents. */
+const STUDIO_APP = 'app/studio-app/src';
 /** The flow builder, flows list and run views the Agents (WhatsApp bots) and AI (email flows) consoles mount (@duncit/automation-builder). */
 const AUTOMATION_BUILDER = 'packages/automation-builder/src';
 
@@ -243,10 +245,11 @@ describe.each(CONSOLES)('the $connector console', ({ connector, sources, atLeast
 });
 
 describe('the member apps', () => {
-  // mWeb's host apply and survey gate are @duncit/earn's screens (shared with the Partners portal).
+  // mWeb's host apply and survey gate are @duncit/earn's screens (shared with the Partners portal). The studio
+  // apps mount the member app's screens and add a few documents of their own (the login slider).
   const operations = [
     ...new Set(
-      ['app/mweb/src', 'app/mobile-app/src', EARN].flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))
+      ['app/mweb/src', 'app/mobile-app/src', STUDIO_APP, EARN].flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))
     ),
   ];
   const lent = [...(CONNECTOR_SHARED_FIELDS.get('app') ?? [])];
@@ -429,7 +432,6 @@ describe('a console-shared operation', () => {
 const UNREAD_FRONTENDS: Readonly<Record<string, string>> = {
   'portals/developers': 'manages a person’s own API keys; apiKeyTypeDefs is kept out of MCP whole',
   'portals/engagement': 'has no screens yet, so it sends no GraphQL operation',
-  'app/studio-app': 'the five studio apps mount the member app’s screens and documents (its @/ alias is app/mobile-app/src), read under the member apps',
 };
 
 const operationsOf = (source: string): string[] => [
@@ -437,7 +439,7 @@ const operationsOf = (source: string): string[] => [
 ];
 
 describe('every front end in the repository', () => {
-  const read = new Set([...CONSOLES.flatMap((entry) => entry.sources), 'app/mweb/src', 'app/mobile-app/src']);
+  const read = new Set([...CONSOLES.flatMap((entry) => entry.sources), 'app/mweb/src', 'app/mobile-app/src', STUDIO_APP]);
   const frontends = ['portals', 'app'].flatMap((root) =>
     fs
       .readdirSync(path.join(REPO_ROOT, root), { withFileTypes: true })
@@ -466,8 +468,7 @@ describe('every front end in the repository', () => {
     expect(operations.filter((operation) => !skipped.has(operation))).toEqual([]);
   });
 
-  it('the Engagement portal and the studio apps send no GraphQL document of their own', () => {
+  it('the Engagement portal sends no GraphQL document', () => {
     expect(operationsOf('portals/engagement/src')).toEqual([]);
-    expect(operationsOf('app/studio-app/src')).toEqual([]);
   });
 });

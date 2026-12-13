@@ -10,6 +10,8 @@
     "paths": {
       // This app's codegen covers the member app's operations as well.
       "@/generated/*": ["./src/generated/*"],
+      // The member sign-in screens' hero is this app's slider (metro and jest agree).
+      "@/components/AuthBackground": ["./src/login/index.ts"],
       // The member app's own alias — its files import each other this way.
       "@/*": ["../mobile-app/src/*"],
       // This app's code.

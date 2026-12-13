@@ -15,6 +15,8 @@ module.exports = {
   ],
   moduleNameMapper: {
     '^@/generated/(.*)$': '<rootDir>/src/generated/$1',
+    // The member sign-in screens' hero is this app's slider (metro.config.js does the same).
+    '^@/components/AuthBackground$': '<rootDir>/src/login/index.ts',
     '^@/(.*)$': `${MEMBER}/src/$1`,
     '^@studio/(.*)$': '<rootDir>/src/$1',
     '^@babel/runtime/(.*)$': '<rootDir>/node_modules/@babel/runtime/$1',

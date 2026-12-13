@@ -16,6 +16,12 @@ export const STUDIO_APP_BUNDLE: NestedCatalogue = {
       studio: 'Studio',
       account: 'Account',
     },
+    // The picture slider across the top of the sign-in screen.
+    login: {
+      pause: 'Pause the pictures',
+      play: 'Play the pictures',
+      slide: 'Picture {n} of {total}',
+    },
     gate: {
       signedInAs: 'Signed in as {name}',
       signOut: 'Sign out',

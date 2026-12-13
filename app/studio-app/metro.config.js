@@ -60,6 +60,8 @@ const cjsPins = {
 
 /** Where an aliased specifier points, or null for an ordinary import. */
 function aliasTarget(moduleName) {
+  // The member sign-in screens' hero: this app's picture slider (src/login).
+  if (moduleName === '@/components/AuthBackground') return path.join(OWN_SRC, 'login/index.ts');
   if (moduleName.startsWith('@/generated/')) return path.join(OWN_SRC, moduleName.slice(2));
   if (moduleName.startsWith('@/')) return path.join(MEMBER_SRC, moduleName.slice(2));
   if (moduleName.startsWith('@studio/')) return path.join(OWN_SRC, moduleName.slice(8));

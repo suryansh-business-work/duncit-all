@@ -17,6 +17,7 @@ module.exports = {
     '^@/generated/(.*)$': '<rootDir>/src/generated/$1',
     // Member modules a studio app answers with its own (metro.config.js OVERRIDES).
     '^@/components/AppHeader$': '<rootDir>/src/overrides/AppHeader.tsx',
+    '^@/hooks/useTranslation$': '<rootDir>/src/overrides/useTranslation.ts',
     '^@/components/AuthBackground$': '<rootDir>/src/login/index.ts',
     '^@/(.*)$': `${MEMBER}/src/$1`,
     '^@studio/(.*)$': '<rootDir>/src/$1',

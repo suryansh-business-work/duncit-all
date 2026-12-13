@@ -1,17 +1,9 @@
 import { useMemo } from 'react';
-import { STUDIO_APP_BUNDLE, createTranslator, flattenCatalogue } from '@duncit/i18n';
 
 import { useTranslation } from '@/hooks/useTranslation';
+import { studioFallback } from './studioFallback';
 
 type TranslateOptions = Parameters<ReturnType<typeof useTranslation>['t']>[1];
-
-/** This app's own words, the fallback for a `studioApp.*` key the server has not sent. */
-const studioFallback = createTranslator({
-  locale: 'en',
-  isRtl: false,
-  fallback: flattenCatalogue(STUDIO_APP_BUNDLE),
-  server: {},
-});
 
 /**
  * The member app's translator (server catalogue → bundled fallback → key),

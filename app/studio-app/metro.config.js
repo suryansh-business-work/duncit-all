@@ -61,6 +61,8 @@ const cjsPins = {
 /** Member imports a studio app replaces, by the exact specifier member files use. */
 const OVERRIDES = {
   '@/components/AppHeader': path.join(OWN_SRC, 'overrides/AppHeader.tsx'),
+  // The member translator, with the sign-in screen's words in this app's own voice.
+  '@/hooks/useTranslation': path.join(OWN_SRC, 'overrides/useTranslation.ts'),
   // The member sign-in screens' hero: this app's picture slider (src/login).
   '@/components/AuthBackground': path.join(OWN_SRC, 'login/index.ts'),
 };

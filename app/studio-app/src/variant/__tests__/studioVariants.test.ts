@@ -83,7 +83,16 @@ it.each(STUDIO_APP_IDS.map((id) => [id]))('ships every word the %s app names', (
   const shipped = flattenCatalogue(STUDIO_APP_BUNDLE);
   const copy = STUDIO_VARIANTS[id].copy;
   expect(Object.values(copy)).toEqual(
-    ['name', 'noAccessTitle', 'noAccessBody', 'cta'].map((key) => `studioApp.apps.${id}.${key}`),
+    [
+      'name',
+      'noAccessTitle',
+      'noAccessBody',
+      'cta',
+      'loginSubtitle',
+      'loginChipEvents',
+      'loginChipPeople',
+      'loginChipPlace',
+    ].map((key) => `studioApp.apps.${id}.${key}`),
   );
   for (const key of Object.values(copy)) expect(shipped[key]).toEqual(expect.any(String));
 });

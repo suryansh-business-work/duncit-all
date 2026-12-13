@@ -8,7 +8,6 @@ import BrandingAccordion from './BrandingAccordion';
 import IdentitySection from './IdentitySection';
 import { ThemeTokensSection, toThemeTokensInput } from './theme-tokens';
 import { ColorThemesSection, HostCardSection } from './color-themes';
-import LoginBackgroundSection from './LoginBackgroundSection';
 import LegalLinksSection from './LegalLinksSection';
 import PlatformAssetsSection from './PlatformAssetsSection';
 import WebsiteAssetsSection from './WebsiteAssetsSection';
@@ -134,13 +133,6 @@ export default function BrandingPage() {
             />
           </BrandingAccordion>
         ))}
-
-        <BrandingAccordion
-          title={t('admin.branding.loginBackground')}
-          subtitle={t('admin.branding.loginBackgroundSubtitle')}
-        >
-          <LoginBackgroundSection form={form} setForm={setForm} />
-        </BrandingAccordion>
 
         <BrandingAccordion
           title={t('admin.branding.legalLinks')}

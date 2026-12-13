@@ -89,11 +89,6 @@ describe('emptyBrandingForm', () => {
     expect(emptyBrandingForm.home_all_vibe_icon_layout).toBeNull();
   });
 
-  it('keeps both login backgrounds off, so the apps keep their built-in gradient', () => {
-    expect(emptyBrandingForm.login_background_image_enabled).toBe(false);
-    expect(emptyBrandingForm.login_background_video_enabled).toBe(false);
-  });
-
   it('keeps the bundled (LOCAL) theme tokens with every server token blank', () => {
     expect(emptyBrandingForm.theme_token_source).toBe('LOCAL');
     expect(Object.values(emptyBrandingForm.theme_tokens_light).every((value) => value === '')).toBe(true);
@@ -109,8 +104,6 @@ describe('emptyBrandingForm', () => {
       'mobile_splash_type',
       'portals_splash_type',
       'home_all_vibe_icon_layout',
-      'login_background_image_enabled',
-      'login_background_video_enabled',
       'theme_token_source',
       'theme_tokens_light',
       'theme_tokens_dark',

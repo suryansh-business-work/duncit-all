@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import LegalLinksSection from '../LegalLinksSection';
-import LoginBackgroundSection from '../LoginBackgroundSection';
 import PlatformAssetsSection from '../PlatformAssetsSection';
 import WebsiteAssetsSection from '../WebsiteAssetsSection';
 import { PLATFORM_SECTIONS } from '../sizeGuides';
@@ -36,53 +35,6 @@ describe('LegalLinksSection', () => {
       terms_url: 'https://duncit.com/terms',
       privacy_url: 'https://duncit.com/privacy',
     });
-  });
-});
-
-describe('LoginBackgroundSection', () => {
-  it('keeps the gradient (no pickers) until a switch is turned on', () => {
-    render(
-      <FormHarness onForm={vi.fn()}>
-        {(form, setForm) => <LoginBackgroundSection form={form} setForm={setForm} />}
-      </FormHarness>,
-    );
-    expect(screen.queryByRole('textbox')).toBeNull();
-    expect(screen.getByRole('switch', { name: 'Background image' })).not.toBeChecked();
-    expect(screen.getByRole('switch', { name: 'Background video' })).not.toBeChecked();
-  });
-
-  it('switches the image backdrop on and stores the picked image', () => {
-    const onForm = vi.fn();
-    render(
-      <FormHarness onForm={onForm}>
-        {(form, setForm) => <LoginBackgroundSection form={form} setForm={setForm} />}
-      </FormHarness>,
-    );
-
-    fireEvent.click(screen.getByRole('switch', { name: 'Background image' }));
-    expect(lastForm(onForm).login_background_image_enabled).toBe(true);
-
-    typeInto('Background image', 'https://cdn.duncit.com/login/bg.jpg');
-    expect(lastForm(onForm).login_background_image_url).toBe('https://cdn.duncit.com/login/bg.jpg');
-  });
-
-  it('switches the video backdrop on and previews the picked video', () => {
-    const onForm = vi.fn();
-    const { container } = render(
-      <FormHarness onForm={onForm}>
-        {(form, setForm) => <LoginBackgroundSection form={form} setForm={setForm} />}
-      </FormHarness>,
-    );
-
-    fireEvent.click(screen.getByRole('switch', { name: 'Background video' }));
-    expect(container.querySelector('video')).toBeNull();
-
-    typeInto('Background video', 'https://cdn.duncit.com/login/bg.mp4');
-    expect(lastForm(onForm)).toMatchObject({
-      login_background_video_enabled: true,
-      login_background_video_url: 'https://cdn.duncit.com/login/bg.mp4',
-    });
-    expect(container.querySelector('video')).toHaveAttribute('src', 'https://cdn.duncit.com/login/bg.mp4');
   });
 });
 

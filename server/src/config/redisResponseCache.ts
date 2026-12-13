@@ -64,6 +64,9 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // The five studio apps and their live store pages. No arguments, no ctx: the
   // same list for everybody; the store answers behind it are kept five minutes anyway.
   'studioApps',
+  // A studio app's login pictures. Argument-keyed (app), no auth, no ctx: the
+  // same list for everybody; an Admin > Login Pages save lands within the TTL.
+  'studioLoginSlides',
   'publicFeatureFlags',
   'publicLocales',
   'publicTranslations',

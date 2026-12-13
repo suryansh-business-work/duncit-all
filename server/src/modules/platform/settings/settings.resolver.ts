@@ -5,6 +5,8 @@ import { requireRole } from "@middleware/rbac";
 import { STUDIO_FLAG_ROLES, type StudioFlagStudio } from "./studioOptionFlags";
 import { studioOptionFlagsService } from "./studioOptionFlags.service";
 import { isFeatureEnabled } from "./featureFlag.gate";
+import { studioLoginSlidesService } from "./studioLoginSlides";
+import type { AppBuildApp } from "@modules/platform/appBuild/appBuild.model";
 
 // Feature flags and app settings (incl. JWT expiry) are managed from the Tech portal.
 const ADMIN_READ = [
@@ -76,6 +78,8 @@ export const settingsResolvers = {
       return studioOptionFlagsService.list(args.studio);
     },
     branding: async () => settingsService.getBranding(),
+    // Public: a studio app's login screen asks before anyone signs in.
+    studioLoginSlides: async (_p: unknown, args: { app: AppBuildApp }) => studioLoginSlidesService.get(args.app),
     appVersionInfo: async () => settingsService.getAppVersionInfo(),
   },
   Mutation: {
@@ -142,6 +146,14 @@ export const settingsResolvers = {
     ) => {
       requireRole(ctx, ADMIN_WRITE);
       return settingsService.updateBranding(args.input);
+    },
+    updateStudioLoginSlides: async (
+      _p: unknown,
+      args: { app: AppBuildApp; image_urls: string[] },
+      ctx: GraphQLContext,
+    ) => {
+      requireRole(ctx, ADMIN_WRITE);
+      return studioLoginSlidesService.update(args.app, args.image_urls);
     },
     updatePodShopSlider: async (
       _p: unknown,

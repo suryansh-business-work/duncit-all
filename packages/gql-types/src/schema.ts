@@ -32456,6 +32456,12 @@ export type Mutation = {
   /** Choose who is told about one app's rejections and approvals, and how often an open one is raised again. Tech/Super admin only. */
   updateStoreReleaseSettings: StoreReleaseSettings;
   updateStressSettings: StressSettings;
+  /**
+   * Replace a studio app's login pictures (Admin > Login Pages), in the order
+   * given: at most 8, each an https:// address. An empty list puts back the
+   * pictures the app ships with.
+   */
+  updateStudioLoginSlides: StudioLoginSlides;
   updateSurvey: Survey;
   updateTelemetrySettings: TelemetrySettings;
   updateTestsSettings: TestsSettings;
@@ -42404,6 +42410,12 @@ export type MutationUpdateStoreReleaseSettingsArgs = {
 
 export type MutationUpdateStressSettingsArgs = {
   input: UpdateStressSettingsInput;
+};
+
+
+export type MutationUpdateStudioLoginSlidesArgs = {
+  app: AppBuildApp;
+  image_urls: Array<Scalars['String']['input']>;
 };
 
 
@@ -55025,6 +55037,13 @@ export type Query = {
   /** The five studio apps in the registry's order, each with its store pages once it is live there. Public: no sign-in needed. */
   studioApps: Array<StudioApp>;
   /**
+   * The pictures across the top of a studio app's login screen (Admin > Login
+   * Pages), in order. Public: the login screen asks before anyone signs in. An
+   * empty list means the app shows the pictures it ships with. Only the studio
+   * apps (VENUE, HOST, CLUB, BRAND, GIG) have one.
+   */
+  studioLoginSlides: StudioLoginSlides;
+  /**
    * One studio's option flags in Studio menu order: each shows or hides that
    * option in the Partner app, mobile web and the mobile app. Read from the
    * studio's staff console (Venues, Hosts, Club Admins, Products) and Tech.
@@ -61788,6 +61807,11 @@ export type QueryStressRunShardsArgs = {
 
 export type QueryStressRunsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStudioLoginSlidesArgs = {
+  app: AppBuildApp;
 };
 
 
@@ -74980,6 +75004,14 @@ export type StudioFlagStudio =
   | 'ECOMM'
   | 'HOST'
   | 'VENUE';
+
+/** One studio app's login slider. */
+export type StudioLoginSlides = {
+  __typename?: 'StudioLoginSlides';
+  app: AppBuildApp;
+  /** https:// picture addresses, in slider order. Empty = the app's own pictures. */
+  image_urls: Array<Scalars['String']['output']>;
+};
 
 export type SubmitAccountDeletionRequestInput = {
   /** The 6-digit code from requestAccountDeletionOtp. */

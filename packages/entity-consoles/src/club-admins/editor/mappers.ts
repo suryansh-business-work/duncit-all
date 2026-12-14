@@ -1,5 +1,6 @@
 import type { ClubAdminDetail } from '../queries';
 import { blankClubAdminValues, type ClubAdminFormValues } from './types';
+import { commissionText, commissionValue } from '@duncit/utils';
 
 /** The stored record as form values. */
 export function clubAdminToValues(admin: ClubAdminDetail): ClubAdminFormValues {
@@ -20,7 +21,7 @@ export function clubAdminToValues(admin: ClubAdminDetail): ClubAdminFormValues {
     },
     status: admin.status,
     is_active: admin.is_active,
-    commission_pct: admin.commission_pct ?? blankClubAdminValues.commission_pct,
+    commission_pct: commissionText(admin.commission_pct),
     club_ids: admin.assigned_clubs.map((club) => club.id),
   };
 }
@@ -40,5 +41,5 @@ export const valuesToClubAdminInput = (values: ClubAdminFormValues, canGovern: b
   super_category_id: values.category.super_id || null,
   category_id: values.category.category_id || null,
   sub_category_id: values.category.sub_id || null,
-  ...(canGovern ? { commission_pct: values.commission_pct || null } : {}),
+  ...(canGovern ? { commission_pct: commissionValue(values.commission_pct) } : {}),
 });

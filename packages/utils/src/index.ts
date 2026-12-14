@@ -3664,3 +3664,4 @@ export {
   type PlayerKeyAction,
   type PlaylistProgress,
 } from './video-player';
+export { commissionLabel, commissionText, commissionValue, isCommissionText } from './commission';

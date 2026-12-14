@@ -16,6 +16,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { BrandDetails } from './BrandDetails';
 import { CommissionPanel } from './CommissionPanel';
 import type { ReviewBrand } from './types';
+import { commissionText, commissionValue, isCommissionText } from '@duncit/utils';
 
 interface Props {
   active: ReviewBrand;
@@ -26,7 +27,7 @@ interface Props {
   onClose: () => void;
   onApprove: () => void;
   onReject: () => void;
-  onSaveCommission: (commissionPct: number) => void;
+  onSaveCommission: (commissionPct: number | null) => void;
   savingCommission: boolean;
   /** Finance → Default Deductions. Undefined until the query resolves — the
    * commission field waits for it rather than seeding a misleading 0. */
@@ -55,10 +56,8 @@ export default function EcommBrandReviewDialog({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [commission, setCommission] = useState('');
-  // What this brand's sales are charged today: its own override, or — because a
-  // stored 0 means "follow the global default" — Finance → Default Deductions.
-  const storedPct = Number(active?.product_commission_pct ?? 0);
-  const effectivePct = storedPct > 0 ? storedPct : defaultCommissionPct;
+  // The brand's own commission; null when each product's own applies.
+  const stored: number | null = active?.product_commission_override ?? null;
 
   // Seed once per brand. Reseeding on every `active` identity change would wipe
   // what the reviewer is typing when the parent merges a saved value back in.
@@ -68,22 +67,16 @@ export default function EcommBrandReviewDialog({
       seededFor.current = null;
       return;
     }
-    if (seededFor.current === active.id || effectivePct === undefined) return;
+    if (seededFor.current === active.id) return;
     seededFor.current = active.id;
-    setCommission(String(effectivePct));
-  }, [active, effectivePct]);
+    setCommission(commissionText(stored));
+  }, [active, stored]);
 
-  const commissionValid = (() => {
-    const n = Number(commission);
-    return commission.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= 100;
-  })();
-  // An untouched field holds the finance default, and saving that would pin this
-  // brand to today's number — cutting it out of every future change in Finance →
-  // Default Deductions. So saving is only offered once it actually moves.
-  const unchanged = commissionValid && Number(commission) === effectivePct;
-  const saveCommission = () => {
-    if (commissionValid) onSaveCommission(Number(commission));
-  };
+  const commissionValid = isCommissionText(commission);
+  // Saving is only offered once the field differs from what is stored.
+  const unchanged = commissionValid && commissionValue(commission) === stored;
+  // Only reachable with a valid field: the button is disabled otherwise.
+  const saveCommission = () => onSaveCommission(commissionValue(commission));
 
   const documents = active?.documents ?? [];
   const address = [active?.address_line1, active?.city, active?.state, active?.postal_code, active?.country]

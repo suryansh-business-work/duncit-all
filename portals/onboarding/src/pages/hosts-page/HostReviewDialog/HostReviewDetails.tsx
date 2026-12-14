@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import { InfoRow } from '@duncit/ui';
 import type { HostRow } from '../queries';
+import HostReviewDocument from './HostReviewDocument';
 import { useTranslation } from '@duncit/app-settings';
 
 interface Props {
@@ -87,6 +88,13 @@ export default function HostReviewDetails({ host, formatDateTime }: Readonly<Pro
         <InfoRow variant="inline" labelWidth={120} label={t('onboarding.hosts.dateOfBirth')} value={at(host.dob)} />
         <InfoRow variant="inline" labelWidth={120} label={t('onboarding.hosts.aadhar')} value={dash(host.aadhar_number)} />
         <InfoRow variant="inline" labelWidth={120} label="PAN" value={dash(host.pan_number)} />
+        <HostReviewDocument label={t('onboarding.hostForm.aadharImage')} required={host.aadhar_required} url={host.aadhar_image_url} />
+        <HostReviewDocument label={t('onboarding.hostForm.panImage')} required={host.pan_required} url={host.pan_image_url} />
+        <HostReviewDocument
+          label={t('onboarding.hostForm.policeVerificationDocument')}
+          required={host.police_verification_required}
+          url={host.police_verification_url}
+        />
         <InfoRow
           variant="inline"
           labelWidth={120}

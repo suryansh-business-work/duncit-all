@@ -62,6 +62,7 @@ const HOST: HostRecordMock = {
   is_active: true,
   reviewer_notes: 'Police verification checked against the original.',
   host_commission_pct: 12,
+  host_commission_override: 12,
   venue_requests_limit_override: null,
   pod_min_advance_days_override: null,
   submitted_at: '2026-03-04T07:20:00.000Z',

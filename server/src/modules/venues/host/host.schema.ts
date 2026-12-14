@@ -31,6 +31,12 @@ export const hostTypeDefs = /* GraphQL */ `
     pan_number: String!
     passport_photo_url: String!
     police_verification_url: String!
+    aadhar_image_url: String!
+    pan_image_url: String!
+    "Which documents onboarding collects from this host."
+    aadhar_required: Boolean!
+    pan_required: Boolean!
+    police_verification_required: Boolean!
     full_address: String!
     bank_account: BankAccountVerification!
     tags: [String!]!
@@ -62,6 +68,8 @@ export const hostTypeDefs = /* GraphQL */ `
     # global default). Only populated on the admin/onboarding queries — null
     # on publicHosts.
     host_commission_pct: Float
+    "The commission set on this host (0 = a real 0%), or null when they follow Finance's default. Admin/onboarding queries only."
+    host_commission_override: Float
     "This host's venue-offer pricing switch for the venue's GST: true = inside the offered price, false = on top, null = follow the venue's switch, then Finance's default. Admin/onboarding queries only (null on publicHosts)."
     venue_gst_inclusive: Boolean
     "This host's venue-offer pricing switch for Duncit's commission: true = inside the offered price, false = on top, null = follow the venue's switch, then Finance's default. Admin/onboarding queries only (null on publicHosts)."
@@ -99,10 +107,17 @@ export const hostTypeDefs = /* GraphQL */ `
     aadhar_number: String!
     pan_number: String!
     passport_photo_url: String!
+    "Omitted = unchanged."
+    aadhar_image_url: String
+    pan_image_url: String
+    aadhar_required: Boolean
+    pan_required: Boolean
   }
 
   input HostStep3Input {
     police_verification_url: String!
+    "Omitted = unchanged."
+    police_verification_required: Boolean
     full_address: String!
     bank_account: BankAccountVerificationInput
     tags: [String!]

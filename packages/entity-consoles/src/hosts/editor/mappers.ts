@@ -3,6 +3,7 @@ import type { HostDetail } from '../queries';
 import { podRequestOverrideText } from '../../shared/podRequestLimit';
 import { pricingInclusionValues } from '../../shared/pricingInclusion';
 import { blankHostValues, type HostFormValues } from './types';
+import { commissionText } from '@duncit/utils';
 
 /**
  * The two directions between the stored host record and the form.
@@ -52,7 +53,7 @@ export function hostToValues(
     is_active: host.is_active,
     // Null and 0 both mean "inherit the platform default", and the form shows
     // that as 0 — so an unset commission reads the same as one set to inherit.
-    host_commission_pct: host.host_commission_pct ?? blankHostValues.host_commission_pct,
+    host_commission_pct: commissionText(host.host_commission_override),
     venue_requests_limit_override: podRequestOverrideText(host.venue_requests_limit_override),
     // The same text-box convention: empty means "not set", never 0.
     pod_min_advance_days_override: podRequestOverrideText(host.pod_min_advance_days_override),

@@ -488,6 +488,8 @@ export const venueTypeDefs = /* GraphQL */ `
     tags: [String!]!
     venue_share_pct: Float!
     venue_commission_pct: Float!
+    "The commission set on this venue (0 = a real 0%), or null when it follows Finance's default."
+    venue_commission_override: Float
     "Venue-offer pricing: true = a price offered for this venue already includes its GST (extracted), false = GST is added on top, null = follow Finance's default. A host's own switch wins."
     venue_gst_inclusive: Boolean
     "Venue-offer pricing: true = Duncit's commission comes out of the offered price, false = it is added on top, null = follow Finance's default. A host's own switch wins."
@@ -764,7 +766,8 @@ export const venueTypeDefs = /* GraphQL */ `
       status: VenueStatus
     ): Venue!
     setVenueActive(venue_doc_id: ID!, active: Boolean!): Venue!
-    setVenueDeductions(venue_doc_id: ID!, venue_share_pct: Float!, venue_commission_pct: Float!): Venue!
+    "venue_commission_pct: null puts the venue back on Finance's default; leaving it out changes nothing. exact: true makes 0 a real 0%."
+    setVenueDeductions(venue_doc_id: ID!, venue_share_pct: Float!, venue_commission_pct: Float, exact: Boolean): Venue!
     """
     The venue's venue-offer pricing switches — whether a price offered for it
     already includes its GST and Duncit's commission. Each field sent is

@@ -41,9 +41,9 @@ describe('makeClubAdminFormSchema', () => {
   it('coerces and bounds the commission', () => {
     const result = schema.safeParse({ ...valid(), commission_pct: '20' });
     expect(result.success).toBe(true);
-    if (result.success) expect(result.data.commission_pct).toBe(20);
-    expect(errorAt({ ...valid(), commission_pct: 101 }, 'commission_pct')).toContain('errMax');
-    expect(errorAt({ ...valid(), commission_pct: -5 }, 'commission_pct')).toContain('errMin');
+    if (result.success) expect(result.data.commission_pct).toBe('20');
+    expect(errorAt({ ...valid(), commission_pct: '101' }, 'commission_pct')).toContain('errMax');
+    expect(errorAt({ ...valid(), commission_pct: '-5' }, 'commission_pct')).toContain('errMin');
   });
 
   it('accepts a record with no clubs assigned yet', () => {

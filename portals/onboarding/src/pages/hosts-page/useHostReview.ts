@@ -77,16 +77,16 @@ export function useHostReview(refresh: () => void) {
   };
 
   const saveCommission = useCallback(
-    async (pct: number) => {
+    async (pct: number | null) => {
       if (!active) return false;
       try {
-        await setHostDeductions({ variables: { user_id: active.user_id, host_commission_pct: pct } });
+        await setHostDeductions({ variables: { user_id: active.user_id, host_commission_pct: pct, exact: true } });
       } catch (e) {
         return fail(e, 'Could not save the host commission');
       }
       setSaveError(null);
       dirtyRef.current = true;
-      setActive((current) => (current ? { ...current, host_commission_pct: pct } : current));
+      setActive((current) => (current ? { ...current, host_commission_pct: pct ?? 0, host_commission_override: pct } : current));
       return true;
     },
     [active, fail, setHostDeductions],

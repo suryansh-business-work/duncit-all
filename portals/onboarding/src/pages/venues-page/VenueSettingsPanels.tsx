@@ -17,6 +17,7 @@ export interface SettingsPanelsVenue {
   id: string;
   venue_share_pct?: number | null;
   venue_commission_pct?: number | null;
+  venue_commission_override?: number | null;
   host_requests_limit_override?: number | null;
   settings?: { cancellation?: Partial<VenueCancellationTrigger> | null } | null;
 }
@@ -49,11 +50,16 @@ function SettlementPanels({ venue, onSaved }: Readonly<{ venue: SettingsPanelsVe
     setSaved(venue);
   }, [venue]);
 
-  const saveDeductions = async (sharePct: number, commissionPct: number) => {
+  const saveDeductions = async (sharePct: number, commissionPct: number | null) => {
     await setVenueDeductions({
-      variables: { id: venue.id, venue_share_pct: sharePct, venue_commission_pct: commissionPct },
+      variables: { id: venue.id, venue_share_pct: sharePct, venue_commission_pct: commissionPct, exact: true },
     });
-    setSaved((current) => ({ ...current, venue_share_pct: sharePct, venue_commission_pct: commissionPct }));
+    setSaved((current) => ({
+      ...current,
+      venue_share_pct: sharePct,
+      venue_commission_pct: commissionPct ?? 0,
+      venue_commission_override: commissionPct,
+    }));
     onSaved();
   };
 

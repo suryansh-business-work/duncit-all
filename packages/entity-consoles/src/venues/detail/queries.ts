@@ -103,6 +103,7 @@ export const VENUE_DETAIL = gql`
       }
       venue_share_pct
       venue_commission_pct
+      venue_commission_override
       venue_gst_inclusive
       venue_commission_inclusive
       host_requests_limit_override
@@ -341,6 +342,8 @@ export interface AdminVenueDetail {
   };
   venue_share_pct: number;
   venue_commission_pct: number;
+  /** The venue's own commission; null when it follows the default. */
+  venue_commission_override?: number | null;
   /** The venue's own venue-offer pricing switches; null = follow Finance's default. */
   venue_gst_inclusive?: boolean | null;
   venue_commission_inclusive?: boolean | null;

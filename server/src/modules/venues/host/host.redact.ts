@@ -4,6 +4,8 @@ interface HostIdentityFields {
   aadhar_number: string;
   pan_number: string;
   police_verification_url: string;
+  aadhar_image_url: string;
+  pan_image_url: string;
   bank_account: object;
 }
 
@@ -22,6 +24,8 @@ export const redactHostIdentity = <H extends HostIdentityFields>(h: H): H => ({
   aadhar_number: '',
   pan_number: '',
   police_verification_url: '',
+  aadhar_image_url: '',
+  pan_image_url: '',
   bank_account: {
     ...h.bank_account,
     account_number: '',

@@ -10,6 +10,8 @@ import type {
   CrmLeadStage,
   CrmLeadStageDraft,
   CrmLeadStageSuggestion,
+  CrmLeadStatusChoice,
+  CrmLeadStatusState,
 } from '@duncit/gql-types';
 
 /**
@@ -73,6 +75,26 @@ export const LEAD_FUNNEL_INSIGHTS = gql`
   }
 `;
 
+/** One lead's stage and the stages it may move to (forward only). */
+export const LEAD_STATUS = gql`
+  query CrmLeadStatus($entity_type: CrmEntityType!, $id: ID!) {
+    crmLeadStatus(entity_type: $entity_type, id: $id) {
+      entity_type id lead_status
+      stages { name allowed }
+    }
+  }
+`;
+
+/** Moves one lead to a later stage; only its status changes. */
+export const SET_LEAD_STATUS = gql`
+  mutation SetCrmLeadStatus($entity_type: CrmEntityType!, $id: ID!, $lead_status: String!) {
+    setCrmLeadStatus(entity_type: $entity_type, id: $id, lead_status: $lead_status) {
+      entity_type id lead_status
+      stages { name allowed }
+    }
+  }
+`;
+
 // Every object carries the `__typename` Apollo answers with, so test fixtures can be typed the way the API answers.
 
 export type LeadStage = Pick<
@@ -111,6 +133,10 @@ export interface LeadFunnel extends Pick<CrmLeadFunnel, '__typename' | 'bottlene
   lost: FunnelLost[];
   totals: FunnelTotals;
   by_type: FunnelTypeSummary[];
+}
+
+export interface LeadStatusState extends Pick<CrmLeadStatusState, '__typename' | 'entity_type' | 'id' | 'lead_status'> {
+  stages: Pick<CrmLeadStatusChoice, '__typename' | 'name' | 'allowed'>[];
 }
 
 export type FunnelAction = Pick<CrmLeadFunnelAction, '__typename' | 'title' | 'detail' | 'stage' | 'priority'>;

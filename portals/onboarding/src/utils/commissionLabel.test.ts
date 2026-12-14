@@ -7,8 +7,11 @@ describe('commissionLabel', () => {
     expect(commissionLabel(2.5)).toBe('2.5%');
   });
 
-  it('falls back to Default for 0, null and undefined', () => {
-    expect(commissionLabel(0)).toBe('Default');
+  it('reads a filled-in 0 as 0%', () => {
+    expect(commissionLabel(0)).toBe('0%');
+  });
+
+  it('falls back to Default when nothing was filled in', () => {
     expect(commissionLabel(null)).toBe('Default');
     expect(commissionLabel(undefined)).toBe('Default');
   });

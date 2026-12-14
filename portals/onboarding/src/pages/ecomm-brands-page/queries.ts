@@ -22,6 +22,7 @@ export interface EcommBrandRow {
   is_active?: boolean | null;
   approved_product_count?: number | null;
   product_commission_pct?: number | null;
+  product_commission_override?: number | null;
   submitted_at?: string | null;
 }
 
@@ -56,6 +57,7 @@ export const ECOMM_BRANDS = gql`
       documents { type url }
       tags
       product_commission_pct
+      product_commission_override
       status
       is_active
       approved_product_count
@@ -99,6 +101,7 @@ const ECOMM_BRAND_ROW_FIELDS = gql`
     documents { type url }
     tags
     product_commission_pct
+    product_commission_override
     status
     is_active
     approved_product_count
@@ -159,10 +162,12 @@ export const DEFAULT_PRODUCT_COMMISSION = gql`
 `;
 
 export const SET_BRAND_COMMISSION = gql`
-  mutation SetBrandCommission($id: ID!, $product_commission_pct: Float!) {
-    setBrandCommission(brand_doc_id: $id, product_commission_pct: $product_commission_pct) {
+  mutation SetBrandCommission($id: ID!, $product_commission_pct: Float, $exact: Boolean) {
+    setBrandCommission(brand_doc_id: $id, product_commission_pct: $product_commission_pct, exact: $exact) {
       id
       product_commission_pct
+      product_commission_override
+      product_commission_override
     }
   }
 `;

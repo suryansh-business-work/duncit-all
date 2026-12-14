@@ -36,11 +36,16 @@ const HOST_STEP1: Args = {
 };
 const HOST_STEP2: Args = {
   aadhar_number: 'Aadhaar number.',
+  aadhar_image_url: 'Link to the uploaded Aadhaar card image. Omit to leave unchanged.',
+  pan_image_url: 'Link to the uploaded PAN card image. Omit to leave unchanged.',
+  aadhar_required: 'Whether Aadhaar is collected from this host. Omit to leave unchanged.',
+  pan_required: 'Whether PAN is collected from this host. Omit to leave unchanged.',
   pan_number: 'PAN.',
   passport_photo_url: 'URL of an uploaded passport-size photo.',
 };
 const HOST_STEP3: Args = {
   police_verification_url: 'URL of the uploaded police verification document.',
+  police_verification_required: 'Whether police verification is collected from this host. Omit to leave unchanged.',
   full_address: 'Full postal address.',
   ...BANK,
   tags: 'Tags for the host. Left out, the saved tags stay.',

@@ -31,7 +31,14 @@ interface Props extends LeadTabProps {
  * Duncit user" box, the stat tiles, the kind's overview cards and the Lead
  * tracking card.
  */
-export function LeadOverviewDetails({ kind, id, lead, onOpenTab, onLeadValues }: Readonly<Props>) {
+export function LeadOverviewDetails({
+  kind,
+  id,
+  lead,
+  onOpenTab,
+  onLeadValues,
+  onChanged,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const query = useGqlQuery(CrmAppLeadOverviewDocument, kindVars(kind, id), {
     fallbackError: t('crmApp.common.loadFailed'),
@@ -55,6 +62,7 @@ export function LeadOverviewDetails({ kind, id, lead, onOpenTab, onLeadValues }:
         id={id}
         lead={lead}
         hero={hero}
+        onChanged={onChanged}
         onOpenQuality={onOpenTab ? () => onOpenTab('quality') : undefined}
       />
       {hero.matched ? <MatchedUserCard matched={hero.matched} /> : null}

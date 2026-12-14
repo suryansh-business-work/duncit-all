@@ -23,7 +23,8 @@ export interface ClubAdminFormValues {
   status: ClubAdminStatus;
   is_active: boolean;
   /** 0 inherits the platform default at settlement. */
-  commission_pct: number;
+  /** '' follows the platform default; '0' is a real 0%. */
+  commission_pct: string;
 
   /** The clubs this admin runs, as club ids. */
   club_ids: string[];
@@ -38,6 +39,6 @@ export const blankClubAdminValues: ClubAdminFormValues = {
   category: EMPTY_CATEGORY,
   status: 'DRAFT',
   is_active: true,
-  commission_pct: 0,
+  commission_pct: '',
   club_ids: [],
 };

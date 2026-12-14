@@ -13,7 +13,8 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { DuncitButton } from '@duncit/buttons';
 import { ECOMM_LEAD } from '../../api/crm.gql';
 import type { EcommLead } from '../../api/crm.types';
-import { PriorityChip, StatusChip } from '../../components/StatusChips';
+import { PriorityChip } from '../../components/StatusChips';
+import LeadStageControl from '../../components/lead-stage/LeadStageControl';
 import LeadStatTile from '../../components/LeadStatTile';
 import { crmServicesHint } from '@duncit/utils';
 import LeadTabs from '../../components/LeadTabs';
@@ -95,7 +96,7 @@ export default function EcommLeadDetailPage() {
                   flexWrap: "wrap",
                   mt: 1
                 }}>
-                <StatusChip value={lead.lead_status} />
+                <LeadStageControl entity="ECOMM_LEAD" leadId={lead.id} status={lead.lead_status} />
                 <PriorityChip value={lead.priority} />
                 {lead.city && <Chip size="small" icon={<LocationOnIcon fontSize="small" />} label={lead.city} variant="outlined" />}
                 {lead.brand_name && <Chip size="small" label={lead.brand_name} variant="outlined" />}

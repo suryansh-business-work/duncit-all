@@ -50,12 +50,14 @@ export function CommissionPanel({
           size="small"
           value={commission}
           onChange={(e) => setCommission(e.target.value)}
+          placeholder={String(defaultCommissionPct ?? '')}
           error={!commissionValid}
           helperText={commissionValid ? undefined : t('onboarding.common.commissionRange')}
           fullWidth
           slotProps={{
             input: { endAdornment: <InputAdornment position="end">%</InputAdornment> },
-            htmlInput: { min: 0, max: 100, step: 1, 'aria-label': 'Product sales commission percentage' }
+            htmlInput: { min: 0, max: 100, step: 1, 'aria-label': 'Product sales commission percentage' },
+            inputLabel: { shrink: true }
           }} />
         <DuncitButton
           variant="outlined"

@@ -2021,6 +2021,13 @@ export const CRM_BUNDLE: NestedCatalogue = {
       subtitle: 'Calendar of reminders and lead follow-ups. Overdue is red, due soon is amber, later is green.',
     },
     leadDetail: {
+      changeStage: 'Change stage',
+      stagesLoading: 'Loading stages…',
+      stagesFailed: 'Could not load the stages. Try again.',
+      moveTitle: 'Move to {stage}?',
+      moveMessage: 'A lead only moves forward, so it cannot go back to {current}.',
+      moveConfirm: 'Move lead',
+      moveFailed: 'Could not change the stage.',
       followUp: 'Follow-up',
       remarksCaption: 'REMARKS',
       notesCaption: 'NOTES',

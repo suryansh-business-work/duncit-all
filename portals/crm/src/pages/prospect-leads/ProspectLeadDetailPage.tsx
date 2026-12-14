@@ -12,7 +12,8 @@ import { formatDate } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
 import type { ProspectLeadEntity } from '../../api/crm.types';
 import type { ProspectLead } from '../../api/prospectLeads.types';
-import { PriorityChip, StatusChip } from '../../components/StatusChips';
+import { PriorityChip } from '../../components/StatusChips';
+import LeadStageControl from '../../components/lead-stage/LeadStageControl';
 import LeadStatTile from '../../components/LeadStatTile';
 import LeadTabs from '../../components/LeadTabs';
 import LeadContactActions from '../../components/LeadContactActions';
@@ -67,7 +68,7 @@ export default function ProspectLeadDetailPage({ entity }: Readonly<{ entity: Pr
                 {name}
               </Typography>
               <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', mt: 1 }}>
-                <StatusChip value={lead.lead_status} />
+                <LeadStageControl entity={entity} leadId={lead.id} status={lead.lead_status} />
                 <PriorityChip value={lead.priority} />
                 {lead.city && <Chip size="small" icon={<LocationOnIcon fontSize="small" />} label={lead.city} variant="outlined" />}
                 {chip && <Chip size="small" label={chip} variant="outlined" />}

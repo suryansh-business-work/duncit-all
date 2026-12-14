@@ -1,3 +1,4 @@
+import { commissionOverride } from '@modules/finance/finance/commissionOverride';
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { PaymentReleaseModel } from '@modules/finance/finance/paymentRelease.model';
@@ -115,9 +116,9 @@ function productTotal(pods: any[], productIds: Set<string>, commissionByProduct:
  * the product's own, then the finance default. Same precedence — and therefore
  * the same number — as the product invoice a seller is actually paid on.
  */
-function commissionPctFor(product: any, brandPctById: Map<string, number>, defaultPct: number) {
-  const brandPct = product.brand_id ? brandPctById.get(String(product.brand_id)) ?? 0 : 0;
-  return clampPct(brandPct || product.commission_pct || defaultPct);
+function commissionPctFor(product: any, brandPctById: Map<string, number | null>, defaultPct: number) {
+  const brandPct = product.brand_id ? brandPctById.get(String(product.brand_id)) : null;
+  return clampPct(brandPct ?? (product.commission_pct || defaultPct));
 }
 
 /**
@@ -187,9 +188,9 @@ export async function soldCommissionPcts(soldProductIds: any[]) {
   ]);
   const brandIds = [...new Set(products.map((p: any) => String(p.brand_id ?? '')).filter(Boolean))];
   const brands = brandIds.length
-    ? await EcommBrandModel.find({ _id: { $in: brandIds } }).select('product_commission_pct').lean()
+    ? await EcommBrandModel.find({ _id: { $in: brandIds } }).select('product_commission_pct product_commission_zero').lean()
     : [];
-  const brandPctById = new Map(brands.map((b: any) => [String(b._id), b.product_commission_pct ?? 0]));
+  const brandPctById = new Map(brands.map((b: any) => [String(b._id), commissionOverride(b.product_commission_pct, b.product_commission_zero)]));
   products.forEach((product: any) => {
     byProduct.set(
       String(product._id),
@@ -417,9 +418,9 @@ export const partnerDashboardService = {
     const fs = await getFinanceSettings();
     const brandIds = [...new Set(products.map((p: any) => String(p.brand_id ?? '')).filter(Boolean))];
     const brands = brandIds.length
-      ? await EcommBrandModel.find({ _id: { $in: brandIds } }).select('product_commission_pct').lean()
+      ? await EcommBrandModel.find({ _id: { $in: brandIds } }).select('product_commission_pct product_commission_zero').lean()
       : [];
-    const brandPctById = new Map(brands.map((b: any) => [String(b._id), b.product_commission_pct ?? 0]));
+    const brandPctById = new Map(brands.map((b: any) => [String(b._id), commissionOverride(b.product_commission_pct, b.product_commission_zero)]));
     const commissionByProduct = new Map<string, number>(
       products.map((p: any) => [
         String(p._id),

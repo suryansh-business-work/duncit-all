@@ -17779,6 +17779,8 @@ export type EcommBrand = {
   pan: Scalars['String']['output'];
   postal_code: Scalars['String']['output'];
   product_categories: Array<Scalars['String']['output']>;
+  /** The commission set on this brand (0 = a real 0%), or null when each product's own applies. */
+  product_commission_override?: Maybe<Scalars['Float']['output']>;
   product_commission_pct: Scalars['Float']['output'];
   registered_business_name: Scalars['String']['output'];
   rejected_at?: Maybe<Scalars['String']['output']>;
@@ -22241,7 +22243,10 @@ export type HolidayType =
 
 export type Host = {
   __typename?: 'Host';
+  aadhar_image_url: Scalars['String']['output'];
   aadhar_number: Scalars['String']['output'];
+  /** Which documents onboarding collects from this host. */
+  aadhar_required: Scalars['Boolean']['output'];
   /**
    * Phone, DOB and address from the host's own user account. Resolved on demand
    * for the Edit Host dialog, which fills the host fields still blank from it:
@@ -22258,16 +22263,21 @@ export type Host = {
   full_address: Scalars['String']['output'];
   full_name: Scalars['String']['output'];
   host_categories: Array<HostCategory>;
+  /** The commission set on this host (0 = a real 0%), or null when they follow Finance's default. Admin/onboarding queries only. */
+  host_commission_override?: Maybe<Scalars['Float']['output']>;
   host_commission_pct?: Maybe<Scalars['Float']['output']>;
   /** Permanent human id (HOST-000001) — Onboarded Hosts table. */
   host_no?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   is_active: Scalars['Boolean']['output'];
+  pan_image_url: Scalars['String']['output'];
   pan_number: Scalars['String']['output'];
+  pan_required: Scalars['Boolean']['output'];
   passport_photo_url: Scalars['String']['output'];
   phone: Scalars['String']['output'];
   /** Admin-set Minimum Advance Days for this host's new pods (1-30); null = the platform's Pod Settings value. */
   pod_min_advance_days_override?: Maybe<Scalars['Int']['output']>;
+  police_verification_required: Scalars['Boolean']['output'];
   police_verification_url: Scalars['String']['output'];
   rejected_at?: Maybe<Scalars['String']['output']>;
   reviewer_notes: Scalars['String']['output'];
@@ -22691,14 +22701,21 @@ export type HostStep1Input = {
 };
 
 export type HostStep2Input = {
+  /** Omitted = unchanged. */
+  aadhar_image_url?: InputMaybe<Scalars['String']['input']>;
   aadhar_number: Scalars['String']['input'];
+  aadhar_required?: InputMaybe<Scalars['Boolean']['input']>;
+  pan_image_url?: InputMaybe<Scalars['String']['input']>;
   pan_number: Scalars['String']['input'];
+  pan_required?: InputMaybe<Scalars['Boolean']['input']>;
   passport_photo_url: Scalars['String']['input'];
 };
 
 export type HostStep3Input = {
   bank_account?: InputMaybe<BankAccountVerificationInput>;
   full_address: Scalars['String']['input'];
+  /** Omitted = unchanged. */
+  police_verification_required?: InputMaybe<Scalars['Boolean']['input']>;
   police_verification_url: Scalars['String']['input'];
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
 };
@@ -31436,7 +31453,7 @@ export type Mutation = {
   setAutoPodActive: AutoPod;
   /** Activating is refused while the flow has issues. */
   setAutomationFlowStatus: AutomationFlow;
-  /** Onboarding/finance: brand-level Duncit commission %% override on product sales (0 = inherit). */
+  /** Onboarding/finance: brand-level Duncit commission override on product sales. null clears it; exact: true makes 0 a real 0%, without it 0 means unset. */
   setBrandCommission: EcommBrand;
   /** Products portal: enable or disable a pickup address. Disabling is refused while products ship from it or while it is the primary one. */
   setBrandPickupLocationActive: BrandPickupLocation;
@@ -31508,6 +31525,7 @@ export type Mutation = {
   /** Who every Drive call signs in as from now on — the Drive manager, Reel Studio and the Media Library alike. */
   setGoogleDriveDefaultAccount: Array<GoogleDriveAccount>;
   setHostActive: Host;
+  /** Commission % on one host. null puts them back on Finance's default. exact: true makes 0 a real 0%; without it 0 means the default. */
   setHostDeductions: Scalars['Boolean']['output'];
   /** Admin-only: this host's Minimum Advance Days for Pod Creation, 1-30 (null = the platform's Pod Settings value). */
   setHostPodMinAdvanceDays: Host;
@@ -31649,6 +31667,7 @@ export type Mutation = {
   setVenueActive: Venue;
   /** Onboarding review: how long before a pod starts a finance-negative pod at this venue is auto-cancelled, and what its attendees are refunded. */
   setVenueCancellationTrigger: Venue;
+  /** venue_commission_pct: null puts the venue back on Finance's default; leaving it out changes nothing. exact: true makes 0 a real 0%. */
   setVenueDeductions: Venue;
   /** Venue owner / venues console: switch a food coupon on or off. */
   setVenueFoodCouponActive: VenueFoodCoupon;
@@ -39426,7 +39445,8 @@ export type MutationSetAutomationFlowStatusArgs = {
 
 export type MutationSetBrandCommissionArgs = {
   brand_doc_id: Scalars['ID']['input'];
-  product_commission_pct: Scalars['Float']['input'];
+  exact?: InputMaybe<Scalars['Boolean']['input']>;
+  product_commission_pct?: InputMaybe<Scalars['Float']['input']>;
 };
 
 
@@ -39611,7 +39631,8 @@ export type MutationSetHostActiveArgs = {
 
 
 export type MutationSetHostDeductionsArgs = {
-  host_commission_pct: Scalars['Float']['input'];
+  exact?: InputMaybe<Scalars['Boolean']['input']>;
+  host_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   user_id: Scalars['ID']['input'];
 };
 
@@ -39989,7 +40010,8 @@ export type MutationSetVenueCancellationTriggerArgs = {
 
 
 export type MutationSetVenueDeductionsArgs = {
-  venue_commission_pct: Scalars['Float']['input'];
+  exact?: InputMaybe<Scalars['Boolean']['input']>;
+  venue_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   venue_doc_id: Scalars['ID']['input'];
   venue_share_pct: Scalars['Float']['input'];
 };
@@ -80011,6 +80033,8 @@ export type Venue = {
   venue_category: VenueCategory;
   /** Venue-offer pricing: true = Duncit's commission comes out of the offered price, false = it is added on top, null = follow Finance's default. A host's own switch wins. */
   venue_commission_inclusive?: Maybe<Scalars['Boolean']['output']>;
+  /** The commission set on this venue (0 = a real 0%), or null when it follows Finance's default. */
+  venue_commission_override?: Maybe<Scalars['Float']['output']>;
   venue_commission_pct: Scalars['Float']['output'];
   /** Venue-offer pricing: true = a price offered for this venue already includes its GST (extracted), false = GST is added on top, null = follow Finance's default. A host's own switch wins. */
   venue_gst_inclusive?: Maybe<Scalars['Boolean']['output']>;

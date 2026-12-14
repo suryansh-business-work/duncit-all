@@ -36,7 +36,7 @@ interface Props {
   onClose: () => void;
   onApprove: () => void;
   onReject: () => void;
-  onSaveCommission: (pct: number) => Promise<boolean>;
+  onSaveCommission: (pct: number | null) => Promise<boolean>;
   onSaveCategories: (categories: HostCategoryValue[]) => Promise<boolean>;
   /** Refresh the table once the admin-only monthly Pod Request limit is saved. */
   onLimitSaved: () => void;
@@ -152,10 +152,9 @@ export default function HostReviewDialog({
 
           {defaultCommissionPct !== undefined && (
             <HostReviewCommission
-              // Re-seed per host: the field is uncontrolled after mount so a
-              // saved 0 keeps showing 0 instead of snapping to the default.
+              // Re-seed per host: the field is uncontrolled after mount.
               key={active.id}
-              value={active.host_commission_pct ?? 0}
+              value={active.host_commission_override ?? null}
               pricing={active}
               defaultPct={defaultCommissionPct}
               saving={savingCommission}

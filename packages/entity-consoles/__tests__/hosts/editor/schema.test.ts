@@ -77,10 +77,15 @@ describe('makeHostFormSchema', () => {
   it('coerces and bounds the commission', () => {
     const result = schema.safeParse({ ...valid(), host_commission_pct: '18' });
     expect(result.success).toBe(true);
-    if (result.success) expect(result.data.host_commission_pct).toBe(18);
-    expect(errorAt({ ...valid(), host_commission_pct: 150 }, 'host_commission_pct')).toContain(
+    if (result.success) expect(result.data.host_commission_pct).toBe('18');
+    expect(errorAt({ ...valid(), host_commission_pct: '150' }, 'host_commission_pct')).toContain(
       'errMax',
     );
+    expect(errorAt({ ...valid(), host_commission_pct: '-1' }, 'host_commission_pct')).toContain('errMin');
+    expect(errorAt({ ...valid(), host_commission_pct: 'abc' }, 'host_commission_pct')).toContain('errNumber');
+    // Optional: empty follows the default, 0 is a real 0%.
+    expect(schema.safeParse({ ...valid(), host_commission_pct: '' }).success).toBe(true);
+    expect(schema.safeParse({ ...valid(), host_commission_pct: '0' }).success).toBe(true);
   });
 
   it('allows an empty Pod Request override and refuses a negative one', () => {

@@ -426,7 +426,7 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
       sharePct: 'Venue share %',
       sharePctHint: "The venue's slice. 0 falls back to the platform default at settlement.",
       commissionPct: 'Venue commission %',
-      commissionPctHint: "Duncit's commission, added on top of every host offer this venue accepts — the venue is paid the agreed amount in full. 0 uses the Finance default.",
+      commissionPctHint: "Duncit's commission, added on top of every host offer this venue accepts — the venue is paid the agreed amount in full. Leave empty to use the Finance default; 0 means no commission.",
       isActive: 'Live and taking bookings',
       deactivateWarning:
         'Saving with this off deactivates the venue and emails the owner. Its existing pods are not cancelled.',
@@ -560,7 +560,7 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
       statusSubmitted: 'Awaiting review',
       statusApproved: 'Approved',
       statusRejected: 'Rejected',
-      commissionHint: "What Duncit takes from this host's payout. 0 uses the platform default.",
+      commissionHint: "What Duncit takes from this host's payout. Leave empty to use the platform default; 0 means no commission.",
       minAdvanceDaysLabel: 'Minimum Advance Days for Pod Creation',
       minAdvanceDaysHint: 'Leave empty to use the Pod Settings value. Takes priority over it when set.',
       minAdvanceDaysInvalid: 'Enter a whole number from 1 to 30, or leave it empty.',
@@ -609,7 +609,7 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
 
       statusDraft: 'Drafted, not reviewed',
       isActive: 'Live and able to run their clubs',
-      commissionHint: "What Duncit takes from this admin's payout. 0 uses the platform default.",
+      commissionHint: "What Duncit takes from this admin's payout. Leave empty to use the platform default; 0 means no commission.",
       deactivateWarning:
         'Saving with this off suspends the club admin and notifies them. The clubs they run are not reassigned.',
       rejectedFromConsole: 'Rejected from the Club Admins console.',

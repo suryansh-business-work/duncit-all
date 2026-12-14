@@ -56,6 +56,7 @@ export const VENUES = gql`
       owner_address
       venue_share_pct
       venue_commission_pct
+      venue_commission_override
       venue_gst_inclusive
       venue_commission_inclusive
       gstin
@@ -102,6 +103,8 @@ export interface VenueRow {
   owner_email?: string | null;
   owner_phone?: string | null;
   venue_commission_pct?: number | null;
+  /** The venue's own commission; null when it follows the default. */
+  venue_commission_override?: number | null;
   /** The venue's own venue-offer pricing switches; null = follow Finance's default. */
   venue_gst_inclusive?: boolean | null;
   venue_commission_inclusive?: boolean | null;
@@ -178,6 +181,7 @@ const VENUE_ROW_FIELDS = gql`
     owner_address
     venue_share_pct
     venue_commission_pct
+    venue_commission_override
     venue_gst_inclusive
     venue_commission_inclusive
     host_requests_limit_override
@@ -265,11 +269,12 @@ export const DEFAULT_VENUE_COMMISSION = gql`
 `;
 
 export const SET_VENUE_DEDUCTIONS = gql`
-  mutation SetVenueDeductions($id: ID!, $venue_share_pct: Float!, $venue_commission_pct: Float!) {
-    setVenueDeductions(venue_doc_id: $id, venue_share_pct: $venue_share_pct, venue_commission_pct: $venue_commission_pct) {
+  mutation SetVenueDeductions($id: ID!, $venue_share_pct: Float!, $venue_commission_pct: Float, $exact: Boolean) {
+    setVenueDeductions(venue_doc_id: $id, venue_share_pct: $venue_share_pct, venue_commission_pct: $venue_commission_pct, exact: $exact) {
       id
       venue_share_pct
       venue_commission_pct
+      venue_commission_override
     }
   }
 `;

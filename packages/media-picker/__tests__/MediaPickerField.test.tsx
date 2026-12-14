@@ -17,9 +17,9 @@ const PICKED = 'https://ik.imagekit.io/duncit/marketing/diwali-banner.jpg';
 const CURRENT = 'https://ik.imagekit.io/duncit/marketing/monsoon-banner.jpg';
 
 vi.mock('../src/MediaPickerDialog', () => ({
-  default: ({ open, onClose, onPicked, title, folder, accept }: Readonly<MediaPickerDialogProps>) =>
+  default: ({ open, onClose, onPicked, title, folder, accept, deviceOnly }: Readonly<MediaPickerDialogProps>) =>
     open ? (
-      <div role="dialog" aria-label={title} data-folder={folder} data-accept={accept}>
+      <div role="dialog" aria-label={title} data-folder={folder} data-accept={accept} data-device-only={String(!!deviceOnly)}>
         <button type="button" onClick={() => onPicked(PICKED)}>
           pick-image
         </button>
@@ -52,6 +52,23 @@ const field = (props: Partial<Parameters<typeof MediaPickerField>[0]> = {}) => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe('MediaPickerField — device only', () => {
+  it.each([
+    ['the button', { buttonOnly: true }, 'button', 'Choose image'],
+    ['the field icon', {}, 'button', labels.pick],
+  ] as const)('passes deviceOnly to the picker opened by %s', (_name, props, role, opener) => {
+    field({ ...props, deviceOnly: true });
+    fireEvent.click(screen.getByRole(role, { name: opener }));
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-device-only', 'true');
+  });
+
+  it('offers every source by default', () => {
+    field({ buttonOnly: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Choose image' }));
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-device-only', 'false');
+  });
 });
 
 describe('MediaPickerField — button only', () => {

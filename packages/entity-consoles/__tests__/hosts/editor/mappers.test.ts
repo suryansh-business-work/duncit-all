@@ -17,7 +17,7 @@ describe('hostToValues', () => {
     expect(values.aadhar_number).toBe('412345678901');
     expect(values.police_verification_url).toContain('317.pdf');
     expect(values.bank_account.upi_id).toBe('ananya@okhdfcbank');
-    expect(values.host_commission_pct).toBe(12);
+    expect(values.host_commission_pct).toBe('12');
   });
 
   it('maps every category row onto the picker shape, complete or not', () => {
@@ -45,6 +45,7 @@ describe('hostToValues', () => {
       host_no: null,
       dob: null,
       host_commission_pct: null,
+      host_commission_override: null,
       submitted_at: null,
       approved_at: null,
       rejected_at: null,
@@ -64,16 +65,17 @@ describe('hostToValues', () => {
 
     expect(values.dob).toBe('');
     expect(values.bank_account.payout_method).toBe('');
-    // Null and 0 both mean inherit, and the form shows both as 0.
-    expect(values.host_commission_pct).toBe(0);
+    // Nothing filled in leaves the field empty.
+    expect(values.host_commission_pct).toBe('');
     expect(values.categories[0].super_id).toBe('');
     expect(values.categories[0].sub_id).toBe('');
     // The names survive so the row still says what it was approved under.
     expect(values.categories[0].sub_name).toBe('Catan Night');
   });
 
-  it('reads an explicit 0 commission the same as an unset one', () => {
-    expect(hostToValues({ ...hostRecord, host_commission_pct: 0 }).host_commission_pct).toBe(0);
+  it('reads an explicit 0 commission as 0, apart from an unset one', () => {
+    expect(hostToValues({ ...hostRecord, host_commission_override: 0 }).host_commission_pct).toBe('0');
+    expect(hostToValues({ ...hostRecord, host_commission_override: null }).host_commission_pct).toBe('');
   });
 
   it('reads a host with no categories and no tags', () => {

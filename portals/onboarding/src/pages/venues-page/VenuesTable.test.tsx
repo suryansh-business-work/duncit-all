@@ -34,7 +34,7 @@ const renderTable = (venues: VenueRow[], h: Handlers = {}) =>
 const full: VenueRow = {
   id: '1', venue_name: 'The Loft', venue_type: 'CAFE', locality: 'Kothrud', city: 'Pune',
   postal_code: '411038', owner_name: 'Asha', owner_phone: '999', owner_email: 'a@b.com',
-  capacity: 40, status: 'APPROVED', is_active: true, submitted_at: '2026-01-02', venue_commission_pct: 15,
+  capacity: 40, status: 'APPROVED', is_active: true, submitted_at: '2026-01-02', venue_commission_pct: 15, venue_commission_override: 15,
   pod_count: 4,
   venue_category: { super_category_name: 'Sports', category_name: 'Cricket', sub_category_name: 'Box Cricket' },
 };

@@ -67,6 +67,7 @@ export const PRODUCTS_BUNDLE: NestedCatalogue = {
       colLocation: 'Location',
       colApprovedProducts: 'Approved products',
       colCommission: 'Commission',
+      commissionHint: "Duncit's cut on this brand's product sales. Leave empty to use each product's rate; 0 means no commission.",
       colActive: 'Active',
       commission: 'Commission %',
     },

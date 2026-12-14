@@ -134,6 +134,7 @@ export const makeVenue = (over: Partial<AdminVenueDetail> = {}): AdminVenueDetai
   },
   venue_share_pct: 70,
   venue_commission_pct: 12,
+  venue_commission_override: 12,
   host_requests_limit_override: null,
   offer_min_guests: 10,
   offer_response_hours: 24,

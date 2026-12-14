@@ -74,8 +74,28 @@ describe('HostReviewDetails', () => {
       />,
     );
     expect(screen.getByText('Step 0 of 4')).toBeInTheDocument();
-    // host_no, started, submitted, email, phone, dob, aadhar, pan, address,
+    // host_no, started, submitted, email, phone, dob, aadhar, pan, 3 documents, address,
     // 5 payout rows, approved, rejected, last updated and the last note.
-    expect(screen.getAllByText('—')).toHaveLength(18);
+    expect(screen.getAllByText('—')).toHaveLength(21);
+  });
+
+  it('links each uploaded document, and says so for one that is not collected', () => {
+    render(
+      <HostReviewDetails
+        host={{
+          id: 'h3',
+          user_id: 'u3',
+          status: 'SUBMITTED',
+          aadhar_image_url: 'https://cdn.duncit.com/hosts/docs/aadhaar.jpg',
+          pan_required: false,
+          pan_image_url: 'https://cdn.duncit.com/hosts/docs/pan.jpg',
+        }}
+        formatDateTime={formatDateTime}
+      />,
+    );
+    const link = screen.getByRole('link', { name: 'View document' });
+    expect(link).toHaveAttribute('href', 'https://cdn.duncit.com/hosts/docs/aadhaar.jpg');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByText('Not collected')).toBeInTheDocument();
   });
 });

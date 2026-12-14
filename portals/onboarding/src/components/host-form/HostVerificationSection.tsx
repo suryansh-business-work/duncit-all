@@ -1,6 +1,7 @@
 import { TextField } from '@mui/material';
 import { useFormContext, useWatch } from 'react-hook-form';
-import MediaPickerField from '../MediaPickerField';
+import { RhfSwitch } from '@duncit/forms';
+import HostDocumentField from './HostDocumentField';
 import { useHostFieldProps } from './useHostFieldProps';
 import type { HostCreateValues, HostEditValues } from '../../forms/host.form';
 import { useTranslation } from '@duncit/app-settings';
@@ -10,25 +11,22 @@ type Values = HostCreateValues & Partial<HostEditValues>;
 export default function HostVerificationSection() {
   const { t } = useTranslation();
   const { control, setValue } = useFormContext<Values>();
-  const { hasError, errorMessage, tfProps } = useHostFieldProps();
-  const policeUrl = useWatch({ control, name: 'step3.police_verification_url' });
+  const { tfProps } = useHostFieldProps();
+  const policeOn = useWatch({ control, name: 'step3.police_verification_required' }) ?? true;
   const tags = useWatch({ control, name: 'step3.tags' });
 
   const opts = { shouldValidate: true, shouldDirty: true } as const;
 
   return (
     <>
-      <MediaPickerField
-        label={t('onboarding.hostForm.policeVerificationDocument')}
-        value={policeUrl ?? ''}
-        onChange={(url) => setValue('step3.police_verification_url', url, opts)}
-        helperText={
-          hasError('step3.police_verification_url')
-            ? errorMessage('step3.police_verification_url')
-            : ' '
-        }
-        folder="/hosts/docs"
+      <RhfSwitch
+        control={control}
+        name="step3.police_verification_required"
+        label={t('onboarding.hostForm.collectPoliceVerification')}
       />
+      {policeOn && (
+        <HostDocumentField name="step3.police_verification_url" label={t('onboarding.hostForm.policeVerificationDocument')} />
+      )}
       <TextField label={t('onboarding.hostForm.fullAddress')} multiline minRows={2} required {...tfProps('step3.full_address')} />
       <TextField
         label={t('onboarding.common.tags')}

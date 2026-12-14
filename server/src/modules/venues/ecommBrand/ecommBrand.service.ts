@@ -1,3 +1,4 @@
+import { commissionOverride, commissionWrite } from '@modules/finance/finance/commissionOverride';
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
@@ -85,6 +86,7 @@ const toPub = (b: IEcommBrand) => ({
   registered_business_name: b.registered_business_name ?? '',
   gstin: b.gstin ?? '',
   product_commission_pct: b.product_commission_pct ?? 0,
+  product_commission_override: commissionOverride(b.product_commission_pct, b.product_commission_zero),
   pan: b.pan ?? '',
   established_year: b.established_year ?? null,
   address_line1: b.address_line1 ?? '',
@@ -566,17 +568,19 @@ export const ecommBrandService = {
     return toPub(brand);
   },
 
-  /** Brand-level Duncit commission %% on product sales (0 = inherit the
-   * per-product pct, then the global default). Onboarded-brand console. */
-  async setCommission(id: string, commissionPct: number) {
-    if (!Number.isFinite(commissionPct) || commissionPct < 0 || commissionPct > 100) {
+  /** Brand-level Duncit commission %% on product sales; unset, the per-product
+   * pct applies, then the global default. Onboarded-brand console. */
+  async setCommission(id: string, commissionPct?: number | null, exact?: boolean | null) {
+    if (commissionPct != null && (!Number.isFinite(commissionPct) || commissionPct < 0 || commissionPct > 100)) {
       throw new GraphQLError('product_commission_pct must be between 0 and 100', {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }
     const brand = await EcommBrandModel.findById(id);
     if (!brand) throw new GraphQLError('Brand not found', { extensions: { code: 'NOT_FOUND' } });
-    brand.product_commission_pct = commissionPct;
+    const write = commissionWrite(commissionPct, exact);
+    if (write.pct !== undefined) brand.product_commission_pct = write.pct;
+    if (write.zero !== undefined) brand.product_commission_zero = write.zero;
     await brand.save();
     return toPub(brand);
   },

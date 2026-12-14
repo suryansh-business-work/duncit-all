@@ -12,6 +12,7 @@ import type { AdminVenueDetail, VenueCategoryRecord } from '../detail/queries';
 import { podRequestOverrideText } from '../../shared/podRequestLimit';
 import { pricingInclusionValues } from '../../shared/pricingInclusion';
 import { blankVenueValues, type VenueFormValues } from './types';
+import { commissionText } from '@duncit/utils';
 
 /**
  * The two directions between the stored venue and the form.
@@ -119,7 +120,7 @@ export function venueToValues(
     },
 
     venue_share_pct: venue.venue_share_pct,
-    venue_commission_pct: venue.venue_commission_pct,
+    venue_commission_pct: commissionText(venue.venue_commission_override),
     host_requests_limit_override: podRequestOverrideText(venue.host_requests_limit_override),
     pricing_inclusion: pricingInclusionValues(venue, inherited, 'VENUE'),
 

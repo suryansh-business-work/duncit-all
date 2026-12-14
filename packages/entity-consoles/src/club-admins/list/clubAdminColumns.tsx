@@ -2,6 +2,7 @@ import { Chip, Stack, Typography } from '@mui/material';
 import { formatDateTime } from '@duncit/app-settings';
 import type { DuncitColumn } from '@duncit/table';
 import type { ClubAdminRow, ClubAdminStatus } from '../queries';
+import { commissionLabel } from '@duncit/utils';
 
 /**
  * The club admins list, as columns.
@@ -135,7 +136,7 @@ export const clubAdminColumns = (t: Translate): DuncitColumn<ClubAdminRow>[] => 
       headerName: t('directory.hostEditor.colCommission'),
       type: 'number',
       width: 150,
-      valueGetter: (row) => (row.commission_pct ? `${row.commission_pct}%` : platformDefault),
+      valueGetter: (row) => commissionLabel(row.commission_pct, platformDefault),
     },
     {
       field: 'joined_at',

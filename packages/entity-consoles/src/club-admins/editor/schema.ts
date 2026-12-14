@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { zodRules } from '@duncit/forms';
 import type { Translate } from '../../venues/editor/schema';
+import { commissionField } from '../../shared/commissionField';
 
 /**
  * The Club Admin record's validation (rule 30), as a factory over the surface's
@@ -31,14 +32,7 @@ export function makeClubAdminFormSchema(t: Translate) {
 
     status: z.enum(['DRAFT', 'APPROVED', 'REJECTED']),
     is_active: z.boolean(),
-    commission_pct: z.coerce
-      .number({
-        error: t('directory.venueEditor.errNumber', {
-          vars: { field: t('directory.clubAdmins.commission') },
-        }),
-      })
-      .min(0, t('directory.venueEditor.errMin', { vars: { field: t('directory.clubAdmins.commission'), min: 0 } }))
-      .max(100, t('directory.venueEditor.errMax', { vars: { field: t('directory.clubAdmins.commission'), max: 100 } })),
+    commission_pct: commissionField(t, t('directory.clubAdmins.commission')),
 
     club_ids: z.array(z.string().trim()).default([]),
   });

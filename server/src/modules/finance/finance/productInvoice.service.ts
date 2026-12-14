@@ -1,3 +1,4 @@
+import { commissionOverride } from '@modules/finance/finance/commissionOverride';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
@@ -57,15 +58,15 @@ async function collectSoldByProduct(podId: any) {
   return soldByProduct;
 }
 
-function productCommissionPct(p: any, brandPctById: Map<string, number>, fs: any) {
-  const brandPct = p.brand_id ? brandPctById.get(String(p.brand_id)) ?? 0 : 0;
-  return clampPct(brandPct || p.commission_pct || fs.default_product_commission_pct);
+function productCommissionPct(p: any, brandPctById: Map<string, number | null>, fs: any) {
+  const brandPct = p.brand_id ? brandPctById.get(String(p.brand_id)) : null;
+  return clampPct(brandPct ?? (p.commission_pct || fs.default_product_commission_pct));
 }
 
 function buildSellerBuckets(
   requests: any[],
   byId: Map<string, any>,
-  brandPctById: Map<string, number>,
+  brandPctById: Map<string, number | null>,
   soldByProduct: Map<string, SoldTotals>,
   fs: any
 ) {
@@ -197,9 +198,9 @@ export async function computeSellerPayoutsForPod(pod: any, fs: any): Promise<Map
   // (> 0) the brand's %% wins over the per-product pct and the global default.
   const brandIds = [...new Set(products.map((p: any) => String(p.brand_id ?? '')).filter(Boolean))];
   const brands = brandIds.length
-    ? await EcommBrandModel.find({ _id: { $in: brandIds } }).select('product_commission_pct').lean()
+    ? await EcommBrandModel.find({ _id: { $in: brandIds } }).select('product_commission_pct product_commission_zero').lean()
     : [];
-  const brandPctById = new Map(brands.map((b: any) => [String(b._id), b.product_commission_pct ?? 0]));
+  const brandPctById = new Map(brands.map((b: any) => [String(b._id), commissionOverride(b.product_commission_pct, b.product_commission_zero)]));
 
   return buildSellerBuckets(requests, byId, brandPctById, soldByProduct, fs);
 }

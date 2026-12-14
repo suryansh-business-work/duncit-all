@@ -49,21 +49,52 @@ export const hostStep1Schema = z.object({
   dob: hostDob,
 });
 
-export const hostStep2Schema = z.object({
-  aadhar_number: z
-    .string()
-    .trim()
-    .min(1, 'Aadhar is required')
-    .regex(AADHAR_PATTERN, 'Aadhar must be a 12 digit number'),
-  pan_number: z
-    .string()
-    .trim()
-    .transform((value) => value.toUpperCase())
-    .pipe(z.string().min(1, 'PAN is required').regex(PAN_PATTERN, 'PAN must use format ABCDE1234F')),
-  passport_photo_url: requiredText('Passport photo', 1, 1000),
-});
+const documentUrl = (label: string) =>
+  z.string().trim().max(1000, `${label} must be 1000 characters or fewer`).default('');
+
+/** A document number: demanded and checked only while its switch is on. */
+const checkDocumentNumber = (
+  ctx: z.RefinementCtx,
+  path: string,
+  { required, value, pattern, missing, invalid }: { required: boolean; value: string; pattern: RegExp; missing: string; invalid: string },
+) => {
+  if (!required || pattern.test(value)) return;
+  ctx.addIssue({ code: 'custom', path: [path], message: value ? invalid : missing });
+};
+
+export const hostStep2Schema = z
+  .object({
+    aadhar_required: z.boolean().default(true),
+    aadhar_number: z.string().trim().default(''),
+    aadhar_image_url: documentUrl('Aadhaar card image'),
+    pan_required: z.boolean().default(true),
+    pan_number: z
+      .string()
+      .trim()
+      .default('')
+      .transform((value) => value.toUpperCase()),
+    pan_image_url: documentUrl('PAN card image'),
+    passport_photo_url: requiredText('Passport photo', 1, 1000),
+  })
+  .superRefine((step, ctx) => {
+    checkDocumentNumber(ctx, 'aadhar_number', {
+      required: step.aadhar_required,
+      value: step.aadhar_number,
+      pattern: AADHAR_PATTERN,
+      missing: 'Aadhar is required',
+      invalid: 'Aadhar must be a 12 digit number',
+    });
+    checkDocumentNumber(ctx, 'pan_number', {
+      required: step.pan_required,
+      value: step.pan_number,
+      pattern: PAN_PATTERN,
+      missing: 'PAN is required',
+      invalid: 'PAN must use format ABCDE1234F',
+    });
+  });
 
 export const hostStep3Schema = z.object({
+  police_verification_required: z.boolean().default(true),
   // Optional at onboarding — a reviewer may approve before the document
   // arrives; the URL is still length-capped when present.
   police_verification_url: z.string().trim().max(1000, 'Police verification must be 1000 characters or fewer').default(''),
@@ -128,11 +159,16 @@ export function hostEditInitialValues(host: any, account?: HostAccountFallback |
       dob: dateOnly(host?.dob || account?.dob),
     },
     step2: {
+      aadhar_required: host?.aadhar_required ?? true,
       aadhar_number: host?.aadhar_number ?? '',
+      aadhar_image_url: host?.aadhar_image_url ?? '',
+      pan_required: host?.pan_required ?? true,
       pan_number: host?.pan_number ?? '',
+      pan_image_url: host?.pan_image_url ?? '',
       passport_photo_url: host?.passport_photo_url ?? '',
     },
     step3: {
+      police_verification_required: host?.police_verification_required ?? true,
       police_verification_url: host?.police_verification_url ?? '',
       full_address: host?.full_address || account?.full_address || '',
       bank_account: normalizeBankAccountValues(host?.bank_account),
@@ -156,7 +192,17 @@ export function hostEditInitialValues(host: any, account?: HostAccountFallback |
 type HostStepValues = Pick<HostCreateValues, 'step1' | 'step2' | 'step3'>;
 
 const castStep1 = (values: HostStepValues) => hostStep1Schema.parse(values.step1);
-const castStep2 = (values: HostStepValues) => hostStep2Schema.parse(values.step2);
+/** A number left half-typed behind a switched-off document is not stored. */
+const documentNumber = (value: string, pattern: RegExp) => (pattern.test(value) ? value : '');
+
+const castStep2 = (values: HostStepValues) => {
+  const step2 = hostStep2Schema.parse(values.step2);
+  return {
+    ...step2,
+    aadhar_number: documentNumber(step2.aadhar_number, AADHAR_PATTERN),
+    pan_number: documentNumber(step2.pan_number, PAN_PATTERN),
+  };
+};
 const castStep3 = (values: HostStepValues) => {
   const step3 = hostStep3Schema.parse(values.step3);
   return { ...step3, bank_account: castHostBankAccount(step3.bank_account as BankAccountValues) };
@@ -180,8 +226,16 @@ export function toHostEditVariables(values: HostEditValues) {
 export const hostCreateInitialValues: HostCreateValues = {
   target_user_id: '',
   step1: { full_name: '', email: '', phone: '', dob: '' },
-  step2: { aadhar_number: '', pan_number: '', passport_photo_url: '' },
-  step3: { police_verification_url: '', full_address: '', bank_account: blankBankAccountValues(), tags: [] },
+  step2: {
+    aadhar_required: true,
+    aadhar_number: '',
+    aadhar_image_url: '',
+    pan_required: true,
+    pan_number: '',
+    pan_image_url: '',
+    passport_photo_url: '',
+  },
+  step3: { police_verification_required: true, police_verification_url: '', full_address: '', bank_account: blankBankAccountValues(), tags: [] },
 };
 
 export function toHostCreateVariables(values: HostCreateValues, submit: boolean) {

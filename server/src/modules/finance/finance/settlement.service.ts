@@ -12,6 +12,7 @@ import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { roundOffOf } from '@modules/finance/payment/payment.roundoff';
 import { getFinanceSettings } from './finance.model';
 import { effectiveGstPct } from './gstRegistration';
+import { commissionOverride } from './commissionOverride';
 import { podCompleteDeadline } from '@modules/pods/ticket/attendance.service';
 import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
 import {
@@ -383,7 +384,7 @@ export async function podAttendanceRoster(podDocId: string): Promise<PodAttendan
 /**
  * Resolves the effective dynamic rates for a host/venue pair: per-entity
  * commission overrides first (User.finance.host_commission_pct,
- * Venue.venue_commission_pct — 0 means "inherit"), falling back to the
+ * Venue.venue_commission_pct — see commissionOverride), falling back to the
  * FinanceSettings "Default Deductions". GST % and platform fee % are global.
  * `discount` is what the pod's commission offers take off Duncit's lines
  * (engagement/commissionOffer): left out, the standard rates come back.
@@ -395,10 +396,10 @@ export async function resolveEffectiveRates(options: {
 }): Promise<BreakdownRates> {
   const fs = await getFinanceSettings();
   const hostUser = options.hostUserId
-    ? await UserModel.findById(options.hostUserId).select('finance.host_commission_pct')
+    ? await UserModel.findById(options.hostUserId).select('finance.host_commission_pct finance.host_commission_zero')
     : null;
   const venueDoc = options.venueId
-    ? await VenueModel.findById(options.venueId).select('venue_commission_pct')
+    ? await VenueModel.findById(options.venueId).select('venue_commission_pct venue_commission_zero')
     : null;
 
   const standard: BreakdownRates = {
@@ -406,10 +407,14 @@ export async function resolveEffectiveRates(options: {
     gst_percent: clampPct(effectiveGstPct(fs)),
     platform_fee_percent: clampPct(fs.platform_fee_pct),
     host_commission_percent: clampPct(
-      hostUser?.finance?.host_commission_pct || fs.default_host_commission_pct
+      commissionOverride(hostUser?.finance?.host_commission_pct, hostUser?.finance?.host_commission_zero) ??
+        fs.default_host_commission_pct
     ),
     venue_commission_percent: options.venueId
-      ? clampPct(venueDoc?.venue_commission_pct || fs.default_venue_commission_pct)
+      ? clampPct(
+          commissionOverride(venueDoc?.venue_commission_pct, venueDoc?.venue_commission_zero) ??
+            fs.default_venue_commission_pct
+        )
       : 0,
     club_admin_percent: clampPct(fs.default_club_admin_pct),
   };

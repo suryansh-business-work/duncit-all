@@ -15,7 +15,9 @@ export default function MediaPickerField(props: Readonly<Omit<MediaPickerFieldPr
       {...props}
       labels={{
         placeholder: t('onboarding.mediaPickerField.clickTheImageIconToUpload'),
-        pick: t('onboarding.mediaPickerField.pickFromDeviceOrPexels'),
+        pick: props.deviceOnly
+          ? t('onboarding.mediaPickerField.pickFromDevice')
+          : t('onboarding.mediaPickerField.pickFromDeviceOrPexels'),
         open: t('onboarding.mediaPickerField.open'),
       }}
     />

@@ -7,6 +7,7 @@ import { PRICING_INCLUSION_SWITCHES, pricingInclusionValueKey } from '@duncit/ut
 import SectionCard from './SectionCard';
 import { EMPTY, orDash } from './venue-values';
 import type { AdminVenueDetail } from './queries';
+import { commissionLabel } from '@duncit/utils';
 
 const stamp = (value: string | null | undefined) => (value ? formatDateTime(value) : EMPTY);
 
@@ -38,7 +39,7 @@ export default function VenueRecordCard({ venue }: Readonly<{ venue: AdminVenueD
         <InfoRow
           variant="split"
           label={t('admin.venueDetails.statCommission')}
-          value={`${venue.venue_commission_pct}%`}
+          value={commissionLabel(venue.venue_commission_override, t('directory.hostEditor.commissionDefault'))}
         />
         {PRICING_INCLUSION_SWITCHES.map((sw) => (
           <InfoRow

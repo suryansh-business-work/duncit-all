@@ -26,6 +26,7 @@ const makeRow = (over: Partial<CatalogBrandRow> = {}): CatalogBrandRow => ({
   is_active: true,
   approved_product_count: 5,
   product_commission_pct: 10,
+  product_commission_override: 10,
   created_at: '2026-01-01T00:00:00.000Z',
   ...over,
 });
@@ -58,6 +59,7 @@ describe('CatalogBrandsTable', () => {
         city: '',
         state: '',
         product_commission_pct: 0,
+        product_commission_override: null,
         is_active: false,
         created_at: null,
       }),

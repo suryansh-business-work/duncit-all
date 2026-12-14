@@ -69,7 +69,7 @@ const renderActive = (b: EcommBrandRow) => (
 );
 
 const renderCommission = (b: EcommBrandRow) => (
-  <Chip size="small" variant="outlined" label={commissionLabel(b.product_commission_pct)} />
+  <Chip size="small" variant="outlined" label={commissionLabel(b.product_commission_override)} />
 );
 
 export default function EcommBrandsTable({
@@ -170,7 +170,7 @@ export default function EcommBrandsTable({
         width: 130,
         type: 'number',
         cellRenderer: renderCommission,
-        valueGetter: (b) => commissionLabel(b.product_commission_pct),
+        valueGetter: (b) => commissionLabel(b.product_commission_override),
       },
       dateColumn<EcommBrandRow>({ field: 'submitted_at', headerName: t('onboarding.common.submitted'), hide: false, width: 125 }),
       { field: 'created_at', headerName: t('shell.common.created'), hide: true, width: 125, type: 'date' },

@@ -9,6 +9,7 @@ import { useDateFormat } from '@duncit/app-settings';
 import { BRAND_STATUS_COLOR, BRAND_STATUS_OPTIONS } from '../ecomm/brandStatus';
 import type { CatalogBrandRow } from './queries';
 import { useTranslation } from '@duncit/shell';
+import { commissionLabel } from '@duncit/utils';
 
 interface Props {
   fetchRows: TableFetch<CatalogBrandRow>;
@@ -46,9 +47,8 @@ const renderBrand = (b: CatalogBrandRow) => (
 
 const locationValue = (b: CatalogBrandRow) => [b.city, b.state].filter(Boolean).join(', ') || '—';
 
-/** 0 means "inherit the per-product / global default cut", not "no commission". */
-const commissionValue = (b: CatalogBrandRow) =>
-  b.product_commission_pct > 0 ? `${b.product_commission_pct}%` : 'Inherited';
+/** Nothing filled in inherits the per-product / global default cut; 0 is a real 0%. */
+const commissionCell = (b: CatalogBrandRow) => commissionLabel(b.product_commission_override, 'Inherited');
 
 const renderStatus = (b: CatalogBrandRow) => (
   <StatusChip status={b.status} colorMap={BRAND_STATUS_COLOR} />
@@ -102,7 +102,7 @@ export default function CatalogBrandsTable({ fetchRows, onProducts, onManage, on
         headerName: t('products.brands.colCommission'),
         type: 'number',
         width: 130,
-        valueGetter: commissionValue,
+        valueGetter: commissionCell,
       },
       {
         field: 'status',

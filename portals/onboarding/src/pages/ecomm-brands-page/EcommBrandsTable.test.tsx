@@ -31,7 +31,7 @@ const renderTable = (brands: EcommBrandRow[], h: Handlers = {}) =>
 const full: EcommBrandRow = {
   id: '1', brand_name: 'Acme', logo_url: 'https://img/acme.png', tagline: 'Quality goods',
   product_categories: ['Apparel', 'Decor'], contact_person: 'Asha', contact_email: 'a@b.com',
-  contact_phone: '999', status: 'SUBMITTED', is_active: true, submitted_at: '2026-01-02', product_commission_pct: 8,
+  contact_phone: '999', status: 'SUBMITTED', is_active: true, submitted_at: '2026-01-02', product_commission_pct: 8, product_commission_override: 8,
   approved_product_count: 3,
 };
 const sparse: EcommBrandRow = {

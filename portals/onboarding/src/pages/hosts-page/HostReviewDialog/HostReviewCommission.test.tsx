@@ -15,18 +15,34 @@ const settle = async (fire: () => void) => {
 const renderField = (props?: Partial<Parameters<typeof HostReviewCommission>[0]>) => {
   const onSave = vi.fn().mockResolvedValue(true);
   render(
-    <HostReviewCommission value={0} defaultPct={12} saving={false} onSave={onSave} {...props} />,
+    <HostReviewCommission value={null} defaultPct={12} saving={false} onSave={onSave} {...props} />,
   );
   return onSave;
 };
 
 describe('HostReviewCommission', () => {
-  it('seeds from the finance default when the host has no override', () => {
+  it('opens empty on the finance default when the host has no override', () => {
     renderField();
-    expect(field()).toHaveValue(12);
+    expect(field()).toHaveValue(null);
+    expect(field()).toHaveAttribute('placeholder', '12');
+    expect(field()).not.toBeRequired();
     expect(
-      screen.getByText('Finance default is 12%. Set 0 to always follow it.'),
+      screen.getByText('Finance default is 12%. Leave empty to follow it; 0 means no commission.'),
     ).toBeInTheDocument();
+  });
+
+  it('shows a saved 0 as 0, not as the default', () => {
+    renderField({ value: 0 });
+    expect(field()).toHaveValue(0);
+  });
+
+  it('saves 0 as 0, and an emptied field as null', async () => {
+    const onSave = renderField({ value: 18 });
+    fireEvent.change(field(), { target: { value: '0' } });
+    await settle(() => fireEvent.blur(field()));
+    fireEvent.change(field(), { target: { value: '' } });
+    await settle(() => fireEvent.blur(field()));
+    expect(onSave.mock.calls).toEqual([[0], [null]]);
   });
 
   // Edited in the Hosts console; the reviewer only reads them beside the commission.
@@ -92,7 +108,7 @@ describe('HostReviewCommission', () => {
   // the value that is not in the database.
   it('retries the same value after a failed save', async () => {
     const onSave = vi.fn().mockResolvedValue(false);
-    render(<HostReviewCommission value={0} defaultPct={12} saving={false} onSave={onSave} />);
+    render(<HostReviewCommission value={null} defaultPct={12} saving={false} onSave={onSave} />);
     fireEvent.change(field(), { target: { value: '20' } });
     await settle(() => fireEvent.blur(field()));
     expect(onSave).toHaveBeenCalledTimes(1);
@@ -102,7 +118,6 @@ describe('HostReviewCommission', () => {
   });
 
   it.each([
-    ['', 'a blank field'],
     ['101', 'above 100'],
     ['-1', 'below 0'],
   ])('refuses to save %s (%s)', async (value) => {

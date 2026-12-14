@@ -37,6 +37,33 @@ describe('host step schemas', () => {
     ).toBe(false);
   });
 
+  it('asks for a document number only while its switch is on', () => {
+    const empty = { ...step2, aadhar_number: '', pan_number: '' };
+    expect(isValid(hostStep2Schema, empty)).toBe(false);
+    expect(isValid(hostStep2Schema, { ...empty, aadhar_required: false })).toBe(false);
+    expect(isValid(hostStep2Schema, { ...empty, aadhar_required: false, pan_required: false })).toBe(true);
+    // A half-typed number behind a switched-off field blocks nothing.
+    expect(isValid(hostStep2Schema, { ...step2, aadhar_number: '12', aadhar_required: false })).toBe(true);
+  });
+
+  it('turns every document switch on by default', () => {
+    expect(hostStep2Schema.parse(step2)).toMatchObject({ aadhar_required: true, pan_required: true, aadhar_image_url: '', pan_image_url: '' });
+    expect(hostStep3Schema.parse(step3).police_verification_required).toBe(true);
+    expect(hostEditInitialValues(null).step2).toMatchObject({ aadhar_required: true, pan_required: true });
+    expect(hostEditInitialValues({ aadhar_required: false }).step2.aadhar_required).toBe(false);
+    expect(hostCreateInitialValues.step3.police_verification_required).toBe(true);
+  });
+
+  it('does not store a half-typed number from a switched-off document', () => {
+    const sent = toHostCreateVariables(
+      { target_user_id: 'u1', step1, step2: { ...step2, aadhar_required: false, aadhar_number: '12' }, step3 },
+      false,
+    );
+    expect(sent.step2.aadhar_number).toBe('');
+    expect(sent.step2.pan_number).toBe('ABCDE1234F');
+    expect(sent.step2.aadhar_required).toBe(false);
+  });
+
   it('validates step2 aadhar/pan', () => {
     expect(isValid(hostStep2Schema, step2)).toBe(true);
     expect(isValid(hostStep2Schema, { ...step2, aadhar_number: '12' })).toBe(false);

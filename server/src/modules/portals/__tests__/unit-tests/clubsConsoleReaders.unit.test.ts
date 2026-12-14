@@ -55,6 +55,8 @@ const HOST = {
   aadhar_number: '123456789012',
   pan_number: 'ABCDE1234F',
   police_verification_url: 'https://cdn.duncit.com/pv.jpg',
+  aadhar_image_url: 'https://cdn.duncit.com/aadhaar.jpg',
+  pan_image_url: 'https://cdn.duncit.com/pan.jpg',
   bank_account: { account_number: '0011', ifsc: 'HDFC0001', upi_id: 'asha@upi', account_holder_name: 'Asha', is_verified: true },
 };
 
@@ -63,6 +65,8 @@ const STRIPPED = {
   aadhar_number: '',
   pan_number: '',
   police_verification_url: '',
+  aadhar_image_url: '',
+  pan_image_url: '',
   bank_account: { account_number: '', ifsc: '', upi_id: '', account_holder_name: '', is_verified: true },
 };
 

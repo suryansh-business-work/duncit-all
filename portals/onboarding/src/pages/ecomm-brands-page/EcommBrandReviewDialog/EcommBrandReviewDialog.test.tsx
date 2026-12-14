@@ -2,10 +2,8 @@
  * The e-commerce brand review dialog: what a reviewer reads about a brand, the
  * per-brand product commission they may override, and Approve / Reject.
  *
- * The commission is the money half. A stored 0 means "follow Finance's default",
- * so an untouched field holds the default and must never be saved back — that
- * would pin the brand to today's number and cut it out of every later change in
- * Finance > Default Deductions.
+ * The commission is the money half. It is optional: left empty the brand follows
+ * the default, and 0 is a real 0%. An untouched field must never be saved back.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
@@ -41,6 +39,7 @@ const brand: ReviewBrand = {
   upi_id: 'acme@hdfc',
   product_categories: ['Decor', 'Apparel'],
   product_commission_pct: 8,
+  product_commission_override: 8,
   documents: [
     { type: 'GST certificate', url: 'https://cdn.duncit.com/docs/gst.pdf' },
     { type: 'PAN card', url: 'https://cdn.duncit.com/docs/pan.pdf' },
@@ -257,34 +256,31 @@ describe('EcommBrandReviewDialog', () => {
   });
 
   it("opens the commission on the brand's own override", () => {
-    renderDialog({ active: { ...brand, product_commission_pct: 8 }, defaultCommissionPct: 15 });
+    renderDialog();
 
     expect(commissionField()).toHaveValue(8);
     // Matches what is stored, so there is nothing to save.
     expect(saveCommission()).toBeDisabled();
   });
 
-  it('opens the commission on the Finance default when the brand has no override, and saves nothing', () => {
-    const { onSaveCommission } = renderDialog({ active: { ...brand, product_commission_pct: 0 }, defaultCommissionPct: 15 });
+  it('opens empty on the Finance default when the brand has no override, and saves nothing', () => {
+    const { onSaveCommission } = renderDialog({ active: { ...brand, product_commission_override: null }, defaultCommissionPct: 15 });
 
-    expect(commissionField()).toHaveValue(15);
+    expect(commissionField()).toHaveValue(null);
+    expect(commissionField()).toHaveAttribute('placeholder', '15');
     expect(saveCommission()).toBeDisabled();
     fireEvent.click(saveCommission());
     expect(onSaveCommission).not.toHaveBeenCalled();
   });
 
-  it('opens the commission on the default for a brand with no commission field at all', () => {
-    renderDialog({ active: { ...brand, product_commission_pct: undefined }, defaultCommissionPct: 12 });
-    expect(commissionField()).toHaveValue(12);
-  });
+  it('shows a saved 0 as 0, and saves an emptied field as null', () => {
+    const { onSaveCommission } = renderDialog({ active: { ...brand, product_commission_override: 0 } });
+    expect(commissionField()).toHaveValue(0);
 
-  it('waits for the Finance default rather than seeding a misleading 0, then fills it in', () => {
-    const { view, props } = renderDialog({ active: { ...brand, product_commission_pct: 0 }, defaultCommissionPct: undefined });
-    expect(commissionField()).toHaveValue(null);
+    fireEvent.change(commissionField(), { target: { value: '' } });
+    fireEvent.click(saveCommission());
 
-    view.rerender(<EcommBrandReviewDialog {...props} defaultCommissionPct={15} />);
-
-    expect(commissionField()).toHaveValue(15);
+    expect(onSaveCommission).toHaveBeenCalledWith(null);
   });
 
   it('saves a changed commission as a number', () => {
@@ -308,10 +304,10 @@ describe('EcommBrandReviewDialog', () => {
     expect(onSaveCommission.mock.calls).toEqual([[0], [100]]);
   });
 
-  it('refuses a blank, negative or over-100 commission', () => {
+  it('refuses a negative or over-100 commission', () => {
     const { onSaveCommission } = renderDialog();
 
-    for (const bad of ['', '-1', '100.5']) {
+    for (const bad of ['-1', '100.5']) {
       fireEvent.change(commissionField(), { target: { value: bad } });
       expect(saveCommission()).toBeDisabled();
       expect(screen.getByText('Enter a number between 0 and 100.')).toBeInTheDocument();
@@ -323,7 +319,7 @@ describe('EcommBrandReviewDialog', () => {
     const { view, props } = renderDialog();
     fireEvent.change(commissionField(), { target: { value: '9' } });
 
-    view.rerender(<EcommBrandReviewDialog {...props} active={{ ...brand, product_commission_pct: 8 }} />);
+    view.rerender(<EcommBrandReviewDialog {...props} active={{ ...brand, product_commission_override: 8 }} />);
 
     expect(commissionField()).toHaveValue(9);
   });
@@ -332,7 +328,7 @@ describe('EcommBrandReviewDialog', () => {
     const { view, props } = renderDialog();
     fireEvent.change(commissionField(), { target: { value: '9' } });
 
-    view.rerender(<EcommBrandReviewDialog {...props} active={{ ...brand, id: 'b9', product_commission_pct: 20 }} />);
+    view.rerender(<EcommBrandReviewDialog {...props} active={{ ...brand, id: 'b9', product_commission_override: 20 }} />);
 
     expect(commissionField()).toHaveValue(20);
   });

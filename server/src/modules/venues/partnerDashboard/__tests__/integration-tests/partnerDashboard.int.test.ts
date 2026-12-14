@@ -1,5 +1,6 @@
 import { Types } from 'mongoose';
 import { partnerDashboardService } from '../../partnerDashboard.service';
+import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
@@ -68,6 +69,54 @@ describe('partnerDashboardService integration', () => {
     // Gross ₹200 minus the 20% product commission = ₹160 net earning.
     expect(result.products.product_earning).toBe(160);
     expect(result.summary.product_earning).toBe(160);
+  });
+
+  it('takes the brand’s own commission first, a filled 0% included', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const freeBrand = await EcommBrandModel.create({ owner_user_id: ownerId, brand_name: 'Free', product_commission_zero: true });
+    const paidBrand = await EcommBrandModel.create({ owner_user_id: ownerId, brand_name: 'Paid', product_commission_pct: 10 });
+    const items = [freeBrand, paidBrand].map((brand) => ({ brand, productId: new Types.ObjectId() }));
+    await InventoryProductModel.collection.insertMany(
+      items.map(({ brand, productId }) => ({
+        _id: productId,
+        sku: `ZERO-${brand.brand_name}`,
+        brand_id: brand._id,
+        listing_submitted_by_id: ownerId,
+        listing_review_status: 'APPROVED',
+        commission_pct: 20,
+      })) as never,
+    );
+    await PodModel.collection.insertOne({
+      _id: new Types.ObjectId(),
+      pod_title: 'Fair',
+      pod_date_time: new Date('2025-06-01T00:00:00Z'),
+      product_requests: items.map(({ productId }) => ({ product_id: productId, unit_cost: 100, quantity: 2, total_cost: 200 })),
+    } as never);
+
+    const result = await partnerDashboardService.get(ownerId, { from: '2020-01-01', to: '2030-01-01' });
+    // ₹200 at the brand's 0% plus ₹200 less its 10%; the products' 20% applies to neither.
+    expect(result.products.product_earning).toBe(380);
+  });
+
+  it('charges Finance’s default on a product with neither a brand nor a percentage of its own', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const productId = new Types.ObjectId();
+    await InventoryProductModel.collection.insertOne({
+      _id: productId,
+      sku: 'PLAIN-1',
+      listing_submitted_by_id: ownerId,
+      listing_review_status: 'APPROVED',
+    } as never);
+    await PodModel.collection.insertOne({
+      _id: new Types.ObjectId(),
+      pod_title: 'Plain',
+      pod_date_time: new Date('2025-06-01T00:00:00Z'),
+      product_requests: [{ product_id: productId, unit_cost: 100, quantity: 2, total_cost: 200 }],
+    } as never);
+    const { default_product_commission_pct: standard } = await getFinanceSettings();
+
+    const result = await partnerDashboardService.get(ownerId, { from: '2020-01-01', to: '2030-01-01' });
+    expect(result.products.product_earning).toBe(200 - 2 * standard);
   });
 
   it('bases venue earning on the pod date, not the release review date', async () => {

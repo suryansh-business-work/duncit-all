@@ -1,6 +1,6 @@
 import { Text, XStack, YStack } from 'tamagui';
 
-import { FieldLabel } from '@/components/Field';
+import { FieldErrorText, FieldLabel } from '@/components/Field';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CreatePodVenue } from '../../create-pod.types';
@@ -90,9 +90,13 @@ export function VenueSpaceCard({
             />
           ))}
         </XStack>
-        <Text fontSize={12} color={spaceError ? '$danger' : '$muted'}>
-          {spaceError ?? t('mweb.createPod.spaceHint')}
-        </Text>
+        {spaceError ? (
+          <FieldErrorText testID="create-pod-space-error">{spaceError}</FieldErrorText>
+        ) : (
+          <Text fontSize={12} color="$muted">
+            {t('mweb.createPod.spaceHint')}
+          </Text>
+        )}
       </YStack>
     </SurfaceCard>
   );

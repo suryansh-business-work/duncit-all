@@ -5,7 +5,8 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { DuncitButton } from '@duncit/buttons';
 import type { VenueLead } from '../../../api/crm.types';
-import { PriorityChip, StatusChip } from '../../../components/StatusChips';
+import { PriorityChip } from '../../../components/StatusChips';
+import LeadStageControl from '../../../components/lead-stage/LeadStageControl';
 import LeadContactActions from '../../../components/LeadContactActions';
 import { MatchedUserChip } from '../../../components/MatchedUserBox';
 import { venueVariableValues } from '../../../config/leadVariables';
@@ -65,7 +66,7 @@ export default function VenueHeroCard({ lead, t, onAskAi, onEdit }: Readonly<Pro
                 flexWrap: "wrap",
                 mt: 1
               }}>
-              <StatusChip value={lead.lead_status} />
+              <LeadStageControl entity="VENUE_LEAD" leadId={lead.id} status={lead.lead_status} />
               <PriorityChip value={lead.priority} />
               {lead.city && (
                 <Chip

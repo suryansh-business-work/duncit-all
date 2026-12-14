@@ -5,7 +5,8 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { DuncitButton } from '@duncit/buttons';
 import type { HostLead } from '../../../api/crm.types';
-import { PriorityChip, StatusChip } from '../../../components/StatusChips';
+import { PriorityChip } from '../../../components/StatusChips';
+import LeadStageControl from '../../../components/lead-stage/LeadStageControl';
 import LeadContactActions from '../../../components/LeadContactActions';
 import { MatchedUserChip } from '../../../components/MatchedUserBox';
 import { hostVariableValues } from '../../../config/leadVariables';
@@ -63,7 +64,7 @@ export default function HostHeroCard({ lead, t, onAskAi, onEdit }: Readonly<Prop
                 flexWrap: "wrap",
                 mt: 1
               }}>
-              <StatusChip value={lead.lead_status} />
+              <LeadStageControl entity="HOST_LEAD" leadId={lead.id} status={lead.lead_status} />
               <PriorityChip value={lead.priority} />
               {lead.city && <Chip size="small" icon={<LocationOnIcon fontSize="small" />} label={lead.city} variant="outlined" />}
               {lead.host_type && <Chip size="small" label={lead.host_type} variant="outlined" />}

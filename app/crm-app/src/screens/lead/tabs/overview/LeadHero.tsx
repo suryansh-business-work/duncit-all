@@ -4,8 +4,9 @@ import { XStack, YStack } from 'tamagui';
 import { RADII } from '@/constants/design';
 import type { LeadKind } from '@/features/leads/leadKinds';
 import { useTranslation } from '@/hooks/useTranslation';
-import { Chip, PriorityChip, StatusChip } from '../parts/Chips';
+import { Chip, PriorityChip } from '../parts/Chips';
 import { LeadQualityRing } from '../quality/LeadQualityRing';
+import { LeadStageControl } from './LeadStageControl';
 import { MatchedUserChip } from './MatchedUser';
 import type { CardLead, HeroModel } from './overviewTypes';
 
@@ -15,6 +16,8 @@ interface Props {
   lead: CardLead;
   hero: HeroModel;
   onOpenQuality?: () => void;
+  /** Re-read the lead after its stage was changed here. */
+  onChanged: () => void;
 }
 
 const PHOTO_SIZE = 56;
@@ -24,7 +27,7 @@ const PHOTO_SIZE = 56;
  * priority, city and the kind's own chips, the tags and the quality score
  * ring. The contact actions live in the page's bottom bar, on every tab.
  */
-export function LeadHero({ kind, id, lead, hero, onOpenQuality }: Readonly<Props>) {
+export function LeadHero({ kind, id, lead, hero, onOpenQuality, onChanged }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <YStack gap="$3" testID="lead-hero">
@@ -42,7 +45,7 @@ export function LeadHero({ kind, id, lead, hero, onOpenQuality }: Readonly<Props
           />
         ) : null}
         <XStack flex={1} flexWrap="wrap" gap="$2" alignItems="center">
-          <StatusChip value={lead.lead_status} />
+          <LeadStageControl kind={kind} id={id} status={lead.lead_status} onChanged={onChanged} />
           <PriorityChip value={lead.priority} />
           {lead.city ? <Chip label={lead.city} icon="location-on" /> : null}
           {hero.kindChip ? <Chip label={hero.kindChip} /> : null}

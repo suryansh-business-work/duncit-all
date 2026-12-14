@@ -2,6 +2,7 @@ import { Chip, Stack, Typography } from '@mui/material';
 import { formatDateTime } from '@duncit/app-settings';
 import type { DuncitColumn } from '@duncit/table';
 import type { HostRow, HostStatus } from '../queries';
+import { commissionLabel } from '@duncit/utils';
 
 /**
  * The hosts list, as columns.
@@ -56,8 +57,8 @@ const categoriesValue = (row: HostRow) =>
     .filter(Boolean)
     .join(', ') || EMPTY;
 
-const commissionValue = (row: HostRow, fallback: string) =>
-  row.host_commission_pct ? `${row.host_commission_pct}%` : fallback;
+const commissionCell = (row: HostRow, fallback: string) =>
+  commissionLabel(row.host_commission_override, fallback);
 
 export const hostColumns = (t: Translate): DuncitColumn<HostRow>[] => {
   const labels = statusLabels(t);
@@ -129,7 +130,7 @@ export const hostColumns = (t: Translate): DuncitColumn<HostRow>[] => {
       sortable: false,
       filterable: false,
       width: 150,
-      valueGetter: (row) => commissionValue(row, platformDefault),
+      valueGetter: (row) => commissionCell(row, platformDefault),
     },
     {
       field: 'created_at',

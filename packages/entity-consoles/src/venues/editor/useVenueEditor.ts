@@ -30,6 +30,7 @@ import {
 } from './mappers';
 import { makeVenueFormSchema, NO_CATEGORY_LIMIT, UNCAPPED_FOOD_LIMITS } from './schema';
 import { blankVenueValues, type VenueFormValues } from './types';
+import { commissionValue } from '@duncit/utils';
 
 /**
  * Loading, validating and saving one venue.
@@ -139,13 +140,18 @@ export function useVenueEditor(venueId: string) {
         variables: { venue_doc_id: id, input: valuesToSettingsInput(values) },
       });
       if (!canGovern) return;
-      await setDeductions({
-        variables: {
-          venue_doc_id: id,
-          venue_share_pct: values.venue_share_pct,
-          venue_commission_pct: values.venue_commission_pct,
-        },
-      });
+      const commission = commissionValue(values.venue_commission_pct);
+      const shareMoved = values.venue_share_pct !== venue?.venue_share_pct;
+      if (shareMoved || commission !== (venue?.venue_commission_override ?? null)) {
+        await setDeductions({
+          variables: {
+            venue_doc_id: id,
+            venue_share_pct: values.venue_share_pct,
+            venue_commission_pct: commission,
+            exact: true,
+          },
+        });
+      }
       // The pricing switches sit with the commission, and are written only when one moved.
       const pricing = pricingInclusionChanges(values.pricing_inclusion, venue, 'VENUE');
       if (pricing) await setPricingInclusion({ variables: { venue_doc_id: id, input: pricing } });

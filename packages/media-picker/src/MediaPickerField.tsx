@@ -35,6 +35,8 @@ export interface MediaPickerFieldProps {
   buttonLabel?: string;
   /** Restrict what the picker offers, e.g. 'image/*' (default: images + videos). */
   accept?: string;
+  /** Offer the device alone: for a document a stock library cannot answer. */
+  deviceOnly?: boolean;
 }
 
 /**
@@ -54,6 +56,7 @@ export default function MediaPickerField({
   buttonOnly = false,
   buttonLabel = 'Choose image',
   accept,
+  deviceOnly,
 }: Readonly<MediaPickerFieldProps>) {
   const [open, setOpen] = useState(false);
 
@@ -74,6 +77,7 @@ export default function MediaPickerField({
           folder={folder}
           title={label}
           accept={accept}
+          deviceOnly={deviceOnly}
         />
       </>
     );
@@ -153,6 +157,7 @@ export default function MediaPickerField({
         folder={folder}
         title={`Choose · ${label}`}
         accept={accept}
+        deviceOnly={deviceOnly}
       />
     </Stack>
   );

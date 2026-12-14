@@ -1,3 +1,4 @@
+import { commissionOverride, commissionSet, commissionWrite } from '@modules/finance/finance/commissionOverride';
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { logs } from '@observability/log';
@@ -379,6 +380,7 @@ const toPub = (v: IVenue) => ({
   tags: v.tags ?? [],
   venue_share_pct: v.venue_share_pct ?? 0,
   venue_commission_pct: v.venue_commission_pct ?? 0,
+  venue_commission_override: commissionOverride(v.venue_commission_pct, v.venue_commission_zero),
   // null = follow Finance's default (finance/pricingInclusion).
   venue_gst_inclusive: v.venue_gst_inclusive ?? null,
   venue_commission_inclusive: v.venue_commission_inclusive ?? null,
@@ -1315,18 +1317,23 @@ export const venueService = {
     return toPub(v);
   },
 
-  async setDeductions(venueId: string, sharePct: number, commissionPct: number) {
+  async setDeductions(venueId: string, sharePct: number, commissionPct?: number | null, exact?: boolean | null) {
     const share = Number(sharePct);
-    const commission = Number(commissionPct);
+    const commission = commissionPct == null ? commissionPct : Number(commissionPct);
     const valid = (n: number) => Number.isFinite(n) && n >= 0 && n <= 100;
-    if (!valid(share) || !valid(commission)) {
+    if (!valid(share) || (commission != null && !valid(commission))) {
       throw new GraphQLError('Venue share and commission must be between 0 and 100', {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }
     const v = await VenueModel.findByIdAndUpdate(
       venueId,
-      { $set: { venue_share_pct: share, venue_commission_pct: commission } },
+      {
+        $set: {
+          venue_share_pct: share,
+          ...commissionSet('venue_commission_pct', 'venue_commission_zero', commissionWrite(commission, exact)),
+        },
+      },
       { new: true }
     );
     if (!v) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });

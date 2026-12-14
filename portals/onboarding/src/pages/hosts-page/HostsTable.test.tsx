@@ -35,6 +35,7 @@ const full: HostRow = {
   id: '1', full_name: 'Asha', user_id: 'u1', email: 'a@b.com', phone: '999',
   pan_number: 'PAN', aadhar_number: 'AAD', status: 'APPROVED', is_active: true, submitted_at: '2026-01-02',
   host_commission_pct: 12,
+  host_commission_override: 12,
   host_categories: [
     { super_category_id: 'sup-1', category_id: 'cat-1', sub_category_id: 'sub-1', super_category_name: 'For You', category_name: 'Sports', sub_category_name: 'Badminton', request_no: 'HOSTREQ-000001' },
     { super_category_id: 'sup-2', category_id: 'cat-2', sub_category_id: 'sub-2', super_category_name: '', category_name: 'Music', sub_category_name: '', request_no: '' },
@@ -52,6 +53,7 @@ const noCats: HostRow = {
   id: '3', full_name: 'Ravi', user_id: 'u3', email: 'r@b.com', phone: '888',
   pan_number: 'PAN3', aadhar_number: 'AAD3', status: 'SUBMITTED', is_active: true, submitted_at: '2026-02-02',
   host_commission_pct: 5,
+  host_commission_override: 5,
 };
 
 beforeEach(() => {

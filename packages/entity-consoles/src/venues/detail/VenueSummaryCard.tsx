@@ -9,6 +9,7 @@ import { useTranslation } from '@duncit/shell';
 import type { AdminVenueDetail } from './queries';
 import { locationLine } from './venue-values';
 import VenueCategoryLines from './VenueCategoryLines';
+import { commissionLabel } from '@duncit/utils';
 
 const STATUS_COLOR: StatusColorMap = {
   DRAFT: 'warning',
@@ -112,7 +113,7 @@ export default function VenueSummaryCard({ venue }: Readonly<{ venue: AdminVenue
             layout="valueFirst"
             icon={<PercentIcon fontSize="small" />}
             label={t('admin.venueDetails.statCommission')}
-            value={`${venue.venue_commission_pct}%`}
+            value={commissionLabel(venue.venue_commission_override, t('directory.hostEditor.commissionDefault'))}
           />
         </Box>
       </CardContent>

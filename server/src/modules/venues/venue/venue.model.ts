@@ -265,6 +265,7 @@ export interface IVenue extends Document {
   // page; 0 on either falls back to the global default_venue_* at settlement.
   venue_share_pct: number;
   venue_commission_pct: number;
+  venue_commission_zero?: boolean;
   // Venue-offer pricing switches (finance/pricingInclusion): does a price
   // offered for this venue already include its GST / Duncit's commission?
   // null = follow Finance › Default Deductions; a host's own switch wins.
@@ -512,6 +513,8 @@ const venueSchema = new Schema<IVenue>(
     tags: { type: [String], default: [] },
     venue_share_pct: { type: Number, default: 0, min: 0, max: 100 },
     venue_commission_pct: { type: Number, default: 0, min: 0, max: 100 },
+    // A deliberate 0% (finance/commissionOverride); a plain 0 above follows the default.
+    venue_commission_zero: { type: Boolean, default: false },
     venue_gst_inclusive: { type: Boolean, default: null },
     venue_commission_inclusive: { type: Boolean, default: null },
     settings: { type: venueSettingsSchema, default: () => ({}) },

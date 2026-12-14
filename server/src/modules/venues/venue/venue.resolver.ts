@@ -248,11 +248,16 @@ export const venueResolvers = {
     },
     setVenueDeductions: async (
       _p: unknown,
-      args: { venue_doc_id: string; venue_share_pct: number; venue_commission_pct: number },
+      args: { venue_doc_id: string; venue_share_pct: number; venue_commission_pct?: number | null; exact?: boolean | null },
       ctx: GraphQLContext
     ) => {
       requireRole(ctx, VENUE_FINANCE);
-      return venueService.setDeductions(args.venue_doc_id, args.venue_share_pct, args.venue_commission_pct);
+      return venueService.setDeductions(
+        args.venue_doc_id,
+        args.venue_share_pct,
+        args.venue_commission_pct,
+        args.exact
+      );
     },
     setVenueCancellationTrigger: async (
       _p: unknown,

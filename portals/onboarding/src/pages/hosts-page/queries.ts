@@ -14,6 +14,11 @@ export const HOSTS = gql`
       pan_number
       passport_photo_url
       police_verification_url
+      aadhar_image_url
+      pan_image_url
+      aadhar_required
+      pan_required
+      police_verification_required
       full_address
       bank_account {
         payout_method
@@ -29,6 +34,7 @@ export const HOSTS = gql`
       submitted_at
       reviewer_notes
       host_commission_pct
+      host_commission_override
       venue_gst_inclusive
       venue_commission_inclusive
       host_categories {
@@ -111,10 +117,18 @@ export interface HostRow {
   phone?: string | null;
   aadhar_number?: string | null;
   pan_number?: string | null;
+  aadhar_image_url?: string | null;
+  pan_image_url?: string | null;
+  police_verification_url?: string | null;
+  aadhar_required?: boolean | null;
+  pan_required?: boolean | null;
+  police_verification_required?: boolean | null;
   status: string;
   is_active?: boolean | null;
   submitted_at?: string | null;
   host_commission_pct?: number | null;
+  /** The host's own commission; null when they follow the default. */
+  host_commission_override?: number | null;
   /** The host's own venue-offer pricing switches; null = follow the venue's setting. */
   venue_gst_inclusive?: boolean | null;
   venue_commission_inclusive?: boolean | null;
@@ -126,7 +140,6 @@ export interface HostRow {
   dob?: string | null;
   full_address?: string | null;
   passport_photo_url?: string | null;
-  police_verification_url?: string | null;
   bank_account?: HostBankAccount | null;
   tags?: string[] | null;
   step_completed?: number | null;
@@ -160,6 +173,11 @@ const HOST_ROW_FIELDS = gql`
     pan_number
     passport_photo_url
     police_verification_url
+    aadhar_image_url
+    pan_image_url
+    aadhar_required
+    pan_required
+    police_verification_required
     full_address
     bank_account {
       payout_method
@@ -179,6 +197,7 @@ const HOST_ROW_FIELDS = gql`
     updated_at
     reviewer_notes
     host_commission_pct
+    host_commission_override
     venue_gst_inclusive
     venue_commission_inclusive
     venue_requests_limit_override
@@ -245,8 +264,8 @@ export const UPDATE_HOST = gql`
 `;
 
 export const SET_HOST_DEDUCTIONS = gql`
-  mutation SetHostDeductions($user_id: ID!, $host_commission_pct: Float!) {
-    setHostDeductions(user_id: $user_id, host_commission_pct: $host_commission_pct)
+  mutation SetHostDeductions($user_id: ID!, $host_commission_pct: Float, $exact: Boolean) {
+    setHostDeductions(user_id: $user_id, host_commission_pct: $host_commission_pct, exact: $exact)
   }
 `;
 
@@ -291,6 +310,7 @@ export const HOST_DETAILS = gql`
       status
       is_active
       host_commission_pct
+      host_commission_override
       host_categories {
         super_category_name
         category_name

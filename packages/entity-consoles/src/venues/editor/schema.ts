@@ -10,6 +10,7 @@ import {
   type FoodMenuLimits,
 } from '@duncit/forms/schemas';
 import { podRequestOverrideField } from '../../shared/podRequestLimit';
+import { commissionField } from '../../shared/commissionField';
 
 /**
  * The venue record's validation (rule 30: React Hook Form + Zod).
@@ -342,7 +343,7 @@ export function makeVenueFormSchema(
     bank_account: bankSchema(t),
 
     venue_share_pct: percent(m, t('directory.venueEditor.sharePct')),
-    venue_commission_pct: percent(m, t('directory.venueEditor.commissionPct')),
+    venue_commission_pct: commissionField(t, t('directory.venueEditor.commissionPct')),
     host_requests_limit_override: podRequestOverrideField(t),
     // The venue-offer pricing switches — the one rule set every surface edits them with.
     pricing_inclusion: pricingInclusionSchema,

@@ -50,8 +50,9 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
       dateJoined2: 'Date Joined',
       payCommission: 'Pay commission',
       payCommission2: 'Pay Commission',
+      payCommissionFieldHint: 'Leave empty to use the platform default; 0 means no pay.',
       payCommissionHint:
-        'The cut this Club Admin is paid on every pod. Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this Club Admin only.',
+        'The cut this Club Admin is paid on every pod. Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this Club Admin only. Leave empty to follow the default; 0 means no pay.',
       previousNotes: 'Previous notes',
       request: 'Request',
       requiredToRejectOptionalWhenApproving: 'Required to reject; optional when approving.',
@@ -134,7 +135,7 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
       products: 'Products',
       productSalesCommission: 'Product sales commission',
       productSalesCommissionHint:
-        "Duncit's commission on this brand's product sales. Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this brand only.",
+        "Duncit's commission on this brand's product sales. Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this brand only. Leave empty to follow the default; 0 means no commission.",
       website: 'Website',
       noBrandsFound: 'No brands found.',
     },
@@ -147,6 +148,11 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
     },
     hostForm: {
       aadharNumber: 'Aadhar number',
+      aadharImage: 'Aadhaar card image',
+      panImage: 'PAN card image',
+      collectAadhaar: 'Collect Aadhaar',
+      collectPan: 'Collect PAN',
+      collectPoliceVerification: 'Collect police verification',
       addedByAdmin: 'Added by admin',
       commaSeparatedHostTags: 'Comma separated host tags.',
       fromHostRequest: 'From host request {requestNo}',
@@ -176,6 +182,9 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
       noHostRequestsFound: 'No host requests found.',
     },
     hosts: {
+      commissionHint: 'Finance default is {pct}%. Leave empty to follow it; 0 means no commission.',
+      viewDocument: 'View document',
+      documentNotCollected: 'Not collected',
       aadhar: 'Aadhar',
       accountHolder: 'Account holder',
       accountNo: 'Account no.',
@@ -202,6 +211,7 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
       clickTheImageIconToUpload: 'Click the image icon to upload, or paste a URL…',
       open: 'Open',
       pickFromDeviceOrPexels: 'Pick from device or Pexels',
+      pickFromDevice: 'Pick from device',
     },
     meetings: {
       aCancellationReasonIsRequiredIt: 'A cancellation reason is required — it is emailed to the applicant.',
@@ -458,7 +468,7 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
       },
       venueDeductions: 'Venue deductions',
       venueDeductionsHint:
-        'The commission Duncit takes from the venue payout (after GST). Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this venue only, or set 0 to always follow the default.',
+        'The commission Duncit takes from the venue payout (after GST). Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this venue only. Leave empty to follow the default; 0 means no commission.',
       venueId: 'Venue ID',
       viewPodsHostedAtThisVenue: 'View pods hosted at this venue',
       noVenuesFound: 'No venues found.',

@@ -59,12 +59,14 @@ export default function EcommBrandsPage() {
     setTagsText('');
     refresh();
   };
-  const doSaveCommission = async (commissionPct: number) => {
+  const doSaveCommission = async (commissionPct: number | null) => {
     await setBrandCommission({
-      variables: { id: active.id, product_commission_pct: commissionPct },
+      variables: { id: active.id, product_commission_pct: commissionPct, exact: true },
     });
     setActive((current: any) =>
-      current ? { ...current, product_commission_pct: commissionPct } : current
+      current
+        ? { ...current, product_commission_pct: commissionPct ?? 0, product_commission_override: commissionPct }
+        : current
     );
     refresh();
   };

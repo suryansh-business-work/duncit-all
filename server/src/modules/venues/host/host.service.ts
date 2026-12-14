@@ -1,3 +1,4 @@
+import { commissionOverride } from '@modules/finance/finance/commissionOverride';
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { HostModel, type IHost, type IHostCategory } from './host.model';
@@ -190,6 +191,11 @@ const toPub = (h: IHost) => ({
   pan_number: h.pan_number ?? '',
   passport_photo_url: h.passport_photo_url ?? '',
   police_verification_url: h.police_verification_url ?? '',
+  aadhar_image_url: h.aadhar_image_url ?? '',
+  pan_image_url: h.pan_image_url ?? '',
+  aadhar_required: h.aadhar_required ?? true,
+  pan_required: h.pan_required ?? true,
+  police_verification_required: h.police_verification_required ?? true,
   full_address: h.full_address ?? '',
   bank_account: toBankAccountPub(h.bank_account),
   tags: h.tags ?? [],
@@ -214,6 +220,7 @@ const toPub = (h: IHost) => ({
   is_active: h.is_active ?? true,
   reviewer_notes: h.reviewer_notes ?? '',
   host_commission_pct: null as number | null,
+  host_commission_override: null as number | null,
   venue_gst_inclusive: null as boolean | null,
   venue_commission_inclusive: null as boolean | null,
   submitted_at: h.submitted_at ? h.submitted_at.toISOString() : null,
@@ -310,12 +317,14 @@ async function removeUserRole(userId: string, role: string) {
 async function withCommission(rows: ReturnType<typeof toPub>[]) {
   if (rows.length === 0) return rows;
   const users = await UserModel.find({ _id: { $in: rows.map((r) => r.user_id) } }).select(
-    'finance.host_commission_pct finance.venue_gst_inclusive finance.venue_commission_inclusive'
+    'finance.host_commission_pct finance.host_commission_zero finance.venue_gst_inclusive finance.venue_commission_inclusive'
   );
   const byId = new Map(users.map((u: any) => [String(u._id), u.finance]));
   return rows.map((r) => {
     const finance = byId.get(r.user_id);
-    return { ...r, host_commission_pct: finance?.host_commission_pct ?? 0, ...inclusionOut(finance) };
+    const host_commission_pct = finance?.host_commission_pct ?? 0;
+    const host_commission_override = commissionOverride(host_commission_pct, finance?.host_commission_zero);
+    return { ...r, host_commission_pct, host_commission_override, ...inclusionOut(finance) };
   });
 }
 
@@ -562,6 +571,7 @@ export const hostService = {
     h.dob = parseHostDob(opts.step1.dob);
     Object.assign(h, opts.step2);
     h.police_verification_url = opts.step3.police_verification_url;
+    if (opts.step3.police_verification_required !== undefined) h.police_verification_required = opts.step3.police_verification_required;
     h.full_address = opts.step3.full_address;
     if (opts.step3.bank_account !== undefined) h.bank_account = validatedBankAccountInput(opts.step3.bank_account, h.bank_account) as any;
     if (opts.step3.tags !== undefined) h.tags = opts.step3.tags;

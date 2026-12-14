@@ -127,7 +127,8 @@ export interface VenueFormValues {
   bank_account: VenueBankValues;
 
   venue_share_pct: number;
-  venue_commission_pct: number;
+  /** '' follows the Finance default; '0' is a real 0%. */
+  venue_commission_pct: string;
   /** Admin override of the monthly Pod Request cap, as typed; '' = none. */
   host_requests_limit_override: string;
   /** Whether prices offered for this venue include its GST and Duncit's commission; each may follow Finance's default. */
@@ -188,7 +189,7 @@ export const blankVenueValues: VenueFormValues = {
   owner_address: '',
   bank_account: blankBankValues,
   venue_share_pct: 0,
-  venue_commission_pct: 0,
+  venue_commission_pct: '',
   host_requests_limit_override: '',
   // A new venue follows Finance's default for both switches.
   pricing_inclusion: pricingInclusionValues(null, null, 'VENUE'),

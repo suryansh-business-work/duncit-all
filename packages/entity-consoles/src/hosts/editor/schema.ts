@@ -4,6 +4,7 @@ import { pricingInclusionSchema } from '@duncit/forms/schemas';
 import type { Translate } from '../../venues/editor/schema';
 import { podMinAdvanceDaysOrNull } from '@duncit/utils';
 import { podRequestOverrideField } from '../../shared/podRequestLimit';
+import { commissionField } from '../../shared/commissionField';
 
 /**
  * The host record's validation (rule 30), as a factory over the surface's `t`
@@ -88,10 +89,7 @@ export function makeHostFormSchema(t: Translate) {
 
     status: z.enum(['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED']),
     is_active: z.boolean(),
-    host_commission_pct: z.coerce
-      .number({ error: t('directory.venueEditor.errNumber', { vars: { field: t('directory.hostEditor.colCommission') } }) })
-      .min(0, t('directory.venueEditor.errMin', { vars: { field: t('directory.hostEditor.colCommission'), min: 0 } }))
-      .max(100, t('directory.venueEditor.errMax', { vars: { field: t('directory.hostEditor.colCommission'), max: 100 } })),
+    host_commission_pct: commissionField(t, t('directory.hostEditor.colCommission')),
     venue_requests_limit_override: podRequestOverrideField(t),
     // Empty = the Pod Settings value; else a whole number in the server's 1–30.
     pod_min_advance_days_override: z

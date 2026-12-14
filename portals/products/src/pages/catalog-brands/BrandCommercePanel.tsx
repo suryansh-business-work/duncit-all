@@ -6,7 +6,7 @@ import { Card, CardContent, Divider, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { ConfirmDialog, notifyError, notifySuccess } from '@duncit/dialogs';
-import { parseApiError } from '@duncit/utils';
+import { commissionText, commissionValue, parseApiError } from '@duncit/utils';
 import { brandCommissionSchema, type BrandCommissionFormValues } from './brand-form';
 import { SET_BRAND_COMMISSION, SET_ECOMM_BRAND_ACTIVE, type CatalogBrandDetail } from './queries';
 import { useTranslation } from '@duncit/shell';
@@ -29,21 +29,22 @@ export default function BrandCommercePanel({ brand, onChanged }: Readonly<Props>
   const [setActive, activeState] = useMutation<any>(SET_ECOMM_BRAND_ACTIVE);
 
   const { control, handleSubmit, reset } = useForm<BrandCommissionFormValues, any, BrandCommissionFormValues>({
-    defaultValues: { product_commission_pct: String(brand.product_commission_pct) },
+    defaultValues: { product_commission_pct: commissionText(brand.product_commission_override) },
     resolver: zodResolver(brandCommissionSchema) as unknown as Resolver<BrandCommissionFormValues, any, BrandCommissionFormValues>,
     mode: 'onTouched',
   });
 
   useEffect(() => {
-    reset({ product_commission_pct: String(brand.product_commission_pct) });
-  }, [brand.product_commission_pct, reset]);
+    reset({ product_commission_pct: commissionText(brand.product_commission_override) });
+  }, [brand.product_commission_override, reset]);
 
   const saveCommission = handleSubmit(async (values) => {
     try {
       await setCommission({
         variables: {
           id: brand.id,
-          product_commission_pct: Number(values.product_commission_pct),
+          product_commission_pct: commissionValue(values.product_commission_pct),
+          exact: true,
         },
       });
       notifySuccess('Brand commission updated');
@@ -91,7 +92,7 @@ export default function BrandCommercePanel({ brand, onChanged }: Readonly<Props>
                 label={t('products.brands.commission')}
                 size="small"
                 sx={{ maxWidth: 220 }}
-                hint="Duncit's cut on this brand's product sales. 0 inherits the per-product rate."
+                hint={t('products.brands.commissionHint')}
               />
               <DuncitButton type="submit" variant="outlined" loading={commissionState.loading}>
                 {commissionState.loading ? 'Saving…' : 'Save commission'}

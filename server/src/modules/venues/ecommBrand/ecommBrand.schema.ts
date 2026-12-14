@@ -177,6 +177,8 @@ export const ecommBrandTypeDefs = gql`
     gstin: String!
     # Duncit commission % on all this brand's product sales (0 = inherit).
     product_commission_pct: Float!
+    "The commission set on this brand (0 = a real 0%), or null when each product's own applies."
+    product_commission_override: Float
     pan: String!
     established_year: Int
     address_line1: String!
@@ -369,8 +371,8 @@ export const ecommBrandTypeDefs = gql`
     rejectEcommBrand(brand_doc_id: ID!, notes: String!): EcommBrand!
     "Onboarding/admin: edit any brand (e.g. complete an approval-created draft) and optionally set its status."
     adminUpdateEcommBrand(brand_doc_id: ID!, input: EcommBrandInput!, status: EcommBrandStatus): EcommBrand!
-    "Onboarding/finance: brand-level Duncit commission %% override on product sales (0 = inherit)."
-    setBrandCommission(brand_doc_id: ID!, product_commission_pct: Float!): EcommBrand!
+    "Onboarding/finance: brand-level Duncit commission override on product sales. null clears it; exact: true makes 0 a real 0%, without it 0 means unset."
+    setBrandCommission(brand_doc_id: ID!, product_commission_pct: Float, exact: Boolean): EcommBrand!
     "Onboarding/admin: deactivate/reactivate a brand — hides it + its products from the marketplace and pod product picker (reversible)."
     setEcommBrandActive(brand_doc_id: ID!, active: Boolean!): EcommBrand!
     "Partner: temporarily deactivate/reactivate an OWN brand — same reversible hide as setEcommBrandActive; placed orders are unaffected."

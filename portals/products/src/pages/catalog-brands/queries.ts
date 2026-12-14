@@ -26,6 +26,8 @@ export interface CatalogBrandRow {
   is_active: boolean;
   approved_product_count: number;
   product_commission_pct: number;
+  /** The brand's own commission; null when each product's own applies. */
+  product_commission_override?: number | null;
   created_at?: string | null;
 }
 
@@ -44,6 +46,7 @@ const CATALOG_BRAND_ROW_FIELDS = gql`
     is_active
     approved_product_count
     product_commission_pct
+    product_commission_override
     created_at
   }
 `;
@@ -130,10 +133,11 @@ export const ADMIN_UPDATE_ECOMM_BRAND = gql`
 `;
 
 export const SET_BRAND_COMMISSION = gql`
-  mutation SetBrandCommission($id: ID!, $product_commission_pct: Float!) {
-    setBrandCommission(brand_doc_id: $id, product_commission_pct: $product_commission_pct) {
+  mutation SetBrandCommission($id: ID!, $product_commission_pct: Float, $exact: Boolean) {
+    setBrandCommission(brand_doc_id: $id, product_commission_pct: $product_commission_pct, exact: $exact) {
       id
       product_commission_pct
+      product_commission_override
     }
   }
 `;

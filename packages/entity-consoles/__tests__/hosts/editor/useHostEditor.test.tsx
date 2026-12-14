@@ -130,6 +130,23 @@ describe('useHostEditor / loading', () => {
 });
 
 describe('useHostEditor / saving an existing host', () => {
+  it.each([
+    ['0', 0],
+    ['', null],
+  ])('sends a commission field of "%s" as %s', async (typed, sent) => {
+    const { result } = await loadedEdit(governanceMocks());
+
+    await act(async () => {
+      await result.current.editor.submit({ ...hostToValues(hostPayload()), host_commission_pct: typed });
+    });
+
+    expect(calls.log.find((entry) => entry.op === 'deductions')?.variables).toEqual({
+      user_id: hostRecord.user_id,
+      host_commission_pct: sent,
+      exact: true,
+    });
+  });
+
   it('writes the record, the commission, the live switch and the request limit', async () => {
     const { result } = await loadedEdit(governanceMocks());
 
@@ -138,7 +155,7 @@ describe('useHostEditor / saving an existing host', () => {
         ...hostToValues(hostPayload()),
         status: 'REJECTED',
         is_active: false,
-        host_commission_pct: 14,
+        host_commission_pct: '14',
         venue_requests_limit_override: '4',
       });
     });
@@ -154,7 +171,7 @@ describe('useHostEditor / saving an existing host', () => {
         sub_category_id: '66a0000000000000000000c3',
       },
     ]);
-    expect(byOp.deductions).toEqual({ user_id: hostRecord.user_id, host_commission_pct: 14 });
+    expect(byOp.deductions).toEqual({ user_id: hostRecord.user_id, host_commission_pct: 14, exact: true });
     expect(byOp.active).toEqual({ host_doc_id: HOST_ID, active: false });
     expect(byOp.limit).toEqual({ host_doc_id: HOST_ID, limit: 4 });
     expect(result.current.location.pathname).toBe(`/hosts/${HOST_ID}`);
@@ -168,7 +185,7 @@ describe('useHostEditor / saving an existing host', () => {
       await result.current.editor.submit(hostToValues(hostPayload()));
     });
 
-    expect(ops()).toEqual(['update', 'deductions']);
+    expect(ops()).toEqual(['update']);
   });
 
   it('clears an existing request limit with null', async () => {
@@ -185,7 +202,7 @@ describe('useHostEditor / saving an existing host', () => {
       });
     });
 
-    expect(ops()).toEqual(['update', 'deductions', 'limit']);
+    expect(ops()).toEqual(['update', 'limit']);
     expect(calls.log.at(-1)?.variables).toEqual({ host_doc_id: HOST_ID, limit: null });
   });
 
@@ -196,7 +213,7 @@ describe('useHostEditor / saving an existing host', () => {
       await result.current.editor.submit({ ...hostToValues(hostPayload()), pod_min_advance_days_override: '5' });
     });
 
-    expect(ops()).toEqual(['update', 'deductions', 'minAdvance']);
+    expect(ops()).toEqual(['update', 'minAdvance']);
     expect(calls.log.at(-1)?.variables).toEqual({ host_doc_id: HOST_ID, days: 5 });
   });
 
@@ -214,7 +231,7 @@ describe('useHostEditor / saving an existing host', () => {
       });
     });
 
-    expect(ops()).toEqual(['update', 'deductions', 'minAdvance']);
+    expect(ops()).toEqual(['update', 'minAdvance']);
     expect(calls.log.at(-1)?.variables).toEqual({ host_doc_id: HOST_ID, days: null });
   });
 
@@ -266,7 +283,7 @@ describe('useHostEditor / saving the pricing switches', () => {
       });
     });
 
-    expect(ops()).toEqual(['update', 'deductions', 'pricing']);
+    expect(ops()).toEqual(['update', 'pricing']);
     expect(calls.log.at(-1)?.variables).toEqual({
       user_id: hostRecord.user_id,
       input: { venue_gst_inclusive: null, venue_commission_inclusive: false },

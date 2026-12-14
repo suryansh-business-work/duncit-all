@@ -3,20 +3,15 @@ import { InputAdornment, Paper, Stack, TextField, Typography } from '@mui/materi
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import PricingInclusionLine from '../../components/PricingInclusionLine';
+import { commissionText, commissionValue, isCommissionText } from '@duncit/utils';
 
 export interface VenueDeductionsPanelProps {
   active: any;
-  onSaveDeductions: (sharePct: number, commissionPct: number) => void;
+  onSaveDeductions: (sharePct: number, commissionPct: number | null) => void;
   saving: boolean;
-  /** Finance → Default Deductions. Undefined until the query resolves — the
-   * commission field waits for it rather than seeding a misleading 0. */
+  /** Finance → Default Deductions, shown in the hint and as the empty field's placeholder. */
   defaultCommissionPct?: number;
 }
-
-const valid = (v: string) => {
-  const n = Number(v);
-  return v.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= 100;
-};
 
 /**
  * The commission Duncit takes from this venue's payout — the review's override
@@ -31,10 +26,8 @@ export default function VenueDeductionsPanel({
 }: Readonly<VenueDeductionsPanelProps>) {
   const { t } = useTranslation();
   const [commission, setCommission] = useState('');
-  // What settlement applies today: the venue's own override, or — because a
-  // stored 0 means "follow the global default" — Finance → Default Deductions.
-  const storedPct = Number(active?.venue_commission_pct ?? 0);
-  const effectivePct = storedPct > 0 ? storedPct : defaultCommissionPct;
+  // The venue's own commission; null when it follows Finance → Default Deductions.
+  const stored: number | null = active?.venue_commission_override ?? null;
 
   // Seed once per venue. Reseeding on every `active` identity change would wipe
   // what the reviewer is typing when the parent merges a saved value back in.
@@ -44,20 +37,19 @@ export default function VenueDeductionsPanel({
       seededFor.current = null;
       return;
     }
-    if (seededFor.current === active.id || effectivePct === undefined) return;
+    if (seededFor.current === active.id) return;
     seededFor.current = active.id;
-    setCommission(String(effectivePct));
-  }, [active, effectivePct]);
+    setCommission(commissionText(stored));
+  }, [active, stored]);
 
-  // An untouched field holds the finance default, and saving that would pin this
-  // venue to today's number — cutting it out of every future change in Finance →
-  // Default Deductions. So saving is only offered once the number actually moves.
-  const unchanged = valid(commission) && Number(commission) === effectivePct;
-  // Only reachable with a valid number: the button is disabled otherwise.
+  const valid = isCommissionText(commission);
+  // Saving is only offered once the field differs from what is stored.
+  const unchanged = valid && commissionValue(commission) === stored;
+  // Only reachable with a valid field: the button is disabled otherwise.
   const saveDeductions = () => {
     // Venue share is no longer edited here — keep whatever the venue already has
     // and only override the per-venue commission (the default-deduction override).
-    onSaveDeductions(Number(active?.venue_share_pct ?? 0), Number(commission));
+    onSaveDeductions(Number(active?.venue_share_pct ?? 0), commissionValue(commission));
   };
 
   return (
@@ -77,11 +69,13 @@ export default function VenueDeductionsPanel({
           size="small"
           value={commission}
           onChange={(e) => setCommission(e.target.value)}
-          error={!valid(commission)}
-          helperText={valid(commission) ? undefined : t('onboarding.venues.validation.commissionRange')}
+          placeholder={commissionText(defaultCommissionPct)}
+          error={!valid}
+          helperText={valid ? undefined : t('onboarding.venues.validation.commissionRange')}
           fullWidth
           slotProps={{
             input: { endAdornment: <InputAdornment position="end">%</InputAdornment> },
+            inputLabel: { shrink: true },
             htmlInput: {
               min: 0,
               max: 100,
@@ -96,7 +90,7 @@ export default function VenueDeductionsPanel({
         size="small"
         onClick={saveDeductions}
         loading={saving}
-        disabled={!valid(commission) || unchanged}
+        disabled={!valid || unchanged}
         sx={{ mt: 1.5 }}
       >
         {t('onboarding.venues.saveDeductions')}

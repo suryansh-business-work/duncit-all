@@ -1002,7 +1002,8 @@ export const financeTypeDefs = /* GraphQL */ `
     """
     completePodSettlement(input: CompletePodInput!): PodSettlementResult!
     # Per-host commission override (0 = inherit the global default).
-    setHostDeductions(user_id: ID!, host_commission_pct: Float!): Boolean!
+    "Commission % on one host. null puts them back on Finance's default. exact: true makes 0 a real 0%; without it 0 means the default."
+    setHostDeductions(user_id: ID!, host_commission_pct: Float, exact: Boolean): Boolean!
     """
     A host's venue-offer pricing switches, set by staff (Finance and the
     Onboarding / Hosts consoles, in their city). Each field sent is written —

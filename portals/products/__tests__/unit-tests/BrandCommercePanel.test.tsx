@@ -36,6 +36,7 @@ const makeBrand = (over: Partial<CatalogBrandDetail> = {}): CatalogBrandDetail =
   is_active: true,
   approved_product_count: 2,
   product_commission_pct: 12,
+  product_commission_override: 12,
   ...over,
 });
 
@@ -61,11 +62,28 @@ describe('BrandCommercePanel commission', () => {
     fireEvent.click(screen.getByRole('button', { name: /save commission/i }));
     await waitFor(() =>
       expect(m.setCommission).toHaveBeenCalledWith({
-        variables: { id: 'b1', product_commission_pct: 7.5 },
+        variables: { id: 'b1', product_commission_pct: 7.5, exact: true },
       }),
     );
     expect(notifySuccess).toHaveBeenCalledWith('Brand commission updated');
     expect(onChanged).toHaveBeenCalled();
+  });
+
+  it.each([
+    ['0', 0],
+    ['', null],
+  ])('saves a commission field of "%s" as %s', async (typed, sent) => {
+    renderPanel(makeBrand());
+    fireEvent.change(screen.getByDisplayValue('12'), { target: { value: typed } });
+    fireEvent.click(screen.getByRole('button', { name: /save commission/i }));
+    await waitFor(() =>
+      expect(m.setCommission).toHaveBeenCalledWith({ variables: { id: 'b1', product_commission_pct: sent, exact: true } }),
+    );
+  });
+
+  it('opens empty for a brand with no commission of its own', () => {
+    renderPanel(makeBrand({ product_commission_override: null }));
+    expect(screen.getByRole('textbox')).toHaveValue('');
   });
 
   it('blocks an out-of-range percentage before it reaches the server', async () => {

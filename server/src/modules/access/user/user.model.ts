@@ -339,6 +339,8 @@ const userFinanceSchema = new Schema(
   {
     host_share_pct: { type: Number, default: 0, min: 0, max: 100 },
     host_commission_pct: { type: Number, default: 0, min: 0, max: 100 },
+    // A deliberate 0% (finance/commissionOverride); a plain 0 above follows the default.
+    host_commission_zero: { type: Boolean, default: false },
     venue_gst_inclusive: { type: Boolean, default: null },
     venue_commission_inclusive: { type: Boolean, default: null },
   },

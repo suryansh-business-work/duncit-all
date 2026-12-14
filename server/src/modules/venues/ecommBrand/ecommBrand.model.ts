@@ -92,6 +92,7 @@ export interface IEcommBrand extends Document {
   // (0 = inherit: per-product pct, then the global default). Set from the
   // Onboarding console (Onboarded E-Commerce Brands).
   product_commission_pct: number;
+  product_commission_zero?: boolean;
   // Legal / business
   registered_business_name: string;
   gstin: string;
@@ -219,6 +220,8 @@ const ecommBrandSchema = new Schema<IEcommBrand>(
     contact_email: { type: String, default: '' },
     contact_phone: { type: String, default: '' },
     product_commission_pct: { type: Number, default: 0, min: 0, max: 100 },
+    // A deliberate 0% (finance/commissionOverride); a plain 0 above follows the product.
+    product_commission_zero: { type: Boolean, default: false },
     registered_business_name: { type: String, default: '' },
     gstin: { type: String, default: '' },
     pan: { type: String, default: '' },

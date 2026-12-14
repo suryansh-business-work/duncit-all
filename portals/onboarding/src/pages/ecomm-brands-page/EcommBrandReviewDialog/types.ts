@@ -32,5 +32,7 @@ export interface ReviewBrand {
   upi_id?: string | null;
   product_categories?: string[] | null;
   product_commission_pct?: number | null;
+  /** The brand's own commission; null when each product's own applies. */
+  product_commission_override?: number | null;
   documents?: ReviewDocument[] | null;
 }

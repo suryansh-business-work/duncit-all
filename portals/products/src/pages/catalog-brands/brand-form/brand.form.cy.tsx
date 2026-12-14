@@ -68,8 +68,11 @@ describe('brandCommissionSchema', () => {
     expect(brandCommissionSchema.safeParse({ product_commission_pct: '12.55' }).success).toBe(true);
   });
 
-  it('rejects blank, negative and over-100 percentages', () => {
-    expect(brandCommissionSchema.safeParse({ product_commission_pct: '' }).success).toBe(false);
+  it('accepts an empty field, which follows the default', () => {
+    expect(brandCommissionSchema.safeParse({ product_commission_pct: '' }).success).toBe(true);
+  });
+
+  it('rejects negative and over-100 percentages', () => {
     expect(brandCommissionSchema.safeParse({ product_commission_pct: '-5' }).success).toBe(false);
     expect(brandCommissionSchema.safeParse({ product_commission_pct: '120' }).success).toBe(false);
   });

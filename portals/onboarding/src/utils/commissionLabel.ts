@@ -1,3 +1,3 @@
-/** Chip label for a per-entity commission override (0/null = inherit the global default). */
+/** Chip label for a per-entity commission override (null = follows the default, 0 = 0%). */
 export const commissionLabel = (pct?: number | null): string =>
-  pct && pct > 0 ? `${pct}%` : 'Default';
+  pct === null || pct === undefined ? 'Default' : `${pct}%`;

@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
 import { hostService } from '../../host.service';
 import { HostModel } from '../../host.model';
+import { redactHostIdentity } from '../../host.redact';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { UserModel } from '@modules/access/user/user.model';
@@ -398,5 +399,82 @@ describe('Pod Request limits', () => {
 
   it('refuses an override for a host that does not exist', async () => {
     await expect(hostService.setVenueRequestLimitOverride(new Types.ObjectId().toString(), 5)).rejects.toEqual(notFound);
+  });
+});
+
+describe('hostService identity documents', () => {
+  const make = async () => {
+    const user = await UserModel.create({ auth: { email: `docs-${new Types.ObjectId()}@x.com` }, profile: { first_name: 'Ravi' } });
+    return String(user._id);
+  };
+
+  it('collects all three documents unless one is switched off', async () => {
+    const host = await hostService.adminCreate({ targetUserId: await make(), ...baseStep });
+    expect(host).toMatchObject({
+      aadhar_required: true,
+      pan_required: true,
+      police_verification_required: true,
+      aadhar_image_url: '',
+      pan_image_url: '',
+    });
+  });
+
+  it('stores the card images and switches, and keeps them when an older client omits them', async () => {
+    const created = await hostService.adminCreate({
+      targetUserId: await make(),
+      step1: baseStep.step1,
+      step2: { ...baseStep.step2, aadhar_image_url: 'https://i/a.jpg', pan_required: false },
+      step3: { ...baseStep.step3, police_verification_required: false },
+    });
+    expect(created).toMatchObject({ aadhar_image_url: 'https://i/a.jpg', pan_required: false, police_verification_required: false });
+
+    const kept = await hostService.adminUpdate(created.id, baseStep);
+    expect(kept).toMatchObject({ aadhar_image_url: 'https://i/a.jpg', pan_required: false, police_verification_required: false });
+
+    const changed = await hostService.adminUpdate(created.id, {
+      ...baseStep,
+      step2: { ...baseStep.step2, pan_image_url: 'https://i/pan.jpg', pan_required: true },
+      step3: { ...baseStep.step3, police_verification_required: true },
+    });
+    expect(changed).toMatchObject({ pan_image_url: 'https://i/pan.jpg', pan_required: true, police_verification_required: true });
+  });
+
+  it('reads a host whose document fields are stored as null as "collect them, none uploaded"', async () => {
+    const userId = await make();
+    const created = await hostService.adminCreate({ targetUserId: userId, ...baseStep });
+    await HostModel.collection.updateOne(
+      { _id: new Types.ObjectId(created.id) },
+      {
+        $set: {
+          aadhar_image_url: null,
+          pan_image_url: null,
+          aadhar_required: null,
+          pan_required: null,
+          police_verification_required: null,
+        },
+      },
+    );
+
+    expect(await hostService.getById(created.id)).toMatchObject({
+      aadhar_image_url: '',
+      pan_image_url: '',
+      aadhar_required: true,
+      pan_required: true,
+      police_verification_required: true,
+    });
+  });
+
+  it('never publishes the card images', () => {
+    const redacted = redactHostIdentity({
+      dob: null,
+      aadhar_number: '1',
+      pan_number: 'P',
+      police_verification_url: 'https://i/pv.jpg',
+      aadhar_image_url: 'https://i/a.jpg',
+      pan_image_url: 'https://i/pan.jpg',
+      bank_account: {},
+    } as never) as { aadhar_image_url: string; pan_image_url: string };
+    expect(redacted.aadhar_image_url).toBe('');
+    expect(redacted.pan_image_url).toBe('');
   });
 });

@@ -119,7 +119,7 @@ describe('makeVenueFormSchema', () => {
 
   it('caps both money percentages at 100', () => {
     expect(errorAt({ ...valid(), venue_share_pct: 120 }, 'venue_share_pct')).toContain('errMax');
-    expect(errorAt({ ...valid(), venue_commission_pct: -1 }, 'venue_commission_pct')).toContain(
+    expect(errorAt({ ...valid(), venue_commission_pct: '-1' }, 'venue_commission_pct')).toContain(
       'errMin',
     );
   });

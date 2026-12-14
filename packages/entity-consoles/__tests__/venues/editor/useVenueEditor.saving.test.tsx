@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act } from '@testing-library/react';
+import { act, waitFor } from '@testing-library/react';
 import { venueToValues } from '../../../src/venues/editor/mappers';
 import { blankVenueValues } from '../../../src/venues/editor/types';
 import {
@@ -18,6 +18,7 @@ import {
   VENUE_ID,
   calls,
   configMock,
+  detailMock,
   loadedEdit,
   mount,
   ops,
@@ -59,7 +60,8 @@ describe('useVenueEditor / saving the pricing switches', () => {
       });
     });
 
-    expect(ops()).toEqual(['update', 'settings', 'deductions', 'pricing']);
+    // Neither the share nor the commission moved, so neither is written again.
+    expect(ops()).toEqual(['update', 'settings', 'pricing']);
     // GST stops following (false = on top); the commission goes back to following (null).
     expect(sent('pricing')).toEqual({
       venue_doc_id: VENUE_ID,
@@ -132,7 +134,7 @@ describe('useVenueEditor / saving an existing venue', () => {
     const { result } = await loadedEdit(writeMocks());
 
     await act(async () => {
-      await result.current.editor.submit({ ...venueToValues(venueRecord), capacity: 999 });
+      await result.current.editor.submit({ ...venueToValues(venueRecord), capacity: 999, venue_commission_pct: '0' });
     });
 
     // Neither the live switch nor the request limit moved, so neither is written.
@@ -147,10 +149,32 @@ describe('useVenueEditor / saving an existing venue', () => {
     // Staff set the switch, the discount and the GST — never the owner's Razorpay link, so it is left as it is.
     expect(update.step1.food_ordering).toEqual({ enabled: true, discount_pct: 10, tax_override: false });
     expect(update.step1.food_ordering).not.toHaveProperty('razorpay_integration_id');
-    expect(sent('deductions')).toEqual({ venue_doc_id: VENUE_ID, venue_share_pct: 30, venue_commission_pct: 8 });
+    expect(sent('deductions')).toEqual({ venue_doc_id: VENUE_ID, venue_share_pct: 30, venue_commission_pct: 0, exact: true });
     expect(result.current.location.pathname).toBe(`/venues/${VENUE_ID}`);
     expect(result.current.editor.saveError).toBeNull();
     expect(result.current.editor.busy).toBe(false);
+  });
+
+  it('clears the venue commission with null when the field is emptied', async () => {
+    const { result } = await loadedEdit(writeMocks());
+
+    await act(async () => {
+      await result.current.editor.submit({ ...venueToValues(venueRecord), venue_commission_pct: '' });
+    });
+
+    expect(sent('deductions')).toEqual({ venue_doc_id: VENUE_ID, venue_share_pct: 30, venue_commission_pct: null, exact: true });
+  });
+
+  it('leaves the deductions alone for a venue on the default rate when neither figure moved', async () => {
+    const onDefault = { ...venueRecord, venue_commission_override: null };
+    const { result } = mount(`/venues/${VENUE_ID}/edit`, VENUE_ID, [detailMock(onDefault), configMock(), ...writeMocks()]);
+    await waitFor(() => expect(result.current.editor.venue).not.toBeNull());
+
+    await act(async () => {
+      await result.current.editor.submit(venueToValues(onDefault));
+    });
+
+    expect(ops()).toEqual(['update', 'settings']);
   });
 
   it('writes the live switch and the request limit only when they moved', async () => {
@@ -164,7 +188,7 @@ describe('useVenueEditor / saving an existing venue', () => {
       });
     });
 
-    expect(ops()).toEqual(['update', 'settings', 'deductions', 'active', 'limit']);
+    expect(ops()).toEqual(['update', 'settings', 'active', 'limit']);
     expect(sent('active')).toEqual({ venue_doc_id: VENUE_ID, active: false });
     expect(sent('limit')).toEqual({ venue_doc_id: VENUE_ID, limit: 4 });
   });

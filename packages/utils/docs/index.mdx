@@ -16,6 +16,10 @@ consumers:
   - 'packages/media-picker'
   - 'packages/ad-request-form'
 exports:
+  - 'commissionText'
+  - 'commissionValue'
+  - 'isCommissionText'
+  - 'commissionLabel'
   - 'giftCardOrderHeadline'
   - 'giftCardOrderSteps'
   - 'isGiftCardOrderLive'
@@ -5916,3 +5920,26 @@ podViewerName({ anonymous: false }, t); // 'Deleted account'
 | `podViewerName(row, t)` | The anonymous row's label; else the person's name, else `@handle`, else "Deleted account". |
 | `POD_VIEWER_LABEL_KEY` | The `podDetailsPanel.podViewers.*` keys it reads. |
 | `PodViewerIdentity` | `{ anonymous, name?, username? }` — any `PodViewer` row fits. |
+
+## Optional commission — `commission`
+
+A commission field can be left empty. Empty follows the default (`null`); `0` is a real 0%.
+
+```ts
+import { commissionLabel, commissionText, commissionValue, isCommissionText } from '@duncit/utils';
+
+commissionText(null); // '' — what an empty field shows
+commissionText(0); // '0'
+commissionValue(''); // null — follow the default
+commissionValue('0'); // 0
+isCommissionText('101'); // false
+commissionLabel(null, 'Platform default'); // 'Platform default'
+commissionLabel(0, 'Platform default'); // '0%'
+```
+
+| Export | What it is |
+| --- | --- |
+| `commissionText(pct)` | The field text for a stored commission. |
+| `commissionValue(text)` | The commission for the field text; blank is `null`. |
+| `isCommissionText(text)` | Blank, or a number from 0 to 100. |
+| `commissionLabel(pct, fallback)` | `"12%"`, or `fallback` when nothing was filled in. |

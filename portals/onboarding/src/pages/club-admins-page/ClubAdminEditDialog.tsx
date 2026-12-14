@@ -16,6 +16,7 @@ import { AdminCategorySelect, EMPTY_CATEGORY, type AdminCategoryValue } from '@d
 import { parseApiError } from '@duncit/utils';
 import { UPDATE_CLUB_ADMIN, type ClubAdminRow } from './queries';
 import { useTranslation } from '@duncit/app-settings';
+import { commissionText, commissionValue, isCommissionText } from '@duncit/utils';
 
 interface Props {
   row: ClubAdminRow | null;
@@ -37,7 +38,7 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [commission, setCommission] = useState('0');
+  const [commission, setCommission] = useState('');
   const [category, setCategory] = useState<AdminCategoryValue>(EMPTY_CATEGORY);
   const [error, setError] = useState('');
   const [save, { loading }] = useMutation<any>(UPDATE_CLUB_ADMIN);
@@ -47,7 +48,7 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
     setFullName(str(row.full_name));
     setEmail(str(row.email));
     setPhone(str(row.phone));
-    setCommission(String(row.commission_pct ?? 0));
+    setCommission(commissionText(row.commission_pct));
     setCategory({
       ...EMPTY_CATEGORY,
       super_id: str(row.super_category_id),
@@ -60,9 +61,7 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
     setError('');
   }, [row]);
 
-  const commissionNumber = Number(commission);
-  const commissionValid =
-    Number.isFinite(commissionNumber) && commissionNumber >= 0 && commissionNumber <= 100;
+  const commissionValid = isCommissionText(commission);
 
   const onSave = async () => {
     if (!row || !commissionValid) return;
@@ -80,7 +79,7 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
             super_category_id: category.super_id || null,
             category_id: category.category_id || null,
             sub_category_id: category.sub_id || null,
-            commission_pct: commissionNumber,
+            commission_pct: commissionValue(commission),
           },
         },
       });
@@ -155,7 +154,7 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
             value={commission}
             onChange={(e) => setCommission(e.target.value)}
             error={!commissionValid}
-            helperText={commissionValid ? '0 inherits the platform default.' : 'Enter 0–100.'}
+            helperText={commissionValid ? t('onboarding.clubAdmins.payCommissionFieldHint') : t('onboarding.common.commissionRange')}
             sx={{ width: 220 }}
             slotProps={{
               input: { endAdornment: <InputAdornment position="end">%</InputAdornment> }

@@ -116,7 +116,7 @@ const renderPods = (v: VenueRow, t: Translate) => (
 );
 
 const renderCommission = (v: VenueRow) => (
-  <Chip size="small" variant="outlined" label={commissionLabel(v.venue_commission_pct)} />
+  <Chip size="small" variant="outlined" label={commissionLabel(v.venue_commission_override)} />
 );
 
 export default function VenuesTable({
@@ -168,7 +168,7 @@ export default function VenuesTable({
       { field: 'is_active', headerName: t('onboarding.common.active'), width: 110, type: 'boolean', cellRenderer: renderActive, valueGetter: activeValue },
       // A count of the pods collection resolved per row — the venue document holds no path to order or match.
       { field: 'pod_count', headerName: t('shell.nav.pods'), type: 'number', sortable: false, filterable: false, width: 100, cellRenderer: (v: VenueRow) => renderPods(v, t), valueGetter: (v) => v.pod_count ?? 0 },
-      { field: 'venue_commission_pct', headerName: t('onboarding.common.commission'), width: 130, type: 'number', cellRenderer: renderCommission, valueGetter: (v) => commissionLabel(v.venue_commission_pct) },
+      { field: 'venue_commission_pct', headerName: t('onboarding.common.commission'), width: 130, type: 'number', cellRenderer: renderCommission, valueGetter: (v) => commissionLabel(v.venue_commission_override) },
       dateColumn<VenueRow>({ field: 'submitted_at', headerName: t('onboarding.common.submitted'), hide: false, width: 125 }),
       { field: 'created_at', headerName: t('shell.common.created'), hide: true, width: 125, type: 'date' },
       { field: 'actions', headerName: t('shell.common.actions'), type: 'actions', width: 190, cellRenderer: renderActions },

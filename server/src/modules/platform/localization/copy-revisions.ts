@@ -733,4 +733,23 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // The payout reads as two cards, Sure payout and Max payout (the new Create Pod design).
   "availability.agreement.payoutMin": ["Least"],
   "availability.agreement.payoutMax": ["Most"],
+  // An empty commission follows the default; 0 is now a real 0%.
+  "onboarding.clubAdmins.payCommissionHint": [
+    "The cut this Club Admin is paid on every pod. Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this Club Admin only.",
+  ],
+  "onboarding.ecommBrands.productSalesCommissionHint": [
+    "Duncit's commission on this brand's product sales. Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this brand only.",
+  ],
+  "onboarding.venues.venueDeductionsHint": [
+    "The commission Duncit takes from the venue payout (after GST). Defaults to the {pct}% set in Finance → Default Deductions; change it here to override it for this venue only, or set 0 to always follow the default.",
+  ],
+  "directory.venueEditor.commissionPctHint": [
+    "Duncit's commission, added on top of every host offer this venue accepts — the venue is paid the agreed amount in full. 0 uses the Finance default.",
+  ],
+  "directory.hostEditor.commissionHint": [
+    "What Duncit takes from this host's payout. 0 uses the platform default.",
+  ],
+  "directory.clubAdminEditor.commissionHint": [
+    "What Duncit takes from this admin's payout. 0 uses the platform default.",
+  ],
 };

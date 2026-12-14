@@ -78,12 +78,12 @@ export const brandSchema = z.object({
 
 export type BrandFormValues = z.infer<typeof brandSchema>;
 
-/** Duncit's commission cut on this brand's product sales (0 = inherit). */
+/** Duncit's commission cut on this brand's product sales (empty = inherit, 0 = none). */
 export const brandCommissionSchema = z.object({
   product_commission_pct: z
     .string()
     .trim()
-    .refine((value) => COMMISSION_PATTERN.test(value), 'Enter a percentage between 0 and 100')
+    .refine((value) => value === '' || COMMISSION_PATTERN.test(value), 'Enter a percentage between 0 and 100')
     .refine((value) => Number(value) <= 100, 'Commission cannot exceed 100'),
 });
 

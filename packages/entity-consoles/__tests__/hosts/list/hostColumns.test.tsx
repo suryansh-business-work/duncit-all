@@ -55,12 +55,10 @@ describe('hostColumns', () => {
   it('reads a set commission as a percentage and an unset one as the default', () => {
     expect(column('host_commission_pct').valueGetter?.(row)).toBe('12%');
     expect(
-      column('host_commission_pct').valueGetter?.({ ...row, host_commission_pct: null }),
+      column('host_commission_pct').valueGetter?.({ ...row, host_commission_override: null }),
     ).toBe('directory.hostEditor.commissionDefault');
-    // 0 is not "no commission" — it means inherit, so it reads as the default too.
-    expect(column('host_commission_pct').valueGetter?.({ ...row, host_commission_pct: 0 })).toBe(
-      'directory.hostEditor.commissionDefault',
-    );
+    // 0 was filled in, so it is a real 0%.
+    expect(column('host_commission_pct').valueGetter?.({ ...row, host_commission_override: 0 })).toBe('0%');
   });
 
   it('renders the host over their permanent HOST- id', () => {

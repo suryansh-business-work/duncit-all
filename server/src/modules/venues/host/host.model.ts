@@ -32,6 +32,12 @@ export interface IHost extends Document {
   // Step 2: Identity
   aadhar_number: string;
   pan_number: string;
+  aadhar_image_url: string;
+  pan_image_url: string;
+  /** Which documents onboarding collects from this host; on unless an admin switched one off. */
+  aadhar_required: boolean;
+  pan_required: boolean;
+  police_verification_required: boolean;
   passport_photo_url: string;
   // Step 3: Verification
   police_verification_url: string;
@@ -82,6 +88,11 @@ const hostSchema = new Schema<IHost>(
     dob: { type: Date, default: null },
     aadhar_number: { type: String, default: '' },
     pan_number: { type: String, default: '' },
+    aadhar_image_url: { type: String, default: '' },
+    pan_image_url: { type: String, default: '' },
+    aadhar_required: { type: Boolean, default: true },
+    pan_required: { type: Boolean, default: true },
+    police_verification_required: { type: Boolean, default: true },
     passport_photo_url: { type: String, default: '' },
     police_verification_url: { type: String, default: '' },
     full_address: { type: String, default: '' },

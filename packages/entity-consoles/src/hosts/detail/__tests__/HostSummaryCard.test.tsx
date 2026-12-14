@@ -48,6 +48,7 @@ describe('HostSummaryCard', () => {
           is_active: false,
           host_no: null,
           host_commission_pct: null,
+          host_commission_override: null,
           created_at: '',
           approved_at: null,
         }}

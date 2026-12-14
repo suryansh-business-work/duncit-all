@@ -43,7 +43,8 @@ export interface HostFormValues {
   status: HostStatus;
   is_active: boolean;
   /** 0 inherits the platform default at settlement. */
-  host_commission_pct: number;
+  /** '' follows the Finance default; '0' is a real 0%. */
+  host_commission_pct: string;
   /** Admin override of the monthly Pod Request cap, as typed; '' = none. */
   venue_requests_limit_override: string;
   /** Admin override of Minimum Advance Days for Pod Creation, as typed; '' = the Pod Settings value. */
@@ -78,7 +79,7 @@ export const blankHostValues: HostFormValues = {
   categories: [],
   status: 'DRAFT',
   is_active: true,
-  host_commission_pct: 0,
+  host_commission_pct: '',
   venue_requests_limit_override: '',
   pod_min_advance_days_override: '',
   // A new host follows the venue's setting for both switches.

@@ -17,6 +17,7 @@ import AssignClubsSection from '../AssignClubsSection';
 import type { ClubAdminRow } from '../queries';
 import { useTranslation } from '@duncit/app-settings';
 import ClubAdminInfo from './ClubAdminInfo';
+import { commissionText, commissionValue, isCommissionText } from '@duncit/utils';
 
 interface Props {
   active: ClubAdminRow | null;
@@ -25,7 +26,7 @@ interface Props {
   onClose: () => void;
   onApprove: () => void;
   onReject: () => void;
-  onSaveCommission: (commissionPct: number) => void;
+  onSaveCommission: (commissionPct: number | null) => void;
   savingCommission: boolean;
   onAssignClubs: (clubIds: string[]) => void;
   savingClubs: boolean;
@@ -55,11 +56,8 @@ export default function ClubAdminReviewDialog({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [commission, setCommission] = useState('');
-  // What this Club Admin is paid today: their own override, or — because a
-  // stored 0/null means "follow the global default" — Finance → Default
-  // Deductions.
-  const storedPct = Number(active?.commission_pct ?? 0);
-  const effectivePct = storedPct > 0 ? storedPct : defaultCommissionPct;
+  // This Club Admin's own commission; null when they follow Finance → Default Deductions.
+  const stored: number | null = active?.commission_pct ?? null;
 
   // Seed once per Club Admin. Reseeding on every `active` identity change would
   // wipe what the reviewer is typing when the parent merges a saved value back in.
@@ -69,19 +67,14 @@ export default function ClubAdminReviewDialog({
       seededFor.current = null;
       return;
     }
-    if (seededFor.current === active.id || effectivePct === undefined) return;
+    if (seededFor.current === active.id) return;
     seededFor.current = active.id;
-    setCommission(String(effectivePct));
-  }, [active, effectivePct]);
+    setCommission(commissionText(stored));
+  }, [active, stored]);
 
-  const commissionValid = (() => {
-    const n = Number(commission);
-    return commission.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= 100;
-  })();
-  // An untouched field holds the finance default, and saving that would pin this
-  // Club Admin to today's number — cutting them out of every future change in
-  // Finance → Default Deductions. So saving is only offered once it actually moves.
-  const unchanged = commissionValid && Number(commission) === effectivePct;
+  const commissionValid = isCommissionText(commission);
+  // Saving is only offered once the field differs from what is stored.
+  const unchanged = commissionValid && commissionValue(commission) === stored;
 
   if (!active) return null;
 
@@ -136,17 +129,19 @@ export default function ClubAdminReviewDialog({
                 label={t('onboarding.common.commission')}
                 value={commission}
                 onChange={(e) => setCommission(e.target.value)}
+                placeholder={commissionText(defaultCommissionPct)}
                 error={!commissionValid}
                 helperText={commissionValid ? undefined : t('onboarding.common.commissionRange')}
                 sx={{ width: 200 }}
                 slotProps={{
                   input: { endAdornment: <InputAdornment position="end">%</InputAdornment> },
-                  htmlInput: { min: 0, max: 100, step: 1 }
+                  htmlInput: { min: 0, max: 100, step: 1 },
+                  inputLabel: { shrink: true }
                 }} />
               <DuncitButton
                 variant="outlined"
                 disabled={!commissionValid || unchanged || savingCommission}
-                onClick={() => onSaveCommission(Number(commission))}
+                onClick={() => onSaveCommission(commissionValue(commission))}
                 sx={{ mt: 0.5 }}
               >
                 {savingCommission ? 'Saving…' : 'Save commission'}

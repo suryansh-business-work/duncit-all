@@ -36,6 +36,7 @@ import {
   assertUserFinanceScope,
 } from '../financeScope';
 import { financeTargets } from '../financeScope.targets';
+import { commissionSet, commissionWrite } from './commissionOverride';
 
 const ADMIN_RW = ['SUPER_ADMIN', 'CITY_ADMIN', 'FINANCE_MANAGER'];
 const ADMIN_POD = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'FINANCE_MANAGER'];
@@ -487,7 +488,7 @@ export const financeResolvers = {
     },
     setHostDeductions: async (
       _p: unknown,
-      args: { user_id: string; host_commission_pct: number },
+      args: { user_id: string; host_commission_pct?: number | null; exact?: boolean | null },
       ctx: GraphQLContext
     ) => {
       // Finance + the Onboarding console (Onboarded Hosts) manage host commission.
@@ -498,11 +499,8 @@ export const financeResolvers = {
       }
       // A city admin sets the commission of their own city's hosts only.
       await assertUserFinanceScope(ctx, allowed, args.user_id);
-      if (
-        !Number.isFinite(args.host_commission_pct) ||
-        args.host_commission_pct < 0 ||
-        args.host_commission_pct > 100
-      ) {
+      const pct = args.host_commission_pct;
+      if (pct != null && (!Number.isFinite(pct) || pct < 0 || pct > 100)) {
         throw new GraphQLError('host_commission_pct must be between 0 and 100', {
           extensions: { code: 'BAD_USER_INPUT' },
         });
@@ -510,7 +508,7 @@ export const financeResolvers = {
       // Without `{ new: true }` this answers with the PRE-update document,
       // which is exactly the before-image the user change log diffs against.
       const before = await UserModel.findByIdAndUpdate(args.user_id, {
-        $set: { 'finance.host_commission_pct': args.host_commission_pct },
+        $set: commissionSet('finance.host_commission_pct', 'finance.host_commission_zero', commissionWrite(pct, args.exact)),
       });
       if (!before) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
       await userAuditService.record({

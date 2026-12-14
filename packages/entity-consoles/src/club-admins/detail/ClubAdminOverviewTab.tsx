@@ -7,6 +7,7 @@ import { useTranslation } from '@duncit/shell';
 import SectionCard from '../../venues/detail/SectionCard';
 import Fact from '../../shared/Fact';
 import type { ClubAdminDetail } from '../queries';
+import { commissionLabel } from '@duncit/utils';
 
 /**
  * The Club Admin record, read: who they are, the clubs they run, and the
@@ -78,11 +79,7 @@ export default function ClubAdminOverviewTab({ admin }: Readonly<{ admin: ClubAd
           <Grid size={{ xs: 12, md: 3 }}>
             <Fact
               label={t('directory.clubAdmins.commission')}
-              value={
-                admin.commission_pct
-                  ? `${admin.commission_pct}%`
-                  : t('directory.clubAdmins.commissionDefault')
-              }
+              value={commissionLabel(admin.commission_pct, t('directory.clubAdmins.commissionDefault'))}
             />
           </Grid>
           <Grid size={{ xs: 12 }}>

@@ -120,6 +120,7 @@ export const venueRecord: AdminVenueDetail = {
   },
   venue_share_pct: 30,
   venue_commission_pct: 8,
+  venue_commission_override: 8,
   // GST follows Finance's default; the commission is set: added on top.
   venue_gst_inclusive: null,
   venue_commission_inclusive: false,
@@ -205,6 +206,7 @@ export const hostRecord: HostDetail = {
   is_active: true,
   reviewer_notes: 'Police verification checked.',
   host_commission_pct: 12,
+  host_commission_override: 12,
   // GST is set: inside the price; the commission follows the venue's setting.
   venue_gst_inclusive: true,
   venue_commission_inclusive: null,

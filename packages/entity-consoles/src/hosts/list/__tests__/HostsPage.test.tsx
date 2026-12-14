@@ -34,6 +34,7 @@ const draft: HostRow = {
   status: 'SUBMITTED',
   is_active: false,
   host_commission_pct: null,
+  host_commission_override: null,
   host_categories: [],
   submitted_at: '2026-09-01T08:00:00.000Z',
   approved_at: null,

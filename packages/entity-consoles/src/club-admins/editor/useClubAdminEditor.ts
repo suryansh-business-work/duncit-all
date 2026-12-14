@@ -21,6 +21,7 @@ import {
 import { clubAdminToValues, valuesToClubAdminInput } from './mappers';
 import { makeClubAdminFormSchema } from './schema';
 import { blankClubAdminValues, type ClubAdminFormValues } from './types';
+import { commissionValue } from '@duncit/utils';
 
 /**
  * Loading, validating and saving one Club Admin record.
@@ -119,7 +120,7 @@ export function useClubAdminEditor(clubAdminId: string) {
 
         if (canGovern) {
           await setCommission({
-            variables: { id, commission_pct: values.commission_pct || null },
+            variables: { id, commission_pct: commissionValue(values.commission_pct) },
           });
           await applyDecision(id, values, admin?.status ?? 'DRAFT');
           if (values.is_active !== (admin?.is_active ?? true)) {

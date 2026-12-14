@@ -71,7 +71,7 @@ export default function ClubAdminsPage() {
     refresh();
   };
 
-  const doSaveCommission = async (commissionPct: number) => {
+  const doSaveCommission = async (commissionPct: number | null) => {
     if (!active) return;
     await setCommission({ variables: { id: active.id, commission_pct: commissionPct } });
     // Keep the open dialog honest without closing it.

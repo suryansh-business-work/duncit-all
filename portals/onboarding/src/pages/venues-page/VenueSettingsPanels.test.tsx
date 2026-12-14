@@ -80,7 +80,7 @@ describe('VenueSettingsPanels — deductions', () => {
   const deductionsSaved = (share: number, commission: number) => ({
     request: {
       query: SET_VENUE_DEDUCTIONS,
-      variables: { id: 'v1', venue_share_pct: share, venue_commission_pct: commission },
+      variables: { id: 'v1', venue_share_pct: share, venue_commission_pct: commission, exact: true },
     },
     result: {
       data: {
@@ -89,6 +89,7 @@ describe('VenueSettingsPanels — deductions', () => {
           id: 'v1',
           venue_share_pct: share,
           venue_commission_pct: commission,
+          venue_commission_override: commission,
         },
       },
     },
@@ -97,14 +98,52 @@ describe('VenueSettingsPanels — deductions', () => {
   it('saves the commission override with the venue share kept as it was, and keeps the saved number', async () => {
     const onSaved = renderPanels([defaults, deductionsSaved(70, 12)], { ...venue, venue_share_pct: 70 });
     const commission = await screen.findByLabelText('Venue commission percentage');
-    // The venue has no override of its own, so the field opens on the Finance default of 15%.
-    await waitFor(() => expect(commission).toHaveValue(15));
+    // The venue has no override of its own: the field is empty, with the 15% default as its placeholder.
+    await waitFor(() => expect(commission).toHaveAttribute('placeholder', '15'));
+    expect(commission).toHaveValue(null);
     fireEvent.change(commission, { target: { value: '12' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save deductions' }));
 
     await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
     expect(commission).toHaveValue(12);
     // What was just saved is now what is stored, so there is nothing more to save.
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Save deductions' })).toBeDisabled());
+  });
+});
+
+describe('VenueSettingsPanels — clearing the commission', () => {
+  const cleared = {
+    request: {
+      query: SET_VENUE_DEDUCTIONS,
+      variables: { id: 'v1', venue_share_pct: 70, venue_commission_pct: null, exact: true },
+    },
+    result: {
+      data: {
+        setVenueDeductions: {
+          __typename: 'Venue',
+          id: 'v1',
+          venue_share_pct: 70,
+          venue_commission_pct: 0,
+          venue_commission_override: null,
+        },
+      },
+    },
+  };
+
+  it('sends null for an emptied field, so the venue goes back to the default', async () => {
+    const onSaved = renderPanels([defaults, cleared], {
+      ...venue,
+      venue_share_pct: 70,
+      venue_commission_pct: 12,
+      venue_commission_override: 12,
+    });
+    const commission = await screen.findByLabelText('Venue commission percentage');
+    expect(commission).toHaveValue(12);
+    fireEvent.change(commission, { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save deductions' }));
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect(commission).toHaveValue(null);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Save deductions' })).toBeDisabled());
   });
 });

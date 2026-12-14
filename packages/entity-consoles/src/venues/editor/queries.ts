@@ -89,12 +89,14 @@ export const SET_VENUE_DEDUCTIONS = gql`
   mutation VenueEditorDeductions(
     $venue_doc_id: ID!
     $venue_share_pct: Float!
-    $venue_commission_pct: Float!
+    $venue_commission_pct: Float
+    $exact: Boolean
   ) {
     setVenueDeductions(
       venue_doc_id: $venue_doc_id
       venue_share_pct: $venue_share_pct
       venue_commission_pct: $venue_commission_pct
+      exact: $exact
     ) {
       id
     }

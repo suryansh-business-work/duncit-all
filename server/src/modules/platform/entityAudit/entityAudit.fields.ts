@@ -137,6 +137,7 @@ const VENUE_FIELDS: readonly DiffField[] = [
   // Money
   { path: 'venue_share_pct', label: 'Venue Share %' },
   { path: 'venue_commission_pct', label: 'Venue Commission %' },
+  { path: 'venue_commission_zero', label: 'Venue Commission Set To 0%' },
   { path: 'venue_gst_inclusive', label: 'Offer Price Includes Venue GST' },
   { path: 'venue_commission_inclusive', label: 'Offer Price Includes Duncit Commission' },
 
@@ -176,6 +177,11 @@ const HOST_FIELDS: readonly DiffField[] = [
   { path: 'pan_number', label: 'PAN Number' },
   { path: 'passport_photo_url', label: 'Passport Photo' },
   { path: 'police_verification_url', label: 'Police Verification' },
+  { path: 'aadhar_image_url', label: 'Aadhaar Card Image' },
+  { path: 'pan_image_url', label: 'PAN Card Image' },
+  { path: 'aadhar_required', label: 'Aadhaar Required' },
+  { path: 'pan_required', label: 'PAN Required' },
+  { path: 'police_verification_required', label: 'Police Verification Required' },
   { path: 'full_address', label: 'Address' },
   ...bankFields('bank_account'),
   { path: 'host_categories', label: 'Operating Categories', ordered: true },
@@ -274,6 +280,7 @@ const BRAND_FIELDS: readonly DiffField[] = [
   { path: 'upi_id', label: 'UPI ID' },
   { path: 'documents', label: 'Documents', ordered: true },
   { path: 'product_commission_pct', label: 'Commission %' },
+  { path: 'product_commission_zero', label: 'Commission Set To 0%' },
   { path: 'shipping_mode', label: 'Shipping Mode' },
   { path: 'integrations.shiprocket.sandbox', label: 'ShipRocket Sandbox Mode' },
   { path: 'integrations.shiprocket.connected', label: 'ShipRocket Connected' },

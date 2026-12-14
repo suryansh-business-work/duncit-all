@@ -4,6 +4,7 @@ import { useTranslation } from '@duncit/shell';
 import { PRICING_INCLUSION_SWITCHES, pricingInclusionValueKey } from '@duncit/utils';
 import Fact from '../../shared/Fact';
 import type { HostDetail, HostStatus } from '../queries';
+import { commissionLabel } from '@duncit/utils';
 
 /**
  * The line an admin reads first: who this host is, where their application
@@ -59,11 +60,7 @@ export default function HostSummaryCard({ host }: Readonly<{ host: HostDetail }>
           <Fact strong label={t('directory.venueEditor.ownerPhone')} value={host.phone} />
           <Fact
             label={t('directory.hostEditor.colCommission')}
-            value={
-              host.host_commission_pct
-                ? `${host.host_commission_pct}%`
-                : t('directory.hostEditor.commissionDefault')
-            }
+            value={commissionLabel(host.host_commission_override, t('directory.hostEditor.commissionDefault'))}
           />
           {PRICING_INCLUSION_SWITCHES.map((sw) => (
             <Fact key={sw.key} label={t(sw.shortKey)} value={t(pricingInclusionValueKey(host[sw.key], 'HOST'))} />

@@ -11,7 +11,7 @@ describe('clubAdminToValues', () => {
     expect(values.id).toBe(clubAdminRecord.id);
     expect(values.user_id).toBe(clubAdminRecord.user_id);
     expect(values.full_name).toBe('Kabir Sethi');
-    expect(values.commission_pct).toBe(15);
+    expect(values.commission_pct).toBe('15');
     // The clubs live on Club.admin_user_ids, so the form holds the ID set it is
     // about to assign — not the names it displays.
     expect(values.club_ids).toEqual([
@@ -41,7 +41,7 @@ describe('clubAdminToValues', () => {
       sub_category_id: null,
       assigned_clubs: [],
     });
-    expect(values.commission_pct).toBe(0);
+    expect(values.commission_pct).toBe('');
     expect(values.phone).toBe('');
     expect(values.category.super_id).toBe('');
     expect(values.category.sub_name).toBe('');
@@ -66,9 +66,11 @@ describe('valuesToClubAdminInput', () => {
     expect(input.email).toBe('kabir.sethi@example.com');
   });
 
-  it('sends a zero commission as null so the platform default applies', () => {
+  it('sends a zero commission as 0 and an emptied one as null', () => {
     const values = clubAdminToValues(clubAdminRecord);
-    values.commission_pct = 0;
+    values.commission_pct = '0';
+    expect(valuesToClubAdminInput(values, true).commission_pct).toBe(0);
+    values.commission_pct = '';
     expect(valuesToClubAdminInput(values, true).commission_pct).toBeNull();
   });
 

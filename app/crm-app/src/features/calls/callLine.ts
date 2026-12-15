@@ -1,8 +1,10 @@
 import {
   crmIsTerminalCallStatus,
   crmMergeSegment,
+  crmToCallPhase,
   crmToCallStatus,
   isCrmCallProvider,
+  type CrmCallPhase,
   type CrmCallProvider,
   type CrmCallProviderSetupLike,
   type CrmCallStatus,
@@ -86,8 +88,12 @@ export interface TranscriptLine {
 export interface CallState {
   logId: string | null;
   status: CrmCallStatus | null;
-  /** ISO time the contact picked up. */
+  /** ISO time both people were on the line: the call clock starts here. */
   answeredAt: string | null;
+  /** Whose phone is ringing while the call is put through; null on older calls. */
+  phase: CrmCallPhase | null;
+  /** INBOUND for a call coming in; OUTBOUND (or null before one is placed) otherwise. */
+  direction: string | null;
   /** When the call was seen to be over (ms): its clock stops there, wherever it is shown next. */
   endedAt: number | null;
   muted: boolean;
@@ -107,6 +113,8 @@ export const IDLE_CALL: CallState = {
   logId: null,
   status: null,
   answeredAt: null,
+  phase: null,
+  direction: null,
   endedAt: null,
   muted: false,
   onHold: false,
@@ -133,6 +141,10 @@ export interface ActiveCall {
   contact_value: string;
   status: string;
   answered_at?: string | null;
+  /** AGENT_RINGING, LEAD_RINGING or CONNECTED; absent from older servers. */
+  call_phase?: string | null;
+  /** INBOUND or OUTBOUND; absent from older servers. */
+  direction?: string | null;
   muted: boolean;
   on_hold: boolean;
   /** TWILIO or VOBIZ; absent from servers older than carriers. */
@@ -160,6 +172,8 @@ export function restoredCall(active: ActiveCall): CallState {
     logId: active.id,
     status: crmToCallStatus(active.status) ?? 'INITIATED',
     answeredAt: active.answered_at ?? null,
+    phase: crmToCallPhase(active.call_phase),
+    direction: active.direction ?? null,
     muted: active.muted,
     onHold: active.on_hold,
     segments: active.transcript_segments,
@@ -185,6 +199,8 @@ export function applyStatusCheck(
   return {
     ...next,
     answeredAt: ours.answered_at ?? state.answeredAt,
+    phase: crmToCallPhase(ours.call_phase) ?? state.phase,
+    direction: ours.direction ?? state.direction,
     muted: ours.muted,
     onHold: ours.on_hold,
     segments: ours.transcript_segments.reduce(

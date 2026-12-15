@@ -135,6 +135,8 @@ export const CrmAppActiveCallDocument = gql(`
       contact_value
       status
       answered_at
+      call_phase
+      direction
       muted
       on_hold
       call_provider

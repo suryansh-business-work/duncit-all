@@ -75,7 +75,7 @@ function CallSummary({ lead, live }: Readonly<{ lead: CallLead; live: boolean }>
   const { t } = useTranslation();
   const call = useCallStore();
   const seconds = useCallClock(call.answeredAt, live, call.endedAt);
-  const view = crmCallStatusView(call.status, call.onHold);
+  const view = crmCallStatusView(call.status, call.onHold, call.phase, call.direction);
   const duration = crmFormatDuration(seconds);
   return (
     <YStack

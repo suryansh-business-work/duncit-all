@@ -27,6 +27,8 @@ const SCOPE = 'crm-app/callStore';
 export const CALL_POLL_MS = 3000;
 /** The longest wait between status checks while they keep failing (no signal, the API restarting). */
 export const CALL_POLL_MAX_MS = 30_000;
+/** How often an open app on no call looks for a call coming in to the agent. */
+export const CALL_IDLE_POLL_MS = 15_000;
 
 interface CallData extends CallState {
   /** Who the call is (or would be) with; null when no call screen asked for one. */

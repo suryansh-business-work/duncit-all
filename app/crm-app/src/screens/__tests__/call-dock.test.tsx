@@ -1,9 +1,9 @@
-import { Text } from 'react-native';
+import { AppState, Text } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { IDLE_CALL, type CallLead } from '@/features/calls/callLine';
-import { useCallStore } from '@/features/calls/callStore';
+import { CALL_IDLE_POLL_MS, useCallStore } from '@/features/calls/callStore';
 import * as docs from '@/graphql/call';
 import { navigationRef } from '@/navigation/navigationRef';
 import { gqlRequest } from '@/services/graphql.client';
@@ -87,8 +87,12 @@ const live = (over: object = {}) =>
     }),
   );
 
+/** The app in front (or not): React Native's jest setup leaves currentState unset. */
+const appIs = (value: string) => Object.defineProperty(AppState, 'currentState', { value, configurable: true });
+
 beforeEach(() => {
   jest.clearAllMocks();
+  appIs('active');
   act(() => {
     useCallStore.getState().stop();
     useAuthStore.setState({ status: 'signedIn' });
@@ -119,6 +123,68 @@ describe('CallDock', () => {
     expect(screen.getByText('In call')).toBeOnTheScreen();
     // The bar keeps clear of the system bar itself, so the screens above it need not.
     expect(screen.getByTestId('screen-bottom')).toHaveTextContent('0');
+  });
+
+  it('shows a call coming in while the app is open and on no call', async () => {
+    jest.useFakeTimers();
+    try {
+      dock();
+      await act(async () => undefined);
+      expect(screen.queryByTestId('call-dock')).toBeNull();
+      serve(
+        new Map<unknown, Handler>([
+          [
+            docs.CrmAppActiveCallDocument,
+            () => ({ myActiveCrmCall: { ...ACTIVE, status: 'RINGING', answered_at: null, direction: 'INBOUND', call_phase: null } }),
+          ],
+        ]),
+      );
+      await act(async () => {
+        jest.advanceTimersByTime(CALL_IDLE_POLL_MS);
+      });
+      expect(await screen.findByText('Incoming call')).toBeOnTheScreen();
+      expect(screen.getByText('Rohit')).toBeOnTheScreen();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('does not look for calls in the background, during a call, or once signed out', async () => {
+    jest.useFakeTimers();
+    appIs('background');
+    try {
+      const view = dock();
+      await act(async () => undefined);
+      const before = callsTo(docs.CrmAppActiveCallDocument).length;
+      await act(async () => {
+        jest.advanceTimersByTime(CALL_IDLE_POLL_MS);
+      });
+      expect(callsTo(docs.CrmAppActiveCallDocument)).toHaveLength(before);
+
+      appIs('active');
+      live();
+      await act(async () => {
+        jest.advanceTimersByTime(CALL_IDLE_POLL_MS);
+      });
+      expect(callsTo(docs.CrmAppActiveCallDocument)).toHaveLength(before);
+
+      act(() => useCallStore.getState().stop());
+      act(() => useCallStore.setState({ starting: true }));
+      await act(async () => {
+        jest.advanceTimersByTime(CALL_IDLE_POLL_MS);
+      });
+      expect(callsTo(docs.CrmAppActiveCallDocument)).toHaveLength(before);
+
+      act(() => useAuthStore.setState({ status: 'signedOut' }));
+      act(() => useCallStore.setState({ starting: false }));
+      await act(async () => {
+        jest.advanceTimersByTime(CALL_IDLE_POLL_MS * 2);
+      });
+      expect(callsTo(docs.CrmAppActiveCallDocument)).toHaveLength(before);
+      view.unmount();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('stays out of the way while the call’s own screen is in front', async () => {

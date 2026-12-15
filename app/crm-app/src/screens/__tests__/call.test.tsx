@@ -133,7 +133,7 @@ describe('CallScreen', () => {
     expect(await screen.findByText('Hello from Duncit')).toBeOnTheScreen();
     expect(screen.getByText('In call')).toBeOnTheScreen();
     // When it was said, as on the portal.
-    expect(screen.getByText(formatTime(new Date('2026-11-25T10:00:00.000Z')))).toBeOnTheScreen();
+    expect(screen.getByText(`You · ${formatTime(new Date('2026-11-25T10:00:00.000Z'))}`)).toBeOnTheScreen();
     await act(async () => fireEvent.press(screen.getByTestId('call-mute')));
     expect(callsTo(docs.CrmAppControlCallDocument)[0]?.[1]).toEqual({
       log_id: 'log1',

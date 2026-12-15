@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Easing } from 'react-native';
 import { Text, XStack, useTheme } from 'tamagui';
 import { tokens } from '@duncit/theme/tokens';
-import { logs } from '@duncit/logs';
 
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** One breath of the dot: fade and shrink, then back. */
@@ -19,22 +19,7 @@ export function RecordingIndicator() {
   const { t } = useTranslation();
   const theme = useTheme();
   const pulse = useRef(new Animated.Value(1)).current;
-  const [still, setStill] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-    AccessibilityInfo.isReduceMotionEnabled()
-      .then((reduce) => {
-        if (!cancelled) setStill(reduce);
-      })
-      .catch((error: unknown) => {
-        logs.crmApp.warn('crm-app/RecordingIndicator', 'reduceMotion', { error });
-        if (!cancelled) setStill(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const still = useReduceMotion('crm-app/RecordingIndicator');
 
   useEffect(() => {
     if (still) return undefined;

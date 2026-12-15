@@ -1,6 +1,11 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Separator, Text, YStack, useTheme } from 'tamagui';
-import { crmCallStatusView, crmFormatDuration, crmProviderSupportsHold } from '@duncit/utils';
+import {
+  crmCallMotion,
+  crmCallStatusView,
+  crmFormatDuration,
+  crmProviderSupportsHold,
+} from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -12,6 +17,7 @@ import { useCallClock } from '@/features/calls/useCallClock';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AuthAlert } from '@/screens/auth/AuthAlert';
 import { CallControls } from './CallControls';
+import { CallMotion } from './CallMotion';
 import { CallTranscript } from './CallTranscript';
 import { RecordingIndicator } from './RecordingIndicator';
 
@@ -30,11 +36,16 @@ export function LiveCallSection({
   const { t } = useTranslation();
   const theme = useTheme();
   const seconds = useCallClock(call.answeredAt, call.live, call.endedAt);
-  const view = crmCallStatusView(call.status, call.onHold);
+  const view = crmCallStatusView(call.status, call.onHold, call.phase, call.direction);
+  const motion = crmCallMotion(call.status, call.phase);
+  const talking = motion === 'talking';
   // The carrier the call went through: its numbers, recording and controls.
   const carrier = carrierView(setup, call.provider ?? setup?.provider ?? null);
-  // The carrier records from the moment the contact is joined in, until the call ends.
-  const recording = call.live && call.status === 'IN_PROGRESS' && !!carrier?.recording_enabled;
+  // The carrier records from the moment both people are on the line, until the call ends.
+  const recording = call.live && talking && !!carrier?.recording_enabled;
+  // A call coming in runs from the contact to our line.
+  const incoming = call.direction === 'INBOUND';
+  const ourNumber = carrier?.from_number ?? '';
   const control = (action: ControlAction) =>
     fireAndForget(call.control(action), logs.crmApp, SCOPE, action);
 
@@ -47,8 +58,9 @@ export function LiveCallSection({
         </Text>
       ) : null}
       <YStack {...SURFACE} alignItems="center" gap="$2" testID="call-stage">
+        <CallMotion motion={motion} />
         <Text color="$muted" fontSize="$2">
-          {carrier?.from_number ?? ''}
+          {incoming ? to : ourNumber}
         </Text>
         <MaterialIcons
           name="south"
@@ -57,9 +69,14 @@ export function LiveCallSection({
           accessibilityElementsHidden
         />
         <Text fontWeight="700" fontSize="$6">
-          {to}
+          {incoming ? ourNumber : to}
         </Text>
         <ToneChip label={t(view.labelKey)} tone={view.tone} testID="call-status" />
+        {incoming && motion === 'ringing' ? (
+          <Text color="$muted" textAlign="center" testID="call-incoming-note">
+            {t('crm.call.incomingNote')}
+          </Text>
+        ) : null}
         {recording ? <RecordingIndicator /> : null}
         <Text color="$muted" testID="call-duration">
           {`${t('crm.call.duration')} ${crmFormatDuration(seconds)}`}
@@ -69,7 +86,7 @@ export function LiveCallSection({
         <CallControls
           muted={call.muted}
           onHold={call.onHold}
-          connected={call.status === 'IN_PROGRESS'}
+          connected={talking}
           busy={call.busy}
           onControl={control}
           holdAvailable={crmProviderSupportsHold(setup, carrier?.provider)}

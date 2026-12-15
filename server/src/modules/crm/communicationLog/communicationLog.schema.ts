@@ -88,8 +88,10 @@ export const communicationLogTypeDefs = gql`
     external_id: String
     "The Twilio caller-ID number the call was placed from."
     from_number: String
-    "ISO-8601 time the lead picked up."
+    "ISO-8601 time both people were on the line: the call clock starts here."
     answered_at: String
+    "AGENT_RINGING, LEAD_RINGING or CONNECTED while a call is being placed; null on older calls."
+    call_phase: String
     "PORTAL or AI for calls."
     mode: String
     "TWILIO or VOBIZ: the carrier that placed a portal or AI call; null for emails and calls made on a phone's own SIM."

@@ -13,6 +13,7 @@ import {
   callMediaSettings,
   DEFAULT_RECORDING_NOTICE,
   missingTwilioFields,
+  profilePhone,
   resolveAgentNumber,
   twilioApi,
   twilioCreds,
@@ -130,14 +131,20 @@ describe('callMediaSettings', () => {
 });
 
 describe('resolveAgentNumber', () => {
-  it('prefers the configured agent number', async () => {
+  it('rings the caller’s own profile phone before any shared configured number', async () => {
     withEnv({ TWILIO_AGENT_PHONE_NUMBER: '+15550002222' });
     profile({ auth: { phone: { number: '9000000009', extension: '+91' } } });
 
-    await expect(resolveAgentNumber('u1')).resolves.toEqual({ number: '+15550002222', source: 'CONFIG' });
+    await expect(resolveAgentNumber('u1', ['+918000000008'])).resolves.toEqual({ number: '+919000000009', source: 'PROFILE' });
   });
 
-  it('falls back to the profile phone, defaulting its code to +91', async () => {
+  it('falls back to the carrier’s shared number, then the Twilio one, when the caller has no phone', async () => {
+    withEnv({ TWILIO_AGENT_PHONE_NUMBER: '+15550002222' });
+    await expect(resolveAgentNumber('u1', ['+918000000008'])).resolves.toEqual({ number: '+918000000008', source: 'CONFIG' });
+    await expect(resolveAgentNumber('u1', ['  '])).resolves.toEqual({ number: '+15550002222', source: 'CONFIG' });
+  });
+
+  it('uses the profile phone, defaulting its code to +91', async () => {
     profile({ auth: { phone: { number: '9000000009' } } });
 
     await expect(resolveAgentNumber('u1')).resolves.toEqual({ number: '+919000000009', source: 'PROFILE' });
@@ -168,5 +175,17 @@ describe('resolveAgentNumber', () => {
       },
     });
     await expect(resolveAgentNumber('u1')).resolves.toBeNull();
+  });
+});
+
+describe('profilePhone', () => {
+  it('is null for no user id without asking the database', async () => {
+    await expect(profilePhone('')).resolves.toBeNull();
+    expect(users.findById).not.toHaveBeenCalled();
+  });
+
+  it('reads the profile phone with its own country code', async () => {
+    profile({ auth: { phone: { number: '4155550101', extension: '+1' } } });
+    await expect(profilePhone('u1')).resolves.toBe('+14155550101');
   });
 });

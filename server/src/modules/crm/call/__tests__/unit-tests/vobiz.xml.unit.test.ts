@@ -3,7 +3,7 @@
  * call is recorded in the background, that the agent is bridged in, and that
  * a real-time AI call keeps its audio stream open.
  */
-import { VOBIZ_EMPTY, VOBIZ_HANGUP, recordSessionXml, vobizAiXml, vobizPortalXml, vobizSayHangup } from '../../vobiz/vobiz.xml';
+import { VOBIZ_EMPTY, VOBIZ_HANGUP, recordSessionXml, vobizAiXml, vobizBridgeXml, vobizNoticeXml, vobizPortalXml, vobizSayHangup } from '../../vobiz/vobiz.xml';
 
 const record = { callbackUrl: 'https://s.test/vobiz/recording/1', actionUrl: 'https://s.test/vobiz/record-action/1' };
 const dial = { agent: '+919800000001', callerId: '+918000000000', actionUrl: 'https://s.test/vobiz/dial/1' };
@@ -64,5 +64,28 @@ describe('vobizAiXml', () => {
 
   it('does not record when recording is off', () => {
     expect(vobizAiXml({ record: null, streamUrl: 'wss://x', statusUrl: 'https://y' })).not.toContain('<Record');
+  });
+});
+
+describe('vobizBridgeXml', () => {
+  const base = { to: '+919876543210', callerId: '+918071000000', actionUrl: 'https://s.test/vobiz/dial/1', callbackUrl: 'https://s.test/vobiz/dial-event/1' };
+
+  it('dials the number with result and answer hooks, recording only from the answer', () => {
+    const xml = vobizBridgeXml({ ...base, noticeUrl: 'https://s.test/vobiz/notice/1', record, listen: { url: 'wss://s.test/vobiz/stream?token=a&b', statusUrl: 'https://s.test/st' } });
+    expect(xml).toContain('<Record startOnDialAnswer="true" recordSession="true"');
+    expect(xml).toContain('<Stream bidirectional="false" audioTrack="both"');
+    expect(xml).toContain('<Dial callerId="+918071000000" timeout="45" action="https://s.test/vobiz/dial/1" method="POST" redirect="true" callbackUrl="https://s.test/vobiz/dial-event/1" callbackMethod="POST" confirmSound="https://s.test/vobiz/notice/1">');
+    expect(xml).toContain('<Number>+919876543210</Number></Dial>');
+    expect(xml.indexOf('<Record')).toBeLessThan(xml.indexOf('<Dial'));
+  });
+
+  it('greets the caller first, and leaves out every hook it is not given', () => {
+    const xml = vobizBridgeXml({ ...base, actionUrl: null, callbackUrl: null, noticeUrl: null, record: null, listen: null, greeting: 'Calls are recorded & kept.', ringSeconds: 30 });
+    expect(xml).toContain('<Response><Speak>Calls are recorded &amp; kept.</Speak><Dial callerId="+918071000000" timeout="30">');
+    expect(xml).not.toMatch(/action=|callbackUrl=|confirmSound=|<Record|<Stream/);
+  });
+
+  it('plays only the notice to the person who picked up', () => {
+    expect(vobizNoticeXml('This call is recorded.')).toBe('<?xml version="1.0" encoding="UTF-8"?><Response><Speak>This call is recorded.</Speak></Response>');
   });
 });

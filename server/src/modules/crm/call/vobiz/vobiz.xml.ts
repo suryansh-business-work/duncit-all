@@ -67,6 +67,48 @@ export function vobizPortalXml(opts: {
   );
 }
 
+/** Seconds a dialled phone rings before the bridge gives up: about what a normal phone call rings for. */
+const DIAL_RING_SECONDS = 45;
+
+/** The recording notice alone: what `confirmSound` plays to the person who just picked up. */
+export const vobizNoticeXml = (notice: string): string => wrap(`<Speak>${escapeXml(notice)}</Speak>`);
+
+/**
+ * Bridge the answered caller (the A leg) to another phone, like a normal call:
+ * the caller hears real ringback, the other phone shows `callerId`, and
+ * `callbackUrl` hears `DialAnswer` the moment it is picked up (the call clock
+ * starts there). Recording starts on that answer too, so ringing is never
+ * recorded, and `noticeUrl` (confirmSound) plays the recording notice to the
+ * person who picked up before they are joined. `action` decides what follows.
+ */
+export function vobizBridgeXml(opts: {
+  to: string;
+  callerId: string;
+  /** Null: no result hook (the call simply ends when the bridge does). */
+  actionUrl: string | null;
+  /** Null: no live answer/hangup events. */
+  callbackUrl: string | null;
+  noticeUrl: string | null;
+  /** Spoken to the caller first (an incoming call's recording notice). */
+  greeting?: string | null;
+  record: VobizRecordOpts | null;
+  listen: { url: string; statusUrl: string } | null;
+  ringSeconds?: number;
+}): string {
+  const confirm = opts.noticeUrl ? ` confirmSound="${escapeXml(opts.noticeUrl)}"` : '';
+  const record = opts.record ? recordSessionXml(opts.record).replace('<Record ', '<Record startOnDialAnswer="true" ') : '';
+  const action = opts.actionUrl ? ` action="${escapeXml(opts.actionUrl)}" method="POST" redirect="true"` : '';
+  const events = opts.callbackUrl ? ` callbackUrl="${escapeXml(opts.callbackUrl)}" callbackMethod="POST"` : '';
+  return wrap(
+    opts.greeting ? `<Speak>${escapeXml(opts.greeting)}</Speak>` : '',
+    record,
+    opts.listen ? listenStreamXml(opts.listen.url, opts.listen.statusUrl) : '',
+    `<Dial callerId="${escapeXml(opts.callerId)}" timeout="${opts.ringSeconds ?? DIAL_RING_SECONDS}"${action}${events}${confirm}>`,
+    `<Number>${escapeXml(opts.to)}</Number>`,
+    '</Dial>'
+  );
+}
+
 /** What follows a bridge the agent took: the call simply ends. (One the agent never joined gets {@link vobizSayHangup}.) */
 export const VOBIZ_HANGUP = wrap('<Hangup/>');
 

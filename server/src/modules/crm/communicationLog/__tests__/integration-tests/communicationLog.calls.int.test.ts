@@ -208,3 +208,37 @@ describe('activeCallFor', () => {
     await expect(communicationLogService.activeCallFor('agent1')).resolves.toBeNull();
   });
 });
+
+describe('incoming-call helpers', () => {
+  it('finds a call by the carrier’s id, newest first, and nothing for a blank id', async () => {
+    const older = await call({ external_id: 'uuid-1' });
+    await CommunicationLogModel.collection.updateOne({ _id: new Types.ObjectId(older.id) }, { $set: { created_at: new Date(Date.now() - 60 * 1000) } });
+    const newer = await call({ external_id: 'uuid-1' });
+    await communicationLogService.create({ type: 'EMAIL', entity_type: 'HOST_LEAD', entity_id: lead, contact_value: 'a@b.com', external_id: 'uuid-2' });
+
+    await expect(communicationLogService.findCallByExternalId('uuid-1')).resolves.toMatchObject({ id: newer.id });
+    await expect(communicationLogService.findCallByExternalId('uuid-2')).resolves.toBeNull();
+    await expect(communicationLogService.findCallByExternalId('')).resolves.toBeNull();
+  });
+
+  it('names the agent who last called the lead, skipping calls with nobody behind them', async () => {
+    const first = await call({ created_by: 'agent1' });
+    await CommunicationLogModel.collection.updateOne({ _id: new Types.ObjectId(first.id) }, { $set: { created_at: new Date(Date.now() - 60 * 1000) } });
+    await call({ created_by: 'agent2' });
+    await call({ created_by: null });
+
+    await expect(communicationLogService.lastCallAgentFor(lead)).resolves.toBe('agent2');
+    await expect(communicationLogService.lastCallAgentFor(new Types.ObjectId().toString())).resolves.toBeNull();
+    await expect(communicationLogService.lastCallAgentFor('not-an-id')).resolves.toBeNull();
+  });
+
+  it('hands a call to another agent and shows whose phone is ringing', async () => {
+    const log = await call({ status: 'RINGING', metadata: { call_phase: 'AGENT_RINGING' } });
+    expect(log.call_phase).toBe('AGENT_RINGING');
+
+    const moved = await communicationLogService.update(log.id, { created_by: 'agent2', metadata: { call_phase: 'LEAD_RINGING' } });
+    expect(moved).toMatchObject({ created_by: 'agent2', call_phase: 'LEAD_RINGING' });
+    // A blank owner never clears the call's agent.
+    await expect(communicationLogService.update(log.id, { created_by: '' })).resolves.toMatchObject({ created_by: 'agent2' });
+  });
+});

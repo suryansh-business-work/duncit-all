@@ -147,7 +147,16 @@ export const callService = {
       status: 'INITIATED',
       provider_name: 'twilio',
       created_by: input.user_id,
-      metadata: { mode: 'PORTAL', bridge: 'CONFERENCE', user_id: input.user_id, from_number: creds.fromNumber, agent_number: agent },
+      metadata: {
+        mode: 'PORTAL',
+        bridge: 'CONFERENCE',
+        // The clock starts when the agent's phone joins the lead, not at the lead's pick-up.
+        answer_on_bridge: true,
+        call_phase: 'LEAD_RINGING',
+        user_id: input.user_id,
+        from_number: creds.fromNumber,
+        agent_number: agent,
+      },
     });
 
     // Dial the CUSTOMER first (From = config number) — the same leg the AI call

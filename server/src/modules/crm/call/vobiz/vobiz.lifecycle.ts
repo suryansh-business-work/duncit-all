@@ -26,6 +26,41 @@ const field = (form: Form, name: string): string => {
 
 const modeOf = (meta: Record<string, unknown> | null): VobizMode => (meta?.mode === 'AI' ? 'AI' : 'PORTAL');
 
+/** A call whose carrier leg is answered before the other phone (agent-first or incoming): it connects on the bridge. */
+const isBridged = (meta: Record<string, unknown> | null): meta is Record<string, unknown> => meta?.bridge === 'AGENT_FIRST' || meta?.bridge === 'INBOUND';
+
+/**
+ * An agent-first call's agent leg ending says nothing about the lead: it is
+ * `completed` whenever the agent picked up. Until the lead answered (the
+ * clock started) the call never connected, so its outcome is the bridge's.
+ */
+export function bridgedOutcome(meta: Record<string, unknown> | null, callStatus: string): string {
+  if (!isBridged(meta) || meta.answered_at || callStatus.toLowerCase() !== 'completed') return callStatus;
+  const dial = typeof meta.dial_status === 'string' ? meta.dial_status : '';
+  return dial === 'busy' || dial === 'failed' ? dial : 'no-answer';
+}
+
+/** Talk time of an agent-first call: the dialled leg's billed seconds, never the agent's ringing wait. */
+export function bridgedDuration(meta: Record<string, unknown> | null, duration: number | undefined): number | undefined {
+  if (!isBridged(meta)) return duration;
+  const talk = Number(meta.talk_seconds);
+  return Number.isFinite(talk) && talk > 0 ? talk : 0;
+}
+
+/** One call's cost across both legs: an agent-first call is billed for the agent's leg and the dialled one. */
+export function mergeCdrs(a: VobizCdr, b: VobizCdr | null): VobizCdr {
+  if (!b) return a;
+  const add = (x: number | null, y: number | null) => (x == null && y == null ? null : (x ?? 0) + (y ?? 0));
+  return {
+    ...a,
+    totalCost: add(a.totalCost, b.totalCost),
+    streamingCost: add(a.streamingCost, b.streamingCost),
+    billsec: b.billsec,
+    hangupCause: b.hangupCause || a.hangupCause,
+    answeredAt: b.answeredAt,
+  };
+}
+
 /** Vobiz writes a call's CDR only after it ends, sometimes a while after: read it on this schedule. */
 export const COST_RETRY_DELAYS_MS = [5_000, 30_000, 120_000, 600_000];
 
@@ -54,7 +89,13 @@ export async function syncVobizCost(logId: string, attempt = 0): Promise<boolean
   const [log, auth] = await Promise.all([communicationLogService.get(logId), vobizAuth()]);
   if (!log?.external_id || !auth) return false;
   const meta = await communicationLogService.getMetadata(logId);
-  const cdr = await vobizCdr(auth, log.external_id).catch(() => null);
+  const bLeg = typeof meta?.b_leg_uuid === 'string' ? meta.b_leg_uuid : '';
+  const [aCdr, bCdr] = await Promise.all([
+    vobizCdr(auth, log.external_id).catch(() => null),
+    bLeg ? vobizCdr(auth, bLeg).catch(() => null) : Promise.resolve(null),
+  ]);
+  // A bridged leg's record can lag its parent's: wait for both before settling the cost.
+  const cdr = aCdr && (!bLeg || bCdr) ? mergeCdrs(aCdr, bCdr) : null;
   if (cdr) {
     await communicationLogService.update(logId, { metadata: costMetadata(cdr) });
     callEventService.record({
@@ -93,8 +134,8 @@ export async function applyVobizStatus(logId: string, form: Form, fallbackStatus
   const callUuid = field(form, 'CallUUID');
   // The uuid Vobiz answered the dial with can differ from the call's own: the callback's wins.
   if (callUuid && callUuid !== log.external_id) await communicationLogService.update(logId, { external_id: callUuid });
-  const callStatus = field(form, 'CallStatus') || fallbackStatus;
-  const duration = Number(field(form, 'Duration') || 0) || undefined;
+  const callStatus = bridgedOutcome(meta, field(form, 'CallStatus') || fallbackStatus);
+  const duration = bridgedDuration(meta, Number(field(form, 'Duration') || 0) || undefined);
   const hangupCause = field(form, 'HangupCause') || field(form, 'HangupCauseName');
   const applied = await applyCallStatus({
     log_id: logId,
@@ -178,8 +219,8 @@ export async function reconcileVobiz(logId: string) {
   const applied = await applyCallStatus({
     log_id: logId,
     user_id: log.created_by ?? '',
-    twilio_status: cdr.billsec > 0 || cdr.answeredAt ? 'completed' : 'no-answer',
-    duration_seconds: cdr.billsec,
+    twilio_status: bridgedOutcome(meta, cdr.billsec > 0 || cdr.answeredAt ? 'completed' : 'no-answer'),
+    duration_seconds: bridgedDuration(meta, cdr.billsec),
     mode: modeOf(meta),
   });
   await communicationLogService.update(logId, { metadata: costMetadata(cdr) });

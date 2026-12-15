@@ -369,6 +369,8 @@ describe('portal call refusals carry a code the portal can act on', () => {
       expect.objectContaining({
         metadata: expect.objectContaining({
           bridge: 'CONFERENCE',
+          answer_on_bridge: true,
+          call_phase: 'LEAD_RINGING',
           from_number: '+15550001111',
           agent_number: '+15550002222',
         }),
@@ -385,7 +387,7 @@ describe('applyStatus', () => {
 
     expect(logs.update).toHaveBeenCalledWith(
       'log-1',
-      expect.objectContaining({ status: 'IN_PROGRESS', metadata: { answered_at: expect.any(String) } })
+      expect.objectContaining({ status: 'IN_PROGRESS', metadata: { answered_at: expect.any(String), call_phase: 'CONNECTED' } })
     );
   });
 

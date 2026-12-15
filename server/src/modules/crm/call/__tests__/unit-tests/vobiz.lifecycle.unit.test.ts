@@ -24,7 +24,17 @@ import { callEventService } from '../../events/callEvent.service';
 import { hangupVobizCall, vobizCdr, vobizLiveStatus } from '../../vobiz/vobiz.api';
 import { vobizAuth } from '../../vobiz/vobiz.config';
 import { storeVobizRecording } from '../../vobiz/vobiz.recording';
-import { COST_RETRY_DELAYS_MS, applyVobizStatus, endVobizCall, reconcileVobiz, storeRecordingFor, syncVobizCost } from '../../vobiz/vobiz.lifecycle';
+import {
+  COST_RETRY_DELAYS_MS,
+  applyVobizStatus,
+  bridgedDuration,
+  bridgedOutcome,
+  endVobizCall,
+  mergeCdrs,
+  reconcileVobiz,
+  storeRecordingFor,
+  syncVobizCost,
+} from '../../vobiz/vobiz.lifecycle';
 
 const LOG = '65f0000000000000000000aa';
 const auth = { authId: 'MA_1', authToken: 't', apiBase: 'https://api.vobiz.ai' };
@@ -195,5 +205,84 @@ describe('endVobizCall', () => {
     mocks.hangup.mockResolvedValue({ ok: false, message: 'Vobiz could not end the call (HTTP 500)' });
     expect(await endVobizCall(LOG)).toBe(false);
     expect(mocks.event).toHaveBeenCalledWith(expect.objectContaining({ level: 'WARN' }));
+  });
+});
+
+describe('bridged calls (agent-first and incoming)', () => {
+  const agentFirst = { bridge: 'AGENT_FIRST', a_leg: 'AGENT' };
+
+  it('reports a bridge that never connected by the dial result, not the agent leg', () => {
+    expect(bridgedOutcome({ ...agentFirst, dial_status: 'busy' }, 'completed')).toBe('busy');
+    expect(bridgedOutcome({ bridge: 'INBOUND', dial_status: 'failed' }, 'completed')).toBe('failed');
+    expect(bridgedOutcome({ ...agentFirst, dial_status: 'timeout' }, 'completed')).toBe('no-answer');
+    expect(bridgedOutcome(agentFirst, 'completed')).toBe('no-answer');
+  });
+
+  it('keeps the carrier’s word once connected, for other statuses and for unbridged calls', () => {
+    expect(bridgedOutcome({ ...agentFirst, answered_at: '2026-12-15T10:00:00Z' }, 'completed')).toBe('completed');
+    expect(bridgedOutcome(agentFirst, 'ringing')).toBe('ringing');
+    expect(bridgedOutcome({ bridge: 'DIAL' }, 'completed')).toBe('completed');
+    expect(bridgedOutcome(null, 'completed')).toBe('completed');
+  });
+
+  it('counts only the dialled leg’s talk time', () => {
+    expect(bridgedDuration({ ...agentFirst, talk_seconds: 42 }, 90)).toBe(42);
+    expect(bridgedDuration(agentFirst, 90)).toBe(0);
+    expect(bridgedDuration({ bridge: 'INBOUND', talk_seconds: 'x' }, 90)).toBe(0);
+    expect(bridgedDuration({ bridge: 'DIAL' }, 90)).toBe(90);
+  });
+
+  it('adds both legs’ costs and takes the talk facts from the dialled leg', () => {
+    const b = { ...cdr, uuid: 'uuid-b', billsec: 40, totalCost: 0.6, streamingCost: null, hangupCause: '', answeredAt: '2026-12-02 10:00:20' };
+    const merged = mergeCdrs(cdr as never, b as never);
+    expect(merged.totalCost).toBeCloseTo(1.55, 6);
+    expect(merged).toMatchObject({ streamingCost: 0.35, billsec: 40, hangupCause: 'Normal Hangup', answeredAt: '2026-12-02 10:00:20' });
+    expect(mergeCdrs({ ...cdr, totalCost: null, streamingCost: null } as never, { ...b, totalCost: null } as never)).toMatchObject({ totalCost: null, streamingCost: null });
+    expect(mergeCdrs(cdr as never, { ...b, hangupCause: 'NO_ANSWER' } as never).hangupCause).toBe('NO_ANSWER');
+    expect(mergeCdrs(cdr as never, null)).toBe(cdr);
+    // The parent leg not yet priced: the dialled leg's cost alone.
+    expect(mergeCdrs({ ...cdr, totalCost: null } as never, b as never).totalCost).toBe(0.6);
+  });
+
+  it('settles an agent-first call’s cost only once both legs’ records exist', async () => {
+    mocks.meta.mockResolvedValue({ ...agentFirst, b_leg_uuid: 'uuid-b' });
+    mocks.cdr.mockImplementation(async (_auth: unknown, id: string) => (id === 'uuid-b' ? { ...cdr, uuid: 'uuid-b', totalCost: 0.5 } : cdr));
+    expect(await syncVobizCost(LOG)).toBe(true);
+    expect(mocks.update).toHaveBeenCalledWith(LOG, { metadata: { cost: expect.objectContaining({ amount: 1.45 }) } });
+  });
+
+  it('waits when the dialled leg’s record is not written yet (or cannot be read)', async () => {
+    jest.useFakeTimers();
+    mocks.meta.mockResolvedValue({ ...agentFirst, b_leg_uuid: 'uuid-b' });
+    mocks.cdr.mockImplementation(async (_auth: unknown, id: string) => {
+      if (id === 'uuid-b') throw new Error('timeout');
+      return cdr;
+    });
+    expect(await syncVobizCost(LOG)).toBe(false);
+    expect(mocks.update).not.toHaveBeenCalled();
+    jest.useRealTimers();
+  });
+
+  it('treats a call record that cannot be read like one not written yet', async () => {
+    jest.useFakeTimers();
+    mocks.meta.mockResolvedValue({ mode: 'PORTAL' });
+    mocks.cdr.mockRejectedValue(new Error('timeout'));
+    expect(await syncVobizCost(LOG)).toBe(false);
+    expect(mocks.update).not.toHaveBeenCalled();
+    jest.useRealTimers();
+  });
+
+  it('closes a never-connected agent-first call as unanswered with no talk time', async () => {
+    mocks.meta.mockResolvedValue({ ...agentFirst, dial_status: 'no-answer' });
+    await applyVobizStatus(LOG, { CallStatus: 'completed', Duration: '25' }, 'completed');
+    expect(mocks.apply).toHaveBeenCalledWith(expect.objectContaining({ twilio_status: 'no-answer', duration_seconds: 0 }));
+  });
+
+  it('reconciles an agent-first call from its records by whether the lead ever answered', async () => {
+    mocks.live.mockResolvedValue(null);
+    mocks.cdr.mockResolvedValue(cdr);
+    mocks.meta.mockResolvedValue({ ...agentFirst, answered_at: '2026-12-15T10:00:00Z', talk_seconds: 50 });
+    await reconcileVobiz(LOG);
+    expect(mocks.apply).toHaveBeenCalledWith(expect.objectContaining({ twilio_status: 'completed', duration_seconds: 50 }));
   });
 });

@@ -41,6 +41,8 @@ export async function addAgentToConference(input: { creds: TwilioCreds; logId: s
     StatusCallback: `${creds.baseUrl}/twilio/call-status?${qs}`,
     StatusCallbackMethod: 'POST',
   });
+  // `answered` starts the call clock (both people on the line); `completed` catches a missed agent.
+  body.append('StatusCallbackEvent', 'answered');
   body.append('StatusCallbackEvent', 'completed');
   const res = await twilioApi(creds, `/Conferences/${encodeURIComponent(conferenceName(logId))}/Participants.json`, body);
   if (!res.ok) {

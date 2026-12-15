@@ -44,14 +44,10 @@ async function vobizSetup(status: ProviderStatus): Promise<ProviderSetup> {
   };
 }
 
-/** The agent leg a Vobiz portal call rings: its entry's number first, then the shared fallback. */
+/** The agent leg a Vobiz portal call rings: the caller's own phone, then the VOBIZ entry's shared number. */
 async function vobizAgent(userId: string): Promise<AgentNumber | null> {
   const configured = (await vobizCallSettings()).agentNumber;
-  if (configured) {
-    const number = toE164(configured, await defaultDialCode());
-    if (isValidPhone(number)) return { number, source: 'CONFIG' };
-  }
-  return resolveAgentNumber(userId);
+  return resolveAgentNumber(userId, configured ? [toE164(configured, await defaultDialCode())] : []);
 }
 
 export async function crmCallSetup(userId: string, canConfigure: boolean) {

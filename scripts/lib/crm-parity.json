@@ -39,7 +39,6 @@
     "requestPortalSecurityException": "Security Verification. The portal shows it through the shared shell's gate.",
     "resetDashboardLayout": "The saved dashboard arrangement. The portal reads and saves it through the shared @duncit/dashboard package.",
     "saveDashboardLayout": "The saved dashboard arrangement. The portal reads and saves it through the shared @duncit/dashboard package.",
-    "searchCrmLeads": "The phone's one search across every lead kind, also used by the dialer.",
     "setMyLocale": "The account language. The portal saves it through the shared shell (packages/shell/src/i18n).",
     "submitAppFeedback": "Report an issue from the app's error screen. The portal reports through the shared error boundary.",
     "submitPortalSecurityVerification": "Security Verification. The portal shows it through the shared shell's gate.",

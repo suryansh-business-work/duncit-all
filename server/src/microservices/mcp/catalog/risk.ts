@@ -474,6 +474,11 @@ const CONFIRM_FIELDS = new Set([
   'emailCrmLeadContact',
   'startCrmAiCall',
   'startCrmPortalCall',
+  // Vobiz applications and numbers: a push rewrites where the carrier sends every call, an
+  // attach or detach changes which application answers a real phone number.
+  'pushTelephonyApp',
+  'attachTelephonyNumber',
+  'detachTelephonyNumber',
   'createNotification',
   'retryWaCampaign',
   'updateCoinSettings',

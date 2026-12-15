@@ -5,7 +5,7 @@ import ReplayIcon from '@mui/icons-material/Replay';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import { fireAndForget, logs } from '@duncit/logs';
-import { crmProviderSetup } from '@duncit/utils';
+import { crmCallMotion, crmProviderSetup } from '@duncit/utils';
 import { CRM_CALL_SETUP, type CallSetup } from '../../api/call.gql';
 import { useCallSocketConnected } from '../../hooks/useCallSocket';
 import { callStatusView } from '../call/callStatusView';
@@ -26,9 +26,14 @@ export default function LiveCallPanel({ session }: Readonly<{ session: CallSessi
   const { data } = useQuery<{ crmCallSetup: CallSetup }>(CRM_CALL_SETUP, { fetchPolicy: 'cache-first' });
   const setup = data?.crmCallSetup;
   const connectedLive = useCallSocketConnected();
-  const connected = session.status === 'IN_PROGRESS';
+  const motion = crmCallMotion(session.status, session.phase);
+  const connected = motion === 'talking';
   const seconds = useCallClock(session.answeredAt, session.live);
-  const view = callStatusView(session.status, session.onHold);
+  const view = callStatusView(session.status, session.onHold, session.phase, session.direction);
+  const ourNumber = crmProviderSetup(setup, session.provider)?.from_number ?? setup?.from_number ?? '';
+  const contactNumber = session.lead?.to;
+  // A call coming in runs from the contact to our line.
+  const incoming = session.direction === 'INBOUND';
   const holdSupported = useHoldSupported(session.provider);
 
   const control = (action: Parameters<CallSession['control']>[0]) =>
@@ -43,12 +48,18 @@ export default function LiveCallPanel({ session }: Readonly<{ session: CallSessi
         </Alert>
       )}
       <CallStage
-        fromNumber={crmProviderSetup(setup, session.provider)?.from_number ?? setup?.from_number ?? ''}
-        toNumber={session.lead?.to ?? ''}
+        fromNumber={incoming ? contactNumber : ourNumber}
+        toNumber={incoming ? ourNumber : contactNumber}
         statusLabel={t(view.labelKey)}
         tone={view.tone}
         active={session.live}
+        motion={motion}
       />
+      {incoming && motion === 'ringing' && (
+        <Alert severity="info" data-testid="call-incoming-note">
+          {t('crm.call.incomingNote')}
+        </Alert>
+      )}
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'center' }}>
         <Chip icon={<TimerIcon />} label={`${t('crm.call.duration')} ${formatDuration(seconds)}`} data-testid="call-duration" />
       </Stack>

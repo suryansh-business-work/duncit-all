@@ -152,6 +152,7 @@ export const envEntryResolvers = {
           label: f.label,
           tab: f.tab ?? null,
           secret: !!f.secret,
+          writeOnly: !!f.writeOnly,
           number: !!f.number,
           bool: !!f.bool,
           phone: !!f.phone,

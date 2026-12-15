@@ -1,5 +1,5 @@
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
-import { emitCallStatus } from './call.socket';
+import { emitCallStatus, type CrmCallStatusPayload } from './call.socket';
 import { isTerminalStatus, mapTwilioStatus } from './call.twiml';
 
 export interface ApplyStatusInput {
@@ -17,9 +17,43 @@ export interface ApplyStatusInput {
 }
 
 /**
+ * Where a call is on its way to a conversation, for the calling screen's
+ * words and animation: whose phone is ringing, or that both are talking.
+ */
+export const CALL_PHASES = ['AGENT_RINGING', 'LEAD_RINGING', 'CONNECTED'] as const;
+export type CallPhase = (typeof CALL_PHASES)[number];
+
+type Log = Awaited<ReturnType<typeof communicationLogService.update>>;
+
+/** The socket payload for a log as it now stands. */
+function statusPayload(logId: string, log: Log, extra: Partial<CrmCallStatusPayload> & { status: string }): CrmCallStatusPayload {
+  return {
+    log_id: logId,
+    external_id: log?.external_id ?? null,
+    entity_type: log?.entity_type ?? null,
+    entity_id: log?.entity_id ?? null,
+    direction: log?.direction ?? 'OUTBOUND',
+    duration_seconds: log?.duration_seconds ?? 0,
+    contact_value: log?.contact_value ?? null,
+    contact_name: log?.contact_name ?? null,
+    recording_url: log?.recording_url ?? null,
+    error_message: log?.error_message ?? null,
+    answered_at: log?.answered_at ?? null,
+    call_phase: log?.call_phase ?? null,
+    ...extra,
+  };
+}
+
+/**
  * Apply a carrier status callback to the log and push it to the agent live.
  * Shared by Twilio and Vobiz, so the CRM sees one set of statuses whichever
  * carrier placed the call.
+ *
+ * The call clock (`answered_at`) starts when the conversation can start. On a
+ * call the lead answers straight into (an AI call, a lead-first bridge) that
+ * is their pick-up; on a bridged call (`answer_on_bridge`) the carrier's
+ * answer is only one of the two legs, so the clock waits for
+ * {@link markCallConnected}.
  */
 export async function applyCallStatus(input: ApplyStatusInput) {
   const status = mapTwilioStatus(input.twilio_status);
@@ -27,26 +61,39 @@ export async function applyCallStatus(input: ApplyStatusInput) {
   if (input.duration_seconds != null) patch.duration_seconds = input.duration_seconds;
   if (input.recording_url) patch.recording_url = input.recording_url;
   if (input.error_message) patch.error_message = input.error_message;
-  // The first time the lead picks up starts the call clock the portal shows,
-  // including after a reload; later polls of the same status leave it alone.
   if (status === 'IN_PROGRESS') {
     const meta = await communicationLogService.getMetadata(input.log_id);
-    if (meta && !meta.answered_at) patch.metadata = { answered_at: new Date().toISOString() };
+    // Later polls of the same status leave the first pick-up alone.
+    if (meta && !meta.answered_at && meta.answer_on_bridge !== true) {
+      patch.metadata = { answered_at: new Date().toISOString(), call_phase: 'CONNECTED' };
+    }
   }
   const updated = await communicationLogService.update(input.log_id, patch);
-  emitCallStatus(input.user_id, {
-    log_id: input.log_id,
-    external_id: updated?.external_id ?? null,
-    entity_type: updated?.entity_type ?? null,
-    entity_id: updated?.entity_id ?? null,
-    status,
-    direction: updated?.direction ?? 'OUTBOUND',
-    duration_seconds: updated?.duration_seconds ?? 0,
-    contact_value: updated?.contact_value ?? null,
-    recording_url: updated?.recording_url ?? null,
-    error_message: updated?.error_message ?? null,
-    answered_at: updated?.answered_at ?? null,
-    mode: input.mode,
-  });
+  emitCallStatus(input.user_id, statusPayload(input.log_id, updated, { status, mode: input.mode }));
   return { status, terminal: isTerminalStatus(status), log: updated };
+}
+
+/**
+ * Both people are on the line: the agent's phone joined the lead (or the
+ * lead's joined the agent). Starts the call clock once and tells the agent's
+ * screen. A repeat (a retried callback) changes nothing.
+ */
+export async function markCallConnected(logId: string, mode?: 'PORTAL' | 'AI') {
+  const meta = await communicationLogService.getMetadata(logId);
+  if (!meta || meta.answered_at) return null;
+  const updated = await communicationLogService.update(logId, {
+    status: 'IN_PROGRESS',
+    metadata: { answered_at: new Date().toISOString(), call_phase: 'CONNECTED' },
+  });
+  emitCallStatus(updated?.created_by ?? '', statusPayload(logId, updated, { status: 'IN_PROGRESS', mode }));
+  return updated;
+}
+
+/** Say whose phone is ringing now, unless the call is already connected or over. The status is left as it is. */
+export async function setCallPhase(logId: string, phase: Exclude<CallPhase, 'CONNECTED'>, mode?: 'PORTAL' | 'AI') {
+  const log = await communicationLogService.get(logId);
+  if (!log || log.answered_at || isTerminalStatus(log.status)) return null;
+  const updated = await communicationLogService.update(logId, { metadata: { call_phase: phase } });
+  emitCallStatus(updated?.created_by ?? '', statusPayload(logId, updated, { status: updated?.status ?? log.status, mode }));
+  return updated;
 }

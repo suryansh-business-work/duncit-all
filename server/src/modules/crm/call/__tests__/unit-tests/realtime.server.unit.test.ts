@@ -37,6 +37,7 @@ jest.mock('../../vobiz/vobiz.config', () => ({ ...jest.requireActual('../../vobi
 jest.mock('@modules/crm/communicationLog/communicationLog.service', () => ({
   communicationLogService: {
     get: jest.fn(),
+    getMetadata: jest.fn(async () => ({})),
     appendTranscriptSegment: jest.fn(async () => true),
     finalizeLiveTranscript: jest.fn(async () => ({})),
   },
@@ -179,6 +180,31 @@ describe('ListenSession', () => {
     await flushAsync();
     expect(communicationLogService.appendTranscriptSegment).toHaveBeenCalledWith(LOG, expect.objectContaining({ speaker: 'LEAD', text: 'Haan bataiye' }));
     expect(communicationLogService.appendTranscriptSegment).toHaveBeenCalledWith(LOG, expect.objectContaining({ speaker: 'AGENT', text: 'Namaste, Duncit se' }));
+  });
+
+  it('swaps the sides on an agent-first call, whose streamed line is the agent’s', async () => {
+    (communicationLogService.getMetadata as jest.Mock).mockResolvedValueOnce({ a_leg: 'AGENT' });
+    new ListenSession({} as WebSocket, LOG);
+    h.carrier?.handlers.onStart({ streamId: 's', callId: 'c' } as never);
+    await flushAsync();
+    await flushAsync();
+    h.carrier?.handlers.onAudio(Buffer.from([1]) as never, 'inbound' as never);
+    h.carrier?.handlers.onAudio(Buffer.from([2]) as never, 'outbound' as never);
+    // stt[0] is the lead's socket, stt[1] the agent's: inbound (the agent) goes to the agent's.
+    expect(h.stt[1].sendAudio).toHaveBeenCalledWith(Buffer.from([1]));
+    expect(h.stt[0].sendAudio).toHaveBeenCalledWith(Buffer.from([2]));
+  });
+
+  it('keeps the usual sides when the call’s metadata is gone, and ignores audio before it starts', async () => {
+    (communicationLogService.getMetadata as jest.Mock).mockResolvedValueOnce(null);
+    new ListenSession({} as WebSocket, LOG);
+    h.carrier?.handlers.onAudio(Buffer.from([9]) as never, 'inbound' as never);
+    h.carrier?.handlers.onStart({ streamId: 's', callId: 'c' } as never);
+    await flushAsync();
+    await flushAsync();
+    h.carrier?.handlers.onAudio(Buffer.from([1]) as never, 'inbound' as never);
+    expect(h.stt[0].sendAudio).toHaveBeenCalledWith(Buffer.from([1]));
+    expect(h.stt[0].sendAudio).not.toHaveBeenCalledWith(Buffer.from([9]));
   });
 
   it('finalizes the transcript and summarises once the call ends', async () => {

@@ -19,11 +19,14 @@ export interface CallStatusPayload {
   direction?: string;
   duration_seconds?: number;
   contact_value?: string | null;
+  contact_name?: string | null;
   recording_url?: string | null;
   error_message?: string | null;
   mode?: 'PORTAL' | 'AI';
-  /** ISO time the lead picked up — the call clock starts here. */
+  /** ISO time both people were on the line — the call clock starts here. */
   answered_at?: string | null;
+  /** AGENT_RINGING, LEAD_RINGING or CONNECTED while the call is put through. */
+  call_phase?: string | null;
   muted?: boolean;
   on_hold?: boolean;
   /** Set when the AI summary of a finished call changed state. */

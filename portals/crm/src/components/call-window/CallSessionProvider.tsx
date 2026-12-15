@@ -34,6 +34,12 @@ export default function CallSessionProvider({ children }: Readonly<{ children: R
     fetchPolicy: 'network-only',
   });
   const active = data?.myActiveCrmCall ?? null;
+  // A call coming in opens the window by itself, on whichever page the agent is.
+  const incomingId = live && session.direction === 'INBOUND' ? session.logId : null;
+
+  useEffect(() => {
+    if (incomingId) setOpen(true);
+  }, [incomingId]);
 
   useEffect(() => {
     if (!active) return;

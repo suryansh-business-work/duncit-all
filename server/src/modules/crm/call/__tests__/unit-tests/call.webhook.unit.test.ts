@@ -20,6 +20,7 @@ jest.mock('./../../webhookBase', () => ({ getWebhookBaseUrl: jest.fn() }));
 jest.mock('./../../call.conference', () => ({ addAgentToConference: jest.fn(), endCustomerLeg: jest.fn() }));
 jest.mock('./../../call.transcription', () => ({ handleTranscriptionEvent: jest.fn() }));
 jest.mock('./../../call.summary', () => ({ summarizeCallInBackground: jest.fn() }));
+jest.mock('./../../call.status', () => ({ markCallConnected: jest.fn(async () => null), setCallPhase: jest.fn(async () => null) }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
@@ -31,6 +32,7 @@ import { addAgentToConference, endCustomerLeg } from '../../call.conference';
 import { handleTranscriptionEvent } from '../../call.transcription';
 import { summarizeCallInBackground } from '../../call.summary';
 import { buildCallWebhookRouter } from '../../call.webhook';
+import { markCallConnected, setCallPhase } from '../../call.status';
 
 const TOKEN = 'twilio-test-auth-token';
 const BASE = 'https://server.example.test';
@@ -293,6 +295,21 @@ describe('correctly signed callbacks are processed', () => {
     expect(res.status).toBe(200);
     expect(mockEndLead).toHaveBeenCalledWith(expect.objectContaining({ accountSid: 'AC1' }), 'log1', expect.stringContaining('no-answer'));
     expect(mockApply).not.toHaveBeenCalled();
+  });
+
+  it('an agent leg that answered starts the call clock: both people are on the line', async () => {
+    const form = { CallStatus: 'in-progress', CallSid: 'CA2' };
+    await request(app).post(AGENT_LEG_PATH).set('X-Twilio-Signature', sign(AGENT_LEG_PATH, form)).type('form').send(form).expect(200);
+    expect(markCallConnected).toHaveBeenCalledWith('log1', 'PORTAL');
+    expect(mockEndLead).not.toHaveBeenCalled();
+  });
+
+  it('the lead picking up shows the agent their own phone is ringing now, even if that update fails', async () => {
+    (setCallPhase as jest.Mock).mockRejectedValueOnce(new Error('db down'));
+    await request(app).post(PORTAL_PATH).set('X-Twilio-Signature', sign(PORTAL_PATH, PORTAL_FORM)).type('form').send(PORTAL_FORM).expect(200);
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(setCallPhase).toHaveBeenCalledWith('log1', 'AGENT_RINGING', 'PORTAL');
+    expect(logs.server.warn).toHaveBeenCalledWith('twilio', 'call-phase', expect.objectContaining({ log_id: 'log1' }));
   });
 
   it('an agent leg that completed normally leaves the call alone', async () => {

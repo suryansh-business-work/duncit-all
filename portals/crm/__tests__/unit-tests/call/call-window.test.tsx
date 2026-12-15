@@ -377,6 +377,8 @@ describe('call window — after a reload', () => {
           from_number: '+14155550100',
           status: 'IN_PROGRESS',
           answered_at: new Date(Date.now() - 65_000).toISOString(),
+          call_phase: null,
+          direction: 'OUTBOUND',
           muted: true,
           on_hold: false,
           // A call logged before carriers were recorded.

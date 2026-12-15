@@ -145,6 +145,22 @@ describe('EnvEntryForm secret helper text', () => {
     expect(screen.getByText('Leave blank to keep existing')).toBeInTheDocument();
   });
 
+  it('says a saved write-only secret is never shown, and only asks for one that is not set', () => {
+    const writeOnlyDef = makeEnvCategoryDef({
+      category: 'VOBIZ',
+      label: 'Vobiz',
+      fields: [makeEnvFieldDef({ name: 'auth_token', label: 'Auth Token', secret: true, writeOnly: true, hint: 'From the Vobiz console' })],
+    });
+    const vobiz = makeEnvEntry({ ...entry, category: 'VOBIZ', config: [{ key: 'auth_token', value: '' }] });
+    const { rerender } = render(<EnvEntryForm open def={writeOnlyDef} initial={vobiz} onSubmit={vi.fn()} onClose={vi.fn()} />);
+    expect(screen.getByText('Saved. It is never shown again; type a new one only to replace it.')).toBeInTheDocument();
+
+    rerender(<EnvEntryForm open def={writeOnlyDef} initial={{ ...vobiz, secrets: [] }} onSubmit={vi.fn()} onClose={vi.fn()} />);
+    expect(screen.getByText('From the Vobiz console')).toBeInTheDocument();
+    rerender(<EnvEntryForm open def={writeOnlyDef} initial={null} onSubmit={vi.fn()} onClose={vi.fn()} />);
+    expect(screen.queryByText(/never shown again/)).not.toBeInTheDocument();
+  });
+
   it('marks the secret required when not yet set (edit) and on create', () => {
     const { rerender } = render(
       <EnvEntryForm open def={twilioDef} initial={makeEnvEntry({ ...entry, secrets: [{ key: 'has_auth_token', present: false }] })} onSubmit={vi.fn()} onClose={vi.fn()} />,

@@ -11771,13 +11771,17 @@ export type CommunicationLog = {
   ai_engine?: Maybe<Scalars['String']['output']>;
   /** The AI model the call's agent spoke with; empty = the default model. */
   ai_model?: Maybe<Scalars['String']['output']>;
-  /** ISO-8601 time the lead picked up. */
+  /** ISO-8601 time both people were on the line: the call clock starts here. */
   answered_at?: Maybe<Scalars['String']['output']>;
   /** Billable talk seconds the carrier counted. */
   billed_seconds?: Maybe<Scalars['Int']['output']>;
   body?: Maybe<Scalars['String']['output']>;
+  /** AGENT_RINGING, LEAD_RINGING or CONNECTED while a call is being placed; null on older calls. */
+  call_phase?: Maybe<Scalars['String']['output']>;
   /** TWILIO or VOBIZ: the carrier that placed a portal or AI call; null for emails and calls made on a phone's own SIM. */
   call_provider?: Maybe<Scalars['String']['output']>;
+  /** What the Vobiz number an incoming call came in on is for: crm_calls, inbound_support or ai_calls; null on outgoing calls. */
+  call_purpose?: Maybe<Scalars['String']['output']>;
   contact_name?: Maybe<Scalars['String']['output']>;
   contact_value: Scalars['String']['output'];
   /** What the carrier billed for the call, once its call record was read. */
@@ -14306,6 +14310,185 @@ export type CrmCallStats = {
   to: Scalars['String']['output'];
 };
 
+/**
+ * A Dynamic Content workflow for AI Calls. Beside the Static Content prompt,
+ * every active workflow is offered to the AI on each call; it enters the one
+ * whose entry conditions match the conversation and walks its branches.
+ */
+export type CrmCallWorkflow = {
+  __typename?: 'CrmCallWorkflow';
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by?: Maybe<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  /** When the AI should pick this workflow, in plain words. */
+  entry_conditions: Scalars['String']['output'];
+  graph: CrmCallWorkflowGraph;
+  id: Scalars['ID']['output'];
+  is_active: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  updated_by?: Maybe<Scalars['String']['output']>;
+};
+
+/** The CRM actions an action node may run, each through the CRM's own service and checks. */
+export type CrmCallWorkflowAction =
+  /** Adds a manual log to the lead with what the AI heard, or data.note. */
+  | 'add_note'
+  /** Adds a reminder for the call owner to call back, at the time the person gave or data.callback_in_hours from now. */
+  | 'schedule_callback'
+  /** Moves the lead forward to data.stage (a lead never moves back). */
+  | 'set_lead_stage';
+
+/** The live data a data node may read. Contact numbers, emails, GST, bank and ID numbers are never read. */
+export type CrmCallWorkflowDataSource =
+  /** The name of the CRM user the AI calls for. */
+  | 'agent_profile'
+  /** The lead's name, type, city, stage, priority, tags and type-specific profile fields. */
+  | 'lead_profile'
+  /** The lead's current stage and the stages it may still move to. */
+  | 'lead_stage'
+  /** The lead's notes field and its latest manual logs. */
+  | 'notes'
+  /** The lead's last five calls with their AI summaries, outcomes and follow-ups. */
+  | 'previous_calls';
+
+export type CrmCallWorkflowEdge = {
+  __typename?: 'CrmCallWorkflowEdge';
+  data: CrmCallWorkflowEdgeData;
+  id: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  target: Scalars['String']['output'];
+};
+
+export type CrmCallWorkflowEdgeData = {
+  __typename?: 'CrmCallWorkflowEdgeData';
+  /** When to take this arrow, in plain words. Required when its node has more than one arrow out. */
+  condition?: Maybe<Scalars['String']['output']>;
+};
+
+export type CrmCallWorkflowEdgeDataInput = {
+  condition?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CrmCallWorkflowEdgeInput = {
+  data?: InputMaybe<CrmCallWorkflowEdgeDataInput>;
+  id: Scalars['String']['input'];
+  /** The id of the node the arrow leaves. */
+  source: Scalars['String']['input'];
+  /** The id of the node the arrow points at. */
+  target: Scalars['String']['input'];
+};
+
+export type CrmCallWorkflowFilter = {
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Matches the name, description or entry conditions. */
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A call workflow's drawing, in React Flow's JSON shape. */
+export type CrmCallWorkflowGraph = {
+  __typename?: 'CrmCallWorkflowGraph';
+  edges: Array<CrmCallWorkflowEdge>;
+  nodes: Array<CrmCallWorkflowNode>;
+};
+
+/** Up to 60 nodes and 150 arrows; one start node, and every node reachable from it. */
+export type CrmCallWorkflowGraphInput = {
+  edges: Array<CrmCallWorkflowEdgeInput>;
+  nodes: Array<CrmCallWorkflowNodeInput>;
+};
+
+export type CrmCallWorkflowNode = {
+  __typename?: 'CrmCallWorkflowNode';
+  data: CrmCallWorkflowNodeData;
+  id: Scalars['String']['output'];
+  position: CrmCallWorkflowPosition;
+  type: CrmCallWorkflowNodeType;
+};
+
+/** A node's settings. Which fields matter depends on the node type. */
+export type CrmCallWorkflowNodeData = {
+  __typename?: 'CrmCallWorkflowNodeData';
+  action?: Maybe<CrmCallWorkflowAction>;
+  callback_in_hours?: Maybe<Scalars['Int']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
+  source?: Maybe<CrmCallWorkflowDataSource>;
+  stage?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+};
+
+export type CrmCallWorkflowNodeDataInput = {
+  /** Required on an action node. */
+  action?: InputMaybe<CrmCallWorkflowAction>;
+  /** A schedule_callback action's delay when the person gives no time (1 to 2160 hours; default 24). */
+  callback_in_hours?: InputMaybe<Scalars['Int']['input']>;
+  /** A short name shown on the node; also the reminder title or note heading of an action. */
+  label?: InputMaybe<Scalars['String']['input']>;
+  /** A schedule_callback or add_note action's default note. */
+  note?: InputMaybe<Scalars['String']['input']>;
+  /** Required on a data node. */
+  source?: InputMaybe<CrmCallWorkflowDataSource>;
+  /** Required on a set_lead_stage action: one of the lead type's stages. */
+  stage?: InputMaybe<Scalars['String']['input']>;
+  /** The say line, the ask question, the condition to check or the end's closing line (max 1000 characters). */
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CrmCallWorkflowNodeInput = {
+  data?: InputMaybe<CrmCallWorkflowNodeDataInput>;
+  /** Unique in the workflow, 1 to 64 characters. */
+  id: Scalars['String']['input'];
+  position: CrmCallWorkflowPositionInput;
+  type: CrmCallWorkflowNodeType;
+};
+
+/** The kind of a call workflow node, as React Flow names its node types. */
+export type CrmCallWorkflowNodeType =
+  /** Runs one allow-listed CRM action, in data.action. */
+  | 'action'
+  /** A question for the AI to ask, in data.text; its arrows branch by the answer, each with data.condition. */
+  | 'ask'
+  /** A check the AI makes, in data.text; its arrows branch by the result, each with data.condition. */
+  | 'condition'
+  /** Reads one live data source, in data.source. */
+  | 'data'
+  /** Ends the workflow; data.text is an optional closing line. */
+  | 'end'
+  /** A line or goal for the AI to say, in data.text. */
+  | 'say'
+  /** Where the workflow begins. Exactly one per workflow, with no arrows into it. */
+  | 'start';
+
+export type CrmCallWorkflowPosition = {
+  __typename?: 'CrmCallWorkflowPosition';
+  x: Scalars['Float']['output'];
+  y: Scalars['Float']['output'];
+};
+
+export type CrmCallWorkflowPositionInput = {
+  x: Scalars['Float']['input'];
+  y: Scalars['Float']['input'];
+};
+
+/** What a workflow would give the AI on a call with one lead. No call is placed. */
+export type CrmCallWorkflowPreview = {
+  __typename?: 'CrmCallWorkflowPreview';
+  data: Array<CrmCallWorkflowPreviewData>;
+  entity_type: CrmEntityType;
+  /** The exact Dynamic Content instructions the AI would read. */
+  instructions: Scalars['String']['output'];
+  lead_id: Scalars['ID']['output'];
+  workflow_id: Scalars['ID']['output'];
+};
+
+/** One live data source as the AI would read it, value as JSON text. */
+export type CrmCallWorkflowPreviewData = {
+  __typename?: 'CrmCallWorkflowPreviewData';
+  source: CrmCallWorkflowDataSource;
+  value: Scalars['String']['output'];
+};
+
 export type CrmChatMessageInput = {
   content: Scalars['String']['input'];
   role: Scalars['String']['input'];
@@ -16133,6 +16316,44 @@ export type CrmMatchedUser = {
   platforms_used: Array<UserPlatform>;
   profile_photo?: Maybe<Scalars['String']['output']>;
   user_id: Scalars['ID']['output'];
+};
+
+/** The signed-in person's own CRM work in a window of days: calls placed, lead stages moved, manual logs written, edited or deleted. */
+export type CrmMyActivity = {
+  __typename?: 'CrmMyActivity';
+  /** DAY up to two months, MONTH past that. */
+  bucket: CrmLeadsDashboardBucket;
+  /** Outbound calls placed: portal, AI and the phone's own SIM. */
+  calls: Scalars['Int']['output'];
+  from: Scalars['String']['output'];
+  generated_at: Scalars['String']['output'];
+  /** Manual logs added, edited and deleted, added together. */
+  manual_logs: Scalars['Int']['output'];
+  manual_logs_added: Scalars['Int']['output'];
+  manual_logs_deleted: Scalars['Int']['output'];
+  manual_logs_edited: Scalars['Int']['output'];
+  /** Different phone numbers called. */
+  people_called: Scalars['Int']['output'];
+  /** Times a lead was moved to another stage. */
+  status_changes: Scalars['Int']['output'];
+  to: Scalars['String']['output'];
+  trend: Array<CrmMyActivityPoint>;
+};
+
+export type CrmMyActivityInput = {
+  /** The first day counted, yyyy-MM-dd in the admin's time zone. */
+  from: Scalars['String']['input'];
+  /** The last day counted, yyyy-MM-dd; at most two years after from. */
+  to: Scalars['String']['input'];
+};
+
+/** What the signed-in person did in one period, named by its first day (yyyy-MM-dd). */
+export type CrmMyActivityPoint = {
+  __typename?: 'CrmMyActivityPoint';
+  calls: Scalars['Int']['output'];
+  manual_logs: Scalars['Int']['output'];
+  period: Scalars['String']['output'];
+  status_changes: Scalars['Int']['output'];
 };
 
 export type CrmOptionGroup = {
@@ -19001,6 +19222,8 @@ export type EnvFieldDef = {
   usedIn: Array<Scalars['String']['output']>;
   /** How the value is checked when it is saved. */
   validation: EnvFieldValidation;
+  /** A secret that is never sent back once saved, not even here: secrets says whether it is set, and a new value replaces it. */
+  writeOnly: Scalars['Boolean']['output'];
 };
 
 /** A field's save-time check. type: text, url, hostname, email, phone, number, bool, json, pem, list or fingerprints. */
@@ -29053,6 +29276,8 @@ export type Mutation = {
    * on: a call id is guessable, and this writes into a conversation.
    */
   attachStaffCallRecording: Scalars['Boolean']['output'];
+  /** Points a Vobiz number at a pushed application. Needs confirm: true: calls to that number are answered by it from then on. */
+  attachTelephonyNumber: Array<TelephonyNumber>;
   /** Signs an open session in with a saved account. The password never leaves the server. */
   authenticateSimulatorSession: SimulatorSession;
   /** Cuts waits, zooms on presses and titles the chapters, from what was recorded. */
@@ -29228,6 +29453,8 @@ export type Mutation = {
   checkSocialDraftQuality: SocialPostQuality;
   /** Have the AI judge up to 10 posts on the calendar's quality parameters and keep the result. One that cannot be checked says why. */
   checkSocialPostsQuality: Array<SocialQualityCheckResult>;
+  /** Reads each pushed application back from Vobiz and marks it in sync, drifted or unreadable. Vobiz is not changed. */
+  checkTelephonyApps: TelephonyApps;
   /** CI: a runner claims its shard of a dispatched run. */
   claimStressRun: StressClaimResult;
   /** Agent picks up an unassigned chat — announced as a SYSTEM bubble. */
@@ -29714,6 +29941,8 @@ export type Mutation = {
   deleteCoupon: Scalars['Boolean']['output'];
   deleteCreatorLead: Scalars['Boolean']['output'];
   deleteCrmCallPrompt: Scalars['Boolean']['output'];
+  /** Deletes a call workflow for good. Calls already running keep the copy they loaded. */
+  deleteCrmCallWorkflow: Scalars['Boolean']['output'];
   deleteCrmDynamicField: Scalars['Boolean']['output'];
   deleteCrmEmailTemplate: Scalars['Boolean']['output'];
   deleteCrmLeadMedia: Scalars['Boolean']['output'];
@@ -29947,6 +30176,8 @@ export type Mutation = {
    * link. Use only words from podBannerTarget and from the user.
    */
   designPodBanner: PodBanner;
+  /** Takes a number off its application (the number stays on the account). Needs confirm: true. */
+  detachTelephonyNumber: Array<TelephonyNumber>;
   disableAiPromptPublicShare: AiPromptShare;
   /** Turn a tester group's public invitation link off: nobody can join by it any more. Tech/Super admin only. */
   disableTestFlightPublicLink: TestFlightPage;
@@ -30237,6 +30468,8 @@ export type Mutation = {
   importSocialFollowers: SocialFollowerRead;
   /** Load logs from an export file, matched on the id each row carries. */
   importTelemetryLogs: TelemetryLogImportResult;
+  /** Reads every application from Vobiz into this list: known ones get a fresh snapshot, new ones become rows. Vobiz is not changed. */
+  importTelephonyApps: TelephonyImportResult;
   /**
    * Bulk-add keys for a surface from a fallback bundle, so a new page's strings
    * appear in the admin automatically instead of being typed by hand. Existing
@@ -30620,6 +30853,8 @@ export type Mutation = {
    * refuses a version code lower than the track has, and the row says so. Tech/Super admin only.
    */
   pushAppBuildToPlayStore: AppBuild;
+  /** Creates or updates the application on Vobiz. Needs confirm: true; on production it changes the live carrier. */
+  pushTelephonyApp: TelephonyApp;
   /** Queue one message for several followers. It goes only to those whose bulk_reason is READY, one by one. */
   queueSocialFollowerMessages: SocialFollowerBulk;
   raiseBouncerSos: BouncerSosAlert;
@@ -31392,6 +31627,8 @@ export type Mutation = {
   saveCmsPageDraft: CmsPage;
   /** Marketing managers: add a business, or change one by id. */
   saveCompetitorBusiness: CompetitorBusiness;
+  /** Creates or replaces a call workflow. The whole drawing is validated; errors name each field. */
+  saveCrmCallWorkflow: CrmCallWorkflow;
   /** Queue researched leads for review: validated, checked against every CRM lead and earlier batches for duplicates, and scored with the published model. */
   saveCrmLeadCandidates: CrmLeadCandidateSaveReport;
   /** Create or replace a lead type's draft scoring model. A draft may total under 100% but never over. Pass the revision you loaded to avoid overwriting someone else's save. */
@@ -31487,6 +31724,8 @@ export type Mutation = {
   /** Save part of your chat setup. Anything omitted is left as it was. */
   saveStaffChatState: StaffChatState;
   saveTeamStructure: TeamStructure;
+  /** Adds or edits an application in Duncit only; Vobiz is not changed until it is pushed. */
+  saveTelephonyApp: TelephonyApp;
   /**
    * Replace one language's subtitles with cues written by hand (in time order,
    * not overlapping, at most 2000). The track becomes READY and EDITED, and is
@@ -31656,6 +31895,8 @@ export type Mutation = {
    * phone_otp_verification feature flag is on — the number must then be proved.
    */
   setContactPhoneNumber: User;
+  /** Switches a call workflow on or off for new AI calls. */
+  setCrmCallWorkflowActive: CrmCallWorkflow;
   /** Pick the header logo for CRM emails; omit id to use the Duncit brand logo again. */
   setCrmEmailPrimaryLogo: CrmEmailSettings;
   /**  Record that a proposal was carried out or dismissed.  */
@@ -33661,6 +33902,13 @@ export type MutationAttachStaffCallRecordingArgs = {
 };
 
 
+export type MutationAttachTelephonyNumberArgs = {
+  app_id: Scalars['ID']['input'];
+  confirm?: InputMaybe<Scalars['Boolean']['input']>;
+  number: Scalars['String']['input'];
+};
+
+
 export type MutationAuthenticateSimulatorSessionArgs = {
   account_id: Scalars['ID']['input'];
   session_id: Scalars['ID']['input'];
@@ -35314,6 +35562,11 @@ export type MutationDeleteCrmCallPromptArgs = {
 };
 
 
+export type MutationDeleteCrmCallWorkflowArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteCrmDynamicFieldArgs = {
   id: Scalars['ID']['input'];
 };
@@ -36004,6 +36257,12 @@ export type MutationDenyWarehouseRequestArgs = {
 
 export type MutationDesignPodBannerArgs = {
   input: PodBannerDesignInput;
+};
+
+
+export type MutationDetachTelephonyNumberArgs = {
+  confirm?: InputMaybe<Scalars['Boolean']['input']>;
+  number: Scalars['String']['input'];
 };
 
 
@@ -37422,6 +37681,12 @@ export type MutationPushAppBuildToPlayStoreArgs = {
   id: Scalars['ID']['input'];
   rollout_pct?: InputMaybe<Scalars['Int']['input']>;
   track: PlayStoreTrack;
+};
+
+
+export type MutationPushTelephonyAppArgs = {
+  confirm?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -39053,6 +39318,11 @@ export type MutationSaveCompetitorBusinessArgs = {
 };
 
 
+export type MutationSaveCrmCallWorkflowArgs = {
+  input: SaveCrmCallWorkflowInput;
+};
+
+
 export type MutationSaveCrmLeadCandidatesArgs = {
   candidates: Array<CrmLeadCandidateInput>;
   external_checks?: InputMaybe<Scalars['Boolean']['input']>;
@@ -39278,6 +39548,11 @@ export type MutationSaveTeamStructureArgs = {
   description?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
+};
+
+
+export type MutationSaveTelephonyAppArgs = {
+  input: TelephonyAppInput;
 };
 
 
@@ -39696,6 +39971,12 @@ export type MutationSetCommissionOfferStatusArgs = {
 export type MutationSetContactPhoneNumberArgs = {
   phone_extension: Scalars['String']['input'];
   phone_number: Scalars['String']['input'];
+};
+
+
+export type MutationSetCrmCallWorkflowActiveArgs = {
+  id: Scalars['ID']['input'];
+  is_active: Scalars['Boolean']['input'];
 };
 
 
@@ -53132,6 +53413,12 @@ export type Query = {
   crmCallSetup: CrmCallSetup;
   /** Calls, answers, talk time and cost per carrier, and the AI agent's latency, over the last `days` (default 30, at most 366). */
   crmCallStats: CrmCallStats;
+  /** One call workflow, or null. */
+  crmCallWorkflow?: Maybe<CrmCallWorkflow>;
+  /** Resolves a workflow against a real lead: the live data and instructions the AI would get. Places no call and changes nothing. */
+  crmCallWorkflowPreview: CrmCallWorkflowPreview;
+  /** Every Dynamic Content call workflow, active first, A to Z. */
+  crmCallWorkflows: Array<CrmCallWorkflow>;
   crmDynamicFields: Array<CrmDynamicField>;
   /** The two AI Library prompts behind the CRM email writer (SYSTEM, then USER). */
   crmEmailAiPrompts: Array<AiPrompt>;
@@ -53192,6 +53479,8 @@ export type Query = {
   crmLeadsToMove: CrmLeadsToMovePage;
   crmManagedOptions: Array<CrmManagedOption>;
   crmManagedOptionsTable: CrmManagedOptionTablePage;
+  /** CRM home, Your recent activity: the signed-in person's calls, stage changes and manual logs in a window of days. */
+  crmMyActivity: CrmMyActivity;
   /** One page of the offline caller-ID directory (limit 1-1000, default 500). CRM staff only. */
   crmPhoneDirectory: CrmPhoneDirectoryPage;
   /** Every CRM lead (any kind) whose contact holds this number. CRM staff only. */
@@ -54741,6 +55030,8 @@ export type Query = {
   previewCrmLeadQualityBulk: CrmLeadQualityBulkPreview;
   /** An email as somebody would read it, with what it uses and what nothing fills. */
   previewEmailCampaign: EmailCampaignPreview;
+  /** What pushing one application would change on Vobiz, read live from Vobiz. Changes nothing. */
+  previewTelephonyApp: TelephonyPushPreview;
   /** Public: what a coupon code would do to a cart. Places nothing and counts nothing. */
   previewVenueFoodCoupon: VenueFoodCouponPreview;
   /** Public: the apps read it to time the cart nudge. */
@@ -55566,8 +55857,14 @@ export type Query = {
   telemetryLogsExport: Array<TelemetryLog>;
   telemetryLogsTable: TelemetryLogTablePage;
   telemetrySettings: TelemetrySettings;
+  /** This environment's Vobiz applications with every URL to paste into Vobiz and their sync state. Reads nothing from Vobiz. */
+  telephonyApps: TelephonyApps;
+  /** Every number on the Vobiz account and the application it answers with, read live. */
+  telephonyNumbers: Array<TelephonyNumber>;
   /** An application's TestFlight builds and tester groups, live from Apple, and which groups it may use. Tech/Super admin only. */
   testFlight: TestFlightPage;
+  /** Checks that each URL of an application is reachable and refuses unsigned callers (and the AI stream for AI apps). No call is placed or logged. */
+  testTelephonyApp: TelephonyProbeResult;
   /** Every unit, E2E and stress run that is queued or going right now, with how long each should take. Read-only. */
   testsLiveRuns: TestsLiveRuns;
   /** The confidence score, coverage, scenario coverage and the latest of every kind of run. */
@@ -55825,8 +56122,12 @@ export type Query = {
   videoGenShares: Array<VideoGenShare>;
   /** The Vobiz account's balance and price tier, read live from Vobiz. */
   vobizAccount: VobizAccount;
-  /** Vobiz's own call records with their cost. Dates are YYYY-MM-DD and need both ends. */
+  /** One call's record (CDR) from Vobiz by its CallUUID: both numbers, direction, ring and talk time, cost, hangup cause. Null until Vobiz has written it. */
+  vobizCallRecord?: Maybe<VobizCallRecord>;
+  /** Vobiz's own call records with their cost. Dates are YYYY-MM-DD and need both ends; from_number and to_number narrow to one number (E.164). */
   vobizCallRecords: VobizCallRecordPage;
+  /** A call's live status on Vobiz (ringing, in-progress…), or null once it is no longer live. */
+  vobizLiveCallStatus?: Maybe<Scalars['String']['output']>;
   /** Every linked WhatsApp account, the first one first; refresh asks the gateway about each before answering. */
   waAccounts: Array<WaConnection>;
   /** Latest AI tagging job. */
@@ -57631,6 +57932,23 @@ export type QueryCrmCallStatsArgs = {
 };
 
 
+export type QueryCrmCallWorkflowArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryCrmCallWorkflowPreviewArgs = {
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['input'];
+  lead_id: Scalars['ID']['input'];
+};
+
+
+export type QueryCrmCallWorkflowsArgs = {
+  filter?: InputMaybe<CrmCallWorkflowFilter>;
+};
+
+
 export type QueryCrmDynamicFieldsArgs = {
   entity?: InputMaybe<CrmEntityType>;
   include_inactive?: InputMaybe<Scalars['Boolean']['input']>;
@@ -57792,6 +58110,11 @@ export type QueryCrmManagedOptionsArgs = {
 export type QueryCrmManagedOptionsTableArgs = {
   group: CrmManagedOptionGroup;
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCrmMyActivityArgs = {
+  input: CrmMyActivityInput;
 };
 
 
@@ -60905,6 +61228,11 @@ export type QueryPreviewEmailCampaignArgs = {
 };
 
 
+export type QueryPreviewTelephonyAppArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type QueryPreviewVenueFoodCouponArgs = {
   input: PreviewVenueFoodCouponInput;
 };
@@ -62449,6 +62777,11 @@ export type QueryTestFlightArgs = {
 };
 
 
+export type QueryTestTelephonyAppArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type QueryTicketArgs = {
   id: Scalars['ID']['input'];
 };
@@ -63040,11 +63373,23 @@ export type QueryVideoGenSharesArgs = {
 };
 
 
+export type QueryVobizCallRecordArgs = {
+  call_uuid: Scalars['String']['input'];
+};
+
+
 export type QueryVobizCallRecordsArgs = {
   end_date?: InputMaybe<Scalars['String']['input']>;
+  from_number?: InputMaybe<Scalars['String']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
   per_page?: InputMaybe<Scalars['Int']['input']>;
   start_date?: InputMaybe<Scalars['String']['input']>;
+  to_number?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryVobizLiveCallStatusArgs = {
+  call_uuid: Scalars['String']['input'];
 };
 
 
@@ -65954,6 +66299,17 @@ export type SaveAutomationFlowInput = {
   test_mode?: InputMaybe<Scalars['Boolean']['input']>;
   /** Country code + digits. */
   test_numbers?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type SaveCrmCallWorkflowInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  entry_conditions: Scalars['String']['input'];
+  graph: CrmCallWorkflowGraphInput;
+  /** Leave empty to create a workflow; give an id to replace that workflow. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Defaults to true on create; left as it is on update when omitted. */
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
 };
 
 export type SaveCrmLeadStagesInput = {
@@ -76968,6 +77324,148 @@ export type TelemetryUserImportInput = {
   name?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
   roles?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** One Vobiz voice application as this environment manages it. */
+export type TelephonyApp = {
+  __typename?: 'TelephonyApp';
+  ai_prompt_id: Scalars['String']['output'];
+  answer: TelephonyHook;
+  attached_numbers: Array<Scalars['String']['output']>;
+  /** How the saved application differs from the Vobiz copy last read (every field before the first push). */
+  changes: Array<TelephonyFieldChange>;
+  default_endpoint_app: Scalars['Boolean']['output'];
+  description: Scalars['String']['output'];
+  fallback: TelephonyHook;
+  hangup: TelephonyHook;
+  /** Null for a purpose shown with its defaults but not saved yet. */
+  id?: Maybe<Scalars['ID']['output']>;
+  label: Scalars['String']['output'];
+  /** ISO time. */
+  last_synced_at?: Maybe<Scalars['String']['output']>;
+  last_synced_by?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  public_uri: Scalars['Boolean']['output'];
+  purpose: Scalars['String']['output'];
+  recording_enabled: Scalars['Boolean']['output'];
+  /** The application's id on Vobiz. Null until it is pushed or imported. */
+  remote_app_id?: Maybe<Scalars['String']['output']>;
+  stream_enabled: Scalars['Boolean']['output'];
+  streams: Scalars['Boolean']['output'];
+  sync_message: Scalars['String']['output'];
+  /** never_synced, in_sync, drift or error. */
+  sync_status: Scalars['String']['output'];
+};
+
+export type TelephonyAppInput = {
+  /** ai_calls only: the AI Call Prompt incoming callers hear. */
+  ai_prompt_id?: InputMaybe<Scalars['String']['input']>;
+  /** Replaces the computed Answer URL. Needed for custom; leave empty to use the computed one. */
+  answer_override?: InputMaybe<Scalars['String']['input']>;
+  default_endpoint_app?: InputMaybe<Scalars['Boolean']['input']>;
+  fallback_override?: InputMaybe<Scalars['String']['input']>;
+  hangup_override?: InputMaybe<Scalars['String']['input']>;
+  /** The application to edit. Omit to add one. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** POST (default) or GET, for all three webhooks. */
+  method?: InputMaybe<Scalars['String']['input']>;
+  /** Letters, digits, - and _ only, at most 64. */
+  name: Scalars['String']['input'];
+  public_uri?: InputMaybe<Scalars['Boolean']['input']>;
+  /** crm_calls, ai_calls, inbound_support or custom. */
+  purpose: Scalars['String']['input'];
+  recording_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** ai_calls only: answer with the real-time audio stream. */
+  stream_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type TelephonyApps = {
+  __typename?: 'TelephonyApps';
+  apps: Array<TelephonyApp>;
+  base_url: Scalars['String']['output'];
+  /** production, staging or local, read from this server's own base URL. */
+  env: Scalars['String']['output'];
+  purposes: Array<TelephonyPurposeDef>;
+};
+
+/** A field where Duncit's application and the Vobiz copy differ. */
+export type TelephonyFieldChange = {
+  __typename?: 'TelephonyFieldChange';
+  field: Scalars['String']['output'];
+  local: Scalars['String']['output'];
+  remote: Scalars['String']['output'];
+};
+
+/** One webhook of an application: the server route it uses and the URL Vobiz is given. */
+export type TelephonyHook = {
+  __typename?: 'TelephonyHook';
+  method: Scalars['String']['output'];
+  /** A URL typed by hand that replaces the computed one. Empty when the computed URL is used. */
+  override_url: Scalars['String']['output'];
+  /** The route on this server, from the purpose registry. Null for a custom application. */
+  path?: Maybe<Scalars['String']['output']>;
+  /** The URL Vobiz is given: the override, else this server's base URL plus the path. */
+  url: Scalars['String']['output'];
+};
+
+export type TelephonyImportResult = {
+  __typename?: 'TelephonyImportResult';
+  apps: Array<TelephonyApp>;
+  base_url: Scalars['String']['output'];
+  /** How many of them were new rows. */
+  created: Scalars['Int']['output'];
+  env: Scalars['String']['output'];
+  /** How many applications Vobiz listed. */
+  imported: Scalars['Int']['output'];
+  purposes: Array<TelephonyPurposeDef>;
+};
+
+export type TelephonyNumber = {
+  __typename?: 'TelephonyNumber';
+  /** The Duncit row of that application, when it is one of ours. */
+  app_id?: Maybe<Scalars['ID']['output']>;
+  app_name?: Maybe<Scalars['String']['output']>;
+  number: Scalars['String']['output'];
+  /** The Vobiz application the number answers with, or null. */
+  remote_app_id?: Maybe<Scalars['String']['output']>;
+};
+
+export type TelephonyProbeCheck = {
+  __typename?: 'TelephonyProbeCheck';
+  message: Scalars['String']['output'];
+  /** answer, hangup, fallback or stream. */
+  name: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+  status?: Maybe<Scalars['Int']['output']>;
+  url: Scalars['String']['output'];
+};
+
+export type TelephonyProbeResult = {
+  __typename?: 'TelephonyProbeResult';
+  checks: Array<TelephonyProbeCheck>;
+  ok: Scalars['Boolean']['output'];
+};
+
+/** What an application is for, from the purpose registry. */
+export type TelephonyPurposeDef = {
+  __typename?: 'TelephonyPurposeDef';
+  description: Scalars['String']['output'];
+  inbound: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  purpose: Scalars['String']['output'];
+  streams: Scalars['Boolean']['output'];
+};
+
+/** What a push would change on Vobiz, read live. */
+export type TelephonyPushPreview = {
+  __typename?: 'TelephonyPushPreview';
+  changes: Array<TelephonyFieldChange>;
+  /** True when the push creates the application on Vobiz. */
+  creates: Scalars['Boolean']['output'];
+  env: Scalars['String']['output'];
+  /** Why the push would be refused (a wrong host, a missing URL), or null. */
+  problem?: Maybe<Scalars['String']['output']>;
+  production_warning: Scalars['Boolean']['output'];
 };
 
 export type TestFlightBuild = {

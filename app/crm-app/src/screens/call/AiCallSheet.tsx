@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack, useTheme } from 'tamagui';
 import {
@@ -21,6 +22,8 @@ import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AuthAlert } from '@/screens/auth/AuthAlert';
 import { TabSheet } from '@/screens/lead/tabs/TabSheet';
+import { ActiveWorkflowsInfo } from './ActiveWorkflowsInfo';
+import { QuickPromptAdd } from './QuickPromptAdd';
 import { TwilioSetupNotice } from './TwilioSetupNotice';
 
 function Leg({ label, number }: Readonly<{ label: string; number: string }>) {
@@ -76,12 +79,20 @@ function AiCallBody({ lead, onClose }: Readonly<{ lead: CallLead; onClose: () =>
   );
   const call = useAiCall(lead, t('crm.call.callFailed'));
   const models = useAiCallModels();
+  const [adding, setAdding] = useState(false);
+  const [addedPrompt, setAddedPrompt] = useState('');
   if (!setup.data)
     return <StateView loading={setup.loading} error={setup.error} onRetry={setup.refetch} />;
   const { crmCallSetup: lines, crmAiCallOptions: options } = setup.data;
   const refused = crmProviderSetup(lines, call.refusedProvider);
   // The placed call's carrier: the one picked, else the server's default.
   const used = crmPickCallProvider(lines, call.provider || null);
+  // The new prompt is read with the others, then picked.
+  const added = async (id: string) => {
+    await setup.refetch();
+    setAddedPrompt(id);
+    setAdding(false);
+  };
   return (
     <YStack gap="$3">
       {call.notConfigured ? (
@@ -101,8 +112,15 @@ function AiCallBody({ lead, onClose }: Readonly<{ lead: CallLead; onClose: () =>
           call={call}
           realtime={crmProviderRealtimeAi(lines, used)}
         />
-      ) : (
+      ) : null}
+      {!call.placed && adding ? (
+        <QuickPromptAdd onAdded={added} onCancel={() => setAdding(false)} />
+      ) : null}
+      {!call.placed && !adding ? (
         <AiCallForm
+          key={addedPrompt}
+          initialPromptId={addedPrompt}
+          onAddPrompt={() => setAdding(true)}
           prompts={setup.data.crmCallPrompts}
           setup={lines}
           realtimeVoices={options}
@@ -110,7 +128,8 @@ function AiCallBody({ lead, onClose }: Readonly<{ lead: CallLead; onClose: () =>
           starting={call.starting}
           onSubmit={call.start}
         />
-      )}
+      ) : null}
+      {call.placed ? null : <ActiveWorkflowsInfo />}
       <DuncitButton
         label={call.ended ? t('shell.common.close') : t('shell.common.cancel')}
         onPress={onClose}

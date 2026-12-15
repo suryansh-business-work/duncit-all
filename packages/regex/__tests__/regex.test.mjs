@@ -49,6 +49,8 @@ import {
   HSN_CODE,
   URL_SLUG,
   isUrlSlug,
+  VOBIZ_APP_NAME,
+  isVobizAppName,
   ISO_COUNTRY_CODE,
   isIsoCountryCode,
   ISO_CURRENCY_CODE,
@@ -607,6 +609,21 @@ describe('URL_SLUG / isUrlSlug', () => {
   it('rejects edge hyphens, doubled hyphens, capitals, spaces and other punctuation', () => {
     for (const slug of ['', '-a', 'a-', 'a--b', 'Blog', 'a b', 'a_b', 'a.b', 'a/b']) {
       expect(isUrlSlug(slug)).toBe(false);
+    }
+  });
+});
+
+describe('VOBIZ_APP_NAME / isVobizAppName', () => {
+  it('accepts letters, digits, hyphens and underscores, 1 to 64 long', () => {
+    for (const name of ['a', 'duncit-prod_crm-calls', 'Support2', 'x'.repeat(64)]) {
+      expect(isVobizAppName(name)).toBe(true);
+      expect(VOBIZ_APP_NAME.test(name)).toBe(true);
+    }
+  });
+
+  it('rejects an empty name, spaces, dots, slashes and anything over 64', () => {
+    for (const name of ['', 'crm calls', 'crm.calls', 'crm/calls', 'x'.repeat(65)]) {
+      expect(isVobizAppName(name)).toBe(false);
     }
   });
 });

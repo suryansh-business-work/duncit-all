@@ -9,7 +9,9 @@ import type {
   QueryCrmCallEventsArgs,
   QueryCrmCallLogsTableArgs,
   QueryCrmCallStatsArgs,
+  QueryVobizCallRecordArgs,
   QueryVobizCallRecordsArgs,
+  QueryVobizLiveCallStatusArgs,
   VobizAccount,
   VobizCallRecord,
   VobizCallRecordSummary,
@@ -22,6 +24,10 @@ export type CallLogRow = Pick<
   CommunicationLog,
   | 'id'
   | 'entity_type'
+  | 'direction'
+  | 'call_purpose'
+  | 'answered_at'
+  | 'external_id'
   | 'contact_name'
   | 'contact_value'
   | 'status'
@@ -47,6 +53,9 @@ export type CallLogRow = Pick<
 
 export type VobizRecordRow = Omit<VobizCallRecord, '__typename'>;
 
+/** One call's record as the call drawer reads it (the CRM log is already open). */
+export type VobizCallRecordDetail = Omit<VobizRecordRow, 'log_id'>;
+
 export interface VobizRecordPage {
   rows: VobizRecordRow[];
   total: number;
@@ -58,6 +67,10 @@ const CALL_LOG_FIELDS = gql`
   fragment CrmCallLogFields on CommunicationLog {
     id
     entity_type
+    direction
+    call_purpose
+    answered_at
+    external_id
     contact_name
     contact_value
     status
@@ -196,29 +209,49 @@ export const VOBIZ_ACCOUNT: TypedDocumentNode<{ vobizAccount: VobizAccount }> = 
   }
 `;
 
+const VOBIZ_RECORD_FIELDS = gql`
+  fragment VobizCallRecordFields on VobizCallRecord {
+    uuid
+    from
+    to
+    direction
+    duration
+    billsec
+    total_cost
+    streaming_cost
+    currency
+    hangup_cause
+    hangup_source
+    answered_at
+    started_at
+    ended_at
+  }
+`;
+
 export const VOBIZ_CALL_RECORDS: TypedDocumentNode<
   { vobizCallRecords: VobizRecordPage },
   QueryVobizCallRecordsArgs
 > = gql`
-  query VobizCallRecords($page: Int, $per_page: Int, $start_date: String, $end_date: String) {
-    vobizCallRecords(page: $page, per_page: $per_page, start_date: $start_date, end_date: $end_date) {
+  query VobizCallRecords(
+    $page: Int
+    $per_page: Int
+    $start_date: String
+    $end_date: String
+    $from_number: String
+    $to_number: String
+  ) {
+    vobizCallRecords(
+      page: $page
+      per_page: $per_page
+      start_date: $start_date
+      end_date: $end_date
+      from_number: $from_number
+      to_number: $to_number
+    ) {
       total
       error
       rows {
-        uuid
-        from
-        to
-        direction
-        duration
-        billsec
-        total_cost
-        streaming_cost
-        currency
-        hangup_cause
-        hangup_source
-        answered_at
-        started_at
-        ended_at
+        ...VobizCallRecordFields
         log_id
       }
       summary {
@@ -229,6 +262,28 @@ export const VOBIZ_CALL_RECORDS: TypedDocumentNode<
         duration_seconds
       }
     }
+  }
+  ${VOBIZ_RECORD_FIELDS}
+`;
+
+export const VOBIZ_CALL_RECORD: TypedDocumentNode<
+  { vobizCallRecord: VobizCallRecordDetail | null },
+  QueryVobizCallRecordArgs
+> = gql`
+  query VobizCallRecord($call_uuid: String!) {
+    vobizCallRecord(call_uuid: $call_uuid) {
+      ...VobizCallRecordFields
+    }
+  }
+  ${VOBIZ_RECORD_FIELDS}
+`;
+
+export const VOBIZ_LIVE_CALL_STATUS: TypedDocumentNode<
+  { vobizLiveCallStatus: string | null },
+  QueryVobizLiveCallStatusArgs
+> = gql`
+  query VobizLiveCallStatus($call_uuid: String!) {
+    vobizLiveCallStatus(call_uuid: $call_uuid)
   }
 `;
 

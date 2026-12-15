@@ -13,12 +13,17 @@ import { TranscriptWriter } from './transcript.writer';
  * directions of the lead's line: inbound is the lead, outbound is everything
  * reaching them, i.e. the agent. Each direction has its own speech-to-text
  * socket, so the transcript is split by speaker as it is spoken.
+ *
+ * An agent-first call streams the AGENT's line (its A leg, `a_leg: AGENT`),
+ * so there the directions swap: inbound is the agent, outbound the lead.
  */
 export class ListenSession {
   private lead: SarvamStt | null = null;
   private agent: SarvamStt | null = null;
   private transcript: TranscriptWriter;
   private finished = false;
+  /** The streamed line is the agent's own (agent-first call). */
+  private agentLine = false;
   private readonly carrier: CarrierStream;
 
   constructor(
@@ -30,7 +35,7 @@ export class ListenSession {
       onStart: () => {
         this.begin().catch((error: unknown) => this.warn(error instanceof Error ? error.message : 'Live transcription could not start'));
       },
-      onAudio: (audio, track) => (track === 'outbound' ? this.agent : this.lead)?.sendAudio(audio),
+      onAudio: (audio, track) => ((track === 'outbound') === this.agentLine ? this.lead : this.agent)?.sendAudio(audio),
       onClose: () => {
         this.finish().catch((error: unknown) => logs.server.error('vobiz', 'listen-session', { error, log_id: logId }));
       },
@@ -42,7 +47,13 @@ export class ListenSession {
   }
 
   private async begin(): Promise<void> {
-    const [settings, callSettings, log] = await Promise.all([realtimeSettings(), vobizCallSettings(), communicationLogService.get(this.logId)]);
+    const [settings, callSettings, log, meta] = await Promise.all([
+      realtimeSettings(),
+      vobizCallSettings(),
+      communicationLogService.get(this.logId),
+      communicationLogService.getMetadata(this.logId),
+    ]);
+    this.agentLine = meta?.a_leg === 'AGENT';
     if (!settings.apiKey) throw new Error('Servam AI is not configured, so this call is not transcribed live');
     this.transcript.setOwner(log?.created_by ?? '');
     const language = sttLanguage(callSettings.language);

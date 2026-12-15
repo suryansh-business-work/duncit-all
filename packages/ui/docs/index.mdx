@@ -1015,6 +1015,29 @@ const base = lineTrendOptions(theme, single);
 
 The list's words are `ui.sidebarList.*` in `UI_BUNDLE`.
 
+## `TranscriptBubble` — one line of a call transcript
+
+A spoken line as a chat bubble: the agent (or the AI speaking for them) on the
+right, the contact on the left, with who spoke and when. It is an `<li>`, so
+render it inside a list. Labels come in already translated.
+
+```tsx
+import { TranscriptBubble } from '@duncit/ui';
+
+<Box component="ul" sx={{ display: 'flex', flexDirection: 'column', gap: 1, p: 0 }}>
+  {segments.map((s) => (
+    <TranscriptBubble key={s.id} speaker={s.speaker} text={s.text} at={s.at}
+      agentLabel={t('crm.call.speakerAgent')} leadLabel={t('crm.call.speakerLead')} />
+  ))}
+</Box>
+```
+
+| Prop | Notes |
+| --- | --- |
+| `speaker` | `AGENT` on the right, anything else on the left |
+| `text`, `at` | the words, and the ISO time (left out when null) |
+| `agentLabel`, `leadLabel` | who spoke, translated |
+
 ## `DetailsDrawer`, `CopyButton` and `CodeBlock` — a row's details, and text to copy
 
 `DetailsDrawer` is the right-hand panel a table row opens: a modal MUI drawer

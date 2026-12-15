@@ -31,6 +31,7 @@ jest.mock('@modules/crm/communicationLog/communicationLog.service', () => ({
 jest.mock('@modules/crm/callPrompt/callPrompt.service', () => ({
   callPromptService: { resolveContext: jest.fn() },
 }));
+jest.mock('@modules/crm/callWorkflow/callWorkflow.runtime', () => ({ workflowContextForLog: jest.fn(async () => '') }));
 jest.mock('@services/servam/servam.service', () => ({ servamService: { tts: jest.fn() } }));
 jest.mock('@services/openai/openai.service', () => ({ openaiService: { chat: jest.fn() } }));
 jest.mock('@modules/access/user/user.model', () => ({ UserModel: { findById: jest.fn() } }));
@@ -47,6 +48,7 @@ jest.mock('./../../phone', () => {
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
 import { callPromptService } from '@modules/crm/callPrompt/callPrompt.service';
+import { workflowContextForLog } from '@modules/crm/callWorkflow/callWorkflow.runtime';
 import { servamService } from '@services/servam/servam.service';
 import { openaiService } from '@services/openai/openai.service';
 import { UserModel } from '@modules/access/user/user.model';
@@ -369,6 +371,8 @@ describe('portal call refusals carry a code the portal can act on', () => {
       expect.objectContaining({
         metadata: expect.objectContaining({
           bridge: 'CONFERENCE',
+          answer_on_bridge: true,
+          call_phase: 'LEAD_RINGING',
           from_number: '+15550001111',
           agent_number: '+15550002222',
         }),
@@ -385,7 +389,7 @@ describe('applyStatus', () => {
 
     expect(logs.update).toHaveBeenCalledWith(
       'log-1',
-      expect.objectContaining({ status: 'IN_PROGRESS', metadata: { answered_at: expect.any(String) } })
+      expect.objectContaining({ status: 'IN_PROGRESS', metadata: { answered_at: expect.any(String), call_phase: 'CONNECTED' } })
     );
   });
 
@@ -637,5 +641,35 @@ describe('handleAiTurn', () => {
     const twiml = await turn({ speech: '   ' });
 
     expect(twiml.length).toBeGreaterThan(0);
+  });
+});
+
+describe('handleAiTurn — Dynamic Content workflows', () => {
+  const context = workflowContextForLog as jest.Mock;
+  const turn = () => callService.handleAiTurn({ log_id: 'log-1', speech: 'Haan', base_url: 'https://server.duncit.com' });
+  const systemOf = () => (openai.chat.mock.calls[0] as [{ systemContext: string }])[0].systemContext;
+  const savedContext = () => (logs.update.mock.calls.at(-1) as [string, { metadata: { workflow_context: string } }])[1].metadata.workflow_context;
+
+  it('reads the workflows once, on the first turn, follows them and keeps them on the log', async () => {
+    logs.getMetadata.mockResolvedValue({ prompt_id: 'prompt-1' });
+    context.mockResolvedValueOnce('DYNAMIC WORKFLOWS ...');
+    await turn();
+    expect(context).toHaveBeenCalledWith('log-1', 'TWILIO');
+    expect(systemOf()).toBe('You are calling about listing a venue.\n\nDYNAMIC WORKFLOWS ...');
+    expect(savedContext()).toBe('DYNAMIC WORKFLOWS ...');
+  });
+
+  it('uses the copy kept on the log on later turns, without reading again', async () => {
+    logs.getMetadata.mockResolvedValue({ prompt_id: 'prompt-1', workflow_context: 'KEPT' });
+    await turn();
+    expect(context).not.toHaveBeenCalled();
+    expect(systemOf()).toBe('You are calling about listing a venue.\n\nKEPT');
+  });
+
+  it('speaks from the script alone when no workflow is active', async () => {
+    logs.getMetadata.mockResolvedValue({ prompt_id: 'prompt-1' });
+    await turn();
+    expect(systemOf()).toBe('You are calling about listing a venue.');
+    expect(savedContext()).toBe('');
   });
 });

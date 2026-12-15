@@ -3,9 +3,9 @@ import { ScrollView } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { formatTime } from '@duncit/datetime';
 import { Input, Text, XStack, YStack, useTheme } from 'tamagui';
+import { tokens } from '@duncit/theme/tokens';
 import { crmFilterSegments } from '@duncit/utils';
 
-import { ToneChip } from '@/components/ToneChip';
 import type { TranscriptLine } from '@/features/calls/callLine';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -18,31 +18,33 @@ interface Props {
   enabled: boolean;
 }
 
-/** One line: who said it, when, and what. */
+/** One line as a chat bubble: yours (or the AI's) on the right, the contact's on the left. */
 function Line({ line }: Readonly<{ line: TranscriptLine }>) {
   const { t } = useTranslation();
   const agent = line.speaker === 'AGENT';
+  const who = agent ? t('crm.call.speakerAgent') : t('crm.call.speakerLead');
   return (
-    <YStack gap="$1">
-      <XStack gap="$2" alignItems="center">
-        <ToneChip
-          label={agent ? t('crm.call.speakerAgent') : t('crm.call.speakerLead')}
-          tone={agent ? 'info' : 'default'}
-        />
-        {line.at ? (
-          <Text color="$muted" fontSize="$1">
-            {formatTime(new Date(line.at))}
-          </Text>
-        ) : null}
-      </XStack>
-      <Text>{line.text}</Text>
+    <YStack
+      alignSelf={agent ? 'flex-end' : 'flex-start'}
+      maxWidth="85%"
+      gap="$1"
+      paddingHorizontal="$3"
+      paddingVertical="$2"
+      borderRadius={tokens.radius.md}
+      backgroundColor={agent ? '$primary' : '$soft'}
+      testID={`transcript-line-${line.speaker}`}
+    >
+      <Text color={agent ? '$onPrimary' : '$muted'} fontSize="$1" fontWeight="700">
+        {line.at ? `${who} · ${formatTime(new Date(line.at))}` : who}
+      </Text>
+      <Text color={agent ? '$onPrimary' : '$color'}>{line.text}</Text>
     </YStack>
   );
 }
 
 /**
- * The call as it is spoken — who said it (you or the contact), when and what,
- * with a search box. New lines are announced politely, and the list follows
+ * The call as it is spoken, as a chat: the contact's lines on the left, yours
+ * on the right, each with when it was said, and a search box. New lines are announced politely, and the list follows
  * the newest one unless the agent is searching, as on the portal.
  */
 export function CallTranscript({ segments, enabled }: Readonly<Props>) {

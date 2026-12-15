@@ -16,13 +16,14 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/stores/auth.store';
 import { HomeCalendar } from './HomeCalendar';
+import { MyActivityCard } from './MyActivityCard';
 
 const SCOPE = 'crm-app/HomeScreen';
 
 /**
  * The day at a glance: quick actions under the thumb (dialer, find a lead, a
- * follow-up, the dashboard), a nudge until the phone's call features are set
- * up, and the calendar — today, this week or this month of pending reminders
+ * follow-up, the dashboard), Your recent activity (the portal home's card), a
+ * nudge until the phone's call features are set up, and the calendar — today, this week or this month of pending reminders
  * and lead follow-ups. Pull down to refresh.
  */
 export function HomeScreen() {
@@ -78,6 +79,7 @@ export function HomeScreen() {
           testID="home-dashboard"
         />
       </XStack>
+      <MyActivityCard />
       {phone.ready ? null : (
         <Card title={t('crmApp.home.setupTitle')} testID="home-setup">
           <Text color="$muted">{t('crmApp.home.setupBody')}</Text>

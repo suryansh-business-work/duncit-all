@@ -66,6 +66,8 @@ describe('addAgentToConference', () => {
       StatusCallback: 'https://server.example.test/twilio/call-status?logId=log1&userId=agent%201&mode=PORTAL&leg=agent',
     });
     expect(logs.update).toHaveBeenCalledWith('log1', { metadata: { agent_call_sid: 'CA-agent', conference_sid: 'CF1' } });
+    // The agent's answer starts the call clock; its completion catches a missed agent.
+    expect((api.mock.calls[0][2] as URLSearchParams).getAll('StatusCallbackEvent')).toEqual(['answered', 'completed']);
   });
 
   it('stores empty ids when Twilio answered without them', async () => {

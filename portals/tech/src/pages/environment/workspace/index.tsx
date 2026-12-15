@@ -7,6 +7,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { ENV_CATEGORIES, type EnvCategoryDef } from '../queries';
 import EnvVariablesTab from '../EnvVariablesTab';
 import OpenAiSection from '../OpenAiSection';
+import VobizSection from '../VobizSection';
 import PortalMappingTab from '../PortalMappingTab';
 import EnvSettingsTab from '../attempt-settings';
 import SecretWarning from '../access-gate/SecretWarning';
@@ -17,6 +18,13 @@ import { ENV_OVERVIEW } from './workspace-queries';
 import { MAPPING, OVERVIEW, SETTINGS, useEnvSections } from './useEnvSections';
 
 const logger = createLogger('portal');
+
+/** OpenAI and Vobiz have more than keys; every other category is its keys table. */
+function categoryPanel(category: string): ReactNode {
+  if (category === 'OPENAI') return <OpenAiSection />;
+  if (category === 'VOBIZ') return <VobizSection />;
+  return <EnvVariablesTab key={category} category={category} />;
+}
 
 /** Sidebar on the left (250px from `md` up), the chosen section on the right. */
 export default function EnvWorkspace() {
@@ -60,7 +68,7 @@ export default function EnvWorkspace() {
           counts={sections.countOf(category.category)}
         />
         {/* key: a new category is a fresh table, form and test drawer. */}
-        {category.category === 'OPENAI' ? <OpenAiSection /> : <EnvVariablesTab key={category.category} category={category.category} />}
+        {categoryPanel(category.category)}
       </>
     );
   } else {

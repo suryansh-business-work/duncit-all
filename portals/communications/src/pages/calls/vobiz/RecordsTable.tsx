@@ -1,4 +1,4 @@
-import { useMemo, type MutableRefObject } from 'react';
+import { useCallback, useMemo, type MutableRefObject } from 'react';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitTable, dateColumn, EM_DASH, type DuncitColumn, type TableFetch } from '@duncit/table';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
@@ -20,6 +20,10 @@ const fixed = { sortable: false, filterable: false } as const;
 /** Vobiz's call records for the window, a page at a time as Vobiz serves them. */
 export default function RecordsTable({ fetchRows, refetchRef, onOpenCall }: Readonly<Props>) {
   const { t } = useTranslation();
+  // A record that is one of our calls opens it; any other row has nothing to open.
+  const onRowClick = useCallback((row: VobizRecordRow) => {
+    if (row.log_id) onOpenCall(row);
+  }, [onOpenCall]);
   const columns = useMemo<DuncitColumn<VobizRecordRow>[]>(
     () => [
       dateColumn<VobizRecordRow>({
@@ -63,6 +67,7 @@ export default function RecordsTable({ fetchRows, refetchRef, onOpenCall }: Read
       fetchRows={fetchRows}
       getRowId={getRowId}
       refetchRef={refetchRef}
+      onRowClick={onRowClick}
       emptyText={t('tech.calls.noRecords')}
       searchPlaceholder={t('tech.calls.searchRecords')}
     />

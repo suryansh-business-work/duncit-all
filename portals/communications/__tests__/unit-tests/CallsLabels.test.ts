@@ -4,6 +4,8 @@ import { useTranslation } from '@duncit/app-settings';
 import {
   carrierSettingsPath,
   costText,
+  directionLabel,
+  directionOptions,
   kindLabel,
   kindOptions,
   latencySummary,
@@ -18,12 +20,32 @@ import {
   percentText,
   providerLabel,
   providerOptions,
+  purposeLabel,
+  purposeOptions,
   statusOptions,
+  workflowSummary,
 } from '../../src/pages/calls/labels';
 
 const { t } = renderHook(() => useTranslation()).result.current;
 
 describe('Calls labels', () => {
+  it('names a call direction and an incoming number purpose, keeping values it does not know', () => {
+    expect(directionLabel(t, 'INBOUND')).toBe('Incoming');
+    expect(directionLabel(t, 'OUTBOUND')).toBe('Outgoing');
+    expect(directionLabel(t, 'SIDEWAYS')).toBe('SIDEWAYS');
+    expect(directionLabel(t, '')).toBe('—');
+    expect(purposeLabel(t, 'crm_calls')).toBe('CRM calls');
+    expect(purposeLabel(t, 'inbound_support')).toBe('Support line');
+    expect(purposeLabel(t, 'ai_calls')).toBe('AI agent');
+    expect(purposeLabel(t, 'custom')).toBe('custom');
+    expect(purposeLabel(t, null)).toBe('—');
+    expect(directionOptions(t)).toEqual([
+      { value: 'INBOUND', label: 'Incoming' },
+      { value: 'OUTBOUND', label: 'Outgoing' },
+    ]);
+    expect(purposeOptions(t).map((o) => o.value)).toEqual(['crm_calls', 'inbound_support', 'ai_calls']);
+  });
+
   it('names a carrier in the CRM words, and a dash for none or an unknown one', () => {
     expect(providerLabel(t, 'VOBIZ')).toBe('Vobiz');
     expect(providerLabel(t, 'TWILIO')).toBe('Twilio');
@@ -44,6 +66,7 @@ describe('Calls labels', () => {
   it('names event kinds and levels, falling back to the raw value', () => {
     expect(kindLabel(t, 'AI_TURN')).toBe('AI turn');
     expect(kindLabel(t, 'NEW_KIND')).toBe('NEW_KIND');
+    expect(kindLabel(t, 'WORKFLOW')).toBe('Workflow');
     expect(levelLabel(t, 'WARN')).toBe('Warning');
     expect(levelLabel(t, 'DEBUG')).toBe('DEBUG');
   });
@@ -93,7 +116,8 @@ describe('Calls labels', () => {
     expect(statusOptions(t)).toHaveLength(7);
     expect(modeOptions(t).map((o) => o.value)).toEqual(['PORTAL', 'AI', 'DEVICE']);
     expect(leadTypeOptions(t)).toContainEqual({ value: 'VENUE_LEAD', label: 'Venue leads' });
-    expect(kindOptions(t)).toHaveLength(9);
+    expect(kindOptions(t)).toHaveLength(10);
+    expect(kindOptions(t).at(-1)).toEqual({ value: 'WORKFLOW', label: 'Workflow' });
     expect(levelOptions(t).map((o) => o.label)).toEqual(['Info', 'Warning', 'Error']);
     expect(providerOptions(t)).toEqual([
       { value: 'TWILIO', label: 'Twilio' },
@@ -104,5 +128,28 @@ describe('Calls labels', () => {
   it('links to each carrier tab of Carrier Settings', () => {
     expect(carrierSettingsPath('vobiz')).toBe('/calls/settings?selectedtab=vobiz');
     expect(carrierSettingsPath('twilio')).toBe('/calls/settings?selectedtab=twilio');
+  });
+});
+
+describe('workflowSummary', () => {
+  const event = (data: unknown, kind = 'WORKFLOW') => ({ kind, data: typeof data === 'string' ? data : JSON.stringify(data) });
+
+  it('reads a Dynamic Content step: workflow, step, action, outcome and reason', () => {
+    expect(workflowSummary(t, event({ workflow_id: 'w1', node_id: 'act_1', action: 'set_lead_stage', ok: true }))).toBe(
+      'Workflow w1 · Step act_1 · Action set_lead_stage · Done',
+    );
+    expect(workflowSummary(t, event({ workflow_id: 'w1', node_id: 'act_1', action: 'add_note', ok: false }))).toBe('Workflow w1 · Step act_1 · Action add_note · Failed');
+    expect(workflowSummary(t, event({ workflow_id: 'w1', from: 'ask_1', node_id: 'say_2', reason: 'They said yes' }))).toBe(
+      'Workflow w1 · Step say_2 · Why: They said yes',
+    );
+    expect(workflowSummary(t, event({ node_id: 7, workflow_ids: ['w1'], ok: 'yes' }))).toBe('Step 7');
+  });
+
+  it('is empty for other kinds and for data that is not a JSON object', () => {
+    expect(workflowSummary(t, event({ workflow_id: 'w1' }, 'AI_TURN'))).toBe('');
+    expect(workflowSummary(t, event(''))).toBe('');
+    expect(workflowSummary(t, event('not json'))).toBe('');
+    expect(workflowSummary(t, event('null'))).toBe('');
+    expect(workflowSummary(t, event({}))).toBe('');
   });
 });

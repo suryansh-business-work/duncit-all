@@ -47,6 +47,7 @@ exports:
   - 'HOSTNAME_LABEL'
   - 'USERNAME'
   - 'URL_SLUG'
+  - 'VOBIZ_APP_NAME'
   - 'ISO_COUNTRY_CODE'
   - 'ISO_CURRENCY_CODE'
   - 'HEX_COLOR'
@@ -263,6 +264,7 @@ above holds for everything you can import.
 | `GA_MEASUREMENT_ID` | `/^G-[A-Z\d]{6,16}$/` | — | a GA4 measurement id — `G-V0CTVZFGM0` |
 | `USERNAME` | `/^(?=.{3,30}$)[a-z0-9]+(?:-[a-z0-9]+)*$/` | `isUsername` | a Duncit @handle — `suryansh-srivastava-7k2f` |
 | `URL_SLUG` | `/^[a-z0-9]+(?:-[a-z0-9]+)*$/` | `isUrlSlug` | a page or post slug — `summer-meetups-2026` |
+| `VOBIZ_APP_NAME` | `/^[A-Za-z0-9_-]{1,64}$/` | `isVobizAppName` | a Vobiz voice application name — `duncit-prod_crm-calls` |
 | `ISO_COUNTRY_CODE` | `/^[A-Z]{2}$/` | `isIsoCountryCode` | an ISO 3166-1 country — `IN` (Website → Careers → Settings) |
 | `ISO_CURRENCY_CODE` | `/^[A-Z]{3}$/` | `isIsoCurrencyCode` | an ISO 4217 currency — `INR` (Website → Careers, salary) |
 | `HEX_COLOR` | `/^#(?:[\da-fA-F]{3}\|[\da-fA-F]{6})$/` | `isHexColor` | a colour in design data — `#FFD54F`, `#fa0`; no alpha, no named colours (Marketing → Occasions) |

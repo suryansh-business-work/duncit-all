@@ -136,7 +136,19 @@ describe('CallTranscript', () => {
       />,
     );
     const list = within(screen.getByTestId('call-transcript'));
-    expect(list.getAllByText(formatTime(new Date(at)))).toHaveLength(1);
+    expect(list.getAllByText(`You · ${formatTime(new Date(at))}`)).toHaveLength(1);
+    // A line with no time names only who said it.
+    expect(list.getByText('Contact')).toBeOnTheScreen();
+  });
+
+  it('reads as a chat: your lines on one side, the contact’s on the other', () => {
+    renderWithTheme(<CallTranscript segments={lines} enabled />);
+    const agent = screen.getByTestId('transcript-line-AGENT');
+    const lead = screen.getByTestId('transcript-line-LEAD');
+    expect(within(agent).getByText('Hello from Duncit')).toBeOnTheScreen();
+    expect(within(lead).getByText('Hi, this is the cafe')).toBeOnTheScreen();
+    expect(agent).toHaveStyle({ alignSelf: 'flex-end' });
+    expect(lead).toHaveStyle({ alignSelf: 'flex-start' });
   });
 
   it('follows the newest line, unless the agent is searching', () => {

@@ -94,6 +94,7 @@ export const appConfig = {
       icon: 'ai',
       children: [
         { label: 'Static Content', labelKey: 'shell.nav.staticContent', to: '/call-prompts', icon: 'phone' },
+        { label: 'Dynamic Content', labelKey: 'crm.callWorkflow.nav', to: '/call-workflows', icon: 'accountTree' },
       ],
     },
     {

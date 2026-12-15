@@ -4,6 +4,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { AiCallDialog, type AiCallLead } from '@/components/call';
 import { CRM_CALL_FROM_NUMBER, CRM_CALL_PROMPTS, CRM_CALL_SETUP, START_CRM_AI_CALL } from '@/api/call.gql';
+import { ACTIVE_CRM_CALL_WORKFLOW_NAMES } from '@/api/callWorkflow.gql';
 import { CRM_CALL_EVENT, getCallSocket } from '@/lib/callSocket';
 import { clearToken, setToken } from '@/lib/session';
 import { renderWithApollo } from '../helpers/renderWithApollo';
@@ -61,6 +62,13 @@ const fromNumberMock = (value: string | null): MockedResponse => ({
   request: { query: CRM_CALL_FROM_NUMBER },
   result: { data: { crmCallFromNumber: value } },
 });
+
+/** No active Dynamic Content workflows: the dialog shows no workflow hint. */
+const noWorkflowsMock: MockedResponse = {
+  request: { query: ACTIVE_CRM_CALL_WORKFLOW_NAMES, variables: { filter: { is_active: true } } },
+  result: { data: { crmCallWorkflows: [] } },
+  maxUsageCount: 5,
+};
 
 const callResult = (overrides: Record<string, unknown>) => ({
   ok: true,
@@ -275,7 +283,7 @@ describe('AiCallDialog — fallbacks', () => {
   });
 
   it('places nothing while there is no lead to call', async () => {
-    renderWithApollo(<AiCallDialog open lead={null} onClose={vi.fn()} />, [legacySetupMock, promptsMock, fromNumberMock(null)]);
+    renderWithApollo(<AiCallDialog open lead={null} onClose={vi.fn()} />, [legacySetupMock, noWorkflowsMock, promptsMock, fromNumberMock(null)]);
     expect(screen.getByText('AI Call ·')).toBeInTheDocument();
     await pickPrompt();
 

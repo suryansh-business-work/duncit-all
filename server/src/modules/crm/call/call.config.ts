@@ -90,22 +90,31 @@ export interface AgentNumber {
   source: 'CONFIG' | 'PROFILE';
 }
 
-/**
- * Agent leg for portal calls: the predefined number from the Twilio config
- * (`agent_phone_number` on the TWILIO entry) is used first; the logged-in
- * user's own profile phone is the fallback. Twilio rings this number and
- * bridges it to the customer so the agent talks to the lead.
- */
-export async function resolveAgentNumber(userId: string): Promise<AgentNumber | null> {
-  const candidates: AgentNumber[] = [];
-  const configured = (await getRuntimeEnvValue('TWILIO_AGENT_PHONE_NUMBER')).trim();
-  if (configured) candidates.push({ number: toE164(configured), source: 'CONFIG' });
+/** A CRM user's own profile phone in E.164, or null when they have none (or no such user). */
+export async function profilePhone(userId: string): Promise<string | null> {
+  if (!userId) return null;
   try {
     const u = await UserModel.findById(userId).lean<{ auth?: { phone?: { number?: string; extension?: string } } }>();
     const ph = u?.auth?.phone;
-    if (ph?.number) candidates.push({ number: toE164(String(ph.number), String(ph.extension || '+91')), source: 'PROFILE' });
+    return ph?.number ? toE164(String(ph.number), String(ph.extension || '+91')) : null;
   } catch {
-    /* no profile phone */
+    return null;
+  }
+}
+
+/**
+ * Agent leg for portal calls: the phone of the person who pressed Call (their
+ * profile phone) rings, so a call never lands on someone else's phone. A
+ * carrier entry's shared agent number (`configured`, e.g. VOBIZ's) and then
+ * the TWILIO entry's are only fallbacks for someone with no profile phone.
+ */
+export async function resolveAgentNumber(userId: string, configured: readonly string[] = []): Promise<AgentNumber | null> {
+  const candidates: AgentNumber[] = [];
+  const own = await profilePhone(userId);
+  if (own) candidates.push({ number: own, source: 'PROFILE' });
+  const twilioAgent = (await getRuntimeEnvValue('TWILIO_AGENT_PHONE_NUMBER')).trim();
+  for (const number of [...configured, twilioAgent]) {
+    if (number.trim()) candidates.push({ number: toE164(number.trim()), source: 'CONFIG' });
   }
   // First *valid* number wins, so a placeholder config (+00000000) doesn't block
   // a real profile number.

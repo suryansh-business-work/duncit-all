@@ -3210,6 +3210,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@mui/x-date-pickers", range: "^9.18.0", kind: "dependencies" },
       { name: "@react-oauth/google", range: "^0.13.5", kind: "dependencies" },
       { name: "@wavesurfer/react", range: "^1.0.14", kind: "dependencies" },
+      { name: "@xyflow/react", range: "^13.0.3", kind: "dependencies" },
       { name: "ag-grid-community", range: "~36.2.0", kind: "dependencies" },
       { name: "ag-grid-react", range: "~36.2.0", kind: "dependencies" },
       { name: "chart.js", range: "^4.6.2", kind: "dependencies" },

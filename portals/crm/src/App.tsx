@@ -22,6 +22,8 @@ import LeadsFunnelPage from './pages/leads-funnel';
 import LeadsDashboardPage from './pages/leads-dashboard';
 import LeadStagesSettingsPage from './pages/lead-stages-settings';
 import CallPromptsPage from './pages/call-prompts';
+import CallWorkflowsPage from './pages/call-workflows';
+import CallWorkflowBuilderPage from './pages/call-workflows/builder';
 import EmailTemplatesPage from './pages/email-templates';
 import EmailTemplateEditorPage from './pages/email-templates/EditorPage';
 import EmailTemplateSettingsPage from './pages/email-templates/settings';
@@ -92,6 +94,9 @@ export default function App() {
       <Route path="/tools/email-verifier" element={authed(<EmailVerifierPage />)} />
       <Route path="/tools/move-leads" element={authed(<MoveLeadsPage />)} />
       <Route path="/call-prompts" element={authed(<CallPromptsPage />)} />
+      <Route path="/call-workflows" element={authed(<CallWorkflowsPage />)} />
+      <Route path="/call-workflows/new" element={authed(<CallWorkflowBuilderPage />)} />
+      <Route path="/call-workflows/:id" element={authed(<CallWorkflowBuilderPage />)} />
       <Route path="/email-templates" element={authed(<EmailTemplatesPage />)} />
       <Route path="/email-templates/settings" element={authed(<EmailTemplateSettingsPage />)} />
       <Route path="/email-templates/:id" element={authed(<EmailTemplateEditorPage />)} />

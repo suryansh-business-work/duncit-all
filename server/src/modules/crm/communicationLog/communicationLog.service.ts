@@ -125,6 +125,8 @@ export function pubDoc(doc: { toObject(): unknown }) {
     external_id: o.external_id ?? '',
     from_number: metaText(meta, 'from_number'),
     answered_at: metaText(meta, 'answered_at'),
+    call_phase: metaText(meta, 'call_phase'),
+    call_purpose: metaText(meta, 'purpose'),
     mode: metaText(meta, 'mode'),
     call_provider: callProviderOf(String(o.type ?? ''), meta),
     ai_engine: metaText(meta, 'engine'),
@@ -234,6 +236,8 @@ export const communicationLogService = {
       recording_url?: string | null;
       error_message?: string | null;
       direction?: string | null;
+      /** Hands an incoming call to the agent whose phone rings next. */
+      created_by?: string | null;
       metadata?: Record<string, unknown> | null;
     }
   ) {
@@ -245,6 +249,7 @@ export const communicationLogService = {
     if (patch.recording_url != null && patch.recording_url !== '') doc.recording_url = patch.recording_url;
     if (patch.error_message != null) doc.error_message = patch.error_message;
     if (patch.direction != null) doc.set('direction', patch.direction);
+    if (patch.created_by) doc.set('created_by', patch.created_by);
     if (patch.metadata != null) doc.set('metadata', { ...(doc.metadata as Meta | null), ...patch.metadata });
     await doc.save();
     return pub(doc);
@@ -361,6 +366,23 @@ export const communicationLogService = {
   },
 
   /** The agent's most recent call that is still live, if any (restores the call window after a reload). */
+  /** The call a carrier knows by this id (its CallUUID), or null: what makes a retried webhook a no-op. */
+  async findCallByExternalId(externalId: string) {
+    if (!externalId) return null;
+    const doc = await CommunicationLogModel.findOne({ type: 'CALL', external_id: externalId }).sort({ created_at: -1 });
+    return doc ? pub(doc) : null;
+  },
+
+  /** The CRM user who last made or took a call with this lead, or null when nobody has. */
+  async lastCallAgentFor(entityId: string): Promise<string | null> {
+    if (!Types.ObjectId.isValid(entityId)) return null;
+    const doc = await CommunicationLogModel.findOne({ entity_id: new Types.ObjectId(entityId), type: 'CALL', created_by: { $nin: [null, ''] } })
+      .sort({ created_at: -1 })
+      .select('created_by')
+      .lean<{ created_by?: string | null }>();
+    return doc?.created_by ?? null;
+  },
+
   async activeCallFor(userId: string) {
     const doc = await CommunicationLogModel.findOne({
       created_by: userId,

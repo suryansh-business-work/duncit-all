@@ -3018,8 +3018,10 @@ export {
 // CRM call line: statuses, transcript and clock (CRM portal call window + Duncit CRM app).
 export {
   CRM_AI_CALL_VOICES,
+  CRM_CALL_PHASES,
   CRM_CALL_STATUSES,
   crmAiCallVoiceLabel,
+  crmCallMotion,
   crmCallNumber,
   crmCallStatusView,
   crmCanStartCall,
@@ -3028,8 +3030,11 @@ export {
   crmFormatDuration,
   crmIsTerminalCallStatus,
   crmMergeSegment,
+  crmToCallPhase,
   crmToCallStatus,
   type CrmAiCallVoice,
+  type CrmCallMotion,
+  type CrmCallPhase,
   type CrmCallStatus,
   type CrmCallStatusView,
 } from './crm-call';
@@ -3625,6 +3630,26 @@ export {
   type CrmLeadsDashWordedGroup,
   type CrmLeadsDashWords,
 } from './crm-leads-dashboard';
+
+// CRM home › Your recent activity (CRM portal + Duncit CRM app).
+export {
+  CRM_ACTIVITY_DEFAULT_PERIOD,
+  CRM_ACTIVITY_PERIODS,
+  CRM_ACTIVITY_STEPPED,
+  crmActivityCanStepForward,
+  crmActivityDay,
+  crmActivityIsEmpty,
+  crmActivityMonthLabel,
+  crmActivityStep,
+  crmActivityTiles,
+  crmActivityWindow,
+  type CrmActivityPeriod,
+  type CrmActivityPick,
+  type CrmActivityTile,
+  type CrmActivityTileKey,
+  type CrmActivityWindow,
+  type CrmMyActivityLike,
+} from './crm-my-activity';
 
 // External survey answers on the CRM lead page (portal + CRM app) and the Admin user page.
 export {

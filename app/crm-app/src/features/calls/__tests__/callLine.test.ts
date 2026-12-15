@@ -89,6 +89,15 @@ describe('restoredCall', () => {
     expect(call.answeredAt).toBeNull();
   });
 
+  it('knows whose phone rings and whether the call came in; neither from an older server', () => {
+    const incoming = restoredCall(active({ call_phase: 'AGENT_RINGING', direction: 'INBOUND' }));
+    expect(incoming).toMatchObject({ phase: 'AGENT_RINGING', direction: 'INBOUND' });
+    expect(restoredCall(active({ call_phase: 'DIALLING' }))).toMatchObject({
+      phase: null,
+      direction: null,
+    });
+  });
+
   it('remembers the carrier the call went through, and none for an unknown or missing one', () => {
     expect(restoredCall(active({ call_provider: 'VOBIZ' })).provider).toBe('VOBIZ');
     expect(restoredCall(active({ call_provider: 'PLIVO' })).provider).toBeNull();
@@ -201,6 +210,21 @@ describe('applyStatusCheck', () => {
     const other = applyStatusCheck(placed, 'RINGING', active({ id: 'someone-else', muted: true }));
     expect(other.muted).toBe(false);
     expect(other.segments).toEqual([]);
+  });
+
+  it('follows the phase and direction of this call, keeping the last ones a check leaves out', () => {
+    const ringing = applyStatusCheck(
+      placed,
+      'RINGING',
+      active({ call_phase: 'LEAD_RINGING', direction: 'OUTBOUND' }),
+    );
+    expect(ringing).toMatchObject({ phase: 'LEAD_RINGING', direction: 'OUTBOUND' });
+    const kept = applyStatusCheck(
+      ringing,
+      'RINGING',
+      active({ call_phase: null, direction: null }),
+    );
+    expect(kept).toMatchObject({ phase: 'LEAD_RINGING', direction: 'OUTBOUND' });
   });
 
   it('keeps the known pick-up time when a check has none', () => {

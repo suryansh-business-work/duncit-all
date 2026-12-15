@@ -49,6 +49,10 @@ export const vobizUrls = (baseUrl: string, logId: string) => ({
   recording: `${baseUrl}/vobiz/recording/${logId}`,
   recordAction: `${baseUrl}/vobiz/record-action/${logId}`,
   streamStatus: `${baseUrl}/vobiz/stream-status/${logId}`,
+  /** Live events of a bridge (`DialAnswer`, `DialHangup`): the call clock starts on the answer. */
+  dialEvent: `${baseUrl}/vobiz/dial-event/${logId}`,
+  /** The recording notice, played to whoever picks up the bridged phone. */
+  notice: `${baseUrl}/vobiz/notice/${logId}`,
 });
 
 /**
@@ -91,12 +95,11 @@ interface LeadTarget {
   user_id: string;
 }
 
-/** The agent leg: the number typed for this call, the VOBIZ entry's, then the Twilio entry's or the agent's profile phone. */
+/** The agent leg: the number typed for this call, the caller's own profile phone, then the VOBIZ entry's and the Twilio entry's. */
 async function agentNumberFor(typed: string | null | undefined, userId: string, configured: string): Promise<string | null> {
   const dialCode = await defaultDialCode();
   if (typed?.trim()) return toE164(typed.trim(), dialCode);
-  if (configured) return toE164(configured, dialCode);
-  return (await resolveAgentNumber(userId))?.number ?? null;
+  return (await resolveAgentNumber(userId, configured ? [toE164(configured, dialCode)] : []))?.number ?? null;
 }
 
 export async function startVobizPortalCall(input: LeadTarget & { agent_number?: string | null }) {
@@ -123,9 +126,22 @@ export async function startVobizPortalCall(input: LeadTarget & { agent_number?: 
     status: 'INITIATED',
     provider_name: 'vobiz',
     created_by: input.user_id,
-    metadata: { mode: 'PORTAL', provider: 'VOBIZ', bridge: 'DIAL', user_id: input.user_id, from_number: creds.fromNumber, agent_number: agent },
+    // Agent first, like a normal phone: the agent's own phone rings, and once they pick up the
+    // lead's number is dialled; the clock starts only when the lead answers (DialAnswer).
+    metadata: {
+      mode: 'PORTAL',
+      provider: 'VOBIZ',
+      bridge: 'AGENT_FIRST',
+      answer_on_bridge: true,
+      a_leg: 'AGENT',
+      call_phase: 'AGENT_RINGING',
+      user_id: input.user_id,
+      from_number: creds.fromNumber,
+      agent_number: agent,
+      lead_number: to,
+    },
   });
-  return fire(creds, log.id, to, 'portal', `Calling ${to} — you'll be bridged in when they answer`);
+  return fire(creds, log.id, agent, 'portal', `Your phone is ringing — pick up and ${to} will be dialled`);
 }
 
 export async function startVobizAiCall(

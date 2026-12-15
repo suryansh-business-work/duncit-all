@@ -5,6 +5,8 @@ import type { CrmCallProvider } from '@duncit/utils';
 import type { CallSetup, CrmCallPrompt } from '../../api/call.gql';
 import CallProviderPicker from '../call-window/CallProviderPicker';
 import AiVoiceSelect from './AiVoiceSelect';
+import StaticContentQuickAdd from './StaticContentQuickAdd';
+import AiCallWorkflowsInfo from './AiCallWorkflowsInfo';
 
 export interface AiCallChoice {
   promptId: string;
@@ -25,7 +27,11 @@ interface Props {
   onChange: (next: AiCallChoice) => void;
 }
 
-/** What an AI call is set up with before it is placed: prompt, carrier, voice and model. */
+/**
+ * What an AI call is set up with before it is placed: prompt, carrier, voice and
+ * model. With no active prompt, one can be added in place and is picked once
+ * saved; the active Dynamic Content workflows are listed for reference.
+ */
 export default function AiCallFields({ prompts, loadingPrompts, setup, realtime, value, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   const set = (patch: Partial<AiCallChoice>) => onChange({ ...value, ...patch });
@@ -52,6 +58,13 @@ export default function AiCallFields({ prompts, loadingPrompts, setup, realtime,
           </MenuItem>
         ))}
       </TextField>
+      {!loadingPrompts && prompts.length === 0 && (
+        <StaticContentQuickAdd
+          onCreated={(prompt) => {
+            if (prompt?.is_active) set({ promptId: prompt.id });
+          }}
+        />
+      )}
       {/* Each carrier has its own voices, so a new carrier starts on the default one. */}
       <CallProviderPicker setup={setup} value={value.provider} onChange={(provider) => set({ provider, voice: '' })} />
       {value.provider && (
@@ -70,6 +83,7 @@ export default function AiCallFields({ prompts, loadingPrompts, setup, realtime,
         label={t('crm.aiCall.modelLabel')}
         hint={t('crm.aiCall.modelHint')}
       />
+      <AiCallWorkflowsInfo />
     </>
   );
 }

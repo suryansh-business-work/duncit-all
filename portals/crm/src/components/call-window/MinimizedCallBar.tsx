@@ -1,5 +1,6 @@
 import { Chip, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
+import { crmCallMotion } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 import { callStatusView } from '../call/callStatusView';
 import CallControls from './CallControls';
@@ -11,7 +12,7 @@ import type { CallSession } from './useCallSession';
 export default function MinimizedCallBar({ session }: Readonly<{ session: CallSession }>) {
   const { t } = useTranslation();
   const seconds = useCallClock(session.answeredAt, session.live);
-  const view = callStatusView(session.status, session.onHold);
+  const view = callStatusView(session.status, session.onHold, session.phase, session.direction);
   const holdSupported = useHoldSupported(session.provider);
 
   return (
@@ -25,7 +26,7 @@ export default function MinimizedCallBar({ session }: Readonly<{ session: CallSe
           compact
           muted={session.muted}
           onHold={session.onHold}
-          connected={session.status === 'IN_PROGRESS'}
+          connected={crmCallMotion(session.status, session.phase) === 'talking'}
           busy={session.busy}
           holdSupported={holdSupported}
           onControl={(action) => fireAndForget(session.control(action), logs.portal.crm, 'MinimizedCallBar', action)}

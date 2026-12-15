@@ -1,9 +1,12 @@
 import type WebSocket from 'ws';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { callPromptService } from '@modules/crm/callPrompt/callPrompt.service';
+import { CALL_WORKFLOW_LIMITS } from '@modules/crm/callWorkflow/callWorkflow.constants';
+import { CallWorkflowSession } from '@modules/crm/callWorkflow/callWorkflow.runtime';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
 import { logs } from '@observability/log';
-import { openaiChatStream, type StreamMessage } from '@services/openai/openai.stream';
+import { openaiChatStream, type StreamChatResult, type StreamMessage } from '@services/openai/openai.stream';
+import type { StreamedToolCall } from '@services/openai/openai.sse';
 import { callEventService } from '../events/callEvent.service';
 import { endVobizCall } from '../vobiz/vobiz.lifecycle';
 import { vobizCallSettings } from '../vobiz/vobiz.config';
@@ -35,8 +38,12 @@ interface Turn {
   firstAudioAt: number | null;
   abort: AbortController;
   spoken: string[];
+  /** How many spoken pieces are already in the history (a workflow tool round writes them there). */
+  mark: number;
   endCall: boolean;
 }
+
+type CallLog = Awaited<ReturnType<typeof communicationLogService.get>>;
 
 const MAX_TURNS = 40;
 const REPLY_MAX_TOKENS = 220;
@@ -59,6 +66,8 @@ export class AiCallSession {
   private transcript: TranscriptWriter;
   private finished = false;
   private maxTimer: NodeJS.Timeout | null = null;
+  /** The Dynamic Content workflows of this call, or null when none is active. */
+  private workflows: CallWorkflowSession | null = null;
 
   constructor(
     socket: WebSocket,
@@ -100,7 +109,9 @@ export class AiCallSession {
     this.voice = pickVoice(typeof meta.voice === 'string' ? meta.voice : '', settings);
     const language = typeof meta.language === 'string' ? meta.language : prompt.language;
     this.language = ttsLanguage(language);
-    this.system = `${prompt.context}\n\n${rules.content}`;
+    this.workflows = await this.loadWorkflows(log);
+    const dynamic = this.workflows ? `${this.workflows.instructions()}\n\n` : '';
+    this.system = `${prompt.context}\n\n${dynamic}${rules.content}`;
 
     const started = Date.now();
     this.stt = new SarvamStt(settings, sttLanguage(language), {
@@ -120,6 +131,17 @@ export class AiCallSession {
     // The agent opens: the recording notice in its own voice, then its greeting.
     if (callSettings.record) this.say(callSettings.notice);
     this.respond(null);
+  }
+
+  /** The active Dynamic Content workflows, read for this lead. A workflow that fails to load never stops the call. */
+  private async loadWorkflows(log: CallLog): Promise<CallWorkflowSession | null> {
+    if (!log) return null;
+    try {
+      return await CallWorkflowSession.load({ log_id: this.logId, provider: 'VOBIZ', entity_type: log.entity_type, lead_id: log.entity_id, agent_id: this.userId });
+    } catch (error) {
+      this.event('ERROR', `Dynamic workflows could not load: ${error instanceof Error ? error.message : 'unknown error'}`, undefined, 'WARN');
+      return null;
+    }
   }
 
   private newVoice(): SarvamTts {
@@ -161,13 +183,24 @@ export class AiCallSession {
       firstAudioAt: null,
       abort: new AbortController(),
       spoken: [],
+      mark: 0,
       endCall: false,
     };
     this.turn = turn;
-    const chunker = new SpeechChunker();
+    this.stream(turn, new SpeechChunker(), 0);
+  }
+
+  /**
+   * One model round of a reply. With Dynamic Content workflows the model may
+   * answer with tool calls (enter a workflow, move to a node, read data, run an
+   * action): they are answered and the reply goes on in the next round.
+   */
+  private stream(turn: Turn, chunker: SpeechChunker, round: number): void {
+    const workflows = this.workflows;
     openaiChatStream({
       task: 'crm.call_assistant',
       messages: [{ role: 'system', content: this.system }, ...this.history],
+      ...(workflows ? { tools: workflows.tools() } : {}),
       model: this.model || undefined,
       temperature: 0.5,
       max_tokens: REPLY_MAX_TOKENS,
@@ -180,20 +213,49 @@ export class AiCallSession {
         for (const piece of chunker.push(delta)) this.speakPiece(turn, piece);
       },
     })
-      .then((result) => {
+      .then(async (result) => {
         if (this.turn !== turn) return;
-        const rest = chunker.finish();
-        if (rest) this.speakPiece(turn, rest);
-        turn.endCall = chunker.endRequested;
-        if (!result.ok) {
-          this.event('ERROR', `Model: ${result.message}`, undefined, 'WARN');
-          if (turn.spoken.length === 0) this.speakPiece(turn, 'Sorry, could you please say that again?');
+        if (workflows && result.ok && result.toolCalls.length > 0) {
+          if (round < CALL_WORKFLOW_LIMITS.tool_rounds) {
+            await this.useTools(turn, chunker, result.toolCalls, workflows);
+            if (this.turn === turn) this.stream(turn, chunker, round + 1);
+            return;
+          }
+          this.event('ERROR', 'The AI took too many workflow steps in one reply', undefined, 'WARN');
         }
-        const reply = turn.spoken.join(' ');
-        if (reply) this.history.push({ role: 'assistant', content: reply });
-        this.tts?.flush();
+        this.endReply(turn, chunker, result);
       })
       .catch((error: unknown) => this.event('ERROR', `Model: ${error instanceof Error ? error.message : 'failed'}`, undefined, 'WARN'));
+  }
+
+  /** Answer a round's tool calls; what was said before them goes into the history with the calls. */
+  private async useTools(turn: Turn, chunker: SpeechChunker, calls: StreamedToolCall[], workflows: CallWorkflowSession): Promise<void> {
+    const rest = chunker.finish();
+    if (rest) this.speakPiece(turn, rest);
+    const said = turn.spoken.slice(turn.mark).join(' ');
+    turn.mark = turn.spoken.length;
+    const results = await workflows.answer(calls);
+    this.history.push(
+      {
+        role: 'assistant',
+        content: said || null,
+        tool_calls: calls.map((call) => ({ id: call.id, type: 'function', function: { name: call.name, arguments: call.arguments } })),
+      },
+      ...results
+    );
+  }
+
+  private endReply(turn: Turn, chunker: SpeechChunker, result: StreamChatResult): void {
+    const rest = chunker.finish();
+    if (rest) this.speakPiece(turn, rest);
+    turn.endCall = chunker.endRequested;
+    if (!result.ok) {
+      this.event('ERROR', `Model: ${result.message}`, undefined, 'WARN');
+      if (turn.spoken.length === 0) this.speakPiece(turn, 'Sorry, could you please say that again?');
+    }
+    const reply = turn.spoken.slice(turn.mark).join(' ');
+    if (reply) this.history.push({ role: 'assistant', content: reply });
+    this.tts?.flush();
   }
 
   private speakPiece(turn: Turn, piece: string): void {
@@ -248,10 +310,9 @@ export class AiCallSession {
     if (!turn) return;
     this.turn = null;
     turn.abort.abort();
-    if (turn.spoken.length > 0) {
-      this.transcript.add('AGENT', `${turn.spoken.join(' ')} …`);
-      this.history.push({ role: 'assistant', content: turn.spoken.join(' ') });
-    }
+    if (turn.spoken.length > 0) this.transcript.add('AGENT', `${turn.spoken.join(' ')} …`);
+    const unrecorded = turn.spoken.slice(turn.mark);
+    if (unrecorded.length > 0) this.history.push({ role: 'assistant', content: unrecorded.join(' ') });
     // Text still buffered in the voice would come out with the next reply: start a fresh socket.
     this.tts?.close();
     this.tts = this.newVoice();

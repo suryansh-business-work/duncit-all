@@ -2580,7 +2580,7 @@ re-exports it under its old names.
 | `table-query` | A table’s column filters and the query run over rows in hand: the operators and their copy (`TABLE_TEXT_OPS`, `TABLE_NUMBER_OPS`, `TABLE_OPERATOR_KEYS`), a filter while it is edited (`emptyTableDraft`, `tableDraftToFilter`, `tableFilterToDraft`; whole days for dates), its words on a chip (`tableFilterLabel`), the first sort direction of a type (`tableFirstSortDir`), `readTableField` (dotted paths) and `queryTableRows` (search, filters and sort in memory, as the server would). Used by `@duncit/table` and the CRM app’s list controls. |
 | `dashboard-layout` | A saved dashboard arrangement: `normaliseDashboardSlot` (inside the twelve columns), `compareDashboardSlots` (reading order), `resolveDashboardLayout` (saved slots, then the defaults) and `swapDashboardSlots` (one place earlier or later). Used by `@duncit/dashboard` and the CRM app’s Dashboard; `crmDashboardDefaults` / `CRM_DASHBOARD_LAYOUT` / `CRM_DASHBOARD_ID` (`crm-dashboard`) are the CRM one’s widgets. |
 | `crm-lead-research` | CRM › Lead Research: the origin, approval outcome, source and discovery status keys and tones, `CRM_DISCOVERY_STATS` (every count a discovery keeps), `CRM_DECISION_NOTE_MAX`, `crmLabelOf` (a value’s copy, or the raw value this build does not know), `crmDiscoveryErrorKey`, `crmCandidatePoints`, `crmCandidateItemNames`, `crmCandidateContacts` (first phone and email, how many more) and `crmCandidateInstagram` (a handle alone still opens the profile). |
-| `crm-call` | The CRM call line (Twilio rings the agent, joins the lead, records): `CRM_CALL_STATUSES`, `crmToCallStatus`, `crmIsTerminalCallStatus`, `crmCallStatusView` (label key + tone, "On hold" for a held call), `crmMergeSegment` / `crmFilterSegments` (the live transcript; same array back when nothing changes), `crmFormatDuration`, `crmElapsedSeconds`, `crmCanStartCall`. AI Call: `CRM_AI_CALL_VOICES` (the Sarvam speakers an AI Call can use, the Tech portal’s default first), `crmAiCallVoiceLabel` ("Anushka (female)") and `crmCallNumber` ("+91 98…", a dash without a number). |
+| `crm-call` | The CRM call line (Twilio rings the agent, joins the lead, records): `CRM_CALL_STATUSES`, `crmToCallStatus`, `crmIsTerminalCallStatus`, `crmCallStatusView` (label key + tone, "On hold" for a held call; with the call's phase and direction it says whose phone is ringing, or "Incoming call"), `CRM_CALL_PHASES` / `crmToCallPhase` (AGENT_RINGING, LEAD_RINGING, CONNECTED), `crmCallMotion` (`ringing` ripple, `talking` wave, `still`), `crmMergeSegment` / `crmFilterSegments` (the live transcript; same array back when nothing changes), `crmFormatDuration`, `crmElapsedSeconds`, `crmCanStartCall`. AI Call: `CRM_AI_CALL_VOICES` (the Sarvam speakers an AI Call can use, the Tech portal’s default first), `crmAiCallVoiceLabel` ("Anushka (female)") and `crmCallNumber` ("+91 98…", a dash without a number). |
 | `crm-call-provider` | Which carrier a CRM call goes through (Twilio or Vobiz): `CRM_CALL_PROVIDERS`, `crmPickCallProvider` (the picked carrier when it is set up, else the server default), `crmConfiguredProviders`, `crmProviderSetup`, `crmProviderSupportsHold` (mute/hold: Twilio only), `crmProviderRealtimeAi` (streamed AI calls: Vobiz), `crmNotConfiguredProvider` (which carrier a *_NOT_CONFIGURED code names), `CRM_CALL_PROVIDER_FIELD_KEYS` / `CRM_CALL_PROVIDER_LABEL_KEYS` / `crmProviderTechSection` (the configure notice and its Tech portal link), `crmFormatCallCost` ("₹1.25", empty until the carrier reports it) and `crmRealtimeVoiceName`. |
 | `login-activity` | Profile › Login activity in every console and the Duncit CRM app, in words: `loginMethodOptions` / `loginMethodLabel`, `loginDeviceLabel` ("Chrome on Windows · Computer"), `loginPlaceLabel`, `loginSurfaceLabel` and `lastSignInVia` ("with password"). Whatever is not known reads "Unknown". |
 | `portal-roles` | A staff account's roles: `roleLabel`, `roleTitle`, `roleSummary` (the first role and how many more) and `portalsByRole` (the consoles each role opens, from the server's own `required_roles`). The header's role info, Profile › Access roles and the Duncit CRM app. |
@@ -2588,6 +2588,8 @@ re-exports it under its old names.
 ```ts
 crmToCallStatus('RINGING')                 // 'RINGING' — anything else the API sends reads as null
 crmCallStatusView('IN_PROGRESS', true)     // { labelKey: 'crm.call.statusOnHold', tone: 'warning' }
+crmCallStatusView('RINGING', false, 'AGENT_RINGING') // { labelKey: 'crm.call.phaseAgentRinging', tone: 'info' }
+crmCallMotion('IN_PROGRESS', 'CONNECTED')  // 'talking' — the call clock is running
 crmFormatDuration(3725)                    // '1:02:05'
 crmCanStartCall({ configured: true, from_number: '+1555', agent_number: '+9198' }, '98123') // true
 ```
@@ -5726,6 +5728,34 @@ crmLeadsDashSliceKey('Instagram'); // null: a value named by the data, shown as 
 
 Copy: the `crmLeadsDash.*` bundle of `@duncit/i18n`. Server: `server/src/modules/crm/leadDashboard`. MCP: `crm_crm_leads_dashboard`.
 Analytics portal: CRM Leads › Total leads (`lead_total`) adds every lead type and the WhatsApp leads, and links here.
+
+## CRM Your recent activity — `crm-my-activity`
+
+The "Your recent activity" card on the CRM portal's home and the Duncit CRM app's Home tab: the signed-in person's calls,
+lead stage changes and manual logs, read from `crmMyActivity` for a window of days. Today is the default period.
+
+```ts
+import { crmActivityWindow, crmActivityStep, crmActivityCanStepForward, crmActivityTiles } from '@duncit/utils';
+
+crmActivityWindow({ period: 'month', anchor: new Date(2026, 10, 20) }); // { from: '2026-11-01', to: '2026-11-30' }
+crmActivityWindow({ period: 'custom', anchor: now, from, to: null }); // null: nothing to ask for yet
+crmActivityStep({ period: 'month', anchor }, -1); // the 1st of the month before
+crmActivityTiles(report); // calls (to N people), status changes, manual logs (added / edited / deleted)
+```
+
+| Export | Shape | What it is |
+| --- | --- | --- |
+| `CRM_ACTIVITY_PERIODS` / `CRM_ACTIVITY_DEFAULT_PERIOD` | ids / `'today'` | Today, date, month, last 3 months, year, custom, in the picker's order. |
+| `CRM_ACTIVITY_STEPPED` | ids | The periods moved back and forth a unit at a time: date, month, year. |
+| `crmActivityWindow` | `(pick, now?) => { from, to } \| null` | The yyyy-MM-dd days a pick counts, never past today; null while Custom misses a day or To is before From. |
+| `crmActivityStep` / `crmActivityCanStepForward` | `(pick, ±1) => Date` / `(pick, now?) => boolean` | The anchor one day, month or year on (months and years land on the 1st); whether forward stays on or before today. |
+| `crmActivityMonthLabel` | `(yyyy-MM-01, locale?) => string` | A month point's name in the device's language ("December 2026"). |
+| `crmActivityTiles` / `crmActivityIsEmpty` | `(report) => tiles` / `(report) => boolean` | The three tiles with their hint keys and numbers; whether nothing at all was done. |
+| `crmActivityDay` | `(date) => string` | A date as yyyy-MM-dd on the device's calendar. |
+
+Copy: the `crmMyActivity.*` bundle of `@duncit/i18n`. Server: `crmMyActivity` in `server/src/modules/crm/leadDashboard`
+(calls = outbound CommunicationLog CALL rows; stage changes = `lead_status` rows of the table change log; manual logs =
+NOTE / NOTE_UPDATED / NOTE_DELETED entries of every lead's activity log), always the caller's own. MCP: `crm_crm_my_activity`.
 
 ## AI usage limits — `ai-limits`
 

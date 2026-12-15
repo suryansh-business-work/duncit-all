@@ -28,11 +28,15 @@ export interface CrmCallStatusPayload {
   direction?: string;
   duration_seconds?: number;
   contact_value?: string | null;
+  /** The lead or caller name, so an incoming call can be shown before its lead is opened. */
+  contact_name?: string | null;
   recording_url?: string | null;
   error_message?: string | null;
   mode?: 'PORTAL' | 'AI';
   /** ISO time the lead picked up — the portal's call clock starts here. */
   answered_at?: string | null;
+  /** AGENT_RINGING, LEAD_RINGING or CONNECTED: whose phone rings now (null on older calls). */
+  call_phase?: string | null;
   muted?: boolean;
   on_hold?: boolean;
   /** Set when the AI summary of a finished call changed state. */

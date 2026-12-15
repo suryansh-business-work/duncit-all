@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Chip, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { Box, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import SubtitlesIcon from '@mui/icons-material/Subtitles';
-import { formatTime } from '@duncit/app-settings';
 import { crmFilterSegments } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
 import type { TranscriptSegment } from '../../api/call.gql';
+import { TranscriptBubble } from '@duncit/ui';
 
 interface Props {
   segments: TranscriptSegment[];
@@ -17,8 +17,8 @@ interface Props {
 export const filterSegments = crmFilterSegments;
 
 /**
- * The call as it is spoken: who said it (you or the contact), when, and what,
- * with a search box. New lines are announced politely to screen readers, and
+ * The call as it is spoken, as a chat: the contact's lines on the left, yours
+ * on the right, each with when it was said, and a search box. New lines are announced politely to screen readers, and
  * the list follows the newest line unless the agent is searching.
  */
 export default function CallTranscriptPanel({ segments, enabled }: Readonly<Props>) {
@@ -65,23 +65,7 @@ export default function CallTranscriptPanel({ segments, enabled }: Readonly<Prop
         ) : (
           <Stack component="ol" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
             {shown.map((s) => (
-              <Box component="li" key={`${s.speaker}-${s.seq}`}>
-                <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                  <Chip
-                    size="small"
-                    color={s.speaker === 'AGENT' ? 'primary' : 'secondary'}
-                    label={s.speaker === 'AGENT' ? t('crm.call.speakerAgent') : t('crm.call.speakerLead')}
-                  />
-                  {s.at && (
-                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                      {formatTime(new Date(s.at))}
-                    </Typography>
-                  )}
-                </Stack>
-                <Typography variant="body2" sx={{ mt: 0.5, whiteSpace: 'pre-wrap' }}>
-                  {s.text}
-                </Typography>
-              </Box>
+              <TranscriptBubble key={`${s.speaker}-${s.seq}`} speaker={s.speaker} text={s.text} at={s.at} agentLabel={t('crm.call.speakerAgent')} leadLabel={t('crm.call.speakerLead')} />
             ))}
           </Stack>
         )}

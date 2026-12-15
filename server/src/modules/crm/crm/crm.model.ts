@@ -361,6 +361,8 @@ export type CrmDynamicFieldDoc = InferSchemaType<typeof crmDynamicFieldSchema> &
 for (const schema of [venueLeadSchema, hostLeadSchema, ecommLeadSchema]) schema.index({ geo: '2dsphere' });
 // Lead Quality Score: the listings sort by score across the whole collection.
 for (const schema of [venueLeadSchema, hostLeadSchema, ecommLeadSchema]) schema.index({ 'quality.score': -1 });
+// Your recent activity (CRM home): the manual logs one person wrote, edited or deleted.
+for (const schema of [venueLeadSchema, hostLeadSchema, ecommLeadSchema]) schema.index({ 'activity_log.created_by': 1 });
 
 export const VenueLeadModel = model('VenueLead', venueLeadSchema);
 export const HostLeadModel = model('HostLead', hostLeadSchema);

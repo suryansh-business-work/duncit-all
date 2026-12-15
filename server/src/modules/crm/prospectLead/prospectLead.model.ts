@@ -79,6 +79,8 @@ for (const schema of [creatorLeadSchema, communityLeadSchema]) {
   schema.index({ geo: '2dsphere' });
   // Lead Quality Score: the listings sort by score across the whole collection.
   schema.index({ 'quality.score': -1 });
+  // Your recent activity (CRM home): the manual logs one person wrote, edited or deleted.
+  schema.index({ 'activity_log.created_by': 1 });
 }
 
 export type CreatorLeadDoc = InferSchemaType<typeof creatorLeadSchema> & { _id: unknown };

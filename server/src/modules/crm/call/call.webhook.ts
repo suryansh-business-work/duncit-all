@@ -10,6 +10,7 @@ import { buildPortalConferenceTwiml, buildSayHangupTwiml, conferenceName } from 
 import { requireTwilioSignature } from './twilioWebhookGuard';
 import { callMediaSettings, twilioCreds } from './call.config';
 import { addAgentToConference, endCustomerLeg } from './call.conference';
+import { markCallConnected, setCallPhase } from './call.status';
 import { handleTranscriptionEvent } from './call.transcription';
 import { summarizeCallInBackground } from './call.summary';
 
@@ -24,7 +25,13 @@ const AGENT_MISSED = new Set(['busy', 'no-answer', 'failed', 'canceled']);
  * instead of leaving them on hold music, and say why on the log.
  */
 async function handleAgentLegStatus(logId: string, callStatus: string) {
-  if (!AGENT_MISSED.has(callStatus.toLowerCase())) return;
+  const status = callStatus.toLowerCase();
+  // The agent's phone joined the conference: both people are talking now.
+  if (status === 'in-progress') {
+    await markCallConnected(logId, 'PORTAL');
+    return;
+  }
+  if (!AGENT_MISSED.has(status)) return;
   const creds = await twilioCreds();
   if (creds) await endCustomerLeg(creds, logId, `The agent phone did not join the call (${callStatus}).`);
 }
@@ -60,6 +67,8 @@ export function buildCallWebhookRouter(): Router {
     const [creds, media] = await Promise.all([twilioCreds(), callMediaSettings()]);
     if (!creds) return xml(res, buildSayHangupTwiml('Sorry, this call could not be connected. Goodbye.'));
     const qs = `logId=${logId}&userId=${encodeURIComponent(userId)}&mode=PORTAL`;
+    // The lead is on: now the agent's phone rings (the screen says so until it joins).
+    setCallPhase(logId, 'AGENT_RINGING', 'PORTAL').catch((error: unknown) => logs.server.warn('twilio', 'call-phase', { error, log_id: logId }));
     // Ringing the agent must not hold up the lead's TwiML; it reports its own failure.
     addAgentToConference({ creds, logId, userId, agent }).catch((error: unknown) => {
       logs.server.error('twilio', 'agent-leg', { error, log_id: logId, msg: 'Could not ring the agent phone' });

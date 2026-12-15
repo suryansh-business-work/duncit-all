@@ -14,6 +14,7 @@ jest.mock('../../vobiz/vobiz.api', () => ({ placeVobizCall: jest.fn() }));
 jest.mock('@modules/access/user/user.model', () => ({ UserModel: { findById: jest.fn(() => ({ lean: async () => null })) } }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import { UserModel } from '@modules/access/user/user.model';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
 import { callPromptService } from '@modules/crm/callPrompt/callPrompt.service';
 import { callEventService } from '../../events/callEvent.service';
@@ -85,6 +86,12 @@ describe('crmCallSetup', () => {
     ]);
   });
 
+  it('rings the caller’s own profile phone when the VOBIZ entry has no shared agent number', async () => {
+    env = { ...VOBIZ_KEYS };
+    (UserModel.findById as jest.Mock).mockReturnValueOnce({ lean: async () => ({ auth: { phone: { number: '9000000009', extension: '+91' } } }) });
+    expect(await crmCallSetup('u1', true)).toMatchObject({ provider: 'VOBIZ', agent_number: '+919000000009', agent_source: 'PROFILE' });
+  });
+
   it('reports Twilio’s missing fields when nothing is set up (what older clients show)', async () => {
     const setup = await crmCallSetup('u1', false);
     expect(setup).toMatchObject({ configured: false, provider: null, missing: ['account_sid', 'auth_token', 'phone_number'] });
@@ -118,24 +125,45 @@ describe('startVobizPortalCall', () => {
     expect(await startVobizPortalCall({ ...lead, to: '12', agent_number: '9800000001' })).toMatchObject({ ok: false, code: 'INVALID_CONTACT_NUMBER' });
   });
 
-  it('logs the call as Vobiz, then dials the lead with path-based callbacks', async () => {
+  it('logs the call on the lead, then rings the agent’s phone first with path-based callbacks', async () => {
     env = { ...VOBIZ_KEYS };
     mockPlace.mockResolvedValue({ ok: true, callUuid: 'uuid-1' });
     const res = await startVobizPortalCall({ ...lead, agent_number: '9800000001' });
     expect(res).toMatchObject({ ok: true, code: null });
+    // The lead's number is kept for the bridge; the clock waits for the lead to answer.
     expect(mockCreate).toHaveBeenCalledWith(
-      expect.objectContaining({ provider_name: 'vobiz', contact_value: '+919876543210', metadata: expect.objectContaining({ mode: 'PORTAL', provider: 'VOBIZ', agent_number: '+919800000001' }) })
+      expect.objectContaining({
+        provider_name: 'vobiz',
+        contact_value: '+919876543210',
+        metadata: expect.objectContaining({
+          mode: 'PORTAL',
+          provider: 'VOBIZ',
+          bridge: 'AGENT_FIRST',
+          answer_on_bridge: true,
+          a_leg: 'AGENT',
+          call_phase: 'AGENT_RINGING',
+          agent_number: '+919800000001',
+          lead_number: '+919876543210',
+        }),
+      })
     );
     expect(mockPlace).toHaveBeenCalledWith(
       expect.objectContaining({ authId: 'MA_1' }),
       expect.objectContaining({
         from: '+918071000000',
-        to: '+919876543210',
+        to: '+919800000001',
         answerUrl: `https://server.test/vobiz/answer/portal/${LOG_ID}`,
         hangupUrl: `https://server.test/vobiz/hangup/${LOG_ID}`,
       })
     );
     expect(mockUpdate).toHaveBeenCalledWith(LOG_ID, { external_id: 'uuid-1' });
+  });
+
+  it('falls back to the VOBIZ entry’s shared phone for an agent with no profile phone', async () => {
+    env = { ...VOBIZ_KEYS, VOBIZ_AGENT_PHONE_NUMBER: '9800000002' };
+    mockPlace.mockResolvedValue({ ok: true, callUuid: 'uuid-1' });
+    await startVobizPortalCall(lead);
+    expect(mockPlace.mock.calls[0][1].to).toBe('+919800000002');
   });
 
   it('marks the log FAILED with Vobiz’s reason when the dial is refused', async () => {
@@ -183,5 +211,7 @@ describe('stream tokens', () => {
     expect(verifyStreamToken(url.searchParams.get('token') ?? '')).toEqual({ logId: LOG_ID, kind: 'AI' });
     expect(verifyStreamToken('forged.token')).toBeNull();
     expect(vobizUrls('https://s', 'L').recording).toBe('https://s/vobiz/recording/L');
+    expect(vobizUrls('https://s', 'L').dialEvent).toBe('https://s/vobiz/dial-event/L');
+    expect(vobizUrls('https://s', 'L').notice).toBe('https://s/vobiz/notice/L');
   });
 });

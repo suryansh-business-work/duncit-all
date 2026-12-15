@@ -29,6 +29,7 @@ export type NavTarget =
         | 'LeadStages'
         | 'LeadResearch'
         | 'CallPrompts'
+        | 'CallWorkflows'
         | 'ServicesOffered'
         | 'LeadQualitySettings'
         | 'DynamicFields'
@@ -257,6 +258,12 @@ export const CRM_NAV: readonly NavItem[] = [
         labelKey: 'shell.nav.staticContent',
         icon: m('phone-in-talk'),
         target: { type: 'screen', screen: 'CallPrompts' },
+      },
+      {
+        key: 'dynamicContent',
+        labelKey: 'crm.callWorkflow.nav',
+        icon: m('account-tree'),
+        target: { type: 'screen', screen: 'CallWorkflows' },
       },
     ],
   },

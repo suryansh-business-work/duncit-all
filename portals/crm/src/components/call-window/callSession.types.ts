@@ -1,4 +1,4 @@
-import type { CrmCallProvider } from '@duncit/utils';
+import type { CrmCallPhase, CrmCallProvider } from '@duncit/utils';
 import type { CrmLeadEntityType } from '../../api/crm.types';
 import type { TranscriptSegment } from '../../api/call.gql';
 import type { CallStatus } from '../../lib/callSocket';
@@ -19,8 +19,12 @@ export interface CallSessionState {
   lead: CallLead | null;
   logId: string | null;
   status: CallStatus | null;
-  /** ISO time the contact picked up. */
+  /** ISO time both people were on the line: the call clock starts here. */
   answeredAt: string | null;
+  /** Whose phone is ringing while the call is put through; null on older calls. */
+  phase: CrmCallPhase | null;
+  /** INBOUND for a call coming in; OUTBOUND (or null before one is placed) otherwise. */
+  direction: string | null;
   muted: boolean;
   onHold: boolean;
   segments: TranscriptSegment[];

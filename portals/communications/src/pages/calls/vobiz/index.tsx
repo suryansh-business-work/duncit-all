@@ -5,6 +5,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { DateWindowForm, windowEndingToday, type DateWindowValues } from '../../msg91-otp/date-window';
 import CallDrawer from '../drawer';
 import VobizCreditCard from '../VobizCreditCard';
+import { NO_NUMBER_FILTER, NumberFilterForm, type NumberFilterValues } from './number-filter';
 import RecordsSummary from './RecordsSummary';
 import RecordsTable from './RecordsTable';
 import { useCallLookup } from './useCallLookup';
@@ -15,13 +16,15 @@ export const VOBIZ_MAX_DAYS = 90;
 
 /**
  * Calls › Vobiz Account: the credit and price tier, then Vobiz's own call
- * records for a window of days, with a link to the CRM call each belongs to.
+ * records for a window of days and, optionally, one caller or callee number,
+ * with a link to the CRM call each belongs to.
  */
 export default function VobizAccountPage() {
   const { t } = useTranslation();
   const [range, setRange] = useState<DateWindowValues>(() => windowEndingToday(7));
+  const [numbers, setNumbers] = useState<NumberFilterValues>(NO_NUMBER_FILTER);
   const refetchRef = useRef<(() => void) | null>(null);
-  const { fetchRows, page } = useVobizRecords(range);
+  const { fetchRows, page } = useVobizRecords(range, numbers);
   const lookup = useCallLookup();
 
   // "Load" on the same days re-reads Vobiz: records arrive while the page is open.
@@ -47,6 +50,7 @@ export default function VobizAccountPage() {
         onSubmit={onRange}
         tooWideKey="tech.calls.rangeTooWide"
       />
+      <NumberFilterForm initial={numbers} onSubmit={setNumbers} />
       <RecordsSummary page={page} />
       <RecordsTable fetchRows={fetchRows} refetchRef={refetchRef} onOpenCall={lookup.open} />
       <CallDrawer log={lookup.log} onClose={lookup.close} onUpdated={lookup.update} />

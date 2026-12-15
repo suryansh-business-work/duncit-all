@@ -3,6 +3,8 @@ import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import type { CallLead } from '@/features/calls/callLine';
 import { AI_CALL_POLL_MS } from '@/features/calls/useAiCall';
 import * as docs from '@/graphql/call';
+import { CrmAppCreateCallPromptDocument } from '@/graphql/callPrompts';
+import { CrmAppCallWorkflowsDocument } from '@/graphql/callWorkflows';
 import { gqlRequest } from '@/services/graphql.client';
 import { renderWithTheme } from '@/test-utils';
 import { AiCallSheet } from '../call/AiCallSheet';
@@ -71,6 +73,7 @@ const serve = (overrides: Map<unknown, Handler> = new Map()) =>
       return { startCrmAiCall: { ok: true, message: '', code: null, log_id: 'log1' } };
     if (doc === docs.CrmAppReconcileCallDocument)
       return { reconcileCrmCall: { ok: true, status: 'RINGING' } };
+    if (doc === CrmAppCallWorkflowsDocument) return { crmCallWorkflows: [] };
     throw new Error('unexpected operation');
   });
 const callsTo = (doc: unknown) => request.mock.calls.filter(([d]) => d === doc);
@@ -343,5 +346,114 @@ describe('AiCallSheet', () => {
     serve();
     fireEvent.press(screen.getByTestId('state-retry'));
     expect(await screen.findByTestId('ai-call-prompt-p1')).toBeOnTheScreen();
+  });
+});
+
+describe('AiCallSheet — Add Static Content and the Dynamic Content', () => {
+  const NEW_PROMPT = { id: 'p9', name: 'Quick pitch', language: 'auto' };
+  /** No active prompt until one is added here; then the server lists it. */
+  const noPromptsYet = (create: Handler) => {
+    let added = false;
+    serve(
+      new Map<unknown, Handler>([
+        [
+          docs.CrmAppAiCallSetupDocument,
+          () => ({ ...SETUP, crmCallPrompts: added ? [NEW_PROMPT] : [] }),
+        ],
+        [
+          CrmAppCreateCallPromptDocument,
+          (vars) => {
+            const answer = create(vars);
+            added = true;
+            return answer;
+          },
+        ],
+      ]),
+    );
+  };
+
+  it('adds Static Content when none is active, then calls with it picked', async () => {
+    noPromptsYet(() => ({ createCrmCallPrompt: { id: 'p9' } }));
+    open();
+    fireEvent.press(await screen.findByTestId('ai-call-add-prompt'));
+    expect(screen.getByTestId('ai-call-quick-prompt')).toBeOnTheScreen();
+    await act(async () => fireEvent.press(screen.getByTestId('prompt-save')));
+    expect(callsTo(CrmAppCreateCallPromptDocument)).toHaveLength(0);
+    fireEvent.changeText(screen.getByTestId('prompt-name'), 'Quick pitch');
+    fireEvent.changeText(
+      screen.getByTestId('prompt-context'),
+      'Introduce Duncit pods to the owner.',
+    );
+    await act(async () => fireEvent.press(screen.getByTestId('prompt-save')));
+    expect(callsTo(CrmAppCreateCallPromptDocument)[0]?.[1]).toEqual({
+      input: {
+        name: 'Quick pitch',
+        description: '',
+        language: 'auto',
+        context: 'Introduce Duncit pods to the owner.',
+        is_active: true,
+      },
+    });
+    expect(callsTo(docs.CrmAppAiCallSetupDocument)).toHaveLength(2);
+    expect(screen.queryByTestId('ai-call-quick-prompt')).toBeNull();
+    expect(screen.queryByTestId('ai-call-no-prompts')).toBeNull();
+    await start();
+    expect(callsTo(docs.CrmAppStartAiCallDocument)[0]?.[1]).toMatchObject({ prompt_id: 'p9' });
+  });
+
+  it('keeps the form with the reason when the Static Content cannot be saved, and cancels back to the call', async () => {
+    noPromptsYet(() => Promise.reject(new Error('Name already used')));
+    open();
+    fireEvent.press(await screen.findByTestId('ai-call-add-prompt'));
+    fireEvent.changeText(screen.getByTestId('prompt-name'), 'Quick pitch');
+    fireEvent.changeText(
+      screen.getByTestId('prompt-context'),
+      'Introduce Duncit pods to the owner.',
+    );
+    await act(async () => fireEvent.press(screen.getByTestId('prompt-save')));
+    expect(screen.getByTestId('ai-call-quick-prompt-error')).toHaveTextContent(/Name already used/);
+    fireEvent.press(screen.getByTestId('ai-call-quick-prompt-cancel'));
+    expect(screen.queryByTestId('ai-call-quick-prompt')).toBeNull();
+    expect(screen.getByTestId('ai-call-no-prompts')).toBeOnTheScreen();
+  });
+
+  it('names the active Dynamic Content the AI may use, read only, until the call is placed', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [
+          CrmAppCallWorkflowsDocument,
+          () => ({
+            crmCallWorkflows: [
+              { id: 'w1', name: 'Venue follow-up', entry_conditions: 'x', is_active: true },
+              { id: 'w2', name: 'Host intro', entry_conditions: 'y', is_active: true },
+            ],
+          }),
+        ],
+      ]),
+    );
+    open();
+    expect(await screen.findByTestId('ai-call-workflows')).toHaveTextContent(
+      'The AI can use these workflows: Venue follow-up, Host intro',
+    );
+    expect(callsTo(CrmAppCallWorkflowsDocument)[0]?.[1]).toEqual({ filter: { is_active: true } });
+    await pickAndStart();
+    expect(screen.queryByTestId('ai-call-workflows')).toBeNull();
+  });
+
+  it('shows no Dynamic Content line when none is active or they cannot be read, and logs the failure', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    serve(
+      new Map<unknown, Handler>([
+        [CrmAppCallWorkflowsDocument, () => Promise.reject(new Error('Forbidden'))],
+      ]),
+    );
+    open();
+    await screen.findByTestId('ai-call-prompt-p1');
+    expect(screen.queryByTestId('ai-call-workflows')).toBeNull();
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('crm-app/ActiveWorkflowsInfo/workflowsUnavailable'),
+      expect.anything(),
+    );
+    warn.mockRestore();
   });
 });

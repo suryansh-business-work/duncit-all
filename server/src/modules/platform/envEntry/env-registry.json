@@ -633,6 +633,7 @@
       "usedIn": [
         "server/src/modules/crm/call/call.setup.ts",
         "server/src/modules/crm/call/realtime/realtime.settings.ts",
+        "server/src/modules/crm/call/telephony/telephonyApps.service.ts",
         "server/src/modules/crm/call/vobiz/vobiz.config.ts",
         "server/src/modules/crm/call/vobiz/vobiz.signature.ts"
       ],
@@ -656,6 +657,7 @@
           "label": "Auth Token",
           "hint": "From the Vobiz console",
           "secret": true,
+          "writeOnly": true,
           "envKey": "VOBIZ_AUTH_TOKEN",
           "description": "Authenticates calls to the Vobiz API and verifies the signature on every Vobiz webhook.",
           "validation": {

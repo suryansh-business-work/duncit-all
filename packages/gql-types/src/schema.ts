@@ -19041,6 +19041,8 @@ export type EnvFieldDef = {
   usedIn: Array<Scalars['String']['output']>;
   /** How the value is checked when it is saved. */
   validation: EnvFieldValidation;
+  /** A secret that is never sent back once saved, not even here: secrets says whether it is set, and a new value replaces it. */
+  writeOnly: Scalars['Boolean']['output'];
 };
 
 /** A field's save-time check. type: text, url, hostname, email, phone, number, bool, json, pem, list or fingerprints. */

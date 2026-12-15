@@ -45767,6 +45767,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "tech.environment.uploaded": "Uploaded",
   "tech.environment.vobizConnectionHint": "Reads this account’s balance and price tier from Vobiz with the Auth ID and Auth Token. Nothing is spent. The test call below places a real, billed call.",
   "tech.environment.whatsappNumberOptional": "WhatsApp number (optional)",
+  "tech.environment.writeOnlySaved": "Saved. It is never shown again; type a new one only to replace it.",
   "tech.errorBoundaries.caught": "Crash",
   "tech.errorBoundaries.componentStack": "Component stack",
   "tech.errorBoundaries.description": "Every page or screen that crashed into an error boundary on mWeb, the native app or a portal, and every Report an Issue pressed on one — scrubbed of tokens and personal data. Rows follow the telemetry retention window.",

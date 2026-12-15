@@ -10,6 +10,7 @@ import ServicesChart from './ServicesChart';
 import SuperCategoryChart from './SuperCategoryChart';
 import { rangeToWindow, type DashboardRange, type DateWindow } from './dashboardConfig';
 import { useDashboardData } from './useDashboardData';
+import MyActivityCard from './my-activity/MyActivityCard';
 import { CRM_DASHBOARD_ID, CRM_DASHBOARD_LAYOUT, parseApiError } from '@duncit/utils';
 
 export default function DashboardPage() {
@@ -92,6 +93,9 @@ export default function DashboardPage() {
               </Typography>
             </Box>
           </Stack>
+
+          {/* The person's own work first, with its own period (Today until another is picked). */}
+          <MyActivityCard />
 
           {/* The date window drives every widget, so it stays page-level. */}
           <RangeFilter

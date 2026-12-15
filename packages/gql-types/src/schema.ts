@@ -29095,6 +29095,8 @@ export type Mutation = {
    * on: a call id is guessable, and this writes into a conversation.
    */
   attachStaffCallRecording: Scalars['Boolean']['output'];
+  /** Points a Vobiz number at a pushed application. Needs confirm: true: calls to that number are answered by it from then on. */
+  attachTelephonyNumber: Array<TelephonyNumber>;
   /** Signs an open session in with a saved account. The password never leaves the server. */
   authenticateSimulatorSession: SimulatorSession;
   /** Cuts waits, zooms on presses and titles the chapters, from what was recorded. */
@@ -29270,6 +29272,8 @@ export type Mutation = {
   checkSocialDraftQuality: SocialPostQuality;
   /** Have the AI judge up to 10 posts on the calendar's quality parameters and keep the result. One that cannot be checked says why. */
   checkSocialPostsQuality: Array<SocialQualityCheckResult>;
+  /** Reads each pushed application back from Vobiz and marks it in sync, drifted or unreadable. Vobiz is not changed. */
+  checkTelephonyApps: TelephonyApps;
   /** CI: a runner claims its shard of a dispatched run. */
   claimStressRun: StressClaimResult;
   /** Agent picks up an unassigned chat — announced as a SYSTEM bubble. */
@@ -29989,6 +29993,8 @@ export type Mutation = {
    * link. Use only words from podBannerTarget and from the user.
    */
   designPodBanner: PodBanner;
+  /** Takes a number off its application (the number stays on the account). Needs confirm: true. */
+  detachTelephonyNumber: Array<TelephonyNumber>;
   disableAiPromptPublicShare: AiPromptShare;
   /** Turn a tester group's public invitation link off: nobody can join by it any more. Tech/Super admin only. */
   disableTestFlightPublicLink: TestFlightPage;
@@ -30279,6 +30285,8 @@ export type Mutation = {
   importSocialFollowers: SocialFollowerRead;
   /** Load logs from an export file, matched on the id each row carries. */
   importTelemetryLogs: TelemetryLogImportResult;
+  /** Reads every application from Vobiz into this list: known ones get a fresh snapshot, new ones become rows. Vobiz is not changed. */
+  importTelephonyApps: TelephonyImportResult;
   /**
    * Bulk-add keys for a surface from a fallback bundle, so a new page's strings
    * appear in the admin automatically instead of being typed by hand. Existing
@@ -30662,6 +30670,8 @@ export type Mutation = {
    * refuses a version code lower than the track has, and the row says so. Tech/Super admin only.
    */
   pushAppBuildToPlayStore: AppBuild;
+  /** Creates or updates the application on Vobiz. Needs confirm: true; on production it changes the live carrier. */
+  pushTelephonyApp: TelephonyApp;
   /** Queue one message for several followers. It goes only to those whose bulk_reason is READY, one by one. */
   queueSocialFollowerMessages: SocialFollowerBulk;
   raiseBouncerSos: BouncerSosAlert;
@@ -31529,6 +31539,8 @@ export type Mutation = {
   /** Save part of your chat setup. Anything omitted is left as it was. */
   saveStaffChatState: StaffChatState;
   saveTeamStructure: TeamStructure;
+  /** Adds or edits an application in Duncit only; Vobiz is not changed until it is pushed. */
+  saveTelephonyApp: TelephonyApp;
   /**
    * Replace one language's subtitles with cues written by hand (in time order,
    * not overlapping, at most 2000). The track becomes READY and EDITED, and is
@@ -33700,6 +33712,13 @@ export type MutationAttachE2eRunVideosArgs = {
 export type MutationAttachStaffCallRecordingArgs = {
   call_id: Scalars['ID']['input'];
   url: Scalars['String']['input'];
+};
+
+
+export type MutationAttachTelephonyNumberArgs = {
+  app_id: Scalars['ID']['input'];
+  confirm?: InputMaybe<Scalars['Boolean']['input']>;
+  number: Scalars['String']['input'];
 };
 
 
@@ -36049,6 +36068,12 @@ export type MutationDesignPodBannerArgs = {
 };
 
 
+export type MutationDetachTelephonyNumberArgs = {
+  confirm?: InputMaybe<Scalars['Boolean']['input']>;
+  number: Scalars['String']['input'];
+};
+
+
 export type MutationDisableAiPromptPublicShareArgs = {
   id: Scalars['ID']['input'];
 };
@@ -37464,6 +37489,12 @@ export type MutationPushAppBuildToPlayStoreArgs = {
   id: Scalars['ID']['input'];
   rollout_pct?: InputMaybe<Scalars['Int']['input']>;
   track: PlayStoreTrack;
+};
+
+
+export type MutationPushTelephonyAppArgs = {
+  confirm?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -39320,6 +39351,11 @@ export type MutationSaveTeamStructureArgs = {
   description?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
+};
+
+
+export type MutationSaveTelephonyAppArgs = {
+  input: TelephonyAppInput;
 };
 
 
@@ -54785,6 +54821,8 @@ export type Query = {
   previewCrmLeadQualityBulk: CrmLeadQualityBulkPreview;
   /** An email as somebody would read it, with what it uses and what nothing fills. */
   previewEmailCampaign: EmailCampaignPreview;
+  /** What pushing one application would change on Vobiz, read live from Vobiz. Changes nothing. */
+  previewTelephonyApp: TelephonyPushPreview;
   /** Public: what a coupon code would do to a cart. Places nothing and counts nothing. */
   previewVenueFoodCoupon: VenueFoodCouponPreview;
   /** Public: the apps read it to time the cart nudge. */
@@ -55610,8 +55648,14 @@ export type Query = {
   telemetryLogsExport: Array<TelemetryLog>;
   telemetryLogsTable: TelemetryLogTablePage;
   telemetrySettings: TelemetrySettings;
+  /** This environment's Vobiz applications with every URL to paste into Vobiz and their sync state. Reads nothing from Vobiz. */
+  telephonyApps: TelephonyApps;
+  /** Every number on the Vobiz account and the application it answers with, read live. */
+  telephonyNumbers: Array<TelephonyNumber>;
   /** An application's TestFlight builds and tester groups, live from Apple, and which groups it may use. Tech/Super admin only. */
   testFlight: TestFlightPage;
+  /** Checks that each URL of an application is reachable and refuses unsigned callers (and the AI stream for AI apps). No call is placed or logged. */
+  testTelephonyApp: TelephonyProbeResult;
   /** Every unit, E2E and stress run that is queued or going right now, with how long each should take. Read-only. */
   testsLiveRuns: TestsLiveRuns;
   /** The confidence score, coverage, scenario coverage and the latest of every kind of run. */
@@ -55869,8 +55913,12 @@ export type Query = {
   videoGenShares: Array<VideoGenShare>;
   /** The Vobiz account's balance and price tier, read live from Vobiz. */
   vobizAccount: VobizAccount;
-  /** Vobiz's own call records with their cost. Dates are YYYY-MM-DD and need both ends. */
+  /** One call's record (CDR) from Vobiz by its CallUUID: both numbers, direction, ring and talk time, cost, hangup cause. Null until Vobiz has written it. */
+  vobizCallRecord?: Maybe<VobizCallRecord>;
+  /** Vobiz's own call records with their cost. Dates are YYYY-MM-DD and need both ends; from_number and to_number narrow to one number (E.164). */
   vobizCallRecords: VobizCallRecordPage;
+  /** A call's live status on Vobiz (ringing, in-progress…), or null once it is no longer live. */
+  vobizLiveCallStatus?: Maybe<Scalars['String']['output']>;
   /** Every linked WhatsApp account, the first one first; refresh asks the gateway about each before answering. */
   waAccounts: Array<WaConnection>;
   /** Latest AI tagging job. */
@@ -60954,6 +61002,11 @@ export type QueryPreviewEmailCampaignArgs = {
 };
 
 
+export type QueryPreviewTelephonyAppArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type QueryPreviewVenueFoodCouponArgs = {
   input: PreviewVenueFoodCouponInput;
 };
@@ -62498,6 +62551,11 @@ export type QueryTestFlightArgs = {
 };
 
 
+export type QueryTestTelephonyAppArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type QueryTicketArgs = {
   id: Scalars['ID']['input'];
 };
@@ -63089,11 +63147,23 @@ export type QueryVideoGenSharesArgs = {
 };
 
 
+export type QueryVobizCallRecordArgs = {
+  call_uuid: Scalars['String']['input'];
+};
+
+
 export type QueryVobizCallRecordsArgs = {
   end_date?: InputMaybe<Scalars['String']['input']>;
+  from_number?: InputMaybe<Scalars['String']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
   per_page?: InputMaybe<Scalars['Int']['input']>;
   start_date?: InputMaybe<Scalars['String']['input']>;
+  to_number?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryVobizLiveCallStatusArgs = {
+  call_uuid: Scalars['String']['input'];
 };
 
 
@@ -77017,6 +77087,148 @@ export type TelemetryUserImportInput = {
   name?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
   roles?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** One Vobiz voice application as this environment manages it. */
+export type TelephonyApp = {
+  __typename?: 'TelephonyApp';
+  ai_prompt_id: Scalars['String']['output'];
+  answer: TelephonyHook;
+  attached_numbers: Array<Scalars['String']['output']>;
+  /** How the saved application differs from the Vobiz copy last read (every field before the first push). */
+  changes: Array<TelephonyFieldChange>;
+  default_endpoint_app: Scalars['Boolean']['output'];
+  description: Scalars['String']['output'];
+  fallback: TelephonyHook;
+  hangup: TelephonyHook;
+  /** Null for a purpose shown with its defaults but not saved yet. */
+  id?: Maybe<Scalars['ID']['output']>;
+  label: Scalars['String']['output'];
+  /** ISO time. */
+  last_synced_at?: Maybe<Scalars['String']['output']>;
+  last_synced_by?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  public_uri: Scalars['Boolean']['output'];
+  purpose: Scalars['String']['output'];
+  recording_enabled: Scalars['Boolean']['output'];
+  /** The application's id on Vobiz. Null until it is pushed or imported. */
+  remote_app_id?: Maybe<Scalars['String']['output']>;
+  stream_enabled: Scalars['Boolean']['output'];
+  streams: Scalars['Boolean']['output'];
+  sync_message: Scalars['String']['output'];
+  /** never_synced, in_sync, drift or error. */
+  sync_status: Scalars['String']['output'];
+};
+
+export type TelephonyAppInput = {
+  /** ai_calls only: the AI Call Prompt incoming callers hear. */
+  ai_prompt_id?: InputMaybe<Scalars['String']['input']>;
+  /** Replaces the computed Answer URL. Needed for custom; leave empty to use the computed one. */
+  answer_override?: InputMaybe<Scalars['String']['input']>;
+  default_endpoint_app?: InputMaybe<Scalars['Boolean']['input']>;
+  fallback_override?: InputMaybe<Scalars['String']['input']>;
+  hangup_override?: InputMaybe<Scalars['String']['input']>;
+  /** The application to edit. Omit to add one. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** POST (default) or GET, for all three webhooks. */
+  method?: InputMaybe<Scalars['String']['input']>;
+  /** Letters, digits, - and _ only, at most 64. */
+  name: Scalars['String']['input'];
+  public_uri?: InputMaybe<Scalars['Boolean']['input']>;
+  /** crm_calls, ai_calls, inbound_support or custom. */
+  purpose: Scalars['String']['input'];
+  recording_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** ai_calls only: answer with the real-time audio stream. */
+  stream_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type TelephonyApps = {
+  __typename?: 'TelephonyApps';
+  apps: Array<TelephonyApp>;
+  base_url: Scalars['String']['output'];
+  /** production, staging or local, read from this server's own base URL. */
+  env: Scalars['String']['output'];
+  purposes: Array<TelephonyPurposeDef>;
+};
+
+/** A field where Duncit's application and the Vobiz copy differ. */
+export type TelephonyFieldChange = {
+  __typename?: 'TelephonyFieldChange';
+  field: Scalars['String']['output'];
+  local: Scalars['String']['output'];
+  remote: Scalars['String']['output'];
+};
+
+/** One webhook of an application: the server route it uses and the URL Vobiz is given. */
+export type TelephonyHook = {
+  __typename?: 'TelephonyHook';
+  method: Scalars['String']['output'];
+  /** A URL typed by hand that replaces the computed one. Empty when the computed URL is used. */
+  override_url: Scalars['String']['output'];
+  /** The route on this server, from the purpose registry. Null for a custom application. */
+  path?: Maybe<Scalars['String']['output']>;
+  /** The URL Vobiz is given: the override, else this server's base URL plus the path. */
+  url: Scalars['String']['output'];
+};
+
+export type TelephonyImportResult = {
+  __typename?: 'TelephonyImportResult';
+  apps: Array<TelephonyApp>;
+  base_url: Scalars['String']['output'];
+  /** How many of them were new rows. */
+  created: Scalars['Int']['output'];
+  env: Scalars['String']['output'];
+  /** How many applications Vobiz listed. */
+  imported: Scalars['Int']['output'];
+  purposes: Array<TelephonyPurposeDef>;
+};
+
+export type TelephonyNumber = {
+  __typename?: 'TelephonyNumber';
+  /** The Duncit row of that application, when it is one of ours. */
+  app_id?: Maybe<Scalars['ID']['output']>;
+  app_name?: Maybe<Scalars['String']['output']>;
+  number: Scalars['String']['output'];
+  /** The Vobiz application the number answers with, or null. */
+  remote_app_id?: Maybe<Scalars['String']['output']>;
+};
+
+export type TelephonyProbeCheck = {
+  __typename?: 'TelephonyProbeCheck';
+  message: Scalars['String']['output'];
+  /** answer, hangup, fallback or stream. */
+  name: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+  status?: Maybe<Scalars['Int']['output']>;
+  url: Scalars['String']['output'];
+};
+
+export type TelephonyProbeResult = {
+  __typename?: 'TelephonyProbeResult';
+  checks: Array<TelephonyProbeCheck>;
+  ok: Scalars['Boolean']['output'];
+};
+
+/** What an application is for, from the purpose registry. */
+export type TelephonyPurposeDef = {
+  __typename?: 'TelephonyPurposeDef';
+  description: Scalars['String']['output'];
+  inbound: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  purpose: Scalars['String']['output'];
+  streams: Scalars['Boolean']['output'];
+};
+
+/** What a push would change on Vobiz, read live. */
+export type TelephonyPushPreview = {
+  __typename?: 'TelephonyPushPreview';
+  changes: Array<TelephonyFieldChange>;
+  /** True when the push creates the application on Vobiz. */
+  creates: Scalars['Boolean']['output'];
+  env: Scalars['String']['output'];
+  /** Why the push would be refused (a wrong host, a missing URL), or null. */
+  problem?: Maybe<Scalars['String']['output']>;
+  production_warning: Scalars['Boolean']['output'];
 };
 
 export type TestFlightBuild = {

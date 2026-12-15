@@ -3,12 +3,13 @@ import { Schema, model, type InferSchemaType } from 'mongoose';
 /**
  * One thing that happened on a CRM call: a carrier webhook, a status change,
  * an AI turn with its latency, a recording stored, the cost read back, an
- * error. The Communications portal reads these as each call's timeline and as
- * one log across every call. Never holds a credential; a phone number appears
+ * error, a step the AI took through a Dynamic Content workflow. The
+ * Communications portal reads these as each call's timeline and as one log
+ * across every call. Never holds a credential; a phone number appears
  * only where the call log itself already holds it.
  */
 
-export const CALL_EVENT_KINDS = ['PLACED', 'STATUS', 'WEBHOOK', 'STREAM', 'AI_TURN', 'RECORDING', 'COST', 'CONTROL', 'ERROR'] as const;
+export const CALL_EVENT_KINDS = ['PLACED', 'STATUS', 'WEBHOOK', 'STREAM', 'AI_TURN', 'RECORDING', 'COST', 'CONTROL', 'ERROR', 'WORKFLOW'] as const;
 export type CallEventKind = (typeof CALL_EVENT_KINDS)[number];
 
 export const CALL_EVENT_LEVELS = ['INFO', 'WARN', 'ERROR'] as const;

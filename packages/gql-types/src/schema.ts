@@ -14310,6 +14310,185 @@ export type CrmCallStats = {
   to: Scalars['String']['output'];
 };
 
+/**
+ * A Dynamic Content workflow for AI Calls. Beside the Static Content prompt,
+ * every active workflow is offered to the AI on each call; it enters the one
+ * whose entry conditions match the conversation and walks its branches.
+ */
+export type CrmCallWorkflow = {
+  __typename?: 'CrmCallWorkflow';
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by?: Maybe<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  /** When the AI should pick this workflow, in plain words. */
+  entry_conditions: Scalars['String']['output'];
+  graph: CrmCallWorkflowGraph;
+  id: Scalars['ID']['output'];
+  is_active: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+  updated_by?: Maybe<Scalars['String']['output']>;
+};
+
+/** The CRM actions an action node may run, each through the CRM's own service and checks. */
+export type CrmCallWorkflowAction =
+  /** Adds a manual log to the lead with what the AI heard, or data.note. */
+  | 'add_note'
+  /** Adds a reminder for the call owner to call back, at the time the person gave or data.callback_in_hours from now. */
+  | 'schedule_callback'
+  /** Moves the lead forward to data.stage (a lead never moves back). */
+  | 'set_lead_stage';
+
+/** The live data a data node may read. Contact numbers, emails, GST, bank and ID numbers are never read. */
+export type CrmCallWorkflowDataSource =
+  /** The name of the CRM user the AI calls for. */
+  | 'agent_profile'
+  /** The lead's name, type, city, stage, priority, tags and type-specific profile fields. */
+  | 'lead_profile'
+  /** The lead's current stage and the stages it may still move to. */
+  | 'lead_stage'
+  /** The lead's notes field and its latest manual logs. */
+  | 'notes'
+  /** The lead's last five calls with their AI summaries, outcomes and follow-ups. */
+  | 'previous_calls';
+
+export type CrmCallWorkflowEdge = {
+  __typename?: 'CrmCallWorkflowEdge';
+  data: CrmCallWorkflowEdgeData;
+  id: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  target: Scalars['String']['output'];
+};
+
+export type CrmCallWorkflowEdgeData = {
+  __typename?: 'CrmCallWorkflowEdgeData';
+  /** When to take this arrow, in plain words. Required when its node has more than one arrow out. */
+  condition?: Maybe<Scalars['String']['output']>;
+};
+
+export type CrmCallWorkflowEdgeDataInput = {
+  condition?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CrmCallWorkflowEdgeInput = {
+  data?: InputMaybe<CrmCallWorkflowEdgeDataInput>;
+  id: Scalars['String']['input'];
+  /** The id of the node the arrow leaves. */
+  source: Scalars['String']['input'];
+  /** The id of the node the arrow points at. */
+  target: Scalars['String']['input'];
+};
+
+export type CrmCallWorkflowFilter = {
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Matches the name, description or entry conditions. */
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A call workflow's drawing, in React Flow's JSON shape. */
+export type CrmCallWorkflowGraph = {
+  __typename?: 'CrmCallWorkflowGraph';
+  edges: Array<CrmCallWorkflowEdge>;
+  nodes: Array<CrmCallWorkflowNode>;
+};
+
+/** Up to 60 nodes and 150 arrows; one start node, and every node reachable from it. */
+export type CrmCallWorkflowGraphInput = {
+  edges: Array<CrmCallWorkflowEdgeInput>;
+  nodes: Array<CrmCallWorkflowNodeInput>;
+};
+
+export type CrmCallWorkflowNode = {
+  __typename?: 'CrmCallWorkflowNode';
+  data: CrmCallWorkflowNodeData;
+  id: Scalars['String']['output'];
+  position: CrmCallWorkflowPosition;
+  type: CrmCallWorkflowNodeType;
+};
+
+/** A node's settings. Which fields matter depends on the node type. */
+export type CrmCallWorkflowNodeData = {
+  __typename?: 'CrmCallWorkflowNodeData';
+  action?: Maybe<CrmCallWorkflowAction>;
+  callback_in_hours?: Maybe<Scalars['Int']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
+  source?: Maybe<CrmCallWorkflowDataSource>;
+  stage?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+};
+
+export type CrmCallWorkflowNodeDataInput = {
+  /** Required on an action node. */
+  action?: InputMaybe<CrmCallWorkflowAction>;
+  /** A schedule_callback action's delay when the person gives no time (1 to 2160 hours; default 24). */
+  callback_in_hours?: InputMaybe<Scalars['Int']['input']>;
+  /** A short name shown on the node; also the reminder title or note heading of an action. */
+  label?: InputMaybe<Scalars['String']['input']>;
+  /** A schedule_callback or add_note action's default note. */
+  note?: InputMaybe<Scalars['String']['input']>;
+  /** Required on a data node. */
+  source?: InputMaybe<CrmCallWorkflowDataSource>;
+  /** Required on a set_lead_stage action: one of the lead type's stages. */
+  stage?: InputMaybe<Scalars['String']['input']>;
+  /** The say line, the ask question, the condition to check or the end's closing line (max 1000 characters). */
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CrmCallWorkflowNodeInput = {
+  data?: InputMaybe<CrmCallWorkflowNodeDataInput>;
+  /** Unique in the workflow, 1 to 64 characters. */
+  id: Scalars['String']['input'];
+  position: CrmCallWorkflowPositionInput;
+  type: CrmCallWorkflowNodeType;
+};
+
+/** The kind of a call workflow node, as React Flow names its node types. */
+export type CrmCallWorkflowNodeType =
+  /** Runs one allow-listed CRM action, in data.action. */
+  | 'action'
+  /** A question for the AI to ask, in data.text; its arrows branch by the answer, each with data.condition. */
+  | 'ask'
+  /** A check the AI makes, in data.text; its arrows branch by the result, each with data.condition. */
+  | 'condition'
+  /** Reads one live data source, in data.source. */
+  | 'data'
+  /** Ends the workflow; data.text is an optional closing line. */
+  | 'end'
+  /** A line or goal for the AI to say, in data.text. */
+  | 'say'
+  /** Where the workflow begins. Exactly one per workflow, with no arrows into it. */
+  | 'start';
+
+export type CrmCallWorkflowPosition = {
+  __typename?: 'CrmCallWorkflowPosition';
+  x: Scalars['Float']['output'];
+  y: Scalars['Float']['output'];
+};
+
+export type CrmCallWorkflowPositionInput = {
+  x: Scalars['Float']['input'];
+  y: Scalars['Float']['input'];
+};
+
+/** What a workflow would give the AI on a call with one lead. No call is placed. */
+export type CrmCallWorkflowPreview = {
+  __typename?: 'CrmCallWorkflowPreview';
+  data: Array<CrmCallWorkflowPreviewData>;
+  entity_type: CrmEntityType;
+  /** The exact Dynamic Content instructions the AI would read. */
+  instructions: Scalars['String']['output'];
+  lead_id: Scalars['ID']['output'];
+  workflow_id: Scalars['ID']['output'];
+};
+
+/** One live data source as the AI would read it, value as JSON text. */
+export type CrmCallWorkflowPreviewData = {
+  __typename?: 'CrmCallWorkflowPreviewData';
+  source: CrmCallWorkflowDataSource;
+  value: Scalars['String']['output'];
+};
+
 export type CrmChatMessageInput = {
   content: Scalars['String']['input'];
   role: Scalars['String']['input'];
@@ -29762,6 +29941,8 @@ export type Mutation = {
   deleteCoupon: Scalars['Boolean']['output'];
   deleteCreatorLead: Scalars['Boolean']['output'];
   deleteCrmCallPrompt: Scalars['Boolean']['output'];
+  /** Deletes a call workflow for good. Calls already running keep the copy they loaded. */
+  deleteCrmCallWorkflow: Scalars['Boolean']['output'];
   deleteCrmDynamicField: Scalars['Boolean']['output'];
   deleteCrmEmailTemplate: Scalars['Boolean']['output'];
   deleteCrmLeadMedia: Scalars['Boolean']['output'];
@@ -31446,6 +31627,8 @@ export type Mutation = {
   saveCmsPageDraft: CmsPage;
   /** Marketing managers: add a business, or change one by id. */
   saveCompetitorBusiness: CompetitorBusiness;
+  /** Creates or replaces a call workflow. The whole drawing is validated; errors name each field. */
+  saveCrmCallWorkflow: CrmCallWorkflow;
   /** Queue researched leads for review: validated, checked against every CRM lead and earlier batches for duplicates, and scored with the published model. */
   saveCrmLeadCandidates: CrmLeadCandidateSaveReport;
   /** Create or replace a lead type's draft scoring model. A draft may total under 100% but never over. Pass the revision you loaded to avoid overwriting someone else's save. */
@@ -31712,6 +31895,8 @@ export type Mutation = {
    * phone_otp_verification feature flag is on — the number must then be proved.
    */
   setContactPhoneNumber: User;
+  /** Switches a call workflow on or off for new AI calls. */
+  setCrmCallWorkflowActive: CrmCallWorkflow;
   /** Pick the header logo for CRM emails; omit id to use the Duncit brand logo again. */
   setCrmEmailPrimaryLogo: CrmEmailSettings;
   /**  Record that a proposal was carried out or dismissed.  */
@@ -35373,6 +35558,11 @@ export type MutationDeleteCreatorLeadArgs = {
 
 
 export type MutationDeleteCrmCallPromptArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteCrmCallWorkflowArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -39128,6 +39318,11 @@ export type MutationSaveCompetitorBusinessArgs = {
 };
 
 
+export type MutationSaveCrmCallWorkflowArgs = {
+  input: SaveCrmCallWorkflowInput;
+};
+
+
 export type MutationSaveCrmLeadCandidatesArgs = {
   candidates: Array<CrmLeadCandidateInput>;
   external_checks?: InputMaybe<Scalars['Boolean']['input']>;
@@ -39776,6 +39971,12 @@ export type MutationSetCommissionOfferStatusArgs = {
 export type MutationSetContactPhoneNumberArgs = {
   phone_extension: Scalars['String']['input'];
   phone_number: Scalars['String']['input'];
+};
+
+
+export type MutationSetCrmCallWorkflowActiveArgs = {
+  id: Scalars['ID']['input'];
+  is_active: Scalars['Boolean']['input'];
 };
 
 
@@ -53212,6 +53413,12 @@ export type Query = {
   crmCallSetup: CrmCallSetup;
   /** Calls, answers, talk time and cost per carrier, and the AI agent's latency, over the last `days` (default 30, at most 366). */
   crmCallStats: CrmCallStats;
+  /** One call workflow, or null. */
+  crmCallWorkflow?: Maybe<CrmCallWorkflow>;
+  /** Resolves a workflow against a real lead: the live data and instructions the AI would get. Places no call and changes nothing. */
+  crmCallWorkflowPreview: CrmCallWorkflowPreview;
+  /** Every Dynamic Content call workflow, active first, A to Z. */
+  crmCallWorkflows: Array<CrmCallWorkflow>;
   crmDynamicFields: Array<CrmDynamicField>;
   /** The two AI Library prompts behind the CRM email writer (SYSTEM, then USER). */
   crmEmailAiPrompts: Array<AiPrompt>;
@@ -57722,6 +57929,23 @@ export type QueryCrmCallPromptsTableArgs = {
 
 export type QueryCrmCallStatsArgs = {
   days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryCrmCallWorkflowArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryCrmCallWorkflowPreviewArgs = {
+  entity_type: CrmEntityType;
+  id: Scalars['ID']['input'];
+  lead_id: Scalars['ID']['input'];
+};
+
+
+export type QueryCrmCallWorkflowsArgs = {
+  filter?: InputMaybe<CrmCallWorkflowFilter>;
 };
 
 
@@ -66075,6 +66299,17 @@ export type SaveAutomationFlowInput = {
   test_mode?: InputMaybe<Scalars['Boolean']['input']>;
   /** Country code + digits. */
   test_numbers?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+export type SaveCrmCallWorkflowInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  entry_conditions: Scalars['String']['input'];
+  graph: CrmCallWorkflowGraphInput;
+  /** Leave empty to create a workflow; give an id to replace that workflow. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Defaults to true on create; left as it is on update when omitted. */
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
 };
 
 export type SaveCrmLeadStagesInput = {

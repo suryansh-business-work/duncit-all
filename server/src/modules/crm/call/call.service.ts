@@ -1,6 +1,7 @@
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
 import type { CommsLogEntity } from '@modules/crm/communicationLog/communicationLog.model';
 import { callPromptService } from '@modules/crm/callPrompt/callPrompt.service';
+import { workflowContextForLog } from '@modules/crm/callWorkflow/callWorkflow.runtime';
 import { servamService } from '@services/servam/servam.service';
 import { openaiService, type OpenAiChatTurn } from '@services/openai/openai.service';
 import { audioCache } from './audioCache';
@@ -223,13 +224,16 @@ export const callService = {
     if (!prompt) return buildSayHangupTwiml('Sorry, this call could not be set up. Goodbye.');
 
     if (input.speech?.trim()) history.push({ role: 'user', content: input.speech.trim() });
+    // Dynamic Content is read once, on the first turn, and kept on the log for the rest of the call.
+    const workflowContext = typeof meta.workflow_context === 'string' ? meta.workflow_context : await workflowContextForLog(input.log_id, 'TWILIO');
+    const systemContext = workflowContext ? `${prompt.context}\n\n${workflowContext}` : prompt.context;
     // Brain = OpenAI agent; voice = Servam TTS; carrier = Twilio.
-    const chat = await openaiService.chat({ systemContext: prompt.context, history, model: (meta.ai_model as string | undefined) || undefined });
+    const chat = await openaiService.chat({ systemContext, history, model: (meta.ai_model as string | undefined) || undefined });
     // Switched off mid-call: end politely instead of looping "please repeat" for 24 turns.
     if (chat.disabled) return buildSayHangupTwiml('Sorry, our assistant is unavailable right now. We will call you back. Goodbye.');
     const reply = chat.ok && chat.reply ? chat.reply : 'I am sorry, could you please repeat that?';
     history.push({ role: 'assistant', content: reply });
-    await communicationLogService.update(input.log_id, { metadata: { ai_history: history } });
+    await communicationLogService.update(input.log_id, { metadata: { ai_history: history, workflow_context: workflowContext } });
 
     const hangup = GOODBYE.test(input.speech ?? '') || history.length > 24;
     const audioUrl = await this.synthAudioUrl(reply, voice, prompt.language, input.base_url);

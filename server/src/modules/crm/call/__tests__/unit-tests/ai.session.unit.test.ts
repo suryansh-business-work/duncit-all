@@ -39,6 +39,7 @@ jest.mock('../../realtime/realtime.settings', () => ({
 jest.mock('@services/openai/openai.stream', () => ({ openaiChatStream: jest.fn() }));
 jest.mock('@modules/ai/prompt/prompt.service', () => ({ resolvePrompt: jest.fn(async () => ({ content: 'RULES' })) }));
 jest.mock('@modules/crm/callPrompt/callPrompt.service', () => ({ callPromptService: { resolveContext: jest.fn() } }));
+jest.mock('@modules/crm/callWorkflow/callWorkflow.runtime', () => ({ CallWorkflowSession: { load: jest.fn(async () => null) } }));
 jest.mock('@modules/crm/communicationLog/communicationLog.service', () => ({
   communicationLogService: {
     get: jest.fn(),
@@ -65,6 +66,7 @@ import { callEventService } from '../../events/callEvent.service';
 import { endVobizCall } from '../../vobiz/vobiz.lifecycle';
 import { vobizCallSettings } from '../../vobiz/vobiz.config';
 import { realtimeSettings } from '../../realtime/realtime.settings';
+import { CallWorkflowSession } from '@modules/crm/callWorkflow/callWorkflow.runtime';
 import { AiCallSession } from '../../realtime/ai.session';
 
 const LOG = '65f0000000000000000000aa';
@@ -287,5 +289,142 @@ describe('errors and limits', () => {
     await flushAsync();
     h.stt[0].handlers.onFinal('late words' as never);
     expect(mockStream).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Dynamic Content workflows', () => {
+  const TOOL = { type: 'function', function: { name: 'enter_workflow', description: 'd', parameters: {} } };
+  const enter = { id: 'c1', name: 'enter_workflow', arguments: '{"workflow_id":"wf1"}' };
+  const load = CallWorkflowSession.load as jest.Mock;
+  let fake: { instructions: jest.Mock; tools: jest.Mock; answer: jest.Mock };
+
+  /** A model round with only text, as a real stream gives it. */
+  const say = (deltas: string[]) => replyWith(deltas, { ok: true, toolCalls: [] });
+
+  /** A model round that calls tools after streaming these deltas. */
+  function toolRound(deltas: string[] = []) {
+    mockStream.mockImplementationOnce(async (req: { onDelta: (d: string) => void }) => {
+      for (const d of deltas) req.onDelta(d);
+      return { ok: true, content: deltas.join(''), toolCalls: [enter] };
+    });
+  }
+
+  beforeEach(() => {
+    fake = {
+      instructions: jest.fn(() => 'WORKFLOWS'),
+      tools: jest.fn(() => [TOOL]),
+      answer: jest.fn(async (calls: { id: string }[]) => calls.map((c) => ({ role: 'tool', tool_call_id: c.id, content: '{"ok":true}' }))),
+    };
+    load.mockResolvedValue(fake);
+    (communicationLogService.get as jest.Mock).mockResolvedValue({ created_by: 'agent-1', entity_type: 'HOST_LEAD', entity_id: 'lead-1' });
+  });
+
+  afterEach(() => load.mockResolvedValue(null));
+
+  it('offers the active workflows and their tools to the model, read for this lead', async () => {
+    say(['Hi.']);
+    await startCall(false);
+    expect(load).toHaveBeenCalledWith({ log_id: LOG, provider: 'VOBIZ', entity_type: 'HOST_LEAD', lead_id: 'lead-1', agent_id: 'agent-1' });
+    const req = mockStream.mock.calls[0][0];
+    expect(req.messages).toEqual([{ role: 'system', content: 'SCRIPT\n\nWORKFLOWS\n\nRULES' }]);
+    expect(req.tools).toEqual([TOOL]);
+  });
+
+  it('answers the tool calls, then goes on with the reply in the next round', async () => {
+    toolRound(['Ek second']);
+    say(['Aap weekend pe free hain?']);
+    await startCall(false);
+    await flushAsync();
+    expect(fake.answer).toHaveBeenCalledWith([enter]);
+    expect(spoken()).toEqual(['Ek second', 'Aap weekend pe free hain?']);
+    const second = mockStream.mock.calls[1][0].messages;
+    expect(second.slice(1)).toEqual([
+      { role: 'assistant', content: 'Ek second', tool_calls: [{ id: 'c1', type: 'function', function: { name: 'enter_workflow', arguments: enter.arguments } }] },
+      { role: 'tool', tool_call_id: 'c1', content: '{"ok":true}' },
+    ]);
+    h.carrier?.handlers.onClose();
+    await flushAsync();
+    const saved = (communicationLogService.update as jest.Mock).mock.calls.find(([, patch]) => patch.metadata)?.[1].metadata.ai_history;
+    // What was said before the tools is in the history once, with the calls; the rest after them.
+    expect(saved.map((m: { role: string; content: unknown }) => [m.role, m.content])).toEqual([
+      ['assistant', 'Ek second'],
+      ['tool', '{"ok":true}'],
+      ['assistant', 'Aap weekend pe free hain?'],
+    ]);
+  });
+
+  it('stops answering tools after three rounds in one reply and logs it', async () => {
+    mockStream.mockResolvedValue({ ok: true, content: '', toolCalls: [enter] });
+    await startCall(false);
+    for (let i = 0; i < 4; i += 1) await flushAsync();
+    expect(fake.answer).toHaveBeenCalledTimes(3);
+    expect(mockStream).toHaveBeenCalledTimes(4);
+    expect(mockStream.mock.calls[1][0].messages[1].content).toBeNull();
+    expect(mockEvent).toHaveBeenCalledWith(expect.objectContaining({ kind: 'ERROR', level: 'WARN', message: 'The AI took too many workflow steps in one reply' }));
+    expect(currentTts().flush).toHaveBeenCalled();
+    mockStream.mockReset();
+  });
+
+  it('keeps the history whole when the lead speaks while a tool is running', async () => {
+    let release: () => void = () => undefined;
+    fake.answer.mockImplementationOnce(
+      (calls: { id: string }[]) =>
+        new Promise((resolve) => {
+          release = () => resolve(calls.map((c) => ({ role: 'tool', tool_call_id: c.id, content: '{"ok":true}' })));
+        })
+    );
+    toolRound(['Ek second']);
+    await startCall(false);
+    h.stt[0].handlers.onSpeechStart();
+    release();
+    await flushAsync();
+    // The interrupted reply is not continued.
+    expect(mockStream).toHaveBeenCalledTimes(1);
+    say(['Ji, boliye.']);
+    h.stt[0].handlers.onFinal('Ek minute' as never);
+    await flushAsync();
+    expect(mockStream.mock.calls[1][0].messages.slice(1).map((m: { role: string; content: unknown }) => [m.role, m.content])).toEqual([
+      ['assistant', 'Ek second'],
+      ['tool', '{"ok":true}'],
+      ['user', 'Ek minute'],
+    ]);
+    expect(mockAppend).toHaveBeenCalledWith(LOG, expect.objectContaining({ speaker: 'AGENT', text: 'Ek second …' }));
+  });
+
+  it('asks again when the model fails after a tool round that said nothing', async () => {
+    toolRound();
+    replyWith([], { ok: false, code: 'UPSTREAM', message: 'Model down' });
+    await startCall(false);
+    await flushAsync();
+    expect(spoken()).toEqual(['Sorry, could you please say that again?']);
+  });
+
+  it('keeps what was already said when the model fails midway, without asking again', async () => {
+    toolRound(['Ek second']);
+    replyWith(['Aapka '], { ok: false, code: 'UPSTREAM', message: 'Model down' });
+    await startCall(false);
+    await flushAsync();
+    expect(spoken()).toEqual(['Ek second', 'Aapka']);
+    expect(mockEvent).toHaveBeenCalledWith(expect.objectContaining({ kind: 'ERROR', message: 'Model: Model down' }));
+  });
+
+  it('runs the call on its script alone when the workflows cannot load, or there is no call log', async () => {
+    load.mockRejectedValueOnce(new Error('db down'));
+    replyWith(['Hi.']);
+    await startCall(false);
+    expect(mockEvent).toHaveBeenCalledWith(expect.objectContaining({ kind: 'ERROR', level: 'WARN', message: 'Dynamic workflows could not load: db down' }));
+    expect(mockStream.mock.calls[0][0].messages[0].content).toBe('SCRIPT\n\nRULES');
+    expect(mockStream.mock.calls[0][0].tools).toBeUndefined();
+
+    load.mockRejectedValueOnce('nope');
+    replyWith(['Hi.']);
+    await startCall(false);
+    expect(mockEvent).toHaveBeenCalledWith(expect.objectContaining({ message: 'Dynamic workflows could not load: unknown error' }));
+
+    load.mockClear();
+    (communicationLogService.get as jest.Mock).mockResolvedValue(null);
+    say(['Hi.']);
+    await startCall(false);
+    expect(load).not.toHaveBeenCalled();
   });
 });

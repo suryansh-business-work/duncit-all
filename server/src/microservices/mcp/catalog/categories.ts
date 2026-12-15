@@ -330,6 +330,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   telephonyAppTypeDefs: 'tech',
   crmCallTypeDefs: 'crm',
   callPromptTypeDefs: 'crm',
+  callWorkflowTypeDefs: 'crm',
   emailVerificationTypeDefs: 'crm',
   serviceOfferedTypeDefs: 'crm',
   managedOptionTypeDefs: 'crm',

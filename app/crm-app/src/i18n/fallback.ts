@@ -8,6 +8,7 @@ import {
   CRM_WA_GEN_BUNDLE,
   CRM_FUNNEL_BUNDLE,
   CRM_LEADS_DASHBOARD_BUNDLE,
+  CRM_MY_ACTIVITY_BUNDLE,
   CRM_WA_LEADS_BUNDLE,
   EXTERNAL_SURVEYS_BUNDLE,
   EXTERNAL_SURVEY_RECORDS_BUNDLE,
@@ -50,6 +51,8 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...CRM_WA_GEN_BUNDLE,
   ...CRM_FUNNEL_BUNDLE,
   ...CRM_LEADS_DASHBOARD_BUNDLE,
+  // crmMyActivity.*: the Home tab's Your recent activity card, worded as the portal's home.
+  ...CRM_MY_ACTIVITY_BUNDLE,
   ...CRM_WA_LEADS_BUNDLE,
   ...SOCIAL_CHATS_BUNDLE,
   ...SHELL_BUNDLE,

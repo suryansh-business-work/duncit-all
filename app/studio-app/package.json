@@ -1,6 +1,6 @@
 {
   "name": "duncit-studio-apps",
-  "version": "1.0.149",
+  "version": "1.0.150",
   "private": true,
   "main": "index.js",
   "packageManager": "npm@12.2.0",

@@ -77,7 +77,9 @@ describe('HomeScreen', () => {
     renderWithTheme(<HomeScreen />);
     expect(screen.getByText('Hello, Asha')).toBeOnTheScreen();
     expect(await screen.findByText('Call Rohit')).toBeOnTheScreen();
-    expect(request.mock.calls[0][1].filter.status).toBe('PENDING');
+    // Home also reads Your recent activity; the reminders read is the one with a filter.
+    const reminders = request.mock.calls.find(([, vars]) => vars?.filter);
+    expect(reminders?.[1].filter.status).toBe('PENDING');
   });
 
   it('nudges to finish phone set-up until the phone permissions are given', async () => {

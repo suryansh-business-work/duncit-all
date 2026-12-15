@@ -4,6 +4,8 @@ import { useTranslation } from '@duncit/app-settings';
 import {
   carrierSettingsPath,
   costText,
+  directionLabel,
+  directionOptions,
   kindLabel,
   kindOptions,
   latencySummary,
@@ -18,12 +20,31 @@ import {
   percentText,
   providerLabel,
   providerOptions,
+  purposeLabel,
+  purposeOptions,
   statusOptions,
 } from '../../src/pages/calls/labels';
 
 const { t } = renderHook(() => useTranslation()).result.current;
 
 describe('Calls labels', () => {
+  it('names a call direction and an incoming number purpose, keeping values it does not know', () => {
+    expect(directionLabel(t, 'INBOUND')).toBe('Incoming');
+    expect(directionLabel(t, 'OUTBOUND')).toBe('Outgoing');
+    expect(directionLabel(t, 'SIDEWAYS')).toBe('SIDEWAYS');
+    expect(directionLabel(t, '')).toBe('—');
+    expect(purposeLabel(t, 'crm_calls')).toBe('CRM calls');
+    expect(purposeLabel(t, 'inbound_support')).toBe('Support line');
+    expect(purposeLabel(t, 'ai_calls')).toBe('AI agent');
+    expect(purposeLabel(t, 'custom')).toBe('custom');
+    expect(purposeLabel(t, null)).toBe('—');
+    expect(directionOptions(t)).toEqual([
+      { value: 'INBOUND', label: 'Incoming' },
+      { value: 'OUTBOUND', label: 'Outgoing' },
+    ]);
+    expect(purposeOptions(t).map((o) => o.value)).toEqual(['crm_calls', 'inbound_support', 'ai_calls']);
+  });
+
   it('names a carrier in the CRM words, and a dash for none or an unknown one', () => {
     expect(providerLabel(t, 'VOBIZ')).toBe('Vobiz');
     expect(providerLabel(t, 'TWILIO')).toBe('Twilio');

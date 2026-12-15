@@ -186,3 +186,52 @@ describe('Opening the CRM call of a record', () => {
     await waitFor(() => expect(m.notify).toHaveBeenCalledWith('Not authorised', 'error'));
   });
 });
+
+describe('Narrowing Vobiz records to a number', () => {
+  const numberInput = (label: string) => within(screen.getByTestId('vobiz-number-filter')).getByLabelText(label);
+  const apply = () => fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
+
+  it('asks Vobiz for one caller and one callee number, and for any number again once cleared', async () => {
+    renderWithProviders(<VobizAccountPage />);
+    await screen.findByTestId('row-cdr-1');
+    fireEvent.change(numberInput('From number'), { target: { value: ' +918000000000 ' } });
+    fireEvent.change(numberInput('To number'), { target: { value: '+919111111111' } });
+    apply();
+    await waitFor(() => expect(m.recordVars.at(-1)).toMatchObject({ from_number: '+918000000000', to_number: '+919111111111' }));
+    const asked = m.recordVars.length;
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    await waitFor(() => expect(m.recordVars.length).toBeGreaterThan(asked));
+    expect(m.recordVars.at(-1)).toEqual({ page: 1, per_page: 100, start_date: expect.any(String), end_date: expect.any(String) });
+    expect(numberInput('From number')).toHaveValue('');
+  });
+
+  it('asks for the callee alone when only that number is given', async () => {
+    renderWithProviders(<VobizAccountPage />);
+    await screen.findByTestId('row-cdr-1');
+    fireEvent.change(numberInput('To number'), { target: { value: '+919111111111' } });
+    apply();
+    await waitFor(() => expect(m.recordVars.at(-1)).toMatchObject({ to_number: '+919111111111' }));
+    expect(m.recordVars.at(-1)?.from_number).toBeUndefined();
+  });
+
+  it('refuses a number without its country code and does not ask Vobiz', async () => {
+    renderWithProviders(<VobizAccountPage />);
+    await screen.findByTestId('row-cdr-1');
+    fireEvent.change(numberInput('From number'), { target: { value: '98000 00000' } });
+    apply();
+    expect(await screen.findByText('Enter the full number with its country code, like +919800000000.')).toBeInTheDocument();
+    expect(numberInput('From number')).toHaveAttribute('aria-invalid', 'true');
+    expect(m.recordVars).toHaveLength(1);
+  });
+});
+
+describe('Opening a record row', () => {
+  it('opens the CRM call of a record that is one of ours, and nothing for any other row', async () => {
+    renderWithProviders(<VobizAccountPage />);
+    fireEvent.click(await screen.findByRole('button', { name: 'open-cdr-2' }));
+    expect(m.lookupVars).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: 'open-cdr-1' }));
+    expect(await screen.findByRole('dialog', { name: 'Call with Asha Cafe' })).toBeInTheDocument();
+    expect(m.lookupVars).toEqual([{ provider: 'VOBIZ', query: { search: 'cdr-1', page: 1, page_size: 10 } }]);
+  });
+});

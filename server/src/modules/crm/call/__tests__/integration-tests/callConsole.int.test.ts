@@ -62,6 +62,23 @@ describe('callLogsTable', () => {
     expect(twilio.rows.map((r) => r.call_provider)).toEqual(['TWILIO']);
     expect(providerFilter(null)).toEqual({});
   });
+
+  it('filters by direction and by the purpose of the number an incoming call came in on', async () => {
+    const support = await call({ mode: 'PORTAL', provider: 'VOBIZ', purpose: 'inbound_support' }, { direction: 'INBOUND' });
+    const ai = await call({ mode: 'AI', provider: 'VOBIZ', purpose: 'ai_calls' }, { direction: 'INBOUND' });
+    const outgoing = await call({ mode: 'PORTAL', provider: 'VOBIZ' });
+
+    const inbound = await callLogsTable({ filters: [{ field: 'direction', op: 'eq', value: 'INBOUND' }] });
+    expect(inbound.rows.map((r) => r.id).sort()).toEqual([support.id, ai.id].sort());
+    expect(inbound.rows.find((r) => r.id === support.id)).toMatchObject({ direction: 'INBOUND', call_purpose: 'inbound_support' });
+
+    const outbound = await callLogsTable({ filters: [{ field: 'direction', op: 'eq', value: 'OUTBOUND' }] });
+    expect(outbound.rows.map((r) => r.id)).toEqual([outgoing.id]);
+    expect(outbound.rows[0].call_purpose).toBeNull();
+
+    const byPurpose = await callLogsTable({ filters: [{ field: 'call_purpose', op: 'in', values: ['ai_calls'] }] });
+    expect(byPurpose.rows.map((r) => r.id)).toEqual([ai.id]);
+  });
 });
 
 describe('callStats', () => {

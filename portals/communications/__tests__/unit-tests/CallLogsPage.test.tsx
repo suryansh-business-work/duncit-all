@@ -96,6 +96,10 @@ describe('All Calls', () => {
     expect(columnValue('created_by', row)).toBe('user-7');
     expect(columnValue('created_by', twilioCall())).toBe('—');
     expect(columnValue('entity_type', row)).toBe('Venue leads');
+    expect(columnValue('direction', row)).toBe('Outgoing');
+    expect(columnValue('direction', callLog({ direction: 'INBOUND' }))).toBe('Incoming');
+    expect(columnValue('call_purpose', row)).toBe('—');
+    expect(columnValue('call_purpose', callLog({ call_purpose: 'ai_calls' }))).toBe('AI agent');
   });
 
   it('opens a call in the drawer and closes it again', async () => {

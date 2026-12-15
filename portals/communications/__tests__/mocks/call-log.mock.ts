@@ -1,9 +1,13 @@
-import type { CallLogRow, CrmCallEvent } from '../../src/pages/calls/queries';
+import type { CallLogRow, CrmCallEvent, VobizCallRecordDetail } from '../../src/pages/calls/queries';
 
 /** A finished real-time AI call through Vobiz, with every detail the drawer shows. */
 export const callLog = (over: Partial<CallLogRow> = {}): CallLogRow => ({
   id: 'log-1',
   entity_type: 'VENUE_LEAD',
+  direction: 'OUTBOUND',
+  call_purpose: null,
+  answered_at: '2026-12-01T10:00:20.000Z',
+  external_id: 'cdr-1',
   contact_name: 'Asha Cafe',
   contact_value: '+919000000001',
   status: 'COMPLETED',
@@ -27,6 +31,25 @@ export const callLog = (over: Partial<CallLogRow> = {}): CallLogRow => ({
   hangup_cause: 'NORMAL_CLEARING',
   created_by: 'user-7',
   created_at: '2026-12-01T10:00:00.000Z',
+  ...over,
+});
+
+/** Vobiz's record of that call, as vobizCallRecord answers it. */
+export const vobizRecord = (over: Partial<VobizCallRecordDetail> = {}): VobizCallRecordDetail => ({
+  uuid: 'cdr-1',
+  from: '+918000000000',
+  to: '+919000000001',
+  direction: 'outbound',
+  duration: 110,
+  billsec: 95,
+  total_cost: 0.95,
+  streaming_cost: 0.2,
+  currency: 'INR',
+  hangup_cause: 'NORMAL_CLEARING',
+  hangup_source: 'callee',
+  answered_at: '2026-12-01T10:00:20.000Z',
+  started_at: '2026-12-01T10:00:05.000Z',
+  ended_at: '2026-12-01T10:01:55.000Z',
   ...over,
 });
 

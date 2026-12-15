@@ -126,6 +126,7 @@ export function pubDoc(doc: { toObject(): unknown }) {
     from_number: metaText(meta, 'from_number'),
     answered_at: metaText(meta, 'answered_at'),
     call_phase: metaText(meta, 'call_phase'),
+    call_purpose: metaText(meta, 'purpose'),
     mode: metaText(meta, 'mode'),
     call_provider: callProviderOf(String(o.type ?? ''), meta),
     ai_engine: metaText(meta, 'engine'),

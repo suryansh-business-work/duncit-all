@@ -4,9 +4,10 @@ import { useTranslation } from '@duncit/app-settings';
 import { crmFilterSegments } from '@duncit/utils';
 import type { CallLogRow } from '../queries';
 import DrawerSection from './DrawerSection';
+import TranscriptBubble from './TranscriptBubble';
 
 /**
- * What was said, by speaker, searchable. A call transcribed after it ended has
+ * What was said, as chat bubbles by speaker, searchable. A call transcribed after it ended has
  * no segments, only the text, which is shown as it is.
  */
 export default function CallTranscript({ log }: Readonly<{ log: CallLogRow }>) {
@@ -38,14 +39,9 @@ export default function CallTranscript({ log }: Readonly<{ log: CallLogRow }>) {
           {t('crm.call.transcriptNoMatch', { vars: { query } })}
         </Typography>
       ) : (
-        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1 }}>
+        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
           {shown.map((segment) => (
-            <Box component="li" key={`${segment.speaker}-${segment.seq}`}>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary' }}>
-                {segment.speaker === 'AGENT' ? t('tech.calls.speakerAgent') : t('crm.call.speakerLead')}
-              </Typography>
-              <Typography variant="body2">{segment.text}</Typography>
-            </Box>
+            <TranscriptBubble key={`${segment.speaker}-${segment.seq}`} segment={segment} />
           ))}
         </Box>
       )}

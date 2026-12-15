@@ -11780,6 +11780,8 @@ export type CommunicationLog = {
   call_phase?: Maybe<Scalars['String']['output']>;
   /** TWILIO or VOBIZ: the carrier that placed a portal or AI call; null for emails and calls made on a phone's own SIM. */
   call_provider?: Maybe<Scalars['String']['output']>;
+  /** What the Vobiz number an incoming call came in on is for: crm_calls, inbound_support or ai_calls; null on outgoing calls. */
+  call_purpose?: Maybe<Scalars['String']['output']>;
   contact_name?: Maybe<Scalars['String']['output']>;
   contact_value: Scalars['String']['output'];
   /** What the carrier billed for the call, once its call record was read. */

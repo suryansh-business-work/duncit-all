@@ -4,7 +4,19 @@ import { dateColumn, type DuncitColumn } from '@duncit/table';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
 import { CRM_MOVE_LEAD_TYPE_KEY, crmCallStatusView, crmFormatDuration, crmToCallStatus } from '@duncit/utils';
 import CallStatusChip from '../CallStatusChip';
-import { costText, leadTypeOptions, modeLabel, modeOptions, orDash, providerLabel, statusOptions } from '../labels';
+import {
+  costText,
+  directionLabel,
+  directionOptions,
+  leadTypeOptions,
+  modeLabel,
+  modeOptions,
+  orDash,
+  providerLabel,
+  purposeLabel,
+  purposeOptions,
+  statusOptions,
+} from '../labels';
 import type { CallLogRow } from '../queries';
 
 const renderContact = (row: CallLogRow) => (
@@ -24,7 +36,8 @@ const renderStatus = (row: CallLogRow) => <CallStatusChip status={row.status} />
 
 /**
  * The All Calls columns. Sorting and filtering follow what crmCallLogsTable
- * can answer: carrier is the tab strip above, cost sorts but does not filter.
+ * can answer: carrier is the tab strip above, cost sorts but does not filter,
+ * direction and an incoming call's number purpose filter but do not sort.
  */
 export function useCallLogColumns(): DuncitColumn<CallLogRow>[] {
   const { t } = useTranslation();
@@ -65,6 +78,24 @@ export function useCallLogColumns(): DuncitColumn<CallLogRow>[] {
         options: modeOptions(t),
         sortable: false,
         valueGetter: (row) => modeLabel(t, row.mode, row.ai_engine),
+      },
+      {
+        field: 'direction',
+        headerName: t('tech.calls.colDirection'),
+        width: 120,
+        type: 'enum',
+        options: directionOptions(t),
+        sortable: false,
+        valueGetter: (row) => directionLabel(t, row.direction),
+      },
+      {
+        field: 'call_purpose',
+        headerName: t('tech.calls.colPurpose'),
+        width: 150,
+        type: 'enum',
+        options: purposeOptions(t),
+        sortable: false,
+        valueGetter: (row) => purposeLabel(t, row.call_purpose),
       },
       {
         field: 'status',

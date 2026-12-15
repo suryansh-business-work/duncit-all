@@ -92,6 +92,8 @@ export const communicationLogTypeDefs = gql`
     answered_at: String
     "AGENT_RINGING, LEAD_RINGING or CONNECTED while a call is being placed; null on older calls."
     call_phase: String
+    "What the Vobiz number an incoming call came in on is for: crm_calls, inbound_support or ai_calls; null on outgoing calls."
+    call_purpose: String
     "PORTAL or AI for calls."
     mode: String
     "TWILIO or VOBIZ: the carrier that placed a portal or AI call; null for emails and calls made on a phone's own SIM."

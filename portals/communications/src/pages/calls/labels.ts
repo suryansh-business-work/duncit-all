@@ -38,6 +38,18 @@ const LEVEL_KEYS: Readonly<Record<string, string>> = {
   ERROR: 'tech.calls.levelError',
 };
 
+const DIRECTION_KEYS: Readonly<Record<string, string>> = {
+  INBOUND: 'tech.calls.directionInbound',
+  OUTBOUND: 'tech.calls.directionOutbound',
+};
+
+/** What the Vobiz number an incoming call came in on is for (server telephony purposes). */
+const PURPOSE_KEYS: Readonly<Record<string, string>> = {
+  crm_calls: 'tech.calls.purposeCrmCalls',
+  inbound_support: 'tech.calls.purposeInboundSupport',
+  ai_calls: 'tech.calls.purposeAiCalls',
+};
+
 export type Tone = 'default' | 'warning' | 'error';
 
 const LEVEL_TONE: Readonly<Record<string, Tone>> = { WARN: 'warning', ERROR: 'error' };
@@ -51,6 +63,11 @@ const keyed = (t: Translate, keys: Readonly<Record<string, string>>, value: stri
 
 export const kindLabel = (t: Translate, kind: string) => keyed(t, KIND_KEYS, kind);
 export const levelLabel = (t: Translate, level: string) => keyed(t, LEVEL_KEYS, level);
+export const directionLabel = (t: Translate, direction: string | null | undefined) =>
+  direction ? keyed(t, DIRECTION_KEYS, direction) : EM_DASH;
+/** An outgoing call has no purpose: it was not answered by a number's application. */
+export const purposeLabel = (t: Translate, purpose: string | null | undefined) =>
+  purpose ? keyed(t, PURPOSE_KEYS, purpose) : EM_DASH;
 
 export const providerLabel = (t: Translate, provider: string | null | undefined): string =>
   isCrmCallProvider(provider) ? t(CRM_CALL_PROVIDER_LABEL_KEYS[provider]) : EM_DASH;
@@ -101,5 +118,7 @@ export const modeOptions = (t: Translate) => options(t, MODE_KEYS);
 export const leadTypeOptions = (t: Translate) => options(t, CRM_MOVE_LEAD_TYPE_KEY);
 export const kindOptions = (t: Translate) => options(t, KIND_KEYS);
 export const levelOptions = (t: Translate) => options(t, LEVEL_KEYS);
+export const directionOptions = (t: Translate) => options(t, DIRECTION_KEYS);
+export const purposeOptions = (t: Translate) => options(t, PURPOSE_KEYS);
 export const providerOptions = (t: Translate): DuncitColumnOption[] =>
   CRM_CALL_PROVIDERS.map((provider) => ({ value: provider, label: t(CRM_CALL_PROVIDER_LABEL_KEYS[provider]) }));

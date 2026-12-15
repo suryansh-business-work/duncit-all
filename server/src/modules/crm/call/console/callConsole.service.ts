@@ -25,6 +25,8 @@ const CALL_TABLE: TableEntityConfig = {
     status: { type: 'enum' },
     entity_type: { type: 'enum' },
     mode: { path: 'metadata.mode', type: 'enum' },
+    direction: { type: 'enum' },
+    call_purpose: { path: 'metadata.purpose', type: 'enum' },
     created_by: { type: 'string' },
     created_at: { type: 'date' },
     duration_seconds: { type: 'number' },

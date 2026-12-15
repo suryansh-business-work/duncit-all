@@ -12,6 +12,10 @@ import { BrandDetails } from './BrandDetails';
 import { CommissionPanel } from './CommissionPanel';
 import type { ReviewBrand } from './types';
 
+vi.mock('@duncit/verification/mui', () => ({
+  RecordBankCheck: ({ source, recordId }: { source: string; recordId: string }) => <div data-testid="record-check">{`${source}:${recordId}`}</div>,
+}));
+
 const brand: ReviewBrand = {
   id: 'b1',
   status: 'SUBMITTED',
@@ -102,6 +106,16 @@ describe('BrandDetails', () => {
     const cover = container.querySelector('img');
     expect(cover).toHaveAttribute('src', 'https://cdn.duncit.com/brands/x.jpg');
     expect(cover).toHaveAttribute('alt', '');
+  });
+
+  it('offers the ₹1 check of the brand’s saved account', () => {
+    details(brand, { bank: 'Acme · ••••9012' });
+    expect(screen.getByTestId('record-check')).toHaveTextContent('ECOMM_BRAND:b1');
+  });
+
+  it('offers no check for a brand with no id', () => {
+    details({ ...brand, id: null });
+    expect(screen.queryByTestId('record-check')).not.toBeInTheDocument();
   });
 
   it('links the website and Instagram in new tabs', () => {

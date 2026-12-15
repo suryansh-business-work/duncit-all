@@ -265,9 +265,9 @@ export const podResolvers = {
       requireRole(ctx, POD_READ);
       return podFreeArrangementsService.table(args.query);
     },
-    podRevokePreview: (_p: unknown, args: { pod_doc_id: string }, ctx: GraphQLContext) => {
+    podRevokePreview: (_p: unknown, args: { pod_doc_id: string; venue_slot_id?: string | null }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_WRITE);
-      return podService.revokePreview(args.pod_doc_id);
+      return podService.revokePreview(args.pod_doc_id, args.venue_slot_id);
     },
     podCancellationRisk: (_p: unknown, args: { pod_doc_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, POD_READ);
@@ -533,11 +533,11 @@ export const podResolvers = {
     },
     revokePodCancellation: async (
       _p: unknown,
-      args: { pod_doc_id: string },
+      args: { pod_doc_id: string; venue_slot_id?: string | null },
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, ADMIN_WRITE);
-      return podService.revokeCancellation(args.pod_doc_id, user.id);
+      return podService.revokeCancellation(args.pod_doc_id, user.id, args.venue_slot_id);
     },
     setPodHidden: async (
       _p: unknown,

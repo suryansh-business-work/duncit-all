@@ -76,10 +76,12 @@ describe('the Finance sidebar', () => {
       '/withdrawals',
       '/withdrawals/logs',
       '/withdrawals/settings',
+      '/bank-verification',
       '/send-money',
       '/send-money/logs',
       '/payroll',
     ]);
+    expect(moneyOut?.children?.find((item) => item.to === '/bank-verification')?.labelKey).toBe('shell.nav.bankVerification');
     expect(moneyOut?.children?.find((item) => item.to === '/payroll')?.labelKey).toBe('shell.nav.payrollRelease');
   });
 

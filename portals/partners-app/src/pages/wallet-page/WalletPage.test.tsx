@@ -3,8 +3,9 @@ import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { GraphQLError } from 'graphql';
+import { MemoryRouter } from 'react-router';
 import WalletPage from './WalletPage';
-import { MY_WALLET, REQUEST_WITHDRAWAL } from './queries';
+import { MY_PAYOUT_ACCOUNTS, MY_WALLET, REQUEST_WITHDRAWAL, SET_MY_PAYOUT_CYCLE } from './queries';
 
 // Apollo + MUI transitions are slow on a loaded CI box.
 configure({ asyncUtilTimeout: 5000 });
@@ -14,6 +15,8 @@ interface WalletPayload {
   balance: number;
   currency_symbol: string;
   payout_mode: string;
+  payout_mode_choice: string | null;
+  default_payout_mode: string;
   next_payout_at: string | null;
 }
 
@@ -21,6 +24,8 @@ const wallet: WalletPayload = {
   balance: 1250.5,
   currency_symbol: '₹',
   payout_mode: 'WEEKLY',
+  payout_mode_choice: null,
+  default_payout_mode: 'WEEKLY',
   next_payout_at: '2026-04-01T00:00:00',
 };
 
@@ -67,10 +72,23 @@ const walletMock = (
   },
 });
 
+const accountsMock: MockedResponse = {
+  request: { query: MY_PAYOUT_ACCOUNTS },
+  result: {
+    data: {
+      myPayoutAccounts: [
+        { __typename: 'MyPayoutAccount', id: 'USER:1', label: '', payout_method: 'UPI', account_holder_name: 'Asha Rao', destination_masked: 'as***@upi' },
+      ],
+    },
+  },
+};
+
 const renderWallet = (mocks: MockedResponse[]) =>
   render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
-      <WalletPage />
+      <MemoryRouter>
+        <WalletPage />
+      </MemoryRouter>
     </MockedProvider>,
   );
 
@@ -196,6 +214,26 @@ describe('WalletPage', () => {
     expect(await screen.findByText('REFERRAL_BONUS')).toBeTruthy();
   });
 
+  it("shows Duncit's default cycle, saves the partner's own pick and reloads the wallet", async () => {
+    renderWallet([
+      walletMock(),
+      {
+        request: { query: SET_MY_PAYOUT_CYCLE, variables: { mode: 'MONTH_END' } },
+        result: {
+          data: {
+            setMyPayoutCycle: { __typename: 'Wallet', payout_mode: 'MONTH_END', payout_mode_choice: 'MONTH_END', default_payout_mode: 'WEEKLY', next_payout_at: '2026-04-30T00:00:00' },
+          },
+        },
+      },
+      walletMock({ payout_mode: 'MONTH_END', payout_mode_choice: 'MONTH_END' }),
+    ]);
+    const select = await screen.findByRole('combobox', { name: 'Paid' });
+    expect(select.textContent).toBe("Duncit's default (Weekly)");
+    fireEvent.mouseDown(select);
+    fireEvent.click(await screen.findByTestId('payout-cycle-MONTH_END'));
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Paid' }).textContent).toBe('At month end'));
+  });
+
   it('surfaces a query failure as an error alert', async () => {
     renderWallet([
       {
@@ -206,9 +244,10 @@ describe('WalletPage', () => {
     expect(await screen.findByText('Wallet is temporarily unavailable')).toBeTruthy();
   });
 
-  it('closes the dialog and refetches the wallet once a withdrawal is requested', async () => {
+  it('closes the dialog and refetches the wallet once a withdrawal to a verified account is requested', async () => {
     renderWallet([
       walletMock(),
+      accountsMock,
       {
         request: {
           query: REQUEST_WITHDRAWAL,
@@ -216,10 +255,7 @@ describe('WalletPage', () => {
             input: {
               amount: 400,
               payout_method: 'UPI',
-              upi_id: 'asha@upi',
-              account_holder_name: undefined,
-              account_number: undefined,
-              ifsc_code: undefined,
+              account_id: 'USER:1',
             },
           },
         },
@@ -239,7 +275,7 @@ describe('WalletPage', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Withdraw' }));
     fireEvent.change(await screen.findByLabelText(/Amount/), { target: { value: '400' } });
-    fireEvent.change(screen.getByLabelText('UPI ID'), { target: { value: 'asha@upi' } });
+    expect(await screen.findByText('Asha Rao · as***@upi')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Request withdrawal' }));
 
     await waitFor(() => expect(screen.queryByText('Withdraw from wallet')).toBeNull());
@@ -248,7 +284,7 @@ describe('WalletPage', () => {
   });
 
   it('keeps the dialog open when the withdrawal is under-filled', async () => {
-    renderWallet([walletMock()]);
+    renderWallet([walletMock(), accountsMock]);
     fireEvent.click(await screen.findByRole('button', { name: 'Withdraw' }));
     fireEvent.change(await screen.findByLabelText(/Amount/), { target: { value: '5000' } });
     fireEvent.click(screen.getByRole('button', { name: 'Request withdrawal' }));

@@ -30,6 +30,8 @@ const DIGITS = /^\d+$/;
   the transform anyway, so the transform is what leaves the module.
 */
 const NON_DIGITS = /\D+/g;
+// Spaces, slashes and dashes, as an ID number is printed with. Global, so private too.
+const ID_NUMBER_SEPARATORS = /[\s/-]+/g;
 
 // ---------------------------------------------------------------------------
 // International / address patterns.
@@ -110,6 +112,11 @@ const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 
 /** Aadhaar — 12 digits, first 2–9. See regex.mjs; isAadhaar adds the Verhoeff checksum. */
 const AADHAAR = /^[2-9]\d{11}$/;
+// Other ID documents, each tested after toIdNumber. See regex.mjs for the shapes.
+const ELECTRICITY_CONSUMER_NUMBER = /^[A-Z0-9]{6,20}$/;
+const PASSPORT_NUMBER = /^[A-PR-WY][1-9]\d{5}[1-9]$/;
+const VOTER_ID = /^[A-Z]{3}\d{7}$/;
+const DRIVING_LICENCE = /^[A-Z]{2}\d{2}(?:19|20)\d{9}$/;
 // Verhoeff checksum, as in regex.mjs (the base permutation first, then D5's product).
 const VERHOEFF_P1 = [1, 5, 7, 6, 2, 8, 3, 0, 9, 4];
 const verhoeffD = (j, k) => (j < 5 ? (j + k) % 5 + (k < 5 ? 0 : 5) : (j - k + 5) % 5 + (k < 5 ? 5 : 0));
@@ -268,6 +275,8 @@ const PLACEHOLDER = new RegExp([BLANK_IN_BRACKETS, BLANK_IN_BRACES, BLANK_IN_ANG
 
 /** Keep only the digits in a string. See regex.mjs for the full note. */
 const toDigits = (v) => String(v ?? '').replaceAll(NON_DIGITS, '');
+/** An ID number upper-cased, spaces/slashes/dashes dropped. See regex.mjs. */
+const toIdNumber = (v) => String(v ?? '').toUpperCase().replaceAll(ID_NUMBER_SEPARATORS, '');
 
 module.exports = {
   PHONE_NUMBER,
@@ -291,6 +300,10 @@ module.exports = {
   GSTIN,
   PAN,
   AADHAAR,
+  DRIVING_LICENCE,
+  VOTER_ID,
+  PASSPORT_NUMBER,
+  ELECTRICITY_CONSUMER_NUMBER,
   UAN,
   FSSAI_NUMBER,
   YOUTUBE_URL,
@@ -336,6 +349,7 @@ module.exports = {
   FLOW_VARIABLE_TOKEN,
   PLACEHOLDER,
   toDigits,
+  toIdNumber,
   isPhoneNumber: (v) => PHONE_NUMBER.test(v),
   isPincode: (v) => PINCODE.test(v),
   isEmail: (v) => EMAIL.test(v),
@@ -349,6 +363,10 @@ module.exports = {
   isGstin: (v) => GSTIN.test(v),
   isPan: (v) => PAN.test(v),
   isAadhaar: (v) => AADHAAR.test(v) && verhoeffValid(v),
+  isElectricityConsumerNumber: (v) => ELECTRICITY_CONSUMER_NUMBER.test(v),
+  isPassportNumber: (v) => PASSPORT_NUMBER.test(v),
+  isVoterId: (v) => VOTER_ID.test(v),
+  isDrivingLicence: (v) => DRIVING_LICENCE.test(v),
   isUan: (v) => UAN.test(v),
   isFssaiNumber: (v) => FSSAI_NUMBER.test(v),
   isYoutubeUrl: (v) => YOUTUBE_URL.test(v),

@@ -30,6 +30,9 @@ export const DIGITS = /^\d+$/;
 */
 const NON_DIGITS = /\D+/g;
 
+/* What toIdNumber drops from an ID number as printed: spaces, slashes and dashes. Not exported, for the same `g` reason. */
+const ID_NUMBER_SEPARATORS = /[\s/-]+/g;
+
 // ---------------------------------------------------------------------------
 // International / address patterns.
 //
@@ -116,6 +119,26 @@ export const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
  * Verhoeff checksum every Aadhaar number carries in its last digit.
  */
 export const AADHAAR = /^[2-9]\d{11}$/;
+
+/**
+ * Indian driving licence number (Sarathi format), separators removed: 2-letter
+ * state, 2-digit RTO, 4-digit issue year (19xx/20xx), 7-digit serial —
+ * `MH-02 2008 0012345` is `MH0220080012345`. Clean with {@link toIdNumber} first.
+ */
+export const DRIVING_LICENCE = /^[A-Z]{2}\d{2}(?:19|20)\d{9}$/;
+
+/** Voter ID (EPIC) number — 3 letters then 7 digits, `ABC1234567`. */
+export const VOTER_ID = /^[A-Z]{3}\d{7}$/;
+
+/** Indian passport number — a letter (not Q, X or Z) then 7 digits, first and last not 0, `K1234567`. */
+export const PASSPORT_NUMBER = /^[A-PR-WY][1-9]\d{5}[1-9]$/;
+
+/**
+ * Electricity bill consumer / account number — every DISCOM prints its own
+ * shape, so only 6–20 letters and digits once {@link toIdNumber} has removed
+ * the spaces, slashes and dashes.
+ */
+export const ELECTRICITY_CONSUMER_NUMBER = /^[A-Z0-9]{6,20}$/;
 
 /** EPFO UAN (Universal Account Number) — exactly 12 digits. */
 export const UAN = /^\d{12}$/;
@@ -207,6 +230,13 @@ const MAX_HOSTNAME = 253;
  */
 export const toDigits = (v) => String(v ?? '').replaceAll(NON_DIGITS, '');
 
+/**
+ * An ID document number as stored: upper case, without the spaces, slashes and
+ * dashes it is printed with. Run it before the driving licence, voter ID,
+ * passport and electricity consumer checks.
+ */
+export const toIdNumber = (v) => String(v ?? '').toUpperCase().replaceAll(ID_NUMBER_SEPARATORS, '');
+
 export const isPhoneNumber = (v) => PHONE_NUMBER.test(v);
 export const isPincode = (v) => PINCODE.test(v);
 export const isEmail = (v) => EMAIL.test(v);
@@ -231,6 +261,14 @@ const verhoeffP = (i, n) => Array.from({ length: i % 8 }).reduce((x) => VERHOEFF
 const verhoeffValid = (digits) => [...digits].reverse().reduce((c, d, i) => verhoeffD(c, verhoeffP(i, Number(d))), 0) === 0;
 /** Aadhaar check — the 12-digit shape AND a valid Verhoeff checksum. Spaces are not stripped: clean first. */
 export const isAadhaar = (v) => AADHAAR.test(v) && verhoeffValid(v);
+/** Driving licence check. Clean with {@link toIdNumber} first. */
+export const isDrivingLicence = (v) => DRIVING_LICENCE.test(v);
+/** Voter ID (EPIC) check. Clean with {@link toIdNumber} first. */
+export const isVoterId = (v) => VOTER_ID.test(v);
+/** Indian passport number check. Clean with {@link toIdNumber} first. */
+export const isPassportNumber = (v) => PASSPORT_NUMBER.test(v);
+/** Electricity consumer number check. Clean with {@link toIdNumber} first. */
+export const isElectricityConsumerNumber = (v) => ELECTRICITY_CONSUMER_NUMBER.test(v);
 /** UAN shape check — 12 digits. */
 export const isUan = (v) => UAN.test(v);
 /** FSSAI number shape check — 14 digits. */

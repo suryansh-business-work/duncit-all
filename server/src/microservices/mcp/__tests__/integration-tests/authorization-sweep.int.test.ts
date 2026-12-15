@@ -119,6 +119,7 @@ const OWN_ACCOUNT = [
   'requestPortalAccess',
   'redeemGiftCard',
   'requestWithdrawal',
+  'setMyPayoutCycle',
   'setAllMyMailPreferences',
   'setAllMyWhatsappPreferences',
   'setMyMailPreference',

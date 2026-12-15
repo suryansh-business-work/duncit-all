@@ -94,7 +94,7 @@ export default function VenueEditorPage() {
           <AmenitiesSection control={control} config={config} />
           <DocumentsSection control={control} config={config} onPick={picker.pickImage} />
           <OwnerSection control={control} setValue={setValue} isEdit={isEdit} />
-          <PayoutSection control={control} />
+          <PayoutSection control={control} venueId={venue?.id} />
           <LeavesSection control={control} />
           <OperationsSection control={control} />
           <CancellationSection control={control} canGovern={canGovern} />

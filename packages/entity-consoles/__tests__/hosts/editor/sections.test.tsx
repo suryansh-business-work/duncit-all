@@ -11,6 +11,10 @@ import { pricingDefaultsMock } from '../../pricing-defaults';
 // The real category cascade reads the whole category tree over GraphQL; what
 // this section owns is the ROW list around it, so each row is a plain input that
 // writes the row's `sub_name`.
+vi.mock('@duncit/verification/mui', () => ({
+  RecordBankCheck: ({ source, recordId }: { source: string; recordId: string }) => <div data-testid="record-check">{`${source}:${recordId}`}</div>,
+}));
+
 vi.mock('@duncit/category', async (importOriginal) => {
   const { Controller } = await import('react-hook-form');
   return {
@@ -39,6 +43,16 @@ describe('Host StatusSection', () => {
       { ...blankHostValues, ...over },
       ({ control }) => <StatusSection control={control} canGovern={canGovern} />,
     );
+
+  it('offers the ₹1 check only once the host is saved', () => {
+    renderForm<HostFormValues>(blankHostValues, ({ control }) => <StatusSection control={control} canGovern hostId="h1" />);
+    expect(screen.getByTestId('record-check')).toHaveTextContent('HOST:h1');
+  });
+
+  it('offers no check while the host is still being appointed', () => {
+    renderStatus(true);
+    expect(screen.queryByTestId('record-check')).not.toBeInTheDocument();
+  });
 
   it('lets a governing admin set the commission and the monthly Pod Request limit', () => {
     const { form } = renderStatus(true);

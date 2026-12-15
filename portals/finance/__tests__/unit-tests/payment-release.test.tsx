@@ -84,7 +84,7 @@ describe('ReleaseBreakdownLines', () => {
     expect(screen.getByText('Attendance at completion')).toBeInTheDocument();
     expect(screen.getByText('8 of 10 seats')).toBeInTheDocument();
     expect(screen.getByText('Settled on (attended seats)')).toBeInTheDocument();
-    expect(await screen.findByText(/^Duncit Coins on this pod: 50 spent by buyers .* 12 earned back\.$/)).toBeInTheDocument();
+    expect(await screen.findByText(/^Duncit Coins on this pod: 50 spent by buyers \(paid by Duncit and counted in Customer collected\) · 12 earned back\.$/)).toBeInTheDocument();
     expect(
       await screen.findByText('₹120.00 in Smart Incentive discounts is already off the collected total.'),
     ).toBeInTheDocument();

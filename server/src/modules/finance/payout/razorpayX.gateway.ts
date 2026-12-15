@@ -60,15 +60,27 @@ export async function payoutAccountNumber(): Promise<string> {
   return (await getRuntimeEnvValue('RAZORPAYX_ACCOUNT_NUMBER')).trim();
 }
 
+/** A Tech portal value payouts and the ₹1 bank check cannot run without. */
+export type PayoutSetupGap = 'RAZORPAY_KEYS' | 'RAZORPAYX_ACCOUNT_NUMBER';
+
+/** What is still missing before payouts and bank checks can run; [] when ready. */
+export async function payoutSetupGaps(): Promise<PayoutSetupGap[]> {
+  const [accountNumber, hasKeys] = await Promise.all([
+    payoutAccountNumber(),
+    getRazorpayKeys().then(
+      () => true,
+      () => false
+    ),
+  ]);
+  const gaps: PayoutSetupGap[] = [];
+  if (!hasKeys) gaps.push('RAZORPAY_KEYS');
+  if (!accountNumber) gaps.push('RAZORPAYX_ACCOUNT_NUMBER');
+  return gaps;
+}
+
 /** True when keys and the RazorpayX account are both in place. */
 export async function isPayoutConfigured(): Promise<boolean> {
-  if (!(await payoutAccountNumber())) return false;
-  try {
-    await getRazorpayKeys();
-    return true;
-  } catch {
-    return false;
-  }
+  return (await payoutSetupGaps()).length === 0;
 }
 
 async function authHeader(): Promise<string> {
@@ -209,7 +221,8 @@ export interface FundAccountValidationSummary {
 
 /** Razorpay's validation entity, read defensively — a field may be missing or null. Pure. */
 export function validationSummaryOf(json: Record<string, unknown>): FundAccountValidationSummary {
-  const results = (json.results ?? {}) as Record<string, unknown>;
+  // Razorpay's samples say `results`, its parameter tables `validation_results`.
+  const results = (json.results ?? json.validation_results ?? {}) as Record<string, unknown>;
   const details = (json.status_details ?? {}) as Record<string, unknown>;
   return {
     id: text(json.id),
@@ -218,6 +231,20 @@ export function validationSummaryOf(json: Record<string, unknown>): FundAccountV
     registered_name: text(results.registered_name),
     failure_reason: text(details.description ?? json.failure_reason),
   };
+}
+
+/**
+ * The RazorpayX Customer Identifier a check is debited from (Dashboard › My
+ * Account & Settings › Banking), saved as "RazorpayX Account Number".
+ */
+async function validationAccountNumber(): Promise<string> {
+  const accountNumber = await payoutAccountNumber();
+  if (!accountNumber) {
+    throw new GraphQLError('Bank verification is not set up. Add the RazorpayX account number in the Tech portal.', {
+      extensions: { code: 'BAD_REQUEST' },
+    });
+  }
+  return accountNumber;
 }
 
 /** Amount Razorpay deposits to prove a bank account — ₹1, in paise. */
@@ -234,12 +261,7 @@ export async function createFundAccountValidation(args: {
   reference: string;
   idempotencyKey: string;
 }): Promise<FundAccountValidationSummary> {
-  const accountNumber = await payoutAccountNumber();
-  if (!accountNumber) {
-    throw new GraphQLError('Bank verification is not set up. Add the RazorpayX account number in the Tech portal.', {
-      extensions: { code: 'BAD_REQUEST' },
-    });
-  }
+  const accountNumber = await validationAccountNumber();
   const json = await call('/fund_accounts/validations', {
     method: 'POST',
     idempotencyKey: args.idempotencyKey,
@@ -254,6 +276,42 @@ export async function createFundAccountValidation(args: {
   const summary = validationSummaryOf(json);
   if (!summary.id) throw new GraphQLError('RazorpayX did not return a validation id.', { extensions: { code: 'BAD_GATEWAY' } });
   return summary;
+}
+
+/**
+ * Validate a UPI address. Razorpay's VPA check has its own body: the debit
+ * account is `source_account_number`, the check is a `pennydrop` with no
+ * amount, and the contact and fund account are created inline, so it answers
+ * with the ids it made alongside the validation.
+ */
+export async function createVpaValidation(args: {
+  name: string;
+  upiId: string;
+  contactReference: string;
+  reference: string;
+  idempotencyKey: string;
+}): Promise<{ validation: FundAccountValidationSummary; contactId: string; fundAccountId: string }> {
+  const accountNumber = await validationAccountNumber();
+  const json = await call('/fund_accounts/validations', {
+    method: 'POST',
+    idempotencyKey: args.idempotencyKey,
+    body: {
+      source_account_number: accountNumber,
+      validation_type: 'pennydrop',
+      reference_id: args.reference.slice(0, 40),
+      notes: { reference: args.reference.slice(0, 40) },
+      fund_account: {
+        account_type: 'vpa',
+        vpa: { address: args.upiId },
+        contact: { name: args.name.slice(0, 50), type: 'vendor', reference_id: args.contactReference.slice(0, 40) },
+      },
+    },
+  });
+  const validation = validationSummaryOf(json);
+  if (!validation.id) throw new GraphQLError('RazorpayX did not return a validation id.', { extensions: { code: 'BAD_GATEWAY' } });
+  const fundAccount = (json.fund_account ?? {}) as Record<string, unknown>;
+  const contact = (fundAccount.contact ?? {}) as Record<string, unknown>;
+  return { validation, fundAccountId: text(fundAccount.id), contactId: text(fundAccount.contact_id ?? contact.id) };
 }
 
 /** The validation as Razorpay reports it now — the path for a missed webhook. */

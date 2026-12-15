@@ -9,6 +9,7 @@ import {
   type SpotsBounds,
 } from '@duncit/utils';
 
+import { FieldErrorText } from '@/components/Field';
 import { SlotCalendar } from '@/components/slots';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useOfferCalendar } from '@/hooks/useOfferCalendar';
@@ -93,9 +94,11 @@ export function VenueOfferPicker({
       </Text>
       <BookingGuestFields form={form} spots={spots} minGuests={minGuests} />
       {calendar.failed ? (
-        <Text testID="create-pod-calendar-error" role="alert" fontSize={13} color="$danger">
+        // With no calendar there is no date to pick, so this is what a blocked
+        // step's "Show me" has to reach.
+        <FieldErrorText testID="create-pod-calendar-error" fontSize={13}>
           {t('mweb.createPod.calendarLoadFailed')}
-        </Text>
+        </FieldErrorText>
       ) : (
         <SlotCalendar
           {...bookingCalendarProps({

@@ -16,6 +16,7 @@ import {
   type CancellationPolicyValues,
   type FoodTaxDefaultsValues,
   type VenueFoodTaxValues,
+  type PayoutAccountChoice,
   type WithdrawValues,
 } from '@duncit/forms/schemas';
 import { defineDemo, defineDemos } from '../types';
@@ -47,6 +48,8 @@ interface WithdrawMock {
   /** The role-wise floor from Finance > Withdrawals. 0 = no floor. */
   minimum: number;
   values: WithdrawValues;
+  /** The verified account picked, as myPayoutAccounts lists it. */
+  account: PayoutAccountChoice;
 }
 
 export default defineDemos('forms', [
@@ -110,16 +113,16 @@ export default defineDemos('forms', [
     id: 'withdraw',
     title: 'The wallet withdrawal rules all three wallets validate',
     note:
-      'Set minimum to 500 and amount to 100 while the balance stays at 10000 — the request is refused for being under the floor, not for exceeding the balance. That is the rule the server enforces twice and the client used to check once. Switch payout_method to IMPS and the UPI id stops being asked for.',
+      'Set minimum to 500 and amount to 100 while the balance stays at 10000 — the request is refused for being under the floor, not for exceeding the balance. Clear account_id and the request is refused until an account is picked: money goes only to an account that passed the ₹1 check, and the method sent is that account\'s own.',
     mock: {
       balance: 10000,
       minimum: 500,
       values: {
         ...blankWithdrawValues,
         amount: '2500',
-        payout_method: 'UPI',
-        upi_id: 'meera@okhdfcbank',
+        account_id: 'USER:1',
       },
+      account: { id: 'USER:1', payout_method: 'UPI' },
     },
     compute: (mock) => {
       const t = (key: string) => key;
@@ -128,7 +131,7 @@ export default defineDemos('forms', [
         Verdict: result.success
           ? 'accepted'
           : result.error.issues.map((i) => `${i.path.join('.')} — ${i.message}`),
-        'Sent to requestWithdrawal': result.success ? buildWithdrawInput(mock.values) : null,
+        'Sent to requestWithdrawal': result.success ? buildWithdrawInput(mock.values, mock.account) : null,
         'Why the floor is checked here':
           'The server enforces balance >= min AND amount >= min. Checking only the balance let a healthy wallet submit an under-floor amount and meet a raw server error instead of a field message.',
       };

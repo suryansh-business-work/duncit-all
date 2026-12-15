@@ -14,6 +14,13 @@ jest.mock('@modules/access/verification/verification.bank', () => ({
   applyValidation: (...a: unknown[]) => applyValidation(...a),
 }));
 
+const applyRecordValidation = jest.fn();
+
+// A partner record's check is answered by the bank-check service; every other answer falls through to the member's.
+jest.mock('@modules/finance/bankCheck/bankCheck.service', () => ({
+  applyRecordValidation: (...a: unknown[]) => applyRecordValidation(...a),
+}));
+
 jest.mock('../../payout.settle', () => ({
   ...jest.requireActual('../../payout.settle'),
   settlePayout: (...a: unknown[]) => settle(...a),
@@ -51,6 +58,7 @@ beforeEach(() => {
   secrets.mockResolvedValue([SECRET]);
   settle.mockResolvedValue('APPLIED');
   applyValidation.mockResolvedValue('APPLIED');
+  applyRecordValidation.mockResolvedValue(null);
 });
 
 describe('POST /webhooks/razorpay-payouts — ₹1 bank check answers', () => {
@@ -81,6 +89,14 @@ describe('POST /webhooks/razorpay-payouts — ₹1 bank check answers', () => {
     applyValidation.mockResolvedValue('IGNORED');
     const res = await post(answer);
     expect(res.body).toEqual({ ok: true, applied: false });
+  });
+
+  it('lets a partner record take its own answer, so the member check never sees it', async () => {
+    applyRecordValidation.mockResolvedValue('APPLIED');
+    const res = await post(answer);
+    expect(res.body).toEqual({ ok: true, applied: true });
+    expect(applyRecordValidation).toHaveBeenCalledWith(expect.objectContaining({ id: 'fav_1', registered_name: 'ASHA RAO' }));
+    expect(applyValidation).not.toHaveBeenCalled();
   });
 
   it('refuses an unsigned answer — nobody may approve a bank account by posting to us', async () => {

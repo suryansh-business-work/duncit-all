@@ -77,6 +77,13 @@ exports:
   - 'buildWithdrawInput'
   - 'blankWithdrawValues'
   - 'WITHDRAW_METHODS'
+  - 'defaultPayoutAccountId'
+  - 'PAYOUT_CYCLES'
+  - 'DEFAULT_PAYOUT_CYCLE'
+  - 'PAYOUT_CYCLE_LABEL_KEYS'
+  - 'payoutCycleArg'
+  - 'makeUserPayoutCycleSchema'
+  - 'PAYOUT_CYCLE_REASON_MAX'
   - 'makeWalletStatementSchema'
   - 'makePodCompleteSchema'
   - 'addVenueBillIssues'
@@ -741,7 +748,8 @@ directly.
 | `makeContactOtpSchema` | the code proving it | six digits, nothing else |
 | `makeAddressSchema` | one saved address | recipient name, number and postal code from @duncit/regex |
 | `makeShipToSchema` | a brand correcting an order's courier ship-to | the address contract without `label`; name required, Indian mobile (last ten digits) and a six-digit PIN — see below |
-| `makeWithdrawSchema` | wallet withdrawal | balance ceiling, role-wise floor, per-method payout details |
+| `makeWithdrawSchema` | wallet withdrawal | balance ceiling, role-wise floor, one ₹1-verified account picked |
+| `makeUserPayoutCycleSchema` | Finance › User Payout Cycles | a cycle (or Duncit's default) and a reason of at most 300 characters |
 | `makeHrContactSchema` | an employee's own contact details | personal email, phone, addresses and an all-or-nothing emergency contact — the Employee console's "My contact details" and (via `makeHrContactShape` + `refineHrEmergency`) the contact half of the HR console's personal form |
 | `makeLeaveRequestSchema` | asking for leave | type, first and last day, a half day only on a one-day request, ≤ 92 calendar days, an optional reason; `toLeaveRequestInput` adds the press's `client_request_id`. Also `makeLeaveTypeSchema`, `makeHolidaySchema`, `makeLeaveSettingsSchema`, `makeLeaveAdjustmentSchema` (HR > Leave) and `makeHrNoteSchema` (decline / cancel / hold / send-back notes) |
 | `makeBankChangeSchema` | an employee's salary account change | holder name, account number typed twice, IFSC (both from @duncit/regex), bank name, a private proof upload (`HR_BANK_PROOF_FOLDER`) and a note; `toBankChangeInput` builds the API input. HR approves it before payroll pays it |
@@ -913,10 +921,26 @@ makeWithdrawSchema(10_000, 500, t).safeParse({ amount: '100', … }); // withdra
 makeWithdrawSchema(10_000, 0, t).safeParse({ amount: '1', … }); // 0 disables the floor
 ```
 
-Which payout details are required depends on the method, and it is a `superRefine` rather than
-a discriminated union so react-hook-form keeps one set of registered fields while the reader
-switches the picker. UPI asks for a UPI id; IMPS and NEFT ask for an account number and an IFSC
-code. Neither asks for the other's.
+Nothing about the destination is typed. The form holds `account_id`, one of the person's
+₹1-verified accounts from `myPayoutAccounts`, and `buildWithdrawInput(values, account)` sends that
+id with the account's own method. `defaultPayoutAccountId(accounts)` is the account a fresh form
+starts on: the first one, or `''` when there is none, which the schema refuses with
+`withdraw.chooseAccount`. The server refuses an unverified account either way, so an older app
+that still sends typed details only gets through when they match a verified account.
+
+```ts
+buildWithdrawInput({ amount: '750', account_id: 'USER:1' }, { id: 'USER:1', payout_method: 'UPI' });
+// { amount: 750, payout_method: 'UPI', account_id: 'USER:1' }
+```
+
+### The payout cycle
+
+`PAYOUT_CYCLES` is the server's `PayoutMode` (`IMMEDIATE`, `WEEKLY`, `MONTH_END`). A person picks
+one in their wallet, or `DEFAULT_PAYOUT_CYCLE` to follow Duncit's default for their role, and
+`payoutCycleArg(value)` turns the picker value into the `mode` argument (`null` for the default).
+The cycle only dates withdrawal requests; Finance still approves each one.
+`makeUserPayoutCycleSchema(t)` is Finance's change dialog: a cycle and a required reason of at
+most `PAYOUT_CYCLE_REASON_MAX` characters, saved in the person's change log.
 
 The messages live in the shared `withdraw.*` namespace rather than `mweb.wallet.*` or
 `partners.walletPage.*`, because all three surfaces render them — it rides into the portals

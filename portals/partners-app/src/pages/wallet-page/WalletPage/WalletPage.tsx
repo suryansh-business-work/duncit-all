@@ -17,6 +17,7 @@ import { StatementForm } from '../statement';
 import { WithdrawForm } from '../withdraw';
 import { useTranslation } from '@duncit/shell';
 import { PAYOUT_LABEL, fmtDate } from './helpers';
+import PayoutCycleCard from './PayoutCycleCard';
 import WithdrawalsCard from './WithdrawalsCard';
 import TransactionsCard from './TransactionsCard';
 
@@ -122,6 +123,16 @@ export default function WalletPage() {
           </Box>
         </CardContent>
       </Card>
+
+      {wallet && (
+        <PayoutCycleCard
+          choice={wallet.payout_mode_choice}
+          fallback={wallet.default_payout_mode}
+          onSaved={() => {
+            refetch().catch(() => undefined);
+          }}
+        />
+      )}
 
       <WithdrawalsCard withdrawals={withdrawals} currency={currency} />
 

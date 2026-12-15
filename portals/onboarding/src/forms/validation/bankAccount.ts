@@ -52,7 +52,7 @@ export const bankAccountSchema: z.ZodType<BankAccountValues> = z
     if (values.payout_method === 'UPI') check('upi_id', UPI_PATTERN, 'Enter a valid UPI ID', 'UPI ID is required');
   });
 
-export function normalizeBankAccountValues(input?: Partial<BankAccountValues> | null): BankAccountValues {
+export function normalizeBankAccountValues(input?: Partial<Record<keyof BankAccountValues, string | null>> | null): BankAccountValues {
   const method = String(input?.payout_method ?? '').toUpperCase() as BankPayoutMethod;
   return {
     payout_method: BANK_PAYOUT_METHODS.includes(method) ? method : '',

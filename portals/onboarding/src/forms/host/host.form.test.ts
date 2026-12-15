@@ -64,6 +64,31 @@ describe('host step schemas', () => {
     expect(sent.step2.aadhar_required).toBe(false);
   });
 
+  it('demands a valid number for each switched-on ID document, under that document', () => {
+    const passport = { kind: 'PASSPORT', number: 'K1234567', image_url: '' };
+    expect(isValid(hostStep2Schema, { ...step2, id_documents: [passport] })).toBe(true);
+    const result = hostStep2Schema.safeParse({
+      ...step2,
+      id_documents: [passport, { kind: 'VOTER_ID', number: '', image_url: '' }, { kind: 'DRIVING_LICENCE', number: 'MH02', image_url: '' }],
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.map((issue) => [issue.path.join('.'), issue.message])).toEqual([
+      ['id_documents.1.number', 'required'],
+      ['id_documents.2.number', 'invalid'],
+    ]);
+    expect(isValid(hostStep2Schema, { ...step2, id_documents: [{ kind: 'RATION_CARD', number: '123456', image_url: '' }] })).toBe(false);
+  });
+
+  it('starts with no ID document switched on, reads the stored ones, and sends them cleaned', () => {
+    expect(hostCreateInitialValues.step2.id_documents).toEqual([]);
+    expect(hostEditInitialValues(null).step2.id_documents).toEqual([]);
+    const stored = [{ kind: 'ELECTRICITY_BILL', number: '0123/456-789', image_url: 'https://i/b.jpg' }];
+    const values = hostEditInitialValues({ id_documents: stored });
+    expect(values.step2.id_documents).toEqual(stored);
+    const sent = toHostCreateVariables({ target_user_id: 'u1', step1, step2: { ...step2, id_documents: stored as never }, step3 }, false);
+    expect(sent.step2.id_documents).toEqual([{ kind: 'ELECTRICITY_BILL', number: '0123456789', image_url: 'https://i/b.jpg' }]);
+  });
+
   it('validates step2 aadhar/pan', () => {
     expect(isValid(hostStep2Schema, step2)).toBe(true);
     expect(isValid(hostStep2Schema, { ...step2, aadhar_number: '12' })).toBe(false);

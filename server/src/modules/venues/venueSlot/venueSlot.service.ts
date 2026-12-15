@@ -1656,6 +1656,39 @@ export const venueSlotService = {
     await VenueSlotModel.updateMany(own, { $set: { status: 'AVAILABLE', booked_by_auto_pod_id: null } });
   },
 
+  /**
+   * Let go of a CANCELLED pod's slot without destroying its booking.
+   *
+   * A window the host asked for and the venue APPROVED carries the agreed
+   * money — offer, price snapshot, price basis — and finance prices the pod from
+   * those fields. Deleting it (what `releaseForPod` does to host requests) made a
+   * revoke impossible and threw the agreed terms away. It is kept BLOCKED
+   * instead: closed to every other pod, still on the venue's calendar, and
+   * marked with the pod it belongs to so `reclaimRetainedForPod` can take it back.
+   * Anything else is released exactly as before.
+   */
+  async releaseForCancelledPod(podId: string): Promise<void> {
+    const pod = new Types.ObjectId(podId);
+    await VenueSlotModel.updateMany(
+      { booked_by_pod_id: pod, requested_by_host: true, decision: 'APPROVED' },
+      { $set: { status: 'BLOCKED', booked_by_pod_id: null, decided_pod_id: pod } }
+    );
+    await this.releaseForPod(podId);
+  },
+
+  /** Take back the window `releaseForCancelledPod` kept for this pod. Atomic:
+   * throws CONFLICT when it is no longer this pod's retained slot. */
+  async reclaimRetainedForPod(slotId: string, podId: string): Promise<IVenueSlot> {
+    const pod = new Types.ObjectId(podId);
+    const updated = await VenueSlotModel.findOneAndUpdate(
+      { _id: new Types.ObjectId(slotId), status: 'BLOCKED', booked_by_pod_id: null, decided_pod_id: pod, requested_by_host: true },
+      { $set: { status: 'BOOKED', booked_by_pod_id: pod } },
+      { new: true }
+    );
+    if (!updated) fail('CONFLICT', 'This slot is no longer available. Pick another slot.');
+    return updated!;
+  },
+
   // Release any slot tied to a pod (called when the pod is deleted/cancelled).
   async releaseForPod(podId: string): Promise<void> {
     await VenueSlotModel.deleteMany({ booked_by_pod_id: new Types.ObjectId(podId), requested_by_host: true });

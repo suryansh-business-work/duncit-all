@@ -6,6 +6,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useLoadingRegion } from '@/components/Skeleton';
+import { PayoutCycleCard } from '@/components/wallet/PayoutCycleCard';
 import { WithdrawCta } from '@/components/wallet/WithdrawCta';
 import { StatementDialog } from '@/components/wallet/StatementDialog';
 import { WithdrawDialog } from '@/components/wallet/WithdrawDialog';
@@ -89,6 +90,16 @@ export function WalletScreen() {
               />
             </XStack>
           </SurfaceCard>
+
+          {wallet ? (
+            <PayoutCycleCard
+              choice={wallet.payout_mode_choice}
+              fallback={wallet.default_payout_mode}
+              onSaved={() => {
+                refetch().catch(() => undefined);
+              }}
+            />
+          ) : null}
 
           <WalletSection title={t('mweb.wallet.withdrawals')} empty={noWithdrawals}>
             {withdrawals.map((w, rowIndex) => (

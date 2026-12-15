@@ -1,6 +1,8 @@
 import mongoose, { Schema, Types, type Document } from 'mongoose';
+import { idDocumentSchema, type IIdDocument } from '@modules/access/verification/idDocument';
 import { nextEntityNo } from '@modules/venues/entityIdCounter';
 import { attachEntityAudit } from '@modules/platform/entityAudit/entityAudit.attach';
+import { bankAccountSchema, blankBankAccount, type IBankAccountVerification } from '@modules/finance/finance/bankAccount';
 
 /**
  * The onboarded Club Admin record.
@@ -37,6 +39,16 @@ export interface IClubAdminProfile extends Document {
   super_category_id: Types.ObjectId | null;
   category_id: Types.ObjectId | null;
   sub_category_id: Types.ObjectId | null;
+  /** Identity documents, as on a host. All optional: a Club Admin is appointed before they are collected. */
+  aadhar_number: string;
+  pan_number: string;
+  aadhar_image_url: string;
+  pan_image_url: string;
+  passport_photo_url: string;
+  /** Driving licence, Voter ID, Passport, Electricity bill: each one listed is switched on. */
+  id_documents: IIdDocument[];
+  /** Where this admin's pay is sent. */
+  bank_account: IBankAccountVerification;
   status: ClubAdminStatus;
   /**
    * Separate from `status` on purpose, exactly as it is for the other three:
@@ -66,6 +78,13 @@ const clubAdminProfileSchema = new Schema<IClubAdminProfile>(
     super_category_id: { type: Schema.Types.ObjectId, ref: 'Category', default: null },
     category_id: { type: Schema.Types.ObjectId, ref: 'Category', default: null },
     sub_category_id: { type: Schema.Types.ObjectId, ref: 'Category', default: null },
+    aadhar_number: { type: String, default: '' },
+    pan_number: { type: String, default: '' },
+    aadhar_image_url: { type: String, default: '' },
+    pan_image_url: { type: String, default: '' },
+    passport_photo_url: { type: String, default: '' },
+    id_documents: { type: [idDocumentSchema], default: [] },
+    bank_account: { type: bankAccountSchema, default: blankBankAccount },
     status: { type: String, enum: CLUB_ADMIN_STATUSES, default: 'DRAFT', index: true },
     is_active: { type: Boolean, default: true },
     commission_pct: { type: Number, default: null },

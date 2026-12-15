@@ -46,6 +46,15 @@ export {
   vendorCheckNoteKey,
 } from './labels';
 
+export {
+  BANK_RECORD_SOURCES,
+  canStartRecordCheck,
+  RECORD_CHECK_META,
+  type BankRecordSource,
+  type RecordBankCheck,
+  type RecordCheckStatus,
+} from './recordCheck';
+
 export { base64ByteSize, DOCUMENT_ACCEPT, isDocumentTooLarge, MAX_DOC_BYTES } from './documents';
 
 export { submissionErrorMessage } from './error-message';

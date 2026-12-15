@@ -164,6 +164,8 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
       resolveFailed: 'Could not update the request. Please try again.',
     },
     clubAdmins: {
+      aadhaarImage: 'Aadhaar card image',
+      panImage: 'PAN card image',
       title: 'Club Admins',
       subtitle: 'Every club admin on Duncit — the clubs they run and the commission they are on.',
       dashboardTitle: 'Club admins at a glance',
@@ -582,6 +584,7 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
     // a host's, so the labels it can reuse it reuses (rule 34) and only what is
     // genuinely a Club Admin's own is here.
     clubAdminEditor: {
+      documentsAndPayout: 'Documents and payout',
       addClubAdmin: 'Appoint a club admin',
       editClubAdmin: 'Edit club admin',
       newTitle: 'Appoint a club admin',

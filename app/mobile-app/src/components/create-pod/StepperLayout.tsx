@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { View } from 'react-native';
 import { YStack } from 'tamagui';
 
 import type { FieldErrorRegistry } from '@/components/Field';
@@ -11,8 +12,8 @@ interface Props {
   children: ReactNode;
   /** The Back / Next / Create Pod row. */
   footer: ReactNode;
-  /** The steps' field errors: told where the page is scrolled, so a blocked
-   * Next can bring the first one into view. */
+  /** The steps' field errors: given the scroll view and its content, so a
+   * blocked Next can bring the first one into view. */
   errors?: FieldErrorRegistry;
 }
 
@@ -33,11 +34,13 @@ export function StepperLayout({ header, children, footer, errors }: Readonly<Pro
         // A tap on a chip or a button lands while the keyboard is up, rather
         // than only closing the keyboard.
         keyboardShouldPersistTaps="handled"
-        scrollEventThrottle={64}
-        onScroll={(event) => errors?.track(event.nativeEvent.contentOffset.y)}
       >
-        {header}
-        {children}
+        {/* What scrolls, as one view the errors are measured against. Never
+            flattened away, or Android would have nothing to measure. */}
+        <View ref={errors?.attachContent} collapsable={false}>
+          {header}
+          {children}
+        </View>
       </RefreshScrollView>
       <YStack
         testID="create-pod-footer"

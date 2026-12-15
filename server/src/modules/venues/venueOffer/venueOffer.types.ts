@@ -258,4 +258,25 @@ export interface VenueAgreement {
   venue_payout_max: number;
   outcome: VenueAgreementOutcome | null;
   outcome_at: Date | null;
+  /** How the booking-cutoff sweep decided this booking; absent until it did (and on older records). */
+  cutoff_decision?: VenueAgreementCutoffDecision | null;
+}
+
+/** The audit record of one booking-cutoff decision: the setting it applied and the count it saw. */
+export interface VenueAgreementCutoffDecision {
+  scheduler: string;
+  policy: string;
+  /** Pod Settings `pod_booking_cutoff_hours` as it stood at the decision. */
+  cutoff_hours: number;
+  /** APP_SETTINGS: the saved value; DEFAULT: none was saved. */
+  config_source: 'APP_SETTINGS' | 'DEFAULT';
+  /** The Pod Settings document's last save (ISO), null when there is none. */
+  config_version: string | null;
+  pod_start_at: Date;
+  deadline_at: Date;
+  executed_at: Date;
+  required_paid_guests: number;
+  actual_paid_guests: number;
+  outcome: VenueAgreementOutcome;
+  reason: string;
 }

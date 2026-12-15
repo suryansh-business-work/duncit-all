@@ -5902,6 +5902,62 @@ export type BankChangeRequestInput = {
   proof_url: Scalars['String']['input'];
 };
 
+/** A check with its Razorpay references. */
+export type BankCheckDetail = {
+  __typename?: 'BankCheckDetail';
+  account_holder_name: Scalars['String']['output'];
+  account_status: Scalars['String']['output'];
+  completed_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  destination_last4: Scalars['String']['output'];
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  ifsc_code: Scalars['String']['output'];
+  /** Who started the check. */
+  initiated_by_name: Scalars['String']['output'];
+  payout_method: Scalars['String']['output'];
+  razorpay_contact_id: Scalars['String']['output'];
+  razorpay_fund_account_id: Scalars['String']['output'];
+  razorpay_validation_id: Scalars['String']['output'];
+  record_id?: Maybe<Scalars['ID']['output']>;
+  record_label: Scalars['String']['output'];
+  /** The holder name as the bank or UPI app has it. */
+  registered_name: Scalars['String']['output'];
+  /** USER (a person's own verification) or a BankRecordSource. */
+  source: Scalars['String']['output'];
+  /** IN_PROGRESS, VERIFIED, NAME_MISMATCH, FAILED or COMPLETED (a check from before the answer was stored). */
+  status: Scalars['String']['output'];
+  user_email: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  user_name: Scalars['String']['output'];
+  /** The person's BANK_ACCOUNT verification status, for a USER check. */
+  verification_status?: Maybe<Scalars['String']['output']>;
+};
+
+/** One ₹1 bank check, for the Finance console. Only the destination's last four characters are kept. */
+export type BankCheckRow = {
+  __typename?: 'BankCheckRow';
+  account_holder_name: Scalars['String']['output'];
+  completed_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  destination_last4: Scalars['String']['output'];
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  ifsc_code: Scalars['String']['output'];
+  payout_method: Scalars['String']['output'];
+  record_id?: Maybe<Scalars['ID']['output']>;
+  record_label: Scalars['String']['output'];
+  /** The holder name as the bank or UPI app has it. */
+  registered_name: Scalars['String']['output'];
+  /** USER (a person's own verification) or a BankRecordSource. */
+  source: Scalars['String']['output'];
+  /** IN_PROGRESS, VERIFIED, NAME_MISMATCH, FAILED or COMPLETED (a check from before the answer was stored). */
+  status: Scalars['String']['output'];
+  user_email: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  user_name: Scalars['String']['output'];
+};
+
 /** Where the ₹1 bank check stands: IN_PROGRESS (waiting for the bank), MATCHED (confirmed, name matched — approved), MISMATCH (confirmed under another name — an admin decides), FAILED (the bank could not confirm the account). */
 export type BankCheckState =
   | 'FAILED'
@@ -5909,10 +5965,25 @@ export type BankCheckState =
   | 'MATCHED'
   | 'MISMATCH';
 
+export type BankCheckTablePage = {
+  __typename?: 'BankCheckTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<BankCheckRow>;
+  total: Scalars['Int']['output'];
+};
+
 export type BankPayoutMethod =
   | 'IMPS'
   | 'NEFT'
   | 'UPI';
+
+/** The partner records whose saved payout account can be checked. */
+export type BankRecordSource =
+  | 'CLUB_ADMIN'
+  | 'ECOMM_BRAND'
+  | 'HOST'
+  | 'VENUE';
 
 /** A bank account (IMPS / NEFT: holder, number, IFSC) or a UPI ID (holder, UPI ID) to verify with Razorpay's ₹1 check. */
 export type BankVerificationInput = {
@@ -9853,8 +9924,12 @@ export type ClubAdminKpis = {
  */
 export type ClubAdminProfile = {
   __typename?: 'ClubAdminProfile';
+  aadhar_image_url: Scalars['String']['output'];
+  aadhar_number: Scalars['String']['output'];
   /** Every club this admin runs. Empty until clubs are assigned in Review. */
   assigned_clubs: Array<ClubAdminAssignedClub>;
+  /** Where this admin's pay is sent. Check it with startRecordBankCheck. */
+  bank_account: BankAccountVerification;
   category?: Maybe<Scalars['String']['output']>;
   category_id?: Maybe<Scalars['ID']['output']>;
   /** Immutable public id, e.g. CADM-000001. */
@@ -9865,10 +9940,15 @@ export type ClubAdminProfile = {
   email: Scalars['String']['output'];
   full_name: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  /** Other ID documents collected (Driving licence, Voter ID, Passport, Electricity bill). */
+  id_documents: Array<IdDocument>;
   /** Separate from status: a switch onboarding can flip back. */
   is_active: Scalars['Boolean']['output'];
   /** When onboarding completed. */
   joined_at?: Maybe<Scalars['String']['output']>;
+  pan_image_url: Scalars['String']['output'];
+  pan_number: Scalars['String']['output'];
+  passport_photo_url: Scalars['String']['output'];
   phone: Scalars['String']['output'];
   /** The onboarding meeting request this came from. */
   request_no?: Maybe<Scalars['String']['output']>;
@@ -11063,6 +11143,53 @@ export type CoinMonthBucket = {
   /** Calendar month as a 'YYYY-MM' key, in UTC. */
   month: Scalars['String']['output'];
   redeemed: Scalars['Float']['output'];
+};
+
+/**
+ * One completed pod whose payout converted Duncit Coins into money, read off its
+ * HOST_PAYMENT release. The coins its attended bookings spent on tickets settle
+ * like cash at ₹1 each, and Duncit funds them — never the host or the venue.
+ */
+export type CoinPayoutConversion = {
+  __typename?: 'CoinPayoutConversion';
+  /** The settlement basis (attended bookings, cash plus coins) the coins sit inside. */
+  attended_total: Scalars['Float']['output'];
+  /** The Complete Pod submission this release belongs to (Finance › Payment Release). Null on older releases. */
+  batch_id?: Maybe<Scalars['String']['output']>;
+  /** Coins converted at ₹1 each, frozen at completion — what Duncit funds of this payout. */
+  coins_converted: Scalars['Float']['output'];
+  host_name: Scalars['String']['output'];
+  /** What the host release asks for. */
+  host_payout: Scalars['Float']['output'];
+  host_user_id?: Maybe<Scalars['ID']['output']>;
+  id: Scalars['ID']['output'];
+  pod_id: Scalars['ID']['output'];
+  pod_title: Scalars['String']['output'];
+  release_id: Scalars['String']['output'];
+  requested_at: Scalars['String']['output'];
+  reviewed_at?: Maybe<Scalars['String']['output']>;
+  status: PaymentReleaseStatus;
+};
+
+/** What Duncit has funded by converting coins into pod payouts. */
+export type CoinPayoutConversionStats = {
+  __typename?: 'CoinPayoutConversionStats';
+  /** Converted on payouts Finance approved. */
+  converted_paid: Scalars['Float']['output'];
+  /** Converted on payouts still waiting for Finance. */
+  converted_pending: Scalars['Float']['output'];
+  currency_symbol: Scalars['String']['output'];
+  pods_paid: Scalars['Int']['output'];
+  pods_pending: Scalars['Int']['output'];
+};
+
+/** Server-side table page for the shared table engine (coinPayoutConversionsTable). */
+export type CoinPayoutConversionTablePage = {
+  __typename?: 'CoinPayoutConversionTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CoinPayoutConversion>;
+  total: Scalars['Int']['output'];
 };
 
 /**
@@ -22269,6 +22396,8 @@ export type Host = {
   /** Permanent human id (HOST-000001) — Onboarded Hosts table. */
   host_no?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
+  /** Other ID documents collected (Driving licence, Voter ID, Passport, Electricity bill). */
+  id_documents: Array<IdDocument>;
   is_active: Scalars['Boolean']['output'];
   pan_image_url: Scalars['String']['output'];
   pan_number: Scalars['String']['output'];
@@ -22705,6 +22834,8 @@ export type HostStep2Input = {
   aadhar_image_url?: InputMaybe<Scalars['String']['input']>;
   aadhar_number: Scalars['String']['input'];
   aadhar_required?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Omitted = unchanged. The full list: a kind left out is switched off. */
+  id_documents?: InputMaybe<Array<IdDocumentInput>>;
   pan_image_url?: InputMaybe<Scalars['String']['input']>;
   pan_number: Scalars['String']['input'];
   pan_required?: InputMaybe<Scalars['Boolean']['input']>;
@@ -23715,6 +23846,28 @@ export type HrUnrecordedEmployee = {
   name: Scalars['String']['output'];
   photo?: Maybe<Scalars['String']['output']>;
 };
+
+/** One collected ID document; being listed is what switches it on. */
+export type IdDocument = {
+  __typename?: 'IdDocument';
+  image_url: Scalars['String']['output'];
+  kind: IdDocumentKind;
+  /** Upper case, spaces, slashes and dashes removed. */
+  number: Scalars['String']['output'];
+};
+
+export type IdDocumentInput = {
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  kind: IdDocumentKind;
+  number: Scalars['String']['input'];
+};
+
+/** An ID document onboarding may collect besides Aadhaar and PAN (preferred over Aadhaar). */
+export type IdDocumentKind =
+  | 'DRIVING_LICENCE'
+  | 'ELECTRICITY_BILL'
+  | 'PASSPORT'
+  | 'VOTER_ID';
 
 /** A public Instagram business or creator profile found by a lead search. */
 export type IgLead = {
@@ -30572,6 +30725,8 @@ export type Mutation = {
   refreshGiftCardOrderTracking: GiftCardAdminOrder;
   /** Ops: pull the latest tracking from ShipRocket. */
   refreshProductOrderTracking: ProductOrder;
+  /** Ask Razorpay for the answer to the record's running check. */
+  refreshRecordBankCheck: RecordBankCheck;
   /** Ask the network about a campaign's posts now, whether it still has them included, and bring its links and its state up to date. */
   refreshSocialCampaignInsights: SocialCampaignInsights;
   /** Read the person's photo and name from the network again. Refused with LOOKUP_FAILED when it does not give them. */
@@ -31151,9 +31306,12 @@ export type Mutation = {
   /** Revokes the client's key and switches it off. Its logs stay. */
   revokeOnboardingApiClient: OnboardingIntegration;
   /**
-   * Undo a cancellation: the pod becomes visible again, reclaiming the venue slot
-   * and the product stock the cancellation released. Refunds already paid out are
-   * NOT reversed.
+   * Reopen a cancelled pod (same id, link, likes and comments). It takes back the
+   * venue slot it held, or the replacement venue_slot_id when that slot is gone or
+   * taken (same venue, covering the original date and time, at the agreed venue
+   * price), and re-reserves its product stock. Refunds already paid out are NOT
+   * reversed and those bookings are removed; held refunds are dropped and those
+   * bookings stand. Read podRevokePreview first: it refuses for the same reasons.
    */
   revokePodCancellation: Pod;
   /** Ends the account's use at once and closes every session signed in with it. */
@@ -31573,6 +31731,8 @@ export type Mutation = {
    * for a code — that is a lockout, not a preference.
    */
   setMyOtpChannel: CommPreference;
+  /** Pick your own payout cycle; null goes back to Duncit's default. */
+  setMyPayoutCycle: Wallet;
   /** Partner: temporarily deactivate/reactivate an OWN approved listing (reversible; hidden from the shop while paused, placed orders unaffected). */
   setMyProductListingActive: InventoryProduct;
   /** Persist the user's selected header location (pass null to clear) and, optionally, the area inside it (omitted = the whole city). */
@@ -31664,6 +31824,8 @@ export type Mutation = {
   setStudioOptionFlag: FeatureFlag;
   /** Publish or unpublish a tutorial without touching anything else. */
   setTutorialStatus: Tutorial;
+  /** Finance changes someone's payout cycle (null = Duncit's default). The reason is saved in their change log. */
+  setUserPayoutCycle: UserPayoutCycleChange;
   setVenueActive: Venue;
   /** Onboarding review: how long before a pod starts a finance-negative pod at this venue is auto-cancelled, and what its attendees are refunded. */
   setVenueCancellationTrigger: Venue;
@@ -31810,6 +31972,11 @@ export type Mutation = {
    * the scan.
    */
   startMediaOrganizer: BackgroundJob;
+  /**
+   * Send the ₹1 check to the payout account saved on the record. It costs ₹1 and
+   * counts against the record's daily limit.
+   */
+  startRecordBankCheck: RecordBankCheck;
   startRecordedUserCall: UserContactAction;
   /** Reel Studio's browser tab: an export has started rendering. */
   startReelExport: ReelExport;
@@ -37516,6 +37683,12 @@ export type MutationRefreshProductOrderTrackingArgs = {
 };
 
 
+export type MutationRefreshRecordBankCheckArgs = {
+  record_id: Scalars['ID']['input'];
+  source: BankRecordSource;
+};
+
+
 export type MutationRefreshSocialCampaignInsightsArgs = {
   id: Scalars['ID']['input'];
 };
@@ -38719,6 +38892,7 @@ export type MutationRevokeOnboardingApiClientArgs = {
 
 export type MutationRevokePodCancellationArgs = {
   pod_doc_id: Scalars['ID']['input'];
+  venue_slot_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -39725,6 +39899,11 @@ export type MutationSetMyOtpChannelArgs = {
 };
 
 
+export type MutationSetMyPayoutCycleArgs = {
+  mode?: InputMaybe<PayoutMode>;
+};
+
+
 export type MutationSetMyProductListingActiveArgs = {
   active: Scalars['Boolean']['input'];
   product_doc_id: Scalars['ID']['input'];
@@ -39993,6 +40172,13 @@ export type MutationSetStudioOptionFlagArgs = {
 export type MutationSetTutorialStatusArgs = {
   status: TutorialStatus;
   tutorial_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetUserPayoutCycleArgs = {
+  mode?: InputMaybe<PayoutMode>;
+  reason: Scalars['String']['input'];
+  user_id: Scalars['ID']['input'];
 };
 
 
@@ -40310,6 +40496,12 @@ export type MutationStartIgLeadSearchArgs = {
 export type MutationStartMediaOrganizerArgs = {
   dry_run: Scalars['Boolean']['input'];
   url?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationStartRecordBankCheckArgs = {
+  record_id: Scalars['ID']['input'];
+  source: BankRecordSource;
 };
 
 
@@ -43332,6 +43524,19 @@ export type MyLeavePreview = {
   days: Scalars['Float']['output'];
 };
 
+/** An account Duncit has verified for the signed-in person, its destination masked. */
+export type MyPayoutAccount = {
+  __typename?: 'MyPayoutAccount';
+  account_holder_name: Scalars['String']['output'];
+  destination_masked: Scalars['String']['output'];
+  /** Pass as RequestWithdrawalInput.account_id. */
+  id: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  payout_method: WithdrawalMethod;
+  /** USER = the person's own ₹1 bank check; HOST, VENUE, ECOMM_BRAND, CLUB_ADMIN = an approved record. */
+  source: Scalars['String']['output'];
+};
+
 /** One released salary as its employee reads it. */
 export type MyPayslip = {
   __typename?: 'MyPayslip';
@@ -46217,6 +46422,13 @@ export type PaymentReleaseBreakdown = {
   /** Money from the attended bookings — what the waterfall started from. */
   attended_total: Scalars['Float']['output'];
   booked_seats: Scalars['Int']['output'];
+  /**
+   * Duncit Coins converted into this payout at ₹1 each, frozen at completion:
+   * the coins the attended bookings spent on their tickets. Already inside
+   * attended_total, settled like cash, and funded by Duncit — never by the host
+   * or the venue. 0 when no coins were spent (and on older releases).
+   */
+  coins_converted: Scalars['Float']['output'];
   collected_total: Scalars['Float']['output'];
   commission_amount: Scalars['Float']['output'];
   /** The commission offers this pod settled with, frozen at completion. Empty without one and on older releases. */
@@ -48795,13 +49007,19 @@ export type PodFilterInput = {
 export type PodFinanceBreakdown = {
   __typename?: 'PodFinanceBreakdown';
   bookings_count: Scalars['Int']['output'];
+  /**
+   * The Duncit Coins inside collected_total, at ₹1 each: coins still spent on the
+   * tickets after any refund. Duncit funds them, so the host and the venue are
+   * settled as if the buyers had paid in full. What a completed pod actually
+   * converted is frozen on its host release (PaymentReleaseBreakdown.coins_converted).
+   */
+  coins_converted_total: Scalars['Float']['output'];
   /** Coins this pod's bookings paid back to buyers as reward. */
   coins_earned_total: Scalars['Float']['output'];
   /**
-   * Duncit Coins spent across this pod's successful bookings. Cash the pod never
-   * collected: coins cut the gross before GST, so collected_total is lower by
-   * this much than the tickets' face value. Stating it is what makes the gap
-   * explainable instead of looking like missing money.
+   * Duncit Coins spent across this pod's successful bookings, before any coin
+   * refund. Coins cut the buyer's bill like a coupon, but the pod is settled on
+   * them at ₹1 each — see coins_converted_total.
    */
   coins_redeemed_total: Scalars['Float']['output'];
   collected_total: Scalars['Float']['output'];
@@ -49723,10 +49941,27 @@ export type PodRentalItem = {
 
 /** Why a cancellation cannot be revoked. */
 export type PodRevokeBlockedReason =
+  /** The booking cutoff has passed and the pod is short of its minimum paid guests. */
+  | 'BELOW_MINIMUM_AFTER_CUTOFF'
+  /** The pod's products cannot be reserved again — see inventory_shortfalls. */
+  | 'INVENTORY_SHORT'
   /** The pod is not cancelled — there is nothing to undo. */
   | 'NOT_CANCELLED'
   /** The pod's own date and time have passed; a cancellation is final from then on. */
-  | 'POD_DATE_PASSED';
+  | 'POD_DATE_PASSED'
+  /** The replacement slot cannot carry this booking unchanged — see replacement_error. */
+  | 'REPLACEMENT_SLOT_INVALID'
+  /** The venue slot the pod held is gone or taken; pick a replacement slot (venue_slot_id). */
+  | 'REPLACEMENT_SLOT_REQUIRED';
+
+/** A product the reopened pod needs more of than is in stock. */
+export type PodRevokeInventoryShortfall = {
+  __typename?: 'PodRevokeInventoryShortfall';
+  available: Scalars['Int']['output'];
+  needed: Scalars['Int']['output'];
+  product_id: Scalars['ID']['output'];
+  product_name: Scalars['String']['output'];
+};
 
 /**
  * What revoking a pod's cancellation would cost, before it is done.
@@ -49736,18 +49971,48 @@ export type PodRevokeBlockedReason =
  */
 export type PodRevokePreview = {
   __typename?: 'PodRevokePreview';
+  /** Short of min_paid_guests with the cutoff still ahead: it will be cancelled again then unless more people book. */
+  auto_cancel_risk: Scalars['Boolean']['output'];
+  /** The first of blocked_reasons, kept for older consoles. */
   blocked_reason?: Maybe<PodRevokeBlockedReason>;
+  /** Every reason the pod cannot be reopened yet; empty when it can. */
+  blocked_reasons: Array<PodRevokeBlockedReason>;
+  /** True only when revokePodCancellation would succeed with the same venue_slot_id. */
   can_revoke: Scalars['Boolean']['output'];
+  /** The audit note of the cancellation being undone. */
+  cancel_reason: Scalars['String']['output'];
+  cancelled_at?: Maybe<Scalars['String']['output']>;
   currency_symbol: Scalars['String']['output'];
   /** Money scheduled but not yet paid. Revoking cancels it, so it costs nothing. */
   held_total: Scalars['Float']['output'];
+  inventory_shortfalls: Array<PodRevokeInventoryShortfall>;
   is_cancelled: Scalars['Boolean']['output'];
   /** Money already paid back. Reinstating the pod does not recover it. */
   loss_total: Scalars['Float']['output'];
+  min_paid_guests: Scalars['Int']['output'];
+  /** The venue has not approved the booking yet; the pod comes back offline until it does. */
+  needs_venue_approval: Scalars['Boolean']['output'];
+  /** When paid guests are counted again under the current Pod Settings cutoff. */
+  next_cutoff_at?: Maybe<Scalars['String']['output']>;
+  original_slot_id?: Maybe<Scalars['ID']['output']>;
+  /** Paid seats the pod will have after reopening. */
+  paid_guests: Scalars['Int']['output'];
   pod_date_time?: Maybe<Scalars['String']['output']>;
+  pod_end_date_time?: Maybe<Scalars['String']['output']>;
   pod_id: Scalars['ID']['output'];
   pod_title: Scalars['String']['output'];
   refunds: Array<PodRevokeRefund>;
+  /** Why the replacement slot asked about cannot be used. */
+  replacement_error?: Maybe<Scalars['String']['output']>;
+  /** Open slots at the pod's venue that cover its date and time at its agreed venue price. */
+  replacement_options: Array<PodRevokeSlot>;
+  /** The replacement slot asked about, when it is valid. */
+  replacement_slot?: Maybe<PodRevokeSlot>;
+  /** Reopening needs a replacement venue slot (pass venue_slot_id). */
+  requires_replacement_slot: Scalars['Boolean']['output'];
+  slot_state: PodRevokeSlotState;
+  /** Bookings whose money the cancellation refunded: reopening removes them, it never restores them as paid seats. */
+  voided_booking_count: Scalars['Int']['output'];
 };
 
 /** One payer's cancellation refund, as the revoke panel lists it. */
@@ -49768,6 +50033,30 @@ export type PodRevokeRefundState =
   | 'HELD'
   /** The money is back with the payer. Revoking does not recover it. */
   | 'PAID';
+
+/** A venue slot that can carry a reopened pod's booking. */
+export type PodRevokeSlot = {
+  __typename?: 'PodRevokeSlot';
+  capacity: Scalars['Int']['output'];
+  end_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  price: Scalars['Float']['output'];
+  space_label: Scalars['String']['output'];
+  start_at: Scalars['String']['output'];
+};
+
+/** Where the venue slot a cancelled pod held stands now. */
+export type PodRevokeSlotState =
+  /** The pod still holds its slot. */
+  | 'HELD'
+  /** The slot no longer exists; a replacement is needed. */
+  | 'MISSING'
+  /** The pod holds no venue slot (online, or the venue declined). */
+  | 'NONE'
+  /** The slot is free or kept for this pod, and reopening takes it back. */
+  | 'RECLAIMABLE'
+  /** Another booking has the slot; a replacement is needed. */
+  | 'TAKEN';
 
 /**
  * The status a pod ROW shows in the Club Admin's pods table.
@@ -49967,6 +50256,8 @@ export type PodSettlement = {
   attendees: Array<PodSettlementAttendee>;
   /** Seats booked on the pod, attended or not — the denominator beside it. */
   booked_seats: Scalars['Int']['output'];
+  /** Duncit Coins inside attended_total at ₹1 each — what Duncit funds of this payout. 0 without coins. */
+  coins_converted: Scalars['Float']['output'];
   collected_total: Scalars['Float']['output'];
   /** The Loyalty commission offers on this pod; every figure is already settled at their reduced rates. */
   commission_offers: Array<PodCommissionOffer>;
@@ -52413,6 +52704,10 @@ export type Query = {
   backoutRefundRequestsTable: BackoutRefundRequestTablePage;
   badge?: Maybe<Badge>;
   badges: Array<Badge>;
+  /** One ₹1 bank check with its Razorpay references and who started it (Finance). */
+  bankCheck?: Maybe<BankCheckDetail>;
+  /** Every ₹1 bank check (Finance). */
+  bankChecksTable: BankCheckTablePage;
   /** Resolve a booking deep link. Only the user who owns the booking may read it. */
   bookingDetail: BookingDetail;
   /** A single callback request by id — backs the agent callback detail page (deep-linkable). */
@@ -52678,6 +52973,10 @@ export type Query = {
   coHostCandidates: Array<CoHostCandidate>;
   /** Loyalty > Duncit Coin > Dashboard. 'months' bounds the distribution series (default 12, max 36). */
   coinAdminStats: CoinAdminStats;
+  /** Loyalty: what Duncit has funded by converting coins into pod payouts, paid and pending. */
+  coinPayoutConversionStats: CoinPayoutConversionStats;
+  /** Loyalty > Duncit Coin > Payout Conversions: completed pods whose payout converted coins, newest first. */
+  coinPayoutConversionsTable: CoinPayoutConversionTablePage;
   /** Every coin payout rule, for Loyalty > Duncit Coin > Coin Settings. */
   coinSettings: CoinSettings;
   /** Loyalty > Duncit Coin > Transactions > one row. Null when no ledger row has that id. */
@@ -53934,6 +54233,8 @@ export type Query = {
   /** One of the caller's own payments. Null when it does not exist or is not theirs — the checkout confirmation poll reads this instead of the whole history. */
   myPayment?: Maybe<Payment>;
   myPayments: Array<Payment>;
+  /** The signed-in person's verified payout accounts, for the withdraw picker. */
+  myPayoutAccounts: Array<MyPayoutAccount>;
   myPayslip: MyPayslip;
   myPayslipPdfBase64: Scalars['String']['output'];
   /** Employee console: your payslips, newest month first (the last three years). */
@@ -54577,6 +54878,8 @@ export type Query = {
   rateLimitStats: RateLimitStats;
   /** Every system that has called, with what it has spent. */
   rateLimitSystems: Array<RateLimitSystem>;
+  /** Whether the payout account saved on a partner record is verified. */
+  recordBankCheck: RecordBankCheck;
   /**
    * Retired with recurring pods: always refused. Kept so installed apps get a clear message.
    * @deprecated Recurring pods are retired.
@@ -55368,6 +55671,8 @@ export type Query = {
    * unless the viewer is the owner or a follower.
    */
   userJoinedPods: Array<Pod>;
+  /** Finance › User Payout Cycles: everyone who can be paid out, with their cycle and bank check. */
+  userPayoutCyclesTable: UserPayoutCyclePage;
   /** Admin › User details › Shop Orders: one member's pod-shop orders. */
   userProductOrdersTable: ProductOrderTablePage;
   /** Every refund already paid back to a buyer, from all four refund flows. */
@@ -56362,6 +56667,16 @@ export type QueryBadgesArgs = {
 };
 
 
+export type QueryBankCheckArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryBankChecksTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryBookingDetailArgs = {
   booking_id: Scalars['ID']['input'];
 };
@@ -56953,6 +57268,11 @@ export type QueryCoHostCandidatesArgs = {
 
 export type QueryCoinAdminStatsArgs = {
   months?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryCoinPayoutConversionsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -60363,6 +60683,7 @@ export type QueryPodRentalsArgs = {
 
 export type QueryPodRevokePreviewArgs = {
   pod_doc_id: Scalars['ID']['input'];
+  venue_slot_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -60847,6 +61168,12 @@ export type QueryRateLimitRuleArgs = {
 
 export type QueryRateLimitRulesTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryRecordBankCheckArgs = {
+  record_id: Scalars['ID']['input'];
+  source: BankRecordSource;
 };
 
 
@@ -62372,6 +62699,11 @@ export type QueryUserJoinedPodsArgs = {
 };
 
 
+export type QueryUserPayoutCyclesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryUserProductOrdersTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   user_id: Scalars['ID']['input'];
@@ -63555,6 +63887,23 @@ export type RecordAppEventInput = {
   target_tag?: InputMaybe<Scalars['String']['input']>;
   target_text?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Where the ₹1 check of a record's saved account stands. */
+export type RecordBankCheck = {
+  __typename?: 'RecordBankCheck';
+  account_holder_name: Scalars['String']['output'];
+  /** False until the saved payout details are complete. */
+  can_check: Scalars['Boolean']['output'];
+  checked_at?: Maybe<Scalars['String']['output']>;
+  destination_last4: Scalars['String']['output'];
+  failure_reason: Scalars['String']['output'];
+  record_id: Scalars['ID']['output'];
+  /** The holder name as the bank or UPI app has it. */
+  registered_name: Scalars['String']['output'];
+  source: BankRecordSource;
+  /** NOT_VERIFIED, IN_PROGRESS, VERIFIED, NAME_MISMATCH or FAILED — for the details saved now. */
+  status: Scalars['String']['output'];
 };
 
 export type RecordUserContactActionInput = {
@@ -65397,10 +65746,14 @@ export type RequestPodShopReturnInput = {
 };
 
 export type RequestWithdrawalInput = {
+  /** Older apps: accepted only when these details are one of the person's verified accounts. */
   account_holder_name?: InputMaybe<Scalars['String']['input']>;
+  /** One of myPayoutAccounts. When given, the account fields below are ignored. */
+  account_id?: InputMaybe<Scalars['String']['input']>;
   account_number?: InputMaybe<Scalars['String']['input']>;
   amount: Scalars['Float']['input'];
   ifsc_code?: InputMaybe<Scalars['String']['input']>;
+  /** UPI for a UPI account; IMPS or NEFT for a bank account. */
   payout_method: WithdrawalMethod;
   upi_id?: InputMaybe<Scalars['String']['input']>;
 };
@@ -65855,7 +66208,7 @@ export type SendMoneyTransfer = {
   __typename?: 'SendMoneyTransfer';
   account_holder_name: Scalars['String']['output'];
   account_number: Scalars['String']['output'];
-  /** HOST, VENUE, ECOMM_BRAND or USER (the person's own ₹1-checked account) for a verified account; CUSTOM for one typed into Send Money. */
+  /** HOST, VENUE, ECOMM_BRAND, CLUB_ADMIN or USER (the person's own ₹1-checked account) for a verified account; CUSTOM for one typed into Send Money. */
   account_source: Scalars['String']['output'];
   amount: Scalars['Float']['output'];
   approved_by_name: Scalars['String']['output'];
@@ -78478,10 +78831,19 @@ export type UpdateChallengeToolPresetInput = {
 };
 
 export type UpdateClubAdminProfileInput = {
+  aadhar_image_url?: InputMaybe<Scalars['String']['input']>;
+  /** Omitted = unchanged. */
+  aadhar_number?: InputMaybe<Scalars['String']['input']>;
+  bank_account?: InputMaybe<BankAccountVerificationInput>;
   category_id?: InputMaybe<Scalars['ID']['input']>;
   commission_pct?: InputMaybe<Scalars['Float']['input']>;
   email?: InputMaybe<Scalars['String']['input']>;
   full_name?: InputMaybe<Scalars['String']['input']>;
+  /** Omitted = unchanged. The full list: a kind left out is switched off. */
+  id_documents?: InputMaybe<Array<IdDocumentInput>>;
+  pan_image_url?: InputMaybe<Scalars['String']['input']>;
+  pan_number?: InputMaybe<Scalars['String']['input']>;
+  passport_photo_url?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
   sub_category_id?: InputMaybe<Scalars['ID']['input']>;
   super_category_id?: InputMaybe<Scalars['ID']['input']>;
@@ -79818,6 +80180,45 @@ export type UserNotification = {
   id: Scalars['ID']['output'];
   notification: Notification;
   read_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type UserPayoutCycleChange = {
+  __typename?: 'UserPayoutCycleChange';
+  payout_mode_choice?: Maybe<PayoutMode>;
+  user_id: Scalars['ID']['output'];
+};
+
+export type UserPayoutCyclePage = {
+  __typename?: 'UserPayoutCyclePage';
+  currency_symbol: Scalars['String']['output'];
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<UserPayoutCycleRow>;
+  /** Tech portal values bank checks and payouts still need: RAZORPAY_KEYS, RAZORPAYX_ACCOUNT_NUMBER. Empty when ready. */
+  setup_missing: Array<Scalars['String']['output']>;
+  total: Scalars['Int']['output'];
+};
+
+/** One person in Finance › User Payout Cycles. */
+export type UserPayoutCycleRow = {
+  __typename?: 'UserPayoutCycleRow';
+  balance: Scalars['Float']['output'];
+  bank_destination: Scalars['String']['output'];
+  /** Their own ₹1 bank check: NOT_STARTED, PENDING, APPROVED or REJECTED. */
+  bank_verification: Scalars['String']['output'];
+  default_payout_mode: PayoutMode;
+  email: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  next_payout_at: Scalars['String']['output'];
+  /** The cycle their withdrawal requests follow. */
+  payout_mode: PayoutMode;
+  /** Their own choice. Null = Duncit's default. */
+  payout_mode_choice?: Maybe<PayoutMode>;
+  /** Finance's reason for its last change to their cycle; empty when they chose it. */
+  payout_mode_reason: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  withdrawer_role: WithdrawerRole;
 };
 
 /** Where an account uses Duncit from: the Android or iOS app, or a browser. */
@@ -84062,10 +84463,15 @@ export type Wallet = {
   /** balance >= min_withdrawal_amount, decided server-side — clients must not re-derive it. */
   can_withdraw: Scalars['Boolean']['output'];
   currency_symbol: Scalars['String']['output'];
+  /** Duncit's payout cycle for this person's role (Finance › Payout Cycles). */
+  default_payout_mode: PayoutMode;
   /** Role-wise minimum withdrawal amount that applies to this wallet. */
   min_withdrawal_amount: Scalars['Float']['output'];
   next_payout_at: Scalars['String']['output'];
+  /** The cycle this person's withdrawal requests follow: their own choice, else Duncit's default for their role. */
   payout_mode: PayoutMode;
+  /** The person's own payout cycle. Null = they follow Duncit's default. */
+  payout_mode_choice?: Maybe<PayoutMode>;
   /** Which of the four capacities this wallet withdraws in (precedence: VENUE_OWNER, CLUB_ADMIN, ECOMM_MANAGER, HOST). */
   withdrawer_role: WithdrawerRole;
 };

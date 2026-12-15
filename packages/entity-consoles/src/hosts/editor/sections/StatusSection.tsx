@@ -2,6 +2,7 @@ import { Divider, Grid, Stack, Typography } from '@mui/material';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
+import { RecordBankCheck } from '@duncit/verification/mui';
 import type { Control } from 'react-hook-form';
 import SectionCard from '../../../venues/detail/SectionCard';
 import PayoutFields from '../../../shared/PayoutFields';
@@ -24,7 +25,8 @@ import type { HostFormValues } from '../types';
 export default function StatusSection({
   control,
   canGovern,
-}: Readonly<{ control: Control<HostFormValues>; canGovern: boolean }>) {
+  hostId = '',
+}: Readonly<{ control: Control<HostFormValues>; canGovern: boolean; hostId?: string }>) {
   const { t } = useTranslation();
 
   return (
@@ -95,6 +97,7 @@ export default function StatusSection({
           {t('directory.venueEditor.payout')}
         </Typography>
         <PayoutFields control={control} prefix="bank_account" />
+        {hostId ? <RecordBankCheck source="HOST" recordId={hostId} /> : null}
       </Stack>
     </SectionCard>
   );

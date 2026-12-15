@@ -321,7 +321,7 @@ export async function prepareSlotReroute(doc: any, input: any): Promise<SlotRero
   // Venue inventory is only ever held by a pod that can still release it. A
   // cancelled or settled pod would strand the slot forever.
   if (doc.deleted_at) {
-    throw new GraphQLError('Restore this pod before changing its venue slot', {
+    throw new GraphQLError('This pod is cancelled. Reopen it from its Pods page and pick the replacement slot there.', {
       extensions: { code: 'BAD_REQUEST' },
     });
   }

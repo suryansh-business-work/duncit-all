@@ -25,7 +25,12 @@ export const walletTypeDefs = /* GraphQL */ `
   type Wallet {
     balance: Float!
     currency_symbol: String!
+    "The cycle this person's withdrawal requests follow: their own choice, else Duncit's default for their role."
     payout_mode: PayoutMode!
+    "The person's own payout cycle. Null = they follow Duncit's default."
+    payout_mode_choice: PayoutMode
+    "Duncit's payout cycle for this person's role (Finance › Payout Cycles)."
+    default_payout_mode: PayoutMode!
     next_payout_at: String!
     "Which of the four capacities this wallet withdraws in (precedence: VENUE_OWNER, CLUB_ADMIN, ECOMM_MANAGER, HOST)."
     withdrawer_role: WithdrawerRole!
@@ -244,11 +249,58 @@ export const walletTypeDefs = /* GraphQL */ `
 
   input RequestWithdrawalInput {
     amount: Float!
+    "UPI for a UPI account; IMPS or NEFT for a bank account."
     payout_method: WithdrawalMethod!
+    "One of myPayoutAccounts. When given, the account fields below are ignored."
+    account_id: String
+    "Older apps: accepted only when these details are one of the person's verified accounts."
     account_holder_name: String
     account_number: String
     ifsc_code: String
     upi_id: String
+  }
+
+  "An account Duncit has verified for the signed-in person, its destination masked."
+  type MyPayoutAccount {
+    "Pass as RequestWithdrawalInput.account_id."
+    id: String!
+    "USER = the person's own ₹1 bank check; HOST, VENUE, ECOMM_BRAND, CLUB_ADMIN = an approved record."
+    source: String!
+    label: String!
+    payout_method: WithdrawalMethod!
+    account_holder_name: String!
+    destination_masked: String!
+  }
+
+  "One person in Finance › User Payout Cycles."
+  type UserPayoutCycleRow {
+    user_id: ID!
+    name: String!
+    email: String!
+    phone: String!
+    withdrawer_role: WithdrawerRole!
+    "The cycle their withdrawal requests follow."
+    payout_mode: PayoutMode!
+    "Their own choice. Null = Duncit's default."
+    payout_mode_choice: PayoutMode
+    default_payout_mode: PayoutMode!
+    next_payout_at: String!
+    "Finance's reason for its last change to their cycle; empty when they chose it."
+    payout_mode_reason: String!
+    balance: Float!
+    "Their own ₹1 bank check: NOT_STARTED, PENDING, APPROVED or REJECTED."
+    bank_verification: String!
+    bank_destination: String!
+  }
+
+  type UserPayoutCyclePage {
+    rows: [UserPayoutCycleRow!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+    currency_symbol: String!
+    "Tech portal values bank checks and payouts still need: RAZORPAY_KEYS, RAZORPAYX_ACCOUNT_NUMBER. Empty when ready."
+    setup_missing: [String!]!
   }
 
   input ReviewWithdrawalInput {
@@ -280,6 +332,10 @@ export const walletTypeDefs = /* GraphQL */ `
     "Every withdrawal attributed to one pod — the Withdrawal Payments drill-down."
     podWithdrawalsTable(pod_id: ID!, query: TableQueryInput): WalletWithdrawalTablePage!
     withdrawalMinimums: WithdrawalMinimums!
+    "The signed-in person's verified payout accounts, for the withdraw picker."
+    myPayoutAccounts: [MyPayoutAccount!]!
+    "Finance › User Payout Cycles: everyone who can be paid out, with their cycle and bank check."
+    userPayoutCyclesTable(query: TableQueryInput): UserPayoutCyclePage!
   }
 
   extend type Mutation {
@@ -287,5 +343,14 @@ export const walletTypeDefs = /* GraphQL */ `
     reviewWithdrawal(withdrawal_id: ID!, input: ReviewWithdrawalInput!): WalletWithdrawal!
       @deprecated(reason: "Use decideWithdrawal: it approves, partially approves or rejects, and pays through Razorpay.")
     updateWithdrawalMinimums(input: UpdateWithdrawalMinimumsInput!): WithdrawalMinimums!
+    "Pick your own payout cycle; null goes back to Duncit's default."
+    setMyPayoutCycle(mode: PayoutMode): Wallet!
+    "Finance changes someone's payout cycle (null = Duncit's default). The reason is saved in their change log."
+    setUserPayoutCycle(user_id: ID!, mode: PayoutMode, reason: String!): UserPayoutCycleChange!
+  }
+
+  type UserPayoutCycleChange {
+    user_id: ID!
+    payout_mode_choice: PayoutMode
   }
 `;

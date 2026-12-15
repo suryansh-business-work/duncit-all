@@ -1,61 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import {
-  blankWithdrawValues,
-  buildWithdrawInput,
-  makeWithdrawSchema as buildWithdrawSchema,
-} from '@duncit/forms/schemas';
+import { blankWithdrawValues, buildWithdrawInput, buildWithdrawSchema, defaultPayoutAccountId } from './index';
 
-describe('buildWithdrawSchema', () => {
+/** The page's re-exports are the shared contract: an amount, and a verified account. */
+describe('withdraw re-exports', () => {
   const schema = buildWithdrawSchema(500, 0, (key: string) => key);
 
-  it('rejects a non-positive or over-max amount', () => {
-    expect(schema.safeParse({ ...blankWithdrawValues, amount: '0', upi_id: 'a@ok' }).success).toBe(
-      false,
-    );
-    expect(
-      schema.safeParse({ ...blankWithdrawValues, amount: '600', upi_id: 'a@ok' }).success,
-    ).toBe(false);
-  });
-
-  it('requires a UPI id for the UPI method', () => {
+  it('rejects a non-positive or over-max amount, and a missing account', () => {
+    expect(schema.safeParse({ ...blankWithdrawValues, amount: '0', account_id: 'USER:1' }).success).toBe(false);
+    expect(schema.safeParse({ ...blankWithdrawValues, amount: '600', account_id: 'USER:1' }).success).toBe(false);
     expect(schema.safeParse({ ...blankWithdrawValues, amount: '100' }).success).toBe(false);
-    expect(schema.safeParse({ ...blankWithdrawValues, amount: '100', upi_id: 'a@ok' }).success).toBe(
-      true,
-    );
+    expect(schema.safeParse({ ...blankWithdrawValues, amount: '100', account_id: 'USER:1' }).success).toBe(true);
   });
 
-  it('requires account number + IFSC for bank methods', () => {
-    expect(
-      schema.safeParse({ ...blankWithdrawValues, amount: '100', payout_method: 'IMPS' }).success,
-    ).toBe(false);
-    expect(
-      schema.safeParse({
-        ...blankWithdrawValues,
-        amount: '100',
-        payout_method: 'NEFT',
-        account_number: '123456',
-        ifsc_code: 'HDFC0001',
-      }).success,
-    ).toBe(true);
-  });
-});
-
-describe('buildWithdrawInput', () => {
-  it('coerces the amount and drops empty optional fields', () => {
-    expect(
-      buildWithdrawInput({
-        ...blankWithdrawValues,
-        amount: '250',
-        payout_method: 'UPI',
-        upi_id: ' a@ok ',
-      }),
-    ).toEqual({
-      amount: 250,
-      payout_method: 'UPI',
-      upi_id: 'a@ok',
-      account_holder_name: undefined,
-      account_number: undefined,
-      ifsc_code: undefined,
+  it("builds the server input from the picked account's id and method", () => {
+    expect(buildWithdrawInput({ amount: '120', account_id: 'VENUE:2' }, { id: 'VENUE:2', payout_method: 'IMPS' })).toEqual({
+      amount: 120,
+      payout_method: 'IMPS',
+      account_id: 'VENUE:2',
     });
+    expect(defaultPayoutAccountId([{ id: 'VENUE:2' }])).toBe('VENUE:2');
   });
 });

@@ -729,7 +729,7 @@ export const podTypeDefs = /* GraphQL */ `
     "Pods console: every free pod and free venue booking with the host's justification, newest first (filters: pod_type, reason, venue_approval_status, is_active, pod_date_time, created_at)."
     adminFreeArrangementsTable(query: TableQueryInput): FreeArrangementTablePage!
     "What revoking this pod's cancellation would cost, and whether it is allowed."
-    podRevokePreview(pod_doc_id: ID!): PodRevokePreview!
+    podRevokePreview(pod_doc_id: ID!, venue_slot_id: ID): PodRevokePreview!
     "The live cancellation-risk picture for one pod — the admin detail page's risk section."
     podCancellationRisk(pod_doc_id: ID!): PodCancellationRisk!
     pods(filter: PodFilterInput): [Pod!]!
@@ -804,6 +804,46 @@ export const podTypeDefs = /* GraphQL */ `
     NOT_CANCELLED
     "The pod's own date and time have passed; a cancellation is final from then on."
     POD_DATE_PASSED
+    "The venue slot the pod held is gone or taken; pick a replacement slot (venue_slot_id)."
+    REPLACEMENT_SLOT_REQUIRED
+    "The replacement slot cannot carry this booking unchanged — see replacement_error."
+    REPLACEMENT_SLOT_INVALID
+    "The pod's products cannot be reserved again — see inventory_shortfalls."
+    INVENTORY_SHORT
+    "The booking cutoff has passed and the pod is short of its minimum paid guests."
+    BELOW_MINIMUM_AFTER_CUTOFF
+  }
+
+  "Where the venue slot a cancelled pod held stands now."
+  enum PodRevokeSlotState {
+    "The pod holds no venue slot (online, or the venue declined)."
+    NONE
+    "The pod still holds its slot."
+    HELD
+    "The slot is free or kept for this pod, and reopening takes it back."
+    RECLAIMABLE
+    "Another booking has the slot; a replacement is needed."
+    TAKEN
+    "The slot no longer exists; a replacement is needed."
+    MISSING
+  }
+
+  "A venue slot that can carry a reopened pod's booking."
+  type PodRevokeSlot {
+    id: ID!
+    start_at: String!
+    end_at: String!
+    price: Float!
+    space_label: String!
+    capacity: Int!
+  }
+
+  "A product the reopened pod needs more of than is in stock."
+  type PodRevokeInventoryShortfall {
+    product_id: ID!
+    product_name: String!
+    needed: Int!
+    available: Int!
   }
 
   "One payer's cancellation refund, as the revoke panel lists it."
@@ -828,14 +868,44 @@ export const podTypeDefs = /* GraphQL */ `
     pod_title: String!
     pod_date_time: String
     is_cancelled: Boolean!
+    pod_end_date_time: String
+    "True only when revokePodCancellation would succeed with the same venue_slot_id."
     can_revoke: Boolean!
+    "The first of blocked_reasons, kept for older consoles."
     blocked_reason: PodRevokeBlockedReason
+    "Every reason the pod cannot be reopened yet; empty when it can."
+    blocked_reasons: [PodRevokeBlockedReason!]!
+    "The audit note of the cancellation being undone."
+    cancel_reason: String!
+    cancelled_at: String
     refunds: [PodRevokeRefund!]!
     "Money already paid back. Reinstating the pod does not recover it."
     loss_total: Float!
     "Money scheduled but not yet paid. Revoking cancels it, so it costs nothing."
     held_total: Float!
     currency_symbol: String!
+    slot_state: PodRevokeSlotState!
+    original_slot_id: ID
+    "Reopening needs a replacement venue slot (pass venue_slot_id)."
+    requires_replacement_slot: Boolean!
+    "The replacement slot asked about, when it is valid."
+    replacement_slot: PodRevokeSlot
+    "Why the replacement slot asked about cannot be used."
+    replacement_error: String
+    "Open slots at the pod's venue that cover its date and time at its agreed venue price."
+    replacement_options: [PodRevokeSlot!]!
+    "The venue has not approved the booking yet; the pod comes back offline until it does."
+    needs_venue_approval: Boolean!
+    "Bookings whose money the cancellation refunded: reopening removes them, it never restores them as paid seats."
+    voided_booking_count: Int!
+    "Paid seats the pod will have after reopening."
+    paid_guests: Int!
+    min_paid_guests: Int!
+    "When paid guests are counted again under the current Pod Settings cutoff."
+    next_cutoff_at: String
+    "Short of min_paid_guests with the cutoff still ahead: it will be cancelled again then unless more people book."
+    auto_cancel_risk: Boolean!
+    inventory_shortfalls: [PodRevokeInventoryShortfall!]!
   }
 
   extend type Mutation {
@@ -853,11 +923,14 @@ export const podTypeDefs = /* GraphQL */ `
     removePodPartyMedia(pod_doc_id: ID!, url: String!): PodMediaBoard!
     deletePod(pod_doc_id: ID!): Boolean!
     """
-    Undo a cancellation: the pod becomes visible again, reclaiming the venue slot
-    and the product stock the cancellation released. Refunds already paid out are
-    NOT reversed.
+    Reopen a cancelled pod (same id, link, likes and comments). It takes back the
+    venue slot it held, or the replacement venue_slot_id when that slot is gone or
+    taken (same venue, covering the original date and time, at the agreed venue
+    price), and re-reserves its product stock. Refunds already paid out are NOT
+    reversed and those bookings are removed; held refunds are dropped and those
+    bookings stand. Read podRevokePreview first: it refuses for the same reasons.
     """
-    revokePodCancellation(pod_doc_id: ID!): Pod!
+    revokePodCancellation(pod_doc_id: ID!, venue_slot_id: ID): Pod!
     """
     Hide a pod from every member-facing surface, or show it again. A reason is
     required to hide. Existing bookings are untouched either way. Showing a pod

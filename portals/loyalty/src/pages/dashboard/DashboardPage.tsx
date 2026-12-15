@@ -1,4 +1,7 @@
 import InsightsIcon from '@mui/icons-material/Insights';
+import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
+import { Button } from '@mui/material';
+import { Link as RouterLink } from 'react-router';
 import { DuncitDashboard, type DashboardWidget } from '@duncit/dashboard';
 import { useTranslation } from '@duncit/app-settings';
 import DashboardHeader from '../../components/DashboardHeader';
@@ -10,6 +13,7 @@ import LiabilityChart from './LiabilityChart';
 import LoyaltyInsights from './LoyaltyInsights';
 import LoyaltyKpis from './LoyaltyKpis';
 import { useLoyaltyOverview } from './useLoyaltyOverview';
+import { PAYOUT_CONVERSIONS_PATH } from '../duncit-coin/payout-conversions/queries';
 
 /**
  * The Loyalty console's home, kept brief: what Duncit owes in rewards across
@@ -69,7 +73,18 @@ export default function DashboardPage() {
           periodLabel={t('loyalty.common.period')}
           monthsLabel={(n) => t('loyalty.common.lastMonths', { vars: { n } })}
           errorText={overview.failed ? t('loyalty.common.loadError') : null}
-        />
+        >
+          <Button
+            component={RouterLink}
+            to={PAYOUT_CONVERSIONS_PATH}
+            variant="outlined"
+            startIcon={<CurrencyExchangeIcon />}
+            sx={{ alignSelf: 'flex-start' }}
+            data-testid="loyalty-view-conversions"
+          >
+            {t('loyalty.dashboard.viewConversions')}
+          </Button>
+        </DashboardHeader>
       }
       widgets={widgets}
     />

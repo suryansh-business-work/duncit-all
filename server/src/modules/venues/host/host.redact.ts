@@ -6,13 +6,14 @@ interface HostIdentityFields {
   police_verification_url: string;
   aadhar_image_url: string;
   pan_image_url: string;
+  id_documents: readonly object[];
   bank_account: object;
 }
 
 /**
  * A host's identity documents and payout details stripped, for a reader who
  * sees hosts from ANOTHER console — the clubs console's Hosts tab and host
- * record. Name, contact and status survive; the Aadhaar, PAN, DOB, police
+ * record. Name, contact and status survive; the Aadhaar, PAN, other ID documents, DOB, police
  * document and bank account stay with the hosts console that reviews them.
  *
  * Its own module, free of the service's models, so a resolver and its tests
@@ -26,6 +27,7 @@ export const redactHostIdentity = <H extends HostIdentityFields>(h: H): H => ({
   police_verification_url: '',
   aadhar_image_url: '',
   pan_image_url: '',
+  id_documents: [],
   bank_account: {
     ...h.bank_account,
     account_number: '',

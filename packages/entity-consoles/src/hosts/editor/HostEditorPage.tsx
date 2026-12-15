@@ -59,7 +59,7 @@ export default function HostEditorPage() {
           <IdentitySection control={form.control} setValue={form.setValue} isEdit={isEdit} />
           <VerificationSection control={form.control} onPick={picker.pickImage} />
           <CategoriesSection control={form.control} />
-          <StatusSection control={form.control} canGovern={canGovern} />
+          <StatusSection control={form.control} canGovern={canGovern} hostId={host?.id} />
         </EditorPageShell>
       )}
     </QueryGuard>

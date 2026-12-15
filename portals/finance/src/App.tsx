@@ -29,6 +29,9 @@ import {
   PodWithdrawalDetailPage,
   WithdrawalSettingsPage,
   WithdrawalLogsPage,
+  BankChecksPage,
+  UserPayoutCyclesPage,
+  BankCheckDetailPage,
   SendMoneyPage,
   SendMoneyLogsPage,
   PayrollRunsPage,
@@ -97,6 +100,9 @@ export default function App() {
       <Route path="/withdrawals" element={authed(<WithdrawalsPage />)} />
       <Route path="/withdrawals/settings" element={authed(<WithdrawalSettingsPage />)} />
       <Route path="/withdrawals/logs" element={authed(<WithdrawalLogsPage />)} />
+      <Route path="/bank-verification" element={authed(<BankChecksPage />)} />
+      <Route path="/user-payout-cycles" element={authed(<UserPayoutCyclesPage />)} />
+      <Route path="/bank-verification/:id" element={authed(<BankCheckDetailPage />)} />
       <Route path="/send-money" element={authed(<SendMoneyPage />)} />
       <Route path="/send-money/logs" element={authed(<SendMoneyLogsPage />)} />
       {/* HR approves a month's payroll; Finance releases it here. The run page is what HR's email links to. */}

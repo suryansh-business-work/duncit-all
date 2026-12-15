@@ -16,6 +16,7 @@ import { useRecordParentPath } from '../../shared/recordPaths';
 import { useClubAdminEditor } from './useClubAdminEditor';
 import AssignClubsField from './AssignClubsField';
 import { clubAdminStatusOptions } from './statusOptions';
+import DocumentsPayoutSection from './DocumentsPayoutSection';
 
 /**
  * `/club-admins/new` and `/club-admins/:clubAdminId/edit` — and, in the clubs
@@ -133,6 +134,8 @@ export default function ClubAdminEditorPage() {
           >
             <AssignClubsField control={form.control} clubAdminId={clubAdminId} />
           </SectionCard>
+
+          <DocumentsPayoutSection control={form.control} clubAdminId={admin?.id ?? ''} onPick={picker.pickImage} />
 
           <SectionCard
             icon={<VerifiedIcon color="primary" />}

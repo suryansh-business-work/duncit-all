@@ -200,6 +200,50 @@ export const coinTypeDefs = /* GraphQL */ `
     balance: Float!
   }
 
+  """
+  One completed pod whose payout converted Duncit Coins into money, read off its
+  HOST_PAYMENT release. The coins its attended bookings spent on tickets settle
+  like cash at ₹1 each, and Duncit funds them — never the host or the venue.
+  """
+  type CoinPayoutConversion {
+    id: ID!
+    release_id: String!
+    "The Complete Pod submission this release belongs to (Finance › Payment Release). Null on older releases."
+    batch_id: String
+    pod_id: ID!
+    pod_title: String!
+    host_user_id: ID
+    host_name: String!
+    "Coins converted at ₹1 each, frozen at completion — what Duncit funds of this payout."
+    coins_converted: Float!
+    "The settlement basis (attended bookings, cash plus coins) the coins sit inside."
+    attended_total: Float!
+    "What the host release asks for."
+    host_payout: Float!
+    status: PaymentReleaseStatus!
+    requested_at: String!
+    reviewed_at: String
+  }
+
+  "Server-side table page for the shared table engine (coinPayoutConversionsTable)."
+  type CoinPayoutConversionTablePage {
+    rows: [CoinPayoutConversion!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  "What Duncit has funded by converting coins into pod payouts."
+  type CoinPayoutConversionStats {
+    "Converted on payouts Finance approved."
+    converted_paid: Float!
+    "Converted on payouts still waiting for Finance."
+    converted_pending: Float!
+    pods_paid: Int!
+    pods_pending: Int!
+    currency_symbol: String!
+  }
+
   extend type Query {
     myCoinBalance: CoinBalance!
     myCoinTransactions: [CoinTransaction!]!
@@ -211,6 +255,10 @@ export const coinTypeDefs = /* GraphQL */ `
     coinTransaction(id: ID!): CoinAdminTransaction
     "Every coin payout rule, for Loyalty > Duncit Coin > Coin Settings."
     coinSettings: CoinSettings!
+    "Loyalty > Duncit Coin > Payout Conversions: completed pods whose payout converted coins, newest first."
+    coinPayoutConversionsTable(query: TableQueryInput): CoinPayoutConversionTablePage!
+    "Loyalty: what Duncit has funded by converting coins into pod payouts, paid and pending."
+    coinPayoutConversionStats: CoinPayoutConversionStats!
     "Name, email or phone search for the member pickers. Under two characters returns nothing."
     coinUserSearch(term: String!): [CoinUserOption!]!
   }

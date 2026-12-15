@@ -227,6 +227,22 @@ export const POD_WRITE_DOCS: FieldDocs = {
       'Admin (SUPER_ADMIN, CITY_ADMIN or ZONAL_ADMIN): cancel a pod as Duncit. Same path as a host cancel: every successful payment is refunded (or held until the start when that setting is on), attendees are emailed and messaged with the reason Cancelled by Duncit, and the slot, stock and offers are freed. pods_revoke_pod_cancellation can bring it back before its start, but refunds already paid stay paid. Deleting an already cancelled pod does nothing more.',
     args: { pod_doc_id: POD_ID },
   },
+  'QUERY:podRevokePreview': {
+    summary:
+      'Admin (SUPER_ADMIN, CITY_ADMIN or ZONAL_ADMIN): whether a cancelled pod can be reopened and what it costs, with the same checks pods_revoke_pod_cancellation refuses on — the venue slot, stock, minimum paid guests and refunds. When requires_replacement_slot is true, pick one of replacement_options and pass it as venue_slot_id to check it. Changes nothing.',
+    args: {
+      pod_doc_id: 'The cancelled pod: an id from pods_pods_table with lifecycle CANCELLED.',
+      venue_slot_id: 'Optional replacement slot to check: an id from replacement_options. Only used when requires_replacement_slot is true.',
+    },
+  },
+  'MUTATION:revokePodCancellation': {
+    summary:
+      'Admin (SUPER_ADMIN, CITY_ADMIN or ZONAL_ADMIN): reopen a cancelled pod before its start, keeping its id, link, likes and comments. Read pods_pod_revoke_preview first and show the user its blocked_reasons, loss_total, voided_booking_count and next_cutoff_at; call only when can_revoke is true and the user says yes. Refunds already paid stay paid and those bookings are removed. The host, venue and attendees are told in the app.',
+    args: {
+      pod_doc_id: 'The cancelled pod: an id from pods_pods_table with lifecycle CANCELLED.',
+      venue_slot_id: "Replacement venue slot, needed only when the preview's requires_replacement_slot is true: an id from its replacement_options.",
+    },
+  },
   'MUTATION:incrementPodHits': {
     summary: "Count one view of a pod (adds 1 to pod_hits). Use only for a real view: the count feeds the pod's statistics.",
     args: { pod_doc_id: POD_ID },

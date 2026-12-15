@@ -1,8 +1,10 @@
 import { formResolver } from '../../../utils/form-resolver';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Modal, ScrollView } from 'react-native';
 import { ModalSafeArea } from '@/components/ModalSafeArea';
 import { SHEET_SAFE_AREA } from '@/components/DuncitDialog/sheet-body';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useForm } from 'react-hook-form';
 import { formatMoney } from '@duncit/utils';
 import { Text, YStack } from 'tamagui';
@@ -12,19 +14,21 @@ import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { RequestWithdrawalDocument } from '@/graphql/wallet';
 import { graphqlRequest } from '@/services/graphql.client';
+import { useMyPayoutAccounts } from '@/hooks/useMyPayoutAccounts';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import type { RootStackParamList } from '@/navigation/types';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import {
   blankWithdrawValues,
   buildWithdrawInput,
+  defaultPayoutAccountId,
   makeWithdrawSchema,
   type WithdrawValues,
 } from '../withdraw.form';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
-import { MethodPicker } from './MethodPicker';
-import { PayoutFields } from './PayoutFields';
+import { AccountPicker } from './AccountPicker';
 import { WithdrawActions } from './WithdrawActions';
 
 interface Props {
@@ -49,11 +53,26 @@ export function WithdrawDialog({
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { control, handleSubmit, setValue, watch } = useForm<WithdrawValues, any, WithdrawValues>({
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const payout = useMyPayoutAccounts(open, t('mweb.wallet.couldNotRequestTheWithdrawal'));
+  const firstAccount = defaultPayoutAccountId(payout.accounts);
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    setError: setFieldError,
+    formState,
+  } = useForm<WithdrawValues, any, WithdrawValues>({
     resolver: formResolver<WithdrawValues>(makeWithdrawSchema(maxAmount, minAmount, t)),
     defaultValues: blankWithdrawValues,
   });
-  const method = watch('payout_method');
+  const picked = watch('account_id');
+
+  useEffect(() => {
+    reset({ ...blankWithdrawValues, account_id: firstAccount });
+  }, [open, firstAccount, reset]);
   const minHint =
     minAmount > 0
       ? t('mweb.wallet.minimumHint', {
@@ -67,12 +86,18 @@ export function WithdrawDialog({
   const amountHint = minHint ? `${minHint} · ${ceilingHint}` : ceilingHint;
 
   const submit = handleSubmit(async (values) => {
+    const account = payout.accounts.find((a) => a.id === values.account_id);
+    if (!account) {
+      // The list reloaded and the picked account left it: ask for a fresh pick.
+      setFieldError('account_id', { message: t('withdraw.chooseAccount') });
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
       await graphqlRequest(
         RequestWithdrawalDocument,
-        { input: buildWithdrawInput(values) },
+        { input: buildWithdrawInput(values, account) },
         { auth: true },
       );
       onDone();
@@ -84,6 +109,10 @@ export function WithdrawDialog({
   });
 
   const dismiss = busy ? undefined : onClose;
+  const changeAccount = () => {
+    onClose();
+    navigation.navigate('Verification');
+  };
 
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={dismiss}>
@@ -137,8 +166,15 @@ export function WithdrawDialog({
                       required
                       hint={amountHint}
                     />
-                    <MethodPicker method={method} onPick={(m) => setValue('payout_method', m)} />
-                    <PayoutFields control={control} method={method} />
+                    <AccountPicker
+                      accounts={payout.accounts}
+                      loading={payout.loading}
+                      loadError={payout.error}
+                      picked={picked}
+                      fieldError={formState.errors.account_id?.message}
+                      onPick={(id) => setValue('account_id', id, { shouldValidate: true })}
+                      onChangeAccount={busy ? () => undefined : changeAccount}
+                    />
                     {error ? (
                       <Text testID="withdraw-error" role="alert" fontSize={12.5} color="$danger">
                         {error}

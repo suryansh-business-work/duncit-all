@@ -95,6 +95,7 @@ export function toPub(doc: IPaymentRelease) {
           // Null on releases written before the bill could be evidence only.
           venue_bill_applied: doc.breakdown.venue_bill_applied ?? null,
           funding_shortfall: doc.breakdown.funding_shortfall ?? 0,
+          coins_converted: doc.breakdown.coins_converted ?? 0,
           commission_offers: doc.breakdown.commission_offers ?? [],
           commission_waived: doc.breakdown.commission_waived ?? null,
         }
@@ -366,6 +367,7 @@ const frozenInputsOf = (s: PodSettlement) => ({
   venue_commission_inclusive: s.venue_commission_inclusive,
   venue_bill_applied: s.venue_bill_applied,
   funding_shortfall: s.funding_shortfall,
+  coins_converted: s.coins_converted,
   commission_offers: s.commission_offers,
   commission_waived: s.commission_offers.length > 0 ? s.commission_waived : null,
 });

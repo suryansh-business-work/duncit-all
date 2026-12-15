@@ -90,6 +90,9 @@ export interface IPaymentReleaseBreakdown {
   /** Payouts beyond what the pod's takings fund (the host remainder below
    * zero), frozen at completion. 0 on older releases. */
   funding_shortfall?: number;
+  /** Duncit Coins converted into this payout at ₹1 each (Duncit-funded),
+   * frozen at completion. 0 on older releases. */
+  coins_converted?: number;
   /** The commission offers this pod settled with, and what they took off
    * Duncit's lines. Absent on older releases and on a pod without one. */
   commission_offers?: PodCommissionOffer[];
@@ -183,6 +186,7 @@ const releaseBreakdownSchema = new Schema<IPaymentReleaseBreakdown>(
     venue_commission_inclusive: { type: Boolean, default: false },
     venue_bill_applied: { type: Boolean, default: null },
     funding_shortfall: { type: Number, default: 0, min: 0 },
+    coins_converted: { type: Number, default: 0, min: 0 },
     commission_offers: { type: [podCommissionOfferSchema], default: [] },
     commission_waived: { type: commissionWaivedSchema, default: null },
   },

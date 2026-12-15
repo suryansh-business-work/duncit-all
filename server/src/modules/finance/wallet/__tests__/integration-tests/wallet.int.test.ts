@@ -8,6 +8,8 @@ import { FinanceSettingsModel } from '@modules/finance/finance/finance.model';
 import { PaymentReleaseModel } from '@modules/finance/finance/paymentRelease.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { UserModel } from '@modules/access/user/user.model';
+import { UserVerificationModel } from '@modules/access/verification/verification.model';
+import { myPayoutAccounts } from '../../withdrawal.account';
 
 let seq = 0;
 async function seedHost() {
@@ -79,15 +81,26 @@ describe('wallet credit on pod-payout approval', () => {
   });
 });
 
+/** The person's own ₹1-checked account, approved — the only kind a withdrawal may pay. */
+async function verifyBank(userId: Types.ObjectId, bank: Record<string, string>) {
+  await UserVerificationModel.create({
+    user_id: userId,
+    type: 'BANK_ACCOUNT',
+    status: 'APPROVED',
+    bank: { account_holder_name: 'Asha Host', ...bank },
+  });
+}
+
 describe('withdrawals', () => {
-  async function fund(amount: number) {
+  async function fund(amount: number, bank: Record<string, string> = { payout_method: 'UPI', upi_id: 'a@upi' }) {
     const host = await seedHost();
     await WalletModel.create({ user_id: host._id, balance: amount, currency_symbol: '₹' });
+    await verifyBank(host._id, bank);
     return host;
   }
 
   it('requests a withdrawal that debits the wallet and is scheduled', async () => {
-    const host = await fund(2000);
+    const host = await fund(2000, { payout_method: 'UPI', upi_id: 'asha@upi' });
     const w = await walletService.requestWithdrawal(String(host._id), {
       amount: 1200,
       payout_method: 'UPI',
@@ -97,6 +110,81 @@ describe('withdrawals', () => {
     expect(w.amount).toBe(1200);
     expect(w.scheduled_for).toBeTruthy();
     expect((await walletService.getMyWallet(String(host._id))).balance).toBe(800);
+  });
+
+  it('pays a picked verified account with the details from the record, not the request', async () => {
+    const host = await fund(3000, { payout_method: 'IMPS', account_number: '123456789012', ifsc_code: 'HDFC0001234' });
+    const [account] = await myPayoutAccounts(String(host._id));
+    expect(account).toMatchObject({ source: 'USER', payout_method: 'IMPS', destination_masked: 'XXXXXXXX9012 · HDFC0001234' });
+
+    const w = await walletService.requestWithdrawal(String(host._id), {
+      amount: 1500,
+      payout_method: 'NEFT',
+      account_id: account.id,
+      // Typed details are ignored once an account is picked.
+      account_number: '999999999999',
+      upi_id: 'someone@upi',
+    });
+    const saved = await WalletWithdrawalModel.findById(w.id).lean();
+    expect(saved).toMatchObject({
+      payout_method: 'NEFT',
+      account_holder_name: 'Asha Host',
+      account_number: '123456789012',
+      ifsc_code: 'HDFC0001234',
+      upi_id: '',
+    });
+  });
+
+  it('pays an older app that sends only the bank number and IFSC to the verified account, by the way it was verified', async () => {
+    const host = await fund(3000, { payout_method: 'IMPS', account_number: '123456789012', ifsc_code: 'HDFC0001234' });
+    const w = await walletService.requestWithdrawal(String(host._id), { amount: 1500, account_number: '123456789012', ifsc_code: 'HDFC0001234' });
+    expect(await WalletWithdrawalModel.findById(w.id).lean()).toMatchObject({
+      payout_method: 'IMPS',
+      account_holder_name: 'Asha Host',
+      account_number: '123456789012',
+    });
+  });
+
+  it('refuses an account that is not verified, and spends nothing', async () => {
+    const host = await fund(3000, { payout_method: 'UPI', upi_id: 'mine@upi' });
+    await expect(
+      walletService.requestWithdrawal(String(host._id), { amount: 1500, payout_method: 'UPI', upi_id: 'other@upi' })
+    ).rejects.toMatchObject({ extensions: { code: 'PAYOUT_ACCOUNT_NOT_VERIFIED' } });
+    await expect(
+      walletService.requestWithdrawal(String(host._id), { amount: 1500, payout_method: 'UPI', account_id: 'USER:000000000000000000000000' })
+    ).rejects.toMatchObject({ extensions: { code: 'PAYOUT_ACCOUNT_NOT_VERIFIED' } });
+    // A verification that is still pending is not a verified account.
+    const pending = await seedHost();
+    await WalletModel.create({ user_id: pending._id, balance: 3000, currency_symbol: '₹' });
+    await UserVerificationModel.create({ user_id: pending._id, type: 'BANK_ACCOUNT', status: 'PENDING', bank: { payout_method: 'UPI', upi_id: 'p@upi' } });
+    await expect(
+      walletService.requestWithdrawal(String(pending._id), { amount: 1500, payout_method: 'UPI', upi_id: 'p@upi' })
+    ).rejects.toMatchObject({ extensions: { code: 'PAYOUT_ACCOUNT_NOT_VERIFIED' } });
+    expect((await walletService.getMyWallet(String(host._id))).balance).toBe(3000);
+    expect(await WalletWithdrawalModel.countDocuments({})).toBe(0);
+  });
+
+  it("dates a request by the person's own cycle, and by Duncit's for their role otherwise", async () => {
+    await FinanceSettingsModel.deleteMany({});
+    await FinanceSettingsModel.create({ host_payout_mode: 'WEEKLY', venue_payout_mode: 'MONTH_END', payout_day_of_week: 1, payout_time: '18:00' });
+    const host = await fund(5000);
+    let wallet = await walletService.getMyWallet(String(host._id));
+    expect(wallet).toMatchObject({ payout_mode: 'WEEKLY', payout_mode_choice: null, default_payout_mode: 'WEEKLY' });
+
+    wallet = await walletService.setMyPayoutCycle(String(host._id), 'MONTH_END');
+    expect(wallet).toMatchObject({ payout_mode: 'MONTH_END', payout_mode_choice: 'MONTH_END', default_payout_mode: 'WEEKLY' });
+    const w = await walletService.requestWithdrawal(String(host._id), { amount: 1200, payout_method: 'UPI', upi_id: 'a@upi' });
+    const due = new Date(w.scheduled_for);
+    expect(new Date(due.getFullYear(), due.getMonth(), due.getDate() + 1).getDate()).toBe(1); // last day of a month
+
+    // Back to Duncit's default.
+    expect(await walletService.setMyPayoutCycle(String(host._id), null)).toMatchObject({ payout_mode: 'WEEKLY', payout_mode_choice: null });
+
+    // A venue owner follows the venue cycle.
+    const owner = await fund(2000);
+    await UserModel.updateOne({ _id: owner._id }, { $set: { 'metadata.role_keys': ['VENUE_OWNER'] } });
+    expect(await walletService.getMyWallet(String(owner._id))).toMatchObject({ payout_mode: 'MONTH_END', withdrawer_role: 'VENUE_OWNER' });
+    await FinanceSettingsModel.deleteMany({});
   });
 
   /*
@@ -124,12 +212,12 @@ describe('withdrawals', () => {
     ).rejects.toThrow(/insufficient/i);
     await expect(
       walletService.requestWithdrawal(String(host._id), { amount: 1100, payout_method: 'UPI' })
-    ).rejects.toThrow(/account details/i);
+    ).rejects.toThrow(/choose the account/i);
   });
 
   it('rejecting a withdrawal refunds the wallet; paying it does not', async () => {
     const host = await fund(5000);
-    const reject = await walletService.requestWithdrawal(String(host._id), { amount: 1400, payout_method: 'IMPS', account_number: '123', ifsc_code: 'HDFC0001' });
+    const reject = await walletService.requestWithdrawal(String(host._id), { amount: 1400, payout_method: 'UPI', upi_id: 'a@upi' });
     expect((await walletService.getMyWallet(String(host._id))).balance).toBe(3600);
 
     await walletService.reviewWithdrawal(reject.id, 'REJECTED', 'Bad account', new Types.ObjectId().toString());
@@ -143,9 +231,9 @@ describe('withdrawals', () => {
   });
 
   it('serves the withdrawalRequestsTable page with search, filter, sort and paging', async () => {
-    const a = await fund(4000);
-    const b = await fund(4000);
-    const c = await fund(4000);
+    const a = await fund(4000, { payout_method: 'UPI', upi_id: 'alpha@upi' });
+    const b = await fund(4000, { payout_method: 'UPI', upi_id: 'beta@upi' });
+    const c = await fund(4000, { payout_method: 'UPI', upi_id: 'gamma@upi' });
     // Every amount clears the ₹1000 role minimum — the ordering being tested
     // is the table's, not the withdrawal rule's.
     await walletService.requestWithdrawal(String(a._id), { amount: 3000, payout_method: 'UPI', upi_id: 'alpha@upi' });

@@ -1,5 +1,6 @@
 import { Box, Chip, Link, Stack, Typography } from '@mui/material';
 import { InfoRow } from '@duncit/ui';
+import { RecordBankCheck } from '@duncit/verification/mui';
 import { useTranslation } from '@duncit/app-settings';
 import type { ReviewBrand, ReviewDocument } from './types';
 
@@ -41,6 +42,7 @@ export function BrandDetails({ active, documents, address, business, bank }: Rea
         </Stack>
       )}
       {bank && <InfoRow label={t('onboarding.common.payout')} value={bank} />}
+      {active?.id && <RecordBankCheck source="ECOMM_BRAND" recordId={active.id} />}
       {documents.length > 0 && (
         <Box>
           <Typography

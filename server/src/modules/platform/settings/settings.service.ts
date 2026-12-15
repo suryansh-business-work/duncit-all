@@ -16,6 +16,7 @@ import {
 } from "@utils/table-query";
 import { DEFAULT_REOPEN_ZONE } from "@modules/support/reopenWindow";
 import { setAppTimeSettings } from "@utils/app-time";
+import { logs } from "@observability/log";
 import { DEFAULT_MIN_ACCOUNT_AGE_YEARS, MAX_ACCOUNT_AGE_YEARS } from "@utils/age";
 import { invalidateFeatureFlagCache, PHONE_OTP_FLAG } from "./featureFlag.gate";
 import { STUDIO_APP_FLAGS } from "./studioAppFlags";
@@ -259,6 +260,27 @@ const cleanVenueOfferMaxCounters = (value: unknown) => {
  * the default, not the minimum (`Number(null)` is 0). */
 export const DEFAULT_POD_BOOKING_CUTOFF_HOURS = 24;
 export const POD_BOOKING_CUTOFF_HOURS_RANGE = { min: 1, max: 168 } as const;
+
+/**
+ * A new booking cutoff is shown on every upcoming undecided booking at once.
+ * The sweep works the deadline out live and rewrites these copies on its next
+ * tick anyway, so a failure here is logged and never fails the save.
+ */
+async function resyncCutoffsAfterSave(hours: unknown) {
+  try {
+    const { resyncBookingCutoffs } = await import("@modules/pods/pod/pod.bookingCutoff");
+    await resyncBookingCutoffs(cleanPodBookingCutoffHours(hours));
+  } catch (error) {
+    logs.server.error("settings", "resyncBookingCutoffs", { error });
+  }
+}
+
+/** The booking cutoff as the minimum-paid-guests sweep applies it, with its audit facts. */
+export interface PodBookingCutoffPolicy {
+  hours: number;
+  source: "APP_SETTINGS" | "DEFAULT";
+  version: string | null;
+}
 
 /** Booking cutoff hours, held to 1 – 168. An unset value is the default, not the minimum. */
 export const cleanPodBookingCutoffHours = (value: unknown) => {
@@ -940,8 +962,18 @@ export const settingsService = {
 
   /** Booking cutoff hours (Pod Settings): when a venue-booked pod's paid guests are counted against its minimum. */
   async getPodBookingCutoffHours(): Promise<number> {
-    const doc = await AppSettingsModel.findOne({ singleton_key: "app" }).select("pod_booking_cutoff_hours").lean();
-    return cleanPodBookingCutoffHours(doc?.pod_booking_cutoff_hours);
+    return (await this.getPodBookingCutoffPolicy()).hours;
+  },
+
+  /** The booking cutoff with where it came from and which save of Pod Settings it is — read fresh every call, never cached. */
+  async getPodBookingCutoffPolicy(): Promise<PodBookingCutoffPolicy> {
+    const doc = await AppSettingsModel.findOne({ singleton_key: "app" }).select("pod_booking_cutoff_hours updated_at").lean();
+    const stored = doc?.pod_booking_cutoff_hours;
+    return {
+      hours: cleanPodBookingCutoffHours(stored),
+      source: stored === null || stored === undefined ? "DEFAULT" : "APP_SETTINGS",
+      version: doc?.updated_at ? new Date(doc.updated_at).toISOString() : null,
+    };
   },
 
   /** ₹1 bank checks one person may start in 24 hours (Account verification). */
@@ -1175,6 +1207,7 @@ export const settingsService = {
     // Every printed time, and the reopen-window day boundaries, follow the
     // zone and patterns just saved.
     setAppTimeSettings(doc);
+    if (input.pod_booking_cutoff_hours !== undefined) await resyncCutoffsAfterSave(doc.pod_booking_cutoff_hours);
     return toAppPub(doc);
   },
 

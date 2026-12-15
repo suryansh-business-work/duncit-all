@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { zodRules } from '@duncit/forms';
+import { AADHAR_PATTERN, PAN_PATTERN, zodRules } from '@duncit/forms';
+import { bankSchema, optional } from '../../hosts/editor/schema';
 import type { Translate } from '../../venues/editor/schema';
 import { commissionField } from '../../shared/commissionField';
 
@@ -35,6 +36,22 @@ export function makeClubAdminFormSchema(t: Translate) {
     commission_pct: commissionField(t, t('directory.clubAdmins.commission')),
 
     club_ids: z.array(z.string().trim()).default([]),
+
+    aadhar_number: z
+      .string()
+      .trim()
+      .default('')
+      .refine((value) => !value || AADHAR_PATTERN.test(value), t('directory.hostEditor.errAadhaar')),
+    pan_number: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .default('')
+      .refine((value) => !value || PAN_PATTERN.test(value), t('directory.venueEditor.errPan')),
+    aadhar_image_url: optional(1000),
+    pan_image_url: optional(1000),
+    passport_photo_url: optional(1000),
+    bank_account: bankSchema,
   });
 }
 

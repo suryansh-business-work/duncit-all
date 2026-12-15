@@ -402,6 +402,18 @@ Auto Pods table and an Auto Pod's own page. Writes, money and platform settings
 stay with the platform admins; **Pod Settings** shows the server's refusal at
 the top of the page rather than leaving every card looking merely out of range.
 
+**Reopen pod** (`pods/list/revoke-cancellation`) sits on a cancelled pod's
+record. It brings the same pod back (same id, link, likes and comments) and is
+a platform-admin write: the server refuses every other role, the button only
+leads there. Everything the dialog shows comes from `podRevokePreview`, the same
+plan `revokePodCancellation` runs. That covers the cancellation reason, the
+schedule, what happens to the venue slot, refunds already paid (never reversed;
+those bookings are removed), paid guests against the minimum, and the next
+minimum-guests check. When the pod's own slot is gone, the dialog
+(`revoke.form.tsx`, RHF + Zod) asks for a replacement from the venue's open slots
+that cover the original time at the agreed price. Each pick is re-checked by the
+server, and **Reopen pod** stays disabled until that check passes.
+
 **Pod Settings › Host engagement & performance** drives Partners › Club Admin ›
 Hosts: the inactivity window (`host_inactivity_days`, 1–90, default 14 — a host
 with no completed pod in that many days shows yellow), the monthly pod target

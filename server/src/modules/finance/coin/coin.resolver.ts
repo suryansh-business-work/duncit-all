@@ -1,6 +1,7 @@
 import { coinService } from './coin.service';
 import { coinAdminService } from './coin.admin.service';
 import { coinSettingsService } from './coin.settings.service';
+import { coinPayoutConversionService } from './coin.payoutConversion.service';
 import type { GraphQLContext } from '@context';
 import {
   LOGS_READER,
@@ -58,6 +59,18 @@ export const coinResolvers = {
     coinTransaction: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, COIN_LOG_READ);
       return coinAdminService.transaction(args.id);
+    },
+    coinPayoutConversionsTable: async (
+      _p: unknown,
+      args: { query?: TableQueryInput | null },
+      ctx: GraphQLContext
+    ) => {
+      requireRole(ctx, COIN_ADMIN_READ);
+      return coinPayoutConversionService.table(args.query);
+    },
+    coinPayoutConversionStats: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, COIN_ADMIN_READ);
+      return coinPayoutConversionService.stats();
     },
     coinSettings: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, COIN_ADMIN_READ);

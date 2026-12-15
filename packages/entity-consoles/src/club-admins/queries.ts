@@ -61,6 +61,18 @@ export const CLUB_ADMIN_DETAIL = gql`
       reviewer_notes
       request_no
       created_at
+      aadhar_number
+      pan_number
+      aadhar_image_url
+      pan_image_url
+      passport_photo_url
+      bank_account {
+        payout_method
+        account_holder_name
+        account_number
+        ifsc_code
+        upi_id
+      }
       assigned_clubs {
         id
         club_name
@@ -174,6 +186,18 @@ export interface ClubAdminDetail extends ClubAdminRow {
   category_id?: string | null;
   sub_category_id?: string | null;
   reviewer_notes?: string | null;
+  aadhar_number: string;
+  pan_number: string;
+  aadhar_image_url: string;
+  pan_image_url: string;
+  passport_photo_url: string;
+  bank_account: {
+    payout_method?: string | null;
+    account_holder_name: string;
+    account_number: string;
+    ifsc_code: string;
+    upi_id: string;
+  };
 }
 
 export interface ClubOption {

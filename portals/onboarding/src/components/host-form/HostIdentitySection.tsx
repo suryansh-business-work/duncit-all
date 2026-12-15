@@ -3,6 +3,8 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { RhfSwitch } from '@duncit/forms';
 import HostDocumentField from './HostDocumentField';
 import MediaPickerField from '../MediaPickerField';
+import IdDocumentsFields, { AadhaarAlternativeWarning } from '../id-documents/IdDocumentsFields';
+import type { IdDocumentProblem } from '../id-documents/idDocuments';
 import { useHostFieldProps } from './useHostFieldProps';
 import type { HostCreateValues, HostEditValues } from '../../forms/host.form';
 import { useTranslation } from '@duncit/app-settings';
@@ -16,10 +18,19 @@ export default function HostIdentitySection() {
   const passportPhotoUrl = useWatch({ control, name: 'step2.passport_photo_url' });
   const aadharOn = useWatch({ control, name: 'step2.aadhar_required' }) ?? true;
   const panOn = useWatch({ control, name: 'step2.pan_required' }) ?? true;
+  const idDocuments = useWatch({ control, name: 'step2.id_documents' }) ?? [];
+
+  // The schema's message is the problem code; anything else (no error yet) shows the hint.
+  const idDocumentProblem = (index: number): IdDocumentProblem | null => {
+    const name = `step2.id_documents.${index}.number`;
+    const message = hasError(name) ? errorMessage(name) : undefined;
+    return message === 'required' || message === 'invalid' ? message : null;
+  };
 
   return (
     <>
       <RhfSwitch control={control} name="step2.aadhar_required" label={t('onboarding.hostForm.collectAadhaar')} />
+      <AadhaarAlternativeWarning />
       {aadharOn && (
         <>
           <TextField label={t('onboarding.hostForm.aadharNumber')} required {...tfProps('step2.aadhar_number', '12-digit number')} />
@@ -33,6 +44,12 @@ export default function HostIdentitySection() {
           <HostDocumentField name="step2.pan_image_url" label={t('onboarding.hostForm.panImage')} />
         </>
       )}
+      <IdDocumentsFields
+        value={idDocuments}
+        onChange={(next) => setValue('step2.id_documents', next, { shouldValidate: true, shouldDirty: true, shouldTouch: true })}
+        problemFor={(kind) => idDocumentProblem(idDocuments.findIndex((doc) => doc.kind === kind))}
+        folder="/hosts/docs"
+      />
       <MediaPickerField
         label={t('onboarding.common.passportPhoto')}
         value={passportPhotoUrl ?? ''}

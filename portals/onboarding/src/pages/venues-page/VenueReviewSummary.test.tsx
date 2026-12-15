@@ -1,6 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import VenueReviewSummary from './VenueReviewSummary';
+
+vi.mock('@duncit/verification/mui', () => ({
+  RecordBankCheck: ({ source, recordId }: { source: string; recordId: string }) => <div data-testid="record-check">{`${source}:${recordId}`}</div>,
+}));
 
 const fullVenue = {
   id: 'v1',
@@ -36,6 +40,7 @@ describe('VenueReviewSummary', () => {
     expect(screen.getByText('Capacity 40')).toBeInTheDocument();
     expect(screen.getByText('GSTIN 27AAAPL1234C1ZV')).toBeInTheDocument();
     expect(screen.getByText('PAN AAAPL1234C')).toBeInTheDocument();
+    expect(screen.getByTestId('record-check')).toHaveTextContent('VENUE:v1');
     expect(screen.getByText('Sports › Cricket › Box Cricket')).toBeInTheDocument();
     expect(screen.getByText('Tables: 10')).toBeInTheDocument();
     expect(screen.getByText('Kothrud, Pune, Maharashtra, India · PIN 411038')).toBeInTheDocument();

@@ -6,6 +6,7 @@ import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
 import SectionCard from '../../venues/detail/SectionCard';
 import Fact from '../../shared/Fact';
+import ClubAdminPayoutCards from './ClubAdminPayoutCards';
 import type { ClubAdminDetail } from '../queries';
 import { commissionLabel } from '@duncit/utils';
 
@@ -90,6 +91,8 @@ export default function ClubAdminOverviewTab({ admin }: Readonly<{ admin: ClubAd
           </Grid>
         </Grid>
       </SectionCard>
+
+      <ClubAdminPayoutCards admin={admin} />
     </Stack>
   );
 }

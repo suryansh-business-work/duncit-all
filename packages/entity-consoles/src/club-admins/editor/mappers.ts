@@ -23,6 +23,18 @@ export function clubAdminToValues(admin: ClubAdminDetail): ClubAdminFormValues {
     is_active: admin.is_active,
     commission_pct: commissionText(admin.commission_pct),
     club_ids: admin.assigned_clubs.map((club) => club.id),
+    aadhar_number: admin.aadhar_number,
+    pan_number: admin.pan_number,
+    aadhar_image_url: admin.aadhar_image_url,
+    pan_image_url: admin.pan_image_url,
+    passport_photo_url: admin.passport_photo_url,
+    bank_account: {
+      payout_method: admin.bank_account.payout_method ?? '',
+      account_holder_name: admin.bank_account.account_holder_name,
+      account_number: admin.bank_account.account_number,
+      ifsc_code: admin.bank_account.ifsc_code,
+      upi_id: admin.bank_account.upi_id,
+    },
   };
 }
 
@@ -41,5 +53,14 @@ export const valuesToClubAdminInput = (values: ClubAdminFormValues, canGovern: b
   super_category_id: values.category.super_id || null,
   category_id: values.category.category_id || null,
   sub_category_id: values.category.sub_id || null,
+  aadhar_number: values.aadhar_number,
+  pan_number: values.pan_number,
+  aadhar_image_url: values.aadhar_image_url,
+  pan_image_url: values.pan_image_url,
+  passport_photo_url: values.passport_photo_url,
+  bank_account: {
+    ...values.bank_account,
+    payout_method: values.bank_account.payout_method || undefined,
+  },
   ...(canGovern ? { commission_pct: commissionValue(values.commission_pct) } : {}),
 });

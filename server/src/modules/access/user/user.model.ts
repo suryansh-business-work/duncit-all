@@ -343,6 +343,10 @@ const userFinanceSchema = new Schema(
     host_commission_zero: { type: Boolean, default: false },
     venue_gst_inclusive: { type: Boolean, default: null },
     venue_commission_inclusive: { type: Boolean, default: null },
+    // The person's own payout cycle (finance/payoutCycle); null = Duncit's
+    // default for their role. The reason is Finance's when it changed the cycle.
+    payout_mode: { type: String, enum: ['IMMEDIATE', 'WEEKLY', 'MONTH_END', null], default: null },
+    payout_mode_reason: { type: String, default: '' },
   },
   { _id: false }
 );

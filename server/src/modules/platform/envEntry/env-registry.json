@@ -1404,9 +1404,9 @@
         {
           "name": "x_account_number",
           "label": "RazorpayX Account Number (payouts)",
-          "hint": "The RazorpayX current-account number withdrawals and Send Money are paid from. Leave empty to keep payouts switched off.",
+          "hint": "The RazorpayX Customer Identifier (RazorpayX Dashboard › My Account & Settings › Banking), not a bank account number. Withdrawals, Send Money and the ₹1 bank check all run from it; leave empty to keep them switched off.",
           "envKey": "RAZORPAYX_ACCOUNT_NUMBER",
-          "description": "RazorpayX current account withdrawals and Send Money are paid from; blank keeps payouts off.",
+          "description": "RazorpayX Customer Identifier that withdrawals, Send Money and the ₹1 bank check (fund account validation) run from; blank keeps them off.",
           "validation": {
             "type": "text"
           },

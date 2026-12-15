@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { FieldErrorText } from '@/components/Field';
+
 import {
   groupSlotsByDay,
   resolveSlotDay,
@@ -69,11 +71,7 @@ export default function SlotCalendar({
         <Text testID="slot-calendar-empty" fontSize={13} color="$muted">
           {labels.empty}
         </Text>
-        {error ? (
-          <Text fontSize={12.5} color="$danger">
-            {error}
-          </Text>
-        ) : null}
+        {error ? <FieldErrorText fontSize={12.5}>{error}</FieldErrorText> : null}
       </YStack>
     );
   }
@@ -155,9 +153,9 @@ export default function SlotCalendar({
       </YStack>
 
       {error ? (
-        <Text testID="slot-calendar-error" fontSize={12.5} color="$danger">
+        <FieldErrorText testID="slot-calendar-error" fontSize={12.5}>
           {error}
-        </Text>
+        </FieldErrorText>
       ) : null}
     </YStack>
   );

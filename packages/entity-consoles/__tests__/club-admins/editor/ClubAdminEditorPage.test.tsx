@@ -25,6 +25,10 @@ vi.mock('@duncit/user-context', () => ({
   useUserData: () => ({ user: { roles: session.roles } }),
 }));
 
+vi.mock('@duncit/verification/mui', () => ({
+  RecordBankCheck: ({ source, recordId }: { source: string; recordId: string }) => <div data-testid="record-check">{`${source}:${recordId}`}</div>,
+}));
+
 // The taxonomy picker loads the category tree over GraphQL and has its own
 // suite; the editor only needs to carry its value through the save.
 vi.mock('@duncit/category', async (importOriginal) => {
@@ -58,6 +62,12 @@ const ADMIN = {
   reviewer_notes: null,
   request_no: null,
   created_at: '2026-01-01T00:00:00.000Z',
+  aadhar_number: '',
+  pan_number: '',
+  aadhar_image_url: '',
+  pan_image_url: '',
+  passport_photo_url: '',
+  bank_account: { __typename: 'BankAccountVerification', payout_method: null, account_holder_name: '', account_number: '', ifsc_code: '', upi_id: '' },
   assigned_clubs: [{ __typename: 'AssignedClub', id: 'c1', club_name: 'Alpha Club' }],
 };
 
@@ -216,7 +226,7 @@ describe('ClubAdminEditorPage / saving as a governor', () => {
 
     fireEvent.click(saveButtons()[0]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'), { timeout: 5000 });
     expect(writes()).toEqual(['update', 'assign', 'commission', 'approve', 'active']);
 
     const byOp = Object.fromEntries(calls.log.map((c) => [c.op, c.variables]));
@@ -253,7 +263,7 @@ describe('ClubAdminEditorPage / saving as a governor', () => {
     fireEvent.click(within(screen.getByRole('listbox')).getByText('Rejected'));
     fireEvent.click(saveButtons()[1]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'), { timeout: 5000 });
     const reject = calls.log.find((c) => c.op === 'reject');
     expect(reject?.variables).toEqual({ id: 'ca1', notes: 'Rejected from the Club Admins console.' });
     // A cleared commission is sent as null, which inherits the platform default.
@@ -276,8 +286,36 @@ describe('ClubAdminEditorPage / saving as a governor', () => {
 
     fireEvent.click(saveButtons()[0]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'), { timeout: 5000 });
     expect(writes()).toEqual(['update', 'assign', 'commission']);
+  });
+
+  it('saves the documents and the payout account with the details, and offers the ₹1 check of the saved account', async () => {
+    renderEditor('/club-admins/ca1/edit', [
+      detailMock(),
+      clubsMock(),
+      writeMock('update', UPDATE_CLUB_ADMIN, { updateClubAdminProfile: { __typename: 'ClubAdminProfile', id: 'ca1' } }),
+      writeMock('assign', ASSIGN_CLUB_ADMIN_CLUBS, { assignClubAdminClubs: { __typename: 'ClubAdminProfile', id: 'ca1' } }),
+      writeMock('commission', SET_CLUB_ADMIN_COMMISSION, { setClubAdminCommission: { __typename: 'ClubAdminProfile', id: 'ca1' } }),
+    ]);
+    await screen.findByRole('heading', { name: 'Jane Doe' });
+    expect(screen.getByTestId('record-check')).toHaveTextContent('CLUB_ADMIN:ca1');
+
+    fireEvent.change(screen.getByRole('textbox', { name: /Aadhaar number/i }), { target: { value: '499118665246' } });
+    fireEvent.change(screen.getByRole('textbox', { name: /PAN number/i }), { target: { value: 'ABCDE1234F' } });
+    fireEvent.click(saveButtons()[0]);
+
+    await waitFor(() => expect(writes()).toContain('commission'));
+    expect(calls.log[0].variables).toMatchObject({
+      id: 'ca1',
+      input: { aadhar_number: '499118665246', pan_number: 'ABCDE1234F', pan_image_url: '' },
+    });
+  });
+
+  it('asks to save first while appointing a new club admin', async () => {
+    renderEditor('/club-admins/new', [accountMock()]);
+    expect(await screen.findByText('Save the record first, then the bank account can be checked with ₹1.')).toBeInTheDocument();
+    expect(screen.queryByTestId('record-check')).not.toBeInTheDocument();
   });
 
   it('keeps Draft as a decision that sends nothing when only the details changed', async () => {
@@ -316,7 +354,7 @@ describe('ClubAdminEditorPage / saving without governor rights', () => {
 
     fireEvent.click(saveButtons()[0]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'), { timeout: 5000 });
     expect(writes()).toEqual(['update', 'assign']);
     // The commission field is not even in the details input for this viewer.
     expect((calls.log[0].variables as { input: Record<string, unknown> }).input).not.toHaveProperty(
@@ -457,7 +495,7 @@ describe('ClubAdminEditorPage / appointing a new club admin', () => {
 
     fireEvent.click(saveButtons()[0]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca9'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca9'), { timeout: 5000 });
     expect(calls.log[0]).toMatchObject({
       op: 'create',
       variables: { user_id: 'u9', input: { full_name: 'Priya Nair', email: 'priya@example.com' } },

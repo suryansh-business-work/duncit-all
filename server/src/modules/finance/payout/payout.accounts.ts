@@ -3,6 +3,8 @@ import { Types } from 'mongoose';
 import { HostModel } from '@modules/venues/host/host.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
+import { ClubAdminProfileModel } from '@modules/clubs/clubAdminProfile/clubAdminProfile.model';
+import { brandBank } from '@modules/finance/bankCheck/bankCheck.razorpay';
 import { UserVerificationModel } from '@modules/access/verification/verification.model';
 import { normalizeBankAccountInput, type BankPayoutMethod } from '@modules/finance/finance/bankAccount';
 import type { AccountSource } from './payout.model';
@@ -60,28 +62,20 @@ export function toVerifiedAccount(
 export async function verifiedAccountsFor(userId: string): Promise<VerifiedAccount[]> {
   if (!Types.ObjectId.isValid(userId)) return [];
   const id = new Types.ObjectId(userId);
-  const [hosts, venues, brands, own] = await Promise.all([
+  const [hosts, venues, brands, clubAdmins, own] = await Promise.all([
     HostModel.find({ user_id: id, status: 'APPROVED' }).select('full_name bank_account').lean(),
     VenueModel.find({ owner_user_id: id, status: 'APPROVED' }).select('venue_name bank_account').lean(),
     EcommBrandModel.find({ owner_user_id: id, status: 'APPROVED' })
       .select('brand_name account_holder_name account_number ifsc_code upi_id')
       .lean(),
+    ClubAdminProfileModel.find({ user_id: id, status: 'APPROVED' }).select('full_name bank_account').lean(),
     UserVerificationModel.findOne({ user_id: id, type: 'BANK_ACCOUNT', status: 'APPROVED' }).select('bank').lean(),
   ]);
   return [
     ...hosts.map((h) => toVerifiedAccount('HOST', h._id, h.full_name ?? '', h.bank_account)),
     ...venues.map((v) => toVerifiedAccount('VENUE', v._id, v.venue_name ?? '', v.bank_account)),
-    // A brand keeps its payout details flat, with no method of its own: a UPI id
-    // alone means UPI, otherwise the bank account is paid by IMPS.
-    ...brands.map((b) =>
-      toVerifiedAccount('ECOMM_BRAND', b._id, b.brand_name ?? '', {
-        payout_method: b.account_number && b.ifsc_code ? 'IMPS' : 'UPI',
-        account_holder_name: b.account_holder_name,
-        account_number: b.account_number,
-        ifsc_code: b.ifsc_code,
-        upi_id: b.upi_id,
-      })
-    ),
+    ...brands.map((b) => toVerifiedAccount('ECOMM_BRAND', b._id, b.brand_name ?? '', brandBank(b))),
+    ...clubAdmins.map((c) => toVerifiedAccount('CLUB_ADMIN', c._id, c.full_name ?? '', c.bank_account)),
     own ? toVerifiedAccount('USER', own._id, own.bank?.account_holder_name ?? '', own.bank) : null,
   ].filter((account): account is VerifiedAccount => account !== null);
 }

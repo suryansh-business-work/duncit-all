@@ -257,37 +257,52 @@ describe('createFieldErrorRegistry', () => {
   it('scrolls the top-most error into view, below a margin for its label', () => {
     const registry = createFieldErrorRegistry();
     const scrollTo = jest.fn();
-    registry.attach({ scrollTo, ...placed(100) });
-    registry.track(300);
+    registry.attach({ scrollTo });
+    registry.attachContent(placed(100));
     registry.add(placed(900));
     const remove = registry.add(placed(500));
     registry.add({}); // not on screen: ignored
     registry.showFirst();
-    // 300 scrolled + (500 - 100) into the view - 140 of margin.
-    expect(scrollTo).toHaveBeenLastCalledWith({ y: 560, animated: true });
+    // 500 - 100 down the content, less 140 of margin.
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 260, animated: true });
     remove();
     registry.showFirst();
-    expect(scrollTo).toHaveBeenLastCalledWith({ y: 960, animated: true });
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 660, animated: true });
+  });
+
+  it('lands on the same place however far the page is already scrolled', () => {
+    const registry = createFieldErrorRegistry();
+    const scrollTo = jest.fn();
+    registry.attach({ scrollTo });
+    // Scrolled 1200 down: the content and the error both sit that much higher.
+    registry.attachContent(placed(100 - 1200));
+    registry.add(placed(500 - 1200));
+    registry.showFirst();
+    expect(scrollTo).toHaveBeenCalledWith({ y: 260, animated: true });
   });
 
   it('never scrolls above the top', () => {
     const registry = createFieldErrorRegistry();
     const scrollTo = jest.fn();
-    registry.attach({ scrollTo, ...placed(100) });
+    registry.attach({ scrollTo });
+    registry.attachContent(placed(100));
     registry.add(placed(120));
     registry.showFirst();
     expect(scrollTo).toHaveBeenCalledWith({ y: 0, animated: true });
   });
 
-  it('does nothing without a scroll view, one it cannot measure, or an error', () => {
+  it('does nothing without a scroll view, content it can measure, or an error', () => {
     const registry = createFieldErrorRegistry();
     const scrollTo = jest.fn();
     registry.add(placed(500));
     registry.showFirst();
     registry.attach({ scrollTo });
     registry.showFirst();
+    registry.attachContent({});
+    registry.showFirst();
     const empty = createFieldErrorRegistry();
-    empty.attach({ scrollTo, ...placed(0) });
+    empty.attach({ scrollTo });
+    empty.attachContent(placed(0));
     empty.showFirst();
     expect(scrollTo).not.toHaveBeenCalled();
   });
@@ -317,20 +332,18 @@ describe('FieldErrorText', () => {
 });
 
 describe('StepperLayout with an error registry', () => {
-  it('hands the registry its scroll view and keeps it told how far the page has scrolled', () => {
+  it('hands the registry its scroll view and the view holding what it scrolls', () => {
     const registry = createFieldErrorRegistry();
     const attach = jest.spyOn(registry, 'attach');
-    const track = jest.spyOn(registry, 'track');
+    const attachContent = jest.spyOn(registry, 'attachContent');
     renderWithProviders(
       <StepperLayout footer={<Text>Next</Text>} errors={registry}>
         <Text>step</Text>
       </StepperLayout>,
     );
     expect(attach).toHaveBeenCalledWith(expect.anything());
-    const scroll = screen.UNSAFE_getByType(ScrollView);
-    expect(scroll.props.keyboardShouldPersistTaps).toBe('handled');
-    fireEvent.scroll(scroll, { nativeEvent: { contentOffset: { y: 240 } } });
-    expect(track).toHaveBeenCalledWith(240);
+    expect(attachContent).toHaveBeenCalledWith(expect.anything());
+    expect(screen.UNSAFE_getByType(ScrollView).props.keyboardShouldPersistTaps).toBe('handled');
   });
 });
 

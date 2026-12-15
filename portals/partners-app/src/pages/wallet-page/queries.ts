@@ -8,6 +8,8 @@ export const MY_WALLET = gql`
       balance
       currency_symbol
       payout_mode
+      payout_mode_choice
+      default_payout_mode
       next_payout_at
       min_withdrawal_amount
       can_withdraw
@@ -53,6 +55,31 @@ export const REQUEST_WITHDRAWAL = gql`
     requestWithdrawal(input: $input) {
       id
       status
+    }
+  }
+`;
+
+/** The signed-in partner's verified payout accounts, masked: the only places a withdrawal may go. */
+export const MY_PAYOUT_ACCOUNTS = gql`
+  query PartnerMyPayoutAccounts {
+    myPayoutAccounts {
+      id
+      label
+      payout_method
+      account_holder_name
+      destination_masked
+    }
+  }
+`;
+
+/** Pick your own payout cycle; null goes back to Duncit's default. */
+export const SET_MY_PAYOUT_CYCLE = gql`
+  mutation PartnerSetMyPayoutCycle($mode: PayoutMode) {
+    setMyPayoutCycle(mode: $mode) {
+      payout_mode
+      payout_mode_choice
+      default_payout_mode
+      next_payout_at
     }
   }
 `;

@@ -25,6 +25,16 @@ export const GSTIN_PATTERN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 export const PAN_PATTERN = /^[A-Z]{5}\d{4}[A-Z]$/;
 /** `@duncit/regex` AADHAAR — 12 digits, never starting 0 or 1. {@link isAadhaarNumber} adds the checksum. */
 export const AADHAAR_PATTERN = /^[2-9]\d{11}$/;
+/** `@duncit/regex` DRIVING_LICENCE — state, RTO, issue year (19xx/20xx), 7-digit serial; tested after {@link toIdNumber}. */
+export const DRIVING_LICENCE_PATTERN = /^[A-Z]{2}\d{2}(?:19|20)\d{9}$/;
+/** `@duncit/regex` VOTER_ID — the EPIC number, 3 letters then 7 digits. */
+export const VOTER_ID_PATTERN = /^[A-Z]{3}\d{7}$/;
+/** `@duncit/regex` PASSPORT_NUMBER — a series letter (not Q, X or Z) then 7 digits, first and last not 0. */
+export const PASSPORT_NUMBER_PATTERN = /^[A-PR-WY][1-9]\d{5}[1-9]$/;
+/** `@duncit/regex` ELECTRICITY_CONSUMER_NUMBER — 6 to 20 letters and digits; each DISCOM prints its own shape. */
+export const ELECTRICITY_CONSUMER_NUMBER_PATTERN = /^[A-Z0-9]{6,20}$/;
+/** `@duncit/regex` toIdNumber — upper case, without the spaces, slashes and dashes an ID number is printed with. */
+export const toIdNumber = (value: string): string => value.toUpperCase().replaceAll(/[\s/-]+/g, '');
 /** `@duncit/regex` OTP_6 — a six-digit one-time code (the Aadhaar OTP). */
 export const OTP_6_PATTERN = /^\d{6}$/;
 const VERHOEFF_D = [

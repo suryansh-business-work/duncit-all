@@ -30,6 +30,18 @@ const ADMIN: ClubAdminRecordMock = {
   commission_pct: 15,
   joined_at: '2026-01-19T05:30:00.000Z',
   reviewer_notes: 'Ran the Hauz Khas pilot; keeps his roster full.',
+  aadhar_number: '499118665246',
+  pan_number: 'ABCDE1234F',
+  aadhar_image_url: 'https://cdn.duncit.com/club-admins/docs/aadhaar.png',
+  pan_image_url: '',
+  passport_photo_url: 'https://cdn.duncit.com/club-admins/photo/kabir.png',
+  bank_account: {
+    payout_method: 'IMPS',
+    account_holder_name: 'Kabir Sethi',
+    account_number: '123456789012',
+    ifsc_code: 'HDFC0001234',
+    upi_id: '',
+  },
   request_no: 'MEET-000455',
   created_at: '2026-01-17T12:00:00.000Z',
   assigned_clubs: [

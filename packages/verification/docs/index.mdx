@@ -114,7 +114,7 @@ accept a value on one surface that the next one rejected.
 | Import | Contains | Used by |
 | --- | --- | --- |
 | `@duncit/verification` | Types, the status table, the document cap, the address schema. No React, no toolkit. | everything, including Node and tests |
-| `@duncit/verification/mui` | `VerificationCards` and the three cards, on MUI | mWeb and the partner console |
+| `@duncit/verification/mui` | `VerificationCards` and the three cards, `RecordBankCheck`, and the withdraw dialog's `PayoutAccountPicker`, on MUI | mWeb and the partner console |
 | `@duncit/verification/logs` | `VerificationLogsTable`: the verification trail on `@duncit/table` (a subpath of its own, because mWeb has no `@duncit/table`) | Onboarding › Verification › Logs, admin User Management |
 | — | the app renders the same rules through its own Tamagui view in `app/mobile-app/src/screens/VerificationScreen/` | the app |
 
@@ -256,6 +256,48 @@ bankAttemptsExhausted(row); // bank_attempts_left === 0 → the form explains an
 
 The daily cap (3 by default) is set in Onboarding › Verification › Settings
 (`updateVerificationSettings`). A null count is never read as zero: the server refuses anyway.
+
+## Payout accounts saved on a record
+
+A host, venue, e-commerce brand or club admin keeps its payout account on the record, so the ₹1
+check runs against the account SAVED there, never one sent by the client. `RecordBankCheck`
+(`@duncit/verification/mui`) takes `source` (one of `BANK_RECORD_SOURCES`) and `recordId` and draws
+the chip, the button and the result; the Onboarding portal, the entity consoles and the Club Admins
+portal all mount it.
+
+```tsx
+<RecordBankCheck source="CLUB_ADMIN" recordId={clubAdmin.id} />
+```
+
+`RECORD_CHECK_META` maps each status to its copy key and tone, and `canStartRecordCheck(check)` is
+the one rule for offering the button (details complete, nothing running, not already verified).
+Editing the saved account makes the server answer NOT_VERIFIED again. Finance sees every check in
+Finance › Bank Verification.
+
+## Withdrawing to a verified account
+
+`PayoutAccountPicker` (`@duncit/verification/mui`) is the account half of the withdraw dialog in mWeb
+and the Partners portal. It lists `myPayoutAccounts` (only accounts that passed the ₹1 check or an
+approved record's check), shows a spinner, a load error or "no verified account yet", and a link
+that opens Verification ("Change account", or "Verify an account" when there is none). Nothing is
+typed: the form sends `account_id`, built by `buildWithdrawInput` from `@duncit/forms/schemas`.
+
+```tsx
+<PayoutAccountPicker
+  control={control}
+  accounts={accounts}
+  loading={loadingAccounts}
+  loadError={accountsQuery.error?.message}
+  fieldError={errors.account_id?.message}
+  onChangeAccount={() => navigate('/verification')}
+  t={t}
+  loadingLabel={t('shell.a11y.loading')}
+/>
+```
+
+It takes the host surface's `t` because the `withdraw.*` copy ships in every surface's bundle, not in
+this package's. `payoutAccountText(account)` is how an account is named ("label · where it pays").
+The native app draws the same choices in its own Tamagui `AccountPicker`.
 
 ## Phone and WhatsApp numbers
 

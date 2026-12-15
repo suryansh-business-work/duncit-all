@@ -47,6 +47,7 @@ export const appConfig = {
         { label: 'Pod Finance', labelKey: 'shell.nav.podFinance', to: '/pod-finance', icon: 'analytics' },
         { label: 'Payment Release', labelKey: 'shell.nav.paymentRelease', to: '/payment-release', icon: 'payments' },
         { label: 'Payout Cycles', labelKey: 'shell.nav.payoutCycles', to: '/payouts', icon: 'calendar' },
+        { label: 'User Payout Cycles', labelKey: 'shell.nav.userPayoutCycles', to: '/user-payout-cycles', icon: 'calendar' },
       ],
     },
     {
@@ -98,6 +99,7 @@ export const appConfig = {
         { label: 'Withdrawal Payments', labelKey: 'shell.nav.withdrawalPayments', to: '/withdrawals', icon: 'payments' },
         { label: 'Withdrawal Logs', labelKey: 'shell.nav.withdrawalLogs', to: '/withdrawals/logs', icon: 'receipt' },
         { label: 'Withdrawal Settings', labelKey: 'shell.nav.withdrawalSettings', to: '/withdrawals/settings', icon: 'tune' },
+        { label: 'Bank Verification', labelKey: 'shell.nav.bankVerification', to: '/bank-verification', icon: 'receipt' },
         { label: 'Send Money', labelKey: 'shell.nav.sendMoney', to: '/send-money', icon: 'payments' },
         { label: 'Send Money Logs', labelKey: 'shell.nav.sendMoneyLogs', to: '/send-money/logs', icon: 'receipt' },
         // Salaries: HR approves a month's payroll, Finance releases it and RazorpayX pays it.

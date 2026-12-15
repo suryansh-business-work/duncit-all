@@ -1,61 +1,59 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Tooltip } from '@mui/material';
 import RestoreFromTrashIcon from '@mui/icons-material/RestoreFromTrash';
 import { DuncitButton } from '@duncit/buttons';
 import { notifyError, notifySuccess } from '@duncit/dialogs';
-import { formatDateTime } from '@duncit/datetime';
-import { useTranslation, type Translate } from '@duncit/shell';
-import RevokeCancellationDialog from './RevokeCancellationDialog';
+import { useTranslation } from '@duncit/shell';
+import RevokeForm from './revoke.form';
+import { blockedMessage, blockingReason } from './revoke.messages';
 import { POD_REVOKE_PREVIEW, REVOKE_POD_CANCELLATION, type PodRevokePreview } from './queries';
+import type { RevokeValues } from './revoke.types';
 
 interface Props {
   podId: string;
   podTitle: string;
 }
 
-/** Why the button is greyed, in words, or '' when it is not. An empty title is
- * how MUI is told to render no tooltip at all, so this is one code path. */
-function blockedHint(preview: PodRevokePreview | null | undefined, t: Translate): string {
-  if (!preview || preview.can_revoke) return '';
-  if (preview.blocked_reason === 'POD_DATE_PASSED') {
-    const when = preview.pod_date_time ? formatDateTime(preview.pod_date_time) : '';
-    return t('admin.pods.revokeBlockedPast', { vars: { when } });
-  }
-  return t('admin.pods.revokeBlockedNotCancelled');
-}
-
 /**
- * Puts a cancelled pod back on the platform.
+ * Reopens a cancelled pod — same id, link, likes and comments.
  *
- * Admin only — it is the one console the mutation accepts. Two things gate it,
- * and both are the SERVER's answer rather than this component's arithmetic: a
- * cancellation may only be revoked before the pod's own start, and the panel
- * behind the button prices what revoking would cost. A greyed button says why
- * on hover instead of leaving the reader to guess.
+ * Admin only: the server refuses everyone else, this button is only the way in.
+ * Whether it may go ahead is the SERVER's answer (the same plan the mutation
+ * runs on), re-asked with every replacement slot the admin picks, so the
+ * dialog never shows a green light the mutation would then refuse.
  */
 export default function RevokeCancellationAction({ podId, podTitle }: Readonly<Props>) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [slot, setSlot] = useState('');
   const previewQuery = useQuery<{ podRevokePreview: PodRevokePreview }>(POD_REVOKE_PREVIEW, {
-    variables: { id: podId },
+    variables: { id: podId, slot: slot || null },
     fetchPolicy: 'cache-and-network',
   });
   // The header chips and the timeline read the pod and its audit trail through
-  // their OWN queries, and the revoke adds a RESTORE entry to the second one —
+  // their OWN queries, and the reopen adds a RESTORE entry to the second one —
   // so the page is refreshed by name rather than by what the mutation returns.
   const [revoke, revokeState] = useMutation(REVOKE_POD_CANCELLATION, {
     refetchQueries: ['AdminPodDetail', 'AdminPodAuditTrail', 'AdminPodRevokePreview'],
     awaitRefetchQueries: true,
   });
 
-  const preview = previewQuery.data?.podRevokePreview ?? null;
-  const hint = blockedHint(preview, t);
+  const preview = previewQuery.data?.podRevokePreview ?? previewQuery.previousData?.podRevokePreview ?? null;
+  const reason = blockingReason(preview);
+  // An empty title is how MUI is told to render no tooltip at all.
+  const hint = preview && reason ? blockedMessage(preview, reason, t) : '';
+  const onSlotChange = useCallback((next: string) => setSlot(next), []);
 
-  const onConfirm = async () => {
+  const close = () => {
+    setOpen(false);
+    setSlot('');
+  };
+
+  const onSubmit = async ({ venue_slot_id }: RevokeValues) => {
     try {
-      await revoke({ variables: { id: podId } });
-      setOpen(false);
+      await revoke({ variables: { id: podId, slot: venue_slot_id || null } });
+      close();
       notifySuccess(t('admin.pods.revokeCancellationDone'));
     } catch (e) {
       notifyError((e as Error).message);
@@ -64,29 +62,30 @@ export default function RevokeCancellationAction({ podId, podTitle }: Readonly<P
 
   return (
     <>
-      {/* The span is what carries the hover: a disabled MUI button fires no
-          pointer events, so a tooltip attached straight to it never opens —
-          which is exactly the case the reader needs the explanation in. */}
+      {/* The span carries the hover: a disabled MUI button fires no pointer
+          events, so a tooltip on the button itself would never open. */}
       <Tooltip title={hint}>
         <span>
           <DuncitButton
             variant="outlined"
             color="warning"
             startIcon={<RestoreFromTrashIcon />}
-            disabled={!preview?.can_revoke}
+            disabled={!preview || !!reason}
             onClick={() => setOpen(true)}
           >
             {t('admin.pods.revokeCancellation')}
           </DuncitButton>
         </span>
       </Tooltip>
-      <RevokeCancellationDialog
+      <RevokeForm
         open={open}
         podTitle={podTitle}
         preview={preview}
+        checking={previewQuery.loading}
         saving={revokeState.loading}
-        onClose={() => setOpen(false)}
-        onConfirm={onConfirm}
+        onClose={close}
+        onSlotChange={onSlotChange}
+        onSubmit={onSubmit}
       />
     </>
   );

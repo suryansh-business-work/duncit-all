@@ -12,6 +12,9 @@ vi.mock('../../src/pages/environment/EnvVariablesTab', () => ({
 vi.mock('../../src/pages/environment/OpenAiSection', () => ({
   default: () => <div data-testid="openai-section" />,
 }));
+vi.mock('../../src/pages/environment/VobizSection', () => ({
+  default: () => <div data-testid="vobiz-section" />,
+}));
 vi.mock('../../src/pages/environment/PortalMappingTab', () => ({
   default: () => <div data-testid="mapping-tab" />,
 }));
@@ -139,6 +142,14 @@ describe('Environment workspace / overview', () => {
     mount('/environment?section=OPENAI');
 
     expect(screen.getByTestId('openai-section')).toBeInTheDocument();
+    expect(screen.queryByTestId('variables-tab')).not.toBeInTheDocument();
+  });
+
+  it('opens Vobiz on its credentials, applications and numbers instead of the keys alone', () => {
+    ops.q.EnvCategories = { data: { envCategories: [...CATEGORIES, makeEnvCategoryDef({ category: 'VOBIZ', label: 'Vobiz' })] } };
+    mount('/environment?section=VOBIZ');
+
+    expect(screen.getByTestId('vobiz-section')).toBeInTheDocument();
     expect(screen.queryByTestId('variables-tab')).not.toBeInTheDocument();
   });
 

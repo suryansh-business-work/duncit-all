@@ -93,7 +93,7 @@ export async function softDeletePod(
   // that follow it. It is logged for an operator to put right.
   try {
     await applyProductDeltas(doc!.product_requests ?? [], []);
-    await venueSlotService.releaseForPod(String(doc!._id));
+    await venueSlotService.releaseForCancelledPod(String(doc!._id));
   } catch (err) {
     logs.server.error('pod', 'softDeletePod', {
       error: err,

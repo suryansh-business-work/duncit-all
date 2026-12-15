@@ -9,6 +9,7 @@ import { ClubModel } from '@modules/clubs/club/club.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { availableOf, notifyStockCrossings } from '@modules/venues/inventory/inventory.service';
+import type { IPodProductRequest } from './pod.model';
 
 const requestMap = (items: any[] = []) => {
   const map = new Map<string, number>();
@@ -156,6 +157,30 @@ export async function applyProductDeltas(oldItems: any[], nextItems: any[]) {
     await product.save();
     await notifyStockCrossings(product, beforeAvailable);
   }
+}
+
+export interface ProductShortfall {
+  product_id: string;
+  product_name: string;
+  needed: number;
+  available: number;
+}
+
+/** The rows `applyProductDeltas([], items)` would refuse right now, read without reserving anything. */
+export async function productShortfalls(items: IPodProductRequest[]): Promise<ProductShortfall[]> {
+  const wanted = Array.from(requestMap(items).entries()).filter(([, quantity]) => quantity > 0);
+  if (!wanted.length) return [];
+  const products = await InventoryProductModel.find({ _id: { $in: wanted.map(([id]) => id) } })
+    .select('product_name inventory_count requested_count')
+    .lean<Array<{ _id: unknown; product_name: string; inventory_count: number; requested_count: number }>>();
+  const byId = new Map(products.map((p) => [String(p._id), p]));
+  return wanted.flatMap(([productId, needed]) => {
+    const product = byId.get(productId);
+    // A product removed from the shop since has nothing left to reserve.
+    if (!product) return [{ product_id: productId, product_name: '', needed, available: 0 }];
+    const available = Math.max(0, product.inventory_count - product.requested_count);
+    return available >= needed ? [] : [{ product_id: productId, product_name: product.product_name, needed, available }];
+  });
 }
 
 /** Re-prices the pod's product requests and moves the reserved inventory counts. */

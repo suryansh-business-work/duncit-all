@@ -31306,9 +31306,12 @@ export type Mutation = {
   /** Revokes the client's key and switches it off. Its logs stay. */
   revokeOnboardingApiClient: OnboardingIntegration;
   /**
-   * Undo a cancellation: the pod becomes visible again, reclaiming the venue slot
-   * and the product stock the cancellation released. Refunds already paid out are
-   * NOT reversed.
+   * Reopen a cancelled pod (same id, link, likes and comments). It takes back the
+   * venue slot it held, or the replacement venue_slot_id when that slot is gone or
+   * taken (same venue, covering the original date and time, at the agreed venue
+   * price), and re-reserves its product stock. Refunds already paid out are NOT
+   * reversed and those bookings are removed; held refunds are dropped and those
+   * bookings stand. Read podRevokePreview first: it refuses for the same reasons.
    */
   revokePodCancellation: Pod;
   /** Ends the account's use at once and closes every session signed in with it. */
@@ -38889,6 +38892,7 @@ export type MutationRevokeOnboardingApiClientArgs = {
 
 export type MutationRevokePodCancellationArgs = {
   pod_doc_id: Scalars['ID']['input'];
+  venue_slot_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -49937,10 +49941,27 @@ export type PodRentalItem = {
 
 /** Why a cancellation cannot be revoked. */
 export type PodRevokeBlockedReason =
+  /** The booking cutoff has passed and the pod is short of its minimum paid guests. */
+  | 'BELOW_MINIMUM_AFTER_CUTOFF'
+  /** The pod's products cannot be reserved again — see inventory_shortfalls. */
+  | 'INVENTORY_SHORT'
   /** The pod is not cancelled — there is nothing to undo. */
   | 'NOT_CANCELLED'
   /** The pod's own date and time have passed; a cancellation is final from then on. */
-  | 'POD_DATE_PASSED';
+  | 'POD_DATE_PASSED'
+  /** The replacement slot cannot carry this booking unchanged — see replacement_error. */
+  | 'REPLACEMENT_SLOT_INVALID'
+  /** The venue slot the pod held is gone or taken; pick a replacement slot (venue_slot_id). */
+  | 'REPLACEMENT_SLOT_REQUIRED';
+
+/** A product the reopened pod needs more of than is in stock. */
+export type PodRevokeInventoryShortfall = {
+  __typename?: 'PodRevokeInventoryShortfall';
+  available: Scalars['Int']['output'];
+  needed: Scalars['Int']['output'];
+  product_id: Scalars['ID']['output'];
+  product_name: Scalars['String']['output'];
+};
 
 /**
  * What revoking a pod's cancellation would cost, before it is done.
@@ -49950,18 +49971,48 @@ export type PodRevokeBlockedReason =
  */
 export type PodRevokePreview = {
   __typename?: 'PodRevokePreview';
+  /** Short of min_paid_guests with the cutoff still ahead: it will be cancelled again then unless more people book. */
+  auto_cancel_risk: Scalars['Boolean']['output'];
+  /** The first of blocked_reasons, kept for older consoles. */
   blocked_reason?: Maybe<PodRevokeBlockedReason>;
+  /** Every reason the pod cannot be reopened yet; empty when it can. */
+  blocked_reasons: Array<PodRevokeBlockedReason>;
+  /** True only when revokePodCancellation would succeed with the same venue_slot_id. */
   can_revoke: Scalars['Boolean']['output'];
+  /** The audit note of the cancellation being undone. */
+  cancel_reason: Scalars['String']['output'];
+  cancelled_at?: Maybe<Scalars['String']['output']>;
   currency_symbol: Scalars['String']['output'];
   /** Money scheduled but not yet paid. Revoking cancels it, so it costs nothing. */
   held_total: Scalars['Float']['output'];
+  inventory_shortfalls: Array<PodRevokeInventoryShortfall>;
   is_cancelled: Scalars['Boolean']['output'];
   /** Money already paid back. Reinstating the pod does not recover it. */
   loss_total: Scalars['Float']['output'];
+  min_paid_guests: Scalars['Int']['output'];
+  /** The venue has not approved the booking yet; the pod comes back offline until it does. */
+  needs_venue_approval: Scalars['Boolean']['output'];
+  /** When paid guests are counted again under the current Pod Settings cutoff. */
+  next_cutoff_at?: Maybe<Scalars['String']['output']>;
+  original_slot_id?: Maybe<Scalars['ID']['output']>;
+  /** Paid seats the pod will have after reopening. */
+  paid_guests: Scalars['Int']['output'];
   pod_date_time?: Maybe<Scalars['String']['output']>;
+  pod_end_date_time?: Maybe<Scalars['String']['output']>;
   pod_id: Scalars['ID']['output'];
   pod_title: Scalars['String']['output'];
   refunds: Array<PodRevokeRefund>;
+  /** Why the replacement slot asked about cannot be used. */
+  replacement_error?: Maybe<Scalars['String']['output']>;
+  /** Open slots at the pod's venue that cover its date and time at its agreed venue price. */
+  replacement_options: Array<PodRevokeSlot>;
+  /** The replacement slot asked about, when it is valid. */
+  replacement_slot?: Maybe<PodRevokeSlot>;
+  /** Reopening needs a replacement venue slot (pass venue_slot_id). */
+  requires_replacement_slot: Scalars['Boolean']['output'];
+  slot_state: PodRevokeSlotState;
+  /** Bookings whose money the cancellation refunded: reopening removes them, it never restores them as paid seats. */
+  voided_booking_count: Scalars['Int']['output'];
 };
 
 /** One payer's cancellation refund, as the revoke panel lists it. */
@@ -49982,6 +50033,30 @@ export type PodRevokeRefundState =
   | 'HELD'
   /** The money is back with the payer. Revoking does not recover it. */
   | 'PAID';
+
+/** A venue slot that can carry a reopened pod's booking. */
+export type PodRevokeSlot = {
+  __typename?: 'PodRevokeSlot';
+  capacity: Scalars['Int']['output'];
+  end_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  price: Scalars['Float']['output'];
+  space_label: Scalars['String']['output'];
+  start_at: Scalars['String']['output'];
+};
+
+/** Where the venue slot a cancelled pod held stands now. */
+export type PodRevokeSlotState =
+  /** The pod still holds its slot. */
+  | 'HELD'
+  /** The slot no longer exists; a replacement is needed. */
+  | 'MISSING'
+  /** The pod holds no venue slot (online, or the venue declined). */
+  | 'NONE'
+  /** The slot is free or kept for this pod, and reopening takes it back. */
+  | 'RECLAIMABLE'
+  /** Another booking has the slot; a replacement is needed. */
+  | 'TAKEN';
 
 /**
  * The status a pod ROW shows in the Club Admin's pods table.
@@ -60608,6 +60683,7 @@ export type QueryPodRentalsArgs = {
 
 export type QueryPodRevokePreviewArgs = {
   pod_doc_id: Scalars['ID']['input'];
+  venue_slot_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 

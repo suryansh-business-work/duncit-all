@@ -2,8 +2,7 @@
  * Ending a pod and undoing that. Every collaborator — the models, the refund
  * path, slot claims, stock deltas, account health — is faked; what is under test
  * is which path each cancel takes, the reason text it carries, the venue
- * double-penalty guard, the revoke preview's money arithmetic, and the revoke's
- * claim-then-rollback ordering.
+ * double-penalty guard, and that a revoke is handed to its own module.
  */
 import { Types } from 'mongoose';
 
@@ -11,10 +10,6 @@ jest.mock('../../pod.model', () => ({
   PodModel: { findById: jest.fn(), findOneAndUpdate: jest.fn(), updateOne: jest.fn() },
 }));
 jest.mock('@modules/venues/inventory/inventory.model', () => ({ InventoryProductModel: { findById: jest.fn() } }));
-jest.mock('@modules/venues/venueSlot/venueSlot.model', () => ({ VenueSlotModel: { findById: jest.fn() } }));
-jest.mock('@modules/venues/venueSlot/venueSlot.service', () => ({
-  venueSlotService: { holdForPod: jest.fn(), bookForPod: jest.fn(), releaseForPod: jest.fn() },
-}));
 jest.mock('@modules/finance/payment/payment.model', () => ({ PaymentModel: { find: jest.fn() } }));
 jest.mock('@modules/finance/finance/finance.model', () => ({ getFinanceSettings: jest.fn() }));
 jest.mock('@modules/finance/finance/breakdown.service', () => ({ bucketForPod: jest.fn() }));
@@ -24,22 +19,16 @@ jest.mock('@modules/platform/settings/settings.service', () => ({
 jest.mock('@modules/access/accountHealth/accountHealth.service', () => ({
   accountHealthService: { getVenueHealth: jest.fn(), applySystemPenalty: jest.fn() },
 }));
-jest.mock('../../pod.refundHold', () => ({ cancelHeldRefundsForPod: jest.fn(), isRevokeWindowOpen: jest.fn() }));
-jest.mock('@modules/pods/podAudit/podAudit.service', () => ({ podAuditService: { record: jest.fn() } }));
-jest.mock('@modules/venues/venueRental/rentalLifecycle.service', () => ({
-  rentalLifecycleService: { restoreForPayments: jest.fn() },
-}));
+jest.mock('../../pod.revoke', () => ({ revokeCancellation: jest.fn() }));
+jest.mock('../../pod.revoke.preview', () => ({ revokePreview: jest.fn() }));
 jest.mock('../../pod.shared', () => ({
-  loadClubSlugMap: jest.fn(),
   notFound: () => {
     throw new Error('Pod not found');
   },
   podOwnerId: jest.fn(),
-  toPub: jest.fn(),
 }));
 jest.mock('../../pod.validation', () => ({ findHostedPod: jest.fn() }));
 jest.mock('../../pod.venue', () => ({ assertOwnedVenue: jest.fn() }));
-jest.mock('../../pod.products', () => ({ applyProductDeltas: jest.fn() }));
 jest.mock('../../pod.cancelRefund', () => ({
   emailHostAutoCancelled: jest.fn(),
   refundAndNotifyCancellation: jest.fn(),
@@ -50,20 +39,16 @@ jest.mock('../../pod.cancelRefund', () => ({
 
 import { PodModel } from '../../pod.model';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
-import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
-import { venueSlotService } from '@modules/venues/venueSlot/venueSlot.service';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { bucketForPod } from '@modules/finance/finance/breakdown.service';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { accountHealthService } from '@modules/access/accountHealth/accountHealth.service';
-import { cancelHeldRefundsForPod, isRevokeWindowOpen } from '../../pod.refundHold';
-import { podAuditService } from '@modules/pods/podAudit/podAudit.service';
-import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecycle.service';
-import { loadClubSlugMap, podOwnerId, toPub } from '../../pod.shared';
+import { revokeCancellation } from '../../pod.revoke';
+import { revokePreview } from '../../pod.revoke.preview';
+import { podOwnerId } from '../../pod.shared';
 import { findHostedPod } from '../../pod.validation';
 import { assertOwnedVenue } from '../../pod.venue';
-import { applyProductDeltas } from '../../pod.products';
 import {
   emailHostAutoCancelled,
   refundAndNotifyCancellation,
@@ -277,175 +262,16 @@ describe('remove', () => {
   });
 });
 
-describe('revokePreview', () => {
-  const cancelled = { _id: POD_ID, pod_title: 'Hike', pod_date_time: new Date('2026-11-01T05:00:00Z'), deleted_at: new Date() };
-
-  it('validates the id and the pod', async () => {
-    await expect(svc.revokePreview('bad')).rejects.toThrow('Invalid pod id');
-    m(PodModel.findById).mockReturnValue(query(null));
-    await expect(svc.revokePreview(POD_ID)).rejects.toThrow('Pod not found');
-  });
-
-  it('splits paid refunds (a loss) from held ones (free to drop) and totals each to the paisa', async () => {
-    m(PodModel.findById).mockReturnValue(query(cancelled));
-    m(isRevokeWindowOpen).mockReturnValue(true);
-    m(PaymentModel.find).mockReturnValue(
-      query([
-        { _id: 'p1', user_id: 'u1', user_name: 'A', user_email: 'a@x.com', currency_symbol: '₹', metadata: { cancel_refund_amount: 100.125 } },
-        { _id: 'p2', user_id: null, metadata: { refunded_amount: 50.2 } },
-        { _id: 'p3', user_id: 'u3', metadata: { refund_hold: true, refund_hold_amount: 80.5, cancel_refund_amount: 999 } },
-        { _id: 'p4', metadata: { refund_hold: true } },
-      ])
-    );
-
-    const preview = await svc.revokePreview(POD_ID);
-
-    expect(preview).toMatchObject({
-      pod_id: POD_ID,
-      pod_title: 'Hike',
-      pod_date_time: '2026-11-01T05:00:00.000Z',
-      is_cancelled: true,
-      can_revoke: true,
-      blocked_reason: null,
-      loss_total: 150.33,
-      held_total: 80.5,
-      currency_symbol: '₹',
-    });
-    expect(preview.refunds).toEqual([
-      { payment_id: 'p1', user_id: 'u1', user_name: 'A', user_email: 'a@x.com', amount: 100.13, currency_symbol: '₹', state: 'PAID' },
-      { payment_id: 'p2', user_id: null, user_name: '', user_email: '', amount: 50.2, currency_symbol: '', state: 'PAID' },
-      { payment_id: 'p3', user_id: 'u3', user_name: '', user_email: '', amount: 80.5, currency_symbol: '', state: 'HELD' },
-      { payment_id: 'p4', user_id: null, user_name: '', user_email: '', amount: 0, currency_symbol: '', state: 'HELD' },
-    ]);
-  });
-
-  it('names why revoke is blocked: not cancelled, or the pod date has passed', async () => {
-    m(PaymentModel.find).mockReturnValue(query([]));
-    m(PodModel.findById).mockReturnValueOnce(query({ ...cancelled, deleted_at: null, pod_date_time: null }));
-    const live = await svc.revokePreview(POD_ID);
-    expect(live).toMatchObject({ is_cancelled: false, can_revoke: false, blocked_reason: 'NOT_CANCELLED', pod_date_time: null });
-    expect(live).toMatchObject({ loss_total: 0, held_total: 0, currency_symbol: '₹' });
-
-    m(PodModel.findById).mockReturnValueOnce(query(cancelled));
-    m(isRevokeWindowOpen).mockReturnValue(false);
-    expect(await svc.revokePreview(POD_ID)).toMatchObject({ can_revoke: false, blocked_reason: 'POD_DATE_PASSED' });
-  });
-});
-
-describe('revokeCancellation', () => {
-  const CANCELLED_AT = new Date('2026-10-01T08:00:00Z');
-  const SLOT_ID = new Types.ObjectId().toHexString();
-  const base = {
-    _id: POD_ID,
-    deleted_at: CANCELLED_AT,
-    venue_slot_id: SLOT_ID,
-    venue_approval_status: 'APPROVED',
-    product_requests: [{ product_id: 'prod-1', quantity: 2 }],
-  };
-
-  beforeEach(() => {
-    m(isRevokeWindowOpen).mockReturnValue(true);
-    m(VenueSlotModel.findById).mockResolvedValue({ _id: SLOT_ID, venue_id: 'venue-9' });
-    m(loadClubSlugMap).mockResolvedValue(new Map());
-    m(toPub).mockReturnValue({ id: POD_ID, restored: true });
-    m(PodModel.updateOne).mockReturnValue(query({}));
-    m(PaymentModel.find).mockReturnValue(query([]));
-  });
-
-  const restoreTo = (restored: unknown) => {
-    m(PodModel.findById).mockReturnValue(query(base));
-    m(PodModel.findOneAndUpdate).mockReturnValue(query(restored));
-  };
-
-  it('refuses a bad id, a missing pod, a live pod and a pod whose start has passed', async () => {
-    await expect(svc.revokeCancellation('bad', 'admin')).rejects.toThrow('Invalid pod id');
-    m(PodModel.findById).mockReturnValueOnce(query(null));
-    await expect(svc.revokeCancellation(POD_ID, 'admin')).rejects.toThrow('Pod not found');
-    m(PodModel.findById).mockReturnValueOnce(query({ ...base, deleted_at: null }));
-    await expect(svc.revokeCancellation(POD_ID, 'admin')).rejects.toThrow('This pod is not cancelled.');
-    m(PodModel.findById).mockReturnValueOnce(query(base));
-    m(isRevokeWindowOpen).mockReturnValueOnce(false);
-    await expect(svc.revokeCancellation(POD_ID, 'admin')).rejects.toThrow('This pod already started');
-    expect(PodModel.findOneAndUpdate).not.toHaveBeenCalled();
-  });
-
-  it('a lost race on the flip reads as "not cancelled" and claims nothing', async () => {
-    restoreTo(null);
-    await expect(svc.revokeCancellation(POD_ID, 'admin')).rejects.toThrow('This pod is not cancelled.');
-    expect(venueSlotService.bookForPod).not.toHaveBeenCalled();
-    expect(applyProductDeltas).not.toHaveBeenCalled();
-  });
-
-  it('flips the pod back online, re-books its slot, re-reserves stock, drops held refunds and audits RESTORE', async () => {
-    const restored = { ...base, deleted_at: null };
-    restoreTo(restored);
-    m(PaymentModel.find).mockReturnValue(query([{ _id: 'pay-1' }, { _id: 'pay-2' }]));
-
-    await expect(svc.revokeCancellation(POD_ID, 'admin-7')).resolves.toEqual({ id: POD_ID, restored: true });
-
-    expect(PodModel.findOneAndUpdate).toHaveBeenCalledWith(
-      { _id: POD_ID, deleted_at: { $ne: null } },
-      { $set: { deleted_at: null, is_active: true } },
-      { new: true }
-    );
-    expect(venueSlotService.bookForPod).toHaveBeenCalledWith(SLOT_ID, 'venue-9', POD_ID);
-    expect(venueSlotService.holdForPod).not.toHaveBeenCalled();
-    expect(applyProductDeltas).toHaveBeenCalledWith([], base.product_requests);
-    expect(cancelHeldRefundsForPod).toHaveBeenCalledWith(POD_ID);
-    // The rentals on the refunds being dropped are booked again.
-    expect(PaymentModel.find).toHaveBeenCalledWith({ pod_id: POD_ID, 'metadata.refund_hold': true });
-    expect(rentalLifecycleService.restoreForPayments).toHaveBeenCalledWith(['pay-1', 'pay-2']);
-    expect(podAuditService.record).toHaveBeenCalledWith({
-      pod: restored,
-      action: 'RESTORE',
-      source: 'ADMIN',
-      actorUserId: 'admin-7',
-      note: 'Cancellation revoked by Duncit',
-    });
-    expect(venueSlotService.releaseForPod).not.toHaveBeenCalled();
-  });
-
-  it('a pod the venue never approved comes back hidden, with its slot only HELD', async () => {
-    m(PodModel.findById).mockReturnValue(query({ ...base, venue_approval_status: 'PENDING' }));
-    m(PodModel.findOneAndUpdate).mockReturnValue(query({ ...base, deleted_at: null, venue_approval_status: 'PENDING' }));
-
-    await svc.revokeCancellation(POD_ID, 'admin');
-
-    expect(m(PodModel.findOneAndUpdate).mock.calls[0][1]).toEqual({ $set: { deleted_at: null, is_active: false } });
-    expect(venueSlotService.holdForPod).toHaveBeenCalledWith(SLOT_ID, 'venue-9', POD_ID);
-    expect(venueSlotService.bookForPod).not.toHaveBeenCalled();
-  });
-
-  it('a slot-less pod skips the slot claim; missing product_requests reserve nothing', async () => {
-    restoreTo({ ...base, deleted_at: null, venue_slot_id: null, product_requests: undefined });
-    await svc.revokeCancellation(POD_ID, 'admin');
-    expect(VenueSlotModel.findById).not.toHaveBeenCalled();
-    expect(applyProductDeltas).toHaveBeenCalledWith([], []);
-  });
-
-  it('a slot that no longer exists rolls the pod back to cancelled at its ORIGINAL time and rethrows CONFLICT', async () => {
-    restoreTo({ ...base, deleted_at: null });
-    m(VenueSlotModel.findById).mockResolvedValue(null);
-
-    await expect(svc.revokeCancellation(POD_ID, 'admin')).rejects.toThrow('The venue slot this pod held no longer exists');
-
-    expect(venueSlotService.releaseForPod).toHaveBeenCalledWith(POD_ID);
-    expect(PodModel.updateOne).toHaveBeenCalledWith({ _id: POD_ID }, { $set: { deleted_at: CANCELLED_AT, is_active: false } });
-    expect(cancelHeldRefundsForPod).not.toHaveBeenCalled();
-    expect(rentalLifecycleService.restoreForPayments).not.toHaveBeenCalled();
-    expect(podAuditService.record).not.toHaveBeenCalled();
-  });
-
-  it('stock that can no longer be reserved also rolls back, after the slot was claimed', async () => {
-    restoreTo({ ...base, deleted_at: null });
-    m(applyProductDeltas).mockRejectedValue(new Error('Only 1 unit left'));
-
-    await expect(svc.revokeCancellation(POD_ID, 'admin')).rejects.toThrow('Only 1 unit left');
-
-    expect(venueSlotService.bookForPod).toHaveBeenCalled();
-    expect(venueSlotService.releaseForPod).toHaveBeenCalledWith(POD_ID);
-    expect(PodModel.updateOne).toHaveBeenCalledWith({ _id: POD_ID }, { $set: { deleted_at: CANCELLED_AT, is_active: false } });
-    expect(cancelHeldRefundsForPod).not.toHaveBeenCalled();
+describe('revoke delegation', () => {
+  // The reopen itself (plan, claims, rollback, money) is exercised against the
+  // database in pod.revoke.int.test.ts and pod.revokeGuards.int.test.ts.
+  it('hands the pod, the admin and the replacement slot to the revoke module', async () => {
+    m(revokePreview).mockResolvedValue({ can_revoke: true });
+    m(revokeCancellation).mockResolvedValue({ id: POD_ID });
+    await expect(svc.revokePreview(POD_ID, 'slot-1')).resolves.toEqual({ can_revoke: true });
+    expect(revokePreview).toHaveBeenCalledWith(POD_ID, 'slot-1');
+    await expect(svc.revokeCancellation(POD_ID, 'admin-7', null)).resolves.toEqual({ id: POD_ID });
+    expect(revokeCancellation).toHaveBeenCalledWith(POD_ID, 'admin-7', null);
   });
 });
 

@@ -236,7 +236,7 @@ describe('portal edit at any stage — slot re-route', () => {
         { venue_id: venueId, venue_slot_id: slotId },
         { actorUserId: adminId, source: 'ADMIN', includeDeleted: true },
       ),
-    ).rejects.toThrow('Restore this pod');
+    ).rejects.toThrow('Reopen it from its Pods page');
     await expect(
       podService.update(
         String(completed._id),

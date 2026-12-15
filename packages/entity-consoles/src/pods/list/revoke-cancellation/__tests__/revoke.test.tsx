@@ -1,242 +1,180 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { MockedResponse } from '@apollo/client/testing';
-import { GraphQLError } from 'graphql';
-import { renderWithProviders } from '../../../../../__tests__/testkit';
+import { ADMIN_BUNDLE, createTranslator, flattenCatalogue } from '@duncit/app-settings';
 import RefundLedger from '../RefundLedger';
-import RevokeCancellationDialog from '../RevokeCancellationDialog';
-import RevokeCancellationAction from '..';
-import {
-  POD_REVOKE_PREVIEW,
-  REVOKE_POD_CANCELLATION,
-  type PodRevokePreview,
-  type PodRevokeRefund,
-} from '../queries';
+import RevokeSummary from '../RevokeSummary';
+import RevokeForm from '../revoke.form';
+import { blockedMessage, blockingReason } from '../revoke.messages';
+import { needsReplacement, preview } from './revoke.fixtures';
 
-const refund = (over: Partial<PodRevokeRefund> = {}): PodRevokeRefund => ({
-  payment_id: 'pay-1',
-  user_id: 'u-1',
-  user_name: 'Ananya Iyer',
-  user_email: 'ananya@example.com',
-  amount: 1250,
-  currency_symbol: '₹',
-  state: 'PAID',
-  ...over,
-});
-
-const preview = (over: Partial<PodRevokePreview> = {}): PodRevokePreview => ({
-  pod_id: 'pod-1',
-  pod_title: 'Sunday Chess',
-  pod_date_time: '2099-01-01T10:00:00.000Z',
-  is_cancelled: true,
-  can_revoke: true,
-  blocked_reason: null,
-  loss_total: 1250,
-  held_total: 400,
-  currency_symbol: '₹',
-  refunds: [refund(), refund({ payment_id: 'pay-2', user_name: '', user_email: 'ben@example.com', amount: 400, state: 'HELD' })],
-  ...over,
-});
+const t = createTranslator({ locale: 'en-IN', fallback: flattenCatalogue(ADMIN_BUNDLE) }).t;
 
 describe('RefundLedger', () => {
-  it('says revoking costs nothing when nobody was refunded', () => {
+  it('says reopening costs nothing when nobody was refunded', () => {
     render(<RefundLedger refunds={[]} lossTotal={0} heldTotal={0} currencySymbol="₹" />);
-    expect(
-      screen.getByText('Nobody was refunded for this pod, so revoking costs nothing.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Nobody was refunded for this pod, so revoking costs nothing.')).toBeInTheDocument();
     expect(screen.queryByText('Cancellation refunds')).not.toBeInTheDocument();
   });
 
   it('lists each payer with the state of their refund and totals loss apart from held', () => {
     const data = preview();
-    render(
-      <RefundLedger
-        refunds={data.refunds}
-        lossTotal={data.loss_total}
-        heldTotal={data.held_total}
-        currencySymbol="₹"
-      />,
-    );
-
-    expect(screen.getByText('Cancellation refunds')).toBeInTheDocument();
+    render(<RefundLedger refunds={data.refunds} lossTotal={data.loss_total} heldTotal={data.held_total} currencySymbol="₹" />);
     expect(screen.getByText('Ananya Iyer')).toBeInTheDocument();
     // A payer with no name is still identifiable by their email.
     expect(screen.getAllByText('ben@example.com').length).toBeGreaterThan(0);
     expect(screen.getByText('Paid back')).toBeInTheDocument();
     expect(screen.getByText('Scheduled')).toBeInTheDocument();
-    expect(screen.getByText('Loss — already paid back, not recoverable').nextSibling).toHaveTextContent(
-      '₹1,250.00',
-    );
-    expect(screen.getByText('Scheduled — revoking cancels this, at no cost').nextSibling).toHaveTextContent(
-      '₹400.00',
-    );
+    expect(screen.getByText('Loss — already paid back, not recoverable').nextSibling).toHaveTextContent('₹1,250.00');
+    expect(screen.getByText('Scheduled — revoking cancels this, at no cost').nextSibling).toHaveTextContent('₹400.00');
   });
 });
 
-describe('RevokeCancellationDialog', () => {
-  const baseProps = {
-    open: true,
-    podTitle: 'Sunday Chess',
-    saving: false,
-    onClose: vi.fn(),
-    onConfirm: vi.fn(),
-  };
-
-  it('names the pod and warns that refunds already paid are not reversed', () => {
-    render(<RevokeCancellationDialog {...baseProps} preview={preview()} />);
-    expect(screen.getByText(/"Sunday Chess" becomes visible again/)).toBeInTheDocument();
-    expect(screen.getByText(/are NOT reversed/)).toBeInTheDocument();
-    expect(screen.getByText('Cancellation refunds')).toBeInTheDocument();
-  });
-
-  it('prices an unloaded preview as no refunds rather than crashing', () => {
-    render(<RevokeCancellationDialog {...baseProps} preview={null} />);
-    expect(screen.getByText(/costs nothing/)).toBeInTheDocument();
-  });
-
-  it('keeps the pod cancelled on Keep it cancelled and confirms on Revoke', async () => {
-    const onClose = vi.fn();
-    const onConfirm = vi.fn();
+describe('RevokeSummary', () => {
+  it('shows the cancellation, the schedule, the slot and the minimum-guests risk', () => {
     render(
-      <RevokeCancellationDialog {...baseProps} preview={preview()} onClose={onClose} onConfirm={onConfirm} />,
+      <RevokeSummary
+        preview={preview({
+          min_paid_guests: 7,
+          paid_guests: 2,
+          next_cutoff_at: '2099-01-01T05:00:00.000Z',
+          auto_cancel_risk: true,
+          voided_booking_count: 3,
+          needs_venue_approval: true,
+        })}
+      />,
     );
+    const section = screen.getByRole('region', { name: 'What comes back' });
+    expect(section).toHaveTextContent('fewer than 7 paid guests');
+    expect(screen.getByText('Cancelled on')).toBeInTheDocument();
+    expect(screen.getByText('Date and time').nextSibling?.textContent).toContain(' – ');
+    expect(screen.getByText('Its own slot is taken back')).toBeInTheDocument();
+    expect(screen.getByText('2 of 7 needed')).toBeInTheDocument();
+    expect(screen.getByText('Next minimum-guests check')).toBeInTheDocument();
+    expect(screen.getByText('Refunded bookings that will be removed: 3')).toBeInTheDocument();
+    expect(screen.getByText(/^Unless 5 more paid guests book by .+, the pod is cancelled again automatically\.$/)).toBeInTheDocument();
+    expect(screen.getByText(/comes back offline until it does/)).toBeInTheDocument();
+  });
+
+  it('leaves out what an online pod with no minimum never had', () => {
+    render(
+      <RevokeSummary
+        preview={preview({ cancel_reason: '', cancelled_at: null, pod_date_time: null, pod_end_date_time: null, slot_state: 'NONE' })}
+      />,
+    );
+    expect(screen.getByText('No venue slot (online pod)')).toBeInTheDocument();
+    for (const label of ['Cancellation reason', 'Cancelled on', 'Date and time', 'Paid guests after reopening', 'Next minimum-guests check']) {
+      expect(screen.queryByText(label)).not.toBeInTheDocument();
+    }
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('says the slot is gone when it was deleted or taken', () => {
+    render(<RevokeSummary preview={preview({ slot_state: 'TAKEN' })} />);
+    expect(screen.getByText('Its slot is gone — pick a replacement below')).toBeInTheDocument();
+  });
+});
+
+describe('revoke.messages', () => {
+  it('words every reason the server can give', () => {
+    const p = preview({
+      replacement_error: 'That slot starts after this pod.',
+      inventory_shortfalls: [{ product_id: 'p1', product_name: 'Mats' }, { product_id: 'p2', product_name: 'Cones' }],
+      paid_guests: 2,
+      min_paid_guests: 7,
+    });
+    expect(blockedMessage(p, 'NOT_CANCELLED', t)).toBe('This pod is not cancelled — there is nothing to revoke.');
+    expect(blockedMessage(p, 'POD_DATE_PASSED', t)).toMatch(/^This pod started on .+\./);
+    expect(blockedMessage(preview({ pod_date_time: null }), 'POD_DATE_PASSED', t)).toMatch(/^This pod started on \./);
+    expect(blockedMessage(p, 'REPLACEMENT_SLOT_REQUIRED', t)).toBe('Pick a replacement slot');
+    expect(blockedMessage(p, 'REPLACEMENT_SLOT_INVALID', t)).toBe('That replacement slot cannot carry this booking: That slot starts after this pod.');
+    expect(blockedMessage(preview(), 'REPLACEMENT_SLOT_INVALID', t)).toBe('That replacement slot cannot carry this booking: ');
+    expect(blockedMessage(p, 'INVENTORY_SHORT', t)).toBe('Not enough stock left for: Mats, Cones.');
+    expect(blockedMessage(p, 'BELOW_MINIMUM_AFTER_CUTOFF', t)).toMatch(/with 2 of 7 paid guests/);
+  });
+
+  it('lets the dialog fix a missing replacement but nothing else', () => {
+    expect(blockingReason(null)).toBeNull();
+    expect(blockingReason(needsReplacement())).toBeNull();
+    expect(blockingReason(preview({ blocked_reasons: ['REPLACEMENT_SLOT_REQUIRED', 'INVENTORY_SHORT'] }))).toBe('INVENTORY_SHORT');
+  });
+});
+
+describe('RevokeForm', () => {
+  const props = { open: true, podTitle: 'Sunday Chess', checking: false, saving: false, onClose: vi.fn(), onSlotChange: vi.fn(), onSubmit: vi.fn() };
+  const confirm = () => screen.getByRole('button', { name: 'Reopen pod' });
+
+  it('reopens on its own slot without asking for a replacement', async () => {
+    const onSubmit = vi.fn();
+    render(<RevokeForm {...props} preview={preview()} onSubmit={onSubmit} />);
+    expect(screen.getByText(/"Sunday Chess" comes back with the same link/)).toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    await userEvent.click(confirm());
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ venue_slot_id: '' }));
+  });
+
+  it('asks for a replacement, reports each pick and enables Reopen only once the server agrees', async () => {
+    const onSlotChange = vi.fn();
+    const onSubmit = vi.fn();
+    const { rerender } = render(<RevokeForm {...props} preview={needsReplacement()} onSlotChange={onSlotChange} onSubmit={onSubmit} />);
+    expect(confirm()).toBeDisabled();
+    // A missing replacement is asked for by the picker, not shouted as an error.
+    expect(screen.queryByText('Pick a replacement slot')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(await screen.findByRole('option', { name: /Lawn/ }));
+    await waitFor(() => expect(onSlotChange).toHaveBeenLastCalledWith('slot-new'));
+
+    rerender(<RevokeForm {...props} preview={needsReplacement()} checking onSlotChange={onSlotChange} onSubmit={onSubmit} />);
+    expect(confirm()).toBeDisabled();
+    rerender(
+      <RevokeForm
+        {...props}
+        preview={needsReplacement({ can_revoke: true, blocked_reason: null, blocked_reasons: [] })}
+        onSlotChange={onSlotChange}
+        onSubmit={onSubmit}
+      />,
+    );
+    await userEvent.click(confirm());
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ venue_slot_id: 'slot-new' }));
+  });
+
+  it('says why a picked slot or the stock blocks the reopen', () => {
+    render(
+      <RevokeForm
+        {...props}
+        preview={needsReplacement({
+          blocked_reasons: ['REPLACEMENT_SLOT_INVALID', 'INVENTORY_SHORT'],
+          replacement_error: 'That slot is at another venue.',
+          inventory_shortfalls: [{ product_id: 'p1', product_name: 'Mats' }],
+        })}
+      />,
+    );
+    expect(screen.getByText('That replacement slot cannot carry this booking: That slot is at another venue.')).toBeInTheDocument();
+    expect(screen.getByText('Not enough stock left for: Mats.')).toBeInTheDocument();
+    expect(confirm()).toBeDisabled();
+  });
+
+  it('tells the admin to get a slot added when the venue has none that fits', () => {
+    render(<RevokeForm {...props} preview={needsReplacement({ replacement_options: [] })} />);
+    expect(screen.getByText(/No open slot at this venue covers the original date and time/)).toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+  });
+
+  it('renders before the preview has loaded, with Reopen disabled', () => {
+    render(<RevokeForm {...props} preview={null} />);
+    expect(screen.getByText(/costs nothing/)).toBeInTheDocument();
+    expect(confirm()).toBeDisabled();
+  });
+
+  it('keeps the pod cancelled on Keep it cancelled, and locks that while saving', async () => {
+    const onClose = vi.fn();
+    const { rerender } = render(<RevokeForm {...props} preview={preview()} onClose={onClose} />);
     await userEvent.click(screen.getByRole('button', { name: 'Keep it cancelled' }));
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(onConfirm).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole('button', { name: 'Revoke cancellation' }));
-    expect(onConfirm).toHaveBeenCalledTimes(1);
-  });
-
-  it('locks Keep it cancelled while the revoke is in flight', () => {
-    render(<RevokeCancellationDialog {...baseProps} preview={preview()} saving />);
+    rerender(<RevokeForm {...props} preview={preview()} onClose={onClose} saving />);
     expect(screen.getByRole('button', { name: 'Keep it cancelled' })).toBeDisabled();
+    expect(within(screen.getByRole('dialog')).getByText('Reopen this pod?')).toBeInTheDocument();
   });
 });
 
-describe('RevokeCancellationAction', () => {
-  const previewMock = (data: PodRevokePreview): MockedResponse => ({
-    request: { query: POD_REVOKE_PREVIEW, variables: { id: 'pod-1' } },
-    maxUsageCount: Number.POSITIVE_INFINITY,
-    result: {
-      data: {
-        podRevokePreview: {
-          __typename: 'PodRevokePreview',
-          ...data,
-          refunds: data.refunds.map((r) => ({ __typename: 'PodRevokeRefund', ...r })),
-        },
-      },
-    },
-  });
-
-  const revokeMock = (error?: Error): MockedResponse => ({
-    request: { query: REVOKE_POD_CANCELLATION, variables: { id: 'pod-1' } },
-    ...(error
-      ? { error }
-      : {
-          result: {
-            data: {
-              revokePodCancellation: {
-                __typename: 'Pod',
-                id: 'pod-1',
-                is_active: true,
-                is_deleted: false,
-                deleted_at: null,
-                venue_approval_status: 'APPROVED',
-              },
-            },
-          },
-        }),
-  });
-
-  const mount = (mocks: MockedResponse[]) =>
-    renderWithProviders(<RevokeCancellationAction podId="pod-1" podTitle="Sunday Chess" />, { mocks });
-
-  const trigger = () => screen.getByRole('button', { name: 'Revoke cancellation' });
-
-  it('stays disabled until the server says the cancellation can be revoked', async () => {
-    mount([previewMock(preview({ can_revoke: false, blocked_reason: 'NOT_CANCELLED' }))]);
-    expect(trigger()).toBeDisabled();
-    // The hover explanation is carried by the wrapping span.
-    await waitFor(() =>
-      expect(trigger().parentElement).toHaveAttribute(
-        'aria-label',
-        'This pod is not cancelled — there is nothing to revoke.',
-      ),
-    );
-  });
-
-  it('explains a blocked revoke after the pod date with the pod start in the hint', async () => {
-    mount([previewMock(preview({ can_revoke: false, blocked_reason: 'POD_DATE_PASSED' }))]);
-    await waitFor(() =>
-      expect(trigger().parentElement?.getAttribute('aria-label')).toMatch(/^This pod started on .+\./),
-    );
-  });
-
-  it('copes with a blocked preview that carries no pod date', async () => {
-    mount([
-      previewMock(preview({ can_revoke: false, blocked_reason: 'POD_DATE_PASSED', pod_date_time: null })),
-    ]);
-    await waitFor(() =>
-      expect(trigger().parentElement?.getAttribute('aria-label')).toMatch(/^This pod started on \./),
-    );
-  });
-
-  it('revokes after confirmation, closes the dialog and reports success', async () => {
-    mount([previewMock(preview()), revokeMock()]);
-    await waitFor(() => expect(trigger()).toBeEnabled());
-
-    fireEvent.click(trigger());
-    const dialog = await screen.findByRole('dialog');
-    expect(dialog).toHaveTextContent('Revoke this cancellation?');
-    const confirm = Array.from(dialog.querySelectorAll('button')).find(
-      (b) => b.textContent === 'Revoke cancellation',
-    ) as HTMLButtonElement;
-    fireEvent.click(confirm);
-
-    expect(await screen.findByText('Cancellation revoked — the pod is visible again.')).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByText('Revoke this cancellation?')).not.toBeInTheDocument());
-  });
-
-  it('keeps the dialog open and shows the server error when the revoke fails', async () => {
-    mount([previewMock(preview()), revokeMock(new GraphQLError('Pod already started'))]);
-    await waitFor(() => expect(trigger()).toBeEnabled());
-
-    fireEvent.click(trigger());
-    const dialog = await screen.findByRole('dialog');
-    const confirm = Array.from(dialog.querySelectorAll('button')).find(
-      (b) => b.textContent === 'Revoke cancellation',
-    ) as HTMLButtonElement;
-    fireEvent.click(confirm);
-
-    expect(await screen.findByText('Pod already started')).toBeInTheDocument();
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-  });
-});
-
-describe('RevokeCancellationAction / dismissing', () => {
-  it('closes the dialog without revoking when the admin keeps it cancelled', async () => {
-    const mocks: MockedResponse[] = [
-      {
-        request: { query: POD_REVOKE_PREVIEW, variables: { id: 'pod-1' } },
-        maxUsageCount: Number.POSITIVE_INFINITY,
-        result: {
-          data: {
-            podRevokePreview: {
-              __typename: 'PodRevokePreview',
-              ...preview({ refunds: [] }),
-            },
-          },
-        },
-      },
-    ];
-    renderWithProviders(<RevokeCancellationAction podId="pod-1" podTitle="Sunday Chess" />, { mocks });
-    const open = screen.getByRole('button', { name: 'Revoke cancellation' });
-    await waitFor(() => expect(open).toBeEnabled());
-
-    fireEvent.click(open);
-    fireEvent.click(await screen.findByRole('button', { name: 'Keep it cancelled' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(screen.queryByText('Cancellation revoked — the pod is visible again.')).not.toBeInTheDocument();
-  });
-});

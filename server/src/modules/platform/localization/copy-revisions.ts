@@ -13,6 +13,17 @@
  * An applied entry matches nothing on the next boot, so entries never need pruning.
  */
 export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
+  // Revoke cancellation became Reopen pod: refunded bookings are removed and everyone is told.
+  "admin.pods.revokeCancellation": ["Revoke cancellation"],
+  "admin.pods.revokeCancellationTitle": ["Revoke this cancellation?"],
+  "admin.pods.revokeCancellationBody": [
+    "\"{title}\" becomes visible again and takes back its venue slot and its reserved product stock.",
+  ],
+  "admin.pods.revokeCancellationCaveat": [
+    "Everyone who booked keeps their seat, but the refunds already paid to them are NOT reversed and nobody is told the pod is back on — contact them yourself.",
+  ],
+  "admin.pods.revokeCancellationConfirm": ["Revoke cancellation"],
+  "admin.pods.revokeCancellationDone": ["Cancellation revoked — the pod is visible again."],
   // Duncit funds the coins a buyer spends: they settle like cash inside the collection.
   "finance.paymentRelease.coinsNote": [
     "Duncit Coins on this pod: {spent} spent by buyers (already deducted from Customer collected) · {earned} earned back.",

@@ -88,9 +88,19 @@ describe('admin-only pod operations', () => {
     expect(fn).not.toHaveBeenCalled();
   });
 
+  it.each([['HOST'], ['VENUE_OWNER'], ['CLUB_ADMIN'], ['REGIONAL_CLUB_ADMIN'], ['ALL_PODS_ACCESS']])(
+    'reopening a cancelled pod is refused to %s — the server decides, not the button',
+    async (role) => {
+      await expect((async () => Q.podRevokePreview({}, { pod_doc_id: 'p' }, roleCtx([role])))()).rejects.toThrow();
+      await expect((async () => M.revokePodCancellation({}, { pod_doc_id: 'p' }, roleCtx([role])))()).rejects.toThrow();
+      expect(podService.revokePreview).not.toHaveBeenCalled();
+      expect(podService.revokeCancellation).not.toHaveBeenCalled();
+    }
+  );
+
   it('delegates for an admin, defaulting the dashboard window to 30 days', async () => {
-    await Q.podRevokePreview({}, { pod_doc_id: 'p' }, admin());
-    expect(podService.revokePreview).toHaveBeenCalledWith('p');
+    await Q.podRevokePreview({}, { pod_doc_id: 'p', venue_slot_id: 's' }, admin());
+    expect(podService.revokePreview).toHaveBeenCalledWith('p', 's');
     await Q.podCancellationRisk({}, { pod_doc_id: 'p' }, admin());
     expect(podCancellationRisk).toHaveBeenCalledWith('p');
     await Q.podViewers({}, { pod_doc_id: 'p', page: 2, page_size: 10 }, admin());
@@ -103,8 +113,8 @@ describe('admin-only pod operations', () => {
     expect(podService.create).toHaveBeenCalledWith({ a: 1 }, { actorUserId: 'admin-1', source: 'ADMIN' });
     await M.updatePod({}, { pod_doc_id: 'p', input: { b: 2 } }, admin());
     expect(podService.update).toHaveBeenCalledWith('p', { b: 2 }, { actorUserId: 'admin-1', source: 'ADMIN', includeDeleted: true });
-    await M.revokePodCancellation({}, { pod_doc_id: 'p' }, admin());
-    expect(podService.revokeCancellation).toHaveBeenCalledWith('p', 'admin-1');
+    await M.revokePodCancellation({}, { pod_doc_id: 'p', venue_slot_id: 's' }, admin());
+    expect(podService.revokeCancellation).toHaveBeenCalledWith('p', 'admin-1', 's');
     await M.setPodHidden({}, { pod_doc_id: 'p', hidden: true, reason: 'spam' }, admin());
     expect(podService.setHidden).toHaveBeenCalledWith('p', true, 'spam', 'admin-1');
     await M.generateMeetingLink({}, { platform: 'MEET', title: 't', start: 's' }, admin());

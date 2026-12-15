@@ -81,6 +81,33 @@ describe('CallStage', () => {
   });
 });
 
+describe('CallStage — motion', () => {
+  it('ripples while a phone rings and keeps the speech wave flat', () => {
+    const rec = recorder();
+    wave.instance = { registerPlugin: vi.fn(() => rec) };
+    render(<CallStage fromNumber="+918065000000" toNumber="+919812345678" statusLabel="Ringing the contact…" tone="warning" active motion="ringing" />);
+
+    expect(screen.getByTestId('call-stage-avatar')).toHaveAttribute('data-motion', 'ringing');
+    expect(wave.instance.registerPlugin).not.toHaveBeenCalled();
+  });
+
+  it('stops the ripple and listens once both people are talking', () => {
+    const rec = recorder();
+    wave.instance = { registerPlugin: vi.fn(() => rec) };
+    render(<CallStage fromNumber="+918065000000" toNumber="+919812345678" statusLabel="In call" tone="success" active motion="talking" />);
+
+    expect(screen.getByTestId('call-stage-avatar')).toHaveAttribute('data-motion', 'talking');
+    expect(rec.startMic).toHaveBeenCalledTimes(1);
+  });
+
+  it('follows active when no motion is given', () => {
+    const { rerender } = render(<CallStage fromNumber="" toNumber="" statusLabel="Ready" tone="default" active={false} />);
+    expect(screen.getByTestId('call-stage-avatar')).toHaveAttribute('data-motion', 'still');
+    rerender(<CallStage fromNumber="" toNumber="" statusLabel="Ringing…" tone="warning" active />);
+    expect(screen.getByTestId('call-stage-avatar')).toHaveAttribute('data-motion', 'ringing');
+  });
+});
+
 describe('CallWave', () => {
   it('stays flat until the wave is ready and the call is live', () => {
     const { rerender } = render(<CallWave active />);

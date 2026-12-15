@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
-import { crmMergeSegment, isCrmCallProvider, parseApiError, type CrmCallProvider } from '@duncit/utils';
+import { crmMergeSegment, crmToCallPhase, isCrmCallProvider, parseApiError, type CrmCallProvider } from '@duncit/utils';
 import {
   CONTROL_CRM_CALL,
   START_CRM_PORTAL_CALL,
@@ -13,11 +13,14 @@ import { useCallSocket, useCallTranscriptSocket } from '../../hooks/useCallSocke
 import { useCallReconcile } from '../../hooks/useCallReconcile';
 import { isTerminalCallStatus, type CallStatus } from '../../lib/callSocket';
 import type { CallLead, CallSessionState, ControlAction } from './callSession.types';
+import { incomingCallState } from './incomingCall';
 
 const IDLE: Omit<CallSessionState, 'lead'> = {
   logId: null,
   status: null,
   answeredAt: null,
+  phase: null,
+  direction: null,
   muted: false,
   onHold: false,
   segments: [],
@@ -44,11 +47,19 @@ export function useCallSession() {
   const live = !!state.logId && !!state.status && !isTerminalCallStatus(state.status);
 
   useCallSocket((payload) => {
-    if (!payload.log_id || payload.log_id !== state.logId) return;
+    if (!payload.log_id) return;
+    if (payload.log_id !== state.logId) {
+      // A call coming in while the agent is on no other call takes the window.
+      const incoming = live ? null : incomingCallState(payload);
+      if (incoming) setState(incoming);
+      return;
+    }
     setState((s) => ({
       ...s,
       status: payload.status ?? s.status,
       answeredAt: payload.answered_at ?? s.answeredAt,
+      phase: crmToCallPhase(payload.call_phase) ?? s.phase,
+      direction: payload.direction ?? s.direction,
       muted: payload.muted ?? s.muted,
       onHold: payload.on_hold ?? s.onHold,
       error: payload.error_message || s.error,
@@ -78,6 +89,8 @@ export function useCallSession() {
       logId: log.id,
       status: log.status as CallStatus,
       answeredAt: log.answered_at ?? null,
+      phase: crmToCallPhase(log.call_phase),
+      direction: log.direction,
       muted: log.muted,
       onHold: log.on_hold,
       segments: log.transcript_segments,

@@ -160,6 +160,8 @@ const LIVE_CALL_FIELDS = `
   from_number
   status
   answered_at
+  call_phase
+  direction
   muted
   on_hold
   call_provider
@@ -194,7 +196,19 @@ export type TranscriptSegment = Pick<CommsTranscriptSegment, 'seq' | 'speaker' |
 
 export type LiveCallLog = Pick<
   CommunicationLog,
-  'id' | 'entity_type' | 'entity_id' | 'contact_name' | 'contact_value' | 'from_number' | 'status' | 'answered_at' | 'muted' | 'on_hold' | 'call_provider'
+  | 'id'
+  | 'entity_type'
+  | 'entity_id'
+  | 'contact_name'
+  | 'contact_value'
+  | 'from_number'
+  | 'status'
+  | 'answered_at'
+  | 'call_phase'
+  | 'direction'
+  | 'muted'
+  | 'on_hold'
+  | 'call_provider'
 > & { transcript_segments: TranscriptSegment[] };
 
 export type CallControlResult = Pick<CrmCallControlResult, 'ok' | 'message' | 'log_id' | 'status' | 'muted' | 'on_hold'>;

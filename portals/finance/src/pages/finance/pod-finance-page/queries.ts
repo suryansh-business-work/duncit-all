@@ -28,6 +28,7 @@ export const POD_FINANCE_BREAKDOWN = gql`
       bookings_count
       collected_total
       coins_redeemed_total
+      coins_converted_total
       coins_earned_total
       smart_incentive_total
       currency_symbol
@@ -95,6 +96,8 @@ export interface PodFinanceBreakdown {
   bookings_count: number;
   collected_total: number;
   coins_redeemed_total: number;
+  /** The coins inside collected_total, counted as money and paid for by Duncit. */
+  coins_converted_total: number;
   coins_earned_total: number;
   /** Smart Incentive discounts frozen on the pod's successful payments — host-funded, already off collected_total. */
   smart_incentive_total: number;

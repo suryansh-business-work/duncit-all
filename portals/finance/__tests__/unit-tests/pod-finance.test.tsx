@@ -129,6 +129,21 @@ describe('PodFinanceDetailPage', () => {
     expect(screen.queryByText('Frozen snapshot')).not.toBeInTheDocument();
   });
 
+  it('says the coins spent are inside the collected total and paid for by Duncit', async () => {
+    mount(podBreakdownMock(makePodBreakdown({ coins_redeemed_total: 200, coins_converted_total: 150, coins_earned_total: 12 })));
+    await screen.findByRole('heading', { name: 'Yoga' });
+    // 200 spent, 50 of it refunded on a backout: 150 still counts as money.
+    expect(
+      screen.getByText('Duncit Coins · 200 spent on these bookings, ₹150.00 of it inside the collected total and paid by Duncit · 12 earned back by buyers'),
+    ).toBeInTheDocument();
+  });
+
+  it('leaves the coin line out when no booking spent or earned a coin', async () => {
+    mount(podBreakdownMock());
+    await screen.findByRole('heading', { name: 'Yoga' });
+    expect(screen.queryByText(/^Duncit Coins ·/)).not.toBeInTheDocument();
+  });
+
   it('renders nothing when the breakdown is not found', async () => {
     mount(podBreakdownMock(null));
     await waitFor(() =>

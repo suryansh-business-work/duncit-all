@@ -84,6 +84,9 @@ interface BreakdownMock {
   frozen: boolean;
   bookings_count: number;
   collected_total: number;
+  coins_redeemed_total: number;
+  coins_converted_total: number;
+  coins_earned_total: number;
   smart_incentive_total: number;
   currency_symbol: string;
   has_venue: boolean;
@@ -99,6 +102,10 @@ export const makePodBreakdown = (over: Partial<BreakdownMock> = {}): BreakdownMo
   frozen: true,
   bookings_count: 10,
   collected_total: 1000,
+  // No booking on this pod spent or earned a coin.
+  coins_redeemed_total: 0,
+  coins_converted_total: 0,
+  coins_earned_total: 0,
   // No booking on this pod carried a Smart Incentive.
   smart_incentive_total: 0,
   currency_symbol: '₹',

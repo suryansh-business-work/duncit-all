@@ -88,7 +88,8 @@ const live = (over: object = {}) =>
   );
 
 /** The app in front (or not): React Native's jest setup leaves currentState unset. */
-const appIs = (value: string) => Object.defineProperty(AppState, 'currentState', { value, configurable: true });
+const appIs = (value: string) =>
+  Object.defineProperty(AppState, 'currentState', { value, configurable: true });
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -135,7 +136,15 @@ describe('CallDock', () => {
         new Map<unknown, Handler>([
           [
             docs.CrmAppActiveCallDocument,
-            () => ({ myActiveCrmCall: { ...ACTIVE, status: 'RINGING', answered_at: null, direction: 'INBOUND', call_phase: null } }),
+            () => ({
+              myActiveCrmCall: {
+                ...ACTIVE,
+                status: 'RINGING',
+                answered_at: null,
+                direction: 'INBOUND',
+                call_phase: null,
+              },
+            }),
           ],
         ]),
       );

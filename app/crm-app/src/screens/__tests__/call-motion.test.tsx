@@ -33,7 +33,8 @@ const line = (over: Partial<CallLine> = {}): CallLine => ({
 });
 const section = (over: Partial<CallLine>) =>
   renderWithTheme(<LiveCallSection call={line(over)} setup={SETUP} to="9811000001" />);
-const motionOn = () => jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
+const motionOn = () =>
+  jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
 
 afterEach(() => jest.restoreAllMocks());
 
@@ -41,7 +42,9 @@ describe('CallMotion', () => {
   it('ripples while a phone rings once the phone allows motion', async () => {
     motionOn();
     renderWithTheme(<CallMotion motion="ringing" />);
-    expect(await screen.findByTestId('call-motion-ripple', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(
+      await screen.findByTestId('call-motion-ripple', { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
   });
 
   it('keeps still with reduce motion on, while talking and once the call is over', async () => {
@@ -62,8 +65,12 @@ describe('LiveCallSection — call phases', () => {
   it('says the agent’s phone rings first, and keeps Mute off until both are on the line', async () => {
     motionOn();
     section({ status: 'RINGING', phase: 'AGENT_RINGING', direction: 'OUTBOUND' });
-    expect(screen.getByText('Your phone is ringing. Pick up and the contact is dialled.')).toBeOnTheScreen();
-    expect(await screen.findByTestId('call-motion-ripple', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(
+      screen.getByText('Your phone is ringing. Pick up and the contact is dialled.'),
+    ).toBeOnTheScreen();
+    expect(
+      await screen.findByTestId('call-motion-ripple', { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
     expect(screen.getByTestId('call-mute')).toBeDisabled();
     expect(screen.getByTestId('call-duration')).toHaveTextContent('Duration 0:00');
     expect(screen.queryByTestId('call-recording')).toBeNull();
@@ -100,7 +107,13 @@ describe('LiveCallSection — a call coming in', () => {
   });
 
   it('shows no number of ours when the carrier names none', () => {
-    renderWithTheme(<LiveCallSection call={line({ status: 'RINGING', direction: 'INBOUND' })} setup={null} to="9811000001" />);
+    renderWithTheme(
+      <LiveCallSection
+        call={line({ status: 'RINGING', direction: 'INBOUND' })}
+        setup={null}
+        to="9811000001"
+      />,
+    );
     expect(screen.getByText('9811000001')).toBeOnTheScreen();
   });
 });

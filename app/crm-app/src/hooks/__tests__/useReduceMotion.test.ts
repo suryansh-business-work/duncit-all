@@ -6,7 +6,7 @@ import { useReduceMotion } from '../useReduceMotion';
 
 /** Whether an animation may move: the phone's "reduce motion" setting, read once. */
 
-const deferred = <T,>() => {
+const deferred = <T>() => {
   let resolve!: (value: T) => void;
   let reject!: (error: unknown) => void;
   const promise = new Promise<T>((ok, fail) => {
@@ -32,14 +32,18 @@ describe('useReduceMotion', () => {
     const warn = jest.spyOn(logs.crmApp, 'warn').mockImplementation(() => undefined);
     jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockRejectedValue(new Error('no a11y'));
     const { result } = renderHook(() => useReduceMotion('test/scope'));
-    await waitFor(() => expect(warn).toHaveBeenCalledWith('test/scope', 'reduceMotion', { error: expect.any(Error) }));
+    await waitFor(() =>
+      expect(warn).toHaveBeenCalledWith('test/scope', 'reduceMotion', { error: expect.any(Error) }),
+    );
     expect(result.current).toBe(true);
   });
 
   it('ignores an answer that comes after the screen is gone', async () => {
     const setting = deferred<boolean>();
     const failing = deferred<boolean>();
-    const read = jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockReturnValue(setting.promise);
+    const read = jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockReturnValue(setting.promise);
     const warn = jest.spyOn(logs.crmApp, 'warn').mockImplementation(() => undefined);
     const error = jest.spyOn(console, 'error');
 

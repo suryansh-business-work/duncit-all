@@ -92,7 +92,10 @@ describe('restoredCall', () => {
   it('knows whose phone rings and whether the call came in; neither from an older server', () => {
     const incoming = restoredCall(active({ call_phase: 'AGENT_RINGING', direction: 'INBOUND' }));
     expect(incoming).toMatchObject({ phase: 'AGENT_RINGING', direction: 'INBOUND' });
-    expect(restoredCall(active({ call_phase: 'DIALLING' }))).toMatchObject({ phase: null, direction: null });
+    expect(restoredCall(active({ call_phase: 'DIALLING' }))).toMatchObject({
+      phase: null,
+      direction: null,
+    });
   });
 
   it('remembers the carrier the call went through, and none for an unknown or missing one', () => {
@@ -210,9 +213,17 @@ describe('applyStatusCheck', () => {
   });
 
   it('follows the phase and direction of this call, keeping the last ones a check leaves out', () => {
-    const ringing = applyStatusCheck(placed, 'RINGING', active({ call_phase: 'LEAD_RINGING', direction: 'OUTBOUND' }));
+    const ringing = applyStatusCheck(
+      placed,
+      'RINGING',
+      active({ call_phase: 'LEAD_RINGING', direction: 'OUTBOUND' }),
+    );
     expect(ringing).toMatchObject({ phase: 'LEAD_RINGING', direction: 'OUTBOUND' });
-    const kept = applyStatusCheck(ringing, 'RINGING', active({ call_phase: null, direction: null }));
+    const kept = applyStatusCheck(
+      ringing,
+      'RINGING',
+      active({ call_phase: null, direction: null }),
+    );
     expect(kept).toMatchObject({ phase: 'LEAD_RINGING', direction: 'OUTBOUND' });
   });
 

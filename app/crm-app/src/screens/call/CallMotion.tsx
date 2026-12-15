@@ -34,7 +34,12 @@ export function CallMotion({ motion }: Readonly<{ motion: CrmCallMotion }>) {
     if (!rippling) return undefined;
     ring.setValue(0);
     const loop = Animated.loop(
-      Animated.timing(ring, { toValue: 1, duration: RING_MS, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+      Animated.timing(ring, {
+        toValue: 1,
+        duration: RING_MS,
+        easing: Easing.out(Easing.quad),
+        useNativeDriver: true,
+      }),
     );
     loop.start();
     return () => loop.stop();
@@ -72,7 +77,11 @@ export function CallMotion({ motion }: Readonly<{ motion: CrmCallMotion }>) {
         justifyContent="center"
         backgroundColor={active ? '$primary' : '$soft'}
       >
-        <MaterialIcons name={ICONS[motion]} size={MOBILE.icon * 1.5} color={active ? theme.onPrimary?.val : theme.muted?.val} />
+        <MaterialIcons
+          name={ICONS[motion]}
+          size={MOBILE.icon * 1.5}
+          color={active ? theme.onPrimary?.val : theme.muted?.val}
+        />
       </YStack>
     </YStack>
   );

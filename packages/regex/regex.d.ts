@@ -158,6 +158,10 @@ export function isUsername(value: string): boolean;
 export const URL_SLUG: RegExp;
 /** Slug shape check. Lower-case before calling it — the pattern is strict. */
 export function isUrlSlug(value: string): boolean;
+/** A Vobiz voice application's name: letters, digits, `-` and `_`, 1 to 64 long. */
+export const VOBIZ_APP_NAME: RegExp;
+/** Vobiz application name check. */
+export function isVobizAppName(value: string): boolean;
 /** A hex colour: `#rgb` or `#rrggbb`, case-insensitive. */
 export const HEX_COLOR: RegExp;
 /** Hex colour check. */

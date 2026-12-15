@@ -317,6 +317,15 @@ export const URL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const isUrlSlug = (v) => URL_SLUG.test(v);
 
 /**
+ * A voice application's name on Vobiz (`app_name`): letters, digits, hyphens and
+ * underscores only, 1 to 64 characters, as Vobiz's Applications API accepts it.
+ */
+export const VOBIZ_APP_NAME = /^[A-Za-z0-9_-]{1,64}$/;
+
+/** Vobiz application name check. */
+export const isVobizAppName = (v) => VOBIZ_APP_NAME.test(v);
+
+/**
  * A hex colour as design data stores it: `#rgb` or `#rrggbb` (case-insensitive).
  * No alpha form — a festive look fades colours itself — and no named colours.
  */

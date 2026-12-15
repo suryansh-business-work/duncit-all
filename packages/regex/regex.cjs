@@ -182,6 +182,8 @@ const USERNAME = /^(?=.{3,30}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** A URL slug such as `summer-meetups-2026`. See regex.mjs for the full note. */
 const URL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** A Vobiz voice application's name. See regex.mjs for the full note. */
+const VOBIZ_APP_NAME = /^[A-Za-z0-9_-]{1,64}$/;
 const ISO_COUNTRY_CODE = /^[A-Z]{2}$/;
 const ISO_CURRENCY_CODE = /^[A-Z]{3}$/;
 /**
@@ -316,6 +318,7 @@ module.exports = {
   HOSTNAME_LABEL,
   USERNAME,
   URL_SLUG,
+  VOBIZ_APP_NAME,
   ISO_COUNTRY_CODE,
   ISO_CURRENCY_CODE,
   HEX_COLOR,
@@ -377,6 +380,7 @@ module.exports = {
   isPhysicalGiftCardPasscode: (v) => PHYSICAL_GIFT_CARD_PASSCODE.test(toDigits(v)),
   isUsername: (v) => USERNAME.test(v),
   isUrlSlug: (v) => URL_SLUG.test(v),
+  isVobizAppName: (v) => VOBIZ_APP_NAME.test(v),
   isIsoCountryCode: (v) => ISO_COUNTRY_CODE.test(v),
   isIsoCurrencyCode: (v) => ISO_CURRENCY_CODE.test(v),
   isHexColor: (v) => HEX_COLOR.test(v),

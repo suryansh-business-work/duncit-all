@@ -47,6 +47,11 @@ export interface EnvFieldDef {
   /** The app tab the Tech portal shows it under; absent means the category's shared fields, shown above the tabs. */
   tab?: string;
   secret?: boolean;
+  /**
+   * A secret that is never sent back once saved, not even to the Tech portal:
+   * the portal shows that it is set, and a new value replaces it.
+   */
+  writeOnly?: boolean;
   number?: boolean;
   bool?: boolean;
   hint?: string;
@@ -117,12 +122,16 @@ function textList(obj: Json, key: string, where: string): string[] {
   return value.map(String);
 }
 
-type FieldFlags = Pick<EnvFieldDef, 'secret' | 'number' | 'bool' | 'phone'>;
+type FieldFlags = Pick<EnvFieldDef, 'secret' | 'writeOnly' | 'number' | 'bool' | 'phone'>;
 
-/** The input-kind switches a field turns on; absent means off. */
-function flags(obj: Json): FieldFlags {
+/** The input-kind switches a field turns on; absent means off. Only a secret can be write-only. */
+function flags(obj: Json, where: string): FieldFlags {
   const out: FieldFlags = {};
   if (obj.secret === true) out.secret = true;
+  if (obj.writeOnly === true) {
+    if (!out.secret) fail(where, 'writeOnly needs secret: true');
+    out.writeOnly = true;
+  }
   if (obj.number === true) out.number = true;
   if (obj.bool === true) out.bool = true;
   if (obj.phone === true) out.phone = true;
@@ -153,7 +162,7 @@ function readField(raw: unknown, where: string): EnvFieldDef {
     label: text(raw, 'label', at),
     ...(tab === undefined ? {} : { tab }),
     ...(hint === undefined ? {} : { hint }),
-    ...flags(raw),
+    ...flags(raw, at),
     ...(envKey === undefined ? {} : { envKey }),
     description: text(raw, 'description', at),
     validation: readValidation(raw.validation, at),

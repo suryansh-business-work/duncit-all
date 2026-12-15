@@ -65,6 +65,22 @@ describe('the env registry (env-registry.json)', () => {
     expect(ENV_KEY_MAP.SMTP_HOST).not.toHaveProperty('envFallback');
   });
 
+  it('reads writeOnly on a secret, and refuses it on a field that is not secret', () => {
+    const doc = minimal();
+    Object.assign((doc.categories as any).EMAIL.fields[0], { secret: true, writeOnly: true });
+    expect(parseEnvRegistry(doc).categories.get('EMAIL')?.fields[0]).toMatchObject({ secret: true, writeOnly: true });
+    expect(parseEnvRegistry(minimal()).categories.get('EMAIL')?.fields[0]).not.toHaveProperty('writeOnly');
+
+    const plain = minimal();
+    (plain.categories as any).EMAIL.fields[0].writeOnly = true;
+    expect(() => parseEnvRegistry(plain)).toThrow('EMAIL.api_key writeOnly needs secret: true');
+  });
+
+  it('keeps the Vobiz Auth Token write-only, and Twilio’s token readable as before', () => {
+    expect(CATEGORY_FIELDS.VOBIZ.find((f) => f.name === 'auth_token')?.writeOnly).toBe(true);
+    expect(CATEGORY_FIELDS.TWILIO.find((f) => f.name === 'auth_token')).not.toHaveProperty('writeOnly');
+  });
+
   it('parses a well-formed document', () => {
     const parsed = parseEnvRegistry(minimal());
     expect(parsed.categories.size).toBe(ENV_CATEGORIES.length);

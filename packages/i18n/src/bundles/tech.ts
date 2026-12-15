@@ -1377,6 +1377,7 @@ export const TECH_BUNDLE: NestedCatalogue = {
         'Signs a client secret with this key and asks Apple to redeem a code it never issued. Apple checks the key before the code, so this proves the Team ID, Key ID, private key and Services ID belong together. Nobody is signed in.',
       truecallerConnectionHint:
         'Asks Truecaller to redeem a code it never issued as this Android Client ID. An unknown client is refused as the client, so this proves the ID and region. The App Key is only proven by signing in on iOS or mobile web. Nobody is signed in.',
+      writeOnlySaved: 'Saved. It is never shown again; type a new one only to replace it.',
       vobizConnectionHint:
         'Reads this account’s balance and price tier from Vobiz with the Auth ID and Auth Token. Nothing is spent. The test call below places a real, billed call.',
       callTestHint: 'Places a real test call from {name}.',

@@ -21,7 +21,7 @@ export const ENV_CATEGORIES = gql`
       groupDescription
       usedIn
       fields {
-        name label tab secret number bool phone hint
+        name label tab secret writeOnly number bool phone hint
         description envKey usedIn
         validation { type required min max }
       }
@@ -199,6 +199,8 @@ export interface EnvFieldDef {
   /** The app tab it is shown under, e.g. Duncit CRM; null for a field every app shares (shown above the tabs). */
   tab?: string | null;
   secret: boolean;
+  /** Never sent back once saved: the form says it is set, and a new value replaces it. Absent from older servers. */
+  writeOnly?: boolean;
   number: boolean;
   bool: boolean;
   phone?: boolean;

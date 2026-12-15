@@ -4,6 +4,25 @@ import { getRuntimeEnvValue } from '@config/runtimeEnv';
 
 const cfg = (pairs: Record<string, any>) => pairs;
 
+describe('envEntryService integration — a write-only secret', () => {
+  it('never sends the Vobiz Auth Token back, says it is set, and keeps it when a save leaves it blank', async () => {
+    const created = await envEntryService.create({
+      name: 'Vobiz',
+      category: 'VOBIZ',
+      config: cfg({ auth_id: 'MA_TEST', auth_token: 'vobiz-secret-token', phone_number: '+918065000000' }),
+    });
+    const shown = Object.fromEntries(created!.config.map((p) => [p.key, p.value]));
+    expect(shown.auth_id).toBe('MA_TEST');
+    expect(shown.auth_token).toBe('');
+    expect(JSON.stringify(created)).not.toContain('vobiz-secret-token');
+    expect(created!.secrets.find((s) => s.key === 'has_auth_token')?.present).toBe(true);
+
+    const updated = await envEntryService.update(created!.id, { config: cfg({ auth_id: 'MA_TEST', auth_token: '' }) });
+    expect(JSON.stringify(updated)).not.toContain('vobiz-secret-token');
+    expect(await getRuntimeEnvValue('VOBIZ_AUTH_TOKEN')).toBe('vobiz-secret-token');
+  });
+});
+
 describe('envEntryService integration', () => {
   it('creates a multi-field EMAIL entry and returns the password (revealable in UI)', async () => {
     const created = await envEntryService.create({

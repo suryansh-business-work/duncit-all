@@ -656,6 +656,7 @@
           "label": "Auth Token",
           "hint": "From the Vobiz console",
           "secret": true,
+          "writeOnly": true,
           "envKey": "VOBIZ_AUTH_TOKEN",
           "description": "Authenticates calls to the Vobiz API and verifies the signature on every Vobiz webhook.",
           "validation": {

@@ -68,6 +68,8 @@ export default function EnvEntryForm({ open, def, initial, busy, testing, onClos
   };
 
   const fieldHelper = (field: EnvFieldDef) => {
+    const saved = isEdit && initial?.secrets.some((s) => s.key === `has_${field.name}` && s.present);
+    if (field.writeOnly && saved) return t('tech.environment.writeOnlySaved');
     if (field.hint) return field.hint;
     if (field.secret) return secretHelper(field.name);
     return ' ';

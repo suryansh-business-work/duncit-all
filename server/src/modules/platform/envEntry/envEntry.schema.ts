@@ -87,6 +87,8 @@ export const envEntryTypeDefs = gql`
     "The app tab the Tech portal shows it under, e.g. Duncit CRM. Null for a field every app shares, shown above the tabs."
     tab: String
     secret: Boolean!
+    "A secret that is never sent back once saved, not even here: secrets says whether it is set, and a new value replaces it."
+    writeOnly: Boolean!
     number: Boolean!
     bool: Boolean!
     phone: Boolean!

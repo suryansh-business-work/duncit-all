@@ -1,11 +1,11 @@
-import { Grid, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
-import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
 import type { Control } from 'react-hook-form';
 import SectionCard from '../../../venues/detail/SectionCard';
 import MediaUrlField from '../../../venues/editor/fields/MediaUrlField';
 import type { HostFormValues } from '../types';
+import IdentityNumberFields from '../../../shared/IdentityNumberFields';
 
 /**
  * The documents behind a host: their identity numbers, their photo and their
@@ -30,26 +30,7 @@ export default function VerificationSection({
       title={t('directory.hostEditor.verification')}
     >
       <Stack spacing={1.5}>
-        <Grid container spacing={1.5}>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <RhfTextField
-              control={control}
-              name="aadhar_number"
-              label={t('directory.hostEditor.aadhaar')}
-              size="small"
-              hint={t('directory.hostEditor.aadhaarHint')}
-            />
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <RhfTextField
-              control={control}
-              name="pan_number"
-              label={t('directory.hostEditor.pan')}
-              size="small"
-              hint={t('directory.venueEditor.panHint')}
-            />
-          </Grid>
-        </Grid>
+        <IdentityNumberFields control={control} />
         <MediaUrlField
           control={control}
           name="passport_photo_url"

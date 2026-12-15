@@ -1,4 +1,26 @@
 export const verificationTypeDefs = /* GraphQL */ `
+  "An ID document onboarding may collect besides Aadhaar and PAN (preferred over Aadhaar)."
+  enum IdDocumentKind {
+    DRIVING_LICENCE
+    VOTER_ID
+    PASSPORT
+    ELECTRICITY_BILL
+  }
+
+  "One collected ID document; being listed is what switches it on."
+  type IdDocument {
+    kind: IdDocumentKind!
+    "Upper case, spaces, slashes and dashes removed."
+    number: String!
+    image_url: String!
+  }
+
+  input IdDocumentInput {
+    kind: IdDocumentKind!
+    number: String!
+    image_url: String
+  }
+
   enum VerificationType {
     IDENTITY
     ADDRESS

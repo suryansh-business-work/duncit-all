@@ -6,6 +6,7 @@ import {
 } from '@modules/finance/finance/bankAccount';
 import { nextEntityNo } from '@modules/venues/entityIdCounter';
 import { attachEntityAudit } from '@modules/platform/entityAudit/entityAudit.attach';
+import { idDocumentSchema, type IIdDocument } from '@modules/access/verification/idDocument';
 import { bannerKitSchema, blankBannerKit, type IBannerKit } from '@modules/venues/bannerKit/bannerKit.model';
 
 export type HostStatus = 'DRAFT' | 'SUBMITTED' | 'APPROVED' | 'REJECTED';
@@ -38,6 +39,8 @@ export interface IHost extends Document {
   aadhar_required: boolean;
   pan_required: boolean;
   police_verification_required: boolean;
+  /** Driving licence, Voter ID, Passport, Electricity bill: each one listed is switched on. */
+  id_documents: IIdDocument[];
   passport_photo_url: string;
   // Step 3: Verification
   police_verification_url: string;
@@ -93,6 +96,7 @@ const hostSchema = new Schema<IHost>(
     aadhar_required: { type: Boolean, default: true },
     pan_required: { type: Boolean, default: true },
     police_verification_required: { type: Boolean, default: true },
+    id_documents: { type: [idDocumentSchema], default: [] },
     passport_photo_url: { type: String, default: '' },
     police_verification_url: { type: String, default: '' },
     full_address: { type: String, default: '' },

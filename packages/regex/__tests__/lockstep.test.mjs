@@ -61,7 +61,7 @@ describe('the patterns themselves are identical across entry points', () => {
     // on the cjs side, so the twin carried an unexercised branch.
     // An Aadhaar-shaped number with a good and a bad Verhoeff check digit, so the
     // checksum itself runs on the cjs side too (the shape alone stops short of it).
-    const samples = ['', '9876543210', 'a@b.com', '110001', '123456', 'HDFC0001234', 'john@okhdfcbank', '29ABCDE1234F1Z5', '499118665246', '499118665245', null, undefined];
+    const samples = ['', '9876543210', 'a@b.com', '110001', '123456', 'HDFC0001234', 'john@okhdfcbank', '29ABCDE1234F1Z5', '499118665246', '499118665245', 'MH0220080012345', 'ABC1234567', 'K1234567', 'mh-02 2008/0012345', null, undefined];
     const validators = sorted(esmNames).filter((name) => typeof esm[name] === 'function');
     for (const name of validators) {
       for (const sample of samples) {

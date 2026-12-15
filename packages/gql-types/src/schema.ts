@@ -9940,6 +9940,8 @@ export type ClubAdminProfile = {
   email: Scalars['String']['output'];
   full_name: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  /** Other ID documents collected (Driving licence, Voter ID, Passport, Electricity bill). */
+  id_documents: Array<IdDocument>;
   /** Separate from status: a switch onboarding can flip back. */
   is_active: Scalars['Boolean']['output'];
   /** When onboarding completed. */
@@ -11141,6 +11143,53 @@ export type CoinMonthBucket = {
   /** Calendar month as a 'YYYY-MM' key, in UTC. */
   month: Scalars['String']['output'];
   redeemed: Scalars['Float']['output'];
+};
+
+/**
+ * One completed pod whose payout converted Duncit Coins into money, read off its
+ * HOST_PAYMENT release. The coins its attended bookings spent on tickets settle
+ * like cash at ₹1 each, and Duncit funds them — never the host or the venue.
+ */
+export type CoinPayoutConversion = {
+  __typename?: 'CoinPayoutConversion';
+  /** The settlement basis (attended bookings, cash plus coins) the coins sit inside. */
+  attended_total: Scalars['Float']['output'];
+  /** The Complete Pod submission this release belongs to (Finance › Payment Release). Null on older releases. */
+  batch_id?: Maybe<Scalars['String']['output']>;
+  /** Coins converted at ₹1 each, frozen at completion — what Duncit funds of this payout. */
+  coins_converted: Scalars['Float']['output'];
+  host_name: Scalars['String']['output'];
+  /** What the host release asks for. */
+  host_payout: Scalars['Float']['output'];
+  host_user_id?: Maybe<Scalars['ID']['output']>;
+  id: Scalars['ID']['output'];
+  pod_id: Scalars['ID']['output'];
+  pod_title: Scalars['String']['output'];
+  release_id: Scalars['String']['output'];
+  requested_at: Scalars['String']['output'];
+  reviewed_at?: Maybe<Scalars['String']['output']>;
+  status: PaymentReleaseStatus;
+};
+
+/** What Duncit has funded by converting coins into pod payouts. */
+export type CoinPayoutConversionStats = {
+  __typename?: 'CoinPayoutConversionStats';
+  /** Converted on payouts Finance approved. */
+  converted_paid: Scalars['Float']['output'];
+  /** Converted on payouts still waiting for Finance. */
+  converted_pending: Scalars['Float']['output'];
+  currency_symbol: Scalars['String']['output'];
+  pods_paid: Scalars['Int']['output'];
+  pods_pending: Scalars['Int']['output'];
+};
+
+/** Server-side table page for the shared table engine (coinPayoutConversionsTable). */
+export type CoinPayoutConversionTablePage = {
+  __typename?: 'CoinPayoutConversionTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<CoinPayoutConversion>;
+  total: Scalars['Int']['output'];
 };
 
 /**
@@ -22347,6 +22396,8 @@ export type Host = {
   /** Permanent human id (HOST-000001) — Onboarded Hosts table. */
   host_no?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
+  /** Other ID documents collected (Driving licence, Voter ID, Passport, Electricity bill). */
+  id_documents: Array<IdDocument>;
   is_active: Scalars['Boolean']['output'];
   pan_image_url: Scalars['String']['output'];
   pan_number: Scalars['String']['output'];
@@ -22783,6 +22834,8 @@ export type HostStep2Input = {
   aadhar_image_url?: InputMaybe<Scalars['String']['input']>;
   aadhar_number: Scalars['String']['input'];
   aadhar_required?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Omitted = unchanged. The full list: a kind left out is switched off. */
+  id_documents?: InputMaybe<Array<IdDocumentInput>>;
   pan_image_url?: InputMaybe<Scalars['String']['input']>;
   pan_number: Scalars['String']['input'];
   pan_required?: InputMaybe<Scalars['Boolean']['input']>;
@@ -23793,6 +23846,28 @@ export type HrUnrecordedEmployee = {
   name: Scalars['String']['output'];
   photo?: Maybe<Scalars['String']['output']>;
 };
+
+/** One collected ID document; being listed is what switches it on. */
+export type IdDocument = {
+  __typename?: 'IdDocument';
+  image_url: Scalars['String']['output'];
+  kind: IdDocumentKind;
+  /** Upper case, spaces, slashes and dashes removed. */
+  number: Scalars['String']['output'];
+};
+
+export type IdDocumentInput = {
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  kind: IdDocumentKind;
+  number: Scalars['String']['input'];
+};
+
+/** An ID document onboarding may collect besides Aadhaar and PAN (preferred over Aadhaar). */
+export type IdDocumentKind =
+  | 'DRIVING_LICENCE'
+  | 'ELECTRICITY_BILL'
+  | 'PASSPORT'
+  | 'VOTER_ID';
 
 /** A public Instagram business or creator profile found by a lead search. */
 export type IgLead = {
@@ -46343,6 +46418,13 @@ export type PaymentReleaseBreakdown = {
   /** Money from the attended bookings — what the waterfall started from. */
   attended_total: Scalars['Float']['output'];
   booked_seats: Scalars['Int']['output'];
+  /**
+   * Duncit Coins converted into this payout at ₹1 each, frozen at completion:
+   * the coins the attended bookings spent on their tickets. Already inside
+   * attended_total, settled like cash, and funded by Duncit — never by the host
+   * or the venue. 0 when no coins were spent (and on older releases).
+   */
+  coins_converted: Scalars['Float']['output'];
   collected_total: Scalars['Float']['output'];
   commission_amount: Scalars['Float']['output'];
   /** The commission offers this pod settled with, frozen at completion. Empty without one and on older releases. */
@@ -48921,13 +49003,19 @@ export type PodFilterInput = {
 export type PodFinanceBreakdown = {
   __typename?: 'PodFinanceBreakdown';
   bookings_count: Scalars['Int']['output'];
+  /**
+   * The Duncit Coins inside collected_total, at ₹1 each: coins still spent on the
+   * tickets after any refund. Duncit funds them, so the host and the venue are
+   * settled as if the buyers had paid in full. What a completed pod actually
+   * converted is frozen on its host release (PaymentReleaseBreakdown.coins_converted).
+   */
+  coins_converted_total: Scalars['Float']['output'];
   /** Coins this pod's bookings paid back to buyers as reward. */
   coins_earned_total: Scalars['Float']['output'];
   /**
-   * Duncit Coins spent across this pod's successful bookings. Cash the pod never
-   * collected: coins cut the gross before GST, so collected_total is lower by
-   * this much than the tickets' face value. Stating it is what makes the gap
-   * explainable instead of looking like missing money.
+   * Duncit Coins spent across this pod's successful bookings, before any coin
+   * refund. Coins cut the buyer's bill like a coupon, but the pod is settled on
+   * them at ₹1 each — see coins_converted_total.
    */
   coins_redeemed_total: Scalars['Float']['output'];
   collected_total: Scalars['Float']['output'];
@@ -50093,6 +50181,8 @@ export type PodSettlement = {
   attendees: Array<PodSettlementAttendee>;
   /** Seats booked on the pod, attended or not — the denominator beside it. */
   booked_seats: Scalars['Int']['output'];
+  /** Duncit Coins inside attended_total at ₹1 each — what Duncit funds of this payout. 0 without coins. */
+  coins_converted: Scalars['Float']['output'];
   collected_total: Scalars['Float']['output'];
   /** The Loyalty commission offers on this pod; every figure is already settled at their reduced rates. */
   commission_offers: Array<PodCommissionOffer>;
@@ -52808,6 +52898,10 @@ export type Query = {
   coHostCandidates: Array<CoHostCandidate>;
   /** Loyalty > Duncit Coin > Dashboard. 'months' bounds the distribution series (default 12, max 36). */
   coinAdminStats: CoinAdminStats;
+  /** Loyalty: what Duncit has funded by converting coins into pod payouts, paid and pending. */
+  coinPayoutConversionStats: CoinPayoutConversionStats;
+  /** Loyalty > Duncit Coin > Payout Conversions: completed pods whose payout converted coins, newest first. */
+  coinPayoutConversionsTable: CoinPayoutConversionTablePage;
   /** Every coin payout rule, for Loyalty > Duncit Coin > Coin Settings. */
   coinSettings: CoinSettings;
   /** Loyalty > Duncit Coin > Transactions > one row. Null when no ledger row has that id. */
@@ -57099,6 +57193,11 @@ export type QueryCoHostCandidatesArgs = {
 
 export type QueryCoinAdminStatsArgs = {
   months?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryCoinPayoutConversionsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -78664,6 +78763,8 @@ export type UpdateClubAdminProfileInput = {
   commission_pct?: InputMaybe<Scalars['Float']['input']>;
   email?: InputMaybe<Scalars['String']['input']>;
   full_name?: InputMaybe<Scalars['String']['input']>;
+  /** Omitted = unchanged. The full list: a kind left out is switched off. */
+  id_documents?: InputMaybe<Array<IdDocumentInput>>;
   pan_image_url?: InputMaybe<Scalars['String']['input']>;
   pan_number?: InputMaybe<Scalars['String']['input']>;
   passport_photo_url?: InputMaybe<Scalars['String']['input']>;

@@ -1,6 +1,7 @@
 import { Paper, Stack } from '@mui/material';
 import { ImagePreview, InfoRow } from '@duncit/ui';
 import { RecordBankCheck } from '@duncit/verification/mui';
+import IdDocumentsReview from '../../../components/id-documents/IdDocumentsReview';
 import { categoryPath, isActiveClubAdmin, type ClubAdminRow } from '../queries';
 import { formatDate, useTranslation } from '@duncit/app-settings';
 
@@ -25,6 +26,7 @@ export default function ClubAdminInfo({ active }: Readonly<{ active: ClubAdminRo
       {active.reviewer_notes && <InfoRow label={t('onboarding.clubAdmins.previousNotes')} value={active.reviewer_notes} />}
       <InfoRow label={t('onboarding.hostForm.aadharNumber')} value={active.aadhar_number || '—'} />
       <InfoRow label={t('onboarding.hostForm.panNumber')} value={active.pan_number || '—'} />
+      <IdDocumentsReview docs={active.id_documents} />
       <InfoRow label={t('onboarding.bankAccountVerificationSection.accountHolderName')} value={active.bank_account?.account_holder_name || '—'} />
       <InfoRow
         label={t('onboarding.bankAccountVerificationSection.payoutMethod')}

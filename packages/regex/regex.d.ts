@@ -24,6 +24,8 @@ export const DIGITS: RegExp;
  * shown after the fact.
  */
 export function toDigits(value: unknown): string;
+/** An ID document number as stored: upper case, spaces, slashes and dashes removed. */
+export function toIdNumber(value: unknown): string;
 
 /** Phone digits only, 6–15 long — the ITU E.164 range without a dial code. */
 export const PHONE_INTL: RegExp;
@@ -57,6 +59,14 @@ export const GSTIN: RegExp;
 export const PAN: RegExp;
 /** Aadhaar number shape — 12 digits, first 2–9. Use isAadhaar for the checksum too. */
 export const AADHAAR: RegExp;
+/** Indian driving licence, separators removed — `MH0220080012345` (state, RTO, year, serial). */
+export const DRIVING_LICENCE: RegExp;
+/** Voter ID (EPIC) — 3 letters, 7 digits. */
+export const VOTER_ID: RegExp;
+/** Indian passport number — a letter (not Q/X/Z) and 7 digits, first and last not 0. */
+export const PASSPORT_NUMBER: RegExp;
+/** Electricity consumer / account number — 6–20 letters and digits, separators removed. */
+export const ELECTRICITY_CONSUMER_NUMBER: RegExp;
 /** EPFO UAN (Universal Account Number) — exactly 12 digits. */
 export const UAN: RegExp;
 /** FSSAI licence / registration number — exactly 14 digits. */
@@ -109,6 +119,14 @@ export function isGstin(value: string): boolean;
 export function isPan(value: string): boolean;
 /** Aadhaar check — 12-digit shape and a valid Verhoeff checksum. */
 export function isAadhaar(value: string): boolean;
+/** Driving licence check — clean with toIdNumber first. */
+export function isDrivingLicence(value: string): boolean;
+/** Voter ID (EPIC) check — clean with toIdNumber first. */
+export function isVoterId(value: string): boolean;
+/** Passport number check — clean with toIdNumber first. */
+export function isPassportNumber(value: string): boolean;
+/** Electricity consumer number check — clean with toIdNumber first. */
+export function isElectricityConsumerNumber(value: string): boolean;
 /** UAN shape check — 12 digits. */
 export function isUan(value: string): boolean;
 /** FSSAI number shape check — 14 digits. */

@@ -28,6 +28,7 @@ describe('documentsOf', () => {
       aadhar_image_url: '',
       pan_image_url: '',
       passport_photo_url: '',
+      id_documents: [],
       bank_account: { payout_method: '', account_holder_name: '', account_number: '', ifsc_code: '', upi_id: '' },
     });
   });
@@ -74,6 +75,26 @@ describe('validateDocuments', () => {
 
   it('falls back to an empty message when the schema gives none', () => {
     expect(validateDocuments(withBank({ account_holder_name: 'A' })).bank_account).toBe('Account holder name must be at least 2 characters');
+  });
+});
+
+describe('ID documents', () => {
+  it('reads the stored documents and sends them back cleaned', () => {
+    const docs = documentsOf(row({ id_documents: [{ kind: 'VOTER_ID', number: 'abc 1234567', image_url: 'https://i/v.jpg' }] }));
+    expect(docs.id_documents).toEqual([{ kind: 'VOTER_ID', number: 'abc 1234567', image_url: 'https://i/v.jpg' }]);
+    expect(documentsInput(docs).id_documents).toEqual([{ kind: 'VOTER_ID', number: 'ABC1234567', image_url: 'https://i/v.jpg' }]);
+  });
+
+  it('flags each switched-on document whose number is missing or the wrong shape, and nothing else', () => {
+    const docs = {
+      ...blank(),
+      id_documents: [
+        { kind: 'PASSPORT' as const, number: '', image_url: '' },
+        { kind: 'VOTER_ID' as const, number: '12', image_url: '' },
+        { kind: 'DRIVING_LICENCE' as const, number: 'MH02 2008 0012345', image_url: '' },
+      ],
+    };
+    expect(validateDocuments(docs)).toEqual({ id_documents: { PASSPORT: 'required', VOTER_ID: 'invalid' } });
   });
 });
 

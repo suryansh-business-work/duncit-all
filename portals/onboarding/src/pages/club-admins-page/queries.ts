@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import type { IdDocumentValue } from '../../components/id-documents/idDocuments';
 
 /** A Club Admin row, and the object every dialog on this page is handed. */
 export interface ClubAdminRow {
@@ -26,6 +27,7 @@ export interface ClubAdminRow {
   aadhar_image_url?: string | null;
   pan_image_url?: string | null;
   passport_photo_url?: string | null;
+  id_documents?: IdDocumentValue[] | null;
   bank_account?: {
     payout_method?: string | null;
     account_holder_name: string;
@@ -69,6 +71,11 @@ const ROW_FIELDS = gql`
     aadhar_image_url
     pan_image_url
     passport_photo_url
+    id_documents {
+      kind
+      number
+      image_url
+    }
     bank_account {
       payout_method
       account_holder_name

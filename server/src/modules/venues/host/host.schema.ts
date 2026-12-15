@@ -37,6 +37,8 @@ export const hostTypeDefs = /* GraphQL */ `
     aadhar_required: Boolean!
     pan_required: Boolean!
     police_verification_required: Boolean!
+    "Other ID documents collected (Driving licence, Voter ID, Passport, Electricity bill)."
+    id_documents: [IdDocument!]!
     full_address: String!
     bank_account: BankAccountVerification!
     tags: [String!]!
@@ -112,6 +114,8 @@ export const hostTypeDefs = /* GraphQL */ `
     pan_image_url: String
     aadhar_required: Boolean
     pan_required: Boolean
+    "Omitted = unchanged. The full list: a kind left out is switched off."
+    id_documents: [IdDocumentInput!]
   }
 
   input HostStep3Input {

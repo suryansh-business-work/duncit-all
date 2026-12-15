@@ -13,6 +13,7 @@ import { getUrlConfigs } from '@config/url-configs';
 import { normalizeBankAccountInput, toBankAccountPub } from '@modules/finance/finance/bankAccount';
 import { alertBankAccountChanged, bankAccountChanged } from '@modules/finance/finance/bankAccount.notify';
 import { clubAdminDocumentsPatch, type ClubAdminDocumentsInput } from './clubAdminProfile.documents';
+import { toIdDocumentsPub } from '@modules/access/verification/idDocument';
 
 const notFound = () =>
   new GraphQLError('Club Admin not found', { extensions: { code: 'NOT_FOUND' } });
@@ -114,6 +115,7 @@ async function enrich(docs: IClubAdminProfile[]) {
     aadhar_image_url: doc.aadhar_image_url ?? '',
     pan_image_url: doc.pan_image_url ?? '',
     passport_photo_url: doc.passport_photo_url ?? '',
+    id_documents: toIdDocumentsPub(doc.id_documents),
     bank_account: toBankAccountPub(doc.bank_account),
     assigned_clubs: clubsByUser.get(String(doc.user_id)) ?? [],
     status: doc.status,

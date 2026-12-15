@@ -464,7 +464,7 @@ describe('hostService identity documents', () => {
     });
   });
 
-  it('never publishes the card images', () => {
+  it('never publishes the card images or the other ID documents', () => {
     const redacted = redactHostIdentity({
       dob: null,
       aadhar_number: '1',
@@ -472,9 +472,53 @@ describe('hostService identity documents', () => {
       police_verification_url: 'https://i/pv.jpg',
       aadhar_image_url: 'https://i/a.jpg',
       pan_image_url: 'https://i/pan.jpg',
+      id_documents: [{ kind: 'VOTER_ID', number: 'ABC1234567', image_url: 'https://i/v.jpg' }],
       bank_account: {},
-    } as never) as { aadhar_image_url: string; pan_image_url: string };
+    } as never) as { aadhar_image_url: string; pan_image_url: string; id_documents: unknown[] };
     expect(redacted.aadhar_image_url).toBe('');
     expect(redacted.pan_image_url).toBe('');
+    expect(redacted.id_documents).toEqual([]);
+  });
+
+  it('starts a host with no other ID document switched on', async () => {
+    const host = await hostService.adminCreate({ targetUserId: await make(), ...baseStep });
+    expect(host.id_documents).toEqual([]);
+  });
+
+  it('stores the switched-on ID documents cleaned, keeps them when omitted, and clears them with an empty list', async () => {
+    const created = await hostService.adminCreate({
+      targetUserId: await make(),
+      ...baseStep,
+      step2: {
+        ...baseStep.step2,
+        id_documents: [
+          { kind: 'VOTER_ID', number: 'abc 123 4567', image_url: 'https://i/v.jpg' },
+          { kind: 'PASSPORT', number: 'K1234567' },
+        ],
+      },
+    });
+    const both = [
+      { kind: 'VOTER_ID', number: 'ABC1234567', image_url: 'https://i/v.jpg' },
+      { kind: 'PASSPORT', number: 'K1234567', image_url: '' },
+    ];
+    expect(created.id_documents).toEqual(both);
+    expect((await hostService.adminUpdate(created.id, baseStep))?.id_documents).toEqual(both);
+
+    const { step2: _omitted, ...withoutStep2 } = baseStep;
+    expect((await hostService.adminUpdate(created.id, withoutStep2 as typeof baseStep))?.id_documents).toEqual(both);
+
+    const cleared = await hostService.adminUpdate(created.id, { ...baseStep, step2: { ...baseStep.step2, id_documents: [] } });
+    expect(cleared?.id_documents).toEqual([]);
+  });
+
+  it('refuses an ID document number of the wrong shape and saves nothing', async () => {
+    const created = await hostService.adminCreate({ targetUserId: await make(), ...baseStep });
+    await expect(
+      hostService.adminUpdate(created.id, {
+        ...baseStep,
+        step2: { ...baseStep.step2, id_documents: [{ kind: 'DRIVING_LICENCE', number: '12345' }] },
+      }),
+    ).rejects.toThrow('Driving licence number is not valid');
+    expect((await hostService.getById(created.id))?.id_documents).toEqual([]);
   });
 });

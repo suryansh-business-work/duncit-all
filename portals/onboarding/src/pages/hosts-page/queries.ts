@@ -1,5 +1,6 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 import type { HostCategoryValue } from '../../forms/host';
+import type { IdDocumentValue } from '../../components/id-documents/idDocuments';
 
 export const HOSTS = gql`
   query Hosts($status: HostStatus) {
@@ -123,6 +124,7 @@ export interface HostRow {
   aadhar_required?: boolean | null;
   pan_required?: boolean | null;
   police_verification_required?: boolean | null;
+  id_documents?: IdDocumentValue[] | null;
   status: string;
   is_active?: boolean | null;
   submitted_at?: string | null;
@@ -178,6 +180,11 @@ const HOST_ROW_FIELDS = gql`
     aadhar_required
     pan_required
     police_verification_required
+    id_documents {
+      kind
+      number
+      image_url
+    }
     full_address
     bank_account {
       payout_method

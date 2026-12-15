@@ -5,6 +5,13 @@ import { blankBankAccountValues, normalizeBankAccountValues } from '../validatio
 import type { BankAccountValues } from '../validation/bankAccount';
 import { castHostBankAccount, hostBankAccountSchema } from './host-bank-account';
 import { HOST_DOB_RANGE_ERROR, isValidHostDob } from '../../utils/hostDob';
+import {
+  ID_DOCUMENTS,
+  idDocumentProblem,
+  idDocumentsOf,
+  toIdDocumentsInput,
+} from '../../components/id-documents/idDocuments';
+import type { IdDocumentKind } from '@duncit/gql-types';
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -74,6 +81,16 @@ export const hostStep2Schema = z
       .default('')
       .transform((value) => value.toUpperCase()),
     pan_image_url: documentUrl('PAN card image'),
+    /** Driving Licence, Voter ID, Passport, Electricity Bill: each one listed is switched on. */
+    id_documents: z
+      .array(
+        z.object({
+          kind: z.custom<IdDocumentKind>((value) => ID_DOCUMENTS.some((doc) => doc.kind === value)),
+          number: z.string(),
+          image_url: z.string().trim().max(1000, 'Document image must be 1000 characters or fewer'),
+        }),
+      )
+      .default([]),
     passport_photo_url: requiredText('Passport photo', 1, 1000),
   })
   .superRefine((step, ctx) => {
@@ -90,6 +107,11 @@ export const hostStep2Schema = z
       pattern: PAN_PATTERN,
       missing: 'PAN is required',
       invalid: 'PAN must use format ABCDE1234F',
+    });
+    // The message is the problem code; the form shows its localized text.
+    step.id_documents.forEach((doc, index) => {
+      const problem = idDocumentProblem(doc);
+      if (problem) ctx.addIssue({ code: 'custom', path: ['id_documents', index, 'number'], message: problem });
     });
   });
 
@@ -165,6 +187,7 @@ export function hostEditInitialValues(host: any, account?: HostAccountFallback |
       pan_required: host?.pan_required ?? true,
       pan_number: host?.pan_number ?? '',
       pan_image_url: host?.pan_image_url ?? '',
+      id_documents: idDocumentsOf(host?.id_documents),
       passport_photo_url: host?.passport_photo_url ?? '',
     },
     step3: {
@@ -201,6 +224,7 @@ const castStep2 = (values: HostStepValues) => {
     ...step2,
     aadhar_number: documentNumber(step2.aadhar_number, AADHAR_PATTERN),
     pan_number: documentNumber(step2.pan_number, PAN_PATTERN),
+    id_documents: toIdDocumentsInput(step2.id_documents),
   };
 };
 const castStep3 = (values: HostStepValues) => {
@@ -233,6 +257,7 @@ export const hostCreateInitialValues: HostCreateValues = {
     pan_required: true,
     pan_number: '',
     pan_image_url: '',
+    id_documents: [],
     passport_photo_url: '',
   },
   step3: { police_verification_required: true, police_verification_url: '', full_address: '', bank_account: blankBankAccountValues(), tags: [] },

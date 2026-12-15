@@ -1,10 +1,11 @@
 import { GraphQLError } from 'graphql';
 import { AADHAAR_PATTERN, PAN_PATTERN } from '@utils/field-formats';
+import { validatedIdDocuments, type IdDocumentInput, type IIdDocument } from '@modules/access/verification/idDocument';
 import { validatedBankAccountInput, type BankAccountInput, type IBankAccountVerification } from '@modules/finance/finance/bankAccount';
 
 /**
  * A Club Admin's identity documents and payout account — the same set a Host
- * carries (Aadhaar, PAN, passport photo, bank account), none of it required:
+ * carries (Aadhaar, PAN, other ID documents, passport photo, bank account), none of it required:
  * a Club Admin is appointed before any of it is collected.
  */
 export interface ClubAdminDocumentsInput {
@@ -13,13 +14,14 @@ export interface ClubAdminDocumentsInput {
   aadhar_image_url?: string | null;
   pan_image_url?: string | null;
   passport_photo_url?: string | null;
+  id_documents?: IdDocumentInput[] | null;
   bank_account?: BankAccountInput;
 }
 
 /** What a document write sets on the record. */
 export type ClubAdminDocumentsPatch = Partial<
   Record<'aadhar_number' | 'pan_number' | 'aadhar_image_url' | 'pan_image_url' | 'passport_photo_url', string>
-> & { bank_account?: IBankAccountVerification };
+> & { bank_account?: IBankAccountVerification; id_documents?: IIdDocument[] };
 
 const URL_MAX = 1000;
 
@@ -54,6 +56,7 @@ export function clubAdminDocumentsPatch(input: ClubAdminDocumentsInput, stored?:
     aadhar_image_url: checkedUrl(input.aadhar_image_url, 'aadhar_image_url'),
     pan_image_url: checkedUrl(input.pan_image_url, 'pan_image_url'),
     passport_photo_url: checkedUrl(input.passport_photo_url, 'passport_photo_url'),
+    id_documents: input.id_documents ? validatedIdDocuments(input.id_documents) : undefined,
     bank_account: input.bank_account === undefined ? undefined : validatedBankAccountInput(input.bank_account, stored),
   };
   // Only what was sent: Mongoose would write an undefined over the stored value.
@@ -67,6 +70,7 @@ interface ClubAdminIdentityFields {
   aadhar_image_url: string;
   pan_image_url: string;
   passport_photo_url: string;
+  id_documents: readonly object[];
   bank_account: object;
 }
 
@@ -83,5 +87,6 @@ export const redactClubAdminIdentity = <R extends ClubAdminIdentityFields>(row: 
   aadhar_image_url: '',
   pan_image_url: '',
   passport_photo_url: '',
+  id_documents: [],
   bank_account: { payout_method: null, account_holder_name: '', account_number: '', ifsc_code: '', upi_id: '' },
 });

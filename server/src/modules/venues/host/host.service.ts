@@ -14,6 +14,7 @@ import { inclusionOut } from '@modules/finance/finance/pricingInclusion';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { isDuplicateKeyError } from '@utils/mongo-error';
 import { redactHostIdentity } from './host.redact';
+import { toIdDocumentsPub, validatedIdDocuments, type IdDocumentInput } from '@modules/access/verification/idDocument';
 import { logs } from '@observability/log';
 import { notifyEvent } from '@services/notify/notify.service';
 import { alertBankAccountChanged, bankAccountChanged } from '@modules/finance/finance/bankAccount.notify';
@@ -177,6 +178,13 @@ const redactForPublic = (h: ReturnType<typeof toPub>) => ({
   venue_commission_inclusive: null,
 });
 
+/** An admin's step 2 onto the host; the ID documents are validated, never copied raw. */
+const assignStep2 = (h: IHost, step2: ({ id_documents?: IdDocumentInput[] | null } & Record<string, unknown>) | undefined) => {
+  const { id_documents, ...rest } = step2 ?? {};
+  Object.assign(h, rest);
+  if (id_documents) h.id_documents = validatedIdDocuments(id_documents);
+};
+
 const toPub = (h: IHost) => ({
   id: String(h._id),
   host_no: h.host_no ?? null,
@@ -196,6 +204,7 @@ const toPub = (h: IHost) => ({
   aadhar_required: h.aadhar_required ?? true,
   pan_required: h.pan_required ?? true,
   police_verification_required: h.police_verification_required ?? true,
+  id_documents: toIdDocumentsPub(h.id_documents),
   full_address: h.full_address ?? '',
   bank_account: toBankAccountPub(h.bank_account),
   tags: h.tags ?? [],
@@ -530,7 +539,7 @@ export const hostService = {
     const { dob, ...step1 } = opts.step1 ?? {};
     Object.assign(h, step1);
     h.dob = parseHostDob(dob);
-    Object.assign(h, opts.step2);
+    assignStep2(h, opts.step2);
     Object.assign(h, opts.step3);
     // A new host has no stored bank to compare with (the assign above already copied the input).
     if (opts.step3.bank_account !== undefined) h.bank_account = validatedBankAccountInput(opts.step3.bank_account) as any;
@@ -569,7 +578,7 @@ export const hostService = {
     h.email = opts.step1.email;
     h.phone = opts.step1.phone;
     h.dob = parseHostDob(opts.step1.dob);
-    Object.assign(h, opts.step2);
+    assignStep2(h, opts.step2);
     h.police_verification_url = opts.step3.police_verification_url;
     if (opts.step3.police_verification_required !== undefined) h.police_verification_required = opts.step3.police_verification_required;
     h.full_address = opts.step3.full_address;

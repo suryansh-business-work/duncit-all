@@ -4,6 +4,7 @@ import { InfoRow } from '@duncit/ui';
 import { RecordBankCheck } from '@duncit/verification/mui';
 import type { HostRow } from '../queries';
 import HostReviewDocument from './HostReviewDocument';
+import IdDocumentsReview from '../../../components/id-documents/IdDocumentsReview';
 import { useTranslation } from '@duncit/app-settings';
 
 interface Props {
@@ -96,6 +97,7 @@ export default function HostReviewDetails({ host, formatDateTime }: Readonly<Pro
           required={host.police_verification_required}
           url={host.police_verification_url}
         />
+        <IdDocumentsReview docs={host.id_documents} inline />
         <InfoRow
           variant="inline"
           labelWidth={120}

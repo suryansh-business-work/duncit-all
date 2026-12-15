@@ -53,6 +53,25 @@ describe('clubAdminDocumentsPatch', () => {
   });
 });
 
+describe('clubAdminDocumentsPatch ID documents', () => {
+  it('stores the switched-on documents cleaned, and an empty list switches them all off', () => {
+    expect(clubAdminDocumentsPatch({ id_documents: [{ kind: 'PASSPORT', number: 'k1234567', image_url: 'https://i/p.jpg' }] })).toEqual({
+      id_documents: [{ kind: 'PASSPORT', number: 'K1234567', image_url: 'https://i/p.jpg' }],
+    });
+    expect(clubAdminDocumentsPatch({ id_documents: [] })).toEqual({ id_documents: [] });
+  });
+
+  it('leaves the stored documents alone when the list is left out or null', () => {
+    expect(clubAdminDocumentsPatch({ id_documents: null })).toEqual({});
+  });
+
+  it('refuses a number of the wrong shape', () => {
+    expect(refusal(() => clubAdminDocumentsPatch({ id_documents: [{ kind: 'VOTER_ID', number: '123' }] })).message).toBe(
+      'Voter ID number is not valid',
+    );
+  });
+});
+
 describe('redactClubAdminIdentity', () => {
   it('blanks the documents and the account, and keeps everything else', () => {
     const row = {
@@ -63,6 +82,7 @@ describe('redactClubAdminIdentity', () => {
       aadhar_image_url: 'u',
       pan_image_url: 'u',
       passport_photo_url: 'u',
+      id_documents: [{ kind: 'VOTER_ID', number: 'ABC1234567', image_url: 'u' }],
       bank_account: bank,
     };
     expect(redactClubAdminIdentity(row)).toEqual({
@@ -73,6 +93,7 @@ describe('redactClubAdminIdentity', () => {
       aadhar_image_url: '',
       pan_image_url: '',
       passport_photo_url: '',
+      id_documents: [],
       bank_account: { payout_method: null, account_holder_name: '', account_number: '', ifsc_code: '', upi_id: '' },
     });
   });

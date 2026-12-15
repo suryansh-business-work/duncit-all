@@ -3,6 +3,7 @@ import { RecordBankCheck } from '@duncit/verification/mui';
 import { useTranslation } from '@duncit/app-settings';
 import MediaPickerField from '../../components/MediaPickerField';
 import BankAccountVerificationSection from '../../components/BankAccountVerificationSection';
+import IdDocumentsFields, { AadhaarAlternativeWarning } from '../../components/id-documents/IdDocumentsFields';
 import type { ClubAdminDocuments, DocumentErrors } from './clubAdminDocuments';
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 
 const IMAGE = { folder: '/club-admins/docs', accept: 'image/*', deviceOnly: true } as const;
 
-/** Aadhaar, PAN, passport photo and the payout account — the same fields a host's form collects. */
+/** Aadhaar, PAN, the other ID documents, passport photo and the payout account — the same fields a host's form collects. */
 export default function ClubAdminDocumentsFields({ value, onChange, errors, clubAdminId }: Readonly<Props>) {
   const { t } = useTranslation();
   const set = (patch: Partial<ClubAdminDocuments>) => onChange({ ...value, ...patch });
@@ -27,6 +28,7 @@ export default function ClubAdminDocumentsFields({ value, onChange, errors, club
           {t('onboarding.clubAdmins.documentsAndPayout')}
         </Typography>
       </Divider>
+      <AadhaarAlternativeWarning />
       <TextField
         size="small"
         label={t('onboarding.hostForm.aadharNumber')}
@@ -47,6 +49,12 @@ export default function ClubAdminDocumentsFields({ value, onChange, errors, club
         fullWidth
       />
       <MediaPickerField label={t('onboarding.hostForm.panImage')} value={value.pan_image_url} onChange={(next) => set({ pan_image_url: next })} {...IMAGE} />
+      <IdDocumentsFields
+        value={value.id_documents}
+        onChange={(next) => set({ id_documents: next })}
+        problemFor={(kind) => errors.id_documents?.[kind] ?? null}
+        folder={IMAGE.folder}
+      />
       <MediaPickerField label={t('onboarding.common.passportPhoto')} value={value.passport_photo_url} onChange={(next) => set({ passport_photo_url: next })} {...IMAGE} />
       <BankAccountVerificationSection
         value={value.bank_account}

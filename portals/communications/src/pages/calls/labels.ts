@@ -30,6 +30,7 @@ export const KIND_KEYS: Readonly<Record<string, string>> = {
   COST: 'tech.calls.kindCost',
   CONTROL: 'tech.calls.kindControl',
   ERROR: 'tech.calls.kindError',
+  WORKFLOW: 'tech.calls.kindWorkflow',
 };
 
 const LEVEL_KEYS: Readonly<Record<string, string>> = {
@@ -107,6 +108,40 @@ export function latencySummary(t: Translate, event: Pick<CrmCallEvent, 'stt_ms' 
     .filter(([, value]) => value != null)
     .map(([key, value]) => `${t(key)} ${msText(t, value)}`)
     .join(' · ');
+}
+
+/** An event's data as an object, or null when it is empty, not JSON or not an object. */
+function jsonObject(raw: string): Record<string, unknown> | null {
+  try {
+    const value: unknown = JSON.parse(raw);
+    return value !== null && typeof value === 'object' ? (value as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+const textOf = (value: unknown): string => (typeof value === 'string' || typeof value === 'number' ? String(value) : '');
+
+/**
+ * A Dynamic Content step on an AI call (a WORKFLOW event), in words: which
+ * workflow and step, the action it ran and whether it worked, and why the AI
+ * moved. '' for any other event, or when its data is not JSON.
+ */
+export function workflowSummary(t: Translate, event: Pick<CrmCallEvent, 'kind' | 'data'>): string {
+  const data = event.kind === 'WORKFLOW' ? jsonObject(event.data) : null;
+  if (!data) return '';
+  const workflow = textOf(data.workflow_id);
+  const node = textOf(data.node_id);
+  const action = textOf(data.action);
+  const reason = textOf(data.reason);
+  const parts = [
+    workflow && t('tech.calls.workflowId', { vars: { id: workflow } }),
+    node && t('tech.calls.workflowNode', { vars: { id: node } }),
+    action && t('tech.calls.workflowAction', { vars: { action } }),
+    typeof data.ok === 'boolean' ? t(data.ok ? 'tech.calls.workflowDone' : 'tech.calls.workflowFailed') : '',
+    reason && t('tech.calls.workflowReason', { vars: { reason } }),
+  ];
+  return parts.filter(Boolean).join(' · ');
 }
 
 const options = (t: Translate, keys: Readonly<Record<string, string>>): DuncitColumnOption[] =>

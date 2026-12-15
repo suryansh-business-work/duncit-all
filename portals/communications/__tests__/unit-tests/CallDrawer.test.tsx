@@ -170,6 +170,16 @@ describe('Call drawer', () => {
     expect(within(timeline).getByText('{"status":"ringing"}')).toBeInTheDocument();
   });
 
+  it('says in words which workflow step a WORKFLOW event is about', () => {
+    m.events = [
+      callEvent({ id: 'ev-3', kind: 'WORKFLOW', level: 'INFO', message: 'Ran set_lead_stage', stt_ms: null, llm_first_token_ms: null, tts_first_audio_ms: null, total_ms: null, data: '{"workflow_id":"w1","node_id":"act_1","action":"set_lead_stage","ok":true}' }),
+    ];
+    open();
+    const timeline = section('Event timeline');
+    expect(within(timeline).getByText('Workflow')).toBeInTheDocument();
+    expect(within(timeline).getByText('Workflow w1 · Step act_1 · Action set_lead_stage · Done')).toBeInTheDocument();
+  });
+
   it('shows progress while the timeline loads', () => {
     m.events = undefined;
     open();

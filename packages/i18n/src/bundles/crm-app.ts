@@ -755,6 +755,18 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       noLimit: 'No day limit',
       saveHint: 'Done puts the stage back in the list. Nothing is saved until you save the stages.',
     },
+    // Dynamic Content on the phone: steps as cards instead of the portal's canvas; the rest is crm.callWorkflow.*.
+    callWorkflow: {
+      empty: 'No Dynamic Content yet. Tap "Add Dynamic Content" to make your first call workflow.',
+      stepsHint:
+        'Each card is a step. From a card, add the next step or an arrow to a step you have; nothing is saved until you save the workflow.',
+      addNext: 'Add next step',
+      removeStep: 'Delete step {name}',
+      leadsTo: 'Goes to {name}',
+      removeArrow: 'Delete arrow to {name}',
+      targetRequired: 'Pick the step this arrow leads to',
+      pickAnother: 'Pick another lead',
+    },
     // WhatsApp: the phone's own words; the rest of these screens is the portal's copy (crmWa, crmWaGen, crmWaLeads).
     wa: {
       select: 'Select {name}',

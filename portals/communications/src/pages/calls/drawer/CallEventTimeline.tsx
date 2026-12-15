@@ -4,7 +4,7 @@ import { Alert, Box, Chip, LinearProgress, Stack, Typography } from '@mui/materi
 import { useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
 import { formatDateTime } from '../../../lib/format';
-import { kindLabel, latencySummary, levelLabel, levelTone } from '../labels';
+import { kindLabel, latencySummary, levelLabel, levelTone, workflowSummary } from '../labels';
 import { CRM_CALL_EVENTS, type CrmCallEvent } from '../queries';
 import DrawerSection from './DrawerSection';
 
@@ -12,6 +12,7 @@ function EventItem({ event }: Readonly<{ event: CrmCallEvent }>) {
   const { t } = useTranslation();
   const tone = levelTone(event.level);
   const latency = latencySummary(t, event);
+  const workflow = workflowSummary(t, event);
   return (
     <Box
       component="li"
@@ -27,6 +28,11 @@ function EventItem({ event }: Readonly<{ event: CrmCallEvent }>) {
       <Typography variant="body2" sx={{ mt: 0.5 }}>
         {event.message}
       </Typography>
+      {workflow ? (
+        <Typography variant="caption" component="p" sx={{ color: 'text.secondary' }}>
+          {workflow}
+        </Typography>
+      ) : null}
       {latency ? (
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {latency}

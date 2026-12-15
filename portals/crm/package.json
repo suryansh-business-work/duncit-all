@@ -61,6 +61,7 @@
     "@mui/x-date-pickers": "^9.18.0",
     "@react-oauth/google": "^0.13.5",
     "@wavesurfer/react": "^1.0.14",
+    "@xyflow/react": "^13.0.3",
     "ag-grid-community": "~36.2.0",
     "ag-grid-react": "~36.2.0",
     "chart.js": "^4.6.2",

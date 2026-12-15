@@ -78,6 +78,8 @@ export const TRACKED_USER_FIELDS: readonly TrackedUserField[] = [
   { path: 'finance.host_commission_zero', label: 'Host Commission Set To 0%' },
   { path: 'finance.venue_gst_inclusive', label: 'Offer Price Includes Venue GST' },
   { path: 'finance.venue_commission_inclusive', label: 'Offer Price Includes Duncit Commission' },
+  { path: 'finance.payout_mode', label: 'Payout Cycle' },
+  { path: 'finance.payout_mode_reason', label: 'Payout Cycle Change Reason' },
 ];
 
 /**

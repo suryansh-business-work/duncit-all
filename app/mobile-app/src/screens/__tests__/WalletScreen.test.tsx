@@ -33,12 +33,30 @@ jest.mock('@/components/wallet/WithdrawDialog', () => {
   };
 });
 
+interface MockCycleProps {
+  choice: string | null;
+  fallback: string;
+  onSaved: () => void;
+}
+// The card itself is tested in PayoutCycleCard.test.tsx; here only what the screen hands it.
+jest.mock('@/components/wallet/PayoutCycleCard', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { Text: T } = require('react-native');
+  return {
+    PayoutCycleCard: ({ choice, fallback, onSaved }: Readonly<MockCycleProps>) => (
+      <T testID="mock-cycle" onPress={onSaved}>{`${choice ?? 'DEFAULT'}/${fallback}`}</T>
+    ),
+  };
+});
+
 const mockedUse = useWallet as jest.Mock;
 
 const wallet = {
   balance: 1500,
   currency_symbol: '₹',
   payout_mode: 'IMMEDIATE',
+  payout_mode_choice: 'IMMEDIATE',
+  default_payout_mode: 'WEEKLY',
   next_payout_at: '2026-06-20T00:00:00Z',
   // Eligibility is the server's call (role-wise Minimum Withdrawal Amount).
   can_withdraw: true,
@@ -129,6 +147,21 @@ describe('WalletScreen', () => {
     expect(hookApi.refetch).toHaveBeenCalled();
   });
 
+  it("hands the cycle card the person's choice and Duncit's default, and reloads the wallet once it is saved", () => {
+    const hookApi = api();
+    mockedUse.mockReturnValue(hookApi);
+    renderWithProviders(<WalletScreen />);
+    expect(screen.getByTestId('mock-cycle')).toHaveTextContent('IMMEDIATE/WEEKLY');
+    fireEvent.press(screen.getByTestId('mock-cycle'));
+    expect(hookApi.refetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows no cycle card before the wallet arrives', () => {
+    mockedUse.mockReturnValue(api({ wallet: null, isLoading: true }));
+    renderWithProviders(<WalletScreen />);
+    expect(screen.queryByTestId('mock-cycle')).toBeNull();
+  });
+
   it('shows a paid withdrawal’s payment id and bank reference on its row, and none on the others', () => {
     const paid = {
       id: 'w9',
@@ -186,8 +219,10 @@ describe('WalletScreen', () => {
     fireEvent.press(screen.getByTestId('wallet-withdraw'));
     await act(async () => {
       fireEvent(screen.getByTestId('mock-withdraw-done'), 'touchEnd');
+      fireEvent.press(screen.getByTestId('mock-cycle'));
       await Promise.resolve();
     });
+    expect(hookApi.refetch).toHaveBeenCalledTimes(2);
     expect(screen.getByTestId('wallet-screen')).toBeOnTheScreen();
   });
 });

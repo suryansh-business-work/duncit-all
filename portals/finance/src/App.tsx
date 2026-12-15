@@ -30,6 +30,7 @@ import {
   WithdrawalSettingsPage,
   WithdrawalLogsPage,
   BankChecksPage,
+  UserPayoutCyclesPage,
   BankCheckDetailPage,
   SendMoneyPage,
   SendMoneyLogsPage,
@@ -100,6 +101,7 @@ export default function App() {
       <Route path="/withdrawals/settings" element={authed(<WithdrawalSettingsPage />)} />
       <Route path="/withdrawals/logs" element={authed(<WithdrawalLogsPage />)} />
       <Route path="/bank-verification" element={authed(<BankChecksPage />)} />
+      <Route path="/user-payout-cycles" element={authed(<UserPayoutCyclesPage />)} />
       <Route path="/bank-verification/:id" element={authed(<BankCheckDetailPage />)} />
       <Route path="/send-money" element={authed(<SendMoneyPage />)} />
       <Route path="/send-money/logs" element={authed(<SendMoneyLogsPage />)} />

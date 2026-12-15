@@ -40,6 +40,8 @@ jest.mock('@modules/access/user/user.model', () => ({
 jest.mock('@utils/table-query', () => ({ runTableQuery: jest.fn() }));
 jest.mock('@utils/mongoTransaction', () => ({ withTransaction: (fn: (s: undefined) => unknown) => fn(undefined) }));
 jest.mock('@modules/finance/payout/withdrawal.state', () => ({ withdrawalStatePub: () => ({}) }));
+const withdrawalAccount = jest.fn();
+jest.mock('../../withdrawal.account', () => ({ withdrawalAccount: (...a: unknown[]) => withdrawalAccount(...a) }));
 
 import { walletService } from '../../wallet.service';
 
@@ -50,6 +52,10 @@ beforeEach(() => {
   walletFindOneAndUpdate.mockResolvedValue({ balance: 1000 });
   withdrawalCreate.mockImplementation(async ([row]: [Record<string, unknown>]) => [{ _id: 'w1', status: 'PENDING', ...row }]);
   txnCreate.mockResolvedValue([]);
+  withdrawalAccount.mockResolvedValue({
+    account: { payout_method: 'UPI', account_holder_name: 'Asha K', account_number: '', ifsc_code: '', upi_id: 'asha@upi' },
+    method: 'UPI',
+  });
 });
 
 describe('walletService.requestWithdrawal Slack alert', () => {
@@ -74,6 +80,11 @@ describe('walletService.requestWithdrawal Slack alert', () => {
   it('announces nothing when the request is refused before saving', async () => {
     await expect(walletService.requestWithdrawal(USER, { amount: 0, upi_id: 'x' })).rejects.toThrow('greater than 0');
     await expect(walletService.requestWithdrawal(USER, { amount: 50, upi_id: 'x' })).rejects.toThrow('minimum withdrawal');
+    // An unverified account is refused before the wallet is even read.
+    const walletReads = walletFindOneAndUpdate.mock.calls.length;
+    withdrawalAccount.mockRejectedValueOnce(new Error('Verify this account with the ₹1 bank check before withdrawing to it.'));
+    await expect(walletService.requestWithdrawal(USER, { amount: 250, upi_id: 'x' })).rejects.toThrow('₹1 bank check');
+    expect(walletFindOneAndUpdate).toHaveBeenCalledTimes(walletReads);
     expect(announceWithdrawalRequested).not.toHaveBeenCalled();
   });
 

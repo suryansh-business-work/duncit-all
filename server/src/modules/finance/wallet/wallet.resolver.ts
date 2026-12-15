@@ -7,7 +7,11 @@ import {
 import type { IMinWithdrawal } from '@modules/finance/finance/finance.model';
 import type { GraphQLContext } from '@context';
 import { FINANCE_READER, requireAuth, requireRole } from '@middleware/rbac';
-import { assertPlatformFinanceWrite, assertPodFinanceScope } from '../financeScope';
+import { assertPlatformFinanceWrite, assertPodFinanceScope, assertUserFinanceScope } from '../financeScope';
+import type { TableQueryInput } from '@utils/table-query';
+import { parseCycleReason, writePayoutCycle } from './payoutCycle.service';
+import { userPayoutCyclesTable } from './userPayoutCycles.service';
+import { myPayoutAccounts } from './withdrawal.account';
 import { financeTargets } from '../financeScope.targets';
 import { actorFor } from '@modules/finance/payout/payout.audit';
 import { reviewWithdrawalLegacy } from '@modules/finance/payout/withdrawal.legacy';
@@ -74,6 +78,15 @@ export const walletResolvers = {
       requireRole(ctx, FINANCE_READ);
       return walletService.getWithdrawalMinimums();
     },
+    // Owner-scoped: the caller's own accounts only, numbers masked.
+    myPayoutAccounts: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      const user = requireAuth(ctx);
+      return myPayoutAccounts(user.id);
+    },
+    userPayoutCyclesTable: async (_p: unknown, args: { query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+      requireRole(ctx, FINANCE_READ);
+      return userPayoutCyclesTable(args.query);
+    },
   },
   Mutation: {
     requestWithdrawal: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
@@ -100,6 +113,22 @@ export const walletResolvers = {
       requireRole(ctx, FINANCE_RW);
       assertPlatformFinanceWrite(ctx, FINANCE_RW);
       return walletService.updateWithdrawalMinimums(args.input);
+    },
+    setMyPayoutCycle: async (_p: unknown, args: { mode?: string | null }, ctx: GraphQLContext) => {
+      const user = requireAuth(ctx);
+      return walletService.setMyPayoutCycle(user.id, args.mode);
+    },
+    setUserPayoutCycle: async (
+      _p: unknown,
+      args: { user_id: string; mode?: string | null; reason: string },
+      ctx: GraphQLContext
+    ) => {
+      requireRole(ctx, FINANCE_RW);
+      // A city admin changes the cycle of people in their own city only.
+      await assertUserFinanceScope(ctx, FINANCE_RW, args.user_id);
+      const reason = parseCycleReason(args.reason);
+      const choice = await writePayoutCycle(args.user_id, args.mode, reason);
+      return { user_id: args.user_id, payout_mode_choice: choice };
     },
   },
 };

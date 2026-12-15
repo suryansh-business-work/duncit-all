@@ -31653,6 +31653,8 @@ export type Mutation = {
    * for a code — that is a lockout, not a preference.
    */
   setMyOtpChannel: CommPreference;
+  /** Pick your own payout cycle; null goes back to Duncit's default. */
+  setMyPayoutCycle: Wallet;
   /** Partner: temporarily deactivate/reactivate an OWN approved listing (reversible; hidden from the shop while paused, placed orders unaffected). */
   setMyProductListingActive: InventoryProduct;
   /** Persist the user's selected header location (pass null to clear) and, optionally, the area inside it (omitted = the whole city). */
@@ -31744,6 +31746,8 @@ export type Mutation = {
   setStudioOptionFlag: FeatureFlag;
   /** Publish or unpublish a tutorial without touching anything else. */
   setTutorialStatus: Tutorial;
+  /** Finance changes someone's payout cycle (null = Duncit's default). The reason is saved in their change log. */
+  setUserPayoutCycle: UserPayoutCycleChange;
   setVenueActive: Venue;
   /** Onboarding review: how long before a pod starts a finance-negative pod at this venue is auto-cancelled, and what its attendees are refunded. */
   setVenueCancellationTrigger: Venue;
@@ -39816,6 +39820,11 @@ export type MutationSetMyOtpChannelArgs = {
 };
 
 
+export type MutationSetMyPayoutCycleArgs = {
+  mode?: InputMaybe<PayoutMode>;
+};
+
+
 export type MutationSetMyProductListingActiveArgs = {
   active: Scalars['Boolean']['input'];
   product_doc_id: Scalars['ID']['input'];
@@ -40084,6 +40093,13 @@ export type MutationSetStudioOptionFlagArgs = {
 export type MutationSetTutorialStatusArgs = {
   status: TutorialStatus;
   tutorial_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetUserPayoutCycleArgs = {
+  mode?: InputMaybe<PayoutMode>;
+  reason: Scalars['String']['input'];
+  user_id: Scalars['ID']['input'];
 };
 
 
@@ -43427,6 +43443,19 @@ export type MyLeavePreview = {
   available?: Maybe<Scalars['Float']['output']>;
   available_after?: Maybe<Scalars['Float']['output']>;
   days: Scalars['Float']['output'];
+};
+
+/** An account Duncit has verified for the signed-in person, its destination masked. */
+export type MyPayoutAccount = {
+  __typename?: 'MyPayoutAccount';
+  account_holder_name: Scalars['String']['output'];
+  destination_masked: Scalars['String']['output'];
+  /** Pass as RequestWithdrawalInput.account_id. */
+  id: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  payout_method: WithdrawalMethod;
+  /** USER = the person's own ₹1 bank check; HOST, VENUE, ECOMM_BRAND, CLUB_ADMIN = an approved record. */
+  source: Scalars['String']['output'];
 };
 
 /** One released salary as its employee reads it. */
@@ -52510,6 +52539,7 @@ export type Query = {
   backoutRefundRequestsTable: BackoutRefundRequestTablePage;
   badge?: Maybe<Badge>;
   badges: Array<Badge>;
+  /** One ₹1 bank check with its Razorpay references and who started it (Finance). */
   bankCheck?: Maybe<BankCheckDetail>;
   /** Every ₹1 bank check (Finance). */
   bankChecksTable: BankCheckTablePage;
@@ -54034,6 +54064,8 @@ export type Query = {
   /** One of the caller's own payments. Null when it does not exist or is not theirs — the checkout confirmation poll reads this instead of the whole history. */
   myPayment?: Maybe<Payment>;
   myPayments: Array<Payment>;
+  /** The signed-in person's verified payout accounts, for the withdraw picker. */
+  myPayoutAccounts: Array<MyPayoutAccount>;
   myPayslip: MyPayslip;
   myPayslipPdfBase64: Scalars['String']['output'];
   /** Employee console: your payslips, newest month first (the last three years). */
@@ -55470,6 +55502,8 @@ export type Query = {
    * unless the viewer is the owner or a follower.
    */
   userJoinedPods: Array<Pod>;
+  /** Finance › User Payout Cycles: everyone who can be paid out, with their cycle and bank check. */
+  userPayoutCyclesTable: UserPayoutCyclePage;
   /** Admin › User details › Shop Orders: one member's pod-shop orders. */
   userProductOrdersTable: ProductOrderTablePage;
   /** Every refund already paid back to a buyer, from all four refund flows. */
@@ -62490,6 +62524,11 @@ export type QueryUserJoinedPodsArgs = {
 };
 
 
+export type QueryUserPayoutCyclesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryUserProductOrdersTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   user_id: Scalars['ID']['input'];
@@ -65532,10 +65571,14 @@ export type RequestPodShopReturnInput = {
 };
 
 export type RequestWithdrawalInput = {
+  /** Older apps: accepted only when these details are one of the person's verified accounts. */
   account_holder_name?: InputMaybe<Scalars['String']['input']>;
+  /** One of myPayoutAccounts. When given, the account fields below are ignored. */
+  account_id?: InputMaybe<Scalars['String']['input']>;
   account_number?: InputMaybe<Scalars['String']['input']>;
   amount: Scalars['Float']['input'];
   ifsc_code?: InputMaybe<Scalars['String']['input']>;
+  /** UPI for a UPI account; IMPS or NEFT for a bank account. */
   payout_method: WithdrawalMethod;
   upi_id?: InputMaybe<Scalars['String']['input']>;
 };
@@ -79962,6 +80005,45 @@ export type UserNotification = {
   read_at?: Maybe<Scalars['String']['output']>;
 };
 
+export type UserPayoutCycleChange = {
+  __typename?: 'UserPayoutCycleChange';
+  payout_mode_choice?: Maybe<PayoutMode>;
+  user_id: Scalars['ID']['output'];
+};
+
+export type UserPayoutCyclePage = {
+  __typename?: 'UserPayoutCyclePage';
+  currency_symbol: Scalars['String']['output'];
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<UserPayoutCycleRow>;
+  /** Tech portal values bank checks and payouts still need: RAZORPAY_KEYS, RAZORPAYX_ACCOUNT_NUMBER. Empty when ready. */
+  setup_missing: Array<Scalars['String']['output']>;
+  total: Scalars['Int']['output'];
+};
+
+/** One person in Finance › User Payout Cycles. */
+export type UserPayoutCycleRow = {
+  __typename?: 'UserPayoutCycleRow';
+  balance: Scalars['Float']['output'];
+  bank_destination: Scalars['String']['output'];
+  /** Their own ₹1 bank check: NOT_STARTED, PENDING, APPROVED or REJECTED. */
+  bank_verification: Scalars['String']['output'];
+  default_payout_mode: PayoutMode;
+  email: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  next_payout_at: Scalars['String']['output'];
+  /** The cycle their withdrawal requests follow. */
+  payout_mode: PayoutMode;
+  /** Their own choice. Null = Duncit's default. */
+  payout_mode_choice?: Maybe<PayoutMode>;
+  /** Finance's reason for its last change to their cycle; empty when they chose it. */
+  payout_mode_reason: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  withdrawer_role: WithdrawerRole;
+};
+
 /** Where an account uses Duncit from: the Android or iOS app, or a browser. */
 export type UserPlatform =
   | 'ANDROID'
@@ -84204,10 +84286,15 @@ export type Wallet = {
   /** balance >= min_withdrawal_amount, decided server-side — clients must not re-derive it. */
   can_withdraw: Scalars['Boolean']['output'];
   currency_symbol: Scalars['String']['output'];
+  /** Duncit's payout cycle for this person's role (Finance › Payout Cycles). */
+  default_payout_mode: PayoutMode;
   /** Role-wise minimum withdrawal amount that applies to this wallet. */
   min_withdrawal_amount: Scalars['Float']['output'];
   next_payout_at: Scalars['String']['output'];
+  /** The cycle this person's withdrawal requests follow: their own choice, else Duncit's default for their role. */
   payout_mode: PayoutMode;
+  /** The person's own payout cycle. Null = they follow Duncit's default. */
+  payout_mode_choice?: Maybe<PayoutMode>;
   /** Which of the four capacities this wallet withdraws in (precedence: VENUE_OWNER, CLUB_ADMIN, ECOMM_MANAGER, HOST). */
   withdrawer_role: WithdrawerRole;
 };

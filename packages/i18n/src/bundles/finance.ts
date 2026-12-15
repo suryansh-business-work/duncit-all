@@ -462,6 +462,27 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       withdrawerName: 'Withdrawer Name',
     },
     // Money out: withdrawal decisions, Withdrawal Logs and Send Money.
+    // Finance › User Payout Cycles: everyone who can withdraw and when their requests fall due.
+    userPayoutCycles: {
+      title: 'User Payout Cycles',
+      subtitle: "When each person's withdrawal requests fall due, and whether their account passed the ₹1 check. Open a row to change a cycle.",
+      search: 'Search by name, email or phone',
+      empty: 'Nobody can withdraw yet.',
+      colName: 'Name',
+      colContact: 'Contact',
+      colRole: 'Role',
+      colCycle: 'Payout cycle',
+      colNext: 'Next due',
+      colBalance: 'Balance',
+      colBank: '₹1 check',
+      colAccount: 'Account',
+      colReason: 'Finance note',
+      setupMissing: 'Bank checks and payouts are not set up yet. Add these in Tech › Environment › Razorpay: {missing}.',
+      changeTitle: 'Change payout cycle',
+      changeFor: "Sets when {name}'s withdrawal requests fall due. Finance still approves each one.",
+      reason: 'Why is it changing?',
+      save: 'Save cycle',
+    },
     bankChecks: {
       title: 'Bank Verification',
       subtitle: 'Every ₹1 check sent to a bank account or UPI ID. Open a row for its details.',

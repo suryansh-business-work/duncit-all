@@ -47,6 +47,7 @@ export const appConfig = {
         { label: 'Pod Finance', labelKey: 'shell.nav.podFinance', to: '/pod-finance', icon: 'analytics' },
         { label: 'Payment Release', labelKey: 'shell.nav.paymentRelease', to: '/payment-release', icon: 'payments' },
         { label: 'Payout Cycles', labelKey: 'shell.nav.payoutCycles', to: '/payouts', icon: 'calendar' },
+        { label: 'User Payout Cycles', labelKey: 'shell.nav.userPayoutCycles', to: '/user-payout-cycles', icon: 'calendar' },
       ],
     },
     {

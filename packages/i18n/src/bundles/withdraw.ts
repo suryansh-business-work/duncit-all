@@ -21,6 +21,30 @@ export const WITHDRAW_BUNDLE: NestedCatalogue = {
     enterYourUpiId: 'Enter your UPI ID',
     enterAccountNumber: 'Enter account number',
     enterIfscCode: 'Enter IFSC code',
+    chooseAccount: 'Choose the account to be paid',
+    // Where the money goes: only an account Duncit verified (the ₹1 bank check
+    // or an approved partner record). Same words on every wallet.
+    account: {
+      label: 'Pay to',
+      change: 'Change account',
+      none: 'Verify a bank account or UPI ID with the ₹1 check before you withdraw.',
+      verify: 'Verify an account',
+      hint: 'Only verified accounts are shown. Verify another one to add it.',
+    },
+    // A person's own payout cycle: when their withdrawal requests fall due.
+    cycle: {
+      title: 'Payout cycle',
+      hint: 'When your withdrawal requests are paid. Finance still approves each one.',
+      label: 'Paid',
+      default: "Duncit's default ({cycle})",
+      immediate: 'Instantly, once approved',
+      weekly: 'Weekly',
+      monthEnd: 'At month end',
+      saved: 'Payout cycle saved',
+      failed: 'We could not save your payout cycle. Please try again.',
+      reasonRequired: 'Say why the payout cycle is being changed',
+      reasonTooLong: 'Keep the reason under {max} characters',
+    },
     // A withdrawal in the wallet's history once RazorpayX has it: the payout id
     // from the moment it is sent, then the bank's reference (UTR) once the bank
     // confirms it — the two numbers a person quotes to their bank. mWeb and the

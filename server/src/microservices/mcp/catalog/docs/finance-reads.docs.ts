@@ -85,6 +85,14 @@ export const FINANCE_READ_DOCS: FieldDocs = {
   'QUERY:withdrawalMinimums': {
     summary: `The smallest withdrawal each partner role may ask for, in rupees: host, venue owner, e-commerce manager and club admin. ${FINANCE_ONLY}`,
   },
+  'QUERY:myPayoutAccounts': {
+    summary:
+      "The signed-in person's OWN verified payout accounts (their ₹1 bank check, or an approved host, venue, brand or club admin record), with the destination masked. A withdrawal may go only to one of these.",
+  },
+  'QUERY:userPayoutCyclesTable': {
+    summary: `Everyone who can be paid out (a payout role, a cycle of their own, or money in their wallet), with the cycle their withdrawals follow, their own choice, the next due date, wallet balance and their ₹1 bank check status with a masked destination. setup_missing names any Razorpay value the Tech portal still needs before bank checks and payouts can run. ${FINANCE_ONLY}`,
+    args: { query: 'Search by name, email or phone; filter payout_mode_choice; sort by name, payout_mode_choice or created_at; paged.' },
+  },
   'QUERY:sendMoneyOptions': {
     summary: `What Send Money offers: its categories, whether payouts are set up, and the currency. ${FINANCE_ONLY}`,
   },

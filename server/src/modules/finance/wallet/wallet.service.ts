@@ -9,8 +9,9 @@ import {
   type IWallet,
   type IWalletTransaction,
   type IWalletWithdrawal,
-  type WithdrawalMethod,
 } from './wallet.model';
+import { defaultPayoutMode, payoutChoiceOf, writePayoutCycle, type PayoutCycleMode } from './payoutCycle.service';
+import { withdrawalAccount } from './withdrawal.account';
 import { announceWithdrawalRequested } from '@modules/finance/finance/finance.slack';
 import {
   getFinanceSettings,
@@ -104,7 +105,6 @@ async function allocationsFor(userId: string, amount: number) {
 }
 const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: string | number | null | undefined, max = 160) => String(value ?? '').trim().slice(0, max);
-const METHODS = new Set<string>(['UPI', 'IMPS', 'NEFT']);
 
 /**
  * Withdrawer-role precedence, most specific capacity first.
@@ -129,14 +129,34 @@ const WITHDRAWER_ROLE_LABEL: Record<WithdrawerRole, string> = {
 };
 
 /** First precedence match, HOST when the user holds none of the four. */
-function resolveWithdrawerRole(roleKeys: readonly string[]): WithdrawerRole {
+export function resolveWithdrawerRole(roleKeys: readonly string[]): WithdrawerRole {
   const held = new Set(roleKeys);
   return WITHDRAWER_ROLE_PRECEDENCE.find((role) => held.has(role)) ?? 'HOST';
 }
 
-async function withdrawerRoleOf(userId: string): Promise<WithdrawerRole> {
-  const user = await UserModel.findById(userId).select('metadata.role_keys').lean();
-  return resolveWithdrawerRole((user as any)?.metadata?.role_keys ?? []);
+interface PayoutProfile {
+  role: WithdrawerRole;
+  choice: PayoutCycleMode | null;
+}
+
+/** The capacity a person withdraws in and their own payout cycle. */
+async function payoutProfileOf(userId: string): Promise<PayoutProfile> {
+  const user = await UserModel.findById(userId)
+    .select('metadata.role_keys finance.payout_mode')
+    .lean<{ metadata?: { role_keys?: string[] }; finance?: { payout_mode?: unknown } }>();
+  return { role: resolveWithdrawerRole(user?.metadata?.role_keys ?? []), choice: payoutChoiceOf(user) };
+}
+
+/** The cycle a person's requests follow (their own, else Duncit's for their role) and when it next pays. */
+export function payoutCycleOf(fs: IFinanceSettings, profile: PayoutProfile, now = new Date()) {
+  const fallback = defaultPayoutMode(fs, profile.role);
+  const mode = profile.choice ?? fallback;
+  return {
+    payout_mode: mode,
+    payout_mode_choice: profile.choice,
+    default_payout_mode: fallback,
+    next_payout_at: nextPayoutDate(mode, fs.payout_day_of_week, fs.payout_time, now),
+  };
 }
 
 const minimumFor = (minimums: IMinWithdrawal, role: WithdrawerRole) =>
@@ -160,14 +180,15 @@ export function nextPayoutDate(mode: string, dayOfWeek: number, time: string, no
   return now; // IMMEDIATE
 }
 
-function walletPub(doc: IWallet, fs: IFinanceSettings, role: WithdrawerRole, minimum: number) {
+function walletPub(doc: IWallet, fs: IFinanceSettings, profile: PayoutProfile, minimum: number) {
   const balance = round2(doc.balance);
+  const cycle = payoutCycleOf(fs, profile);
   return {
     balance,
     currency_symbol: doc.currency_symbol,
-    payout_mode: fs.host_payout_mode,
-    next_payout_at: nextPayoutDate(fs.host_payout_mode, fs.payout_day_of_week, fs.payout_time).toISOString(),
-    withdrawer_role: role,
+    ...cycle,
+    next_payout_at: cycle.next_payout_at.toISOString(),
+    withdrawer_role: profile.role,
     min_withdrawal_amount: minimum,
     // The eligibility answer itself, so mWeb and native disable the Withdraw
     // button on exactly the rule requestWithdrawal enforces instead of each
@@ -404,12 +425,18 @@ export const walletService = {
 
   async getMyWallet(userId: string) {
     const fs = await getFinanceSettings();
-    const [wallet, minimums, role] = await Promise.all([
+    const [wallet, minimums, profile] = await Promise.all([
       ensureWallet(userId, fs.currency_symbol),
       getMinWithdrawals(),
-      withdrawerRoleOf(userId),
+      payoutProfileOf(userId),
     ]);
-    return walletPub(wallet, fs, role, minimumFor(minimums, role));
+    return walletPub(wallet, fs, profile, minimumFor(minimums, profile.role));
+  },
+
+  /** The person picks their own payout cycle (null = Duncit's default) and gets their wallet back. */
+  async setMyPayoutCycle(userId: string, mode: unknown) {
+    await writePayoutCycle(userId, mode);
+    return walletService.getMyWallet(userId);
   },
 
   /** Role-wise minimum withdrawal amounts (Finance → Withdrawal Settings). */
@@ -450,13 +477,12 @@ export const walletService = {
     if (!Number.isFinite(amount) || amount <= 0) {
       throw new GraphQLError('Withdrawal amount must be greater than 0', { extensions: { code: 'BAD_USER_INPUT' } });
     }
-    const method = (METHODS.has(input.payout_method) ? input.payout_method : 'UPI') as WithdrawalMethod;
-    if (method === 'UPI' ? !clean(input.upi_id) : !(clean(input.account_number) && clean(input.ifsc_code))) {
-      throw new GraphQLError('Add the payout account details', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
+    // Money goes only to an account Duncit verified; its details come from the
+    // record, never from what the request typed.
+    const { account, method } = await withdrawalAccount(userId, input);
     const fs = await getFinanceSettings();
     const user: any = await UserModel.findById(userId).select(
-      'auth.email profile.first_name profile.last_name metadata.role_keys'
+      'auth.email profile.first_name profile.last_name metadata.role_keys finance.payout_mode'
     );
     const [minimums, current] = await Promise.all([
       getMinWithdrawals(),
@@ -492,11 +518,11 @@ export const walletService = {
             amount,
             withdrawer_role: role,
             payout_method: method,
-            account_holder_name: clean(input.account_holder_name),
-            account_number: clean(input.account_number, 40),
-            ifsc_code: clean(input.ifsc_code, 20),
-            upi_id: clean(input.upi_id, 120),
-            scheduled_for: nextPayoutDate(fs.host_payout_mode, fs.payout_day_of_week, fs.payout_time),
+            account_holder_name: clean(account.account_holder_name),
+            account_number: method === 'UPI' ? '' : clean(account.account_number, 40),
+            ifsc_code: method === 'UPI' ? '' : clean(account.ifsc_code, 20),
+            upi_id: method === 'UPI' ? clean(account.upi_id, 120) : '',
+            scheduled_for: payoutCycleOf(fs, { role, choice: payoutChoiceOf(user) }).next_payout_at,
           },
         ],
         { session }

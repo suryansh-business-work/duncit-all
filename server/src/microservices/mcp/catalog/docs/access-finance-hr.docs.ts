@@ -385,15 +385,30 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
   // ---------------------------------------------------------------- wallet and withdrawals
   'MUTATION:requestWithdrawal': {
     summary:
-      "The signed-in person withdraws from their OWN Duncit wallet to their bank or UPI. The amount leaves the wallet at once and waits for Finance to pay it; a rejection puts it back. The minimum depends on their role (finance_withdrawal_minimums). Only on the person's own request, with account details they gave.",
+      "The signed-in person withdraws from their OWN Duncit wallet to one of their VERIFIED accounts (finance_my_payout_accounts). An account that is not verified is refused: they verify it first with the ₹1 bank check. The amount leaves the wallet at once and is due on their payout cycle; Finance pays it, and a rejection puts it back. The minimum depends on their role (finance_withdrawal_minimums). Only on the person's own request.",
     args: {
       input: 'The withdrawal.',
       'input.amount': 'Rupees to withdraw: more than 0, at least their role minimum, at most the wallet balance.',
-      'input.payout_method': 'UPI (needs upi_id), or IMPS or NEFT (need account_number and ifsc_code).',
-      'input.account_holder_name': 'Name on the bank account.',
-      'input.account_number': 'Bank account number, for IMPS or NEFT.',
-      'input.ifsc_code': 'IFSC of the branch, for IMPS or NEFT.',
-      'input.upi_id': 'UPI id, for UPI.',
+      'input.payout_method': 'UPI for a UPI account; IMPS or NEFT for a bank account.',
+      'input.account_id': 'The id of one of their verified accounts from finance_my_payout_accounts. When given, the fields below are ignored.',
+      'input.account_holder_name': 'Older apps only: name on the account. Accepted only when the details are one of their verified accounts.',
+      'input.account_number': 'Older apps only: bank account number, for IMPS or NEFT.',
+      'input.ifsc_code': 'Older apps only: IFSC of the branch, for IMPS or NEFT.',
+      'input.upi_id': 'Older apps only: UPI id, for UPI.',
+    },
+  },
+  'MUTATION:setMyPayoutCycle': {
+    summary:
+      "The signed-in person picks when their OWN withdrawal requests fall due: IMMEDIATE, WEEKLY or MONTH_END (Finance's day and time). Null goes back to Duncit's default for their role. It only dates their requests; no money moves without a request and Finance's approval. Saved in their change log.",
+    args: { mode: 'IMMEDIATE, WEEKLY or MONTH_END; null for Duncit\'s default.' },
+  },
+  'MUTATION:setUserPayoutCycle': {
+    summary:
+      "Finance (Super Admin, Finance Manager, or a City Admin for people in their city) changes when a person's withdrawal requests fall due. Null puts them back on Duncit's default. The person's own choice is replaced; the reason and who changed it go in their change log.",
+    args: {
+      user_id: 'The person, from finance_user_payout_cycles_table.',
+      mode: 'IMMEDIATE, WEEKLY or MONTH_END; null for Duncit\'s default.',
+      reason: { text: 'Why the cycle is being changed, as the user said it. Required, up to 300 characters.', maxLength: 300 },
     },
   },
   'MUTATION:reviewWithdrawal': {

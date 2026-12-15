@@ -8,6 +8,7 @@ import PageHeader from '../../components/PageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_WALLET } from './queries';
 import { StatementForm } from './statement';
+import PayoutCycleCard from './PayoutCycleCard';
 import { WithdrawForm } from './withdraw';
 import { fmtDate, TxnRow, WalletSection, WithdrawalRow } from './WalletRows';
 
@@ -102,6 +103,16 @@ export default function WalletPage() {
           {t('withdraw.statement.title')}
         </DuncitButton>
       </Card>
+
+      {wallet && (
+        <PayoutCycleCard
+          choice={wallet.payout_mode_choice}
+          fallback={wallet.default_payout_mode}
+          onSaved={() => {
+            refetch().catch(() => undefined);
+          }}
+        />
+      )}
 
       <WalletSection title={t('mweb.wallet.withdrawals')} emptyText={t('mweb.wallet.noWithdrawalsYet')} testId="wallet-withdrawals">
         {withdrawals.map((w) => (

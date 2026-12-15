@@ -440,7 +440,7 @@ podSchema.index({ club_id: 1, pod_id: 1 }, { unique: true });
 podSchema.index({ club_id: 1, pod_date_time: -1 });
 podSchema.index({ location_id: 1, zone_name: 1, pod_date_time: -1 });
 podSchema.index({ venue_id: 1, pod_date_time: -1 });
-// The booking-cutoff sweep reads only pods whose cutoff has come and whose minimum is unanswered.
+// The shown booking cutoff of undecided agreements (the sweep itself works the deadline out live).
 podSchema.index({ 'venue_agreement.booking_cutoff_at': 1 }, { sparse: true });
 // "Pods I'm co-hosting" / "my pods that have co-hosts" both look up by co-host
 // user, so keep that a covered index rather than a collection scan.

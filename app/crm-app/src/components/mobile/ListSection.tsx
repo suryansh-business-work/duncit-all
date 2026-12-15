@@ -1,5 +1,6 @@
 import { Children, Fragment, isValidElement, type ReactNode } from 'react';
-import { Separator, Text, YStack } from 'tamagui';
+import { StyleSheet } from 'react-native';
+import { Text, YStack } from 'tamagui';
 
 import { RADII } from '@/constants/design';
 
@@ -41,7 +42,16 @@ export function ListSection({ title, footer, children, testID }: Readonly<Props>
       >
         {rows.map((row, i) => (
           <Fragment key={isValidElement(row) && row.key !== null ? row.key : i}>
-            {i > 0 ? <Separator borderColor="$borderColor" marginLeft="$3" /> : null}
+            {/* A hairline with its own height: tamagui's Separator (flex 1, height 0) is left out of the
+                card's height on Android, so a long group clipped its last row. */}
+            {i > 0 ? (
+              <YStack
+                height={StyleSheet.hairlineWidth}
+                marginLeft="$3"
+                backgroundColor="$borderColor"
+                testID="list-section-divider"
+              />
+            ) : null}
             {row}
           </Fragment>
         ))}

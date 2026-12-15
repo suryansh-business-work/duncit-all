@@ -11771,11 +11771,13 @@ export type CommunicationLog = {
   ai_engine?: Maybe<Scalars['String']['output']>;
   /** The AI model the call's agent spoke with; empty = the default model. */
   ai_model?: Maybe<Scalars['String']['output']>;
-  /** ISO-8601 time the lead picked up. */
+  /** ISO-8601 time both people were on the line: the call clock starts here. */
   answered_at?: Maybe<Scalars['String']['output']>;
   /** Billable talk seconds the carrier counted. */
   billed_seconds?: Maybe<Scalars['Int']['output']>;
   body?: Maybe<Scalars['String']['output']>;
+  /** AGENT_RINGING, LEAD_RINGING or CONNECTED while a call is being placed; null on older calls. */
+  call_phase?: Maybe<Scalars['String']['output']>;
   /** TWILIO or VOBIZ: the carrier that placed a portal or AI call; null for emails and calls made on a phone's own SIM. */
   call_provider?: Maybe<Scalars['String']['output']>;
   contact_name?: Maybe<Scalars['String']['output']>;

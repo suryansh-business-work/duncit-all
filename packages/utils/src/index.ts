@@ -3018,8 +3018,10 @@ export {
 // CRM call line: statuses, transcript and clock (CRM portal call window + Duncit CRM app).
 export {
   CRM_AI_CALL_VOICES,
+  CRM_CALL_PHASES,
   CRM_CALL_STATUSES,
   crmAiCallVoiceLabel,
+  crmCallMotion,
   crmCallNumber,
   crmCallStatusView,
   crmCanStartCall,
@@ -3028,8 +3030,11 @@ export {
   crmFormatDuration,
   crmIsTerminalCallStatus,
   crmMergeSegment,
+  crmToCallPhase,
   crmToCallStatus,
   type CrmAiCallVoice,
+  type CrmCallMotion,
+  type CrmCallPhase,
   type CrmCallStatus,
   type CrmCallStatusView,
 } from './crm-call';

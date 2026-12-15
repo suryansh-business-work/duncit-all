@@ -29,6 +29,23 @@ const TERMINAL = new Set<CrmCallStatus>(['COMPLETED', 'NO_ANSWER', 'BUSY', 'FAIL
 /** True once the call is over, however it ended. */
 export const crmIsTerminalCallStatus = (status: CrmCallStatus): boolean => TERMINAL.has(status);
 
+/**
+ * Where a call being placed has got to (the server's CommunicationLog
+ * call_phase): the caller's own phone ringing, the contact's ringing, or both
+ * on the line. Older calls have none.
+ */
+export const CRM_CALL_PHASES = ['AGENT_RINGING', 'LEAD_RINGING', 'CONNECTED'] as const;
+
+export type CrmCallPhase = (typeof CRM_CALL_PHASES)[number];
+
+/** A call_phase from the API as a known phase, or null when it is not one. */
+export const crmToCallPhase = (value: string | null | undefined): CrmCallPhase | null =>
+  value && (CRM_CALL_PHASES as readonly string[]).includes(value) ? (value as CrmCallPhase) : null;
+
+/** Both people are on the line: in progress, and not still waiting for one side to join (older calls have no phase). */
+const onTheLine = (status: CrmCallStatus, phase: CrmCallPhase | null) =>
+  status === 'IN_PROGRESS' && (phase === null || phase === 'CONNECTED');
+
 export interface CrmCallStatusView {
   /** Copy key for the status label. */
   labelKey: string;
@@ -45,11 +62,40 @@ const VIEWS: Record<CrmCallStatus, CrmCallStatusView> = {
   FAILED: { labelKey: 'crm.call.statusFailed', tone: 'error' },
 };
 
-/** A status (null = not placed yet) as a label key and a tone; a held call reads "On hold". */
-export function crmCallStatusView(status: CrmCallStatus | null, onHold = false): CrmCallStatusView {
+const PHASE_VIEWS: Record<Exclude<CrmCallPhase, 'CONNECTED'>, CrmCallStatusView> = {
+  AGENT_RINGING: { labelKey: 'crm.call.phaseAgentRinging', tone: 'info' },
+  LEAD_RINGING: { labelKey: 'crm.call.phaseLeadRinging', tone: 'warning' },
+};
+
+/**
+ * A status (null = not placed yet) as a label key and a tone; a held call
+ * reads "On hold". While the call is still being put through, the phase says
+ * whose phone is ringing, and a call coming in reads "Incoming call".
+ */
+export function crmCallStatusView(
+  status: CrmCallStatus | null,
+  onHold = false,
+  phase: CrmCallPhase | null = null,
+  direction: string | null = null,
+): CrmCallStatusView {
   if (!status) return { labelKey: 'crm.call.statusReady', tone: 'default' };
-  if (status === 'IN_PROGRESS' && onHold) return { labelKey: 'crm.call.statusOnHold', tone: 'warning' };
+  if (crmIsTerminalCallStatus(status) || onTheLine(status, phase)) {
+    if (status === 'IN_PROGRESS' && onHold) return { labelKey: 'crm.call.statusOnHold', tone: 'warning' };
+    return VIEWS[status];
+  }
+  // One side picked up and the other is still being joined in.
+  if (status === 'IN_PROGRESS') return VIEWS.INITIATED;
+  if (direction === 'INBOUND') return { labelKey: 'crm.call.statusIncoming', tone: 'info' };
+  if (phase === 'AGENT_RINGING' || phase === 'LEAD_RINGING') return PHASE_VIEWS[phase];
   return VIEWS[status] ?? VIEWS.INITIATED;
+}
+
+/** How the call screen moves: a ripple while a phone rings, a speech wave once both are talking, still otherwise. */
+export type CrmCallMotion = 'ringing' | 'talking' | 'still';
+
+export function crmCallMotion(status: CrmCallStatus | null, phase: CrmCallPhase | null = null): CrmCallMotion {
+  if (!status || crmIsTerminalCallStatus(status)) return 'still';
+  return onTheLine(status, phase) ? 'talking' : 'ringing';
 }
 
 interface SegmentKey {

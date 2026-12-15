@@ -3,6 +3,8 @@ import {
   CRM_AI_CALL_VOICES,
   crmAiCallVoiceLabel,
   crmCallNumber,
+  CRM_CALL_PHASES,
+  crmCallMotion,
   crmCallStatusView,
   crmCanStartCall,
   crmElapsedSeconds,
@@ -10,6 +12,7 @@ import {
   crmFormatDuration,
   crmIsTerminalCallStatus,
   crmMergeSegment,
+  crmToCallPhase,
   crmToCallStatus,
   type CrmCallStatus,
 } from '../src';
@@ -53,6 +56,59 @@ describe('crmCallStatusView', () => {
 
   it('reads a status the server adds later as connecting rather than failing', () => {
     expect(crmCallStatusView('QUEUED' as CrmCallStatus)).toEqual({ labelKey: 'crm.call.statusConnecting', tone: 'info' });
+  });
+
+  it('says whose phone is ringing while the call is being put through', () => {
+    expect(crmCallStatusView('INITIATED', false, 'AGENT_RINGING')).toEqual({ labelKey: 'crm.call.phaseAgentRinging', tone: 'info' });
+    expect(crmCallStatusView('RINGING', false, 'LEAD_RINGING')).toEqual({ labelKey: 'crm.call.phaseLeadRinging', tone: 'warning' });
+  });
+
+  it('reads connecting, not in call, while one side has picked up and the other has not joined', () => {
+    expect(crmCallStatusView('IN_PROGRESS', false, 'LEAD_RINGING')).toEqual({ labelKey: 'crm.call.statusConnecting', tone: 'info' });
+    expect(crmCallStatusView('IN_PROGRESS', true, 'AGENT_RINGING', 'INBOUND')).toEqual({ labelKey: 'crm.call.statusConnecting', tone: 'info' });
+  });
+
+  it('reads an unanswered call coming in as Incoming call', () => {
+    expect(crmCallStatusView('RINGING', false, null, 'INBOUND')).toEqual({ labelKey: 'crm.call.statusIncoming', tone: 'info' });
+  });
+
+  it('reads a connected or finished call by its status whatever the phase or direction', () => {
+    expect(crmCallStatusView('IN_PROGRESS', false, 'CONNECTED', 'INBOUND')).toEqual({ labelKey: 'crm.call.statusInCall', tone: 'success' });
+    expect(crmCallStatusView('IN_PROGRESS', true, 'CONNECTED')).toEqual({ labelKey: 'crm.call.statusOnHold', tone: 'warning' });
+    expect(crmCallStatusView('NO_ANSWER', false, 'LEAD_RINGING', 'INBOUND')).toEqual({ labelKey: 'crm.call.statusNoAnswer', tone: 'warning' });
+  });
+
+  it('falls back to the status when the phase is not one this build knows', () => {
+    expect(crmCallStatusView('RINGING', false, null, 'OUTBOUND')).toEqual({ labelKey: 'crm.call.statusRinging', tone: 'warning' });
+  });
+});
+
+describe('crmToCallPhase', () => {
+  it('accepts each phase and reads anything else as null', () => {
+    for (const phase of CRM_CALL_PHASES) expect(crmToCallPhase(phase)).toBe(phase);
+    expect(crmToCallPhase('DIALLING')).toBeNull();
+    expect(crmToCallPhase('')).toBeNull();
+    expect(crmToCallPhase(null)).toBeNull();
+    expect(crmToCallPhase(undefined)).toBeNull();
+  });
+});
+
+describe('crmCallMotion', () => {
+  it('stays still before a call is placed and after it ends', () => {
+    expect(crmCallMotion(null)).toBe('still');
+    expect(crmCallMotion('COMPLETED', 'CONNECTED')).toBe('still');
+    expect(crmCallMotion('FAILED')).toBe('still');
+  });
+
+  it('ripples while a phone rings, including a picked-up leg waiting for the other', () => {
+    expect(crmCallMotion('INITIATED')).toBe('ringing');
+    expect(crmCallMotion('RINGING', 'AGENT_RINGING')).toBe('ringing');
+    expect(crmCallMotion('IN_PROGRESS', 'LEAD_RINGING')).toBe('ringing');
+  });
+
+  it('waves once both people are talking, older calls with no phase included', () => {
+    expect(crmCallMotion('IN_PROGRESS', 'CONNECTED')).toBe('talking');
+    expect(crmCallMotion('IN_PROGRESS')).toBe('talking');
   });
 });
 

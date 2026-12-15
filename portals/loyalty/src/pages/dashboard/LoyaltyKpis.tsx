@@ -1,6 +1,7 @@
 import { useTheme } from '@mui/material/styles';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
+import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
 import GroupsIcon from '@mui/icons-material/Groups';
 import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
@@ -12,6 +13,7 @@ import { formatMoney } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
 import StatTileGrid, { type StatTile } from '../../components/StatTileGrid';
 import { coinCount } from '../duncit-coin/queries';
+import { PAYOUT_CONVERSIONS_PATH } from '../duncit-coin/payout-conversions/queries';
 import { totalLiability, type LoyaltyOverview } from './useLoyaltyOverview';
 
 /**
@@ -22,7 +24,7 @@ import { totalLiability, type LoyaltyOverview } from './useLoyaltyOverview';
 export default function LoyaltyKpis({ overview }: Readonly<{ overview: LoyaltyOverview }>) {
   const { t } = useTranslation();
   const { palette } = useTheme();
-  const { coins, cards, printed, referrals, loading } = overview;
+  const { coins, cards, printed, referrals, conversions, loading } = overview;
   const liability = totalLiability(overview);
   const symbol = cards?.currency_symbol ?? coins?.currency_symbol ?? '';
 
@@ -99,6 +101,20 @@ export default function LoyaltyKpis({ overview }: Readonly<{ overview: LoyaltyOv
       icon: HourglassEmptyIcon,
       color: palette.grey[600],
       to: '/referrals/history',
+    },
+    {
+      key: 'converted',
+      label: t('loyalty.dashboard.coinsConverted'),
+      value: conversions ? formatMoney(conversions.converted_paid, { symbol: conversions.currency_symbol }) : EM_DASH,
+      hint: conversions
+        ? t('loyalty.dashboard.coinsConvertedHint', {
+            vars: { pending: formatMoney(conversions.converted_pending, { symbol: conversions.currency_symbol }) },
+          })
+        : undefined,
+      loading: loading.conversions,
+      icon: CurrencyExchangeIcon,
+      color: palette.success.dark,
+      to: PAYOUT_CONVERSIONS_PATH,
     },
   ];
 

@@ -15,6 +15,7 @@ import { coinStatsErrorMock, coinStatsMock, makeCoinStats } from '../mocks/coin.
 import { giftCardStatsMock } from '../mocks/gift-card.mock';
 import { physicalStatsMock } from '../mocks/physical.mock';
 import { referralStatsMock } from '../mocks/referral.mock';
+import { conversionStatsErrorMock, conversionStatsMock } from '../mocks/payout-conversion.mock';
 
 interface ChartData {
   labels: string[];
@@ -48,6 +49,7 @@ const allBooks = (months: number) => [
   giftCardStatsMock(months),
   physicalStatsMock(months),
   referralStatsMock(months),
+  conversionStatsMock(),
 ];
 
 describe('Loyalty DashboardPage', () => {
@@ -131,6 +133,7 @@ describe('Loyalty DashboardPage', () => {
         giftCardStatsMock(12),
         physicalStatsMock(12),
         referralStatsMock(12),
+        conversionStatsMock(),
         dashboardLayoutMock('loyalty.home'),
       ],
     });
@@ -143,5 +146,33 @@ describe('Loyalty DashboardPage', () => {
     // With no coin book there is no share of the liability to read out.
     expect(screen.queryByTestId('insight-liability-coins')).not.toBeInTheDocument();
     expect(screen.queryByTestId('insight-coin-window')).not.toBeInTheDocument();
+  });
+
+  it('shows the coins Duncit paid into pod payouts and opens the conversions from the tile and the header', async () => {
+    renderWithProviders(<DashboardPage />, { mocks: [...allBooks(12), dashboardLayoutMock('loyalty.home')] });
+
+    await waitFor(() => expect(tileValue('Coins Duncit paid into payouts')).toHaveTextContent('₹2,500'));
+    expect(within(tile('Coins Duncit paid into payouts')).getByTestId('stat-hint')).toHaveTextContent('₹750 more waiting on Finance');
+    expect(screen.getByTestId('loyalty-view-conversions')).toHaveAttribute('href', '/duncit-coin/payout-conversions');
+    expect(screen.getByTestId('loyalty-view-conversions')).toHaveTextContent('Payout conversions');
+    expect(screen.queryByText('This could not be loaded. Please try again.')).not.toBeInTheDocument();
+  });
+
+  it('leaves the conversions tile blank and says so when its totals cannot be read', async () => {
+    renderWithProviders(<DashboardPage />, {
+      mocks: [
+        coinStatsMock(12),
+        giftCardStatsMock(12),
+        physicalStatsMock(12),
+        referralStatsMock(12),
+        conversionStatsErrorMock(),
+        dashboardLayoutMock('loyalty.home'),
+      ],
+    });
+
+    expect(await screen.findByText('This could not be loaded. Please try again.')).toBeInTheDocument();
+    await waitFor(() => expect(tileValue('Coins members hold')).toHaveTextContent('3,800'));
+    expect(tileValue('Coins Duncit paid into payouts')).toHaveTextContent('—');
+    expect(within(tile('Coins Duncit paid into payouts')).queryByTestId('stat-hint')).not.toBeInTheDocument();
   });
 });

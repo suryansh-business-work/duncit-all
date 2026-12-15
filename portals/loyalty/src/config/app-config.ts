@@ -50,6 +50,7 @@ export const appConfig = {
       children: [
         { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/duncit-coin/dashboard', icon: 'insights' },
         { label: 'Transactions', labelKey: 'shell.nav.transactions', to: '/duncit-coin/transactions', icon: 'receipt' },
+        { label: 'Payout Conversions', labelKey: 'shell.nav.payoutConversions', to: '/duncit-coin/payout-conversions', icon: 'wallet' },
         { label: 'Coin Settings', labelKey: 'shell.nav.coinSettings', to: '/duncit-coin/settings', icon: 'tune' },
       ],
     },

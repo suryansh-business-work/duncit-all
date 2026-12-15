@@ -8,6 +8,7 @@ import {
   CoinSettingsPage,
   CoinTransactionDetailPage,
   CoinTransactionsPage,
+  PayoutConversionsPage,
 } from './pages/duncit-coin';
 import { ReferralDashboardPage, ReferralHistoryPage, ReferralSettingsPage } from './pages/referrals';
 import { SmartIncentiveDashboardPage, SmartIncentiveSettingsPage } from './pages/smart-incentive';
@@ -54,6 +55,7 @@ export default function App() {
       <Route path="/duncit-coin/transactions" element={authed(<CoinTransactionsPage />)} />
       <Route path="/duncit-coin/transactions/:id" element={authed(<CoinTransactionDetailPage />)} />
       <Route path="/duncit-coin/settings" element={authed(<CoinSettingsPage />)} />
+      <Route path="/duncit-coin/payout-conversions" element={authed(<PayoutConversionsPage />)} />
 
       <Route path="/referrals/dashboard" element={authed(<ReferralDashboardPage />)} />
       <Route path="/referrals/history" element={authed(<ReferralHistoryPage />)} />

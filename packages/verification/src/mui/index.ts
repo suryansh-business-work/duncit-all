@@ -15,6 +15,7 @@ export { default as BankAccountCard } from './BankAccountCard';
 export { default as AadhaarOtpCard } from './AadhaarOtpCard';
 export { default as ContactNumberCard } from './ContactNumberCard';
 export { default as RecordBankCheck } from './RecordBankCheck';
+export { default as PayoutAccountPicker, payoutAccountText, type PayoutAccountOption } from './PayoutAccountPicker';
 export { RECORD_BANK_CHECK, REFRESH_RECORD_BANK_CHECK, START_RECORD_BANK_CHECK } from './recordCheck.queries';
 export {
   MY_VERIFICATIONS,

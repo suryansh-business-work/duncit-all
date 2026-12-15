@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
-import { Alert, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField } from '@mui/material';
+import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from '@mui/material';
+import { PayoutAccountPicker } from '@duncit/verification/mui';
 import { DuncitButton } from '@duncit/buttons';
 import { formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -26,9 +27,6 @@ interface Props {
   onClose: () => void;
   onDone: () => void;
 }
-
-/** "Label · where it pays", the way the picker names a verified account. */
-const accountText = (a: PayoutAccount) => [a.label || a.account_holder_name, a.destination_masked].filter(Boolean).join(' · ');
 
 /**
  * Withdraw to one of the person's VERIFIED accounts. "Change account" opens
@@ -82,7 +80,6 @@ export default function WithdrawForm({ open, maxAmount, minAmount, currency, onC
   };
 
   const loadingAccounts = accountsQuery.loading && !accountsQuery.data;
-  const noAccount = !loadingAccounts && !accountsQuery.error && accounts.length === 0;
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs" data-testid="withdraw-dialog">
@@ -99,42 +96,16 @@ export default function WithdrawForm({ open, maxAmount, minAmount, currency, onC
             data-testid="withdraw-amount"
             slotProps={{ htmlInput: { 'data-testid': 'withdraw-amount-input' } }}
           />
-          {loadingAccounts && <CircularProgress size={24} aria-label={t('mweb.a11y.loading')} data-testid="withdraw-accounts-loading" />}
-          {accountsQuery.error && (
-            <Alert severity="error" data-testid="withdraw-accounts-error">
-              {accountsQuery.error.message}
-            </Alert>
-          )}
-          {noAccount && (
-            <Alert severity="info" data-testid="withdraw-no-account">
-              {t('withdraw.account.none')}
-            </Alert>
-          )}
-          {accounts.length > 0 && (
-            <Controller
-              name="account_id"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  select
-                  label={t('withdraw.account.label')}
-                  {...field}
-                  error={!!errors.account_id}
-                  helperText={errors.account_id?.message ?? t('withdraw.account.hint')}
-                  data-testid="withdraw-account"
-                >
-                  {accounts.map((a) => (
-                    <MenuItem key={a.id} value={a.id} data-testid={`withdraw-account-${a.id}`}>
-                      {accountText(a)}
-                    </MenuItem>
-                  ))}
-                </TextField>
-              )}
-            />
-          )}
-          <DuncitButton variant="text" onClick={changeAccount} sx={{ alignSelf: 'flex-start' }} data-testid="withdraw-change-account">
-            {noAccount ? t('withdraw.account.verify') : t('withdraw.account.change')}
-          </DuncitButton>
+          <PayoutAccountPicker
+            control={control}
+            accounts={accounts}
+            loading={loadingAccounts}
+            loadError={accountsQuery.error?.message}
+            fieldError={errors.account_id?.message}
+            onChangeAccount={changeAccount}
+            t={t}
+            loadingLabel={t('mweb.a11y.loading')}
+          />
           {state.error && (
             <Alert severity="error" data-testid="withdraw-error">
               {state.error.message}

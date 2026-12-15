@@ -21,12 +21,12 @@ describe('CRM_NAV — the portal sidebar', () => {
     ]);
   });
 
-  it('gives every page a destination and a shell.nav label, each page once', () => {
+  it('gives every page a destination and a shell.nav label (Dynamic Content: its crm.callWorkflow name), each page once', () => {
     const pages = leaves(CRM_NAV);
-    expect(pages).toHaveLength(25);
+    expect(pages).toHaveLength(26);
     for (const page of pages) {
       expect(page.target).toBeDefined();
-      expect(page.labelKey).toMatch(/^shell\.nav\./);
+      expect(page.labelKey).toMatch(/^(shell\.nav\.|crm\.callWorkflow\.nav$)/);
     }
     expect(new Set(pages.map((page) => page.key)).size).toBe(pages.length);
   });
@@ -55,6 +55,15 @@ describe('CRM_NAV — the portal sidebar', () => {
     expect(nav.navigate).toHaveBeenLastCalledWith('LeadsFunnel');
     openNavTarget(nav as never, leaves(CRM_NAV).find((p) => p.key === 'leadStages')?.target);
     expect(nav.navigate).toHaveBeenLastCalledWith('LeadStages');
+  });
+
+  it('lists Static Content then Dynamic Content under AI Call Prompts, each opening its own screen', () => {
+    const group = CRM_NAV.find((item) => item.key === 'aiCallPrompts');
+    expect(group?.children?.map((page) => page.key)).toEqual(['staticContent', 'dynamicContent']);
+    const nav = { navigate: jest.fn() };
+    openNavTarget(nav as never, group?.children?.[1]?.target);
+    expect(nav.navigate).toHaveBeenLastCalledWith('CallWorkflows');
+    expect(group?.children?.[1]?.labelKey).toBe('crm.callWorkflow.nav');
   });
 
   it('sends the five lead pages to their own kind’s lead list', () => {

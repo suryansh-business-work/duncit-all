@@ -43,6 +43,7 @@ describe('crmScreenFor', () => {
       '/email-templates',
       '/email-templates/settings',
       '/call-prompts',
+      '/call-workflows',
       '/settings/dynamic-fields',
     ];
     expect(paths).toHaveLength(leaves(CRM_NAV).length);
@@ -62,6 +63,13 @@ describe('crmScreenFor', () => {
     expect(opens('/profile')).toEqual(['Profile']);
     expect(opens('/download-app')).toEqual(['Settings']);
     expect(opens('/download-app/settings')).toEqual(['Settings']);
+  });
+
+  it('opens Dynamic Content, a new workflow and one workflow by its id', () => {
+    expect(opens('/call-workflows')).toEqual(['CallWorkflows']);
+    expect(opens('/call-workflows/new')).toEqual(['CallWorkflowEditor', {}]);
+    expect(opens('/call-workflows/w1')).toEqual(['CallWorkflowEditor', { id: 'w1' }]);
+    expect(crmScreenFor('/call-workflows/')).toBeNull();
   });
 
   it('opens the screen each of the other pages is the twin of', () => {

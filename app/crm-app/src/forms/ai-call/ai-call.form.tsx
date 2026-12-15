@@ -38,6 +38,10 @@ interface Props {
   /** The chat models the agent can think with; no picker without any. */
   models?: AiCallModels;
   starting: boolean;
+  /** The Static Content picked first: one just added from here, else none (''). */
+  initialPromptId: string;
+  /** Offers Add Static Content while there is no active prompt. */
+  onAddPrompt: () => void;
   onSubmit: (values: AiCallValues) => Promise<void>;
 }
 
@@ -55,13 +59,19 @@ export function AiCallForm({
   realtimeVoices = null,
   models,
   starting,
+  initialPromptId,
+  onAddPrompt,
   onSubmit,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const resolver = useMemo(() => formResolver<AiCallValues>(makeAiCallSchema(t)), [t]);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { control, handleSubmit, setValue } = useForm<AiCallValues, any, AiCallValues>({
-    defaultValues: { ...aiCallDefaults, provider: crmPickCallProvider(setup) ?? '' },
+    defaultValues: {
+      ...aiCallDefaults,
+      prompt_id: initialPromptId,
+      provider: crmPickCallProvider(setup) ?? '',
+    },
     resolver,
   });
   const picked = useWatch({ control, name: 'provider' });
@@ -84,9 +94,18 @@ export function AiCallForm({
         testID="ai-call-prompt"
       />
       {prompts.length === 0 ? (
-        <Text color="$muted" fontSize="$2" testID="ai-call-no-prompts">
-          {t('crm.aiCall.noPrompts')}
-        </Text>
+        <>
+          <Text color="$muted" fontSize="$2" testID="ai-call-no-prompts">
+            {t('crm.aiCall.noPrompts')}
+          </Text>
+          <DuncitButton
+            label={t('crm.callPrompts.add')}
+            onPress={onAddPrompt}
+            variant="outline"
+            fullWidth
+            testID="ai-call-add-prompt"
+          />
+        </>
       ) : null}
       <CarrierPicker
         configured={crmConfiguredProviders(setup)}

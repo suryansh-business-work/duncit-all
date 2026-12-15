@@ -10,6 +10,8 @@ import { CallScreen } from '@/screens/call/CallScreen';
 import { ManagedOptionsScreen } from '@/screens/data/ManagedOptionsScreen';
 import { CallPromptsScreen } from '@/screens/call-prompts/CallPromptsScreen';
 import { CallPromptEditorScreen } from '@/screens/call-prompts/CallPromptEditorScreen';
+import { CallWorkflowsScreen } from '@/screens/call-workflows/CallWorkflowsScreen';
+import { CallWorkflowEditorScreen } from '@/screens/call-workflows/CallWorkflowEditorScreen';
 import { ServicesOfferedScreen } from '@/screens/services-offered/ServicesOfferedScreen';
 import { ServiceOfferedEditorScreen } from '@/screens/services-offered/ServiceOfferedEditorScreen';
 import { LeadListScreen } from '@/screens/leads/LeadListScreen';
@@ -162,6 +164,8 @@ export function RootNavigator() {
         <Stack.Screen name="ManagedOptions" component={ManagedOptionsScreen} />
         <Stack.Screen name="CallPrompts" component={CallPromptsScreen} />
         <Stack.Screen name="CallPromptEditor" component={CallPromptEditorScreen} />
+        <Stack.Screen name="CallWorkflows" component={CallWorkflowsScreen} />
+        <Stack.Screen name="CallWorkflowEditor" component={CallWorkflowEditorScreen} />
         <Stack.Screen name="ServicesOffered" component={ServicesOfferedScreen} />
         <Stack.Screen name="ServiceOfferedEditor" component={ServiceOfferedEditorScreen} />
         <Stack.Screen name="LeadList" component={LeadListScreen} />

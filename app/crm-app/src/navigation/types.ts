@@ -83,6 +83,9 @@ export type AppStackParamList = {
   /** CRM › AI Call Prompts › Static Content, and adding or editing one prompt. */
   CallPrompts: undefined;
   CallPromptEditor: { id?: string };
+  /** CRM › AI Call Prompts › Dynamic Content, and adding (no id) or editing one workflow. */
+  CallWorkflows: undefined;
+  CallWorkflowEditor: { id?: string };
   /** CRM › Data › Services Offered, and adding (no service) or editing one. */
   ServicesOffered: undefined;
   ServiceOfferedEditor: { service?: EditableService };

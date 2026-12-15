@@ -36,6 +36,7 @@ const PAGES: Readonly<Record<string, Open>> = {
   '/email-templates': (nav) => nav.navigate('EmailTemplates'),
   '/email-templates/settings': (nav) => nav.navigate('EmailTemplateSettings'),
   '/call-prompts': (nav) => nav.navigate('CallPrompts'),
+  '/call-workflows': (nav) => nav.navigate('CallWorkflows'),
   '/settings/dynamic-fields': (nav) => nav.navigate('DynamicFields'),
   '/profile': (nav) => nav.navigate('Profile'),
   // The download page and its settings: the newest build and the Slack channels are on Settings.
@@ -55,5 +56,9 @@ export function crmScreenFor(path: string): Open | null {
   if (parent && child === 'new') return (nav) => nav.navigate('LeadEditor', { kind: parent });
   // The portal sends the old per-kind services pages here too.
   if (parent && child === 'services') return (nav) => nav.navigate('ServicesOffered');
+  // A Dynamic Content workflow's builder: a new one, or one by its id.
+  if (path.slice(0, cut) === '/call-workflows' && child) {
+    return (nav) => nav.navigate('CallWorkflowEditor', child === 'new' ? {} : { id: child });
+  }
   return null;
 }

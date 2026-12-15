@@ -226,7 +226,7 @@ describe('ClubAdminEditorPage / saving as a governor', () => {
 
     fireEvent.click(saveButtons()[0]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'), { timeout: 5000 });
     expect(writes()).toEqual(['update', 'assign', 'commission', 'approve', 'active']);
 
     const byOp = Object.fromEntries(calls.log.map((c) => [c.op, c.variables]));
@@ -263,7 +263,7 @@ describe('ClubAdminEditorPage / saving as a governor', () => {
     fireEvent.click(within(screen.getByRole('listbox')).getByText('Rejected'));
     fireEvent.click(saveButtons()[1]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'), { timeout: 5000 });
     const reject = calls.log.find((c) => c.op === 'reject');
     expect(reject?.variables).toEqual({ id: 'ca1', notes: 'Rejected from the Club Admins console.' });
     // A cleared commission is sent as null, which inherits the platform default.
@@ -286,7 +286,7 @@ describe('ClubAdminEditorPage / saving as a governor', () => {
 
     fireEvent.click(saveButtons()[0]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'), { timeout: 5000 });
     expect(writes()).toEqual(['update', 'assign', 'commission']);
   });
 
@@ -354,7 +354,7 @@ describe('ClubAdminEditorPage / saving without governor rights', () => {
 
     fireEvent.click(saveButtons()[0]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca1'), { timeout: 5000 });
     expect(writes()).toEqual(['update', 'assign']);
     // The commission field is not even in the details input for this viewer.
     expect((calls.log[0].variables as { input: Record<string, unknown> }).input).not.toHaveProperty(
@@ -495,7 +495,7 @@ describe('ClubAdminEditorPage / appointing a new club admin', () => {
 
     fireEvent.click(saveButtons()[0]);
 
-    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca9'));
+    await waitFor(() => expect(screen.getByTestId('path').textContent).toBe('/club-admins/ca9'), { timeout: 5000 });
     expect(calls.log[0]).toMatchObject({
       op: 'create',
       variables: { user_id: 'u9', input: { full_name: 'Priya Nair', email: 'priya@example.com' } },

@@ -126,6 +126,11 @@ jobs:
       - name: Merge readiness rules
         run: node --test scripts/lib/merge-ready.test.mjs
 
+      # infra-retry.yml: which app build failures count as the machine or the
+      # network (re-run) and which as the code (left red).
+      - name: Infra retry rules
+        run: node --test scripts/lib/infra-retry.test.mjs
+
       # One SigNoz dashboard per app and per portal, generated from the APPS and
       # PORTALS lists in @duncit/logs. A portal added there without regenerating
       # would log into SigNoz with no dashboard of its own.

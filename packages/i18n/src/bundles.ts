@@ -17,6 +17,7 @@ import { CRM_WA_BUNDLE } from './bundles/crm-wa';
 import { CRM_WA_GEN_BUNDLE } from './bundles/crm-wa-gen';
 import { CRM_FUNNEL_BUNDLE } from './bundles/crm-funnel';
 import { CRM_LEADS_DASHBOARD_BUNDLE } from './bundles/crm-leads-dashboard';
+import { CRM_MY_ACTIVITY_BUNDLE } from './bundles/crm-my-activity';
 import { CRM_WA_LEADS_BUNDLE } from './bundles/crm-wa-leads';
 import { DEVELOPERS_BUNDLE } from './bundles/developers';
 import { ECOMM_PORTAL_BUNDLE } from './bundles/ecomm-portal';
@@ -169,6 +170,7 @@ export {
   CRM_WA_GEN_BUNDLE,
   CRM_FUNNEL_BUNDLE,
   CRM_LEADS_DASHBOARD_BUNDLE,
+  CRM_MY_ACTIVITY_BUNDLE,
   CRM_WA_LEADS_BUNDLE,
   CHANGE_REQUEST_BUNDLE,
   DEVELOPERS_BUNDLE,
@@ -432,6 +434,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   crmWaGen: CRM_WA_GEN_BUNDLE,
   crmFunnel: CRM_FUNNEL_BUNDLE,
   crmLeadsDash: CRM_LEADS_DASHBOARD_BUNDLE,
+  crmMyActivity: CRM_MY_ACTIVITY_BUNDLE,
   crmWaLeads: CRM_WA_LEADS_BUNDLE,
   developers: DEVELOPERS_BUNDLE,
   ecommPortal: ECOMM_PORTAL_BUNDLE,

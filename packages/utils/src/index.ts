@@ -3626,6 +3626,26 @@ export {
   type CrmLeadsDashWords,
 } from './crm-leads-dashboard';
 
+// CRM home › Your recent activity (CRM portal + Duncit CRM app).
+export {
+  CRM_ACTIVITY_DEFAULT_PERIOD,
+  CRM_ACTIVITY_PERIODS,
+  CRM_ACTIVITY_STEPPED,
+  crmActivityCanStepForward,
+  crmActivityDay,
+  crmActivityIsEmpty,
+  crmActivityMonthLabel,
+  crmActivityStep,
+  crmActivityTiles,
+  crmActivityWindow,
+  type CrmActivityPeriod,
+  type CrmActivityPick,
+  type CrmActivityTile,
+  type CrmActivityTileKey,
+  type CrmActivityWindow,
+  type CrmMyActivityLike,
+} from './crm-my-activity';
+
 // External survey answers on the CRM lead page (portal + CRM app) and the Admin user page.
 export {
   EXTERNAL_SURVEY_AUDIENCE_KEYS,

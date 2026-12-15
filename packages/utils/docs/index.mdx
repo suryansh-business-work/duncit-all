@@ -5727,6 +5727,34 @@ crmLeadsDashSliceKey('Instagram'); // null: a value named by the data, shown as 
 Copy: the `crmLeadsDash.*` bundle of `@duncit/i18n`. Server: `server/src/modules/crm/leadDashboard`. MCP: `crm_crm_leads_dashboard`.
 Analytics portal: CRM Leads › Total leads (`lead_total`) adds every lead type and the WhatsApp leads, and links here.
 
+## CRM Your recent activity — `crm-my-activity`
+
+The "Your recent activity" card on the CRM portal's home and the Duncit CRM app's Home tab: the signed-in person's calls,
+lead stage changes and manual logs, read from `crmMyActivity` for a window of days. Today is the default period.
+
+```ts
+import { crmActivityWindow, crmActivityStep, crmActivityCanStepForward, crmActivityTiles } from '@duncit/utils';
+
+crmActivityWindow({ period: 'month', anchor: new Date(2026, 10, 20) }); // { from: '2026-11-01', to: '2026-11-30' }
+crmActivityWindow({ period: 'custom', anchor: now, from, to: null }); // null: nothing to ask for yet
+crmActivityStep({ period: 'month', anchor }, -1); // the 1st of the month before
+crmActivityTiles(report); // calls (to N people), status changes, manual logs (added / edited / deleted)
+```
+
+| Export | Shape | What it is |
+| --- | --- | --- |
+| `CRM_ACTIVITY_PERIODS` / `CRM_ACTIVITY_DEFAULT_PERIOD` | ids / `'today'` | Today, date, month, last 3 months, year, custom, in the picker's order. |
+| `CRM_ACTIVITY_STEPPED` | ids | The periods moved back and forth a unit at a time: date, month, year. |
+| `crmActivityWindow` | `(pick, now?) => { from, to } \| null` | The yyyy-MM-dd days a pick counts, never past today; null while Custom misses a day or To is before From. |
+| `crmActivityStep` / `crmActivityCanStepForward` | `(pick, ±1) => Date` / `(pick, now?) => boolean` | The anchor one day, month or year on (months and years land on the 1st); whether forward stays on or before today. |
+| `crmActivityMonthLabel` | `(yyyy-MM-01, locale?) => string` | A month point's name in the device's language ("December 2026"). |
+| `crmActivityTiles` / `crmActivityIsEmpty` | `(report) => tiles` / `(report) => boolean` | The three tiles with their hint keys and numbers; whether nothing at all was done. |
+| `crmActivityDay` | `(date) => string` | A date as yyyy-MM-dd on the device's calendar. |
+
+Copy: the `crmMyActivity.*` bundle of `@duncit/i18n`. Server: `crmMyActivity` in `server/src/modules/crm/leadDashboard`
+(calls = outbound CommunicationLog CALL rows; stage changes = `lead_status` rows of the table change log; manual logs =
+NOTE / NOTE_UPDATED / NOTE_DELETED entries of every lead's activity log), always the caller's own. MCP: `crm_crm_my_activity`.
+
 ## AI usage limits — `ai-limits`
 
 Every person, channel (mWeb, native, portals) and app has an AI allowance per period, set in the AI portal's

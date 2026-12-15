@@ -39,6 +39,7 @@ import { studioMenuDemos } from './utils/studio-menu';
 import { studioAppsDemos } from './utils/studio-apps';
 import { crmLeadFunnelDemos } from './utils/crm-lead-funnel';
 import { crmLeadsDashboardDemos } from './utils/crm-leads-dashboard';
+import { crmMyActivityDemos } from './utils/crm-my-activity';
 import { externalSurveyRecordsDemos } from './utils/external-survey-records';
 import { podViewersDemos } from './utils/pod-viewers';
 import { defineDemos } from '../types';
@@ -80,6 +81,7 @@ export default defineDemos('utils', [
   ...studioAppsDemos,
   ...crmLeadFunnelDemos,
   ...crmLeadsDashboardDemos,
+  ...crmMyActivityDemos,
   ...externalSurveyRecordsDemos,
   ...podViewersDemos,
 ]);

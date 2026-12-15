@@ -98,6 +98,7 @@ export const appConfig = {
         { label: 'Withdrawal Payments', labelKey: 'shell.nav.withdrawalPayments', to: '/withdrawals', icon: 'payments' },
         { label: 'Withdrawal Logs', labelKey: 'shell.nav.withdrawalLogs', to: '/withdrawals/logs', icon: 'receipt' },
         { label: 'Withdrawal Settings', labelKey: 'shell.nav.withdrawalSettings', to: '/withdrawals/settings', icon: 'tune' },
+        { label: 'Bank Verification', labelKey: 'shell.nav.bankVerification', to: '/bank-verification', icon: 'receipt' },
         { label: 'Send Money', labelKey: 'shell.nav.sendMoney', to: '/send-money', icon: 'payments' },
         { label: 'Send Money Logs', labelKey: 'shell.nav.sendMoneyLogs', to: '/send-money/logs', icon: 'receipt' },
         // Salaries: HR approves a month's payroll, Finance releases it and RazorpayX pays it.

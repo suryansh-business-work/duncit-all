@@ -46,6 +46,25 @@ describe('makeClubAdminFormSchema', () => {
     expect(errorAt({ ...valid(), commission_pct: '-5' }, 'commission_pct')).toContain('errMin');
   });
 
+  it('leaves every document and the account optional', () => {
+    const blank = { ...valid(), aadhar_number: '', pan_number: '', aadhar_image_url: '', pan_image_url: '', passport_photo_url: '' };
+    expect(schema.safeParse(blank).success).toBe(true);
+  });
+
+  it('holds an Aadhaar and a PAN that ARE filled in to the format the server stores', () => {
+    expect(errorAt({ ...valid(), aadhar_number: '1234' }, 'aadhar_number')).toBe('directory.hostEditor.errAadhaar');
+    expect(errorAt({ ...valid(), pan_number: 'nope' }, 'pan_number')).toBe('directory.venueEditor.errPan');
+    expect(schema.safeParse({ ...valid(), pan_number: 'abcde1234f' }).success).toBe(true);
+  });
+
+  it('bounds the document links', () => {
+    expect(errorAt({ ...valid(), passport_photo_url: 'x'.repeat(1001) }, 'passport_photo_url')).toBeTruthy();
+  });
+
+  it('accepts a bank account as the host editor does', () => {
+    expect(schema.safeParse({ ...valid(), bank_account: { ...valid().bank_account, account_number: '123456789012' } }).success).toBe(true);
+  });
+
   it('accepts a record with no clubs assigned yet', () => {
     expect(schema.safeParse({ ...valid(), club_ids: [] }).success).toBe(true);
   });

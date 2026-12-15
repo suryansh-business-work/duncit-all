@@ -15,9 +15,9 @@ import { commissionField } from '../../shared/commissionField';
  * server validates against, and a second regex here would be a second answer to
  * "is this a valid PAN" (rule 40).
  */
-const optional = (max: number) => z.string().trim().max(max).default('');
+export const optional = (max: number) => z.string().trim().max(max).default('');
 
-const bankSchema = z.object({
+export const bankSchema = z.object({
   payout_method: optional(30),
   account_holder_name: optional(120),
   account_number: optional(40),

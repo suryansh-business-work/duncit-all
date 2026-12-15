@@ -54,6 +54,7 @@
     "@duncit/user-context": "workspace:*",
     "@duncit/utils": "workspace:*",
     "@duncit/venue-food": "workspace:*",
+    "@duncit/verification": "workspace:*",
     "@duncit/whatsapp-groups": "workspace:*",
     "@hookform/resolvers": "^7.0.10",
     "@mui/x-date-pickers": "^9.18.0",

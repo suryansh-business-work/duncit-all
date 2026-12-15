@@ -1,15 +1,12 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
+import { destinationHash, openValidation, userFacingFailure } from '@modules/finance/bankCheck/bankCheck.razorpay';
 import { logs } from '@observability/log';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import {
-  createContact,
-  createFundAccount,
-  createFundAccountValidation,
   fetchFundAccountValidation,
-  isPayoutConfigured,
+  payoutSetupGaps,
   type FundAccountValidationSummary,
-  type PayoutDestination,
 } from '@modules/finance/payout/razorpayX.gateway';
 import type { BankAccountInput } from '@modules/finance/finance/bankAccount';
 import { BankCheckAttemptModel } from './bankCheckAttempt.model';
@@ -44,20 +41,20 @@ const STALE_START_MS = 10 * 60 * 1000;
 
 const TYPE = 'BANK_ACCOUNT' as const;
 
-/** Checks started in the last 24 hours. */
+/** The person's own checks in the last 24 hours — staff checks of their records do not count against them. */
 const attemptsUsed = (userId: string) =>
-  BankCheckAttemptModel.countDocuments({ user_id: new Types.ObjectId(userId), created_at: { $gte: new Date(Date.now() - DAY_MS) } });
+  BankCheckAttemptModel.countDocuments({
+    user_id: new Types.ObjectId(userId),
+    // null matches the rows written before checks carried a source.
+    source: { $in: ['USER', null] },
+    created_at: { $gte: new Date(Date.now() - DAY_MS) },
+  });
 
 /** Checks the person may still start today (never negative). `userId` must be a valid id. */
 export async function attemptsLeftToday(userId: string): Promise<number> {
   const [cap, used] = await Promise.all([settingsService.getBankVerificationDailyAttempts(), attemptsUsed(userId)]);
   return Math.max(0, cap - used);
 }
-
-const destinationOf = (bank: BankVerificationInput): PayoutDestination =>
-  bank.payout_method === 'UPI'
-    ? { kind: 'UPI', name: bank.account_holder_name, upi_id: bank.upi_id }
-    : { kind: 'BANK', name: bank.account_holder_name, account_number: bank.account_number, ifsc: bank.ifsc_code };
 
 /** What the bank's answer means for the verification. Pure. */
 export interface BankVerdict {
@@ -99,6 +96,7 @@ export async function applyValidation(validation: FundAccountValidationSummary):
     {
       $set: {
         state: verdict.state === 'FAILED' ? 'FAILED' : 'COMPLETED',
+        verdict: verdict.state,
         account_status: validation.account_status,
         registered_name: validation.registered_name,
         failure_reason: verdict.reason,
@@ -135,21 +133,11 @@ export async function applyValidation(validation: FundAccountValidationSummary):
   return 'APPLIED';
 }
 
-/** The message a person sees when Razorpay refused the request. Config problems stay in the log. */
-const REFUSED_PREFIX = 'RazorpayX rejected the request: ';
-
-function userFacingFailure(error: unknown): string {
-  if (error instanceof GraphQLError && error.extensions.razorpay_status === 400 && error.message.startsWith(REFUSED_PREFIX)) {
-    return `The bank details were refused: ${error.message.slice(REFUSED_PREFIX.length)}`;
-  }
-  return 'We could not check this account right now. Please try again later.';
-}
-
 /** Mark a check that never got an answer as failed, so the person may try again. */
 async function failCheck(userId: string, attemptId: Types.ObjectId, reason: string) {
   const now = new Date();
   await Promise.all([
-    BankCheckAttemptModel.updateOne({ _id: attemptId }, { $set: { state: 'FAILED', failure_reason: reason, completed_at: now } }),
+    BankCheckAttemptModel.updateOne({ _id: attemptId }, { $set: { state: 'FAILED', verdict: 'FAILED', failure_reason: reason, completed_at: now } }),
     UserVerificationModel.updateOne(
       { user_id: new Types.ObjectId(userId), type: TYPE, 'bank_check.attempt_id': attemptId, 'bank_check.state': 'IN_PROGRESS' },
       { $set: { status: 'REJECTED', reject_reason: reason, 'bank_check.state': 'FAILED', 'bank_check.failure_reason': reason, 'bank_check.checked_at': now } }
@@ -165,7 +153,10 @@ const exhausted = (cap: number) =>
 /** Start a ₹1 check for the bank account or UPI ID the person typed. */
 export async function startBankCheck(userId: string, raw: BankAccountInput): Promise<void> {
   const bank = bankVerificationInput(raw);
-  if (!(await isPayoutConfigured())) {
+  const gaps = await payoutSetupGaps();
+  if (gaps.length > 0) {
+    // Name what is missing for ops; the person only hears that it is unavailable.
+    logs.server.warn('verification', 'bank-check', { user_id: userId, missing: gaps, msg: 'bank verification is not set up' });
     throw new GraphQLError('Bank verification is not available right now. Please try again later.', {
       extensions: { code: 'SERVICE_UNAVAILABLE' },
     });
@@ -188,14 +179,17 @@ export async function startBankCheck(userId: string, raw: BankAccountInput): Pro
     user_id: new Types.ObjectId(userId),
     payout_method: bank.payout_method,
     destination_last4: destinationLast4(bank),
+    account_holder_name: bank.account_holder_name,
+    ifsc_code: bank.ifsc_code,
+    destination_hash: destinationHash(bank),
+    initiated_by: new Types.ObjectId(userId),
   });
   await logVerification({ user_id: userId, type: TYPE, vendor: 'RAZORPAY', action: 'BANK_CHECK', outcome: 'IN_PROGRESS', message: `₹1 check started (${bank.payout_method})`, detail_last4: destinationLast4(bank) });
 
   try {
-    const contactId = await createContact({ name: bank.account_holder_name, reference: `kyc:${userId}` });
-    const fundAccountId = await createFundAccount(contactId, destinationOf(bank));
-    const validation = await createFundAccountValidation({
-      fundAccountId,
+    const { contactId, fundAccountId, validation } = await openValidation({
+      bank,
+      contactReference: `kyc:${userId}`,
       reference: `kyc:${String(attemptId)}`,
       idempotencyKey: `kyc-${String(attemptId)}`,
     });

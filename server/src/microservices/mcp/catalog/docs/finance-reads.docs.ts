@@ -205,6 +205,27 @@ export const FINANCE_READ_DOCS: FieldDocs = {
     summary: 'One printed gift card order with its full history: payment, printing, shipping and delivery. Loyalty admin roles.',
     args: { id: 'The order id from loyalty_gift_card_orders_table.' },
   },
+  // ---------------------------------------------------------------- bank verification
+  'QUERY:bankChecksTable': {
+    summary: `Every ₹1 bank check sent through Razorpay: a person's own verification and the payout account saved on a host, venue, e-commerce brand or club admin, with who it was for, the name entered, the name at the bank and the result. Only the destination's last four characters are shown. ${FINANCE_ONLY}`,
+    args: { query: 'Search by name, record or account; filter source (USER, HOST, VENUE, ECOMM_BRAND, CLUB_ADMIN), state, verdict, payout_method or created_at; sort by created_at; paged.' },
+  },
+  'QUERY:bankCheck': {
+    summary: `One ₹1 bank check with its Razorpay contact, fund account and validation ids, who started it and how it ended. ${FINANCE_ONLY}`,
+    args: { id: 'The check id from finance_bank_checks_table.' },
+  },
+  'QUERY:recordBankCheck': {
+    summary: "Whether the payout account saved on a host, venue, e-commerce brand or club admin record is verified: NOT_VERIFIED, IN_PROGRESS, VERIFIED, NAME_MISMATCH or FAILED, for the details saved now. Allowed for the record's console editors, Finance, or the record's owner.",
+    args: { source: 'HOST, VENUE, ECOMM_BRAND or CLUB_ADMIN.', record_id: 'The record id.' },
+  },
+  'MUTATION:startRecordBankCheck': {
+    summary: "Sends ₹1 to the payout account SAVED on a host, venue, e-commerce brand or club admin record, through Razorpay, and compares the name at the bank with the holder name. It costs ₹1 and counts against the record's daily limit; an already-verified account is refused. The account is read from the record, never from the caller: save the details first. Needs the user's OK. Allowed for the record's console editors, Finance managers, or the record's owner.",
+    args: { source: 'HOST, VENUE, ECOMM_BRAND or CLUB_ADMIN.', record_id: 'The record id.' },
+  },
+  'MUTATION:refreshRecordBankCheck': {
+    summary: "Asks Razorpay for the answer to the record's running ₹1 check and returns its status. Free. Same access as startRecordBankCheck.",
+    args: { source: 'HOST, VENUE, ECOMM_BRAND or CLUB_ADMIN.', record_id: 'The record id.' },
+  },
   'QUERY:giftCardOrderStats': {
     summary: `The printed gift card order tiles: paid orders and their value, awaiting payment, to print, to ship, in transit, delivered, returned or lost, and needing attention. Loyalty admin roles. ${UNRECONCILED}`,
   },

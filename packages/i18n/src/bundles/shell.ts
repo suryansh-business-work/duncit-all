@@ -1455,6 +1455,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       withdrawalLogs: 'Withdrawal Logs',
       sendMoney: 'Send Money',
       sendMoneyLogs: 'Send Money Logs',
+      bankVerification: 'Bank Verification',
       groupOverview: 'Overview',
       groupPodSettlements: 'Pods & Settlements',
       groupPayments: 'Payments',

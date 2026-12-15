@@ -37,6 +37,13 @@ export const clubAdminProfileTypeDefs = /* GraphQL */ `
     super_category_id: ID
     category_id: ID
     sub_category_id: ID
+    aadhar_number: String!
+    pan_number: String!
+    aadhar_image_url: String!
+    pan_image_url: String!
+    passport_photo_url: String!
+    "Where this admin's pay is sent. Check it with startRecordBankCheck."
+    bank_account: BankAccountVerification!
     "Every club this admin runs. Empty until clubs are assigned in Review."
     assigned_clubs: [ClubAdminAssignedClub!]!
     "DRAFT until reviewed, then APPROVED or REJECTED."
@@ -68,6 +75,13 @@ export const clubAdminProfileTypeDefs = /* GraphQL */ `
     category_id: ID
     sub_category_id: ID
     commission_pct: Float
+    "Omitted = unchanged."
+    aadhar_number: String
+    pan_number: String
+    aadhar_image_url: String
+    pan_image_url: String
+    passport_photo_url: String
+    bank_account: BankAccountVerificationInput
   }
 
   "What a backfill run did, so an operator can see it worked."

@@ -8,6 +8,10 @@ import { clubAdminRecord } from '../../fixtures';
 import { CLUB_ADMIN_DETAIL } from '../../../src/club-admins/queries';
 import ClubAdminDetailsPage from '../../../src/club-admins/detail/ClubAdminDetailsPage';
 
+vi.mock('@duncit/verification/mui', () => ({
+  RecordBankCheck: ({ source, recordId }: { source: string; recordId: string }) => <div data-testid="record-check">{`${source}:${recordId}`}</div>,
+}));
+
 const tables = vi.hoisted(() => ({ fetchers: new Map<string, ReturnType<typeof vi.fn>>() }));
 vi.mock('@duncit/table', async () => {
   const { TableStandIn } = await import('../../../src/hosts/__tests__/table-stand-in');
@@ -51,6 +55,14 @@ beforeEach(() => {
 });
 
 describe('ClubAdminDetailsPage', () => {
+  it('reads the documents and the payout account, with the ₹1 check of the saved account', async () => {
+    renderPage([detailMock(payload())]);
+    expect(await screen.findByText('Aadhaar number')).toBeInTheDocument();
+    expect(screen.getByText('499118665246')).toBeInTheDocument();
+    expect(screen.getByText('HDFC0001234')).toBeInTheDocument();
+    expect(screen.getByTestId('record-check')).toHaveTextContent(`CLUB_ADMIN:${ADMIN_ID}`);
+  });
+
   it('spins while loading, then heads the page with the admin, their status and live state', async () => {
     renderPage([detailMock(payload())]);
 

@@ -29,7 +29,10 @@ function maskedDestination(account: BankLike): string {
 }
 
 /** Who gets paid through this record. */
-export type BankAudience = 'HOST' | 'VENUE';
+export type BankAudience = 'HOST' | 'VENUE' | 'CLUB_ADMIN';
+
+/** The WhatsApp template per audience; a Club Admin is told by email only, until a template is provisioned. */
+const WHATSAPP_EVENT = { HOST: 'HOST_BANK_DETAILS_CHANGED', VENUE: 'VENUE_BANK_DETAILS_CHANGED' } as const;
 
 /**
  * Tell a partner the account their payouts go to was changed.
@@ -66,13 +69,15 @@ export async function alertBankAccountChanged(input: {
             vars: { name, account: destination, when: appDateTime(changedAt), contact_url: contactUrl },
           })
         : null,
-      whatsappService.send({
-        event: input.audience === 'HOST' ? 'HOST_BANK_DETAILS_CHANGED' : 'VENUE_BANK_DETAILS_CHANGED',
-        entityId: `${input.recordId}:${changedAt.getTime()}`,
-        user: users.get(input.userId ? input.userId.toString() : '') ?? null,
-        name,
-        params: [name, destination, contactUrl],
-      }),
+      input.audience === 'CLUB_ADMIN'
+        ? null
+        : whatsappService.send({
+            event: WHATSAPP_EVENT[input.audience],
+            entityId: `${input.recordId}:${changedAt.getTime()}`,
+            user: users.get(input.userId ? input.userId.toString() : '') ?? null,
+            name,
+            params: [name, destination, contactUrl],
+          }),
     ]);
   } catch (error) {
     logs.server.error('bankAccount', 'alertBankAccountChanged', { error, record_id: input.recordId });

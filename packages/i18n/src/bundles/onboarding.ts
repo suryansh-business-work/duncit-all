@@ -43,6 +43,9 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
       upiId: 'UPI ID',
     },
     clubAdmins: {
+      documentsAndPayout: 'Documents and payout',
+      invalidAadhaar: 'Aadhaar must be 12 digits',
+      invalidPan: 'PAN must look like ABCDE1234F',
       assignedClubs: 'Assigned clubs',
       assignedClubs2: 'Assigned Clubs',
       clubAdminId: 'Club Admin ID',

@@ -49,6 +49,31 @@ describe('clubAdminToValues', () => {
   });
 });
 
+describe('club admin documents and payout', () => {
+  it('carries the documents and the account onto the form', () => {
+    const values = clubAdminToValues(clubAdminRecord);
+    expect(values).toMatchObject({
+      aadhar_number: '499118665246',
+      pan_number: 'ABCDE1234F',
+      passport_photo_url: 'https://ik.imagekit.io/duncit/club-admins/photo-42.jpg',
+      bank_account: { payout_method: 'IMPS', account_number: '123456789012', ifsc_code: 'HDFC0001234' },
+    });
+  });
+
+  it('reads an account with no method yet as an empty one', () => {
+    const values = clubAdminToValues({ ...clubAdminRecord, bank_account: { ...clubAdminRecord.bank_account, payout_method: null } });
+    expect(values.bank_account.payout_method).toBe('');
+  });
+
+  it('sends the documents and the account with the details, and no empty method', () => {
+    const input = valuesToClubAdminInput(clubAdminToValues(clubAdminRecord), false);
+    expect(input).toMatchObject({ aadhar_number: '499118665246', pan_number: 'ABCDE1234F', pan_image_url: '' });
+    expect(input.bank_account).toMatchObject({ payout_method: 'IMPS', account_holder_name: 'Kabir Sethi' });
+    const none = valuesToClubAdminInput({ ...clubAdminToValues(clubAdminRecord), bank_account: { ...clubAdminToValues(clubAdminRecord).bank_account, payout_method: '' } }, false);
+    expect(none.bank_account.payout_method).toBeUndefined();
+  });
+});
+
 describe('valuesToClubAdminInput', () => {
   it('includes the commission for somebody who can govern', () => {
     const input = valuesToClubAdminInput(clubAdminToValues(clubAdminRecord), true);

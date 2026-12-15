@@ -1,5 +1,5 @@
 import type { GraphQLContext } from '@context';
-import { requireRole } from '@middleware/rbac';
+import { hasRole, requireRole } from '@middleware/rbac';
 import {
   consoleEditors,
   consoleGovernors,
@@ -7,6 +7,7 @@ import {
   consoleReaders,
 } from '@modules/portals/console-access';
 import { clubAdminProfileService } from './clubAdminProfile.service';
+import { redactClubAdminIdentity } from './clubAdminProfile.documents';
 import type { TableQueryInput } from '@utils/table-query';
 import { GraphQLError } from 'graphql';
 
@@ -34,17 +35,20 @@ const DEVELOPER_DELETE = ['SUPER_ADMIN', 'DEVELOPERS_MANAGER'];
 
 export const clubAdminProfileResolvers = {
   Query: {
-    clubAdminProfilesTable: (
+    clubAdminProfilesTable: async (
       _p: unknown,
       args: { query?: TableQueryInput | null },
       ctx: GraphQLContext
     ) => {
-      requireRole(ctx, CA_IN_CLUB_READ);
-      return clubAdminProfileService.table(args.query);
+      const user = requireRole(ctx, CA_IN_CLUB_READ);
+      const page = await clubAdminProfileService.table(args.query);
+      // A club's page lists its admins; only the Club Admins console sees their documents.
+      return hasRole(user, CA_READ) ? page : { ...page, rows: page.rows.map(redactClubAdminIdentity) };
     },
-    clubAdminProfile: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, CA_IN_CLUB_READ);
-      return clubAdminProfileService.byId(args.id);
+    clubAdminProfile: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, CA_IN_CLUB_READ);
+      const row = await clubAdminProfileService.byId(args.id);
+      return row && !hasRole(user, CA_READ) ? redactClubAdminIdentity(row) : row;
     },
     clubAdminMatchingClubs: (
       _p: unknown,

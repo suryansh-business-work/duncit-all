@@ -17,6 +17,8 @@ import { parseApiError } from '@duncit/utils';
 import { UPDATE_CLUB_ADMIN, type ClubAdminRow } from './queries';
 import { useTranslation } from '@duncit/app-settings';
 import { commissionText, commissionValue, isCommissionText } from '@duncit/utils';
+import ClubAdminDocumentsFields from './ClubAdminDocumentsFields';
+import { documentsInput, documentsOf, validateDocuments, type ClubAdminDocuments } from './clubAdminDocuments';
 
 interface Props {
   row: ClubAdminRow | null;
@@ -40,6 +42,8 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
   const [phone, setPhone] = useState('');
   const [commission, setCommission] = useState('');
   const [category, setCategory] = useState<AdminCategoryValue>(EMPTY_CATEGORY);
+  const [docs, setDocs] = useState<ClubAdminDocuments | null>(null);
+  const [showDocErrors, setShowDocErrors] = useState(false);
   const [error, setError] = useState('');
   const [save, { loading }] = useMutation<any>(UPDATE_CLUB_ADMIN);
 
@@ -58,13 +62,20 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
       category_name: str(row.category),
       sub_name: str(row.sub_category),
     });
+    setDocs(documentsOf(row));
+    setShowDocErrors(false);
     setError('');
   }, [row]);
 
   const commissionValid = isCommissionText(commission);
+  const docErrors = docs ? validateDocuments(docs) : {};
 
   const onSave = async () => {
-    if (!row || !commissionValid) return;
+    if (!row || !docs || !commissionValid) return;
+    if (Object.keys(docErrors).length > 0) {
+      setShowDocErrors(true);
+      return;
+    }
     setError('');
     try {
       await save({
@@ -80,6 +91,7 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
             category_id: category.category_id || null,
             sub_category_id: category.sub_id || null,
             commission_pct: commissionValue(commission),
+            ...documentsInput(docs),
           },
         },
       });
@@ -160,6 +172,15 @@ export default function ClubAdminEditDialog({ row, onClose, onSaved }: Readonly<
               input: { endAdornment: <InputAdornment position="end">%</InputAdornment> }
             }}
           />
+
+          {docs && (
+            <ClubAdminDocumentsFields
+              value={docs}
+              onChange={setDocs}
+              errors={showDocErrors ? docErrors : {}}
+              clubAdminId={row.id}
+            />
+          )}
         </Stack>
       </DialogContent>
 

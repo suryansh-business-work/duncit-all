@@ -1,5 +1,6 @@
 import { EMPTY_CATEGORY, type AdminCategoryValue } from '@duncit/category';
 import type { ClubAdminStatus } from '../queries';
+import { blankBankValues, type VenueBankValues } from '../../venues/editor/types';
 
 /**
  * A Club Admin record, as one form.
@@ -28,6 +29,13 @@ export interface ClubAdminFormValues {
 
   /** The clubs this admin runs, as club ids. */
   club_ids: string[];
+
+  aadhar_number: string;
+  pan_number: string;
+  aadhar_image_url: string;
+  pan_image_url: string;
+  passport_photo_url: string;
+  bank_account: VenueBankValues;
 }
 
 export const blankClubAdminValues: ClubAdminFormValues = {
@@ -41,4 +49,10 @@ export const blankClubAdminValues: ClubAdminFormValues = {
   is_active: true,
   commission_pct: '',
   club_ids: [],
+  aadhar_number: '',
+  pan_number: '',
+  aadhar_image_url: '',
+  pan_image_url: '',
+  passport_photo_url: '',
+  bank_account: blankBankValues,
 };

@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { formatDateTime } from '@duncit/app-settings';
 import HostOverviewTab from '../HostOverviewTab';
 import { hostRecord } from '../../../../__tests__/fixtures';
+
+vi.mock('@duncit/verification/mui', () => ({
+  RecordBankCheck: ({ source, recordId }: { source: string; recordId: string }) => <div data-testid="record-check">{`${source}:${recordId}`}</div>,
+}));
 
 /** The value printed under a Fact's (or document's) label. */
 const valueUnder = (label: string) => screen.getByText(label).nextElementSibling;
@@ -40,6 +44,8 @@ describe('HostOverviewTab', () => {
     expect(valueUnder('IFSC code')).toHaveTextContent('—');
     expect(valueUnder('UPI ID')).toHaveTextContent('ananya@okhdfcbank');
     expect(valueUnder('Reviewer notes')).toHaveTextContent('Police verification checked.');
+    // The ₹1 check is of THIS host's saved account.
+    expect(screen.getByTestId('record-check')).toHaveTextContent(`HOST:${hostRecord.id}`);
   });
 
   it('says a host with no categories cannot be given a pod, and dashes every missing value', () => {

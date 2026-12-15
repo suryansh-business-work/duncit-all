@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import { InfoRow } from '@duncit/ui';
+import { RecordBankCheck } from '@duncit/verification/mui';
 import type { HostRow } from '../queries';
 import HostReviewDocument from './HostReviewDocument';
 import { useTranslation } from '@duncit/app-settings';
@@ -120,6 +121,7 @@ export default function HostReviewDetails({ host, formatDateTime }: Readonly<Pro
         />
         <InfoRow variant="inline" labelWidth={120} label="IFSC" value={dash(bank?.ifsc_code)} />
         <InfoRow variant="inline" labelWidth={120} label="UPI" value={dash(bank?.upi_id)} />
+        <RecordBankCheck source="HOST" recordId={host.id} />
       </Section>
 
       <Section title={t('onboarding.hosts.reviewHistory')}>

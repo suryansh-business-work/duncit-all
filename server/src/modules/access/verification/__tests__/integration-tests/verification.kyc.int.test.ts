@@ -2,8 +2,9 @@ const gateway = {
   createContact: jest.fn(),
   createFundAccount: jest.fn(),
   createFundAccountValidation: jest.fn(),
+  createVpaValidation: jest.fn(),
   fetchFundAccountValidation: jest.fn(),
-  isPayoutConfigured: jest.fn(),
+  payoutSetupGaps: jest.fn(),
 };
 
 jest.mock('@modules/finance/payout/razorpayX.gateway', () => ({
@@ -11,11 +12,13 @@ jest.mock('@modules/finance/payout/razorpayX.gateway', () => ({
   createContact: (...a: unknown[]) => gateway.createContact(...a),
   createFundAccount: (...a: unknown[]) => gateway.createFundAccount(...a),
   createFundAccountValidation: (...a: unknown[]) => gateway.createFundAccountValidation(...a),
+  createVpaValidation: (...a: unknown[]) => gateway.createVpaValidation(...a),
   fetchFundAccountValidation: (...a: unknown[]) => gateway.fetchFundAccountValidation(...a),
-  isPayoutConfigured: () => gateway.isPayoutConfigured(),
+  payoutSetupGaps: () => gateway.payoutSetupGaps(),
 }));
 
 import { GraphQLError } from 'graphql';
+import { logs } from '@observability/log';
 import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
 import { AppSettingsModel } from '@modules/platform/settings/settings.model';
@@ -62,7 +65,7 @@ beforeAll(async () => {
 
 beforeEach(() => {
   jest.clearAllMocks();
-  gateway.isPayoutConfigured.mockResolvedValue(true);
+  gateway.payoutSetupGaps.mockResolvedValue([]);
   gateway.createContact.mockResolvedValue('cont_1');
   gateway.createFundAccount.mockResolvedValue('fa_1');
   gateway.createFundAccountValidation.mockResolvedValue(validation());
@@ -205,11 +208,16 @@ describe('BANK_ACCOUNT — the ₹1 check', () => {
 
   it('checks a UPI ID with the holder name, and keeps only the UPI half', async () => {
     const userId = await seedUser();
-    gateway.createFundAccountValidation.mockResolvedValue(
-      validation({ status: 'completed', account_status: 'active', registered_name: 'ASHA RAO' })
-    );
+    gateway.createVpaValidation.mockResolvedValue({
+      contactId: 'cont_9',
+      fundAccountId: 'fa_9',
+      validation: validation({ status: 'completed', account_status: 'active', registered_name: 'ASHA RAO' }),
+    });
     const row = await verificationService.submitBank(userId, { payout_method: 'UPI', account_holder_name: 'Asha Rao', upi_id: 'asha@okhdfc', account_number: '999999999' });
-    expect(gateway.createFundAccount).toHaveBeenCalledWith('cont_1', { kind: 'UPI', name: 'Asha Rao', upi_id: 'asha@okhdfc' });
+    // A UPI ID is one Razorpay call (contact and VPA fund account inline), never the bank three-step.
+    expect(gateway.createVpaValidation).toHaveBeenCalledWith(expect.objectContaining({ name: 'Asha Rao', upiId: 'asha@okhdfc' }));
+    expect(gateway.createContact).not.toHaveBeenCalled();
+    expect(gateway.createFundAccountValidation).not.toHaveBeenCalled();
     expect(row).toMatchObject({ status: 'APPROVED', bank: { payout_method: 'UPI', upi_id: 'asha@okhdfc', account_number: '' } });
   });
 
@@ -254,11 +262,18 @@ describe('BANK_ACCOUNT — the ₹1 check', () => {
     expect(await BankCheckAttemptModel.countDocuments({ user_id: new Types.ObjectId(userId) })).toBe(1);
   });
 
-  it('refuses when Razorpay payouts are not set up, and records no attempt', async () => {
+  it('refuses when Razorpay payouts are not set up, names the missing setting for ops, and records no attempt', async () => {
     const userId = await seedUser();
-    gateway.isPayoutConfigured.mockResolvedValue(false);
-    expect(await codeOf(verificationService.submitBank(userId, imps))).toMatchObject({ code: 'SERVICE_UNAVAILABLE' });
+    const warn = jest.spyOn(logs.server, 'warn');
+    gateway.payoutSetupGaps.mockResolvedValue(['RAZORPAYX_ACCOUNT_NUMBER']);
+    expect(await codeOf(verificationService.submitBank(userId, imps))).toEqual({
+      code: 'SERVICE_UNAVAILABLE',
+      message: 'Bank verification is not available right now. Please try again later.',
+    });
+    expect(warn).toHaveBeenCalledWith('verification', 'bank-check', expect.objectContaining({ user_id: userId, missing: ['RAZORPAYX_ACCOUNT_NUMBER'] }));
+    expect(gateway.createContact).not.toHaveBeenCalled();
     expect(await BankCheckAttemptModel.countDocuments({ user_id: new Types.ObjectId(userId) })).toBe(0);
+    warn.mockRestore();
   });
 
   it('refuses incomplete details before anything is spent', async () => {
@@ -266,7 +281,7 @@ describe('BANK_ACCOUNT — the ₹1 check', () => {
     expect(await codeOf(verificationService.submitBank(userId, { payout_method: 'IMPS', account_holder_name: 'Asha' }))).toMatchObject({
       code: 'BAD_USER_INPUT',
     });
-    expect(gateway.isPayoutConfigured).not.toHaveBeenCalled();
+    expect(gateway.payoutSetupGaps).not.toHaveBeenCalled();
   });
 
   it('fetches the answer when the person asks for the status', async () => {

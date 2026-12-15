@@ -78,6 +78,8 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // Sends ₹1 to a partner's saved bank account or UPI ID through Razorpay: real money leaves Duncit.
+  'startRecordBankCheck',
   // Pushes a notice to every phone on an older version of an app: real people, at once.
   'notifyOutdatedAppUsers',
   // Rewrites an app's public page on Google Play or the App Store: what everyone browsing the store sees.

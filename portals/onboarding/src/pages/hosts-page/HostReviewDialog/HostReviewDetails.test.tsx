@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import HostReviewDetails from './HostReviewDetails';
 import type { HostRow } from '../queries';
+
+vi.mock('@duncit/verification/mui', () => ({
+  RecordBankCheck: ({ source, recordId }: { source: string; recordId: string }) => <div data-testid="record-check">{`${source}:${recordId}`}</div>,
+}));
 
 const formatDateTime = (value: string) => `fmt(${value})`;
 
@@ -45,6 +49,7 @@ describe('HostReviewDetails', () => {
     expect(screen.getByText('ABCDE1234F')).toBeInTheDocument();
     expect(screen.getByText('12 MG Road, Bengaluru')).toBeInTheDocument();
     expect(screen.getByText('Docs verified on call.')).toBeInTheDocument();
+    expect(screen.getByTestId('record-check')).toHaveTextContent('HOST:h1');
   });
 
   it('routes every timestamp through the admin-configured formatter', () => {

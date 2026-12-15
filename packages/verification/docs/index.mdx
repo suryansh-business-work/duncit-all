@@ -257,6 +257,23 @@ bankAttemptsExhausted(row); // bank_attempts_left === 0 → the form explains an
 The daily cap (3 by default) is set in Onboarding › Verification › Settings
 (`updateVerificationSettings`). A null count is never read as zero: the server refuses anyway.
 
+## Payout accounts saved on a record
+
+A host, venue, e-commerce brand or club admin keeps its payout account on the record, so the ₹1
+check runs against the account SAVED there, never one sent by the client. `RecordBankCheck`
+(`@duncit/verification/mui`) takes `source` (one of `BANK_RECORD_SOURCES`) and `recordId` and draws
+the chip, the button and the result; the Onboarding portal, the entity consoles and the Club Admins
+portal all mount it.
+
+```tsx
+<RecordBankCheck source="CLUB_ADMIN" recordId={clubAdmin.id} />
+```
+
+`RECORD_CHECK_META` maps each status to its copy key and tone, and `canStartRecordCheck(check)` is
+the one rule for offering the button (details complete, nothing running, not already verified).
+Editing the saved account makes the server answer NOT_VERIFIED again. Finance sees every check in
+Finance › Bank Verification.
+
 ## Phone and WhatsApp numbers
 
 Two more rows prove the numbers already on the account: PHONE by an SMS code (MSG91) and

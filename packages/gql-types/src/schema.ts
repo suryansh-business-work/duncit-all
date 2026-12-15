@@ -5902,6 +5902,62 @@ export type BankChangeRequestInput = {
   proof_url: Scalars['String']['input'];
 };
 
+/** A check with its Razorpay references. */
+export type BankCheckDetail = {
+  __typename?: 'BankCheckDetail';
+  account_holder_name: Scalars['String']['output'];
+  account_status: Scalars['String']['output'];
+  completed_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  destination_last4: Scalars['String']['output'];
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  ifsc_code: Scalars['String']['output'];
+  /** Who started the check. */
+  initiated_by_name: Scalars['String']['output'];
+  payout_method: Scalars['String']['output'];
+  razorpay_contact_id: Scalars['String']['output'];
+  razorpay_fund_account_id: Scalars['String']['output'];
+  razorpay_validation_id: Scalars['String']['output'];
+  record_id?: Maybe<Scalars['ID']['output']>;
+  record_label: Scalars['String']['output'];
+  /** The holder name as the bank or UPI app has it. */
+  registered_name: Scalars['String']['output'];
+  /** USER (a person's own verification) or a BankRecordSource. */
+  source: Scalars['String']['output'];
+  /** IN_PROGRESS, VERIFIED, NAME_MISMATCH, FAILED or COMPLETED (a check from before the answer was stored). */
+  status: Scalars['String']['output'];
+  user_email: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  user_name: Scalars['String']['output'];
+  /** The person's BANK_ACCOUNT verification status, for a USER check. */
+  verification_status?: Maybe<Scalars['String']['output']>;
+};
+
+/** One ₹1 bank check, for the Finance console. Only the destination's last four characters are kept. */
+export type BankCheckRow = {
+  __typename?: 'BankCheckRow';
+  account_holder_name: Scalars['String']['output'];
+  completed_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  destination_last4: Scalars['String']['output'];
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  ifsc_code: Scalars['String']['output'];
+  payout_method: Scalars['String']['output'];
+  record_id?: Maybe<Scalars['ID']['output']>;
+  record_label: Scalars['String']['output'];
+  /** The holder name as the bank or UPI app has it. */
+  registered_name: Scalars['String']['output'];
+  /** USER (a person's own verification) or a BankRecordSource. */
+  source: Scalars['String']['output'];
+  /** IN_PROGRESS, VERIFIED, NAME_MISMATCH, FAILED or COMPLETED (a check from before the answer was stored). */
+  status: Scalars['String']['output'];
+  user_email: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  user_name: Scalars['String']['output'];
+};
+
 /** Where the ₹1 bank check stands: IN_PROGRESS (waiting for the bank), MATCHED (confirmed, name matched — approved), MISMATCH (confirmed under another name — an admin decides), FAILED (the bank could not confirm the account). */
 export type BankCheckState =
   | 'FAILED'
@@ -5909,10 +5965,25 @@ export type BankCheckState =
   | 'MATCHED'
   | 'MISMATCH';
 
+export type BankCheckTablePage = {
+  __typename?: 'BankCheckTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<BankCheckRow>;
+  total: Scalars['Int']['output'];
+};
+
 export type BankPayoutMethod =
   | 'IMPS'
   | 'NEFT'
   | 'UPI';
+
+/** The partner records whose saved payout account can be checked. */
+export type BankRecordSource =
+  | 'CLUB_ADMIN'
+  | 'ECOMM_BRAND'
+  | 'HOST'
+  | 'VENUE';
 
 /** A bank account (IMPS / NEFT: holder, number, IFSC) or a UPI ID (holder, UPI ID) to verify with Razorpay's ₹1 check. */
 export type BankVerificationInput = {
@@ -9853,8 +9924,12 @@ export type ClubAdminKpis = {
  */
 export type ClubAdminProfile = {
   __typename?: 'ClubAdminProfile';
+  aadhar_image_url: Scalars['String']['output'];
+  aadhar_number: Scalars['String']['output'];
   /** Every club this admin runs. Empty until clubs are assigned in Review. */
   assigned_clubs: Array<ClubAdminAssignedClub>;
+  /** Where this admin's pay is sent. Check it with startRecordBankCheck. */
+  bank_account: BankAccountVerification;
   category?: Maybe<Scalars['String']['output']>;
   category_id?: Maybe<Scalars['ID']['output']>;
   /** Immutable public id, e.g. CADM-000001. */
@@ -9869,6 +9944,9 @@ export type ClubAdminProfile = {
   is_active: Scalars['Boolean']['output'];
   /** When onboarding completed. */
   joined_at?: Maybe<Scalars['String']['output']>;
+  pan_image_url: Scalars['String']['output'];
+  pan_number: Scalars['String']['output'];
+  passport_photo_url: Scalars['String']['output'];
   phone: Scalars['String']['output'];
   /** The onboarding meeting request this came from. */
   request_no?: Maybe<Scalars['String']['output']>;
@@ -30572,6 +30650,8 @@ export type Mutation = {
   refreshGiftCardOrderTracking: GiftCardAdminOrder;
   /** Ops: pull the latest tracking from ShipRocket. */
   refreshProductOrderTracking: ProductOrder;
+  /** Ask Razorpay for the answer to the record's running check. */
+  refreshRecordBankCheck: RecordBankCheck;
   /** Ask the network about a campaign's posts now, whether it still has them included, and bring its links and its state up to date. */
   refreshSocialCampaignInsights: SocialCampaignInsights;
   /** Read the person's photo and name from the network again. Refused with LOOKUP_FAILED when it does not give them. */
@@ -31810,6 +31890,11 @@ export type Mutation = {
    * the scan.
    */
   startMediaOrganizer: BackgroundJob;
+  /**
+   * Send the ₹1 check to the payout account saved on the record. It costs ₹1 and
+   * counts against the record's daily limit.
+   */
+  startRecordBankCheck: RecordBankCheck;
   startRecordedUserCall: UserContactAction;
   /** Reel Studio's browser tab: an export has started rendering. */
   startReelExport: ReelExport;
@@ -37516,6 +37601,12 @@ export type MutationRefreshProductOrderTrackingArgs = {
 };
 
 
+export type MutationRefreshRecordBankCheckArgs = {
+  record_id: Scalars['ID']['input'];
+  source: BankRecordSource;
+};
+
+
 export type MutationRefreshSocialCampaignInsightsArgs = {
   id: Scalars['ID']['input'];
 };
@@ -40310,6 +40401,12 @@ export type MutationStartIgLeadSearchArgs = {
 export type MutationStartMediaOrganizerArgs = {
   dry_run: Scalars['Boolean']['input'];
   url?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationStartRecordBankCheckArgs = {
+  record_id: Scalars['ID']['input'];
+  source: BankRecordSource;
 };
 
 
@@ -52413,6 +52510,9 @@ export type Query = {
   backoutRefundRequestsTable: BackoutRefundRequestTablePage;
   badge?: Maybe<Badge>;
   badges: Array<Badge>;
+  bankCheck?: Maybe<BankCheckDetail>;
+  /** Every ₹1 bank check (Finance). */
+  bankChecksTable: BankCheckTablePage;
   /** Resolve a booking deep link. Only the user who owns the booking may read it. */
   bookingDetail: BookingDetail;
   /** A single callback request by id — backs the agent callback detail page (deep-linkable). */
@@ -54577,6 +54677,8 @@ export type Query = {
   rateLimitStats: RateLimitStats;
   /** Every system that has called, with what it has spent. */
   rateLimitSystems: Array<RateLimitSystem>;
+  /** Whether the payout account saved on a partner record is verified. */
+  recordBankCheck: RecordBankCheck;
   /**
    * Retired with recurring pods: always refused. Kept so installed apps get a clear message.
    * @deprecated Recurring pods are retired.
@@ -56359,6 +56461,16 @@ export type QueryBadgeArgs = {
 
 export type QueryBadgesArgs = {
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryBankCheckArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryBankChecksTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -60850,6 +60962,12 @@ export type QueryRateLimitRulesTableArgs = {
 };
 
 
+export type QueryRecordBankCheckArgs = {
+  record_id: Scalars['ID']['input'];
+  source: BankRecordSource;
+};
+
+
 export type QueryRecurringCheckoutQuoteArgs = {
   input: RecurringCheckoutQuoteInput;
 };
@@ -63557,6 +63675,23 @@ export type RecordAppEventInput = {
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** Where the ₹1 check of a record's saved account stands. */
+export type RecordBankCheck = {
+  __typename?: 'RecordBankCheck';
+  account_holder_name: Scalars['String']['output'];
+  /** False until the saved payout details are complete. */
+  can_check: Scalars['Boolean']['output'];
+  checked_at?: Maybe<Scalars['String']['output']>;
+  destination_last4: Scalars['String']['output'];
+  failure_reason: Scalars['String']['output'];
+  record_id: Scalars['ID']['output'];
+  /** The holder name as the bank or UPI app has it. */
+  registered_name: Scalars['String']['output'];
+  source: BankRecordSource;
+  /** NOT_VERIFIED, IN_PROGRESS, VERIFIED, NAME_MISMATCH or FAILED — for the details saved now. */
+  status: Scalars['String']['output'];
+};
+
 export type RecordUserContactActionInput = {
   duration_seconds?: InputMaybe<Scalars['Int']['input']>;
   notes?: InputMaybe<Scalars['String']['input']>;
@@ -65855,7 +65990,7 @@ export type SendMoneyTransfer = {
   __typename?: 'SendMoneyTransfer';
   account_holder_name: Scalars['String']['output'];
   account_number: Scalars['String']['output'];
-  /** HOST, VENUE, ECOMM_BRAND or USER (the person's own ₹1-checked account) for a verified account; CUSTOM for one typed into Send Money. */
+  /** HOST, VENUE, ECOMM_BRAND, CLUB_ADMIN or USER (the person's own ₹1-checked account) for a verified account; CUSTOM for one typed into Send Money. */
   account_source: Scalars['String']['output'];
   amount: Scalars['Float']['output'];
   approved_by_name: Scalars['String']['output'];
@@ -78478,10 +78613,17 @@ export type UpdateChallengeToolPresetInput = {
 };
 
 export type UpdateClubAdminProfileInput = {
+  aadhar_image_url?: InputMaybe<Scalars['String']['input']>;
+  /** Omitted = unchanged. */
+  aadhar_number?: InputMaybe<Scalars['String']['input']>;
+  bank_account?: InputMaybe<BankAccountVerificationInput>;
   category_id?: InputMaybe<Scalars['ID']['input']>;
   commission_pct?: InputMaybe<Scalars['Float']['input']>;
   email?: InputMaybe<Scalars['String']['input']>;
   full_name?: InputMaybe<Scalars['String']['input']>;
+  pan_image_url?: InputMaybe<Scalars['String']['input']>;
+  pan_number?: InputMaybe<Scalars['String']['input']>;
+  passport_photo_url?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
   sub_category_id?: InputMaybe<Scalars['ID']['input']>;
   super_category_id?: InputMaybe<Scalars['ID']['input']>;

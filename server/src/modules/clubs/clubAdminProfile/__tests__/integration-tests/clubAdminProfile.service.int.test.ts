@@ -10,6 +10,12 @@ jest.mock('@config/url-configs', () => ({
   getUrlConfigs: jest.fn().mockResolvedValue({ partnersUrl: 'https://partners.example.test' }),
 }));
 
+const alertBankAccountChanged = jest.fn().mockResolvedValue(undefined);
+jest.mock('@modules/finance/finance/bankAccount.notify', () => ({
+  ...jest.requireActual('@modules/finance/finance/bankAccount.notify'),
+  alertBankAccountChanged: (...a: unknown[]) => alertBankAccountChanged(...a),
+}));
+
 import { Types } from 'mongoose';
 import { clubAdminProfileService } from '../../clubAdminProfile.service';
 import { ClubAdminProfileModel } from '../../clubAdminProfile.model';
@@ -239,6 +245,61 @@ describe('update', () => {
       sub_category: 'Chess',
       commission_pct: null,
     });
+  });
+});
+
+describe('update — documents and payout account', () => {
+  const bank = { payout_method: 'IMPS', account_holder_name: 'Asha Rao', account_number: '123456789012', ifsc_code: 'HDFC0001234', upi_id: '' };
+
+  it('saves the documents and the account, and reads them back', async () => {
+    const doc = await makeProfile({ full_name: 'Asha' });
+    const row = await clubAdminProfileService.update(String(doc._id), {
+      aadhar_number: '4991 1866 5246',
+      pan_number: 'abcde1234f',
+      aadhar_image_url: 'https://cdn.duncit.com/a.png',
+      passport_photo_url: 'https://cdn.duncit.com/p.png',
+      bank_account: bank,
+    });
+    expect(row).toMatchObject({
+      aadhar_number: '499118665246',
+      pan_number: 'ABCDE1234F',
+      aadhar_image_url: 'https://cdn.duncit.com/a.png',
+      pan_image_url: '',
+      passport_photo_url: 'https://cdn.duncit.com/p.png',
+      bank_account: { payout_method: 'IMPS', account_number: '123456789012' },
+    });
+  });
+
+  it('leaves the record untouched when a document is invalid', async () => {
+    const doc = await makeProfile({ full_name: 'Keep' });
+    await expect(clubAdminProfileService.update(String(doc._id), { full_name: 'Changed', pan_number: 'BAD' })).rejects.toThrow();
+    expect((await ClubAdminProfileModel.findById(doc._id).lean())?.full_name).toBe('Keep');
+  });
+
+  it('tells an approved admin when their payout account moves, and not when it is just resaved', async () => {
+    const doc = await makeProfile({ full_name: 'Asha', status: 'APPROVED', email: 'asha@example.com' });
+    await clubAdminProfileService.update(String(doc._id), { bank_account: bank });
+    expect(alertBankAccountChanged).toHaveBeenCalledWith(expect.objectContaining({ audience: 'CLUB_ADMIN', recordId: String(doc._id), email: 'asha@example.com' }));
+
+    alertBankAccountChanged.mockClear();
+    await clubAdminProfileService.update(String(doc._id), { bank_account: bank, full_name: 'Asha R' });
+    expect(alertBankAccountChanged).not.toHaveBeenCalled();
+  });
+
+  it('stays quiet for a draft record filling its details in, and for a nameless approved one', async () => {
+    const draft = await makeProfile({ status: 'DRAFT' });
+    await clubAdminProfileService.update(String(draft._id), { bank_account: bank });
+    expect(alertBankAccountChanged).not.toHaveBeenCalled();
+
+    const live = await ClubAdminProfileModel.collection.insertOne({ _id: new Types.ObjectId(), user_id: new Types.ObjectId(), status: 'APPROVED' } as never);
+    await clubAdminProfileService.update(String(live.insertedId), { bank_account: bank });
+    expect(alertBankAccountChanged).toHaveBeenCalledWith(expect.objectContaining({ name: '', email: '' }));
+  });
+
+  it('reads a record saved before these fields existed as empty strings', async () => {
+    const raw = await ClubAdminProfileModel.collection.insertOne({ _id: new Types.ObjectId(), user_id: new Types.ObjectId(), full_name: 'Old' } as never);
+    const row = await clubAdminProfileService.byId(String(raw.insertedId));
+    expect(row).toMatchObject({ aadhar_number: '', pan_number: '', aadhar_image_url: '', pan_image_url: '', passport_photo_url: '' });
   });
 });
 

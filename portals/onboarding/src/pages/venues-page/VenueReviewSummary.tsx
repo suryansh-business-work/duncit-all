@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { Box, Chip, Link, Paper, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { venueCategoryPaths } from '@duncit/utils';
+import { RecordBankCheck } from '@duncit/verification/mui';
 
 export interface VenueReviewSummaryProps {
   active: any;
@@ -53,6 +54,7 @@ export default function VenueReviewSummary({ active }: Readonly<VenueReviewSumma
           {locationLine}
           {active?.postal_code ? ` · PIN ${active.postal_code}` : ''}
         </Typography>
+        {active?.id && <RecordBankCheck source="VENUE" recordId={active.id} />}
       </Paper>
 
       {documents.length > 0 && (

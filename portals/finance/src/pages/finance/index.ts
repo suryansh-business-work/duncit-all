@@ -32,3 +32,4 @@ export { default as ExpenseSettingsPage } from './expense-settings-page';
 export { default as SlackAlertsPage } from './slack-alerts-page';
 export { default as PayoutCyclesPage } from './PayoutCyclesPage';
 export { default as StartupDashboardPage } from './startup-dashboard';
+export { default as BankChecksPage, BankCheckDetailPage } from './bank-checks-page';

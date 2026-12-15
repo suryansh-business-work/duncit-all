@@ -1,5 +1,6 @@
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import { useTranslation } from '@duncit/shell';
+import { RecordBankCheck } from '@duncit/verification/mui';
 import type { Control } from 'react-hook-form';
 import SectionCard from '../../detail/SectionCard';
 import PayoutFields from '../../../shared/PayoutFields';
@@ -16,7 +17,8 @@ import { sectionAnchor } from './venue-editor-sections';
  */
 export default function PayoutSection({
   control,
-}: Readonly<{ control: Control<VenueFormValues> }>) {
+  venueId = '',
+}: Readonly<{ control: Control<VenueFormValues>; venueId?: string }>) {
   const { t } = useTranslation();
 
   return (
@@ -26,6 +28,7 @@ export default function PayoutSection({
       title={t('directory.venueEditor.sectionPayout')}
     >
       <PayoutFields control={control} prefix="bank_account" />
+      {venueId ? <RecordBankCheck source="VENUE" recordId={venueId} /> : null}
     </SectionCard>
   );
 }

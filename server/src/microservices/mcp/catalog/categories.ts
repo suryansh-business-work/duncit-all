@@ -208,6 +208,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   walletTypeDefs: 'finance',
   // Withdrawal approvals, Send Money and the payout audit trail.
   payoutTypeDefs: 'finance',
+  bankCheckTypeDefs: 'finance',
   financePayrollTypeDefs: 'finance',
   founderTypeDefs: 'finance',
 

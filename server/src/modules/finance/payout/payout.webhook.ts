@@ -7,6 +7,7 @@ import {
   type FundAccountValidationSummary,
 } from './razorpayX.gateway';
 import { applyValidation } from '@modules/access/verification/verification.bank';
+import { applyRecordValidation } from '@modules/finance/bankCheck/bankCheck.service';
 import { settlePayout, subjectOfReference, type SettleOutcome } from './payout.settle';
 import { SendMoneyTransferModel, type PayoutSubjectKind } from './payout.model';
 import { WalletWithdrawalModel } from '@modules/finance/wallet/wallet.model';
@@ -137,7 +138,8 @@ async function handle(req: Request, res: Response) {
 
   const validation = validationEventOf(body);
   if (validation) {
-    const applied = await applyValidation(validation);
+    // A partner record's check first; anything else is a person's own verification.
+    const applied = (await applyRecordValidation(validation)) ?? (await applyValidation(validation));
     return res.status(200).json({ ok: true, applied: applied === 'APPLIED' });
   }
 

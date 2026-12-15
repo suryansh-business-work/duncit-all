@@ -1,5 +1,6 @@
-import { Paper } from '@mui/material';
-import { InfoRow } from '@duncit/ui';
+import { Paper, Stack } from '@mui/material';
+import { ImagePreview, InfoRow } from '@duncit/ui';
+import { RecordBankCheck } from '@duncit/verification/mui';
 import { categoryPath, isActiveClubAdmin, type ClubAdminRow } from '../queries';
 import { formatDate, useTranslation } from '@duncit/app-settings';
 
@@ -22,6 +23,19 @@ export default function ClubAdminInfo({ active }: Readonly<{ active: ClubAdminRo
       <InfoRow label={t('onboarding.clubAdmins.dateJoined')} value={dateLabel(active.joined_at)} />
       <InfoRow label={t('onboarding.clubAdmins.request')} value={active.request_no || '—'} />
       {active.reviewer_notes && <InfoRow label={t('onboarding.clubAdmins.previousNotes')} value={active.reviewer_notes} />}
+      <InfoRow label={t('onboarding.hostForm.aadharNumber')} value={active.aadhar_number || '—'} />
+      <InfoRow label={t('onboarding.hostForm.panNumber')} value={active.pan_number || '—'} />
+      <InfoRow label={t('onboarding.bankAccountVerificationSection.accountHolderName')} value={active.bank_account?.account_holder_name || '—'} />
+      <InfoRow
+        label={t('onboarding.bankAccountVerificationSection.payoutMethod')}
+        value={active.bank_account?.payout_method || '—'}
+      />
+      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', py: 1 }}>
+        {active.aadhar_image_url && <ImagePreview src={active.aadhar_image_url} label={t('onboarding.hostForm.aadharImage')} />}
+        {active.pan_image_url && <ImagePreview src={active.pan_image_url} label={t('onboarding.hostForm.panImage')} />}
+        {active.passport_photo_url && <ImagePreview src={active.passport_photo_url} label={t('onboarding.common.passportPhoto')} />}
+      </Stack>
+      <RecordBankCheck source="CLUB_ADMIN" recordId={active.id} />
     </Paper>
   );
 }

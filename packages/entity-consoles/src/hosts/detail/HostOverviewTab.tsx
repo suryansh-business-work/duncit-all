@@ -1,11 +1,13 @@
-import { Grid, Link, Stack, Typography } from '@mui/material';
+import { Grid, Stack, Typography } from '@mui/material';
 import BadgeIcon from '@mui/icons-material/Badge';
 import CategoryIcon from '@mui/icons-material/Category';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import { formatDateTime } from '@duncit/app-settings';
+import { RecordBankCheck } from '@duncit/verification/mui';
 import { useTranslation } from '@duncit/shell';
 import SectionCard from '../../venues/detail/SectionCard';
+import DocLink from '../../shared/DocLink';
 import Fact from '../../shared/Fact';
 import type { HostDetail } from '../queries';
 
@@ -16,26 +18,6 @@ import type { HostDetail } from '../queries';
  * run and where their payout goes — the same four things the editor writes, in
  * the same order, so moving between the two pages does not need re-orienting.
  */
-const EMPTY = '—';
-
-function DocLink({ label, url }: Readonly<{ label: string; url: string }>) {
-  const { t } = useTranslation();
-  return (
-    <Stack spacing={0.25}>
-      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-        {label}
-      </Typography>
-      {url ? (
-        <Link href={url} target="_blank" rel="noreferrer" variant="body2">
-          {t('directory.hostEditor.openDocument')}
-        </Link>
-      ) : (
-        <Typography variant="body2">{EMPTY}</Typography>
-      )}
-    </Stack>
-  );
-}
-
 export default function HostOverviewTab({ host }: Readonly<{ host: HostDetail }>) {
   const { t } = useTranslation();
   const categories = host.host_categories ?? [];
@@ -154,6 +136,9 @@ export default function HostOverviewTab({ host }: Readonly<{ host: HostDetail }>
           </Grid>
           <Grid size={{ xs: 12, md: 2 }}>
             <Fact label={t('directory.venueEditor.upi')} value={host.bank_account?.upi_id ?? ''} />
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <RecordBankCheck source="HOST" recordId={host.id} />
           </Grid>
           <Grid size={{ xs: 12 }}>
             <Fact

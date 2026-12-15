@@ -239,6 +239,18 @@ export const clubAdminRecord: ClubAdminDetail = {
   reviewer_notes: 'Ran the Hauz Khas pilot.',
   request_no: 'MEET-000455',
   created_at: '2026-01-17T12:00:00.000Z',
+  aadhar_number: '499118665246',
+  pan_number: 'ABCDE1234F',
+  aadhar_image_url: 'https://ik.imagekit.io/duncit/club-admins/aadhaar-42.jpg',
+  pan_image_url: '',
+  passport_photo_url: 'https://ik.imagekit.io/duncit/club-admins/photo-42.jpg',
+  bank_account: {
+    payout_method: 'IMPS',
+    account_holder_name: 'Kabir Sethi',
+    account_number: '123456789012',
+    ifsc_code: 'HDFC0001234',
+    upi_id: '',
+  },
   assigned_clubs: [
     { id: '66c0000000000000000000e1', club_name: 'Delhi Board Gamers' },
     { id: '66c0000000000000000000e2', club_name: 'Gurgaon Catan Club' },

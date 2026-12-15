@@ -10,6 +10,9 @@ import { ClubAdminProfileModel, type IClubAdminProfile } from './clubAdminProfil
 import { notifyEvent } from '@services/notify/notify.service';
 import { transitionEntityId } from '@modules/platform/whatsapp/whatsapp.entity';
 import { getUrlConfigs } from '@config/url-configs';
+import { normalizeBankAccountInput, toBankAccountPub } from '@modules/finance/finance/bankAccount';
+import { alertBankAccountChanged, bankAccountChanged } from '@modules/finance/finance/bankAccount.notify';
+import { clubAdminDocumentsPatch, type ClubAdminDocumentsInput } from './clubAdminProfile.documents';
 
 const notFound = () =>
   new GraphQLError('Club Admin not found', { extensions: { code: 'NOT_FOUND' } });
@@ -105,6 +108,13 @@ async function enrich(docs: IClubAdminProfile[]) {
     super_category_id: doc.super_category_id ? String(doc.super_category_id) : null,
     category_id: doc.category_id ? String(doc.category_id) : null,
     sub_category_id: doc.sub_category_id ? String(doc.sub_category_id) : null,
+    // Absent on a record saved before these existed.
+    aadhar_number: doc.aadhar_number ?? '',
+    pan_number: doc.pan_number ?? '',
+    aadhar_image_url: doc.aadhar_image_url ?? '',
+    pan_image_url: doc.pan_image_url ?? '',
+    passport_photo_url: doc.passport_photo_url ?? '',
+    bank_account: toBankAccountPub(doc.bank_account),
     assigned_clubs: clubsByUser.get(String(doc.user_id)) ?? [],
     status: doc.status,
     is_active: doc.is_active,
@@ -202,7 +212,7 @@ export const clubAdminProfileService = {
       category_id?: string | null;
       sub_category_id?: string | null;
       commission_pct?: number | null;
-    }
+    } & ClubAdminDocumentsInput
   ) {
     if (!Types.ObjectId.isValid(userId)) throw badInput('Invalid user');
     const existing = await ClubAdminProfileModel.exists({ user_id: new Types.ObjectId(userId) });
@@ -228,10 +238,14 @@ export const clubAdminProfileService = {
       category_id?: string | null;
       sub_category_id?: string | null;
       commission_pct?: number | null;
-    }
+    } & ClubAdminDocumentsInput
   ) {
     const doc = await ClubAdminProfileModel.findById(id);
     if (!doc) throw notFound();
+    // A plain copy: the subdocument itself is replaced by the write below.
+    const previousBank = normalizeBankAccountInput(doc.bank_account);
+    // Validated before anything is set, so a bad document leaves the record untouched.
+    Object.assign(doc, clubAdminDocumentsPatch(input, previousBank));
     if (input.full_name !== undefined) doc.full_name = input.full_name;
     if (input.email !== undefined) doc.email = input.email;
     if (input.phone !== undefined) doc.phone = input.phone;
@@ -240,6 +254,17 @@ export const clubAdminProfileService = {
     if (input.sub_category_id !== undefined) doc.sub_category_id = oid(input.sub_category_id);
     if (input.commission_pct !== undefined) doc.commission_pct = input.commission_pct;
     await doc.save();
+    // Pay goes to this account, so moving it on a live admin is news to them.
+    if (doc.status === 'APPROVED' && bankAccountChanged(previousBank, doc.bank_account)) {
+      await alertBankAccountChanged({
+        audience: 'CLUB_ADMIN',
+        recordId: doc.id,
+        userId: doc.user_id,
+        name: doc.full_name,
+        email: doc.email,
+        account: doc.bank_account,
+      });
+    }
     return one(doc);
   },
 
@@ -302,7 +327,7 @@ export const clubAdminProfileService = {
         user: await waRecipient(doc.user_id),
         name: doc.full_name,
         params: [doc.full_name, notes.trim()],
-        email: doc.email ?? '',
+        email: doc.email,
       });
     }
     return one(doc);
@@ -337,7 +362,7 @@ export const clubAdminProfileService = {
       user: await waRecipient(doc.user_id),
       name: doc.full_name,
       params: [doc.full_name],
-      email: doc.email ?? '',
+      email: doc.email,
       vars: { email: doc.email ?? '' },
     });
     return one(doc);

@@ -97,3 +97,24 @@ describe('verification demos — phone and WhatsApp', () => {
     expect(row).toMatchObject({ offersCode: false, note: null, codeSentLine: null, noNumber: null });
   });
 });
+
+describe('verification demos — record-check', () => {
+  const record = demos.find((demo) => demo.id === 'record-check');
+  if (!record) throw new Error('the record-check demo is missing');
+  const check = (record.mock as { check: Record<string, unknown> }).check;
+  const answer = (over: Record<string, unknown>) => record.compute({ check: { ...check, ...over } });
+
+  it('offers the check on a complete, unverified account and masks the account', () => {
+    expect(answer({})).toMatchObject({ Button: 'offered', Account: '••••4321', Chip: { tone: 'neutral' } });
+  });
+
+  it('stops offering the check once it is running or verified, or when the details are incomplete', () => {
+    expect(answer({ status: 'IN_PROGRESS' })).toMatchObject({ Button: 'hidden', Chip: { tone: 'pending' } });
+    expect(answer({ status: 'VERIFIED' })).toMatchObject({ Button: 'hidden', Chip: { tone: 'success' } });
+    expect(answer({ can_check: false })).toMatchObject({ Button: 'hidden' });
+  });
+
+  it('shows no account when none is saved', () => {
+    expect(answer({ destination_last4: '' }).Account).toBeNull();
+  });
+});

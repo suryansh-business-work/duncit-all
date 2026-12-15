@@ -24,9 +24,19 @@ const slot = {
 } as CreatePodSlot;
 
 describe('the booking calendar error', () => {
-  const picker = (registry: ReturnType<typeof tracked>['registry'], slots: CreatePodSlot[], error?: string) => (
+  const picker = (
+    registry: ReturnType<typeof tracked>['registry'],
+    slots: CreatePodSlot[],
+    error?: string,
+  ) => (
     <FieldErrorContext.Provider value={registry}>
-      <SlotPicker slots={slots} loading={false} selectedSlotId="" onPick={jest.fn()} error={error} />
+      <SlotPicker
+        slots={slots}
+        loading={false}
+        selectedSlotId=""
+        onPick={jest.fn()}
+        error={error}
+      />
     </FieldErrorContext.Provider>
   );
 

@@ -363,9 +363,10 @@ describe('approval decisions', () => {
     const before = Date.now();
 
     await marketingRunService.decide(String(run._id), 'APPROVED', reviewer, 'Go ahead');
-    await settle();
+    // The decision queues the post off its own path: wait for it (up to 4 s), not for a fixed time a slow runner can outlast.
+    let queued = await stored(post._id);
+    for (const until = Date.now() + 4000; queued?.status !== 'SCHEDULED' && Date.now() < until; queued = await stored(post._id)) await settle();
 
-    const queued = await stored(post._id);
     expect(queued?.status).toBe('SCHEDULED');
     expect(queued?.scheduled_at?.getTime()).toBeGreaterThanOrEqual(before);
     expect(queued?.scheduled_at?.getTime()).toBeLessThanOrEqual(Date.now());

@@ -16135,6 +16135,44 @@ export type CrmMatchedUser = {
   user_id: Scalars['ID']['output'];
 };
 
+/** The signed-in person's own CRM work in a window of days: calls placed, lead stages moved, manual logs written, edited or deleted. */
+export type CrmMyActivity = {
+  __typename?: 'CrmMyActivity';
+  /** DAY up to two months, MONTH past that. */
+  bucket: CrmLeadsDashboardBucket;
+  /** Outbound calls placed: portal, AI and the phone's own SIM. */
+  calls: Scalars['Int']['output'];
+  from: Scalars['String']['output'];
+  generated_at: Scalars['String']['output'];
+  /** Manual logs added, edited and deleted, added together. */
+  manual_logs: Scalars['Int']['output'];
+  manual_logs_added: Scalars['Int']['output'];
+  manual_logs_deleted: Scalars['Int']['output'];
+  manual_logs_edited: Scalars['Int']['output'];
+  /** Different phone numbers called. */
+  people_called: Scalars['Int']['output'];
+  /** Times a lead was moved to another stage. */
+  status_changes: Scalars['Int']['output'];
+  to: Scalars['String']['output'];
+  trend: Array<CrmMyActivityPoint>;
+};
+
+export type CrmMyActivityInput = {
+  /** The first day counted, yyyy-MM-dd in the admin's time zone. */
+  from: Scalars['String']['input'];
+  /** The last day counted, yyyy-MM-dd; at most two years after from. */
+  to: Scalars['String']['input'];
+};
+
+/** What the signed-in person did in one period, named by its first day (yyyy-MM-dd). */
+export type CrmMyActivityPoint = {
+  __typename?: 'CrmMyActivityPoint';
+  calls: Scalars['Int']['output'];
+  manual_logs: Scalars['Int']['output'];
+  period: Scalars['String']['output'];
+  status_changes: Scalars['Int']['output'];
+};
+
 export type CrmOptionGroup = {
   __typename?: 'CrmOptionGroup';
   amenities: Array<Scalars['String']['output']>;
@@ -53192,6 +53230,8 @@ export type Query = {
   crmLeadsToMove: CrmLeadsToMovePage;
   crmManagedOptions: Array<CrmManagedOption>;
   crmManagedOptionsTable: CrmManagedOptionTablePage;
+  /** CRM home, Your recent activity: the signed-in person's calls, stage changes and manual logs in a window of days. */
+  crmMyActivity: CrmMyActivity;
   /** One page of the offline caller-ID directory (limit 1-1000, default 500). CRM staff only. */
   crmPhoneDirectory: CrmPhoneDirectoryPage;
   /** Every CRM lead (any kind) whose contact holds this number. CRM staff only. */
@@ -57792,6 +57832,11 @@ export type QueryCrmManagedOptionsArgs = {
 export type QueryCrmManagedOptionsTableArgs = {
   group: CrmManagedOptionGroup;
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryCrmMyActivityArgs = {
+  input: CrmMyActivityInput;
 };
 
 

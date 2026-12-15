@@ -5,7 +5,7 @@ import SubtitlesIcon from '@mui/icons-material/Subtitles';
 import { crmFilterSegments } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
 import type { TranscriptSegment } from '../../api/call.gql';
-import TranscriptBubble from './TranscriptBubble';
+import { TranscriptBubble } from '@duncit/ui';
 
 interface Props {
   segments: TranscriptSegment[];
@@ -65,7 +65,7 @@ export default function CallTranscriptPanel({ segments, enabled }: Readonly<Prop
         ) : (
           <Stack component="ol" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
             {shown.map((s) => (
-              <TranscriptBubble key={`${s.speaker}-${s.seq}`} segment={s} />
+              <TranscriptBubble key={`${s.speaker}-${s.seq}`} speaker={s.speaker} text={s.text} at={s.at} agentLabel={t('crm.call.speakerAgent')} leadLabel={t('crm.call.speakerLead')} />
             ))}
           </Stack>
         )}

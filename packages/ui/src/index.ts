@@ -27,6 +27,8 @@ export { ImagePreview } from './ImagePreview';
 export type { ImagePreviewProps } from './ImagePreview';
 export { CopyButton } from './CopyButton';
 export type { CopyButtonProps } from './CopyButton';
+export { TranscriptBubble } from './TranscriptBubble';
+export type { TranscriptBubbleProps } from './TranscriptBubble';
 export { CodeBlock } from './CodeBlock';
 export type { CodeBlockProps } from './CodeBlock';
 export { DetailsDrawer } from './DetailsDrawer';

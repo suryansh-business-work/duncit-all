@@ -4,7 +4,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { crmFilterSegments } from '@duncit/utils';
 import type { CallLogRow } from '../queries';
 import DrawerSection from './DrawerSection';
-import TranscriptBubble from './TranscriptBubble';
+import { TranscriptBubble } from '@duncit/ui';
 
 /**
  * What was said, as chat bubbles by speaker, searchable. A call transcribed after it ended has
@@ -41,7 +41,7 @@ export default function CallTranscript({ log }: Readonly<{ log: CallLogRow }>) {
       ) : (
         <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
           {shown.map((segment) => (
-            <TranscriptBubble key={`${segment.speaker}-${segment.seq}`} segment={segment} />
+            <TranscriptBubble key={`${segment.speaker}-${segment.seq}`} speaker={segment.speaker} text={segment.text} at={segment.at} agentLabel={t('tech.calls.speakerAgent')} leadLabel={t('crm.call.speakerLead')} />
           ))}
         </Box>
       )}

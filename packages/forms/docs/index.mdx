@@ -1478,6 +1478,35 @@ import { aiCallDefaults, makeAiCallSchema } from '@duncit/forms/schemas';
 makeAiCallSchema(t).parse({ ...aiCallDefaults, prompt_id: 'p1' }); // { prompt_id: 'p1', voice: '' }
 ```
 
+### CRM Dynamic Content — `call-workflow`, `call-workflow-graph`
+
+CRM › AI Call Prompts › Dynamic Content: a call workflow drawn on a React Flow canvas, in the CRM portal and the
+Duncit CRM app. The rules are the server's (`server/src/modules/crm/callWorkflow/callWorkflow.graph.ts`), so a
+drawing the server would refuse is refused before it is sent. Messages are `crm.callWorkflow.validation.*`.
+
+- Allow-lists and their label keys: `CALL_WORKFLOW_NODE_TYPES` (`start say ask data condition action end`, also the
+  React Flow node type names), `CALL_WORKFLOW_DATA_SOURCES`, `CALL_WORKFLOW_ACTIONS`, `CALL_WORKFLOW_NODE_TYPE_KEYS`,
+  `CALL_WORKFLOW_NODE_HINT_KEYS`, `CALL_WORKFLOW_DATA_SOURCE_KEYS`, `CALL_WORKFLOW_ACTION_KEYS`, and
+  `CALL_WORKFLOW_LIMITS` (60 steps, 150 arrows, 1000-character texts, 300-character conditions, 1–2160 hour callbacks).
+- One step's side-panel form: `makeCallWorkflowNodeSchema(t)` (say, ask and condition need `text`, data needs
+  `source`, action needs `action`, `set_lead_stage` also needs `stage`), with `callWorkflowNodeValues(type, data)` to
+  fill it and `callWorkflowNodeData(values)` to turn it back into only the fields that type uses.
+- One arrow: `makeCallWorkflowEdgeSchema(t)` (`condition`, up to 300 characters).
+- The workflow's own fields: `makeCallWorkflowDetailsSchema(t)` and `callWorkflowDetailsDefaults`.
+- The whole drawing: `callWorkflowGraphIssues(graph, t)` returns `{ field, message }[]` at the server's paths
+  (`graph.nodes.3.data.text`, `graph.edges.2.data.condition`), the same shape as the server's `BAD_USER_INPUT`
+  `extensions.fields`; `callWorkflowIssuesFrom(extensions)` reads that list off a refused save, and
+  `callWorkflowIssueTarget(field)` reads either kind of path back to a step or arrow index.
+- Building: `newCallWorkflowGraph()` (just the start step), `nextCallWorkflowId(prefix, taken)` and
+  `toSaveCallWorkflowInput(details, graph, id?)` for `saveCrmCallWorkflow`.
+
+```ts
+import { callWorkflowGraphIssues, callWorkflowIssueTarget, newCallWorkflowGraph } from '@duncit/forms/schemas';
+
+callWorkflowGraphIssues(newCallWorkflowGraph(), t); // [{ field: 'graph.nodes', … tooFewNodes }, { field: 'graph.edges', … tooFewEdges }]
+callWorkflowIssueTarget('graph.edges.2.data.condition'); // { scope: 'edge', index: 2, field: 'condition' }
+```
+
 ### CRM lead pages — `nearby-leads`, `lead-evidence`
 
 Shared by the CRM portal and the Duncit CRM app. `makeNearbyLeadsSchema(t)` with `NEARBY_RADIUS`

@@ -15,7 +15,10 @@ import type { GraphQLTool } from '../../tools/tool.types';
  */
 
 registerCatalogSource({ typeDefsByModule, resolvers });
-const tools = getCatalog().tools.filter((each): each is GraphQLTool => each.source === 'graphql' && each.module === 'leadDashboardTypeDefs');
+const moduleTools = getCatalog().tools.filter((each): each is GraphQLTool => each.source === 'graphql' && each.module === 'leadDashboardTypeDefs');
+// The dashboard first, so tools[0] is always the one these checks read.
+const tools = [...moduleTools].sort((a, b) => a.name.localeCompare(b.name));
+const activity = tools[1];
 
 function undescribed(schema: JsonSchema, path = ''): string[] {
   return Object.entries(schema.properties ?? {}).flatMap(([name, property]) => {
@@ -27,9 +30,9 @@ function undescribed(schema: JsonSchema, path = ''): string[] {
 }
 
 describe('the leads dashboard tool', () => {
-  it('is the module’s one tool, in the CRM category', () => {
-    expect(tools.map((each) => each.name)).toEqual(['crm_crm_leads_dashboard']);
-    expect(tools[0].category).toBe('crm');
+  it('is one of the module’s two tools, both in the CRM category', () => {
+    expect(tools.map((each) => each.name).sort()).toEqual(['crm_crm_leads_dashboard', 'crm_crm_my_activity']);
+    expect(tools.map((each) => each.category)).toEqual(['crm', 'crm']);
   });
 
   it('leaves no argument undescribed and names the priorities the server accepts', () => {
@@ -48,6 +51,25 @@ describe('the leads dashboard tool', () => {
       problems({ entity_type: 'HOST_LEAD', from: '2026-12-01', to: '2026-12-05', assigned_user_id: 'u1', lead_source: 'Instagram', city: 'Lucknow', priority: 'High' })
     ).toEqual([]);
     expect(problems({ entity_type: 'USER_LEAD' })).toEqual(['input.entity_type']);
+  });
+});
+
+describe('the my-activity tool', () => {
+  const problems = (input: Record<string, unknown>) =>
+    checkArguments(activity.inputSchema, { input, mcp_reason: 'a test' }, true).map(({ path }) => path);
+
+  it('describes every argument and reads without asking for a yes', () => {
+    expect(undescribed(activity.inputSchema)).toEqual([]);
+    expect(needsConfirmation('QUERY', 'crmMyActivity')).toBe(false);
+  });
+
+  it('takes no user id, so it can only ever read the caller’s own work', () => {
+    expect(Object.keys(activity.inputSchema.properties?.input?.properties ?? {}).sort()).toEqual(['from', 'to']);
+  });
+
+  it('needs both days', () => {
+    expect(problems({ from: '2026-12-01', to: '2026-12-15' })).toEqual([]);
+    expect(problems({ from: '2026-12-01' })).toEqual(['input.to']);
   });
 });
 

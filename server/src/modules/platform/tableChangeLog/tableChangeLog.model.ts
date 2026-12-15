@@ -61,5 +61,7 @@ const tableChangeLogSchema = new Schema<ITableChangeLog>(
 // A table's trail, newest first; one record's trail within it.
 tableChangeLogSchema.index({ collection_name: 1, created_at: -1 });
 tableChangeLogSchema.index({ collection_name: 1, doc_id: 1, created_at: -1 });
+// One person's changes of a period (CRM home: the lead stages they moved).
+tableChangeLogSchema.index({ actor_user_id: 1, created_at: -1 });
 
 export const TableChangeLogModel = model<ITableChangeLog>('TableChangeLog', tableChangeLogSchema);

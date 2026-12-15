@@ -135,8 +135,46 @@ export const leadDashboardTypeDefs = gql`
     generated_at: String!
   }
 
+  input CrmMyActivityInput {
+    "The first day counted, yyyy-MM-dd in the admin's time zone."
+    from: String!
+    "The last day counted, yyyy-MM-dd; at most two years after from."
+    to: String!
+  }
+
+  "What the signed-in person did in one period, named by its first day (yyyy-MM-dd)."
+  type CrmMyActivityPoint {
+    period: String!
+    calls: Int!
+    status_changes: Int!
+    manual_logs: Int!
+  }
+
+  "The signed-in person's own CRM work in a window of days: calls placed, lead stages moved, manual logs written, edited or deleted."
+  type CrmMyActivity {
+    from: String!
+    to: String!
+    "DAY up to two months, MONTH past that."
+    bucket: CrmLeadsDashboardBucket!
+    "Outbound calls placed: portal, AI and the phone's own SIM."
+    calls: Int!
+    "Different phone numbers called."
+    people_called: Int!
+    "Times a lead was moved to another stage."
+    status_changes: Int!
+    "Manual logs added, edited and deleted, added together."
+    manual_logs: Int!
+    manual_logs_added: Int!
+    manual_logs_edited: Int!
+    manual_logs_deleted: Int!
+    trend: [CrmMyActivityPoint!]!
+    generated_at: String!
+  }
+
   extend type Query {
     "The CRM Leads Dashboard: total leads of every type (WhatsApp leads included) and how they break down."
     crmLeadsDashboard(input: CrmLeadsDashboardInput): CrmLeadsDashboard!
+    "CRM home, Your recent activity: the signed-in person's calls, stage changes and manual logs in a window of days."
+    crmMyActivity(input: CrmMyActivityInput!): CrmMyActivity!
   }
 `;

@@ -14,4 +14,13 @@ export const CRM_LEADS_DASHBOARD_DOCS: FieldDocs = {
       'input.priority': `Only leads of this priority: ${PRIORITIES.join(', ')}. Leave out for any priority.`,
     },
   },
+  'QUERY:crmMyActivity': {
+    summary:
+      'CRM home, Your recent activity: what the signed-in person did in a window of days — outbound calls placed and how many different numbers, lead stages moved, and manual logs added, edited and deleted — in totals and a point per day (per month past two months). Always the caller’s own work; it cannot read anyone else’s.',
+    args: {
+      input: 'The window of days to count; both ends are required.',
+      'input.from': 'The first day counted, yyyy-MM-dd, read in the admin’s time zone.',
+      'input.to': 'The last day counted, yyyy-MM-dd, on or after from and at most two years later.',
+    },
+  },
 };

@@ -26,6 +26,8 @@ import { vobizAiXml, vobizBridgeXml, vobizSayHangup } from './vobiz.xml';
 
 export const INBOUND_SETUP_FAILED = 'Sorry, we could not take your call right now. We will call you back. Goodbye.';
 export const INBOUND_NO_ANSWER = 'Sorry, nobody could take your call. We will call you back soon. Goodbye.';
+/** The AI line's application has its audio stream switched off in Tech. */
+export const INBOUND_AI_UNAVAILABLE = 'Sorry, our assistant is not taking calls right now. We will call you back soon. Goodbye.';
 /** Agents rung one after another before the caller is told we will call back. */
 const MAX_STEPS = 3;
 /** Seconds each agent's phone rings before the next is tried. */
@@ -41,6 +43,23 @@ interface LeadRef {
   lead_id: string;
   lead_name: string;
 }
+/** The per-application settings a Tech manager saved, as far as an incoming call reads them. */
+interface InboundApp {
+  _id: unknown;
+  ai_prompt_id?: string | null;
+  ai_voice?: string | null;
+  recording?: { enabled?: boolean | null } | null;
+  stream?: { enabled?: boolean | null } | null;
+}
+interface InboundCall {
+  purpose: TelephonyPurpose;
+  creds: VobizCreds;
+  callUuid: string;
+  caller: string;
+  lead: LeadRef | null;
+  app: InboundApp | null;
+  dialCode: string;
+}
 
 const text = (form: Form, name: string): string => {
   const value = form[name];
@@ -53,6 +72,19 @@ async function leadFor(caller: string): Promise<LeadRef | null> {
   const first = matches[0];
   return first ? { entity_type: first.entity_type, lead_id: first.lead_id, lead_name: first.lead_name } : null;
 }
+
+/**
+ * The application the call came in on: the one the dialled number is attached
+ * to, else the purpose's newest. Null (nothing saved) keeps the global settings.
+ */
+async function storedApp(purpose: TelephonyPurpose, dialled: string): Promise<InboundApp | null> {
+  const byNumber = dialled ? await TelephonyAppModel.findOne({ attached_numbers: dialled }).sort({ updated_at: -1 }).lean() : null;
+  return byNumber ?? (await TelephonyAppModel.findOne({ purpose }).sort({ updated_at: -1 }).lean());
+}
+
+/** An application switched recording off; anything else follows the global switch. */
+const appRecords = (app: InboundApp | null): boolean => app?.recording?.enabled !== false;
+const appId = (app: InboundApp | null): string | null => (app ? String(app._id) : null);
 
 async function ownerOf(lead: LeadRef): Promise<string | null> {
   const model = LEAD_MODELS[lead.entity_type] as unknown as {
@@ -81,11 +113,12 @@ export async function inboundSteps(purpose: TelephonyPurpose, lead: LeadRef | nu
 }
 
 /** The Dial for one ringing step; the clock starts when that phone answers. */
-async function dialStep(creds: VobizCreds, logId: string, step: InboundStep, greet: boolean): Promise<string> {
+async function dialStep(creds: VobizCreds, logId: string, step: InboundStep, greet: boolean, recordable: boolean): Promise<string> {
   const settings = await vobizCallSettings();
   const urls = vobizUrls(creds.baseUrl, logId);
+  const record = settings.record && recordable;
   // The caller hears the recording notice once, before the first phone rings.
-  const noticed = greet && (settings.record || settings.liveTranscription);
+  const noticed = greet && (record || settings.liveTranscription);
   return vobizBridgeXml({
     greeting: noticed ? settings.notice : null,
     to: step.number,
@@ -93,7 +126,7 @@ async function dialStep(creds: VobizCreds, logId: string, step: InboundStep, gre
     actionUrl: urls.dial,
     callbackUrl: urls.dialEvent,
     noticeUrl: null,
-    record: settings.record ? { callbackUrl: urls.recording, actionUrl: urls.recordAction } : null,
+    record: record ? { callbackUrl: urls.recording, actionUrl: urls.recordAction } : null,
     listen: greet && settings.liveTranscription ? { url: signedStreamUrl(creds.baseUrl, logId, 'LISTEN'), statusUrl: urls.streamStatus } : null,
     ringSeconds: INBOUND_RING_SECONDS,
   });
@@ -117,8 +150,8 @@ function announce(logId: string, log: Awaited<ReturnType<typeof communicationLog
   });
 }
 
-async function aiAnswer(creds: VobizCreds, lead: LeadRef, caller: string, callUuid: string): Promise<string> {
-  const app = await TelephonyAppModel.findOne({ purpose: 'ai_calls' }).sort({ updated_at: -1 }).lean();
+async function aiAnswer({ creds, lead, caller, callUuid, app }: InboundCall & { lead: LeadRef }): Promise<string> {
+  if (app?.stream?.enabled === false) return vobizSayHangup(INBOUND_AI_UNAVAILABLE);
   const prompt = app?.ai_prompt_id ? await callPromptService.resolveContext(app.ai_prompt_id) : null;
   if (!prompt) return vobizSayHangup(INBOUND_SETUP_FAILED);
   const log = await communicationLogService.create({
@@ -138,6 +171,7 @@ async function aiAnswer(creds: VobizCreds, lead: LeadRef, caller: string, callUu
       provider: 'VOBIZ',
       engine: 'REALTIME',
       purpose: 'ai_calls',
+      telephony_app_id: appId(app),
       prompt_id: prompt.id,
       voice: app?.ai_voice ?? '',
       language: prompt.language || 'auto',
@@ -151,7 +185,7 @@ async function aiAnswer(creds: VobizCreds, lead: LeadRef, caller: string, callUu
   const urls = vobizUrls(creds.baseUrl, log.id);
   callEventService.record({ log_id: log.id, provider: 'VOBIZ', mode: 'AI', kind: 'WEBHOOK', message: 'Incoming call answered by the AI agent' });
   return vobizAiXml({
-    record: settings.record ? { callbackUrl: urls.recording, actionUrl: urls.recordAction } : null,
+    record: settings.record && appRecords(app) ? { callbackUrl: urls.recording, actionUrl: urls.recordAction } : null,
     streamUrl: signedStreamUrl(creds.baseUrl, log.id, 'AI'),
     statusUrl: urls.streamStatus,
   });
@@ -165,11 +199,19 @@ export async function answerInbound(purpose: TelephonyPurpose, form: Form): Prom
   const creds = await vobizCreds();
   const callUuid = text(form, 'CallUUID');
   if (!creds || !callUuid) return vobizSayHangup(INBOUND_SETUP_FAILED);
-  const caller = toE164(text(form, 'From'), await defaultDialCode());
-  const lead = await leadFor(caller);
-  if (purpose === 'ai_calls') return lead ? aiAnswer(creds, lead, caller, callUuid) : vobizSayHangup(INBOUND_SETUP_FAILED);
+  const dialCode = await defaultDialCode();
+  const caller = toE164(text(form, 'From'), dialCode);
+  const dialled = text(form, 'To');
+  const [lead, app] = await Promise.all([leadFor(caller), storedApp(purpose, dialled ? toE164(dialled, dialCode) : '')]);
+  const call: InboundCall = { purpose, creds, callUuid, caller, lead, app, dialCode };
+  if (purpose === 'ai_calls') return lead ? aiAnswer({ ...call, lead }) : vobizSayHangup(INBOUND_SETUP_FAILED);
+  return routeInbound(call);
+}
+
+/** A person-to-person line: ring the agents in turn, logging the call on a known lead. */
+async function routeInbound({ purpose, creds, callUuid, caller, lead, app, dialCode }: InboundCall): Promise<string> {
   const settings = await vobizCallSettings();
-  const steps = await inboundSteps(purpose, lead, settings.agentNumber ? toE164(settings.agentNumber, await defaultDialCode()) : '');
+  const steps = await inboundSteps(purpose, lead, settings.agentNumber ? toE164(settings.agentNumber, dialCode) : '');
   if (!steps.length) return vobizSayHangup(INBOUND_NO_ANSWER);
   // An unknown caller has no lead to log the call on: they still reach a person.
   if (!lead) {
@@ -195,6 +237,8 @@ export async function answerInbound(purpose: TelephonyPurpose, form: Form): Prom
         provider: 'VOBIZ',
         bridge: 'INBOUND',
         purpose,
+        telephony_app_id: appId(app),
+        recording_enabled: appRecords(app),
         answer_on_bridge: true,
         a_leg: 'LEAD',
         call_phase: 'AGENT_RINGING',
@@ -208,7 +252,7 @@ export async function answerInbound(purpose: TelephonyPurpose, form: Form): Prom
     announce(log.id, log, null);
     callEventService.record({ log_id: log.id, provider: 'VOBIZ', mode: 'PORTAL', kind: 'WEBHOOK', message: `Incoming call (${purpose})`, data: { steps: steps.length } });
   }
-  return dialStep(creds, log.id, steps[0], true);
+  return dialStep(creds, log.id, steps[0], true, appRecords(app));
 }
 
 /** The ringing phone did not answer: ring the next one, or null when none is left. */
@@ -224,7 +268,8 @@ export async function nextInboundStep(logId: string, meta: Record<string, unknow
     metadata: { route_step: step, agent_number: next.number },
   });
   announce(logId, updated, before?.created_by ?? null);
-  return dialStep(creds, logId, next, false);
+  // The application's recording switch, as saved on the call when it came in.
+  return dialStep(creds, logId, next, false, meta.recording_enabled !== false);
 }
 
 /** The caller hung up (the application's hangup URL): close the call logged for it. */

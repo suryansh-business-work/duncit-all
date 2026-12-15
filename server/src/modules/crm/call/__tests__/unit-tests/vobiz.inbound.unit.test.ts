@@ -46,7 +46,7 @@ import { emitCallStatus } from '../../call.socket';
 import { TelephonyAppModel } from '../../telephony/telephonyApp.model';
 import { vobizCallSettings, vobizCreds } from '../../vobiz/vobiz.config';
 import { applyVobizStatus } from '../../vobiz/vobiz.lifecycle';
-import { INBOUND_NO_ANSWER, INBOUND_SETUP_FAILED, answerInbound, hangupInbound, inboundSteps, nextInboundStep } from '../../vobiz/vobiz.inbound';
+import { INBOUND_AI_UNAVAILABLE, INBOUND_NO_ANSWER, INBOUND_SETUP_FAILED, answerInbound, hangupInbound, inboundSteps, nextInboundStep } from '../../vobiz/vobiz.inbound';
 
 const logs = communicationLogService as unknown as Record<string, jest.Mock>;
 const lookup = lookupPhone as jest.Mock;
@@ -63,6 +63,9 @@ const PHONES: Record<string, string> = { 'agent-last': '+919000000001', 'agent-o
 const FORM = { CallUUID: 'uuid-1', From: '9876543210', To: '+917965862957', Direction: 'inbound' };
 const LOG = { id: 'log-1', entity_type: 'VENUE_LEAD', entity_id: 'lead-1', contact_value: '+919876543210', contact_name: 'Cafe Blue', created_by: 'agent-last', mode: 'PORTAL' };
 
+/** The saved application for the dialled number, and the purpose's newest one. */
+const stored = (byNumber: Record<string, unknown> | null, byPurpose: Record<string, unknown> | null) =>
+  apps.findOne.mockImplementation((query: Record<string, unknown>) => ({ sort: () => ({ lean: async () => ('attached_numbers' in query ? byNumber : byPurpose) }) }));
 const owner = (id: string | null) => venue.findById.mockReturnValue({ select: () => ({ lean: async () => (id ? { assigned_user_id: id } : null) }) });
 
 beforeEach(() => {
@@ -71,6 +74,7 @@ beforeEach(() => {
   lookup.mockResolvedValue({ phone_key: '9876543210', matches: [LEAD] });
   logs.lastCallAgentFor.mockResolvedValue('agent-last');
   owner('agent-owner');
+  stored(null, null);
   phones.mockImplementation(async (id: string) => PHONES[id] ?? null);
   logs.findCallByExternalId.mockResolvedValue(null);
   logs.create.mockImplementation(async (input: Record<string, unknown>) => ({ ...LOG, ...input, id: 'log-1' }));
@@ -124,6 +128,44 @@ describe('answerInbound', () => {
     expect(xml).toContain('timeout="30"');
     expect(xml).toContain('<Number>+919000000001</Number>');
     expect(xml).toContain('callbackUrl="https://s.test/vobiz/dial-event/log-1"');
+  });
+
+  it('keeps the global settings when Tech saved no application for the line', async () => {
+    const xml = await answerInbound('crm_calls', FORM);
+    expect(apps.findOne).toHaveBeenNthCalledWith(1, { attached_numbers: '+917965862957' });
+    expect(apps.findOne).toHaveBeenNthCalledWith(2, { purpose: 'crm_calls' });
+    expect(logs.create).toHaveBeenCalledWith(expect.objectContaining({ metadata: expect.objectContaining({ telephony_app_id: null, recording_enabled: true }) }));
+    expect(xml).toContain('<Record');
+  });
+
+  it('uses the application the dialled number is attached to, and does not record when it switched recording off', async () => {
+    stored({ _id: 'app-number', recording: { enabled: false } }, { _id: 'app-purpose', recording: { enabled: true } });
+    const xml = await answerInbound('crm_calls', { ...FORM, To: '7965862957' });
+    expect(apps.findOne).toHaveBeenCalledTimes(1);
+    expect(apps.findOne).toHaveBeenCalledWith({ attached_numbers: '+917965862957' });
+    expect(logs.create).toHaveBeenCalledWith(
+      expect.objectContaining({ metadata: expect.objectContaining({ purpose: 'crm_calls', telephony_app_id: 'app-number', recording_enabled: false }) })
+    );
+    expect(xml).not.toContain('<Record');
+    // Live transcription is still on, so the caller still hears the notice.
+    expect(xml).toContain('<Speak>This call is recorded.</Speak>');
+  });
+
+  it('falls back to the purpose’s application when the number is attached to none, or the dialled number is missing', async () => {
+    stored(null, { _id: 'app-purpose', recording: { enabled: true } });
+    const xml = await answerInbound('inbound_support', { CallUUID: 'uuid-1', From: '9876543210' });
+    expect(apps.findOne).toHaveBeenCalledTimes(1);
+    expect(apps.findOne).toHaveBeenCalledWith({ purpose: 'inbound_support' });
+    expect(logs.create).toHaveBeenCalledWith(
+      expect.objectContaining({ metadata: expect.objectContaining({ purpose: 'inbound_support', telephony_app_id: 'app-purpose', recording_enabled: true }) })
+    );
+    expect(xml).toContain('<Record');
+  });
+
+  it('does not record when the global switch is off, even if the application allows it', async () => {
+    (vobizCallSettings as jest.Mock).mockResolvedValue({ ...SETTINGS, record: false });
+    stored({ _id: 'app-number', recording: { enabled: true } }, null);
+    expect(await answerInbound('crm_calls', FORM)).not.toContain('<Record');
   });
 
   it('names a support call as such', async () => {
@@ -189,6 +231,30 @@ describe('answerInbound', () => {
     expect(logs.create).toHaveBeenCalledWith(expect.objectContaining({ metadata: expect.objectContaining({ voice: '', language: 'auto' }) }));
   });
 
+  it('answers with the prompt of the application the dialled number is attached to, and its recording switch', async () => {
+    stored({ _id: 'app-number', ai_prompt_id: 'p-number', stream: { enabled: true }, recording: { enabled: false } }, { _id: 'app-purpose', ai_prompt_id: 'p1' });
+    prompt.mockResolvedValue({ id: 'p-number', name: 'Host pitch', context: 'c', language: 'en-IN' });
+    const xml = await answerInbound('ai_calls', FORM);
+    expect(prompt).toHaveBeenCalledWith('p-number');
+    expect(logs.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: 'AI Call · Host pitch',
+        metadata: expect.objectContaining({ purpose: 'ai_calls', telephony_app_id: 'app-number', prompt_id: 'p-number' }),
+      })
+    );
+    expect(xml).not.toContain('<Record');
+    expect(xml).toContain('<Stream bidirectional="true"');
+  });
+
+  it('says the assistant is unavailable when the AI application’s stream is off', async () => {
+    stored(null, { _id: 'app-purpose', ai_prompt_id: 'p1', stream: { enabled: false } });
+    const xml = await answerInbound('ai_calls', FORM);
+    expect(xml).toContain(INBOUND_AI_UNAVAILABLE);
+    expect(xml).not.toContain('<Stream');
+    expect(prompt).not.toHaveBeenCalled();
+    expect(logs.create).not.toHaveBeenCalled();
+  });
+
   it('refuses the AI line with no app prompt, an inactive prompt, or an unknown caller', async () => {
     apps.findOne.mockReturnValue({ sort: () => ({ lean: async () => null }) });
     expect(await answerInbound('ai_calls', FORM)).toContain('<Hangup/>');
@@ -214,6 +280,14 @@ describe('nextInboundStep', () => {
     expect(logs.update).toHaveBeenCalledWith('log-1', { metadata: { route_step: 1, agent_number: '+918000000008' } });
     expect(xml).toContain('<Number>+918000000008</Number>');
     expect(xml).not.toContain('<Speak>');
+    expect(xml).toContain('<Record');
+  });
+
+  it('keeps the application’s recording switch saved on the call for the next phone', async () => {
+    logs.get.mockResolvedValue(LOG);
+    const xml = await nextInboundStep('log-1', { route, route_step: 0, recording_enabled: false });
+    expect(xml).toContain('<Number>+918000000008</Number>');
+    expect(xml).not.toContain('<Record');
   });
 
   it('tells the agent who missed it that the call moved on', async () => {

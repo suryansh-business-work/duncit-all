@@ -18,7 +18,7 @@ const WAIVED = 'commission_waived { platform_fee host_commission venue_commissio
 
 /** How the rows are to be read; told to the client with every answer that has them. */
 export const HOW_TO_READ =
-  'The five rows are what every Duncit screen shows and add back to the collection. Govt Charges (GST) is tax inside the ticket price: it goes to the government, so never count it as Duncit’s. Duncit Commission & Fees is the platform fee plus the host and venue commissions. Show the amounts as given; do not recalculate them.';
+  'The five rows are what every Duncit screen shows and add back to the collection. Govt Charges (GST) is tax inside the ticket price: it goes to the government, so never count it as Duncit’s. Duncit Coins a buyer spent count at ₹1 inside the collection (coins_converted_total / coins_converted): Duncit funds them, never the host or the venue. Duncit Commission & Fees is the platform fee plus the host and venue commissions. Show the amounts as given; do not recalculate them.';
 
 const ID = z.string().min(1).max(64);
 const rupees = z.number().min(0).max(100_000_000);
@@ -39,7 +39,7 @@ interface PodFinanceBreakdown {
 const BREAKDOWN_QUERY = parse(`
   query McpPodMoneySplit($pod_id: ID!) {
     podFinanceBreakdown(pod_id: $pod_id) {
-      pod_id pod_title settlement_status frozen is_free bookings_count collected_total coins_redeemed_total
+      pod_id pod_title settlement_status frozen is_free bookings_count collected_total coins_redeemed_total coins_converted_total
       smart_incentive_total refunded_total refunded_count currency_symbol has_venue completed_at
       ${OFFERS}
       ${WAIVED}
@@ -157,7 +157,7 @@ const SETTLEMENT_QUERY = parse(`
     ) {
       pod_id pod_title currency_symbol collected_total attended_total attended_seats booked_seats venue_bill
       venue_slot_price include_slot_price venue_overtime_amount venue_extra_amount has_venue
-      complete_deadline complete_expired host_payout_amount funding_shortfall is_free
+      complete_deadline complete_expired host_payout_amount funding_shortfall coins_converted is_free
       ${WATERFALL}
     }
   }

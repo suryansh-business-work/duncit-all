@@ -13,6 +13,10 @@
  * An applied entry matches nothing on the next boot, so entries never need pruning.
  */
 export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
+  // Duncit funds the coins a buyer spends: they settle like cash inside the collection.
+  "finance.paymentRelease.coinsNote": [
+    "Duncit Coins on this pod: {spent} spent by buyers (already deducted from Customer collected) · {earned} earned back.",
+  ],
   // The Workflows console got its screens.
   "shell.portal.workflows.promoText": ["The home of Duncit’s workflows. Its first screens are on the way."],
   "shell.portal.workflows.tagline": ["Duncit workflows, in one place."],

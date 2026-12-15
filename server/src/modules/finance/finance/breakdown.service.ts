@@ -8,7 +8,7 @@ import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { PaymentReleaseModel, type IPaymentRelease } from './paymentRelease.model';
 import { getFinanceSettings } from './finance.model';
 import {
-  collectedForPod,
+  collectedSplitForPod,
   freePodWaterfall,
   resolveEffectiveRates,
   venueCapacityCostForPod,
@@ -231,8 +231,10 @@ export interface PodFinanceBreakdownView {
   frozen: boolean;
   bookings_count: number;
   collected_total: number;
-  /** Coins spent across this pod's bookings — cash the pod never collected. */
+  /** Coins spent across this pod's bookings, before any coin refund. */
   coins_redeemed_total: number;
+  /** The coins inside collected_total at ₹1 each — Duncit-funded (see collectedSplitForPod). */
+  coins_converted_total: number;
   /** Coins those bookings paid back to buyers as reward. */
   coins_earned_total: number;
   /** Smart Incentive discounts those bookings got — already off collected_total too. */
@@ -471,10 +473,10 @@ export const breakdownService = {
     if (!pod) throw new GraphQLError('Pod not found', { extensions: { code: 'NOT_FOUND' } });
 
     const fs = await getFinanceSettings();
-    const collected = await collectedForPod(pod._id);
+    const { total: collected, coins: coinsConverted } = await collectedSplitForPod(pod._id);
     const bookings = await PaymentModel.countDocuments({ pod_id: pod._id, status: 'SUCCESS' });
     // Coins — and the Smart Incentive discounts — on the SAME set of payments
-    // `collectedForPod` counts, so the figures always describe one population
+    // `collectedSplitForPod` counts, so the figures always describe one population
     // of bookings.
     const [coinTotals] = await PaymentModel.aggregate<{
       redeemed: number;
@@ -557,6 +559,7 @@ export const breakdownService = {
       pod_id: String(pod._id),
       pod_title: pod.pod_title,
       coins_redeemed_total: coinTotals?.redeemed ?? 0,
+      coins_converted_total: coinsConverted,
       coins_earned_total: coinTotals?.earned ?? 0,
       smart_incentive_total: round2(coinTotals?.smart_incentive ?? 0),
       refunded_total: round2(refundTotals?.total ?? 0),

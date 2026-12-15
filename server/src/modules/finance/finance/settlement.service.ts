@@ -8,13 +8,11 @@ import { isFreePod, PodModel } from '@modules/pods/pod/pod.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { UserModel } from '@modules/access/user/user.model';
-import { PaymentModel } from '@modules/finance/payment/payment.model';
-import { roundOffOf } from '@modules/finance/payment/payment.roundoff';
 import { getFinanceSettings } from './finance.model';
+import { podTicketPayments, ticketMoneyOfPayment } from './podTicketMoney';
 import { effectiveGstPct } from './gstRegistration';
 import { commissionOverride } from './commissionOverride';
 import { podCompleteDeadline } from '@modules/pods/ticket/attendance.service';
-import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
 import {
   computePodFinanceBreakdown,
   type BreakdownOptions,
@@ -157,6 +155,14 @@ export interface PodSettlement {
    * Finance names who funds it before approving. 0 when the pod paid its way.
    */
   funding_shortfall: number;
+  /**
+   * Duncit Coins converted into this payout: the coins the attended bookings
+   * spent on their tickets, at ₹1 each. They are already inside
+   * `attended_total` — the waterfall settles them like cash — and Duncit, not
+   * the host or the venue, funds them (Loyalty › Duncit Coin › Payout
+   * Conversions). 0 for a free pod or a pod nobody paid coins into.
+   */
+  coins_converted: number;
   /** The Loyalty commission offers the pod was created with and still carries.
    * Every figure above is already settled at their reduced rates. */
   commission_offers: PodCommissionOffer[];
@@ -173,78 +179,23 @@ export const SETTLEMENT_ENGINE_VERSION = 2;
 /** v3: an instant booking's frozen price, with Duncit's venue commission on top of it. */
 export const SETTLEMENT_ENGINE_VERSION_ON_TOP = 3;
 
-/**
- * The pod-settlement share of one payment: its total minus the one-off product
- * add-on money (metadata.product_cost_total — product rupees settle to sellers
- * via product invoices, never through the pod waterfall) and minus anything
- * already refunded back to the buyer (a partial backout leaves the payment
- * SUCCESS and records the returned money in metadata.refunded_amount).
- *
- * `total` is already net of the member's Smart Incentive (frozen on the payment
- * at checkout, taken off the ticket money only), so it is host-funded by
- * construction — never add `smart_incentive_amount` back here.
- */
-const ticketMoneyOf = (p: { total?: number; round_off?: number; metadata?: any }) => {
-  // Products and rented items (rent + deposit) settle outside the pod.
-  const products = addOnMoneyOf(p.metadata);
-  const refunded = Number(p.metadata?.refunded_amount) || 0;
-  // What the buyer paid for the tickets, and what of it they still hold.
-  const paid = (Number(p.total) || 0) - products;
-  const kept = Math.max(0, paid - refunded);
-  // The round-off is Duncit's, never the pod's: it comes out before the
-  // waterfall sees the money. A part refund gave back its share of it, so only
-  // the share still held is taken off. Zero for every payment without one.
-  const roundOff = paid > 0 ? (roundOffOf(p) * kept) / paid : 0;
-  return Math.max(0, kept - roundOff);
-};
-
-/** The same netting as `ticketMoneyOf`, as a Mongo aggregation expression. */
-const TICKET_MONEY_EXPR = {
-  $let: {
-    vars: {
-      paid: {
-        $subtract: [
-          { $ifNull: ['$total', 0] },
-          { $add: [{ $ifNull: ['$metadata.product_cost_total', 0] }, { $ifNull: ['$metadata.rental_total', 0] }] },
-        ],
-      },
-      refunded: { $ifNull: ['$metadata.refunded_amount', 0] },
-      round_off: { $ifNull: ['$round_off', 0] },
-    },
-    in: {
-      $let: {
-        vars: { kept: { $max: [0, { $subtract: ['$$paid', '$$refunded'] }] } },
-        in: {
-          $max: [
-            0,
-            {
-              $subtract: [
-                '$$kept',
-                {
-                  $cond: [
-                    { $gt: ['$$paid', 0] },
-                    { $divide: [{ $multiply: ['$$round_off', '$$kept'] }, '$$paid'] },
-                    0,
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-      },
-    },
-  },
-};
-
-/** TICKET money a pod actually took in = sum of its SUCCESS payments net of
- * product add-ons and partial-backout refunds (see `ticketMoneyOf`). This is
- * the pod's own money — never product rupees, never money already returned. */
+/** TICKET money a pod actually took in: every SUCCESS payment's cash AND the
+ * Duncit Coins spent on its tickets (converted at ₹1 — Duncit funds them), net of
+ * product add-ons, backout refunds and the round-off (see `ticketMoneySplit`).
+ * This is the pod's own money — never product rupees, never money already returned. */
 export async function collectedForPod(podId: string | Types.ObjectId): Promise<number> {
-  const rows = await PaymentModel.aggregate([
-    { $match: { pod_id: new Types.ObjectId(String(podId)), status: 'SUCCESS' } },
-    { $group: { _id: null, total: { $sum: TICKET_MONEY_EXPR } } },
-  ]);
-  return round2(rows[0]?.total ?? 0);
+  return (await collectedSplitForPod(podId)).total;
+}
+
+/** `collectedForPod`, with the Duncit Coins inside it stated on their own. */
+export async function collectedSplitForPod(
+  podId: string | Types.ObjectId
+): Promise<{ total: number; coins: number }> {
+  const splits = (await podTicketPayments(podId)).map(ticketMoneyOfPayment);
+  return {
+    total: round2(splits.reduce((sum, p) => sum + p.total, 0)),
+    coins: round2(splits.reduce((sum, p) => sum + p.coins, 0)),
+  };
 }
 
 /** One booking on the completion roster: who, how many seats, whether a host
@@ -269,6 +220,11 @@ export interface PodAttendanceRoster {
   /** Ticket money from every successful payment on the pod, attended or not
    * (net of product add-ons and partial-backout refunds). */
   collected_total: number;
+  /** The Duncit Coins inside `attended_total` (₹1 each): what Duncit funds of
+   * the settlement basis. */
+  attended_coins: number;
+  /** The Duncit Coins inside `collected_total`. */
+  collected_coins: number;
   /** The GST percent every one of the pod's payments was charged at, or null
    * when they differ, there are none, or one predates the stored rate. */
   charged_gst_pct: number | null;
@@ -320,7 +276,7 @@ export async function podAttendanceRoster(podDocId: string): Promise<PodAttendan
     TicketModel.find({ membership_id: { $in: memberIds }, status: 'CHECKED_IN' })
       .select('membership_id checked_in_at')
       .lean(),
-    PaymentModel.find({ pod_id: podId, status: 'SUCCESS' }).select('_id total round_off metadata gst_pct').lean(),
+    podTicketPayments(podId),
     UserModel.find({ _id: { $in: members.map((m: any) => m.user_id) } })
       .select('_id profile.first_name profile.last_name')
       .lean(),
@@ -331,8 +287,9 @@ export async function podAttendanceRoster(podDocId: string): Promise<PodAttendan
   );
   // Each booking is worth its TICKET money: product add-ons settle to sellers
   // on their own invoices and partially-refunded seats already went back to the
-  // buyer — neither may enter the pod's waterfall (see `ticketMoneyOf`).
-  const paidBy = new Map(payments.map((p: any) => [String(p._id), ticketMoneyOf(p)]));
+  // buyer — neither may enter the pod's waterfall. The Duncit Coins a booking
+  // spent count at ₹1 beside its cash (see `ticketMoneySplit`).
+  const paidBy = new Map(payments.map((p) => [String(p._id), ticketMoneyOfPayment(p)]));
   const nameOf = new Map(
     users.map((u: any) => [
       String(u._id),
@@ -343,15 +300,18 @@ export async function podAttendanceRoster(podDocId: string): Promise<PodAttendan
   let attendedSeats = 0;
   let bookedSeats = 0;
   let attendedTotal = 0;
+  let attendedCoins = 0;
   const rows: SettlementAttendee[] = members.map((m: any) => {
     const id = String(m._id);
     const seats = Math.max(1, Math.floor(Number(m.seats) || 1));
     const attended = checkedIn.has(id);
-    const amount = m.payment_id ? (paidBy.get(String(m.payment_id)) ?? 0) : 0;
+    const paid = m.payment_id ? paidBy.get(String(m.payment_id)) : undefined;
+    const amount = paid?.total ?? 0;
     bookedSeats += seats;
     if (attended) {
       attendedSeats += seats;
       attendedTotal += amount;
+      attendedCoins += paid?.coins ?? 0;
     }
     return {
       membership_id: id,
@@ -376,7 +336,9 @@ export async function podAttendanceRoster(podDocId: string): Promise<PodAttendan
     attended_seats: attendedSeats,
     booked_seats: bookedSeats,
     attended_total: round2(attendedTotal),
-    collected_total: round2(payments.reduce((sum: number, p: any) => sum + ticketMoneyOf(p), 0)),
+    collected_total: round2([...paidBy.values()].reduce((sum, p) => sum + p.total, 0)),
+    attended_coins: round2(attendedCoins),
+    collected_coins: round2([...paidBy.values()].reduce((sum, p) => sum + p.coins, 0)),
     charged_gst_pct: chargedGstPct(payments),
   };
 }
@@ -1005,6 +967,7 @@ export async function computePodSettlement(
     is_free: free,
     venue_bill_applied: charge.bill_applied,
     funding_shortfall: free ? 0 : round2(Math.max(0, -waterfall.host_receives)),
+    coins_converted: free ? 0 : roster.attended_coins,
     commission_offers: commissionOffers,
     commission_waived: commissionWaived,
   };

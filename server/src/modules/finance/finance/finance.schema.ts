@@ -308,6 +308,13 @@ export const financeTypeDefs = /* GraphQL */ `
     the pod paid its way (and on older releases).
     """
     funding_shortfall: Float!
+    """
+    Duncit Coins converted into this payout at ₹1 each, frozen at completion:
+    the coins the attended bookings spent on their tickets. Already inside
+    attended_total, settled like cash, and funded by Duncit — never by the host
+    or the venue. 0 when no coins were spent (and on older releases).
+    """
+    coins_converted: Float!
     "The commission offers this pod settled with, frozen at completion. Empty without one and on older releases."
     commission_offers: [PodCommissionOffer!]!
     "What those offers took off Duncit's lines. Null without one and on older releases."
@@ -446,12 +453,18 @@ export const financeTypeDefs = /* GraphQL */ `
     bookings_count: Int!
     collected_total: Float!
     """
-    Duncit Coins spent across this pod's successful bookings. Cash the pod never
-    collected: coins cut the gross before GST, so collected_total is lower by
-    this much than the tickets' face value. Stating it is what makes the gap
-    explainable instead of looking like missing money.
+    Duncit Coins spent across this pod's successful bookings, before any coin
+    refund. Coins cut the buyer's bill like a coupon, but the pod is settled on
+    them at ₹1 each — see coins_converted_total.
     """
     coins_redeemed_total: Float!
+    """
+    The Duncit Coins inside collected_total, at ₹1 each: coins still spent on the
+    tickets after any refund. Duncit funds them, so the host and the venue are
+    settled as if the buyers had paid in full. What a completed pod actually
+    converted is frozen on its host release (PaymentReleaseBreakdown.coins_converted).
+    """
+    coins_converted_total: Float!
     "Coins this pod's bookings paid back to buyers as reward."
     coins_earned_total: Float!
     ticket_discount_total: Float! @deprecated(reason: "The multi-ticket discount was removed. Always 0.")
@@ -686,6 +699,8 @@ export const financeTypeDefs = /* GraphQL */ `
     saying who funds it.
     """
     funding_shortfall: Float!
+    "Duncit Coins inside attended_total at ₹1 each — what Duncit funds of this payout. 0 without coins."
+    coins_converted: Float!
     "The Loyalty commission offers on this pod; every figure is already settled at their reduced rates."
     commission_offers: [PodCommissionOffer!]!
     "What those offers take off Duncit's lines. All 0 without one."

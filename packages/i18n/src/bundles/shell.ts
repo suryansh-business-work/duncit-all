@@ -1088,6 +1088,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       rentedItemsSettings: 'Rental Settings',
       coinsRewards: 'Coins & Rewards',
       coinTransactions: 'Coin Transactions',
+      payoutConversions: 'Payout Conversions',
       communications: 'Communications',
       communityLeads: 'Community Leads',
       contactSubmission: 'Contact Submission',

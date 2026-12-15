@@ -155,8 +155,12 @@ export const crmCallConsoleTypeDefs = gql`
     crmCallEventsTable(query: TableQueryInput): CrmCallEventTablePage!
     "The Vobiz account's balance and price tier, read live from Vobiz."
     vobizAccount: VobizAccount!
-    "Vobiz's own call records with their cost. Dates are YYYY-MM-DD and need both ends."
-    vobizCallRecords(page: Int, per_page: Int, start_date: String, end_date: String): VobizCallRecordPage!
+    "Vobiz's own call records with their cost. Dates are YYYY-MM-DD and need both ends; from_number and to_number narrow to one number (E.164)."
+    vobizCallRecords(page: Int, per_page: Int, start_date: String, end_date: String, from_number: String, to_number: String): VobizCallRecordPage!
+    "One call's record (CDR) from Vobiz by its CallUUID: both numbers, direction, ring and talk time, cost, hangup cause. Null until Vobiz has written it."
+    vobizCallRecord(call_uuid: String!): VobizCallRecord
+    "A call's live status on Vobiz (ringing, in-progress…), or null once it is no longer live."
+    vobizLiveCallStatus(call_uuid: String!): String
   }
 
   extend type Mutation {

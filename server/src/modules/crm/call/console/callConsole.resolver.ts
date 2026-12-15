@@ -5,7 +5,7 @@ import { communicationLogService } from '@modules/crm/communicationLog/communica
 import type { TableQueryInput } from '@utils/table-query';
 import { isCallProvider, providerOfLog } from '../call.provider';
 import { callEventService } from '../events/callEvent.service';
-import { callLogsTable, callStats, refreshCallCost, vobizAccount, vobizCallRecords } from './callConsole.service';
+import { callLogsTable, callStats, refreshCallCost, vobizAccount, vobizCallRecord, vobizCallRecords, vobizLiveCallStatus } from './callConsole.service';
 
 /**
  * Who reads the Calls section: the Communications console's managers, the CRM
@@ -38,11 +38,19 @@ export const crmCallConsoleResolvers = {
     },
     vobizCallRecords: (
       _p: unknown,
-      args: { page?: number | null; per_page?: number | null; start_date?: string | null; end_date?: string | null },
+      args: Parameters<typeof vobizCallRecords>[0],
       ctx: GraphQLContext
     ) => {
       requireRole(ctx, CALL_CONSOLE_ROLES);
       return vobizCallRecords(args);
+    },
+    vobizCallRecord: (_p: unknown, args: { call_uuid: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, CALL_CONSOLE_ROLES);
+      return vobizCallRecord(args.call_uuid);
+    },
+    vobizLiveCallStatus: (_p: unknown, args: { call_uuid: string }, ctx: GraphQLContext) => {
+      requireRole(ctx, CALL_CONSOLE_ROLES);
+      return vobizLiveCallStatus(args.call_uuid);
     },
   },
   Mutation: {

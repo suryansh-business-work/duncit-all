@@ -4,7 +4,7 @@ import { communicationLogService, pubDoc } from '@modules/crm/communicationLog/c
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import type { CallProvider } from '../call.provider';
 import { CallEventModel } from '../events/callEvent.model';
-import { vobizBalance, vobizCdrPage, vobizPricing, type VobizCdr } from '../vobiz/vobiz.api';
+import { vobizBalance, vobizCdr, vobizCdrPage, vobizLiveStatus, vobizPricing, type VobizCdr } from '../vobiz/vobiz.api';
 import { missingVobizFields, vobizAuth, vobizCallSettings } from '../vobiz/vobiz.config';
 import { COST_RETRY_DELAYS_MS, syncVobizCost } from '../vobiz/vobiz.lifecycle';
 
@@ -209,7 +209,9 @@ const toRecord = (cdr: VobizCdr, logIds: Map<string, string>) => ({
   log_id: logIds.get(cdr.uuid) ?? null,
 });
 
-export async function vobizCallRecords(args: { page?: number | null; per_page?: number | null; start_date?: string | null; end_date?: string | null }) {
+type RecordArgs = { page?: number | null; per_page?: number | null; start_date?: string | null; end_date?: string | null; from_number?: string | null; to_number?: string | null };
+
+export async function vobizCallRecords(args: RecordArgs) {
   const page = Math.max(Math.trunc(args.page ?? 1) || 1, 1);
   const perPage = Math.min(Math.max(Math.trunc(args.per_page ?? 25) || 25, 1), 100);
   const emptySummary = { total_calls: 0, answered_calls: 0, total_cost: 0, billable_seconds: 0, duration_seconds: 0 };
@@ -222,13 +224,11 @@ export async function vobizCallRecords(args: { page?: number | null; per_page?: 
     perPage,
     startDate: bothDates ? args.start_date : null,
     endDate: bothDates ? args.end_date : null,
+    fromNumber: args.from_number?.trim() || null,
+    toNumber: args.to_number?.trim() || null,
   });
   if (!res.ok) return empty(res.message);
-  const uuids = res.page.rows.map((r) => r.uuid).filter(Boolean);
-  const logs = uuids.length
-    ? await CommunicationLogModel.find({ external_id: { $in: uuids }, 'metadata.provider': 'VOBIZ' }, { external_id: 1 }).lean<{ _id: Types.ObjectId; external_id: string }[]>()
-    : [];
-  const logIds = new Map(logs.map((l) => [l.external_id, String(l._id)]));
+  const logIds = await logIdsFor(res.page.rows.map((r) => r.uuid).filter(Boolean));
   const s = res.page.summary;
   return {
     rows: res.page.rows.map((cdr) => toRecord(cdr, logIds)),
@@ -244,6 +244,30 @@ export async function vobizCallRecords(args: { page?: number | null; per_page?: 
     },
     error: '',
   };
+}
+
+/** A CallUUID as Vobiz writes it: letters, digits and hyphens. */
+const CALL_UUID = /^[A-Za-z0-9-]{8,64}$/;
+
+async function logIdsFor(uuids: string[]): Promise<Map<string, string>> {
+  const logs = uuids.length
+    ? await CommunicationLogModel.find({ external_id: { $in: uuids }, 'metadata.provider': 'VOBIZ' }, { external_id: 1 }).lean<{ _id: Types.ObjectId; external_id: string }[]>()
+    : [];
+  return new Map(logs.map((l) => [l.external_id, String(l._id)]));
+}
+
+/** One call's record from Vobiz, or null when the uuid is malformed, Vobiz is not set up or it has no record yet. */
+export async function vobizCallRecord(callUuid: string) {
+  const uuid = callUuid.trim();
+  const auth = CALL_UUID.test(uuid) ? await vobizAuth() : null;
+  const cdr = auth ? await vobizCdr(auth, uuid) : null;
+  return cdr ? toRecord(cdr, await logIdsFor([cdr.uuid])) : null;
+}
+
+export async function vobizLiveCallStatus(callUuid: string): Promise<string | null> {
+  const uuid = callUuid.trim();
+  const auth = CALL_UUID.test(uuid) ? await vobizAuth() : null;
+  return auth ? vobizLiveStatus(auth, uuid) : null;
 }
 
 /** Read one call's cost again, once, without scheduling more tries. */

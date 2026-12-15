@@ -13,7 +13,7 @@ import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
 import { communicationLogResolvers } from '@modules/crm/communicationLog/communicationLog.resolver';
 import { CallEventModel } from '../../events/callEvent.model';
-import { callLogsTable, callStats, providerFilter, vobizAccount, vobizCallRecords } from '../../console/callConsole.service';
+import { callLogsTable, callStats, providerFilter, vobizAccount, vobizCallRecord, vobizCallRecords, vobizLiveCallStatus } from '../../console/callConsole.service';
 import { crmCallConsoleResolvers } from '../../console/callConsole.resolver';
 
 const mockEnv = getRuntimeEnvValue as jest.Mock;
@@ -139,6 +139,43 @@ describe('vobizCallRecords', () => {
     env = {};
     expect((await vobizCallRecords({})).error).toContain('not configured');
   });
+
+  it('narrows to one caller or callee number', async () => {
+    fetchMock.mockResolvedValueOnce(answer(200, { data: [] }));
+    await vobizCallRecords({ from_number: ' +911 ', to_number: '+912' });
+    expect(fetchMock.mock.calls[0][0]).toContain('&from_number=%2B911&to_number=%2B912');
+    fetchMock.mockResolvedValueOnce(answer(200, { data: [] }));
+    await vobizCallRecords({ from_number: '  ' });
+    expect(fetchMock.mock.calls[1][0]).not.toContain('from_number');
+  });
+});
+
+describe('vobizCallRecord and vobizLiveCallStatus', () => {
+  it('reads one call record by its uuid and links it to our log', async () => {
+    const ours = await call({ mode: 'PORTAL', provider: 'VOBIZ' }, { external_id: 'c0ffee00-1111' });
+    fetchMock.mockResolvedValueOnce(answer(200, { data: { uuid: 'c0ffee00-1111', caller_id_number: '+911', destination_number: '+912', call_direction: 'inbound', billsec: 42, total_cost: 0.4, currency: 'INR' } }));
+    const record = await vobizCallRecord(' c0ffee00-1111 ');
+    expect(fetchMock.mock.calls[0][0]).toContain('/cdr/c0ffee00-1111');
+    expect(record).toMatchObject({ uuid: 'c0ffee00-1111', from: '+911', to: '+912', direction: 'inbound', billsec: 42, total_cost: 0.4, log_id: ours.id });
+  });
+
+  it('answers null for a malformed uuid, a missing setup or no record yet', async () => {
+    expect(await vobizCallRecord('../balance')).toBeNull();
+    fetchMock.mockResolvedValueOnce(answer(404, {}));
+    expect(await vobizCallRecord('c0ffee00-2222')).toBeNull();
+    env = {};
+    expect(await vobizCallRecord('c0ffee00-2222')).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('reads a live call status, null once it ended or when the uuid is bad', async () => {
+    fetchMock.mockResolvedValueOnce(answer(200, { call_status: 'in-progress' })).mockResolvedValueOnce(answer(404, {}));
+    expect(await vobizLiveCallStatus('c0ffee00-1111')).toBe('in-progress');
+    expect(fetchMock.mock.calls[0][0]).toContain('/Call/c0ffee00-1111/?status=live');
+    expect(await vobizLiveCallStatus('c0ffee00-1111')).toBeNull();
+    expect(await vobizLiveCallStatus('x y')).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe('who may read the Calls section', () => {
@@ -150,10 +187,14 @@ describe('who may read the Calls section', () => {
     await expect(Query.crmCallLogsTable({}, { provider: 'nope' }, makeContext({ roles: ['CRM_MANAGER'] }))).resolves.toHaveProperty('rows');
     await expect(Query.crmCallEventsTable({}, {}, makeContext({ roles: ['SUPER_ADMIN'] }))).resolves.toHaveProperty('rows');
     await expect(Query.crmCallEvents({}, { log_id: 'bad' }, makeContext({ roles: ['SUPER_ADMIN'] }))).resolves.toEqual([]);
+    await expect(Query.vobizCallRecord({}, { call_uuid: 'bad uuid' }, makeContext({ roles: ['CRM_MANAGER'] }))).resolves.toBeNull();
+    await expect(Query.vobizLiveCallStatus({}, { call_uuid: 'bad uuid' }, makeContext({ roles: ['CRM_MANAGER'] }))).resolves.toBeNull();
     for (const read of [
       () => Query.crmCallStats({}, {}, makeContext({ roles: ['USER'] })),
       () => Query.vobizAccount({}, {}, makeContext({ roles: ['SUPPORT_USER'] })),
       () => Query.vobizCallRecords({}, {}, makeContext({ roles: ['MARKETING_MANAGER'] })),
+      () => Query.vobizCallRecord({}, { call_uuid: 'c0ffee00-1111' }, makeContext({ roles: ['USER'] })),
+      () => Query.vobizLiveCallStatus({}, { call_uuid: 'c0ffee00-1111' }, makeContext({ roles: ['USER'] })),
     ]) {
       await expect(Promise.resolve().then(read)).rejects.toThrow(/access denied/i);
     }

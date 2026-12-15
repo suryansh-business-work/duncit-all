@@ -384,6 +384,16 @@ describe('venue-offer pricing switches', () => {
   });
 });
 
+describe('Vobiz applications and numbers', () => {
+  it.each(['pushTelephonyApp', 'attachTelephonyNumber', 'detachTelephonyNumber'])('%s changes where real calls go, so the person must say yes first', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(true);
+  });
+
+  it.each(['saveTelephonyApp', 'importTelephonyApps', 'checkTelephonyApps'])('%s changes nothing on Vobiz, so it runs without asking', (field) => {
+    expect(needsConfirmation('MUTATION', field)).toBe(false);
+  });
+});
+
 describe('MCP coverage audit: writes that reach a real person or move value', () => {
   it.each([
     'callVenueLeadContact',

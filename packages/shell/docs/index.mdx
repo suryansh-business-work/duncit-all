@@ -350,6 +350,18 @@ The Field and Old / New value cells are exported as `renderChangeLogField`, `ren
 `renderChangeLogNew` (typed on `ChangeLogValueRow`), and `@duncit/entity-consoles` draws its directory
 change logs with them — one copy, so a brand trail and a venue trail read the same.
 
+### Device picker
+
+`DevicePicker` (`{ label: string; devices: MediaDeviceInfo[]; value: string; onChange: (id: string) => void }`)
+is the one microphone / speaker / camera list the staff chat's device settings use: a "System
+default" row (value `''`), then each device by its label, or "Device N" before the browser has
+been allowed to name them. The CRM call window reuses it for the microphone and speaker a browser
+call talks through.
+
+```tsx
+<DevicePicker label={t('crm.call.voip.micLabel')} devices={mics} value={micId} onChange={setMicId} />
+```
+
 ## Sample data
 
 A portal's `appConfig` is the main input, and a nav tree is the piece every other feature derives

@@ -74,6 +74,8 @@ export {
   type EmailValidationResultData,
 } from './email-validation';
 export { StaffChatButton } from './staff-chat/StaffChatButton';
+// One microphone / speaker / camera list with a "System default" row; the CRM call window reuses it.
+export { default as DevicePicker } from './staff-chat/devices/DevicePicker';
 // The console taskbar and the per-user desk behind it. AppShell mounts both;
 // these are exported so a portal that lays out its own chrome, and the tests,
 // can reach the same registry rather than starting a second one.

@@ -7,7 +7,7 @@ import { CRM_CALL_EVENT, getCallSocket } from '@/lib/callSocket';
 import { clearToken, setToken } from '@/lib/session';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 import type { FakeSocket } from './fakeSocket';
-import { carrier, carrierSetup as setup } from './carrierFixtures';
+import { carrier, carrierSetup as setup, inAppOff } from './carrierFixtures';
 
 const created = vi.hoisted(() => ({ sockets: [] as FakeSocket[] }));
 
@@ -54,7 +54,7 @@ const mount = (mocks: MockedResponse[], active: Record<string, unknown> | null =
     <CallSessionProvider>
       <Opener />
     </CallSessionProvider>,
-    [{ request: { query: MY_ACTIVE_CRM_CALL }, result: { data: { myActiveCrmCall: active } } }, reconcileMock, ...mocks]
+    [{ request: { query: MY_ACTIVE_CRM_CALL }, result: { data: { myActiveCrmCall: active } } }, inAppOff, reconcileMock, ...mocks]
   );
 
 const open = (mocks: MockedResponse[]) => {

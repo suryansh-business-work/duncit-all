@@ -19,10 +19,12 @@ interface Props {
   compact?: boolean;
   /** The call's carrier can mute and hold (Vobiz cannot); only End is offered otherwise. */
   holdSupported?: boolean;
+  /** Mute without hold: a call talked from this browser mutes its own microphone. Defaults to `holdSupported`. */
+  muteSupported?: boolean;
 }
 
 /** Mute / Hold / End call. A control in flight disables them all, so a double click never sends two. */
-export default function CallControls({ muted, onHold, connected, busy, onControl, compact, holdSupported = true }: Readonly<Props>) {
+export default function CallControls({ muted, onHold, connected, busy, onControl, compact, holdSupported = true, muteSupported = holdSupported }: Readonly<Props>) {
   const { t } = useTranslation();
   const locked = busy !== null;
   const muteLabel = muted ? t('crm.call.unmute') : t('crm.call.mute');
@@ -32,7 +34,7 @@ export default function CallControls({ muted, onHold, connected, busy, onControl
 
   return (
     <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
-      {holdSupported && (
+      {muteSupported && (
         <Tooltip title={connected ? '' : t('crm.call.controlsHint')}>
           <span>
             <DuncitButton
@@ -71,7 +73,7 @@ export default function CallControls({ muted, onHold, connected, busy, onControl
       </DuncitButton>
       {!holdSupported && !compact && (
         <Typography variant="caption" sx={{ color: 'text.secondary' }} data-testid="call-hold-unavailable">
-          {t('crm.call.holdUnavailable')}
+          {t(muteSupported ? 'crm.call.holdUnavailableInApp' : 'crm.call.holdUnavailable')}
         </Typography>
       )}
     </Stack>

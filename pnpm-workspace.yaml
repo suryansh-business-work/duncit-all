@@ -76,6 +76,8 @@ allowBuilds:
   protobufjs: true
   sharp: true
   unrs-resolver: true
+  # vobiz-webrtc-sdk lists wasm-pack as a runtime dependency; its postinstall downloads a binary we never use.
+  wasm-pack: false
 
 minimumReleaseAgeExclude:
   - jscpd@5.1.0 || 5.1.1

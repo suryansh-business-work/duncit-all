@@ -74,6 +74,7 @@
     "react-hook-form": "^7.92.0",
     "react-router": "^8.5.3",
     "socket.io-client": "^4.8.4",
+    "vobiz-webrtc-sdk": "^1.0.6",
     "wavesurfer.js": "^8.1.1",
     "zod": "^4.6.7"
   },

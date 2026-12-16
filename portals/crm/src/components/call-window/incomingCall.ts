@@ -32,5 +32,7 @@ export function incomingCallState(payload: CallStatusPayload): CallSessionState 
     error: null,
     errorCode: null,
     provider: 'VOBIZ',
+    talkFrom: null,
+    inApp: false,
   };
 }

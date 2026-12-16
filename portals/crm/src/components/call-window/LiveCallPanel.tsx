@@ -12,6 +12,7 @@ import { callStatusView } from '../call/callStatusView';
 import CallStage from '../call/CallStage';
 import CallControls from './CallControls';
 import CallTranscriptPanel from './CallTranscriptPanel';
+import VoipErrorAlert from './VoipErrorAlert';
 import { formatDuration, useCallClock } from './useCallClock';
 import { useHoldSupported } from './useHoldSupported';
 import type { CallSession } from './useCallSession';
@@ -34,14 +35,22 @@ export default function LiveCallPanel({ session }: Readonly<{ session: CallSessi
   const contactNumber = session.lead?.to;
   // A call coming in runs from the contact to our line.
   const incoming = session.direction === 'INBOUND';
-  const holdSupported = useHoldSupported(session.provider);
+  const carrierHold = useHoldSupported(session.provider);
+  // Talked from this browser: it mutes its own microphone, but there is no hold.
+  const holdSupported = carrierHold && !session.inApp;
 
+  // The browser could not carry the call: ring the agent's phone instead, for the same contact.
+  const callFromPhone = () => {
+    session.setTalkFrom('PHONE');
+    fireAndForget(session.start(undefined, 'PHONE'), logs.portal.crm, 'LiveCallPanel', 'callFromPhone');
+  };
   const control = (action: Parameters<CallSession['control']>[0]) =>
     fireAndForget(session.control(action), logs.portal.crm, 'LiveCallPanel', action);
 
   return (
     <Stack spacing={2}>
       {session.error && <Alert severity="error">{session.error}</Alert>}
+      {session.inApp && session.phone.error && <VoipErrorAlert error={session.phone.error} onUsePhone={callFromPhone} />}
       {session.live && !connectedLive && (
         <Alert severity="info" data-testid="call-connection-lost">
           {t('crm.call.connectionLost')}
@@ -71,6 +80,7 @@ export default function LiveCallPanel({ session }: Readonly<{ session: CallSessi
           busy={session.busy}
           onControl={control}
           holdSupported={holdSupported}
+          muteSupported={holdSupported || session.inApp}
         />
       ) : (
         <Stack spacing={1}>

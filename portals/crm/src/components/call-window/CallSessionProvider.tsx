@@ -3,6 +3,8 @@ import { useQuery } from '@apollo/client/react';
 import { Snackbar } from '@mui/material';
 import { PageErrorBoundary, useTranslation } from '@duncit/shell';
 import { MY_ACTIVE_CRM_CALL, type LiveCallLog } from '../../api/call.gql';
+import { CRM_IN_APP_CALLING } from '../../api/voip.gql';
+import { useVobizPhone } from '../../hooks/useVobizPhone';
 import { getToken } from '../../lib/session';
 import { CallSessionContext } from './callSessionContext';
 import type { CallLead } from './callSession.types';
@@ -25,12 +27,24 @@ const leadOf = (log: LiveCallLog): CallLead => ({
  */
 export default function CallSessionProvider({ children }: Readonly<{ children: ReactNode }>) {
   const { t } = useTranslation();
-  const session = useCallSession();
+  const signedIn = !!getToken();
+  // A server without in-app calling fails only this query: the agent's phone is rung as before.
+  const { data: inAppData } = useQuery<{ crmCallSetup: { in_app_available: boolean | null } }>(CRM_IN_APP_CALLING, {
+    skip: !signedIn,
+    errorPolicy: 'all',
+    // Kept out of the cache: CRM_CALL_SETUP stores the same crmCallSetup object without this
+    // field, and each would overwrite the other (and refetch) if both were cached.
+    fetchPolicy: 'no-cache',
+  });
+  // Signed in to calling from the start, so Start Call rings the contact straight away.
+  const inAppAvailable = inAppData?.crmCallSetup?.in_app_available === true;
+  const phone = useVobizPhone(inAppAvailable);
+  const session = useCallSession(phone, inAppAvailable);
   const { live, lead, prepare, restore, clear } = session;
   const [open, setOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const { data } = useQuery<{ myActiveCrmCall: LiveCallLog | null }>(MY_ACTIVE_CRM_CALL, {
-    skip: !getToken(),
+    skip: !signedIn,
     fetchPolicy: 'network-only',
   });
   const active = data?.myActiveCrmCall ?? null;

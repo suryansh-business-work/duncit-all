@@ -12,7 +12,9 @@ export type CallErrorCode =
   | 'INVALID_CONTACT_NUMBER'
   | 'PROMPT_MISSING'
   | 'TWILIO_REJECTED'
-  | 'VOBIZ_REJECTED';
+  | 'VOBIZ_REJECTED'
+  /** Talking from the browser or app needs Vobiz and its pushed CRM calls application. */
+  | 'IN_APP_UNAVAILABLE';
 
 export const refused = (code: CallErrorCode, message: string) => ({ ok: false as const, message, log: null, code });
 

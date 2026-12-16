@@ -40,6 +40,7 @@ jest.mock('./../../audioCache', () => ({ audioCache: { put: jest.fn(() => 'audio
 jest.mock('./../../webhookBase', () => ({
   getWebhookBaseUrl: jest.fn(async () => 'https://server.duncit.com'),
 }));
+jest.mock('./../../vobiz/vobiz.inapp', () => ({ startVobizInAppCall: jest.fn(async () => ({ ok: true, message: 'in-app', log: { id: 'log-app' }, code: null })) }));
 jest.mock('./../../phone', () => {
   const actual = jest.requireActual('./../../phone');
   return { ...actual, defaultDialCode: jest.fn(async () => '+91') };
@@ -671,5 +672,30 @@ describe('handleAiTurn — Dynamic Content workflows', () => {
     await turn();
     expect(systemOf()).toBe('You are calling about listing a venue.');
     expect(savedContext()).toBe('');
+  });
+});
+
+describe('startPortalCall talking from the browser or app (talk_from IN_APP)', () => {
+  const { startVobizInAppCall } = jest.requireMock('./../../vobiz/vobiz.inapp') as { startVobizInAppCall: jest.Mock };
+
+  it('hands a Vobiz call to the in-app flow, which writes the log the client places the call with', async () => {
+    const input = startInput({ talk_from: 'IN_APP', provider: 'VOBIZ' });
+    const result = await callService.startPortalCall(input as never);
+    expect(result).toMatchObject({ ok: true, log: { id: 'log-app' } });
+    expect(startVobizInAppCall).toHaveBeenCalledWith(input);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  it('refuses in-app on Twilio, which has no browser calling, without dialling anything', async () => {
+    const result = await callService.startPortalCall(startInput({ talk_from: 'IN_APP', provider: 'TWILIO' }) as never);
+    expect(result).toMatchObject({ ok: false, code: 'IN_APP_UNAVAILABLE' });
+    expect(startVobizInAppCall).not.toHaveBeenCalled();
+    expect(logs.create).not.toHaveBeenCalled();
+  });
+
+  it('keeps the phone bridge for PHONE, as older clients that send nothing get', async () => {
+    await callService.startPortalCall(startInput({ talk_from: 'PHONE', agent_number: '9876543210' }) as never);
+    expect(startVobizInAppCall).not.toHaveBeenCalled();
+    expect(logs.create).toHaveBeenCalledWith(expect.objectContaining({ provider_name: 'twilio' }));
   });
 });

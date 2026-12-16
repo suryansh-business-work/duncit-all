@@ -373,6 +373,31 @@ export const communicationLogService = {
     return doc ? pub(doc) : null;
   },
 
+  /**
+   * Hand an in-app call (placed from the CRM web or app) its carrier leg, once.
+   * Matches only the agent's own IN_APP log created after `since` that no other
+   * CallUUID has claimed, in one atomic write, so a log id can never be reused to
+   * dial out again. A retried answer with the same CallUUID gets the same log.
+   */
+  async claimInAppCall(logId: string, userId: string, callUuid: string, since: Date) {
+    if (!Types.ObjectId.isValid(logId) || !callUuid) return null;
+    const doc = await CommunicationLogModel.findOneAndUpdate(
+      {
+        _id: logId,
+        type: 'CALL',
+        created_by: userId,
+        'metadata.bridge': 'IN_APP',
+        created_at: { $gte: since },
+        external_id: { $in: ['', null, callUuid] },
+        // Only a call still waiting to connect (RINGING lets a retried answer through); never a cancelled or ended one.
+        status: { $in: ['QUEUED', 'INITIATED', 'RINGING'] },
+      },
+      { $set: { external_id: callUuid, status: 'RINGING', 'metadata.call_phase': 'LEAD_RINGING' } },
+      { new: true }
+    );
+    return pub(doc);
+  },
+
   /** The CRM user who last made or took a call with this lead, or null when nobody has. */
   async lastCallAgentFor(entityId: string): Promise<string | null> {
     if (!Types.ObjectId.isValid(entityId)) return null;

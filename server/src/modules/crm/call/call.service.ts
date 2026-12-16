@@ -13,6 +13,7 @@ import { applyCallStatus } from './call.status';
 import { providerOfLog, resolveCallProvider } from './call.provider';
 import { startVobizAiCall, startVobizPortalCall } from './vobiz/vobiz.calls';
 import { reconcileVobiz } from './vobiz/vobiz.lifecycle';
+import { startVobizInAppCall } from './vobiz/vobiz.inapp';
 
 export type { CallErrorCode } from './call.result';
 
@@ -119,8 +120,15 @@ export const callService = {
     contact_name?: string | null;
     user_id: string;
     provider?: string | null;
+    /** IN_APP: the agent talks from the CRM web or app (Vobiz only). PHONE or unset: their phone is bridged in. */
+    talk_from?: string | null;
   }) {
-    if ((await resolveCallProvider(input.provider)) === 'VOBIZ') return startVobizPortalCall(input);
+    const carrier = await resolveCallProvider(input.provider);
+    if (input.talk_from === 'IN_APP') {
+      if (carrier === 'VOBIZ') return startVobizInAppCall(input);
+      return refused('IN_APP_UNAVAILABLE', 'Talking from the browser works on Vobiz calls only. Pick Vobiz, or talk from your phone.');
+    }
+    if (carrier === 'VOBIZ') return startVobizPortalCall(input);
     const creds = await twilioCreds();
     if (!creds) return refused('TWILIO_NOT_CONFIGURED', NOT_CONFIGURED);
     // Predefined Twilio-config agent number (or the agent's profile phone).

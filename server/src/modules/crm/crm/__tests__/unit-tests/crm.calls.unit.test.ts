@@ -34,6 +34,8 @@ describe('startCrmPortalCall', () => {
       contact_name: null,
       user_id: 'agent1',
       provider: null,
+      // Left out, the agent talks from their phone (the server default).
+      talk_from: null,
     });
     expect(result).toEqual({ ok: true, message: 'Calling', code: null, log_id: 'log1', external_id: 'CA1' });
   });
@@ -46,6 +48,11 @@ describe('startCrmPortalCall', () => {
   it('passes the carrier the agent picked', async () => {
     await Mutation.startCrmPortalCall({}, { entity_type: 'HOST_LEAD', id: 'h1', contact_number: '1', provider: 'VOBIZ' }, ctx());
     expect(calls.startPortalCall).toHaveBeenCalledWith(expect.objectContaining({ provider: 'VOBIZ' }));
+  });
+
+  it('passes where the agent talks from', async () => {
+    await Mutation.startCrmPortalCall({}, { entity_type: 'HOST_LEAD', id: 'h1', contact_number: '1', provider: 'VOBIZ', talk_from: 'IN_APP' }, ctx());
+    expect(calls.startPortalCall).toHaveBeenCalledWith(expect.objectContaining({ provider: 'VOBIZ', talk_from: 'IN_APP' }));
   });
 
   it('lets entity_type win when both are sent', async () => {

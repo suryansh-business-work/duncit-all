@@ -26,6 +26,10 @@ jest.mock('../../phone', () => ({
 jest.mock('../../telephony/telephonyApp.model', () => ({ TelephonyAppModel: { findOne: jest.fn() } }));
 jest.mock('../../vobiz/vobiz.config', () => ({ vobizCreds: jest.fn(), vobizCallSettings: jest.fn() }));
 jest.mock('../../vobiz/vobiz.lifecycle', () => ({ applyVobizStatus: jest.fn() }));
+jest.mock('../../vobiz/vobiz.inapp', () => ({
+  isAppOriginated: jest.requireActual('../../vobiz/vobiz.inapp').isAppOriginated,
+  answerInApp: jest.fn(async () => '<Response><Dial/></Response>'),
+}));
 jest.mock('../../vobiz/vobiz.calls', () => ({
   signedStreamUrl: (base: string, id: string, kind: string) => `wss://x/vobiz/stream?token=${id}.${kind}`,
   vobizUrls: (base: string, id: string) => ({
@@ -321,5 +325,28 @@ describe('hangupInbound', () => {
     await hangupInbound({ CallUUID: 'uuid-x', CallStatus: ['completed'] });
     expect(applyVobizStatus).toHaveBeenCalledTimes(1);
     expect(applyVobizStatus).toHaveBeenCalledWith('log-1', { CallUUID: 'uuid-1', CallStatus: 'completed' }, 'completed');
+  });
+});
+
+describe('answerInbound for a call placed from the CRM web or app', () => {
+  const { answerInApp } = jest.requireMock('../../vobiz/vobiz.inapp') as { answerInApp: jest.Mock };
+  const sdk = { CallUUID: 'cu-1', From: 'sip:65f00000000000000000aaaa_MA@registrar.vobiz.ai', To: '919800000000', RouteType: 'sip' };
+
+  beforeEach(() => {
+    (vobizCreds as jest.Mock).mockResolvedValue(CREDS);
+  });
+
+  it('lets only the CRM calls line dial out for it, never routing it to agents', async () => {
+    await expect(answerInbound('crm_calls', sdk)).resolves.toBe('<Response><Dial/></Response>');
+    expect(answerInApp).toHaveBeenCalledWith(sdk, CREDS);
+    expect(lookup).not.toHaveBeenCalled();
+    expect(logs.create).not.toHaveBeenCalled();
+  });
+
+  it.each(['ai_calls', 'inbound_support'] as const)('refuses it on the %s line', async (purpose) => {
+    const xml = await answerInbound(purpose, sdk);
+    expect(xml).toContain(INBOUND_SETUP_FAILED);
+    expect(answerInApp).not.toHaveBeenCalled();
+    expect(logs.create).not.toHaveBeenCalled();
   });
 });

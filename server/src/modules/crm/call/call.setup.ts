@@ -3,6 +3,7 @@ import { callMediaSettings, resolveAgentNumber, type AgentNumber } from './call.
 import { defaultCallProvider, providerStatuses, type CallProvider, type ProviderStatus } from './call.provider';
 import { realtimeSettings, voicesFor } from './realtime/realtime.settings';
 import { vobizCallSettings } from './vobiz/vobiz.config';
+import { crmCallsAppId } from './vobiz/vobiz.token';
 import { defaultDialCode, isValidPhone, toE164 } from './phone';
 
 /**
@@ -59,6 +60,8 @@ export async function crmCallSetup(userId: string, canConfigure: boolean) {
   ]);
   const chosen: ProviderSetup = provider === 'VOBIZ' ? vobiz : twilio;
   const agent = provider === 'VOBIZ' ? await vobizAgent(userId) : await resolveAgentNumber(userId);
+  // Talking from the browser or app needs Vobiz and this environment's pushed CRM calls application.
+  const inApp = vobiz.configured && !!(await crmCallsAppId());
   return {
     configured: chosen.configured,
     missing: chosen.missing,
@@ -70,6 +73,7 @@ export async function crmCallSetup(userId: string, canConfigure: boolean) {
     can_configure: canConfigure,
     provider: provider as CallProvider | null,
     providers: [twilio, vobiz],
+    in_app_available: inApp,
   };
 }
 

@@ -12,6 +12,11 @@ jest.mock('../../webhookBase', () => ({ getWebhookBaseUrl: jest.fn(async () => '
 jest.mock('../../events/callEvent.service', () => ({ callEventService: { record: jest.fn() } }));
 jest.mock('../../vobiz/vobiz.api', () => ({ placeVobizCall: jest.fn() }));
 jest.mock('@modules/access/user/user.model', () => ({ UserModel: { findById: jest.fn(() => ({ lean: async () => null })) } }));
+// The pushed CRM calls application (in-app calling); none unless a test says so.
+const mockAppRow = jest.fn(async (): Promise<{ remote_app_id: string } | null> => null);
+jest.mock('../../telephony/telephonyApp.model', () => ({
+  TelephonyAppModel: { findOne: jest.fn(() => ({ sort: () => ({ select: () => ({ lean: () => mockAppRow() }) }) })) },
+}));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { UserModel } from '@modules/access/user/user.model';
@@ -84,6 +89,14 @@ describe('crmCallSetup', () => {
       ['TWILIO', true, true, false],
       ['VOBIZ', true, false, true],
     ]);
+    // Vobiz is set up but its CRM calls application is not pushed yet.
+    expect(setup.in_app_available).toBe(false);
+  });
+
+  it('offers talking from the browser once Vobiz and its CRM calls application are both ready', async () => {
+    mockAppRow.mockResolvedValueOnce({ remote_app_id: '12345678901234567' });
+    env = { ...VOBIZ_KEYS };
+    expect(await crmCallSetup('u1', false)).toMatchObject({ provider: 'VOBIZ', in_app_available: true });
   });
 
   it('rings the caller’s own profile phone when the VOBIZ entry has no shared agent number', async () => {
@@ -94,7 +107,7 @@ describe('crmCallSetup', () => {
 
   it('reports Twilio’s missing fields when nothing is set up (what older clients show)', async () => {
     const setup = await crmCallSetup('u1', false);
-    expect(setup).toMatchObject({ configured: false, provider: null, missing: ['account_sid', 'auth_token', 'phone_number'] });
+    expect(setup).toMatchObject({ configured: false, provider: null, missing: ['account_sid', 'auth_token', 'phone_number'], in_app_available: false });
     expect(setup.providers[1].missing).toEqual(['auth_id', 'auth_token', 'phone_number']);
   });
 

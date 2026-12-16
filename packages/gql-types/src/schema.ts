@@ -14292,6 +14292,8 @@ export type CrmCallSetup = {
   configured: Scalars['Boolean']['output'];
   /** The default carrier's caller-ID (Call From) number, or null when none is configured. */
   from_number?: Maybe<Scalars['String']['output']>;
+  /** The agent can talk from the CRM web or app (Vobiz is set up and its CRM calls application is pushed). */
+  in_app_available?: Maybe<Scalars['Boolean']['output']>;
   live_transcription: Scalars['Boolean']['output'];
   /** The default carrier's required fields that are still empty, by their Tech portal field name (Twilio's when neither is set up). */
   missing: Array<Scalars['String']['output']>;
@@ -16588,6 +16590,47 @@ export type CrmSuperCategoryRef = {
   id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
   slug: Scalars['String']['output'];
+};
+
+/** Where the agent talks from on a portal call. */
+export type CrmTalkFrom =
+  /** The CRM web or app's microphone and speaker: only the lead's phone rings. */
+  | 'IN_APP'
+  /** The agent's own phone is bridged in (the carrier rings it). */
+  | 'PHONE';
+
+/** One agent client's in-app calling state, as the client last reported it. */
+export type CrmVoipAgent = {
+  __typename?: 'CrmVoipAgent';
+  email: Scalars['String']['output'];
+  /** The last reason it could not sign in or call. */
+  error?: Maybe<Scalars['String']['output']>;
+  identity: Scalars['String']['output'];
+  last_seen_at: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  platform: CrmVoipPlatform;
+  /** Signed in to Vobiz, reported within the last few minutes. */
+  registered: Scalars['Boolean']['output'];
+  user_id: Scalars['ID']['output'];
+};
+
+export type CrmVoipPlatform =
+  | 'ANDROID'
+  | 'IOS'
+  | 'WEB';
+
+/** A short-lived Vobiz calling token for the signed-in agent's CRM web or app. Never stored by the client beyond its expiry. */
+export type CrmVoipToken = {
+  __typename?: 'CrmVoipToken';
+  /** VOBIZ_NOT_CONFIGURED, IN_APP_UNAVAILABLE or VOBIZ_REJECTED when no token was issued. */
+  code?: Maybe<Scalars['String']['output']>;
+  /** ISO time the token stops working; ask for a new one before then. */
+  expires_at?: Maybe<Scalars['String']['output']>;
+  /** The SIP user the client registers as (<user id>_<auth id>). */
+  identity?: Maybe<Scalars['String']['output']>;
+  message: Scalars['String']['output'];
+  ok: Scalars['Boolean']['output'];
+  token?: Maybe<Scalars['String']['output']>;
 };
 
 /** A page discovered from a CRM lead's website (with optional fetched content). */
@@ -31123,6 +31166,8 @@ export type Mutation = {
    * rule as reportPost.
    */
   reportChatMessage: ContentReportReceipt;
+  /** The CRM web or app says whether it is signed in to Vobiz (on change and every few minutes). */
+  reportCrmVoipStatus: Scalars['Boolean']['output'];
   /**
    * Record progress, one suite's result, or the run's outcome. Tech/Super admin
    * only — the workflow authenticates with the same TECH_MANAGER JWT the build
@@ -38381,6 +38426,13 @@ export type MutationReportChatMessageArgs = {
 };
 
 
+export type MutationReportCrmVoipStatusArgs = {
+  error?: InputMaybe<Scalars['String']['input']>;
+  platform: CrmVoipPlatform;
+  registered: Scalars['Boolean']['input'];
+};
+
+
 export type MutationReportE2eRunArgs = {
   input: ReportE2eRunInput;
 };
@@ -40751,6 +40803,7 @@ export type MutationStartCrmPortalCallArgs = {
   entity_type?: InputMaybe<CommsLogEntity>;
   id: Scalars['ID']['input'];
   provider?: InputMaybe<CallProvider>;
+  talk_from?: InputMaybe<CrmTalkFrom>;
 };
 
 
@@ -53492,6 +53545,10 @@ export type Query = {
   crmServicesOfferedTable: CrmServiceOfferedTablePage;
   /** Names for the user ids a lead page shows (log authors, mentions, assignee), in one request. */
   crmUsersByIds: Array<CrmStaffUser>;
+  /** Every agent's in-app calling client (CRM web or app) and whether it is signed in to Vobiz. */
+  crmVoipAgents: Array<CrmVoipAgent>;
+  /** A Vobiz calling token for talking from the CRM web or app. The signed-in agent's own; never cached. */
+  crmVoipToken: CrmVoipToken;
   crmWebsitePages: Array<CrmWebsitePage>;
   crmWebsitePagesTable: CrmWebsitePageTablePage;
   dashboardTotals: DashboardTotals;

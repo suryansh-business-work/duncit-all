@@ -8,6 +8,12 @@ jest.mock('@modules/crm/communicationLog/communicationLog.service', () => ({
   communicationLogService: { get: jest.fn(), activeCallFor: jest.fn() },
 }));
 jest.mock('./../../call.setup', () => ({ crmCallSetup: jest.fn(), crmAiCallOptions: jest.fn() }));
+jest.mock('./../../vobiz/vobiz.token', () => ({ mintVoipToken: jest.fn() }));
+jest.mock('./../../vobiz/vobiz.presence', () => ({
+  ...jest.requireActual('./../../vobiz/vobiz.presence'),
+  listVoipPresence: jest.fn(),
+  reportVoipPresence: jest.fn(async () => true),
+}));
 jest.mock('./../../call.conference', () => ({
   CALL_ACTIONS: ['MUTE', 'UNMUTE', 'HOLD', 'RESUME', 'END'],
   controlCall: jest.fn(),
@@ -98,5 +104,24 @@ describe('controlCrmCall', () => {
   it('answers NOT_FOUND for an id the database rejects', async () => {
     store.get.mockRejectedValue(new Error('Cast to ObjectId failed'));
     await expect(Mutation.controlCrmCall({}, { log_id: 'bad', action: 'END' }, crm())).rejects.toThrow(/call not found/i);
+  });
+});
+
+describe('in-app calling', () => {
+  const { mintVoipToken } = jest.requireMock('./../../vobiz/vobiz.token') as { mintVoipToken: jest.Mock };
+  const presence = jest.requireMock('./../../vobiz/vobiz.presence') as { reportVoipPresence: jest.Mock };
+
+  it('mints the calling token for the signed-in agent only, and refuses non-CRM users', async () => {
+    mintVoipToken.mockResolvedValue({ ok: true, token: 'jwt' });
+    await expect(Query.crmVoipToken({}, { user_id: 'someone-else' }, crm('agent7'))).resolves.toEqual({ ok: true, token: 'jwt' });
+    expect(mintVoipToken).toHaveBeenCalledWith('agent7');
+    await expect(Query.crmVoipToken({}, {}, makeContext({ roles: ['USER'] }))).rejects.toThrow(/access denied/i);
+  });
+
+  it('records the reporting agent’s own client state and rejects unknown platforms', async () => {
+    await expect(Mutation.reportCrmVoipStatus({}, { platform: 'WEB', registered: true, error: null }, crm('agent2'))).resolves.toBe(true);
+    expect(presence.reportVoipPresence).toHaveBeenCalledWith('agent2', 'WEB', true, null);
+    await expect(Mutation.reportCrmVoipStatus({}, { platform: 'FAX', registered: true }, crm())).rejects.toThrow('Unknown platform');
+    await expect(Mutation.reportCrmVoipStatus({}, { platform: 'IOS', registered: true }, makeContext({ roles: ['USER'] }))).rejects.toThrow(/access denied/i);
   });
 });

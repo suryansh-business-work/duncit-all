@@ -1,5 +1,4 @@
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
-import type { CommsLogEntity } from '@modules/crm/communicationLog/communicationLog.model';
 import { callPromptService } from '@modules/crm/callPrompt/callPrompt.service';
 import { signedLink } from '@utils/signed-link';
 import { resolveAgentNumber } from '../call.config';
@@ -8,6 +7,7 @@ import { callEventService } from '../events/callEvent.service';
 import { defaultDialCode, isValidPhone, toE164 } from '../phone';
 import { placeVobizCall } from './vobiz.api';
 import { streamUrl, vobizCallSettings, vobizCreds, type VobizCreds } from './vobiz.config';
+import { createVobizPortalLog, type LeadTarget } from './vobiz.portalLog';
 
 /**
  * Placing CRM calls through Vobiz. The lead is always dialled first, from the
@@ -87,13 +87,6 @@ async function fire(creds: VobizCreds, logId: string, to: string, mode: 'portal'
   }
 }
 
-interface LeadTarget {
-  entity_type: CommsLogEntity;
-  entity_id: string;
-  to: string;
-  contact_name?: string | null;
-  user_id: string;
-}
 
 /** The agent leg: the number typed for this call, the caller's own profile phone, then the VOBIZ entry's and the Twilio entry's. */
 async function agentNumberFor(typed: string | null | undefined, userId: string, configured: string): Promise<string | null> {
@@ -116,30 +109,12 @@ export async function startVobizPortalCall(input: LeadTarget & { agent_number?: 
   const to = toE164(input.to, await defaultDialCode());
   if (!isValidPhone(to)) return invalidContact(to);
 
-  const log = await communicationLogService.create({
-    type: 'CALL',
-    entity_type: input.entity_type,
-    entity_id: input.entity_id,
-    contact_name: input.contact_name ?? '',
-    contact_value: to,
-    subject: 'Portal Call',
-    status: 'INITIATED',
-    provider_name: 'vobiz',
-    created_by: input.user_id,
-    // Agent first, like a normal phone: the agent's own phone rings, and once they pick up the
-    // lead's number is dialled; the clock starts only when the lead answers (DialAnswer).
-    metadata: {
-      mode: 'PORTAL',
-      provider: 'VOBIZ',
-      bridge: 'AGENT_FIRST',
-      answer_on_bridge: true,
-      a_leg: 'AGENT',
-      call_phase: 'AGENT_RINGING',
-      user_id: input.user_id,
-      from_number: creds.fromNumber,
-      agent_number: agent,
-      lead_number: to,
-    },
+  // Agent first, like a normal phone: the agent's own phone rings, and once they pick up the
+  // lead's number is dialled; the clock starts only when the lead answers (DialAnswer).
+  const log = await createVobizPortalLog(input, to, creds.fromNumber, {
+    bridge: 'AGENT_FIRST',
+    call_phase: 'AGENT_RINGING',
+    agent_number: agent,
   });
   return fire(creds, log.id, agent, 'portal', `Your phone is ringing — pick up and ${to} will be dialled`);
 }

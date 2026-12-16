@@ -11,6 +11,7 @@ jest.mock('@modules/crm/communicationLog/communicationLog.service', () => ({
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn(), error: jest.fn() } } }));
 jest.mock('./../../call.socket', () => ({ emitCallStatus: jest.fn() }));
 jest.mock('./../../call.config', () => ({ twilioApi: jest.fn(), twilioCreds: jest.fn() }));
+jest.mock('./../../vobiz/vobiz.lifecycle', () => ({ endVobizCall: jest.fn() }));
 
 import { communicationLogService } from '@modules/crm/communicationLog/communicationLog.service';
 import { emitCallStatus } from '../../call.socket';
@@ -247,5 +248,52 @@ describe('controlCall', () => {
     logs.get.mockResolvedValue(liveLog({ created_by: null }));
     await controlCall('log1', 'MUTE');
     expect(emit).toHaveBeenCalledWith('', expect.objectContaining({ muted: true }));
+  });
+});
+
+describe('controlCall on an in-app call (the agent talks from the browser or app)', () => {
+  const { endVobizCall } = jest.requireMock('./../../vobiz/vobiz.lifecycle') as { endVobizCall: jest.Mock };
+  const IN_APP = { bridge: 'IN_APP', provider: 'VOBIZ', mode: 'PORTAL' };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    logs.getMetadata.mockResolvedValue(IN_APP);
+    logs.get.mockResolvedValue(liveLog({ external_id: 'cu-1' }));
+    logs.update.mockImplementation(async (id: string, patch: Record<string, unknown>) => ({ ...liveLog(), id, ...patch }));
+  });
+
+  it('keeps the browser’s mute on the log and tells every screen, without touching the carrier', async () => {
+    const res = await controlCall('log1', 'MUTE');
+    expect(res).toMatchObject({ ok: true, muted: true, on_hold: false });
+    expect(logs.update).toHaveBeenCalledWith('log1', { metadata: { muted: true } });
+    expect(emit).toHaveBeenCalledWith('agent1', expect.objectContaining({ log_id: 'log1', muted: true, on_hold: false }));
+    expect(api).not.toHaveBeenCalled();
+    expect(await controlCall('log1', 'UNMUTE')).toMatchObject({ ok: true, muted: false });
+    // A log with no owner still mutes; there is simply no screen to tell.
+    logs.get.mockResolvedValue(liveLog({ external_id: 'cu-1', created_by: null }));
+    expect(await controlCall('log1', 'MUTE')).toMatchObject({ ok: true, muted: true });
+    expect(emit).toHaveBeenLastCalledWith('', expect.objectContaining({ muted: true }));
+  });
+
+  it('refuses hold, which a direct bridge cannot do', async () => {
+    expect(await controlCall('log1', 'HOLD')).toMatchObject({ ok: false, message: 'Hold is not available on Vobiz calls.' });
+    expect(await controlCall('log1', 'RESUME')).toMatchObject({ ok: false });
+    expect(logs.update).not.toHaveBeenCalled();
+  });
+
+  it('hangs the carrier call up once the browser has placed it', async () => {
+    endVobizCall.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
+    expect(await controlCall('log1', 'END')).toMatchObject({ ok: true, message: 'Ending the call' });
+    expect(endVobizCall).toHaveBeenCalledWith('log1');
+    expect(await controlCall('log1', 'END')).toMatchObject({ ok: false, message: 'Vobiz could not end the call. Try again.' });
+  });
+
+  it('cancels a call the browser never placed, so its log cannot be claimed later', async () => {
+    logs.get.mockResolvedValue(liveLog({ status: 'INITIATED', external_id: '', created_by: null }));
+    const res = await controlCall('log1', 'END');
+    // A cancel is stored as FAILED, the status every carrier's cancel maps to.
+    expect(res).toMatchObject({ ok: true, status: 'FAILED', message: 'Call cancelled' });
+    expect(logs.update).toHaveBeenCalledWith('log1', expect.objectContaining({ status: 'FAILED', error_message: 'Ended before the call was placed.' }));
+    expect(endVobizCall).not.toHaveBeenCalled();
   });
 });

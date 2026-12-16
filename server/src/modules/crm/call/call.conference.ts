@@ -4,6 +4,7 @@ import { emitCallStatus } from './call.socket';
 import { conferenceName, isTerminalStatus } from './call.twiml';
 import { twilioApi, twilioCreds, type TwilioCreds } from './call.config';
 import { providerOfLog } from './call.provider';
+import { applyCallStatus } from './call.status';
 import { endVobizCall } from './vobiz/vobiz.lifecycle';
 
 export const CALL_ACTIONS = ['MUTE', 'UNMUTE', 'HOLD', 'RESUME', 'END'] as const;
@@ -91,6 +92,37 @@ async function updateParticipant(creds: TwilioCreds, logId: string, meta: Record
   return res.ok;
 }
 
+type LiveLog = NonNullable<Awaited<ReturnType<typeof communicationLogService.get>>>;
+type Base = Omit<CallControlResult, 'ok' | 'message'>;
+
+/**
+ * An in-app call: the agent's microphone is in their browser or app, which
+ * mutes it itself; the server keeps the state so every screen shows it. End
+ * hangs the carrier call up, or, before the client ever placed it, closes the
+ * log as cancelled so it cannot be claimed later. Hold is not offered.
+ */
+async function controlInAppCall(log: LiveLog, action: CallAction, base: Base): Promise<CallControlResult> {
+  if (action === 'HOLD' || action === 'RESUME') return { ...base, ok: false, message: 'Hold is not available on Vobiz calls.' };
+  if (action === 'END') {
+    if (!log.external_id) {
+      const applied = await applyCallStatus({
+        log_id: log.id,
+        user_id: log.created_by ?? '',
+        twilio_status: 'canceled',
+        error_message: 'Ended before the call was placed.',
+        mode: 'PORTAL',
+      });
+      return { ...base, ok: true, status: applied.status, message: 'Call cancelled' };
+    }
+    const ok = await endVobizCall(log.id);
+    return { ...base, ok, message: ok ? 'Ending the call' : 'Vobiz could not end the call. Try again.' };
+  }
+  const muted = action === 'MUTE';
+  await communicationLogService.update(log.id, { metadata: { muted } });
+  emitCallStatus(log.created_by ?? '', { log_id: log.id, entity_type: log.entity_type, entity_id: log.entity_id, status: log.status, muted, on_hold: false });
+  return { ...base, muted, ok: true, message: 'Updated' };
+}
+
 /**
  * Mute or unmute the agent, put the lead on hold (they hear hold music) or
  * resume, or end the call. Only the agent who placed the call may drive it;
@@ -104,6 +136,7 @@ export async function controlCall(logId: string, action: CallAction): Promise<Ca
   if (log?.type !== 'CALL') return { ...base, ok: false, message: 'Not a call' };
   if (isTerminalStatus(log.status)) return { ...base, ok: false, message: 'The call has already ended.' };
   // A Vobiz portal call is a direct bridge, not a conference: it can be ended, not muted or held.
+  if (meta.bridge === 'IN_APP') return controlInAppCall(log, action, base);
   if (providerOfLog(meta) === 'VOBIZ') {
     if (action !== 'END') return { ...base, ok: false, message: 'Mute and hold are not available on Vobiz calls.' };
     const ok = await endVobizCall(logId);

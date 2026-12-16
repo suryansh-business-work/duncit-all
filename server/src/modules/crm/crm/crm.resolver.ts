@@ -287,7 +287,7 @@ export const crmResolvers = {
     },
     startCrmPortalCall: async (
       _p: unknown,
-      args: CallLeadArgs & { agent_number?: string | null; contact_name?: string | null; provider?: string | null },
+      args: CallLeadArgs & { agent_number?: string | null; contact_name?: string | null; provider?: string | null; talk_from?: string | null },
       ctx: GraphQLContext
     ) => {
       const user = requireRole(ctx, RW);
@@ -299,6 +299,7 @@ export const crmResolvers = {
         contact_name: args.contact_name ?? null,
         user_id: user.id,
         provider: args.provider ?? null,
+        talk_from: args.talk_from ?? null,
       });
       return callResult(result);
     },

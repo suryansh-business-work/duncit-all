@@ -27,7 +27,7 @@ const field = (form: Form, name: string): string => {
 const modeOf = (meta: Record<string, unknown> | null): VobizMode => (meta?.mode === 'AI' ? 'AI' : 'PORTAL');
 
 /** A call whose carrier leg is answered before the other phone (agent-first or incoming): it connects on the bridge. */
-const isBridged = (meta: Record<string, unknown> | null): meta is Record<string, unknown> => meta?.bridge === 'AGENT_FIRST' || meta?.bridge === 'INBOUND';
+const isBridged = (meta: Record<string, unknown> | null): meta is Record<string, unknown> => meta?.bridge === 'AGENT_FIRST' || meta?.bridge === 'INBOUND' || meta?.bridge === 'IN_APP';
 
 /**
  * An agent-first call's agent leg ending says nothing about the lead: it is
@@ -196,6 +196,29 @@ export async function storeRecordingFor(logId: string, form: Form): Promise<void
   }
 }
 
+/** The browser has this long to place an in-app call (vobiz.inapp.ts's claim window). */
+const IN_APP_PLACE_WINDOW_MS = 2 * 60_000;
+type ReconcileLog = NonNullable<Awaited<ReturnType<typeof communicationLogService.get>>>;
+
+/**
+ * A call with no carrier id yet. An in-app call the browser or app never placed
+ * in time (closed tab, refused microphone) can no longer be claimed, so it is
+ * closed as failed instead of hanging in the agent's call window.
+ */
+async function expireUnplacedInApp(log: ReconcileLog) {
+  const meta = await communicationLogService.getMetadata(log.id);
+  const age = Date.now() - new Date(log.created_at ?? 0).getTime();
+  if (meta?.bridge !== 'IN_APP' || age < IN_APP_PLACE_WINDOW_MS) return { ok: false, message: 'No call id yet', status: log.status, terminal: false };
+  const applied = await applyCallStatus({
+    log_id: log.id,
+    user_id: log.created_by ?? '',
+    twilio_status: 'failed',
+    error_message: 'The browser or app never placed this call.',
+    mode: 'PORTAL',
+  });
+  return { ok: true, message: 'Never placed', status: applied.status, terminal: applied.terminal };
+}
+
 /**
  * Re-sync a call whose callbacks never arrived. A call still live keeps its
  * status; one no longer live is closed from its CDR (answered when it has
@@ -207,7 +230,7 @@ export async function reconcileVobiz(logId: string) {
   if (isTerminalStatus(log.status)) return { ok: true, message: 'Already ended', status: log.status, terminal: true };
   const auth = await vobizAuth();
   if (!auth) return { ok: false, message: 'Vobiz not configured', status: log.status, terminal: false };
-  if (!log.external_id) return { ok: false, message: 'No call id yet', status: log.status, terminal: false };
+  if (!log.external_id) return expireUnplacedInApp(log);
   const live = await vobizLiveStatus(auth, log.external_id).catch(() => null);
   const meta = await communicationLogService.getMetadata(logId);
   if (live) {

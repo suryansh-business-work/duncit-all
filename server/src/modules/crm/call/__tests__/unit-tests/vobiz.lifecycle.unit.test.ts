@@ -286,3 +286,31 @@ describe('bridged calls (agent-first and incoming)', () => {
     expect(mocks.apply).toHaveBeenCalledWith(expect.objectContaining({ twilio_status: 'completed', duration_seconds: 50 }));
   });
 });
+
+describe('in-app calls', () => {
+  it('count like a bridge: the outcome and talk time are the lead leg’s', () => {
+    expect(bridgedOutcome({ bridge: 'IN_APP' }, 'completed')).toBe('no-answer');
+    expect(bridgedOutcome({ bridge: 'IN_APP', dial_status: 'busy' }, 'completed')).toBe('busy');
+    expect(bridgedOutcome({ bridge: 'IN_APP', answered_at: 'x' }, 'completed')).toBe('completed');
+    expect(bridgedDuration({ bridge: 'IN_APP', talk_seconds: 33 }, 90)).toBe(33);
+  });
+
+  it('closes an in-app call the browser never placed within the window, as failed', async () => {
+    mocks.meta.mockResolvedValue({ bridge: 'IN_APP', provider: 'VOBIZ' });
+    mocks.apply.mockResolvedValue({ status: 'FAILED', terminal: true });
+    mocks.get.mockResolvedValueOnce({ id: LOG, type: 'CALL', status: 'INITIATED', external_id: '', created_by: 'agent-1', created_at: new Date(Date.now() - 3 * 60_000).toISOString() });
+    expect(await reconcileVobiz(LOG)).toEqual({ ok: true, message: 'Never placed', status: 'FAILED', terminal: true });
+    expect(mocks.apply).toHaveBeenCalledWith(expect.objectContaining({ log_id: LOG, user_id: 'agent-1', twilio_status: 'failed', error_message: 'The browser or app never placed this call.' }));
+  });
+
+  it('keeps waiting while the browser is still within its window, and for owner-less logs too', async () => {
+    mocks.meta.mockResolvedValue({ bridge: 'IN_APP', provider: 'VOBIZ' });
+    mocks.get.mockResolvedValueOnce({ id: LOG, type: 'CALL', status: 'INITIATED', external_id: '', created_at: new Date().toISOString() });
+    expect(await reconcileVobiz(LOG)).toMatchObject({ ok: false, message: 'No call id yet', terminal: false });
+    expect(mocks.apply).not.toHaveBeenCalled();
+    mocks.get.mockResolvedValueOnce({ id: LOG, type: 'CALL', status: 'INITIATED', external_id: '', created_by: null, created_at: null });
+    mocks.apply.mockResolvedValue({ status: 'FAILED', terminal: true });
+    expect(await reconcileVobiz(LOG)).toMatchObject({ message: 'Never placed' });
+    expect(mocks.apply).toHaveBeenCalledWith(expect.objectContaining({ user_id: '' }));
+  });
+});

@@ -38,6 +38,49 @@ export const crmCallTypeDefs = gql`
     provider: CallProvider
     "Every carrier, configured or not, so the caller can pick one."
     providers: [CrmCallProviderSetup!]!
+    "The agent can talk from the CRM web or app (Vobiz is set up and its CRM calls application is pushed)."
+    in_app_available: Boolean
+  }
+
+  "Where the agent talks from on a portal call."
+  enum CrmTalkFrom {
+    "The agent's own phone is bridged in (the carrier rings it)."
+    PHONE
+    "The CRM web or app's microphone and speaker: only the lead's phone rings."
+    IN_APP
+  }
+
+  enum CrmVoipPlatform {
+    WEB
+    ANDROID
+    IOS
+  }
+
+  "A short-lived Vobiz calling token for the signed-in agent's CRM web or app. Never stored by the client beyond its expiry."
+  type CrmVoipToken {
+    ok: Boolean!
+    message: String!
+    "VOBIZ_NOT_CONFIGURED, IN_APP_UNAVAILABLE or VOBIZ_REJECTED when no token was issued."
+    code: String
+    token: String
+    "ISO time the token stops working; ask for a new one before then."
+    expires_at: String
+    "The SIP user the client registers as (<user id>_<auth id>)."
+    identity: String
+  }
+
+  "One agent client's in-app calling state, as the client last reported it."
+  type CrmVoipAgent {
+    user_id: ID!
+    name: String!
+    email: String!
+    identity: String!
+    platform: CrmVoipPlatform!
+    "Signed in to Vobiz, reported within the last few minutes."
+    registered: Boolean!
+    "The last reason it could not sign in or call."
+    error: String
+    last_seen_at: String!
   }
 
   "What a real-time AI call can be set to: the voices of the configured Sarvam voice model."
@@ -74,9 +117,13 @@ export const crmCallTypeDefs = gql`
     crmAiCallOptions: CrmAiCallOptions!
     "The signed-in agent's call that is still live, to restore the call window after a reload."
     myActiveCrmCall: CommunicationLog
+    "A Vobiz calling token for talking from the CRM web or app. The signed-in agent's own; never cached."
+    crmVoipToken: CrmVoipToken!
   }
 
   extend type Mutation {
+    "The CRM web or app says whether it is signed in to Vobiz (on change and every few minutes)."
+    reportCrmVoipStatus(platform: CrmVoipPlatform!, registered: Boolean!, error: String): Boolean!
     "Mute or unmute yourself, hold or resume the lead, or end the call. Only the agent who placed the call may."
     controlCrmCall(log_id: ID!, action: CrmCallAction!): CrmCallControlResult!
   }

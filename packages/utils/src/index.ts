@@ -3057,6 +3057,35 @@ export {
   type CrmCallProviderSetupLike,
   type CrmCallSetupLike,
 } from './crm-call-provider';
+// Talking from the CRM web or app (in-app calling through Vobiz) — CRM portal + Duncit CRM app.
+export {
+  CRM_TALK_FROM,
+  CRM_VOIP_DOMAIN,
+  CRM_VOIP_ERRORS,
+  CRM_VOIP_ERROR_KEYS,
+  CRM_VOIP_HEARTBEAT_MS,
+  CRM_VOIP_LOG_HEADER,
+  CRM_VOIP_WS_SERVER,
+  crmCanStartInAppCall,
+  crmDefaultTalkFrom,
+  crmVoipDestination,
+  crmVoipErrorFromCause,
+  crmVoipOffersPhone,
+  crmVoipRefreshDelayMs,
+  crmVoipUri,
+  isCrmTalkFrom,
+  type CrmTalkFrom,
+  type CrmVoipError,
+  type CrmVoipState,
+} from './crm-voip';
+// The CRM app's calling page (the Vobiz browser SDK in a WebView) and the messages it trades with the app.
+export {
+  CRM_VOIP_BRIDGE_PATH,
+  parseCrmVoipBridgeCommand,
+  parseCrmVoipBridgeEvent,
+  type CrmVoipBridgeCommand,
+  type CrmVoipBridgeEvent,
+} from './crm-voip-bridge';
 // CRM managed lists (Amenities, Event Suitability) — CRM portal + Duncit CRM app.
 export {
   crmFilterManagedOptions,

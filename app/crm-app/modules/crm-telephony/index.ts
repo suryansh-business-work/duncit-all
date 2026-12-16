@@ -154,6 +154,15 @@ export interface CrmTelephonyModule {
   openOverlaySettings(): void;
   canPinShortcut(): boolean;
   pinDialerShortcut(label: string): boolean;
+  /**
+   * Keeps the microphone on while a call talked from the app runs with the app
+   * in the background: a foreground service and its ongoing notification,
+   * worded by `labels` (channelName, title, body). False when it could not start.
+   */
+  startVoipCall(labels: Record<string, string>): boolean;
+  stopVoipCall(): void;
+  /** The call's sound to the loudspeaker, or back to a headset or the earpiece. */
+  setSpeaker(on: boolean): boolean;
 }
 
 export const CrmTelephony = requireOptionalNativeModule<CrmTelephonyModule>('CrmTelephony');

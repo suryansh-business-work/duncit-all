@@ -8,6 +8,7 @@ import { CRM_CALL_EVENT, CRM_CALL_TRANSCRIPT_EVENT, getCallSocket } from '@/lib/
 import { clearToken, setToken } from '@/lib/session';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 import type { FakeSocket } from './fakeSocket';
+import { inAppOff } from './carrierFixtures';
 
 /** Calls put through in steps (whose phone rings when) and calls coming in to the agent. */
 
@@ -71,7 +72,7 @@ const renderApp = (mocks: MockedResponse[], active: Record<string, unknown> | nu
     <CallSessionProvider>
       <Opener />
     </CallSessionProvider>,
-    [activeMock(active), reconcileMock('log-1'), reconcileMock('in-1'), ...mocks]
+    [activeMock(active), inAppOff, reconcileMock('log-1'), reconcileMock('in-1'), ...mocks]
   );
 
 const socket = () => created.sockets.at(-1) as FakeSocket;

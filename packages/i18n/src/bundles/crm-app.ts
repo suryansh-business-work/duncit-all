@@ -508,6 +508,12 @@ export const CRM_APP_BUNDLE: NestedCatalogue = {
       recordedCall: 'Call with recording',
       // The bar a live call is minimised to; tapping it goes back to the call.
       returnTo: 'Return to the call with {name}',
+      // "Talk from" in the app: the CRM app itself, not the agent's own phone line.
+      talkFromApp: 'This app',
+      // The ongoing notification while a call talked from the app keeps the microphone on.
+      voipChannel: 'Calls from the app',
+      voipOngoing: 'On a call with {name}',
+      voipOngoingBody: 'Duncit CRM is using the microphone for this call.',
       simCall: 'Call from this phone instead',
       simHint: 'Duncit does not record a call made from this phone. If your phone’s own call recorder is on, Duncit CRM attaches that recording after the call.',
     },

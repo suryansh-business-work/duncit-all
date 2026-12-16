@@ -147,6 +147,8 @@ export const telephonyAppTypeDefs = gql`
     telephonyNumbers: [TelephonyNumber!]!
     "Checks that each URL of an application is reachable and refuses unsigned callers (and the AI stream for AI apps). No call is placed or logged."
     testTelephonyApp(id: ID!): TelephonyProbeResult!
+    "Every agent's in-app calling client (CRM web or app) and whether it is signed in to Vobiz."
+    crmVoipAgents: [CrmVoipAgent!]!
   }
 
   extend type Mutation {

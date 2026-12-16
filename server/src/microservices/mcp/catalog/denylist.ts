@@ -87,6 +87,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['rotateOnboardingApiKey', 'returns a new API key once: a person rotates it in Onboarding › Settings › APIs & Integrations'],
   ['createRecordingUpload', 'a browser upload of the Studio; an AI client sends files with uploads_upload_file'],
   ['staffCallIceServers', 'returns TURN relay credentials'],
+  // In-app CRM calling: the token signs a browser in to the carrier and can place calls
+  // billed to Duncit; the status is what that browser or app says about itself.
+  ['crmVoipToken', 'returns a carrier calling token that can place billed calls'],
+  ['reportCrmVoipStatus', 'reported by the CRM web or app about its own calling sign-in'],
   ['downloadIosSigningFile', 'returns an iOS signing certificate'],
   // What the iOS build workflows sign and upload with: the .p12 with its
   // password and the App Store Connect key. CI fetches them; nobody else may.

@@ -1,5 +1,6 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 import type {
+  CrmVoipAgent,
   TelephonyApp,
   TelephonyAppInput,
   TelephonyFieldChange,
@@ -185,6 +186,24 @@ export const DETACH_TELEPHONY_NUMBER: TypedDocumentNode<{ detachTelephonyNumber:
       remote_app_id
       app_id
       app_name
+    }
+  }
+`;
+
+/** One agent's CRM web or app, signed in (or not) to Vobiz calling, as it last reported. */
+export type VoipAgentRow = Pick<CrmVoipAgent, 'user_id' | 'name' | 'email' | 'identity' | 'platform' | 'registered' | 'error' | 'last_seen_at'>;
+
+export const CRM_VOIP_AGENTS: TypedDocumentNode<{ crmVoipAgents: VoipAgentRow[] }> = gql`
+  query CrmVoipAgents {
+    crmVoipAgents {
+      user_id
+      name
+      email
+      identity
+      platform
+      registered
+      error
+      last_seen_at
     }
   }
 `;

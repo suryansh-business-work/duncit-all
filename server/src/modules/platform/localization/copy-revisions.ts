@@ -767,4 +767,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "directory.clubAdminEditor.commissionHint": [
     "What Duncit takes from this admin's payout. 0 uses the platform default.",
   ],
+  // The carrier bridge rings the agent first, then the contact.
+  "crm.call.introCarrier": [
+    "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",
+  ],
 };

@@ -1,4 +1,4 @@
-import type { CrmCallPhase, CrmCallProvider } from '@duncit/utils';
+import type { CrmCallPhase, CrmCallProvider, CrmTalkFrom } from '@duncit/utils';
 import type { CrmLeadEntityType } from '../../api/crm.types';
 import type { TranscriptSegment } from '../../api/call.gql';
 import type { CallStatus } from '../../lib/callSocket';
@@ -33,4 +33,8 @@ export interface CallSessionState {
   errorCode: string | null;
   /** The carrier picked for (or used by) the call; null = the server's default. */
   provider: CrmCallProvider | null;
+  /** Where the agent picked to talk from; null = the default (this browser when it can call). */
+  talkFrom: CrmTalkFrom | null;
+  /** The agent talks through this browser on this call (in-app calling). */
+  inApp: boolean;
 }

@@ -13,6 +13,7 @@ import { TelephonyAppModel } from '../telephony/telephonyApp.model';
 import { signedStreamUrl, vobizUrls } from './vobiz.calls';
 import { vobizCallSettings, vobizCreds, type VobizCreds } from './vobiz.config';
 import { applyVobizStatus } from './vobiz.lifecycle';
+import { answerInApp, isAppOriginated } from './vobiz.inapp';
 import { vobizAiXml, vobizBridgeXml, vobizSayHangup } from './vobiz.xml';
 
 /**
@@ -199,6 +200,8 @@ export async function answerInbound(purpose: TelephonyPurpose, form: Form): Prom
   const creds = await vobizCreds();
   const callUuid = text(form, 'CallUUID');
   if (!creds || !callUuid) return vobizSayHangup(INBOUND_SETUP_FAILED);
+  // A call placed from the CRM web or app (a SIP user): only the CRM calls line dials out for it.
+  if (isAppOriginated(form)) return purpose === 'crm_calls' ? answerInApp(form, creds) : vobizSayHangup(INBOUND_SETUP_FAILED);
   const dialCode = await defaultDialCode();
   const caller = toE164(text(form, 'From'), dialCode);
   const dialled = text(form, 'To');

@@ -1,5 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
+import { vobizAuth } from '../vobiz/vobiz.config';
+import { listVoipPresence } from '../vobiz/vobiz.presence';
 import { testTelephonyApp } from './telephonyApps.probe';
 import {
   attachTelephonyNumber,
@@ -36,6 +38,10 @@ export const telephonyAppResolvers = {
     testTelephonyApp: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
       tech(ctx);
       return testTelephonyApp(args.id);
+    },
+    crmVoipAgents: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      tech(ctx);
+      return listVoipPresence((await vobizAuth())?.authId ?? '');
     },
   },
   Mutation: {

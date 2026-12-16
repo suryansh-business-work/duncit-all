@@ -242,3 +242,41 @@ describe('incoming-call helpers', () => {
     await expect(communicationLogService.update(log.id, { created_by: '' })).resolves.toMatchObject({ created_by: 'agent2' });
   });
 });
+
+describe('claimInAppCall (the in-app toll-fraud guard)', () => {
+  const inApp = (over: Record<string, unknown> = {}) =>
+    call({ status: 'INITIATED', created_by: 'agent1', metadata: { mode: 'PORTAL', provider: 'VOBIZ', bridge: 'IN_APP', call_phase: 'LEAD_RINGING' }, ...over });
+  const since = () => new Date(Date.now() - 2 * 60_000);
+
+  it('hands the agent their own fresh log once, and the same CallUUID again on a retried answer', async () => {
+    const log = await inApp();
+    const first = await communicationLogService.claimInAppCall(log.id, 'agent1', 'cu-1', since());
+    expect(first).toMatchObject({ id: log.id, external_id: 'cu-1', status: 'RINGING', call_phase: 'LEAD_RINGING' });
+    await expect(communicationLogService.claimInAppCall(log.id, 'agent1', 'cu-1', since())).resolves.toMatchObject({ id: log.id });
+    // A second carrier call can never reuse the log to dial out again.
+    await expect(communicationLogService.claimInAppCall(log.id, 'agent1', 'cu-2', since())).resolves.toBeNull();
+  });
+
+  it('lets exactly one of two racing answers claim the log', async () => {
+    const log = await inApp();
+    const results = await Promise.all([
+      communicationLogService.claimInAppCall(log.id, 'agent1', 'cu-a', since()),
+      communicationLogService.claimInAppCall(log.id, 'agent1', 'cu-b', since()),
+    ]);
+    expect(results.filter(Boolean)).toHaveLength(1);
+  });
+
+  it("refuses another agent's log, a phone-bridge log, an old log, an ended log and a bad id", async () => {
+    const mine = await inApp();
+    await expect(communicationLogService.claimInAppCall(mine.id, 'agent2', 'cu-1', since())).resolves.toBeNull();
+    const bridge = await call({ status: 'INITIATED', metadata: { bridge: 'AGENT_FIRST' } });
+    await expect(communicationLogService.claimInAppCall(bridge.id, 'agent1', 'cu-1', since())).resolves.toBeNull();
+    const old = await inApp();
+    await CommunicationLogModel.collection.updateOne({ _id: new Types.ObjectId(old.id) }, { $set: { created_at: new Date(Date.now() - 3 * 60_000) } });
+    await expect(communicationLogService.claimInAppCall(old.id, 'agent1', 'cu-1', since())).resolves.toBeNull();
+    const ended = await inApp({ status: 'FAILED' });
+    await expect(communicationLogService.claimInAppCall(ended.id, 'agent1', 'cu-1', since())).resolves.toBeNull();
+    await expect(communicationLogService.claimInAppCall('nope', 'agent1', 'cu-1', since())).resolves.toBeNull();
+    await expect(communicationLogService.claimInAppCall(mine.id, 'agent1', '', since())).resolves.toBeNull();
+  });
+});

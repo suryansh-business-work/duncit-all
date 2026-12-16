@@ -2,7 +2,7 @@
   "expo": {
     "name": "Duncit CRM",
     "slug": "duncit-crm",
-    "version": "1.0.198",
+    "version": "1.0.204",
     "orientation": "portrait",
     "scheme": "duncitcrm",
     "userInterfaceStyle": "automatic",
@@ -18,7 +18,10 @@
       "bundleIdentifier": "com.duncit.crm",
       "supportsTablet": false,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIBackgroundModes": [
+          "audio"
+        ]
       }
     },
     "android": {
@@ -39,10 +42,13 @@
         "android.permission.CALL_PHONE",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.POST_NOTIFICATIONS",
-        "android.permission.READ_MEDIA_AUDIO"
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE"
       ],
       "blockedPermissions": [
-        "android.permission.RECORD_AUDIO",
         "android.permission.CAMERA"
       ],
       "intentFilters": [
@@ -114,13 +120,13 @@
         {
           "photosPermission": "Duncit CRM opens your photo library when you attach photos or videos to a lead or an email template.",
           "cameraPermission": "Duncit CRM does not take photos. iOS asks for this note because the photo picker it uses can open the camera.",
-          "microphonePermission": "Duncit CRM uses the microphone only when you tap the mic to speak a note, and turns what you say into text."
+          "microphonePermission": "Duncit CRM uses the microphone when you talk to a contact on a call from the app, and when you tap the mic to speak a note."
         }
       ],
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Duncit CRM uses the microphone only when you tap the mic to speak a note, and turns what you say into text.",
+          "microphonePermission": "Duncit CRM uses the microphone when you talk to a contact on a call from the app, and when you tap the mic to speak a note.",
           "speechRecognitionPermission": "Duncit CRM turns what you say into the note while you speak.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox",

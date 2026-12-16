@@ -4,12 +4,13 @@ import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import SubtitlesIcon from '@mui/icons-material/Subtitles';
 import { DuncitButton } from '@duncit/buttons';
-import { crmCanStartCall, crmNotConfiguredProvider, crmPickCallProvider, parseApiError, type CrmCallProvider } from '@duncit/utils';
+import { crmCanStartCall, crmCanStartInAppCall, crmNotConfiguredProvider, crmPickCallProvider, parseApiError, type CrmCallProvider } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
 import { fireAndForget, logs } from '@duncit/logs';
 import { CRM_CALL_SETUP, type CallSetup } from '../../api/call.gql';
 import CallProviderPicker from './CallProviderPicker';
 import ProviderSetupNotice from './ProviderSetupNotice';
+import TalkFromPicker from './TalkFromPicker';
 import type { CallSession } from './useCallSession';
 
 function NumberRow({ label, value, missing }: Readonly<{ label: string; value: string | null | undefined; missing: string }>) {
@@ -62,7 +63,9 @@ export default function CallSetupPanel({ session }: Readonly<{ session: CallSess
   const provider = crmPickCallProvider(setup, session.provider);
   const view = carrierView(setup, provider);
   const missingCarrier = unconfiguredCarrier(setup, session.errorCode);
-  const ready = canStartCall(view, session.lead?.to) && !session.starting;
+  const inApp = session.talkFromFor(provider) === 'IN_APP';
+  const callable = inApp ? crmCanStartInAppCall(view, session.lead?.to, session.phone.state) : canStartCall(view, session.lead?.to);
+  const ready = callable && !session.starting;
 
   if (loading && !setup) {
     return (
@@ -78,13 +81,14 @@ export default function CallSetupPanel({ session }: Readonly<{ session: CallSess
       {missingCarrier && <ProviderSetupNotice provider={missingCarrier} />}
       {session.error && !missingCarrier && <Alert severity="error">{session.error}</Alert>}
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {t('crm.call.introCarrier')}
+        {t(inApp ? 'crm.call.introInApp' : 'crm.call.introCarrier')}
       </Typography>
       <CallProviderPicker setup={setup} value={provider} onChange={session.setProvider} disabled={session.starting} />
+      <TalkFromPicker session={session} provider={provider} />
       <Stack spacing={1}>
         <NumberRow label={t('crm.call.fromLabel')} value={view?.from_number} missing={t('crm.call.noNumberConfigured')} />
         <NumberRow label={t('crm.call.toLabel')} value={session.lead?.to} missing={t('crm.call.noNumberConfigured')} />
-        <NumberRow label={t('crm.call.agentLabel')} value={setup?.agent_number} missing={t('crm.call.noAgentNumber')} />
+        {!inApp && <NumberRow label={t('crm.call.agentLabel')} value={setup?.agent_number} missing={t('crm.call.noAgentNumber')} />}
       </Stack>
       {(view?.recording_enabled || view?.live_transcription) && (
         <Stack spacing={1}>

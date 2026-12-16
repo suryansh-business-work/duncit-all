@@ -8,6 +8,7 @@ import { AiLimitGate } from '@/screens/ai-usage/AiLimitGate';
 import { AnalyticsNotice } from '@/screens/analytics/AnalyticsNotice';
 import { BackgroundJobsBar } from '@/screens/background-jobs/BackgroundJobsBar';
 import { CallDock } from '@/screens/call/CallDock';
+import { VoipBridge } from '@/screens/call/VoipBridge';
 import { WaExtractionBanner } from '@/screens/whatsapp-generator/extraction/WaExtractionBanner';
 import { trackCurrentScreen } from '@/services/product-analytics';
 import { RootNavigator } from './RootNavigator';
@@ -52,6 +53,8 @@ export function AppNavigation({
         {/* Bulk deletes, re-scores and bulk checks this person started, until they end. */}
         <BackgroundJobsBar />
       </CallDock>
+      {/* Talking from the app: the hidden calling page, signed in while calling is offered. */}
+      <VoipBridge />
       {/* "AI usage limit reached", raised by any AI call on any screen. */}
       <AiLimitGate />
       {/* The one-time usage-analytics notice after sign-in. */}

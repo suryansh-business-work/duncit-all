@@ -8,6 +8,7 @@ import { CRM_CALL_EVENT, CRM_CALL_TRANSCRIPT_EVENT, getCallSocket } from '@/lib/
 import { clearToken, setToken } from '@/lib/session';
 import { renderWithApollo } from '../helpers/renderWithApollo';
 import type { FakeSocket } from './fakeSocket';
+import { inAppOff } from './carrierFixtures';
 
 const created = vi.hoisted(() => ({ sockets: [] as FakeSocket[] }));
 
@@ -78,7 +79,7 @@ const renderApp = (mocks: MockedResponse[], extra?: ReactNode) =>
       <Opener />
       {extra}
     </CallSessionProvider>,
-    [activeMock(), reconcileMock, ...mocks]
+    [activeMock(), inAppOff, reconcileMock, ...mocks]
   );
 
 const socket = () => created.sockets.at(-1) as FakeSocket;

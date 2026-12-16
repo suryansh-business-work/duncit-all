@@ -784,6 +784,8 @@ export const crmTypeDefs = gql`
       contact_name: String
       "TWILIO or VOBIZ; the default carrier (crmCallSetup.provider) when omitted."
       provider: CallProvider
+      "PHONE (default): the agent's phone is bridged in. IN_APP: only the call log is written and its id returned; the CRM web or app then places the call through Vobiz with that id."
+      talk_from: CrmTalkFrom
     ): CrmAiCallResult!
     "Re-sync a non-terminal call's status from its carrier (fallback when the async callback is missed)."
     reconcileCrmCall(log_id: ID!): CrmAiCallResult!

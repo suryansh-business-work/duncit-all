@@ -3223,6 +3223,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "react-hook-form", range: "^7.92.0", kind: "dependencies" },
       { name: "react-router", range: "^8.5.3", kind: "dependencies" },
       { name: "socket.io-client", range: "^4.8.4", kind: "dependencies" },
+      { name: "vobiz-webrtc-sdk", range: "^1.0.6", kind: "dependencies" },
       { name: "wavesurfer.js", range: "^8.1.1", kind: "dependencies" },
       { name: "zod", range: "^4.6.7", kind: "dependencies" },
       { name: "@duncit/gql-types", range: "workspace:*", kind: "devDependencies" },

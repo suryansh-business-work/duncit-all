@@ -13,7 +13,7 @@ export default function MinimizedCallBar({ session }: Readonly<{ session: CallSe
   const { t } = useTranslation();
   const seconds = useCallClock(session.answeredAt, session.live);
   const view = callStatusView(session.status, session.onHold, session.phase, session.direction);
-  const holdSupported = useHoldSupported(session.provider);
+  const holdSupported = useHoldSupported(session.provider) && !session.inApp;
 
   return (
     <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }} data-testid="call-window-minimized">
@@ -29,6 +29,7 @@ export default function MinimizedCallBar({ session }: Readonly<{ session: CallSe
           connected={crmCallMotion(session.status, session.phase) === 'talking'}
           busy={session.busy}
           holdSupported={holdSupported}
+          muteSupported={holdSupported || session.inApp}
           onControl={(action) => fireAndForget(session.control(action), logs.portal.crm, 'MinimizedCallBar', action)}
         />
       )}

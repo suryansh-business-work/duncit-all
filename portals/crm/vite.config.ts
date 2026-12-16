@@ -25,6 +25,15 @@ export default defineConfig({
         ]
       : []),
   ],
+  // Two pages: the CRM itself, and the calling page the Duncit CRM app loads in a hidden WebView.
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(projectRoot, 'index.html'),
+        voipBridge: path.resolve(projectRoot, 'voip-bridge.html'),
+      },
+    },
+  },
   server: { port: 2007, host: true, strictPort: true },
   preview: { port: 2007, host: true, strictPort: true },
   resolve: {

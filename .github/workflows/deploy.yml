@@ -789,13 +789,13 @@ jobs:
           workspace: server
           typecheck: 'node --max-old-space-size=6144 node_modules/typescript/bin/tsc -p tsconfig.json --noEmit'
           test: 'test:ci'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push server
         uses: nick-fields/retry@v4
         with:
@@ -823,13 +823,13 @@ jobs:
           workspace: admin
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push admin
         uses: nick-fields/retry@v4
         with:
@@ -858,13 +858,13 @@ jobs:
           workspace: mweb-app
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push mweb
         uses: nick-fields/retry@v4
         with:
@@ -893,13 +893,13 @@ jobs:
         with:
           workspace: duncit.com
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push website
         uses: nick-fields/retry@v4
         with:
@@ -929,13 +929,13 @@ jobs:
           workspace: partners-app
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push partners app
         uses: nick-fields/retry@v4
         with:
@@ -963,13 +963,13 @@ jobs:
         with:
           workspace: partners-website
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push partners website
         uses: nick-fields/retry@v4
         with:
@@ -998,13 +998,13 @@ jobs:
           workspace: ads-portal
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push ads portal
         uses: nick-fields/retry@v4
         with:
@@ -1033,13 +1033,13 @@ jobs:
         with:
           workspace: ads-website
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push ads website
         uses: nick-fields/retry@v4
         with:
@@ -1064,13 +1064,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push native web
         uses: nick-fields/retry@v4
         with:
@@ -1169,13 +1169,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push crm
         uses: nick-fields/retry@v4
         with:
@@ -1202,13 +1202,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push open-wa
         uses: nick-fields/retry@v4
         with:
@@ -1241,13 +1241,13 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements-dev.txt
           python -m pytest --cov
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push speech-intelligence
         uses: nick-fields/retry@v4
         with:
@@ -1275,13 +1275,13 @@ jobs:
           workspace: finance
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push finance
         uses: nick-fields/retry@v4
         with:
@@ -1311,13 +1311,13 @@ jobs:
           workspace: tech
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push tech
         uses: nick-fields/retry@v4
         with:
@@ -1347,13 +1347,13 @@ jobs:
           workspace: support
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push support
         uses: nick-fields/retry@v4
         with:
@@ -1383,13 +1383,13 @@ jobs:
           workspace: website-app
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push website-app
         uses: nick-fields/retry@v4
         with:
@@ -1419,13 +1419,13 @@ jobs:
           workspace: legal
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push legal
         uses: nick-fields/retry@v4
         with:
@@ -1455,13 +1455,13 @@ jobs:
           workspace: ai
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push ai
         uses: nick-fields/retry@v4
         with:
@@ -1491,13 +1491,13 @@ jobs:
           workspace: products
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push products
         uses: nick-fields/retry@v4
         with:
@@ -1527,13 +1527,13 @@ jobs:
           workspace: marketing
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push marketing
         uses: nick-fields/retry@v4
         with:
@@ -1563,13 +1563,13 @@ jobs:
           workspace: onboarding
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push onboarding
         uses: nick-fields/retry@v4
         with:
@@ -1599,13 +1599,13 @@ jobs:
           workspace: hr
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push hr
         uses: nick-fields/retry@v4
         with:
@@ -1635,13 +1635,13 @@ jobs:
           workspace: employee
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push employee
         uses: nick-fields/retry@v4
         with:
@@ -1671,13 +1671,13 @@ jobs:
           workspace: status
           typecheck: 'tsc -b --noEmit'
           test: 'test'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push status
         uses: nick-fields/retry@v4
         with:
@@ -1706,13 +1706,13 @@ jobs:
           workspace: challenge-portal
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push challenge
         uses: nick-fields/retry@v4
         with:
@@ -1742,13 +1742,13 @@ jobs:
           workspace: developers-portal
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push developers
         uses: nick-fields/retry@v4
         with:
@@ -1778,13 +1778,13 @@ jobs:
           workspace: regional-club-admin
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push regional-club-admin
         uses: nick-fields/retry@v4
         with:
@@ -1814,13 +1814,13 @@ jobs:
           workspace: venues
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push venues
         uses: nick-fields/retry@v4
         with:
@@ -1850,13 +1850,13 @@ jobs:
           workspace: clubs
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push clubs
         uses: nick-fields/retry@v4
         with:
@@ -1886,13 +1886,13 @@ jobs:
           workspace: club-admins
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push club-admins
         uses: nick-fields/retry@v4
         with:
@@ -1922,13 +1922,13 @@ jobs:
           workspace: hosts
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push hosts
         uses: nick-fields/retry@v4
         with:
@@ -1958,13 +1958,13 @@ jobs:
           workspace: pods
           typecheck: 'tsc -b --noEmit'
           test: 'test:forms'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push pods
         uses: nick-fields/retry@v4
         with:
@@ -1993,13 +1993,13 @@ jobs:
         with:
           workspace: communications
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push communications
         uses: nick-fields/retry@v4
         with:
@@ -2020,13 +2020,13 @@ jobs:
         with:
           workspace: logs-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push logs
         uses: nick-fields/retry@v4
         with:
@@ -2047,13 +2047,13 @@ jobs:
         with:
           workspace: analytics
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push analytics
         uses: nick-fields/retry@v4
         with:
@@ -2074,13 +2074,13 @@ jobs:
         with:
           workspace: localization
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push localization
         uses: nick-fields/retry@v4
         with:
@@ -2109,13 +2109,13 @@ jobs:
         with:
           workspace: targets
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push targets
         uses: nick-fields/retry@v4
         with:
@@ -2144,13 +2144,13 @@ jobs:
         with:
           workspace: gig-jobs-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push gig-jobs
         uses: nick-fields/retry@v4
         with:
@@ -2179,13 +2179,13 @@ jobs:
         with:
           workspace: mcp-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push mcp
         uses: nick-fields/retry@v4
         with:
@@ -2214,13 +2214,13 @@ jobs:
         with:
           workspace: loyalty
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push loyalty
         uses: nick-fields/retry@v4
         with:
@@ -2249,13 +2249,13 @@ jobs:
         with:
           workspace: tests-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push tests
         uses: nick-fields/retry@v4
         with:
@@ -2284,13 +2284,13 @@ jobs:
         with:
           workspace: intel-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push intel
         uses: nick-fields/retry@v4
         with:
@@ -2311,13 +2311,13 @@ jobs:
         with:
           workspace: uploads-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push uploads
         uses: nick-fields/retry@v4
         with:
@@ -2338,13 +2338,13 @@ jobs:
         with:
           workspace: workflows-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push workflows
         uses: nick-fields/retry@v4
         with:
@@ -2364,13 +2364,13 @@ jobs:
         with:
           workspace: agents-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push agents
         uses: nick-fields/retry@v4
         with:
@@ -2390,13 +2390,13 @@ jobs:
         with:
           workspace: engagement-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push engagement
         uses: nick-fields/retry@v4
         with:
@@ -2417,13 +2417,13 @@ jobs:
         with:
           workspace: ecomm-portal
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push ecomm-portal
         uses: nick-fields/retry@v4
         with:
@@ -2452,13 +2452,13 @@ jobs:
         with:
           workspace: ecomm-store
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push ecomm-store
         uses: nick-fields/retry@v4
         with:
@@ -2495,13 +2495,13 @@ jobs:
           npm ci --no-audit --no-fund
           npm run typecheck
           npm run test:coverage
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push simulator
         uses: nick-fields/retry@v4
         with:
@@ -2528,13 +2528,13 @@ jobs:
         with:
           workspace: duncit-lite
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push lite
         uses: nick-fields/retry@v4
         with:
@@ -2563,13 +2563,13 @@ jobs:
         with:
           workspace: earnwith-website
           typecheck: 'tsc -b --noEmit'
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - name: Build & push earnwith
         uses: nick-fields/retry@v4
         with:
@@ -2592,13 +2592,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
       # Typecheck, lint and build already run in Websites CI; this job only ships the image.
       - name: Build & push cms-site
         uses: nick-fields/retry@v4

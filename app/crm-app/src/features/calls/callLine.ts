@@ -106,10 +106,13 @@ export interface CallState {
   connectionLost: boolean;
   /** The carrier the call was placed through; null = the server's default (or an older server). */
   provider: CrmCallProvider | null;
+  /** The agent talks from this app (in-app calling): only the contact's phone rings. */
+  inApp: boolean;
 }
 
 export const IDLE_CALL: CallState = {
   provider: null,
+  inApp: false,
   logId: null,
   status: null,
   answeredAt: null,

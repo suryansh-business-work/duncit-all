@@ -135,7 +135,8 @@ export function MinimizedCallBar({ lead }: Readonly<{ lead: CallLead }>) {
   const call = useCallStore();
   const live = isLiveCall(call);
   const locked = call.busy !== null;
-  const canMute = useCanMute(live, call.provider);
+  // Talked from the app, it mutes its own microphone whatever the carrier.
+  const canMute = useCanMute(live, call.provider) || call.inApp;
   const control = (action: ControlAction) =>
     fireAndForget(call.control(action, t('crm.call.callFailed')), logs.crmApp, SCOPE, action);
   return (

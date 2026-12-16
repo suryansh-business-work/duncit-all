@@ -3,10 +3,13 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Separator, Text, XStack, YStack, useTheme } from 'tamagui';
 import {
   crmCanStartCall,
+  crmCanStartInAppCall,
   crmConfiguredProviders,
+  crmDefaultTalkFrom,
   crmNotConfiguredProvider,
   crmPickCallProvider,
   type CrmCallProvider,
+  type CrmTalkFrom,
 } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
 
@@ -16,9 +19,11 @@ import { StateView } from '@/components/StateView';
 import { ToneChip } from '@/components/ToneChip';
 import type { CallLine } from '@/features/calls/useCallLine';
 import { carrierView, type CallSetup } from '@/features/calls/callLine';
+import { useVoipStore } from '@/features/calls/voip/voipStore';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AuthAlert } from '@/screens/auth/AuthAlert';
 import { TwilioSetupNotice } from './TwilioSetupNotice';
+import { TalkFromPicker } from './voip/TalkFromPicker';
 
 function NumberRow({
   label,
@@ -64,6 +69,8 @@ export function CallSetupSection({
   const { t } = useTranslation();
   const theme = useTheme();
   const [chosen, setChosen] = useState<CrmCallProvider | null>(null);
+  const [talk, setTalk] = useState<CrmTalkFrom | null>(null);
+  const voip = useVoipStore();
   if (loading && !setup) return <StateView loading inline />;
   const provider = crmPickCallProvider(setup, chosen);
   const carrier = carrierView(setup, provider);
@@ -71,13 +78,19 @@ export function CallSetupSection({
   const refused = crmNotConfiguredProvider(call.errorCode);
   const notice = refused ? carrierView(setup, refused) : carrier;
   const notConfigured = refused !== null || (carrier !== null && !carrier.configured);
+  // Talking from the app is offered on Vobiz calls only, and is the default there.
+  const canTalkInApp = voip.available && provider === 'VOBIZ';
+  const talkFrom = canTalkInApp ? (talk ?? crmDefaultTalkFrom(true)) : 'PHONE';
+  const inApp = talkFrom === 'IN_APP';
+  // The picked carrier's own setup (no carrier: no setup).
+  const lineSetup = carrier && {
+    ...setup,
+    configured: carrier.configured,
+    from_number: carrier.from_number,
+  };
   const ready =
-    crmCanStartCall(
-      setup && carrier
-        ? { ...setup, configured: carrier.configured, from_number: carrier.from_number }
-        : null,
-      to,
-    ) && !call.starting;
+    (inApp ? crmCanStartInAppCall(lineSetup, to, voip.state) : crmCanStartCall(lineSetup, to)) &&
+    !call.starting;
 
   return (
     <YStack gap="$3">
@@ -90,13 +103,16 @@ export function CallSetupSection({
         />
       ) : null}
       {call.error && !notConfigured ? <AuthAlert message={call.error} testID="call-error" /> : null}
-      <Text color="$muted">{t('crm.call.introCarrier')}</Text>
+      <Text color="$muted">{t(inApp ? 'crm.call.introInApp' : 'crm.call.introCarrier')}</Text>
       <CarrierPicker
         configured={crmConfiguredProviders(setup)}
         value={provider}
         onChange={setChosen}
         testID="call-provider"
       />
+      {canTalkInApp ? (
+        <TalkFromPicker value={talkFrom} onChange={setTalk} disabled={call.starting} />
+      ) : null}
       <YStack gap="$2">
         <NumberRow
           label={t('crm.call.fromLabel')}
@@ -108,11 +124,13 @@ export function CallSetupSection({
           value={to}
           missing={t('crm.call.noNumberConfigured')}
         />
-        <NumberRow
-          label={t('crm.call.agentLabel')}
-          value={setup?.agent_number}
-          missing={t('crm.call.noAgentNumber')}
-        />
+        {inApp ? null : (
+          <NumberRow
+            label={t('crm.call.agentLabel')}
+            value={setup?.agent_number}
+            missing={t('crm.call.noAgentNumber')}
+          />
+        )}
       </YStack>
       {carrier?.recording_enabled || carrier?.live_transcription ? (
         <YStack gap="$1" testID="call-media">
@@ -132,7 +150,12 @@ export function CallSetupSection({
       <DuncitButton
         label={call.starting ? t('crm.call.starting') : t('crm.call.startCall')}
         onPress={() =>
-          fireAndForget(call.start(provider), logs.crmApp, 'crm-app/CallSetupSection', 'start')
+          fireAndForget(
+            call.start(provider, talkFrom),
+            logs.crmApp,
+            'crm-app/CallSetupSection',
+            'start',
+          )
         }
         disabled={!ready}
         loading={call.starting}

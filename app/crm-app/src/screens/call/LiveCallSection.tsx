@@ -20,6 +20,7 @@ import { CallControls } from './CallControls';
 import { CallMotion } from './CallMotion';
 import { CallTranscript } from './CallTranscript';
 import { RecordingIndicator } from './RecordingIndicator';
+import { InAppCallExtras } from './voip/InAppCallExtras';
 
 const SCOPE = 'crm-app/LiveCallSection';
 
@@ -48,10 +49,13 @@ export function LiveCallSection({
   const ourNumber = carrier?.from_number ?? '';
   const control = (action: ControlAction) =>
     fireAndForget(call.control(action), logs.crmApp, SCOPE, action);
+  // Talked from the app there is no hold, but the app mutes its own microphone.
+  const holdAvailable = crmProviderSupportsHold(setup, carrier?.provider) && !call.inApp;
 
   return (
     <YStack gap="$3">
       {call.error ? <AuthAlert message={call.error} testID="call-error" /> : null}
+      <InAppCallExtras call={call} />
       {call.live && call.connectionLost ? (
         <Text color="$muted" aria-live="polite" testID="call-connection-lost">
           {t('crm.call.connectionLost')}
@@ -89,7 +93,8 @@ export function LiveCallSection({
           connected={talking}
           busy={call.busy}
           onControl={control}
-          holdAvailable={crmProviderSupportsHold(setup, carrier?.provider)}
+          holdAvailable={holdAvailable}
+          muteAvailable={holdAvailable || call.inApp}
         />
       ) : (
         <YStack gap="$2">

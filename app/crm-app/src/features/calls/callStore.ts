@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { fireAndForget, logs } from '@duncit/logs';
-import type { CrmCallProvider } from '@duncit/utils';
+import type { CrmCallProvider, CrmTalkFrom } from '@duncit/utils';
 
 import {
   CrmAppActiveCallDocument,
@@ -8,6 +8,7 @@ import {
   CrmAppReconcileCallDocument,
   CrmAppStartCallDocument,
 } from '@/graphql/call';
+import { CrmAppStartInAppCallDocument } from '@/graphql/voip';
 import { gqlRequest } from '@/services/graphql.client';
 import { errorMessage } from '@/utils/errors';
 import {
@@ -21,6 +22,8 @@ import {
   type CallState,
   type ControlAction,
 } from './callLine';
+import { ensureMicrophone } from './voip/microphone';
+import { useVoipStore } from './voip/voipStore';
 
 const SCOPE = 'crm-app/callStore';
 /** How often a live call's status and transcript are read. */
@@ -54,10 +57,17 @@ export interface CallStore extends CallData {
    * Place the call through `provider` (Twilio or Vobiz). Left out, Call again
    * keeps the carrier the last call went through; null is the server's default.
    */
-  start: (fallbackError: string, provider?: CrmCallProvider | null) => Promise<void>;
+  start: (
+    fallbackError: string,
+    provider?: CrmCallProvider | null,
+    /** Talk from this app or the agent's own phone; left out, the last call's choice is kept. */
+    talkFrom?: CrmTalkFrom,
+  ) => Promise<void>;
   /** Mute / hold / end. Resolves true when the carrier accepted it. */
   control: (action: ControlAction, fallbackError: string) => Promise<boolean>;
   dismiss: () => void;
+  /** The app could not dial the call it just logged: the log is closed so the line is free again. */
+  cancelUnplaced: (fallbackError: string) => void;
   /** Forget the call and stop asking about it (signed out). */
   stop: () => void;
 }
@@ -78,6 +88,45 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let failures = 0;
 // Bumped by stop(): an answer to a request sent before it is dropped.
 let generation = 0;
+
+type Placed = {
+  ok: boolean;
+  message?: string | null;
+  code?: string | null;
+  log_id?: string | null;
+};
+
+/** The call placed with the agent talking from the app: the microphone first, then the server logs it. */
+async function placeInApp(
+  lead: CallLead,
+  provider: CrmCallProvider | null,
+): Promise<Placed | null> {
+  if (!(await ensureMicrophone())) {
+    useVoipStore.setState({ error: 'MIC_DENIED' });
+    return null;
+  }
+  const { startCrmPortalCall } = await gqlRequest(CrmAppStartInAppCallDocument, {
+    entity_type: lead.kind,
+    id: lead.leadId,
+    contact_number: lead.to,
+    contact_name: lead.contactName || null,
+    provider,
+    talk_from: 'IN_APP',
+  });
+  return startCrmPortalCall;
+}
+
+/** The phone bridge: the agent's phone rings first, then the contact's. */
+async function placeOnPhone(lead: CallLead, provider: CrmCallProvider | null): Promise<Placed> {
+  const { startCrmPortalCall } = await gqlRequest(CrmAppStartCallDocument, {
+    entity_type: lead.kind,
+    id: lead.leadId,
+    contact_number: lead.to,
+    contact_name: lead.contactName || null,
+    provider,
+  });
+  return startCrmPortalCall;
+}
 
 const clearPoll = () => {
   clearTimeout(timer);
@@ -154,32 +203,30 @@ export const useCallStore = create<CallStore>((set, get) => {
       set({ ...FRESH, ...restoredCall(active), lead: known });
       schedule();
     },
-    start: async (fallbackError, asked) => {
+    start: async (fallbackError, asked, talk) => {
       const { lead } = get();
       if (!lead || get().starting || isLiveCall(get())) return;
       const provider = asked === undefined ? get().provider : asked;
+      const inApp = (talk ?? (get().inApp ? 'IN_APP' : 'PHONE')) === 'IN_APP';
       const sent = generation;
       clearPoll();
-      set({ ...FRESH, provider, starting: true });
-      let next: Partial<CallData>;
+      set({ ...FRESH, provider, inApp, starting: true });
+      let next: Partial<CallData> = {};
       try {
-        const { startCrmPortalCall: placed } = await gqlRequest(CrmAppStartCallDocument, {
-          entity_type: lead.kind,
-          id: lead.leadId,
-          contact_number: lead.to,
-          contact_name: lead.contactName || null,
-          provider,
-        });
-        next =
-          placed.ok && placed.log_id
-            ? { logId: placed.log_id, status: 'INITIATED' }
-            : { error: placed.message || fallbackError, errorCode: placed.code ?? 'UNKNOWN' };
+        const placed = inApp
+          ? await placeInApp(lead, provider)
+          : await placeOnPhone(lead, provider);
+        if (placed?.ok && placed.log_id) next = { logId: placed.log_id, status: 'INITIATED' };
+        else if (placed)
+          next = { error: placed.message || fallbackError, errorCode: placed.code ?? 'UNKNOWN' };
       } catch (error) {
         next = { error: errorMessage(error, fallbackError), errorCode: 'UNKNOWN' };
       }
       if (sent !== generation) return;
       failures = 0;
       set({ ...next, starting: false });
+      // Logged: now the app dials it. A refusal there cancels the log (VoipBridge).
+      if (inApp && next.logId) useVoipStore.getState().call(next.logId, lead.to);
       schedule();
     },
     control: async (action, fallbackError) => {
@@ -187,6 +234,12 @@ export const useCallStore = create<CallStore>((set, get) => {
       if (!logId || busy) return false;
       const sent = generation;
       set({ busy: action });
+      // Talking from the app: its own microphone is muted and its own line hung up; the server keeps the log.
+      if (get().inApp) {
+        const voip = useVoipStore.getState();
+        if (action === 'END') voip.hangup();
+        else if (action === 'MUTE' || action === 'UNMUTE') voip.mute(action === 'MUTE');
+      }
       let accepted = false;
       try {
         const { controlCrmCall: result } = await gqlRequest(CrmAppControlCallDocument, {
@@ -212,6 +265,11 @@ export const useCallStore = create<CallStore>((set, get) => {
     dismiss: () => {
       clearPoll();
       set({ ...FRESH, lead: null });
+    },
+    cancelUnplaced: (fallbackError) => {
+      const { inApp, status, logId } = get();
+      if (!inApp || status !== 'INITIATED' || !logId) return;
+      fireAndForget(get().control('END', fallbackError), logs.crmApp, SCOPE, 'cancelUnplaced');
     },
     stop: () => {
       generation += 1;

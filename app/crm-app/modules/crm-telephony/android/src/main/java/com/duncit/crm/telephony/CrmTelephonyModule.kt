@@ -198,5 +198,12 @@ class CrmTelephonyModule : Module() {
     Function("canPinShortcut") { CrmShortcuts.canPin(context) }
 
     Function("pinDialerShortcut") { label: String -> CrmShortcuts.pinDialer(context, label) }
+
+    // A call talked from the app: the microphone stays on in the background, and the speaker on demand.
+    Function("startVoipCall") { labels: Map<String, String> -> VoipCallService.start(context, labels) }
+
+    Function("stopVoipCall") { VoipCallService.stop(context) }
+
+    Function("setSpeaker") { on: Boolean -> VoipAudio.setSpeaker(context, on) }
   }
 }

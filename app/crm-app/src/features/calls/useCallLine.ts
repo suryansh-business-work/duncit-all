@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { fireAndForget, logs } from '@duncit/logs';
-import type { CrmCallProvider } from '@duncit/utils';
+import type { CrmCallProvider, CrmTalkFrom } from '@duncit/utils';
 
 import {
   IDLE_CALL,
@@ -21,9 +21,10 @@ export interface CallLine extends CallState {
   busy: ControlAction | null;
   /**
    * Place the call through the picked carrier: it rings the agent's phone,
-   * then joins the contact in. Left out, the last call's carrier is kept.
+   * then joins the contact in; talked from the app, only the contact's phone
+   * rings. Left out, the last call's carrier and choice are kept.
    */
-  start: (provider?: CrmCallProvider | null) => Promise<void>;
+  start: (provider?: CrmCallProvider | null, talkFrom?: CrmTalkFrom) => Promise<void>;
   /** Mute / hold / end. Resolves true when the carrier accepted it. */
   control: (action: ControlAction) => Promise<boolean>;
 }
@@ -56,7 +57,7 @@ export function useCallLine(lead: CallLead, fallbackError: string): CallLineOnSc
     busy: call.busy,
     lead: (busyElsewhere ? call.lead : null) ?? lead,
     anotherAsked: busyElsewhere && call.anotherAsked,
-    start: (provider) => call.start(fallbackError, provider),
+    start: (provider, talkFrom) => call.start(fallbackError, provider, talkFrom),
     control: (action) => call.control(action, fallbackError),
   };
 }

@@ -78,6 +78,10 @@ const NO_E2E_SURFACE = new Map([
     '@duncit/venue-food',
     'library — the food desk is rendered end-to-end by mWeb /venues/food-*, the partners-app food pages and the venues console record tabs',
   ],
+  [
+    '@duncit/venue-smart',
+    'library — the Venue Smart screens are rendered end-to-end by mWeb /venues/smart/* and the partners-app /venues/smart/* pages',
+  ],
   ['@duncit/i18n', 'string bundles; verified by scripts/verify-translation-keys.mjs'],
   [
     '@duncit/pod-change-requests',

@@ -3,6 +3,7 @@ import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeReque
 import { MovedRoute, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
 import { partnerAppStudioRoutes } from './partnerAppStudioRoutes';
 import { withStudioPage } from './StudioPageGate';
+import { venueSmartRoutes } from './venueSmartRoutes';
 
 /** Earn, venue, club and Auto Pod routes. */
 export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'locationId'>>) {
@@ -36,6 +37,8 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
         <Route path="/venues/food-settings" element={withAuth(<VenueFoodPage tool="food-settings" />)} />
         <Route path="/venues/food-orders" element={withAuth(<VenueFoodPage tool="food-orders" />)} />
         <Route path="/venues/food-coupons" element={withAuth(<VenueFoodPage tool="food-coupons" />)} />
+        {/* Venue Smart — the same tools the Partners console mounts. */}
+        {venueSmartRoutes()}
         <Route path="/venues/rented-items" element={withAuth(<VenueRentedItemsPage />)} />
         <Route path="/venues/pods" element={withAuth(<VenuePodsPage />)} />
         <Route path="/venues/chats" element={withAuth(<VenueChatsPage />)} />

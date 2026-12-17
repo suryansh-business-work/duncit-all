@@ -162,6 +162,8 @@ export const VenueListPage = lazy(() => import('../../pages/venue-list-page'));
 export const VenuePublishPage = lazy(() => import('../../pages/venue-publish-page'));
 // Venue Options → the food desk: Dashboard, Food Orders, Food Coupons (@duncit/venue-food).
 export const VenueFoodPage = lazy(() => import('../../pages/venue-food-page'));
+// Venue Options → Venue Smart: POS, kitchen, POS settings, tables, devices, cameras, insights (@duncit/venue-smart).
+export const VenueSmartPage = lazy(() => import('../../pages/venue-smart-page'));
 export const VenueRentedItemsPage = lazy(() => import('../../pages/venue-rented-items-page'));
 export const VenuePodsPage = lazy(() => import('../../pages/venue-pods-page'));
 export const HostPublishPage = lazy(() => import('../../pages/host-publish-page'));

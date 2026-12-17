@@ -46,4 +46,10 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, ProfileIconKe
   policies: 'policies',
   gigs: 'gigs',
   earn: 'earn',
+  // Venue Smart, in the drawer's nearest glyphs: the counter takes money, the
+  // floor is the menu's tables, devices and cameras watch the venue.
+  pos: 'wallet',
+  tables: 'menu',
+  devices: 'settings',
+  cameras: 'monitoring',
 };

@@ -1,0 +1,115 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
+import { renderWithProviders } from '../../../__tests__/render';
+import { scriptedLink, STAY_PENDING, type ScriptedAnswer, type SentOperation } from '../../../__tests__/groupC-link';
+import VenueSmartCameraPage from '../../venue-smart-cameras-page/VenueSmartCameraPage';
+import VenueSmartCamerasPage from '../../venue-smart-cameras-page/VenueSmartCamerasPage';
+import VenueSmartDevicesPage from '../../venue-smart-devices-page/VenueSmartDevicesPage';
+import VenueSmartInsightsPage from '../../venue-smart-insights-page/VenueSmartInsightsPage';
+import VenueSmartTablePage from '../../venue-smart-tables-page/VenueSmartTablePage';
+import VenueSmartTablesPage from '../../venue-smart-tables-page/VenueSmartTablesPage';
+import { useVenueSmartHost } from '../useVenueSmartHost';
+
+const venues = {
+  myVenues: [{ __typename: 'Venue', id: 'venue-1', venue_name: 'Blue Kettle', city: 'Pune', status: 'APPROVED', offers_food: true }],
+};
+
+const flags = (...on: VenueSmartFlagKey[]) => ({
+  publicFeatureFlags: Object.values(VENUE_SMART_FLAGS).map((key) => ({ __typename: 'PublicFeatureFlag', key, enabled: on.includes(key) })),
+});
+
+interface Mount {
+  route: string;
+  path?: string;
+  on?: VenueSmartFlagKey[];
+  answers?: Record<string, ScriptedAnswer>;
+  sent?: SentOperation[];
+}
+
+const mount = (ui: ReactElement, { route, path, on = [], answers = {}, sent = [] }: Mount) =>
+  renderWithProviders(ui, { route, path, link: scriptedLink({ VenueFoodOrderVenues: venues, PublicFeatureFlags: flags(...on), ...answers }, sent) });
+
+afterEach(() => {
+  cleanup();
+});
+
+describe('Venue Smart pages on the Partners console', () => {
+  it.each([
+    ['Tables', <VenueSmartTablesPage key="tables" />, '/venues/smart/tables', 'venue-smart-tables'],
+    ['Devices', <VenueSmartDevicesPage key="devices" />, '/venues/smart/devices', 'venue-smart-devices'],
+    ['Cameras', <VenueSmartCamerasPage key="cameras" />, '/venues/smart/cameras', 'venue-smart-cameras'],
+    ['Reports', <VenueSmartInsightsPage key="insights" />, '/venues/smart/insights', 'venue-smart-insights'],
+  ])('%s: the header, the venue picker, then the tool for the picked venue', async (title, ui, route, testId) => {
+    mount(ui, { route });
+    expect(screen.getByTestId(`${testId}-page`)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: title })).toBeTruthy();
+    // Every flag is off here, so the tool, mounted for Blue Kettle, shows its calm notice.
+    expect(await screen.findByTestId(`${testId}-off`)).toBeTruthy();
+    expect(screen.getByTestId('venue-picker')).toHaveProperty('value', 'venue-1');
+  });
+
+  it('says why the venues did not load, and mounts no tool', async () => {
+    mount(<VenueSmartTablesPage />, { route: '/venues/smart/tables', answers: { VenueFoodOrderVenues: new Error('Venues are down') } });
+    expect((await screen.findByTestId('venue-smart-tables-venues-error')).textContent).toContain('Venues are down');
+    expect(screen.queryByTestId('venue-smart-tables-off')).toBeNull();
+  });
+
+  it('opens one table from its route, with Back to the floor plan', async () => {
+    const sent: SentOperation[] = [];
+    mount(<VenueSmartTablePage />, {
+      route: '/venues/smart/tables/t-9',
+      path: '/venues/smart/tables/:id',
+      on: [VENUE_SMART_FLAGS.TABLES],
+      answers: { VenueSmartTable: STAY_PENDING },
+      sent,
+    });
+    expect((screen.getByTestId('venue-smart-table-back')).getAttribute('href')).toBe('/venues/smart/tables');
+    expect((screen.getByTestId('venue-smart-table-back')).textContent).toContain('Back to tables');
+    await waitFor(() => expect(sent.find((op) => op.name === 'VenueSmartTable')?.variables).toEqual({ id: 't-9' }));
+  });
+
+  it('opens one camera from its route, with Back to the cameras', async () => {
+    const sent: SentOperation[] = [];
+    mount(<VenueSmartCameraPage />, {
+      route: '/venues/smart/cameras/cam-4',
+      path: '/venues/smart/cameras/:id',
+      on: [VENUE_SMART_FLAGS.NETWORK_CAMERAS],
+      answers: { VenueSmartCamera: STAY_PENDING },
+      sent,
+    });
+    expect((screen.getByTestId('venue-smart-camera-back')).getAttribute('href')).toBe('/venues/smart/cameras');
+    await waitFor(() => expect(sent.find((op) => op.name === 'VenueSmartCamera')?.variables).toEqual({ id: 'cam-4' }));
+  });
+
+  it('reads an empty id when the route carries none', async () => {
+    const sent: SentOperation[] = [];
+    mount(<VenueSmartTablePage />, { route: '/venues/smart/tables', on: [VENUE_SMART_FLAGS.TABLES], answers: { VenueSmartTable: STAY_PENDING }, sent });
+    await waitFor(() => expect(sent.find((op) => op.name === 'VenueSmartTable')?.variables).toEqual({ id: '' }));
+  });
+});
+
+function Goes() {
+  const { onNavigate } = useVenueSmartHost();
+  return (
+    <>
+      <button type="button" onClick={() => onNavigate({ to: 'camera', id: 'cam 1' })}>
+        Camera
+      </button>
+      <button type="button" onClick={() => onNavigate({ to: 'devices' })}>
+        Devices
+      </button>
+    </>
+  );
+}
+
+describe('useVenueSmartHost', () => {
+  it('sends a tool link to the console route for that place', () => {
+    renderWithProviders(<Goes />, { route: '/venues/smart/tables', link: scriptedLink({}) });
+    fireEvent.click(screen.getByRole('button', { name: 'Camera' }));
+    expect((screen.getByTestId('location')).textContent).toContain('/venues/smart/cameras/cam%201');
+    fireEvent.click(screen.getByRole('button', { name: 'Devices' }));
+    expect((screen.getByTestId('location')).textContent).toContain('/venues/smart/devices');
+  });
+});

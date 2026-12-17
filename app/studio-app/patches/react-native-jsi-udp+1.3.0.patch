@@ -39,3 +39,21 @@ index f8897bd..7ce8621 100644
      }
    }
  
+diff --git a/node_modules/react-native-jsi-udp/react-native-jsi-udp.podspec b/node_modules/react-native-jsi-udp/react-native-jsi-udp.podspec
+index cb13c40..73240d7 100644
+--- a/node_modules/react-native-jsi-udp/react-native-jsi-udp.podspec
++++ b/node_modules/react-native-jsi-udp/react-native-jsi-udp.podspec
+@@ -18,8 +18,12 @@ Pod::Spec.new do |s|
+ 
+   s.dependency "React-Core"
+ 
++  if respond_to?(:install_modules_dependencies, true)
++    # RN 0.71+: React Native adds its own dependencies (RN 0.86 ships no RCT-Folly pod).
++    s.pod_target_xcconfig = { 'CLANG_CXX_LANGUAGE_STANDARD' => 'c++17' }
++    install_modules_dependencies(s)
+   # Don't install the dependencies when we run `pod install` in the old architecture.
+-  if ENV['RCT_NEW_ARCH_ENABLED'] == '1' then
++  elsif ENV['RCT_NEW_ARCH_ENABLED'] == '1' then
+     s.compiler_flags = folly_compiler_flags + " -DRCT_NEW_ARCH_ENABLED=1"
+     s.pod_target_xcconfig    = {
+         "HEADER_SEARCH_PATHS" => "\"$(PODS_ROOT)/boost\"",

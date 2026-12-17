@@ -39,6 +39,49 @@ index f8897bd..7ce8621 100644
      }
    }
  
+diff --git a/node_modules/react-native-jsi-udp/ios/JsiUdp.h b/node_modules/react-native-jsi-udp/ios/JsiUdp.h
+index 4e45188..b1d31aa 100644
+--- a/node_modules/react-native-jsi-udp/ios/JsiUdp.h
++++ b/node_modules/react-native-jsi-udp/ios/JsiUdp.h
+@@ -2,14 +2,10 @@
+ #import "react-native-jsi-udp.h"
+ #endif
+ 
+-#ifdef RCT_NEW_ARCH_ENABLED
+-#import "RNJsiUdpSpec.h"
+-
+-@interface JsiUdp : NSObject <NativeJsiUdpSpec>
+-#else
++// No codegen spec ships with this library (no RNJsiUdpSpec.h), so it is always
++// a bridge module: React Native's interop layer loads it on the new architecture.
+ #import <React/RCTBridgeModule.h>
+ 
+ @interface JsiUdp : NSObject <RCTBridgeModule>
+-#endif
+ 
+ @end
+diff --git a/node_modules/react-native-jsi-udp/ios/JsiUdp.mm b/node_modules/react-native-jsi-udp/ios/JsiUdp.mm
+index 28a53b6..3b5b33c 100644
+--- a/node_modules/react-native-jsi-udp/ios/JsiUdp.mm
++++ b/node_modules/react-native-jsi-udp/ios/JsiUdp.mm
+@@ -43,17 +43,6 @@ RCT_EXPORT_BLOCKING_SYNCHRONOUS_METHOD(install) {
+   return @(false);
+ }
+ 
+-// Don't compile this code when we build for the old architecture.
+-#ifdef RCT_NEW_ARCH_ENABLED
+-- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
+-    (const facebook::react::ObjCTurboModule::InitParams &)params {
+-  RCTCxxBridge *cxxBridge = (RCTCxxBridge *)_bridge;
+-  installApi(cxxBridge.jsCallInvoker,
+-             (facebook::jsi::Runtime *)cxxBridge.runtime);
+-
+-  return std::make_shared<facebook::react::NativeJsiUdpSpecJSI>(params);
+-}
+-#endif
+ 
+ - (void)dealloc {
+   [[NSNotificationCenter defaultCenter] removeObserver:self];
 diff --git a/node_modules/react-native-jsi-udp/react-native-jsi-udp.podspec b/node_modules/react-native-jsi-udp/react-native-jsi-udp.podspec
 index cb13c40..73240d7 100644
 --- a/node_modules/react-native-jsi-udp/react-native-jsi-udp.podspec

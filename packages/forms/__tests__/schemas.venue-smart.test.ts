@@ -10,11 +10,14 @@ import {
   isLanCameraHost,
   isNumberBetween,
   makeAddVenueCameraSchema,
+  makeVenueCameraAddressSchema,
   makeVenueCameraNameSchema,
   makeVenueDeviceNameSchema,
   makeVenueTableSchema,
+  readdressedVenueCameraInput,
   toSaveVenueTableInput,
   toVenueCameraInput,
+  venueCameraAddressDefaults,
   venueTableFormDefaults,
   type AddVenueCameraValues,
 } from '../src/schemas';
@@ -223,5 +226,86 @@ describe('the add-a-camera form', () => {
     const rtsp = toVenueCameraInput(values({ kind: 'RTSP', name: 'Hall', device_id: 'd4', host: 'nvr', channel: '3' }), 'v1', defaults);
     expect(rtsp).toMatchObject({ network: { host: 'nvr', port: null, path: null, channel: null } });
     expect(JSON.stringify(rtsp)).not.toMatch(/user|pass/i);
+  });
+});
+
+describe('changing a saved network camera’s address', () => {
+  const recorder = {
+    id: 'c1',
+    venue_id: 'v1',
+    name: 'Hall',
+    area: '',
+    kind: 'NVR_CHANNEL',
+    purpose: 'TABLES',
+    is_primary: false,
+    capture_device_id: null,
+    processor_device_id: 'd4',
+    network: { host: '192.168.1.9', port: 8554, path: '/ch', channel: 3, codec: 'H264', width: 1280, height: 720, fps: 15 },
+  } as const;
+  const issuesFor = (over: Partial<AddVenueCameraValues>) => {
+    const result = makeVenueCameraAddressSchema(t).safeParse({ ...venueCameraAddressDefaults(recorder), ...over });
+    return result.success ? {} : Object.fromEntries(result.error.issues.map((issue) => [issue.path[0], issue.message]));
+  };
+
+  it('opens on the saved address as text, with no name or device to fill in', () => {
+    expect(venueCameraAddressDefaults(recorder)).toEqual({
+      ...addVenueCameraDefaults(),
+      kind: 'NVR_CHANNEL',
+      purpose: 'TABLES',
+      host: '192.168.1.9',
+      port: '8554',
+      path: '/ch',
+      channel: '3',
+    });
+    expect(venueCameraAddressDefaults({ kind: 'IP', purpose: 'ENTRY', network: null })).toMatchObject({ host: '', port: '', path: '', channel: '' });
+    expect(issuesFor({})).toEqual({});
+  });
+
+  it('checks the new address with the add form’s own rules', () => {
+    expect(issuesFor({ host: '8.8.8.8', port: '0', path: 'ch', channel: '' })).toEqual({
+      host: 'venueSmartCameras.cameras.form.hostInvalid',
+      port: 'venueSmartCameras.cameras.form.portInvalid',
+      path: 'venueSmartCameras.cameras.form.pathInvalid',
+      channel: 'venueSmartCameras.cameras.form.channelInvalid',
+    });
+  });
+
+  it('sends the camera back as saved but for its new address, with no username or password', () => {
+    const input = readdressedVenueCameraInput(recorder, { host: ' 192.168.1.40 ', port: '', path: ' ', channel: '5' });
+    expect(input).toEqual({
+      id: 'c1',
+      venue_id: 'v1',
+      name: 'Hall',
+      area: '',
+      kind: 'NVR_CHANNEL',
+      purpose: 'TABLES',
+      capture_device_id: null,
+      processor_device_id: 'd4',
+      is_primary: false,
+      network: {
+        host: '192.168.1.40',
+        port: null,
+        path: null,
+        onvif_port: undefined,
+        channel: 5,
+        recorder_name: undefined,
+        profile: undefined,
+        codec: 'H264',
+        width: 1280,
+        height: 720,
+        fps: 15,
+      },
+    });
+    expect(JSON.stringify(input)).not.toMatch(/user|pass/i);
+  });
+
+  it('sends a plain IP camera with no channel', () => {
+    const camera = { ...recorder, kind: 'IP', network: { host: '192.168.1.9' } } as const;
+    expect(readdressedVenueCameraInput(camera, { host: 'cam.local', port: '554', path: '/live', channel: '7' }).network).toMatchObject({
+      host: 'cam.local',
+      port: 554,
+      path: '/live',
+      channel: null,
+    });
   });
 });

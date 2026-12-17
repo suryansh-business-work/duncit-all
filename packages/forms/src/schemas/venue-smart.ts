@@ -1,6 +1,13 @@
 import { z } from 'zod';
 import { isDbHost, isVenueTableLabel, toDigits } from '@duncit/regex';
-import { isVenueNetworkCameraKind, type VenueAddCameraKind, type VenueCameraKind, type VenueSmartCameraPurpose } from '@duncit/utils';
+import {
+  isVenueNetworkCameraKind,
+  renamedVenueCameraInput,
+  type RenamableVenueCamera,
+  type VenueAddCameraKind,
+  type VenueCameraKind,
+  type VenueSmartCameraPurpose,
+} from '@duncit/utils';
 
 import type { Translate } from './translate';
 
@@ -172,17 +179,22 @@ export function addVenueCameraDefaults<
   return { kind: null, purpose: null, name: '', door: '', device_id: '', host: '', port: '', path: '', channel: '' };
 }
 
-/** Step three's rules; a network camera's address is checked like the server does. */
+/**
+ * Step three's rules; a network camera's address is checked like the server does.
+ * `part` 'address' checks the address alone (a saved camera's name and device stay as they are).
+ */
 export function makeAddVenueCameraSchema<K extends VenueCameraKind = VenueCameraKind, P extends VenueSmartCameraPurpose = VenueSmartCameraPurpose>(
   t: Translate,
+  part: 'all' | 'address' = 'all',
 ) {
+  const all = part === 'all';
   return z
     .object({
       kind: z.custom<VenueAddCameraKind<K> | null>(),
       purpose: z.custom<P | null>(),
-      name: cameraText(t, true),
-      door: cameraText(t, false),
-      device_id: z.string().min(1, { error: t('venueSmartCameras.cameras.form.deviceRequired') }),
+      name: all ? cameraText(t, true) : z.string(),
+      door: all ? cameraText(t, false) : z.string(),
+      device_id: all ? z.string().min(1, { error: t('venueSmartCameras.cameras.form.deviceRequired') }) : z.string(),
       host: z.string().trim(),
       port: z.string().trim(),
       path: z.string().trim(),
@@ -198,6 +210,51 @@ export function makeAddVenueCameraSchema<K extends VenueCameraKind = VenueCamera
         issue('channel', t('venueSmartCameras.cameras.form.channelInvalid'));
       }
     });
+}
+
+/** Changing a saved network camera's address: the add form's own address rules, nothing else. */
+export const makeVenueCameraAddressSchema = <K extends VenueCameraKind = VenueCameraKind, P extends VenueSmartCameraPurpose = VenueSmartCameraPurpose>(
+  t: Translate,
+) => makeAddVenueCameraSchema<K, P>(t, 'address');
+
+const numberText = (value: number | null | undefined): string => (value ? String(value) : '');
+
+/** A saved camera's address as the add form's text fields, to change it. */
+export function venueCameraAddressDefaults<K extends VenueCameraKind, P extends VenueSmartCameraPurpose>(
+  camera: Readonly<{ kind: K; purpose: P; network?: { host: string; port?: number | null; path?: string | null; channel?: number | null } | null }>,
+): AddVenueCameraValues<K, P> {
+  const network = camera.network;
+  return {
+    ...addVenueCameraDefaults<K, P>(),
+    kind: camera.kind,
+    purpose: camera.purpose,
+    host: network?.host ?? '',
+    port: numberText(network?.port),
+    path: network?.path ?? '',
+    channel: numberText(network?.channel),
+  };
+}
+
+/**
+ * A saved network camera sent back unchanged but for where it is: host, port,
+ * path and channel. Its name, door, device, line, zones and counts stay; never
+ * a username or a password.
+ */
+export function readdressedVenueCameraInput<K extends string, P extends string, Codec extends string>(
+  camera: RenamableVenueCamera<K, P, Codec> & Readonly<{ name: string }>,
+  values: Pick<AddVenueCameraValues, 'host' | 'port' | 'path' | 'channel'>,
+) {
+  const input = renamedVenueCameraInput(camera, camera.name);
+  return {
+    ...input,
+    network: {
+      ...input.network,
+      host: values.host.trim(),
+      port: values.port ? Number(values.port) : null,
+      path: values.path.trim() || null,
+      channel: camera.kind === 'NVR_CHANNEL' ? Number(values.channel) : null,
+    },
+  };
 }
 
 /**

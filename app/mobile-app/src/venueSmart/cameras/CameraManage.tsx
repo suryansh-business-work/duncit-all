@@ -20,6 +20,7 @@ import { forgetCameraSignIn } from '@/venueSmart/cameras/cameraSignIn';
 
 import { ActionError } from '../devices/LoadStates';
 import { useVenueSmartAction } from '../devices/useVenueSmartAction';
+import { CameraAddressEdit } from './CameraAddressEdit';
 import { DeleteVenueSmartCameraDocument, SaveVenueSmartCameraDocument } from './queries';
 import type { CameraDetail } from './useCameras';
 
@@ -30,7 +31,7 @@ interface Props {
   onDeleted: () => void;
 }
 
-/** Rename the camera, or take it away (its counts stay in the reports) after a confirmation. */
+/** Rename the camera, change a network camera's address, or take it away (its counts stay in the reports) after a confirmation. */
 export function CameraManage({ camera, onSaved, onDeleted }: Readonly<Props>) {
   const { t } = useTranslation();
   const [dialog, setDialog] = useState<'rename' | 'delete' | null>(null);
@@ -67,6 +68,7 @@ export function CameraManage({ camera, onSaved, onDeleted }: Readonly<Props>) {
 
   return (
     <YStack gap={8}>
+      <CameraAddressEdit camera={camera} onSaved={onSaved} />
       <XStack gap={12}>
         <YStack flex={1}>
           <DuncitButton

@@ -155,6 +155,8 @@ export const VENUE_SMART_CAMERAS_BUNDLE: NestedCatalogue = {
         zonesSet: 'Tables watched: {count}',
         zonesMissing: 'No tables yet. Tap to mark them.',
         rename: 'Rename',
+        changeAddress: 'Change address',
+        changeAddressHint: 'Camera moved or got a new address? Its counting line, table zones and past counts stay.',
         delete: 'Delete',
         deleteTitle: 'Delete {name}?',
         deleteBody: 'The camera stops counting. Its past counts stay in your reports.',

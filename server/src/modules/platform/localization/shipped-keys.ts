@@ -50135,6 +50135,8 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "venueSmartCameras.cameras.add.stepOf": "Step {step} of {total}",
   "venueSmartCameras.cameras.add.thisPhoneHowTo": "To film with this phone, open Venue Studio on it, choose Use as a venue device and pick Camera. It then shows up as Another phone.",
   "venueSmartCameras.cameras.add.title": "Add a camera",
+  "venueSmartCameras.cameras.detail.changeAddress": "Change address",
+  "venueSmartCameras.cameras.detail.changeAddressHint": "Camera moved or got a new address? Its counting line, table zones and past counts stay.",
   "venueSmartCameras.cameras.detail.counted": "A phone is counting this camera now.",
   "venueSmartCameras.cameras.detail.delete": "Delete",
   "venueSmartCameras.cameras.detail.deleteBody": "The camera stops counting. Its past counts stay in your reports.",

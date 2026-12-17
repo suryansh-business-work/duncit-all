@@ -16,3 +16,5 @@ exports: []
 Venue Smart's web screens. Each area is its own subpath export so a page loads only what it shows:
 `/tables`, `/devices`, `/cameras`, `/insights`, `/pos`, `/kitchen`, `/pos-settings`, and `/common` for the frame they share.
 The native twins (Tamagui) live in the Venue Studio app; both read the same server operations, flags (`VENUE_SMART_FLAGS`), rules (`@duncit/forms/schemas`, `@duncit/regex`) and copy keys.
+
+On a camera's page the owner renames it, changes a network camera's address (`CameraAddressForm`: the add form's address rules; its line, zones and counts stay) or deletes it.

@@ -170,3 +170,33 @@ describe('One camera: rename and delete', () => {
     expect(host.onNavigate).not.toHaveBeenCalled();
   });
 });
+
+describe('One camera: change its address', () => {
+  it('saves a network camera’s new address, sending back everything else as the server holds it', async () => {
+    const sent: SentOperation[] = [];
+    const moved = camera({ network: { ...camera().network, host: '192.168.1.44' } });
+    mount({ sent, answers: { VenueSmartCamera: cameraAnswer(), SaveVenueSmartCamera: m({ saveVenueCameraSource: moved }) } });
+    const form = await screen.findByTestId('camera-address-form');
+    expect(within(form).getByLabelText(/Camera address/)).toHaveValue('192.168.1.20');
+    fireEvent.change(within(form).getByLabelText(/Camera address/), { target: { value: ' 192.168.1.44 ' } });
+    fireEvent.click(within(form).getByTestId('camera-address-save'));
+    await waitFor(() => expect(sentAs(sent, 'SaveVenueSmartCamera')).toHaveLength(1));
+    const [{ input }] = sentAs(sent, 'SaveVenueSmartCamera') as [{ input: Record<string, unknown> }];
+    expect(input).toMatchObject({ id: 'cam-1', name: 'Front door', area: 'Main door', kind: 'IP', processor_device_id: 'd-9', is_primary: true });
+    expect(input.network).toMatchObject({ host: '192.168.1.44', port: 554, path: '/stream1', channel: null, codec: 'H264' });
+    expect(JSON.stringify(input)).not.toMatch(/username|password|__typename/i);
+    await waitFor(() => expect(screen.getByLabelText(/Camera address/)).toHaveValue('192.168.1.44'));
+  });
+
+  it('shows the reason when the change is refused', async () => {
+    mount({ answers: { VenueSmartCamera: cameraAnswer(), SaveVenueSmartCamera: serverError('FORBIDDEN', 'Not your camera') } });
+    fireEvent.click(within(await screen.findByTestId('camera-address-form')).getByTestId('camera-address-save'));
+    expect(await screen.findByTestId('camera-manage-error')).toHaveTextContent('Not your camera');
+  });
+
+  it('is not offered for a phone camera', async () => {
+    mount({ answers: { VenueSmartCamera: cameraAnswer({ kind: 'PHONE', network: null, capture_device_id: 'd-1' }) } });
+    await screen.findByTestId('camera-name-form');
+    expect(screen.queryByTestId('camera-address-form')).toBeNull();
+  });
+});

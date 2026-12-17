@@ -180,14 +180,17 @@ exports:
   - 'isLanCameraHost'
   - 'isNumberBetween'
   - 'makeAddVenueCameraSchema'
+  - 'makeVenueCameraAddressSchema'
   - 'makeVenueCameraNameSchema'
   - 'makeVenueDeviceNameSchema'
   - 'makeVenueTableSchema'
+  - 'readdressedVenueCameraInput'
   - 'toSaveVenueTableInput'
   - 'toVenueCameraInput'
   - 'VENUE_CAMERA_TEXT_MAX'
   - 'VENUE_DEVICE_NAME_MAX'
   - 'VENUE_TABLE_LIMITS'
+  - 'venueCameraAddressDefaults'
   - 'venueTableFormDefaults'
   - 'AddVenueCameraValues'
   - 'EditableVenueTable'
@@ -1775,6 +1778,11 @@ own limits (`venueTable`, `venueDevice`, `venueCamera` validators):
   recorder (`NVR_CHANNEL`), a channel from 1 to 256. There is no username or
   password field: a camera's credentials stay on the phone. `toVenueCameraInput(values, venueId, defaults)`
   builds the `saveVenueCameraSource` input. `K` / `P` let the app keep its codegen enums.
+- **Changing a camera's address** — `makeVenueCameraAddressSchema<K, P>(t)` is the add form's own
+  address rules alone (no name or device to fill in); `venueCameraAddressDefaults(camera)` opens it on
+  the saved address as text, and `readdressedVenueCameraInput(camera, values)` sends the camera back
+  unchanged but for its host, port, path and (recorder only) channel — its name, door, device, line,
+  zones and counts stay, and still no username or password.
 
 ```ts
 import { makeVenueTableSchema, venueTableFormDefaults } from '@duncit/forms/schemas';

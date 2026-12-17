@@ -7,11 +7,15 @@ import * as client from '../../../../../../../packages/utils/src/venue-devices';
 import * as server from '../../venueDevice.constants';
 
 describe('the @duncit/utils mirror of the device rules', () => {
-  it('has the same roles, powers, groups and role powers', () => {
+  it('has the same roles, powers and role powers', () => {
     expect(client.VENUE_DEVICE_ROLES).toEqual(server.VENUE_DEVICE_ROLES);
     expect(client.VENUE_DEVICE_POWER_KEYS).toEqual(server.VENUE_DEVICE_POWER_KEYS);
     expect(client.VENUE_DEVICE_POWERS).toEqual(server.VENUE_DEVICE_POWERS);
-    expect(client.VENUE_DEVICE_GROUP).toEqual(server.VENUE_DEVICE_GROUP);
+  });
+
+  it('files the staff screens apart from the local AI devices (the apps read each device\'s group from the server)', () => {
+    expect(server.VENUE_DEVICE_ROLES.filter((role) => server.VENUE_DEVICE_GROUP[role] === 'LOCAL_AI')).toEqual(['CAMERA', 'PROCESSOR']);
+    expect(server.VENUE_DEVICE_ROLES.filter((role) => server.VENUE_DEVICE_GROUP[role] === 'MANAGEMENT')).toEqual(['MANAGER', 'REGISTER', 'KITCHEN']);
   });
 
   it('has the same error codes, QR prefix, code lifetime and online window', () => {

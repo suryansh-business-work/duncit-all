@@ -102,7 +102,9 @@ describe('Studio Options screens', () => {
     expect(rendered).toEqual([
       // Every option, in group order: one with no screen here opens the Partner app.
       // Venue Smart's stay hidden: none of their flags is on until the server says so.
-      ...STUDIO_OPTION_LIST[mode].filter((option) => !option.featureFlags).map((option) => `studio-option-${option.key}`),
+      ...STUDIO_OPTION_LIST[mode]
+        .filter((option) => !option.featureFlags)
+        .map((option) => `studio-option-${option.key}`),
       ...STUDIO_SHARED_SECTIONS.flatMap((section) =>
         section.items.map((item) => `studio-option-${item.key}`),
       ),
@@ -110,7 +112,9 @@ describe('Studio Options screens', () => {
   });
 
   it('lists Venue Smart once its flags are on, each opening its own screen', () => {
-    mockedAppFlags.mockReturnValue(Object.values(VENUE_SMART_FLAGS).map((key) => ({ key, enabled: true })));
+    mockedAppFlags.mockReturnValue(
+      Object.values(VENUE_SMART_FLAGS).map((key) => ({ key, enabled: true })),
+    );
     signedIn(['VENUE_OWNER']);
     renderWithProviders(<VenueOptionsScreen />);
     for (const option of STUDIO_OPTION_LIST.VENUE.filter((each) => each.group === 'smart')) {

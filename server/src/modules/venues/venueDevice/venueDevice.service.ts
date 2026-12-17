@@ -46,7 +46,7 @@ export const venueDeviceService = {
   async list(ctx: GraphQLContext, venueId: string, deviceSession?: string | null) {
     const actor = await requireVenueActor(ctx, venueId, deviceSession, 'MANAGE_DEVICES');
     const now = new Date();
-    const rows = await VenueDeviceModel.find({ venue_id: new Types.ObjectId(actor.venueId), revoked_at: null }).sort({ created_at: 1 }).lean();
+    const rows = await VenueDeviceModel.find({ venue_id: new Types.ObjectId(actor.venueId), revoked_at: null }).sort({ created_at: 1, _id: 1 }).lean();
     const devices = rows.map((row) => toDevicePub(row, now));
     return {
       management: devices.filter((device) => VENUE_DEVICE_GROUP[device.role] === 'MANAGEMENT'),

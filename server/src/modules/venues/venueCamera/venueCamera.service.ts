@@ -82,7 +82,7 @@ export const venueCameraService = {
     const venueId = parseInput(idField('Choose a venue'), venueIdRaw);
     const kind = parseInput(kindFilter, kindRaw) ?? 'ALL';
     const actor = await requireVenueActor(ctx, venueId, session, ['MANAGE_CAMERAS', 'CAMERA_REPORT']);
-    const rows = await VenueCameraSourceModel.find({ venue_id: new Types.ObjectId(actor.venueId), active: true }).sort({ created_at: 1 });
+    const rows = await VenueCameraSourceModel.find({ venue_id: new Types.ObjectId(actor.venueId), active: true }).sort({ created_at: 1, _id: 1 });
     const visible = rows.filter((row) => seesSource(actor, row));
     const phones = visible.filter((row) => row.kind === 'PHONE');
     const network = visible.filter((row) => NETWORK_CAMERA_KINDS.includes(row.kind));

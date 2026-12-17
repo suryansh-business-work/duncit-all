@@ -51,7 +51,7 @@ export const venuePosReadService = {
     const search = input.search ? new RegExp(escapeRegExp(input.search), 'i') : null;
     const filter = { ...tabFilter(venueId, status, since), ...(search ? { $or: [{ order_no: search }, { table_label: search }, { local_no: search }, { note: search }] } : {}) };
     const [items, total, counts] = await Promise.all([
-      VenuePosOrderModel.find(filter).sort({ created_at: -1 }).skip((page - 1) * pageSize).limit(pageSize),
+      VenuePosOrderModel.find(filter).sort({ created_at: -1, _id: -1 }).skip((page - 1) * pageSize).limit(pageSize),
       VenuePosOrderModel.countDocuments(filter),
       tabCounts(venueId, since),
     ]);

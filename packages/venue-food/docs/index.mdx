@@ -171,7 +171,7 @@ checkout fills in. The stickers print the SAVED tables, so the button waits for 
 ## POS money math (`@duncit/venue-food/pos`)
 
 Venue Smart's counter register (the Studio app, Tamagui) prices a bill before the server does. The
-math lives in `src/pos/pos-math.ts` and is exported on its own entry, `@duncit/venue-food/pos`, so
+math lives in `src/pos/generated/pos-math.ts` and is exported on its own entry, `@duncit/venue-food/pos`, so
 the app imports it without the package's MUI tools (the main entry re-exports it too). It is
 framework-free and works in whole paise only: a negative, fractional, NaN or infinite amount is
 refused with a `PosMathError` that names the field, never rounded into a bill.
@@ -196,10 +196,11 @@ bill.total_paise; // 56000
 posCashChange(bill.total_paise, 60000); // 4000
 ```
 
-The server cannot import `@duncit/*`, so it keeps a copy of the same body in
-`server/src/modules/venues/venuePos/venuePos.math.ts`. Both copies are held to the same cases in
-`__tests__/fixtures/venue-pos-math.json`: change one, change the other, and add the case to the
-fixture. What the register shows is a preview; the server prices every bill again and its total is
+The server cannot import `@duncit/*`, so the server's
+`server/src/modules/venues/venuePos/venuePos.math.ts` is the source and this copy is GENERATED from it
+by `node scripts/generate-venue-pos-math.mjs` (CI runs it with `--check`). Both are held to the same
+cases in `__tests__/fixtures/venue-pos-math.json`: change the server file, regenerate, and add the
+case to the fixture. What the register shows is a preview; the server prices every bill again and its total is
 the one charged.
 
 ## Use

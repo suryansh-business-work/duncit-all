@@ -1,8 +1,9 @@
 /**
  * `@duncit/venue-food/pos` — Venue Smart's POS money math, framework-free (no
  * React, no MUI), so the Studio app's Tamagui register imports it without
- * pulling in the package's MUI tools. The server keeps an identical copy held
- * to the same fixture (see pos-math.ts).
+ * pulling in the package's MUI tools. generated/pos-math.ts is GENERATED from
+ * the server's venuePos.math.ts (scripts/generate-venue-pos-math.mjs), so the
+ * register prices a bill exactly as the server charges it.
  */
 export {
   POS_MAX_PAISE,
@@ -28,4 +29,4 @@ export {
   type PosShiftCash,
   type PosTax,
   type PosTaxMode,
-} from './pos-math';
+} from './generated/pos-math';

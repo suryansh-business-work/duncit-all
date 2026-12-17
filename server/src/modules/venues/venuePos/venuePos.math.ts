@@ -1,13 +1,15 @@
 /**
  * Venue Smart POS money math — whole paise only, never a float.
  *
- * THE REGISTER KEEPS AN IDENTICAL COPY (packages/venue-food/src/pos/pos-math.ts,
- * exported as `@duncit/venue-food/pos`): `server/src` imports no `@duncit/*`
- * package. Both copies are held to the SAME cases in
- * `packages/venue-food/__tests__/fixtures/venue-pos-math.json`, and
+ * THIS FILE IS THE SOURCE: the registers' copy
+ * (packages/venue-food/src/pos/generated/pos-math.ts, exported as
+ * `@duncit/venue-food/pos`) is GENERATED from it by
+ * `node scripts/generate-venue-pos-math.mjs`, because `server/src` imports no
+ * `@duncit/*` package. CI fails on a stale copy. Both are held to the SAME cases
+ * in `packages/venue-food/__tests__/fixtures/venue-pos-math.json`, and
  * venuePos.math.unit.test.ts runs the two side by side on generated bills, so
  * the bill a register shows and the bill the server charges cannot drift apart.
- * Change one, change the other, and add the case to the fixture.
+ * Change this file, regenerate, and add the case to the fixture.
  *
  * Every function refuses a value that is not money (negative, fractional paise,
  * NaN, Infinity) with a {@link PosMathError} naming the field; the services turn

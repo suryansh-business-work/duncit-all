@@ -1,12 +1,12 @@
 /**
  * The server's POS money math, held to the register's fixture and run side by
- * side with the register's own copy (packages/venue-food/src/pos/pos-math.ts):
+ * side with the register's generated copy (packages/venue-food/src/pos/generated/pos-math.ts):
  * the bill a register shows and the bill the server charges must be the same
  * bill, to the paisa.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import * as register from '../../../../../../../packages/venue-food/src/pos/pos-math';
+import * as register from '../../../../../../../packages/venue-food/src/pos/generated/pos-math';
 import * as server from '../../venuePos.math';
 import type { PosDiscount, PosLineInput, PosPaymentMethod, PosTax } from '../../venuePos.math';
 
@@ -71,7 +71,7 @@ describe('the server copy is the register copy', () => {
   };
 
   it('has the same code, line for line, below its header', () => {
-    expect(body('server/src/modules/venues/venuePos/venuePos.math.ts')).toBe(body('packages/venue-food/src/pos/pos-math.ts'));
+    expect(body('server/src/modules/venues/venuePos/venuePos.math.ts')).toBe(body('packages/venue-food/src/pos/generated/pos-math.ts'));
   });
 
   it('prices generated bills, splits and shifts exactly as the register does', () => {

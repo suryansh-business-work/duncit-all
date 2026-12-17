@@ -6,7 +6,7 @@ import { useRefreshRegistration } from '@/components/PullToRefresh';
 import { graphqlRequest } from '@/services/graphql.client';
 
 import { StudioClubKpisDocument } from '../earnings/queries';
-import type { DashboardWindow } from '../period/dashboardPeriod';
+import type { DashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 
 export type ClubKpis = ResultOf<typeof StudioClubKpisDocument>['clubAdminDashboard']['kpis'];
 

@@ -40,6 +40,8 @@ COPY packages/virtual-scroll ./packages/virtual-scroll
 COPY packages/slots ./packages/slots
 COPY packages/verification ./packages/verification
 COPY packages/forms ./packages/forms
+# Venue Smart's POS money math, compiled from source (metro/jest/tsconfig alias @duncit/venue-food/pos).
+COPY packages/venue-food/src/pos ./packages/venue-food/src/pos
 COPY server/src/modules ./server/src/modules
 # Chat schemas (rooms, staff, support) live in the chat service folder.
 COPY server/src/microservices ./server/src/microservices

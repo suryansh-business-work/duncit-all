@@ -1,0 +1,38 @@
+import type { ReactNode } from 'react';
+import { ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Text, YStack } from 'tamagui';
+
+import { AppBackground } from '@/components/AppBackground';
+import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
+
+/**
+ * A device tab's frame: the app ground, the screen's heading, then its content
+ * clear of the tab bar. No venue picker and no notifications bell: a device
+ * serves one venue and has no account.
+ */
+export function DeviceTabFrame({
+  testID,
+  title,
+  children,
+}: Readonly<{ testID: string; title: string; children: ReactNode }>) {
+  const bottom = useBottomNavSpace();
+  return (
+    <YStack flex={1} testID={testID}>
+      <AppBackground />
+      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ padding: 16, paddingBottom: bottom }}
+        >
+          <YStack gap={16}>
+            <Text role="heading" fontSize={24} fontWeight="700" color="$color">
+              {title}
+            </Text>
+            {children}
+          </YStack>
+        </ScrollView>
+      </SafeAreaView>
+    </YStack>
+  );
+}

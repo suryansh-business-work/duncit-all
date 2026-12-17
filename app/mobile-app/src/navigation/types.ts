@@ -4,6 +4,7 @@ import type { TabParamList } from '@/navigation/tabs';
 import type { GoogleSignupHandoff, RecoveryHandoff, TruecallerSignupProof } from '@duncit/utils';
 
 import type { GiftCardSelection } from '@/utils/gift-cards';
+import type { VenueSmartStackParamList } from '@/venueSmart/routes';
 
 /** A sign-in method chosen on the Login options — its own stack entry (/login/with-otp). */
 export type LoginMethod = 'OTP' | 'PASSWORD';
@@ -326,7 +327,7 @@ export type RootStackParamList = {
   /** /city-launch/:locationId — a not-yet-launched city's waitlist (its slug, or Location.id). */
   CityLaunch: { locationId: string };
   NotFound: undefined;
-};
+} & VenueSmartStackParamList;
 
 /**
  * Param-less destinations reachable from the account drawer menu — the stack's

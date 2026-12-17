@@ -11,6 +11,28 @@ function purposeTexts(studio) {
     contacts: `Allow ${name} to read your contacts so you can ${purposes.contacts}.`,
     microphone: `Allow ${name} to use the microphone so you can speak your message to Ask Duncit.`,
     speech: `Allow ${name} to turn what you say into text while you speak to Ask Duncit.`,
+    ...(purposes.localNetwork && {
+      localNetwork: `Allow ${name} to use your local network to ${purposes.localNetwork}.`,
+    }),
+  };
+}
+
+const MULTICAST = 'android.permission.CHANGE_WIFI_MULTICAST_STATE';
+
+/**
+ * The local network, for the app whose purposes name it (Venue Studio's camera
+ * set-up: an ONVIF WS-Discovery probe over UDP multicast, then an RTSP check
+ * over TCP). iOS asks with NSLocalNetworkUsageDescription; Android gets the
+ * multicast permission. Every other app asks for neither.
+ */
+function localNetworkOf(config, texts) {
+  const infoPlist = { ...config.ios.infoPlist };
+  delete infoPlist.NSLocalNetworkUsageDescription;
+  const permissions = config.android.permissions.filter((permission) => permission !== MULTICAST);
+  if (!texts.localNetwork) return { infoPlist, permissions };
+  return {
+    infoPlist: { ...infoPlist, NSLocalNetworkUsageDescription: texts.localNetwork },
+    permissions: [...permissions, MULTICAST],
   };
 }
 
@@ -50,6 +72,7 @@ module.exports = ({ config }) => {
   const studio = studioAppOf(process.env.STUDIO_APP);
   const texts = purposeTexts(studio);
   const asset = (file) => `${studio.assets}/${file}`;
+  const lan = localNetworkOf(config, texts);
   return {
     ...config,
     name: studio.name,
@@ -59,11 +82,12 @@ module.exports = ({ config }) => {
     ios: {
       ...config.ios,
       bundleIdentifier: studio.storeId,
-      infoPlist: { ...config.ios.infoPlist, NSLocationWhenInUseUsageDescription: texts.location },
+      infoPlist: { ...lan.infoPlist, NSLocationWhenInUseUsageDescription: texts.location },
     },
     android: {
       ...config.android,
       package: studio.storeId,
+      permissions: lan.permissions,
       adaptiveIcon: {
         ...config.android.adaptiveIcon,
         foregroundImage: asset('adaptive-icon-foreground.png'),

@@ -3,6 +3,8 @@ import { screen, within } from '@testing-library/react-native';
 
 import { renderWithProviders } from '@/utils/test-utils';
 import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { SESSION } from '@studio/venueSmart/device/__fixtures__/device';
+import { useDeviceSessionStore } from '@studio/venueSmart/device/deviceSession.store';
 import { StudioTabScreen } from '../StudioTabScreen';
 
 let mockStudio: StudioVariant = STUDIO_VARIANTS.venue;
@@ -20,6 +22,7 @@ jest.mock('@/hooks/useBottomNavSpace', () => ({ useBottomNavSpace: () => 96 }));
 
 beforeEach(() => {
   mockStudio = STUDIO_VARIANTS.venue;
+  useDeviceSessionStore.setState({ session: null });
 });
 
 it('frames a tab with the venue picker, the bell and its content', () => {
@@ -58,4 +61,17 @@ it.each([
     </StudioTabScreen>,
   );
   expect(within(screen.getByTestId('studio-title')).getByText(name)).toBeTruthy();
+});
+
+it('shows a paired venue device its venue name, with no picker and no bell', () => {
+  useDeviceSessionStore.setState({ session: SESSION });
+  renderWithProviders(
+    <StudioTabScreen testID="tab">
+      <Text>content</Text>
+    </StudioTabScreen>,
+  );
+  expect(within(screen.getByTestId('device-venue-title')).getByText('Blue Cup Cafe')).toBeTruthy();
+  expect(screen.queryByTestId('picker')).toBeNull();
+  expect(screen.queryByTestId('bell')).toBeNull();
+  expect(screen.getByText('content')).toBeTruthy();
 });

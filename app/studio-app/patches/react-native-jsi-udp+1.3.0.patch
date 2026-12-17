@@ -1,0 +1,41 @@
+diff --git a/node_modules/react-native-jsi-udp/android/CMakeLists.txt b/node_modules/react-native-jsi-udp/android/CMakeLists.txt
+index 0f33b82..0a7a338 100644
+--- a/node_modules/react-native-jsi-udp/android/CMakeLists.txt
++++ b/node_modules/react-native-jsi-udp/android/CMakeLists.txt
+@@ -53,7 +53,10 @@ else()
+   )
+ endif()
+ 
+-if(${REACT_NATIVE_VERSION} GREATER_EQUAL 71)
++if(${REACT_NATIVE_VERSION} GREATER_EQUAL 76)
++  # RN 0.76 merged its native libraries into libreactnative.so.
++  set(REACT_LIB ReactAndroid::reactnative)
++elseif(${REACT_NATIVE_VERSION} GREATER_EQUAL 71)
+   # RN 0.71 distributes prebuilt binaries.
+   set(REACT_LIB ReactAndroid::react_nativemodule_core)
+ else()
+@@ -77,7 +80,10 @@ else()
+   )
+ endif()
+ 
+-if(${REACT_NATIVE_VERSION} GREATER_EQUAL 71)
++if(${REACT_NATIVE_VERSION} GREATER_EQUAL 76)
++  # Part of libreactnative.so since RN 0.76.
++  set (TURBOMODULES_LIB "")
++elseif(${REACT_NATIVE_VERSION} GREATER_EQUAL 71)
+   # RN 0.71 distributes prebuilt binaries.
+   set (TURBOMODULES_LIB "ReactAndroid::turbomodulejsijni")
+ else()
+diff --git a/node_modules/react-native-jsi-udp/android/build.gradle b/node_modules/react-native-jsi-udp/android/build.gradle
+index f8897bd..7ce8621 100644
+--- a/node_modules/react-native-jsi-udp/android/build.gradle
++++ b/node_modules/react-native-jsi-udp/android/build.gradle
+@@ -226,7 +226,7 @@ afterEvaluate { project ->
+     def javaCompileTask = variant.javaCompileProvider.get()
+ 
+     task "jar${name}"(type: Jar, dependsOn: javaCompileTask) {
+-      from javaCompileTask.destinationDir
++      from javaCompileTask.destinationDirectory
+     }
+   }
+ 

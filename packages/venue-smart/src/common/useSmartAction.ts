@@ -1,0 +1,40 @@
+import { useCallback, useState } from 'react';
+import type { FloorT } from './copy';
+import { smartErrorMessage } from './errors';
+import { useSmartHost } from './host';
+
+export interface SmartAction {
+  busy: boolean;
+  /** The last failure, in words; '' when the last try went through. */
+  error: string;
+  /** Runs `work` once at a time; resolves to its answer, or null when it failed. */
+  run: <R>(work: () => Promise<R>) => Promise<R | null>;
+}
+
+/**
+ * One write at a time with its own failure sentence: a button that waits while
+ * it runs, and the server's words (or the page's) when it is refused. The
+ * failure is logged by where it happened, never with what was typed.
+ */
+export function useSmartAction(t: FloorT, failedKey: string, where: string): SmartAction {
+  const { logger } = useSmartHost();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const run = useCallback(
+    async <R>(work: () => Promise<R>): Promise<R | null> => {
+      setBusy(true);
+      setError('');
+      let answer: R | null = null;
+      try {
+        answer = await work();
+      } catch (err) {
+        setError(smartErrorMessage(t, err, failedKey));
+        logger.error('venue-smart', where, { error: err });
+      }
+      setBusy(false);
+      return answer;
+    },
+    [t, failedKey, where, logger],
+  );
+  return { busy, error, run };
+}

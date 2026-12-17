@@ -72,6 +72,8 @@ const DEMOS: Record<string, DemoLoader> = {
   'user-core': () => import('./demos/user-core'),
   'utils': () => import('./demos/utils'),
   'venue-food': () => import('./demos/venue-food'),
+  'venue-smart': () => import('./demos/venue-smart'),
+  'venue-vision': () => import('./demos/venue-vision'),
   'verification': () => import('./demos/verification'),
   'virtual-scroll': () => import('./demos/virtual-scroll'),
 };
@@ -145,6 +147,8 @@ const SOURCES: Record<string, SourceLoader> = {
   'user-core': () => import('./demos/user-core.tsx?raw'),
   'utils': () => import('./demos/utils.tsx?raw'),
   'venue-food': () => import('./demos/venue-food.tsx?raw'),
+  'venue-smart': () => import('./demos/venue-smart.tsx?raw'),
+  'venue-vision': () => import('./demos/venue-vision.tsx?raw'),
   'verification': () => import('./demos/verification.tsx?raw'),
   'virtual-scroll': () => import('./demos/virtual-scroll.tsx?raw'),
 };

@@ -1,0 +1,18 @@
+---
+name: '@duncit/venue-smart'
+summary: 'Venue Smart on the web as a venue owner works it — tables and table QR, paired devices, cameras, insights, the counter POS, the kitchen board and POS settings — as one MUI set the Partners console and mWeb both mount.'
+category: 'domain'
+zeroDeps: false
+frameworkFree: false
+coverageGate: false
+consumers:
+  - 'app/mweb'
+  - 'portals/partners-app'
+exports: []
+---
+
+# @duncit/venue-smart
+
+Venue Smart's web screens. Each area is its own subpath export so a page loads only what it shows:
+`/tables`, `/devices`, `/cameras`, `/insights`, `/pos`, `/kitchen`, `/pos-settings`, and `/common` for the frame they share.
+The native twins (Tamagui) live in the Venue Studio app; both read the same server operations, flags (`VENUE_SMART_FLAGS`), rules (`@duncit/forms/schemas`, `@duncit/regex`) and copy keys.

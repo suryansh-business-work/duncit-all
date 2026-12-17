@@ -1,0 +1,87 @@
+import { MaterialIcons } from '@expo/vector-icons';
+import { Text, XStack, YStack } from 'tamagui';
+import { PRESS_STYLE } from '@duncit/buttons-native';
+import { venueCameraPurposeLabelKey } from '@duncit/utils';
+
+import { EmptyState } from '@/components/EmptyState';
+import { SurfaceCard } from '@/components/SurfaceCard';
+import { useThemeColors } from '@/hooks/useThemeColors';
+import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+
+import { CameraStatus } from '@/venueSmart/cameras/CameraStatus';
+import { LoadStates } from '@/venueSmart/devices/LoadStates';
+import { useRuntimeCameras } from '../useRuntimeCameras';
+
+type RuntimeCameraItem = NonNullable<ReturnType<typeof useRuntimeCameras>['data']>[number];
+
+function PickRow({ camera, onPick }: Readonly<{ camera: RuntimeCameraItem; onPick: () => void }>) {
+  const { t } = useStudioCopy();
+  const { accent, muted } = useThemeColors();
+  const what = t(venueCameraPurposeLabelKey(camera.purpose));
+  return (
+    <XStack
+      testID={`venue-smart-runtime-pick-${camera.id}`}
+      role="button"
+      aria-label={`${camera.name}, ${what}`}
+      tabIndex={0}
+      onPress={onPick}
+      pressStyle={PRESS_STYLE.row}
+      alignItems="center"
+      gap={14}
+      minHeight={64}
+      paddingVertical={10}
+    >
+      <MaterialIcons name="videocam" size={24} color={accent} />
+      <YStack flex={1} gap={4}>
+        <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
+          {camera.name}
+        </Text>
+        <Text fontSize={13} color="$muted" numberOfLines={1}>
+          {camera.area ? `${what} · ${camera.area}` : what}
+        </Text>
+        <CameraStatus
+          status={camera.status}
+          testID={`venue-smart-runtime-pick-${camera.id}-status`}
+        />
+      </YStack>
+      <MaterialIcons name="chevron-right" size={20} color={muted} />
+    </XStack>
+  );
+}
+
+/** Which of the venue's phone cameras this phone is: the owner chose this phone for each of them. */
+export function CameraPicker({
+  venueId,
+  token,
+  onPick,
+}: Readonly<{ venueId: string; token: string; onPick: (id: string) => void }>) {
+  const { t } = useStudioCopy();
+  const cameras = useRuntimeCameras(venueId, token);
+  const list = cameras.data ?? [];
+  return (
+    <LoadStates state={cameras} testID="venue-smart-runtime-pick">
+      {list.length === 0 ? (
+        <EmptyState
+          testID="venue-smart-runtime-pick-empty"
+          icon="videocam-off"
+          title={t('venueSmartCameras.runtime.pick.emptyTitle')}
+          hint={t('venueSmartCameras.runtime.pick.emptyHint')}
+          actionLabel={t('venueSmartCameras.common.retry')}
+          onAction={cameras.retry}
+          actionTestID="venue-smart-runtime-pick-reload"
+        />
+      ) : (
+        <YStack gap={8}>
+          <Text role="heading" fontSize={18} fontWeight="700" color="$color">
+            {t('venueSmartCameras.runtime.pick.title')}
+          </Text>
+          <SurfaceCard>
+            {list.map((camera) => (
+              <PickRow key={camera.id} camera={camera} onPick={() => onPick(camera.id)} />
+            ))}
+          </SurfaceCard>
+        </YStack>
+      )}
+    </LoadStates>
+  );
+}

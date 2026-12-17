@@ -37,7 +37,10 @@
       // …and @duncit/datetime since the signup schema moved in there: the
       // birth-year age rule is a calendar question, so the one contract both
       // apps validate against reaches for it.
-      "@duncit/datetime": ["./node_modules/@duncit/datetime"]
+      "@duncit/datetime": ["./node_modules/@duncit/datetime"],
+      // Venue Smart's POS money math: framework-free source in @duncit/venue-food,
+      // an MUI package this app does not install (jest and metro agree).
+      "@duncit/venue-food/pos": ["../../packages/venue-food/src/pos/index.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"],

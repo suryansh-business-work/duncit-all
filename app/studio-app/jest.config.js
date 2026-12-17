@@ -19,6 +19,14 @@ module.exports = {
     '^@/components/AppHeader$': '<rootDir>/src/overrides/AppHeader.tsx',
     '^@/hooks/useTranslation$': '<rootDir>/src/overrides/useTranslation.ts',
     '^@/components/AuthBackground$': '<rootDir>/src/login/index.ts',
+    '^@/services/graphql\\.client$': '<rootDir>/src/overrides/graphql.client.ts',
+    '^@/hooks/useMyVenues$': '<rootDir>/src/overrides/useMyVenues.ts',
+    '^@/venueSmart/pos/useBackToPosHome$': '<rootDir>/src/overrides/useBackToPosHome.ts',
+    '^@/venueSmart/cameras/useLanCameraDiscovery$':
+      '<rootDir>/src/venueSmart/runtime/lan/useLanCameraDiscovery.ts',
+    '^@/venueSmart/cameras/cameraSignIn$': '<rootDir>/src/overrides/cameraSignIn.tsx',
+    '^@/venueSmart/cameras/ThisPhoneCameraEntry$':
+      '<rootDir>/src/overrides/ThisPhoneCameraEntry.tsx',
     '^@/(.*)$': `${MEMBER}/src/$1`,
     '^@studio/(.*)$': '<rootDir>/src/$1',
     '^@babel/runtime/(.*)$': '<rootDir>/node_modules/@babel/runtime/$1',
@@ -28,6 +36,8 @@ module.exports = {
     '^@duncit/utils$': '<rootDir>/../../packages/utils/src/index.ts',
     '^@duncit/datetime$': '<rootDir>/../../packages/datetime/src/index.ts',
     '^@duncit/forms/schemas$': '<rootDir>/../../packages/forms/src/schemas/index.ts',
+    '^@duncit/venue-food/pos$': '<rootDir>/../../packages/venue-food/src/pos/index.ts',
+    '^@duncit/venue-vision$': '<rootDir>/../../packages/venue-vision/src/index.ts',
   },
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
@@ -35,6 +45,8 @@ module.exports = {
     'app.config.js',
     'variants.js',
     'plugins/*.js',
+    // Local native modules' JS face (their Kotlin is compiled by Gradle, not jest).
+    'modules/*/index.ts',
     '!src/**/*.d.ts',
     // Codegen output — not hand-written, validated by the compiler.
     '!src/generated/**',

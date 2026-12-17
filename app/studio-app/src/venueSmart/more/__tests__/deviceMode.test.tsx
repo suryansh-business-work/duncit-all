@@ -1,0 +1,56 @@
+import type { ReactNode } from 'react';
+import { screen } from '@testing-library/react-native';
+import { VENUE_SMART_FLAGS } from '@duncit/utils';
+
+import { renderWithProviders } from '@/utils/test-utils';
+import { SESSION } from '@studio/venueSmart/device/__fixtures__/device';
+import { useDeviceSessionStore } from '@studio/venueSmart/device/deviceSession.store';
+
+import { MoreTabScreen } from '../MoreTabScreen';
+import { moreRowsFor } from '../moreRows';
+
+const mockNavigate = jest.fn();
+let mockFlags: { key: string; enabled: boolean }[] | undefined;
+jest.mock('@/hooks/useFeatureFlag', () => ({ usePublicFeatureFlags: () => mockFlags }));
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: mockNavigate }),
+}));
+jest.mock('@studio/components/StudioTabScreen', () => {
+  const { View } = jest.requireActual('react-native');
+  return {
+    StudioTabScreen: ({ children }: { children: ReactNode }) => <View>{children}</View>,
+  };
+});
+
+const INITIAL = useDeviceSessionStore.getState();
+beforeEach(() => {
+  useDeviceSessionStore.setState(INITIAL, true);
+  mockFlags = [
+    { key: VENUE_SMART_FLAGS.DEVICES, enabled: true },
+    { key: VENUE_SMART_FLAGS.REPORTS, enabled: true },
+  ];
+});
+
+describe('More on a paired manager device', () => {
+  it('keeps the Venue Smart settings and drops Studio and Account, which need an account', () => {
+    const keys = (device: boolean) => moreRowsFor(() => true, device).map((row) => row.key);
+    expect(keys(true)).toEqual(['cameras', 'devices', 'insights', 'pos-settings']);
+    expect(keys(false)).toEqual([...keys(true), 'studio', 'account']);
+  });
+
+  it('lists no Studio or Account row on the device', () => {
+    useDeviceSessionStore.setState({ session: { ...SESSION, role: 'MANAGER' } });
+    renderWithProviders(<MoreTabScreen />);
+    expect(screen.getByTestId('venue-smart-more-devices')).toBeTruthy();
+    expect(screen.getByTestId('venue-smart-more-insights')).toBeTruthy();
+    expect(screen.queryByTestId('venue-smart-more-studio')).toBeNull();
+    expect(screen.queryByTestId('venue-smart-more-account')).toBeNull();
+  });
+
+  it('still lists them for the owner', () => {
+    renderWithProviders(<MoreTabScreen />);
+    expect(screen.getByTestId('venue-smart-more-studio')).toBeTruthy();
+    expect(screen.getByTestId('venue-smart-more-account')).toBeTruthy();
+  });
+});

@@ -38,6 +38,9 @@ module.exports = {
     // @duncit/verification's root reads the withdrawal methods from @duncit/forms/schemas,
     // and jest walking up from packages/verification/ finds nothing in CI.
     '^@duncit/forms/schemas$': '<rootDir>/../../packages/forms/src/schemas/index.ts',
+    // Venue Smart's POS money math: framework-free source in @duncit/venue-food (an MUI
+    // package this app does not install), read directly, as Venue Studio does.
+    '^@duncit/venue-food/pos$': '<rootDir>/../../packages/venue-food/src/pos/index.ts',
   },
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',

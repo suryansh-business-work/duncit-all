@@ -70,6 +70,35 @@ describe('linkingFor', () => {
     expect(state?.routes.at(-1)?.name).toBe(first?.route);
   });
 
+  it('links Venue Smart tabs in Venue Studio only', () => {
+    const venue = linkingFor(STUDIO_VARIANTS.venue).config;
+    const paths: readonly [string, string][] = [
+      ['orders', 'OrdersTab'],
+      ['pos', 'PosTab'],
+      ['tables', 'TablesTab'],
+      ['more', 'MoreTab'],
+    ];
+    for (const [path, tab] of paths) {
+      expect(getStateFromPath(path, venue)?.routes[0]?.state?.routes[0]?.name).toBe(tab);
+    }
+    const host = linkingFor(STUDIO_VARIANTS.host).config;
+    expect(getStateFromPath('pos', host)?.routes[0]?.state).toBeUndefined();
+  });
+
+  it('opens pairing from a pairing QR in Venue Studio, the code as its param', () => {
+    const venue = linkingFor(STUDIO_VARIANTS.venue).config;
+    const route = getStateFromPath('pair?code=123456', venue)?.routes.at(-1);
+    expect(route).toMatchObject({ name: 'PairDevice', params: { code: '123456' } });
+    const host = linkingFor(STUDIO_VARIANTS.host).config;
+    expect(getStateFromPath('pair?code=123456', host)?.routes.at(-1)?.name).not.toBe('PairDevice');
+  });
+
+  it('never links the device tabs: a link cannot make a phone a device', () => {
+    const venue = linkingFor(STUDIO_VARIANTS.venue).config;
+    expect(getStateFromPath('device', venue)?.routes[0]?.state).toBeUndefined();
+    expect(getStateFromPath('camera', venue)?.routes[0]?.state).toBeUndefined();
+  });
+
   it('gives Gig Jobs no /studio link, and opens its pages from theirs', () => {
     const config = linkingFor(STUDIO_VARIANTS.gig).config;
     expect(getStateFromPath('studio', config)?.routes[0]?.name).not.toBe('Home');

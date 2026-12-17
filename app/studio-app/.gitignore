@@ -11,9 +11,11 @@ coverage/
 # Codegen output (npm run codegen) — regenerated in CI.
 src/generated/
 
-# Native build artefacts
-android/
-ios/
+# Native build artefacts (expo prebuild). Anchored to this folder: the local
+# native module's source lives in modules/venue-rtsp-frames/android/ and must
+# stay tracked.
+/android/
+/ios/
 *.apk
 *.aab
 *.ipa

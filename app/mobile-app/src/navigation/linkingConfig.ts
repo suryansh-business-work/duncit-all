@@ -1,6 +1,7 @@
 import type { LinkingOptions } from '@react-navigation/native';
 
 import type { LoginMethod, RootStackParamList } from '@/navigation/types';
+import { VENUE_SMART_PATHS } from '@/venueSmart/paths';
 
 const LOGIN_STEP_BY_SEGMENT: Record<string, LoginMethod | undefined> = {
   'with-otp': 'OTP',
@@ -139,6 +140,8 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     VenueFoodCoupons: 'venues/food-coupons',
     VenueRentedItems: 'venues/rented-items',
     VenueRentalBookingDetail: 'venues/rented-items/:id',
+    // Venue Smart: POS, kitchen, tables, devices, cameras and reports (venueSmart/paths).
+    ...VENUE_SMART_PATHS,
     // The brand desk, on mWeb's paths.
     BrandOrders: 'products/orders',
     BrandOrderDetail: 'products/orders/:id',

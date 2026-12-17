@@ -19,7 +19,7 @@ export function openTab(tab: keyof StudioTabParamList) {
   function OpenTab() {
     const navigation = useNavigation<NativeStackNavigationProp<StudioStackParamList>>();
     useEffect(() => {
-      const shown = tabsFor(currentStudio()).some((candidate) => candidate.name === tab);
+      const shown = tabsFor(currentStudio()).tabs.some((candidate) => candidate.name === tab);
       navigation.replace('Home', { screen: shown ? tab : 'HomeTab' });
     }, [navigation]);
     return null;

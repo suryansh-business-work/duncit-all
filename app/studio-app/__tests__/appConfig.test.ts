@@ -111,6 +111,24 @@ describe('app.config.js', () => {
     );
   });
 
+  it('asks for the local network in Venue Studio only (its camera search and stream check)', () => {
+    const venue = build('venue');
+    expect(venue.ios.infoPlist.NSLocalNetworkUsageDescription).toBe(
+      "Allow Venue Studio to use your local network to find the cameras on your venue's Wi-Fi and check their video.",
+    );
+    expect(venue.android.permissions).toContain('android.permission.CHANGE_WIFI_MULTICAST_STATE');
+    for (const id of STUDIO_APP_IDS.filter((app) => app !== 'venue')) {
+      const config = build(id);
+      expect(config.ios.infoPlist).not.toHaveProperty('NSLocalNetworkUsageDescription');
+      expect(config.android.permissions).not.toContain(
+        'android.permission.CHANGE_WIFI_MULTICAST_STATE',
+      );
+      expect(config.android.permissions).toEqual(
+        base.android.permissions.filter((p) => !p.endsWith('CHANGE_WIFI_MULTICAST_STATE')),
+      );
+    }
+  });
+
   it('keeps the other options of each plugin and leaves plain plugins alone', () => {
     const config = build('club');
     const plugins = config.plugins as Plugin[];

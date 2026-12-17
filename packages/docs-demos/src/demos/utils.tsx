@@ -42,6 +42,7 @@ import { crmLeadsDashboardDemos } from './utils/crm-leads-dashboard';
 import { crmMyActivityDemos } from './utils/crm-my-activity';
 import { externalSurveyRecordsDemos } from './utils/external-survey-records';
 import { podViewersDemos } from './utils/pod-viewers';
+import { venueSmartDemos } from './utils/venue-smart';
 import { defineDemos } from '../types';
 
 export default defineDemos('utils', [
@@ -84,4 +85,5 @@ export default defineDemos('utils', [
   ...crmMyActivityDemos,
   ...externalSurveyRecordsDemos,
   ...podViewersDemos,
+  ...venueSmartDemos,
 ]);

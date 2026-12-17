@@ -2,7 +2,15 @@ import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Alert, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { framePolygonBounds, frameRectPolygon, isUsableFrameZone, type VenueFramePoint } from '@duncit/utils';
+import {
+  editableTableZones,
+  framePolygonBounds,
+  frameRectPolygon,
+  isUsableFrameZone,
+  type EditableTableZone,
+  type VenueFramePoint,
+  type VenueZoneTable,
+} from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import { useSmartAction } from '../common/useSmartAction';
 import { WEB_SET_TABLE_ZONES, type CameraDetail } from './cameras.documents';
@@ -10,21 +18,11 @@ import FrameBoard from './FrameBoard';
 import { FramePointsForm } from './forms/frame-points';
 import ZoneShapes, { type DrawnZone } from './ZoneShapes';
 
-export interface ZoneTable {
-  id: string;
-  label: string;
-}
+export type ZoneTable = VenueZoneTable;
 
-type Zone = DrawnZone & { occupied_after_sec?: number; vacant_after_sec?: number };
+type Zone = EditableTableZone;
 
-const savedZones = (camera: CameraDetail): Zone[] =>
-  camera.table_zones.map((zone) => ({
-    table_id: zone.table_id,
-    label: zone.table_label,
-    polygon: zone.polygon.map(({ x, y }) => ({ x, y })),
-    occupied_after_sec: zone.occupied_after_sec,
-    vacant_after_sec: zone.vacant_after_sec,
-  }));
+const savedZones = (camera: CameraDetail): Zone[] => editableTableZones(camera.table_zones);
 
 /**
  * Pick a table, drag a box around it on the picture (or type its edges),

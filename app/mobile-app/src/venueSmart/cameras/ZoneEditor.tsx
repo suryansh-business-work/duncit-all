@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
-import { frameRectPolygon, isUsableFrameZone, type VenueFramePoint as Point } from '@duncit/utils';
+import {
+  editableTableZones,
+  frameRectPolygon,
+  isUsableFrameZone,
+  type EditableTableZone,
+  type VenueFramePoint as Point,
+  type VenueZoneTable,
+} from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { StatementChoice } from '@/components/wallet/StatementDialog/StatementChoice';
@@ -14,21 +21,11 @@ import { SetVenueSmartTableZonesDocument } from './queries';
 import type { CameraDetail } from './useCameras';
 import { ZoneDrawing, type DrawnZone } from './ZoneDrawing';
 
-export interface ZoneTable {
-  id: string;
-  label: string;
-}
+export type ZoneTable = VenueZoneTable;
 
-type Zone = DrawnZone & { occupied_after_sec?: number; vacant_after_sec?: number };
+type Zone = EditableTableZone;
 
-const savedZones = (camera: CameraDetail): Zone[] =>
-  camera.table_zones.map((zone) => ({
-    table_id: zone.table_id,
-    label: zone.table_label,
-    polygon: zone.polygon.map(({ x, y }) => ({ x, y })),
-    occupied_after_sec: zone.occupied_after_sec,
-    vacant_after_sec: zone.vacant_after_sec,
-  }));
+const savedZones = (camera: CameraDetail): Zone[] => editableTableZones(camera.table_zones);
 
 /**
  * Pick a table, drag a box around it on the picture, repeat, save. A table

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   clampToFrame,
+  editableTableZones,
   frameLineLength,
   framePolygonBounds,
   frameRectPolygon,
@@ -148,5 +149,35 @@ describe('drawing geometry', () => {
     expect(isUsableFrameZone({ x: 0, y: 0 }, { x: 0.03, y: 0.03 })).toBe(true);
     expect(isUsableFrameZone({ x: 0, y: 0 }, { x: 0.02, y: 0.5 })).toBe(false);
     expect(isUsableFrameZone({ x: 0, y: 0 }, { x: 0.5, y: 0.02 })).toBe(false);
+  });
+
+  it('starts the zone editor from the saved zones, keeping waiting times and dropping extra fields', () => {
+    const saved = [
+      {
+        table_id: 't1',
+        table_label: 'Window 2',
+        polygon: [
+          { x: 0.1, y: 0.2, __typename: 'VenueFramePoint' },
+          { x: 0.4, y: 0.6, __typename: 'VenueFramePoint' },
+        ],
+        occupied_after_sec: 90,
+        vacant_after_sec: 300,
+      },
+    ];
+    const zones = editableTableZones(saved);
+    expect(zones).toEqual([
+      {
+        table_id: 't1',
+        label: 'Window 2',
+        polygon: [
+          { x: 0.1, y: 0.2 },
+          { x: 0.4, y: 0.6 },
+        ],
+        occupied_after_sec: 90,
+        vacant_after_sec: 300,
+      },
+    ]);
+    expect(zones[0]?.polygon[0]).not.toBe(saved[0]?.polygon[0]);
+    expect(editableTableZones([])).toEqual([]);
   });
 });

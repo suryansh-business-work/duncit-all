@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   isVenueDeviceSessionEnded,
-  VENUE_DEVICE_GROUP,
   VENUE_DEVICE_POWER_KEYS,
   VENUE_DEVICE_POWERS,
   VENUE_DEVICE_ROLES,
@@ -35,10 +34,6 @@ describe('what each paired device may do', () => {
 
   it('gives a manager every power except reporting as a camera', () => {
     expect(VENUE_DEVICE_POWERS.MANAGER).toEqual(VENUE_DEVICE_POWER_KEYS.filter((power) => power !== 'CAMERA_REPORT'));
-  });
-
-  it('files the staff screens apart from the local AI devices', () => {
-    expect(VENUE_DEVICE_ROLES.filter((role) => VENUE_DEVICE_GROUP[role] === 'LOCAL_AI')).toEqual(['CAMERA', 'PROCESSOR']);
   });
 });
 

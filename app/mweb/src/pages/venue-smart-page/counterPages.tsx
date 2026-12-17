@@ -4,7 +4,7 @@ import { useVenueSmartCopy, VenueSmartPos } from '@duncit/venue-smart/pos';
 import { VenueSmartPosSettings } from '@duncit/venue-smart/pos-settings';
 import SmartFrame from './SmartFrame';
 import { POS_SETTINGS_PATH } from './smartOptions';
-import { useUrlTab } from './useUrlTab';
+import { useTabParamValue } from '@duncit/tabs';
 import { useVenueSmartHost } from './useVenueSmartHost';
 
 /**
@@ -15,7 +15,7 @@ export function VenueSmartPosPage() {
   const { t } = useVenueSmartCopy();
   const host = useVenueSmartHost();
   const navigate = useNavigate();
-  const billsTab = useUrlTab();
+  const billsTab = useTabParamValue();
   return (
     <SmartFrame option="smart-pos" info={t('venueSmartWebPos.nav.posHint')} noFoodMessage={t('venueSmartWebPos.common.noFood')}>
       {(venueId) => <VenueSmartPos venueId={venueId} {...host} onOpenSettings={() => navigate(POS_SETTINGS_PATH)} billsTab={billsTab} />}
@@ -27,7 +27,7 @@ export function VenueSmartPosPage() {
 export function VenueSmartKitchenPage() {
   const { t } = useVenueSmartCopy();
   const host = useVenueSmartHost();
-  const boardTab = useUrlTab();
+  const boardTab = useTabParamValue();
   return (
     <SmartFrame option="smart-kitchen" info={t('venueSmartWebPos.nav.kitchenHint')} noFoodMessage={t('venueSmartWebPos.common.noFood')}>
       {(venueId) => <VenueSmartKitchen venueId={venueId} {...host} boardTab={boardTab} />}
@@ -39,7 +39,7 @@ export function VenueSmartKitchenPage() {
 export function VenueSmartPosSettingsPage() {
   const { t } = useVenueSmartCopy();
   const host = useVenueSmartHost();
-  const settingsTab = useUrlTab();
+  const settingsTab = useTabParamValue();
   return (
     <SmartFrame option="smart-pos-settings" info={t('venueSmartWebPos.nav.settingsHint')} noFoodMessage={t('venueSmartWebPos.common.noFood')}>
       {(venueId) => <VenueSmartPosSettings venueId={venueId} {...host} settingsTab={settingsTab} />}

@@ -758,7 +758,6 @@ export {
 export {
   isVenueDeviceSessionEnded,
   VENUE_DEVICE_FORBIDDEN,
-  VENUE_DEVICE_GROUP,
   VENUE_DEVICE_HEARTBEAT_MS,
   VENUE_DEVICE_ONLINE_WINDOW_MINUTES,
   VENUE_DEVICE_POWER_KEYS,
@@ -772,7 +771,6 @@ export {
   venueDeviceCan,
   venuePairingCode,
   venuePairingCodeFromQr,
-  type VenueDeviceGroup,
   type VenueDevicePower,
   type VenueDeviceRole,
 } from './venue-devices';
@@ -3779,6 +3777,7 @@ export {
 } from './venue-smart-devices';
 export {
   clampToFrame,
+  editableTableZones,
   frameLineLength,
   framePolygonBounds,
   frameRectPolygon,
@@ -3801,7 +3800,9 @@ export {
   venueCameraNetworkInput,
   venueCameraPurposeLabelKey,
   venueCameraPurposes,
+  type EditableTableZone,
   type RenamableVenueCamera,
+  type SavedTableZoneLike,
   type VenueAddCameraKind,
   type VenueCameraNetworkLike,
   type VenueCameraSwitch,
@@ -3810,5 +3811,6 @@ export {
   type VenueSmartCameraStatus,
   type VenueSmartChoiceCopy,
   type VenueSmartLineSide,
+  type VenueZoneTable,
 } from './venue-smart-cameras';
 export { isVenueInsightRangeTooLong, VENUE_INSIGHT_RANGE_MAX_MS, venueFootfallHourlyBars } from './venue-smart-insights';

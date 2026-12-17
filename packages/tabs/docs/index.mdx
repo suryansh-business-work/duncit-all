@@ -21,6 +21,8 @@ consumers:
 exports:
   - 'DuncitTabs'
   - 'useTabParam'
+  - 'useTabParamValue'
+  - 'TabParamValue'
   - 'TAB_PARAM'
   - 'DuncitTabItem'
   - 'DuncitTabsState'
@@ -87,6 +89,15 @@ lives in the form hook), pass the same three props by hand:
 
 ```tsx
 <DuncitTabs items={SESSION_FILTERS} value={statusFilter} onChange={onStatusChange} variant="fullWidth" />
+```
+
+A shared tool that draws its **own** strip (a Venue Smart POS knows its tabs and its fallback)
+only needs the URL to carry the selection: `useTabParamValue()` returns `{ value, onChange }`, the raw
+`?selectedtab=` (null when absent) with the same replace-not-push write, and the tool resolves it.
+
+```tsx
+const billsTab = useTabParamValue();
+<VenueSmartPos {...props} billsTab={billsTab} />
 ```
 
 There is no third mode. Every layout prop MUI's `<Tabs>` takes — `variant`, `scrollButtons`,

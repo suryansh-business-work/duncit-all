@@ -918,6 +918,10 @@ exports:
   - 'venuePairingSecondsLeft'
   - 'VenueDeviceRoleCopy'
   - 'clampToFrame'
+  - 'editableTableZones'
+  - 'EditableTableZone'
+  - 'SavedTableZoneLike'
+  - 'VenueZoneTable'
   - 'frameLineLength'
   - 'framePolygonBounds'
   - 'frameRectPolygon'
@@ -5424,7 +5428,7 @@ the server alone decides — the apps read the table to decide which buttons to 
 
 - **Powers**: `VENUE_DEVICE_POWERS[role]`, `venueDeviceCan(role, power)`. A camera phone or AI
   processor only has `CAMERA_REPORT` — never a bill or a payment.
-- **Groups**: `VENUE_DEVICE_GROUP[role]` — `MANAGEMENT` or `LOCAL_AI`, as the device list files them.
+- **Groups**: the server files each device as `MANAGEMENT` or `LOCAL_AI` and sends it as the device's `group`.
 - **Pairing**: `venuePairingCode(typed)` (six digits, spaces and dashes ignored),
   `venuePairingCodeFromQr(payload)` (`duncitvenue://pair?code=XXXXXX`), `VENUE_PAIRING_CODE_TTL_SECONDS`.
 - **Errors**: `isVenueDeviceSessionEnded(error)` — the device was revoked or its session ended: pair again.
@@ -5461,7 +5465,8 @@ gets its own enum type back.
   `clampToFrame`, `tidyFramePoint` (4 decimals), `frameLineLength` against `VENUE_LINE_MIN_LENGTH`
   (0.05, the server's limit), `lineSideMarker` + `otherVenueLineSide` for the counting line's inside,
   `frameRectPolygon` / `framePolygonBounds` / `isUsableFrameZone` (each side ≥ `VENUE_ZONE_MIN_SIZE`,
-  0.03) for table zones.
+  0.03) for table zones; `editableTableZones(camera.table_zones)` is where both zone editors start
+  (a redrawn table keeps its waiting times; `VenueZoneTable` is a table a box is drawn for).
 - **Reports** — `isVenueInsightRangeTooLong(range)` (over `VENUE_INSIGHT_RANGE_MAX_MS`, 92 days, the
   server refuses) and `venueFootfallHourlyBars(hourly)` (adds the same hour across days, fills quiet
   hours between the first and last busy one).

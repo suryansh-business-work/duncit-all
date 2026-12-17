@@ -2,7 +2,7 @@ import { VenueSmartKitchen } from '@duncit/venue-smart/kitchen';
 import { useVenueSmartCopy } from '@duncit/venue-smart/pos';
 import VenueFoodToolPage from '../../components/venue/VenueFoodToolPage';
 import { useVenueSmartHost } from '../venue-smart-common/useVenueSmartHost';
-import { useUrlTab } from '../venue-smart-pos-page/useUrlTab';
+import { useTabParamValue } from '@duncit/tabs';
 
 /**
  * /venues/smart/kitchen: the picked food venue's live kitchen board
@@ -12,7 +12,7 @@ import { useUrlTab } from '../venue-smart-pos-page/useUrlTab';
 export default function VenueSmartKitchenPage() {
   const { t } = useVenueSmartCopy();
   const host = useVenueSmartHost();
-  const boardTab = useUrlTab();
+  const boardTab = useTabParamValue();
   return (
     <VenueFoodToolPage title={t('venueSmartWebPos.nav.kitchen')} hint={t('venueSmartWebPos.nav.kitchenHint')} noFoodMessage={t('venueSmartWebPos.common.noFood')} testId="venue-smart-kitchen">
       {(venueId) => <VenueSmartKitchen venueId={venueId} {...host} boardTab={boardTab} />}

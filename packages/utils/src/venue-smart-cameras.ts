@@ -235,3 +235,41 @@ export function framePolygonBounds(polygon: readonly VenueFramePoint[]): { x: nu
 /** True when a dragged rectangle is big enough to be a table. */
 export const isUsableFrameZone = (a: VenueFramePoint, b: VenueFramePoint): boolean =>
   Math.abs(b.x - a.x) >= VENUE_ZONE_MIN_SIZE && Math.abs(b.y - a.y) >= VENUE_ZONE_MIN_SIZE;
+
+/** A table a zone can be drawn for. */
+export interface VenueZoneTable {
+  id: string;
+  label: string;
+}
+
+/** A table's zone in the zone editor: its box, and its waiting times when it already had some. */
+export interface EditableTableZone {
+  table_id: string;
+  label: string;
+  polygon: VenueFramePoint[];
+  occupied_after_sec?: number;
+  vacant_after_sec?: number;
+}
+
+/** A saved zone as the server sends it. */
+export interface SavedTableZoneLike {
+  table_id: string;
+  table_label: string;
+  polygon: readonly VenueFramePoint[];
+  occupied_after_sec: number;
+  vacant_after_sec: number;
+}
+
+/**
+ * A camera's saved table zones as the zone editors (web and native) start
+ * from: a table keeps its waiting times when its box is redrawn, and each
+ * point is copied plain (no `__typename`) so it can be sent straight back.
+ */
+export const editableTableZones = (zones: readonly SavedTableZoneLike[]): EditableTableZone[] =>
+  zones.map((zone) => ({
+    table_id: zone.table_id,
+    label: zone.table_label,
+    polygon: zone.polygon.map(({ x, y }) => ({ x, y })),
+    occupied_after_sec: zone.occupied_after_sec,
+    vacant_after_sec: zone.vacant_after_sec,
+  }));

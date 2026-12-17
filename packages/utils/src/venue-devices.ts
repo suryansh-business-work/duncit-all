@@ -57,17 +57,6 @@ export const VENUE_DEVICE_POWERS: Readonly<Record<VenueDeviceRole, readonly Venu
   PROCESSOR: ['CAMERA_REPORT'],
 };
 
-export type VenueDeviceGroup = 'MANAGEMENT' | 'LOCAL_AI';
-
-/** The device list's two groups: management and orders, and the local AI devices. */
-export const VENUE_DEVICE_GROUP: Readonly<Record<VenueDeviceRole, VenueDeviceGroup>> = {
-  MANAGER: 'MANAGEMENT',
-  REGISTER: 'MANAGEMENT',
-  KITCHEN: 'MANAGEMENT',
-  CAMERA: 'LOCAL_AI',
-  PROCESSOR: 'LOCAL_AI',
-};
-
 /** A device seen within this many minutes is online. Apps heartbeat every minute. */
 export const VENUE_DEVICE_ONLINE_WINDOW_MINUTES = 3;
 export const VENUE_DEVICE_HEARTBEAT_MS = 60_000;

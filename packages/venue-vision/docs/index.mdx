@@ -1,0 +1,242 @@
+---
+name: '@duncit/venue-vision'
+summary: 'On-device camera analytics for Venue Studio: EfficientDet-Lite0 person decoding, ByteTrack tracking, IN/OUT counting at a door line, table occupancy and idempotent count batches — pure functions that also run in a VisionCamera worklet.'
+category: 'domain'
+zeroDeps: true
+frameworkFree: true
+coverageGate: true
+consumers:
+  - 'app/studio-app'
+  - 'packages/docs-demos'
+exports:
+  - 'processFrame'
+  - 'createPipelineState'
+  - 'DEFAULT_PIPELINE_CONFIG'
+  - 'pausePipeline'
+  - 'resumePipeline'
+  - 'decodeDetections'
+  - 'stepTracker'
+  - 'trackerConfigForFps'
+  - 'trackerConfigForSensitivity'
+  - 'stepLine'
+  - 'lineWithInsidePoint'
+  - 'flipLine'
+  - 'stepZones'
+  - 'sealBatch'
+  - 'ackBatch'
+  - 'shouldSealBatch'
+  - 'streamHealth'
+  - 'shouldProcessFrame'
+  - 'suggestFps'
+  - 'MIN_ENTRY_FPS'
+---
+
+## Why this exists
+
+Venue Studio counts guests on the venue's own phone: no cloud AI server, no
+video leaving the device. The phone runs **EfficientDet-Lite0 INT8** through
+**Google LiteRT** (TFLite); everything AFTER the model output lives here, once:
+
+| Stage | Module | What it does |
+| --- | --- | --- |
+| Person detection | `detections.ts` | The four TFLite output tensors → person boxes (class filter, score floor, clamp, min size, NMS). |
+| Visitor tracking | `bytetrack.ts` (+ `kalman.ts`, `assignment.ts`) | ByteTrack: a stable id per person across frames, kept through occlusion. |
+| Line crossing | `lineCrossing.ts` | IN/OUT at a door line, with hysteresis and a per-person cooldown. |
+| Zone detection | `zones.ts` | Table occupancy: occupied once ONE person (one track) stays X s, vacant Y s after that guest left. Passers-by never occupy a table. |
+| Sync | `counts.ts` | Totals, inside-now, stream gaps, pause/resume, batches with an idempotency id. |
+| One call per frame | `pipeline.ts`, `fps.ts` | `processFrame`, the 5/10/15 fps throttle, the thermal back-off (never under 10 fps at a door). |
+
+Zero runtime dependencies, no React, no classes: every value is a plain
+object or array, every function is pure (state in, state out), and every
+function carries a `'worklet'` directive.
+
+## The model (use exactly this export)
+
+| | |
+| --- | --- |
+| Model | **EfficientDet-Lite0 detection, TF Hub / Kaggle `tensorflow/efficientdet/tfLite/lite0-detection-metadata/1`** (`tfhub.dev/tensorflow/lite-model/efficientdet/lite0/detection/metadata/1`, 4.56 MB, label map embedded) |
+| Input | `uint8 [1, 320, 320, 3]`, RGB, the camera frame resized to 320×320 |
+| Outputs | boxes `[1, 25, 4]` (ymin, xmin, ymax, xmax, normalized), classes `[1, 25]`, scores `[1, 25]`, count `[1]` — from its `TFLite_Detection_PostProcess` op, exactly `RawDetectorOutputs` |
+| Person | class **0** (`detection.personClassId` default) |
+| Runtime | TFLite on the phone (native interpreter, e.g. `react-native-fast-tflite`), or the TFLite interpreter compiled to WASM (`@tensorflow/tfjs-tflite`) for a desktop check |
+
+- **Do not use MediaPipe's `efficientdet_lite0/int8` file.** It has no
+  post-process op: it outputs raw anchors (`[1, 19206, 90]` class scores and
+  `[1, 19206, 4]` box encodings) that `decodeDetections` cannot read.
+- **LiteRT.js (`@litertjs/core` 2.6) cannot run the post-process model**: its
+  outputs have dynamic shapes and LiteRT.js allocates 4 bytes for a 400-byte
+  tensor ("Insufficient buffer size"). It also needs a browser (`document`).
+  The app runs the model natively through TFLite on the phone, where it works.
+
+## The one call per frame
+
+```ts
+import { createPipelineState, DEFAULT_PIPELINE_CONFIG, lineWithInsidePoint, processFrame, trackerConfigForFps, trackerConfigForSensitivity } from '@duncit/venue-vision';
+
+const config = {
+  ...DEFAULT_PIPELINE_CONFIG,
+  // 2 s lost buffer at the processing rate; 'high' sensitivity for a far door or seated guests.
+  tracker: trackerConfigForFps(10, 2, trackerConfigForSensitivity(camera.sensitivity)),
+  // The staff member draws the door line, then taps a point inside the venue.
+  line: lineWithInsidePoint({ x: 0.1, y: 0.55 }, { x: 0.9, y: 0.55 }, { x: 0.5, y: 0.9 }),
+  zones: tablesFromServer, // [{ tableId, polygon: [{ x, y }, …] }]
+  zone: { ...DEFAULT_PIPELINE_CONFIG.zone, occupiedAfterMs: venue.occupiedAfterMs, vacantAfterMs: venue.vacantAfterMs },
+};
+
+let state = createPipelineState(`${venueId}:${cameraId}`, Date.now());
+
+// For each PROCESSED frame — outputs straight from the LiteRT interpreter:
+const result = processFrame(state, { boxes, classes, scores, count }, { at: frameTimeMs }, config);
+state = result.state;
+// result.tracks       confirmed people this frame (id, box)
+// result.crossings    [{ trackId, direction: 'in' | 'out', at }]
+// result.zoneChanges  [{ tableId, occupied, at }]
+// result.totals       { in, out, insideNow }   (insideNow never below 0)
+// result.gap          set when this frame ended a stream gap (tracker restarted)
+```
+
+All coordinates are normalized (0..1 of the frame). Times are injected (`at`,
+ms), so the same frames always give the same counts — tests replay synthetic
+walks frame by frame.
+
+## Running it with VisionCamera (worklets)
+
+Two ways, both supported:
+
+1. **Recommended — model in the frame processor, pipeline on the JS thread.**
+   Run the model inside the frame processor, throttled with
+   `shouldProcessFrame(lastAt, now, fps)`, and hand the four small output
+   arrays (25 rows) to the JS thread (`scheduleOnRN` / `runOnJS`). Call
+   `processFrame` there and keep `state` in a ref. At 5–15 fps this costs
+   nothing measurable, and the state never has to cross threads.
+2. **Everything in the worklet.** Every function has a `'worklet'` directive,
+   so the `react-native-worklets` Babel plugin turns the whole chain into
+   worklets when Metro compiles this package. Keep `state` in a shared value
+   and send only `crossings` / `zoneChanges` / `totals` back to JS.
+
+Pass the config in already resolved (as above): functions never read a
+default inside the hot path except through their parameters.
+
+RTSP cameras: decode the stream outside this package, run the same model on
+the sampled frames and call `processFrame` with the frame's wall-clock time.
+
+## Defaults (fallbacks — venue settings come from the server)
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `detection.personClassId` | `0` | Use `1` for a label map with `???` (background) at index 0. |
+| `detection.scoreThreshold` | `0.1` | Low on purpose: ByteTrack's low-score pass needs weak boxes. |
+| `detection.minBoxSize` / `nmsIoU` | `0.01` / `0.7` | Specks dropped; overlapping boxes merged. |
+| `tracker.trackThresh` / `lowThresh` / `newTrackThresh` | `0.5` / `0.1` / `0.6` | ByteTrack's high/low split and the bar for a new person. `trackerConfigForSensitivity('high')` lowers them to `0.3` / `0.4` per camera. |
+| `tracker.matchThresh` / `lowMatchThresh` / `tentativeMatchThresh` | `0.8` / `0.5` / `0.7` | Max 1 − IoU per association step (reference values). |
+| `tracker.minHits` | `2` | Frames before a track is confirmed and gets an id. |
+| `tracker.bufferFrames` | `20` | `trackerConfigForFps`: 10 / 20 / 30 at 5 / 10 / 15 fps (2 s). |
+| `lineCrossing.anchor` | `'feet'` | Bottom-centre of the box; `'center'` for an overhead camera. |
+| `lineCrossing.deadBand` | `0.02` | Closer than this to the line = on neither side (no jitter counts). |
+| `lineCrossing.confirmFrames` | `2` | Frames in a row on the new side before a crossing is believed. |
+| `lineCrossing.cooldownMs` | `1500` | A person counts at most once per window; a quick reversal is held, then counted or cancelled. |
+| `zone.occupiedAfterMs` / `vacantAfterMs` / `graceMs` | `10000` / `60000` / `2000` | One person's stay before the table is occupied; time since that guest was last seen before it is vacant (keep ≥ occupiedAfterMs); flicker tolerance per person. |
+| `suggestFps(…, kind)` | `'entry'` | An entry camera never runs under `MIN_ENTRY_FPS` (10); a `'tables'` camera may drop to 5. |
+| `counts.gapMs` | `3000` | No frame this long = stream gap; counts shown stale. |
+| `counts.maxBatchEvents` / `maxBatchMs` | `50` / `60000` | When `shouldSealBatch` says sync. |
+
+## Camera sensitivity
+
+`trackerConfigForSensitivity('normal' | 'high', base?)` is a per-camera
+setting. `normal` keeps the ByteTrack reference thresholds (0.5 / 0.6).
+`high` (0.3 / 0.4) suits a camera where people look small or half hidden — a
+far door, guests seated behind a table — since EfficientDet-Lite0 int8 often
+scores them 0.4–0.6. It finds more of them at the cost of more id splits; a
+one-frame blip still never gets an id (`minHits`) and clutter scoring under
+0.3 never starts a track.
+
+## Table occupancy
+
+A table is occupied once **one person** (one track) has stayed inside it
+`occupiedAfterMs` without a break (misses up to `graceMs` bridged). A
+busy aisle where different people keep walking through is never occupied,
+however long it is never empty. It turns vacant `vacantAfterMs` after the
+last frame such a settled guest was seen — passers-by do not hold it. If the
+tracker loses a seated guest and finds them again under a new id, the new
+track settles within `occupiedAfterMs`, so keep `vacantAfterMs` at least
+that long. Each zone keeps `dwellers` (track id, since, last seen) as plain
+data.
+
+## Counting rules
+
+- A person counts when their believed side of the line changes: the first
+  sighting only sets the side (someone first seen inside never counts).
+- Inside the dead band, or past either end of the segment (± `segmentMargin`),
+  a point is on no side — standing on the door line never counts.
+- A track's counts always alternate IN / OUT and follow where the person
+  ended up: walking in and straight back out within the cooldown nets to
+  nothing; staying out after the cooldown counts the OUT.
+- A group walking in together counts once per person (each track separately).
+- Keep both sides of the line in view: a person needs to be seen on one side
+  before the crossing.
+
+## Sync and idempotency
+
+```ts
+import { ackBatch, sealBatch, shouldSealBatch, streamHealth } from '@duncit/venue-vision';
+
+if (shouldSealBatch(state.counts, Date.now(), config.counts)) {
+  const sealed = sealBatch(state.counts, Date.now());
+  state = { ...state, counts: sealed.state };
+}
+for (const batch of state.counts.pending) {
+  await upload(batch); // batch.id = `${streamId}:${seq}:${fnv1a(content)}`
+  state = { ...state, counts: ackBatch(state.counts, batch.id) };
+}
+const health = streamHealth(state.counts, Date.now(), config.counts); // { stale, gapStartedAt }
+```
+
+Batches tile time (`from` = previous `to`) and are sealed even when empty, so
+the server can tell "nobody came" from "we were not counting". Gaps travel in
+the batch (`reason: 'stream'` or `'paused'`). Retrying a batch reuses its id;
+a phone that lost its state restarts at sequence 1 with different content, so
+its ids never collide with earlier ones. `pausePipeline` / `resumePipeline`
+stop counting for a private event; the tracker restarts on resume.
+
+## Frame rate and heat
+
+`suggestFps(current, thermal, avgInferenceMs, kind = 'entry')` suggests a
+gentler rate: one step down at `serious` or when inference takes over 80% of
+the frame budget, 5 fps at `critical` — but an **entry** camera never goes
+under `MIN_ENTRY_FPS` (10; a door needs at least 8 fps or walkers jump too far
+between frames to keep their ids), and one found below it is brought back up.
+Only a `'tables'` camera drops to 5 fps. iOS thermal states map 1:1; on Android map
+PowerManager NONE/LIGHT → `nominal`, MODERATE → `fair`, SEVERE → `serious`,
+CRITICAL and above → `critical`.
+
+## How the tracker matches
+
+ByteTrack's reference calls `lap.lapjv` with a cost limit; `linearAssignment`
+reproduces the same optimum with the Hungarian algorithm (Kuhn–Munkres with
+potentials, O(n³)) on the extended matrix where leaving a row and a column
+unmatched costs the limit. A greedy matcher would let one person steal a
+neighbour's box in a crowd; this cannot. Ids are issued on confirmation, so a
+one-frame false positive never consumes an id.
+
+## Tested on real video
+
+The pipeline was run end to end on a Windows PC with the real model above
+(TFLite WASM in headless Chromium, no network during inference) on OpenCV's
+`vtest.avi` (BSD, 768×576, 10 fps, people walking across a plaza), with a
+vertical door line across the walkway:
+
+- Inference about 40 ms per frame on one CPU thread; `processFrame` about
+  0.06 ms per frame.
+- Door, first 36 s, against an eye count of 6 IN / 7 OUT: `normal` 11 of 13
+  crossings, `high` 12 of 13, no false count either way. Both misses were
+  people the model scored 0.3–0.5 while they crossed; one was only confirmed
+  after the line, and a track's first side never counts. At 5 fps only 9 of 13.
+- Pause, resume and a 10 s stream gap: nothing counted while paused, the gap
+  reported and the tracker restarted, every later crossing identical to the
+  run without the gap — no double count.
+- Tables (10 s / 60 s): under the old any-presence rule a walkway zone was
+  "occupied" from 10 s to the end because passers-by never left it empty.
+  Under the per-person stay it turned occupied only at 67 s, when one man had
+  stood and lingered there over 10 s; a zone where a group stood and talked
+  for 14 s was occupied at 11.7 s and freed 60 s after they left (75 s),
+  where before passers-by held it forever.

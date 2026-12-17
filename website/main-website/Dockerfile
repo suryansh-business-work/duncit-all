@@ -107,7 +107,7 @@ RUN pnpm --filter duncit.com build
 # crawler ever reaches the destination's card (server/main.ts). The blog post
 # page also gets its per-request meta block here. dist-server/main.mjs is a
 # self-contained bundle — no node_modules in the image — and static assets keep
-# spa.conf's exact cache behaviour, reimplemented in server/static-files.ts.
+# spa.conf's exact cache behaviour, reimplemented in @duncit/brand/site-server/static-files.
 FROM node:24-alpine AS runner
 WORKDIR /app
 # Re-declared so the runner resolves against the same environment the pages

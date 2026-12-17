@@ -1,12 +1,13 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
-import { createGzip } from 'node:zlib';
+import { createGzip, gzipSync } from 'node:zlib';
 import { pipeline } from 'node:stream';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 /**
- * The static half of the site server. Every cache rule here is the one
- * deploy/nginx/spa.conf applied before this process replaced it.
+ * The static half of a website's Node HTML server (duncit.com's and the
+ * partner site's server/main.ts). Every cache rule here is the one
+ * deploy/nginx/spa.conf applied before these processes replaced nginx.
  */
 const MIME_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -115,4 +116,23 @@ export function sendFile(
   };
   if (gzip) pipeline(source, createGzip(), res, done);
   else pipeline(source, res, done);
+}
+
+/**
+ * A page put together in memory (a built page with live data filled in, or
+ * with lines taken out): gzipped when the visitor takes it, and never kept
+ * without asking again, so the next request sees what is live by then.
+ */
+export function sendPage(req: IncomingMessage, res: ServerResponse, html: string, contentType = 'text/html; charset=utf-8'): void {
+  const gzip = acceptsGzip(req);
+  res.setHeader('Content-Type', contentType);
+  setCacheControl(res, 'no-cache');
+  res.setHeader('Vary', 'Accept-Encoding');
+  if (gzip) res.setHeader('Content-Encoding', 'gzip');
+  res.writeHead(200);
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+  res.end(gzip ? gzipSync(Buffer.from(html)) : html);
 }

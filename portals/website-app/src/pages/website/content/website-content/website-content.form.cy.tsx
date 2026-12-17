@@ -20,6 +20,7 @@ const base: WebsiteContentFormValues = {
   sort_order: 0,
   audience: '',
   coming_soon: false,
+  feature_flag: '',
 };
 
 const firstError = (result: ReturnType<typeof websiteContentSchema.safeParse>) =>
@@ -107,5 +108,17 @@ describe('toContentInput · Solutions', () => {
 
   it('sends no audience for a solution saved without one', () => {
     expect(toContentInput(base, 'SOLUTIONS').audience).toBeNull();
+  });
+
+  it('sends the feature flag for a solution only', () => {
+    const values = { ...base, feature_flag: 'venue_smart_pos' };
+    expect(toContentInput(values, 'SOLUTIONS').feature_flag).toBe('venue_smart_pos');
+    expect(toContentInput(values, 'BLOG').feature_flag).toBe('');
+  });
+
+  it('trims the feature flag and refuses one over 80 characters', () => {
+    const trimmed = websiteContentSchema.safeParse({ ...base, feature_flag: '  venue_smart_pos  ' });
+    expect(trimmed.success && trimmed.data.feature_flag).toBe('venue_smart_pos');
+    expect(websiteContentSchema.safeParse({ ...base, feature_flag: 'x'.repeat(81) }).success).toBe(false);
   });
 });

@@ -38,10 +38,3 @@ export const isExperienceArea = (pathname: string): boolean => Object.hasOwn(KIN
 
 /** A request that carries a preview's token. */
 export const isPreviewRequest = (search: string): boolean => Boolean(new URLSearchParams(search).get('wx_preview'));
-
-const CONSOLES = ['https://marketing.duncit.com', 'https://staging.marketing.duncit.com'];
-const LOCAL_CONSOLE = 'http://localhost:2015';
-
-/** Who may frame a preview: the Marketing console, and the local one outside production. */
-export const previewFrameAncestors = (production: boolean): string =>
-  ['frame-ancestors', "'self'", ...CONSOLES, ...(production ? [] : [LOCAL_CONSOLE])].join(' ');

@@ -1,5 +1,7 @@
 /**
- * The site server's read side.
+ * A website Node HTML server's read side (duncit.com's and the partner
+ * site's server/main.ts), against GRAPHQL_URL, which each site's Docker runner
+ * sets from the same value its pages were built with.
  *
  * Only the pages whose card cannot be known at build time ask anything, and
  * every answer is TTL-cached in process, so ordinary traffic never touches the
@@ -20,8 +22,9 @@ const cache = new Map<string, CacheEntry>();
 
 const evictIfFull = (): void => {
   if (cache.size < MAX_CACHE_ENTRIES) return;
-  const oldest = cache.keys().next().value;
-  if (oldest !== undefined) cache.delete(oldest);
+  // Full means at least one entry, so there is always an oldest to drop.
+  const [oldest] = cache.keys();
+  cache.delete(oldest);
 };
 
 type Variables = Record<string, unknown>;
@@ -34,22 +37,18 @@ export interface GqlOutcome<T> {
 
 async function requestOutcome<T>(query: string, variables?: Variables): Promise<GqlOutcome<T> | null> {
   if (!GRAPHQL_URL) return null;
-  const controller = new AbortController();
-  const timer = globalThis.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
     const response = await globalThis.fetch(GRAPHQL_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ query, variables }),
-      signal: controller.signal,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) return null;
     const payload = (await response.json()) as { data?: T | null; errors?: { extensions?: { code?: string } }[] };
     return { data: payload.data ?? null, codes: (payload.errors ?? []).map((error) => error.extensions?.code ?? '') };
   } catch {
     return null;
-  } finally {
-    globalThis.clearTimeout(timer);
   }
 }
 

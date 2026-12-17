@@ -208,6 +208,33 @@ describe('WebsiteContentForm · Solutions', () => {
     expect(screen.getByLabelText('Coming soon')).toBeChecked();
   });
 
+  it('saves the Venue Smart flag a solution waits for, and Always show as no flag', async () => {
+    const onSubmit = vi.fn();
+    renderSolution(onSubmit, makeContentItem({ type: 'SOLUTIONS', audience: 'VENUE', category: 'Cafe & Restaurant Automation' }));
+    const select = screen.getByRole('combobox', { name: /Show only while this feature is on/ });
+    expect(select).toHaveTextContent('Always show');
+    fireEvent.mouseDown(select);
+    fireEvent.click(screen.getByRole('option', { name: 'venue_smart_footfall' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0][0]).toMatchObject({ type: 'SOLUTIONS', feature_flag: 'venue_smart_footfall' });
+
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: /Show only while this feature is on/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'Always show' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
+    expect(onSubmit.mock.calls[1][0]).toMatchObject({ feature_flag: '' });
+  });
+
+  it('keeps listing a flag saved outside the Venue Smart list', () => {
+    renderSolution(vi.fn(), makeContentItem({ type: 'SOLUTIONS', audience: 'VENUE', category: 'Cafes', feature_flag: 'some_other_flag' }));
+    const select = screen.getByRole('combobox', { name: /Show only while this feature is on/ });
+    expect(select).toHaveTextContent('some_other_flag');
+    fireEvent.mouseDown(select);
+    expect(screen.getAllByRole('option', { name: 'some_other_flag' })).toHaveLength(1);
+    expect(screen.getByRole('option', { name: 'venue_smart_pos' })).toBeInTheDocument();
+  });
+
   it('shows no audience field on the other page types', () => {
     renderWithProviders(
       <WebsiteContentForm type="BLOG" item={null} submitting={false} errorMessage={null} onSubmit={vi.fn()} onCancel={vi.fn()} />,

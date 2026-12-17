@@ -27,6 +27,8 @@ export interface WebsiteContentItem {
   audience: SolutionAudience | null;
   /** SOLUTIONS only: announced, not on sale yet. */
   coming_soon: boolean;
+  /** SOLUTIONS only: the Tech portal feature flag it waits for; '' when it always shows. */
+  feature_flag: string;
   /** Selected by CONTENT_TABLE only (Created filter column); absent on WEBSITE_CONTENT rows. */
   created_at?: string;
   updated_at: string;
@@ -50,6 +52,7 @@ export const WEBSITE_CONTENT = gql`
       sort_order
       audience
       coming_soon
+      feature_flag
       updated_at
     }
   }
@@ -73,6 +76,7 @@ const CONTENT_ROW_FIELDS = gql`
     sort_order
     audience
     coming_soon
+    feature_flag
     created_at
     updated_at
   }

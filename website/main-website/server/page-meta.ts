@@ -1,5 +1,5 @@
 import { buildSiteMetaTags } from '@duncit/brand/site-meta';
-import { cachedGql } from './graphql-client';
+import { cachedGql } from '@duncit/brand/site-server/graphql-client';
 
 /**
  * The cards that can only be composed when somebody asks for one.

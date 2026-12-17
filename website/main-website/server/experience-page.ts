@@ -1,6 +1,6 @@
 import { buildSiteMetaTags } from '@duncit/brand/site-meta';
 import { experiencePageFrom, isExperienceArea, type ExperiencePage } from '../src/lib/experience-path';
-import { cachedGet } from './graphql-client';
+import { cachedGet } from '@duncit/brand/site-server/graphql-client';
 
 /**
  * Campaign and occasion pages, answered against what is live rather than what

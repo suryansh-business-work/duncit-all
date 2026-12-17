@@ -18,14 +18,14 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
 import { injectSiteMeta } from '@duncit/brand/site-meta';
 import { SHORT_CODE_PATTERN, customLinkPath, trimSlashes } from '../src/lib/short-link';
-import { cachedGql } from './graphql-client';
+import { cachedGql, cachedGqlOutcome } from '@duncit/brand/site-server/graphql-client';
 import { POLICY_PAGE_PATTERN, POLICY_READER_PATH, policyPagePath } from '../src/lib/policy-page';
 import { BLOG_POST_SHELL, blogPostPath, blogSlugFromPath, isBlogPostShell } from '../src/lib/blog-path';
 import { WATCH_SHELL, isWatchShell, watchPath, watchSlugFromPath } from '../src/lib/watch-path';
-import { isPreviewRequest, previewFrameAncestors } from '../src/lib/experience-path';
+import { previewFrameAncestors } from '@duncit/brand/experience-preview';
+import { isPreviewRequest } from '../src/lib/experience-path';
 import { currentSiteUrl, keepSiteUrlFresh } from '../src/lib/site-url';
 import { SURVEY_SHELL, isSurveyArea } from '../src/lib/survey-path';
 import { careersAnswer } from '../src/lib/careers/route';
@@ -33,10 +33,11 @@ import { appsAnswer } from '../src/lib/apps-route';
 import { JOB_LIST_QUERY } from '../src/lib/careers/queries';
 import { withJobUrls } from '../src/lib/careers/sitemap';
 import type { JobListData } from '../src/lib/careers/queries';
+import { createVenueSmartLive, markedPageReader, type VenueSmartFlagsData } from '@duncit/brand/venue-smart-live';
 import { experienceAnswer } from './experience-page';
 import { surveyAnswer } from './survey-page';
 import { blogPostMeta, fetchLivePolicy, policyMeta, siteBranding, watchMeta } from './page-meta';
-import { acceptsGzip, resolveDistFile, sendFile, setCacheControl, setSecurityHeaders } from './static-files';
+import { resolveDistFile, sendFile, sendPage, setSecurityHeaders } from '@duncit/brand/site-server/static-files';
 
 const PORT = Number.parseInt(process.env.PORT ?? '8080', 10);
 const DIST_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -179,18 +180,21 @@ function builtDescription(html: string): string {
   return match?.[1] ?? '';
 }
 
-function sendHtml(req: IncomingMessage, res: ServerResponse, html: string, contentType = 'text/html; charset=utf-8'): void {
-  const gzip = acceptsGzip(req);
-  res.setHeader('Content-Type', contentType);
-  setCacheControl(res, 'no-cache');
-  res.setHeader('Vary', 'Accept-Encoding');
-  if (gzip) res.setHeader('Content-Encoding', 'gzip');
-  res.writeHead(200);
-  if (req.method === 'HEAD') {
-    res.end();
-    return;
-  }
-  res.end(gzip ? gzipSync(Buffer.from(html)) : html);
+/**
+ * The live Venue Smart flags (@duncit/brand/venue-smart-live). TTL 0: each
+ * background refresh asks the API; the flag list in memory is the cache.
+ */
+const venueSmart = createVenueSmartLive({
+  ask: (query) => cachedGqlOutcome<VenueSmartFlagsData>(query, 0, {}),
+  warn: (message, details) => console.warn(message, details),
+});
+
+/** The built pages that carry Venue Smart lines; every other file is streamed as built. */
+const markedPage = markedPageReader((filePath) => readFileSync(filePath, 'utf8'));
+
+/** A page put together here; one with Venue Smart lines leaves with only the ones switched on right now. */
+function sendHtml(req: IncomingMessage, res: ServerResponse, html: string, contentType?: string): void {
+  sendPage(req, res, venueSmart.filter(html), contentType);
 }
 
 /**
@@ -370,7 +374,9 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     notFound(req, res);
     return;
   }
-  sendFile(req, res, filePath, path);
+  const marked = markedPage(filePath);
+  if (marked === null) sendFile(req, res, filePath, path);
+  else sendHtml(req, res, marked);
 }
 
 const server = createServer((req, res) => {
@@ -384,6 +390,8 @@ const server = createServer((req, res) => {
 
 // duncit.com's own address comes from the Tech portal, refreshed in the background.
 keepSiteUrlFresh();
+// So do the Venue Smart flags, which decide the Venue Smart lines each page is sent with.
+venueSmart.keepFresh();
 
 server.listen(PORT, () => {
   console.log(`duncit.com html server listening on :${PORT}`);

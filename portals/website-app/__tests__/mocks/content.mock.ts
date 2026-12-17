@@ -30,6 +30,7 @@ export type WebsiteContentItemMock = Pick<
   | 'sort_order'
   | 'audience'
   | 'coming_soon'
+  | 'feature_flag'
   | 'created_at'
   | 'updated_at'
 > & { __typename: 'WebsiteContentItem'; published_at: string | null };
@@ -53,6 +54,7 @@ export const makeContentItem = (
   sort_order: 1,
   audience: null,
   coming_soon: false,
+  feature_flag: '',
   created_at: '2026-01-02T00:00:00.000Z',
   updated_at: '2026-01-03T00:00:00.000Z',
   ...over,

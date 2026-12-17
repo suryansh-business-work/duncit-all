@@ -33,7 +33,6 @@ export default function TableForm({ table, error, onSubmit, onCancel }: Readonly
         label={t('venueSmartFloor.form.name')}
         hint={t('venueSmartFloor.form.nameHint')}
         required
-        autoFocus
         slotProps={{ htmlInput: { maxLength: VENUE_TABLE_LIMITS.labelMax } }}
       />
       <RhfTextField

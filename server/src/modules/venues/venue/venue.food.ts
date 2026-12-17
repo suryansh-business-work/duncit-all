@@ -17,6 +17,7 @@ import {
   VENUE_FOOD_VIDEO_LIMIT,
   VENUE_VIDEO_LIMIT,
 } from './venue.constants';
+import { normalizePosMenuFields, toPosMenuFieldsPub } from '@modules/venues/venuePos/venuePos.menu';
 import { documentUrl, FSSAI_NUMBER_REGEX, normalizeVideoList } from './venue.media';
 import type {
   IVenueFoodItem,
@@ -109,7 +110,7 @@ function oneOf<T extends string>(raw: unknown, allowed: readonly T[], fallback: 
   return raw as T;
 }
 
-function normalizeFoodItem(input: unknown, known: Map<string, Types.ObjectId>): FoodItemDraft {
+function normalizeFoodItem(input: unknown, known: Map<string, IVenueFoodItem>): FoodItemDraft {
   // A row as the client sent it: every field is read defensively, none is trusted.
   const raw = (input ?? {}) as Record<string, unknown>;
   const name = text(raw.name);
@@ -120,9 +121,10 @@ function normalizeFoodItem(input: unknown, known: Map<string, Types.ObjectId>): 
   const category = text(raw.category);
   if (category.length > 40) bad(`Keep the menu section of "${name}" under 40 characters`);
   const price = itemPrice(raw.price, name);
+  const current = known.get(text(raw.id));
   return {
     // A dish the venue already lists keeps its id; anything else is a new dish.
-    _id: known.get(text(raw.id)) ?? new Types.ObjectId(),
+    _id: current?._id ?? new Types.ObjectId(),
     name,
     description,
     category,
@@ -134,13 +136,15 @@ function normalizeFoodItem(input: unknown, known: Map<string, Types.ObjectId>): 
     videos: normalizeVideoList(raw.videos, VENUE_FOOD_VIDEO_LIMIT, `"${name}"`),
     original_price: itemOriginalPrice(raw.original_price, price, name),
     saving_display: oneOf<VenueFoodSavingDisplay>(raw.saving_display, VENUE_FOOD_SAVING_DISPLAYS, 'PERCENT', 'saving display'),
+    // The POS fields: one left out keeps what the dish has, so an older client's save never wipes them.
+    ...normalizePosMenuFields(raw, current, name),
   };
 }
 
 /** The menu as written, each row checked. Ids the venue does not own are ignored, never trusted. */
 function normalizeFoodMenu(items: unknown[], current: IVenueFoodItem[]): FoodItemDraft[] {
   if (items.length > VENUE_FOOD_MENU_LIMIT) bad(`A menu can list at most ${VENUE_FOOD_MENU_LIMIT} items`);
-  const known = new Map(current.map((item) => [item._id.toHexString(), item._id]));
+  const known = new Map(current.map((item) => [item._id.toHexString(), item]));
   const menu = items.map((item) => normalizeFoodItem(item, known));
   const ids = new Set(menu.map((item) => item._id.toHexString()));
   if (ids.size !== menu.length) bad('The same menu item was sent twice');
@@ -306,6 +310,7 @@ export const toFoodItemPub = (item: IVenueFoodItem) => ({
   videos: item.videos ?? [],
   original_price: item.original_price ?? null,
   saving_display: item.saving_display ?? 'PERCENT',
+  ...toPosMenuFieldsPub(item),
 });
 
 export const toVenueFoodPub = (venue: Omit<VenueFoodState, 'owner_user_id'>) => ({

@@ -88,6 +88,10 @@ const VENUE_FIELDS: readonly DiffField[] = [
   { path: 'kitchen_screens.MANAGER', label: 'Manager Screen Login' },
   { path: 'kitchen_screens.CHEF', label: 'Chef Screen Login' },
   { path: 'kitchen_screens.KITCHEN', label: 'Kitchen Screen Login' },
+  // Venue Smart (venueDevice / venueTable services): a paired device as "<name> · <role> (…)",
+  // a staff table override as "<label>: <status>". Never a pairing code or a device session.
+  { path: 'venue_smart.device', label: 'Paired Device' },
+  { path: 'venue_smart.table_status', label: 'Table Status Override' },
   { path: 'offers_rentals', label: 'Offers Rented Items' },
   { path: 'settings.offers.auto_accept', label: 'Auto-Accept Offers That Meet Minimums' },
   { path: 'rental_items', label: 'Rented Items', ordered: true },

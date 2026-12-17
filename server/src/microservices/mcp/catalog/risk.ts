@@ -425,6 +425,8 @@ const CONFIRM_FIELDS = new Set([
   // A venue or a brand shown or hidden for everyone, and its owner told by email
   // and WhatsApp.
   'setVenueActive',
+  // A table's new QR retires the sticker printed on it: guests scanning it reach nothing.
+  'rotateVenueTableQr',
   'setEcommBrandActive',
   // How long every later deletion request keeps an account before it is erased.
   'updateAccountDeletionSettings',

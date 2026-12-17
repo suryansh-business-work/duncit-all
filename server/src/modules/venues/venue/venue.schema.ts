@@ -85,6 +85,65 @@ export const venueTypeDefs = /* GraphQL */ `
     original_price: Float
     "How the saving against original_price reads."
     saving_display: VenueFoodSavingDisplay!
+    "Venue Smart POS: where the dish's ticket goes. KITCHEN for a dish saved before the POS."
+    station: VenueFoodStation!
+    "Venue Smart POS: the sizes it comes in; each replaces price. Empty = one size at price."
+    sizes: [VenueFoodSize!]!
+    "Venue Smart POS: choices added to the dish (milk, extra shot)."
+    modifier_groups: [VenueFoodModifierGroup!]!
+    "Venue Smart POS: sold out for now. The register refuses it; is_available is still what QR ordering reads."
+    sold_out: Boolean!
+  }
+
+  "Venue Smart POS: the counter a dish's kitchen ticket (KOT) goes to."
+  enum VenueFoodStation {
+    BAR
+    KITCHEN
+  }
+
+  "Venue Smart POS: how many options of a modifier group a guest picks."
+  enum VenueFoodModifierChoice {
+    ONE
+    MANY
+  }
+
+  type VenueFoodSize {
+    name: String!
+    "Millilitres, for a drink; null otherwise."
+    ml: Int
+    "Rupees for one of this size."
+    price: Float!
+  }
+
+  type VenueFoodModifierOption {
+    name: String!
+    "Rupees added per item; 0 for a free choice."
+    price: Float!
+  }
+
+  type VenueFoodModifierGroup {
+    name: String!
+    required: Boolean!
+    choose: VenueFoodModifierChoice!
+    options: [VenueFoodModifierOption!]!
+  }
+
+  input VenueFoodSizeInput {
+    name: String!
+    ml: Int
+    price: Float!
+  }
+
+  input VenueFoodModifierOptionInput {
+    name: String!
+    price: Float!
+  }
+
+  input VenueFoodModifierGroupInput {
+    name: String!
+    required: Boolean
+    choose: VenueFoodModifierChoice
+    options: [VenueFoodModifierOptionInput!]!
   }
 
   "The licences a venue that serves food shows. On publicVenue only the numbers are filled; the documents are always empty there."
@@ -121,6 +180,13 @@ export const venueTypeDefs = /* GraphQL */ `
     "Display only, never charged. Must be above price; null or 0 = no strikethrough."
     original_price: Float
     saving_display: VenueFoodSavingDisplay
+    "Venue Smart POS. Each of these four left out (or null) keeps what the dish has."
+    station: VenueFoodStation
+    "At most 6, names unique."
+    sizes: [VenueFoodSizeInput!]
+    "At most 6 groups of up to 12 options."
+    modifier_groups: [VenueFoodModifierGroupInput!]
+    sold_out: Boolean
   }
 
   "Scan-and-order. Guests pay the venue's OWN Razorpay account."

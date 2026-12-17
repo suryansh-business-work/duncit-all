@@ -245,6 +245,42 @@ const SEED_RULES = [
   },
   {
     // Its own rule for the same reason as the venue food ones above.
+    name: 'Venue device pairing',
+    description:
+      'A new phone joins a venue with a six-digit code and no Duncit account, which makes it the place a script would walk the codes. The server also counts wrong codes per caller; this caps the calls themselves. Pairing a phone takes a couple of calls.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operations: ['previewVenuePairing', 'acceptVenuePairing', 'declineVenuePairing'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 20,
+    window_seconds: 300,
+    block_seconds: 900,
+    message: 'Too many attempts. Please wait a few minutes before trying again.',
+  },
+  {
+    // Its own rule for the same reason as the venue food ones above.
+    name: 'Venue table QR',
+    description:
+      'A guest scanning a table sticker reads which table it is and can call a staff member, with no sign-in. One staff call per table stays open however often it is pressed; this caps a script. A whole café may share the Wi-Fi of the venue.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operations: ['venueTableByQr', 'callVenueStaff'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 60,
+    window_seconds: 300,
+    block_seconds: 300,
+    message: 'Too many attempts. Please wait a few minutes before trying again.',
+  },
+  {
+    // Its own rule for the same reason as the venue food ones above.
     name: 'Event requests',
     description:
       'Asking a host or venue for an event messages its owner in the app. One open request per member per host or venue is already enforced by the database; this caps how many different hosts and venues one account can ask in an hour. Enforcing from day one — a real member asks a handful.',

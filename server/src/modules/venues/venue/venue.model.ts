@@ -22,6 +22,7 @@ import { hasVenueCategory, pickVenueCategory, venueCategoryKey } from './venue.c
 import { venuePricingSchema } from '@modules/venues/venuePricing/venuePricing.schema.model';
 import type { VenuePricing } from '@modules/venues/venuePricing/venuePricing.types';
 import type { IVenueOfferSettings } from './venue.offerSettings';
+import { venueFoodPosSchemaFields, type VenueFoodPosFields } from '@modules/venues/venuePos/venuePos.menu';
 
 export type VenueFoodTaxMode = (typeof VENUE_FOOD_TAX_MODES)[number];
 
@@ -58,8 +59,9 @@ export type VenueFoodSpiceLevel = (typeof VENUE_FOOD_SPICE_LEVELS)[number];
 export type VenueFoodSavingDisplay = (typeof VENUE_FOOD_SAVING_DISPLAYS)[number];
 
 /** One dish on the venue's food menu. It keeps its `_id` across edits so an
- * order placed against it still points at the same dish. */
-export interface IVenueFoodItem {
+ * order placed against it still points at the same dish. The POS fields
+ * (station, sizes, modifier groups, sold out) come from venuePos.menu. */
+export interface IVenueFoodItem extends VenueFoodPosFields {
   _id: Types.ObjectId;
   name: string;
   description: string;
@@ -330,6 +332,8 @@ const venueFoodItemSchema = new Schema<IVenueFoodItem>({
   videos: { type: [String], default: [] },
   original_price: { type: Number, default: null, min: 1, max: VENUE_FOOD_PRICE_MAX },
   saving_display: { type: String, enum: VENUE_FOOD_SAVING_DISPLAYS, default: 'PERCENT' },
+  // Venue Smart POS: the station, sizes, modifier groups and "sold out" (venuePos.menu.ts).
+  ...venueFoodPosSchemaFields,
 });
 
 const venueRentalItemSchema = new Schema<IVenueRentalItem>({

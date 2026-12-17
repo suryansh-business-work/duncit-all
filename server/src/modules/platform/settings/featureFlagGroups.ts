@@ -1,6 +1,7 @@
 import { STUDIO_APP_FLAGS } from "./studioAppFlags";
 import { STUDIO_OPTION_FLAGS_BY_STUDIO, type StudioFlagStudio } from "./studioOptionFlags";
 import { FLAG_GROUP, SUPPORT_FLAG } from "./featureFlagKeys";
+import { VENUE_SMART_FLAGS } from "./venueSmartFlags";
 
 export { FLAG_GROUP, SUPPORT_FLAG } from "./featureFlagKeys";
 
@@ -148,6 +149,7 @@ export const FLAG_PARENT: Readonly<Record<string, string | null>> = {
   legal_sign_type: FLAG_GROUP.LEGAL,
   legal_sign_upload: FLAG_GROUP.LEGAL,
   ...Object.fromEntries(SUPPORT_FLAGS.map((seed) => [seed.key, FLAG_GROUP.SUPPORT])),
+  ...Object.fromEntries(VENUE_SMART_FLAGS.map((seed) => [seed.key, FLAG_GROUP.STUDIO_VENUE])),
   ...Object.fromEntries(appStudioParents),
   ...Object.fromEntries(
     (Object.keys(STUDIO_GROUP) as StudioFlagStudio[]).flatMap((studio) =>

@@ -22,6 +22,7 @@ import { invalidateFeatureFlagCache, PHONE_OTP_FLAG } from "./featureFlag.gate";
 import { STUDIO_APP_FLAGS } from "./studioAppFlags";
 import { STUDIO_OPTION_FLAGS } from "./studioOptionFlags";
 import { GROUP_FLAGS, SUPPORT_FLAGS, parentOfSystemFlag } from "./featureFlagGroups";
+import { VENUE_SMART_FLAGS } from "./venueSmartFlags";
 import { assertNoChildren, checkParentKey, effectiveStates } from "./featureFlag.hierarchy";
 import {
   DEFAULT_THEME_TOKEN_SOURCE,
@@ -772,6 +773,7 @@ const DEFAULT_FLAGS: {
   ...STUDIO_APP_FLAGS,
   ...STUDIO_OPTION_FLAGS,
   ...SUPPORT_FLAGS,
+  ...VENUE_SMART_FLAGS,
 ];
 
 type AppSettingsUpdateInput = {

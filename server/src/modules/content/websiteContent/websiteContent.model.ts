@@ -28,6 +28,11 @@ export interface IWebsiteContent extends Document {
   audience: SolutionAudience | '';
   /** SOLUTIONS only: announced, not on sale yet — the listing marks it. */
   coming_soon: boolean;
+  /**
+   * SOLUTIONS only: the Tech portal feature flag the offering waits for. The
+   * public list leaves it out while that flag is off; '' shows it always.
+   */
+  feature_flag: string;
   /** CAREERS only, written by the careers module; absent on a role never edited there. */
   job?: IJobDetails;
   created_at: Date;
@@ -50,6 +55,7 @@ const websiteContentSchema = new Schema<IWebsiteContent>(
     sort_order: { type: Number, default: 0 },
     audience: { type: String, enum: [...SOLUTION_AUDIENCES, ''], default: '' },
     coming_soon: { type: Boolean, default: false },
+    feature_flag: { type: String, default: '', trim: true },
     job: { type: jobDetailsSchema, default: undefined },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }

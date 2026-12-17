@@ -23,6 +23,31 @@ export const FLAG_GROUP = {
 } as const;
 
 /**
+ * Venue Smart's micro flags (café POS, tables, devices, cameras and on-device
+ * AI inside Venue Studio), all under the Venue Studio group. Twin of
+ * `VENUE_SMART_FLAGS` in `@duncit/utils`; venueSmartFlags.unit.test.ts keeps
+ * the two equal.
+ */
+export const VENUE_SMART_FLAG = {
+  POS: "venue_smart_pos",
+  POS_UPI: "venue_smart_pos_upi",
+  POS_CARD: "venue_smart_pos_card",
+  POS_DISCOUNTS: "venue_smart_pos_discounts",
+  POS_REFUNDS: "venue_smart_pos_refunds",
+  POS_OFFLINE: "venue_smart_pos_offline",
+  KITCHEN_ORDERS: "venue_smart_kitchen_orders",
+  TABLES: "venue_smart_tables",
+  TABLE_QR: "venue_smart_table_qr",
+  STAFF_TASKS: "venue_smart_staff_tasks",
+  DEVICES: "venue_smart_devices",
+  PHONE_CAMERAS: "venue_smart_phone_cameras",
+  NETWORK_CAMERAS: "venue_smart_network_cameras",
+  FOOTFALL: "venue_smart_footfall",
+  TABLE_MONITORING: "venue_smart_table_monitoring",
+  REPORTS: "venue_smart_reports",
+} as const;
+
+/**
  * Support's micro flags. Twin of `SUPPORT_FLAGS` in `@duncit/utils`, which the
  * server cannot import (rule 40); featureFlagGroups.unit.test.ts keeps the two
  * equal.

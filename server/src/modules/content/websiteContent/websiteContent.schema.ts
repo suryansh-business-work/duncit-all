@@ -34,6 +34,8 @@ export const websiteContentTypeDefs = /* GraphQL */ `
     audience: SolutionAudience
     "SOLUTIONS only: announced, not on sale yet."
     coming_soon: Boolean!
+    "SOLUTIONS only: the Tech portal feature flag it waits for, '' when it always shows. publicWebsiteContent leaves it out while that flag is off."
+    feature_flag: String!
     "The category as a URL segment: a solution lives at /solutions/<category_slug>/<slug>."
     category_slug: String!
     created_at: String!
@@ -64,6 +66,8 @@ export const websiteContentTypeDefs = /* GraphQL */ `
     "Required for SOLUTIONS, must be empty otherwise."
     audience: SolutionAudience
     coming_soon: Boolean
+    "SOLUTIONS only. Omit it to keep the stored flag; '' shows the solution always."
+    feature_flag: String
   }
 
   extend type Query {

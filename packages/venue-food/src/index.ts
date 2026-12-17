@@ -39,3 +39,6 @@ export { default as FoodFeedbackBody, type FoodFeedbackContent } from './FoodFee
 
 /** The owner's venues with whether each serves food — what every host page's venue picker reads. */
 export { FOOD_OWNER_VENUES } from './documents';
+
+// Venue Smart POS money math — also its own framework-free entry, `@duncit/venue-food/pos`, for native.
+export * from './pos';

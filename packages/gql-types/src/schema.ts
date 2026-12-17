@@ -3621,6 +3621,17 @@ export type AppliedPriceRule = {
   value: Scalars['Float']['output'];
 };
 
+export type ApplyVenuePosDiscountInput = {
+  approval?: InputMaybe<VenuePosApprovalInput>;
+  client_op_id: Scalars['String']['input'];
+  coupon_code?: InputMaybe<Scalars['String']['input']>;
+  kind: VenuePosDiscountKind;
+  order_id: Scalars['ID']['input'];
+  reason: Scalars['String']['input'];
+  /** Paise for AMOUNT; a percent for PERCENT. */
+  value?: InputMaybe<Scalars['Float']['input']>;
+};
+
 /** A single label → value row the admin inbox renders (survey answers, feedback…). */
 export type ApprovalDetail = {
   __typename?: 'ApprovalDetail';
@@ -8064,6 +8075,11 @@ export type CheckInEventTicketInput = {
   token?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type CheckVenuePosUpiPaymentInput = {
+  order_id: Scalars['ID']['input'];
+  payment_id: Scalars['ID']['input'];
+};
+
 /** Structured billing address entered at checkout (may differ from the main address). */
 export type CheckoutBillingInput = {
   city: Scalars['String']['input'];
@@ -9605,6 +9621,13 @@ export type ClickstreamVersionRow = {
   events: Scalars['Int']['output'];
   platform: Scalars['String']['output'];
   schema_version?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CloseVenueShiftInput = {
+  counted_cash_paise: Scalars['Int']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  shift_id: Scalars['ID']['input'];
+  unsynced_offline_count?: InputMaybe<Scalars['Int']['input']>;
 };
 
 /** One record, as GoDaddy and Cloudflare each hold it. */
@@ -13765,6 +13788,24 @@ export type CreateVenueFoodCouponInput = {
   venue_id: Scalars['ID']['input'];
 };
 
+export type CreateVenuePairingCodeInput = {
+  /** 1 to 60 characters, e.g. Counter tablet. */
+  device_name: Scalars['String']['input'];
+  role: VenueDeviceRole;
+  venue_id: Scalars['ID']['input'];
+};
+
+export type CreateVenuePosOrderInput = {
+  client_op_id: Scalars['String']['input'];
+  guests?: InputMaybe<Scalars['Int']['input']>;
+  lines?: InputMaybe<Array<VenuePosLineInput>>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  register_id: Scalars['ID']['input'];
+  table_id?: InputMaybe<Scalars['ID']['input']>;
+  type: VenuePosOrderType;
+  venue_id: Scalars['ID']['input'];
+};
+
 export type CreateVenueSlotInput = {
   /** Guests this slot holds (defaults to 0). */
   capacity?: InputMaybe<Scalars['Int']['input']>;
@@ -17008,6 +17049,12 @@ export type DbRestoreCollection = {
   documents: Scalars['Int']['output'];
   error?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
+};
+
+export type DecideVenuePosRefundInput = {
+  approval?: InputMaybe<VenuePosApprovalInput>;
+  order_id: Scalars['ID']['input'];
+  refund_id: Scalars['ID']['input'];
 };
 
 export type DecideWithdrawalInput = {
@@ -28617,6 +28664,12 @@ export type MembershipStatus =
   | 'BACKOUT_IN_PROCESS'
   | 'JOINED';
 
+export type MergeVenuePosOrdersInput = {
+  client_op_id: Scalars['String']['input'];
+  source_order_id: Scalars['ID']['input'];
+  target_order_id: Scalars['ID']['input'];
+};
+
 /** One of the two mobile applications. */
 export type MobileApp = {
   __typename?: 'MobileApp';
@@ -28978,6 +29031,13 @@ export type MoveMediaAssetsInput = {
   ids: Array<Scalars['ID']['input']>;
 };
 
+export type MoveVenuePosOrderTableInput = {
+  client_op_id: Scalars['String']['input'];
+  order_id: Scalars['ID']['input'];
+  /** Null clears the table. */
+  table_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
 export type Msg91WidgetAnalytics = {
   __typename?: 'Msg91WidgetAnalytics';
   days: Array<Msg91WidgetDay>;
@@ -29058,6 +29118,10 @@ export type Mutation = {
   acceptPolicies: Scalars['Boolean']['output'];
   /** Host accepts the venue's counter: the booking is confirmed and the pod goes live. */
   acceptVenueCounterOffer: VenueBookingOffer;
+  /** Public, rate-limited: join the venue with a pairing code. Single use; answers the device session. */
+  acceptVenuePairing: VenuePairingResult;
+  /** Venue owner or a register/manager device: take a task. */
+  acceptVenueStaffTask: VenueStaffTask;
   acknowledgeBouncerSos: BouncerSosAlert;
   acknowledgeHostRequest: HostRequest;
   /** Say that the deleted posts of a campaign have been seen. They stay marked as deleted; they are no longer counted as news. */
@@ -29241,6 +29305,8 @@ export type Mutation = {
   applyReelStoryboard: ReelProject;
   /** Redeem someone's referral code (once per account, not your own). */
   applyReferralCode: MyReferral;
+  /** Take an amount, a percent or a venue coupon off a bill. A register needs a manager's PIN while approval is on. */
+  applyVenuePosDiscount: VenuePosOrder;
   /** Approve the Club Admin — the table reads Active from here on. */
   approveClubAdminProfile: ClubAdminProfile;
   /** Add candidates to the CRM as leads. Only QUALIFIED, non-duplicate candidates are added unless allow_unqualified is true. */
@@ -29266,6 +29332,8 @@ export type Mutation = {
   /** Admin approves a request — runs the request type's side effect (e.g. drafts the onboarded host/venue/seller, or applies an ecomm change). */
   approveRequest: ApprovalRequest;
   approveVenue: Venue;
+  /** Approve a refund: UPI goes back through the venue's Razorpay, cash comes out of the open till. */
+  approveVenuePosRefund: VenuePosOrder;
   /** Owner approves a pending booking request — the pod goes live. round: the offer round read (refused when the terms changed since). */
   approveVenueSlotRequest: VenueSlot;
   /** Products portal: approve a partner warehouse so it goes live (usable for shipping). */
@@ -29394,6 +29462,8 @@ export type Mutation = {
   callEcommLeadContact: LeadContactActionResult;
   callHostLeadContact: LeadContactActionResult;
   callVenueLeadContact: LeadContactActionResult;
+  /** Public, rate-limited: a guest calls a staff member from the table's QR page. One open call per table. */
+  callVenueStaff: VenueStaffCall;
   /** Pulls a pre-live offer: everyone enrolled is told and the venue's slot is released. */
   cancelAutoPod: AutoPod;
   cancelAutomationRun: AutomationRun;
@@ -29498,6 +29568,8 @@ export type Mutation = {
   checkSocialPostsQuality: Array<SocialQualityCheckResult>;
   /** Reads each pushed application back from Vobiz and marks it in sync, drifted or unreadable. Vobiz is not changed. */
   checkTelephonyApps: TelephonyApps;
+  /** Ask Razorpay about a waiting UPI payment. It is confirmed only on a capture of exactly the amount. */
+  checkVenuePosUpiPayment: VenuePosPaymentResult;
   /** CI: a runner claims its shard of a dispatched run. */
   claimStressRun: StressClaimResult;
   /** Agent picks up an unassigned chat — announced as a SYSTEM bubble. */
@@ -29507,6 +29579,8 @@ export type Mutation = {
    * attempt always lands on the same row.
    */
   claimUnitTestRun: UnitTestRun;
+  /** A camera device: take or renew the counter of a camera. One device counts a camera at a time. */
+  claimVenueCameraCounter: VenueCameraSource;
   clearAskDuncitHistory: Scalars['Boolean']['output'];
   clearAskDuncitMemory: Scalars['Boolean']['output'];
   /** Removes a sub-category's challenge settings (challenges are then off for it). */
@@ -29531,6 +29605,8 @@ export type Mutation = {
   /** Closes the browser. A running recording is finished first. */
   closeSimulatorSession: SimulatorSession;
   closeSupportChat: SupportChatSession;
+  /** Close a shift with the cash counted. Takings and expected cash are worked out from the bills. */
+  closeVenueShift: VenueShift;
   /** Create a pod under a club the signed-in user administers. */
   clubAdminCreatePod: Pod;
   /** Soft-delete a pod in one of the signed-in user's clubs. */
@@ -29609,6 +29685,8 @@ export type Mutation = {
    * expired challenge is TWO_FACTOR_CHALLENGE_EXPIRED — sign in again.
    */
   completeTwoFactorLogin: AuthPayload;
+  /** Venue owner or a register/manager device: finish a task. Finishing a cleaning task frees the table. */
+  completeVenueStaffTask: VenueStaffTask;
   /** Spend the code from requestContactPhoneChangeOtp and store the number. */
   confirmContactPhoneChange: User;
   /**
@@ -29838,6 +29916,10 @@ export type Mutation = {
   /** Venue owner / venues console: create a food coupon for a venue. */
   createVenueFoodCoupon: VenueFoodCoupon;
   createVenueLead: VenueLead;
+  /** Venue owner or a manager device: a six-digit code (and its QR) that pairs one more device for one role. Replaces this maker's earlier unused code. */
+  createVenuePairingCode: VenuePairingCode;
+  /** Ring up a counter bill. The server prices every line from the menu; a retried create answers with the same bill. */
+  createVenuePosOrder: VenuePosOrder;
   createVenueSlots: Array<VenueSlot>;
   createVideoGenProject: VideoGenProject;
   /** Make a shared version of a finished export. It starts PRIVATE. */
@@ -29907,6 +29989,8 @@ export type Mutation = {
   decideWithdrawal: WalletWithdrawal;
   /** A person's answer to what a run asked. A person in the console only. */
   decideWorkflowApproval: WorkflowApproval;
+  /** Public, rate-limited: refuse a pairing code. It stops working. */
+  declineVenuePairing: Scalars['Boolean']['output'];
   /** Owner declines a pending booking request — the slot frees up again. round: the offer round read. */
   declineVenueSlotRequest: VenueSlot;
   /** Permanently remove an ad request. */
@@ -30168,12 +30252,16 @@ export type Mutation = {
   deleteUserContactAction: Scalars['Boolean']['output'];
   /** Developer-only permanent delete. Re-confirm with your own email + password. Cannot be undone; blocked if the venue still has live pods/booked slots. */
   deleteVenue: Scalars['Boolean']['output'];
+  /** Venue owner or a manager device: take a camera away. Its counts stay in the reports. */
+  deleteVenueCameraSource: Scalars['Boolean']['output'];
   /** The author removes their own text or photo line. */
   deleteVenueChatMessage: Scalars['Boolean']['output'];
   /** Venue owner / venues console: delete a food coupon. Orders that used it keep their record of it. */
   deleteVenueFoodCoupon: Scalars['Boolean']['output'];
   deleteVenueLead: Scalars['Boolean']['output'];
   deleteVenueSlot: Scalars['Boolean']['output'];
+  /** Venue owner or a manager device: take a table off the floor plan. History stays; orders are untouched. */
+  deleteVenueTable: Scalars['Boolean']['output'];
   /** Delete a video and stop its clips. The reel it was edited in stays in Reel Studio. */
   deleteVideoGenProject: Scalars['Boolean']['output'];
   /** Remove a shared version and its figures. The export stays. */
@@ -30424,10 +30512,14 @@ export type Mutation = {
    */
   grantE2eRunAccountRoles: Array<Scalars['String']['output']>;
   handOverAskDuncitConversation: AskDuncitHandoverResult;
+  /** A paired device: say it is alive. Answers a fresh session in the session's last month. */
+  heartbeatVenueDevice: VenueDeviceHeartbeat;
   /** Hire: create the HR record, its first pay revision, and grant the account the Employee console. */
   hireHrEmployee: HrEmployeeProfile;
   /** Keep a salary out of the payout, with a reason. Never your own. */
   holdHrPayrollLine: HrPayrollLine;
+  /** Put a bill on hold. It keeps its id and number. */
+  holdVenuePosOrder: VenuePosOrder;
   /**
    * "Host again": a new draft holding one of the caller's own pods' content
    * (title, description, media, pricing, perks) with no date, slot or attendees,
@@ -30720,6 +30812,8 @@ export type Mutation = {
   markTutorialWatched: TutorialWatchResult;
   /** The member has the thread open and read to the end: the other side sees their face move to the newest line. */
   markVenueChatRead: Scalars['Boolean']['output'];
+  /** Move every line of the source bill onto the target and void the source as merged. Answers the target. */
+  mergeVenuePosOrders: VenuePosOrder;
   /** Write one update to every follower of the club on AiSensy's approved USER_CLUB_MESSAGE template. Once a day per club. The club's admins and club writers only. */
   messageClubWhatsappFollowers: ClubWhatsappFollowerMessageResult;
   /** Deep-analyses a pod's content against community guidelines before publishing. */
@@ -30743,6 +30837,8 @@ export type Mutation = {
   moveSocialPostsToDrafts: SocialBulkResult;
   /** A signed-in screen: move one of its venue's paid orders a step forward, if its role may. */
   moveVenueKitchenOrder: VenueKitchenOrder;
+  /** Move a bill to another table, or off any table. The bill never closes because of its table. */
+  moveVenuePosOrderTable: VenuePosOrder;
   /** Mutes a chat you can open. Muting again replaces the length. */
   muteChat: ChatMuteState;
   /** Buyer: the seller's tax invoice (PDF) for one of their own pod-shop orders, once its shipment is booked. */
@@ -30774,6 +30870,8 @@ export type Mutation = {
   notifyPolicyAcceptedUsers: Scalars['Int']['output'];
   /** Admin: offer the place to one matching partner. Nothing on the pod moves yet. */
   offerPodChange: PodChangeRequest;
+  /** Open a shift on a register with its opening cash. A device needs the opening cashier's PIN. */
+  openVenueShift: VenueShift;
   /** Register Duncit's webhook on every linked account, or set its events and secret again. */
   openwaEnsureWebhooks: Array<OpenWaWebhookState>;
   /** Run one WRITE or DESTRUCTIVE capability from the registry; reason is kept in the audit log. */
@@ -30977,6 +31075,12 @@ export type Mutation = {
   /** The member shared the video. Counted once a day per member. */
   recordTutorialShare: TutorialActivityResult;
   recordUserContactAction: UserContactAction;
+  /** A camera device holding the counter: a batch of doorway counts. A batch sent twice counts once. */
+  recordVenueFootfall: VenueFootfallReceipt;
+  /** Record a card payment swiped on the venue's own terminal, with the slip's reference. */
+  recordVenuePosCardPayment: VenuePosPaymentResult;
+  /** Record cash taken at the counter; the change is worked out on the server. */
+  recordVenuePosCashPayment: VenuePosPaymentResult;
   recordWatchVideo: Scalars['Boolean']['output'];
   /** Counts what a page showed. Sent by the websites, only for visitors who allowed analytics. */
   recordWebsiteExperienceEvents: Scalars['Boolean']['output'];
@@ -31052,10 +31156,14 @@ export type Mutation = {
   rejectVenue: Venue;
   /** Host declines the venue's counter: the hold is released and the pod is venue-declined. */
   rejectVenueCounterOffer: Scalars['Boolean']['output'];
+  /** Turn a refund request down. No money moves. */
+  rejectVenuePosRefund: VenuePosOrder;
   /** Rejoin a pod the caller previously backed out of — no payment, until the pod completes. */
   rejoinPod: PodMember;
   /** Finance: release an approved payroll for a pay date (today or up to 60 days ahead). Not by the person who approved it. Salaries are paid through RazorpayX on that day. */
   releaseHrPayrollRun: HrPayrollRun;
+  /** A camera device gives its counter back; the owner or a manager device frees it from whoever holds it. */
+  releaseVenueCameraCounter: Scalars['Boolean']['output'];
   /** Hand a chat back to the bots now. */
   releaseWhatsappBotChat: Scalars['Boolean']['output'];
   /**
@@ -31113,6 +31221,8 @@ export type Mutation = {
   removeUserRole: User;
   /** Venue owner / venues console: remove one role's screen login. Every screen of that role signs out. */
   removeVenueKitchenLogin: VenueKitchenLogin;
+  /** Switch a staff member off so they can no longer approve or open a till. They are never deleted. */
+  removeVenueStaffMember: VenueStaffMember;
   /** Remove a paired computer. Its bridge stops working at once and its waiting clips are cancelled. */
   removeVideoGenDevice: Scalars['Boolean']['output'];
   /** Delete a downloaded model that is not the active one. */
@@ -31127,6 +31237,8 @@ export type Mutation = {
   renameMyRegion: Region;
   /** Rename a channel the bot is in. */
   renameSlackChannel: SlackChannel;
+  /** Venue owner or a manager device: rename a paired device. */
+  renameVenueDevice: VenueDevice;
   /** Queues a render of the saved timeline. Asked twice it is the same job. */
   renderSimulatorVideo: SimulatorRender;
   /** Hand a reviewed report back to the employee to correct; the review is cleared. */
@@ -31214,6 +31326,12 @@ export type Mutation = {
   reportUnitTestFiles: Scalars['Int']['output'];
   /** CI only: per-workspace summaries, replacing what each workspace said before. Answers how many were written. */
   reportUnitTestWorkspaces: Scalars['Int']['output'];
+  /** A camera device holding the counter: its stream was down from → to. */
+  reportVenueStreamGap: Scalars['Boolean']['output'];
+  /** A table camera device holding the counter: tables that became occupied or empty. */
+  reportVenueTableOccupancy: Array<VenueOccupancyResult>;
+  /** Print a ticket again. Nothing new goes to the kitchen. */
+  reprintVenuePosKot: VenueKot;
   /** A STAGING scenario of the steps leading to the session's last error, expecting it not to happen. */
   reproduceClickstreamError: ClickstreamSimulatorScenario;
   /** Send an Aadhaar OTP to the mobile number linked with this Aadhaar (only when myVerificationOptions.aadhaar_otp). Only the last four digits are kept. */
@@ -31373,6 +31491,8 @@ export type Mutation = {
   requestVenueKitEmailOtp: VenueKitOtpRequest;
   /** Public, needs a live email proof. Texts a 6-digit code to a +91 mobile (optional step). */
   requestVenueKitPhoneOtp: VenueKitOtpRequest;
+  /** Ask for money back on a bill, to the original UPI payment or from the cash drawer. It waits for a manager. */
+  requestVenuePosRefund: VenuePosOrder;
   requestWithdrawal: WalletWithdrawal;
   /** Starts a new run with the same inputs. */
   rerunWorkflow: WorkflowRun;
@@ -31489,6 +31609,8 @@ export type Mutation = {
   /** A person gives the session back to AI. */
   resumeSimulatorAutomation: SimulatorSession;
   resumeSimulatorRecording: SimulatorRecording;
+  /** Bring a held bill back, the same bill. */
+  resumeVenuePosOrder: VenuePosOrder;
   resumeWebsiteCampaign: WebsiteCampaign;
   resumeWebsiteOccasion: WebsiteOccasion;
   resumeWorkflowRun: WorkflowRun;
@@ -31597,6 +31719,8 @@ export type Mutation = {
   /** Ends the account's use at once and closes every session signed in with it. */
   revokeSimulatorAccount: SimulatorAccount;
   revokeTeamStructureShare: Scalars['Boolean']['output'];
+  /** Venue owner or a manager device: sign a device out for good. It must be paired again. */
+  revokeVenueDevice: VenueDevice;
   rollbackAskDuncitAction: AskDuncitAction;
   rollbackClickstreamConfig: ClickstreamConfig;
   /** Point every field a run rewrote back at the original file. */
@@ -31622,6 +31746,8 @@ export type Mutation = {
    * stops working the moment it returns — which is the entire point.
    */
   rotateTelemetryApiKey: TelemetrySettings;
+  /** Venue owner or a manager device: a new QR for the table; printed stickers stop working. */
+  rotateVenueTableQr: VenueTable;
   /** Replace the internal key with a new random one, here and in the container. */
   rotateWhisperKey: Scalars['Boolean']['output'];
   /**
@@ -31771,6 +31897,14 @@ export type Mutation = {
   saveTeamStructure: TeamStructure;
   /** Adds or edits an application in Duncit only; Vobiz is not changed until it is pushed. */
   saveTelephonyApp: TelephonyApp;
+  /** Venue owner or a manager device: add a camera (no id) or change one. No username or password is ever accepted. */
+  saveVenueCameraSource: VenueCameraSource;
+  /** Add or change a register: its name, place, the REGISTER device that runs it and its settings (manager approval, printer, card terminal). */
+  saveVenueRegister: VenueRegister;
+  /** Add a counter or kitchen person, or change one's name, role or whether they are active. A PIN is set separately. */
+  saveVenueStaffMember: VenueStaffMember;
+  /** Venue owner or a manager device: add a table (no id) or change one. Status, QR and history are untouched. */
+  saveVenueTable: VenueTable;
   /**
    * Replace one language's subtitles with cues written by hand (in time order,
    * not overlapping, at most 2000). The track becomes READY and EDITED, and is
@@ -31865,6 +31999,8 @@ export type Mutation = {
   sendTestEmail: EmailTestResult;
   /** Post to a venue booking's chat (TEXT, or IMAGE with an uploaded https URL). */
   sendVenueChatMessage: PodMessage;
+  /** Send the lines not sent yet to the kitchen: one ticket per station. A resend sends nothing twice. */
+  sendVenuePosKot: VenuePosKotResult;
   /** Start or schedule a WhatsApp send. Returns immediately; the walk continues in the background. */
   sendWaCampaign: WaCampaign;
   /** Send one test message to one number, through the same path a campaign uses. */
@@ -32113,10 +32249,18 @@ export type Mutation = {
   /** Finance changes someone's payout cycle (null = Duncit's default). The reason is saved in their change log. */
   setUserPayoutCycle: UserPayoutCycleChange;
   setVenueActive: Venue;
+  /** Venue owner or a manager device: an entry camera's counting line, or null to remove it. */
+  setVenueCameraLine: VenueCameraSource;
+  /** Venue owner or a manager device: how a camera's AI runs. */
+  setVenueCameraSettings: VenueCameraSource;
+  /** Pause or resume a camera (owner or manager device); or the camera device reporting its stream ONLINE, OFFLINE or LOST. */
+  setVenueCameraStatus: VenueCameraSource;
   /** Onboarding review: how long before a pod starts a finance-negative pod at this venue is auto-cancelled, and what its attendees are refunded. */
   setVenueCancellationTrigger: Venue;
   /** venue_commission_pct: null puts the venue back on Finance's default; leaving it out changes nothing. exact: true makes 0 a real 0%. */
   setVenueDeductions: Venue;
+  /** Venue owner or a manager device: change what a paired device may do. Takes effect on its next call. */
+  setVenueDeviceRole: VenueDevice;
   /** Venue owner / venues console: switch a food coupon on or off. */
   setVenueFoodCouponActive: VenueFoodCoupon;
   /** Venue owner / venues console: move a paid order forward. */
@@ -32127,6 +32271,8 @@ export type Mutation = {
   setVenueKitInterestStatus: VenueKitInterest;
   /** Venue owner / venues console: set or change one role's screen login. Every screen of that role signs out. */
   setVenueKitchenLogin: VenueKitchenLogin;
+  /** Move a kitchen ticket forward: NEW, PREPARING, READY, SERVED. Never back. */
+  setVenueKotStatus: VenueKot;
   /**
    * The venue's venue-offer pricing switches — whether a price offered for it
    * already includes its GST and Duncit's commission. Each field sent is
@@ -32137,6 +32283,12 @@ export type Mutation = {
   setVenuePricingInclusion: Venue;
   /** Venues console: whether this venue's refundable deposits carry GST with the rent (default on). */
   setVenueRentalDepositGst: VenueRentalDepositGst;
+  /** Set or change a staff member's 4 to 6 digit PIN, and clear a lock. Typed by the person, never by an assistant. */
+  setVenueStaffPin: VenueStaffMember;
+  /** Venue owner or a register/manager device: set a table's seating status. Never touches an order or a payment. */
+  setVenueTableStatus: VenueTable;
+  /** Venue owner or a manager device: the tables a table camera watches. */
+  setVenueTableZones: VenueCameraSource;
   /** PRIVATE at once. PUBLIC at once for a manager; for anyone else it waits for a manager in Approvals. */
   setVideoGenShareVisibility: VideoGenShare;
   /** Everybody gets this variant from now on; null runs the test again. A running campaign changes at once. */
@@ -32282,6 +32434,8 @@ export type Mutation = {
    * One console-started run at a time.
    */
   startUnitTestRun: UnitTestRunStartResult;
+  /** Show a single-use UPI QR for exactly this amount, on the venue's own Razorpay account. */
+  startVenuePosUpiPayment: VenuePosPaymentResult;
   /**
    * Compress an already direct-uploaded ImageKit video with FFmpeg and re-upload
    * the result. Poll videoCompressionJob(job_id) for the real percentage.
@@ -32563,6 +32717,8 @@ export type Mutation = {
   syncSocialAccount: SocialAccount;
   /** Points the named staging hosts at whatever production holds. Never writes production. */
   syncStagingDns: DnsSyncResult;
+  /** Send the cash sales a register made offline. Each is applied once; card and UPI sales are refused. */
+  syncVenuePosOfflineSales: Array<VenuePosOfflineSaleResult>;
   /** Read from AiSensy now what happened to a WhatsApp campaign's messages. */
   syncWhatsappCampaign: Campaign;
   /**
@@ -33008,6 +33164,8 @@ export type Mutation = {
   /** Super Admin: change the Venue Kit plan every surface shows. */
   updateVenueKitOffer: VenueKitOffer;
   updateVenueLead: VenueLead;
+  /** Replace the bill's unsent lines; void sent lines with a manager's approval. */
+  updateVenuePosOrderLines: VenuePosOrder;
   /** Owner or admin saves the venue's pricing. Existing bookings keep their frozen price. */
   updateVenuePricing: VenuePricing;
   /** Owner (or admin) updates operating hours, weekly-off, holidays + booking rules. */
@@ -33128,6 +33286,8 @@ export type Mutation = {
   /** Loyalty: cancel an unredeemed card so it can never pay out. */
   voidPhysicalGiftCard: PhysicalGiftCardAdminCard;
   voidPodChallengeScore: PodChallenge;
+  /** Void a bill nothing was paid on, with a manager's approval. Paid money comes back only through a refund. */
+  voidVenuePosOrder: VenuePosOrder;
   /** Thumbs up/down a review. vote: 1 up, -1 down, 0 clears. */
   voteProductReview: ProductReview;
   /** Start linking one more WhatsApp account; read its QR with waQr, or ask for a code with waPairingCode. Refused once the most accounts are linked. */
@@ -33274,6 +33434,18 @@ export type MutationAcceptVenueCounterOfferArgs = {
   pod_id: Scalars['ID']['input'];
   pod_terms?: InputMaybe<VenueOfferPodTermsInput>;
   round?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type MutationAcceptVenuePairingArgs = {
+  code: Scalars['String']['input'];
+  device: VenuePairingDeviceInput;
+};
+
+
+export type MutationAcceptVenueStaffTaskArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -33757,6 +33929,12 @@ export type MutationApplyReferralCodeArgs = {
 };
 
 
+export type MutationApplyVenuePosDiscountArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: ApplyVenuePosDiscountInput;
+};
+
+
 export type MutationApproveClubAdminProfileArgs = {
   id: Scalars['ID']['input'];
   notes?: InputMaybe<Scalars['String']['input']>;
@@ -33825,6 +34003,12 @@ export type MutationApproveVenueArgs = {
   notes?: InputMaybe<Scalars['String']['input']>;
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
   venue_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationApproveVenuePosRefundArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: DecideVenuePosRefundInput;
 };
 
 
@@ -34102,6 +34286,11 @@ export type MutationCallVenueLeadContactArgs = {
 };
 
 
+export type MutationCallVenueStaffArgs = {
+  qr_token: Scalars['String']['input'];
+};
+
+
 export type MutationCancelAutoPodArgs = {
   auto_pod_doc_id: Scalars['ID']['input'];
   reason?: InputMaybe<Scalars['String']['input']>;
@@ -34338,6 +34527,12 @@ export type MutationCheckSocialPostsQualityArgs = {
 };
 
 
+export type MutationCheckVenuePosUpiPaymentArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: CheckVenuePosUpiPaymentInput;
+};
+
+
 export type MutationClaimStressRunArgs = {
   input: ClaimStressRunInput;
 };
@@ -34350,6 +34545,12 @@ export type MutationClaimSupportChatArgs = {
 
 export type MutationClaimUnitTestRunArgs = {
   input: ClaimUnitTestRunInput;
+};
+
+
+export type MutationClaimVenueCameraCounterArgs = {
+  deviceSession: Scalars['String']['input'];
+  id: Scalars['ID']['input'];
 };
 
 
@@ -34393,6 +34594,12 @@ export type MutationCloseSimulatorSessionArgs = {
 
 export type MutationCloseSupportChatArgs = {
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationCloseVenueShiftArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: CloseVenueShiftInput;
 };
 
 
@@ -34481,6 +34688,12 @@ export type MutationCompleteSocialConnectionArgs = {
 
 export type MutationCompleteTwoFactorLoginArgs = {
   input: TwoFactorLoginInput;
+};
+
+
+export type MutationCompleteVenueStaffTaskArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -35222,6 +35435,18 @@ export type MutationCreateVenueLeadArgs = {
 };
 
 
+export type MutationCreateVenuePairingCodeArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: CreateVenuePairingCodeInput;
+};
+
+
+export type MutationCreateVenuePosOrderArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: CreateVenuePosOrderInput;
+};
+
+
 export type MutationCreateVenueSlotsArgs = {
   input: BulkCreateVenueSlotsInput;
 };
@@ -35403,6 +35628,11 @@ export type MutationDecideWithdrawalArgs = {
 export type MutationDecideWorkflowApprovalArgs = {
   id: Scalars['ID']['input'];
   input: WorkflowApprovalDecisionInput;
+};
+
+
+export type MutationDeclineVenuePairingArgs = {
+  code: Scalars['String']['input'];
 };
 
 
@@ -36192,6 +36422,12 @@ export type MutationDeleteVenueArgs = {
 };
 
 
+export type MutationDeleteVenueCameraSourceArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteVenueChatMessageArgs = {
   message_id: Scalars['ID']['input'];
 };
@@ -36209,6 +36445,12 @@ export type MutationDeleteVenueLeadArgs = {
 
 export type MutationDeleteVenueSlotArgs = {
   slot_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteVenueTableArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -36844,6 +37086,11 @@ export type MutationHandOverAskDuncitConversationArgs = {
 };
 
 
+export type MutationHeartbeatVenueDeviceArgs = {
+  deviceSession: Scalars['String']['input'];
+};
+
+
 export type MutationHireHrEmployeeArgs = {
   input: HireHrEmployeeInput;
 };
@@ -36852,6 +37099,12 @@ export type MutationHireHrEmployeeArgs = {
 export type MutationHoldHrPayrollLineArgs = {
   line_id: Scalars['ID']['input'];
   reason: Scalars['String']['input'];
+};
+
+
+export type MutationHoldVenuePosOrderArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: VenuePosOrderStepInput;
 };
 
 
@@ -37391,6 +37644,12 @@ export type MutationMarkVenueChatReadArgs = {
 };
 
 
+export type MutationMergeVenuePosOrdersArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: MergeVenuePosOrdersInput;
+};
+
+
 export type MutationMessageClubWhatsappFollowersArgs = {
   club_id: Scalars['ID']['input'];
   input: ClubWhatsappFollowerMessageInput;
@@ -37444,6 +37703,12 @@ export type MutationMoveVenueKitchenOrderArgs = {
 };
 
 
+export type MutationMoveVenuePosOrderTableArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: MoveVenuePosOrderTableInput;
+};
+
+
 export type MutationMuteChatArgs = {
   duration: ChatMuteDuration;
   id: Scalars['ID']['input'];
@@ -37488,6 +37753,12 @@ export type MutationNotifyPolicyAcceptedUsersArgs = {
 
 export type MutationOfferPodChangeArgs = {
   input: OfferPodChangeInput;
+};
+
+
+export type MutationOpenVenueShiftArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: OpenVenueShiftInput;
 };
 
 
@@ -37947,6 +38218,26 @@ export type MutationRecordUserContactActionArgs = {
 };
 
 
+export type MutationRecordVenueFootfallArgs = {
+  batch_id: Scalars['String']['input'];
+  deviceSession: Scalars['String']['input'];
+  events: Array<VenueFootfallEventInput>;
+  source_id: Scalars['ID']['input'];
+};
+
+
+export type MutationRecordVenuePosCardPaymentArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: RecordVenuePosCardPaymentInput;
+};
+
+
+export type MutationRecordVenuePosCashPaymentArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: RecordVenuePosCashPaymentInput;
+};
+
+
 export type MutationRecordWatchVideoArgs = {
   report: WatchVideoReport;
 };
@@ -38131,6 +38422,12 @@ export type MutationRejectVenueCounterOfferArgs = {
 };
 
 
+export type MutationRejectVenuePosRefundArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: RejectVenuePosRefundInput;
+};
+
+
 export type MutationRejoinPodArgs = {
   pod_doc_id: Scalars['ID']['input'];
 };
@@ -38141,6 +38438,12 @@ export type MutationReleaseHrPayrollRunArgs = {
   id: Scalars['ID']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
   pay_on: Scalars['String']['input'];
+};
+
+
+export type MutationReleaseVenueCameraCounterArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -38296,6 +38599,13 @@ export type MutationRemoveVenueKitchenLoginArgs = {
 };
 
 
+export type MutationRemoveVenueStaffMemberArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  staff_id: Scalars['ID']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRemoveVideoGenDeviceArgs = {
   id: Scalars['ID']['input'];
 };
@@ -38339,6 +38649,13 @@ export type MutationRenameMyRegionArgs = {
 
 export type MutationRenameSlackChannelArgs = {
   channel: Scalars['ID']['input'];
+  name: Scalars['String']['input'];
+};
+
+
+export type MutationRenameVenueDeviceArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  device_id: Scalars['ID']['input'];
   name: Scalars['String']['input'];
 };
 
@@ -38486,6 +38803,27 @@ export type MutationReportUnitTestFilesArgs = {
 
 export type MutationReportUnitTestWorkspacesArgs = {
   input: ReportUnitTestWorkspacesInput;
+};
+
+
+export type MutationReportVenueStreamGapArgs = {
+  deviceSession: Scalars['String']['input'];
+  from: Scalars['String']['input'];
+  source_id: Scalars['ID']['input'];
+  to: Scalars['String']['input'];
+};
+
+
+export type MutationReportVenueTableOccupancyArgs = {
+  deviceSession: Scalars['String']['input'];
+  source_id: Scalars['ID']['input'];
+  updates: Array<VenueOccupancyUpdateInput>;
+};
+
+
+export type MutationReprintVenuePosKotArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  kot_id: Scalars['ID']['input'];
 };
 
 
@@ -38656,6 +38994,12 @@ export type MutationRequestVenueKitEmailOtpArgs = {
 
 export type MutationRequestVenueKitPhoneOtpArgs = {
   input: VenueKitPhoneOtpInput;
+};
+
+
+export type MutationRequestVenuePosRefundArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: RequestVenuePosRefundInput;
 };
 
 
@@ -38906,6 +39250,12 @@ export type MutationResumeSimulatorAutomationArgs = {
 
 export type MutationResumeSimulatorRecordingArgs = {
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationResumeVenuePosOrderArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: VenuePosOrderStepInput;
 };
 
 
@@ -39224,6 +39574,12 @@ export type MutationRevokeTeamStructureShareArgs = {
 };
 
 
+export type MutationRevokeVenueDeviceArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  device_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRollbackAskDuncitActionArgs = {
   id: Scalars['ID']['input'];
   surface?: InputMaybe<AskDuncitSurface>;
@@ -39264,6 +39620,12 @@ export type MutationRotateOnboardingApiKeyArgs = {
 export type MutationRotateSimulatorAccountArgs = {
   id: Scalars['ID']['input'];
   input: SimulatorAccountRotateInput;
+};
+
+
+export type MutationRotateVenueTableQrArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -39608,6 +39970,32 @@ export type MutationSaveTelephonyAppArgs = {
 };
 
 
+export type MutationSaveVenueCameraSourceArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: SaveVenueCameraSourceInput;
+};
+
+
+export type MutationSaveVenueRegisterArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: SaveVenueRegisterInput;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSaveVenueStaffMemberArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: SaveVenueStaffMemberInput;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSaveVenueTableArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: SaveVenueTableInput;
+};
+
+
 export type MutationSaveVideoCaptionsArgs = {
   cues: Array<VideoCaptionCueInput>;
   language: TutorialLanguage;
@@ -39855,6 +40243,12 @@ export type MutationSendVenueChatMessageArgs = {
   pod_id: Scalars['ID']['input'];
   text?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<PodMessageType>;
+};
+
+
+export type MutationSendVenuePosKotArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: VenuePosOrderStepInput;
 };
 
 
@@ -40521,6 +40915,27 @@ export type MutationSetVenueActiveArgs = {
 };
 
 
+export type MutationSetVenueCameraLineArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+  line?: InputMaybe<VenueCountingLineInput>;
+};
+
+
+export type MutationSetVenueCameraSettingsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+  settings: VenueCameraSettingsInput;
+};
+
+
+export type MutationSetVenueCameraStatusArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+  status: VenueCameraStatus;
+};
+
+
 export type MutationSetVenueCancellationTriggerArgs = {
   refund_tiers: Array<VenueCancellationRefundTierInput>;
   trigger_hours: Scalars['Int']['input'];
@@ -40533,6 +40948,13 @@ export type MutationSetVenueDeductionsArgs = {
   venue_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   venue_doc_id: Scalars['ID']['input'];
   venue_share_pct: Scalars['Float']['input'];
+};
+
+
+export type MutationSetVenueDeviceRoleArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  device_id: Scalars['ID']['input'];
+  role: VenueDeviceRole;
 };
 
 
@@ -40564,6 +40986,13 @@ export type MutationSetVenueKitchenLoginArgs = {
 };
 
 
+export type MutationSetVenueKotStatusArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  kot_id: Scalars['ID']['input'];
+  status: VenueKotStatus;
+};
+
+
 export type MutationSetVenuePricingInclusionArgs = {
   input: VenuePricingInclusionInput;
   venue_doc_id: Scalars['ID']['input'];
@@ -40573,6 +41002,27 @@ export type MutationSetVenuePricingInclusionArgs = {
 export type MutationSetVenueRentalDepositGstArgs = {
   charge_gst: Scalars['Boolean']['input'];
   venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetVenueStaffPinArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: SetVenueStaffPinInput;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetVenueTableStatusArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+  status: VenueTableStatus;
+};
+
+
+export type MutationSetVenueTableZonesArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+  zones: Array<VenueTableZoneInput>;
 };
 
 
@@ -40863,6 +41313,12 @@ export type MutationStartSupportChatArgs = {
 export type MutationStartTruecallerWebLoginArgs = {
   intent: TruecallerIntent;
   lang?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationStartVenuePosUpiPaymentArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: StartVenuePosUpiPaymentInput;
 };
 
 
@@ -41640,6 +42096,12 @@ export type MutationSyncSocialAccountArgs = {
 
 export type MutationSyncStagingDnsArgs = {
   ids: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationSyncVenuePosOfflineSalesArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: SyncVenuePosOfflineSalesInput;
 };
 
 
@@ -43131,6 +43593,12 @@ export type MutationUpdateVenueLeadArgs = {
 };
 
 
+export type MutationUpdateVenuePosOrderLinesArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: UpdateVenuePosOrderLinesInput;
+};
+
+
 export type MutationUpdateVenuePricingArgs = {
   input: VenuePricingInput;
   venue_id: Scalars['ID']['input'];
@@ -43463,6 +43931,12 @@ export type MutationVoidPhysicalGiftCardArgs = {
 export type MutationVoidPodChallengeScoreArgs = {
   event_id: Scalars['ID']['input'];
   reason?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationVoidVenuePosOrderArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: VoidVenuePosOrderInput;
 };
 
 
@@ -45328,6 +45802,15 @@ export type OpenAiUsageLogTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<OpenAiUsageLog>;
   total: Scalars['Int']['output'];
+};
+
+export type OpenVenueShiftInput = {
+  /** Required on a device: the cashier opening the till, with their PIN. */
+  cashier?: InputMaybe<VenuePosApprovalInput>;
+  client_op_id: Scalars['String']['input'];
+  /** Left out: what the last shift on this register counted. */
+  opening_cash_paise?: InputMaybe<Scalars['Int']['input']>;
+  register_id: Scalars['ID']['input'];
 };
 
 export type OpenWaAccount = {
@@ -55091,6 +55574,8 @@ export type Query = {
   previewTelephonyApp: TelephonyPushPreview;
   /** Public: what a coupon code would do to a cart. Places nothing and counts nothing. */
   previewVenueFoodCoupon: VenueFoodCouponPreview;
+  /** Public, rate-limited: what a pairing code would join, so the new phone can review it before accepting. */
+  previewVenuePairing: VenuePairingPreview;
   /** Public: the apps read it to time the cart nudge. */
   productCartSettings: ProductCartSettings;
   productElement: ProductElementDetail;
@@ -56076,12 +56561,20 @@ export type Query = {
   venueAvailableSlots: Array<VenueSlot>;
   /** Bookable days and times between two dates (YYYY-MM-DD, at most 62 days). */
   venueBookingCalendar: VenueBookingCalendar;
+  /** Venue owner, a manager device, or the camera device that runs it: one camera. */
+  venueCameraSource: VenueCameraSource;
+  /** Venue owner, a manager device, or a camera device (its own cameras only): the venue's cameras, by tab, with counts. */
+  venueCameraSources: VenueCameraSourceList;
   /** One page of the thread, oldest first: the newest `limit` before `before`. Reading the newest page marks the thread read unless mark_read is false. */
   venueChatMessages: Array<PodMessage>;
   /** A venue booking's chat — only its hosts and the venue's owner may read it. */
   venueChatRoom: VenueChatRoom;
   /** Venue owner: a counter to a pending offer, priced for that booking's own window before it is sent. */
   venueCounterQuote: VenueOfferQuoteResult;
+  /** Venue owner or a manager device: the venue's paired devices, grouped, with who is online. */
+  venueDevices: VenueDeviceList;
+  /** Venue owner or a manager device: average stay and tables in use. */
+  venueFloorStats: VenueFloorStats;
   /** Venue owner / venues console: the food coupons of one venue. */
   venueFoodCouponsTable: VenueFoodCouponTablePage;
   /** Public: one order, for whoever holds its access key (or the account that placed it). */
@@ -56094,6 +56587,8 @@ export type Query = {
   venueFoodRating: VenueFoodRating;
   /** Venue owner / venues console: the food dashboard of one venue. days 0 = all time. */
   venueFoodStats: VenueFoodStats;
+  /** Venue owner or a manager device: people in and out over a range, by hour, with people inside now and the busiest hour. tz defaults to the admin's zone. */
+  venueFootfall: VenueFootfall;
   /**  Admin-only: health for a specific venue.  */
   venueHealth?: Maybe<HealthScore>;
   /** Fees & Minimum Spend of the given APPROVED, active venues, in the order asked (at most 200 ids). Active hosts only — empty for anyone else. */
@@ -56118,6 +56613,8 @@ export type Query = {
   venueOfferCalendar: VenueBookingCalendar;
   /** Prices an offer at a venue and checks it can be sent (venue open, time free, guests fit). */
   venueOfferQuote: VenueOfferQuoteResult;
+  /** The kitchen's Orders board: paid QR food orders and counter kitchen tickets, with Active, Ready and Served-today counts and the oldest active age. */
+  venueOrdersBoard: VenueOrdersBoard;
   venueOwnerStats: VenueOwnerStats;
   /** Pods at the caller's venues, all states incl. cancelled. venue_id narrows to one owned venue. */
   venuePods: Array<VenuePod>;
@@ -56126,6 +56623,12 @@ export type Query = {
    * venues — the list is capped at 500 rows, these numbers are not.
    */
   venuePodsSummary: VenuePodSummary;
+  /** The menu a register rings from: every dish with its station, sizes and modifiers, prices in paise, and what is sold out. */
+  venuePosMenu: VenuePosMenu;
+  /** One counter bill with its lines, payments, refunds and what its receipt prints. */
+  venuePosOrder: VenuePosOrder;
+  /** One Orders tab of counter bills (open, held, paid or void) with every tab's count, newest first. */
+  venuePosOrders: VenuePosOrderList;
   /** Prices a window at the venue. draft = the owner's unsaved pricing (preview). */
   venuePriceQuote: VenuePriceBreakdown;
   /** A venue's pricing — Create Pod and the Venue Pricing Module both read it. */
@@ -56136,11 +56639,19 @@ export type Query = {
    * Venues and Hosts consoles say it in their hints.
    */
   venuePricingInclusionDefaults: VenuePricingInclusionDefaults;
+  /** The venue's registers (tills): name, place, the device that runs each, its settings and its open shift. */
+  venueRegisters: Array<VenueRegister>;
   venueRegistrationConfig: VenueRegistrationConfig;
   /** Venue owner or venues console: the venue's rental bookings. */
   venueRentalBookingsTable: RentalBookingTablePage;
   /** Venue owner or venues console: the venue's rental numbers. */
   venueRentalStats: RentalVenueStats;
+  /** The venue's own sales (counter bills and paid QR food orders) between two days: total, paid orders, average bill, by method, by hour, against the days before. */
+  venueSalesReport: VenueSalesReport;
+  /** One shift with its takings by method, expected and counted cash, and the difference. An open shift's figures are live. */
+  venueShift: VenueShift;
+  /** A venue's shifts, newest first, with their cash figures. A register device sees its own till's shifts only. */
+  venueShifts: Array<VenueShift>;
   /** Owner: one request with its earnings, for the decision page linked from the request email. */
   venueSlotDecision: VenueSlotDecision;
   /** Owner: how many of those requests wait on the venue's answer (the console's sidebar badge). */
@@ -56148,6 +56659,20 @@ export type Query = {
   /** Owner: pending booking requests across their venues (or one venue). */
   venueSlotRequests: Array<VenueSlotRequest>;
   venueSlots: Array<VenueSlot>;
+  /** The venue's counter and kitchen people with their roles and whether their PIN is set or locked. PINs are never returned. */
+  venueStaffMembers: Array<VenueStaffMember>;
+  /** Venue owner or a register/manager device: the staff's tasks (open and taken by default) with today's counts. */
+  venueStaffTasks: VenueStaffTaskList;
+  /** Venue owner or a device that sees tables: one table with its recent history. */
+  venueTable: VenueTableDetail;
+  /** Public, rate-limited: the venue and table a QR sticker names, so the menu page fills the table in. Null for a sticker that no longer works. */
+  venueTableByQr?: Maybe<VenueTableQr>;
+  /** Venue owner or a manager device: the table's QR picture and the menu address it opens. Needs food turned on at the venue. */
+  venueTableQrCode: VenueTableQrCode;
+  /** Venue owner or a device that sees tables: the floor plan (one floor, or all) with a count per status. */
+  venueTables: VenueTableList;
+  /** Today's sales so far against yesterday, with the bills still open or held and the refunds waiting for approval. */
+  venueTodaySummary: VenueTodaySummary;
   venues: Array<Venue>;
   /** Venues console: approved venues still waiting for their pricing (not bookable). */
   venuesNeedingPricingSetup: Array<VenuePricingSetupGap>;
@@ -61295,6 +61820,11 @@ export type QueryPreviewVenueFoodCouponArgs = {
 };
 
 
+export type QueryPreviewVenuePairingArgs = {
+  code: Scalars['String']['input'];
+};
+
+
 export type QueryProductElementArgs = {
   filter?: InputMaybe<ProductAnalyticsFilter>;
   key: Scalars['String']['input'];
@@ -63199,6 +63729,19 @@ export type QueryVenueBookingCalendarArgs = {
 };
 
 
+export type QueryVenueCameraSourceArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueCameraSourcesArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  kind?: InputMaybe<VenueCameraKindFilter>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenueChatMessagesArgs = {
   before?: InputMaybe<Scalars['String']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -63215,6 +63758,20 @@ export type QueryVenueChatRoomArgs = {
 export type QueryVenueCounterQuoteArgs = {
   slot_id: Scalars['ID']['input'];
   terms: VenueOfferTermsInput;
+};
+
+
+export type QueryVenueDevicesArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueFloorStatsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -63249,6 +63806,16 @@ export type QueryVenueFoodRatingArgs = {
 
 export type QueryVenueFoodStatsArgs = {
   days?: InputMaybe<Scalars['Int']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueFootfallArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  from: Scalars['String']['input'];
+  source_id?: InputMaybe<Scalars['ID']['input']>;
+  to: Scalars['String']['input'];
+  tz?: InputMaybe<Scalars['String']['input']>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -63316,6 +63883,12 @@ export type QueryVenueOfferQuoteArgs = {
 };
 
 
+export type QueryVenueOrdersBoardArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenueOwnerStatsArgs = {
   venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -63331,6 +63904,29 @@ export type QueryVenuePodsSummaryArgs = {
 };
 
 
+export type QueryVenuePosMenuArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenuePosOrderArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenuePosOrdersArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  since?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<VenuePosOrderStatus>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenuePriceQuoteArgs = {
   booking: InstantBookingInput;
   draft?: InputMaybe<VenuePricingInput>;
@@ -63343,6 +63939,12 @@ export type QueryVenuePricingArgs = {
 };
 
 
+export type QueryVenueRegistersArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenueRentalBookingsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   venue_id: Scalars['ID']['input'];
@@ -63350,6 +63952,29 @@ export type QueryVenueRentalBookingsTableArgs = {
 
 
 export type QueryVenueRentalStatsArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueSalesReportArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+  tz?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueShiftArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueShiftsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  register_id?: InputMaybe<Scalars['ID']['input']>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -63372,6 +63997,49 @@ export type QueryVenueSlotRequestsArgs = {
 export type QueryVenueSlotsArgs = {
   from?: InputMaybe<Scalars['String']['input']>;
   to?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueStaffMembersArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueStaffTasksArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<VenueStaffTaskStatus>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueTableArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueTableByQrArgs = {
+  qr_token: Scalars['String']['input'];
+};
+
+
+export type QueryVenueTableQrCodeArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueTablesArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  floor?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueTodaySummaryArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -64317,6 +64985,21 @@ export type RecordUserContactActionInput = {
   target: Scalars['String']['input'];
   type: AdminContactActionType;
   user_id: Scalars['ID']['input'];
+};
+
+export type RecordVenuePosCardPaymentInput = {
+  amount_paise: Scalars['Int']['input'];
+  /** The reference on the terminal's slip. */
+  card_reference: Scalars['String']['input'];
+  client_op_id: Scalars['String']['input'];
+  order_id: Scalars['ID']['input'];
+};
+
+export type RecordVenuePosCashPaymentInput = {
+  amount_paise: Scalars['Int']['input'];
+  client_op_id: Scalars['String']['input'];
+  order_id: Scalars['ID']['input'];
+  tendered_paise: Scalars['Int']['input'];
 };
 
 export type RecordingUploadLink = {
@@ -65470,6 +66153,13 @@ export type RegressionSuiteDelta = {
   tests_before?: Maybe<Scalars['Int']['output']>;
 };
 
+/** Turning a refund request down moves no money, so it needs no approval. */
+export type RejectVenuePosRefundInput = {
+  order_id: Scalars['ID']['input'];
+  reason?: InputMaybe<Scalars['String']['input']>;
+  refund_id: Scalars['ID']['input'];
+};
+
 export type ReleaseCheck = {
   __typename?: 'ReleaseCheck';
   detail: Scalars['String']['output'];
@@ -66147,6 +66837,17 @@ export type RequestPodShopReturnInput = {
   reason: Scalars['String']['input'];
 };
 
+export type RequestVenuePosRefundInput = {
+  allocation?: InputMaybe<Array<VenuePosRefundAllocationInput>>;
+  amount_paise: Scalars['Int']['input'];
+  client_op_id: Scalars['String']['input'];
+  method: VenuePosRefundMethod;
+  order_id: Scalars['ID']['input'];
+  /** For ORIGINAL_UPI: the payment to refund. Left out, one that can take it all is chosen. */
+  payment_id?: InputMaybe<Scalars['ID']['input']>;
+  reason: Scalars['String']['input'];
+};
+
 export type RequestWithdrawalInput = {
   /** Older apps: accepted only when these details are one of the person's verified accounts. */
   account_holder_name?: InputMaybe<Scalars['String']['input']>;
@@ -66402,6 +67103,61 @@ export type SavePodCalculatorInput = {
   kind?: InputMaybe<Scalars['String']['input']>;
   name: Scalars['String']['input'];
   pods: Array<PodCalculatorPodInput>;
+};
+
+export type SaveVenueCameraSourceInput = {
+  /** Up to 60 characters, e.g. Main door. */
+  area?: InputMaybe<Scalars['String']['input']>;
+  /** Required for a phone camera: a camera phone paired with the venue. */
+  capture_device_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Omit to add a camera. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Make it the area's main entry camera (takes that from any other). */
+  is_primary?: InputMaybe<Scalars['Boolean']['input']>;
+  kind: VenueCameraKind;
+  /** 1 to 60 characters. */
+  name: Scalars['String']['input'];
+  /** Required for a network camera; must be empty for a phone camera. */
+  network?: InputMaybe<VenueCameraNetworkInput>;
+  /** A camera phone or AI processor paired with the venue; defaults to the capture phone. */
+  processor_device_id?: InputMaybe<Scalars['ID']['input']>;
+  purpose: VenueCameraPurpose;
+  venue_id: Scalars['ID']['input'];
+};
+
+export type SaveVenueRegisterInput = {
+  active?: InputMaybe<Scalars['Boolean']['input']>;
+  device_id?: InputMaybe<Scalars['ID']['input']>;
+  location?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  register_id?: InputMaybe<Scalars['ID']['input']>;
+  settings?: InputMaybe<VenueRegisterSettingsInput>;
+};
+
+export type SaveVenueStaffMemberInput = {
+  active?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
+  role: VenueStaffRole;
+  /** Leave out to add someone. */
+  staff_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type SaveVenueTableInput = {
+  /** Up to 40 characters. */
+  area?: InputMaybe<Scalars['String']['input']>;
+  /** Only the switches sent change. */
+  automations?: InputMaybe<VenueTableAutomationsInput>;
+  /** Up to 40 characters. */
+  floor?: InputMaybe<Scalars['String']['input']>;
+  /** Omit to add a table. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** 1 to 12 letters, numbers, spaces, - or _. Unique per venue. */
+  label: Scalars['String']['input'];
+  /** 1 to 50. */
+  seats: Scalars['Int']['input'];
+  /** 0 to 9999. */
+  sort?: InputMaybe<Scalars['Int']['input']>;
+  venue_id: Scalars['ID']['input'];
 };
 
 /** Sort order for the viewer's saved pods. RECENT = most recently saved first. */
@@ -66792,6 +67548,12 @@ export type SetVenueKitchenLoginInput = {
   password: Scalars['String']['input'];
   role: VenueKitchenRole;
   venue_id: Scalars['ID']['input'];
+};
+
+export type SetVenueStaffPinInput = {
+  /** 4 to 6 digits. */
+  pin: Scalars['String']['input'];
+  staff_id: Scalars['ID']['input'];
 };
 
 /** The link a share should hand out. */
@@ -73025,6 +73787,12 @@ export type StartRecordedUserCallInput = {
   user_id: Scalars['ID']['input'];
 };
 
+export type StartVenuePosUpiPaymentInput = {
+  amount_paise: Scalars['Int']['input'];
+  client_op_id: Scalars['String']['input'];
+  order_id: Scalars['ID']['input'];
+};
+
 export type StatusCount = {
   __typename?: 'StatusCount';
   count: Scalars['Int']['output'];
@@ -76438,6 +77206,11 @@ export type SurveyTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<Survey>;
   total: Scalars['Int']['output'];
+};
+
+export type SyncVenuePosOfflineSalesInput = {
+  register_id: Scalars['ID']['input'];
+  sales: Array<VenuePosOfflineSaleInput>;
 };
 
 /**
@@ -80059,6 +80832,19 @@ export type UpdateVenueFoodCouponInput = {
   valid_until?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type UpdateVenuePosOrderLinesInput = {
+  approval?: InputMaybe<VenuePosApprovalInput>;
+  client_op_id: Scalars['String']['input'];
+  expected_version?: InputMaybe<Scalars['Int']['input']>;
+  guests?: InputMaybe<Scalars['Int']['input']>;
+  /** The unsent lines as they should now be. */
+  lines: Array<VenuePosLineInput>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  order_id: Scalars['ID']['input'];
+  /** Sent lines to void (needs approval). */
+  void_line_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+};
+
 export type UpdateVenueSlotInput = {
   block?: InputMaybe<Scalars['Boolean']['input']>;
   end_at?: InputMaybe<Scalars['String']['input']>;
@@ -81188,6 +81974,140 @@ export type VenueBookingTermsRow = {
   venue_payout: Scalars['Float']['output'];
 };
 
+export type VenueCameraCodec =
+  | 'H264'
+  | 'H265'
+  | 'MJPEG';
+
+export type VenueCameraCounts = {
+  __typename?: 'VenueCameraCounts';
+  all: Scalars['Int']['output'];
+  ip: Scalars['Int']['output'];
+  phones: Scalars['Int']['output'];
+};
+
+/** How a camera is reached. Nothing here signs in: a network camera's username and password stay on the phone that opens it. */
+export type VenueCameraKind =
+  | 'IP'
+  /** One channel of a network video recorder. */
+  | 'NVR_CHANNEL'
+  /** The phone's own camera. */
+  | 'PHONE'
+  | 'RTSP';
+
+/** The camera list's tabs. */
+export type VenueCameraKindFilter =
+  | 'ALL'
+  /** IP, RTSP and recorder channels. */
+  | 'IP'
+  | 'PHONE';
+
+/** Where a network camera is on the venue's own network. Never a username or a password. */
+export type VenueCameraNetwork = {
+  __typename?: 'VenueCameraNetwork';
+  channel?: Maybe<Scalars['Int']['output']>;
+  codec?: Maybe<VenueCameraCodec>;
+  fps?: Maybe<Scalars['Int']['output']>;
+  height?: Maybe<Scalars['Int']['output']>;
+  /** A private LAN address or a local host name. */
+  host: Scalars['String']['output'];
+  onvif_port?: Maybe<Scalars['Int']['output']>;
+  /** The stream path, e.g. /stream1. */
+  path: Scalars['String']['output'];
+  port: Scalars['Int']['output'];
+  profile: Scalars['String']['output'];
+  recorder_name: Scalars['String']['output'];
+  width?: Maybe<Scalars['Int']['output']>;
+};
+
+export type VenueCameraNetworkInput = {
+  /** Required for a recorder channel; 1 to 256. */
+  channel?: InputMaybe<Scalars['Int']['input']>;
+  codec?: InputMaybe<VenueCameraCodec>;
+  fps?: InputMaybe<Scalars['Int']['input']>;
+  height?: InputMaybe<Scalars['Int']['input']>;
+  /** A private LAN address (10.x, 172.16-31.x, 192.168.x) or a local host name. No username or password. */
+  host: Scalars['String']['input'];
+  onvif_port?: InputMaybe<Scalars['Int']['input']>;
+  /** Starts with /. No username or password. */
+  path?: InputMaybe<Scalars['String']['input']>;
+  /** Defaults to 554. */
+  port?: InputMaybe<Scalars['Int']['input']>;
+  profile?: InputMaybe<Scalars['String']['input']>;
+  recorder_name?: InputMaybe<Scalars['String']['input']>;
+  width?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** What the camera watches. */
+export type VenueCameraPurpose =
+  /** A doorway: people in and out at a counting line. */
+  | 'ENTRY'
+  /** Tables: whether each watched table is occupied. */
+  | 'TABLES';
+
+/** How a camera's AI runs on the phone. */
+export type VenueCameraSettings = {
+  __typename?: 'VenueCameraSettings';
+  auto_reconnect: Scalars['Boolean']['output'];
+  /** 5, 10 or 15. */
+  fps: Scalars['Int']['output'];
+  microphone: Scalars['Boolean']['output'];
+  /** Clips stay on the phone; they are never sent to Duncit. */
+  save_clips: Scalars['Boolean']['output'];
+  /** Only counts and table status leave the phone. */
+  sync_counts_only: Scalars['Boolean']['output'];
+};
+
+export type VenueCameraSettingsInput = {
+  auto_reconnect?: InputMaybe<Scalars['Boolean']['input']>;
+  /** 5, 10 or 15. */
+  fps: Scalars['Int']['input'];
+  microphone?: InputMaybe<Scalars['Boolean']['input']>;
+  save_clips?: InputMaybe<Scalars['Boolean']['input']>;
+  sync_counts_only?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** A camera a venue's on-device AI watches. */
+export type VenueCameraSource = {
+  __typename?: 'VenueCameraSource';
+  area: Scalars['String']['output'];
+  /** The phone that films (phone cameras). */
+  capture_device_id?: Maybe<Scalars['ID']['output']>;
+  /** The device counting this camera right now; null when nobody is. */
+  counter_device_id?: Maybe<Scalars['ID']['output']>;
+  counter_until?: Maybe<Scalars['String']['output']>;
+  counting_line?: Maybe<VenueCountingLine>;
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** The area's main entry camera: the one footfall totals count. */
+  is_primary: Scalars['Boolean']['output'];
+  kind: VenueCameraKind;
+  last_heartbeat_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  /** Null for a phone camera. */
+  network?: Maybe<VenueCameraNetwork>;
+  /** The device that runs the AI for this camera. */
+  processor_device_id?: Maybe<Scalars['ID']['output']>;
+  purpose: VenueCameraPurpose;
+  settings: VenueCameraSettings;
+  status: VenueCameraStatus;
+  table_zones: Array<VenueTableZone>;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueCameraSourceList = {
+  __typename?: 'VenueCameraSourceList';
+  /** A count for each tab. */
+  counts: VenueCameraCounts;
+  sources: Array<VenueCameraSource>;
+};
+
+export type VenueCameraStatus =
+  | 'LOST'
+  | 'OFFLINE'
+  | 'ONLINE'
+  | 'PAUSED';
+
 /** Outcome of a venue owner cancelling a pod booked at their venue. */
 export type VenueCancelPodResult = {
   __typename?: 'VenueCancelPodResult';
@@ -81265,6 +82185,17 @@ export type VenueCapacityItem = {
 export type VenueCapacityItemInput = {
   capacity: Scalars['Int']['input'];
   label: Scalars['String']['input'];
+};
+
+export type VenueCardTerminal = {
+  __typename?: 'VenueCardTerminal';
+  label: Scalars['String']['output'];
+  paired: Scalars['Boolean']['output'];
+};
+
+export type VenueCardTerminalInput = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  paired?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 /** Category the venue wants to host pods in (shared pods Category taxonomy). */
@@ -81424,6 +82355,29 @@ export type VenueClosedReason =
   | 'TOO_FAR'
   | 'WEEKLY_OFF';
 
+/** The doorway's counting line, in fractions of the picture (0 to 1). */
+export type VenueCountingLine = {
+  __typename?: 'VenueCountingLine';
+  /** The side of the line that is inside the venue. */
+  in_side: VenueCountingLineSide;
+  x1: Scalars['Float']['output'];
+  x2: Scalars['Float']['output'];
+  y1: Scalars['Float']['output'];
+  y2: Scalars['Float']['output'];
+};
+
+export type VenueCountingLineInput = {
+  in_side: VenueCountingLineSide;
+  x1: Scalars['Float']['input'];
+  x2: Scalars['Float']['input'];
+  y1: Scalars['Float']['input'];
+  y2: Scalars['Float']['input'];
+};
+
+export type VenueCountingLineSide =
+  | 'LEFT'
+  | 'RIGHT';
+
 export type VenueDaySlot = {
   __typename?: 'VenueDaySlot';
   available: Scalars['Boolean']['output'];
@@ -81431,6 +82385,93 @@ export type VenueDaySlot = {
   price: Scalars['Float']['output'];
   start: Scalars['String']['output'];
 };
+
+/** A device paired with a venue. Its session is never sent back after pairing. */
+export type VenueDevice = {
+  __typename?: 'VenueDevice';
+  created_at: Scalars['String']['output'];
+  group: VenueDeviceGroup;
+  id: Scalars['ID']['output'];
+  last_seen_at?: Maybe<Scalars['String']['output']>;
+  model: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** Seen within the online window. */
+  online: Scalars['Boolean']['output'];
+  /** Who handed out the code: Owner, Duncit staff or the manager device's name. */
+  paired_by: Scalars['String']['output'];
+  permissions: Array<VenueDevicePower>;
+  platform: VenueDevicePlatform;
+  /** Set once the device has been signed out for good. */
+  revoked_at?: Maybe<Scalars['String']['output']>;
+  role: VenueDeviceRole;
+  venue_id: Scalars['ID']['output'];
+};
+
+/** Where the device list files a device. */
+export type VenueDeviceGroup =
+  /** Local AI devices: camera phones and AI processors. */
+  | 'LOCAL_AI'
+  /** Management and orders: manager, register and kitchen screens. */
+  | 'MANAGEMENT';
+
+/** A device's heartbeat answer. */
+export type VenueDeviceHeartbeat = {
+  __typename?: 'VenueDeviceHeartbeat';
+  device: VenueDevice;
+  /** A fresh session to keep instead of the old one, in the session's last month; null otherwise. */
+  device_session?: Maybe<Scalars['String']['output']>;
+  expires_at?: Maybe<Scalars['String']['output']>;
+  /** The server's clock. */
+  server_time: Scalars['String']['output'];
+};
+
+/** A venue's paired devices, as the devices screen groups them. */
+export type VenueDeviceList = {
+  __typename?: 'VenueDeviceList';
+  /** Local AI devices. */
+  local_ai: Array<VenueDevice>;
+  /** Management and orders devices. */
+  management: Array<VenueDevice>;
+  online: Scalars['Int']['output'];
+  /** A device seen within this many minutes counts as online. */
+  online_window_minutes: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type VenueDevicePlatform =
+  | 'ANDROID'
+  | 'IOS'
+  | 'OTHER'
+  | 'WEB';
+
+/** One thing a device may do. */
+export type VenueDevicePower =
+  | 'BILLING'
+  | 'CAMERA_REPORT'
+  | 'CLOSE_SHIFT'
+  | 'MANAGE_CAMERAS'
+  | 'MANAGE_DEVICES'
+  | 'MANAGE_TABLES'
+  | 'SET_TABLE_STATUS'
+  | 'STAFF_TASKS'
+  | 'TAKE_PAYMENTS'
+  | 'UPDATE_ORDER_STATUS'
+  | 'VIEW_INSIGHTS'
+  | 'VIEW_ORDERS'
+  | 'VIEW_TABLES';
+
+/** What a phone or tablet paired with a venue does. Its powers come from the server's table alone. */
+export type VenueDeviceRole =
+  /** A smart camera phone: reports counts and table occupancy only. */
+  | 'CAMERA'
+  /** The kitchen: orders and their status. */
+  | 'KITCHEN'
+  /** Every feature: devices, tables, cameras, bills, payments, reports. */
+  | 'MANAGER'
+  /** An AI processor that runs the on-device model for camera feeds: reports counts and occupancy only. */
+  | 'PROCESSOR'
+  /** The counter: tables, staff calls, bills, payments and closing the shift. */
+  | 'REGISTER';
 
 export type VenueDocument = {
   __typename?: 'VenueDocument';
@@ -81442,6 +82483,17 @@ export type VenueDocument = {
 export type VenueDocumentInput = {
   type: Scalars['String']['input'];
   url: Scalars['String']['input'];
+};
+
+/** Seating over a range. */
+export type VenueFloorStats = {
+  __typename?: 'VenueFloorStats';
+  /** Rounded minutes; null when no stay ended in the range. */
+  average_stay_minutes?: Maybe<Scalars['Int']['output']>;
+  tables_in_use: Scalars['Int']['output'];
+  total_tables: Scalars['Int']['output'];
+  /** Stays that ended in the range. */
+  visits: Scalars['Int']['output'];
 };
 
 /** A coupon a venue gives its own food guests. The venue funds it; it is valid for that venue's food orders only. */
@@ -81560,6 +82612,8 @@ export type VenueFoodItem = {
   images: Array<Scalars['String']['output']>;
   /** Off = shown as unavailable and refused at checkout. */
   is_available: Scalars['Boolean']['output'];
+  /** Venue Smart POS: choices added to the dish (milk, extra shot). */
+  modifier_groups: Array<VenueFoodModifierGroup>;
   name: Scalars['String']['output'];
   /** The MRP shown struck through beside price. Display only: the guest is always charged price. Null = no strikethrough. */
   original_price?: Maybe<Scalars['Float']['output']>;
@@ -81567,7 +82621,13 @@ export type VenueFoodItem = {
   price: Scalars['Float']['output'];
   /** How the saving against original_price reads. */
   saving_display: VenueFoodSavingDisplay;
+  /** Venue Smart POS: the sizes it comes in; each replaces price. Empty = one size at price. */
+  sizes: Array<VenueFoodSize>;
+  /** Venue Smart POS: sold out for now. The register refuses it; is_available is still what QR ordering reads. */
+  sold_out: Scalars['Boolean']['output'];
   spice_level: VenueFoodSpiceLevel;
+  /** Venue Smart POS: where the dish's ticket goes. KITCHEN for a dish saved before the POS. */
+  station: VenueFoodStation;
   /** Uploaded video clips or YouTube video links. */
   videos: Array<Scalars['String']['output']>;
 };
@@ -81580,12 +82640,19 @@ export type VenueFoodItemInput = {
   id?: InputMaybe<Scalars['ID']['input']>;
   images?: InputMaybe<Array<Scalars['String']['input']>>;
   is_available?: InputMaybe<Scalars['Boolean']['input']>;
+  /** At most 6 groups of up to 12 options. */
+  modifier_groups?: InputMaybe<Array<VenueFoodModifierGroupInput>>;
   name: Scalars['String']['input'];
   /** Display only, never charged. Must be above price; null or 0 = no strikethrough. */
   original_price?: InputMaybe<Scalars['Float']['input']>;
   price: Scalars['Float']['input'];
   saving_display?: InputMaybe<VenueFoodSavingDisplay>;
+  /** At most 6, names unique. */
+  sizes?: InputMaybe<Array<VenueFoodSizeInput>>;
+  sold_out?: InputMaybe<Scalars['Boolean']['input']>;
   spice_level?: InputMaybe<VenueFoodSpiceLevel>;
+  /** Venue Smart POS. Each of these four left out (or null) keeps what the dish has. */
+  station?: InputMaybe<VenueFoodStation>;
   /** At most venueRegistrationConfig.food_video_limit links: YouTube video links or uploaded clips. Omitted = none. */
   videos?: InputMaybe<Array<Scalars['String']['input']>>;
 };
@@ -81607,6 +82674,38 @@ export type VenueFoodLicencesInput = {
   fssai_number?: InputMaybe<Scalars['String']['input']>;
   liquor_document_url?: InputMaybe<Scalars['String']['input']>;
   liquor_licence_number?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Venue Smart POS: how many options of a modifier group a guest picks. */
+export type VenueFoodModifierChoice =
+  | 'MANY'
+  | 'ONE';
+
+export type VenueFoodModifierGroup = {
+  __typename?: 'VenueFoodModifierGroup';
+  choose: VenueFoodModifierChoice;
+  name: Scalars['String']['output'];
+  options: Array<VenueFoodModifierOption>;
+  required: Scalars['Boolean']['output'];
+};
+
+export type VenueFoodModifierGroupInput = {
+  choose?: InputMaybe<VenueFoodModifierChoice>;
+  name: Scalars['String']['input'];
+  options: Array<VenueFoodModifierOptionInput>;
+  required?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type VenueFoodModifierOption = {
+  __typename?: 'VenueFoodModifierOption';
+  name: Scalars['String']['output'];
+  /** Rupees added per item; 0 for a free choice. */
+  price: Scalars['Float']['output'];
+};
+
+export type VenueFoodModifierOptionInput = {
+  name: Scalars['String']['input'];
+  price: Scalars['Float']['input'];
 };
 
 /** A food order placed by scanning a venue's QR. Paid to the venue's own Razorpay account. */
@@ -81775,12 +82874,32 @@ export type VenueFoodSavingDisplay =
   | 'AMOUNT'
   | 'PERCENT';
 
+export type VenueFoodSize = {
+  __typename?: 'VenueFoodSize';
+  /** Millilitres, for a drink; null otherwise. */
+  ml?: Maybe<Scalars['Int']['output']>;
+  name: Scalars['String']['output'];
+  /** Rupees for one of this size. */
+  price: Scalars['Float']['output'];
+};
+
+export type VenueFoodSizeInput = {
+  ml?: InputMaybe<Scalars['Int']['input']>;
+  name: Scalars['String']['input'];
+  price: Scalars['Float']['input'];
+};
+
 export type VenueFoodSpiceLevel =
   | 'EXTRA_HOT'
   | 'HOT'
   | 'MEDIUM'
   | 'MILD'
   | 'NONE';
+
+/** Venue Smart POS: the counter a dish's kitchen ticket (KOT) goes to. */
+export type VenueFoodStation =
+  | 'BAR'
+  | 'KITCHEN';
 
 /** A venue's food numbers over a window. Money is in rupees; revenue leaves out cancelled orders. */
 export type VenueFoodStats = {
@@ -81829,6 +82948,54 @@ export type VenueFoodTopItem = {
   name: Scalars['String']['output'];
   quantity: Scalars['Int']['output'];
   revenue: Scalars['Float']['output'];
+};
+
+/** Footfall over a range. */
+export type VenueFootfall = {
+  __typename?: 'VenueFootfall';
+  gaps: Array<VenueStreamGap>;
+  hourly: Array<VenueFootfallHour>;
+  /** Today's in minus out, never below 0. */
+  inside_now: Scalars['Int']['output'];
+  /** The hour with the most people in; null with no counts. */
+  peak_hour?: Maybe<VenueFootfallHour>;
+  /** The cameras counted: the one asked for, else the primary entry cameras. */
+  source_ids: Array<Scalars['ID']['output']>;
+  /** True when a stream gap overlaps the range. */
+  stale: Scalars['Boolean']['output'];
+  time_zone: Scalars['String']['output'];
+  total_in: Scalars['Int']['output'];
+  total_out: Scalars['Int']['output'];
+};
+
+export type VenueFootfallDirection =
+  | 'IN'
+  | 'OUT';
+
+export type VenueFootfallEventInput = {
+  /** ISO 8601; at most a week old. */
+  at: Scalars['String']['input'];
+  direction: VenueFootfallDirection;
+};
+
+export type VenueFootfallHour = {
+  __typename?: 'VenueFootfallHour';
+  /** The start of the hour in the time zone asked for, written as ISO 8601 UTC. */
+  hour: Scalars['String']['output'];
+  in: Scalars['Int']['output'];
+  /** The hour of day in the time zone asked for, 0 to 23. */
+  local_hour: Scalars['Int']['output'];
+  out: Scalars['Int']['output'];
+};
+
+/** A doorway batch's answer. */
+export type VenueFootfallReceipt = {
+  __typename?: 'VenueFootfallReceipt';
+  /** False when this batch had already been counted. */
+  accepted: Scalars['Boolean']['output'];
+  duplicate: Scalars['Boolean']['output'];
+  in: Scalars['Int']['output'];
+  out: Scalars['Int']['output'];
 };
 
 /** A venue's Fees & Minimum Spend as a host weighs it before picking the venue for a pod (rupees). */
@@ -82099,6 +83266,40 @@ export type VenueKitchenToday = {
   served: Scalars['Int']['output'];
 };
 
+/** A kitchen order ticket, e.g. KOT 061. */
+export type VenueKot = {
+  __typename?: 'VenueKot';
+  id: Scalars['ID']['output'];
+  kot_no: Scalars['String']['output'];
+  lines: Array<VenueKotLine>;
+  order_id: Scalars['ID']['output'];
+  order_no: Scalars['String']['output'];
+  order_type: VenuePosOrderType;
+  ready_at?: Maybe<Scalars['String']['output']>;
+  sent_at: Scalars['String']['output'];
+  served_at?: Maybe<Scalars['String']['output']>;
+  station: VenueFoodStation;
+  status: VenueKotStatus;
+  table_label?: Maybe<Scalars['String']['output']>;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueKotLine = {
+  __typename?: 'VenueKotLine';
+  line_id: Scalars['ID']['output'];
+  modifiers: Array<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  note?: Maybe<Scalars['String']['output']>;
+  qty: Scalars['Int']['output'];
+  size?: Maybe<Scalars['String']['output']>;
+};
+
+export type VenueKotStatus =
+  | 'NEW'
+  | 'PREPARING'
+  | 'READY'
+  | 'SERVED';
+
 export type VenueLead = {
   __typename?: 'VenueLead';
   activity_log: Array<CrmActivity>;
@@ -82236,6 +83437,32 @@ export type VenueMinBusiness = {
 export type VenueMinBusinessInput = {
   amount: Scalars['Float']['input'];
   model: VenueOfferModel;
+};
+
+/** What happened to one occupancy update. */
+export type VenueOccupancyOutcome =
+  | 'APPLIED'
+  | 'NOT_FOUND'
+  /** Staff set the table to cleaning or reserved; a camera leaves it alone. */
+  | 'STAFF_HOLD'
+  /** Older than the table's last change; ignored. */
+  | 'STALE'
+  /** The table already had that status. */
+  | 'UNCHANGED';
+
+/** What happened to one table of an occupancy report. */
+export type VenueOccupancyResult = {
+  __typename?: 'VenueOccupancyResult';
+  outcome: VenueOccupancyOutcome;
+  status?: Maybe<VenueTableStatus>;
+  table_id: Scalars['ID']['output'];
+};
+
+export type VenueOccupancyUpdateInput = {
+  /** ISO 8601, the phone's own time of the change. */
+  at: Scalars['String']['input'];
+  occupied: Scalars['Boolean']['input'];
+  table_id: Scalars['ID']['input'];
 };
 
 /** Whether the host can accept the venue's counter, and what it pays them. */
@@ -82415,6 +83642,55 @@ export type VenueOperatingHoursInput = {
   open: Scalars['String']['input'];
 };
 
+/** QR food orders and counter tickets on one board, oldest first. */
+export type VenueOrdersBoard = {
+  __typename?: 'VenueOrdersBoard';
+  cards: Array<VenueOrdersBoardCard>;
+  counts: VenueOrdersBoardCounts;
+  oldest_active_seconds?: Maybe<Scalars['Int']['output']>;
+};
+
+export type VenueOrdersBoardCard = {
+  __typename?: 'VenueOrdersBoardCard';
+  age_seconds: Scalars['Int']['output'];
+  /** The QR order's or the ticket's id. */
+  id: Scalars['ID']['output'];
+  lines: Array<VenueOrdersBoardLine>;
+  movable: Scalars['Boolean']['output'];
+  order_id: Scalars['ID']['output'];
+  order_no: Scalars['String']['output'];
+  order_type?: Maybe<VenuePosOrderType>;
+  placed_at: Scalars['String']['output'];
+  source: VenueOrdersBoardSource;
+  station?: Maybe<VenueFoodStation>;
+  status: VenueKotStatus;
+  table_label?: Maybe<Scalars['String']['output']>;
+  /** The order number of a QR order, the ticket number of a ticket. */
+  title: Scalars['String']['output'];
+};
+
+export type VenueOrdersBoardCounts = {
+  __typename?: 'VenueOrdersBoardCounts';
+  active: Scalars['Int']['output'];
+  ready: Scalars['Int']['output'];
+  served: Scalars['Int']['output'];
+};
+
+export type VenueOrdersBoardLine = {
+  __typename?: 'VenueOrdersBoardLine';
+  modifiers: Array<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  note?: Maybe<Scalars['String']['output']>;
+  qty: Scalars['Int']['output'];
+  size?: Maybe<Scalars['String']['output']>;
+};
+
+export type VenueOrdersBoardSource =
+  /** A counter kitchen ticket (moves with setVenueKotStatus). */
+  | 'POS'
+  /** A guest's QR food order (moves on the kitchen screen). */
+  | 'QR';
+
 /** Owner-scoped venue KPIs. venue_id narrows to one venue; omitted = all venues. */
 export type VenueOwnerStats = {
   __typename?: 'VenueOwnerStats';
@@ -82429,6 +83705,50 @@ export type VenueOwnerStats = {
   total_capacity: Scalars['Int']['output'];
   total_venues: Scalars['Int']['output'];
   upcoming_slots: Scalars['Int']['output'];
+};
+
+/** A fresh pairing code. Show it, or its QR, on this screen only; it works for five minutes. */
+export type VenuePairingCode = {
+  __typename?: 'VenuePairingCode';
+  /** Six digits. */
+  code: Scalars['String']['output'];
+  device_name: Scalars['String']['output'];
+  expires_at: Scalars['String']['output'];
+  /** The same QR as a PNG data URL, ready to show: the new phone scans it instead of typing the code. */
+  qr_data_url: Scalars['String']['output'];
+  /** What the QR encodes: duncitvenue://pair?code=XXXXXX */
+  qr_payload: Scalars['String']['output'];
+  role: VenueDeviceRole;
+};
+
+/** Details the new phone sends about itself when it accepts a code. */
+export type VenuePairingDeviceInput = {
+  /** Up to 80 characters, e.g. Pixel 8. */
+  model?: InputMaybe<Scalars['String']['input']>;
+  platform: VenueDevicePlatform;
+};
+
+/** What a pairing code would join, for the new phone to review before it accepts. */
+export type VenuePairingPreview = {
+  __typename?: 'VenuePairingPreview';
+  area: Scalars['String']['output'];
+  device_name: Scalars['String']['output'];
+  expires_at: Scalars['String']['output'];
+  /** Address, area and city in one line. */
+  location: Scalars['String']['output'];
+  paired_by: Scalars['String']['output'];
+  permissions: Array<VenueDevicePower>;
+  role: VenueDeviceRole;
+  venue_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+/** A device that has just joined. Keep the session on the device; every device call takes it as deviceSession. */
+export type VenuePairingResult = {
+  __typename?: 'VenuePairingResult';
+  device: VenueDevice;
+  device_session: Scalars['String']['output'];
+  expires_at: Scalars['String']['output'];
 };
 
 /** One pod booked at a venue the caller owns (Partners → Venues → Pods). */
@@ -82481,6 +83801,337 @@ export type VenuePodSummary = {
   total_spots: Scalars['Int']['output'];
   upcoming: Scalars['Int']['output'];
 };
+
+/** A manager's (or the opening cashier's) PIN, checked on the server. */
+export type VenuePosApprovalInput = {
+  pin: Scalars['String']['input'];
+  staff_id: Scalars['ID']['input'];
+};
+
+export type VenuePosDiscount = {
+  __typename?: 'VenuePosDiscount';
+  amount_paise: Scalars['Int']['output'];
+  applied_by: Scalars['String']['output'];
+  approved_at?: Maybe<Scalars['String']['output']>;
+  approved_by_staff_id?: Maybe<Scalars['ID']['output']>;
+  coupon_code?: Maybe<Scalars['String']['output']>;
+  kind: VenuePosDiscountKind;
+  reason: Scalars['String']['output'];
+  /** Paise for AMOUNT, a percent for PERCENT and COUPON. */
+  value: Scalars['Float']['output'];
+};
+
+export type VenuePosDiscountKind =
+  | 'AMOUNT'
+  | 'COUPON'
+  | 'PERCENT';
+
+export type VenuePosDish = {
+  __typename?: 'VenuePosDish';
+  available: Scalars['Boolean']['output'];
+  category: Scalars['String']['output'];
+  diet: VenueFoodDiet;
+  id: Scalars['ID']['output'];
+  image_url?: Maybe<Scalars['String']['output']>;
+  modifier_groups: Array<VenuePosModifierGroup>;
+  name: Scalars['String']['output'];
+  price_paise: Scalars['Int']['output'];
+  sizes: Array<VenuePosDishSize>;
+  sold_out: Scalars['Boolean']['output'];
+  station: VenueFoodStation;
+};
+
+export type VenuePosDishSize = {
+  __typename?: 'VenuePosDishSize';
+  ml?: Maybe<Scalars['Int']['output']>;
+  name: Scalars['String']['output'];
+  price_paise: Scalars['Int']['output'];
+};
+
+export type VenuePosKotResult = {
+  __typename?: 'VenuePosKotResult';
+  /** Every ticket of the bill. */
+  kots: Array<VenueKot>;
+  /** The tickets this send printed; empty on a resend. */
+  new_kot_ids: Array<Scalars['ID']['output']>;
+  order: VenuePosOrder;
+};
+
+export type VenuePosLine = {
+  __typename?: 'VenuePosLine';
+  dish_id: Scalars['ID']['output'];
+  id: Scalars['ID']['output'];
+  kot_id?: Maybe<Scalars['ID']['output']>;
+  line_paise: Scalars['Int']['output'];
+  modifiers: Array<VenuePosModifierPick>;
+  name: Scalars['String']['output'];
+  note?: Maybe<Scalars['String']['output']>;
+  qty: Scalars['Int']['output'];
+  /** Sent to the kitchen: it can no longer be edited, only voided with approval. */
+  sent: Scalars['Boolean']['output'];
+  size?: Maybe<Scalars['String']['output']>;
+  station: VenueFoodStation;
+  unit_paise: Scalars['Int']['output'];
+  voided: Scalars['Boolean']['output'];
+};
+
+/** What was picked; the server prices it from the menu. */
+export type VenuePosLineInput = {
+  dish_id: Scalars['ID']['input'];
+  /** An unsent line being edited. */
+  line_id?: InputMaybe<Scalars['ID']['input']>;
+  modifiers?: InputMaybe<Array<VenuePosModifierPickInput>>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  qty: Scalars['Int']['input'];
+  size?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type VenuePosMenu = {
+  __typename?: 'VenuePosMenu';
+  currency_symbol: Scalars['String']['output'];
+  dishes: Array<VenuePosDish>;
+  gst_pct: Scalars['Float']['output'];
+  tax_mode: FoodTaxMode;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenuePosModifierGroup = {
+  __typename?: 'VenuePosModifierGroup';
+  choose: VenueFoodModifierChoice;
+  name: Scalars['String']['output'];
+  options: Array<VenuePosModifierOption>;
+  required: Scalars['Boolean']['output'];
+};
+
+export type VenuePosModifierOption = {
+  __typename?: 'VenuePosModifierOption';
+  name: Scalars['String']['output'];
+  price_paise: Scalars['Int']['output'];
+};
+
+export type VenuePosModifierPick = {
+  __typename?: 'VenuePosModifierPick';
+  group: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  price_paise: Scalars['Int']['output'];
+};
+
+export type VenuePosModifierPickInput = {
+  group: Scalars['String']['input'];
+  option: Scalars['String']['input'];
+};
+
+export type VenuePosOfflineSaleInput = {
+  /** What the register charged. */
+  amount_paise: Scalars['Int']['input'];
+  client_op_id: Scalars['String']['input'];
+  /** When the sale was made (ISO 8601). */
+  created_at: Scalars['String']['input'];
+  lines: Array<VenuePosLineInput>;
+  local_no: Scalars['String']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  /** Only CASH is accepted offline. */
+  payment_method: VenuePosPaymentMethod;
+  tendered_paise: Scalars['Int']['input'];
+  type: VenuePosOrderType;
+};
+
+export type VenuePosOfflineSaleResult = {
+  __typename?: 'VenuePosOfflineSaleResult';
+  client_op_id: Scalars['String']['output'];
+  local_no: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  order?: Maybe<VenuePosOrder>;
+  status: VenuePosOfflineSaleStatus;
+  /** PRICE_CHANGED: the server's price differs from what the register charged. */
+  warnings: Array<Scalars['String']['output']>;
+};
+
+export type VenuePosOfflineSaleStatus =
+  | 'CREATED'
+  | 'DUPLICATE'
+  | 'REFUSED';
+
+/** A counter bill. Money is whole paise; the server prices every line from the venue's menu. */
+export type VenuePosOrder = {
+  __typename?: 'VenuePosOrder';
+  created_at: Scalars['String']['output'];
+  created_by: Scalars['String']['output'];
+  discount?: Maybe<VenuePosDiscount>;
+  discount_paise: Scalars['Int']['output'];
+  due_paise: Scalars['Int']['output'];
+  gst_pct: Scalars['Float']['output'];
+  guests: Scalars['Int']['output'];
+  held_at?: Maybe<Scalars['String']['output']>;
+  held_by?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  lines: Array<VenuePosLine>;
+  /** The register's own number for an offline sale, e.g. L01. */
+  local_no?: Maybe<Scalars['String']['output']>;
+  merged_into?: Maybe<Scalars['ID']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
+  /** The venue's own number, e.g. #033. */
+  order_no: Scalars['String']['output'];
+  paid_at?: Maybe<Scalars['String']['output']>;
+  paid_paise: Scalars['Int']['output'];
+  payments: Array<VenuePosPayment>;
+  /** UPI QRs still waiting. */
+  pending_paise: Scalars['Int']['output'];
+  /** Only on venuePosOrder. */
+  receipt?: Maybe<VenuePosReceipt>;
+  /** Refunds asked for or on their way, not yet processed. */
+  refund_requested_paise: Scalars['Int']['output'];
+  refunded_paise: Scalars['Int']['output'];
+  refunds: Array<VenuePosRefund>;
+  register_id: Scalars['ID']['output'];
+  shift_id: Scalars['ID']['output'];
+  source: VenuePosOrderSource;
+  status: VenuePosOrderStatus;
+  subtotal_paise: Scalars['Int']['output'];
+  table_id?: Maybe<Scalars['ID']['output']>;
+  table_label?: Maybe<Scalars['String']['output']>;
+  tax_mode: FoodTaxMode;
+  tax_paise: Scalars['Int']['output'];
+  taxable_paise: Scalars['Int']['output'];
+  total_paise: Scalars['Int']['output'];
+  type: VenuePosOrderType;
+  updated_at: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+  /** Send it back as expected_version to refuse an edit made on a bill another screen changed. */
+  version: Scalars['Int']['output'];
+  void_reason?: Maybe<Scalars['String']['output']>;
+  voided_at?: Maybe<Scalars['String']['output']>;
+};
+
+/** How many bills each tab holds: open and held of any age, paid and void since the list's day. */
+export type VenuePosOrderCounts = {
+  __typename?: 'VenuePosOrderCounts';
+  held: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+  paid: Scalars['Int']['output'];
+  void: Scalars['Int']['output'];
+};
+
+export type VenuePosOrderList = {
+  __typename?: 'VenuePosOrderList';
+  counts: VenuePosOrderCounts;
+  items: Array<VenuePosOrder>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** Where a bill came from: rung up on a register, or a sale the register made offline and synced. */
+export type VenuePosOrderSource =
+  | 'OFFLINE'
+  | 'REGISTER';
+
+/** OPEN and HELD bills can change; PAID and VOID ones are closed. */
+export type VenuePosOrderStatus =
+  | 'HELD'
+  | 'OPEN'
+  | 'PAID'
+  | 'VOID';
+
+export type VenuePosOrderStepInput = {
+  client_op_id: Scalars['String']['input'];
+  order_id: Scalars['ID']['input'];
+};
+
+export type VenuePosOrderType =
+  | 'DELIVERY'
+  | 'DINE_IN'
+  | 'TAKEAWAY';
+
+export type VenuePosPayment = {
+  __typename?: 'VenuePosPayment';
+  amount_paise: Scalars['Int']['output'];
+  card_reference?: Maybe<Scalars['String']['output']>;
+  change_paise?: Maybe<Scalars['Int']['output']>;
+  client_op_id: Scalars['String']['output'];
+  confirmed_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  failed_reason?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  method: VenuePosPaymentMethod;
+  qr_close_by?: Maybe<Scalars['String']['output']>;
+  /** The UPI QR to show, while it can still be paid. */
+  qr_image_url?: Maybe<Scalars['String']['output']>;
+  razorpay_payment_id?: Maybe<Scalars['String']['output']>;
+  recorded_by: Scalars['String']['output'];
+  shift_id: Scalars['ID']['output'];
+  status: VenuePosPaymentStatus;
+  tendered_paise?: Maybe<Scalars['Int']['output']>;
+};
+
+export type VenuePosPaymentMethod =
+  | 'CARD'
+  | 'CASH'
+  | 'UPI';
+
+export type VenuePosPaymentResult = {
+  __typename?: 'VenuePosPaymentResult';
+  order: VenuePosOrder;
+  /** Null when a bill discounted to nothing was settled without money. */
+  payment?: Maybe<VenuePosPayment>;
+};
+
+/** PENDING: a UPI QR waiting to be paid. CONFIRMED: the money is in. FAILED: the QR closed unpaid. */
+export type VenuePosPaymentStatus =
+  | 'CONFIRMED'
+  | 'FAILED'
+  | 'PENDING';
+
+/** What the receipt prints besides the bill. */
+export type VenuePosReceipt = {
+  __typename?: 'VenuePosReceipt';
+  currency_symbol: Scalars['String']['output'];
+  register_name: Scalars['String']['output'];
+  venue_area?: Maybe<Scalars['String']['output']>;
+  venue_name: Scalars['String']['output'];
+};
+
+export type VenuePosRefund = {
+  __typename?: 'VenuePosRefund';
+  allocation: Array<VenuePosRefundAllocation>;
+  amount_paise: Scalars['Int']['output'];
+  approved_by_staff_id?: Maybe<Scalars['ID']['output']>;
+  decided_at?: Maybe<Scalars['String']['output']>;
+  decided_by?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  method: VenuePosRefundMethod;
+  payment_id?: Maybe<Scalars['ID']['output']>;
+  processed_at?: Maybe<Scalars['String']['output']>;
+  reason: Scalars['String']['output'];
+  reject_reason?: Maybe<Scalars['String']['output']>;
+  requested_at: Scalars['String']['output'];
+  requested_by: Scalars['String']['output'];
+  status: VenuePosRefundStatus;
+};
+
+export type VenuePosRefundAllocation = {
+  __typename?: 'VenuePosRefundAllocation';
+  line_id: Scalars['ID']['output'];
+  qty: Scalars['Int']['output'];
+};
+
+export type VenuePosRefundAllocationInput = {
+  line_id: Scalars['ID']['input'];
+  qty: Scalars['Int']['input'];
+};
+
+/** ORIGINAL_UPI goes back on the UPI payment through the venue's Razorpay; CASH_DRAWER is paid out of the open till. */
+export type VenuePosRefundMethod =
+  | 'CASH_DRAWER'
+  | 'ORIGINAL_UPI';
+
+/** PENDING waits for a manager. PROCESSING was sent to Razorpay. PROCESSED is done. REJECTED and FAILED free the money again. */
+export type VenuePosRefundStatus =
+  | 'FAILED'
+  | 'PENDING'
+  | 'PROCESSED'
+  | 'PROCESSING'
+  | 'REJECTED';
 
 /** How a booking's price was built. Frozen on the booking when it is confirmed. */
 export type VenuePriceBreakdown = {
@@ -82602,6 +84253,58 @@ export type VenuePricingSetupGap = {
   venue_no?: Maybe<Scalars['String']['output']>;
 };
 
+export type VenuePrinterType =
+  | 'BLUETOOTH'
+  | 'NETWORK';
+
+export type VenueReceiptPrinter = {
+  __typename?: 'VenueReceiptPrinter';
+  name: Scalars['String']['output'];
+  type: VenuePrinterType;
+  /** 58 or 80 (mm). */
+  width: Scalars['Int']['output'];
+};
+
+export type VenueReceiptPrinterInput = {
+  name?: InputMaybe<Scalars['String']['input']>;
+  type: VenuePrinterType;
+  width: Scalars['Int']['input'];
+};
+
+export type VenueRegister = {
+  __typename?: 'VenueRegister';
+  active: Scalars['Boolean']['output'];
+  /** The REGISTER device that runs this till. */
+  device_id?: Maybe<Scalars['ID']['output']>;
+  id: Scalars['ID']['output'];
+  location: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  open_shift_id?: Maybe<Scalars['ID']['output']>;
+  settings: VenueRegisterSettings;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueRegisterSettings = {
+  __typename?: 'VenueRegisterSettings';
+  barcode_scanner: Scalars['Boolean']['output'];
+  card_terminal?: Maybe<VenueCardTerminal>;
+  kitchen_stations: Array<VenueFoodStation>;
+  /** A discount, a void or a refund on this register needs a manager's PIN. On by default. */
+  manager_approval: Scalars['Boolean']['output'];
+  print_receipt_after_payment: Scalars['Boolean']['output'];
+  receipt_printer?: Maybe<VenueReceiptPrinter>;
+};
+
+/** A setting left out keeps what the register has. */
+export type VenueRegisterSettingsInput = {
+  barcode_scanner?: InputMaybe<Scalars['Boolean']['input']>;
+  card_terminal?: InputMaybe<VenueCardTerminalInput>;
+  kitchen_stations?: InputMaybe<Array<VenueFoodStation>>;
+  manager_approval?: InputMaybe<Scalars['Boolean']['input']>;
+  print_receipt_after_payment?: InputMaybe<Scalars['Boolean']['input']>;
+  receipt_printer?: InputMaybe<VenueReceiptPrinterInput>;
+};
+
 /** Registration option catalogs — clients render these instead of hardcoding. */
 export type VenueRegistrationConfig = {
   __typename?: 'VenueRegistrationConfig';
@@ -82716,6 +84419,47 @@ export type VenueRulesInput = {
   min_notice_minutes?: InputMaybe<Scalars['Int']['input']>;
 };
 
+export type VenueSalesByMethod = {
+  __typename?: 'VenueSalesByMethod';
+  count: Scalars['Int']['output'];
+  method: VenueSalesMethod;
+  paise: Scalars['Float']['output'];
+};
+
+export type VenueSalesHour = {
+  __typename?: 'VenueSalesHour';
+  /** 0 to 23 in the report's time zone. */
+  hour: Scalars['Int']['output'];
+  paise: Scalars['Float']['output'];
+};
+
+export type VenueSalesMethod =
+  | 'CARD'
+  | 'CASH'
+  /** Guests' QR food orders, paid online. */
+  | 'QR'
+  | 'UPI';
+
+/** The venue's own sales (counter bills and paid QR food orders). Paise; processed refunds taken off, waiting ones not. */
+export type VenueSalesReport = {
+  __typename?: 'VenueSalesReport';
+  average_order_paise?: Maybe<Scalars['Float']['output']>;
+  by_method: Array<VenueSalesByMethod>;
+  days: Scalars['Int']['output'];
+  from: Scalars['String']['output'];
+  gross_paise: Scalars['Float']['output'];
+  hourly: Array<VenueSalesHour>;
+  paid_orders: Scalars['Int']['output'];
+  previous_total_paise: Scalars['Float']['output'];
+  refunds_paise: Scalars['Float']['output'];
+  to: Scalars['String']['output'];
+  total_paise: Scalars['Float']['output'];
+  tz: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+  /** Against the same number of days just before; null with nothing to compare. */
+  vs_previous_pct?: Maybe<Scalars['Float']['output']>;
+};
+
 export type VenueSettings = {
   __typename?: 'VenueSettings';
   auto_extend: VenueAutoExtend;
@@ -82763,6 +84507,49 @@ export type VenueSetupInput = {
   security?: InputMaybe<Array<Scalars['String']['input']>>;
   /** One of venueRegistrationConfig.venue_types. Locked for the owner once the venue is approved. */
   venue_type?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A cashier's shift on a register. An open shift's figures are live. */
+export type VenueShift = {
+  __typename?: 'VenueShift';
+  cashier_name: Scalars['String']['output'];
+  cashier_staff_id?: Maybe<Scalars['ID']['output']>;
+  close_note: Scalars['String']['output'];
+  closed_at?: Maybe<Scalars['String']['output']>;
+  closed_by: Scalars['String']['output'];
+  counted_cash_paise?: Maybe<Scalars['Int']['output']>;
+  /** Counted less expected: negative is a shortfall. */
+  difference_paise?: Maybe<Scalars['Int']['output']>;
+  expected_cash_paise?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  opened_at: Scalars['String']['output'];
+  opened_by: Scalars['String']['output'];
+  opening_cash_paise: Scalars['Int']['output'];
+  order_count: Scalars['Int']['output'];
+  /** UPI payments still waiting: they land later and are not in the totals. */
+  pending_upi: Scalars['Int']['output'];
+  register_id: Scalars['ID']['output'];
+  register_name: Scalars['String']['output'];
+  status: VenueShiftStatus;
+  totals?: Maybe<VenueShiftTotals>;
+  /** Sales the register said it had not synced when it closed. A warning only. */
+  unsynced_offline_at_close: Scalars['Int']['output'];
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueShiftStatus =
+  | 'CLOSED'
+  | 'OPEN';
+
+/** Money through a shift's till, in paise, read from the bills. */
+export type VenueShiftTotals = {
+  __typename?: 'VenueShiftTotals';
+  card_paise: Scalars['Int']['output'];
+  cash_paise: Scalars['Int']['output'];
+  cash_refunds_paise: Scalars['Int']['output'];
+  total_paise: Scalars['Int']['output'];
+  upi_paise: Scalars['Int']['output'];
+  upi_refunds_paise: Scalars['Int']['output'];
 };
 
 export type VenueSlot = {
@@ -82915,6 +84702,84 @@ export type VenueSlotStatus =
   | 'BOOKED'
   | 'PENDING';
 
+/** A guest's staff call. */
+export type VenueStaffCall = {
+  __typename?: 'VenueStaffCall';
+  /** True when a call for this table was already waiting for staff. */
+  already_called: Scalars['Boolean']['output'];
+  called: Scalars['Boolean']['output'];
+  called_at: Scalars['String']['output'];
+};
+
+/** A person at the counter or in the kitchen. Their PIN is never sent back. */
+export type VenueStaffMember = {
+  __typename?: 'VenueStaffMember';
+  active: Scalars['Boolean']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  /** Set while too many wrong PINs keep it locked. */
+  pin_locked_until?: Maybe<Scalars['String']['output']>;
+  pin_set: Scalars['Boolean']['output'];
+  role: VenueStaffRole;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueStaffRole =
+  | 'CASHIER'
+  | 'CHEF'
+  | 'MANAGER'
+  | 'WAITER';
+
+/** Something a table needs from the staff. */
+export type VenueStaffTask = {
+  __typename?: 'VenueStaffTask';
+  accepted_at?: Maybe<Scalars['String']['output']>;
+  /** Who took it: Owner or a device's name. */
+  accepted_by: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  done_at?: Maybe<Scalars['String']['output']>;
+  done_by: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  kind: VenueStaffTaskKind;
+  source: VenueStaffTaskSource;
+  status: VenueStaffTaskStatus;
+  table_id: Scalars['ID']['output'];
+  table_label: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueStaffTaskCounts = {
+  __typename?: 'VenueStaffTaskCounts';
+  accepted: Scalars['Int']['output'];
+  /** Finished since the start of today, in the admin's time zone. */
+  done_today: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+};
+
+export type VenueStaffTaskKind =
+  /** The table needs clearing. */
+  | 'CLEAN_TABLE'
+  /** A guest pressed Call a staff member on the table's QR page. */
+  | 'SERVICE_CALL';
+
+export type VenueStaffTaskList = {
+  __typename?: 'VenueStaffTaskList';
+  counts: VenueStaffTaskCounts;
+  /** At most 100; oldest first, newest first for DONE. */
+  tasks: Array<VenueStaffTask>;
+};
+
+export type VenueStaffTaskSource =
+  | 'CAMERA'
+  | 'GUEST_QR'
+  | 'STAFF';
+
+export type VenueStaffTaskStatus =
+  | 'ACCEPTED'
+  | 'DONE'
+  | 'OPEN';
+
 export type VenueStatus =
   | 'APPROVED'
   | 'DRAFT'
@@ -82986,6 +84851,128 @@ export type VenueStep3Input = {
   owner_phone: Scalars['String']['input'];
 };
 
+/** A stretch when a camera's stream was down: counts there may be short. */
+export type VenueStreamGap = {
+  __typename?: 'VenueStreamGap';
+  from: Scalars['String']['output'];
+  source_id: Scalars['ID']['output'];
+  to: Scalars['String']['output'];
+};
+
+/** One table on a venue's floor plan. */
+export type VenueTable = {
+  __typename?: 'VenueTable';
+  active: Scalars['Boolean']['output'];
+  /** e.g. Window side. */
+  area: Scalars['String']['output'];
+  automations: VenueTableAutomations;
+  /** e.g. Ground floor. */
+  floor: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** Unique per venue, e.g. T01. */
+  label: Scalars['String']['output'];
+  /** When the current stay began; null unless IN_USE. */
+  occupied_since?: Maybe<Scalars['String']['output']>;
+  /** Kinds of the table's open staff tasks. */
+  open_tasks: Array<VenueStaffTaskKind>;
+  /** What the table's QR sticker carries. Rotating it retires printed stickers. */
+  qr_token: Scalars['String']['output'];
+  seats: Scalars['Int']['output'];
+  /** The owner's order within a floor. */
+  sort: Scalars['Int']['output'];
+  status: VenueTableStatus;
+  status_changed_at: Scalars['String']['output'];
+  status_source: VenueTableStatusSource;
+  venue_id: Scalars['ID']['output'];
+};
+
+/** What a table does on its own. */
+export type VenueTableAutomations = {
+  __typename?: 'VenueTableAutomations';
+  /** Guests may call a staff member from the table's QR page. */
+  notify_staff: Scalars['Boolean']['output'];
+  /** A camera seeing a table with a paid order empty raises a cleaning task. */
+  request_cleaning: Scalars['Boolean']['output'];
+  /** A paid order at this table goes to the kitchen without a tap. */
+  send_paid_to_kitchen: Scalars['Boolean']['output'];
+};
+
+export type VenueTableAutomationsInput = {
+  notify_staff?: InputMaybe<Scalars['Boolean']['input']>;
+  request_cleaning?: InputMaybe<Scalars['Boolean']['input']>;
+  send_paid_to_kitchen?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** How many tables are in each status. */
+export type VenueTableCounts = {
+  __typename?: 'VenueTableCounts';
+  available: Scalars['Int']['output'];
+  cleaning: Scalars['Int']['output'];
+  in_use: Scalars['Int']['output'];
+  reserved: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** One table with its recent history. */
+export type VenueTableDetail = {
+  __typename?: 'VenueTableDetail';
+  active: Scalars['Boolean']['output'];
+  area: Scalars['String']['output'];
+  automations: VenueTableAutomations;
+  floor: Scalars['String']['output'];
+  /** Newest first; at most 30 lines. */
+  history: Array<VenueTableHistoryEntry>;
+  id: Scalars['ID']['output'];
+  label: Scalars['String']['output'];
+  occupied_since?: Maybe<Scalars['String']['output']>;
+  open_tasks: Array<VenueStaffTaskKind>;
+  qr_token: Scalars['String']['output'];
+  seats: Scalars['Int']['output'];
+  sort: Scalars['Int']['output'];
+  status: VenueTableStatus;
+  status_changed_at: Scalars['String']['output'];
+  status_source: VenueTableStatusSource;
+  venue_id: Scalars['ID']['output'];
+};
+
+/** One line of a table's history. */
+export type VenueTableHistoryEntry = {
+  __typename?: 'VenueTableHistoryEntry';
+  /** Owner, a device's name or Guest. */
+  actor_label: Scalars['String']['output'];
+  at: Scalars['String']['output'];
+  from_status?: Maybe<VenueTableStatus>;
+  kind: VenueTableHistoryKind;
+  /** The order a placed or paid line is about. */
+  order_no?: Maybe<Scalars['String']['output']>;
+  /** STAFF, CAMERA, ORDER or GUEST. */
+  source: Scalars['String']['output'];
+  /** How long the stay this line ends lasted. */
+  stay_minutes?: Maybe<Scalars['Int']['output']>;
+  to_status?: Maybe<VenueTableStatus>;
+};
+
+/** One line of a table's history. */
+export type VenueTableHistoryKind =
+  | 'ORDER_PAID'
+  | 'ORDER_PLACED'
+  | 'QR_OPENED'
+  | 'SEAT_OCCUPIED'
+  | 'SEAT_VACANT'
+  | 'SERVICE_CALLED'
+  | 'STATUS_CHANGED'
+  | 'TASK_DONE';
+
+/** A venue's floor plan. */
+export type VenueTableList = {
+  __typename?: 'VenueTableList';
+  counts: VenueTableCounts;
+  /** Every floor's name, for the floor tabs. */
+  floors: Array<Scalars['String']['output']>;
+  /** Live tables, by floor and the owner's order. */
+  tables: Array<VenueTable>;
+};
+
 /** Server-side table page for the shared table engine (venuesTable / myVenuesTable). */
 export type VenueTablePage = {
   __typename?: 'VenueTablePage';
@@ -82993,6 +84980,93 @@ export type VenueTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<Venue>;
   total: Scalars['Int']['output'];
+};
+
+/** What a table's QR tells a guest's phone: enough to fill the table in on the menu page. */
+export type VenueTableQr = {
+  __typename?: 'VenueTableQr';
+  /** Whether the page shows Call a staff member. */
+  can_call_staff: Scalars['Boolean']['output'];
+  table_area: Scalars['String']['output'];
+  table_label: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+/** A table's QR: the address its sticker opens and the picture to print or show. */
+export type VenueTableQrCode = {
+  __typename?: 'VenueTableQrCode';
+  /** The QR as a PNG data URL, ready to show or print. */
+  qr_data_url: Scalars['String']['output'];
+  /** The venue's menu with this table filled in at checkout, and the table's own QR token. */
+  url: Scalars['String']['output'];
+};
+
+/** Whether people are at a table. About seating only: it never closes or changes an order or a payment. */
+export type VenueTableStatus =
+  | 'AVAILABLE'
+  | 'CLEANING'
+  | 'IN_USE'
+  | 'RESERVED';
+
+/** Who set a table's status last. */
+export type VenueTableStatusSource =
+  | 'CAMERA'
+  | 'ORDER'
+  | 'STAFF';
+
+/** One table a camera watches. */
+export type VenueTableZone = {
+  __typename?: 'VenueTableZone';
+  /** Seconds a table must look occupied before it counts as taken. */
+  occupied_after_sec: Scalars['Int']['output'];
+  /** 3 to 12 corners. */
+  polygon: Array<VenueZonePoint>;
+  table_id: Scalars['ID']['output'];
+  table_label: Scalars['String']['output'];
+  /** Seconds a table must look empty before it counts as free. */
+  vacant_after_sec: Scalars['Int']['output'];
+};
+
+export type VenueTableZoneInput = {
+  /** 5 to 600; defaults to 30. */
+  occupied_after_sec?: InputMaybe<Scalars['Int']['input']>;
+  polygon: Array<VenueZonePointInput>;
+  table_id: Scalars['ID']['input'];
+  /** 10 to 1800; defaults to 120. */
+  vacant_after_sec?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** Home: today so far, against yesterday, and what is still open at the counter. */
+export type VenueTodaySummary = {
+  __typename?: 'VenueTodaySummary';
+  average_order_paise?: Maybe<Scalars['Float']['output']>;
+  by_method: Array<VenueSalesByMethod>;
+  from: Scalars['String']['output'];
+  gross_paise: Scalars['Float']['output'];
+  held_bills: Scalars['Int']['output'];
+  hourly: Array<VenueSalesHour>;
+  open_bills: Scalars['Int']['output'];
+  paid_orders: Scalars['Int']['output'];
+  previous_total_paise: Scalars['Float']['output'];
+  refunds_paise: Scalars['Float']['output'];
+  refunds_waiting: Scalars['Int']['output'];
+  total_paise: Scalars['Float']['output'];
+  tz: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+  vs_previous_pct?: Maybe<Scalars['Float']['output']>;
+};
+
+/** A corner of a zone, in fractions of the picture (0 to 1). */
+export type VenueZonePoint = {
+  __typename?: 'VenueZonePoint';
+  x: Scalars['Float']['output'];
+  y: Scalars['Float']['output'];
+};
+
+export type VenueZonePointInput = {
+  x: Scalars['Float']['input'];
+  y: Scalars['Float']['input'];
 };
 
 export type Verification = {
@@ -83687,6 +85761,13 @@ export type VobizCallRecordSummary = {
   duration_seconds: Scalars['Int']['output'];
   total_calls: Scalars['Int']['output'];
   total_cost: Scalars['Float']['output'];
+};
+
+export type VoidVenuePosOrderInput = {
+  approval?: InputMaybe<VenuePosApprovalInput>;
+  client_op_id: Scalars['String']['input'];
+  order_id: Scalars['ID']['input'];
+  reason: Scalars['String']['input'];
 };
 
 export type WaAddContactsInput = {
@@ -85691,6 +87772,8 @@ export type WebsiteContentInput = {
   coming_soon?: InputMaybe<Scalars['Boolean']['input']>;
   cta_label?: InputMaybe<Scalars['String']['input']>;
   cta_url?: InputMaybe<Scalars['String']['input']>;
+  /** SOLUTIONS only. Omit it to keep the stored flag; '' shows the solution always. */
+  feature_flag?: InputMaybe<Scalars['String']['input']>;
   image_url?: InputMaybe<Scalars['String']['input']>;
   is_published?: InputMaybe<Scalars['Boolean']['input']>;
   published_at?: InputMaybe<Scalars['String']['input']>;
@@ -85714,6 +87797,8 @@ export type WebsiteContentItem = {
   created_at: Scalars['String']['output'];
   cta_label: Scalars['String']['output'];
   cta_url: Scalars['String']['output'];
+  /** SOLUTIONS only: the Tech portal feature flag it waits for, '' when it always shows. publicWebsiteContent leaves it out while that flag is off. */
+  feature_flag: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   image_url: Scalars['String']['output'];
   is_published: Scalars['Boolean']['output'];

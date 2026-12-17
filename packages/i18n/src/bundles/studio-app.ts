@@ -15,6 +15,15 @@ export const STUDIO_APP_BUNDLE: NestedCatalogue = {
       dashboard: 'Dashboard',
       studio: 'Studio',
       account: 'Account',
+      // Venue Studio's tabs while a Venue Smart feature is on.
+      home: 'Home',
+      orders: 'Orders',
+      pos: 'POS',
+      tables: 'Tables',
+      more: 'More',
+      // A paired venue device's own tabs.
+      device: 'This device',
+      camera: 'Camera',
     },
     // The picture slider across the top of the sign-in screen.
     login: {

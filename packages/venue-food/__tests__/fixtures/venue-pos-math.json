@@ -1,0 +1,150 @@
+{
+  "about": "Venue Smart POS money math. packages/venue-food/src/pos/pos-math.ts AND server/src/modules/venues/venuePos/venuePos.math.ts are both held to these cases, so the register and the server can never price a bill differently. Paise only.",
+  "bills": [
+    {
+      "name": "the design's worked example: 2 x (180 + 30 oat milk) + 140 croissant, 60 off",
+      "lines": [
+        { "unit_paise": 18000, "modifier_paise": [3000], "qty": 2 },
+        { "unit_paise": 14000, "qty": 1 }
+      ],
+      "discount": { "kind": "AMOUNT", "amount_paise": 6000 },
+      "tax": null,
+      "expect": { "subtotal_paise": 56000, "discount_paise": 6000, "net_paise": 50000, "taxable_paise": 50000, "tax_paise": 0, "total_paise": 50000 }
+    },
+    {
+      "name": "a percent with decimals rounds half up to a whole paisa",
+      "lines": [{ "unit_paise": 33333, "qty": 1 }],
+      "discount": { "kind": "PERCENT", "percent": 12.5 },
+      "tax": null,
+      "expect": { "subtotal_paise": 33333, "discount_paise": 4167, "net_paise": 29166, "taxable_paise": 29166, "tax_paise": 0, "total_paise": 29166 }
+    },
+    {
+      "name": "a tiny percent that rounds to nothing",
+      "lines": [{ "unit_paise": 100, "qty": 1 }],
+      "discount": { "kind": "PERCENT", "percent": 0.01 },
+      "tax": null,
+      "expect": { "subtotal_paise": 100, "discount_paise": 0, "net_paise": 100, "taxable_paise": 100, "tax_paise": 0, "total_paise": 100 }
+    },
+    {
+      "name": "a discount bigger than the bill is capped at the subtotal",
+      "lines": [{ "unit_paise": 25000, "qty": 2 }],
+      "discount": { "kind": "AMOUNT", "amount_paise": 99999 },
+      "tax": { "tax_mode": "EXCLUSIVE", "gst_pct": 5 },
+      "expect": { "subtotal_paise": 50000, "discount_paise": 50000, "net_paise": 0, "taxable_paise": 0, "tax_paise": 0, "total_paise": 0 }
+    },
+    {
+      "name": "a hundred percent off",
+      "lines": [{ "unit_paise": 14000, "qty": 1 }],
+      "discount": { "kind": "PERCENT", "percent": 100 },
+      "tax": null,
+      "expect": { "subtotal_paise": 14000, "discount_paise": 14000, "net_paise": 0, "taxable_paise": 0, "tax_paise": 0, "total_paise": 0 }
+    },
+    {
+      "name": "GST added on top (EXCLUSIVE 5%)",
+      "lines": [{ "unit_paise": 18000, "modifier_paise": [3000], "qty": 2 }, { "unit_paise": 14000, "qty": 1 }],
+      "discount": { "kind": "AMOUNT", "amount_paise": 6000 },
+      "tax": { "tax_mode": "EXCLUSIVE", "gst_pct": 5 },
+      "expect": { "subtotal_paise": 56000, "discount_paise": 6000, "net_paise": 50000, "taxable_paise": 50000, "tax_paise": 2500, "total_paise": 52500 }
+    },
+    {
+      "name": "GST inside the price (INCLUSIVE 5%): the total does not move",
+      "lines": [{ "unit_paise": 50000, "qty": 1 }],
+      "discount": null,
+      "tax": { "tax_mode": "INCLUSIVE", "gst_pct": 5 },
+      "expect": { "subtotal_paise": 50000, "discount_paise": 0, "net_paise": 50000, "taxable_paise": 47619, "tax_paise": 2381, "total_paise": 50000 }
+    },
+    {
+      "name": "an odd amount at 18% rounds the tax half up",
+      "lines": [{ "unit_paise": 333, "qty": 1 }],
+      "discount": null,
+      "tax": { "tax_mode": "EXCLUSIVE", "gst_pct": 18 },
+      "expect": { "subtotal_paise": 333, "discount_paise": 0, "net_paise": 333, "taxable_paise": 333, "tax_paise": 60, "total_paise": 393 }
+    },
+    {
+      "name": "a fractional GST percent is no tax at all",
+      "lines": [{ "unit_paise": 1000, "qty": 3 }],
+      "discount": null,
+      "tax": { "tax_mode": "EXCLUSIVE", "gst_pct": 2.5 },
+      "expect": { "subtotal_paise": 3000, "discount_paise": 0, "net_paise": 3000, "taxable_paise": 3000, "tax_paise": 0, "total_paise": 3000 }
+    },
+    {
+      "name": "an empty bill is zero",
+      "lines": [],
+      "discount": null,
+      "tax": null,
+      "expect": { "subtotal_paise": 0, "discount_paise": 0, "net_paise": 0, "taxable_paise": 0, "tax_paise": 0, "total_paise": 0 }
+    }
+  ],
+  "split_equal": [
+    { "total_paise": 50000, "shares": 3, "expect": [16666, 16666, 16668] },
+    { "total_paise": 1, "shares": 2, "expect": [0, 1] },
+    { "total_paise": 0, "shares": 1, "expect": [0] }
+  ],
+  "split_amount": [
+    { "total_paise": 50000, "amounts": [30000, 20000], "expect": { "parts": [30000, 20000], "remaining_paise": 0 } },
+    { "total_paise": 50000, "amounts": [30000], "expect": { "parts": [30000], "remaining_paise": 20000 } }
+  ],
+  "split_items": [
+    { "name": "the worked example: latte pair vs croissant, discount shared", "lines": [42000, 14000], "groups": [[0], [1]], "total_paise": 50000, "expect": [37500, 12500] },
+    { "name": "the odd paisa goes to the earliest of equal remainders", "lines": [100, 100, 100], "groups": [[0], [1], [2]], "total_paise": 100, "expect": [34, 33, 33] },
+    { "name": "two lines in one share", "lines": [42000, 14000, 7000], "groups": [[0, 2], [1]], "total_paise": 60000, "expect": [46667, 13333] },
+    { "name": "free lines split evenly", "lines": [0, 0], "groups": [[0], [1]], "total_paise": 10, "expect": [5, 5] }
+  ],
+  "cash_change": [
+    { "due_paise": 20000, "tendered_paise": 30000, "expect": 10000 },
+    { "due_paise": 20000, "tendered_paise": 20000, "expect": 0 },
+    { "due_paise": 0, "tendered_paise": 0, "expect": 0 }
+  ],
+  "remaining_due": [
+    { "total_paise": 50000, "paid": [30000], "expect": 20000 },
+    { "total_paise": 50000, "paid": [30000, 20000], "expect": 0 },
+    { "total_paise": 0, "paid": [], "expect": 0 }
+  ],
+  "shift": {
+    "name": "the design's shift: 32 orders 12,480 + the 500 bill = 33 orders 12,980; opening 2,000",
+    "payments": [
+      { "method": "UPI", "amount_paise": 728000 },
+      { "method": "CASH", "amount_paise": 300000 },
+      { "method": "CARD", "amount_paise": 220000 },
+      { "method": "UPI", "amount_paise": 30000 },
+      { "method": "CASH", "amount_paise": 20000 }
+    ],
+    "expect_totals": { "upi_paise": 758000, "cash_paise": 320000, "card_paise": 220000, "total_paise": 1298000 },
+    "opening_paise": 200000,
+    "cash_refunds_paise": 0,
+    "expect_expected_cash_paise": 520000,
+    "counted_paise": 519000,
+    "expect_difference_paise": -1000
+  },
+  "shift_with_refunds": {
+    "opening_paise": 200000,
+    "cash_sales_paise": 320000,
+    "cash_refunds_paise": 15000,
+    "cash_paid_out_paise": 5000,
+    "expect_expected_cash_paise": 500000
+  },
+  "refusals": [
+    { "fn": "line", "input": { "unit_paise": -1, "qty": 1 }, "field": "unit_paise" },
+    { "fn": "line", "input": { "unit_paise": 10.5, "qty": 1 }, "field": "unit_paise" },
+    { "fn": "line", "input": { "unit_paise": 100, "modifier_paise": [-5], "qty": 1 }, "field": "modifier_paise" },
+    { "fn": "line", "input": { "unit_paise": 100, "qty": 0 }, "field": "qty" },
+    { "fn": "line", "input": { "unit_paise": 100, "qty": 1.5 }, "field": "qty" },
+    { "fn": "line", "input": { "unit_paise": 100, "qty": 1000 }, "field": "qty" },
+    { "fn": "line", "input": { "unit_paise": 1000000000, "qty": 2 }, "field": "unit_paise" },
+    { "fn": "discount", "input": { "subtotal_paise": 1000, "discount": { "kind": "PERCENT", "percent": 101 } }, "field": "percent" },
+    { "fn": "discount", "input": { "subtotal_paise": 1000, "discount": { "kind": "PERCENT", "percent": -1 } }, "field": "percent" },
+    { "fn": "discount", "input": { "subtotal_paise": 1000, "discount": { "kind": "AMOUNT", "amount_paise": -100 } }, "field": "discount" },
+    { "fn": "split_equal", "input": { "total_paise": 100, "shares": 0 }, "field": "shares" },
+    { "fn": "split_equal", "input": { "total_paise": 100, "shares": 51 }, "field": "shares" },
+    { "fn": "split_equal", "input": { "total_paise": -100, "shares": 2 }, "field": "total_paise" },
+    { "fn": "split_amount", "input": { "total_paise": 100, "amounts": [60, 50] }, "field": "amounts" },
+    { "fn": "split_items", "input": { "lines": [100, 200], "groups": [[0]], "total_paise": 300 }, "field": "items" },
+    { "fn": "split_items", "input": { "lines": [100, 200], "groups": [[0, 1], [1]], "total_paise": 300 }, "field": "items" },
+    { "fn": "split_items", "input": { "lines": [100, 200], "groups": [[0], [2]], "total_paise": 300 }, "field": "items" },
+    { "fn": "cash_change", "input": { "due_paise": 20000, "tendered_paise": 19999 }, "field": "tendered_paise" },
+    { "fn": "remaining_due", "input": { "total_paise": 100, "paid": [60, 50] }, "field": "payments" },
+    { "fn": "expected_cash", "input": { "opening_paise": -1, "cash_sales_paise": 0, "cash_refunds_paise": 0 }, "field": "opening_paise" },
+    { "fn": "difference", "input": { "counted_paise": 100, "expected_paise": 1.5 }, "field": "total_paise" },
+    { "fn": "difference", "input": { "counted_paise": -1, "expected_paise": 100 }, "field": "counted_paise" }
+  ]
+}

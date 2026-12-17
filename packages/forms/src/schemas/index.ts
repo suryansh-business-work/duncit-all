@@ -987,3 +987,25 @@ export {
 } from './app-page';
 // Website › Apps › Subtitles: one caption track's cues (server twin: content/videoCaption/videoCaption.validator.ts).
 export { captionCueMessages, makeCaptionCuesSchema, type CaptionCueMessages, type CaptionCuesValues } from './video-captions';
+// Venue Smart: a table, a device's name, a camera's name and a network camera's address (server twins: venueTable, venueDevice, venueCamera validators).
+export {
+  addVenueCameraDefaults,
+  isCleanCameraPath,
+  isLanCameraHost,
+  isNumberBetween,
+  makeAddVenueCameraSchema,
+  makeVenueCameraNameSchema,
+  makeVenueDeviceNameSchema,
+  makeVenueTableSchema,
+  toSaveVenueTableInput,
+  toVenueCameraInput,
+  VENUE_CAMERA_TEXT_MAX,
+  VENUE_DEVICE_NAME_MAX,
+  VENUE_TABLE_LIMITS,
+  venueTableFormDefaults,
+  type AddVenueCameraValues,
+  type EditableVenueTable,
+  type VenueCameraNameValues,
+  type VenueDeviceNameValues,
+  type VenueTableFormValues,
+} from './venue-smart';

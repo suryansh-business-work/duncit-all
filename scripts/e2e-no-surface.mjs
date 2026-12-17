@@ -149,6 +149,10 @@ const NO_E2E_SURFACE = new Map([
     '@duncit/user-core',
     'framework-free session core, no DOM — driven end-to-end by every portal login spec, mWeb and the app',
   ],
+  [
+    '@duncit/venue-vision',
+    'framework-free camera analytics math (detections, tracking, counting), no DOM — consumed by the Venue Studio native app',
+  ],
 
   // --- the Astro marketing sites are static, prerendered HTML with no app
   // state, no auth and no GraphQL. They are covered by their own vitest suites

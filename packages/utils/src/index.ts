@@ -754,6 +754,28 @@ export {
   type VenueKitchenSession,
   type VenueKitchenToday,
 } from './venue-kitchen';
+// Venue Smart paired devices: roles, powers, groups and the pairing code (server venueDevice.constants mirror).
+export {
+  isVenueDeviceSessionEnded,
+  VENUE_DEVICE_FORBIDDEN,
+  VENUE_DEVICE_GROUP,
+  VENUE_DEVICE_HEARTBEAT_MS,
+  VENUE_DEVICE_ONLINE_WINDOW_MINUTES,
+  VENUE_DEVICE_POWER_KEYS,
+  VENUE_DEVICE_POWERS,
+  VENUE_DEVICE_ROLES,
+  VENUE_DEVICE_SESSION_ENDED,
+  VENUE_PAIRING_CODE_INVALID,
+  VENUE_PAIRING_CODE_TTL_SECONDS,
+  VENUE_PAIRING_LOCKED,
+  VENUE_PAIRING_QR_PREFIX,
+  venueDeviceCan,
+  venuePairingCode,
+  venuePairingCodeFromQr,
+  type VenueDeviceGroup,
+  type VenueDevicePower,
+  type VenueDeviceRole,
+} from './venue-devices';
 export {
   DEFAULT_SMART_INCENTIVE_DELAY_SECONDS,
   DEFAULT_SMART_INCENTIVE_MAX_PCT,
@@ -3608,6 +3630,22 @@ export {
   visibleSupportSections,
   type SupportFlagKey,
 } from './support-flags';
+export {
+  REPORT_PERIODS,
+  REPORT_PERIOD_LABEL_KEYS,
+  reportPeriodRange,
+  resolveReportRange,
+  type ReportPeriod,
+  type ReportPeriodChoice,
+} from './report-period';
+export {
+  VENUE_SMART_FLAGS,
+  anyVenueCameraOn,
+  venueCameraFlag,
+  venueSmartFlagReader,
+  type VenueCameraKind,
+  type VenueSmartFlagKey,
+} from './venue-smart-flags';
 // CRM › Leads › CRM Leads Funnel + Settings › Lead Stages (CRM portal + Duncit CRM app).
 export {
   CRM_FUNNEL_MIN_WIDTH,
@@ -3719,3 +3757,58 @@ export {
   type PlaylistProgress,
 } from './video-player';
 export { commissionLabel, commissionText, commissionValue, isCommissionText } from './commission';
+// Venue Smart (Venue Studio app + Partners portal): the floor plan, devices, cameras and reports, read the same way on both.
+export {
+  ALL_VENUE_FLOORS,
+  inVenueSmartOrder,
+  newestVenueStaffTasksFirst,
+  VENUE_TABLE_STATUS_ORDER,
+  venueTableCameraSaysOccupied,
+  venueTablesOnFloor,
+  venueTableStatusKey,
+  type VenueSmartTableStatus,
+} from './venue-smart-floor';
+export {
+  spacedVenuePairingCode,
+  spokenVenuePairingCode,
+  VENUE_DEVICE_ROLE_COPY,
+  VENUE_DEVICE_ROLE_ORDER,
+  venuePairingClock,
+  venuePairingSecondsLeft,
+  type VenueDeviceRoleCopy,
+} from './venue-smart-devices';
+export {
+  clampToFrame,
+  frameLineLength,
+  framePolygonBounds,
+  frameRectPolygon,
+  isUsableFrameZone,
+  isVenueNetworkCameraKind,
+  lineSideMarker,
+  otherVenueLineSide,
+  renamedVenueCameraInput,
+  tidyFramePoint,
+  venueAddCameraKinds,
+  VENUE_CAMERA_KIND_COPY,
+  VENUE_CAMERA_PURPOSE_COPY,
+  VENUE_CAMERA_SPEEDS,
+  VENUE_CAMERA_STATUS_COPY,
+  VENUE_CAMERA_SWITCHES,
+  VENUE_LINE_MIN_LENGTH,
+  VENUE_LINE_SIDES,
+  VENUE_ZONE_MIN_SIZE,
+  venueCameraKindLabelKey,
+  venueCameraNetworkInput,
+  venueCameraPurposeLabelKey,
+  venueCameraPurposes,
+  type RenamableVenueCamera,
+  type VenueAddCameraKind,
+  type VenueCameraNetworkLike,
+  type VenueCameraSwitch,
+  type VenueFramePoint,
+  type VenueSmartCameraPurpose,
+  type VenueSmartCameraStatus,
+  type VenueSmartChoiceCopy,
+  type VenueSmartLineSide,
+} from './venue-smart-cameras';
+export { isVenueInsightRangeTooLong, VENUE_INSIGHT_RANGE_MAX_MS, venueFootfallHourlyBars } from './venue-smart-insights';

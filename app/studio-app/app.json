@@ -2,7 +2,7 @@
   "expo": {
     "name": "Venue Studio",
     "slug": "duncit-venue-studio",
-    "version": "1.0.179",
+    "version": "1.0.180",
     "orientation": "portrait",
     "scheme": "duncitvenue",
     "userInterfaceStyle": "automatic",
@@ -20,6 +20,7 @@
       "usesAppleSignIn": true,
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "Allow Venue Studio to use your location to place your venue on the map.",
+        "NSLocalNetworkUsageDescription": "Allow Venue Studio to use your local network to find the cameras on your venue's Wi-Fi and check their video.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -37,7 +38,8 @@
         "android.permission.ACCESS_NETWORK_STATE",
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION",
-        "android.permission.POST_NOTIFICATIONS"
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.CHANGE_WIFI_MULTICAST_STATE"
       ]
     },
     "plugins": [
@@ -61,7 +63,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Venue Studio to use the camera to take venue photos and scan guests' tickets."
+          "cameraPermission": "Allow Venue Studio to use the camera to take venue photos, scan guests' tickets and count visitors on this phone."
         }
       ],
       "expo-document-picker",
@@ -102,6 +104,7 @@
       "./plugins/withIosSceneLifecycle",
       "expo-web-browser",
       "expo-video",
+      "react-native-fast-tflite",
       [
         "expo-speech-recognition",
         {

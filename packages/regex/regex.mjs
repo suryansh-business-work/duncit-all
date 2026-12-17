@@ -649,3 +649,13 @@ export const isIsoCountryCode = (v) => ISO_COUNTRY_CODE.test(v);
 export const ISO_CURRENCY_CODE = /^[A-Z]{3}$/;
 /** Currency-code shape check. */
 export const isIsoCurrencyCode = (v) => ISO_CURRENCY_CODE.test(v);
+
+/**
+ * A Venue Smart table's name as staff call it and guests see it on the QR:
+ * `T1`, `Patio 2`, `Bar-3`. Starts with a letter or digit, then letters,
+ * digits, spaces, `-` or `_`. Trim first; the length cap (12) is checked
+ * separately so each gets its own message. One bounded class — linear.
+ */
+export const VENUE_TABLE_LABEL = /^[A-Za-z0-9][A-Za-z0-9 _-]*$/;
+/** Table-name shape check. */
+export const isVenueTableLabel = (v) => VENUE_TABLE_LABEL.test(v);

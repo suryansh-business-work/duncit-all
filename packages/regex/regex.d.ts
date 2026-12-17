@@ -315,3 +315,7 @@ export function isIsoCountryCode(value: string): boolean;
 export const ISO_CURRENCY_CODE: RegExp;
 /** Currency-code shape check. */
 export function isIsoCurrencyCode(value: string): boolean;
+/** A Venue Smart table's name (`T1`, `Patio 2`): letters, digits, spaces, `-`, `_`; starts with a letter or digit. Trim first; cap 12 separately. */
+export const VENUE_TABLE_LABEL: RegExp;
+/** Table-name shape check. */
+export function isVenueTableLabel(value: string): boolean;

@@ -75,6 +75,10 @@ export const WEBSITE_APP_BUNDLE: NestedCatalogue = {
       audienceRequired: 'Choose who this solution is for',
       categoryRequired: 'A solution needs a category',
       audiences: { VENUE: 'Venues', HOST: 'Hosts', CLUB_ADMIN: 'Club admins', CREATOR: 'Creators', COMMUNITY: 'Communities' },
+      // SOLUTIONS only: the Tech portal feature flag a solution waits for.
+      featureFlag: 'Show only while this feature is on',
+      featureFlagHint: 'A Tech portal feature flag. While it is off, duncit.com leaves this solution out (from the next site build).',
+      featureFlagNone: 'Always show',
     },
 
     careers: {

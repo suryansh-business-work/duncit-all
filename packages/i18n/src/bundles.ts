@@ -58,6 +58,13 @@ import { VENUE_FOOD_OWNER_BUNDLE } from './bundles/venue-food-owner';
 import { VENUE_RENTALS_BUNDLE } from './bundles/venue-rentals';
 import { VENUE_APP_BUNDLE } from './bundles/venue-app';
 import { STUDIO_APP_BUNDLE } from './bundles/studio-app';
+import { VENUE_SMART_BUNDLE } from './bundles/venue-smart';
+import { VENUE_SMART_POS_BUNDLE } from './bundles/venue-smart-pos';
+import { VENUE_SMART_ORDERS_BUNDLE } from './bundles/venue-smart-orders';
+import { VENUE_SMART_FLOOR_BUNDLE } from './bundles/venue-smart-floor';
+import { VENUE_SMART_CAMERAS_BUNDLE } from './bundles/venue-smart-cameras';
+import { VENUE_SMART_WEB_FLOOR_BUNDLE } from './bundles/venue-smart-web-floor';
+import { VENUE_SMART_WEB_POS_BUNDLE } from './bundles/venue-smart-web-pos';
 import { STUDIO_MENU_BUNDLE } from './bundles/studio-menu';
 import { VENUE_PRICING_BUNDLE } from './bundles/venue-pricing';
 import { GIG_JOBS_BUNDLE } from './bundles/gig-jobs';
@@ -257,6 +264,13 @@ export {
   VENUE_RENTALS_BUNDLE,
   VENUE_APP_BUNDLE,
   STUDIO_APP_BUNDLE,
+  VENUE_SMART_BUNDLE,
+  VENUE_SMART_POS_BUNDLE,
+  VENUE_SMART_ORDERS_BUNDLE,
+  VENUE_SMART_FLOOR_BUNDLE,
+  VENUE_SMART_CAMERAS_BUNDLE,
+  VENUE_SMART_WEB_FLOOR_BUNDLE,
+  VENUE_SMART_WEB_POS_BUNDLE,
   STUDIO_MENU_BUNDLE,
   VENUE_PRICING_BUNDLE,
   GIG_JOBS_BUNDLE,
@@ -474,6 +488,13 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   venueRentals: VENUE_RENTALS_BUNDLE,
   venueApp: VENUE_APP_BUNDLE,
   studioApp: STUDIO_APP_BUNDLE,
+  venueSmart: VENUE_SMART_BUNDLE,
+  venueSmartPos: VENUE_SMART_POS_BUNDLE,
+  venueSmartOrders: VENUE_SMART_ORDERS_BUNDLE,
+  venueSmartFloor: VENUE_SMART_FLOOR_BUNDLE,
+  venueSmartCameras: VENUE_SMART_CAMERAS_BUNDLE,
+  venueSmartWebFloor: VENUE_SMART_WEB_FLOOR_BUNDLE,
+  venueSmartWebPos: VENUE_SMART_WEB_POS_BUNDLE,
   studioMenu: STUDIO_MENU_BUNDLE,
   venuePricing: VENUE_PRICING_BUNDLE,
   gigJobs: GIG_JOBS_BUNDLE,

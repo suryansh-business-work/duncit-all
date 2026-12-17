@@ -902,6 +902,56 @@ exports:
   - 'startWebShortLinkAttribution'
   - 'rememberShortLinkAttribution'
   - 'SHORT_LINK_CONSENT_PARAM'
+  - 'ALL_VENUE_FLOORS'
+  - 'inVenueSmartOrder'
+  - 'newestVenueStaffTasksFirst'
+  - 'VENUE_TABLE_STATUS_ORDER'
+  - 'venueTableCameraSaysOccupied'
+  - 'venueTablesOnFloor'
+  - 'venueTableStatusKey'
+  - 'VenueSmartTableStatus'
+  - 'spacedVenuePairingCode'
+  - 'spokenVenuePairingCode'
+  - 'VENUE_DEVICE_ROLE_COPY'
+  - 'VENUE_DEVICE_ROLE_ORDER'
+  - 'venuePairingClock'
+  - 'venuePairingSecondsLeft'
+  - 'VenueDeviceRoleCopy'
+  - 'clampToFrame'
+  - 'frameLineLength'
+  - 'framePolygonBounds'
+  - 'frameRectPolygon'
+  - 'isUsableFrameZone'
+  - 'isVenueNetworkCameraKind'
+  - 'lineSideMarker'
+  - 'otherVenueLineSide'
+  - 'renamedVenueCameraInput'
+  - 'tidyFramePoint'
+  - 'venueAddCameraKinds'
+  - 'VENUE_CAMERA_KIND_COPY'
+  - 'VENUE_CAMERA_PURPOSE_COPY'
+  - 'VENUE_CAMERA_SPEEDS'
+  - 'VENUE_CAMERA_STATUS_COPY'
+  - 'VENUE_CAMERA_SWITCHES'
+  - 'VENUE_LINE_MIN_LENGTH'
+  - 'VENUE_LINE_SIDES'
+  - 'VENUE_ZONE_MIN_SIZE'
+  - 'venueCameraKindLabelKey'
+  - 'venueCameraNetworkInput'
+  - 'venueCameraPurposeLabelKey'
+  - 'venueCameraPurposes'
+  - 'RenamableVenueCamera'
+  - 'VenueAddCameraKind'
+  - 'VenueCameraNetworkLike'
+  - 'VenueCameraSwitch'
+  - 'VenueFramePoint'
+  - 'VenueSmartCameraPurpose'
+  - 'VenueSmartCameraStatus'
+  - 'VenueSmartChoiceCopy'
+  - 'VenueSmartLineSide'
+  - 'isVenueInsightRangeTooLong'
+  - 'VENUE_INSIGHT_RANGE_MAX_MS'
+  - 'venueFootfallHourlyBars'
 ---
 
 ## Why this exists
@@ -5364,6 +5414,65 @@ import { kitchenNextStep, venueKitchenPath } from '@duncit/utils';
 venueKitchenPath(venue.id, 'CHEF'); // '/kitchen/<id>/chef'
 // A chef's board sends moves_to ['ACCEPTED', 'PREPARING', 'READY'].
 kitchenNextStep(board.moves_to, { status: 'READY' }); // null — serving is front of house
+```
+
+## Venue Smart paired devices — `venue-devices`
+
+The phones and tablets a venue pairs with Venue Studio: `MANAGER`, `REGISTER`, `KITCHEN`, `CAMERA`
+and `PROCESSOR`. Mirror of the server's `venueDevice.constants.ts` (a server unit test pins the two);
+the server alone decides — the apps read the table to decide which buttons to draw.
+
+- **Powers**: `VENUE_DEVICE_POWERS[role]`, `venueDeviceCan(role, power)`. A camera phone or AI
+  processor only has `CAMERA_REPORT` — never a bill or a payment.
+- **Groups**: `VENUE_DEVICE_GROUP[role]` — `MANAGEMENT` or `LOCAL_AI`, as the device list files them.
+- **Pairing**: `venuePairingCode(typed)` (six digits, spaces and dashes ignored),
+  `venuePairingCodeFromQr(payload)` (`duncitvenue://pair?code=XXXXXX`), `VENUE_PAIRING_CODE_TTL_SECONDS`.
+- **Errors**: `isVenueDeviceSessionEnded(error)` — the device was revoked or its session ended: pair again.
+
+```ts
+import { venueDeviceCan, venuePairingCodeFromQr } from '@duncit/utils';
+
+venuePairingCodeFromQr('duncitvenue://pair?code=004213'); // '004213'
+venueDeviceCan('CAMERA', 'TAKE_PAYMENTS'); // false
+```
+
+## Venue Smart floor, devices, cameras and reports — `venue-smart-floor`, `venue-smart-devices`, `venue-smart-cameras`, `venue-smart-insights`
+
+What the Venue Studio app and the Partners portal both decide about Venue Smart, so the two read
+the same: no React, no zod, no GraphQL client. Values are plain string unions; the app passes its
+codegen enums through the generic helpers (`inVenueSmartOrder(Object.values(Enum), ORDER)`) and
+gets its own enum type back.
+
+- **Floor** — `VENUE_TABLE_STATUS_ORDER` + `venueTableStatusKey(status)` (`venueSmartFloor.status.*`),
+  `venueTablesOnFloor(tables, floor)` (`ALL_VENUE_FLOORS` = every floor),
+  `venueTableCameraSaysOccupied(table, monitoringOn)` (only a camera-set "in use" while Table
+  monitoring is on), `newestVenueStaffTasksFirst(tasks)`.
+- **Devices** — `VENUE_DEVICE_ROLE_ORDER` and `VENUE_DEVICE_ROLE_COPY[role]` (label + hint keys in
+  `venueSmartCameras.devices.roles.*`); the pairing code's countdown `venuePairingSecondsLeft(until, now)`,
+  `venuePairingClock(seconds)` (`m:ss`), `spacedVenuePairingCode` (`123 456`) and
+  `spokenVenuePairingCode` (digit by digit for a screen reader).
+- **Cameras** — the add flow's choices `venueAddCameraKinds(isOn)` and `venueCameraPurposes(isOn)`
+  (each only while its flag is on), `isVenueNetworkCameraKind`, the copy maps
+  `VENUE_CAMERA_STATUS_COPY` / `VENUE_CAMERA_KIND_COPY` / `VENUE_CAMERA_PURPOSE_COPY`, the settings
+  card's `VENUE_CAMERA_SPEEDS` and `VENUE_CAMERA_SWITCHES`, and `renamedVenueCameraInput(camera, name)`
+  (sends the saved camera back untouched but for its name; `venueCameraNetworkInput` drops a client's
+  `__typename`). No credential field exists here: camera passwords stay on the phone.
+- **Drawing on the picture** — points are fractions of the frame (`VenueFramePoint`, 0..1):
+  `clampToFrame`, `tidyFramePoint` (4 decimals), `frameLineLength` against `VENUE_LINE_MIN_LENGTH`
+  (0.05, the server's limit), `lineSideMarker` + `otherVenueLineSide` for the counting line's inside,
+  `frameRectPolygon` / `framePolygonBounds` / `isUsableFrameZone` (each side ≥ `VENUE_ZONE_MIN_SIZE`,
+  0.03) for table zones.
+- **Reports** — `isVenueInsightRangeTooLong(range)` (over `VENUE_INSIGHT_RANGE_MAX_MS`, 92 days, the
+  server refuses) and `venueFootfallHourlyBars(hourly)` (adds the same hour across days, fills quiet
+  hours between the first and last busy one).
+
+```ts
+import { frameLineLength, VENUE_LINE_MIN_LENGTH, venueFootfallHourlyBars, venuePairingClock } from '@duncit/utils';
+
+venuePairingClock(75); // '1:15'
+frameLineLength({ x: 0, y: 0 }, { x: 0.01, y: 0.02 }) < VENUE_LINE_MIN_LENGTH; // true — too short to tell in from out
+venueFootfallHourlyBars([{ local_hour: 9, in: 2 }, { local_hour: 11, in: 1 }]);
+// [{ hour: 9, value: 2 }, { hour: 10, value: 0 }, { hour: 11, value: 1 }]
 ```
 
 ## The product cart control — `cart-control`

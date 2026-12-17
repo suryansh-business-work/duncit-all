@@ -55,6 +55,8 @@ import {
   isIsoCountryCode,
   ISO_CURRENCY_CODE,
   isIsoCurrencyCode,
+  VENUE_TABLE_LABEL,
+  isVenueTableLabel,
   HEX_COLOR,
   isHexColor,
   SVG_PATH_DATA,
@@ -943,6 +945,21 @@ describe('YOUTUBE_URL', () => {
       '',
     ]) {
       expect(isYoutubeUrl(url)).toBe(false);
+    }
+  });
+});
+
+describe('VENUE_TABLE_LABEL', () => {
+  it('accepts the names staff give tables', () => {
+    for (const name of ['T1', '1', 'Patio 2', 'Bar-3', 'window_4', 'VIP Booth']) {
+      expect(isVenueTableLabel(name)).toBe(true);
+      expect(VENUE_TABLE_LABEL.test(name)).toBe(true);
+    }
+  });
+
+  it('refuses blanks, a leading space or symbol, and anything but letters, digits, spaces, - and _', () => {
+    for (const name of ['', ' ', ' T1', '-T1', '_1', '#1', 'T1!', 'T/1', 'टेबल', 'T1\n']) {
+      expect(isVenueTableLabel(name)).toBe(false);
     }
   });
 });

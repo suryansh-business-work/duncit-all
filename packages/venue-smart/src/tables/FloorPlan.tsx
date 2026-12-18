@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Box, Chip, Stack } from '@mui/material';
 import { ALL_VENUE_FLOORS, venueTablesOnFloor } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
+import { useMinuteNow } from '../common/useMinuteNow';
+import StatusCounts from './StatusCounts';
 import TableCard from './TableCard';
 import type { FloorTable } from './tables.documents';
 
@@ -11,9 +13,10 @@ interface Props {
   monitoringOn: boolean;
 }
 
-/** The floor chips (when there is more than one floor) over the tables of the picked one. */
+/** The floor chips (when there is more than one floor) and the counts by status over the tables of the picked one. */
 export default function FloorPlan({ floors, tables, monitoringOn }: Readonly<Props>) {
   const { t } = useFloorCopy();
+  const now = useMinuteNow();
   const [floor, setFloor] = useState(ALL_VENUE_FLOORS);
   const shown = venueTablesOnFloor(tables, floor);
   const chips = [{ value: ALL_VENUE_FLOORS, label: t('venueSmartFloor.tables.allFloors') }, ...floors.map((value) => ({ value, label: value }))];
@@ -34,9 +37,10 @@ export default function FloorPlan({ floors, tables, monitoringOn }: Readonly<Pro
           ))}
         </Stack>
       ) : null}
+      <StatusCounts tables={shown} />
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)', md: 'repeat(4, 1fr)' } }}>
         {shown.map((table) => (
-          <TableCard key={table.id} table={table} monitoringOn={monitoringOn} />
+          <TableCard key={table.id} table={table} now={now} monitoringOn={monitoringOn} />
         ))}
       </Box>
     </Stack>

@@ -3,6 +3,7 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Stack } from '@mui/material';
 import { FOOD_OWNER_VENUES } from '@duncit/venue-food';
 import { parseApiError } from '@duncit/utils';
+import VenuePlanLock from '../../pages/venue-smart-common/VenuePlanLock';
 import StudioPageHeader from '../studio/StudioPageHeader';
 import VenueFoodOffAlert from './VenueFoodOffAlert';
 import VenueStudioBody from './VenueStudioBody';
@@ -38,7 +39,11 @@ export default function VenueFoodToolPage({ title, hint, noFoodMessage, testId, 
       <VenueStudioBody venues={data?.myVenues} loading={loading} errorAlert={errorAlert}>
         {(venue) =>
           venue.offers_food ? (
-            <Fragment key={venue.id}>{children(venue.id)}</Fragment>
+            <Fragment key={venue.id}>
+              <VenuePlanLock venueId={venue.id} tool={testId}>
+                {children(venue.id)}
+              </VenuePlanLock>
+            </Fragment>
           ) : (
             <VenueFoodOffAlert message={noFoodMessage} data-testid={`${testId}-no-food`} />
           )

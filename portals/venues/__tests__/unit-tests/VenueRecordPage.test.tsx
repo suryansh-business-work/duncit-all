@@ -21,6 +21,7 @@ interface Venue {
 const captured = vi.hoisted(() => ({
   extraTabs: null as null | ((venue: Venue) => ExtraTab[]),
   canGovern: true,
+  roles: undefined as string[] | undefined,
 }));
 
 vi.mock('@duncit/entity-consoles', () => ({
@@ -37,6 +38,8 @@ vi.mock('@duncit/venue-food', () => ({
   VenueFoodCoupons: () => null,
 }));
 vi.mock('@duncit/venue-rentals', () => ({ VenueRentalDesk: () => null }));
+vi.mock('@duncit/venue-smart/plans', () => ({ AdminVenuePlan: () => null }));
+vi.mock('@duncit/user-context', () => ({ useUserData: () => ({ user: captured.roles ? { roles: captured.roles } : null }) }));
 vi.mock('@duncit/buttons', () => ({ DuncitButton: () => null }));
 vi.mock('@duncit/logs', () => ({ logs: { portal: { venues: 'venues-logger' } } }));
 vi.mock('@duncit/shell', () => ({
@@ -48,6 +51,7 @@ vi.mock('@duncit/shell', () => ({
 import { VenueFoodCoupons, VenueFoodDashboard, VenueFoodMenu, VenueFoodOrders } from '@duncit/venue-food';
 import { VenueRentalDesk } from '@duncit/venue-rentals';
 import { BannerKitPanel, PodBannersPanel } from '@duncit/shell';
+import { AdminVenuePlan } from '@duncit/venue-smart/plans';
 import VenueRecordPage from '../../src/VenueRecordPage';
 
 const tabsFor = (venue: Venue): ExtraTab[] => {
@@ -68,13 +72,15 @@ const elementOf = (tab: ExtraTab): ReactElement<Record<string, unknown>> => {
 beforeEach(() => {
   captured.extraTabs = null;
   captured.canGovern = true;
+  captured.roles = ['SUPER_ADMIN'];
 });
 
 describe('VenueRecordPage', () => {
-  it('gives a venue that serves no food only the menu, where food is switched on, and the rental desk', () => {
+  it('gives a venue that serves no food its plan, the menu, where food is switched on, and the rental desk', () => {
     const tabs = tabsFor({ id: 'v1', offers_food: false });
-    expect(tabs.map((tab) => tab.value)).toEqual(['foodMenu', 'rentedItems', 'bannerKit', 'banners']);
+    expect(tabs.map((tab) => tab.value)).toEqual(['plan', 'foodMenu', 'rentedItems', 'bannerKit', 'banners']);
     expect(tabs.map((tab) => tab.label)).toEqual([
+      't:venuePlans.console.tab',
       't:venueFoodOwner.menu.title',
       't:venueRentals.items.pageTitle',
       't:shell.bannerKit.title',
@@ -85,6 +91,7 @@ describe('VenueRecordPage', () => {
   it('adds the food dashboard, order board and coupons for a venue that serves food, in that order', () => {
     const tabs = tabsFor({ id: 'v1', offers_food: true });
     expect(tabs.map((tab) => tab.value)).toEqual([
+      'plan',
       'foodMenu',
       'foodDashboard',
       'foodOrders',
@@ -94,6 +101,7 @@ describe('VenueRecordPage', () => {
       'banners',
     ]);
     expect(tabs.map((tab) => tab.label)).toEqual([
+      't:venuePlans.console.tab',
       't:venueFoodOwner.menu.title',
       't:venueFoodOwner.dashboard.title',
       't:venueFoodOwner.orders.title',
@@ -105,7 +113,7 @@ describe('VenueRecordPage', () => {
   });
 
   it('opens the menu as an admin with the status-only payment account, keyed by the venue', () => {
-    const [menu] = tabsFor({ id: 'v7', offers_food: false });
+    const [, menu] = tabsFor({ id: 'v7', offers_food: false });
     const element = elementOf(menu);
     expect(element.type).toBe(VenueFoodMenu);
     expect(element.key).toBe('v7');
@@ -119,7 +127,7 @@ describe('VenueRecordPage', () => {
   });
 
   it('offers an unapproved venue a way to edit it from the menu tab', () => {
-    const [menu] = tabsFor({ id: 'v7', offers_food: false });
+    const [, menu] = tabsFor({ id: 'v7', offers_food: false });
     const action = (elementOf(menu).props.notApprovedAction as ReactElement<Record<string, unknown>>);
     expect(action.props).toMatchObject({ to: '/venues/v7/edit', size: 'small', color: 'inherit' });
     expect(action.props.children).toBe('t:venueFoodOwner.common.editVenue');
@@ -149,6 +157,18 @@ describe('VenueRecordPage', () => {
     captured.canGovern = false;
     const orders = tabsFor({ id: 'v9', offers_food: true }).find((tab) => tab.value === 'foodOrders');
     expect(elementOf(orders as ExtraTab).props).toMatchObject({ canRefund: false });
+  });
+
+  it('opens the venue’s plan with its POS link on the Partners console, and money only for those who may record it', () => {
+    const plan = elementOf(tabsFor({ id: 'v4', offers_food: false })[0]);
+    expect(plan.type).toBe(AdminVenuePlan);
+    expect(plan.key).toBe('v4');
+    expect(plan.props).toEqual({ venueId: 'v4', posOrigin: 'http://localhost:2005', canRecord: true, logger: 'venues-logger' });
+
+    captured.roles = ['ALL_VENUES_ACCESS'];
+    expect(elementOf(tabsFor({ id: 'v4', offers_food: false })[0]).props).toMatchObject({ canRecord: false });
+    captured.roles = undefined;
+    expect(elementOf(tabsFor({ id: 'v4', offers_food: false })[0]).props).toMatchObject({ canRecord: false });
   });
 
   it('opens the rental desk as an admin for the venue', () => {

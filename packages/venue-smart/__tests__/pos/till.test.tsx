@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { formatDateTime } from '@duncit/app-settings';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import type { SentOperation } from './scriptedLink';
 import { counterReads, m, mountSmart, posTool, q, sentAs, serverError, shift } from './posFixtures';
@@ -13,7 +14,9 @@ describe('Closing the till', () => {
       sent,
       answers: {
         ...closeReads(shift({ pending_upi: 2 })),
-        WebPosCloseShift: m({ closeVenueShift: shift({ status: 'CLOSED', counted_cash_paise: 53000, difference_paise: -1000 }) }),
+        WebPosCloseShift: m({
+          closeVenueShift: shift({ status: 'CLOSED', closed_at: '2026-12-17T22:00:00.000Z', order_count: 3, counted_cash_paise: 53000, difference_paise: -1000 }),
+        }),
       },
     });
     fireEvent.click(await screen.findByTestId('pos-close-till'));
@@ -24,7 +27,16 @@ describe('Closing the till', () => {
     fireEvent.change(screen.getByLabelText('Cash counted (₹)'), { target: { value: '530' } });
     fireEvent.change(screen.getByLabelText('Note (optional)'), { target: { value: '  Paid the milkman  ' } });
     fireEvent.click(screen.getByTestId('close-shift-submit'));
-    expect((await screen.findByTestId('close-shift-difference')).textContent).toContain('Short by');
+    const summary = await screen.findByRole('dialog', { name: 'Shift summary' });
+    expect((await within(summary).findByTestId('close-shift-difference')).textContent).toBe('Cash checkShort by ₹10');
+    expect(within(summary).getByTestId('close-shift-closed').textContent).toBe(`Closed${formatDateTime('2026-12-17T22:00:00.000Z')}`);
+    expect(within(summary).getByTestId('close-shift-bills').textContent).toBe('Paid bills3');
+    expect(within(summary).getByTestId('close-shift-counted').textContent).toBe('Cash counted₹530');
+    const print = vi.fn();
+    vi.stubGlobal('print', print);
+    fireEvent.click(within(summary).getByTestId('close-shift-print'));
+    expect(print).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
     expect(sentAs(sent, 'WebPosCloseShift')[0].input).toEqual({ shift_id: 'shift-1', counted_cash_paise: 53000, note: 'Paid the milkman' });
     const reads = sentAs(sent, 'WebPosRegisters').length;
     fireEvent.click(screen.getByTestId('close-shift-done'));
@@ -32,8 +44,8 @@ describe('Closing the till', () => {
   });
 
   it.each([
-    [500, 'Extra'],
-    [0, 'Matches exactly'],
+    [500, '₹5 extra'],
+    [0, 'Cash matches'],
   ])('says a difference of %i paise in plain words', async (difference, words) => {
     mountSmart(posTool(), {
       answers: { ...closeReads(), WebPosCloseShift: m({ closeVenueShift: shift({ status: 'CLOSED', counted_cash_paise: 54000, difference_paise: difference }) }) },
@@ -44,7 +56,7 @@ describe('Closing the till', () => {
     expect((await screen.findByTestId('close-shift-difference')).textContent).toContain(words);
   });
 
-  it('reads figures the server left empty as zero', async () => {
+  it('reads figures the server left empty as zero, and leaves them off the summary', async () => {
     mountSmart(posTool(), {
       answers: {
         ...closeReads(shift({ totals: null, expected_cash_paise: null })),
@@ -55,7 +67,9 @@ describe('Closing the till', () => {
     expect((await screen.findByTestId('close-shift-expected')).textContent).toContain('0');
     fireEvent.change(screen.getByLabelText('Cash counted (₹)'), { target: { value: '0' } });
     fireEvent.click(screen.getByTestId('close-shift-submit'));
-    expect((await screen.findByTestId('close-shift-difference')).textContent).toBe('Matches exactly');
+    expect(await screen.findByTestId('close-shift-rows')).toBeTruthy();
+    expect(screen.queryByTestId('close-shift-counted')).toBeNull();
+    expect(screen.queryByTestId('close-shift-difference')).toBeNull();
   });
 
   it('keeps the count open when closing fails, and closing without closing reads nothing again', async () => {

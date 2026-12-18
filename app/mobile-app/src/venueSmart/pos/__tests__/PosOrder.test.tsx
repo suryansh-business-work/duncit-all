@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
 import { logs } from '@duncit/logs';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
@@ -7,7 +8,12 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 import { VsPosCreateBillDocument, VsPosUpdateLinesDocument } from '../mutations';
 import { PosOrderScreen } from '../PosOrderScreen';
-import { VsPosBillDocument, VsPosMenuDocument, VsPosStaffDocument } from '../queries';
+import {
+  VsPosBillDocument,
+  VsPosMenuDocument,
+  VsPosRegistersDocument,
+  VsPosStaffDocument,
+} from '../queries';
 import {
   BILL,
   CHAI,
@@ -15,6 +21,7 @@ import {
   LATTE,
   MENU,
   opIdsOf,
+  REGISTER,
   refusal,
   serveFrom,
   STAFF,
@@ -47,7 +54,7 @@ jest.mock('expo-crypto', () => ({ randomUUID: () => `op-${++mockUuid}` }));
 
 let answers: Map<unknown, unknown>;
 let warn: jest.SpyInstance;
-const NEW_BILL = { registerId: 'reg1', type: VenuePosOrderType.DineIn, tableId: 't1' };
+const NEW_BILL = { registerId: 'reg1', type: VenuePosOrderType.DineIn, tableId: 't1', guests: 4 };
 
 beforeEach(() => {
   mockRequest.mockReset();
@@ -61,7 +68,10 @@ beforeEach(() => {
   );
 });
 
-afterEach(() => warn.mockRestore());
+afterEach(() => {
+  warn.mockRestore();
+  jest.restoreAllMocks();
+});
 
 const sent = (doc: unknown) =>
   mockRequest.mock.calls.filter(([call]) => call === doc).map(([, vars]) => vars);
@@ -96,6 +106,31 @@ describe('Ringing up: the menu', () => {
     expect(within(screen.getByTestId('pos-cart-new-1')).getByText('₹120')).toBeTruthy();
   });
 
+  it('shows a dish photo, and a plain mark once it no longer loads', async () => {
+    const photo = { ...CHAI, image_url: 'https://cdn.test/chai.jpg' };
+    answers.set(VsPosMenuDocument, {
+      venuePosMenu: { ...MENU.venuePosMenu, dishes: [photo, LATTE] },
+    });
+    renderWithProviders(<PosOrderScreen />);
+    const image = await screen.findByTestId('pos-menu-d1-photo', { includeHiddenElements: true });
+    expect(image.props.source).toEqual({ uri: 'https://cdn.test/chai.jpg' });
+    expect(screen.queryByTestId('pos-menu-d2-photo', { includeHiddenElements: true })).toBeNull();
+    fireEvent(image, 'error');
+    expect(screen.queryByTestId('pos-menu-d1-photo', { includeHiddenElements: true })).toBeNull();
+  });
+
+  it('adds a dish by its barcode when this till scans', async () => {
+    const till = { ...REGISTER, settings: { ...REGISTER.settings, barcode_scanner: true } };
+    answers.set(VsPosRegistersDocument, { venueRegisters: [till] });
+    answers.set(VsPosMenuDocument, {
+      venuePosMenu: { ...MENU.venuePosMenu, dishes: [{ ...CHAI, barcode: '111' }] },
+    });
+    renderWithProviders(<PosOrderScreen />);
+    fireEvent.changeText(await screen.findByTestId('field-code'), '111');
+    await act(async () => fireEvent.press(screen.getByTestId('pos-barcode-add')));
+    expect(screen.getByTestId('pos-menu-d1-count')).toHaveTextContent('1 added');
+  });
+
   it('cannot add a sold-out dish', async () => {
     renderWithProviders(<PosOrderScreen />);
     const roll = await screen.findByLabelText('Paneer roll, sold out');
@@ -126,6 +161,31 @@ describe('Ringing up: the menu', () => {
     renderWithProviders(<PosOrderScreen />);
     await screen.findByTestId('pos-menu-d1');
     expect(screen.queryByTestId('pos-menu-category')).toBeNull();
+  });
+});
+
+describe('Ringing up on a tablet', () => {
+  const wide = (width: number) =>
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 1024, scale: 2, fontScale: 1 });
+
+  it('keeps the bill in view beside the menu, from a hint to what was tapped', async () => {
+    wide(768);
+    renderWithProviders(<PosOrderScreen />);
+    expect(await screen.findByTestId('pos-two-pane')).toBeTruthy();
+    expect(screen.getByTestId('pos-cart-empty')).toHaveTextContent('Tap a dish to add it here.');
+    expect(review().props['aria-disabled']).toBe(true);
+    fireEvent.press(screen.getByTestId('pos-menu-d1'));
+    expect(screen.queryByTestId('pos-cart-empty')).toBeNull();
+    expect(within(screen.getByTestId('pos-cart')).getByText('Masala chai')).toBeTruthy();
+    expect(review()).toHaveTextContent('Review bill · 1 items · ₹63');
+  });
+
+  it('stays one column on a phone', async () => {
+    wide(767);
+    renderWithProviders(<PosOrderScreen />);
+    expect(await screen.findByTestId('pos-menu-d1')).toBeTruthy();
+    expect(screen.queryByTestId('pos-two-pane')).toBeNull();
+    expect(screen.queryByTestId('pos-cart-empty')).toBeNull();
   });
 });
 
@@ -207,6 +267,7 @@ describe('Ringing up: saving the bill', () => {
           client_op_id: expect.any(String),
           type: 'DINE_IN',
           table_id: 't1',
+          guests: 4,
           lines: [{ dish_id: 'd1', size: null, modifiers: [], note: null, qty: 1 }],
         },
       },

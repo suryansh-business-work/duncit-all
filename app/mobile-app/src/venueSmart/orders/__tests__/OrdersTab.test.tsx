@@ -47,6 +47,7 @@ const ticket = (over: Partial<BoardCard> = {}): BoardCard => ({
   placed_at: '2026-12-17T09:00:00.000Z',
   age_seconds: 480,
   movable: true,
+  note: null,
   lines: [{ name: 'Iced latte', size: null, modifiers: [], note: null, qty: 2 }],
   ...over,
 });
@@ -162,6 +163,15 @@ describe('Orders board lists', () => {
     expect(screen.getByLabelText('Active, 1 orders')).toBeTruthy();
     expect(screen.getByLabelText('Ready, 0 orders')).toBeTruthy();
     expect(screen.queryByText('Guest QR order. Move it on the food orders screen.')).toBeNull();
+  });
+
+  it("shows the whole order's note above its dishes", async () => {
+    boards([ticket({ note: 'Serve everything together' }), ticket({ id: 'k2' })]);
+    show();
+    const note = await screen.findByTestId('order-note-k1');
+    expect(within(note).getByText('Serve everything together')).toBeTruthy();
+    expect(screen.getByLabelText('Note: Serve everything together')).toBeTruthy();
+    expect(screen.queryByTestId('order-note-k2')).toBeNull();
   });
 
   it('shows a guest QR order read-only, with where it moves instead', async () => {

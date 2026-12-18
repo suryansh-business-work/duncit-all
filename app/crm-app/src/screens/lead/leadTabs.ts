@@ -21,6 +21,7 @@ import { LeadSocialTab } from './tabs/LeadSocialTab';
 import { LeadVerificationTab } from './tabs/LeadVerificationTab';
 import { ManualLogsTab } from './tabs/ManualLogsTab';
 import { MediaTab } from './tabs/MediaTab';
+import { StrategicNetworkTab } from './tabs/StrategicNetworkTab';
 import { SurveyTab } from './tabs/SurveyTab';
 import { WebsitePagesTab } from './tabs/WebsitePagesTab';
 import type { LeadTabProps } from './tabs/parts/tabTypes';
@@ -28,6 +29,7 @@ import type { LeadTabProps } from './tabs/parts/tabTypes';
 /** Every tab a lead page can have; Overview is drawn by the page itself. */
 export type LeadPaneKey =
   | 'quality'
+  | 'strategic-network'
   | 'contacts'
   | 'commercial'
   | 'plans'
@@ -66,11 +68,17 @@ const PROSPECT_TABS: readonly LeadTabKey[] = [
   'ask-ai',
 ];
 
+/** A community is part of the strategic network; a creator is not. */
+const COMMUNITY_TABS: readonly LeadTabKey[] = PROSPECT_TABS.flatMap((tab) =>
+  tab === 'quality' ? [tab, 'strategic-network'] : [tab],
+);
+
 /** Each kind's tabs, in the order of its page in the CRM portal (Ask AI is the portal's side drawer). */
 const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
   VENUE_LEAD: [
     'overview',
     'quality',
+    'strategic-network',
     'contacts',
     'commercial',
     'social',
@@ -92,6 +100,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
   HOST_LEAD: [
     'overview',
     'quality',
+    'strategic-network',
     'contacts',
     'plans',
     'social',
@@ -127,7 +136,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'ask-ai',
   ],
   CREATOR_LEAD: PROSPECT_TABS,
-  COMMUNITY_LEAD: PROSPECT_TABS,
+  COMMUNITY_LEAD: COMMUNITY_TABS,
 };
 
 export const leadTabsFor = (kind: LeadKind): readonly LeadTabKey[] => LEAD_TABS[kind];
@@ -138,6 +147,7 @@ type Translate = Translator['t'];
 const LABELS: Record<LeadTabKey, (t: Translate, lead: Lead) => string> = {
   overview: (t) => t('crm.common.overview'),
   quality: (t) => t('crm.leadQualityTab.title'),
+  'strategic-network': (t) => t('strategic.networkTab'),
   contacts: (t, lead) => t('crm.prospectLeads.contactsCount', { count: lead.contacts.length }),
   commercial: (t) => t('crm.venueLeads.commercial'),
   plans: (t) => t('crm.hostLeads.plansAndTimeline2'),
@@ -165,6 +175,7 @@ export const leadTabLabel = (key: LeadTabKey, t: Translate, lead: Lead): string 
 
 const PANES: Record<LeadPaneKey, ComponentType<LeadTabProps>> = {
   quality: LeadQualityTab,
+  'strategic-network': StrategicNetworkTab,
   contacts: LeadContactsTab,
   commercial: LeadCommercialTab,
   plans: LeadPlansTab,

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { buildSitemapXml, EXPERIENCE_SHELLS, routesFromPageFiles, SITEMAP_HEADERS } from '@duncit/brand/seo';
 import { urlConfigs } from '../config/url-configs';
-import { isListableSolution, solutionPath } from '@duncit/utils';
+import { VENUE_KIT_SOLUTION_SLUG, isListableSolution, solutionPath } from '@duncit/utils';
 import { fetchBlogPosts, fetchBranding, fetchPolicies, fetchSolutions, fetchStudioApps } from '../lib/site-data';
 import { appDetailPath, appsPageEntries, namedApps } from '../lib/apps-page';
 import { getTranslator } from '../lib/i18n';
@@ -14,7 +14,7 @@ import { SURVEY_SHELL } from '../lib/survey-path';
 /**
  * Every indexable address, each exactly as its page names itself canonical:
  * the static pages, each live policy, each published blog post and each
- * Solutions offering. `/policy` and `/venue-kit` are old aliases (redirects)
+ * Solutions offering (the Venue Kit's leads to /solutions/plans, so it is left out). `/policy` and `/venue-kit` are old aliases (redirects)
  * and `/blog/post/` is the empty post shell, as the campaign and occasion
  * shells are empty. The survey shell is nobody's survey, and surveys are never listed.
  * The job shell is nobody's job: the open jobs are added as the sitemap is served.
@@ -35,7 +35,7 @@ export const GET: APIRoute = async () => {
       loc: `${origin}${blogPostPath(post.slug)}`,
       lastmod: post.published_at,
     })),
-    ...solutions.filter(isListableSolution).map((item) => ({ loc: `${origin}${solutionPath(item)}` })),
+    ...solutions.filter((item) => isListableSolution(item) && item.slug !== VENUE_KIT_SOLUTION_SLUG).map((item) => ({ loc: `${origin}${solutionPath(item)}` })),
   ];
   return new Response(buildSitemapXml(entries), { headers: SITEMAP_HEADERS });
 };

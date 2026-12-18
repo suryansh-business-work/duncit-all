@@ -30,6 +30,7 @@ import UserWhatsappSection from './UserWhatsappSection';
 import UserChangeLogsSection from './UserChangeLogsSection';
 import UserFinanceSection from './UserFinanceSection';
 import UserShopOrders from './UserShopOrders';
+import { UserStrategicNetwork } from '@duncit/strategic-network';
 import SocialChatsSection from '../../../../crm/src/components/social-chats/SocialChatsSection';
 import { useUserDetailsState } from './useUserDetailsState';
 import { useTranslation } from '@duncit/shell';
@@ -108,6 +109,7 @@ export default function UserDetailsPage() {
           { value: 'badges', label: t('admin.tabs.badges'), content: <UserBadgesSection userId={userId} /> },
           { value: 'verification', label: t('admin.tabs.verification'), content: <UserVerificationTab userId={userId} /> },
           { value: 'surveys', label: t('admin.tabs.surveys'), content: <Stack spacing={3}><UserSurveysSection userId={userId} /><UserExternalSurveysSection userId={userId} /></Stack> },
+          { value: 'strategic-network', label: t('strategic.networkTab'), content: <UserStrategicNetwork userId={userId} tableId="admin.strategic-network" /> },
           { value: 'health', label: t('admin.tabs.health'), content: <UserHealthSection userId={userId} /> },
           {
             value: 'activity',

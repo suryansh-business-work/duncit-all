@@ -16,6 +16,7 @@ import {
   VsPosMoveTableDocument,
   VsPosResumeDocument,
   VsPosSendKitchenDocument,
+  VsPosUpdateLinesDocument,
   VsPosVoidDocument,
 } from '../mutations';
 import { PosBillScreen } from '../PosBillScreen';
@@ -25,7 +26,7 @@ import {
   VsPosStaffDocument,
   VsPosTablesDocument,
 } from '../queries';
-import { BILL, PAID_BILL, refusal, serveFrom, STAFF } from '../__fixtures__/pos';
+import { BILL, PAID_BILL, refusal, serveFrom, STAFF, TABLE } from '../__fixtures__/pos';
 
 const mockRequest = jest.fn();
 jest.mock('@/services/graphql.client', () => ({
@@ -192,6 +193,63 @@ describe('The bill', () => {
   });
 });
 
+describe("The order's note for the kitchen", () => {
+  const save = () => act(async () => fireEvent.press(screen.getByTestId('pos-note-confirm')));
+
+  it('adds a note to the whole order and keeps the items as they are', async () => {
+    const noted = { ...BILL, version: 4, note: 'Serve together' };
+    answers.set(VsPosUpdateLinesDocument, { updateVenuePosOrderLines: noted });
+    await open({ ...BILL, guests: 4 });
+    expect(screen.getByText('Dine in · Open · 4 guests')).toBeTruthy();
+    expect(screen.queryByTestId('pos-bill-note')).toBeNull();
+    fireEvent.press(screen.getByText('Add a note for the kitchen'));
+    fireEvent.changeText(screen.getByTestId('field-note'), '  Serve together ');
+    await save();
+    expect(sent(VsPosUpdateLinesDocument)).toEqual([
+      {
+        input: {
+          order_id: 'o1',
+          client_op_id: expect.any(String),
+          expected_version: 3,
+          lines: [expect.objectContaining({ line_id: 'l2', dish_id: 'd2', qty: 1 })],
+          note: 'Serve together',
+          approval: null,
+        },
+      },
+    ]);
+    expect(screen.queryByTestId('pos-note')).toBeNull();
+    expect(screen.getByTestId('pos-bill-note')).toHaveTextContent('Note: Serve together');
+    expect(screen.getByTestId('pos-bill-note-edit')).toHaveTextContent('Change the note');
+  });
+
+  it('starts from the saved note, refuses one too long, and clears it when emptied', async () => {
+    answers.set(VsPosUpdateLinesDocument, { updateVenuePosOrderLines: { ...BILL, note: null } });
+    await open({ ...BILL, status: VenuePosOrderStatus.Held, note: 'No onion' });
+    fireEvent.press(screen.getByTestId('pos-bill-note-edit'));
+    expect(screen.getByTestId('field-note').props.value).toBe('No onion');
+    fireEvent.changeText(screen.getByTestId('field-note'), 'x'.repeat(301));
+    await save();
+    expect(screen.getByText('Keep it under 300 characters')).toBeTruthy();
+    expect(sent(VsPosUpdateLinesDocument)).toHaveLength(0);
+    fireEvent.changeText(screen.getByTestId('field-note'), '');
+    await save();
+    expect(sent(VsPosUpdateLinesDocument)[0]).toMatchObject({ input: { note: '' } });
+    expect(screen.queryByTestId('pos-bill-note')).toBeNull();
+  });
+
+  it('only shows the note on a closed bill, and closes the sheet without saving', async () => {
+    await open();
+    fireEvent.press(screen.getByTestId('pos-bill-note-edit'));
+    fireEvent.press(screen.getByTestId('pos-note-close'));
+    expect(screen.queryByTestId('pos-note')).toBeNull();
+    expect(sent(VsPosUpdateLinesDocument)).toHaveLength(0);
+    screen.unmount();
+    await open({ ...PAID_BILL, note: 'No onion' });
+    expect(screen.getByTestId('pos-bill-note')).toHaveTextContent('Note: No onion');
+    expect(screen.queryByTestId('pos-bill-note-edit')).toBeNull();
+  });
+});
+
 describe('More on an open bill', () => {
   it('lists only what is switched on, and no cancel once money came in', async () => {
     await open({ ...BILL, paid_paise: 100 });
@@ -340,7 +398,7 @@ describe('More on an open bill', () => {
 
   it('moves the bill off its table', async () => {
     mockFlags = on(VENUE_SMART_FLAGS.POS, VENUE_SMART_FLAGS.TABLES);
-    answers.set(VsPosTablesDocument, { venueTables: { tables: [{ id: 't1', label: 'Table 2' }] } });
+    answers.set(VsPosTablesDocument, { venueTables: { tables: [TABLE] } });
     answers.set(VsPosMoveTableDocument, {
       moveVenuePosOrderTable: { ...BILL, table_id: null, table_label: null },
     });
@@ -358,7 +416,7 @@ describe('More on an open bill', () => {
 
   it('moves a bill with no table onto one', async () => {
     mockFlags = on(VENUE_SMART_FLAGS.POS, VENUE_SMART_FLAGS.TABLES);
-    answers.set(VsPosTablesDocument, { venueTables: { tables: [{ id: 't1', label: 'Table 2' }] } });
+    answers.set(VsPosTablesDocument, { venueTables: { tables: [TABLE] } });
     answers.set(VsPosMoveTableDocument, { moveVenuePosOrderTable: BILL });
     await open({ ...BILL, table_id: null, table_label: null });
     fireEvent.press(screen.getByTestId('pos-bill-more'));

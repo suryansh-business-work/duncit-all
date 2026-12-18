@@ -132,6 +132,17 @@ describe('Find cameras on this Wi-Fi', () => {
     expect(field('channel').props.value).toBe('1');
   });
 
+  it('guesses the light stream of a maker it knows when the camera gives no address', async () => {
+    mockFound.mockResolvedValue([{ ...DOOR_CAM, name: 'HIKVISION DS-2CD', path: '' }]);
+    await openDetails(VenueCameraKind.Ip, VenueCameraPurpose.Entry);
+    await find();
+    await tap(DOOR_CAM.host);
+    expect(field('path').props.value).toBe('/Streaming/Channels/102');
+    expect(screen.getByTestId('venue-smart-camera-brand-HIKVISION').props['aria-checked']).toBe(
+      true,
+    );
+  });
+
   it('leaves the channel alone for a single camera, even when a recorder is picked', async () => {
     mockFound.mockResolvedValue([RECORDER]);
     await openDetails(VenueCameraKind.Ip, VenueCameraPurpose.Entry);

@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
-import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
 import { CloseShiftForm, type CloseShiftValues } from '../forms/shift';
 import { POS_SHIFT } from '../pos.documents';
 import { CLOSE_SHIFT } from '../pos.mutations';
 import type { PosShift } from '../pos.types';
-import { useVenueSmartCopy, type VenueSmartT } from '../shared/copy';
+import { useVenueSmartCopy } from '../shared/copy';
 import LoadState from '../shared/LoadState';
 import { useReread } from '../../common/host';
 import { showPaise } from '../shared/money';
 import { paiseOf } from '../shared/moneyRules';
 import PosDialog from '../shared/PosDialog';
 import { usePosWrite } from '../shared/usePosWrite';
+import ShiftSummary from './ShiftSummary';
 
 interface Props {
   open: boolean;
@@ -25,12 +25,6 @@ interface Props {
   onClosed: () => void;
 }
 
-/** The server's difference in plain words: short, extra, or exact. */
-function differenceText(t: VenueSmartT, difference: number, symbol: string): string {
-  if (difference < 0) return t('venueSmartWebPos.shift.short', { vars: { amount: showPaise(-difference, symbol) } });
-  if (difference > 0) return t('venueSmartWebPos.shift.over', { vars: { amount: showPaise(difference, symbol) } });
-  return t('venueSmartWebPos.shift.exact');
-}
 
 /** What the till should hold, then the count; after closing, the server's figures (never a local sum). */
 export default function CloseShiftDialog({ open, shiftId, symbol, onClose, onClosed }: Readonly<Props>) {
@@ -58,18 +52,15 @@ export default function CloseShiftDialog({ open, shiftId, symbol, onClose, onClo
   };
 
   return (
-    <PosDialog open={open} title={t(closed ? 'venueSmartWebPos.shift.resultTitle' : 'venueSmartWebPos.shift.closeTitle')} onClose={dismiss} testId="close-shift-dialog">
+    <PosDialog
+      open={open}
+      printable={closed !== null}
+      title={t(closed ? 'venueSmartPos.summary.title' : 'venueSmartWebPos.shift.closeTitle')}
+      onClose={dismiss}
+      testId="close-shift-dialog"
+    >
       {closed ? (
-        <Stack spacing={2} role="status">
-          <Typography>{`${t('venueSmartWebPos.shift.expected')}: ${showPaise(closed.expected_cash_paise ?? 0, symbol)}`}</Typography>
-          <Typography>{`${t('venueSmartWebPos.settings.shifts.colCounted')}: ${showPaise(closed.counted_cash_paise ?? 0, symbol)}`}</Typography>
-          <Typography variant="h6" component="p" data-testid="close-shift-difference">
-            {differenceText(t, closed.difference_paise ?? 0, symbol)}
-          </Typography>
-          <DuncitButton variant="contained" onClick={dismiss} data-testid="close-shift-done">
-            {t('venueSmartWebPos.common.close')}
-          </DuncitButton>
-        </Stack>
+        <ShiftSummary shift={closed} symbol={symbol} onClose={dismiss} testId="close-shift" />
       ) : (
         <LoadState loading={!live} error={live ? null : shift.error} onRetry={reread(shift.refetch, 'pos.shift')} testId="close-shift">
           <Stack spacing={2}>

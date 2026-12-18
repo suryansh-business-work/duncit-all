@@ -3,6 +3,7 @@ import type { Types } from 'mongoose';
 import type { GraphQLContext } from '@context';
 import { hasRole, requireAuth } from '@middleware/rbac';
 import { consoleEditors } from '@modules/portals/console-access';
+import { assertPlanForCall } from '@modules/venues/venuePlan/venuePlan.gate';
 import { managedVenue } from '@modules/venues/venueFood/venueFoodOrder.shared';
 import { VENUE_DEVICE_FORBIDDEN, deviceRoleCan, type VenueDevicePower, type VenueDeviceRole } from './venueDevice.constants';
 import { openDeviceSession } from './venueDevice.session';
@@ -40,6 +41,7 @@ async function deviceActor(session: string, venueId: string | null, power: reado
   const deviceVenue = device.venue_id.toHexString();
   if (venueId !== null && deviceVenue !== venueId) return forbidden('This device is not paired with this venue');
   if (power.length > 0 && !power.some((each) => deviceRoleCan(device.role, each))) return forbidden('This device cannot do that');
+  await assertPlanForCall(deviceVenue);
   return { kind: 'DEVICE', venueId: deviceVenue, deviceId: device._id.toHexString(), role: device.role, label: device.name };
 }
 
@@ -48,7 +50,8 @@ async function deviceActor(session: string, venueId: string | null, power: reado
  * must hold at least one of `power`), else the signed-in owner or a Venues
  * console editor, who hold every power. Refuses with UNAUTHENTICATED (no
  * session at all), VENUE_DEVICE_SESSION_ENDED, VENUE_DEVICE_FORBIDDEN, or
- * FORBIDDEN / NOT_FOUND for a venue that is not the person's.
+ * FORBIDDEN / NOT_FOUND for a venue that is not the person's. Only then is the
+ * venue's plan checked (planResolvers): VENUE_PLAN_REQUIRED.
  */
 export async function requireVenueActor(
   ctx: GraphQLContext,
@@ -63,7 +66,9 @@ export async function requireVenueActor(
   const isAdmin = hasRole(user, VENUE_EDIT);
   const owned = await managedVenue(user.id, isAdmin, venue);
   const isOwner = String(owned.owner_user_id) === user.id;
-  return { kind: 'OWNER', venueId: owned._id.toHexString(), userId: user.id, role: 'OWNER', label: isOwner ? 'Owner' : 'Duncit staff' };
+  const ownedId = owned._id.toHexString();
+  await assertPlanForCall(ownedId);
+  return { kind: 'OWNER', venueId: ownedId, userId: user.id, role: 'OWNER', label: isOwner ? 'Owner' : 'Duncit staff' };
 }
 
 /** A device acting on its own venue — for the calls only a device makes (heartbeats, counts, occupancy). */

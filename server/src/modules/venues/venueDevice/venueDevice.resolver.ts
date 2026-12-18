@@ -1,6 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
+import { planResolvers } from '@modules/venues/venuePlan/venuePlan.gate';
 import { venueDeviceService } from './venueDevice.service';
 import { venuePairingService, type CreatePairingInput, type DeviceInfoInput } from './venuePairing.service';
 import { signedInFirst } from './venueSmart.gate';
@@ -39,4 +40,7 @@ const resolvers = {
 /** A new phone proves itself with the pairing code; a heartbeat with the device session it must carry. */
 const OPEN_FIELDS = ['previewVenuePairing', 'acceptVenuePairing', 'declineVenuePairing', 'heartbeatVenueDevice'];
 
-export const venueDeviceResolvers = signedInFirst(gateResolvers(resolvers, VENUE_SMART_FLAG.DEVICES), OPEN_FIELDS);
+/** Pairing one more phone needs the venue's plan to have it; a paired one can always be listed, renamed or removed. */
+export const VENUE_DEVICE_PLAN_FIELDS = { [VENUE_SMART_FLAG.DEVICES]: ['createVenuePairingCode', 'setVenueDeviceRole'] } as const;
+
+export const venueDeviceResolvers = signedInFirst(gateResolvers(planResolvers(resolvers, VENUE_DEVICE_PLAN_FIELDS), VENUE_SMART_FLAG.DEVICES), OPEN_FIELDS);

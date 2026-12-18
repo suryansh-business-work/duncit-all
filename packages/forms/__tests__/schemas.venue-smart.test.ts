@@ -17,7 +17,9 @@ import {
   readdressedVenueCameraInput,
   toSaveVenueTableInput,
   toVenueCameraInput,
+  toVenueTableAutomationInput,
   venueCameraAddressDefaults,
+  venueCameraChannels,
   venueTableFormDefaults,
   type AddVenueCameraValues,
 } from '../src/schemas';
@@ -37,6 +39,20 @@ describe('a table', () => {
     expect(errorsOf(valid)).toEqual([]);
     expect(errorsOf({ ...valid, seats: '1', area: '', floor: '' })).toEqual([]);
     expect(errorsOf({ ...valid, label: 'ABCDEFGHIJKL', seats: '50' })).toEqual([]);
+  });
+
+  it('saves one automation switch with the table as it is, its place in the order too', () => {
+    const table = { id: 't1', venue_id: 'v1', label: 'T1', seats: 4, area: 'Window', floor: 'Ground', sort: 3, status: 'IN_USE' };
+    expect(toVenueTableAutomationInput(table, 'notify_staff', false)).toEqual({
+      id: 't1',
+      venue_id: 'v1',
+      label: 'T1',
+      seats: 4,
+      area: 'Window',
+      floor: 'Ground',
+      sort: 3,
+      automations: { notify_staff: false },
+    });
   });
 
   it('needs a name of at most 12 characters', () => {
@@ -124,6 +140,24 @@ describe('network camera address rules (the server checks the same)', () => {
     expect(isCleanCameraPath('/live?channel=1&Password=1234')).toBe(false);
   });
 
+  it('refuses a sign-in written into the path itself, as some cameras do', () => {
+    expect(isCleanCameraPath('/user=admin_password=1234_channel=1_stream=0.sdp')).toBe(false);
+    expect(isCleanCameraPath('/user=admin&password=&channel=1&stream=0.sdp')).toBe(false);
+    expect(isCleanCameraPath('/live;token=abc')).toBe(false);
+    expect(isCleanCameraPath('/h264Preview_01_main')).toBe(true);
+  });
+
+  it('reads one channel, a range or a list, each once and in order', () => {
+    expect(venueCameraChannels('3')).toEqual([3]);
+    expect(venueCameraChannels('1-4')).toEqual([1, 2, 3, 4]);
+    expect(venueCameraChannels('7, 3 - 1, 2')).toEqual([1, 2, 3, 7]);
+    expect(venueCameraChannels('')).toEqual([]);
+    expect(venueCameraChannels('1,')).toEqual([]);
+    expect(venueCameraChannels('1-2-3')).toEqual([]);
+    expect(venueCameraChannels('0-4')).toEqual([]);
+    expect(venueCameraChannels('250-257')).toEqual([]);
+  });
+
   it('reads whole numbers in a range only', () => {
     expect(isNumberBetween('554', 1, 65535)).toBe(true);
     expect(isNumberBetween('0', 1, 65535)).toBe(false);
@@ -168,9 +202,19 @@ describe('the add-a-camera form', () => {
       host: 'venueSmartCameras.cameras.form.hostInvalid',
       port: 'venueSmartCameras.cameras.form.portInvalid',
       path: 'venueSmartCameras.cameras.form.pathInvalid',
-      channel: 'venueSmartCameras.cameras.form.channelInvalid',
+      channel: 'venueSmartCameras.cameras.form.channelInvalid:{"max":32}',
     });
     expect(issuesFor({ kind: 'IP', name: 'Hall', device_id: 'd4', host: '192.168.1.9' })).toEqual({});
+  });
+
+  it('takes several recorder channels only with a stream path that names the channel, 32 at a time', () => {
+    const recorder = { kind: 'NVR_CHANNEL', name: 'Hall', device_id: 'd4', host: '192.168.1.9' } as const;
+    expect(issuesFor({ ...recorder, channel: '3' })).toEqual({});
+    expect(issuesFor({ ...recorder, channel: '1-4', path: '/Streaming/Channels/102' })).toEqual({});
+    expect(issuesFor({ ...recorder, channel: '1-4', path: '/mine' })).toEqual({ channel: 'venueSmartCameras.cameras.form.channelsNeedBrand:{"max":32}' });
+    expect(issuesFor({ ...recorder, channel: '1-33', path: '/Streaming/Channels/102' })).toEqual({
+      channel: 'venueSmartCameras.cameras.form.channelsTooMany:{"max":32}',
+    });
   });
 
   it('refuses a name or a door over 60 characters', () => {
@@ -268,6 +312,10 @@ describe('changing a saved network camera’s address', () => {
       path: 'venueSmartCameras.cameras.form.pathInvalid',
       channel: 'venueSmartCameras.cameras.form.channelInvalid',
     });
+  });
+
+  it('takes one channel only: a saved camera is one camera', () => {
+    expect(issuesFor({ channel: '1-4', path: '/Streaming/Channels/102' })).toEqual({ channel: 'venueSmartCameras.cameras.form.channelInvalid' });
   });
 
   it('sends the camera back as saved but for its new address, with no username or password', () => {

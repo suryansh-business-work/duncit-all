@@ -105,6 +105,7 @@ describe('LeadDetailScreen', () => {
       [
         'overview',
         'quality',
+        'strategic-network',
         'contacts',
         'commercial',
         'social',

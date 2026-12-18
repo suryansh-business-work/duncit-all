@@ -4,6 +4,8 @@ import type {
   MutationSaveVenueRegisterArgs,
   MutationSaveVenueStaffMemberArgs,
   MutationSetVenueStaffPinArgs,
+  FoodTaxMode,
+  VenuePosEventType,
   VenueSalesMethod,
 } from '@duncit/gql-types';
 import type { PosRegister, PosStaff } from '../pos/pos.types';
@@ -59,6 +61,7 @@ export const SAVE_REGISTER: TypedDocumentNode<{ saveVenueRegister: Omit<PosRegis
       settings {
         manager_approval
         print_receipt_after_payment
+        barcode_scanner
         receipt_printer {
           type
           width
@@ -103,12 +106,47 @@ export const TODAY_SUMMARY: TypedDocumentNode<{ venueTodaySummary: TodaySummary 
   }
 `;
 
-/** Only the venue's currency symbol, for the money these tabs show. */
-export const POS_CURRENCY: TypedDocumentNode<{ venuePosMenu: { venue_id: string; currency_symbol: string } }, { venue_id: string }> = gql`
+/** One thing done at the counter (VenuePosEvent). */
+export interface PosEvent {
+  id: string;
+  type: VenuePosEventType;
+  actor: string;
+  approved_by: string | null;
+  order_no: string | null;
+  amount_paise: number | null;
+  created_at: string;
+}
+
+/** The counter's activity log, newest first. */
+export const POS_EVENTS: TypedDocumentNode<{ venuePosEvents: PosEvent[] }, { venue_id: string; limit: number }> = gql`
+  query WebPosEvents($venue_id: ID!, $limit: Int) {
+    venuePosEvents(venue_id: $venue_id, limit: $limit) {
+      id
+      type
+      actor
+      approved_by
+      order_no
+      amount_paise
+      created_at
+    }
+  }
+`;
+
+export interface PosMoneyRules {
+  venue_id: string;
+  currency_symbol: string;
+  tax_mode: FoodTaxMode;
+  gst_pct: number;
+}
+
+/** The venue's currency symbol, for the money these tabs show, and the GST its bills are priced with. */
+export const POS_CURRENCY: TypedDocumentNode<{ venuePosMenu: PosMoneyRules }, { venue_id: string }> = gql`
   query WebPosCurrency($venue_id: ID!) {
     venuePosMenu(venue_id: $venue_id) {
       venue_id
       currency_symbol
+      tax_mode
+      gst_pct
     }
   }
 `;

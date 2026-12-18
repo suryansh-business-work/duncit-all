@@ -29,6 +29,9 @@ export const CameraSignInFields: CameraSignInFieldsComponent = () => {
   );
 };
 
+/** The Duncit app has no place for a sign-in: one read from a camera's QR is dropped. */
+export const keepsCameraSignIn: boolean = false;
+
 /** Nothing to keep: the Duncit app never holds a camera's sign-in. */
 export const rememberCameraSignIn: RememberCameraSignIn = async () => true;
 

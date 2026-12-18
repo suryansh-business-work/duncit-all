@@ -16,6 +16,7 @@ import { USER_CAMPAIGN_SUMMARY, USER_CAMPAIGNS } from '../UserCampaignsSection/q
 import { USER_ACCOUNT_HEALTH } from '../UserHealthSection/queries';
 import { USER_EXTERNAL_SURVEYS } from '../UserExternalSurveysSection';
 import { SOCIAL_CHAT_HISTORY } from '../../../../../crm/src/components/social-chats/socialChats.gql';
+import { STRATEGIC_USER_NETWORK } from '../../../../../../packages/strategic-network/src/queries';
 import { __setTableRows, tableFetchCalls } from './table-mock';
 
 vi.mock('@duncit/table', () => import('./table-mock'));
@@ -457,6 +458,20 @@ describe('UserDetailsPage — tab switching', () => {
     // This tab lists the account's own changes, so its fetch carries the USER scope.
     fireEvent.click(screen.getByRole('tab', { name: 'User Change Logs' }));
     await waitFor(() => expect(tableFetchCalls.extraVariables).toEqual({ user_id: USER_ID, scope: 'USER' }));
+  });
+
+  it('opens the Strategic Network of this user’s own partner profiles', async () => {
+    const network = {
+      request: { query: STRATEGIC_USER_NETWORK, variables: { user_id: USER_ID } },
+      result: { data: { strategicUserNetwork: [] } },
+    };
+    renderPage(<UserDetailsPage />, {
+      path: '/users/:user_id',
+      initialEntries: [`/users/${USER_ID}`],
+      mocks: [...fullMocks(), network],
+    });
+    fireEvent.click(await screen.findByRole('tab', { name: 'Strategic Network' }));
+    expect(await screen.findByText('This account has no host, venue or community profile.')).toBeInTheDocument();
   });
 
   it('ends with Chats, the social messages matched to this user', async () => {

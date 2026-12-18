@@ -38,6 +38,7 @@ import {
   STUDIO_MENU_BUNDLE,
   NATIVE_BRAND_STUDIO_SLICE,
   STUDIO_APP_BUNDLE,
+  VENUE_PLANS_BUNDLE,
   VENUE_SMART_BUNDLE,
   VENUE_SMART_CAMERAS_BUNDLE,
   VENUE_SMART_FLOOR_BUNDLE,
@@ -131,6 +132,8 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...VENUE_SMART_ORDERS_BUNDLE,
   ...VENUE_SMART_FLOOR_BUNDLE,
   ...VENUE_SMART_CAMERAS_BUNDLE,
+  // venuePlans.*: what each venue plan is called and gives, as the web pages say it.
+  ...VENUE_PLANS_BUNDLE,
 };
 
 /**

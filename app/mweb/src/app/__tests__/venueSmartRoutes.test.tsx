@@ -33,6 +33,7 @@ afterEach(() => {
 
 describe('venueSmartRoutes', () => {
   it.each([
+    ['/venues/plans', 'plans'],
     ['/venues/smart/pos', 'pos'],
     ['/venues/smart/kitchen', 'kitchen'],
     ['/venues/smart/pos-settings', 'pos-settings'],
@@ -48,7 +49,7 @@ describe('venueSmartRoutes', () => {
   });
 
   it('has one route per page, and a page for every Venue Smart option the Studio catalogue lists', () => {
-    expect(VENUE_SMART_ROUTES).toHaveLength(9);
+    expect(VENUE_SMART_ROUTES).toHaveLength(10);
     const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart');
     expect(smart).toHaveLength(7);
     for (const option of smart) {

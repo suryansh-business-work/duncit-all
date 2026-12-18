@@ -219,6 +219,7 @@ describe('why a send failed', () => {
     expect(syncProblemOf(coded(VENUE_DEVICE_SESSION_ENDED))).toBe('signedOut');
     expect(syncProblemOf(coded(VENUE_DEVICE_FORBIDDEN))).toBe('signedOut');
     expect(syncProblemOf(coded(FEATURE_DISABLED))).toBe('off');
+    expect(syncProblemOf(coded('VENUE_PLAN_REQUIRED'))).toBe('off');
     expect(syncProblemOf(coded('BAD_USER_INPUT'))).toBe('refused');
     expect(syncProblemOf(coded('NOT_FOUND'))).toBe('refused');
   });

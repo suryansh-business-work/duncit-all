@@ -52,8 +52,9 @@ export function FoodDishSheet({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   if (index === null) return null;
-  const name = (field: 'name' | 'category' | 'description' | 'price' | 'original_price') =>
-    `food_menu.${index}.${field}` as const;
+  const name = (
+    field: 'name' | 'category' | 'description' | 'price' | 'original_price' | 'barcode',
+  ) => `food_menu.${index}.${field}` as const;
 
   const done = async () => {
     if (await trigger(`food_menu.${index}`)) onClose(false);
@@ -112,6 +113,12 @@ export function FoodDishSheet({
           label={t('venueFoodOwner.menu.originalPrice')}
           hint={t('venueFoodOwner.menu.originalPriceHint')}
           keyboardType="decimal-pad"
+        />
+        <FormTextField
+          control={control}
+          name={name('barcode')}
+          label={t('venueFoodOwner.menu.barcode')}
+          hint={t('venueFoodOwner.menu.barcodeHint')}
         />
         <Controller
           control={control}

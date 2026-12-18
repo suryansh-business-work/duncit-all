@@ -77,6 +77,22 @@ describe('usePosLoad', () => {
   });
 });
 
+describe('usePosLoad when the question changes', () => {
+  it('drops a slow answer to the older question', async () => {
+    let slow: (value: string) => void = () => undefined;
+    const first = () => new Promise<string>((resolve) => (slow = resolve));
+    const second = () => Promise.resolve('newer');
+    const { result, rerender } = renderHook(
+      ({ ask }: { ask: () => Promise<string> }) => usePosLoad(ask, 'value'),
+      { initialProps: { ask: first } },
+    );
+    await act(async () => rerender({ ask: second }));
+    expect(result.current.data).toBe('newer');
+    await act(async () => slow('older'));
+    expect(result.current.data).toBe('newer');
+  });
+});
+
 describe('usePosWrite', () => {
   it('does nothing on Approve when no write is waiting for a PIN', async () => {
     const { result } = renderHook(() => usePosWrite('test'));

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
-import { posSplitEqual } from '@duncit/venue-food/pos';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
-import { Text, YStack } from 'tamagui';
+import { Text } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import {
@@ -10,39 +9,35 @@ import {
   VenuePosPaymentStatus,
   type VsPosBillFragment,
 } from '@/generated/graphql/graphql';
+import { fireAndForget } from '@/utils/fire-and-forget';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
 import { billTitle } from './billText';
-import { ChoiceChips } from './ChoiceChips';
 import { money } from './money';
 import { PayMethods, type PayStep } from './PayMethods';
 import { PaymentDialogs } from './PaymentDialogs';
 import { usePosNav } from './posNav';
 import { PosPage, PosScroll } from './PosPage';
 import { PosStates } from './PosStates';
+import { SplitChooser } from './SplitChooser';
 import { useBill, type PosBillView } from './useBill';
+import { useSplit } from './useSplit';
 
-/** Paying in equal parts: the whole, or one of 2, 3 or 4 shares. */
-const SHARES = ['1', '2', '3', '4'] as const;
-type Share = (typeof SHARES)[number];
+interface PayViewProps {
+  bill: PosBillView;
+  setBill: (next: PosBillView) => void;
+  reload: () => Promise<void>;
+}
 
-/** What the first guest pays: the smallest of the equal shares (the last one takes the odd paise). */
-const firstShare = (due: number, share: Share) => Math.min(...posSplitEqual(due, Number(share)));
-
-function PayView({
-  bill,
-  setBill,
-}: Readonly<{ bill: PosBillView; setBill: (next: PosBillView) => void }>) {
+function PayView({ bill, setBill, reload }: Readonly<PayViewProps>) {
   const { t } = useTranslation();
   const isOn = useVenueSmartFlags();
   const navigation = usePosNav();
-  const [share, setShare] = useState<Share>('1');
+  const split = useSplit(bill);
   const [step, setStep] = useState<PayStep>(null);
   const due = bill.due_paise;
-  const shares = SHARES.filter((count) => Number(count) <= Math.max(due, 1));
-  const amount = firstShare(due, share);
   const waiting = bill.payments.filter(
     (payment) => payment.status === VenuePosPaymentStatus.Pending,
   );
@@ -53,8 +48,16 @@ function PayView({
   }, [bill.status, bill.id, navigation]);
 
   const onBill = (next: VsPosBillFragment) => {
-    setShare('1');
+    setStep(null);
+    split.reset();
     setBill({ ...bill, ...next });
+  };
+  // A UPI QR left waiting holds its share of the bill: read the bill again so the next guest sees what is left.
+  const closeStep = () => {
+    setStep(null);
+    if (step?.method !== 'UPI') return;
+    split.reset();
+    fireAndForget(reload());
   };
 
   return (
@@ -70,28 +73,7 @@ function PayView({
           {billTitle(t, bill)}
         </Text>
       </SurfaceCard>
-      {due > 0 && shares.length > 1 ? (
-        <YStack gap={8}>
-          <Text fontSize={15} fontWeight="700" color="$color">
-            {t('venueSmartPos.pay.split')}
-          </Text>
-          <ChoiceChips
-            testID="pos-pay-share"
-            label={t('venueSmartPos.pay.split')}
-            choices={shares.map((count) => ({
-              value: count,
-              label:
-                count === '1'
-                  ? t('venueSmartPos.pay.all')
-                  : t('venueSmartPos.pay.share', {
-                      vars: { count, amount: money(firstShare(due, count)) },
-                    }),
-            }))}
-            picked={[share]}
-            onPick={setShare}
-          />
-        </YStack>
-      ) : null}
+      {split.shares.length > 0 ? <SplitChooser split={split} due={due} /> : null}
       {waiting.map((payment) => (
         <SurfaceCard
           key={payment.id}
@@ -110,21 +92,21 @@ function PayView({
           </Text>
         </SurfaceCard>
       ))}
-      {due > 0 || waiting.length === 0 ? (
+      {split.amount > 0 || (due === 0 && waiting.length === 0) ? (
         <PayMethods
           due={due}
-          amount={amount}
+          amount={split.amount}
           upi={isOn(VENUE_SMART_FLAGS.POS_UPI)}
           card={isOn(VENUE_SMART_FLAGS.POS_CARD)}
-          onPick={(method) => setStep({ method, amount })}
+          onPick={(method) => setStep({ method, amount: split.amount, lineIds: split.lineIds })}
         />
       ) : null}
-      <PaymentDialogs bill={bill} step={step} onClose={() => setStep(null)} onBill={onBill} />
+      <PaymentDialogs bill={bill} step={step} onClose={closeStep} onBill={onBill} />
     </PosScroll>
   );
 }
 
-/** Venue Smart POS: take payment on a bill (UPI, cash or card; part by part when splitting). */
+/** Venue Smart POS: take payment on a bill (UPI, cash or card; part by part when splitting it equally, by amount or by item). */
 export function PosPayScreen() {
   const { t } = useTranslation();
   const { params } = useRoute<RouteProp<RootStackParamList, 'VenueSmartPosPay'>>();
@@ -139,7 +121,7 @@ function PayBody({ orderId }: Readonly<{ orderId: string }>) {
   const bill = useBill(orderId, 'payBill');
   return (
     <PosStates load={bill} testID="pos-pay">
-      {(data) => <PayView bill={data} setBill={bill.setData} />}
+      {(data) => <PayView bill={data} setBill={bill.setData} reload={bill.reload} />}
     </PosStates>
   );
 }

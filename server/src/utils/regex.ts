@@ -56,5 +56,8 @@ export const URL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** A Mongo ObjectId as 24 lowercase hex characters. Anchored, one character class: linear. */
 export const OBJECT_ID_HEX = /^[a-f0-9]{24}$/;
 
+/** A product's barcode value: 1 to 64 printable characters, no spaces. Mirrors `@duncit/regex`'s `BARCODE`. */
+export const BARCODE = /^[!-~]{1,64}$/;
+
 /** A calendar day as YYYY-MM-DD. Anchored, fixed length: linear. */
 export const YMD_DATE = /^\d{4}-\d{2}-\d{2}$/;

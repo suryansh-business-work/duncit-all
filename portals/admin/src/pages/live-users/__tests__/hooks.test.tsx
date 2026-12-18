@@ -6,7 +6,6 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { LIVE_USERS_DASHBOARD, SHARED_LIVE_USERS_DASHBOARD } from '../documents';
 import { POLL_MS, SAFETY_POLL_MS, toReading, useLiveDashboard, useSharedDashboard } from '../useLiveDashboard';
 import { LIVE_CHANGED, LIVE_UNWATCH, LIVE_WATCH, useLiveSignal } from '../useLiveSignal';
-import { useMapsApi } from '../useMapsApi';
 import { useCopyLink } from '../useCopyLink';
 import { dashboardFixture } from './fixtures';
 
@@ -27,8 +26,6 @@ vi.mock('socket.io-client', () => ({
     return { on: (event: string, fn: (...a: unknown[]) => void) => socket.handlers.set(event, fn), emit: socket.emit, disconnect: socket.disconnect };
   },
 }));
-const maps = vi.hoisted(() => ({ key: 'maps-key', load: vi.fn() }));
-vi.mock('@duncit/location', () => ({ useGoogleMapsApiKey: () => maps.key, loadGoogleMaps: maps.load }));
 const clipboard = vi.hoisted(() => ({ copy: vi.fn() }));
 vi.mock('@duncit/utils', async (importOriginal) => ({ ...(await importOriginal<Record<string, unknown>>()), copyToClipboard: clipboard.copy }));
 
@@ -128,27 +125,6 @@ describe('useLiveDashboard and useSharedDashboard', () => {
     await waitFor(() => expect(result.current.dashboard?.generated_at).toBe(dashboard.generated_at));
     expect(result.current.status).toBe('POLLING');
     expect(socket.io).not.toHaveBeenCalled();
-  });
-});
-
-describe('useMapsApi', () => {
-  it('loads the API for the runtime key', async () => {
-    const api = { Map: vi.fn() };
-    maps.key = 'maps-key';
-    maps.load.mockResolvedValueOnce(api);
-    const { result } = renderHook(() => useMapsApi());
-    expect(result.current.kind).toBe('loading');
-    await waitFor(() => expect(result.current).toEqual({ kind: 'ready', maps: api }));
-    expect(maps.load).toHaveBeenCalledWith('maps-key');
-  });
-
-  it('tells a missing key from a script that failed', async () => {
-    maps.key = '';
-    expect(renderHook(() => useMapsApi()).result.current.kind).toBe('no-key');
-    maps.key = 'maps-key';
-    maps.load.mockRejectedValueOnce(new Error('MAPS_SCRIPT_FAILED'));
-    const { result } = renderHook(() => useMapsApi());
-    await waitFor(() => expect(result.current.kind).toBe('failed'));
   });
 });
 

@@ -10,6 +10,7 @@ import { useFloorCopy } from '../common/copy';
 import LoadState from '../common/LoadState';
 import { useReread } from '../common/host';
 import { useSmartAction } from '../common/useSmartAction';
+import CompletedTasks from './CompletedTasks';
 import { WEB_ACCEPT_TASK, WEB_COMPLETE_TASK, WEB_STAFF_TASKS } from './tables.documents';
 import type { StaffTask } from './tables.documents';
 
@@ -63,7 +64,10 @@ function TaskRow({ task, busy, onSettle }: Readonly<RowProps>) {
   );
 }
 
-/** Guests calling and tables to clear, newest first, while Staff tasks is on. Nothing when there are none. */
+/**
+ * Guests calling and tables to clear, newest first, while Staff tasks is on
+ * (nothing when there are none), and the finished ones behind Show completed.
+ */
 export default function StaffTasks({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useFloorCopy();
   const reread = useReread();
@@ -72,6 +76,7 @@ export default function StaffTasks({ venueId }: Readonly<{ venueId: string }>) {
   const [complete] = useMutation(WEB_COMPLETE_TASK);
   const action = useSmartAction(t, 'venueSmartFloor.tasks.failed', 'staffTask');
   const [busy, setBusy] = useState<string | null>(null);
+  const [showDone, setShowDone] = useState(false);
   const tasks = newestVenueStaffTasksFirst(data?.venueStaffTasks.tasks ?? []);
   const settle = async (id: string, done: boolean) => {
     setBusy(id);
@@ -79,24 +84,34 @@ export default function StaffTasks({ venueId }: Readonly<{ venueId: string }>) {
     setBusy(null);
     if (sent) reread(refetch, 'reloadStaffTasks')();
   };
-  if (data && tasks.length === 0) return null;
   return (
-    <Card variant="outlined" data-testid="staff-tasks">
-      <CardContent>
-        <Typography variant="h6" component="h2">
-          {t('venueSmartFloor.tasks.heading')}
-        </Typography>
-        <LoadState loading={!data} error={data ? null : error} failedKey="venueSmartFloor.tasks.loadFailed" onRetry={reread(refetch, 'staffTasks')} testId="staff-tasks">
-          {tasks.map((task) => (
-            <TaskRow key={task.id} task={task} busy={busy} onSettle={settle} />
-          ))}
-        </LoadState>
-        {action.error ? (
-          <Alert severity="error" role="alert" data-testid="staff-tasks-failed">
-            {action.error}
-          </Alert>
-        ) : null}
-      </CardContent>
-    </Card>
+    <Stack spacing={1}>
+      {data && tasks.length === 0 ? null : (
+        <Card variant="outlined" data-testid="staff-tasks">
+          <CardContent>
+            <Typography variant="h6" component="h2">
+              {t('venueSmartFloor.tasks.heading')}
+            </Typography>
+            <LoadState loading={!data} error={data ? null : error} failedKey="venueSmartFloor.tasks.loadFailed" onRetry={reread(refetch, 'staffTasks')} testId="staff-tasks">
+              {tasks.map((task) => (
+                <TaskRow key={task.id} task={task} busy={busy} onSettle={settle} />
+              ))}
+            </LoadState>
+            {action.error ? (
+              <Alert severity="error" role="alert" data-testid="staff-tasks-failed">
+                {action.error}
+              </Alert>
+            ) : null}
+          </CardContent>
+        </Card>
+      )}
+      {data ? (
+        <DuncitButton size="small" aria-expanded={showDone} onClick={() => setShowDone((shown) => !shown)} sx={{ alignSelf: 'flex-start' }} data-testid="staff-tasks-completed-toggle">
+          {t(`venueSmartFloor.tasks.${showDone ? 'completedHide' : 'completedShow'}`)}
+        </DuncitButton>
+      ) : null}
+      {/* A finished task leaves the open list, so the finished ones are read again. */}
+      {showDone ? <CompletedTasks key={tasks.map((task) => task.id).join()} venueId={venueId} /> : null}
+    </Stack>
   );
 }

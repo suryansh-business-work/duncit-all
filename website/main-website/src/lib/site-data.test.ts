@@ -186,33 +186,26 @@ describe('the build-time request cache', () => {
   });
 });
 
-describe('fetchVenueKitOffer', () => {
-  it('serves the plan the Venues console saved', async () => {
-    const saved = {
-      annual_price_paise: 1_199_900,
-      included_table_labels: 30,
-      extra_label_price_paise: 15_000,
-      pos_activation_months: 12,
-      gift_card_count: 12,
-      gift_card_value_paise: 10_000,
-      collab_gift_card_discount_pct: 15,
-      order_benefit_pct: 1.5,
-    };
-    fetchMock.mockResolvedValue(ok({ venueKitOffer: saved }));
-    expect(await siteData.fetchVenueKitOffer()).toEqual(saved);
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body).query).toContain('venueKitOffer');
+describe('fetchVenuePlans', () => {
+  it('serves the prices the Venues console saved, in plan order', async () => {
+    const smart = { plan: 'SMART', annual_price_paise: 1_199_900, gst_pct: 18, live_features: ['venue_smart_pos'], on_sale: true };
+    const free = { plan: 'FREE', annual_price_paise: 0, gst_pct: 18, live_features: [], on_sale: true };
+    fetchMock.mockResolvedValue(ok({ venuePlans: [smart, free] }));
+    const plans = await siteData.fetchVenuePlans();
+    expect(plans.map((row) => row.plan)).toEqual(['FREE', 'BASIC', 'SMART', 'AI_SMART_PLUS']);
+    expect(plans[2]).toEqual(smart);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).query).toContain('venuePlans');
   });
 
-  it('fills a field the answer lacks from the shipped plan', async () => {
-    fetchMock.mockResolvedValue(ok({ venueKitOffer: { annual_price_paise: 1_499_900 } }));
-    const offer = await siteData.fetchVenueKitOffer();
-    expect(offer.annual_price_paise).toBe(1_499_900);
-    expect(offer.included_table_labels).toBe(25);
-  });
-
-  it('renders the shipped plan when the API is down', async () => {
+  it('shows the launch prices, with nothing on sale but Free, when the API is down', async () => {
     fetchMock.mockRejectedValue(new Error('offline'));
-    expect((await siteData.fetchVenueKitOffer()).annual_price_paise).toBe(999_900);
+    const plans = await siteData.fetchVenuePlans();
+    expect(plans.map((row) => [row.annual_price_paise, row.on_sale])).toEqual([
+      [0, true],
+      [499_900, false],
+      [999_900, false],
+      [1_999_900, false],
+    ]);
   });
 });
 

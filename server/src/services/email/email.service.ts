@@ -18,6 +18,7 @@ import { joinUrl } from '@utils/url';
 import { getMailConfigs, getUrlConfigs } from '../../config/url-configs';
 import { TEMPLATE_CATEGORIES, TEMPLATE_FOOTER_NOTES } from './template-categories';
 import { ONBOARDING_SLUG_BY_AUDIENCE } from './catalogue';
+import { APP_LINK_PATH } from './catalogue/app-download';
 import { EMAIL_ASSETS_PATH } from './catalogue/icons';
 import {
   SmtpProvider,
@@ -130,6 +131,10 @@ async function chromeVars(to?: string, ref?: string): Promise<Record<string, str
     // The icon PNGs the builders draw with (catalogue/icons.ts), served by this
     // API — so a staging mail loads staging's copy, never production's.
     email_assets_url: `${serverUrl}${EMAIL_ASSETS_PATH}`,
+    // The download badges under every email: the website's short links, which
+    // count the click and open the store.
+    ios_app_url: joinUrl(websiteUrl, APP_LINK_PATH.ios),
+    android_app_url: joinUrl(websiteUrl, APP_LINK_PATH.android),
     unsubscribe_url: mailPreferenceUrl(appUrl, to, ref),
   };
 }

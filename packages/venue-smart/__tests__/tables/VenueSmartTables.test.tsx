@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import { FLOOR_FLAGS, m, q, sentAs, serverError, STAY_PENDING, VENUE, type SentOperation } from '../common/floor';
-import { mountTables as mount, plan, table, task, tasks } from './tableFixtures';
+import { doneTask, doneTasks, mountTables as mount, plan, table, task, tasks } from './tableFixtures';
 
 describe('Tables tool: flags and load states', () => {
   it('shows the calm switched-off notice and asks nothing while Tables is off', async () => {
@@ -71,8 +71,18 @@ describe('Tables tool: the floor plan', () => {
     expect(card).toHaveTextContent('T1');
     expect(card).toHaveTextContent('4 seats');
     expect(card).toHaveTextContent('Free');
-    fireEvent.click(within(card).getByRole('button', { name: 'T1, Free' }));
+    fireEvent.click(within(card).getByRole('button', { name: 'T1, Free, Just now' }));
     expect(host.onNavigate).toHaveBeenCalledWith({ to: 'table', id: 't-1' });
+  });
+
+  it('counts the tables by status, for the picked floor only', async () => {
+    const tables = [table(), table({ id: 't-2', label: 'T2', status: 'IN_USE' }), table({ id: 't-3', label: 'R1', floor: 'Roof', status: 'IN_USE' })];
+    mount({ answers: { VenueSmartTables: plan(tables, ['Ground', 'Roof']), VenueSmartStaffTasks: tasks([]) } });
+    const counts = await screen.findByRole('group', { name: 'Tables by status' });
+    const words = () => Array.from(counts.children, (chip) => chip.textContent);
+    expect(words()).toEqual(['Free: 1', 'Occupied: 2', 'Needs cleaning: 0', 'Reserved: 0']);
+    fireEvent.click(screen.getByTestId('floor-chip-Roof'));
+    expect(words()).toEqual(['Free: 0', 'Occupied: 1', 'Needs cleaning: 0', 'Reserved: 0']);
   });
 
   it('shows floor chips only with more than one floor, and filters the tables by floor', async () => {
@@ -107,6 +117,89 @@ describe('Tables tool: the floor plan', () => {
     });
     expect(await screen.findByTestId('table-card-t-1')).toHaveTextContent('Occupied');
     expect(screen.queryByTestId('table-camera-t-1')).toBeNull();
+  });
+});
+
+describe('Tables tool: how long a table has been so', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('says it on the card and moves on each minute', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
+    vi.setSystemTime(new Date('2026-12-17T08:12:00.000Z'));
+    mount({ answers: { VenueSmartTables: plan([table({ status: 'IN_USE', status_changed_at: '2026-12-17T08:00:00.000Z' })]), VenueSmartStaffTasks: tasks([]) } });
+    await vi.waitFor(() => expect(screen.getByTestId('table-time-t-1')).toHaveTextContent('12 min'));
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(screen.getByTestId('table-time-t-1')).toHaveTextContent('13 min');
+    expect(screen.getByRole('button', { name: 'T1, Occupied, 13 min' })).toBeInTheDocument();
+  });
+});
+
+describe('Tables tool: completed tasks', () => {
+  it('reads the finished tasks only once Show completed is pressed, and hides them again', async () => {
+    const sent: SentOperation[] = [];
+    mount({ sent, answers: { VenueSmartTables: plan(), VenueSmartStaffTasks: tasks([]), VenueSmartCompletedTasks: doneTasks([doneTask(), doneTask({ id: 'done-2', table_label: 'T9', kind: 'CLEAN_TABLE', done_by: 'Asha' })]) } });
+    const toggle = await screen.findByRole('button', { name: 'Show completed' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(sentAs(sent, 'VenueSmartCompletedTasks')).toHaveLength(0);
+    fireEvent.click(toggle);
+    const list = await screen.findByRole('list');
+    const rows = within(list).getAllByRole('listitem');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent('T1 · Calling for staff');
+    expect(rows[0]).toHaveTextContent(/Ravi · .*2026/);
+    expect(rows[1]).toHaveTextContent('T9 · Needs clearing');
+    expect(sentAs(sent, 'VenueSmartCompletedTasks')).toEqual([{ venue_id: VENUE }]);
+    fireEvent.click(screen.getByRole('button', { name: 'Hide completed' }));
+    expect(screen.queryByTestId('staff-tasks-completed')).toBeNull();
+  });
+
+  it('shows the 20 newest of a long list', async () => {
+    const many = Array.from({ length: 23 }, (_, index) => doneTask({ id: `done-${index}` }));
+    mount({ answers: { VenueSmartTables: plan(), VenueSmartStaffTasks: tasks([]), VenueSmartCompletedTasks: doneTasks(many) } });
+    fireEvent.click(await screen.findByTestId('staff-tasks-completed-toggle'));
+    expect(await screen.findByTestId('staff-task-completed-done-19')).toBeInTheDocument();
+    expect(screen.queryByTestId('staff-task-completed-done-20')).toBeNull();
+  });
+
+  it('says when nothing is completed, and reads again once a task is done', async () => {
+    let finished = false;
+    mount({
+      answers: {
+        VenueSmartTables: plan(),
+        VenueSmartStaffTasks: () => tasks(finished ? [] : [task()]),
+        VenueSmartCompletedTasks: () => doneTasks(finished ? [doneTask()] : []),
+        CompleteVenueSmartStaffTask: () => {
+          finished = true;
+          return m({ completeVenueStaffTask: { id: 'task-1' } });
+        },
+      },
+    });
+    fireEvent.click(await screen.findByTestId('staff-tasks-completed-toggle'));
+    expect(await screen.findByTestId('staff-tasks-completed-empty')).toHaveTextContent('Nothing completed yet.');
+    fireEvent.click(screen.getByRole('button', { name: 'Done T1' }));
+    expect(await screen.findByTestId('staff-task-completed-done-1')).toBeInTheDocument();
+    expect(screen.queryByTestId('staff-tasks')).toBeNull();
+  });
+
+  it('shows a failed read of them with Try again', async () => {
+    let fail = true;
+    mount({
+      answers: {
+        VenueSmartTables: plan(),
+        VenueSmartStaffTasks: tasks([]),
+        VenueSmartCompletedTasks: () => (fail ? serverError('INTERNAL', 'History is down') : doneTasks()),
+      },
+    });
+    fireEvent.click(await screen.findByTestId('staff-tasks-completed-toggle'));
+    const alert = await screen.findByTestId('staff-tasks-completed-error');
+    expect(alert).toHaveTextContent('History is down');
+    fail = false;
+    fireEvent.click(within(alert).getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByTestId('staff-task-completed-done-1')).toBeInTheDocument();
   });
 });
 

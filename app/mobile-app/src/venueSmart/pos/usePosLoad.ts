@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { logs } from '@duncit/logs';
 
 import { useReloadableQuery } from '@/hooks/useReloadableQuery';
@@ -26,9 +26,16 @@ export interface PosLoad<T> {
 export function usePosLoad<T>(fetcher: (() => Promise<T>) | null, where: string): PosLoad<T> {
   const [data, setData] = useState<T | null>(null);
   const [problem, setProblem] = useState<PosProblem>(null);
+  // What is asked for now: a slower answer to an older question (another tab, fewer letters typed) is dropped.
+  const asked = useRef(fetcher);
+  useEffect(() => {
+    asked.current = fetcher;
+  }, [fetcher]);
   const load = useCallback(async () => {
     if (!fetcher) return;
-    setData(await fetcher());
+    const answer = await fetcher();
+    if (asked.current !== fetcher) return;
+    setData(answer);
     setProblem(null);
   }, [fetcher]);
   const query = useReloadableQuery(load, {

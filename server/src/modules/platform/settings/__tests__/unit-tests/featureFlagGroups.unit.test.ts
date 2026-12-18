@@ -4,6 +4,7 @@ import {
   FLAG_GROUP,
   FLAG_PARENT,
   GROUP_FLAGS,
+  ONBOARDING_FLAGS,
   SUPPORT_FLAG,
   SUPPORT_FLAGS,
   appStudioParent,
@@ -64,6 +65,16 @@ describe("feature flag groups catalogue", () => {
       expect(seed.name.length).toBeGreaterThan(2);
       expect(seed.description).toMatch(/Off,/);
     }
+  });
+
+  it("seeds Strategic Onboarding and its CRM sync ON, as two switches under the Onboarding group", () => {
+    expect(ONBOARDING_FLAGS.map((seed) => seed.key)).toEqual(["strategic_onboarding", "strategic_crm_sync"]);
+    for (const seed of ONBOARDING_FLAGS) {
+      expect(parentOfSystemFlag(seed.key)).toBe(FLAG_GROUP.ONBOARDING);
+      expect(seed.enabled).toBe(true);
+      expect(seed.description).toMatch(/Off,/);
+    }
+    expect(GROUP_FLAGS.find((seed) => seed.key === FLAG_GROUP.ONBOARDING)?.name).toBe("Onboarding");
   });
 
   it("matches the apps' Support keys in @duncit/utils one for one", () => {

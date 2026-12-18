@@ -1,7 +1,12 @@
 import type { DocumentNode, OperationDefinitionNode } from 'graphql';
 import type { MyVenueFoodOrdersPage } from '@duncit/utils';
 
-import { fetchMyFoodOrders, fetchVenueFoodRating } from '@/services/food-customer';
+import {
+  callVenueStaff,
+  fetchMyFoodOrders,
+  fetchVenueFoodRating,
+  fetchVenueTableByQr,
+} from '@/services/food-customer';
 import { graphqlRequest } from '@/services/graphql.client';
 
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
@@ -36,6 +41,26 @@ describe('fetchMyFoodOrders', () => {
   it('passes a failed request on to the caller', async () => {
     mockRequest.mockRejectedValue(new Error('offline'));
     await expect(fetchMyFoodOrders({ scope: 'PAST' })).rejects.toThrow('offline');
+  });
+});
+
+describe('a scanned table', () => {
+  it('asks publicly what the sticker names', async () => {
+    const table = { venue_id: 'v1', table_label: 'T4', can_call_staff: true };
+    mockRequest.mockResolvedValue({ venueTableByQr: table });
+    await expect(fetchVenueTableByQr('tok')).resolves.toBe(table);
+    const call = mockRequest.mock.calls[0] as unknown[];
+    expect(operationOf(call[0])).toBe('VenueTableByQr');
+    expect(call.slice(1)).toEqual([{ qrToken: 'tok' }]);
+  });
+
+  it('calls staff by the sticker’s token', async () => {
+    const answer = { called: true, already_called: false };
+    mockRequest.mockResolvedValue({ callVenueStaff: answer });
+    await expect(callVenueStaff('tok')).resolves.toBe(answer);
+    const call = mockRequest.mock.calls[0] as unknown[];
+    expect(operationOf(call[0])).toBe('CallVenueStaff');
+    expect(call.slice(1)).toEqual([{ qrToken: 'tok' }]);
   });
 });
 

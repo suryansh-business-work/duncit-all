@@ -45,6 +45,51 @@ export function venueTableCameraSaysOccupied(
   return monitoringOn && table.status === 'IN_USE' && table.status_source === 'CAMERA';
 }
 
+/** How many of these tables are in each status, in the switcher's order — the floor's one-line summary. */
+export function venueTableStatusCounts(
+  tables: readonly Readonly<{ status: VenueSmartTableStatus }>[],
+): { status: VenueSmartTableStatus; count: number }[] {
+  return VENUE_TABLE_STATUS_ORDER.map((status) => ({
+    status,
+    count: tables.filter((table) => table.status === status).length,
+  }));
+}
+
+const MINUTE_MS = 60_000;
+const HOUR_MINUTES = 60;
+const DAY_MINUTES = 24 * HOUR_MINUTES;
+
+/**
+ * How long a table has been in its status, as copy: "Just now", "12 min",
+ * "1 h 5 min" or "2 days". A phone whose clock runs behind reads as just now.
+ */
+export function venueTableTimeInStatus(changedAt: string, nowMs: number): { key: string; vars: Record<string, number> } {
+  const minutes = Math.floor((nowMs - Date.parse(changedAt)) / MINUTE_MS);
+  if (!(minutes >= 1)) return { key: 'venueSmartFloor.tables.time.now', vars: {} };
+  if (minutes < HOUR_MINUTES) return { key: 'venueSmartFloor.tables.time.minutes', vars: { minutes } };
+  if (minutes < DAY_MINUTES) {
+    return {
+      key: 'venueSmartFloor.tables.time.hours',
+      vars: { hours: Math.floor(minutes / HOUR_MINUTES), minutes: minutes % HOUR_MINUTES },
+    };
+  }
+  const days = Math.floor(minutes / DAY_MINUTES);
+  return { key: days === 1 ? 'venueSmartFloor.tables.time.day' : 'venueSmartFloor.tables.time.days', vars: { days } };
+}
+
+/** The switches of what a table does on its own (the server's VenueTableAutomations). */
+export type VenueTableAutomationKey = 'send_paid_to_kitchen' | 'notify_staff' | 'request_cleaning';
+
+/** Each automation with its name and one-line explanation, in the order a table shows them. */
+export const VENUE_TABLE_AUTOMATIONS: readonly Readonly<{ key: VenueTableAutomationKey; label: string; hint: string }>[] = [
+  { key: 'send_paid_to_kitchen', label: 'venueSmartFloor.automations.kitchen', hint: 'venueSmartFloor.automations.kitchenHint' },
+  { key: 'notify_staff', label: 'venueSmartFloor.automations.staff', hint: 'venueSmartFloor.automations.staffHint' },
+  { key: 'request_cleaning', label: 'venueSmartFloor.automations.cleaning', hint: 'venueSmartFloor.automations.cleaningHint' },
+];
+
+/** How many finished staff tasks the Completed list shows; the server sends the newest first. */
+export const VENUE_COMPLETED_TASKS_SHOWN = 20;
+
 /** Open and taken staff tasks, newest first (the server sends the oldest first). */
 export function newestVenueStaffTasksFirst<T extends { created_at: string }>(tasks: readonly T[]): T[] {
   return [...tasks].sort((a, b) => b.created_at.localeCompare(a.created_at));

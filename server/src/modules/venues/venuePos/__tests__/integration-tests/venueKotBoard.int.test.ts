@@ -22,6 +22,34 @@ const move = (kotId: string, status: string, session: string | null) => Mutation
 
 const MINUTE = 60_000;
 
+describe('the bill’s note for the kitchen', () => {
+  it('prints on every ticket, and one written later reaches the tickets not ready yet, a retry included', async () => {
+    const venue = await makePosVenue();
+    const till = await makeTill(venue);
+    const order = await ringUp(venue, till, undefined, { note: 'Serve together' });
+    const { kots, order: sentOrder } = await send(till, order.id);
+    expect(kots.map((kot) => kot.note)).toEqual(['Serve together', 'Serve together']);
+    await move(kots[0].id, 'READY', till.session);
+
+    const change = { order_id: order.id, client_op_id: op('note'), lines: [], note: 'Nut allergy' };
+    const update = (input: object) => Mutation.updateVenuePosOrderLines({}, { input, deviceSession: till.session }, counter());
+    expect(await update(change)).toMatchObject({ note: 'Nut allergy', total_paise: sentOrder.total_paise });
+    const notes = async () => (await Query.venueOrdersBoard({}, { venue_id: venue.venueId, deviceSession: till.session }, counter())).cards.map((card) => [card.id, card.note]);
+    const after = [[kots[0].id, 'Serve together'], [kots[1].id, 'Nut allergy']];
+    expect(new Map((await notes()) as [string, string][])).toEqual(new Map(after as [string, string][]));
+
+    // The answer was lost before the tickets were written: the retry writes them.
+    await VenueKotModel.updateOne({ _id: new Types.ObjectId(kots[1].id) }, { $set: { note: 'Serve together' } });
+    await update(change);
+    expect(new Map((await notes()) as [string, string][]).get(kots[1].id)).toBe('Nut allergy');
+
+    // A change of items alone leaves the note as it is; an empty note clears it.
+    expect((await update({ order_id: order.id, client_op_id: op('lines'), lines: [] })).note).toBe('Nut allergy');
+    await update({ order_id: order.id, client_op_id: op('clear'), lines: [], note: '' });
+    expect(new Map((await notes()) as [string, string | null][]).get(kots[1].id)).toBeNull();
+  });
+});
+
 describe('sending tickets to the kitchen', () => {
   it('prints one ticket per station for the unsent lines and stamps them sent', async () => {
     const venue = await makePosVenue();
@@ -176,7 +204,7 @@ describe('the Orders board', () => {
     expect(board.counts).toEqual({ active: 4, ready: 2, served: 1 });
     expect(board.oldest_active_seconds).toBeGreaterThanOrEqual(2 * 24 * 3600 - 5);
     const qr = board.cards[1];
-    expect(qr).toMatchObject({ title: qr.order_no, order_type: null, table_label: 'T1', station: null, movable: false, lines: [{ name: 'Cold coffee', qty: 1, size: null, modifiers: [], note: null }] });
+    expect(qr).toMatchObject({ title: qr.order_no, order_type: null, table_label: 'T1', station: null, movable: false, note: null, lines: [{ name: 'Cold coffee', qty: 1, size: null, modifiers: [], note: null }] });
     expect(board.cards[3]).toMatchObject({ table_label: null, placed_at: expect.any(String) });
     expect(Date.parse(board.cards[3].placed_at)).toBeLessThanOrEqual(Date.now() - 19 * MINUTE);
     expect(board.cards[0]).toMatchObject({ title: kitchen.kot_no, order_no: '#001', order_type: 'TAKEAWAY', station: 'KITCHEN', movable: true, table_label: null });

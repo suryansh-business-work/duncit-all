@@ -35,6 +35,7 @@ export const VENUE_DETAIL = gql`
         videos
         original_price
         saving_display
+        barcode
       }
       food_licences {
         fssai_number
@@ -208,6 +209,8 @@ export interface VenueFoodItem {
   videos?: string[];
   original_price?: number | null;
   saving_display?: string | null;
+  /** The barcode a Venue Smart register scans to add the dish. */
+  barcode?: string | null;
 }
 
 /** Scan-and-order, as far as a console may see it — the linked Razorpay account

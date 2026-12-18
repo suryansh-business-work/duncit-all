@@ -17,7 +17,7 @@ import {
   VENUE_FOOD_VIDEO_LIMIT,
   VENUE_VIDEO_LIMIT,
 } from './venue.constants';
-import { normalizePosMenuFields, toPosMenuFieldsPub } from '@modules/venues/venuePos/venuePos.menu';
+import { assertUniqueBarcodes, normalizePosMenuFields, toPosMenuFieldsPub } from '@modules/venues/venuePos/venuePos.menu';
 import { documentUrl, FSSAI_NUMBER_REGEX, normalizeVideoList } from './venue.media';
 import type {
   IVenueFoodItem,
@@ -148,6 +148,7 @@ function normalizeFoodMenu(items: unknown[], current: IVenueFoodItem[]): FoodIte
   const menu = items.map((item) => normalizeFoodItem(item, known));
   const ids = new Set(menu.map((item) => item._id.toHexString()));
   if (ids.size !== menu.length) bad('The same menu item was sent twice');
+  assertUniqueBarcodes(menu);
   return menu;
 }
 

@@ -40,6 +40,8 @@ export interface BoardCard {
   station: string | null;
   status: PosKotStatus;
   lines: { name: string; size: string | null; modifiers: string[]; note: string | null; qty: number }[];
+  /** The whole order's note for the kitchen; a QR order has none. */
+  note: string | null;
   placed_at: string;
   age_seconds: number;
   /** A ticket moves from here; a QR order moves on the kitchen screen. */
@@ -62,6 +64,7 @@ const qrCard = (order: BoardFoodOrder, now: number): BoardCard => {
     station: null,
     status,
     lines: order.lines.map((line) => ({ name: line.name, size: null, modifiers: [], note: null, qty: line.quantity })),
+    note: null,
     placed_at: placed.toISOString(),
     age_seconds: ageOf(placed, now),
     movable: false,
@@ -79,6 +82,7 @@ const kotCard = (kot: IVenueKot, now: number): BoardCard => ({
   station: kot.station,
   status: kot.status,
   lines: kot.lines.map((line) => ({ name: line.name, size: line.size || null, modifiers: line.modifiers, note: line.note || null, qty: line.qty })),
+  note: kot.note || null,
   placed_at: kot.sent_at.toISOString(),
   age_seconds: ageOf(kot.sent_at, now),
   movable: true,

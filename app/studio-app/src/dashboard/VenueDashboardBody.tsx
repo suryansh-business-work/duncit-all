@@ -2,15 +2,15 @@ import type { PartnerStudioMode } from '@duncit/utils';
 
 import { useMyVenues } from '@/hooks/useMyVenues';
 import type { StudioVariant } from '@studio/variant/studioVariants';
-import { VenueSmartLiveCard } from '@/venueSmart/insights/VenueSmartLiveCard';
+import { VenueSmartHome } from '@/venueSmart/home/VenueSmartHome';
 
 import { StudioDashboardBody } from './StudioDashboardBody';
 
 /**
  * Venue Studio's home: the venue picked at the top (the same pick every venue
  * screen shares), handed to the dashboard so its earnings and figures are that
- * venue's. Venue Smart's live card (people inside, tables in use) leads it, and
- * shows only when one of its features is switched on.
+ * venue's. Venue Smart leads it (today's sales, what needs doing, people
+ * inside, cameras and quick links), each part only while its feature is on.
  */
 export function VenueDashboardBody({
   studio,
@@ -19,7 +19,7 @@ export function VenueDashboardBody({
   const { venue } = useMyVenues();
   return (
     <>
-      <VenueSmartLiveCard venueId={venue?.id ?? null} />
+      <VenueSmartHome venueId={venue?.id ?? null} />
       <StudioDashboardBody studio={studio} studioId="venue" mode={mode} venue={venue} />
     </>
   );

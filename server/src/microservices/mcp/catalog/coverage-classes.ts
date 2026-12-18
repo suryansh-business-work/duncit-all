@@ -77,6 +77,7 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
   ],
   HUMAN_ONLY: [
     'a pairing code is for the person at that computer',
+    'a person who has seen the money records it, in the Venues console',
     'a privacy review is a human decision',
     'an upload needs the browser',
     'approving a change Ask Duncit proposed is a human decision',
@@ -153,6 +154,7 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
     'simulator_screenshot sends the picture itself',
     'what an app collects, asked by the app itself; clickstream_get_effective_config is the preview',
     'served by uploads_download_file as a private link that saves the file for 10 minutes',
+    'served by strategic_export_report as a private link that saves the file for 10 minutes',
   ],
   OPTIONAL: ['returns a shipping label PDF as base64 — a console download'],
 };

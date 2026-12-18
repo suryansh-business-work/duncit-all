@@ -25,7 +25,8 @@ vi.mock('react-chartjs-2', () => ({
 }));
 
 const maps = vi.hoisted(() => ({ key: 'maps-key', load: vi.fn() }));
-vi.mock('@duncit/location', () => ({ useGoogleMapsApiKey: () => maps.key, loadGoogleMaps: maps.load }));
+vi.mock('../../../../../../packages/location/src/queries', async (load) => ({ ...(await load<object>()), useGoogleMapsApiKey: () => maps.key }));
+vi.mock('../../../../../../packages/location/src/googleMapsJs', () => ({ loadGoogleMaps: maps.load }));
 
 beforeEach(() => {
   charts.props = {};

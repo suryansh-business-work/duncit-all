@@ -27,6 +27,7 @@ export const makeRegisterSchema = (t: VenueSmartT) =>
     location: shortText(t, REGISTER_LOCATION_MAX, 'venueSmartWebPos.settings.registers.locationTooLong'),
     manager_approval: z.boolean(),
     print_receipt_after_payment: z.boolean(),
+    barcode_scanner: z.boolean(),
     printer_type: z.enum(PRINTER_CHOICES),
     printer_width: z.enum(PRINTER_WIDTHS),
     printer_name: shortText(t, PRINTER_NAME_MAX, 'venueSmartWebPos.settings.registers.printerNameTooLong'),
@@ -46,6 +47,7 @@ export const registerDefaults = (register: PosRegister | null): RegisterValues =
     location: register?.location ?? '',
     manager_approval: register?.settings.manager_approval ?? true,
     print_receipt_after_payment: register?.settings.print_receipt_after_payment ?? false,
+    barcode_scanner: register?.settings.barcode_scanner ?? false,
     printer_type: printer?.type ?? 'NONE',
     printer_width: printer?.width === 58 ? '58' : '80',
     printer_name: printer?.name ?? '',
@@ -61,6 +63,7 @@ export const toRegisterSettings = (values: RegisterValues): VenueRegisterSetting
   return {
     manager_approval: values.manager_approval,
     print_receipt_after_payment: values.print_receipt_after_payment,
+    barcode_scanner: values.barcode_scanner,
     receipt_printer: values.printer_type === 'NONE' ? null : { type: values.printer_type, width: Number(values.printer_width), name: values.printer_name.trim() },
     card_terminal: label || values.card_paired ? { label, paired: values.card_paired } : null,
   };

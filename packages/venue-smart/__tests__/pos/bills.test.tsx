@@ -82,6 +82,74 @@ describe('The day of bills', () => {
   });
 });
 
+describe('Older bills', () => {
+  const old = row({ id: 'o-9', order_no: 'B-009', status: 'PAID', due_paise: 0 });
+  const older = row({ id: 'o-8', order_no: 'B-008', status: 'PAID', due_paise: 0 });
+  const counts = { open: 0, held: 0, paid: 240, void: 0 };
+  const listReads = (server: ReturnType<typeof deskServer>) => server.sent.filter((op) => op.name === 'WebPosOrders').map((op) => op.variables);
+
+  /** Today has nothing paid; the last days have more bills than one read gives, and a search finds the older one. */
+  const paidTab = () => {
+    const server = deskServer();
+    mountDesk(server, {
+      billsTab: { value: 'PAID', onChange: vi.fn() },
+      extra: {
+        WebPosOrders: (variables: Record<string, unknown>) => {
+          if (!variables.since) return q({ venuePosOrders: orderList([], counts) });
+          const items = variables.search ? [older] : [old];
+          return q({ venuePosOrders: { ...orderList(items, counts), total: variables.search ? 1 : 240 } });
+        },
+        WebPosOrder: q({ venuePosOrder: order({ id: 'o-8', order_no: 'B-008', status: 'PAID', paid_paise: 4000, due_paise: 0, payments: [payment()] }) }),
+      },
+    });
+    return server;
+  };
+
+  it('reaches back 7 or 30 days for paid bills, says how many there are, and opens an older one for its refund', async () => {
+    const server = paidTab();
+    expect(await screen.findByText('No bills here.')).toBeTruthy();
+    expect(screen.queryByTestId('pos-bills-latest')).toBeNull();
+    fireEvent.click(screen.getByTestId('pos-bills-period-TODAY'));
+    fireEvent.click(screen.getByTestId('pos-bills-period-WEEK'));
+    expect(await screen.findByText('B-009')).toBeTruthy();
+    expect(screen.getByTestId('pos-bills-tab-PAID').textContent).toBe('Paid (240)');
+    expect(screen.getByTestId('pos-bills-tab-OPEN').textContent).toBe('Open (0)');
+    expect(screen.getByTestId('pos-bills-latest').textContent).toBe('Showing the latest 1 of 240. Search to find an older one.');
+    const since = listReads(server).at(-1)?.since as string;
+    expect(Math.round((Date.now() - Date.parse(since)) / 3_600_000)).toBe(7 * 24);
+
+    fireEvent.change(screen.getByPlaceholderText('Search bills'), { target: { value: ' B-008 ' } });
+    fireEvent.click(await screen.findByText('B-008'));
+    expect(listReads(server).at(-1)).toMatchObject({ status: 'PAID', since, search: 'B-008', page_size: 100 });
+    const bill = await screen.findByTestId('pos-bill');
+    expect(within(bill).getByText('Bill B-008')).toBeTruthy();
+    expect(within(bill).getByTestId('pos-refund-open')).toBeTruthy();
+  });
+
+  it('says when the search did not go through, and Try again asks once more', async () => {
+    let fail = true;
+    const found = (variables: Record<string, unknown>) => (variables.search && fail ? serverError('INTERNAL', 'Search is down') : null);
+    mountDesk(deskServer(), {
+      billsTab: { value: 'PAID', onChange: vi.fn() },
+      extra: {
+        WebPosOrders: (variables: Record<string, unknown>) => found(variables) ?? (variables.search ? q({ venuePosOrders: orderList([older], counts) }) : q({ venuePosOrders: { ...orderList([old], counts), total: 240 } })),
+      },
+    });
+    expect(await screen.findByText('B-009')).toBeTruthy();
+    fireEvent.change(screen.getByPlaceholderText('Search bills'), { target: { value: 'B-777' } });
+    const alert = (await screen.findByText(/Search is down/)).closest('[role="alert"]') as HTMLElement;
+    fail = false;
+    fireEvent.click(within(alert).getByRole('button'));
+    expect(await screen.findByText('B-008')).toBeTruthy();
+  });
+
+  it('asks for no period while the open bills are shown', async () => {
+    mountDesk(deskServer(), { extra: listed });
+    expect(await screen.findByText('B-102')).toBeTruthy();
+    expect(screen.queryByTestId('pos-bills-period-WEEK')).toBeNull();
+  });
+});
+
 describe('One write at a time', () => {
   it('sends a double-clicked Hold once', async () => {
     const server = deskServer(order(), { WebPosHold: [order({ status: 'HELD', version: 2 })] });

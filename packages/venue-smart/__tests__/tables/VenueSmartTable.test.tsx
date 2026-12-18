@@ -14,6 +14,9 @@ const detail = (over: Record<string, unknown> = {}) => ({
   area: 'Window',
   floor: '',
   seats: 4,
+  sort: 3,
+  automations: { send_paid_to_kitchen: true, notify_staff: false, request_cleaning: true },
+  open_order: null,
   status: 'AVAILABLE',
   status_source: 'STAFF',
   qr_token: 'ABC123',
@@ -72,6 +75,7 @@ describe('One table: reading it', () => {
     mount({ sent, flags: FLOOR_FLAGS.filter((flag) => flag !== VENUE_SMART_FLAGS.TABLE_QR), answers: reads() });
     await screen.findByTestId('table-summary');
     expect(screen.queryByTestId('table-qr')).toBeNull();
+    expect(screen.queryByTestId('table-automations')).toBeNull();
     expect(sentAs(sent, 'VenueSmartTableQrCode')).toHaveLength(0);
   });
 
@@ -101,6 +105,96 @@ describe('One table: status', () => {
     fireEvent.click(await screen.findByRole('radio', { name: 'Reserved' }));
     expect(await screen.findByTestId('table-status-failed')).toHaveTextContent('Not your venue');
     expect(sentAs(sent, 'VenueSmartTable')).toHaveLength(1);
+  });
+});
+
+describe('One table: its open order', () => {
+  const FLAGS = [...FLOOR_FLAGS, VENUE_SMART_FLAGS.POS];
+  const open_order = { id: 'o-7', order_no: 'B-1042', status: 'OPEN', total_paise: 125_050 };
+  const FoodMenuCurrency = q({ publicFinanceSettings: { currency_symbol: '₹' } });
+
+  it('shows the open bill with its status and total, and View order opens it on the counter', async () => {
+    const host = mount({ flags: FLAGS, answers: { ...reads({ open_order }), FoodMenuCurrency } });
+    expect(await screen.findByTestId('table-order-no')).toHaveTextContent('B-1042');
+    await waitFor(() => expect(screen.getByTestId('table-order-line')).toHaveTextContent('Open · ₹1,250.50'));
+    fireEvent.click(screen.getByRole('button', { name: 'View order B-1042' }));
+    expect(host.onNavigate).toHaveBeenCalledWith({ to: 'bill', id: 'o-7', venueId: VENUE });
+  });
+
+  it('still shows the total while Finance has no currency to give', async () => {
+    mount({ flags: FLAGS, answers: { ...reads({ open_order }), FoodMenuCurrency: q({ publicFinanceSettings: null }) } });
+    expect(await screen.findByTestId('table-order-line')).toHaveTextContent('Open · 1,250.50');
+  });
+
+  it('says when no bill is open at the table', async () => {
+    mount({ flags: FLAGS, answers: { ...reads(), FoodMenuCurrency } });
+    expect(await screen.findByTestId('table-order-none')).toHaveTextContent('No open order');
+    expect(screen.queryByTestId('table-order-view')).toBeNull();
+  });
+
+  it('leaves the order out while POS is off', async () => {
+    mount({ answers: reads({ open_order }) });
+    await screen.findByTestId('table-summary');
+    expect(screen.queryByTestId('table-order')).toBeNull();
+  });
+});
+
+describe('One table: what it does on its own', () => {
+  const box = (name: RegExp) => screen.getByRole('switch', { name });
+
+  it('shows each switch as it is, and saves only the one changed with the table as it was', async () => {
+    const sent: SentOperation[] = [];
+    let automations = detail().automations;
+    mount({
+      sent,
+      answers: {
+        ...reads(),
+        VenueSmartTable: () => q({ venueTable: detail({ automations }) }),
+        SaveVenueSmartTable: () => {
+          automations = { ...automations, notify_staff: true };
+          return m({ saveVenueTable: { id: 't-1' } });
+        },
+      },
+    });
+    await screen.findByTestId('table-automations');
+    expect(box(/Send paid orders to the kitchen/)).toBeChecked();
+    expect(box(/call staff/i)).not.toBeChecked();
+    expect(box(/cleaning/i)).toBeChecked();
+    fireEvent.click(box(/call staff/i));
+    expect(box(/cleaning/i)).toBeDisabled();
+    await waitFor(() => expect(box(/call staff/i)).toBeChecked());
+    await waitFor(() => expect(box(/call staff/i)).toBeEnabled());
+    expect(sentAs(sent, 'SaveVenueSmartTable')).toEqual([
+      { input: { id: 't-1', venue_id: VENUE, label: 'T1', seats: 4, area: 'Window', floor: '', sort: 3, automations: { notify_staff: true } } },
+    ]);
+  });
+
+  it('says so when a switch was not saved, and leaves it as it was', async () => {
+    const sent: SentOperation[] = [];
+    mount({ sent, answers: { ...reads(), SaveVenueSmartTable: serverError('FORBIDDEN', 'Not your venue') } });
+    await screen.findByTestId('table-automations');
+    fireEvent.click(box(/cleaning/i));
+    expect(await screen.findByTestId('table-automations-error')).toHaveTextContent('Not your venue');
+    expect(box(/cleaning/i)).toBeChecked();
+    expect(sentAs(sent, 'VenueSmartTable')).toHaveLength(1);
+  });
+
+  it('logs a failed read after a save, and does not call it a failed save', async () => {
+    let saved = false;
+    const host = mount({
+      answers: {
+        ...reads(),
+        VenueSmartTable: () => (saved ? serverError('INTERNAL', 'Table is down') : q({ venueTable: detail() })),
+        SaveVenueSmartTable: () => {
+          saved = true;
+          return m({ saveVenueTable: { id: 't-1' } });
+        },
+      },
+    });
+    await screen.findByTestId('table-automations');
+    fireEvent.click(box(/cleaning/i));
+    await waitFor(() => expect(host.logger.error).toHaveBeenCalledWith('venue-smart', 'reloadTable', expect.objectContaining({ error: expect.any(Error) })));
+    expect(screen.queryByTestId('table-automations-error')).toBeNull();
   });
 });
 

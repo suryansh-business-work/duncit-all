@@ -3,6 +3,7 @@ import { useWatch, type Control, type UseFormSetValue } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { isLanCameraHost } from '@duncit/forms/schemas';
+import { guessVenueStreamPath } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { VenueCameraKind } from '@/generated/graphql/graphql';
@@ -19,7 +20,8 @@ const FILL = { shouldValidate: true, shouldDirty: true } as const;
 
 /**
  * "Find cameras on this Wi-Fi" (ONVIF, on this phone) and what answered:
- * tapping a camera fills its address, port and, for a recorder, its channel.
+ * tapping a camera fills its address, port and, for a recorder, its channel,
+ * and its light stream when its name gives its maker away.
  * Shown only where the phone can search (Venue Studio's camera runtime).
  */
 export function LanCameraSearch({
@@ -43,8 +45,10 @@ export function LanCameraSearch({
   const fillWith = (camera: LanCamera) => {
     setValue('host', camera.host, FILL);
     setValue('port', String(camera.port), FILL);
-    if (camera.path) setValue('path', camera.path, FILL);
-    if (camera.channel !== null && kind === VenueCameraKind.NvrChannel) {
+    const recorder = kind === VenueCameraKind.NvrChannel;
+    const path = camera.path || guessVenueStreamPath(camera.name, recorder);
+    if (path) setValue('path', path, FILL);
+    if (camera.channel !== null && recorder) {
       setValue('channel', String(camera.channel), FILL);
     }
   };

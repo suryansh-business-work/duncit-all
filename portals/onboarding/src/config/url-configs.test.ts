@@ -21,6 +21,7 @@ describe('urlConfigs', () => {
       graphqlUrl: 'http://localhost:2001/graphql',
       mwebUrl: 'http://localhost:2003',
       earnwithUrl: 'http://localhost:2025',
+      partnersAppUrl: 'http://localhost:2005',
     });
   });
 
@@ -31,6 +32,7 @@ describe('urlConfigs', () => {
       graphqlUrl: 'https://server.duncit.com/graphql',
       mwebUrl: 'https://mweb.duncit.com',
       earnwithUrl: 'https://earnwith.duncit.com',
+      partnersAppUrl: 'https://partners-app.duncit.com',
     });
   });
 
@@ -38,6 +40,7 @@ describe('urlConfigs', () => {
     const { urlConfigs } = await load({ dev: false, graphqlUrl: 'https://staging.server.duncit.com/graphql' });
     expect(urlConfigs.mwebUrl).toBe('https://staging.mweb.duncit.com');
     expect(urlConfigs.earnwithUrl).toBe('https://staging.earnwith.duncit.com');
+    expect(urlConfigs.partnersAppUrl).toBe('https://staging.partners-app.duncit.com');
   });
 
   it('uses each address the Tech portal answered with', async () => {

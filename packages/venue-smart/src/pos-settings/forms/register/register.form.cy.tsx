@@ -1,6 +1,6 @@
 /** The register form on its own: name and place bounds, the printer fields only with a printer, and the settings the server stores. */
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import RegisterForm from './register.form';
 import { CARD_LABEL_MAX, PRINTER_NAME_MAX, REGISTER_LOCATION_MAX, REGISTER_NAME_MAX, registerDefaults, toRegisterSettings, type RegisterValues } from './register.types';
 
@@ -50,6 +50,7 @@ describe('RegisterForm', () => {
     expect(toRegisterSettings(values)).toEqual({
       manager_approval: true,
       print_receipt_after_payment: false,
+      barcode_scanner: false,
       receipt_printer: null,
       card_terminal: { label: '', paired: true },
     });
@@ -62,9 +63,52 @@ describe('RegisterForm', () => {
       location: '',
       active: true,
       open_shift_id: null,
-      settings: { manager_approval: false, print_receipt_after_payment: true, receipt_printer: { type: 'NETWORK', width: 80, name: 'Epson' }, card_terminal: null },
+      settings: {
+        manager_approval: false,
+        print_receipt_after_payment: true,
+        barcode_scanner: true,
+        receipt_printer: { type: 'NETWORK', width: 80, name: 'Epson' },
+        card_terminal: null,
+      },
     });
     expect(values).toMatchObject({ printer_type: 'NETWORK', printer_width: '80', printer_name: 'Epson', card_label: '', card_paired: false });
-    expect(toRegisterSettings(values).receipt_printer).toEqual({ type: 'NETWORK', width: 80, name: 'Epson' });
+    expect(toRegisterSettings(values)).toMatchObject({ barcode_scanner: true, receipt_printer: { type: 'NETWORK', width: 80, name: 'Epson' } });
+  });
+
+  it('switches the barcode scanner on, saying what it does', async () => {
+    const { onSubmit } = mount();
+    const scanner = screen.getByLabelText('Barcode scanner') as HTMLInputElement;
+    expect(scanner.checked).toBe(false);
+    expect(screen.getByText('Scan a pack to add it to the bill. Give each dish its barcode in your food menu first.')).toBeTruthy();
+    fireEvent.click(scanner);
+    fireEvent.change(screen.getByLabelText(/^Name/), { target: { value: 'Till 1' } });
+    fireEvent.click(screen.getByTestId('register-submit'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(toRegisterSettings(onSubmit.mock.calls[0][0]).barcode_scanner).toBe(true);
+  });
+
+  it('prints a test receipt with the till and paper width chosen, without saving', async () => {
+    const print = vi.fn();
+    vi.stubGlobal('print', print);
+    const { onSubmit } = mount();
+    expect(screen.queryByTestId('register-test-receipt')).toBeNull();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Receipt printer' }));
+    fireEvent.click(await screen.findByRole('option', { name: 'Network printer' }));
+    fireEvent.click(screen.getByTestId('register-test-receipt'));
+    const unnamed = await screen.findByTestId('test-receipt-dialog');
+    expect(within(unnamed).getByRole('heading', { name: 'Test receipt' })).toBeTruthy();
+    expect(within(unnamed).getByText('Paper width: 80 mm')).toBeTruthy();
+    fireEvent.click(within(unnamed).getByTestId('test-receipt-close'));
+    await waitFor(() => expect(screen.queryByTestId('test-receipt-dialog')).toBeNull());
+    fireEvent.change(screen.getByLabelText(/^Name/), { target: { value: ' Till 1 ' } });
+    fireEvent.click(screen.getByTestId('register-test-receipt'));
+    const slip = await screen.findByTestId('test-receipt-dialog');
+    expect(within(slip).getByText('Till 1')).toBeTruthy();
+    expect(within(slip).getByText('This is a test. If you can read it, the printer works.')).toBeTruthy();
+    expect(print).not.toHaveBeenCalled();
+    fireEvent.click(within(slip).getByTestId('test-receipt-print'));
+    expect(print).toHaveBeenCalledTimes(1);
+    expect(onSubmit).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
   });
 });

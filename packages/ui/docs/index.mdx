@@ -1317,6 +1317,24 @@ import { EarningsSplitView } from '@duncit/ui';
 `venueError` pins a blocking reason to the Venue Take row; it stays visible while the row is
 collapsed. A waterfall whose buckets do not add back to the collection shows a reconcile warning.
 
+## Razorpay checkout: `openRazorpayCheckout`
+
+Opens Razorpay's payment sheet for an order the server created. The key id comes with the order, and
+`checkout.js` is loaded on first use. mWeb's checkout and the venue plans page share it.
+
+```ts
+import { openRazorpayCheckout } from '@duncit/ui';
+
+await openRazorpayCheckout(
+  order,
+  {
+    onSuccess: (signature) => confirmOnServer(signature), // the server checks it; nothing is paid until it says so
+    onFailure: (error) => showFailure(error), // once; null when the buyer closed the sheet
+  },
+  theme.palette.primary.main // the sheet's pay button
+);
+```
+
 ## Venue bill: `VenueBillSummary`
 
 The summary under the venue-bill fields at Complete Pod (host and Admin dialogs) and on Finance's

@@ -2,13 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Box, Skeleton } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useTranslation } from '@duncit/shell';
-import type { GMap, MapsApi } from '@duncit/location';
+import { createLogger } from '@duncit/logs';
+import { useMapsApi, type GMap, type MapsApi } from '@duncit/location';
 import type { LiveUsersLocationRow } from './documents';
 import { boundsOf, cityCircles } from './cityCircles';
-import { useMapsApi } from './useMapsApi';
 
 /** Room around the circles when the map fits them, in px. */
 const FIT_PADDING = 24;
+
+const LOGGER = createLogger('portal');
+const logMapFailure = (error: unknown) => LOGGER.warn('live-users', 'maps.load', { error });
 
 function CityMap({ maps, rows }: Readonly<{ maps: MapsApi; rows: readonly LiveUsersLocationRow[] }>) {
   const { t } = useTranslation();
@@ -47,7 +50,7 @@ function CityMap({ maps, rows }: Readonly<{ maps: MapsApi; rows: readonly LiveUs
 /** Members by city on a Google map: one circle per city, its area following the members. */
 export default function LocationMap({ rows }: Readonly<{ rows: readonly LiveUsersLocationRow[] }>) {
   const { t } = useTranslation();
-  const state = useMapsApi();
+  const state = useMapsApi(logMapFailure);
   const placed = cityCircles(rows).length > 0;
 
   let body;

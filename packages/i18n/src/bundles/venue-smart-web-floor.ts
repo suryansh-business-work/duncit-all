@@ -20,7 +20,7 @@ export const VENUE_SMART_WEB_FLOOR_BUNDLE: NestedCatalogue = {
       cameraHint: 'Pause or resume it, draw what it watches, and set its on-device AI',
       backToCameras: 'Back to cameras',
       insights: 'Reports',
-      insightsHint: 'Visitors by hour and how your tables were used, over the period you pick',
+      insightsHint: 'Sales, visitors by hour and how your tables were used, over the period you pick',
     },
     qr: {
       download: 'Download',

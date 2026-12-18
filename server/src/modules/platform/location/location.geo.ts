@@ -24,24 +24,77 @@ export function distanceKm(a: GeoPoint, b: GeoPoint): number {
 const isPoint = (lat?: number | null, lng?: number | null): lat is number =>
   typeof lat === 'number' && typeof lng === 'number' && Number.isFinite(lat) && Number.isFinite(lng);
 
-/** One address → one point through the platform's Google Maps key; null when unset or unknown. */
-async function geocode(address: string): Promise<GeoPoint | null> {
+interface GeocodeResult {
+  formatted_address?: string;
+  partial_match?: boolean;
+  types?: string[];
+  address_components?: { long_name: string; types: string[] }[];
+  geometry?: { location?: GeoPoint; location_type?: string };
+}
+
+/** Google's best answer for one address through the platform's Maps key; null when unset or unknown. */
+async function lookUpAddress(address: string): Promise<(GeocodeResult & { point: GeoPoint }) | null> {
   const key = await getRuntimeEnvValue('GOOGLE_MAP_API');
   if (!key || !address.trim()) return null;
   const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${encodeURIComponent(key)}`;
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) });
-    const body = (await res.json()) as { status?: string; results?: { geometry?: { location?: GeoPoint } }[] };
-    const point = body.results?.[0]?.geometry?.location;
+    const body = (await res.json()) as { status?: string; results?: GeocodeResult[] };
+    const [best] = body.results ?? [];
+    const point = best?.geometry?.location;
     if (body.status !== 'OK' || !point) {
       logs.server.warn('location-geo', 'geocode', { status: body.status, msg: 'no geocode result' });
       return null;
     }
-    return { lat: point.lat, lng: point.lng };
+    return { ...best, point: { lat: point.lat, lng: point.lng } };
   } catch (error) {
     logs.server.error('location-geo', 'geocode', { error, msg: 'geocode request failed' });
     return null;
   }
+}
+
+/** One address → one point. */
+async function geocode(address: string): Promise<GeoPoint | null> {
+  return (await lookUpAddress(address))?.point ?? null;
+}
+
+/** A street address or building against a locality's centre; anything wider names no place. */
+export type AddressPrecision = 'EXACT' | 'AREA' | 'CITY';
+
+export interface GeocodedAddress {
+  point: GeoPoint;
+  precision: AddressPrecision;
+  address: string;
+  city: string;
+  district: string;
+  state: string;
+  postal_code: string;
+}
+
+const EXACT_TYPES = new Set(['street_address', 'premise', 'subpremise', 'establishment', 'point_of_interest', 'plus_code']);
+const AREA_TYPES = new Set(['route', 'intersection', 'neighborhood', 'sublocality', 'sublocality_level_1', 'sublocality_level_2', 'postal_code']);
+
+function precisionOf(result: GeocodeResult): AddressPrecision {
+  const types = result.types ?? [];
+  // A partial match is Google's nearest guess, so the building itself is not proven.
+  if (!result.partial_match && types.some((type) => EXACT_TYPES.has(type))) return 'EXACT';
+  return types.some((type) => AREA_TYPES.has(type) || EXACT_TYPES.has(type)) ? 'AREA' : 'CITY';
+}
+
+/** One address with how exactly Google placed it and the parts of the address it read. */
+export async function geocodeAddress(address: string): Promise<GeocodedAddress | null> {
+  const found = await lookUpAddress(address);
+  if (!found) return null;
+  const part = (type: string) => found.address_components?.find((component) => component.types.includes(type))?.long_name ?? '';
+  return {
+    point: found.point,
+    precision: precisionOf(found),
+    address: found.formatted_address ?? '',
+    city: part('locality'),
+    district: part('administrative_area_level_3') || part('administrative_area_level_2'),
+    state: part('administrative_area_level_1'),
+    postal_code: part('postal_code'),
+  };
 }
 
 interface LeanLocation {

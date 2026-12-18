@@ -732,7 +732,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         metaDescription: 'Duncit solutions for venues, hosts, club admins, creators and communities, from cafe and restaurant automation to the tools coming next.',
         eyebrow: 'Solutions',
         heading: 'Tools for everyone who brings people together',
-        intro: 'Pick who you are to see what Duncit offers you. New solutions are added here as they launch.',
+        intro: 'What Duncit offers today, and what is coming next.',
         jump: 'Jump to',
         comingSoon: 'Coming soon',
         emptyTitle: 'Solutions on the way',

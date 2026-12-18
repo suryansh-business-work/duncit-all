@@ -21,6 +21,7 @@ jest.mock('../../bulkDelete.targets', () => ({
   },
 }));
 
+import { StrategicJobModel } from '@modules/crm/strategic/strategic.model';
 import { BackgroundJobModel } from '../../backgroundJob.model';
 import { backgroundJobResolvers } from '../../backgroundJob.resolver';
 import { backgroundJobService } from '../../backgroundJob.service';
@@ -428,6 +429,42 @@ describe('bulk delete runner', () => {
     // Let go means a later schedule picks it up again.
     scheduleJob(String(job._id));
     expect(await settled(String(job._id))).toMatchObject({ status: 'COMPLETED', succeeded: 0 });
+  });
+});
+
+describe('a strategic research', () => {
+  const anchor = new Types.ObjectId().toString();
+
+  async function research(phase: 'LOCATE' | 'DONE') {
+    const job = await StrategicJobModel.create({ anchor_id: anchor, anchor_type: 'VENUE', anchor_name: 'The Barn', config: {}, phase });
+    const background = await BackgroundJobModel.create({ kind: 'STRATEGIC_RESEARCH', label: 'The Barn', params: { job_id: String(job._id) }, total: 100, actor: manager });
+    scheduleJob(String(background._id));
+    return { settledJob: await settled(String(background._id)), job: await StrategicJobModel.findById(job._id).lean() };
+  }
+
+  it('is worked by its own step, to the end', async () => {
+    const { settledJob, job } = await research('DONE');
+    expect(settledJob).toMatchObject({ kind: 'STRATEGIC_RESEARCH', status: 'COMPLETED', succeeded: 100, error_message: '' });
+    expect(job).toMatchObject({ status: 'COMPLETED', error_message: '' });
+    expect(job?.finished_at).toBeInstanceOf(Date);
+  });
+
+  it('fails with the reason its step gave, on both records', async () => {
+    const error = jest.spyOn(logs.server, 'error').mockImplementation(() => undefined);
+    const { settledJob, job } = await research('LOCATE');
+    expect(settledJob.status).toBe('FAILED');
+    expect(settledJob.error_message).not.toBe('');
+    expect(job).toMatchObject({ status: 'FAILED', error_message: settledJob.error_message });
+    expect(error).toHaveBeenCalledWith('backgroundJob', 'step', expect.objectContaining({ kind: 'STRATEGIC_RESEARCH' }));
+  });
+
+  it('never appears in the jobs drawer, which older apps read, while other jobs still do', async () => {
+    await BackgroundJobModel.create([
+      { kind: 'STRATEGIC_RESEARCH', label: 'The Barn', status: 'RUNNING', actor: manager },
+      { kind: 'STRATEGIC_RESEARCH', label: 'The Barn', status: 'COMPLETED', finished_at: new Date(), actor: manager },
+      { kind: 'LEAD_DISCOVERY', label: 'Host leads', status: 'COMPLETED', finished_at: new Date(), actor: manager },
+    ]);
+    expect((await backgroundJobService.mine(manager)).map((row) => row.label)).toEqual(['Host leads']);
   });
 });
 

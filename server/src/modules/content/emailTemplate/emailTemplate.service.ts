@@ -5,9 +5,10 @@ import { logs } from '@observability/log';
 import { EmailTemplateModel } from './emailTemplate.model';
 import { TEMPLATE_DEFAULTS, type TemplateDefault } from './emailTemplate.defaults';
 import { LEGACY_TEMPLATE_FINGERPRINTS, shippedFingerprint } from './emailTemplate.legacy';
-import { emailFragmentService } from '@modules/content/emailFragment/emailFragment.service';
+import { composeFragment, emailFragmentService } from '@modules/content/emailFragment/emailFragment.service';
 import { CATEGORY_NOTE_KEY } from '@modules/content/emailFragment/emailFragment.defaults';
 import { TEMPLATE_CATEGORIES, TEMPLATE_FOOTER_NOTES } from '@services/email/template-categories';
+import { APP_DOWNLOAD_MJML } from '@services/email/catalogue/app-download';
 import { STARTER_MJML } from '@services/email/catalogue/starter';
 import { connectTemplateFragments } from './emailTemplate.chrome';
 import { applyEmailDesign, GENERAL_FRAGMENT_KEY } from './emailTemplate.design';
@@ -239,7 +240,8 @@ function withFooterNote(
 /**
  * The ONE way a template body becomes an email.
  *
- * Wrap in the fragment, fill the footer sentence, substitute the variables.
+ * Wrap in the fragment, add the app download badges under it, fill the footer
+ * sentence, substitute the variables.
  * Every path goes through this — the send, the editor's preview, the test send,
  * and the disk fallback — because when they each did it themselves they drifted:
  * the preview and the test send forgot `footer_note` and rendered a literal
@@ -255,7 +257,8 @@ export async function renderTemplateBody(input: {
 }): Promise<{ html: string; errors: string[] }> {
   const vars = input.vars ?? {};
   const wrapped = await emailFragmentService.wrap(input.mjml, input.fragment_key);
-  const source = input.transform ? input.transform(wrapped) : wrapped;
+  const withBadges = composeFragment(wrapped, '', APP_DOWNLOAD_MJML).mjml;
+  const source = input.transform ? input.transform(withBadges) : withBadges;
   return renderMjml(
     source,
     withFooterNote({ footer_note: input.footer_note, fragment_key: input.fragment_key }, vars)

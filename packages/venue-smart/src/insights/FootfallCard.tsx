@@ -8,7 +8,7 @@ import LoadState from '../common/LoadState';
 import Figure from './Figure';
 import HourlyBars from './HourlyBars';
 import { WEB_FOOTFALL, type Footfall } from './insights.documents';
-import type { InsightWindow } from './insightWindow';
+import { footfallVars, type InsightWindow } from './insightWindow';
 
 function FootfallFigures({ footfall }: Readonly<{ footfall: Footfall }>) {
   const { t } = useFloorCopy();
@@ -51,7 +51,7 @@ export default function FootfallCard({ venueId, window, timeZone }: Readonly<Pro
   const { t } = useFloorCopy();
   const reread = useReread();
   const { data, error, refetch } = useQuery(WEB_FOOTFALL, {
-    variables: { venue_id: venueId, from: window.from, to: window.to, tz: timeZone },
+    variables: footfallVars(venueId, window, timeZone),
     fetchPolicy: 'cache-and-network',
   });
   const footfall = data?.venueFootfall;

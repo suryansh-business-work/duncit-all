@@ -19,6 +19,21 @@ export const VenueSmartCamerasDocument = gql(`
   }
 `);
 
+/** Which recorder channels already have a camera, read before adding several so none is added twice. */
+export const VenueSmartRecorderChannelsDocument = gql(`
+  query VenueSmartRecorderChannels($venue_id: ID!) {
+    venueCameraSources(venue_id: $venue_id) {
+      sources {
+        id
+        network {
+          host
+          channel
+        }
+      }
+    }
+  }
+`);
+
 /** One camera with everything its page edits; `network` is sent back as it is when the camera is renamed. */
 export const VenueSmartCameraDocument = gql(`
   query VenueSmartCamera($id: ID!) {

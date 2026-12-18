@@ -13,8 +13,10 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
 import { StatusSwitcher } from './StatusSwitcher';
+import { TableAutomations } from './TableAutomations';
 import { TableFormDialog } from './TableFormDialog';
 import { TableHistory } from './TableHistory';
+import { TableOpenOrder } from './TableOpenOrder';
 import { TableQrSection } from './TableQrSection';
 import type { TableDetail } from './useTableDetail';
 
@@ -63,7 +65,7 @@ function TableSummary({ table, onEdit }: Readonly<{ table: TableDetail; onEdit: 
   );
 }
 
-/** One table's page: status (one tap), name and seats, QR, recent history and delete. */
+/** One table's page: status (one tap), its open order, name and seats, QR, what it does on its own, history and delete. */
 export function TableDetailBody({
   table,
   actions,
@@ -86,15 +88,19 @@ export function TableDetailBody({
         busy={actions.busy}
         onChange={(status) => fireAndForget(actions.setStatus(status))}
       />
+      {isOn(VENUE_SMART_FLAGS.POS) ? <TableOpenOrder order={table.open_order} /> : null}
       {isOn(VENUE_SMART_FLAGS.TABLE_QR) ? (
-        <TableQrSection
-          key={table.qr_token}
-          id={table.id}
-          label={table.label}
-          qrToken={table.qr_token}
-          rotating={actions.busy === 'qr'}
-          onRotate={actions.rotateQr}
-        />
+        <>
+          <TableQrSection
+            key={table.qr_token}
+            id={table.id}
+            label={table.label}
+            qrToken={table.qr_token}
+            rotating={actions.busy === 'qr'}
+            onRotate={actions.rotateQr}
+          />
+          <TableAutomations table={table} onSaved={actions.reload} />
+        </>
       ) : null}
       <TableHistory history={table.history} />
       <DuncitButton

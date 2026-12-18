@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { VENUE_SMART_ATTR, VENUE_SMART_GROUP_ATTR, hasVenueSmartMarkers, venueSmartHtml } from '../src/venue-smart-html';
+import { VENUE_SMART_ATTR, VENUE_SMART_GROUP_ATTR, VENUE_SMART_SOON_ATTR, hasVenueSmartMarkers, venueSmartHtml } from '../src/venue-smart-html';
 
 const on = (...keys: string[]) => keys.map((key) => ({ key, enabled: true }));
 
@@ -34,6 +34,7 @@ describe('hasVenueSmartMarkers', () => {
   it('names the attributes the build writes', () => {
     expect(VENUE_SMART_ATTR).toBe('data-venue-smart');
     expect(VENUE_SMART_GROUP_ATTR).toBe('data-venue-smart-group');
+    expect(VENUE_SMART_SOON_ATTR).toBe('data-venue-smart-soon');
   });
 });
 
@@ -101,6 +102,19 @@ describe('venueSmartHtml', () => {
   it('leaves a marked element without its closing tag as it is', () => {
     const html = '<ul><li data-venue-smart="venue_smart_pos">Counter</ul>';
     expect(venueSmartHtml(html, [])).toBe(html);
+  });
+
+  it('shows "Coming soon" only while the feature is off, and never hides the feature itself', () => {
+    const row = '<th>Counter <span data-venue-smart-soon="venue_smart_pos">Coming soon</span></th>';
+    expect(venueSmartHtml(row, [])).toBe(row);
+    expect(venueSmartHtml(row, null)).toBe(row);
+    expect(venueSmartHtml(row, on('venue_smart_pos_upi'))).toBe(row);
+    expect(venueSmartHtml(row, on('venue_smart_pos'))).toBe('<th>Counter </th>');
+  });
+
+  it('keeps a "Coming soon" mark that names no Venue Smart flag, even when a flag of that name is on', () => {
+    const html = '<p>Shop <span data-venue-smart-soon="is_product_visible">Coming soon</span></p>';
+    expect(venueSmartHtml(html, on('is_product_visible'))).toBe(html);
   });
 
   it('returns a page without markers unchanged', () => {

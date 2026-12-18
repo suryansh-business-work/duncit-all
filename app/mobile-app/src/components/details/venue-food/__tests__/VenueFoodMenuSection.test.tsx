@@ -12,7 +12,10 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
 const mockNavigation = { navigate: mockNavigate, addListener: () => () => undefined };
-jest.mock('@react-navigation/native', () => ({ useNavigation: () => mockNavigation }));
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => mockNavigation,
+  useRoute: () => ({ params: { venueId: 'v1' } }),
+}));
 jest.mock('@/hooks/usePublicFinance', () => ({
   usePublicFinance: () => ({ gstPct: 0, currency: '₹' }),
 }));

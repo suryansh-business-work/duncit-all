@@ -1,86 +1,75 @@
 import { useCallback, useState } from 'react';
-import { Text, XStack, YStack } from 'tamagui';
+import {
+  VENUE_POS_BILL_PERIODS,
+  VENUE_POS_BILLS_PAGE,
+  VENUE_POS_SEARCH_MAX,
+  venuePosBillsSince,
+  venuePosPeriodKey,
+  type VenuePosBillPeriod,
+} from '@duncit/utils';
+import { Text, YStack } from 'tamagui';
 
 import { EmptyState } from '@/components/EmptyState';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { VenuePosOrderStatus, type VsPosBillsQuery } from '@/generated/graphql/graphql';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useTranslation } from '@/hooks/useTranslation';
 
-import { billTitle, typeLabel } from './billText';
+import { BillRows } from './BillRows';
+import { isLiveBill } from './billText';
 import { ChoiceChips } from './ChoiceChips';
-import { money } from './money';
-import { usePosNav } from './posNav';
 import { SectionTitle } from './PosBits';
 import { PosStates } from './PosStates';
 import { VsPosBillsDocument } from './queries';
+import { SearchBox } from './SearchBox';
 import { usePosLoad } from './usePosLoad';
 import { usePosRequest } from './usePosRequest';
 import { useReloadOnFocus } from './useReloadOnFocus';
 
-type Tab = VenuePosOrderStatus.Open | VenuePosOrderStatus.Held;
-type Bills = VsPosBillsQuery['venuePosOrders'];
+type Counts = VsPosBillsQuery['venuePosOrders']['counts'];
 
-function BillRows({ bills }: Readonly<{ bills: Bills }>) {
-  const { t } = useTranslation();
-  const navigation = usePosNav();
-  if (bills.items.length === 0) {
-    return (
-      <EmptyState
-        testID="pos-bills-empty"
-        icon="receipt-long"
-        title={t('venueSmartPos.home.noBills')}
-      />
-    );
-  }
-  return (
-    <YStack gap={10}>
-      {bills.items.map((bill) => {
-        const title = billTitle(t, bill);
-        const part = bill.due_paise < bill.total_paise;
-        return (
-          <SurfaceCard
-            key={bill.id}
-            testID={`pos-bill-${bill.id}`}
-            role="button"
-            aria-label={t('venueSmartPos.home.openBill', { vars: { bill: title } })}
-            tabIndex={0}
-            onPress={() => navigation.navigate('VenueSmartPosBill', { orderId: bill.id })}
-            minHeight={64}
-          >
-            <XStack alignItems="center" gap={12}>
-              <YStack flex={1} gap={2}>
-                <Text fontSize={16} fontWeight="700" color="$color">
-                  {title}
-                </Text>
-                <Text fontSize={13} color="$muted">
-                  {part
-                    ? t('venueSmartPos.home.stillDue', { vars: { amount: money(bill.due_paise) } })
-                    : typeLabel(t, bill.type)}
-                </Text>
-              </YStack>
-              <Text fontSize={17} fontWeight="800" color="$color">
-                {money(bill.total_paise)}
-              </Text>
-            </XStack>
-          </SurfaceCard>
-        );
-      })}
-    </YStack>
-  );
+/** The tabs, each with its words and which count it shows. */
+const TABS = [
+  { status: VenuePosOrderStatus.Open, key: 'venueSmartPos.home.openTab', count: 'open' },
+  { status: VenuePosOrderStatus.Held, key: 'venueSmartPos.home.heldTab', count: 'held' },
+  { status: VenuePosOrderStatus.Paid, key: 'venueSmartPos.home.paidTab', count: 'paid' },
+  { status: VenuePosOrderStatus.Void, key: 'venueSmartPos.home.voidTab', count: 'void' },
+] as const satisfies readonly { status: VenuePosOrderStatus; key: string; count: keyof Counts }[];
+
+interface BillsFilter {
+  status: VenuePosOrderStatus;
+  period: VenuePosBillPeriod;
+  search: string;
 }
 
-/** The bills still open or on hold; tap one to carry on with it. */
-export function BillsList({ venueId }: Readonly<{ venueId: string }>) {
-  const { t } = useTranslation();
+/** One tab's newest bills with every tab's count, read again when the filter changes or the screen comes back. */
+function useBills(venueId: string, { status, period, search }: BillsFilter) {
   const request = usePosRequest();
-  const [tab, setTab] = useState<Tab>(VenuePosOrderStatus.Open);
   const fetcher = useCallback(
     async () =>
-      (await request(VsPosBillsDocument, { venue_id: venueId, status: tab })).venuePosOrders,
-    [request, venueId, tab],
+      (
+        await request(VsPosBillsDocument, {
+          venue_id: venueId,
+          status,
+          search: search || null,
+          since: venuePosBillsSince(period, new Date()),
+          page_size: VENUE_POS_BILLS_PAGE,
+        })
+      ).venuePosOrders,
+    [request, venueId, status, period, search],
   );
   const bills = usePosLoad(fetcher, 'bills');
   useReloadOnFocus(bills.reload);
+  return bills;
+}
+
+/** The till's bills: open, on hold, paid and cancelled, with a search; a paid one opens to its receipt and refund. */
+export function BillsList({ venueId }: Readonly<{ venueId: string }>) {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState<VenuePosOrderStatus>(VenuePosOrderStatus.Open);
+  const [period, setPeriod] = useState<VenuePosBillPeriod>('TODAY');
+  const [typed, setTyped] = useState('');
+  const search = useDebouncedValue(typed.trim());
+  const bills = useBills(venueId, { status, period, search });
   const counts = bills.data?.counts;
   return (
     <YStack gap={12}>
@@ -88,21 +77,52 @@ export function BillsList({ venueId }: Readonly<{ venueId: string }>) {
       <ChoiceChips
         testID="pos-bills-tab"
         label={t('venueSmartPos.home.bills')}
-        choices={[
-          {
-            value: VenuePosOrderStatus.Open,
-            label: t('venueSmartPos.home.openTab', { vars: { count: counts?.open ?? 0 } }),
-          },
-          {
-            value: VenuePosOrderStatus.Held,
-            label: t('venueSmartPos.home.heldTab', { vars: { count: counts?.held ?? 0 } }),
-          },
-        ]}
-        picked={[tab]}
-        onPick={setTab}
+        choices={TABS.map((tab) => ({
+          value: tab.status,
+          label: t(tab.key, { vars: { count: counts?.[tab.count] ?? 0 } }),
+        }))}
+        picked={[status]}
+        onPick={setStatus}
+      />
+      {isLiveBill(status) ? null : (
+        <ChoiceChips
+          testID="pos-bills-period"
+          label={t('venueSmartPos.home.periodLabel')}
+          choices={VENUE_POS_BILL_PERIODS.map((value) => ({
+            value,
+            label: t(venuePosPeriodKey(value)),
+          }))}
+          picked={[period]}
+          onPick={setPeriod}
+        />
+      )}
+      <SearchBox
+        testID="pos-bills-search"
+        label={t('venueSmartPos.home.search')}
+        placeholder={t('venueSmartPos.home.searchHint')}
+        value={typed}
+        onChange={setTyped}
+        maxLength={VENUE_POS_SEARCH_MAX}
       />
       <PosStates load={bills} testID="pos-bills">
-        {(data) => <BillRows bills={data} />}
+        {({ items, total }) =>
+          items.length === 0 ? (
+            <EmptyState
+              testID="pos-bills-empty"
+              icon="receipt-long"
+              title={t(search ? 'venueSmartPos.home.noMatch' : 'venueSmartPos.home.noBills')}
+            />
+          ) : (
+            <YStack gap={10}>
+              <BillRows bills={items} />
+              {total > items.length ? (
+                <Text testID="pos-bills-latest" fontSize={13} color="$muted">
+                  {t('venueSmartPos.home.latest', { vars: { shown: items.length, total } })}
+                </Text>
+              ) : null}
+            </YStack>
+          )
+        }
       </PosStates>
     </YStack>
   );

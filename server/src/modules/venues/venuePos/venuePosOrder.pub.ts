@@ -11,6 +11,7 @@ const toPaymentPub = (payment: IPosPayment) => ({
   amount_paise: payment.amount_paise,
   status: payment.status,
   client_op_id: payment.client_op_id,
+  line_ids: payment.line_ids.map((id) => id.toHexString()),
   shift_id: payment.shift_id.toHexString(),
   // The QR is only worth showing while it can still be paid.
   qr_image_url: payment.status === 'PENDING' ? payment.razorpay_qr_image_url || null : null,

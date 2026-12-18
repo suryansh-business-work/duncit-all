@@ -2,9 +2,11 @@ import type { GraphQLContext } from '@context';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { signedInFirst } from '@modules/venues/venueDevice/venueSmart.gate';
+import { planResolvers } from '@modules/venues/venuePlan/venuePlan.gate';
 import { POS_POWER } from './venuePos.constants';
 import { posActor } from './venuePos.shared';
 import { venuePosBoardService } from './venuePos.board';
+import { venuePosEventsService } from './venuePos.events';
 import { venuePosReadService } from './venuePos.read';
 import { venuePosReportService } from './venuePos.report';
 import { toKotPub, venueKotService } from './venueKot.service';
@@ -57,6 +59,8 @@ const resolvers = {
     venueShifts: (_p: unknown, args: { venue_id: string; register_id?: string | null; limit?: number | null } & Session, ctx: GraphQLContext) =>
       venueShiftService.list(caller(ctx, args), { venue_id: args.venue_id, register_id: args.register_id, limit: args.limit }),
     venueShift: (_p: unknown, args: { id: string } & Session, ctx: GraphQLContext) => venueShiftService.summary(caller(ctx, args), args.id),
+    venuePosEvents: (_p: unknown, args: { venue_id: string; limit?: number | null } & Session, ctx: GraphQLContext) =>
+      venuePosEventsService.list(caller(ctx, args), { venue_id: args.venue_id, limit: args.limit }),
     // The list's own schema drops deviceSession with every other unknown key.
     venuePosOrders: (_p: unknown, args: Record<string, unknown> & Session, ctx: GraphQLContext) => venuePosReadService.orders(caller(ctx, args), args),
     venuePosOrder: (_p: unknown, args: { id: string } & Session, ctx: GraphQLContext) => venuePosReadService.order(caller(ctx, args), args.id),
@@ -111,6 +115,7 @@ export const VENUE_POS_FLAG_FIELDS = {
     'venueRegisters',
     'venueShifts',
     'venueShift',
+    'venuePosEvents',
     'venuePosOrders',
     'venuePosOrder',
     'saveVenueStaffMember',
@@ -146,9 +151,16 @@ export const VENUE_POS_FLAG_FIELDS = {
   [VENUE_SMART_FLAG.REPORTS]: ['venueSalesReport', 'venueTodaySummary'],
 } as const;
 
+/** What the venue's plan must have to start: people, tills, shifts and bills, the board and the figures. Money on a bill already open is never held back. */
+export const VENUE_POS_PLAN_FIELDS = {
+  [VENUE_SMART_FLAG.POS]: ['saveVenueStaffMember', 'setVenueStaffPin', 'saveVenueRegister', 'openVenueShift', 'createVenuePosOrder', 'updateVenuePosOrderLines'],
+  [VENUE_SMART_FLAG.KITCHEN_ORDERS]: ['venueOrdersBoard'],
+  [VENUE_SMART_FLAG.REPORTS]: ['venueSalesReport', 'venueTodaySummary'],
+} as const;
+
 const gated = Object.entries(VENUE_POS_FLAG_FIELDS).reduce(
   (map, [flag, fields]) => gateResolvers(map, flag, { fields }),
-  resolvers
+  planResolvers(resolvers, VENUE_POS_PLAN_FIELDS)
 );
 
 export const venuePosResolvers = signedInFirst(gated);

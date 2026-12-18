@@ -7,14 +7,16 @@ import type { PosRegister } from '../pos.types';
 import { useVenueSmartCopy } from '../shared/copy';
 import { paiseOf } from '../shared/moneyRules';
 import { usePosWrite } from '../shared/usePosWrite';
+import OpeningChecks from './OpeningChecks';
 
 interface Props {
+  venueId: string;
   register: PosRegister;
   onOpened: () => void;
 }
 
 /** A closed till: count the drawer, open the till, then bill. */
-export default function OpenShiftCard({ register, onOpened }: Readonly<Props>) {
+export default function OpenShiftCard({ venueId, register, onOpened }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   const write = usePosWrite();
   const [openShift] = useMutation(OPEN_SHIFT);
@@ -39,6 +41,7 @@ export default function OpenShiftCard({ register, onOpened }: Readonly<Props>) {
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {t('venueSmartWebPos.shift.openBody')}
           </Typography>
+          <OpeningChecks venueId={venueId} register={register} />
           <OpenShiftForm onSubmit={submit} />
         </Stack>
       </CardContent>

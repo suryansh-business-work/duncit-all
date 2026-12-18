@@ -139,6 +139,7 @@ const NO_E2E_SURFACE = new Map([
   ],
   ['@duncit/pod-details', 'library — the pod detail view is rendered end-to-end by admin + partners-app'],
   ['@duncit/pod-product-picker', 'library — the Add a Product dialog is rendered end-to-end by mWeb Create a Pod'],
+  ['@duncit/strategic-network', 'library — the Strategic Network map, table and drawers are rendered end-to-end by the onboarding, crm and admin portals'],
   ['@duncit/rich-text', 'library — the rich-text input is rendered end-to-end by the portal forms'],
   ['@duncit/tabs', 'library — DuncitTabs is rendered end-to-end by every portal + mWeb tab strip'],
   [

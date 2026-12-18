@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Input, Text, XStack, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { EmptyState } from '@/components/EmptyState';
@@ -7,7 +7,9 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 import { ChoiceChips } from './ChoiceChips';
 import type { MenuDish } from './dishForm';
+import { DishPhoto } from './DishPhoto';
 import { money } from './money';
+import { SearchBox } from './SearchBox';
 
 /** Every category: a choice of its own. */
 const ALL = '';
@@ -47,6 +49,9 @@ function DishTile({ dish, count, onPick }: Readonly<TileProps>) {
       backgroundColor="$surface"
       justifyContent="space-between"
     >
+      {dish.image_url ? (
+        <DishPhoto url={dish.image_url} testID={`pos-menu-${dish.id}-photo`} />
+      ) : null}
       <Text fontSize={15} fontWeight="700" color="$color" numberOfLines={2}>
         {dish.name}
       </Text>
@@ -101,19 +106,11 @@ export function MenuPicker({ dishes, counts, onPick }: Readonly<Props>) {
   }
   return (
     <YStack gap={12}>
-      <Input
+      <SearchBox
         testID="pos-menu-search"
-        aria-label={t('venueSmartPos.menu.search')}
-        placeholder={t('venueSmartPos.menu.search')}
-        placeholderTextColor="$muted"
+        label={t('venueSmartPos.menu.search')}
         value={search}
-        onChangeText={setSearch}
-        minHeight={48}
-        borderRadius={999}
-        paddingHorizontal={18}
-        backgroundColor="$surface"
-        borderColor="$cardBorder"
-        color="$color"
+        onChange={setSearch}
       />
       {categories.length > 1 ? (
         <ChoiceChips

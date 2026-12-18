@@ -30,3 +30,12 @@ export {
   type PosTax,
   type PosTaxMode,
 } from './generated/pos-math';
+export {
+  POS_SHARE_COUNTS,
+  posFirstShare,
+  posItemsShare,
+  posShareItems,
+  posSharesFor,
+  type PosShareBill,
+  type PosShareLine,
+} from './share';

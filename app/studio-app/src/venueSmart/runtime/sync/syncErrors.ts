@@ -1,4 +1,8 @@
-import { VENUE_DEVICE_FORBIDDEN, VENUE_DEVICE_SESSION_ENDED } from '@duncit/utils';
+import {
+  VENUE_DEVICE_FORBIDDEN,
+  VENUE_DEVICE_SESSION_ENDED,
+  VENUE_PLAN_REQUIRED,
+} from '@duncit/utils';
 
 import { ApiError, errorCode } from '@/utils/errors';
 
@@ -13,7 +17,7 @@ export const FEATURE_DISABLED = 'FEATURE_DISABLED';
  * - `leaseLost`: another phone counts this camera now;
  * - `paused`: the venue paused this camera;
  * - `signedOut`: this phone was removed or its session ended — pair again;
- * - `off`: the feature was switched off;
+ * - `off`: the feature was switched off, or the venue's plan does not have it;
  * - `refused`: the server checked this entry and will never take it — drop it;
  * - `failed`: anything else (a server hiccup) — keep the queue, try later.
  */
@@ -26,6 +30,7 @@ const BY_CODE: Readonly<Record<string, SyncProblem>> = {
   [VENUE_DEVICE_SESSION_ENDED]: 'signedOut',
   [VENUE_DEVICE_FORBIDDEN]: 'signedOut',
   [FEATURE_DISABLED]: 'off',
+  [VENUE_PLAN_REQUIRED]: 'off',
   BAD_USER_INPUT: 'refused',
   NOT_FOUND: 'refused',
 };

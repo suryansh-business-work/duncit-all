@@ -42,7 +42,7 @@ describe('buildNav — every studio is grouped the same way', () => {
   it('lists each Venue group’s options in the agreed order', () => {
     const nav = buildNav(['VENUE_OWNER'], { autoPods: true });
     expect(childRoutes(nav, 'studioMenu.group.venues')).toEqual([
-      '/register-venue', '/venues/type-capacity', '/venues/amenities', '/venues/leaves', '/venues/fees',
+      '/register-venue', '/venues/plans', '/venues/type-capacity', '/venues/amenities', '/venues/leaves', '/venues/fees',
       '/venues/price-rules', '/venues/settings', '/venues/publish', '/venues/banner-kit', '/verification',
     ]);
     expect(childRoutes(nav, 'studioMenu.group.pods')).toEqual([

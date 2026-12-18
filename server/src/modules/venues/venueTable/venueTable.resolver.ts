@@ -2,6 +2,7 @@ import type { GraphQLContext } from '@context';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { signedInFirst } from '@modules/venues/venueDevice/venueSmart.gate';
+import { planResolvers } from '@modules/venues/venuePlan/venuePlan.gate';
 import { venueStaffTaskService } from './venueStaffTask.service';
 import { venueTableGuestService } from './venueTable.guest';
 import { venueTableService, type SaveTableInput } from './venueTable.service';
@@ -47,9 +48,15 @@ export const VENUE_TABLE_FLAG_FIELDS = {
 /** The guest at the table: the QR token on it is their proof. */
 const OPEN_FIELDS = ['venueTableByQr', 'callVenueStaff'];
 
+/** What the venue's plan must have: adding and changing tables, and their QR cards. The guest's two calls check it in venueTable.guest. */
+export const VENUE_TABLE_PLAN_FIELDS = {
+  [VENUE_SMART_FLAG.TABLES]: ['saveVenueTable', 'setVenueTableStatus'],
+  [VENUE_SMART_FLAG.TABLE_QR]: ['venueTableQrCode', 'rotateVenueTableQr'],
+} as const;
+
 const gated = Object.entries(VENUE_TABLE_FLAG_FIELDS).reduce(
   (map, [flag, fields]) => gateResolvers(map, flag, { fields }),
-  resolvers
+  planResolvers(resolvers, VENUE_TABLE_PLAN_FIELDS)
 );
 
 export const venueTableResolvers = signedInFirst(gated, OPEN_FIELDS);

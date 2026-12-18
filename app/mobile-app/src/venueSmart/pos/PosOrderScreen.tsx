@@ -8,6 +8,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
 import { ApprovalDialog } from './ApprovalDialog';
+import { BarcodeAdd } from './BarcodeAdd';
 import { cartCount, cartFromBill, cartPreview, toLineInputs } from './cart';
 import { CartList } from './CartList';
 import { DishSheet } from './DishSheet';
@@ -16,9 +17,10 @@ import { money } from './money';
 import { VsPosCreateBillDocument, VsPosUpdateLinesDocument } from './mutations';
 import { ErrorLine } from './PosBits';
 import { usePosNav } from './posNav';
-import { PosFooter, PosPage, PosScroll } from './PosPage';
+import { PosPage } from './PosPage';
 import { PosStates } from './PosStates';
 import { VsPosBillDocument, VsPosMenuDocument } from './queries';
+import { RingUpLayout } from './RingUpLayout';
 import { usePosLoad } from './usePosLoad';
 import { usePosRequest } from './usePosRequest';
 import { usePosWrite } from './usePosWrite';
@@ -63,7 +65,7 @@ function Ringing({ venueId, params, menu, bill }: Readonly<RingProps>) {
     }
     const table = params.tableId ?? null;
     return write.run(
-      `create:${params.registerId}:${params.type}:${table}:${JSON.stringify(lines)}`,
+      `create:${params.registerId}:${params.type}:${table}:${params.guests}:${JSON.stringify(lines)}`,
       (opId) =>
         request(VsPosCreateBillDocument, {
           input: {
@@ -72,6 +74,7 @@ function Ringing({ venueId, params, menu, bill }: Readonly<RingProps>) {
             client_op_id: opId,
             type: params.type,
             table_id: table,
+            guests: params.guests,
             lines,
           },
         }),
@@ -84,22 +87,35 @@ function Ringing({ venueId, params, menu, bill }: Readonly<RingProps>) {
   const sentCount = bill ? bill.lines.filter((line) => line.sent && !line.voided).length : 0;
   return (
     <>
-      <PosScroll>
-        <MenuPicker dishes={menu.dishes} counts={counts} onPick={pick} />
-        <CartList lines={cart.lines} onQty={cart.setQty} sentCount={sentCount} />
-      </PosScroll>
-      <PosFooter>
-        <ErrorLine testID="pos-order-error" message={write.error} />
-        <DuncitButton
-          testID="pos-order-review"
-          label={t('venueSmartPos.order.review', { vars: { count, total } })}
-          size="lg"
-          fullWidth
-          disabled={!bill && count === 0}
-          loading={write.busy !== null}
-          onPress={() => fireAndForget(save())}
-        />
-      </PosFooter>
+      <RingUpLayout
+        menu={
+          <>
+            <BarcodeAdd
+              venueId={venueId}
+              registerId={params.registerId}
+              dishes={menu.dishes}
+              onPick={pick}
+            />
+            <MenuPicker dishes={menu.dishes} counts={counts} onPick={pick} />
+          </>
+        }
+        cart={<CartList lines={cart.lines} onQty={cart.setQty} sentCount={sentCount} />}
+        empty={count === 0 && sentCount === 0}
+        footer={
+          <>
+            <ErrorLine testID="pos-order-error" message={write.error} />
+            <DuncitButton
+              testID="pos-order-review"
+              label={t('venueSmartPos.order.review', { vars: { count, total } })}
+              size="lg"
+              fullWidth
+              disabled={!bill && count === 0}
+              loading={write.busy !== null}
+              onPress={() => fireAndForget(save())}
+            />
+          </>
+        }
+      />
       <DishSheet dish={dish} onClose={closeDish} onAdd={cart.add} />
       <ApprovalDialog venueId={venueId} write={write} />
     </>

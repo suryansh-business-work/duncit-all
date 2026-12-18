@@ -87,11 +87,13 @@ describe('catalogFor', () => {
 
   it('counts tools per category, largest first, with labels', () => {
     const { categories } = catalogFor(catalog, PODS_STAFF, settings(), {});
-    expect(categories.slice(0, 3)).toEqual([
+    expect(categories.slice(0, 4)).toEqual([
       // One tool per OpenWA capability (the gateway registry's), so its count moves with the registry.
       { category: 'openwa', label: 'OpenWA (WhatsApp gateway)', tools: catalog.tools.filter((tool) => tool.category === 'openwa').length },
       // The 24 AiSensy delivery tools (tools/aisensy).
       { category: 'communications', label: 'Communications', tools: 24 },
+      // The 18 Strategic Onboarding tools (tools/onboarding).
+      { category: 'onboarding', label: 'Onboarding', tools: 18 },
       // 13 lead research tools (PRD 31) + list_crm_leads_to_move and move_crm_leads + get_lead_verification_diagnostics and preview_lead_quality_recalculation.
       { category: 'crm', label: 'CRM', tools: 17 },
     ]);

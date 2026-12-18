@@ -26,6 +26,8 @@ export type PosStackParamList = {
     registerId: string;
     type: VenuePosOrderType;
     tableId?: string;
+    /** How many are dining in (a new bill only). */
+    guests?: number;
     orderId?: string;
   };
   VenueSmartPosBill: { orderId: string };

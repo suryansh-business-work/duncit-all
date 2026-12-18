@@ -905,11 +905,25 @@ exports:
   - 'ALL_VENUE_FLOORS'
   - 'inVenueSmartOrder'
   - 'newestVenueStaffTasksFirst'
+  - 'VENUE_COMPLETED_TASKS_SHOWN'
+  - 'VENUE_TABLE_AUTOMATIONS'
   - 'VENUE_TABLE_STATUS_ORDER'
   - 'venueTableCameraSaysOccupied'
   - 'venueTablesOnFloor'
+  - 'venueTableStatusCounts'
   - 'venueTableStatusKey'
+  - 'venueTableTimeInStatus'
   - 'VenueSmartTableStatus'
+  - 'VenueTableAutomationKey'
+  - 'CALL_VENUE_STAFF_MUTATION'
+  - 'FOOD_TABLE_QR_PARAM'
+  - 'VENUE_TABLE_BY_QR_QUERY'
+  - 'canCallVenueStaff'
+  - 'foodTableQrFromParam'
+  - 'staffCallErrorKey'
+  - 'staffCallResultKey'
+  - 'VenueStaffCallResult'
+  - 'VenueTableByQr'
   - 'spacedVenuePairingCode'
   - 'spokenVenuePairingCode'
   - 'VENUE_DEVICE_ROLE_COPY'
@@ -928,6 +942,7 @@ exports:
   - 'isUsableFrameZone'
   - 'isVenueNetworkCameraKind'
   - 'lineSideMarker'
+  - 'mainVenueCameraInput'
   - 'otherVenueLineSide'
   - 'renamedVenueCameraInput'
   - 'tidyFramePoint'
@@ -953,8 +968,36 @@ exports:
   - 'VenueSmartCameraStatus'
   - 'VenueSmartChoiceCopy'
   - 'VenueSmartLineSide'
+  - 'addVenueChannels'
+  - 'guessVenueStreamPath'
+  - 'readVenueStreamPath'
+  - 'takenVenueChannels'
+  - 'VENUE_CHANNEL_MAX'
+  - 'VENUE_CHANNEL_RESULT_KEY'
+  - 'VENUE_STREAM_PATHS'
+  - 'VENUE_STREAM_QUALITIES'
+  - 'venueStreamBrandOf'
+  - 'venueStreamBrands'
+  - 'venueStreamForm'
+  - 'venueStreamPath'
+  - 'venueStreamPathForChannel'
+  - 'VenueChannelCamera'
+  - 'VenueChannelResult'
+  - 'VenueStreamBrand'
+  - 'VenueStreamBrandPaths'
+  - 'VenueStreamChoice'
+  - 'VenueStreamForm'
+  - 'VenueStreamQuality'
   - 'isVenueInsightRangeTooLong'
   - 'VENUE_INSIGHT_RANGE_MAX_MS'
+  - 'venueAverageOrder'
+  - 'venueReportCsv'
+  - 'venueReportLines'
+  - 'venueReportText'
+  - 'venueSalesTrend'
+  - 'VenueReportLine'
+  - 'VenueReportParts'
+  - 'VenueSalesLike'
   - 'venueFootfallHourlyBars'
 ---
 
@@ -2606,6 +2649,7 @@ re-exports it under its old names.
 | `crm-quality-analytics` | `crmSumCounts`, `crmFormatScore`, `crmShareOf`, `crmRoundPercent`, `crmIsEmptyAnalytics`, `crmIsoWeekMonday`. |
 | `crm-quality-labels` | Copy keys and tones for qualification and Lead Research candidate statuses (`CrmTone`). |
 | `crm-lead-move` | Tools › Move leads: the lead type names (`CRM_MOVE_LEAD_TYPE_KEY`), the outcome keys and tones (`CRM_MOVE_OUTCOME_KEY`, `CRM_MOVE_OUTCOME_TONE`) and `crmMoveRowDetail` (why a lead did not move, or the fields kept in its notes). |
+| `strategic-network` | Strategic Onboarding and the lead / user Strategic Network tabs: the status, centre, source and step label keys and tones, `strategicDistanceText`, `strategicRouteText`, `strategicPriceLines` (only prices somebody stated), `strategicCapacityText`, `strategicScoreParts` (proven factors apart from unproven ones), `strategicWhatsappUrl`, `strategicWebUrl` (http/https only), and the map sums `clusterPins` and `strategicBounds`. |
 | `crm-service-targets` | Services Offered: `CRM_SERVICE_TARGETS` (the lead kinds a service applies to), `crmDefaultServiceTargets`, `crmPickServiceTargets`, `crmHasAnyServiceTarget` (at least one must be on), `crmAllServiceTargets` (All on/off), `crmServiceTargetLabelKeys` (the "Applies to" labels), `crmNormalizeServiceTitles` (trimmed, de-duplicated titles). |
 | `crm-lead-lists` | The per-kind lead pages and the reminders calendar: Fill with AI rows (`crmAiParseRecords`, `crmAiRecordToRow`, `crmAiRowError`, `crmAiRowToInput`), Excel import (`CRM_VENUE_IMPORT_FIELDS` / `CRM_HOST_IMPORT_FIELDS`, `crmImportFieldsFor`, `crmImportAutoMatch`, `crmImportReady`, `crmImportMappingInput`), Nearby leads (`crmFormatKm`, `CRM_GEO_PRECISION_KEY`), `crmDueUrgency` (overdue / due soon / later) and `crmCalendarEvents` (reminders and lead follow-ups as one filtered, sorted list). |
 | `crm-lead-form` | The lead forms (portal) and the lead editor (app): what is stored (`crmCleanContacts`, `crmCleanServices`, `crmCleanSocialLinks`, `crmCleanList`, `crmCleanTags`, `crmNumberOrNull`) and read back (`crmServicesToForm`, `crmSocialLinksToForm`, `crmNumberText`), the Services Offered picker (`crmServiceTitles`, `crmPickServices`), and what is wrong in a form (`crmFieldIssues`, `crmSectionErrorCount`, `crmNestedValue`). |
@@ -5259,6 +5303,12 @@ saved table's QR sticker in one PDF (`publicPageTableStickersFileName`); each QR
 `?table=<label>` (`FOOD_TABLE_PARAM`), and `foodTableFromParam` turns it into the checkout's table
 field (first value, trimmed, cut to `FOOD_ORDER_LIMITS.tableMax`).
 
+**Call a staff member.** A Venue Smart table's own sticker also carries `&qr=<token>`
+(`FOOD_TABLE_QR_PARAM`, read with `foodTableQrFromParam`). The menu page asks `VENUE_TABLE_BY_QR_QUERY`
+what it names and offers the call only while `canCallVenueStaff(table, venueId)`: the sticker works, it is
+this venue's and the table takes calls. `CALL_VENUE_STAFF_MUTATION` makes the call;
+`staffCallResultKey(result)` and `staffCallErrorKey(code)` word what happened (`mweb.venueFood.callStaff.*`).
+
 **Struck-through MRP — `food-price-display`.** `foodPriceDisplay(dish)` answers `{ price,
 originalPrice, saving }`: struck through only when `original_price` is a number above `price`; a
 percent is rounded DOWN (never promises more than is saved) and one that rounds to 0% reads as the
@@ -5440,7 +5490,7 @@ venuePairingCodeFromQr('duncitvenue://pair?code=004213'); // '004213'
 venueDeviceCan('CAMERA', 'TAKE_PAYMENTS'); // false
 ```
 
-## Venue Smart floor, devices, cameras and reports — `venue-smart-floor`, `venue-smart-devices`, `venue-smart-cameras`, `venue-smart-insights`
+## Venue Smart floor, counter, devices, cameras and reports — `venue-smart-floor`, `venue-smart-pos`, `venue-smart-devices`, `venue-smart-cameras`, `venue-smart-insights`
 
 What the Venue Studio app and the Partners portal both decide about Venue Smart, so the two read
 the same: no React, no zod, no GraphQL client. Values are plain string unions; the app passes its
@@ -5450,7 +5500,23 @@ gets its own enum type back.
 - **Floor** — `VENUE_TABLE_STATUS_ORDER` + `venueTableStatusKey(status)` (`venueSmartFloor.status.*`),
   `venueTablesOnFloor(tables, floor)` (`ALL_VENUE_FLOORS` = every floor),
   `venueTableCameraSaysOccupied(table, monitoringOn)` (only a camera-set "in use" while Table
-  monitoring is on), `newestVenueStaffTasksFirst(tasks)`.
+  monitoring is on), `newestVenueStaffTasksFirst(tasks)` (a Completed list shows
+  `VENUE_COMPLETED_TASKS_SHOWN` of them), `venueTableStatusCounts(tables)` (how many in
+  each status, in the same order), `venueTableTimeInStatus(changedAt, now)` (the copy key and numbers for
+  "12 min", "1 h 5 min", "2 days") and `VENUE_TABLE_AUTOMATIONS` (each switch with its label and hint keys).
+- **Counter** (`venue-smart-pos`) — how far back the closed bills go: `VENUE_POS_BILL_PERIODS`,
+  `venuePosPeriodKey(period)` and `venuePosBillsSince(period, now)` (null for today: the server works the
+  day out in the app's time zone); `venuePosTableLabel(t, table)` is a table in the picker with its floor,
+  seats and status; and the server's bounds `VENUE_POS_GUESTS_MAX`, `VENUE_POS_NOTE_MAX`,
+  `VENUE_POS_SEARCH_MAX` and `VENUE_POS_BILLS_PAGE`. The money side (split shares) is `@duncit/venue-food/pos`.
+- **Till** (`venue-smart-till`) — `venuePosDishByBarcode(dishes, code)` finds the dish a scan belongs to (an
+  iPhone's UPC-A with its extra leading 0 matches too), and `venuePosScan(t, dishes, code)` answers that dish or the
+  `refusal` to show (not on the menu, or sold out); `venuePosOpeningChecks(t, devices, settings)` is the
+  "Before you open" list (only what the venue uses, never a reason not to open);
+  `venuePosShiftRows(t, shift, { money, when })` is a shift's summary to show, print or share
+  (`venuePosRowsText(title, rows)` as plain lines) with `venuePosDifferenceText` for the drawer's result;
+  `venuePosEventTitle` / `venuePosEventActor` read one activity-log row; `venuePosTaxText(t, mode, pct)` is the
+  venue's GST in words. Every key is `venueSmartPos.*`.
 - **Devices** — `VENUE_DEVICE_ROLE_ORDER` and `VENUE_DEVICE_ROLE_COPY[role]` (label + hint keys in
   `venueSmartCameras.devices.roles.*`); the pairing code's countdown `venuePairingSecondsLeft(until, now)`,
   `venuePairingClock(seconds)` (`m:ss`), `spacedVenuePairingCode` (`123 456`) and
@@ -5460,7 +5526,17 @@ gets its own enum type back.
   `VENUE_CAMERA_STATUS_COPY` / `VENUE_CAMERA_KIND_COPY` / `VENUE_CAMERA_PURPOSE_COPY`, the settings
   card's `VENUE_CAMERA_SPEEDS` and `VENUE_CAMERA_SWITCHES`, and `renamedVenueCameraInput(camera, name)`
   (sends the saved camera back untouched but for its name; `venueCameraNetworkInput` drops a client's
-  `__typename`). No credential field exists here: camera passwords stay on the phone.
+  `__typename`). `mainVenueCameraInput(camera)` is the same camera made the main one of its door (the
+  server takes that from the door's other camera). No credential field exists here: camera passwords
+  stay on the phone.
+- **Stream paths and recorder channels** (`venue-smart-streams`) — `VENUE_STREAM_PATHS` lists the usual
+  RTSP paths of five makers (Hikvision, Dahua / CP Plus, Uniview, Reolink, TP-Link), each `MAIN` and
+  `SUB` with `{ch}` where the channel goes; add a maker there, never in a screen. `venueStreamPath(brand,
+  quality, channel)` fills one, `readVenueStreamPath(path)` reads brand, quality and channel back (so
+  neither is stored anywhere), `venueStreamPathForChannel(path, channel)` moves a known path to another
+  channel, `venueStreamBrands(recorder)` is what to offer and `venueStreamBrandOf(name)` guesses the maker
+  from an ONVIF name; `venueStreamForm(path, recorder, channels)` is all a form needs to show a path (`guessVenueStreamPath(name, recorder, channel)` is its light stream). `addVenueChannels(plans, taken, save, explain)` adds channels one by one, leaving
+  out the ones `takenVenueChannels(cameras, host)` found, so trying again never adds a channel twice.
 - **Drawing on the picture** — points are fractions of the frame (`VenueFramePoint`, 0..1):
   `clampToFrame`, `tidyFramePoint` (4 decimals), `frameLineLength` against `VENUE_LINE_MIN_LENGTH`
   (0.05, the server's limit), `lineSideMarker` + `otherVenueLineSide` for the counting line's inside,
@@ -5469,12 +5545,24 @@ gets its own enum type back.
   (a redrawn table keeps its waiting times; `VenueZoneTable` is a table a box is drawn for).
 - **Reports** — `isVenueInsightRangeTooLong(range)` (over `VENUE_INSIGHT_RANGE_MAX_MS`, 92 days, the
   server refuses) and `venueFootfallHourlyBars(hourly)` (adds the same hour across days, fills quiet
-  hours between the first and last busy one).
+  hours between the first and last busy one). Sales: `venueSalesTrend(t, pct, 'yesterday' | 'before')` and
+  `venueAverageOrder(t, sales, money)`. Sharing: `venueReportLines(t, { sales, footfall, floor }, money)` is
+  the report as name/value lines (a part that is off is left out); `venueReportText(title, lines)` makes the
+  message a phone shares and `venueReportCsv(t, title, lines)` the file the web downloads.
 
 ```ts
-import { frameLineLength, VENUE_LINE_MIN_LENGTH, venueFootfallHourlyBars, venuePairingClock } from '@duncit/utils';
+import {
+  frameLineLength,
+  readVenueStreamPath,
+  VENUE_LINE_MIN_LENGTH,
+  venueFootfallHourlyBars,
+  venuePairingClock,
+  venueStreamPath,
+} from '@duncit/utils';
 
 venuePairingClock(75); // '1:15'
+venueStreamPath('HIKVISION', 'SUB', 3); // '/Streaming/Channels/302'
+readVenueStreamPath('/cam/realmonitor?channel=2&subtype=0'); // { brand: 'DAHUA', quality: 'MAIN', channel: 2 }
 frameLineLength({ x: 0, y: 0 }, { x: 0.01, y: 0.02 }) < VENUE_LINE_MIN_LENGTH; // true — too short to tell in from out
 venueFootfallHourlyBars([{ local_hour: 9, in: 2 }, { local_hour: 11, in: 1 }]);
 // [{ hour: 9, value: 2 }, { hour: 10, value: 0 }, { hour: 11, value: 1 }]
@@ -5917,9 +6005,10 @@ Renderers: `AiLimitHost` and `AiUsageSection` of `@duncit/forms` (mWeb, every po
 
 ## The Venue Kit plan
 
-`venue-kit.ts` words the Duncit Venue Kit (coming soon, annual plan only) the same way on
-duncit.com/venue-kit and in the Venues console's Venue Kit section. The plan itself is data —
-`venueKitOffer` on the server, editable by a Super Admin — so nothing here is a price.
+The Venue Kit is no longer sold by itself: its table labels, counter standee and gift cards come
+with the Smart plan (see "The yearly venue plans" below), and its old page addresses lead to
+`VENUE_PLANS_PATH`. `venue-kit.ts` stays for the interest requests that were sent before the
+change and for what the server still returns from `venueKitOffer`.
 
 ```ts
 import { resolveVenueKitOffer, venueKitCopyVars, VENUE_KIT_FEATURES } from '@duncit/utils';
@@ -5940,8 +6029,45 @@ t('venueKit.features.tableLabels.text', { vars: venueKitCopyVars(offer) });
 | `VENUE_KIT_FEATURES` | The seven feature keys in display order; each names `venueKit.features.<key>.*`. |
 | `venueKitRupees` / `venueKitPercent` | `999900 → '₹9,999'`, `1.5 → '1.5%'`. |
 
-Renderers: website `components/venue-kit/VenueKitPage.astro` (at /solutions/cafe-restaurant-automation/venue-kit; /venue-kit redirects), Venues console `pages/venue-kit/*`.
+Renderers: Venues console `pages/venue-plans/VenueKitInterestsTable.tsx` (the old requests).
 Server: `server/src/modules/venues/venueKit` (offer, interest records, email + optional SMS codes).
+
+## The yearly venue plans
+
+`venue-plans.ts` is the one list of what each plan gives, in the order every page shows it: Free,
+Basic, Smart and AI Smart Plus. Prices, GST and what is live come from the server's `venuePlans`;
+each row's words are `venuePlans.features.<key>.title` and `.text` in `@duncit/i18n`.
+
+```ts
+import { planForFlag, resolveVenuePlans, venuePlanChoice, venuePlanRupees, VENUE_SMART_FLAGS } from '@duncit/utils';
+
+const plans = resolveVenuePlans(data?.venuePlans); // a plan missing from the answer → its launch row
+venuePlanRupees(plans[2].annual_price_paise); // '₹9,999'
+planForFlag(VENUE_SMART_FLAGS.TABLE_QR); // 'BASIC'
+venuePlanChoice(plans[2], { plan: 'BASIC', days_left: 200 }); // 'UPGRADE', or 'COMING_SOON' while it is not on sale
+```
+
+A feature works when its Tech portal flag is on and the venue's plan includes it. The server decides
+both; these helpers only choose what a screen shows.
+
+| Export | What it is |
+| --- | --- |
+| `VENUE_PLAN_KEYS` / `venuePlanRank(plan)` | The four plans, cheapest first. Each one holds everything the one before it holds. |
+| `VENUE_PLAN_GROUPS` | Every row of the pricing table, grouped: its copy key, the cheapest plan that has it (`from`) and the flag it waits for, if any. |
+| `planHasFeature(plan, row)` / `planOwnFeatures(plan)` | Whether a plan has a row; the rows a plan adds to the one below it. |
+| `planForFlag(flag)` | The cheapest plan with a switched feature, or `null` when no plan sells it. |
+| `resolveVenuePlans(raw)` / `VENUE_PLAN_FALLBACK` | The price list in plan order; a plan the answer left out or sent broken keeps its launch row, with nothing claimed live or on sale. |
+| `isFeatureComingSoon(row, live)` | Whether a row still waits for its flag. |
+| `venuePlanChoice(offer, held)` | The button on a plan's card: `CURRENT`, `RENEW` (the last `VENUE_PLAN_RENEW_DAYS` days), `UPGRADE`, `BUY`, `INCLUDED` or `COMING_SOON`. |
+| `VENUE_PLAN_REQUIRED` | The code of the server's refusal when the plan does not have the feature. |
+| `canFinishCounter(held, flags)` | Whether a counter whose plan has ended still opens, to settle its open bills and close its drawer. The server takes no new bill. |
+| `canRecordVenuePlanPayment(roles)` | Who sees the form that records a payment made outside Razorpay. The server checks it again. |
+| `venuePosLink(origin, venueId)` | The counter POS on the web, opened on one venue. |
+| `VENUE_PLANS_PATH` | The pricing page on duncit.com, `/solutions/plans`. |
+
+Renderers: website `/solutions/plans`, `@duncit/venue-smart/plans` (Partners portal, mWeb, the Venues
+and Onboarding consoles), native `venueSmart/plans` (no prices and no buy button there).
+Server: `server/src/modules/venues/venuePlan`.
 
 ## duncit.com/solutions
 
@@ -5965,7 +6091,7 @@ groupSolutions(items); // every audience in order: VENUE, HOST, CLUB_ADMIN, CREA
 | `isListableSolution(item)` | A known audience and both URL segments present. |
 | `groupSolutions(items)` | Audiences in order, offerings grouped by category (first-seen order); an audience with none has no categories. |
 | `venueKitFallbackSolution(copy)` / `VENUE_KIT_FALLBACK_PATH` | What a static build lists when the API is down: the Venue Kit as the server seeds it, worded by the caller's translator (no copy lives here); its seeded address. |
-| `VENUE_KIT_SOLUTION_SLUG` / `VENUE_KIT_CATEGORY_SLUG` | The slug that renders the Venue Kit's own page, and the category it is seeded under. |
+| `VENUE_KIT_SOLUTION_SLUG` / `VENUE_KIT_CATEGORY_SLUG` | The slug of the old Venue Kit page, which now leads to `VENUE_PLANS_PATH`, and the category it is seeded under. |
 
 Renderers: website `pages/solutions/*`; Website portal → Solutions (content manager).
 

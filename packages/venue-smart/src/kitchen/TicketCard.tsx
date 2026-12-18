@@ -1,4 +1,4 @@
-import { Card, CardContent, Chip, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
+import { Alert, Card, CardContent, Chip, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { DuncitButton } from '@duncit/buttons';
 import { useVenueSmartCopy } from '../pos/shared/copy';
@@ -42,6 +42,7 @@ export default function TicketCard({ card, busy, onMove }: Readonly<Props>) {
           <Typography variant="body2" color="text.secondary">
             {[where, t(card.source === 'QR' ? 'venueSmartWebPos.kitchen.qr' : 'venueSmartWebPos.kitchen.counter'), t(`venueSmartWebPos.kitchen.${card.status}`)].join(' · ')}
           </Typography>
+          {card.note ? <Alert severity="info">{t('venueSmartOrders.card.note', { vars: { note: card.note } })}</Alert> : null}
           <List dense disablePadding>
             {card.lines.map((line, index) => (
               <ListItem key={`${card.id}-${index}`} disableGutters>

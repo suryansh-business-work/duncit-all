@@ -10,6 +10,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { ApprovalDialog } from './ApprovalDialog';
 import { BillActions, type BillDialog } from './BillActions';
 import { BillFooter } from './BillFooter';
+import { BillNote } from './BillNote';
 import { BillLines, BillTotals } from './BillSummary';
 import { billTitle, statusLabel, typeLabel } from './billText';
 import { money } from './money';
@@ -41,12 +42,17 @@ function BillView({ venueId, bill, setBill }: Readonly<ViewProps>) {
               {billTitle(t, bill)}
             </Text>
             <Text fontSize={14} color="$muted">
-              {t('venueSmartPos.bill.kind', {
-                vars: { type: typeLabel(t, bill.type), status: statusLabel(t, bill.status) },
+              {t(bill.guests > 1 ? 'venueSmartPos.bill.kindGuests' : 'venueSmartPos.bill.kind', {
+                vars: {
+                  type: typeLabel(t, bill.type),
+                  status: statusLabel(t, bill.status),
+                  count: bill.guests,
+                },
               })}
             </Text>
           </YStack>
           <BillLines bill={bill} symbol={symbol} />
+          <BillNote bill={bill} write={write} onBill={apply} />
           <BillTotals bill={bill} symbol={symbol} />
         </SurfaceCard>
         {bill.status === VenuePosOrderStatus.Void ? (

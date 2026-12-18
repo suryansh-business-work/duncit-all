@@ -1,8 +1,12 @@
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
-import { VenuePosOrderStatus, VenuePosOrderType } from '@/generated/graphql/graphql';
+import {
+  VenuePosOrderStatus,
+  VenuePosOrderType,
+  VenueTableStatus,
+} from '@/generated/graphql/graphql';
 import { renderWithProviders } from '@/utils/test-utils';
 
 import { VsPosOpenShiftDocument } from '../mutations';
@@ -13,7 +17,7 @@ import {
   VsPosStaffDocument,
   VsPosTablesDocument,
 } from '../queries';
-import { CHEF, opIdsOf, REGISTER, refusal, serveFrom, STAFF } from '../__fixtures__/pos';
+import { CHEF, opIdsOf, REGISTER, refusal, serveFrom, STAFF, TABLE } from '../__fixtures__/pos';
 
 const mockRequest = jest.fn();
 jest.mock('@/services/graphql.client', () => ({
@@ -51,6 +55,7 @@ const OPEN_BILL = {
   status: VenuePosOrderStatus.Open,
   total_paise: 35_700,
   due_paise: 35_700,
+  created_at: '2026-12-17T09:30:00Z',
 };
 const PART_PAID = {
   ...OPEN_BILL,
@@ -59,8 +64,12 @@ const PART_PAID = {
   table_label: null,
   due_paise: 15_700,
 };
-const bills = (items: object[], counts = { open: 2, held: 1 }) => ({
-  venuePosOrders: { items, counts },
+const bills = (
+  items: object[],
+  counts = { open: 2, held: 1, paid: 7, void: 3 },
+  total = items.length,
+) => ({
+  venuePosOrders: { items, counts, total },
 });
 
 let answers: Map<unknown, unknown>;
@@ -270,7 +279,7 @@ describe('POS tab: an open till', () => {
     answers.set(VsPosBillsDocument, (vars: { status: string }) =>
       vars.status === VenuePosOrderStatus.Open
         ? bills([OPEN_BILL, PART_PAID])
-        : bills([], { open: 2, held: 0 }),
+        : bills([], { open: 2, held: 0, paid: 7, void: 3 }),
     );
   });
 
@@ -296,9 +305,53 @@ describe('POS tab: an open till', () => {
     expect(await screen.findByTestId('pos-bills-empty')).toBeTruthy();
     expect(mockRequest).toHaveBeenCalledWith(
       VsPosBillsDocument,
-      { venue_id: 'v1', status: 'HELD' },
+      { venue_id: 'v1', status: 'HELD', search: null, since: null, page_size: 100 },
       { auth: true },
     );
+    expect(screen.queryByTestId('pos-bills-period')).toBeNull();
+  });
+
+  it('reaches an older paid bill by its period, with when it was rung up and nothing "still to pay"', async () => {
+    const paid = { ...OPEN_BILL, id: 'o7', status: VenuePosOrderStatus.Paid, due_paise: 0 };
+    answers.set(VsPosBillsDocument, (vars: { status: string; since: string | null }) =>
+      vars.since ? bills([paid], undefined, 230) : bills([]),
+    );
+    renderWithProviders(<VenueSmartPosScreen />);
+    expect(await screen.findByText('Paid (7)')).toBeTruthy();
+    expect(screen.getByText('Cancelled (3)')).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByTestId('pos-bills-tab-PAID')));
+    expect(within(screen.getByTestId('pos-bills-empty')).getByText('No bills here')).toBeTruthy();
+    expect(screen.getByTestId('pos-bills-period-TODAY').props['aria-checked']).toBe(true);
+
+    await act(async () => fireEvent.press(screen.getByText('Last 7 days')));
+    const asked = callsTo(VsPosBillsDocument).at(-1)?.[1] as { status: string; since: string };
+    expect(asked.status).toBe('PAID');
+    expect(Math.round((Date.now() - Date.parse(asked.since)) / 3_600_000)).toBe(7 * 24);
+    const row = screen.getByTestId('pos-bill-o7');
+    expect(row).toHaveTextContent(/Dine in · .*2026/);
+    expect(screen.queryByText(/still to pay/)).toBeNull();
+    expect(screen.getByTestId('pos-bills-latest')).toHaveTextContent(
+      'Showing the latest 1 of 230. Search to find an older one.',
+    );
+    fireEvent.press(row);
+    expect(mockNav.navigate).toHaveBeenCalledWith('VenueSmartPosBill', { orderId: 'o7' });
+  });
+
+  it('finds a bill by its number or table, and says when nothing matches', async () => {
+    answers.set(VsPosBillsDocument, (vars: { search: string | null }) =>
+      bills(vars.search === '034' || !vars.search ? [PART_PAID] : []),
+    );
+    renderWithProviders(<VenueSmartPosScreen />);
+    const box = await screen.findByTestId('pos-bills-search');
+    expect(box.props.maxLength).toBe(40);
+    expect(screen.getByLabelText('Find a bill')).toBeTruthy();
+    fireEvent.changeText(box, ' 034 ');
+    await waitFor(() =>
+      expect(callsTo(VsPosBillsDocument).at(-1)?.[1]).toMatchObject({ search: '034' }),
+    );
+    expect(await screen.findByTestId('pos-bill-o2')).toBeTruthy();
+    fireEvent.changeText(box, 'zzz');
+    expect(await screen.findByText('No bill matches that search.')).toBeTruthy();
   });
 
   it('opens Close shift for this shift', async () => {
@@ -316,20 +369,45 @@ describe('POS tab: an open till', () => {
     expect(mockNav.navigate).toHaveBeenCalledWith('VenueSmartPosOrder', {
       registerId: 'reg1',
       type: 'DINE_IN',
+      guests: 1,
     });
     expect(callsTo(VsPosTablesDocument)).toHaveLength(0);
   });
 
-  it('puts a dine-in bill on the picked table, and a takeaway on none', async () => {
-    mockFlags = on(VENUE_SMART_FLAGS.POS, VENUE_SMART_FLAGS.TABLES);
-    answers.set(VsPosTablesDocument, { venueTables: { tables: [{ id: 't1', label: 'Table 1' }] } });
+  it('counts the guests dining in, from one, and starts again at one for the next bill', async () => {
     renderWithProviders(<VenueSmartPosScreen />);
     fireEvent.press(await screen.findByTestId('pos-new-bill'));
-    fireEvent.press(await screen.findByTestId('pos-table-t1'));
+    expect(screen.getByLabelText('One less guest').props['aria-disabled']).toBe(true);
+    fireEvent.press(screen.getByLabelText('One more guest'));
+    fireEvent.press(screen.getByLabelText('One more guest'));
+    expect(within(screen.getByTestId('pos-new-bill-guests')).getByText('3')).toBeTruthy();
     fireEvent.press(screen.getByTestId('pos-new-bill-start'));
     expect(mockNav.navigate).toHaveBeenLastCalledWith('VenueSmartPosOrder', {
       registerId: 'reg1',
       type: 'DINE_IN',
+      guests: 3,
+    });
+    fireEvent.press(screen.getByTestId('pos-new-bill'));
+    expect(within(screen.getByTestId('pos-new-bill-guests')).getByText('1')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('pos-new-bill-type-TAKEAWAY'));
+    expect(screen.queryByTestId('pos-new-bill-guests')).toBeNull();
+  });
+
+  it('puts a dine-in bill on the picked table, and a takeaway on none', async () => {
+    mockFlags = on(VENUE_SMART_FLAGS.POS, VENUE_SMART_FLAGS.TABLES);
+    const busy = { ...TABLE, id: 't2', floor: '', seats: 2, status: VenueTableStatus.InUse };
+    const gone = { ...TABLE, id: 't3', active: false };
+    answers.set(VsPosTablesDocument, { venueTables: { tables: [TABLE, busy, gone] } });
+    renderWithProviders(<VenueSmartPosScreen />);
+    fireEvent.press(await screen.findByTestId('pos-new-bill'));
+    fireEvent.press(await screen.findByText('T2 · Ground · 4 seats · Free'));
+    expect(screen.getByText('T2 · 2 seats · Occupied')).toBeTruthy();
+    expect(screen.queryByTestId('pos-table-t3')).toBeNull();
+    fireEvent.press(screen.getByTestId('pos-new-bill-start'));
+    expect(mockNav.navigate).toHaveBeenLastCalledWith('VenueSmartPosOrder', {
+      registerId: 'reg1',
+      type: 'DINE_IN',
+      guests: 1,
       tableId: 't1',
     });
 

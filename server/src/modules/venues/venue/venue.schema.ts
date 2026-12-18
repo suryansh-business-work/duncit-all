@@ -93,6 +93,8 @@ export const venueTypeDefs = /* GraphQL */ `
     modifier_groups: [VenueFoodModifierGroup!]!
     "Venue Smart POS: sold out for now. The register refuses it; is_available is still what QR ordering reads."
     sold_out: Boolean!
+    "Venue Smart POS: the barcode a register scans to add this dish. Null when it has none."
+    barcode: String
   }
 
   "Venue Smart POS: the counter a dish's kitchen ticket (KOT) goes to."
@@ -180,13 +182,15 @@ export const venueTypeDefs = /* GraphQL */ `
     "Display only, never charged. Must be above price; null or 0 = no strikethrough."
     original_price: Float
     saving_display: VenueFoodSavingDisplay
-    "Venue Smart POS. Each of these four left out (or null) keeps what the dish has."
+    "Venue Smart POS. Each of these five left out (or null) keeps what the dish has."
     station: VenueFoodStation
     "At most 6, names unique."
     sizes: [VenueFoodSizeInput!]
     "At most 6 groups of up to 12 options."
     modifier_groups: [VenueFoodModifierGroupInput!]
     sold_out: Boolean
+    "Up to 64 characters with no spaces, unique on the menu. An empty string clears it."
+    barcode: String
   }
 
   "Scan-and-order. Guests pay the venue's OWN Razorpay account."

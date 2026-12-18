@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Card, CardContent, Chip, Divider, Stack, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import ReceiptIcon from '@mui/icons-material/ReceiptLong';
-import type { VenuePosOrderType } from '@duncit/gql-types';
 import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
 import { VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
@@ -14,10 +13,11 @@ import { useVenueSmartCopy } from '../shared/copy';
 import RefundSection from '../refund/RefundSection';
 import BillActionsBar from './BillActionsBar';
 import BillLines from './BillLines';
+import BillNote from './BillNote';
 import BillTotals from './BillTotals';
 import NewBillCard from './NewBillCard';
 import ReceiptDialog from './ReceiptDialog';
-import { ORDER_TYPE_KEY } from './orderType';
+import { ORDER_TYPE_KEY, type NewBill } from './orderType';
 
 interface Props {
   venueId: string;
@@ -25,8 +25,8 @@ interface Props {
   symbol: string;
   actions: BillActions;
   isOn: (flag: VenueSmartFlagKey) => boolean;
-  newType: VenuePosOrderType;
-  onNewType: (type: VenuePosOrderType) => void;
+  newBill: NewBill;
+  onNewBill: (bill: NewBill) => void;
   /** Clear the desk for the next bill (this one stays in the list). */
   onClear: () => void;
   onStale: () => void;
@@ -37,7 +37,7 @@ interface Props {
 const STATUS_COLOR = { OPEN: 'info', HELD: 'warning', PAID: 'success', VOID: 'default' } as const;
 
 /** The bill on the desk: its items, the server's totals and what can be done with it now. */
-export default function BillPanel({ venueId, order, symbol, actions, isOn, newType, onNewType, onClear, onStale, receiptAfterPay }: Readonly<Props>) {
+export default function BillPanel({ venueId, order, symbol, actions, isOn, newBill, onNewBill, onClear, onStale, receiptAfterPay }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   const confirm = useConfirm();
   const [paying, setPaying] = useState(false);
@@ -46,7 +46,7 @@ export default function BillPanel({ venueId, order, symbol, actions, isOn, newTy
     return (
       <Card variant="outlined">
         <CardContent>
-          <NewBillCard type={newType} onType={onNewType} />
+          <NewBillCard venueId={venueId} bill={newBill} onBill={onNewBill} withTables={isOn(VENUE_SMART_FLAGS.TABLES)} />
         </CardContent>
       </Card>
     );
@@ -80,6 +80,11 @@ export default function BillPanel({ venueId, order, symbol, actions, isOn, newTy
               <Typography variant="body2" color="text.secondary">
                 {where}
               </Typography>
+              {order.guests > 1 ? (
+                <Typography variant="body2" color="text.secondary">
+                  {t('venueSmartWebPos.bill.guestCount', { vars: { count: order.guests } })}
+                </Typography>
+              ) : null}
             </Stack>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
               <Chip size="small" color={STATUS_COLOR[order.status]} label={t(`venueSmartWebPos.bill.status.${order.status}`)} data-testid="pos-bill-status" />
@@ -89,6 +94,7 @@ export default function BillPanel({ venueId, order, symbol, actions, isOn, newTy
             </Stack>
           </Stack>
           <BillLines lines={order.lines} symbol={symbol} editable={live} busy={actions.busy} onQty={(line, qty) => actions.setQty(order, line, qty)} onVoid={voidLine} />
+          <BillNote order={order} live={live} actions={actions} />
           <Divider />
           <BillTotals order={order} symbol={symbol} />
           {order.status === 'VOID' ? null : (

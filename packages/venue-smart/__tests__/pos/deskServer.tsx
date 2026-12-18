@@ -40,9 +40,10 @@ interface DeskOptions {
   extra?: Record<string, ScriptedAnswer>;
   dishes?: unknown[];
   billsTab?: ToolTabControl;
+  openBillId?: string | null;
 }
 
-export function mountDesk(server: DeskServer, { flags, extra = {}, dishes, billsTab }: DeskOptions = {}) {
+export function mountDesk(server: DeskServer, { flags, extra = {}, dishes, billsTab, openBillId }: DeskOptions = {}) {
   const queued = (name: string, field: string) => (variables: Record<string, unknown>) => {
     const answer = server.next[name]?.shift();
     if (answer !== undefined) {
@@ -54,7 +55,7 @@ export function mountDesk(server: DeskServer, { flags, extra = {}, dishes, bills
     return m({ [field]: server.bill });
   };
   const writes = Object.fromEntries(Object.entries(ORDER_WRITES).map(([name, field]) => [name, queued(name, field)]));
-  return mountSmart(posTool({ billsTab }), {
+  return mountSmart(posTool({ billsTab, openBillId }), {
     flags,
     sent: server.sent,
     answers: {
@@ -66,6 +67,7 @@ export function mountDesk(server: DeskServer, { flags, extra = {}, dishes, bills
         return q({ venuePosOrders: orderList([row({ id, order_no, type, table_label, status, total_paise, due_paise, created_at })]) });
       },
       WebPosOrder: () => q({ venuePosOrder: server.bill }),
+      WebPosTables: q({ venueTables: { tables: [] } }),
       ...writes,
       ...extra,
     },

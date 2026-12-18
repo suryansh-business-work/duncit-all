@@ -108,6 +108,17 @@ describe('FoodDishSheet', () => {
     );
   });
 
+  it('edits the barcode the counter scans, blank for a dish without one', () => {
+    renderWithProviders(<Harness index={0} />);
+    const barcode = screen.getByTestId('field-food_menu.0.barcode');
+    expect(barcode).toHaveProp('value', '');
+    expect(screen.getByTestId('food_menu.0.barcode-hint')).toHaveTextContent(
+      'Optional. Scan it at the counter to add this dish to a bill.',
+    );
+    fireEvent.changeText(barcode, '8901234567890');
+    expect(screen.getByTestId('field-food_menu.0.barcode')).toHaveProp('value', '8901234567890');
+  });
+
   it("adds a YouTube link to the dish's videos, up to the configured limit", async () => {
     renderWithProviders(<Harness index={0} />);
 

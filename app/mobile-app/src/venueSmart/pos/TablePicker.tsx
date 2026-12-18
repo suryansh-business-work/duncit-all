@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { VENUE_SMART_FLAGS } from '@duncit/utils';
+import { VENUE_SMART_FLAGS, venuePosTableLabel } from '@duncit/utils';
 import { YStack } from 'tamagui';
 
 import { useTranslation } from '@/hooks/useTranslation';
@@ -22,14 +22,17 @@ interface Props {
   onChange: (tableId: string) => void;
 }
 
-/** "No table" and the venue's tables; shown only while Tables is on. */
+/** "No table" and the venue's tables, each with its floor, seats and status; shown only while Tables is on. */
 export function TablePicker({ venueId, value, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   const isOn = useVenueSmartFlags();
   const request = usePosRequest();
   const on = isOn(VENUE_SMART_FLAGS.TABLES);
   const fetcher = useCallback(
-    async () => (await request(VsPosTablesDocument, { venue_id: venueId })).venueTables.tables,
+    async () =>
+      (await request(VsPosTablesDocument, { venue_id: venueId })).venueTables.tables.filter(
+        (table) => table.active,
+      ),
     [request, venueId],
   );
   const tables = usePosLoad(on ? fetcher : null, 'tables');
@@ -43,7 +46,7 @@ export function TablePicker({ venueId, value, onChange }: Readonly<Props>) {
             testID="pos-table"
             label={t('venueSmartPos.newBill.table')}
             choices={[{ value: NO_TABLE, label: t('venueSmartPos.newBill.noTable') }].concat(
-              list.map((table) => ({ value: table.id, label: table.label })),
+              list.map((table) => ({ value: table.id, label: venuePosTableLabel(t, table) })),
             )}
             picked={[value]}
             onPick={onChange}

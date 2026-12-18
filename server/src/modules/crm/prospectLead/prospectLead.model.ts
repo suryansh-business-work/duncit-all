@@ -7,6 +7,7 @@ import {
   serviceOfferedSchema,
   socialLinkSchema,
 } from '@modules/crm/crm/crm.model';
+import { indexOnboardedPartner, onboardedPartnerField } from '@modules/crm/crm/crm.onboardedPartner';
 import { PRIORITIES } from '@modules/crm/crm/crm.constants';
 
 /**
@@ -70,6 +71,7 @@ const communityLeadSchema = new Schema(
     interests: { type: [String], default: [] },
     partnership_interests: { type: [String], default: [] },
     ...leadBackbone,
+    ...onboardedPartnerField,
   },
   timestamps
 );
@@ -82,6 +84,8 @@ for (const schema of [creatorLeadSchema, communityLeadSchema]) {
   // Your recent activity (CRM home): the manual logs one person wrote, edited or deleted.
   schema.index({ 'activity_log.created_by': 1 });
 }
+
+indexOnboardedPartner(communityLeadSchema as unknown as Schema);
 
 export type CreatorLeadDoc = InferSchemaType<typeof creatorLeadSchema> & { _id: unknown };
 export type CommunityLeadDoc = InferSchemaType<typeof communityLeadSchema> & { _id: unknown };

@@ -21,7 +21,7 @@ import { DEFAULT_MIN_ACCOUNT_AGE_YEARS, MAX_ACCOUNT_AGE_YEARS } from "@utils/age
 import { invalidateFeatureFlagCache, PHONE_OTP_FLAG } from "./featureFlag.gate";
 import { STUDIO_APP_FLAGS } from "./studioAppFlags";
 import { STUDIO_OPTION_FLAGS } from "./studioOptionFlags";
-import { GROUP_FLAGS, SUPPORT_FLAGS, parentOfSystemFlag } from "./featureFlagGroups";
+import { GROUP_FLAGS, ONBOARDING_FLAGS, SUPPORT_FLAGS, parentOfSystemFlag } from "./featureFlagGroups";
 import { VENUE_SMART_FLAGS } from "./venueSmartFlags";
 import { assertNoChildren, checkParentKey, effectiveStates } from "./featureFlag.hierarchy";
 import {
@@ -773,6 +773,7 @@ const DEFAULT_FLAGS: {
   ...STUDIO_APP_FLAGS,
   ...STUDIO_OPTION_FLAGS,
   ...SUPPORT_FLAGS,
+  ...ONBOARDING_FLAGS,
   ...VENUE_SMART_FLAGS,
 ];
 

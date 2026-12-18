@@ -29455,6 +29455,8 @@ export type Mutation = {
   bulkUpdateVenueSlots: BulkSlotResult;
   /** Competitor: buzz. The server orders the presses. */
   buzzPodChallenge: PodChallenge;
+  /** Score one pair both ways now, with the current weights. */
+  calculateStrategicCompatibility: StrategicScoreEvidence;
   /** Render one short clip that measures the paired computer, so later estimates are its own. */
   calibrateVideoGen: VideoGenJob;
   /** Call one contact of a creator or community lead; the call is logged on the lead. */
@@ -29534,6 +29536,8 @@ export type Mutation = {
   cancelSimulatorRender: SimulatorRender;
   /** Take back what of a send has not gone yet; how many messages that was. */
   cancelSocialFollowerMessages: Scalars['Int']['output'];
+  /** Stop after the step in hand. What was found stays. */
+  cancelStrategicResearch: StrategicJob;
   cancelTranscription: SpeechJob;
   /** Venue owner / venues console: cancel a paid order and refund it in full. */
   cancelVenueFoodOrder: VenueFoodOrder;
@@ -29570,6 +29574,8 @@ export type Mutation = {
   checkTelephonyApps: TelephonyApps;
   /** Ask Razorpay about a waiting UPI payment. It is confirmed only on a capture of exactly the amount. */
   checkVenuePosUpiPayment: VenuePosPaymentResult;
+  /** Owner or Venues console: note the plan picked. Nothing is switched on until it is paid for. */
+  chooseVenuePlan: VenuePlanStatus;
   /** CI: a runner claims its shard of a dispatched run. */
   claimStressRun: StressClaimResult;
   /** Agent picks up an unassigned chat — announced as a SYSTEM bubble. */
@@ -29706,6 +29712,8 @@ export type Mutation = {
   confirmMyNumberVerificationOtp: Verification;
   /** After a person finished a code or second factor: asks the application who is signed in now. */
   confirmSimulatorAuthentication: SimulatorSession;
+  /** Owner: the sheet closed after paying. The plan starts once Razorpay confirms the money; until then the purchase stays PENDING. */
+  confirmVenuePlanPurchase: VenuePlanPurchase;
   /** Partner: save the brand's Razorpay keys and check them against Razorpay right away. */
   connectBrandRazorpay: BrandIntegrationStatus;
   /** Partner: save the brand's ShipRocket API user and check it against ShipRocket right away. */
@@ -30226,6 +30234,10 @@ export type Mutation = {
   /** Take back your own message. The row stays; the words go. */
   deleteStaffMessage: StaffMessage;
   deleteStatusReports: Scalars['Int']['output'];
+  /** Stop a repeating research. Researches already done stay. */
+  deleteStrategicSchedule: Scalars['Boolean']['output'];
+  /** Delete a shortlist. The records on it are not touched. */
+  deleteStrategicShortlist: Scalars['Boolean']['output'];
   deleteStressRun: Scalars['Boolean']['output'];
   deleteSurvey: Scalars['Boolean']['output'];
   deleteTeamStructure: Scalars['Boolean']['output'];
@@ -31077,6 +31089,8 @@ export type Mutation = {
   recordUserContactAction: UserContactAction;
   /** A camera device holding the counter: a batch of doorway counts. A batch sent twice counts once. */
   recordVenueFootfall: VenueFootfallReceipt;
+  /** Platform admins and the onboarding desk: record money received outside Razorpay, which starts the plan. */
+  recordVenuePlanPayment: VenuePlanPurchase;
   /** Record a card payment swiped on the venue's own terminal, with the slip's reference. */
   recordVenuePosCardPayment: VenuePosPaymentResult;
   /** Record cash taken at the counter; the change is worked out on the server. */
@@ -31113,6 +31127,10 @@ export type Mutation = {
   refreshSocialCampaignInsights: SocialCampaignInsights;
   /** Read the person's photo and name from the network again. Refused with LOOKUP_FAILED when it does not give them. */
   refreshSocialParticipant: SocialConversationThread;
+  /** Research again with the last request. With target_id, only that result is read again. */
+  refreshStrategicResearch: StrategicJob;
+  /** Walking and driving distance and time for one pair, from the routing provider. */
+  refreshStrategicRoute: StrategicRouteAnswer;
   /** Ask AiSensy now about one message it accepted. Only for a one-off (MESSAGE) send; campaign sends are refreshed with their campaign. Never sends anything. */
   refreshWhatsappDeliveryStatus: WhatsappRefreshResult;
   refundPayment: Payment;
@@ -31551,6 +31569,8 @@ export type Mutation = {
   resolveClubSlotRequest: ClubSlotRequest;
   /** Close an issue by hand: its reminders stop. The store is not told. Tech/Super admin only. */
   resolveStoreIssue: StoreReleaseIssue;
+  /** Find where a record is, from verified sources only. Reuses a recent answer unless refresh is true. */
+  resolveStrategicLocation: StrategicLocationAnswer;
   /** The user (or an agent) marks the chat resolved — same as close, owner-allowed. */
   resolveSupportChat: SupportChatSession;
   /** Mark a ticket resolved (owner OR an agent) — appends a SYSTEM timeline bubble. */
@@ -31642,6 +31662,8 @@ export type Mutation = {
   retryScheduledSocialPost: SocialScheduledPost;
   retrySendMoneyTransfer: SendMoneyTransfer;
   retrySimulatorRender: SimulatorRender;
+  /** Carry on a failed or cancelled research from where it stopped. */
+  retryStrategicResearch: StrategicJob;
   /** Run a failed or cancelled transcription again. */
   retryTranscription: SpeechJob;
   retryVideoGenJob: VideoGenJob;
@@ -31894,6 +31916,8 @@ export type Mutation = {
   saveSocialPublishGuard: SocialPublishGuard;
   /** Save part of your chat setup. Anything omitted is left as it was. */
   saveStaffChatState: StaffChatState;
+  /** Keep chosen results as a named shortlist for onboarding, or replace an existing one. */
+  saveStrategicShortlist: StrategicShortlist;
   saveTeamStructure: TeamStructure;
   /** Adds or edits an application in Duncit only; Vobiz is not changed until it is pushed. */
   saveTelephonyApp: TelephonyApp;
@@ -31929,6 +31953,8 @@ export type Mutation = {
    * style (defaults to the pod's category style).
    */
   schedulePodPromo: PodPromo;
+  /** Repeat a research every 7, 14, 30 or 90 days. One schedule per anchor. */
+  scheduleStrategicResearch: StrategicSchedule;
   /** Sets the dates and publishes. */
   scheduleWebsiteCampaign: WebsiteCampaign;
   /** Sets the dates and publishes. */
@@ -32420,6 +32446,8 @@ export type Mutation = {
   startReelExport: ReelExport;
   /** Starts recording the browser of an open, signed-in session. */
   startSimulatorRecording: SimulatorRecording;
+  /** Start AI research around each anchor. An anchor already being researched answers with that research. */
+  startStrategicResearch: Array<StrategicJob>;
   startSupportChat: SupportChatSession;
   /** Mobile web: mint the nonce Truecaller will post this person's token against. Public. */
   startTruecallerWebLogin: TruecallerWebRequest;
@@ -32434,6 +32462,8 @@ export type Mutation = {
    * One console-started run at a time.
    */
   startUnitTestRun: UnitTestRunStartResult;
+  /** Owner: open a Razorpay checkout for a plan. */
+  startVenuePlanPurchase: VenuePlanCheckout;
   /** Show a single-use UPI QR for exactly this amount, on the venue's own Razorpay account. */
   startVenuePosUpiPayment: VenuePosPaymentResult;
   /**
@@ -32717,6 +32747,8 @@ export type Mutation = {
   syncSocialAccount: SocialAccount;
   /** Points the named staging hosts at whatever production holds. Never writes production. */
   syncStagingDns: DnsSyncResult;
+  /** Put one record in step with the CRM: link it, add it if the published quality score qualifies it, fill proven blanks. */
+  syncStrategicCrm: StrategicCrmSync;
   /** Send the cash sales a register made offline. Each is applied once; card and UPI sales are refused. */
   syncVenuePosOfflineSales: Array<VenuePosOfflineSaleResult>;
   /** Read from AiSensy now what happened to a WhatsApp campaign's messages. */
@@ -33136,6 +33168,8 @@ export type Mutation = {
   updateStoreListing: StoreListing;
   /** Choose who is told about one app's rejections and approvals, and how often an open one is raised again. Tech/Super admin only. */
   updateStoreReleaseSettings: StoreReleaseSettings;
+  /** Compatibility weights. They must add up to 100 and apply to the next scoring. */
+  updateStrategicSettings: StrategicWeights;
   updateStressSettings: StressSettings;
   /**
    * Replace a studio app's login pictures (Admin > Login Pages), in the order
@@ -33164,6 +33198,8 @@ export type Mutation = {
   /** Super Admin: change the Venue Kit plan every surface shows. */
   updateVenueKitOffer: VenueKitOffer;
   updateVenueLead: VenueLead;
+  /** Super Admin: change a plan's yearly price. Plans already bought keep what they paid. */
+  updateVenuePlanPrice: Array<VenuePlan>;
   /** Replace the bill's unsent lines; void sent lines with a manager's approval. */
   updateVenuePosOrderLines: VenuePosOrder;
   /** Owner or admin saves the venue's pricing. Existing bookings keep their frozen price. */
@@ -34252,6 +34288,12 @@ export type MutationBuzzPodChallengeArgs = {
 };
 
 
+export type MutationCalculateStrategicCompatibilityArgs = {
+  anchor_id: Scalars['ID']['input'];
+  target_id: Scalars['ID']['input'];
+};
+
+
 export type MutationCalibrateVideoGenArgs = {
   profile_key: Scalars['ID']['input'];
 };
@@ -34430,6 +34472,11 @@ export type MutationCancelSocialFollowerMessagesArgs = {
 };
 
 
+export type MutationCancelStrategicResearchArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationCancelTranscriptionArgs = {
   job_id: Scalars['ID']['input'];
 };
@@ -34530,6 +34577,11 @@ export type MutationCheckSocialPostsQualityArgs = {
 export type MutationCheckVenuePosUpiPaymentArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: CheckVenuePosUpiPaymentInput;
+};
+
+
+export type MutationChooseVenuePlanArgs = {
+  input: VenuePlanPurchaseInput;
 };
 
 
@@ -34726,6 +34778,11 @@ export type MutationConfirmMyNumberVerificationOtpArgs = {
 
 export type MutationConfirmSimulatorAuthenticationArgs = {
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationConfirmVenuePlanPurchaseArgs = {
+  input: VenuePlanConfirmInput;
 };
 
 
@@ -36338,6 +36395,16 @@ export type MutationDeleteStaffMessageArgs = {
 
 export type MutationDeleteStatusReportsArgs = {
   ids: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationDeleteStrategicScheduleArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteStrategicShortlistArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -38226,6 +38293,11 @@ export type MutationRecordVenueFootfallArgs = {
 };
 
 
+export type MutationRecordVenuePlanPaymentArgs = {
+  input: VenuePlanPaymentInput;
+};
+
+
 export type MutationRecordVenuePosCardPaymentArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: RecordVenuePosCardPaymentInput;
@@ -38297,6 +38369,18 @@ export type MutationRefreshSocialCampaignInsightsArgs = {
 
 export type MutationRefreshSocialParticipantArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRefreshStrategicResearchArgs = {
+  anchor_id: Scalars['ID']['input'];
+  target_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type MutationRefreshStrategicRouteArgs = {
+  anchor_id: Scalars['ID']['input'];
+  target_id: Scalars['ID']['input'];
 };
 
 
@@ -39118,6 +39202,12 @@ export type MutationResolveStoreIssueArgs = {
 };
 
 
+export type MutationResolveStrategicLocationArgs = {
+  id: Scalars['ID']['input'];
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationResolveSupportChatArgs = {
   session_id: Scalars['ID']['input'];
 };
@@ -39340,6 +39430,11 @@ export type MutationRetrySendMoneyTransferArgs = {
 
 
 export type MutationRetrySimulatorRenderArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationRetryStrategicResearchArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -39957,6 +40052,11 @@ export type MutationSaveStaffChatStateArgs = {
 };
 
 
+export type MutationSaveStrategicShortlistArgs = {
+  input: StrategicShortlistInput;
+};
+
+
 export type MutationSaveTeamStructureArgs = {
   currency?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
@@ -40039,6 +40139,13 @@ export type MutationSchedulePodPromoArgs = {
   collaborators?: InputMaybe<Array<Scalars['String']['input']>>;
   pod_id: Scalars['ID']['input'];
   style?: InputMaybe<PodBannerStyle>;
+};
+
+
+export type MutationScheduleStrategicResearchArgs = {
+  anchor_id: Scalars['ID']['input'];
+  every_days: Scalars['Int']['input'];
+  input: StrategicResearchInput;
 };
 
 
@@ -41305,6 +41412,12 @@ export type MutationStartSimulatorRecordingArgs = {
 };
 
 
+export type MutationStartStrategicResearchArgs = {
+  anchor_ids: Array<Scalars['ID']['input']>;
+  input: StrategicResearchInput;
+};
+
+
 export type MutationStartSupportChatArgs = {
   text?: InputMaybe<Scalars['String']['input']>;
 };
@@ -41313,6 +41426,11 @@ export type MutationStartSupportChatArgs = {
 export type MutationStartTruecallerWebLoginArgs = {
   intent: TruecallerIntent;
   lang?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationStartVenuePlanPurchaseArgs = {
+  input: VenuePlanPurchaseInput;
 };
 
 
@@ -42096,6 +42214,11 @@ export type MutationSyncSocialAccountArgs = {
 
 export type MutationSyncStagingDnsArgs = {
   ids: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationSyncStrategicCrmArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -43491,6 +43614,11 @@ export type MutationUpdateStoreReleaseSettingsArgs = {
 };
 
 
+export type MutationUpdateStrategicSettingsArgs = {
+  input: StrategicWeightsInput;
+};
+
+
 export type MutationUpdateStressSettingsArgs = {
   input: UpdateStressSettingsInput;
 };
@@ -43590,6 +43718,11 @@ export type MutationUpdateVenueKitOfferArgs = {
 export type MutationUpdateVenueLeadArgs = {
   id: Scalars['ID']['input'];
   input: VenueLeadInput;
+};
+
+
+export type MutationUpdateVenuePlanPriceArgs = {
+  input: VenuePlanPriceInput;
 };
 
 
@@ -56302,6 +56435,36 @@ export type Query = {
   stories: Array<Post>;
   /** Owner-only list of who viewed a story, newest first (Bug 4). */
   storyViewers: Array<StoryView>;
+  /** Onboarded (or partly onboarded) hosts, venues or communities to research around. */
+  strategicAnchorsTable: StrategicEntityPage;
+  /** Contact details with their sources. Every read is audited. */
+  strategicContact: StrategicContact;
+  /** Would this record be a duplicate in the CRM or the research queue? */
+  strategicDuplicates: CrmLeadDuplicateCheck;
+  /** One host, venue or community with its place, both its statuses and its links. */
+  strategicEntity: StrategicEntity;
+  /** The report as a file. It holds contact details, so it is audited and never gets a public link. */
+  strategicExport: StrategicExport;
+  /** The strategic record behind a CRM lead. Reading it starts no research. */
+  strategicLeadNetwork: StrategicEntity;
+  /** The same matches as strategicResultsTable, for the map. */
+  strategicMapNetwork: StrategicMapNetwork;
+  /** One research with its progress, counts, notes and AI cost. */
+  strategicResearchJob: StrategicJob;
+  /** Researches around one anchor, newest first. */
+  strategicResearchJobs: Array<StrategicJob>;
+  /** Everything connected to an anchor. With job_id, only what that research found. */
+  strategicResultsTable: StrategicResultPage;
+  /** Every repeating research: how often, when it runs next and why the last run failed, if it did. */
+  strategicSchedules: Array<StrategicSchedule>;
+  /** The compatibility breakdown of one pair both ways, with the facts and pages behind it. */
+  strategicScoreEvidence: StrategicScoreEvidence;
+  /** The compatibility weights in use, with their version. */
+  strategicSettings: StrategicWeights;
+  /** Results picked out for onboarding around one anchor. */
+  strategicShortlists: Array<StrategicShortlist>;
+  /** The hosts, venues and communities a Duncit account stands behind. */
+  strategicUserNetwork: Array<StrategicEntity>;
   stressRun: StressRun;
   /** A run's time series, oldest first. */
   stressRunSamples: Array<StressSample>;
@@ -56616,6 +56779,16 @@ export type Query = {
   /** The kitchen's Orders board: paid QR food orders and counter kitchen tickets, with Active, Ready and Served-today counts and the oldest active age. */
   venueOrdersBoard: VenueOrdersBoard;
   venueOwnerStats: VenueOwnerStats;
+  /** Every payment for a venue's plans, newest first. Its owner, or the Venues console. */
+  venuePlanPurchases: Array<VenuePlanPurchase>;
+  /** The bill for a plan today. Its owner, or the Venues console. */
+  venuePlanQuote: VenuePlanQuote;
+  /** The plan a venue is on. Its owner, or the Venues console. */
+  venuePlanStatus: VenuePlanStatus;
+  /** Venues console: how much the venue used, and what its AI cost Duncit. */
+  venuePlanUsage: VenuePlanUsage;
+  /** Public. The price list on the website and in every app. */
+  venuePlans: Array<VenuePlan>;
   /** Pods at the caller's venues, all states incl. cancelled. venue_id narrows to one owned venue. */
   venuePods: Array<VenuePod>;
   /**
@@ -56623,6 +56796,8 @@ export type Query = {
    * venues — the list is capped at 500 rows, these numbers are not.
    */
   venuePodsSummary: VenuePodSummary;
+  /** The counter's activity log, newest first: bills, payments, discounts, refunds, shifts, staff and register changes, with who did each. Owner or the manager's phone only. */
+  venuePosEvents: Array<VenuePosEvent>;
   /** The menu a register rings from: every dish with its station, sizes and modifiers, prices in paise, and what is sold out. */
   venuePosMenu: VenuePosMenu;
   /** One counter bill with its lines, payments, refunds and what its receipt prints. */
@@ -63194,6 +63369,83 @@ export type QueryStoryViewersArgs = {
 };
 
 
+export type QueryStrategicAnchorsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  type: StrategicType;
+};
+
+
+export type QueryStrategicContactArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryStrategicDuplicatesArgs = {
+  input: CrmLeadCandidateInput;
+  type: StrategicType;
+};
+
+
+export type QueryStrategicEntityArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryStrategicExportArgs = {
+  anchor_id: Scalars['ID']['input'];
+  format: StrategicExportFormat;
+  job_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStrategicLeadNetworkArgs = {
+  lead_id: Scalars['ID']['input'];
+  type: StrategicType;
+};
+
+
+export type QueryStrategicMapNetworkArgs = {
+  anchor_id: Scalars['ID']['input'];
+  job_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStrategicResearchJobArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryStrategicResearchJobsArgs = {
+  anchor_id: Scalars['ID']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryStrategicResultsTableArgs = {
+  anchor_id: Scalars['ID']['input'];
+  job_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStrategicScoreEvidenceArgs = {
+  anchor_id: Scalars['ID']['input'];
+  target_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStrategicShortlistsArgs = {
+  anchor_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStrategicUserNetworkArgs = {
+  user_id: Scalars['ID']['input'];
+};
+
+
 export type QueryStressRunArgs = {
   id: Scalars['ID']['input'];
 };
@@ -63894,6 +64146,28 @@ export type QueryVenueOwnerStatsArgs = {
 };
 
 
+export type QueryVenuePlanPurchasesArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenuePlanQuoteArgs = {
+  input: VenuePlanPurchaseInput;
+};
+
+
+export type QueryVenuePlanStatusArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenuePlanUsageArgs = {
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenuePodsArgs = {
   venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -63901,6 +64175,13 @@ export type QueryVenuePodsArgs = {
 
 export type QueryVenuePodsSummaryArgs = {
   venue_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryVenuePosEventsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -64992,12 +65273,16 @@ export type RecordVenuePosCardPaymentInput = {
   /** The reference on the terminal's slip. */
   card_reference: Scalars['String']['input'];
   client_op_id: Scalars['String']['input'];
+  /** The items this share is for when the guests split by item; left out for any other payment. */
+  line_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   order_id: Scalars['ID']['input'];
 };
 
 export type RecordVenuePosCashPaymentInput = {
   amount_paise: Scalars['Int']['input'];
   client_op_id: Scalars['String']['input'];
+  /** The items this share is for when the guests split by item; left out for any other payment. */
+  line_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   order_id: Scalars['ID']['input'];
   tendered_paise: Scalars['Int']['input'];
 };
@@ -67155,7 +67440,7 @@ export type SaveVenueTableInput = {
   label: Scalars['String']['input'];
   /** 1 to 50. */
   seats: Scalars['Int']['input'];
-  /** 0 to 9999. */
+  /** 0 to 9999. Left out, the table keeps its place in the order; a new one gets 0. */
   sort?: InputMaybe<Scalars['Int']['input']>;
   venue_id: Scalars['ID']['input'];
 };
@@ -73790,6 +74075,8 @@ export type StartRecordedUserCallInput = {
 export type StartVenuePosUpiPaymentInput = {
   amount_paise: Scalars['Int']['input'];
   client_op_id: Scalars['String']['input'];
+  /** The items this share is for when the guests split by item; left out for any other payment. */
+  line_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   order_id: Scalars['ID']['input'];
 };
 
@@ -76354,6 +76641,460 @@ export type StoryView = {
   user?: Maybe<User>;
   user_id: Scalars['ID']['output'];
   viewed_at: Scalars['String']['output'];
+};
+
+export type StrategicCapacity = {
+  __typename?: 'StrategicCapacity';
+  max?: Maybe<Scalars['Int']['output']>;
+  min?: Maybe<Scalars['Int']['output']>;
+};
+
+/** What the research centre is. */
+export type StrategicCentreKind =
+  | 'APPROXIMATE'
+  | 'HISTORICAL_EVENT'
+  | 'PERMANENT'
+  | 'VERIFIED_VENUE';
+
+/** How well one record suits the other, out of 100. It belongs to the pair and the direction, unlike the quality score. */
+export type StrategicCompatibility = {
+  __typename?: 'StrategicCompatibility';
+  breakdown: Array<StrategicScoreFactor>;
+  calculated_at: Scalars['String']['output'];
+  rules_version: Scalars['Int']['output'];
+  score: Scalars['Float']['output'];
+  weights_version: Scalars['Int']['output'];
+};
+
+/** Opening this is written to the audit log. */
+export type StrategicContact = {
+  __typename?: 'StrategicContact';
+  booking_links: Array<Scalars['String']['output']>;
+  contacts: Array<StrategicContactRow>;
+  entity: StrategicEntity;
+  instagram_url: Scalars['String']['output'];
+  last_verified_at: Scalars['String']['output'];
+  website: Scalars['String']['output'];
+};
+
+export type StrategicContactRow = {
+  __typename?: 'StrategicContactRow';
+  email: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  role: Scalars['String']['output'];
+  /** PARTNER, CRM or RESEARCH. */
+  source: Scalars['String']['output'];
+  source_url: Scalars['String']['output'];
+  whatsapp: Scalars['String']['output'];
+  whatsapp_verified: Scalars['Boolean']['output'];
+};
+
+/** NEW: added to the CRM by the research being looked at. EXISTING: already a CRM lead. ONBOARDED: a Duncit partner. PENDING: not proven enough to be in the CRM. */
+export type StrategicCrmStatus =
+  | 'EXISTING'
+  | 'NEW'
+  | 'ONBOARDED'
+  | 'PENDING';
+
+/** outcome: CREATED, LINKED, PENDING, REVIEW or FAILED. */
+export type StrategicCrmSync = {
+  __typename?: 'StrategicCrmSync';
+  entity: StrategicEntity;
+  message: Scalars['String']['output'];
+  outcome: Scalars['String']['output'];
+};
+
+/** One host, venue or community, read from its partner record, CRM lead or research candidate. */
+export type StrategicEntity = {
+  __typename?: 'StrategicEntity';
+  address: Scalars['String']['output'];
+  area: Scalars['String']['output'];
+  category: Scalars['String']['output'];
+  centre_kind?: Maybe<StrategicCentreKind>;
+  city: Scalars['String']['output'];
+  /** Strategic connections known so far. */
+  connections: Scalars['Int']['output'];
+  crm_lead_id?: Maybe<Scalars['ID']['output']>;
+  crm_status: StrategicCrmStatus;
+  /** Opens the CRM lead. */
+  crm_url?: Maybe<Scalars['String']['output']>;
+  directions_url?: Maybe<Scalars['String']['output']>;
+  district: Scalars['String']['output'];
+  entity_type: StrategicType;
+  id: Scalars['ID']['output'];
+  identity_note: Scalars['String']['output'];
+  /** True while another record shares its website or Instagram at a different place. */
+  identity_pending: Scalars['Boolean']['output'];
+  last_job_id?: Maybe<Scalars['ID']['output']>;
+  last_researched_at?: Maybe<Scalars['String']['output']>;
+  lat?: Maybe<Scalars['Float']['output']>;
+  lng?: Maybe<Scalars['Float']['output']>;
+  /** The venue or listing the location was read from. */
+  location_label: Scalars['String']['output'];
+  location_precision?: Maybe<StrategicLocationPrecision>;
+  location_source?: Maybe<StrategicLocationSource>;
+  location_verified_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  onboarding_status: StrategicOnboardingStatus;
+  /** Opens this record in the Onboarding portal's Strategic Onboarding. */
+  onboarding_url?: Maybe<Scalars['String']['output']>;
+  partner_id?: Maybe<Scalars['ID']['output']>;
+  partner_url?: Maybe<Scalars['String']['output']>;
+  postal_code: Scalars['String']['output'];
+  qualification: Scalars['String']['output'];
+  /** The published CRM Lead Quality Score; null when it was never scored. */
+  quality_score?: Maybe<Scalars['Float']['output']>;
+  research_status: StrategicResearchStatus;
+  state: Scalars['String']['output'];
+  topics: Array<Scalars['String']['output']>;
+};
+
+export type StrategicEntityPage = {
+  __typename?: 'StrategicEntityPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StrategicEntity>;
+  total: Scalars['Int']['output'];
+};
+
+export type StrategicEvent = {
+  __typename?: 'StrategicEvent';
+  date?: Maybe<Scalars['String']['output']>;
+  place: Scalars['String']['output'];
+  price?: Maybe<Scalars['Float']['output']>;
+  /** The words on the page that say so. */
+  quote: Scalars['String']['output'];
+  source_url: Scalars['String']['output'];
+  state: StrategicEventState;
+  title: Scalars['String']['output'];
+};
+
+/** COMPLETED: proven to have happened. UPCOMING: announced. UNCONFIRMED: listed, with nothing proving it took place. */
+export type StrategicEventState =
+  | 'COMPLETED'
+  | 'UNCONFIRMED'
+  | 'UPCOMING';
+
+export type StrategicEvidence = {
+  __typename?: 'StrategicEvidence';
+  field: Scalars['String']['output'];
+  quote: Scalars['String']['output'];
+  read_at: Scalars['String']['output'];
+  source_type: Scalars['String']['output'];
+  source_url: Scalars['String']['output'];
+  value: Scalars['String']['output'];
+};
+
+export type StrategicExport = {
+  __typename?: 'StrategicExport';
+  base64: Scalars['String']['output'];
+  /** Connections in the file. */
+  count: Scalars['Int']['output'];
+  filename: Scalars['String']['output'];
+  mime_type: Scalars['String']['output'];
+  /** Connections the same filters match. */
+  total: Scalars['Int']['output'];
+};
+
+export type StrategicExportFormat =
+  | 'PDF'
+  | 'XLSX';
+
+/** One research around one anchor. It runs on the server and goes on after the browser closes. */
+export type StrategicJob = {
+  __typename?: 'StrategicJob';
+  ai_cost_usd: Scalars['Float']['output'];
+  ai_tokens: Scalars['Int']['output'];
+  anchor_id: Scalars['ID']['output'];
+  anchor_name: Scalars['String']['output'];
+  anchor_type: StrategicType;
+  config: StrategicJobConfig;
+  created_at: Scalars['String']['output'];
+  error_message: Scalars['String']['output'];
+  finished_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  /** Estimated minutes left; null until there is a pace to go by. */
+  minutes_left?: Maybe<Scalars['Int']['output']>;
+  notes: Array<StrategicJobNote>;
+  /** Set when only one result was refreshed. */
+  only_entity_id?: Maybe<Scalars['ID']['output']>;
+  /** LOCATE, INTERNAL, PLAN, DISCOVER, SYNC, ENRICH, ROUTE, SCORE or DONE. */
+  phase: Scalars['String']['output'];
+  /** 0 to 100. */
+  progress: Scalars['Int']['output'];
+  requested_by: Scalars['String']['output'];
+  retries: Scalars['Int']['output'];
+  scheduled: Scalars['Boolean']['output'];
+  stats: StrategicJobStats;
+  status: StrategicResearchStatus;
+};
+
+export type StrategicJobConfig = {
+  __typename?: 'StrategicJobConfig';
+  category_ids: Array<Scalars['ID']['output']>;
+  include_crm: Scalars['Boolean']['output'];
+  include_new: Scalars['Boolean']['output'];
+  include_onboarded: Scalars['Boolean']['output'];
+  keywords: Scalars['String']['output'];
+  max_capacity?: Maybe<Scalars['Int']['output']>;
+  max_price?: Maybe<Scalars['Float']['output']>;
+  min_capacity?: Maybe<Scalars['Int']['output']>;
+  min_compatibility_score?: Maybe<Scalars['Float']['output']>;
+  min_quality_score?: Maybe<Scalars['Float']['output']>;
+  radius_km: Scalars['Float']['output'];
+  require_contact: Scalars['Boolean']['output'];
+  require_events: Scalars['Boolean']['output'];
+  targets: Array<StrategicType>;
+};
+
+/** A source that refused or ran dry during a research. */
+export type StrategicJobNote = {
+  __typename?: 'StrategicJobNote';
+  at: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+};
+
+export type StrategicJobStats = {
+  __typename?: 'StrategicJobStats';
+  connections: Scalars['Int']['output'];
+  crm_created: Scalars['Int']['output'];
+  crm_enriched: Scalars['Int']['output'];
+  discovered: Scalars['Int']['output'];
+  duplicates: Scalars['Int']['output'];
+  from_crm: Scalars['Int']['output'];
+  from_partners: Scalars['Int']['output'];
+  outside_radius: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  searches: Scalars['Int']['output'];
+  unconfirmed_location: Scalars['Int']['output'];
+  verified: Scalars['Int']['output'];
+};
+
+export type StrategicLocationAnswer = {
+  __typename?: 'StrategicLocationAnswer';
+  entity: StrategicEntity;
+  /** What each source answered. */
+  notes: Array<Scalars['String']['output']>;
+  /** False when no source gave a place; nothing is invented. */
+  resolved: Scalars['Boolean']['output'];
+};
+
+/** EXACT: a pin or a full street address. AREA: the centre of a locality. */
+export type StrategicLocationPrecision =
+  | 'AREA'
+  | 'EXACT';
+
+/** Where the location was found, in the order the resolver tries. */
+export type StrategicLocationSource =
+  | 'BUSINESS_COORDINATES'
+  | 'CRM_ADDRESS'
+  | 'EVENT_VENUE'
+  | 'GOOGLE_MAPS'
+  | 'INSTAGRAM'
+  | 'LOCALITY'
+  | 'PARTNER_ADDRESS'
+  | 'WEBSITE';
+
+export type StrategicMapNetwork = {
+  __typename?: 'StrategicMapNetwork';
+  anchor: StrategicEntity;
+  nodes: Array<StrategicMapNode>;
+  /** Every match, on the map or not. */
+  total: Scalars['Int']['output'];
+  /** True when there are more matches than the map draws. */
+  truncated: Scalars['Boolean']['output'];
+  /** Matches with no known place, so not drawn. */
+  unplaced: Scalars['Int']['output'];
+};
+
+export type StrategicMapNode = {
+  __typename?: 'StrategicMapNode';
+  compatibility_score?: Maybe<Scalars['Float']['output']>;
+  distance_km?: Maybe<Scalars['Float']['output']>;
+  entity: StrategicEntity;
+};
+
+export type StrategicOnboardingStatus =
+  | 'IN_PROGRESS'
+  | 'NOT_ONBOARDED'
+  | 'ONBOARDED';
+
+/** Prices in rupees; null when no source states them. */
+export type StrategicPricing = {
+  __typename?: 'StrategicPricing';
+  budget_max?: Maybe<Scalars['Float']['output']>;
+  hourly_charge?: Maybe<Scalars['Float']['output']>;
+  minimum_spend?: Maybe<Scalars['Float']['output']>;
+  per_person_price?: Maybe<Scalars['Float']['output']>;
+  session_cost?: Maybe<Scalars['Float']['output']>;
+  ticket_price?: Maybe<Scalars['Float']['output']>;
+};
+
+/** What to look for around an anchor. The anchor's own place is found on the server: never type an address or a distance. */
+export type StrategicResearchInput = {
+  category_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  include_crm?: InputMaybe<Scalars['Boolean']['input']>;
+  include_new?: InputMaybe<Scalars['Boolean']['input']>;
+  include_onboarded?: InputMaybe<Scalars['Boolean']['input']>;
+  keywords?: InputMaybe<Scalars['String']['input']>;
+  max_capacity?: InputMaybe<Scalars['Int']['input']>;
+  /** Rupees per person, or per session for a venue that charges by the session. */
+  max_price?: InputMaybe<Scalars['Float']['input']>;
+  min_capacity?: InputMaybe<Scalars['Int']['input']>;
+  min_compatibility_score?: InputMaybe<Scalars['Float']['input']>;
+  min_quality_score?: InputMaybe<Scalars['Float']['input']>;
+  /** 0.5 to 50 km, 5 when left out. */
+  radius_km?: InputMaybe<Scalars['Float']['input']>;
+  /** Only records with a phone or email. */
+  require_contact?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Only records proven to have hosted an event. */
+  require_events?: InputMaybe<Scalars['Boolean']['input']>;
+  targets: Array<StrategicType>;
+};
+
+export type StrategicResearchStatus =
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'NEVER'
+  | 'RUNNING';
+
+/** One record found around an anchor. */
+export type StrategicResult = {
+  __typename?: 'StrategicResult';
+  booking_links: Array<Scalars['String']['output']>;
+  capacity: StrategicCapacity;
+  compatibility?: Maybe<StrategicCompatibility>;
+  /** True when either place is only known to its locality. */
+  distance_approximate: Scalars['Boolean']['output'];
+  /** Straight line between the two coordinates; null until both places are known. */
+  distance_km?: Maybe<Scalars['Float']['output']>;
+  driving?: Maybe<StrategicRoute>;
+  entity: StrategicEntity;
+  events: Array<StrategicEvent>;
+  evidence_count: Scalars['Int']['output'];
+  has_contact: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  matching_topics: Array<Scalars['String']['output']>;
+  member_count?: Maybe<Scalars['Int']['output']>;
+  /** Events proven to have happened. */
+  past_events: Scalars['Int']['output'];
+  pricing: StrategicPricing;
+  /** From the routing provider; null when it gave no route. */
+  walking?: Maybe<StrategicRoute>;
+};
+
+export type StrategicResultPage = {
+  __typename?: 'StrategicResultPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StrategicResult>;
+  total: Scalars['Int']['output'];
+};
+
+export type StrategicRoute = {
+  __typename?: 'StrategicRoute';
+  at: Scalars['String']['output'];
+  distance_km: Scalars['Float']['output'];
+  minutes: Scalars['Float']['output'];
+};
+
+export type StrategicRouteAnswer = {
+  __typename?: 'StrategicRouteAnswer';
+  distance_approximate: Scalars['Boolean']['output'];
+  distance_km?: Maybe<Scalars['Float']['output']>;
+  driving?: Maybe<StrategicRoute>;
+  /** Why a route is missing, when one is. */
+  notes: Array<Scalars['String']['output']>;
+  walking?: Maybe<StrategicRoute>;
+};
+
+export type StrategicSchedule = {
+  __typename?: 'StrategicSchedule';
+  anchor_id: Scalars['ID']['output'];
+  anchor_name: Scalars['String']['output'];
+  created_by: Scalars['String']['output'];
+  every_days: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  last_error: Scalars['String']['output'];
+  last_job_id?: Maybe<Scalars['ID']['output']>;
+  next_run_at: Scalars['String']['output'];
+};
+
+/** Both scores of one connection with everything behind them. */
+export type StrategicScoreEvidence = {
+  __typename?: 'StrategicScoreEvidence';
+  anchor: StrategicEntity;
+  /** How well the anchor suits the target. */
+  backward?: Maybe<StrategicCompatibility>;
+  distance_approximate: Scalars['Boolean']['output'];
+  distance_km?: Maybe<Scalars['Float']['output']>;
+  driving?: Maybe<StrategicRoute>;
+  /** What public pages proved about the target. */
+  evidence: Array<StrategicEvidence>;
+  /** How well the target suits the anchor. */
+  forward?: Maybe<StrategicCompatibility>;
+  matching_topics: Array<Scalars['String']['output']>;
+  target: StrategicEntity;
+  walking?: Maybe<StrategicRoute>;
+};
+
+/** One part of the compatibility score. reason is a code the screens translate; verified is false when nothing proved it and no points were given. */
+export type StrategicScoreFactor = {
+  __typename?: 'StrategicScoreFactor';
+  detail: Scalars['String']['output'];
+  factor: Scalars['String']['output'];
+  max: Scalars['Float']['output'];
+  points: Scalars['Float']['output'];
+  reason: Scalars['String']['output'];
+  verified: Scalars['Boolean']['output'];
+};
+
+export type StrategicShortlist = {
+  __typename?: 'StrategicShortlist';
+  anchor_id: Scalars['ID']['output'];
+  created_at: Scalars['String']['output'];
+  created_by: Scalars['String']['output'];
+  entities: Array<StrategicEntity>;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+};
+
+export type StrategicShortlistInput = {
+  anchor_id: Scalars['ID']['input'];
+  entity_ids: Array<Scalars['ID']['input']>;
+  /** Leave out to make a new shortlist. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  name: Scalars['String']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type StrategicType =
+  | 'COMMUNITY'
+  | 'HOST'
+  | 'VENUE';
+
+export type StrategicWeights = {
+  __typename?: 'StrategicWeights';
+  capacity: Scalars['Float']['output'];
+  category: Scalars['Float']['output'];
+  contact: Scalars['Float']['output'];
+  events: Scalars['Float']['output'];
+  pricing: Scalars['Float']['output'];
+  proximity: Scalars['Float']['output'];
+  version: Scalars['Int']['output'];
+};
+
+export type StrategicWeightsInput = {
+  capacity: Scalars['Float']['input'];
+  category: Scalars['Float']['input'];
+  contact: Scalars['Float']['input'];
+  events: Scalars['Float']['input'];
+  pricing: Scalars['Float']['input'];
+  proximity: Scalars['Float']['input'];
 };
 
 /** What one bot is doing right now. */
@@ -82604,6 +83345,8 @@ export type VenueFoodFeedbackRow = {
 /** One dish on a venue's food menu. */
 export type VenueFoodItem = {
   __typename?: 'VenueFoodItem';
+  /** Venue Smart POS: the barcode a register scans to add this dish. Null when it has none. */
+  barcode?: Maybe<Scalars['String']['output']>;
   /** The owner's own menu heading, e.g. 'Starters'. Blank lists under no heading. */
   category: Scalars['String']['output'];
   description: Scalars['String']['output'];
@@ -82633,6 +83376,8 @@ export type VenueFoodItem = {
 };
 
 export type VenueFoodItemInput = {
+  /** Up to 64 characters with no spaces, unique on the menu. An empty string clears it. */
+  barcode?: InputMaybe<Scalars['String']['input']>;
   category?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   diet?: InputMaybe<VenueFoodDiet>;
@@ -82651,7 +83396,7 @@ export type VenueFoodItemInput = {
   sizes?: InputMaybe<Array<VenueFoodSizeInput>>;
   sold_out?: InputMaybe<Scalars['Boolean']['input']>;
   spice_level?: InputMaybe<VenueFoodSpiceLevel>;
-  /** Venue Smart POS. Each of these four left out (or null) keeps what the dish has. */
+  /** Venue Smart POS. Each of these five left out (or null) keeps what the dish has. */
   station?: InputMaybe<VenueFoodStation>;
   /** At most venueRegistrationConfig.food_video_limit links: YouTube video links or uploaded clips. Omitted = none. */
   videos?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -83272,6 +84017,8 @@ export type VenueKot = {
   id: Scalars['ID']['output'];
   kot_no: Scalars['String']['output'];
   lines: Array<VenueKotLine>;
+  /** The bill's note for the kitchen. */
+  note?: Maybe<Scalars['String']['output']>;
   order_id: Scalars['ID']['output'];
   order_no: Scalars['String']['output'];
   order_type: VenuePosOrderType;
@@ -83657,6 +84404,8 @@ export type VenueOrdersBoardCard = {
   id: Scalars['ID']['output'];
   lines: Array<VenueOrdersBoardLine>;
   movable: Scalars['Boolean']['output'];
+  /** The whole order's note for the kitchen. */
+  note?: Maybe<Scalars['String']['output']>;
   order_id: Scalars['ID']['output'];
   order_no: Scalars['String']['output'];
   order_type?: Maybe<VenuePosOrderType>;
@@ -83751,6 +84500,180 @@ export type VenuePairingResult = {
   expires_at: Scalars['String']['output'];
 };
 
+/** One plan on the price list. Money is in paise. */
+export type VenuePlan = {
+  __typename?: 'VenuePlan';
+  /** A year's price for one venue, before GST. */
+  annual_price_paise: Scalars['Int']['output'];
+  /** The feature flags the plan covers, those of the plans below included. */
+  features: Array<Scalars['String']['output']>;
+  /** GST added on top right now; 0 while Duncit is not GST-registered. */
+  gst_pct: Scalars['Float']['output'];
+  /** The features above that work today. The rest are coming soon. */
+  live_features: Array<Scalars['String']['output']>;
+  /** Whether a venue can buy it online now: false until something the plan adds works. */
+  on_sale: Scalars['Boolean']['output'];
+  plan: VenuePlanKey;
+};
+
+export type VenuePlanAiArea = {
+  __typename?: 'VenuePlanAiArea';
+  area: Scalars['String']['output'];
+  calls: Scalars['Int']['output'];
+  cost_usd: Scalars['Float']['output'];
+  tokens: Scalars['Float']['output'];
+};
+
+/** What the Razorpay sheet needs to open. */
+export type VenuePlanCheckout = {
+  __typename?: 'VenuePlanCheckout';
+  amount_paise: Scalars['Int']['output'];
+  currency: Scalars['String']['output'];
+  purchase: VenuePlanPurchase;
+  razorpay_key_id: Scalars['String']['output'];
+  razorpay_order_id: Scalars['String']['output'];
+};
+
+export type VenuePlanConfirmInput = {
+  purchase_id: Scalars['ID']['input'];
+  razorpay_payment_id: Scalars['String']['input'];
+  razorpay_signature: Scalars['String']['input'];
+};
+
+/** What a venue can be on. FREE costs nothing; the others are paid by the year, and each holds all of the one before it. */
+export type VenuePlanKey =
+  | 'AI_SMART_PLUS'
+  | 'BASIC'
+  | 'FREE'
+  | 'SMART';
+
+export type VenuePlanMove =
+  | 'BUY'
+  | 'RENEW'
+  | 'UPGRADE';
+
+/** Paid AI calls made by the venue's owner. A call has a person and no venue, so this covers all the owner's venues. */
+export type VenuePlanOwnerAi = {
+  __typename?: 'VenuePlanOwnerAi';
+  by_area: Array<VenuePlanAiArea>;
+  calls: Scalars['Int']['output'];
+  cost_usd: Scalars['Float']['output'];
+  tokens: Scalars['Float']['output'];
+};
+
+export type VenuePlanPaymentInput = {
+  /** Must be the whole bill, GST included. */
+  amount_paise: Scalars['Int']['input'];
+  method: VenuePlanPaymentMethod;
+  note?: InputMaybe<Scalars['String']['input']>;
+  plan: VenuePlanKey;
+  /** The bank, UPI, cheque or receipt number. One number starts one plan. */
+  reference: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+export type VenuePlanPaymentMethod =
+  | 'BANK_TRANSFER'
+  | 'CASH'
+  | 'CHEQUE'
+  | 'RAZORPAY'
+  | 'UPI';
+
+export type VenuePlanPriceInput = {
+  annual_price_paise: Scalars['Int']['input'];
+  plan: VenuePlanKey;
+};
+
+export type VenuePlanPurchase = {
+  __typename?: 'VenuePlanPurchase';
+  created_at: Scalars['String']['output'];
+  credit_paise: Scalars['Int']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  gst_paise: Scalars['Int']['output'];
+  gst_pct: Scalars['Float']['output'];
+  id: Scalars['ID']['output'];
+  method: VenuePlanPaymentMethod;
+  note: Scalars['String']['output'];
+  paid_at?: Maybe<Scalars['String']['output']>;
+  plan: VenuePlanKey;
+  price_paise: Scalars['Int']['output'];
+  /** The admin who recorded the money; null for an online payment. */
+  recorded_by_id?: Maybe<Scalars['ID']['output']>;
+  /** The Razorpay payment id, or the reference an admin recorded. */
+  reference: Scalars['String']['output'];
+  starts_at?: Maybe<Scalars['String']['output']>;
+  status: VenuePlanPurchaseStatus;
+  total_paise: Scalars['Int']['output'];
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenuePlanPurchaseInput = {
+  plan: VenuePlanKey;
+  venue_id: Scalars['ID']['input'];
+};
+
+export type VenuePlanPurchaseStatus =
+  | 'PAID'
+  | 'PENDING'
+  /** Paid for a plan below the one the venue already has; Duncit decides what happens. */
+  | 'REVIEW';
+
+export type VenuePlanQuote = {
+  __typename?: 'VenuePlanQuote';
+  /** The unused part of the running plan, taken off an upgrade. */
+  credit_paise: Scalars['Int']['output'];
+  gst_paise: Scalars['Int']['output'];
+  gst_pct: Scalars['Float']['output'];
+  move: VenuePlanMove;
+  plan: VenuePlanKey;
+  price_paise: Scalars['Int']['output'];
+  total_paise: Scalars['Int']['output'];
+};
+
+export type VenuePlanState =
+  | 'ACTIVE'
+  /** The last paid plan ended. The venue is on Free until it pays again. */
+  | 'EXPIRED'
+  | 'FREE';
+
+export type VenuePlanStatus = {
+  __typename?: 'VenuePlanStatus';
+  days_left?: Maybe<Scalars['Int']['output']>;
+  ends_at?: Maybe<Scalars['String']['output']>;
+  features: Array<Scalars['String']['output']>;
+  /** The running plan, or the one that ended. */
+  last_plan?: Maybe<VenuePlanKey>;
+  /** A higher plan was picked and its money has not been received. */
+  payment_pending: Scalars['Boolean']['output'];
+  /** The plan whose features work right now. */
+  plan: VenuePlanKey;
+  /** The plan picked at onboarding or by the owner. */
+  requested_plan?: Maybe<VenuePlanKey>;
+  starts_at?: Maybe<Scalars['String']['output']>;
+  status: VenuePlanState;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenuePlanUsage = {
+  __typename?: 'VenuePlanUsage';
+  /** Always 0: counting runs on the venue's own phones. */
+  camera_ai_cost_usd: Scalars['Float']['output'];
+  cameras: Scalars['Int']['output'];
+  devices: Scalars['Int']['output'];
+  from: Scalars['String']['output'];
+  owner_ai: VenuePlanOwnerAi;
+  pos_bills: Scalars['Int']['output'];
+  pos_sales_paise: Scalars['Float']['output'];
+  qr_orders: Scalars['Int']['output'];
+  qr_sales_paise: Scalars['Float']['output'];
+  staff_tasks: Scalars['Int']['output'];
+  tables: Scalars['Int']['output'];
+  to: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+  visitors_in: Scalars['Int']['output'];
+  visitors_out: Scalars['Int']['output'];
+};
+
 /** One pod booked at a venue the caller owns (Partners → Venues → Pods). */
 export type VenuePod = {
   __typename?: 'VenuePod';
@@ -83829,6 +84752,8 @@ export type VenuePosDiscountKind =
 export type VenuePosDish = {
   __typename?: 'VenuePosDish';
   available: Scalars['Boolean']['output'];
+  /** The barcode a register scans to add this dish. Null when it has none. */
+  barcode?: Maybe<Scalars['String']['output']>;
   category: Scalars['String']['output'];
   diet: VenueFoodDiet;
   id: Scalars['ID']['output'];
@@ -83847,6 +84772,47 @@ export type VenuePosDishSize = {
   name: Scalars['String']['output'];
   price_paise: Scalars['Int']['output'];
 };
+
+/** One row of the counter's activity log. Rows are written by the server and never changed. */
+export type VenuePosEvent = {
+  __typename?: 'VenuePosEvent';
+  /** Who did it: Owner, Duncit staff, the device's name, or System. */
+  actor: Scalars['String']['output'];
+  /** The money it was about, in paise, when there is any. */
+  amount_paise?: Maybe<Scalars['Int']['output']>;
+  /** The manager whose PIN approved it, when one did. */
+  approved_by?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** The bill it was about, when there is one. */
+  order_no?: Maybe<Scalars['String']['output']>;
+  type: VenuePosEventType;
+};
+
+/** What a row of the counter's activity log records. */
+export type VenuePosEventType =
+  | 'DISCOUNT_APPLIED'
+  | 'LINE_VOIDED'
+  | 'OFFLINE_SYNCED'
+  | 'ORDER_CREATED'
+  | 'ORDER_MERGED'
+  | 'ORDER_PAID'
+  | 'ORDER_VOIDED'
+  | 'PAYMENT_CONFIRMED'
+  | 'PAYMENT_FAILED'
+  | 'PAYMENT_STARTED'
+  | 'REFUND_APPROVED'
+  | 'REFUND_FAILED'
+  | 'REFUND_PROCESSED'
+  | 'REFUND_REJECTED'
+  | 'REFUND_REQUESTED'
+  | 'REGISTER_SAVED'
+  | 'SHIFT_CLOSED'
+  | 'SHIFT_OPENED'
+  | 'STAFF_PIN_LOCKED'
+  | 'STAFF_PIN_SET'
+  | 'STAFF_REMOVED'
+  | 'STAFF_SAVED';
 
 export type VenuePosKotResult = {
   __typename?: 'VenuePosKotResult';
@@ -84053,6 +85019,8 @@ export type VenuePosPayment = {
   created_at: Scalars['String']['output'];
   failed_reason?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
+  /** The items it was for when the guests split by item; empty otherwise. */
+  line_ids: Array<Scalars['ID']['output']>;
   method: VenuePosPaymentMethod;
   qr_close_by?: Maybe<Scalars['String']['output']>;
   /** The UPI QR to show, while it can still be paid. */
@@ -84925,6 +85893,8 @@ export type VenueTableDetail = {
   id: Scalars['ID']['output'];
   label: Scalars['String']['output'];
   occupied_since?: Maybe<Scalars['String']['output']>;
+  /** The newest open or held bill at the table; null when there is none, or for a device that does not bill. */
+  open_order?: Maybe<VenueTableOpenOrder>;
   open_tasks: Array<VenueStaffTaskKind>;
   qr_token: Scalars['String']['output'];
   seats: Scalars['Int']['output'];
@@ -84971,6 +85941,16 @@ export type VenueTableList = {
   floors: Array<Scalars['String']['output']>;
   /** Live tables, by floor and the owner's order. */
   tables: Array<VenueTable>;
+};
+
+/** The bill open at a table: rung up at the counter and not paid or voided yet. */
+export type VenueTableOpenOrder = {
+  __typename?: 'VenueTableOpenOrder';
+  id: Scalars['ID']['output'];
+  order_no: Scalars['String']['output'];
+  /** OPEN or HELD. */
+  status: VenuePosOrderStatus;
+  total_paise: Scalars['Int']['output'];
 };
 
 /** Server-side table page for the shared table engine (venuesTable / myVenuesTable). */

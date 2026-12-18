@@ -30,6 +30,7 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 const on = (...keys: string[]) => keys.map((key) => ({ key, enabled: true }));
+const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
 const T1 = {
   id: 't1',
   label: 'T1',
@@ -37,6 +38,7 @@ const T1 = {
   floor: 'Ground',
   seats: 4,
   status: 'AVAILABLE',
+  status_changed_at: minutesAgo(0),
   status_source: 'STAFF',
 };
 const R1 = {
@@ -46,6 +48,7 @@ const R1 = {
   floor: 'Roof',
   seats: 2,
   status: 'IN_USE',
+  status_changed_at: minutesAgo(65),
   status_source: 'CAMERA',
 };
 const plan = (tables: object[], floors: string[]) => ({ venueTables: { tables, floors } });
@@ -123,9 +126,37 @@ describe('Tables tab: the floor', () => {
     expect(screen.getByText('2 seats')).toBeTruthy();
     expect(within(screen.getByTestId('table-card-status-t1')).getByText('Free')).toBeTruthy();
     expect(within(screen.getByTestId('table-card-status-r1')).getByText('Occupied')).toBeTruthy();
-    expect(screen.getByLabelText('T1, Free')).toBeTruthy();
+    expect(screen.getByLabelText('T1, Free, Just now')).toBeTruthy();
+    expect(screen.getByTestId('table-card-time-r1')).toHaveTextContent('1 h 5 min');
     fireEvent.press(screen.getByTestId('table-card-r1'));
     expect(mockNavigate).toHaveBeenCalledWith('VenueSmartTable', { id: 'r1' });
+  });
+
+  it('counts the shown floor’s tables by status', async () => {
+    mockRoutes.set(VenueSmartTablesDocument, () => plan([T1, R1], ['Ground', 'Roof']));
+    render();
+    expect(await screen.findByTestId('tables-count-AVAILABLE')).toHaveTextContent('Free: 1');
+    expect(screen.getByTestId('tables-count-IN_USE')).toHaveTextContent('Occupied: 1');
+    expect(screen.getByTestId('tables-count-CLEANING')).toHaveTextContent('Needs cleaning: 0');
+    fireEvent.press(screen.getByTestId('floor-chip-Roof'));
+    expect(screen.getByTestId('tables-count-AVAILABLE')).toHaveTextContent('Free: 0');
+  });
+
+  it('moves the time on as the minutes pass', async () => {
+    jest.useFakeTimers({ advanceTimers: true });
+    try {
+      mockRoutes.set(VenueSmartTablesDocument, () =>
+        plan([{ ...T1, status_changed_at: new Date().toISOString() }], ['Ground']),
+      );
+      render();
+      expect(await screen.findByTestId('table-card-time-t1')).toHaveTextContent('Just now');
+      await act(async () => {
+        jest.advanceTimersByTime(2 * 60_000);
+      });
+      expect(screen.getByTestId('table-card-time-t1')).toHaveTextContent('2 min');
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it("shows the camera's word only while table monitoring is on", async () => {

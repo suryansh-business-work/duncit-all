@@ -13,8 +13,10 @@ import { useReread, useSmartHost } from '../common/host';
 import { useSmartAction } from '../common/useSmartAction';
 import StatusSwitcher from './StatusSwitcher';
 import { STATUS_TONE } from './statusTone';
+import TableAutomations from './TableAutomations';
 import TableFormDialog from './TableFormDialog';
 import TableHistory from './TableHistory';
+import TableOpenOrder from './TableOpenOrder';
 import TableQrSection from './TableQrSection';
 import { WEB_DELETE_TABLE, WEB_FLOOR_TABLE } from './tables.documents';
 
@@ -23,7 +25,11 @@ interface Props {
   isOn: SmartFlags['isOn'];
 }
 
-/** One table: what it is (with Edit), its status, its QR (while Table QR is on), its recent activity and Delete. */
+/**
+ * One table: what it is (with Edit), its status, its open bill (while POS is
+ * on), its QR and what it does on its own (while Table QR is on), its recent
+ * activity and Delete.
+ */
 export default function TableDetailBody({ tableId, isOn }: Readonly<Props>) {
   const { t } = useFloorCopy();
   const reread = useReread();
@@ -68,7 +74,13 @@ export default function TableDetailBody({ tableId, isOn }: Readonly<Props>) {
             </CardContent>
           </Card>
           <StatusSwitcher tableId={table.id} status={table.status} onChanged={reload} />
-          {isOn(VENUE_SMART_FLAGS.TABLE_QR) ? <TableQrSection tableId={table.id} label={table.label} code={table.qr_token} onRotated={reload} /> : null}
+          {isOn(VENUE_SMART_FLAGS.POS) ? <TableOpenOrder table={table} /> : null}
+          {isOn(VENUE_SMART_FLAGS.TABLE_QR) ? (
+            <>
+              <TableQrSection tableId={table.id} label={table.label} code={table.qr_token} onRotated={reload} />
+              <TableAutomations table={table} onSaved={refetch} />
+            </>
+          ) : null}
           <TableHistory history={table.history} />
           <DuncitButton
             color="error"

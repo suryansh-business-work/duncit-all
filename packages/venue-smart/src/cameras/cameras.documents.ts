@@ -1,6 +1,7 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 import type {
   SaveVenueCameraSourceInput,
+  VenueCameraNetwork,
   VenueCameraSettingsInput,
   VenueCameraSource,
   VenueCameraStatus,
@@ -92,6 +93,24 @@ export const WEB_CAMERAS: TypedDocumentNode<{ venueCameraSources: { sources: Cam
         kind
         purpose
         status
+      }
+    }
+  }
+`;
+
+/** Which recorder channels already have a camera, read before adding several so none is added twice. */
+export const WEB_RECORDER_CHANNELS: TypedDocumentNode<
+  { venueCameraSources: { sources: { id: string; network?: Pick<VenueCameraNetwork, 'host' | 'channel'> | null }[] } },
+  { venue_id: string }
+> = gql`
+  query VenueSmartRecorderChannels($venue_id: ID!) {
+    venueCameraSources(venue_id: $venue_id) {
+      sources {
+        id
+        network {
+          host
+          channel
+        }
       }
     }
   }

@@ -4,44 +4,36 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
-import {
-  addVenueCameraDefaults,
-  makeAddVenueCameraSchema,
-  toVenueCameraInput,
-} from '@duncit/forms/schemas';
+import { addVenueCameraDefaults, makeAddVenueCameraSchema } from '@duncit/forms/schemas';
 import { anyVenueCameraOn } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { StepProgressBar } from '@/components/StepProgressBar';
 import { VenueCameraKind, VenueCameraPurpose } from '@/generated/graphql/graphql';
-import { graphqlRequest } from '@/services/graphql.client';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
-import { rememberCameraSignIn } from '@/venueSmart/cameras/cameraSignIn';
 
 import { ActionError } from '../devices/LoadStates';
-import { useVenueSmartAction } from '../devices/useVenueSmartAction';
 import { VenueSmartPage } from '../devices/VenueSmartPage';
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
 import { DetailsStep, KindStep, PurposeStep } from './AddCameraSteps';
-import {
-  CAMERA_INPUT_DEFAULTS,
-  kindOptions,
-  purposeOptions,
-  type AddCameraValues,
-} from './cameraCopy';
+import { kindOptions, purposeOptions, type AddCameraValues } from './cameraCopy';
 import { CAMERA_SIGN_IN_DEFAULTS, cameraSignInSchema } from './cameraSignIn.types';
-import { SaveVenueSmartCameraDocument } from './queries';
+import { ChannelResults } from './ChannelResults';
+import { useAddCameras } from './useAddCameras';
 
 const STEPS = ['kind', 'purpose', 'details'] as const;
 
-/** The three steps of adding a camera, as one form; saving opens the new camera to draw its line or zones. */
+/**
+ * The three steps of adding a camera, as one form; saving opens the new camera
+ * to draw its line or zones. Several recorder channels end on how each went.
+ */
 function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useTranslation();
   const isOn = useVenueSmartFlags();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [step, setStep] = useState(1);
-  const action = useVenueSmartAction('saveCamera', t('venueSmartCameras.common.saveFailed'));
+  const cameras = useAddCameras(venueId);
   const schema = useMemo(
     () => makeAddVenueCameraSchema<VenueCameraKind, VenueCameraPurpose>(t).and(cameraSignInSchema),
     [t],
@@ -56,21 +48,22 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
   const [kind, purpose] = useWatch({ control, name: ['kind', 'purpose'] });
   const ready = step === 1 ? kind !== null && kind !== 'THIS_PHONE' : purpose !== null;
 
-  // The sign-in is kept on this phone first (Venue Studio); the camera's input never carries it.
   const save = handleSubmit(async (values) => {
-    const saved = await action.run(async () => {
-      if (!(await rememberCameraSignIn(values))) {
-        throw new Error(t('venueSmartCameras.cameras.form.signInNotKept'));
-      }
-      return graphqlRequest(
-        SaveVenueSmartCameraDocument,
-        { input: toVenueCameraInput(values, venueId, CAMERA_INPUT_DEFAULTS) },
-        { auth: true },
-      );
-    });
-    if (saved) navigation.replace('VenueSmartCamera', { id: saved.saveVenueCameraSource.id });
+    const id = await cameras.add(values);
+    if (id) navigation.replace('VenueSmartCamera', { id });
   });
 
+  if (cameras.results) {
+    return (
+      <ChannelResults
+        results={cameras.results}
+        busy={cameras.busy}
+        error={cameras.error}
+        onRetry={() => void save()}
+        onDone={() => navigation.goBack()}
+      />
+    );
+  }
   return (
     <YStack gap={16}>
       <StepProgressBar
@@ -104,7 +97,7 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
           purpose={purpose}
         />
       ) : null}
-      <ActionError message={action.error} testID="venue-smart-camera-save-error" />
+      <ActionError message={cameras.error} testID="venue-smart-camera-save-error" />
       <XStack gap={12}>
         {step > 1 ? (
           <YStack flex={1}>
@@ -127,7 +120,7 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
             )}
             fullWidth
             disabled={step < STEPS.length && !ready}
-            loading={action.busy}
+            loading={cameras.busy}
             onPress={step === STEPS.length ? () => void save() : () => setStep(step + 1)}
           />
         </YStack>

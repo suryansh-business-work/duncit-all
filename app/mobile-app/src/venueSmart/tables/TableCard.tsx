@@ -1,7 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-import { venueTableStatusKey } from '@duncit/utils';
+import { venueTableStatusKey, venueTableTimeInStatus } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -12,21 +12,25 @@ import { STATUS_TONE, type FloorTable } from './tableModel';
 
 interface Props {
   table: FloorTable;
+  /** The time now, in ms: how long the table has been in its status is counted to it. */
+  now: number;
   /** A camera set it in use and table monitoring is on. */
   cameraSaysOccupied: boolean;
   onOpen: (id: string) => void;
 }
 
-/** One table on the floor: its name, seats, area and status; a tap opens it. */
-export function TableCard({ table, cameraSaysOccupied, onOpen }: Readonly<Props>) {
+/** One table on the floor: its name, seats, area, status and for how long; a tap opens it. */
+export function TableCard({ table, now, cameraSaysOccupied, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const status = t(venueTableStatusKey(table.status));
+  const since = venueTableTimeInStatus(table.status_changed_at, now);
+  const time = t(since.key, { vars: since.vars });
   return (
     <SurfaceCard
       testID={`table-card-${table.id}`}
       role="button"
-      aria-label={t('venueSmartFloor.tables.open', { vars: { name: table.label, status } })}
+      aria-label={t('venueSmartFloor.tables.open', { vars: { name: table.label, status, time } })}
       tabIndex={0}
       onPress={() => onOpen(table.id)}
       pressStyle={PRESS_STYLE.surface}
@@ -47,6 +51,9 @@ export function TableCard({ table, cameraSaysOccupied, onOpen }: Readonly<Props>
         </Text>
       </XStack>
       <StatusBadge status={table.status} testID={`table-card-status-${table.id}`} />
+      <Text testID={`table-card-time-${table.id}`} fontSize={13} color="$muted">
+        {time}
+      </Text>
       {cameraSaysOccupied ? (
         <XStack testID={`table-card-camera-${table.id}`} alignItems="center" gap={4}>
           <MaterialIcons name="videocam" size={14} color={muted} />

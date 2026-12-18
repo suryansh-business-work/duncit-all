@@ -1,9 +1,11 @@
 import { z } from 'zod';
+import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { parseInput } from '@modules/venues/venueDevice/venueSmart.shared';
 import { fail } from '@modules/venues/venueFood/venueFoodOrder.shared';
+import { venuePlanIncludes } from '@modules/venues/venuePlan/venuePlan.gate';
 import { QR_OPEN_BUCKET_SECONDS, QR_TOKEN_PATTERN, VENUE_STAFF_CALL_OFF } from './venueTable.constants';
-import { VenueTableModel } from './venueTable.model';
+import { VenueTableModel, type IVenueTable } from './venueTable.model';
 import { raiseStaffTask, recordTableEventOnce } from './venueTable.status';
 
 /**
@@ -17,6 +19,10 @@ const tokenSchema = z.string({ error: 'This table code is not valid' }).trim().r
 
 const tableByToken = (token: string) =>
   VenueTableModel.findOne({ qr_token: token, active: true }).select('venue_id label area automations');
+
+/** Whether a guest may call staff: the table takes calls and the venue's plan has them. The guest is never told about plans; the menu opens either way. */
+const takesCalls = async (table: Pick<IVenueTable, 'venue_id' | 'automations'>) =>
+  table.automations.notify_staff && (await venuePlanIncludes(table.venue_id.toHexString(), VENUE_SMART_FLAG.TABLE_QR));
 
 export const venueTableGuestService = {
   /** The venue and table a QR names, or null for a sticker that no longer works. Counts one "QR menu opened" per table per two minutes. */
@@ -42,7 +48,7 @@ export const venueTableGuestService = {
       venue_name: venue.venue_name,
       table_label: table.label,
       table_area: table.area,
-      can_call_staff: table.automations.notify_staff,
+      can_call_staff: await takesCalls(table),
     };
   },
 
@@ -51,7 +57,7 @@ export const venueTableGuestService = {
     const token = parseInput(tokenSchema, tokenRaw);
     const table = await tableByToken(token);
     if (!table) return fail('NOT_FOUND', 'This table code is not valid');
-    if (!table.automations.notify_staff) return fail(VENUE_STAFF_CALL_OFF, 'This venue does not take staff calls from the table');
+    if (!(await takesCalls(table))) return fail(VENUE_STAFF_CALL_OFF, 'This venue does not take staff calls from the table');
     const { task, created } = await raiseStaffTask(table, 'SERVICE_CALL', 'GUEST_QR');
     if (created) {
       await recordTableEventOnce({

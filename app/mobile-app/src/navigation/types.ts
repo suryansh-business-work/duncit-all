@@ -304,8 +304,9 @@ export type RootStackParamList = {
   HostPage: { handle: string };
   PostDetail: { postId: string };
   Follow: { userId: string; tab: 'followers' | 'following' };
-  /** `table` is a table sticker's (`?table=5`): the food checkout starts with it filled in. */
-  VenueDetails: { venueId: string; table?: string };
+  /** `table` is a table sticker's (`?table=5`): the food checkout starts with it filled in.
+   * `qr` is a Venue Smart table's own token (`?qr=…`): it lets the guest call a staff member. */
+  VenueDetails: { venueId: string; table?: string; qr?: string };
   /** /venue/:venueId/food-order/:orderId — a food order placed from the venue's menu;
    * `key` is the order's access key, riding in the link as `?key=`; `feedback`
    * (`?feedback=1`, the "rate your order" link) opens the screen on its rating card. */

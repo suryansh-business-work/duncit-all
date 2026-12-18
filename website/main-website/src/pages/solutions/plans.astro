@@ -1,0 +1,75 @@
+---
+// duncit.com/solutions/plans: the yearly plans for a venue. Prices are the
+// Venues console's (venuePlans) at build time; what each plan gives is
+// VENUE_PLAN_GROUPS in @duncit/utils, the list every app reads, and the words
+// are the shared `venuePlans.*`.
+import PageLayout from '../../layouts/PageLayout.astro';
+import Block from '../../components/page/Block.astro';
+import CtaBand from '../../components/page/CtaBand.astro';
+import PillLink from '../../components/page/PillLink.astro';
+import PlanCards from '../../components/plans/PlanCards.astro';
+import PlanShot from '../../components/plans/PlanShot.astro';
+import PlanTable from '../../components/plans/PlanTable.astro';
+import { PLAN_SHOWCASE, VENUE_FEATURES_PATH } from '../../lib/venue-features';
+import { fetchVenuePlans } from '../../lib/site-data';
+import { getTranslator } from '../../lib/i18n';
+
+const { t } = await getTranslator();
+const p = (key: string) => t(`venuePlans.page.${key}`);
+const offers = await fetchVenuePlans();
+const steps = (['register', 'choose', 'pay', 'start'] as const).map((key, index) => ({
+  number: index + 1,
+  title: p(`steps.${key}.title`),
+  text: p(`steps.${key}.text`),
+}));
+---
+
+<PageLayout
+  heading={p('heading')}
+  description={p('metaDescription')}
+  eyebrow={p('eyebrow')}
+  intro={p('intro')}
+  heroImage="https://images.unsplash.com/photo-1770739539412-d9e1021429cf?w=1600&q=80&auto=format&fit=crop"
+  wide
+>
+  <Block title={t('venuePlans.screen.title')} text={p('kitNote')}>
+    <PlanCards offers={offers} />
+  </Block>
+
+  <Block title={p('showHeading')} text={p('demoNote')}>
+    <div class="grid gap-5 md:grid-cols-3">
+      {PLAN_SHOWCASE.map((shot) => <PlanShot shot={shot} />)}
+    </div>
+    <p class="mt-8">
+      <PillLink href={VENUE_FEATURES_PATH} label={t('venuePlans.actions.seeFeatures')} variant="ink" />
+    </p>
+  </Block>
+
+  <Block kicker={p('tableKicker')} title={p('tableHeading')}>
+    <PlanTable offers={offers} />
+  </Block>
+
+  <Block title={p('faqHeading')}>
+    <ol data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((step) => (
+          <li data-reveal class="flex h-full flex-col gap-3 rounded-card border border-line bg-surface p-6 shadow-soft">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink font-head font-extrabold text-cream" aria-hidden="true">
+              {step.number}
+            </span>
+            <h3 class="font-head text-lg font-extrabold tracking-tight text-ink">{step.title}</h3>
+            <p class="text-[0.95rem] leading-relaxed text-ink-soft">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Block>
+
+  <CtaBand title={p('ctaHeading')} icon="fa-comments">
+    {p('ctaText')}
+    <Fragment slot="actions">
+      <PillLink href="/contact" label={p('ctaButton')} />
+      <PillLink href="/solutions" label={t('website.main.solutions.backToAll')} icon="fa-table-cells-large" variant="soft" />
+    </Fragment>
+  </CtaBand>
+</PageLayout>

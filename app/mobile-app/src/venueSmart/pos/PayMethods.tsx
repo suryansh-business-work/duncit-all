@@ -12,7 +12,13 @@ import { money } from './money';
 export type PayMethod = 'UPI' | 'CASH' | 'CARD';
 
 /** What to open: a method's step, or a waiting UPI QR again. */
-export type PayStep = { method: PayMethod; amount: number; paymentId?: string } | null;
+export type PayStep = {
+  method: PayMethod;
+  amount: number;
+  paymentId?: string;
+  /** The items it is for, when the bill is split by item. */
+  lineIds?: string[];
+} | null;
 
 const ICONS: Record<PayMethod, ComponentProps<typeof MaterialIcons>['name']> = {
   UPI: 'qr-code-2',

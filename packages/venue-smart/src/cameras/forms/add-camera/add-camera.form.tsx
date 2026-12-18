@@ -73,7 +73,7 @@ export default function AddCameraForm({ venueId, devicesOn, kinds, purposes, bus
               />
             )}
           />
-          {network ? <NetworkFields control={control} kind={kind} /> : null}
+          {network ? <NetworkFields control={control} setValue={setValue} kind={kind} adding /> : null}
         </Stack>
       ) : null}
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>

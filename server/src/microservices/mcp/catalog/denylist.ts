@@ -10,6 +10,7 @@ import { wordsOf } from './naming';
 
 /** Named one by one, each with its reason. */
 const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
+  ['strategicExport', 'served by strategic_export_report as a private link that saves the file for 10 minutes'],
   ['waMessageMedia', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   ['waSaveConfig', 'takes the WhatsApp gateway key: the server mints and keeps it by itself'],
   ['waGenerateApiKey', 'takes the WhatsApp gateway master key: the server mints and keeps its key by itself'],
@@ -104,6 +105,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['approveVenuePosRefund', 'run at the venue’s counter by the person taking the money'],
   ['rejectVenuePosRefund', 'run at the venue’s counter by the person taking the money'],
   ['setVenueStaffPin', 'passwords are set by the person'],
+  // Venue plans: the owner pays in Razorpay's own sheet, and only a person who has seen the money says it came.
+  ['startVenuePlanPurchase', PAYMENT_SHEET_REASON],
+  ['confirmVenuePlanPurchase', PAYMENT_SHEET_REASON],
+  ['recordVenuePlanPayment', 'a person who has seen the money records it, in the Venues console'],
   ['saveVenueRegister', 'who may do what is decided by a person'],
   ['setVenueKotStatus', 'moved by a signed-in screen with its own session'],
   ['syncVenuePosOfflineSales', 'reported by a venue’s paired device on its own session'],

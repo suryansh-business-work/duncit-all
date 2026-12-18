@@ -11,6 +11,7 @@ import type {
   VenuePrinterType,
   VenueShiftStatus,
   VenueStaffRole,
+  VenueTableStatus,
 } from '@duncit/gql-types';
 
 /** The shapes the counter reads — only the fields its pages show (venuePos.schema.ts). */
@@ -24,6 +25,7 @@ export interface PosRegister {
   settings: {
     manager_approval: boolean;
     print_receipt_after_payment: boolean;
+    barcode_scanner: boolean;
     receipt_printer: { type: VenuePrinterType; width: number; name: string } | null;
     card_terminal: { label: string; paired: boolean } | null;
   };
@@ -38,6 +40,8 @@ export interface PosDish {
   id: string;
   name: string;
   category: string;
+  image_url: string | null;
+  barcode: string | null;
   price_paise: number;
   station: VenueFoodStation;
   available: boolean;
@@ -75,6 +79,8 @@ export interface PosPayment {
   qr_image_url: string | null;
   qr_close_by: string | null;
   change_paise: number | null;
+  /** The bill's items this payment was for, when the guests split it by item. */
+  line_ids: string[];
 }
 
 export interface PosRefund {
@@ -94,6 +100,8 @@ export interface PosOrder {
   table_id: string | null;
   table_label: string | null;
   guests: number;
+  /** For the kitchen, about the whole order. */
+  note: string | null;
   status: VenuePosOrderStatus;
   register_id: string;
   lines: PosLine[];
@@ -150,7 +158,9 @@ export interface PosShift {
   opening_cash_paise: number;
   opened_at: string;
   closed_at: string | null;
-  totals: { upi_paise: number; cash_paise: number; card_paise: number; total_paise: number } | null;
+  /** Bills paid on this shift. */
+  order_count: number;
+  totals: { upi_paise: number; cash_paise: number; card_paise: number; total_paise: number; cash_refunds_paise: number } | null;
   pending_upi: number;
   expected_cash_paise: number | null;
   counted_cash_paise: number | null;
@@ -173,12 +183,16 @@ export interface PosKot {
   status: VenueKotStatus;
   table_label: string | null;
   order_no: string;
+  note: string | null;
   lines: { line_id: string; name: string; size: string | null; modifiers: string[]; note: string | null; qty: number }[];
 }
 
 export interface PosTable {
   id: string;
   label: string;
+  floor: string;
+  seats: number;
+  status: VenueTableStatus;
   active: boolean;
 }
 

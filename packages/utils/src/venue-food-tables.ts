@@ -47,6 +47,78 @@ export function foodTablesFromCount(count: number, limit: number): string {
   return foodTablesText(Array.from({ length: total }, (_, index) => String(index + 1)));
 }
 
+/**
+ * The query parameter a Venue Smart table sticker carries beside the label: the
+ * table's own token (the server's TABLE_QR_PARAM), which lets the guest call a
+ * staff member. Stickers printed from the plain table list have no token.
+ */
+export const FOOD_TABLE_QR_PARAM = 'qr';
+
+/** No table token is longer than this; anything after it is not ours to send. */
+const FOOD_TABLE_QR_MAX = 64;
+
+/** The table token a guest's link carries: the first value, trimmed and cut. '' when there is none. */
+export function foodTableQrFromParam(raw: unknown): string {
+  const value: unknown = Array.isArray(raw) ? raw[0] : raw;
+  return typeof value === 'string' ? value.trim().slice(0, FOOD_TABLE_QR_MAX) : '';
+}
+
+/** What a table token names, or null for a sticker that no longer works. */
+export interface VenueTableByQr {
+  venue_id: string;
+  table_label: string;
+  can_call_staff: boolean;
+}
+
+export const VENUE_TABLE_BY_QR_QUERY = /* GraphQL */ `
+  query VenueTableByQr($qrToken: String!) {
+    venueTableByQr(qr_token: $qrToken) {
+      venue_id
+      table_label
+      can_call_staff
+    }
+  }
+`;
+
+/** What a guest's staff call answered. */
+export interface VenueStaffCallResult {
+  called: boolean;
+  /** A call for this table was already waiting for staff. */
+  already_called: boolean;
+}
+
+export const CALL_VENUE_STAFF_MUTATION = /* GraphQL */ `
+  mutation CallVenueStaff($qrToken: String!) {
+    callVenueStaff(qr_token: $qrToken) {
+      called
+      already_called
+    }
+  }
+`;
+
+/**
+ * Whether the menu page offers "Call a staff member": the sticker works, it is
+ * this venue's, and the table takes calls (the server's answer is the gate).
+ */
+export const canCallVenueStaff = (table: Readonly<VenueTableByQr> | null | undefined, venueId: string): table is VenueTableByQr =>
+  table?.venue_id === venueId && table.can_call_staff;
+
+/** What the guest reads after a call went through. */
+export const staffCallResultKey = (result: Readonly<VenueStaffCallResult>): string =>
+  result.already_called ? 'mweb.venueFood.callStaff.already' : 'mweb.venueFood.callStaff.sent';
+
+const STAFF_CALL_ERROR_KEYS: Readonly<Record<string, string>> = {
+  RATE_LIMITED: 'mweb.venueFood.callStaff.tooMany',
+  VENUE_STAFF_CALL_OFF: 'mweb.venueFood.callStaff.off',
+  FEATURE_DISABLED: 'mweb.venueFood.callStaff.off',
+  NOT_FOUND: 'mweb.venueFood.callStaff.invalid',
+  BAD_USER_INPUT: 'mweb.venueFood.callStaff.invalid',
+};
+
+/** What the guest reads when a call did not go through, by the server's error code. */
+export const staffCallErrorKey = (code: string | null | undefined): string =>
+  STAFF_CALL_ERROR_KEYS[code ?? ''] ?? 'mweb.venueFood.callStaff.failed';
+
 /** A table label longer than the checkout field holds — the form refuses it. */
 export const isFoodTableTooLong = (label: string): boolean => label.length > FOOD_ORDER_LIMITS.tableMax;
 

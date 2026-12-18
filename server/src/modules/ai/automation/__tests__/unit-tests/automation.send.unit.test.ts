@@ -2,7 +2,7 @@ import { aisensyService } from '@modules/platform/aisensy/aisensy.service';
 import { resolveCampaign } from '@modules/crm/marketing/waCampaign.template';
 import { WaMessageLogModel } from '@modules/platform/whatsapp/waMessageLog.model';
 import { emailTemplateService } from '@modules/content/emailTemplate/emailTemplate.service';
-import { sendHtmlEmail } from '@services/email/email.service';
+import { emailPreviewVars, sendHtmlEmail } from '@services/email/email.service';
 import { logs } from '@observability/log';
 import { previewTemplate, sendEmailStep, sendWhatsappStep, WA_AUTOMATION_EVENT } from '../../automation.send';
 import { noteSend } from '../../bot/bot.send';
@@ -16,7 +16,7 @@ jest.mock('@modules/platform/whatsapp/waMessageLog.model', () => ({ WaMessageLog
 jest.mock('@modules/content/emailTemplate/emailTemplate.service', () => ({
   emailTemplateService: { render: jest.fn() },
 }));
-jest.mock('@services/email/email.service', () => ({ sendHtmlEmail: jest.fn() }));
+jest.mock('@services/email/email.service', () => ({ emailPreviewVars: jest.fn(), sendHtmlEmail: jest.fn() }));
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn(), error: jest.fn(), info: jest.fn() } } }));
 // The bot log and chat state are bot.send's own (bot.send.unit.test.ts); here only that each send is noted.
 jest.mock('../../bot/bot.send', () => ({ noteSend: jest.fn() }));
@@ -29,6 +29,7 @@ const mockResolve = resolveCampaign as jest.Mock;
 const mockLogCreate = WaMessageLogModel.create as jest.Mock;
 const mockRender = emailTemplateService.render as jest.Mock;
 const mockSendEmail = sendHtmlEmail as jest.Mock;
+const mockChrome = emailPreviewVars as jest.Mock;
 const mockWarn = logs.server.warn as jest.Mock;
 const mockNote = noteSend as jest.Mock;
 
@@ -245,6 +246,7 @@ describe('sendEmailStep', () => {
     ctx(data, { node: { id: 'e1', kind: 'send_email', x: 0, y: 0, data }, ...over });
 
   beforeEach(() => {
+    mockChrome.mockResolvedValue({});
     mockRender.mockResolvedValue({ subject: 'Template subject', html: '<p>hi</p>', errors: [] });
   });
 
@@ -257,6 +259,20 @@ describe('sendEmailStep', () => {
   it('renders the template with the contact name plus rendered node vars', async () => {
     await sendEmailStep(emailCtx({ template_slug: 'welcome', vars: { pod: '{{pod.title}}', blank: null } }, { live: false }));
     expect(mockRender).toHaveBeenCalledWith('welcome', { name: 'Asha', pod: 'Sunday Hike', blank: '' });
+  });
+
+  it('fills the header, footer and app links for this contact, under the values the step sets', async () => {
+    mockChrome.mockResolvedValue({ ios_app_url: 'https://duncit.com/ios', name: 'nobody', app_name: 'Duncit' });
+    mockSendEmail.mockResolvedValue({ skipped: false, entryName: 'Box' });
+    await sendEmailStep(emailCtx({ template_slug: 'welcome', vars: { app_name: 'Club night' } }));
+    expect(mockChrome).toHaveBeenCalledWith({ to: 'asha@x.com' });
+    expect(mockRender).toHaveBeenCalledWith('welcome', {
+      ios_app_url: 'https://duncit.com/ios',
+      name: 'Asha',
+      app_name: 'Club night',
+    });
+    // The log keeps only what the step supplied, never the shared values.
+    expect(mockSendEmail.mock.calls[0][0].vars).toEqual({ name: 'Asha', app_name: 'Club night' });
   });
 
   it('fails with the first render error and never sends', async () => {

@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
-import { useQuery } from '@apollo/client/react';
-import { Box, Stack, Typography } from '@mui/material';
+import { useMemo, useState } from 'react';
+import { useApolloClient, useQuery } from '@apollo/client/react';
+import { Box, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import type { VenuePosOrderStatus } from '@duncit/gql-types';
-import { DuncitTable, clientTableFetch, dateColumn, type DuncitColumn } from '@duncit/table';
+import { DuncitTable, clientTableFetch, dateColumn, type DuncitColumn, type TableFetch } from '@duncit/table';
 import { DuncitTabs, tabPanelProps } from '@duncit/tabs';
+import { VENUE_POS_BILL_PERIODS, VENUE_POS_BILLS_PAGE, VENUE_POS_SEARCH_MAX, venuePosBillsSince, venuePosPeriodKey, type VenuePosBillPeriod } from '@duncit/utils';
 import { POS_ORDERS } from '../pos.documents';
 import type { PosOrderRow } from '../pos.types';
 import { ORDER_TYPE_KEY } from '../bill/orderType';
@@ -22,26 +23,35 @@ interface Props {
 }
 
 const TAB_PREFIX = 'pos-bills';
-/** POS_LIMITS.pageSizeMax: a day's bills in one read. */
-const PAGE_SIZE = 100;
 const STATUSES: readonly VenuePosOrderStatus[] = ['OPEN', 'HELD', 'PAID', 'VOID'];
+const isLive = (status: VenuePosOrderStatus) => status === 'OPEN' || status === 'HELD';
 const COUNT_KEY = { OPEN: 'open', HELD: 'held', PAID: 'paid', VOID: 'void' } as const;
 const getRowId = (row: PosOrderRow) => row.id;
+const rowsOf = (data?: { venuePosOrders: { items: PosOrderRow[] } }) => data?.venuePosOrders.items ?? [];
+const searchOf = (row: PosOrderRow) => [row.order_no, row.table_label].filter(Boolean).join(' ');
 
-/** The day's bills by state — open, held, paid today, voided today — each tab with its count; a row puts that bill on the desk. */
+/** The bills by state — open, held, paid, voided — each tab with its count, the closed ones as far back as picked; a row puts that bill on the desk. */
 export default function BillsList({ venueId, symbol, onOpen, tab }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   const reread = useReread();
-  const plain = useMemo(() => STATUSES.map((status) => ({ value: status, label: t(`venueSmartWebPos.bills.${status}`), testId: `pos-bills-tab-${status}` })), [t]);
+  const client = useApolloClient();
+  const [period, setPeriod] = useState<VenuePosBillPeriod>('TODAY');
+  const plain = useMemo(() => {
+    const closed = period === 'TODAY' ? '' : '_SINCE';
+    const tabKey = (status: VenuePosOrderStatus, suffix: string) => `venueSmartWebPos.bills.${status}${suffix}`;
+    return STATUSES.map((status) => ({ value: status, label: t(tabKey(status, isLive(status) ? '' : closed)), testId: `pos-bills-tab-${status}` }));
+  }, [t, period]);
   const tabs = useToolTab<VenuePosOrderStatus>({ items: plain, fallback: 'OPEN', control: tab });
-  const { data, previousData, error, refetch } = useQuery(POS_ORDERS, {
-    variables: { venue_id: venueId, status: tabs.value, page_size: PAGE_SIZE },
-    fetchPolicy: 'cache-and-network',
-  });
+  const variables = useMemo(
+    () => ({ venue_id: venueId, status: tabs.value, since: venuePosBillsSince(period, new Date()), page_size: VENUE_POS_BILLS_PAGE }),
+    [venueId, tabs.value, period],
+  );
+  const { data, previousData, error, refetch } = useQuery(POS_ORDERS, { variables, fetchPolicy: 'cache-and-network' });
   const counts = (data ?? previousData)?.venuePosOrders.counts;
   const items = counts ? plain.map((item) => ({ ...item, label: `${item.label} (${counts[COUNT_KEY[item.value]]})` })) : plain;
-  const rows = useMemo(() => data?.venuePosOrders.items ?? [], [data]);
-  const open = tabs.value === 'OPEN' || tabs.value === 'HELD';
+  const rows = useMemo(() => rowsOf(data), [data]);
+  const total = data?.venuePosOrders.total ?? 0;
+  const open = isLive(tabs.value);
 
   const columns = useMemo<DuncitColumn<PosOrderRow>[]>(
     () => [
@@ -54,7 +64,17 @@ export default function BillsList({ venueId, symbol, onOpen, tab }: Readonly<Pro
     ],
     [t, symbol, open],
   );
-  const fetchRows = useMemo(() => clientTableFetch(rows, (row) => `${row.order_no} ${row.table_label ?? ''}`, columns), [rows, columns]);
+  const fetchRows = useMemo<TableFetch<PosOrderRow>>(() => {
+    const here = clientTableFetch(rows, searchOf, columns);
+    if (total <= rows.length) return here;
+    // More bills than were read: a search asks the server, which looks through all of them.
+    return async (q) => {
+      const search = q.search.trim().slice(0, VENUE_POS_SEARCH_MAX);
+      if (search === '') return here(q);
+      const found = await client.query({ query: POS_ORDERS, variables: { ...variables, search }, fetchPolicy: 'network-only' });
+      return clientTableFetch(rowsOf(found.data), searchOf, columns)({ ...q, search: '' });
+    };
+  }, [rows, total, columns, client, variables]);
 
   return (
     <Stack spacing={1} component="section" aria-labelledby="pos-bills-heading" data-testid="pos-bills">
@@ -63,6 +83,24 @@ export default function BillsList({ venueId, symbol, onOpen, tab }: Readonly<Pro
       </Typography>
       <DuncitTabs {...tabs} items={items} idPrefix={TAB_PREFIX} aria-label={t('venueSmartWebPos.bills.tabsLabel')} searchable={false} />
       <Box {...tabPanelProps(TAB_PREFIX, tabs.value)}>
+        {open ? null : (
+          <ToggleButtonGroup
+            exclusive
+            size="small"
+            value={period}
+            onChange={(_, next: VenuePosBillPeriod | null) => {
+              if (next) setPeriod(next);
+            }}
+            aria-label={t('venueSmartPos.home.periodLabel')}
+            sx={{ mb: 1 }}
+          >
+            {VENUE_POS_BILL_PERIODS.map((each) => (
+              <ToggleButton key={each} value={each} data-testid={`pos-bills-period-${each}`}>
+                {t(venuePosPeriodKey(each))}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
+        )}
         <LoadState loading={!data} error={data ? null : error} onRetry={reread(refetch, 'pos.bills')} testId="pos-bills">
           <DuncitTable
             key={tabs.value}
@@ -75,6 +113,11 @@ export default function BillsList({ venueId, symbol, onOpen, tab }: Readonly<Pro
             searchPlaceholder={t('venueSmartWebPos.bills.search')}
             ariaLabel={t('venueSmartWebPos.bills.heading')}
           />
+          {total > rows.length ? (
+            <Typography variant="body2" color="text.secondary" data-testid="pos-bills-latest">
+              {t('venueSmartPos.home.latest', { vars: { shown: rows.length, total } })}
+            </Typography>
+          ) : null}
         </LoadState>
       </Box>
     </Stack>

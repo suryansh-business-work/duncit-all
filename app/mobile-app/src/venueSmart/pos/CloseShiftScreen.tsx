@@ -24,6 +24,7 @@ import { ErrorLine } from './PosBits';
 import { PosFooter, PosPage, PosScroll } from './PosPage';
 import { PosStates } from './PosStates';
 import { VsPosShiftDocument } from './queries';
+import { ShareShift } from './ShareShift';
 import { closedDifference, countedDifference, expectedCash } from './shiftMath';
 import { Difference, ShiftSummary, UnsyncedNote } from './ShiftSummary';
 import { usePosLoad } from './usePosLoad';
@@ -123,13 +124,16 @@ function CloseView({ venueId, shift, setShift }: Readonly<ViewProps>) {
       <PosFooter>
         <ErrorLine testID="pos-close-error" message={write.error} />
         {closed ? (
-          <DuncitButton
-            testID="pos-close-done"
-            label={t('venueSmartPos.common.done')}
-            size="lg"
-            fullWidth
-            onPress={backToPos}
-          />
+          <>
+            <ShareShift shift={shift} testID="pos-close-share" />
+            <DuncitButton
+              testID="pos-close-done"
+              label={t('venueSmartPos.common.done')}
+              size="lg"
+              fullWidth
+              onPress={backToPos}
+            />
+          </>
         ) : (
           <DuncitButton
             testID="pos-close-submit"

@@ -1,11 +1,15 @@
+import { Share } from 'react-native';
 import { useWatch, type Control, type UseFormSetValue } from 'react-hook-form';
 import { YStack } from 'tamagui';
 
+import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import { ToggleRow } from '@/components/ToggleRow';
 import { useTranslation } from '@/hooks/useTranslation';
+import { fireAndForget } from '@/utils/fire-and-forget';
 
 import { ChoiceChips } from './ChoiceChips';
+import { testReceiptText } from './printText';
 import { PRINTER_TYPES, PRINTER_WIDTHS, SETUP_LIMITS, type RegisterValues } from './setupForms';
 
 interface Props {
@@ -16,10 +20,26 @@ interface Props {
 /** The till's receipt printer (type, paper, name, print after payment) and its card machine, each switched on first. */
 export function RegisterDeviceFields({ control, setValue }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [printer, printerType, printerWidth, printAfterPay, terminal, terminalPaired] = useWatch({
-    control,
-    name: ['printer', 'printerType', 'printerWidth', 'printAfterPay', 'terminal', 'terminalPaired'],
-  });
+  const [printer, printerType, printerWidth, printAfterPay, terminal, terminalPaired, till] =
+    useWatch({
+      control,
+      name: [
+        'printer',
+        'printerType',
+        'printerWidth',
+        'printAfterPay',
+        'terminal',
+        'terminalPaired',
+        'name',
+      ],
+    });
+  const printTest = () =>
+    fireAndForget(
+      Share.share({
+        message: testReceiptText(t, till, printerWidth),
+        title: t('venueSmartPos.testReceipt.title'),
+      }),
+    );
   return (
     <YStack gap={14}>
       <ToggleRow
@@ -63,6 +83,14 @@ export function RegisterDeviceFields({ control, setValue }: Readonly<Props>) {
             label={t('venueSmartPos.register.printAfterPay')}
             value={printAfterPay}
             onChange={(next) => setValue('printAfterPay', next)}
+          />
+          <DuncitButton
+            testID="pos-register-test-receipt"
+            label={t('venueSmartPos.testReceipt.button')}
+            variant="outline"
+            tone="neutral"
+            fullWidth
+            onPress={printTest}
           />
         </YStack>
       ) : null}

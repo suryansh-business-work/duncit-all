@@ -215,6 +215,9 @@ describe('a campaign as its own page reads it', () => {
       links: [
         { index: 0, url: 'https://duncit.com/pods', kind: 'CTA', clicks: 0, people: 0, last_at: null },
         { index: 1, url: 'https://m.duncit.test/unsubscribe', kind: 'UNSUBSCRIBE' },
+        // The app download badges under every email, counted per campaign like any other link.
+        { index: 2, url: 'https://duncit.com/ios', kind: 'LINK' },
+        { index: 3, url: 'https://duncit.com/android', kind: 'LINK' },
       ],
       content: {
         email: {

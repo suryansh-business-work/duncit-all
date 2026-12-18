@@ -15,7 +15,7 @@ const stubs = vi.hoisted(() => ({
   VenueEditorPage: () => null,
   VenuesPage: () => null,
   VenueRecordPage: () => null,
-  VenueKitPage: () => null,
+  VenuePlansPage: () => null,
 }));
 
 vi.mock('@duncit/entity-consoles', () => ({
@@ -33,8 +33,8 @@ vi.mock('@duncit/shell', () => ({
 }));
 vi.mock('../../src/config/app-config', () => ({ appConfig: { key: 'venues' } }));
 vi.mock('../../src/VenueRecordPage', () => ({ default: stubs.VenueRecordPage }));
-vi.mock('../../src/pages/venue-kit', () => ({ default: stubs.VenueKitPage }));
-vi.mock('@duncit/app-settings', () => ({ VENUE_KIT_BUNDLE: { venueKit: { name: 'Duncit Venue Kit' } } }));
+vi.mock('../../src/pages/venue-plans', () => ({ default: stubs.VenuePlansPage }));
+vi.mock('@duncit/app-settings', () => ({ VENUE_KIT_BUNDLE: { venueKit: { name: 'Duncit Venue Kit' } }, VENUE_PLANS_BUNDLE: { venuePlans: { perYear: 'per year' } } }));
 
 interface NavEntry {
   label: string;
@@ -68,11 +68,11 @@ beforeAll(async () => {
 });
 
 describe('Venues console mount', () => {
-  it('lists Venues, Event Requests, Venue Kit, then Studio Options, each with a localization key', () => {
+  it('lists Venues, Event Requests, Plans, then Studio Options, each with a localization key', () => {
     expect(options.console.nav).toEqual([
       { label: 'Venues', labelKey: 'shell.nav.venues', to: '/venues', icon: 'storefront' },
       { label: 'Event Requests', labelKey: 'shell.nav.eventRequests', to: '/event-requests', icon: 'calendar' },
-      { label: 'Venue Kit', labelKey: 'shell.nav.venueKit', to: '/venue-kit', icon: 'inventory' },
+      { label: 'Plans', labelKey: 'shell.nav.venuePlans', to: '/plans', icon: 'inventory' },
       { label: 'Studio Options', labelKey: 'shell.nav.studioOptions', to: '/studio-options', icon: 'tune' },
     ]);
   });
@@ -91,10 +91,13 @@ describe('Venues console mount', () => {
     expect(page?.props).toEqual({ targetType: 'VENUE', scope: 'console' });
   });
 
-  it('opens Venue Kit as its own page and ships its venueKit copy as local fallback', () => {
-    const route = routesOf(options).find(([path]) => path === '/venue-kit');
-    expect(route?.[1].guarded.type).toBe(stubs.VenueKitPage);
-    expect(options.i18nFallback).toEqual({ venueKit: { name: 'Duncit Venue Kit' } });
+  it.each(['/plans', '/venue-kit'])('opens Plans at %s, the old Venue Kit address included', (address) => {
+    const route = routesOf(options).find(([path]) => path === address);
+    expect(route?.[1].guarded.type).toBe(stubs.VenuePlansPage);
+  });
+
+  it('ships the plans copy and the Venue Kit copy as local fallback', () => {
+    expect(options.i18nFallback).toEqual({ venueKit: { name: 'Duncit Venue Kit' }, venuePlans: { perYear: 'per year' } });
   });
 
   it('opens Studio Options as the shared flags page for the Venue Studio only', () => {
@@ -110,6 +113,7 @@ describe('Venues console mount', () => {
     expect(routes.map(([path]) => path)).toEqual([
       '/venues/new',
       '/venues',
+      '/plans',
       '/venue-kit',
       '/studio-options',
       '/event-requests',

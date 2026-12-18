@@ -28,6 +28,7 @@ describe('Venue Smart web POS operations', () => {
         'WebPosCreateOrder',
         'WebPosCurrency',
         'WebPosDiscount',
+        'WebPosEvents',
         'WebPosHold',
         'WebPosMenu',
         'WebPosMerge',

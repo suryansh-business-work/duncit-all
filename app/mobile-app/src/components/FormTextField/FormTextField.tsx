@@ -25,6 +25,8 @@ type PassthroughProps = Pick<
   | 'multiline'
   | 'numberOfLines'
   | 'editable'
+  | 'returnKeyType'
+  | 'submitBehavior'
 >;
 
 export interface FormTextFieldProps<T extends FieldValues> extends PassthroughProps {
@@ -41,6 +43,8 @@ export interface FormTextFieldProps<T extends FieldValues> extends PassthroughPr
    * beneath a validation error when both exist (mirrors mWeb's RhfTextField).
    */
   errorText?: string;
+  /** Enter was pressed, on the phone's keyboard or on a connected one (a Bluetooth barcode scanner). */
+  onSubmitEditing?: () => void;
   /** Trailing control rendered on the label line, right-aligned. */
   labelAction?: ReactNode;
   /**

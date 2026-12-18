@@ -7,6 +7,8 @@ import { FeatureFlagModel } from '@modules/platform/settings/settings.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueFoodOrderModel, type FoodPaymentStatus } from '@modules/venues/venueFood/venueFoodOrder.model';
 import { makeContext } from '@test/harness';
+import type { VenuePlanKey } from '@modules/venues/venuePlan/venuePlan.constants';
+import { VenuePlanHoldingModel } from '@modules/venues/venuePlan/venuePlan.model';
 import type { VenueDeviceRole } from '../venueDevice.constants';
 import { venueDeviceResolvers } from '../venueDevice.resolver';
 
@@ -25,7 +27,18 @@ export async function setVenueSmartFlags(enabled: boolean, keys: readonly string
   invalidateFeatureFlagCache();
 }
 
-export async function makeVenue(name = 'Brew Lab') {
+/** The venue has paid for a plan that runs for a month more; `days` below zero is one that ended. */
+export async function putOnPlan(venueId: string | Types.ObjectId, plan: VenuePlanKey = 'AI_SMART_PLUS', days = 30) {
+  const ends = new Date(Date.now() + days * 86_400_000);
+  await VenuePlanHoldingModel.updateOne(
+    { venue_id: venueId },
+    { $set: { plan, starts_at: new Date(ends.getTime() - 365 * 86_400_000), ends_at: ends, value_paise: 1_999_900 } },
+    { upsert: true }
+  );
+}
+
+/** A venue and its owner. It has paid for every feature unless `plan` says otherwise. */
+export async function makeVenue(name = 'Brew Lab', plan: VenuePlanKey = 'AI_SMART_PLUS') {
   const ownerId = new Types.ObjectId().toHexString();
   const venue = await VenueModel.create({
     owner_user_id: new Types.ObjectId(ownerId),
@@ -36,6 +49,7 @@ export async function makeVenue(name = 'Brew Lab') {
     locality: 'Hazratganj',
     city: 'Lucknow',
   });
+  if (plan !== 'FREE') await putOnPlan(venue._id, plan);
   return { venueId: venue._id.toHexString(), ownerId, owner: makeContext({ id: ownerId, roles: ['USER'] }) };
 }
 

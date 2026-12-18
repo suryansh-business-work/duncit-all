@@ -1,0 +1,9 @@
+import type { StrategicType } from '@duncit/gql-types';
+
+/** The three tabs of Strategic Onboarding, as they read in the address bar. */
+export const STRATEGIC_TABS = ['hosts', 'venues', 'communities'] as const;
+export type StrategicTab = (typeof STRATEGIC_TABS)[number];
+
+export const STRATEGIC_TAB_TYPE: Readonly<Record<StrategicTab, StrategicType>> = { hosts: 'HOST', venues: 'VENUE', communities: 'COMMUNITY' };
+
+export const isStrategicTab = (value: string): value is StrategicTab => STRATEGIC_TABS.some((tab) => tab === value);

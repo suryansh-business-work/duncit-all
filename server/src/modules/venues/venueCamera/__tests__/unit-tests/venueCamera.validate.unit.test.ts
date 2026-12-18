@@ -20,7 +20,7 @@ describe('isLanHost', () => {
 });
 
 describe('isCleanPath', () => {
-  it.each(['/', '/stream1', '/cam/realmonitor?channel=1&subtype=0', '/h264/ch1/main/av_stream', '/live.sdp'])('accepts %s', (path) =>
+  it.each(['/', '/stream1', '/cam/realmonitor?channel=1&subtype=0', '/h264/ch1/main/av_stream', '/live.sdp', '/h264Preview_01_sub', '/monkey=1'])('accepts %s', (path) =>
     expect(isCleanPath(path)).toBe(true)
   );
 
@@ -35,6 +35,9 @@ describe('isCleanPath', () => {
     '/live?AUTH=1',
     '/live?login=me',
     '/live?key=1',
+    '/user=admin_password=secret_channel=1_stream=0.sdp',
+    '/user=admin&password=secret',
+    '/live/pwd=secret?channel=1',
     '/live space',
   ])('refuses %s', (path) => expect(isCleanPath(path)).toBe(false));
 });

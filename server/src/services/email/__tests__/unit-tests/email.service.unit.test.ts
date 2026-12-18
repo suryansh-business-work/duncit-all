@@ -293,6 +293,18 @@ describe('the unsubscribe link an email carries', () => {
     expect(vars.brand_logo_url).toBe('https://cdn.test/brand.png');
   });
 
+  it('supplies the trackable app links, on the website’s own address, to a send and a preview', async () => {
+    const links = { ios_app_url: 'https://test/ios', android_app_url: 'https://test/android' };
+    const svc = loadService();
+    await svc.sendEmail({ to: 'a@b.com', subject: 'Hi', template: 'welcome' });
+    expect(renderMock.mock.calls[0][1]).toMatchObject(links);
+    expect(await svc.emailPreviewVars()).toMatchObject({
+      ...links,
+      't:email.appDownload.ios': 'Download on the App Store',
+      't:email.appDownload.android': 'Get it on Google Play',
+    });
+  });
+
   it('in a preview can name a message, and a person when one is known', async () => {
     const svc = loadService();
     const campaign = new URL((await svc.emailPreviewVars({ ref: 'campaign:diwali' })).unsubscribe_url);

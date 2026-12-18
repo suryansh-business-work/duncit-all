@@ -7,7 +7,12 @@ import * as secureStorage from '@/services/secure-storage';
 import { renderWithProviders } from '@/utils/test-utils';
 
 import type { AddCameraValues } from '../cameraCopy';
-import { CameraSignInFields, forgetCameraSignIn, rememberCameraSignIn } from '../cameraSignIn';
+import {
+  CameraSignInFields,
+  forgetCameraSignIn,
+  keepsCameraSignIn,
+  rememberCameraSignIn,
+} from '../cameraSignIn';
 import { CAMERA_SIGN_IN_DEFAULTS, cameraPortOf } from '../cameraSignIn.types';
 import { TABLE_CAMERA } from '../__fixtures__/cameras';
 
@@ -42,6 +47,7 @@ describe('a camera sign-in in the Duncit app', () => {
   it('keeps and forgets nothing on this phone', async () => {
     const set = jest.spyOn(secureStorage, 'setItem');
     const remove = jest.spyOn(secureStorage, 'removeItem');
+    expect(keepsCameraSignIn).toBe(false);
     await expect(rememberCameraSignIn(TYPED)).resolves.toBe(true);
     await expect(forgetCameraSignIn(TABLE_CAMERA)).resolves.toBeUndefined();
     expect(set).not.toHaveBeenCalled();

@@ -469,6 +469,7 @@
       "description": "Maps, places search and geocoding",
       "docUrl": "https://console.cloud.google.com/google/maps-apis/credentials",
       "usedIn": [
+        "server/src/modules/crm/strategic/strategic.routes.ts",
         "server/src/modules/platform/location/location.geo.ts",
         "server/src/modules/platform/settings/settings.service.ts"
       ],
@@ -485,6 +486,7 @@
             "required": true
           },
           "usedIn": [
+            "server/src/modules/crm/strategic/strategic.routes.ts",
             "server/src/modules/platform/location/location.geo.ts",
             "server/src/modules/platform/settings/settings.service.ts"
           ]

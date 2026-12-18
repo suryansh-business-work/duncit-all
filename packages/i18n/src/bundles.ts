@@ -30,6 +30,7 @@ import { FINANCE_BUNDLE } from './bundles/finance';
 import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
+import { VENUE_PLANS_BUNDLE } from './bundles/venue-plans';
 import { EARN_ROLES_BUNDLE } from './bundles/earn-roles';
 import { ONBOARDING_MEETING_BUNDLE } from './bundles/onboarding-meeting';
 import { EXTERNAL_SURVEYS_BUNDLE } from './bundles/external-surveys';
@@ -50,6 +51,7 @@ import { AD_REQUEST_BUNDLE } from './bundles/ad-request';
 import { UI_BUNDLE } from './bundles/ui';
 import { VERIFICATION_BUNDLE } from './bundles/verification';
 import { ONBOARDING_INTEGRATIONS_BUNDLE } from './bundles/onboarding-integrations';
+import { STRATEGIC_BUNDLE } from './bundles/strategic';
 import { WITHDRAW_BUNDLE } from './bundles/withdraw';
 import { AVAILABILITY_BUNDLE } from './bundles/availability';
 import { PUBLIC_PAGE_BUNDLE } from './bundles/public-page';
@@ -190,6 +192,7 @@ export {
   FINANCE_BUNDLE,
   GRIEVANCE_BUNDLE,
   VENUE_KIT_BUNDLE,
+  VENUE_PLANS_BUNDLE,
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
   EXTERNAL_SURVEYS_BUNDLE,
@@ -256,6 +259,7 @@ export {
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
   ONBOARDING_INTEGRATIONS_BUNDLE,
+  STRATEGIC_BUNDLE,
   WITHDRAW_BUNDLE,
   AVAILABILITY_BUNDLE,
   PUBLIC_PAGE_BUNDLE,
@@ -460,6 +464,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   finance: FINANCE_BUNDLE,
   grievance: GRIEVANCE_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
+  venuePlans: VENUE_PLANS_BUNDLE,
   earnRoles: EARN_ROLES_BUNDLE,
   onboardingMeeting: ONBOARDING_MEETING_BUNDLE,
   externalSurveys: EXTERNAL_SURVEYS_BUNDLE,
@@ -480,6 +485,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   ui: UI_BUNDLE,
   verification: VERIFICATION_BUNDLE,
   onboardingIntegrations: ONBOARDING_INTEGRATIONS_BUNDLE,
+  strategic: STRATEGIC_BUNDLE,
   withdraw: WITHDRAW_BUNDLE,
   availability: AVAILABILITY_BUNDLE,
   publicPage: PUBLIC_PAGE_BUNDLE,

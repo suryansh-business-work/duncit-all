@@ -24,7 +24,7 @@ import { DeviceHome } from '@studio/venueSmart/device/DeviceHome';
 import { DEVICE_PAIRING_SCREENS } from '@studio/venueSmart/device/routes';
 import { useDeviceMode } from '@studio/venueSmart/device/useDeviceMode';
 import { RUNTIME_SCREENS } from '@studio/venueSmart/runtime/routes';
-import { VENUE_SMART_SCREENS } from '@/venueSmart/routes';
+import { PLAN_VENUE_SMART_SCREENS } from '@/venueSmart/routes';
 
 import { OPTIONS_ROUTES, memberScreens } from './memberScreens';
 
@@ -33,7 +33,7 @@ const Stack = createNativeStackNavigator<StudioStackParamList>();
 // Built once (S6478): a screen list made during render would remount every screen.
 const MEMBER_SCREENS = memberScreens();
 /** Venue Smart's shared screens plus this app's camera runtime ("Count with this phone"). */
-const STUDIO_VENUE_SMART_SCREENS = { ...VENUE_SMART_SCREENS, ...RUNTIME_SCREENS };
+const STUDIO_VENUE_SMART_SCREENS = { ...PLAN_VENUE_SMART_SCREENS, ...RUNTIME_SCREENS };
 
 /** Venue Smart's own screens, in Venue Studio only; each checks its feature flag itself. */
 export const venueSmartScreensFor = (variant: StudioVariant) =>

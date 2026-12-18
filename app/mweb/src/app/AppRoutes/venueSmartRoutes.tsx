@@ -3,8 +3,9 @@ import type { VenueSmartTool } from '../../pages/venue-smart-page';
 import { VenueSmartPage } from './lazyPages';
 import { withAuth } from './routeGuards';
 
-/** Each Venue Smart path the shared Studio catalogue lists (`/venues/smart/*`), with one table's and one camera's own page. */
+/** Each Venue Smart path the shared Studio catalogue lists (`/venues/smart/*`), with one table's and one camera's own page, and the venue's plans. */
 export const VENUE_SMART_ROUTES: ReadonlyArray<readonly [path: string, tool: VenueSmartTool]> = [
+  ['/venues/plans', 'plans'],
   ['/venues/smart/pos', 'pos'],
   ['/venues/smart/kitchen', 'kitchen'],
   ['/venues/smart/pos-settings', 'pos-settings'],

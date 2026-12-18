@@ -2,6 +2,7 @@ import type { GraphQLContext } from '@context';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { signedInFirst } from '@modules/venues/venueDevice/venueSmart.gate';
+import { planResolvers } from '@modules/venues/venuePlan/venuePlan.gate';
 import { venueCameraConfigService } from './venueCamera.config';
 import { venueCameraService } from './venueCamera.service';
 import type { SourceInput } from './venueCamera.validate';
@@ -64,9 +65,25 @@ export const VENUE_CAMERA_FLAG_FIELDS = {
 /** A camera device’s own reports: its session is required and is all they go by. */
 const OPEN_FIELDS = ['recordVenueFootfall', 'reportVenueStreamGap', 'reportVenueTableOccupancy'];
 
+/**
+ * What the venue's plan must have: setting a camera up, and taking its counter,
+ * without which no count is accepted. Both camera kinds, footfall and table
+ * monitoring are sold together, so one flag stands for them.
+ */
+export const VENUE_CAMERA_PLAN_FIELDS = {
+  [VENUE_SMART_FLAG.PHONE_CAMERAS]: [
+    'saveVenueCameraSource',
+    'setVenueCameraLine',
+    'setVenueTableZones',
+    'setVenueCameraSettings',
+    'claimVenueCameraCounter',
+  ],
+  [VENUE_SMART_FLAG.REPORTS]: ['venueFloorStats'],
+} as const;
+
 const gated = Object.entries(VENUE_CAMERA_FLAG_FIELDS).reduce(
   (map, [flag, fields]) => gateResolvers(map, flag, { fields }),
-  resolvers
+  planResolvers(resolvers, VENUE_CAMERA_PLAN_FIELDS)
 );
 
 export const venueCameraResolvers = signedInFirst(gated, OPEN_FIELDS);

@@ -70,6 +70,8 @@ export interface RegisterValues {
   location: string;
   active: boolean;
   managerApproval: boolean;
+  /** Dishes are added by scanning their barcode. */
+  barcodeScanner: boolean;
   /** A receipt printer by this till, and how it is set up. */
   printer: boolean;
   printerType: VenuePrinterType;
@@ -88,6 +90,7 @@ export const registerSchema = (t: Translate) =>
     location: text(t, SETUP_LIMITS.registerLocation),
     active: z.boolean(),
     managerApproval: z.boolean(),
+    barcodeScanner: z.boolean(),
     printer: z.boolean(),
     printerType: z.enum(PRINTER_TYPES),
     printerWidth: z.enum(PRINTER_WIDTHS),
@@ -137,9 +140,17 @@ export const registerDefaults = (register: VsPosRegisterFragment | null): Regist
         location: register.location,
         active: register.active,
         managerApproval: register.settings.manager_approval,
+        barcodeScanner: register.settings.barcode_scanner,
         ...deviceDefaults(register.settings),
       }
-    : { name: '', location: '', active: true, managerApproval: true, ...NO_DEVICES };
+    : {
+        name: '',
+        location: '',
+        active: true,
+        managerApproval: true,
+        barcodeScanner: false,
+        ...NO_DEVICES,
+      };
 
 /** What saveVenueRegister takes: the id only when changing one; a printer or card machine switched off is cleared. */
 export const toRegisterInput = (
@@ -152,6 +163,7 @@ export const toRegisterInput = (
   active: values.active,
   settings: {
     manager_approval: values.managerApproval,
+    barcode_scanner: values.barcodeScanner,
     print_receipt_after_payment: values.printer && values.printAfterPay,
     receipt_printer: values.printer
       ? {

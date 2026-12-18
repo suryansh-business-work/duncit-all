@@ -1,4 +1,5 @@
-import { fireEvent, screen, within } from '@testing-library/react-native';
+import { Share } from 'react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
@@ -6,7 +7,11 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 import { answerFrom, featureOff } from '../../cameras/__fixtures__/cameras';
 import { InsightsScreen } from '../InsightsScreen';
-import { VenueSmartFloorStatsDocument, VenueSmartFootfallDocument } from '../queries';
+import {
+  VenueSmartFloorStatsDocument,
+  VenueSmartFootfallDocument,
+  VenueSmartSalesReportDocument,
+} from '../queries';
 
 const mockRequest = jest.fn();
 let mockFlags: { key: string; enabled: boolean }[] | undefined;
@@ -15,6 +20,7 @@ jest.mock('@/services/graphql.client', () => ({
   graphqlRequest: (...args: unknown[]) => mockRequest(...args),
 }));
 jest.mock('@/hooks/useFeatureFlag', () => ({ usePublicFeatureFlags: () => mockFlags }));
+jest.mock('@/hooks/usePublicFinance', () => ({ usePublicFinance: () => ({ currency: '₹' }) }));
 jest.mock('@/hooks/useMyVenues', () => ({
   useMyVenues: () => ({ venueId: 'v1', isLoading: false, error: null }),
 }));
@@ -50,8 +56,21 @@ const QUIET = {
 const FLOOR = {
   venueFloorStats: { average_stay_minutes: 42, visits: 18, tables_in_use: 3, total_tables: 8 },
 };
+const SALES = {
+  venueSalesReport: {
+    total_paise: 1234500,
+    refunds_paise: 0,
+    paid_orders: 7,
+    average_order_paise: 176357,
+    vs_previous_pct: 12.4,
+    by_method: [{ method: 'UPI', paise: 1234500 }],
+  },
+};
+/** Every read answers: sales as SALES unless given, the rest as listed. */
 const serve = (answers: [unknown, unknown][]) =>
-  mockRequest.mockImplementation(answerFrom(new Map(answers)));
+  mockRequest.mockImplementation(
+    answerFrom(new Map([[VenueSmartSalesReportDocument, SALES], ...answers])),
+  );
 const asked = (doc: unknown) => mockRequest.mock.calls.filter(([sent]) => sent === doc);
 const figure = (testID: string) => screen.getByTestId(testID).props['aria-label'];
 
@@ -131,12 +150,88 @@ describe('Reports', () => {
     expect(asked(VenueSmartFootfallDocument)).toHaveLength(0);
   });
 
-  it('has nothing to show while neither counting nor tables are on', () => {
+  it('shows today’s sales against yesterday, alone while neither counting nor tables are on', async () => {
     mockFlags = on(VENUE_SMART_FLAGS.REPORTS);
+    serve([]);
     renderWithProviders(<InsightsScreen />);
-    expect(screen.getByTestId('venue-smart-insights-empty')).toBeTruthy();
+    await screen.findByTestId('venue-smart-sales-total');
+    expect(figure('venue-smart-sales-total')).toBe('Sales: ₹12,345');
+    expect(figure('venue-smart-sales-orders')).toBe('Paid orders: 7');
+    expect(figure('venue-smart-sales-average')).toBe('Average order: ₹1,763.57');
+    expect(screen.getByTestId('venue-smart-sales-trend')).toHaveTextContent('Up 12% on yesterday');
+    const [, vars] = asked(VenueSmartSalesReportDocument)[0] ?? [];
+    expect(vars).toEqual({
+      venue_id: 'v1',
+      from: expect.stringMatching(/^\d{4}-\d\d-\d\d$/),
+      to: vars.from,
+      tz: expect.any(String),
+    });
     expect(asked(VenueSmartFootfallDocument)).toHaveLength(0);
     expect(asked(VenueSmartFloorStatsDocument)).toHaveLength(0);
+  });
+
+  it('compares a longer period with the days before it', async () => {
+    mockFlags = on(VENUE_SMART_FLAGS.REPORTS);
+    serve([]);
+    renderWithProviders(<InsightsScreen />);
+    await screen.findByText('Up 12% on yesterday');
+    fireEvent.press(screen.getByTestId('dashboard-period-LAST_3_MONTHS'));
+    expect(await screen.findByText('Up 12% on the days before')).toBeTruthy();
+    await waitFor(() => expect(asked(VenueSmartSalesReportDocument)).toHaveLength(2));
+  });
+
+  it('shares the whole report through the phone’s share sheet', async () => {
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    serve([
+      [VenueSmartFootfallDocument, FOOTFALL],
+      [VenueSmartFloorStatsDocument, FLOOR],
+    ]);
+    renderWithProviders(<InsightsScreen />);
+    fireEvent.press(await screen.findByText('Share report'));
+    await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
+    const { message } = share.mock.calls[0]?.[0] as { message: string };
+    const lines = message.split('\n');
+    expect(lines[0]).toMatch(/^Report for \S.*\d{4}$/);
+    expect(lines[0]).not.toContain(' to ');
+    expect(lines.slice(1)).toEqual([
+      '',
+      'Sales: ₹12,345',
+      'Paid orders: 7',
+      'Average order: ₹1,763.57',
+      'UPI: ₹12,345',
+      'Refunds: ₹0',
+      'Came in: 120',
+      'Went out: 97',
+      'Visits: 18',
+      'Average stay: 42 min',
+    ]);
+    fireEvent.press(screen.getByTestId('dashboard-period-LAST_3_MONTHS'));
+    await waitFor(() => expect(asked(VenueSmartFloorStatsDocument)).toHaveLength(2));
+    fireEvent.press(await screen.findByText('Share report'));
+    await waitFor(() => expect(share).toHaveBeenCalledTimes(2));
+    expect((share.mock.calls[1]?.[0] as { message: string }).message).toMatch(
+      /^Report for .+ to .+/,
+    );
+  });
+
+  it('says so when sharing fails', async () => {
+    mockFlags = on(VENUE_SMART_FLAGS.REPORTS);
+    jest.spyOn(Share, 'share').mockRejectedValue(new Error(''));
+    serve([]);
+    renderWithProviders(<InsightsScreen />);
+    fireEvent.press(await screen.findByText('Share report'));
+    expect(await screen.findByText('Sharing did not work. Try again.')).toBeTruthy();
+  });
+
+  it('offers no Share while a part of the report did not load', async () => {
+    serve([
+      [VenueSmartFootfallDocument, FOOTFALL],
+      [VenueSmartFloorStatsDocument, new Error('Network request failed')],
+    ]);
+    renderWithProviders(<InsightsScreen />);
+    expect(await screen.findByTestId('venue-smart-floor-retry')).toBeTruthy();
+    expect(await screen.findByTestId('venue-smart-sales-total')).toBeTruthy();
+    expect(screen.queryByText('Share report')).toBeNull();
   });
 
   it('shows each card’s own state: switched off, or Retry after a failure', async () => {

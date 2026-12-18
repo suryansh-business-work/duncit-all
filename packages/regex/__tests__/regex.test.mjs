@@ -83,6 +83,8 @@ import {
   isAppleTeamId,
   FSSAI_NUMBER,
   isFssaiNumber,
+  BARCODE,
+  isBarcode,
   YOUTUBE_URL,
   isYoutubeUrl,
 } from '../regex.mjs';
@@ -899,6 +901,21 @@ describe('PHYSICAL_GIFT_CARD_PASSCODE / isPhysicalGiftCardPasscode', () => {
     expect(isPhysicalGiftCardPasscode('')).toBe(false);
     expect(isPhysicalGiftCardPasscode(null)).toBe(false);
     expect(isPhysicalGiftCardPasscode(undefined)).toBe(false);
+  });
+});
+
+describe('BARCODE', () => {
+  it('accepts what a scanner reads off a pack, up to 64 characters', () => {
+    expect(BARCODE.test('8901234567890')).toBe(true);
+    expect(isBarcode('ABC-12.3/4')).toBe(true);
+    expect(isBarcode('9'.repeat(64))).toBe(true);
+  });
+
+  it('rejects nothing at all, a space, a letter outside ASCII and 65 characters', () => {
+    expect(isBarcode('')).toBe(false);
+    expect(isBarcode('890 123')).toBe(false);
+    expect(isBarcode('चाय')).toBe(false);
+    expect(isBarcode('9'.repeat(65))).toBe(false);
   });
 });
 

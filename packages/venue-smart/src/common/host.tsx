@@ -7,7 +7,9 @@ export type VenueSmartPlace =
   | { to: 'table'; id: string }
   | { to: 'devices' }
   | { to: 'cameras' }
-  | { to: 'camera'; id: string };
+  | { to: 'camera'; id: string }
+  /** The counter with this venue's bill on the desk. */
+  | { to: 'bill'; id: string; venueId: string };
 
 /** What every Venue Smart floor tool is given by the app that mounts it (Partners console, mWeb). */
 export interface VenueSmartHostProps {

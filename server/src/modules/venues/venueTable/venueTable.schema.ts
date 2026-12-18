@@ -123,6 +123,15 @@ export const venueTableTypeDefs = /* GraphQL */ `
     order_no: String
   }
 
+  "The bill open at a table: rung up at the counter and not paid or voided yet."
+  type VenueTableOpenOrder {
+    id: ID!
+    order_no: String!
+    "OPEN or HELD."
+    status: VenuePosOrderStatus!
+    total_paise: Int!
+  }
+
   "One table with its recent history."
   type VenueTableDetail {
     id: ID!
@@ -140,6 +149,8 @@ export const venueTableTypeDefs = /* GraphQL */ `
     active: Boolean!
     automations: VenueTableAutomations!
     open_tasks: [VenueStaffTaskKind!]!
+    "The newest open or held bill at the table; null when there is none, or for a device that does not bill."
+    open_order: VenueTableOpenOrder
     "Newest first; at most 30 lines."
     history: [VenueTableHistoryEntry!]!
   }
@@ -210,7 +221,7 @@ export const venueTableTypeDefs = /* GraphQL */ `
     floor: String
     "1 to 50."
     seats: Int!
-    "0 to 9999."
+    "0 to 9999. Left out, the table keeps its place in the order; a new one gets 0."
     sort: Int
     "Only the switches sent change."
     automations: VenueTableAutomationsInput

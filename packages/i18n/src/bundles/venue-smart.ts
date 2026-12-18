@@ -18,6 +18,21 @@ export const VENUE_SMART_BUNDLE: NestedCatalogue = {
       account: 'Account',
       accountHint: 'Your profile and sign out',
     },
+    // Venue Studio's home: today's sales, what needs doing and quick ways in.
+    home: {
+      salesTitle: 'Sales today',
+      orders: 'Paid orders',
+      attention: 'Needs attention',
+      ordersWaiting: 'Orders in progress',
+      tablesToClean: 'Tables to clean',
+      attentionItem: '{name}: {count}',
+      shortcuts: 'Quick links',
+      menu: 'Menu',
+      tableQr: 'Table QR',
+      cameras: 'Cameras',
+      reports: 'Reports',
+      camerasOnline: '{online} of {total} cameras online',
+    },
     off: {
       title: 'This is switched off',
       body: 'Duncit has not switched this on for your venue yet.',

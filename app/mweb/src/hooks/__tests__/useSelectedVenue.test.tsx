@@ -7,6 +7,7 @@ const TURF = { id: 'v-turf', venue_name: 'Turf', status: 'APPROVED' };
 const HALL = { id: 'v-hall', venue_name: 'Hall', status: 'APPROVED' };
 
 afterEach(() => {
+  globalThis.history.replaceState(null, '', '/');
   localStorage.clear();
   vi.restoreAllMocks();
 });
@@ -32,6 +33,19 @@ describe('useSelectedVenue', () => {
     // A page mounted afterwards opens on the same venue.
     const next = renderHook(() => useSelectedVenue([TURF, HALL]));
     expect(next.result.current.venueId).toBe('v-hall');
+  });
+
+  it('opens on the venue a link names, over the remembered one, and remembers it', () => {
+    localStorage.setItem(SELECTED_VENUE_KEY, 'v-turf');
+    globalThis.history.replaceState(null, '', '/venues/smart/pos?venue=v-hall');
+    expect(renderHook(() => useSelectedVenue([TURF, HALL])).result.current.venueId).toBe('v-hall');
+    globalThis.history.replaceState(null, '', '/venues/plans');
+    expect(renderHook(() => useSelectedVenue([TURF, HALL])).result.current.venueId).toBe('v-hall');
+  });
+
+  it('falls back safely when the link names a venue that is not the owner’s', () => {
+    globalThis.history.replaceState(null, '', '/venues/smart/pos?venue=someone-else');
+    expect(renderHook(() => useSelectedVenue([TURF, DRAFT, HALL])).result.current.venueId).toBe('v-draft');
   });
 
   it('falls back safely when the stored venue is not in this page’s list', () => {

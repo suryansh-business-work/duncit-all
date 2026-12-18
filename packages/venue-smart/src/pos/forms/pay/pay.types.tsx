@@ -54,8 +54,8 @@ export function makePaySchema(t: VenueSmartT, method: PayMethod, duePaise: numbe
 
 export type PayValues = z.infer<ReturnType<typeof makePaySchema>>;
 
-/** The form opens on the whole amount still due. */
-export const payDefaults = (duePaise: number): PayValues => ({ amount: paiseToRupeesText(duePaise), tendered: '', card_reference: '' });
+/** The form opens on this payment's amount: all that is due, or this guest's share. */
+export const payDefaults = (amountPaise: number): PayValues => ({ amount: paiseToRupeesText(amountPaise), tendered: '', card_reference: '' });
 
 /** The change to hand back, previewed with the shared POS math; null until the cash covers the amount. */
 export function changePreview(amount: string, tendered: string): number | null {

@@ -18,6 +18,7 @@ import {
   SESSION_BUNDLE,
   SHELL_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
+  STRATEGIC_BUNDLE,
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
   WHATSAPP_BUNDLE,
@@ -55,6 +56,8 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...CRM_MY_ACTIVITY_BUNDLE,
   ...CRM_WA_LEADS_BUNDLE,
   ...SOCIAL_CHATS_BUNDLE,
+  // strategic.*: a lead's Strategic Network tab, worded as the portals word it.
+  ...STRATEGIC_BUNDLE,
   ...SHELL_BUNDLE,
   ...UI_BUNDLE,
   // verification.*: the Verification tab's row names, statuses and vendor notes, as the portal's tab shows them.

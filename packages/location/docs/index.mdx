@@ -34,6 +34,8 @@ exports:
   - 'mapEmbedUrl'
   - 'mapSearchUrl'
   - 'Fieldset'
+  - 'followMap'
+  - 'useMapsApi'
 ---
 
 ## Why this exists
@@ -49,6 +51,16 @@ change to the cascade rules lands in all four at once.
 
 Runtime deps are zero — MUI, Apollo, React and react-hook-form are **peer** dependencies,
 supplied by the host portal so there is exactly one copy of each in the bundle.
+
+## Pins on a Google map
+
+`useMapsApi(onFailed)` loads the Maps API for the key the Tech portal serves and says which of
+`loading`, `no-key`, `failed` or `ready` it is in; pass a stable `onFailed` to log a failure.
+
+`followMap(maps, map, onFrame)` is one overlay for every pin. On each redraw it hands over the map
+pane and a projection, and the caller portals ordinary React buttons into that pane, so pins take
+focus, carry a label and follow the theme. It returns its own cleanup, so an effect can return it.
+`@duncit/strategic-network` draws its partners this way.
 
 ## Use it
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { VENUE_POS_GUESTS_MAX } from '@duncit/utils';
 import { YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -8,7 +9,9 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 import { typeLabel } from './billText';
 import { ChoiceChips } from './ChoiceChips';
+import { SectionTitle } from './PosBits';
 import { usePosNav } from './posNav';
+import { QtyStepper } from './QtyStepper';
 import { NO_TABLE, TablePicker } from './TablePicker';
 
 const TYPES = [
@@ -26,7 +29,7 @@ interface Props {
   onClose: () => void;
 }
 
-/** Start a bill: dine in, takeaway or delivery, and the table when dining in. Nothing is saved until items are added. */
+/** Start a bill: dine in, takeaway or delivery, and how many guests and the table when dining in. Nothing is saved until items are added. */
 export function NewBillDialog({
   open,
   venueId,
@@ -38,11 +41,14 @@ export function NewBillDialog({
   const navigation = usePosNav();
   const [type, setType] = useState<VenuePosOrderType>(VenuePosOrderType.DineIn);
   const [tableId, setTableId] = useState(NO_TABLE);
+  const [guests, setGuests] = useState(1);
+  const dineIn = type === VenuePosOrderType.DineIn;
 
   useEffect(() => {
     if (!open) return;
     setType(VenuePosOrderType.DineIn);
     setTableId(NO_TABLE);
+    setGuests(1);
   }, [open]);
 
   const start = () => {
@@ -51,8 +57,12 @@ export function NewBillDialog({
       navigation.navigate('VenueSmartPosOfflineSale', { registerId, type });
       return;
     }
-    const table = type === VenuePosOrderType.DineIn && tableId !== NO_TABLE ? { tableId } : {};
-    navigation.navigate('VenueSmartPosOrder', { registerId, type, ...table });
+    const table = tableId === NO_TABLE ? {} : { tableId };
+    navigation.navigate('VenueSmartPosOrder', {
+      registerId,
+      type,
+      ...(dineIn ? { guests, ...table } : {}),
+    });
   };
 
   return (
@@ -80,8 +90,21 @@ export function NewBillDialog({
           picked={[type]}
           onPick={setType}
         />
-        {type === VenuePosOrderType.DineIn && open && !offline ? (
-          <TablePicker venueId={venueId} value={tableId} onChange={setTableId} />
+        {dineIn && open && !offline ? (
+          <>
+            <YStack gap={8}>
+              <SectionTitle>{t('venueSmartPos.newBill.guests')}</SectionTitle>
+              <QtyStepper
+                testID="pos-new-bill-guests"
+                name={t('venueSmartPos.newBill.guest')}
+                min={1}
+                max={VENUE_POS_GUESTS_MAX}
+                value={guests}
+                onChange={setGuests}
+              />
+            </YStack>
+            <TablePicker venueId={venueId} value={tableId} onChange={setTableId} />
+          </>
         ) : null}
       </YStack>
     </DuncitDialog>

@@ -111,7 +111,7 @@ describe('MY_VENUE', () => {
 
   it('selects each dish’s videos and display pricing, the licences and the QR tables', () => {
     expect(fieldsAt(MY_VENUE, 'myVenue', 'food_menu')).toEqual(
-      expect.arrayContaining(['videos', 'original_price', 'saving_display'])
+      expect.arrayContaining(['videos', 'original_price', 'saving_display', 'barcode'])
     );
     expect(fieldsAt(MY_VENUE, 'myVenue', 'food_licences')).toEqual([
       'fssai_number',

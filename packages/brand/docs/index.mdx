@@ -209,7 +209,9 @@ exists only for those lines (a heading and its list) in `data-venue-smart-group`
 `venueSmartHtml(html, flags)` from `@duncit/brand/venue-smart-html` takes out every line
 whose flag is off, then every group left without a line. A flag missing from the list, a
 marker that names no Venue Smart flag, and a list never read (`null`) all count as off. A
-page without markers comes back unchanged (`hasVenueSmartMarkers`). The HTML is final
+page without markers comes back unchanged (`hasVenueSmartMarkers`). `data-venue-smart-soon`
+(`VENUE_SMART_SOON_ATTR`) is the opposite mark, for a "Coming soon" label beside a line that
+always shows: it is taken out once its flag is on. The HTML is final
 before it leaves the server: no script toggles it, so crawlers read what visitors see.
 
 `createVenueSmartLive({ ask, warn })` from `@duncit/brand/venue-smart-live` is the site

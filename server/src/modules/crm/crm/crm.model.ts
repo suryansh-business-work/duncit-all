@@ -1,5 +1,6 @@
 import { Schema, model, Types, InferSchemaType } from 'mongoose';
 import { PRIORITIES, ACTIVITY_TYPES } from './crm.constants';
+import { indexOnboardedPartner, onboardedPartnerField } from './crm.onboardedPartner';
 
 export const contactSchema = new Schema(
   {
@@ -179,6 +180,7 @@ const venueLeadSchema = new Schema(
     remarks: { type: String, trim: true, default: '' },
     activity_log: { type: [activitySchema], default: [] },
     ...leadGeoFields,
+    ...onboardedPartnerField,
     ...leadQualityFields,
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
@@ -235,6 +237,7 @@ const hostLeadSchema = new Schema(
     notes: { type: String, trim: true, default: '' },
     activity_log: { type: [activitySchema], default: [] },
     ...leadGeoFields,
+    ...onboardedPartnerField,
     ...leadQualityFields,
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
@@ -363,6 +366,7 @@ for (const schema of [venueLeadSchema, hostLeadSchema, ecommLeadSchema]) schema.
 for (const schema of [venueLeadSchema, hostLeadSchema, ecommLeadSchema]) schema.index({ 'quality.score': -1 });
 // Your recent activity (CRM home): the manual logs one person wrote, edited or deleted.
 for (const schema of [venueLeadSchema, hostLeadSchema, ecommLeadSchema]) schema.index({ 'activity_log.created_by': 1 });
+for (const schema of [venueLeadSchema, hostLeadSchema]) indexOnboardedPartner(schema as unknown as Schema);
 
 export const VenueLeadModel = model('VenueLead', venueLeadSchema);
 export const HostLeadModel = model('HostLead', hostLeadSchema);

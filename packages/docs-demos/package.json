@@ -71,6 +71,7 @@
     "@duncit/rich-text": "workspace:*",
     "@duncit/shell": "workspace:*",
     "@duncit/slack": "workspace:*",
+    "@duncit/strategic-network": "workspace:*",
     "@duncit/slots": "workspace:*",
     "@duncit/table": "workspace:*",
     "@duncit/tabs": "workspace:*",

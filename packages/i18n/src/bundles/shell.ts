@@ -1081,6 +1081,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       // Venues, Hosts, Club Admins and Products: show or hide each Studio option.
       studioOptions: 'Studio Options',
       venueKit: 'Venue Kit',
+      venuePlans: 'Plans',
       solutions: 'Solutions',
       coinSettings: 'Coin Settings',
       rentedItems: 'Rented Items',
@@ -1277,6 +1278,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       onboardedVenues: 'Onboarded Venues',
       onboarding: 'Onboarding',
       onboardingQuestions: 'Onboarding Questions',
+      strategicOnboarding: 'Strategic Onboarding',
       openai: 'OpenAI',
       openAiLogs: 'OpenAI Logs',
       operations: 'Operations',

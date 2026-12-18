@@ -63,6 +63,8 @@ COPY packages/i18n/package.json ./packages/i18n/
 COPY packages/geo/package.json ./packages/geo/
 COPY packages/breadcrumb/package.json ./packages/breadcrumb/
 COPY packages/theme/package.json ./packages/theme/
+COPY packages/auth-tokens/package.json ./packages/auth-tokens/
+COPY packages/strategic-network/package.json ./packages/strategic-network/
 COPY packages/location/package.json ./packages/location/
 COPY packages/user-core/package.json ./packages/user-core/
 COPY packages/utils/package.json ./packages/utils/

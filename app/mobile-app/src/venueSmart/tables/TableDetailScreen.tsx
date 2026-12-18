@@ -13,6 +13,7 @@ import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
 import { VenueSmartGate } from '../shared/VenueSmartGate';
 import { FloorLoading } from './FloorLoading';
 import { TableDetailBody } from './TableDetailBody';
+import { useReloadOnReturn } from './useFloorQuery';
 import { useTableDetail } from './useTableDetail';
 
 /** The table page's content, or what stands in for it: switched off, failed or loading. */
@@ -20,6 +21,8 @@ function TableDetailContent({ id }: Readonly<{ id: string }>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const detail = useTableDetail(id, () => navigation.goBack());
+  // Back from the bill: it may be paid or closed by now.
+  useReloadOnReturn(detail.reload);
   if (detail.problem === 'off') return <VenueSmartGate on={false}>{null}</VenueSmartGate>;
   let body;
   if (detail.problem === 'failed') {

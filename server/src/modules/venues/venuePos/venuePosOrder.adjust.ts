@@ -122,7 +122,9 @@ export const venuePosAdjustService = {
         assertLive(current);
         const lines = [...current.lines.map(plainLine), ...before.lines.map(plainLine)];
         if (lines.length > POS_LIMITS.linesPerOrder) fail(POS_ERROR.closed, `A bill can hold at most ${POS_LIMITS.linesPerOrder} lines`);
-        return { $set: { lines, ...totalsOf(current, lines, current.discount) } };
+        // Both tables' notes stay: an allergy on either bill must still reach the kitchen.
+        const note = [...new Set([current.note, before.note])].filter(Boolean).join(' · ').slice(0, POS_LIMITS.note);
+        return { $set: { lines, note, ...totalsOf(current, lines, current.discount) } };
       })).order;
     } catch (error) {
       await VenuePosOrderModel.updateOne(

@@ -4,7 +4,7 @@
  * saved before the POS reads as kitchen, one price, no modifiers, in stock.
  */
 import { GraphQLError } from 'graphql';
-import { normalizePosMenuFields, toPosMenuFieldsPub, type VenueFoodPosFields } from '../../venuePos.menu';
+import { assertUniqueBarcodes, normalizePosMenuFields, toPosMenuFieldsPub, type VenueFoodPosFields } from '../../venuePos.menu';
 
 const DISH = 'Cappuccino';
 
@@ -13,6 +13,7 @@ const stored: VenueFoodPosFields = {
   sizes: [{ name: 'Regular', ml: 250, price: 160 }],
   modifier_groups: [{ name: 'Milk', required: true, choose: 'ONE', options: [{ name: 'Oat', price: 30 }] }],
   sold_out: true,
+  barcode: '8901234567890',
 };
 
 const milk = (extra: Record<string, unknown> = {}) => ({ name: 'Milk', options: [{ name: 'Oat', price: 30 }], ...extra });
@@ -35,20 +36,27 @@ describe('normalizePosMenuFields: what a save leaves out', () => {
   });
 
   it('treats null and an empty station as left out', () => {
-    expect(normalizePosMenuFields({ station: null, sizes: null, modifier_groups: null, sold_out: null }, stored, DISH)).toEqual(stored);
+    expect(normalizePosMenuFields({ station: null, sizes: null, modifier_groups: null, sold_out: null, barcode: null }, stored, DISH)).toEqual(stored);
     expect(normalizePosMenuFields({ station: '' }, stored, DISH).station).toBe('BAR');
   });
 
   it('gives a new dish the kitchen, one price, no modifiers and in stock', () => {
-    expect(normalizePosMenuFields({}, undefined, DISH)).toEqual({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false });
-    expect(normalizePosMenuFields({}, {}, DISH)).toEqual({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false });
+    expect(normalizePosMenuFields({}, undefined, DISH)).toEqual({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false, barcode: '' });
+    expect(normalizePosMenuFields({}, {}, DISH)).toEqual({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false, barcode: '' });
   });
 });
 
 describe('normalizePosMenuFields: what a save sends', () => {
   it('replaces each field it names, and empties a list sent empty', () => {
-    const saved = normalizePosMenuFields({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false }, stored, DISH);
-    expect(saved).toEqual({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false });
+    const saved = normalizePosMenuFields({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false, barcode: '' }, stored, DISH);
+    expect(saved).toEqual({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false, barcode: '' });
+  });
+
+  it('trims a barcode and refuses one with spaces inside or over 64 characters', () => {
+    expect(normalizePosMenuFields({ barcode: ' 8909999999999 ' }, stored, DISH).barcode).toBe('8909999999999');
+    const message = `Enter the barcode of "${DISH}" as up to 64 letters, digits or symbols, with no spaces`;
+    expect(refused({ barcode: '890 123' })).toBe(message);
+    expect(refused({ barcode: '9'.repeat(65) })).toBe(message);
   });
 
   it('marks a dish sold out only for a real true', () => {
@@ -166,9 +174,19 @@ describe('normalizePosMenuFields: refusals', () => {
   });
 });
 
+describe('assertUniqueBarcodes', () => {
+  it('lets any number of dishes have no barcode, and different dishes different ones', () => {
+    expect(() => assertUniqueBarcodes([{ name: 'Chai', barcode: '' }, { name: 'Coffee' }, { name: 'Cola', barcode: 'A1' }, { name: 'Soda', barcode: 'A2' }])).not.toThrow();
+  });
+
+  it('refuses two dishes with one barcode, whatever its case, naming both', () => {
+    expect(() => assertUniqueBarcodes([{ name: 'Cola', barcode: 'abc1' }, { name: 'Chai' }, { name: 'Soda', barcode: 'ABC1' }])).toThrow('"Cola" and "Soda" have the same barcode');
+  });
+});
+
 describe('toPosMenuFieldsPub', () => {
-  it('reads a dish saved before the POS as kitchen, one price, no modifiers, in stock', () => {
-    expect(toPosMenuFieldsPub({})).toEqual({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false });
+  it('reads a dish saved before the POS as kitchen, one price, no modifiers, in stock, no barcode', () => {
+    expect(toPosMenuFieldsPub({})).toEqual({ station: 'KITCHEN', sizes: [], modifier_groups: [], sold_out: false, barcode: null });
   });
 
   it('fills gaps inside stored sizes and groups', () => {
@@ -183,6 +201,7 @@ describe('toPosMenuFieldsPub', () => {
       sizes: [{ name: 'Regular', ml: null, price: 160 }],
       modifier_groups: [{ name: 'Milk', required: false, choose: 'ONE', options: [] }],
       sold_out: true,
+      barcode: null,
     });
   });
 

@@ -1,21 +1,27 @@
 ---
 // duncit.com/solutions — every offering from the Website portal (content type
 // SOLUTIONS), listed by who it is for: venues, hosts, club admins, creators
-// and communities. An audience with nothing yet still shows, marked coming
-// soon, so the page reads as a roadmap rather than a gap.
-import { groupSolutions } from '@duncit/utils';
+// and communities. Audiences with nothing yet share one short "on the way"
+// list, so the page stays brief and still says who is next.
+import { VENUE_KIT_SOLUTION_SLUG, VENUE_PLANS_PATH, groupSolutions } from '@duncit/utils';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Block from '../../components/page/Block.astro';
 import CtaBand from '../../components/page/CtaBand.astro';
 import PillLink from '../../components/page/PillLink.astro';
+import PhotoCard from '../../components/solutions/PhotoCard.astro';
 import SolutionCard from '../../components/solutions/SolutionCard.astro';
 import StudioApps from '../../components/solutions/StudioApps.astro';
+import { VENUE_FEATURES_PATH } from '../../lib/venue-features';
 import { fetchSolutions, fetchStudioApps } from '../../lib/site-data';
 import { getTranslator } from '../../lib/i18n';
 
 const { t } = await getTranslator();
 const s = (key: string) => t(`website.main.solutions.${key}`);
-const groups = groupSolutions(await fetchSolutions());
+// The Venue Kit is part of the Smart plan, so the plans card stands in for it.
+const groups = groupSolutions((await fetchSolutions()).filter((item) => item.slug !== VENUE_KIT_SOLUTION_SLUG));
+// Venues always have the plans; any other audience waits for its first offering.
+const open = groups.filter((group) => group.audience === 'VENUE' || group.categories.length > 0);
+const waiting = groups.filter((group) => !open.includes(group));
 const studioApps = await fetchStudioApps();
 ---
 
@@ -27,45 +33,43 @@ const studioApps = await fetchStudioApps();
   heroImage="https://images.unsplash.com/photo-1780404376916-6acccc7381ef?w=1600&q=80&auto=format&fit=crop"
   wide
 >
-  <nav aria-label={s('jump')} class="not-prose mb-16 flex flex-wrap items-center gap-2">
-    <span class="mr-1 font-head text-sm font-extrabold text-ink-soft">{s('jump')}</span>
-    {
-      groups.map((group) => (
-        <a
-          href={`#${group.key}`}
-          class="rounded-full border border-line bg-surface px-4 py-2 font-head text-sm font-bold text-ink transition hover:border-primary focus-visible:outline-3 focus-visible:outline-primary"
-        >
-          {s(`audiences.${group.key}.title`)}
-        </a>
-      ))
-    }
-  </nav>
-
   {
-    groups.map((group) => (
+    open.map((group) => (
       <Block id={group.key} title={s(`audiences.${group.key}.title`)} text={s(`audiences.${group.key}.text`)}>
-        {group.categories.length === 0 ? (
-          <div data-reveal class="flex flex-col gap-3 rounded-panel border border-dashed border-line bg-surface/60 p-7 sm:flex-row sm:items-center sm:gap-6">
-            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tertiary text-lg text-on-accent" aria-hidden="true">
-              <i class="fa-solid fa-hourglass-half" />
-            </span>
-            <div>
-              <h3 class="font-head text-lg font-extrabold text-ink">{s('emptyTitle')}</h3>
-              <p class="text-ink-soft">{s('emptyText')}</p>
-            </div>
-          </div>
-        ) : (
-          group.categories.map((category) => (
-            <div class="mt-10 first:mt-0">
-              <h3 data-reveal class="mb-5 font-head text-2xl font-extrabold tracking-tight text-ink">{category.name}</h3>
-              <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {category.items.map((item) => <SolutionCard item={item} />)}
-              </ul>
-            </div>
-          ))
+        {group.audience === 'VENUE' && (
+          <ul data-reveal-group class="grid gap-5 sm:grid-cols-2">
+            <PhotoCard as="h3" href={VENUE_PLANS_PATH} title={t('venuePlans.page.heading')} text={t('venuePlans.page.intro')} image="/venue-plans/counter.webp" />
+            <PhotoCard as="h3" href={VENUE_FEATURES_PATH} title={t('venuePlans.featuresPage.heading')} text={t('venuePlans.featuresPage.intro')} image="/venue-plans/tables.webp" />
+          </ul>
         )}
+        {group.categories.map((category) => (
+          <div class="mt-10 first:mt-0">
+            <h3 data-reveal class="mb-5 font-head text-2xl font-extrabold tracking-tight text-ink">{category.name}</h3>
+            <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {category.items.map((item) => <SolutionCard item={item} />)}
+            </ul>
+          </div>
+        ))}
       </Block>
     ))
+  }
+
+  {
+    waiting.length > 0 && (
+      <Block title={s('emptyTitle')} text={s('emptyText')}>
+        <ul data-reveal class="grid gap-x-10 rounded-panel border border-line bg-surface px-6 shadow-soft sm:grid-cols-2 sm:px-8 sm:py-2">
+          {waiting.map((group) => (
+            <li id={group.key} class="flex items-start gap-3.5 border-b border-line py-4 last:border-b-0 sm:border-b-0">
+              <i class="fa-solid fa-hourglass-half mt-1 text-tertiary-dark" aria-hidden="true" />
+              <div>
+                <h3 class="font-head text-lg font-extrabold tracking-tight text-ink">{s(`audiences.${group.key}.title`)}</h3>
+                <p class="text-[0.95rem] leading-relaxed text-ink-soft">{s(`audiences.${group.key}.text`)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Block>
+    )
   }
 
   <!-- The partner apps and the stores each one is live on; left out when the build could not read them. -->

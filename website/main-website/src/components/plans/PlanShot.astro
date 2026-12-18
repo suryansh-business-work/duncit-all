@@ -1,0 +1,28 @@
+---
+// One picture of the product: a real screen filled with a demo cafe, on the
+// panel colour of the theme, with what it shows written under it.
+import { PLAN_SHOT_SIZE, type PlanShot } from '../../lib/venue-features';
+import { getTranslator } from '../../lib/i18n';
+
+interface Props {
+  shot: PlanShot;
+}
+
+const { shot } = Astro.props;
+const { t } = await getTranslator();
+---
+
+<figure data-reveal class="m-0 overflow-hidden rounded-card border border-line bg-lilac shadow-soft">
+  <div class="p-3 sm:p-4">
+    <img
+      src={shot.src}
+      alt={t(shot.altKey)}
+      width={PLAN_SHOT_SIZE.width}
+      height={PLAN_SHOT_SIZE.height}
+      loading="lazy"
+      decoding="async"
+      class="m-0 h-auto w-full rounded-2xl"
+    />
+  </div>
+  <figcaption class="m-0 border-t border-line bg-surface px-5 py-3.5 text-left font-head text-sm font-extrabold text-ink not-italic">{t(shot.captionKey)}</figcaption>
+</figure>

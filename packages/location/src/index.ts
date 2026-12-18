@@ -42,3 +42,5 @@ export {
   type OverlayBase,
   type Projection,
 } from './googleMapsJs';
+export { followMap, type PinFrame } from './pinLayer';
+export { useMapsApi, type MapsState } from './useMapsApi';

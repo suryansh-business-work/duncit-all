@@ -95,7 +95,7 @@ describe('The receipt', () => {
 
   it('shows the receipt straight after the payment when the register prints after each payment', async () => {
     const server = deskServer();
-    const printing = register({ settings: { manager_approval: true, print_receipt_after_payment: true, receipt_printer: null, card_terminal: null } });
+    const printing = register({ settings: { manager_approval: true, print_receipt_after_payment: true, barcode_scanner: false, receipt_printer: null, card_terminal: null } });
     mountDesk(server, { extra: { WebPosCash: cashAnswer(server), WebPosRegisters: q({ venueRegisters: [printing] }) } });
     await openBill();
     await payInCash();

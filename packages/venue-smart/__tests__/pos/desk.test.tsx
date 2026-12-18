@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { chai, line, order, serverError, soldOut } from './posFixtures';
+import { VENUE_SMART_FLAGS } from '@duncit/utils';
+import { chai, line, order, q, serverError, soldOut, table } from './posFixtures';
 import { deskServer, inputsOf, mountDesk, openBill, tapDish } from './deskServer';
 
 afterEach(() => {
@@ -9,6 +10,90 @@ afterEach(() => {
 });
 
 const sentLine = line({ id: 'l-2', name: 'Cold coffee', dish_id: 'd-coffee', size: 'Large', modifiers: [{ group: 'Milk', name: 'Oat', price_paise: 3000 }], note: 'No ice', qty: 1, line_paise: 18000, kot_id: 'k-1', sent: true });
+
+describe('Starting a dine-in bill', () => {
+  const tables = [table({ floor: 'Ground' }), table({ id: 't-2', label: 'T2', seats: 2, status: 'IN_USE' }), table({ id: 't-3', label: 'T3', active: false })];
+  const extra = { WebPosTables: q({ venueTables: { tables } }) };
+
+  it('starts with the guests counted and the table picked, then the next bill starts afresh', async () => {
+    const server = deskServer(order({ guests: 3, table_id: 't-1', table_label: 'T1' }));
+    mountDesk(server, { extra });
+    const less = await screen.findByRole('button', { name: 'One less guest' });
+    expect((less as HTMLButtonElement).disabled).toBe(true);
+    const more = screen.getByRole('button', { name: 'One more guest' });
+    for (let i = 0; i < 3; i += 1) fireEvent.click(more);
+    fireEvent.click(less);
+    expect(screen.getByTestId('pos-new-guests-count').textContent).toBe('3');
+    fireEvent.mouseDown(await screen.findByLabelText('Table'));
+    const listbox = await screen.findByRole('listbox');
+    expect(within(listbox).getAllByRole('option').map((option) => option.textContent)).toEqual(['No table', 'T1 · Ground · 4 seats · Free', 'T2 · 2 seats · Occupied']);
+    fireEvent.click(within(listbox).getByText(/^T1/));
+    const bill = await openBill();
+    expect(inputsOf(server, 'WebPosCreateOrder')[0]).toMatchObject({ type: 'DINE_IN', guests: 3, table_id: 't-1' });
+    expect(within(bill).getByText('3 guests')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('pos-new-bill-button'));
+    expect((await screen.findByTestId('pos-new-guests-count')).textContent).toBe('1');
+    expect((await screen.findByLabelText('Table')).textContent).toBe('No table');
+  });
+
+  it('asks for no table while Tables is off, and for neither on a takeaway', async () => {
+    const server = deskServer(order({ guests: 1 }));
+    mountDesk(server, { flags: [VENUE_SMART_FLAGS.POS] });
+    expect(await screen.findByTestId('pos-new-guests')).toBeTruthy();
+    expect(screen.queryByLabelText('Table')).toBeNull();
+    expect(server.sent.some((op) => op.name === 'WebPosTables')).toBe(false);
+    fireEvent.click(screen.getByTestId('pos-type-TAKEAWAY'));
+    expect(screen.queryByTestId('pos-new-guests')).toBeNull();
+    const bill = await openBill();
+    const [create] = inputsOf(server, 'WebPosCreateOrder');
+    expect(create).not.toHaveProperty('guests');
+    expect(create).not.toHaveProperty('table_id');
+    expect(within(bill).queryByText(/guests/)).toBeNull();
+  });
+
+  it('starts on no table when none is picked', async () => {
+    const server = deskServer();
+    mountDesk(server, { extra });
+    await openBill();
+    expect(inputsOf(server, 'WebPosCreateOrder')[0]).toMatchObject({ guests: 1, table_id: null });
+  });
+});
+
+describe('The note for the kitchen', () => {
+  it('adds a note to the whole bill with the unsent items as they are, then changes it', async () => {
+    const server = deskServer(order({ lines: [line(), sentLine] }), { WebPosUpdateLines: [order({ lines: [line(), sentLine], note: 'Serve together', version: 2 })] });
+    mountDesk(server);
+    const bill = await openBill();
+    expect(within(bill).queryByTestId('pos-bill-note')).toBeNull();
+    fireEvent.click(within(bill).getByText('Add a note for the kitchen'));
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Note for the kitchen' }), { target: { value: ' Serve together ' } });
+    fireEvent.click(screen.getByTestId('note-submit'));
+    expect((await within(bill).findByTestId('pos-bill-note')).textContent).toBe('Note: Serve together');
+    await waitFor(() => expect(screen.queryByTestId('note-dialog')).toBeNull());
+    const [sent] = inputsOf(server, 'WebPosUpdateLines');
+    expect(sent).toMatchObject({ order_id: 'o-1', expected_version: 1, note: 'Serve together' });
+    expect(sent.lines).toEqual([expect.objectContaining({ line_id: 'l-1', qty: 2 })]);
+    expect(within(bill).getByTestId('pos-bill-note-edit').textContent).toBe('Change the note');
+  });
+
+  it('keeps the step open when the note is refused, and Cancel closes it', async () => {
+    const server = deskServer(order({ note: 'No onion' }), { WebPosUpdateLines: [serverError('POS_ORDER_CLOSED')] });
+    mountDesk(server);
+    fireEvent.click(within(await openBill()).getByTestId('pos-bill-note-edit'));
+    expect(((await screen.findByRole('textbox', { name: 'Note for the kitchen' })) as HTMLTextAreaElement).value).toBe('No onion');
+    fireEvent.click(screen.getByTestId('note-submit'));
+    expect(await screen.findByText('This bill is already paid or voided.')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('note-cancel'));
+    await waitFor(() => expect(screen.queryByTestId('note-dialog')).toBeNull());
+  });
+
+  it('only shows the note of a closed bill', async () => {
+    mountDesk(deskServer(order({ status: 'VOID', note: 'No onion' })));
+    const bill = await openBill();
+    expect(within(bill).getByTestId('pos-bill-note').textContent).toBe('Note: No onion');
+    expect(within(bill).queryByTestId('pos-bill-note-edit')).toBeNull();
+  });
+});
 
 describe('Ringing up a bill', () => {
   it('starts a takeaway bill from the first dish, then adds the next dish to the same bill', async () => {

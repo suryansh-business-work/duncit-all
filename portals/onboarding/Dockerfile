@@ -69,9 +69,13 @@ COPY packages/communication/package.json ./packages/communication/
 COPY packages/buttons-native/package.json ./packages/buttons-native/
 COPY packages/buttons/package.json ./packages/buttons/
 COPY packages/verification/package.json ./packages/verification/
+COPY packages/venue-food/package.json ./packages/venue-food/
+COPY packages/venue-smart/package.json ./packages/venue-smart/
 # The public meeting-booking page and the APIs & Integrations workspace.
 COPY packages/earn-meeting/package.json ./packages/earn-meeting/
 COPY packages/onboarding-integrations/package.json ./packages/onboarding-integrations/
+COPY packages/auth-tokens/package.json ./packages/auth-tokens/
+COPY packages/strategic-network/package.json ./packages/strategic-network/
 
 RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
 RUN pnpm install --frozen-lockfile

@@ -9,6 +9,7 @@ export const table = (over: Record<string, unknown> = {}) => ({
   floor: 'Ground',
   seats: 4,
   status: 'AVAILABLE',
+  status_changed_at: new Date().toISOString(),
   status_source: 'STAFF',
   ...over,
 });
@@ -27,6 +28,18 @@ export const task = (over: Record<string, unknown> = {}) => ({
 });
 
 export const tasks = (list = [task()]) => q({ venueStaffTasks: { tasks: list } });
+
+/** A call Ravi answered at T1. */
+export const doneTask = (over: Record<string, unknown> = {}) => ({
+  id: 'done-1',
+  table_label: 'T1',
+  kind: 'SERVICE_CALL',
+  done_by: 'Ravi',
+  done_at: '2026-12-17T09:00:00.000Z',
+  ...over,
+});
+
+export const doneTasks = (list = [doneTask()]) => q({ venueStaffTasks: { tasks: list } });
 
 /** The tables tool for the venue, with a host a test can read. */
 export const mountTables = (options: Parameters<typeof mountFloor>[1] = {}) => {

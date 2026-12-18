@@ -29,9 +29,13 @@ jest.mock('@/services/graphql.client', () => ({
 let mockFlags: { key: string; enabled: boolean }[] | undefined;
 jest.mock('@/hooks/useFeatureFlag', () => ({ usePublicFeatureFlags: () => mockFlags }));
 const mockGoBack = jest.fn();
+const mockNavigate = jest.fn();
+let mockFocused = true;
+jest.mock('@/hooks/usePublicFinance', () => ({ usePublicFinance: () => ({ currency: '₹' }) }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ navigate: jest.fn(), goBack: mockGoBack, canGoBack: () => true }),
+  useNavigation: () => ({ navigate: mockNavigate, goBack: mockGoBack, canGoBack: () => true }),
+  useIsFocused: () => mockFocused,
   useRoute: () => ({ params: { id: 't1' } }),
 }));
 
@@ -43,9 +47,17 @@ const DETAIL = {
   area: 'Window',
   floor: 'Ground',
   seats: 4,
+  sort: 3,
   status: 'IN_USE',
   status_source: 'STAFF',
   qr_token: 'tok_aaaaaaaaaaaaaaaa',
+  automations: { send_paid_to_kitchen: true, notify_staff: true, request_cleaning: false },
+  open_order: null as {
+    id: string;
+    order_no: string;
+    status: string;
+    total_paise: number;
+  } | null,
   history: [
     {
       kind: 'STATUS_CHANGED',
@@ -63,6 +75,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockRoutes.clear();
   mockFlags = on(VENUE_SMART_FLAGS.TABLES);
+  mockFocused = true;
   detail = { ...DETAIL };
   mockRoutes.set(VenueSmartTableDocument, () => ({ venueTable: detail }));
 });
@@ -213,6 +226,94 @@ describe('Table page: delete', () => {
     expect(await screen.findByText('The table was not deleted. Try again.')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Delete T1?')).toBeNull());
     expect(mockGoBack).not.toHaveBeenCalled();
+  });
+});
+
+describe('Table page: the open order', () => {
+  it('shows the bill open at the table and opens it at the counter', async () => {
+    mockFlags = on(VENUE_SMART_FLAGS.TABLES, VENUE_SMART_FLAGS.POS);
+    detail = {
+      ...DETAIL,
+      open_order: { id: 'o9', order_no: 'B-0009', status: 'HELD', total_paise: 56000 },
+    };
+    await render();
+    expect(screen.getByTestId('table-order-no')).toHaveTextContent('B-0009');
+    expect(screen.getByTestId('table-order-line')).toHaveTextContent('On hold · ₹560');
+    fireEvent.press(screen.getByLabelText('View order B-0009'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueSmartPosBill', { orderId: 'o9' });
+  });
+
+  it('says there is none, and reads the table again on the way back from a bill', async () => {
+    mockFlags = on(VENUE_SMART_FLAGS.TABLES, VENUE_SMART_FLAGS.POS);
+    const { rerender } = renderWithProviders(<TableDetailScreen />);
+    expect(await screen.findByTestId('table-order-none')).toHaveTextContent(
+      'No open order at this table.',
+    );
+    mockFocused = false;
+    rerender(<TableDetailScreen />);
+    mockFocused = true;
+    rerender(<TableDetailScreen />);
+    await waitFor(() => expect(detailCalls()).toHaveLength(2));
+  });
+
+  it('is not there while the POS is off', async () => {
+    await render();
+    expect(screen.queryByTestId('table-order')).toBeNull();
+  });
+});
+
+describe('Table page: what it does on its own', () => {
+  beforeEach(() => {
+    mockFlags = on(VENUE_SMART_FLAGS.TABLES, VENUE_SMART_FLAGS.TABLE_QR);
+  });
+  const switchOf = (key: string) => screen.getByTestId(`table-automation-${key}-switch`);
+
+  it('shows the three switches as they are saved', async () => {
+    await render();
+    expect(switchOf('send_paid_to_kitchen').props.value).toBe(true);
+    expect(switchOf('notify_staff').props.value).toBe(true);
+    expect(switchOf('request_cleaning').props.value).toBe(false);
+    expect(screen.getByText('Guests can call staff')).toBeTruthy();
+  });
+
+  it('saves one switch at once, keeping the table as it is, and shows the new state', async () => {
+    const save = jest.fn(() => {
+      detail = { ...detail, automations: { ...detail.automations, request_cleaning: true } };
+      return { saveVenueTable: { id: 't1' } };
+    });
+    mockRoutes.set(SaveVenueSmartTableDocument, save);
+    await render();
+    fireEvent(switchOf('request_cleaning'), 'valueChange', true);
+    await waitFor(() => expect(switchOf('request_cleaning').props.value).toBe(true));
+    expect(save).toHaveBeenCalledWith({
+      input: {
+        id: 't1',
+        venue_id: 'v1',
+        label: 'T1',
+        seats: 4,
+        area: 'Window',
+        floor: 'Ground',
+        sort: 3,
+        automations: { request_cleaning: true },
+      },
+    });
+  });
+
+  it('says so when a switch did not save, and leaves it as it was', async () => {
+    mockRoutes.set(SaveVenueSmartTableDocument, () => {
+      throw new Error('');
+    });
+    await render();
+    fireEvent(switchOf('notify_staff'), 'valueChange', false);
+    expect(await screen.findByText('That did not save. Try again.')).toBeTruthy();
+    expect(switchOf('notify_staff').props.value).toBe(true);
+    expect(detailCalls()).toHaveLength(1);
+  });
+
+  it('hides them while table QRs are off', async () => {
+    mockFlags = on(VENUE_SMART_FLAGS.TABLES);
+    await render();
+    expect(screen.queryByTestId('table-automations')).toBeNull();
   });
 });
 

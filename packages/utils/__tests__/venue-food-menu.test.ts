@@ -351,6 +351,23 @@ describe('the dish extras: videos and the struck-through price', () => {
   });
 });
 
+describe('a dish’s barcode', () => {
+  const sent = (barcode: string | undefined) =>
+    toVenueFoodInput(values({ food_menu: [{ ...dosa, barcode }] }), { sendAccount: false }).food_menu?.[0];
+
+  it('opens as stored, as blank when the dish has none, and not at all when the read never asked for it', () => {
+    expect(foodDishToValues({ name: 'Cola', barcode: '8901234567890' }).barcode).toBe('8901234567890');
+    expect(foodDishToValues({ name: 'Cola', barcode: null }).barcode).toBe('');
+    expect(foodDishToValues({ name: 'Cola' })).not.toHaveProperty('barcode');
+  });
+
+  it('is sent trimmed, sent blank to clear it, and left out by a form that never held it so the server keeps it', () => {
+    expect(sent(' 8901234567890 ')).toMatchObject({ barcode: '8901234567890' });
+    expect(sent('')).toMatchObject({ barcode: '' });
+    expect(sent(undefined)).not.toHaveProperty('barcode');
+  });
+});
+
 describe('the licences and tables', () => {
   it('opens stored licences as they stand, and fills any the venue never gave with blanks', () => {
     expect(foodLicencesToValues(LICENCES)).toEqual(LICENCES);
@@ -393,7 +410,7 @@ describe('the licences and tables', () => {
   });
 
   it('reads and returns the new fields in every menu document, and the new limits in the config', () => {
-    const fields = ['videos', 'original_price', 'saving_display', 'food_licences', 'fssai_number', 'liquor_document_url', 'food_tables'];
+    const fields = ['videos', 'original_price', 'saving_display', 'barcode', 'food_licences', 'fssai_number', 'liquor_document_url', 'food_tables'];
     for (const doc of [OWNER_FOOD_MENU_QUERY, ADMIN_FOOD_MENU_QUERY, UPDATE_VENUE_FOOD_MENU_MUTATION]) {
       for (const field of fields) expect(doc).toContain(field);
     }

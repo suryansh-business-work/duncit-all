@@ -8,10 +8,10 @@ import {
 import { clientIdentityHeaders } from '@duncit/user-core';
 import {
   GRIEVANCE_OFFICER_SDL,
-  resolveVenueKitOffer,
+  resolveVenuePlans,
   venueKitFallbackSolution,
   type SolutionItem,
-  type VenueKitOffer,
+  type VenuePlanOffer,
 } from '@duncit/utils';
 import { urlConfigs } from '../config/url-configs';
 import { getTranslator } from './i18n';
@@ -135,25 +135,22 @@ export async function fetchBlogPosts(): Promise<SiteBlogPost[]> {
 }
 
 /**
- * The Venue Kit plan (Venues console > Venue Kit). A missing or partial answer
- * is filled from the shipped plan, so the page never prints a broken price.
+ * The venue plans with their prices (Venues console > Plans). A plan the answer
+ * lacks keeps its launch price, so the page never prints a broken one.
  */
-export async function fetchVenueKitOffer(): Promise<VenueKitOffer> {
-  const data = await gqlFetch<{ venueKitOffer: Partial<VenueKitOffer> }>(`
-    query WebsiteVenueKitOffer {
-      venueKitOffer {
+export async function fetchVenuePlans(): Promise<VenuePlanOffer[]> {
+  const data = await gqlFetch<{ venuePlans: Partial<VenuePlanOffer>[] | null }>(`
+    query WebsiteVenuePlans {
+      venuePlans {
+        plan
         annual_price_paise
-        included_table_labels
-        extra_label_price_paise
-        pos_activation_months
-        gift_card_count
-        gift_card_value_paise
-        collab_gift_card_discount_pct
-        order_benefit_pct
+        gst_pct
+        live_features
+        on_sale
       }
     }
   `);
-  return resolveVenueKitOffer(data?.venueKitOffer);
+  return resolveVenuePlans(data?.venuePlans);
 }
 
 /**

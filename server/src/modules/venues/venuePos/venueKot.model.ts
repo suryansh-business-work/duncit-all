@@ -25,6 +25,8 @@ export interface IVenueKot extends Document<Types.ObjectId> {
   station: PosStation;
   kot_no: string;
   lines: IKotLine[];
+  /** The bill's note for the kitchen; it follows the bill until the ticket is ready. */
+  note: string;
   status: PosKotStatus;
   sent_at: Date;
   preparing_at: Date | null;
@@ -56,6 +58,7 @@ const venueKotSchema = new Schema<IVenueKot>(
     station: { type: String, enum: POS_STATIONS, required: true },
     kot_no: { type: String, required: true },
     lines: { type: [kotLineSchema], default: [] },
+    note: { type: String, default: '' },
     status: { type: String, enum: POS_KOT_STATUSES, default: 'NEW' },
     sent_at: { type: Date, required: true },
     preparing_at: { type: Date, default: null },

@@ -23,19 +23,24 @@ import { auditPaymentStart, failPayment, paidFields, paymentIn, reconcileUpiPaym
 
 const amountField = z.number({ error: 'Enter the amount' }).int({ message: 'Enter the amount in whole paise' }).min(1, { message: 'Enter an amount' });
 
-const upiSchema = z.object({ order_id: idField('Choose a valid bill'), client_op_id: opIdField, amount_paise: amountField });
+/** The items a share is for, when the guests split the bill by item. Left out for any other payment. */
+const itemsField = z.array(idField('Choose a valid item')).max(POS_LIMITS.linesPerOrder).nullish();
+
+const upiSchema = z.object({ order_id: idField('Choose a valid bill'), client_op_id: opIdField, amount_paise: amountField, line_ids: itemsField });
 const checkSchema = z.object({ order_id: idField('Choose a valid bill'), payment_id: idField('Choose a valid payment') });
 const cashSchema = z.object({
   order_id: idField('Choose a valid bill'),
   client_op_id: opIdField,
   amount_paise: z.number({ error: 'Enter the amount' }).int({ message: 'Enter the amount in whole paise' }).min(0),
   tendered_paise: z.number({ error: 'Enter the cash received' }).int({ message: 'Enter the cash in whole paise' }).min(0),
+  line_ids: itemsField,
 });
 const cardSchema = z.object({
   order_id: idField('Choose a valid bill'),
   client_op_id: opIdField,
   amount_paise: amountField,
   card_reference: z.string({ error: 'Enter the card slip reference' }).trim().min(2, { message: 'Enter the card slip reference' }).max(POS_LIMITS.cardReference),
+  line_ids: itemsField,
 });
 
 /** The till money is taken at: a REGISTER device's own till, otherwise the bill's. */
@@ -50,8 +55,21 @@ export async function tillShift(actor: VenueActor, order: Pick<IVenuePosOrder, '
 interface NewPayment {
   method: PosPaymentMethod;
   amount_paise: number;
+  /** The items it is for, when splitting by item. */
+  line_ids: readonly string[] | null | undefined;
   confirmed: boolean;
   extra: Partial<IPosPayment>;
+}
+
+/** The items of a by-item share: on the bill, and not in another payment already (a failed one frees them). */
+function shareItems(order: IVenuePosOrder, wanted: readonly string[]): Types.ObjectId[] {
+  const onBill = new Set(order.lines.filter((line) => !line.voided).map((line) => line._id.toHexString()));
+  const taken = new Set(order.payments.filter((each) => each.status !== 'FAILED').flatMap((each) => each.line_ids.map((id) => id.toHexString())));
+  return [...new Set(wanted)].map((id) => {
+    if (!onBill.has(id)) badField('line_ids', 'Choose items that are on this bill');
+    if (taken.has(id)) badField('line_ids', 'One of these items is already in another payment');
+    return new Types.ObjectId(id);
+  });
 }
 
 /** Add one payment in one guarded write, refusing anything past what the bill still needs. */
@@ -61,6 +79,7 @@ async function addPayment(order: IVenuePosOrder, opId: string, actor: VenueActor
     assertLive(current);
     const due = current.total_paise - committedPaise(current);
     if (next.amount_paise > due) fail(POS_ERROR.overpayment, `Only ${due} paise is still due on this bill`);
+    const lineIds = shareItems(current, next.line_ids ?? []);
     const now = new Date();
     return {
       $push: {
@@ -70,6 +89,7 @@ async function addPayment(order: IVenuePosOrder, opId: string, actor: VenueActor
           amount_paise: next.amount_paise,
           status: next.confirmed ? 'CONFIRMED' : 'PENDING',
           client_op_id: opId,
+          line_ids: lineIds,
           register_id: shift.register_id,
           shift_id: shift._id,
           recorded_by: actor.label,
@@ -107,6 +127,7 @@ export const venuePosPaymentService = {
     const added = await addPayment(order, input.client_op_id, actor, shift, {
       method: 'UPI',
       amount_paise: input.amount_paise,
+      line_ids: input.line_ids,
       confirmed: false,
       extra: { razorpay_integration_id: integrationId },
     });
@@ -154,6 +175,7 @@ export const venuePosPaymentService = {
     return addPayment(order, input.client_op_id, actor, shift, {
       method: 'CASH',
       amount_paise: input.amount_paise,
+      line_ids: input.line_ids,
       confirmed: true,
       extra: { tendered_paise: input.tendered_paise, change_paise: change },
     });
@@ -167,6 +189,7 @@ export const venuePosPaymentService = {
     return addPayment(order, input.client_op_id, actor, shift, {
       method: 'CARD',
       amount_paise: input.amount_paise,
+      line_ids: input.line_ids,
       confirmed: true,
       extra: { card_reference: input.card_reference },
     });

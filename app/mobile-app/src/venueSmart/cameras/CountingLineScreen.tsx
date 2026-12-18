@@ -22,6 +22,7 @@ import { VenueSmartPage } from '../devices/VenueSmartPage';
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
 import { FrameCanvas } from './FrameCanvas';
 import { LineDrawing } from './LineDrawing';
+import { MainCamera } from './MainCamera';
 import { SetVenueSmartCameraLineDocument } from './queries';
 import { useCamera, type CameraDetail } from './useCameras';
 
@@ -119,6 +120,11 @@ function LineEditor({ camera, onDone }: Readonly<{ camera: CameraDetail; onDone:
           onPress={() => void send(null)}
         />
       ) : null}
+      {camera.counting_line ? (
+        <Text testID="venue-smart-line-test-where" fontSize={13} color="$muted">
+          {t('venueSmartCameras.cameras.line.testWhere')}
+        </Text>
+      ) : null}
     </YStack>
   );
 }
@@ -128,7 +134,12 @@ function LineBody({ id }: Readonly<{ id: string }>) {
   const camera = useCamera(id);
   return (
     <LoadStates state={camera} testID="venue-smart-camera-line">
-      {camera.data ? <LineEditor camera={camera.data} onDone={() => navigation.goBack()} /> : null}
+      {camera.data ? (
+        <YStack gap={16}>
+          <LineEditor camera={camera.data} onDone={() => navigation.goBack()} />
+          <MainCamera camera={camera.data} onSaved={camera.setData} />
+        </YStack>
+      ) : null}
     </LoadStates>
   );
 }

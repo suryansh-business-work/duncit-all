@@ -44,6 +44,8 @@ export interface VenueFoodItem {
   original_price?: number | null;
   /** How the saving reads: 'PERCENT' or 'AMOUNT'. */
   saving_display?: string | null;
+  /** The barcode a Venue Smart register scans to add the dish. Absent when a query did not select it. */
+  barcode?: string | null;
 }
 
 /** The licences a venue that serves food shows. On the public venue only the numbers are filled. */

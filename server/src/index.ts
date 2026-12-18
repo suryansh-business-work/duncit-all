@@ -47,6 +47,8 @@ import { startGatewayRefundSweep } from '@modules/finance/payment/payment.gatewa
 import { buildRazorpayWebhookRouter } from '@modules/finance/failedPayment/failedPayment.webhook';
 import { startVenueFoodReconciler } from '@modules/venues/venueFood/venueFoodOrder.payment';
 import { startVenuePosSweep } from '@modules/venues/venuePos/venuePosPayment.sweep';
+import { startStrategicScheduler } from '@modules/crm/strategic/strategic.scheduler';
+import { startVenuePlanSweep } from '@modules/venues/venuePlan/venuePlan.payment';
 import { startStoreScheduler } from '@modules/commerce/store/store.scheduler';
 import { startProductCartReminderScheduler } from '@modules/commerce/productCart/productCart.scheduler';
 import { startCatalogDeletionScheduler } from '@modules/commerce/catalogDeletion/catalogDeletion.scheduler';
@@ -896,6 +898,9 @@ async function bootstrap() {
   startVenueFoodReconciler();
   // Venue Smart POS: finish UPI payments and refunds a till started (never makes a QR; runs whatever the flags say).
   startVenuePosSweep();
+  startVenuePlanSweep();
+  // Strategic Onboarding: link finished onboardings to the CRM, start scheduled research.
+  startStrategicScheduler();
 
   // Pet store: email everyone waiting on a product that is back in stock.
   startStoreScheduler();

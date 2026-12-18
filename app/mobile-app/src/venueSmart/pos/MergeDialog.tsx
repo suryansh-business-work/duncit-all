@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { VENUE_POS_BILLS_PAGE } from '@duncit/utils';
 import { Text } from 'tamagui';
 
 import { VenuePosOrderStatus } from '@/generated/graphql/graphql';
@@ -31,6 +32,7 @@ export function MergeDialog({
     const data = await request(VsPosBillsDocument, {
       venue_id: venueId,
       status: VenuePosOrderStatus.Open,
+      page_size: VENUE_POS_BILLS_PAGE,
     });
     return data.venuePosOrders.items.filter((item) => item.id !== bill.id);
   }, [request, venueId, bill.id]);

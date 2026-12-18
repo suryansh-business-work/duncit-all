@@ -62,6 +62,7 @@ COPY packages/availability-calendar/package.json ./packages/availability-calenda
 COPY packages/category/package.json ./packages/category/
 COPY packages/challenges/package.json ./packages/challenges/
 COPY packages/location/package.json ./packages/location/
+COPY packages/strategic-network/package.json ./packages/strategic-network/
 COPY packages/portal-pod-form/package.json ./packages/portal-pod-form/
 COPY packages/pod-form/package.json ./packages/pod-form/
 COPY packages/slots/package.json ./packages/slots/

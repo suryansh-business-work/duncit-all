@@ -41,7 +41,7 @@ jest.mock('@/screens/ForgotPasswordScreen', () => mockStub('ForgotPasswordScreen
 jest.mock('@/screens/AccountScreen', () => mockStub('AccountScreen'));
 jest.mock('@studio/navigation/StudioTabs', () => mockStub('StudioTabs'));
 jest.mock('@/venueSmart/routes', () => ({
-  VENUE_SMART_SCREENS: mockStub('VenueSmartCameras'),
+  PLAN_VENUE_SMART_SCREENS: mockStub('VenueSmartCameras'),
 }));
 jest.mock('@studio/venueSmart/runtime/routes', () => ({
   RUNTIME_SCREENS: mockStub('VenueSmartPhoneCamera'),

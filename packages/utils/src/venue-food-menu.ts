@@ -83,6 +83,11 @@ export interface FoodDishValues {
   original_price: number | string;
   /** 'PERCENT' | 'AMOUNT' — how the saving reads. */
   saving_display: string;
+  /**
+   * The barcode a Venue Smart register scans to add the dish; '' for none.
+   * Left out when the form never read it, so saving cannot wipe one it never saw.
+   */
+  barcode?: string;
 }
 
 /**
@@ -159,6 +164,7 @@ export const blankFoodDish = (config: Pick<FoodMenuConfig, 'food_diets' | 'food_
   videos: [],
   original_price: '',
   saving_display: 'PERCENT',
+  barcode: '',
 });
 
 /** A stored dish as a form row. Tolerates a partial record (a draft venue's). */
@@ -175,6 +181,7 @@ export const foodDishToValues = (item: Partial<VenueFoodItem>): FoodDishValues =
   videos: item.videos ?? [],
   original_price: item.original_price ?? '',
   saving_display: item.saving_display ?? 'PERCENT',
+  ...(item.barcode === undefined ? {} : { barcode: item.barcode ?? '' }),
 });
 
 /** Stored QR ordering as form values; a venue that never set it up opens on the blank block. */
@@ -238,6 +245,8 @@ const dishInput = (dish: FoodDishValues) => ({
   // Blank or 0 = no strikethrough. Display only — never part of what is charged.
   original_price: Number(dish.original_price) || null,
   saving_display: dish.saving_display || null,
+  // Only a form that holds the barcode sends it: the server keeps one left out.
+  ...(dish.barcode === undefined ? {} : { barcode: dish.barcode.trim() }),
 });
 
 const licencesInput = (licences: VenueFoodLicences): VenueFoodLicences => ({
@@ -322,6 +331,7 @@ const FOOD_MENU_VENUE_FIELDS = `
     videos
     original_price
     saving_display
+    barcode
   }
   food_licences {
     fssai_number

@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { STUDIO_OPTION_LIST, VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
 import { renderWithProviders } from '../../../__tests__/render';
-import { scriptedLink, type ScriptedAnswer, type SentOperation } from '../../../__tests__/groupC-link';
+import { scriptedLink, STAY_PENDING, type ScriptedAnswer, type SentOperation } from '../../../__tests__/groupC-link';
 import VenueSmartKitchenPage from '../../venue-smart-kitchen-page/VenueSmartKitchenPage';
 import VenueSmartPosSettingsPage from '../../venue-smart-pos-settings-page/VenueSmartPosSettingsPage';
 import { POS_SETTINGS_PATH } from '../posPaths';
@@ -65,6 +65,42 @@ describe('Venue Smart counter pages on the Partners console', () => {
     mount(<VenueSmartPosPage />, { route: '/venues/smart/pos', on: [VENUE_SMART_FLAGS.POS], answers: { VenueFoodOrderVenues: { myVenues: [venue({ offers_food: false })] } } });
     expect((await screen.findByTestId('venue-smart-pos-no-food')).textContent).toContain('Venue Smart’s counter needs food switched on for this venue.');
     expect(screen.queryByTestId('pos-no-register')).toBeNull();
+  });
+
+  it.each([
+    ['puts the bill a table’s View order names on the desk', '/venues/smart/pos?venue=venue-1&bill=o-7', [{ id: 'o-7' }]],
+    ['leaves a bill of another venue alone', '/venues/smart/pos?venue=venue-2&bill=o-7', []],
+  ])('%s', async (_what, route, asked) => {
+    const sent: SentOperation[] = [];
+    const register = {
+      __typename: 'VenueRegister',
+      id: 'reg-1',
+      name: 'Front counter',
+      location: '',
+      active: true,
+      open_shift_id: 'shift-1',
+      settings: {
+        __typename: 'VenueRegisterSettings',
+        manager_approval: false,
+        print_receipt_after_payment: false,
+        barcode_scanner: false,
+        receipt_printer: { __typename: 'VenueReceiptPrinter', type: 'NONE', width: null, name: null },
+        card_terminal: null,
+      },
+    };
+    mount(<VenueSmartPosPage />, {
+      route,
+      on: [VENUE_SMART_FLAGS.POS],
+      sent,
+      answers: {
+        WebPosRegisters: { venueRegisters: [register] },
+        WebPosMenu: { venuePosMenu: { __typename: 'VenuePosMenu', venue_id: 'venue-1', currency_symbol: '₹', dishes: [] } },
+        WebPosOrder: STAY_PENDING,
+      },
+    });
+    // The desk is on the page once it lists the day's bills.
+    await waitFor(() => expect(sent.some((op) => op.name === 'WebPosOrders')).toBe(true));
+    expect(sent.filter((op) => op.name === 'WebPosOrder').map((op) => op.variables)).toEqual(asked);
   });
 
   it('sends an owner with no register to POS settings, the path the Studio catalogue lists', async () => {

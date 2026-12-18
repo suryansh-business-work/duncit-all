@@ -108,6 +108,40 @@ describe('the worked example', () => {
   });
 });
 
+describe('a share for some of the items', () => {
+  const payItems = (till: Till, orderId: string, amount: number, lineIds: string[]) =>
+    Mutation.recordVenuePosCashPayment({}, { input: { order_id: orderId, client_op_id: op('cash'), amount_paise: amount, tendered_paise: amount, line_ids: lineIds }, deviceSession: till.session }, counter());
+
+  it('remembers what each payment was for, refuses an item twice, and frees the items of a QR that failed', async () => {
+    const venue = await makePosVenue();
+    const till = await makeTill(venue);
+    const order = await ringUp(venue, till);
+    const [coffee, croissant] = order.lines.map((line) => line.id);
+
+    const first = await payItems(till, order.id, 14000, [croissant, croissant]);
+    expect(first.payment).toMatchObject({ amount_paise: 14000, line_ids: [croissant] });
+    expect(first.order.payments.map((each) => each.line_ids)).toEqual([[croissant]]);
+    expect(await refusal(() => payItems(till, order.id, 14000, [croissant]))).toMatchObject({ code: 'BAD_USER_INPUT', fields: { line_ids: 'One of these items is already in another payment' } });
+
+    const started = await Mutation.startVenuePosUpiPayment({}, { input: { order_id: order.id, client_op_id: op('upi'), amount_paise: 42000, line_ids: [coffee] }, deviceSession: till.session }, counter());
+    expect(started.payment).toMatchObject({ status: 'PENDING', line_ids: [coffee] });
+    const waiting = await dbOrder(order.id);
+    await failPayment(waiting, new Types.ObjectId(started.payment?.id), 'The QR closed', null);
+    const card = await Mutation.recordVenuePosCardPayment({}, { input: { order_id: order.id, client_op_id: op('card'), amount_paise: 42000, card_reference: '004512', line_ids: [coffee] }, deviceSession: till.session }, counter());
+    expect(card.payment).toMatchObject({ method: 'CARD', line_ids: [coffee] });
+    expect(card.order.status).toBe('PAID');
+  });
+
+  it('refuses an item that is not on the bill, and takes a payment that names none as before', async () => {
+    const venue = await makePosVenue();
+    const till = await makeTill(venue);
+    const order = await ringUp(venue, till);
+    const stranger = new Types.ObjectId().toHexString();
+    expect(await refusal(() => payItems(till, order.id, 100, [stranger]))).toMatchObject({ code: 'BAD_USER_INPUT', fields: { line_ids: 'Choose items that are on this bill' } });
+    expect((await payCash(till, order.id, 100)).payment).toMatchObject({ line_ids: [] });
+  });
+});
+
 describe('cash and card', () => {
   it('refuses more than the bill still needs, counting a QR still open', async () => {
     const venue = await makePosVenue();

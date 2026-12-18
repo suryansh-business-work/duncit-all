@@ -1,15 +1,16 @@
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { logs } from '@duncit/logs';
-import { STUDIO_OPTION_LIST } from '@duncit/utils';
+import { STUDIO_OPTION_LIST, VENUE_SMART_FLAGS } from '@duncit/utils';
 import type { VenueSmartHostProps } from '@duncit/venue-smart/common';
 import type { ToolTabControl } from '@duncit/venue-smart/pos';
 
 import VenueSmartPage, { type VenueSmartTool } from '..';
 import DateField from '../../../components/DateField';
 import { SELECTED_VENUE_KEY } from '../../../hooks/useSelectedVenue';
-import { POS_SETTINGS_PATH, smartOption, type SmartOptionKey } from '../smartOptions';
+import { PLANS_PATH, POS_SETTINGS_PATH, smartOption, type SmartOptionKey } from '../smartOptions';
 
 /**
  * The tools themselves are @duncit/venue-smart's, with their own suites. They
@@ -22,15 +23,19 @@ type StubProps = Partial<VenueSmartHostProps> & {
   tableId?: string;
   cameraId?: string;
   onOpenSettings?: () => void;
+  openBillId?: string | null;
   billsTab?: ToolTabControl;
   boardTab?: ToolTabControl;
   settingsTab?: ToolTabControl;
   DateField?: unknown;
+  posOrigin?: string;
 };
 
 const h = vi.hoisted(() => ({
   query: { data: undefined as unknown, loading: false, error: undefined as undefined | { message: string } },
   props: {} as Record<string, StubProps>,
+  /** The flags of tools the venue's plan does not have. */
+  locked: [] as string[],
 }));
 
 vi.mock('@apollo/client/react', async (orig) => ({
@@ -50,6 +55,7 @@ const { stub } = vi.hoisted(() => ({
           {tab ? <button type="button" onClick={() => tab.onChange('staff')}>Switch tab</button> : null}
           <button type="button" onClick={() => props.onNavigate?.({ to: 'table', id: 't 9' })}>Open table</button>
           <button type="button" onClick={() => props.onNavigate?.({ to: 'camera', id: 'cam-4' })}>Open camera</button>
+          <button type="button" onClick={() => props.onNavigate?.({ to: 'bill', id: 'o-7', venueId: 'v1' })}>View order</button>
           {props.onOpenSettings ? <button type="button" onClick={props.onOpenSettings}>Open settings</button> : null}
         </section>
       );
@@ -57,6 +63,17 @@ const { stub } = vi.hoisted(() => ({
 }));
 
 vi.mock('@duncit/venue-smart/pos', async (orig) => ({ ...(await orig<object>()), VenueSmartPos: stub('pos') }));
+vi.mock('@duncit/venue-smart/plans', () => ({
+  VenuePlans: stub('plans'),
+  PlanLock: ({ flags, onSeePlans, children }: { flags: readonly string[]; onSeePlans: () => void; children: ReactNode }) =>
+    flags.some((flag) => h.locked.includes(flag)) ? (
+      <button type="button" onClick={onSeePlans}>
+        See plans
+      </button>
+    ) : (
+      children
+    ),
+}));
 vi.mock('@duncit/venue-smart/kitchen', () => ({ VenueSmartKitchen: stub('kitchen') }));
 vi.mock('@duncit/venue-smart/pos-settings', () => ({ VenueSmartPosSettings: stub('pos-settings') }));
 vi.mock('@duncit/venue-smart/tables', () => ({ VenueSmartTables: stub('tables'), VenueSmartTable: stub('table') }));
@@ -81,6 +98,7 @@ const Back = () => {
 };
 
 const ROUTES: ReadonlyArray<readonly [string, VenueSmartTool]> = [
+  ['/venues/plans', 'plans'],
   ['/venues/smart/pos', 'pos'],
   ['/venues/smart/kitchen', 'kitchen'],
   ['/venues/smart/pos-settings', 'pos-settings'],
@@ -119,6 +137,7 @@ const open = (entries: string[], extra?: { path: string; tool: VenueSmartTool })
 beforeEach(() => {
   h.query = { data: { myVenues: [venue('v1', 'Blue Kettle')] }, loading: false, error: undefined };
   h.props = {};
+  h.locked = [];
 });
 
 afterEach(() => {
@@ -128,6 +147,7 @@ afterEach(() => {
 
 describe('Venue Smart pages on mWeb', () => {
   it.each([
+    ['plans', 'plans', '/venues/plans', 'Plans'],
     ['pos', 'smart-pos', '/venues/smart/pos', 'POS counter'],
     ['kitchen', 'smart-kitchen', '/venues/smart/kitchen', 'Kitchen orders'],
     ['pos-settings', 'smart-pos-settings', '/venues/smart/pos-settings', 'POS settings'],
@@ -143,6 +163,20 @@ describe('Venue Smart pages on mWeb', () => {
     expect(screen.getByTestId('venue-switcher-single')).toBeInTheDocument();
     expect(screen.getByTestId(`stub-${tool}-target`)).toHaveTextContent('v1');
     expect(h.props[tool].logger).toBe(logs.mWeb);
+  });
+
+  it('gives the Plans page this app’s own address for the POS link', () => {
+    open(['/venues/plans']);
+    expect(h.props.plans.posOrigin).toBe(globalThis.location.origin);
+  });
+
+  it('sends an owner whose plan lacks a tool to the plans, and mounts no tool', () => {
+    h.locked = [VENUE_SMART_FLAGS.POS];
+    open(['/venues/smart/pos']);
+    expect(screen.queryByTestId('stub-pos')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'See plans' }));
+    expect(screen.getByTestId('where')).toHaveTextContent(PLANS_PATH);
+    expect(screen.getByTestId('stub-plans-target')).toHaveTextContent('v1');
   });
 
   it('hands Reports mWeb’s own date picker, the one the wallet statement uses', () => {
@@ -233,6 +267,19 @@ describe('Venue Smart pages on mWeb', () => {
     fireEvent.click(screen.getByTestId('studio-page-header-back'));
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/venues\/smart\/tables$/);
     expect(screen.getByTestId('stub-tables')).toBeInTheDocument();
+  });
+
+  it('opens a table’s bill on the counter, and drops it when the owner picks another venue', () => {
+    h.query = { data: { myVenues: [venue('v1', 'Blue Kettle'), venue('v2', 'Green Fork')] }, loading: false, error: undefined };
+    localStorage.setItem(SELECTED_VENUE_KEY, 'v1');
+    open(['/venues/smart/tables/t-1']);
+    fireEvent.click(screen.getByRole('button', { name: 'View order' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/smart/pos?venue=v1&bill=o-7');
+    expect(h.props.pos.openBillId).toBe('o-7');
+    fireEvent.mouseDown(within(screen.getByTestId('venue-switcher')).getByRole('combobox'));
+    fireEvent.click(screen.getByRole('option', { name: /Green Fork/ }));
+    expect(h.props.pos.venueId).toBe('v2');
+    expect(h.props.pos.openBillId).toBeNull();
   });
 
   it('opens a camera from the camera list on its own page, whose Back returns to the cameras', () => {

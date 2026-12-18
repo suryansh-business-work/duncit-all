@@ -6,7 +6,7 @@ import type { AddVenueCameraValues } from '@duncit/forms/schemas';
  * a LAN address only and never a username or a password, as the app and the
  * server's saveVenueCameraSource check.
  */
-export { addVenueCameraDefaults, makeAddVenueCameraSchema, toVenueCameraInput, VENUE_CAMERA_TEXT_MAX } from '@duncit/forms/schemas';
+export { addVenueCameraDefaults, makeAddVenueCameraSchema, toVenueCameraInputs, VENUE_CAMERA_TEXT_MAX } from '@duncit/forms/schemas';
 
 export type AddCameraValues = AddVenueCameraValues<VenueCameraKind, VenueCameraPurpose>;
 

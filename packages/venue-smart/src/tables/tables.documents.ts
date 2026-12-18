@@ -3,15 +3,17 @@ import type {
   SaveVenueTableInput,
   VenueStaffTask,
   VenueTable,
+  VenueTableAutomations,
   VenueTableDetail,
   VenueTableHistoryEntry,
+  VenueTableOpenOrder,
   VenueTableQrCode,
   VenueTableStatus,
   VenueTableStatusSource,
 } from '@duncit/gql-types';
 
 /** A table as the floor plan shows it. */
-export type FloorTable = Pick<VenueTable, 'id' | 'label' | 'area' | 'floor' | 'seats' | 'status' | 'status_source'>;
+export type FloorTable = Pick<VenueTable, 'id' | 'label' | 'area' | 'floor' | 'seats' | 'status' | 'status_changed_at' | 'status_source'>;
 
 export interface FloorData {
   venueTables: { floors: string[]; tables: FloorTable[] };
@@ -22,8 +24,12 @@ export type TableHistoryLine = Pick<VenueTableHistoryEntry, 'kind' | 'at' | 'to_
 /** One table with what its page shows. */
 export type TableDetail = Pick<
   VenueTableDetail,
-  'id' | 'venue_id' | 'label' | 'area' | 'floor' | 'seats' | 'status' | 'status_source' | 'qr_token'
-> & { history: TableHistoryLine[] };
+  'id' | 'venue_id' | 'label' | 'area' | 'floor' | 'seats' | 'sort' | 'status' | 'status_source' | 'qr_token'
+> & {
+  automations: Pick<VenueTableAutomations, 'send_paid_to_kitchen' | 'notify_staff' | 'request_cleaning'>;
+  open_order?: Pick<VenueTableOpenOrder, 'id' | 'order_no' | 'status' | 'total_paise'> | null;
+  history: TableHistoryLine[];
+};
 
 export interface TableDetailData {
   venueTable: TableDetail;
@@ -33,6 +39,12 @@ export type StaffTask = Pick<VenueStaffTask, 'id' | 'table_label' | 'kind' | 'st
 
 export interface StaffTasksData {
   venueStaffTasks: { tasks: StaffTask[] };
+}
+
+export type CompletedTask = Pick<VenueStaffTask, 'id' | 'table_label' | 'kind' | 'done_by' | 'done_at'>;
+
+export interface CompletedTasksData {
+  venueStaffTasks: { tasks: CompletedTask[] };
 }
 
 export interface TableQrData {
@@ -62,6 +74,7 @@ export const WEB_FLOOR_TABLES: TypedDocumentNode<FloorData, VenueVars> = gql`
         floor
         seats
         status
+        status_changed_at
         status_source
       }
     }
@@ -77,9 +90,21 @@ export const WEB_FLOOR_TABLE: TypedDocumentNode<TableDetailData, IdVars> = gql`
       area
       floor
       seats
+      sort
       status
       status_source
       qr_token
+      automations {
+        send_paid_to_kitchen
+        notify_staff
+        request_cleaning
+      }
+      open_order {
+        id
+        order_no
+        status
+        total_paise
+      }
       history {
         kind
         at
@@ -142,6 +167,21 @@ export const WEB_STAFF_TASKS: TypedDocumentNode<StaffTasksData, VenueVars> = gql
         status
         accepted_by
         created_at
+      }
+    }
+  }
+`;
+
+/** The finished tasks, newest first: what was done, by whom and when. */
+export const WEB_COMPLETED_TASKS: TypedDocumentNode<CompletedTasksData, VenueVars> = gql`
+  query VenueSmartCompletedTasks($venue_id: ID!) {
+    venueStaffTasks(venue_id: $venue_id, status: DONE) {
+      tasks {
+        id
+        table_label
+        kind
+        done_by
+        done_at
       }
     }
   }

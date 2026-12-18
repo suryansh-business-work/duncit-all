@@ -342,3 +342,14 @@ describe('deleting a prospect lead', () => {
     expect(await CrmLeadMediaModel.countDocuments()).toBe(1);
   });
 });
+
+describe('the Duncit community a lead became', () => {
+  it('one partner can stand behind one community lead only; leads with none are not limited', async () => {
+    const onboarded_partner = { type: 'COMMUNITY', partner_id: 'club-1', completed_at: new Date(), linked_at: new Date() };
+    const lead = await CommunityLeadModel.create({ community_name: 'Potters', onboarded_partner });
+    expect(await CommunityLeadModel.findById(lead._id).lean()).toMatchObject({ onboarded_partner: { partner_id: 'club-1', user_id: null } });
+    await expect(CommunityLeadModel.create({ community_name: 'Potters again', onboarded_partner })).rejects.toMatchObject({ code: 11000 });
+    await CommunityLeadModel.create([{ community_name: 'Runners' }, { community_name: 'Readers' }]);
+    expect(await CommunityLeadModel.countDocuments({ onboarded_partner: { $exists: false } })).toBe(2);
+  });
+});

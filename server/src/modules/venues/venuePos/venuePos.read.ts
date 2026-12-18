@@ -83,6 +83,7 @@ export const venuePosReadService = {
         station: dish.station ?? 'KITCHEN',
         available: dish.is_available !== false && dish.sold_out !== true,
         sold_out: dish.sold_out === true,
+        barcode: dish.barcode || null,
         sizes: (dish.sizes ?? []).map((size) => ({ name: size.name, ml: size.ml ?? null, price_paise: paiseOf(size.price) })),
         modifier_groups: (dish.modifier_groups ?? []).map((group) => ({
           name: group.name,

@@ -15,6 +15,7 @@ const { stub } = vi.hoisted(() => ({
     },
   }),
 }));
+vi.mock('../../venue-plans-page', () => stub('plans'));
 vi.mock('../../venue-smart-pos-page/VenueSmartPosPage', () => stub('pos'));
 vi.mock('../../venue-smart-kitchen-page/VenueSmartKitchenPage', () => stub('kitchen'));
 vi.mock('../../venue-smart-pos-settings-page/VenueSmartPosSettingsPage', () => stub('pos-settings'));
@@ -40,6 +41,7 @@ afterEach(() => {
 
 describe('venueSmartRoutes', () => {
   it.each([
+    ['/venues/plans', 'plans'],
     ['/venues/smart/pos', 'pos'],
     ['/venues/smart/kitchen', 'kitchen'],
     ['/venues/smart/pos-settings', 'pos-settings'],

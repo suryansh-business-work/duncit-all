@@ -14,8 +14,9 @@ import { CartList } from '../CartList';
 import { DishSheet } from '../DishSheet';
 import { MenuPicker } from '../MenuPicker';
 import { money } from '../money';
-import { PosFooter, PosPage, PosScroll } from '../PosPage';
+import { PosPage } from '../PosPage';
 import { PosSpinner } from '../PosStates';
+import { RingUpLayout } from '../RingUpLayout';
 import { useRingUp } from '../useRingUp';
 import type { PosMenu } from './offlineBox';
 import { OfflineCashDialog } from './OfflineCashDialog';
@@ -36,22 +37,23 @@ function OfflineRinging({
   const total = cartPreview(cart.lines, menu).total_paise;
   return (
     <>
-      <PosScroll>
-        <MenuPicker dishes={menu.dishes} counts={counts} onPick={pick} />
-        <CartList lines={cart.lines} onQty={cart.setQty} sentCount={0} />
-      </PosScroll>
-      <PosFooter>
-        <DuncitButton
-          testID="pos-offline-take-cash"
-          label={t('venueSmartPos.offline.takeCash', {
-            vars: { count, total: money(total, menu.currency_symbol) },
-          })}
-          size="lg"
-          fullWidth
-          disabled={count === 0}
-          onPress={() => setPaying(true)}
-        />
-      </PosFooter>
+      <RingUpLayout
+        menu={<MenuPicker dishes={menu.dishes} counts={counts} onPick={pick} />}
+        cart={<CartList lines={cart.lines} onQty={cart.setQty} sentCount={0} />}
+        empty={count === 0}
+        footer={
+          <DuncitButton
+            testID="pos-offline-take-cash"
+            label={t('venueSmartPos.offline.takeCash', {
+              vars: { count, total: money(total, menu.currency_symbol) },
+            })}
+            size="lg"
+            fullWidth
+            disabled={count === 0}
+            onPress={() => setPaying(true)}
+          />
+        }
+      />
       <DishSheet dish={dish} onClose={closeDish} onAdd={cart.add} />
       {paying ? (
         <OfflineCashDialog

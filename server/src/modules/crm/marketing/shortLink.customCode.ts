@@ -33,6 +33,7 @@ export const RESERVED_LINK_PATHS: ReadonlySet<string> = new Set([
   'solutions',
   'survey',
   'venue-kit',
+  'venue-plans',
   'watch',
 ]);
 

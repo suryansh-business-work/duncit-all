@@ -68,6 +68,18 @@ describe('feature flag groups', () => {
       expect(await isFeatureEnabled(SUPPORT_FLAG.FAQ)).toBe(false);
     });
 
+    it('seeds the two Onboarding switches, which go off with their group and apart from each other', async () => {
+      for (const key of ['strategic_onboarding', 'strategic_crm_sync']) {
+        expect(await flag(key)).toMatchObject({ is_system: true, enabled: true, parent_key: FLAG_GROUP.ONBOARDING });
+      }
+      await setOwn('strategic_crm_sync', false);
+      expect(await isFeatureEnabled('strategic_onboarding')).toBe(true);
+      expect(await isFeatureEnabled('strategic_crm_sync')).toBe(false);
+
+      await setOwn(FLAG_GROUP.ONBOARDING, false);
+      expect(await isFeatureEnabled('strategic_onboarding')).toBe(false);
+    });
+
     it('reads a child whose group row is missing as off, and an unknown key as off', async () => {
       await FeatureFlagModel.create({ key: 'orphan_probe', name: 'Orphan', enabled: true, parent_key: 'gone' });
       expect(await isFeatureEnabled('orphan_probe')).toBe(false);

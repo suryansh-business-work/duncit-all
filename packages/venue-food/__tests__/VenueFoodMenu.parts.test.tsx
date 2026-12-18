@@ -128,6 +128,20 @@ describe('the Food Menu', () => {
     expect(h.save.mock.calls[0][0].variables.input.food_menu).toHaveLength(1);
   });
 
+  it('saves the barcode the counter scans, trimmed, and refuses one with a space in it', async () => {
+    h.save.mockResolvedValue({ data: { updateApprovedVenue: venue() } });
+    const prefix = open('menu');
+    const barcode = screen.getByTestId(`${prefix}-food-item-0-barcode`).querySelector('input') as HTMLInputElement;
+    fireEvent.change(barcode, { target: { value: '890 123' } });
+    fireEvent.click(screen.getByTestId(`${prefix}-save`));
+    await waitFor(() => expect(barcode).toHaveAttribute('aria-invalid', 'true'));
+    expect(h.save).not.toHaveBeenCalled();
+    fireEvent.change(barcode, { target: { value: ' 8901234567890 ' } });
+    fireEvent.click(screen.getByTestId(`${prefix}-save`));
+    await waitFor(() => expect(h.save).toHaveBeenCalledTimes(1));
+    expect(h.save.mock.calls[0][0].variables.input.food_menu[0]).toMatchObject({ id: 'd1', barcode: '8901234567890' });
+  });
+
   it('names a rule broken in Food Settings, and saves nothing', async () => {
     // Ordering is on with no Razorpay account linked: only Food Settings can fix that.
     const prefix = open('menu', {

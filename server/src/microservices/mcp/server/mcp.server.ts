@@ -14,6 +14,7 @@ import { listTools } from '../catalog/visibility';
 import { runToolCall, type CallSession } from '../execute/pipeline';
 import { GATEWAY_ENDPOINT, META_CONFIRM, META_REASON } from '../mcp.constants';
 import { MOVE_LEADS_RULE } from '../tools/crm/lead-move.tools';
+import { STRATEGIC_LISTING, STRATEGIC_RULE } from '../tools/onboarding/strategic.shared';
 import { POD_MONEY_RULE, podMoneySplitTool } from '../tools/pods/pod-money.tools';
 import { SOCIAL_MEDIA_RULE } from '../tools/marketing/social-media.shared';
 import { POD_PAGE_LISTING, POD_PAGE_RULE } from '../tools/pods/pod-page.tool';
@@ -172,6 +173,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: POD_MONEY_RULE, endpoints: podMoneySplitTool.listedOn },
   { rule: LEAD_RESEARCH_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: MOVE_LEADS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
+  { rule: STRATEGIC_RULE, endpoints: STRATEGIC_LISTING },
   { rule: LEAD_FUNNEL_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: LEADS_DASHBOARD_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },
   { rule: WHATSAPP_LEADS_RULE, endpoints: [GATEWAY_ENDPOINT, 'crm'] },

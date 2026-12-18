@@ -86,6 +86,7 @@ COPY packages/buttons/package.json ./packages/buttons/
 COPY packages/verification/package.json ./packages/verification/
 COPY packages/entity-consoles/package.json ./packages/entity-consoles/
 COPY packages/venue-food/package.json ./packages/venue-food/
+COPY packages/venue-smart/package.json ./packages/venue-smart/
 COPY packages/category/package.json ./packages/category/
 COPY packages/venue-rentals/package.json ./packages/venue-rentals/
 

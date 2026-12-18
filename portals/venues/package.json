@@ -39,6 +39,7 @@
     "@duncit/utils": "workspace:*",
     "@duncit/venue-food": "workspace:*",
     "@duncit/venue-rentals": "workspace:*",
+    "@duncit/venue-smart": "workspace:*",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@hookform/resolvers": "^7.0.10",

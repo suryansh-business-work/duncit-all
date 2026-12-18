@@ -31,6 +31,7 @@ const card = (over: Partial<BoardCard> = {}): BoardCard => ({
   placed_at: '2026-12-17T09:00:00.000Z',
   age_seconds: 60,
   movable: true,
+  note: null,
   lines: [],
   ...over,
 });

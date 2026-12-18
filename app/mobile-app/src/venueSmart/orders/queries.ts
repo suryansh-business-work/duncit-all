@@ -20,6 +20,7 @@ export const VenueSmartOrdersBoardDocument = gql(`
         placed_at
         age_seconds
         movable
+        note
         lines {
           name
           size

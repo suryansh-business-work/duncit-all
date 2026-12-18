@@ -9,6 +9,7 @@ import {
   VenuePosRefundStatus,
   VenueShiftStatus,
   VenueStaffRole,
+  VenueTableStatus,
   type VsPosMenuQuery,
   type VsPosRegisterFragment,
   type VsPosShiftFragment,
@@ -52,6 +53,7 @@ export const REGISTER: VsPosRegisterFragment = {
   open_shift_id: null,
   settings: {
     manager_approval: true,
+    barcode_scanner: false,
     print_receipt_after_payment: false,
     receipt_printer: null,
     card_terminal: null,
@@ -66,6 +68,7 @@ export const SHIFT: VsPosShiftFragment = {
   status: VenueShiftStatus.Open,
   opening_cash_paise: 100_000,
   opened_at: '2026-12-17T09:00:00Z',
+  closed_at: null,
   order_count: 4,
   pending_upi: 0,
   expected_cash_paise: 150_000,
@@ -110,6 +113,16 @@ export const CHEF: VsPosStaffMemberFragment = {
 
 export const STAFF = { venueStaffMembers: [MANAGER, CASHIER, CHEF] };
 
+/** A free four-seat table on the ground floor, as the table picker reads it. */
+export const TABLE = {
+  id: 't1',
+  label: 'T2',
+  floor: 'Ground',
+  seats: 4,
+  status: VenueTableStatus.Available,
+  active: true,
+};
+
 type Dish = VsPosMenuQuery['venuePosMenu']['dishes'][number];
 
 /** A plain dish: tapped straight onto the bill. */
@@ -117,6 +130,8 @@ export const CHAI: Dish = {
   id: 'd1',
   name: 'Masala chai',
   category: 'Drinks',
+  image_url: null,
+  barcode: null,
   price_paise: 6_000,
   available: true,
   sold_out: false,
@@ -153,6 +168,8 @@ export const LATTE: Dish = {
   id: 'd2',
   name: 'Latte',
   category: 'Drinks',
+  image_url: null,
+  barcode: null,
   price_paise: 15_000,
   available: true,
   sold_out: false,
@@ -223,6 +240,8 @@ export const BILL: PosBillView = {
   register_id: 'reg1',
   status: VenuePosOrderStatus.Open,
   version: 3,
+  guests: 1,
+  note: null,
   lines: [CHAI_LINE, LATTE_LINE],
   subtotal_paise: 34_000,
   discount: null,
@@ -257,6 +276,7 @@ export const CONFIRMED_UPI = {
   change_paise: null,
   qr_image_url: null,
   failed_reason: null,
+  line_ids: [],
 };
 
 const CONFIRMED_CASH = {
@@ -268,6 +288,7 @@ const CONFIRMED_CASH = {
   change_paise: 4_300,
   qr_image_url: null,
   failed_reason: null,
+  line_ids: [],
 };
 
 /** The same bill, paid by UPI and cash, every line sent. */

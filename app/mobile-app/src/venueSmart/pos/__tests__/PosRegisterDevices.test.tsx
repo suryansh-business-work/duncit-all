@@ -34,6 +34,7 @@ const SET_UP = {
   ...REGISTER,
   settings: {
     manager_approval: true,
+    barcode_scanner: true,
     print_receipt_after_payment: true,
     receipt_printer: { type: VenuePrinterType.Bluetooth, width: 80, name: 'Counter Epson' },
     card_terminal: { label: 'HDFC machine', paired: true },
@@ -85,6 +86,7 @@ describe("A till's printer and card machine", () => {
     fireEvent.changeText(screen.getByTestId('field-printerName'), ' Kitchen printer ');
     toggle('pos-register-print-after', true);
 
+    toggle('pos-register-scanner', true);
     toggle('pos-register-terminal', true);
     fireEvent.changeText(screen.getByTestId('field-terminalLabel'), ' Pine Labs ');
     toggle('pos-register-terminal-paired', true);
@@ -99,6 +101,7 @@ describe("A till's printer and card machine", () => {
           active: true,
           settings: {
             manager_approval: true,
+            barcode_scanner: true,
             print_receipt_after_payment: true,
             receipt_printer: { type: VenuePrinterType.Network, width: 80, name: 'Kitchen printer' },
             card_terminal: { label: 'Pine Labs', paired: true },
@@ -116,6 +119,8 @@ describe("A till's printer and card machine", () => {
     expect(screen.getByTestId('field-printerName').props.value).toBe('Counter Epson');
     expect(screen.getByTestId('field-terminalLabel').props.value).toBe('HDFC machine');
 
+    expect(screen.getByTestId('pos-register-scanner-switch').props.value).toBe(true);
+    toggle('pos-register-scanner', false);
     toggle('pos-register-printer', false);
     expect(screen.queryByTestId('field-printerName')).toBeNull();
     await act(async () => fireEvent.press(screen.getByTestId('pos-register-form-confirm')));
@@ -124,6 +129,7 @@ describe("A till's printer and card machine", () => {
         register_id: 'reg1',
         settings: {
           manager_approval: true,
+          barcode_scanner: false,
           print_receipt_after_payment: false,
           receipt_printer: null,
           card_terminal: { label: 'HDFC machine', paired: true },

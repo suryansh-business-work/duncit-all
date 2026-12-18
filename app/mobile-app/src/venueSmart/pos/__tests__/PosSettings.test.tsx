@@ -106,6 +106,7 @@ describe('POS settings: tills', () => {
           active: true,
           settings: {
             manager_approval: false,
+            barcode_scanner: false,
             print_receipt_after_payment: false,
             receipt_printer: null,
             card_terminal: null,

@@ -8,10 +8,31 @@ import type { BoardCard } from './boardModel';
 
 type BoardLine = BoardCard['lines'][number];
 
+/** What the guest asked for, on a dish or on the whole order. */
+function NoteBox({ note, testID }: Readonly<{ note: string; testID?: string }>) {
+  const { t } = useTranslation();
+  const { warning } = useThemeColors();
+  return (
+    <XStack
+      testID={testID}
+      gap={8}
+      alignItems="center"
+      padding={10}
+      borderRadius={12}
+      backgroundColor="$soft"
+      aria-label={t('venueSmartOrders.card.note', { vars: { note } })}
+    >
+      <MaterialIcons name="sticky-note-2" size={20} color={warning} />
+      <Text flex={1} fontSize={16} color="$color">
+        {note}
+      </Text>
+    </XStack>
+  );
+}
+
 /** One dish: how many and what, big enough to read from the counter, then its size, add-ons and note. */
 function TicketLine({ line, testID }: Readonly<{ line: BoardLine; testID: string }>) {
   const { t } = useTranslation();
-  const { warning } = useThemeColors();
   const extras = [line.size, ...line.modifiers].filter(Boolean).join(' · ');
   return (
     <YStack testID={testID} gap={4}>
@@ -28,29 +49,16 @@ function TicketLine({ line, testID }: Readonly<{ line: BoardLine; testID: string
           {extras}
         </Text>
       ) : null}
-      {line.note ? (
-        <XStack
-          gap={8}
-          alignItems="center"
-          padding={10}
-          borderRadius={12}
-          backgroundColor="$soft"
-          aria-label={t('venueSmartOrders.card.note', { vars: { note: line.note } })}
-        >
-          <MaterialIcons name="sticky-note-2" size={20} color={warning} />
-          <Text flex={1} fontSize={16} color="$color">
-            {line.note}
-          </Text>
-        </XStack>
-      ) : null}
+      {line.note ? <NoteBox note={line.note} /> : null}
     </YStack>
   );
 }
 
-/** Every dish on the ticket, in the order it was rung. */
+/** The whole order's note first, then every dish on the ticket in the order it was rung. */
 export function TicketLines({ card }: Readonly<{ card: BoardCard }>) {
   return (
     <YStack gap={12}>
+      {card.note ? <NoteBox testID={`order-note-${card.id}`} note={card.note} /> : null}
       {card.lines.map((line, index) => (
         <TicketLine
           // A ticket may carry the same dish twice (two notes), so the position keeps keys apart.

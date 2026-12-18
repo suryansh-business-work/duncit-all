@@ -7,7 +7,7 @@ import {
   VenuePosPaymentStatus,
 } from '@/generated/graphql/graphql';
 
-import { billTickets, kotText, receiptText } from '../printText';
+import { billTickets, kotText, receiptText, testReceiptText } from '../printText';
 import { BILL, CHAI_LINE, CONFIRMED_UPI, LATTE_LINE, PAID_BILL } from '../__fixtures__/pos';
 
 /** Answers the key, with its vars when there are any, so a test can see which message was picked. */
@@ -31,6 +31,15 @@ describe('billTickets', () => {
   });
 });
 
+describe('testReceiptText', () => {
+  it('prints the till, its paper width and one plain line; a till with no name yet leaves it out', () => {
+    expect(testReceiptText(t, ' Bar ', '58')).toBe(
+      'venueSmartPos.testReceipt.title\nBar\nvenueSmartPos.testReceipt.width {"mm":"58"}\n\nvenueSmartPos.testReceipt.body',
+    );
+    expect(testReceiptText(t, ' ', '80').split('\n')).toHaveLength(4);
+  });
+});
+
 describe('kotText', () => {
   it('heads the ticket with its number and station, then the bill and each item with its choices', () => {
     const kot = {
@@ -40,6 +49,7 @@ describe('kotText', () => {
       order_type: VenuePosOrderType.DineIn,
       table_label: 'Table 2',
       station: VenueFoodStation.Bar,
+      note: null,
       lines: [
         { line_id: 'l1', name: 'Masala chai', size: null, modifiers: [], note: null, qty: 2 },
         {
@@ -60,6 +70,9 @@ describe('kotText', () => {
       'venueSmartPos.bill.line {"qty":1,"name":"Latte"}',
       '   Large · Oat · No sugar',
     ]);
+    const noted = kotText(t, { ...kot, note: 'Serve together' }).split('\n');
+    expect(noted[2]).toBe('venueSmartOrders.card.note {"note":"Serve together"}');
+    expect(noted).toHaveLength(7);
   });
 });
 

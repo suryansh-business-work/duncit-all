@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
+import { Share } from 'react-native';
 import { logs } from '@duncit/logs';
 
 import { VenueShiftStatus } from '@/generated/graphql/graphql';
@@ -144,6 +145,29 @@ describe('Close shift', () => {
     expect(screen.queryByTestId('field-counted')).toBeNull();
     fireEvent.press(screen.getByTestId('pos-close-done'));
     expect(mockNav.popTo).toHaveBeenCalledWith('VenueSmartPos');
+  });
+
+  it('shares the summary once the shift is closed, not before', async () => {
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
+    await open();
+    expect(screen.queryByTestId('pos-close-share')).toBeNull();
+    answers.set(VsPosCloseShiftDocument, {
+      closeVenueShift: {
+        ...SHIFT,
+        status: VenueShiftStatus.Closed,
+        closed_at: '2026-12-17T18:30:00Z',
+        counted_cash_paise: 145_000,
+        difference_paise: -5_000,
+      },
+    });
+    fireEvent.changeText(screen.getByTestId('field-counted'), '1450');
+    fireEvent.press(screen.getByTestId('pos-close-submit'));
+    await act(async () => fireEvent.press(screen.getByTestId('pos-close-confirm-confirm')));
+    fireEvent.press(screen.getByTestId('pos-close-share'));
+    const { message } = share.mock.calls[0]?.[0] as { message: string };
+    expect(message).toContain('Shift summary\n\nTill: Front counter\nCashier: Asha');
+    expect(message).toContain('Cash counted: ₹1,450\nCash check: Short by ₹50');
+    share.mockRestore();
   });
 
   it('reads a closed shift with no recorded difference as matching', async () => {

@@ -348,6 +348,7 @@ describe('POS settings forms', () => {
     terminal: false,
     terminalLabel: '',
     terminalPaired: false,
+    barcodeScanner: false,
   };
 
   it('needs a till name; its place, printer and card machine are optional', () => {
@@ -435,6 +436,7 @@ describe('POS settings forms', () => {
       active: false,
       settings: {
         manager_approval: false,
+        barcode_scanner: false,
         print_receipt_after_payment: false,
         receipt_printer: null,
         card_terminal: null,
@@ -449,6 +451,7 @@ describe('POS settings forms', () => {
       location: '',
       active: true,
       managerApproval: true,
+      barcodeScanner: true,
       printer: true,
       printerType: VenuePrinterType.Network,
       printerWidth: '80' as const,
@@ -460,6 +463,7 @@ describe('POS settings forms', () => {
     };
     expect(toRegisterInput('reg1', values).settings).toEqual({
       manager_approval: true,
+      barcode_scanner: true,
       print_receipt_after_payment: true,
       receipt_printer: { type: VenuePrinterType.Network, width: 80, name: 'Epson' },
       card_terminal: { label: 'HDFC', paired: true },

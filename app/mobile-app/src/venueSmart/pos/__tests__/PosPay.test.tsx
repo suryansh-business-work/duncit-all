@@ -35,11 +35,12 @@ const mockNav = {
   goBack: jest.fn(),
   canGoBack: () => true,
 };
+let mockFocused = true;
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: () => mockNav,
   useRoute: () => ({ params: { orderId: 'o1' } }),
-  useIsFocused: () => true,
+  useIsFocused: () => mockFocused,
 }));
 let mockUuid = 0;
 jest.mock('expo-crypto', () => ({ randomUUID: () => `op-${++mockUuid}` }));
@@ -57,6 +58,7 @@ const QR = {
   qr_image_url: 'https://pay.example/qr.png',
   change_paise: null,
   failed_reason: null,
+  line_ids: [],
 };
 const PART_PAID = { ...BILL, paid_paise: 17_850, due_paise: 17_850 };
 const result = (key: string, order: object, payment: object | null) => ({
@@ -70,6 +72,7 @@ beforeEach(() => {
   warn = jest.spyOn(logs.mobileApp, 'warn').mockImplementation(() => undefined);
   mockFlags = on(VENUE_SMART_FLAGS.POS);
   mockNav.replace.mockClear();
+  mockFocused = true;
 });
 
 afterEach(() => {
@@ -112,6 +115,18 @@ describe('Take payment', () => {
     expect(screen.getByText('Take ₹119 by')).toBeTruthy();
   });
 
+  it('asks for all that is left when a bill paid on another phone is too small for the share', async () => {
+    await open({ ...BILL, due_paise: 4 });
+    fireEvent.press(screen.getByTestId('pos-pay-share-4'));
+    expect(screen.getByText('Take ₹0.01 by')).toBeTruthy();
+    answers.set(VsPosBillDocument, { venuePosOrder: { ...BILL, due_paise: 3 } });
+    mockFocused = false;
+    screen.rerender(<PosPayScreen />);
+    mockFocused = true;
+    await act(async () => screen.rerender(<PosPayScreen />));
+    expect(screen.getByText('Take ₹0.03 by')).toBeTruthy();
+  });
+
   it('offers no split on a bill of a paisa or two', async () => {
     await open({ ...BILL, due_paise: 1 });
     expect(screen.queryByTestId('pos-pay-share')).toBeNull();
@@ -120,6 +135,122 @@ describe('Take payment', () => {
   it('moves straight to the receipt once the bill is paid', async () => {
     await open(PAID_BILL);
     expect(mockNav.replace).toHaveBeenCalledWith('VenueSmartPosReceipt', { orderId: 'o1' });
+  });
+});
+
+describe('Splitting by a typed amount', () => {
+  const type = (text: string) =>
+    act(async () => fireEvent.changeText(screen.getByTestId('field-amount'), text));
+
+  it('takes any whole amount up to what is due, and offers no method until it is one', async () => {
+    await open();
+    fireEvent.press(screen.getByText('Other amount'));
+    expect(screen.queryByTestId('pos-pay-CASH')).toBeNull();
+    await type('0');
+    expect(screen.getByText('Enter more than ₹0')).toBeTruthy();
+    await type('358');
+    expect(screen.getByText('At most ₹357 is left to pay')).toBeTruthy();
+    expect(screen.queryByTestId('pos-pay-CASH')).toBeNull();
+    await type('100');
+    expect(screen.getByText('Take ₹100 by')).toBeTruthy();
+    await type('357');
+    expect(screen.getByText('Take ₹357 by')).toBeTruthy();
+  });
+
+  it('takes the typed share and starts the next guest at the whole rest', async () => {
+    const rest = { ...BILL, paid_paise: 10_000, due_paise: 25_700 };
+    answers.set(VsPosCashDocument, result('recordVenuePosCashPayment', rest, null));
+    await open();
+    fireEvent.press(screen.getByTestId('pos-pay-share-other'));
+    await type('100');
+    fireEvent.press(screen.getByTestId('pos-pay-CASH'));
+    await act(async () => fireEvent.press(screen.getByTestId('pos-cash-confirm')));
+    expect(sent(VsPosCashDocument)).toEqual([
+      { input: expect.objectContaining({ amount_paise: 10_000, line_ids: undefined }) },
+    ]);
+    expect(screen.getByText('Take ₹257 by')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('pos-pay-share-other'));
+    expect(screen.getByTestId('field-amount').props.value).toBe('');
+  });
+});
+
+describe('Splitting by item', () => {
+  const CHAI_PAID = { ...QR, id: 'p1', amount_paise: 12_600, line_ids: ['l1'] };
+
+  it('asks this guest for their items with their share of the tax, and records which', async () => {
+    mockFlags = on(VENUE_SMART_FLAGS.POS, VENUE_SMART_FLAGS.POS_CARD);
+    answers.set(
+      VsPosCardDocument,
+      result(
+        'recordVenuePosCardPayment',
+        {
+          ...BILL,
+          paid_paise: 12_600,
+          due_paise: 23_100,
+          payments: [{ ...CHAI_PAID, status: VenuePosPaymentStatus.Confirmed }],
+        },
+        null,
+      ),
+    );
+    await open();
+    fireEvent.press(screen.getByText('By item'));
+    expect(screen.getByTestId('pos-pay-items-none')).toHaveTextContent('Pick at least one item.');
+    expect(screen.queryByTestId('pos-pay-CARD')).toBeNull();
+    fireEvent.press(screen.getByLabelText('1 × Latte, ₹220'));
+    expect(screen.getByText('Take ₹231 by')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('pos-pay-item-l2'));
+    expect(screen.getByTestId('pos-pay-item-l2').props['aria-checked']).toBe(false);
+    fireEvent.press(screen.getByTestId('pos-pay-item-l1'));
+    expect(screen.getByText('Take ₹126 by')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('pos-pay-CARD'));
+    fireEvent.changeText(screen.getByTestId('field-reference'), 'AUTH42');
+    await act(async () => fireEvent.press(screen.getByTestId('pos-card-confirm')));
+    expect(sent(VsPosCardDocument)[0]).toMatchObject({
+      input: { amount_paise: 12_600, line_ids: ['l1'] },
+    });
+
+    fireEvent.press(screen.getByTestId('pos-pay-share-items'));
+    const taken = screen.getByLabelText('2 × Masala chai, In another payment');
+    expect(taken.props['aria-disabled']).toBe(true);
+    fireEvent.press(taken);
+    expect(screen.getByTestId('pos-pay-items-none')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('pos-pay-item-l2'));
+    expect(screen.getByText('Take ₹231 by')).toBeTruthy();
+  });
+
+  it('reads the bill again when a UPI QR is left waiting, so its items cannot be taken twice', async () => {
+    mockFlags = on(VENUE_SMART_FLAGS.POS, VENUE_SMART_FLAGS.POS_UPI);
+    answers.set(VsPosStartUpiDocument, result('startVenuePosUpiPayment', BILL, CHAI_PAID));
+    await open();
+    fireEvent.press(screen.getByTestId('pos-pay-share-items'));
+    fireEvent.press(screen.getByTestId('pos-pay-item-l1'));
+    fireEvent.press(screen.getByTestId('pos-pay-UPI'));
+    await screen.findByTestId('pos-upi-qr');
+    expect(sent(VsPosStartUpiDocument)[0]).toMatchObject({
+      input: { amount_paise: 12_600, line_ids: ['l1'] },
+    });
+    answers.set(VsPosBillDocument, {
+      venuePosOrder: {
+        ...BILL,
+        pending_paise: 12_600,
+        due_paise: 23_100,
+        payments: [CHAI_PAID],
+      },
+    });
+    await act(async () => fireEvent.press(screen.getByTestId('pos-upi-close')));
+    expect(screen.getByTestId('pos-pay-waiting-p1')).toBeTruthy();
+    expect(screen.getByText('Take ₹231 by')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('pos-pay-share-items'));
+    expect(screen.getByTestId('pos-pay-item-l1').props['aria-disabled']).toBe(true);
+  });
+
+  it('is offered only while there are items to share out', async () => {
+    await open({ ...BILL, lines: BILL.lines.slice(0, 1) });
+    expect(screen.getByTestId('pos-pay-share-other')).toBeTruthy();
+    expect(screen.queryByTestId('pos-pay-share-items')).toBeNull();
+    screen.unmount();
+    await open({ ...BILL, payments: [{ ...CHAI_PAID, line_ids: ['l1', 'l2'] }] });
+    expect(screen.queryByTestId('pos-pay-share-items')).toBeNull();
   });
 });
 
@@ -198,7 +329,7 @@ describe('Cash', () => {
     });
     expect(screen.queryByTestId('pos-cash')).toBeNull();
     expect(screen.getByText('Take ₹178.50 by')).toBeTruthy();
-    expect(screen.getByTestId('pos-pay-share-1').props['aria-checked']).toBe(true);
+    expect(screen.getByTestId('pos-pay-share-all').props['aria-checked']).toBe(true);
   });
 
   it('closes a bill with nothing to pay', async () => {

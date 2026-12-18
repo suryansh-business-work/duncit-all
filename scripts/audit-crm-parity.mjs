@@ -25,6 +25,8 @@ const WEB = [
   'packages/shell/src/chrome/ask-bot',
   // CRM › WhatsApp Groups renders this package's groups panel (its club panel is the Clubs console's, not CRM's).
   'packages/whatsapp-groups/src',
+  // The Strategic Network tab on a venue, host or community lead.
+  'packages/strategic-network/src',
 ];
 const APP = ['app/crm-app/src'];
 

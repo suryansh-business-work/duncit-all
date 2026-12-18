@@ -1278,6 +1278,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       onboardedVenues: 'Onboarded Venues',
       onboarding: 'Onboarding',
       onboardingQuestions: 'Onboarding Questions',
+      strategicOnboarding: 'Strategic Onboarding',
       openai: 'OpenAI',
       openAiLogs: 'OpenAI Logs',
       operations: 'Operations',

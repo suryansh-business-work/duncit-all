@@ -51,6 +51,7 @@ import { AD_REQUEST_BUNDLE } from './bundles/ad-request';
 import { UI_BUNDLE } from './bundles/ui';
 import { VERIFICATION_BUNDLE } from './bundles/verification';
 import { ONBOARDING_INTEGRATIONS_BUNDLE } from './bundles/onboarding-integrations';
+import { STRATEGIC_BUNDLE } from './bundles/strategic';
 import { WITHDRAW_BUNDLE } from './bundles/withdraw';
 import { AVAILABILITY_BUNDLE } from './bundles/availability';
 import { PUBLIC_PAGE_BUNDLE } from './bundles/public-page';
@@ -258,6 +259,7 @@ export {
   UI_BUNDLE,
   VERIFICATION_BUNDLE,
   ONBOARDING_INTEGRATIONS_BUNDLE,
+  STRATEGIC_BUNDLE,
   WITHDRAW_BUNDLE,
   AVAILABILITY_BUNDLE,
   PUBLIC_PAGE_BUNDLE,
@@ -483,6 +485,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   ui: UI_BUNDLE,
   verification: VERIFICATION_BUNDLE,
   onboardingIntegrations: ONBOARDING_INTEGRATIONS_BUNDLE,
+  strategic: STRATEGIC_BUNDLE,
   withdraw: WITHDRAW_BUNDLE,
   availability: AVAILABILITY_BUNDLE,
   publicPage: PUBLIC_PAGE_BUNDLE,

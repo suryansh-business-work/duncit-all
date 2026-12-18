@@ -3486,6 +3486,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
       jobLeadQuality: 'Lead score recalculation',
       jobLeadDiscovery: 'Lead search',
       jobClickstreamDelete: 'Clickstream data deletion',
+      jobStrategicResearch: 'Strategic research',
       jobRunning: 'Running',
       jobCompleted: 'Completed',
       jobFailed: 'Failed',

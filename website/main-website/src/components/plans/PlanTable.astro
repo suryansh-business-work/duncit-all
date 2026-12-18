@@ -1,0 +1,64 @@
+---
+// Every feature of every venue plan, described in one line, with a mark under
+// each plan that has it. One real table, so a screen reader can walk it by row
+// and column; on a phone it scrolls sideways with the feature column held. The
+// box is `relative` so the hidden words of the last columns scroll inside it, and
+// the table's own classes undo the article look PageLayout gives every table.
+import { VENUE_PLAN_GROUPS, VENUE_PLAN_KEYS, planHasFeature, venuePlanRupees, type VenuePlanOffer } from '@duncit/utils';
+import { getTranslator } from '../../lib/i18n';
+import ComingSoon from './ComingSoon.astro';
+
+interface Props {
+  offers: VenuePlanOffer[];
+}
+
+const { offers } = Astro.props;
+const { t } = await getTranslator();
+---
+
+<div class="relative overflow-x-auto rounded-panel border border-line bg-surface shadow-soft focus-visible:outline-3 focus-visible:outline-primary" role="region" aria-label={t('venuePlans.page.tableHeading')} tabindex="0">
+  <table class="m-0 table w-full min-w-[38rem] sm:min-w-[46rem] table-auto border-collapse overflow-visible rounded-none border-0 text-left">
+    <caption class="sr-only">{t('venuePlans.page.tableHeading')}</caption>
+    <thead>
+      <tr class="border-b border-line align-bottom">
+        <th scope="col" class="sticky left-0 z-10 w-40 bg-surface p-4 sm:w-72 font-head text-sm font-extrabold text-ink">{t('venuePlans.page.feature')}</th>
+        {
+          offers.map((offer) => (
+            <th scope="col" class="p-4 text-center font-head text-ink">
+              <span class="block text-base font-extrabold">{t(`venuePlans.plans.${offer.plan}.name`)}</span>
+              <span class="block text-sm font-bold text-ink-soft">{venuePlanRupees(offer.annual_price_paise)}</span>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    {
+      VENUE_PLAN_GROUPS.map((group) => (
+        <tbody>
+          <tr class="border-b border-line bg-lilac/40">
+            <th scope="rowgroup" colspan={offers.length + 1} class="p-4 font-head text-sm font-extrabold tracking-wide text-ink">
+              {t(`venuePlans.groups.${group.key}`)}
+            </th>
+          </tr>
+          {group.features.map((feature) => (
+            <tr class="border-b border-line last:border-b-0">
+              <th scope="row" class="sticky left-0 z-10 bg-surface p-4 font-normal">
+                <span class="font-head font-bold text-ink">{t(`venuePlans.features.${feature.key}.title`)}</span> {feature.flag && <ComingSoon flag={feature.flag} />}
+                <span class="mt-1 block text-sm leading-relaxed text-ink-soft">{t(`venuePlans.features.${feature.key}.text`)}</span>
+              </th>
+              {VENUE_PLAN_KEYS.map((plan) => {
+                const has = planHasFeature(plan, feature);
+                return (
+                  <td class="p-4 text-center">
+                    <i class:list={['fa-solid', has ? 'fa-circle-check text-xl text-primary-ink' : 'fa-minus text-ink-soft']} aria-hidden="true" />
+                    <span class="sr-only">{t(has ? 'venuePlans.included' : 'venuePlans.notIncluded')}</span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      ))
+    }
+  </table>
+</div>

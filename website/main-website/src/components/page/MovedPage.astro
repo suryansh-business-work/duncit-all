@@ -1,0 +1,31 @@
+---
+// An address that moved: it sends the visitor on and tells a crawler where the
+// page lives now, so every link already shared (a WhatsApp forward, a printed
+// QR, another site) still lands.
+import { getTranslator } from '../../lib/i18n';
+
+interface Props {
+  target: string;
+}
+
+const { target } = Astro.props;
+const { t } = await getTranslator();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{t('website.main.solutions.redirecting')}</title>
+    <!-- Tell a crawler this address moved rather than that it has content. -->
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p>{t('website.main.solutions.moved')} <a href={target}>{t('website.main.solutions.movedLink')}</a>.</p>
+  </body>
+</html>

@@ -3,7 +3,7 @@
 // SOLUTIONS), listed by who it is for: venues, hosts, club admins, creators
 // and communities. An audience with nothing yet still shows, marked coming
 // soon, so the page reads as a roadmap rather than a gap.
-import { groupSolutions } from '@duncit/utils';
+import { VENUE_KIT_SOLUTION_SLUG, VENUE_PLANS_PATH, groupSolutions } from '@duncit/utils';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Block from '../../components/page/Block.astro';
 import CtaBand from '../../components/page/CtaBand.astro';
@@ -15,7 +15,8 @@ import { getTranslator } from '../../lib/i18n';
 
 const { t } = await getTranslator();
 const s = (key: string) => t(`website.main.solutions.${key}`);
-const groups = groupSolutions(await fetchSolutions());
+// The Venue Kit is part of the Smart plan, so the plans card stands in for it.
+const groups = groupSolutions((await fetchSolutions()).filter((item) => item.slug !== VENUE_KIT_SOLUTION_SLUG));
 const studioApps = await fetchStudioApps();
 ---
 
@@ -44,7 +45,16 @@ const studioApps = await fetchStudioApps();
   {
     groups.map((group) => (
       <Block id={group.key} title={s(`audiences.${group.key}.title`)} text={s(`audiences.${group.key}.text`)}>
-        {group.categories.length === 0 ? (
+        {group.audience === 'VENUE' && (
+          <div data-reveal class="mb-10 flex flex-col gap-5 rounded-panel border border-line bg-surface p-7 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div class="max-w-2xl">
+              <h3 class="font-head text-2xl font-extrabold tracking-tight text-ink">{t('venuePlans.page.heading')}</h3>
+              <p class="mt-2 text-ink-soft">{t('venuePlans.page.intro')}</p>
+            </div>
+            <PillLink href={VENUE_PLANS_PATH} label={t('venuePlans.actions.seePlans')} />
+          </div>
+        )}
+        {group.categories.length === 0 && group.audience !== 'VENUE' && (
           <div data-reveal class="flex flex-col gap-3 rounded-panel border border-dashed border-line bg-surface/60 p-7 sm:flex-row sm:items-center sm:gap-6">
             <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tertiary text-lg text-on-accent" aria-hidden="true">
               <i class="fa-solid fa-hourglass-half" />
@@ -54,16 +64,15 @@ const studioApps = await fetchStudioApps();
               <p class="text-ink-soft">{s('emptyText')}</p>
             </div>
           </div>
-        ) : (
-          group.categories.map((category) => (
+        )}
+        {group.categories.map((category) => (
             <div class="mt-10 first:mt-0">
               <h3 data-reveal class="mb-5 font-head text-2xl font-extrabold tracking-tight text-ink">{category.name}</h3>
               <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {category.items.map((item) => <SolutionCard item={item} />)}
               </ul>
             </div>
-          ))
-        )}
+        ))}
       </Block>
     ))
   }

@@ -6,10 +6,10 @@
 // Website portal, so each offering is a real, linkable, indexable URL. The
 // category segment is the entry's own category (category_slug), so renaming a
 // category in the portal moves the URL with the next build; the old Venue Kit
-// address (/venue-kit) redirects to wherever the entry lives now.
-import { VENUE_KIT_SOLUTION_SLUG, isListableSolution, type SolutionItem } from '@duncit/utils';
+// address and /venue-kit both lead to the venue plans, which the kit is part of.
+import { VENUE_KIT_SOLUTION_SLUG, VENUE_PLANS_PATH, isListableSolution, type SolutionItem } from '@duncit/utils';
 import SolutionDetail from '../../../components/solutions/SolutionDetail.astro';
-import VenueKitPage from '../../../components/venue-kit/VenueKitPage.astro';
+import MovedPage from '../../../components/page/MovedPage.astro';
 import { fetchSolutions } from '../../../lib/site-data';
 
 export async function getStaticPaths() {
@@ -27,4 +27,4 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-{item.slug === VENUE_KIT_SOLUTION_SLUG ? <VenueKitPage /> : <SolutionDetail item={item} />}
+{item.slug === VENUE_KIT_SOLUTION_SLUG ? <MovedPage target={VENUE_PLANS_PATH} /> : <SolutionDetail item={item} />}

@@ -1,0 +1,68 @@
+---
+// The four venue plans side by side: the yearly price, what each adds to the
+// plan before it, and the way in. A feature still switched off carries a
+// "Coming soon" mark, which the site's server takes out the minute it is on.
+import { VENUE_PLAN_KEYS, VENUE_SMART_FLAGS, planOwnFeatures, venuePlanRank, venuePlanRupees, type VenuePlanOffer } from '@duncit/utils';
+import PillLink from '../page/PillLink.astro';
+import { urlConfigs } from '../../config/url-configs';
+import { getTranslator } from '../../lib/i18n';
+import ComingSoon from './ComingSoon.astro';
+
+interface Props {
+  offers: VenuePlanOffer[];
+}
+
+const { offers } = Astro.props;
+const { t } = await getTranslator();
+const name = (plan: string) => t(`venuePlans.plans.${plan}.name`);
+// The plan most venues with a counter need wears the accent.
+const featured = offers.find((offer) => planOwnFeatures(offer.plan).some((feature) => feature.flag === VENUE_SMART_FLAGS.POS))?.plan;
+const studioPlans = `${urlConfigs.partnersAppUrl}/venues/plans`;
+---
+
+<ul data-reveal-group class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+  {
+    offers.map((offer) => {
+      const below = VENUE_PLAN_KEYS[venuePlanRank(offer.plan) - 1];
+      return (
+        <li
+          data-reveal
+          class:list={[
+            'flex h-full flex-col gap-5 rounded-card border bg-surface p-6 shadow-soft',
+            offer.plan === featured ? 'border-2 border-primary' : 'border-line',
+          ]}
+        >
+          <div>
+            <h3 class="font-head text-2xl font-extrabold tracking-tight text-ink">{name(offer.plan)}</h3>
+            <p class="mt-1 text-[0.95rem] text-ink-soft">{t(`venuePlans.plans.${offer.plan}.tagline`)}</p>
+          </div>
+          <p>
+            <span class="headline block text-4xl text-ink">{venuePlanRupees(offer.annual_price_paise)}</span>
+            <span class="text-sm font-semibold text-ink-soft">
+              {t('venuePlans.perYear')}
+              {offer.gst_pct > 0 && offer.annual_price_paise > 0 && `, ${t('venuePlans.plusGst', { vars: { pct: offer.gst_pct } })}`}
+            </span>
+          </p>
+          <PillLink
+            href={offer.plan === 'FREE' ? urlConfigs.partnersAppUrl : studioPlans}
+            label={offer.plan === 'FREE' ? t('venuePlans.page.register') : t('venuePlans.actions.buy', { vars: { plan: name(offer.plan) } })}
+            variant={offer.plan === featured ? 'primary' : 'ink'}
+          />
+          <div>
+            {below && <p class="mb-3 font-head text-sm font-extrabold text-ink">{t('venuePlans.everythingIn', { vars: { plan: name(below) } })}</p>}
+            <ul class="flex flex-col gap-2.5">
+              {planOwnFeatures(offer.plan).map((feature) => (
+                <li class="flex items-start gap-2.5 text-[0.95rem] font-semibold text-ink">
+                  <i class="fa-solid fa-check mt-1 text-sm text-primary-ink" aria-hidden="true" />
+                  <span>
+                    {t(`venuePlans.features.${feature.key}.title`)} {feature.flag && <ComingSoon flag={feature.flag} />}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

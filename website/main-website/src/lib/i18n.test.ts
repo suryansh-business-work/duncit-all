@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { VENUE_PLAN_GROUPS, VENUE_PLAN_KEYS } from '@duncit/utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { urlConfigs } from '../config/url-configs';
 import { fetchLocales, getTranslator, WEBSITE_FALLBACK, WEBSITE_FALLBACK_FLAT } from './i18n';
@@ -32,6 +35,28 @@ describe('the bundled fallback bundle', () => {
     expect(WEBSITE_FALLBACK.website).toBeDefined();
     expect(WEBSITE_FALLBACK_FLAT['website.footer.notify']).toBe('Notify');
     expect(WEBSITE_FALLBACK_FLAT['website.nav.closeMenu']).toBe('Close menu');
+  });
+
+  it('has words for every key a page or component names, so none is printed in their place', () => {
+    const src = join(__dirname, '..');
+    const named = readdirSync(src, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.astro'))
+      .flatMap((file) => [...readFileSync(join(src, file), 'utf8').matchAll(/\bt\(\s*'([^']+)'/g)].map((match) => match[1]));
+
+    expect(named.length).toBeGreaterThan(100);
+    expect(named.filter((key) => !(key in WEBSITE_FALLBACK_FLAT))).toEqual([]);
+  });
+
+  it('has words for every plan and every row of the pricing table, whose keys are built from the list', () => {
+    const keys = [
+      ...VENUE_PLAN_KEYS.flatMap((plan) => [`plans.${plan}.name`, `plans.${plan}.tagline`]),
+      ...VENUE_PLAN_GROUPS.flatMap((group) => [
+        `groups.${group.key}`,
+        ...group.features.flatMap((feature) => [`features.${feature.key}.title`, `features.${feature.key}.text`]),
+      ]),
+    ].map((key) => `venuePlans.${key}`);
+
+    expect(keys.filter((key) => !WEBSITE_FALLBACK_FLAT[key])).toEqual([]);
   });
 });
 

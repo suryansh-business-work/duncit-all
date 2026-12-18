@@ -1,0 +1,14 @@
+---
+// "Coming soon" beside a feature Duncit has not switched on. The site's HTML
+// server removes it once the flag is on (@duncit/brand/venue-smart-live).
+import { getTranslator } from '../../lib/i18n';
+
+interface Props {
+  flag: string;
+}
+
+const { flag } = Astro.props;
+const { t } = await getTranslator();
+---
+
+<span data-venue-smart-soon={flag} class="inline-block rounded-full border border-line px-2 py-0.5 align-middle font-head text-xs font-bold whitespace-nowrap text-ink-soft">{t('venuePlans.comingSoon')}</span>

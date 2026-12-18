@@ -114,6 +114,57 @@ describe('Table zones', () => {
     expect(save).toHaveBeenCalledWith({ id: 'c2', zones: [] });
   });
 
+  it('saves how long a table waits, and holds Save while a time is out of range', async () => {
+    const save = jest.fn(() => ({ setVenueTableZones: { id: 'c2' } }));
+    serve([
+      [VenueSmartCameraDocument, CAMERA],
+      [VenueSmartZoneTablesDocument, TABLES],
+      [SetVenueSmartTableZonesDocument, save],
+    ]);
+    renderWithProviders(<TableZonesScreen />);
+    const occupied = await screen.findByTestId('field-occupied_after_sec');
+    expect(occupied.props.value).toBe('45');
+    expect(screen.getByTestId('field-vacant_after_sec').props.value).toBe('200');
+
+    await act(async () => fireEvent.changeText(occupied, '4'));
+    expect(screen.getByText('Use 5 to 600 seconds')).toBeTruthy();
+    expect(screen.getByTestId('venue-smart-zones-save')).toBeDisabled();
+    await act(async () => fireEvent.changeText(occupied, '20'));
+    expect(screen.getByTestId('venue-smart-zones-save')).not.toBeDisabled();
+    await act(async () =>
+      fireEvent.changeText(screen.getByTestId('field-vacant_after_sec'), '1800'),
+    );
+    await act(async () => fireEvent.press(screen.getByTestId('venue-smart-zones-save')));
+    expect(save).toHaveBeenCalledWith({
+      id: 'c2',
+      zones: [
+        {
+          table_id: 't1',
+          polygon: TABLE_CAMERA.table_zones[0]?.polygon,
+          occupied_after_sec: 20,
+          vacant_after_sec: 1800,
+        },
+      ],
+    });
+  });
+
+  it.each([
+    ['another table is picked', 'venue-smart-zone-table-t2'],
+    ['the box is removed', 'venue-smart-zone-remove'],
+  ])('drops a wrong time when %s', async (_, button) => {
+    serve([
+      [VenueSmartCameraDocument, CAMERA],
+      [VenueSmartZoneTablesDocument, TABLES],
+    ]);
+    renderWithProviders(<TableZonesScreen />);
+    const occupied = await screen.findByTestId('field-occupied_after_sec');
+    await act(async () => fireEvent.changeText(occupied, ''));
+    expect(screen.getByTestId('venue-smart-zones-save')).toBeDisabled();
+    fireEvent.press(screen.getByTestId(button));
+    expect(screen.queryByTestId('field-occupied_after_sec')).toBeNull();
+    expect(screen.getByTestId('venue-smart-zones-save')).not.toBeDisabled();
+  });
+
   it('stays and says why when the zones are refused', async () => {
     serve([
       [VenueSmartCameraDocument, CAMERA],

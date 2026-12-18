@@ -135,7 +135,7 @@ export function DetailsStep({
           />
         )}
       />
-      {network ? <NetworkFields control={control} setValue={setValue} kind={kind} /> : null}
+      {network ? <NetworkFields control={control} setValue={setValue} kind={kind} adding /> : null}
     </YStack>
   );
 }

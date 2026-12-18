@@ -6,11 +6,13 @@ import { FormTextField } from '@/components/FormTextField';
 import { VenueCameraKind } from '@/generated/graphql/graphql';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { CameraQrFill } from '@/venueSmart/cameras/CameraQrFill';
 import { CameraSignInFields } from '@/venueSmart/cameras/cameraSignIn';
 import { useLanCameraDiscovery } from '@/venueSmart/cameras/useLanCameraDiscovery';
 
 import type { AddCameraValues } from './cameraCopy';
 import { LanCameraSearch, LanStreamCheck } from './LanCameraTools';
+import { StreamChoice } from './StreamChoice';
 
 /** A tool that runs on the phone that runs the camera: shown, but plainly not from here. */
 function OnDeviceEntry({ labelKey, testID }: Readonly<{ labelKey: string; testID: string }>) {
@@ -41,9 +43,10 @@ function OnDeviceEntry({ labelKey, testID }: Readonly<{ labelKey: string; testID
 }
 
 /**
- * Where a network camera is on the venue's network: its address, port, stream
- * path and, for a recorder, the channel, then its sign-in (CameraSignInFields:
- * typed and kept only where the phone can keep it). Where this phone can
+ * Where a network camera is on the venue's network: scanned from its QR, or
+ * typed — its address, port, stream (by maker, or its path) and, for a
+ * recorder, the channel (several at once while adding), then its sign-in
+ * (CameraSignInFields: typed and kept only where the phone can keep it). Where this phone can
  * search the network and check the stream (Venue Studio) it does both here;
  * elsewhere they are shown as the jobs of the phone that runs the camera.
  */
@@ -51,15 +54,18 @@ export function NetworkFields({
   control,
   setValue,
   kind,
+  adding = false,
 }: Readonly<{
   control: Control<AddCameraValues>;
   setValue: UseFormSetValue<AddCameraValues>;
   kind: VenueCameraKind;
+  adding?: boolean;
 }>) {
   const { t } = useTranslation();
   const discovery = useLanCameraDiscovery();
   return (
     <YStack gap={14}>
+      <CameraQrFill setValue={setValue} kind={kind} />
       {discovery.supported ? (
         <LanCameraSearch discovery={discovery} control={control} setValue={setValue} kind={kind} />
       ) : (
@@ -91,18 +97,29 @@ export function NetworkFields({
         </YStack>
         {kind === VenueCameraKind.NvrChannel ? (
           <YStack flex={1}>
-            <FormTextField
-              control={control}
-              name="channel"
-              label={t('venueSmartCameras.cameras.form.channel')}
-              keyboardType="number-pad"
-              digitsOnly
-              maxLength={3}
-              required
-            />
+            {adding ? (
+              <FormTextField
+                control={control}
+                name="channel"
+                label={t('venueSmartCameras.cameras.form.channels')}
+                hint={t('venueSmartCameras.cameras.form.channelsHint')}
+                required
+              />
+            ) : (
+              <FormTextField
+                control={control}
+                name="channel"
+                label={t('venueSmartCameras.cameras.form.channel')}
+                keyboardType="number-pad"
+                digitsOnly
+                maxLength={3}
+                required
+              />
+            )}
           </YStack>
         ) : null}
       </XStack>
+      <StreamChoice control={control} setValue={setValue} kind={kind} />
       <FormTextField
         control={control}
         name="path"

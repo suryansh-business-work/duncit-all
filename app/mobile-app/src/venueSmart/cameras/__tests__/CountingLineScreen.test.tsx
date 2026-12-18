@@ -5,7 +5,11 @@ import { VenueCountingLineSide } from '@/generated/graphql/graphql';
 import { renderWithProviders } from '@/utils/test-utils';
 
 import { CountingLineScreen } from '../CountingLineScreen';
-import { SetVenueSmartCameraLineDocument, VenueSmartCameraDocument } from '../queries';
+import {
+  SaveVenueSmartCameraDocument,
+  SetVenueSmartCameraLineDocument,
+  VenueSmartCameraDocument,
+} from '../queries';
 import { answerFrom, DOOR_CAMERA, DOOR_LINE } from '../__fixtures__/cameras';
 
 const mockRequest = jest.fn();
@@ -129,6 +133,61 @@ describe('Counting line', () => {
       'Draw it across the door',
     );
     expect(mockGoBack).not.toHaveBeenCalled();
+  });
+
+  it('says where to test the line once one is saved, and not before', async () => {
+    serve([[VenueSmartCameraDocument, { venueCameraSource: DOOR_CAMERA }]]);
+    const view = renderWithProviders(<CountingLineScreen />);
+    await screen.findByTestId('venue-smart-line-canvas');
+    expect(screen.queryByTestId('venue-smart-line-test-where')).toBeNull();
+    view.unmount();
+    serve([
+      [
+        VenueSmartCameraDocument,
+        { venueCameraSource: { ...DOOR_CAMERA, counting_line: DOOR_LINE } },
+      ],
+    ]);
+    renderWithProviders(<CountingLineScreen />);
+    expect(await screen.findByTestId('venue-smart-line-test-where')).toHaveTextContent(
+      /Test the line/,
+    );
+  });
+
+  it('makes a second camera the main one of its door', async () => {
+    const spare = { ...DOOR_CAMERA, name: 'Side view', is_primary: false };
+    const save = jest.fn(() => ({ saveVenueCameraSource: { ...spare, is_primary: true } }));
+    serve([
+      [VenueSmartCameraDocument, { venueCameraSource: spare }],
+      [SaveVenueSmartCameraDocument, save],
+    ]);
+    renderWithProviders(<CountingLineScreen />);
+    const status = await screen.findByTestId('venue-smart-main-camera');
+    expect(status).toHaveTextContent(/Front door/);
+    const before = status.props.children;
+    await act(async () => fireEvent.press(screen.getByTestId('venue-smart-make-main')));
+    expect(save).toHaveBeenCalledWith({
+      input: expect.objectContaining({ id: 'c1', name: 'Side view', is_primary: true }),
+    });
+    expect(screen.queryByTestId('venue-smart-make-main')).toBeNull();
+    expect(screen.getByTestId('venue-smart-main-camera').props.children).not.toBe(before);
+    expect(mockGoBack).not.toHaveBeenCalled();
+  });
+
+  it('names a camera with no door by itself, and says why it was refused', async () => {
+    serve([
+      [
+        VenueSmartCameraDocument,
+        { venueCameraSource: { ...DOOR_CAMERA, name: 'Side view', area: '', is_primary: false } },
+      ],
+      [SaveVenueSmartCameraDocument, new Error('You cannot change this camera')],
+    ]);
+    renderWithProviders(<CountingLineScreen />);
+    expect(await screen.findByTestId('venue-smart-main-camera')).toHaveTextContent(/Side view/);
+    await act(async () => fireEvent.press(screen.getByTestId('venue-smart-make-main')));
+    expect(screen.getByTestId('venue-smart-main-camera-error')).toHaveTextContent(
+      'You cannot change this camera',
+    );
+    expect(screen.getByTestId('venue-smart-make-main')).toBeTruthy();
   });
 
   it('offers Retry when the camera could not load', async () => {

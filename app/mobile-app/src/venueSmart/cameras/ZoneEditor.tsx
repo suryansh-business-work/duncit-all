@@ -20,6 +20,7 @@ import { FrameCanvas } from './FrameCanvas';
 import { SetVenueSmartTableZonesDocument } from './queries';
 import type { CameraDetail } from './useCameras';
 import { ZoneDrawing, type DrawnZone } from './ZoneDrawing';
+import { ZoneWaits } from './ZoneWaits';
 
 export type ZoneTable = VenueZoneTable;
 
@@ -28,9 +29,9 @@ type Zone = EditableTableZone;
 const savedZones = (camera: CameraDetail): Zone[] => editableTableZones(camera.table_zones);
 
 /**
- * Pick a table, drag a box around it on the picture, repeat, save. A table
- * keeps its waiting times when its box is redrawn; a new one takes the
- * server's defaults.
+ * Pick a table, drag a box around it on the picture, say how long to wait
+ * before it counts as taken or free, repeat, save. A table keeps its waiting
+ * times when its box is redrawn; a new one takes the server's defaults.
  */
 export function ZoneEditor({
   camera,
@@ -48,6 +49,7 @@ export function ZoneEditor({
   const [selected, setSelected] = useState(first.id);
   const [draft, setDraft] = useState<Point[] | null>(null);
   const [tooSmall, setTooSmall] = useState(false);
+  const [waitsWrong, setWaitsWrong] = useState(false);
   const action = useVenueSmartAction('tableZones', t('venueSmartCameras.common.saveFailed'));
   // A table removed since (a reload) falls back to the first one.
   const table = tables.find((item) => item.id === selected) ?? first;
@@ -66,6 +68,14 @@ export function ZoneEditor({
       ...others,
       { ...current, table_id: table.id, label: table.label, polygon: frameRectPolygon(from, to) },
     ]);
+  };
+  const pickTable = (id: string) => {
+    setSelected(id);
+    setWaitsWrong(false);
+  };
+  const removeBox = () => {
+    setZones(others);
+    setWaitsWrong(false);
   };
   const save = async () => {
     const payload = zones.map(({ table_id, polygon, occupied_after_sec, vacant_after_sec }) => ({
@@ -94,7 +104,7 @@ export function ZoneEditor({
         label={t('venueSmartCameras.cameras.zones.pickTable')}
         options={tables.map((item) => ({ value: item.id, label: item.label }))}
         value={table.id}
-        onChange={setSelected}
+        onChange={pickTable}
       />
       <Text fontSize={15} color="$color">
         {t(
@@ -118,14 +128,24 @@ export function ZoneEditor({
         </Text>
       ) : null}
       {current ? (
-        <DuncitButton
-          testID="venue-smart-zone-remove"
-          label={t('venueSmartCameras.cameras.zones.remove', { vars: { table: table.label } })}
-          variant="ghost"
-          tone="danger"
-          fullWidth
-          onPress={() => setZones(others)}
-        />
+        <>
+          <ZoneWaits
+            key={table.id}
+            zone={current}
+            onChange={(waits) => {
+              setWaitsWrong(waits === null);
+              if (waits) setZones([...others, { ...current, ...waits }]);
+            }}
+          />
+          <DuncitButton
+            testID="venue-smart-zone-remove"
+            label={t('venueSmartCameras.cameras.zones.remove', { vars: { table: table.label } })}
+            variant="ghost"
+            tone="danger"
+            fullWidth
+            onPress={removeBox}
+          />
+        </>
       ) : null}
       <ActionError message={action.error} testID="venue-smart-zones-error" />
       <DuncitButton
@@ -133,6 +153,7 @@ export function ZoneEditor({
         label={t('venueSmartCameras.common.save')}
         size="lg"
         fullWidth
+        disabled={waitsWrong}
         loading={action.busy}
         onPress={() => void save()}
       />

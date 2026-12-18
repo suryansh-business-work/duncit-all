@@ -2,7 +2,7 @@
   "expo": {
     "name": "Duncit",
     "slug": "duncit-mobile",
-    "version": "1.87.1743",
+    "version": "1.87.1744",
     "orientation": "default",
     "scheme": [
       "duncit",
@@ -16,7 +16,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.duncit.mobile",
-      "buildNumber": "211631725",
+      "buildNumber": "211631726",
       "usesAppleSignIn": true,
       "associatedDomains": [
         "applinks:mweb.duncit.com"
@@ -28,7 +28,7 @@
     },
     "android": {
       "package": "com.duncit.mobile",
-      "versionCode": 211631725,
+      "versionCode": 211631726,
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "foregroundImage": "./assets/duncit-icon-foreground.png",
@@ -85,7 +85,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Duncit to use the camera to scan attendee event tickets."
+          "cameraPermission": "Allow Duncit to use the camera to scan attendee event tickets, menu barcodes and a venue camera's setup QR code."
         }
       ],
       "expo-document-picker",

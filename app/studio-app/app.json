@@ -2,7 +2,7 @@
   "expo": {
     "name": "Venue Studio",
     "slug": "duncit-venue-studio",
-    "version": "1.0.211",
+    "version": "1.0.212",
     "orientation": "portrait",
     "scheme": "duncitvenue",
     "userInterfaceStyle": "automatic",
@@ -63,7 +63,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Venue Studio to use the camera to take venue photos, scan guests' tickets and count visitors on this phone."
+          "cameraPermission": "Allow Venue Studio to use the camera to take venue photos, scan guests' tickets and menu barcodes, and count visitors on this phone."
         }
       ],
       "expo-document-picker",

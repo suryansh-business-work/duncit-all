@@ -4,6 +4,7 @@ import { fromZonedTime } from 'date-fns-tz';
 import type {
   VenueSmartFloorStatsQuery,
   VenueSmartFootfallQuery,
+  VenueSmartSalesReportQuery,
 } from '@/generated/graphql/graphql';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -14,10 +15,15 @@ import {
 } from '@/components/dashboard-period/dashboardPeriod';
 
 import { useVenueSmartLoad } from '../devices/useVenueSmartLoad';
-import { VenueSmartFloorStatsDocument, VenueSmartFootfallDocument } from './queries';
+import {
+  VenueSmartFloorStatsDocument,
+  VenueSmartFootfallDocument,
+  VenueSmartSalesReportDocument,
+} from './queries';
 
 export type Footfall = VenueSmartFootfallQuery['venueFootfall'];
 export type FloorStats = VenueSmartFloorStatsQuery['venueFloorStats'];
+export type SalesReport = VenueSmartSalesReportQuery['venueSalesReport'];
 
 /**
  * The instants a period covers, read in the business time zone like the
@@ -52,6 +58,27 @@ export function useFootfall(
     [venueId, window, timeZone],
   );
   return useVenueSmartLoad<Footfall>(enabled ? fetcher : null, 'loadFootfall');
+}
+
+/** Sales over the window's days, while `enabled` (a range the server reads). */
+export function useSales(
+  venueId: string,
+  window: DashboardWindow,
+  timeZone: string,
+  enabled: boolean,
+) {
+  const fetcher = useCallback(
+    async () =>
+      (
+        await graphqlRequest(
+          VenueSmartSalesReportDocument,
+          { venue_id: venueId, from: window.days.from, to: window.days.to, tz: timeZone },
+          { auth: true },
+        )
+      ).venueSalesReport,
+    [venueId, window, timeZone],
+  );
+  return useVenueSmartLoad<SalesReport>(enabled ? fetcher : null, 'loadSales');
 }
 
 /** Table use over the window, while `enabled`. */

@@ -13,6 +13,7 @@ import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
+import { FoodCallStaff } from './FoodCallStaff';
 import { FoodLicenceNote } from './FoodLicenceNote';
 import { FoodMenuBrowser } from './FoodMenuBrowser';
 import { FoodNotice } from './FoodNotice';
@@ -47,6 +48,7 @@ function Section({ venue }: Props) {
         <SectionHeader testID="venue-food-menu-header" title={t('mweb.venueFood.menuTitle')} />
         <FoodRatingBadge venueId={venue.id} />
       </XStack>
+      <FoodCallStaff venueId={venue.id} />
       <FoodRunningOrders venueId={venue.id} />
       {ordering.closed ? (
         <NoticeCard

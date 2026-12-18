@@ -22,6 +22,7 @@ export const VenueSmartTablesDocument = gql(`
     floor
     seats
     status
+    status_changed_at
     status_source
   }
 `);
@@ -35,9 +36,21 @@ export const VenueSmartTableDocument = gql(`
       area
       floor
       seats
+      sort
       status
       status_source
       qr_token
+      automations {
+        send_paid_to_kitchen
+        notify_staff
+        request_cleaning
+      }
+      open_order {
+        id
+        order_no
+        status
+        total_paise
+      }
       history {
         kind
         at
@@ -107,6 +120,21 @@ export const VenueSmartStaffTasksDocument = gql(`
     status
     accepted_by
     created_at
+  }
+`);
+
+/** The finished tasks, newest first: what was done, by whom and when. */
+export const VenueSmartCompletedTasksDocument = gql(`
+  query VenueSmartCompletedTasks($venue_id: ID!) {
+    venueStaffTasks(venue_id: $venue_id, status: DONE) {
+      tasks {
+        id
+        table_label
+        kind
+        done_by
+        done_at
+      }
+    }
   }
 `);
 

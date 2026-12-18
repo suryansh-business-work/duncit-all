@@ -7,6 +7,7 @@ import { renderWithProviders } from '@/utils/test-utils';
 import {
   AcceptVenueSmartStaffTaskDocument,
   CompleteVenueSmartStaffTaskDocument,
+  VenueSmartCompletedTasksDocument,
   VenueSmartStaffTasksDocument,
   VenueSmartTablesDocument,
 } from '../queries';
@@ -41,6 +42,7 @@ const T1 = {
   floor: '',
   seats: 4,
   status: 'AVAILABLE',
+  status_changed_at: '2026-12-17T08:00:00.000Z',
   status_source: 'STAFF',
 };
 const CALL = {
@@ -97,6 +99,7 @@ describe('Guests calling', () => {
     await render();
     await waitFor(() => expect(taskCalls()).toHaveLength(1));
     expect(screen.queryByText('Guests calling')).toBeNull();
+    expect(screen.queryByTestId('staff-tasks-completed-toggle')).toBeNull();
     expect(screen.queryByTestId('staff-tasks-failed')).toBeNull();
   });
 
@@ -140,6 +143,51 @@ describe('Guests calling', () => {
     expect(await screen.findByText('That did not go through. Try again.')).toBeTruthy();
     expect(taskCalls()).toHaveLength(1);
     expect(screen.getByTestId('staff-task-k1')).toBeTruthy();
+  });
+
+  it('shows the finished tasks on request, with who did each and when, and hides them again', async () => {
+    const done = { id: 'd1', table_label: 'T7', kind: 'CLEAN_TABLE', done_by: 'Counter tablet' };
+    const completed = jest.fn(() => taskList([{ ...done, done_at: '2026-12-17T09:30:00.000Z' }]));
+    mockRoutes.set(VenueSmartStaffTasksDocument, () => taskList([]));
+    mockRoutes.set(VenueSmartCompletedTasksDocument, completed);
+    await render();
+    fireEvent.press(await screen.findByText('Show completed'));
+    expect(screen.getByTestId('staff-tasks-completed-loading')).toBeTruthy();
+    const row = await screen.findByTestId('staff-task-completed-d1');
+    expect(row).toHaveTextContent(/T7 · Needs clearing/);
+    expect(row).toHaveTextContent(/Counter tablet · .*2026/);
+    expect(completed).toHaveBeenCalledWith({ venue_id: 'v1' });
+    fireEvent.press(screen.getByText('Hide completed'));
+    expect(screen.queryByTestId('staff-tasks-completed')).toBeNull();
+  });
+
+  it('reads the finished ones again once a task is done', async () => {
+    let open: object[] = [CALL];
+    const completed = jest.fn(() => taskList([]));
+    mockRoutes.set(VenueSmartStaffTasksDocument, () => taskList(open));
+    mockRoutes.set(VenueSmartCompletedTasksDocument, completed);
+    mockRoutes.set(CompleteVenueSmartStaffTaskDocument, () => {
+      open = [];
+      return { completeVenueStaffTask: { id: 'k1' } };
+    });
+    await render();
+    fireEvent.press(await screen.findByText('Show completed'));
+    expect(await screen.findByText('Nothing completed yet.')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('staff-task-done-k1'));
+    await waitFor(() => expect(completed).toHaveBeenCalledTimes(2));
+  });
+
+  it('says when the finished ones did not load, and loads them on Try again', async () => {
+    mockRoutes.set(VenueSmartStaffTasksDocument, () => taskList([]));
+    mockRoutes.set(VenueSmartCompletedTasksDocument, () => {
+      throw new Error('network');
+    });
+    await render();
+    fireEvent.press(await screen.findByText('Show completed'));
+    expect(await screen.findByText('Completed tasks did not load.')).toBeTruthy();
+    mockRoutes.set(VenueSmartCompletedTasksDocument, () => taskList([]));
+    fireEvent.press(screen.getByTestId('staff-tasks-completed-failed-retry'));
+    expect(await screen.findByText('Nothing completed yet.')).toBeTruthy();
   });
 
   it('says a failed load plainly and loads again on Try again', async () => {

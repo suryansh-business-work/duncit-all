@@ -24,6 +24,23 @@ export const VenueSmartFootfallDocument = gql(`
   }
 `);
 
+/** What was sold over a range of days, against the same number of days before. */
+export const VenueSmartSalesReportDocument = gql(`
+  query VenueSmartSalesReport($venue_id: ID!, $from: String!, $to: String!, $tz: String) {
+    venueSalesReport(venue_id: $venue_id, from: $from, to: $to, tz: $tz) {
+      total_paise
+      refunds_paise
+      paid_orders
+      average_order_paise
+      vs_previous_pct
+      by_method {
+        method
+        paise
+      }
+    }
+  }
+`);
+
 /** How the tables were used over a range. */
 export const VenueSmartFloorStatsDocument = gql(`
   query VenueSmartFloorStats($venue_id: ID!, $from: String!, $to: String!) {

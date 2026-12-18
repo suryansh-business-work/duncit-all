@@ -8,7 +8,9 @@ import Block from '../../components/page/Block.astro';
 import CtaBand from '../../components/page/CtaBand.astro';
 import PillLink from '../../components/page/PillLink.astro';
 import PlanCards from '../../components/plans/PlanCards.astro';
+import PlanShot from '../../components/plans/PlanShot.astro';
 import PlanTable from '../../components/plans/PlanTable.astro';
+import { PLAN_SHOWCASE, VENUE_FEATURES_PATH } from '../../lib/venue-features';
 import { fetchVenuePlans } from '../../lib/site-data';
 import { getTranslator } from '../../lib/i18n';
 
@@ -32,6 +34,15 @@ const steps = (['register', 'choose', 'pay', 'start'] as const).map((key, index)
 >
   <Block title={t('venuePlans.screen.title')} text={p('kitNote')}>
     <PlanCards offers={offers} />
+  </Block>
+
+  <Block title={p('showHeading')} text={p('demoNote')}>
+    <div class="grid gap-5 md:grid-cols-3">
+      {PLAN_SHOWCASE.map((shot) => <PlanShot shot={shot} />)}
+    </div>
+    <p class="mt-8">
+      <PillLink href={VENUE_FEATURES_PATH} label={t('venuePlans.actions.seeFeatures')} variant="ink" />
+    </p>
   </Block>
 
   <Block kicker={p('tableKicker')} title={p('tableHeading')}>

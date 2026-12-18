@@ -41,36 +41,36 @@ const cards = apps.map((app) => ({
       title={t('website.main.studioApps.title')}
       text={t('website.main.studioApps.text')}
     >
-      <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul data-reveal-group class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card) => (
-          <li data-reveal class="flex h-full list-none flex-col gap-4 rounded-card border border-line bg-surface p-6 shadow-soft">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lilac text-lg text-secondary" aria-hidden="true">
+          <li data-reveal class="flex h-full list-none items-start gap-4 rounded-card border border-line bg-surface p-5 shadow-soft">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lilac text-lg text-secondary" aria-hidden="true">
               <i class="fa-solid fa-mobile-screen" />
             </span>
-            <div>
-              <h3 class="font-head text-xl font-extrabold tracking-tight text-ink">{card.name}</h3>
+            <div class="flex h-full flex-col">
+              <h3 class="font-head text-lg font-extrabold tracking-tight text-ink">{card.name}</h3>
               {card.audience && <p class="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{card.audience}</p>}
-            </div>
-            <div class="mt-auto flex flex-wrap gap-2 pt-2">
-              {card.stores.length > 0 ? (
-                card.stores.map((store) => (
-                  <a
-                    href={store.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 py-2 font-head text-sm font-extrabold text-cream transition duration-300 ease-soft hover:bg-primary-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary"
-                  >
-                    <i class={`fa-brands ${store.icon}`} aria-hidden="true" />
-                    <span class="sr-only">{`${card.getApp} `}</span>
-                    {store.label}
-                  </a>
-                ))
-              ) : (
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-3 py-1 font-head text-xs font-extrabold tracking-[0.08em] text-on-accent uppercase">
-                  <i class="fa-solid fa-hourglass-half" aria-hidden="true" />
-                  {t('website.main.studioApps.comingSoon')}
-                </span>
-              )}
+              <div class="mt-auto flex flex-wrap gap-2 pt-3">
+                {card.stores.length > 0 ? (
+                  card.stores.map((store) => (
+                    <a
+                      href={store.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 py-2 font-head text-sm font-extrabold text-cream transition duration-300 ease-soft hover:bg-primary-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary"
+                    >
+                      <i class={`fa-brands ${store.icon}`} aria-hidden="true" />
+                      <span class="sr-only">{`${card.getApp} `}</span>
+                      {store.label}
+                    </a>
+                  ))
+                ) : (
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-3 py-1 font-head text-xs font-extrabold tracking-[0.08em] text-on-accent uppercase">
+                    <i class="fa-solid fa-hourglass-half" aria-hidden="true" />
+                    {t('website.main.studioApps.comingSoon')}
+                  </span>
+                )}
+              </div>
             </div>
           </li>
         ))}

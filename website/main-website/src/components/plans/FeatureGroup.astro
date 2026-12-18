@@ -1,0 +1,49 @@
+---
+// One group of features on /solutions/features: what it looks like on one
+// side, every feature of it in a line on the other, and the plan it comes with
+// above them. `flip` swaps the sides, so the groups do not all read alike.
+import { VENUE_PLAN_KEYS, venuePlanRank, type VenuePlanGroup } from '@duncit/utils';
+import Block from '../page/Block.astro';
+import { planGroupShots, planOfGroup } from '../../lib/venue-features';
+import { getTranslator } from '../../lib/i18n';
+import ComingSoon from './ComingSoon.astro';
+import PlanShot from './PlanShot.astro';
+
+interface Props {
+  group: VenuePlanGroup;
+  flip: boolean;
+}
+
+const { group, flip } = Astro.props;
+const { t } = await getTranslator();
+const plan = planOfGroup(group);
+const isTop = venuePlanRank(plan) === VENUE_PLAN_KEYS.length - 1;
+const comesWith = plan === 'FREE' ? 'every' : isTop ? 'only' : 'from';
+---
+
+<Block
+  id={group.key}
+  kicker={t(`venuePlans.featuresPage.${comesWith}`, { vars: { plan: t(`venuePlans.plans.${plan}.name`) } })}
+  title={t(`venuePlans.groups.${group.key}`)}
+>
+  <div class="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
+    <div class:list={['grid gap-5', flip && 'lg:order-last']}>
+      {planGroupShots(group.key).map((shot) => <PlanShot shot={shot} />)}
+    </div>
+    <ul class="divide-y divide-line rounded-panel border border-line bg-surface px-6 shadow-soft sm:px-8">
+      {
+        group.features.map((feature) => (
+          <li class="flex items-start gap-4 py-5">
+            <i class="fa-solid fa-circle-check mt-1 text-lg text-primary-ink" aria-hidden="true" />
+            <div>
+              <h3 class="font-head text-lg font-extrabold tracking-tight text-ink">
+                {t(`venuePlans.features.${feature.key}.title`)} {feature.flag && <ComingSoon flag={feature.flag} />}
+              </h3>
+              <p class="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{t(`venuePlans.features.${feature.key}.text`)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Block>

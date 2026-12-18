@@ -772,6 +772,10 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "Visitors by hour and how your tables were used, over the period you pick",
   ],
   "venueSmartFloor.tables.open": ["{name}, {status}"],
+  // /solutions became one short page, with no audiences to jump to.
+  "website.main.solutions.intro": [
+    "Pick who you are to see what Duncit offers you. New solutions are added here as they launch.",
+  ],
   // The carrier bridge rings the agent first, then the contact.
   "crm.call.introCarrier": [
     "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",

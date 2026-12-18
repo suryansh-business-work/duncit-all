@@ -83,6 +83,7 @@ export const VENUE_PLANS_BUNDLE: NestedCatalogue = {
       current: 'Your plan',
       comingSoon: 'Coming soon',
       seePlans: 'See plans',
+      seeFeatures: 'See every feature',
       finishBills: 'Finish open bills',
       allFeatures: 'All features',
       close: 'Close',
@@ -139,6 +140,8 @@ export const VENUE_PLANS_BUNDLE: NestedCatalogue = {
       eyebrow: 'For venues',
       heading: 'Plans for your venue',
       intro: 'Start free. Move up when you need tables, a counter or cameras. One yearly price for each venue.',
+      showHeading: 'See it at work',
+      demoNote: 'These are real Duncit screens, filled with a demo cafe.',
       tableKicker: 'Compare',
       tableHeading: 'Everything in each plan',
       feature: 'Feature',
@@ -155,6 +158,28 @@ export const VENUE_PLANS_BUNDLE: NestedCatalogue = {
       ctaHeading: 'Not sure which plan fits?',
       ctaText: 'Tell us about your venue and we will help you choose.',
       ctaButton: 'Talk to us',
+    },
+    /** duncit.com/solutions/features: every feature, group by group, with a picture. */
+    featuresPage: {
+      metaDescription:
+        'Every Duncit feature for cafes, restaurants and venues, with pictures: digital menu, QR orders, table plan, counter billing, kitchen board, reports and AI cameras.',
+      heading: 'What your venue gets',
+      intro: 'From bookings and a digital menu to tables, a counter and cameras. See each one at work.',
+      every: 'In every plan',
+      from: 'In {plan} and above',
+      only: 'In {plan}',
+      ctaHeading: 'Pick the plan that fits',
+      ctaText: 'Start free and move up when you need more.',
+    },
+    /** What each picture shows, for a screen reader. */
+    shots: {
+      studio: 'Two phones. One shows a cafe’s page with its photo, capacity and menu. The other shows its calendar, with the booked days marked.',
+      food: 'Two phones showing a cafe’s digital menu: dishes with their photo, price and a button to add them.',
+      tables: 'The table plan: each table marked free, occupied, reserved or needs cleaning, and two tables asking for staff.',
+      counter: 'The counter screen: dishes to tap on the left, and on the right the bill of table T3 with its total and Take payment.',
+      kitchen: 'The kitchen board: nine orders from the counter and from guests’ phones, each with its dishes, waiting time and next step.',
+      kit: 'A table’s own QR code, the one printed on its label, with buttons to download or print it.',
+      cameras: 'The reports: the day’s sales, then how many people came in, went out and are inside now, with a bar for each hour.',
     },
     screen: {
       title: 'Plans',

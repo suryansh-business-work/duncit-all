@@ -1,0 +1,48 @@
+---
+// duncit.com/solutions/features: every feature a venue gets, group by group,
+// with a picture of each. The list is VENUE_PLAN_GROUPS in @duncit/utils, the
+// same one the pricing table on /solutions/plans reads.
+import { VENUE_PLANS_PATH, VENUE_PLAN_GROUPS } from '@duncit/utils';
+import PageLayout from '../../layouts/PageLayout.astro';
+import CtaBand from '../../components/page/CtaBand.astro';
+import PillLink from '../../components/page/PillLink.astro';
+import FeatureGroup from '../../components/plans/FeatureGroup.astro';
+import { getTranslator } from '../../lib/i18n';
+
+const { t } = await getTranslator();
+const f = (key: string) => t(`venuePlans.featuresPage.${key}`);
+---
+
+<PageLayout
+  heading={f('heading')}
+  description={f('metaDescription')}
+  eyebrow={t('venuePlans.page.eyebrow')}
+  intro={f('intro')}
+  heroImage="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80&auto=format&fit=crop"
+  wide
+>
+  <nav aria-label={t('website.main.solutions.jump')} class="not-prose mb-14 flex flex-wrap items-center gap-2">
+    {
+      VENUE_PLAN_GROUPS.map((group) => (
+        <a
+          href={`#${group.key}`}
+          class="rounded-full border border-line bg-surface px-4 py-2.5 font-head text-sm font-bold text-ink transition hover:border-primary focus-visible:outline-3 focus-visible:outline-primary"
+        >
+          {t(`venuePlans.groups.${group.key}`)}
+        </a>
+      ))
+    }
+  </nav>
+
+  {VENUE_PLAN_GROUPS.map((group, index) => <FeatureGroup group={group} flip={index % 2 === 1} />)}
+
+  <p class="not-prose mt-10 text-sm text-ink-soft">{t('venuePlans.page.demoNote')}</p>
+
+  <CtaBand title={f('ctaHeading')} icon="fa-tags">
+    {f('ctaText')}
+    <Fragment slot="actions">
+      <PillLink href={VENUE_PLANS_PATH} label={t('venuePlans.actions.seePlans')} />
+      <PillLink href="/contact" label={t('venuePlans.page.ctaButton')} icon="fa-comments" variant="soft" />
+    </Fragment>
+  </CtaBand>
+</PageLayout>

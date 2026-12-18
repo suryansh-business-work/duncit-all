@@ -1,10 +1,11 @@
 ---
 // The four venue plans side by side: the yearly price, what each adds to the
-// plan before it, and the way in. A feature still switched off carries a
+// plan before it, a look at that, and the way in. A feature still switched off carries a
 // "Coming soon" mark, which the site's server takes out the minute it is on.
 import { VENUE_PLAN_KEYS, VENUE_SMART_FLAGS, planOwnFeatures, venuePlanRank, venuePlanRupees, type VenuePlanOffer } from '@duncit/utils';
 import PillLink from '../page/PillLink.astro';
 import { urlConfigs } from '../../config/url-configs';
+import { PLAN_THUMB_SIZE, planThumb } from '../../lib/venue-features';
 import { getTranslator } from '../../lib/i18n';
 import ComingSoon from './ComingSoon.astro';
 
@@ -28,10 +29,18 @@ const studioPlans = `${urlConfigs.partnersAppUrl}/venues/plans`;
         <li
           data-reveal
           class:list={[
-            'flex h-full flex-col gap-5 rounded-card border bg-surface p-6 shadow-soft',
+            'flex h-full flex-col gap-5 overflow-hidden rounded-card border bg-surface p-6 shadow-soft',
             offer.plan === featured ? 'border-2 border-primary' : 'border-line',
           ]}
         >
+          <img
+            src={planThumb(offer.plan)}
+            alt=""
+            width={PLAN_THUMB_SIZE.width}
+            height={PLAN_THUMB_SIZE.height}
+            decoding="async"
+            class="-mx-6 -mt-6 mb-0 h-auto w-[calc(100%+3rem)] max-w-none rounded-none border-b border-line"
+          />
           <div>
             <h3 class="font-head text-2xl font-extrabold tracking-tight text-ink">{name(offer.plan)}</h3>
             <p class="mt-1 text-[0.95rem] text-ink-soft">{t(`venuePlans.plans.${offer.plan}.tagline`)}</p>

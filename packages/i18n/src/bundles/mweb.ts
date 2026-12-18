@@ -5923,6 +5923,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       brandDashboardHint: 'Products, stock and sales at a glance',
       yourVenues: 'Your Venues',
       yourVenuesHint: 'Add a venue or edit the ones you run',
+      venuePlans: 'Plans',
+      venuePlansHint: 'The plan each venue is on, and what it opens',
       workshopEventRequests: 'Workshop & Event Requests',
       workshopEventRequestsHint: 'Accept, reject or counter what members ask for at your venue',
       autoPods: 'Auto Pods',

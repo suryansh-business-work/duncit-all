@@ -135,10 +135,10 @@ layers it over the shell's with `i18nFallback`.
 A console that renders copy beyond the directory namespace passes it to
 `mountDirectoryPortal({ i18nFallback })`; it is shallow-merged over
 `DIRECTORY_BUNDLE`, so its namespaces must be disjoint from `directory`. The
-venues console does this for its Venue Kit section:
+venues console does this for its Venue plans section:
 
 ```tsx
-mountDirectoryPortal({ appConfig, spec: VENUES_SPEC, /* … */ i18nFallback: VENUE_KIT_BUNDLE });
+mountDirectoryPortal({ appConfig, spec: VENUES_SPEC, /* … */ i18nFallback: { ...VENUE_KIT_BUNDLE, ...VENUE_PLANS_BUNDLE } });
 ```
 
 ## Coverage

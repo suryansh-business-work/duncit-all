@@ -5,6 +5,7 @@ import {
   GRIEVANCE_BUNDLE,
   PRIVACY_BUNDLE,
   VENUE_KIT_BUNDLE,
+  VENUE_PLANS_BUNDLE,
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
   SURVEY_PUBLIC_BUNDLE,
@@ -43,8 +44,10 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
   ...GRIEVANCE_BUNDLE,
   // The consent banner — the same sentences mWeb and the app show.
   ...PRIVACY_BUNDLE,
-  // The Venue Kit page — the same plan and form copy the Venues console shows.
+  // The Venue Kit's words, for its interest form and its entry on /solutions.
   ...VENUE_KIT_BUNDLE,
+  // The yearly venue plans on /solutions/plans, worded as in the portals and the apps.
+  ...VENUE_PLANS_BUNDLE,
   // The human check, on the forms a campaign draws.
   ...CAPTCHA_BUNDLE,
   // Earn with Duncit's role pages and the meeting booking they end with.

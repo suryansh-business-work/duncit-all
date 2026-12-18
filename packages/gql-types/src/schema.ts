@@ -29570,6 +29570,8 @@ export type Mutation = {
   checkTelephonyApps: TelephonyApps;
   /** Ask Razorpay about a waiting UPI payment. It is confirmed only on a capture of exactly the amount. */
   checkVenuePosUpiPayment: VenuePosPaymentResult;
+  /** Owner or Venues console: note the plan picked. Nothing is switched on until it is paid for. */
+  chooseVenuePlan: VenuePlanStatus;
   /** CI: a runner claims its shard of a dispatched run. */
   claimStressRun: StressClaimResult;
   /** Agent picks up an unassigned chat — announced as a SYSTEM bubble. */
@@ -29706,6 +29708,8 @@ export type Mutation = {
   confirmMyNumberVerificationOtp: Verification;
   /** After a person finished a code or second factor: asks the application who is signed in now. */
   confirmSimulatorAuthentication: SimulatorSession;
+  /** Owner: the sheet closed after paying. The plan starts once Razorpay confirms the money; until then the purchase stays PENDING. */
+  confirmVenuePlanPurchase: VenuePlanPurchase;
   /** Partner: save the brand's Razorpay keys and check them against Razorpay right away. */
   connectBrandRazorpay: BrandIntegrationStatus;
   /** Partner: save the brand's ShipRocket API user and check it against ShipRocket right away. */
@@ -31077,6 +31081,8 @@ export type Mutation = {
   recordUserContactAction: UserContactAction;
   /** A camera device holding the counter: a batch of doorway counts. A batch sent twice counts once. */
   recordVenueFootfall: VenueFootfallReceipt;
+  /** Platform admins and the onboarding desk: record money received outside Razorpay, which starts the plan. */
+  recordVenuePlanPayment: VenuePlanPurchase;
   /** Record a card payment swiped on the venue's own terminal, with the slip's reference. */
   recordVenuePosCardPayment: VenuePosPaymentResult;
   /** Record cash taken at the counter; the change is worked out on the server. */
@@ -32434,6 +32440,8 @@ export type Mutation = {
    * One console-started run at a time.
    */
   startUnitTestRun: UnitTestRunStartResult;
+  /** Owner: open a Razorpay checkout for a plan. */
+  startVenuePlanPurchase: VenuePlanCheckout;
   /** Show a single-use UPI QR for exactly this amount, on the venue's own Razorpay account. */
   startVenuePosUpiPayment: VenuePosPaymentResult;
   /**
@@ -33164,6 +33172,8 @@ export type Mutation = {
   /** Super Admin: change the Venue Kit plan every surface shows. */
   updateVenueKitOffer: VenueKitOffer;
   updateVenueLead: VenueLead;
+  /** Super Admin: change a plan's yearly price. Plans already bought keep what they paid. */
+  updateVenuePlanPrice: Array<VenuePlan>;
   /** Replace the bill's unsent lines; void sent lines with a manager's approval. */
   updateVenuePosOrderLines: VenuePosOrder;
   /** Owner or admin saves the venue's pricing. Existing bookings keep their frozen price. */
@@ -34533,6 +34543,11 @@ export type MutationCheckVenuePosUpiPaymentArgs = {
 };
 
 
+export type MutationChooseVenuePlanArgs = {
+  input: VenuePlanPurchaseInput;
+};
+
+
 export type MutationClaimStressRunArgs = {
   input: ClaimStressRunInput;
 };
@@ -34726,6 +34741,11 @@ export type MutationConfirmMyNumberVerificationOtpArgs = {
 
 export type MutationConfirmSimulatorAuthenticationArgs = {
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationConfirmVenuePlanPurchaseArgs = {
+  input: VenuePlanConfirmInput;
 };
 
 
@@ -38226,6 +38246,11 @@ export type MutationRecordVenueFootfallArgs = {
 };
 
 
+export type MutationRecordVenuePlanPaymentArgs = {
+  input: VenuePlanPaymentInput;
+};
+
+
 export type MutationRecordVenuePosCardPaymentArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: RecordVenuePosCardPaymentInput;
@@ -41316,6 +41341,11 @@ export type MutationStartTruecallerWebLoginArgs = {
 };
 
 
+export type MutationStartVenuePlanPurchaseArgs = {
+  input: VenuePlanPurchaseInput;
+};
+
+
 export type MutationStartVenuePosUpiPaymentArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: StartVenuePosUpiPaymentInput;
@@ -43590,6 +43620,11 @@ export type MutationUpdateVenueKitOfferArgs = {
 export type MutationUpdateVenueLeadArgs = {
   id: Scalars['ID']['input'];
   input: VenueLeadInput;
+};
+
+
+export type MutationUpdateVenuePlanPriceArgs = {
+  input: VenuePlanPriceInput;
 };
 
 
@@ -56616,6 +56651,16 @@ export type Query = {
   /** The kitchen's Orders board: paid QR food orders and counter kitchen tickets, with Active, Ready and Served-today counts and the oldest active age. */
   venueOrdersBoard: VenueOrdersBoard;
   venueOwnerStats: VenueOwnerStats;
+  /** Every payment for a venue's plans, newest first. Its owner, or the Venues console. */
+  venuePlanPurchases: Array<VenuePlanPurchase>;
+  /** The bill for a plan today. Its owner, or the Venues console. */
+  venuePlanQuote: VenuePlanQuote;
+  /** The plan a venue is on. Its owner, or the Venues console. */
+  venuePlanStatus: VenuePlanStatus;
+  /** Venues console: how much the venue used, and what its AI cost Duncit. */
+  venuePlanUsage: VenuePlanUsage;
+  /** Public. The price list on the website and in every app. */
+  venuePlans: Array<VenuePlan>;
   /** Pods at the caller's venues, all states incl. cancelled. venue_id narrows to one owned venue. */
   venuePods: Array<VenuePod>;
   /**
@@ -63893,6 +63938,28 @@ export type QueryVenueOrdersBoardArgs = {
 
 export type QueryVenueOwnerStatsArgs = {
   venue_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryVenuePlanPurchasesArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenuePlanQuoteArgs = {
+  input: VenuePlanPurchaseInput;
+};
+
+
+export type QueryVenuePlanStatusArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenuePlanUsageArgs = {
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -83772,6 +83839,180 @@ export type VenuePairingResult = {
   device: VenueDevice;
   device_session: Scalars['String']['output'];
   expires_at: Scalars['String']['output'];
+};
+
+/** One plan on the price list. Money is in paise. */
+export type VenuePlan = {
+  __typename?: 'VenuePlan';
+  /** A year's price for one venue, before GST. */
+  annual_price_paise: Scalars['Int']['output'];
+  /** The feature flags the plan covers, those of the plans below included. */
+  features: Array<Scalars['String']['output']>;
+  /** GST added on top right now; 0 while Duncit is not GST-registered. */
+  gst_pct: Scalars['Float']['output'];
+  /** The features above that work today. The rest are coming soon. */
+  live_features: Array<Scalars['String']['output']>;
+  /** Whether a venue can buy it online now: false until something the plan adds works. */
+  on_sale: Scalars['Boolean']['output'];
+  plan: VenuePlanKey;
+};
+
+export type VenuePlanAiArea = {
+  __typename?: 'VenuePlanAiArea';
+  area: Scalars['String']['output'];
+  calls: Scalars['Int']['output'];
+  cost_usd: Scalars['Float']['output'];
+  tokens: Scalars['Float']['output'];
+};
+
+/** What the Razorpay sheet needs to open. */
+export type VenuePlanCheckout = {
+  __typename?: 'VenuePlanCheckout';
+  amount_paise: Scalars['Int']['output'];
+  currency: Scalars['String']['output'];
+  purchase: VenuePlanPurchase;
+  razorpay_key_id: Scalars['String']['output'];
+  razorpay_order_id: Scalars['String']['output'];
+};
+
+export type VenuePlanConfirmInput = {
+  purchase_id: Scalars['ID']['input'];
+  razorpay_payment_id: Scalars['String']['input'];
+  razorpay_signature: Scalars['String']['input'];
+};
+
+/** What a venue can be on. FREE costs nothing; the others are paid by the year, and each holds all of the one before it. */
+export type VenuePlanKey =
+  | 'AI_SMART_PLUS'
+  | 'BASIC'
+  | 'FREE'
+  | 'SMART';
+
+export type VenuePlanMove =
+  | 'BUY'
+  | 'RENEW'
+  | 'UPGRADE';
+
+/** Paid AI calls made by the venue's owner. A call has a person and no venue, so this covers all the owner's venues. */
+export type VenuePlanOwnerAi = {
+  __typename?: 'VenuePlanOwnerAi';
+  by_area: Array<VenuePlanAiArea>;
+  calls: Scalars['Int']['output'];
+  cost_usd: Scalars['Float']['output'];
+  tokens: Scalars['Float']['output'];
+};
+
+export type VenuePlanPaymentInput = {
+  /** Must be the whole bill, GST included. */
+  amount_paise: Scalars['Int']['input'];
+  method: VenuePlanPaymentMethod;
+  note?: InputMaybe<Scalars['String']['input']>;
+  plan: VenuePlanKey;
+  /** The bank, UPI, cheque or receipt number. One number starts one plan. */
+  reference: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+export type VenuePlanPaymentMethod =
+  | 'BANK_TRANSFER'
+  | 'CASH'
+  | 'CHEQUE'
+  | 'RAZORPAY'
+  | 'UPI';
+
+export type VenuePlanPriceInput = {
+  annual_price_paise: Scalars['Int']['input'];
+  plan: VenuePlanKey;
+};
+
+export type VenuePlanPurchase = {
+  __typename?: 'VenuePlanPurchase';
+  created_at: Scalars['String']['output'];
+  credit_paise: Scalars['Int']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  gst_paise: Scalars['Int']['output'];
+  gst_pct: Scalars['Float']['output'];
+  id: Scalars['ID']['output'];
+  method: VenuePlanPaymentMethod;
+  note: Scalars['String']['output'];
+  paid_at?: Maybe<Scalars['String']['output']>;
+  plan: VenuePlanKey;
+  price_paise: Scalars['Int']['output'];
+  /** The admin who recorded the money; null for an online payment. */
+  recorded_by_id?: Maybe<Scalars['ID']['output']>;
+  /** The Razorpay payment id, or the reference an admin recorded. */
+  reference: Scalars['String']['output'];
+  starts_at?: Maybe<Scalars['String']['output']>;
+  status: VenuePlanPurchaseStatus;
+  total_paise: Scalars['Int']['output'];
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenuePlanPurchaseInput = {
+  plan: VenuePlanKey;
+  venue_id: Scalars['ID']['input'];
+};
+
+export type VenuePlanPurchaseStatus =
+  | 'PAID'
+  | 'PENDING'
+  /** Paid for a plan below the one the venue already has; Duncit decides what happens. */
+  | 'REVIEW';
+
+export type VenuePlanQuote = {
+  __typename?: 'VenuePlanQuote';
+  /** The unused part of the running plan, taken off an upgrade. */
+  credit_paise: Scalars['Int']['output'];
+  gst_paise: Scalars['Int']['output'];
+  gst_pct: Scalars['Float']['output'];
+  move: VenuePlanMove;
+  plan: VenuePlanKey;
+  price_paise: Scalars['Int']['output'];
+  total_paise: Scalars['Int']['output'];
+};
+
+export type VenuePlanState =
+  | 'ACTIVE'
+  /** The last paid plan ended. The venue is on Free until it pays again. */
+  | 'EXPIRED'
+  | 'FREE';
+
+export type VenuePlanStatus = {
+  __typename?: 'VenuePlanStatus';
+  days_left?: Maybe<Scalars['Int']['output']>;
+  ends_at?: Maybe<Scalars['String']['output']>;
+  features: Array<Scalars['String']['output']>;
+  /** The running plan, or the one that ended. */
+  last_plan?: Maybe<VenuePlanKey>;
+  /** A higher plan was picked and its money has not been received. */
+  payment_pending: Scalars['Boolean']['output'];
+  /** The plan whose features work right now. */
+  plan: VenuePlanKey;
+  /** The plan picked at onboarding or by the owner. */
+  requested_plan?: Maybe<VenuePlanKey>;
+  starts_at?: Maybe<Scalars['String']['output']>;
+  status: VenuePlanState;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenuePlanUsage = {
+  __typename?: 'VenuePlanUsage';
+  /** Always 0: counting runs on the venue's own phones. */
+  camera_ai_cost_usd: Scalars['Float']['output'];
+  cameras: Scalars['Int']['output'];
+  devices: Scalars['Int']['output'];
+  from: Scalars['String']['output'];
+  owner_ai: VenuePlanOwnerAi;
+  pos_bills: Scalars['Int']['output'];
+  pos_sales_paise: Scalars['Float']['output'];
+  qr_orders: Scalars['Int']['output'];
+  qr_sales_paise: Scalars['Float']['output'];
+  staff_tasks: Scalars['Int']['output'];
+  tables: Scalars['Int']['output'];
+  to: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+  visitors_in: Scalars['Int']['output'];
+  visitors_out: Scalars['Int']['output'];
 };
 
 /** One pod booked at a venue the caller owns (Partners → Venues → Pods). */

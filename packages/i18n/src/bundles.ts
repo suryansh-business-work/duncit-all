@@ -30,6 +30,7 @@ import { FINANCE_BUNDLE } from './bundles/finance';
 import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
+import { VENUE_PLANS_BUNDLE } from './bundles/venue-plans';
 import { EARN_ROLES_BUNDLE } from './bundles/earn-roles';
 import { ONBOARDING_MEETING_BUNDLE } from './bundles/onboarding-meeting';
 import { EXTERNAL_SURVEYS_BUNDLE } from './bundles/external-surveys';
@@ -190,6 +191,7 @@ export {
   FINANCE_BUNDLE,
   GRIEVANCE_BUNDLE,
   VENUE_KIT_BUNDLE,
+  VENUE_PLANS_BUNDLE,
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
   EXTERNAL_SURVEYS_BUNDLE,
@@ -460,6 +462,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   finance: FINANCE_BUNDLE,
   grievance: GRIEVANCE_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
+  venuePlans: VENUE_PLANS_BUNDLE,
   earnRoles: EARN_ROLES_BUNDLE,
   onboardingMeeting: ONBOARDING_MEETING_BUNDLE,
   externalSurveys: EXTERNAL_SURVEYS_BUNDLE,

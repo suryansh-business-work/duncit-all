@@ -1,4 +1,5 @@
 import type { StudioMode } from './studio-mode';
+import type { VenueSmartFlagKey } from './venue-smart-flags';
 
 export type PartnerStudioMode = Exclude<StudioMode, 'USER'>;
 
@@ -101,7 +102,7 @@ export interface StudioOptionItem {
    * is on. Unlike the Studio flag, a flag the server does not list counts as
    * OFF: Venue Smart ships switched off and shows only once Tech turns it on.
    */
-  featureFlags?: readonly string[];
+  featureFlags?: readonly VenueSmartFlagKey[];
 }
 
 /** One group of a studio's menu, its options in catalogue order. */

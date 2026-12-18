@@ -18,6 +18,9 @@ import type { PublicFlag } from './venue-smart';
 /** The attribute that names the flag an element shows under. */
 export const VENUE_SMART_ATTR = 'data-venue-smart';
 
+/** The attribute of a "Coming soon" mark: it names the flag that ends the wait, and goes once that flag is on. */
+export const VENUE_SMART_SOON_ATTR = 'data-venue-smart-soon';
+
 /** The attribute of a block that is dropped once no Venue Smart line is left in it. */
 export const VENUE_SMART_GROUP_ATTR = 'data-venue-smart-group';
 
@@ -27,6 +30,7 @@ export const hasVenueSmartMarkers = (html: string): boolean => html.includes(VEN
 /** Any tag: whether it closes, its name, and its attributes (quoted values may hold `>`). */
 const TAG_SOURCE = String.raw`<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>`;
 const LINE_FLAG = new RegExp(String.raw`\b${VENUE_SMART_ATTR}="([^"]*)"`);
+const SOON_FLAG = new RegExp(String.raw`\b${VENUE_SMART_SOON_ATTR}="([^"]*)"`);
 const GROUP = new RegExp(String.raw`\b${VENUE_SMART_GROUP_ATTR}(?:[\s=/]|$)`);
 const ANY_LINE = `${VENUE_SMART_ATTR}="`;
 
@@ -72,15 +76,18 @@ function removeElements(html: string, drop: DropRule): string {
 }
 
 /**
- * The page with each Venue Smart line whose flag is off taken out, then each
- * group left without a line. A flag the list does not carry, a marker naming
- * no Venue Smart flag, and a list that was never read (null) all count as
- * off, because every Venue Smart flag ships off.
+ * The page with each Venue Smart line whose flag is off taken out, each
+ * "Coming soon" mark whose flag is on taken out, then each group left without
+ * a line. A flag the list does not carry, a marker naming no Venue Smart flag,
+ * and a list that was never read (null) all count as off, because every Venue
+ * Smart flag ships off.
  */
 export function venueSmartHtml(html: string, flags: readonly PublicFlag[] | null): string {
   if (!hasVenueSmartMarkers(html)) return html;
   const isOn = venueSmartFlagReader(flags ?? []);
   const withLines = removeElements(html, (attributes) => {
+    const soon = SOON_FLAG.exec(attributes)?.[1];
+    if (soon !== undefined) return isKnownFlag(soon) && isOn(soon);
     const flag = LINE_FLAG.exec(attributes)?.[1];
     return flag !== undefined && !(isKnownFlag(flag) && isOn(flag));
   });

@@ -30,7 +30,7 @@ describe('STUDIO_OPTION_LIST', () => {
   it('groups the Venue Studio as agreed: Insights, Venues, Pods (with the Calendar), Requests, Food, Venue Smart, Finance', () => {
     expect(groupOf('VENUE')).toEqual({
       insights: ['dashboard'],
-      venues: ['venues', 'type-capacity', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish', 'banner-kit', 'verification'],
+      venues: ['venues', 'plans', 'type-capacity', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish', 'banner-kit', 'verification'],
       pods: ['pods', 'calendar', 'chat', 'rented-items', 'banners'],
       requests: ['slot-requests', 'pod-requests', 'change-requests', 'auto-pods', 'nearby'],
       food: ['food-dashboard', 'food-menu', 'food-orders', 'food-coupons', 'food-settings'],

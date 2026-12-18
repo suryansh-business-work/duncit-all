@@ -2979,6 +2979,33 @@ export {
   type VenueKitFeature,
   type VenueKitOffer,
 } from './venue-kit';
+// The yearly venue plans: what each gives, its price, and what a venue may do next.
+export {
+  VENUE_PLANS_PATH,
+  VENUE_PLAN_FALLBACK,
+  VENUE_PLAN_GROUPS,
+  VENUE_PLAN_KEYS,
+  VENUE_PLAN_RENEW_DAYS,
+  VENUE_PLAN_REQUIRED,
+  canFinishCounter,
+  canRecordVenuePlanPayment,
+  isFeatureComingSoon,
+  planForFlag,
+  planHasFeature,
+  planOwnFeatures,
+  resolveVenuePlans,
+  venuePlanChoice,
+  venuePlanRank,
+  venuePlanRupees,
+  venuePosLink,
+  type HeldVenuePlan,
+  type VenuePlanChoice,
+  type VenuePlanFeature,
+  type VenuePlanGroup,
+  type VenuePlanGroupKey,
+  type VenuePlanKey,
+  type VenuePlanOffer,
+} from './venue-plans';
 export {
   SOLUTION_AUDIENCES,
   SOLUTION_AUDIENCE_KEYS,

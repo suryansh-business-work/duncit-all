@@ -42,6 +42,7 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
     option({ key: 'dashboard', label: 'dashboard', hint: 'venueDashboardHint', copy: 'venueDashboard', icon: 'dashboard', group: 'insights', path: '/venues/dashboard', route: 'VenueManage', portal: '/venues/dashboard' }),
     // Venues — how each venue is set up.
     option({ key: 'venues', label: 'yourVenues', hint: 'yourVenuesHint', copy: 'yourVenues', icon: 'venue', group: 'venues', path: '/venues/list', route: 'VenueList', portal: '/register-venue' }),
+    option({ key: 'plans', label: 'venuePlans', hint: 'venuePlansHint', copy: 'venuePlans', icon: 'earnings', group: 'venues', path: '/venues/plans', route: 'VenuePlans', portal: '/venues/plans' }),
     option({ key: 'type-capacity', label: 'typeCapacity', hint: 'typeCapacityHint', copy: 'typeCapacity', icon: 'venue', group: 'venues', path: '/venues/type-capacity', route: 'VenueTypeCapacity', portal: '/venues/type-capacity', appFlag: 'app_studio_venue_type_capacity' }),
     option({ key: 'amenities', label: 'amenities', hint: 'amenitiesHint', copy: 'amenities', icon: 'settings', group: 'venues', path: '/venues/amenities', route: 'VenueAmenities', portal: '/venues/amenities', appFlag: 'app_studio_venue_amenities' }),
     option({ key: 'leaves', label: 'leaves', hint: 'leavesHint', copy: 'leaves', icon: 'calendar', group: 'venues', path: '/venues/leaves', route: 'VenueLeaves', portal: '/venues/leaves', appFlag: 'app_studio_venue_leaves' }),

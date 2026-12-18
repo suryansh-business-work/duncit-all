@@ -9,6 +9,8 @@ const coffee: PosDish = {
   id: 'd-coffee',
   name: 'Cold coffee',
   category: 'Cold drinks',
+  image_url: null,
+  barcode: null,
   price_paise: 12000,
   station: 'BAR',
   available: true,

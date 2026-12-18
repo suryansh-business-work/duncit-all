@@ -1,15 +1,19 @@
 import { Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import type { VenuePosOrderType } from '@duncit/gql-types';
 import { useVenueSmartCopy } from '../shared/copy';
-import { ORDER_TYPE_KEY, ORDER_TYPES } from './orderType';
+import DineInFields from './DineInFields';
+import { ORDER_TYPE_KEY, ORDER_TYPES, type NewBill } from './orderType';
 
 interface Props {
-  type: VenuePosOrderType;
-  onType: (type: VenuePosOrderType) => void;
+  venueId: string;
+  bill: NewBill;
+  onBill: (bill: NewBill) => void;
+  /** Tables is switched on: a dine-in bill can start on one. */
+  withTables: boolean;
 }
 
 /** No bill on the desk yet: how the next one starts, and what to do. */
-export default function NewBillCard({ type, onType }: Readonly<Props>) {
+export default function NewBillCard({ venueId, bill, onBill, withTables }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   return (
     <Stack spacing={1.5} data-testid="pos-new-bill">
@@ -19,9 +23,9 @@ export default function NewBillCard({ type, onType }: Readonly<Props>) {
       <ToggleButtonGroup
         exclusive
         size="small"
-        value={type}
+        value={bill.type}
         onChange={(_, next: VenuePosOrderType | null) => {
-          if (next) onType(next);
+          if (next) onBill({ ...bill, type: next });
         }}
         aria-label={t('venueSmartWebPos.bill.type')}
       >
@@ -31,6 +35,7 @@ export default function NewBillCard({ type, onType }: Readonly<Props>) {
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
+      {bill.type === 'DINE_IN' ? <DineInFields venueId={venueId} withTables={withTables} bill={bill} onBill={onBill} /> : null}
       <Typography variant="body2" color="text.secondary">
         {t('venueSmartWebPos.bill.newBillHint')}
       </Typography>

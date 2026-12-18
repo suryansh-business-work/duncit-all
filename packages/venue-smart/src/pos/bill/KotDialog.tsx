@@ -35,6 +35,7 @@ export default function KotDialog({ kotId, onClose }: Readonly<{ kotId: string; 
             <Typography variant="body2" color="text.secondary">
               {`${t('venueSmartWebPos.kot.station')}: ${t(STATION_KEY[kot.station])} · ${kot.order_no}${kot.table_label ? ` · ${kot.table_label}` : ''}`}
             </Typography>
+            {kot.note ? <Typography data-testid="kot-note">{t('venueSmartOrders.card.note', { vars: { note: kot.note } })}</Typography> : null}
             <List dense disablePadding>
               {kot.lines.map((line) => (
                 <ListItem key={line.line_id} disableGutters>

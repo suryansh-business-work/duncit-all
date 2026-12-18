@@ -1,6 +1,6 @@
 import { useMutation } from '@apollo/client/react';
-import type { VenuePosOrderType } from '@duncit/gql-types';
 import { notifySuccess } from '@duncit/dialogs';
+import type { NewBill } from '../bill/orderType';
 import type { DiscountValues } from '../forms/discount';
 import { toDiscountInput } from '../forms/discount';
 import { APPLY_DISCOUNT, CREATE_ORDER, HOLD_ORDER, MERGE_ORDERS, MOVE_TABLE, RESUME_ORDER, SEND_KOT, UPDATE_LINES, VOID_ORDER } from '../pos.mutations';
@@ -17,8 +17,8 @@ interface Options {
   registerId: string;
   /** The bill on the desk; null until the first dish starts one. */
   order: PosOrder | null;
-  /** How a new bill starts (dine in, takeaway, delivery). */
-  newType: VenuePosOrderType;
+  /** How a new bill starts: dine in (guests and table), takeaway or delivery. */
+  newBill: NewBill;
   /** A new bill was made: it becomes the one on the desk. */
   onCreated: (orderId: string) => void;
   /** The bill left the desk (voided). */
@@ -33,7 +33,7 @@ interface Options {
  * on, so a retry of the same tap replays on the server — and answers with the
  * bill as the server now has it (Apollo puts it on screen by its id).
  */
-export function useBillActions({ venueId, registerId, order, newType, onCreated, onClosed, onStale }: Options) {
+export function useBillActions({ venueId, registerId, order, newBill, onCreated, onClosed, onStale }: Options) {
   const { t } = useVenueSmartCopy();
   const write = usePosWrite(onStale);
   const [create] = useMutation(CREATE_ORDER, REFRESH);
@@ -47,6 +47,9 @@ export function useBillActions({ venueId, registerId, order, newType, onCreated,
   const [merge] = useMutation(MERGE_ORDERS, REFRESH);
   const key = (action: string, bill: PosOrder) => `${action}:${bill.id}:${bill.version}`;
 
+  /** Only a dine-in bill has guests and a table. */
+  const seating = newBill.type === 'DINE_IN' ? { guests: newBill.guests, table_id: newBill.tableId || null } : {};
+
   const saveLines = (bill: PosOrder, lines: LineInput[], voidLineIds?: string[]) =>
     write.run(key(voidLineIds ? 'void-line' : 'lines', bill), (opId, approval) =>
       updateLines({
@@ -59,7 +62,7 @@ export function useBillActions({ venueId, registerId, order, newType, onCreated,
   const addDish = async (line: LineInput) => {
     if (order) return saveLines(order, [...openLineInputs(order.lines), line]);
     const made = await write.run(`create:${registerId}`, (opId) =>
-      create({ variables: { input: { venue_id: venueId, register_id: registerId, client_op_id: opId, type: newType, lines: [line] } } }),
+      create({ variables: { input: { venue_id: venueId, register_id: registerId, client_op_id: opId, type: newBill.type, ...seating, lines: [line] } } }),
     );
     if (made?.data) onCreated(made.data.createVenuePosOrder.id);
     return made;
@@ -77,6 +80,13 @@ export function useBillActions({ venueId, registerId, order, newType, onCreated,
     addDish,
     setQty: (bill: PosOrder, line: PosLine, qty: number) => saveLines(bill, withQty(bill.lines, line.id, qty)),
     voidLine: (bill: PosOrder, line: PosLine) => saveLines(bill, openLineInputs(bill.lines), [line.id]),
+    /** The note is saved with the unsent lines as they are; '' takes it off. */
+    setNote: async (bill: PosOrder, note: string) => {
+      const done = await write.run(key('note', bill), (opId, approval) =>
+        updateLines({ variables: { input: { order_id: bill.id, client_op_id: opId, expected_version: bill.version, lines: openLineInputs(bill.lines), note, approval } } }),
+      );
+      return done !== null;
+    },
     hold: (bill: PosOrder) => step('hold', bill),
     resume: (bill: PosOrder) => step('resume', bill),
     sendKot: async (bill: PosOrder) => {

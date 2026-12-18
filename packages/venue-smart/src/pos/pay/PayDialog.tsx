@@ -7,8 +7,10 @@ import type { PosOrder, PosPayment } from '../pos.types';
 import { useVenueSmartCopy } from '../shared/copy';
 import { showPaise } from '../shared/money';
 import PosDialog from '../shared/PosDialog';
+import SplitChooser from './SplitChooser';
 import UpiQr from './UpiQr';
 import { usePayments } from './usePayments';
+import { useSplit } from './useSplit';
 
 interface Props {
   order: PosOrder;
@@ -21,22 +23,23 @@ interface Props {
 }
 
 /**
- * Take payment: pick how, enter the amount (the whole amount due unless the
- * guests split it), then record cash or a card, or show a UPI QR. The bill's
+ * Take payment: split the bill if the guests want to (equally, by item, or any
+ * amount typed in), pick how, then record cash or a card, or show a UPI QR. The bill's
  * figures are always the server's; once nothing is due the dialog says so.
  */
 export default function PayDialog({ order, symbol, methods, onClose, onReceipt }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   const payments = usePayments(order, symbol);
+  const split = useSplit(order);
   const [method, setMethod] = useState<PayMethod>('CASH');
   const [upi, setUpi] = useState<PosPayment | null>(null);
   const settled = order.due_paise === 0 && order.pending_paise === 0;
   const backToForm = useCallback(() => setUpi(null), []);
 
   const submit = async (values: PayValues) => {
-    if (method === 'CASH') return payments.payCash(values);
-    if (method === 'CARD') return payments.payCard(values);
-    const started = await payments.startUpi(values);
+    if (method === 'CASH') return payments.payCash(values, split.lineIds);
+    if (method === 'CARD') return payments.payCard(values, split.lineIds);
+    const started = await payments.startUpi(values, split.lineIds);
     if (started?.status === 'PENDING') setUpi(started);
   };
 
@@ -59,6 +62,7 @@ export default function PayDialog({ order, symbol, methods, onClose, onReceipt }
     if (upi) return <UpiQr orderId={order.id} payment={upi} symbol={symbol} onPaid={backToForm} onNewQr={backToForm} />;
     return (
       <Stack spacing={2}>
+        {split.shares.length > 0 ? <SplitChooser split={split} duePaise={order.due_paise} symbol={symbol} /> : null}
         {methods.length > 1 ? (
           <ToggleButtonGroup
             exclusive
@@ -76,7 +80,18 @@ export default function PayDialog({ order, symbol, methods, onClose, onReceipt }
             ))}
           </ToggleButtonGroup>
         ) : null}
-        <PayForm key={`${method}:${order.version}`} method={method} duePaise={order.due_paise} symbol={symbol} onSubmit={submit} onCancel={onClose} />
+        {split.amount > 0 || order.due_paise === 0 ? (
+          <PayForm
+            key={`${method}:${order.version}:${split.by}:${split.amount}`}
+            method={method}
+            duePaise={order.due_paise}
+            amountPaise={split.amount}
+            fixed={split.by === 'items'}
+            symbol={symbol}
+            onSubmit={submit}
+            onCancel={onClose}
+          />
+        ) : null}
       </Stack>
     );
   };

@@ -33,17 +33,18 @@ beforeEach(() => {
 });
 
 describe('More on a paired manager device', () => {
-  it('keeps the Venue Smart settings and drops Studio and Account, which need an account', () => {
+  it('keeps the Venue Smart settings and drops Plans, Studio and Account, which need an account', () => {
     const keys = (device: boolean) => moreRowsFor(() => true, device).map((row) => row.key);
     expect(keys(true)).toEqual(['cameras', 'devices', 'insights', 'pos-settings']);
-    expect(keys(false)).toEqual([...keys(true), 'studio', 'account']);
+    expect(keys(false)).toEqual([...keys(true), 'plans', 'studio', 'account']);
   });
 
-  it('lists no Studio or Account row on the device', () => {
+  it('lists no Plans, Studio or Account row on the device', () => {
     useDeviceSessionStore.setState({ session: { ...SESSION, role: 'MANAGER' } });
     renderWithProviders(<MoreTabScreen />);
     expect(screen.getByTestId('venue-smart-more-devices')).toBeTruthy();
     expect(screen.getByTestId('venue-smart-more-insights')).toBeTruthy();
+    expect(screen.queryByTestId('venue-smart-more-plans')).toBeNull();
     expect(screen.queryByTestId('venue-smart-more-studio')).toBeNull();
     expect(screen.queryByTestId('venue-smart-more-account')).toBeNull();
   });

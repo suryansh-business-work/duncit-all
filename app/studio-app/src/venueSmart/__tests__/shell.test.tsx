@@ -55,6 +55,18 @@ describe('More', () => {
     expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartPosSettings');
   });
 
+  it('opens the plan for an owner, and never offers it to a paired device', () => {
+    renderWithProviders(<MoreTabScreen />);
+    fireEvent.press(screen.getByTestId('venue-smart-more-plans'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('VenuePlans');
+    expect(moreRowsFor(() => true, true).map((row) => row.key)).toEqual([
+      'cameras',
+      'devices',
+      'insights',
+      'pos-settings',
+    ]);
+  });
+
   it("opens Venue Studio's options and the account as tabs", () => {
     renderWithProviders(<MoreTabScreen />);
     fireEvent.press(screen.getByTestId('venue-smart-more-studio'));
@@ -69,6 +81,7 @@ describe('More', () => {
       'devices',
       'insights',
       'pos-settings',
+      'plans',
       'studio',
       'account',
     ]);

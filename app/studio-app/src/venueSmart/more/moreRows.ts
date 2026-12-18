@@ -8,7 +8,11 @@ type IsOn = (flag: VenueSmartFlagKey) => boolean;
 export type MoreTarget =
   | {
       stack:
-        'VenueSmartCameras' | 'VenueSmartDevices' | 'VenueSmartInsights' | 'VenueSmartPosSettings';
+        | 'VenueSmartCameras'
+        | 'VenueSmartDevices'
+        | 'VenueSmartInsights'
+        | 'VenueSmartPosSettings'
+        | 'VenuePlans';
     }
   | { tab: 'StudioTab' | 'AccountTab' };
 
@@ -19,11 +23,13 @@ export interface MoreRow {
   icon: ComponentProps<typeof MaterialIcons>['name'];
   target: MoreTarget;
   shown: (isOn: IsOn) => boolean;
+  /** Needs the owner's account: a paired venue device has none. */
+  ownerOnly?: boolean;
 }
 
 const always = () => true;
 
-/** More's rows, top to bottom: the switched-on Venue Smart settings, then Venue Studio and the account. */
+/** More's rows, top to bottom: the switched-on Venue Smart settings, then the plan, Venue Studio and the account. */
 export const MORE_ROWS: readonly MoreRow[] = [
   {
     key: 'cameras',
@@ -58,12 +64,22 @@ export const MORE_ROWS: readonly MoreRow[] = [
     shown: (isOn) => isOn(VENUE_SMART_FLAGS.POS),
   },
   {
+    key: 'plans',
+    labelKey: 'mweb.studioOptions.venuePlans',
+    hintKey: 'mweb.studioOptions.venuePlansHint',
+    icon: 'workspace-premium',
+    target: { stack: 'VenuePlans' },
+    shown: always,
+    ownerOnly: true,
+  },
+  {
     key: 'studio',
     labelKey: 'venueSmart.more.studio',
     hintKey: 'venueSmart.more.studioHint',
     icon: 'apps',
     target: { tab: 'StudioTab' },
     shown: always,
+    ownerOnly: true,
   },
   {
     key: 'account',
@@ -72,12 +88,13 @@ export const MORE_ROWS: readonly MoreRow[] = [
     icon: 'person-outline',
     target: { tab: 'AccountTab' },
     shown: always,
+    ownerOnly: true,
   },
 ];
 
 /**
  * The rows to show while these features are on. A paired venue device has no
- * account, so it gets the Venue Smart settings only: no Studio, no Account.
+ * account, so it gets the Venue Smart settings only: no Plans, no Studio, no Account.
  */
 export const moreRowsFor = (isOn: IsOn, device = false): readonly MoreRow[] =>
-  MORE_ROWS.filter((row) => row.shown(isOn) && !(device && 'tab' in row.target));
+  MORE_ROWS.filter((row) => row.shown(isOn) && !(device && row.ownerOnly));

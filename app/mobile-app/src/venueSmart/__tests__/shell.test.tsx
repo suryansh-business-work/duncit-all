@@ -16,6 +16,7 @@ import {
 import { withVenuePick } from '../shared/VenuePick';
 import {
   MEMBER_VENUE_SMART_SCREENS,
+  PLAN_VENUE_SMART_SCREENS,
   VENUE_SMART_ENTRY_ROUTES,
   VENUE_SMART_SCREENS,
 } from '../routes';
@@ -24,6 +25,8 @@ import { CAMERAS_SCREENS } from '../cameras/routes';
 import { DEVICES_SCREENS } from '../devices/routes';
 import { INSIGHTS_SCREENS } from '../insights/routes';
 import { ORDERS_SCREENS } from '../orders/routes';
+import { PLANS_SCREENS } from '../plans/routes';
+import { VenuePlansScreen } from '../plans/VenuePlansScreen';
 import { POS_SCREENS } from '../pos/routes';
 import { TABLES_SCREENS } from '../tables/routes';
 
@@ -128,6 +131,22 @@ describe('the Duncit app registration', () => {
     expect(MEMBER_VENUE_SMART_SCREENS.VenueSmartDevices).not.toBe(DevicesScreen);
   });
 
+  it('puts every Studio option but Plans itself behind the venue’s plan, in both apps', () => {
+    const behindPlan = Object.entries(PLAN_VENUE_SMART_SCREENS)
+      .filter(
+        ([name, screen]) =>
+          screen !== VENUE_SMART_SCREENS[name as keyof typeof VENUE_SMART_SCREENS],
+      )
+      .map(([name]) => name);
+    expect(new Set(behindPlan)).toEqual(
+      new Set([...VENUE_SMART_ENTRY_ROUTES].filter((route) => route !== 'VenuePlans')),
+    );
+    expect(PLAN_VENUE_SMART_SCREENS.VenuePlans).toBe(VenuePlansScreen);
+    expect(PLAN_VENUE_SMART_SCREENS.VenueSmartDevices.displayName).toBe(
+      'withVenuePlan(DevicesScreen)',
+    );
+  });
+
   it('names a wrapped screen after it, by its display name when it has one', () => {
     const Named = () => null;
     Named.displayName = 'NamedScreen';
@@ -144,11 +163,13 @@ it('registers the stack screens of every feature folder once, with no route name
     DEVICES_SCREENS,
     CAMERAS_SCREENS,
     INSIGHTS_SCREENS,
+    PLANS_SCREENS,
   ];
   const names = folders.flatMap((screens) => Object.keys(screens));
   expect(new Set(names).size).toBe(names.length);
   expect(Object.keys(VENUE_SMART_SCREENS).sort()).toEqual([...names].sort());
   expect(Object.keys(MEMBER_VENUE_SMART_SCREENS).sort()).toEqual([...names].sort());
+  expect(Object.keys(PLAN_VENUE_SMART_SCREENS).sort()).toEqual([...names].sort());
   for (const screens of folders) {
     for (const [name, screen] of Object.entries(screens))
       expect(VENUE_SMART_SCREENS[name as keyof typeof VENUE_SMART_SCREENS]).toBe(screen);
@@ -160,12 +181,15 @@ it('registers the stack screens of every feature folder once, with no route name
       'VenueSmartDevices',
       'VenueSmartInsights',
       'VenueSmartPosSettings',
+      'VenuePlans',
     ]),
   );
 });
 
 describe('Venue Smart paths', () => {
-  const smart = STUDIO_OPTION_LIST.VENUE.filter((item) => item.group === 'smart');
+  const smart = STUDIO_OPTION_LIST.VENUE.filter(
+    (item) => item.group === 'smart' || item.key === 'plans',
+  );
 
   it('opens every Studio option on the path the catalogue gives it, mWeb’s path', () => {
     expect(smart).toHaveLength(VENUE_SMART_ENTRY_ROUTES.size);
@@ -180,6 +204,7 @@ describe('Venue Smart paths', () => {
     expect(Object.keys(VENUE_SMART_PATHS).sort()).toEqual(Object.keys(VENUE_SMART_SCREENS).sort());
     const paths = Object.values(VENUE_SMART_PATHS);
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths.every((path) => path.startsWith('venues/smart/'))).toBe(true);
+    const outside = paths.filter((path) => !path.startsWith('venues/smart/'));
+    expect(outside).toEqual(['venues/plans']);
   });
 });

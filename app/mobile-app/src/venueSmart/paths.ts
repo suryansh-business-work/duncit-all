@@ -2,8 +2,8 @@ import type { VenueSmartStackParamList } from './routes';
 
 /**
  * The Duncit app's deep links to Venue Smart: each Studio option on the path
- * the shared catalogue gives it (mWeb's /venues/smart/…), each child screen
- * beneath its option. A bill, a table or a camera carries its id in the path.
+ * the shared catalogue gives it (mWeb's /venues/smart/…, and /venues/plans),
+ * each child screen beneath its option. A bill, a table or a camera carries its id in the path.
  */
 export const VENUE_SMART_PATHS: Readonly<Record<keyof VenueSmartStackParamList, string>> = {
   VenueSmartPos: 'venues/smart/pos',
@@ -24,4 +24,5 @@ export const VENUE_SMART_PATHS: Readonly<Record<keyof VenueSmartStackParamList, 
   VenueSmartCameraLine: 'venues/smart/cameras/:id/line',
   VenueSmartTableZones: 'venues/smart/cameras/:id/zones',
   VenueSmartInsights: 'venues/smart/insights',
+  VenuePlans: 'venues/plans',
 };

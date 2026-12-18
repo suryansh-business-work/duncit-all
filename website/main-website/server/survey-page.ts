@@ -1,5 +1,5 @@
 import { surveyRouteAnswer, type SurveyCard, type SurveyRouteAnswer } from '../src/lib/survey/route';
-import { cachedGqlOutcome } from './graphql-client';
+import { cachedGqlOutcome } from '@duncit/brand/site-server/graphql-client';
 
 /**
  * External survey pages (/survey/for-<audience>/<code>), answered against the

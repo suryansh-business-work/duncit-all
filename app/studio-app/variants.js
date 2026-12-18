@@ -20,8 +20,10 @@ const STUDIO_APPS = {
     purposes: {
       location: 'place your venue on the map',
       photos: "your venue's pictures, menu and banners",
-      camera: "take venue photos and scan guests' tickets",
+      camera: "take venue photos, scan guests' tickets and count visitors on this phone",
       contacts: 'invite hosts you know',
+      // Venue Smart's camera set-up: the ONVIF search and the stream check on the venue's Wi-Fi.
+      localNetwork: "find the cameras on your venue's Wi-Fi and check their video",
     },
   },
   host: {

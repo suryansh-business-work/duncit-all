@@ -13,7 +13,7 @@ import AppHeader from '../../components/apps/AppHeader.astro';
 import AppLearning from '../../components/apps/AppLearning.astro';
 import StudioScreen from '../../components/apps/StudioScreen.astro';
 import OtpDialog from '../../components/apps/OtpDialog.astro';
-import { APPS_PAGE, appsPageEntries, namedApps, type NamedApp } from '../../lib/apps-page';
+import { APPS_PAGE, appFeatureLines, appsPageEntries, namedApps, type NamedApp } from '../../lib/apps-page';
 import { appPageCopy } from '../../lib/apps-copy';
 import { APP_ID, COPY_ID, DATA_ID, KICKER, screensHtml, slotEnd, slotHtml, slotStart } from '../../lib/apps-render';
 import type { BuiltApp } from '../../lib/apps-seo';
@@ -36,6 +36,9 @@ const { app } = Astro.props;
 const { entry, name, slug } = app;
 const { t } = await getTranslator();
 const screens = entry.member ? await fetchAppScreenshots(urlConfigs.graphqlUrl) : [];
+// Venue Studio also lists every Venue Smart line, marked with its flag; the site server
+// drops the ones switched off in the Tech portal as it serves the page (lib/venue-smart-live.ts).
+const features = appFeatureLines(entry);
 const description = t(entry.copy.description);
 const copy = appPageCopy(t);
 const title = t('website.main.apps.detailTitle', { vars: { name } });
@@ -80,10 +83,10 @@ const drawn = entry.copy.screen && screens.length === 0 ? entry.copy.screen : nu
         <ul data-app-slot="highlights" class="mt-3 flex flex-col gap-2">
           <Fragment set:html={slotStart('highlights')} />
           {
-            entry.copy.features.map((feature) => (
-              <li class="flex items-start gap-2.5 text-[0.95rem] font-semibold text-ink">
+            features.map((feature) => (
+              <li data-venue-smart={feature.flag} class="flex items-start gap-2.5 text-[0.95rem] font-semibold text-ink">
                 <i class="fa-solid fa-check mt-1 text-primary-ink" aria-hidden="true" />
-                {t(feature)}
+                {t(feature.key)}
               </li>
             ))
           }

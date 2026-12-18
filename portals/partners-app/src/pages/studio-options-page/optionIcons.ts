@@ -7,6 +7,7 @@ import CalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
 import CategoryOutlined from '@mui/icons-material/CategoryOutlined';
 import CurrencyExchangeOutlined from '@mui/icons-material/CurrencyExchangeOutlined';
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
+import DevicesOutlined from '@mui/icons-material/DevicesOutlined';
 import EventAvailableOutlined from '@mui/icons-material/EventAvailableOutlined';
 import EventOutlined from '@mui/icons-material/EventOutlined';
 import ForumOutlined from '@mui/icons-material/ForumOutlined';
@@ -32,6 +33,9 @@ import SupportAgentOutlined from '@mui/icons-material/SupportAgentOutlined';
 import GavelOutlined from '@mui/icons-material/GavelOutlined';
 import WorkOutlineOutlined from '@mui/icons-material/WorkOutlineOutlined';
 import VolunteerActivismOutlined from '@mui/icons-material/VolunteerActivismOutlined';
+import PointOfSaleOutlined from '@mui/icons-material/PointOfSaleOutlined';
+import TableRestaurantOutlined from '@mui/icons-material/TableRestaurantOutlined';
+import VideocamOutlined from '@mui/icons-material/VideocamOutlined';
 import type { StudioOptionIcon } from '@duncit/utils';
 
 /** The console's glyph for each option the shared catalogue names by meaning. */
@@ -69,4 +73,8 @@ export const STUDIO_OPTION_ICONS: Readonly<Record<StudioOptionIcon, SvgIconCompo
   policies: GavelOutlined,
   gigs: WorkOutlineOutlined,
   earn: VolunteerActivismOutlined,
+  pos: PointOfSaleOutlined,
+  tables: TableRestaurantOutlined,
+  devices: DevicesOutlined,
+  cameras: VideocamOutlined,
 };

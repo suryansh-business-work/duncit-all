@@ -2,6 +2,8 @@ import { GraphQLError } from 'graphql';
 import { WebsiteContentModel, type IWebsiteContent, type WebsitePageType } from './websiteContent.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { openJobsFilter } from '@modules/content/careers/jobStatus';
+import { isFeatureEnabled } from '@modules/platform/settings/featureFlag.gate';
+import { VENUE_SMART_SOLUTIONS } from './venueSmartSolutions';
 
 export const slugify = (value: string) =>
   value
@@ -27,6 +29,8 @@ const toPub = (doc: IWebsiteContent) => ({
   sort_order: doc.sort_order ?? 0,
   audience: doc.audience || null,
   coming_soon: Boolean(doc.coming_soon),
+  // The schema default fills it on read for a row saved before the field existed.
+  feature_flag: doc.feature_flag,
   // The URL segment a solution is filed under — /solutions/<category_slug>/<slug>.
   category_slug: slugify(doc.category ?? ''),
   created_at: doc.created_at?.toISOString?.() ?? '',
@@ -57,7 +61,29 @@ function normalizeInput(input: any) {
     // Only a solution is filed under an audience or flagged coming soon.
     audience: input.type === 'SOLUTIONS' ? (input.audience ?? '') : '',
     coming_soon: input.type === 'SOLUTIONS' && input.coming_soon === true,
+    ...featureFlagOf(input),
   };
+}
+
+/**
+ * The flag a solution waits for, only when the input names one: a portal that
+ * predates the field never sends it, and its saves keep the stored flag.
+ */
+function featureFlagOf(input: { type?: unknown; feature_flag?: unknown }): { feature_flag?: string } {
+  if (input.feature_flag === undefined) return {};
+  return { feature_flag: input.type === 'SOLUTIONS' ? String(input.feature_flag ?? '').trim() : '' };
+}
+
+/** The entries to show the public: those with no flag, or whose flag is on (its own switch and its group's). */
+async function withoutSwitchedOff(docs: IWebsiteContent[]): Promise<IWebsiteContent[]> {
+  const keys = [...new Set(docs.map((doc) => doc.feature_flag).filter(Boolean))];
+  const on = new Set<string>();
+  await Promise.all(
+    keys.map(async (key) => {
+      if (await isFeatureEnabled(key)) on.add(key);
+    })
+  );
+  return docs.filter((doc) => !doc.feature_flag || on.has(doc.feature_flag));
 }
 
 /** Allowlists for the shared table engine (websiteContentTable — DUNCIT TABLE CONTRACT v1). */
@@ -155,7 +181,8 @@ export const websiteContentService = {
     // Older careers pages list from here and have no closed state, so they are given open roles only.
     if (publicOnly && type === 'CAREERS') Object.assign(query, openJobsFilter());
     const docs = await WebsiteContentModel.find(query).sort({ sort_order: 1, published_at: -1, created_at: -1 });
-    return docs.map(toPub);
+    // The public never sees an offering whose feature is switched off in the Tech portal.
+    return (publicOnly ? await withoutSwitchedOff(docs) : docs).map(toPub);
   },
 
   /** Server-side table page (search/filter/sort/paginate) for the websiteContentTable query. */
@@ -210,6 +237,16 @@ export const websiteContentService = {
       { type: 'SOLUTIONS', slug: VENUE_KIT_SOLUTION.slug },
       { $setOnInsert: { ...VENUE_KIT_SOLUTION, published_at: new Date() } },
       { upsert: true }
+    );
+    // Venue Smart's offerings, the same way: inserted once by slug, hidden until their flags are on.
+    await WebsiteContentModel.bulkWrite(
+      VENUE_SMART_SOLUTIONS.map((item) => ({
+        updateOne: {
+          filter: { type: 'SOLUTIONS', slug: item.slug },
+          update: { $setOnInsert: { ...item, published_at: new Date() } },
+          upsert: true,
+        },
+      }))
     );
     const existingBlogCount = await WebsiteContentModel.countDocuments({ type: 'BLOG' });
     if (existingBlogCount > 0) return;

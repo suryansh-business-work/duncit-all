@@ -7,9 +7,14 @@ import SectionHead from './SectionHead.astro';
 import { fetchStudioApps } from '../../lib/site-data';
 import { urlConfigs } from '../../config/url-configs';
 import { getSiteTranslator } from '@duncit/brand/site-i18n';
+import { VENUE_SMART_LINES } from '@duncit/brand/venue-smart';
 
 const apps = await fetchStudioApps();
 const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
+// Venue Studio's card also names the Venue Smart features. Every line is written,
+// marked with its flag; the site server (server/main.ts) drops the ones switched
+// off in the Tech portal as it serves the page, and the list with them when none is left.
+const venueSmart = VENUE_SMART_LINES.map((line) => ({ flag: line.flag, text: t(line.key) }));
 
 /** Who each studio is for, by the server's `studio` id. A studio this build does not know shows no line. */
 const AUDIENCE_KEYS: Record<string, string> = {
@@ -23,6 +28,7 @@ const AUDIENCE_KEYS: Record<string, string> = {
 const cards = apps.map((app) => ({
   ...app,
   audience: AUDIENCE_KEYS[app.studio] ? t(AUDIENCE_KEYS[app.studio]) : '',
+  extras: app.studio === 'venue' ? venueSmart : [],
   getApp: t('website.partners.studioApps.getApp', { vars: { name: app.name } }),
   stores: [
     { url: app.play_store_url, icon: 'fa-google-play', label: t('website.partners.studioApps.googlePlay') },
@@ -54,6 +60,16 @@ const cards = apps.map((app) => ({
               <div>
                 <h3 class="text-2xl text-ink">{card.name}</h3>
                 {card.audience && <p class="mt-2 text-[0.9375rem] font-semibold leading-relaxed text-ink-soft">{card.audience}</p>}
+                {card.extras.length > 0 && (
+                  <ul data-venue-smart-group class="mt-3 flex flex-col gap-1.5">
+                    {card.extras.map((line) => (
+                      <li data-venue-smart={line.flag} class="flex items-start gap-2 text-sm font-semibold leading-relaxed text-ink-soft">
+                        <i class="fa-solid fa-check mt-1 text-secondary" aria-hidden="true" />
+                        {line.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
               <div class="mt-auto flex flex-wrap gap-2 pt-2">
                 {card.stores.length > 0 ? (

@@ -1568,6 +1568,16 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
      * proper nouns, and a translator has nothing to do with them.
      */
     brand: {
+      /**
+       * Venue Smart inside Venue Studio, one line per feature (@duncit/brand/venue-smart).
+       * A site shows a line only while its Tech portal flag is on.
+       */
+      venueSmart: {
+        pos: 'Take orders and payments at the counter: UPI, cash and card',
+        tableQr: 'A QR code on every table that opens your menu',
+        footfall: 'Count visitors at the door with your phone camera',
+        tableMonitoring: 'See which tables are busy, with AI that runs on your phone',
+      },
       /** The careers Apply button and dialog (CareersApply.astro / ApplyButton.astro). */
       apply: {
         button: 'Apply now',

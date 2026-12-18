@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { StudioClubKpisDocument } from '../earnings/queries';
 import { useStudioEarnings } from '../earnings/useStudioEarnings';
 import { useClubKpis } from '../highlights/useClubKpis';
-import type { DashboardWindow } from '../period/dashboardPeriod';
+import type { DashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 
 const mockRequest = jest.fn();
 const mockWarn = jest.fn();

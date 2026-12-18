@@ -46,6 +46,7 @@ import { startFailedPaymentRefundPoller } from '@modules/finance/failedPayment/f
 import { startGatewayRefundSweep } from '@modules/finance/payment/payment.gatewayRefund';
 import { buildRazorpayWebhookRouter } from '@modules/finance/failedPayment/failedPayment.webhook';
 import { startVenueFoodReconciler } from '@modules/venues/venueFood/venueFoodOrder.payment';
+import { startVenuePosSweep } from '@modules/venues/venuePos/venuePosPayment.sweep';
 import { startStoreScheduler } from '@modules/commerce/store/store.scheduler';
 import { startProductCartReminderScheduler } from '@modules/commerce/productCart/productCart.scheduler';
 import { startCatalogDeletionScheduler } from '@modules/commerce/catalogDeletion/catalogDeletion.scheduler';
@@ -893,6 +894,8 @@ async function bootstrap() {
   // Venue food orders are paid to the venue's own Razorpay account, outside the
   // payment finalizer — they get their own capture and refund sweep.
   startVenueFoodReconciler();
+  // Venue Smart POS: finish UPI payments and refunds a till started (never makes a QR; runs whatever the flags say).
+  startVenuePosSweep();
 
   // Pet store: email everyone waiting on a product that is back in stock.
   startStoreScheduler();

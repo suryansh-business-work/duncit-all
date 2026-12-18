@@ -27,13 +27,14 @@ const groupOf = (mode: PartnerStudioMode) =>
   );
 
 describe('STUDIO_OPTION_LIST', () => {
-  it('groups the Venue Studio as agreed: Insights, Venues, Pods (with the Calendar), Requests, Food, Finance', () => {
+  it('groups the Venue Studio as agreed: Insights, Venues, Pods (with the Calendar), Requests, Food, Venue Smart, Finance', () => {
     expect(groupOf('VENUE')).toEqual({
       insights: ['dashboard'],
       venues: ['venues', 'type-capacity', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish', 'banner-kit', 'verification'],
       pods: ['pods', 'calendar', 'chat', 'rented-items', 'banners'],
       requests: ['slot-requests', 'pod-requests', 'change-requests', 'auto-pods', 'nearby'],
       food: ['food-dashboard', 'food-menu', 'food-orders', 'food-coupons', 'food-settings'],
+      smart: ['smart-pos', 'smart-kitchen', 'smart-tables', 'smart-devices', 'smart-cameras', 'smart-insights', 'smart-pos-settings'],
       finance: ['earnings', 'withdrawal'],
     });
   });
@@ -169,6 +170,7 @@ describe('studioMenuSections', () => {
       ['pods', 'studioMenu.group.pods'],
       ['requests', 'studioMenu.group.requests'],
       ['food', 'studioMenu.group.food'],
+      ['smart', 'studioMenu.group.smart'],
       ['finance', 'studioMenu.group.finance'],
     ]);
     expect(sections.flatMap((section) => section.items)).toHaveLength(STUDIO_OPTION_LIST.VENUE.length);
@@ -206,10 +208,33 @@ describe('studioOptionsFor', () => {
     expect(off).toContain('create');
   });
 
-  it('keeps every option in the apps: one with no app screen opens the Partner console', () => {
+  it('keeps every option in the apps but Venue Smart: one with no app screen opens the Partner console', () => {
     for (const mode of MODES) {
-      expect(studioOptionsFor(mode, [ROLE[mode]], { autoPods: true })).toEqual([...STUDIO_OPTION_LIST[mode]]);
+      expect(studioOptionsFor(mode, [ROLE[mode]], { autoPods: true })).toEqual(
+        STUDIO_OPTION_LIST[mode].filter((option) => option.group !== 'smart'),
+      );
     }
+  });
+
+  it('hides each Venue Smart option until one of its flags is listed and on, on the console and in the apps', () => {
+    const smart = (flags: { key: string; enabled?: boolean | null }[], surface: 'flags' | 'appFlags') =>
+      studioOptionsFor('VENUE', ['VENUE_OWNER'], { autoPods: true, [surface]: flags })
+        .filter((option) => option.group === 'smart')
+        .map((option) => option.key);
+    for (const surface of ['flags', 'appFlags'] as const) {
+      expect(smart([], surface)).toEqual([]);
+      expect(smart([{ key: 'venue_smart_pos', enabled: false }, { key: 'venue_smart_reports', enabled: null }], surface)).toEqual([]);
+      expect(smart([{ key: 'venue_smart_pos', enabled: true }], surface)).toEqual(['smart-pos', 'smart-pos-settings']);
+      // Cameras show while either camera kind is on.
+      expect(smart([{ key: 'venue_smart_network_cameras', enabled: true }], surface)).toEqual(['smart-cameras']);
+    }
+    // Its Studio flag still hides an option whose Venue Smart flag is on.
+    expect(
+      studioOptionsFor('VENUE', ['VENUE_OWNER'], {
+        autoPods: true,
+        flags: [{ key: 'venue_smart_tables', enabled: true }, { key: 'studio_venue_smart_tables', enabled: false }],
+      }).map((option) => option.key),
+    ).not.toContain('smart-tables');
   });
 
   it('opens Host Share and Your Categories on their own Partner pages, as the apps do', () => {

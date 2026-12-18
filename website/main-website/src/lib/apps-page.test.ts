@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_COPY, APPS_IMAGES, MEMBER_APP, PLATFORM_KEYS, appDetailPath, appSlug, appSlugFromPath, appsManifest, appsPageEntries, namedApps } from './apps-page';
+import { APP_COPY, APPS_IMAGES, MEMBER_APP, PLATFORM_KEYS, appDetailPath, appFeatureLines, appSlug, appSlugFromPath, appsManifest, appsPageEntries, namedApps } from './apps-page';
 import type { SiteStudioApp } from './site-data';
 
 const studio = (overrides: Partial<SiteStudioApp> & { studio: string }): SiteStudioApp => ({
@@ -132,5 +132,24 @@ describe('app page addresses', () => {
   it('dresses the pages in compressed Pexels photos only', () => {
     for (const url of Object.values(APPS_IMAGES)) expect(url).toMatch(/^https:\/\/images\.pexels\.com\/photos\/\d+\/pexels-photo-\d+\.jpeg\?auto=compress&cs=tinysrgb&w=\d+$/);
     expect(APPS_IMAGES.hero).toContain('w=1600');
+  });
+});
+
+describe('appFeatureLines', () => {
+  const ownLines = (features: readonly string[]) => features.map((key) => ({ key }));
+
+  it('lists Venue Studio own features, then every Venue Smart line with its flag for the server to filter', () => {
+    expect(appFeatureLines({ id: 'venue', copy: APP_COPY.venue })).toEqual([
+      ...ownLines(APP_COPY.venue.features),
+      { key: 'website.brand.venueSmart.pos', flag: 'venue_smart_pos' },
+      { key: 'website.brand.venueSmart.tableQr', flag: 'venue_smart_table_qr' },
+      { key: 'website.brand.venueSmart.footfall', flag: 'venue_smart_footfall' },
+      { key: 'website.brand.venueSmart.tableMonitoring', flag: 'venue_smart_table_monitoring' },
+    ]);
+  });
+
+  it('never adds a Venue Smart line to another app', () => {
+    expect(appFeatureLines({ id: 'host', copy: APP_COPY.host })).toEqual(ownLines(APP_COPY.host.features));
+    expect(appFeatureLines({ id: MEMBER_APP, copy: APP_COPY.duncit })).toEqual(ownLines(APP_COPY.duncit.features));
   });
 });

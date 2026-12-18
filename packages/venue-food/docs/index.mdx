@@ -26,6 +26,18 @@ exports:
   - 'FoodRecentFeedback'
   - 'FoodFeedbackBody'
   - 'FOOD_OWNER_VENUES'
+  - 'posBill'
+  - 'posLinePaise'
+  - 'posDiscountPaise'
+  - 'posSplitEqual'
+  - 'posSplitByAmount'
+  - 'posSplitByItems'
+  - 'posCashChange'
+  - 'posRemainingDue'
+  - 'posShiftTotals'
+  - 'posExpectedCash'
+  - 'posCashDifference'
+  - 'PosMathError'
 ---
 
 ## Why this exists
@@ -155,6 +167,41 @@ venue's tables (typed, or filled in from a count) and downloads every table's QR
 (`myVenueTableStickersPdfBase64`) — each QR opens the menu with `?table=<label>`, which the guest's
 checkout fills in. The stickers print the SAVED tables, so the button waits for a save
 (`hasSavedTables`).
+
+## POS money math (`@duncit/venue-food/pos`)
+
+Venue Smart's counter register (the Studio app, Tamagui) prices a bill before the server does. The
+math lives in `src/pos/generated/pos-math.ts` and is exported on its own entry, `@duncit/venue-food/pos`, so
+the app imports it without the package's MUI tools (the main entry re-exports it too). It is
+framework-free and works in whole paise only: a negative, fractional, NaN or infinite amount is
+refused with a `PosMathError` that names the field, never rounded into a bill.
+
+| Function | Answers |
+| --- | --- |
+| `posLinePaise({ unit_paise, modifier_paise?, qty })` | one line: (base or size price + each modifier) × qty, qty 1 to `POS_MAX_QTY` |
+| `posDiscountPaise(subtotal, discount)` | an `AMOUNT`, or a `PERCENT` (two decimals) rounded half up, never above the subtotal |
+| `posBill({ lines, discount?, tax? })` | subtotal, discount, net, taxable, tax and the total; GST is backed out (`INCLUSIVE`) or added (`EXCLUSIVE`) exactly as a QR food order does |
+| `posSplitEqual` / `posSplitByAmount` / `posSplitByItems` | a split bill; the shares always add up to the total, odd paise go to the last or the largest remainders |
+| `posCashChange(due, tendered)` / `posRemainingDue(total, paid)` | change to hand back; what is still due (overpaying is refused) |
+| `posShiftTotals(payments)` / `posExpectedCash(shift)` / `posCashDifference(counted, expected)` | a shift's money by method, the cash the drawer should hold, and how far the count is off |
+
+```ts
+import { posBill, posCashChange } from '@duncit/venue-food/pos';
+
+const bill = posBill({
+  lines: [{ unit_paise: 18000, modifier_paise: [3000], qty: 2 }, { unit_paise: 14000, qty: 1 }],
+  tax: { tax_mode: 'INCLUSIVE', gst_pct: 0 },
+});
+bill.total_paise; // 56000
+posCashChange(bill.total_paise, 60000); // 4000
+```
+
+The server cannot import `@duncit/*`, so the server's
+`server/src/modules/venues/venuePos/venuePos.math.ts` is the source and this copy is GENERATED from it
+by `node scripts/generate-venue-pos-math.mjs` (CI runs it with `--check`). Both are held to the same
+cases in `__tests__/fixtures/venue-pos-math.json`: change the server file, regenerate, and add the
+case to the fixture. What the register shows is a preview; the server prices every bill again and its total is
+the one charged.
 
 ## Use
 

@@ -6,7 +6,7 @@ import { renderWithProviders } from '@/utils/test-utils';
 import { EarningsCard, type EarningsState } from '../earnings/EarningsCard';
 import { TrendBars, type TrendBar } from '../earnings/TrendBars';
 import type { EarningBar, StudioEarnings } from '../earnings/useStudioEarnings';
-import type { DashboardWindow } from '../period/dashboardPeriod';
+import type { DashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 
 const WINDOW: DashboardWindow = {
   from: '2026-08-31T18:30:00.000Z',

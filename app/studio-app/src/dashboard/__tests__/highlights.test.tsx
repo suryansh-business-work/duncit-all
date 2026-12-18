@@ -12,7 +12,7 @@ import { ClubHighlights } from '../highlights/ClubHighlights';
 import type { HighlightsProps } from '../highlights/HighlightsSection';
 import { HostHighlights } from '../highlights/HostHighlights';
 import { VenueHighlights } from '../highlights/VenueHighlights';
-import type { DashboardWindow } from '../period/dashboardPeriod';
+import type { DashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 
 let mockHost: {
   stats: { upcoming: number };

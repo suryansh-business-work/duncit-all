@@ -6,6 +6,7 @@
  * semantic names each app draws with its own glyphs, and each destination is
  * given in every shape it has.
  */
+import { VENUE_SMART_FLAGS } from './venue-smart-flags';
 import type { PartnerStudioMode, StudioGroupKey, StudioOptionItem } from './studio-options.types';
 
 /** One option, written once: its copy keys are derived from `copy`. */
@@ -68,6 +69,14 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
     option({ key: 'food-orders', label: 'foodOrders', hint: 'foodOrdersHint', copy: 'foodOrders', icon: 'orders', group: 'food', path: '/venues/food-orders', route: 'VenueFoodOrders', portal: '/venues/food-orders' }),
     option({ key: 'food-coupons', label: 'foodCoupons', hint: 'foodCouponsHint', copy: 'foodCoupons', icon: 'orders', group: 'food', path: '/venues/food-coupons', route: 'VenueFoodCoupons', portal: '/venues/food-coupons' }),
     option({ key: 'food-settings', label: 'foodSettings', hint: 'foodSettingsHint', copy: 'foodSettings', icon: 'settings', group: 'food', path: '/venues/food-settings', route: 'VenueFoodSettings', portal: '/venues/food-settings' }),
+    // Venue Smart — the counter, the floor and its cameras; each shows once Tech turns its flag on.
+    option({ key: 'smart-pos', label: 'smartPos', hint: 'smartPosHint', copy: 'smartPos', icon: 'pos', group: 'smart', path: '/venues/smart/pos', route: 'VenueSmartPos', portal: '/venues/smart/pos', featureFlags: [VENUE_SMART_FLAGS.POS] }),
+    option({ key: 'smart-kitchen', label: 'smartKitchen', hint: 'smartKitchenHint', copy: 'smartKitchen', icon: 'orders', group: 'smart', path: '/venues/smart/kitchen', route: 'VenueSmartKitchen', portal: '/venues/smart/kitchen', featureFlags: [VENUE_SMART_FLAGS.KITCHEN_ORDERS] }),
+    option({ key: 'smart-tables', label: 'smartTables', hint: 'smartTablesHint', copy: 'smartTables', icon: 'tables', group: 'smart', path: '/venues/smart/tables', route: 'VenueSmartFloor', portal: '/venues/smart/tables', featureFlags: [VENUE_SMART_FLAGS.TABLES] }),
+    option({ key: 'smart-devices', label: 'smartDevices', hint: 'smartDevicesHint', copy: 'smartDevices', icon: 'devices', group: 'smart', path: '/venues/smart/devices', route: 'VenueSmartDevices', portal: '/venues/smart/devices', featureFlags: [VENUE_SMART_FLAGS.DEVICES] }),
+    option({ key: 'smart-cameras', label: 'smartCameras', hint: 'smartCamerasHint', copy: 'smartCameras', icon: 'cameras', group: 'smart', path: '/venues/smart/cameras', route: 'VenueSmartCameras', portal: '/venues/smart/cameras', featureFlags: [VENUE_SMART_FLAGS.PHONE_CAMERAS, VENUE_SMART_FLAGS.NETWORK_CAMERAS] }),
+    option({ key: 'smart-insights', label: 'smartInsights', hint: 'smartInsightsHint', copy: 'smartInsights', icon: 'monitoring', group: 'smart', path: '/venues/smart/insights', route: 'VenueSmartInsights', portal: '/venues/smart/insights', featureFlags: [VENUE_SMART_FLAGS.REPORTS] }),
+    option({ key: 'smart-pos-settings', label: 'smartPosSettings', hint: 'smartPosSettingsHint', copy: 'smartPosSettings', icon: 'settings', group: 'smart', path: '/venues/smart/pos-settings', route: 'VenueSmartPosSettings', portal: '/venues/smart/pos-settings', featureFlags: [VENUE_SMART_FLAGS.POS] }),
     // Finance.
     option({ key: 'earnings', label: 'venueEarnings', hint: 'venueEarningsHint', copy: 'venueEarnings', icon: 'earnings', group: 'finance', path: '/venues/earnings', route: 'VenueEarnings', portal: '/venues/earnings' }),
     WITHDRAWAL,

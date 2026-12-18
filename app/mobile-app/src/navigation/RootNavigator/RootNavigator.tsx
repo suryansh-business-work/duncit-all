@@ -9,6 +9,7 @@ import { renderBrandScreens } from './brandScreens';
 import { renderCoreScreens } from './coreScreens';
 import { renderDiscoveryScreens } from './discoveryScreens';
 import { renderStudioScreens } from './studioScreens';
+import { renderVenueSmartScreens } from './venueSmartScreens';
 import { Stack } from './stack';
 import { useRootNavigatorEffects } from './useRootNavigatorEffects';
 
@@ -33,6 +34,7 @@ export function RootNavigator() {
       {renderDiscoveryScreens()}
       {renderStudioScreens()}
       {renderBrandScreens()}
+      {renderVenueSmartScreens()}
     </>
   );
 

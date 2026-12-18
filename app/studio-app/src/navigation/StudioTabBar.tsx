@@ -44,9 +44,14 @@ function TabButton({
 
 /**
  * The member app's flat, edge-to-edge tab bar look (surface fill, hairline,
- * accent for the open tab) over the studio app's own tabs.
+ * accent for the open tab) over the studio app's own tabs. A route without a
+ * button (Studio and Account under Venue Smart, opened from More) is skipped.
  */
-export function StudioTabBar({ state, navigation }: Readonly<BottomTabBarProps>) {
+export function StudioTabBar({
+  state,
+  navigation,
+  tabs = STUDIO_TABS,
+}: Readonly<BottomTabBarProps & { tabs?: readonly StudioTab[] }>) {
   const insets = useSafeAreaInsets();
   return (
     <XStack
@@ -63,7 +68,7 @@ export function StudioTabBar({ state, navigation }: Readonly<BottomTabBarProps>)
       borderColor="$cardBorder"
     >
       {state.routes.map((route, index) => {
-        const tab = STUDIO_TABS.find((candidate) => candidate.name === route.name);
+        const tab = tabs.find((candidate) => candidate.name === route.name);
         if (!tab) return null;
         const focused = index === state.index;
         const onPress = () => {

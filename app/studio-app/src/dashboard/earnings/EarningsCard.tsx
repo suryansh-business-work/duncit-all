@@ -6,8 +6,11 @@ import { InfoTip } from '@/components/InfoTip';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
-import { PeriodPicker } from '../period/PeriodPicker';
-import type { DashboardPeriodChoice, DashboardWindow } from '../period/dashboardPeriod';
+import { PeriodPicker } from '@/components/dashboard-period/PeriodPicker';
+import type {
+  DashboardPeriodChoice,
+  DashboardWindow,
+} from '@/components/dashboard-period/dashboardPeriod';
 import { TrendBars } from './TrendBars';
 import type { EarningStudio, StudioEarnings } from './useStudioEarnings';
 

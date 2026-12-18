@@ -19,7 +19,7 @@ import { ActivityCard } from './earnings/ActivityCard';
 import { EarningsCard } from './earnings/EarningsCard';
 import { useStudioEarnings, type EarningStudio } from './earnings/useStudioEarnings';
 import { HIGHLIGHTS } from './highlights';
-import { DEFAULT_PERIOD, dashboardWindow } from './period/dashboardPeriod';
+import { DEFAULT_PERIOD, dashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 import { QuickActions, quickActions } from './QuickActions';
 
 type Navigation = NativeStackNavigationProp<StudioStackParamList & StudioTabParamList>;

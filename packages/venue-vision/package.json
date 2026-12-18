@@ -1,0 +1,29 @@
+{
+  "name": "@duncit/venue-vision",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-free on-device camera analytics for Venue Studio: decodes EfficientDet-Lite0 person detections, tracks people with ByteTrack, counts IN/OUT at a door line, watches table zones and batches the counts for an idempotent sync. Pure state-in/state-out functions that also run inside a VisionCamera frame-processor worklet.",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "react-native": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "deps:check": "node ../../scripts/deps.mjs check",
+    "deps:update": "node ../../scripts/deps.mjs update",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "e2e": "node ../../scripts/e2e-no-surface.mjs @duncit/venue-vision"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.11",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}

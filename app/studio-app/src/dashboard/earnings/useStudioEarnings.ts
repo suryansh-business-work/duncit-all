@@ -5,7 +5,7 @@ import { useRefreshRegistration } from '@/components/PullToRefresh';
 import { graphqlRequest } from '@/services/graphql.client';
 import type { StudioAppId } from '@studio/variant/studioVariants';
 
-import type { DashboardWindow } from '../period/dashboardPeriod';
+import type { DashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 import { StudioBrandEarningsDocument, StudioEarningsDocument } from './queries';
 
 /** One bar of the earnings chart: a week or a month, from the server. */

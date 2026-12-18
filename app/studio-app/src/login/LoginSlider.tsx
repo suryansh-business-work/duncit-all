@@ -9,6 +9,8 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { currentStudio } from '@studio/variant/currentStudio';
+import { DeviceEntry } from '@studio/venueSmart/device/DeviceEntry';
 
 import { useLoginSlides } from './useLoginSlides';
 
@@ -64,7 +66,8 @@ interface LoginSliderProps {
  * for Host Studio and so on, or whatever Admin > Login Pages set.
  *
  * A picture changes every few seconds. A pause control stops it, and a device
- * set to Reduce Motion never starts it.
+ * set to Reduce Motion never starts it. Venue Studio adds "Use as a venue
+ * device" across the top, the way into pairing a counter or kitchen phone.
  */
 export function LoginSlider({ room, children }: Readonly<LoginSliderProps>) {
   const slides = useLoginSlides();
@@ -129,6 +132,7 @@ export function LoginSlider({ room, children }: Readonly<LoginSliderProps>) {
             </XStack>
           </Theme>
         )}
+        {currentStudio().id === 'venue' && <DeviceEntry />}
       </YStack>
       <Theme name="dark">
         <YStack backgroundColor={scrim.ground}>{children}</YStack>

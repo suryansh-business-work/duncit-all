@@ -19,11 +19,14 @@ interface Props {
   back?: boolean;
   /** What the page is for, behind an ⓘ beside the title (`studioMenu.info.*`). */
   info?: string;
+  /** Where Back goes when there is no step to go back to; the studio's All options page by default. */
+  backTo?: string;
 }
 
-/** The round back button: one step back, or the studio's All options page when
- * the page was opened directly (a link, a notification) and there is no step. */
-function StudioBackButton() {
+/** The round back button: one step back, or — when the page was opened directly
+ * (a link, a notification) and there is no step — `backTo`, else the studio's
+ * All options page. */
+function StudioBackButton({ backTo }: Readonly<{ backTo?: string }>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { mode } = useStudioMode();
@@ -33,7 +36,7 @@ function StudioBackButton() {
       navigate(-1);
       return;
     }
-    navigate(mode === 'USER' ? '/menu' : STUDIO_OPTIONS_ENTRY[mode].path);
+    navigate(backTo ?? (mode === 'USER' ? '/menu' : STUDIO_OPTIONS_ENTRY[mode].path));
   };
   return (
     <DuncitRoundButton data-testid="studio-page-header-back" aria-label={t('studioMenu.back')} onClick={goBack} sx={ROUND_HEADER_BUTTON_SX}>
@@ -48,13 +51,13 @@ function StudioBackButton() {
  * this one strip, so they cannot drift (rule 40); native draws the same back
  * bar with StackScreen.
  */
-export default function StudioPageHeader({ icon, title, action, back = true, info }: Readonly<Props>) {
+export default function StudioPageHeader({ icon, title, action, back = true, info, backTo }: Readonly<Props>) {
   const { t } = useTranslation();
   const inRouter = useInRouterContext();
   const showBack = back && inRouter;
   return (
     <Stack data-testid="studio-page-header" direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
-      {showBack ? <StudioBackButton /> : null}
+      {showBack ? <StudioBackButton backTo={backTo} /> : null}
       {!showBack && icon ? (
         <Box
           sx={{

@@ -20,6 +20,11 @@ jest.mock('@/hooks/useReduceMotion', () => ({ useReduceMotion: () => mockReduceM
 jest.mock('@/services/graphql.client', () => ({
   graphqlRequest: (...args: unknown[]) => mockRequest(...args),
 }));
+// The pairing entry navigates; its own suite covers it.
+jest.mock('@studio/venueSmart/device/DeviceEntry', () => {
+  const { Text } = jest.requireActual('react-native');
+  return { DeviceEntry: () => <Text>device-entry</Text> };
+});
 
 const ADMIN = ['https://cdn.duncit.com/login/a.jpg', 'https://cdn.duncit.com/login/b.jpg'];
 const answer = (image_urls: string[]) => ({ studioLoginSlides: { image_urls } });
@@ -95,6 +100,21 @@ describe('LoginSlider pictures', () => {
       gig: 'GIG',
     });
     Object.values(BUNDLED_SLIDES).forEach((slides) => expect(slides).toHaveLength(3));
+  });
+});
+
+describe('LoginSlider device pairing entry', () => {
+  it('offers "Use as a venue device" in Venue Studio', async () => {
+    mockRequest.mockResolvedValue(answer([]));
+    await renderSlider();
+    expect(screen.getByText('device-entry')).toBeTruthy();
+  });
+
+  it('leaves it out of the other studio apps', async () => {
+    mockStudio = STUDIO_VARIANTS.host;
+    mockRequest.mockResolvedValue(answer([]));
+    await renderSlider();
+    expect(screen.queryByText('device-entry')).toBeNull();
   });
 });
 

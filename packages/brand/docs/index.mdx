@@ -190,6 +190,62 @@ const data = await gqlFetch<{ studioApps: SiteStudioApp[] | null }>(WEBSITE_STUD
 const apps = siteStudioApps(data?.studioApps, 'duncit.com');
 ```
 
+`venue-smart` names the Venue Smart features (the café counter, table QR ordering, footfall
+counting and table monitoring inside Venue Studio) that a site may mention, one copy key
+each (`website.brand.venueSmart.*`) with its flag (`VENUE_SMART_LINES`), and the public
+flag query (`WEBSITE_PUBLIC_FLAGS_QUERY`). Which lines show is decided when the page is
+SERVED, never at build time, so a flag flipped in the Tech portal shows within about a
+minute with no rebuild, and no build bakes in the flags of its day.
+
+A site's build writes EVERY line, each element marked with its flag, and wraps a block that
+exists only for those lines (a heading and its list) in `data-venue-smart-group`:
+
+```astro
+<ul data-venue-smart-group>
+  {VENUE_SMART_LINES.map((line) => <li data-venue-smart={line.flag}>{t(line.key)}</li>)}
+</ul>
+```
+
+`venueSmartHtml(html, flags)` from `@duncit/brand/venue-smart-html` takes out every line
+whose flag is off, then every group left without a line. A flag missing from the list, a
+marker that names no Venue Smart flag, and a list never read (`null`) all count as off. A
+page without markers comes back unchanged (`hasVenueSmartMarkers`). The HTML is final
+before it leaves the server: no script toggles it, so crawlers read what visitors see.
+
+`createVenueSmartLive({ ask, warn })` from `@duncit/brand/venue-smart-live` is the site
+server's side. It keeps the flag list in memory and `keepFresh()` reads it again every
+`VENUE_SMART_REFRESH_MS` (30 s; the API's response cache adds up to 60 s, so a flip is
+live within about 90 s at worst). No request waits for the API. Until a list has been read
+every line stays hidden; a failed read keeps the last good list and logs it; without
+`GRAPHQL_URL` it asks nothing and says so once. `markedPageReader(read)` tells a page with
+markers (sent through `filter`) from one without (streamed as built), reading each file once.
+
+```ts
+const venueSmart = createVenueSmartLive({
+  ask: (query) => cachedGqlOutcome<VenueSmartFlagsData>(query, 0, {}),
+  warn: console.warn,
+});
+venueSmart.keepFresh();
+sendPage(req, res, venueSmart.filter(builtHtml));
+```
+
+### The websites' Node HTML servers (`site-server/*`)
+
+duncit.com and partners.duncit.com are served by small Node servers
+(`website/*/server/main.ts`, bundled into `dist-server/main.mjs`), not nginx. What they
+share lives here, Node-only and never imported by a page:
+
+- `@duncit/brand/site-server/static-files`: `resolveDistFile` (a URL path to its built
+  file or directory `index.html`, never outside the build), `sendFile` (streamed, gzipped
+  when it shrinks, with spa.conf's cache rules: hashed `/_astro/` bundles kept for good,
+  pages `no-cache`, other files 30 days), `sendPage` (a page made in memory, `no-cache`),
+  `setSecurityHeaders` (nosniff, HSTS, `SAMEORIGIN`, or a campaign preview's frame rule
+  from `previewFrameAncestors` in `@duncit/brand/experience-preview`), `setCacheControl`
+  and `acceptsGzip`.
+- `@duncit/brand/site-server/graphql-client`: `cachedGql`, `cachedGqlOutcome` (keeps the
+  error codes) and `cachedGet`, against `GRAPHQL_URL` (set by each site's Docker runner from
+  the value its pages were built with), TTL-cached in process, null on any failure.
+
 ### Product domains are fetched once, at build time
 
 Every link to another Duncit product (duncit.com, mweb, partners, ads, earnwith, …) comes

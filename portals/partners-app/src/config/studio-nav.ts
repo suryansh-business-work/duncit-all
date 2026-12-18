@@ -55,6 +55,10 @@ const OPTION_NAV_ICON: Readonly<Record<StudioOptionIcon, string>> = {
   policies: 'policy',
   gigs: 'work',
   earn: 'volunteer-activism',
+  pos: 'receipt',
+  tables: 'menuBook',
+  devices: 'installMobile',
+  cameras: 'movie',
 };
 
 /** Each menu group's glyph in the sidebar. */
@@ -64,6 +68,7 @@ const GROUP_NAV_ICON: Readonly<Record<StudioMenuSection['key'], string>> = {
   pods: 'community',
   requests: 'host-request',
   food: 'menuBook',
+  smart: 'ai',
   finance: 'payments',
   profile: 'people',
   brands: 'marketplace',

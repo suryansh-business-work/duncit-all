@@ -38,6 +38,8 @@ export const websiteContentInputSchema = obj(
     sort_order: num(finite().check(int(), gte(0)), { default: 0 }),
     audience: str(z.enum(SOLUTION_AUDIENCES).nullable().optional()),
     coming_soon: bool(z.boolean(), { default: false }),
+    // Optional with no default: a portal that never sends it keeps the stored flag.
+    feature_flag: str(z.string().check(maxLen(80)).nullable().optional(), { transforms: [trim] }),
   }, {
     // A solution is listed under one audience and one category (its URL is
     // /solutions/<category>/<slug>); the other page types carry neither audience.

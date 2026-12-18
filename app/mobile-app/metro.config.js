@@ -42,9 +42,15 @@ const cjsPins = {
 const resolvedCjsPins = Object.fromEntries(
   Object.entries(cjsPins).map(([name, rel]) => [name, path.resolve(__dirname, rel)]),
 );
+// Framework-free shared code compiled from source without installing its package:
+// @duncit/venue-food is an MUI package, but its ./pos money math imports nothing,
+// so Venue Smart's POS reads it directly (jest and tsconfig agree).
+const sharedSources = {
+  '@duncit/venue-food/pos': path.resolve(__dirname, '../../packages/venue-food/src/pos/index.ts'),
+};
 const baseResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
-  const pinned = resolvedCjsPins[moduleName];
+  const pinned = resolvedCjsPins[moduleName] ?? sharedSources[moduleName];
   if (pinned) {
     return { type: 'sourceFile', filePath: pinned };
   }

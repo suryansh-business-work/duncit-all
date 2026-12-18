@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { experienceAnswer } from '../../server/experience-page';
-import { setCacheControl, setSecurityHeaders } from '../../server/static-files';
-import { experiencePageFrom, isExperienceArea, isPreviewRequest, previewFrameAncestors } from './experience-path';
+import { previewFrameAncestors } from '@duncit/brand/experience-preview';
+import { setCacheControl, setSecurityHeaders } from '@duncit/brand/site-server/static-files';
+import { experiencePageFrom, isExperienceArea, isPreviewRequest } from './experience-path';
 
 describe('the address of a campaign or occasion page', () => {
   it('names the page and the built shell it is drawn by', () => {

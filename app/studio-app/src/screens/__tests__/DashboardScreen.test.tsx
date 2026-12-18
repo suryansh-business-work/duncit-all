@@ -62,6 +62,14 @@ jest.mock('@studio/dashboard/highlights', () => {
     },
   };
 });
+jest.mock('@/venueSmart/insights/VenueSmartLiveCard', () => {
+  const { Text: RNText } = jest.requireActual('react-native');
+  return {
+    VenueSmartLiveCard: ({ venueId }: { venueId: string | null }) => (
+      <RNText testID="venue-smart-live">{venueId ?? 'none'}</RNText>
+    ),
+  };
+});
 jest.mock('@studio/studio/useStudioAppMenu', () => ({
   ...jest.requireActual('@studio/studio/useStudioAppMenu'),
   useStudioAppMenu: () => {
@@ -113,14 +121,16 @@ it('says in one line what the dashboard shows', () => {
   );
 });
 
-it('reads the picked venue’s earnings and figures over the last 3 months', () => {
+it('reads the picked venue’s earnings and figures for today', () => {
   renderWithProviders(<DashboardScreen />);
   const [studio, window, venueId] = mockEarningsFor.mock.calls[0];
   expect([studio, venueId]).toEqual(['venue', 'v1']);
-  expect(screen.getByTestId('dashboard-period-LAST_3_MONTHS').props['aria-checked']).toBe(true);
-  expect(Date.parse(window.to) - Date.parse(window.from)).toBeGreaterThan(80 * 86_400_000);
+  expect(screen.getByTestId('dashboard-period-TODAY').props['aria-checked']).toBe(true);
+  expect(Date.parse(window.to) - Date.parse(window.from)).toBeLessThan(86_400_000);
   expect(screen.getByTestId('highlights-venue')).toHaveTextContent('v1');
   expect(screen.getByTestId('studio-earnings')).toBeTruthy();
+  // Venue Smart's live card leads the home, for the same picked venue.
+  expect(screen.getByTestId('venue-smart-live')).toHaveTextContent('v1');
 });
 
 it('waits with no venue before one exists', () => {
@@ -128,15 +138,16 @@ it('waits with no venue before one exists', () => {
   renderWithProviders(<DashboardScreen />);
   expect(mockEarningsFor).toHaveBeenCalledWith('venue', expect.anything(), null);
   expect(screen.getByTestId('highlights-venue')).toHaveTextContent('none');
+  expect(screen.getByTestId('venue-smart-live')).toHaveTextContent('none');
 });
 
 it('re-reads the dashboard when another period is picked', () => {
   renderWithProviders(<DashboardScreen />);
   const before = mockEarningsFor.mock.calls.at(-1)?.[1];
-  fireEvent.press(screen.getByTestId('dashboard-period-LAST_MONTH'));
+  fireEvent.press(screen.getByTestId('dashboard-period-LAST_3_MONTHS'));
   const after = mockEarningsFor.mock.calls.at(-1)?.[1];
   expect(after).not.toEqual(before);
-  expect(Date.parse(after.to) - Date.parse(after.from)).toBeLessThan(32 * 86_400_000);
+  expect(Date.parse(after.to) - Date.parse(after.from)).toBeGreaterThan(80 * 86_400_000);
 });
 
 it.each(['host', 'club', 'brand'] as const)('%s: reads its own earnings, with no venue', (id) => {
@@ -144,6 +155,7 @@ it.each(['host', 'club', 'brand'] as const)('%s: reads its own earnings, with no
   renderWithProviders(<DashboardScreen />);
   expect(mockEarningsFor).toHaveBeenCalledWith(id, expect.anything(), null);
   expect(screen.getByTestId(`highlights-${id}`)).toHaveTextContent('none');
+  expect(screen.queryByTestId('venue-smart-live')).toBeNull();
 });
 
 it('shows the waiting card only while something waits', () => {

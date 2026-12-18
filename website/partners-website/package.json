@@ -7,12 +7,13 @@
     "deps:check": "node ../../scripts/deps.mjs check",
     "deps:update": "node ../../scripts/deps.mjs update",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && vite build --config vite.config.server.ts",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "e2e": "node ../../scripts/e2e-no-surface.mjs partners-website"
+    "e2e": "node ../../scripts/e2e-no-surface.mjs partners-website",
+    "typecheck": "tsc --noEmit -p tsconfig.server.json"
   },
   "dependencies": {
     "@duncit/brand": "workspace:*",
@@ -26,7 +27,9 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^4.1.11",
+    "vite": "^8.4.0",
     "vitest": "^4.1.11"
   }
 }

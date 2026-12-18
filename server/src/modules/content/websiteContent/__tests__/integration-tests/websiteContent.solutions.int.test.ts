@@ -2,12 +2,16 @@
  * duncit.com/solutions entries, against a real database: what a SOLUTIONS row
  * must carry (an audience and a category), the URL segment its category
  * becomes, that no other page type can be filed under an audience, and the
- * Venue Kit seed that is inserted once and never overwritten.
+ * Venue Kit seed that is inserted once and never overwritten, and the Venue
+ * Smart offerings the public list leaves out while their feature flag is off.
  */
 import { validate } from '@utils/validate';
+import { invalidateFeatureFlagCache } from '@modules/platform/settings/featureFlag.gate';
+import { FeatureFlagModel } from '@modules/platform/settings/settings.model';
 import { WebsiteContentModel } from '../../websiteContent.model';
 import { websiteContentService } from '../../websiteContent.service';
 import { websiteContentInputSchema } from '../../websiteContent.validator';
+import { VENUE_SMART_SOLUTIONS } from '../../venueSmartSolutions';
 
 const solution = (over: Record<string, unknown> = {}) => ({
   type: 'SOLUTIONS',
@@ -21,7 +25,13 @@ const solution = (over: Record<string, unknown> = {}) => ({
 
 beforeEach(async () => {
   await WebsiteContentModel.deleteMany({});
+  invalidateFeatureFlagCache();
 });
+
+const flag = (key: string, enabled: boolean, parent_key: string | null = null) =>
+  FeatureFlagModel.create({ key, name: key, enabled, parent_key });
+
+const publicSlugs = async () => (await websiteContentService.list('SOLUTIONS', true)).map((row) => row.slug);
 
 describe('a SOLUTIONS entry', () => {
   it('is filed under its audience and category, and its category becomes the URL segment', async () => {
@@ -83,7 +93,7 @@ describe('the Venue Kit seed', () => {
 
     await websiteContentService.update(seeded.id, { ...solution(), title: 'Venue Kit by Duncit', coming_soon: false });
     await websiteContentService.seedDefaults();
-    const rows = await websiteContentService.list('SOLUTIONS', false);
+    const rows = (await websiteContentService.list('SOLUTIONS', false)).filter((row) => row.slug === 'venue-kit');
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ title: 'Venue Kit by Duncit', coming_soon: false });
   });
@@ -93,5 +103,82 @@ describe('the Venue Kit seed', () => {
     await websiteContentService.seedDefaults();
     expect(await WebsiteContentModel.countDocuments({ type: 'SOLUTIONS', slug: 'venue-kit' })).toBe(1);
     expect(await WebsiteContentModel.countDocuments({ type: 'BLOG' })).toBe(1);
+  });
+});
+
+describe('a solution behind a Tech portal feature flag', () => {
+  it('stays off the public list while its flag, or its group, is off, and is always on the admin list', async () => {
+    await websiteContentService.create(solution());
+    await websiteContentService.create(solution({ slug: 'cafe-pos', title: 'Café POS', feature_flag: 'venue_smart_pos' }));
+    await websiteContentService.create(solution({ slug: 'footfall', title: 'Footfall', feature_flag: 'venue_smart_footfall' }));
+    await websiteContentService.create(solution({ slug: 'no-row', title: 'No flag row', feature_flag: 'never_made' }));
+    await flag('studio_venue', true);
+    await flag('venue_smart_pos', true, 'studio_venue');
+    await flag('venue_smart_footfall', false, 'studio_venue');
+
+    expect((await publicSlugs()).sort()).toEqual(['cafe-pos', 'venue-kit']);
+    expect((await websiteContentService.list('SOLUTIONS', false)).map((row) => row.slug)).toHaveLength(4);
+
+    await FeatureFlagModel.updateOne({ key: 'studio_venue' }, { enabled: false });
+    invalidateFeatureFlagCache();
+    expect(await publicSlugs()).toEqual(['venue-kit']);
+  });
+
+  it('keeps the stored flag when a save leaves it out, clears it with an empty one, and never stores one off SOLUTIONS', async () => {
+    const created = await websiteContentService.create(
+      await validate(websiteContentInputSchema, solution({ feature_flag: '  venue_smart_pos  ' }))
+    );
+    expect(created.feature_flag).toBe('venue_smart_pos');
+
+    const kept = await websiteContentService.update(created.id, await validate(websiteContentInputSchema, solution({ title: 'Renamed' })));
+    expect(kept).toMatchObject({ title: 'Renamed', feature_flag: 'venue_smart_pos' });
+
+    const cleared = await websiteContentService.update(created.id, solution({ feature_flag: null }));
+    expect(cleared.feature_flag).toBe('');
+
+    const blog = await websiteContentService.create({ type: 'BLOG', title: 'A post', feature_flag: 'venue_smart_pos' });
+    expect(blog.feature_flag).toBe('');
+  });
+
+  it('reads a row saved before the field existed as always shown', async () => {
+    await WebsiteContentModel.collection.insertOne({
+      ...solution({ slug: 'older-row', category: 'Cafe & Restaurant Automation' }),
+      is_published: true,
+      sort_order: 0,
+    });
+    const [row] = await websiteContentService.list('SOLUTIONS', true);
+    expect(row).toMatchObject({ slug: 'older-row', feature_flag: '' });
+  });
+
+  it('refuses a flag key longer than 80 characters', async () => {
+    await expect(validate(websiteContentInputSchema, solution({ feature_flag: 'x'.repeat(81) }))).rejects.toMatchObject({
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+  });
+});
+
+describe('the Venue Smart seed', () => {
+  it('files every offering under venues with its own flag, hidden until that flag is on', async () => {
+    await websiteContentService.seedDefaults();
+    const all = (await websiteContentService.list('SOLUTIONS', false)).filter((row) => row.slug !== 'venue-kit');
+    expect(all.map((row) => row.slug)).toEqual(VENUE_SMART_SOLUTIONS.map((item) => item.slug));
+    for (const row of all) {
+      expect(row).toMatchObject({ audience: 'VENUE', category_slug: 'cafe-restaurant-automation', is_published: true, coming_soon: false });
+      expect(row.feature_flag).toMatch(/^venue_smart_/);
+    }
+    expect(await publicSlugs()).toEqual(['venue-kit']);
+
+    await flag('venue_smart_table_qr', true);
+    invalidateFeatureFlagCache();
+    expect(await publicSlugs()).toEqual(['venue-kit', 'table-qr-ordering']);
+  });
+
+  it('never overwrites an offering the Website portal changed', async () => {
+    await websiteContentService.seedDefaults();
+    const pos = await WebsiteContentModel.findOne({ type: 'SOLUTIONS', slug: 'cafe-pos-billing' });
+    await WebsiteContentModel.updateOne({ _id: pos?._id }, { title: 'Our counter', is_published: false });
+    await websiteContentService.seedDefaults();
+    expect(await WebsiteContentModel.countDocuments({ type: 'SOLUTIONS', slug: 'cafe-pos-billing' })).toBe(1);
+    expect(await WebsiteContentModel.findOne({ slug: 'cafe-pos-billing' }).lean()).toMatchObject({ title: 'Our counter', is_published: false });
   });
 });

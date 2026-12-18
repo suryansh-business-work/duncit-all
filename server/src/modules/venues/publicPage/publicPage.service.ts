@@ -109,6 +109,9 @@ const qrDataUrl = (url: string) => QRCode.toDataURL(url, { width: 512, margin: 1
  */
 export const FOOD_TABLE_PARAM = 'table';
 
+/** A Venue Smart table's own QR token on its sticker's address; a new QR replaces it. */
+export const TABLE_QR_PARAM = 'qr';
+
 /** What a sticker prints under its QR: "Table 5" for a numbered table, the owner's own name otherwise ("Patio"). */
 export const tableCaption = (heading: string, table: string): string =>
   /^\d/.test(table) && heading ? `${heading} ${table}` : table;
@@ -118,10 +121,11 @@ export const tableCaption = (heading: string, table: string): string =>
  * and the share link's code as `dl`, so the landing page counts the scan
  * against the menu link exactly as a redirect through it would be.
  */
-export function tableMenuUrl(menuUrl: string, table: string, code: string | null): string {
+export function tableMenuUrl(menuUrl: string, table: string, code: string | null, qrToken?: string): string {
   const url = new URL(menuUrl);
   url.searchParams.set(FOOD_TABLE_PARAM, table);
   if (code) url.searchParams.set('dl', code);
+  if (qrToken) url.searchParams.set(TABLE_QR_PARAM, qrToken);
   return url.toString();
 }
 
@@ -194,6 +198,20 @@ export const publicPageService = {
     const link = await shortLinkService.share(target, subject.ref, user.id);
     const pdf = await renderVenueTableLabel({ title: subject.title, url: link.url, headline: words });
     return pdf.toString('base64');
+  },
+
+  /**
+   * One Venue Smart table's QR: the venue menu with the table filled in at
+   * checkout (the same address its printed sticker carries) and the table's
+   * own QR token. Scans count against the venue's menu link. The caller has
+   * already been checked against the venue; `createdBy` is its owner.
+   */
+  async tableQrCode(venueId: string, createdBy: string, table: { label: string; qr_token: string }) {
+    const destination = await resolveShareDestination('VENUE_MENU', venueId);
+    if (!destination) throw fail('The menu opens once the venue is approved and live', 'FAILED_PRECONDITION');
+    const link = await shortLinkService.share('VENUE_MENU', venueId, createdBy);
+    const url = tableMenuUrl(destination.url, table.label, link.code, table.qr_token);
+    return { url, qr_data_url: await qrDataUrl(url) };
   },
 
   /**

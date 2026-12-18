@@ -1,6 +1,6 @@
 import { Linking } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS } from '@duncit/utils';
+import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS, VENUE_SMART_FLAGS } from '@duncit/utils';
 
 import { MobileStudioAppsDocument } from '@/graphql/studio-apps';
 import { useFeatureFlag, usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
@@ -101,11 +101,38 @@ describe('Studio Options screens', () => {
       .filter((id: string) => !/-(external|info|count)$/.test(id));
     expect(rendered).toEqual([
       // Every option, in group order: one with no screen here opens the Partner app.
-      ...STUDIO_OPTION_LIST[mode].map((option) => `studio-option-${option.key}`),
+      // Venue Smart's stay hidden: none of their flags is on until the server says so.
+      ...STUDIO_OPTION_LIST[mode]
+        .filter((option) => !option.featureFlags)
+        .map((option) => `studio-option-${option.key}`),
       ...STUDIO_SHARED_SECTIONS.flatMap((section) =>
         section.items.map((item) => `studio-option-${item.key}`),
       ),
     ]);
+  });
+
+  it('lists Venue Smart once its flags are on, each opening its own screen', () => {
+    mockedAppFlags.mockReturnValue(
+      Object.values(VENUE_SMART_FLAGS).map((key) => ({ key, enabled: true })),
+    );
+    signedIn(['VENUE_OWNER']);
+    renderWithProviders(<VenueOptionsScreen />);
+    for (const option of STUDIO_OPTION_LIST.VENUE.filter((each) => each.group === 'smart')) {
+      expect(screen.getByTestId(`studio-option-${option.key}`)).toBeOnTheScreen();
+    }
+    fireEvent.press(screen.getByTestId('studio-option-smart-pos'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueSmartPos');
+  });
+
+  it('keeps a Venue Smart option hidden while every one of its flags is off', () => {
+    mockedAppFlags.mockReturnValue([
+      { key: VENUE_SMART_FLAGS.TABLES, enabled: true },
+      { key: VENUE_SMART_FLAGS.POS, enabled: false },
+    ]);
+    signedIn(['VENUE_OWNER']);
+    renderWithProviders(<VenueOptionsScreen />);
+    expect(screen.getByTestId('studio-option-smart-tables')).toBeOnTheScreen();
+    expect(screen.queryByTestId('studio-option-smart-pos')).toBeNull();
   });
 
   it('lists every Venue option with its hint and opens the chosen screen', () => {

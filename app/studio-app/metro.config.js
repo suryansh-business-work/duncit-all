@@ -65,10 +65,40 @@ const OVERRIDES = {
   '@/hooks/useTranslation': path.join(OWN_SRC, 'overrides/useTranslation.ts'),
   // The member sign-in screens' hero: this app's picture slider (src/login).
   '@/components/AuthBackground': path.join(OWN_SRC, 'login/index.ts'),
+  // The member client, plus a paired venue device's session on Venue Smart calls.
+  '@/services/graphql.client': path.join(OWN_SRC, 'overrides/graphql.client.ts'),
+  // The owner's venues, or a paired venue device's one venue.
+  '@/hooks/useMyVenues': path.join(OWN_SRC, 'overrides/useMyVenues.ts'),
+  // "Back to the counter" is Venue Studio's POS tab.
+  '@/venueSmart/pos/useBackToPosHome': path.join(OWN_SRC, 'overrides/useBackToPosHome.ts'),
+  // Venue Smart's camera set-up: this phone's ONVIF search and RTSP check (the camera runtime).
+  '@/venueSmart/cameras/useLanCameraDiscovery': path.join(
+    OWN_SRC,
+    'venueSmart/runtime/lan/useLanCameraDiscovery.ts',
+  ),
+  // A network camera's sign-in: typed in Add a camera, kept in this phone's secure store.
+  '@/venueSmart/cameras/cameraSignIn': path.join(OWN_SRC, 'overrides/cameraSignIn.tsx'),
+  // Under "This phone" in Add a camera: "Count with this phone", not "Get Venue Studio".
+  '@/venueSmart/cameras/ThisPhoneCameraEntry': path.join(
+    OWN_SRC,
+    'overrides/ThisPhoneCameraEntry.tsx',
+  ),
+};
+
+/**
+ * Framework-free shared code compiled from source, without installing its
+ * package: @duncit/venue-food is an MUI package, but its ./pos money math and
+ * @duncit/venue-vision import nothing, so Venue Smart reads them directly.
+ */
+const PACKAGES = path.resolve(__dirname, '../../packages');
+const SHARED_SOURCES = {
+  '@duncit/venue-food/pos': path.join(PACKAGES, 'venue-food/src/pos/index.ts'),
+  '@duncit/venue-vision': path.join(PACKAGES, 'venue-vision/src/index.ts'),
 };
 
 /** Where an aliased specifier points, or null for an ordinary import. */
 function aliasTarget(moduleName) {
+  if (SHARED_SOURCES[moduleName]) return SHARED_SOURCES[moduleName];
   // Member modules a studio app answers with its own (see src/overrides).
   if (OVERRIDES[moduleName]) return OVERRIDES[moduleName];
   if (moduleName.startsWith('@/generated/')) return path.join(OWN_SRC, moduleName.slice(2));
@@ -76,6 +106,9 @@ function aliasTarget(moduleName) {
   if (moduleName.startsWith('@studio/')) return path.join(OWN_SRC, moduleName.slice(8));
   return null;
 }
+
+// Venue Smart's on-device person detector ships as a bundled .tflite asset (src/venueSmart/runtime/model).
+config.resolver.assetExts = [...config.resolver.assetExts, 'tflite'];
 
 const baseResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {

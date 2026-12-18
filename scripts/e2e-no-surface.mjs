@@ -78,6 +78,10 @@ const NO_E2E_SURFACE = new Map([
     '@duncit/venue-food',
     'library — the food desk is rendered end-to-end by mWeb /venues/food-*, the partners-app food pages and the venues console record tabs',
   ],
+  [
+    '@duncit/venue-smart',
+    'library — the Venue Smart screens are rendered end-to-end by mWeb /venues/smart/* and the partners-app /venues/smart/* pages',
+  ],
   ['@duncit/i18n', 'string bundles; verified by scripts/verify-translation-keys.mjs'],
   [
     '@duncit/pod-change-requests',
@@ -148,6 +152,10 @@ const NO_E2E_SURFACE = new Map([
   [
     '@duncit/user-core',
     'framework-free session core, no DOM — driven end-to-end by every portal login spec, mWeb and the app',
+  ],
+  [
+    '@duncit/venue-vision',
+    'framework-free camera analytics math (detections, tracking, counting), no DOM — consumed by the Venue Studio native app',
   ],
 
   // --- the Astro marketing sites are static, prerendered HTML with no app

@@ -72,7 +72,7 @@ export const STUDIO_OPTIONS_ENTRY: Readonly<Record<PartnerStudioMode, StudioOpti
 
 /** Each studio's groups, top to bottom — the order every surface draws them in. */
 export const STUDIO_GROUP_ORDER: Readonly<Record<PartnerStudioMode, readonly StudioGroupKey[]>> = {
-  VENUE: ['insights', 'venues', 'pods', 'requests', 'food', 'finance'],
+  VENUE: ['insights', 'venues', 'pods', 'requests', 'food', 'smart', 'finance'],
   HOST: ['insights', 'pods', 'requests', 'profile', 'finance'],
   ECOMM: ['insights', 'brands', 'orders', 'finance'],
   CLUB: ['insights', 'clubs', 'requests', 'finance'],
@@ -175,19 +175,25 @@ export interface StudioFlagState {
 const offKeys = (flags: readonly StudioFlagState[]): Set<string> =>
   new Set(flags.filter((flag) => flag.enabled === false).map((flag) => flag.key));
 
+const onKeys = (flags: readonly StudioFlagState[]): Set<string> =>
+  new Set(flags.filter((flag) => flag.enabled === true).map((flag) => flag.key));
+
 /**
  * The studio's options in catalogue order, minus Auto Pods while its flag is
  * off — the same list on the Partner console and the apps (an option an app
  * has no screen for opens the Partner console). `[]` when the user does not
  * hold the studio.
  *
- * Two kinds of flag, both from the server's public feature flags. A flag the
- * server does not list counts as on, so a server without the row keeps the
- * option.
+ * Three kinds of flag, all from the server's public feature flags. For the
+ * first two, a flag the server does not list counts as on, so a server without
+ * the row keeps the option.
  *  - The option's Studio flag (studioOptionFlagKey) hides it on EVERY surface:
  *    the Partner console passes the flags as `flags`, the apps as `appFlags`.
  *  - The option's `appFlag` hides it in the apps only (`appFlags`); the
  *    Partner console never passes `appFlags`, so it keeps those options.
+ *  - The option's `featureFlags` (Venue Smart) show it on EVERY surface only
+ *    while one of them is listed AND on: unlisted counts as off, as the server
+ *    refuses those features until Tech turns them on.
  */
 export function studioOptionsFor(
   mode: StudioMode,
@@ -198,11 +204,13 @@ export function studioOptionsFor(
   const { autoPods, appFlags = [], flags = [] } = options;
   const appOff = offKeys(appFlags);
   const studioOff = offKeys([...appFlags, ...flags]);
+  const featureOn = onKeys([...appFlags, ...flags]);
   return STUDIO_OPTION_LIST[mode].filter(
     (option) =>
       (autoPods || !option.autoPods) &&
       !(option.appFlag && appOff.has(option.appFlag)) &&
-      !studioOff.has(studioOptionFlagKey(mode, option.key)),
+      !studioOff.has(studioOptionFlagKey(mode, option.key)) &&
+      (!option.featureFlags || option.featureFlags.some((key) => featureOn.has(key))),
   );
 }
 

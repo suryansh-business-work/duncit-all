@@ -36,7 +36,12 @@ export type StudioOptionIcon =
   | 'support'
   | 'policies'
   | 'gigs'
-  | 'earn';
+  | 'earn'
+  // Venue Smart: the counter, the floor, paired devices and cameras.
+  | 'pos'
+  | 'tables'
+  | 'devices'
+  | 'cameras';
 
 /**
  * The menu group an option sits under, on every surface: a sidebar group on
@@ -49,6 +54,7 @@ export type StudioGroupKey =
   | 'pods'
   | 'requests'
   | 'food'
+  | 'smart'
   | 'finance'
   | 'profile'
   | 'brands'
@@ -90,6 +96,12 @@ export interface StudioOptionItem {
    * Off, the apps hide it; the Partner console always lists it.
    */
   appFlag?: string;
+  /**
+   * Feature flags that show this option on EVERY surface while at least one
+   * is on. Unlike the Studio flag, a flag the server does not list counts as
+   * OFF: Venue Smart ships switched off and shows only once Tech turns it on.
+   */
+  featureFlags?: readonly string[];
 }
 
 /** One group of a studio's menu, its options in catalogue order. */

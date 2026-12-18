@@ -41,6 +41,8 @@ export const websiteContentSchema = z.object({
   // SOLUTIONS only (see websiteContentSchemaFor); every other type sends neither.
   audience: z.union([z.enum(SOLUTION_AUDIENCES), z.literal('')]).default(''),
   coming_soon: z.boolean().default(false),
+  // SOLUTIONS only: the Tech portal flag it waits for; '' shows it always.
+  feature_flag: z.string().trim().max(80).default(''),
 });
 
 /**
@@ -80,6 +82,7 @@ export const blankValues = (): WebsiteContentFormValues => ({
   sort_order: 0,
   audience: '',
   coming_soon: false,
+  feature_flag: '',
 });
 
 export const toFormValues = (item: WebsiteContentItem): WebsiteContentFormValues => ({
@@ -96,6 +99,7 @@ export const toFormValues = (item: WebsiteContentItem): WebsiteContentFormValues
   sort_order: item.sort_order ?? 0,
   audience: item.audience ?? '',
   coming_soon: item.coming_soon === true,
+  feature_flag: item.feature_flag,
 });
 
 export const toContentInput = (
@@ -117,4 +121,5 @@ export const toContentInput = (
   // Only a solution is filed under an audience or flagged coming soon.
   audience: type === 'SOLUTIONS' && values.audience ? values.audience : null,
   coming_soon: type === 'SOLUTIONS' && values.coming_soon,
+  feature_flag: type === 'SOLUTIONS' ? values.feature_flag : '',
 });

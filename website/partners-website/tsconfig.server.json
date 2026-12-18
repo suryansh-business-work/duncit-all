@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    // DOM: the server reads the Venue Smart flags through @duncit/brand, whose
+    // shared modules import @duncit/utils, a browser-first package that names DOM types.
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["server/**/*.ts"]
+}

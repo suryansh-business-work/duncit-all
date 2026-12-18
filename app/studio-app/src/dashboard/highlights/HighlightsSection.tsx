@@ -6,7 +6,7 @@ import type { DashboardVenue } from '@/hooks/useStudioDashboards';
 import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
 import type { StudioEarnings } from '../earnings/useStudioEarnings';
-import type { DashboardWindow } from '../period/dashboardPeriod';
+import type { DashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 
 /** What every studio's figures are drawn from: the dashboard's period and its earnings answer. */
 export interface HighlightsProps {

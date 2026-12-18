@@ -5,7 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfirmProvider } from '@duncit/dialogs';
-import { STUDIO_APPS_QUERY, STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS, type PartnerStudioMode } from '@duncit/utils';
+import { STUDIO_APPS_QUERY, STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS, VENUE_SMART_FLAGS, type PartnerStudioMode } from '@duncit/utils';
 import StudioOptionsPage from '..';
 import { MY_VENUES_SWITCHER } from '../../venue-manage-page/queries';
 import { SELECTED_VENUE_KEY } from '../../../hooks/useSelectedVenue';
@@ -105,9 +105,10 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-/** A studio's catalogue as the apps list it — every option, in group order — then Help, Gig Jobs and Earn. */
+/** A studio's catalogue as the apps list it — every option, in group order — then Help, Gig Jobs and Earn.
+ * Venue Smart's options stay hidden here: none of their flags is on until the server says so. */
 const appOptionIds = (mode: PartnerStudioMode) => [
-  ...STUDIO_OPTION_LIST[mode].map((option) => `studio-option-${option.key}`),
+  ...STUDIO_OPTION_LIST[mode].filter((option) => !option.featureFlags).map((option) => `studio-option-${option.key}`),
   ...STUDIO_SHARED_SECTIONS.flatMap((section) => section.items.map((item) => `studio-option-${item.key}`)),
 ];
 
@@ -234,6 +235,23 @@ describe('StudioOptionsPage', () => {
     renderPage('VENUE', ['VENUE_OWNER']);
     expect(screen.queryByTestId('studio-option-food-menu')).not.toBeInTheDocument();
     expect(screen.getByTestId('studio-option-food-orders')).toBeInTheDocument();
+  });
+
+  it('lists Venue Smart once its flags are on, each opening its own mWeb page', () => {
+    appFlags.mockReturnValue(Object.values(VENUE_SMART_FLAGS).map((key) => ({ key, enabled: true })));
+    renderPage('VENUE', ['VENUE_OWNER']);
+    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart');
+    expect(renderedRows()).toEqual(expect.arrayContaining(smart.map((option) => `studio-option-${option.key}`)));
+    fireEvent.click(screen.getByTestId('studio-option-smart-pos'));
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/smart/pos');
+    expect(openPartnerPortal).not.toHaveBeenCalled();
+  });
+
+  it('keeps a Venue Smart option hidden while every one of its flags is off', () => {
+    appFlags.mockReturnValue([{ key: VENUE_SMART_FLAGS.TABLES, enabled: true }]);
+    renderPage('VENUE', ['VENUE_OWNER']);
+    expect(screen.getByTestId('studio-option-smart-tables')).toBeInTheDocument();
+    expect(screen.queryByTestId('studio-option-smart-pos')).not.toBeInTheDocument();
   });
 
   it('opens the brand pages in the app, with no Partner app glyph on any brand option', () => {

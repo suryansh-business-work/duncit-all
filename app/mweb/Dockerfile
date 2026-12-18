@@ -97,6 +97,7 @@ COPY packages/communication/package.json ./packages/communication/
 COPY packages/host-pod-actions/package.json ./packages/host-pod-actions/
 COPY packages/public-page/package.json ./packages/public-page/
 COPY packages/venue-food/package.json ./packages/venue-food/
+COPY packages/venue-smart/package.json ./packages/venue-smart/
 COPY packages/venue-rentals/package.json ./packages/venue-rentals/
 COPY packages/gig-jobs/package.json ./packages/gig-jobs/
 COPY packages/rich-text/package.json ./packages/rich-text/

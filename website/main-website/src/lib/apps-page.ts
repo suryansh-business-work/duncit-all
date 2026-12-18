@@ -14,6 +14,7 @@
  */
 import { crmEmailTemplateSlug } from '@duncit/utils';
 import type { SiteStudioApp } from '@duncit/brand/studio-apps';
+import { VENUE_SMART_LINES } from '@duncit/brand/venue-smart';
 
 export type AppPlatform = 'android' | 'ios' | 'web';
 
@@ -204,6 +205,27 @@ export function appsPageEntries(member: MemberAppLinks, studios: readonly SiteSt
       : STUDIO_IDS.map((id) => entry(id, null, { android: null, ios: null, web: null }));
   return [memberEntry, ...studioEntries];
 }
+
+/** The studio app Venue Smart lives in. */
+const VENUE_APP = 'venue';
+
+/** One line of an app's "What you can do" list: its copy key, and the Venue Smart flag it shows under, if any. */
+export interface AppFeatureLine {
+  key: string;
+  flag?: string;
+}
+
+/**
+ * An app's "What you can do" list: its own features, and for Venue Studio
+ * EVERY Venue Smart line with its flag. The build writes them all, marked
+ * (data-venue-smart); the site server takes out the lines whose Tech portal
+ * flag is off as it serves the page (venue-smart-live.ts), so a flag flip
+ * shows within about a minute and no build bakes in the flags of its day.
+ */
+export const appFeatureLines = (entry: Pick<AppsPageEntry, 'id' | 'copy'>): AppFeatureLine[] => [
+  ...entry.copy.features.map((key) => ({ key })),
+  ...(entry.id === VENUE_APP ? VENUE_SMART_LINES.map(({ key, flag }) => ({ key, flag })) : []),
+];
 
 /** The base of every app's own page. */
 export const APPS_PAGE = '/apps';

@@ -15,6 +15,12 @@
       // Member modules a studio app answers with its own (metro.config.js OVERRIDES).
       "@/components/AppHeader": ["./src/overrides/AppHeader.tsx"],
       "@/hooks/useTranslation": ["./src/overrides/useTranslation.ts"],
+      "@/services/graphql.client": ["./src/overrides/graphql.client.ts"],
+      "@/hooks/useMyVenues": ["./src/overrides/useMyVenues.ts"],
+      "@/venueSmart/pos/useBackToPosHome": ["./src/overrides/useBackToPosHome.ts"],
+      "@/venueSmart/cameras/useLanCameraDiscovery": ["./src/venueSmart/runtime/lan/useLanCameraDiscovery.ts"],
+      "@/venueSmart/cameras/cameraSignIn": ["./src/overrides/cameraSignIn.tsx"],
+      "@/venueSmart/cameras/ThisPhoneCameraEntry": ["./src/overrides/ThisPhoneCameraEntry.tsx"],
       // The member app's own alias — its files import each other this way.
       "@/*": ["../mobile-app/src/*"],
       // This app's code.
@@ -28,7 +34,9 @@
       "@duncit/forms/schemas": ["./node_modules/@duncit/forms/src/schemas/index.ts"],
       "@duncit/regex": ["./node_modules/@duncit/regex"],
       "@duncit/utils": ["./node_modules/@duncit/utils"],
-      "@duncit/datetime": ["./node_modules/@duncit/datetime"]
+      "@duncit/datetime": ["./node_modules/@duncit/datetime"],
+      "@duncit/venue-food/pos": ["../../packages/venue-food/src/pos/index.ts"],
+      "@duncit/venue-vision": ["../../packages/venue-vision/src/index.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"],

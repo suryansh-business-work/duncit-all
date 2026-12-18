@@ -2,13 +2,20 @@ import { NavigationContainer, createNavigationContainerRef } from '@react-naviga
 import { act, screen } from '@testing-library/react-native';
 
 import { renderWithProviders } from '@/utils/test-utils';
-import { StudioRootNavigator } from '../StudioRootNavigator';
+import { STUDIO_VARIANTS } from '@studio/variant/studioVariants';
+
+import {
+  StudioRootNavigator,
+  pairingScreensFor,
+  venueSmartScreensFor,
+} from '../StudioRootNavigator';
 
 let mockToken: string | null = null;
 let mockAccess = 'checking';
 const mockRecheck = jest.fn();
 let mockHeardRecheck: (() => void) | undefined;
 const mockUseStudioAccess = jest.fn();
+let mockDevice = { ready: true, paired: false };
 
 jest.mock('@/stores/auth.store', () => ({
   useAuthStore: (sel: (s: { token: string | null }) => unknown) => sel({ token: mockToken }),
@@ -33,6 +40,19 @@ jest.mock('@/screens/SignupScreen', () => mockStub('SignupScreen'));
 jest.mock('@/screens/ForgotPasswordScreen', () => mockStub('ForgotPasswordScreen'));
 jest.mock('@/screens/AccountScreen', () => mockStub('AccountScreen'));
 jest.mock('@studio/navigation/StudioTabs', () => mockStub('StudioTabs'));
+jest.mock('@/venueSmart/routes', () => ({
+  VENUE_SMART_SCREENS: mockStub('VenueSmartCameras'),
+}));
+jest.mock('@studio/venueSmart/runtime/routes', () => ({
+  RUNTIME_SCREENS: mockStub('VenueSmartPhoneCamera'),
+}));
+jest.mock('@studio/venueSmart/device/useDeviceMode', () => ({
+  useDeviceMode: () => mockDevice,
+}));
+jest.mock('@studio/venueSmart/device/DeviceHome', () => mockStub('DeviceHome'));
+jest.mock('@studio/venueSmart/device/routes', () => ({
+  DEVICE_PAIRING_SCREENS: mockStub('PairDevice'),
+}));
 jest.mock('@studio/navigation/openTab', () => ({
   ...mockStub('OpenStudioTab'),
   ...mockStub('OpenAccountTab'),
@@ -96,6 +116,7 @@ const go = (route: string) => act(() => navRef.navigate(route));
 beforeEach(() => {
   mockHeardRecheck = undefined;
   mockUseStudioAccess.mockClear();
+  mockDevice = { ready: true, paired: false };
 });
 
 it('shows the member sign-in while signed out', () => {
@@ -143,6 +164,26 @@ describe('with access', () => {
     expect(screen.queryByText('member:VenueOptions')).toBeNull();
   });
 
+  it('opens Venue Smart screens inside Venue Studio', () => {
+    renderNavigator();
+    go('VenueSmartCameras');
+    expect(screen.getByText('VenueSmartCameras')).toBeTruthy();
+  });
+
+  it('opens the camera runtime (Count with this phone) on an owner phone', () => {
+    renderNavigator();
+    go('VenueSmartPhoneCamera');
+    expect(screen.getByText('VenueSmartPhoneCamera')).toBeTruthy();
+  });
+
+  it('registers Venue Smart screens for Venue Studio only', () => {
+    expect(venueSmartScreensFor(STUDIO_VARIANTS.venue).map((s) => s.props.name)).toEqual([
+      'VenueSmartCameras',
+      'VenueSmartPhoneCamera',
+    ]);
+    expect(venueSmartScreensFor(STUDIO_VARIANTS.host)).toEqual([]);
+  });
+
   it('answers the header avatar (Menu) with its Account tab', () => {
     renderNavigator();
     go('Menu');
@@ -181,5 +222,55 @@ describe('without access', () => {
     mockHeardRecheck?.();
     expect(mockHeardRecheck).toBeDefined();
     expect(mockRecheck).toHaveBeenCalled();
+  });
+});
+
+describe('venue device mode', () => {
+  it('shows nothing until the saved device session has been read', () => {
+    mockToken = null;
+    mockDevice = { ready: false, paired: false };
+    renderNavigator();
+    expect(screen.queryByText('LoginScreen')).toBeNull();
+    expect(screen.queryByText('DeviceHome')).toBeNull();
+  });
+
+  it('opens pairing from the signed-out screens of Venue Studio only', () => {
+    mockToken = null;
+    renderNavigator();
+    go('PairDevice');
+    expect(screen.getByText('PairDevice')).toBeTruthy();
+    expect(pairingScreensFor(STUDIO_VARIANTS.venue).map((s) => s.props.name)).toEqual([
+      'PairDevice',
+    ]);
+    expect(pairingScreensFor(STUDIO_VARIANTS.host)).toEqual([]);
+  });
+
+  it('shows a paired device its own home, and checks no account for it', () => {
+    mockToken = null;
+    mockDevice = { ready: true, paired: true };
+    renderNavigator();
+    expect(screen.getByText('DeviceHome')).toBeTruthy();
+    expect(mockUseStudioAccess).toHaveBeenCalledWith(
+      null,
+      expect.objectContaining({ id: 'venue' }),
+    );
+  });
+
+  it('keeps the device home even while an owner is signed in on it', () => {
+    mockToken = 'tok';
+    mockAccess = 'owner';
+    mockDevice = { ready: true, paired: true };
+    renderNavigator();
+    expect(screen.getByText('DeviceHome')).toBeTruthy();
+    expect(screen.queryByText('StudioTabs')).toBeNull();
+    expect(mockUseStudioAccess).toHaveBeenCalledWith(null, expect.anything());
+  });
+
+  it('opens the Venue Smart screens on a paired device', () => {
+    mockToken = null;
+    mockDevice = { ready: true, paired: true };
+    renderNavigator();
+    go('VenueSmartCameras');
+    expect(screen.getByText('VenueSmartCameras')).toBeTruthy();
   });
 });

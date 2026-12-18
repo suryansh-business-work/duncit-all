@@ -1,0 +1,23 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.duncit.venue'
+version = '1.0.0'
+
+android {
+  namespace "com.duncit.venue.rtspframes"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // One media3 version per app: the same one expo-video ships (its androidxMedia3Version).
+  // Bump the two together, or ExoPlayer's modules disagree at runtime.
+  def media3Version = '1.9.0'
+  implementation "androidx.media3:media3-exoplayer:${media3Version}"
+  implementation "androidx.media3:media3-exoplayer-rtsp:${media3Version}"
+}

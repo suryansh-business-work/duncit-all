@@ -404,6 +404,11 @@ describe('what the venue shows: legacy and empty records', () => {
       videos: [],
       original_price: null,
       saving_display: 'PERCENT',
+      // A dish saved before the POS: a one-size kitchen dish, no modifiers, not sold out.
+      station: 'KITCHEN',
+      sizes: [],
+      modifier_groups: [],
+      sold_out: false,
     });
   });
 

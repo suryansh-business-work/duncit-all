@@ -175,6 +175,28 @@ exports:
   - 'GiftCardPurchasePolicy'
   - 'GiftCardPurchaseTotals'
   - 'GiftCardDeliveryMode'
+  - 'addVenueCameraDefaults'
+  - 'isCleanCameraPath'
+  - 'isLanCameraHost'
+  - 'isNumberBetween'
+  - 'makeAddVenueCameraSchema'
+  - 'makeVenueCameraAddressSchema'
+  - 'makeVenueCameraNameSchema'
+  - 'makeVenueDeviceNameSchema'
+  - 'makeVenueTableSchema'
+  - 'readdressedVenueCameraInput'
+  - 'toSaveVenueTableInput'
+  - 'toVenueCameraInput'
+  - 'VENUE_CAMERA_TEXT_MAX'
+  - 'VENUE_DEVICE_NAME_MAX'
+  - 'VENUE_TABLE_LIMITS'
+  - 'venueCameraAddressDefaults'
+  - 'venueTableFormDefaults'
+  - 'AddVenueCameraValues'
+  - 'EditableVenueTable'
+  - 'VenueCameraNameValues'
+  - 'VenueDeviceNameValues'
+  - 'VenueTableFormValues'
 ---
 
 ## Why this exists
@@ -1736,4 +1758,34 @@ checks the same rules.
 import { captionCueMessages, makeCaptionCuesSchema } from '@duncit/forms/schemas';
 
 makeCaptionCuesSchema(captionCueMessages(t)).safeParse([{ start_ms: 0, end_ms: 1500, text: 'Welcome' }]).success; // true
+```
+
+### Venue Smart — tables, devices and cameras (`venue-smart`)
+
+The forms the Venue Studio app and the Partners portal share for Venue Smart, with the server's
+own limits (`venueTable`, `venueDevice`, `venueCamera` validators):
+
+- **A table** — `makeVenueTableSchema(t)`: label 1 to `VENUE_TABLE_LIMITS.labelMax` (12), area and
+  floor up to `textMax` (40), seats (typed as text) a whole number from `seatsMin` (1) to `seatsMax` (50).
+  `venueTableFormDefaults(table | null)` fills it from a saved table or leaves it blank;
+  `toSaveVenueTableInput(venueId, tableId, values)` is the `saveVenueTable` input (an id only when editing,
+  trimmed text, seats as a number).
+- **A device's or camera's name** — `makeVenueDeviceNameSchema(t)` (≤ `VENUE_DEVICE_NAME_MAX`, 60) and
+  `makeVenueCameraNameSchema(t)` (≤ `VENUE_CAMERA_TEXT_MAX`, 60), both required once trimmed.
+- **Adding a camera** — `makeAddVenueCameraSchema<K, P>(t)` with `addVenueCameraDefaults<K, P>()`: a
+  network camera needs a LAN host (`isLanCameraHost`); a port, when typed, from 1 to 65535
+  (`isNumberBetween`); a stream path, when typed, that signs nothing in (`isCleanCameraPath`); and, for a
+  recorder (`NVR_CHANNEL`), a channel from 1 to 256. There is no username or
+  password field: a camera's credentials stay on the phone. `toVenueCameraInput(values, venueId, defaults)`
+  builds the `saveVenueCameraSource` input. `K` / `P` let the app keep its codegen enums.
+- **Changing a camera's address** — `makeVenueCameraAddressSchema<K, P>(t)` is the add form's own
+  address rules alone (no name or device to fill in); `venueCameraAddressDefaults(camera)` opens it on
+  the saved address as text, and `readdressedVenueCameraInput(camera, values)` sends the camera back
+  unchanged but for its host, port, path and (recorder only) channel — its name, door, device, line,
+  zones and counts stay, and still no username or password.
+
+```ts
+import { makeVenueTableSchema, venueTableFormDefaults } from '@duncit/forms/schemas';
+
+makeVenueTableSchema(t).safeParse({ ...venueTableFormDefaults(null), label: 'T1', seats: '4' }).success; // true
 ```

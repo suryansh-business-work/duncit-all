@@ -37,6 +37,12 @@ import {
   GIG_JOBS_BUNDLE,
   STUDIO_MENU_BUNDLE,
   NATIVE_BRAND_STUDIO_SLICE,
+  STUDIO_APP_BUNDLE,
+  VENUE_SMART_BUNDLE,
+  VENUE_SMART_CAMERAS_BUNDLE,
+  VENUE_SMART_FLOOR_BUNDLE,
+  VENUE_SMART_ORDERS_BUNDLE,
+  VENUE_SMART_POS_BUNDLE,
   type NestedCatalogue,
   type Translator,
 } from '@duncit/i18n';
@@ -118,6 +124,13 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   // podForm.*: the Club Admin New Auto Pod screen checks the template with the
   // same rules and words @duncit/pod-form shows on mWeb and the Partners console.
   ...POD_FORM_BUNDLE,
+  // Venue Smart (POS, kitchen orders, tables, devices, cameras, reports): the
+  // same screens and keys Venue Studio shows (src/venueSmart).
+  ...VENUE_SMART_BUNDLE,
+  ...VENUE_SMART_POS_BUNDLE,
+  ...VENUE_SMART_ORDERS_BUNDLE,
+  ...VENUE_SMART_FLOOR_BUNDLE,
+  ...VENUE_SMART_CAMERAS_BUNDLE,
 };
 
 /**
@@ -134,6 +147,13 @@ export const NATIVE_FALLBACK_FLAT = {
     Object.entries(flattenCatalogue(DIRECTORY_BUNDLE)).filter(
       ([key]) =>
         key.startsWith('directory.clubs.whatsapp.') || key === 'directory.clubs.tabWhatsapp',
+    ),
+  ),
+  // The period picker Venue Smart's reports share with the studio dashboards
+  // (components/dashboard-period) speaks the studio apps' own words.
+  ...Object.fromEntries(
+    Object.entries(flattenCatalogue(STUDIO_APP_BUNDLE)).filter(([key]) =>
+      key.startsWith('studioApp.dashboard.period.'),
     ),
   ),
 };

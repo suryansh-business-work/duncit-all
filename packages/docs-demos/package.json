@@ -82,6 +82,8 @@
     "@duncit/user-core": "workspace:*",
     "@duncit/utils": "workspace:*",
     "@duncit/venue-food": "workspace:*",
+    "@duncit/venue-smart": "workspace:*",
+    "@duncit/venue-vision": "workspace:*",
     "@duncit/verification": "workspace:*",
     "@duncit/virtual-scroll": "workspace:*"
   },

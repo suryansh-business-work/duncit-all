@@ -181,6 +181,15 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // and signs screens out (the word "login" keeps both out), and the screens' own calls are
   // denied by name in denylist.ts: a board is read by a screen, not an agent.
   venueKitchenTypeDefs: 'venues',
+  // Venue Smart. The owner's reads and staff-safe writes (tables, tasks, cameras, footfall)
+  // are tools; pairing, device sign-outs and role changes, and every call a paired device or
+  // a guest's table QR makes, are denied by name in denylist.ts.
+  venueDeviceTypeDefs: 'venues',
+  venueTableTypeDefs: 'venues',
+  venueCameraTypeDefs: 'venues',
+  // Venue Smart POS: the reads (menu, staff, registers, shifts, bills, Orders board, sales) and the staff
+  // list are tools; the counter's money, PINs and settings are denied by name in denylist.ts.
+  venuePosTypeDefs: 'venues',
   venueSlotTypeDefs: 'venues',
   venuePricingTypeDefs: 'venues',
   venueOfferTypeDefs: 'venues',

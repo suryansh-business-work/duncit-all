@@ -15,8 +15,8 @@ import { builtPage, hr, job } from './fixtures';
 const built = vi.hoisted(() => ({ dir: '' }));
 
 // The server reads `../dist` beside itself; here it reads the small site below.
-vi.mock('../../../../server/static-files', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../../../server/static-files')>();
+vi.mock('@duncit/brand/site-server/static-files', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@duncit/brand/site-server/static-files')>();
   return { ...actual, resolveDistFile: (_dist: string, urlPath: string) => actual.resolveDistFile(built.dir, urlPath) };
 });
 

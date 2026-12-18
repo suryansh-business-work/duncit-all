@@ -43,6 +43,10 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, IconName>> = 
   policies: 'gavel',
   gigs: 'work-outline',
   earn: 'volunteer-activism',
+  pos: 'point-of-sale',
+  tables: 'table-restaurant',
+  devices: 'devices',
+  cameras: 'videocam',
 };
 
 /**

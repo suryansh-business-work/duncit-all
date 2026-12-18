@@ -10,3 +10,14 @@ export const previewToken = (search: string = globalThis.location.search): strin
  * remembers a visit may start then: the visitor is staff looking at a draft.
  */
 export const isExperiencePreview = (search: string = globalThis.location.search): boolean => previewToken(search) !== null;
+
+const CONSOLES = ['https://marketing.duncit.com', 'https://staging.marketing.duncit.com'];
+const LOCAL_CONSOLE = 'http://localhost:2015';
+
+/**
+ * Who may frame a preview, for a website server's Content-Security-Policy: the
+ * Marketing console (Marketing › Website Campaigns), and the local one outside
+ * production.
+ */
+export const previewFrameAncestors = (production: boolean): string =>
+  ['frame-ancestors', "'self'", ...CONSOLES, ...(production ? [] : [LOCAL_CONSOLE])].join(' ');

@@ -98,7 +98,23 @@ COPY packages/captcha ./packages/captcha
 RUN pnpm --filter partners-website build
 
 # --- runner ---
-FROM nginxinc/nginx-unprivileged:alpine AS runner
-COPY --from=builder /repo/website/partners-website/dist /usr/share/nginx/html
-COPY deploy/nginx/static-site.conf /etc/nginx/conf.d/default.conf
+# Node, not nginx, like duncit.com: the Venue Studio card's Venue Smart lines
+# follow the Tech portal's flags as each page is served (server/main.ts), so a
+# flag flip shows within about a minute without a rebuild. dist-server/main.mjs
+# is a self-contained bundle (no node_modules in the image); every other answer
+# keeps deploy/nginx/static-site.conf's behaviour (src/lib/site-server.ts).
+FROM node:24-alpine AS runner
+WORKDIR /app
+# Re-declared so the runner reads the flags from the environment the pages were
+# built for; a staging image then points at staging.
+ARG PUBLIC_GRAPHQL_URL=
+ENV GRAPHQL_URL=${PUBLIC_GRAPHQL_URL}
+ENV NODE_ENV=production
+# Non-root, which also means no port 80; compose maps the host port onto 8080,
+# the port nginx-unprivileged listened on before.
+ENV PORT=8080
+COPY --from=builder /repo/website/partners-website/dist ./dist
+COPY --from=builder /repo/website/partners-website/dist-server ./dist-server
+USER node
 EXPOSE 8080
+CMD ["node", "dist-server/main.mjs"]

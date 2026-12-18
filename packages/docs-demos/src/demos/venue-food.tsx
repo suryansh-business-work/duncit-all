@@ -24,6 +24,7 @@ import {
   type VenueKitchenRole,
 } from '@duncit/utils';
 import { venueVideosOf } from '@duncit/forms/schemas';
+import { posBillDemo } from './venue-food-pos';
 import { defineDemo, defineDemos } from '../types';
 
 const STATS: FoodOwnerStats = {
@@ -220,4 +221,5 @@ export default defineDemos('venue-food', [
       'Card colour': kitchenUrgency(mock.minutesWaiting),
     }),
   }),
+  posBillDemo,
 ]);

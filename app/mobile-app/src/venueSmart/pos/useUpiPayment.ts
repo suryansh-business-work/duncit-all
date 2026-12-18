@@ -22,6 +22,8 @@ export type UpiPayment = NonNullable<VsPosPaymentResultFragment['payment']>;
 interface Options {
   bill: VsPosBillFragment;
   amount: number;
+  /** The items this payment is for, when splitting by item. */
+  lineIds?: string[];
   /** A QR already waiting on the bill, to show and check again. */
   paymentId?: string;
   /** The server says the money is in. */
@@ -34,7 +36,7 @@ interface Options {
  * Try again on a QR that closed makes a new one with a new op id; a start
  * that failed is asked again with the same op id, so it never makes two.
  */
-export function useUpiPayment({ bill, amount, paymentId, onPaid }: Options) {
+export function useUpiPayment({ bill, amount, lineIds, paymentId, onPaid }: Options) {
   const request = usePosRequest();
   const write = usePosWrite('upiStart');
   const [payment, setPayment] = useState<UpiPayment | null>(
@@ -57,14 +59,19 @@ export function useUpiPayment({ bill, amount, paymentId, onPaid }: Options) {
   const start = useCallback(
     (at: number) =>
       run(
-        `upi:${bill.id}:${amount}:${at}`,
+        `upi:${bill.id}:${amount}:${String(lineIds)}:${at}`,
         (opId) =>
           request(VsPosStartUpiDocument, {
-            input: { order_id: bill.id, client_op_id: opId, amount_paise: amount },
+            input: {
+              order_id: bill.id,
+              client_op_id: opId,
+              amount_paise: amount,
+              line_ids: lineIds,
+            },
           }),
         (data) => take(data.startVenuePosUpiPayment),
       ),
-    [run, request, bill.id, amount, take],
+    [run, request, bill.id, amount, lineIds, take],
   );
   /** The attempt whose QR was asked for: each attempt asks once, whatever re-renders. */
   const started = useRef<number | null>(null);

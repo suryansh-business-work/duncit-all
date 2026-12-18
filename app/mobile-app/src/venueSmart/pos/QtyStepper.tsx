@@ -14,6 +14,8 @@ interface Props {
   testID: string;
   /** The lowest it goes; 0 lets − take the line off. */
   min?: number;
+  /** The highest it goes: a line's most, unless it counts something else. */
+  max?: number;
 }
 
 function StepButton({
@@ -53,7 +55,14 @@ function StepButton({
 }
 
 /** − count +, with big round buttons. */
-export function QtyStepper({ value, onChange, name, testID, min = 0 }: Readonly<Props>) {
+export function QtyStepper({
+  value,
+  onChange,
+  name,
+  testID,
+  min = 0,
+  max = POS_MAX_QTY,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <XStack alignItems="center" gap={10} testID={testID}>
@@ -78,7 +87,7 @@ export function QtyStepper({ value, onChange, name, testID, min = 0 }: Readonly<
         icon="add"
         testID={`${testID}-more`}
         label={t('venueSmartPos.qty.more', { vars: { name } })}
-        disabled={value >= POS_MAX_QTY}
+        disabled={value >= max}
         onPress={() => onChange(value + 1)}
       />
     </XStack>

@@ -28,6 +28,7 @@ export const VsPosReprintKotDocument = gql(`
       order_type
       table_label
       station
+      note
       lines {
         line_id
         name

@@ -1,4 +1,4 @@
-import type { VenuePosOrderStatus, VenuePosOrderType } from '@/generated/graphql/graphql';
+import { VenuePosOrderStatus, type VenuePosOrderType } from '@/generated/graphql/graphql';
 
 type Translate = (key: string, options?: { vars: Record<string, string | number> }) => string;
 
@@ -13,6 +13,10 @@ export function billTitle(
       })
     : bill.order_no;
 }
+
+/** A bill the till can still change: open or on hold. Paid and cancelled ones are closed. */
+export const isLiveBill = (status: VenuePosOrderStatus) =>
+  status === VenuePosOrderStatus.Open || status === VenuePosOrderStatus.Held;
 
 export const typeLabel = (t: Translate, type: VenuePosOrderType) => t(`venueSmartPos.type.${type}`);
 export const statusLabel = (t: Translate, status: VenuePosOrderStatus) =>

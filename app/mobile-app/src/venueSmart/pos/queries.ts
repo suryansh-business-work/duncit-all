@@ -22,6 +22,7 @@ export const VsPosRegistersDocument = gql(`
     open_shift_id
     settings {
       manager_approval
+      barcode_scanner
       print_receipt_after_payment
       receipt_printer {
         type
@@ -52,6 +53,7 @@ export const VsPosShiftDocument = gql(`
     status
     opening_cash_paise
     opened_at
+    closed_at
     order_count
     pending_upi
     expected_cash_paise
@@ -68,10 +70,22 @@ export const VsPosShiftDocument = gql(`
   }
 `);
 
-/** Open or held bills for the POS tab. */
+/** One tab of the bills list. Open and held bills are all listed; paid and cancelled ones from `since` (today when left out). */
 export const VsPosBillsDocument = gql(`
-  query VsPosBills($venue_id: ID!, $status: VenuePosOrderStatus) {
-    venuePosOrders(venue_id: $venue_id, status: $status, page_size: 50) {
+  query VsPosBills(
+    $venue_id: ID!
+    $status: VenuePosOrderStatus
+    $search: String
+    $since: String
+    $page_size: Int
+  ) {
+    venuePosOrders(
+      venue_id: $venue_id
+      status: $status
+      search: $search
+      since: $since
+      page_size: $page_size
+    ) {
       items {
         id
         order_no
@@ -80,10 +94,14 @@ export const VsPosBillsDocument = gql(`
         status
         total_paise
         due_paise
+        created_at
       }
+      total
       counts {
         open
         held
+        paid
+        void
       }
     }
   }
@@ -100,6 +118,8 @@ export const VsPosMenuDocument = gql(`
         id
         name
         category
+        image_url
+        barcode
         price_paise
         available
         sold_out
@@ -162,6 +182,10 @@ export const VsPosTablesDocument = gql(`
       tables {
         id
         label
+        floor
+        seats
+        status
+        active
       }
     }
   }
@@ -178,6 +202,8 @@ export const VsPosBillFragment = gql(`
     register_id
     status
     version
+    guests
+    note
     lines {
       id
       dish_id
@@ -220,6 +246,7 @@ export const VsPosBillFragment = gql(`
       change_paise
       qr_image_url
       failed_reason
+      line_ids
     }
     refunds {
       id

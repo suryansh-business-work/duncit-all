@@ -40,7 +40,10 @@ export function RegisterDialog({ venueId, register, onClose, onSaved }: Readonly
     resolver: zodResolver(schema),
     defaultValues: registerDefaults(register),
   });
-  const [active, managerApproval] = useWatch({ control, name: ['active', 'managerApproval'] });
+  const [active, managerApproval, barcodeScanner] = useWatch({
+    control,
+    name: ['active', 'managerApproval', 'barcodeScanner'],
+  });
 
   const submit = handleSubmit((values) =>
     write.run(
@@ -86,6 +89,13 @@ export function RegisterDialog({ venueId, register, onClose, onSaved }: Readonly
           hint={t('venueSmartPos.register.approvalHint')}
           value={managerApproval}
           onChange={(next) => setValue('managerApproval', next)}
+        />
+        <ToggleRow
+          testID="pos-register-scanner"
+          label={t('venueSmartPos.register.scanner')}
+          hint={t('venueSmartPos.register.scannerHint')}
+          value={barcodeScanner}
+          onChange={(next) => setValue('barcodeScanner', next)}
         />
         {register ? (
           <ToggleRow

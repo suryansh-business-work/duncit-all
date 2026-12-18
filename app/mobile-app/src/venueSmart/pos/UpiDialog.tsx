@@ -14,6 +14,8 @@ const QR_SIZE = 240;
 interface Props {
   bill: VsPosBillFragment;
   amount: number;
+  /** The items this payment is for, when splitting by item. */
+  lineIds?: string[];
   /** A QR already waiting on the bill. */
   paymentId?: string;
   onClose: () => void;
@@ -64,9 +66,9 @@ function QrState({
 }
 
 /** UPI: the guest scans the QR; the bill moves on only when the server confirms the money. */
-export function UpiDialog({ bill, amount, paymentId, onClose, onBill }: Readonly<Props>) {
+export function UpiDialog({ bill, amount, lineIds, paymentId, onClose, onBill }: Readonly<Props>) {
   const { t } = useTranslation();
-  const upi = useUpiPayment({ bill, amount, paymentId, onPaid: onBill });
+  const upi = useUpiPayment({ bill, amount, lineIds, paymentId, onPaid: onBill });
   const { checkNow } = upi;
   let body = null;
   if (upi.starting) body = <PosSpinner testID="pos-upi-starting" />;

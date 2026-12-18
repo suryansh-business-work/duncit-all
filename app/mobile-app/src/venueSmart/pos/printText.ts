@@ -51,15 +51,28 @@ const lineText = (
   return detail ? `${head}\n   ${detail}` : head;
 };
 
-/** A kitchen ticket: its number and station, the bill, then each item with its choices. */
+/** A kitchen ticket: its number and station, the bill and its note, then each item with its choices. */
 export function kotText(t: Translate, kot: Kot): string {
   return [
     t('venueSmartPos.kot.heading', {
       vars: { no: kot.kot_no, station: t(`venueSmartPos.kot.station.${kot.station}`) },
     }),
     `${billTitle(t, kot)} · ${typeLabel(t, kot.order_type)}`,
+    ...(kot.note ? [t('venueSmartOrders.card.note', { vars: { note: kot.note } })] : []),
     '',
     ...kot.lines.map((line) => lineText(t, line)),
+  ].join('\n');
+}
+
+/** A slip to check the printer with: the till, its paper width and one plain line. */
+export function testReceiptText(t: Translate, till: string, width: string): string {
+  const name = till.trim();
+  return [
+    t('venueSmartPos.testReceipt.title'),
+    ...(name ? [name] : []),
+    t('venueSmartPos.testReceipt.width', { vars: { mm: width } }),
+    '',
+    t('venueSmartPos.testReceipt.body'),
   ].join('\n');
 }
 

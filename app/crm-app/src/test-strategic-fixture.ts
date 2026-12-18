@@ -181,7 +181,7 @@ export const contact = (over: Partial<StrategicContactRow> = {}): StrategicConta
 
 /** What one operation answers; its variables are whatever the app sent. */
 export type Answer = (vars: Record<string, any>) => unknown;
-export type Answers = ReadonlyArray<readonly [unknown, Answer]>;
+export type Answers = readonly (readonly [unknown, Answer])[];
 
 const NODES = [VENUE, COMMUNITY].map((node) => ({ entity: node, distance_km: 2.13 }));
 const RUNS = [{ id: 'job1', config: { radius_km: 5 }, created_at: '2026-12-11T10:00:00.000Z' }];

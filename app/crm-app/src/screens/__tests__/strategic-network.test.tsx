@@ -193,9 +193,7 @@ describe('the research', () => {
     const progress = within(screen.getByTestId('strategic-progress'));
     expect(progress.getByLabelText('Found: 9')).toBeOnTheScreen();
     expect(progress.getByLabelText('Added to CRM: 2')).toBeOnTheScreen();
-    expect(
-      progress.getByText(/^Started by Asha · AI cost \$0\.13, 1200 tokens/),
-    ).toBeOnTheScreen();
+    expect(progress.getByText(/^Started by Asha · AI cost \$0\.13, 1200 tokens/)).toBeOnTheScreen();
     expect(screen.queryByTestId('strategic-cancel')).toBeNull();
     expect(screen.queryByTestId('strategic-job-notes')).toBeNull();
   });

@@ -177,6 +177,7 @@ exports:
   - 'GiftCardDeliveryMode'
   - 'addVenueCameraDefaults'
   - 'isCleanCameraPath'
+  - 'isCameraCredentialPair'
   - 'isLanCameraHost'
   - 'isNumberBetween'
   - 'makeAddVenueCameraSchema'
@@ -187,16 +188,28 @@ exports:
   - 'readdressedVenueCameraInput'
   - 'toSaveVenueTableInput'
   - 'toVenueCameraInput'
+  - 'toVenueTableAutomationInput'
   - 'VENUE_CAMERA_TEXT_MAX'
+  - 'VENUE_CHANNELS_AT_ONCE'
   - 'VENUE_DEVICE_NAME_MAX'
   - 'VENUE_TABLE_LIMITS'
   - 'venueCameraAddressDefaults'
+  - 'venueCameraChannels'
   - 'venueTableFormDefaults'
   - 'AddVenueCameraValues'
   - 'EditableVenueTable'
   - 'VenueCameraNameValues'
   - 'VenueDeviceNameValues'
   - 'VenueTableFormValues'
+  - 'makeVenueZoneWaitsSchema'
+  - 'readCameraQr'
+  - 'toVenueCameraInputs'
+  - 'toVenueZoneWaits'
+  - 'VENUE_ZONE_WAITS'
+  - 'venueZoneWaitsDefaults'
+  - 'CameraQrAddress'
+  - 'VenueZoneWaits'
+  - 'VenueZoneWaitsValues'
 ---
 
 ## Why this exists
@@ -1213,7 +1226,7 @@ editor's. Shapes are loose (`venueFoodShape`, `foodDishShape`, `foodOrderingShap
 run as a refinement that checks nothing while "serves food" is off — a menu kept behind the switch
 is not sent, so it never blocks a save. The caps are `venueRegistrationConfig`'s
 (`foodMenuLimitsOf`, `NO_FOOD_MENU_LIMITS` until it answers); the text bounds are the server's
-(`FOOD_DISH_NAME_MAX` and friends). `editsAccount` says whether the form picks the Razorpay
+(`FOOD_DISH_NAME_MAX` and friends). A dish may hold a `barcode` (`BARCODE` in `@duncit/regex`). `editsAccount` says whether the form picks the Razorpay
 account (ordering then needs one) or reads the owner's link (`razorpay_linked`).
 
 ```ts
@@ -1769,15 +1782,24 @@ own limits (`venueTable`, `venueDevice`, `venueCamera` validators):
   floor up to `textMax` (40), seats (typed as text) a whole number from `seatsMin` (1) to `seatsMax` (50).
   `venueTableFormDefaults(table | null)` fills it from a saved table or leaves it blank;
   `toSaveVenueTableInput(venueId, tableId, values)` is the `saveVenueTable` input (an id only when editing,
-  trimmed text, seats as a number).
+  trimmed text, seats as a number). `toVenueTableAutomationInput(table, key, on)` is the same mutation's
+  input for one automation switch: the table as saved, its `sort` too, and only that switch.
 - **A device's or camera's name** — `makeVenueDeviceNameSchema(t)` (≤ `VENUE_DEVICE_NAME_MAX`, 60) and
   `makeVenueCameraNameSchema(t)` (≤ `VENUE_CAMERA_TEXT_MAX`, 60), both required once trimmed.
 - **Adding a camera** — `makeAddVenueCameraSchema<K, P>(t)` with `addVenueCameraDefaults<K, P>()`: a
   network camera needs a LAN host (`isLanCameraHost`); a port, when typed, from 1 to 65535
   (`isNumberBetween`); a stream path, when typed, that signs nothing in (`isCleanCameraPath`); and, for a
-  recorder (`NVR_CHANNEL`), a channel from 1 to 256. There is no username or
-  password field: a camera's credentials stay on the phone. `toVenueCameraInput(values, venueId, defaults)`
-  builds the `saveVenueCameraSource` input. `K` / `P` let the app keep its codegen enums.
+  recorder (`NVR_CHANNEL`), one channel from 1 to 256 or several ("1-4, 7", read by
+  `venueCameraChannels`, up to `VENUE_CHANNELS_AT_ONCE`) when the path is a known maker's. There is no
+  username or password field: a camera's credentials stay on the phone. `toVenueCameraInput(values,
+  venueId, defaults)` builds one `saveVenueCameraSource` input; `toVenueCameraInputs(...)` answers it as
+  `single`, or one per typed channel as `channels`, each with its own name and stream path. `K` / `P` let
+  the app keep its codegen enums.
+- **A camera's QR** — `readCameraQr(text)` reads an `rtsp://` address or a LAN host out of a set-up QR, or
+  answers null for a maker's app code. A username and password come back apart in `signIn`: put them only
+  in the sign-in fields on the phone, never in a GraphQL variable or a log.
+- **A table zone's waiting times** — `makeVenueZoneWaitsSchema(t)` with `VENUE_ZONE_WAITS` (the server's
+  limits), `venueZoneWaitsDefaults(zone)` and `toVenueZoneWaits(values)`.
 - **Changing a camera's address** — `makeVenueCameraAddressSchema<K, P>(t)` is the add form's own
   address rules alone (no name or device to fill in); `venueCameraAddressDefaults(camera)` opens it on
   the saved address as text, and `readdressedVenueCameraInput(camera, values)` sends the camera back

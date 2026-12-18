@@ -151,6 +151,12 @@ export const UAN = /^\d{12}$/;
 export const FSSAI_NUMBER = /^\d{14}$/;
 
 /**
+ * What a product's barcode reads as — 1 to 64 printable characters, no spaces:
+ * EAN, UPC, Code 128 and Code 39 numbers, and short QR payloads.
+ */
+export const BARCODE = /^[!-~]{1,64}$/;
+
+/**
  * A YouTube video link — `youtube.com/watch?v=`, `/shorts/`, `/embed/`,
  * `/live/` or `youtu.be/`, bare or on one subdomain (www, m). Group 1 is the
  * 11-character video id. Every repeat is bounded by a class that cannot match
@@ -273,6 +279,8 @@ export const isElectricityConsumerNumber = (v) => ELECTRICITY_CONSUMER_NUMBER.te
 export const isUan = (v) => UAN.test(v);
 /** FSSAI number shape check — 14 digits. */
 export const isFssaiNumber = (v) => FSSAI_NUMBER.test(v);
+/** Barcode value shape check — 1 to 64 printable characters, no spaces. */
+export const isBarcode = (v) => BARCODE.test(v);
 /** True for a YouTube video link the players can embed. */
 export const isYoutubeUrl = (v) => YOUTUBE_URL.test(v);
 /** Person-name shape check — letters, spaces, apostrophes and periods only. */

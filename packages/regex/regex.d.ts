@@ -71,6 +71,8 @@ export const ELECTRICITY_CONSUMER_NUMBER: RegExp;
 export const UAN: RegExp;
 /** FSSAI licence / registration number — exactly 14 digits. */
 export const FSSAI_NUMBER: RegExp;
+/** A product's barcode value — 1 to 64 printable characters, no spaces. */
+export const BARCODE: RegExp;
 /**
  * A YouTube video link (watch, shorts, embed, live or youtu.be). Group 1 is
  * the 11-character video id.
@@ -131,6 +133,8 @@ export function isElectricityConsumerNumber(value: string): boolean;
 export function isUan(value: string): boolean;
 /** FSSAI number shape check — 14 digits. */
 export function isFssaiNumber(value: string): boolean;
+/** Barcode value shape check — 1 to 64 printable characters, no spaces. */
+export function isBarcode(value: string): boolean;
 /** True for a YouTube video link the players can embed. */
 export function isYoutubeUrl(value: string): boolean;
 /** Person-name shape check — letters, spaces, apostrophes and periods only. */

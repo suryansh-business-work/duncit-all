@@ -905,11 +905,25 @@ exports:
   - 'ALL_VENUE_FLOORS'
   - 'inVenueSmartOrder'
   - 'newestVenueStaffTasksFirst'
+  - 'VENUE_COMPLETED_TASKS_SHOWN'
+  - 'VENUE_TABLE_AUTOMATIONS'
   - 'VENUE_TABLE_STATUS_ORDER'
   - 'venueTableCameraSaysOccupied'
   - 'venueTablesOnFloor'
+  - 'venueTableStatusCounts'
   - 'venueTableStatusKey'
+  - 'venueTableTimeInStatus'
   - 'VenueSmartTableStatus'
+  - 'VenueTableAutomationKey'
+  - 'CALL_VENUE_STAFF_MUTATION'
+  - 'FOOD_TABLE_QR_PARAM'
+  - 'VENUE_TABLE_BY_QR_QUERY'
+  - 'canCallVenueStaff'
+  - 'foodTableQrFromParam'
+  - 'staffCallErrorKey'
+  - 'staffCallResultKey'
+  - 'VenueStaffCallResult'
+  - 'VenueTableByQr'
   - 'spacedVenuePairingCode'
   - 'spokenVenuePairingCode'
   - 'VENUE_DEVICE_ROLE_COPY'
@@ -928,6 +942,7 @@ exports:
   - 'isUsableFrameZone'
   - 'isVenueNetworkCameraKind'
   - 'lineSideMarker'
+  - 'mainVenueCameraInput'
   - 'otherVenueLineSide'
   - 'renamedVenueCameraInput'
   - 'tidyFramePoint'
@@ -953,8 +968,36 @@ exports:
   - 'VenueSmartCameraStatus'
   - 'VenueSmartChoiceCopy'
   - 'VenueSmartLineSide'
+  - 'addVenueChannels'
+  - 'guessVenueStreamPath'
+  - 'readVenueStreamPath'
+  - 'takenVenueChannels'
+  - 'VENUE_CHANNEL_MAX'
+  - 'VENUE_CHANNEL_RESULT_KEY'
+  - 'VENUE_STREAM_PATHS'
+  - 'VENUE_STREAM_QUALITIES'
+  - 'venueStreamBrandOf'
+  - 'venueStreamBrands'
+  - 'venueStreamForm'
+  - 'venueStreamPath'
+  - 'venueStreamPathForChannel'
+  - 'VenueChannelCamera'
+  - 'VenueChannelResult'
+  - 'VenueStreamBrand'
+  - 'VenueStreamBrandPaths'
+  - 'VenueStreamChoice'
+  - 'VenueStreamForm'
+  - 'VenueStreamQuality'
   - 'isVenueInsightRangeTooLong'
   - 'VENUE_INSIGHT_RANGE_MAX_MS'
+  - 'venueAverageOrder'
+  - 'venueReportCsv'
+  - 'venueReportLines'
+  - 'venueReportText'
+  - 'venueSalesTrend'
+  - 'VenueReportLine'
+  - 'VenueReportParts'
+  - 'VenueSalesLike'
   - 'venueFootfallHourlyBars'
 ---
 
@@ -5259,6 +5302,12 @@ saved table's QR sticker in one PDF (`publicPageTableStickersFileName`); each QR
 `?table=<label>` (`FOOD_TABLE_PARAM`), and `foodTableFromParam` turns it into the checkout's table
 field (first value, trimmed, cut to `FOOD_ORDER_LIMITS.tableMax`).
 
+**Call a staff member.** A Venue Smart table's own sticker also carries `&qr=<token>`
+(`FOOD_TABLE_QR_PARAM`, read with `foodTableQrFromParam`). The menu page asks `VENUE_TABLE_BY_QR_QUERY`
+what it names and offers the call only while `canCallVenueStaff(table, venueId)`: the sticker works, it is
+this venue's and the table takes calls. `CALL_VENUE_STAFF_MUTATION` makes the call;
+`staffCallResultKey(result)` and `staffCallErrorKey(code)` word what happened (`mweb.venueFood.callStaff.*`).
+
 **Struck-through MRP — `food-price-display`.** `foodPriceDisplay(dish)` answers `{ price,
 originalPrice, saving }`: struck through only when `original_price` is a number above `price`; a
 percent is rounded DOWN (never promises more than is saved) and one that rounds to 0% reads as the
@@ -5440,7 +5489,7 @@ venuePairingCodeFromQr('duncitvenue://pair?code=004213'); // '004213'
 venueDeviceCan('CAMERA', 'TAKE_PAYMENTS'); // false
 ```
 
-## Venue Smart floor, devices, cameras and reports — `venue-smart-floor`, `venue-smart-devices`, `venue-smart-cameras`, `venue-smart-insights`
+## Venue Smart floor, counter, devices, cameras and reports — `venue-smart-floor`, `venue-smart-pos`, `venue-smart-devices`, `venue-smart-cameras`, `venue-smart-insights`
 
 What the Venue Studio app and the Partners portal both decide about Venue Smart, so the two read
 the same: no React, no zod, no GraphQL client. Values are plain string unions; the app passes its
@@ -5450,7 +5499,23 @@ gets its own enum type back.
 - **Floor** — `VENUE_TABLE_STATUS_ORDER` + `venueTableStatusKey(status)` (`venueSmartFloor.status.*`),
   `venueTablesOnFloor(tables, floor)` (`ALL_VENUE_FLOORS` = every floor),
   `venueTableCameraSaysOccupied(table, monitoringOn)` (only a camera-set "in use" while Table
-  monitoring is on), `newestVenueStaffTasksFirst(tasks)`.
+  monitoring is on), `newestVenueStaffTasksFirst(tasks)` (a Completed list shows
+  `VENUE_COMPLETED_TASKS_SHOWN` of them), `venueTableStatusCounts(tables)` (how many in
+  each status, in the same order), `venueTableTimeInStatus(changedAt, now)` (the copy key and numbers for
+  "12 min", "1 h 5 min", "2 days") and `VENUE_TABLE_AUTOMATIONS` (each switch with its label and hint keys).
+- **Counter** (`venue-smart-pos`) — how far back the closed bills go: `VENUE_POS_BILL_PERIODS`,
+  `venuePosPeriodKey(period)` and `venuePosBillsSince(period, now)` (null for today: the server works the
+  day out in the app's time zone); `venuePosTableLabel(t, table)` is a table in the picker with its floor,
+  seats and status; and the server's bounds `VENUE_POS_GUESTS_MAX`, `VENUE_POS_NOTE_MAX`,
+  `VENUE_POS_SEARCH_MAX` and `VENUE_POS_BILLS_PAGE`. The money side (split shares) is `@duncit/venue-food/pos`.
+- **Till** (`venue-smart-till`) — `venuePosDishByBarcode(dishes, code)` finds the dish a scan belongs to (an
+  iPhone's UPC-A with its extra leading 0 matches too), and `venuePosScan(t, dishes, code)` answers that dish or the
+  `refusal` to show (not on the menu, or sold out); `venuePosOpeningChecks(t, devices, settings)` is the
+  "Before you open" list (only what the venue uses, never a reason not to open);
+  `venuePosShiftRows(t, shift, { money, when })` is a shift's summary to show, print or share
+  (`venuePosRowsText(title, rows)` as plain lines) with `venuePosDifferenceText` for the drawer's result;
+  `venuePosEventTitle` / `venuePosEventActor` read one activity-log row; `venuePosTaxText(t, mode, pct)` is the
+  venue's GST in words. Every key is `venueSmartPos.*`.
 - **Devices** — `VENUE_DEVICE_ROLE_ORDER` and `VENUE_DEVICE_ROLE_COPY[role]` (label + hint keys in
   `venueSmartCameras.devices.roles.*`); the pairing code's countdown `venuePairingSecondsLeft(until, now)`,
   `venuePairingClock(seconds)` (`m:ss`), `spacedVenuePairingCode` (`123 456`) and
@@ -5460,7 +5525,17 @@ gets its own enum type back.
   `VENUE_CAMERA_STATUS_COPY` / `VENUE_CAMERA_KIND_COPY` / `VENUE_CAMERA_PURPOSE_COPY`, the settings
   card's `VENUE_CAMERA_SPEEDS` and `VENUE_CAMERA_SWITCHES`, and `renamedVenueCameraInput(camera, name)`
   (sends the saved camera back untouched but for its name; `venueCameraNetworkInput` drops a client's
-  `__typename`). No credential field exists here: camera passwords stay on the phone.
+  `__typename`). `mainVenueCameraInput(camera)` is the same camera made the main one of its door (the
+  server takes that from the door's other camera). No credential field exists here: camera passwords
+  stay on the phone.
+- **Stream paths and recorder channels** (`venue-smart-streams`) — `VENUE_STREAM_PATHS` lists the usual
+  RTSP paths of five makers (Hikvision, Dahua / CP Plus, Uniview, Reolink, TP-Link), each `MAIN` and
+  `SUB` with `{ch}` where the channel goes; add a maker there, never in a screen. `venueStreamPath(brand,
+  quality, channel)` fills one, `readVenueStreamPath(path)` reads brand, quality and channel back (so
+  neither is stored anywhere), `venueStreamPathForChannel(path, channel)` moves a known path to another
+  channel, `venueStreamBrands(recorder)` is what to offer and `venueStreamBrandOf(name)` guesses the maker
+  from an ONVIF name; `venueStreamForm(path, recorder, channels)` is all a form needs to show a path (`guessVenueStreamPath(name, recorder, channel)` is its light stream). `addVenueChannels(plans, taken, save, explain)` adds channels one by one, leaving
+  out the ones `takenVenueChannels(cameras, host)` found, so trying again never adds a channel twice.
 - **Drawing on the picture** — points are fractions of the frame (`VenueFramePoint`, 0..1):
   `clampToFrame`, `tidyFramePoint` (4 decimals), `frameLineLength` against `VENUE_LINE_MIN_LENGTH`
   (0.05, the server's limit), `lineSideMarker` + `otherVenueLineSide` for the counting line's inside,
@@ -5469,12 +5544,24 @@ gets its own enum type back.
   (a redrawn table keeps its waiting times; `VenueZoneTable` is a table a box is drawn for).
 - **Reports** — `isVenueInsightRangeTooLong(range)` (over `VENUE_INSIGHT_RANGE_MAX_MS`, 92 days, the
   server refuses) and `venueFootfallHourlyBars(hourly)` (adds the same hour across days, fills quiet
-  hours between the first and last busy one).
+  hours between the first and last busy one). Sales: `venueSalesTrend(t, pct, 'yesterday' | 'before')` and
+  `venueAverageOrder(t, sales, money)`. Sharing: `venueReportLines(t, { sales, footfall, floor }, money)` is
+  the report as name/value lines (a part that is off is left out); `venueReportText(title, lines)` makes the
+  message a phone shares and `venueReportCsv(t, title, lines)` the file the web downloads.
 
 ```ts
-import { frameLineLength, VENUE_LINE_MIN_LENGTH, venueFootfallHourlyBars, venuePairingClock } from '@duncit/utils';
+import {
+  frameLineLength,
+  readVenueStreamPath,
+  VENUE_LINE_MIN_LENGTH,
+  venueFootfallHourlyBars,
+  venuePairingClock,
+  venueStreamPath,
+} from '@duncit/utils';
 
 venuePairingClock(75); // '1:15'
+venueStreamPath('HIKVISION', 'SUB', 3); // '/Streaming/Channels/302'
+readVenueStreamPath('/cam/realmonitor?channel=2&subtype=0'); // { brand: 'DAHUA', quality: 'MAIN', channel: 2 }
 frameLineLength({ x: 0, y: 0 }, { x: 0.01, y: 0.02 }) < VENUE_LINE_MIN_LENGTH; // true — too short to tell in from out
 venueFootfallHourlyBars([{ local_hour: 9, in: 2 }, { local_hour: 11, in: 1 }]);
 // [{ hour: 9, value: 2 }, { hour: 10, value: 0 }, { hour: 11, value: 1 }]

@@ -1,16 +1,63 @@
 import { describe, expect, it } from 'vitest';
 import { FOOD_ORDER_LIMITS } from '../src/venue-food';
 import {
+  CALL_VENUE_STAFF_MUTATION,
   FOOD_TABLE_PARAM,
+  FOOD_TABLE_QR_PARAM,
+  VENUE_TABLE_BY_QR_QUERY,
   VENUE_TABLE_STICKERS_QUERY,
+  canCallVenueStaff,
   foodTableFromParam,
+  foodTableQrFromParam,
   foodTablesFromCount,
   foodTablesText,
   isFoodTableTooLong,
   parseFoodTables,
+  staffCallErrorKey,
+  staffCallResultKey,
 } from '../src/venue-food-tables';
 
 const MAX = FOOD_ORDER_LIMITS.tableMax;
+
+describe('calling a staff member from a table’s sticker', () => {
+  const table = { venue_id: 'v1', table_label: 'T4', can_call_staff: true };
+
+  it('reads the sticker’s token: the first one, trimmed and cut, blank when there is none', () => {
+    expect(FOOD_TABLE_QR_PARAM).toBe('qr');
+    expect(foodTableQrFromParam(' abc123 ')).toBe('abc123');
+    expect(foodTableQrFromParam(['one', 'two'])).toBe('one');
+    expect(foodTableQrFromParam('x'.repeat(80))).toHaveLength(64);
+    expect(foodTableQrFromParam(undefined)).toBe('');
+  });
+
+  it('asks the server for the table and the call by its token', () => {
+    expect(VENUE_TABLE_BY_QR_QUERY).toContain('venueTableByQr(qr_token: $qrToken)');
+    expect(CALL_VENUE_STAFF_MUTATION).toContain('callVenueStaff(qr_token: $qrToken)');
+  });
+
+  it('offers the call only for a working sticker of this venue whose table takes calls', () => {
+    expect(canCallVenueStaff(table, 'v1')).toBe(true);
+    expect(canCallVenueStaff(table, 'v2')).toBe(false);
+    expect(canCallVenueStaff({ ...table, can_call_staff: false }, 'v1')).toBe(false);
+    expect(canCallVenueStaff(null, 'v1')).toBe(false);
+    expect(canCallVenueStaff(undefined, 'v1')).toBe(false);
+  });
+
+  it('says whether the call is new or staff already know', () => {
+    expect(staffCallResultKey({ called: true, already_called: false })).toBe('mweb.venueFood.callStaff.sent');
+    expect(staffCallResultKey({ called: true, already_called: true })).toBe('mweb.venueFood.callStaff.already');
+  });
+
+  it('words each refusal, and anything unknown as a call that did not go through', () => {
+    expect(staffCallErrorKey('RATE_LIMITED')).toBe('mweb.venueFood.callStaff.tooMany');
+    expect(staffCallErrorKey('VENUE_STAFF_CALL_OFF')).toBe('mweb.venueFood.callStaff.off');
+    expect(staffCallErrorKey('FEATURE_DISABLED')).toBe('mweb.venueFood.callStaff.off');
+    expect(staffCallErrorKey('NOT_FOUND')).toBe('mweb.venueFood.callStaff.invalid');
+    expect(staffCallErrorKey('INTERNAL_SERVER_ERROR')).toBe('mweb.venueFood.callStaff.failed');
+    expect(staffCallErrorKey(undefined)).toBe('mweb.venueFood.callStaff.failed');
+    expect(staffCallErrorKey(null)).toBe('mweb.venueFood.callStaff.failed');
+  });
+});
 
 describe('foodTableFromParam', () => {
   it('reads the table a sticker link names, trimmed', () => {

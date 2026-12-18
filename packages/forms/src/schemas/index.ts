@@ -991,6 +991,7 @@ export { captionCueMessages, makeCaptionCuesSchema, type CaptionCueMessages, typ
 export {
   addVenueCameraDefaults,
   isCleanCameraPath,
+  isCameraCredentialPair,
   isLanCameraHost,
   isNumberBetween,
   makeAddVenueCameraSchema,
@@ -1001,10 +1002,13 @@ export {
   readdressedVenueCameraInput,
   toSaveVenueTableInput,
   toVenueCameraInput,
+  toVenueTableAutomationInput,
   VENUE_CAMERA_TEXT_MAX,
+  VENUE_CHANNELS_AT_ONCE,
   VENUE_DEVICE_NAME_MAX,
   VENUE_TABLE_LIMITS,
   venueCameraAddressDefaults,
+  venueCameraChannels,
   venueTableFormDefaults,
   type AddVenueCameraValues,
   type EditableVenueTable,
@@ -1012,3 +1016,15 @@ export {
   type VenueDeviceNameValues,
   type VenueTableFormValues,
 } from './venue-smart';
+// Venue Smart camera set-up: reading a camera's QR, several recorder channels at once, a table zone's waiting times.
+export {
+  makeVenueZoneWaitsSchema,
+  readCameraQr,
+  toVenueCameraInputs,
+  toVenueZoneWaits,
+  VENUE_ZONE_WAITS,
+  venueZoneWaitsDefaults,
+  type CameraQrAddress,
+  type VenueZoneWaits,
+  type VenueZoneWaitsValues,
+} from './venue-camera-setup';

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { FSSAI_NUMBER, YOUTUBE_URL } from '@duncit/regex';
+import { BARCODE, FSSAI_NUMBER, YOUTUBE_URL } from '@duncit/regex';
 import { FOOD_ORDER_LIMITS, isFoodTableTooLong, parseFoodTables, type FoodMenuConfig, type VenueFoodFormValues } from '@duncit/utils';
 
 import { makeFoodGstinRule, makeVenueFoodTaxRefinement, venueFoodTaxShape } from './food-tax';
@@ -64,6 +64,7 @@ export const foodDishShape = z.object({
   videos: z.array(z.string()),
   original_price: textOrNumber,
   saving_display: z.string(),
+  barcode: z.string().optional(),
 });
 
 export const foodLicencesShape = z.object({
@@ -134,6 +135,11 @@ const dishRules = (t: Translate, limits: FoodMenuLimits) =>
     videos: z
       .array(z.string().refine(isVideoLink, t('venueFoodOwner.videos.invalid')))
       .max(limits.food_video_limit, t('venueFoodOwner.videos.limit', { vars: { max: limits.food_video_limit } })),
+    barcode: z
+      .string()
+      .trim()
+      .refine((value) => !value || BARCODE.test(value), t('venueFoodOwner.menu.barcodeInvalid'))
+      .optional(),
   });
 
 const isBlank = (value: number | string): boolean => String(value).trim() === '' || Number(value) === 0;

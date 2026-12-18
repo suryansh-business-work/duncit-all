@@ -228,6 +228,25 @@ describe('a dish’s struck-through original price', () => {
   });
 });
 
+describe('a dish’s barcode', () => {
+  const issuesFor = (barcode: string | undefined) => issuesOf(ownerSchema.safeParse(values({ food_menu: [dish({ barcode })] })));
+
+  it('is optional, and takes any printable code up to 64 characters', () => {
+    for (const barcode of [undefined, '', ' 8901234567890 ', 'ABC-123', '9'.repeat(64)]) expect(issuesFor(barcode)).toEqual([]);
+  });
+
+  it('refuses one with a space inside or over 64 characters', () => {
+    for (const barcode of ['890 123', '9'.repeat(65)]) {
+      expect(issuesFor(barcode)).toEqual(['food_menu.0.barcode=venueFoodOwner.menu.barcodeInvalid']);
+    }
+  });
+
+  it('stays on the parsed values, so the save can send it', () => {
+    const parsed = ownerSchema.safeParse(values({ food_menu: [dish({ barcode: 'A1' })] }));
+    expect(parsed.data?.food_menu[0].barcode).toBe('A1');
+  });
+});
+
 describe('the food licences', () => {
   const issuesFor = (over: Partial<FoodMenuFormValues['food_licences']>) =>
     issuesOf(ownerSchema.safeParse(values({ food_licences: { ...blankFoodLicences, ...over } })));

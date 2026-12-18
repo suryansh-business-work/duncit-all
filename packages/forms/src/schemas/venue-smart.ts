@@ -3,10 +3,13 @@ import { isDbHost, isVenueTableLabel, toDigits } from '@duncit/regex';
 import {
   isVenueNetworkCameraKind,
   renamedVenueCameraInput,
+  VENUE_CHANNEL_MAX,
+  venueStreamPathForChannel,
   type RenamableVenueCamera,
   type VenueAddCameraKind,
   type VenueCameraKind,
   type VenueSmartCameraPurpose,
+  type VenueTableAutomationKey,
 } from '@duncit/utils';
 
 import type { Translate } from './translate';
@@ -88,6 +91,20 @@ export function toSaveVenueTableInput(venueId: string, tableId: string | null, v
   };
 }
 
+/**
+ * saveVenueTable for one automation switch: the table as it is saved (its
+ * place in the order too) and only that
+ * switch, so two people changing two switches never undo each other.
+ */
+export function toVenueTableAutomationInput(
+  table: Readonly<EditableVenueTable & { venue_id: string; sort: number }>,
+  key: VenueTableAutomationKey,
+  on: boolean,
+) {
+  const { id, venue_id, label, seats, area, floor, sort } = table;
+  return { id, venue_id, label, seats, area, floor, sort, automations: { [key]: on } };
+}
+
 /** The server's limit on a device's name. */
 export const VENUE_DEVICE_NAME_MAX = 60;
 
@@ -143,13 +160,54 @@ export function isLanCameraHost(host: string): boolean {
   return labels.length === 1 || LAN_SUFFIXES.has(labels.slice(-1).join('').toLowerCase());
 }
 
-/** A stream path that starts with / and signs nothing in: no @, no scheme, no spaces, no user or password parameter. */
+/** What parts a path: some cameras write the sign-in into the path itself (/user=admin_password=…). */
+const PATH_BREAKS = ['?', '&', ';', '_'];
+
+/** True for `user=…`, `password=…` and the like: a piece of a stream path that signs in. */
+export const isCameraCredentialPair = (pair: string): boolean =>
+  pair.includes('=') && CREDENTIAL_KEYS.has(pair.split('=').slice(0, 1).join('').toLowerCase());
+
+/** A stream path that starts with / and signs nothing in: no @, no scheme, no spaces, no user or password anywhere in it. */
 export function isCleanCameraPath(path: string): boolean {
   if (!path.startsWith('/') || path.includes('@') || path.includes('://') || path.includes(' ')) return false;
-  const query = path.split('?').slice(1).join('?');
-  return query
-    .split('&')
-    .every((pair) => !pair.includes('=') || !CREDENTIAL_KEYS.has(pair.split('=').slice(0, 1).join('').toLowerCase()));
+  const pieces = PATH_BREAKS.reduce((text, mark) => text.split(mark).join('/'), path).split('/');
+  return !pieces.some(isCameraCredentialPair);
+}
+
+/** How many of a recorder's channels are added in one go. */
+export const VENUE_CHANNELS_AT_ONCE = 32;
+
+/** One typed part of a channel list, "3" or "1-4", as its first and last channel; null when it is neither. */
+function channelRange(part: string): [number, number] | null {
+  const ends = part.split('-').map((end) => end.trim());
+  if (ends.length > 2 || !ends.every((end) => isNumberBetween(end, 1, VENUE_CHANNEL_MAX))) return null;
+  const numbers = ends.map(Number);
+  const [first, last] = [Math.min(...numbers), Math.max(...numbers)];
+  return [first, last];
+}
+
+/** The recorder channels typed as "3", "1-4" or "1-4, 7", in order and each once; none when any part is not a channel. */
+export function venueCameraChannels(text: string): number[] {
+  const channels = new Set<number>();
+  for (const part of text.split(',')) {
+    const range = channelRange(part);
+    if (!range) return [];
+    for (let channel = range[0]; channel <= range[1]; channel += 1) channels.add(channel);
+  }
+  return [...channels].sort((a, b) => a - b);
+}
+
+/**
+ * What is wrong with the typed channels, as a copy key, or null. Several at
+ * once need a stream path that says which channel it is (a known maker's):
+ * every channel sharing one path would count the same picture over and over.
+ */
+function channelsIssue(values: Readonly<{ channel: string; path: string }>): string | null {
+  const channels = venueCameraChannels(values.channel);
+  if (channels.length === 0) return 'venueSmartCameras.cameras.form.channelInvalid';
+  if (channels.length > VENUE_CHANNELS_AT_ONCE) return 'venueSmartCameras.cameras.form.channelsTooMany';
+  if (channels.length > 1 && venueStreamPathForChannel(values.path, 1) === null) return 'venueSmartCameras.cameras.form.channelsNeedBrand';
+  return null;
 }
 
 /**
@@ -168,6 +226,7 @@ export interface AddVenueCameraValues<K extends VenueCameraKind = VenueCameraKin
   host: string;
   port: string;
   path: string;
+  /** A recorder's channel; several at once ("1-4, 7") while adding, see venueCameraChannels. */
   channel: string;
 }
 
@@ -206,9 +265,10 @@ export function makeAddVenueCameraSchema<K extends VenueCameraKind = VenueCamera
       if (!isLanCameraHost(values.host)) issue('host', t('venueSmartCameras.cameras.form.hostInvalid'));
       if (values.port && !isNumberBetween(values.port, 1, 65535)) issue('port', t('venueSmartCameras.cameras.form.portInvalid'));
       if (values.path && !isCleanCameraPath(values.path)) issue('path', t('venueSmartCameras.cameras.form.pathInvalid'));
-      if (values.kind === 'NVR_CHANNEL' && !isNumberBetween(values.channel, 1, 256)) {
-        issue('channel', t('venueSmartCameras.cameras.form.channelInvalid'));
-      }
+      if (values.kind !== 'NVR_CHANNEL') return;
+      if (!all && !isNumberBetween(values.channel, 1, VENUE_CHANNEL_MAX)) issue('channel', t('venueSmartCameras.cameras.form.channelInvalid'));
+      const several = all ? channelsIssue(values) : null;
+      if (several) issue('channel', t(several, { vars: { max: VENUE_CHANNELS_AT_ONCE } }));
     });
 }
 

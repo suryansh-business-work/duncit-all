@@ -38,6 +38,7 @@ exports:
   - 'ELECTRICITY_CONSUMER_NUMBER'
   - 'UAN'
   - 'FSSAI_NUMBER'
+  - 'BARCODE'
   - 'YOUTUBE_URL'
   - 'REFERRAL_CODE'
   - 'COUPON_CODE'
@@ -259,6 +260,7 @@ above holds for everything you can import.
 | `ELECTRICITY_CONSUMER_NUMBER` | `/^[A-Z0-9]{6,20}$/` | `isElectricityConsumerNumber` | an electricity bill consumer / account number after `toIdNumber`; each DISCOM prints its own shape |
 | `UAN` | `/^\d{12}$/` | `isUan` | EPFO Universal Account Number — HR statutory details |
 | `FSSAI_NUMBER` | `/^\d{14}$/` | `isFssaiNumber` | a venue's FSSAI licence number — 14 digits |
+| `BARCODE` | `/^[!-~]{1,64}$/` | `isBarcode` | a product's barcode value — `8901234567890`, `ABC-123`; 1–64 printable characters, no spaces |
 | `YOUTUBE_URL` | watch / shorts / embed / live / youtu.be link | `isYoutubeUrl` | group 1 = the 11-character video id |
 | `COUPON_CODE` | `/^[A-Z0-9][A-Z0-9_-]{2,29}$/` | `isCouponCode` | a coupon code as stored — `WELCOME10`, `DIWALI_2026`; 3–30 chars, upper case |
 | `PHYSICAL_GIFT_CARD_NUMBER` | `/^[1-9]\d{8}$/` | `isPhysicalGiftCardNumber` | a printed gift card's number — `123456789`; 9 digits, first 1–9. The pattern tests the digits-only value; the validator drops every non-digit first |

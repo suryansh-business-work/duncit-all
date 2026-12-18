@@ -166,6 +166,11 @@ export function renamedVenueCameraInput<K extends string, P extends string, Code
   };
 }
 
+/** A saved door camera sent back as the main camera of its door, the one its visitor numbers come from; nothing else moves. */
+export const mainVenueCameraInput = <K extends string, P extends string, Codec extends string>(
+  camera: RenamableVenueCamera<K, P, Codec> & Readonly<{ name: string }>,
+) => ({ ...renamedVenueCameraInput(camera, camera.name), is_primary: true });
+
 /** A point on the camera's picture, in fractions of it (0 to 1), as the server stores lines and zones. */
 export interface VenueFramePoint {
   x: number;

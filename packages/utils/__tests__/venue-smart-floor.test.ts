@@ -3,10 +3,14 @@ import {
   ALL_VENUE_FLOORS,
   inVenueSmartOrder,
   newestVenueStaffTasksFirst,
+  VENUE_COMPLETED_TASKS_SHOWN,
+  VENUE_TABLE_AUTOMATIONS,
   VENUE_TABLE_STATUS_ORDER,
   venueTableCameraSaysOccupied,
   venueTablesOnFloor,
+  venueTableStatusCounts,
   venueTableStatusKey,
+  venueTableTimeInStatus,
 } from '../src/venue-smart-floor';
 
 const table = (id: string, floor: string) => ({ id, floor });
@@ -40,6 +44,41 @@ describe('venue smart floor plan', () => {
     expect(venueTableCameraSaysOccupied(byCamera, false)).toBe(false);
     expect(venueTableCameraSaysOccupied({ ...byCamera, status_source: 'STAFF' }, true)).toBe(false);
     expect(venueTableCameraSaysOccupied({ ...byCamera, status: 'CLEANING' }, true)).toBe(false);
+  });
+
+  it('counts the tables in every status, the empty ones too', () => {
+    expect(venueTableStatusCounts([{ status: 'CLEANING' }, { status: 'AVAILABLE' }, { status: 'CLEANING' }])).toEqual([
+      { status: 'AVAILABLE', count: 1 },
+      { status: 'IN_USE', count: 0 },
+      { status: 'CLEANING', count: 2 },
+      { status: 'RESERVED', count: 0 },
+    ]);
+  });
+
+  it('says how long a table has been in its status, in the largest unit that helps', () => {
+    const now = Date.parse('2026-12-18T12:00:00.000Z');
+    const ago = (minutes: number) => venueTableTimeInStatus(new Date(now - minutes * 60_000).toISOString(), now);
+    expect(ago(0.9)).toEqual({ key: 'venueSmartFloor.tables.time.now', vars: {} });
+    expect(ago(1)).toEqual({ key: 'venueSmartFloor.tables.time.minutes', vars: { minutes: 1 } });
+    expect(ago(59)).toEqual({ key: 'venueSmartFloor.tables.time.minutes', vars: { minutes: 59 } });
+    expect(ago(65)).toEqual({ key: 'venueSmartFloor.tables.time.hours', vars: { hours: 1, minutes: 5 } });
+    expect(ago(24 * 60)).toEqual({ key: 'venueSmartFloor.tables.time.day', vars: { days: 1 } });
+    expect(ago(50 * 60)).toEqual({ key: 'venueSmartFloor.tables.time.days', vars: { days: 2 } });
+  });
+
+  it('reads a clock that runs behind, or an unreadable time, as just now', () => {
+    const now = Date.parse('2026-12-18T12:00:00.000Z');
+    expect(venueTableTimeInStatus('2026-12-18T12:10:00.000Z', now).key).toBe('venueSmartFloor.tables.time.now');
+    expect(venueTableTimeInStatus('not a date', now).key).toBe('venueSmartFloor.tables.time.now');
+  });
+
+  it('names the three things a table does on its own, each with an explanation', () => {
+    expect(VENUE_TABLE_AUTOMATIONS.map((row) => row.key)).toEqual(['send_paid_to_kitchen', 'notify_staff', 'request_cleaning']);
+    for (const row of VENUE_TABLE_AUTOMATIONS) expect(row.hint).toBe(`${row.label}Hint`);
+  });
+
+  it('keeps the Completed list short', () => {
+    expect(VENUE_COMPLETED_TASKS_SHOWN).toBe(20);
   });
 
   it('puts the newest task first without changing the list it was given', () => {

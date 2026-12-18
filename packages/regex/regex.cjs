@@ -132,6 +132,9 @@ const UAN = /^\d{12}$/;
 /** FSSAI licence / registration number — 14 digits. See regex.mjs. */
 const FSSAI_NUMBER = /^\d{14}$/;
 
+/** A product's barcode value — 1 to 64 printable characters, no spaces. See regex.mjs. */
+const BARCODE = /^[!-~]{1,64}$/;
+
 /** A YouTube video link; group 1 is the video id. See regex.mjs. */
 const YOUTUBE_VIDEO_PATH = String.raw`(?:youtube\.com\/(?:watch\?(?:[\w%.=-]*&)?v=|(?:shorts|embed|live)\/)|youtu\.be\/)`;
 const YOUTUBE_URL = new RegExp(
@@ -310,6 +313,7 @@ module.exports = {
   ELECTRICITY_CONSUMER_NUMBER,
   UAN,
   FSSAI_NUMBER,
+  BARCODE,
   YOUTUBE_URL,
   PERSON_NAME,
   REFERRAL_CODE,
@@ -375,6 +379,7 @@ module.exports = {
   isDrivingLicence: (v) => DRIVING_LICENCE.test(v),
   isUan: (v) => UAN.test(v),
   isFssaiNumber: (v) => FSSAI_NUMBER.test(v),
+  isBarcode: (v) => BARCODE.test(v),
   isYoutubeUrl: (v) => YOUTUBE_URL.test(v),
   isPersonName: (v) => PERSON_NAME.test(v),
   isReferralCode: (v) => REFERRAL_CODE.test(v),

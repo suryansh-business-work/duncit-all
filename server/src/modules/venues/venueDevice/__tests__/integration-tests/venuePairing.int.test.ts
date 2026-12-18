@@ -4,7 +4,9 @@
  * working, and the per-caller brute-force guard.
  */
 import crypto from 'node:crypto';
+import { inflateSync } from 'node:zlib';
 import { Types } from 'mongoose';
+import QRCode from 'qrcode';
 import { consoleEditors } from '@modules/portals/console-access';
 import { EntityChangeLogModel } from '@modules/platform/entityAudit/entityAudit.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
@@ -21,6 +23,28 @@ const createCode = (venue: SmartVenue, role = 'REGISTER', name = 'Counter tablet
   Mutation.createVenuePairingCode({}, { input: { venue_id: venue.venueId, role, device_name: name }, deviceSession: session }, venue.owner);
 
 const accept = (code: string, ctx = guest()) => Mutation.acceptVenuePairing({}, { code, device: { platform: 'IOS', model: ' iPad Air ' } }, ctx);
+
+/** The dark (1) and light (0) squares a pairing picture really shows, read back from its PNG (RGBA rows, "Up" filter). */
+function drawnModules(dataUrl: string, size: number): number[] {
+  const png = Buffer.from(dataUrl.split(',')[1], 'base64');
+  const width = png.readUInt32BE(16);
+  const chunks: Buffer[] = [];
+  for (let at = 8; at < png.length; at += png.readUInt32BE(at) + 12) {
+    if (png.toString('latin1', at + 4, at + 8) === 'IDAT') chunks.push(png.subarray(at + 8, at + 8 + png.readUInt32BE(at)));
+  }
+  const raw = inflateSync(Buffer.concat(chunks));
+  const stride = width * 4 + 1;
+  const rows: Uint8Array[] = [];
+  for (let y = 0; y < width; y += 1) {
+    const row = Uint8Array.from(raw.subarray(y * stride + 1, (y + 1) * stride));
+    expect(raw[y * stride]).toBe(2);
+    if (y > 0) row.forEach((value, x) => { row[x] = value + rows[y - 1][x]; });
+    rows.push(row);
+  }
+  const square = width / (size + 2);
+  const middle = (index: number) => Math.floor((index + 1.5) * square);
+  return Array.from({ length: size * size }, (_, index) => (rows[middle(Math.floor(index / size))][middle(index % size) * 4] === 0 ? 1 : 0));
+}
 
 /** A six-digit code no live code has. */
 async function wrongCode(): Promise<string> {
@@ -46,6 +70,7 @@ describe('the owner makes a pairing code', () => {
     expect(made.code).toMatch(/^\d{6}$/);
     expect(made.qr_payload).toBe(`duncitvenue://pair?code=${made.code}`);
     expect(made.qr_data_url).toMatch(/^data:image\/png;base64,/);
+    expect(drawnModules(made.qr_data_url, QRCode.create(made.qr_payload).modules.size)).toEqual([...QRCode.create(made.qr_payload).modules.data]);
     expect(made).toMatchObject({ role: 'KITCHEN', device_name: 'Kitchen tablet' });
     const expiresIn = Date.parse(made.expires_at) - Date.now();
     expect(expiresIn).toBeGreaterThan(4 * 60_000);

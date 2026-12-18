@@ -67,6 +67,17 @@ export interface DeviceInfoInput {
 const codeHash = (code: string) =>
   crypto.createHmac('sha256', derivedKey('venue_device_pairing')).update(code).digest('hex');
 
+/**
+ * The code as a picture. One PNG row filter (2, "Up") in place of trying all
+ * five on every row: a QR's rows mostly repeat the row above, so it is less
+ * work on every pairing and a smaller picture, with the same pixels.
+ */
+const qrPicture = async (payload: string) => {
+  const rendererOpts = { deflateStrategy: 0, filterType: 2 };
+  const png = await QRCode.toBuffer(payload, { width: 512, margin: 1, rendererOpts });
+  return `data:image/png;base64,${png.toString('base64')}`;
+};
+
 const newCode = () => String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
 
 const invalidCode = (): never => fail(VENUE_PAIRING_CODE_INVALID, 'This code is not valid or has expired. Ask for a new one.');
@@ -125,7 +136,7 @@ export const venuePairingService = {
     return {
       code,
       qr_payload: qrPayload,
-      qr_data_url: await QRCode.toDataURL(qrPayload, { width: 512, margin: 1 }),
+      qr_data_url: await qrPicture(qrPayload),
       expires_at: saved.expires_at.toISOString(),
       role: saved.role,
       device_name: saved.device_name,

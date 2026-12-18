@@ -13,6 +13,8 @@ interface Props {
   onPress: () => void;
   disabled?: boolean;
   icon?: ReactNode;
+  /** Any number of the set may be on, not just one. */
+  multiple?: boolean;
   /** Must start with `label` (WCAG 2.5.3). */
   accessibilityLabel?: string;
   testID?: string;
@@ -29,18 +31,19 @@ export function SelectChip({
   onPress,
   disabled = false,
   icon,
+  multiple = false,
   accessibilityLabel,
   testID,
 }: Readonly<Props>) {
   const press = () => {
     // A tick only when the choice changes; the picked one again is quiet.
-    if (!selected) haptics.tap();
+    if (!selected || multiple) haptics.tap();
     onPress();
   };
   return (
     <XStack
       accessible
-      role="radio"
+      role={multiple ? 'checkbox' : 'radio'}
       aria-checked={selected}
       aria-disabled={disabled}
       aria-label={accessibilityLabel ?? label}

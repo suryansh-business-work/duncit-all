@@ -20,7 +20,7 @@ const frameHtml = (address: string): string =>
   `<body style="margin:0"><iframe src="${embedUrl(address)}" style="border:0;width:100%;height:100vh"></iframe></body></html>`;
 
 /** The page the frame sits in, which is all this view may show; anything else opens outside the app. */
-function stayOnMap(request: { url: string; isTopFrame?: boolean }): boolean {
+export function stayOnMap(request: { url: string; isTopFrame?: boolean }): boolean {
   if (request.isTopFrame === false) return true;
   if (request.url === 'about:blank' || request.url.startsWith(config.portalUrl)) return true;
   fireAndForget(Linking.openURL(request.url), logs.crmApp, 'crm-app/LeadMap', 'openURL');

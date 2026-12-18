@@ -17,13 +17,15 @@ export interface PosCounterProps {
   onOpenSettings: () => void;
   /** The host's URL-held bills tab, if it keeps one. */
   billsTab?: ToolTabControl;
+  /** The bill the desk opens on, if the host's URL names one. */
+  openBillId?: string | null;
 }
 
 /**
  * The counter for one venue: its registers and menu, then — on the chosen
  * register — the till to open, or the desk to bill from once it is open.
  */
-export default function PosCounter({ venueId, onOpenSettings, billsTab }: Readonly<PosCounterProps>) {
+export default function PosCounter({ venueId, onOpenSettings, billsTab, openBillId }: Readonly<PosCounterProps>) {
   const { t } = useVenueSmartCopy();
   const reread = useReread();
   const variables = { venue_id: venueId };
@@ -46,9 +48,9 @@ export default function PosCounter({ venueId, onOpenSettings, billsTab }: Readon
         <Stack spacing={2}>
           <RegisterBar registers={active} register={register} symbol={menu.data.venuePosMenu.currency_symbol} onPick={setPickedId} onClosed={reloadRegisters} />
           {register.open_shift_id ? (
-            <PosDesk key={register.id} venueId={venueId} register={register} menu={menu.data.venuePosMenu} billsTab={billsTab} />
+            <PosDesk key={register.id} venueId={venueId} register={register} menu={menu.data.venuePosMenu} billsTab={billsTab} openBillId={openBillId} />
           ) : (
-            <OpenShiftCard register={register} onOpened={reloadRegisters} />
+            <OpenShiftCard venueId={venueId} register={register} onOpened={reloadRegisters} />
           )}
         </Stack>
       ) : (

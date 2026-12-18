@@ -1,4 +1,11 @@
-import { createBundleTranslation, VENUE_SMART_BUNDLE, VENUE_SMART_ORDERS_BUNDLE, VENUE_SMART_POS_BUNDLE, VENUE_SMART_WEB_POS_BUNDLE } from '@duncit/app-settings';
+import {
+  createBundleTranslation,
+  VENUE_SMART_BUNDLE,
+  VENUE_SMART_FLOOR_BUNDLE,
+  VENUE_SMART_ORDERS_BUNDLE,
+  VENUE_SMART_POS_BUNDLE,
+  VENUE_SMART_WEB_POS_BUNDLE,
+} from '@duncit/app-settings';
 
 /**
  * The words of the owner's Venue Smart counter, kitchen board and POS settings
@@ -8,6 +15,7 @@ import { createBundleTranslation, VENUE_SMART_BUNDLE, VENUE_SMART_ORDERS_BUNDLE,
  */
 export const useVenueSmartCopy = createBundleTranslation({
   ...VENUE_SMART_BUNDLE,
+  ...VENUE_SMART_FLOOR_BUNDLE,
   ...VENUE_SMART_POS_BUNDLE,
   ...VENUE_SMART_ORDERS_BUNDLE,
   ...VENUE_SMART_WEB_POS_BUNDLE,

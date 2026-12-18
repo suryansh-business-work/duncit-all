@@ -1,14 +1,18 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Chip } from '@mui/material';
+import PrintIcon from '@mui/icons-material/Print';
 import { formatDateTime } from '@duncit/app-settings';
-import { DuncitTable, clientTableFetch, dateColumn, type DuncitColumn } from '@duncit/table';
+import { DuncitRoundButton } from '@duncit/buttons';
+import { DuncitTable, actionsColumn, clientTableFetch, dateColumn, type DuncitColumn } from '@duncit/table';
+import ShiftSummary from '../../pos/register/ShiftSummary';
 import { POS_SHIFTS } from '../../pos/pos.documents';
 import type { PosShift } from '../../pos/pos.types';
 import { useVenueSmartCopy } from '../../pos/shared/copy';
 import LoadState from '../../pos/shared/LoadState';
 import { useReread } from '../../common/host';
 import { showPaise } from '../../pos/shared/money';
+import PosDialog from '../../pos/shared/PosDialog';
 
 interface Props {
   venueId: string;
@@ -31,6 +35,8 @@ export default function ShiftsTab({ venueId, symbol }: Readonly<Props>) {
   const { data, error, refetch } = useQuery(POS_SHIFTS, { variables: { venue_id: venueId, limit: SHIFT_LIMIT }, fetchPolicy: 'cache-and-network' });
   const rows = useMemo(() => data?.venueShifts ?? [], [data]);
   const none = t('venueSmartWebPos.common.none');
+  const [printing, setPrinting] = useState<PosShift | null>(null);
+  const close = () => setPrinting(null);
 
   const columns = useMemo<DuncitColumn<PosShift>[]>(
     () => [
@@ -50,6 +56,19 @@ export default function ShiftsTab({ venueId, symbol }: Readonly<Props>) {
       { field: 'expected', headerName: t(`${KEY}.colExpected`), width: 130, type: 'number', valueGetter: (row) => moneyOr(row.expected_cash_paise, symbol, none) },
       { field: 'counted', headerName: t(`${KEY}.colCounted`), width: 130, type: 'number', valueGetter: (row) => moneyOr(row.counted_cash_paise, symbol, none) },
       { field: 'difference', headerName: t(`${KEY}.colDifference`), width: 120, type: 'number', valueGetter: (row) => moneyOr(row.difference_paise, symbol, none) },
+      actionsColumn<PosShift>({
+        width: 90,
+        renderExtra: (row) => (
+          <DuncitRoundButton
+            size="small"
+            onClick={() => setPrinting(row)}
+            aria-label={`${t('venueSmartPos.summary.print')}: ${row.register_name}, ${formatDateTime(row.opened_at)}`}
+            data-testid={`shift-print-${row.id}`}
+          >
+            <PrintIcon fontSize="small" />
+          </DuncitRoundButton>
+        ),
+      }),
     ],
     [t, symbol, none],
   );
@@ -65,6 +84,11 @@ export default function ShiftsTab({ venueId, symbol }: Readonly<Props>) {
         emptyText={t(`${KEY}.empty`)}
         ariaLabel={t('venueSmartWebPos.settings.shiftsTab')}
       />
+      {printing ? (
+        <PosDialog open printable title={t('venueSmartPos.summary.title')} onClose={close} testId="shift-summary-dialog">
+          <ShiftSummary shift={printing} symbol={symbol} onClose={close} testId="shift-summary" />
+        </PosDialog>
+      ) : null}
     </LoadState>
   );
 }

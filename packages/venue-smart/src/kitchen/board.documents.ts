@@ -12,6 +12,8 @@ export interface BoardCard {
   status: VenueKotStatus;
   age_seconds: number;
   movable: boolean;
+  /** For the kitchen, about the whole order; null for a guest's QR order. */
+  note: string | null;
   lines: { name: string; size: string | null; modifiers: string[]; note: string | null; qty: number }[];
 }
 
@@ -35,6 +37,7 @@ export const ORDERS_BOARD: TypedDocumentNode<{ venueOrdersBoard: OrdersBoard }, 
         status
         age_seconds
         movable
+        note
         lines {
           name
           size

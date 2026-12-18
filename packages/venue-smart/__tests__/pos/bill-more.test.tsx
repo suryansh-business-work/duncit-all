@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { kot, line, m, order, orderList, q, row, serverError } from './posFixtures';
+import { kot, line, m, order, orderList, q, row, serverError, table } from './posFixtures';
 import { choose, deskServer, inputsOf, more, mountDesk, openBill, type DeskServer } from './deskServer';
 
 afterEach(() => vi.restoreAllMocks());
 
 const tables = [
-  { id: 't-1', label: 'T1', active: true },
-  { id: 't-4', label: 'T4', active: true },
-  { id: 't-9', label: 'T9', active: false },
+  table({ floor: 'Ground' }),
+  table({ id: 't-4', label: 'T4', seats: 2, status: 'IN_USE' }),
+  table({ id: 't-9', label: 'T9', active: false }),
 ];
 
 /** The open bills: the one on the desk as the server has it now, and the others. */
@@ -27,8 +27,8 @@ describe('Moving a bill to another table', () => {
     expect(within(dialog).getByRole('heading', { name: 'Move bill B-101' })).toBeTruthy();
     fireEvent.mouseDown(within(dialog).getByLabelText('Table'));
     const listbox = await screen.findByRole('listbox');
-    expect(within(listbox).getAllByRole('option').map((option) => option.textContent)).toEqual(['No table', 'T1', 'T4']);
-    fireEvent.click(within(listbox).getByText('T1'));
+    expect(within(listbox).getAllByRole('option').map((option) => option.textContent)).toEqual(['No table', 'T1 · Ground · 4 seats · Free', 'T4 · 2 seats · Occupied']);
+    fireEvent.click(within(listbox).getByText(/^T1/));
     fireEvent.click(within(dialog).getByTestId('move-submit'));
     expect(await screen.findByText('Bill moved')).toBeTruthy();
     await waitFor(() => expect(screen.queryByTestId('move-dialog')).toBeNull());
@@ -57,7 +57,7 @@ describe('Moving a bill to another table', () => {
     await openBill();
     await more('Move table');
     const dialog = await screen.findByTestId('move-dialog');
-    await choose('Table', 'T4');
+    await choose('Table', 'T4 · 2 seats · Occupied');
     fireEvent.click(within(dialog).getByTestId('move-submit'));
     expect(await screen.findByText('This bill is already paid or voided.')).toBeTruthy();
     expect(screen.getByTestId('move-form')).toBeTruthy();
@@ -170,6 +170,14 @@ describe('Reprinting a kitchen ticket', () => {
     expect(await within(dialog).findByText('Station: Bar · B-101')).toBeTruthy();
     const item = within(dialog).getByText('1 × Cold coffee').closest('li');
     expect(item?.textContent).toBe('1 × Cold coffee');
+    expect(within(dialog).queryByTestId('kot-note')).toBeNull();
+  });
+
+  it('prints the order note for the kitchen on the ticket', async () => {
+    mountDesk(deskServer(order({ lines: [sent({})] })), { extra: { WebPosReprintKot: m({ reprintVenuePosKot: kot({ note: 'Serve together' }) }) } });
+    await openBill();
+    await more('Reprint ticket 1');
+    expect((await screen.findByTestId('kot-note')).textContent).toBe('Note: Serve together');
   });
 
   it('shows a failed reprint with Try again, which asks once more', async () => {

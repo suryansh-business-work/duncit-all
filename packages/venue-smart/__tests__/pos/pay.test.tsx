@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
-import { order, payment, serverError } from './posFixtures';
+import { line, order, payment, serverError } from './posFixtures';
 import { deskServer, inputsOf, mountDesk, openPay, paidBill, paymentAnswer } from './deskServer';
 
 afterEach(() => {
@@ -84,6 +84,60 @@ describe('Taking cash', () => {
     expect(within(dialog).getByTestId('pay-cash-form')).toBeTruthy();
     fireEvent.click(within(dialog).getByTestId('pay-cancel'));
     await waitFor(() => expect(screen.queryByTestId('pay-dialog')).toBeNull());
+  });
+});
+
+describe('Splitting the bill', () => {
+  const two = { lines: [line(), line({ id: 'l-2', name: 'Cold coffee', dish_id: 'd-coffee', qty: 1, line_paise: 12000 })], subtotal_paise: 16000, total_paise: 16000 };
+  const amountBox = (dialog: HTMLElement) => within(dialog).getByLabelText('Amount (₹)') as HTMLInputElement;
+
+  it('opens on one equal share, and starts the next guest from all that is left', async () => {
+    const server = deskServer();
+    mountDesk(server, { extra: { WebPosCash: paymentAnswer(server, 'recordVenuePosCashPayment', order({ paid_paise: 2000, due_paise: 2000, version: 2 }), null) } });
+    const dialog = await openPay();
+    expect(within(dialog).getByTestId('pay-split-all').getAttribute('aria-pressed')).toBe('true');
+    expect(within(dialog).queryByTestId('pay-split-items')).toBeNull();
+    fireEvent.click(within(dialog).getByText('1 of 2 · ₹20'));
+    fireEvent.click(within(dialog).getByText('1 of 2 · ₹20'));
+    expect(amountBox(dialog).value).toBe('20');
+    expect(amountBox(dialog).readOnly).toBe(false);
+    fireEvent.change(within(dialog).getByLabelText('Cash received (₹)'), { target: { value: '20' } });
+    fireEvent.click(within(dialog).getByTestId('pay-submit'));
+    expect(await within(dialog).findByText('Take payment · ₹20 to pay')).toBeTruthy();
+    const [sent] = inputsOf(server, 'WebPosCash');
+    expect(sent).toMatchObject({ amount_paise: 2000 });
+    expect(sent.line_ids).toBeUndefined();
+    expect(within(dialog).getByTestId('pay-split-all').getAttribute('aria-pressed')).toBe('true');
+    expect(amountBox(dialog).value).toBe('20');
+  });
+
+  it('asks this guest for the items they had, records which, and keeps them from the next guest', async () => {
+    const server = deskServer(order({ ...two, due_paise: 16000 }));
+    const after = order({ ...two, paid_paise: 12000, due_paise: 4000, version: 2, payments: [payment({ method: 'CARD', amount_paise: 12000, line_ids: ['l-2'] })] });
+    mountDesk(server, { extra: { WebPosCard: paymentAnswer(server, 'recordVenuePosCardPayment', after, null) } });
+    const dialog = await openPay();
+    fireEvent.click(within(dialog).getByTestId('pay-split-items'));
+    expect(within(dialog).getByText('Pick at least one item.')).toBeTruthy();
+    expect(within(dialog).queryByTestId('pay-submit')).toBeNull();
+    const coffee = () => within(dialog).getByRole('checkbox', { name: /Cold coffee/ });
+    fireEvent.click(coffee());
+    fireEvent.click(coffee());
+    expect(within(dialog).queryByTestId('pay-submit')).toBeNull();
+    fireEvent.click(coffee());
+    fireEvent.click(within(dialog).getByTestId('pay-method-CARD'));
+    expect(amountBox(dialog).value).toBe('120');
+    expect(amountBox(dialog).readOnly).toBe(true);
+    fireEvent.change(within(dialog).getByLabelText('Slip reference'), { target: { value: 'RRN 1' } });
+    fireEvent.click(within(dialog).getByTestId('pay-submit'));
+    expect(await within(dialog).findByText('Take payment · ₹40 to pay')).toBeTruthy();
+    expect(inputsOf(server, 'WebPosCard')[0]).toMatchObject({ amount_paise: 12000, line_ids: ['l-2'] });
+
+    fireEvent.click(within(dialog).getByTestId('pay-split-items'));
+    const taken = within(dialog).getByRole('checkbox', { name: '1 × Cold coffee · In another payment' }) as HTMLInputElement;
+    expect(taken.disabled).toBe(true);
+    expect(taken.checked).toBe(false);
+    fireEvent.click(within(dialog).getByRole('checkbox', { name: /Masala chai/ }));
+    expect(amountBox(dialog).value).toBe('40');
   });
 });
 

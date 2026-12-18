@@ -146,6 +146,7 @@ export const REPRINT_KOT: TypedDocumentNode<{ reprintVenuePosKot: PosKot }, Muta
       status
       table_label
       order_no
+      note
       lines {
         line_id
         name
@@ -167,6 +168,7 @@ const PAYMENT_FIELDS = gql`
     qr_image_url
     qr_close_by
     change_paise
+    line_ids
   }
 `;
 

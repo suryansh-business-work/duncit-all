@@ -14,6 +14,7 @@ const bar = register({
   settings: {
     manager_approval: false,
     print_receipt_after_payment: false,
+    barcode_scanner: true,
     receipt_printer: { type: 'BLUETOOTH', width: 58, name: 'TVS' },
     card_terminal: { label: 'Pine', paired: true },
   },
@@ -63,6 +64,7 @@ describe('POS settings · registers', () => {
     fireEvent.change(within(dialog).getByLabelText(/^Printer name/), { target: { value: ' Epson ' } });
     fireEvent.change(within(dialog).getByLabelText(/^Card machine/), { target: { value: 'HDFC terminal' } });
     expect(within(dialog).getByText('The name on your own card machine, like HDFC terminal.')).toBeTruthy();
+    fireEvent.click(within(dialog).getByLabelText('Barcode scanner'));
     fireEvent.click(within(dialog).getByTestId('register-submit'));
     expect(await screen.findByText('Register saved')).toBeTruthy();
     expect(sentAs(sent, 'WebPosSaveRegister')).toEqual([
@@ -74,6 +76,7 @@ describe('POS settings · registers', () => {
           settings: {
             manager_approval: true,
             print_receipt_after_payment: false,
+            barcode_scanner: true,
             receipt_printer: { type: 'NETWORK', width: 58, name: 'Epson' },
             card_terminal: { label: 'HDFC terminal', paired: false },
           },
@@ -101,6 +104,8 @@ describe('POS settings · registers', () => {
     fireEvent.change(within(dialog).getByLabelText(/^Card machine/), { target: { value: '  ' } });
     fireEvent.click(within(dialog).getByLabelText('The card machine is connected to this register'));
     fireEvent.click(within(dialog).getByLabelText('Print a receipt after each payment'));
+    expect(within(dialog).getByLabelText('Barcode scanner')).toBeChecked();
+    fireEvent.click(within(dialog).getByLabelText('Barcode scanner'));
     fireEvent.click(within(dialog).getByLabelText('In use'));
     fireEvent.click(within(dialog).getByTestId('register-submit'));
     expect(await screen.findByText('Try a new name')).toBeTruthy();
@@ -112,7 +117,7 @@ describe('POS settings · registers', () => {
       active: false,
       name: 'Back bar',
       location: '',
-      settings: { manager_approval: false, print_receipt_after_payment: true, receipt_printer: null, card_terminal: null },
+      settings: { manager_approval: false, print_receipt_after_payment: true, barcode_scanner: false, receipt_printer: null, card_terminal: null },
     };
     expect(sentAs(sent, 'WebPosSaveRegister')).toEqual([
       { venue_id: 'venue-1', input },

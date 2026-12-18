@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { formatDateTime } from '@duncit/app-settings';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import { ALL_POS_FLAGS, q, sentAs, serverError, shift } from '../pos/posFixtures';
 import { STAY_PENDING } from '../pos/scriptedLink';
@@ -38,7 +39,7 @@ describe('POS settings', () => {
   it('opens on staff and moves between its own tabs, with Today only while reports are on', async () => {
     mountSettings();
     expect(await screen.findByTestId('settings-staff')).toBeTruthy();
-    expect(tabNames()).toEqual(['Staff', 'Registers', 'Shifts', 'Today']);
+    expect(tabNames()).toEqual(['Staff', 'Registers', 'Shifts', 'Today', 'Activity']);
     fireEvent.click(screen.getByTestId('pos-settings-tab-registers'));
     expect(await screen.findByTestId('settings-registers')).toBeTruthy();
     expect(screen.queryByTestId('settings-staff')).toBeNull();
@@ -48,7 +49,7 @@ describe('POS settings', () => {
     const onChange = vi.fn();
     const { sent } = mountSettings({ flags: withoutReports, settingsTab: { value: 'today', onChange } });
     expect(await screen.findByTestId('settings-staff')).toBeTruthy();
-    expect(tabNames()).toEqual(['Staff', 'Registers', 'Shifts']);
+    expect(tabNames()).toEqual(['Staff', 'Registers', 'Shifts', 'Activity']);
     expect(sentAs(sent, 'WebPosTodaySummary')).toHaveLength(0);
   });
 
@@ -97,6 +98,57 @@ describe('POS settings', () => {
     fireEvent.click(within(failed).getByRole('button', { name: 'Try again' }));
     expect(await screen.findByTestId('pos-settings-currency-loading')).toBeTruthy();
     expect(screen.queryByTestId('settings-shifts')).toBeNull();
+  });
+
+  it('says under the registers how bills are taxed, and nothing until the server answers', async () => {
+    const settingsTab = { value: 'registers', onChange: vi.fn() };
+    const money = (over: Record<string, unknown>) => q({ venuePosMenu: { venue_id: 'venue-1', currency_symbol: '₹', tax_mode: 'INCLUSIVE', gst_pct: 5, ...over } });
+    const first = mountSettings({ settingsTab, answers: { WebPosCurrency: money({}) } });
+    expect((await screen.findByTestId('pos-settings-tax')).textContent).toBe('Tax on billsGST 5%, already in your prices.Change it in your food menu settings.');
+    first.unmount();
+    mountSettings({ settingsTab, answers: { WebPosCurrency: STAY_PENDING } });
+    expect(await screen.findByText('Front counter')).toBeTruthy();
+    expect(screen.queryByTestId('pos-settings-tax')).toBeNull();
+  });
+
+  it('lists who did what at the counter, with the bill, the money and the manager who approved it', async () => {
+    const event = { id: 'e-1', type: 'DISCOUNT_APPLIED', actor: 'Front tablet', approved_by: 'Ravi', order_no: '#033', amount_paise: 5000, created_at: '2026-12-17T10:00:00.000Z' };
+    const opened = { id: 'e-2', type: 'SHIFT_OPENED', actor: 'Owner', approved_by: null, order_no: null, amount_paise: null, created_at: '2026-12-17T08:00:00.000Z' };
+    const { sent } = mountSettings({ settingsTab: { value: 'activity', onChange: vi.fn() }, answers: { WebPosEvents: q({ venuePosEvents: [event, opened] }) } });
+    const discount = (await screen.findByText('Discount given · #033 · ₹50')).closest('[role="row"]') as HTMLElement;
+    expect(within(discount).getByText('Front tablet, approved by Ravi')).toBeTruthy();
+    expect(within(discount).getByText(formatDateTime(event.created_at))).toBeTruthy();
+    const till = screen.getByText('Till opened').closest('[role="row"]') as HTMLElement;
+    expect(within(till).getByText('Owner')).toBeTruthy();
+    expect(sentAs(sent, 'WebPosEvents')[0]).toEqual({ venue_id: 'venue-1', limit: 100 });
+  });
+
+  it('says so when nothing is recorded yet, and offers Try again after a failed read', async () => {
+    let calls = 0;
+    mountSettings({
+      settingsTab: { value: 'activity', onChange: vi.fn() },
+      answers: { WebPosEvents: () => (++calls === 1 ? serverError('BOOM', 'Activity is down') : q({ venuePosEvents: [] })) },
+    });
+    const failed = await screen.findByTestId('settings-activity-error');
+    expect(failed.textContent).toContain('Activity is down');
+    fireEvent.click(within(failed).getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByText('Nothing recorded yet.')).toBeTruthy();
+  });
+
+  it('prints any shift of the list from its row', async () => {
+    const print = vi.fn();
+    vi.stubGlobal('print', print);
+    mountSettings({ settingsTab: { value: 'shifts', onChange: vi.fn() } });
+    fireEvent.click(await screen.findByTestId('shift-print-shift-1'));
+    const dialog = await screen.findByRole('dialog', { name: 'Shift summary' });
+    expect(within(dialog).getByTestId('shift-summary-cashier').textContent).toBe('CashierAsha Rao');
+    expect(within(dialog).getByTestId('shift-summary-total').textContent).toBe('Total sales₹40');
+    expect(within(dialog).queryByTestId('shift-summary-closed')).toBeNull();
+    fireEvent.click(within(dialog).getByTestId('shift-summary-print'));
+    expect(print).toHaveBeenCalledTimes(1);
+    fireEvent.click(within(dialog).getByTestId('shift-summary-done'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    vi.unstubAllGlobals();
   });
 
   it('shows the switched-off notice when the server says shifts are off', async () => {

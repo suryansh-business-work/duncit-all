@@ -31,9 +31,10 @@ interface ToolOptions {
   logger?: ReturnType<typeof testLogger>;
   onOpenSettings?: () => void;
   billsTab?: ToolTabControl;
+  openBillId?: string | null;
 }
 
 /** The counter POS tool for the venue, as a host mounts it. */
-export const posTool = ({ logger = testLogger(), onOpenSettings = vi.fn(), billsTab }: ToolOptions = {}) => (
-  <VenueSmartPos venueId={VENUE_ID} logger={logger} onNavigate={vi.fn()} onOpenSettings={onOpenSettings} billsTab={billsTab} />
+export const posTool = ({ logger = testLogger(), onOpenSettings = vi.fn(), billsTab, openBillId }: ToolOptions = {}) => (
+  <VenueSmartPos venueId={VENUE_ID} logger={logger} onNavigate={vi.fn()} onOpenSettings={onOpenSettings} billsTab={billsTab} openBillId={openBillId} />
 );

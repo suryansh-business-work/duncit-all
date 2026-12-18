@@ -21,6 +21,7 @@ const card = (over: Record<string, unknown> = {}) => ({
   status: 'NEW',
   age_seconds: 125,
   movable: true,
+  note: null,
   lines: [{ name: 'Masala chai', size: 'Large', modifiers: ['Less sugar'], note: 'Hot', qty: 2 }],
   ...over,
 });
@@ -68,6 +69,12 @@ describe('Kitchen board', () => {
     expect(within(qr).getByText('Moves on Food Orders')).toBeTruthy();
     expect(within(qr).queryByRole('button')).toBeNull();
     expect(screen.queryByTestId('kitchen-card-k-3')).toBeNull();
+  });
+
+  it('shows the order note on the tickets that have one', async () => {
+    mountBoard({ WebKitchenBoard: board([card({ note: 'Serve together' }), bar]) });
+    expect(within(await screen.findByTestId('kitchen-card-k-1')).getByText('Note: Serve together')).toBeTruthy();
+    expect(within(screen.getByTestId('kitchen-card-k-2')).queryByText(/^Note:/)).toBeNull();
   });
 
   it('moves a counter ticket one step forward, says so and reads the board again', async () => {

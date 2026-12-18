@@ -47,7 +47,7 @@ export const register = (over: Record<string, unknown> = {}) => ({
   location: 'By the door',
   active: true,
   open_shift_id: 'shift-1',
-  settings: { manager_approval: true, print_receipt_after_payment: false, receipt_printer: null, card_terminal: null },
+  settings: { manager_approval: true, print_receipt_after_payment: false, barcode_scanner: false, receipt_printer: null, card_terminal: null },
   ...over,
 });
 
@@ -55,6 +55,8 @@ export const chai = {
   id: 'd-chai',
   name: 'Masala chai',
   category: 'Hot drinks',
+  image_url: null,
+  barcode: null,
   price_paise: 2000,
   station: 'KITCHEN',
   available: true,
@@ -67,6 +69,8 @@ export const coffee = {
   id: 'd-coffee',
   name: 'Cold coffee',
   category: 'Cold drinks',
+  image_url: null,
+  barcode: null,
   price_paise: 12000,
   station: 'BAR',
   available: true,
@@ -109,6 +113,7 @@ export const payment = (over: Record<string, unknown> = {}) => ({
   qr_image_url: null,
   qr_close_by: null,
   change_paise: null,
+  line_ids: [],
   ...over,
 });
 
@@ -130,6 +135,7 @@ export const order = (over: Record<string, unknown> = {}) => ({
   table_id: null,
   table_label: null,
   guests: 2,
+  note: null,
   status: 'OPEN',
   register_id: 'reg-1',
   lines: [line()],
@@ -179,7 +185,8 @@ export const shift = (over: Record<string, unknown> = {}) => ({
   opening_cash_paise: 50000,
   opened_at: '2026-12-17T08:00:00.000Z',
   closed_at: null,
-  totals: { upi_paise: 0, cash_paise: 4000, card_paise: 0, total_paise: 4000 },
+  order_count: 1,
+  totals: { upi_paise: 0, cash_paise: 4000, card_paise: 0, total_paise: 4000, cash_refunds_paise: 0 },
   pending_upi: 0,
   expected_cash_paise: 54000,
   counted_cash_paise: null,
@@ -204,9 +211,12 @@ export const kot = (over: Record<string, unknown> = {}) => ({
   status: 'NEW',
   table_label: 'T4',
   order_no: 'B-101',
+  note: null,
   lines: [{ line_id: 'l-1', name: 'Masala chai', size: null, modifiers: ['Less sugar'], note: 'Hot', qty: 2 }],
   ...over,
 });
+
+export const table = (over: Record<string, unknown> = {}) => ({ id: 't-1', label: 'T1', floor: '', seats: 4, status: 'AVAILABLE', active: true, ...over });
 
 /** The public flag list with exactly these Venue Smart flags on. */
 export const flagsOn = (...keys: VenueSmartFlagKey[]) => ({

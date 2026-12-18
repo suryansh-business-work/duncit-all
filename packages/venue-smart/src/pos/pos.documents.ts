@@ -17,6 +17,7 @@ export const POS_ORDER_FIELDS = gql`
     table_id
     table_label
     guests
+    note
     status
     register_id
     lines {
@@ -60,6 +61,7 @@ export const POS_ORDER_FIELDS = gql`
       qr_image_url
       qr_close_by
       change_paise
+      line_ids
     }
     refunds {
       id
@@ -85,11 +87,13 @@ export const SHIFT_FIELDS = gql`
     opening_cash_paise
     opened_at
     closed_at
+    order_count
     totals {
       upi_paise
       cash_paise
       card_paise
       total_paise
+      cash_refunds_paise
     }
     pending_upi
     expected_cash_paise
@@ -109,6 +113,7 @@ export const POS_REGISTERS: TypedDocumentNode<{ venueRegisters: PosRegister[] },
       settings {
         manager_approval
         print_receipt_after_payment
+        barcode_scanner
         receipt_printer {
           type
           width
@@ -132,6 +137,8 @@ export const POS_MENU: TypedDocumentNode<{ venuePosMenu: PosMenu }, { venue_id: 
         id
         name
         category
+        image_url
+        barcode
         price_paise
         station
         available
@@ -156,10 +163,10 @@ export const POS_MENU: TypedDocumentNode<{ venuePosMenu: PosMenu }, { venue_id: 
 
 export const POS_ORDERS: TypedDocumentNode<
   { venuePosOrders: PosOrderList },
-  { venue_id: string; status: VenuePosOrderStatus; page_size: number }
+  { venue_id: string; status: VenuePosOrderStatus; page_size: number; since?: string | null; search?: string }
 > = gql`
-  query WebPosOrders($venue_id: ID!, $status: VenuePosOrderStatus, $page_size: Int) {
-    venuePosOrders(venue_id: $venue_id, status: $status, page_size: $page_size) {
+  query WebPosOrders($venue_id: ID!, $status: VenuePosOrderStatus, $since: String, $search: String, $page_size: Int) {
+    venuePosOrders(venue_id: $venue_id, status: $status, since: $since, search: $search, page_size: $page_size) {
       items {
         id
         order_no
@@ -234,6 +241,9 @@ export const POS_TABLES: TypedDocumentNode<{ venueTables: { tables: PosTable[] }
       tables {
         id
         label
+        floor
+        seats
+        status
         active
       }
     }

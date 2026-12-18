@@ -344,7 +344,7 @@ describe('merging two bills', () => {
     const source = (await send(till, (await ringUp(venue, till, [{ dish_id: venue.dishes.cappuccino, qty: 2 }])).id)).order;
     const opId = op('merge');
     const merged = await merge(till, target.id, source.id, opId);
-    expect(merged).toMatchObject({ id: target.id, total_paise: 50000 });
+    expect(merged).toMatchObject({ id: target.id, total_paise: 50000, note: null });
     expect(merged.lines.map((line) => [line.name, line.sent])).toEqual([
       ['Croissant', false],
       ['Cappuccino', true],
@@ -353,6 +353,16 @@ describe('merging two bills', () => {
     expect(await VenueKotModel.findOne({ order_id: new Types.ObjectId(target.id) }).lean()).toMatchObject({ order_no: '#001' });
     expect((await merge(till, target.id, source.id, opId)).version).toBe(merged.version);
     expect(await VenuePosEventModel.countDocuments({ type: 'ORDER_MERGED' })).toBe(1);
+  });
+
+  it('keeps the kitchen notes of both bills, the same one once', async () => {
+    const venue = await makePosVenue();
+    const till = await makeTill(venue);
+    const target = await ringUp(venue, till, undefined, { note: 'Nut allergy' });
+    const same = await ringUp(venue, till, undefined, { note: 'Nut allergy' });
+    expect((await merge(till, target.id, same.id)).note).toBe('Nut allergy');
+    const other = await ringUp(venue, till, undefined, { note: 'Serve together' });
+    expect((await merge(till, target.id, other.id)).note).toBe('Nut allergy · Serve together');
   });
 
   it('refuses the same bill twice, a bill of another venue, and a source money was taken on', async () => {

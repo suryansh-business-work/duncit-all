@@ -1,11 +1,13 @@
 import { GraphQLError } from 'graphql';
 import { Schema } from 'mongoose';
 import { VENUE_FOOD_PRICE_MAX } from '@modules/venues/venue/venue.constants';
+import { BARCODE } from '@utils/regex';
 import { POS_STATIONS, type PosStation } from './venuePos.constants';
 
 /**
  * What the POS adds to a dish on the venue's existing food menu: the station
- * its ticket goes to, its sizes, its modifier groups and a quick "sold out".
+ * its ticket goes to, its sizes, its modifier groups, a quick "sold out" and
+ * the barcode a register scans to add it.
  *
  * Backward compatible by construction: every field is optional on the stored
  * dish and on the input, and a save that does not name one KEEPS what the dish
@@ -43,6 +45,8 @@ export interface VenueFoodPosFields {
   sizes?: IVenueFoodSize[];
   modifier_groups?: IVenueFoodModifierGroup[];
   sold_out?: boolean;
+  /** What a scanner reads off the pack; '' when the dish has none. */
+  barcode?: string;
 }
 
 /** The stored shape: spread into the venue model's dish schema. Every field defaults, so an old dish reads clean. */
@@ -70,6 +74,7 @@ export const venueFoodPosSchemaFields = {
     default: [],
   },
   sold_out: { type: Boolean, default: false },
+  barcode: { type: String, default: '', trim: true, maxlength: 64 },
 };
 
 const bad = (message: string): never => {
@@ -135,6 +140,23 @@ function station(raw: unknown, current: PosStation | undefined): PosStation {
   return raw as PosStation;
 }
 
+function barcode(raw: unknown, dish: string): string {
+  const value = text(raw);
+  if (value && !BARCODE.test(value)) bad(`Enter the barcode of "${dish}" as up to 64 letters, digits or symbols, with no spaces`);
+  return value;
+}
+
+/** One barcode is one dish: a scan that could mean two would ring up the wrong one. */
+export function assertUniqueBarcodes(menu: readonly { name: string; barcode?: string }[]): void {
+  const owners = new Map<string, string>();
+  for (const dish of menu) {
+    const code = (dish.barcode ?? '').toLowerCase();
+    const owner = owners.get(code);
+    if (code && owner !== undefined) bad(`"${owner}" and "${dish.name}" have the same barcode`);
+    if (code) owners.set(code, dish.name);
+  }
+}
+
 /**
  * A dish's POS fields from a menu save. A field left out (or null) keeps what
  * the dish already has; a sent one is checked and replaces it.
@@ -156,6 +178,7 @@ export function normalizePosMenuFields(raw: Record<string, unknown>, current: Ve
     sizes,
     modifier_groups: groups,
     sold_out: keep('sold_out') ? current?.sold_out === true : raw.sold_out === true,
+    barcode: keep('barcode') ? (current?.barcode ?? '') : barcode(raw.barcode, dish),
   };
 }
 
@@ -170,4 +193,5 @@ export const toPosMenuFieldsPub = (dish: VenueFoodPosFields) => ({
     options: (each.options ?? []).map((option) => ({ name: option.name, price: option.price })),
   })),
   sold_out: dish.sold_out === true,
+  barcode: dish.barcode || null,
 });

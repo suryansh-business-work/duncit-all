@@ -318,6 +318,14 @@ describe('a dish: the checks every menu row passes', () => {
     expect(result.food_menu[1]._id.toHexString()).not.toBe(foreign);
   });
 
+  it('stores a barcode, and refuses a second dish with the same one', async () => {
+    const saved = await patch({ food_menu: [dish({ name: 'Cola', barcode: '8901234567890' }), dish({ name: 'Chai' })] });
+    expect((saved as { food_menu: { barcode?: string }[] }).food_menu.map((each) => each.barcode)).toEqual(['8901234567890', '']);
+    await expect(
+      patch({ food_menu: [dish({ name: 'Cola', barcode: '8901234567890' }), dish({ name: 'Soda', barcode: '8901234567890' })] })
+    ).rejects.toThrow('"Cola" and "Soda" have the same barcode');
+  });
+
   it('refuses the same dish sent twice, and a menu over the item limit', async () => {
     const known = new Types.ObjectId();
     await expect(
@@ -409,6 +417,7 @@ describe('what the venue shows: legacy and empty records', () => {
       sizes: [],
       modifier_groups: [],
       sold_out: false,
+      barcode: null,
     });
   });
 

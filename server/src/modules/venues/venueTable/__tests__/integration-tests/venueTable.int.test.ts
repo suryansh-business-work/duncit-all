@@ -8,6 +8,8 @@ import { EntityChangeLogModel } from '@modules/platform/entityAudit/entityAudit.
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { guest, makeVenue, pairDevice, refusal, seedFoodOrder, setVenueSmartFlags, type SmartVenue } from '@modules/venues/venueDevice/__tests__/smartTestKit';
 import { VenueModel } from '@modules/venues/venue/venue.model';
+import type { PosOrderStatus } from '@modules/venues/venuePos/venuePos.constants';
+import { VenuePosOrderModel } from '@modules/venues/venuePos/venuePosOrder.model';
 import { VenueStaffTaskModel } from '../../venueStaffTask.model';
 import { VenueTableModel } from '../../venueTable.model';
 import { venueTableResolvers } from '../../venueTable.resolver';
@@ -56,11 +58,13 @@ describe('adding and changing tables', () => {
 
   it('changes a table, merging only the automations sent, and keeps its status and QR', async () => {
     const venue = await makeVenue();
-    const table = await save(venue, { automations: { notify_staff: false } });
+    const table = await save(venue, { sort: 7, automations: { notify_staff: false } });
     await Mutation.setVenueTableStatus({}, { id: table.id, status: 'RESERVED' }, venue.owner);
     const changed = await save(venue, { id: table.id, label: 'T2', seats: 6, automations: { request_cleaning: false, notify_staff: null } });
-    expect(changed).toMatchObject({ id: table.id, label: 'T2', seats: 6, status: 'RESERVED', qr_token: table.qr_token, area: '', sort: 0 });
+    expect(changed).toMatchObject({ id: table.id, label: 'T2', seats: 6, status: 'RESERVED', qr_token: table.qr_token, area: '', sort: 7 });
     expect(changed.automations).toEqual({ send_paid_to_kitchen: true, notify_staff: false, request_cleaning: false });
+    expect((await save(venue, { id: table.id, label: 'T2', sort: 0 })).sort).toBe(0);
+    expect((await save(venue, { label: 'T3' })).sort).toBe(0);
   });
 
   it('refuses a second table with the same name, whatever the case, but frees the name once deleted', async () => {
@@ -169,6 +173,43 @@ describe('a table’s page', () => {
     expect(page.history.map((row) => row.kind)).toEqual(['STATUS_CHANGED', 'QR_OPENED', 'ORDER_PLACED', 'ORDER_PLACED', 'ORDER_PAID', 'ORDER_PLACED']);
     expect(page.history[0]).toMatchObject({ from_status: 'AVAILABLE', to_status: 'IN_USE', source: 'STAFF', actor_label: 'Owner', order_no: null });
     expect(page.history[4]).toMatchObject({ source: 'ORDER', order_no: expect.stringMatching(/^FOOD-S/), stay_minutes: null });
+  });
+
+  it('names the newest bill still open or held at the table, and no paid, voided or other table’s bill', async () => {
+    const venue = await makeVenue();
+    const table = await save(venue, { label: 'T6' });
+    const other = await save(venue, { label: 'T7' });
+    const bill = (tableId: string, order_no: string, status: PosOrderStatus, total_paise: number, minute: number) =>
+      VenuePosOrderModel.create({
+        venue_id: new Types.ObjectId(venue.venueId),
+        order_no,
+        client_op_id: order_no,
+        type: 'DINE_IN',
+        table_id: new Types.ObjectId(tableId),
+        register_id: new Types.ObjectId(),
+        shift_id: new Types.ObjectId(),
+        subtotal_paise: total_paise,
+        taxable_paise: total_paise,
+        total_paise,
+        status,
+        created_at: new Date(Date.UTC(2026, 11, 18, 9, minute)),
+      });
+    const open = async (session?: string) => (await Query.venueTable({}, { id: table.id, deviceSession: session }, session ? guest() : venue.owner)).open_order;
+    expect(await open()).toBeNull();
+
+    await bill(table.id, 'A1', 'OPEN', 10000, 1);
+    const held = await bill(table.id, 'A2', 'HELD', 25000, 2);
+    await bill(table.id, 'A3', 'PAID', 30000, 3);
+    await bill(table.id, 'A4', 'VOID', 40000, 4);
+    await bill(other.id, 'B1', 'OPEN', 50000, 5);
+    const expected = { id: held._id.toHexString(), order_no: 'A2', status: 'HELD', total_paise: 25000 };
+    expect(await open()).toEqual(expected);
+
+    const register = await pairDevice(venue, 'REGISTER');
+    const kitchen = await pairDevice(venue, 'KITCHEN');
+    expect(await open(register.session)).toEqual(expected);
+    // A kitchen screen sees the table, not its bill.
+    expect(await open(kitchen.session)).toBeNull();
   });
 
   it('answers NOT_FOUND for a deleted table and refuses a bad id', async () => {

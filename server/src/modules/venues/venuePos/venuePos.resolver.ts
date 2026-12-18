@@ -5,6 +5,7 @@ import { signedInFirst } from '@modules/venues/venueDevice/venueSmart.gate';
 import { POS_POWER } from './venuePos.constants';
 import { posActor } from './venuePos.shared';
 import { venuePosBoardService } from './venuePos.board';
+import { venuePosEventsService } from './venuePos.events';
 import { venuePosReadService } from './venuePos.read';
 import { venuePosReportService } from './venuePos.report';
 import { toKotPub, venueKotService } from './venueKot.service';
@@ -57,6 +58,8 @@ const resolvers = {
     venueShifts: (_p: unknown, args: { venue_id: string; register_id?: string | null; limit?: number | null } & Session, ctx: GraphQLContext) =>
       venueShiftService.list(caller(ctx, args), { venue_id: args.venue_id, register_id: args.register_id, limit: args.limit }),
     venueShift: (_p: unknown, args: { id: string } & Session, ctx: GraphQLContext) => venueShiftService.summary(caller(ctx, args), args.id),
+    venuePosEvents: (_p: unknown, args: { venue_id: string; limit?: number | null } & Session, ctx: GraphQLContext) =>
+      venuePosEventsService.list(caller(ctx, args), { venue_id: args.venue_id, limit: args.limit }),
     // The list's own schema drops deviceSession with every other unknown key.
     venuePosOrders: (_p: unknown, args: Record<string, unknown> & Session, ctx: GraphQLContext) => venuePosReadService.orders(caller(ctx, args), args),
     venuePosOrder: (_p: unknown, args: { id: string } & Session, ctx: GraphQLContext) => venuePosReadService.order(caller(ctx, args), args.id),
@@ -111,6 +114,7 @@ export const VENUE_POS_FLAG_FIELDS = {
     'venueRegisters',
     'venueShifts',
     'venueShift',
+    'venuePosEvents',
     'venuePosOrders',
     'venuePosOrder',
     'saveVenueStaffMember',

@@ -223,6 +223,8 @@ export const venuePosTypeDefs = /* GraphQL */ `
     amount_paise: Int!
     status: VenuePosPaymentStatus!
     client_op_id: String!
+    "The items it was for when the guests split by item; empty otherwise."
+    line_ids: [ID!]!
     shift_id: ID!
     "The UPI QR to show, while it can still be paid."
     qr_image_url: String
@@ -359,6 +361,8 @@ export const venuePosTypeDefs = /* GraphQL */ `
     station: VenueFoodStation!
     kot_no: String!
     lines: [VenueKotLine!]!
+    "The bill's note for the kitchen."
+    note: String
     status: VenueKotStatus!
     sent_at: String!
     ready_at: String
@@ -401,12 +405,55 @@ export const venuePosTypeDefs = /* GraphQL */ `
     options: [VenuePosModifierOption!]!
   }
 
+  "What a row of the counter's activity log records."
+  enum VenuePosEventType {
+    ORDER_CREATED
+    ORDER_MERGED
+    ORDER_VOIDED
+    LINE_VOIDED
+    DISCOUNT_APPLIED
+    PAYMENT_STARTED
+    PAYMENT_CONFIRMED
+    PAYMENT_FAILED
+    ORDER_PAID
+    REFUND_REQUESTED
+    REFUND_APPROVED
+    REFUND_PROCESSED
+    REFUND_REJECTED
+    REFUND_FAILED
+    SHIFT_OPENED
+    SHIFT_CLOSED
+    STAFF_SAVED
+    STAFF_PIN_SET
+    STAFF_REMOVED
+    STAFF_PIN_LOCKED
+    REGISTER_SAVED
+    OFFLINE_SYNCED
+  }
+
+  "One row of the counter's activity log. Rows are written by the server and never changed."
+  type VenuePosEvent {
+    id: ID!
+    type: VenuePosEventType!
+    "Who did it: Owner, Duncit staff, the device's name, or System."
+    actor: String!
+    "The manager whose PIN approved it, when one did."
+    approved_by: String
+    "The bill it was about, when there is one."
+    order_no: String
+    "The money it was about, in paise, when there is any."
+    amount_paise: Int
+    created_at: String!
+  }
+
   type VenuePosDish {
     id: ID!
     name: String!
     category: String!
     diet: VenueFoodDiet!
     image_url: String
+    "The barcode a register scans to add this dish. Null when it has none."
+    barcode: String
     price_paise: Int!
     station: VenueFoodStation!
     available: Boolean!
@@ -444,6 +491,8 @@ export const venuePosTypeDefs = /* GraphQL */ `
     station: VenueFoodStation
     status: VenueKotStatus!
     lines: [VenueOrdersBoardLine!]!
+    "The whole order's note for the kitchen."
+    note: String
     placed_at: String!
     age_seconds: Int!
     movable: Boolean!
@@ -658,6 +707,8 @@ export const venuePosTypeDefs = /* GraphQL */ `
     order_id: ID!
     client_op_id: String!
     amount_paise: Int!
+    "The items this share is for when the guests split by item; left out for any other payment."
+    line_ids: [ID!]
   }
 
   input CheckVenuePosUpiPaymentInput {
@@ -670,6 +721,8 @@ export const venuePosTypeDefs = /* GraphQL */ `
     client_op_id: String!
     amount_paise: Int!
     tendered_paise: Int!
+    "The items this share is for when the guests split by item; left out for any other payment."
+    line_ids: [ID!]
   }
 
   input RecordVenuePosCardPaymentInput {
@@ -678,6 +731,8 @@ export const venuePosTypeDefs = /* GraphQL */ `
     amount_paise: Int!
     "The reference on the terminal's slip."
     card_reference: String!
+    "The items this share is for when the guests split by item; left out for any other payment."
+    line_ids: [ID!]
   }
 
   input VenuePosRefundAllocationInput {
@@ -769,6 +824,15 @@ export const venuePosTypeDefs = /* GraphQL */ `
       "A paired device's session; leave out when the owner reads."
       deviceSession: String
     ): VenueShift!
+    "The counter's activity log, newest first: bills, payments, discounts, refunds, shifts, staff and register changes, with who did each. Owner or the manager's phone only."
+    venuePosEvents(
+      "The venue whose log to read."
+      venue_id: ID!
+      "How many rows to return, 1 to 100 (default 50)."
+      limit: Int
+      "A paired device's session; leave out when the owner reads."
+      deviceSession: String
+    ): [VenuePosEvent!]!
     "One Orders tab of counter bills (open, held, paid or void) with every tab's count, newest first."
     venuePosOrders(
       "The venue whose bills to list."

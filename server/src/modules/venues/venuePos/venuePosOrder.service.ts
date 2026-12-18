@@ -22,6 +22,7 @@ import {
 } from './venuePos.shared';
 import { loadPosVenue, tableFor } from './venuePos.venue';
 import { committedPaise, linesField, plainLine, priceLine, totalsOf, type PosLineInputRaw } from './venuePosOrder.lines';
+import { VenueKotModel } from './venueKot.model';
 import { VenuePosOrderModel, type IPosLine, type IVenuePosOrder } from './venuePosOrder.model';
 import { assertLive, changeOrder, loadOrder } from './venuePosOrder.write';
 import { VenueRegisterModel } from './venueRegister.model';
@@ -92,6 +93,15 @@ function assertCovers(order: IVenuePosOrder, totalPaise: number) {
   if (totalPaise < committedPaise(order)) fail(POS_ERROR.overpayment, 'The bill cannot drop below what has already been paid');
 }
 
+/**
+ * The kitchen reads a bill's note on its tickets: one written after they were
+ * sent goes on those not ready yet. Run again by a retry, it changes nothing.
+ */
+async function noteToTickets(order: IVenuePosOrder, note: string | null | undefined) {
+  if (typeof note !== 'string') return;
+  await VenueKotModel.updateMany({ order_id: order._id, status: { $in: ['NEW', 'PREPARING'] } }, { $set: { note: order.note } });
+}
+
 export const venuePosOrderService = {
   async create(caller: PosCaller, raw: unknown) {
     const input = parseInput(createSchema, raw);
@@ -137,7 +147,10 @@ export const venuePosOrderService = {
   async updateLines(caller: PosCaller, raw: unknown) {
     const input = parseInput(updateSchema, raw);
     const { order, actor } = await orderAndActor(caller, input.order_id, POS_POWER.billing);
-    if (order.ops.includes(input.client_op_id)) return order;
+    if (order.ops.includes(input.client_op_id)) {
+      await noteToTickets(order, input.note);
+      return order;
+    }
     const voids = new Set(input.void_line_ids ?? []);
     const approval = voids.size > 0 ? await approvalFor(actor, await registerOfOrder(order), input.approval) : null;
     const venue = await loadPosVenue(order.venue_id);
@@ -156,6 +169,7 @@ export const venuePosOrderService = {
         },
       };
     });
+    await noteToTickets(change.order, input.note);
     if (change.applied && approval) {
       for (const lineId of voids) {
         await recordPosEvent({ venueId: order.venue_id, orderId: order._id, type: 'LINE_VOIDED', actor, approvedByStaffId: approval.staffId, data: { line_id: lineId, approved_by: approval.by } });

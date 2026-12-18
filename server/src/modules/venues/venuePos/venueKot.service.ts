@@ -32,6 +32,7 @@ export const toKotPub = (kot: IVenueKot) => ({
   station: kot.station,
   kot_no: kot.kot_no,
   lines: kot.lines.map((line) => ({ line_id: line.line_id.toHexString(), name: line.name, size: line.size || null, modifiers: line.modifiers, note: line.note || null, qty: line.qty })),
+  note: kot.note || null,
   status: kot.status,
   sent_at: kot.sent_at.toISOString(),
   ready_at: iso(kot.ready_at),
@@ -80,6 +81,7 @@ async function writeMissingKots(order: IVenuePosOrder): Promise<Types.ObjectId[]
           note: line.note,
           qty: line.qty,
         })),
+        note: order.note,
         sent_at: new Date(),
       });
       written.push(oid(ticketId));

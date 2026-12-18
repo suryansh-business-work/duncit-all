@@ -19,7 +19,7 @@ import {
 /**
  * Input rules for camera sources. A network address must be on the venue's
  * own LAN, and nothing may carry a username or a password: a URL with
- * `user:pass@`, or a query with a password in it, is refused outright.
+ * `user:pass@`, or a path or query with a password in it, is refused outright.
  */
 
 const PRIVATE_IPV4 = [/^10\./, /^192\.168\./, /^172\.(1[6-9]|2\d|3[01])\./];
@@ -27,7 +27,8 @@ const IPV4 = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]
 const LABEL = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/i;
 const LAN_SUFFIXES = ['local', 'lan', 'home', 'internal', 'arpa'];
 const PATH = /^\/[A-Za-z0-9/_\-.?=&%:]*$/;
-const CREDENTIAL_WORDS = /(^|[?&])(user(name)?|pass(word)?|pwd|login|auth|token|key)=/i;
+/** Anywhere in the path, not only its query: some cameras write the sign-in into the path itself (/user=admin_password=…). */
+const CREDENTIAL_WORDS = /[/?&_](user(name)?|pass(word)?|pwd|login|auth|token|key)=/i;
 const SAFE_TEXT = /^[A-Za-z0-9 _.\-()#]*$/;
 
 /** A private IPv4 address, or a host name that only resolves inside a LAN. */
@@ -40,7 +41,7 @@ export function isLanHost(host: string): boolean {
 
 /** A stream path with nothing that signs in: no `@`, no scheme, no user or password parameter. */
 export const isCleanPath = (path: string): boolean =>
-  PATH.test(path) && !path.includes('@') && !path.includes('://') && !CREDENTIAL_WORDS.test(path.slice(path.indexOf('?') + 1));
+  PATH.test(path) && !path.includes('@') && !path.includes('://') && !CREDENTIAL_WORDS.test(path);
 
 const port = (label: string) =>
   z

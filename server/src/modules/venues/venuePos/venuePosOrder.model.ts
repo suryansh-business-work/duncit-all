@@ -76,6 +76,8 @@ export interface IPosPayment {
   amount_paise: number;
   status: PosPaymentStatus;
   client_op_id: string;
+  /** The items this payment was for, when the guests split by item; empty otherwise. */
+  line_ids: Types.ObjectId[];
   register_id: Types.ObjectId;
   shift_id: Types.ObjectId;
   /** The venue's Razorpay connection a UPI QR was opened on — checked and refunded on the same one. */
@@ -204,6 +206,7 @@ const paymentSchema = new Schema<IPosPayment>(
     amount_paise: { type: Number, required: true, min: 1 },
     status: { type: String, enum: POS_PAYMENT_STATUSES, required: true },
     client_op_id: { type: String, required: true },
+    line_ids: { type: [Schema.Types.ObjectId], default: [] },
     register_id: { type: Schema.Types.ObjectId, ref: 'VenueRegister', required: true },
     shift_id: { type: Schema.Types.ObjectId, ref: 'VenueShift', required: true },
     razorpay_integration_id: { type: Schema.Types.ObjectId, ref: 'PartnerIntegration', default: null },

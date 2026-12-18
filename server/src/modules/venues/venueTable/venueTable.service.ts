@@ -20,6 +20,7 @@ import {
 } from './venueTable.constants';
 import { tableHistory } from './venueTable.history';
 import { VenueTableModel } from './venueTable.model';
+import { openTableOrder } from './venueTable.openOrder';
 import { toTablePub } from './venueTable.pub';
 import { applyTableStatus } from './venueTable.status';
 import { VenueStaffTaskModel } from './venueStaffTask.model';
@@ -57,7 +58,7 @@ const saveSchema = z.object({
     .int({ error: 'Enter a whole number of seats' })
     .min(TABLE_SEATS_MIN, { error: `A table has at least ${TABLE_SEATS_MIN} seat` })
     .max(TABLE_SEATS_MAX, { error: `A table has at most ${TABLE_SEATS_MAX} seats` }),
-  sort: z.number().int({ error: 'Enter a whole number for the order' }).min(0).max(TABLE_SORT_MAX).default(0),
+  sort: z.number().int({ error: 'Enter a whole number for the order' }).min(0).max(TABLE_SORT_MAX).nullish(),
   automations: z
     .object({
       send_paid_to_kitchen: z.boolean().nullish(),
@@ -124,16 +125,24 @@ export const venueTableService = {
 
   /** One table with its recent history: seats filled and emptied, status changes, QR opened, orders placed and paid. */
   async get(ctx: GraphQLContext, idRaw: unknown, session: Session) {
-    const { table } = await tableFor(ctx, idRaw, session, 'VIEW_TABLES');
-    const tasks = await openTaskKinds(table.venue_id);
-    return { ...toTablePub(table, tasks.get(table._id.toHexString())), history: await tableHistory(table) };
+    const { table, actor } = await tableFor(ctx, idRaw, session, 'VIEW_TABLES');
+    const [tasks, openOrder, history] = await Promise.all([openTaskKinds(table.venue_id), openTableOrder(table, actor), tableHistory(table)]);
+    return { ...toTablePub(table, tasks.get(table._id.toHexString())), open_order: openOrder, history };
   },
 
   /** Add a table (no id) or change one. Its status, QR and history are never touched by a save. */
   async save(ctx: GraphQLContext, input: SaveTableInput, session: Session) {
     const parsed = parseInput(saveSchema, input);
     const actor = await requireVenueActor(ctx, parsed.venue_id, session, 'MANAGE_TABLES');
-    const fields = { label: parsed.label, label_key: parsed.label.toLowerCase(), area: parsed.area, floor: parsed.floor, seats: parsed.seats, sort: parsed.sort };
+    const fields = {
+      label: parsed.label,
+      label_key: parsed.label.toLowerCase(),
+      area: parsed.area,
+      floor: parsed.floor,
+      seats: parsed.seats,
+      // Left out, a table keeps its place in the order (a new one starts at 0).
+      ...(typeof parsed.sort === 'number' ? { sort: parsed.sort } : {}),
+    };
     const automations = Object.fromEntries(
       Object.entries(parsed.automations ?? {})
         .filter(([, value]) => typeof value === 'boolean')

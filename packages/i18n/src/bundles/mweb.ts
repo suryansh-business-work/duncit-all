@@ -5657,6 +5657,17 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       viewImage: 'View the photo of {name}',
       maxLines: 'One order can hold at most {max} different dishes.',
       trackOrder: 'Track your order {orderNo}',
+      // The guest's call from a table's own QR sticker (Venue Smart).
+      callStaff: {
+        atTable: 'You are at table {table}',
+        action: 'Call a staff member',
+        sent: 'A staff member is on the way.',
+        already: 'Staff already know. Someone will be with you soon.',
+        tooMany: 'You have called a few times. Wait a minute, then try again.',
+        off: 'This table is not taking staff calls right now. Please ask at the counter.',
+        invalid: 'This table’s QR no longer works. Please ask at the counter.',
+        failed: 'The call did not go through. Try again.',
+      },
       // A dish's struck-through MRP (display only — the price shown first is what is paid).
       savingPercent: '{pct}% off',
       savingAmount: '{amount} off',

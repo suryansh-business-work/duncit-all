@@ -767,6 +767,11 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "directory.clubAdminEditor.commissionHint": [
     "What Duncit takes from this admin's payout. 0 uses the platform default.",
   ],
+  // Venue Smart's Reports page opens on sales; a table's card also says for how long.
+  "venueSmartWebFloor.nav.insightsHint": [
+    "Visitors by hour and how your tables were used, over the period you pick",
+  ],
+  "venueSmartFloor.tables.open": ["{name}, {status}"],
   // The carrier bridge rings the agent first, then the contact.
   "crm.call.introCarrier": [
     "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",

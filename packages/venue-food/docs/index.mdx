@@ -37,6 +37,10 @@ exports:
   - 'posShiftTotals'
   - 'posExpectedCash'
   - 'posCashDifference'
+  - 'posSharesFor'
+  - 'posFirstShare'
+  - 'posShareItems'
+  - 'posItemsShare'
   - 'PosMathError'
 ---
 
@@ -69,7 +73,7 @@ lives below it:
   the tiles, orders by status, top dishes, the daily trend (inline SVG with a numbers table for
   screen readers) and recent feedback.
 - **`VenueFoodMenu`** — the menu editor: "serves food", the dishes (name, section, description,
-  price, food type, spice level, available today, photos), QR ordering (the switch, the discount,
+  price, optional barcode, food type, spice level, available today, photos), QR ordering (the switch, the discount,
   the venue's own GST) and the GST number on the food invoices. RHF + `makeFoodMenuSchema`, saved
   through `updateApprovedVenue`; a save re-opens the form on the server's copy, so a new dish keeps
   the id it was given. Only an approved venue's menu is edited here — before that it lives in the
@@ -182,6 +186,8 @@ refused with a `PosMathError` that names the field, never rounded into a bill.
 | `posDiscountPaise(subtotal, discount)` | an `AMOUNT`, or a `PERCENT` (two decimals) rounded half up, never above the subtotal |
 | `posBill({ lines, discount?, tax? })` | subtotal, discount, net, taxable, tax and the total; GST is backed out (`INCLUSIVE`) or added (`EXCLUSIVE`) exactly as a QR food order does |
 | `posSplitEqual` / `posSplitByAmount` / `posSplitByItems` | a split bill; the shares always add up to the total, odd paise go to the last or the largest remainders |
+| `posSharesFor(due)` / `posFirstShare(due, shares)` | the equal shares a till offers (`POS_SHARE_COUNTS`), and what the first guest of them pays |
+| `posShareItems(bill)` / `posItemsShare(bill, pickedIds)` | split by item: each live item and whether another payment already covers it, and what the guest who picked some of them pays (discount and tax shared the same way; the last guest clears the bill) |
 | `posCashChange(due, tendered)` / `posRemainingDue(total, paid)` | change to hand back; what is still due (overpaying is refused) |
 | `posShiftTotals(payments)` / `posExpectedCash(shift)` / `posCashDifference(counted, expected)` | a shift's money by method, the cash the drawer should hold, and how far the count is off |
 

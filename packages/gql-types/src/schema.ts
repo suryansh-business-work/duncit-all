@@ -56623,6 +56623,8 @@ export type Query = {
    * venues — the list is capped at 500 rows, these numbers are not.
    */
   venuePodsSummary: VenuePodSummary;
+  /** The counter's activity log, newest first: bills, payments, discounts, refunds, shifts, staff and register changes, with who did each. Owner or the manager's phone only. */
+  venuePosEvents: Array<VenuePosEvent>;
   /** The menu a register rings from: every dish with its station, sizes and modifiers, prices in paise, and what is sold out. */
   venuePosMenu: VenuePosMenu;
   /** One counter bill with its lines, payments, refunds and what its receipt prints. */
@@ -63904,6 +63906,13 @@ export type QueryVenuePodsSummaryArgs = {
 };
 
 
+export type QueryVenuePosEventsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenuePosMenuArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   venue_id: Scalars['ID']['input'];
@@ -64992,12 +65001,16 @@ export type RecordVenuePosCardPaymentInput = {
   /** The reference on the terminal's slip. */
   card_reference: Scalars['String']['input'];
   client_op_id: Scalars['String']['input'];
+  /** The items this share is for when the guests split by item; left out for any other payment. */
+  line_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   order_id: Scalars['ID']['input'];
 };
 
 export type RecordVenuePosCashPaymentInput = {
   amount_paise: Scalars['Int']['input'];
   client_op_id: Scalars['String']['input'];
+  /** The items this share is for when the guests split by item; left out for any other payment. */
+  line_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   order_id: Scalars['ID']['input'];
   tendered_paise: Scalars['Int']['input'];
 };
@@ -67155,7 +67168,7 @@ export type SaveVenueTableInput = {
   label: Scalars['String']['input'];
   /** 1 to 50. */
   seats: Scalars['Int']['input'];
-  /** 0 to 9999. */
+  /** 0 to 9999. Left out, the table keeps its place in the order; a new one gets 0. */
   sort?: InputMaybe<Scalars['Int']['input']>;
   venue_id: Scalars['ID']['input'];
 };
@@ -73790,6 +73803,8 @@ export type StartRecordedUserCallInput = {
 export type StartVenuePosUpiPaymentInput = {
   amount_paise: Scalars['Int']['input'];
   client_op_id: Scalars['String']['input'];
+  /** The items this share is for when the guests split by item; left out for any other payment. */
+  line_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   order_id: Scalars['ID']['input'];
 };
 
@@ -82604,6 +82619,8 @@ export type VenueFoodFeedbackRow = {
 /** One dish on a venue's food menu. */
 export type VenueFoodItem = {
   __typename?: 'VenueFoodItem';
+  /** Venue Smart POS: the barcode a register scans to add this dish. Null when it has none. */
+  barcode?: Maybe<Scalars['String']['output']>;
   /** The owner's own menu heading, e.g. 'Starters'. Blank lists under no heading. */
   category: Scalars['String']['output'];
   description: Scalars['String']['output'];
@@ -82633,6 +82650,8 @@ export type VenueFoodItem = {
 };
 
 export type VenueFoodItemInput = {
+  /** Up to 64 characters with no spaces, unique on the menu. An empty string clears it. */
+  barcode?: InputMaybe<Scalars['String']['input']>;
   category?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   diet?: InputMaybe<VenueFoodDiet>;
@@ -82651,7 +82670,7 @@ export type VenueFoodItemInput = {
   sizes?: InputMaybe<Array<VenueFoodSizeInput>>;
   sold_out?: InputMaybe<Scalars['Boolean']['input']>;
   spice_level?: InputMaybe<VenueFoodSpiceLevel>;
-  /** Venue Smart POS. Each of these four left out (or null) keeps what the dish has. */
+  /** Venue Smart POS. Each of these five left out (or null) keeps what the dish has. */
   station?: InputMaybe<VenueFoodStation>;
   /** At most venueRegistrationConfig.food_video_limit links: YouTube video links or uploaded clips. Omitted = none. */
   videos?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -83272,6 +83291,8 @@ export type VenueKot = {
   id: Scalars['ID']['output'];
   kot_no: Scalars['String']['output'];
   lines: Array<VenueKotLine>;
+  /** The bill's note for the kitchen. */
+  note?: Maybe<Scalars['String']['output']>;
   order_id: Scalars['ID']['output'];
   order_no: Scalars['String']['output'];
   order_type: VenuePosOrderType;
@@ -83657,6 +83678,8 @@ export type VenueOrdersBoardCard = {
   id: Scalars['ID']['output'];
   lines: Array<VenueOrdersBoardLine>;
   movable: Scalars['Boolean']['output'];
+  /** The whole order's note for the kitchen. */
+  note?: Maybe<Scalars['String']['output']>;
   order_id: Scalars['ID']['output'];
   order_no: Scalars['String']['output'];
   order_type?: Maybe<VenuePosOrderType>;
@@ -83829,6 +83852,8 @@ export type VenuePosDiscountKind =
 export type VenuePosDish = {
   __typename?: 'VenuePosDish';
   available: Scalars['Boolean']['output'];
+  /** The barcode a register scans to add this dish. Null when it has none. */
+  barcode?: Maybe<Scalars['String']['output']>;
   category: Scalars['String']['output'];
   diet: VenueFoodDiet;
   id: Scalars['ID']['output'];
@@ -83847,6 +83872,47 @@ export type VenuePosDishSize = {
   name: Scalars['String']['output'];
   price_paise: Scalars['Int']['output'];
 };
+
+/** One row of the counter's activity log. Rows are written by the server and never changed. */
+export type VenuePosEvent = {
+  __typename?: 'VenuePosEvent';
+  /** Who did it: Owner, Duncit staff, the device's name, or System. */
+  actor: Scalars['String']['output'];
+  /** The money it was about, in paise, when there is any. */
+  amount_paise?: Maybe<Scalars['Int']['output']>;
+  /** The manager whose PIN approved it, when one did. */
+  approved_by?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** The bill it was about, when there is one. */
+  order_no?: Maybe<Scalars['String']['output']>;
+  type: VenuePosEventType;
+};
+
+/** What a row of the counter's activity log records. */
+export type VenuePosEventType =
+  | 'DISCOUNT_APPLIED'
+  | 'LINE_VOIDED'
+  | 'OFFLINE_SYNCED'
+  | 'ORDER_CREATED'
+  | 'ORDER_MERGED'
+  | 'ORDER_PAID'
+  | 'ORDER_VOIDED'
+  | 'PAYMENT_CONFIRMED'
+  | 'PAYMENT_FAILED'
+  | 'PAYMENT_STARTED'
+  | 'REFUND_APPROVED'
+  | 'REFUND_FAILED'
+  | 'REFUND_PROCESSED'
+  | 'REFUND_REJECTED'
+  | 'REFUND_REQUESTED'
+  | 'REGISTER_SAVED'
+  | 'SHIFT_CLOSED'
+  | 'SHIFT_OPENED'
+  | 'STAFF_PIN_LOCKED'
+  | 'STAFF_PIN_SET'
+  | 'STAFF_REMOVED'
+  | 'STAFF_SAVED';
 
 export type VenuePosKotResult = {
   __typename?: 'VenuePosKotResult';
@@ -84053,6 +84119,8 @@ export type VenuePosPayment = {
   created_at: Scalars['String']['output'];
   failed_reason?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
+  /** The items it was for when the guests split by item; empty otherwise. */
+  line_ids: Array<Scalars['ID']['output']>;
   method: VenuePosPaymentMethod;
   qr_close_by?: Maybe<Scalars['String']['output']>;
   /** The UPI QR to show, while it can still be paid. */
@@ -84925,6 +84993,8 @@ export type VenueTableDetail = {
   id: Scalars['ID']['output'];
   label: Scalars['String']['output'];
   occupied_since?: Maybe<Scalars['String']['output']>;
+  /** The newest open or held bill at the table; null when there is none, or for a device that does not bill. */
+  open_order?: Maybe<VenueTableOpenOrder>;
   open_tasks: Array<VenueStaffTaskKind>;
   qr_token: Scalars['String']['output'];
   seats: Scalars['Int']['output'];
@@ -84971,6 +85041,16 @@ export type VenueTableList = {
   floors: Array<Scalars['String']['output']>;
   /** Live tables, by floor and the owner's order. */
   tables: Array<VenueTable>;
+};
+
+/** The bill open at a table: rung up at the counter and not paid or voided yet. */
+export type VenueTableOpenOrder = {
+  __typename?: 'VenueTableOpenOrder';
+  id: Scalars['ID']['output'];
+  order_no: Scalars['String']['output'];
+  /** OPEN or HELD. */
+  status: VenuePosOrderStatus;
+  total_paise: Scalars['Int']['output'];
 };
 
 /** Server-side table page for the shared table engine (venuesTable / myVenuesTable). */

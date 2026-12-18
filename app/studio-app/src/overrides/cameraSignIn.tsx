@@ -59,6 +59,9 @@ export const CameraSignInFields: CameraSignInFieldsComponent = ({ control }) => 
   );
 };
 
+/** This phone keeps sign-ins, so one read from a camera's QR fills the fields below. */
+export const keepsCameraSignIn: boolean = true;
+
 /** The name of what went wrong, never its message (a store error can echo what it was given). */
 const errorName = (error: unknown) => (error instanceof Error ? error.name : 'unknown');
 

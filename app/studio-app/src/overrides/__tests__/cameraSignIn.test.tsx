@@ -12,6 +12,7 @@ import { TABLE_CAMERA } from '@/venueSmart/cameras/__fixtures__/cameras';
 import {
   CameraSignInFields,
   forgetCameraSignIn,
+  keepsCameraSignIn,
   rememberCameraSignIn,
 } from '@/venueSmart/cameras/cameraSignIn';
 import {
@@ -54,6 +55,7 @@ function Fields() {
 
 describe('the sign-in fields', () => {
   it('asks for the camera username and a hidden password, kept only on this phone', () => {
+    expect(keepsCameraSignIn).toBe(true);
     renderWithProviders(<Fields />);
     expect(screen.getByLabelText('Camera username')).toBeTruthy();
     expect(screen.getByTestId('field-password').props.secureTextEntry).toBe(true);

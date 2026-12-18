@@ -62,11 +62,11 @@ jest.mock('@studio/dashboard/highlights', () => {
     },
   };
 });
-jest.mock('@/venueSmart/insights/VenueSmartLiveCard', () => {
+jest.mock('@/venueSmart/home/VenueSmartHome', () => {
   const { Text: RNText } = jest.requireActual('react-native');
   return {
-    VenueSmartLiveCard: ({ venueId }: { venueId: string | null }) => (
-      <RNText testID="venue-smart-live">{venueId ?? 'none'}</RNText>
+    VenueSmartHome: ({ venueId }: { venueId: string | null }) => (
+      <RNText testID="venue-smart-home">{venueId ?? 'none'}</RNText>
     ),
   };
 });
@@ -129,8 +129,8 @@ it('reads the picked venue’s earnings and figures for today', () => {
   expect(Date.parse(window.to) - Date.parse(window.from)).toBeLessThan(86_400_000);
   expect(screen.getByTestId('highlights-venue')).toHaveTextContent('v1');
   expect(screen.getByTestId('studio-earnings')).toBeTruthy();
-  // Venue Smart's live card leads the home, for the same picked venue.
-  expect(screen.getByTestId('venue-smart-live')).toHaveTextContent('v1');
+  // Venue Smart leads the home, for the same picked venue.
+  expect(screen.getByTestId('venue-smart-home')).toHaveTextContent('v1');
 });
 
 it('waits with no venue before one exists', () => {
@@ -138,7 +138,7 @@ it('waits with no venue before one exists', () => {
   renderWithProviders(<DashboardScreen />);
   expect(mockEarningsFor).toHaveBeenCalledWith('venue', expect.anything(), null);
   expect(screen.getByTestId('highlights-venue')).toHaveTextContent('none');
-  expect(screen.getByTestId('venue-smart-live')).toHaveTextContent('none');
+  expect(screen.getByTestId('venue-smart-home')).toHaveTextContent('none');
 });
 
 it('re-reads the dashboard when another period is picked', () => {
@@ -155,7 +155,7 @@ it.each(['host', 'club', 'brand'] as const)('%s: reads its own earnings, with no
   renderWithProviders(<DashboardScreen />);
   expect(mockEarningsFor).toHaveBeenCalledWith(id, expect.anything(), null);
   expect(screen.getByTestId(`highlights-${id}`)).toHaveTextContent('none');
-  expect(screen.queryByTestId('venue-smart-live')).toBeNull();
+  expect(screen.queryByTestId('venue-smart-home')).toBeNull();
 });
 
 it('shows the waiting card only while something waits', () => {

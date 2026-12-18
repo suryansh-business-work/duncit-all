@@ -124,6 +124,53 @@ describe('CountingView', () => {
   });
 });
 
+describe('Test the line', () => {
+  const step = () => screen.getByTestId('venue-smart-door-test-step');
+  /** The door has counted this many in and out since counting started. */
+  const walked = (inside: number, out: number) => {
+    const session = sessionOf();
+    mockSession.mockReturnValue({
+      ...session,
+      view: { ...session.view, totals: { ...session.view.totals, in: inside, out } },
+    });
+    screen.rerender(<CountingView camera={DOOR} token="device-session-token" onStop={onStop} />);
+  };
+
+  it('asks for a walk in, then out, counting only from when it began', () => {
+    show(sessionOf());
+    fireEvent.press(screen.getByTestId('venue-smart-door-test'));
+    expect(step()).toHaveTextContent('Walk in through the door.');
+    expect(screen.getByTestId('venue-smart-door-test-counts')).toHaveTextContent(
+      'In this test: 0 in, 0 out',
+    );
+    expect(screen.getByText(/added to today/)).toBeTruthy();
+    walked(4, 1);
+    expect(step()).toHaveTextContent(/walk out/);
+    expect(screen.getByTestId('venue-smart-door-test-counts')).toHaveTextContent(
+      'In this test: 1 in, 0 out',
+    );
+    walked(4, 2);
+    expect(step()).toHaveTextContent(/works/);
+    fireEvent.press(screen.getByTestId('venue-smart-door-test-end'));
+    expect(screen.queryByTestId('venue-smart-door-test-step')).toBeNull();
+    // A second test starts from now, not from the first one.
+    fireEvent.press(screen.getByTestId('venue-smart-door-test'));
+    expect(step()).toHaveTextContent('Walk in through the door.');
+  });
+
+  it('says the sides are swapped when a walk in counted as out', () => {
+    show(sessionOf());
+    fireEvent.press(screen.getByTestId('venue-smart-door-test'));
+    walked(3, 2);
+    expect(step()).toHaveTextContent(/swap/i);
+  });
+
+  it('is not offered for tables, which have no line', () => {
+    show(sessionOf(), TABLES);
+    expect(screen.queryByTestId('venue-smart-door-test')).toBeNull();
+  });
+});
+
 describe('the sync and power line', () => {
   it('says the rate and that the phone is charging, with nothing waiting', () => {
     show(sessionOf());

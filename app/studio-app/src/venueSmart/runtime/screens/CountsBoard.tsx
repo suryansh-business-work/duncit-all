@@ -6,6 +6,7 @@ import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
 import type { RuntimeCamera } from '../pipeline/cameraConfig';
 import type { PipelineView } from '../pipeline/useCountingPipeline';
+import { DoorTest } from './DoorTest';
 
 function BigCount({
   label,
@@ -24,7 +25,7 @@ function BigCount({
   );
 }
 
-/** The counts so far, big: in, out and inside now at a door; tables in use for a table camera. */
+/** The counts so far, big: in, out and inside now at a door, with a test of its line; tables in use for a table camera. */
 export function CountsBoard({
   camera,
   view,
@@ -69,6 +70,7 @@ export function CountsBoard({
       <Text fontSize={12} color="$muted" textAlign="center">
         {t('venueSmartCameras.runtime.counts.since')}
       </Text>
+      <DoorTest totals={view.totals} />
     </SurfaceCard>
   );
 }

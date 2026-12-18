@@ -59,6 +59,15 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({ params: { id: 'c2' } }),
 }));
 
+let mockScan: ((result: { data: string }) => void) | undefined;
+jest.mock('expo-camera', () => ({
+  useCameraPermissions: () => [{ granted: true, canAskAgain: true }, jest.fn()],
+  CameraView: ({ onBarcodeScanned }: { onBarcodeScanned: typeof mockScan }) => {
+    mockScan = onBarcodeScanned;
+    return null;
+  },
+}));
+
 const PASSWORD = 'Venue#2026';
 const DEVICES = { venueDevices: { management: [], local_ai: [CAMERA_PHONE, PROCESSOR] } };
 const next = () => fireEvent.press(screen.getByTestId('venue-smart-camera-next'));
@@ -116,6 +125,51 @@ it('keeps a network camera’s sign-in on this phone and never sends it', async 
   expect(sent).not.toContain(PASSWORD);
   expect(sent).not.toContain('username');
   expect(mockReplace).toHaveBeenCalledWith('VenueSmartCamera', { id: 'c9' });
+});
+
+it('adds a camera from its set-up QR, its password going only into this phone’s store', async () => {
+  const save = jest.fn(() => ({ saveVenueCameraSource: { id: 'c9' } }));
+  mockRequest.mockReset().mockImplementation(
+    answerFrom(
+      new Map<unknown, unknown>([
+        [VenueSmartDevicesDocument, DEVICES],
+        [SaveVenueSmartCameraDocument, save],
+      ]),
+    ),
+  );
+  renderWithProviders(<AddCameraScreen />);
+  pickKind(VenueCameraKind.Ip);
+  next();
+  fireEvent.press(screen.getByTestId(`venue-smart-camera-purpose-${VenueCameraPurpose.Entry}`));
+  next();
+  await screen.findByTestId('venue-smart-camera-device');
+  fireEvent.changeText(screen.getByTestId('field-name'), 'Gate');
+  fireEvent.press(screen.getByTestId('venue-smart-camera-device-d4'));
+  fireEvent.press(screen.getByTestId('venue-smart-camera-scan'));
+  act(() =>
+    mockScan?.({ data: 'rtsp://admin:Venue%232026@192.168.1.20:8554/Streaming/Channels/102' }),
+  );
+  expect(screen.getByTestId('field-password').props.value).toBe(PASSWORD);
+  await act(async () => next());
+
+  expect(mockStore.get('venue-smart-camera.192.168.1.20_8554')).toBe(
+    JSON.stringify({ username: 'admin', password: PASSWORD }),
+  );
+  expect(save).toHaveBeenCalledWith({
+    input: expect.objectContaining({
+      network: {
+        host: '192.168.1.20',
+        port: 8554,
+        path: '/Streaming/Channels/102',
+        channel: null,
+      },
+    }),
+  });
+  for (const calls of [mockRequest.mock.calls, jest.mocked(logs.mobileApp.warn).mock.calls]) {
+    const text = JSON.stringify(calls);
+    expect(text).not.toContain(PASSWORD);
+    expect(text).not.toContain('Venue%232026');
+  }
 });
 
 it('forgets the sign-in when the camera is deleted', async () => {

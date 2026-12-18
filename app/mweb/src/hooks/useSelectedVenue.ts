@@ -23,6 +23,19 @@ function storeVenueId(venueId: string): void {
   }
 }
 
+/** The venue a link names (`?venue=`), such as the POS link of one venue; null without one. */
+function readLinkedVenueId(): string | null {
+  return new URLSearchParams(globalThis.location.search).get('venue');
+}
+
+/** A linked venue becomes the remembered one, so the next page keeps it. */
+function firstVenueId(): string | null {
+  const linked = readLinkedVenueId();
+  if (!linked) return readStoredVenueId();
+  storeVenueId(linked);
+  return linked;
+}
+
 export interface SelectedVenue<T extends SwitchableVenue> {
   /** The venue every venue page shows — null only while there is none. */
   venue: T | null;
@@ -32,14 +45,14 @@ export interface SelectedVenue<T extends SwitchableVenue> {
 }
 
 /**
- * The venue the Venue Options page selected, carried to every venue page.
+ * The venue the Venue Options page selected (or a link names), carried to every venue page.
  *
  * The pick is the shared `pickVenue` rule over the owner's list, so a stored id
  * that names a venue no longer in the list (deleted, another account on this
  * browser, or filtered out by the page) falls back to the default safely.
  */
 export function useSelectedVenue<T extends SwitchableVenue>(venues: readonly T[]): SelectedVenue<T> {
-  const [storedId, setStoredId] = useState<string | null>(readStoredVenueId);
+  const [storedId, setStoredId] = useState<string | null>(firstVenueId);
   const venue = pickVenue(venues, storedId);
   const selectVenue = useCallback((venueId: string) => {
     storeVenueId(venueId);

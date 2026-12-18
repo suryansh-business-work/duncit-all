@@ -10,6 +10,7 @@ const VENUES = [
 ];
 
 afterEach(() => {
+  globalThis.history.replaceState(null, '', '/');
   localStorage.clear();
   vi.restoreAllMocks();
 });
@@ -29,6 +30,20 @@ describe('useSelectedVenue', () => {
 
     const next = renderHook(() => useSelectedVenue(VENUES));
     expect(next.result.current.venueId).toBe('v-old');
+  });
+
+  it('opens on the venue a link names, over the remembered one, and remembers it', () => {
+    localStorage.setItem(SELECTED_VENUE_KEY, 'v-new');
+    globalThis.history.replaceState(null, '', '/venues/smart/pos?venue=v-old');
+    const { result } = renderHook(() => useSelectedVenue(VENUES));
+    expect(result.current.venueId).toBe('v-old');
+    globalThis.history.replaceState(null, '', '/venues/plans');
+    expect(renderHook(() => useSelectedVenue(VENUES)).result.current.venueId).toBe('v-old');
+  });
+
+  it('falls back safely when the link names a venue that is not the owner’s', () => {
+    globalThis.history.replaceState(null, '', '/venues/smart/pos?venue=someone-else');
+    expect(renderHook(() => useSelectedVenue(VENUES)).result.current.venueId).toBe('v-draft');
   });
 
   it('falls back safely when the remembered venue is no longer the owner\'s', () => {

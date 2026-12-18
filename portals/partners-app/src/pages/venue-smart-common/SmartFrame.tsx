@@ -5,6 +5,7 @@ import { FOOD_OWNER_VENUES } from '@duncit/venue-food';
 import { parseApiError } from '@duncit/utils';
 import StudioPageHeader from '../../components/studio/StudioPageHeader';
 import VenueStudioBody from '../../components/venue/VenueStudioBody';
+import VenuePlanLock from './VenuePlanLock';
 
 interface Props {
   title: string;
@@ -27,7 +28,13 @@ export default function SmartFrame({ title, hint, testId, children }: Readonly<P
     <Stack spacing={2.5} sx={{ width: '100%' }} data-testid={`${testId}-page`}>
       <StudioPageHeader title={title} hint={hint} />
       <VenueStudioBody venues={data?.myVenues} loading={loading} errorAlert={errorAlert}>
-        {(venue) => <Fragment key={venue.id}>{children(venue.id)}</Fragment>}
+        {(venue) => (
+          <Fragment key={venue.id}>
+            <VenuePlanLock venueId={venue.id} tool={testId}>
+              {children(venue.id)}
+            </VenuePlanLock>
+          </Fragment>
+        )}
       </VenueStudioBody>
     </Stack>
   );

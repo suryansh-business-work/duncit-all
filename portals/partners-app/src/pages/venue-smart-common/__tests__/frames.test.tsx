@@ -4,6 +4,8 @@ import type { ReactElement } from 'react';
 import { VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
 import { renderWithProviders } from '../../../__tests__/render';
 import { scriptedLink, STAY_PENDING, type ScriptedAnswer, type SentOperation } from '../../../__tests__/groupC-link';
+import VenuePlansPage from '../../venue-plans-page';
+import VenueSmartPosPage from '../../venue-smart-pos-page/VenueSmartPosPage';
 import VenueSmartCameraPage from '../../venue-smart-cameras-page/VenueSmartCameraPage';
 import VenueSmartCamerasPage from '../../venue-smart-cameras-page/VenueSmartCamerasPage';
 import VenueSmartDevicesPage from '../../venue-smart-devices-page/VenueSmartDevicesPage';
@@ -19,6 +21,20 @@ const venues = {
 const flags = (...on: VenueSmartFlagKey[]) => ({
   publicFeatureFlags: Object.values(VENUE_SMART_FLAGS).map((key) => ({ __typename: 'PublicFeatureFlag', key, enabled: on.includes(key) })),
 });
+
+const planStatus = {
+  __typename: 'VenuePlanStatus',
+  venue_id: 'venue-1',
+  plan: 'FREE',
+  status: 'FREE',
+  features: [],
+  starts_at: null,
+  ends_at: null,
+  days_left: null,
+  last_plan: null,
+  requested_plan: null,
+  payment_pending: false,
+};
 
 interface Mount {
   route: string;
@@ -48,6 +64,34 @@ describe('Venue Smart pages on the Partners console', () => {
     // Every flag is off here, so the tool, mounted for Blue Kettle, shows its calm notice.
     expect(await screen.findByTestId(`${testId}-off`)).toBeTruthy();
     expect(screen.getByTestId('venue-picker')).toHaveProperty('value', 'venue-1');
+  });
+
+  it('a tool the venue’s plan lacks: names the plan and leads to the plans page', async () => {
+    const sent: SentOperation[] = [];
+    mount(<VenueSmartPosPage />, {
+      route: '/venues/smart/pos',
+      on: [VENUE_SMART_FLAGS.POS],
+      answers: { VenuePlanStatus: { venuePlanStatus: planStatus } },
+      sent,
+    });
+    expect((await screen.findByTestId('plan-locked')).textContent).toContain('This is part of the Smart plan');
+    expect(sent.find((op) => op.name === 'VenuePlanStatus')?.variables).toEqual({ venue_id: 'venue-1' });
+    fireEvent.click(screen.getByRole('button', { name: 'See plans' }));
+    expect(screen.getByTestId('location').textContent).toContain('/venues/plans');
+  });
+
+  it('Plans: the picked venue’s plan, with this console’s own address for its POS link', async () => {
+    mount(<VenuePlansPage />, {
+      route: '/venues/plans',
+      answers: {
+        VenuePlanList: { venuePlans: [] },
+        VenuePlanStatus: { venuePlanStatus: planStatus },
+        VenuePlanPayments: { venuePlanPurchases: [] },
+      },
+    });
+    expect(screen.getByRole('heading', { name: 'Plans' })).toBeTruthy();
+    expect((await screen.findByTestId('plan-status')).textContent).toContain('Free');
+    expect(screen.getByRole('link', { name: `${globalThis.location.origin}/venues/smart/pos?venue=venue-1` })).toBeTruthy();
   });
 
   it('says why the venues did not load, and mounts no tool', async () => {

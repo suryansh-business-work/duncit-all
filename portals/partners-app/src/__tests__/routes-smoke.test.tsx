@@ -85,6 +85,7 @@ const ROUTES = [
   '/venues/smoke-id/availability',
   '/venues/earnings',
   '/venues/publish',
+  '/venues/plans',
   '/host',
   '/host/options',
   '/host/dashboard',

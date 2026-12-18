@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import VenuePlansPage from './VenuePlansPage';
 import { VenueSmartKitchenPage, VenueSmartPosPage, VenueSmartPosSettingsPage } from './counterPages';
 import {
   VenueSmartCameraPage,
@@ -9,10 +10,11 @@ import {
   VenueSmartTablesPage,
 } from './floorPages';
 
-/** The Venue Smart pages mWeb draws — the Studio catalogue's `smart` group, plus one table's and one camera's own page. */
-export type VenueSmartTool = 'pos' | 'kitchen' | 'pos-settings' | 'tables' | 'table' | 'devices' | 'cameras' | 'camera' | 'insights';
+/** The Venue Smart pages mWeb draws — the Studio catalogue's `smart` group, plus one table's and one camera's own page, and the plans. */
+export type VenueSmartTool = 'plans' | 'pos' | 'kitchen' | 'pos-settings' | 'tables' | 'table' | 'devices' | 'cameras' | 'camera' | 'insights';
 
 const PAGES: Readonly<Record<VenueSmartTool, ComponentType>> = {
+  plans: VenuePlansPage,
   pos: VenueSmartPosPage,
   kitchen: VenueSmartKitchenPage,
   'pos-settings': VenueSmartPosSettingsPage,

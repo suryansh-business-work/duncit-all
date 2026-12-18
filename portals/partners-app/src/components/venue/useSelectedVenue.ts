@@ -26,6 +26,19 @@ function writeStored(venueId: string) {
   }
 }
 
+/** The venue a link names (`?venue=`), such as the POS link of one venue; null without one. */
+function readLinkedVenueId(): string | null {
+  return new URLSearchParams(globalThis.location.search).get('venue');
+}
+
+/** A linked venue becomes the remembered one, so the next page keeps it. */
+function firstVenueId(): string | null {
+  const linked = readLinkedVenueId();
+  if (!linked) return readStored();
+  writeStored(linked);
+  return linked;
+}
+
 export interface SelectedVenue<T extends SwitchableVenue> {
   venue: T | null;
   venueId: string | null;
@@ -33,12 +46,12 @@ export interface SelectedVenue<T extends SwitchableVenue> {
 }
 
 /**
- * The venue every Venue Studio page opens on: the one the partner picked last
+ * The venue every Venue Studio page opens on: the one the link names, the one the partner picked last
  * (on any venue page), or — with nothing picked, or a stored id that names a
  * venue no longer theirs — the shared default (`pickVenue`).
  */
 export function useSelectedVenue<T extends SwitchableVenue>(venues: readonly T[]): SelectedVenue<T> {
-  const [stored, setStored] = useState<string | null>(readStored);
+  const [stored, setStored] = useState<string | null>(firstVenueId);
   const venue = pickVenue(venues, stored);
   const selectVenue = useCallback((venueId: string) => {
     setStored(venueId);

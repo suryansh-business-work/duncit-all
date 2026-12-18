@@ -54,7 +54,7 @@ vi.mock('@duncit/logs', async (importOriginal) => ({
   logs: { portal: { venues: { warn: mocks.warn } } },
 }));
 
-import VenueKitInterestsTable from '../../../src/pages/venue-kit/VenueKitInterestsTable';
+import VenueKitInterestsTable from '../../../src/pages/venue-plans/VenueKitInterestsTable';
 
 const ROW: Row = {
   id: 'i1',

@@ -7,15 +7,22 @@ import { VENUE_DETAILS, type AdminVenueDetails } from './queries';
 import VenueOverviewCard from './VenueOverviewCard';
 import VenuePodsTab from './VenuePodsTab';
 import { useTranslation } from '@duncit/app-settings';
+import { logs } from '@duncit/logs';
 import { BannerKitPanel, PodBannersPanel } from '@duncit/shell';
+import { useUserData } from '@duncit/user-context';
+import { canRecordVenuePlanPayment } from '@duncit/utils';
+import { AdminVenuePlan } from '@duncit/venue-smart/plans';
+import { urlConfigs } from '../../config/url-configs';
 
 // Slot Availability + Account Health are not applicable to onboarded venue
 // details and are intentionally not shown here.
-type VenueTab = 'overview' | 'pods' | 'bannerKit' | 'banners';
+type VenueTab = 'overview' | 'plan' | 'pods' | 'bannerKit' | 'banners';
 type Translate = ReturnType<typeof useTranslation>['t'];
 
 const venueTabs = (t: Translate): DuncitTabItem<VenueTab>[] => [
   { value: 'overview', label: t('onboarding.venueDetails.overview'), testId: 'venue-details-tab-overview' },
+  // The venue's yearly plan: choosing it, its payment, its POS link and what it used.
+  { value: 'plan', label: t('venuePlans.console.tab'), testId: 'venue-details-tab-plan' },
   { value: 'pods', label: t('shell.nav.pods'), testId: 'venue-details-tab-pods' },
   // What the venue's pod banners are made from, and making them for its next pods.
   { value: 'bannerKit', label: t('shell.bannerKit.title'), testId: 'venue-details-tab-bannerKit' },
@@ -26,6 +33,7 @@ export default function VenueDetailsPage() {
   const { t } = useTranslation();
   const { venueId = '' } = useParams<{ venueId: string }>();
   const navigate = useNavigate();
+  const { user } = useUserData();
   // Also the deep link: /venues/:id?selectedtab=pods opens the Pods tab from
   // the Onboarded Venues table's pod-count button.
   const tabs = useTabParam<VenueTab>({ items: venueTabs(t), fallback: 'overview' });
@@ -64,6 +72,15 @@ export default function VenueDetailsPage() {
 
             <Box {...tabPanelProps('venue-details', tab)}>
               {tab === 'overview' && <VenueOverviewCard venue={venue} />}
+
+              {tab === 'plan' && (
+                <AdminVenuePlan
+                  venueId={venue.id}
+                  posOrigin={urlConfigs.partnersAppUrl}
+                  canRecord={canRecordVenuePlanPayment(user?.roles)}
+                  logger={logs.portal.onboarding}
+                />
+              )}
 
               {tab === 'pods' && <VenuePodsTab venueId={venue.id} />}
 

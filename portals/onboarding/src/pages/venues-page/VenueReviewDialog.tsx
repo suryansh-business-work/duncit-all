@@ -12,6 +12,10 @@ import {
 import { DuncitButton } from '@duncit/buttons';
 import { StatusChip, type StatusColorMap } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
+import { logs } from '@duncit/logs';
+import { useUserData } from '@duncit/user-context';
+import { canRecordVenuePlanPayment } from '@duncit/utils';
+import { VenuePlanChooser } from '@duncit/venue-smart/plans';
 import VenueReviewSummary from './VenueReviewSummary';
 import VenueSettingsPanels from './VenueSettingsPanels';
 
@@ -47,6 +51,7 @@ export default function VenueReviewDialog({
   onSaved,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { user } = useUserData();
 
   return (
     <Dialog open={!!active} onClose={onClose} fullWidth maxWidth="sm" data-testid="venue-review-dialog">
@@ -92,6 +97,9 @@ export default function VenueReviewDialog({
             helperText={t('onboarding.venues.commaSeparatedTagsForThisApproved')}
             fullWidth
           />
+
+          {/* The plan the venue is onboarded on: it starts when its payment is received. */}
+          {active && <VenuePlanChooser key={active.id} venueId={active.id} canRecord={canRecordVenuePlanPayment(user?.roles)} logger={logs.portal.onboarding} />}
 
           <VenueSettingsPanels venue={active} onSaved={onSaved} />
         </Stack>

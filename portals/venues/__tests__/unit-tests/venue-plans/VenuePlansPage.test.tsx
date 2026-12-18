@@ -3,13 +3,14 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * The Venue Kit page composes three parts with their own specs; here they are
- * stand-ins, and what is checked is the page's own job: the counts, and that a
- * new registration or a status change refreshes both the list and the counts.
+ * The Plans page composes the price cards and the list of Venue Kit requests,
+ * each with its own specs; here they are stand-ins, and what is checked is the
+ * page's own job: who may change a price, the counts, and that a status change
+ * refreshes both the list and the counts.
  */
 const mocks = vi.hoisted(() => ({
   summary: { data: undefined as unknown, refetch: vi.fn() },
-  registered: null as null | (() => void),
+  roles: undefined as string[] | undefined,
   changed: null as null | (() => void),
   tableRefetch: vi.fn(),
   logError: vi.fn(),
@@ -20,15 +21,12 @@ vi.mock('@duncit/logs', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/logs')>()),
   logs: { portal: { venues: { error: mocks.logError } } },
 }));
-vi.mock('../../../src/pages/venue-kit/VenueKitPlanCard', () => ({ default: () => <div data-testid="plan-card" /> }));
-vi.mock('../../../src/pages/venue-kit/interest-form', () => ({
-  useVenueKitOtp: (onRegistered: () => void) => {
-    mocks.registered = onRegistered;
-    return { state: {}, actions: {} };
-  },
-  VenueKitInterestForm: () => <div data-testid="interest-form" />,
+vi.mock('@duncit/user-context', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/user-context')>()),
+  useUserData: () => ({ user: mocks.roles ? { roles: mocks.roles } : null }),
 }));
-vi.mock('../../../src/pages/venue-kit/VenueKitInterestsTable', () => ({
+vi.mock('@duncit/venue-smart/plans', () => ({ PlanPrices: ({ canEdit }: { canEdit: boolean }) => <div data-testid="plan-prices" data-edit={String(canEdit)} /> }));
+vi.mock('../../../src/pages/venue-plans/VenueKitInterestsTable', () => ({
   INTEREST_STATUSES: ['NEW', 'CONTACTED', 'CONVERTED', 'NOT_INTERESTED'],
   default: ({ refetchRef, onChanged }: { refetchRef: { current: (() => void) | null }; onChanged: () => void }) => {
     refetchRef.current = mocks.tableRefetch;
@@ -37,7 +35,7 @@ vi.mock('../../../src/pages/venue-kit/VenueKitInterestsTable', () => ({
   },
 }));
 
-import VenueKitPage from '../../../src/pages/venue-kit';
+import VenuePlansPage from '../../../src/pages/venue-plans';
 
 const SUMMARY = {
   total: 5,
@@ -52,21 +50,31 @@ const SUMMARY = {
 
 beforeEach(() => {
   mocks.summary = { data: { venueKitInterestSummary: SUMMARY }, refetch: vi.fn().mockResolvedValue({}) };
+  mocks.roles = ['ONBOARDING_MANAGER'];
   vi.clearAllMocks();
 });
 afterEach(cleanup);
 
-describe('VenueKitPage', () => {
-  it('lays out the plan, the form and the list under the console heading', () => {
-    render(<VenueKitPage />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Venue Kit' })).toBeTruthy();
-    expect(screen.getByTestId('plan-card')).toBeTruthy();
-    expect(screen.getByTestId('interest-form')).toBeTruthy();
+describe('VenuePlansPage', () => {
+  it('shows the prices, then the Venue Kit requests', () => {
+    render(<VenuePlansPage />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Plans' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Venue Kit requests' })).toBeTruthy();
     expect(screen.getByTestId('interests-table')).toBeTruthy();
   });
 
+  it.each([
+    [['SUPER_ADMIN'], 'true'],
+    [['ONBOARDING_MANAGER'], 'false'],
+    [undefined, 'false'],
+  ])('lets only a Super Admin change a price (%o)', (roles, edit) => {
+    mocks.roles = roles;
+    render(<VenuePlansPage />);
+    expect(screen.getByTestId('plan-prices').dataset.edit).toBe(edit);
+  });
+
   it('counts every interested venue by status and by proved mobile', () => {
-    render(<VenueKitPage />);
+    render(<VenuePlansPage />);
     expect(screen.getByText('Interested: 5')).toBeTruthy();
     expect(screen.getByText('Mobile verified: 2')).toBeTruthy();
     expect(screen.getByText('New: 3')).toBeTruthy();
@@ -75,23 +83,22 @@ describe('VenueKitPage', () => {
 
   it('reads zero everywhere before the counts arrive', () => {
     mocks.summary = { data: undefined, refetch: vi.fn() };
-    render(<VenueKitPage />);
+    render(<VenuePlansPage />);
     expect(screen.getByText('Interested: 0')).toBeTruthy();
     expect(screen.getByText('Contacted: 0')).toBeTruthy();
   });
 
-  it('refreshes the list and the counts after a registration or a status change', async () => {
-    render(<VenueKitPage />);
-    mocks.registered?.();
+  it('refreshes the list and the counts after a status change', async () => {
+    render(<VenuePlansPage />);
     mocks.changed?.();
-    expect(mocks.tableRefetch).toHaveBeenCalledTimes(2);
-    expect(mocks.summary.refetch).toHaveBeenCalledTimes(2);
+    expect(mocks.tableRefetch).toHaveBeenCalledTimes(1);
+    expect(mocks.summary.refetch).toHaveBeenCalledTimes(1);
   });
 
   it('logs a counts refresh that fails rather than dropping it', async () => {
     mocks.summary = { data: { venueKitInterestSummary: SUMMARY }, refetch: vi.fn().mockRejectedValue(new Error('down')) };
-    render(<VenueKitPage />);
-    mocks.registered?.();
+    render(<VenuePlansPage />);
+    mocks.changed?.();
     await waitFor(() => expect(mocks.logError).toHaveBeenCalledWith('venueKit', 'summary', expect.objectContaining({ reason: 'down' })));
   });
 });

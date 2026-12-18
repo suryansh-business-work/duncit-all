@@ -17,6 +17,10 @@ import {
   type FoodAccountMode,
 } from '@duncit/venue-food';
 import { VenueRentalDesk } from '@duncit/venue-rentals';
+import { AdminVenuePlan } from '@duncit/venue-smart/plans';
+import { useUserData } from '@duncit/user-context';
+import { canRecordVenuePlanPayment } from '@duncit/utils';
+import { urlConfigs } from './config/url-configs';
 
 /** The table-id prefix the food desk's tables remember their columns under in this console. */
 const SURFACE = 'venues';
@@ -31,6 +35,8 @@ const OWNER_ACCOUNT: FoodAccountMode = { kind: 'status' };
  * They are tabs of the record, selected through the URL like the record's own.
  * The menu tab is there for every venue, because it is where food is switched
  * on; an editor may also change the GST number on the food invoices there.
+ * Plan & usage is the venue's yearly plan: its payment, its POS link, what it
+ * used and what its AI cost (@duncit/venue-smart/plans).
  * The Rented Items tab is the venue's rental desk (@duncit/venue-rentals).
  * Cancelling an order refunds the guest, which the server keeps to the platform
  * governors (and the owner), so a console editor is not offered the button.
@@ -38,8 +44,17 @@ const OWNER_ACCOUNT: FoodAccountMode = { kind: 'status' };
 export default function VenueRecordPage() {
   const { t } = useTranslation();
   const { canGovern } = useConsoleAccess();
+  const { user } = useUserData();
+  const canRecord = canRecordVenuePlanPayment(user?.roles);
   const foodTabs = useCallback(
     (venue: AdminVenueDetail): VenueDetailsExtraTab[] => [
+      {
+        value: 'plan',
+        label: t('venuePlans.console.tab'),
+        render: () => (
+          <AdminVenuePlan key={venue.id} venueId={venue.id} posOrigin={urlConfigs.partnersAppUrl} canRecord={canRecord} logger={logs.portal.venues} />
+        ),
+      },
       {
         value: 'foodMenu',
         label: t('venueFoodOwner.menu.title'),
@@ -98,7 +113,7 @@ export default function VenueRecordPage() {
         render: () => <PodBannersPanel key={venue.id} filter={{ field: 'venue_id', value: venue.id }} />,
       },
     ],
-    [t, canGovern],
+    [t, canGovern, canRecord],
   );
   return <VenueDetailsPage extraTabs={foodTabs} />;
 }

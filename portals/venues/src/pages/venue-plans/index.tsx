@@ -1,22 +1,25 @@
 import { useCallback, useRef } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Card, CardContent, Chip, Grid, Stack, Typography } from '@mui/material';
+import { Chip, Grid, Stack, Typography } from '@mui/material';
 import { logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
+import { useUserData } from '@duncit/user-context';
 import { parseApiError } from '@duncit/utils';
-import { VenueKitInterestForm, useVenueKitOtp } from './interest-form';
+import { PlanPrices } from '@duncit/venue-smart/plans';
 import VenueKitInterestsTable, { INTEREST_STATUSES } from './VenueKitInterestsTable';
-import VenueKitPlanCard from './VenueKitPlanCard';
 import { VENUE_KIT_SUMMARY } from './queries';
 
+/** Plan prices are national, so the server lets only a Super Admin change them. */
+const PRICE_EDITOR = 'SUPER_ADMIN';
+
 /**
- * Venues console → Venue Kit. The kit is coming soon on its annual plan only;
- * this is the plan as the website shows it, the same interest form venues fill
- * on duncit.com/venue-kit (for a venue that calls in), and the list of every
- * venue that registered, with where the team has taken each one.
+ * Venues console → Plans: the four yearly plans with their prices, and every
+ * venue that asked for the Venue Kit before it became part of Smart, with where
+ * the team has taken each one. One venue's plan is on the venue's own page.
  */
-export default function VenueKitPage() {
+export default function VenuePlansPage() {
   const { t } = useTranslation();
+  const { user } = useUserData();
   const refetchTable = useRef<(() => void) | null>(null);
   const summary = useQuery(VENUE_KIT_SUMMARY, { fetchPolicy: 'cache-and-network' });
   const { refetch } = summary;
@@ -29,36 +32,26 @@ export default function VenueKitPage() {
     });
   }, [refetch]);
 
-  const otp = useVenueKitOtp(refreshList);
   const countOf = (status: string) => counts?.by_status.find((row) => row.status === status)?.count ?? 0;
 
   return (
     <Stack spacing={3}>
       <div>
         <Typography variant="h4" component="h1">
-          {t('venueKit.console.title')}
+          {t('venuePlans.console.pageTitle')}
         </Typography>
-        <Typography color="text.secondary">{t('venueKit.console.subtitle')}</Typography>
+        <Typography color="text.secondary">{t('venuePlans.console.pageSubtitle')}</Typography>
       </div>
 
-      <VenueKitPlanCard />
-
-      <Card variant="outlined">
-        <CardContent>
-          <Typography variant="h6" component="h2">
-            {t('venueKit.console.registerHeading')}
-          </Typography>
-          <Typography color="text.secondary" sx={{ mb: 2 }}>
-            {t('venueKit.console.registerIntro')}
-          </Typography>
-          <VenueKitInterestForm state={otp.state} actions={otp.actions} />
-        </CardContent>
-      </Card>
+      <PlanPrices canEdit={(user?.roles ?? []).includes(PRICE_EDITOR)} logger={logs.portal.venues} />
 
       <Stack spacing={1.5}>
-        <Typography variant="h6" component="h2">
-          {t('venueKit.console.interestsHeading')}
-        </Typography>
+        <div>
+          <Typography variant="h6" component="h2">
+            {t('venuePlans.console.kitHeading')}
+          </Typography>
+          <Typography color="text.secondary">{t('venuePlans.console.kitIntro')}</Typography>
+        </div>
         <Grid container spacing={1} component="ul" aria-live="polite" sx={{ listStyle: 'none', p: 0, m: 0 }}>
           <Grid component="li">
             <Chip color="primary" label={`${t('venueKit.console.total')}: ${counts?.total ?? 0}`} />

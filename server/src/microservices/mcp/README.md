@@ -279,6 +279,36 @@ Allowed for SUPER_ADMIN and CRM_MANAGER (checked by the resolver).
 The derived `crm_crm_leads_to_move` and `crm_move_crm_leads` (which needs `mcp_confirm` too) stay on the
 `crm` connector. `search_crm_leads` finds leads across types.
 
+### Strategic Onboarding (`tools/onboarding/`, `onboarding` category)
+
+Onboarding › Strategic Onboarding as tools, on the gateway and the `onboarding` connector. They call the
+same GraphQL operations as the Onboarding portal, the CRM portal and app, and User Management, so the
+roles, the city rule, the checks and the audit log are the same. Reading is for SUPER_ADMIN,
+ONBOARDING_MANAGER, CRM_MANAGER and CITY_ADMIN (their own city, no contacts); everything marked *staff*
+is for the first three. With `strategic_onboarding` switched off every one of them is refused.
+Research runs on the server, so no browser has to stay open.
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `strategic_list_anchors` | `strategicAnchorsTable` | Onboarded hosts, venues or communities to research around. |
+| `strategic_resolve_location` | `resolveStrategicLocation` | Staff, writes, asks Google. Finds where a record is, in a fixed order of sources; `resolved: false` means nothing was found. |
+| `strategic_start_research` | `startStrategicResearch` | Staff, writes, searches Google and Instagram. Answers at once with a research per anchor. |
+| `strategic_get_research_status` | `strategicResearchJob` | Progress, counts, what the sources refused, AI tokens and cost. |
+| `strategic_get_research_results` | `strategicResultsTable` | What one research found, with the portal's filters and paging. |
+| `strategic_get_nearby_partners` | `strategicResultsTable` | Only partners already onboarded with Duncit, nearest first. Starts no research. |
+| `strategic_get_connections` | `strategicResultsTable` | Every known connection, from all researches: partners, CRM leads and pending records. |
+| `strategic_get_map_network` | `strategicMapNetwork` | Coordinates and distances of the anchor and its connections. |
+| `strategic_get_partner_contact` | `strategicContact` | Staff. Contacts with their sources; each read is written to the audit log. |
+| `strategic_calculate_compatibility` | `calculateStrategicCompatibility` | Staff, writes. Scores a pair both ways; never the Lead Quality Score. |
+| `strategic_get_score_evidence` | `strategicScoreEvidence` | Why a pair scored what it did, and what is not proven. |
+| `strategic_check_duplicates` | `strategicDuplicates` | Staff. Whether a business is already a CRM lead or waiting in the research queue. Nothing is saved. |
+| `strategic_sync_crm` | `syncStrategicCrm` | Staff, needs `mcp_confirm`. CREATED, LINKED, PENDING, REVIEW or FAILED, with the reason. |
+| `strategic_refresh_research` | `refreshStrategicResearch` | Staff, writes, searches again; one anchor, or one result of it. |
+| `strategic_schedule_research` | `scheduleStrategicResearch` | Staff, needs `mcp_confirm`: every run spends searches and AI tokens. |
+| `strategic_cancel_research` | `cancelStrategicResearch` | Staff, needs `mcp_confirm`. Keeps what was found. |
+| `strategic_retry_research` | `retryStrategicResearch` | Staff, writes. Carries a stopped research on from where it was. |
+| `strategic_export_report` | `strategicExport` | Staff. PDF or Excel as a private link for 10 minutes; written to the audit log. |
+
 ### Uploads (`/uploads/mcp`, derived from GraphQL)
 
 The Uploads console (uploads.duncit.com): every file uploaded anywhere — images, videos, documents,

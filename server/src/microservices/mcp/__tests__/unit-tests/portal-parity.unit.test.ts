@@ -104,10 +104,13 @@ const SLACK_ALERTS = 'packages/slack/src/mui/queries.ts';
 /** The Learning editor Support's Learnings and the Website console's Apps › Learning videos both render. */
 const TUTORIAL_FORM = 'packages/tutorial-form/src';
 
+/** The Strategic Network tab and results the Onboarding, CRM and Admin consoles mount (@duncit/strategic-network). */
+const STRATEGIC = 'packages/strategic-network/src';
+
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   // A user's Chats tab is the CRM console's own section, mounted from its source.
   // A user's Verification tab mounts the trail table from @duncit/verification/logs.
-  { connector: 'admin', sources: ['portals/admin/src', 'portals/crm/src/components/social-chats', VERIFICATION_LOGS], atLeast: 50 },
+  { connector: 'admin', sources: ['portals/admin/src', 'portals/crm/src/components/social-chats', VERIFICATION_LOGS, STRATEGIC], atLeast: 50 },
   { connector: 'ads', sources: ['portals/ads-portal/src'], atLeast: 3 },
   { connector: 'ai', sources: ['portals/ai/src', MODEL_PICKERS, AUTOMATION_BUILDER], atLeast: 25 },
   { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
@@ -135,7 +138,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'marketing', sources: ['portals/marketing/src', 'portals/communications/src/pages/whatsapp-page/aisensy.queries.ts'], atLeast: 100 },
   { connector: 'mcp', sources: ['portals/mcp/src'], atLeast: 6 },
   // Verification › Logs is the trail table from @duncit/verification/logs.
-  { connector: 'onboarding', sources: ['portals/onboarding/src', VERIFICATION_LOGS], atLeast: 40 },
+  { connector: 'onboarding', sources: ['portals/onboarding/src', VERIFICATION_LOGS, STRATEGIC], atLeast: 40 },
   { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP, CLUB_HOSTS], atLeast: 65 },
   { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
   { connector: 'products', sources: ['portals/products/src', STUDIO_FLAGS], atLeast: 35 },

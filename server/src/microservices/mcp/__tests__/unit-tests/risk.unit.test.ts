@@ -266,6 +266,14 @@ describe('reachesOutside', () => {
     expect(reachesOutside('MUTATION', 'triggerE2eRun')).toBe(true);
   });
 
+  it.each(['resolveStrategicLocation', 'startStrategicResearch', 'refreshStrategicResearch', 'retryStrategicResearch', 'scheduleStrategicResearch'])('flags %s: it asks Google or Instagram', (field) => {
+    expect(reachesOutside('MUTATION', field)).toBe(true);
+  });
+
+  it('does not flag the strategic mutations that stay inside Duncit', () => {
+    for (const field of ['cancelStrategicResearch', 'calculateStrategicCompatibility', 'saveStrategicShortlist', 'updateStrategicSettings']) expect(reachesOutside('MUTATION', field)).toBe(false);
+  });
+
   it('does not flag mutations that only change Duncit data', () => {
     expect(reachesOutside('MUTATION', 'createPod')).toBe(false);
     expect(reachesOutside('MUTATION', 'deletePod')).toBe(false);

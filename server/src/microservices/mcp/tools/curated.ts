@@ -24,6 +24,8 @@ import {
 import { calculateLeadQualityScoreTool, recalculateLeadScoresTool, verifyLeadEvidenceTool } from './crm/lead-scoring.tools';
 import { listCrmLeadsToMoveTool, moveCrmLeadsTool } from './crm/lead-move.tools';
 import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, previewLeadQualityRecalculationTool } from './crm/lead-intel.tools';
+import { STRATEGIC_READ_TOOLS } from './onboarding/strategic-read.tools';
+import { STRATEGIC_RESEARCH_TOOLS } from './onboarding/strategic-research.tools';
 import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketing/social-media.tools';
 import { getSocialVideoFramesTool } from './marketing/social-frames.tool';
 import { mobileReleaseReadinessTool } from './tech/mobile-release.tool';
@@ -75,6 +77,9 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   getSocialProfileIntelligenceTool,
   getLeadVerificationDiagnosticsTool,
   previewLeadQualityRecalculationTool,
+  // Onboarding › Strategic Onboarding: research, results, scores, contacts and CRM sync.
+  ...STRATEGIC_READ_TOOLS,
+  ...STRATEGIC_RESEARCH_TOOLS,
   // Marketing › Social: the posts' actual pictures and video stills, as native MCP images.
   getSocialPostMediaTool,
   getSocialPostsMediaBatchTool,

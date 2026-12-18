@@ -298,6 +298,11 @@ const CONFIRM_FIELDS = new Set([
   'waStartAiTagging',
   // Rescores every CRM lead of a type with the new scoring model.
   'publishCrmLeadQualityConfig',
+  // Strategic Onboarding: adds or links a CRM lead by hand, spends searches and AI tokens
+  // again and again, and changes how every connection is scored.
+  'syncStrategicCrm',
+  'scheduleStrategicResearch',
+  'updateStrategicSettings',
   // Takes leads out of one CRM list and files them under another lead type.
   'moveCrmLeads',
   // Replaces a lead type's pipeline: removed stages' leads move to another stage
@@ -572,6 +577,12 @@ const OUTWARD_FIELDS = new Set([
   'runCompetitorAnalysis',
   'createCompetitor',
   'addCompetitorCandidate',
+  // Strategic Onboarding: these search Google and Instagram, or ask Google where a place is.
+  'resolveStrategicLocation',
+  'startStrategicResearch',
+  'refreshStrategicResearch',
+  'retryStrategicResearch',
+  'scheduleStrategicResearch',
   // Followers: asks the network for its list, or queues messages that go out on it.
   'readSocialFollowers',
   'queueSocialFollowerMessages',

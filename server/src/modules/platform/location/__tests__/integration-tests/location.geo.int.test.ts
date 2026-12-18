@@ -14,7 +14,7 @@ import { Types } from 'mongoose';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
 import { LocationModel } from '../../location.model';
-import { distanceKm, locationPoint, pointResolver } from '../../location.geo';
+import { distanceKm, geocodeAddress, locationPoint, pointResolver } from '../../location.geo';
 
 const envValue = getRuntimeEnvValue as jest.Mock;
 const warn = logs.server.warn as jest.Mock;
@@ -172,5 +172,63 @@ describe('pointResolver', () => {
     await pointResolver()(id, 'bandra');
     expect(findById).toHaveBeenCalledTimes(3);
     findById.mockRestore();
+  });
+});
+
+describe('geocodeAddress', () => {
+  const ADDRESS = '12 Vibhuti Khand, Lucknow';
+  const part = (long_name: string, ...types: string[]) => ({ long_name, types });
+  const answer = (over: Record<string, unknown>) => fetchSpy.mockResolvedValueOnce(geocodeReply({ status: 'OK', results: [{ geometry: { location: { lat: 26.85, lng: 81 } }, ...over }] }));
+
+  it('reads the point, how exact it is and the parts of the address Google returned', async () => {
+    answer({
+      formatted_address: '12 Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010, India',
+      types: ['street_address'],
+      address_components: [
+        part('Lucknow', 'locality', 'political'),
+        part('Lucknow Division', 'administrative_area_level_2', 'political'),
+        part('Lucknow District', 'administrative_area_level_3', 'political'),
+        part('Uttar Pradesh', 'administrative_area_level_1', 'political'),
+        part('226010', 'postal_code'),
+      ],
+    });
+    expect(await geocodeAddress(ADDRESS)).toEqual({
+      point: { lat: 26.85, lng: 81 },
+      precision: 'EXACT',
+      address: '12 Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010, India',
+      city: 'Lucknow',
+      district: 'Lucknow District',
+      state: 'Uttar Pradesh',
+      postal_code: '226010',
+    });
+    expect(String(fetchSpy.mock.calls[0][0])).toContain(`address=${encodeURIComponent(ADDRESS)}`);
+  });
+
+  it('falls back to the wider district, and leaves blank what Google did not say', async () => {
+    answer({ types: ['premise'], address_components: [part('Lucknow Division', 'administrative_area_level_2')] });
+    expect(await geocodeAddress(ADDRESS)).toMatchObject({ address: '', city: '', district: 'Lucknow Division', state: '', postal_code: '' });
+    answer({ types: ['premise'] });
+    expect(await geocodeAddress(ADDRESS)).toMatchObject({ precision: 'EXACT', district: '' });
+  });
+
+  it.each([
+    ['a building', { types: ['premise'] }, 'EXACT'],
+    ['only a guess at the building', { types: ['premise'], partial_match: true }, 'AREA'],
+    ['a street or a locality', { types: ['sublocality', 'political'] }, 'AREA'],
+    ['a whole city', { types: ['locality', 'political'] }, 'CITY'],
+    ['nothing said', {}, 'CITY'],
+  ])('%s is as exact as it is', async (_what, over, precision) => {
+    answer(over);
+    expect((await geocodeAddress(ADDRESS))?.precision).toBe(precision);
+  });
+
+  it('answers nothing for a blank address, with no key, or when Google does not know it', async () => {
+    expect(await geocodeAddress('  ')).toBeNull();
+    envValue.mockResolvedValueOnce('');
+    expect(await geocodeAddress(ADDRESS)).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockResolvedValueOnce(geocodeReply({ status: 'ZERO_RESULTS' }));
+    expect(await geocodeAddress(ADDRESS)).toBeNull();
+    expect(warn).toHaveBeenCalledWith('location-geo', 'geocode', expect.objectContaining({ status: 'ZERO_RESULTS' }));
   });
 });

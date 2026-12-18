@@ -7,6 +7,7 @@ import { organizeMediaStep } from '@modules/platform/upload/mediaOrganizer.step'
 import { verifyEmailWave } from '@modules/crm/emailVerification/emailVerification.step';
 import { recalcLeadQualityStep } from '@modules/crm/leadQuality/leadQuality.recalcStep';
 import { discoverLeadsStep } from '@modules/crm/leadResearch/leadResearch.discoveryStep';
+import { strategicResearchStep } from '@modules/crm/strategic/strategic.step';
 import { clickstreamDeleteStep } from '@modules/platform/analytics/clickstream/data/clickstreamDeletion.step';
 import {
   BackgroundJobModel,
@@ -44,6 +45,7 @@ const STEPS: Readonly<Record<BackgroundJobKind, JobStep>> = {
   LEAD_QUALITY_RECALC: recalcLeadQualityStep,
   LEAD_DISCOVERY: discoverLeadsStep,
   CLICKSTREAM_DELETE: clickstreamDeleteStep,
+  STRATEGIC_RESEARCH: strategicResearchStep,
 };
 
 const scheduled = new Set<string>();

@@ -17,7 +17,7 @@ import { discoveryReader } from '@modules/crm/marketing/igLeads/igLead.discovery
 import { askForJson } from '@modules/crm/marketing/social/social.llm';
 import { LeadCandidateModel } from '../../leadResearch.model';
 import { leadDiscoveryService } from '../../leadResearch.discovery';
-import { discoverLeadsStep, nameFromTitle } from '../../leadResearch.discoveryStep';
+import { discoverLeadsStep, instagramInput, nameFromTitle, placeInput, withAiEvidence } from '../../leadResearch.discoveryStep';
 
 /**
  * A lead discovery: planned, run one search at a time as a background job,
@@ -119,6 +119,16 @@ describe('discoverLeadsStep', () => {
     expect(read).toHaveBeenCalledTimes(1);
   });
 
+  it('asks the AI nothing when its evidence was not wanted, and still saves what it found', async () => {
+    const view = await leadDiscoveryService.start(asha, { lead_type: 'VENUE_LEAD', city: 'Lucknow', target_count: 5, sources: ['GOOGLE_MAPS'] });
+    await BackgroundJobModel.updateOne({ _id: view.id }, { $set: { 'params.ai_evidence': false } });
+    (searchPlaces as jest.Mock).mockResolvedValue([barn]);
+    ask.mockClear();
+    await discoverLeadsStep(await jobOf(view.id));
+    expect(ask).not.toHaveBeenCalled();
+    expect(await LeadCandidateModel.findOne({ job_id: view.id }).lean()).toMatchObject({ name: 'The Barn Cafe' });
+  });
+
   it('reports a blocked search and carries on', async () => {
     const view = await leadDiscoveryService.start(asha, { lead_type: 'VENUE_LEAD', city: 'Lucknow', sources: ['GOOGLE_MAPS', 'INSTAGRAM'] });
     (searchPlaces as jest.Mock).mockRejectedValue(new Error('Serper quota exhausted'));
@@ -156,5 +166,54 @@ describe('nameFromTitle', () => {
   it('takes the name off an Instagram search title', () => {
     expect(nameFromTitle('Paws & Play (@pawsandplay) • Instagram photos and videos')).toBe('Paws & Play');
     expect(nameFromTitle('')).toBe('');
+  });
+});
+
+describe('what a find becomes', () => {
+  const asked = { city: 'Lucknow', locality: 'Gomti Nagar', category: 'cafe' };
+
+  it('a listing keeps its own category, phone and website, and a link to itself', () => {
+    expect(placeInput({ ...barn, website: 'https://barn.in/' }, asked)).toMatchObject({
+      name: 'The Barn Cafe',
+      city: 'Lucknow',
+      area: 'Gomti Nagar',
+      category: 'Cafe',
+      phones: ['09876543210'],
+      website: 'https://barn.in/',
+      instagram: '',
+      sources: [{ kind: 'GOOGLE_MAPS', url: barn.maps_url, text: expect.stringContaining('Rated 4.5 from 120 reviews') }],
+    });
+  });
+
+  it('a bare listing takes the category asked for and a search link, and claims nothing it does not say', () => {
+    const bare = placeInput({ ...barn, phone: '', website: '', category: '', rating: null, rating_count: null, maps_url: '' }, asked);
+    expect(bare).toMatchObject({ category: 'cafe', phones: [], website: '', instagram: '' });
+    expect(bare.sources?.[0]).toMatchObject({ url: expect.stringMatching(/^https:\/\/www\.google\.com\/maps\/search\/The%20Barn%20Cafe/), text: `The Barn Cafe. ${barn.address}` });
+    expect(placeInput({ ...barn, rating: null }, asked).sources?.[0].text).toContain('Rated ? from 120 reviews');
+  });
+
+  it('an Instagram hit nobody could read is named from its title, else from its handle', () => {
+    const titled = instagramInput({ username: 'claywork', snippet: 'Clay Work (@claywork) hello@claywork.in' }, null, asked);
+    expect(titled).toMatchObject({ name: 'Clay Work', instagram: 'claywork', description: '', website: '', emails: ['hello@claywork.in'], prefetched: undefined });
+    expect(instagramInput({ username: 'claywork', snippet: '' }, null, asked).name).toBe('claywork');
+  });
+});
+
+describe('withAiEvidence', () => {
+  it('with nothing found there is nothing to ask', async () => {
+    ask.mockClear();
+    expect(await withAiEvidence([], 'VENUE_LEAD', 'test')).toEqual({ inputs: [], note: '' });
+    expect(ask).not.toHaveBeenCalled();
+  });
+
+  it('gives each find its own evidence, and says when the AI did not answer', async () => {
+    const inputs = [{ name: 'No Sources' }, placeInput(barn, { city: 'Lucknow', locality: '', category: '' })];
+    ask.mockResolvedValueOnce({ leads: [{ lead: 2, items: [{ key: 'capacity', verdict: 'MET', source: 'S1', quote: 'Rated 4.5 from 120 reviews' }] }] });
+    const read = await withAiEvidence(inputs, 'VENUE_LEAD', 'test');
+    expect(read.inputs.map((input) => input.evidence?.length)).toEqual([0, 1]);
+    ask.mockRejectedValueOnce(new Error('AI off'));
+    const silent = await withAiEvidence(inputs, 'VENUE_LEAD', 'test');
+    expect(silent.note).toContain('AI off');
+    expect(silent.inputs.every((input) => input.evidence?.length === 0)).toBe(true);
   });
 });

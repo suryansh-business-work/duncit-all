@@ -65,7 +65,10 @@ async function unqueued<T>(rows: T[], keyOf: (row: T) => string): Promise<T[]> {
   return rows.filter((row) => !queued.has(keyOf(row)));
 }
 
-function instagramInput(hit: ProfileHit, profile: DiscoveredProfile | null, params: DiscoveryParams): SaveInput {
+/** What a search was asked for, as far as a found lead inherits it. */
+export type SearchPlace = Pick<DiscoveryParams, 'city' | 'locality' | 'category'>;
+
+export function instagramInput(hit: ProfileHit, profile: DiscoveredProfile | null, params: SearchPlace): SaveInput {
   const publicText = [profile?.bio ?? '', hit.snippet].filter(Boolean).join('\n');
   const name = profile?.name || nameFromTitle(hit.snippet) || hit.username;
   return {
@@ -83,7 +86,7 @@ function instagramInput(hit: ProfileHit, profile: DiscoveredProfile | null, para
   };
 }
 
-function placeInput(place: PlaceHit, params: DiscoveryParams): SaveInput {
+export function placeInput(place: PlaceHit, params: SearchPlace): SaveInput {
   const handle = /instagram\.com/i.test(place.website) ? instagramHandleOf(place.website) : '';
   const listing = [
     place.title,
@@ -121,11 +124,11 @@ async function placeInputs(query: string, params: DiscoveryParams): Promise<Save
 }
 
 /** Let the AI point at evidence in each candidate's public text (quotes are checked word for word). */
-async function withAiEvidence(inputs: SaveInput[], params: DiscoveryParams, jobId: string): Promise<{ inputs: SaveInput[]; note: string }> {
-  if (!params.ai_evidence || inputs.length === 0) return { inputs, note: '' };
-  const config = await leadQualityConfigService.published(params.lead_type);
+export async function withAiEvidence(inputs: SaveInput[], lead_type: QualityLeadType, detail: string): Promise<{ inputs: SaveInput[]; note: string }> {
+  if (inputs.length === 0) return { inputs, note: '' };
+  const config = await leadQualityConfigService.published(lead_type);
   const leads = inputs.map((input) => ({ name: input.name, city: input.city ?? '', sources: input.sources ?? [] }));
-  const { decisions, note } = await readEvidence(leads, enabledItems(config), `discovery ${jobId}`);
+  const { decisions, note } = await readEvidence(leads, enabledItems(config), detail);
   return { inputs: inputs.map((input, index) => ({ ...input, evidence: decisions[index] ?? [] })), note };
 }
 
@@ -139,7 +142,7 @@ async function runTask(task: DiscoveryTask, params: DiscoveryParams, job: LeanBa
   const failures: JobRowFailure[] = [];
   const reader = task.source === 'INSTAGRAM' ? await discoveryReader() : null;
   const found = task.source === 'INSTAGRAM' ? await instagramInputs(task.query, params, reader) : await placeInputs(task.query, params);
-  const { inputs, note } = await withAiEvidence(found, params, String(job._id));
+  const { inputs, note } = params.ai_evidence ? await withAiEvidence(found, params.lead_type, `discovery ${String(job._id)}`) : { inputs: found, note: '' };
   if (note) failures.push({ id: `${task.source}: ${task.query}`, message: note });
   if (inputs.length === 0) return { inc: { 'params.stats.found': found.length }, failures };
   const actor: QualityActor = { id: job.actor.id, name: job.actor.email };

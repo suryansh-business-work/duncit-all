@@ -82,6 +82,9 @@ export interface PlaceHit {
   rating_count: number | null;
   /** The listing on Google Maps, built from its customer id. */
   maps_url: string;
+  /** Google's own pin for the listing; absent when the answer carried none. */
+  lat?: number;
+  lng?: number;
 }
 
 interface SerperPlaces {
@@ -94,10 +97,17 @@ interface SerperPlaces {
     rating?: number;
     ratingCount?: number;
     cid?: string;
+    latitude?: number;
+    longitude?: number;
   }>;
 }
 
 const finite = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+
+/** The listing's pin, only when both halves came. */
+function pinOf(lat: number | null, lng: number | null): { lat: number; lng: number } | null {
+  return lat === null || lng === null ? null : { lat, lng };
+}
 
 /** Google Maps listings for a query ("dog cafe Indiranagar Bengaluru"), in Google's order. */
 export async function searchPlaces(query: string): Promise<PlaceHit[]> {
@@ -113,6 +123,7 @@ export async function searchPlaces(query: string): Promise<PlaceHit[]> {
       rating: finite(place.rating),
       rating_count: finite(place.ratingCount),
       maps_url: place.cid ? `https://www.google.com/maps?cid=${encodeURIComponent(place.cid)}` : '',
+      ...pinOf(finite(place.latitude), finite(place.longitude)),
     }));
 }
 

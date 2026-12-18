@@ -221,6 +221,12 @@ export const OPENAI_TASKS = {
     description: 'Reads the public text of leads a discovery job found and marks the Lead Quality Score items it proves, quoting the source.',
     when_off: 'Candidates are still saved and scored from the automatic checks; their other items stay pending for a person or MCP to verify.',
   },
+  'crm.strategic_facts': {
+    label: 'Strategic Onboarding fact reader',
+    module: 'CRM',
+    description: 'Reads public pages about a host, venue or community for Onboarding › Strategic Onboarding and copies out the events, prices, capacity, booking page and address they state, each with the exact words.',
+    when_off: 'Research still finds, maps and scores partners nearby; their events, prices and capacity are shown as missing evidence.',
+  },
   'crm.email_mjml': {
     label: 'CRM email template MJML',
     module: 'CRM',

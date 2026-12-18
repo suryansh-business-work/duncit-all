@@ -724,3 +724,26 @@ describe('lead deletion takes the lead’s logos and images with it', () => {
     expect(await CrmLeadMediaModel.countDocuments()).toBe(1);
   });
 });
+
+describe('the Duncit partner a lead became', () => {
+  const partnerOf = (type: string, partner_id = 'p-1') => ({ onboarded_partner: { type, partner_id, completed_at: new Date(), linked_at: new Date() } });
+
+  it('is absent on an ordinary lead, and any number of those may exist', async () => {
+    const leads = [await VenueLeadModel.create(venueInput()), await VenueLeadModel.create(venueInput())];
+    for (const { _id } of leads) expect(await VenueLeadModel.findById(_id).lean()).not.toHaveProperty('onboarded_partner');
+  });
+
+  it('a repeated completion cannot make a second venue or host lead for one partner', async () => {
+    const lead = await VenueLeadModel.create(venueInput(partnerOf('VENUE')));
+    expect(await VenueLeadModel.findById(lead._id).lean()).toMatchObject({ onboarded_partner: { type: 'VENUE', partner_id: 'p-1', user_id: null } });
+    await expect(VenueLeadModel.create(venueInput(partnerOf('VENUE')))).rejects.toMatchObject({ code: 11000 });
+    await HostLeadModel.create({ host_name: 'Ravi', ...partnerOf('HOST') });
+    await expect(HostLeadModel.create({ host_name: 'Ravi', ...partnerOf('HOST') })).rejects.toMatchObject({ code: 11000 });
+    expect(await HostLeadModel.create({ host_name: 'Meera', ...partnerOf('HOST', 'p-2') })).toBeTruthy();
+  });
+
+  it('must say which partner and of which kind', async () => {
+    await expect(VenueLeadModel.create(venueInput(partnerOf('BRAND')))).rejects.toThrow(/onboarded_partner.type/);
+    await expect(VenueLeadModel.create(venueInput(partnerOf('VENUE', '')))).rejects.toThrow(/onboarded_partner.partner_id/);
+  });
+});

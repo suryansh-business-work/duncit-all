@@ -40,6 +40,7 @@ export const GROUP_FLAGS: readonly FlagSeed[] = [
   group(FLAG_GROUP.AI, "AI", "AI features members see, such as Ask Duncit."),
   group(FLAG_GROUP.APP, "App", "How the apps behave as apps: update prompts, maintenance banner, Tour Guide and the language switcher."),
   group(FLAG_GROUP.LEGAL, "Legal & Contracts", "The ways a partner can sign a contract: draw, type or upload."),
+  group(FLAG_GROUP.ONBOARDING, "Onboarding", "How the Duncit team finds and onboards hosts, venues and communities: Strategic Onboarding and its CRM sync."),
   group(FLAG_GROUP.STUDIO_VENUE, "Venue Studio", "Every Venue Studio option in the Partner app, mobile web and the mobile app."),
   group(FLAG_GROUP.STUDIO_HOST, "Host Studio", "Every Host Studio option in the Partner app, mobile web and the mobile app."),
   group(FLAG_GROUP.STUDIO_BRAND, "Brand Studio", "Every Brand Studio option in the Partner app, mobile web and the mobile app."),
@@ -47,6 +48,24 @@ export const GROUP_FLAGS: readonly FlagSeed[] = [
 ];
 
 const ON_EVERY_APP = "in the mobile app, mobile web and the Partner app";
+
+/** Onboarding's flags. Staff tools only: no member or partner app reads them. */
+export const ONBOARDING_FLAGS: readonly FlagSeed[] = [
+  {
+    key: "strategic_onboarding",
+    name: "Strategic Onboarding",
+    description:
+      "AI research around an onboarded host, venue or community, with its map, scores and contacts, in the Onboarding portal, the CRM, the Duncit CRM app, User Management and MCP. Off, the pages say the feature is unavailable, the server refuses it and scheduled research waits.",
+    enabled: true,
+  },
+  {
+    key: "strategic_crm_sync",
+    name: "Strategic CRM Sync",
+    description:
+      "Add qualified leads found by Strategic Onboarding to the CRM, and link each partner who finishes onboarding to their CRM lead. Off, research still runs but nothing is written to the CRM; finished onboardings are remembered and linked when it is switched back on.",
+    enabled: true,
+  },
+];
 
 /** Support's micro flags, seeded ON so nothing a member uses today disappears. */
 export const SUPPORT_FLAGS: readonly FlagSeed[] = [
@@ -148,6 +167,7 @@ export const FLAG_PARENT: Readonly<Record<string, string | null>> = {
   legal_sign_draw: FLAG_GROUP.LEGAL,
   legal_sign_type: FLAG_GROUP.LEGAL,
   legal_sign_upload: FLAG_GROUP.LEGAL,
+  ...Object.fromEntries(ONBOARDING_FLAGS.map((seed) => [seed.key, FLAG_GROUP.ONBOARDING])),
   ...Object.fromEntries(SUPPORT_FLAGS.map((seed) => [seed.key, FLAG_GROUP.SUPPORT])),
   ...Object.fromEntries(VENUE_SMART_FLAGS.map((seed) => [seed.key, FLAG_GROUP.STUDIO_VENUE])),
   ...Object.fromEntries(appStudioParents),

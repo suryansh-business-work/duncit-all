@@ -16,6 +16,7 @@ export const FLAG_GROUP = {
   AI: "ai",
   APP: "app",
   LEGAL: "legal",
+  ONBOARDING: "onboarding",
   STUDIO_VENUE: "studio_venue",
   STUDIO_HOST: "studio_host",
   STUDIO_BRAND: "studio_brand",

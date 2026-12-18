@@ -18,6 +18,12 @@ import {
 const MAX_SELECTED = 500;
 /** How many of a person's jobs the header drawer lists. */
 const DRAWER_LIMIT = 50;
+/**
+ * A strategic research is followed on its own page, which says far more than
+ * "rows done". It stays out of the drawer because Duncit CRM apps already on
+ * phones read this list and have no words for a kind they were not built with.
+ */
+const OWN_SCREEN_KIND = 'STRATEGIC_RESEARCH';
 
 export interface StartBulkDeleteInput {
   table: string;
@@ -128,7 +134,7 @@ export const backgroundJobService = {
   },
 
   async mine(user: AuthUser) {
-    const docs = await BackgroundJobModel.find({ 'actor.id': user.id, dismissed_at: null })
+    const docs = await BackgroundJobModel.find({ 'actor.id': user.id, dismissed_at: null, kind: { $ne: OWN_SCREEN_KIND } })
       .sort({ created_at: -1 })
       .limit(DRAWER_LIMIT)
       .lean<Array<BackgroundJobFields & { _id: unknown }>>();

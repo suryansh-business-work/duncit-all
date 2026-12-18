@@ -8,6 +8,7 @@ import SectionHeader from '../../../components/SectionHeader';
 import { usePricing } from '../../../hooks/usePricing';
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { PublicVenue } from '../queries';
+import FoodCallStaff from './FoodCallStaff';
 import FoodCartBar from './FoodCartBar';
 import FoodCartSheet from './FoodCartSheet';
 import FoodLicenceNote from './FoodLicenceNote';
@@ -49,6 +50,7 @@ function Section({ venue, onRefresh }: Readonly<Props>) {
         <SectionHeader testId="venue-food-menu-header" title={t('mweb.venueFood.menuTitle')} />
         <FoodRatingBadge venueId={venue.id} />
       </Stack>
+      <FoodCallStaff venueId={venue.id} />
       <FoodRunningOrders venueId={venue.id} />
       {ordering.closed && (
         <Alert severity="info" data-testid="venue-food-closed">

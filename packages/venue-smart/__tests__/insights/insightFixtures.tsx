@@ -32,6 +32,26 @@ export function TextDateField({ label, value, onChange, onBlur, required, disabl
   );
 }
 
+/** What was sold over a period. */
+export const sales = (over: Record<string, unknown> = {}) =>
+  q({
+    venueSalesReport: {
+      total_paise: 450_000,
+      refunds_paise: 20_000,
+      paid_orders: 12,
+      average_order_paise: 37_500,
+      vs_previous_pct: 12.4,
+      by_method: [
+        { method: 'UPI', paise: 300_000 },
+        { method: 'CASH', paise: 150_000 },
+        { method: 'CARD', paise: 0 },
+      ],
+      ...over,
+    },
+  });
+
+export const currency = q({ publicFinanceSettings: { currency_symbol: '₹' } });
+
 /** Visitors as the server counts them over a period. */
 export const footfall = (over: Record<string, unknown> = {}) =>
   q({

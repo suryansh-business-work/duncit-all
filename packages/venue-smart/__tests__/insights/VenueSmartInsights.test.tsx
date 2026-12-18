@@ -4,7 +4,7 @@ import { VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
 import { VenueSmartInsights } from '../../src/insights';
 import { makeHost, mountFloor, sentAs, serverError, STAY_PENDING, VENUE, type ScriptedResult, type SentOperation } from '../common/floor';
 import type { ScriptedAnswer } from '../pos/scriptedLink';
-import { appSettings, floorStats, footfall, NOW, TextDateField } from './insightFixtures';
+import { appSettings, currency, floorStats, footfall, NOW, sales, TextDateField } from './insightFixtures';
 
 const { FOOTFALL, REPORTS, TABLES, TABLE_MONITORING } = VENUE_SMART_FLAGS;
 
@@ -13,7 +13,7 @@ const mount = ({ answers = {}, flags = [REPORTS, FOOTFALL, TABLES], sent = [] }:
   mountFloor(<VenueSmartInsights venueId={VENUE} {...host} DateField={TextDateField} />, {
     flags,
     sent,
-    answers: { PublicAppSettings: appSettings, VenueSmartFootfall: footfall(), VenueSmartFloorStats: floorStats(), ...answers },
+    answers: { PublicAppSettings: appSettings, FoodMenuCurrency: currency, VenueSmartSalesReport: sales(), VenueSmartFootfall: footfall(), VenueSmartFloorStats: floorStats(), ...answers },
   });
   return host;
 };
@@ -25,6 +25,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe('Reports tool: switched on and off', () => {
@@ -33,6 +34,7 @@ describe('Reports tool: switched on and off', () => {
     mount({ flags: [FOOTFALL, TABLES], sent });
     expect(await screen.findByTestId('venue-smart-insights-off')).toBeInTheDocument();
     expect(sentAs(sent, 'VenueSmartFootfall')).toHaveLength(0);
+    expect(sentAs(sent, 'VenueSmartSalesReport')).toHaveLength(0);
   });
 
   it('waits on a spinner while the flag list is still coming', () => {
@@ -40,11 +42,13 @@ describe('Reports tool: switched on and off', () => {
     expect(screen.getByTestId('venue-smart-insights-loading')).toBeInTheDocument();
   });
 
-  it('says there is nothing to show while neither counting nor tables are on', async () => {
+  it('shows sales alone while neither counting nor tables are on, and asks for nothing else', async () => {
     const sent: SentOperation[] = [];
     mount({ flags: [REPORTS], sent });
-    expect(await screen.findByTestId('insights-empty')).toHaveTextContent('Nothing to show yet');
+    expect(await screen.findByTestId('sales-total')).toHaveTextContent('Sales₹4,500');
+    expect(screen.getByTestId('report-download')).toBeInTheDocument();
     expect(screen.queryByTestId('footfall')).toBeNull();
+    expect(sent.map((op) => op.name)).not.toContain('VenueSmartFootfall');
     expect(screen.queryByTestId('floor')).toBeNull();
     expect(sent.map((op) => op.name)).not.toContain('VenueSmartFloorStats');
   });
@@ -53,7 +57,90 @@ describe('Reports tool: switched on and off', () => {
     mount({ flags: [REPORTS, TABLE_MONITORING] });
     expect(await screen.findByTestId('floor-in-use')).toHaveTextContent('3 of 10');
     expect(screen.queryByTestId('footfall')).toBeNull();
-    expect(screen.queryByTestId('insights-empty')).toBeNull();
+  });
+});
+
+describe('Reports tool: sales', () => {
+  it('reads today by its day and compares it with yesterday', async () => {
+    const sent: SentOperation[] = [];
+    mount({ sent });
+    await waitFor(() => expect(screen.getByTestId('sales-total')).toHaveTextContent('Sales₹4,500'));
+    expect(screen.getByTestId('sales-orders')).toHaveTextContent('Paid orders12');
+    expect(screen.getByTestId('sales-average')).toHaveTextContent('₹375');
+    expect(screen.getByTestId('sales-trend')).toHaveTextContent('Up 12% on yesterday');
+    expect(sentAs(sent, 'VenueSmartSalesReport')).toEqual([{ venue_id: VENUE, from: '2026-12-17', to: '2026-12-17', tz: 'Asia/Kolkata' }]);
+  });
+
+  it('compares a longer period with the days before it', async () => {
+    const sent: SentOperation[] = [];
+    mount({ sent, answers: { VenueSmartSalesReport: sales({ vs_previous_pct: -8 }) } });
+    fireEvent.click(await screen.findByTestId('period-THIS_WEEK'));
+    await waitFor(() => expect(sentAs(sent, 'VenueSmartSalesReport').at(-1)).toMatchObject({ from: '2026-12-14', to: '2026-12-17' }));
+    expect(await screen.findByTestId('sales-trend')).toHaveTextContent('Down 8% on the days before');
+  });
+
+  it('shows a failed sales read with Try again, with no report to download until it reads', async () => {
+    let answer: ScriptedResult = serverError('INTERNAL', 'Sales are down');
+    mount({ answers: { VenueSmartSalesReport: () => answer } });
+    const alert = await screen.findByTestId('sales-error');
+    expect(alert).toHaveTextContent('Sales are down');
+    await screen.findByTestId('footfall-in');
+    await screen.findByTestId('floor-visits');
+    expect(screen.queryByTestId('report-download')).toBeNull();
+    answer = sales();
+    fireEvent.click(within(alert).getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByTestId('report-download')).toBeInTheDocument();
+  });
+});
+
+describe('Reports tool: the download', () => {
+  /** Presses Download report and gives back the saved file: its name and its text. */
+  const save = async () => {
+    const made = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:report');
+    vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+    const names: string[] = [];
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function click(this: HTMLAnchorElement) {
+      names.push(this.download);
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Download report' }));
+    const blob = made.mock.calls[0]?.[0] as Blob;
+    return { names, type: blob.type, text: await blob.text() };
+  };
+
+  it('saves the shown figures as a spreadsheet named by the day, asking the server nothing more', async () => {
+    const sent: SentOperation[] = [];
+    mount({ sent });
+    await waitFor(() => expect(screen.getByTestId('sales-total')).toHaveTextContent('₹4,500'));
+    await screen.findByTestId('report-download');
+    const asked = sent.length;
+    const file = await save();
+    expect(file.names).toEqual(['venue-report-2026-12-17.csv']);
+    expect(file.type).toContain('text/csv');
+    expect(file.text).toContain('Report for 17 Dec 2026');
+    for (const words of ['₹4,500', 'UPI,₹', 'Came in,9', 'Visits,7']) expect(file.text.replaceAll('"', '')).toContain(words);
+    // A way of paying nobody used is left out.
+    expect(file.text).not.toContain('Card');
+    expect(sent).toHaveLength(asked);
+  });
+
+  it('names a longer period by both days and leaves out what is switched off', async () => {
+    mount({ flags: [REPORTS] });
+    fireEvent.click(await screen.findByTestId('period-THIS_WEEK'));
+    const file = await save();
+    expect(file.names).toEqual(['venue-report-2026-12-14-2026-12-17.csv']);
+    expect(file.text).toContain('Report for 14 Dec 2026 to 17 Dec 2026');
+    expect(file.text).not.toContain('Came in');
+    expect(file.text).not.toContain('Visits');
+  });
+
+  it.each([
+    ['visitors', { VenueSmartFootfall: STAY_PENDING }, 'floor-visits'],
+    ['tables', { VenueSmartFloorStats: STAY_PENDING }, 'footfall-in'],
+  ])('waits for the %s before it can be saved', async (_what, answers, ready) => {
+    mount({ answers });
+    await screen.findByTestId(ready);
+    await screen.findByTestId('sales-total');
+    expect(screen.queryByTestId('report-download')).toBeNull();
   });
 });
 
@@ -193,6 +280,8 @@ describe('Reports tool: the period', () => {
     expect(await screen.findByTestId('insights-too-long')).toHaveTextContent('Reports cover up to 3 months at a time. Pick a shorter period.');
     expect(screen.queryByTestId('footfall')).toBeNull();
     expect(screen.queryByTestId('floor')).toBeNull();
+    expect(screen.queryByTestId('sales')).toBeNull();
+    expect(screen.queryByTestId('report-download')).toBeNull();
     expect(sent.some((op) => op.name === 'VenueSmartFootfall' && op.variables.from === '2026-05-31T18:30:00.000Z')).toBe(false);
   });
 });

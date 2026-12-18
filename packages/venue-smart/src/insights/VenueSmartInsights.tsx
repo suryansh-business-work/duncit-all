@@ -12,8 +12,9 @@ export interface VenueSmartInsightsProps extends VenueSmartHostProps {
 }
 
 /**
- * Reports: visitors in and out by hour with the busiest hour and camera gaps,
- * and how the tables were used, over the Venue Studio app's report periods.
+ * Reports: sales, paid orders and the average order, visitors in and out by
+ * hour with the busiest hour and camera gaps, and how the tables were used,
+ * over the Venue Studio app's report periods, with the figures to download.
  * The app's Reports screen on the web, behind the same REPORTS flag.
  */
 export default function VenueSmartInsights({ venueId, logger, onNavigate, DateField }: Readonly<VenueSmartInsightsProps>) {

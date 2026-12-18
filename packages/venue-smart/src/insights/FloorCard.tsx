@@ -5,7 +5,7 @@ import { useReread } from '../common/host';
 import LoadState from '../common/LoadState';
 import Figure from './Figure';
 import { WEB_FLOOR_STATS, type FloorStats } from './insights.documents';
-import type { InsightWindow } from './insightWindow';
+import { floorVars, type InsightWindow } from './insightWindow';
 
 function FloorFigures({ stats }: Readonly<{ stats: FloorStats }>) {
   const { t } = useFloorCopy();
@@ -38,7 +38,7 @@ export default function FloorCard({ venueId, window }: Readonly<Props>) {
   const { t } = useFloorCopy();
   const reread = useReread();
   const { data, error, refetch } = useQuery(WEB_FLOOR_STATS, {
-    variables: { venue_id: venueId, from: window.from, to: window.to },
+    variables: floorVars(venueId, window),
     fetchPolicy: 'cache-and-network',
   });
   const stats = data?.venueFloorStats;

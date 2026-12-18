@@ -1,5 +1,6 @@
 import { gql } from '@apollo/client';
 import {
+  CALL_VENUE_STAFF_MUTATION,
   MY_VENUE_FOOD_ORDERS_QUERY,
   PLACE_VENUE_FOOD_ORDER_MUTATION,
   PREVIEW_VENUE_FOOD_COUPON_QUERY,
@@ -8,6 +9,7 @@ import {
   VENUE_FOOD_ORDER_INVOICE_QUERY,
   VENUE_FOOD_ORDER_QUERY,
   VENUE_FOOD_RATING_QUERY,
+  VENUE_TABLE_BY_QR_QUERY,
   VERIFY_VENUE_FOOD_ORDER_MUTATION,
   type MyVenueFoodOrdersInput,
   type MyVenueFoodOrdersPage,
@@ -19,6 +21,8 @@ import {
   type VenueFoodOrder,
   type VenueFoodOrderPlacement,
   type VenueFoodRating,
+  type VenueStaffCallResult,
+  type VenueTableByQr,
 } from '@duncit/utils';
 
 // The documents live in @duncit/utils so the native app sends the same ones.
@@ -31,6 +35,21 @@ export const VENUE_FOOD_FEEDBACK_UPLOAD_PASS = gql(VENUE_FOOD_FEEDBACK_UPLOAD_PA
 export const SUBMIT_VENUE_FOOD_FEEDBACK = gql(SUBMIT_VENUE_FOOD_FEEDBACK_MUTATION);
 export const MY_VENUE_FOOD_ORDERS = gql(MY_VENUE_FOOD_ORDERS_QUERY);
 export const VENUE_FOOD_RATING = gql(VENUE_FOOD_RATING_QUERY);
+export const VENUE_TABLE_BY_QR = gql(VENUE_TABLE_BY_QR_QUERY);
+export const CALL_VENUE_STAFF = gql(CALL_VENUE_STAFF_MUTATION);
+
+export interface VenueTableByQrData {
+  venueTableByQr: VenueTableByQr | null;
+}
+
+export interface CallVenueStaffData {
+  callVenueStaff: VenueStaffCallResult;
+}
+
+/** The table's own token, from its sticker's link. */
+export interface TableQrVars {
+  qrToken: string;
+}
 
 export interface MyVenueFoodOrdersData {
   myVenueFoodOrders: MyVenueFoodOrdersPage;

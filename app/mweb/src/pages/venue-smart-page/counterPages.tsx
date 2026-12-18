@@ -1,4 +1,5 @@
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
+import { venueSmartBillOf } from '@duncit/venue-smart/common';
 import { VenueSmartKitchen } from '@duncit/venue-smart/kitchen';
 import { useVenueSmartCopy, VenueSmartPos } from '@duncit/venue-smart/pos';
 import { VenueSmartPosSettings } from '@duncit/venue-smart/pos-settings';
@@ -9,16 +10,18 @@ import { useVenueSmartHost } from './useVenueSmartHost';
 
 /**
  * /venues/smart/pos: the picked food venue's counter POS (@duncit/venue-smart/pos)
- * — menu, bill and payment, as on the Partners console. The bills tab lives in the URL.
+ * — menu, bill and payment, as on the Partners console. The bills tab lives in
+ * the URL, and so does the bill a table's View order opens.
  */
 export function VenueSmartPosPage() {
   const { t } = useVenueSmartCopy();
   const host = useVenueSmartHost();
   const navigate = useNavigate();
   const billsTab = useTabParamValue();
+  const [params] = useSearchParams();
   return (
     <SmartFrame option="smart-pos" info={t('venueSmartWebPos.nav.posHint')} noFoodMessage={t('venueSmartWebPos.common.noFood')}>
-      {(venueId) => <VenueSmartPos venueId={venueId} {...host} onOpenSettings={() => navigate(POS_SETTINGS_PATH)} billsTab={billsTab} />}
+      {(venueId) => <VenueSmartPos venueId={venueId} {...host} onOpenSettings={() => navigate(POS_SETTINGS_PATH)} billsTab={billsTab} openBillId={venueSmartBillOf(params, venueId)} />}
     </SmartFrame>
   );
 }

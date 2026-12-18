@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { venueSmartPath } from '../../src/common';
+import { venueSmartBillOf, venueSmartPath } from '../../src/common';
 import { isFeatureOff, smartErrorCode, smartErrorMessage } from '../../src/common/errors';
 import { SmartHost, useReread, useSmartHost } from '../../src/common/host';
 import { makeHost } from './floor';
@@ -63,6 +63,17 @@ describe('venueSmartPath', () => {
     expect(venueSmartPath({ to: 'cameras' })).toBe('/venues/smart/cameras');
     expect(venueSmartPath({ to: 'table', id: 't-1' })).toBe('/venues/smart/tables/t-1');
     expect(venueSmartPath({ to: 'camera', id: 'cam-1' })).toBe('/venues/smart/cameras/cam-1');
+  });
+
+  it('opens a bill on the counter for its own venue only', () => {
+    const path = venueSmartPath({ to: 'bill', id: 'o&7', venueId: 'v-1' });
+    expect(path).toBe('/venues/smart/pos?venue=v-1&bill=o%267');
+    const params = new URL(path, 'https://duncit.test').searchParams;
+    expect(venueSmartBillOf(params, 'v-1')).toBe('o&7');
+    // The picker moved to another venue: that counter opens with no bill.
+    expect(venueSmartBillOf(params, 'v-2')).toBeNull();
+    expect(venueSmartBillOf(new URLSearchParams('selectedtab=paid'), 'v-1')).toBeNull();
+    expect(venueSmartBillOf(new URLSearchParams('venue=v-1'), 'v-1')).toBeNull();
   });
 
   it('keeps an id with a slash inside its own segment', () => {

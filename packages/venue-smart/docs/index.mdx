@@ -17,4 +17,12 @@ Venue Smart's web screens. Each area is its own subpath export so a page loads o
 `/tables`, `/devices`, `/cameras`, `/insights`, `/pos`, `/kitchen`, `/pos-settings`, and `/common` for the frame they share.
 The native twins (Tamagui) live in the Venue Studio app; both read the same server operations, flags (`VENUE_SMART_FLAGS`), rules (`@duncit/forms/schemas`, `@duncit/regex`) and copy keys.
 
+The floor plan counts its tables by status and says how long each has been so. A table's page shows its open bill; View order is the place `{ to: 'bill', id, venueId }`, which `venueSmartPath` maps to `/venues/smart/pos?venue=…&bill=…`. The counter's host reads it back with `venueSmartBillOf(params, venueId)` and passes it as `VenueSmartPos`'s `openBillId`.
+While Table QR is on, the same page has the table's automations (kitchen, staff calls, cleaning); each switch saves at once. Finished staff tasks sit behind Show completed on the Tables page.
+The counter's paid and cancelled bills go back 30 days, with a search that asks the server when there are more than were read. A dine-in bill starts with its guests and table, carries one note for the kitchen, and is paid whole, in equal shares, by an amount, or by item (`@duncit/venue-food/pos` share rules; a payment by item sends its `line_ids`, so no item is paid twice).
+Before a till opens, the counter lists what is paired or set up for it (kitchen screen, counter device, printer, card machine) without blocking it; after it closes, the shift's summary can be printed. The menu shows dish photos and, on a register whose barcode scanner is on, a field a USB or Bluetooth scanner types into (`venuePosDishByBarcode` in `@duncit/utils` finds the dish). POS settings adds the shifts, today's sales, how bills are taxed and the counter's activity log.
+Reports opens with sales, paid orders and the average order, and Download report saves the figures on the page as a CSV without asking the server again.
+
 On a camera's page the owner renames it, changes a network camera's address (`CameraAddressForm`: the add form's address rules; its line, zones and counts stay) or deletes it.
+A door camera can be made the main one of its door; a table's "taken" and "free" waiting times are set next to its box.
+A network camera's stream is picked by maker and quality (`@duncit/utils` venue-smart-streams) or typed, and several channels of one recorder are added in one go, skipping those already there.

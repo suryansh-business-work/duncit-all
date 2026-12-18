@@ -9,6 +9,15 @@ export interface InsightWindow {
   days: StatementRange;
 }
 
+/** A report read's variables: the window's instants, with the zone its hours are counted in. */
+export const footfallVars = (venueId: string, window: Readonly<InsightWindow>, timeZone: string) => ({ venue_id: venueId, from: window.from, to: window.to, tz: timeZone });
+
+/** The same window for how the tables were used. */
+export const floorVars = (venueId: string, window: Readonly<InsightWindow>) => ({ venue_id: venueId, from: window.from, to: window.to });
+
+/** Sales are asked for by whole days. */
+export const salesVars = (venueId: string, window: Readonly<InsightWindow>, timeZone: string) => ({ venue_id: venueId, from: window.days.from, to: window.days.to, tz: timeZone });
+
 /** Reports open on today, like the Venue Studio app's. */
 export const DEFAULT_INSIGHT_PERIOD: ReportPeriodChoice = { preset: 'TODAY', from: '', to: '' };
 

@@ -22,6 +22,7 @@ type StubProps = Partial<VenueSmartHostProps> & {
   tableId?: string;
   cameraId?: string;
   onOpenSettings?: () => void;
+  openBillId?: string | null;
   billsTab?: ToolTabControl;
   boardTab?: ToolTabControl;
   settingsTab?: ToolTabControl;
@@ -50,6 +51,7 @@ const { stub } = vi.hoisted(() => ({
           {tab ? <button type="button" onClick={() => tab.onChange('staff')}>Switch tab</button> : null}
           <button type="button" onClick={() => props.onNavigate?.({ to: 'table', id: 't 9' })}>Open table</button>
           <button type="button" onClick={() => props.onNavigate?.({ to: 'camera', id: 'cam-4' })}>Open camera</button>
+          <button type="button" onClick={() => props.onNavigate?.({ to: 'bill', id: 'o-7', venueId: 'v1' })}>View order</button>
           {props.onOpenSettings ? <button type="button" onClick={props.onOpenSettings}>Open settings</button> : null}
         </section>
       );
@@ -233,6 +235,19 @@ describe('Venue Smart pages on mWeb', () => {
     fireEvent.click(screen.getByTestId('studio-page-header-back'));
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/venues\/smart\/tables$/);
     expect(screen.getByTestId('stub-tables')).toBeInTheDocument();
+  });
+
+  it('opens a table’s bill on the counter, and drops it when the owner picks another venue', () => {
+    h.query = { data: { myVenues: [venue('v1', 'Blue Kettle'), venue('v2', 'Green Fork')] }, loading: false, error: undefined };
+    localStorage.setItem(SELECTED_VENUE_KEY, 'v1');
+    open(['/venues/smart/tables/t-1']);
+    fireEvent.click(screen.getByRole('button', { name: 'View order' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/smart/pos?venue=v1&bill=o-7');
+    expect(h.props.pos.openBillId).toBe('o-7');
+    fireEvent.mouseDown(within(screen.getByTestId('venue-switcher')).getByRole('combobox'));
+    fireEvent.click(screen.getByRole('option', { name: /Green Fork/ }));
+    expect(h.props.pos.venueId).toBe('v2');
+    expect(h.props.pos.openBillId).toBeNull();
   });
 
   it('opens a camera from the camera list on its own page, whose Back returns to the cameras', () => {

@@ -10,8 +10,10 @@ export interface VenueSmartTableProps extends VenueSmartHostProps {
 
 /**
  * One table, the Venue Studio app's table screen on the web: its details and
- * Edit, its status, its QR (download, print, a new one) while Table QR is on,
- * its history and Delete, which goes back to the tables through `onNavigate`.
+ * Edit, its status, its open bill while POS is on (View order opens it on the
+ * counter), its QR (download, print, a new one) and its automations while
+ * Table QR is on, its history and Delete, which goes back to the tables
+ * through `onNavigate`.
  */
 export default function VenueSmartTable({ tableId, logger, onNavigate }: Readonly<VenueSmartTableProps>) {
   return (

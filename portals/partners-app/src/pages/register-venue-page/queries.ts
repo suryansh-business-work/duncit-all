@@ -38,6 +38,7 @@ export const MY_VENUE = gql`
         videos
         original_price
         saving_display
+        barcode
       }
       food_licences {
         fssai_number

@@ -2104,6 +2104,9 @@ importers:
       '@duncit/slots':
         specifier: workspace:*
         version: link:../slots
+      '@duncit/strategic-network':
+        specifier: workspace:*
+        version: link:../strategic-network
       '@duncit/table':
         specifier: workspace:*
         version: link:../table
@@ -4835,6 +4838,9 @@ importers:
       '@duncit/slots':
         specifier: workspace:*
         version: link:../../packages/slots
+      '@duncit/strategic-network':
+        specifier: workspace:*
+        version: link:../../packages/strategic-network
       '@duncit/table':
         specifier: workspace:*
         version: link:../../packages/table
@@ -6173,6 +6179,9 @@ importers:
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell
+      '@duncit/strategic-network':
+        specifier: workspace:*
+        version: link:../../packages/strategic-network
       '@duncit/table':
         specifier: workspace:*
         version: link:../../packages/table
@@ -8394,6 +8403,9 @@ importers:
       '@duncit/slots':
         specifier: workspace:*
         version: link:../../packages/slots
+      '@duncit/strategic-network':
+        specifier: workspace:*
+        version: link:../../packages/strategic-network
       '@duncit/table':
         specifier: workspace:*
         version: link:../../packages/table

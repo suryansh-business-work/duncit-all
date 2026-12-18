@@ -696,6 +696,8 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:venueOfferQuote',
   'QUERY:venueOrdersBoard',
   'QUERY:venueOwnerStats',
+  'QUERY:venuePlans',
+  'QUERY:venuePlanStatus',
   'QUERY:venuePods',
   'QUERY:venuePodsSummary',
   'QUERY:venuePosEvents',

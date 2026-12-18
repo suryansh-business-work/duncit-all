@@ -89,6 +89,8 @@ const CONFIRM_FIELDS = new Set([
   'storePlaceOrder',
   'storeCreateSubscription',
   'placeVenueFoodOrder',
+  // What every venue is asked to pay from now on, on the website and in the apps.
+  'updateVenuePlanPrice',
   // OpenWA: who may use the gateway and how fast, the webhook every event arrives by, and a sweep of live reads.
   'updateOpenwaSettings',
   'openwaEnsureWebhooks',

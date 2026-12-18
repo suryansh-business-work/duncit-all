@@ -2,7 +2,7 @@ import { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
 import { PartnerIntegrationModel } from '@modules/venues/ecommBrand/partnerIntegration.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
-import { pairDevice } from '@modules/venues/venueDevice/__tests__/smartTestKit';
+import { pairDevice, putOnPlan } from '@modules/venues/venueDevice/__tests__/smartTestKit';
 import { venuePosResolvers } from '../venuePos.resolver';
 import { VenueKotModel } from '../venueKot.model';
 import { VenuePosEventModel } from '../venuePosEvent.model';
@@ -78,6 +78,7 @@ export async function makePosVenue(options: PosVenueOptions = {}) {
       gst_pct: options.gstPct ?? 0,
     },
   });
+  await putOnPlan(venue._id);
   const dish = (name: string) => venue.food_menu.find((each) => each.name === name)?._id.toHexString() ?? '';
   return {
     venueId: venue._id.toHexString(),

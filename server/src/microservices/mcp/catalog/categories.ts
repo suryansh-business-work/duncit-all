@@ -194,6 +194,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   venuePricingTypeDefs: 'venues',
   venueOfferTypeDefs: 'venues',
   venueKitTypeDefs: 'venues',
+  // Plans: prices, a venue's plan, its payments and its usage are tools; paying and recording
+  // money are denied by name in denylist.ts.
+  venuePlanTypeDefs: 'venues',
   podVenueOfferTypeDefs: 'venues',
   podPartnerRequestTypeDefs: 'venues',
   slotTemplateTypeDefs: 'venues',

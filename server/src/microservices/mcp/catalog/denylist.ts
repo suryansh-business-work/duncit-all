@@ -104,6 +104,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['approveVenuePosRefund', 'run at the venue’s counter by the person taking the money'],
   ['rejectVenuePosRefund', 'run at the venue’s counter by the person taking the money'],
   ['setVenueStaffPin', 'passwords are set by the person'],
+  // Venue plans: the owner pays in Razorpay's own sheet, and only a person who has seen the money says it came.
+  ['startVenuePlanPurchase', PAYMENT_SHEET_REASON],
+  ['confirmVenuePlanPurchase', PAYMENT_SHEET_REASON],
+  ['recordVenuePlanPayment', 'a person who has seen the money records it, in the Venues console'],
   ['saveVenueRegister', 'who may do what is decided by a person'],
   ['setVenueKotStatus', 'moved by a signed-in screen with its own session'],
   ['syncVenuePosOfflineSales', 'reported by a venue’s paired device on its own session'],

@@ -77,6 +77,7 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
   ],
   HUMAN_ONLY: [
     'a pairing code is for the person at that computer',
+    'a person who has seen the money records it, in the Venues console',
     'a privacy review is a human decision',
     'an upload needs the browser',
     'approving a change Ask Duncit proposed is a human decision',

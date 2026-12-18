@@ -102,11 +102,38 @@ describe('Counting line: a saved one', () => {
     const sent: SentOperation[] = [];
     mount({ VenueSmartCamera: cameraAnswer(saved), SetVenueSmartCameraLine: m({ setVenueCameraLine: camera() }) }, sent);
     expect(await screen.findByTestId('camera-line-drawn')).toBeInTheDocument();
+    expect(screen.getByTestId('camera-line-test-where')).toHaveTextContent('start counting on the phone that runs this camera');
     expect(within(screen.getByTestId('camera-line-points')).getByLabelText('End, across (%)')).toHaveValue('90');
     fireEvent.click(screen.getByTestId('camera-line-remove'));
     expect(await screen.findByTestId('camera-line-saved')).toBeInTheDocument();
     expect(sentAs(sent, 'SetVenueSmartCameraLine')).toEqual([{ id: 'cam-1', line: null }]);
     expect(screen.queryByTestId('camera-line-drawn')).toBeNull();
+  });
+});
+
+describe('Counting line: the main camera of a door', () => {
+  it('says this camera counts the door, and where its line is tested once there is one', async () => {
+    mount({ VenueSmartCamera: cameraAnswer() });
+    expect(await screen.findByTestId('camera-main')).toHaveTextContent('This is the main camera for Main door.');
+    expect(screen.queryByTestId('camera-make-main')).toBeNull();
+    expect(screen.queryByTestId('camera-line-test-where')).toBeNull();
+  });
+
+  it('makes a second camera the main one', async () => {
+    const sent: SentOperation[] = [];
+    mount({ VenueSmartCamera: cameraAnswer({ is_primary: false }), SaveVenueSmartCamera: m({ saveVenueCameraSource: camera() }) }, sent);
+    expect(await screen.findByTestId('camera-main')).toHaveTextContent('Another camera counts visitors at Main door, not this one.');
+    fireEvent.click(screen.getByRole('button', { name: 'Count visitors with this camera' }));
+    await waitFor(() => expect(screen.getByTestId('camera-main')).toHaveTextContent('This is the main camera for Main door.'));
+    expect(sentAs(sent, 'SaveVenueSmartCamera')).toEqual([{ input: expect.objectContaining({ id: 'cam-1', is_primary: true, name: 'Front door', area: 'Main door' }) }]);
+  });
+
+  it('names a camera with no door by itself, and says why it was refused', async () => {
+    mount({ VenueSmartCamera: cameraAnswer({ is_primary: false, area: '' }), SaveVenueSmartCamera: serverError('FORBIDDEN', 'You cannot change this camera') });
+    expect(await screen.findByTestId('camera-main')).toHaveTextContent('visitors at Front door');
+    fireEvent.click(screen.getByTestId('camera-make-main'));
+    expect(await screen.findByTestId('camera-main-error')).toHaveTextContent('You cannot change this camera');
+    expect(screen.getByTestId('camera-make-main')).toBeEnabled();
   });
 });
 
@@ -181,6 +208,36 @@ describe('Table zones', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove the box around T1' }));
     fireEvent.click(screen.getByTestId('camera-zones-save'));
     await waitFor(() => expect(sentAs(sent, 'SetVenueSmartTableZones')).toEqual([{ id: 'cam-1', zones: [] }]));
+  });
+
+  it('saves how long a table waits, and holds Save while a time is out of range', async () => {
+    const sent: SentOperation[] = [];
+    mount({ ...answers(), SetVenueSmartTableZones: m({ setVenueTableZones: zonesCamera() }) }, sent);
+    const occupied = await screen.findByLabelText(/Mark taken after/);
+    expect(occupied).toHaveValue('30');
+    fireEvent.change(occupied, { target: { value: '4' } });
+    expect(await screen.findByText('Use 5 to 600 seconds')).toBeInTheDocument();
+    expect(screen.getByTestId('camera-zones-save')).toBeDisabled();
+    fireEvent.change(occupied, { target: { value: '20' } });
+    fireEvent.change(screen.getByLabelText(/Mark free after/), { target: { value: '1800' } });
+    expect(screen.getByTestId('camera-zones-save')).toBeEnabled();
+    fireEvent.click(screen.getByTestId('camera-zones-save'));
+    expect(await screen.findByTestId('camera-zones-saved')).toBeInTheDocument();
+    expect(sentAs(sent, 'SetVenueSmartTableZones')).toEqual([{ id: 'cam-1', zones: [{ table_id: 't-1', polygon: zone.polygon, occupied_after_sec: 20, vacant_after_sec: 1800 }] }]);
+  });
+
+  it('drops a wrong time with its box, or when another table is picked', async () => {
+    mount(answers());
+    const wrong = async () => fireEvent.change(await screen.findByLabelText(/Mark taken after/), { target: { value: '' } });
+    await wrong();
+    expect(screen.getByTestId('camera-zones-save')).toBeDisabled();
+    await pickTable('T2');
+    expect(screen.queryByTestId('camera-zones-waits')).toBeNull();
+    expect(screen.getByTestId('camera-zones-save')).toBeEnabled();
+    await pickTable('T1');
+    await wrong();
+    fireEvent.click(screen.getByTestId('camera-zones-remove'));
+    expect(screen.getByTestId('camera-zones-save')).toBeEnabled();
   });
 
   it('says why the zones did not save', async () => {

@@ -10,6 +10,7 @@ import { useSmartAction } from '../common/useSmartAction';
 import { WEB_SET_CAMERA_LINE, type CameraDetail } from './cameras.documents';
 import FrameBoard from './FrameBoard';
 import { FramePointsForm } from './forms/frame-points';
+import MainCamera from './MainCamera';
 
 type Drawn = { from: VenueFramePoint; to: VenueFramePoint };
 
@@ -38,7 +39,7 @@ function toLine(line: Drawn, inside: VenueCountingLineSide) {
   return { x1: from.x, y1: from.y, x2: to.x, y2: to.y, in_side: inside };
 }
 
-/** A door camera's counting line: drag it across the doorway (or type its ends), say which side is inside, save. */
+/** A door camera's counting line: which camera counts the door, then drag the line across the doorway (or type its ends), say which side is inside, save. */
 export default function CountingLineEditor({ camera }: Readonly<{ camera: CameraDetail }>) {
   const { t } = useFloorCopy();
   const [line, setLine] = useState<Drawn | null>(() => savedLine(camera));
@@ -66,6 +67,7 @@ export default function CountingLineEditor({ camera }: Readonly<{ camera: Camera
       <Typography variant="h6" component="h2">
         {t('venueSmartCameras.cameras.line.title')}
       </Typography>
+      <MainCamera camera={camera} />
       <Typography variant="body2">{t('venueSmartCameras.cameras.line.howTo')}</Typography>
       <FrameBoard label={t('venueSmartCameras.cameras.line.canvasLabel')} placeholder={t('venueSmartCameras.cameras.framePlaceholder')} onDraw={draw} testId="camera-line-board">
         {shown ? <LineShape line={shown} inside={inside} /> : null}
@@ -96,6 +98,11 @@ export default function CountingLineEditor({ camera }: Readonly<{ camera: Camera
           </DuncitButton>
         ) : null}
       </Stack>
+      {camera.counting_line ? (
+        <Typography variant="body2" color="text.secondary" data-testid="camera-line-test-where">
+          {t('venueSmartCameras.cameras.line.testWhere')}
+        </Typography>
+      ) : null}
       {saved ? (
         <Alert severity="success" role="status" data-testid="camera-line-saved">
           {t('venueSmartWebFloor.cameras.saved')}

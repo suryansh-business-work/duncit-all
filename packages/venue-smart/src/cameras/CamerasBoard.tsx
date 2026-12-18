@@ -46,7 +46,7 @@ export default function CamerasBoard({ venueId, isOn }: Readonly<Props>) {
           </Alert>
         )}
       </LoadState>
-      {adding ? <AddCameraDialog venueId={venueId} isOn={isOn} onClose={() => setAdding(false)} /> : null}
+      {adding ? <AddCameraDialog venueId={venueId} isOn={isOn} onClose={() => setAdding(false)} onAdded={reread(refetch, 'cameras')} /> : null}
     </Stack>
   );
 }

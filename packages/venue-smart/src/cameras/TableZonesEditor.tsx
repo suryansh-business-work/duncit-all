@@ -16,6 +16,7 @@ import { useSmartAction } from '../common/useSmartAction';
 import { WEB_SET_TABLE_ZONES, type CameraDetail } from './cameras.documents';
 import FrameBoard from './FrameBoard';
 import { FramePointsForm } from './forms/frame-points';
+import { ZoneWaitsForm } from './forms/zone-waits';
 import ZoneShapes, { type DrawnZone } from './ZoneShapes';
 
 export type ZoneTable = VenueZoneTable;
@@ -26,8 +27,9 @@ const savedZones = (camera: CameraDetail): Zone[] => editableTableZones(camera.t
 
 /**
  * Pick a table, drag a box around it on the picture (or type its edges),
- * repeat, save. A table keeps its waiting times when its box is redrawn; a
- * new one takes the server's defaults.
+ * say how long to wait before it counts as taken or free, repeat, save. A
+ * table keeps its waiting times when its box is redrawn; a new one takes the
+ * server's defaults.
  */
 export default function TableZonesEditor({ camera, first, tables }: Readonly<{ camera: CameraDetail; first: ZoneTable; tables: readonly ZoneTable[] }>) {
   const { t } = useFloorCopy();
@@ -35,6 +37,7 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
   const [table, setTable] = useState<ZoneTable>(first);
   const [draft, setDraft] = useState<VenueFramePoint[] | null>(null);
   const [tooSmall, setTooSmall] = useState(false);
+  const [waitsWrong, setWaitsWrong] = useState(false);
   const [saved, setSaved] = useState(false);
   const [send] = useMutation(WEB_SET_TABLE_ZONES);
   const action = useSmartAction(t, 'venueSmartCameras.common.saveFailed', 'tableZones');
@@ -52,6 +55,14 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
     setTooSmall(!usable);
     if (usable) setZones([...others, { ...current, table_id: table.id, label: table.label, polygon: frameRectPolygon(from, to) }]);
   };
+  const pickTable = (next: ZoneTable) => {
+    setTable(next);
+    setWaitsWrong(false);
+  };
+  const removeBox = () => {
+    setZones(others);
+    setWaitsWrong(false);
+  };
   const save = async () => {
     const payload = zones.map(({ table_id, polygon, occupied_after_sec, vacant_after_sec }) => ({ table_id, polygon, occupied_after_sec, vacant_after_sec }));
     if (await action.run(() => send({ variables: { id: camera.id, zones: payload } }))) setSaved(true);
@@ -67,7 +78,7 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
       </Typography>
       <TextField select label={t('venueSmartCameras.cameras.zones.pickTable')} value={table.id} sx={{ maxWidth: 320 }} data-testid="camera-zones-table">
         {tables.map((item) => (
-          <MenuItem key={item.id} value={item.id} onClick={() => setTable(item)}>
+          <MenuItem key={item.id} value={item.id} onClick={() => pickTable(item)}>
             {item.label}
           </MenuItem>
         ))}
@@ -89,12 +100,23 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
           {t('venueSmartCameras.cameras.zones.tooSmall')}
         </Alert>
       ) : null}
+      {current ? (
+        <ZoneWaitsForm
+          key={table.id}
+          zone={current}
+          onChange={(waits) => {
+            setSaved(false);
+            setWaitsWrong(waits === null);
+            if (waits) setZones([...others, { ...current, ...waits }]);
+          }}
+        />
+      ) : null}
       <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
-        <DuncitButton variant="contained" disabled={action.busy} onClick={save} data-testid="camera-zones-save">
+        <DuncitButton variant="contained" disabled={action.busy || waitsWrong} onClick={save} data-testid="camera-zones-save">
           {t('venueSmartCameras.common.save')}
         </DuncitButton>
         {current ? (
-          <DuncitButton color="error" onClick={() => setZones(others)} data-testid="camera-zones-remove">
+          <DuncitButton color="error" onClick={removeBox} data-testid="camera-zones-remove">
             {t('venueSmartCameras.cameras.zones.remove', vars)}
           </DuncitButton>
         ) : null}

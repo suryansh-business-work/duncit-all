@@ -5,7 +5,7 @@ import type { AisensyTemplate } from '@modules/platform/aisensy/aisensy.project'
 import { resolveCampaign } from '@modules/crm/marketing/waCampaign.template';
 import { WaMessageLogModel } from '@modules/platform/whatsapp/waMessageLog.model';
 import { emailTemplateService } from '@modules/content/emailTemplate/emailTemplate.service';
-import { sendHtmlEmail } from '@services/email/email.service';
+import { emailPreviewVars, sendHtmlEmail } from '@services/email/email.service';
 import { EMAIL_CATEGORIES, type EmailCategory } from '@services/email/email.provider';
 import { renderVars } from './automation.vars';
 import { noteSend } from './bot/bot.send';
@@ -141,7 +141,9 @@ export async function sendEmailStep(ctx: StepContext): Promise<StepResult> {
   const templateVars: Record<string, string> = { name: run.contact.name };
   for (const [key, value] of Object.entries(rawVars)) templateVars[key] = renderVars(str(value), vars);
 
-  const rendered = await emailTemplateService.render(slug, templateVars);
+  // The send's own values underneath the step's — the logo, the footer's copy,
+  // the app links — which `sendHtmlEmail` takes as already filled in.
+  const rendered = await emailTemplateService.render(slug, { ...(await emailPreviewVars({ to })), ...templateVars });
   const subject = renderVars(str(node.data.subject), vars) || rendered.subject;
   const rawCategory = str(node.data.category);
   const category: EmailCategory = isCategory(rawCategory) ? rawCategory : 'notification';

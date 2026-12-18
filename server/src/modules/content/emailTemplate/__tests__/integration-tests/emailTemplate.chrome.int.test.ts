@@ -1,9 +1,13 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { emailTemplateService, renderTemplateBody, shippedDefault } from '../../emailTemplate.service';
 import { EmailTemplateModel } from '../../emailTemplate.model';
 import { connectTemplateFragments, stripChrome } from '../../emailTemplate.chrome';
 import { emailFragmentService } from '@modules/content/emailFragment/emailFragment.service';
 import { EmailFragmentModel } from '@modules/content/emailFragment/emailFragment.model';
+import { FRAGMENT_DEFAULTS } from '@modules/content/emailFragment/emailFragment.defaults';
+import { TEMPLATE_DEFAULTS } from '../../emailTemplate.defaults';
 
 /** A body that still draws its own logo and copyright, as pre-fragment rows did. */
 const LEGACY_CHROME = [
@@ -114,5 +118,71 @@ describe('connecting templates to their header/footer fragment', () => {
   it('stripChrome returns a body with no chrome unchanged', () => {
     const body = '<mjml><mj-body><mj-section><mj-text>Plain</mj-text></mj-section></mj-body></mjml>';
     expect(stripChrome(body)).toEqual({ mjml: body, footerNote: '', removedHeader: false, removedFooter: false });
+  });
+});
+
+describe('the app download badges', () => {
+  const vars = {
+    ios_app_url: 'https://duncit.com/ios',
+    android_app_url: 'https://duncit.com/android',
+    email_assets_url: 'https://server.duncit.com/email-assets',
+    support_email: 'support@duncit.com',
+    't:email.appDownload.ios': 'Download on the App Store',
+    't:email.appDownload.android': 'Get it on Google Play',
+  };
+  const BODY = '<mjml><mj-body><mj-section><mj-column><mj-text>Hello</mj-text></mj-column></mj-section></mj-body></mjml>';
+
+  const badges = (html: string) =>
+    [...html.matchAll(/<a[^>]*href="([^"]+)"[^>]*>\s*<img[^>]*>/g)]
+      .map(([tag, href]) => ({ href, alt: /alt="([^"]*)"/.exec(tag)?.[1], src: /src="([^"]*)"/.exec(tag)?.[1] }))
+      .filter((image) => image.src?.includes('/email-assets/'));
+
+  const EXPECTED = [
+    { href: vars.ios_app_url, alt: 'Download on the App Store', src: `${vars.email_assets_url}/app-store.png` },
+    { href: vars.android_app_url, alt: 'Get it on Google Play', src: `${vars.email_assets_url}/google-play.png` },
+  ];
+
+  beforeEach(async () => {
+    await emailFragmentService.seedDefaults();
+  });
+
+  it.each(FRAGMENT_DEFAULTS.map((fragment) => fragment.category))('close a %s email, once each, under its footer', async (key) => {
+    const { html, errors } = await renderTemplateBody({ mjml: BODY, fragment_key: key, vars });
+    expect(errors).toEqual([]);
+    expect(badges(html)).toEqual(EXPECTED);
+    expect(html.indexOf('app-store.png')).toBeGreaterThan(html.indexOf('mailto:support@duncit.com'));
+  });
+
+  it('are on every shipped template', async () => {
+    const rendered = await Promise.all(
+      TEMPLATE_DEFAULTS.map(async ({ slug, mjml }) => ({
+        slug,
+        found: badges((await renderTemplateBody({ mjml, fragment_key: null, vars })).html),
+      }))
+    );
+    expect(rendered.length).toBeGreaterThan(100);
+    expect(rendered.filter(({ found }) => JSON.stringify(found) !== JSON.stringify(EXPECTED)).map(({ slug }) => slug)).toEqual([]);
+  });
+
+  it('stay when the footer is switched off, rewritten by an admin, or never picked', async () => {
+    await EmailFragmentModel.updateOne({ key: 'billing' }, { $set: { is_active: false } });
+    await EmailFragmentModel.updateOne({ key: 'support' }, { $set: { footer_mjml: '' } });
+    for (const fragment_key of ['billing', 'support', null]) {
+      const { html } = await renderTemplateBody({ mjml: BODY, fragment_key, vars });
+      expect(badges(html)).toEqual(EXPECTED);
+    }
+  });
+
+  it('are in place before a transform runs, so the CRM theme reaches them', async () => {
+    const transform = jest.fn((source: string) => source);
+    await renderTemplateBody({ mjml: BODY, vars, transform });
+    expect(transform).toHaveBeenCalledWith(expect.stringContaining('{{ios_app_url}}'));
+  });
+
+  it('have their artwork on disk where /email-assets serves it', () => {
+    const folder = path.resolve(__dirname, '../../../../../services/_assets/email-icons');
+    for (const file of ['app-store.png', 'google-play.png']) {
+      expect(fs.readFileSync(path.join(folder, file)).subarray(1, 4).toString()).toBe('PNG');
+    }
   });
 });

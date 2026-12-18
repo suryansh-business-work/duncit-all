@@ -221,6 +221,9 @@ export const EMAIL_FALLBACK: Record<string, string> = {
   // receipt than for a campaign.
   "email.fragment.help": "Need help? Write to",
   "email.fragment.rights": "All rights reserved.",
+  // The store badges under every email, read out where images are off.
+  "email.appDownload.ios": "Download on the App Store",
+  "email.appDownload.android": "Get it on Google Play",
   "email.fragment.transactional.note":
     "This is a record of something you did on Duncit.",
   "email.fragment.authentication.note":

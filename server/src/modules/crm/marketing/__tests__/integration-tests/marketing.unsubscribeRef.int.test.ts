@@ -47,9 +47,12 @@ describe('a campaign’s unsubscribe link', () => {
     const [link, ...more] = unsubscribeLinks(campaign.rendered_html ?? '');
     expect(more).toEqual([]);
     expect([...link.searchParams.entries()]).toEqual([['r', `campaign:${campaign.campaign_id}`]]);
-    // The tracked copy that left points at the same place.
-    expect(campaign.tracked_links.map((item) => new URL(item.url.replaceAll('&amp;', '&')).searchParams.get('r'))).toEqual([
-      `campaign:${campaign.campaign_id}`,
+    // The tracked copy that left points at the same place; the app download badges follow it, naming nobody.
+    const tracked = campaign.tracked_links.map((item) => new URL(item.url.replaceAll('&amp;', '&')));
+    expect(tracked.map((url) => [url.pathname, url.searchParams.get('r')])).toEqual([
+      ['/unsubscribe', `campaign:${campaign.campaign_id}`],
+      ['/ios', null],
+      ['/android', null],
     ]);
   });
 

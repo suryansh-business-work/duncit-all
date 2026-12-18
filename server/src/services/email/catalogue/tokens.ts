@@ -156,4 +156,9 @@ export const EMAIL_SPACE = {
   /** The icon inside a badge or a tile. */
   icon: '20px',
   tileIcon: '26px',
+  /** The store badges under the footer: both 40px tall, so their widths differ. */
+  appStoreWidth: '120px',
+  googlePlayWidth: '135px',
+  /** Half the space between the two badges. */
+  badgeGap: '5px',
 } as const;

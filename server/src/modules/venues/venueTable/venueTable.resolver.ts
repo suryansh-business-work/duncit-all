@@ -1,6 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
+import { signedInFirst } from '@modules/venues/venueDevice/venueSmart.gate';
 import { venueStaffTaskService } from './venueStaffTask.service';
 import { venueTableGuestService } from './venueTable.guest';
 import { venueTableService, type SaveTableInput } from './venueTable.service';
@@ -43,7 +44,12 @@ export const VENUE_TABLE_FLAG_FIELDS = {
   [VENUE_SMART_FLAG.STAFF_TASKS]: ['venueStaffTasks', 'acceptVenueStaffTask', 'completeVenueStaffTask'],
 } as const;
 
-export const venueTableResolvers = Object.entries(VENUE_TABLE_FLAG_FIELDS).reduce(
+/** The guest at the table: the QR token on it is their proof. */
+const OPEN_FIELDS = ['venueTableByQr', 'callVenueStaff'];
+
+const gated = Object.entries(VENUE_TABLE_FLAG_FIELDS).reduce(
   (map, [flag, fields]) => gateResolvers(map, flag, { fields }),
   resolvers
 );
+
+export const venueTableResolvers = signedInFirst(gated, OPEN_FIELDS);

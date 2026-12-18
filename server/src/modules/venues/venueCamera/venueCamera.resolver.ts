@@ -1,6 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
+import { signedInFirst } from '@modules/venues/venueDevice/venueSmart.gate';
 import { venueCameraConfigService } from './venueCamera.config';
 import { venueCameraService } from './venueCamera.service';
 import type { SourceInput } from './venueCamera.validate';
@@ -60,7 +61,12 @@ export const VENUE_CAMERA_FLAG_FIELDS = {
   [VENUE_SMART_FLAG.REPORTS]: ['venueFloorStats'],
 } as const;
 
-export const venueCameraResolvers = Object.entries(VENUE_CAMERA_FLAG_FIELDS).reduce(
+/** A camera device’s own reports: its session is required and is all they go by. */
+const OPEN_FIELDS = ['recordVenueFootfall', 'reportVenueStreamGap', 'reportVenueTableOccupancy'];
+
+const gated = Object.entries(VENUE_CAMERA_FLAG_FIELDS).reduce(
   (map, [flag, fields]) => gateResolvers(map, flag, { fields }),
   resolvers
 );
+
+export const venueCameraResolvers = signedInFirst(gated, OPEN_FIELDS);

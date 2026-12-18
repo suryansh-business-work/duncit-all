@@ -1,6 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
+import { signedInFirst } from '@modules/venues/venueDevice/venueSmart.gate';
 import { POS_POWER } from './venuePos.constants';
 import { posActor } from './venuePos.shared';
 import { venuePosBoardService } from './venuePos.board';
@@ -145,7 +146,9 @@ export const VENUE_POS_FLAG_FIELDS = {
   [VENUE_SMART_FLAG.REPORTS]: ['venueSalesReport', 'venueTodaySummary'],
 } as const;
 
-export const venuePosResolvers = Object.entries(VENUE_POS_FLAG_FIELDS).reduce(
+const gated = Object.entries(VENUE_POS_FLAG_FIELDS).reduce(
   (map, [flag, fields]) => gateResolvers(map, flag, { fields }),
   resolvers
 );
+
+export const venuePosResolvers = signedInFirst(gated);

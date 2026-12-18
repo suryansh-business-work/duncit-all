@@ -3,6 +3,7 @@ import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { venueDeviceService } from './venueDevice.service';
 import { venuePairingService, type CreatePairingInput, type DeviceInfoInput } from './venuePairing.service';
+import { signedInFirst } from './venueSmart.gate';
 
 /**
  * Paired devices. The owner's calls carry their Duncit session; a manager
@@ -35,4 +36,7 @@ const resolvers = {
   },
 };
 
-export const venueDeviceResolvers = gateResolvers(resolvers, VENUE_SMART_FLAG.DEVICES);
+/** A new phone proves itself with the pairing code; a heartbeat with the device session it must carry. */
+const OPEN_FIELDS = ['previewVenuePairing', 'acceptVenuePairing', 'declineVenuePairing', 'heartbeatVenueDevice'];
+
+export const venueDeviceResolvers = signedInFirst(gateResolvers(resolvers, VENUE_SMART_FLAG.DEVICES), OPEN_FIELDS);

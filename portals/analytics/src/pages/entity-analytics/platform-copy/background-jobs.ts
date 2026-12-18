@@ -45,6 +45,7 @@ export const BACKGROUND_JOBS_COPY: PageCopy = {
       LEAD_QUALITY_RECALC: 'analytics.slice.jobLeadQuality',
       LEAD_DISCOVERY: 'analytics.slice.jobLeadDiscovery',
       CLICKSTREAM_DELETE: 'analytics.slice.jobClickstreamDelete',
+      STRATEGIC_RESEARCH: 'analytics.slice.jobStrategicResearch',
     },
     job_by_status: {
       RUNNING: 'analytics.slice.jobRunning',

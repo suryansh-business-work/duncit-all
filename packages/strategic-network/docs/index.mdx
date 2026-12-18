@@ -1,0 +1,78 @@
+---
+name: '@duncit/strategic-network'
+summary: "Strategic Onboarding's network of partners for the portals: the map, the results table, the contact and score drawers, the research progress and the export."
+category: 'ui'
+zeroDeps: false
+frameworkFree: false
+coverageGate: true
+consumers:
+  - 'portals/onboarding'
+  - 'portals/crm'
+  - 'portals/admin'
+exports:
+  - 'StrategicNetwork'
+  - 'LeadStrategicNetwork'
+  - 'UserStrategicNetwork'
+  - 'TypeChip'
+  - 'CrmStatusChip'
+  - 'OnboardingStatusChip'
+  - 'ResearchStatusChip'
+  - 'ScoreChip'
+  - 'attempt'
+  - 'answerOf'
+  - 'useStrategicTranslation'
+  - 'strategicFallbackT'
+  - 'STRATEGIC_ENTITY_FRAGMENT'
+  - 'STRATEGIC_JOB_FRAGMENT'
+---
+
+## Why this exists
+
+Strategic Onboarding finds, checks and scores the hosts, venues and communities around one
+partner. Three portals show the result, and all three must say the same thing:
+
+| Portal | Mounts | Centre |
+| --- | --- | --- |
+| Onboarding › Strategic Onboarding | `StrategicNetwork` | The partner picked in the tables; `onAnchor` lets any result become the new centre |
+| CRM › a Host, Venue or Community lead | `LeadStrategicNetwork` | The partner behind the lead |
+| User Management › a user | `UserStrategicNetwork` | One of the account's own profiles, picked from a list |
+
+Opening a screen **never starts a research**. It reads what is stored; only Refresh and Start do.
+
+The CRM app draws the same data with Tamagui. What both need and no framework touches (labels,
+distances, prices, pin grouping) lives in `@duncit/utils` (`strategic-network`).
+
+## How the map and the table stay one thing
+
+- The type chips, the table's search and its filters go to `strategicResultsTable` and
+  `strategicMapNetwork` alike, so a pin is on the map exactly when its row matches.
+- Pressing a pin marks the row and opens the partner card; pressing a row does the same to the pin.
+- Distances are straight lines measured by the server. Driving and walking figures come from the
+  routing provider and are labelled apart; without one the card says no route was measured.
+- Pins within 30 px become one pin with a count. It opens a list, so every partner can be reached
+  by keyboard even when two share an address.
+- The map notes what it leaves out: partners with no confirmed place, and the cap on pins.
+
+## Contacts
+
+`ContactDrawer` asks for contacts only when it opens, with `no-cache`, because the server writes
+every read to the audit log. Nothing is called, sent or dialled from it. A portal passes
+`contactActions` to show its own call, WhatsApp and email buttons, so the logs stay in the CRM.
+
+Links read off public pages are opened only when they are `http(s)` addresses.
+
+## Use
+
+```tsx
+<LeadStrategicNetwork
+  tableId="crm.host-lead.strategic"
+  type="HOST"
+  leadId={lead.id}
+  contactActions={(details) => <LeadContactActions {...fromDetails(details)} />}
+/>
+```
+
+`tableId` keeps each screen's columns apart. `bulkActions(ids, clear)` turns on the tick boxes.
+
+The portal needs the Maps key the Tech portal serves; without it the map says so and the table
+still works.

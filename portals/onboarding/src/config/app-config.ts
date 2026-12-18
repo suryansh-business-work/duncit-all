@@ -59,6 +59,7 @@ export const appConfig = {
         { label: 'Onboarded Club Admins', labelKey: 'shell.nav.onboardedClubAdmins', to: '/club-admins', icon: 'groups' },
       ],
     },
+    { label: 'Strategic Onboarding', labelKey: 'shell.nav.strategicOnboarding', to: '/strategic-onboarding', icon: 'handshake' },
     {
       label: 'Verification', labelKey: 'shell.nav.verification',
       icon: 'verified-user',

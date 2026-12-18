@@ -32,6 +32,7 @@ import OnboardingQuestionsPage from './pages/onboarding-questions/OnboardingQues
 import IntegrationsPage from './pages/integrations/IntegrationsPage';
 import { IntegrationLogsPage } from '@duncit/onboarding-integrations';
 import ExternalMeetingPage from './pages/external-meeting/ExternalMeetingPage';
+import StrategicOnboardingPage from './pages/strategic-onboarding/StrategicOnboardingPage';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -82,6 +83,8 @@ export default function App() {
       <Route path="/meetings/calendar" element={authed(<MeetingCalendarPage />)} />
       <Route path="/meetings/availability" element={authed(<MeetingAvailabilityPage />)} />
       <Route path="/meetings/:kind" element={authed(<MeetingSchedulePage />)} />
+      <Route path="/strategic-onboarding" element={authed(<StrategicOnboardingPage />)} />
+      <Route path="/strategic-onboarding/:tab" element={authed(<StrategicOnboardingPage />)} />
       <Route path="/onboarding-questions" element={authed(<OnboardingQuestionsPage />)} />
       <Route path="/earn-config" element={authed(<EarnConfigPage />)} />
       <Route path="/verification/logs" element={authed(<VerificationLogsPage />)} />

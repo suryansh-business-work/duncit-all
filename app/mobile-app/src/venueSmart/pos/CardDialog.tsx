@@ -21,12 +21,14 @@ const REFERENCE_MAX = 40;
 interface Props {
   bill: VsPosBillFragment;
   amount: number;
+  /** The items this payment is for, when splitting by item. */
+  lineIds?: string[];
   onClose: () => void;
   onBill: (next: VsPosBillFragment) => void;
 }
 
 /** Card: swiped on the venue's own machine; this only records it with the slip's reference. */
-export function CardDialog({ bill, amount, onClose, onBill }: Readonly<Props>) {
+export function CardDialog({ bill, amount, lineIds, onClose, onBill }: Readonly<Props>) {
   const { t } = useTranslation();
   const request = usePosRequest();
   const write = usePosWrite('card');
@@ -50,7 +52,7 @@ export function CardDialog({ bill, amount, onClose, onBill }: Readonly<Props>) {
 
   const submit = handleSubmit((values) =>
     write.run(
-      `card:${bill.id}:${amount}:${values.reference}`,
+      `card:${bill.id}:${amount}:${values.reference}:${String(lineIds)}`,
       (opId) =>
         request(VsPosCardDocument, {
           input: {
@@ -58,6 +60,7 @@ export function CardDialog({ bill, amount, onClose, onBill }: Readonly<Props>) {
             client_op_id: opId,
             amount_paise: amount,
             card_reference: values.reference,
+            line_ids: lineIds,
           },
         }),
       (data) => onBill(data.recordVenuePosCardPayment.order),

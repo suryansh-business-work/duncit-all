@@ -15,6 +15,7 @@ import { optionalRupees } from './amountRules';
 import { ApprovalDialog } from './ApprovalDialog';
 import { rupeesToPaise } from './money';
 import { VsPosOpenShiftDocument } from './mutations';
+import { OpeningChecks } from './OpeningChecks';
 import { ErrorLine } from './PosBits';
 import { usePosRequest } from './usePosRequest';
 import { usePosWrite } from './usePosWrite';
@@ -67,6 +68,7 @@ export function OpenShiftCard({ venueId, register, onOpened }: Readonly<Props>) 
           {t('venueSmartPos.shift.startHint', { vars: { register: register.name } })}
         </Text>
       </YStack>
+      <OpeningChecks venueId={venueId} register={register} />
       <FormTextField
         control={control}
         name="cash"

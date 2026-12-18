@@ -15,12 +15,14 @@ interface Props {
   bill: VsPosBillFragment;
   /** What this payment takes, in paise. */
   amount: number;
+  /** The items this payment is for, when splitting by item. */
+  lineIds?: string[];
   onClose: () => void;
   onBill: (next: VsPosBillFragment) => void;
 }
 
 /** Cash: what the guest handed over, the change to give back (the server's figure), then the bill moves on. */
-export function CashDialog({ bill, amount, onClose, onBill }: Readonly<Props>) {
+export function CashDialog({ bill, amount, lineIds, onClose, onBill }: Readonly<Props>) {
   const { t } = useTranslation();
   const request = usePosRequest();
   const write = usePosWrite('cash');
@@ -30,7 +32,7 @@ export function CashDialog({ bill, amount, onClose, onBill }: Readonly<Props>) {
   const submit = cash.form.handleSubmit((values) => {
     const paise = toPaise(values.tendered);
     return write.run(
-      `cash:${bill.id}:${amount}:${paise}`,
+      `cash:${bill.id}:${amount}:${paise}:${String(lineIds)}`,
       (opId) =>
         request(VsPosCashDocument, {
           input: {
@@ -38,6 +40,7 @@ export function CashDialog({ bill, amount, onClose, onBill }: Readonly<Props>) {
             client_op_id: opId,
             amount_paise: amount,
             tendered_paise: paise,
+            line_ids: lineIds,
           },
         }),
       ({ recordVenuePosCashPayment: result }) => {

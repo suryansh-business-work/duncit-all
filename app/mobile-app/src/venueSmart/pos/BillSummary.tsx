@@ -1,12 +1,9 @@
 import { Text, XStack, YStack } from 'tamagui';
 
-import {
-  FoodTaxMode,
-  VenuePosOrderStatus,
-  type VsPosBillFragment,
-} from '@/generated/graphql/graphql';
+import { FoodTaxMode, type VsPosBillFragment } from '@/generated/graphql/graphql';
 import { useTranslation } from '@/hooks/useTranslation';
 
+import { isLiveBill } from './billText';
 import { lineDetail } from './lineDetail';
 import { money } from './money';
 import { MoneyRow } from './PosBits';
@@ -67,7 +64,7 @@ export function BillLines({ bill, symbol }: Readonly<{ bill: Bill; symbol?: stri
 /** The bill's money: items, discount, tax, total, then what is paid, refunded and still due. */
 export function BillTotals({ bill, symbol }: Readonly<{ bill: Bill; symbol?: string }>) {
   const { t } = useTranslation();
-  const live = bill.status === VenuePosOrderStatus.Open || bill.status === VenuePosOrderStatus.Held;
+  const live = isLiveBill(bill.status);
   const taxKey =
     bill.tax_mode === FoodTaxMode.Inclusive
       ? 'venueSmartPos.bill.taxIncluded'

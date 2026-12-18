@@ -1,4 +1,3 @@
-import type { StrategicCapacity, StrategicCompatibility, StrategicPricing, StrategicScoreFactor, StrategicType } from '@duncit/gql-types';
 import type { CrmTone } from './crm-quality-labels';
 import { formatINR } from './format-money';
 
@@ -10,6 +9,13 @@ import { formatINR } from './format-money';
  */
 
 export type StrategicTranslate = (key: string, options?: { vars?: Record<string, string | number>; count?: number }) => string;
+
+/**
+ * The server's `StrategicType`. Written here rather than imported from
+ * @duncit/gql-types: the native apps also compile this package and do not
+ * install gql-types.
+ */
+type StrategicType = 'HOST' | 'VENUE' | 'COMMUNITY';
 
 export const STRATEGIC_TYPES: readonly StrategicType[] = ['HOST', 'VENUE', 'COMMUNITY'];
 
@@ -181,7 +187,9 @@ export function strategicRouteText(t: StrategicTranslate, route: { distance_km: 
   return route ? `${strategicDistanceText(t, route.distance_km)}, ${strategicMinutesText(t, route.minutes)}` : t('strategic.selected.noRoute');
 }
 
-const PRICE_KEYS: ReadonlyArray<readonly [keyof Omit<StrategicPricing, '__typename'>, string]> = [
+type PriceField = 'ticket_price' | 'per_person_price' | 'session_cost' | 'hourly_charge' | 'minimum_spend' | 'budget_max';
+
+const PRICE_KEYS: ReadonlyArray<readonly [PriceField, string]> = [
   ['ticket_price', 'strategic.prices.ticket'],
   ['per_person_price', 'strategic.prices.perPerson'],
   ['session_cost', 'strategic.prices.session'],
@@ -191,14 +199,14 @@ const PRICE_KEYS: ReadonlyArray<readonly [keyof Omit<StrategicPricing, '__typena
 ];
 
 /** Every price somebody stated, in words; an unstated one is left out, never shown as ₹0. */
-export function strategicPriceLines(t: StrategicTranslate, pricing: StrategicPricing): string[] {
+export function strategicPriceLines(t: StrategicTranslate, pricing: Partial<Record<PriceField, number | null>>): string[] {
   return PRICE_KEYS.flatMap(([field, key]) => {
     const amount = pricing[field];
     return amount === null || amount === undefined ? [] : [t(key, { vars: { price: formatINR(amount) } })];
   });
 }
 
-export function strategicCapacityText(t: StrategicTranslate, { min, max }: Pick<StrategicCapacity, 'min' | 'max'>): string {
+export function strategicCapacityText(t: StrategicTranslate, { min, max }: { min?: number | null; max?: number | null }): string {
   if (min && max) return min === max ? t('strategic.units.people', { vars: { count: max } }) : t('strategic.units.peopleRange', { vars: { min, max } });
   if (max) return t('strategic.units.peopleUpTo', { vars: { max } });
   if (min) return t('strategic.units.peopleFrom', { vars: { min } });
@@ -221,7 +229,7 @@ export function strategicScoreTone(score: number | null | undefined): CrmTone {
 }
 
 /** What earned points (or was measured and earned none), apart from what nobody has proven. */
-export function strategicScoreParts(compatibility: Pick<StrategicCompatibility, 'breakdown'>): { proven: StrategicScoreFactor[]; missing: StrategicScoreFactor[] } {
+export function strategicScoreParts<Factor extends { verified: boolean }>(compatibility: { breakdown: readonly Factor[] }): { proven: Factor[]; missing: Factor[] } {
   return {
     proven: compatibility.breakdown.filter((part) => part.verified),
     missing: compatibility.breakdown.filter((part) => !part.verified),

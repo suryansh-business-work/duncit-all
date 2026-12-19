@@ -58,7 +58,7 @@ async function launch(job: StrategicJobDoc, starter: Starter): Promise<Strategic
   const background = await BackgroundJobModel.create({
     kind: 'STRATEGIC_RESEARCH',
     label: `Strategic research: ${job.anchor_name}`.slice(0, 200),
-    url: `/strategic-onboarding?anchor=${job.anchor_id}`,
+    url: `/external-lead-discovery?anchor=${job.anchor_id}`,
     params: { job_id: String(job._id) },
     total: 100,
     actor: owner,

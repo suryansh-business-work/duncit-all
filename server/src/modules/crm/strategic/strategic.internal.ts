@@ -4,6 +4,7 @@ import { leadModel, type StoredLead } from '@modules/crm/leadQuality/leadQuality
 import type { GeoPoint } from '@modules/platform/location/location.geo';
 import { escapeRegExp } from '@utils/regex';
 import { inSequence } from '@utils/in-sequence';
+import { categoryFilter, inCategory } from './strategic.category';
 import { LEAD_TYPE_OF, STRATEGIC_LIMITS, type StrategicType } from './strategic.constants';
 import type { StrategicConfig } from './strategic.config';
 import { fillBlanks, mapsLink } from './strategic.crm';
@@ -12,7 +13,6 @@ import { connect, pointOf, syncLeads, syncPartners } from './strategic.entities'
 import { joinLeadsToPartners, knownPartners, type KnownPartner } from './strategic.identity';
 import { exactAddress } from './strategic.location';
 import { StrategicEntityModel, type StrategicEntityDoc } from './strategic.model';
-import { categoryNames } from './strategic.partners';
 
 /**
  * What Duncit already holds around an anchor: onboarded partners and CRM leads
@@ -67,24 +67,6 @@ async function leadsNear(type: StrategicType, anchor: StrategicEntityDoc, centre
 export async function knownAround(type: StrategicType, anchor: StrategicEntityDoc, config: StrategicConfig): Promise<KnownPartner[]> {
   const centre = pointOf(anchor);
   return centre ? knownPartners(await partnersNear(type, centre, config.radius_km)) : [];
-}
-
-export interface CategoryFilter {
-  ids: ReadonlySet<string>;
-  names: ReadonlySet<string>;
-}
-
-export async function categoryFilter(config: StrategicConfig): Promise<CategoryFilter | null> {
-  if (config.category_ids.length === 0) return null;
-  const names = await categoryNames(config.category_ids);
-  return { ids: new Set(config.category_ids), names: new Set([...names.values()].map((name) => name.toLowerCase())) };
-}
-
-/** In one of the categories asked for, by id, or by name when it carries no category of its own. */
-export function inCategory(entity: StrategicEntityDoc, filter: CategoryFilter | null): boolean {
-  if (!filter) return true;
-  const own = [entity.super_category_id ?? '', ...entity.category_ids].filter(Boolean);
-  return own.some((id) => filter.ids.has(id)) || entity.topics.some((topic) => filter.names.has(topic));
 }
 
 /** Connect the anchor to every partner and lead of one type already known inside the radius. */

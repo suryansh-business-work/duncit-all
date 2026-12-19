@@ -6,7 +6,7 @@ import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.se
 import { inSequence } from '@utils/in-sequence';
 import { actorOfViewer, assertInCity, auditStrategic, isInCity, type AuditEntry, type StrategicViewer } from './strategic.access';
 import { syncPartnerNow } from './strategic.completion';
-import { LEAD_TYPE_OF, STRATEGIC_CRM_FLAG, STRATEGIC_TYPES, type CompatibilityWeights, type StrategicType } from './strategic.constants';
+import { DISCOVERY_FLAG, isStrategicType, LEAD_TYPE_OF, STRATEGIC_CRM_FLAG, STRATEGIC_TYPES, type CompatibilityWeights, type StrategicType } from './strategic.constants';
 import { badInput, checkedConfig, notFound } from './strategic.config';
 import { enrichLead, syncCandidate } from './strategic.crm';
 import { distanceFrom } from './strategic.discover';
@@ -29,10 +29,17 @@ import { compatibilityView, entityView, routeView } from './strategic.view';
 
 const oneJob = async (job: StrategicJobDoc) => (await jobViews([job]))[0];
 
-/** A record this person may see, or the refusal. */
-export async function seenEntity(viewer: StrategicViewer, id: string): Promise<StrategicEntityDoc> {
+/** Any record this person may see, or the refusal. */
+export async function seenRecord(viewer: StrategicViewer, id: string): Promise<StrategicEntityDoc> {
   const entity = await entityById(id);
   assertInCity(viewer, entity);
+  return entity;
+}
+
+/** The same for research, which knows hosts, venues and communities only. */
+export async function seenEntity(viewer: StrategicViewer, id: string): Promise<StrategicEntityDoc> {
+  const entity = await seenRecord(viewer, id);
+  if (!isStrategicType(entity.entity_type)) throw notFound('Strategic record');
   return entity;
 }
 
@@ -93,6 +100,7 @@ export const strategicService = {
   },
 
   async start(viewer: StrategicViewer, ids: readonly string[], input: unknown) {
+    await assertFeatureEnabled(DISCOVERY_FLAG);
     const config = checkedConfig(input);
     const anchors = await Promise.all(anchorIds(ids).map((id) => seenEntity(viewer, id)));
     const actor = await actorOfViewer(viewer);
@@ -119,12 +127,14 @@ export const strategicService = {
   },
 
   async retry(viewer: StrategicViewer, id: string) {
+    await assertFeatureEnabled(DISCOVERY_FLAG);
     const job = await retryResearch(await seenJob(viewer, id), { user: viewer.user, actor: await actorOfViewer(viewer) });
     await auditFor(viewer, { action: 'RETRY_RESEARCH', entity_id: job.anchor_id, detail: id });
     return oneJob(job);
   },
 
   async refresh(viewer: StrategicViewer, anchorId: string, targetId: string | null) {
+    await assertFeatureEnabled(DISCOVERY_FLAG);
     if (targetId) await ensureConnection(...(await seenPair(viewer, anchorId, targetId)));
     else await seenEntity(viewer, anchorId);
     const job = await refreshResearch(anchorId, { user: viewer.user, actor: await actorOfViewer(viewer) }, targetId);
@@ -137,6 +147,7 @@ export const strategicService = {
   },
 
   async schedule(viewer: StrategicViewer, anchorId: string, everyDays: number, input: unknown) {
+    await assertFeatureEnabled(DISCOVERY_FLAG);
     const anchor = await seenEntity(viewer, anchorId);
     const row = await saveSchedule(anchor, everyDays, checkedConfig(input), await actorOfViewer(viewer));
     await auditFor(viewer, { action: 'SCHEDULE_RESEARCH', entity_id: anchorId, detail: `every ${everyDays} days` });

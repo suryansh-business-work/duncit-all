@@ -7,6 +7,7 @@ import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import { instructionsFor } from '../../server/mcp.server';
 import { CURATED_TOOLS } from '../../tools/curated';
+import * as nearby from '../../tools/onboarding/strategic-nearby.tools';
 import * as read from '../../tools/onboarding/strategic-read.tools';
 import * as research from '../../tools/onboarding/strategic-research.tools';
 import { STRATEGIC_LISTING, STRATEGIC_RULE } from '../../tools/onboarding/strategic.shared';
@@ -45,6 +46,9 @@ const ANCHOR = '64b7f0c2a1e4c9d3f0a1c001';
 const TARGET = '64b7f0c2a1e4c9d3f0a1c002';
 const JOB = '64b7f0c2a1e4c9d3f0a1c003';
 
+const STRATEGIC = CURATED_TOOLS.filter((tool) => tool.name.startsWith('strategic_'));
+const NEARBY = new Set(nearby.STRATEGIC_NEARBY_TOOLS.map((tool) => tool.name));
+
 const toolNamed = (name: string) => CURATED_TOOLS.find((each) => each.name === name);
 let context: FakeContext;
 const run = async (name: string, args: Record<string, unknown>) => {
@@ -80,8 +84,8 @@ describe('the strategic tools', () => {
     strategic_export_report: ['READ', false],
   };
 
-  it('are exactly these eighteen', () => {
-    const served = CURATED_TOOLS.filter((tool) => tool.name.startsWith('strategic_')).map((tool) => tool.name);
+  it('are exactly these eighteen, beside the nearby mapping', () => {
+    const served = STRATEGIC.filter((tool) => !NEARBY.has(tool.name)).map((tool) => tool.name);
     expect(served).toHaveLength(18);
     expect(new Set(served)).toEqual(new Set(Object.keys(TOOLS)));
   });
@@ -95,7 +99,7 @@ describe('the strategic tools', () => {
   });
 
   it('says which ones search Google and Instagram: an agent should know they spend and reach outside', () => {
-    const outward = CURATED_TOOLS.filter((tool) => tool.name.startsWith('strategic_') && tool.outward).map((tool) => tool.name);
+    const outward = STRATEGIC.filter((tool) => !NEARBY.has(tool.name) && tool.outward).map((tool) => tool.name);
     expect(outward.sort()).toEqual(['strategic_refresh_research', 'strategic_resolve_location', 'strategic_retry_research', 'strategic_schedule_research', 'strategic_start_research']);
   });
 
@@ -113,7 +117,7 @@ describe('the strategic tools', () => {
   it('are explained to the gateway, onboarding and CRM connectors, and no other', () => {
     for (const endpoint of STRATEGIC_LISTING) expect(instructionsFor(endpoint)).toContain(STRATEGIC_RULE);
     for (const endpoint of ['marketing', 'pods']) expect(instructionsFor(endpoint)).not.toContain(STRATEGIC_RULE);
-    for (const name of STRATEGIC_RULE.match(/strategic_[a-z_]+/g) ?? []) expect(Object.keys(TOOLS)).toContain(name);
+    for (const name of STRATEGIC_RULE.match(/strategic_[a-z_]+/g) ?? []) expect(STRATEGIC.map((tool) => tool.name)).toContain(name);
   });
 });
 

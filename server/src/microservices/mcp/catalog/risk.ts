@@ -303,6 +303,8 @@ const CONFIRM_FIELDS = new Set([
   'syncStrategicCrm',
   'scheduleStrategicResearch',
   'updateStrategicSettings',
+  // When every nearby list is made again by itself, and how wide a new one is.
+  'updateStrategicNearbySettings',
   // Takes leads out of one CRM list and files them under another lead type.
   'moveCrmLeads',
   // Replaces a lead type's pipeline: removed stages' leads move to another stage
@@ -583,6 +585,10 @@ const OUTWARD_FIELDS = new Set([
   'refreshStrategicResearch',
   'retryStrategicResearch',
   'scheduleStrategicResearch',
+  'findStrategicNearby',
+  'refreshStrategicNearby',
+  'resolveStrategicNearbyCentre',
+  'measureStrategicNearby',
   // Followers: asks the network for its list, or queues messages that go out on it.
   'readSocialFollowers',
   'queueSocialFollowerMessages',

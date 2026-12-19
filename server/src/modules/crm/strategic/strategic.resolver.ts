@@ -88,7 +88,7 @@ const resolvers = {
 type RootField = (parent: unknown, args: unknown, ctx: GraphQLContext) => unknown;
 
 /** Who is asking comes first: anybody but staff is refused before the switch is read, so it tells them nothing. */
-const staffFirst = (fields: object) =>
+export const staffFirst = (fields: object) =>
   Object.fromEntries(
     Object.entries(fields as Record<string, RootField>).map(([field, resolve]) => {
       const guarded: RootField = async (parent, args, ctx) => {

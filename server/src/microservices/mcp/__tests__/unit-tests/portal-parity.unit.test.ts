@@ -106,11 +106,15 @@ const TUTORIAL_FORM = 'packages/tutorial-form/src';
 
 /** The Strategic Network tab and results the Onboarding, CRM and Admin consoles mount (@duncit/strategic-network). */
 const STRATEGIC = 'packages/strategic-network/src';
+/** Its research results alone: a user's page in Admin shows those and never a nearby list. */
+const STRATEGIC_RESULTS = `${STRATEGIC}/queries.ts`;
+/** Its nearby lists: the Nearby tab of every lead on the CRM portal. */
+const STRATEGIC_NEARBY = `${STRATEGIC}/nearby`;
 
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   // A user's Chats tab is the CRM console's own section, mounted from its source.
   // A user's Verification tab mounts the trail table from @duncit/verification/logs.
-  { connector: 'admin', sources: ['portals/admin/src', 'portals/crm/src/components/social-chats', VERIFICATION_LOGS, STRATEGIC], atLeast: 50 },
+  { connector: 'admin', sources: ['portals/admin/src', 'portals/crm/src/components/social-chats', VERIFICATION_LOGS, STRATEGIC_RESULTS], atLeast: 50 },
   { connector: 'ads', sources: ['portals/ads-portal/src'], atLeast: 3 },
   { connector: 'ai', sources: ['portals/ai/src', MODEL_PICKERS, AUTOMATION_BUILDER], atLeast: 25 },
   { connector: 'analytics', sources: ['portals/analytics/src'], atLeast: 15 },
@@ -121,7 +125,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   // Its AiSensy dashboard mounts the wallet panel Marketing shares (@duncit/whatsapp-groups).
   { connector: 'communications', sources: ['portals/communications/src', 'packages/whatsapp-groups/src/queries.ts', AISENSY_WALLET], atLeast: 30 },
   // The Duncit CRM app is the same console on a phone, so its operations count too.
-  { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src'], atLeast: 150, chrome: APP_CHROME },
+  { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src', STRATEGIC_NEARBY], atLeast: 150, chrome: APP_CHROME },
   { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
   { connector: 'employee', sources: ['portals/employee/src'], atLeast: 12 },
   // Settings › Slack alerts mounts the card from @duncit/slack/mui.

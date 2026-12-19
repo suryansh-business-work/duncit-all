@@ -24,6 +24,7 @@ import {
 import { calculateLeadQualityScoreTool, recalculateLeadScoresTool, verifyLeadEvidenceTool } from './crm/lead-scoring.tools';
 import { listCrmLeadsToMoveTool, moveCrmLeadsTool } from './crm/lead-move.tools';
 import { getLeadVerificationDiagnosticsTool, getSocialProfileIntelligenceTool, previewLeadQualityRecalculationTool } from './crm/lead-intel.tools';
+import { STRATEGIC_NEARBY_TOOLS } from './onboarding/strategic-nearby.tools';
 import { STRATEGIC_READ_TOOLS } from './onboarding/strategic-read.tools';
 import { STRATEGIC_RESEARCH_TOOLS } from './onboarding/strategic-research.tools';
 import { getSocialPostMediaTool, getSocialPostsMediaBatchTool } from './marketing/social-media.tools';
@@ -77,7 +78,9 @@ export const CURATED_TOOLS: readonly CuratedTool[] = [
   getSocialProfileIntelligenceTool,
   getLeadVerificationDiagnosticsTool,
   previewLeadQualityRecalculationTool,
-  // Onboarding › Strategic Onboarding: research, results, scores, contacts and CRM sync.
+  // Onboarding › Strategic Onboarding: nearby mapping from the CRM, partners and Google Maps (no AI).
+  ...STRATEGIC_NEARBY_TOOLS,
+  // Onboarding › External Lead Discovery: research, results, scores, contacts and CRM sync.
   ...STRATEGIC_READ_TOOLS,
   ...STRATEGIC_RESEARCH_TOOLS,
   // Marketing › Social: the posts' actual pictures and video stills, as native MCP images.

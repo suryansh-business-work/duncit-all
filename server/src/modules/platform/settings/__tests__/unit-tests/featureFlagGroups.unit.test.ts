@@ -67,8 +67,8 @@ describe("feature flag groups catalogue", () => {
     }
   });
 
-  it("seeds Strategic Onboarding and its CRM sync ON, as two switches under the Onboarding group", () => {
-    expect(ONBOARDING_FLAGS.map((seed) => seed.key)).toEqual(["strategic_onboarding", "strategic_crm_sync"]);
+  it("seeds Strategic Onboarding, External Lead Discovery and the CRM sync ON, as switches under the Onboarding group", () => {
+    expect(ONBOARDING_FLAGS.map((seed) => seed.key)).toEqual(["strategic_onboarding", "external_lead_discovery", "strategic_crm_sync"]);
     for (const seed of ONBOARDING_FLAGS) {
       expect(parentOfSystemFlag(seed.key)).toBe(FLAG_GROUP.ONBOARDING);
       expect(seed.enabled).toBe(true);

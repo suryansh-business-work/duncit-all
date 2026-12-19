@@ -27,9 +27,9 @@ const savedZones = (camera: CameraDetail): Zone[] => editableTableZones(camera.t
 
 /**
  * Pick a table, drag a box around it on the picture (or type its edges),
- * say how long to wait before it counts as taken or free, repeat, save. A
- * table keeps its waiting times when its box is redrawn; a new one takes the
- * server's defaults.
+ * repeat, save. How long to wait before a table counts as taken or free is
+ * behind its own button: a table keeps its waiting times when its box is
+ * redrawn, and a new one takes the server's defaults.
  */
 export default function TableZonesEditor({ camera, first, tables }: Readonly<{ camera: CameraDetail; first: ZoneTable; tables: readonly ZoneTable[] }>) {
   const { t } = useFloorCopy();
@@ -38,6 +38,7 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
   const [draft, setDraft] = useState<VenueFramePoint[] | null>(null);
   const [tooSmall, setTooSmall] = useState(false);
   const [waitsWrong, setWaitsWrong] = useState(false);
+  const [waitsOpen, setWaitsOpen] = useState(false);
   const [saved, setSaved] = useState(false);
   const [send] = useMutation(WEB_SET_TABLE_ZONES);
   const action = useSmartAction(t, 'venueSmartCameras.common.saveFailed', 'tableZones');
@@ -84,7 +85,7 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
         ))}
       </TextField>
       <Typography variant="body2">{t(current ? 'venueSmartCameras.cameras.zones.redraw' : 'venueSmartCameras.cameras.zones.howTo', vars)}</Typography>
-      <FrameBoard label={t('venueSmartCameras.cameras.zones.canvasLabel', vars)} placeholder={t('venueSmartCameras.cameras.framePlaceholder')} onDraw={draw} testId="camera-zones-board">
+      <FrameBoard label={t('venueSmartCameras.cameras.zones.canvasLabel', vars)} kind={camera.kind} onDraw={draw} testId="camera-zones-board">
         <ZoneShapes zones={shown} selected={table.id} />
       </FrameBoard>
       <FramePointsForm
@@ -100,7 +101,22 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
           {t('venueSmartCameras.cameras.zones.tooSmall')}
         </Alert>
       ) : null}
-      {current ? (
+      <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
+        <DuncitButton variant="contained" disabled={action.busy || waitsWrong} onClick={save} data-testid="camera-zones-save">
+          {t('venueSmartCameras.common.save')}
+        </DuncitButton>
+        {current ? (
+          <DuncitButton color="error" onClick={removeBox} data-testid="camera-zones-remove">
+            {t('venueSmartCameras.cameras.zones.remove', vars)}
+          </DuncitButton>
+        ) : null}
+        {current && !waitsOpen ? (
+          <DuncitButton onClick={() => setWaitsOpen(true)} data-testid="camera-zones-change-waits">
+            {t('venueSmartCameras.cameras.zones.waits')}
+          </DuncitButton>
+        ) : null}
+      </Stack>
+      {current && waitsOpen ? (
         <ZoneWaitsForm
           key={table.id}
           zone={current}
@@ -111,16 +127,6 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
           }}
         />
       ) : null}
-      <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
-        <DuncitButton variant="contained" disabled={action.busy || waitsWrong} onClick={save} data-testid="camera-zones-save">
-          {t('venueSmartCameras.common.save')}
-        </DuncitButton>
-        {current ? (
-          <DuncitButton color="error" onClick={removeBox} data-testid="camera-zones-remove">
-            {t('venueSmartCameras.cameras.zones.remove', vars)}
-          </DuncitButton>
-        ) : null}
-      </Stack>
       {saved ? (
         <Alert severity="success" role="status" data-testid="camera-zones-saved">
           {t('venueSmartWebFloor.cameras.saved')}

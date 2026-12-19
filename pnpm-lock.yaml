@@ -4500,6 +4500,9 @@ importers:
       '@duncit/venue-food':
         specifier: workspace:*
         version: link:../venue-food
+      socket.io-client:
+        specifier: ^4.8.4
+        version: 4.8.4(supports-color@8.1.1)
     devDependencies:
       '@apollo/client':
         specifier: 4.3.8

@@ -11,6 +11,7 @@ import type { ChoiceOption } from '../../cameraCopy';
 import ChoiceList from '../../ChoiceList';
 import DevicePicker from '../../DevicePicker';
 import NetworkFields from '../../NetworkFields';
+import PairCameraStep from '../../PairCameraStep';
 import { addVenueCameraDefaults, makeAddVenueCameraSchema, VENUE_CAMERA_TEXT_MAX, type AddCameraValues } from './add-camera.types';
 
 const TOTAL = 3;
@@ -22,17 +23,30 @@ interface Props {
   purposes: readonly ChoiceOption<VenueCameraPurpose>[];
   busy: boolean;
   onSubmit: (values: AddCameraValues) => Promise<void>;
+  /** Another phone scanned its QR: its camera, already set up. */
+  onJoined: (cameraId: string) => void;
   onCancel: () => void;
 }
 
-/** The three steps of adding a camera as one form: what kind, what it watches, then its name, door, device and address. */
-export default function AddCameraForm({ venueId, devicesOn, kinds, purposes, busy, onSubmit, onCancel }: Readonly<Props>) {
+/**
+ * The three steps of adding a camera as one form: what kind, what it watches,
+ * then its name, door, device and address. Another phone needs no form: its
+ * last step is one QR to scan (PairCameraStep).
+ */
+export default function AddCameraForm({ venueId, devicesOn, kinds, purposes, busy, onSubmit, onJoined, onCancel }: Readonly<Props>) {
   const { t } = useFloorCopy();
   const [step, setStep] = useState(1);
+  /** The owner would rather pick a phone that joined earlier than show a QR. */
+  const [byHand, setByHand] = useState(false);
   const schema = useMemo(() => makeAddVenueCameraSchema<VenueCameraKind, VenueCameraPurpose>(t), [t]);
   const { control, handleSubmit, setValue } = useForm<AddCameraValues>({ resolver: zodResolver(schema), defaultValues: addVenueCameraDefaults<VenueCameraKind, VenueCameraPurpose>() });
   const [kind, purpose] = useWatch({ control, name: ['kind', 'purpose'] });
   const ready = step === 1 ? kind !== null : purpose !== null;
+  const pairing = step === TOTAL && kind === 'PHONE' && !byHand ? purpose : null;
+  const back = () => {
+    setByHand(false);
+    setStep(step - 1);
+  };
   const network = isVenueNetworkCameraKind(kind);
   const stepLabel = t('venueSmartCameras.cameras.add.stepOf', { vars: { step, total: TOTAL } });
   return (
@@ -53,7 +67,8 @@ export default function AddCameraForm({ venueId, devicesOn, kinds, purposes, bus
       {step === 2 && purposes.length > 0 ? (
         <ChoiceList label={t('venueSmartCameras.cameras.add.purposeQuestion')} options={purposes} value={purpose} onChange={(next) => setValue('purpose', next)} testId="add-camera-purpose" />
       ) : null}
-      {step === 3 ? (
+      {pairing ? <PairCameraStep venueId={venueId} purpose={pairing} onJoined={onJoined} onUseAdded={() => setByHand(true)} /> : null}
+      {step === TOTAL && !pairing ? (
         <Stack spacing={1}>
           <RhfTextField control={control} name="name" label={t('venueSmartCameras.cameras.form.name')} hint={t('venueSmartCameras.cameras.form.nameHint')} required slotProps={{ htmlInput: { maxLength: VENUE_CAMERA_TEXT_MAX } }} />
           {purpose === 'ENTRY' ? (
@@ -77,18 +92,19 @@ export default function AddCameraForm({ venueId, devicesOn, kinds, purposes, bus
         </Stack>
       ) : null}
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
-        <DuncitButton onClick={step > 1 ? () => setStep(step - 1) : onCancel} disabled={busy} data-testid="add-camera-back">
+        <DuncitButton onClick={step > 1 ? back : onCancel} disabled={busy} data-testid="add-camera-back">
           {t(step > 1 ? 'venueSmartCameras.common.back' : 'venueSmartCameras.common.cancel')}
         </DuncitButton>
         {step < TOTAL ? (
           <DuncitButton variant="contained" disabled={!ready} onClick={() => setStep(step + 1)} data-testid="add-camera-next">
             {t('venueSmartCameras.common.next')}
           </DuncitButton>
-        ) : (
+        ) : null}
+        {step === TOTAL && !pairing ? (
           <DuncitButton type="submit" variant="contained" disabled={busy} data-testid="add-camera-save">
             {t('venueSmartCameras.cameras.add.save')}
           </DuncitButton>
-        )}
+        ) : null}
       </Stack>
     </Stack>
   );

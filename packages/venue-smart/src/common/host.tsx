@@ -21,9 +21,20 @@ export interface VenueSmartHostProps {
 
 const HostContext = createContext<VenueSmartHostProps | null>(null);
 
-/** Hands the host's logger and navigation to every part of one tool. */
-export function SmartHost({ logger, onNavigate, children }: Readonly<VenueSmartHostProps & { children: ReactNode }>) {
-  const value = useMemo(() => ({ logger, onNavigate }), [logger, onNavigate]);
+interface SmartHostProps extends Pick<VenueSmartHostProps, 'logger'>, Partial<Pick<VenueSmartHostProps, 'onNavigate'>> {
+  children: ReactNode;
+}
+
+/**
+ * Hands the host's logger and navigation to every part of one tool. A tool
+ * whose parts lead nowhere (the staff live view switch) gives no navigation:
+ * a part that then tries to go somewhere is logged.
+ */
+export function SmartHost({ logger, onNavigate, children }: Readonly<SmartHostProps>) {
+  const value = useMemo(
+    () => ({ logger, onNavigate: onNavigate ?? ((place: VenueSmartPlace) => logger.warn('venue-smart', 'navigate', { to: place.to })) }),
+    [logger, onNavigate],
+  );
   return <HostContext.Provider value={value}>{children}</HostContext.Provider>;
 }
 

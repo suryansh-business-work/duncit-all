@@ -30,7 +30,8 @@
     "@duncit/tabs": "workspace:*",
     "@duncit/ui": "workspace:*",
     "@duncit/utils": "workspace:*",
-    "@duncit/venue-food": "workspace:*"
+    "@duncit/venue-food": "workspace:*",
+    "socket.io-client": "^4.8.4"
   },
   "peerDependencies": {
     "@apollo/client": ">=3",

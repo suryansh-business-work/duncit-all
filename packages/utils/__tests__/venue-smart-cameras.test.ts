@@ -19,6 +19,7 @@ import {
   venueCameraKindLabelKey,
   venueCameraPurposeLabelKey,
   venueCameraPurposes,
+  venueCameraShownStatus,
 } from '../src/venue-smart-cameras';
 import { VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '../src/venue-smart-flags';
 
@@ -33,6 +34,26 @@ describe('camera words and choices', () => {
     expect(VENUE_CAMERA_STATUS_COPY.LOST.hintKey).toBe('venueSmartCameras.cameras.status.lostHint');
     expect(venueCameraKindLabelKey('NVR_CHANNEL')).toBe('venueSmartCameras.cameras.kinds.nvr');
     expect(venueCameraPurposeLabelKey('ENTRY')).toBe('venueSmartCameras.cameras.purposes.door');
+  });
+
+  it('says a camera without its line or boxes is waiting for its set-up, not that its connection is lost', () => {
+    const line = { in_side: 'LEFT' };
+    const shown = (status: string, purpose: string, set: { counting_line?: unknown; table_zones?: unknown[]; last_heartbeat_at?: string | null } = {}) =>
+      venueCameraShownStatus({ status, purpose, table_zones: [], last_heartbeat_at: '2026-12-19T08:00:00.000Z', ...set });
+    expect(shown('OFFLINE', 'ENTRY')).toBe('SETUP');
+    expect(shown('ONLINE', 'ENTRY', { counting_line: null })).toBe('SETUP');
+    expect(shown('OFFLINE', 'TABLES', { counting_line: line })).toBe('SETUP');
+    // Set up: the server's own word.
+    expect(shown('OFFLINE', 'ENTRY', { counting_line: line })).toBe('OFFLINE');
+    expect(shown('ONLINE', 'TABLES', { table_zones: [{ table_id: 't-1' }] })).toBe('ONLINE');
+    // Set up a moment ago and never heard from: starting, not lost.
+    expect(shown('OFFLINE', 'ENTRY', { counting_line: line, last_heartbeat_at: null })).toBe('STARTING');
+    expect(shown('ONLINE', 'ENTRY', { counting_line: line, last_heartbeat_at: null })).toBe('ONLINE');
+    // A pause and a lost picture are said even before the set-up.
+    expect(shown('PAUSED', 'ENTRY')).toBe('PAUSED');
+    expect(shown('LOST', 'TABLES')).toBe('LOST');
+    expect(VENUE_CAMERA_STATUS_COPY.SETUP.labelKey).toBe('venueSmartCameras.cameras.status.setup');
+    expect(VENUE_CAMERA_STATUS_COPY.STARTING.labelKey).toBe('venueSmartCameras.cameras.status.starting');
   });
 
   it('offers only the kinds whose flag is on, "this phone" with the phones', () => {

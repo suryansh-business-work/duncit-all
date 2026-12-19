@@ -6,16 +6,12 @@ import { DuncitButton } from '@duncit/buttons';
 import { DuncitTable, useApolloTableFetch } from '@duncit/table';
 import { useStrategicTranslation } from '@duncit/strategic-network';
 import type { StrategicType } from '@duncit/gql-types';
+import { SEARCH_KEY } from '../../strategic-onboarding/tabs';
 import { STRATEGIC_ANCHORS_TABLE, type AnchorRow } from '../queries';
 import { RESEARCH_LIMITS } from '../research-form';
 import { anchorColumns } from './anchorColumns';
 import ResearchDialog from './ResearchDialog';
 
-const SEARCH_KEY: Readonly<Record<StrategicType, string>> = {
-  HOST: 'strategic.anchors.searchHost',
-  VENUE: 'strategic.anchors.searchVenue',
-  COMMUNITY: 'strategic.anchors.searchCommunity',
-};
 const rowId = (row: AnchorRow) => row.id;
 
 interface Props {

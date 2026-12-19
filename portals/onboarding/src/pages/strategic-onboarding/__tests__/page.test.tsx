@@ -1,37 +1,50 @@
-/** The whole page: the address bar decides the tab and the open centre; the panels and the centre's own actions hang off it. */
+/** Strategic Onboarding: the partner tables, the open partner's nearby list and the automatic update. */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { GraphQLError } from 'graphql';
 import { Route, Routes, useLocation } from 'react-router';
-import type { NetworkOptions } from '@duncit/strategic-network';
-import { anchor, show, t } from './kit';
-import { rows } from './table-mock';
-import { SAVE_STRATEGIC_SHORTLIST, START_STRATEGIC_RESEARCH, STRATEGIC_ANCHOR_NAME, STRATEGIC_SCHEDULES, STRATEGIC_SETTINGS, STRATEGIC_SHORTLISTS } from '../queries';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import type { NearbyOptions } from '@duncit/strategic-network';
+import { show, t } from '../../external-lead-discovery/__tests__/kit';
+import { fetchArgs, rows } from '../../external-lead-discovery/__tests__/table-mock';
+import { NEARBY_ANCHORS_TABLE, NEARBY_SETTINGS, UPDATE_NEARBY_SETTINGS, type NearbyAnchorRow } from '../queries';
 
-const seen = vi.hoisted(() => ({ cleared: vi.fn(), mounts: 0 }));
-
-vi.mock('@duncit/table', async (load) => ({ ...(await load<object>()), ...(await import('./table-mock')).tableMock }));
-vi.mock('@duncit/strategic-network', async (load) => {
-  const { useState } = await import('react');
-  // The network has its own tests; here only what this page hands it matters.
-  function StrategicNetwork({ anchorId, toolbar, bulkActions, onAnchor }: Readonly<NetworkOptions & { anchorId: string }>) {
-    useState(() => (seen.mounts += 1));
-    return (
-      <div data-testid="network" data-anchor={anchorId}>
-        {toolbar}
-        {bulkActions?.(['venue-1', 'venue-2'], seen.cleared)}
-        <button type="button" onClick={() => onAnchor?.('venue 1')}>
-          research around the venue
-        </button>
-      </div>
-    );
-  }
-  return { ...(await load<object>()), StrategicNetwork };
-});
+vi.mock('@duncit/table', async (load) => ({ ...(await load<object>()), ...(await import('../../external-lead-discovery/__tests__/table-mock')).tableMock }));
+vi.mock('@duncit/strategic-network', async (load) => ({
+  ...(await load<object>()),
+  // The mapping has its own tests; here only what this page hands it matters.
+  NearbyMapping: ({ anchorId, tableId, toolbar }: Readonly<NearbyOptions & { anchorId: string }>) => (
+    <div data-testid="mapping" data-anchor={anchorId} data-table={tableId}>
+      {toolbar}
+    </div>
+  ),
+}));
 
 const { default: StrategicOnboardingPage } = await import('../StrategicOnboardingPage');
-const { emptyResearchForm, toResearchInput } = await import('../research-form/research.types');
+
+/** Made-up partner: no real person or business. */
+const row = ({ record, ...over }: Partial<Omit<NearbyAnchorRow, 'record'>> & { record?: Partial<NearbyAnchorRow['record']> } = {}): NearbyAnchorRow => ({
+  record: {
+    id: 'host-1',
+    name: 'Asha Pottery',
+    category: 'Workshops',
+    city: 'Mumbai',
+    area: 'Andheri West',
+    onboarding_status: 'ONBOARDED',
+    partner_url: 'https://onboarding.example.com/hosts/1',
+    crm_url: null,
+    ...record,
+  },
+  status: 'READY',
+  centre_label: 'Clay Cafe',
+  centre_source: 'EVENT_VENUE',
+  radius_km: 7.5,
+  total: 12,
+  refreshed_at: '2026-12-18T10:00:00.000Z',
+  ...over,
+});
 
 const Address = () => {
   const { pathname, search } = useLocation();
@@ -39,140 +52,171 @@ const Address = () => {
 };
 const open = (at: string, mocks: MockedResponse[] = []) =>
   show(
-    <>
+    <LocalizationProvider dateAdapter={AdapterDateFns}>
       <Routes>
         <Route path="/strategic-onboarding" element={<StrategicOnboardingPage />} />
         <Route path="/strategic-onboarding/:tab" element={<StrategicOnboardingPage />} />
       </Routes>
       <Address />
-    </>,
+    </LocalizationProvider>,
     mocks,
     at
   );
 const address = () => screen.getByTestId('address').textContent;
-const named: MockedResponse = {
-  request: { query: STRATEGIC_ANCHOR_NAME, variables: { id: 'host-1' } },
-  result: { data: { strategicEntity: { __typename: 'StrategicEntity', id: 'host-1', name: 'Asha Pottery' } } },
-};
-const NETWORK = '/strategic-onboarding/hosts?anchor=host-1';
+const cell = (field: string) => within(screen.getByTestId('row-host-1')).getByTestId(`cell-${field}`);
 
 beforeEach(() => {
   vi.clearAllMocks();
-  seen.mounts = 0;
-  rows.current = [anchor()];
+  rows.current = [row()] as never;
 });
 
-describe('StrategicOnboardingPage', () => {
-  it('has exactly the three tabs and opens on Hosts', () => {
+describe('the partner tables', () => {
+  it('open on Hosts, and follow the tab in the address bar', () => {
     open('/strategic-onboarding');
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual(['Hosts', 'Venues', 'Communities']);
-    expect(screen.getByRole('tab', { name: 'Hosts' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('region', { name: 'Hosts' })).toHaveAttribute('data-table-id', 'onboarding.strategic-anchors.HOST');
+    expect(fetchArgs).toHaveBeenLastCalledWith(expect.anything(), NEARBY_ANCHORS_TABLE, 'strategicNearbyAnchorsTable', { extraVariables: { type: 'HOST' } }, ['HOST']);
+    fireEvent.click(screen.getByRole('tab', { name: 'Venues' }));
+    expect(address()).toBe('/strategic-onboarding/venues');
+    expect(fetchArgs).toHaveBeenLastCalledWith(expect.anything(), NEARBY_ANCHORS_TABLE, 'strategicNearbyAnchorsTable', { extraVariables: { type: 'VENUE' } }, ['VENUE']);
+    expect(screen.getByRole('textbox', { name: t('strategic.anchors.searchVenue') })).toBeInTheDocument();
   });
 
-  it('puts the tab in the address bar', () => {
+  it('offer no AI research: that is External Lead Discovery', () => {
     open('/strategic-onboarding');
-    fireEvent.click(screen.getByRole('tab', { name: 'Communities' }));
-    expect(address()).toBe('/strategic-onboarding/communities');
-    expect(screen.getByRole('region', { name: 'Communities' })).toHaveAttribute('data-table-id', 'onboarding.strategic-anchors.COMMUNITY');
+    expect(screen.queryByTestId('strategic-open-weights')).toBeNull();
+    expect(screen.queryByTestId('strategic-open-schedules')).toBeNull();
+    expect(screen.queryByText(t('strategic.anchors.start'))).toBeNull();
   });
 
-  it('goes home from a tab that does not exist', () => {
+  it('go home from a tab that does not exist', () => {
     open('/strategic-onboarding/brands');
     expect(address()).toBe('/strategic-onboarding');
   });
 
-  it('opens a centre, moves the centre to a partner it found, and goes back to the tab', () => {
-    open('/strategic-onboarding/hosts');
-    fireEvent.click(screen.getByTestId('anchor-open-host-1'));
-    expect(address()).toBe(NETWORK);
-    expect(screen.queryByRole('tab')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'research around the venue' }));
-    expect(address()).toBe('/strategic-onboarding/hosts?anchor=venue%201');
-    expect(screen.getByTestId('network')).toHaveAttribute('data-anchor', 'venue 1');
-    fireEvent.click(screen.getByTestId('strategic-back'));
-    expect(address()).toBe('/strategic-onboarding/hosts');
-    expect(screen.getAllByRole('tab')).toHaveLength(3);
+  it('show how the list of each stands', () => {
+    open('/strategic-onboarding');
+    const shown = (field: string) => cell(field).dataset.value;
+    expect(['name', 'city', 'area', 'category'].map(shown)).toEqual(['Asha Pottery', 'Mumbai', 'Andheri West', 'Workshops']);
+    expect(shown('centre_label')).toBe('Clay Cafe');
+    expect(shown('radius_km')).toBe('7.5 km');
+    expect(shown('refreshed_at')).toContain('2026');
+    expect(cell('onboarding_status')).toHaveTextContent('Onboarded');
+    expect(cell('status')).toHaveTextContent('Ready');
   });
 
-  it('opens a centre from its repeating research', async () => {
-    const schedule = { __typename: 'StrategicSchedule', id: 's1', anchor_id: 'host-9', anchor_name: 'Neel Art', every_days: 7, next_run_at: '2026-12-25T10:00:00.000Z', last_error: '' };
-    open('/strategic-onboarding/hosts', [{ request: { query: STRATEGIC_SCHEDULES }, result: { data: { strategicSchedules: [schedule] } } }]);
-    fireEvent.click(screen.getByTestId('strategic-open-schedules'));
-    fireEvent.click(await screen.findByRole('button', { name: 'Neel Art' }));
-    expect(address()).toBe('/strategic-onboarding/hosts?anchor=host-9');
-    await waitFor(() => expect(screen.queryByTestId('schedule-s1')).toBeNull());
+  it('say what a private address is, and that a place must be verified', () => {
+    rows.current = [row({ centre_label: '', centre_source: 'REGISTERED_ADDRESS', status: 'UNRESOLVED' })] as never;
+    open('/strategic-onboarding');
+    expect(cell('centre_label')).toHaveAttribute('data-value', 'Registered address');
+    expect(cell('status')).toHaveTextContent('Location verification required');
   });
 
-  it('opens and closes the weights', async () => {
-    const weights = { __typename: 'StrategicWeights', category: 25, proximity: 20, events: 20, pricing: 15, capacity: 10, contact: 10, version: 1 };
-    open('/strategic-onboarding', [{ request: { query: STRATEGIC_SETTINGS }, result: { data: { strategicSettings: weights } } }]);
-    fireEvent.click(screen.getByTestId('strategic-open-weights'));
-    expect(await screen.findByTestId('weights-save')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: t('strategic.close') }));
-    await waitFor(() => expect(screen.queryByTestId('weights-save')).toBeNull());
+  it('leave out what a partner without a list does not have', () => {
+    rows.current = [row({ centre_label: '', centre_source: null, radius_km: null, total: 0, refreshed_at: null, status: 'NEVER' })] as never;
+    open('/strategic-onboarding');
+    expect(cell('centre_label')).toHaveAttribute('data-value', '');
+    expect(cell('radius_km')).toHaveAttribute('data-value', '');
+    expect(cell('status')).toHaveAttribute('data-value', 'Not made yet');
+  });
+
+  it('link to the partner and the CRM from the menu', async () => {
+    const visit = vi.spyOn(globalThis, 'open').mockReturnValue(null);
+    open('/strategic-onboarding');
+    fireEvent.click(screen.getByRole('button', { name: 'Options for Asha Pottery' }));
+    expect(screen.queryByRole('menuitem', { name: t('strategic.anchor.openCrm') })).toBeNull();
+    fireEvent.click(await screen.findByRole('menuitem', { name: t('strategic.anchor.openPartner') }));
+    expect(visit).toHaveBeenCalledWith('https://onboarding.example.com/hosts/1', '_blank', 'noopener,noreferrer');
+    visit.mockRestore();
   });
 });
 
-describe('AnchorNetwork', () => {
-  it('starts a research here and reads the network afresh to follow it', async () => {
-    const input = toResearchInput(emptyResearchForm());
-    open(NETWORK, [
-      named,
-      {
-        request: { query: START_STRATEGIC_RESEARCH, variables: { anchor_ids: ['host-1'], input } },
-        result: { data: { startStrategicResearch: [{ __typename: 'StrategicJob', id: 'job-1', anchor_id: 'host-1' }] } },
-      },
-    ]);
-    expect(screen.queryByTestId('strategic-start')).toBeNull();
-    fireEvent.click(await screen.findByTestId('strategic-start'));
-    expect(seen.mounts).toBe(1);
-    fireEvent.click(screen.getByTestId('research-submit'));
-    await waitFor(() => expect(seen.mounts).toBe(2));
-    expect(address()).toBe(NETWORK);
-    await waitFor(() => expect(screen.queryByTestId('research-submit')).toBeNull());
+describe("one partner's nearby list", () => {
+  const LIST = '/strategic-onboarding/hosts?anchor=host-1';
+
+  it('opens from the name, the row or the menu, and goes back to the tab', async () => {
+    open('/strategic-onboarding');
+    fireEvent.click(screen.getByTestId('nearby-anchor-host-1'));
+    expect(address()).toBe(LIST);
+    expect(screen.getByTestId('mapping')).toHaveAttribute('data-anchor', 'host-1');
+    expect(screen.getByTestId('mapping')).toHaveAttribute('data-table', 'onboarding.strategic-nearby');
+    expect(screen.queryByRole('tab')).toBeNull();
+    fireEvent.click(screen.getByTestId('strategic-back'));
+    expect(address()).toBe('/strategic-onboarding/hosts');
+    fireEvent.click(screen.getByRole('button', { name: 'row' }));
+    expect(address()).toBe(LIST);
+    fireEvent.click(screen.getByTestId('strategic-back'));
+    fireEvent.click(screen.getByRole('button', { name: 'Options for Asha Pottery' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: t('strategic.nearby.anchors.open') }));
+    expect(address()).toBe(LIST);
   });
 
-  it('starts nothing when the form is closed', async () => {
-    open(NETWORK, [named]);
-    fireEvent.click(await screen.findByTestId('strategic-start'));
-    fireEvent.click(screen.getByRole('button', { name: t('strategic.cancel') }));
-    await waitFor(() => expect(screen.queryByTestId('research-submit')).toBeNull());
-    expect(seen.mounts).toBe(1);
+  it('opens straight from a shared link without a tab', () => {
+    open('/strategic-onboarding?anchor=venue%201');
+    expect(screen.getByTestId('mapping')).toHaveAttribute('data-anchor', 'venue 1');
   });
+});
 
-  const saving = (result: MockedResponse['result']): MockedResponse => ({
-    request: { query: SAVE_STRATEGIC_SHORTLIST, variables: { input: { name: 'January', note: '', anchor_id: 'host-1', entity_ids: ['venue-1', 'venue-2'] } } },
+describe('the automatic update', () => {
+  const settings = (over: object = {}) => ({
+    __typename: 'StrategicNearbySettings',
+    auto_refresh: true,
+    every_days: 2,
+    run_time: '06:00',
+    default_radius_km: 5,
+    next_run_at: '2026-12-20T00:30:00.000Z',
+    running: false,
+    last_finished_at: '2026-12-18T00:40:00.000Z',
+    last_mapped: 14,
+    last_failed: 1,
+    ...over,
+  });
+  const read = (over: object = {}): MockedResponse => ({ request: { query: NEARBY_SETTINGS }, result: { data: { strategicNearbySettings: settings(over) } } });
+  const save = (result: MockedResponse['result']): MockedResponse => ({
+    request: { query: UPDATE_NEARBY_SETTINGS, variables: { input: { auto_refresh: true, every_days: 3, run_time: '06:00', default_radius_km: 5 } } },
     result,
   });
-  const shortlist = () => {
-    fireEvent.click(screen.getByRole('button', { name: t('strategic.shortlist.save', { count: 2 }) }));
-    fireEvent.change(screen.getByTestId('shortlist-name'), { target: { value: 'January' } });
-    fireEvent.click(screen.getByTestId('shortlist-submit'));
+  const start = (...mocks: MockedResponse[]) => {
+    open('/strategic-onboarding', mocks);
+    fireEvent.click(screen.getByTestId('nearby-settings-open'));
+  };
+  const status = async () => screen.findByTestId('nearby-run-status');
+  const change = async () => {
+    fireEvent.change(await screen.findByTestId('nearby-every-days'), { target: { value: '3' } });
+    fireEvent.click(screen.getByTestId('nearby-settings-save'));
   };
 
-  it('keeps the ticked partners as a shortlist and clears the ticks', async () => {
-    open(NETWORK, [named, saving({ data: { saveStrategicShortlist: { __typename: 'StrategicShortlist', id: 'l1' } } })]);
-    shortlist();
-    expect(await screen.findByText(t('strategic.shortlist.saved'))).toBeInTheDocument();
-    expect(seen.cleared).toHaveBeenCalledOnce();
-    await waitFor(() => expect(screen.queryByTestId('shortlist-submit')).toBeNull());
+  it('says when it runs next and how the last run went, and saves a change', async () => {
+    start(read(), save({ data: { updateStrategicNearbySettings: settings({ every_days: 3 }) } }));
+    expect(await status()).toHaveTextContent(/Next update .*2026/);
+    expect(await status()).toHaveTextContent(/14 lists updated, 1 failed/);
+    await change();
+    expect(await screen.findByText(t('strategic.nearby.settings.saved'))).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByTestId('nearby-settings-form')).toBeNull());
   });
 
-  it('keeps the ticks and the form when the shortlist is refused, until it is closed', async () => {
-    open(NETWORK, [named, saving({ errors: [new GraphQLError('Name already used')] })]);
-    shortlist();
-    expect(await screen.findByText('Name already used')).toBeInTheDocument();
-    expect(seen.cleared).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: t('strategic.cancel') }));
-    await waitFor(() => expect(screen.queryByTestId('shortlist-submit')).toBeNull());
+  it('stays open with the reason when the save is refused', async () => {
+    start(read(), save({ errors: [new GraphQLError('Not allowed')] }));
+    await change();
+    expect(await screen.findByText('Not allowed')).toBeInTheDocument();
+    expect(screen.getByTestId('nearby-settings-form')).toBeInTheDocument();
   });
 
-  it('opens and closes the shortlists of this centre', async () => {
-    open(NETWORK, [named, { request: { query: STRATEGIC_SHORTLISTS, variables: { anchor_id: 'host-1' } }, result: { data: { strategicShortlists: [] } } }]);
-    fireEvent.click(screen.getByTestId('strategic-shortlists'));
-    expect(await screen.findByText(t('strategic.shortlist.empty'))).toBeInTheDocument();
+  it('says when it is off and has never run', async () => {
+    start(read({ auto_refresh: false, next_run_at: null, last_finished_at: null }));
+    expect(await status()).toHaveTextContent(t('strategic.nearby.settings.off'));
+    expect(await status()).not.toHaveTextContent(/Last update/);
+  });
+
+  it('says when one is running', async () => {
+    start(read({ running: true }));
+    expect(await status()).toHaveTextContent(t('strategic.nearby.settings.running'));
+  });
+
+  it('offers no form when the settings cannot be read, and closes', async () => {
+    start({ request: { query: NEARBY_SETTINGS }, result: { errors: [new GraphQLError('Not allowed')] } });
+    expect(await screen.findByText('Not allowed')).toBeInTheDocument();
+    expect(screen.queryByTestId('nearby-settings-form')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: t('strategic.close') }));
-    await waitFor(() => expect(screen.queryByText(t('strategic.shortlist.empty'))).toBeNull());
+    await waitFor(() => expect(screen.queryByText('Not allowed')).toBeNull());
   });
 });

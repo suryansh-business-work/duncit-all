@@ -8,3 +8,10 @@ export const STRATEGIC_TAB_TYPE: Readonly<Record<StrategicTab, StrategicType>> =
 
 const TABS: ReadonlySet<string> = new Set(STRATEGIC_TABS);
 export const isStrategicTab = (value: string): value is StrategicTab => TABS.has(value);
+
+/** What the search box of each tab says. */
+export const SEARCH_KEY: Readonly<Record<StrategicType, string>> = {
+  HOST: 'strategic.anchors.searchHost',
+  VENUE: 'strategic.anchors.searchVenue',
+  COMMUNITY: 'strategic.anchors.searchCommunity',
+};

@@ -2,13 +2,20 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
+import { gql } from '@apollo/client';
 import { GraphQLError } from 'graphql';
 import SchedulesDrawer from '../drawers/SchedulesDrawer';
 import ShortlistsDrawer from '../drawers/ShortlistsDrawer';
 import WeightsDrawer from '../drawers/WeightsDrawer';
-import { DELETE_STRATEGIC_SCHEDULE, DELETE_STRATEGIC_SHORTLIST, STRATEGIC_SCHEDULES, STRATEGIC_SETTINGS, STRATEGIC_SHORTLISTS, UPDATE_STRATEGIC_SETTINGS } from '../queries';
+import { DELETE_STRATEGIC_SCHEDULE, STRATEGIC_SCHEDULES, STRATEGIC_SETTINGS, STRATEGIC_SHORTLISTS, UPDATE_STRATEGIC_SETTINGS } from '../queries';
 import { answer, show, t } from './kit';
 
+/** Sent by the shared shortlist hook in @duncit/strategic-network. */
+const DELETE_STRATEGIC_SHORTLIST = gql`
+  mutation DeleteStrategicShortlist($id: ID!) {
+    deleteStrategicShortlist(id: $id)
+  }
+`;
 const refused = { errors: [new GraphQLError('Not allowed')] };
 
 describe('SchedulesDrawer', () => {

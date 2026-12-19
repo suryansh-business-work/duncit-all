@@ -6,11 +6,10 @@ import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
-import { attempt, StrategicNetwork, useStrategicTranslation } from '@duncit/strategic-network';
+import { attempt, ShortlistForm, StrategicNetwork, useStrategicTranslation, type ShortlistFormValues } from '@duncit/strategic-network';
 import ResearchDialog from './anchors/ResearchDialog';
 import ShortlistsDrawer from './drawers/ShortlistsDrawer';
 import { SAVE_STRATEGIC_SHORTLIST, STRATEGIC_ANCHOR_NAME } from './queries';
-import { ShortlistForm, type ShortlistFormValues } from './shortlist-form';
 
 interface Props {
   anchorId: string;

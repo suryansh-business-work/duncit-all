@@ -57,7 +57,7 @@ const open = (value: string, one = lead()) => {
 describe('buildProspectLeadTabs', () => {
   it('ends with the lead’s own chats', () => {
     const values = tabsOf(lead()).map((tab) => tab.value);
-    expect(values.slice(0, 4)).toEqual(['overview', 'quality', 'contacts', 'social']);
+    expect(values.slice(0, 5)).toEqual(['overview', 'quality', 'nearby', 'contacts', 'social']);
     expect(values.slice(-2)).toEqual(['communications', 'chats']);
     open('chats');
     expect(screen.getByTestId('chats')).toHaveTextContent('{"subject":"CREATOR_LEAD","id":"cr-1"}');

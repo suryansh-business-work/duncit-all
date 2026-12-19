@@ -11,7 +11,7 @@ import type { AnchorRow } from '../queries';
 export const t = strategicFallbackT;
 
 /** A page inside what the portal gives it: the API, the address bar, the confirm dialog and the toasts. */
-export function show(ui: ReactElement, mocks: MockedResponse[] = [], at = '/strategic-onboarding') {
+export function show(ui: ReactElement, mocks: MockedResponse[] = [], at = '/external-lead-discovery') {
   return render(
     <MockedProvider mocks={mocks}>
       <MemoryRouter initialEntries={[at]}>
@@ -46,7 +46,7 @@ export const anchor = (over: Partial<AnchorRow> = {}): AnchorRow => ({
   partner_url: 'https://onboarding.example.com/hosts/1',
   crm_lead_id: 'lead-1',
   crm_url: 'https://crm.example.com/leads/1',
-  onboarding_url: 'https://onboarding.example.com/strategic-onboarding?anchor=host-1',
+  onboarding_url: 'https://onboarding.example.com/external-lead-discovery?anchor=host-1',
   identity_pending: false,
   identity_note: '',
   quality_score: 82,

@@ -34,6 +34,12 @@ env:
   BUILDKITD_CONFIG: |
     [registry."docker.io"]
       mirrors = ["mirror.gcr.io"]
+  # ---- one download per image on the VPS ------------------------------------------
+  # buildx adds a provenance attestation by default, which turns each image into an
+  # index plus two manifests, and Docker Hub counts every one the VPS fetches. A
+  # deploy of all 49 services stopped at the 32nd on "You have reached your pull
+  # rate limit" each time. Nothing here reads the attestation.
+  BUILDX_NO_DEFAULT_ATTESTATIONS: '1'
   # ---- branch-aware deployment identity --------------------------------------
   # Pushes to `staging` deploy the full replica stack to staging.*.duncit.com:
   # images are tagged :staging with the staging URLs baked into every frontend
@@ -3078,6 +3084,7 @@ jobs:
                CONTAINER_PREFIX='${{ env.CONTAINER_PREFIX }}' \
                PORT_OFFSET='${{ env.PORT_OFFSET }}' \
                DEPLOY_RUN_ID='${{ github.run_id }}-${{ github.run_attempt }}' \
+               RELEASE_TAG='${{ env.SHA_TAG }}' \
                ${{ env.STACK_DIR }}/redeploy.sh"
 
       - name: Wait for health (loop until all up)

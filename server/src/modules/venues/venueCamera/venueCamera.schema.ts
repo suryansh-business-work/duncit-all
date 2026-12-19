@@ -113,7 +113,7 @@ export const venueCameraTypeDefs = /* GraphQL */ `
     save_clips: Boolean!
     microphone: Boolean!
     auto_reconnect: Boolean!
-    "Only counts and table status leave the phone."
+    "Only counts and table status are saved at Duncit. Live viewing has its own setting (venueLiveSettings)."
     sync_counts_only: Boolean!
   }
 
@@ -136,6 +136,7 @@ export const venueCameraTypeDefs = /* GraphQL */ `
     is_primary: Boolean!
     table_zones: [VenueTableZone!]!
     settings: VenueCameraSettings!
+    "ONLINE only while a phone holds its counter: a camera whose phone went silent reads OFFLINE within two minutes."
     status: VenueCameraStatus!
     last_heartbeat_at: String
     "The device counting this camera right now; null when nobody is."

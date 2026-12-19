@@ -103,6 +103,9 @@ export const sourceSchema = z.object({
 });
 export type SourceInput = z.input<typeof sourceSchema>;
 
+/** What a pairing code may say about the camera its phone will be (venueCamera.paired): the rest follows from the phone. */
+export const pairedCameraSchema = sourceSchema.pick({ name: true, area: true, purpose: true });
+
 const unit = (label: string) =>
   z.number({ error: `Enter ${label}` }).min(0, { error: `${label} is inside the frame (0 to 1)` }).max(1, { error: `${label} is inside the frame (0 to 1)` });
 

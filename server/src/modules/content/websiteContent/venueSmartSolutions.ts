@@ -7,8 +7,8 @@ import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
  *
  * Each one waits for its own Tech portal flag (`feature_flag`): the public list
  * leaves it out while that flag is off, so the site never offers a feature the
- * app does not have switched on. Inserted once by slug and never rewritten, so
- * the Website portal owns every word after boot, like the Venue Kit.
+ * app does not have switched on. Inserted once by slug, so the
+ * Website portal owns every word after boot, like the Venue Kit.
  */
 const CATEGORY = 'Cafe & Restaurant Automation';
 
@@ -60,7 +60,7 @@ export const VENUE_SMART_SOLUTIONS = [
     VENUE_SMART_FLAG.FOOTFALL,
     'AI Footfall Counting',
     'Count the people who walk in and out, with AI that runs on your own phone or tablet.',
-    'Point a camera at the entrance and draw a line. Venue Studio counts who comes in and who goes out, how many are inside now, and the entries for each hour of the day.\n\nThe AI runs on the device itself, so video stays on your Wi-Fi and only the counts are sent. No video is saved, the microphone stays off, and counting keeps going when the internet drops.'
+    'Point a camera at the entrance and draw a line. Venue Studio counts who comes in and who goes out, how many are inside now, and the entries for each hour of the day.\n\nThe AI runs on the device itself and only the counts are saved. No video is recorded, the microphone stays off, and counting keeps going when the internet drops.'
   ),
   offering(
     'ai-table-monitoring',
@@ -68,7 +68,7 @@ export const VENUE_SMART_SOLUTIONS = [
     VENUE_SMART_FLAG.TABLE_MONITORING,
     'AI Table Monitoring',
     'See which tables are in use and which are free, from a camera watching the floor.',
-    'Mark each table as a zone on the camera picture. The AI on your phone or tablet marks a table occupied or vacant on the floor plan, and your staff can always correct it.\n\nOnly the table status leaves the device: the video stays on your Wi-Fi and is not saved.'
+    'Mark each table as a zone on the camera picture. The AI on your phone or tablet marks a table occupied or vacant on the floor plan, and your staff can always correct it.\n\nThe AI runs on the device itself and only the table status is saved. No video is recorded.'
   ),
   offering(
     'phone-cameras',
@@ -76,7 +76,7 @@ export const VENUE_SMART_SOLUTIONS = [
     VENUE_SMART_FLAG.PHONE_CAMERAS,
     'Use a Phone as a Camera',
     'Turn this phone or a spare one into a camera for footfall and table monitoring.',
-    'Use the phone in your hand, or pair another phone with a QR code or a 6-digit code. A paired phone only gets the role you give it, and you can remove it at any time.'
+    'Use the phone in your hand, or pair another phone with a QR code or a 6-digit code. A paired phone only gets the role you give it, and you can remove it at any time.\n\nWatch each camera live on your own phone: over your Wi-Fi when both phones are on it, else over the internet. You can keep it to your Wi-Fi or switch it off, and nothing is recorded.'
   ),
   offering(
     'ip-cameras-recorders',
@@ -87,3 +87,17 @@ export const VENUE_SMART_SOLUTIONS = [
     'Add a camera by scanning its QR code, by searching your network, or by typing its IP address or RTSP address. Cameras on a DVR or NVR are added channel by channel.\n\nCamera passwords stay on the device that runs the AI and are never sent to Duncit.'
   ),
 ];
+
+/**
+ * Bodies that were reworded after they had been inserted: a row still holding
+ * exactly the old text is moved to the one above, a row the Website portal
+ * edited is left alone. Before live view, the video never left the Wi-Fi.
+ */
+export const VENUE_SMART_SOLUTION_OLD_BODIES: Readonly<Record<string, string>> = {
+  'ai-footfall-counting':
+    'Point a camera at the entrance and draw a line. Venue Studio counts who comes in and who goes out, how many are inside now, and the entries for each hour of the day.\n\nThe AI runs on the device itself, so video stays on your Wi-Fi and only the counts are sent. No video is saved, the microphone stays off, and counting keeps going when the internet drops.',
+  'ai-table-monitoring':
+    'Mark each table as a zone on the camera picture. The AI on your phone or tablet marks a table occupied or vacant on the floor plan, and your staff can always correct it.\n\nOnly the table status leaves the device: the video stays on your Wi-Fi and is not saved.',
+  'phone-cameras':
+    'Use the phone in your hand, or pair another phone with a QR code or a 6-digit code. A paired phone only gets the role you give it, and you can remove it at any time.',
+};

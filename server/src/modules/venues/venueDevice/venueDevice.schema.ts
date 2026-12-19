@@ -133,6 +133,17 @@ export const venueDeviceTypeDefs = /* GraphQL */ `
     role: VenueDeviceRole!
     "1 to 60 characters, e.g. Counter tablet."
     device_name: String!
+    "For a camera phone: the camera it will be, added by itself the moment the phone joins. A door camera starts with a counting line across the middle of its picture."
+    camera: VenuePairingCameraInput
+  }
+
+  "The camera a phone becomes when it joins."
+  input VenuePairingCameraInput {
+    "1 to 60 characters, e.g. Front door."
+    name: String!
+    "Which door; cameras on the same door are counted once. Empty uses the camera's name."
+    area: String
+    purpose: VenueCameraPurpose!
   }
 
   extend type Query {

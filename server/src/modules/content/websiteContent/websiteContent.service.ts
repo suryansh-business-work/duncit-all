@@ -3,7 +3,7 @@ import { WebsiteContentModel, type IWebsiteContent, type WebsitePageType } from 
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { openJobsFilter } from '@modules/content/careers/jobStatus';
 import { isFeatureEnabled } from '@modules/platform/settings/featureFlag.gate';
-import { VENUE_SMART_SOLUTIONS } from './venueSmartSolutions';
+import { VENUE_SMART_SOLUTION_OLD_BODIES, VENUE_SMART_SOLUTIONS } from './venueSmartSolutions';
 
 export const slugify = (value: string) =>
   value
@@ -247,6 +247,12 @@ export const websiteContentService = {
           upsert: true,
         },
       }))
+    );
+    await WebsiteContentModel.bulkWrite(
+      VENUE_SMART_SOLUTIONS.flatMap(({ slug, body }) => {
+        const old = VENUE_SMART_SOLUTION_OLD_BODIES[slug];
+        return old ? [{ updateOne: { filter: { type: 'SOLUTIONS' as const, slug, body: old }, update: { $set: { body } } } }] : [];
+      })
     );
     const existingBlogCount = await WebsiteContentModel.countDocuments({ type: 'BLOG' });
     if (existingBlogCount > 0) return;

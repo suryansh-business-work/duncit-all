@@ -11,7 +11,7 @@ import { FeatureFlagModel } from '@modules/platform/settings/settings.model';
 import { WebsiteContentModel } from '../../websiteContent.model';
 import { websiteContentService } from '../../websiteContent.service';
 import { websiteContentInputSchema } from '../../websiteContent.validator';
-import { VENUE_SMART_SOLUTIONS } from '../../venueSmartSolutions';
+import { VENUE_SMART_SOLUTION_OLD_BODIES, VENUE_SMART_SOLUTIONS } from '../../venueSmartSolutions';
 
 const solution = (over: Record<string, unknown> = {}) => ({
   type: 'SOLUTIONS',
@@ -103,6 +103,24 @@ describe('the Venue Kit seed', () => {
     await websiteContentService.seedDefaults();
     expect(await WebsiteContentModel.countDocuments({ type: 'SOLUTIONS', slug: 'venue-kit' })).toBe(1);
     expect(await WebsiteContentModel.countDocuments({ type: 'BLOG' })).toBe(1);
+  });
+});
+
+describe('a Venue Smart solution reworded after it was inserted', () => {
+  it('moves a row still holding the old text to the new one, and leaves an edited row alone', async () => {
+    await websiteContentService.seedDefaults();
+    const bodyOf = async (slug: string) => (await WebsiteContentModel.findOne({ type: 'SOLUTIONS', slug }).lean())?.body;
+    const shipped = (slug: string) => VENUE_SMART_SOLUTIONS.find((item) => item.slug === slug)?.body;
+    for (const [slug, body] of Object.entries(VENUE_SMART_SOLUTION_OLD_BODIES)) {
+      expect(shipped(slug)).not.toBe(body);
+      await WebsiteContentModel.updateOne({ type: 'SOLUTIONS', slug }, { $set: { body } });
+    }
+    await WebsiteContentModel.updateOne({ type: 'SOLUTIONS', slug: 'phone-cameras' }, { $set: { body: 'Our own words' } });
+
+    await websiteContentService.seedDefaults();
+    expect(await bodyOf('ai-footfall-counting')).toBe(shipped('ai-footfall-counting'));
+    expect(await bodyOf('ai-table-monitoring')).toBe(shipped('ai-table-monitoring'));
+    expect(await bodyOf('phone-cameras')).toBe('Our own words');
   });
 });
 

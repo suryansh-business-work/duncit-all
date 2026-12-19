@@ -19,6 +19,14 @@ export async function tableLabels(sources: readonly Pick<IVenueCameraSource, 'ta
 export const liveLease = (source: Pick<IVenueCameraSource, 'counter_lease'>, now: Date) =>
   source.counter_lease && source.counter_lease.until > now ? source.counter_lease : null;
 
+/**
+ * The state the venue reads. A phone that counts keeps renewing its counter,
+ * so an ONLINE camera whose counter has run out is one whose phone went away
+ * without saying so (switched off, out of battery, no internet).
+ */
+export const heardStatus = (source: Pick<IVenueCameraSource, 'status' | 'counter_lease'>, now: Date) =>
+  source.status === 'ONLINE' && !liveLease(source, now) ? 'OFFLINE' : source.status;
+
 export const toSourcePub = (source: IVenueCameraSource, labels: ReadonlyMap<string, string>, now: Date) => ({
   id: source._id.toHexString(),
   venue_id: source.venue_id.toHexString(),
@@ -67,7 +75,7 @@ export const toSourcePub = (source: IVenueCameraSource, labels: ReadonlyMap<stri
     auto_reconnect: source.settings.auto_reconnect,
     sync_counts_only: source.settings.sync_counts_only,
   },
-  status: source.status,
+  status: heardStatus(source, now),
   last_heartbeat_at: iso(source.last_heartbeat_at),
   counter_device_id: liveLease(source, now)?.device_id.toHexString() ?? null,
   counter_until: iso(liveLease(source, now)?.until),

@@ -1,7 +1,8 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { renderWithProviders } from '@/utils/test-utils';
 
+import type { LiveDemand, LivePublisher } from '../../live/livePublisher';
 import type { StreamProblem } from '../network/networkCamera';
 import type { NetworkCountingStatus } from '../network/networkStatus';
 import { RunningCamera } from '../processor/RunningCamera';
@@ -22,6 +23,7 @@ function show(
   status: NetworkCountingStatus,
   problem: StreamProblem | null = null,
   camera = NETWORK_DOOR,
+  publisher: LivePublisher | null = null,
 ) {
   mockCounting.mockReturnValue(networkCounting({ status, problem, retry }));
   renderWithProviders(
@@ -31,6 +33,7 @@ function show(
       credentials={{ username: 'admin', password: 'cam-secret' }}
       frames={fakeRtspFrames()}
       pump={{ add: jest.fn(), remove: jest.fn(), tick: jest.fn() }}
+      publisher={publisher}
       onStop={onStop}
       onFixPassword={onFixPassword}
     />,
@@ -51,13 +54,32 @@ describe('RunningCamera', () => {
     expect(screen.getByTestId('venue-smart-runtime-in')).toHaveTextContent('7');
     expect(screen.getByTestId('venue-smart-runtime-out')).toHaveTextContent('2');
     expect(screen.getByTestId('venue-smart-runtime-power')).toHaveTextContent(
-      '10 frames a second · Battery 40%',
+      'Keep this screen open and the phone on its charger.',
     );
     expect(screen.getByText('2 updates waiting to send')).toBeTruthy();
     expect(screen.queryByTestId(`${TEST_ID}-problem`)).toBeNull();
     expect(screen.queryByTestId(`${TEST_ID}-retry`)).toBeNull();
     fireEvent.press(screen.getByTestId(`${TEST_ID}-stop`));
     expect(onStop).toHaveBeenCalledTimes(1);
+  });
+
+  it('says when somebody at the venue watches it live', () => {
+    let tell: (demand: LiveDemand) => void = () => undefined;
+    const publisher: LivePublisher = {
+      add: (cameraId, onDemand) => {
+        expect(cameraId).toBe('n1');
+        tell = onDemand;
+        return jest.fn();
+      },
+      picture: jest.fn(),
+      stop: jest.fn(),
+    };
+    show('counting', null, NETWORK_DOOR, publisher);
+    expect(screen.queryByTestId(`${TEST_ID}-watching`)).toBeNull();
+    act(() => tell({ watching: 1, fps: 0 }));
+    expect(screen.getByTestId(`${TEST_ID}-watching`)).toHaveTextContent(
+      'The venue is watching this camera live',
+    );
   });
 
   it('shows a table camera’s tables in use', () => {

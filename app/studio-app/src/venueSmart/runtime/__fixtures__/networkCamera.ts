@@ -34,12 +34,13 @@ export const NETWORK_UNSET: ReachableCamera = {
 /** An IP camera the server lists without an address (an older record). */
 export const NETWORK_NO_ADDRESS: NetworkCamera = { ...NETWORK_DOOR, id: 'n4', network: null };
 
-/** What useNetworkCounting gives a running door camera: 7 in, 2 waiting to send, 10 fps. */
+/** What useNetworkCounting gives a running door camera: 7 in, 2 waiting to send. */
 export const networkCounting = (
   overrides: Partial<ReturnType<typeof useNetworkCounting>> = {},
 ): ReturnType<typeof useNetworkCounting> => ({
   status: 'counting',
   problem: null,
+  streaming: true,
   view: {
     totals: { in: 7, out: 2, insideNow: 5 },
     tracks: [],
@@ -49,7 +50,6 @@ export const networkCounting = (
   },
   sync: { pending: 2, dropped: 0, problem: null, add: jest.fn(), flush: jest.fn() },
   power: { batteryLevel: 0.4, charging: false, lowPowerMode: false },
-  fps: 10,
   retry: jest.fn(),
   ...overrides,
 });

@@ -25,13 +25,10 @@ let mockTcp = fakeSocket();
 let mockConnect: () => void = () => undefined;
 jest.mock('react-native-jsi-udp', () => ({ createSocket: jest.fn(() => mockUdp) }));
 jest.mock('react-native-tcp-socket', () => ({
-  __esModule: true,
-  default: {
-    createConnection: jest.fn((_options: unknown, onConnect: () => void) => {
-      mockConnect = onConnect;
-      return mockTcp;
-    }),
-  },
+  createConnection: jest.fn((_options: unknown, onConnect: () => void) => {
+    mockConnect = onConnect;
+    return mockTcp;
+  }),
 }));
 
 const OK = 'RTSP/1.0 200 OK\r\nCSeq: 1\r\nPublic: OPTIONS, DESCRIBE\r\n\r\n';
@@ -91,6 +88,18 @@ describe('multicastProbe', () => {
 });
 
 describe('openRtsp', () => {
+  beforeEach(() => {
+    NativeModules.TcpSockets = {};
+  });
+  afterEach(() => {
+    delete NativeModules.TcpSockets;
+  });
+
+  it('says so in a build without local sockets', async () => {
+    delete NativeModules.TcpSockets;
+    await expect(openRtsp('192.168.1.64', 554, 5000)).rejects.toThrow('no local sockets');
+  });
+
   async function opened() {
     const pending = openRtsp('192.168.1.64', 554, 5000);
     await jest.advanceTimersByTimeAsync(0);

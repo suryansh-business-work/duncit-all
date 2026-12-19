@@ -7,6 +7,8 @@ import { logs } from '@duncit/logs';
 import { VenueCameraStatus } from '@/generated/graphql/graphql';
 import { useAppActive } from '@/hooks/useAppActive';
 
+import { useLiveDemand, useLivePublisher, type LiveOutlet } from '../../live/useLivePublisher';
+import { useLiveTap, type LiveTap } from '../../live/useLiveTap';
 import type { LeaseState } from '../lease/lease';
 import { useCounterLease } from '../lease/useCounterLease';
 import { useDetectorModel, useFrameDetector } from '../model/useDetector';
@@ -22,6 +24,11 @@ jest.mock('expo-keep-awake', () => ({ useKeepAwake: jest.fn() }));
 jest.mock('react-native-vision-camera', () => ({ useCameraPermission: jest.fn() }));
 jest.mock('@/hooks/useAppActive', () => ({ useAppActive: jest.fn() }));
 jest.mock('../lease/useCounterLease', () => ({ useCounterLease: jest.fn() }));
+jest.mock('../../live/useLivePublisher', () => ({
+  useLivePublisher: jest.fn(),
+  useLiveDemand: jest.fn(),
+}));
+jest.mock('../../live/useLiveTap', () => ({ useLiveTap: jest.fn() }));
 jest.mock('../model/useDetector', () => ({
   useDetectorModel: jest.fn(),
   useFrameDetector: jest.fn(),
@@ -47,11 +54,17 @@ const MODEL = { inputs: [], outputs: [] } as unknown as NonNullable<
   ReturnType<typeof useDetectorModel>['model']
 >;
 const OUTPUT = { kind: 'frame-output' } as unknown as ReturnType<typeof useFrameDetector>;
+const live = jest.mocked(useLivePublisher);
+const demand = jest.mocked(useLiveDemand);
+const liveTap = jest.mocked(useLiveTap);
+const PUBLISHER = { add: jest.fn(), picture: jest.fn(), stop: jest.fn() };
+const TAP = { send: jest.fn() } as unknown as LiveTap;
+const reload = jest.fn();
 const adopt = jest.fn();
 const retryLease = jest.fn();
 const add = jest.fn();
 const deliver = jest.fn();
-const requestPermission = jest.fn();
+const requestPermission = jest.fn(async () => true);
 let lease: LeaseState = 'held';
 let avgMs: number | null = null;
 
@@ -71,7 +84,10 @@ beforeEach(() => {
   focused.mockReturnValue(true);
   active.mockReturnValue(true);
   setPermission(true, false);
-  detector.mockReturnValue({ status: 'ready', model: MODEL });
+  detector.mockReturnValue({ status: 'ready', model: MODEL, reload });
+  live.mockReturnValue({ publisher: PUBLISHER, link: 'lan' } satisfies LiveOutlet);
+  demand.mockReturnValue({ watching: 0, fps: 0 });
+  liveTap.mockReturnValue(TAP);
   frameDetector.mockReturnValue(OUTPUT);
   counterLease.mockImplementation(() => ({ lease, retry: retryLease, adopt }));
   outbox.mockReturnValue({ pending: 0, dropped: 0, problem: null, add, flush: jest.fn() });
@@ -99,7 +115,7 @@ describe('useCountingSession', () => {
     expect(counterLease).toHaveBeenCalledWith('c1', TOKEN, true);
     expect(outbox).toHaveBeenCalledWith('c1', TOKEN, adopt);
     expect(pipeline).toHaveBeenCalledWith(DOOR, 10, true, add);
-    expect(frameDetector).toHaveBeenCalledWith(MODEL, 10, deliver);
+    expect(frameDetector).toHaveBeenCalledWith(MODEL, 10, deliver, TAP);
     expect(result.current.cameraProps).toMatchObject({
       isActive: true,
       device: 'back',
@@ -108,7 +124,8 @@ describe('useCountingSession', () => {
     expect(result.current).toMatchObject({
       status: 'counting',
       permission: 'granted',
-      fps: 10,
+      link: 'lan',
+      watching: false,
       requestPermission,
     });
   });
@@ -124,10 +141,6 @@ describe('useCountingSession', () => {
   it.each([
     ['the screen is behind another one', () => focused.mockReturnValue(false)],
     ['the app is in the background', () => active.mockReturnValue(false)],
-    [
-      'the model is still loading',
-      () => detector.mockReturnValue({ status: 'loading', model: undefined }),
-    ],
   ])('stops the camera and the lease while %s', (_why, arrange) => {
     arrange();
     const { result } = renderHook(() => useCountingSession(DOOR, TOKEN));
@@ -136,9 +149,49 @@ describe('useCountingSession', () => {
     expect(pipeline).toHaveBeenCalledWith(DOOR, 10, false, add);
   });
 
-  it('asks for the camera while it may, then points to Settings once it is blocked', () => {
+  it.each([
+    [
+      'the counting model still loads',
+      () => detector.mockReturnValue({ status: 'loading', model: undefined, reload }),
+      DOOR,
+      'starting',
+    ],
+    [
+      'the counting model did not load',
+      () => detector.mockReturnValue({ status: 'failed', model: undefined, reload }),
+      DOOR,
+      'modelFailed',
+    ],
+    ['it has no door line yet', () => undefined, { ...DOOR, counting_line: null }, 'notSetUp'],
+  ])(
+    'shows the picture and can be watched while %s, without counting',
+    (_why, arrange, camera, status) => {
+      arrange();
+      const { result } = renderHook(() => useCountingSession(camera, TOKEN));
+      expect(result.current.cameraProps.isActive).toBe(true);
+      expect(live).toHaveBeenLastCalledWith(TOKEN, true);
+      expect(counterLease).toHaveBeenCalledWith('c1', TOKEN, false);
+      expect(result.current.status).toBe(status);
+    },
+  );
+
+  it('hands its pictures to whoever watches, and says that somebody does', () => {
+    demand.mockReturnValue({ watching: 1, fps: 8 });
+    const { result } = renderHook(() => useCountingSession(DOOR, TOKEN));
+    expect(demand).toHaveBeenCalledWith(PUBLISHER, 'c1');
+    expect(liveTap).toHaveBeenCalledWith(PUBLISHER, 'c1', { watching: 1, fps: 8 });
+    expect(result.current.watching).toBe(true);
+  });
+
+  it('asks for the camera by itself once, then points to Settings once it is blocked', () => {
     setPermission(false, true);
     const { result, rerender } = renderHook(() => useCountingSession(DOOR, TOKEN));
+    expect(requestPermission).toHaveBeenCalledTimes(1);
+    active.mockReturnValue(false);
+    rerender({});
+    active.mockReturnValue(true);
+    rerender({});
+    expect(requestPermission).toHaveBeenCalledTimes(1);
     expect(result.current.permission).toBe('asking');
     expect(result.current.cameraProps.isActive).toBe(false);
     setPermission(false, false);
@@ -193,7 +246,13 @@ describe('useCountingSession', () => {
     );
     act(() => result.current.retry());
     expect(retryLease).toHaveBeenCalled();
-    expect(result.current.status).toBe('starting');
+    expect(result.current).toMatchObject({ status: 'starting', attempt: 1 });
+    expect(reload).not.toHaveBeenCalled();
+
+    detector.mockReturnValue({ status: 'failed', model: undefined, reload });
+    const failed = renderHook(() => useCountingSession(DOOR, TOKEN));
+    act(() => failed.result.current.retry());
+    expect(reload).toHaveBeenCalledTimes(1);
   });
 
   it('switches between the back and the front camera', () => {

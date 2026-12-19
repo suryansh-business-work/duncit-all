@@ -23,13 +23,14 @@ describe('Cameras tool: the list', () => {
   });
 
   it('lists each camera with what it watches, its kind and state, and opens one through the host', async () => {
-    const host = mount({ answers: { VenueSmartCameras: list([row(), row({ id: 'cam-2', name: 'Window', kind: 'PHONE', purpose: 'TABLES', status: 'LOST' })]) } });
+    const host = mount({ answers: { VenueSmartCameras: list([row(), row({ id: 'cam-2', name: 'Window', kind: 'PHONE', purpose: 'TABLES', status: 'LOST' }), row({ id: 'cam-3', name: 'Terrace', purpose: 'TABLES', status: 'OFFLINE' })]) } });
     const first = await screen.findByTestId('camera-cam-1');
     expect(first).toHaveTextContent('Front door');
     expect(first).toHaveTextContent('Door · IP camera');
     expect(first).toHaveTextContent('Online');
     expect(screen.getByTestId('camera-cam-2')).toHaveTextContent('Tables · Another phone');
     expect(screen.getByTestId('camera-cam-2')).toHaveTextContent('Video lost');
+    expect(screen.getByTestId('camera-cam-3')).toHaveTextContent('Not counting yet');
     fireEvent.click(screen.getByTestId('camera-cam-2'));
     expect(host.onNavigate).toHaveBeenCalledWith({ to: 'camera', id: 'cam-2' });
   });
@@ -125,6 +126,7 @@ describe('Cameras tool: adding a network camera', () => {
     next();
     fireEvent.click(within(dialog).getByRole('radio', { name: /Door/ }));
     next();
+    fireEvent.click(within(dialog).getByTestId('pair-camera-added'));
     fireEvent.change(within(dialog).getByLabelText(/Camera name/), { target: { value: 'Back door' } });
     fireEvent.click(await within(dialog).findByRole('radio', { name: /Door phone/ }));
     fireEvent.click(within(dialog).getByTestId('add-camera-save'));
@@ -140,6 +142,7 @@ describe('Cameras tool: adding a network camera', () => {
     next();
     fireEvent.click(within(dialog).getByRole('radio', { name: /Door/ }));
     next();
+    fireEvent.click(within(dialog).getByTestId('pair-camera-added'));
     expect(await within(dialog).findByText('Which phone films?')).toBeInTheDocument();
     expect(within(dialog).queryByTestId('camera-network')).toBeNull();
     fireEvent.change(within(dialog).getByLabelText(/Camera name/), { target: { value: 'Back door' } });

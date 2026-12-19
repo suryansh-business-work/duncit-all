@@ -1,15 +1,24 @@
+import { fireEvent, screen } from '@testing-library/react';
 import { VenueSmartCamera } from '../../src/cameras';
-import { makeHost, mountFloor, q, VENUE } from '../common/floor';
+import { LIVE, makeHost, mountFloor, q, VENUE } from '../common/floor';
 
 /** The camera page for cam-1, with a host a test can read. */
 export const mountCamera = (options: Parameters<typeof mountFloor>[1] = {}) => {
   const host = makeHost();
-  mountFloor(<VenueSmartCamera cameraId="cam-1" {...host} />, options);
+  mountFloor(<VenueSmartCamera cameraId="cam-1" live={LIVE} {...host} />, options);
   return host;
+};
+
+/** Opens "More settings": the local AI, its name, its address and delete. */
+export const openMore = async () => {
+  fireEvent.click(await screen.findByTestId('camera-more'));
 };
 
 /** The venue's tables as the zones editor reads them. */
 export const zoneTables = (tables = [{ id: 't-1', label: 'T1' }]) => q({ venueTables: { tables: tables.map((table) => ({ ...table })) } });
+
+/** A door's counting line, across the middle. */
+export const doorLine = { x1: 0.2, y1: 0.5, x2: 0.8, y2: 0.5, in_side: 'LEFT' };
 
 /** A door camera as the server sends it: an IP camera, counted, with no line yet. */
 export const camera = (over: Record<string, unknown> = {}) => ({

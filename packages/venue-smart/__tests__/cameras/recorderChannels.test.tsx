@@ -116,7 +116,7 @@ describe('Adding several recorder channels', () => {
     type(/Channel or channels/, '5-6');
     pick(/brand/i, 'Reolink');
     save();
-    expect(await screen.findByTestId('add-camera-error')).toBeInTheDocument();
+    expect(await screen.findByTestId('add-camera-error')).toHaveTextContent('That did not save. Please try again.');
     expect(inputs(server.sent)).toHaveLength(0);
   });
 });

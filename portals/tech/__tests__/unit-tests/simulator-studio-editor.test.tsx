@@ -41,6 +41,8 @@ const newStep = async () => {
   press('Add a step');
   return screen.findByRole('dialog', { name: 'Add a step' });
 };
+/** A dialog hides the page behind it, and gives it back a moment after it has left the screen itself. */
+const pageIsBack = () => screen.findByRole('button', { name: 'Save' });
 const addIt = (dialog: HTMLElement) => fireEvent.click(within(dialog).getByRole('button', { name: 'Add a step' }));
 const put = (dialog: HTMLElement, label: string, value: string) =>
   fireEvent.change(within(dialog).getByLabelText(label, { exact: false }), { target: { value } });
@@ -185,6 +187,7 @@ describe('a new scenario', () => {
     put(dialog, 'Name', 'Clubs');
     addIt(dialog);
     await waitFor(() => expect(steps()).toEqual(['1. Press']));
+    await pageIsBack();
     // Adding a step changes the form; it does not send it.
     expect(mutation('TechSimulatorCreateScenario')).not.toHaveBeenCalled();
     save();
@@ -302,6 +305,7 @@ describe('the steps', () => {
     put(dialog, 'Note', 'The main button');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Change the step' }));
     await waitFor(() => expect(screen.getByText('Book · The main button')).toBeInTheDocument());
+    await pageIsBack();
     save();
     await waitFor(() =>
       expect(sentInput('TechSimulatorUpdateScenario').steps[1]).toEqual({ action: 'CLICK', target: { text: 'Book' }, note: 'The main button', optional: true }),
@@ -315,6 +319,7 @@ describe('the steps', () => {
     put(dialog, 'Note', 'The main button');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Change the step' }));
     await waitFor(() => expect(screen.getByText('button Book now · The main button')).toBeInTheDocument());
+    await pageIsBack();
     save();
     await waitFor(() =>
       expect(sentInput('TechSimulatorUpdateScenario').steps[1]).toEqual({
@@ -396,6 +401,7 @@ describe('the steps', () => {
     }
     addIt(dialog);
     await waitFor(() => expect(steps()).toHaveLength(1));
+    await pageIsBack();
     save();
     await waitFor(() => expect(sentInput('TechSimulatorUpdateScenario').steps).toEqual([sent]));
   });
@@ -408,12 +414,14 @@ describe('the steps', () => {
     put(dialog, 'Key', 'Escape');
     addIt(dialog);
     await waitFor(() => expect(steps()).toHaveLength(1));
+    await pageIsBack();
     const second = await newStep();
     await choose(second, 'What it does', 'Scroll');
     await choose(second, 'Find it by', 'No element');
     put(second, 'Scroll down', '100');
     addIt(second);
     await waitFor(() => expect(steps()).toHaveLength(2));
+    await pageIsBack();
     save();
     await waitFor(() =>
       expect(sentInput('TechSimulatorUpdateScenario').steps).toEqual([
@@ -434,6 +442,7 @@ describe('the steps', () => {
     put(dialog, 'What to look for', 'terms');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Change the step' }));
     await waitFor(() => expect(screen.getByText('terms')).toBeInTheDocument());
+    await pageIsBack();
     save();
     await waitFor(() => expect(sentInput('TechSimulatorUpdateScenario').steps).toEqual([{ action: 'CHECK', target: { test_id: 'terms' }, checked: false }]));
   });
@@ -507,6 +516,8 @@ describe('versions', () => {
     press('Restore');
     await waitFor(() => expect(ops.confirm).toHaveBeenCalledTimes(1));
     expect(mutation('TechSimulatorRestoreScenario')).not.toHaveBeenCalled();
+    // The button takes no second press until the first one has been answered.
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Restore' })).toBeEnabled());
     press('Restore');
     await waitFor(() => expect(mutation('TechSimulatorRestoreScenario')).toHaveBeenCalledWith({ variables: { id: 'sc1', version: 2 } }));
     await waitFor(() => expect(studio.refetch).toHaveBeenCalled());

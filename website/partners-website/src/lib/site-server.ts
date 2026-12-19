@@ -42,7 +42,7 @@ const SHELL_FOLDER = /^\/(campaign|occasion)\//;
 
 /** The address without its query, decoded; null when it cannot be decoded. */
 function pathOf(req: IncomingMessage): { path: string; search: string } | null {
-  const url = new URL(req.url ?? '/', 'http://internal');
+  const url = new URL(req.url ?? '/', 'https://internal');
   try {
     return { path: decodeURIComponent(url.pathname), search: url.search };
   } catch {

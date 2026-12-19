@@ -6,4 +6,12 @@ export type StrategicTab = (typeof STRATEGIC_TABS)[number];
 
 export const STRATEGIC_TAB_TYPE: Readonly<Record<StrategicTab, StrategicType>> = { hosts: 'HOST', venues: 'VENUE', communities: 'COMMUNITY' };
 
-export const isStrategicTab = (value: string): value is StrategicTab => STRATEGIC_TABS.some((tab) => tab === value);
+const TABS: ReadonlySet<string> = new Set(STRATEGIC_TABS);
+export const isStrategicTab = (value: string): value is StrategicTab => TABS.has(value);
+
+/** What the search box of each tab says. */
+export const SEARCH_KEY: Readonly<Record<StrategicType, string>> = {
+  HOST: 'strategic.anchors.searchHost',
+  VENUE: 'strategic.anchors.searchVenue',
+  COMMUNITY: 'strategic.anchors.searchCommunity',
+};

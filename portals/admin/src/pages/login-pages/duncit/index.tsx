@@ -31,9 +31,9 @@ export default function DuncitLoginPage() {
     try {
       await save({ variables: { input: values } });
       setToast(t('admin.loginPages.saved'));
-    } catch (e) {
-      logger.warn('login-pages', 'saveDuncit', { error: e });
-      setSaveError(parseApiError(e));
+    } catch (error_) {
+      logger.warn('login-pages', 'saveDuncit', { error: error_ });
+      setSaveError(parseApiError(error_));
     }
   };
 

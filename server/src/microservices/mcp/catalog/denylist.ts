@@ -11,6 +11,7 @@ import { wordsOf } from './naming';
 /** Named one by one, each with its reason. */
 const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['strategicExport', 'served by strategic_export_report as a private link that saves the file for 10 minutes'],
+  ['strategicNearbyExport', 'served by strategic_export_mapping as a private link that saves the file for 10 minutes'],
   ['waMessageMedia', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   ['waSaveConfig', 'takes the WhatsApp gateway key: the server mints and keeps it by itself'],
   ['waGenerateApiKey', 'takes the WhatsApp gateway master key: the server mints and keeps its key by itself'],

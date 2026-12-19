@@ -52,10 +52,10 @@ export function PayoutCycleCard({ choice, fallback, onSaved }: Readonly<Props>) 
       );
       setNotice({ ok: true, text: t('withdraw.cycle.saved') });
       onSaved();
-    } catch (err) {
+    } catch (error) {
       setNotice({
         ok: false,
-        text: err instanceof Error && err.message ? err.message : t('withdraw.cycle.failed'),
+        text: error instanceof Error && error.message ? error.message : t('withdraw.cycle.failed'),
       });
     } finally {
       setBusy(false);

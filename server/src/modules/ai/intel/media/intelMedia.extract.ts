@@ -1,4 +1,4 @@
-import { PDFParse } from 'pdf-parse';
+import { pdfPages } from '@services/pdf/read';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { openaiChat } from '@services/openai/openai.client';
 
@@ -26,16 +26,6 @@ export interface ExtractOptions {
 
 const TEXT_TYPES = /^text\/(plain|markdown|csv|x-markdown)$/;
 const IMAGE_TYPES = /^image\/(png|jpe?g|webp)$/;
-
-async function pdfPages(buffer: Buffer): Promise<Array<{ page: number; text: string }>> {
-  const parser = new PDFParse({ data: buffer });
-  try {
-    const result = await parser.getText();
-    return result.pages.map((p) => ({ page: p.num, text: p.text }));
-  } finally {
-    await parser.destroy();
-  }
-}
 
 async function ocrImage(buffer: Buffer, mime: string, opts: ExtractOptions): Promise<string> {
   const res = await openaiChat({

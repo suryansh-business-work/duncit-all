@@ -1,23 +1,23 @@
 import {
+  NEARBY_TYPE_KEY,
   STRATEGIC_CRM_STATUS_KEY,
   STRATEGIC_CRM_STATUS_TONE,
   STRATEGIC_ONBOARDING_STATUS_KEY,
   STRATEGIC_ONBOARDING_STATUS_TONE,
   STRATEGIC_RESEARCH_STATUS_KEY,
   STRATEGIC_RESEARCH_STATUS_TONE,
-  STRATEGIC_TYPE_KEY,
   strategicScoreTone,
+  type NearbyAnchorType,
 } from '@duncit/utils';
 
 import { ToneChip } from '@/components/ToneChip';
-import type { StrategicType } from '@/features/strategic/strategicTypes';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** One chip per status, worded and coloured as the portals draw them. */
 
-export function TypeChip({ type }: Readonly<{ type: StrategicType }>) {
+export function TypeChip({ type }: Readonly<{ type: NearbyAnchorType }>) {
   const { t } = useTranslation();
-  return <ToneChip label={t(STRATEGIC_TYPE_KEY[type])} tone="default" />;
+  return <ToneChip label={t(NEARBY_TYPE_KEY[type])} tone="default" />;
 }
 
 export function CrmStatusChip({

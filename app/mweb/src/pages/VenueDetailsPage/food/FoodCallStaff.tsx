@@ -45,9 +45,9 @@ export default function FoodCallStaff({ venueId }: Readonly<{ venueId: string }>
     try {
       const answer = await callStaff({ variables: { qrToken } });
       setOutcome(answer.data ? { ok: true, key: staffCallResultKey(answer.data.callVenueStaff) } : { ok: false, key: staffCallErrorKey(null) });
-    } catch (failure) {
-      logs.mWeb.warn('venueFood', 'callStaff', { error: failure, venueId });
-      setOutcome({ ok: false, key: staffCallErrorKey(foodOrderErrorCode(failure)) });
+    } catch (error_) {
+      logs.mWeb.warn('venueFood', 'callStaff', { error: error_, venueId });
+      setOutcome({ ok: false, key: staffCallErrorKey(foodOrderErrorCode(error_)) });
     }
   };
 

@@ -48,6 +48,7 @@ import { buildRazorpayWebhookRouter } from '@modules/finance/failedPayment/faile
 import { startVenueFoodReconciler } from '@modules/venues/venueFood/venueFoodOrder.payment';
 import { startVenuePosSweep } from '@modules/venues/venuePos/venuePosPayment.sweep';
 import { startStrategicScheduler } from '@modules/crm/strategic/strategic.scheduler';
+import { startStrategicMapScheduler } from '@modules/crm/strategicMap/strategicMap.scheduler';
 import { startVenuePlanSweep } from '@modules/venues/venuePlan/venuePlan.payment';
 import { startStoreScheduler } from '@modules/commerce/store/store.scheduler';
 import { startProductCartReminderScheduler } from '@modules/commerce/productCart/productCart.scheduler';
@@ -902,6 +903,8 @@ async function bootstrap() {
   startVenuePlanSweep();
   // Strategic Onboarding: link finished onboardings to the CRM, start scheduled research.
   startStrategicScheduler();
+  // Strategic Nearby Mapping: make every nearby list again from the CRM when its settings say so.
+  startStrategicMapScheduler();
 
   // Pet store: email everyone waiting on a product that is back in stock.
   startStoreScheduler();

@@ -36,7 +36,7 @@ export function useStrategicAction() {
     [failed],
   );
 
-  return { act, busy, notice, dismiss: () => setNotice(null) };
+  return { act, busy, notice, say: setNotice, dismiss: () => setNotice(null) };
 }
 
 export type StrategicAction = ReturnType<typeof useStrategicAction>;

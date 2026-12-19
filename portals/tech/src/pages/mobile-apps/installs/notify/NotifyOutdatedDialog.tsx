@@ -50,10 +50,10 @@ export default function NotifyOutdatedDialog({ target, onClose, onSent }: Readon
       );
       onSent();
       onClose();
-    } catch (err) {
+    } catch (error) {
       // A refused send is recorded as failed; a new key lets the next press try again.
       setKey(freshKey());
-      notifyError(parseApiError(err));
+      notifyError(parseApiError(error));
     }
   };
 

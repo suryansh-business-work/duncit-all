@@ -16,8 +16,8 @@ export function useSettingsWrite() {
         await call();
         notifySuccess(done);
         return true;
-      } catch (err) {
-        notifyError(posErrorMessage(t, err));
+      } catch (error) {
+        notifyError(posErrorMessage(t, error));
         return false;
       }
     },

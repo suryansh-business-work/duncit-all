@@ -30,6 +30,7 @@ interface PairMock {
 /** The first state the server sends for this mock, with the camera phone answering on the Wi-Fi or not. */
 function watched({ mode, online, sameWifi }: WatchMock) {
   const seen: VenueLiveView[] = [];
+  let last: VenueLiveView = { status: 'connecting', path: null };
   const asked: string[] = [];
   const watch = watchVenueCamera<string>({
     cameraId: 'cam-1',
@@ -39,7 +40,10 @@ function watched({ mode, online, sameWifi }: WatchMock) {
       return () => undefined;
     },
     read: () => 'picture',
-    onView: (view) => seen.push(view),
+    onView: (view) => {
+      seen.push(view);
+      last = view;
+    },
     onFrame: () => undefined,
     socket: {
       connected: true,
@@ -53,13 +57,13 @@ function watched({ mode, online, sameWifi }: WatchMock) {
         else
           reply({
             ok: true,
-            state: { camera_id: 'cam-1', online, relay_allowed: mode === 'AUTO', lan: { host: '192.168.1.7', port: 5050, key: 'ab' } },
+            state: { camera_id: 'cam-1', online, relay_allowed: mode === 'AUTO', lan: { host: '192.0.2.7', port: 5050, key: 'ab' } },
           });
       },
     },
   });
   watch.stop();
-  return { seen, asked };
+  return { seen, last, asked };
 }
 
 export const venueLiveDemos: PackageDemo[] = [
@@ -69,8 +73,7 @@ export const venueLiveDemos: PackageDemo[] = [
     note: 'Set sameWifi to false and the pictures are asked for through Duncit; with mode LOCAL_ONLY as well, the person is told to join the Wi-Fi.',
     mock: { mode: 'AUTO', online: true, sameWifi: true },
     compute: (mock) => {
-      const { seen, asked } = watched(mock);
-      const last = seen[seen.length - 1] ?? { status: 'connecting' as const, path: null };
+      const { seen, last, asked } = watched(mock);
       return {
         states: seen.map((view) => (view.path ? `${view.status} (${view.path})` : view.status)),
         askedOfDuncit: asked,

@@ -9,11 +9,11 @@ interface Props {
   /** The plan a venue is on, drawn with a thicker border; none on a plain price list. */
   current?: VenuePlanKey;
   /** The card's button, or nothing. */
-  action: (offer: VenuePlanOffer) => ReactNode;
+  renderAction: (offer: VenuePlanOffer) => ReactNode;
 }
 
 /** The four plans side by side: the price, what each adds to the one before it, and the card's action. */
-export default function PlanCards({ offers, current, action }: Readonly<Props>) {
+export default function PlanCards({ offers, current, renderAction }: Readonly<Props>) {
   const { t } = usePlanCopy();
   return (
     // As many cards a row as the page has room for: one on a phone, four on the console.
@@ -47,7 +47,7 @@ export default function PlanCards({ offers, current, action }: Readonly<Props>) 
                     {offer.gst_pct > 0 && offer.annual_price_paise > 0 ? `, ${t('venuePlans.plusGst', { vars: { pct: offer.gst_pct } })}` : ''}
                   </Typography>
                 </div>
-                {action(offer)}
+                {renderAction(offer)}
                 {below ? (
                   <Typography variant="body2" sx={{ fontWeight: 700 }}>
                     {t('venuePlans.everythingIn', { vars: { plan: t(`venuePlans.plans.${below}.name`) } })}

@@ -89,14 +89,11 @@ interface ResultRow {
 const crmStatus = (jobId: string | null) => {
   const hasLead = { $ne: [{ $ifNull: ['$target.lead_id', null] }, null] };
   return {
-    $switch: {
-      branches: [
-        { case: { $ne: ['$target.onboarding_status', 'NOT_ONBOARDED'] }, then: 'ONBOARDED' },
-        { case: { $and: [hasLead, jobId !== null, { $eq: ['$target.added_job_id', jobId] }] }, then: 'NEW' },
-        { case: hasLead, then: 'EXISTING' },
-      ],
-      default: 'PENDING',
-    },
+    $cond: [
+      { $ne: ['$target.onboarding_status', 'NOT_ONBOARDED'] },
+      'ONBOARDED',
+      { $cond: [{ $and: [hasLead, jobId !== null, { $eq: ['$target.added_job_id', jobId] }] }, 'NEW', { $cond: [hasLead, 'EXISTING', 'PENDING'] }] },
+    ],
   };
 };
 
@@ -181,17 +178,13 @@ export async function resultsTable(anchorId: string, jobId: string | null, query
 const PAGE = 100;
 
 /** Every match of the same filters, page by page, up to a limit. */
-export async function allResults(anchorId: string, jobId: string | null, query: TableQueryInput | null | undefined, viewer: StrategicViewer, limit: number) {
-  const found: ResultRow[] = [];
-  let total = 0;
-  let page = 1;
-  do {
-    const batch = await runTableAggregate<ResultRow>(StrategicRelationModel, resultStages(anchorId, jobId, viewer), { ...query, page, page_size: PAGE }, RESULTS);
-    found.push(...batch.docs);
-    total = batch.total;
-    page += 1;
-  } while (found.length < Math.min(total, limit) && (page - 1) * PAGE < total);
-  return { rows: found.slice(0, limit), total };
+export function allResults(anchorId: string, jobId: string | null, query: TableQueryInput | null | undefined, viewer: StrategicViewer, limit: number) {
+  const readFrom = async (page: number, before: readonly ResultRow[]): Promise<{ rows: ResultRow[]; total: number }> => {
+    const { docs, total } = await runTableAggregate<ResultRow>(StrategicRelationModel, resultStages(anchorId, jobId, viewer), { ...query, page, page_size: PAGE }, RESULTS);
+    const rows = [...before, ...docs];
+    return rows.length < Math.min(total, limit) && page * PAGE < total ? readFrom(page + 1, rows) : { rows: rows.slice(0, limit), total };
+  };
+  return readFrom(1, []);
 }
 
 /** What the map draws: the same matches as the table, light enough to show at once. Those with no known place are only counted. */

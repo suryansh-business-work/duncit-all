@@ -8,6 +8,7 @@ import { loadLead, leadModel, type StoredLead } from '@modules/crm/leadQuality/l
 import { leadQualityService } from '@modules/crm/leadQuality/leadQuality.service';
 import { leadStageService } from '@modules/crm/leadStage/leadStage.service';
 import { leadStatusService } from '@modules/crm/leadStage/leadStage.status';
+import { inSequence } from '@utils/in-sequence';
 import { auditStrategic } from './strategic.access';
 import { LEAD_TYPE_OF, STRATEGIC_CRM_FLAG, STRATEGIC_TYPES, type StrategicType } from './strategic.constants';
 import { activityNote, fillBlanks, mapsLink, writableLead } from './strategic.crm';
@@ -40,21 +41,20 @@ const codeOf = (error: unknown) => (error as { code?: number }).code;
 export async function noticeCompletions(now = new Date()): Promise<number> {
   const settings = await StrategicSettingsModel.findOneAndUpdate({ key: 'default' }, { $setOnInsert: { key: 'default' } }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean<{ baseline_at?: Date | null }>();
   const first = !settings?.baseline_at;
-  let filed = 0;
-  for (const entity_type of STRATEGIC_TYPES) {
+  const counts = await inSequence(STRATEGIC_TYPES, async (entity_type) => {
     const [approved, known] = await Promise.all([onboardedIds(entity_type), StrategicCompletionModel.find({ entity_type }).distinct('partner_id')]);
     const seen = new Set(known.map(String));
     const fresh = approved.filter((id) => !seen.has(id));
-    if (fresh.length === 0) continue;
+    if (fresh.length === 0) return 0;
     const rows = fresh.map((partner_id) => ({ entity_type, partner_id, status: first ? 'BASELINE' : 'PENDING', completed_at: first ? null : now, next_attempt_at: now }));
     await StrategicCompletionModel.insertMany(rows, { ordered: false }).catch((error: unknown) => {
       // Another server filed some of them a moment ago.
       if (codeOf(error) !== DUPLICATE_KEY) throw error;
     });
-    filed += fresh.length;
-  }
+    return fresh.length;
+  });
   if (first) await StrategicSettingsModel.updateOne({ key: 'default' }, { $set: { baseline_at: now } });
-  return first ? 0 : filed;
+  return first ? 0 : counts.reduce((sum, count) => sum + count, 0);
 }
 
 interface Outcome {
@@ -227,14 +227,13 @@ async function claim(now: Date): Promise<StrategicCompletionDoc | null> {
 export async function syncCompletions(now = new Date()): Promise<number> {
   await noticeCompletions(now);
   if (!(await isFeatureEnabled(STRATEGIC_CRM_FLAG))) return 0;
-  let worked = 0;
-  while (worked < PER_RUN) {
-    const row = await claim(now);
-    if (!row) break;
+  const workFrom = async (worked: number): Promise<number> => {
+    const row = worked < PER_RUN ? await claim(now) : null;
+    if (!row) return worked;
     await workCompletion(row);
-    worked += 1;
-  }
-  return worked;
+    return workFrom(worked + 1);
+  };
+  return workFrom(0);
 }
 
 /** "Sync to CRM" on a partner: do it now, whether it failed, needs review or was onboarded long ago. */

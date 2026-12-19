@@ -26,7 +26,7 @@ export function signedInFirst<T extends { Query: object; Mutation: object }>(map
         if (open.includes(field)) return [field, resolve];
         const guarded: RootField = async (parent, args, ctx, info) => {
           requireCaller(ctx, args);
-          return resolve(parent, args, ctx, info);
+          return await resolve(parent, args, ctx, info);
         };
         return [field, guarded];
       })

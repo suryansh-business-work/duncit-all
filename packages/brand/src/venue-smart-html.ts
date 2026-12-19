@@ -27,8 +27,8 @@ export const VENUE_SMART_GROUP_ATTR = 'data-venue-smart-group';
 /** True when a page carries a Venue Smart marker; every other page is sent untouched. */
 export const hasVenueSmartMarkers = (html: string): boolean => html.includes(VENUE_SMART_ATTR);
 
-/** Any tag: whether it closes, its name, and its attributes (quoted values may hold `>`). */
-const TAG_SOURCE = String.raw`<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>`;
+/** Any tag: whether it closes, its name, and its attributes (quoted values may hold `<` and `>`). */
+const TAG_SOURCE = String.raw`<(\/?)([a-zA-Z][\w-]*)(?![\w-])((?:[^<>"']|"[^"]*"|'[^']*')*)>`;
 const LINE_FLAG = new RegExp(String.raw`\b${VENUE_SMART_ATTR}="([^"]*)"`);
 const SOON_FLAG = new RegExp(String.raw`\b${VENUE_SMART_SOON_ATTR}="([^"]*)"`);
 const GROUP = new RegExp(String.raw`\b${VENUE_SMART_GROUP_ATTR}(?:[\s=/]|$)`);

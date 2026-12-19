@@ -6,24 +6,33 @@ import {
   STRATEGIC_ONBOARDING_STATUS_TONE,
   STRATEGIC_RESEARCH_STATUS_KEY,
   STRATEGIC_RESEARCH_STATUS_TONE,
-  STRATEGIC_TYPE_KEY,
+  NEARBY_TYPE_KEY,
   strategicScoreTone,
+  type CrmStageTone,
+  type NearbyAnchorType,
 } from '@duncit/utils';
-import type { StrategicCrmStatus, StrategicOnboardingStatus, StrategicResearchStatus, StrategicType } from '@duncit/gql-types';
+import type { StrategicCrmStatus, StrategicOnboardingStatus, StrategicResearchStatus } from '@duncit/gql-types';
 import { useTranslation } from './i18n';
 
 /** One chip per Strategic Onboarding status, so every screen words and colours them the same. */
 
-const TYPE_COLOR = { HOST: 'success', VENUE: 'info', COMMUNITY: 'secondary' } as const;
+const TYPE_COLOR = { HOST: 'success', VENUE: 'info', CREATOR: 'warning', COMMUNITY: 'secondary', ECOMM: 'default' } as const;
 
-export function TypeChip({ type }: Readonly<{ type: StrategicType }>) {
+export function TypeChip({ type }: Readonly<{ type: NearbyAnchorType }>) {
   const { t } = useTranslation();
-  return <Chip size="small" variant="outlined" color={TYPE_COLOR[type]} label={t(STRATEGIC_TYPE_KEY[type])} />;
+  return <Chip size="small" variant="outlined" color={TYPE_COLOR[type]} label={t(NEARBY_TYPE_KEY[type])} />;
 }
 
 export function CrmStatusChip({ status }: Readonly<{ status: StrategicCrmStatus }>) {
   const { t } = useTranslation();
   return <Chip size="small" color={STRATEGIC_CRM_STATUS_TONE[status]} label={t(STRATEGIC_CRM_STATUS_KEY[status])} />;
+}
+
+const STAGE_COLOR = { PRIMARY: 'primary', INFO: 'info', ACCENT: 'info', SECONDARY: 'secondary', WARNING: 'warning', SUCCESS: 'success', ERROR: 'error', NEUTRAL: 'default' } as const satisfies Record<CrmStageTone, string>;
+
+/** A lead's own stage, named and coloured as the CRM has it. */
+export function CrmStageChip({ label, tone }: Readonly<{ label: string; tone: CrmStageTone }>) {
+  return <Chip size="small" color={STAGE_COLOR[tone]} label={label} />;
 }
 
 export function OnboardingStatusChip({ status }: Readonly<{ status: StrategicOnboardingStatus }>) {

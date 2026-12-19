@@ -45,8 +45,8 @@ export function useVobizPhone(enabled: boolean) {
       const res = await apollo.query<{ crmVoipToken: CrmVoipToken }>({ query: CRM_VOIP_TOKEN, fetchPolicy: 'network-only' });
       const token = res.data?.crmVoipToken;
       return token?.ok && token.token ? token.token : null;
-    } catch (err) {
-      logs.portal.crm.warn('useVobizPhone', 'token', { error: err });
+    } catch (error_) {
+      logs.portal.crm.warn('useVobizPhone', 'token', { error: error_ });
       return null;
     }
   }, [apollo]);
@@ -83,11 +83,11 @@ export function useVobizPhone(enabled: boolean) {
         getAccessToken: () => (fresh ? Promise.resolve(fresh).finally(() => (fresh = '')) : fetchToken()),
       });
     };
-    signIn().catch((err: unknown) => {
+    signIn().catch((error_: unknown) => {
       if (!alive) return;
       setState('error');
       setError('NOT_REGISTERED');
-      logs.portal.crm.warn('useVobizPhone', 'signIn', { error: err });
+      logs.portal.crm.warn('useVobizPhone', 'signIn', { error: error_ });
     });
     const heartbeat = setInterval(() => report(SIGNED_IN.has(stateRef.current)), CRM_VOIP_HEARTBEAT_MS);
     // Back online after a drop: sign in again.

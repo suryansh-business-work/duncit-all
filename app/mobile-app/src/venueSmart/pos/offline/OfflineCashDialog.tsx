@@ -70,9 +70,9 @@ export function OfflineCashDialog({
       });
       ops.done(key);
       setSaved({ localNo, change: posCashChange(amount, tendered) });
-    } catch (failure: unknown) {
+    } catch (error_: unknown) {
       logs.mobileApp.warn(POS_LOG, 'offlineSave', {
-        message: failure instanceof Error ? failure.message : 'unknown',
+        message: error_ instanceof Error ? error_.message : 'unknown',
       });
       setError(t('venueSmartPos.offline.saveFailed'));
     } finally {

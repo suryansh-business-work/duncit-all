@@ -3,9 +3,10 @@ import { assertFeatureEnabled } from '@modules/platform/settings/featureFlag.gat
 import type { CandidateInput } from '@modules/crm/leadResearch/leadResearch.candidate';
 import { leadResearchService } from '@modules/crm/leadResearch/leadResearch.service';
 import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.service';
+import { inSequence } from '@utils/in-sequence';
 import { actorOfViewer, assertInCity, auditStrategic, isInCity, type AuditEntry, type StrategicViewer } from './strategic.access';
 import { syncPartnerNow } from './strategic.completion';
-import { LEAD_TYPE_OF, STRATEGIC_CRM_FLAG, STRATEGIC_TYPES, type CompatibilityWeights, type StrategicType } from './strategic.constants';
+import { DISCOVERY_FLAG, isStrategicType, LEAD_TYPE_OF, STRATEGIC_CRM_FLAG, STRATEGIC_TYPES, type CompatibilityWeights, type StrategicType } from './strategic.constants';
 import { badInput, checkedConfig, notFound } from './strategic.config';
 import { enrichLead, syncCandidate } from './strategic.crm';
 import { distanceFrom } from './strategic.discover';
@@ -28,10 +29,17 @@ import { compatibilityView, entityView, routeView } from './strategic.view';
 
 const oneJob = async (job: StrategicJobDoc) => (await jobViews([job]))[0];
 
-/** A record this person may see, or the refusal. */
-export async function seenEntity(viewer: StrategicViewer, id: string): Promise<StrategicEntityDoc> {
+/** Any record this person may see, or the refusal. */
+export async function seenRecord(viewer: StrategicViewer, id: string): Promise<StrategicEntityDoc> {
   const entity = await entityById(id);
   assertInCity(viewer, entity);
+  return entity;
+}
+
+/** The same for research, which knows hosts, venues and communities only. */
+export async function seenEntity(viewer: StrategicViewer, id: string): Promise<StrategicEntityDoc> {
+  const entity = await seenRecord(viewer, id);
+  if (!isStrategicType(entity.entity_type)) throw notFound('Strategic record');
   return entity;
 }
 
@@ -92,13 +100,14 @@ export const strategicService = {
   },
 
   async start(viewer: StrategicViewer, ids: readonly string[], input: unknown) {
+    await assertFeatureEnabled(DISCOVERY_FLAG);
     const config = checkedConfig(input);
     const anchors = await Promise.all(anchorIds(ids).map((id) => seenEntity(viewer, id)));
     const actor = await actorOfViewer(viewer);
     const jobs = await startResearch(anchors, config, { user: viewer.user, actor });
-    for (const job of jobs) {
-      await auditStrategic(actor, viewer.via, { action: 'START_RESEARCH', entity_id: job.anchor_id, detail: `${config.radius_km} km, ${config.targets.join(', ')}` });
-    }
+    await inSequence(jobs, (job) =>
+      auditStrategic(actor, viewer.via, { action: 'START_RESEARCH', entity_id: job.anchor_id, detail: `${config.radius_km} km, ${config.targets.join(', ')}` })
+    );
     return jobViews(jobs);
   },
 
@@ -118,12 +127,14 @@ export const strategicService = {
   },
 
   async retry(viewer: StrategicViewer, id: string) {
+    await assertFeatureEnabled(DISCOVERY_FLAG);
     const job = await retryResearch(await seenJob(viewer, id), { user: viewer.user, actor: await actorOfViewer(viewer) });
     await auditFor(viewer, { action: 'RETRY_RESEARCH', entity_id: job.anchor_id, detail: id });
     return oneJob(job);
   },
 
   async refresh(viewer: StrategicViewer, anchorId: string, targetId: string | null) {
+    await assertFeatureEnabled(DISCOVERY_FLAG);
     if (targetId) await ensureConnection(...(await seenPair(viewer, anchorId, targetId)));
     else await seenEntity(viewer, anchorId);
     const job = await refreshResearch(anchorId, { user: viewer.user, actor: await actorOfViewer(viewer) }, targetId);
@@ -136,6 +147,7 @@ export const strategicService = {
   },
 
   async schedule(viewer: StrategicViewer, anchorId: string, everyDays: number, input: unknown) {
+    await assertFeatureEnabled(DISCOVERY_FLAG);
     const anchor = await seenEntity(viewer, anchorId);
     const row = await saveSchedule(anchor, everyDays, checkedConfig(input), await actorOfViewer(viewer));
     await auditFor(viewer, { action: 'SCHEDULE_RESEARCH', entity_id: anchorId, detail: `every ${everyDays} days` });
@@ -245,7 +257,7 @@ export const strategicService = {
   /** Every host, venue and community one Duncit account stands behind. */
   async userNetwork(viewer: StrategicViewer, userId: string) {
     if (!isObjectIdOrHexString(userId)) throw badInput('That is not a Duncit user id.');
-    for (const type of STRATEGIC_TYPES) await syncPartners(type);
+    await inSequence(STRATEGIC_TYPES, (type) => syncPartners(type));
     const entities = await StrategicEntityModel.find({ user_ids: userId, partner_id: { $ne: null } }).sort({ entity_type: 1, name: 1 }).limit(50).lean<StrategicEntityDoc[]>();
     return entities.filter((entity) => isInCity(viewer, entity)).map((entity) => entityView(entity));
   },

@@ -1,11 +1,9 @@
-import type { StrategicPoint } from '@duncit/utils';
-
-import type { StrategicType } from './strategicTypes';
+import type { NearbyType, StrategicPoint } from '@duncit/utils';
 
 /** One partner on the map. `distance` is what its label says; '' when it is not known. */
 export interface MapPin extends StrategicPoint {
   id: string;
-  type: StrategicType;
+  type: NearbyType;
   name: string;
   distance: string;
 }
@@ -13,7 +11,7 @@ export interface MapPin extends StrategicPoint {
 export interface MapColors {
   anchor: string;
   ring: string;
-  types: Record<StrategicType, string>;
+  types: Record<NearbyType, string>;
 }
 
 export interface MapDrawing {
@@ -42,7 +40,8 @@ export function readMapMessage(raw: string): MapMessage | null {
 }
 
 /** A value as script text: no `<`, so a partner's name can never close the script it sits in. */
-const asScript = (value: unknown): string => JSON.stringify(value).replaceAll('<', '\\u003c');
+const asScript = (value: unknown): string =>
+  JSON.stringify(value).replaceAll('<', String.raw`\u003c`);
 
 /** Marks the chosen partner, or none. */
 export const selectScript = (id: string | null): string => `choose(${asScript(id)});true;`;

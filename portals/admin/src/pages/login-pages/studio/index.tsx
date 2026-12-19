@@ -31,9 +31,9 @@ export default function StudioLoginPage({ app, name }: Readonly<{ app: StudioLog
     try {
       await save({ variables: { app, image_urls: toStudioLoginSlideUrls(values) } });
       setToast(t('admin.loginPages.saved'));
-    } catch (e) {
-      logger.warn('login-pages', 'saveStudio', { app, error: e });
-      setSaveError(parseApiError(e));
+    } catch (error_) {
+      logger.warn('login-pages', 'saveStudio', { app, error: error_ });
+      setSaveError(parseApiError(error_));
     }
   };
 

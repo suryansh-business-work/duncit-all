@@ -49,9 +49,9 @@ async function publishToPlay(app: AppBuildApp): Promise<StoreListingPublish> {
   try {
     await applyPlayListing(token, cfg.packageName, editId, listing);
     await commitEdit(token, cfg.packageName, editId);
-  } catch (err) {
+  } catch (error) {
     await discardEdit(token, cfg.packageName, editId);
-    throw err;
+    throw error;
   }
   return { platform: 'ANDROID', app_details_sent: true, version_details_sent: true };
 }
@@ -90,9 +90,9 @@ export async function publishStoreListing(
     logs.server.warn('appBuild', 'storeListingPublished', { by, app, ...result });
     await recordMobileAudit({ app, platform, action: 'LISTING_PUBLISHED', summary: summaryOf(result), actor: by });
     return result;
-  } catch (err) {
-    logs.server.error('appBuild', 'storeListingPublish', { error: err, by, app, platform });
-    throw err;
+  } catch (error) {
+    logs.server.error('appBuild', 'storeListingPublish', { error, by, app, platform });
+    throw error;
   } finally {
     await freeReleaseLock(app, platform, owner);
   }

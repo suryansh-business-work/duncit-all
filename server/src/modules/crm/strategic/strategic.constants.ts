@@ -24,6 +24,19 @@ export const TYPE_OF_LEAD: Readonly<Record<StrategicLeadType, StrategicType>> = 
   COMMUNITY_LEAD: 'COMMUNITY',
 };
 
+/**
+ * Everything the shared record layer can stand for. Research knows the three
+ * above; nearby mapping (crm/strategicMap) also works around creators and
+ * sellers, which live in the CRM only and are never an onboarded partner here.
+ */
+export const RECORD_TYPES = [...STRATEGIC_TYPES, 'CREATOR', 'ECOMM'] as const;
+export type RecordType = (typeof RECORD_TYPES)[number];
+
+/** The CRM lead kind each record type is worked as. */
+export const RECORD_LEAD_TYPE: Readonly<Record<RecordType, CrmLeadEntityType>> = { ...LEAD_TYPE_OF, CREATOR: 'CREATOR_LEAD', ECOMM: 'ECOMM_LEAD' };
+
+export const isStrategicType = (type: string): type is StrategicType => (STRATEGIC_TYPES as readonly string[]).includes(type);
+
 /** Where the research centre came from, in the order the resolver tries them. */
 export const LOCATION_SOURCES = [
   'BUSINESS_COORDINATES',
@@ -77,6 +90,9 @@ export const STRATEGIC_LIMITS = {
   shortlist: 200,
 } as const;
 
+/** How long a shortlist's name and note can be, in characters. */
+export const STRATEGIC_SHORTLIST = { name: 120, note: 1000 } as const;
+
 export const SCHEDULE_DAYS = [7, 14, 30, 90] as const;
 
 /** Everyone who may read every anchor, start research and open contacts. */
@@ -86,6 +102,8 @@ export const STRATEGIC_READ: readonly string[] = [...STRATEGIC_RW, 'CITY_ADMIN']
 
 export const STRATEGIC_FLAG = 'strategic_onboarding';
 export const STRATEGIC_CRM_FLAG = 'strategic_crm_sync';
+/** The AI-powered search for new leads. Managed apart from nearby mapping, which never uses it. */
+export const DISCOVERY_FLAG = 'external_lead_discovery';
 
 /** The weights a fresh install scores compatibility with; admins change them in the settings. */
 export const DEFAULT_WEIGHTS = { category: 25, proximity: 20, events: 20, pricing: 15, capacity: 10, contact: 10 } as const;

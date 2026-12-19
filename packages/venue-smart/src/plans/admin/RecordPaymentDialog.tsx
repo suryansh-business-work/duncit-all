@@ -40,9 +40,9 @@ export default function RecordPaymentDialog({ venueId, plans, initial, logger, o
       });
       notifySuccess(t('venuePlans.console.recorded'));
       onRecorded();
-    } catch (err) {
-      notifyError(parseApiError(err, t('venuePlans.console.saveFailed')));
-      logger.error('venue-plan', 'record', { error: err });
+    } catch (error_) {
+      notifyError(parseApiError(error_, t('venuePlans.console.saveFailed')));
+      logger.error('venue-plan', 'record', { error: error_ });
     }
   };
 

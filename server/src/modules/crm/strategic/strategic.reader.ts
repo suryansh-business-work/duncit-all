@@ -68,7 +68,8 @@ const plain = (value: string) => value.toLowerCase().replaceAll(/[^\p{L}\p{N}]+/
 
 /** The page names this business: its whole name, or its first two words when the name is longer. */
 export function mentions(source: PageText, name: string): boolean {
-  const page = ` ${plain(`${source.title} ${source.text}`)} `;
+  const body = plain(`${source.title} ${source.text}`);
+  const page = ` ${body} `;
   const words = plain(name).split(' ').filter(Boolean);
   if (words.length === 0) return false;
   return page.includes(` ${words.join(' ')} `) || (words.length > 2 && page.includes(` ${words.slice(0, 2).join(' ')} `));

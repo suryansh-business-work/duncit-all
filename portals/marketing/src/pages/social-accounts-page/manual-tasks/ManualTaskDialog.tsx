@@ -35,8 +35,8 @@ export default function ManualTaskDialog({ task, accounts, canDelete, onClose, o
       notify(message, 'success');
       onChanged();
       onClose();
-    } catch (err) {
-      notify(parseApiError(err), 'error');
+    } catch (error) {
+      notify(parseApiError(error), 'error');
     }
   };
 

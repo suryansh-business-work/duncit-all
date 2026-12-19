@@ -41,18 +41,18 @@ export function usePosWrite(onConflict?: () => void) {
         const result = await call(ops.idFor(key));
         ops.done(key);
         return result;
-      } catch (err) {
-        if (needsApproval(err)) {
+      } catch (error) {
+        if (needsApproval(error)) {
           return await new Promise<T | null>((resolve) => {
             setApprovalError(null);
             setPending({ key, call, resolve: resolve as (result: unknown) => void });
           });
         }
-        const code = posErrorCode(err);
+        const code = posErrorCode(error);
         logger.warn('venue-smart-pos', key.split(':')[0], { code });
         // Another screen changed the bill first: show it as it is now.
         if (code === 'POS_CONFLICT') onConflict?.();
-        notifyError(posErrorMessage(t, err));
+        notifyError(posErrorMessage(t, error));
         return null;
       }
     },
@@ -81,9 +81,9 @@ export function usePosWrite(onConflict?: () => void) {
         ops.done(pending.key);
         setPending(null);
         pending.resolve(result);
-      } catch (err) {
-        logger.warn('venue-smart-pos', 'approval', { code: posErrorCode(err) });
-        setApprovalError(posErrorMessage(t, err));
+      } catch (error) {
+        logger.warn('venue-smart-pos', 'approval', { code: posErrorCode(error) });
+        setApprovalError(posErrorMessage(t, error));
       }
     },
     [ops, pending, t, logger],

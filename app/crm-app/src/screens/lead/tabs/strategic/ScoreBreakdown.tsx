@@ -9,7 +9,9 @@ import { ScoreChip } from './StrategicChips';
 
 type Compatibility = NonNullable<StrategicPair['forward']>;
 
-function Factor({ part }: Readonly<{ part: Compatibility['breakdown'][number] }>) {
+type Part = Compatibility['breakdown'][number];
+
+function Factor({ part }: Readonly<{ part: Part }>) {
   const { t } = useTranslation();
   const label = strategicFactorLabel(t, part.factor);
   const reason = strategicReasonLabel(t, part.reason);
@@ -27,12 +29,29 @@ function Factor({ part }: Readonly<{ part: Compatibility['breakdown'][number] }>
   );
 }
 
+/** What earned points, then what nobody has proven, kept apart. */
+export function ScoreFactors({ breakdown }: Readonly<{ breakdown: Part[] }>) {
+  const { t } = useTranslation();
+  const { proven, missing } = strategicScoreParts({ breakdown });
+  return (
+    <>
+      {proven.map((part) => (
+        <Factor key={part.factor} part={part} />
+      ))}
+      {missing.length > 0 ? <Text fontWeight="600">{t('strategic.scores.missing')}</Text> : null}
+      {missing.map((part) => (
+        <Factor key={part.factor} part={part} />
+      ))}
+    </>
+  );
+}
+
 interface Props {
   title: string;
   compatibility: Compatibility | null | undefined;
 }
 
-/** One direction of the pair: what earned points, then what nobody has proven, kept apart. */
+/** One direction of the pair, every point explained. */
 export function ScoreBreakdown({ title, compatibility }: Readonly<Props>) {
   const { t } = useTranslation();
   const heading = (
@@ -51,17 +70,10 @@ export function ScoreBreakdown({ title, compatibility }: Readonly<Props>) {
       </YStack>
     );
   }
-  const { proven, missing } = strategicScoreParts(compatibility);
   return (
     <YStack gap="$2">
       {heading}
-      {proven.map((part) => (
-        <Factor key={part.factor} part={part} />
-      ))}
-      {missing.length > 0 ? <Text fontWeight="600">{t('strategic.scores.missing')}</Text> : null}
-      {missing.map((part) => (
-        <Factor key={part.factor} part={part} />
-      ))}
+      <ScoreFactors breakdown={compatibility.breakdown} />
       <Text color="$muted" fontSize="$2">
         {t('strategic.scores.version', {
           vars: {

@@ -37,8 +37,8 @@ export default function CallWorkflowsPage() {
     try {
       await setActive({ variables: { id: row.id, is_active: active } });
       await refetch();
-    } catch (err) {
-      notifyError(parseApiError(err));
+    } catch (error_) {
+      notifyError(parseApiError(error_));
     } finally {
       setTogglingId(null);
     }
@@ -51,8 +51,8 @@ export default function CallWorkflowsPage() {
       await remove({ variables: { id: toDelete.id } });
       setToDelete(null);
       await refetch();
-    } catch (err) {
-      setDeleteError(parseApiError(err));
+    } catch (error_) {
+      setDeleteError(parseApiError(error_));
     }
   };
 

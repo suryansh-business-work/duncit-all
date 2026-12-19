@@ -69,7 +69,7 @@ describe('feature flag groups', () => {
     });
 
     it('seeds the two Onboarding switches, which go off with their group and apart from each other', async () => {
-      for (const key of ['strategic_onboarding', 'strategic_crm_sync']) {
+      for (const key of ['strategic_onboarding', 'external_lead_discovery', 'strategic_crm_sync']) {
         expect(await flag(key)).toMatchObject({ is_system: true, enabled: true, parent_key: FLAG_GROUP.ONBOARDING });
       }
       await setOwn('strategic_crm_sync', false);

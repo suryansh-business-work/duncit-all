@@ -18,8 +18,8 @@ export function useAppVideoActions(onChanged: () => void) {
         await setStatus({ variables: { tutorial_id: row.id, status: publish ? 'PUBLISHED' : 'DRAFT' } });
         notifySuccess(t(publish ? 'support.tutorials.published' : 'support.tutorials.unpublished'));
         onChanged();
-      } catch (cause) {
-        notifyError(saveErrorMessage(cause, t('support.tutorials.statusFailed')));
+      } catch (error) {
+        notifyError(saveErrorMessage(error, t('support.tutorials.statusFailed')));
       }
     },
     [onChanged, setStatus, t],
@@ -39,7 +39,7 @@ export function useAppVideoActions(onChanged: () => void) {
           notifySuccess(t('support.tutorials.deleted'));
           onChanged();
         },
-        (cause: unknown) => notifyError(saveErrorMessage(cause, t('support.tutorials.deleteFailed'))),
+        (error: unknown) => notifyError(saveErrorMessage(error, t('support.tutorials.deleteFailed'))),
       );
     },
     [confirm, deleteTutorial, onChanged, t],

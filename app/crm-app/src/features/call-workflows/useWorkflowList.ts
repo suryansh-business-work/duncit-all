@@ -41,8 +41,8 @@ export function useWorkflowList() {
     try {
       await gqlRequest(CrmAppSetCallWorkflowActiveDocument, { id: row.id, is_active: isActive });
       await list.refetch();
-    } catch (err) {
-      setError(errorMessage(err, t('crmApp.common.saveFailed')));
+    } catch (error_) {
+      setError(errorMessage(error_, t('crmApp.common.saveFailed')));
     } finally {
       setSwitching(null);
     }

@@ -5,6 +5,7 @@ import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.se
 import { instagramInput, placeInput, withAiEvidence } from '@modules/crm/leadResearch/leadResearch.discoveryStep';
 import { LeadCandidateModel, type LeadCandidateDoc } from '@modules/crm/leadResearch/leadResearch.model';
 import { leadResearchService, type SaveInput } from '@modules/crm/leadResearch/leadResearch.service';
+import { inSequence } from '@utils/in-sequence';
 import { LEAD_TYPE_OF, STRATEGIC_LIMITS, type StrategicType } from './strategic.constants';
 import type { StrategicConfig } from './strategic.config';
 import { connect, pointOf, type Located } from './strategic.entities';
@@ -82,14 +83,12 @@ async function foundProfiles(task: SearchTask, context: SearchContext): Promise<
   const hits = (await cachedProfiles(task.query)).slice(0, resultsPerSearch);
   const reader = await discoveryReader();
   const { anchor, category } = context;
-  const found: Found[] = [];
-  for (const hit of hits) {
+  return inSequence(hits, async (hit) => {
     const profile = reader ? await reader.read(hit.username) : null;
     const text = `${profile?.bio ?? ''} ${hit.snippet}`;
     const located = await placeByWords(text, anchor);
-    found.push({ input: instagramInput(hit, profile, { city: says(text, anchor.city) ? anchor.city : '', locality: located ? anchor.area : '', category }), located });
-  }
-  return found;
+    return { input: instagramInput(hit, profile, { city: says(text, anchor.city) ? anchor.city : '', locality: located ? anchor.area : '', category }), located };
+  });
 }
 
 interface Saved {
@@ -128,11 +127,11 @@ async function saveFound(item: Found, type: StrategicType, context: SearchContex
   const report = await leadResearchService.saveCandidates(LEAD_TYPE_OF[type], [item.input], context.actor, { origin: 'DISCOVERY', via: 'AI', job_id: context.jobId, external: true });
   const saved: Saved[] = [...report.saved, ...report.duplicates].map((candidate) => ({ candidate, located: item.located, branch: false, again: false }));
   for (const refused of report.refused) notes.push(`${refused.name}: ${refused.reasons.join('; ')}`);
-  for (const { candidate_id } of report.already_queued) {
+  await inSequence(report.already_queued, async ({ candidate_id }) => {
     const queued = await queuedCandidate(candidate_id, item, type, context);
     if (queued) saved.push(queued);
     else notes.push(`${item.input.name}: another branch of a known business with no phone or email of its own, so it could not be told apart.`);
-  }
+  });
   return saved;
 }
 
@@ -176,9 +175,9 @@ export async function runSearch(task: SearchTask, context: SearchContext): Promi
   const read = await withAiEvidence(inside.map((item) => item.input), LEAD_TYPE_OF[task.target], `strategic ${jobId}`);
   if (read.note) outcome.notes.push(read.note);
   // One at a time: the next find may be a branch of this one, and is compared with what this one became.
-  for (const [index, item] of inside.entries()) {
+  await inSequence(inside, async (item, index) => {
     const saved = await saveFound({ ...item, input: read.inputs[index] }, task.target, context, outcome.notes);
-    for (const row of saved) await connectFound(row, task.target, context, outcome);
-  }
+    await inSequence(saved, (row) => connectFound(row, task.target, context, outcome));
+  });
   return outcome;
 }

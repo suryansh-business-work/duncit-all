@@ -35,8 +35,8 @@ export default function ReleaseNotesEditor({ preflight, onSaved }: Readonly<Prop
       notifySuccess(t('techMobile.notesSaved'));
       setEditing(false);
       onSaved();
-    } catch (err) {
-      notifyError(parseApiError(err));
+    } catch (error) {
+      notifyError(parseApiError(error));
     }
   };
 

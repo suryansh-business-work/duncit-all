@@ -1,13 +1,13 @@
 import { Box, Tooltip } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import type { StrategicType } from '@duncit/gql-types';
+import type { NearbyType } from '@duncit/utils';
 import { typeColor } from './mapColors';
 
 interface Props {
   x: number;
   y: number;
   /** Null for a group of several types, which takes no type's colour. */
-  type: StrategicType | null;
+  type: NearbyType | null;
   label: string;
   /** More than one means a group; its size is written on the pin. */
   count: number;

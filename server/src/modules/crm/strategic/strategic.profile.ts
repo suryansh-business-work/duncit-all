@@ -3,7 +3,7 @@ import { leadFacts, leadModel, type StoredLead } from '@modules/crm/leadQuality/
 import { leadPageUrl } from '@modules/crm/crm/leadLinks';
 import { consoleUrl } from '@modules/platform/portalMode/portalMode.links';
 import type { SideFacts } from './strategic.compatibility';
-import { LEAD_TYPE_OF, type LocationPrecision, type StrategicCrmStatus, type StrategicType } from './strategic.constants';
+import { RECORD_LEAD_TYPE, type LocationPrecision, type StrategicCrmStatus, type StrategicType } from './strategic.constants';
 import type { StrategicEntityDoc, StrategicEvent } from './strategic.model';
 import { duncitHistory, historyKeyOf, loadPartners, partnerContacts, type PartnerHistory, type PartnerRecord } from './strategic.partners';
 
@@ -34,7 +34,7 @@ async function profilesOfType(type: StrategicType, entities: readonly StrategicE
   const candidateIds = refs(entities.filter((entity) => !entity.lead_id), 'candidate_id');
   const [partners, leads, candidates] = await Promise.all([
     loadPartners(type, refs(entities, 'partner_id')),
-    leadModel(LEAD_TYPE_OF[type]).find({ _id: { $in: leadIds } }).sort({ _id: 1 }).limit(Math.max(leadIds.length, 1)).lean(),
+    leadModel(RECORD_LEAD_TYPE[type]).find({ _id: { $in: leadIds } }).sort({ _id: 1 }).limit(Math.max(leadIds.length, 1)).lean(),
     LeadCandidateModel.find({ _id: { $in: candidateIds } }).lean<LeadCandidateDoc[]>(),
   ]);
   const history = await duncitHistory(type, partners.map((partner) => historyKeyOf(type, partner)));
@@ -75,7 +75,7 @@ export interface PublicIdentity {
 /** The ways this entity can be recognised on a public page. */
 export function identityOf(profile: StrategicProfile): PublicIdentity {
   if (profile.lead) {
-    const facts = leadFacts(LEAD_TYPE_OF[profile.type], profile.lead);
+    const facts = leadFacts(RECORD_LEAD_TYPE[profile.type], profile.lead);
     return { phones: facts.phones, emails: facts.emails, website: facts.website, instagram: facts.instagram_handle };
   }
   const { candidate } = profile;
@@ -166,7 +166,7 @@ export function crmStatusOf(entity: StrategicEntityDoc, jobId: string | null = n
   return 'PENDING';
 }
 
-export const leadUrlOf = (entity: StrategicEntityDoc): string | null => (entity.lead_id ? leadPageUrl(LEAD_TYPE_OF[entity.entity_type as StrategicType], entity.lead_id) : null);
+export const leadUrlOf = (entity: StrategicEntityDoc): string | null => (entity.lead_id ? leadPageUrl(RECORD_LEAD_TYPE[entity.entity_type], entity.lead_id) : null);
 
 const PARTNER_PAGES: Readonly<Record<StrategicType, (id: string) => string | null>> = {
   HOST: (id) => consoleUrl('onboarding', `/hosts/${id}`),
@@ -174,7 +174,7 @@ const PARTNER_PAGES: Readonly<Record<StrategicType, (id: string) => string | nul
   COMMUNITY: (id) => consoleUrl('clubs', `/clubs/${id}`),
 };
 
-export const partnerUrlOf = (entity: StrategicEntityDoc): string | null => (entity.partner_id ? PARTNER_PAGES[entity.entity_type as StrategicType](entity.partner_id) : null);
+export const partnerUrlOf = (entity: Pick<StrategicEntityDoc, 'entity_type' | 'partner_id'>): string | null => (entity.partner_id ? PARTNER_PAGES[entity.entity_type as StrategicType](entity.partner_id) : null);
 
 /** This record as the anchor, in the Onboarding portal. */
 export const strategicUrlOf = (entity: StrategicEntityDoc): string | null => {
@@ -227,13 +227,8 @@ function candidateContacts(candidate: LeadCandidateDoc): StrategicContactRow[] {
   return Array.from({ length: rows }, (_, index) => ({ ...blank, phone: candidate.phones[index] ?? '', email: candidate.emails[index] ?? '' }));
 }
 
-/** Every contact row with where it came from; the same number from a later source is not listed twice. */
-export async function contactsOf(profile: StrategicProfile): Promise<StrategicContactRow[]> {
-  const { partner, lead, candidate, entity } = profile;
-  const rows: StrategicContactRow[] = [];
-  if (partner) rows.push(...(await partnerContacts(profile.type, partner)).map((row) => ({ ...row, source: 'PARTNER' as const, source_url: partnerUrlOf(entity) ?? '' })));
-  if (lead) rows.push(...leadContacts(lead, leadUrlOf(entity) ?? ''));
-  if (candidate) rows.push(...candidateContacts(candidate));
+/** Rows somebody can be reached by, each number and email once. */
+export function distinctContacts(rows: readonly StrategicContactRow[]): StrategicContactRow[] {
   const seen = new Set<string>();
   return rows.filter((row) => {
     const key = [row.phone.replaceAll(/\D/g, '').slice(-10), row.email.toLowerCase(), row.whatsapp.replaceAll(/\D/g, '').slice(-10)].join('|');
@@ -241,4 +236,14 @@ export async function contactsOf(profile: StrategicProfile): Promise<StrategicCo
     seen.add(key);
     return true;
   });
+}
+
+/** Every contact row with where it came from; the same number from a later source is not listed twice. */
+export async function contactsOf(profile: StrategicProfile): Promise<StrategicContactRow[]> {
+  const { partner, lead, candidate, entity } = profile;
+  const rows: StrategicContactRow[] = [];
+  if (partner) rows.push(...(await partnerContacts(profile.type, partner)).map((row) => ({ ...row, source: 'PARTNER' as const, source_url: partnerUrlOf(entity) ?? '' })));
+  if (lead) rows.push(...leadContacts(lead, leadUrlOf(entity) ?? ''));
+  if (candidate) rows.push(...candidateContacts(candidate));
+  return distinctContacts(rows);
 }

@@ -190,6 +190,7 @@ const VOBIZ_APP_NAME = /^[A-Za-z0-9_-]{1,64}$/;
 const ISO_COUNTRY_CODE = /^[A-Z]{2}$/;
 const ISO_CURRENCY_CODE = /^[A-Z]{3}$/;
 /** A Venue Smart table's name. See regex.mjs for the full note. */
+const CLOCK_TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const VENUE_TABLE_LABEL = /^[A-Za-z0-9][A-Za-z0-9 _-]*$/;
 /**
  * A hex colour as design data stores it: `#rgb` or `#rrggbb` (case-insensitive).
@@ -327,6 +328,7 @@ module.exports = {
   VOBIZ_APP_NAME,
   ISO_COUNTRY_CODE,
   ISO_CURRENCY_CODE,
+  CLOCK_TIME,
   VENUE_TABLE_LABEL,
   HEX_COLOR,
   SVG_PATH_DATA,
@@ -391,6 +393,7 @@ module.exports = {
   isVobizAppName: (v) => VOBIZ_APP_NAME.test(v),
   isIsoCountryCode: (v) => ISO_COUNTRY_CODE.test(v),
   isIsoCurrencyCode: (v) => ISO_CURRENCY_CODE.test(v),
+  isClockTime: (v) => CLOCK_TIME.test(v),
   isVenueTableLabel: (v) => VENUE_TABLE_LABEL.test(v),
   isHexColor: (v) => HEX_COLOR.test(v),
   isSvgPathData: (v) => SVG_PATH_DATA.test(v),

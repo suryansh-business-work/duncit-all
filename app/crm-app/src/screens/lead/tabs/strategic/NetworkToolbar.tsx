@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { XStack, YStack } from 'tamagui';
 import { formatDateTime } from '@duncit/datetime';
 
-import { ActionSheet } from '@/components/ActionSheet';
 import { DuncitButton } from '@/components/DuncitButton';
 import { OptionPicker } from '@/components/OptionPicker';
 import type { StrategicEntity } from '@/features/strategic/strategicTypes';
@@ -15,9 +13,9 @@ import {
 } from '@/graphql/strategic';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
 import { useTranslation } from '@/hooks/useTranslation';
-import { shareBase64File } from '@/services/files';
 import { gqlRequest } from '@/services/graphql.client';
 import { ActionNotice } from './ActionNotice';
+import { ExportButton } from './ExportButton';
 
 const HISTORY_LIMIT = 20;
 
@@ -62,11 +60,10 @@ interface Props {
   onChanged: () => void;
 }
 
-/** Research the whole neighbourhood again, or take its report. A report is made for this person; no link to it exists. */
+/** Research the whole neighbourhood again, or take its report. */
 export function NetworkToolbar({ anchor, running, reportScope, onChanged }: Readonly<Props>) {
   const { t } = useTranslation();
   const action = useStrategicAction();
-  const [choosing, setChoosing] = useState(false);
 
   const refresh = async () => {
     const started = await action.act('refresh', async () => {
@@ -76,16 +73,10 @@ export function NetworkToolbar({ anchor, running, reportScope, onChanged }: Read
     });
     if (started) onChanged();
   };
-  const save = (format: 'PDF' | 'XLSX') =>
-    action.act('export', async () => {
-      const variables = { ...reportScope, format };
-      const { strategicExport } = await gqlRequest(CrmAppStrategicExportDocument, variables);
-      const { base64, filename, mime_type, count, total } = strategicExport;
-      const shared = await shareBase64File(base64, filename, mime_type);
-      return shared
-        ? { message: t('strategic.actions.exported', { vars: { count, total } }), tone: 'success' }
-        : { message: t('crmApp.listTools.cannotShare'), tone: 'warning' };
-    });
+  const report = async (format: 'PDF' | 'XLSX') => {
+    const variables = { ...reportScope, format };
+    return (await gqlRequest(CrmAppStrategicExportDocument, variables)).strategicExport;
+  };
 
   return (
     <YStack gap="$2">
@@ -99,37 +90,9 @@ export function NetworkToolbar({ anchor, running, reportScope, onChanged }: Read
           onPress={refresh}
           testID="strategic-refresh-all"
         />
-        <DuncitButton
-          label={t('strategic.actions.export')}
-          size="sm"
-          variant="outline"
-          disabled={action.busy !== null}
-          loading={action.busy === 'export'}
-          onPress={() => setChoosing(true)}
-          testID="strategic-export"
-        />
+        <ExportButton action={action} read={report} />
       </XStack>
       <ActionNotice action={action} testID="strategic-toolbar-notice" />
-      <ActionSheet
-        open={choosing}
-        title={t('strategic.actions.export')}
-        actions={[
-          {
-            key: 'pdf',
-            label: t('strategic.actions.exportPdf'),
-            icon: 'picture-as-pdf',
-            onPress: () => save('PDF'),
-          },
-          {
-            key: 'xlsx',
-            label: t('strategic.actions.exportXlsx'),
-            icon: 'table-chart',
-            onPress: () => save('XLSX'),
-          },
-        ]}
-        onClose={() => setChoosing(false)}
-        testID="strategic-export-sheet"
-      />
     </YStack>
   );
 }

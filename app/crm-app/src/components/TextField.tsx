@@ -1,4 +1,4 @@
-import { useEffect, useId, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useController, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
 import { Input, Label, Text, TextArea, XStack, YStack, useTheme } from 'tamagui';
@@ -78,6 +78,10 @@ export function TextField<T extends FieldValues>({
 }: Readonly<Props<T>>) {
   const theme = useTheme();
   const { field, fieldState } = useController({ control, name });
+  // A number as it was typed: "7." is already 7, and losing the point would make 7.5 impossible.
+  const [typed, setTyped] = useState('');
+  const value =
+    numeric && typed !== '' && Number(typed) === field.value ? typed : fieldText(field.value);
   // Unique per field on screen: two forms with a field of the same name (one per
   // AI prompt, say) gave two inputs one id, which React Native warns about.
   const id = `field-${name}-${useId()}`;
@@ -90,9 +94,12 @@ export function TextField<T extends FieldValues>({
   const pill = variant === 'pill';
   const shared = {
     id,
-    value: fieldText(field.value),
+    value,
     onChangeText: numeric
-      ? (text: string) => field.onChange(toNumber(text, numeric.nullable))
+      ? (text: string) => {
+          setTyped(text.trim());
+          field.onChange(toNumber(text, numeric.nullable));
+        }
       : field.onChange,
     onFocus: () => trackFormField('focus', name),
     onBlur: () => {

@@ -29,12 +29,12 @@ export function useMyPayoutAccounts(open: boolean, fallbackError: string): State
           active && setState({ accounts: res.myPayoutAccounts, loading: false, error: null }),
       )
       .catch(
-        (err: unknown) =>
+        (error: unknown) =>
           active &&
           setState({
             accounts: [],
             loading: false,
-            error: err instanceof Error ? err.message : fallbackError,
+            error: error instanceof Error ? error.message : fallbackError,
           }),
       );
     return () => {

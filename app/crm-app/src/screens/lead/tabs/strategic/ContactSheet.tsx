@@ -80,24 +80,88 @@ function PlaceFacts({ details }: Readonly<{ details: StrategicContactDetails }>)
   );
 }
 
+interface BodyProps extends Omit<Props, 'entityId' | 'onClose'> {
+  details: StrategicContactDetails;
+}
+
+/** Everyone there is to reach, what is known of the place, and its links. */
+function ContactBody({ details, onOpenLead, onCall, onAiCall, onEmail }: Readonly<BodyProps>) {
+  const { t } = useTranslation();
+  const [copied, setCopied] = useState<boolean | null>(null);
+  const { entity } = details;
+  const leadId = entity.crm_lead_id;
+  const actions = leadId
+    ? {
+        onCall: (row: StrategicContactRow) => onCall(leadId, entity, row),
+        onAiCall: (row: StrategicContactRow) => onAiCall(leadId, entity, row),
+        onEmail: (row: StrategicContactRow) => onEmail(leadId, entity, row),
+      }
+    : null;
+
+  return (
+    <>
+      {copied === null ? null : (
+        <TabAlert tone={copied ? 'success' : 'danger'} testID="strategic-copied">
+          {copied ? t('strategic.contact.copied') : t('strategic.contact.copyFailed')}
+        </TabAlert>
+      )}
+      {details.contacts.length === 0 ? <Text>{t('strategic.contact.empty')}</Text> : null}
+      {details.contacts.map((contact) => (
+        <ContactRow
+          key={[contact.source, contact.name, contact.phone, contact.email].join('|')}
+          contact={contact}
+          actions={actions}
+          onCopy={async (value) => setCopied(await copyText(value))}
+        />
+      ))}
+      <PlaceFacts details={details} />
+      <XStack gap="$2" flexWrap="wrap">
+        {leadId ? (
+          <DuncitButton
+            label={t('strategic.anchor.openCrm')}
+            size="sm"
+            variant="outline"
+            onPress={() => onOpenLead(leadId, entity.entity_type)}
+            testID="strategic-contact-crm"
+          />
+        ) : null}
+        <WebButton
+          href={details.instagram_url}
+          label={t('strategic.contact.openInstagram')}
+          testID="strategic-contact-instagram"
+        />
+        <WebButton
+          href={details.website}
+          label={t('strategic.contact.openWebsite')}
+          testID="strategic-contact-website"
+        />
+        <WebButton
+          href={entity.directions_url}
+          label={t('strategic.contact.openMaps')}
+          testID="strategic-contact-directions"
+        />
+      </XStack>
+      {leadId ? null : (
+        <Text color="$muted" fontSize="$2">
+          {t('strategic.contact.actionsHint')}
+        </Text>
+      )}
+      <Text color="$muted" fontSize="$2">
+        {t('strategic.contact.audited')}
+      </Text>
+    </>
+  );
+}
+
 /**
  * The portal's contact drawer. It reads the contacts only when opened, because
  * every read is written to the audit log, and nothing is kept once it closes.
  */
-export function ContactSheet({
-  entityId,
-  onClose,
-  onOpenLead,
-  onCall,
-  onAiCall,
-  onEmail,
-}: Readonly<Props>) {
+export function ContactSheet({ entityId, onClose, ...asked }: Readonly<Props>) {
   const { t } = useTranslation();
   const query = useGqlQuery(CrmAppStrategicContactDocument, { id: entityId });
-  const [copied, setCopied] = useState<boolean | null>(null);
   const details = query.data?.strategicContact;
   const entity = details?.entity;
-  const leadId = entity?.crm_lead_id;
 
   return (
     <TabSheet
@@ -107,66 +171,8 @@ export function ContactSheet({
       onClose={onClose}
       testID="strategic-contact-sheet"
     >
-      {details && entity ? (
-        <>
-          {copied === null ? null : (
-            <TabAlert tone={copied ? 'success' : 'danger'} testID="strategic-copied">
-              {copied ? t('strategic.contact.copied') : t('strategic.contact.copyFailed')}
-            </TabAlert>
-          )}
-          {details.contacts.length === 0 ? <Text>{t('strategic.contact.empty')}</Text> : null}
-          {details.contacts.map((contact) => (
-            <ContactRow
-              key={[contact.source, contact.name, contact.phone, contact.email].join('|')}
-              contact={contact}
-              actions={
-                leadId
-                  ? {
-                      onCall: (row) => onCall(leadId, entity, row),
-                      onAiCall: (row) => onAiCall(leadId, entity, row),
-                      onEmail: (row) => onEmail(leadId, entity, row),
-                    }
-                  : null
-              }
-              onCopy={async (value) => setCopied(await copyText(value))}
-            />
-          ))}
-          <PlaceFacts details={details} />
-          <XStack gap="$2" flexWrap="wrap">
-            {leadId ? (
-              <DuncitButton
-                label={t('strategic.anchor.openCrm')}
-                size="sm"
-                variant="outline"
-                onPress={() => onOpenLead(leadId, entity.entity_type)}
-                testID="strategic-contact-crm"
-              />
-            ) : null}
-            <WebButton
-              href={details.instagram_url}
-              label={t('strategic.contact.openInstagram')}
-              testID="strategic-contact-instagram"
-            />
-            <WebButton
-              href={details.website}
-              label={t('strategic.contact.openWebsite')}
-              testID="strategic-contact-website"
-            />
-            <WebButton
-              href={entity.directions_url}
-              label={t('strategic.contact.openMaps')}
-              testID="strategic-contact-directions"
-            />
-          </XStack>
-          {leadId ? null : (
-            <Text color="$muted" fontSize="$2">
-              {t('strategic.contact.actionsHint')}
-            </Text>
-          )}
-          <Text color="$muted" fontSize="$2">
-            {t('strategic.contact.audited')}
-          </Text>
-        </>
+      {details ? (
+        <ContactBody details={details} {...asked} />
       ) : (
         <StateView inline loading={query.loading} error={query.error} onRetry={query.refetch} />
       )}

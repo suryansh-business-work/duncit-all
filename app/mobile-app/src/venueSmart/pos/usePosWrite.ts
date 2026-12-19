@@ -74,13 +74,13 @@ export function usePosWrite(where: string): PosWrite {
         pending.current = null;
         setAsk(null);
         return true;
-      } catch (failure: unknown) {
+      } catch (error_: unknown) {
         logs.mobileApp.warn(POS_LOG, where, {
-          code: errorCode(failure),
+          code: errorCode(error_),
           action: actionName(next.key),
         });
-        const message = toErrorMessage(failure, t('venueSmartPos.common.failed'));
-        if (needsApproval(failure) || (approval && isPinRefused(failure))) {
+        const message = toErrorMessage(error_, t('venueSmartPos.common.failed'));
+        if (needsApproval(error_) || (approval && isPinRefused(error_))) {
           pending.current = next;
           setAsk({ roles: next.roles, error: approval ? message : null });
           return false;

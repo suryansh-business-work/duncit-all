@@ -1,11 +1,11 @@
 import { Box } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import type { StrategicType } from '@duncit/gql-types';
+import type { NearbyType } from '@duncit/utils';
 import { typeColor } from './mapColors';
 
 export interface ConnectionLine {
   id: string;
-  type: StrategicType;
+  type: NearbyType;
   x: number;
   y: number;
   selected: boolean;

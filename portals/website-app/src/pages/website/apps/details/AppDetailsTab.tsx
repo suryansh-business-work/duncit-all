@@ -22,8 +22,8 @@ export default function AppDetailsTab({ appId }: Readonly<{ appId: string }>) {
     try {
       await save({ variables: { app_id: appId, input: toAppPageInput(values) } });
       notifySuccess(t('websiteApp.apps.page.saved'));
-    } catch (failure) {
-      setSaveError(parseApiError(failure, t('websiteApp.apps.page.saveFailed')));
+    } catch (error_) {
+      setSaveError(parseApiError(error_, t('websiteApp.apps.page.saveFailed')));
     }
   };
 

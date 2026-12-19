@@ -30,6 +30,7 @@ export interface ArgLimits {
 export const ARG_LIMITS: ReadonlyMap<string, ArgLimits> = new Map<string, ArgLimits>([
   ['uploadImageToImagekit', { bytes: MAX_FILE_ARGS_BYTES, base64: { fileBase64: MAX_BASE64_FILE_CHARS } }],
   ['uploadFileChunk', { bytes: MAX_FILE_ARGS_BYTES, base64: { chunk_base64: MAX_BASE64_FILE_CHARS } }],
+  ['readStrategicNearbyPdf', { bytes: MAX_FILE_ARGS_BYTES, base64: { base64: MAX_BASE64_FILE_CHARS } }],
 ]);
 
 /** The curated uploads_upload_file. */

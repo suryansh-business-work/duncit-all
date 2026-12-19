@@ -55,11 +55,12 @@ describe('mcp_audit_tools — the catalog', () => {
     // + uploads_download_file (a console download as a private link, read-only).
     // + the OpenWA tools (the registry's).
     // + 24 AiSensy delivery tools: 19 reads, 4 writes (sync, reconcile, replay, retry) and delete_template.
-    // + 18 Strategic Onboarding tools: 10 reads, 7 writes and strategic_cancel_research.
+    // + 18 External Lead Discovery tools: 10 reads, 7 writes and strategic_cancel_research.
+    // + 8 nearby mapping tools: 3 reads and 5 writes.
     expect(OPENWA.total).toBeGreaterThan(100);
-    expect(report.total_tools).toBe(99 + OPENWA.total);
-    expect(report.by_kind).toEqual({ CURATED: 86 + OPENWA.total, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 70 + OPENWA.read, WRITE: 24 + OPENWA.write, DESTRUCTIVE: 5 + OPENWA.destructive });
+    expect(report.total_tools).toBe(107 + OPENWA.total);
+    expect(report.by_kind).toEqual({ CURATED: 94 + OPENWA.total, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 73 + OPENWA.read, WRITE: 29 + OPENWA.write, DESTRUCTIVE: 5 + OPENWA.destructive });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
@@ -77,7 +78,8 @@ describe('mcp_audit_tools — the catalog', () => {
     // + the OpenWA tools that reach people on WhatsApp.
     // + aisensy_delete_template and aisensy_retry_failed_message (AiSensy itself, and a real person).
     // + the five strategic tools that search Google and Instagram or place an address.
-    expect(report.reaching_outside_duncit).toBe(18 + OPENWA.outward);
+    // + the four nearby mapping tools that ask Google Maps.
+    expect(report.reaching_outside_duncit).toBe(22 + OPENWA.outward);
   });
 
   it('reports every category, with its risk split and where it is served', async () => {
@@ -194,21 +196,21 @@ describe('mcp_audit_tools — scope "mine"', () => {
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
     // The OpenWA tools, the 2 Runtime Health tools and the 3 status page tools need the Tech console,
-    // the 24 AiSensy delivery tools need the Communications console and the 18 Strategic Onboarding tools the Onboarding console.
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 74 + OPENWA.total });
+    // the 24 AiSensy delivery tools need the Communications console and the 26 Strategic Onboarding tools the Onboarding console.
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 82 + OPENWA.total });
   });
 
   it('accounts for every tool on a read-only connection', async () => {
     const { mine } = await audit({}, { scopes: READ_ONLY });
     // A write is refused for the connection before its console is asked about (move_crm_leads included).
     const openwaWrites = OPENWA.write + OPENWA.destructive;
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 29 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 49 + OPENWA.read });
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 34 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 52 + OPENWA.read });
     expect((mine?.usable_tools ?? 0) + Object.values(mine?.hidden_tools ?? {}).reduce((a, b) => a + b, 0)).toBe(catalog.tools.length);
   });
 
   it('counts switched-off tools and categories, and writes switched off', async () => {
     const { mine } = await audit({}, { settings: settings({ disabled_tools: ['pods_pod'], disabled_categories: ['chat'], write_tools_enabled: false }) });
-    expect(mine?.hidden_tools).toMatchObject({ DISABLED: 2, WRITES_DISABLED: 29 + OPENWA.write + OPENWA.destructive });
+    expect(mine?.hidden_tools).toMatchObject({ DISABLED: 2, WRITES_DISABLED: 34 + OPENWA.write + OPENWA.destructive });
   });
 
   it('lists the person’s own connectors with what each would list', async () => {

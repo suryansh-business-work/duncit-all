@@ -30445,6 +30445,8 @@ export type Mutation = {
   expressGigInterest: GigJob;
   /** Reel Studio's browser tab: the export failed, with the reason. */
   failReelExport: ReelExport;
+  /** Find the CRM leads and onboarded partners inside a radius. Doing it again updates the same list; no lead is ever added. */
+  findStrategicNearby: StrategicNearbyMap;
   /** CI: a runner's final report. */
   finishStressRun: Scalars['Boolean']['output'];
   /** CI only: close the run and build its regression report in the background. */
@@ -30826,6 +30828,8 @@ export type Mutation = {
   markTutorialWatched: TutorialWatchResult;
   /** The member has the thread open and read to the end: the other side sees their face move to the newest line. */
   markVenueChatRead: Scalars['Boolean']['output'];
+  /** Driving and walking distance to up to 25 listed records, from Google Routes. Kept for 30 days. */
+  measureStrategicNearby: StrategicNearbyMeasured;
   /** Move every line of the source bill onto the target and void the source as merged. Answers the target. */
   mergeVenuePosOrders: VenuePosOrder;
   /** Write one update to every follower of the club on AiSensy's approved USER_CLUB_MESSAGE template. Once a day per club. The club's admins and club writers only. */
@@ -31033,6 +31037,8 @@ export type Mutation = {
   reactToVenueChatMessage: PodMessage;
   /** Read an account's followers from its network now. It goes on after the answer: reading turns false, and last_read says how it ended. */
   readSocialFollowers: Array<SocialFollowerAccount>;
+  /** Read a PDF and say which of the people in it Duncit already has. Nothing is saved. */
+  readStrategicNearbyPdf: StrategicNearbyPdf;
   /** Rescore one lead now. external: also run the checks that call Instagram, Google Maps and the website (reverify). deep: Deep Verification, reading Instagram afresh with more posts (implies external). */
   recalculateCrmLeadQuality: CrmLeadQualityScoreResponse;
   /** Rescore many leads in the background: the given ids, or every lead of the type when none are given. */
@@ -31129,6 +31135,8 @@ export type Mutation = {
   refreshSocialCampaignInsights: SocialCampaignInsights;
   /** Read the person's photo and name from the network again. Refused with LOOKUP_FAILED when it does not give them. */
   refreshSocialParticipant: SocialConversationThread;
+  /** Make the list again with the same centre, radius and filters. */
+  refreshStrategicNearby: StrategicNearbyMap;
   /** Research again with the last request. With target_id, only that result is read again. */
   refreshStrategicResearch: StrategicJob;
   /** Walking and driving distance and time for one pair, from the routing provider. */
@@ -31573,6 +31581,8 @@ export type Mutation = {
   resolveStoreIssue: StoreReleaseIssue;
   /** Find where a record is, from verified sources only. Reuses a recent answer unless refresh is true. */
   resolveStrategicLocation: StrategicLocationAnswer;
+  /** Place one address, or the first that can be placed, without changing the list. */
+  resolveStrategicNearbyCentre: StrategicNearbyCentreAnswer;
   /** The user (or an agent) marks the chat resolved — same as close, owner-allowed. */
   resolveSupportChat: SupportChatSession;
   /** Mark a ticket resolved (owner OR an agent) — appends a SYSTEM timeline bubble. */
@@ -31918,6 +31928,8 @@ export type Mutation = {
   saveSocialPublishGuard: SocialPublishGuard;
   /** Save part of your chat setup. Anything omitted is left as it was. */
   saveStaffChatState: StaffChatState;
+  /** Keep chosen records as a named shortlist, or replace an existing one. Delete one with deleteStrategicShortlist. */
+  saveStrategicNearbyShortlist: StrategicNearbyShortlist;
   /** Keep chosen results as a named shortlist for onboarding, or replace an existing one. */
   saveStrategicShortlist: StrategicShortlist;
   saveTeamStructure: TeamStructure;
@@ -33172,6 +33184,8 @@ export type Mutation = {
   updateStoreListing: StoreListing;
   /** Choose who is told about one app's rejections and approvals, and how often an open one is raised again. Tech/Super admin only. */
   updateStoreReleaseSettings: StoreReleaseSettings;
+  /** How often every list is made again, at what time, and the radius a new one starts with. */
+  updateStrategicNearbySettings: StrategicNearbySettings;
   /** Compatibility weights. They must add up to 100 and apply to the next scoring. */
   updateStrategicSettings: StrategicWeights;
   updateStressSettings: StressSettings;
@@ -36970,6 +36984,11 @@ export type MutationFailReelExportArgs = {
 };
 
 
+export type MutationFindStrategicNearbyArgs = {
+  input: StrategicNearbyInput;
+};
+
+
 export type MutationFinishStressRunArgs = {
   input: FinishStressRunInput;
 };
@@ -37715,6 +37734,12 @@ export type MutationMarkVenueChatReadArgs = {
 };
 
 
+export type MutationMeasureStrategicNearbyArgs = {
+  anchor_id: Scalars['ID']['input'];
+  record_ids: Array<Scalars['ID']['input']>;
+};
+
+
 export type MutationMergeVenuePosOrdersArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: MergeVenuePosOrdersInput;
@@ -38143,6 +38168,12 @@ export type MutationReadSocialFollowersArgs = {
 };
 
 
+export type MutationReadStrategicNearbyPdfArgs = {
+  anchor_id: Scalars['ID']['input'];
+  base64: Scalars['String']['input'];
+};
+
+
 export type MutationRecalculateCrmLeadQualityArgs = {
   deep?: InputMaybe<Scalars['Boolean']['input']>;
   entity_type: CrmEntityType;
@@ -38373,6 +38404,11 @@ export type MutationRefreshSocialCampaignInsightsArgs = {
 
 export type MutationRefreshSocialParticipantArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRefreshStrategicNearbyArgs = {
+  anchor_id: Scalars['ID']['input'];
 };
 
 
@@ -39209,6 +39245,12 @@ export type MutationResolveStoreIssueArgs = {
 export type MutationResolveStrategicLocationArgs = {
   id: Scalars['ID']['input'];
   refresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationResolveStrategicNearbyCentreArgs = {
+  anchor_id: Scalars['ID']['input'];
+  centre_key?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -40053,6 +40095,11 @@ export type MutationSaveSocialPublishGuardArgs = {
 
 export type MutationSaveStaffChatStateArgs = {
   input: StaffChatStateInput;
+};
+
+
+export type MutationSaveStrategicNearbyShortlistArgs = {
+  input: StrategicNearbyShortlistInput;
 };
 
 
@@ -43622,6 +43669,11 @@ export type MutationUpdateStoreListingArgs = {
 export type MutationUpdateStoreReleaseSettingsArgs = {
   app?: InputMaybe<AppBuildApp>;
   input: UpdateStoreReleaseSettingsInput;
+};
+
+
+export type MutationUpdateStrategicNearbySettingsArgs = {
+  input: StrategicNearbySettingsInput;
 };
 
 
@@ -56460,6 +56512,28 @@ export type Query = {
   strategicLeadNetwork: StrategicEntity;
   /** The same matches as strategicResultsTable, for the map. */
   strategicMapNetwork: StrategicMapNetwork;
+  /** Onboarded hosts, venues or communities with how their nearby list stands. */
+  strategicNearbyAnchorsTable: StrategicNearbyAnchorPage;
+  /** Every address the list can be measured from: onboarding, past event venues, CRM and Instagram. Every read is audited. */
+  strategicNearbyCentres: StrategicNearbyCentres;
+  /** Contact details of one listed record. Every read is audited. */
+  strategicNearbyContact: StrategicNearbyContact;
+  /** The list as a file. It holds contact details, so it is audited and never gets a public link. */
+  strategicNearbyExport: StrategicExport;
+  /** The nearby list of a CRM lead. Reading it looks for nothing new. */
+  strategicNearbyForLead: StrategicNearbyMap;
+  /** One record's nearby list: its centre, radius, counts and when it was last made. */
+  strategicNearbyMap: StrategicNearbyMap;
+  /** The same matches as strategicNearbyMatchesTable, for the map. */
+  strategicNearbyMapPins: StrategicNearbyPins;
+  /** Filters: record_id, entity_type, category, city, area, crm_status, onboarding_status, in_progress, has_contact, assigned_to, distance_km, quality_score, compatibility_score. */
+  strategicNearbyMatchesTable: StrategicNearbyMatchPage;
+  /** The rule-based compatibility of one record with the centre, from the CRM as it is now. */
+  strategicNearbyScore: StrategicNearbyScore;
+  /** How often every list is made again, and how the last run went. */
+  strategicNearbySettings: StrategicNearbySettings;
+  /** Shortlists kept around one record, creators included. */
+  strategicNearbyShortlists: Array<StrategicNearbyShortlist>;
   /** One research with its progress, counts, notes and AI cost. */
   strategicResearchJob: StrategicJob;
   /** Researches around one anchor, newest first. */
@@ -63422,6 +63496,65 @@ export type QueryStrategicMapNetworkArgs = {
   anchor_id: Scalars['ID']['input'];
   job_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStrategicNearbyAnchorsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  type: StrategicType;
+};
+
+
+export type QueryStrategicNearbyCentresArgs = {
+  anchor_id: Scalars['ID']['input'];
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryStrategicNearbyContactArgs = {
+  anchor_id: Scalars['ID']['input'];
+  record_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStrategicNearbyExportArgs = {
+  anchor_id: Scalars['ID']['input'];
+  format: StrategicExportFormat;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStrategicNearbyForLeadArgs = {
+  lead_id: Scalars['ID']['input'];
+  lead_type: CrmEntityType;
+};
+
+
+export type QueryStrategicNearbyMapArgs = {
+  anchor_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStrategicNearbyMapPinsArgs = {
+  anchor_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStrategicNearbyMatchesTableArgs = {
+  anchor_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStrategicNearbyScoreArgs = {
+  anchor_id: Scalars['ID']['input'];
+  record_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStrategicNearbyShortlistsArgs = {
+  anchor_id: Scalars['ID']['input'];
 };
 
 
@@ -76934,6 +77067,363 @@ export type StrategicMapNode = {
   distance_km?: Maybe<Scalars['Float']['output']>;
   entity: StrategicEntity;
 };
+
+export type StrategicNearbyAnchor = {
+  __typename?: 'StrategicNearbyAnchor';
+  centre_label: Scalars['String']['output'];
+  centre_source?: Maybe<StrategicNearbyCentreSource>;
+  location_verified: Scalars['Boolean']['output'];
+  radius_km?: Maybe<Scalars['Float']['output']>;
+  record: StrategicNearbyRecord;
+  refreshed_at?: Maybe<Scalars['String']['output']>;
+  status: StrategicNearbyStatus;
+  total: Scalars['Int']['output'];
+};
+
+export type StrategicNearbyAnchorPage = {
+  __typename?: 'StrategicNearbyAnchorPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StrategicNearbyAnchor>;
+  total: Scalars['Int']['output'];
+};
+
+/** Who a nearby list can be made around. A seller can be the centre of one, never a result. */
+export type StrategicNearbyAnchorType =
+  | 'COMMUNITY'
+  | 'CREATOR'
+  | 'ECOMM'
+  | 'HOST'
+  | 'VENUE';
+
+/** An address a list can be measured from. */
+export type StrategicNearbyCentre = {
+  __typename?: 'StrategicNearbyCentre';
+  /** Empty for a private address the reader may not see. */
+  address: Scalars['String']['output'];
+  city: Scalars['String']['output'];
+  group: StrategicNearbyCentreGroup;
+  /** A person's own address. Never exported, and only its neighbourhood is shown to people who may not open contacts. */
+  is_private: Scalars['Boolean']['output'];
+  key: Scalars['ID']['output'];
+  /** The partner, venue, lead or account it was read from. */
+  label: Scalars['String']['output'];
+  last_used_at?: Maybe<Scalars['String']['output']>;
+  /** Null until the address has been placed on the map. */
+  lat?: Maybe<Scalars['Float']['output']>;
+  lng?: Maybe<Scalars['Float']['output']>;
+  precision?: Maybe<StrategicLocationPrecision>;
+  /** True for the address the current list is measured from. */
+  selected: Scalars['Boolean']['output'];
+  source: StrategicNearbyCentreSource;
+  source_url: Scalars['String']['output'];
+  /** Pods held there, or posts that name it. */
+  uses: Scalars['Int']['output'];
+};
+
+export type StrategicNearbyCentreAnswer = {
+  __typename?: 'StrategicNearbyCentreAnswer';
+  anchor: StrategicNearbyRecord;
+  centre?: Maybe<StrategicNearbyCentre>;
+  /** False means location verification is required; nothing is guessed. */
+  resolved: Scalars['Boolean']['output'];
+};
+
+/** Where an address on offer comes from. */
+export type StrategicNearbyCentreGroup =
+  | 'CRM'
+  | 'EVENT'
+  | 'INSTAGRAM'
+  | 'ONBOARDING';
+
+export type StrategicNearbyCentreSource =
+  | 'CRM_ADDRESS'
+  | 'CRM_AREA'
+  | 'CRM_PIN'
+  | 'EVENT_VENUE'
+  | 'INSTAGRAM_BIO'
+  | 'INSTAGRAM_POST'
+  | 'REGISTERED_ADDRESS';
+
+export type StrategicNearbyCentres = {
+  __typename?: 'StrategicNearbyCentres';
+  anchor: StrategicNearbyRecord;
+  instagram: StrategicNearbyInstagram;
+  options: Array<StrategicNearbyCentre>;
+};
+
+/** Opening this is written to the audit log. */
+export type StrategicNearbyContact = {
+  __typename?: 'StrategicNearbyContact';
+  contacts: Array<StrategicContactRow>;
+  instagram_url: Scalars['String']['output'];
+  match: StrategicNearbyMatch;
+  website: Scalars['String']['output'];
+};
+
+/** What to look for around a record. Leave a field out to keep what its list used last. */
+export type StrategicNearbyInput = {
+  anchor_id: Scalars['ID']['input'];
+  category_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** An address key from strategicNearbyCentres. Left out, the last one is used, or the first that can be placed. */
+  centre_key?: InputMaybe<Scalars['ID']['input']>;
+  /** 0.5 to 50 km. 5 unless the settings say otherwise. */
+  radius_km?: InputMaybe<Scalars['Float']['input']>;
+  types?: InputMaybe<Array<StrategicNearbyType>>;
+};
+
+export type StrategicNearbyInstagram = {
+  __typename?: 'StrategicNearbyInstagram';
+  handle: Scalars['String']['output'];
+  /** Why it could not be read, when it could not. */
+  message: Scalars['String']['output'];
+  status: StrategicNearbyInstagramStatus;
+};
+
+/** NONE: the record names no account. READ: its posts were read. UNREADABLE: Instagram did not answer for it. */
+export type StrategicNearbyInstagramStatus =
+  | 'NONE'
+  | 'READ'
+  | 'UNREADABLE';
+
+/** One record's nearby list as it stands: where it is measured from, how far it reaches and what is on it. */
+export type StrategicNearbyMap = {
+  __typename?: 'StrategicNearbyMap';
+  anchor: StrategicNearbyRecord;
+  attempted_at?: Maybe<Scalars['String']['output']>;
+  /** Whether the person asking may search, save, import, export and open contacts here. False: they may only read. */
+  can_manage: Scalars['Boolean']['output'];
+  categories: Array<Scalars['String']['output']>;
+  category_ids: Array<Scalars['ID']['output']>;
+  centre?: Maybe<StrategicNearbyCentre>;
+  communities: Scalars['Int']['output'];
+  creators: Scalars['Int']['output'];
+  /** CRM statuses on this list, for its filter. */
+  crm_statuses: Array<Scalars['String']['output']>;
+  hosts: Scalars['Int']['output'];
+  /** Records somebody is working on in the CRM right now. */
+  in_progress: Scalars['Int']['output'];
+  /** False means location verification is required before a list can be made or trusted. */
+  location_verified: Scalars['Boolean']['output'];
+  /** When the scheduler makes this list again; null while it is switched off. */
+  next_refresh_at?: Maybe<Scalars['String']['output']>;
+  radius_km: Scalars['Float']['output'];
+  refreshed_at?: Maybe<Scalars['String']['output']>;
+  refreshed_by: Scalars['String']['output'];
+  status: StrategicNearbyStatus;
+  total: Scalars['Int']['output'];
+  /** True when more records are inside the radius than a list keeps; the nearest are kept. */
+  truncated: Scalars['Boolean']['output'];
+  types: Array<StrategicNearbyType>;
+  venues: Scalars['Int']['output'];
+};
+
+/** One record near the centre. Its CRM side is read live, never copied. */
+export type StrategicNearbyMatch = {
+  __typename?: 'StrategicNearbyMatch';
+  address: Scalars['String']['output'];
+  area: Scalars['String']['output'];
+  assigned_to: Scalars['String']['output'];
+  breakdown: Array<StrategicScoreFactor>;
+  category: Scalars['String']['output'];
+  city: Scalars['String']['output'];
+  /** Out of 100, by fixed rules: category, distance, quality, past events, capacity, onboarding and CRM status. */
+  compatibility_score: Scalars['Float']['output'];
+  crm_lead_id?: Maybe<Scalars['ID']['output']>;
+  /** The lead's stage in the CRM now; empty when it is not a CRM lead. */
+  crm_status: Scalars['String']['output'];
+  /** The colour that stage has in the CRM. */
+  crm_tone: Scalars['String']['output'];
+  crm_url?: Maybe<Scalars['String']['output']>;
+  directions_url: Scalars['String']['output'];
+  /** True when either end is only known to its locality. */
+  distance_approximate: Scalars['Boolean']['output'];
+  /** Straight line from the centre. */
+  distance_km: Scalars['Float']['output'];
+  /** By road, from Google; null until it is measured. */
+  driving?: Maybe<StrategicRoute>;
+  entity_type: StrategicNearbyType;
+  first_seen_at: Scalars['String']['output'];
+  has_contact: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  /** Somebody is working on this lead: its stage is open and it is assigned, was contacted in the last 14 days or has a follow-up planned. */
+  in_progress: Scalars['Boolean']['output'];
+  last_activity_at?: Maybe<Scalars['String']['output']>;
+  last_seen_at: Scalars['String']['output'];
+  lat: Scalars['Float']['output'];
+  lng: Scalars['Float']['output'];
+  location_precision: StrategicLocationPrecision;
+  name: Scalars['String']['output'];
+  next_follow_up_at?: Maybe<Scalars['String']['output']>;
+  onboarding_status: StrategicOnboardingStatus;
+  /** Other CRM leads that are the same business and so are not listed again. */
+  other_leads: Scalars['Int']['output'];
+  partner_id?: Maybe<Scalars['ID']['output']>;
+  partner_url?: Maybe<Scalars['String']['output']>;
+  /** The published CRM Lead Quality Score; null when it was never scored. */
+  quality_score?: Maybe<Scalars['Float']['output']>;
+  record_id: Scalars['ID']['output'];
+  rules_version: Scalars['Int']['output'];
+  walking?: Maybe<StrategicRoute>;
+};
+
+export type StrategicNearbyMatchPage = {
+  __typename?: 'StrategicNearbyMatchPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StrategicNearbyMatch>;
+  total: Scalars['Int']['output'];
+};
+
+/** How a record was recognised in a PDF. */
+export type StrategicNearbyMatchedBy =
+  | 'EMAIL'
+  | 'INSTAGRAM'
+  | 'NAME'
+  | 'PHONE'
+  | 'REFERENCE';
+
+export type StrategicNearbyMeasured = {
+  __typename?: 'StrategicNearbyMeasured';
+  matches: Array<StrategicNearbyMatch>;
+  /** Why a route is missing, when one is. */
+  notes: Array<Scalars['String']['output']>;
+};
+
+/** What a PDF names. Nothing is saved, and no lead is ever added from it. */
+export type StrategicNearbyPdf = {
+  __typename?: 'StrategicNearbyPdf';
+  rows: Array<StrategicNearbyPdfRow>;
+  /** Phones, emails, accounts and references in the file that belong to nobody Duncit has. */
+  unmatched: Array<Scalars['String']['output']>;
+  unmatched_total: Scalars['Int']['output'];
+};
+
+/** A record a PDF names that Duncit already has. */
+export type StrategicNearbyPdfRow = {
+  __typename?: 'StrategicNearbyPdfRow';
+  /** Null when its place or the list's centre is not known. */
+  distance_km?: Maybe<Scalars['Float']['output']>;
+  in_list: Scalars['Boolean']['output'];
+  inside_radius: Scalars['Boolean']['output'];
+  matched_by: StrategicNearbyMatchedBy;
+  record: StrategicNearbyRecord;
+};
+
+export type StrategicNearbyPin = {
+  __typename?: 'StrategicNearbyPin';
+  category: Scalars['String']['output'];
+  compatibility_score: Scalars['Float']['output'];
+  crm_status: Scalars['String']['output'];
+  distance_km: Scalars['Float']['output'];
+  entity_type: StrategicNearbyType;
+  lat: Scalars['Float']['output'];
+  lng: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  onboarding_status: StrategicOnboardingStatus;
+  record_id: Scalars['ID']['output'];
+};
+
+export type StrategicNearbyPins = {
+  __typename?: 'StrategicNearbyPins';
+  anchor: StrategicNearbyRecord;
+  centre?: Maybe<StrategicNearbyCentre>;
+  pins: Array<StrategicNearbyPin>;
+  radius_km: Scalars['Float']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** One CRM lead or onboarded partner. */
+export type StrategicNearbyRecord = {
+  __typename?: 'StrategicNearbyRecord';
+  area: Scalars['String']['output'];
+  category: Scalars['String']['output'];
+  city: Scalars['String']['output'];
+  crm_lead_id?: Maybe<Scalars['ID']['output']>;
+  /** Opens the CRM lead. */
+  crm_url?: Maybe<Scalars['String']['output']>;
+  entity_type: StrategicNearbyAnchorType;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  onboarding_status: StrategicOnboardingStatus;
+  /** Opens this record's map in the Onboarding portal; null when it is not an onboarded partner. */
+  onboarding_url?: Maybe<Scalars['String']['output']>;
+  partner_id?: Maybe<Scalars['ID']['output']>;
+  partner_url?: Maybe<Scalars['String']['output']>;
+  /** The published CRM Lead Quality Score; null when it was never scored. */
+  quality_score?: Maybe<Scalars['Float']['output']>;
+};
+
+export type StrategicNearbyScore = {
+  __typename?: 'StrategicNearbyScore';
+  anchor: StrategicNearbyRecord;
+  breakdown: Array<StrategicScoreFactor>;
+  distance_approximate: Scalars['Boolean']['output'];
+  distance_km: Scalars['Float']['output'];
+  inside_radius: Scalars['Boolean']['output'];
+  record: StrategicNearbyRecord;
+  rules_version: Scalars['Int']['output'];
+  score: Scalars['Float']['output'];
+};
+
+/** How often every list is made again from the CRM, and the radius a new one starts with. */
+export type StrategicNearbySettings = {
+  __typename?: 'StrategicNearbySettings';
+  auto_refresh: Scalars['Boolean']['output'];
+  default_radius_km: Scalars['Float']['output'];
+  every_days: Scalars['Int']['output'];
+  last_failed: Scalars['Int']['output'];
+  last_finished_at?: Maybe<Scalars['String']['output']>;
+  last_mapped: Scalars['Int']['output'];
+  last_started_at?: Maybe<Scalars['String']['output']>;
+  next_run_at?: Maybe<Scalars['String']['output']>;
+  /** HH:mm in the time zone set in Admin. */
+  run_time: Scalars['String']['output'];
+  running: Scalars['Boolean']['output'];
+  updated_by: Scalars['String']['output'];
+};
+
+export type StrategicNearbySettingsInput = {
+  auto_refresh: Scalars['Boolean']['input'];
+  default_radius_km: Scalars['Float']['input'];
+  /** 1 to 90. */
+  every_days: Scalars['Int']['input'];
+  /** HH:mm, 24-hour. */
+  run_time: Scalars['String']['input'];
+};
+
+export type StrategicNearbyShortlist = {
+  __typename?: 'StrategicNearbyShortlist';
+  anchor_id: Scalars['ID']['output'];
+  created_at: Scalars['String']['output'];
+  created_by: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  records: Array<StrategicNearbyRecord>;
+};
+
+export type StrategicNearbyShortlistInput = {
+  anchor_id: Scalars['ID']['input'];
+  /** Leave out to make a new shortlist. */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  name: Scalars['String']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  record_ids: Array<Scalars['ID']['input']>;
+};
+
+/** NEVER: not mapped yet. UNRESOLVED: no address could be placed, so location verification is required. */
+export type StrategicNearbyStatus =
+  | 'NEVER'
+  | 'READY'
+  | 'UNRESOLVED';
+
+/** Who a nearby list can hold. */
+export type StrategicNearbyType =
+  | 'COMMUNITY'
+  | 'CREATOR'
+  | 'HOST'
+  | 'VENUE';
 
 export type StrategicOnboardingStatus =
   | 'IN_PROGRESS'

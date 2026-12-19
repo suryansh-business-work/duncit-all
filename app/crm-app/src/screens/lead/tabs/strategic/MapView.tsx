@@ -4,7 +4,7 @@ import { YStack } from 'tamagui';
 import { light } from '@duncit/auth-tokens';
 import { tokens } from '@duncit/theme/tokens';
 import {
-  STRATEGIC_TYPE_KEY,
+  NEARBY_TYPE_KEY,
   strategicBounds,
   strategicDistanceText,
   type StrategicPoint,
@@ -22,19 +22,20 @@ import {
   type MapColors,
   type MapPin,
 } from '@/features/strategic/mapDocument';
-import type { StrategicNetwork } from '@/features/strategic/strategicTypes';
+import type { MapNetwork } from '@/features/strategic/strategicTypes';
 import { useTranslation } from '@/hooks/useTranslation';
 import { stayOnMap } from '../overview/LeadMap';
 
 const MAP_HEIGHT = 360;
 
-/** Duncit Red for the centre, then green hosts, blue venues and purple communities, as on the portals. */
+/** Duncit Red for the centre, then green hosts, blue venues, amber creators and purple communities, as on the portals. */
 export const MAP_COLORS: MapColors = {
   anchor: light.brand,
   ring: light.onPrimary,
   types: {
     HOST: tokens.semantic.success,
     VENUE: tokens.semantic.info,
+    CREATOR: tokens.semantic.warning,
     COMMUNITY: tokens.semantic.secondary,
   },
 };
@@ -43,7 +44,7 @@ interface Props {
   apiKey: string;
   name: string;
   centre: StrategicPoint;
-  nodes: StrategicNetwork['nodes'];
+  nodes: MapNetwork['nodes'];
   radiusKm: number | null;
   selectedId: string | null;
   onSelect: (id: string) => void;
@@ -114,7 +115,7 @@ export function MapView({
     else setCrowd(message.ids);
   };
   const label = (pin: MapPin) => {
-    const vars = { name: pin.name, type: t(STRATEGIC_TYPE_KEY[pin.type]) };
+    const vars = { name: pin.name, type: t(NEARBY_TYPE_KEY[pin.type]) };
     return pin.distance
       ? t('strategic.map.pin', { vars: { ...vars, distance: pin.distance } })
       : t('strategic.map.pinNoDistance', { vars });

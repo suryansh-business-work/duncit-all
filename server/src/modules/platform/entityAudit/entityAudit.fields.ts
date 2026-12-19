@@ -92,6 +92,7 @@ const VENUE_FIELDS: readonly DiffField[] = [
   // a staff table override as "<label>: <status>". Never a pairing code or a device session.
   { path: 'venue_smart.device', label: 'Paired Device' },
   { path: 'venue_smart.table_status', label: 'Table Status Override' },
+  { path: 'venue_smart.live_view', label: 'Live Camera View' },
   { path: 'offers_rentals', label: 'Offers Rented Items' },
   { path: 'settings.offers.auto_accept', label: 'Auto-Accept Offers That Meet Minimums' },
   { path: 'rental_items', label: 'Rented Items', ordered: true },

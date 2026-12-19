@@ -2,6 +2,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
@@ -10,6 +11,7 @@ import type { RuntimeCamera } from '../pipeline/cameraConfig';
 import { useCountingSession } from '../session/useCountingSession';
 import { CameraPreview } from './CameraPreview';
 import { CountsBoard } from './CountsBoard';
+import { LiveLine } from './LiveLine';
 import { PermissionNote } from './PermissionNote';
 import { STATUS_COPY } from './statusCopy';
 import { SyncNote } from './SyncNote';
@@ -21,9 +23,10 @@ interface Props {
 }
 
 /**
- * "Use this phone as a camera", while it counts: the state on top in one
- * word, the live picture with the line, the big counts, how the sync goes —
- * and one Stop button. Leaving the screen (or the app) stops the camera too.
+ * "Use this phone as a camera", while it runs: the state on top in a few
+ * words, the live picture with the line, how it can be watched, the big counts
+ * (or what is still missing before it counts) and one Stop button. Leaving the
+ * screen (or the app) stops the camera too.
  */
 export function CountingView({ camera, token, onStop }: Readonly<Props>) {
   const { t } = useStudioCopy();
@@ -50,10 +53,15 @@ export function CountingView({ camera, token, onStop }: Readonly<Props>) {
           cameraProps={session.cameraProps}
           tracks={session.view.tracks}
           occupied={session.view.occupied}
+          attempt={session.attempt}
+          onSwitch={session.switchCamera}
         />
       ) : (
         <PermissionNote permission={session.permission} request={session.requestPermission} />
       )}
+      {session.permission === 'granted' ? (
+        <LiveLine link={session.link} watching={session.watching} />
+      ) : null}
       {canRetry(session.status) ? (
         <DuncitButton
           testID="venue-smart-runtime-retry"
@@ -63,8 +71,19 @@ export function CountingView({ camera, token, onStop }: Readonly<Props>) {
           onPress={session.retry}
         />
       ) : null}
-      <CountsBoard camera={camera} view={session.view} />
-      <SyncNote sync={session.sync} power={session.power} fps={session.fps} />
+      {session.status === 'notSetUp' ? (
+        <SurfaceCard testID="venue-smart-runtime-not-ready" gap={6}>
+          <Text fontSize={16} fontWeight="700" color="$color">
+            {t('venueSmartCameras.runtime.notReady.title')}
+          </Text>
+          <Text fontSize={14} color="$muted">
+            {t('venueSmartCameras.runtime.notReady.hint')}
+          </Text>
+        </SurfaceCard>
+      ) : (
+        <CountsBoard camera={camera} view={session.view} />
+      )}
+      <SyncNote sync={session.sync} power={session.power} />
       <DuncitButton
         testID="venue-smart-runtime-stop"
         label={t('venueSmartCameras.runtime.stop')}
@@ -73,14 +92,6 @@ export function CountingView({ camera, token, onStop }: Readonly<Props>) {
         size="lg"
         fullWidth
         onPress={onStop}
-      />
-      <DuncitButton
-        testID="venue-smart-runtime-switch"
-        label={t('venueSmartCameras.runtime.switchCamera')}
-        icon={<MaterialIcons name="flip-camera-android" size={20} color={colors.color} />}
-        variant="ghost"
-        fullWidth
-        onPress={session.switchCamera}
       />
     </YStack>
   );

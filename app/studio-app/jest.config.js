@@ -25,6 +25,7 @@ module.exports = {
     '^@/venueSmart/cameras/useLanCameraDiscovery$':
       '<rootDir>/src/venueSmart/runtime/lan/useLanCameraDiscovery.ts',
     '^@/venueSmart/cameras/cameraSignIn$': '<rootDir>/src/overrides/cameraSignIn.tsx',
+    '^@/venueSmart/live/liveConnection$': '<rootDir>/src/overrides/liveConnection.ts',
     '^@/venueSmart/cameras/ThisPhoneCameraEntry$':
       '<rootDir>/src/overrides/ThisPhoneCameraEntry.tsx',
     '^@/(.*)$': `${MEMBER}/src/$1`,

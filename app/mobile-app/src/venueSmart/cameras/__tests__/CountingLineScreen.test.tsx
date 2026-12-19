@@ -26,6 +26,7 @@ jest.mock('@/hooks/useMyVenues', () => ({
 }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
+  useIsFocused: () => true,
   useNavigation: () => ({ navigate: jest.fn(), goBack: mockGoBack, canGoBack: () => true }),
   useRoute: () => ({ params: { id: 'c1' } }),
 }));
@@ -63,7 +64,8 @@ describe('Counting line', () => {
     ]);
     renderWithProviders(<CountingLineScreen />);
     const canvas = await screen.findByTestId('venue-smart-line-canvas');
-    expect(screen.getByText('The camera picture stays on the phone that runs it')).toBeTruthy();
+    // No picture yet: the board says so, and can still be drawn on.
+    expect(canvas).toHaveTextContent(/Connecting$/);
     expect(screen.getByTestId('venue-smart-line-save')).toBeDisabled();
     expect(screen.queryByTestId('venue-smart-line-remove')).toBeNull();
     drag(canvas, [40, 112.5], [360, 112.5]);

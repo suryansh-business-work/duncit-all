@@ -26,10 +26,6 @@ export const VENUE_SMART_WEB_FLOOR_BUNDLE: NestedCatalogue = {
       download: 'Download',
       print: 'Print',
     },
-    devices: {
-      qrAlt: 'QR code for this pairing code',
-      qrHint: 'Or scan this QR with the new phone instead of typing the code.',
-    },
     cameras: {
       percentRange: 'Enter a number from 0 to 100.',
       typeHeading: 'Or type the points, as a percentage of the picture',

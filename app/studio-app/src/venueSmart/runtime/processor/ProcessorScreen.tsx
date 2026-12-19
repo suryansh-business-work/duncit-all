@@ -22,7 +22,7 @@ interface BodyProps {
   purposes: readonly string[];
 }
 
-/** The model first (bundled, no download), then the cameras; a model that will not load needs a new app build. */
+/** The model first (bundled, no download), then the cameras. */
 function WithModel({ frames, ...rest }: Readonly<BodyProps & { frames: RtspFramesModule }>) {
   const { t } = useStudioCopy();
   const detector = useDetectorModel();
@@ -39,7 +39,10 @@ function WithModel({ frames, ...rest }: Readonly<BodyProps & { frames: RtspFrame
       <EmptyState
         testID={`${TEST_ID}-model-failed`}
         icon="error-outline"
-        title={t('venueSmartCameras.runtime.status.modelFailed')}
+        title={t('venueSmartCameras.processor.modelFailed')}
+        actionLabel={t('venueSmartCameras.common.retry')}
+        onAction={detector.reload}
+        actionTestID={`${TEST_ID}-model-retry`}
       />
     );
   }

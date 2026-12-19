@@ -129,6 +129,7 @@ describe('the status word', () => {
     permission: 'granted',
     model: 'ready',
     cameraBusy: false,
+    setUp: true,
     running: true,
   };
 
@@ -141,21 +142,23 @@ describe('the status word', () => {
     expect(countingStatusOf({ ...base, lease: 'retrying' })).toBe('counting');
   });
 
-  it('puts what staff can fix first: switched off, signed out, permission, model, camera, then the lease', () => {
+  it('puts what staff can fix first: switched off, signed out, permission, camera, set-up, model, then the lease', () => {
     const everything: StatusInput = {
       lease: 'off',
       permission: 'denied',
       model: 'failed',
       cameraBusy: true,
+      setUp: false,
       running: false,
     };
     expect(countingStatusOf(everything)).toBe('off');
     expect(countingStatusOf({ ...everything, lease: 'signedOut' })).toBe('signedOut');
     expect(countingStatusOf({ ...everything, lease: 'lost' })).toBe('noPermission');
-    expect(countingStatusOf({ ...everything, lease: 'lost', permission: 'granted' })).toBe(
-      'modelFailed',
-    );
-    expect(countingStatusOf({ ...base, lease: 'lost', cameraBusy: true })).toBe('cameraBusy');
+    const allowed: StatusInput = { ...everything, lease: 'lost', permission: 'granted' };
+    expect(countingStatusOf(allowed)).toBe('cameraBusy');
+    // The camera runs: it only needs its door line, whatever the model says.
+    expect(countingStatusOf({ ...allowed, cameraBusy: false })).toBe('notSetUp');
+    expect(countingStatusOf({ ...allowed, cameraBusy: false, setUp: true })).toBe('modelFailed');
     expect(countingStatusOf({ ...base, lease: 'lost' })).toBe('leaseLost');
     expect(countingStatusOf({ ...base, lease: 'paused' })).toBe('paused');
   });
@@ -163,7 +166,8 @@ describe('the status word', () => {
   it('offers Try again where trying again can help', () => {
     expect(canRetry('cameraBusy')).toBe(true);
     expect(canRetry('leaseLost')).toBe(true);
-    expect(canRetry('modelFailed')).toBe(false);
+    expect(canRetry('modelFailed')).toBe(true);
+    expect(canRetry('notSetUp')).toBe(false);
     expect(canRetry('counting')).toBe(false);
     expect(canRetry('paused')).toBe(false);
   });

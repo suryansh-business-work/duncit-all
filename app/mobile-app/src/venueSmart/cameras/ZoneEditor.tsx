@@ -29,9 +29,10 @@ type Zone = EditableTableZone;
 const savedZones = (camera: CameraDetail): Zone[] => editableTableZones(camera.table_zones);
 
 /**
- * Pick a table, drag a box around it on the picture, say how long to wait
- * before it counts as taken or free, repeat, save. A table keeps its waiting
- * times when its box is redrawn; a new one takes the server's defaults.
+ * Pick a table, drag a box around it on the picture, repeat, save. How long to
+ * wait before a table counts as taken or free is behind its own button: a
+ * table keeps its waiting times when its box is redrawn, and a new one takes
+ * the server's defaults.
  */
 export function ZoneEditor({
   camera,
@@ -50,6 +51,7 @@ export function ZoneEditor({
   const [draft, setDraft] = useState<Point[] | null>(null);
   const [tooSmall, setTooSmall] = useState(false);
   const [waitsWrong, setWaitsWrong] = useState(false);
+  const [waitsOpen, setWaitsOpen] = useState(false);
   const action = useVenueSmartAction('tableZones', t('venueSmartCameras.common.saveFailed'));
   // A table removed since (a reload) falls back to the first one.
   const table = tables.find((item) => item.id === selected) ?? first;
@@ -116,8 +118,8 @@ export function ZoneEditor({
       </Text>
       <FrameCanvas
         testID="venue-smart-zone-canvas"
+        camera={camera}
         label={t('venueSmartCameras.cameras.zones.canvasLabel', { vars: { table: table.label } })}
-        placeholder={t('venueSmartCameras.cameras.framePlaceholder')}
         onDraw={draw}
       >
         {(size) => <ZoneDrawing size={size} zones={shown} selected={table.id} />}
@@ -126,26 +128,6 @@ export function ZoneEditor({
         <Text testID="venue-smart-zone-small" role="alert" fontSize={14} color="$danger">
           {t('venueSmartCameras.cameras.zones.tooSmall')}
         </Text>
-      ) : null}
-      {current ? (
-        <>
-          <ZoneWaits
-            key={table.id}
-            zone={current}
-            onChange={(waits) => {
-              setWaitsWrong(waits === null);
-              if (waits) setZones([...others, { ...current, ...waits }]);
-            }}
-          />
-          <DuncitButton
-            testID="venue-smart-zone-remove"
-            label={t('venueSmartCameras.cameras.zones.remove', { vars: { table: table.label } })}
-            variant="ghost"
-            tone="danger"
-            fullWidth
-            onPress={removeBox}
-          />
-        </>
       ) : null}
       <ActionError message={action.error} testID="venue-smart-zones-error" />
       <DuncitButton
@@ -157,6 +139,36 @@ export function ZoneEditor({
         loading={action.busy}
         onPress={() => void save()}
       />
+      {current ? (
+        <>
+          <DuncitButton
+            testID="venue-smart-zone-remove"
+            label={t('venueSmartCameras.cameras.zones.remove', { vars: { table: table.label } })}
+            variant="ghost"
+            tone="danger"
+            fullWidth
+            onPress={removeBox}
+          />
+          {waitsOpen ? (
+            <ZoneWaits
+              key={table.id}
+              zone={current}
+              onChange={(waits) => {
+                setWaitsWrong(waits === null);
+                if (waits) setZones([...others, { ...current, ...waits }]);
+              }}
+            />
+          ) : (
+            <DuncitButton
+              testID="venue-smart-zone-waits"
+              label={t('venueSmartCameras.cameras.zones.waits')}
+              variant="ghost"
+              fullWidth
+              onPress={() => setWaitsOpen(true)}
+            />
+          )}
+        </>
+      ) : null}
     </YStack>
   );
 }

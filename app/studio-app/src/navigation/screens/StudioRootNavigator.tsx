@@ -93,12 +93,15 @@ const signIn = (
 /**
  * A paired venue device (no account): its job's tabs and the Venue Smart
  * screens they open. No member, Studio or Account screens: those need a user.
+ * Its own navigation key: the Venue Smart screens exist for an owner too, and
+ * React Navigation keeps an open screen both sets know. With the key, the
+ * phone that becomes a camera lands on its Camera tab, not on "Add a camera".
  */
 const device = (
-  <>
+  <Stack.Group navigationKey="venue-device">
     <Stack.Screen name="Home" component={DeviceHome} />
     {venueSmartScreensFor(currentStudio())}
-  </>
+  </Stack.Group>
 );
 
 const GROUPS = {

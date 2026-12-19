@@ -40,7 +40,7 @@ export function useAddCameras(t: FloorT, venueId: string, onOpen: (id: string) =
     await run(async () => {
       const { data } = await client.query({ query: WEB_RECORDER_CHANNELS, variables: { venue_id: venueId }, fetchPolicy: 'no-cache' });
       // Not knowing what is there is a failure, never "nothing is there".
-      if (!data) throw new Error('venueSmart.recorderChannels.noData');
+      if (!data) throw new Error(t(FAILED));
       const taken = takenVenueChannels(data.venueCameraSources.sources, values.host);
       const explain = (err: unknown) => {
         logger.warn('venue-smart', 'saveChannel', { code: smartErrorCode(err) });

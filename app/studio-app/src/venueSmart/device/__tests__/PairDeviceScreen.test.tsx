@@ -24,6 +24,10 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({ params: mockParams }),
   useNavigation: () => ({ navigate: jest.fn(), goBack: jest.fn(), canGoBack: () => true }),
 }));
+jest.mock('expo-camera', () => ({
+  useCameraPermissions: () => [{ granted: true, canAskAgain: true }, jest.fn()],
+  CameraView: () => null,
+}));
 jest.mock('../deviceSession', () => ({
   loadDeviceSession: jest.fn(async () => null),
   saveDeviceSession: jest.fn(async () => undefined),
@@ -50,16 +54,22 @@ const serve = (answers: Map<unknown, unknown>) =>
     return answer;
   });
 
+/** The scanner is open already: typing is one tap away. */
 const typeCode = async (code: string) => {
+  fireEvent.press(screen.getByTestId('pair-qr-type'));
   fireEvent.changeText(screen.getByTestId('field-code'), code);
   await act(async () => fireEvent.press(screen.getByTestId('pair-code-next')));
 };
 
 describe('the code step', () => {
-  it('asks for the six-digit code', () => {
+  it('opens on the QR scanner, with the six digits one tap away', () => {
     renderWithProviders(<PairDeviceScreen />);
     expect(screen.getByText('Pair this device')).toBeTruthy();
-    expect(screen.getByText(/Type the 6-digit code/)).toBeTruthy();
+    expect(screen.getByText(/Scan the QR on the owner’s phone/)).toBeTruthy();
+    expect(screen.getByTestId('pair-qr-scanner')).toBeTruthy();
+    expect(screen.queryByLabelText('Pairing code')).toBeNull();
+    fireEvent.press(screen.getByTestId('pair-qr-type'));
+    expect(screen.queryByTestId('pair-qr-scanner')).toBeNull();
     expect(screen.getByLabelText('Pairing code')).toBeTruthy();
   });
 
@@ -172,6 +182,8 @@ describe('a scanned QR link', () => {
     mockParams = { code: '123 456' };
     serve(new Map([[VenueDevicePairingPreviewDocument, { previewVenuePairing: PREVIEW }]]));
     renderWithProviders(<PairDeviceScreen />);
+    // Nothing to scan: the code came with the link.
+    expect(screen.queryByTestId('pair-qr-scanner')).toBeNull();
     expect(await screen.findByText('Join this venue?')).toBeTruthy();
     expect(mockRequest).toHaveBeenCalledWith(VenueDevicePairingPreviewDocument, { code: '123456' });
   });

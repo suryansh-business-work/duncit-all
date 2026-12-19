@@ -728,7 +728,7 @@ jobs:
             sonar-cache-${{ runner.os }}-${{ github.ref_name }}-
             sonar-cache-${{ runner.os }}-
 
-      # The bridge's 12 GB heap plus the JVM's 3 GB is more than the runner's
+      # The bridge's 14 GB heap plus the JVM's 3 GB is more than the runner's
       # 16 GB of RAM, so the analysis gets 8 GB of swap on the runner's /mnt disk
       # (it has ~70 GB free). The peak, near the end of the JS/TS sensor, spills
       # there instead of the kernel killing the bridge. `free -m` in the log
@@ -775,8 +775,9 @@ jobs:
           # sonar-project.properties) holds the TS type graph. Starve either and
           # the JS/TS sensor dies with "bridge server is unresponsive" after ~25
           # minutes, publishing nothing. It is the bridge that ran out, at 8 GB
-          # on 2026-11-22 and at 10 GB on 2026-11-29, so it now gets 12 GB and the
-          # JVM 3 GB. That is 15 GB, so the step above adds 8 GB of swap.
+          # on 2026-11-22, at 10 GB on 2026-11-29 and at 12 GB on 2026-12-19, so it
+          # now gets 14 GB and the JVM 3 GB. That is 17 GB, so the step above adds
+          # 8 GB of swap.
           SONAR_SCANNER_JAVA_OPTS: -Xmx3072m
 
       # The scanner prints only a dashboard link on a failed gate, and the server

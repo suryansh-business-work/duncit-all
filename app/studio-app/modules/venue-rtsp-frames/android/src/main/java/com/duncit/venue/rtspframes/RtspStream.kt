@@ -2,6 +2,7 @@ package com.duncit.venue.rtspframes
 
 import android.content.Context
 import android.graphics.ImageFormat
+import android.media.Image
 import android.media.ImageReader
 import android.net.Uri
 import android.os.Handler
@@ -51,16 +52,23 @@ internal class RtspStream(
     const val START_WIDTH = 640
     const val START_HEIGHT = 480
     const val READER_IMAGES = 3
+    /** Pictures for the live view: at most this often, while somebody asked for one this recently. */
+    const val JPEG_EVERY_MS = 110L
+    const val JPEG_WANTED_MS = 2_000L
   }
 
   private val lock = Any()
   private val latest = ByteArray(FRAME_BYTES)
   private val scratch = ByteArray(FRAME_BYTES)
   private var latestAt = 0L
+  private var latestJpeg: ByteArray? = null
+  private var lastJpegAt = 0L
   private var readAt = 0L
 
   @Volatile private var fps = fps.coerceIn(1, 30)
   @Volatile private var closed = false
+  /** When the live view last asked for a picture; none are made once it stops asking. */
+  @Volatile private var jpegAskedAt = 0L
   private var streaming = false
   private var openedAt = 0L
   private var lastPictureAt = 0L
@@ -119,6 +127,16 @@ internal class RtspStream(
     }
   }
 
+  /** The newest picture for the live view, once; null when none came since the last one. */
+  fun readJpeg(): ByteArray? {
+    jpegAskedAt = SystemClock.elapsedRealtime()
+    synchronized(lock) {
+      val jpeg = latestJpeg
+      latestJpeg = null
+      return jpeg
+    }
+  }
+
   fun close() {
     closed = true
     handler.post { release() }
@@ -166,6 +184,7 @@ internal class RtspStream(
         streaming = true
         emit("streaming", null)
       }
+      keepJpeg(image, now)
       if (now - lastSampleAt < (900L / fps)) return
       lastSampleAt = now
       if (!FrameScaler.toModelInput(image, FRAME_SIZE, scratch)) return
@@ -176,6 +195,14 @@ internal class RtspStream(
     } finally {
       image.close()
     }
+  }
+
+  /** Keeps one JPEG of this picture while the live view asks for them. */
+  private fun keepJpeg(image: Image, now: Long) {
+    if (now - jpegAskedAt > JPEG_WANTED_MS || now - lastJpegAt < JPEG_EVERY_MS) return
+    lastJpegAt = now
+    val jpeg = FrameJpeg.of(image) ?: return
+    synchronized(lock) { latestJpeg = jpeg }
   }
 
   private fun fail(problem: String) {
@@ -198,6 +225,7 @@ internal class RtspStream(
     reader = null
     synchronized(lock) {
       latest.fill(0)
+      latestJpeg = null
       latestAt = 0L
       readAt = 0L
     }

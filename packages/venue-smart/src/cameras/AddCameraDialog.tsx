@@ -16,12 +16,13 @@ interface Props {
   onAdded: () => void;
 }
 
-/** "Add a camera" in three plain steps; saving opens the new camera to draw its line or mark its tables. Several recorder channels show how each went. */
+/** "Add a camera" in three plain steps; saving, or the other phone scanning its QR, opens the new camera to draw its line or mark its tables. Several recorder channels show how each went. */
 export default function AddCameraDialog({ venueId, isOn, onClose, onAdded }: Readonly<Props>) {
   const { t } = useFloorCopy();
   const titleId = useId();
   const { onNavigate } = useSmartHost();
-  const { add, tried, busy, error } = useAddCameras(t, venueId, (id) => onNavigate({ to: 'camera', id }));
+  const open = (id: string) => onNavigate({ to: 'camera', id });
+  const { add, tried, busy, error } = useAddCameras(t, venueId, open);
   const close = () => {
     if (tried) onAdded();
     onClose();
@@ -40,6 +41,7 @@ export default function AddCameraDialog({ venueId, isOn, onClose, onAdded }: Rea
             purposes={webPurposeOptions(t, isOn)}
             busy={busy}
             onSubmit={add}
+            onJoined={open}
             onCancel={onClose}
           />
         )}

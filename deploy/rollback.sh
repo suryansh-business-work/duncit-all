@@ -28,6 +28,17 @@ if [ -z "$services" ]; then
   exit 0
 fi
 
+# The commit-tagged images redeploy.sh downloaded. A healthy deploy no longer
+# needs the extra tag. A rollback keeps them, so the re-run does not download
+# everything again.
+if [ "$ACTION" = "release" ]; then
+  for record in "$STACK_DIR/.pulled"/*; do
+    [ -f "$record" ] || continue
+    docker rmi "$(cat "$record")" >/dev/null 2>&1 || true
+    rm -f "$record"
+  done
+fi
+
 failed=0
 rolled=()
 for s in $services; do

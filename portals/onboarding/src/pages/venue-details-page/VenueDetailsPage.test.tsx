@@ -14,6 +14,7 @@ vi.mock('@duncit/shell', async (original) => ({
   BannerKitPanel: ({ id }: { id: string }) => <div>Kit of {id}</div>,
   PodBannersPanel: ({ filter }: { filter: { value: string } }) => <div>Banners of {filter.value}</div>,
 }));
+vi.mock('@duncit/venue-smart/cameras', () => ({ AdminVenueLive: ({ venueId }: { venueId: string }) => <div data-testid="live">{venueId}</div> }));
 vi.mock('@duncit/venue-smart/plans', () => ({
   AdminVenuePlan: ({ venueId, posOrigin, canRecord }: { venueId: string; posOrigin: string; canRecord: boolean }) => (
     <div data-testid="plan">{[venueId, posOrigin, String(canRecord)].join(' | ')}</div>
@@ -68,6 +69,8 @@ describe('VenueDetailsPage', () => {
   it('opens the venue’s plan with its POS link on the Partners console', async () => {
     mount('plan');
     expect(await screen.findByTestId('plan')).toHaveTextContent('v-1 | http://localhost:2005 | true');
+    // How its live camera picture travels is on the same tab.
+    expect(screen.getByTestId('live')).toHaveTextContent('v-1');
     expect(screen.getByRole('tab', { name: 'Plan & usage' })).toHaveAttribute('aria-selected', 'true');
   });
 

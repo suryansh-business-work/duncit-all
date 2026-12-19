@@ -5,17 +5,20 @@ import {
   VENUE_CAMERA_KIND_COPY,
   VENUE_CAMERA_PURPOSE_COPY,
   type VenueSmartFlagKey,
+  type VenueSmartShownStatus,
 } from '@duncit/utils';
 import type { FloorT } from '../common/copy';
 
 type IsOn = (flag: VenueSmartFlagKey) => boolean;
 
 /** The theme palette each camera state is drawn in, as the app colours it. */
-export const CAMERA_STATUS_TONE: Readonly<Record<VenueCameraStatus, 'success' | 'default' | 'error' | 'warning'>> = {
+export const CAMERA_STATUS_TONE: Readonly<Record<VenueSmartShownStatus<VenueCameraStatus>, 'success' | 'default' | 'error' | 'warning'>> = {
   ONLINE: 'success',
   PAUSED: 'default',
   OFFLINE: 'error',
   LOST: 'warning',
+  SETUP: 'warning',
+  STARTING: 'warning',
 };
 
 export interface ChoiceOption<V extends string> {

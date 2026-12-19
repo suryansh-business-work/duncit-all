@@ -4,6 +4,7 @@ import { latestEligibleDob, toIsoDay } from '@duncit/datetime';
 import type { SignupStep } from '@duncit/utils';
 
 import { SignupForm } from '@/forms/signup';
+import { useSignupPoliciesStore } from '@/stores/policies.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 /** The newest birthday the picker offers, so the test never rots with the calendar. */
@@ -17,6 +18,12 @@ function Harness(props: Partial<React.ComponentProps<typeof SignupForm>>) {
   const [step, setStep] = useState<SignupStep>('WHO');
   return <SignupForm step={step} onStep={setStep} onSubmit={jest.fn()} {...props} />;
 }
+
+// What the server answers for the policies, kept here: the account can only be
+// made once they have loaded, and a test must not ask a real server for them.
+beforeEach(() => {
+  useSignupPoliciesStore.setState({ data: { signupPolicies: [] }, fetch: jest.fn() });
+});
 
 const next = () => screen.getByTestId('signup-next');
 

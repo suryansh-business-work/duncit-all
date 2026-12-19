@@ -2,12 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { frameRectPolygon } from '@duncit/utils';
 import { VenueSmartCamera } from '../../src/cameras';
-import { m, makeHost, mountFloor, q, sentAs, serverError, type SentOperation } from '../common/floor';
+import { LIVE, m, makeHost, mountFloor, q, sentAs, serverError, type SentOperation } from '../common/floor';
 import { camera, cameraAnswer, sizeBoard } from './cameraFixtures';
 
 const mount = (answers: Record<string, unknown>, sent: SentOperation[] = []) => {
   const host = makeHost();
-  mountFloor(<VenueSmartCamera cameraId="cam-1" {...host} />, { sent, answers: answers as Record<string, Record<string, unknown>> });
+  mountFloor(<VenueSmartCamera cameraId="cam-1" live={LIVE} {...host} />, { sent, answers: answers as Record<string, Record<string, unknown>> });
   return host;
 };
 
@@ -213,6 +213,9 @@ describe('Table zones', () => {
   it('saves how long a table waits, and holds Save while a time is out of range', async () => {
     const sent: SentOperation[] = [];
     mount({ ...answers(), SetVenueSmartTableZones: m({ setVenueTableZones: zonesCamera() }) }, sent);
+    const open = await screen.findByRole('button', { name: 'Change waiting times' });
+    expect(screen.queryByTestId('camera-zones-waits')).toBeNull();
+    fireEvent.click(open);
     const occupied = await screen.findByLabelText(/Mark taken after/);
     expect(occupied).toHaveValue('30');
     fireEvent.change(occupied, { target: { value: '4' } });
@@ -228,6 +231,7 @@ describe('Table zones', () => {
 
   it('drops a wrong time with its box, or when another table is picked', async () => {
     mount(answers());
+    fireEvent.click(await screen.findByTestId('camera-zones-change-waits'));
     const wrong = async () => fireEvent.change(await screen.findByLabelText(/Mark taken after/), { target: { value: '' } });
     await wrong();
     expect(screen.getByTestId('camera-zones-save')).toBeDisabled();

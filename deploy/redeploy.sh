@@ -12,11 +12,19 @@
 # The same script drives BOTH stacks. Defaults target production; the staging
 # deploy passes STACK_DIR=/opt/duncit-staging CONTAINER_PREFIX=duncit-staging-
 # PORT_OFFSET=100 (staging host ports = production + 100).
+#
+# RELEASE_TAG is the commit tag the images were pushed under. With it, an image
+# this release already downloaded is never downloaded again: a retry, or a
+# re-run after a rollback, carries on from the service it stopped at. Docker Hub
+# counts every download, and a deploy that started over each time met the same
+# limit at the same service forever. Without it (a manual run on the VPS) the
+# moving tag is pulled.
 set -euo pipefail
 
 STACK_DIR="${STACK_DIR:-/opt/duncit}"
 CONTAINER_PREFIX="${CONTAINER_PREFIX:-duncit-}"
 PORT_OFFSET="${PORT_OFFSET:-0}"
+RELEASE_TAG="${RELEASE_TAG:-}"
 cd "$STACK_DIR"
 
 # Infra services (redis + its UI) are external images, never build targets, so
@@ -132,10 +140,62 @@ save_for_rollback() {
   fi
 }
 
+# One line per service in $PULLED_DIR/<service>: the commit-tagged image this
+# release downloaded. The tag keeps the image through the prunes below and
+# through a rollback; rollback.sh drops it once the deploy is judged healthy.
+PULLED_DIR="$STACK_DIR/.pulled"
+mkdir -p "$PULLED_DIR"
+
+# Images another release downloaded and never put live are dead weight.
+drop_stale_pulls() {
+  local record tagged
+  for record in "$PULLED_DIR"/*; do
+    [ -f "$record" ] || continue
+    tagged="$(cat "$record")"
+    if [ "${tagged##*:}" != "$RELEASE_TAG" ]; then
+      docker rmi "$tagged" >/dev/null 2>&1 || true
+      rm -f "$record"
+    fi
+  done
+}
+
+# The image compose runs a service on, e.g. me/duncit-tech:staging. Read to the
+# end on purpose: leaving early would break the pipe and fail the script.
+image_of() {
+  docker compose config "$1" | awk -v key="  $1:" '
+    $0 == key { inside = 1; next }
+    inside && /^  [^ ]/ { inside = 0 }
+    inside && /^    image: / && !found { found = $2 }
+    END { print found }'
+}
+
+# Put this release's image of a service behind the tag compose runs.
+pull_service() {
+  local service="$1" ref tagged
+  if [ -z "$RELEASE_TAG" ]; then
+    docker compose pull "$service"
+    return
+  fi
+  ref="$(image_of "$service")"
+  if [ -z "$ref" ]; then
+    echo "::error::$service: compose names no image for it"
+    return 1
+  fi
+  tagged="${ref%:*}:$RELEASE_TAG"
+  if docker image inspect "$tagged" >/dev/null 2>&1; then
+    echo ">>> $service: $tagged is already here, not downloading it again"
+  else
+    docker pull "$tagged" || return 1
+  fi
+  echo "$tagged" > "$PULLED_DIR/$service"
+  docker tag "$tagged" "$ref"
+}
+
 # Both stacks pull a MOVING tag (:latest / :staging); every image is also kept
 # in the registry under its commit tag, so an untagged image here is never the
 # only copy. A failed or partial deploy leaves such images behind; drop them
 # before pulling more. Images any container uses are never removed.
+drop_stale_pulls
 docker image prune -f
 disk_report
 
@@ -147,7 +207,7 @@ disk_report
 # touched; services restarted before it keep their new, healthy image.
 for s in "${to_restart[@]}"; do
   echo ">>> Pulling $s..."
-  if ! docker compose pull "$s"; then
+  if ! pull_service "$s"; then
     disk_report
     exit 1
   fi

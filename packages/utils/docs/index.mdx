@@ -949,6 +949,7 @@ exports:
   - 'venueAddCameraKinds'
   - 'VENUE_CAMERA_KIND_COPY'
   - 'VENUE_CAMERA_PURPOSE_COPY'
+  - 'VENUE_CAMERA_REFRESH_MS'
   - 'VENUE_CAMERA_SPEEDS'
   - 'VENUE_CAMERA_STATUS_COPY'
   - 'VENUE_CAMERA_SWITCHES'
@@ -959,6 +960,7 @@ exports:
   - 'venueCameraNetworkInput'
   - 'venueCameraPurposeLabelKey'
   - 'venueCameraPurposes'
+  - 'venueCameraShownStatus'
   - 'RenamableVenueCamera'
   - 'VenueAddCameraKind'
   - 'VenueCameraNetworkLike'
@@ -966,8 +968,41 @@ exports:
   - 'VenueFramePoint'
   - 'VenueSmartCameraPurpose'
   - 'VenueSmartCameraStatus'
+  - 'VenueSmartShownStatus'
   - 'VenueSmartChoiceCopy'
   - 'VenueSmartLineSide'
+  - 'canWatchVenueCameraAgain'
+  - 'firstLiveCamera'
+  - 'isVenueLiveWaiting'
+  - 'joinedVenueCamera'
+  - 'nextVenueCameraName'
+  - 'VENUE_CAMERA_JOIN_CHECK_MS'
+  - 'VENUE_CAMERA_NAME_KEY'
+  - 'VENUE_LIVE_EVENT'
+  - 'VENUE_LIVE_LIMITS'
+  - 'VENUE_LIVE_MODE_COPY'
+  - 'VENUE_LIVE_NAMESPACE'
+  - 'VENUE_LIVE_PATH_KEY'
+  - 'VENUE_LIVE_START'
+  - 'VENUE_LIVE_STATUS_KEY'
+  - 'venueCameraPairingInput'
+  - 'venueLiveJpegUri'
+  - 'venueLivePictureUri'
+  - 'watchVenueCamera'
+  - 'ConnectVenueLan'
+  - 'VenueCameraWatch'
+  - 'VenueLanHandlers'
+  - 'VenueLanTarget'
+  - 'VenueLiveDemand'
+  - 'VenueLiveMode'
+  - 'VenueLivePath'
+  - 'VenueLiveSocketLike'
+  - 'VenueLiveState'
+  - 'VenueLiveStatus'
+  - 'VenueLiveStopReason'
+  - 'VenueLiveView'
+  - 'VenueLiveWatchAnswer'
+  - 'WatchVenueCameraOptions'
   - 'addVenueChannels'
   - 'guessVenueStreamPath'
   - 'readVenueStreamPath'
@@ -5523,12 +5558,25 @@ gets its own enum type back.
   `spokenVenuePairingCode` (digit by digit for a screen reader).
 - **Cameras** — the add flow's choices `venueAddCameraKinds(isOn)` and `venueCameraPurposes(isOn)`
   (each only while its flag is on), `isVenueNetworkCameraKind`, the copy maps
-  `VENUE_CAMERA_STATUS_COPY` / `VENUE_CAMERA_KIND_COPY` / `VENUE_CAMERA_PURPOSE_COPY`, the settings
+  `VENUE_CAMERA_STATUS_COPY` / `VENUE_CAMERA_KIND_COPY` / `VENUE_CAMERA_PURPOSE_COPY`,
+  `venueCameraShownStatus(camera)` (the server's status, `SETUP` while the camera has no door line or table
+  box to count by, or `STARTING` until it is first heard from; an open camera page asks again every `VENUE_CAMERA_REFRESH_MS`), the settings
   card's `VENUE_CAMERA_SPEEDS` and `VENUE_CAMERA_SWITCHES`, and `renamedVenueCameraInput(camera, name)`
   (sends the saved camera back untouched but for its name; `venueCameraNetworkInput` drops a client's
   `__typename`). `mainVenueCameraInput(camera)` is the same camera made the main one of its door (the
   server takes that from the door's other camera). No credential field exists here: camera passwords
   stay on the phone.
+- **Another phone as a camera** (`venue-camera-pairing`) — one QR: `nextVenueCameraName(base, cameras)` is the first
+  free name, `venueCameraPairingInput(venueId, role, camera)` the pairing code's input, and
+  `joinedVenueCamera(before, now)` the camera that was not there when the QR was shown, looked for every
+  `VENUE_CAMERA_JOIN_CHECK_MS`.
+- **Live view** (`venue-live`, `venue-live-viewer`) — `watchVenueCamera({ socket, cameraId, connectLan, read, onView,
+  onFrame })` watches one camera that runs on another phone: straight from that phone over the venue's own Wi-Fi
+  when this surface can (`connectLan`; a browser passes none) and it answers, else through Duncit when the venue
+  allows it. It answers `{ again, stop }`, leaves a path that goes quiet and takes a dropped connection up again by
+  itself. `venue-live` holds the socket's names and limits (mirrored by the server's `venueLive.constants.ts`), the
+  copy keys of every state and of the venue's switch (`VENUE_LIVE_MODE_COPY`: Automatic, Only our Wi-Fi, Off), and
+  `firstLiveCamera`. Nothing is recorded.
 - **Stream paths and recorder channels** (`venue-smart-streams`) — `VENUE_STREAM_PATHS` lists the usual
   RTSP paths of five makers (Hikvision, Dahua / CP Plus, Uniview, Reolink, TP-Link), each `MAIN` and
   `SUB` with `{ch}` where the channel goes; add a maker there, never in a screen. `venueStreamPath(brand,

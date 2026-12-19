@@ -42,7 +42,7 @@ export const VENUE_SMART_BUNDLE: NestedCatalogue = {
       entry: 'Use as a venue device',
       pair: {
         title: 'Pair this device',
-        lead: 'Type the 6-digit code shown on the owner’s phone, in More › Phones and tablets.',
+        lead: 'Scan the QR on the owner’s phone, or type its 6-digit code.',
         code: 'Pairing code',
         codeRule: 'Type all 6 digits',
         next: 'Next',

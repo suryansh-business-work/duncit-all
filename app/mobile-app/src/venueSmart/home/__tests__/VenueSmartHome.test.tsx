@@ -22,9 +22,10 @@ jest.mock('@/hooks/usePublicFinance', () => ({ usePublicFinance: () => ({ curren
 jest.mock('@/hooks/useStudioEmailGate', () => ({
   useStudioEmailGate: () => ({ guard: mockGuard, dialog: null }),
 }));
-const mockNavigation = { navigate: mockNavigate, addListener: () => () => undefined };
+const mockNavigation = { navigate: mockNavigate };
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
+  useIsFocused: () => true,
   useNavigation: () => mockNavigation,
 }));
 // The live card reads its own figures and has its own tests.

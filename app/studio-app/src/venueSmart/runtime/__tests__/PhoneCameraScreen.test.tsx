@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import { logs } from '@duncit/logs';
 
@@ -9,7 +9,7 @@ import type { DeviceSession } from '../../device/deviceSession';
 import { RuntimeCameraDocument, RuntimeCamerasDocument } from '../queries';
 import { RUNTIME_SCREENS } from '../routes';
 import { PhoneCameraScreen } from '../screens/PhoneCameraScreen';
-import { DOOR } from '../__fixtures__/camera';
+import { DOOR, DOOR_LINE } from '../__fixtures__/camera';
 import { sessionOf } from '../__fixtures__/session';
 
 const mockRequest = jest.fn();
@@ -54,6 +54,9 @@ const SOURCES = [
     area: 'Entrance',
     purpose: VenueCameraPurpose.Entry,
     status: VenueCameraStatus.Online,
+    last_heartbeat_at: '2026-12-17T08:00:00.000Z',
+    counting_line: { in_side: DOOR_LINE.in_side },
+    table_zones: [],
   },
   {
     id: 'c2',
@@ -61,6 +64,9 @@ const SOURCES = [
     area: '',
     purpose: VenueCameraPurpose.Tables,
     status: VenueCameraStatus.Offline,
+    last_heartbeat_at: null,
+    counting_line: null,
+    table_zones: [],
   },
 ];
 
@@ -118,6 +124,14 @@ describe('PhoneCameraScreen', () => {
     expect(screen.getByText('Door · Entrance')).toBeTruthy();
     expect(screen.getByText('Tables')).toBeTruthy();
     expect(screen.getByLabelText('Front door, Door')).toBeTruthy();
+    expect(
+      within(screen.getByTestId('venue-smart-runtime-pick-c1-status')).getByText('Online'),
+    ).toBeTruthy();
+    expect(
+      within(screen.getByTestId('venue-smart-runtime-pick-c2-status')).getByText(
+        'Not counting yet',
+      ),
+    ).toBeTruthy();
 
     fireEvent.press(door);
     const stop = await screen.findByTestId('venue-smart-runtime-stop');
@@ -142,14 +156,23 @@ describe('PhoneCameraScreen', () => {
     expect(await screen.findByTestId('venue-smart-runtime-pick-c1')).toBeTruthy();
   });
 
-  it('does not start a camera that has no door line yet, and goes back from there', async () => {
-    serve(SOURCES, { ...DOOR, counting_line: null });
+  it('starts by itself when this phone is one camera, but waits for a tap after Stop', async () => {
+    serve(SOURCES.slice(0, 1));
     renderWithProviders(<PhoneCameraScreen />);
-    fireEvent.press(await screen.findByTestId('venue-smart-runtime-pick-c1'));
-    const back = await screen.findByTestId('venue-smart-runtime-not-ready-back');
+    fireEvent.press(await screen.findByTestId('venue-smart-runtime-stop'));
+    const door = await screen.findByTestId('venue-smart-runtime-pick-c1');
+    expect(screen.queryByTestId('venue-smart-runtime-stop')).toBeNull();
+    fireEvent.press(door);
+    expect(await screen.findByTestId('venue-smart-runtime-stop')).toBeTruthy();
+  });
+
+  it('starts a camera that has no door line yet, so it can be watched and set up from the owner’s phone', async () => {
+    const unset = { ...DOOR, counting_line: null };
+    serve(SOURCES.slice(0, 1), unset);
+    mockSession.mockReturnValue(sessionOf({ status: 'notSetUp' }));
+    renderWithProviders(<PhoneCameraScreen />);
+    expect(await screen.findByTestId('venue-smart-runtime-preview')).toBeTruthy();
     expect(screen.getByText('This camera is not set up yet')).toBeTruthy();
-    expect(mockSession).not.toHaveBeenCalled();
-    fireEvent.press(back);
-    expect(await screen.findByTestId('venue-smart-runtime-pick-c1')).toBeTruthy();
+    expect(mockSession).toHaveBeenCalledWith(unset, 'device-session-token');
   });
 });

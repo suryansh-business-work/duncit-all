@@ -4,7 +4,7 @@ import { anyVenueCameraOn, VENUE_SMART_FLAGS } from '@duncit/utils';
 import { VenueCameraStatus, type VenueSmartHomeQuery } from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
 
-import { useReloadOnReturn } from '../cameras/useCameras';
+import { useReloadOnReturn } from '../tables/useFloorQuery';
 import { useVenueSmartLoad } from '../devices/useVenueSmartLoad';
 import { useEvery } from '../insights/useInsights';
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';

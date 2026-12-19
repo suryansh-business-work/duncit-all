@@ -2638,6 +2638,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@duncit/ui", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/utils", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/venue-food", range: "workspace:*", kind: "dependencies" },
+      { name: "socket.io-client", range: "^4.8.4", kind: "dependencies" },
       { name: "@apollo/client", range: "4.3.8", kind: "devDependencies" },
       { name: "@hookform/resolvers", range: "^7.0.10", kind: "devDependencies" },
       { name: "@mui/icons-material", range: "^9.6.0", kind: "devDependencies" },

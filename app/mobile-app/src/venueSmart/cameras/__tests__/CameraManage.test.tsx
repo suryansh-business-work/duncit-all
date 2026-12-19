@@ -33,11 +33,11 @@ jest.mock('@/hooks/useMyVenues', () => ({
 }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
+  useIsFocused: () => true,
   useNavigation: () => ({
     navigate: mockNavigate,
     goBack: mockGoBack,
     canGoBack: () => true,
-    addListener: () => () => undefined,
   }),
   useRoute: () => ({ params: { id: mockId } }),
 }));
@@ -45,6 +45,8 @@ jest.mock('@react-navigation/native', () => ({
 const serve = (answers: [unknown, unknown][]) =>
   mockRequest.mockImplementation(answerFrom(new Map(answers)));
 const calls = (doc: unknown) => mockRequest.mock.calls.filter(([sent]) => sent === doc);
+/** The settings, the rename and the delete wait behind one tap. */
+const openMore = async () => fireEvent.press(await screen.findByTestId('venue-smart-camera-more'));
 
 beforeEach(() => {
   mockRequest.mockReset();
@@ -66,7 +68,8 @@ describe('A camera: rename and delete', () => {
       [SaveVenueSmartCameraDocument, save],
     ]);
     renderWithProviders(<CameraDetailScreen />);
-    fireEvent.press(await screen.findByTestId('venue-smart-camera-rename'));
+    await openMore();
+    fireEvent.press(screen.getByTestId('venue-smart-camera-rename'));
     fireEvent.changeText(screen.getByTestId('field-name'), ' Hall ');
     await act(async () => fireEvent.press(screen.getByTestId('venue-smart-camera-rename-save')));
     expect(save).toHaveBeenCalledWith({
@@ -84,7 +87,8 @@ describe('A camera: rename and delete', () => {
       ],
     ]);
     renderWithProviders(<CameraDetailScreen />);
-    fireEvent.press(await screen.findByTestId('venue-smart-camera-rename'));
+    await openMore();
+    fireEvent.press(screen.getByTestId('venue-smart-camera-rename'));
     fireEvent.changeText(screen.getByTestId('field-name'), ' ');
     await act(async () => fireEvent.press(screen.getByTestId('venue-smart-camera-rename-save')));
     expect(screen.getByText('Give the camera a name')).toBeTruthy();
@@ -105,7 +109,8 @@ describe('A camera: rename and delete', () => {
       [DeleteVenueSmartCameraDocument, { deleteVenueCameraSource: true }],
     ]);
     renderWithProviders(<CameraDetailScreen />);
-    fireEvent.press(await screen.findByTestId('venue-smart-camera-delete'));
+    await openMore();
+    fireEvent.press(screen.getByTestId('venue-smart-camera-delete'));
     expect(screen.getByText('Delete Front door?')).toBeTruthy();
     await act(async () =>
       fireEvent.press(screen.getByTestId('venue-smart-camera-delete-confirm-confirm')),
@@ -124,7 +129,8 @@ describe('A camera: rename and delete', () => {
       [DeleteVenueSmartCameraDocument, new Error('Network request failed')],
     ]);
     renderWithProviders(<CameraDetailScreen />);
-    fireEvent.press(await screen.findByTestId('venue-smart-camera-delete'));
+    await openMore();
+    fireEvent.press(screen.getByTestId('venue-smart-camera-delete'));
     await act(async () =>
       fireEvent.press(screen.getByTestId('venue-smart-camera-delete-confirm-confirm')),
     );

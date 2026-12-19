@@ -776,6 +776,19 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "website.main.solutions.intro": [
     "Pick who you are to see what Duncit offers you. New solutions are added here as they launch.",
   ],
+  // Venue Smart cameras got a live view, a QR to pair by, and start by themselves.
+  "venueSmartCameras.cameras.add.thisPhoneHowTo": ["To film with this phone, open Venue Studio on it, choose Use as a venue device and pick Camera. It then shows up as Another phone."],
+  "venueSmartCameras.cameras.settings.hint": ["The AI runs on the phone. Only counts reach Duncit."],
+  "venueSmartCameras.cameras.settings.countsOnlyHint": ["No pictures or video leave the phone"],
+  "venueSmartCameras.runtime.notPaired.hint": ["In Devices, add a camera device. Then, on this phone, choose Use as a venue device on the sign-in screen and enter its code."],
+  "venueSmartCameras.runtime.pick.emptyHint": ["Add a phone camera in Cameras and choose this phone for it."],
+  "venueSmartCameras.runtime.notReady.hint": ["Draw its door line or its table boxes in Cameras, then come back."],
+  "venueSmartCameras.runtime.permission.hint": ["The camera only counts people. No video or photo is saved or sent."],
+  "venueSmartCameras.runtime.status.modelFailed": ["The counting model did not load"],
+  "venueSmartCameras.runtime.preview": ["Live camera view. Only counts leave this phone."],
+  "venueSmartCameras.processor.privacy": ["This phone counts people on the venue’s own cameras. No video or picture is saved or sent, and camera passwords stay on this phone."],
+  "venueSmart.device.pair.lead": ["Type the 6-digit code shown on the owner’s phone, in More › Phones and tablets."],
+  "studioMenu.info.smartCameras": ["Add phone cameras or your CCTV. The AI runs on the phone itself to count guests and spot busy tables; no video leaves the venue."],
   // The carrier bridge rings the agent first, then the contact.
   "crm.call.introCarrier": [
     "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",

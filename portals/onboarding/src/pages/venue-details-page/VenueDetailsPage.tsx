@@ -11,6 +11,7 @@ import { logs } from '@duncit/logs';
 import { BannerKitPanel, PodBannersPanel } from '@duncit/shell';
 import { useUserData } from '@duncit/user-context';
 import { canRecordVenuePlanPayment } from '@duncit/utils';
+import { AdminVenueLive } from '@duncit/venue-smart/cameras';
 import { AdminVenuePlan } from '@duncit/venue-smart/plans';
 import { urlConfigs } from '../../config/url-configs';
 
@@ -74,12 +75,15 @@ export default function VenueDetailsPage() {
               {tab === 'overview' && <VenueOverviewCard venue={venue} />}
 
               {tab === 'plan' && (
-                <AdminVenuePlan
-                  venueId={venue.id}
-                  posOrigin={urlConfigs.partnersAppUrl}
-                  canRecord={canRecordVenuePlanPayment(user?.roles)}
-                  logger={logs.portal.onboarding}
-                />
+                <Stack spacing={2.5}>
+                  <AdminVenueLive venueId={venue.id} logger={logs.portal.onboarding} />
+                  <AdminVenuePlan
+                    venueId={venue.id}
+                    posOrigin={urlConfigs.partnersAppUrl}
+                    canRecord={canRecordVenuePlanPayment(user?.roles)}
+                    logger={logs.portal.onboarding}
+                  />
+                </Stack>
               )}
 
               {tab === 'pods' && <VenuePodsTab venueId={venue.id} />}

@@ -19,14 +19,15 @@ import type { Pairing } from './usePairing';
 /** A pairing code is six digits (venueDevice.constants PAIRING_CODE_PATTERN). */
 const CODE_LENGTH = 6;
 
-/** Step one: the six-digit code from the owner's phone (typed, or read from its QR), then Next. */
+/** Step one: scan the QR on the owner's phone (the scanner is open already), or type its six digits. */
 export function PairCodeStep({
   initialCode,
   pairing,
 }: Readonly<{ initialCode: string; pairing: Pairing }>) {
   const { t } = useStudioCopy();
   const { accent } = useThemeColors();
-  const [scanning, setScanning] = useState(false);
+  // A code that came with a link is being checked: nothing to scan.
+  const [scanning, setScanning] = useState(!initialCode);
   const schema = useMemo(() => pairingFormSchema(t('venueSmart.device.pair.codeRule')), [t]);
   const { control, handleSubmit } = useForm<PairingFormValues>({
     resolver: zodResolver(schema),

@@ -85,14 +85,18 @@ describe('useNetworkCounting', () => {
       lost: false,
       countThroughLoss: true,
     });
-    expect(result.current).toMatchObject({ status: 'connecting', problem: null, fps: 10 });
+    expect(result.current).toMatchObject({
+      status: 'connecting',
+      problem: null,
+      streaming: false,
+    });
     expect(result.current.view.totals).toEqual({ in: 2, out: 1, insideNow: 1 });
   });
 
   it('feeds the stream’s frames through the shared model into this camera’s counting while it streams', () => {
     streamState = 'streaming';
     const { pump, result, unmount } = count();
-    expect(result.current.status).toBe('counting');
+    expect(result.current).toMatchObject({ status: 'counting', streaming: true });
     frameAt = 5_000;
     act(() => {
       pump.tick();

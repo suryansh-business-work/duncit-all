@@ -22,6 +22,7 @@ function framesModule(readFrame: RtspFramesModule['readFrame']): RtspFramesModul
     open: jest.fn(),
     setFps: jest.fn(),
     readFrame: jest.fn(readFrame),
+    readJpeg: jest.fn(() => null),
     close: jest.fn(),
   };
 }

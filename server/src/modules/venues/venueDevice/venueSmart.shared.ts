@@ -60,7 +60,7 @@ export const sessionArg = (value: unknown): string | null => (typeof value === '
 export const iso = (date: Date | null | undefined): string | null => (date ? date.toISOString() : null);
 
 /** The venue change log lines Venue Smart writes, as entityAudit.fields.ts labels them. */
-export type SmartAuditField = 'device' | 'table_status';
+export type SmartAuditField = 'device' | 'table_status' | 'live_view';
 
 /**
  * One line in the venue's change log (Venues console › History). The values are

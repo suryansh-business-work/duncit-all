@@ -12,6 +12,7 @@ export type CountingStatus =
   | 'cameraBusy'
   | 'leaseLost'
   | 'paused'
+  | 'notSetUp'
   | 'starting'
   | 'counting';
 
@@ -21,6 +22,8 @@ export interface StatusInput {
   model: 'loading' | 'ready' | 'failed';
   /** The camera is used by another app (or was interrupted). */
   cameraBusy: boolean;
+  /** It has a door line or table boxes to count with. */
+  setUp: boolean;
   /** At least one frame went through the model since counting started. */
   running: boolean;
 }
@@ -36,14 +39,15 @@ export function countingStatusOf(input: StatusInput): CountingStatus {
   const lease = LEASE_STATUS[input.lease];
   if (lease === 'off' || lease === 'signedOut') return lease;
   if (input.permission === 'denied') return 'noPermission';
-  if (input.model === 'failed') return 'modelFailed';
   if (input.cameraBusy) return 'cameraBusy';
+  if (!input.setUp) return 'notSetUp';
+  if (input.model === 'failed') return 'modelFailed';
   if (lease) return lease;
   return input.running && input.permission === 'granted' && input.model === 'ready'
     ? 'counting'
     : 'starting';
 }
 
-/** True for a status "Try again" can fix (a model file that will not load needs a new app build, not a retry). */
+/** True for a status "Try again" can fix. */
 export const canRetry = (status: CountingStatus): boolean =>
-  status === 'cameraBusy' || status === 'leaseLost';
+  status === 'cameraBusy' || status === 'leaseLost' || status === 'modelFailed';

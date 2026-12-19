@@ -4,8 +4,8 @@ import { gql } from '@/generated/graphql';
  * What a paired camera phone asks and tells the server. Every call carries the
  * phone's own device session (never the owner's sign-in), so the server sees a
  * CAMERA or PROCESSOR device and answers only for the cameras it runs. Nothing
- * here carries a picture, a clip or a camera password: only counts leave the
- * phone.
+ * here carries a picture, a clip or a camera password: only counts are
+ * sent.
  */
 
 /** The cameras this phone films or runs (the server shows a camera device only its own). */
@@ -18,6 +18,13 @@ export const RuntimeCamerasDocument = gql(`
         area
         purpose
         status
+        last_heartbeat_at
+        counting_line {
+          in_side
+        }
+        table_zones {
+          table_id
+        }
       }
     }
   }

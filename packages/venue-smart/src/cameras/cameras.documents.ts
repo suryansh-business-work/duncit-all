@@ -18,7 +18,10 @@ import type {
  * nothing here can carry one.
  */
 
-export type CameraRow = Pick<VenueCameraSource, 'id' | 'name' | 'kind' | 'purpose' | 'status'>;
+export type CameraRow = Pick<VenueCameraSource, 'id' | 'name' | 'kind' | 'purpose' | 'status' | 'last_heartbeat_at'> & {
+  counting_line?: Pick<VenueCountingLine, 'in_side'> | null;
+  table_zones: Pick<VenueTableZone, 'table_id'>[];
+};
 
 export type CameraDetail = Pick<
   VenueCameraSource,
@@ -93,6 +96,13 @@ export const WEB_CAMERAS: TypedDocumentNode<{ venueCameraSources: { sources: Cam
         kind
         purpose
         status
+        last_heartbeat_at
+        counting_line {
+          in_side
+        }
+        table_zones {
+          table_id
+        }
       }
     }
   }

@@ -272,6 +272,7 @@ describe('pausing and reporting a camera’s status', () => {
     const phone = await pairDevice(venue, 'CAMERA');
     const manager = await pairDevice(venue, 'MANAGER');
     const cam = await phoneCamera(venue, phone.deviceId);
+    await Mutation.claimVenueCameraCounter({}, { id: cam.id, deviceSession: phone.session }, guest());
     const online = await Mutation.setVenueCameraStatus({}, { id: cam.id, status: 'ONLINE', deviceSession: phone.session }, guest());
     expect(online.status).toBe('ONLINE');
     expect(online.last_heartbeat_at).not.toBeNull();
@@ -283,6 +284,28 @@ describe('pausing and reporting a camera’s status', () => {
     expect((await Mutation.setVenueCameraStatus({}, { id: cam.id, status: 'LOST', deviceSession: phone.session }, guest())).status).toBe('PAUSED');
     expect((await Mutation.setVenueCameraStatus({}, { id: cam.id, status: 'OFFLINE' }, venue.owner)).status).toBe('OFFLINE');
     expect((await refusal(() => Mutation.setVenueCameraStatus({}, { id: cam.id, status: 'BROKEN' }, venue.owner))).message).toBe('Choose a camera status');
+  });
+
+  it('reads an online camera as offline once its phone has gone silent, and a pause or lost video as it is', async () => {
+    const venue = await makeVenue();
+    const phone = await pairDevice(venue, 'CAMERA');
+    const cam = await phoneCamera(venue, phone.deviceId);
+    const read = async () => (await Query.venueCameraSource({}, { id: cam.id }, venue.owner)).status;
+    const runOut = () => VenueCameraSourceModel.updateOne({ _id: cam.id }, { $set: { 'counter_lease.until': new Date(Date.now() - 1000) } });
+    await Mutation.claimVenueCameraCounter({}, { id: cam.id, deviceSession: phone.session }, guest());
+    await Mutation.setVenueCameraStatus({}, { id: cam.id, status: 'ONLINE', deviceSession: phone.session }, guest());
+    expect(await read()).toBe('ONLINE');
+    // The phone's battery ran out: it renews nothing and says nothing.
+    await runOut();
+    expect(await read()).toBe('OFFLINE');
+    // Back again: its next claim is enough.
+    await Mutation.claimVenueCameraCounter({}, { id: cam.id, deviceSession: phone.session }, guest());
+    expect(await read()).toBe('ONLINE');
+    await Mutation.setVenueCameraStatus({}, { id: cam.id, status: 'LOST', deviceSession: phone.session }, guest());
+    await runOut();
+    expect(await read()).toBe('LOST');
+    await Mutation.setVenueCameraStatus({}, { id: cam.id, status: 'PAUSED' }, venue.owner);
+    expect(await read()).toBe('PAUSED');
   });
 });
 

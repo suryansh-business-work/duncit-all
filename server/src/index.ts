@@ -166,6 +166,7 @@ import {
 } from '@microservices/chat';
 import { attachBouncerHandlers } from '@modules/support/bouncer/bouncer.socket';
 import { attachChallengeHandlers } from '@modules/engagement/challenge/runtime/challenge.socket';
+import { attachVenueLiveHandlers } from '@modules/venues/venueLive/venueLive.socket';
 import { attachLiveUsersHandlers } from '@modules/platform/analytics/liveUsers/liveUsers.socket';
 import { attachCallHandlers } from '@modules/crm/call/call.socket';
 import { buildCallWebhookRouter } from '@modules/crm/call/call.webhook';
@@ -1338,6 +1339,8 @@ async function bootstrap() {
   // Vobiz call audio (real-time AI calls, live transcription) on its own WebSocket path.
   attachCallStreamServer(httpServer);
   attachChallengeHandlers();
+  // Venue Smart's live camera view, on its own namespace (a camera phone has only a device session).
+  attachVenueLiveHandlers();
   attachLiveUsersHandlers();
 
   const port = Number(process.env.PORT || 2001);

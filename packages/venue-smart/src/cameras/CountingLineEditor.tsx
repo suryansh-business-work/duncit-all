@@ -69,7 +69,7 @@ export default function CountingLineEditor({ camera }: Readonly<{ camera: Camera
       </Typography>
       <MainCamera camera={camera} />
       <Typography variant="body2">{t('venueSmartCameras.cameras.line.howTo')}</Typography>
-      <FrameBoard label={t('venueSmartCameras.cameras.line.canvasLabel')} placeholder={t('venueSmartCameras.cameras.framePlaceholder')} onDraw={draw} testId="camera-line-board">
+      <FrameBoard label={t('venueSmartCameras.cameras.line.canvasLabel')} kind={camera.kind} onDraw={draw} testId="camera-line-board">
         {shown ? <LineShape line={shown} inside={inside} /> : null}
       </FrameBoard>
       <FramePointsForm

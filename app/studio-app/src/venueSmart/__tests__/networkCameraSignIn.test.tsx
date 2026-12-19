@@ -4,13 +4,17 @@ import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
 import { VenueCameraKind, VenueCameraPurpose } from '@/generated/graphql/graphql';
 import { renderWithProviders } from '@/utils/test-utils';
-import { VenueSmartDevicesDocument } from '@/venueSmart/devices/queries';
+import {
+  CreateVenueSmartPairingCodeDocument,
+  VenueSmartDevicesDocument,
+} from '@/venueSmart/devices/queries';
 import { AddCameraScreen } from '@/venueSmart/cameras/AddCameraScreen';
 import { CameraDetailScreen } from '@/venueSmart/cameras/CameraDetailScreen';
 import {
   DeleteVenueSmartCameraDocument,
   SaveVenueSmartCameraDocument,
   VenueSmartCameraDocument,
+  VenueSmartCamerasDocument,
 } from '@/venueSmart/cameras/queries';
 import {
   answerFrom,
@@ -22,7 +26,7 @@ import {
 /*
   The member app's camera set-up running inside Venue Studio, with this app's
   overrides (jest.config.js): the sign-in is typed here, kept in this phone's
-  secure store and never sent; "This phone" opens the camera runtime.
+  secure store and never sent; "This phone" makes this phone the camera.
 */
 
 const mockRequest = jest.fn();
@@ -49,6 +53,8 @@ jest.mock('@/hooks/useMyVenues', () => ({
 }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
+  // The live picture has its own suites: here the screen is not in front, so it opens nothing.
+  useIsFocused: () => false,
   useNavigation: () => ({
     navigate: mockNavigate,
     replace: mockReplace,
@@ -81,13 +87,24 @@ beforeEach(() => {
   jest.spyOn(logs.mobileApp, 'warn').mockImplementation(() => undefined);
 });
 
-it('offers "Count with this phone" under This phone, not the store card', () => {
-  mockRequest.mockImplementation(answerFrom(new Map([[VenueSmartDevicesDocument, DEVICES]])));
+it('starts this phone as a camera under This phone, not the store card', async () => {
+  mockRequest.mockImplementation(
+    answerFrom(
+      new Map<unknown, unknown>([
+        [VenueSmartDevicesDocument, DEVICES],
+        [VenueSmartCamerasDocument, { venueCameraSources: { sources: [] } }],
+      ]),
+    ),
+  );
   renderWithProviders(<AddCameraScreen />);
   pickKind('THIS_PHONE');
   expect(screen.queryByTestId('venue-smart-camera-get-studio')).toBeNull();
-  fireEvent.press(screen.getByTestId('venue-smart-camera-count-here'));
-  expect(mockNavigate).toHaveBeenCalledWith('VenueSmartPhoneCamera');
+  await act(async () => fireEvent.press(screen.getByTestId('venue-smart-camera-count-here')));
+  expect(mockRequest).toHaveBeenCalledWith(
+    CreateVenueSmartPairingCodeDocument,
+    expect.objectContaining({ input: expect.objectContaining({ venue_id: 'v1' }) }),
+    { auth: true },
+  );
 });
 
 it('keeps a network camera’s sign-in on this phone and never sends it', async () => {
@@ -184,7 +201,8 @@ it('forgets the sign-in when the camera is deleted', async () => {
     ),
   );
   renderWithProviders(<CameraDetailScreen />);
-  fireEvent.press(await screen.findByTestId('venue-smart-camera-delete'));
+  fireEvent.press(await screen.findByTestId('venue-smart-camera-more'));
+  fireEvent.press(screen.getByTestId('venue-smart-camera-delete'));
   await act(async () =>
     fireEvent.press(screen.getByTestId('venue-smart-camera-delete-confirm-confirm')),
   );

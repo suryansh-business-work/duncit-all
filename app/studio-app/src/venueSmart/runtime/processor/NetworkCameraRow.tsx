@@ -11,6 +11,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
 import type { RtspFramesModule } from '../../../../modules/venue-rtsp-frames';
+import type { LivePublisher } from '../../live/livePublisher';
 import type { FramePump } from '../network/framePump';
 import type { ReachableCamera } from '../network/networkCamera';
 import { useCameraCredentials } from '../network/useCameraCredentials';
@@ -22,6 +23,8 @@ interface Props {
   token: string;
   frames: RtspFramesModule;
   pump: FramePump;
+  /** Hands this camera's pictures to whoever watches it live. */
+  publisher: LivePublisher | null;
   running: boolean;
   /** False once this phone runs as many cameras as it can. */
   canStart: boolean;

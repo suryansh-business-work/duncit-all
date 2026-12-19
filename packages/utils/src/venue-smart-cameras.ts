@@ -18,6 +18,8 @@ type IsOn = (flag: VenueSmartFlagKey) => boolean;
 export type VenueSmartCameraPurpose = 'ENTRY' | 'TABLES';
 export type VenueSmartCameraStatus = 'ONLINE' | 'PAUSED' | 'OFFLINE' | 'LOST';
 export type VenueSmartLineSide = 'LEFT' | 'RIGHT';
+/** A camera's state as the owner reads it: the server's, SETUP while it has nothing to count by, or STARTING until its first count. */
+export type VenueSmartShownStatus<S extends string = VenueSmartCameraStatus> = S | 'SETUP' | 'STARTING';
 
 /** A choice's words: its name and one line on what picking it means. */
 export interface VenueSmartChoiceCopy {
@@ -28,21 +30,47 @@ export interface VenueSmartChoiceCopy {
 /**
  * A camera's state in plain words. OFFLINE and LOST read differently on
  * purpose: OFFLINE is the connection to the camera gone, LOST is the
- * connection up but no picture coming through.
+ * connection up but no picture coming through. SETUP is a camera that works
+ * but has no door line or table box yet, so nothing is counted; STARTING is
+ * one that is set up and has not been heard from yet.
  */
-export const VENUE_CAMERA_STATUS_COPY: Readonly<Record<VenueSmartCameraStatus, VenueSmartChoiceCopy>> = {
+export const VENUE_CAMERA_STATUS_COPY: Readonly<Record<VenueSmartShownStatus, VenueSmartChoiceCopy>> = {
   ONLINE: { labelKey: 'venueSmartCameras.cameras.status.online', hintKey: 'venueSmartCameras.cameras.status.onlineHint' },
   PAUSED: { labelKey: 'venueSmartCameras.cameras.status.paused', hintKey: 'venueSmartCameras.cameras.status.pausedHint' },
   OFFLINE: { labelKey: 'venueSmartCameras.cameras.status.offline', hintKey: 'venueSmartCameras.cameras.status.offlineHint' },
   LOST: { labelKey: 'venueSmartCameras.cameras.status.lost', hintKey: 'venueSmartCameras.cameras.status.lostHint' },
+  SETUP: { labelKey: 'venueSmartCameras.cameras.status.setup', hintKey: 'venueSmartCameras.cameras.status.setupHint' },
+  STARTING: { labelKey: 'venueSmartCameras.cameras.status.starting', hintKey: 'venueSmartCameras.cameras.status.startingHint' },
 };
+
+/** How often an open camera page asks again how the camera is doing. */
+export const VENUE_CAMERA_REFRESH_MS = 15_000;
+
+/**
+ * The state to show for a camera. A phone only counts (and only reports its
+ * state) once the camera has its door line or a table box, so until then
+ * "Connection lost" would be wrong: the camera works, it is waiting for its
+ * set-up. Nor is a connection lost that was never there: a camera just set up
+ * is starting. A pause and a lost picture are still said as they are.
+ */
+export function venueCameraShownStatus<S extends string>(camera: {
+  readonly status: S;
+  readonly purpose: string;
+  readonly counting_line?: unknown;
+  readonly table_zones: readonly unknown[];
+  readonly last_heartbeat_at?: string | null;
+}): VenueSmartShownStatus<S> {
+  const ready = camera.purpose === 'ENTRY' ? Boolean(camera.counting_line) : camera.table_zones.length > 0;
+  if (!ready && (camera.status === 'OFFLINE' || camera.status === 'ONLINE')) return 'SETUP';
+  return camera.status === 'OFFLINE' && !camera.last_heartbeat_at ? 'STARTING' : camera.status;
+}
 
 /** What the add flow's first step offers: this phone, another phone, or a camera on the network. */
 export type VenueAddCameraKind<K extends string = VenueCameraKind> = 'THIS_PHONE' | K;
 
 export const VENUE_CAMERA_KIND_COPY: Readonly<Record<VenueAddCameraKind, VenueSmartChoiceCopy>> = {
   THIS_PHONE: { labelKey: 'venueSmartCameras.cameras.kinds.thisPhone', hintKey: 'venueSmartCameras.cameras.kinds.thisPhoneHint' },
-  PHONE: { labelKey: 'venueSmartCameras.cameras.kinds.phone', hintKey: 'venueSmartCameras.cameras.kinds.phoneHint' },
+  PHONE: { labelKey: 'venueSmartCameras.cameras.kinds.phone', hintKey: 'venueSmartCameras.cameras.kinds.phoneQrHint' },
   IP: { labelKey: 'venueSmartCameras.cameras.kinds.ip', hintKey: 'venueSmartCameras.cameras.kinds.ipHint' },
   RTSP: { labelKey: 'venueSmartCameras.cameras.kinds.rtsp', hintKey: 'venueSmartCameras.cameras.kinds.rtspHint' },
   NVR_CHANNEL: { labelKey: 'venueSmartCameras.cameras.kinds.nvr', hintKey: 'venueSmartCameras.cameras.kinds.nvrHint' },

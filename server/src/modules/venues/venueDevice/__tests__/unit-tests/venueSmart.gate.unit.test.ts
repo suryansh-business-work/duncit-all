@@ -6,6 +6,7 @@
 import type { GraphQLError } from 'graphql';
 import { makeContext } from '@test/harness';
 import { venueCameraResolvers } from '@modules/venues/venueCamera/venueCamera.resolver';
+import { venueLiveResolvers } from '@modules/venues/venueLive/venueLive.resolver';
 import { venuePosResolvers } from '@modules/venues/venuePos/venuePos.resolver';
 import { venueTableResolvers } from '@modules/venues/venueTable/venueTable.resolver';
 import { venueDeviceResolvers } from '../../venueDevice.resolver';
@@ -35,7 +36,7 @@ const OPEN = [
   'venueTableByQr',
 ];
 
-const FIELDS = [venueDeviceResolvers, venueTableResolvers, venueCameraResolvers, venuePosResolvers].flatMap((map) =>
+const FIELDS = [venueDeviceResolvers, venueTableResolvers, venueCameraResolvers, venueLiveResolvers, venuePosResolvers].flatMap((map) =>
   [map.Query, map.Mutation].flatMap((root) => Object.entries(root as unknown as Record<string, Field>))
 );
 const guarded = FIELDS.filter(([field]) => !OPEN.includes(field));
@@ -45,6 +46,7 @@ describe('every Venue Smart field', () => {
     const names = FIELDS.map(([field]) => field);
     expect(OPEN.filter((field) => !names.includes(field))).toEqual([]);
     expect(guarded.length).toBeGreaterThan(40);
+    expect(guarded.map(([field]) => field)).toEqual(expect.arrayContaining(['venueLiveSettings', 'setVenueLiveMode']));
   });
 
   it.each(guarded)('%s refuses a caller with no session before anything else', async (_field, resolve) => {

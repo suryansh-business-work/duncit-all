@@ -5,12 +5,14 @@ import {
   inVenueSmartOrder,
   venueAddCameraKinds,
   venueCameraPurposes,
+  venueCameraShownStatus,
   VENUE_CAMERA_KIND_COPY,
   VENUE_CAMERA_PURPOSE_COPY,
   VENUE_CAMERA_STATUS_COPY,
   type VenueAddCameraKind,
   type VenueSmartChoiceCopy,
   type VenueSmartFlagKey,
+  type VenueSmartShownStatus,
 } from '@duncit/utils';
 
 import {
@@ -21,6 +23,7 @@ import {
 
 import type { ChoiceRowOption } from '../devices/ChoiceRows';
 import type { CameraSignInValues } from './cameraSignIn.types';
+import type { CameraListItem } from './useCameras';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 type T = (key: string) => string;
@@ -32,7 +35,9 @@ export interface CameraStatusCopy extends VenueSmartChoiceCopy {
   color: '$success' | '$muted' | '$danger' | '$warning';
 }
 
-export const CAMERA_STATUS_COPY: Readonly<Record<VenueCameraStatus, CameraStatusCopy>> = {
+const CAMERA_STATUS_COPY: Readonly<
+  Record<VenueSmartShownStatus<VenueCameraStatus>, CameraStatusCopy>
+> = {
   [VenueCameraStatus.Online]: {
     ...VENUE_CAMERA_STATUS_COPY.ONLINE,
     icon: 'videocam',
@@ -53,7 +58,16 @@ export const CAMERA_STATUS_COPY: Readonly<Record<VenueCameraStatus, CameraStatus
     icon: 'videocam-off',
     color: '$warning',
   },
+  SETUP: { ...VENUE_CAMERA_STATUS_COPY.SETUP, icon: 'gesture', color: '$warning' },
+  STARTING: { ...VENUE_CAMERA_STATUS_COPY.STARTING, icon: 'hourglass-empty', color: '$warning' },
 };
+
+/** What a camera's state is read from. */
+export type StatusCamera = Omit<CameraListItem, 'id' | 'name' | 'kind'>;
+
+/** How a camera is doing, as the owner reads it (a camera without its line or boxes says so). */
+export const cameraStatusCopy = (camera: StatusCamera): CameraStatusCopy =>
+  CAMERA_STATUS_COPY[venueCameraShownStatus(camera)];
 
 /** What the add flow's first step offers, as this app's own values. */
 export type AddCameraKind = VenueAddCameraKind<VenueCameraKind>;

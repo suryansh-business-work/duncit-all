@@ -13,6 +13,28 @@ export interface AuthedSocket extends Socket {
 
 let io: Server | null = null;
 
+/*
+  How often one address may OPEN a socket, governed by the same rules as
+  every other request (Tech > Rate Limiting, channel SOCKET). Every namespace
+  runs it first: a namespace does not inherit the default one's checks.
+
+  Ahead of the session check on purpose: a reconnect storm from a broken client
+  is exactly the case worth cutting off, and it presents no token at all.
+*/
+export function limitSocketOpens(socket: Socket, next: (error?: Error) => void) {
+  const handshake = socket.handshake;
+  socketAllowed({
+    address: handshake.address,
+    token: (handshake.auth?.token as string) || (handshake.query?.token as string) || '',
+    surface: handshake.headers['x-duncit-surface'] as string | undefined,
+    app: handshake.headers['x-duncit-app'] as string | undefined,
+    userAgent: handshake.headers['user-agent'],
+  })
+    .then((decision) => next(decision.allowed ? undefined : new Error('RATE_LIMITED')))
+    // A limiter that cannot answer must never be the reason chat is down.
+    .catch(() => next());
+}
+
 export function initSocketServer(httpServer: http.Server): Server {
   if (io) return io;
   io = new Server(httpServer, {
@@ -23,26 +45,7 @@ export function initSocketServer(httpServer: http.Server): Server {
     },
   });
 
-  /*
-    How often one address may OPEN a socket, governed by the same rules as
-    every other request (Tech > Rate Limiting, channel SOCKET).
-
-    Ahead of the JWT check on purpose: a reconnect storm from a broken client
-    is exactly the case worth cutting off, and it presents no token at all.
-  */
-  io.use((socket, next) => {
-    const handshake = socket.handshake;
-    socketAllowed({
-      address: handshake.address,
-      token: (handshake.auth?.token as string) || (handshake.query?.token as string) || '',
-      surface: handshake.headers['x-duncit-surface'] as string | undefined,
-      app: handshake.headers['x-duncit-app'] as string | undefined,
-      userAgent: handshake.headers['user-agent'],
-    })
-      .then((decision) => next(decision.allowed ? undefined : new Error('RATE_LIMITED')))
-      // A limiter that cannot answer must never be the reason chat is down.
-      .catch(() => next());
-  });
+  io.use(limitSocketOpens);
 
   // Every socket must present a JWT. We attach userId/roles once here so each
   // feature handler (chat, bouncer, …) can read them without re-verifying.

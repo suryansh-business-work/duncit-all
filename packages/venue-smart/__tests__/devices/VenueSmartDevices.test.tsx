@@ -121,7 +121,7 @@ describe('Devices tool: pairing a new device', () => {
     expect(screen.getByTestId('add-device-form')).toBeInTheDocument();
   });
 
-  it('counts the code down, says when it has run out and hides its QR', async () => {
+  it('counts the code down, says when it has run out, and its QR can no longer be scanned', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     mount({ answers: { VenueSmartDevices: devicesAnswer(), CreateVenueSmartPairingCode: pairing({ expires_at: new Date(Date.now() + 2_000).toISOString() }) } });
     fireEvent.click(await screen.findByTestId('devices-add'));
@@ -131,7 +131,9 @@ describe('Devices tool: pairing a new device', () => {
       await vi.advanceTimersByTimeAsync(3_000);
     });
     expect(screen.getByTestId('pairing-code-countdown')).toHaveTextContent('This code has run out. Get a new one.');
-    expect(screen.queryByTestId('pairing-code-qr')).toBeNull();
+    expect(screen.getByTestId('pairing-code-qr')).toHaveStyle({ opacity: '0.2' });
+    // Nothing here moves on by itself, so it does not say it is waiting.
+    expect(screen.queryByTestId('pairing-code-waiting')).toBeNull();
   });
 
   it('reads the list again when the dialog closes, a device may have joined', async () => {

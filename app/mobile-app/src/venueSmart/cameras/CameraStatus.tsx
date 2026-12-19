@@ -2,16 +2,15 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { useTranslation } from '@/hooks/useTranslation';
 
-import { CAMERA_STATUS_COPY } from './cameraCopy';
-import type { CameraListItem } from './useCameras';
+import { cameraStatusCopy, type StatusCamera } from './cameraCopy';
 
 /** A camera's state as a coloured dot and its plain word. */
 export function CameraStatus({
-  status,
+  camera,
   testID,
-}: Readonly<{ status: CameraListItem['status']; testID: string }>) {
+}: Readonly<{ camera: StatusCamera; testID: string }>) {
   const { t } = useTranslation();
-  const copy = CAMERA_STATUS_COPY[status];
+  const copy = cameraStatusCopy(camera);
   return (
     <XStack testID={testID} alignItems="center" gap={6}>
       <YStack width={10} height={10} borderRadius={5} backgroundColor={copy.color} />

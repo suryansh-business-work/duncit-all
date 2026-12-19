@@ -41,6 +41,9 @@ Docker image push uses DockerHub secrets: `DOCKERHUB_USERNAME` and
    - `duncit-partners-website` (nginx static — partners landing on :2004)
    - `duncit-partners-app` (nginx static — partner React app on :2005)
 3. `deploy` SSHes to the VPS, runs `/opt/duncit/redeploy.sh` and **loops health checks** (24 retries × 15 s) until every container is responding. Job fails only if it never goes green.
+   A deploy that stops part-way (Docker Hub's pull limit, a lost connection) keeps the
+   images it downloaded under their commit tag, even through the rollback. Re-run the
+   failed job and it downloads only what is missing. The tags go once a deploy is healthy.
 
 ## Duncit Lite (lite.duncit.com + lite-portal.duncit.com)
 

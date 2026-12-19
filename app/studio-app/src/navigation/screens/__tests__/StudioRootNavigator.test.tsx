@@ -105,12 +105,12 @@ jest.mock('@studio/access/AccessStateScreens', () => {
 });
 
 const navRef = createNavigationContainerRef<Record<string, undefined>>();
-const renderNavigator = () =>
-  renderWithProviders(
-    <NavigationContainer ref={navRef}>
-      <StudioRootNavigator />
-    </NavigationContainer>,
-  );
+const navigator = () => (
+  <NavigationContainer ref={navRef}>
+    <StudioRootNavigator />
+  </NavigationContainer>
+);
+const renderNavigator = () => renderWithProviders(navigator());
 const go = (route: string) => act(() => navRef.navigate(route));
 
 beforeEach(() => {
@@ -264,6 +264,23 @@ describe('venue device mode', () => {
     expect(screen.getByText('DeviceHome')).toBeTruthy();
     expect(screen.queryByText('StudioTabs')).toBeNull();
     expect(mockUseStudioAccess).toHaveBeenCalledWith(null, expect.anything());
+  });
+
+  it('leaves the owner screen it was on for the device home once this phone becomes a camera', () => {
+    mockToken = 'tok';
+    mockAccess = 'owner';
+    const view = renderNavigator();
+    go('VenueSmartCameras');
+    mockDevice = { ready: true, paired: true };
+    view.rerender(navigator());
+    expect(screen.getByText('DeviceHome')).toBeTruthy();
+    expect(screen.queryByText('VenueSmartCameras')).toBeNull();
+    // And back: unpairing from a Venue Smart screen returns to the owner's app, not to that screen.
+    go('VenueSmartCameras');
+    mockDevice = { ready: true, paired: false };
+    view.rerender(navigator());
+    expect(screen.getByText('StudioTabs')).toBeTruthy();
+    expect(screen.queryByText('VenueSmartCameras')).toBeNull();
   });
 
   it('opens the Venue Smart screens on a paired device', () => {

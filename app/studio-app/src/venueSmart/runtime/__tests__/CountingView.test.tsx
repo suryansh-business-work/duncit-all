@@ -40,7 +40,7 @@ describe('CountingView', () => {
     const session = sessionOf();
     show(session);
     expect(screen.getByTestId('venue-smart-runtime-status')).toHaveTextContent('Counting');
-    expect(screen.getByLabelText('Live camera view. Only counts leave this phone.')).toBeTruthy();
+    expect(screen.getByLabelText('Live camera view')).toBeTruthy();
     expect(mockCamera).toHaveBeenLastCalledWith(
       expect.objectContaining({
         isActive: true,
@@ -94,10 +94,17 @@ describe('CountingView', () => {
     fireEvent.press(screen.getByTestId('venue-smart-runtime-retry'));
     expect(busy.retry).toHaveBeenCalled();
     screen.unmount();
-    show(sessionOf({ status: 'modelFailed' }));
+    // The picture stays: only the counting did not start.
+    const failed = sessionOf({ status: 'modelFailed' });
+    show(failed);
     expect(screen.getByTestId('venue-smart-runtime-status')).toHaveTextContent(
-      'The counting model did not load',
+      'Counting did not start. The camera still works.',
     );
+    expect(screen.getByLabelText('Live camera view')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('venue-smart-runtime-retry'));
+    expect(failed.retry).toHaveBeenCalled();
+    screen.unmount();
+    show(sessionOf({ status: 'paused' }));
     expect(screen.queryByTestId('venue-smart-runtime-retry')).toBeNull();
   });
 
@@ -105,9 +112,8 @@ describe('CountingView', () => {
     const session = sessionOf({ permission: 'asking', status: 'starting' });
     show(session);
     expect(mockCamera).not.toHaveBeenCalled();
-    expect(
-      screen.getByText('The camera only counts people. No video or photo is saved or sent.'),
-    ).toBeTruthy();
+    expect(screen.getByText('The camera counts people. No video or photo is saved.')).toBeTruthy();
+    expect(screen.queryByTestId('venue-smart-runtime-link')).toBeNull();
     fireEvent.press(screen.getByTestId('venue-smart-runtime-permission-action'));
     expect(session.requestPermission).toHaveBeenCalled();
   });
@@ -121,6 +127,40 @@ describe('CountingView', () => {
     fireEvent.press(screen.getByTestId('venue-smart-runtime-permission-action'));
     expect(openSettings).toHaveBeenCalled();
     openSettings.mockRestore();
+  });
+});
+
+describe('a camera with no door line yet', () => {
+  it('shows its picture and can be watched, and says what is missing in place of the counts', () => {
+    show(sessionOf({ status: 'notSetUp' }), { ...DOOR, counting_line: null });
+    expect(screen.getByTestId('venue-smart-runtime-status')).toHaveTextContent(
+      'Camera on, not counting yet',
+    );
+    expect(screen.getByLabelText('Live camera view')).toBeTruthy();
+    expect(screen.getByTestId('venue-smart-runtime-link')).toHaveTextContent(/Live view ready/);
+    expect(screen.getByTestId('venue-smart-runtime-not-ready')).toHaveTextContent(
+      /You can watch it live already/,
+    );
+    expect(screen.queryByTestId('venue-smart-runtime-in')).toBeNull();
+  });
+});
+
+describe('the line under the picture', () => {
+  it.each<[Session['link'], string]>([
+    ['lan', 'Live view ready on this Wi-Fi'],
+    ['server', 'Live view ready over the internet'],
+    ['off', 'Live view is switched off'],
+    ['none', 'No connection to Duncit. Trying again.'],
+  ])('says how the camera can be watched: %s', (link, words) => {
+    show(sessionOf({ link }));
+    expect(screen.getByTestId('venue-smart-runtime-link')).toHaveTextContent(words);
+  });
+
+  it('tells whoever stands at the phone that somebody is watching', () => {
+    show(sessionOf({ watching: true }));
+    expect(screen.getByTestId('venue-smart-runtime-link')).toHaveTextContent(
+      'The venue is watching this camera live',
+    );
   });
 });
 
@@ -172,27 +212,18 @@ describe('Test the line', () => {
 });
 
 describe('the sync and power line', () => {
-  it('says the rate and that the phone is charging, with nothing waiting', () => {
+  it('says nothing while the phone charges and every count was sent', () => {
     show(sessionOf());
-    expect(screen.getByTestId('venue-smart-runtime-power')).toHaveTextContent(
-      '10 frames a second · Charging',
-    );
+    expect(screen.queryByTestId('venue-smart-runtime-power')).toBeNull();
     expect(screen.queryByTestId('venue-smart-runtime-pending')).toBeNull();
     expect(screen.queryByTestId('venue-smart-runtime-offline')).toBeNull();
     expect(screen.queryByTestId('venue-smart-runtime-dropped')).toBeNull();
   });
 
-  it('says the charge left on battery, and only the rate when the phone cannot tell', () => {
-    show(
-      sessionOf({ fps: 5, power: { batteryLevel: 0.423, charging: false, lowPowerMode: false } }),
-    );
+  it('reminds to keep the phone on its charger while it runs on battery', () => {
+    show(sessionOf({ power: { batteryLevel: 0.423, charging: false, lowPowerMode: false } }));
     expect(screen.getByTestId('venue-smart-runtime-power')).toHaveTextContent(
-      '5 frames a second · Battery 42%',
-    );
-    screen.unmount();
-    show(sessionOf({ power: { batteryLevel: -1, charging: false, lowPowerMode: false } }));
-    expect(screen.getByTestId('venue-smart-runtime-power')).toHaveTextContent(
-      /^10 frames a second$/,
+      'Keep this screen open and the phone on its charger.',
     );
   });
 

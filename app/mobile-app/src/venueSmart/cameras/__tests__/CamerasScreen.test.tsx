@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, within } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
@@ -6,17 +6,19 @@ import {
   VenueCameraKind,
   VenueCameraPurpose,
   VenueCameraStatus,
+  VenueCountingLineSide,
 } from '@/generated/graphql/graphql';
 import { renderWithProviders } from '@/utils/test-utils';
 
 import { CamerasScreen } from '../CamerasScreen';
+import { VenueSmartLiveSettingsDocument } from '../../live/queries';
 import { VenueSmartCamerasDocument } from '../queries';
 import { CAMERAS_SCREENS } from '../routes';
 import { answerFrom, featureOff } from '../__fixtures__/cameras';
 
 const mockRequest = jest.fn();
 const mockNavigate = jest.fn();
-const mockFocus: (() => void)[] = [];
+let mockFocused = true;
 let mockFlags: { key: string; enabled: boolean }[] | undefined;
 
 jest.mock('@/services/graphql.client', () => ({
@@ -28,14 +30,11 @@ jest.mock('@/hooks/useMyVenues', () => ({
 }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
+  useIsFocused: () => mockFocused,
   useNavigation: () => ({
     navigate: mockNavigate,
     goBack: jest.fn(),
     canGoBack: () => true,
-    addListener: (_event: string, listener: () => void) => {
-      mockFocus.push(listener);
-      return () => mockFocus.splice(mockFocus.indexOf(listener), 1);
-    },
   }),
 }));
 
@@ -51,6 +50,10 @@ const camera = (
   kind,
   purpose,
   status,
+  last_heartbeat_at: '2026-12-17T08:00:00.000Z',
+  counting_line:
+    purpose === VenueCameraPurpose.Entry ? { in_side: VenueCountingLineSide.Left } : null,
+  table_zones: [],
 });
 const LIST = {
   venueCameraSources: {
@@ -86,13 +89,17 @@ const LIST = {
     ],
   },
 };
+const LIVE = { venueLiveSettings: { venue_id: 'v1', mode: 'AUTO' } };
+const lists = () => mockRequest.mock.calls.filter(([sent]) => sent === VenueSmartCamerasDocument);
 const serve = (answers: [unknown, unknown][]) =>
-  mockRequest.mockImplementation(answerFrom(new Map(answers)));
+  mockRequest.mockImplementation(
+    answerFrom(new Map([[VenueSmartLiveSettingsDocument, LIVE], ...answers])),
+  );
 
 beforeEach(() => {
   mockRequest.mockReset();
   mockNavigate.mockReset();
-  mockFocus.length = 0;
+  mockFocused = true;
   mockFlags = [{ key: VENUE_SMART_FLAGS.PHONE_CAMERAS, enabled: true }];
   jest.spyOn(logs.mobileApp, 'warn').mockImplementation(() => undefined);
 });
@@ -110,6 +117,9 @@ describe('Cameras', () => {
     serve([[VenueSmartCamerasDocument, { venueCameraSources: { sources: [] } }]]);
     renderWithProviders(<CamerasScreen />);
     expect(await screen.findByText('No cameras yet')).toBeTruthy();
+    // Nothing to watch, and nothing to set about watching.
+    expect(screen.queryByTestId('venue-smart-live')).toBeNull();
+    expect(screen.queryByTestId('venue-smart-live-mode-toggle')).toBeNull();
   });
 
   it('lists every camera with what it watches, its kind and a distinct word for a lost connection and lost video', async () => {
@@ -150,14 +160,19 @@ describe('Cameras', () => {
     expect(mockNavigate).toHaveBeenCalledWith('VenueSmartAddCamera');
   });
 
-  it('reloads the list on coming back to it, not on first showing', async () => {
-    serve([[VenueSmartCamerasDocument, LIST]]);
-    renderWithProviders(<CamerasScreen />);
-    await screen.findByTestId('venue-smart-camera-c1');
-    await act(async () => mockFocus.forEach((listener) => listener()));
-    expect(mockRequest).toHaveBeenCalledTimes(1);
-    await act(async () => mockFocus.forEach((listener) => listener()));
-    expect(mockRequest).toHaveBeenCalledTimes(2);
+  it('shows a camera just added on the first return to the list', async () => {
+    let sources: unknown[] = [];
+    serve([[VenueSmartCamerasDocument, () => ({ venueCameraSources: { sources } })]]);
+    const view = renderWithProviders(<CamerasScreen />);
+    expect(await screen.findByText('No cameras yet')).toBeTruthy();
+    expect(lists()).toHaveLength(1);
+    mockFocused = false;
+    view.rerender(<CamerasScreen />);
+    sources = LIST.venueCameraSources.sources;
+    mockFocused = true;
+    view.rerender(<CamerasScreen />);
+    expect(await screen.findByTestId('venue-smart-camera-c1')).toBeTruthy();
+    expect(lists()).toHaveLength(2);
   });
 
   it('shows the switched-off note when the server refuses, and Retry after a failure', async () => {

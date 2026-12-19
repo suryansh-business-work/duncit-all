@@ -4,6 +4,8 @@ import QRCode from 'qrcode';
 import { z } from 'zod';
 import type { GraphQLContext } from '@context';
 import { VenueModel } from '@modules/venues/venue/venue.model';
+import { addPairedCamera, assertPairedCameraAllowed } from '@modules/venues/venueCamera/venueCamera.paired';
+import { pairedCameraSchema } from '@modules/venues/venueCamera/venueCamera.validate';
 import { fail } from '@modules/venues/venueFood/venueFoodOrder.shared';
 import { logs } from '@observability/log';
 import { requireVenueActor } from './venueDevice.actor';
@@ -36,15 +38,18 @@ import { derivedKey, idField, isDuplicateKey, parseInput, recordSmartAudit } fro
 
 const NEW_CODE_TRIES = 5;
 
-const createSchema = z.object({
-  venue_id: idField('Choose a venue'),
-  role: z.enum(VENUE_DEVICE_ROLES, { error: 'Choose what this device will do' }),
-  device_name: z
-    .string({ error: 'Name the device' })
-    .trim()
-    .min(1, { error: 'Name the device' })
-    .max(DEVICE_NAME_MAX, { error: `Use at most ${DEVICE_NAME_MAX} characters for the device name` }),
-});
+const createSchema = z
+  .object({
+    venue_id: idField('Choose a venue'),
+    role: z.enum(VENUE_DEVICE_ROLES, { error: 'Choose what this device will do' }),
+    device_name: z
+      .string({ error: 'Name the device' })
+      .trim()
+      .min(1, { error: 'Name the device' })
+      .max(DEVICE_NAME_MAX, { error: `Use at most ${DEVICE_NAME_MAX} characters for the device name` }),
+    camera: pairedCameraSchema.nullish(),
+  })
+  .refine((input) => !input.camera || input.role === 'CAMERA', { error: 'Only a camera phone comes with a camera', path: ['camera'] });
 
 const codeSchema = z.string({ error: 'Enter the 6-digit code' }).trim().regex(PAIRING_CODE_PATTERN, { error: 'Enter the 6-digit code' });
 
@@ -57,6 +62,7 @@ export interface CreatePairingInput {
   venue_id: string;
   role: string;
   device_name: string;
+  camera?: { name: string; area?: string | null; purpose: string } | null;
 }
 
 export interface DeviceInfoInput {
@@ -111,11 +117,22 @@ async function insertCode(base: Record<string, unknown>) {
   return fail('CONFLICT', 'A code could not be made right now — try again');
 }
 
+/** The camera that comes with the phone. The phone has joined either way: a camera that could not be saved is added by hand. */
+async function addCameraOf(spent: IVenuePairingCode, deviceId: Types.ObjectId) {
+  if (!spent.camera) return;
+  try {
+    await addPairedCamera(spent.venue_id, deviceId, spent.camera);
+  } catch (error) {
+    logs.server.error(DEVICE_LOG, 'pairing-camera', { venueId: spent.venue_id.toHexString(), deviceId: deviceId.toHexString(), error });
+  }
+}
+
 export const venuePairingService = {
   /** Owner or manager device: a fresh code for one role and device name. Any earlier unused code of the same maker stops working. */
   async create(ctx: GraphQLContext, input: CreatePairingInput, deviceSession?: string | null) {
     const parsed = parseInput(createSchema, input);
     const actor = await requireVenueActor(ctx, parsed.venue_id, deviceSession, 'MANAGE_DEVICES');
+    if (parsed.camera) await assertPairedCameraAllowed(actor.venueId, parsed.camera);
     const venueId = new Types.ObjectId(actor.venueId);
     const makerId = actor.kind === 'DEVICE' ? String(actor.deviceId) : String(actor.userId);
     const now = new Date();
@@ -125,6 +142,7 @@ export const venuePairingService = {
       venue_id: venueId,
       role: parsed.role,
       device_name: parsed.device_name,
+      camera: parsed.camera ?? null,
       expires_at: new Date(now.getTime() + PAIRING_CODE_TTL_SECONDS * 1000),
       created_by_kind: actor.kind,
       created_by_id: makerId,
@@ -184,6 +202,7 @@ export const venuePairingService = {
       logs.server.error(DEVICE_LOG, 'pairing-accept', { venueId: spent.venue_id.toHexString(), error });
       throw error;
     }
+    await addCameraOf(spent, device._id);
     const { session, expires_at } = signDeviceSession(device);
     logs.server.info(DEVICE_LOG, 'paired', { venueId: spent.venue_id.toHexString(), deviceId: device._id.toHexString(), role: device.role });
     await recordSmartAudit(spent.venue_id, 'device', '', `${device.name} · ${device.role} (paired by ${spent.created_by_label})`);

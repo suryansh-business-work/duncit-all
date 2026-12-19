@@ -1,5 +1,5 @@
 import { Controller, type Control, type UseFormSetValue } from 'react-hook-form';
-import { Text, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import { VENUE_CAMERA_TEXT_MAX } from '@duncit/forms/schemas';
 import { isVenueNetworkCameraKind } from '@duncit/utils';
 
@@ -15,16 +15,17 @@ import { DevicePicker } from './DevicePicker';
 import { NetworkFields } from './NetworkFields';
 
 /**
- * Step one: what kind of camera. "This phone" explains where it is set up
- * instead: Venue Studio films with a phone. The Duncit app adds the way to get
- * Venue Studio; Venue Studio adds its own "Count with this phone" instead
- * (ThisPhoneCameraEntry), so the phone is never sent to itself.
+ * Step one: what kind of camera. "This phone" needs no further steps here:
+ * Venue Studio turns the phone into the camera right away, and the Duncit app,
+ * which cannot film, shows the way to get Venue Studio (ThisPhoneCameraEntry).
  */
 export function KindStep({
+  venueId,
   options,
   value,
   onChange,
 }: Readonly<{
+  venueId: string;
   options: readonly ChoiceRowOption<AddCameraKind>[];
   value: AddCameraKind | null;
   onChange: (kind: AddCameraKind) => void;
@@ -39,14 +40,7 @@ export function KindStep({
         value={value}
         onChange={onChange}
       />
-      {value === 'THIS_PHONE' ? (
-        <>
-          <Text testID="venue-smart-camera-this-phone" role="status" fontSize={14} color="$color">
-            {t('venueSmartCameras.cameras.add.thisPhoneHowTo')}
-          </Text>
-          <ThisPhoneCameraEntry />
-        </>
-      ) : null}
+      {value === 'THIS_PHONE' ? <ThisPhoneCameraEntry venueId={venueId} /> : null}
     </YStack>
   );
 }

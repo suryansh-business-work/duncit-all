@@ -1,4 +1,5 @@
 import { Schema, model, type Document, type Types } from 'mongoose';
+import type { PairedCamera } from '@modules/venues/venueCamera/venueCamera.paired';
 import { DEVICE_NAME_MAX, VENUE_DEVICE_ROLES, type VenueDeviceRole } from './venueDevice.constants';
 
 /**
@@ -14,6 +15,8 @@ export interface IVenuePairingCode extends Document<Types.ObjectId> {
   code_hash: string;
   role: VenueDeviceRole;
   device_name: string;
+  /** The camera this phone will be, added the moment it joins; null when only a device is paired. */
+  camera: PairedCamera | null;
   status: PairingStatus;
   expires_at: Date;
   used_at: Date | null;
@@ -33,6 +36,7 @@ const pairingSchema = new Schema<IVenuePairingCode>(
     code_hash: { type: String, required: true },
     role: { type: String, enum: VENUE_DEVICE_ROLES, required: true },
     device_name: { type: String, required: true, trim: true, maxlength: DEVICE_NAME_MAX },
+    camera: { type: new Schema({ name: String, area: String, purpose: String }, { _id: false }), default: null },
     status: { type: String, enum: PAIRING_STATUSES, default: 'ACTIVE' },
     expires_at: { type: Date, required: true },
     used_at: { type: Date, default: null },

@@ -13789,6 +13789,8 @@ export type CreateVenueFoodCouponInput = {
 };
 
 export type CreateVenuePairingCodeInput = {
+  /** For a camera phone: the camera it will be, added by itself the moment the phone joins. A door camera starts with a counting line across the middle of its picture. */
+  camera?: InputMaybe<VenuePairingCameraInput>;
   /** 1 to 60 characters, e.g. Counter tablet. */
   device_name: Scalars['String']['input'];
   role: VenueDeviceRole;
@@ -32299,6 +32301,8 @@ export type Mutation = {
   setVenueKitchenLogin: VenueKitchenLogin;
   /** Move a kitchen ticket forward: NEW, PREPARING, READY, SERVED. Never back. */
   setVenueKotStatus: VenueKot;
+  /** Venue owner, a manager device or Duncit staff: choose how live camera pictures may travel. Anyone watching follows it at once. Only the owner and manager devices can watch; Duncit staff cannot. */
+  setVenueLiveMode: VenueLiveSettings;
   /**
    * The venue's venue-offer pricing switches — whether a price offered for it
    * already includes its GST and Duncit's commission. Each field sent is
@@ -41097,6 +41101,13 @@ export type MutationSetVenueKotStatusArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   kot_id: Scalars['ID']['input'];
   status: VenueKotStatus;
+};
+
+
+export type MutationSetVenueLiveModeArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  mode: VenueLiveMode;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -56772,6 +56783,8 @@ export type Query = {
   venueLeads: Array<VenueLead>;
   /** With near, only the leads within the radius, nearest first unless another sort is picked. */
   venueLeadsTable: VenueLeadTablePage;
+  /** Venue owner, a manager device or Duncit staff: how the venue's live camera pictures may travel. */
+  venueLiveSettings: VenueLiveSettings;
   /** Open hours, closed days and busy windows between two dates (YYYY-MM-DD, at most 62 days). */
   venueOfferCalendar: VenueBookingCalendar;
   /** Prices an offer at a venue and checks it can be sent (venue open, time free, guests fit). */
@@ -64116,6 +64129,12 @@ export type QueryVenueLeadsArgs = {
 export type QueryVenueLeadsTableArgs = {
   near?: InputMaybe<CrmLeadNearInput>;
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryVenueLiveSettingsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -82795,7 +82814,7 @@ export type VenueCameraSettings = {
   microphone: Scalars['Boolean']['output'];
   /** Clips stay on the phone; they are never sent to Duncit. */
   save_clips: Scalars['Boolean']['output'];
-  /** Only counts and table status leave the phone. */
+  /** Only counts and table status are saved at Duncit. Live viewing has its own setting (venueLiveSettings). */
   sync_counts_only: Scalars['Boolean']['output'];
 };
 
@@ -82831,6 +82850,7 @@ export type VenueCameraSource = {
   processor_device_id?: Maybe<Scalars['ID']['output']>;
   purpose: VenueCameraPurpose;
   settings: VenueCameraSettings;
+  /** ONLINE only while a phone holds its counter: a camera whose phone went silent reads OFFLINE within two minutes. */
   status: VenueCameraStatus;
   table_zones: Array<VenueTableZone>;
   venue_id: Scalars['ID']['output'];
@@ -84173,6 +84193,25 @@ export type VenueLeadTablePage = {
   unplaced?: Maybe<Scalars['Int']['output']>;
 };
 
+/** How a venue's live camera pictures may travel from the camera phone to whoever watches. */
+export type VenueLiveMode =
+  /** Straight over the venue's Wi-Fi when both phones are on it, else through Duncit. The default. */
+  | 'AUTO'
+  /** Only between phones on the venue's own Wi-Fi. No picture goes through Duncit. */
+  | 'LOCAL_ONLY'
+  /** Nobody can watch live. Counting goes on. */
+  | 'OFF';
+
+/** A venue's live view setting. Pictures are never stored, whichever way they travel. */
+export type VenueLiveSettings = {
+  __typename?: 'VenueLiveSettings';
+  /** Who chose it: Owner, Duncit staff or the manager device's name; empty while it is the default. */
+  changed_by: Scalars['String']['output'];
+  mode: VenueLiveMode;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  venue_id: Scalars['ID']['output'];
+};
+
 /** The least a venue takes from one booking on one pricing basis (rupees). A host's offer below it is refused (BELOW_MIN_BUSINESS). */
 export type VenueMinBusiness = {
   __typename?: 'VenueMinBusiness';
@@ -84454,6 +84493,15 @@ export type VenueOwnerStats = {
   total_capacity: Scalars['Int']['output'];
   total_venues: Scalars['Int']['output'];
   upcoming_slots: Scalars['Int']['output'];
+};
+
+/** The camera a phone becomes when it joins. */
+export type VenuePairingCameraInput = {
+  /** Which door; cameras on the same door are counted once. Empty uses the camera's name. */
+  area?: InputMaybe<Scalars['String']['input']>;
+  /** 1 to 60 characters, e.g. Front door. */
+  name: Scalars['String']['input'];
+  purpose: VenueCameraPurpose;
 };
 
 /** A fresh pairing code. Show it, or its QR, on this screen only; it works for five minutes. */

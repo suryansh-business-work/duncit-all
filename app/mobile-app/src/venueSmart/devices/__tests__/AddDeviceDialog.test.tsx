@@ -8,7 +8,7 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 import { DevicesScreen } from '../DevicesScreen';
 import { CreateVenueSmartPairingCodeDocument, VenueSmartDevicesDocument } from '../queries';
-import { answerFrom } from '../../cameras/__fixtures__/cameras';
+import { answerFrom, pairingCode } from '../../cameras/__fixtures__/cameras';
 import { EMPTY } from '../__fixtures__/devices';
 
 const mockRequest = jest.fn();
@@ -40,14 +40,9 @@ beforeEach(() => {
 });
 
 describe('Add a device', () => {
-  const made = {
-    createVenuePairingCode: {
-      code: '482913',
-      expires_at: new Date(Date.now() + 300_000).toISOString(),
-    },
-  };
+  const made = pairingCode();
 
-  it('asks what it will do, names it after the job, and shows a big code with its countdown', async () => {
+  it('asks what it will do, names it after the job, and shows a QR, its code and its countdown', async () => {
     serve(
       new Map<unknown, unknown>([
         [VenueSmartDevicesDocument, EMPTY],
@@ -70,12 +65,19 @@ describe('Add a device', () => {
       { input: { venue_id: 'v1', role: VenueDeviceRole.Kitchen, device_name: 'Kitchen' } },
       { auth: true },
     );
+    expect(screen.getByLabelText('QR code for the other phone').props.source).toEqual({
+      uri: 'data:image/png;base64,QR482913',
+    });
     expect(screen.getByTestId('venue-smart-pair-code')).toHaveTextContent('482 913');
+    // This dialog does not move on by itself, so it does not claim to wait.
+    expect(screen.queryByTestId('venue-smart-pair-waiting')).toBeNull();
     expect(screen.getByTestId('venue-smart-pair-countdown')).toHaveTextContent(
       /^Works for [45]:\d\d$/,
     );
     expect(
-      screen.getByText('On the other phone open Venue Studio and choose Use as a venue device.'),
+      screen.getByText(
+        'On the other phone, open Venue Studio, tap Use as a venue device and scan this QR.',
+      ),
     ).toBeTruthy();
   });
 
@@ -121,12 +123,7 @@ describe('Add a device', () => {
   });
 
   it('says the code has run out once its time is up', async () => {
-    const soon = {
-      createVenuePairingCode: {
-        code: '100200',
-        expires_at: new Date(Date.now() + 1200).toISOString(),
-      },
-    };
+    const soon = pairingCode('100200', 1.2);
     serve(
       new Map<unknown, unknown>([
         [VenueSmartDevicesDocument, EMPTY],

@@ -34,6 +34,9 @@ export const FLOOR_FLAGS: VenueSmartFlagKey[] = [
 /** The host's two hands: a logger and a navigation, both readable. */
 export const makeHost = () => ({ logger: testLogger(), onNavigate: vi.fn<(place: VenueSmartPlace) => void>() });
 
+/** The host's Duncit server, for the live picture. */
+export const LIVE = { origin: 'https://server.test', token: () => 'owner-token' };
+
 interface MountOptions {
   answers?: Record<string, ScriptedAnswer>;
   flags?: VenueSmartFlagKey[];

@@ -1,9 +1,10 @@
 import { decodeDetections, DEFAULT_DECODE_CONFIG } from '@duncit/venue-vision';
 
-import { detectFrame, type FrameLike } from '../model/detectFrame';
+import { detectFrame } from '../model/detectFrame';
 import { isSupportedModel, MODEL_INPUT_BYTES, MODEL_INPUT_SIZE } from '../model/modelSpec';
 import { asRawOutputs, readDetectorOutputs } from '../model/outputs';
-import { isRgbLayout, pictureToModelInput, type RgbPicture } from '../model/preprocess';
+import { pictureToModelInput } from '../model/preprocess';
+import { readFrame, type FrameJob } from '../model/readFrame';
 import { DOOR_FRAME, doorFrameBuffers } from '../__fixtures__/doorFrame';
 
 jest.mock('../model/efficientdet_lite0.tflite', () => 42);
@@ -45,57 +46,49 @@ describe('the model check', () => {
   });
 });
 
-describe('preprocessing', () => {
-  it('knows the three CPU layouts and nothing else', () => {
-    expect(isRgbLayout('rgb-bgra-8-bit')).toBe(true);
-    expect(isRgbLayout('rgb-rgba-8-bit')).toBe(true);
-    expect(isRgbLayout('rgb-rgb-8-bit')).toBe(true);
-    expect(isRgbLayout('yuv-420-8-bit-video')).toBe(false);
-  });
-
-  // A 4x2 picture: left half red, right half blue, rows padded to 20 bytes.
-  const picture = (layout: RgbPicture['layout']): RgbPicture => {
-    const size = layout === 'rgb-rgb-8-bit' ? 3 : 4;
-    const bytesPerRow = 20;
-    const pixels = new Uint8Array(bytesPerRow * 2);
-    for (let y = 0; y < 2; y++)
-      for (let x = 0; x < 4; x++) {
-        const [r, g, b] = x < 2 ? [200, 10, 20] : [5, 15, 250];
-        const p = y * bytesPerRow + x * size;
-        if (layout === 'rgb-bgra-8-bit') pixels.set([b, g, r, 255], p);
-        else if (layout === 'rgb-rgba-8-bit') pixels.set([r, g, b, 255], p);
-        else pixels.set([r, g, b], p);
-      }
-    return { pixels, width: 4, height: 2, bytesPerRow, layout };
+/** A 320x320 picture whose pixel at x, y is what `at` says, in the byte order of `format`. */
+function rawPicture(format: string, at: (x: number, y: number) => [number, number, number]) {
+  const bytes = new Uint8Array(MODEL_INPUT_SIZE * MODEL_INPUT_SIZE * 4);
+  for (let y = 0; y < MODEL_INPUT_SIZE; y++)
+    for (let x = 0; x < MODEL_INPUT_SIZE; x++) {
+      const [r, g, b] = at(x, y);
+      // The fourth byte is full, so a pixel is a negative 32-bit word, as a real one is.
+      const pixel = format.startsWith('B') ? [b, g, r, 255] : [r, g, b, 255];
+      bytes.set(pixel, (y * MODEL_INPUT_SIZE + x) * 4);
+    }
+  return {
+    buffer: bytes.buffer,
+    width: MODEL_INPUT_SIZE,
+    height: MODEL_INPUT_SIZE,
+    pixelFormat: format,
   };
+}
 
-  it.each(['rgb-bgra-8-bit', 'rgb-rgba-8-bit', 'rgb-rgb-8-bit'] as const)(
-    'stretches a %s picture to RGB in the right channel order',
-    (layout) => {
-      const out = pictureToModelInput(picture(layout), 4);
-      expect(out).toHaveLength(4 * 4 * 3);
-      // Row 0: two red pixels then two blue ones; the last row samples the picture's last row.
-      expect(Array.from(out.slice(0, 12))).toEqual([
-        200, 10, 20, 200, 10, 20, 5, 15, 250, 5, 15, 250,
-      ]);
-      expect(Array.from(out.slice(36, 48))).toEqual([
-        200, 10, 20, 200, 10, 20, 5, 15, 250, 5, 15, 250,
-      ]);
+describe('preprocessing', () => {
+  // Every pixel differs from its neighbours, with values on both sides of 128.
+  const pattern = (x: number, y: number): [number, number, number] => [
+    (x * 7 + y) % 256,
+    (x + y * 5 + 130) % 256,
+    (x * 3 + y * 11 + 60) % 256,
+  ];
+
+  it.each(['RGBA', 'RGBX', 'BGRA', 'BGRX'])(
+    'hands the model every pixel of a %s picture as red, green, blue',
+    (format) => {
+      const input = pictureToModelInput(rawPicture(format, pattern));
+      const expected = new Uint8Array(MODEL_INPUT_BYTES);
+      for (let i = 0; i < MODEL_INPUT_SIZE * MODEL_INPUT_SIZE; i++)
+        expected.set(pattern(i % MODEL_INPUT_SIZE, Math.floor(i / MODEL_INPUT_SIZE)), i * 3);
+      expect(input?.byteLength).toBe(MODEL_INPUT_BYTES);
+      expect(Buffer.from(input ?? new ArrayBuffer(0)).equals(Buffer.from(expected))).toBe(true);
     },
   );
 
-  it('fills the 320x320 model input by default and writes into a given buffer', () => {
-    const into = new Uint8Array(MODEL_INPUT_BYTES);
-    const out = pictureToModelInput(picture('rgb-rgba-8-bit'), MODEL_INPUT_SIZE, into);
-    expect(out).toBe(into);
-    expect(pictureToModelInput(picture('rgb-rgba-8-bit'))).toHaveLength(MODEL_INPUT_BYTES);
-  });
-
-  it('reads a short buffer as black instead of failing', () => {
-    const full = picture('rgb-rgb-8-bit');
-    const out = pictureToModelInput({ ...full, pixels: full.pixels.slice(0, 4) }, 2);
-    // Only the red of the first sampled pixel is in the buffer; everything past its end reads 0.
-    expect(Array.from(out)).toEqual([200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  it('refuses another size or byte order', () => {
+    const full = rawPicture('RGBA', pattern);
+    expect(pictureToModelInput({ ...full, width: 640 })).toBeNull();
+    expect(pictureToModelInput({ ...full, height: 240 })).toBeNull();
+    expect(pictureToModelInput({ ...full, pixelFormat: 'RGB' })).toBeNull();
   });
 });
 
@@ -146,60 +139,127 @@ describe('reading the outputs', () => {
   });
 });
 
-describe('one frame through the detector', () => {
-  const frame = (pixelFormat: string): FrameLike => ({
-    width: 2,
-    height: 2,
-    bytesPerRow: 8,
-    pixelFormat,
-    getPixelBuffer: () => new Uint8Array(16).fill(128).buffer,
-  });
-  const clockAt = (last: number) => {
-    let value = last;
-    return {
-      getDirty: () => value,
-      setBlocking: (next: number) => (value = next),
-      read: () => value,
-    };
+/** A camera picture in native memory: it remembers what was asked of it. */
+function nativeImage(format = 'RGBA') {
+  const small = {
+    resize: jest.fn(),
+    toRawPixelData: jest.fn(() => rawPicture(format, () => [128, 64, 200])),
+    toEncodedImageData: jest.fn(),
+    dispose: jest.fn(),
   };
+  return {
+    small,
+    resize: jest.fn(() => small),
+    toRawPixelData: jest.fn(),
+    toEncodedImageData: jest.fn(() => ({ buffer: new Uint8Array([1, 2, 3]).buffer })),
+    dispose: jest.fn(),
+  };
+}
 
-  it('runs the model on a 320x320 input and answers its outputs, time and cost', () => {
+describe('one picture through the detector', () => {
+  it('lets the phone resize it natively, runs the model on it and frees the small one', () => {
     const runSync = jest.fn((inputs: ArrayBuffer[]) => {
-      expect(inputs[0]?.byteLength).toBe(MODEL_INPUT_BYTES);
-      expect(new Uint8Array(inputs[0] ?? new ArrayBuffer(0))[0]).toBe(128);
+      expect(Array.from(new Uint8Array(inputs[0] ?? new ArrayBuffer(0)).slice(0, 3))).toEqual([
+        128, 64, 200,
+      ]);
       return doorFrameBuffers();
     });
-    const clock = clockAt(0);
-    const times = [1000, 1012];
-    const result = detectFrame(
-      frame('rgb-rgba-8-bit'),
-      { runSync },
-      clock,
-      10,
-      () => times.shift() ?? Number.NaN,
-    );
-    expect(result?.at).toBe(1000);
-    expect(result?.ms).toBe(12);
-    expect(result?.outputs.count).toBe(25);
-    expect(clock.read()).toBe(1000);
+    const image = nativeImage();
+    expect(detectFrame(image, { runSync })?.count).toBe(25);
+    expect(image.resize).toHaveBeenCalledWith(320, 320);
+    expect(image.small.dispose).toHaveBeenCalledTimes(1);
+    // The caller still needs the picture (for the live view).
+    expect(image.dispose).not.toHaveBeenCalled();
   });
 
-  it('skips a frame sooner than the rate allows, without touching the model or the clock', () => {
-    const runSync = jest.fn();
-    const clock = clockAt(1000);
-    expect(detectFrame(frame('rgb-rgba-8-bit'), { runSync }, clock, 10, () => 1050)).toBeNull();
+  it('answers nothing for a picture it cannot read or a model that answers something else', () => {
+    const runSync = jest.fn(() => [new Float32Array(4).buffer]);
+    expect(detectFrame(nativeImage('RGB'), { runSync })).toBeNull();
     expect(runSync).not.toHaveBeenCalled();
-    expect(clock.read()).toBe(1000);
+    expect(detectFrame(nativeImage('BGRA'), { runSync })).toBeNull();
+    expect(runSync).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('one camera frame', () => {
+  const FRAME = { id: 'frame' };
+  const shared = (first: number) => {
+    let value = first;
+    return { getDirty: () => value, setBlocking: (next: number) => (value = next) };
+  };
+  const setUp = (over: Partial<FrameJob> = {}) => {
+    const image = nativeImage();
+    const converter = { convertFrameToImage: jest.fn(() => image) };
+    const job: FrameJob = {
+      model: { runSync: jest.fn(() => doorFrameBuffers()) },
+      fps: 10,
+      clock: shared(0),
+      tap: { wanted: shared(0), last: shared(0) },
+      onPicture: jest.fn(),
+      onDetections: jest.fn(),
+      ...over,
+    };
+    return { image, converter, job };
+  };
+
+  it('goes through the model, with its time and cost, while nobody watches', () => {
+    const { image, converter, job } = setUp();
+    const times = [1000, 1012];
+    readFrame(FRAME, converter, job, () => times.shift() ?? Number.NaN);
+    expect(converter.convertFrameToImage).toHaveBeenCalledWith(FRAME);
+    expect(job.onDetections).toHaveBeenCalledWith(expect.objectContaining({ count: 25 }), 1000, 12);
+    expect(job.onPicture).not.toHaveBeenCalled();
+    expect(job.clock.getDirty()).toBe(1000);
+    expect(image.dispose).toHaveBeenCalledTimes(1);
   });
 
-  it('skips a frame in a layout it cannot read, and a model that answers something else', () => {
-    const clock = clockAt(0);
-    expect(
-      detectFrame(frame('yuv-420-8-bit-video'), { runSync: jest.fn() }, clock, 5, () => 900),
-    ).toBeNull();
-    expect(clock.read()).toBe(0);
-    const odd = { runSync: () => [new Float32Array(4).buffer] };
-    expect(detectFrame(frame('rgb-bgra-8-bit'), odd, clock, 5, () => 900)).toBeNull();
+  it('is turned into a picture once for both the model and whoever watches', () => {
+    const { image, converter, job } = setUp({ tap: { wanted: shared(8), last: shared(0) } });
+    readFrame(FRAME, converter, job, () => 1000);
+    expect(converter.convertFrameToImage).toHaveBeenCalledTimes(1);
+    expect(image.toEncodedImageData).toHaveBeenCalledWith('jpg', 55);
+    const [jpeg] = jest.mocked(job.onPicture).mock.calls[0] ?? [];
+    expect(Array.from(new Uint8Array(jpeg ?? new ArrayBuffer(0)))).toEqual([1, 2, 3]);
+    expect(job.onDetections).toHaveBeenCalledTimes(1);
+    expect(job.tap.last.getDirty()).toBe(1000);
+  });
+
+  it('can be watched while the model still loads, at the rate asked for', () => {
+    const { converter, job } = setUp({
+      model: undefined,
+      tap: { wanted: shared(2), last: shared(1000) },
+    });
+    readFrame(FRAME, converter, job, () => 1400);
+    expect(converter.convertFrameToImage).not.toHaveBeenCalled();
+    // 500 ms apart, less the camera's own jitter.
+    readFrame(FRAME, converter, job, () => 1486);
+    expect(job.onPicture).toHaveBeenCalledTimes(1);
+    expect(job.onDetections).not.toHaveBeenCalled();
+  });
+
+  it('is left alone when it comes sooner than the model needs one and nobody watches', () => {
+    const { converter, job } = setUp({ clock: shared(1000) });
+    readFrame(FRAME, converter, job, () => 1050);
+    expect(converter.convertFrameToImage).not.toHaveBeenCalled();
+    expect(job.clock.getDirty()).toBe(1000);
+  });
+
+  it('says nothing for a model that answers something else', () => {
+    const { converter, job } = setUp({ model: { runSync: () => [] } });
+    readFrame(FRAME, converter, job, () => 1000);
+    expect(job.onDetections).not.toHaveBeenCalled();
+  });
+
+  it('frees the picture even when the model breaks on it', () => {
+    const { image, converter, job } = setUp({
+      model: {
+        runSync: () => {
+          throw new Error('input size mismatch');
+        },
+      },
+    });
+    expect(() => readFrame(FRAME, converter, job, () => 1000)).toThrow('input size mismatch');
+    expect(image.dispose).toHaveBeenCalledTimes(1);
   });
 });
 

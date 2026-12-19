@@ -1,136 +1,127 @@
-import { renderHook } from '@testing-library/react-native';
-import { useTensorflowModel } from 'react-native-fast-tflite';
+import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { useFrameOutput } from 'react-native-vision-camera';
 import { logs } from '@duncit/logs';
 
-import { detectFrame } from '../model/detectFrame';
+import { loadDetector } from '../model/loadDetector';
+import { readFrame, type FrameJob } from '../model/readFrame';
 import { useDetectorModel, useFrameDetector } from '../model/useDetector';
 import { DOOR_FRAME } from '../__fixtures__/doorFrame';
 
-jest.mock('../model/efficientdet_lite0.tflite', () => 42);
-jest.mock('react-native-fast-tflite', () => ({ useTensorflowModel: jest.fn() }));
+jest.mock('../model/loadDetector', () => ({ loadDetector: jest.fn() }));
 jest.mock('react-native-vision-camera', () => ({
+  HybridFrameConverter: { name: 'converter' },
   useFrameOutput: jest.fn((options: unknown) => ({ options })),
 }));
 jest.mock('react-native-worklets', () => ({
   createSynchronizable: (value: number) => ({ value }),
   scheduleOnRN: (run: (...args: unknown[]) => void, ...args: unknown[]) => run(...args),
 }));
-jest.mock('../model/detectFrame', () => ({ detectFrame: jest.fn() }));
+jest.mock('../model/readFrame', () => ({ readFrame: jest.fn() }));
 
-const loadModel = jest.mocked(useTensorflowModel);
+const load = jest.mocked(loadDetector);
 const frameOutput = jest.mocked(useFrameOutput);
-const detect = jest.mocked(detectFrame);
+const read = jest.mocked(readFrame);
 
-const DETECTOR = {
-  inputs: [{ dataType: 'uint8', shape: [1, 320, 320, 3], name: 'serving_default_images:0' }],
-  outputs: [1, 2, 3, 4].map((n) => ({
-    dataType: 'float32',
-    shape: [1],
-    name: `StatefulPartitionedCall:${n}`,
-  })),
-  runSync: jest.fn(),
-  run: jest.fn(),
-};
-type Plugin = ReturnType<typeof useTensorflowModel>;
-const plugin = (value: unknown) => loadModel.mockReturnValue(value as Plugin);
+const MODEL = { runSync: jest.fn() } as unknown as Awaited<ReturnType<typeof loadDetector>>;
 
 let warn: jest.SpyInstance;
 beforeEach(() => {
-  loadModel.mockReset();
+  load.mockReset();
   frameOutput.mockClear();
-  detect.mockReset();
+  read.mockReset();
   warn = jest.spyOn(logs.mobileApp, 'warn').mockImplementation(() => undefined);
 });
 afterEach(() => warn.mockRestore());
 
 describe('useDetectorModel', () => {
-  it('loads the bundled detector on the CPU and is ready once it is the expected model', () => {
-    plugin({ state: 'loading', model: undefined });
-    const { result, rerender } = renderHook(() => useDetectorModel());
-    expect(loadModel).toHaveBeenCalledWith(42, []);
-    expect(result.current).toEqual({ status: 'loading', model: undefined });
-    plugin({ state: 'loaded', model: DETECTOR });
-    rerender({});
-    expect(result.current).toEqual({ status: 'ready', model: DETECTOR });
+  it('loads the bundled detector when the camera opens, and is ready with it', async () => {
+    load.mockResolvedValue(MODEL);
+    const { result } = renderHook(() => useDetectorModel());
+    expect(result.current).toMatchObject({ status: 'loading', model: undefined });
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.model).toBe(MODEL);
+    expect(load).toHaveBeenCalledTimes(1);
     expect(warn).not.toHaveBeenCalled();
   });
 
-  it('fails, and logs it, for a file that will not load or is a different model', () => {
-    plugin({ state: 'error', model: undefined, error: new Error('bad flatbuffer') });
-    expect(renderHook(() => useDetectorModel()).result.current.status).toBe('failed');
-    expect(warn).toHaveBeenCalledWith('venue-smart', 'modelLoad', { state: 'error' });
+  it('says it failed, with the reason in the log, and loads when tried again', async () => {
+    load.mockRejectedValueOnce(new Error('bad flatbuffer')).mockResolvedValueOnce(MODEL);
+    const { result } = renderHook(() => useDetectorModel());
+    await waitFor(() => expect(result.current.status).toBe('failed'));
+    expect(warn).toHaveBeenCalledWith('venue-smart', 'modelLoad', { message: 'bad flatbuffer' });
+    act(() => result.current.reload());
+    expect(result.current.status).toBe('loading');
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.model).toBe(MODEL);
+  });
 
-    plugin({ state: 'loaded', model: { ...DETECTOR, outputs: DETECTOR.outputs.slice(0, 2) } });
-    expect(renderHook(() => useDetectorModel()).result.current).toEqual({
-      status: 'failed',
-      model: undefined,
-    });
-    expect(warn).toHaveBeenLastCalledWith('venue-smart', 'modelLoad', { state: 'loaded' });
+  it.each([
+    ['the model arrives', () => Promise.resolve(MODEL)],
+    ['the load fails', () => Promise.reject(new Error('gone'))],
+  ])('changes nothing when the screen closed before %s', async (_when, answer) => {
+    load.mockImplementationOnce(answer);
+    const { result, unmount } = renderHook(() => useDetectorModel());
+    unmount();
+    await act(async () => undefined);
+    expect(result.current.status).toBe('loading');
   });
 });
 
 describe('useFrameDetector', () => {
   type OnFrame = (frame: { dispose: () => void }) => void;
-  const lastOnFrame = () => (frameOutput.mock.calls.at(-1)?.[0] as { onFrame: OnFrame }).onFrame;
+  type Options = { onFrame: OnFrame; onFrameDropped: (reason: string) => void };
+  const lastOptions = () => frameOutput.mock.calls.at(-1)?.[0] as unknown as Options;
   const frame = () => ({ dispose: jest.fn() });
-  const MODEL = DETECTOR as unknown as Parameters<typeof useFrameDetector>[0];
+  const tap = () =>
+    ({ wanted: { id: 'wanted' }, last: { id: 'last' }, send: jest.fn() }) as unknown as Parameters<
+      typeof useFrameDetector
+    >[3];
+  const jobOf = (call: number) => read.mock.calls[call]?.[2] as FrameJob;
 
-  it('asks the camera for small upright RGB frames', () => {
-    renderHook(() => useFrameDetector(MODEL, 10, jest.fn()));
+  it('asks the camera for small upright RGB frames and is at peace with dropped ones', () => {
+    renderHook(() => useFrameDetector(MODEL, 10, jest.fn(), tap()));
     expect(frameOutput.mock.calls[0]?.[0]).toMatchObject({
       pixelFormat: 'rgb',
       targetResolution: { width: 640, height: 480 },
       enablePhysicalBufferRotation: true,
     });
+    expect(lastOptions().onFrameDropped('out-of-buffers')).toBeUndefined();
+    expect(warn).not.toHaveBeenCalled();
   });
 
-  it('hands the model numbers of a frame to JS and lets the frame go', () => {
+  it('reads each frame for the model and the live view, hands both answers to JS and lets the frame go', () => {
     const onDetections = jest.fn();
-    renderHook(() => useFrameDetector(MODEL, 10, onDetections));
-    const outputs = { ...DOOR_FRAME, count: 25 };
-    detect.mockReturnValueOnce({ outputs, at: 1_000, ms: 38 });
+    const live = tap();
+    renderHook(() => useFrameDetector(MODEL, 10, onDetections, live));
     const seen = frame();
-    lastOnFrame()(seen);
-    expect(detect).toHaveBeenCalledWith(seen, MODEL, { value: 0 }, 10, Date.now);
+    const outputs = { ...DOOR_FRAME, count: 25 };
+    const jpeg = new ArrayBuffer(3);
+    read.mockImplementationOnce((_frame, _converter, job) => {
+      expect(seen.dispose).not.toHaveBeenCalled();
+      job.onPicture(jpeg);
+      job.onDetections(outputs, 1_000, 38);
+    });
+    lastOptions().onFrame(seen);
+    expect(read).toHaveBeenCalledWith(seen, { name: 'converter' }, expect.anything(), Date.now);
+    expect(jobOf(0)).toMatchObject({ model: MODEL, fps: 10, clock: { value: 0 }, tap: live });
+    expect(live.send).toHaveBeenCalledWith(jpeg);
     expect(onDetections).toHaveBeenCalledWith(outputs, 1_000, 38);
-    expect(seen.dispose).toHaveBeenCalled();
+    expect(seen.dispose).toHaveBeenCalledTimes(1);
   });
 
-  it('sends nothing for a skipped frame or while the model is not loaded, and still lets the frame go', () => {
-    const onDetections = jest.fn();
-    const { rerender } = renderHook(
-      ({ model }: { model: typeof MODEL | undefined }) => useFrameDetector(model, 5, onDetections),
-      {
-        initialProps: { model: MODEL },
-      },
-    );
-    detect.mockReturnValueOnce(null);
-    const skipped = frame();
-    lastOnFrame()(skipped);
-    expect(skipped.dispose).toHaveBeenCalled();
-
-    rerender({ model: undefined });
-    const early = frame();
-    lastOnFrame()(early);
-    expect(detect).toHaveBeenCalledTimes(1);
-    expect(early.dispose).toHaveBeenCalled();
-    expect(onDetections).not.toHaveBeenCalled();
-  });
-
-  it('logs a frame the model could not read, and still lets the frame go', () => {
-    renderHook(() => useFrameDetector(MODEL, 10, jest.fn()));
-    detect.mockImplementationOnce(() => {
+  it('logs a frame that could not be read, and still lets the frame go', () => {
+    renderHook(() => useFrameDetector(undefined, 10, jest.fn(), tap()));
+    read.mockImplementationOnce(() => {
       throw new Error('input size mismatch');
     });
     const broken = frame();
-    lastOnFrame()(broken);
+    lastOptions().onFrame(broken);
     expect(warn).toHaveBeenCalledWith('venue-smart', 'frame', { message: 'input size mismatch' });
-    expect(broken.dispose).toHaveBeenCalled();
-    detect.mockImplementationOnce(() => {
+    expect(broken.dispose).toHaveBeenCalledTimes(1);
+    read.mockImplementationOnce(() => {
       throw 'native';
     });
-    lastOnFrame()(frame());
+    lastOptions().onFrame(frame());
     expect(warn).toHaveBeenLastCalledWith('venue-smart', 'frame', { message: 'unknown' });
   });
 });

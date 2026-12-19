@@ -5,11 +5,13 @@ import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-rou
 import { logs } from '@duncit/logs';
 import { STUDIO_OPTION_LIST, VENUE_SMART_FLAGS } from '@duncit/utils';
 import type { VenueSmartHostProps } from '@duncit/venue-smart/common';
+import type { VenueLiveServer } from '@duncit/venue-smart/cameras';
 import type { ToolTabControl } from '@duncit/venue-smart/pos';
 
 import VenueSmartPage, { type VenueSmartTool } from '..';
 import DateField from '../../../components/DateField';
 import { SELECTED_VENUE_KEY } from '../../../hooks/useSelectedVenue';
+import { getSocketUrl } from '../../../lib/socket-url';
 import { PLANS_PATH, POS_SETTINGS_PATH, smartOption, type SmartOptionKey } from '../smartOptions';
 
 /**
@@ -28,6 +30,7 @@ type StubProps = Partial<VenueSmartHostProps> & {
   boardTab?: ToolTabControl;
   settingsTab?: ToolTabControl;
   DateField?: unknown;
+  live?: VenueLiveServer;
   posOrigin?: string;
 };
 
@@ -182,6 +185,17 @@ describe('Venue Smart pages on mWeb', () => {
   it('hands Reports mWeb’s own date picker, the one the wallet statement uses', () => {
     open(['/venues/smart/insights']);
     expect(h.props.insights.DateField).toBe(DateField);
+  });
+
+  it('hands the live camera picture the socket server every mWeb socket uses, with the sign-in read each time', () => {
+    open(['/venues/smart/cameras']);
+    const { live } = h.props.cameras;
+    expect(live?.origin).toBe(getSocketUrl());
+    expect(live?.token()).toBeNull();
+    localStorage.setItem('token', 'owner-token');
+    expect(live?.token()).toBe('owner-token');
+    fireEvent.click(screen.getByRole('button', { name: 'Open camera' }));
+    expect(h.props.camera.live).toBe(live);
   });
 
   it('tells an owner with no venue so, and mounts no tool', () => {

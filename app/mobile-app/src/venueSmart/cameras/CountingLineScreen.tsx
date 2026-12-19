@@ -70,8 +70,8 @@ function LineEditor({ camera, onDone }: Readonly<{ camera: CameraDetail; onDone:
       </Text>
       <FrameCanvas
         testID="venue-smart-line-canvas"
+        camera={camera}
         label={t('venueSmartCameras.cameras.line.canvasLabel')}
-        placeholder={t('venueSmartCameras.cameras.framePlaceholder')}
         onDraw={(from, to) => setLine({ from, to })}
       >
         {(size) =>

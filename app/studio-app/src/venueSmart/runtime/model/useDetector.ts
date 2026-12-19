@@ -1,18 +1,21 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { TfliteModel } from 'react-native-fast-tflite';
 import {
-  useTensorflowModel,
-  type TensorflowModelDelegate,
-  type TfliteModel,
-} from 'react-native-fast-tflite';
-import { useFrameOutput, type CameraFrameOutput, type Frame } from 'react-native-vision-camera';
+  HybridFrameConverter,
+  useFrameOutput,
+  type CameraFrameOutput,
+  type Frame,
+} from 'react-native-vision-camera';
 import { createSynchronizable, scheduleOnRN } from 'react-native-worklets';
 import { logs } from '@duncit/logs';
 import type { VisionFps } from '@duncit/venue-vision';
 
-import { detectFrame } from './detectFrame';
-import { MODEL_ASSET } from './modelAsset';
-import { isSupportedModel } from './modelSpec';
+import { toErrorMessage } from '@/utils/errors';
+
+import type { LiveTap } from '../../live/useLiveTap';
+import { loadDetector } from './loadDetector';
 import type { DetectorOutputs } from './outputs';
+import { readFrame } from './readFrame';
 
 export type ModelStatus = 'loading' | 'ready' | 'failed';
 
@@ -22,8 +25,8 @@ export type OnDetections = (outputs: DetectorOutputs, at: number, ms: number) =>
 /** A small RGB stream is plenty for a 320×320 model, and cheap to read. */
 const FRAME_SIZE = { width: 640, height: 480 };
 
-/** The model's file on the phone, on the CPU (works on every phone; no GPU delegate to fail). */
-const NO_DELEGATES: TensorflowModelDelegate[] = [];
+/** A frame that comes while the model is busy is meant to be skipped: nothing to say about it. */
+const skipFrame = () => undefined;
 
 const reportFrameError = (message: string) =>
   logs.mobileApp.warn('venue-smart', 'frame', { message });
@@ -32,50 +35,76 @@ const reportFrameError = (message: string) =>
 export interface DetectorModel {
   status: ModelStatus;
   model: TfliteModel | undefined;
+  /** Loads it again after it failed. */
+  reload: () => void;
 }
 
-/** Loads the bundled person detector on this phone (no download, no internet). */
+/** The bundled person detector, loaded on this phone when a camera screen opens. */
 export function useDetectorModel(): DetectorModel {
-  const plugin = useTensorflowModel(MODEL_ASSET, NO_DELEGATES);
-  const model =
-    plugin.state === 'loaded' && isSupportedModel(plugin.model) ? plugin.model : undefined;
-  let status: ModelStatus = 'failed';
-  if (plugin.state === 'loading') status = 'loading';
-  else if (model) status = 'ready';
+  const [model, setModel] = useState<TfliteModel>();
+  const [status, setStatus] = useState<ModelStatus>('loading');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (status === 'failed')
-      logs.mobileApp.warn('venue-smart', 'modelLoad', { state: plugin.state });
-  }, [status, plugin.state]);
+    let live = true;
+    setStatus('loading');
+    loadDetector()
+      .then((loaded) => {
+        if (!live) return;
+        setModel(loaded);
+        setStatus('ready');
+      })
+      .catch((error: unknown) => {
+        logs.mobileApp.warn('venue-smart', 'modelLoad', { message: toErrorMessage(error) });
+        if (live) setStatus('failed');
+      });
+    return () => {
+      live = false;
+    };
+  }, [attempt]);
 
-  return { status, model };
+  const reload = useCallback(() => setAttempt((count) => count + 1), []);
+
+  return { status, model, reload };
 }
 
 /**
  * A camera frame output whose frames run through the person detector on the
  * camera's own thread, at most `fps` times a second. Only the model's few
  * numbers come back to JS; each frame is disposed as soon as it was read.
+ * While somebody watches this camera live, `tap` also gets a picture now and
+ * then, whether the model is there or not.
  */
 export function useFrameDetector(
   model: TfliteModel | undefined,
   fps: VisionFps,
   onDetections: OnDetections,
+  tap: LiveTap,
 ): CameraFrameOutput {
   const clock = useMemo(() => createSynchronizable(0), []);
 
   const onFrame = useCallback(
     (frame: Frame) => {
       'worklet';
+      const { send } = tap;
+      const job = {
+        model,
+        fps,
+        clock,
+        tap,
+        onPicture: (jpeg: ArrayBuffer) => scheduleOnRN(send, jpeg),
+        onDetections: (outputs: DetectorOutputs, at: number, ms: number) =>
+          scheduleOnRN(onDetections, outputs, at, ms),
+      };
       try {
-        const result = model ? detectFrame(frame, model, clock, fps, Date.now) : null;
-        if (result) scheduleOnRN(onDetections, result.outputs, result.at, result.ms);
+        readFrame(frame, HybridFrameConverter, job, Date.now);
       } catch (error) {
         scheduleOnRN(reportFrameError, error instanceof Error ? error.message : 'unknown');
       } finally {
         frame.dispose();
       }
     },
-    [model, clock, fps, onDetections],
+    [model, clock, fps, onDetections, tap],
   );
 
   return useFrameOutput({
@@ -84,5 +113,6 @@ export function useFrameDetector(
     // Upright pixels, so the boxes line up with the door line drawn on the preview.
     enablePhysicalBufferRotation: true,
     onFrame,
+    onFrameDropped: skipFrame,
   });
 }

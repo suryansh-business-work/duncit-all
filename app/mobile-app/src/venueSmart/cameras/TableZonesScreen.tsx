@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { anyVenueCameraOn } from '@duncit/utils';
 
 import { EmptyState } from '@/components/EmptyState';
@@ -11,6 +12,7 @@ import { LoadStates } from '../devices/LoadStates';
 import { useVenueSmartLoad } from '../devices/useVenueSmartLoad';
 import { VenueSmartPage } from '../devices/VenueSmartPage';
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
+import { useReloadOnReturn } from '../tables/useFloorQuery';
 import { VenueSmartZoneTablesDocument } from './queries';
 import { useCamera } from './useCameras';
 import { ZoneEditor, type ZoneTable } from './ZoneEditor';
@@ -28,9 +30,10 @@ function useZoneTables(venueId: string) {
 
 function ZonesBody({ id, venueId }: Readonly<{ id: string; venueId: string }>) {
   const { t } = useTranslation();
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const camera = useCamera(id);
   const tables = useZoneTables(venueId);
+  useReloadOnReturn(tables.retry);
   const list = tables.data ?? [];
   const [first] = list;
   if (tables.off) {
@@ -59,6 +62,9 @@ function ZonesBody({ id, venueId }: Readonly<{ id: string; venueId: string }>) {
             icon="table-restaurant"
             title={t('venueSmartCameras.cameras.zones.noTables')}
             hint={t('venueSmartCameras.cameras.zones.noTablesHint')}
+            actionLabel={t('venueSmartCameras.cameras.zones.addTables')}
+            actionTestID="venue-smart-zones-add-tables"
+            onAction={() => navigation.navigate('VenueSmartFloor')}
           />
         )}
       </LoadStates>

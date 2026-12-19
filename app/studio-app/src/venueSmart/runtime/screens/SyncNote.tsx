@@ -8,37 +8,21 @@ import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 import type { PowerReading } from '../pipeline/fpsPolicy';
 import type { OutboxSync } from '../sync/useOutboxSync';
 
-/** The battery as the screen says it: charging, the charge left, or nothing when the phone cannot tell. */
-function powerWords(
-  power: PowerReading,
-  t: (key: string, options?: { vars: Record<string, number> }) => string,
-): string | null {
-  if (power.charging) return t('venueSmartCameras.runtime.power.charging');
-  if (power.batteryLevel < 0) return null;
-  return t('venueSmartCameras.runtime.power.battery', {
-    vars: { level: Math.round(power.batteryLevel * 100) },
-  });
-}
-
 /**
- * Under the counts: how hard the phone works (frames a second, battery) and
- * whether the counts reached Duncit — with "Retry sync" while some wait, and
- * a plain warning when old counts had to be let go.
+ * Under the counts, only when there is something to say: a reminder to charge
+ * the phone, counts waiting to reach Duncit (with "Retry sync"), and a plain
+ * warning when old counts had to be let go.
  */
-export function SyncNote({
-  sync,
-  power,
-  fps,
-}: Readonly<{ sync: OutboxSync; power: PowerReading; fps: number }>) {
+export function SyncNote({ sync, power }: Readonly<{ sync: OutboxSync; power: PowerReading }>) {
   const { t } = useStudioCopy();
   const { warning } = useThemeColors();
-  const battery = powerWords(power, t);
-  const fpsWords = t('venueSmartCameras.runtime.power.fps', { vars: { fps } });
   return (
     <YStack gap={8}>
-      <Text testID="venue-smart-runtime-power" fontSize={13} color="$muted">
-        {battery ? `${fpsWords} · ${battery}` : fpsWords}
-      </Text>
+      {power.charging ? null : (
+        <Text testID="venue-smart-runtime-power" fontSize={13} color="$muted">
+          {t('venueSmartCameras.runtime.keepOpen')}
+        </Text>
+      )}
       {sync.problem === 'offline' ? (
         <XStack gap={8} alignItems="center" role="alert">
           <MaterialIcons name="cloud-off" size={18} color={warning} />

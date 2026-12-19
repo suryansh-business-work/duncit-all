@@ -35,6 +35,17 @@ describe('the host of a tool', () => {
     expect(host.onNavigate).toHaveBeenCalledWith({ to: 'devices' });
   });
 
+  it('logs a part that tries to leave a tool with nowhere to go', () => {
+    const { logger } = makeHost();
+    render(
+      <SmartHost logger={logger}>
+        <Navigates />
+      </SmartHost>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Devices' }));
+    expect(logger.warn).toHaveBeenCalledWith('venue-smart', 'navigate', { to: 'devices' });
+  });
+
   it('refuses a part rendered outside its tool', () => {
     const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(() => render(<Navigates />)).toThrow('useSmartHost: a Venue Smart part was rendered outside its tool (SmartHost is missing).');

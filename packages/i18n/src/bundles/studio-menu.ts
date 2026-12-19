@@ -77,7 +77,7 @@ export const STUDIO_MENU_BUNDLE: NestedCatalogue = {
       smartKitchen: 'Each order the kitchen is making. Tap an order to move it from new to preparing, ready and served.',
       smartTables: 'Your floor plan. See which tables are free, busy or need cleaning, and print a QR code for each table.',
       smartDevices: 'Pair your staff phones and tablets with a six-digit code. Each one gets a job: counter, kitchen, manager or camera.',
-      smartCameras: 'Add phone cameras or your CCTV. The AI runs on the phone itself to count guests and spot busy tables; no video leaves the venue.',
+      smartCameras: 'Add phone cameras or your CCTV. The AI runs on the phone itself to count guests and spot busy tables, and you can watch each camera live. No video is recorded.',
       smartInsights: 'Sales, visitors and busy hours for today, this week, this month or any dates you pick.',
       smartPosSettings: 'Set up your counters, the payment methods you take, discounts and how bills print.',
       venueEarnings: 'What each booking earned you, and the payouts on their way.',

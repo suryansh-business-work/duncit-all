@@ -1,7 +1,8 @@
 /**
  * Venue Smart cameras. The AI runs on the venue's own phones; the server
  * keeps where each camera is and what it watches, and receives only counts
- * and table occupancy — never a frame, a clip, or a camera's password.
+ * and table occupancy — never a clip or a camera's password. Pictures leave the
+ * phone only while the venue watches a camera live (venueLive), and are never kept.
  */
 
 export const CAMERA_KINDS = ['PHONE', 'IP', 'RTSP', 'NVR_CHANNEL'] as const;

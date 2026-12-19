@@ -22,6 +22,8 @@ export interface VenueActor {
   userId?: string;
   /** 'OWNER' for a person; the device's role for a device. */
   role: 'OWNER' | VenueDeviceRole;
+  /** A Venues console editor acting on a venue that is not theirs. */
+  staff?: boolean;
   /** What a change log or a task shows as the actor: "Owner", "Duncit staff" or the device's name. */
   label: string;
 }
@@ -68,7 +70,7 @@ export async function requireVenueActor(
   const isOwner = String(owned.owner_user_id) === user.id;
   const ownedId = owned._id.toHexString();
   await assertPlanForCall(ownedId);
-  return { kind: 'OWNER', venueId: ownedId, userId: user.id, role: 'OWNER', label: isOwner ? 'Owner' : 'Duncit staff' };
+  return { kind: 'OWNER', venueId: ownedId, userId: user.id, role: 'OWNER', ...(isOwner ? { label: 'Owner' } : { staff: true, label: 'Duncit staff' }) };
 }
 
 /** A device acting on its own venue — for the calls only a device makes (heartbeats, counts, occupancy). */

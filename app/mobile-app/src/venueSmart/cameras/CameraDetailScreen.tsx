@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -5,6 +6,7 @@ import { Text, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { anyVenueCameraOn } from '@duncit/utils';
 
+import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { VenueCameraPurpose } from '@/generated/graphql/graphql';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -13,11 +15,13 @@ import type { RootStackParamList } from '@/navigation/types';
 
 import { LoadStates } from '../devices/LoadStates';
 import { VenueSmartPage } from '../devices/VenueSmartPage';
+import { LiveStage } from '../live/LiveStage';
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
+import { useReloadOnReturn } from '../tables/useFloorQuery';
 import { CameraManage } from './CameraManage';
 import { CameraSettingsCard } from './CameraSettingsCard';
 import { CameraSummaryCard } from './CameraSummaryCard';
-import { useCamera, useReloadOnReturn, type CameraDetail } from './useCameras';
+import { useCamera, type CameraDetail } from './useCameras';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
@@ -69,10 +73,12 @@ function SetupRow({ camera, onOpen }: Readonly<{ camera: CameraDetail; onOpen: (
 }
 
 function CameraBody({ id }: Readonly<{ id: string }>) {
+  const { t } = useTranslation();
   const navigation = useNavigation<Navigation>();
   const camera = useCamera(id);
   useReloadOnReturn(camera.retry);
   const data = camera.data;
+  const [more, setMore] = useState(false);
   return (
     <LoadStates state={camera} testID="venue-smart-camera">
       {data ? (
@@ -80,6 +86,7 @@ function CameraBody({ id }: Readonly<{ id: string }>) {
           <Text role="heading" fontSize={22} fontWeight="700" color="$color">
             {data.name}
           </Text>
+          <LiveStage cameraId={id} name={data.name} />
           <CameraSummaryCard camera={data} onSaved={camera.setData} onReload={camera.retry} />
           <SetupRow
             camera={data}
@@ -92,19 +99,31 @@ function CameraBody({ id }: Readonly<{ id: string }>) {
               )
             }
           />
-          <CameraSettingsCard camera={data} onSaved={camera.setData} />
-          <CameraManage
-            camera={data}
-            onSaved={camera.setData}
-            onDeleted={() => navigation.goBack()}
-          />
+          {more ? (
+            <>
+              <CameraSettingsCard camera={data} onSaved={camera.setData} />
+              <CameraManage
+                camera={data}
+                onSaved={camera.setData}
+                onDeleted={() => navigation.goBack()}
+              />
+            </>
+          ) : (
+            <DuncitButton
+              testID="venue-smart-camera-more"
+              label={t('venueSmartCameras.cameras.detail.more')}
+              variant="ghost"
+              fullWidth
+              onPress={() => setMore(true)}
+            />
+          )}
         </YStack>
       ) : null}
     </LoadStates>
   );
 }
 
-/** Venue Smart: one camera — its state, its line or zones, how its AI runs, rename and delete. */
+/** Venue Smart: one camera — its live picture, its state, its line or zones, and the rest behind "More settings". */
 export function CameraDetailScreen() {
   const { t } = useTranslation();
   const isOn = useVenueSmartFlags();

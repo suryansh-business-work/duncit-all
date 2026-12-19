@@ -23,8 +23,10 @@ const mockNavigate = jest.fn();
 const mockCounting = jest.fn();
 let mockFlags: { key: string; enabled: boolean }[] = [];
 let mockFrames: FakeRtspFrames | null = null;
-type Detector = { status: 'loading' | 'ready' | 'failed'; model: unknown };
-let mockDetector: Detector = { status: 'ready', model: {} };
+type Detector = { status: 'loading' | 'ready' | 'failed'; model: unknown; reload: () => void };
+const mockReload = jest.fn();
+let mockDetector: Detector = { status: 'ready', model: {}, reload: mockReload };
+const mockLive = jest.fn();
 let mockStored: Record<string, StoredCredentials> = {};
 let mockDevice: DeviceSession | null = null;
 const mockPump = { add: jest.fn(), remove: jest.fn(), tick: jest.fn() };
@@ -38,6 +40,10 @@ jest.mock('../../../../modules/venue-rtsp-frames', () => ({
 }));
 jest.mock('../model/useDetector', () => ({ useDetectorModel: () => mockDetector }));
 jest.mock('../network/useFramePump', () => ({ useFramePump: () => mockPump }));
+jest.mock('../../live/useLivePublisher', () => ({
+  ...jest.requireActual<object>('../../live/useLivePublisher'),
+  useLivePublisher: (...args: unknown[]) => mockLive(...args),
+}));
 jest.mock('../network/useCameraCredentials', () => ({
   useCameraCredentials: (host: string) => mockStored[host] ?? { loaded: false, credentials: null },
 }));
@@ -80,7 +86,9 @@ beforeEach(() => {
   mockCounting.mockReset().mockReturnValue(networkCounting());
   mockFlags = flags(...ALL_ON);
   mockFrames = fakeRtspFrames();
-  mockDetector = { status: 'ready', model: { runSync: jest.fn() } };
+  mockReload.mockReset();
+  mockLive.mockReset().mockReturnValue({ publisher: null, link: 'server' });
+  mockDetector = { status: 'ready', model: { runSync: jest.fn() }, reload: mockReload };
   mockStored = {
     [NETWORK_DOOR.network.host]: { loaded: true, credentials: SIGN_IN },
     [NETWORK_TABLES.network.host]: { loaded: true, credentials: SIGN_IN },
@@ -109,14 +117,16 @@ describe('ProcessorScreen', () => {
   });
 
   it('waits for the counting model, and says so when it will not load', () => {
-    mockDetector = { status: 'loading', model: undefined };
+    mockDetector = { status: 'loading', model: undefined, reload: mockReload };
     const { unmount } = show();
     expect(screen.getByTestId('venue-smart-processor-model-loading')).toBeTruthy();
     expect(screen.getByText('Getting the counting model ready')).toBeTruthy();
     unmount();
-    mockDetector = { status: 'failed', model: undefined };
+    mockDetector = { status: 'failed', model: undefined, reload: mockReload };
     show();
-    expect(screen.getByText('The counting model did not load')).toBeTruthy();
+    expect(screen.getByText('Counting could not start on this phone')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('venue-smart-processor-model-retry'));
+    expect(mockReload).toHaveBeenCalledTimes(1);
   });
 
   it('lists the CCTV cameras this processor runs whose counting is on', async () => {
@@ -166,6 +176,9 @@ describe('ProcessorScreen', () => {
     serve([NETWORK_DOOR]);
     show();
     expect(await screen.findByText('Not counting')).toBeTruthy();
+    // Nothing runs, so there is nothing to watch and no connection for it.
+    expect(mockLive).toHaveBeenLastCalledWith('device-session-token', false);
+    expect(screen.queryByTestId('venue-smart-runtime-link')).toBeNull();
     fireEvent.press(screen.getByTestId('venue-smart-processor-camera-n1-start'));
     expect(mockCounting).toHaveBeenCalledWith(
       NETWORK_DOOR,
@@ -178,6 +191,10 @@ describe('ProcessorScreen', () => {
       'Counting',
     );
     expect(screen.getByTestId('venue-smart-runtime-in')).toHaveTextContent('7');
+    expect(mockLive).toHaveBeenLastCalledWith('device-session-token', true);
+    expect(screen.getByTestId('venue-smart-runtime-link')).toHaveTextContent(
+      'Live view ready over the internet',
+    );
     fireEvent.press(screen.getByTestId('venue-smart-processor-camera-n1-stop'));
     expect(screen.getByTestId('venue-smart-processor-camera-n1-start')).toBeTruthy();
   });

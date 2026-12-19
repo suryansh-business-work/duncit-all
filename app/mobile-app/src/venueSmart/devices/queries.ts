@@ -26,11 +26,12 @@ export const VenueSmartDevicesDocument = gql(`
   }
 `);
 
-/** A fresh six-digit code that pairs one more device for one role; it works for five minutes. */
+/** A fresh code (as a QR and as six digits) that pairs one more device for one role; it works for five minutes. */
 export const CreateVenueSmartPairingCodeDocument = gql(`
   mutation CreateVenueSmartPairingCode($input: CreateVenuePairingCodeInput!) {
     createVenuePairingCode(input: $input) {
       code
+      qr_data_url
       expires_at
     }
   }

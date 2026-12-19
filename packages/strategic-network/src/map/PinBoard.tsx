@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Box, Menu, MenuItem } from '@mui/material';
 import StarIcon from '@mui/icons-material/Star';
-import { clusterPins, strategicDistanceText, STRATEGIC_TYPE_KEY, type StrategicPin, type StrategicPoint } from '@duncit/utils';
+import { clusterPins, strategicDistanceText, NEARBY_TYPE_KEY, type StrategicPin, type StrategicPoint } from '@duncit/utils';
 import type { PinFrame } from '@duncit/location';
 import { useTranslation, type Translate } from '../i18n';
-import type { Entity, MapNode } from '../types';
+import type { MapAnchor, MapNode } from '../types';
 import ConnectionLines from './ConnectionLines';
 import { ANCHOR_COLOR, ANCHOR_INK } from './mapColors';
 import PinButton from './PinButton';
@@ -23,7 +23,7 @@ const distanceOf = (t: Translate, node: MapNode) => strategicDistanceText(t, nod
 function pinLabel(t: Translate, { items }: StrategicPin<MapNode>): string {
   if (items.length > 1) return t('strategic.map.cluster', { count: items.length });
   const [node] = items;
-  const vars = { name: node.entity.name, type: t(STRATEGIC_TYPE_KEY[node.entity.entity_type]) };
+  const vars = { name: node.entity.name, type: t(NEARBY_TYPE_KEY[node.entity.entity_type]) };
   return typeof node.distance_km === 'number' ? t('strategic.map.pin', { vars: { ...vars, distance: distanceOf(t, node) } }) : t('strategic.map.pinNoDistance', { vars });
 }
 
@@ -39,7 +39,8 @@ const besideStar = (pin: Spot, star: Spot | null) =>
 
 interface Props {
   frame: PinFrame;
-  anchor: Entity;
+  anchor: MapAnchor;
+  centreLabel: string;
   nodes: readonly MapNode[];
   selectedId: string | null;
   onSelect: (id: string) => void;
@@ -47,7 +48,7 @@ interface Props {
 }
 
 /** Everything drawn over the map: the centre, the lines from it, the pins and the list a crowded pin opens. */
-export default function PinBoard({ frame, anchor, nodes, selectedId, onSelect, onZoomTo }: Readonly<Props>) {
+export default function PinBoard({ frame, anchor, centreLabel, nodes, selectedId, onSelect, onZoomTo }: Readonly<Props>) {
   const { t } = useTranslation();
   const [open, setOpen] = useState<{ element: HTMLElement; items: MapNode[] } | null>(null);
 
@@ -106,7 +107,7 @@ export default function PinBoard({ frame, anchor, nodes, selectedId, onSelect, o
       {centre ? (
         <Box
           role="img"
-          aria-label={`${t('strategic.map.anchor')}: ${anchor.name}`}
+          aria-label={`${centreLabel}: ${anchor.name}`}
           data-testid="strategic-anchor-pin"
           style={{ left: centre.x, top: centre.y }}
           sx={{
@@ -135,7 +136,7 @@ export default function PinBoard({ frame, anchor, nodes, selectedId, onSelect, o
         </MenuItem>
         {crowd.map((node) => (
           <MenuItem key={node.entity.id} onClick={() => choose(node.entity.id)}>
-            {t('strategic.map.pin', { vars: { name: node.entity.name, type: t(STRATEGIC_TYPE_KEY[node.entity.entity_type]), distance: distanceOf(t, node) } })}
+            {t('strategic.map.pin', { vars: { name: node.entity.name, type: t(NEARBY_TYPE_KEY[node.entity.entity_type]), distance: distanceOf(t, node) } })}
           </MenuItem>
         ))}
       </Menu>

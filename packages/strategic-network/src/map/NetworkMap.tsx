@@ -2,18 +2,22 @@ import { Alert, Box, Skeleton, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { createLogger } from '@duncit/logs';
 import { useMapsApi } from '@duncit/location';
-import { STRATEGIC_TYPE_TAB_KEY, STRATEGIC_TYPES } from '@duncit/utils';
+import { NEARBY_TYPE_TAB_KEY, STRATEGIC_TYPES, type NearbyType } from '@duncit/utils';
 import { useTranslation } from '../i18n';
-import type { Entity, MapNetwork } from '../types';
+import type { MapAnchor, MapNetwork } from '../types';
 import { ANCHOR_COLOR, typeColor } from './mapColors';
 import MapCanvas from './MapCanvas';
 
 interface Props {
-  anchor: Entity;
+  anchor: MapAnchor;
   network: MapNetwork | undefined;
   radiusKm: number | null;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** The kinds of partner this map can show, for its legend. */
+  types?: readonly NearbyType[];
+  /** What the star is; the research centre unless the screen says otherwise. */
+  centreLabel?: string;
 }
 
 const EMPTY: MapNetwork['nodes'] = [];
@@ -26,12 +30,12 @@ function Dot({ color }: Readonly<{ color: string }>) {
 }
 
 /** What each pin colour means, in words. */
-function Legend() {
+function Legend({ types, centreLabel }: Readonly<{ types: readonly NearbyType[]; centreLabel: string }>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const entries = [
-    { key: 'anchor', color: ANCHOR_COLOR, label: t('strategic.map.anchor') },
-    ...STRATEGIC_TYPES.map((type) => ({ key: type, color: typeColor(theme, type).main, label: t(STRATEGIC_TYPE_TAB_KEY[type]) })),
+    { key: 'anchor', color: ANCHOR_COLOR, label: centreLabel },
+    ...types.map((type) => ({ key: type, color: typeColor(theme, type).main, label: t(NEARBY_TYPE_TAB_KEY[type]) })),
   ];
   return (
     <Stack direction="row" component="ul" sx={{ flexWrap: 'wrap', columnGap: 2, rowGap: 0.5, listStyle: 'none', m: 0, p: 0 }} data-testid="strategic-map-legend">
@@ -61,8 +65,9 @@ function MapNotes({ network }: Readonly<{ network: MapNetwork }>) {
 }
 
 /** The partners around one research centre. The table beside it always holds the same matches, so nothing depends on the map. */
-export default function NetworkMap({ anchor, network, radiusKm, selectedId, onSelect }: Readonly<Props>) {
+export default function NetworkMap({ anchor, network, radiusKm, selectedId, onSelect, types = STRATEGIC_TYPES, centreLabel }: Readonly<Props>) {
   const { t } = useTranslation();
+  const star = centreLabel ?? t('strategic.map.anchor');
   const state = useMapsApi(logMapFailure);
   const centre = typeof anchor.lat === 'number' && typeof anchor.lng === 'number' ? { lat: anchor.lat, lng: anchor.lng } : null;
 
@@ -70,14 +75,14 @@ export default function NetworkMap({ anchor, network, radiusKm, selectedId, onSe
   if (state.kind === 'loading') body = <Skeleton variant="rectangular" sx={{ position: 'absolute', inset: 0, height: 'auto' }} data-testid="strategic-map-loading" />;
   else if (state.kind === 'no-key') body = <Alert severity="info">{t('strategic.map.noKey')}</Alert>;
   else if (state.kind === 'failed') body = <Alert severity="warning">{t('strategic.map.failed')}</Alert>;
-  else if (centre) body = <MapCanvas maps={state.maps} anchor={anchor} centre={centre} nodes={network?.nodes ?? EMPTY} radiusKm={radiusKm} selectedId={selectedId} onSelect={onSelect} />;
+  else if (centre) body = <MapCanvas maps={state.maps} anchor={anchor} centreLabel={star} centre={centre} nodes={network?.nodes ?? EMPTY} radiusKm={radiusKm} selectedId={selectedId} onSelect={onSelect} />;
   else body = <Alert severity="info">{t('strategic.map.noAnchor')}</Alert>;
 
   const drawn = state.kind === 'loading' || (state.kind === 'ready' && centre !== null);
   return (
     <Stack spacing={1} data-testid="strategic-map">
       <Box sx={{ position: 'relative', height: (theme) => (drawn ? theme.spacing(52) : 'auto'), borderRadius: 1, overflow: 'hidden' }}>{body}</Box>
-      {drawn ? <Legend /> : null}
+      {drawn ? <Legend types={types} centreLabel={star} /> : null}
       {network ? <MapNotes network={network} /> : null}
     </Stack>
   );

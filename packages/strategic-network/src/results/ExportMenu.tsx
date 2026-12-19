@@ -8,15 +8,25 @@ import type { StrategicExport, StrategicExportFormat } from '@duncit/gql-types';
 import { downloadBase64File } from '@duncit/utils';
 import { answerOf, attempt } from '../attempt';
 import { useTranslation } from '../i18n';
+import { NEARBY_EXPORT } from '../nearby/nearbyQueries';
 import { STRATEGIC_EXPORT } from '../queries';
+
+type File = Pick<StrategicExport, 'base64' | 'filename' | 'mime_type' | 'count' | 'total'>;
+
+/** A researched network, or a nearby list: each has its own report. */
+const REPORTS = {
+  network: { query: STRATEGIC_EXPORT, pick: (data: Record<string, File>) => data.strategicExport },
+  nearby: { query: NEARBY_EXPORT, pick: (data: Record<string, File>) => data.strategicNearbyExport },
+} as const;
 
 interface Props {
   /** The same matches the table shows. */
-  variables: { anchor_id: string; job_id: string | null; query: object | null };
+  variables: { anchor_id: string; job_id?: string | null; query: object | null };
+  report?: keyof typeof REPORTS;
 }
 
 /** The table's matches as a file. It is made for this person and downloaded straight away; no link to it exists. */
-export default function ExportMenu({ variables }: Readonly<Props>) {
+export default function ExportMenu({ variables, report = 'network' }: Readonly<Props>) {
   const { t } = useTranslation();
   const client = useApolloClient();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -26,8 +36,8 @@ export default function ExportMenu({ variables }: Readonly<Props>) {
     setAnchor(null);
     setBusy(true);
     await attempt(async () => {
-      const result = await client.query<{ strategicExport: StrategicExport }>({ query: STRATEGIC_EXPORT, variables: { ...variables, format }, fetchPolicy: 'no-cache' });
-      const file = answerOf(result).strategicExport;
+      const { query, pick } = REPORTS[report];
+      const file = pick(answerOf(await client.query<Record<string, File>>({ query, variables: { ...variables, format }, fetchPolicy: 'no-cache' })));
       downloadBase64File(file.base64, file.filename, file.mime_type);
       notifySuccess(t('strategic.actions.exported', { vars: { count: file.count, total: file.total } }));
     });

@@ -6,11 +6,13 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
 import type { RtspFramesModule } from '../../../../modules/venue-rtsp-frames';
+import type { LivePublisher } from '../../live/livePublisher';
 import type { CameraCredentials } from '../lan/rtsp';
 import type { FramePump } from '../network/framePump';
 import type { ReachableCamera } from '../network/networkCamera';
 import { canTryAgain, NETWORK_STATUS_COPY, STREAM_PROBLEM_KEY } from '../network/networkStatus';
 import { useNetworkCounting } from '../network/useNetworkCounting';
+import { useNetworkLive } from '../network/useNetworkLive';
 import { CountsBoard } from '../screens/CountsBoard';
 import { SyncNote } from '../screens/SyncNote';
 
@@ -20,6 +22,7 @@ interface Props {
   credentials: CameraCredentials;
   frames: RtspFramesModule;
   pump: FramePump;
+  publisher: LivePublisher | null;
   onStop: () => void;
   /** Opens the camera's page to put its password right on this phone. */
   onFixPassword: () => void;
@@ -36,12 +39,14 @@ export function RunningCamera({
   credentials,
   frames,
   pump,
+  publisher,
   onStop,
   onFixPassword,
 }: Readonly<Props>) {
   const { t } = useStudioCopy();
   const colors = useThemeColors();
   const counting = useNetworkCounting(camera, token, credentials, frames, pump);
+  const watching = useNetworkLive(frames, publisher, camera.id, counting.streaming);
   const status = NETWORK_STATUS_COPY[counting.status];
   const testID = `venue-smart-processor-camera-${camera.id}`;
   // Why it is not counting, while that is the news (a stream that came back has none).
@@ -82,8 +87,13 @@ export function RunningCamera({
           onPress={counting.retry}
         />
       ) : null}
+      {watching ? (
+        <Text testID={`${testID}-watching`} role="status" fontSize={14} color="$color">
+          {t('venueSmartCameras.live.watching')}
+        </Text>
+      ) : null}
       <CountsBoard camera={camera} view={counting.view} />
-      <SyncNote sync={counting.sync} power={counting.power} fps={counting.fps} />
+      <SyncNote sync={counting.sync} power={counting.power} />
       <DuncitButton
         testID={`${testID}-stop`}
         label={t('venueSmartCameras.processor.stop')}

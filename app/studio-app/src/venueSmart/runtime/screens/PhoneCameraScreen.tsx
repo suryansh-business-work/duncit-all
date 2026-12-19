@@ -20,6 +20,8 @@ const TEST_ID = 'venue-smart-runtime';
 function RuntimeBody({ device }: Readonly<{ device: DeviceSession | null }>) {
   const { t } = useStudioCopy();
   const [cameraId, setCameraId] = useState<string | null>(null);
+  // Stopped by hand: the camera waits for a tap instead of starting by itself again.
+  const [stopped, setStopped] = useState(false);
   if (!device) {
     return (
       <EmptyState
@@ -46,16 +48,27 @@ function RuntimeBody({ device }: Readonly<{ device: DeviceSession | null }>) {
         key={cameraId}
         cameraId={cameraId}
         token={device.token}
-        onStop={() => setCameraId(null)}
+        onStop={() => {
+          setStopped(true);
+          setCameraId(null);
+        }}
       />
     );
   }
-  return <CameraPicker venueId={device.venueId} token={device.token} onPick={setCameraId} />;
+  return (
+    <CameraPicker
+      venueId={device.venueId}
+      token={device.token}
+      startAlone={!stopped}
+      onPick={setCameraId}
+    />
+  );
 }
 
 /**
  * "Use this phone as a camera". On a phone paired as a camera it is the
- * Camera tab: pick the camera this phone is, then count with it. Anywhere
+ * Camera tab: the camera this phone is starts by itself (with several, it asks
+ * which one). Anywhere
  * else it says how to pair the phone first (counting needs the phone's own
  * device session, never an owner's sign-in).
  */

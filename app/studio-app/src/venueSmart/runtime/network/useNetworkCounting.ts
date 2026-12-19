@@ -71,10 +71,11 @@ export function useNetworkCounting(
   return {
     status: networkStatusOf(lease.lease, stream.state),
     problem: stream.problem,
+    /** Pictures are coming from the camera. */
+    streaming,
     view: pipeline.view,
     sync,
     power,
-    fps,
     retry,
   };
 }

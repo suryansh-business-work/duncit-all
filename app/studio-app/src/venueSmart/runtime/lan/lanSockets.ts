@@ -1,5 +1,6 @@
 import { NativeModules } from 'react-native';
 
+import { tcpSockets, type TcpConnection } from '../../live/tcp';
 import { takeResponse } from './rtsp';
 import { WS_DISCOVERY_ADDRESS, WS_DISCOVERY_PORT } from './wsDiscovery';
 
@@ -54,9 +55,8 @@ export async function openRtsp(
   port: number,
   timeoutMs: number,
 ): Promise<RtspConnection> {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy native-only module
-  const tcp: typeof import('react-native-tcp-socket') = require('react-native-tcp-socket');
-  const TcpSocket = tcp.default;
+  const tcp = tcpSockets();
+  if (!tcp) throw new Error('no local sockets in this build');
   let received = '';
   let waiting: { resolve: (text: string) => void; reject: (error: Error) => void } | null = null;
   const settle = (outcome: { text: string } | { error: Error }) => {
@@ -66,30 +66,28 @@ export async function openRtsp(
     if ('text' in outcome) pending.resolve(outcome.text);
     else pending.reject(outcome.error);
   };
-  const socket = await new Promise<ReturnType<typeof TcpSocket.createConnection>>(
-    (resolve, reject) => {
-      const created = TcpSocket.createConnection({ host, port }, () => {
-        clearTimeout(timer);
-        resolve(created);
-      });
-      const timer = setTimeout(() => {
-        created.destroy();
-        reject(new Error('connect timeout'));
-      }, timeoutMs);
-      created.on('error', (error: Error) => {
-        clearTimeout(timer);
-        reject(error);
-        settle({ error });
-      });
-      created.on('data', (chunk: string | { toString: (encoding: 'utf8') => string }) => {
-        received += typeof chunk === 'string' ? chunk : chunk.toString('utf8');
-        const whole = takeResponse(received);
-        if (!whole) return;
-        received = whole.rest;
-        settle({ text: whole.response });
-      });
-    },
-  );
+  const socket = await new Promise<TcpConnection>((resolve, reject) => {
+    const created = tcp.createConnection({ host, port }, () => {
+      clearTimeout(timer);
+      resolve(created);
+    });
+    const timer = setTimeout(() => {
+      created.destroy();
+      reject(new Error('connect timeout'));
+    }, timeoutMs);
+    created.on('error', (error: Error) => {
+      clearTimeout(timer);
+      reject(error);
+      settle({ error });
+    });
+    created.on('data', (chunk: string | { toString: (encoding: 'utf8') => string }) => {
+      received += typeof chunk === 'string' ? chunk : chunk.toString('utf8');
+      const whole = takeResponse(received);
+      if (!whole) return;
+      received = whole.rest;
+      settle({ text: whole.response });
+    });
+  });
   return {
     exchange: (request) =>
       new Promise<string>((resolve, reject) => {

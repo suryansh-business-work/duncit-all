@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -39,25 +40,36 @@ function PickRow({ camera, onPick }: Readonly<{ camera: RuntimeCameraItem; onPic
         <Text fontSize={13} color="$muted" numberOfLines={1}>
           {camera.area ? `${what} · ${camera.area}` : what}
         </Text>
-        <CameraStatus
-          status={camera.status}
-          testID={`venue-smart-runtime-pick-${camera.id}-status`}
-        />
+        <CameraStatus camera={camera} testID={`venue-smart-runtime-pick-${camera.id}-status`} />
       </YStack>
       <MaterialIcons name="chevron-right" size={20} color={muted} />
     </XStack>
   );
 }
 
-/** Which of the venue's phone cameras this phone is: the owner chose this phone for each of them. */
+/**
+ * Which of the venue's phone cameras this phone is: the owner chose this phone
+ * for each of them. With only one there is nothing to ask: while `startAlone`
+ * it is picked at once.
+ */
 export function CameraPicker({
   venueId,
   token,
+  startAlone,
   onPick,
-}: Readonly<{ venueId: string; token: string; onPick: (id: string) => void }>) {
+}: Readonly<{
+  venueId: string;
+  token: string;
+  startAlone: boolean;
+  onPick: (id: string) => void;
+}>) {
   const { t } = useStudioCopy();
   const cameras = useRuntimeCameras(venueId, token);
   const list = cameras.data ?? [];
+  const only = startAlone && list.length === 1 ? list[0]?.id : undefined;
+  useEffect(() => {
+    if (only) onPick(only);
+  }, [only, onPick]);
   return (
     <LoadStates state={cameras} testID="venue-smart-runtime-pick">
       {list.length === 0 ? (

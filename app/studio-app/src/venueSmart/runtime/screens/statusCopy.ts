@@ -22,6 +22,7 @@ export const STATUS_COPY: Readonly<Record<CountingStatus, StatusCopy>> = {
   leaseLost: { key: `${KEY}.leaseLost`, icon: 'phonelink-erase', tone: 'warning' },
   noPermission: { key: `${KEY}.noPermission`, icon: 'no-photography', tone: 'danger' },
   modelFailed: { key: `${KEY}.modelFailed`, icon: 'error-outline', tone: 'danger' },
+  notSetUp: { key: `${KEY}.notSetUp`, icon: 'gesture', tone: 'warning' },
   off: { key: `${KEY}.off`, icon: 'toggle-off', tone: 'muted' },
   signedOut: { key: `${KEY}.signedOut`, icon: 'logout', tone: 'danger' },
 };

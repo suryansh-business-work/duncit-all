@@ -1,8 +1,9 @@
 # Venue Smart camera runtime
 
-Counts people at a door line and table zones on the phone itself. No video,
-picture or frame leaves the phone and nothing is stored on disk: frames live in
-memory for one detection, and only batched counts reach the server.
+Counts people at a door line and table zones on the phone itself. Nothing is
+stored on disk: frames live in memory for one detection, and only batched counts
+are saved by the server. While the owner watches live (`../live`), small pictures
+are also sent to them, and to nobody else; they are never recorded.
 
 ## Model
 
@@ -25,8 +26,11 @@ frame, so a different file fails with "model failed" instead of counting wrongly
    focus/app-active gates. `session/useCountingCore` holds the camera lease (`lease/`),
    the outbox, the battery-aware fps and the counting pipeline; the phone path and the
    CCTV path below both run through it.
-2. `model/useDetector` loads the model with react-native-fast-tflite and runs it in a
-   VisionCamera frame worklet (`model/detectFrame` scales the frame to 320 x 320).
+2. `model/useDetector` loads the model with react-native-fast-tflite (as a file: an
+   installed app cannot open it by its resource name) and runs it in a VisionCamera frame
+   worklet. `model/readFrame` converts each frame once, natively, for the live picture and
+   for `model/detectFrame`, which resizes it to 320 x 320 natively and packs it as RGB.
+   The camera itself never waits for the model: the preview shows while it loads.
 3. `pipeline/useCountingPipeline` hands each frame's numbers to
    `@duncit/venue-vision` (ByteTrack, line crossing, table zones) and seals batches.
 4. `sync/` keeps sealed batches in a small on-device outbox and sends them with
@@ -36,7 +40,11 @@ frame, so a different file fails with "model failed" instead of counting wrongly
 ## Native pieces
 
 - `react-native-vision-camera` + `react-native-vision-camera-worklets`: frames.
-- `react-native-fast-tflite`: LiteRT on the device.
+- `react-native-fast-tflite`: LiteRT on the device, with `patches/react-native-fast-tflite+3.0.1.patch`.
+  The published plugin runs the model on one thread without XNNPACK, which takes over a
+  second a frame on a slow phone; the patch gives it four threads and, on Android, the
+  XNNPACK kernels that LiteRT ships with (it falls back to the plain ones if they refuse).
+  Drop the patch when the plugin sets both by itself.
 - `react-native-jsi-udp`, `react-native-tcp-socket` (`lan/`): ONVIF WS-Discovery and the
   RTSP sign-in check.
 - `modules/venue-rtsp-frames` (local Expo module, Android only): opens RTSP streams with
@@ -73,9 +81,23 @@ Limits:
 - The frame is stretched to 320 x 320, as on the phone path (no letterbox). H.264
   streams are the safe choice; a codec the phone cannot decode is reported as such.
 
+## Live view
+
+`../live` lets the owner (or a manager device) watch this camera on another phone:
+
+1. `useLivePublisher` tells Duncit that the camera runs, over the `/venue-live` socket, and
+   opens a small server on the phone's Wi-Fi address (`lanServer`) with a fresh key.
+2. A viewer on the same Wi-Fi connects straight to it (`lanViewer`); every packet is sealed
+   with AES-256-GCM (`lanSeal`), and Duncit gives the key only to people it allows to watch.
+3. Anybody else gets the pictures through Duncit, unless the venue chose "Only our Wi-Fi".
+
+Pictures are made only while somebody watches (up to 8 a second on the Wi-Fi, 4 through
+Duncit), and watching stops by itself after ten minutes.
+
 ## Privacy
 
-No video, picture or frame leaves the phone or is written to disk. The native module
+No video or picture is written to disk, here or at Duncit. A picture leaves the phone only
+while the venue watches live, and the camera screen says so. The native module
 keeps only the latest frame of each stream in memory, and the JS reads it into one
 reused buffer for one detection.
 

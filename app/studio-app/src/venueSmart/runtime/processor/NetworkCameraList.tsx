@@ -8,8 +8,10 @@ import { LoadStates } from '@/venueSmart/devices/LoadStates';
 import type { RtspFramesModule } from '../../../../modules/venue-rtsp-frames';
 import type { DeviceSession } from '../../device/deviceSession';
 import { isReachable } from '../network/networkCamera';
+import { useLivePublisher } from '../../live/useLivePublisher';
 import { useFramePump, type PumpModel } from '../network/useFramePump';
 import { useNetworkCameras } from '../useRuntimeCameras';
+import { LiveLine } from '../screens/LiveLine';
 import { NetworkCameraRow } from './NetworkCameraRow';
 
 interface Props {
@@ -30,6 +32,8 @@ export function NetworkCameraList({ device, frames, model, purposes }: Readonly<
   const cameras = useNetworkCameras(device.venueId, device.token);
   const pump = useFramePump(frames, model);
   const [running, setRunning] = useState<readonly string[]>([]);
+  // One connection for every camera this phone runs.
+  const { publisher, link } = useLivePublisher(device.token, running.length > 0);
   const list = (cameras.data ?? [])
     .filter(isReachable)
     .filter((camera) => purposes.includes(camera.purpose));
@@ -51,6 +55,7 @@ export function NetworkCameraList({ device, frames, model, purposes }: Readonly<
           <Text fontSize={13} color="$muted">
             {t('venueSmartCameras.processor.privacy')}
           </Text>
+          {running.length > 0 ? <LiveLine link={link} watching={false} /> : null}
           {list.map((camera) => (
             <NetworkCameraRow
               key={camera.id}
@@ -58,6 +63,7 @@ export function NetworkCameraList({ device, frames, model, purposes }: Readonly<
               token={device.token}
               frames={frames}
               pump={pump}
+              publisher={publisher}
               running={running.includes(camera.id)}
               canStart={!full}
               onStart={() => setRunning((ids) => [...ids, camera.id])}

@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Linking } from 'react-native';
 import {
   CameraView,
@@ -46,9 +46,9 @@ function Ask({
 
 /**
  * Scans one code (expo-camera; QR codes only unless `codes` names others) and
- * hands the first one read to `onScanned`; the frames never leave the phone. Asks for the camera first,
- * and once it is refused for good, points to the phone's settings. Typing
- * instead is always one tap away.
+ * hands the first one read to `onScanned`; the frames never leave the phone. It asks
+ * for the camera by itself, once, and points to the phone's settings when it is
+ * refused for good. Typing instead is always one tap away.
  */
 export function QrScanner({
   copy,
@@ -65,6 +65,13 @@ export function QrScanner({
   onClose: () => void;
 }>) {
   const [permission, requestPermission] = useCameraPermissions();
+  const asked = useRef(false);
+  const mayAsk = permission !== null && !permission.granted && permission.canAskAgain;
+  useEffect(() => {
+    if (!mayAsk || asked.current) return;
+    asked.current = true;
+    fireAndForget(requestPermission());
+  }, [mayAsk, requestPermission]);
   // The camera reports the same code on every frame: only the first one counts.
   const read = useRef(false);
   const scanned = ({ data }: BarcodeScanningResult) => {

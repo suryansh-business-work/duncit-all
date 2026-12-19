@@ -74,11 +74,11 @@ export function useFloorAction(where: string) {
  * Reload when the screen comes back into view (the owner changed a table on
  * its own page and went back), never on the first view: that one has its load.
  */
-export function useReloadOnReturn(reload: () => Promise<void>) {
+export function useReloadOnReturn(reload: () => void | Promise<void>) {
   const focused = useIsFocused();
   const wasFocused = useRef(focused);
   useEffect(() => {
-    if (focused && !wasFocused.current) fireAndForget(reload());
+    if (focused && !wasFocused.current) fireAndForget(Promise.resolve(reload()));
     wasFocused.current = focused;
   }, [focused, reload]);
 }

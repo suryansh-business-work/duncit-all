@@ -8,7 +8,10 @@ import { z } from 'zod';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import { FormTextField } from '@/components/FormTextField';
-import { VenueDeviceRole } from '@/generated/graphql/graphql';
+import {
+  VenueDeviceRole,
+  type CreateVenueSmartPairingCodeMutation,
+} from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -21,6 +24,7 @@ import { useVenueSmartAction } from './useVenueSmartAction';
 
 const addSchema = (t: (key: string) => string) =>
   makeVenueDeviceNameSchema(t).extend({ role: z.enum(VenueDeviceRole) });
+type PairingCode = CreateVenueSmartPairingCodeMutation['createVenuePairingCode'];
 type AddForm = z.input<ReturnType<typeof addSchema>>;
 
 interface Props {
@@ -32,12 +36,12 @@ interface Props {
 
 /**
  * "Add a device": what the new phone or tablet will do and its name, then a
- * big six-digit code with its countdown and the one line to follow on the
- * other phone. The owner never sees a device's session.
+ * big QR (and the six digits behind it) with its countdown and the one line to
+ * follow on the other phone. The owner never sees a device's session.
  */
 export function AddDeviceDialog({ open, venueId, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [code, setCode] = useState<{ code: string; expires_at: string } | null>(null);
+  const [code, setCode] = useState<PairingCode | null>(null);
   const action = useVenueSmartAction('createPairingCode', t('venueSmartCameras.common.saveFailed'));
   const schema = useMemo(() => addSchema(t), [t]);
   const defaults: AddForm = {
@@ -91,7 +95,7 @@ export function AddDeviceDialog({ open, venueId, onClose }: Readonly<Props>) {
     >
       <YStack gap={16}>
         {code ? (
-          <PairingCodeView code={code.code} expiresAt={code.expires_at} />
+          <PairingCodeView pairing={code} />
         ) : (
           <>
             <Controller

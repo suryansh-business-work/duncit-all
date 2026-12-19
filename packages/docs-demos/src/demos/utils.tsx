@@ -30,6 +30,7 @@ import { venueBookingDemos } from './utils/venue-booking';
 import { healthAppealDemos } from './utils/health-appeal';
 import { askDuncitDemos } from './utils/ask-duncit';
 import { venueKitDemos } from './utils/venue-kit';
+import { strategicNearbyDemos } from './utils/strategic-nearby';
 import { venueLiveDemos } from './utils/venue-live';
 import { venuePlansDemos } from './utils/venue-plans';
 import { screenScrollDemos } from './utils/screen-scroll';
@@ -75,6 +76,7 @@ export default defineDemos('utils', [
   ...venueBookingDemos,
   ...askDuncitDemos,
   ...venueKitDemos,
+  ...strategicNearbyDemos,
   ...venueLiveDemos,
   ...venuePlansDemos,
   ...screenScrollDemos,

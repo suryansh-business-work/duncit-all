@@ -1550,6 +1550,24 @@ city / area within the radius. `makeLeadEvidenceSchema(t)` with `LEAD_EVIDENCE_S
 and URL limits, `leadEvidenceDefaults` and `leadEvidenceDecision`: what a person records against a
 Quality Score criterion (a source link or a note, and whether it is verified).
 
+### Strategic Nearby Mapping — `strategic-nearby`
+
+Onboarding › Strategic Onboarding, the lead Nearby tab in the CRM portal and the Duncit CRM app:
+
+- `makeNearbyMapSchema(t)` with `nearbyMapDefaults(map)`: which address to look around, a radius
+  inside `NEARBY_RADIUS`, and at least one type to look for.
+- `makeNearbySettingsSchema(t)` with `NEARBY_EVERY_DAYS` (1 to 90): the automatic update, its time
+  of day and the radius a new list starts with.
+- `makeStrategicShortlistSchema(t)` with `STRATEGIC_SHORTLIST_LIMITS` and
+  `strategicShortlistDefaults`: a shortlist's name and note.
+
+```ts
+import { makeNearbyMapSchema } from '@duncit/forms/schemas';
+
+makeNearbyMapSchema(t).safeParse({ centre_key: '', radius_km: 5, types: ['VENUE'] }).success; // false
+makeNearbyMapSchema(t).safeParse({ centre_key: 'event-1', radius_km: 7.5, types: ['VENUE'] }).success; // true
+```
+
 ### CRM Move leads — `move-leads`
 
 CRM › Tools › Move leads, in the CRM portal and the Duncit CRM app: `makeMoveLeadsSchema(t)` asks for

@@ -3,6 +3,7 @@ import { useFloorCopy } from '@duncit/venue-smart/common';
 import { VenueSmartCamera } from '@duncit/venue-smart/cameras';
 import DetailFrame from '../venue-smart-common/DetailFrame';
 import { useVenueSmartHost } from '../venue-smart-common/useVenueSmartHost';
+import { venueLiveServer } from '../venue-smart-common/venueLiveServer';
 
 /** /venues/smart/cameras/:id: one camera's own page (@duncit/venue-smart/cameras). */
 export default function VenueSmartCameraPage() {
@@ -17,7 +18,7 @@ export default function VenueSmartCameraPage() {
       backLabel={t('venueSmartWebFloor.nav.backToCameras')}
       testId="venue-smart-camera"
     >
-      <VenueSmartCamera cameraId={id} {...host} />
+      <VenueSmartCamera cameraId={id} live={venueLiveServer} {...host} />
     </DetailFrame>
   );
 }

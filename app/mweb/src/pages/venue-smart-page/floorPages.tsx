@@ -8,6 +8,7 @@ import DateField from '../../components/DateField';
 import DetailFrame from './DetailFrame';
 import SmartFrame from './SmartFrame';
 import { useVenueSmartHost } from './useVenueSmartHost';
+import { venueLiveServer } from './venueLiveServer';
 
 /** /venues/smart/tables: the picked venue's floor plan (@duncit/venue-smart/tables). */
 export function VenueSmartTablesPage() {
@@ -49,7 +50,7 @@ export function VenueSmartCamerasPage() {
   const host = useVenueSmartHost();
   return (
     <SmartFrame option="smart-cameras" info={t('venueSmartWebFloor.nav.camerasHint')}>
-      {(venueId) => <VenueSmartCameras venueId={venueId} {...host} />}
+      {(venueId) => <VenueSmartCameras venueId={venueId} live={venueLiveServer} {...host} />}
     </SmartFrame>
   );
 }
@@ -61,7 +62,7 @@ export function VenueSmartCameraPage() {
   const host = useVenueSmartHost();
   return (
     <DetailFrame title={t('venueSmartCameras.cameras.detail.title')} info={t('venueSmartWebFloor.nav.cameraHint')} backTo="/venues/smart/cameras" testId="venue-smart-camera">
-      <VenueSmartCamera cameraId={id} {...host} />
+      <VenueSmartCamera cameraId={id} live={venueLiveServer} {...host} />
     </DetailFrame>
   );
 }

@@ -38,6 +38,7 @@ vi.mock('@duncit/venue-food', () => ({
   VenueFoodCoupons: () => null,
 }));
 vi.mock('@duncit/venue-rentals', () => ({ VenueRentalDesk: () => null }));
+vi.mock('@duncit/venue-smart/cameras', () => ({ AdminVenueLive: () => null }));
 vi.mock('@duncit/venue-smart/plans', () => ({ AdminVenuePlan: () => null }));
 vi.mock('@duncit/user-context', () => ({ useUserData: () => ({ user: captured.roles ? { roles: captured.roles } : null }) }));
 vi.mock('@duncit/buttons', () => ({ DuncitButton: () => null }));
@@ -51,6 +52,7 @@ vi.mock('@duncit/shell', () => ({
 import { VenueFoodCoupons, VenueFoodDashboard, VenueFoodMenu, VenueFoodOrders } from '@duncit/venue-food';
 import { VenueRentalDesk } from '@duncit/venue-rentals';
 import { BannerKitPanel, PodBannersPanel } from '@duncit/shell';
+import { AdminVenueLive } from '@duncit/venue-smart/cameras';
 import { AdminVenuePlan } from '@duncit/venue-smart/plans';
 import VenueRecordPage from '../../src/VenueRecordPage';
 
@@ -67,6 +69,13 @@ const elementOf = (tab: ExtraTab): ReactElement<Record<string, unknown>> => {
   const node = tab.render();
   if (!isValidElement<Record<string, unknown>>(node)) throw new Error(`tab ${tab.value} did not render an element`);
   return node;
+};
+
+/** The Plan & usage tab: how the live camera picture travels, then the plan. */
+const planTabOf = (venueId: string) => {
+  const stack = elementOf(tabsFor({ id: venueId, offers_food: false })[0]);
+  const [live, plan] = stack.props.children as ReactElement<Record<string, unknown>>[];
+  return { key: stack.key, live, plan };
 };
 
 beforeEach(() => {
@@ -160,15 +169,21 @@ describe('VenueRecordPage', () => {
   });
 
   it('opens the venue’s plan with its POS link on the Partners console, and money only for those who may record it', () => {
-    const plan = elementOf(tabsFor({ id: 'v4', offers_food: false })[0]);
+    const { key, plan } = planTabOf('v4');
     expect(plan.type).toBe(AdminVenuePlan);
-    expect(plan.key).toBe('v4');
+    expect(key).toBe('v4');
     expect(plan.props).toEqual({ venueId: 'v4', posOrigin: 'http://localhost:2005', canRecord: true, logger: 'venues-logger' });
 
     captured.roles = ['ALL_VENUES_ACCESS'];
-    expect(elementOf(tabsFor({ id: 'v4', offers_food: false })[0]).props).toMatchObject({ canRecord: false });
+    expect(planTabOf('v4').plan.props).toMatchObject({ canRecord: false });
     captured.roles = undefined;
-    expect(elementOf(tabsFor({ id: 'v4', offers_food: false })[0]).props).toMatchObject({ canRecord: false });
+    expect(planTabOf('v4').plan.props).toMatchObject({ canRecord: false });
+  });
+
+  it('lets staff choose how the venue’s live camera picture travels, above the plan', () => {
+    const { live } = planTabOf('v4');
+    expect(live.type).toBe(AdminVenueLive);
+    expect(live.props).toEqual({ venueId: 'v4', logger: 'venues-logger' });
   });
 
   it('opens the rental desk as an admin for the venue', () => {

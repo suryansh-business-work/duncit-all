@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { Link as RouterLink } from 'react-router';
+import { Stack } from '@mui/material';
 import {
   VenueDetailsPage,
   useConsoleAccess,
@@ -17,6 +18,7 @@ import {
   type FoodAccountMode,
 } from '@duncit/venue-food';
 import { VenueRentalDesk } from '@duncit/venue-rentals';
+import { AdminVenueLive } from '@duncit/venue-smart/cameras';
 import { AdminVenuePlan } from '@duncit/venue-smart/plans';
 import { useUserData } from '@duncit/user-context';
 import { canRecordVenuePlanPayment } from '@duncit/utils';
@@ -36,7 +38,8 @@ const OWNER_ACCOUNT: FoodAccountMode = { kind: 'status' };
  * The menu tab is there for every venue, because it is where food is switched
  * on; an editor may also change the GST number on the food invoices there.
  * Plan & usage is the venue's yearly plan: its payment, its POS link, what it
- * used and what its AI cost (@duncit/venue-smart/plans).
+ * used and what its AI cost (@duncit/venue-smart/plans). Above it is how the
+ * venue's live camera picture travels: Wi-Fi first, only Wi-Fi, or off.
  * The Rented Items tab is the venue's rental desk (@duncit/venue-rentals).
  * Cancelling an order refunds the guest, which the server keeps to the platform
  * governors (and the owner), so a console editor is not offered the button.
@@ -52,7 +55,10 @@ export default function VenueRecordPage() {
         value: 'plan',
         label: t('venuePlans.console.tab'),
         render: () => (
-          <AdminVenuePlan key={venue.id} venueId={venue.id} posOrigin={urlConfigs.partnersAppUrl} canRecord={canRecord} logger={logs.portal.venues} />
+          <Stack key={venue.id} spacing={2.5}>
+            <AdminVenueLive venueId={venue.id} logger={logs.portal.venues} />
+            <AdminVenuePlan venueId={venue.id} posOrigin={urlConfigs.partnersAppUrl} canRecord={canRecord} logger={logs.portal.venues} />
+          </Stack>
         ),
       },
       {

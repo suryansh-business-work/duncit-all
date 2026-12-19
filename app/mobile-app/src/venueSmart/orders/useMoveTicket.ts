@@ -28,11 +28,11 @@ export function useMoveTicket(reload: () => Promise<void>) {
       try {
         await moveTicket(card.id, next);
         await reload();
-      } catch (failure: unknown) {
-        const conflict = isConflict(failure);
+      } catch (error_: unknown) {
+        const conflict = isConflict(error_);
         logs.mobileApp.warn(ORDERS_LOG, 'moveTicket', {
-          code: errorCode(failure),
-          message: toErrorMessage(failure, ''),
+          code: errorCode(error_),
+          message: toErrorMessage(error_, ''),
           to: next,
         });
         const key = conflict ? 'venueSmartOrders.move.conflict' : 'venueSmartOrders.move.failed';

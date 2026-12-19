@@ -319,6 +319,10 @@ export function isIsoCountryCode(value: string): boolean;
 export const ISO_CURRENCY_CODE: RegExp;
 /** Currency-code shape check. */
 export function isIsoCurrencyCode(value: string): boolean;
+/** A time of day on a 24-hour clock, `00:00` to `23:59`, always two digits each side. */
+export const CLOCK_TIME: RegExp;
+/** Time-of-day shape check. */
+export function isClockTime(value: string): boolean;
 /** A Venue Smart table's name (`T1`, `Patio 2`): letters, digits, spaces, `-`, `_`; starts with a letter or digit. Trim first; cap 12 separately. */
 export const VENUE_TABLE_LABEL: RegExp;
 /** Table-name shape check. */

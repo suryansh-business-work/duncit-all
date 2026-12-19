@@ -27,6 +27,7 @@ import { leadMediaTab } from '../../components/lead-media/leadMediaTab';
 import { leadVerificationTab } from '../../components/lead-verification-tab/leadVerificationTab';
 import { leadExternalSurveysTab } from '../../components/external-surveys/leadExternalSurveysTab';
 import { leadQualityTab } from '../../components/lead-quality-tab';
+import { nearbyTab } from '../../components/strategic-network/nearbyTab';
 import { strategicNetworkTab } from '../../components/strategic-network/strategicNetworkTab';
 import { profileRows } from './prospectDetails';
 
@@ -106,6 +107,7 @@ export function buildProspectLeadTabs(
       render: () => <OverviewTab lead={lead} />,
     },
     leadQualityTab(entity, lead.id, t),
+    nearbyTab(entity, lead.id, t),
     ...(entity === 'COMMUNITY_LEAD' ? [strategicNetworkTab('COMMUNITY', lead.id, t)] : []),
     {
       value: 'contacts',

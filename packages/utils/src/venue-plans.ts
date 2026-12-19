@@ -172,10 +172,10 @@ export function venuePlanChoice(offer: Readonly<Pick<VenuePlanOffer, 'plan' | 'o
 }
 
 /** Who may record a plan payment that came outside Razorpay: the server's own list for the Venues console. */
-const PAYMENT_RECORDERS: readonly string[] = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'ONBOARDING_MANAGER'];
+const PAYMENT_RECORDERS: ReadonlySet<string> = new Set(['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'ONBOARDING_MANAGER']);
 
 export const canRecordVenuePlanPayment = (roles: readonly string[] | null | undefined): boolean =>
-  (roles ?? []).some((role) => PAYMENT_RECORDERS.includes(role));
+  (roles ?? []).some((role) => PAYMENT_RECORDERS.has(role));
 
 /** The counter POS on the web, opened on one venue: `origin` is the app that serves it. */
 export const venuePosLink = (origin: string, venueId: string): string =>

@@ -24,8 +24,8 @@ export default function ProfileLinksTab() {
     try {
       await saveMut({ variables: { links }, refetchQueries: ['BrandSocialLinkSettings'], awaitRefetchQueries: true });
       notify(t('marketing.profileLinks.saved'), 'success');
-    } catch (err) {
-      notify(parseApiError(err), 'error');
+    } catch (error_) {
+      notify(parseApiError(error_), 'error');
     }
   };
 

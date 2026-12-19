@@ -6,6 +6,7 @@ import { openDeviceSession } from '@modules/venues/venueDevice/venueDevice.sessi
 import { idField, sessionArg } from '@modules/venues/venueDevice/venueSmart.shared';
 import { logs } from '@observability/log';
 import { getIo, limitSocketOpens } from '@realtime/io';
+import { inSequence } from '@utils/in-sequence';
 import { mayPublish, mayWatch, stopReasonOf, type LiveCaller } from './venueLive.access';
 import {
   LIVE_LOG,
@@ -116,18 +117,18 @@ async function whyStop(peer: LivePeer, caller: LiveCaller, cameraId: string): Pr
 /** The same questions again while a connection lasts: a device removed, a plan that ended, a camera deleted, time up. */
 export async function recheck(peer: LivePeer, caller: LiveCaller) {
   const { running, watching } = venueLiveHub.camerasOf(peer);
-  for (const cameraId of watching) {
+  await inSequence([...watching], async (cameraId) => {
     const reason = await whyStop(peer, caller, cameraId);
     if (reason) venueLiveHub.unwatch(peer, cameraId, reason);
-  }
-  for (const cameraId of running) {
+  });
+  await inSequence([...running], async (cameraId) => {
     try {
       await mayPublish(caller, cameraId);
     } catch (error) {
       venueLiveHub.unpublish(peer, cameraId);
       peer.send(VENUE_LIVE_EVENT.STOPPED, { camera_id: cameraId, reason: stopReasonOf(error) });
     }
-  }
+  });
 }
 
 function connected(socket: Socket) {

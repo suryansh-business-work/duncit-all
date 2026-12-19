@@ -26,6 +26,7 @@ import RemindersTab from '../../../components/reminders-tab';
 import DynamicValuesView from '../../../components/DynamicValuesView';
 import LeadSurveyTab from '../../../components/lead-survey/LeadSurveyTab';
 import { leadQualityTab } from '../../../components/lead-quality-tab';
+import { nearbyTab } from '../../../components/strategic-network/nearbyTab';
 import { strategicNetworkTab } from '../../../components/strategic-network/strategicNetworkTab';
 import { joinList, type TranslateFn } from './helpers';
 import VenueOverviewTab from './VenueOverviewTab';
@@ -49,6 +50,7 @@ export function buildVenueLeadTabs({ lead, t, navigate, followUpLabel }: BuildAr
     },
 
     leadQualityTab('VENUE_LEAD', lead.id, t),
+    nearbyTab('VENUE_LEAD', lead.id, t),
     strategicNetworkTab('VENUE', lead.id, t),
 
     {

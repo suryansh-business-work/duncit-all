@@ -40,7 +40,7 @@ export const GROUP_FLAGS: readonly FlagSeed[] = [
   group(FLAG_GROUP.AI, "AI", "AI features members see, such as Ask Duncit."),
   group(FLAG_GROUP.APP, "App", "How the apps behave as apps: update prompts, maintenance banner, Tour Guide and the language switcher."),
   group(FLAG_GROUP.LEGAL, "Legal & Contracts", "The ways a partner can sign a contract: draw, type or upload."),
-  group(FLAG_GROUP.ONBOARDING, "Onboarding", "How the Duncit team finds and onboards hosts, venues and communities: Strategic Onboarding and its CRM sync."),
+  group(FLAG_GROUP.ONBOARDING, "Onboarding", "How the Duncit team finds and onboards hosts, venues and communities: Strategic Onboarding, External Lead Discovery and their CRM sync."),
   group(FLAG_GROUP.STUDIO_VENUE, "Venue Studio", "Every Venue Studio option in the Partner app, mobile web and the mobile app."),
   group(FLAG_GROUP.STUDIO_HOST, "Host Studio", "Every Host Studio option in the Partner app, mobile web and the mobile app."),
   group(FLAG_GROUP.STUDIO_BRAND, "Brand Studio", "Every Brand Studio option in the Partner app, mobile web and the mobile app."),
@@ -55,7 +55,14 @@ export const ONBOARDING_FLAGS: readonly FlagSeed[] = [
     key: "strategic_onboarding",
     name: "Strategic Onboarding",
     description:
-      "AI research around an onboarded host, venue or community, with its map, scores and contacts, in the Onboarding portal, the CRM, the Duncit CRM app, User Management and MCP. Off, the pages say the feature is unavailable, the server refuses it and scheduled research waits.",
+      "Who Duncit already knows around a host, venue, creator, community or seller, from the CRM and onboarded partners, with the map, distances, scores and contacts, in the Onboarding portal, the CRM, the Duncit CRM app, User Management and MCP. Off, the pages say the feature is unavailable, the server refuses it and the scheduled updates wait.",
+    enabled: true,
+  },
+  {
+    key: "external_lead_discovery",
+    name: "External Lead Discovery",
+    description:
+      "AI search for hosts, venues and communities that are not in Duncit yet, around an onboarded one. Needs an AI provider. Off, nothing new is searched for and scheduled searches wait; nearby mapping from the CRM keeps working.",
     enabled: true,
   },
   {

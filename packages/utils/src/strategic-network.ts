@@ -117,6 +117,10 @@ const FACTOR_KEY: Readonly<Record<string, string>> = {
   pricing: 'strategic.factors.pricing',
   capacity: 'strategic.factors.capacity',
   contact: 'strategic.factors.contact',
+  distance: 'strategic.factors.distance',
+  quality: 'strategic.factors.quality',
+  onboarding: 'strategic.factors.onboarding',
+  crm_status: 'strategic.factors.crm_status',
 };
 
 const REASON_KEY: Readonly<Record<string, string>> = {
@@ -147,6 +151,15 @@ const REASON_KEY: Readonly<Record<string, string>> = {
   CONTACT_ONLY: 'strategic.reasons.CONTACT_ONLY',
   BOOKING_ONLY: 'strategic.reasons.BOOKING_ONLY',
   CONTACT_UNKNOWN: 'strategic.reasons.CONTACT_UNKNOWN',
+  QUALITY_UNKNOWN: 'strategic.reasons.QUALITY_UNKNOWN',
+  QUALITY_SCORED: 'strategic.reasons.QUALITY_SCORED',
+  ONBOARDED: 'strategic.reasons.ONBOARDED',
+  IN_PROGRESS: 'strategic.reasons.IN_PROGRESS',
+  NOT_ONBOARDED: 'strategic.reasons.NOT_ONBOARDED',
+  STAGE_WON: 'strategic.reasons.STAGE_WON',
+  STAGE_OPEN: 'strategic.reasons.STAGE_OPEN',
+  STAGE_LOST: 'strategic.reasons.STAGE_LOST',
+  STAGE_NONE: 'strategic.reasons.STAGE_NONE',
 };
 
 const CONTACT_SOURCE_KEY: Readonly<Record<string, string>> = {
@@ -244,7 +257,8 @@ const LOCAL_DIGITS = 10;
 export function strategicWhatsappUrl(number: string): string {
   const digits = number.replaceAll(/\D/g, '').replace(/^0+/, '');
   if (digits.length < LOCAL_DIGITS) return '';
-  return `https://wa.me/${digits.length === LOCAL_DIGITS ? `91${digits}` : digits}`;
+  const country = digits.length === LOCAL_DIGITS ? '91' : '';
+  return `https://wa.me/${country}${digits}`;
 }
 
 /** Web addresses only: a link read off a public page is never opened as anything else. */

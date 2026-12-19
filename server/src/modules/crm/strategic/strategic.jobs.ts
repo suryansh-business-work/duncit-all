@@ -7,6 +7,7 @@ import { BackgroundJobModel, type BackgroundJobStatus } from '@modules/platform/
 import { scheduleJob } from '@modules/platform/backgroundJob/backgroundJob.runner';
 import { actorOf } from '@modules/platform/backgroundJob/backgroundJob.service';
 import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.service';
+import { inSequence } from '@utils/in-sequence';
 import { STRATEGIC_LIMITS, type StrategicType } from './strategic.constants';
 import { badInput, checkedConfig, notFound, type StrategicConfig } from './strategic.config';
 import { entityById } from './strategic.entities';
@@ -40,15 +41,15 @@ export async function settleJobs(filter: Record<string, unknown> = {}): Promise<
     .select('status error_message')
     .lean<Array<{ _id: unknown; status: BackgroundJobStatus; error_message: string }>>();
   const byId = new Map(jobs.map((job) => [String(job._id), job]));
-  let settled = 0;
-  for (const job of running) {
+  const settled = await inSequence(running, async (job) => {
     // Just created: its background job is the next write.
-    if (!job.background_job_id && Date.now() - job.created_at.getTime() < 60_000) continue;
+    if (!job.background_job_id && Date.now() - job.created_at.getTime() < 60_000) return false;
     const background = byId.get(job.background_job_id ?? '');
     const status = background ? ENDED[background.status] : 'FAILED';
-    if (status && (await finishResearch(job, status, background?.error_message || (status === 'FAILED' ? 'The research stopped before it finished. Retry it to carry on.' : '')))) settled += 1;
-  }
-  return settled;
+    if (!status) return false;
+    return await finishResearch(job, status, background?.error_message || (status === 'FAILED' ? 'The research stopped before it finished. Retry it to carry on.' : ''));
+  });
+  return settled.filter(Boolean).length;
 }
 
 /** Give a research document its background job and start it. */
@@ -57,7 +58,7 @@ async function launch(job: StrategicJobDoc, starter: Starter): Promise<Strategic
   const background = await BackgroundJobModel.create({
     kind: 'STRATEGIC_RESEARCH',
     label: `Strategic research: ${job.anchor_name}`.slice(0, 200),
-    url: `/strategic-onboarding?anchor=${job.anchor_id}`,
+    url: `/external-lead-discovery?anchor=${job.anchor_id}`,
     params: { job_id: String(job._id) },
     total: 100,
     actor: owner,
@@ -107,16 +108,11 @@ export function anchorIds(ids: readonly string[]): string[] {
 
 export async function startResearch(anchors: readonly StrategicEntityDoc[], config: StrategicConfig, starter: Starter, scheduleId: string | null = null): Promise<StrategicJobDoc[]> {
   await settleJobs({ anchor_id: { $in: anchors.map((anchor) => String(anchor._id)) } });
-  const jobs: StrategicJobDoc[] = [];
-  const fresh: StrategicEntityDoc[] = [];
-  for (const anchor of anchors) {
-    const running = await runningFor(String(anchor._id));
-    if (running) jobs.push(running);
-    else fresh.push(anchor);
-  }
+  const running = await inSequence(anchors, (anchor) => runningFor(String(anchor._id)));
+  const fresh = anchors.filter((_anchor, index) => !running[index]);
   await assertRoom(starter.user, fresh.length);
-  for (const anchor of fresh) jobs.push(await startOne(anchor, config, starter, scheduleId));
-  return jobs;
+  const started = await inSequence(fresh, (anchor) => startOne(anchor, config, starter, scheduleId));
+  return [...running.filter((job) => job !== null), ...started];
 }
 
 export async function jobById(id: string): Promise<StrategicJobDoc> {

@@ -120,7 +120,7 @@ async function fromLocality(entity: StrategicEntityDoc): Promise<Located | null>
   };
 }
 
-type Attempt = () => Promise<Located | null>;
+type Attempt = () => Promise<Located | null> | Located | null;
 
 const exactOnly = (located: Located | null) => (located?.place.precision === 'EXACT' ? located : null);
 
@@ -162,17 +162,17 @@ export async function resolveLocation(entity: StrategicEntityDoc, options: { ref
   const now = new Date();
   const located = await tryAll(
     [
-      async () => (partner?.point ? partnerPlace(partner, undefined, now) : null),
-      async () => (partner ? exactAddress(partner.address, partner.city, 'PARTNER_ADDRESS', partner.name) : null),
-      async () => (lead ? exactOnly(leadLocated(lead, now)) : null),
-      async () => (lead && typeof lead.full_address === 'string' ? exactAddress(lead.full_address, entity.city, 'CRM_ADDRESS', entity.name) : null),
+      () => (partner?.point ? partnerPlace(partner, undefined, now) : null),
+      () => (partner ? exactAddress(partner.address, partner.city, 'PARTNER_ADDRESS', partner.name) : null),
+      () => (lead ? exactOnly(leadLocated(lead, now)) : null),
+      () => (lead && typeof lead.full_address === 'string' ? exactAddress(lead.full_address, entity.city, 'CRM_ADDRESS', entity.name) : null),
       () => fromGoogleMaps(profile, identity),
       async () => {
         const answer = await fromOwnPages(profile, identity, options.detail);
         if (answer.note) notes.push(answer.note);
         return answer.located;
       },
-      async () => (partner ? partnerPlace(partner, history ?? undefined, now) : null),
+      () => (partner ? partnerPlace(partner, history ?? undefined, now) : null),
       () => fromLocality(entity),
     ],
     notes

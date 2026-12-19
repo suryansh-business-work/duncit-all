@@ -34,8 +34,8 @@ export function useWorkflowPreview(workflowId: string) {
         lead_id: row.id,
       });
       setPreview(crmCallWorkflowPreview);
-    } catch (err) {
-      setError(errorMessage(err, t('crmApp.common.loadFailed')));
+    } catch (error_) {
+      setError(errorMessage(error_, t('crmApp.common.loadFailed')));
     } finally {
       setLoading(false);
     }

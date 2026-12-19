@@ -1,129 +1,67 @@
 import { gql } from '@apollo/client';
-import { STRATEGIC_ENTITY_FRAGMENT, type StrategicEntityRow } from '@duncit/strategic-network';
-import type { StrategicSchedule, StrategicShortlist, StrategicWeights } from '@duncit/gql-types';
+import type { StrategicNearbyAnchor, StrategicNearbyRecord, StrategicNearbySettings } from '@duncit/gql-types';
 
-/** What the Strategic Onboarding page asks for beyond the shared network: the partner tables, starting research, shortlists, schedules and weights. */
+/** What the Strategic Onboarding page asks for beyond the shared nearby mapping: its partner tables and the automatic update. */
 
-export type AnchorRow = StrategicEntityRow;
-export type ScheduleRow = Pick<StrategicSchedule, 'id' | 'anchor_id' | 'anchor_name' | 'every_days' | 'next_run_at' | 'last_error'>;
-export type ShortlistRow = Pick<StrategicShortlist, 'id' | 'name' | 'note' | 'created_by' | 'created_at'> & { entities: Array<Pick<StrategicEntityRow, 'id' | 'name' | 'entity_type'>> };
-export type Weights = Omit<StrategicWeights, '__typename'>;
+export type NearbyAnchorRow = Pick<StrategicNearbyAnchor, 'status' | 'centre_label' | 'centre_source' | 'radius_km' | 'total' | 'refreshed_at'> & {
+  record: Pick<StrategicNearbyRecord, 'id' | 'name' | 'category' | 'city' | 'area' | 'onboarding_status' | 'partner_url' | 'crm_url'>;
+};
+export type NearbySettings = Omit<StrategicNearbySettings, '__typename' | 'last_started_at' | 'updated_by'>;
 
-export const STRATEGIC_ANCHORS_TABLE = gql`
-  query StrategicAnchorsTable($type: StrategicType!, $query: TableQueryInput) {
-    strategicAnchorsTable(type: $type, query: $query) {
+export const NEARBY_ANCHORS_TABLE = gql`
+  query StrategicNearbyAnchorsTable($type: StrategicType!, $query: TableQueryInput) {
+    strategicNearbyAnchorsTable(type: $type, query: $query) {
       rows {
-        ...StrategicEntityFields
+        record {
+          id
+          name
+          category
+          city
+          area
+          onboarding_status
+          partner_url
+          crm_url
+        }
+        status
+        centre_label
+        centre_source
+        radius_km
+        total
+        refreshed_at
       }
       total
     }
   }
-  ${STRATEGIC_ENTITY_FRAGMENT}
 `;
 
-export const START_STRATEGIC_RESEARCH = gql`
-  mutation StartStrategicResearch($anchor_ids: [ID!]!, $input: StrategicResearchInput!) {
-    startStrategicResearch(anchor_ids: $anchor_ids, input: $input) {
-      id
-      anchor_id
-    }
-  }
-`;
-
-const SCHEDULE = gql`
-  fragment StrategicScheduleFields on StrategicSchedule {
-    id
-    anchor_id
-    anchor_name
+const SETTINGS = gql`
+  fragment NearbySettingsFields on StrategicNearbySettings {
+    auto_refresh
     every_days
+    run_time
+    default_radius_km
     next_run_at
-    last_error
+    running
+    last_finished_at
+    last_mapped
+    last_failed
   }
 `;
 
-export const SCHEDULE_STRATEGIC_RESEARCH = gql`
-  mutation ScheduleStrategicResearch($anchor_id: ID!, $every_days: Int!, $input: StrategicResearchInput!) {
-    scheduleStrategicResearch(anchor_id: $anchor_id, every_days: $every_days, input: $input) {
-      ...StrategicScheduleFields
+export const NEARBY_SETTINGS = gql`
+  query StrategicNearbySettings {
+    strategicNearbySettings {
+      ...NearbySettingsFields
     }
   }
-  ${SCHEDULE}
+  ${SETTINGS}
 `;
 
-export const STRATEGIC_SCHEDULES = gql`
-  query StrategicSchedules {
-    strategicSchedules {
-      ...StrategicScheduleFields
+export const UPDATE_NEARBY_SETTINGS = gql`
+  mutation UpdateStrategicNearbySettings($input: StrategicNearbySettingsInput!) {
+    updateStrategicNearbySettings(input: $input) {
+      ...NearbySettingsFields
     }
   }
-  ${SCHEDULE}
-`;
-
-export const DELETE_STRATEGIC_SCHEDULE = gql`
-  mutation DeleteStrategicSchedule($id: ID!) {
-    deleteStrategicSchedule(id: $id)
-  }
-`;
-
-export const STRATEGIC_SHORTLISTS = gql`
-  query StrategicShortlists($anchor_id: ID!) {
-    strategicShortlists(anchor_id: $anchor_id) {
-      id
-      name
-      note
-      created_by
-      created_at
-      entities {
-        id
-        name
-        entity_type
-      }
-    }
-  }
-`;
-
-export const SAVE_STRATEGIC_SHORTLIST = gql`
-  mutation SaveStrategicShortlist($input: StrategicShortlistInput!) {
-    saveStrategicShortlist(input: $input) {
-      id
-    }
-  }
-`;
-
-export const DELETE_STRATEGIC_SHORTLIST = gql`
-  mutation DeleteStrategicShortlist($id: ID!) {
-    deleteStrategicShortlist(id: $id)
-  }
-`;
-
-export const STRATEGIC_SETTINGS = gql`
-  query StrategicSettings {
-    strategicSettings {
-      category
-      proximity
-      events
-      pricing
-      capacity
-      contact
-      version
-    }
-  }
-`;
-
-export const UPDATE_STRATEGIC_SETTINGS = gql`
-  mutation UpdateStrategicSettings($input: StrategicWeightsInput!) {
-    updateStrategicSettings(input: $input) {
-      version
-    }
-  }
-`;
-
-/** Only the name: the network reads the rest of the centre itself. */
-export const STRATEGIC_ANCHOR_NAME = gql`
-  query StrategicAnchorName($id: ID!) {
-    strategicEntity(id: $id) {
-      id
-      name
-    }
-  }
+  ${SETTINGS}
 `;

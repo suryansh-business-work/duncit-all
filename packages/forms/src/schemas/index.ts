@@ -551,6 +551,19 @@ export {
   nearbyLeadsDefaults,
   type NearbyLeadsValues,
 } from './nearby-leads';
+// Strategic Nearby Mapping (Onboarding portal, CRM portal + Duncit CRM app).
+export {
+  STRATEGIC_SHORTLIST_LIMITS,
+  NEARBY_EVERY_DAYS,
+  makeNearbyMapSchema,
+  makeNearbySettingsSchema,
+  makeStrategicShortlistSchema,
+  nearbyMapDefaults,
+  strategicShortlistDefaults,
+  type NearbyMapValues,
+  type NearbySettingsValues,
+  type StrategicShortlistValues,
+} from './strategic-nearby';
 // CRM lead Quality tab: record evidence for a criterion (CRM portal + Duncit CRM app).
 export {
   LEAD_EVIDENCE_MIN,

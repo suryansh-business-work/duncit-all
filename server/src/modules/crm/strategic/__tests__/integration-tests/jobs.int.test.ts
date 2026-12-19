@@ -23,7 +23,7 @@ describe('starting a research', () => {
     expect(await backgroundOf(job)).toMatchObject({
       kind: 'STRATEGIC_RESEARCH',
       label: 'Strategic research: The Barn',
-      url: `/strategic-onboarding?anchor=${String(anchor._id)}`,
+      url: `/external-lead-discovery?anchor=${String(anchor._id)}`,
       params: { job_id: String(job._id) },
       total: 100,
       status: 'RUNNING',

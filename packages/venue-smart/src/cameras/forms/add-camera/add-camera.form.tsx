@@ -1,18 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, AlertTitle, LinearProgress, Stack, Typography } from '@mui/material';
 import type { VenueCameraKind, VenueCameraPurpose } from '@duncit/gql-types';
 import { DuncitButton } from '@duncit/buttons';
-import { RhfTextField } from '@duncit/forms';
-import { isVenueNetworkCameraKind } from '@duncit/utils';
 import { useFloorCopy } from '../../../common/copy';
 import type { ChoiceOption } from '../../cameraCopy';
 import ChoiceList from '../../ChoiceList';
-import DevicePicker from '../../DevicePicker';
-import NetworkFields from '../../NetworkFields';
 import PairCameraStep from '../../PairCameraStep';
-import { addVenueCameraDefaults, makeAddVenueCameraSchema, VENUE_CAMERA_TEXT_MAX, type AddCameraValues } from './add-camera.types';
+import CameraDetailsStep from './CameraDetailsStep';
+import { addVenueCameraDefaults, makeAddVenueCameraSchema, type AddCameraValues } from './add-camera.types';
 
 const TOTAL = 3;
 
@@ -43,11 +40,12 @@ export default function AddCameraForm({ venueId, devicesOn, kinds, purposes, bus
   const [kind, purpose] = useWatch({ control, name: ['kind', 'purpose'] });
   const ready = step === 1 ? kind !== null : purpose !== null;
   const pairing = step === TOTAL && kind === 'PHONE' && !byHand ? purpose : null;
+  /** The last step with its own fields and Save; a phone that pairs has neither. */
+  const typing = step === TOTAL && !pairing;
   const back = () => {
     setByHand(false);
     setStep(step - 1);
   };
-  const network = isVenueNetworkCameraKind(kind);
   const stepLabel = t('venueSmartCameras.cameras.add.stepOf', { vars: { step, total: TOTAL } });
   return (
     <Stack spacing={2} component="form" onSubmit={handleSubmit(onSubmit)} noValidate data-testid="add-camera-form">
@@ -68,28 +66,8 @@ export default function AddCameraForm({ venueId, devicesOn, kinds, purposes, bus
         <ChoiceList label={t('venueSmartCameras.cameras.add.purposeQuestion')} options={purposes} value={purpose} onChange={(next) => setValue('purpose', next)} testId="add-camera-purpose" />
       ) : null}
       {pairing ? <PairCameraStep venueId={venueId} purpose={pairing} onJoined={onJoined} onUseAdded={() => setByHand(true)} /> : null}
-      {step === TOTAL && !pairing ? (
-        <Stack spacing={1}>
-          <RhfTextField control={control} name="name" label={t('venueSmartCameras.cameras.form.name')} hint={t('venueSmartCameras.cameras.form.nameHint')} required slotProps={{ htmlInput: { maxLength: VENUE_CAMERA_TEXT_MAX } }} />
-          {purpose === 'ENTRY' ? (
-            <RhfTextField control={control} name="door" label={t('venueSmartCameras.cameras.form.door')} hint={t('venueSmartCameras.cameras.form.doorHint')} slotProps={{ htmlInput: { maxLength: VENUE_CAMERA_TEXT_MAX } }} />
-          ) : null}
-          <Controller
-            control={control}
-            name="device_id"
-            render={({ field, fieldState }) => (
-              <DevicePicker
-                venueId={venueId}
-                devicesOn={devicesOn}
-                labelKey={network ? 'venueSmartCameras.cameras.form.runsOn' : 'venueSmartCameras.cameras.form.filmsWith'}
-                value={field.value}
-                onChange={field.onChange}
-                error={fieldState.error?.message}
-              />
-            )}
-          />
-          {network ? <NetworkFields control={control} setValue={setValue} kind={kind} adding /> : null}
-        </Stack>
+      {typing ? (
+        <CameraDetailsStep control={control} setValue={setValue} venueId={venueId} devicesOn={devicesOn} kind={kind} purpose={purpose} />
       ) : null}
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
         <DuncitButton onClick={step > 1 ? back : onCancel} disabled={busy} data-testid="add-camera-back">
@@ -100,7 +78,7 @@ export default function AddCameraForm({ venueId, devicesOn, kinds, purposes, bus
             {t('venueSmartCameras.common.next')}
           </DuncitButton>
         ) : null}
-        {step === TOTAL && !pairing ? (
+        {typing ? (
           <DuncitButton type="submit" variant="contained" disabled={busy} data-testid="add-camera-save">
             {t('venueSmartCameras.cameras.add.save')}
           </DuncitButton>

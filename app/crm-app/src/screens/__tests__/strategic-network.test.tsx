@@ -64,10 +64,10 @@ afterEach(() => {
 });
 
 describe('where the tab is', () => {
-  it('follows Quality on host, venue and community leads, and is on no other lead', () => {
+  it('follows Nearby on host, venue and community leads, and is on no other lead', () => {
     for (const kind of ['HOST_LEAD', 'VENUE_LEAD', 'COMMUNITY_LEAD'] as const) {
       const tabs = leadTabsFor(kind);
-      expect(tabs[tabs.indexOf('quality') + 1]).toBe('strategic-network');
+      expect(tabs[tabs.indexOf('nearby') + 1]).toBe('strategic-network');
       expect(leadPaneFor(kind, 'strategic-network')).toBe(StrategicNetworkTab);
     }
     expect(leadTabsFor('CREATOR_LEAD')).not.toContain('strategic-network');

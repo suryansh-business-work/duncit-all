@@ -4,7 +4,8 @@ import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { HostLeadModel, VenueLeadModel } from '@modules/crm/crm/crm.model';
 import { CommunityLeadModel } from '@modules/crm/prospectLead/prospectLead.model';
 import { syncPartners } from '../../strategic.entities';
-import { categoryFilter, connectKnown, inCategory, knownAround, partnersNear } from '../../strategic.internal';
+import { categoryFilter, inCategory } from '../../strategic.category';
+import { connectKnown, knownAround, partnersNear } from '../../strategic.internal';
 import { StrategicEntityModel, StrategicRelationModel, type StrategicEntityDoc } from '../../strategic.model';
 import {
   AREA,

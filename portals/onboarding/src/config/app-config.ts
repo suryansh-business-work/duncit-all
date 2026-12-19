@@ -60,6 +60,7 @@ export const appConfig = {
       ],
     },
     { label: 'Strategic Onboarding', labelKey: 'shell.nav.strategicOnboarding', to: '/strategic-onboarding', icon: 'handshake' },
+    { label: 'External Lead Discovery', labelKey: 'shell.nav.externalLeadDiscovery', to: '/external-lead-discovery', icon: 'ai' },
     {
       label: 'Verification', labelKey: 'shell.nav.verification',
       icon: 'verified-user',

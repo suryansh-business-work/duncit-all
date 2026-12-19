@@ -3,7 +3,8 @@ import { UserModel } from '@modules/access/user/user.model';
 import type { AuthUser } from '@context';
 import { isFeatureEnabled } from '@modules/platform/settings/featureFlag.gate';
 import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.service';
-import { STRATEGIC_FLAG, STRATEGIC_RW } from './strategic.constants';
+import { inSequence } from '@utils/in-sequence';
+import { DISCOVERY_FLAG, STRATEGIC_FLAG, STRATEGIC_RW } from './strategic.constants';
 import { checkedScheduleDays, type StrategicConfig } from './strategic.config';
 import { entityById } from './strategic.entities';
 import { startResearch } from './strategic.jobs';
@@ -60,12 +61,12 @@ async function runOne(row: StrategicScheduleDoc): Promise<{ last_job_id?: string
 
 /** Start every schedule that is due. Its next date is moved first, so one tick can never start it twice. */
 export async function runDueSchedules(now = new Date()): Promise<number> {
-  if (!(await isFeatureEnabled(STRATEGIC_FLAG))) return 0;
+  if (!(await isFeatureEnabled(STRATEGIC_FLAG)) || !(await isFeatureEnabled(DISCOVERY_FLAG))) return 0;
   const due = await StrategicScheduleModel.find({ next_run_at: { $lte: now } }).sort({ next_run_at: 1 }).limit(PER_TICK).lean<StrategicScheduleDoc[]>();
-  for (const row of due) {
+  await inSequence(due, async (row) => {
     const claimed = await StrategicScheduleModel.updateOne({ _id: row._id, next_run_at: row.next_run_at }, { $set: { next_run_at: new Date(now.getTime() + row.every_days * DAY_MS) } });
-    if (claimed.modifiedCount === 0) continue;
+    if (claimed.modifiedCount === 0) return;
     await StrategicScheduleModel.updateOne({ _id: row._id }, { $set: await runOne(row) });
-  }
+  });
   return due.length;
 }

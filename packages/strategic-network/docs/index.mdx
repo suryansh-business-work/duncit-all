@@ -1,6 +1,6 @@
 ---
 name: '@duncit/strategic-network'
-summary: "Strategic Onboarding's network of partners for the portals: the map, the results table, the contact and score drawers, the research progress and the export."
+summary: "Strategic Onboarding for the portals: who Duncit already has near a record (CRM and Google Maps only, no AI), and the researched network, each with its map, table, contacts and export."
 category: 'ui'
 zeroDeps: false
 frameworkFree: false
@@ -10,6 +10,12 @@ consumers:
   - 'portals/crm'
   - 'portals/admin'
 exports:
+  - 'NearbyMapping'
+  - 'LeadNearby'
+  - 'RadiusField'
+  - 'ShortlistForm'
+  - 'ShortlistCard'
+  - 'useRemoveShortlist'
   - 'StrategicNetwork'
   - 'LeadStrategicNetwork'
   - 'UserStrategicNetwork'
@@ -26,9 +32,43 @@ exports:
   - 'STRATEGIC_JOB_FRAGMENT'
 ---
 
-## Why this exists
+## Two parts that never mix
 
-Strategic Onboarding finds, checks and scores the hosts, venues and communities around one
+| | Strategic Nearby Mapping | External Lead Discovery |
+| --- | --- | --- |
+| Answers | Who Duncit **already has** near this record | Who is out there that Duncit does not have yet |
+| Reads | CRM leads, onboarded partners, Google Maps | Public pages, through the AI providers |
+| Adds CRM leads | Never | Yes, when they qualify |
+| Works with no AI key | Yes | No |
+| Feature flag | `strategic_onboarding` | `external_lead_discovery` as well |
+| Components | `NearbyMapping`, `LeadNearby` | `StrategicNetwork`, `LeadStrategicNetwork`, `UserStrategicNetwork` |
+
+## Strategic Nearby Mapping
+
+`NearbyMapping` is the Onboarding page's workspace for one record; `LeadNearby` is the Nearby tab of
+any CRM lead. Both open the stored list and search for nothing until **Find Nearby Matches** is
+pressed.
+
+1. **Pick one address.** Every address on record is offered in one radio group: onboarding address,
+   past event venues, CRM address, and the places named on the record's own Instagram. When the
+   chosen one cannot be placed the screen says *Location verification required*.
+2. **Pick a radius.** 5 km by default, any value the shared `NEARBY_RADIUS` allows.
+3. **Read the matches.** Hosts, venues, creators and communities inside the circle, each with its
+   straight-line distance, quality and compatibility scores, its CRM status and who is working on it.
+   *Show map* draws the circle with the same matches and the same filters.
+4. **Act.** Open the lead, see the contact (audited), measure driving and walking, keep a shortlist,
+   export a PDF or Excel sheet, or import a PDF to see who in it Duncit already has.
+
+Lists are made again by themselves every few days; Onboarding sets how often and at what time.
+Somebody who may only read (`can_manage` is false) sees the list without the actions.
+
+```tsx
+<LeadNearby tableId="crm.host-lead.nearby" leadType="HOST_LEAD" leadId={lead.id} />
+```
+
+## The researched network
+
+External Lead Discovery finds, checks and scores the hosts, venues and communities around one
 partner. Three portals show the result, and all three must say the same thing:
 
 | Portal | Mounts | Centre |

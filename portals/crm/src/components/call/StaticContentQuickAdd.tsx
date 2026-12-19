@@ -33,8 +33,8 @@ export default function StaticContentQuickAdd({ onCreated }: Readonly<Props>) {
       const result = await create({ variables: { input: values } });
       setOpen(false);
       onCreated(result.data?.createCrmCallPrompt);
-    } catch (err) {
-      setError(parseApiError(err));
+    } catch (error_) {
+      setError(parseApiError(error_));
     }
   };
 

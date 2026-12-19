@@ -36,10 +36,10 @@ export function useOrdersBoard(venueId: string) {
       try {
         await setStatus({ variables: { kot_id: card.id, status: next } });
         notifySuccess(t('venueSmartWebPos.kitchen.moved', { vars: { no: card.title, status: t(`venueSmartWebPos.kitchen.${next}`) } }));
-      } catch (err) {
+      } catch (error_) {
         // Usually another screen moved it first: the reload shows where it is now.
-        logger.warn('venue-smart-kitchen', 'ticket.move', { code: posErrorCode(err) });
-        notifyError(posErrorMessage(t, err));
+        logger.warn('venue-smart-kitchen', 'ticket.move', { code: posErrorCode(error_) });
+        notifyError(posErrorMessage(t, error_));
       } finally {
         setMovingId(null);
       }

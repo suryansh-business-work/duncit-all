@@ -63,8 +63,8 @@ export default function PushDialog({ app, onClose }: Readonly<Props>) {
       await push({ variables: { id: app.id, confirm: true } });
       notifySuccess(t('tech.environment.vobiz.pushDialog.done', { vars: { name: app.name } }));
       onClose();
-    } catch (err) {
-      setPushError(parseApiError(err));
+    } catch (error_) {
+      setPushError(parseApiError(error_));
     }
   };
 

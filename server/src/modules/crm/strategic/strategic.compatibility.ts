@@ -4,7 +4,7 @@ import {
   type CompatibilityFactor,
   type CompatibilityWeights,
   type LocationPrecision,
-  type StrategicType,
+  type RecordType,
 } from './strategic.constants';
 
 /**
@@ -19,7 +19,7 @@ import {
  */
 
 export interface SideFacts {
-  type: StrategicType;
+  type: RecordType;
   super_category_id: string | null;
   /** Category and sub-category ids. */
   category_ids: readonly string[];
@@ -56,7 +56,8 @@ export interface CompatibilityResult {
   rules_version: number;
 }
 
-interface Share {
+/** How much of a factor's weight a pair earns, and why. Nearby mapping scores with the same rules and its own weights. */
+export interface Share {
   share: number;
   reason: string;
   detail?: string;
@@ -93,7 +94,7 @@ export function sharedTopics(a: SideFacts, b: SideFacts): string[] {
 
 const hasCategory = (side: SideFacts) => side.category_ids.length > 0 || side.topics.length > 0 || side.super_category_id !== null;
 
-function categoryShare(anchor: SideFacts, target: SideFacts, shared: readonly string[]): Share {
+export function categoryShare(anchor: SideFacts, target: SideFacts, shared: readonly string[]): Share {
   if (!hasCategory(anchor) || !hasCategory(target)) return unknown('CATEGORY_UNKNOWN');
   const common = target.category_ids.filter((id) => anchor.category_ids.includes(id)).length;
   const detail = shared.join(', ');
@@ -104,7 +105,7 @@ function categoryShare(anchor: SideFacts, target: SideFacts, shared: readonly st
   return sameSuper ? { share: 0.4, reason: 'CATEGORY_SAME_SUPER' } : { share: 0, reason: 'CATEGORY_DIFFERENT' };
 }
 
-function proximityShare(distanceKm: number | null, anchor: SideFacts, target: SideFacts): Share {
+export function proximityShare(distanceKm: number | null, anchor: SideFacts, target: SideFacts): Share {
   if (distanceKm === null) return unknown('LOCATION_UNKNOWN');
   const band = PROXIMITY_BANDS.find(([km]) => distanceKm <= km)?.[1] ?? 0;
   const detail = `${distanceKm.toFixed(1)} km`;
@@ -112,7 +113,7 @@ function proximityShare(distanceKm: number | null, anchor: SideFacts, target: Si
   return { share: Math.min(band, APPROXIMATE_CAP), reason: 'DISTANCE_APPROXIMATE', detail };
 }
 
-function eventsShare(target: SideFacts): Share {
+export function eventsShare(target: SideFacts): Share {
   const share = EVENT_BANDS.find(([from]) => target.completed_events >= from)?.[1];
   return share === undefined ? unknown('EVENTS_NONE_PROVEN') : { share, reason: 'EVENTS_PROVEN', detail: String(target.completed_events) };
 }
@@ -140,7 +141,7 @@ function similarPriceShare(a: number, b: number): Share {
 
 function pricingShare(anchor: SideFacts, target: SideFacts): Share {
   const pair = spaceAndUser(anchor, target);
-  if (pair && pair.space.session_cost !== null && pair.user.budget_max !== null) return fitShare(pair.space.session_cost, pair.user.budget_max);
+  if (typeof pair?.space.session_cost === 'number' && typeof pair.user.budget_max === 'number') return fitShare(pair.space.session_cost, pair.user.budget_max);
   if (anchor.price_per_person === null || target.price_per_person === null) return unknown('PRICE_UNKNOWN');
   if (pair) return fitShare(pair.space.price_per_person as number, pair.user.price_per_person as number);
   return similarPriceShare(anchor.price_per_person, target.price_per_person);
@@ -153,7 +154,7 @@ function seatsShare(space: SideFacts, crowd: number | null): Share {
   return (space.size_min ?? 0) > crowd ? { share: 0.5, reason: 'SIZE_BELOW_MINIMUM', detail } : { share: 1, reason: 'SIZE_FITS', detail };
 }
 
-function capacityShare(anchor: SideFacts, target: SideFacts): Share {
+export function capacityShare(anchor: SideFacts, target: SideFacts): Share {
   const pair = spaceAndUser(anchor, target);
   if (pair) return seatsShare(pair.space, pair.user.size_max ?? pair.user.size_min);
   if (anchor.size_max === null || target.size_max === null) return unknown('SIZE_UNKNOWN');
@@ -168,7 +169,7 @@ function contactShare(target: SideFacts): Share {
   return target.has_booking ? { share: 0.4, reason: 'BOOKING_ONLY' } : unknown('CONTACT_UNKNOWN');
 }
 
-const round1 = (value: number) => Math.round(value * 10) / 10;
+export const round1 = (value: number) => Math.round(value * 10) / 10;
 
 /** `anchor` looking at `target`, `distanceKm` apart in a straight line (null when either place is unknown). */
 export function scoreCompatibility(anchor: SideFacts, target: SideFacts, distanceKm: number | null, weights: CompatibilityWeights): CompatibilityResult {

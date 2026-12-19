@@ -68,7 +68,7 @@ describe('loadRazorpay', () => {
 
     const promise = loadRazorpay();
     // No new script should be added.
-    expect(document.querySelectorAll(`script[src="${SCRIPT_SRC}"]`).length).toBe(1);
+    expect(document.querySelectorAll(`script[src="${SCRIPT_SRC}"]`)).toHaveLength(1);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (globalThis as any).Razorpay = vi.fn();
     existing.dispatchEvent(new Event('load'));

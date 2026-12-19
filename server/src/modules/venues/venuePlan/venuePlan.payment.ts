@@ -1,6 +1,7 @@
 import { findCapturedPaymentForOrder } from '@modules/finance/payment/razorpay.gateway';
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
+import { inSequence } from '@utils/in-sequence';
 import { applyPurchase, markPurchasePaid } from './venuePlan.apply';
 import { PLAN_LOG } from './venuePlan.constants';
 import { VenuePlanPurchaseModel, type IVenuePlanPurchase } from './venuePlan.model';
@@ -38,13 +39,13 @@ export async function adoptCapture(purchase: IVenuePlanPurchase): Promise<IVenue
 }
 
 async function eachSafely(purchases: IVenuePlanPurchase[], operation: string, run: (purchase: IVenuePlanPurchase) => Promise<unknown>) {
-  for (const purchase of purchases) {
+  await inSequence(purchases, async (purchase) => {
     try {
       await run(purchase);
     } catch (error) {
       logs.server.warn(PLAN_LOG, operation, { error, purchaseId: purchase._id.toHexString(), msg: 'sweep step failed' });
     }
-  }
+  });
 }
 
 export async function sweepVenuePlans(now = Date.now()): Promise<void> {

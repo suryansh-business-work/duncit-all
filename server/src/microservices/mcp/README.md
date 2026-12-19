@@ -279,13 +279,37 @@ Allowed for SUPER_ADMIN and CRM_MANAGER (checked by the resolver).
 The derived `crm_crm_leads_to_move` and `crm_move_crm_leads` (which needs `mcp_confirm` too) stay on the
 `crm` connector. `search_crm_leads` finds leads across types.
 
-### Strategic Onboarding (`tools/onboarding/`, `onboarding` category)
+### Strategic Nearby Mapping (`tools/onboarding/strategic-nearby.tools.ts`, `onboarding` category)
 
-Onboarding › Strategic Onboarding as tools, on the gateway and the `onboarding` connector. They call the
-same GraphQL operations as the Onboarding portal, the CRM portal and app, and User Management, so the
+Onboarding › Strategic Onboarding and every CRM lead's Nearby tab as tools: who Duncit already has around a
+host, venue, creator or community. The CRM, the onboarded partners and Google Maps only; it works with no AI
+provider configured and never adds a lead. Each tool takes `anchor_id`, or `lead_type` with `lead_id`. Roles,
+the city rule, checks and the audit log are the console's own: reading is for SUPER_ADMIN, ONBOARDING_MANAGER,
+CRM_MANAGER and CITY_ADMIN (their own city); *staff* is the first three.
+
+| Tool | Runs | Notes |
+|---|---|---|
+| `strategic_resolve_mapping_centre` | `strategicNearbyCentres`, `resolveStrategicNearbyCentre` | Staff, writes, asks Google and reads Instagram posts. Every address to pick from, and where the chosen one is; `resolved: false` is "Location verification required". |
+| `strategic_find_nearby_records` | `findStrategicNearby` | Staff, writes, asks Google. Any radius from 0.5 to 50 km. Repeating it updates the same list. |
+| `strategic_get_mapping_results` | `strategicNearbyMap`, `strategicNearbyMatchesTable` | The list and its rows, with the portal's filters, live CRM status and who is on each lead. |
+| `strategic_calculate_distance` | `measureStrategicNearby` | Staff, writes, asks Google Routes. Driving and walking beside the straight line, for up to 25 rows; kept for 30 days. |
+| `strategic_calculate_rule_compatibility` | `strategicNearbyScore` | Seven fixed rules with their points and reasons. Nothing is saved. |
+| `strategic_save_shortlist` | `saveStrategicNearbyShortlist` | Staff, writes. Up to 200 chosen rows. |
+| `strategic_refresh_mapping` | `refreshStrategicNearby` | Staff, writes, asks Google. The same list from the CRM as it is now. |
+| `strategic_export_mapping` | `strategicNearbyExport` | Staff. PDF (with the map) or Excel as a private link for 10 minutes; written to the audit log. |
+
+The other operations are derived tools (`onboarding_strategic_nearby_*` and the mutations);
+`updateStrategicNearbySettings`, which sets how often every list is made again, needs `mcp_confirm`, and
+`readStrategicNearbyPdf` takes a PDF of up to 5 MB.
+
+### External Lead Discovery (`tools/onboarding/`, `onboarding` category)
+
+Onboarding › External Lead Discovery as tools, on the gateway and the `onboarding` connector: optional AI
+research for new businesses, apart from the nearby mapping. They call the same GraphQL operations as the Onboarding portal, the CRM portal and app, and User Management, so the
 roles, the city rule, the checks and the audit log are the same. Reading is for SUPER_ADMIN,
 ONBOARDING_MANAGER, CRM_MANAGER and CITY_ADMIN (their own city, no contacts); everything marked *staff*
-is for the first three. With `strategic_onboarding` switched off every one of them is refused.
+is for the first three. With `strategic_onboarding` switched off every one of them is refused, and so is the
+nearby mapping; with `external_lead_discovery` switched off only starting a research is.
 Research runs on the server, so no browser has to stay open.
 
 | Tool | Runs | Notes |

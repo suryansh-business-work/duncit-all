@@ -74,10 +74,10 @@ export function LeadStageControl({ kind, id, status, onChanged }: Readonly<Props
       haptics.success();
       setNext('');
       onChanged();
-    } catch (err) {
+    } catch (error_) {
       // The dialog stays open and shows why, so the move can be tried again.
       haptics.error();
-      setError(errorMessage(err, t('crm.leadDetail.moveFailed')));
+      setError(errorMessage(error_, t('crm.leadDetail.moveFailed')));
     } finally {
       setBusy(false);
     }

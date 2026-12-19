@@ -1,3 +1,5 @@
+import type { NearbyType } from '@duncit/utils';
+
 import type {
   CrmAppStrategicContactQuery,
   CrmAppStrategicEntityFieldsFragment,
@@ -16,6 +18,23 @@ export type StrategicPair = CrmAppStrategicScoreFieldsFragment;
 export type StrategicResult =
   CrmAppStrategicResultsTableQuery['strategicResultsTable']['rows'][number];
 export type StrategicNetwork = CrmAppStrategicMapNetworkQuery['strategicMapNetwork'];
+
+/** Who the map is drawn around, and where. */
+export interface MapAnchor {
+  name: string;
+  lat?: number | null;
+  lng?: number | null;
+}
+/** Who is on it: a research's partners, or everybody Duncit has nearby. */
+export interface MapNetwork extends Pick<StrategicNetwork, 'total' | 'unplaced' | 'truncated'> {
+  nodes: readonly {
+    entity: Pick<StrategicEntity, 'id' | 'name' | 'lat' | 'lng' | 'location_precision'> & {
+      entity_type: NearbyType;
+    };
+    distance_km?: number | null;
+  }[];
+}
+
 export type StrategicContactDetails = CrmAppStrategicContactQuery['strategicContact'];
 export type StrategicContactRow = StrategicContactDetails['contacts'][number];
 
@@ -24,11 +43,4 @@ export const STRATEGIC_TYPE_OF: Partial<Record<LeadKind, StrategicType>> = {
   HOST_LEAD: 'HOST',
   VENUE_LEAD: 'VENUE',
   COMMUNITY_LEAD: 'COMMUNITY',
-};
-
-/** The lead a partner of each type is in the CRM. */
-export const STRATEGIC_LEAD_KIND: Record<StrategicType, LeadKind> = {
-  HOST: 'HOST_LEAD',
-  VENUE: 'VENUE_LEAD',
-  COMMUNITY: 'COMMUNITY_LEAD',
 };

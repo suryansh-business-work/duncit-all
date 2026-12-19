@@ -41,8 +41,8 @@ export default function RecordBankCheckControl({ source, recordId, onChanged }: 
       await action({ variables });
       await refetch();
       onChanged?.();
-    } catch (e) {
-      setError(submissionErrorMessage(e, t('verification.recordCheck.couldNotCheck')));
+    } catch (error_) {
+      setError(submissionErrorMessage(error_, t('verification.recordCheck.couldNotCheck')));
     }
   };
 

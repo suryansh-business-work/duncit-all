@@ -4,7 +4,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: false,
-    include: ['__tests__/**/*.test.{ts,tsx}'],
+    // `*.form.cy.tsx` is the repo-wide name for a form spec, which vitest's default include does not match.
+    include: ['__tests__/**/*.test.{ts,tsx}', 'src/**/*.form.cy.tsx'],
     setupFiles: ['./__tests__/setup.ts'],
     coverage: {
       provider: 'v8',
@@ -13,8 +14,8 @@ export default defineConfig({
       reporter: ['text', 'lcov'],
       reportsDirectory: './coverage',
       include: ['src/**'],
-      // The barrel, the gql documents and type-only modules carry nothing executable.
-      exclude: ['src/index.ts', 'src/queries.ts', 'src/types.ts'],
+      // Barrels, the gql documents and type-only modules carry nothing executable; form specs are tests.
+      exclude: ['src/index.ts', 'src/queries.ts', 'src/types.ts', 'src/**/index.tsx', 'src/**/*.cy.tsx'],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
     },
   },

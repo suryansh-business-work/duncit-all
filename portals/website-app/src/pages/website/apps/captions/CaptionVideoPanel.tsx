@@ -41,7 +41,7 @@ export default function CaptionVideoPanel({ owner }: Readonly<{ owner: CaptionOw
     if (!yes) return;
     await regenerate({ variables }).then(
       () => notifySuccess(t('websiteApp.apps.captions.regenerated')),
-      (cause: unknown) => notifyError(parseApiError(cause, t('websiteApp.apps.captions.regenerateFailed'))),
+      (error_: unknown) => notifyError(parseApiError(error_, t('websiteApp.apps.captions.regenerateFailed'))),
     );
   };
 

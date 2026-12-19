@@ -224,6 +224,6 @@ export const strategicServer = (over: Answers = []) => {
   return async (doc: unknown, vars: Record<string, any>) => {
     const answer = answers.get(doc);
     if (!answer) throw new Error('unexpected operation');
-    return answer(vars);
+    return await answer(vars);
   };
 };

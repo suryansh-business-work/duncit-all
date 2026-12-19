@@ -55,7 +55,7 @@ import { fetchOpenGraph } from '@utils/open-graph';
 import { outboundFetch } from '@utils/outboundFetch';
 import type { StrategicViewer } from '../strategic.access';
 import { checkedConfig, type StrategicConfig } from '../strategic.config';
-import { STRATEGIC_CRM_FLAG, STRATEGIC_FLAG, type StrategicType } from '../strategic.constants';
+import { DISCOVERY_FLAG, STRATEGIC_CRM_FLAG, STRATEGIC_FLAG, type StrategicType } from '../strategic.constants';
 import { connect, pairOf } from '../strategic.entities';
 import { leadResearchService, type SaveInput } from '@modules/crm/leadResearch/leadResearch.service';
 import { StrategicEntityModel, StrategicJobModel, StrategicRelationModel, type StoredCompatibility, type StrategicEntityDoc, type StrategicJobDoc, type StrategicRelationDoc } from '../strategic.model';
@@ -110,6 +110,7 @@ export async function switchFlag(key: string, enabled: boolean): Promise<void> {
 export async function strategicOn(): Promise<void> {
   await switchFlag(STRATEGIC_FLAG, true);
   await switchFlag(STRATEGIC_CRM_FLAG, true);
+  await switchFlag(DISCOVERY_FLAG, true);
 }
 
 /* ---------------------------------- people --------------------------------- */

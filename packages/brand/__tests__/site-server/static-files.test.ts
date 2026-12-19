@@ -159,7 +159,7 @@ describe('sendFile', () => {
     serve('/about/', 'about/index.html');
     const { header, status, body } = await ask('/about/', { method: 'HEAD' });
     expect(status).toBe(200);
-    expect(body.length).toBe(0);
+    expect(body).toHaveLength(0);
   });
 
   it('drops the connection when the file cannot be read while streaming', async () => {
@@ -193,6 +193,6 @@ describe('sendPage', () => {
     };
     const { header, status, body } = await ask('/', { method: 'HEAD' });
     expect(header('cache-control')).toBe('no-store');
-    expect(body.length).toBe(0);
+    expect(body).toHaveLength(0);
   });
 });

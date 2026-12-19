@@ -70,10 +70,12 @@ export function useWorkflowEditor(id: string | null, onSaved: () => void) {
         });
         onSaved();
         return [];
-      } catch (err) {
-        const issues = callWorkflowIssuesFrom(err instanceof ApiError ? err.extensions : null);
+      } catch (error_) {
+        const issues = callWorkflowIssuesFrom(
+          error_ instanceof ApiError ? error_.extensions : null,
+        );
         setErrors(groupIssues(issues, current));
-        setError(errorMessage(err, t('crmApp.common.saveFailed')));
+        setError(errorMessage(error_, t('crmApp.common.saveFailed')));
         return issues;
       }
     };

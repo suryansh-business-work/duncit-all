@@ -658,6 +658,11 @@ export const ISO_CURRENCY_CODE = /^[A-Z]{3}$/;
 /** Currency-code shape check. */
 export const isIsoCurrencyCode = (v) => ISO_CURRENCY_CODE.test(v);
 
+/** A time of day on a 24-hour clock, `00:00` to `23:59`, always two digits each side. */
+export const CLOCK_TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+/** Time-of-day shape check. */
+export const isClockTime = (v) => CLOCK_TIME.test(v);
+
 /**
  * A Venue Smart table's name as staff call it and guests see it on the QR:
  * `T1`, `Patio 2`, `Bar-3`. Starts with a letter or digit, then letters,

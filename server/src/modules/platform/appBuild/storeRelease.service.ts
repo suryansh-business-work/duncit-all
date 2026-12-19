@@ -486,13 +486,13 @@ async function pollApple(app: AppBuildApp): Promise<void> {
     const apple = await listAppleReleases(app);
     lastFoundMissing.delete(app);
     await syncAppleIssues(app, apple.rows);
-  } catch (err) {
-    if (!(err instanceof AppleAppMissingError)) {
-      logs.server.error('appBuild', 'releasePoll', { error: err, app });
+  } catch (error) {
+    if (!(error instanceof AppleAppMissingError)) {
+      logs.server.error('appBuild', 'releasePoll', { error, app });
       return;
     }
     // Said once when the app is first found missing, not on every look after.
-    if (missingAt === undefined) logs.server.warn('appBuild', 'releasePoll', { app, reason: err.message });
+    if (missingAt === undefined) logs.server.warn('appBuild', 'releasePoll', { app, reason: error.message });
     lastFoundMissing.set(app, Date.now());
   }
 }

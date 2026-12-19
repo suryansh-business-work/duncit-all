@@ -8,6 +8,7 @@ import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.se
 import type { LeadCandidateDoc } from '@modules/crm/leadResearch/leadResearch.model';
 import { contactsOf } from '@modules/crm/leadResearch/leadResearch.promote';
 import { leadResearchService } from '@modules/crm/leadResearch/leadResearch.service';
+import { inSequence } from '@utils/in-sequence';
 import { LEAD_TYPE_OF, TYPE_OF_LEAD, type StrategicLeadType, type StrategicType } from './strategic.constants';
 import { candidateBecameLead, entityForLead, pointOf } from './strategic.entities';
 import { StrategicEntityModel, type StrategicEntityDoc } from './strategic.model';
@@ -31,8 +32,8 @@ interface Fill {
   value: unknown;
 }
 
-const BLANKS: readonly unknown[] = [null, undefined, ''];
-const isBlank = (value: unknown) => BLANKS.includes(value) || (Array.isArray(value) && value.length === 0);
+const BLANKS: ReadonlySet<unknown> = new Set([null, undefined, '']);
+const isBlank = (value: unknown) => BLANKS.has(value) || (Array.isArray(value) && value.length === 0);
 
 function blankFilter({ field, value }: Fill): Record<string, unknown> {
   if (Array.isArray(value)) return { $or: [{ [field]: null }, { [field]: { $size: 0 } }] };
@@ -100,13 +101,13 @@ export const writableLead = (type: StrategicLeadType) => leadModel(type) as unkn
 
 /** Fill blanks on a lead; returns the fields that were still blank and now are not. */
 export async function fillBlanks(leadType: StrategicLeadType, leadId: string, fills: readonly Fill[]): Promise<string[]> {
-  const filled: string[] = [];
-  for (const fill of fills.filter((row) => !isBlank(row.value))) {
+  const wanted = fills.filter((row) => !isBlank(row.value));
+  const changed = await inSequence(wanted, async (fill) => {
     const set = { [fill.field]: fill.value };
     const res = await writableLead(leadType).updateOne({ _id: leadId, ...blankFilter(fill) }, leadUpdate(set, set));
-    if (res.modifiedCount > 0) filled.push(fill.field);
-  }
-  return filled;
+    return res.modifiedCount > 0;
+  });
+  return wanted.filter((_fill, index) => changed[index]).map((fill) => fill.field);
 }
 
 /** Give a lead what research proved, note it on its timeline, and score it again when anything changed. */

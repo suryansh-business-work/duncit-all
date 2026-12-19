@@ -127,20 +127,20 @@ export async function notifyOutdatedAppUsers(
       users: userIds.length,
       sent_by: by,
     });
-  } catch (err) {
+  } catch (error) {
     // The same press arriving twice at once: the first one sends, the second answers with it.
-    const twin = isDuplicate(err) ? await AppUpdateNoticeModel.findOne({ idempotency_key: key }) : null;
+    const twin = isDuplicate(error) ? await AppUpdateNoticeModel.findOne({ idempotency_key: key }) : null;
     if (twin) return pubUpdateNotice(twin);
-    throw err;
+    throw error;
   }
   try {
     await deliver(notice, userIds, user.id);
-  } catch (err) {
-    const error = err instanceof Error ? err.message : String(err);
+  } catch (error_) {
+    const error = error_ instanceof Error ? error_.message : String(error_);
     Object.assign(notice, { status: 'FAILED', error });
     await notice.save();
-    logs.server.error('mobileApp', 'updateNotice', { error: err, app, platform, notice: String(notice._id) });
-    throw err;
+    logs.server.error('mobileApp', 'updateNotice', { error: error_, app, platform, notice: String(notice._id) });
+    throw error_;
   }
   await recordMobileAudit({
     app,

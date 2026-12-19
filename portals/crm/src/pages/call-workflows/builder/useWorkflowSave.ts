@@ -51,10 +51,10 @@ export function useWorkflowSave(graph: WorkflowGraph, id: string | undefined, on
       notifySuccess(t('crm.callWorkflow.saved'));
       const savedId = result.data?.saveCrmCallWorkflow.id;
       if (savedId) onSaved(savedId);
-    } catch (err) {
-      const refused = callWorkflowIssuesFrom(firstGraphQLError(err)?.extensions);
+    } catch (error_) {
+      const refused = callWorkflowIssuesFrom(firstGraphQLError(error_)?.extensions);
       if (refused.length) mark(refused);
-      else setError(parseApiError(err));
+      else setError(parseApiError(error_));
     }
   };
 

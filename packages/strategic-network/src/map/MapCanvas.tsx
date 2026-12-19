@@ -6,7 +6,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { followMap, type GMap, type MapsApi, type PinFrame } from '@duncit/location';
 import { strategicBounds, type StrategicPoint } from '@duncit/utils';
 import { useTranslation } from '../i18n';
-import type { Entity, MapNode } from '../types';
+import type { MapAnchor, MapNode } from '../types';
 import { ANCHOR_COLOR } from './mapColors';
 import PinBoard from './PinBoard';
 
@@ -16,7 +16,9 @@ const METRES = 1000;
 
 interface Props {
   maps: MapsApi;
-  anchor: Entity;
+  anchor: MapAnchor;
+  /** What the star at the centre is, in words. */
+  centreLabel: string;
   centre: StrategicPoint;
   nodes: readonly MapNode[];
   radiusKm: number | null;
@@ -25,7 +27,7 @@ interface Props {
 }
 
 /** The map itself: the centre, the radius circle, and one layer React draws every pin into. */
-export default function MapCanvas({ maps, anchor, centre, nodes, radiusKm, selectedId, onSelect }: Readonly<Props>) {
+export default function MapCanvas({ maps, anchor, centreLabel, centre, nodes, radiusKm, selectedId, onSelect }: Readonly<Props>) {
   const { t } = useTranslation();
   const [box, setBox] = useState<HTMLDivElement | null>(null);
   const [map, setMap] = useState<GMap | null>(null);
@@ -73,7 +75,7 @@ export default function MapCanvas({ maps, anchor, centre, nodes, radiusKm, selec
   return (
     <>
       <Box ref={setBox} role="region" aria-label={t('strategic.map.label', { vars: { name: anchor.name } })} sx={{ position: 'absolute', inset: 0 }} data-testid="strategic-map-canvas" />
-      {frame ? createPortal(<PinBoard frame={frame} anchor={anchor} nodes={nodes} selectedId={selectedId} onSelect={onSelect} onZoomTo={zoomTo} />, frame.pane) : null}
+      {frame ? createPortal(<PinBoard frame={frame} anchor={anchor} centreLabel={centreLabel} nodes={nodes} selectedId={selectedId} onSelect={onSelect} onZoomTo={zoomTo} />, frame.pane) : null}
       <DuncitButton size="small" variant="contained" startIcon={<ZoomOutMapIcon />} onClick={fit} data-testid="strategic-map-fit" sx={{ position: 'absolute', top: 1, left: 1, m: 1 }}>
         {t('strategic.map.fit')}
       </DuncitButton>

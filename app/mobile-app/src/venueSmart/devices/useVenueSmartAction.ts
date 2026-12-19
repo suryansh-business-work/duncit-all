@@ -28,9 +28,9 @@ export function useVenueSmartAction(logTag: string, fallback: string): VenueSmar
       setError(null);
       try {
         return await action();
-      } catch (err) {
-        setError(toErrorMessage(err, fallback));
-        logs.mobileApp.warn('venue-smart', logTag, { code: errorCode(err) });
+      } catch (error_) {
+        setError(toErrorMessage(error_, fallback));
+        logs.mobileApp.warn('venue-smart', logTag, { code: errorCode(error_) });
         return null;
       } finally {
         setBusy(false);

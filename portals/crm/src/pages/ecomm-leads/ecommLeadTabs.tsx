@@ -22,6 +22,7 @@ import { remindersTab } from '../../components/reminders-tab/remindersTab';
 import ExternalLink from '../../components/ExternalLink';
 import SocialLinksRows from '../../components/SocialLinksRows';
 import LeadSurveyTab from '../../components/lead-survey/LeadSurveyTab';
+import { nearbyTab } from '../../components/strategic-network/nearbyTab';
 import { leadQualityTab } from '../../components/lead-quality-tab';
 import DynamicValuesView from '../../components/DynamicValuesView';
 import type { LeadTab } from '../../components/LeadTabs';
@@ -129,6 +130,7 @@ export function buildEcommLeadTabs(lead: EcommLead, t: Translate): LeadTab[] {
       render: () => <OverviewTab lead={lead} />,
     },
     leadQualityTab('ECOMM_LEAD', lead.id, t),
+    nearbyTab('ECOMM_LEAD', lead.id, t),
     {
       value: 'contacts',
       label: t('crm.prospectLeads.contactsCount', { count: lead.contacts.length }),

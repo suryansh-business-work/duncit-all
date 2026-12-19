@@ -59,8 +59,8 @@ export default function UpiQr({ orderId, payment, symbol, onPaid, onNewQr }: Rea
         setCheckFailed(false);
         return stateOf(answer.data?.checkVenuePosUpiPayment.payment?.status, payment);
       },
-      (err: unknown) => {
-        logger.warn('venue-smart-pos', 'upi.check', { code: posErrorCode(err) });
+      (error: unknown) => {
+        logger.warn('venue-smart-pos', 'upi.check', { code: posErrorCode(error) });
         setCheckFailed(true);
         return stateOf(undefined, payment);
       },

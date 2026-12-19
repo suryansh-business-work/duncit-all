@@ -33,9 +33,9 @@ export default function PlanPrices({ canEdit, logger }: Readonly<Props>) {
       notifySuccess(t('venuePlans.console.priceSaved'));
       setEditing(null);
       reload();
-    } catch (err) {
-      notifyError(parseApiError(err, t('venuePlans.console.saveFailed')));
-      logger.error('venue-plan', 'price', { error: err });
+    } catch (error_) {
+      notifyError(parseApiError(error_, t('venuePlans.console.saveFailed')));
+      logger.error('venue-plan', 'price', { error: error_ });
     }
   };
 
@@ -52,7 +52,7 @@ export default function PlanPrices({ canEdit, logger }: Readonly<Props>) {
         </div>
         <PlanCards
           offers={resolveVenuePlans(data?.venuePlans)}
-          action={(offer) =>
+          renderAction={(offer) =>
             canEdit && offer.plan !== 'FREE' ? (
               <DuncitButton variant="outlined" onClick={() => setEditing(offer)} data-testid={`plan-price-${offer.plan}`}>
                 {t('venuePlans.console.editPrice')}

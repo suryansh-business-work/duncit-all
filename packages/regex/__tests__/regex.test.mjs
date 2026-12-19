@@ -55,6 +55,8 @@ import {
   isIsoCountryCode,
   ISO_CURRENCY_CODE,
   isIsoCurrencyCode,
+  CLOCK_TIME,
+  isClockTime,
   VENUE_TABLE_LABEL,
   isVenueTableLabel,
   HEX_COLOR,
@@ -962,6 +964,21 @@ describe('YOUTUBE_URL', () => {
       '',
     ]) {
       expect(isYoutubeUrl(url)).toBe(false);
+    }
+  });
+});
+
+describe('CLOCK_TIME', () => {
+  it('accepts every time of a 24-hour day', () => {
+    for (const time of ['00:00', '06:00', '09:59', '12:30', '19:05', '20:00', '23:59']) {
+      expect(isClockTime(time)).toBe(true);
+      expect(CLOCK_TIME.test(time)).toBe(true);
+    }
+  });
+
+  it('refuses a time that does not exist, one digit short, seconds, am/pm and blanks', () => {
+    for (const time of ['', '24:00', '29:00', '12:60', '6:00', '06:0', '06:00:00', '06:00 AM', ' 06:00', '0600']) {
+      expect(isClockTime(time)).toBe(false);
     }
   });
 });

@@ -27,7 +27,7 @@ const check = process.argv.includes("--check");
 const source = readFileSync(SOURCE, "utf8").replaceAll("\r\n", "\n");
 // The copy must stand alone in the register bundle: one import would pull a
 // server module into it.
-if (/^\s*import\s/m.test(source)) {
+if (/^[\t ]*import\s/m.test(source)) {
   console.error(`${NAME}: ${SOURCE} has an import — the POS math must import nothing`);
   process.exit(1);
 }

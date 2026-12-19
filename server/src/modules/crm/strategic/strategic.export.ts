@@ -1,6 +1,7 @@
 import * as XLSX from 'xlsx';
 import { appDate, appDateTime } from '@utils/app-time';
 import type { TableQueryInput } from '@utils/table-query';
+import { inSequence } from '@utils/in-sequence';
 import type { StrategicViewer } from './strategic.access';
 import type { StrategicConfig } from './strategic.config';
 import { entitiesByIds } from './strategic.entities';
@@ -23,7 +24,7 @@ export type ExportFormat = 'PDF' | 'XLSX';
 const MAX_ROWS = 300;
 const SOURCES_PER_ROW = 5;
 
-const MIME: Readonly<Record<ExportFormat, string>> = {
+export const EXPORT_MIME: Readonly<Record<ExportFormat, string>> = {
   PDF: 'application/pdf',
   XLSX: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 };
@@ -55,15 +56,14 @@ export interface Report {
 async function reportRows(anchorId: string, ids: readonly string[], jobId: string | null): Promise<ReportRow[]> {
   const rows = await resultRows(anchorId, ids, jobId);
   const profiles = new Map((await loadProfiles(await entitiesByIds(ids))).map((profile) => [String(profile.entity._id), profile]));
-  const complete: ReportRow[] = [];
-  for (const row of rows) {
+  const complete = await inSequence(rows, async (row): Promise<ReportRow[]> => {
     const profile = profiles.get(row.entity.id);
-    if (!profile) continue;
+    if (!profile) return [];
     const { website, instagram } = identityOf(profile);
     const sources = (await evidenceFor(row.entity.id)).map((evidence) => evidence.source_url);
-    complete.push({ ...row, contacts: await contactsOf(profile), website, instagram, sources: [...new Set(sources)].slice(0, SOURCES_PER_ROW) });
-  }
-  return complete;
+    return [{ ...row, contacts: await contactsOf(profile), website, instagram, sources: [...new Set(sources)].slice(0, SOURCES_PER_ROW) }];
+  });
+  return complete.flat();
 }
 
 const COLUMNS: ReadonlyArray<[string, (row: ReportRow) => string | number | null]> = [
@@ -102,15 +102,15 @@ const COLUMNS: ReadonlyArray<[string, (row: ReportRow) => string | number | null
 ];
 
 /** Text a spreadsheet would run as a formula is written as text. */
-const cell = (value: string | number | null) => (typeof value === 'string' && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value);
+export const sheetCell = (value: string | number | null) => (typeof value === 'string' && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value);
 
 function workbook(report: Report): string {
   const { anchor } = report;
   const summary = [
     ['Strategic network report'],
-    ['Anchor', cell(anchor.name)],
+    ['Anchor', sheetCell(anchor.name)],
     ['Type', anchor.entity_type],
-    ['Location', cell(fullAddress(anchor))],
+    ['Location', sheetCell(fullAddress(anchor))],
     ['Location source', anchor.location_source ?? 'Not found'],
     ['Radius (km)', report.radius_km ?? 'All connections'],
     ['Generated', appDateTime(report.generated_at)],
@@ -120,16 +120,16 @@ function workbook(report: Report): string {
     ['Limitations'],
     ...LIMITATIONS.map((line) => [line]),
   ];
-  const events = report.rows.flatMap((row) => row.events.map((event) => [cell(row.entity.name), cell(event.title), appDate(event.date), cell(event.place), event.price, event.state, event.source_url]));
+  const events = report.rows.flatMap((row) => row.events.map((event) => [sheetCell(row.entity.name), sheetCell(event.title), appDate(event.date), sheetCell(event.place), event.price, event.state, event.source_url]));
   const book = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(summary), 'Summary');
-  XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([COLUMNS.map(([name]) => name), ...report.rows.map((row) => COLUMNS.map(([, value]) => cell(value(row))))]), 'Network');
+  XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([COLUMNS.map(([name]) => name), ...report.rows.map((row) => COLUMNS.map(([, value]) => sheetCell(value(row))))]), 'Network');
   XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([['Name', 'Event', 'Date', 'Place', 'Price (INR)', 'State', 'Source'], ...events]), 'Events');
   return XLSX.write(book, { type: 'base64', bookType: 'xlsx' }) as string;
 }
 
-const fileName = (name: string, format: ExportFormat) =>
-  `strategic-network-${
+export const exportFileName = (prefix: string, name: string, format: ExportFormat) =>
+  `${prefix}-${
     name
       .toLowerCase()
       .split(/[^a-z0-9]+/)
@@ -158,5 +158,5 @@ export async function exportNetwork(viewer: StrategicViewer, { anchorId, jobId, 
     total,
   };
   const base64 = format === 'XLSX' ? workbook(report) : (await reportPdf(report, LIMITATIONS)).toString('base64');
-  return { filename: fileName(anchor.name, format), mime_type: MIME[format], base64, count: report.rows.length, total };
+  return { filename: exportFileName('strategic-network', anchor.name, format), mime_type: EXPORT_MIME[format], base64, count: report.rows.length, total };
 }

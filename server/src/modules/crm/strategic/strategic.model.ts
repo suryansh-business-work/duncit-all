@@ -7,6 +7,7 @@ import {
   LOCATION_PRECISIONS,
   LOCATION_SOURCES,
   ONBOARDING_STATUSES,
+  RECORD_TYPES,
   RESEARCH_STATUSES,
   STRATEGIC_TYPES,
 } from './strategic.constants';
@@ -77,7 +78,7 @@ const factsSchema = new Schema(
 
 const entitySchema = new Schema(
   {
-    entity_type: { type: String, enum: STRATEGIC_TYPES, required: true },
+    entity_type: { type: String, enum: RECORD_TYPES, required: true },
     /** Host, Venue or Club id. */
     partner_id: { type: String, default: null },
     lead_id: { type: String, default: null },
@@ -109,6 +110,8 @@ const entitySchema = new Schema(
     enriched_at: { type: Date, default: null },
     /** When the location resolver last went through every source. */
     located_at: { type: Date, default: null },
+    /** The address nearby mapping asked Google about, and when to ask again. */
+    addressed: { type: new Schema({ text: { type: String, required: true }, due_at: { type: Date, required: true } }, { _id: false }), default: null },
     /** The research that added this one to the CRM; its results call it new. */
     added_job_id: { type: String, default: null },
     /** The source record's updated_at when its summary was last copied here. */
@@ -124,7 +127,8 @@ entitySchema.index({ geo: '2dsphere' });
 entitySchema.index({ user_ids: 1 });
 entitySchema.index({ entity_type: 1, onboarding_status: 1, name: 1 });
 
-const factorSchema = new Schema(
+/** One line of a score: research and nearby mapping keep theirs in the same shape. */
+export const factorSchema = new Schema(
   {
     factor: { type: String, required: true },
     points: { type: Number, required: true },

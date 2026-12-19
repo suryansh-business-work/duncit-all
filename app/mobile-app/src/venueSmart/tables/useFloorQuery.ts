@@ -57,9 +57,9 @@ export function useFloorAction(where: string) {
       try {
         await action();
         return true;
-      } catch (failure: unknown) {
-        logs.mobileApp.warn(FLOOR_LOG, where, { error: failure, key });
-        setError(toErrorMessage(failure, t(fallbackKey)));
+      } catch (error_: unknown) {
+        logs.mobileApp.warn(FLOOR_LOG, where, { error: error_, key });
+        setError(toErrorMessage(error_, t(fallbackKey)));
         return false;
       } finally {
         setBusy(null);

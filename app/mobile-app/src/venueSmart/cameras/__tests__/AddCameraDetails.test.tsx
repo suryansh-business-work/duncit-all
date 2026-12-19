@@ -6,10 +6,19 @@ import { ApiError } from '@/utils/errors';
 import { VenueCameraKind, VenueCameraPurpose } from '@/generated/graphql/graphql';
 import { renderWithProviders } from '@/utils/test-utils';
 
-import { VenueSmartDevicesDocument } from '../../devices/queries';
+import {
+  CreateVenueSmartPairingCodeDocument,
+  VenueSmartDevicesDocument,
+} from '../../devices/queries';
 import { AddCameraScreen } from '../AddCameraScreen';
-import { SaveVenueSmartCameraDocument } from '../queries';
-import { answerFrom, CAMERA_PHONE, PROCESSOR } from '../__fixtures__/cameras';
+import { SaveVenueSmartCameraDocument, VenueSmartCamerasDocument } from '../queries';
+import {
+  answerFrom,
+  CAMERA_PHONE,
+  NO_CAMERAS,
+  pairingCode,
+  PROCESSOR,
+} from '../__fixtures__/cameras';
 
 const mockRequest = jest.fn();
 const mockNavigate = jest.fn();
@@ -43,15 +52,26 @@ jest.mock('@/venueSmart/cameras/useLanCameraDiscovery', () => ({
 const on = (...keys: string[]) => keys.map((key) => ({ key, enabled: true }));
 const DEVICES = { venueDevices: { management: [], local_ai: [CAMERA_PHONE, PROCESSOR] } };
 const serve = (answers: [unknown, unknown][]) =>
-  mockRequest.mockImplementation(answerFrom(new Map(answers)));
+  mockRequest.mockImplementation(
+    answerFrom(
+      new Map([
+        [VenueSmartCamerasDocument, NO_CAMERAS],
+        [CreateVenueSmartPairingCodeDocument, pairingCode()],
+        ...answers,
+      ]),
+    ),
+  );
 const next = () => fireEvent.press(screen.getByTestId('venue-smart-camera-next'));
 
-/** Steps one and two: the kind, then what it watches. */
+/** Steps one and two: the kind, then what it watches; a phone is then picked by hand, not by its QR. */
 async function pickKindAndPurpose(kind: string, purpose: string) {
   fireEvent.press(screen.getByTestId(`venue-smart-camera-kind-${kind}`));
   next();
   fireEvent.press(screen.getByTestId(`venue-smart-camera-purpose-${purpose}`));
   next();
+  if (kind === VenueCameraKind.Phone) {
+    fireEvent.press(screen.getByTestId('venue-smart-pair-camera-added'));
+  }
   return screen.findByTestId('venue-smart-camera-device');
 }
 
@@ -101,7 +121,11 @@ describe('Add a camera: step three', () => {
   });
 
   it('asks for a name and a device before saving', async () => {
-    serve([[VenueSmartDevicesDocument, DEVICES]]);
+    const save = jest.fn();
+    serve([
+      [VenueSmartDevicesDocument, DEVICES],
+      [SaveVenueSmartCameraDocument, save],
+    ]);
     renderWithProviders(<AddCameraScreen />);
     await pickKindAndPurpose(VenueCameraKind.Phone, VenueCameraPurpose.Entry);
     await act(async () => next());
@@ -109,7 +133,7 @@ describe('Add a camera: step three', () => {
     expect(screen.getByTestId('venue-smart-camera-device-error')).toHaveTextContent(
       'Choose a device',
     );
-    expect(mockRequest).toHaveBeenCalledTimes(1);
+    expect(save).not.toHaveBeenCalled();
   });
 
   it('adds a recorder channel by its address only, saying the password stays on the device', async () => {

@@ -28,11 +28,11 @@ jest.mock('@/hooks/useMyVenues', () => ({
 }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
+  useIsFocused: () => true,
   useNavigation: () => ({
     navigate: jest.fn(),
     goBack: jest.fn(),
     canGoBack: () => true,
-    addListener: () => () => undefined,
   }),
   useRoute: () => ({ params: { id: mockId } }),
 }));
@@ -47,9 +47,12 @@ const serve = (camera: unknown, saved: unknown) =>
       ]),
     ),
   );
+/** The settings, the rename and the delete wait behind one tap. */
+const openMore = async () => fireEvent.press(await screen.findByTestId('venue-smart-camera-more'));
 const openDialog = async () => {
   renderWithProviders(<CameraDetailScreen />);
-  fireEvent.press(await screen.findByTestId('venue-smart-camera-address'));
+  await openMore();
+  fireEvent.press(screen.getByTestId('venue-smart-camera-address'));
 };
 const pressSave = () =>
   act(async () => fireEvent.press(screen.getByTestId('venue-smart-camera-address-save')));
@@ -72,7 +75,8 @@ describe('A camera: change its address', () => {
     mockId = 'c1';
     serve(DOOR_CAMERA, save);
     renderWithProviders(<CameraDetailScreen />);
-    await screen.findByTestId('venue-smart-camera-rename');
+    await openMore();
+    expect(screen.getByTestId('venue-smart-camera-rename')).toBeTruthy();
     expect(screen.queryByTestId('venue-smart-camera-address')).toBeNull();
   });
 

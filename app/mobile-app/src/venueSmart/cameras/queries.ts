@@ -14,6 +14,13 @@ export const VenueSmartCamerasDocument = gql(`
         kind
         purpose
         status
+        last_heartbeat_at
+        counting_line {
+          in_side
+        }
+        table_zones {
+          table_id
+        }
       }
     }
   }

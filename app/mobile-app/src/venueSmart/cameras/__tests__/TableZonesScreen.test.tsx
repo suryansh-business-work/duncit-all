@@ -14,6 +14,8 @@ import { answerFrom, featureOff, TABLE_CAMERA } from '../__fixtures__/cameras';
 
 const mockRequest = jest.fn();
 const mockGoBack = jest.fn();
+const mockNavigate = jest.fn();
+let mockFocused = true;
 
 jest.mock('@/services/graphql.client', () => ({
   graphqlRequest: (...args: unknown[]) => mockRequest(...args),
@@ -26,7 +28,12 @@ jest.mock('@/hooks/useMyVenues', () => ({
 }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ navigate: jest.fn(), goBack: mockGoBack, canGoBack: () => true }),
+  useIsFocused: () => mockFocused,
+  useNavigation: () => ({
+    navigate: mockNavigate,
+    goBack: mockGoBack,
+    canGoBack: () => true,
+  }),
   useRoute: () => ({ params: { id: 'c2' } }),
 }));
 
@@ -122,7 +129,11 @@ describe('Table zones', () => {
       [SetVenueSmartTableZonesDocument, save],
     ]);
     renderWithProviders(<TableZonesScreen />);
-    const occupied = await screen.findByTestId('field-occupied_after_sec');
+    // Out of the way until asked for: most venues keep the usual times.
+    expect(await screen.findByTestId('venue-smart-zones-save')).toBeTruthy();
+    expect(screen.queryByTestId('field-occupied_after_sec')).toBeNull();
+    fireEvent.press(screen.getByTestId('venue-smart-zone-waits'));
+    const occupied = screen.getByTestId('field-occupied_after_sec');
     expect(occupied.props.value).toBe('45');
     expect(screen.getByTestId('field-vacant_after_sec').props.value).toBe('200');
 
@@ -157,7 +168,8 @@ describe('Table zones', () => {
       [VenueSmartZoneTablesDocument, TABLES],
     ]);
     renderWithProviders(<TableZonesScreen />);
-    const occupied = await screen.findByTestId('field-occupied_after_sec');
+    fireEvent.press(await screen.findByTestId('venue-smart-zone-waits'));
+    const occupied = screen.getByTestId('field-occupied_after_sec');
     await act(async () => fireEvent.changeText(occupied, ''));
     expect(screen.getByTestId('venue-smart-zones-save')).toBeDisabled();
     fireEvent.press(screen.getByTestId(button));
@@ -180,13 +192,22 @@ describe('Table zones', () => {
     expect(mockGoBack).not.toHaveBeenCalled();
   });
 
-  it('asks for tables first when the venue has none', async () => {
+  it('asks for tables first when the venue has none, and opens on them after they are added', async () => {
+    let tables: unknown[] = [];
     serve([
       [VenueSmartCameraDocument, CAMERA],
-      [VenueSmartZoneTablesDocument, { venueTables: { tables: [] } }],
+      [VenueSmartZoneTablesDocument, () => ({ venueTables: { tables } })],
     ]);
-    renderWithProviders(<TableZonesScreen />);
+    const view = renderWithProviders(<TableZonesScreen />);
     expect(await screen.findByText('Add your tables first')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('venue-smart-zones-add-tables'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueSmartFloor');
+    mockFocused = false;
+    view.rerender(<TableZonesScreen />);
+    tables = [T1, T2];
+    mockFocused = true;
+    view.rerender(<TableZonesScreen />);
+    expect(await screen.findByTestId('venue-smart-zone-canvas')).toBeTruthy();
   });
 
   it('says tables are switched off when the server says so', async () => {

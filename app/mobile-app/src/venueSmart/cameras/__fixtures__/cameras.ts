@@ -100,6 +100,18 @@ export const PROCESSOR = {
   last_seen_at: null,
 };
 
+/** A venue with no camera yet. */
+export const NO_CAMERAS = { venueCameraSources: { sources: [] } };
+
+/** The server's answer to "a code for one more phone": its QR, the six digits, five minutes. */
+export const pairingCode = (code = '482913', seconds = 300) => ({
+  createVenuePairingCode: {
+    code,
+    qr_data_url: `data:image/png;base64,QR${code}`,
+    expires_at: new Date(Date.now() + seconds * 1000).toISOString(),
+  },
+});
+
 /** The error the server sends for a switched-off feature. */
 export const featureOff = () =>
   new ApiError('This feature is currently unavailable.', 200, { code: 'FEATURE_DISABLED' });

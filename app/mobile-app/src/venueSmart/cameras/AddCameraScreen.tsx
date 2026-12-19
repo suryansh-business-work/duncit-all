@@ -20,19 +20,23 @@ import { DetailsStep, KindStep, PurposeStep } from './AddCameraSteps';
 import { kindOptions, purposeOptions, type AddCameraValues } from './cameraCopy';
 import { CAMERA_SIGN_IN_DEFAULTS, cameraSignInSchema } from './cameraSignIn.types';
 import { ChannelResults } from './ChannelResults';
+import { PairCameraStep } from './PairCameraStep';
 import { useAddCameras } from './useAddCameras';
 
 const STEPS = ['kind', 'purpose', 'details'] as const;
 
 /**
- * The three steps of adding a camera, as one form; saving opens the new camera
- * to draw its line or zones. Several recorder channels end on how each went.
+ * The three steps of adding a camera. Another phone needs no form: its last
+ * step is one QR to scan (PairCameraStep). Every other kind is one form whose
+ * save opens the new camera. Several recorder channels end on how each went.
  */
 function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useTranslation();
   const isOn = useVenueSmartFlags();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [step, setStep] = useState(1);
+  /** The owner would rather pick a phone that joined earlier than show a QR. */
+  const [byHand, setByHand] = useState(false);
   const cameras = useAddCameras(venueId);
   const schema = useMemo(
     () => makeAddVenueCameraSchema<VenueCameraKind, VenueCameraPurpose>(t).and(cameraSignInSchema),
@@ -46,11 +50,16 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
     },
   });
   const [kind, purpose] = useWatch({ control, name: ['kind', 'purpose'] });
-  const ready = step === 1 ? kind !== null && kind !== 'THIS_PHONE' : purpose !== null;
+  const pairing =
+    step === STEPS.length && kind === VenueCameraKind.Phone && !byHand ? purpose : null;
+  /** This phone has its own one tap under the choice, so there is no step to go on to. */
+  const thisPhone = kind === 'THIS_PHONE';
+  const ready = step === 1 ? kind !== null : purpose !== null;
 
+  const open = (id: string) => navigation.replace('VenueSmartCamera', { id });
   const save = handleSubmit(async (values) => {
     const id = await cameras.add(values);
-    if (id) navigation.replace('VenueSmartCamera', { id });
+    if (id) open(id);
   });
 
   if (cameras.results) {
@@ -78,6 +87,7 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
         <KindStep
           options={kindOptions(t, isOn)}
           value={kind}
+          venueId={venueId}
           onChange={(next) => setValue('kind', next)}
         />
       ) : null}
@@ -88,7 +98,15 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
           onChange={(next) => setValue('purpose', next)}
         />
       ) : null}
-      {step === 3 ? (
+      {pairing ? (
+        <PairCameraStep
+          venueId={venueId}
+          purpose={pairing}
+          onJoined={open}
+          onUseAdded={() => setByHand(true)}
+        />
+      ) : null}
+      {step === STEPS.length && !pairing ? (
         <DetailsStep
           control={control}
           setValue={setValue}
@@ -106,30 +124,35 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
               label={t('venueSmartCameras.common.back')}
               variant="outline"
               fullWidth
-              onPress={() => setStep(step - 1)}
+              onPress={() => {
+                setByHand(false);
+                setStep(step - 1);
+              }}
             />
           </YStack>
         ) : null}
-        <YStack flex={1}>
-          <DuncitButton
-            testID="venue-smart-camera-next"
-            label={t(
-              step === STEPS.length
-                ? 'venueSmartCameras.cameras.add.save'
-                : 'venueSmartCameras.common.next',
-            )}
-            fullWidth
-            disabled={step < STEPS.length && !ready}
-            loading={cameras.busy}
-            onPress={step === STEPS.length ? () => void save() : () => setStep(step + 1)}
-          />
-        </YStack>
+        {pairing || thisPhone ? null : (
+          <YStack flex={1}>
+            <DuncitButton
+              testID="venue-smart-camera-next"
+              label={t(
+                step === STEPS.length
+                  ? 'venueSmartCameras.cameras.add.save'
+                  : 'venueSmartCameras.common.next',
+              )}
+              fullWidth
+              disabled={step < STEPS.length && !ready}
+              loading={cameras.busy}
+              onPress={step === STEPS.length ? () => void save() : () => setStep(step + 1)}
+            />
+          </YStack>
+        )}
       </XStack>
     </YStack>
   );
 }
 
-/** Venue Smart: add a camera in three plain steps — what kind, what it watches, its name and device. */
+/** Venue Smart: add a camera in three plain steps — what kind, what it watches, then its QR or its details. */
 export function AddCameraScreen() {
   const { t } = useTranslation();
   const isOn = useVenueSmartFlags();

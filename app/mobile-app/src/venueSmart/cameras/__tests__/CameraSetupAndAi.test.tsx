@@ -23,17 +23,19 @@ jest.mock('@/hooks/useMyVenues', () => ({
 }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
+  useIsFocused: () => true,
   useNavigation: () => ({
     navigate: mockNavigate,
     goBack: mockGoBack,
     canGoBack: () => true,
-    addListener: () => () => undefined,
   }),
   useRoute: () => ({ params: { id: mockId } }),
 }));
 
 const serve = (answers: [unknown, unknown][]) =>
   mockRequest.mockImplementation(answerFrom(new Map(answers)));
+/** The settings, the rename and the delete wait behind one tap. */
+const openMore = async () => fireEvent.press(await screen.findByTestId('venue-smart-camera-more'));
 
 beforeEach(() => {
   mockRequest.mockReset();
@@ -96,9 +98,12 @@ describe('A camera: its local AI', () => {
       [SetVenueSmartCameraSettingsDocument, save],
     ]);
     renderWithProviders(<CameraDetailScreen />);
-    expect((await screen.findByTestId('venue-smart-camera-speed-10')).props['aria-checked']).toBe(
-      true,
-    );
+    // Nothing to set up is on screen until it is asked for.
+    await screen.findByTestId('venue-smart-camera-setup');
+    expect(screen.queryByTestId('venue-smart-camera-speed-10')).toBeNull();
+    await openMore();
+    expect(screen.queryByTestId('venue-smart-camera-more')).toBeNull();
+    expect(screen.getByTestId('venue-smart-camera-speed-10').props['aria-checked']).toBe(true);
     await act(async () => fireEvent.press(screen.getByTestId('venue-smart-camera-speed-15')));
     expect(save).toHaveBeenLastCalledWith({
       id: 'c1',
@@ -124,8 +129,8 @@ describe('A camera: its local AI', () => {
       [SetVenueSmartCameraSettingsDocument, new Error('')],
     ]);
     renderWithProviders(<CameraDetailScreen />);
-    const target = await screen.findByTestId('venue-smart-camera-speed-5');
-    await act(async () => fireEvent.press(target));
+    await openMore();
+    await act(async () => fireEvent.press(screen.getByTestId('venue-smart-camera-speed-5')));
     expect(screen.getByTestId('venue-smart-camera-settings-error')).toHaveTextContent(
       'That did not save. Please try again.',
     );

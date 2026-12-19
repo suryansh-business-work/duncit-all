@@ -6,9 +6,20 @@ import { VenueCameraKind, VenueCameraPurpose } from '@/generated/graphql/graphql
 import { MobileStudioAppsDocument } from '@/graphql/studio-apps';
 import { renderWithProviders } from '@/utils/test-utils';
 
-import { VenueSmartDevicesDocument } from '../../devices/queries';
+import {
+  CreateVenueSmartPairingCodeDocument,
+  VenueSmartDevicesDocument,
+} from '../../devices/queries';
 import { AddCameraScreen } from '../AddCameraScreen';
-import { answerFrom, CAMERA_PHONE, featureOff, PROCESSOR } from '../__fixtures__/cameras';
+import { VenueSmartCamerasDocument } from '../queries';
+import {
+  answerFrom,
+  CAMERA_PHONE,
+  featureOff,
+  NO_CAMERAS,
+  pairingCode,
+  PROCESSOR,
+} from '../__fixtures__/cameras';
 
 const mockRequest = jest.fn();
 const mockNavigate = jest.fn();
@@ -42,8 +53,18 @@ jest.mock('@/venueSmart/cameras/useLanCameraDiscovery', () => ({
 const on = (...keys: string[]) => keys.map((key) => ({ key, enabled: true }));
 const DEVICES = { venueDevices: { management: [], local_ai: [CAMERA_PHONE, PROCESSOR] } };
 const serve = (answers: [unknown, unknown][]) =>
-  mockRequest.mockImplementation(answerFrom(new Map(answers)));
+  mockRequest.mockImplementation(
+    answerFrom(
+      new Map([
+        [VenueSmartCamerasDocument, NO_CAMERAS],
+        [CreateVenueSmartPairingCodeDocument, pairingCode()],
+        ...answers,
+      ]),
+    ),
+  );
 const next = () => fireEvent.press(screen.getByTestId('venue-smart-camera-next'));
+/** Another phone's last step is a QR; "already added" picks one by hand instead. */
+const useAdded = () => fireEvent.press(screen.getByTestId('venue-smart-pair-camera-added'));
 
 beforeEach(() => {
   mockRequest.mockReset();
@@ -85,12 +106,14 @@ describe('Add a camera: step one, the kind', () => {
     expect(screen.getByTestId('venue-smart-camera-next')).toBeDisabled();
     fireEvent.press(screen.getByTestId('venue-smart-camera-kind-THIS_PHONE'));
     expect(screen.getByTestId('venue-smart-camera-this-phone')).toHaveTextContent(
-      /choose Use as a venue device and pick Camera/,
+      /tap Add a camera and choose This phone/,
     );
+    expect(screen.queryByTestId('venue-smart-camera-next')).toBeNull();
     // The Duncit app cannot film: it offers the way to get Venue Studio, from the store links.
     expect(await screen.findByText('Get the Venue Studio app')).toBeTruthy();
     expect(screen.getByTestId('venue-smart-camera-get-studio-play')).toBeTruthy();
-    expect(screen.getByTestId('venue-smart-camera-next')).toBeDisabled();
+    fireEvent.press(screen.getByTestId('venue-smart-camera-kind-PHONE'));
+    expect(screen.getByTestId('venue-smart-camera-next')).toBeEnabled();
   });
 
   it('lists IP, RTSP and recorder cameras when network cameras are on, and phones not', () => {
@@ -133,6 +156,7 @@ describe('Add a camera: the device to run it', () => {
     next();
     fireEvent.press(screen.getByTestId(`venue-smart-camera-purpose-${VenueCameraPurpose.Entry}`));
     next();
+    useAdded();
     fireEvent.press(await screen.findByTestId('venue-smart-camera-pair'));
     expect(mockNavigate).toHaveBeenCalledWith('VenueSmartDevices');
   });
@@ -144,6 +168,7 @@ describe('Add a camera: the device to run it', () => {
     next();
     fireEvent.press(screen.getByTestId(`venue-smart-camera-purpose-${VenueCameraPurpose.Entry}`));
     next();
+    useAdded();
     expect(await screen.findByTestId('venue-smart-camera-devices-off')).toHaveTextContent(
       /switched off for your venue/,
     );
@@ -156,6 +181,7 @@ describe('Add a camera: the device to run it', () => {
     next();
     fireEvent.press(screen.getByTestId(`venue-smart-camera-purpose-${VenueCameraPurpose.Entry}`));
     next();
+    useAdded();
     serve([[VenueSmartDevicesDocument, DEVICES]]);
     fireEvent.press(await screen.findByTestId('venue-smart-camera-devices-retry'));
     expect(await screen.findByTestId('venue-smart-camera-device-d3')).toBeTruthy();

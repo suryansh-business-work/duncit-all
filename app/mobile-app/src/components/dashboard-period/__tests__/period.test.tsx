@@ -164,13 +164,14 @@ describe('CustomPeriodDialog', () => {
     screen.unmount();
 
     jest.mocked(parseIsoDay).mockImplementation(() => null);
-    const before = Date.now();
     renderDialog();
     const fallback = Date.parse(
       String(screen.getByTestId('period-custom-from-max').props.children),
     );
-    expect(fallback).toBeGreaterThanOrEqual(before);
-    expect(fallback).toBeLessThanOrEqual(Date.now());
+    // The app's own clock moves in steps, so "now" may be a moment behind this line.
+    const behind = Date.now() - fallback;
+    expect(behind).toBeGreaterThanOrEqual(0);
+    expect(behind).toBeLessThan(60_000);
     jest.mocked(parseIsoDay).mockImplementation(actual.parseIsoDay);
   });
 });

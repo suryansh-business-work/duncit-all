@@ -5,8 +5,9 @@ import { toGeoJson } from '@modules/crm/leadGeo/leadGeo.place';
 import { leadModel, type StoredLead } from '@modules/crm/leadQuality/leadQuality.lead';
 import { LEAD_NAME_FIELDS } from '@modules/crm/crm/leadModels';
 import type { LeadCandidateDoc } from '@modules/crm/leadResearch/leadResearch.model';
+import { StrategicMapModel, StrategicMatchModel } from '@modules/crm/strategicMap/strategicMap.model';
 import { inSequence } from '@utils/in-sequence';
-import { LEAD_TYPE_OF, STRATEGIC_LIMITS, type StrategicType } from './strategic.constants';
+import { isStrategicType, RECORD_LEAD_TYPE, STRATEGIC_LIMITS, type RecordType, type StrategicType } from './strategic.constants';
 import { notFound } from './strategic.config';
 import {
   StrategicEntityModel,
@@ -60,7 +61,7 @@ type Ref = 'partner_id' | 'lead_id' | 'candidate_id';
  * Create or update the entity a reference names. Two callers racing to create
  * the same one meet the unique index; the loser's write becomes the update.
  */
-export async function upsertEntity(type: StrategicType, ref: Ref, id: string, set: Record<string, unknown>): Promise<StrategicEntityDoc> {
+export async function upsertEntity(type: RecordType, ref: Ref, id: string, set: Record<string, unknown>): Promise<StrategicEntityDoc> {
   const write = () =>
     StrategicEntityModel.findOneAndUpdate({ entity_type: type, [ref]: id }, { $set: set }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean<StrategicEntityDoc>();
   try {
@@ -151,10 +152,12 @@ export async function syncPartners(type: StrategicType): Promise<number> {
 
 /* -------------------------------- leads ------------------------------- */
 
-const LEAD_TOPICS: Readonly<Record<StrategicType, readonly string[]>> = {
+const LEAD_TOPICS: Readonly<Record<RecordType, readonly string[]>> = {
   HOST: ['interests', 'tags'],
   VENUE: ['event_suitability', 'venue_types', 'tags'],
   COMMUNITY: ['interests', 'community_type', 'tags'],
+  CREATOR: ['niches', 'tags'],
+  ECOMM: ['product_categories', 'business_type', 'tags'],
 };
 
 const LEAD_PRECISION = { PIN: 'EXACT', AREA: 'AREA' } as const;
@@ -186,14 +189,14 @@ interface LeadQualitySummary {
   qualification?: string;
 }
 
-function leadSet(type: StrategicType, lead: StoredLead, names: ReadonlyMap<string, string>): Record<string, unknown> {
+function leadSet(type: RecordType, lead: StoredLead, names: ReadonlyMap<string, string>): Record<string, unknown> {
   const category_ids = [...new Set([...list(lead.category_ids), ...list(lead.sub_category_ids)])];
   const superId = refText(lead.super_category_id);
   const labels = [superId, ...category_ids].map((id) => names.get(id ?? '') ?? '').filter(Boolean);
   const words = LEAD_TOPICS[type].flatMap((field) => (Array.isArray(lead[field]) ? list(lead[field]) : [str(lead[field])])).filter(Boolean);
   const quality = (lead.quality ?? {}) as LeadQualitySummary;
   return {
-    name: str(lead[LEAD_NAME_FIELDS[LEAD_TYPE_OF[type]]]) || 'Lead',
+    name: str(lead[LEAD_NAME_FIELDS[RECORD_LEAD_TYPE[type]]]) || 'Lead',
     category: labels.at(-1) ?? words[0] ?? '',
     super_category_id: superId,
     category_ids,
@@ -212,7 +215,7 @@ const onboardedPartner = (lead: StoredLead) => (lead.onboarded_partner as { part
  * partner answers with the partner's entity, and a place research proved more
  * exactly than the CRM's own is left alone.
  */
-export async function syncLeads(type: StrategicType, leads: readonly StoredLead[]): Promise<StrategicEntityDoc[]> {
+export async function syncLeads(type: RecordType, leads: readonly StoredLead[]): Promise<StrategicEntityDoc[]> {
   const names = await categoryNames([...new Set(leads.flatMap((lead) => [refText(lead.super_category_id), ...list(lead.category_ids), ...list(lead.sub_category_ids)]).filter((id) => id !== null))]);
   const known = await StrategicEntityModel.find({ entity_type: type, lead_id: { $in: leads.map((lead) => String(lead._id)) } }).lean<StrategicEntityDoc[]>();
   const byLead = new Map(known.map((entity) => [entity.lead_id, entity]));
@@ -223,7 +226,7 @@ export async function syncLeads(type: StrategicType, leads: readonly StoredLead[
       const set = leadSet(type, lead, names);
       const partnerId = onboardedPartner(lead);
       const { quality_score, qualification } = set;
-      if (partnerId) return linkLead(type, partnerId, id, { quality_score, qualification });
+      if (isStrategicType(type) && partnerId) return linkLead(type, partnerId, id, { quality_score, qualification });
       const entity = byLead.get(id);
       if (entity?.partner_id) return upsertEntity(type, 'lead_id', id, { quality_score, qualification });
       const located = entity?.place?.precision === 'EXACT' ? null : leadLocated(lead, now);
@@ -232,8 +235,8 @@ export async function syncLeads(type: StrategicType, leads: readonly StoredLead[
   );
 }
 
-export async function entityForLead(type: StrategicType, leadId: string): Promise<StrategicEntityDoc> {
-  const lead = Types.ObjectId.isValid(leadId) ? await leadModel(LEAD_TYPE_OF[type]).findById(leadId).lean() : null;
+export async function entityForLead(type: RecordType, leadId: string): Promise<StrategicEntityDoc> {
+  const lead = Types.ObjectId.isValid(leadId) ? await leadModel(RECORD_LEAD_TYPE[type]).findById(leadId).lean() : null;
   if (!lead) throw notFound('CRM lead');
   const [entity] = await syncLeads(type, [lead]);
   return entity;
@@ -276,6 +279,26 @@ async function moveRelation(row: { _id: unknown; a_id: string; b_id: string; job
   await StrategicRelationModel.updateOne({ _id: row._id }, { $set: { ...pairOf(keep, other), a_to_b: null, b_to_a: null } });
 }
 
+/**
+ * The map of nearby records follows the survivor unless it already has one, and
+ * lists that named the other record name the survivor instead, once.
+ */
+async function moveNearbyMaps(keep: string, drop: string): Promise<void> {
+  if (await StrategicMapModel.exists({ anchor_id: keep })) {
+    await Promise.all([StrategicMapModel.deleteOne({ anchor_id: drop }), StrategicMatchModel.deleteMany({ anchor_id: drop })]);
+  } else {
+    await Promise.all([
+      StrategicMapModel.updateOne({ anchor_id: drop }, { $set: { anchor_id: keep } }),
+      StrategicMatchModel.updateMany({ anchor_id: drop }, { $set: { anchor_id: keep } }),
+    ]);
+  }
+  // Two that were near each other are now one, and nobody is their own match.
+  await StrategicMatchModel.deleteMany({ anchor_id: keep, target_id: { $in: [keep, drop] } });
+  const listed = await StrategicMatchModel.find({ target_id: keep }).distinct('anchor_id');
+  await StrategicMatchModel.deleteMany({ target_id: drop, anchor_id: { $in: listed } });
+  await StrategicMatchModel.updateMany({ target_id: drop }, { $set: { target_id: keep } });
+}
+
 const KEPT_REFS = ['partner_id', 'lead_id', 'candidate_id'] as const;
 
 /** Two entities turned out to be one: `drop`'s references, connections, evidence and history move to `keep`. */
@@ -301,6 +324,7 @@ export async function mergeEntities(keep: StrategicEntityDoc, drop: StrategicEnt
       logs.server.warn('strategic', 'merge', { error, msg: 'both records had a repeat schedule; the surviving one keeps its own' });
     }),
   ]);
+  await moveNearbyMaps(keepId, dropId);
   await StrategicEntityModel.deleteOne({ _id: drop._id });
   const refs = Object.fromEntries(KEPT_REFS.filter((ref) => !keep[ref] && drop[ref]).map((ref) => [ref, drop[ref]]));
   const place = !keep.geo && drop.geo ? { geo: drop.geo, place: drop.place } : {};

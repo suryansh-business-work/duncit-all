@@ -12,9 +12,9 @@ import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Pictures from the venue's own network cameras for the on-device person
- * detector (Venue Smart). Each stream is opened with its sign-in passed in
+ * detector and the venue's live view (Venue Smart). Each stream is opened with its sign-in passed in
  * per call — never stored, never logged — and hands the app only the
- * model-sized frame it pulls with `readFrame`, plus plain state events. Every
+ * frames it pulls with `readFrame` and `readJpeg`, plus plain state events. Every
  * decision (which camera, how often, when to try again) is the app's
  * TypeScript; this module only opens, decodes, scales and closes.
  */
@@ -86,6 +86,11 @@ class VenueRtspFramesModule : Module() {
     Function("readFrame") { id: String, target: Uint8Array ->
       if (target.byteLength < RtspStream.FRAME_BYTES) throw CodedException("ERR_FRAME_BUFFER", "The frame buffer is too small", null)
       streams[id]?.readInto(target) ?: 0.0
+    }
+
+    /** The newest picture of [id] as a JPEG for the live view; null when none is ready (asking starts them). */
+    Function("readJpeg") { id: String ->
+      streams[id]?.readJpeg()
     }
 
     Function("close") { id: String ->

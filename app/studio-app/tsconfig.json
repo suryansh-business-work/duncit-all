@@ -21,6 +21,7 @@
       "@/venueSmart/cameras/useLanCameraDiscovery": ["./src/venueSmart/runtime/lan/useLanCameraDiscovery.ts"],
       "@/venueSmart/cameras/cameraSignIn": ["./src/overrides/cameraSignIn.tsx"],
       "@/venueSmart/cameras/ThisPhoneCameraEntry": ["./src/overrides/ThisPhoneCameraEntry.tsx"],
+      "@/venueSmart/live/liveConnection": ["./src/overrides/liveConnection.ts"],
       // The member app's own alias — its files import each other this way.
       "@/*": ["../mobile-app/src/*"],
       // This app's code.

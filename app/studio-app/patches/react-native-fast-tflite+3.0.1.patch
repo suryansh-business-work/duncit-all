@@ -1,0 +1,125 @@
+diff --git a/node_modules/react-native-fast-tflite/cpp/HybridTfliteModule.cpp b/node_modules/react-native-fast-tflite/cpp/HybridTfliteModule.cpp
+index 38c82d1..3a20269 100644
+--- a/node_modules/react-native-fast-tflite/cpp/HybridTfliteModule.cpp
++++ b/node_modules/react-native-fast-tflite/cpp/HybridTfliteModule.cpp
+@@ -9,8 +9,42 @@
+ #error "Invalid Platform!"
+ #endif
+ 
++#include <algorithm>
++#include <thread>
++
++#if defined(ANDROID)
++// Duncit patch: XNNPACK is in the LiteRT library this package links, but its
++// header is not in the AAR. Copied from tensorflow/lite/delegates/xnnpack/
++// xnnpack_delegate.h as LiteRT 1.4.0 was built; check it again when the
++// LiteRT version in android/build.gradle changes.
++extern "C" {
++typedef struct {
++  int32_t num_threads;
++  uint32_t runtime_flags;
++  uint32_t flags;
++  void* weights_cache;
++  bool handle_variable_ops;
++  const char* weight_cache_file_path;
++  int weight_cache_file_descriptor;
++  void* weight_cache_provider;
++} TfLiteXNNPackDelegateOptions;
++TfLiteXNNPackDelegateOptions TfLiteXNNPackDelegateOptionsDefault();
++TfLiteDelegate* TfLiteXNNPackDelegateCreate(const TfLiteXNNPackDelegateOptions* options);
++void TfLiteXNNPackDelegateDelete(TfLiteDelegate* delegate);
++}
++#endif
++
+ namespace margelo::nitro::tflite {
+ 
++/**
++ * Duncit patch: TFLite runs a model on one CPU core unless told otherwise.
++ * Four is what its own benchmarks use: the fast cores of a phone, leaving the
++ * rest to the app.
++ */
++static int cpuThreads() {
++  return std::clamp(static_cast<int>(std::thread::hardware_concurrency()), 1, 4);
++}
++
+ /**
+  * Return a Hardware accelerated delegate, or throws
+  * if the given delegate type is not available.
+@@ -39,21 +73,49 @@ HybridTfliteModule::createModel(const std::shared_ptr<ArrayBuffer>& modelData,
+   }
+ 
+   // Configure interpreter via options
+-  TfLiteInterpreterOptions* options = TfLiteInterpreterOptionsCreate();
++  auto createInterpreter = [&](TfLiteDelegate* cpuDelegate) {
++    TfLiteInterpreterOptions* options = TfLiteInterpreterOptionsCreate();
++    TfLiteInterpreterOptionsSetNumThreads(options, cpuThreads());
+ 
+-  // Add all hardware accelerated delegates (e.g. GPU, NPU, ...)
+-  // if any. The default CPU delegate will always be available.
+-  for (const TensorflowModelDelegate& delegateType : delegates) {
+-    TfLiteDelegate* delegate = getDelegate(delegateType);
+-    TfLiteInterpreterOptionsAddDelegate(options, delegate);
+-  }
++    // Add all hardware accelerated delegates (e.g. GPU, NPU, ...)
++    // if any. The default CPU delegate will always be available.
++    for (const TensorflowModelDelegate& delegateType : delegates) {
++      TfLiteDelegate* delegate = getDelegate(delegateType);
++      TfLiteInterpreterOptionsAddDelegate(options, delegate);
++    }
++    if (cpuDelegate != nullptr) {
++      TfLiteInterpreterOptionsAddDelegate(options, cpuDelegate);
++    }
++    TfLiteInterpreter* created = TfLiteInterpreterCreate(model, options);
++    TfLiteInterpreterOptionsDelete(options);
++    return created;
++  };
+ 
+-  TfLiteInterpreter* interpreter = TfLiteInterpreterCreate(model, options);
++  TfLiteDelegate* cpuDelegate = nullptr;
++  TfLiteInterpreter* interpreter = nullptr;
++#if defined(ANDROID)
++  // Duncit patch: the plain CPU path goes through XNNPACK, many times faster.
++  // A model it cannot take falls back to the built-in kernels below.
++  if (delegates.empty()) {
++    TfLiteXNNPackDelegateOptions xnnpack = TfLiteXNNPackDelegateOptionsDefault();
++    xnnpack.num_threads = cpuThreads();
++    cpuDelegate = TfLiteXNNPackDelegateCreate(&xnnpack);
++    if (cpuDelegate != nullptr) {
++      interpreter = createInterpreter(cpuDelegate);
++      if (interpreter == nullptr) {
++        TfLiteXNNPackDelegateDelete(cpuDelegate);
++        cpuDelegate = nullptr;
++      }
++    }
++  }
++#endif
++  if (interpreter == nullptr) {
++    interpreter = createInterpreter(nullptr);
++  }
+ 
+   // Options and model object can be deleted immediately after interpreter creation.
+   // (per TFLite C API docs — the model_data buffer must still outlive the interpreter,
+   // which is handled by _modelData shared_ptr in HybridTfliteModel)
+-  TfLiteInterpreterOptionsDelete(options);
+   TfLiteModelDelete(model);
+ 
+   if (interpreter == nullptr) {
+@@ -61,7 +123,17 @@ HybridTfliteModule::createModel(const std::shared_ptr<ArrayBuffer>& modelData,
+   }
+ 
+   // Wrap in HybridTfliteModel — stores shared_ptr<ArrayBuffer> to keep model data bytes alive
+-  return std::make_shared<HybridTfliteModel>(interpreter, modelData, delegates);
++  // The CPU delegate must outlive the interpreter, which the model's destructor deletes.
++  return std::shared_ptr<HybridTfliteModel>(
++      new HybridTfliteModel(interpreter, modelData, delegates),
++      [cpuDelegate](HybridTfliteModel* created) {
++        delete created;
++#if defined(ANDROID)
++        if (cpuDelegate != nullptr) {
++          TfLiteXNNPackDelegateDelete(cpuDelegate);
++        }
++#endif
++      });
+ }
+ 
+ } // namespace margelo::nitro::tflite

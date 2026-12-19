@@ -55,7 +55,6 @@ describe('Pair this device: scan the QR', () => {
       doc === VenueDevicePairingPreviewDocument ? { previewVenuePairing: PREVIEW } : null,
     );
     renderWithProviders(<PairDeviceScreen />);
-    fireEvent.press(screen.getByTestId('pair-code-scan'));
     expect(screen.queryByTestId('field-code')).toBeNull();
     expect(screen.queryByTestId('pair-code-next')).toBeNull();
     expect(screen.getByLabelText('Camera view for scanning the pairing QR code')).toBeTruthy();
@@ -69,19 +68,19 @@ describe('Pair this device: scan the QR', () => {
 
   it('says a QR that is not a pairing code does not work, back on the code step', async () => {
     renderWithProviders(<PairDeviceScreen />);
-    fireEvent.press(screen.getByTestId('pair-code-scan'));
     await scan('https://duncit.com');
     expect(screen.getByText('This code does not work. Ask the owner for a new one.')).toBeTruthy();
     expect(screen.getByTestId('field-code')).toBeTruthy();
     expect(mockRequest).not.toHaveBeenCalled();
   });
 
-  it('goes back to typing the code', () => {
+  it('goes to typing the code, and back to scanning', () => {
     renderWithProviders(<PairDeviceScreen />);
-    fireEvent.press(screen.getByTestId('pair-code-scan'));
     fireEvent.press(screen.getByTestId('pair-qr-type'));
     expect(screen.getByTestId('field-code')).toBeTruthy();
     expect(screen.queryByTestId('pair-qr-scanner')).toBeNull();
+    fireEvent.press(screen.getByTestId('pair-code-scan'));
+    expect(screen.getByTestId('pair-qr-camera')).toBeTruthy();
   });
 });
 
@@ -103,19 +102,21 @@ describe('PairQrScanner', () => {
     expect(onScanned).toHaveBeenCalledWith('duncitvenue://pair?code=111111');
   });
 
-  it('asks for the camera while the phone still can', () => {
+  it('asks for the camera by itself once, and again only on a tap', () => {
     mockPermission = { granted: false, canAskAgain: true };
     renderScanner();
+    expect(mockAsk).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId('pair-qr-camera')).toBeNull();
     expect(screen.getByTestId('pair-qr-note')).toHaveTextContent(/Allow the camera to scan/);
     fireEvent.press(screen.getByTestId('pair-qr-allow'));
-    expect(mockAsk).toHaveBeenCalled();
+    expect(mockAsk).toHaveBeenCalledTimes(2);
   });
 
   it('points to the phone settings once the camera was refused for good', () => {
     const settings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
     mockPermission = { granted: false, canAskAgain: false };
     renderScanner();
+    expect(mockAsk).not.toHaveBeenCalled();
     expect(screen.getByTestId('pair-qr-note')).toHaveTextContent(/camera is blocked/);
     fireEvent.press(screen.getByTestId('pair-qr-settings'));
     expect(settings).toHaveBeenCalled();

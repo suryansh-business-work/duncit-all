@@ -78,7 +78,9 @@ const OVERRIDES = {
   ),
   // A network camera's sign-in: typed in Add a camera, kept in this phone's secure store.
   '@/venueSmart/cameras/cameraSignIn': path.join(OWN_SRC, 'overrides/cameraSignIn.tsx'),
-  // Under "This phone" in Add a camera: "Count with this phone", not "Get Venue Studio".
+  // Watching a camera live: over the venue's own Wi-Fi first, then through Duncit.
+  '@/venueSmart/live/liveConnection': path.join(OWN_SRC, 'overrides/liveConnection.ts'),
+  // Under "This phone" in Add a camera: "Use this phone as the camera", not "Get Venue Studio".
   '@/venueSmart/cameras/ThisPhoneCameraEntry': path.join(
     OWN_SRC,
     'overrides/ThisPhoneCameraEntry.tsx',

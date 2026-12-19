@@ -71,7 +71,9 @@ export function useWorkflowEditor(id: string | null, onSaved: () => void) {
         onSaved();
         return [];
       } catch (error_) {
-        const issues = callWorkflowIssuesFrom(error_ instanceof ApiError ? error_.extensions : null);
+        const issues = callWorkflowIssuesFrom(
+          error_ instanceof ApiError ? error_.extensions : null,
+        );
         setErrors(groupIssues(issues, current));
         setError(errorMessage(error_, t('crmApp.common.saveFailed')));
         return issues;

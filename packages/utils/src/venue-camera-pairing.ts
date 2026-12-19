@@ -17,9 +17,10 @@ export const VENUE_CAMERA_NAME_KEY: Readonly<Record<'ENTRY' | 'TABLES', string>>
 /** The name, or the name with the first free number behind it ("Door camera 2") when the venue has one already. */
 export function nextVenueCameraName(base: string, cameras: readonly { name: string }[]): string {
   const taken = new Set(cameras.map((camera) => camera.name.trim().toLowerCase()));
-  let name = base;
-  for (let number = 2; taken.has(name.toLowerCase()); number += 1) name = `${base} ${number}`;
-  return name;
+  if (!taken.has(base.toLowerCase())) return base;
+  let number = 2;
+  while (taken.has(`${base} ${number}`.toLowerCase())) number += 1;
+  return `${base} ${number}`;
 }
 
 /** createVenuePairingCode's input for a phone that becomes this camera. `role` is the surface's own CAMERA value. */

@@ -5,6 +5,7 @@ import {
   aesEncryptAsync,
   getRandomBytes,
 } from 'expo-crypto';
+import { textBytes } from './tcp';
 
 const KEY_BYTES = 32;
 
@@ -32,9 +33,9 @@ export async function lanSealOf(keyHex: string): Promise<LanSeal> {
   const opened = (sealed: Uint8Array) => AESSealedData.fromCombined(sealed);
   return {
     seal,
-    sealText: (text) => seal(Uint8Array.from(text, (letter) => letter.charCodeAt(0))),
+    sealText: (text) => seal(textBytes(text)),
     openText: async (sealed) =>
-      String.fromCharCode(...(await aesDecryptAsync(opened(sealed), key))),
+      String.fromCodePoint(...(await aesDecryptAsync(opened(sealed), key))),
     openBase64: (sealed) => aesDecryptAsync(opened(sealed), key, { output: 'base64' }),
   };
 }

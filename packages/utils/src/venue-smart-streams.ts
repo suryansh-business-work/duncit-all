@@ -183,26 +183,25 @@ export type VenueChannelResult =
  * is left alone, so trying again after a failure never adds one twice; a
  * refused channel does not stop the rest. `explain` words an error for the owner.
  */
-export async function addVenueChannels<I>(
+export function addVenueChannels<I>(
   plans: readonly Readonly<{ channel: number; input: I }>[],
   taken: ReadonlySet<number>,
   save: (input: I) => Promise<unknown>,
   explain: (error: unknown) => string,
 ): Promise<VenueChannelResult[]> {
-  const results: VenueChannelResult[] = [];
-  for (const { channel, input } of plans) {
-    if (taken.has(channel)) {
-      results.push({ channel, state: 'EXISTS' });
-      continue;
-    }
+  const add = async ({ channel, input }: Readonly<{ channel: number; input: I }>): Promise<VenueChannelResult> => {
+    if (taken.has(channel)) return { channel, state: 'EXISTS' };
     try {
       await save(input);
-      results.push({ channel, state: 'ADDED' });
+      return { channel, state: 'ADDED' };
     } catch (error) {
-      results.push({ channel, state: 'FAILED', reason: explain(error) });
+      return { channel, state: 'FAILED', reason: explain(error) };
     }
-  }
-  return results;
+  };
+  return plans.reduce(async (before, plan) => {
+    const results = await before;
+    return [...results, await add(plan)];
+  }, Promise.resolve<VenueChannelResult[]>([]));
 }
 
 /** What each outcome is called on the list. */

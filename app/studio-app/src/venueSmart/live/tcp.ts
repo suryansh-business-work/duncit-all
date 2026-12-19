@@ -14,6 +14,10 @@ export function tcpSockets(): TcpModule | null {
   return require('react-native-tcp-socket') as TcpModule;
 }
 
+/** A text of plain characters (an id, a chunk) as its bytes. */
+export const textBytes = (text: string): Uint8Array =>
+  Uint8Array.from(text, (letter) => Number(letter.codePointAt(0)));
+
 /** A chunk as plain bytes (the module hands out its own Buffer, or text in an odd build). */
 export const chunkBytes = (chunk: string | Uint8Array): Uint8Array =>
-  typeof chunk === 'string' ? Uint8Array.from(chunk, (letter) => letter.charCodeAt(0)) : chunk;
+  typeof chunk === 'string' ? textBytes(chunk) : chunk;

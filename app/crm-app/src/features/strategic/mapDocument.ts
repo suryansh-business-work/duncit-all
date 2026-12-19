@@ -42,7 +42,8 @@ export function readMapMessage(raw: string): MapMessage | null {
 }
 
 /** A value as script text: no `<`, so a partner's name can never close the script it sits in. */
-const asScript = (value: unknown): string => JSON.stringify(value).replaceAll('<', '\\u003c');
+const asScript = (value: unknown): string =>
+  JSON.stringify(value).replaceAll('<', String.raw`\u003c`);
 
 /** Marks the chosen partner, or none. */
 export const selectScript = (id: string | null): string => `choose(${asScript(id)});true;`;

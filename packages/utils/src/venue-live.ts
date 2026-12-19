@@ -135,10 +135,10 @@ export const VENUE_LIVE_PATH_KEY: Readonly<Record<VenueLivePath, string>> = {
   SERVER: 'venueSmartCameras.live.path.server',
 };
 
-const RETRYABLE: readonly VenueLiveStatus[] = ['needsWifi', 'off', 'busy', 'timeUp', 'refused'];
+const RETRYABLE: ReadonlySet<VenueLiveStatus> = new Set(['needsWifi', 'off', 'busy', 'timeUp', 'refused']);
 
 /** True when the person can ask again: "Watch again" under the picture. The other states change by themselves. */
-export const canWatchVenueCameraAgain = (status: VenueLiveStatus): boolean => RETRYABLE.includes(status);
+export const canWatchVenueCameraAgain = (status: VenueLiveStatus): boolean => RETRYABLE.has(status);
 
 /** True while the screen should show a spinner rather than a reason. */
 export const isVenueLiveWaiting = (status: VenueLiveStatus): boolean => status === 'connecting' || status === 'loading';

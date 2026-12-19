@@ -1,5 +1,5 @@
 import { notifyError } from '@duncit/dialogs';
-import { parseApiError } from '@duncit/utils';
+import { GENERIC_ERROR_MESSAGE, parseApiError } from '@duncit/utils';
 
 /** Run one action and say what went wrong when it fails; true when it worked. */
 export async function attempt(work: () => Promise<unknown>): Promise<boolean> {
@@ -12,8 +12,8 @@ export async function attempt(work: () => Promise<unknown>): Promise<boolean> {
   }
 }
 
-/** What a mutation answered. An empty answer is a failure, never a silent success; with no message of its own, the shared "try again" copy shows. */
+/** What a mutation answered. An empty answer is a failure, never a silent success; it reads as the shared "try again" copy. */
 export function answerOf<T>(result: { data?: T | null }): T {
-  if (!result.data) throw new Error();
+  if (!result.data) throw new Error(GENERIC_ERROR_MESSAGE);
   return result.data;
 }

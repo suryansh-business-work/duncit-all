@@ -65,7 +65,7 @@ const DAY_MINUTES = 24 * HOUR_MINUTES;
  */
 export function venueTableTimeInStatus(changedAt: string, nowMs: number): { key: string; vars: Record<string, number> } {
   const minutes = Math.floor((nowMs - Date.parse(changedAt)) / MINUTE_MS);
-  if (!(minutes >= 1)) return { key: 'venueSmartFloor.tables.time.now', vars: {} };
+  if (Number.isNaN(minutes) || minutes < 1) return { key: 'venueSmartFloor.tables.time.now', vars: {} };
   if (minutes < HOUR_MINUTES) return { key: 'venueSmartFloor.tables.time.minutes', vars: { minutes } };
   if (minutes < DAY_MINUTES) {
     return {

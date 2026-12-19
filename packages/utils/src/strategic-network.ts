@@ -244,7 +244,8 @@ const LOCAL_DIGITS = 10;
 export function strategicWhatsappUrl(number: string): string {
   const digits = number.replaceAll(/\D/g, '').replace(/^0+/, '');
   if (digits.length < LOCAL_DIGITS) return '';
-  return `https://wa.me/${digits.length === LOCAL_DIGITS ? `91${digits}` : digits}`;
+  const country = digits.length === LOCAL_DIGITS ? '91' : '';
+  return `https://wa.me/${country}${digits}`;
 }
 
 /** Web addresses only: a link read off a public page is never opened as anything else. */

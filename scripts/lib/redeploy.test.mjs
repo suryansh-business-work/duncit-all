@@ -63,8 +63,8 @@ function sandbox({ quota = 100 } = {}) {
       env: {
         ...process.env,
         PATH: `${bin}${path.delimiter}${process.env.PATH}`,
-        FAKE: root.replace(/\\/g, '/'),
-        STACK_DIR: stack.replace(/\\/g, '/'),
+        FAKE: root.replaceAll('\\', '/'),
+        STACK_DIR: stack.replaceAll('\\', '/'),
         CONTAINER_PREFIX: 'duncit-staging-',
         PORT_OFFSET: '100',
         ...env,

@@ -5,7 +5,7 @@ import { VENUE_LIVE_EVENT, type VenueLiveState, type VenueLiveWatchAnswer } from
 type Handler = (...args: unknown[]) => void;
 
 /** Where the fake camera phone answers on the venue's Wi-Fi. */
-export const LAN = { host: '192.168.1.7', port: 5050, key: 'ab' };
+export const LAN = { host: '192.0.2.7', port: 5050, key: 'ab' };
 
 /** Three bytes as the picture Duncit passes on, and as the image shows them. */
 export const JPEG = [1, 2, 3];
@@ -63,7 +63,7 @@ export class FakeSocket {
 
   /** The server's answer to the newest "watch". */
   answer(answer: VenueLiveWatchAnswer) {
-    const last = this.asked.filter(([event]) => event === VENUE_LIVE_EVENT.WATCH).at(-1);
+    const last = this.asked.findLast(([event]) => event === VENUE_LIVE_EVENT.WATCH);
     act(() => (last?.[2] as (sent: VenueLiveWatchAnswer) => void)(answer));
   }
 
@@ -92,7 +92,7 @@ export const io = (url: string, options: object) => {
 
 /** The one live connection that is open now, once the sign-in was read. */
 export const openSocket = async (): Promise<FakeSocket> => {
-  await act(async () => undefined);
+  await act(() => Promise.resolve());
   const open = liveSockets.filter((socket) => !socket.closed);
   expect(open).toHaveLength(1);
   return open[0] as FakeSocket;

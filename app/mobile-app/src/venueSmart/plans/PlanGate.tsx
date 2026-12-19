@@ -25,7 +25,7 @@ interface Props {
   /** The tool opens when the venue's plan has any of these. */
   flags: readonly VenueSmartFlagKey[];
   /** The page around the lock, for a screen that brings its own; none inside a tab. */
-  frame?: (lock: ReactNode) => ReactNode;
+  renderFrame?: (lock: ReactNode) => ReactNode;
   children: ReactNode;
 }
 
@@ -37,7 +37,7 @@ interface Props {
  * for nothing and the server decides. A counter whose plan ended can still be
  * opened to finish the bills already on it.
  */
-export function PlanGate({ flags, frame = (lock) => lock, children }: Readonly<Props>) {
+export function PlanGate({ flags, renderFrame = (lock) => lock, children }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<PlansStackParamList>>();
   const isOn = useVenueSmartFlags();
@@ -54,7 +54,7 @@ export function PlanGate({ flags, frame = (lock) => lock, children }: Readonly<P
   if (!waiting && !locked) return <>{children}</>;
 
   const name = t(`venuePlans.plans.${flags.map((flag) => planForFlag(flag)).at(0)}.name`);
-  return frame(
+  return renderFrame(
     <>
       <VenuePickBar venues={venues} venue={venue} onSelect={selectVenue} />
       {locked ? (
@@ -93,7 +93,7 @@ export function withVenuePlan(Screen: ComponentType, option: StudioOptionItem): 
     return (
       <PlanGate
         flags={flags}
-        frame={(lock) => (
+        renderFrame={(lock) => (
           <StackScreen title={t(option.labelKey)} testID={`venue-${option.key}-plan`}>
             <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16 }}>
               {lock}

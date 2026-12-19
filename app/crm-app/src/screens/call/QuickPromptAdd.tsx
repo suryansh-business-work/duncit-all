@@ -30,8 +30,8 @@ export function QuickPromptAdd({ onAdded, onCancel }: Readonly<Props>) {
         input: values,
       });
       await onAdded(createCrmCallPrompt.id);
-    } catch (err) {
-      setError(errorMessage(err, t('crmApp.common.saveFailed')));
+    } catch (error_) {
+      setError(errorMessage(error_, t('crmApp.common.saveFailed')));
     }
   };
   return (

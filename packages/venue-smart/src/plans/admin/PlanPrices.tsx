@@ -33,9 +33,9 @@ export default function PlanPrices({ canEdit, logger }: Readonly<Props>) {
       notifySuccess(t('venuePlans.console.priceSaved'));
       setEditing(null);
       reload();
-    } catch (err) {
-      notifyError(parseApiError(err, t('venuePlans.console.saveFailed')));
-      logger.error('venue-plan', 'price', { error: err });
+    } catch (error_) {
+      notifyError(parseApiError(error_, t('venuePlans.console.saveFailed')));
+      logger.error('venue-plan', 'price', { error: error_ });
     }
   };
 

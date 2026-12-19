@@ -27,9 +27,9 @@ export function useSmartAction(t: FloorT, failedKey: string, where: string): Sma
       let answer: R | null = null;
       try {
         answer = await work();
-      } catch (err) {
-        setError(smartErrorMessage(t, err, failedKey));
-        logger.error('venue-smart', where, { error: err });
+      } catch (error_) {
+        setError(smartErrorMessage(t, error_, failedKey));
+        logger.error('venue-smart', where, { error: error_ });
       }
       setBusy(false);
       return answer;

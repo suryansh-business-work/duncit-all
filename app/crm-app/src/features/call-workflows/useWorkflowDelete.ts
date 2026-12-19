@@ -29,8 +29,8 @@ export function useWorkflowDelete(onDeleted: () => void) {
       await gqlRequest(CrmAppDeleteCallWorkflowDocument, { id: target.id });
       setTarget(null);
       onDeleted();
-    } catch (err) {
-      setError(errorMessage(err, t('crmApp.common.saveFailed')));
+    } catch (error_) {
+      setError(errorMessage(error_, t('crmApp.common.saveFailed')));
     } finally {
       setBusy(false);
     }

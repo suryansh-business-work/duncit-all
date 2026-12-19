@@ -51,9 +51,9 @@ export default function LeadStageControl({ entity, leadId, status }: Readonly<Pr
         awaitRefetchQueries: true,
       });
       setNext('');
-    } catch (err) {
+    } catch (error_) {
       // The dialog stays open and shows why, so the move can be tried again.
-      logs.portal.crm.error('LeadStageControl', 'setCrmLeadStatus', { error: err, entity });
+      logs.portal.crm.error('LeadStageControl', 'setCrmLeadStatus', { error: error_, entity });
     }
   };
 

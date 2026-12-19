@@ -31,8 +31,8 @@ export default function CaptionTrackEditor({ owner, slot }: Readonly<Props>) {
     try {
       await save({ variables: { owner_kind: owner.kind, owner_id: owner.id, language, cues } });
       notifySuccess(t('websiteApp.apps.captions.saved'));
-    } catch (failure) {
-      setSaveError(parseApiError(failure, t('websiteApp.apps.captions.saveFailed')));
+    } catch (error) {
+      setSaveError(parseApiError(error, t('websiteApp.apps.captions.saveFailed')));
     }
   };
 

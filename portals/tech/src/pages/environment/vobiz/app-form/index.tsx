@@ -25,8 +25,8 @@ function AppFormBody({ app, baseUrl, onClose }: Readonly<Props & { app: AppRow }
       await save({ variables: { input: toAppInput(app, values) } });
       notifySuccess(t('tech.environment.vobiz.form.saved', { vars: { name: values.name } }));
       onClose();
-    } catch (err) {
-      setServerError(parseApiError(err));
+    } catch (error) {
+      setServerError(parseApiError(error));
     }
   };
 

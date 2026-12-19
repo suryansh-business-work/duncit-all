@@ -132,9 +132,9 @@ export async function storePresence(app: AppBuildApp, platform: AppBuildPlatform
   if (refresh) cache.forget(key);
   try {
     return await cache.get(key, () => readPresence(app, platform));
-  } catch (err) {
-    logs.server.error('mobileApp', 'storePresence', { error: err, app, platform });
-    const error = err instanceof Error ? err.message : String(err);
+  } catch (error_) {
+    logs.server.error('mobileApp', 'storePresence', { error: error_, app, platform });
+    const error = error_ instanceof Error ? error_.message : String(error_);
     return {
       app,
       platform,

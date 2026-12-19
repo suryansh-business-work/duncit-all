@@ -48,8 +48,8 @@ export default function PublishListingCard({ app, platform }: Readonly<Props>) {
       const outcome = outcomeOf(t, result, store);
       if (outcome.complete) notifySuccess(outcome.message);
       else notify(outcome.message, 'warning', 8000);
-    } catch (err) {
-      notifyError(parseApiError(err));
+    } catch (error) {
+      notifyError(parseApiError(error));
     }
   };
 

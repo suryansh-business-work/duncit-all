@@ -65,8 +65,8 @@ export default function NumbersPanel() {
       try {
         await detach({ variables: { number: row.number, confirm: true } });
         notifySuccess(t('tech.environment.vobiz.numbers.detached', { vars: { number: row.number } }));
-      } catch (err) {
-        notifyError(parseApiError(err));
+      } catch (error) {
+        notifyError(parseApiError(error));
       }
     };
     return columnsFor(t, { onAttach: (row) => setAttaching(row.number), onDetach });

@@ -65,9 +65,9 @@ export default function GstRegistrationCard() {
     try {
       await save({ variables: { input: { registered: output.registered, gstin: output.gstin, gst_pct: output.gst_pct } } });
       notifySuccess(t('finance.gstRegistration.saved'));
-    } catch (saveFailure) {
-      setSaveError(parseApiError(saveFailure));
-      logs.portal.finance.warn('GstRegistrationCard', 'save', { error: saveFailure });
+    } catch (error_) {
+      setSaveError(parseApiError(error_));
+      logs.portal.finance.warn('GstRegistrationCard', 'save', { error: error_ });
     }
   };
 

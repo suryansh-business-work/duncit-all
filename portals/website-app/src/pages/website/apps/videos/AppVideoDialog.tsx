@@ -55,8 +55,8 @@ export default function AppVideoDialog({ appId, editing, onClose, onSaved }: Rea
       notifySuccess(tt(row ? 'support.tutorials.updated' : 'support.tutorials.created'));
       close();
       onSaved();
-    } catch (cause) {
-      setError(saveErrorMessage(cause, tt('support.tutorials.saveFailed')));
+    } catch (error_) {
+      setError(saveErrorMessage(error_, tt('support.tutorials.saveFailed')));
     }
   };
 

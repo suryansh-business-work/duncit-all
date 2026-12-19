@@ -29,8 +29,8 @@ export default function AttachNumberDialog({ number, apps, onClose }: Readonly<P
       await attach({ variables: { number, app_id, confirm: true } });
       notifySuccess(t('tech.environment.vobiz.numbers.attached', { vars: { number } }));
       onClose();
-    } catch (err) {
-      setServerError(parseApiError(err));
+    } catch (error) {
+      setServerError(parseApiError(error));
     }
   };
 

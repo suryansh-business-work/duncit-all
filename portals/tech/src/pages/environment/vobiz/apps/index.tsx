@@ -38,8 +38,8 @@ export default function AppsPanel() {
       const result = await importApps();
       const counts = result.data?.importTelephonyApps;
       notifySuccess(t('tech.environment.vobiz.imported', { vars: { imported: counts?.imported ?? 0, created: counts?.created ?? 0 } }));
-    } catch (err) {
-      notifyError(parseApiError(err, t('tech.environment.vobiz.importFailed')));
+    } catch (error_) {
+      notifyError(parseApiError(error_, t('tech.environment.vobiz.importFailed')));
     }
   };
 
@@ -47,8 +47,8 @@ export default function AppsPanel() {
     try {
       await checkApps();
       notifySuccess(t('tech.environment.vobiz.checked'));
-    } catch (err) {
-      notifyError(parseApiError(err, t('tech.environment.vobiz.checkFailed')));
+    } catch (error_) {
+      notifyError(parseApiError(error_, t('tech.environment.vobiz.checkFailed')));
     }
   };
 

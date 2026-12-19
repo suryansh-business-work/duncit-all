@@ -21,8 +21,8 @@ export default function CareerSettingsTab() {
     try {
       await update({ variables: { input: toCareerSettingsInput(values) } });
       notifySuccess(t('websiteApp.careers.settings.saved'));
-    } catch (saveFailure) {
-      setSaveError(parseApiError(saveFailure));
+    } catch (error_) {
+      setSaveError(parseApiError(error_));
     }
   };
 

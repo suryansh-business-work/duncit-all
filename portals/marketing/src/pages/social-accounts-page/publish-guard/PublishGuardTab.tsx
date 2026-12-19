@@ -33,8 +33,8 @@ export default function PublishGuardTab() {
     try {
       await work();
       notify(message, 'success');
-    } catch (err) {
-      notify(parseApiError(err), 'error');
+    } catch (error_) {
+      notify(parseApiError(error_), 'error');
     }
   };
 

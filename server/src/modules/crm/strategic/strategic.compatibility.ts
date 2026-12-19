@@ -140,7 +140,7 @@ function similarPriceShare(a: number, b: number): Share {
 
 function pricingShare(anchor: SideFacts, target: SideFacts): Share {
   const pair = spaceAndUser(anchor, target);
-  if (pair && pair.space.session_cost !== null && pair.user.budget_max !== null) return fitShare(pair.space.session_cost, pair.user.budget_max);
+  if (typeof pair?.space.session_cost === 'number' && typeof pair.user.budget_max === 'number') return fitShare(pair.space.session_cost, pair.user.budget_max);
   if (anchor.price_per_person === null || target.price_per_person === null) return unknown('PRICE_UNKNOWN');
   if (pair) return fitShare(pair.space.price_per_person as number, pair.user.price_per_person as number);
   return similarPriceShare(anchor.price_per_person, target.price_per_person);

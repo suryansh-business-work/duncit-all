@@ -9,6 +9,7 @@ import { orderAndActor, type PosCaller } from './venuePosOrder.service';
 import { plainLine } from './venuePosOrder.lines';
 import { changeOrder } from './venuePosOrder.write';
 import { logs } from '@observability/log';
+import { inSequence } from '@utils/in-sequence';
 
 /**
  * Kitchen tickets. Sending stamps each unsent line with the ticket it goes on
@@ -60,9 +61,8 @@ async function writeMissingKots(order: IVenuePosOrder): Promise<Types.ObjectId[]
     if (line.kot_id) byTicket.set(line.kot_id.toHexString(), [...(byTicket.get(line.kot_id.toHexString()) ?? []), line]);
   }
   const existing = new Set((await VenueKotModel.find({ _id: { $in: [...byTicket.keys()].map(oid) } }).select('_id').lean()).map((kot) => kot._id.toHexString()));
-  const written: Types.ObjectId[] = [];
-  for (const [ticketId, lines] of byTicket) {
-    if (existing.has(ticketId)) continue;
+  const missing = [...byTicket].filter(([ticketId]) => !existing.has(ticketId));
+  const written = await inSequence(missing, async ([ticketId, lines]): Promise<Types.ObjectId[]> => {
     try {
       await VenueKotModel.create({
         _id: oid(ticketId),
@@ -84,13 +84,14 @@ async function writeMissingKots(order: IVenuePosOrder): Promise<Types.ObjectId[]
         note: order.note,
         sent_at: new Date(),
       });
-      written.push(oid(ticketId));
+      return [oid(ticketId)];
     } catch (error) {
       // A second send of the same bill wrote it a moment ago.
       if (!isDuplicateKey(error)) throw error;
+      return [];
     }
-  }
-  return written;
+  });
+  return written.flat();
 }
 
 export const venueKotService = {

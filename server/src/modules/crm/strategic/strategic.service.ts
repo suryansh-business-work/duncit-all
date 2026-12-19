@@ -3,6 +3,7 @@ import { assertFeatureEnabled } from '@modules/platform/settings/featureFlag.gat
 import type { CandidateInput } from '@modules/crm/leadResearch/leadResearch.candidate';
 import { leadResearchService } from '@modules/crm/leadResearch/leadResearch.service';
 import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.service';
+import { inSequence } from '@utils/in-sequence';
 import { actorOfViewer, assertInCity, auditStrategic, isInCity, type AuditEntry, type StrategicViewer } from './strategic.access';
 import { syncPartnerNow } from './strategic.completion';
 import { LEAD_TYPE_OF, STRATEGIC_CRM_FLAG, STRATEGIC_TYPES, type CompatibilityWeights, type StrategicType } from './strategic.constants';
@@ -96,9 +97,9 @@ export const strategicService = {
     const anchors = await Promise.all(anchorIds(ids).map((id) => seenEntity(viewer, id)));
     const actor = await actorOfViewer(viewer);
     const jobs = await startResearch(anchors, config, { user: viewer.user, actor });
-    for (const job of jobs) {
-      await auditStrategic(actor, viewer.via, { action: 'START_RESEARCH', entity_id: job.anchor_id, detail: `${config.radius_km} km, ${config.targets.join(', ')}` });
-    }
+    await inSequence(jobs, (job) =>
+      auditStrategic(actor, viewer.via, { action: 'START_RESEARCH', entity_id: job.anchor_id, detail: `${config.radius_km} km, ${config.targets.join(', ')}` })
+    );
     return jobViews(jobs);
   },
 
@@ -245,7 +246,7 @@ export const strategicService = {
   /** Every host, venue and community one Duncit account stands behind. */
   async userNetwork(viewer: StrategicViewer, userId: string) {
     if (!isObjectIdOrHexString(userId)) throw badInput('That is not a Duncit user id.');
-    for (const type of STRATEGIC_TYPES) await syncPartners(type);
+    await inSequence(STRATEGIC_TYPES, (type) => syncPartners(type));
     const entities = await StrategicEntityModel.find({ user_ids: userId, partner_id: { $ne: null } }).sort({ entity_type: 1, name: 1 }).limit(50).lean<StrategicEntityDoc[]>();
     return entities.filter((entity) => isInCity(viewer, entity)).map((entity) => entityView(entity));
   },

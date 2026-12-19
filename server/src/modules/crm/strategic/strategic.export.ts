@@ -1,6 +1,7 @@
 import * as XLSX from 'xlsx';
 import { appDate, appDateTime } from '@utils/app-time';
 import type { TableQueryInput } from '@utils/table-query';
+import { inSequence } from '@utils/in-sequence';
 import type { StrategicViewer } from './strategic.access';
 import type { StrategicConfig } from './strategic.config';
 import { entitiesByIds } from './strategic.entities';
@@ -55,15 +56,14 @@ export interface Report {
 async function reportRows(anchorId: string, ids: readonly string[], jobId: string | null): Promise<ReportRow[]> {
   const rows = await resultRows(anchorId, ids, jobId);
   const profiles = new Map((await loadProfiles(await entitiesByIds(ids))).map((profile) => [String(profile.entity._id), profile]));
-  const complete: ReportRow[] = [];
-  for (const row of rows) {
+  const complete = await inSequence(rows, async (row): Promise<ReportRow[]> => {
     const profile = profiles.get(row.entity.id);
-    if (!profile) continue;
+    if (!profile) return [];
     const { website, instagram } = identityOf(profile);
     const sources = (await evidenceFor(row.entity.id)).map((evidence) => evidence.source_url);
-    complete.push({ ...row, contacts: await contactsOf(profile), website, instagram, sources: [...new Set(sources)].slice(0, SOURCES_PER_ROW) });
-  }
-  return complete;
+    return [{ ...row, contacts: await contactsOf(profile), website, instagram, sources: [...new Set(sources)].slice(0, SOURCES_PER_ROW) }];
+  });
+  return complete.flat();
 }
 
 const COLUMNS: ReadonlyArray<[string, (row: ReportRow) => string | number | null]> = [

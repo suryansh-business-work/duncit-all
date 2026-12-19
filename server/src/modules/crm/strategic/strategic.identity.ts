@@ -2,6 +2,7 @@ import type { GraphQLError } from 'graphql';
 import { duplicatePhoneKey } from '@modules/crm/leadDuplicate/leadDuplicate.match';
 import type { LeadCandidateDoc } from '@modules/crm/leadResearch/leadResearch.model';
 import { distanceKm } from '@modules/platform/location/location.geo';
+import { inSequence } from '@utils/in-sequence';
 import { strategicTypeOf } from './strategic.crm';
 import type { StrategicType } from './strategic.constants';
 import { entityForCandidate, entityForLead, linkLead, pointOf, type Located } from './strategic.entities';
@@ -42,10 +43,10 @@ export async function knownPartners(entities: readonly StrategicEntityDoc[]): Pr
   const partners = entities.filter((entity) => entity.partner_id);
   const types = [...new Set(partners.map((entity) => entity.entity_type as StrategicType))];
   const records = new Map<string, Awaited<ReturnType<typeof loadPartners>>[number]>();
-  for (const type of types) {
+  await inSequence(types, async (type) => {
     const rows = await loadPartners(type, partners.filter((entity) => entity.entity_type === type).map((entity) => String(entity.partner_id)));
     for (const row of rows) records.set(`${type}:${row.id}`, row);
-  }
+  });
   return Promise.all(
     partners.map(async (entity) => {
       const record = records.get(`${entity.entity_type}:${entity.partner_id}`);
@@ -89,14 +90,12 @@ export function partnerSeen(sighting: Sighting, known: readonly KnownPartner[]):
 /** CRM leads that are really an onboarded partner join that partner's entity, so nobody is listed twice. */
 export async function joinLeadsToPartners(leads: readonly StrategicEntityDoc[], known: readonly KnownPartner[]): Promise<StrategicEntityDoc[]> {
   const profiles: StrategicProfile[] = await loadProfiles(leads);
-  const joined: StrategicEntityDoc[] = [];
-  for (const profile of profiles) {
+  return inSequence(profiles, async (profile) => {
     const { entity, type } = profile;
     const { phones, emails } = identityOf(profile);
     const partner = entity.partner_id ? null : partnerSeen({ type, name: entity.name, phones, emails, located: null }, known);
-    joined.push(partner && !partner.lead_id && entity.lead_id ? await linkLead(type, String(partner.partner_id), entity.lead_id) : entity);
-  }
-  return joined;
+    return partner && !partner.lead_id && entity.lead_id ? await linkLead(type, String(partner.partner_id), entity.lead_id) : entity;
+  });
 }
 
 const STRONG = /^(?:PHONE|EMAIL) /;

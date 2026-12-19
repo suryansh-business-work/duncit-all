@@ -6,6 +6,7 @@ import { discoveryReader } from '@modules/crm/marketing/igLeads/igLead.discovery
 import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.service';
 import { planQueries } from '@modules/crm/leadResearch/leadResearch.ai';
 import { leadResearchService } from '@modules/crm/leadResearch/leadResearch.service';
+import { inSequence } from '@utils/in-sequence';
 import { JOB_PHASES, LEAD_TYPE_OF, STRATEGIC_CRM_FLAG, STRATEGIC_LIMITS, type JobPhase, type StrategicType } from './strategic.constants';
 import type { StrategicConfig } from './strategic.config';
 import { enrichLead, syncCandidate } from './strategic.crm';
@@ -107,13 +108,13 @@ async function plan(job: StrategicJobDoc): Promise<StepPlan> {
   const perType = Math.floor(STRATEGIC_LIMITS.searchesPerJob / config.targets.length);
   const tasks: StepPlan['tasks'] = [];
   const notes: StepPlan['notes'] = [];
-  for (const type of config.targets) {
+  await inSequence(config.targets, async (type) => {
     const planned = await planQueries({ lead_type: LEAD_TYPE_OF[type], city: anchor.city, locality: anchor.area, category, keywords: config.keywords }, `strategic ${jobIdOf(job)}`);
     // Without the AI every type would search the same words, and the first to run would claim what all of them find.
     const queries = planned.planned_by === 'AI' ? planned.queries : planned.queries.map((query) => `${query} ${TYPE_WORD[type]}`);
     tasks.push(...tasksFor(type, queries, anchor.city, perType));
     if (planned.note) notes.push(note('PLAN', planned.note));
-  }
+  });
   return { phase: 'DISCOVER', cursor: 0, queue: [], tasks, notes };
 }
 
@@ -260,16 +261,15 @@ async function score(job: StrategicJobDoc): Promise<StepPlan> {
   const anchor = await loadProfile(await entityById(job.anchor_id));
   const rows = await connectionsOf(job.anchor_id, batch);
   const [targets, rules] = await Promise.all([loadProfiles(rows.map((row) => row.target)), scoringRules()]);
-  let connections = 0;
-  for (const [index, { relation }] of rows.entries()) {
+  const kept = await inSequence(rows, async ({ relation }, index) => {
     const target = targets[index];
     const { forward } = await scorePair(anchor, target, relation, rules);
     const keep = Boolean(config.only_entity_id) || (included(target.entity, config, jobId) && meetsConfig(target, forward.score, config));
-    if (keep) connections += 1;
     // The connection is true either way; it just is not a result of this research.
-    else await StrategicRelationModel.updateOne({ _id: relation._id }, { $pull: { job_ids: jobId } });
-  }
-  return { phase: 'SCORE', cursor: job.cursor + batch.length, queue, stats: { connections } };
+    if (!keep) await StrategicRelationModel.updateOne({ _id: relation._id }, { $pull: { job_ids: jobId } });
+    return keep;
+  });
+  return { phase: 'SCORE', cursor: job.cursor + batch.length, queue, stats: { connections: kept.filter(Boolean).length } };
 }
 
 async function wrapUp(job: StrategicJobDoc): Promise<void> {

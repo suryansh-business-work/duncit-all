@@ -93,7 +93,7 @@ const staffFirst = (fields: object) =>
     Object.entries(fields as Record<string, RootField>).map(([field, resolve]) => {
       const guarded: RootField = async (parent, args, ctx) => {
         strategicReader(ctx);
-        return resolve(parent, args, ctx);
+        return await resolve(parent, args, ctx);
       };
       return [field, guarded];
     })

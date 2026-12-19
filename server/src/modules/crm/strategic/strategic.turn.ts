@@ -30,15 +30,18 @@ async function take(): Promise<unknown> {
   }
 }
 
+/** The turn, asked for again and again until it is free or the time is over. */
+async function takeBefore(giveUpAt: number): Promise<unknown> {
+  const turn = await take();
+  if (turn) return turn;
+  if (Date.now() >= giveUpAt) throw new GraphQLError('The CRM is busy with another lead. Try again in a minute.', { extensions: { code: 'CONFLICT' } });
+  await pause(RETRY_MS);
+  return takeBefore(giveUpAt);
+}
+
 /** Run `work` while nobody else in Strategic Onboarding looks for or makes a CRM lead. */
 export async function leadTurn<T>(work: () => Promise<T>, waitMs = WAIT_MS): Promise<T> {
-  const giveUpAt = Date.now() + waitMs;
-  let turn = await take();
-  while (!turn) {
-    if (Date.now() >= giveUpAt) throw new GraphQLError('The CRM is busy with another lead. Try again in a minute.', { extensions: { code: 'CONFLICT' } });
-    await pause(RETRY_MS);
-    turn = await take();
-  }
+  const turn = await takeBefore(Date.now() + waitMs);
   try {
     return await work();
   } finally {

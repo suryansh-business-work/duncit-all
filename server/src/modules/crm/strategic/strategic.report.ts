@@ -62,6 +62,9 @@ function drawBand({ doc, left, right }: Sheet): void {
   doc.fillColor(paper).fontSize(16).font('Helvetica-Bold').text('STRATEGIC NETWORK REPORT', left, 20, { width: right - left, lineBreak: false });
 }
 
+/** "Venue, Cafe": what a record is, with its category when one is known. */
+const kindOf = (entity: Report['anchor']) => [TYPE_NAME[entity.entity_type as StrategicType], entity.category].filter(Boolean).join(', ');
+
 function drawSummary({ doc, left }: Sheet, report: Report, width: number): number {
   const { anchor } = report;
   const address = fullAddress(anchor);
@@ -69,7 +72,7 @@ function drawSummary({ doc, left }: Sheet, report: Report, width: number): numbe
   doc.fillColor(ink).fontSize(14).font('Helvetica-Bold').text(pdfSafeText(anchor.name), left, BAND + 16, { width });
   doc.fillColor(muted).fontSize(9).font('Helvetica');
   const facts = [
-    `${TYPE_NAME[anchor.entity_type as StrategicType]}${anchor.category ? `, ${anchor.category}` : ''}`,
+    kindOf(anchor),
     address || 'No verified location was found',
     `Radius: ${report.radius_km === null ? 'all connections' : km(report.radius_km)}`,
     `Generated: ${appDateTime(report.generated_at)}`,
@@ -105,15 +108,20 @@ function drawMap({ doc, right }: Sheet, report: Report): number {
   return y + MAP_SIZE + 30;
 }
 
+function straightLine({ distance_km, distance_approximate }: ReportRow): string {
+  if (distance_km === null) return 'Distance unknown';
+  return `${km(distance_km)} straight line${distance_approximate ? ', approximate' : ''}`;
+}
+
 /** What one row prints in each column, as plain text. */
 export function printable(row: ReportRow): string[] {
   const { entity, pricing, capacity } = row;
   const contact = row.contacts.find((one) => one.phone || one.email);
   const [event] = row.events;
   return [
-    lines(entity.name, `${TYPE_NAME[entity.entity_type as StrategicType]}${entity.category ? `, ${entity.category}` : ''}`, [entity.area, entity.city].filter(Boolean).join(', ')),
+    lines(entity.name, kindOf(entity), [entity.area, entity.city].filter(Boolean).join(', ')),
     lines(
-      row.distance_km === null ? 'Distance unknown' : `${km(row.distance_km)} straight line${row.distance_approximate ? ', approximate' : ''}`,
+      straightLine(row),
       row.walking && `${km(row.walking.distance_km)} walk, ${row.walking.minutes} min`,
       row.driving && `${km(row.driving.distance_km)} drive, ${row.driving.minutes} min`
     ),

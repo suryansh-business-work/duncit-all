@@ -11,6 +11,7 @@ import { CrmAppStrategicEntityDocument } from '@/graphql/strategic';
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
 import { AnchorSection } from './AnchorSection';
+import { ContactSheet } from './ContactSheet';
 import { NetworkMap } from './NetworkMap';
 import { HistoryPicker, NetworkToolbar } from './NetworkToolbar';
 import { PartnerContact } from './PartnerContact';
@@ -35,6 +36,7 @@ export function NetworkPanel({ initial }: Readonly<{ initial: StrategicEntity }>
   const [contactId, setContactId] = useState<string | null>(null);
   const [scoresId, setScoresId] = useState<string | null>(null);
   const results = useStrategicResults(anchor, jobId);
+  const closeContact = () => setContactId(null);
 
   const { reload: reloadResults } = results;
   const reload = useCallback(() => {
@@ -77,7 +79,18 @@ export function NetworkPanel({ initial }: Readonly<{ initial: StrategicEntity }>
         <Text fontWeight="700" fontSize="$5" role="heading">
           {t('strategic.results.title', { vars: { name: anchor.name } })}
         </Text>
-        <PartnerContact entityId={contactId} onClose={() => setContactId(null)} />
+        <PartnerContact onClose={closeContact}>
+          {(requests) =>
+            contactId ? (
+              <ContactSheet
+                key={contactId}
+                entityId={contactId}
+                onClose={closeContact}
+                {...requests}
+              />
+            ) : null
+          }
+        </PartnerContact>
         <HistoryPicker
           key={`${anchor.last_job_id}|${job?.status}`}
           anchorId={anchor.id}

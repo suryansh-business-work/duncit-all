@@ -105,6 +105,7 @@ describe('LeadDetailScreen', () => {
       [
         'overview',
         'quality',
+        'nearby',
         'strategic-network',
         'contacts',
         'commercial',
@@ -168,6 +169,7 @@ describe('LeadDetailScreen', () => {
       [
         'overview',
         'quality',
+        'nearby',
         'contacts',
         'services',
         'media',

@@ -17,7 +17,7 @@ import {
 const COLORS = {
   anchor: 'red',
   ring: 'white',
-  types: { HOST: 'green', VENUE: 'blue', COMMUNITY: 'purple' },
+  types: { HOST: 'green', VENUE: 'blue', CREATOR: 'amber', COMMUNITY: 'purple' },
 };
 const CENTRE = { lat: 10, lng: 20 };
 const pin = (id: string, lng: number, type: 'HOST' | 'VENUE' = 'VENUE', distance = '1 km') => ({

@@ -38,6 +38,7 @@ export interface AppleListing {
 /**
  * States in which a version or app-info record can still be written to.
  * Anything else is live, on its way to being live, or already replaced.
+ * READY_FOR_REVIEW is a version a failed push left in an unsent submission.
  */
 const EDITABLE_STATES = new Set([
   'PREPARE_FOR_SUBMISSION',
@@ -45,6 +46,7 @@ const EDITABLE_STATES = new Set([
   'REJECTED',
   'METADATA_REJECTED',
   'INVALID_BINARY',
+  'READY_FOR_REVIEW',
 ]);
 
 /** The state attribute under whichever name this API version reports it. */
@@ -66,22 +68,14 @@ interface AscRecord {
 
 const recordsOf = (data: unknown): AscRecord[] => (Array.isArray(data) ? data : []);
 
-async function appInfos(token: string, appId: string): Promise<AscRecord[]> {
-  const res = await asc.get(token, `/apps/${appId}/appInfos?limit=10`);
-  return recordsOf(res.data);
-}
-
-/** The app-info record that can be edited — the draft when there is one, else the only one. */
-export async function editableAppInfo(token: string, appId: string): Promise<string> {
-  const infos = await appInfos(token, appId);
-  const editable = infos.find((i) => EDITABLE_STATES.has(stateOf(i))) ?? infos[0];
-  if (!editable) throw new Error('App Store Connect has no app information record for this app yet.');
-  return String(editable.id);
-}
-
-/** The draft app-info record, or null when the live one is all there is (a live app's name changes with its next version). */
+/**
+ * The app-info record that can be written, or null when the live one is all
+ * there is: Apple refuses a name or subtitle on it (409), and opens a draft
+ * beside it only along with the app's next version.
+ */
 export async function draftAppInfo(token: string, appId: string): Promise<string | null> {
-  const draft = (await appInfos(token, appId)).find((i) => EDITABLE_STATES.has(stateOf(i)));
+  const res = await asc.get(token, `/apps/${appId}/appInfos?limit=10`);
+  const draft = recordsOf(res.data).find((i) => EDITABLE_STATES.has(stateOf(i)));
   return draft ? String(draft.id) : null;
 }
 

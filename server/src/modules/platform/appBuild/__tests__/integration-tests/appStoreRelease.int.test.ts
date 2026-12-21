@@ -28,7 +28,7 @@ jest.mock('@modules/platform/appBuild/ascBuildUpload.gateway', () => ({
 }));
 jest.mock('@modules/platform/appBuild/ascListing.gateway', () => ({
   ...jest.requireActual('@modules/platform/appBuild/ascListing.gateway'),
-  editableAppInfo: jest.fn(),
+  draftAppInfo: jest.fn(),
   upsertAppInfoLocalization: jest.fn(),
   setPrimaryCategory: jest.fn(),
   ensureAppStoreVersion: jest.fn(),
@@ -122,7 +122,7 @@ const GATEWAYS = [
   uploads.deleteBuildUpload,
   uploads.readBuildUpload,
   uploads.readBuildProcessingState,
-  listings.editableAppInfo,
+  listings.draftAppInfo,
   listings.upsertAppInfoLocalization,
   listings.setPrimaryCategory,
   listings.ensureAppStoreVersion,
@@ -484,7 +484,7 @@ describe('resumeAppStoreReleases — each step', () => {
     const build = await seeded(entry({ track: 'APP_STORE', step: 'LISTING', stage: STAGE.LISTING, asc_app_id: 'app-crm', asc_build_id: 'asc-build-1' }));
     await AppBuildModel.updateOne({ _id: build._id }, { $set: { app: 'CRM' } });
     m(getStoreListing).mockResolvedValue(completeListing({ ipad_screenshots: [] }));
-    m(listings.editableAppInfo).mockResolvedValue('info-1');
+    m(listings.draftAppInfo).mockResolvedValue('info-1');
     m(listings.ensureAppStoreVersion).mockResolvedValue({ id: 'version-1', first: true });
     m(listings.upsertVersionLocalization).mockResolvedValue('loc-1');
     m(fetchStoreAssets).mockResolvedValue([]);
@@ -516,7 +516,7 @@ describe('resumeAppStoreReleases — each step', () => {
     const listing = completeListing();
     m(uploads.readBuildProcessingState).mockResolvedValue('VALID');
     m(getStoreListing).mockResolvedValue(listing);
-    m(listings.editableAppInfo).mockResolvedValue('info-1');
+    m(listings.draftAppInfo).mockResolvedValue('info-1');
     m(listings.ensureAppStoreVersion).mockResolvedValue({ id: 'version-1', first: true });
     m(listings.upsertVersionLocalization).mockResolvedValue('loc-1');
     m(fetchStoreAssets).mockImplementation(async (urls: string[]) => urls.map((url) => ({ url })));
@@ -557,7 +557,7 @@ describe('resumeAppStoreReleases — each step', () => {
   it('keeps What’s New on a later version and the listing locale as saved', async () => {
     const build = await seeded(entry({ track: 'APP_STORE', step: 'LISTING', stage: STAGE.LISTING, asc_app_id: 'app-1', asc_build_id: 'asc-build-1' }));
     m(getStoreListing).mockResolvedValue(completeListing({ locale: 'en-GB' }));
-    m(listings.editableAppInfo).mockResolvedValue('info-1');
+    m(listings.draftAppInfo).mockResolvedValue('info-1');
     m(listings.ensureAppStoreVersion).mockResolvedValue({ id: 'version-2', first: false });
     m(listings.upsertVersionLocalization).mockResolvedValue('loc-2');
     m(fetchStoreAssets).mockResolvedValue([]);

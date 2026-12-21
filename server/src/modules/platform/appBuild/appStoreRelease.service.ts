@@ -160,18 +160,29 @@ async function stepProcessing(build: IAppBuild, index: number, entry: IAppBuildA
   return entry.track === 'TESTFLIGHT' ? 'DONE' : 'LISTING';
 }
 
+/** Name, subtitle, privacy policy and category, when App Store Connect has a record that takes them. */
+async function writeDraftAppInfo(build: IAppBuild, token: string, appId: string, listing: listings.AppleListing): Promise<void> {
+  const appInfoId = await listings.draftAppInfo(token, appId);
+  if (appInfoId) {
+    await writeAppleAppInfo(token, appInfoId, listing);
+    return;
+  }
+  logs.server.warn('appBuild', 'appStoreAppInfoSkipped', { build_no: build.build_no });
+}
+
 async function stepListing(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease, token: string): Promise<Next> {
   const app = appOf(build.app);
   const doc = requireAppleListing(await getStoreListing(app, 'IOS'), MOBILE_APPS[app].supportsTablet);
   const listing = appleListingOf(doc);
-  await writeAppleAppInfo(token, await listings.editableAppInfo(token, entry.asc_app_id), listing);
   // A private app waits for a person after approval: they check in App Store
   // Connect who it reaches, then release it. The member app goes out by itself.
   const releaseType = app === 'CRM' ? 'MANUAL' : 'AFTER_APPROVAL';
+  // The version comes first: a live app has a writable app record only once its next version exists.
   const version = await listings.ensureAppStoreVersion(token, entry.asc_app_id, build.version, listing.copyright, releaseType);
   await patch(build.id, index, { version_id: version.id });
-  await writeAppleVersionListing(token, version, doc, listing);
   await listings.attachBuild(token, version.id, entry.asc_build_id);
+  await writeDraftAppInfo(build, token, entry.asc_app_id, listing);
+  await writeAppleVersionListing(token, version, doc, listing);
   return 'SUBMIT';
 }
 

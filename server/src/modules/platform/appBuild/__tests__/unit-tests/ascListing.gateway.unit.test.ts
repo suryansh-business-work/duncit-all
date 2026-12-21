@@ -1,7 +1,6 @@
 import {
   attachBuild,
   draftAppInfo,
-  editableAppInfo,
   ensureAppStoreVersion,
   listCategories,
   openAppStoreVersion,
@@ -33,40 +32,20 @@ const listing = (over: Partial<AppleListing> = {}): AppleListing => ({
   marketingUrl: 'https://duncit.com', review, ...over,
 });
 
-describe('editableAppInfo', () => {
-  it.each(['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY'])('prefers a record in the editable state %s', async (state) => {
+describe('draftAppInfo', () => {
+  it.each(['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY', 'READY_FOR_REVIEW'])('is the record in the editable state %s', async (state) => {
     get.mockResolvedValue({ data: [{ id: 'live', attributes: { state: 'READY_FOR_SALE' } }, { id: 'draft', attributes: { state } }] });
-    await expect(editableAppInfo('t', 'app1')).resolves.toBe('draft');
+    await expect(draftAppInfo('t', 'app1')).resolves.toBe('draft');
     expect(get).toHaveBeenCalledWith('t', '/apps/app1/appInfos?limit=10');
   });
 
   it('reads the state under any of the three names Apple uses', async () => {
     get.mockResolvedValue({ data: [{ id: 'a', attributes: { appVersionState: 'READY_FOR_SALE' } }, { id: 'b', attributes: { appStoreState: 'REJECTED' } }] });
-    await expect(editableAppInfo('t', 'app1')).resolves.toBe('b');
-  });
-
-  it('falls back to the first record when none is editable', async () => {
-    get.mockResolvedValue({ data: [{ id: 'first', attributes: {} }, { id: 'second' }] });
-    await expect(editableAppInfo('t', 'app1')).resolves.toBe('first');
-  });
-
-  it('fails when the app has no app-info record at all', async () => {
-    get.mockResolvedValue({ data: [] });
-    await expect(editableAppInfo('t', 'app1')).rejects.toThrow('App Store Connect has no app information record for this app yet.');
-    get.mockResolvedValue({});
-    await expect(editableAppInfo('t', 'app1')).rejects.toThrow('no app information record');
-  });
-});
-
-describe('draftAppInfo', () => {
-  it('is the record still open for edits', async () => {
-    get.mockResolvedValue({ data: [{ id: 'live', attributes: { state: 'READY_FOR_SALE' } }, { id: 'draft', attributes: { state: 'PREPARE_FOR_SUBMISSION' } }] });
-    await expect(draftAppInfo('t', 'app1')).resolves.toBe('draft');
-    expect(get).toHaveBeenCalledWith('t', '/apps/app1/appInfos?limit=10');
+    await expect(draftAppInfo('t', 'app1')).resolves.toBe('b');
   });
 
   it('is null for a live app with no draft, never the live record', async () => {
-    get.mockResolvedValue({ data: [{ id: 'live', attributes: { state: 'READY_FOR_SALE' } }] });
+    get.mockResolvedValue({ data: [{ id: 'live', attributes: { state: 'READY_FOR_SALE' } }, { id: 'stateless' }] });
     await expect(draftAppInfo('t', 'app1')).resolves.toBeNull();
     get.mockResolvedValue({});
     await expect(draftAppInfo('t', 'app1')).resolves.toBeNull();

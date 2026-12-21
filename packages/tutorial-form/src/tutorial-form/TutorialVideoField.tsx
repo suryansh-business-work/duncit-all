@@ -10,13 +10,15 @@ import VideoRulesLine from './VideoRulesLine';
 
 interface Props {
   value: string;
+  /** Its own words when it is not the main video: the same recording in another language. */
+  words?: { title: string; choose: string; replace: string; remove: string; hint: string; onRemove: () => void };
   durationSec: number;
   error?: string;
   onUploaded: (url: string) => void;
   /** The length the browser read off the video, in whole seconds. */
   onDuration: (seconds: number) => void;
-  /** Learnings › Settings, and its limits in the upload dialog's shape. */
-  settings: TutorialSettings | null;
+  /** Learnings › Settings, stated under the main video, and its limits in the upload dialog's shape. */
+  settings?: TutorialSettings | null;
   videoRules?: VideoRules;
   /** Where Learnings › Settings is, in a console that has it. */
   settingsHref?: string;
@@ -29,11 +31,12 @@ interface Props {
  * stock clip. */
 export default function TutorialVideoField({
   value,
+  words,
   durationSec,
   error,
   onUploaded,
   onDuration,
-  settings,
+  settings = null,
   videoRules,
   settingsHref,
 }: Readonly<Props>) {
@@ -43,12 +46,14 @@ export default function TutorialVideoField({
 
   const hint = value && durationSec > 0
     ? t('support.tutorials.uploadedDuration', { vars: { duration: formatTutorialDuration(durationSec) } })
-    : t('support.tutorials.videoHint');
+    : (words?.hint ?? t('support.tutorials.videoHint'));
+  const title = words?.title ?? t('support.tutorials.fieldVideo');
+  const pick = value ? (words?.replace ?? t('support.tutorials.replaceVideo')) : (words?.choose ?? t('support.tutorials.chooseVideo'));
 
   return (
     <Stack spacing={1}>
       <Typography variant="subtitle2" component="span">
-        {t('support.tutorials.fieldVideo')}
+        {title}
       </Typography>
       {value && (
         <Box
@@ -58,7 +63,7 @@ export default function TutorialVideoField({
           playsInline
           controls
           preload="metadata"
-          aria-label={t('support.tutorials.fieldVideo')}
+          aria-label={title}
           onLoadedMetadata={(event) => {
             const seconds = Math.round(event.currentTarget.duration);
             if (Number.isFinite(seconds) && seconds > 0) onDuration(seconds);
@@ -66,16 +71,21 @@ export default function TutorialVideoField({
           sx={{ width: '100%', maxWidth: 220, aspectRatio: '9 / 16', borderRadius: 1, bgcolor: 'grey.900', objectFit: 'contain' }}
         />
       )}
-      <Box>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         <DuncitButton
           variant="outlined"
           startIcon={<VideoFileIcon />}
           aria-describedby={helperId}
           onClick={() => setOpen(true)}
         >
-          {value ? t('support.tutorials.replaceVideo') : t('support.tutorials.chooseVideo')}
+          {pick}
         </DuncitButton>
-      </Box>
+        {value && words && (
+          <DuncitButton color="error" onClick={words.onRemove}>
+            {words.remove}
+          </DuncitButton>
+        )}
+      </Stack>
       <FormHelperText id={helperId} error={!!error} role={error ? 'alert' : undefined}>
         {error ?? hint}
       </FormHelperText>
@@ -91,7 +101,7 @@ export default function TutorialVideoField({
         deviceOnly
         videoRules={videoRules}
         folder="/support/tutorials"
-        title={t('support.tutorials.fieldVideo')}
+        title={title}
       />
     </Stack>
   );

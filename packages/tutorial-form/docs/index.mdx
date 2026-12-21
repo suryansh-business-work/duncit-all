@@ -53,6 +53,7 @@ const apps = useTutorialAppOptions();
 - `tutorialSchema(t, settings, savedVideoUrl)` is the shared Zod schema. With `settings` it also checks the video length and the required cover and description; without them the server still applies the limits and says why it refuses.
 - `apps` lists the duncit.com/apps pages the Learning plays on: `MEMBER_APP_ID` (`duncit`) for the member app, then the studio app ids (`venue`, `host`, `club`, `brand`, `gig`). Duplicates are dropped before saving.
 - `useTutorialAppOptions()` reads the studio app names from the public `studioApps` query (`TUTORIAL_STUDIO_APPS`) and puts the member app first. `labelOf(id)` falls back to the id while the names load.
+- `audio_versions` holds the same recording spoken in the other language (Hindi beside English, or the other way round). The Learnings players let the viewer change the language while the video plays, so the schema refuses a version whose length differs from the main video by more than `TUTORIAL_AUDIO_MAX_DRIFT_SEC`. Replacing the main video clears it.
 - The video goes through `@duncit/media-picker`'s upload dialog (device only), and its length is read off the preview.
 
 ## Other exports

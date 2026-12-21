@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { formatTutorialDuration } from '@duncit/utils';
-import type { Tutorial, TutorialInput, TutorialLanguage, TutorialSettings, TutorialStatus } from '@duncit/gql-types';
+import { formatTutorialDuration, isSameRecordingLength, TUTORIAL_AUDIO_MAX_DRIFT_SEC } from '@duncit/utils';
+import type { Tutorial, TutorialAudioVersion, TutorialInput, TutorialLanguage, TutorialSettings, TutorialStatus } from '@duncit/gql-types';
 
 type Translate = (key: string, options?: { vars?: Record<string, string | number> }) => string;
 
@@ -9,6 +9,19 @@ export const TUTORIAL_DESCRIPTION_MAX = 1000;
 
 const LANGUAGES = ['en', 'hi'] as const satisfies readonly TutorialLanguage[];
 const STATUSES = ['DRAFT', 'PUBLISHED'] as const satisfies readonly TutorialStatus[];
+
+/** Each language's name in the console's language — translation keys. */
+export const TUTORIAL_LANGUAGE_NAMES: Readonly<Record<TutorialLanguage, string>> = {
+  en: 'support.tutorials.languageEnglish',
+  hi: 'support.tutorials.languageHindi',
+};
+
+/** A Learning is recorded in one of two languages; its second recording is in the other. */
+export const otherLanguage = (language: TutorialLanguage): TutorialLanguage => (language === 'en' ? 'hi' : 'en');
+
+/** The field shows the other language only, so a version left in the main one is neither checked nor sent. */
+const inOtherLanguages = <V extends { language: TutorialLanguage }>({ language, audio_versions }: { language: TutorialLanguage; audio_versions: V[] }) =>
+  audio_versions.filter((version) => version.language !== language);
 
 /** The length limits, for a video whose length the browser could read. */
 function lengthProblem(seconds: number, settings: TutorialSettings, t: Translate): string | null {
@@ -44,6 +57,7 @@ export const tutorialSchema = (t: Translate, settings: TutorialSettings | null =
       language: z.enum(LANGUAGES),
       status: z.enum(STATUSES),
       video_url: z.string().trim().min(1, t('support.tutorials.errVideo')),
+      audio_versions: z.array(z.object({ language: z.enum(LANGUAGES), video_url: z.string().trim().min(1), duration_sec: z.number().int().min(0) })),
       thumbnail_url: z.string().trim(),
       duration_sec: z.number().int().min(0),
       sort_order: z.coerce
@@ -54,17 +68,23 @@ export const tutorialSchema = (t: Translate, settings: TutorialSettings | null =
       apps: z.array(z.string()).transform((ids) => [...new Set(ids)]),
     })
     .superRefine((values, ctx) => {
-      if (!settings) return;
       const refuse = (field: string, message: string) => ctx.addIssue({ code: 'custom', path: [field], message });
+      const uneven = inOtherLanguages(values).find((version) => !isSameRecordingLength(values.duration_sec, version.duration_sec));
+      if (uneven) {
+        refuse('audio_versions', t('support.tutorials.errAudioLength', { vars: { language: t(TUTORIAL_LANGUAGE_NAMES[uneven.language]), max: TUTORIAL_AUDIO_MAX_DRIFT_SEC } }));
+      }
+      if (!settings) return;
       if (settings.require_thumbnail && !values.thumbnail_url) refuse('thumbnail_url', t('support.tutorials.errThumbnail'));
       if (settings.require_description && !values.description) refuse('description', t('support.tutorials.errDescription'));
       if (values.video_url === savedVideoUrl) return;
       const length = lengthProblem(values.duration_sec, settings, t);
       if (length) refuse('video_url', length);
-    });
+    })
+    .transform((values) => ({ ...values, audio_versions: inOtherLanguages(values) }));
 
 export type TutorialFormValues = z.input<ReturnType<typeof tutorialSchema>>;
 export type TutorialFormOutput = z.output<ReturnType<typeof tutorialSchema>>;
+export type TutorialAudioVersionValue = TutorialFormValues['audio_versions'][number];
 
 export interface TutorialOption {
   value: string;
@@ -75,7 +95,7 @@ export interface TutorialOption {
 export type TutorialFormSource = Pick<
   Tutorial,
   'title' | 'description' | 'topic' | 'language' | 'status' | 'video_url' | 'thumbnail_url' | 'duration_sec' | 'sort_order' | 'apps'
->;
+> & { audio_versions: Pick<TutorialAudioVersion, 'language' | 'video_url' | 'duration_sec'>[] };
 
 /** A new Learning: the first topic, and the apps it starts listed under (the Website console's current app). */
 export const blankTutorialValues = (topic = '', apps: string[] = []): TutorialFormValues => ({
@@ -85,6 +105,7 @@ export const blankTutorialValues = (topic = '', apps: string[] = []): TutorialFo
   language: 'en',
   status: 'DRAFT',
   video_url: '',
+  audio_versions: [],
   thumbnail_url: '',
   duration_sec: 0,
   sort_order: 0,
@@ -98,6 +119,8 @@ export const toTutorialFormValues = (row: TutorialFormSource): TutorialFormValue
   language: row.language,
   status: row.status,
   video_url: row.video_url,
+  // Field by field: the server's __typename must not go back in the input.
+  audio_versions: row.audio_versions.map(({ language, video_url, duration_sec }) => ({ language, video_url, duration_sec })),
   thumbnail_url: row.thumbnail_url,
   duration_sec: row.duration_sec,
   sort_order: row.sort_order,
@@ -111,6 +134,7 @@ export const toTutorialInput = (values: TutorialFormOutput): TutorialInput => ({
   language: values.language,
   status: values.status,
   video_url: values.video_url,
+  audio_versions: values.audio_versions,
   thumbnail_url: values.thumbnail_url,
   duration_sec: values.duration_sec,
   sort_order: values.sort_order,

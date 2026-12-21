@@ -67,6 +67,18 @@ describe('tutorialSchema', () => {
     expect(refused({ ...valid, duration_sec: 0 }, limits)).toEqual([]);
   });
 
+  it('takes the same recording in the other language, and only as long as the main video', () => {
+    const hindi = (duration_sec: number) => ({ ...valid, audio_versions: [{ language: 'hi' as const, video_url: 'https://ik.imagekit.io/hi.mp4', duration_sec }] });
+    for (const seconds of [0, 58, 62]) expect(refused(hindi(seconds))).toEqual([]);
+    expect(refused(hindi(63))).toEqual(['audio_versions: support.tutorials.errAudioLength support.tutorials.languageHindi 2']);
+    expect(refused({ ...hindi(60), audio_versions: [{ language: 'hi', video_url: ' ', duration_sec: 0 }] })).toHaveLength(1);
+  });
+
+  it('does not send a version in the language of the main video', () => {
+    const version = { language: 'hi' as const, video_url: 'https://ik.imagekit.io/hi.mp4', duration_sec: 300 };
+    expect(tutorialSchema(t).parse({ ...valid, language: 'hi', audio_versions: [version] }).audio_versions).toEqual([]);
+  });
+
   it('never re-judges the length of the video already saved', () => {
     expect(refused({ ...valid, duration_sec: 500 }, tutorialSchema(t, settings(), valid.video_url))).toEqual([]);
   });
@@ -86,12 +98,14 @@ describe('the values the editor opens with and sends', () => {
       language: 'hi' as const,
       status: 'PUBLISHED' as const,
       video_url: 'https://ik.imagekit.io/a.mp4',
+      audio_versions: [{ language: 'en' as const, video_url: 'https://ik.imagekit.io/en.mp4', duration_sec: 61 }],
       thumbnail_url: '',
       duration_sec: 60,
       sort_order: 3,
       apps: ['duncit'],
     };
-    const values = toTutorialFormValues(row);
+    const [english] = row.audio_versions;
+    const values = toTutorialFormValues({ ...row, audio_versions: [{ __typename: 'TutorialAudioVersion', ...english } as typeof english] });
     expect(values).toEqual(row);
     expect(toTutorialInput(tutorialSchema(t).parse(values))).toEqual(row);
   });

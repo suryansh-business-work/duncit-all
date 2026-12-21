@@ -3,13 +3,17 @@ import ClosedCaptionIcon from '@mui/icons-material/ClosedCaption';
 import ClosedCaptionDisabledIcon from '@mui/icons-material/ClosedCaptionDisabled';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import FullscreenExitIcon from '@mui/icons-material/FullscreenExit';
+import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
-import { nextPlaybackRate, TUTORIAL_CAPTION_LABEL_KEYS } from '@duncit/utils';
+import { nextPlaybackRate, TUTORIAL_CAPTION_LABEL_KEYS, TUTORIAL_LANGUAGE_LABEL_KEYS, type TutorialAudio } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { LearningCaptions } from './useLearningCaptions';
 
 interface Props {
   id: string;
+  /** The language it is heard in; the button shows when there is another to pick. */
+  audio: TutorialAudio;
+  onNextAudio: () => void;
   captions: LearningCaptions;
   rate: number;
   onRate: (rate: number) => void;
@@ -19,16 +23,29 @@ interface Props {
 const CONTROL_SX = { color: 'common.white', minWidth: 0, minHeight: 32, px: 1, fontWeight: 600, textTransform: 'none' } as const;
 
 /**
- * The small row above the seek bar: subtitles (EN → हिन्दी → off), speed and
- * full screen. Subtitles only show when a track is ready, full screen only
+ * The small row above the seek bar: the language it is heard in, subtitles
+ * (EN → हिन्दी → off), speed and full screen. Subtitles only show when a track is ready, full screen only
  * where the browser has it. Native twin: TutorialPlayerControls.
  */
-export default function LearningPlayerControls({ id, captions, rate, onRate, fullscreen }: Readonly<Props>) {
+export default function LearningPlayerControls({ id, audio, onNextAudio, captions, rate, onRate, fullscreen }: Readonly<Props>) {
   const { t } = useTranslation();
   const rateText = t('mweb.tutorials.speedValue', { vars: { rate } });
   const language = t(TUTORIAL_CAPTION_LABEL_KEYS[captions.choice]);
+  const spoken = t(TUTORIAL_LANGUAGE_LABEL_KEYS[audio.language]);
   return (
-    <Stack direction="row" spacing={0.5} sx={{ justifyContent: 'flex-end', alignItems: 'center' }}>
+    <Stack direction="row" spacing={0.5} sx={{ justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap' }}>
+      {audio.available.length > 1 && (
+        <DuncitButton
+          size="small"
+          data-testid={`learning-audio-${id}`}
+          aria-label={t('mweb.tutorials.audioState', { vars: { language: spoken } })}
+          startIcon={<RecordVoiceOverIcon />}
+          onClick={onNextAudio}
+          sx={CONTROL_SX}
+        >
+          {spoken}
+        </DuncitButton>
+      )}
       {captions.available.length > 0 && (
         <DuncitButton
           size="small"

@@ -2,14 +2,16 @@ import { useRef, useState } from 'react';
 import type { VideoView } from 'expo-video';
 import { Theme, XStack, YStack } from 'tamagui';
 import { logs } from '@duncit/logs';
-import type { TutorialOptionFlags } from '@duncit/utils';
+import { nextTutorialAudio, tutorialAudio, type TutorialOptionFlags } from '@duncit/utils';
 
+import { useTranslation } from '@/hooks/useTranslation';
 import type { TutorialItem } from '@/hooks/useTutorialFeed';
 import { useTutorialCaptions } from '@/hooks/useTutorialCaptions';
 import { useTutorialPlayer } from '@/hooks/useTutorialPlayer';
 import type { TutorialPlayerPrefs } from '@/hooks/useTutorialPlayerPrefs';
 import { TutorialActionRail } from './TutorialActionRail';
 import { TutorialCaption } from './TutorialCaption';
+import { TutorialGlass } from './TutorialGlass';
 import { TutorialPlayerControls } from './TutorialPlayerControls';
 import { TutorialSeekBar } from './TutorialSeekBar';
 import { TutorialSubtitle } from './TutorialSubtitle';
@@ -23,7 +25,9 @@ interface Props {
   height: number;
   isActive: boolean;
   soundOn: boolean;
-  /** Subtitles and speed, shared by the whole feed. */
+  /** The feed's language filter ('' for all): what it is heard in until the member picks. */
+  language: string;
+  /** Subtitles, language, speed and text size, shared by the whole feed. */
   prefs: TutorialPlayerPrefs;
   onToggleSound: () => void;
   onLike: () => void;
@@ -34,8 +38,12 @@ interface Props {
   onWatched: () => void;
 }
 
-/** One full-screen tutorial: the whole video, its subtitles, caption, controls, seek bar and actions. Always
- * drawn on the dark theme so the overlay stays legible over any frame. mWeb twin: LearningReelCard. */
+/** Most Learnings are recorded 9:16; the picture's box has that shape, up to the card's height. */
+const VIDEO_RATIO = 16 / 9;
+
+/** One full-screen tutorial, from the bottom up: the controls and seek bar on a dark dock, the subtitle right
+ * above them, then the text and the actions. Always drawn on the dark theme so it stays legible over any
+ * frame. mWeb twin: LearningReelCard. */
 export function TutorialReel({
   item,
   options,
@@ -44,6 +52,7 @@ export function TutorialReel({
   height,
   isActive,
   soundOn,
+  language,
   prefs,
   onToggleSound,
   onLike,
@@ -55,8 +64,10 @@ export function TutorialReel({
 }: Readonly<Props>) {
   const view = useRef<VideoView>(null);
   const [fullscreen, setFullscreen] = useState(false);
+  const { locale } = useTranslation();
+  const audio = tutorialAudio(item, [prefs.audio, language, locale]);
   const player = useTutorialPlayer({
-    url: item.video_url,
+    url: audio.video_url,
     isActive,
     muted: !soundOn,
     rate: prefs.rate,
@@ -70,6 +81,12 @@ export function TutorialReel({
     preferred: prefs.captions,
     onChoose: prefs.setCaptions,
   });
+  // The subtitles follow the voice, unless they are off or not made in that language.
+  const nextAudio = () => {
+    const next = nextTutorialAudio(audio);
+    prefs.setAudio(next);
+    if (captions.choice !== 'off' && captions.available.includes(next)) prefs.setCaptions(next);
+  };
   const enterFullscreen = () => {
     setFullscreen(true);
     view.current?.enterFullscreen().catch((error: unknown) => {
@@ -89,28 +106,22 @@ export function TutorialReel({
         <TutorialVideo
           id={item.id}
           title={item.title}
-          thumbnailUrl={item.thumbnail_url}
+          width={width}
+          height={Math.min(height, width * VIDEO_RATIO)}
           player={player}
           viewRef={view}
           fullscreen={fullscreen}
           onFullscreenExit={() => setFullscreen(false)}
         />
         {/* The overlay lets a tap through to the video; only its own controls take one. */}
-        <YStack
-          position="absolute"
-          left={0}
-          right={0}
-          bottom={0}
-          padding={16}
-          paddingBottom={12}
-          gap={4}
-          pointerEvents="box-none"
-        >
-          {captions.choice === 'off' ? null : (
-            <TutorialSubtitle id={item.id} line={captions.line} />
-          )}
-          <XStack gap={12} alignItems="flex-end" pointerEvents="box-none">
-            <TutorialCaption item={item} topicLabel={topicLabel} />
+        <YStack position="absolute" left={0} right={0} bottom={0} gap={8} pointerEvents="box-none">
+          <XStack gap={12} alignItems="flex-end" paddingHorizontal={12} pointerEvents="box-none">
+            <TutorialCaption
+              item={item}
+              topicLabel={topicLabel}
+              open={prefs.textOpen}
+              onOpenChange={prefs.setTextOpen}
+            />
             <TutorialActionRail
               item={item}
               options={options}
@@ -122,20 +133,28 @@ export function TutorialReel({
               onMore={onMore}
             />
           </XStack>
-          <TutorialPlayerControls
-            id={item.id}
-            captions={captions}
-            rate={prefs.rate}
-            onRate={prefs.setRate}
-            onFullscreen={enterFullscreen}
-          />
-          <TutorialSeekBar
-            id={item.id}
-            position={player.position}
-            duration={player.duration || item.duration_sec}
-            buffered={player.buffered}
-            onSeek={player.seek}
-          />
+          {captions.choice === 'off' ? null : (
+            <TutorialSubtitle id={item.id} line={captions.line} />
+          )}
+          <YStack paddingHorizontal={12} paddingVertical={8} gap={4}>
+            <TutorialGlass radius={0} />
+            <TutorialPlayerControls
+              id={item.id}
+              audio={audio}
+              onNextAudio={nextAudio}
+              captions={captions}
+              rate={prefs.rate}
+              onRate={prefs.setRate}
+              onFullscreen={enterFullscreen}
+            />
+            <TutorialSeekBar
+              id={item.id}
+              position={player.position}
+              duration={player.duration || item.duration_sec}
+              buffered={player.buffered}
+              onSeek={player.seek}
+            />
+          </YStack>
         </YStack>
       </YStack>
     </Theme>

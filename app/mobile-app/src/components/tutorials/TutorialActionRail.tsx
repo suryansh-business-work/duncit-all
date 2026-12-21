@@ -19,6 +19,7 @@ interface RailButtonProps {
   onPress: () => void;
 }
 
+/** One round button. Its count sits inside the disc, so it reads over a light video too. */
 function RailButton({
   icon,
   label,
@@ -29,27 +30,29 @@ function RailButton({
 }: Readonly<RailButtonProps>) {
   const { color, accent } = useThemeColors();
   return (
-    <YStack alignItems="center" gap={2}>
-      <YStack
-        testID={testID}
-        role="button"
-        tabIndex={0}
-        aria-label={label}
-        aria-pressed={active}
-        onPress={onPress}
-        pressStyle={PRESS_STYLE.control}
-        width={48}
-        height={48}
-        borderRadius={24}
-        backgroundColor="$background"
-        opacity={0.85}
-        alignItems="center"
-        justifyContent="center"
-      >
-        <MaterialIcons name={icon} size={26} color={active ? accent : color} />
-      </YStack>
+    <YStack
+      testID={testID}
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      aria-pressed={active}
+      onPress={onPress}
+      pressStyle={PRESS_STYLE.control}
+      width={48}
+      height={48}
+      borderRadius={24}
+      backgroundColor="$background"
+      opacity={0.85}
+      alignItems="center"
+      justifyContent="center"
+    >
+      <MaterialIcons
+        name={icon}
+        size={count === undefined ? 26 : 22}
+        color={active ? accent : color}
+      />
       {count === undefined ? null : (
-        <Text fontSize={12} fontWeight="600" color="$color">
+        <Text fontSize={12} lineHeight={14} fontWeight="700" color="$color">
           {count}
         </Text>
       )}

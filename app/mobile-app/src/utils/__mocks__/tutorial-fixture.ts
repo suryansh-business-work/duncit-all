@@ -8,6 +8,7 @@ export const tutorialItem = (over: Partial<TutorialItem> = {}): TutorialItem => 
   topic: 'joining',
   language: TutorialLanguage.En,
   video_url: 'https://ik.imagekit.io/duncit/a.mp4',
+  audio_versions: [],
   thumbnail_url: 'https://ik.imagekit.io/duncit/a.jpg',
   duration_sec: 125,
   like_count: 4,
@@ -32,6 +33,7 @@ export function fakePlayer() {
   const player = {
     loop: true,
     muted: false,
+    volume: 1,
     playing: false,
     currentTime: 0,
     duration: 0,

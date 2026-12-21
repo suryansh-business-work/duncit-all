@@ -32,6 +32,10 @@ export const MobileTutorialsDocument = gql(`
         topic
         language
         video_url
+        audio_versions {
+          language
+          video_url
+        }
         thumbnail_url
         duration_sec
         like_count

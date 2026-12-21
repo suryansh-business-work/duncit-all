@@ -1,18 +1,19 @@
 import type { RefObject } from 'react';
-import { StyleSheet } from 'react-native';
 import { VideoView } from 'expo-video';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
 
-import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { useTutorialPlayer } from '@/hooks/useTutorialPlayer';
+import { TutorialGlass } from './TutorialGlass';
 
 interface Props {
   id: string;
   title: string;
-  thumbnailUrl: string;
+  /** The box the picture is drawn in, from the top of the card. */
+  width: number;
+  height: number;
   player: ReturnType<typeof useTutorialPlayer>;
   /** For full screen (VideoView.enterFullscreen). */
   viewRef: RefObject<VideoView | null>;
@@ -31,13 +32,14 @@ function CenterIcon({ player }: Readonly<{ player: Props['player'] }>) {
 
 /**
  * The picture and the one tap target over it. The whole video is always on
- * screen — never cropped — with its own cover blurred behind whatever the
- * video's shape leaves free. mWeb twin: LearningStage.
+ * screen — never cropped — starting at the very top of the card, so the space a
+ * tall phone leaves is under it, where the controls are. mWeb twin: LearningStage.
  */
 export function TutorialVideo({
   id,
   title,
-  thumbnailUrl,
+  width,
+  height,
   player,
   viewRef,
   fullscreen,
@@ -49,19 +51,12 @@ export function TutorialVideo({
   if (player.failed) label = t('mweb.tutorials.retry');
   return (
     <>
-      {thumbnailUrl ? (
-        <AppImage
-          source={{ uri: thumbnailUrl }}
-          style={{ ...StyleSheet.absoluteFill, opacity: 0.35 }}
-          blurRadius={28}
-        />
-      ) : null}
       <VideoView
         ref={viewRef}
         testID={`tutorial-video-${id}`}
         accessibilityLabel={t('mweb.tutorials.videoLabel', { vars: { title } })}
         player={player.player}
-        style={{ ...StyleSheet.absoluteFill, width: '100%', height: '100%' }}
+        style={{ position: 'absolute', top: 0, left: 0, width, height }}
         contentFit="contain"
         nativeControls={fullscreen}
         onFullscreenExit={onFullscreenExit}
@@ -80,15 +75,8 @@ export function TutorialVideo({
         alignItems="center"
         justifyContent="center"
       >
-        <YStack
-          width={76}
-          height={76}
-          borderRadius={38}
-          alignItems="center"
-          justifyContent="center"
-          backgroundColor={player.playing ? 'transparent' : '$background'}
-          opacity={player.playing ? 1 : 0.8}
-        >
+        <YStack width={76} height={76} alignItems="center" justifyContent="center">
+          {player.playing ? null : <TutorialGlass radius={38} />}
           <CenterIcon player={player} />
         </YStack>
       </YStack>

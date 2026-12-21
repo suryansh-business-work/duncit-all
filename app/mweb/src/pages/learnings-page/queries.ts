@@ -2,6 +2,7 @@ import { gql } from '@apollo/client';
 import type {
   Tutorial,
   TutorialActivityResult,
+  TutorialAudioVersion,
   TutorialComment,
   TutorialCommentPage,
   TutorialDownload,
@@ -46,6 +47,10 @@ export const LEARNINGS_FEED = gql`
         topic
         language
         video_url
+        audio_versions {
+          language
+          video_url
+        }
         thumbnail_url
         duration_sec
         like_count
@@ -234,7 +239,7 @@ export type LearningCard = Pick<
   | 'watched_by_me'
   | 'saved_by_me'
   | 'helpful_by_me'
->;
+> & { audio_versions: Pick<TutorialAudioVersion, 'language' | 'video_url'>[] };
 
 export interface LearningsFeedData {
   tutorials: Pick<TutorialPage, 'total' | 'page' | 'has_more'> & { rows: LearningCard[] };

@@ -45,6 +45,23 @@ describe('subtitles', () => {
     expect(localStorage.getItem(LEARNING_CAPTIONS_KEY)).toBe('off');
   });
 
+  it('follows the language it is heard in, unless it is off or has no such track', async () => {
+    const spoken = card({ audio_versions: [{ __typename: 'TutorialAudioVersion', language: 'hi', video_url: 'https://ik.imagekit.io/duncit/hi.mp4' } as never] });
+    const { unmount } = renderLearnings(mocks([EN, HI], [], [spoken]));
+    const cc = await screen.findByTestId('learning-captions-t1');
+    fireEvent.click(screen.getByTestId('learning-audio-t1'));
+    expect(cc).toHaveAccessibleName('Subtitles: हिन्दी');
+    fireEvent.click(cc);
+    fireEvent.click(screen.getByTestId('learning-audio-t1'));
+    expect(cc).toHaveAccessibleName('Subtitles: Off');
+    unmount();
+    localStorage.clear();
+    renderLearnings(mocks([EN], [], [spoken]));
+    const onlyEnglish = await screen.findByTestId('learning-captions-t1');
+    fireEvent.click(screen.getByTestId('learning-audio-t1'));
+    expect(onlyEnglish).toHaveAccessibleName('Subtitles: English');
+  });
+
   it('shows nothing between lines', async () => {
     renderLearnings(mocks());
     await screen.findByTestId('learning-captions-t1');
@@ -191,7 +208,7 @@ describe('the keyboard', () => {
   it('switches sound, subtitles and speed', async () => {
     const { toggle } = await ready();
     fireEvent.keyDown(toggle, { key: 'm' });
-    expect(screen.getByTestId('learning-sound-t1-button')).toHaveAccessibleName('Mute');
+    expect(screen.getByTestId('learning-sound-t1-button')).toHaveAccessibleName('Unmute');
     fireEvent.keyDown(toggle, { key: 'c' });
     expect(screen.getByTestId('learning-captions-t1')).toHaveAccessibleName('Subtitles: हिन्दी');
     fireEvent.keyDown(toggle, { key: '>' });

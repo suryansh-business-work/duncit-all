@@ -1,7 +1,11 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 
-import { TUTORIAL_CAPTIONS_KEY, useTutorialPlayerPrefs } from '@/hooks/useTutorialPlayerPrefs';
+import {
+  TUTORIAL_AUDIO_KEY,
+  TUTORIAL_CAPTIONS_KEY,
+  useTutorialPlayerPrefs,
+} from '@/hooks/useTutorialPlayerPrefs';
 import { getItem, setItem } from '@/services/secure-storage';
 
 jest.mock('@/services/secure-storage', () => ({ getItem: jest.fn(), setItem: jest.fn() }));
@@ -42,6 +46,24 @@ describe('useTutorialPlayerPrefs', () => {
     expect(write).toHaveBeenCalledWith(TUTORIAL_CAPTIONS_KEY, 'off');
   });
 
+  it('restores and remembers the language it is heard in', async () => {
+    read.mockImplementation((key: string) =>
+      Promise.resolve(key === TUTORIAL_AUDIO_KEY ? 'hi' : null),
+    );
+    const { result } = await setup();
+    expect(result.current.audio).toBe('hi');
+    await act(async () => result.current.setAudio('en'));
+    expect(result.current.audio).toBe('en');
+    expect(write).toHaveBeenCalledWith(TUTORIAL_AUDIO_KEY, 'en');
+  });
+
+  it('keeps the text small until it is opened', async () => {
+    const { result } = await setup();
+    expect(result.current.textOpen).toBe(false);
+    act(() => result.current.setTextOpen(true));
+    expect(result.current.textOpen).toBe(true);
+  });
+
   it('starts at normal speed and keeps the speed picked', async () => {
     const { result } = await setup();
     expect(result.current.rate).toBe(1);
@@ -58,6 +80,10 @@ describe('useTutorialPlayerPrefs', () => {
     await act(async () => result.current.setCaptions('en'));
     expect(result.current.captions).toBe('en');
     expect(warn).toHaveBeenCalledWith('tutorials', 'captions-save', { error: expect.any(Error) });
+    await act(async () => result.current.setAudio('hi'));
+    expect(result.current.audio).toBe('hi');
+    expect(warn).toHaveBeenCalledWith('tutorials', 'audio-read', { error: expect.any(Error) });
+    expect(warn).toHaveBeenCalledWith('tutorials', 'audio-save', { error: expect.any(Error) });
     warn.mockRestore();
   });
 });

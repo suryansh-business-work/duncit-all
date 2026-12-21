@@ -18,6 +18,8 @@ interface Props {
   topics: readonly TutorialTopic[];
   options: TutorialOptionFlags;
   focusId: string;
+  /** The language filter ('' for all). */
+  language: string;
   loadingMore: boolean;
   onEndReached: () => void;
   onLike: (item: TutorialItem) => void;
@@ -38,6 +40,7 @@ export function TutorialFeed({
   topics,
   options,
   focusId,
+  language,
   loadingMore,
   onEndReached,
   onLike,
@@ -96,6 +99,7 @@ export function TutorialFeed({
               height={height}
               isActive={focused && index === activeIndex}
               soundOn={soundOn}
+              language={language}
               prefs={prefs}
               onToggleSound={() => setSoundOn((on) => !on)}
               onLike={() => onLike(item)}

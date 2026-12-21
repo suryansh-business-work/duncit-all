@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { useVideoPlayer } from 'expo-video';
 import { logs } from '@duncit/logs';
-import { DEFAULT_TUTORIAL_OPTIONS, type CaptionChoice } from '@duncit/utils';
+import {
+  DEFAULT_TUTORIAL_OPTIONS,
+  type CaptionChoice,
+  type TutorialLanguageCode,
+} from '@duncit/utils';
 
 import { TutorialReel } from '@/components/tutorials/TutorialReel';
 import { TutorialLanguage } from '@/generated/graphql/graphql';
@@ -51,19 +55,38 @@ function Reel({
   id,
   isActive = true,
   initial = null,
-}: Readonly<{ id: string; isActive?: boolean; initial?: CaptionChoice | null }>) {
+  over = {},
+  language = '',
+}: Readonly<{
+  id: string;
+  isActive?: boolean;
+  initial?: CaptionChoice | null;
+  over?: Parameters<typeof tutorialItem>[0];
+  language?: string;
+}>) {
   const [captions, setCaptions] = useState<CaptionChoice | null>(initial);
   const [rate, setRate] = useState(1);
+  const [audio, setAudio] = useState<TutorialLanguageCode | null>(null);
   return (
     <TutorialReel
-      item={tutorialItem({ id })}
+      item={tutorialItem({ id, ...over })}
       options={DEFAULT_TUTORIAL_OPTIONS}
       topicLabel="Joining pods"
       width={390}
       height={600}
       isActive={isActive}
       soundOn={false}
-      prefs={{ captions, setCaptions, rate, setRate }}
+      language={language}
+      prefs={{
+        captions,
+        setCaptions,
+        audio,
+        setAudio,
+        rate,
+        setRate,
+        textOpen: false,
+        setTextOpen: jest.fn(),
+      }}
       onToggleSound={jest.fn()}
       onLike={jest.fn()}
       onComment={jest.fn()}
@@ -177,6 +200,63 @@ describe('subtitles', () => {
     view.rerender(<Reel id="s8" isActive={false} />);
     await act(async () => answer({ videoCaptions: [EN] }));
     expect(screen.queryByTestId('tutorial-captions-s8')).toBeNull();
+  });
+});
+
+describe('the language it is heard in', () => {
+  const HINDI = {
+    language: TutorialLanguage.Hi,
+    video_url: 'https://ik.imagekit.io/duncit/hi.mp4',
+  };
+  const audio = (id: string) => screen.getByTestId(`tutorial-audio-${id}`);
+
+  async function openSpoken(id: string, tracks: unknown[], language = '') {
+    request.mockResolvedValue({ videoCaptions: tracks });
+    renderWithProviders(<Reel id={id} over={{ audio_versions: [HINDI] }} language={language} />);
+    await act(async () => undefined);
+  }
+
+  it('changes while it plays, from the same second, and takes the subtitles along', async () => {
+    await openSpoken('a1', [EN, HI]);
+    expect(audio('a1')).toHaveProp('aria-label', 'Audio: English');
+    player.currentTime = 12;
+    await act(async () => fireEvent.press(audio('a1')));
+    expect(player.replaceAsync).toHaveBeenCalledWith(expect.stringContaining('/hi.mp4'));
+    expect(player.currentTime).toBe(12);
+    expect(audio('a1')).toHaveProp('aria-label', 'Audio: Hindi');
+    expect(screen.getByTestId('tutorial-captions-a1')).toHaveProp(
+      'aria-label',
+      'Subtitles: हिन्दी',
+    );
+    await act(async () => fireEvent.press(audio('a1')));
+    expect(player.replaceAsync).toHaveBeenLastCalledWith(expect.stringContaining('/a.mp4'));
+    expect(screen.getByTestId('tutorial-captions-a1')).toHaveProp(
+      'aria-label',
+      'Subtitles: English',
+    );
+  });
+
+  it('leaves subtitles alone that are off or not made in that language', async () => {
+    await openSpoken('a2', [EN]);
+    await act(async () => fireEvent.press(audio('a2')));
+    expect(screen.getByTestId('tutorial-captions-a2')).toHaveProp(
+      'aria-label',
+      'Subtitles: English',
+    );
+    fireEvent.press(screen.getByTestId('tutorial-captions-a2'));
+    await act(async () => fireEvent.press(audio('a2')));
+    expect(screen.getByTestId('tutorial-captions-a2')).toHaveProp('aria-label', 'Subtitles: Off');
+  });
+
+  it('opens in the language the feed is filtered to', async () => {
+    await openSpoken('a3', [], 'hi');
+    expect(audio('a3')).toHaveProp('aria-label', 'Audio: Hindi');
+    expect(mockUsePlayer.mock.calls[0][0]).toContain('/hi.mp4');
+  });
+
+  it('is not offered when the video has one language', async () => {
+    await open('a4', [EN]);
+    expect(screen.queryByTestId('tutorial-audio-a4')).toBeNull();
   });
 });
 

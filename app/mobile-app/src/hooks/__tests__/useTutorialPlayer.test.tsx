@@ -19,6 +19,7 @@ interface Props {
   isActive: boolean;
   muted: boolean;
   rate?: number;
+  url?: string;
 }
 
 const ACTIVE: Props = { isActive: true, muted: true };
@@ -49,6 +50,28 @@ describe('useTutorialPlayer', () => {
     expect(player.play).toHaveBeenCalledTimes(1);
   });
 
+  it('is made with the sound already on, so Android never leaves it silent', () => {
+    setup({ isActive: true, muted: false });
+    const made = fakePlayer();
+    mockUsePlayer.mock.calls.at(-1)?.[1](made);
+    expect(made.muted).toBe(false);
+  });
+
+  it('puts the volume back when something lowered it, but not while muted', () => {
+    const { rerender } = setup({ isActive: true, muted: false });
+    player.volume = 0;
+    act(() => player.emit('volumeChange', { volume: 0 }));
+    expect(player.volume).toBe(1);
+    act(() => player.emit('volumeChange', { volume: 1 }));
+    expect(player.volume).toBe(1);
+    rerender({ isActive: true, muted: true });
+    player.volume = 0;
+    act(() => player.emit('volumeChange', { volume: 0 }));
+    expect(player.volume).toBe(0);
+    rerender({ isActive: true, muted: false });
+    expect(player.volume).toBe(1);
+  });
+
   it('follows the sound switch', () => {
     const { rerender } = setup();
     rerender({ isActive: true, muted: false });
@@ -73,7 +96,7 @@ describe('useTutorialPlayer', () => {
 
   it('pauses and stops listening when its card leaves the screen', () => {
     const { rerender } = setup();
-    expect(player.listening()).toBe(4);
+    expect(player.listening()).toBe(5);
     rerender({ isActive: false, muted: true });
     expect(player.pause).toHaveBeenCalledTimes(1);
     expect(player.listening()).toBe(0);
@@ -151,6 +174,96 @@ describe('useTutorialPlayer', () => {
     await act(async () => result.current.toggle());
     expect(result.current.failed).toBe(true);
     expect(player.pause).not.toHaveBeenCalled();
+  });
+
+  describe('another language', () => {
+    const HI = 'https://ik.imagekit.io/d/hi.mp4';
+    const EN = 'https://ik.imagekit.io/d/a.mp4';
+
+    it('carries on from the same second, and ignores the new file starting up', async () => {
+      const { result, rerender } = setup();
+      player.currentTime = 20;
+      act(() => player.emit('timeUpdate', { currentTime: 20 }));
+      await act(async () => rerender({ ...ACTIVE, url: HI }));
+      expect(mockUsePlayer.mock.calls.at(-1)?.[0]).toContain('/a.mp4');
+      expect(player.pause).toHaveBeenCalledTimes(1);
+      expect(player.replaceAsync).toHaveBeenCalledWith(expect.stringContaining('/hi.mp4'));
+      expect(player.currentTime).toBe(20);
+      expect(player.play).toHaveBeenCalledTimes(2);
+      expect(result.current.buffering).toBe(true);
+      act(() => player.emit('timeUpdate', { currentTime: 0 }));
+      expect(result.current.position).toBe(20);
+      // iOS takes a seek only once the new file is ready.
+      player.currentTime = 0;
+      act(() => player.emit('statusChange', { status: 'readyToPlay' }));
+      expect(player.currentTime).toBe(20);
+      act(() => player.emit('playingChange', { isPlaying: true }));
+      expect(result.current.buffering).toBe(false);
+      act(() => player.emit('timeUpdate', { currentTime: 20.5 }));
+      expect(result.current.position).toBe(20.5);
+      player.currentTime = 21;
+      act(() => player.emit('statusChange', { status: 'readyToPlay' }));
+      expect(player.currentTime).toBe(21);
+    });
+
+    it('stays paused when the member paused it', async () => {
+      const { result, rerender } = setup();
+      player.playing = true;
+      act(() => result.current.toggle());
+      await act(async () => rerender({ ...ACTIVE, url: HI }));
+      expect(player.play).toHaveBeenCalledTimes(1);
+    });
+
+    it('starts over when the video had ended', async () => {
+      const { result, rerender } = setup();
+      player.currentTime = 60;
+      act(() => player.emit('playToEnd'));
+      await act(async () => rerender({ ...ACTIVE, url: HI }));
+      expect(player.currentTime).toBe(0);
+      expect(result.current.ended).toBe(false);
+      expect(player.play).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps the first place when the language is changed again before it has loaded', async () => {
+      const { result, rerender } = setup();
+      player.currentTime = 60;
+      act(() => player.emit('timeUpdate', { currentTime: 60 }));
+      act(() => player.emit('playToEnd'));
+      await act(async () => rerender({ ...ACTIVE, url: HI }));
+      expect(result.current.position).toBe(0);
+      // What the emptied player still answers while the new file loads.
+      player.currentTime = 60;
+      await act(async () => rerender({ ...ACTIVE, url: EN }));
+      expect(player.currentTime).toBe(0);
+      expect(result.current.position).toBe(0);
+    });
+
+    it('does not start a card that is off the screen', async () => {
+      const { rerender } = setup({ isActive: false, muted: true });
+      await act(async () => rerender({ isActive: false, muted: true, url: HI }));
+      expect(player.replaceAsync).toHaveBeenCalledTimes(1);
+      expect(player.play).not.toHaveBeenCalled();
+    });
+
+    it('lets the newest pick win when two loads overlap', async () => {
+      let first: () => void = () => undefined;
+      player.replaceAsync.mockReturnValueOnce(new Promise<void>((resolve) => (first = resolve)));
+      const { rerender } = setup();
+      rerender({ ...ACTIVE, url: HI });
+      await act(async () => rerender({ ...ACTIVE, url: EN }));
+      const plays = player.play.mock.calls.length;
+      player.currentTime = 33;
+      await act(async () => first());
+      expect(player.currentTime).toBe(33);
+      expect(player.play).toHaveBeenCalledTimes(plays);
+    });
+
+    it('says so when the other language cannot be loaded', async () => {
+      player.replaceAsync.mockRejectedValueOnce(new Error('down'));
+      const { result, rerender } = setup();
+      await act(async () => rerender({ ...ACTIVE, url: HI }));
+      expect(result.current).toMatchObject({ failed: true, buffering: false });
+    });
   });
 
   it('moves to where the bar is dragged', () => {

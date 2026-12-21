@@ -163,6 +163,7 @@ describe('the three-dot menu', () => {
     ]);
     await pick('watched');
     await waitFor(() => expect(h.success).toHaveBeenCalledWith('Marked as watched'));
+    fireEvent.click(screen.getByTestId('learning-more-text-t1'));
     expect(screen.getByTestId('learning-watched-t1')).toBeInTheDocument();
     await openMenu();
     expect(screen.getByTestId('learning-menu-watched')).toHaveAttribute('aria-disabled', 'true');

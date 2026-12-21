@@ -16,6 +16,7 @@ export const card = (over: Partial<LearningCard> = {}): LearningCard & { __typen
   topic: 'joining',
   language: 'en',
   video_url: 'https://ik.imagekit.io/duncit/a.mp4',
+  audio_versions: [],
   thumbnail_url: 'https://ik.imagekit.io/duncit/a.jpg',
   duration_sec: 125,
   like_count: 4,

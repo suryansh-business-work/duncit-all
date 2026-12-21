@@ -113,6 +113,7 @@ function TutorialsContent() {
         topics={topics}
         options={options}
         focusId={filters.focus}
+        language={filters.language}
         loadingMore={feed.loadingMore}
         onEndReached={feed.loadMore}
         onLike={(item) => fireAndForget(actions.toggleLike(item))}

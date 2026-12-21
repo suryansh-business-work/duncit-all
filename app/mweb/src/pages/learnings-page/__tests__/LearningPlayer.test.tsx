@@ -1,7 +1,8 @@
 import '@testing-library/jest-dom/vitest';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MARK_LEARNING_WATCHED, RECORD_LEARNING_PLAY } from '../queries';
+import { LEARNING_AUDIO_KEY } from '../useLearningPlayerPrefs';
 import { card, page, renderLearnings } from './testkit';
 
 const play = () => vi.mocked(HTMLMediaElement.prototype.play);
@@ -18,6 +19,7 @@ const playMock = { request: { query: RECORD_LEARNING_PLAY, variables: { tutorial
 beforeEach(() => {
   play().mockReset().mockResolvedValue(undefined);
   pause().mockReset();
+  localStorage.clear();
   watchedMock.result.mockClear();
   playMock.result.mockClear();
 });
@@ -46,12 +48,14 @@ describe('play and pause', () => {
     fireEvent.ended(element);
     expect(screen.getByTestId('learning-toggle-t1')).toHaveAccessibleName('Watch again');
     await waitFor(() => expect(watchedMock.result).toHaveBeenCalledTimes(1));
+    fireEvent.click(screen.getByTestId('learning-more-text-t1'));
     expect(await screen.findByTestId('learning-watched-t1')).toBeInTheDocument();
   });
 
   it('never crops the video, whatever its shape', async () => {
     renderLearnings(page());
-    expect(await video()).toHaveStyle({ objectFit: 'contain' });
+    // From the very top of the card: what a tall phone leaves free is under it.
+    expect(await video()).toHaveStyle({ objectFit: 'contain', top: '0px', maxHeight: '100%' });
   });
 
   it('plays the stored file, not ImageKit\'s metered re-encode', async () => {
@@ -59,18 +63,59 @@ describe('play and pause', () => {
     expect(await video()).toHaveAttribute('src', expect.stringContaining('tr=orig-true'));
   });
 
-  it('carries on muted when the browser refuses sound', async () => {
+  it('starts with sound, and the speaker switches it off and on', async () => {
     renderLearnings(page());
     const element = await video();
-    fireEvent.click(await screen.findByTestId('learning-sound-t1-button'));
-    await waitFor(() => expect(element.muted).toBe(false));
-    play().mockRejectedValueOnce(new DOMException('no', 'NotAllowedError'));
-    set(element, { paused: true });
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('learning-toggle-t1'));
+    expect(element.muted).toBe(false);
+    const speaker = screen.getByTestId('learning-sound-t1-button');
+    expect(speaker).toHaveAccessibleName('Mute');
+    fireEvent.click(speaker);
+    expect(element.muted).toBe(true);
+    expect(speaker).toHaveAccessibleName('Unmute');
+    fireEvent.click(speaker);
+    expect(element.muted).toBe(false);
+  });
+
+  describe('when the browser refuses sound before the first tap', () => {
+    async function refused() {
+      play().mockRejectedValueOnce(new DOMException('no', 'NotAllowedError'));
+      renderLearnings(page([card(), card({ id: 't2' })]));
+      const element = await video();
+      expect(await screen.findByTestId('learning-tap-for-sound')).toHaveTextContent('Tap for sound');
+      expect(element.muted).toBe(true);
+      expect(play()).toHaveBeenCalledTimes(2);
+      return element;
+    }
+    const soundIsBack = (element: HTMLVideoElement) => {
+      expect(element.muted).toBe(false);
+      expect(screen.queryByTestId('learning-tap-for-sound')).toBeNull();
+      expect(screen.getByTestId('learning-sound-t1-button')).toHaveAccessibleName('Mute');
+    };
+
+    it('plays on muted, and a tap on the video brings the sound without pausing it', async () => {
+      const element = await refused();
+      set(element, { paused: false });
+      fireEvent.play(element);
+      const toggle = screen.getByTestId('learning-toggle-t1');
+      expect(toggle).toHaveAccessibleName('Tap for sound');
+      pause().mockClear();
+      fireEvent.click(toggle);
+      soundIsBack(element);
+      expect(pause()).not.toHaveBeenCalled();
+      expect(toggle).toHaveAccessibleName('Pause');
     });
-    await waitFor(() => expect(element.muted).toBe(true));
-    expect(screen.getByTestId('learning-sound-t1-button')).toHaveAccessibleName('Unmute');
+
+    it('takes the speaker button as the tap', async () => {
+      const element = await refused();
+      fireEvent.click(screen.getByTestId('learning-sound-t1-button'));
+      soundIsBack(element);
+    });
+
+    it('takes a tap anywhere on the page', async () => {
+      const element = await refused();
+      fireEvent.click(document.body);
+      soundIsBack(element);
+    });
   });
 
   it('keeps quiet about a play() that a swipe cut short', async () => {
@@ -80,7 +125,8 @@ describe('play and pause', () => {
     await act(async () => {
       fireEvent.click(screen.getByTestId('learning-toggle-t1'));
     });
-    expect(element.muted).toBe(true);
+    expect(element.muted).toBe(false);
+    expect(screen.queryByTestId('learning-tap-for-sound')).toBeNull();
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
@@ -167,20 +213,110 @@ describe('what is counted', () => {
   });
 });
 
-describe('the caption', () => {
-  it('opens the whole description and closes it again', async () => {
+describe('the text', () => {
+  it('is just the title until the arrow opens it, and gets small again', async () => {
     renderLearnings(page());
-    const more = await screen.findByTestId('learning-more-text-t1');
-    expect(more).toHaveAttribute('aria-expanded', 'false');
-    fireEvent.click(more);
-    expect(more).toHaveTextContent('Less');
-    fireEvent.click(more);
-    expect(more).toHaveTextContent('More');
+    const arrow = await screen.findByTestId('learning-more-text-t1');
+    expect(arrow).toHaveAttribute('aria-expanded', 'false');
+    expect(arrow).toHaveAccessibleName('Join a pod, More');
+    expect(screen.queryByText('Open a pod and tap Join.')).toBeNull();
+    fireEvent.click(arrow);
+    expect(arrow).toHaveAttribute('aria-expanded', 'true');
+    expect(arrow).toHaveAccessibleName('Join a pod, Less');
+    expect(screen.getByText('Open a pod and tap Join.')).toHaveAttribute('id', arrow.getAttribute('aria-controls'));
+    expect(within(screen.getByTestId('learning-card-t1')).getByText('Joining pods')).toBeInTheDocument();
+    fireEvent.click(arrow);
+    expect(screen.queryByText('Open a pod and tap Join.')).toBeNull();
   });
 
   it('shows nothing it does not have', async () => {
     renderLearnings(page([card({ description: '', topic: 'unknown', thumbnail_url: '' })]));
+    expect(await video()).not.toHaveAttribute('poster');
+    fireEvent.click(screen.getByTestId('learning-more-text-t1'));
+    expect(document.getElementById('learning-text-t1')).toBeNull();
+    expect(screen.queryByTestId('learning-watched-t1')).toBeNull();
+  });
+
+  it('shows the watched badge without a topic', async () => {
+    renderLearnings(page([card({ topic: 'unknown', watched_by_me: true })]));
+    fireEvent.click(await screen.findByTestId('learning-more-text-t1'));
+    expect(screen.getByTestId('learning-watched-t1')).toBeInTheDocument();
+  });
+});
+
+describe('the language it is heard in', () => {
+  const HINDI = { __typename: 'TutorialAudioVersion' as const, language: 'hi' as const, video_url: 'https://ik.imagekit.io/duncit/hi.mp4' };
+  const button = () => screen.getByTestId('learning-audio-t1');
+
+  async function playing(at: number, over: Parameters<typeof card>[0] = {}, entry?: string) {
+    renderLearnings(page([card({ audio_versions: [HINDI], ...over })]), entry);
+    const element = await video();
+    set(element, { duration: 60, videoWidth: 1080, videoHeight: 1920, paused: false });
+    fireEvent.play(element);
+    if (at) {
+      set(element, { currentTime: at });
+      fireEvent.timeUpdate(element);
+    }
+    return element;
+  }
+
+  it('changes while it plays, carries on from the same second, and is remembered', async () => {
+    const element = await playing(12);
+    expect(button()).toHaveAccessibleName('Audio: English');
+    fireEvent.click(button());
+    expect(element).toHaveAttribute('src', expect.stringContaining('/hi.mp4'));
+    expect(element).not.toHaveAttribute('poster');
+    expect(button()).toHaveAccessibleName('Audio: Hindi');
+    expect(localStorage.getItem(LEARNING_AUDIO_KEY)).toBe('hi');
+    // The browser rewinds it while the new file loads; the bar must not jump.
+    set(element, { currentTime: 0 });
+    fireEvent.timeUpdate(element);
+    expect(screen.getByTestId('learning-time-t1')).toHaveTextContent('0:12');
+    // Back before it loaded: still the first place.
+    fireEvent.click(button());
+    const plays = play().mock.calls.length;
+    fireEvent.loadedMetadata(element);
+    expect(element.currentTime).toBe(12);
+    expect(play()).toHaveBeenCalledTimes(plays + 1);
+    expect(element).toHaveAttribute('src', expect.stringContaining('/a.mp4'));
+  });
+
+  it('stays paused when it was paused', async () => {
+    const element = await playing(12);
+    fireEvent.pause(element);
+    fireEvent.click(button());
+    const plays = play().mock.calls.length;
+    fireEvent.loadedMetadata(element);
+    expect(element.currentTime).toBe(12);
+    expect(play()).toHaveBeenCalledTimes(plays);
+  });
+
+  it('starts over when the video had ended', async () => {
+    const element = await playing(59);
+    fireEvent.ended(element);
+    fireEvent.click(button());
+    const plays = play().mock.calls.length;
+    fireEvent.loadedMetadata(element);
+    expect(element.currentTime).toBe(0);
+    expect(play()).toHaveBeenCalledTimes(plays + 1);
+    expect(screen.getByTestId('learning-toggle-t1')).not.toHaveAccessibleName('Watch again');
+  });
+
+  it('opens in the language saved on an earlier visit, or the one the feed is filtered to', async () => {
+    localStorage.setItem(LEARNING_AUDIO_KEY, 'hi');
+    const { unmount } = renderLearnings(page([card({ audio_versions: [HINDI] })]));
     await video();
-    expect(screen.queryByTestId('learning-more-text-t1')).toBeNull();
+    expect(button()).toHaveAccessibleName('Audio: Hindi');
+    unmount();
+    localStorage.clear();
+    renderLearnings(page([card({ audio_versions: [HINDI] })]), '/learnings?lang=hi');
+    await video();
+    expect(button()).toHaveAccessibleName('Audio: Hindi');
+  });
+
+  it('is not offered when the video has one language', async () => {
+    renderLearnings(page());
+    await video();
+    expect(screen.queryByTestId('learning-audio-t1')).toBeNull();
   });
 });

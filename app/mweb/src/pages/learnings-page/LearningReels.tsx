@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Box, Stack } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
@@ -8,11 +8,14 @@ import { useTranslation } from '../../i18n/useTranslation';
 import LearningReelCard, { type LearningCardHandlers } from './LearningReelCard';
 import type { LearningCard } from './queries';
 import { useLearningPlayerPrefs } from './useLearningPlayerPrefs';
+import { useLearningSound } from './useLearningSound';
 
 interface Props extends LearningCardHandlers {
   cards: LearningCard[];
   topicLabels: ReadonlyMap<string, string>;
   options: TutorialOptionFlags;
+  /** The language filter ('' for all). */
+  language: string;
   onNearEnd: () => void;
 }
 
@@ -29,13 +32,11 @@ const FEED_SX = {
 const STEP_SX = { width: 40, height: 40, minWidth: 40, minHeight: 40, bgcolor: 'background.paper', color: 'text.primary' } as const;
 
 /** The vertical Learnings reel: only the video on screen plays, its neighbours buffer. Native twin: TutorialFeed. */
-export default function LearningReels({ cards, topicLabels, options, onNearEnd, ...handlers }: Readonly<Props>) {
+export default function LearningReels({ cards, topicLabels, options, language, onNearEnd, ...handlers }: Readonly<Props>) {
   const { t } = useTranslation();
   const feed = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [soundOn, setSoundOn] = useState(false);
-  const toggleSound = useCallback(() => setSoundOn((on) => !on), []);
-  const soundBlocked = useCallback(() => setSoundOn(false), []);
+  const sound = useLearningSound();
   const prefs = useLearningPlayerPrefs();
 
   const onScroll = () => {
@@ -63,10 +64,9 @@ export default function LearningReels({ cards, topicLabels, options, onNearEnd, 
               options={options}
               active={index === activeIndex}
               preload={isReelPreloaded(index, activeIndex)}
-              soundOn={soundOn}
+              sound={sound}
+              language={language}
               prefs={prefs}
-              onToggleSound={toggleSound}
-              onSoundBlocked={soundBlocked}
               {...handlers}
             />
           </Box>

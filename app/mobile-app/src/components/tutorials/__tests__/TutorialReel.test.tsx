@@ -1,5 +1,6 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { useVideoPlayer } from 'expo-video';
+import { useState } from 'react';
 import { DEFAULT_TUTORIAL_OPTIONS } from '@duncit/utils';
 
 import { TutorialReel } from '@/components/tutorials/TutorialReel';
@@ -35,22 +36,36 @@ const handlers = () => ({
 function setup(
   over: Partial<Parameters<typeof tutorialItem>[0]> = {},
   options = DEFAULT_TUTORIAL_OPTIONS,
-  look: { topicLabel?: string; soundOn?: boolean } = {},
+  look: { topicLabel?: string; soundOn?: boolean; height?: number } = {},
 ) {
   const on = handlers();
-  renderWithProviders(
-    <TutorialReel
-      item={tutorialItem(over)}
-      options={options}
-      topicLabel={look.topicLabel ?? 'Joining pods'}
-      width={390}
-      height={600}
-      isActive
-      soundOn={look.soundOn ?? false}
-      prefs={{ captions: null, setCaptions: jest.fn(), rate: 1, setRate: jest.fn() }}
-      {...on}
-    />,
-  );
+  function Reel() {
+    const [textOpen, setTextOpen] = useState(false);
+    return (
+      <TutorialReel
+        item={tutorialItem(over)}
+        options={options}
+        topicLabel={look.topicLabel ?? 'Joining pods'}
+        width={390}
+        height={look.height ?? 600}
+        isActive
+        soundOn={look.soundOn ?? false}
+        language=""
+        prefs={{
+          captions: null,
+          setCaptions: jest.fn(),
+          audio: null,
+          setAudio: jest.fn(),
+          rate: 1,
+          setRate: jest.fn(),
+          textOpen,
+          setTextOpen,
+        }}
+        {...on}
+      />
+    );
+  }
+  renderWithProviders(<Reel />);
   return on;
 }
 
@@ -60,6 +75,20 @@ describe('the video', () => {
   it('is never cropped', () => {
     setup();
     expect(screen.getByTestId('tutorial-video-t1')).toHaveProp('contentFit', 'contain');
+  });
+
+  it('starts at the very top, with the free space of a tall phone under it', () => {
+    setup({}, DEFAULT_TUTORIAL_OPTIONS, { height: 800 });
+    expect(screen.getByTestId('tutorial-video-t1')).toHaveStyle({
+      top: 0,
+      width: 390,
+      height: 390 * (16 / 9),
+    });
+  });
+
+  it('never runs past a short card', () => {
+    setup();
+    expect(screen.getByTestId('tutorial-video-t1')).toHaveStyle({ top: 0, height: 600 });
   });
 
   it('says whether a tap plays, pauses or starts it over', () => {
@@ -75,7 +104,7 @@ describe('the video', () => {
   });
 
   it('shows loading and a failure in words', () => {
-    setup({ thumbnail_url: '' });
+    setup();
     act(() => player.emit('statusChange', { status: 'loading' }));
     expect(screen.queryByText("This video couldn't be played.")).toBeNull();
     act(() => player.emit('statusChange', { status: 'error' }));
@@ -103,21 +132,40 @@ describe('the seek bar', () => {
   });
 });
 
-describe('the caption', () => {
-  it('opens the whole description and closes it', () => {
+describe('the text', () => {
+  const arrow = () => screen.getByTestId('tutorial-more-text-t1');
+
+  it('is just the title until the arrow opens it, and gets small again', () => {
     setup();
-    const more = () => screen.getByTestId('tutorial-more-text-t1');
-    expect(more()).toHaveTextContent('More');
-    fireEvent.press(more());
-    expect(more()).toHaveTextContent('Less');
-    fireEvent.press(more());
-    expect(more()).toHaveTextContent('More');
+    expect(arrow()).toHaveProp('aria-label', 'Join a pod, More');
+    expect(arrow()).toHaveProp('aria-expanded', false);
+    expect(screen.getByText('Join a pod')).toHaveProp('numberOfLines', 1);
+    expect(screen.queryByText('Open a pod and tap Join.')).toBeNull();
+    expect(screen.queryByText('Joining pods')).toBeNull();
+    fireEvent.press(arrow());
+    expect(arrow()).toHaveProp('aria-label', 'Join a pod, Less');
+    expect(arrow()).toHaveProp('aria-expanded', true);
+    expect(screen.getByText('Join a pod')).not.toHaveProp('numberOfLines', 1);
+    expect(screen.getByText('Open a pod and tap Join.')).toBeOnTheScreen();
+    expect(screen.getByText('Joining pods')).toBeOnTheScreen();
+    expect(screen.queryByTestId('tutorial-watched-badge')).toBeNull();
+    fireEvent.press(arrow());
+    expect(screen.queryByText('Open a pod and tap Join.')).toBeNull();
   });
 
-  it('shows the watched badge, and nothing it does not have', () => {
-    setup({ watched_by_me: true, description: '' });
+  it('shows the watched badge without a topic or a description', () => {
+    setup({ watched_by_me: true, description: '' }, DEFAULT_TUTORIAL_OPTIONS, { topicLabel: '' });
+    fireEvent.press(arrow());
     expect(screen.getByTestId('tutorial-watched-badge')).toBeOnTheScreen();
-    expect(screen.queryByTestId('tutorial-more-text-t1')).toBeNull();
+    expect(screen.queryByText('Joining pods')).toBeNull();
+    expect(screen.queryByText('Open a pod and tap Join.')).toBeNull();
+  });
+
+  it('opens to the title alone when that is all it has', () => {
+    setup({ description: '' }, DEFAULT_TUTORIAL_OPTIONS, { topicLabel: '' });
+    fireEvent.press(arrow());
+    expect(screen.queryByTestId('tutorial-watched-badge')).toBeNull();
+    expect(screen.getByText('Join a pod')).toBeOnTheScreen();
   });
 });
 
@@ -144,7 +192,7 @@ describe('the actions', () => {
     );
     expect(screen.getByTestId('tutorial-like-t1')).toHaveProp('aria-pressed', true);
     expect(screen.getByTestId('tutorial-sound-t1')).toHaveProp('aria-label', 'Mute');
-    expect(screen.queryByText('Joining pods')).toBeNull();
+    expect(screen.getByText('4')).toBeOnTheScreen();
   });
 
   it('hides what Support has switched off', () => {

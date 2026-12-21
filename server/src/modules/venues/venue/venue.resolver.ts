@@ -9,6 +9,7 @@ import {
   type FoodTaxOverride,
 } from '@modules/finance/finance/foodTaxDefaults';
 import { PodModel } from '@modules/pods/pod/pod.model';
+import { NOT_TEST_EVENT } from '@modules/pods/pod/pod.events';
 import { podService } from '@modules/pods/pod/pod.service';
 import { MeetingModel } from '@modules/survey/meeting.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
@@ -82,7 +83,7 @@ export const venueResolvers = {
     // GraphQL executor never adopts a bare Mongoose Query twice.
     pod_count: (parent: { id?: string }) => {
       if (!parent.id) return 0;
-      return PodModel.countDocuments({ venue_id: parent.id, deleted_at: null }).exec();
+      return PodModel.countDocuments({ venue_id: parent.id, deleted_at: null, ...NOT_TEST_EVENT }).exec();
     },
     // The Super/Category/Sub the owner chose in the venue onboarding survey,
     // resolved from their OnboardingMeeting (kind VENUE). Names are looked up

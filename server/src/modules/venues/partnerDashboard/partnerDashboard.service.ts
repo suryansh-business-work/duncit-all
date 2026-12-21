@@ -8,6 +8,7 @@ import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { BrandPickupLocationModel } from '@modules/venues/brandPickupLocation/brandPickupLocation.model';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
+import { isConductedVenueEvent, type VenueEventFields } from '@modules/pods/pod/pod.events';
 import { payingSeats } from '@modules/finance/finance/breakdown.math';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
@@ -54,7 +55,7 @@ interface ReleaseRow {
 }
 
 /** A pod, as the earnings chart reads it. */
-interface PodRow {
+interface PodRow extends VenueEventFields {
   _id: unknown;
   pod_date_time?: Date | null;
 }
@@ -242,6 +243,8 @@ interface SectionRows {
   releases: ReleaseRow[];
   /** The section's product earning on one pod (0 when the section has none). */
   productOf: (pod: PodRow) => number;
+  /** Which pods the bars count (default: every one). Money is never filtered by it. */
+  counts?: (pod: PodRow) => boolean;
 }
 
 /**
@@ -250,8 +253,9 @@ interface SectionRows {
  * basis the totals use, so the bars add up to the section's total earning.
  */
 function sectionTrend(buckets: EarningBucket[], rows: SectionRows, podDate: Map<string, Date>) {
+  const counts = rows.counts ?? (() => true);
   const items = [
-    ...rows.pods.map((pod) => ({ at: pod.pod_date_time, earning: rows.productOf(pod), pods: 1 })),
+    ...rows.pods.map((pod) => ({ at: pod.pod_date_time, earning: rows.productOf(pod), pods: counts(pod) ? 1 : 0 })),
     ...rows.releases.map((release) => ({
       at: podDate.get(String(release.pod_id)),
       earning: releaseAmount(release),
@@ -298,10 +302,18 @@ export const partnerDashboardService = {
 
     const byStatus = new Map<string, { count: number; total: number }>();
     if (venueIds.length) {
+      // A slot held by a test event is no booking and no earning.
+      const testPods = await PodModel.find({ venue_id: { $in: venueIds }, is_test: true }).select('_id').lean();
       // A pending request the venue has already countered waits on the HOST,
       // so it is bucketed apart: "pending requests" are the ones the venue answers.
       const rows = await VenueSlotModel.aggregate([
-        { $match: { venue_id: { $in: venueIds }, start_at: { $gte: new Date() } } },
+        {
+          $match: {
+            venue_id: { $in: venueIds },
+            start_at: { $gte: new Date() },
+            booked_by_pod_id: { $nin: testPods.map((pod) => pod._id) },
+          },
+        },
         {
           $group: {
             _id: {
@@ -512,7 +524,9 @@ export const partnerDashboardService = {
           { venue: releaseTotal(sectionVenueReleases), product: productsOf(sectionVenuePods) },
           sectionSlots,
         ),
-        trend: trend({ pods: sectionVenuePods, releases: sectionVenueReleases, productOf }),
+        // Events the venue really hosted; its money still reads every pod above.
+        number_of_pods: sectionVenuePods.filter(isConductedVenueEvent).length,
+        trend: trend({ pods: sectionVenuePods, releases: sectionVenueReleases, productOf, counts: isConductedVenueEvent }),
       },
       host: {
         ...metrics(hostPods, { host: hostEarning, product: productsOf(hostPods) }),

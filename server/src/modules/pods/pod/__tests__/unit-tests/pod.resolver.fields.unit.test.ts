@@ -50,6 +50,11 @@ describe('Pod simple fields', () => {
     expect(Pod.hidden_by_club({ hidden_by_club: undefined })).toBe(false);
   });
 
+  it('reads a pod from before the test flag existed as a real event', () => {
+    expect(Pod.is_test({})).toBe(false);
+    expect(Pod.is_test({ is_test: true })).toBe(true);
+  });
+
   it('shows the hidden reason to staff only, and null when blank', () => {
     expect(Pod.hidden_reason({ hidden_reason: 'spam' }, {}, admin())).toBe('spam');
     expect(Pod.hidden_reason({ hidden_reason: '' }, {}, admin())).toBeNull();

@@ -20,6 +20,7 @@ export const partnerDashboardTypeDefs = /* GraphQL */ `
 
   type PartnerDashboardMetrics {
     total_earning: Float!
+    "Pods dated in the range. In the venue section: only events really conducted (completed, approved, not a test event), and its trend counts the same ones."
     number_of_pods: Int!
     pods_earning: Float!
     venue_earning: Float!
@@ -48,7 +49,7 @@ export const partnerDashboardTypeDefs = /* GraphQL */ `
     approved_venues: Int!
     "Sum of every capacity entry across the scoped venues."
     total_capacity: Int!
-    "Value of the whole upcoming published calendar (all future slot prices)."
+    "Value of the whole upcoming published calendar (all future slot prices). Slots held by a test event are in no slot figure."
     potential_earning: Int!
     "Value of upcoming slots already booked by pods."
     booked_earning: Int!

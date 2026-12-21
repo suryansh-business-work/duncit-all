@@ -19,6 +19,7 @@ const podService = {
   addStatus: jest.fn(),
   revokeCancellation: jest.fn(),
   setHidden: jest.fn(),
+  setTestEvent: jest.fn(),
   incrementHits: jest.fn(),
   toggleLike: jest.fn(),
   addComment: jest.fn(),
@@ -78,6 +79,7 @@ describe('admin-only pod operations', () => {
     ['updatePod', 'M', { pod_doc_id: 'p', input: {} }, podService.update],
     ['revokePodCancellation', 'M', { pod_doc_id: 'p' }, podService.revokeCancellation],
     ['setPodHidden', 'M', { pod_doc_id: 'p', hidden: true, reason: 'r' }, podService.setHidden],
+    ['setPodTestEvent', 'M', { pod_doc_id: 'p', is_test: true }, podService.setTestEvent],
     ['generateMeetingLink', 'M', { platform: 'MEET', title: 't', start: 's' }, podService.generateMeetingLink],
   ];
 
@@ -117,6 +119,8 @@ describe('admin-only pod operations', () => {
     expect(podService.revokeCancellation).toHaveBeenCalledWith('p', 'admin-1', 's');
     await M.setPodHidden({}, { pod_doc_id: 'p', hidden: true, reason: 'spam' }, admin());
     expect(podService.setHidden).toHaveBeenCalledWith('p', true, 'spam', 'admin-1');
+    await M.setPodTestEvent({}, { pod_doc_id: 'p', is_test: true }, admin());
+    expect(podService.setTestEvent).toHaveBeenCalledWith('p', true, 'admin-1');
     await M.generateMeetingLink({}, { platform: 'MEET', title: 't', start: 's' }, admin());
     expect(podService.generateMeetingLink).toHaveBeenCalledWith({ platform: 'MEET', title: 't', start: 's' });
   });

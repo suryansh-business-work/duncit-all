@@ -246,6 +246,9 @@ export interface IPod extends Document {
    * again brings back only the pods the club took down, never one an admin hid
    * on its own. Written by the club's hide/show and by the save hook below. */
   hidden_by_club: boolean;
+  /** Staff marked this pod a TEST event: no business figure counts it. Independent
+   * of `is_hidden`. Rules: pod.events.ts. */
+  is_test: boolean;
   venue_approval_status: PodVenueApproval;
   /**
    * The fewest PAID guests (the host's own seat never counts) the host runs a
@@ -417,6 +420,7 @@ const podSchema = new Schema<IPod>(
     hidden_at: { type: Date, default: null },
     hidden_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     hidden_by_club: { type: Boolean, default: false },
+    is_test: { type: Boolean, default: false },
     deleted_at: { type: Date, default: null, index: true },
     venue_approval_status: {
       type: String,

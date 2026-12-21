@@ -235,6 +235,20 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
       reasonPrefix: 'Reason: {reason}',
       alsoHiddenWithClub: 'Its club is hidden too, so it stays hidden until the club is shown.',
     },
+    // Staff mark a pod as a test event, so no venue or club figure counts it.
+    testEvent: {
+      mark: 'Mark as test event',
+      unmark: 'Mark as real event',
+      markTitle: 'Mark this pod as a test event?',
+      markBody:
+        '"{name}" will stop counting in the venue and club figures: events conducted, upcoming, live now and totals. Bookings, payments and who can see the pod do not change.',
+      unmarkTitle: 'Mark this pod as a real event?',
+      unmarkBody: '"{name}" will count in the venue and club figures again.',
+      marked: 'Pod marked as a test event.',
+      unmarked: 'Pod marked as a real event.',
+      failed: 'Could not change this pod. Please try again.',
+      banner: 'This is a test event. No venue or club figure counts it.',
+    },
     // The change log every console's detail page shows. ONE block, because the
     // trail is one collection with the entity as a column — five copies of
     // "Updated By" is how five consoles start disagreeing about what a column

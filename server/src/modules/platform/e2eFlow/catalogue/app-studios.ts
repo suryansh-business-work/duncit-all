@@ -36,8 +36,10 @@ export const APP_STUDIO_FLOWS: readonly CatalogueFlow[] = [
         name: 'Browse pods hosted at the venue',
         description: 'The figures come from the server over every approved booking; the list is capped.',
         steps: [
-          ['Scroll to "Pods hosted on your Venue"', 'Subtitle "Every pod booked at your venues — newest first." with Total pods, Upcoming, Live now, Past, Cancelled, Spots filled ("<n>% full"), Attendees and Next pod tiles (no Collected tile)'],
-          ['Open the studio for a venue nobody has booked', '"No pods have been booked at your venue yet." and Next pod reads "None scheduled"'],
+          ['Scroll to "Pods hosted on your Venue"', 'Subtitle "Every pod booked at your venues — newest first." with Total pods, Events conducted, Upcoming, Live now, Past, Cancelled, Spots filled ("<n>% full"), Attendees and Next pod tiles (no Collected tile)'],
+          ['Let an approved pod pass its end time without its host submitting it', 'Past goes up by 1 and Events conducted does not; once the host submits it (or Finance settles it) Events conducted goes up by 1'],
+          ['As staff, press "Mark as test event" on the pod\'s page in the Pods console, then reload the studio', 'The pod keeps its row with a "Test event" chip and leaves every figure'],
+          ['Open the studio for a venue nobody has booked', 'Every count reads 0, "No pods have been booked at your venue yet." and Next pod reads "None scheduled"'],
           ['Tap a pod row', 'Dialog "Pod details" with the state chip, Venue, Hosts (or "No host assigned"), When, Spots <booked>/<total>, Price (or Free), Attendees and "Ask the club admin for help"'],
           ['Open a pod with no bookings', 'Attendees reads "No attendees yet."'],
           ['Tap "Close"', 'The dialog closes'],

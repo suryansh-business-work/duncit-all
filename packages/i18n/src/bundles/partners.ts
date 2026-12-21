@@ -576,6 +576,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
     venueDashboardPage: {
       bookedSlots: 'Booked Slots',
       bookedValue: 'Booked Value',
+      eventsTitle: 'Events at your venue',
       pendingRequests: 'Pending Requests',
       pendingRequestsHint: 'Booking requests from hosts waiting for your answer',
       pickOneVenueOrViewAll: 'Pick one venue or view all together',

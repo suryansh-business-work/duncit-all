@@ -10180,6 +10180,8 @@ export type ClubPod = {
   host_names: Array<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   is_active: Scalars['Boolean']['output'];
+  /** Marked as a test event by staff; the summary leaves it out. */
+  is_test: Scalars['Boolean']['output'];
   no_of_spots: Scalars['Int']['output'];
   pod_amount: Scalars['Int']['output'];
   /** Attendee user ids — resolve names via publicUsersByIds. */
@@ -10206,6 +10208,11 @@ export type ClubPodSummary = {
   /** Finished (the COMPLETED bucket). */
   completed: Scalars['Int']['output'];
   currency_symbol: Scalars['String']['output'];
+  /**
+   * Events really completed (submitted by the host or settled by Finance). A pod
+   * whose end time merely passed is in completed but not here.
+   */
+  events_conducted: Scalars['Int']['output'];
   /** filled_spots / total_spots (0..1); 0 when there is no capacity. */
   fill_rate: Scalars['Float']['output'];
   /** Seats taken across non-cancelled pods (attendees + extra seats). */
@@ -32235,6 +32242,12 @@ export type Mutation = {
   setPodHidden: Pod;
   setPodIdeaStatus: PodIdea;
   /**
+   * Staff: mark a pod as a test event, or as a real one again. A test event is
+   * left out of the venue and club studio figures (Events conducted, Upcoming,
+   * Live now, totals). Bookings, payments and visibility are untouched.
+   */
+  setPodTestEvent: Pod;
+  /**
    * Turn one console's header features on or off. Each flag is optional so a
    * single switch can be flipped without restating the other.
    */
@@ -40899,6 +40912,12 @@ export type MutationSetPodIdeaStatusArgs = {
 };
 
 
+export type MutationSetPodTestEventArgs = {
+  is_test: Scalars['Boolean']['input'];
+  pod_doc_id: Scalars['ID']['input'];
+};
+
+
 export type MutationSetPortalAppFeaturesArgs = {
   apps_enabled?: InputMaybe<Scalars['Boolean']['input']>;
   chat_enabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -46852,6 +46871,7 @@ export type PartnerDashboardMetrics = {
   /** Count of upcoming availability slots the venue owner has published (venue section). */
   added_slots: Scalars['Int']['output'];
   host_earning: Scalars['Float']['output'];
+  /** Pods dated in the range. In the venue section: only events really conducted (completed, approved, not a test event), and its trend counts the same ones. */
   number_of_pods: Scalars['Int']['output'];
   pods_earning: Scalars['Float']['output'];
   product_earning: Scalars['Float']['output'];
@@ -48401,6 +48421,8 @@ export type Pod = {
    * bookings already made stand, the pod is simply no longer offered.
    */
   is_hidden: Scalars['Boolean']['output'];
+  /** Staff marked this pod as a test event: business figures leave it out. Not the same as hidden. */
+  is_test: Scalars['Boolean']['output'];
   like_count: Scalars['Int']['output'];
   liked_by_me: Scalars['Boolean']['output'];
   /** Users who liked this pod — powers the 'who liked' list (explore item 8). */
@@ -50011,6 +50033,8 @@ export type PodFilterInput = {
   has_reel?: InputMaybe<Scalars['Boolean']['input']>;
   host_user_id?: InputMaybe<Scalars['ID']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  /** true: only test events. false: leave test events out. Omitted: both. */
+  is_test?: InputMaybe<Scalars['Boolean']['input']>;
   location_id?: InputMaybe<Scalars['ID']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
   venue_id?: InputMaybe<Scalars['ID']['input']>;
@@ -82998,7 +83022,7 @@ export type Venue = {
   owner_phone: Scalars['String']['output'];
   owner_user_id: Scalars['ID']['output'];
   pan: Scalars['String']['output'];
-  /** Count of live (non-deleted) pods hosted at this venue (resolved). */
+  /** Every pod booked at this venue that is not cancelled or a test event, whatever its stage. NOT the events held: use venuePodsSummary.events_conducted. */
   pod_count: Scalars['Int']['output'];
   postal_code: Scalars['String']['output'];
   rejected_at?: Maybe<Scalars['String']['output']>;
@@ -84977,7 +85001,7 @@ export type VenueOwnerStats = {
   booked_earning: Scalars['Int']['output'];
   booked_slots: Scalars['Int']['output'];
   pending_requests: Scalars['Int']['output'];
-  /** Value of the whole upcoming published calendar (all future slot prices). */
+  /** Value of the whole upcoming published calendar (all future slot prices). Slots held by a test event are in no slot figure. */
   potential_earning: Scalars['Int']['output'];
   /** Sum of every capacity entry across the scoped venues. */
   total_capacity: Scalars['Int']['output'];
@@ -85224,6 +85248,8 @@ export type VenuePod = {
   host_names: Array<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   is_active: Scalars['Boolean']['output'];
+  /** Marked as a test event by staff; the summary leaves it out. */
+  is_test: Scalars['Boolean']['output'];
   no_of_spots: Scalars['Int']['output'];
   pod_amount: Scalars['Int']['output'];
   /** Attendee user ids — resolve names via publicUsersByIds. */
@@ -85248,8 +85274,14 @@ export type VenuePodBucket =
 export type VenuePodSummary = {
   __typename?: 'VenuePodSummary';
   cancelled: Scalars['Int']['output'];
+  /** Over: past its end, or completed. */
   completed: Scalars['Int']['output'];
   currency_symbol: Scalars['String']['output'];
+  /**
+   * Events really completed (submitted by the host or settled by Finance). A pod
+   * whose end time merely passed is in completed but not here.
+   */
+  events_conducted: Scalars['Int']['output'];
   fill_rate: Scalars['Float']['output'];
   filled_spots: Scalars['Int']['output'];
   next_pod_date_time?: Maybe<Scalars['String']['output']>;

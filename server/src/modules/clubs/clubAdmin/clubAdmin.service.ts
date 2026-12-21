@@ -456,6 +456,7 @@ async function buildClubPods(clubIds: string[]) {
     club_name: clubNameById.get(String(pod.club_id))!,
     bucket: bucketForPod(pod, now).toUpperCase(),
     is_active: !!pod.is_active,
+    is_test: !!pod.is_test,
     completed_at: pod.completed_at?.toISOString?.() ?? null,
     cancelled_at: pod.deleted_at?.toISOString?.() ?? null,
     created_at: pod.created_at?.toISOString?.() ?? '',

@@ -341,14 +341,65 @@ describe('partnerDashboardService trend, venue scope and club section', () => {
     expect(result.host.trend.reduce((sum, point) => sum + point.earning, 0)).toBe(310);
   });
 
+  it('counts only events really conducted in the venue section, while its money still reads every pod', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const venue = await VenueModel.create({ owner_user_id: ownerId, status: 'APPROVED', is_active: true, venue_name: 'Counted' });
+    const at = (day: string, over: Record<string, unknown>) =>
+      pod(`2026-11-${day}T10:00:00Z`, { venue_id: venue._id, venue_approval_status: 'APPROVED', ...over });
+    const done = { completed_at: new Date('2026-11-29T00:00:00Z') };
+    const conducted = at('03', done);
+    const endedOnly = at('03', {}); // past its time, never completed
+    const testEvent = at('04', { ...done, is_test: true });
+    const declined = at('05', { ...done, venue_approval_status: 'DECLINED' });
+    await PodModel.collection.insertMany([conducted, endedOnly, testEvent, declined] as never);
+    await PaymentReleaseModel.create([
+      release({ kind: 'VENUE_BILLING', venue_id: venue._id, pod_id: conducted._id, amount_requested: 300, approved_amount: 300 }),
+      release({ kind: 'VENUE_RENTAL', venue_id: venue._id, pod_id: endedOnly._id, amount_requested: 50, approved_amount: 50 }),
+    ]);
+
+    const { venue: section, summary } = await partnerDashboardService.get(ownerId, NOV);
+    expect(section.number_of_pods).toBe(1);
+    expect(section.trend.reduce((sum, point) => sum + point.pods, 0)).toBe(1);
+    expect(section.venue_earning).toBe(350);
+    expect(section.trend.reduce((sum, point) => sum + point.earning, 0)).toBe(350);
+    // The summary is the partner's whole activity, as before.
+    expect(summary.number_of_pods).toBe(4);
+  });
+
+  it('leaves the slot a test event holds out of every venue slot figure', async () => {
+    const ownerId = new Types.ObjectId().toString();
+    const venue = await VenueModel.create({ owner_user_id: ownerId, status: 'APPROVED', is_active: true, venue_name: 'Slots' });
+    const real = pod('2027-11-10T10:00:00Z', { venue_id: venue._id });
+    const testEvent = pod('2027-11-11T10:00:00Z', { venue_id: venue._id, is_test: true });
+    await PodModel.collection.insertMany([real, testEvent] as never);
+    const slot = (day: number, over: Record<string, unknown>) => ({
+      venue_id: venue._id, owner_user_id: ownerId, start_at: inDays(day), end_at: inDays(day + 0.1), price: 100, ...over,
+    });
+    await VenueSlotModel.create([
+      slot(2, { status: 'BOOKED', booked_by_pod_id: real._id }),
+      slot(3, { status: 'BOOKED', booked_by_pod_id: testEvent._id }),
+      slot(4, { status: 'AVAILABLE' }),
+    ]);
+    expect(await partnerDashboardService.venueStats(ownerId, String(venue._id))).toMatchObject({
+      booked_slots: 1, booked_earning: 100, upcoming_slots: 2, potential_earning: 200,
+    });
+  });
+
+  it('answers zero slot figures for an owner who has no venue yet', async () => {
+    expect(await partnerDashboardService.venueStats(new Types.ObjectId().toString())).toMatchObject({
+      booked_slots: 0, booked_earning: 0, upcoming_slots: 0, potential_earning: 0,
+    });
+  });
+
   it('narrows only the venue section to the picked venue and refuses one that is not the caller\'s', async () => {
     const ownerId = new Types.ObjectId().toString();
     const [first, second] = await VenueModel.create([
       { owner_user_id: ownerId, status: 'APPROVED', is_active: true, venue_name: 'First' },
       { owner_user_id: ownerId, status: 'APPROVED', is_active: true, venue_name: 'Second' },
     ]);
-    const atFirst = pod('2026-11-10T10:00:00Z', { venue_id: first._id });
-    const atSecond = pod('2026-11-12T10:00:00Z', { venue_id: second._id });
+    const held = { venue_approval_status: 'APPROVED', completed_at: new Date('2026-11-13T00:00:00Z') };
+    const atFirst = pod('2026-11-10T10:00:00Z', { venue_id: first._id, ...held });
+    const atSecond = pod('2026-11-12T10:00:00Z', { venue_id: second._id, ...held });
     await PodModel.collection.insertMany([atFirst, atSecond] as never);
     await PaymentReleaseModel.create([
       release({ kind: 'VENUE_BILLING', venue_id: first._id, pod_id: atFirst._id, amount_requested: 300, approved_amount: 300 }),

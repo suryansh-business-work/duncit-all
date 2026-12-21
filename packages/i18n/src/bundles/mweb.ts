@@ -4036,6 +4036,15 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       bucketLive: 'Live now',
       bucketPast: 'Past',
       bucketCancelled: 'Cancelled',
+      // Pods really completed (submitted or settled) — a part of "Past", which
+      // also holds the ones whose end time merely passed.
+      eventsConducted: 'Events conducted',
+      // One line under each event figure (the Partner console and Venue Studio).
+      eventsConductedHint: 'Events completed at your venue',
+      eventsUpcomingHint: 'Confirmed events that have not started',
+      eventsLiveHint: 'Confirmed events running right now',
+      // The chip on a pod Duncit staff marked as a test: listed, never counted.
+      testEvent: 'Test event',
       // One pod row.
       hosts: 'Hosts',
       hostsNone: 'No host assigned',

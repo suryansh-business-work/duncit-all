@@ -404,7 +404,7 @@ export const PARTNER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Partners: Venue Dashboard',
     description:
-      '/venues/dashboard: slot-based KPI tiles from venueOwnerStats scoped to all venues or one, quick actions and the first-venue prompt.',
+      '/venues/dashboard: event counts from venuePodsSummary and slot-based KPI tiles from venueOwnerStats, scoped to all venues or one, quick actions and the first-venue prompt.',
     sub_flows: [
       {
         name: 'Stat tiles across all venues',
@@ -419,8 +419,18 @@ export const PARTNER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
+        name: 'Events at your venue',
+        description: 'Events conducted, Upcoming and Live now, the same figures Venue Studio shows in the apps.',
+        steps: [
+          ['Read the "Events at your venue" widget', 'Three tiles: Events conducted, Upcoming and Live now, each with a line on what it counts'],
+          ['Compare with Venue Studio on mWeb for the same venue', 'The three numbers are equal'],
+          ['Pick a newly onboarded venue', 'All three read 0'],
+          ['Mark one of the venue\'s pods as a test event in the Pods console and reload', 'That pod is in none of the three'],
+        ],
+      },
+      {
         name: 'Scope the dashboard to one venue',
-        description: 'Choosing a venue re-runs venueOwnerStats with that venue_id.',
+        description: 'Choosing a venue re-runs venuePodsSummary and venueOwnerStats with that venue_id.',
         steps: [
           ['Open the Venue picker', 'Lists "All venues" then each owned venue by name ("Untitled venue" when blank)'],
           ['Pick one approved venue', 'Tiles reload and show only that venue\'s figures'],

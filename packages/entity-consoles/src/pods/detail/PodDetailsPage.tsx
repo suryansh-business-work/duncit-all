@@ -9,6 +9,7 @@ import PodRentalsSection from './PodRentalsSection';
 import PodCancellationRiskSection from './PodCancellationRiskSection';
 import RevokeCancellationAction from '../list/revoke-cancellation';
 import PodVisibilityAction from './PodVisibilityAction';
+import { PodTestEventAction, PodTestEventBanner } from './PodTestEvent';
 import { PodHiddenBanner } from '../../shared/visibility/VisibilityViews';
 
 /** Where Back goes. Omitted, it is the pods list; the clubs console sends it to
@@ -21,6 +22,7 @@ type AdminPodDetailsProps = Pick<PodDetailsViewProps, 'backTo' | 'backLabel'>;
 const renderRiskBanner: PodDetailsBanner = (pod) => (
   <>
     <PodHiddenBanner pod={pod} />
+    <PodTestEventBanner isTest={!!pod.is_test} />
     <PodCancellationRiskSection podId={pod.id} cancelled={pod.is_deleted} />
   </>
 );
@@ -45,6 +47,7 @@ const renderCouponsFooter: NonNullable<PodDetailsViewProps['footer']> = (pod) =>
 const renderPodActions: PodDetailsActions = (pod) => (
   <>
     <PodVisibilityAction podId={pod.id} podTitle={pod.pod_title} hidden={!!pod.is_hidden} />
+    <PodTestEventAction podId={pod.id} podTitle={pod.pod_title} isTest={!!pod.is_test} />
     {pod.is_deleted && <RevokeCancellationAction podId={pod.id} podTitle={pod.pod_title} />}
   </>
 );

@@ -565,6 +565,19 @@ const visibility = useVisibility('CLUB', () => refetchRef.current?.());
 The action is offered to `useConsoleAccess().canGovern` only; the server gate is
 the same one `updatePod` / `updateClub` sit behind.
 
+## Marking a pod as a test event
+
+The pod page's header also carries **Mark as test event / Mark as real event**
+(`pods/detail/PodTestEvent`, mutation `setPodTestEvent`). A test event stays
+listed everywhere, with a **Test event** chip in the studios, but no venue or club
+figure counts it: Events conducted, Upcoming, Live now, totals and slot figures.
+
+- **Not the same as hidden.** Hiding says who can see a pod; this says whether it
+  is business. Neither changes the other, and a hidden pod still counts.
+- **Money and bookings do not move.** Only the counts do.
+- Staff only (`useConsoleAccess().canGovern`, and the server checks again); every
+  change is written to the pod's audit trail.
+
 ## A venue's booking offers, and completing a pod at one
 
 Venue bookings are offers the host and the venue bargain over. The venue record

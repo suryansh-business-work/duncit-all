@@ -159,6 +159,7 @@ export const POD_DETAIL = gql`
       comment_count
       is_active
       is_hidden
+      is_test
       hidden_by_club
       hidden_reason
       club_hidden_reason

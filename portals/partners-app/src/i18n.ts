@@ -18,6 +18,8 @@ import {
  */
 const SHARED_MWEB_PREFIXES = [
   'mweb.studioOptions.',
+  // The event figures and the pod chips — one wording in Venue Studio and here.
+  'mweb.studioPods.',
   'mweb.venueEarnings.',
   'mweb.common.podsCompleted',
   'mweb.venueManagePage.untitledVenue',

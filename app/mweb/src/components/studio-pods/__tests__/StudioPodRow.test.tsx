@@ -27,6 +27,7 @@ const pod = (over: Partial<StudioPod> = {}): StudioPod => ({
   owner_name: 'Blue Room',
   bucket: 'UPCOMING',
   is_active: true,
+  is_test: false,
   completed_at: null,
   cancelled_at: null,
   created_at: '2099-07-01T10:00:00.000Z',
@@ -49,6 +50,14 @@ describe('StudioPodRow', () => {
     expect(screen.getByTestId(`${ROW}-price`)).toHaveTextContent(/499/);
     expect(screen.getByTestId(`${ROW}-price`)).toHaveTextContent('₹');
     expect(screen.getByRole('progressbar', { name: 'Spots' })).toHaveAttribute('aria-valuenow', '60');
+  });
+
+  it('marks a test event, and only a test event', () => {
+    const { rerender } = render(<StudioPodRow pod={pod({ is_test: true })} currencySymbol="₹" testId={ROW} />);
+    expect(screen.getByTestId(`${ROW}-test`)).toHaveTextContent('Test event');
+    expect(screen.getByTestId(`${ROW}-state`)).toHaveTextContent('Upcoming');
+    rerender(<StudioPodRow pod={pod()} currencySymbol="₹" testId={ROW} />);
+    expect(screen.queryByTestId(`${ROW}-test`)).not.toBeInTheDocument();
   });
 
   it('reads Free for a free pod and says when nobody hosts it', () => {

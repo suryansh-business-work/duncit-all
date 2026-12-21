@@ -29,6 +29,8 @@ export interface StudioPod {
   owner_name: string;
   bucket: StudioPodBucket;
   is_active: boolean;
+  /** Duncit staff marked it as a test: listed, but in no figure. */
+  is_test: boolean;
   completed_at: string | null;
   cancelled_at: string | null;
   created_at: string;
@@ -48,6 +50,8 @@ export interface StudioPodSummary {
   ongoing: number;
   completed: number;
   cancelled: number;
+  /** Pods really completed — `completed` also holds ones merely past their end. */
+  events_conducted: number;
   /** Capacity across non-cancelled pods. */
   total_spots: number;
   /** Seats taken across non-cancelled pods. */

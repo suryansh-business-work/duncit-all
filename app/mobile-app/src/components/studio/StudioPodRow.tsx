@@ -82,6 +82,19 @@ export function StudioPodRow({
         <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
           {pod.pod_title}
         </Text>
+        {pod.is_test ? (
+          <XStack
+            testID={`${testID}-test`}
+            paddingHorizontal={10}
+            paddingVertical={4}
+            borderRadius={999}
+            backgroundColor="$soft"
+          >
+            <Text fontSize={12} fontWeight="600" color="$muted">
+              {t('mweb.studioPods.testEvent')}
+            </Text>
+          </XStack>
+        ) : null}
         <XStack
           testID={`${testID}-state`}
           paddingHorizontal={10}

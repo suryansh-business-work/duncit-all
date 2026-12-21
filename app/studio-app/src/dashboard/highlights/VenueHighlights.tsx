@@ -8,15 +8,17 @@ import { useStudioCopy } from '@studio/i18n/useStudioCopy';
 
 import { HighlightsSection, type HighlightsProps } from './HighlightsSection';
 import { InsightTile, PENDING_VALUE } from './InsightTile';
+import { useVenueEvents } from './useVenueEvents';
 
 /**
- * The venue picked at the top: a word when it is not live yet, its pods in
- * the period, what waits on the owner, what is booked ahead, and the next
- * bookings.
+ * The venue picked at the top: a word when it is not live yet, its events
+ * (conducted, upcoming, live now), what waits on the owner, what is booked
+ * ahead, and the next bookings.
  */
 export function VenueHighlights({ earnings, venue }: Readonly<HighlightsProps>) {
   const { t } = useStudioCopy();
   const { stats } = useVenueOwnerStats(venue?.id ?? null);
+  const events = useVenueEvents(venue?.id ?? null);
   if (!venue) return null;
   const bookedValue = earnings
     ? formatMoney(stats.booked_earning, { symbol: earnings.currency, compact: true })
@@ -32,10 +34,24 @@ export function VenueHighlights({ earnings, venue }: Readonly<HighlightsProps>) 
       )}
       <XStack gap={10}>
         <InsightTile
-          testID="venue-pods"
-          label={t('studioApp.dashboard.venue.pods')}
-          value={earnings?.pods ?? PENDING_VALUE}
-          hint={t('studioApp.dashboard.venue.podsHint')}
+          testID="venue-events-conducted"
+          label={t('mweb.studioPods.eventsConducted')}
+          value={events?.events_conducted ?? PENDING_VALUE}
+          hint={t('mweb.studioPods.eventsConductedHint')}
+        />
+        <InsightTile
+          testID="venue-events-upcoming"
+          label={t('mweb.studioPods.bucketUpcoming')}
+          value={events?.upcoming ?? PENDING_VALUE}
+          hint={t('mweb.studioPods.eventsUpcomingHint')}
+        />
+      </XStack>
+      <XStack gap={10}>
+        <InsightTile
+          testID="venue-events-live"
+          label={t('mweb.studioPods.bucketLive')}
+          value={events?.ongoing ?? PENDING_VALUE}
+          hint={t('mweb.studioPods.eventsLiveHint')}
         />
         <InsightTile
           testID="venue-requests"

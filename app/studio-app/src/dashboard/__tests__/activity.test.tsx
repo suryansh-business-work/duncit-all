@@ -17,17 +17,17 @@ const earned = (bars: EarningBar[] = BARS): StudioEarnings => ({
 });
 
 describe('ActivityCard', () => {
-  it('draws pods per bar for a venue, with what it counts under it and behind the info button', () => {
+  it('draws events conducted per bar for a venue, with what it counts under it and behind the info button', () => {
     renderWithProviders(<ActivityCard studio="venue" earnings={earned()} />);
-    expect(screen.getByText('Pods held')).toBeTruthy();
+    expect(screen.getByText('Events conducted')).toBeTruthy();
     expect(screen.getByTestId('activity-bar-2026-09-01')).toHaveStyle({ height: '100%' });
     expect(screen.getByTestId('activity-bar-2026-10-01')).toHaveStyle({ height: 0 });
     expect(screen.getByTestId('activity-bar-2026-11-01')).toHaveStyle({ height: '50%' });
     expect(screen.getByTestId('activity-caption')).toHaveTextContent(
-      'Pods at this venue in each week or month of these dates.',
+      'Events completed at this venue in each week or month of these dates.',
     );
     fireEvent.press(screen.getByTestId('activity-info'));
-    expect(screen.getByText(/busy and quiet weeks/)).toBeTruthy();
+    expect(screen.getByText(/Cancelled and test events are left out/)).toBeTruthy();
   });
 
   it.each([
@@ -51,6 +51,7 @@ describe('ActivityCard', () => {
   });
 
   it.each([
+    ['venue', 'No completed events in these dates yet.'],
     ['host', 'No pods in these dates yet.'],
     ['brand', 'No orders in these dates yet.'],
   ] as const)('%s: says so instead of drawing an empty chart', (studio, empty) => {

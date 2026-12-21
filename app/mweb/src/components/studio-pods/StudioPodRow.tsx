@@ -1,32 +1,12 @@
 import type { ReactNode } from 'react';
-import { Box, ButtonBase, Chip, LinearProgress, Stack, Typography } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
+import { Box, ButtonBase, LinearProgress, Stack, Typography } from '@mui/material';
 import EventIcon from '@mui/icons-material/Event';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import StudioPodRowMenu from './StudioPodRowMenu';
-import {
-  BUCKET_LABEL_KEY,
-  BUCKET_TONE,
-  podFillPercent,
-  podPriceLabel,
-  type StudioPodTone,
-} from './summary';
+import StudioPodChips from './StudioPodChips';
+import { podFillPercent, podPriceLabel } from './summary';
 import type { StudioPod } from './types';
-
-/** The state pill: the bucket's tone on a 12% tint of itself (soft for "past"). */
-function stateChipSx(tone: StudioPodTone) {
-  if (tone === 'default') {
-    return { height: 24, fontWeight: 600, color: 'text.secondary', bgcolor: 'action.hover' };
-  }
-  const palette: Exclude<StudioPodTone, 'default'> = tone;
-  return {
-    height: 24,
-    fontWeight: 600,
-    color: `${palette}.main`,
-    bgcolor: (theme: Theme) => alpha(theme.palette[palette].main, 0.12),
-  };
-}
 
 /** One `Label  Value` fact under a row. Hoisted, so it is never redefined. */
 function PodFact({
@@ -129,11 +109,10 @@ export default function StudioPodRow({
             <Typography sx={{ flex: 1, fontSize: '0.9375rem', fontWeight: 600 }} noWrap>
               {pod.pod_title}
             </Typography>
-            <Chip
-              data-testid={partTestId(testId, 'state')}
-              size="small"
-              label={t(BUCKET_LABEL_KEY[pod.bucket])}
-              sx={stateChipSx(BUCKET_TONE[pod.bucket])}
+            <StudioPodChips
+              pod={pod}
+              stateTestId={partTestId(testId, 'state')}
+              testEventTestId={partTestId(testId, 'test')}
             />
           </Stack>
 

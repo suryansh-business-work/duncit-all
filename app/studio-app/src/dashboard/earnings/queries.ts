@@ -42,6 +42,20 @@ export const StudioEarningsDocument = gql(`
   }
 `);
 
+/**
+ * A venue's events: really conducted, still to start, and running now. The one
+ * server roll-up the mobile site, the member app and the Partner console read.
+ */
+export const StudioVenueEventsDocument = gql(`
+  query StudioVenueEvents($venue_id: ID!) {
+    venuePodsSummary(venue_id: $venue_id) {
+      events_conducted
+      upcoming
+      ongoing
+    }
+  }
+`);
+
 /** A brand's sales over a period: what it keeps (net), what shoppers paid, orders and items. */
 export const StudioBrandEarningsDocument = gql(`
   query StudioBrandEarnings($from: String!, $to: String!) {

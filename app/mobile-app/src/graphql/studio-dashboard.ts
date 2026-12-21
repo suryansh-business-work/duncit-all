@@ -110,10 +110,10 @@ export const VenueEarningsDocument = gql(`
   }
 `);
 
-/** Pods at one venue, for the bookings-by-month chart. */
+/** Pods at one venue, for the bookings-by-month chart (test events left out). */
 export const VenuePodsDocument = gql(`
   query MobileVenuePods($venue_id: ID!) {
-    pods(filter: { venue_id: $venue_id, is_active: true }) {
+    pods(filter: { venue_id: $venue_id, is_active: true, is_test: false }) {
       id
       pod_date_time
     }

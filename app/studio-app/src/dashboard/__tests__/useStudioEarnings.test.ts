@@ -1,8 +1,9 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
-import { StudioClubKpisDocument } from '../earnings/queries';
+import { StudioClubKpisDocument, StudioVenueEventsDocument } from '../earnings/queries';
 import { useStudioEarnings } from '../earnings/useStudioEarnings';
 import { useClubKpis } from '../highlights/useClubKpis';
+import { useVenueEvents } from '../highlights/useVenueEvents';
 import type { DashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 
 const mockRequest = jest.fn();
@@ -201,6 +202,58 @@ describe('useClubKpis', () => {
     const { result, unmount } = renderHook(() => useClubKpis(WINDOW));
     unmount();
     await act(async () => late.resolve({ clubAdminDashboard: { kpis } }));
+    expect(result.current).toBeNull();
+  });
+});
+
+describe('useVenueEvents', () => {
+  const events = { events_conducted: 2, upcoming: 1, ongoing: 0 };
+
+  it('asks for the picked venue, again on pull-to-refresh, and again for another venue', async () => {
+    mockRequest.mockResolvedValue({ venuePodsSummary: events });
+    const { result, rerender } = renderHook(({ id }: { id: string }) => useVenueEvents(id), {
+      initialProps: { id: 'v1' },
+    });
+    await waitFor(() => expect(result.current).toEqual(events));
+    expect(mockRequest).toHaveBeenCalledWith(
+      StudioVenueEventsDocument,
+      { venue_id: 'v1' },
+      { auth: true },
+    );
+    act(() => mockRefresh?.());
+    await waitFor(() => expect(mockRequest).toHaveBeenCalledTimes(2));
+
+    // Another venue never shows the last one's figures while it loads.
+    const next = deferred();
+    mockRequest.mockReturnValueOnce(next.promise);
+    rerender({ id: 'v2' });
+    expect(result.current).toBeNull();
+    await act(async () => next.resolve({ venuePodsSummary: { ...events, upcoming: 9 } }));
+    expect(result.current).toEqual({ ...events, upcoming: 9 });
+  });
+
+  it('asks for nothing before a venue is picked', () => {
+    const { result } = renderHook(() => useVenueEvents(null));
+    expect(result.current).toBeNull();
+    expect(mockRequest).not.toHaveBeenCalled();
+  });
+
+  it('stays empty and logs why when the figures cannot load', async () => {
+    const error = new Error('denied');
+    mockRequest.mockRejectedValue(error);
+    const { result } = renderHook(() => useVenueEvents('v1'));
+    await waitFor(() =>
+      expect(mockWarn).toHaveBeenCalledWith('studio-dashboard', 'loadVenueEvents', { error }),
+    );
+    expect(result.current).toBeNull();
+  });
+
+  it('drops an answer that arrives after the block has gone', async () => {
+    const late = deferred();
+    mockRequest.mockReturnValueOnce(late.promise);
+    const { result, unmount } = renderHook(() => useVenueEvents('v1'));
+    unmount();
+    await act(async () => late.resolve({ venuePodsSummary: events }));
     expect(result.current).toBeNull();
   });
 });

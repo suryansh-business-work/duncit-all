@@ -5,6 +5,12 @@ import { useEcommDashboard, useVenueDashboard } from '@/hooks/useStudioDashboard
 import { useSelectedVenueStore } from '@/stores/selected-venue.store';
 
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
+let mockRefresh: (() => void) | null = null;
+jest.mock('@/components/PullToRefresh', () => ({
+  useRefreshRegistration: (load: () => void) => {
+    mockRefresh = load;
+  },
+}));
 const mockRequest = graphqlRequest as jest.Mock;
 
 beforeEach(() => {
@@ -22,6 +28,20 @@ describe('useVenueDashboard', () => {
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.venues).toHaveLength(1);
     expect(result.current.podDates).toEqual(['2026-06-20T10:00:00Z']);
+  });
+
+  it('asks for the bookings again on pull-to-refresh', async () => {
+    let bookings = [{ id: 'p1', pod_date_time: 'first' }];
+    mockRequest.mockImplementation((_doc: unknown, vars?: { venue_id?: string }) =>
+      Promise.resolve(
+        vars?.venue_id ? { pods: bookings } : { myVenues: [{ id: 'v1', venue_name: 'Hall' }] },
+      ),
+    );
+    const { result } = renderHook(() => useVenueDashboard());
+    await waitFor(() => expect(result.current.podDates).toEqual(['first']));
+    bookings = [];
+    act(() => mockRefresh?.());
+    await waitFor(() => expect(result.current.podDates).toEqual([]));
   });
 
   it('opens on the saved venue and remembers a switch for the next screen', async () => {

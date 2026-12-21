@@ -21,7 +21,7 @@ const COPY: Readonly<Record<EarningStudio, ActivityCopy>> = {
     title: 'studioApp.dashboard.activity.titleVenue',
     caption: 'studioApp.dashboard.activity.captionVenue',
     info: 'studioApp.dashboard.activity.infoVenue',
-    empty: 'studioApp.dashboard.activity.emptyPods',
+    empty: 'studioApp.dashboard.activity.emptyVenue',
   },
   host: {
     title: 'studioApp.dashboard.activity.titleHost',
@@ -54,8 +54,8 @@ interface Props {
 }
 
 /**
- * How busy the period was, week by week or month by month: pods for a venue,
- * host or club, orders for a brand. Drawn from the same answer as the
+ * How busy the period was, week by week or month by month: completed
+ * events for a venue, pods for a host or club, orders for a brand. Drawn from the same answer as the
  * earnings, so the two charts always cover the same bars.
  */
 export function ActivityCard({ studio, earnings }: Readonly<Props>) {
